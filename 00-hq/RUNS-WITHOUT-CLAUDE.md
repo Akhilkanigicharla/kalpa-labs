@@ -21,6 +21,7 @@ Claude is only used for *building and fixing* (threads, build sprint) and for 5 
 | b7 Trading Lab | gold bot on Oracle 1; Nifty paper bot; demo-vs-replay check | MT5 on Oracle; `b7-bot.yml`, `paper-trade.yml`, `gold-demo-daily.yml` | No | worlds-health (read-only SSH every hour) |
 | b8 Micro-apps | QR + apps pages and checkout | Netlify (when deployed) | No | add a check once live |
 | Agent team (22 agents) | task queue, drafts, reviews | `agents.yml` on free models, each job type with 3-4 providers as fallbacks (`00-hq/agents/runner.py`) | No | heartbeat (after every run), worlds-health |
+| Closing agent drafts | after every agents run | `closer.py` in the `agents.yml` editor job: code checks (missing file, stale repeat, invented claims, legal answer) plus a free judge from another model family; public copy still waits for legal and Akhil's Post/Skip | No | closer usage file, REVIEW-QUEUE.md |
 | Marketing | daily posts drafted, cards sent | `promo-autopilot.yml` | No (public posts still wait for his tap) | worlds-health |
 | Live robot rooms | CEO Room data | `live-rooms.yml` → Cloudflare D1 | No | worlds-health |
 | Night-shift coder | one queued fix → draft PR, twice a day | Claude Code **program** on Oracle 2, driven by free OpenRouter models, not Anthropic | No Claude usage | its own Telegram line |
@@ -80,6 +81,13 @@ jobs, and if they are not available, triggers them with no tokens burned".
 ## The money loop (19 Dec 2026)
 The daily CEO job (`ceo-autopilot.yml`, 09:10 IST) reads real sales, gives the agent teams up to 3 money tasks on free
 models and sends the money note. Every way Kalpa earns, step by step, and Akhil's gates: `00-hq/MONEY-LOOP.md`.
+
+## The company brain (22 Dec 2026)
+Akhil, 22 Dec 2026, after Claude's limit stopped every Claude task for about 3 hours: "I don't want this dependency".
+`kalpa-brain` (`00-hq/brain/`) runs on Oracle 2 all the time with free models, then a local model, then plain rules: it
+re-runs failed safe jobs, ranks the blockers between Kalpa and its next sale, starts menu jobs, sends a day note, answers
+plain questions and `/brain` in the existing Kalpa bot, and merges a PR or starts a deploy only after Akhil taps Yes on that card.
+Switch-on (merge only): `00-hq/brain/README.md`.
 
 ## Only Akhil can do (phone is fine)
 1. ~~Pause the 4 Claude scheduled tasks~~ (Claude did it on 18 Dec 2026).

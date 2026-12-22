@@ -25,6 +25,20 @@
      "file": "ceo-autopilot.yml",
      "max_hours": 28,
      "level": "warn"
+    },
+    {
+     "type": "workflow",
+     "label": "autoship research + fix (no Claude)",
+     "file": "autoship.yml",
+     "max_hours": 28,
+     "level": "warn"
+    },
+    {
+     "type": "workflow",
+     "label": "autoship deploy check",
+     "file": "autoship-deploy.yml",
+     "max_hours": 28,
+     "level": "warn"
     }
    ]
   },
@@ -84,7 +98,7 @@
     {
      "type": "url",
      "label": "website",
-     "url": "https://akhilkanigicharla.github.io/kalpa-labs/",
+     "url": "https://kalpalabs.dpdns.org/tab-lifeboat/",
      "level": "down"
     },
     {

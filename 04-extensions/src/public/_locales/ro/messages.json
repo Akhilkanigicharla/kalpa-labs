@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat"
+  "message": "Tab Lifeboat – Auto-salvare file și grupuri"
  },
  "extDesc": {
-  "message": "Salvează toate filele și grupurile de file dintr-un clic. Instantanee automate: nicio blocare sau actualizare nu ți le șterge."
+  "message": "Salvează automat toate filele și grupurile la fiecare 5 minute. Restaurare dintr-un clic. Trimite file prin link sau QR. Fără cont."
  }
 }

@@ -81,8 +81,8 @@ def test_no_promises_and_no_script(site):
         h = html(site, p).lower()
         text = re.sub(r"<style>.*?</style>|<[^>]+>", " ", h, flags=re.S)
         assert not re.search(r"guarantee|100%|sure success|only today|hurry", text), p
-        # the only script is the shared Kalpa tap feedback file (Akhil, 12 Dec 2026), never inline code
-        rest = re.sub(r'<script src="[^"]*tap\.js" defer></script>', "", h.replace('<script type="application/ld+json">', ""))
+        # the only scripts are the shared Kalpa tap feedback file (Akhil, 12 Dec 2026) and reviews.js (22 Dec 2026), never inline code
+        rest = re.sub(r'<script src="[^"]*(tap|reviews)\.js" defer></script>', "", h.replace('<script type="application/ld+json">', ""))
         assert "<script>" not in h and "<script " not in rest, p
         assert "default-src 'none'" in h
 
@@ -100,7 +100,7 @@ def test_dist_is_fresh_and_the_deployed_copy_matches(tmp_path):
     delivery line or the Telugu font. dist must equal a fresh build, and the site copy must equal dist byte for byte."""
     out, pages = S.build(tmp_path / "dist")
     site = ROOT / "00-hq" / "site" / "kits"
-    for p in pages + ["tap.css", "tap.js", *S.ICONS] + [f"fonts/{f.name}" for f in (out / "fonts").iterdir()]:
+    for p in pages + ["tap.css", "tap.js", "reviews.js", *S.ICONS] + [f"fonts/{f.name}" for f in (out / "fonts").iterdir()]:
         fresh = (out / p).read_bytes()
         assert (S.DIST / p).read_bytes() == fresh, f"{p}: dist is stale, run python3 03-kits/shop/build_shop.py"
         assert (site / p).read_bytes() == fresh, f"{p}: copy 03-kits/shop/dist/{p} to 00-hq/site/kits/{p}"
@@ -130,6 +130,12 @@ def test_tap_sweep_390_light_and_dark(site):
                     pg = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, color_scheme=scheme)
                     errs = []
                     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+                    # the shared site skin lives at /v2/ on the HQ site, not in dist (22 Dec 2026): serve it from 00-hq/site/v2
+                    pg.route("**/v2/*", lambda r: r.fulfill(path=str(ROOT / "00-hq" / "site" / "v2" / r.request.url.rsplit("/", 1)[1])))
+                    # This static server has no Netlify functions: answer the public reviews call the way reviews.mjs does
+                    # before any review exists (200, empty list), so the page is swept as a buyer sees it today.
+                    pg.route("**/reviews/api/**", lambda r: r.fulfill(status=200, content_type="application/json",
+                                                                       body='{"count":0,"average":null,"reviews":[]}'))
                     pg.goto(url + path.removesuffix("index.html"), wait_until="load")
                     wide = pg.evaluate("document.documentElement.scrollWidth")
                     bad += [f"[{scheme}] {path}: {x}" for x in TAP.sweep(pg) + errs]
@@ -317,3 +323,22 @@ def test_upsc_and_tax_planner_on_sale(site):
     assert "Hyderabad" in t and "12 lakh" in t
     llms = (site[0] / "llms.txt").read_text(encoding="utf-8")
     assert "UPSC CSE 2027" in llms and "Tax and SIP Planner" in llms
+
+
+def test_reviews_block_is_empty_hidden_and_honest(site):
+    """Verified buyer reviews (22 Dec 2026): each kit page, the tax planner and the home page (bundle) carry one hidden, empty
+    block that reviews.js fills only with reviews buyers agreed to show. No placeholder, no made-up review, no rating markup."""
+    for p in site[1]:
+        h = html(site, p)
+        assert h.count('data-reviews="') == 1, p
+        block = re.search(r'<section class="rv" id="reviews" data-reviews="kits/([a-z0-9-]+)" aria-labelledby="[^"]+" hidden>(.*?)</section>', h, re.S)
+        assert block, p
+        want = "bundle" if p == "index.html" else p.split("/")[0]
+        assert block.group(1) == want, p
+        assert '<p class="rv-sum"></p><ul class="rv-l"></ul>' in block.group(2), "starts empty"
+        assert "/reviews-policy" in block.group(2) and '<script src="' in h and 'reviews.js" defer></script>' in h
+        assert not re.search(r"aggregaterating|\u2605|★|be the first", h, re.I), p
+    js = (S.HERE / "reviews.js").read_text(encoding="utf-8")
+    assert "innerHTML" not in js and "insertAdjacentHTML" not in js and "textContent" in js
+    assert "if (!list.length) return;" in js, "zero shown reviews: the block stays hidden"
+    assert (site[0] / "reviews.js").read_bytes() == (S.HERE / "reviews.js").read_bytes()

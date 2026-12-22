@@ -159,6 +159,7 @@ def test_labels_complete():
     used |= {'live_title', 'live_none', 'live_off', 'live_fail'}                # picked by state in the 'check now' toast
     used = (used - {'st', 'load_', 'r_', 'm10_neg'}) | {'st0', 'st1', 'st2', 'st3', 'load_light', 'load_normal', 'load_intense'}
     used |= {f'r_{r}_{p}' for r in ('one', 'try', 'aloud', 'solve', 'timed', 'rev') for p in 'nd'} | {'r_fix_d'}   # t('r_' + role + '_n' / '_d'); the mistake day is named by m2_n
+    used = (used - {'begin_', 'gs_'}) | {f'begin_{k}' for k in ('today', 'monday', 'month')} | {f'gs_{k}' for k in ('unlock', 'syllabus', 'cal', 'first')}   # t('begin_' + choice), t('gs_' + step)
     used |= {f'm{i}_{p}' for i in range(1, 11) for p in 'ndw'} | {'m10_d_omr', 'm10_d_cbt', 'm10_neg0', 'm10_neg1'} | {f'mis_c{i}' for i in range(5)} | {f'mis_h{i}' for i in range(1, 5)}
     assert not [k for k in L['en'] if k.startswith('tip_')]      # t('st' + n), t('load_' + l), t('tip_' + n)
     assert used <= set(L["en"]), used - set(L["en"])
@@ -314,7 +315,7 @@ def test_backup_export_import_hostile_and_reset(site, browser, tmp_path):
     pg.get_by_role("button", name="More").click()
     pg.locator("input[type=file]").set_input_files(str(saved))
     expect(pg.locator("#toast")).to_contain_text("Backup loaded")
-    pg.get_by_role("button", name="Today").click()
+    pg.get_by_role("button", name="Today", exact=True).click()
     expect(pg.locator(".task.done")).to_have_count(1)
     ctx.close()
 
@@ -326,11 +327,11 @@ def test_language_and_theme_settings(site, browser):
     expect(pg.locator(".tab").nth(3)).to_have_text("ఇంకా")                     # opens in Telugu
     pg.locator(".tab").nth(3).click()
     pg.get_by_role("button", name="हिन्दी").click()
-    expect(pg.get_by_role("button", name="आज")).to_be_visible()
+    expect(pg.get_by_role("button", name="आज", exact=True)).to_be_visible()
     pg.get_by_role("button", name="తెలుగు").click()
     pg.get_by_role("button", name="డార్క్").click()
     assert pg.evaluate("document.documentElement.dataset.theme") == "dark"
-    pg.get_by_role("button", name="ఈరోజు").click()
+    pg.get_by_role("button", name="ఈరోజు", exact=True).click()
     expect(pg.locator(".task .tn").first).to_have_text(re.compile("[ఀ-౿]"))   # Telugu topic names
     assert pg.evaluate("document.documentElement.lang") == "te"
     ctx.close()
@@ -490,7 +491,7 @@ def test_no_official_date_ask_student_then_countdown_tentative(site, browser):
     expect(pg.locator(".big")).to_have_text("90")
     expect(pg.locator(".hero")).to_contain_text("(tentative)")
     pg.get_by_role("button", name="More").click(); pg.get_by_role("button", name="తెలుగు").click()
-    pg.get_by_role("button", name="ఈరోజు").click()
+    pg.get_by_role("button", name="ఈరోజు", exact=True).click()
     expect(pg.locator(".hero")).to_contain_text("(తాత్కాలికం)")
     ctx.close()
 
@@ -523,7 +524,7 @@ def test_gate_own_paper_day_overrides_official(site, browser):
     expect(pg.locator(".dates li").filter(has_text="–")).to_have_count(0)      # two differently worded CS days: no window row
     pg.locator(".card").filter(has_text="My exam date").get_by_role("button").first.click()
     pg.locator("#dlg").get_by_label("My exam date").fill("2027-02-14"); pg.get_by_role("button", name="Save date").click()
-    pg.get_by_role("button", name="Today").click()
+    pg.get_by_role("button", name="Today", exact=True).click()
     expect(pg.locator(".big")).to_have_text("72")
     expect(pg.locator(".hero")).to_contain_text("(your date)")
     ctx.close()
@@ -1280,3 +1281,62 @@ def test_practice_paper_group4(site, browser):
         expect(pg.locator(".mock")).to_have_count(1)
         assert not pg.errors; ctx.close()
 
+
+def test_fresh_start_getting_started_and_subject_badge(site, browser, tmp_path):
+    """Planner upgrades (22 Dec 2026): choose the start day (today, next Monday, the 1st of next month), a "Getting started"
+    card that ticks only true steps, and an earned badge on a finished subject that goes away when a topic is unticked."""
+    _, url = site
+    for scheme in ("light", "dark"):
+        ctx, pg = phone(browser, scheme)
+        pg.goto(url + "gate-2027-cs/")
+        for _ in range(3):
+            pg.locator(".welcome .btn.primary").click()
+        starts = pg.locator(".starts button")                                     # pinned clock: Friday 4 Dec 2026
+        expect(starts).to_have_count(3)
+        expect(starts.nth(0)).to_contain_text("4 Dec"); expect(starts.nth(0)).to_have_attribute("aria-pressed", "true")   # today stays the default
+        expect(starts.nth(1)).to_contain_text("Next Monday"); expect(starts.nth(1)).to_contain_text("7 Dec")
+        expect(starts.nth(2)).to_contain_text("The 1st of next month"); expect(starts.nth(2)).to_contain_text("1 Jan")
+        starts.nth(1).click()
+        expect(pg.locator(".starts button").nth(1)).to_have_attribute("aria-pressed", "true")
+        expect(pg.locator(".welcome")).to_contain_text("Your plan starts on")
+        no_sideways(pg)
+        pg.get_by_role("button", name="Start studying").click()
+        expect(pg.locator("#app")).to_contain_text("Fresh start on"); expect(pg.locator(".task")).to_have_count(0)
+        gs = pg.locator(".gs")
+        expect(gs).to_contain_text("2 of 4 done"); expect(gs.locator("li.ok")).to_have_count(2)
+        expect(gs).to_contain_text("Kit unlocked"); expect(gs).to_contain_text("Syllabus loaded (")
+        bad = [x for x in TAP.sweep(pg)]; assert not bad, bad; no_sideways(pg)
+        pg.get_by_role("button", name="More").click()                             # the calendar starts on the chosen day
+        expect(pg.locator("#app")).to_contain_text("Reminders start on")
+        with pg.expect_download() as dl:
+            pg.get_by_role("button", name="Add to my calendar").click()
+        f = tmp_path / f"r-{scheme}.ics"; dl.value.save_as(f)
+        assert parse_ics(f.read_bytes().decode("utf-8"))[0]["DTSTART"] == "20261207T070000"
+        pg.get_by_role("button", name="Today", exact=True).click()
+        expect(gs).to_contain_text("3 of 4 done")
+        pg.get_by_role("button", name="Start today instead").click()
+        expect(pg.locator(".task")).to_have_count(2)
+        pg.locator(".task").first.click(); pg.wait_for_timeout(400)
+        expect(pg.locator(".gs")).to_have_count(0)                                 # every step done: the card goes
+        pg.get_by_role("button", name="Progress", exact=True).click()             # the badge: earned, then taken back
+        pg.locator(".subj summary").first.click()
+        sels = pg.locator(".subj").first.locator("select")
+        expect(sels.first).to_be_visible()                                      # topics are added on the toggle event
+        for i in range(sels.count()):
+            sels.nth(i).select_option("2")
+        b = pg.locator(".subj").first.locator(".badge")
+        expect(b).to_have_count(1); expect(b).to_contain_text("Subject complete")
+        assert "subject complete" in b.get_attribute("aria-label")
+        sels.nth(0).select_option("0")
+        expect(b).to_have_count(0)
+        assert not pg.errors, pg.errors
+        ctx.close()
+    ctx, pg = phone(browser); start(pg, url)                                       # closing the card keeps it closed
+    pg.get_by_role("button", name="Hide getting started").click()
+    expect(pg.locator(".gs")).to_have_count(0); pg.reload(); expect(pg.locator(".gs")).to_have_count(0)
+    ctx.close()
+    ctx, pg = phone(browser); start(pg, url)                                       # Telugu words for the new parts
+    pg.get_by_role("button", name="More").click(); pg.get_by_role("button", name="తెలుగు").click()
+    expect(pg.locator(".starts")).to_contain_text("వచ్చే సోమవారం")
+    pg.locator("nav button").first.click(); expect(pg.locator(".gs")).to_contain_text("మొదలుపెట్టడం")
+    ctx.close()

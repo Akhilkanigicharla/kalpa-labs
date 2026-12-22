@@ -1,0 +1,59 @@
+{
+  "title": "తెలంగాణ ఆవిర్భావం",
+  "aspect": "9:16",
+  "style": "atlas",
+  "scenes": [
+    {
+      "duration": 4,
+      "view": {
+        "from": "India",
+        "to": "Andhra Pradesh"
+      },
+      "card": {
+        "text": "2 జూన్ 2014: కొత్త రాష్ట్రం",
+        "at": 0.5
+      },
+      "subtitle": "2014 వరకు తెలంగాణ ఆంధ్రప్రదేశ్ లో భాగంగా ఉండేది."
+    },
+    {
+      "duration": 4.5,
+      "view": "Telangana",
+      "highlight": [
+        {
+          "region": "Telangana",
+          "at": 0.6
+        }
+      ],
+      "pins": [
+        {
+          "place": "Hyderabad, IND",
+          "label": "హైదరాబాద్",
+          "at": 1.6
+        }
+      ],
+      "stamp": {
+        "text": "2014",
+        "small": "June 2",
+        "at": 2.4
+      },
+      "subtitle": "జూన్ 2న తెలంగాణ భారతదేశంలో 29వ రాష్ట్రంగా ఏర్పడింది."
+    },
+    {
+      "duration": 4,
+      "view": "Telangana",
+      "highlight": [
+        {
+          "region": "Telangana",
+          "at": 0
+        }
+      ],
+      "number": {
+        "value": "33",
+        "label": "districts today",
+        "at": 0.4
+      },
+      "subtitle": "ఇప్పుడు తెలంగాణలో 33 జిల్లాలు ఉన్నాయి."
+    }
+  ],
+  "credit": "Sources: Wikipedia; Business Standard, 17 Feb 2019"
+}

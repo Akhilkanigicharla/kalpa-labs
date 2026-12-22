@@ -1,0 +1,164 @@
+# Kalpa company brain (22 Dec 2026, Akhil: "assign a brain like agent run it on Oracle server which solely purpose is to
+# make money and run company ... use all free open source"). Code + docs: 00-hq/brain/. No Claude anywhere.
+# Pull requests: offline tests; a dry run on the real repo data that asks the free models once and sends nothing; and the
+#   no-quota fallback: the local Qwen3-4B model on this runner's CPU must return a valid plan with every hosted key removed.
+# Run workflow / merge to main: installs or updates the brain on the SECOND Oracle server (never the gold-bot server) over SSH.
+#   Needs ORACLE_SSH_KEY, host = input or variable N8N_ORACLE_HOST, GH_DISPATCH_TOKEN already on the server (/etc/kalpa/gh_token).
+name: brain
+on:
+  pull_request:
+    paths: ["00-hq/brain/**", ".github/workflows/brain.yml"]
+  push:
+    branches: [main]
+    paths: ["00-hq/brain/**", ".github/workflows/brain.yml"]
+  workflow_dispatch:
+    inputs:
+      action: { description: "install | local-model | status | restart | stop", default: "status" }
+      host: { description: "Server IP (empty = variable BRAIN_HOST, else N8N_ORACLE_HOST)", default: "" }
+permissions: { contents: read, actions: read, pull-requests: read, checks: read }
+concurrency:
+  group: brain-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Offline tests
+        run: |
+          python3 00-hq/brain/test_brain.py
+          (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
+          bash -n 00-hq/brain/install.sh && bash -n 00-hq/brain/local_model.sh
+          python3 00-hq/tools/test_no_claude_runtime.py
+      - name: Dry run on the real repo (free models; writes nothing, sends nothing)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CEO_CHAT_ID: "1"
+          BRAIN_STATE_DIR: ${{ runner.temp }}/brain
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          python3 00-hq/brain/brain.py tick --force --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); p=d['plan']; print('plan by', p['model'], '| top', [t['id'] for t in p['top']], '| run', [r['workflow'] for r in p['run']])" "$BRAIN_STATE_DIR/state.json" | tee -a "$GITHUB_STEP_SUMMARY"
+
+  local-model:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: { path: ~/.cache/llama.cpp, key: brain-qwen3-4b-q4km }
+      - name: Start the local model (llama.cpp on CPU, 127.0.0.1 only)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash 00-hq/brain/local_model.sh ci
+      - name: Plan with NO hosted model keys (local model only)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CEO_CHAT_ID: "1"
+          BRAIN_STATE_DIR: ${{ runner.temp }}/brain-local
+          KL_LOCAL_URL: http://127.0.0.1:8088
+          KL_LOCAL_KEY: local
+        run: |
+          start=$(date +%s)
+          python3 00-hq/brain/brain.py plan --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "seconds: $(( $(date +%s) - start ))" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -c "
+          import json, sys
+          p = json.load(open(sys.argv[1]))['plan']
+          print('plan by', p['model'], '| top', [t['id'] for t in p['top']])
+          sys.exit(0 if p['model'] == 'local' and p['top'] else 1)" "$BRAIN_STATE_DIR/state.json"
+
+  deploy:
+    if: github.event_name != 'pull_request' && (inputs.host != '' || vars.BRAIN_HOST != '' || vars.N8N_ORACLE_HOST != '')
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      HOST: ${{ inputs.host || vars.BRAIN_HOST || vars.N8N_ORACLE_HOST }}
+      OLD: ${{ vars.N8N_ORACLE_HOST }}
+      GOLD: ${{ vars.ORACLE_HOST }}
+      U: ${{ vars.ORACLE_USER || 'ubuntu' }}
+      ACTION: ${{ inputs.action || 'install' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Never the gold-bot server
+        run: |
+          [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
+          [ "$HOST" != "$GOLD" ] || { echo "::error::that is the gold-bot server (ORACLE_HOST); refusing"; exit 1; }
+          [[ "$ACTION" =~ ^(install|local-model|status|restart|stop)$ ]] || { echo "::error::unknown action $ACTION"; exit 1; }
+      - name: SSH key
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
+        run: |
+          [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; exit 1; }
+      - name: Install or update
+        if: env.ACTION == 'install'
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_BRAIN_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+          TOK: ${{ secrets.GH_DISPATCH_TOKEN || secrets.CF_GH_TOKEN }}
+        run: |
+          set -euo pipefail
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
+          ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-brain'
+          scp "${O[@]}" 00-hq/brain/{brain.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
+          ssh "${O[@]}" "$U@$HOST" 'rm -rf ~/kalpa-brain/serverless && mkdir -p ~/kalpa-brain/serverless'
+          scp -r "${O[@]}" 00-hq/brain/serverless/tgcloud "$U@$HOST:~/kalpa-brain/serverless/"
+          if [ -n "$TOK" ]; then  # same token file the on-time timer uses; over SSH stdin, never echoed
+            printf '%s' "$TOK" | ssh "${O[@]}" "$U@$HOST" 'sudo install -d -m 700 /etc/kalpa && sudo sh -c "[ -s /etc/kalpa/gh_token ] || { umask 077; cat > /etc/kalpa/gh_token; }"'
+          fi
+          # brain.env: model keys + Telegram settings; keeps the local-model lines local_model.sh wrote; values never printed
+          for k in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY SAMBANOVA_API_KEY CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TGCLOUD_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID; do
+            v="${!k:-}"; [ -n "$v" ] && printf '%s=%s\n' "$k" "$v"
+          done | ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "umask 077; install -d -m 700 /etc/kalpa; t=\$(mktemp); cat > \$t; grep -E \"^KL_LOCAL_(URL|KEY)=\" /etc/kalpa/brain.env >> \$t 2>/dev/null || true; install -m 600 \$t /etc/kalpa/brain.env; rm -f \$t"'
+          ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-brain/install.sh'
+          # one brain only: when it moves to its own server (BRAIN_HOST, e.g. the Ampere A1), stop the copy on the n8n box
+          if [ -n "$OLD" ] && [ "$OLD" != "$HOST" ] && [ "$OLD" != "$GOLD" ]; then
+            ssh-keyscan -T 20 "$OLD" >> ~/.ssh/known_hosts 2>/dev/null || true
+            ssh "${O[@]}" "$U@$OLD" 'sudo systemctl disable --now kalpa-brain.service 2>/dev/null; echo "old copy on the n8n box: $(systemctl is-active kalpa-brain.service 2>/dev/null)"' || true
+          fi
+      - uses: actions/setup-node@v4
+        if: env.ACTION == 'install'
+        with: { node-version: "22" }
+      - name: Telegram Serverless front (only when TGCLOUD_BRAIN_TOKEN is saved)
+        if: env.ACTION == 'install'
+        env: { TGCLOUD_TOKEN: "${{ secrets.TGCLOUD_BRAIN_TOKEN }}" }
+        working-directory: 00-hq/brain/serverless
+        run: |
+          [ -n "$TGCLOUD_TOKEN" ] || { echo "no TGCLOUD_BRAIN_TOKEN: the brain reads the Kalpa bot directly (shared with the marketing autopilot)"; exit 0; }
+          mkdir -p .tgcloud
+          npx -y @tgcloud/cli@0.3.0 push --force
+          npx -y @tgcloud/cli@0.3.0 webhook
+      - name: Local model (Ampere A1 only; refuses a box under 6 GB RAM)
+        if: env.ACTION == 'local-model'
+        run: |
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30)
+          scp "${O[@]}" 00-hq/brain/local_model.sh "$U@$HOST:~/kalpa-brain/" 2>/dev/null || { ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-brain'; scp "${O[@]}" 00-hq/brain/local_model.sh "$U@$HOST:~/kalpa-brain/"; }
+          ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-brain/local_model.sh install'
+      - name: Restart or stop
+        if: env.ACTION == 'restart' || env.ACTION == 'stop'
+        run: ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" "sudo systemctl $ACTION kalpa-brain.service"
+      - name: Status
+        run: |
+          ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" \
+            'free -m | head -2; systemctl is-active kalpa-brain.service; systemctl show kalpa-brain.service -p MemoryCurrent; sudo journalctl -u kalpa-brain -n 25 --no-pager -o cat | cut -c1-220'
+      - if: always()
+        run: rm -f ~/.ssh/oracle

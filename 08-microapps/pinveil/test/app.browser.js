@@ -7,12 +7,23 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
+const jsQR = require("jsqr");
 
 const ROOT = path.resolve(__dirname, "..");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff": "font/woff", ".png": "image/png" };
+// The relay function's real core, with an in-memory store, answers /api/relay like Netlify does on the company site.
+async function relayRoute(q, r) {
+  const { relay } = await import("../../../00-hq/site/netlify/functions/_pinveil/relay.mjs");
+  const m = relayRoute.m || (relayRoute.m = new Map());
+  const store = { async get(k) { return m.has(k) ? JSON.parse(m.get(k)) : null; }, async setJSON(k, v) { m.set(k, JSON.stringify(v)); } };
+  let body = ""; for await (const ch of q) body += ch;
+  const res = await relay(new Request("http://local" + q.url, { method: q.method, headers: q.headers, body: q.method === "POST" ? body : undefined }), { ip: "127.0.0.1:" + q.socket.remotePort, store });  // each browser page is its own visitor, as on the real site
+  r.writeHead(res.status, Object.fromEntries(res.headers)); r.end(await res.text());
+}
 function serve() {
   return new Promise((res) => {
     const s = http.createServer((q, r) => {
+      if (q.url.startsWith("/api/relay")) return void relayRoute(q, r);
       let u = decodeURIComponent(q.url.split("?")[0].split("#")[0]);
       if (u === "/") u = "/index.html"; else if (!path.extname(u)) u += ".html";
       const p = path.join(ROOT, u);
@@ -92,9 +103,37 @@ test("390 px, light + dark: layout, tap sizes and all three modes work like a cu
         await page.locator("#pad .pv-key[data-slot]").nth(slot).tap();
       }
       await waitMsg(page, /Unlocked/);
-      // the in-page simulated phone showed the same labels
-      assert.ok(await page.isVisible("#phone .pv-phone-grid"));
+      // the in-page phone view and the second window both end on "Done" and stop showing numbers
+      await page.waitForFunction(() => /Done/.test(document.querySelector("#phone .pv-phone-info").textContent));
+      await phone.waitForFunction(() => /Done/.test(document.querySelector(".pv-phone-info").textContent));
       await phone.close();
+
+      // 2d. A real second phone: scan the QR code, open the link in its own browser, unlock from its labels
+      await page.tap("#tryAgain");
+      await page.tap('[data-mode="shuffle"]'); await page.tap('[data-mode="veil"]');  // a fresh pairing
+      await page.waitForSelector("#pairQr svg");
+      const px = await page.evaluate(async () => {
+        const svg = document.querySelector("#pairQr svg"), img = new Image(), c = document.createElement("canvas");
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
+        await img.decode(); c.width = c.height = 600;
+        const x = c.getContext("2d"); x.imageSmoothingEnabled = false; x.drawImage(img, 0, 0, 600, 600);
+        return Array.from(x.getImageData(0, 0, 600, 600).data);
+      });
+      const link = jsQR(new Uint8ClampedArray(px), 600, 600).data;
+      assert.match(link, /\/phone#r=[0-9a-f]{32}&k=[A-Za-z0-9_-]{43}$/);
+      const phoneCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, hasTouch: true, isMobile: true });
+      const realPhone = await phoneCtx.newPage();
+      realPhone.on("pageerror", (e) => problems.push("phone: " + e));
+      await realPhone.goto(link);
+      assert.strictEqual(new URL(realPhone.url()).hash, "", "the key is wiped from the phone's address bar");
+      for (let n = 0; n < 4; n++) {
+        await realPhone.waitForFunction((n) => document.querySelector(".pv-phone-info").textContent.includes(n + " of 4"), n, { timeout: 15000 });
+        const cells = await realPhone.$$eval(".pv-phone-cell:not(.fn)", (cs) => cs.map((c) => c.textContent));
+        await page.locator("#pad .pv-key[data-slot]").nth(cells.indexOf("1590"[n])).tap();
+      }
+      await waitMsg(page, /Unlocked/);
+      await realPhone.waitForFunction(() => /Done/.test(document.querySelector(".pv-phone-info").textContent));
+      await phoneCtx.close();
 
       assert.deepStrictEqual(problems, [], scheme + " console/CSP errors");
       await ctx.close();

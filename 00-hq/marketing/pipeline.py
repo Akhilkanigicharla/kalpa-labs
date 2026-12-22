@@ -57,7 +57,7 @@ def score(text: str, cfg: dict) -> dict:
     """Lens: the 10-point brand-voice rubric (skills/brand-voice.md). Returns {score, checks: [(name, ok, why)]}."""
     t = (text or "").strip()
     low = t.lower()
-    sentences = [s for s in re.split(r"(?<=[.!?])\s+|\n+", t) if re.search(r"\w", s)]
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+|(?<=[।॥])\s*|\n+", t) if re.search(r"\w", s)]  # । ends a Hindi sentence
     words = re.findall(r"[\w'’-]+", t)
     avg = len(words) / max(len(sentences), 1)
     comp = compliance.check(t, setup=cfg.get("setup", "salon"), cfg=cfg)

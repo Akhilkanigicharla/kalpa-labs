@@ -161,3 +161,7 @@ label.switch input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:
 /* 404 page (A328) */
 .nf{max-width:32rem;margin:0 auto;padding:max(48px,env(safe-area-inset-top)) 16px 48px}
 .nf .btn{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+
+/* Parent line and legal links (launch-exposure rows 1, 2 and 17, 22 Dec 2026) */
+.kfoot{max-width:640px;margin:32px auto 24px;padding:0 20px;font-size:14px;line-height:1.5;color:var(--muted,inherit)}
+.kfoot a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}

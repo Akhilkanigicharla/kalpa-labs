@@ -45,9 +45,16 @@
    "text": "GATE CS · Design of control unit: 3 memory tricks from the syllabus\n\n1. Design of control unit\n   Hardwired control makes the control signals with gates, flip-flops, a decoder and a step counter. Each signal is a Boolean function of the opcode, the step count and the flags. It is fast and hard to change, and is the usual choice in RISC processors. Compare it with microprogrammed control (the next topic): speed against ease of change.\n\n2. Design of control unit\n   Control signals come from a control memory: one control word (microinstruction) per step, and one word can start several micro-operations. Horizontal: one bit per signal, wide words, no decoding. Vertical: signals encoded in fields, narrow words, decoders needed, slower. A field of m signals with at most one on needs ⌈log₂(m + 1)⌉ bits. Easy to change, slower than hardwired.\n\n3. Memory interfacing and hierarchy\n   Faster means smaller and dearer: registers, cache, main memory, disk. If the cache is checked first (hierarchical access): average time = hit rate × cache time + (1 − hit rate) × (cache time + memory time). If both are tried together (simultaneous access): hit rate × cache time + (1 − hit rate) × memory time. Read which one the question means.\n\nSave this post for revision. #GATE #GATECSE",
    "image": null,
    "problems": [],
-   "status": "approved",
+   "status": "posted",
    "tries": 1,
-   "results": {},
+   "results": {
+    "telegram": {
+     "ok": true,
+     "at": "2026-12-19T20:33:39.799072+00:00",
+     "id": 4,
+     "url": "https://t.me/kalpalabs/4"
+    }
+   },
    "card": 124,
    "made_at": "2026-12-17T15:01:36.004160+00:00",
    "asked_at": "2026-12-17T15:01:39.350738+00:00",

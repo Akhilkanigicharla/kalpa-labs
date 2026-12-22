@@ -1,0 +1,61 @@
+{
+ "items": [
+  {
+   "id": "20261224-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-24T03:00:00+00:00",
+   "text": "హైదరాబాద్‌లో పరీక్షల కోసం చదవడం కష్టంగా ఉందా?\n\n1. మీ సిలబస్‌ను చిన్న భాగాలుగా విభజించండి.\n2. ప్రతిరోజూ ఒక నిర్దిష్ట సమయం కేటాయించండి.\n3. Kalpa Kits ట్రాకర్‌తో మీ పురోగతిని గుర్తించండి.\n\nఇది తెలుగు, ఇంగ్లీష్, హిందీలో లభిస్తుంది.\n\nStruggling to keep up with exam prep in Hyderabad?\n\n1. Break your syllabus into small daily topics.\n2. Set aside a fixed time to study each day.\n3. Use the Kalpa Kits tracker to mark what you finish.\n\nIt is available in Telugu, English, and Hindi.\n\n#Hyderabad #ExamPrep #StudyTracker\nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "legal: 1. P0 · L1 · MISSING: Legal name, address, email, phone in footer · Rule: E-Commerce rules require platform identity on the website/app · Fix: Ensure the website linked has full identity disclosures. (Checked against SITE-WIDE block: no site-wide identity block present in the post itself, but linked URL must comply)."
+   ],
+   "status": "legal_hold",
+   "tries": 3,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-22T19:37:01.272433+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.5-flash-lite",
+    "state": "blocked",
+    "notes": "1. P0 · L1 · MISSING: Legal name, address, email, phone in footer · Rule: E-Commerce rules require platform identity on the website/app · Fix: Ensure the website linked has full identity disclosures. (Checked against SITE-WIDE block: no site-wide identity block present in the post itself, but linked URL must comply)."
+   }
+  },
+  {
+   "id": "20261224-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-24T14:00:00+00:00",
+   "text": "పరీక్షల కోసం చదువుతున్నారా? కల్ప కిట్స్ ఉచిత అధ్యయన ట్రాకర్ ఉపయోగించవచ్చు. ఇది తెలుగు, ఇంగ్లీష్ మరియు హిందీలో ఉంది. రాష్ట్రం మరియు కేంద్ర పరీక్షల కోసం ఇది ఉపయోగపడుతుంది.\n\n1. ట్రాకర్ తెరవండి.\n2. మీ పరీక్ష పేరు ఎంచుకోండి.\n3. ఈరోజు చదివిన అంశాన్ని నమోదు చేయండి.\n\nహైదరాబాద్‌లో ఉన్నవారికి ఇది ఉపయోగకరంగా ఉంటుంది.\n\nAre you preparing for exams? You can use the free exam study tracker from Kalpa Kits. It is available in Telugu, English and Hindi. It helps for state and central exams.\n\n1. Open the tracker.\n2. Choose your exam name.\n3. Mark what you studied today.\n\nIt is useful for people in Hyderabad.\n\n#Hyderabad #StudyTracker #Exams\nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 2,
+   "results": {},
+   "card": 207,
+   "made_at": "2026-12-22T07:05:04.513255+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.8-flash",
+    "state": "clear",
+    "notes": ""
+   },
+   "asked_at": "2026-12-22T07:05:45.777675+00:00"
+  }
+ ]
+}

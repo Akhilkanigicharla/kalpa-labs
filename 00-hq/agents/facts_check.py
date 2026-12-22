@@ -107,7 +107,12 @@ def scan(root=ROOT):
         ctx = read_context(t.get("read"), root, MAX_CONTEXT_CAP) + "\n" + t.get("title", "") + "\n" + t.get("details", "")
         body = open(os.path.join(kdir, f), encoding="utf-8").read()
         body = body.split("\n", 3)[-1] if body.startswith("# ") else body  # skip the runner's header lines
-        rows.append({"id": tid, "owner": t.get("owner", "?"), "status": t.get("status", "?"), "issues": check(body, ctx, root)})
+        if t.get("status") == "rejected":   # dropped drafts are not used anywhere (22 Dec 2026: they still counted as problems)
+            continue
+        issues = check(body, ctx, root)
+        if t.get("world") == "b7":   # market prices in Trading Lab research are data, not sale prices (b7 is never sold)
+            issues = [i for i in issues if not i.startswith("price ")]
+        rows.append({"id": tid, "owner": t.get("owner", "?"), "status": t.get("status", "?"), "issues": issues})
     return rows
 
 

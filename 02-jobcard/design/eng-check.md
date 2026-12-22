@@ -1,6 +1,6 @@
 # Engineering checks: jobcard
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (143) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (145) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py jobcard --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -41,7 +41,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py jobcard --md`; the rest
 | Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
 | Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path, private storage buckets) | PASS | 7 SQL file(s) checked |
 
-## All 143 items (fill: done / not relevant + why / missing + roadmap id)
+## All 145 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -188,6 +188,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py jobcard --md`; the rest
 | 141 | XXE file read | manual |
 | 142 | WebSocket hijacking (CWE-1385) | manual |
 | 143 | Unicode username takeover (Spotify, 2013) | manual |
+| 144 | Nothing Internal in a Deploy | manual |
+| 145 | Clone Test | manual |
 
 ## A242 engine flow: store-review watcher (`00-hq/agent-engine/flows/b2-review-watcher.json`, 20 Nov 2026)
 | Check | Status |

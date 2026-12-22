@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>You're invited · Tab Lifeboat</title>
+<meta name="description" content="A friend invited you to Tab Lifeboat: save every tab and tab group in one click and share them on WhatsApp. Free.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/tab-lifeboat/lantern.css">
+</head>
+<body>
+<main>
+  <section class="card" aria-labelledby="title" id="card">
+    <p class="brand"><span class="mark" aria-hidden="true">⛵</span><span>Tab Lifeboat</span></p>
+    <h1 id="title" tabindex="-1" data-i18n="invited">You're invited</h1>
+    <p data-i18n="inviteIntro">Your friend invited you to Tab Lifeboat: save every tab and tab group in one click, share them on WhatsApp. Free. With this code you get 7 extra days of Pro.</p>
+
+    <div id="code-box" class="code" hidden>
+      <span class="lbl" data-i18n="yourCode">Your invite code</span>
+      <b id="code"></b>
+      <button id="copy" type="button" data-i18n="copyCode">Copy code</button>
+    </div>
+    <p id="bad" class="status bad" role="status" hidden data-i18n="missingCode">This invite link is missing its code. Ask your friend to send it again. You can still add Tab Lifeboat for free.</p>
+
+    <!-- shown while we check whether Tab Lifeboat is in this browser (at most 1.5 seconds) -->
+    <div id="checking" aria-hidden="true"><span class="sk btn"></span></div>
+
+    <div id="has-ext" hidden>
+      <div class="row"><button id="use" type="button" class="p wide" data-i18n="useInvite">Use my invite</button></div>
+    </div>
+    <div id="no-ext" hidden>
+      <div class="row"><a id="store" class="btn p wide" href="https://chromewebstore.google.com/detail/tab-lifeboat/kkdmhgljkdoclnifiegbiaklgjmnbfcc" target="_blank" rel="noopener noreferrer" data-i18n="addFree">Add to Chrome, free</a></div>
+      <p id="after" class="note" data-i18n-rich="afterInvite">After you add it, come back to this page and tap <b>Use my invite</b>. The button shows up here by itself.</p>
+    </div>
+    <p id="result" class="status" role="status" hidden></p>
+
+    <p class="small"><span data-i18n="privacyInvite">No account needed. Your tabs stay on your computer. Questions:</span> <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p>
+  </section>
+</main>
+<script src="/tab-lifeboat/i18n-langs.js" defer></script>
+<script src="/tab-lifeboat/i18n.js" defer></script>
+<script src="/tab-lifeboat/ext.js" defer></script>
+<script src="./invite.js" defer></script>
+<link rel="stylesheet" href="/tap.css">
+<script src="/tap.js" defer></script>
+</body>
+</html>

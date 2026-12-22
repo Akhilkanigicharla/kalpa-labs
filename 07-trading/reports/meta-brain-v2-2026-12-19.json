@@ -1,0 +1,1864 @@
+{
+ "periods": {
+  "2017 to 21 Oct 2024 (out of sample)": [
+   "2017-01-01",
+   "2024-10-22 15:44:00"
+  ],
+  "2017-2020": [
+   "2017-01-01",
+   "2021-01-01"
+  ],
+  "2021 to 21 Oct 2024": [
+   "2021-01-01",
+   "2024-10-22 15:44:00"
+  ],
+  "Gold Reaper's live weeks": [
+   "2024-10-22 15:44:00",
+   "2100-01-01"
+  ],
+  "2017 on": [
+   "2017-01-01",
+   "2100-01-01"
+  ]
+ },
+ "embargo_days": 5,
+ "caps": {
+  "max_per_hour": 4,
+  "max_same_side": 3
+ },
+ "variants": {
+  "v1.8": {
+   "2017 to 21 Oct 2024 (out of sample)": {
+    "trades": 10213,
+    "win": 0.243,
+    "avg_r": 0.074,
+    "usd": 8162.0,
+    "usd_per_trade": 0.8,
+    "pf": 1.13,
+    "usd_stress": 4062.0,
+    "pf_stress": 1.06,
+    "avg_win": 28.15,
+    "avg_loss": -7.96,
+    "max_dd": 2987.0,
+    "avg_risk_usd": 10.54,
+    "max_dd_pct": 25.1,
+    "trades_per_day": 5.02,
+    "usd_stress_per_trade": 0.4
+   },
+   "2017-2020": {
+    "trades": 5002,
+    "win": 0.257,
+    "avg_r": 0.018,
+    "usd": 4729.0,
+    "usd_per_trade": 0.95,
+    "pf": 1.15,
+    "usd_stress": 2273.0,
+    "pf_stress": 1.07,
+    "avg_win": 27.68,
+    "avg_loss": -8.31,
+    "max_dd": 2987.0,
+    "avg_risk_usd": 11.13,
+    "max_dd_pct": 25.1,
+    "trades_per_day": 4.8,
+    "usd_stress_per_trade": 0.45
+   },
+   "2021 to 21 Oct 2024": {
+    "trades": 5211,
+    "win": 0.229,
+    "avg_r": 0.128,
+    "usd": 3433.0,
+    "usd_per_trade": 0.66,
+    "pf": 1.11,
+    "usd_stress": 1789.0,
+    "pf_stress": 1.06,
+    "avg_win": 28.67,
+    "avg_loss": -7.64,
+    "max_dd": 2090.0,
+    "avg_risk_usd": 9.97,
+    "max_dd_pct": 19.6,
+    "trades_per_day": 5.25,
+    "usd_stress_per_trade": 0.34
+   },
+   "Gold Reaper's live weeks": {
+    "trades": 1845,
+    "win": 0.272,
+    "avg_r": 0.286,
+    "usd": 5456.0,
+    "usd_per_trade": 2.96,
+    "pf": 1.33,
+    "usd_stress": 5050.0,
+    "pf_stress": 1.3,
+    "avg_win": 43.81,
+    "avg_loss": -12.27,
+    "max_dd": 2770.0,
+    "avg_risk_usd": 16.08,
+    "max_dd_pct": 21.3,
+    "trades_per_day": 3.32,
+    "usd_stress_per_trade": 2.74
+   },
+   "2017 on": {
+    "trades": 12058,
+    "win": 0.247,
+    "avg_r": 0.107,
+    "usd": 13618.0,
+    "usd_per_trade": 1.13,
+    "pf": 1.17,
+    "usd_stress": 9111.0,
+    "pf_stress": 1.11,
+    "avg_win": 30.79,
+    "avg_loss": -8.6,
+    "max_dd": 2987.0,
+    "avg_risk_usd": 11.38,
+    "max_dd_pct": 25.1,
+    "trades_per_day": 4.65,
+    "usd_stress_per_trade": 0.76
+   },
+   "years": {
+    "2016": 885.0,
+    "2017": 1627.0,
+    "2018": -2223.0,
+    "2019": 1149.0,
+    "2020": 4177.0,
+    "2021": -644.0,
+    "2022": 1723.0,
+    "2023": 1864.0,
+    "2024": 1546.0,
+    "2025": 1151.0,
+    "2026": 3249.0
+   },
+   "quarters": [],
+   "per_setup_oos": {
+    "Donchian H1": {
+     "trades": 1107,
+     "usd": 324.0
+    },
+    "Donchian H4": {
+     "trades": 151,
+     "usd": 644.0
+    },
+    "Donchian M30": {
+     "trades": 1914,
+     "usd": 470.0
+    },
+    "MSNR fresh_v long H12": {
+     "trades": 283,
+     "usd": 1152.0
+    },
+    "News drift": {
+     "trades": 73,
+     "usd": 639.0
+    },
+    "Order block strong": {
+     "trades": 127,
+     "usd": 591.0
+    },
+    "Pullback M15": {
+     "trades": 2035,
+     "usd": 1324.0
+    },
+    "Pullback M5": {
+     "trades": 2901,
+     "usd": 533.0
+    },
+    "Volume profile H1": {
+     "trades": 591,
+     "usd": 435.0
+    },
+    "Williams breakout": {
+     "trades": 1031,
+     "usd": 2051.0
+    }
+   }
+  },
+  "v1.8 + weighted logistic brain": {
+   "2017 to 21 Oct 2024 (out of sample)": {
+    "trades": 2810,
+    "win": 0.252,
+    "avg_r": -0.017,
+    "usd": 1802.0,
+    "usd_per_trade": 0.64,
+    "pf": 1.09,
+    "usd_stress": 492.0,
+    "pf_stress": 1.02,
+    "avg_win": 30.98,
+    "avg_loss": -9.58,
+    "max_dd": 1220.0,
+    "avg_risk_usd": 12.81,
+    "max_dd_pct": 10.9,
+    "trades_per_day": 1.38,
+    "usd_stress_per_trade": 0.18
+   },
+   "2017-2020": {
+    "trades": 1314,
+    "win": 0.267,
+    "avg_r": -0.128,
+    "usd": 932.0,
+    "usd_per_trade": 0.71,
+    "pf": 1.1,
+    "usd_stress": 199.0,
+    "pf_stress": 1.02,
+    "avg_win": 28.84,
+    "avg_loss": -9.54,
+    "max_dd": 1025.0,
+    "avg_risk_usd": 13.19,
+    "max_dd_pct": 10.0,
+    "trades_per_day": 1.27,
+    "usd_stress_per_trade": 0.15
+   },
+   "2021 to 21 Oct 2024": {
+    "trades": 1496,
+    "win": 0.239,
+    "avg_r": 0.08,
+    "usd": 869.0,
+    "usd_per_trade": 0.58,
+    "pf": 1.08,
+    "usd_stress": 293.0,
+    "pf_stress": 1.03,
+    "avg_win": 33.09,
+    "avg_loss": -9.61,
+    "max_dd": 1096.0,
+    "avg_risk_usd": 12.47,
+    "max_dd_pct": 10.7,
+    "trades_per_day": 1.51,
+    "usd_stress_per_trade": 0.2
+   },
+   "Gold Reaper's live weeks": {
+    "trades": 458,
+    "win": 0.338,
+    "avg_r": 0.278,
+    "usd": 2204.0,
+    "usd_per_trade": 4.81,
+    "pf": 1.52,
+    "usd_stress": 2091.0,
+    "pf_stress": 1.48,
+    "avg_win": 41.66,
+    "avg_loss": -14.04,
+    "max_dd": 594.0,
+    "avg_risk_usd": 18.67,
+    "max_dd_pct": 4.7,
+    "trades_per_day": 0.83,
+    "usd_stress_per_trade": 4.57
+   },
+   "2017 on": {
+    "trades": 3268,
+    "win": 0.264,
+    "avg_r": 0.024,
+    "usd": 4005.0,
+    "usd_per_trade": 1.23,
+    "pf": 1.16,
+    "usd_stress": 2583.0,
+    "pf_stress": 1.1,
+    "avg_win": 32.9,
+    "avg_loss": -10.14,
+    "max_dd": 1220.0,
+    "avg_risk_usd": 13.63,
+    "max_dd_pct": 10.9,
+    "trades_per_day": 1.26,
+    "usd_stress_per_trade": 0.79
+   },
+   "years": {
+    "2016": 436.0,
+    "2017": 257.0,
+    "2018": -869.0,
+    "2019": 360.0,
+    "2020": 1184.0,
+    "2021": -557.0,
+    "2022": 756.0,
+    "2023": 69.0,
+    "2024": 1148.0,
+    "2025": 1801.0,
+    "2026": -144.0
+   },
+   "quarters": [
+    {
+     "quarter": "2017-01-01",
+     "train": 1283,
+     "test": 318,
+     "kept": 82
+    },
+    {
+     "quarter": "2017-04-01",
+     "train": 1609,
+     "test": 260,
+     "kept": 72
+    },
+    {
+     "quarter": "2017-07-01",
+     "train": 1885,
+     "test": 347,
+     "kept": 188
+    },
+    {
+     "quarter": "2017-10-01",
+     "train": 2221,
+     "test": 263,
+     "kept": 137
+    },
+    {
+     "quarter": "2018-01-01",
+     "train": 2488,
+     "test": 393,
+     "kept": 111
+    },
+    {
+     "quarter": "2018-04-01",
+     "train": 2880,
+     "test": 292,
+     "kept": 131
+    },
+    {
+     "quarter": "2018-07-01",
+     "train": 3169,
+     "test": 317,
+     "kept": 98
+    },
+    {
+     "quarter": "2018-10-01",
+     "train": 3487,
+     "test": 335,
+     "kept": 139
+    },
+    {
+     "quarter": "2019-01-01",
+     "train": 3830,
+     "test": 266,
+     "kept": 23
+    },
+    {
+     "quarter": "2019-04-01",
+     "train": 4087,
+     "test": 272,
+     "kept": 36
+    },
+    {
+     "quarter": "2019-07-01",
+     "train": 4375,
+     "test": 349,
+     "kept": 66
+    },
+    {
+     "quarter": "2019-10-01",
+     "train": 4711,
+     "test": 278,
+     "kept": 124
+    },
+    {
+     "quarter": "2020-01-01",
+     "train": 4992,
+     "test": 306,
+     "kept": 105
+    },
+    {
+     "quarter": "2020-04-01",
+     "train": 5306,
+     "test": 386,
+     "kept": 168
+    },
+    {
+     "quarter": "2020-07-01",
+     "train": 5692,
+     "test": 312,
+     "kept": 117
+    },
+    {
+     "quarter": "2020-10-01",
+     "train": 5980,
+     "test": 356,
+     "kept": 174
+    },
+    {
+     "quarter": "2021-01-01",
+     "train": 6353,
+     "test": 319,
+     "kept": 89
+    },
+    {
+     "quarter": "2021-04-01",
+     "train": 6674,
+     "test": 300,
+     "kept": 110
+    },
+    {
+     "quarter": "2021-07-01",
+     "train": 6968,
+     "test": 323,
+     "kept": 140
+    },
+    {
+     "quarter": "2021-10-01",
+     "train": 7281,
+     "test": 380,
+     "kept": 203
+    },
+    {
+     "quarter": "2022-01-01",
+     "train": 7640,
+     "test": 323,
+     "kept": 174
+    },
+    {
+     "quarter": "2022-04-01",
+     "train": 7974,
+     "test": 376,
+     "kept": 167
+    },
+    {
+     "quarter": "2022-07-01",
+     "train": 8367,
+     "test": 324,
+     "kept": 78
+    },
+    {
+     "quarter": "2022-10-01",
+     "train": 8685,
+     "test": 336,
+     "kept": 143
+    },
+    {
+     "quarter": "2023-01-01",
+     "train": 9043,
+     "test": 359,
+     "kept": 177
+    },
+    {
+     "quarter": "2023-04-01",
+     "train": 9385,
+     "test": 374,
+     "kept": 138
+    },
+    {
+     "quarter": "2023-07-01",
+     "train": 9760,
+     "test": 347,
+     "kept": 123
+    },
+    {
+     "quarter": "2023-10-01",
+     "train": 10109,
+     "test": 283,
+     "kept": 71
+    },
+    {
+     "quarter": "2024-01-01",
+     "train": 10395,
+     "test": 386,
+     "kept": 188
+    },
+    {
+     "quarter": "2024-04-01",
+     "train": 10784,
+     "test": 354,
+     "kept": 119
+    },
+    {
+     "quarter": "2024-07-01",
+     "train": 11117,
+     "test": 385,
+     "kept": 188
+    },
+    {
+     "quarter": "2024-10-01",
+     "train": 11523,
+     "test": 307,
+     "kept": 124
+    },
+    {
+     "quarter": "2025-01-01",
+     "train": 11825,
+     "test": 352,
+     "kept": 179
+    },
+    {
+     "quarter": "2025-04-01",
+     "train": 12184,
+     "test": 444,
+     "kept": 106
+    },
+    {
+     "quarter": "2025-07-01",
+     "train": 12608,
+     "test": 365,
+     "kept": 184
+    },
+    {
+     "quarter": "2025-10-01",
+     "train": 12985,
+     "test": 273,
+     "kept": 73
+    },
+    {
+     "quarter": "2026-01-01",
+     "train": 13251,
+     "test": 258,
+     "kept": 17
+    },
+    {
+     "quarter": "2026-04-01",
+     "train": 13530,
+     "test": 353,
+     "kept": 153
+    },
+    {
+     "quarter": "2026-07-01",
+     "train": 13880,
+     "test": 382,
+     "kept": 159
+    },
+    {
+     "quarter": "2026-10-01",
+     "train": 14262,
+     "test": 283,
+     "kept": 143
+    }
+   ],
+   "per_setup_oos": {
+    "Donchian H1": {
+     "trades": 148,
+     "usd": -5.0
+    },
+    "Donchian H4": {
+     "trades": 112,
+     "usd": 577.0
+    },
+    "Donchian M30": {
+     "trades": 482,
+     "usd": -372.0
+    },
+    "MSNR fresh_v long H12": {
+     "trades": 103,
+     "usd": 611.0
+    },
+    "News drift": {
+     "trades": 25,
+     "usd": 264.0
+    },
+    "Order block strong": {
+     "trades": 79,
+     "usd": -85.0
+    },
+    "Pullback M15": {
+     "trades": 573,
+     "usd": -84.0
+    },
+    "Pullback M5": {
+     "trades": 624,
+     "usd": -124.0
+    },
+    "Volume profile H1": {
+     "trades": 270,
+     "usd": 198.0
+    },
+    "Williams breakout": {
+     "trades": 394,
+     "usd": 822.0
+    }
+   }
+  },
+  "v1.8 + LightGBM return brain": {
+   "2017 to 21 Oct 2024 (out of sample)": {
+    "trades": 1637,
+    "win": 0.363,
+    "avg_r": 0.047,
+    "usd": 2111.0,
+    "usd_per_trade": 1.29,
+    "pf": 1.14,
+    "usd_stress": 1222.0,
+    "pf_stress": 1.08,
+    "avg_win": 28.3,
+    "avg_loss": -14.14,
+    "max_dd": 1287.0,
+    "avg_risk_usd": 17.66,
+    "max_dd_pct": 10.2,
+    "trades_per_day": 0.81,
+    "usd_stress_per_trade": 0.75
+   },
+   "2017-2020": {
+    "trades": 949,
+    "win": 0.383,
+    "avg_r": 0.101,
+    "usd": 2450.0,
+    "usd_per_trade": 2.58,
+    "pf": 1.31,
+    "usd_stress": 1831.0,
+    "pf_stress": 1.22,
+    "avg_win": 28.87,
+    "avg_loss": -13.7,
+    "max_dd": 579.0,
+    "avg_risk_usd": 17.67,
+    "max_dd_pct": 5.2,
+    "trades_per_day": 0.91,
+    "usd_stress_per_trade": 1.93
+   },
+   "2021 to 21 Oct 2024": {
+    "trades": 688,
+    "win": 0.337,
+    "avg_r": -0.027,
+    "usd": -339.0,
+    "usd_per_trade": -0.49,
+    "pf": 0.95,
+    "usd_stress": -610.0,
+    "pf_stress": 0.91,
+    "avg_win": 27.42,
+    "avg_loss": -14.69,
+    "max_dd": 1287.0,
+    "avg_risk_usd": 17.64,
+    "max_dd_pct": 12.6,
+    "trades_per_day": 0.7,
+    "usd_stress_per_trade": -0.89
+   },
+   "Gold Reaper's live weeks": {
+    "trades": 295,
+    "win": 0.475,
+    "avg_r": 0.584,
+    "usd": 1886.0,
+    "usd_per_trade": 6.39,
+    "pf": 1.52,
+    "usd_stress": 1821.0,
+    "pf_stress": 1.5,
+    "avg_win": 39.47,
+    "avg_loss": -23.48,
+    "max_dd": 352.0,
+    "avg_risk_usd": 28.56,
+    "max_dd_pct": 3.2,
+    "trades_per_day": 0.54,
+    "usd_stress_per_trade": 6.17
+   },
+   "2017 on": {
+    "trades": 1932,
+    "win": 0.38,
+    "avg_r": 0.129,
+    "usd": 3998.0,
+    "usd_per_trade": 2.07,
+    "pf": 1.22,
+    "usd_stress": 3043.0,
+    "pf_stress": 1.16,
+    "avg_win": 30.43,
+    "avg_loss": -15.35,
+    "max_dd": 1287.0,
+    "avg_risk_usd": 19.32,
+    "max_dd_pct": 10.2,
+    "trades_per_day": 0.75,
+    "usd_stress_per_trade": 1.58
+   },
+   "years": {
+    "2016": 471.0,
+    "2017": 1037.0,
+    "2018": -46.0,
+    "2019": 220.0,
+    "2020": 1240.0,
+    "2021": -40.0,
+    "2022": -187.0,
+    "2023": -20.0,
+    "2024": 38.0,
+    "2025": 1068.0,
+    "2026": 689.0
+   },
+   "quarters": [
+    {
+     "quarter": "2017-01-01",
+     "train": 1283,
+     "test": 318,
+     "kept": 27
+    },
+    {
+     "quarter": "2017-04-01",
+     "train": 1609,
+     "test": 260,
+     "kept": 42
+    },
+    {
+     "quarter": "2017-07-01",
+     "train": 1885,
+     "test": 347,
+     "kept": 113
+    },
+    {
+     "quarter": "2017-10-01",
+     "train": 2221,
+     "test": 263,
+     "kept": 127
+    },
+    {
+     "quarter": "2018-01-01",
+     "train": 2488,
+     "test": 393,
+     "kept": 128
+    },
+    {
+     "quarter": "2018-04-01",
+     "train": 2880,
+     "test": 292,
+     "kept": 102
+    },
+    {
+     "quarter": "2018-07-01",
+     "train": 3169,
+     "test": 317,
+     "kept": 124
+    },
+    {
+     "quarter": "2018-10-01",
+     "train": 3487,
+     "test": 335,
+     "kept": 85
+    },
+    {
+     "quarter": "2019-01-01",
+     "train": 3830,
+     "test": 266,
+     "kept": 45
+    },
+    {
+     "quarter": "2019-04-01",
+     "train": 4087,
+     "test": 272,
+     "kept": 60
+    },
+    {
+     "quarter": "2019-07-01",
+     "train": 4375,
+     "test": 349,
+     "kept": 68
+    },
+    {
+     "quarter": "2019-10-01",
+     "train": 4711,
+     "test": 278,
+     "kept": 76
+    },
+    {
+     "quarter": "2020-01-01",
+     "train": 4992,
+     "test": 306,
+     "kept": 37
+    },
+    {
+     "quarter": "2020-04-01",
+     "train": 5306,
+     "test": 386,
+     "kept": 70
+    },
+    {
+     "quarter": "2020-07-01",
+     "train": 5692,
+     "test": 312,
+     "kept": 68
+    },
+    {
+     "quarter": "2020-10-01",
+     "train": 5980,
+     "test": 356,
+     "kept": 64
+    },
+    {
+     "quarter": "2021-01-01",
+     "train": 6353,
+     "test": 319,
+     "kept": 44
+    },
+    {
+     "quarter": "2021-04-01",
+     "train": 6674,
+     "test": 300,
+     "kept": 41
+    },
+    {
+     "quarter": "2021-07-01",
+     "train": 6968,
+     "test": 323,
+     "kept": 68
+    },
+    {
+     "quarter": "2021-10-01",
+     "train": 7281,
+     "test": 380,
+     "kept": 47
+    },
+    {
+     "quarter": "2022-01-01",
+     "train": 7640,
+     "test": 323,
+     "kept": 66
+    },
+    {
+     "quarter": "2022-04-01",
+     "train": 7974,
+     "test": 376,
+     "kept": 54
+    },
+    {
+     "quarter": "2022-07-01",
+     "train": 8367,
+     "test": 324,
+     "kept": 48
+    },
+    {
+     "quarter": "2022-10-01",
+     "train": 8685,
+     "test": 336,
+     "kept": 24
+    },
+    {
+     "quarter": "2023-01-01",
+     "train": 9043,
+     "test": 359,
+     "kept": 63
+    },
+    {
+     "quarter": "2023-04-01",
+     "train": 9385,
+     "test": 374,
+     "kept": 40
+    },
+    {
+     "quarter": "2023-07-01",
+     "train": 9760,
+     "test": 347,
+     "kept": 165
+    },
+    {
+     "quarter": "2023-10-01",
+     "train": 10109,
+     "test": 283,
+     "kept": 32
+    },
+    {
+     "quarter": "2024-01-01",
+     "train": 10395,
+     "test": 386,
+     "kept": 47
+    },
+    {
+     "quarter": "2024-04-01",
+     "train": 10784,
+     "test": 354,
+     "kept": 34
+    },
+    {
+     "quarter": "2024-07-01",
+     "train": 11117,
+     "test": 385,
+     "kept": 43
+    },
+    {
+     "quarter": "2024-10-01",
+     "train": 11523,
+     "test": 307,
+     "kept": 21
+    },
+    {
+     "quarter": "2025-01-01",
+     "train": 11825,
+     "test": 352,
+     "kept": 35
+    },
+    {
+     "quarter": "2025-04-01",
+     "train": 12184,
+     "test": 444,
+     "kept": 95
+    },
+    {
+     "quarter": "2025-07-01",
+     "train": 12608,
+     "test": 365,
+     "kept": 100
+    },
+    {
+     "quarter": "2025-10-01",
+     "train": 12985,
+     "test": 273,
+     "kept": 56
+    },
+    {
+     "quarter": "2026-01-01",
+     "train": 13251,
+     "test": 258,
+     "kept": 74
+    },
+    {
+     "quarter": "2026-04-01",
+     "train": 13530,
+     "test": 353,
+     "kept": 106
+    },
+    {
+     "quarter": "2026-07-01",
+     "train": 13880,
+     "test": 382,
+     "kept": 75
+    },
+    {
+     "quarter": "2026-10-01",
+     "train": 14262,
+     "test": 283,
+     "kept": 66
+    }
+   ],
+   "per_setup_oos": {
+    "Donchian H1": {
+     "trades": 233,
+     "usd": -428.0
+    },
+    "Donchian H4": {
+     "trades": 85,
+     "usd": 666.0
+    },
+    "Donchian M30": {
+     "trades": 391,
+     "usd": -101.0
+    },
+    "MSNR fresh_v long H12": {
+     "trades": 117,
+     "usd": 330.0
+    },
+    "News drift": {
+     "trades": 19,
+     "usd": 43.0
+    },
+    "Order block strong": {
+     "trades": 9,
+     "usd": 218.0
+    },
+    "Pullback M15": {
+     "trades": 105,
+     "usd": 81.0
+    },
+    "Pullback M5": {
+     "trades": 27,
+     "usd": -7.0
+    },
+    "Volume profile H1": {
+     "trades": 239,
+     "usd": 335.0
+    },
+    "Williams breakout": {
+     "trades": 412,
+     "usd": 974.0
+    }
+   }
+  },
+  "All strategies + weighted logistic brain": {
+   "2017 to 21 Oct 2024 (out of sample)": {
+    "trades": 4318,
+    "win": 0.328,
+    "avg_r": 0.004,
+    "usd": 2105.0,
+    "usd_per_trade": 0.49,
+    "pf": 1.08,
+    "usd_stress": 352.0,
+    "pf_stress": 1.01,
+    "avg_win": 19.38,
+    "avg_loss": -8.74,
+    "max_dd": 1612.0,
+    "avg_risk_usd": 12.85,
+    "max_dd_pct": 15.2,
+    "trades_per_day": 2.12,
+    "usd_stress_per_trade": 0.08
+   },
+   "2017-2020": {
+    "trades": 2170,
+    "win": 0.343,
+    "avg_r": -0.041,
+    "usd": 1104.0,
+    "usd_per_trade": 0.51,
+    "pf": 1.09,
+    "usd_stress": 64.0,
+    "pf_stress": 1.01,
+    "avg_win": 17.72,
+    "avg_loss": -8.47,
+    "max_dd": 1612.0,
+    "avg_risk_usd": 13.12,
+    "max_dd_pct": 15.2,
+    "trades_per_day": 2.08,
+    "usd_stress_per_trade": 0.03
+   },
+   "2021 to 21 Oct 2024": {
+    "trades": 2148,
+    "win": 0.313,
+    "avg_r": 0.049,
+    "usd": 1001.0,
+    "usd_per_trade": 0.47,
+    "pf": 1.08,
+    "usd_stress": 288.0,
+    "pf_stress": 1.02,
+    "avg_win": 21.21,
+    "avg_loss": -9.0,
+    "max_dd": 957.0,
+    "avg_risk_usd": 12.58,
+    "max_dd_pct": 9.4,
+    "trades_per_day": 2.17,
+    "usd_stress_per_trade": 0.13
+   },
+   "Gold Reaper's live weeks": {
+    "trades": 816,
+    "win": 0.382,
+    "avg_r": 0.327,
+    "usd": 2795.0,
+    "usd_per_trade": 3.43,
+    "pf": 1.46,
+    "usd_stress": 2612.0,
+    "pf_stress": 1.42,
+    "avg_win": 28.41,
+    "avg_loss": -12.04,
+    "max_dd": 816.0,
+    "avg_risk_usd": 19.03,
+    "max_dd_pct": 6.5,
+    "trades_per_day": 1.46,
+    "usd_stress_per_trade": 3.2
+   },
+   "2017 on": {
+    "trades": 5134,
+    "win": 0.337,
+    "avg_r": 0.055,
+    "usd": 4900.0,
+    "usd_per_trade": 0.95,
+    "pf": 1.16,
+    "usd_stress": 2964.0,
+    "pf_stress": 1.09,
+    "avg_win": 21.01,
+    "avg_loss": -9.23,
+    "max_dd": 1612.0,
+    "avg_risk_usd": 13.83,
+    "max_dd_pct": 15.2,
+    "trades_per_day": 1.98,
+    "usd_stress_per_trade": 0.58
+   },
+   "years": {
+    "2016": 104.0,
+    "2017": 442.0,
+    "2018": -1071.0,
+    "2019": 19.0,
+    "2020": 1714.0,
+    "2021": -372.0,
+    "2022": 363.0,
+    "2023": 247.0,
+    "2024": 922.0,
+    "2025": 2046.0,
+    "2026": 591.0
+   },
+   "quarters": [
+    {
+     "quarter": "2017-01-01",
+     "train": 3444,
+     "test": 1015,
+     "kept": 342
+    },
+    {
+     "quarter": "2017-04-01",
+     "train": 4474,
+     "test": 797,
+     "kept": 118
+    },
+    {
+     "quarter": "2017-07-01",
+     "train": 5284,
+     "test": 964,
+     "kept": 398
+    },
+    {
+     "quarter": "2017-10-01",
+     "train": 6233,
+     "test": 875,
+     "kept": 208
+    },
+    {
+     "quarter": "2018-01-01",
+     "train": 7099,
+     "test": 984,
+     "kept": 177
+    },
+    {
+     "quarter": "2018-04-01",
+     "train": 8091,
+     "test": 849,
+     "kept": 286
+    },
+    {
+     "quarter": "2018-07-01",
+     "train": 8921,
+     "test": 889,
+     "kept": 194
+    },
+    {
+     "quarter": "2018-10-01",
+     "train": 9835,
+     "test": 888,
+     "kept": 191
+    },
+    {
+     "quarter": "2019-01-01",
+     "train": 10728,
+     "test": 832,
+     "kept": 25
+    },
+    {
+     "quarter": "2019-04-01",
+     "train": 11544,
+     "test": 790,
+     "kept": 56
+    },
+    {
+     "quarter": "2019-07-01",
+     "train": 12381,
+     "test": 887,
+     "kept": 124
+    },
+    {
+     "quarter": "2019-10-01",
+     "train": 13229,
+     "test": 817,
+     "kept": 193
+    },
+    {
+     "quarter": "2020-01-01",
+     "train": 14058,
+     "test": 924,
+     "kept": 244
+    },
+    {
+     "quarter": "2020-04-01",
+     "train": 14999,
+     "test": 954,
+     "kept": 306
+    },
+    {
+     "quarter": "2020-07-01",
+     "train": 15955,
+     "test": 976,
+     "kept": 192
+    },
+    {
+     "quarter": "2020-10-01",
+     "train": 16893,
+     "test": 922,
+     "kept": 283
+    },
+    {
+     "quarter": "2021-01-01",
+     "train": 17843,
+     "test": 908,
+     "kept": 145
+    },
+    {
+     "quarter": "2021-04-01",
+     "train": 18732,
+     "test": 839,
+     "kept": 167
+    },
+    {
+     "quarter": "2021-07-01",
+     "train": 19587,
+     "test": 814,
+     "kept": 201
+    },
+    {
+     "quarter": "2021-10-01",
+     "train": 20376,
+     "test": 944,
+     "kept": 339
+    },
+    {
+     "quarter": "2022-01-01",
+     "train": 21290,
+     "test": 906,
+     "kept": 312
+    },
+    {
+     "quarter": "2022-04-01",
+     "train": 22223,
+     "test": 925,
+     "kept": 227
+    },
+    {
+     "quarter": "2022-07-01",
+     "train": 23162,
+     "test": 967,
+     "kept": 154
+    },
+    {
+     "quarter": "2022-10-01",
+     "train": 24099,
+     "test": 939,
+     "kept": 235
+    },
+    {
+     "quarter": "2023-01-01",
+     "train": 25094,
+     "test": 1021,
+     "kept": 258
+    },
+    {
+     "quarter": "2023-04-01",
+     "train": 26092,
+     "test": 877,
+     "kept": 223
+    },
+    {
+     "quarter": "2023-07-01",
+     "train": 26954,
+     "test": 913,
+     "kept": 184
+    },
+    {
+     "quarter": "2023-10-01",
+     "train": 27846,
+     "test": 857,
+     "kept": 131
+    },
+    {
+     "quarter": "2024-01-01",
+     "train": 28736,
+     "test": 848,
+     "kept": 294
+    },
+    {
+     "quarter": "2024-04-01",
+     "train": 29597,
+     "test": 918,
+     "kept": 201
+    },
+    {
+     "quarter": "2024-07-01",
+     "train": 30488,
+     "test": 1009,
+     "kept": 270
+    },
+    {
+     "quarter": "2024-10-01",
+     "train": 31518,
+     "test": 974,
+     "kept": 222
+    },
+    {
+     "quarter": "2025-01-01",
+     "train": 32495,
+     "test": 1028,
+     "kept": 324
+    },
+    {
+     "quarter": "2025-04-01",
+     "train": 33500,
+     "test": 1010,
+     "kept": 148
+    },
+    {
+     "quarter": "2025-07-01",
+     "train": 34519,
+     "test": 952,
+     "kept": 309
+    },
+    {
+     "quarter": "2025-10-01",
+     "train": 35474,
+     "test": 939,
+     "kept": 132
+    },
+    {
+     "quarter": "2026-01-01",
+     "train": 36423,
+     "test": 782,
+     "kept": 53
+    },
+    {
+     "quarter": "2026-04-01",
+     "train": 37216,
+     "test": 891,
+     "kept": 402
+    },
+    {
+     "quarter": "2026-07-01",
+     "train": 38114,
+     "test": 1006,
+     "kept": 397
+    },
+    {
+     "quarter": "2026-10-01",
+     "train": 39121,
+     "test": 802,
+     "kept": 297
+    }
+   ],
+   "per_setup_oos": {
+    "Asia drift": {
+     "trades": 577,
+     "usd": -118.0
+    },
+    "Asian range": {
+     "trades": 260,
+     "usd": 27.0
+    },
+    "Donchian H1": {
+     "trades": 133,
+     "usd": -163.0
+    },
+    "Donchian H4": {
+     "trades": 126,
+     "usd": 685.0
+    },
+    "Donchian M30": {
+     "trades": 417,
+     "usd": 87.0
+    },
+    "Intraday momentum": {
+     "trades": 33,
+     "usd": 69.0
+    },
+    "KalpaGRStyle": {
+     "trades": 397,
+     "usd": -161.0
+    },
+    "London range": {
+     "trades": 259,
+     "usd": 341.0
+    },
+    "MSNR fresh_v long H12": {
+     "trades": 120,
+     "usd": 748.0
+    },
+    "News drift": {
+     "trades": 27,
+     "usd": 357.0
+    },
+    "Order block strong": {
+     "trades": 71,
+     "usd": 190.0
+    },
+    "Prior-day break": {
+     "trades": 125,
+     "usd": -189.0
+    },
+    "Pullback M15": {
+     "trades": 600,
+     "usd": -621.0
+    },
+    "Pullback M5": {
+     "trades": 528,
+     "usd": 69.0
+    },
+    "Volume profile H1": {
+     "trades": 269,
+     "usd": 28.0
+    },
+    "Williams breakout": {
+     "trades": 376,
+     "usd": 753.0
+    }
+   }
+  },
+  "All strategies + LightGBM return brain": {
+   "2017 to 21 Oct 2024 (out of sample)": {
+    "trades": 3592,
+    "win": 0.415,
+    "avg_r": 0.03,
+    "usd": 1819.0,
+    "usd_per_trade": 0.51,
+    "pf": 1.12,
+    "usd_stress": 405.0,
+    "pf_stress": 1.03,
+    "avg_win": 11.42,
+    "avg_loss": -7.22,
+    "max_dd": 724.0,
+    "avg_risk_usd": 13.64,
+    "max_dd_pct": 6.0,
+    "trades_per_day": 1.78,
+    "usd_stress_per_trade": 0.11
+   },
+   "2017-2020": {
+    "trades": 2356,
+    "win": 0.413,
+    "avg_r": 0.031,
+    "usd": 1542.0,
+    "usd_per_trade": 0.65,
+    "pf": 1.17,
+    "usd_stress": 506.0,
+    "pf_stress": 1.05,
+    "avg_win": 10.81,
+    "avg_loss": -6.48,
+    "max_dd": 522.0,
+    "avg_risk_usd": 13.72,
+    "max_dd_pct": 4.9,
+    "trades_per_day": 2.26,
+    "usd_stress_per_trade": 0.21
+   },
+   "2021 to 21 Oct 2024": {
+    "trades": 1236,
+    "win": 0.418,
+    "avg_r": 0.028,
+    "usd": 276.0,
+    "usd_per_trade": 0.22,
+    "pf": 1.04,
+    "usd_stress": -101.0,
+    "pf_stress": 0.98,
+    "avg_win": 12.57,
+    "avg_loss": -8.66,
+    "max_dd": 724.0,
+    "avg_risk_usd": 13.5,
+    "max_dd_pct": 6.9,
+    "trades_per_day": 1.27,
+    "usd_stress_per_trade": -0.08
+   },
+   "Gold Reaper's live weeks": {
+    "trades": 653,
+    "win": 0.538,
+    "avg_r": 0.144,
+    "usd": 1636.0,
+    "usd_per_trade": 2.51,
+    "pf": 1.37,
+    "usd_stress": 1502.0,
+    "pf_stress": 1.33,
+    "avg_win": 17.28,
+    "avg_loss": -14.67,
+    "max_dd": 305.0,
+    "avg_risk_usd": 24.45,
+    "max_dd_pct": 2.7,
+    "trades_per_day": 1.18,
+    "usd_stress_per_trade": 2.3
+   },
+   "2017 on": {
+    "trades": 4245,
+    "win": 0.433,
+    "avg_r": 0.047,
+    "usd": 3455.0,
+    "usd_per_trade": 0.81,
+    "pf": 1.18,
+    "usd_stress": 1908.0,
+    "pf_stress": 1.09,
+    "avg_win": 12.54,
+    "avg_loss": -8.16,
+    "max_dd": 724.0,
+    "avg_risk_usd": 15.3,
+    "max_dd_pct": 6.0,
+    "trades_per_day": 1.64,
+    "usd_stress_per_trade": 0.45
+   },
+   "years": {
+    "2016": 131.0,
+    "2017": 770.0,
+    "2018": -129.0,
+    "2019": 365.0,
+    "2020": 536.0,
+    "2021": 290.0,
+    "2022": 45.0,
+    "2023": 103.0,
+    "2024": -168.0,
+    "2025": 742.0,
+    "2026": 900.0
+   },
+   "quarters": [
+    {
+     "quarter": "2017-01-01",
+     "train": 3444,
+     "test": 1015,
+     "kept": 257
+    },
+    {
+     "quarter": "2017-04-01",
+     "train": 4474,
+     "test": 797,
+     "kept": 258
+    },
+    {
+     "quarter": "2017-07-01",
+     "train": 5284,
+     "test": 964,
+     "kept": 447
+    },
+    {
+     "quarter": "2017-10-01",
+     "train": 6233,
+     "test": 875,
+     "kept": 408
+    },
+    {
+     "quarter": "2018-01-01",
+     "train": 7099,
+     "test": 984,
+     "kept": 189
+    },
+    {
+     "quarter": "2018-04-01",
+     "train": 8091,
+     "test": 849,
+     "kept": 366
+    },
+    {
+     "quarter": "2018-07-01",
+     "train": 8921,
+     "test": 889,
+     "kept": 234
+    },
+    {
+     "quarter": "2018-10-01",
+     "train": 9835,
+     "test": 888,
+     "kept": 197
+    },
+    {
+     "quarter": "2019-01-01",
+     "train": 10728,
+     "test": 832,
+     "kept": 147
+    },
+    {
+     "quarter": "2019-04-01",
+     "train": 11544,
+     "test": 790,
+     "kept": 280
+    },
+    {
+     "quarter": "2019-07-01",
+     "train": 12381,
+     "test": 887,
+     "kept": 193
+    },
+    {
+     "quarter": "2019-10-01",
+     "train": 13229,
+     "test": 817,
+     "kept": 147
+    },
+    {
+     "quarter": "2020-01-01",
+     "train": 14058,
+     "test": 924,
+     "kept": 139
+    },
+    {
+     "quarter": "2020-04-01",
+     "train": 14999,
+     "test": 954,
+     "kept": 275
+    },
+    {
+     "quarter": "2020-07-01",
+     "train": 15955,
+     "test": 976,
+     "kept": 336
+    },
+    {
+     "quarter": "2020-10-01",
+     "train": 16893,
+     "test": 922,
+     "kept": 70
+    },
+    {
+     "quarter": "2021-01-01",
+     "train": 17843,
+     "test": 908,
+     "kept": 58
+    },
+    {
+     "quarter": "2021-04-01",
+     "train": 18732,
+     "test": 839,
+     "kept": 163
+    },
+    {
+     "quarter": "2021-07-01",
+     "train": 19587,
+     "test": 814,
+     "kept": 148
+    },
+    {
+     "quarter": "2021-10-01",
+     "train": 20376,
+     "test": 944,
+     "kept": 183
+    },
+    {
+     "quarter": "2022-01-01",
+     "train": 21290,
+     "test": 906,
+     "kept": 116
+    },
+    {
+     "quarter": "2022-04-01",
+     "train": 22223,
+     "test": 925,
+     "kept": 108
+    },
+    {
+     "quarter": "2022-07-01",
+     "train": 23162,
+     "test": 967,
+     "kept": 155
+    },
+    {
+     "quarter": "2022-10-01",
+     "train": 24099,
+     "test": 939,
+     "kept": 41
+    },
+    {
+     "quarter": "2023-01-01",
+     "train": 25094,
+     "test": 1021,
+     "kept": 207
+    },
+    {
+     "quarter": "2023-04-01",
+     "train": 26092,
+     "test": 877,
+     "kept": 114
+    },
+    {
+     "quarter": "2023-07-01",
+     "train": 26954,
+     "test": 913,
+     "kept": 478
+    },
+    {
+     "quarter": "2023-10-01",
+     "train": 27846,
+     "test": 857,
+     "kept": 35
+    },
+    {
+     "quarter": "2024-01-01",
+     "train": 28736,
+     "test": 848,
+     "kept": 55
+    },
+    {
+     "quarter": "2024-04-01",
+     "train": 29597,
+     "test": 918,
+     "kept": 88
+    },
+    {
+     "quarter": "2024-07-01",
+     "train": 30488,
+     "test": 1009,
+     "kept": 101
+    },
+    {
+     "quarter": "2024-10-01",
+     "train": 31518,
+     "test": 974,
+     "kept": 30
+    },
+    {
+     "quarter": "2025-01-01",
+     "train": 32495,
+     "test": 1028,
+     "kept": 58
+    },
+    {
+     "quarter": "2025-04-01",
+     "train": 33500,
+     "test": 1010,
+     "kept": 133
+    },
+    {
+     "quarter": "2025-07-01",
+     "train": 34519,
+     "test": 952,
+     "kept": 192
+    },
+    {
+     "quarter": "2025-10-01",
+     "train": 35474,
+     "test": 939,
+     "kept": 127
+    },
+    {
+     "quarter": "2026-01-01",
+     "train": 36423,
+     "test": 782,
+     "kept": 151
+    },
+    {
+     "quarter": "2026-04-01",
+     "train": 37216,
+     "test": 891,
+     "kept": 472
+    },
+    {
+     "quarter": "2026-07-01",
+     "train": 38114,
+     "test": 1006,
+     "kept": 327
+    },
+    {
+     "quarter": "2026-10-01",
+     "train": 39121,
+     "test": 802,
+     "kept": 264
+    }
+   ],
+   "per_setup_oos": {
+    "Asia drift": {
+     "trades": 482,
+     "usd": -198.0
+    },
+    "Asian range": {
+     "trades": 195,
+     "usd": 201.0
+    },
+    "Donchian H1": {
+     "trades": 125,
+     "usd": 16.0
+    },
+    "Donchian H4": {
+     "trades": 54,
+     "usd": 263.0
+    },
+    "Donchian M30": {
+     "trades": 305,
+     "usd": 156.0
+    },
+    "Intraday momentum": {
+     "trades": 205,
+     "usd": -20.0
+    },
+    "KalpaGRStyle": {
+     "trades": 1431,
+     "usd": 79.0
+    },
+    "London range": {
+     "trades": 117,
+     "usd": 180.0
+    },
+    "MSNR fresh_v long H12": {
+     "trades": 62,
+     "usd": 369.0
+    },
+    "News drift": {
+     "trades": 16,
+     "usd": 4.0
+    },
+    "Order block strong": {
+     "trades": 9,
+     "usd": 170.0
+    },
+    "Prior-day break": {
+     "trades": 179,
+     "usd": -17.0
+    },
+    "Pullback M15": {
+     "trades": 13,
+     "usd": 19.0
+    },
+    "Pullback M5": {
+     "trades": 6,
+     "usd": -18.0
+    },
+    "Volume profile H1": {
+     "trades": 142,
+     "usd": -266.0
+    },
+    "Williams breakout": {
+     "trades": 251,
+     "usd": 881.0
+    }
+   }
+  }
+ },
+ "skip_stats": {
+  "v1.8 + weighted logistic brain": {
+   "candidates": 13236,
+   "kept": 5017,
+   "kept_r_stress": 0.0251,
+   "skipped_r_stress": 0.1007,
+   "per_setup_kept_share": {
+    "Donchian H1": 0.316,
+    "Donchian H4": 0.798,
+    "Donchian M30": 0.386,
+    "MSNR fresh_v long H12": 0.496,
+    "News drift": 0.46,
+    "Order block strong": 0.665,
+    "Pullback M15": 0.366,
+    "Pullback M5": 0.298,
+    "Volume profile H1": 0.544,
+    "Williams breakout": 0.473
+   }
+  },
+  "v1.8 + LightGBM return brain": {
+   "candidates": 13236,
+   "kept": 2680,
+   "kept_r_stress": 0.1364,
+   "skipped_r_stress": 0.0557,
+   "per_setup_kept_share": {
+    "Donchian H1": 0.344,
+    "Donchian H4": 0.627,
+    "Donchian M30": 0.281,
+    "MSNR fresh_v long H12": 0.472,
+    "News drift": 0.36,
+    "Order block strong": 0.108,
+    "Pullback M15": 0.059,
+    "Pullback M5": 0.012,
+    "Volume profile H1": 0.469,
+    "Williams breakout": 0.457
+   }
+  },
+  "All strategies + weighted logistic brain": {
+   "candidates": 36432,
+   "kept": 8962,
+   "kept_r_stress": 0.0107,
+   "skipped_r_stress": 0.0149,
+   "per_setup_kept_share": {
+    "Asia drift": 0.376,
+    "Asian range": 0.379,
+    "Donchian H1": 0.307,
+    "Donchian H4": 0.933,
+    "Donchian M30": 0.404,
+    "Intraday momentum": 0.022,
+    "KalpaGRStyle": 0.111,
+    "London range": 0.465,
+    "MSNR fresh_v long H12": 0.586,
+    "News drift": 0.51,
+    "Order block strong": 0.677,
+    "Prior-day break": 0.221,
+    "Pullback M15": 0.404,
+    "Pullback M5": 0.305,
+    "Volume profile H1": 0.603,
+    "Williams breakout": 0.506
+   }
+  },
+  "All strategies + LightGBM return brain": {
+   "candidates": 36432,
+   "kept": 7747,
+   "kept_r_stress": 0.0214,
+   "skipped_r_stress": 0.0119,
+   "per_setup_kept_share": {
+    "Asia drift": 0.32,
+    "Asian range": 0.291,
+    "Donchian H1": 0.231,
+    "Donchian H4": 0.472,
+    "Donchian M30": 0.245,
+    "Intraday momentum": 0.163,
+    "KalpaGRStyle": 0.253,
+    "London range": 0.239,
+    "MSNR fresh_v long H12": 0.313,
+    "News drift": 0.29,
+    "Order block strong": 0.084,
+    "Prior-day break": 0.258,
+    "Pullback M15": 0.014,
+    "Pullback M5": 0.002,
+    "Volume profile H1": 0.343,
+    "Williams breakout": 0.351
+   }
+  }
+ },
+ "best_brain": "v1.8 + LightGBM return brain",
+ "verdict": {
+  "best": "v1.8 + LightGBM return brain",
+  "beats_v18_oos_usd_stress": false,
+  "beats_v18_oos_pf_stress": true,
+  "dd_not_worse": true,
+  "more_trades": false
+ },
+ "label_shuffle_usd_stress_oos": {
+  "real": 1222.0,
+  "shuffled": [
+   -957.0,
+   -608.0,
+   182.0,
+   187.0,
+   -1083.0
+  ],
+  "share_shuffled_at_least_real": 0.0
+ },
+ "reproducible_picks_share": 0.9585
+}

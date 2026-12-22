@@ -13,6 +13,8 @@ export interface Session {
   /** v2.3: the person's own note (≤500 characters) and tags (≤8); see lib/notes.ts. */
   note?: string;
   tags?: string[];
+  /** v2.7 review: a window the person closed, saved the moment it closed (lib/closed.ts). Kept apart from the 5-minute snapshots. */
+  closed?: true;
 }
 export const COLORS: GroupColor[] = ["grey", "blue", "red", "yellow", "green", "pink", "purple", "cyan", "orange"];
 

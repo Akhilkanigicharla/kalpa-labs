@@ -327,3 +327,19 @@ input[type=date],input[type=time]{min-height:52px}
 .trev p{line-height:1.6}
 .mem p{white-space:pre-line}
 .papers-list{margin:0;padding-left:1.2em;display:grid;gap:4px}
+/* Planner upgrades (22 Dec 2026): fresh-start day picker, "Getting started" card, earned subject badge */
+.langs.starts button{min-height:52px;font-size:17px;padding:10px 18px}
+.gs-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gs-head h2{font-size:20px}
+.gs-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.gs-bar i{display:block;height:100%;background:var(--world);border-radius:inherit;transition:width .3s var(--ease)}
+.gs ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.gs li{display:flex;align-items:center;gap:12px;min-height:48px}
+.gs .dot{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--world);display:grid;place-items:center;color:var(--accent-fg)}
+.gs .dot svg{width:16px;height:16px}
+.gs li.ok .dot{background:var(--world)}
+.gs li.ok .gs-t{color:var(--muted)}
+.gs .gs-t{flex:1;min-width:0;overflow-wrap:break-word}
+.gs li .btn{flex:none;min-height:44px;padding:8px 14px;font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:2px;padding:2px 10px;min-height:24px;border-radius:999px;font-size:13px;font-weight:600;color:var(--world);box-shadow:inset 0 0 0 1.5px var(--world)}
+.badge svg{width:14px;height:14px;flex:none}

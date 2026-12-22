@@ -124,10 +124,14 @@ test("constant-time compare is correct on edge cases", () => {
   assert.ok(C.constEq("", ""));
 });
 
-test("no Math.random and no network calls anywhere in the shipped code", () => {
+test("no Math.random anywhere; only relay.js talks to a server, and only to the relative api/relay path", () => {
   for (const f of fs.readdirSync(path.join(__dirname, "../src"))) {
     const code = fs.readFileSync(path.join(__dirname, "../src", f), "utf8");
     assert.doesNotMatch(code, /Math\.random/, f);
-    assert.doesNotMatch(code, /fetch\(|XMLHttpRequest|sendBeacon|WebSocket\(/, f);
+    assert.doesNotMatch(code, /XMLHttpRequest|sendBeacon|WebSocket\(/, f);
+    if (f !== "relay.js") assert.doesNotMatch(code, /fetch\(/, f);
   }
+  const relay = fs.readFileSync(path.join(__dirname, "../src/relay.js"), "utf8");
+  assert.match(relay, /var ENDPOINT = "api\/relay"/);
+  assert.doesNotMatch(relay, /https?:\/\//, "no absolute URLs: the relay is always our own site");
 });

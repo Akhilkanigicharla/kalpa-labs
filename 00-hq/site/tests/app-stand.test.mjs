@@ -6,6 +6,7 @@ import CATALOG from "../netlify/functions/_apps/catalog.json" with { type: "json
 import { checkStand, standOrder, standVerify, standPage, ITEM } from "../netlify/functions/_apps/stand.mjs";
 import { signature, payPage, createOrder, verifyPayment } from "../netlify/functions/_apps/pay-core.mjs";
 import { getSale, _reset } from "../netlify/functions/_apps/sales.mjs";
+import standFn from "../netlify/functions/app-stand.mjs";
 
 const RZ = { RAZORPAY_KEY_ID: "rzp_test_abc123", RAZORPAY_KEY_SECRET: "s3cret", APP_UNLOCK_SECRET: "u".repeat(40) };
 const TG = `1234567890:AA${"x".repeat(33)}`;   // BotFather shape, made up
@@ -144,3 +145,9 @@ test("page on sale: every field labelled with its own error line, autosave in th
   assert.equal(r.headers.get("x-robots-tag"), "noindex");
   assert.doesNotMatch(html, /\son(click|load|error|submit|change|input)="/);
 }));
+
+test("page: an over-long link gets 414 before any work", async () => {
+  const r = await standFn(new Request(`https://kalpalabs.dpdns.org/apps/stand/?x=${"a".repeat(2100)}`), { ip: "10.9.9.9" });
+  assert.equal(r.status, 414);
+  assert.equal((await standFn(new Request("https://kalpalabs.dpdns.org/apps/stand/"), { ip: "10.9.9.10" })).status, 200);
+});

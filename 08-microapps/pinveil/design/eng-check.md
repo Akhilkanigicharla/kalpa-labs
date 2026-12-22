@@ -1,6 +1,6 @@
 # Engineering checks: pinveil
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (143) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (145) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py pinveil --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -22,8 +22,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py pinveil --md`; the rest
 | XSS sinks (innerHTML/eval with variables) | PASS |  |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
-| Graceful Degradation (browser fetch failures are caught) | PASS | no server calls |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 18 KB |
+| Graceful Degradation (browser fetch failures are caught) | PASS | 1 file(s) call the server, all catch errors |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 19 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 0 server file(s) checked per call |
 | Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
 | Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
@@ -36,7 +36,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py pinveil --md`; the rest
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 | Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
 
-## All 143 items (fill: done / not relevant + why / missing + roadmap id)
+## All 145 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -183,6 +183,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py pinveil --md`; the rest
 | 141 | XXE file read | manual |
 | 142 | WebSocket hijacking (CWE-1385) | manual |
 | 143 | Unicode username takeover (Spotify, 2013) | manual |
+| 144 | Nothing Internal in a Deploy | manual |
+| 145 | Clone Test | manual |
 
 ## Manual rows that matter for a PIN pad
 
@@ -199,7 +201,9 @@ Machine rows come from `python3 00-hq/tools/eng_check.py pinveil --md`; the rest
 | Phone Veil channel input | ✅ | phone view accepts only a 16-hex id and only 10-digit layouts; labels stripped to digits |
 | Wipe on leave | ✅ | `visibilitychange` resets the pad (test) |
 | Logging of PINs | ✅ | nothing logged; the demo PIN lives only as a hash in tab memory |
-| Server-side rows (auth, DB, webhooks, CORS, RLS, SAML, JWT, GraphQL, smuggling, cache poisoning…) | ➖ | v0.1 has no server. They apply to the Pro server check (QR pairing relay + PIN verify API), not built yet |
+| Phone Veil relay (22 Dec) | ✅ | `00-hq/site/netlify/functions/_pinveil/relay.mjs`: strict room (32 hex) / seq / base64url checks, 1,200-byte body cap, 414 on long URLs, JSON content-type only, 300/min per visitor, 10-minute expiry, sequence only goes up (replay refused), no-store + nosniff, no IP stored; 5 tests in `00-hq/site/tests/pinveil-relay.test.mjs` |
+| End-to-end encryption | ✅ | AES-256-GCM in the browser, key only in the QR #fragment (never sent), AAD binds room + seq, key wiped from the phone's address bar; tamper / wrong room / wrong seq / wrong key all fail (`test/relay.test.mjs`) |
+| Server-side rows (auth, DB, CORS, RLS, SAML, JWT, GraphQL, smuggling, cache poisoning…) | ➖ | The relay has no accounts, no database and no cross-site use (same-origin only); a server check of the PIN (Pro) is not built |
 ails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
 | CORS Lockdown (no wildcard origin on routes that read a login) | PASS | no hit |
 | Debug Mode Off in Production | PASS | no hit |

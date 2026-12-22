@@ -1,0 +1,212 @@
+/* Tab Lifeboat site (GitHub Pages) on the Kalpavruksha tokens (vendor/tokens.css from 00-hq/design), world colour --l4 plum.
+   Fonts self-hosted from 00-hq/design/fonts (OFL): no requests to other sites. */
+@font-face{font-family:"Rozha One";src:url(vendor/fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(vendor/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(vendor/fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
+:root{--world:var(--l4);--ease:cubic-bezier(.2,.8,.2,1);--raised:color-mix(in srgb,var(--panel) 92%,var(--fg))}
+*{box-sizing:border-box}
+html{-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--f-body)}
+a{color:var(--world);text-underline-offset:3px}
+a.tap{display:inline-flex;align-items:center;min-height:44px;padding:0 6px}
+a,button,summary{touch-action:manipulation}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:var(--r-s)}
+/* the old 8 px strip, kept for the goodbye page (uninstall.html) */
+.temple{height:8px;background:radial-gradient(circle at 4px 3px,var(--gold) 1.6px,transparent 2px) 0 0/8px 8px,var(--hero)}
+.wrap{max-width:880px;margin:0 auto;padding:0 20px}
+.ic{width:24px;height:24px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+
+/* Top bar: brand left, two quiet links right */
+header.top{border-bottom:1px solid var(--rule);background:var(--bg)}
+header.top .bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:400 20px/1 var(--f-display);color:var(--fg);text-decoration:none;min-height:44px}
+.brand img{width:32px;height:32px;border-radius:var(--r-s)}
+header.top .links{display:flex;gap:4px}
+header.top .links a{display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:var(--r-s);color:var(--muted);text-decoration:none;font-size:15px;font-weight:600}
+header.top .links a[aria-current]{color:var(--fg)}
+
+/* Type */
+h1,h2{font-family:var(--f-display);font-weight:400;line-height:1.15;margin:0 0 12px;letter-spacing:-.005em}
+h1{font-size:40px;text-wrap:balance}
+h2{font-size:28px;margin-top:56px;text-wrap:balance}
+h3{font-size:18px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 12px}
+.muted{color:var(--muted)}
+
+/* Buttons and text links */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:var(--r-m);background:var(--world);color:var(--accent-fg);
+  font:700 17px var(--f-body);text-decoration:none;border:0;white-space:nowrap;cursor:pointer;
+  box-shadow:0 1px 0 color-mix(in srgb,var(--world) 60%,#000),0 8px 20px -12px color-mix(in srgb,var(--world) 80%,transparent);
+  transition:transform 140ms var(--ease),background-color 140ms var(--ease)}
+.btn:active{transform:scale(.98)}
+.btn .ic{width:20px;height:20px}
+.btn.line{background:transparent;color:var(--world);border:1px solid var(--rule);box-shadow:none}
+.btn[aria-disabled=true]{background:var(--soft);color:var(--muted);box-shadow:none;cursor:default}
+a.more{display:inline-flex;align-items:center;gap:2px;min-height:44px;font-weight:700;text-decoration:none;white-space:nowrap}
+a.more::after{content:"";width:7px;height:7px;margin-left:6px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+
+/* Home hero */
+.hero{padding:40px 20px 8px}
+.hero h1{font-size:44px;max-width:14ch}
+.lede{font-size:18px;color:var(--muted);max-width:36ch;margin-bottom:24px}
+.cta{margin:0 0 16px}
+.trust{display:flex;align-items:flex-start;gap:10px;color:var(--muted);font-size:15px;margin:0}
+.trust .ic{width:20px;height:20px;margin-top:2px;color:var(--world)}
+.trust a.more{min-height:24px;padding:10px 0;margin:-10px 0}
+
+/* The real popup, in a browser-popup frame */
+.device{margin:40px auto 0;display:flex;flex-direction:column;align-items:center}
+.device picture{display:block;width:100%;max-width:360px}
+.device img{display:block;width:100%;height:auto}
+.device figcaption{margin-top:12px;font-size:14px;color:var(--muted);text-align:center}
+
+/* Feature rows */
+.features{list-style:none;margin:0;padding:0}
+.features li{display:flex;gap:16px;padding:20px 0;border-top:1px solid var(--rule)}
+.features li:last-child{border-bottom:1px solid var(--rule)}
+.features .ic{width:40px;height:40px;padding:8px;border-radius:var(--r-m);color:var(--world);background:color-mix(in srgb,var(--world) 10%,var(--panel))}
+.features p{margin:0;color:var(--muted)}
+.features p.links{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:4px}
+
+/* Plans: one panel, two rows */
+.plans{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);margin:20px 0 16px}
+.plan{padding:20px}
+.plan+.plan{border-top:1px solid var(--rule)}
+.plan-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:4px}
+.plan h3{margin:0}
+.plan p{margin:0}
+.price{font:700 24px var(--f-body);font-variant-numeric:tabular-nums;color:var(--fg)}
+.soon{font-size:14px;font-weight:700;color:var(--world)}
+
+/* Questions */
+.faq{border-top:1px solid var(--rule)}
+details{border-bottom:1px solid var(--rule)}
+summary{cursor:pointer;font-weight:700;min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:8px;height:8px;margin-right:6px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform 160ms var(--ease)}
+details[open] summary::after{transform:rotate(-135deg)}
+details p{color:var(--muted);margin:0 0 16px;max-width:65ch}
+
+.closing{padding-top:8px}
+.closing h2{margin-top:64px}
+
+/* Content pages (privacy, terms, moving guides): a readable column */
+main.wrap{padding-top:40px;padding-bottom:16px}
+main.wrap>p,main.wrap>ul,main.wrap>ol,main.wrap>h2{max-width:68ch}
+main.wrap h2{font-size:24px;margin-top:40px}
+main.wrap li{margin-bottom:8px}
+ol.steps{list-style:none;counter-reset:s;padding:0}
+ol.steps li{counter-increment:s;position:relative;padding-left:40px;min-height:28px;margin-bottom:12px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font:700 14px/1 var(--f-body);color:var(--world);background:color-mix(in srgb,var(--world) 12%,var(--panel))}
+main.wrap>p:has(.btn){margin-top:32px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--rule)}
+.tablewrap{overflow-x:auto}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);padding:20px;box-shadow:var(--shadow)}
+.card p a{display:inline-block;min-height:44px;line-height:44px;white-space:nowrap}
+
+/* 404 */
+.nf{padding-top:64px}
+.nf .code{font:600 14px var(--f-mono);color:var(--muted);font-variant-numeric:slashed-zero}
+
+/* Footer: brand line, one row of 44 px links */
+footer.foot{margin-top:64px;padding:24px 0 40px;border-top:1px solid var(--rule);color:var(--muted);font-size:14px}
+.foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.foot-brand img{width:24px;height:24px;border-radius:6px}
+.foot-brand b{color:var(--fg)}
+.foot-links{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted);font-weight:600;text-decoration:none;white-space:nowrap}
+
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:color-mix(in srgb,var(--world) 88%,var(--fg))}
+  .btn.line:hover{background:var(--soft)}
+  header.top .links a:hover,.foot-links a:hover{color:var(--fg)}
+  a.more:hover{text-decoration:underline}
+  summary:hover{color:var(--world)}
+}
+@media (min-width:720px){
+  .hero{padding-top:64px}
+  .hero h1{font-size:56px}
+  .lede{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){.btn,summary::after{transition:none}.btn:active{transform:none}}
+
+/* v0.5 uninstall page */
+#bye{display:grid;gap:8px}#bye fieldset{border:0;padding:0;margin:0 0 8px;min-width:0}#bye legend{padding:0}#bye legend h2{margin:0 0 8px}
+#bye .opt{display:flex;gap:12px;align-items:center;min-height:44px;cursor:pointer}#bye .opt input{width:20px;height:20px;accent-color:var(--world)}
+#bye textarea,#bye input[type=email]{width:100%;box-sizing:border-box;min-height:44px;border-radius:var(--r-m);border:1px solid var(--rule);background:var(--bg);color:var(--fg);padding:10px 12px;font:inherit;font-size:16px}
+#bye .btn{justify-self:start;cursor:pointer}#thanks h2{outline:none}
+#policy,[data-t="reinstall"]{display:inline-block;padding:12px 0}
+#bye[hidden]{display:none}
+code,kbd,pre,samp{font-variant-numeric:slashed-zero}
+
+/* "See it work" (2.7): three CSS-only frames of sharing a tab group. The mock is decorative (aria-hidden); the step
+   titles and captions are the real content. Motion: each frame plays in turn on a 9 s loop; with reduced motion the
+   three frames are shown finished and still. No images, no scripts. */
+.demo{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:16px;counter-reset:d}
+@media (min-width:720px){.demo{max-width:560px;margin-inline:auto}}
+.step{counter-increment:d;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);padding:12px 12px 16px}
+.step h3{display:flex;align-items:center;gap:10px;margin:16px 4px 4px}
+.step h3::before{content:counter(d);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--f-body);color:var(--world);background:color-mix(in srgb,var(--world) 12%,var(--panel))}
+.step p{margin:0 4px;color:var(--muted);font-size:15px}
+.mock{--grp:var(--l2);--wa:#25D366;position:relative;height:172px;border-radius:var(--r-m);overflow:hidden;background:var(--bg);border:1px solid var(--rule);font:600 12px/1.2 var(--f-body);color:var(--fg)}
+.mock b,.mock i{display:block}
+/* frame 1: a browser tab strip; three loose tabs fly into a "Goa trip" group */
+.m-bar{display:flex;gap:4px;padding:8px 10px 0}.m-bar i{width:8px;height:8px;border-radius:50%;background:var(--rule)}
+.m-strip{display:flex;align-items:flex-end;gap:4px;padding:8px 10px 0;height:44px}
+.m-chip{padding:4px 8px;border-radius:7px;background:var(--grp);color:var(--panel);white-space:nowrap;transform-origin:left bottom}
+.m-tab{display:flex;align-items:center;gap:4px;flex:1;min-width:0;height:30px;padding:0 8px;border-radius:8px 8px 0 0;background:var(--panel);border:1px solid var(--rule);border-bottom:0}
+.m-tab i{flex:none;width:10px;height:10px;border-radius:3px;background:var(--l1)}.m-tab.t2 i{background:var(--l7)}.m-tab.t3 i{background:var(--l5)}
+.m-tab b{height:6px;flex:1;border-radius:3px;background:var(--rule)}
+.m-line{height:3px;margin:0 10px;background:var(--grp);transform-origin:left}
+.m-page{padding:16px 12px}.m-page b{height:8px;margin-bottom:8px;border-radius:4px;background:var(--soft)}.m-page b:nth-child(2){width:80%}.m-page b:nth-child(3){width:55%}
+/* frame 2: the Tab Lifeboat popup; Share is pressed and the share sheet slides up */
+.m-pop{padding:12px}
+.m-head{display:flex;align-items:center;gap:8px;font-size:13px}.m-head i{width:10px;height:10px;border-radius:50%;background:var(--grp)}.m-head small{margin-left:auto;color:var(--muted);font-weight:600}
+.m-rows{margin:10px 0}.m-rows b{height:8px;margin-bottom:8px;border-radius:4px;background:var(--soft)}.m-rows b:nth-child(2){width:75%}
+.m-share{display:inline-flex;align-items:center;height:30px;padding:0 16px;border-radius:8px;background:var(--world);color:var(--accent-fg,#fff);font-size:13px}
+.m-sheet{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-around;padding:10px 6px 12px;background:var(--panel);border-top:1px solid var(--rule);border-radius:var(--r-m) var(--r-m) 0 0;box-shadow:0 -8px 20px -16px var(--fg)}
+.m-app{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;color:var(--muted)}
+.m-app i{width:28px;height:28px;border-radius:50%;background:var(--soft);border:1px solid var(--rule)}.m-app.wa i{background:var(--wa);border-color:transparent}.m-app.wa{color:var(--fg)}
+/* frame 3: a chat; the link arrives as a bubble and the friend's "Open all" button is tapped */
+.m-chat{padding:16px 10px;background:color-mix(in srgb,var(--wa) 7%,var(--soft))}
+.m-bubble{margin-left:auto;max-width:92%;padding:6px 6px 4px;border-radius:10px 10px 2px 10px;background:color-mix(in srgb,var(--wa) 24%,var(--panel));box-shadow:0 1px 0 color-mix(in srgb,var(--fg) 10%,transparent)}
+.m-card{display:block;padding:8px 8px;border-radius:7px;background:color-mix(in srgb,var(--panel) 70%,transparent);box-shadow:inset 0 0 0 1px var(--grp)}
+.m-card small{display:block;margin-top:4px;color:var(--muted);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-time{display:block;text-align:right;margin-top:4px;font-size:10px;color:var(--muted)}
+.m-open{position:absolute;left:50%;bottom:16px;translate:-50% 0;display:inline-flex;align-items:center;height:32px;padding:0 16px;border-radius:999px;background:var(--world);color:var(--accent-fg,#fff);font-size:13px;white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){
+  /* each step owns a 9 s loop, started 3 s after the one before: act (0-22%), hold, ease back (90-100%) */
+  .step{animation:d-step 9s infinite both}
+  .t1{animation:d-t1 9s var(--ease) infinite both}.t2{animation:d-t2 9s var(--ease) infinite both}.t3{animation:d-t3 9s var(--ease) infinite both}
+  .m-chip{animation:d-chip 9s var(--ease) infinite both}.m-line{animation:d-line 9s var(--ease) infinite both}
+  .m-share{animation:d-press 9s var(--ease) infinite both}.m-sheet{animation:d-sheet 9s var(--ease) infinite both}
+  .m-bubble{animation:d-bubble 9s var(--ease) infinite both}.m-open{animation:d-open 9s var(--ease) infinite both}
+  .demo .s2,.demo .s2 *{animation-delay:3s}.demo .s3,.demo .s3 *{animation-delay:6s}   /* after the shorthands, which reset the delay */
+  @keyframes d-step{0%,26%{border-color:var(--world)}32%,100%{border-color:var(--rule)}}
+  @keyframes d-t1{0%{transform:translate(-14px,72px) rotate(-8deg);opacity:0}5%{opacity:1}20%,90%{transform:none;opacity:1}100%{transform:translate(-14px,72px) rotate(-8deg);opacity:0}}
+  @keyframes d-t2{0%,4%{transform:translate(6px,90px) rotate(6deg);opacity:0}9%{opacity:1}22%,90%{transform:none;opacity:1}100%{transform:translate(6px,90px) rotate(6deg);opacity:0}}
+  @keyframes d-t3{0%,8%{transform:translate(18px,64px) rotate(-4deg);opacity:0}12%{opacity:1}24%,90%{transform:none;opacity:1}100%{transform:translate(18px,64px) rotate(-4deg);opacity:0}}
+  @keyframes d-chip{0%,20%{transform:scale(0);opacity:0}26%,90%{transform:none;opacity:1}100%{transform:scale(0);opacity:0}}
+  @keyframes d-line{0%,22%{transform:scaleX(0)}30%,90%{transform:none}100%{transform:scaleX(0)}}
+  @keyframes d-press{0%,6%{transform:none;box-shadow:0 0 0 0 color-mix(in srgb,var(--world) 40%,transparent)}9%{transform:scale(.92)}12%{transform:none;box-shadow:0 0 0 10px transparent}100%{transform:none}}
+  @keyframes d-sheet{0%,11%{transform:translateY(105%)}20%,90%{transform:none}100%{transform:translateY(105%)}}
+  @keyframes d-bubble{0%{transform:translateY(16px) scale(.96);opacity:0}9%,90%{transform:none;opacity:1}100%{transform:translateY(16px) scale(.96);opacity:0}}
+  @keyframes d-open{0%,10%{opacity:0;transform:translateY(10px)}15%{opacity:1;transform:none}19%{transform:scale(.92)}22%,90%{transform:none;opacity:1;box-shadow:0 0 0 0 color-mix(in srgb,var(--world) 45%,transparent)}24%{box-shadow:0 0 0 12px transparent}100%{opacity:0;transform:translateY(10px)}}
+}
+
+/* Comparison page (compare.html): a wide table that scrolls sideways on phones, sources with 44 px tap rows */
+.compare .tablewrap{margin:20px 0 12px;border:1px solid var(--rule);border-radius:var(--r-m)}
+.compare .tablewrap:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cmp{min-width:720px}
+.cmp caption{caption-side:top;text-align:left;padding:12px 12px 8px;font-size:14px;color:var(--muted)}
+.cmp th,.cmp td{padding:12px 8px;line-height:1.4}
+.cmp thead th{font-size:14px;background:var(--panel)}
+.cmp tbody th{font-weight:700;width:20%}
+.cmp td:nth-child(2){background:color-mix(in srgb,var(--world) 8%,transparent)}
+.cmp tr:last-child>*{border-bottom:0}
+.sources{padding-left:24px;font-size:14px;color:var(--muted)}
+.sources li{margin-bottom:4px}
+.sources a{display:inline-block;padding:12px 0;overflow-wrap:anywhere}
+.compare p.links{display:flex;flex-wrap:wrap;gap:0 20px}

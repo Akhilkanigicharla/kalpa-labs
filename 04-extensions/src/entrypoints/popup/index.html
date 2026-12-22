@@ -42,6 +42,11 @@
         </div>
         <p id="save-msg" class="hint" role="status" aria-live="polite">Save keeps your tabs open. Save &amp; close frees memory; reopen them in one tap.</p>
       </section>
+      <div class="list-head"><h2>Saved sessions</h2><span id="count" class="count"></span></div>
+      <ul id="list" class="sess-list" aria-live="polite" aria-busy="true"><li class="empty">Loading…</li></ul>
+      <!-- v2.7 review: the saved list comes first (Chrome caps a popup at 600 px, and the list sat below it). The tools
+           and spaces fold into one row; it opens by itself while a focus timer runs, and remembers if you leave it open. -->
+      <details id="more-tools" class="more-tools"><summary>More tools</summary>
       <section class="tools" aria-label="Tidy tabs">
         <select id="snooze" class="tool" aria-label="Snooze this tab: close it now and bring it back later">
           <option value="">Snooze this tab…</option>
@@ -52,10 +57,21 @@
           <option value="weekend">This weekend (Saturday 9 AM)</option>
           <option value="nextweek">Next week (Monday 9 AM)</option>
         </select>
+        <button id="share" type="button" class="tool share-tool" title="Send this tab group (or this window) to anyone: WhatsApp, Telegram, email, QR. They open it in one tap.">Share this tab group</button>
+        <select id="focus" class="tool" aria-label="Focus timer: after the time you pick, this tab group is saved and closed">
+          <option value="">Focus timer…</option>
+          <option value="15">15 minutes</option>
+          <option value="25">25 minutes</option>
+          <option value="45">45 minutes</option>
+          <option value="60">1 hour</option>
+          <option value="90">1 hour 30 minutes</option>
+        </select>
         <button id="group" type="button" class="tool" title="Put tabs from the same site in this window into one tab group. Nothing closes.">Group by site</button>
         <button id="rest" type="button" class="tool" title="Unload every tab except this one to free memory. Tabs stay in the tab strip and reload when clicked.">Rest other tabs</button>
         <button id="panel" type="button" class="tool" hidden>Keep open on the side</button>
         <p id="tools-msg" class="hint" role="status" aria-live="polite"></p>
+        <p id="focus-line" class="hint focus-line" hidden><span id="focus-text"></span> <button id="focus-end" type="button" class="link">Save and close now</button> <button id="focus-cancel" type="button" class="link">Stop timer</button></p>
+        <div id="share-box"></div>
       </section>
       <section class="spaces" aria-labelledby="spaces-h">
         <div class="list-head"><h2 id="spaces-h">Spaces</h2></div>
@@ -66,11 +82,14 @@
         </div>
         <p id="space-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
-      <div class="list-head"><h2>Saved sessions</h2><span id="count" class="count"></span></div>
-      <ul id="list" class="sess-list" aria-live="polite" aria-busy="true"><li class="empty">Loading…</li></ul>
+      </details>
       <p id="nudge" class="hint" role="status" aria-live="polite" hidden></p>
       <p id="rate" class="hint rate" role="status" aria-live="polite" hidden>Has Tab Lifeboat saved your tabs? A quick rating helps other people find it.
         <span class="row"><button id="rate-yes" type="button">Rate Tab Lifeboat</button><button id="rate-bad" type="button">Something's wrong</button><button id="rate-no" type="button" class="ghost">Not now</button></span></p>
+      <section id="checkin" class="card-note ask" aria-labelledby="checkin-h" hidden>
+        <p id="checkin-h"><b>Is Tab Lifeboat doing what you need?</b> One tap tells us what to fix.</p>
+        <span class="actions"><button id="checkin-yes" type="button">Yes</button><button id="checkin-no" type="button">Not really</button></span>
+      </section>
       <section id="insights" class="card-note ask" aria-labelledby="insights-h" hidden>
         <p id="insights-h"><b>Help us make Tab Lifeboat better?</b> Share anonymous usage counts, like which buttons get used. Never your tabs, addresses or titles. You can turn it off any time in settings.</p>
         <span class="actions"><button id="insights-yes" type="button">Yes, share</button><button id="insights-no" type="button">No thanks</button></span>

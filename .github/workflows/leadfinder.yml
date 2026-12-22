@@ -22,7 +22,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install openpyxl==3.1.5
+      # 22 Dec 2026: a code push ran the live search, so every Overpass outage (busy server, empty answer) turned the check red
+      # and sent an alert. A push now runs the offline tests; the live search runs when someone starts it.
+      - name: Tests (offline)
+        run: |
+          cd 01-botbhai/botbhai/leadfinder
+          python test_leadfinder.py && python test_enrich.py
       - name: Find leads
+        if: github.event_name == 'workflow_dispatch'
         # inputs arrive as environment variables, never pasted into the script (avoids shell injection)
         env:
           CITY: ${{ github.event.inputs.city || 'Hyderabad' }}
@@ -38,12 +45,14 @@ jobs:
             python 01-botbhai/botbhai/leadfinder/leadfinder.py --city "$CITY" --niche "${NICHE_LIST[@]}" --out "01-botbhai/botbhai/leads/${CITY,,}-leads"
           fi
       - name: Enrich from business websites (robots.txt respected)
+        if: github.event_name == 'workflow_dispatch'
         run: |
           for f in 01-botbhai/botbhai/leads/*-leads.csv; do
             python 01-botbhai/botbhai/leadfinder/enrich.py "$f" --out "${f%.csv}-enriched.csv" --max 300 || true
           done
       - name: A208 check (50+ salon/gym leads, source filled, zero mobile numbers; counts only)
+        if: github.event_name == 'workflow_dispatch'
         run: python 01-botbhai/botbhai/leadfinder/check_leads.py
       - uses: actions/upload-artifact@v4
-        if: always()
+        if: always() && github.event_name == 'workflow_dispatch'
         with: { name: leads, path: 01-botbhai/botbhai/leads/, retention-days: 7 }

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>How reviews work · Kalpa Labs, Hyderabad</title>
+<meta name="description" content="Kalpa Labs reviews come only from paid orders. Every rating is shown, low ones too, and buyers can change or delete theirs any time.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FCFAF4"><!-- cream on every phone, like the home page -->
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://kalpalabs.dpdns.org/reviews-policy">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How reviews work · Kalpa Labs">
+<meta property="og:description" content="Only buyers can review, every rating is shown, nothing is paid for, and you can change or delete your review any time.">
+<meta property="og:url" content="https://kalpalabs.dpdns.org/reviews-policy">
+<meta property="og:site_name" content="Kalpa Labs">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://kalpalabs.dpdns.org/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kalpa Labs: replies in Telugu, Hindi or English, even at 11 PM.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kalpalabs.dpdns.org/og.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "How reviews work", "url": "https://kalpalabs.dpdns.org/reviews-policy", "inLanguage": ["en"], "dateModified": "2026-12-22", "publisher": {"@id": "https://kalpalabs.dpdns.org/#org"}}</script>
+<!-- perf: fonts preloaded and body font "optional" (as on the home page) so text does not jump when they arrive (CLS was 0.10-0.12) -->
+<link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/anek-latin-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
+<style>
+@font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:optional}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 600;font-display:optional}
+@font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--accent:#2F6A3A;--accent-fg:#fff;--gold:#C38E12}
+/* polish 10 (17 Dec 2026 audit): tokens.css values. The page is cream like the home page (data-theme="light", Akhil 31 Oct);
+   the dark block applies only if a page ever drops that attribute, and then in the same greens as tokens.css. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A}}
+/* pro pass 18 Dec 2026: a quiet top bar, the notice as plain reading text (no boxes), a one-line language switch */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 "Anek Latin",system-ui,sans-serif;overflow-wrap:anywhere}
+.bar{background:var(--panel);border-bottom:1px solid var(--rule)}
+.bar a{display:flex;align-items:center;gap:8px;min-height:64px;max-width:720px;margin:0 auto;padding:0 20px;color:var(--fg);text-decoration:none;font:400 22px "Rozha One",serif}
+.bar svg{width:32px;height:32px}
+.wrap{max-width:720px;margin:0 auto;padding:32px max(20px,env(safe-area-inset-left)) 48px}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font:400 clamp(32px,8vw,44px)/1.15 "Rozha One",serif;margin:0 0 8px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 20px}
+nav.langs{display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 8px;padding:4px;overflow-x:auto;scrollbar-width:none;background:var(--panel);border:1px solid var(--rule);border-radius:12px;width:max-content;max-width:100%}
+nav.langs::-webkit-scrollbar{display:none}
+nav.langs a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;color:var(--fg);text-decoration:none;font-size:15px;font-weight:600;transition:background-color .15s}
+@media (hover:hover){nav.langs a:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}}
+section{padding:32px 0 8px;border-top:1px solid var(--rule);margin-top:32px;scroll-margin-top:16px;max-width:66ch}
+h2{font:400 28px/1.2 "Rozha One",serif;margin:0 0 4px}
+h3{font-size:18px;font-weight:600;line-height:1.3;margin:24px 0 4px}
+ul{padding-left:1.2em;margin:4px 0}
+li{margin:6px 0}
+p{margin:4px 0}
+.te{font-family:"Anek Telugu","Anek Latin",sans-serif}
+.te h2{font-family:"Anek Telugu","Anek Latin",sans-serif;font-weight:700}
+.hi{font-family:system-ui,"Noto Sans Devanagari",sans-serif}
+.hi h2{font-family:system-ui,"Noto Sans Devanagari",sans-serif;font-weight:700}
+.top{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;font-size:15px;font-weight:600;text-decoration:none}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);margin-top:40px;padding-top:16px}
+footer p{margin:0}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:8px}</style>
+<link rel="stylesheet" href="/tap.css">
+<script src="/tap.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="home" href="/" aria-label="Kalpa Labs home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 56c5-2.5 11-3.5 18-3.5s13 1 18 3.5" fill="none" stroke="#6B4226" stroke-width="2.5" stroke-linecap="round"/><path d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z" fill="#6B4226"/><g fill="#2F6A3A"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g><g fill="#5E9E4C"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g><g fill="#E8B64A"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/><circle cx="29" cy="26" r="2.2"/><circle cx="38" cy="28" r="2.2"/></g></svg>Kalpa Labs</a></header>
+<div class="wrap">
+<main id="main">
+<h1>How reviews work</h1>
+<p class="meta">Version 1.0 · 22 December 2026 · kalpalabs.dpdns.org</p>
+<section id="who">
+<h2>Who can review</h2>
+<p>Only people who bought a Kalpa product can review it. Each paid order gets its own review link in the delivery email, and each order can have one review. Reviewing is optional: any rating is welcome, high or low, and we never pay, give a discount or offer anything for a review.</p>
+</section>
+<section id="shown">
+<h2>What we show</h2>
+<ul>
+<li>Every review that its buyer agreed to show, with its star rating, text, the name the buyer chose (or "Verified buyer") and the date.</li>
+<li>Every rating, low ones too. We never hide, delay or reorder a review because of its rating or because it is critical.</li>
+<li>The average and the count come only from the reviews shown on the page.</li>
+<li>We do not write reviews ourselves, with AI or any other way. If someone who works with Kalpa Labs buys and reviews a product, the review says so.</li>
+<li>Reviews from test payments are never shown.</li>
+</ul>
+</section>
+<section id="moderation">
+<h2>When a review is hidden</h2>
+<p>Only for one of these reasons: it is abusive or hateful, it holds someone's personal details, or it breaks the law. Email addresses and phone numbers are removed from the text automatically. If we hide a review, we write to the buyer's email to say why, and the buyer can change it.</p>
+</section>
+<section id="change">
+<h2>Change or delete your review</h2>
+<p>Open the review link from your kit email at any time to change your review or delete it for good. Lost the email? Write to <a href="mailto:hustlerlobo29@gmail.com?subject=My%20review">hustlerlobo29@gmail.com</a> with your payment ID. We keep a review only until you delete it, and it holds no email or payment details. More in our <a href="/privacy#kit-reviews">privacy notice</a>.</p>
+</section>
+</main>
+<footer><p>© 2026 Kalpa Labs · Hyderabad · <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> · <a href="/">Home</a> · <a href="/kits/">Exam kits</a> · <a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/cookies">Cookies</a></p></footer>
+</div>
+</body>
+</html>

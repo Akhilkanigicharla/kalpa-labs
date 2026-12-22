@@ -1,7 +1,7 @@
 # Tab Lifeboat promo kit: v0.1.1 now, Google Drive backup when Pro opens (12 Nov 2026)
 
 For Akhil to post himself. Claude posts nothing. Every claim below is true today and tested. No user counts, no rival bugs, no "upvote" anywhere.
-Store: https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc · Guides: https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html
+Store: https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc · Guides: https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html
 
 ## The one-line story
 **People lose whole days of tabs to updates, crashes and "repairs". Tab Lifeboat keeps a copy every 5 minutes on your computer, and soon in your own Google Drive.**

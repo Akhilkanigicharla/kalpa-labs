@@ -36,7 +36,8 @@ def get(url, key_env, env):
         if not env.get(key_env):
             return None
         hdr["Authorization"] = f"Bearer {env[key_env]}"
-    with urllib.request.urlopen(urllib.request.Request(url, headers=hdr), timeout=30) as r:
+    req = urllib.request.Request(url, headers=hdr)
+    with urllib.request.urlopen(req, timeout=30) as r:
         return json.load(r)
 
 

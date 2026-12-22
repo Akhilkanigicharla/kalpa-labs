@@ -150,7 +150,8 @@ for k, d in D.items():
         roles.append(dict(id=rid, name=name, dept=k, kind=kind, does=does, checks=checks, machine=machine, aliases=aliases,
                           standards=sum((STD[s] for s in std), []), reviewer=reviewer, source=src, gate=(rid == d["gate"])))
 out = dict(version=1, updated="2026-12-22", departments={k: dict(name=d["name"], gate=d["gate"]) for k, d in D.items()}, roles=roles)
-json.dump(out, open("roles.json", "w"), indent=1, ensure_ascii=False)
+with open("roles.json", "w", encoding="utf-8") as f:
+    json.dump(out, f, indent=1, ensure_ascii=False)
 print(len(roles), {k: len(d["roles"]) for k, d in D.items()})
 
 alias = {}

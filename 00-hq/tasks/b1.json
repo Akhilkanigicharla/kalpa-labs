@@ -989,10 +989,13 @@
   "context_chars": 12000,
   "min_items": 5,
   "tries": 1,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-06T02:20:00Z",
   "output": "00-hq/knowledge/K242.md",
-  "updated": "2026-12-06T02:58:53Z"
+  "updated": "2026-12-06T02:58:53Z",
+  "reviewed": "2026-12-22T14:58:59Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft accurately lists the required facts, cites the provided license file and official SIL source, and correctly marks the independent source as UNVERIFIED without adding any invented details.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K247",
@@ -2028,8 +2031,8 @@
   "owner": "Kavi",
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "BotBhai weekly objection handling",
-  "details": "Produce 5 common salon owner objections (price, trust, tech skill, time, ROI) with concise, honest replies grounded in the product's current capabilities and pricing. This equips Akhil for live responses once outreach gets replies. Base replies on OFFER.md and DEPTH.md realities. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "details": "Produce 5 common salon owner objections (price, trust, tech skill, time, ROI) with concise, honest replies grounded in the product's current capabilities and pricing. This equips Akhil for live responses once outreach gets replies. Base replies on OFFER.md and DEPTH.md realities. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft cites specific dates (e.g., \"30 Oct 2026\", \"12 Dec 2026\") and a specific approval date (\"11 Nov 2026\") that are not present in the provided context, violating the rule against inventing dates.",
+  "status": "todo",
   "read": [
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/docs/DEPTH.md",
@@ -2038,7 +2041,7 @@
   ],
   "created": "2026-12-22T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-22T03:53:10Z",
+  "updated": "2026-12-22T14:58:59Z",
   "kind": "review",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "qwen/qwen3.8-27b",
@@ -2048,6 +2051,7 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/CEO-b1-20261222-2.md"
+  "output": "00-hq/knowledge/CEO-b1-20261222-2.md",
+  "editor_fix": 1
  }
 ]

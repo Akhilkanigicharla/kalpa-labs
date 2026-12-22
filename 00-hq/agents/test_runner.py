@@ -54,6 +54,37 @@ class Runner(unittest.TestCase):
         self.assertEqual(st, "rejected")
         self.assertIn("invented price", self.task["vigil_notes"])
 
+    def test_retry_edits_the_best_draft_then_forgets_it(self):  # A527: Self-Refine, revise in place, keep the best round
+        post = fake_post(["Draft one: items 1-5.", "SCORES accuracy=4 usefulness=3 complete=2 rules=5\nFIX:\n- 5 of 10 items"])
+        self.assertEqual(R.apply(self.task, R.work(self.task, self.env, post, self.root), self.root), "todo")
+        self.assertEqual(self.task["draft_prev"], "Draft one: items 1-5.")
+        post = fake_post(["Draft two: worse.", "SCORES accuracy=2 usefulness=2 complete=2 rules=5\nFIX:\n- invented price"])
+        R.apply(self.task, R.work(self.task, self.env, post, self.root), self.root)
+        self.assertIn("<<<LAST DRAFT\nDraft one: items 1-5.\nLAST DRAFT>>>", post.calls[0][1]["messages"][1]["content"])
+        self.assertEqual(self.task["draft_prev"], "Draft one: items 1-5.")  # the worse round 2 is not what round 3 edits
+        post = fake_post(["Draft three: items 1-10.", "PASS"])
+        self.assertEqual(R.apply(self.task, R.work(self.task, self.env, post, self.root), self.root), "review")
+        self.assertIn("Draft one: items 1-5.", post.calls[0][1]["messages"][1]["content"])
+        self.assertNotIn("draft_prev", self.task)
+        self.assertNotIn("best_rank", self.task)
+        post = fake_post(["x", "PASS"])  # revise=False (old way): the last draft is never sent
+        t = dict(self.task, vigil_notes="FIX: y", draft_prev="old words", status="todo")
+        R.work(t, self.env, post, self.root, revise=False)
+        self.assertNotIn("old words", post.calls[0][1]["messages"][1]["content"])
+
+    def test_legal_quotes_put_back_to_exact_words(self):  # A527: attribute-first in code
+        open(os.path.join(self.root, "PAGE.md"), "w").write("Refunds within **7 days** of payment, at our sole discretion.")
+        t = {"id": "L1", "title": "Legal review of PAGE.md", "owner": "Vidhi", "kind": "legal", "status": "todo", "read": ["PAGE.md"]}
+        draft = ('1. P1 · L9 · "Refunds within 7 day of payment at our sole discretion" · Fix: name the cases\n'
+                 '2. P0 · L12 · "Refunds within 30 days of payment" · Fix: x\nNot legal advice: checked against Kalpa checks L1-L30 only.\n'
+                 'Lawyer read: none needed for these findings')
+        res = R.work(t, {"GEMINI_API_KEY": "m"}, fake_post([draft, "PASS"]), self.root)
+        self.assertEqual(res["repaired"], 1)
+        self.assertIn('"Refunds within 7 days of payment, at our sole discretion"', res["draft"])
+        self.assertIn("30 days", res["draft"])  # a different number is never 'repaired'
+        self.assertEqual(res["vmodel"], "facts_check")  # ...so it still fails the quote check
+        self.assertTrue(any("line 2" in i for i in res["lint"]))
+
     def test_model_fallback_and_no_keys(self):
         env = dict(self.env, GEMINI_API_KEY="m")  # copy route: Gemini 3.8 Flash, OpenRouter Gemma 4 31B, Groq gpt-oss-120b, Flash-Lite
         post = fake_post([RuntimeError("429"), RuntimeError("down"), "ok draft", "PASS"])

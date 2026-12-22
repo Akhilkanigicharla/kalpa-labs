@@ -450,7 +450,16 @@ def vigil_ok(verdict):
     return bool(re.match(r"\s*PASS\b", parse_verdict(verdict)[0], re.I))
 
 
-def work(task, env, post=http_post, root=ROOT, models=None):
+REVISE_CAP = 8000  # characters of the last draft given back to the writer (longer drafts are rewritten from the notes, as before)
+REVISE_NOTE = ("\n\nYOUR LAST DRAFT is below. Edit THIS draft: keep every part that was right, change only what the fixes ask, "
+               "add whatever is missing, and return the whole corrected deliverable (not a list of changes).\n<<<LAST DRAFT\n{d}\nLAST DRAFT>>>")
+
+
+def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=True, draft=None):
+    """revise/repair (22 Dec 2026, A527): a retry edits the best earlier draft instead of starting from zero (Self-Refine,
+    Madaan et al. 2023, arXiv 2303.17651; CRITIC, Gou et al. 2024, arXiv 2305.11738), and legal quotes that are nearly
+    word for word are put back to the file's exact words in code (team_checks.repair_quotes). Both can be switched off
+    (eval_revise.py compares). draft = (text, model) of a ready first draft (eval only): no writer call."""
     sys_msg = (f"You are {task.get('owner', 'a Kalpa Labs agent')}, an agent of Kalpa Labs (Hyderabad, one founder, Akhil). "
                f"Write the finished deliverable, ready to use, not a plan to make it.\n{RULES}\n{style_rules(root)}\n"
                + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
@@ -462,6 +471,9 @@ def work(task, env, post=http_post, root=ROOT, models=None):
     user = f"TASK {task['id']} ({task.get('world', 'hq')}): {task['title']}\n\n{task.get('details', '')}"
     if task.get("vigil_notes"):
         user += f"\n\nYour last draft was sent back by Vigil. Fix exactly this:\n{task['vigil_notes']}"
+        prev = task.get("draft_prev") or ""
+        if revise and prev and len(prev) <= REVISE_CAP:
+            user += REVISE_NOTE.format(d=prev)
     lessons = memory.recall(task.get("world", "hq"), f"{task['title']} {task.get('details', '')}", root=root)
     print(f"{task['id']}: {len(lessons)} lessons recalled")
     if lessons:
@@ -476,21 +488,29 @@ def work(task, env, post=http_post, root=ROOT, models=None):
     if web:
         user += f"\n\n{web}"
     kind = task_kind(task)
-    draft, model = call(models or ROUTES[kind], [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
+    if draft is None:
+        draft, model = call(models or ROUTES[kind], [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
+    else:
+        draft, model = draft
     if not draft:
         return None
+    repaired = 0
+    if repair and kind == "legal":  # near-verbatim quotes go back to the file's exact words before any check reads them
+        draft, repaired = team_checks.repair_quotes(draft, f"{ctx}\n{web}")
+        if repaired:
+            print(f"{task['id']}: {repaired} quote(s) put back to the file's exact words")
     need = int(task.get("min_items") or 0)
     if need:  # e.g. a 20-row audit: a short draft goes back as a fix without spending a Vigil call
         got = count_items(draft)
         if got < need:
-            return {"draft": draft, "model": model, "kind": kind, "verdict": f"FIX: incomplete, {got} of {need} required items. Write all {need}, numbered 1 to {need}.", "vmodel": "runner"}
+            return {"draft": draft, "model": model, "kind": kind, "verdict": f"FIX: incomplete, {got} of {need} required items. Write all {need}, numbered 1 to {need}.", "vmodel": "runner", "lint": [f"{got} of {need} items"], "repaired": repaired}
     seen_text = f"{facts}\n{ctx}\n{web}\n{task['title']}\n{task.get('details', '')}"
     allowed = facts_check.allowed_amounts(seen_text, root) | (team_checks.derived(draft) if kind == "advice" else set())
     lint = facts_check.check(draft, seen_text, root, allowed=allowed, kind=kind)
     lint = (lint + [i for i in team_checks.check(kind, draft, seen_text, root, allowed)
                     if i not in lint])[:8]  # A491
     if lint and lint != task.get("lint_last"):  # A479: claims checked in code first; the same flags twice go to Vigil to judge
-        return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": facts_check.as_fix(lint), "vmodel": "facts_check"}
+        return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": facts_check.as_fix(lint), "vmodel": "facts_check", "repaired": repaired}
     check = (f"You are Vigil, Kalpa Labs' fact and rules checker. {RULES}\nCheck the DRAFT for: invented facts not marked "
              "UNVERIFIED (facts that appear in the REPO FILES are verified), broken rules, personal data, unfinished parts, wrong language. Minor style issues are NOT a reason to fail. "
              "First line: SCORES accuracy=<1-5> usefulness=<1-5> complete=<1-5> rules=<1-5> (accuracy = every fact is in the REPO "
@@ -500,7 +520,15 @@ def work(task, env, post=http_post, root=ROOT, models=None):
              + (f"\nA code check flagged these lines; judge whether each is a real problem: {'; '.join(lint)}" if lint else ""))
     verdict, vmodel = call(judges_for(model), [{"role": "system", "content": check},
                                           {"role": "user", "content": f"TASK: {task['title']}\n\nCOMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\nREPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)
-    return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": verdict, "vmodel": vmodel}
+    return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": verdict, "vmodel": vmodel, "repaired": repaired}
+
+
+def draft_rank(result, scores):
+    """A failed draft's rank: code-check failures rank below any judged draft (fewer flags = better); judged drafts by the sum
+    of their four judge scores."""
+    if result.get("vmodel") in ("facts_check", "runner"):
+        return -len(result.get("lint") or [1])
+    return sum(scores.values()) if scores else 0
 
 
 def same_fix(old, new):
@@ -534,13 +562,19 @@ def apply(task, result, root=ROOT):
             f.write(f"# {task['id']} · {task['title']}\n\n_Agent: {task.get('owner', '?')} · model {result['model']} · "
                     f"Vigil: PASS ({result['vmodel'] or 'n/a'}{', ' + ' '.join(f'{k} {v}/5' for k, v in scores.items()) if scores else ''}) · {task['updated']} · status: needs Akhil/Claude review_\n\n{result['draft']}\n")
         task.update(status="review", output=path)
-        task.pop("vigil_notes", None)
+        for k in ("vigil_notes", "draft_prev", "best_rank"):
+            task.pop(k, None)
         return "review"
     task["tries"] = task.get("tries", 0) + 1
     repeat = same_fix(task.get("vigil_notes"), verdict) and result.get("vmodel") != "facts_check"
     task["vigil_notes"] = verdict[:1500]
+    rank = draft_rank(result, scores)
+    if rank >= task.get("best_rank", -99):  # Self-Refine keeps the best round, not the last: the next try edits this one
+        task["draft_prev"], task["best_rank"] = result["draft"][:REVISE_CAP + 1], rank
     memory.store(task.get("world", "hq"), task["id"], memory.lesson_from_verdict(verdict), root)
     task["status"] = "rejected" if task["tries"] >= 3 or repeat else "todo"
+    if task["status"] == "rejected":
+        task.pop("draft_prev", None); task.pop("best_rank", None)
     if repeat:
         task["last_error"] = "same fix asked twice: the brief or the repo facts are missing"
     return task["status"]

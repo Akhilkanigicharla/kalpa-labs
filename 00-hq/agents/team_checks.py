@@ -33,11 +33,72 @@ PCT2 = re.compile(NUM + r"\s*(?:×|x|\*)\s*(\d[\d,]*(?:\.\d+)?)\s?%" + EQ + NUM)
 DOMAIN = re.compile(r"^[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|in|io|org|net|co|ai|app|dev|so|gg|me|us|uk)(?:/|$)", re.I)
 
 
-def plain(text):
-    """Page text as a reader sees it: tags removed, entities decoded, quotes and spaces normalised, lower case."""
+NORMALISE_V2 = True  # 22 Dec 2026: also ignore Markdown marks and Unicode hyphens/spaces (eval_revise.py can switch it off)
+_DASHES = dict.fromkeys(map(ord, "\u2010\u2011\u2012\u2013\u2014\u2015\u2212"), "-")
+_SPACES = dict.fromkeys(map(ord, "\u00a0\u2007\u202f\u2009\u200a"), " ")
+
+
+def _plain_cased(text):
+    """Page text as a reader sees it: tags removed, entities decoded, quotes and spaces normalised, lower case.
+    V2: Markdown emphasis (** __ `) and Unicode hyphens / no-break spaces are formatting, not words: the 17-22 Dec legal runs
+    lost 4 of 9 'not in the file' rejections to "**consent** before" or "tracker\u2011release" alone."""
     t = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
     t = t.replace("’", "'").replace("‘", "'").replace("“", '"').replace("”", '"').replace("—", "-").replace("–", "-")
-    return re.sub(r"\s+([.,;:!?])", r"\1", re.sub(r"\s+", " ", t)).strip().lower()
+    if NORMALISE_V2:
+        t = re.sub(r"<[a-zA-Z/][^<>]*$", " ", t)  # a tag cut off at the end of a quote ("<a href")
+        t = t.translate(_DASHES).translate(_SPACES).replace("**", "").replace("__", "").replace("`", "")
+    return re.sub(r"\s+([.,;:!?])", r"\1", re.sub(r"\s+", " ", t)).strip()
+
+
+def plain(text):
+    return _plain_cased(text).lower()
+
+
+def _digits(s):
+    return re.findall(r"\d+", s or "")
+
+
+def repair_quotes(draft, context, min_ratio=0.9):
+    """Attribute-first, done in code (Slobodkin et al. 2024, arXiv 2403.17104; ALCE, Gao et al. 2023: even the best models
+    leave ~half their citations unsupported). A finding's quote that is NEAR-verbatim (same numbers, >= 90% the same letters
+    as one span of the file) is replaced by the file's own words, so a lost capital, a curly apostrophe or one dropped word no
+    longer throws away a correct finding. A quote with a different number or price, or a paraphrase, is left alone and still
+    fails quote_found. Returns (draft, how many quotes were repaired)."""
+    import difflib
+    cased = _plain_cased(context)
+    ctx = cased.lower()
+    if len(cased) != len(ctx):  # a letter whose lower case is longer: fall back to the lower-case words
+        cased = ctx
+    if not ctx or not draft:
+        return draft, 0
+    fixed, out = 0, []
+    for line in draft.splitlines():
+        if FINDING.match(line):
+            parts = re.split(r"(\b(?:rule|fix|why|replace(?:ment)?)\s*:)", line, maxsplit=1, flags=re.I)
+            head, sep, tail = (parts + ["", ""])[:3]  # quotes in the fix are new text: only the head is repaired
+            for q in QUOTE.findall(head):
+                if quote_found(q, ctx) or len(q.split()) < 3:
+                    continue
+                qp = plain(q)
+                sm = difflib.SequenceMatcher(None, ctx, qp, autojunk=False)
+                m = sm.find_longest_match(0, len(ctx), 0, len(qp))
+                if m.size < 8:
+                    continue
+                best, span, at = 0.0, "", (0, 0)
+                start0 = m.a - m.b
+                for st in range(max(0, start0 - 12), min(len(ctx), start0 + 13)):
+                    for ln in range(max(3, len(qp) - 12), len(qp) + 13):
+                        w = ctx[st:st + ln]
+                        r = difflib.SequenceMatcher(None, qp, w, autojunk=False).ratio()
+                        if r > best:
+                            best, span, at = r, w, (st, st + ln)
+                span = cased[at[0]:at[1]].strip(" .,;:")
+                if best >= min_ratio and _digits(span) == _digits(qp) and span:
+                    head = head.replace(q, span, 1)
+                    fixed += 1
+            line = head + sep + tail
+        out.append(line)
+    return "\n".join(out), fixed
 
 
 def quote_found(q, ctx_plain):

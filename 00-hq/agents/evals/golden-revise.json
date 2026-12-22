@@ -1,0 +1,21 @@
+{
+ "_note": "A527 (22 Dec 2026): 16 real past tasks that needed 2+ tries or ended rejected, the newest per kind (legal 4, advice 2, reasoning 2, copy 2, review 2, mkt_copy 1, mkt_research 1, indic 1, extract 1; read files exist). Used by eval_revise.py; keep fixed so runs compare.",
+ "ids": [
+  "L-CEO-b1-20261221-1",
+  "L-CEO-b3-20261221-2",
+  "R-legal-claims-kits-20261222",
+  "L-R-b4-outreach-20261220",
+  "D-C96",
+  "R-advisory-rivals-lifeboat-20261222",
+  "M-tips-b3-2026w51-brief",
+  "R-b7-desk-news-20261217",
+  "CEO-b1-20261222-1",
+  "R-b4-listing-20261210",
+  "M-tips-b8-2026w52-copy",
+  "M-b3-tracker-2026w52-competitor",
+  "R-b2-goldfish-20261221",
+  "R-b7-goldfish-20261220",
+  "R-b6-enhance-20261222",
+  "R-hq-scorecard-20261219"
+ ]
+}

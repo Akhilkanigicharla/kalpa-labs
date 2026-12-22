@@ -548,24 +548,24 @@
   "owner": "Guard",
   "title": "Photo rules watch: which specs.json entries are unchecked or older than 6 months",
   "details": "List every entry in specs.json with verified:false or verified_on older than 6 months, with its verify_url and verify_also links, and the exact numbers a person must compare (size, head, background, upload limits). Table only. Do not change specs.json and do not guess numbers.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "02-jobcard/apps/photo-studio/specs.json"
   ],
   "created": "2026-12-23T00:00:00Z",
   "recurring": "rules-watch",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-22T21:41:35Z",
+  "updated": "2026-12-22T21:55:36Z",
   "kind": "review",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "gemini-3.5-flash-lite",
   "scores": {
-   "accuracy": 3,
+   "accuracy": 5,
    "usefulness": 5,
-   "complete": 4,
-   "rules": 4
+   "complete": 5,
+   "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Schengen and UAE example URLs are invented and not in the repo file; remove them or mark as UNVERIFIED.\n- Ensure the table lists up to 5 items maximum.\n- Check date math: 11 Dec 2026 is less than 6 months from 11 June 2026, so only `verified: false` items need to be listed."
+  "output": "00-hq/knowledge/R-b2-rules-watch-20261223.md"
  }
 ]

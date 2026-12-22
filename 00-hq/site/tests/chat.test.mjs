@@ -30,7 +30,7 @@ const call = (args) => ({ content: "", tool_calls: [{ id: "t1", function: { name
 f = fake([call({ name: "Ravi", phone: "+91 98480 12345", consent_said_yes: true, interest: "salon_pilot" }), { content: "Saved! Akhil will call you." }]);
 assert.strictEqual(await reply({ chatInput: "yes call me" }, { fetchImpl: f, env }), "Saved! Akhil will call you.");
 const form = f.calls.find((c) => c.url.endsWith("/"));
-assert.ok(form && form.body.includes("form-name=contact") && form.body.includes("consent=on"));
+assert.ok(form && form.body.includes("form-name=contact") && form.body.includes("consent=chat%3A+said+yes"));
 assert.match(JSON.parse(f.calls[2].body).messages.at(-1).content, /^SAVED/);
 // 5. no consent / fake details -> NOT SAVED, nothing posted
 f = fake([call({ name: "test", phone: "1111111111", consent_said_yes: false }), { content: "Need your yes." }]);

@@ -106,13 +106,16 @@
   "read": [
    "08-microapps/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-09T00:00:00Z",
   "recurring": "idea",
   "playbook": "product-trend-researcher",
   "updated": "2026-12-08T20:55:43Z",
   "tries": 1,
-  "output": "00-hq/knowledge/R-b8-idea-20261209.md"
+  "output": "00-hq/knowledge/R-b8-idea-20261209.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b8-idea-20261219)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b8-outreach-20261211",
@@ -125,12 +128,15 @@
    "00-hq/marketing/gtm/README.md",
    "08-microapps/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
   "updated": "2026-12-10T20:38:19Z",
-  "output": "00-hq/knowledge/R-b8-outreach-20261211.md"
+  "output": "00-hq/knowledge/R-b8-outreach-20261211.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b8-outreach-20261218)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b8-idea-20261212",
@@ -142,12 +148,15 @@
   "read": [
    "08-microapps/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "idea",
   "playbook": "product-trend-researcher",
   "updated": "2026-12-11T18:41:39Z",
-  "output": "00-hq/knowledge/R-b8-idea-20261212.md"
+  "output": "00-hq/knowledge/R-b8-idea-20261212.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b8-idea-20261219)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b8-faq-20261213",
@@ -159,7 +168,7 @@
   "read": [
    "08-microapps/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-13T00:00:00Z",
   "recurring": "faq",
   "playbook": "support-legal-compliance-checker",
@@ -174,7 +183,10 @@
    "rules": 4
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b8-faq-20261213.md"
+  "output": "00-hq/knowledge/R-b8-faq-20261213.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b8-faq-20261220)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b8-seo-20261217",
@@ -183,7 +195,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Kalpa QR: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b8. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -203,7 +215,10 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b8-seo-20261217.md"
+  "output": "00-hq/knowledge/R-b8-seo-20261217.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "legal: 1. P0 · L1 · MISSING: legal name, address, email, and phone in the footer · Rule: Display legal entity details in footer · Fix: Add footer with Kalpa Labs contact details.; 2. P0 · L2 · MISSING: Grievance Officer name and contact details ·",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b8-outreach-20261218",
@@ -257,5 +272,63 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b8-idea-20261219.md"
+ },
+ {
+  "id": "R-b8-faq-20261220",
+  "world": "b8",
+  "priority": "P2",
+  "owner": "Sahaya",
+  "title": "Customer FAQ for Kalpa QR: 5 questions a first-time user really asks",
+  "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying or paying: what it does, what it costs, what data it keeps, how to get help, how to stop. Answer only from the world README and PLAN. Where the README has no answer, write 'NEEDS AKHIL: <question>' instead of guessing. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "rejected",
+  "read": [
+   "08-microapps/README.md"
+  ],
+  "created": "2026-12-20T00:00:00Z",
+  "recurring": "faq",
+  "playbook": "support-legal-compliance-checker",
+  "updated": "2026-12-19T22:50:36Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b8-faq-20261220.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "legal: 1. P0 · L1 · MISSING: Legal name, address, email, phone in footer; 2. P0 · L2 · MISSING: Grievance officer name and contact details; 3. P1 · L5 · MISSING: Delivery method and arrival timeline for the shop stand; Lawyer read: NEEDS LAWYER -",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b8-security-20261221",
+  "world": "b8",
+  "priority": "P2",
+  "owner": "Guard",
+  "title": "Weekly reality check for Kalpa QR: claims vs code",
+  "details": "Compare every claim in the Kalpa QR page text (index.html, README) with what the code does (src/). List any claim the code does not back, any outside request, and any QR type that is not tested. PASS only if every claim is backed.",
+  "status": "review",
+  "read": [
+   "08-microapps/README.md",
+   "08-microapps/qr/README.md",
+   "08-microapps/qr/index.html"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-20T20:21:17Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b8-security-20261221.md"
  }
 ]

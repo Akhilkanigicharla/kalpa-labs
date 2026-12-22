@@ -1,0 +1,10 @@
+# M-b3-tracker-2026w51-backcheck-r4 · Meaning check of the Telugu and Hindi posts: M-b3-tracker-2026w51
+
+_Agent: Setu · model qwen/qwen3.8-27b · Vigil: PASS (gemini-3.5-flash-lite, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-21T12:22:53Z · status: needs Akhil/Claude review_
+
+POST 1 TE: OK | back: Do not waste hours making a study plan, instantly know how many days are needed per topic. Free study tracker for Telugu state and central exams, available in Telugu, English, Hindi. Converts long official syllabus into daily lessons. Free, no sign-up, works offline.
+POST 1 HI: OK | back: Avoid getting tired of making study plans for hours, see days per topic instantly. Try the free study tracker for Telugu state and central exams, in Telugu, English, and Hindi. Converts long official syllabus lines into day-by-day portions. Free, no sign-up, works offline.
+POST 2 TE: OK | back: How do you manage spaced revision after 1, 3, 7, and 21 days? The free study tracker for Telugu state and central exams, available in Telugu, English, Hindi, helps steady students keep up. Gives days per topic if there is time, otherwise gives a clear warning. Free, no sign-up, works offline.
+POST 2 HI: OK | back: How to manage spaced revision after 1, 3, 7, and 21 days? Free study tracker for Telugu state and central exams, in Telugu, English, and Hindi, keeps steady students on track. Shows days per topic when there is time, and gives a clear warning when there is not. Free, no sign-up, works offline.
+POST 3 TE: OK | back: Instead of using a complex app, use a free offline study tool. Free study tracker for Telugu state and central exams, available in Telugu, English, Hindi. No sign-up needed, converts long official syllabus into daily lessons.
+POST 3 HI: OK | back: Before using a complex app, choose a free offline study tool. Free study tracker for Telugu state and central exams, in Telugu, English, and Hindi. No sign-up needed, and converts long official syllabus lines into day-by-day portions.

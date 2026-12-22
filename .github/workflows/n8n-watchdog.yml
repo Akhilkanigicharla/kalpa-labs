@@ -20,7 +20,10 @@ jobs:
           ok=0
           for i in 1 2 3; do
             c=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 "${URL%/}/healthz" || true)
-            echo "try $i -> $c"; [ "$c" = "200" ] && { ok=1; break; }; sleep 20
+            echo "try $i -> $c"; [ "$c" = "200" ] && { ok=1; break; }
+            # 429 = Render answered but is limiting requests (19 Dec 2026: two false "n8n is DOWN" alerts). It is up.
+            [ "$c" = "429" ] && { echo "n8n answered 429 (rate limited, not down)"; ok=1; break; }
+            sleep 20
           done
           [ "$ok" = 1 ] && exit 0
           if [ -n "$TOKEN" ]; then

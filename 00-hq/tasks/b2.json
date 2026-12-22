@@ -207,7 +207,7 @@
  {
   "priority": "P2",
   "owner": "Quill",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-08T03:30:00Z",
   "context_chars": 4000,
   "read": [
@@ -220,7 +220,10 @@
   "details": "For idea 2 in 02-jobcard/research/a152-fresh-2026-12-08.md: write 30 everyday sentences people would dictate into WhatsApp (10 Tenglish in Latin script, 10 Hinglish, 10 Telugu script), each with the exact expected written text, mixing English words, numbers, times and names. No personal data.",
   "output": "00-hq/knowledge/K281.md",
   "min_items": 30,
-  "updated": "2026-12-08T02:44:07Z"
+  "updated": "2026-12-08T02:44:07Z",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "claim problems: price ₹3,200 is not in the price files or the repo files given; price ₹1,800 is not in the price files or the repo files given",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-security-20261208",
@@ -233,12 +236,15 @@
    "02-jobcard/design/eng-check.md",
    "02-jobcard/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-08T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
   "updated": "2026-12-08T07:21:06Z",
-  "output": "00-hq/knowledge/R-b2-security-20261208.md"
+  "output": "00-hq/knowledge/R-b2-security-20261208.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b2-security-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -288,12 +294,15 @@
    "02-jobcard/design/ux-check.md",
    "02-jobcard/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "enhance",
   "updated": "2026-12-10T19:34:04Z",
   "tries": 2,
-  "output": "00-hq/knowledge/R-b2-enhance-20261211.md"
+  "output": "00-hq/knowledge/R-b2-enhance-20261211.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b2-enhance-20261218)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-seo-photo-20261211",
@@ -306,12 +315,15 @@
    "02-jobcard/apps/photo-studio/specs.json",
    "02-jobcard/apps/photo-studio/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "seo-photo",
   "playbook": "marketing-growth-hacker",
   "updated": "2026-12-10T20:57:11Z",
-  "output": "00-hq/knowledge/R-b2-seo-photo-20261211.md"
+  "output": "00-hq/knowledge/R-b2-seo-photo-20261211.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b2-seo-photo-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-store-copy-20261212",
@@ -325,11 +337,14 @@
    "02-jobcard/apps/jyotish/README.md",
    "02-jobcard/apps/bhasha-kids/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "store-copy",
   "updated": "2026-12-11T18:43:16Z",
-  "output": "00-hq/knowledge/R-b2-store-copy-20261212.md"
+  "output": "00-hq/knowledge/R-b2-store-copy-20261212.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b2-store-copy-20261219)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-enhance-20261218",
@@ -364,7 +379,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Kalpa Photo Studio: one checked photo rule per page",
   "details": "Pick the next document in specs.json with verified:true that has no page draft in 00-hq/knowledge yet (search titles first; start with the India passport ICAO 630 x 810 rule). Write one help page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s, 400-700 words, 3 FAQs. Use only the numbers and sources in specs.json for that id, say the date it was checked, and say photos never leave the phone. No price, no promise of acceptance, no 'guaranteed'. Draft only, never posted (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/specs.json",
    "02-jobcard/apps/photo-studio/README.md"
@@ -383,7 +398,10 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b2-seo-photo-20261218.md"
+  "output": "00-hq/knowledge/R-b2-seo-photo-20261218.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b2-seo-photo-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-store-copy-20261219",
@@ -392,7 +410,7 @@
   "owner": "Kavi",
   "title": "Store listing draft for one b2 app (rotate: Photo Studio, Jyotish, Bhasha Kids)",
   "details": "Take the app whose store draft in 00-hq/knowledge is oldest or missing. Write a Play Store listing draft: name up to 30 chars, short description up to 80 chars, full description up to 4,000 chars, 5 screenshot captions. Claim only what that app's README says is built; no price, no ratings, no 'best', no 'guaranteed'. English first, then Telugu and Hindi. Draft only: publishing needs Akhil's Play Console account and his go.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/README.md",
    "02-jobcard/apps/jyotish/README.md",
@@ -410,6 +428,93 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b2-store-copy-20261219.md"
+  "output": "00-hq/knowledge/R-b2-store-copy-20261219.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b2-goldfish-20261221",
+  "world": "b2",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of the b2 apps (Photo Studio, Jyotish, Bhasha Kids)",
+  "details": "Read each app README cold. List up to 7 gaps, contradictions or unclear steps across the three apps, each with the file and line it refers to and a one-line fix. JobCard is parked: skip it.",
+  "status": "review",
+  "read": [
+   "02-jobcard/apps/photo-studio/README.md",
+   "02-jobcard/apps/jyotish/README.md",
+   "02-jobcard/apps/bhasha-kids/README.md",
+   "02-jobcard/research/b2-b8-rank-2026-12-11.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-20T22:51:09Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/R-b2-goldfish-20261221.md"
+ },
+ {
+  "id": "R-b2-security-20261222",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of the b2 apps (from their eng-checks)",
+  "details": "Read the three app engineering checks. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "review",
+  "read": [
+   "02-jobcard/apps/photo-studio/design/eng-check.md",
+   "02-jobcard/apps/jyotish/design/eng-check.md",
+   "02-jobcard/apps/bhasha-kids/design/eng-check.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-21T19:20:35Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b2-security-20261222.md"
+ },
+ {
+  "id": "R-b2-seo-photo-20261222",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Sutra",
+  "title": "SEO page draft for Kalpa Photo Studio: one checked photo rule per page",
+  "details": "Pick the next document in specs.json with verified:true that has no page draft in 00-hq/knowledge yet (search titles first; start with the India passport ICAO 630 x 810 rule). Write one help page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s, 400-700 words, 3 FAQs. Use only the numbers and sources in specs.json for that id, say the date it was checked, and say photos never leave the phone. No price, no promise of acceptance, no 'guaranteed'. Draft only, never posted (rule 9).",
+  "status": "review",
+  "read": [
+   "02-jobcard/apps/photo-studio/specs.json",
+   "02-jobcard/apps/photo-studio/README.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "seo-photo",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-21T18:53:09Z",
+  "kind": "extract",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b2-seo-photo-20261222.md"
  }
 ]

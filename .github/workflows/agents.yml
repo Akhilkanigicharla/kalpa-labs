@@ -3,9 +3,7 @@
 # Secrets (set by Akhil): GROQ_API_KEY, OPENROUTER_API_KEY, GEMINI_API_KEY. Each world starts on a different free provider.
 name: agents
 on:
-  schedule:  # GitHub skips busy cron slots, so two slots an hour plus the push trigger below
-    - cron: "20 * * * *"
-    - cron: "50 * * * *"
+  # GitHub cron removed 18 Dec 2026: the Oracle timer starts this; oracle-backup.yml starts it if Oracle misses a slot
   push:  # every Claude build sprint (2-hourly) and every new task row also wakes the free agents
     branches: [main]
     paths: ["00-hq/log/**", "00-hq/tasks/**"]
@@ -21,7 +19,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_memory.py && python3 00-hq/agents/test_save_merge.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_factory.py && python3 00-hq/marketing/swarm/test_swarm.py && python3 00-hq/marketing/ml/test_ml.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_team.py
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_memory.py && python3 00-hq/agents/test_save_merge.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_factory.py && python3 00-hq/marketing/swarm/test_swarm.py && python3 00-hq/marketing/ml/test_ml.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py
   world:
     needs: test
     runs-on: ubuntu-latest
@@ -90,19 +88,35 @@ jobs:
           done; exit 1
   editor:
     # A479 Editor (Sampadak): rank the review pile after the worlds finish, so Akhil reads the money-makers first.
+    # Closer (Samapti), Akhil 22 Dec 2026 ("655 problem held on claude"): before ranking, free models and code checks
+    # close the drafts that used to wait for a Claude session. Public copy still waits for legal and Akhil's Post/Skip.
     needs: world
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with: { ref: main }
+      - name: Close drafts with free models (no Claude)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: python3 00-hq/agents/closer.py --max-judge 12
       - run: python3 00-hq/agents/review_queue.py
-      - name: Save the ranked queue
+      - name: Save the closed drafts and the ranked queue
         run: |
           git config user.name "kalpa-agents"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
-          git add 00-hq/knowledge/REVIEW-QUEUE.md
+          git add 00-hq/tasks 00-hq/agents/memory 00-hq/agents/usage 00-hq/knowledge/REVIEW-QUEUE.md || true
           git diff --cached --quiet && exit 0
-          git commit -q -m "agents(editor): review queue $(date -u +%FT%TZ)"
-          for _ in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1
+          git commit -q -m "agents(editor): close drafts + review queue $(date -u +%FT%TZ)"
+          for _ in 1 2 3 4 5; do
+            git pull --rebase -q && git push -q && exit 0
+            if [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; then
+              git rebase --abort && python3 00-hq/agents/save_merge.py && git commit -q -m "agents(editor): close drafts $(date -u +%FT%TZ) (merged)" && git push -q && exit 0
+            fi
+            sleep $((RANDOM % 10 + 3))
+          done; exit 1

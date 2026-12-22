@@ -21,6 +21,7 @@ Claude is only used for *building and fixing* (threads, build sprint) and for 5 
 | b7 Trading Lab | gold bot on Oracle 1; Nifty paper bot; demo-vs-replay check | MT5 on Oracle; `b7-bot.yml`, `paper-trade.yml`, `gold-demo-daily.yml` | No | worlds-health (read-only SSH every hour) |
 | b8 Micro-apps | QR + apps pages and checkout | Netlify (when deployed) | No | add a check once live |
 | Agent team (22 agents) | task queue, drafts, reviews | `agents.yml` on free models, each job type with 3-4 providers as fallbacks (`00-hq/agents/runner.py`) | No | heartbeat (after every run), worlds-health |
+| Closing agent drafts | after every agents run | `closer.py` in the `agents.yml` editor job: code checks (missing file, stale repeat, invented claims, legal answer) plus a free judge from another model family; public copy still waits for legal and Akhil's Post/Skip | No | closer usage file, REVIEW-QUEUE.md |
 | Marketing | daily posts drafted, cards sent | `promo-autopilot.yml` | No (public posts still wait for his tap) | worlds-health |
 | Live robot rooms | CEO Room data | `live-rooms.yml` → Cloudflare D1 | No | worlds-health |
 | Night-shift coder | one queued fix → draft PR, twice a day | Claude Code **program** on Oracle 2, driven by free OpenRouter models, not Anthropic | No Claude usage | its own Telegram line |
@@ -30,10 +31,10 @@ Claude is only used for *building and fixing* (threads, build sprint) and for 5 
 
 | Task | How often | Model | Free replacement | Action |
 |---|---|---|---|---|
-| Live robot rooms refresh | 8× a day | Opus | `live-rooms.yml` already does the same push (green 17 Dec) and the Oracle timer now starts it on time | **Pause** (pure duplicate) |
-| Morning CEO brief (Kingdom game) | daily 07:47 IST | Sonnet | `worlds-health` 08:35 IST all-worlds note + `daily-brief` 21:00 IST on Telegram | **Pause** (game stats stop updating) |
-| Build sprint | every 2 h, 24×7 | Opus | Night-shift coder on Oracle 2 (free models, draft PRs) + `coder-backup.yml` + agents | **Pause**; it is building, not running |
-| Fact-check & audit | every 2 days | Opus | `facts-audit.yml` (free models, every 2 days) | **Pause**; last run already failed on the usage limit |
+| Live robot rooms refresh | 8× a day | Opus | `live-rooms.yml` already does the same push (green 17 Dec) and the Oracle timer now starts it on time | **Paused 18 Dec** (pure duplicate) |
+| Morning CEO brief (Kingdom game) | daily 07:47 IST | Sonnet | `worlds-health` 08:35 IST all-worlds note + `daily-brief` 21:00 IST on Telegram | **Paused 18 Dec** (game stats stop updating) |
+| Build sprint | every 2 h, 24×7 | Opus | Night-shift coder on Oracle 2 (free models, draft PRs) + `coder-backup.yml` + agents | **Paused 18 Dec**; it is building, not running |
+| Fact-check & audit | every 2 days | Opus | `facts-audit.yml` (free models, every 2 days) | **Paused 18 Dec**; last run already failed on the usage limit |
 | Gold bot demo week review | Fridays 18:00 IST | default | `gold-demo-daily.yml` now sends the full report on Fridays 22:00 IST | **Delete** after one Friday of the new report |
 | Gold 6-month report | once, 25 May 2027 | Opus | keep (one run) | keep |
 | Claude's own morning brief + check-ins | daily + 5× a day | app | Telegram notes above cover the worlds | keep (this is how Claude talks to you) |
@@ -61,7 +62,26 @@ with GitHub's own token and tells Akhil on Telegram. Free runners and free model
   (22:00 IST weekdays) on time. Takes effect after **Actions → n8n-oracle-deploy → Run workflow**.
 - `gold-demo-daily.yml`: on Fridays sends the whole demo-vs-replay report as the weekly review.
 
-## Only Akhil can do (phone is fine for the first two)
-1. Claude app → Scheduled: pause "Live robot rooms refresh", "Morning CEO brief", "Fact-check & audit"; pause or slow
-   "Build sprint" (or tell Claude to pause them for you).
+## Oracle first, GitHub as the backup (18 Dec 2026)
+Akhil, 18 Dec: "pause all the CEO update jobs, they are handled in Oracle; GitHub checks the availability of the Oracle
+jobs, and if they are not available, triggers them with no tokens burned".
+- **Paused by Claude on 18 Dec 2026 (17:53 IST):** Live robot rooms refresh, Fact-check & audit, Build sprint and Morning
+  CEO brief. The one-time Gold 6-month report (25 May 2027) stays on. To turn one back on: Claude app → Scheduled →
+  that task → Resume (or ask Claude).
+- **One clock, one backup:** the workflows in the Oracle timer's list (agents, heartbeat, worlds-health, live-rooms,
+  daily-brief, gold-demo-daily, facts-audit) lost their own GitHub crons, so nothing runs twice (worlds-health keeps
+  only its 08:33 IST daily-note cron). `oracle-backup.yml` runs about every 15 min: for each workflow it finds the
+  newest slot the timer should have started (15 min to 6 h ago); if no run was started since, Oracle missed it and
+  GitHub starts it once (`00-hq/tools/oracle_backup.py`, reusing the timer's own schedule). Free: GitHub API reads,
+  no Claude, no model calls. Every run that happens is a real run, so a failed job is never hidden by a skipped one.
+- worlds-health's "Backbone" row still warns on Telegram when the Oracle timer has started nothing for 2 hours (starts
+  made by GitHub's own backups no longer count as the timer).
+- The night-shift coder has its own GitHub backup (`coder-backup.yml`, see the table above).
+
+## The money loop (19 Dec 2026)
+The daily CEO job (`ceo-autopilot.yml`, 09:10 IST) reads real sales, gives the agent teams up to 3 money tasks on free
+models and sends the money note. Every way Kalpa earns, step by step, and Akhil's gates: `00-hq/MONEY-LOOP.md`.
+
+## Only Akhil can do (phone is fine)
+1. ~~Pause the 4 Claude scheduled tasks~~ (Claude did it on 18 Dec 2026).
 2. Merge the pull request, then run **n8n-oracle-deploy** once so the timer picks up the new starts.

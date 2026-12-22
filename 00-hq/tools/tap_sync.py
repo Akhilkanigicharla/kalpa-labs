@@ -27,6 +27,7 @@ COPIES = [
     "02-jobcard/apps/jyotish",
     "02-jobcard/apps/bhasha-kids/vendor",
     "08-microapps/qr",
+    "08-microapps/pinveil",
     "03-kits/tracker-app/web",          # build.py ships it into every /kits/app/<exam>/
     "01-botbhai/botbhai/web",           # build.py copies it into web/dist
     "05-deals/site/public",             # Astro serves public/ at the site root
@@ -37,10 +38,12 @@ COPIES = [
 # hand-written pages: path -> prefix ("" or None = take the prefix the page uses for tokens.css)
 PAGES = {
     "00-hq/site/index.html": "/", "00-hq/site/404.html": "/", "00-hq/site/privacy.html": "/",
+    "00-hq/site/terms.html": "/", "00-hq/site/refunds.html": "/", "00-hq/site/shipping.html": "/", "00-hq/site/cookies.html": "/",
     "02-jobcard/apps/photo-studio/index.html": None, "02-jobcard/apps/photo-studio/404.html": None,
     "02-jobcard/apps/jyotish/index.html": None, "02-jobcard/apps/jyotish/404.html": None,
     "02-jobcard/apps/bhasha-kids/index.html": None, "02-jobcard/apps/bhasha-kids/404.html": None,
     "08-microapps/qr/index.html": None, "08-microapps/qr/404.html": None, "08-microapps/qr/privacy.html": None,
+    "08-microapps/pinveil/index.html": None, "08-microapps/pinveil/404.html": "/", "08-microapps/pinveil/privacy.html": None, "08-microapps/pinveil/phone.html": None,
     "03-kits/tracker-app/web/index.html": None, "03-kits/tracker-app/web/404.html": None,
     "04-extensions/src/entrypoints/popup/index.html": "/", "04-extensions/src/entrypoints/options/index.html": "/",
     "04-extensions/src/entrypoints/feedback/index.html": "/", "04-extensions/src/entrypoints/welcome/index.html": "/", "04-extensions/src/entrypoints/thanks/index.html": "/",

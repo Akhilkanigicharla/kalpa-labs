@@ -4,8 +4,7 @@
 # Stops by itself after 31 Jan 2027 (the date check below; extended 18 Dec so the "bot silent" line keeps watching); delete the file afterwards.
 name: gold-demo-daily
 on:
-  schedule:
-    - cron: "30 16 * * 1-5"     # 22:00 IST, Monday to Friday
+  # GitHub cron removed 18 Dec 2026: the Oracle timer starts this; oracle-backup.yml starts it if Oracle misses a slot
   workflow_dispatch:
 permissions: { contents: read }
 concurrency: { group: gold-demo-daily, cancel-in-progress: false }
@@ -38,7 +37,7 @@ jobs:
         if: steps.window.outputs.run == '1'
         run: |
           pip install -q pandas==3.0.6
-          cd 07-trading && python3 research/demo_vs_replay.py /tmp/demo.log "reports/demo-daily/$(date -u +%F).md"
+          cd 07-trading && python3 research/demo_vs_replay.py /tmp/demo.log "reports/demo-daily/$(date -u +%F).md" research/validation/v17-replay-trades-2026-09-01.csv v1.9   # A506: yardstick = the version that runs (A519: v1.9 since 22 Dec 11:52 server)
       # .gitignore keeps 07-trading/reports out of git (b7 rule), so the report is kept as a 30-day run artifact (A488).
       - name: Keep the report (run artifact)
         if: steps.window.outputs.run == '1'

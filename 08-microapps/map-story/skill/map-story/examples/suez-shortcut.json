@@ -1,0 +1,133 @@
+{
+  "title": "Why the Suez Canal matters",
+  "aspect": "16:9",
+  "style": "night",
+  "scenes": [
+    {
+      "duration": 5,
+      "view": {
+        "fit": [
+          "United Kingdom",
+          "India",
+          "South Africa"
+        ]
+      },
+      "pins": [
+        {
+          "place": "London",
+          "at": 0.3
+        },
+        {
+          "place": "Mumbai",
+          "at": 0.6
+        }
+      ],
+      "routes": [
+        {
+          "from": "London",
+          "via": [
+            [
+              -15,
+              30
+            ],
+            [
+              -20,
+              0
+            ],
+            [
+              18.4,
+              -35.5
+            ],
+            [
+              55,
+              -15
+            ]
+          ],
+          "to": "Mumbai",
+          "at": 0.9,
+          "dur": 3.4,
+          "color": "accent2",
+          "label": "around Africa",
+          "mode": "boat"
+        }
+      ],
+      "subtitle": "Before 1869, a ship from London to Bombay sailed all the way around Africa."
+    },
+    {
+      "duration": 5,
+      "view": {
+        "from": {
+          "fit": [
+            "United Kingdom",
+            "India",
+            "South Africa"
+          ]
+        },
+        "to": {
+          "fit": [
+            "Italy",
+            "Egypt",
+            "India"
+          ]
+        }
+      },
+      "highlight": [
+        {
+          "region": "Egypt",
+          "at": 0.4,
+          "color": "accent3"
+        }
+      ],
+      "routes": [
+        {
+          "from": "London",
+          "via": [
+            [
+              -10,
+              37
+            ],
+            [
+              32.3,
+              31.3
+            ],
+            [
+              32.6,
+              29.9
+            ],
+            [
+              43.4,
+              12.6
+            ]
+          ],
+          "to": "Mumbai",
+          "at": 1.0,
+          "dur": 3.2,
+          "label": "through Suez",
+          "mode": "boat"
+        }
+      ],
+      "stamp": {
+        "text": "1869",
+        "at": 0.5
+      },
+      "subtitle": "The canal through Egypt cut thousands of kilometres off the trip to Mumbai."
+    },
+    {
+      "duration": 4,
+      "view": {
+        "around": [
+          32.5,
+          30.5
+        ],
+        "span": 4
+      },
+      "number": {
+        "value": "193 km",
+        "label": "canal length",
+        "at": 0.3
+      },
+      "subtitle": "About 193 km of water changed world trade."
+    }
+  ],
+  "credit": "Sources: Wikipedia \"Suez Canal\"; The Geography of Transport Systems"
+}

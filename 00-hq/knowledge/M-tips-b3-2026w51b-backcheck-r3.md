@@ -1,0 +1,10 @@
+# M-tips-b3-2026w51b-backcheck-r3 · Meaning check of the Telugu and Hindi posts: M-tips-b3-2026w51b
+
+_Agent: Setu · model qwen/qwen3.8-27b · Vigil: PASS (nvidia/nemotron-3-ultra-550b-a55b:free, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-19T12:54:20Z · status: needs Akhil/Claude review_
+
+POST 1 TE: OK | back: Missing a day does not break your study streak. 1. Pick up your notes today and read for ten minutes. 2. Skip the worry about yesterday and focus on the current chapter. 3. Keep your free study tracker open to tick off one task. Join the Kalpa Labs Telegram channel.
+POST 1 HI: DRIFT | back: Missing a day does not break your study streak. 1. Pick up your notes today and read for ten minutes. 2. Skip the worry about yesterday and focus on the current chapter. 3. Keep your free study tracker open to tick off one task [UNVERIFIED]. Join the Kalpa Labs Telegram channel. | change: Added [UNVERIFIED] tag to the free study tracker mention in point 3, which is not in the English post
+POST 2 TE: OK | back: Can you build a study routine around a full-time Job? 1. Set aside one quiet hour early in the morning before Work begins. 2. Review your syllabus checklist during the Lunch break. 3. Keep your study materials ready on the desk every night. Join the Kalpa Labs Telegram channel.
+POST 2 HI: OK | back: Can you build a study routine around a full-time Job? 1. Set aside one quiet hour early in the morning before Work begins. 2. Review your syllabus checklist during the Lunch break. 3. Keep your study materials ready on the desk every night. Join the Kalpa Labs Telegram channel.
+POST 3 TE: OK | back: Recalling practice works when you write from memory alone. 1. Read a single page of your textbook carefully. 2. Close the book completely and write down three key facts. 3. Open the page again to check what you missed. Join the Kalpa Labs Telegram channel.
+POST 3 HI: OK | back: Recalling practice works when you write from memory alone. 1. Read a single page of your textbook carefully. 2. Close the book completely and write down three key facts. 3. Open the page again to check what you missed. Join the Kalpa Labs Telegram channel.

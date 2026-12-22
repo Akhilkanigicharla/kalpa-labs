@@ -19,6 +19,7 @@ export const SITES = {
   'Photo Studio app': ['02-jobcard/apps/photo-studio'],
   'Bhasha Kids app': ['02-jobcard/apps/bhasha-kids'],
   'Kalpa QR': ['08-microapps/qr'],
+  'PinVeil': ['08-microapps/pinveil'],
   'Kit pay page': ['00-hq/site/netlify/functions/_kits/pay-core.mjs', '00-hq/site/netlify/functions/_apps/pay-core.mjs'],
 };
 const EXT = /\.(html|css|astro|mjs|js|jsx|tsx|vue)$/;

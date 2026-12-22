@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>Order a map video · Map Story · Kalpa Labs</title>
+<meta name="description" content="Tell us your topic and facts, pay, and get your map video on a private order page.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://kalpalabs.dpdns.org/map-story/order/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/map-story/tokens.css">
+<link rel="stylesheet" href="/map-story/ms.css">
+<link rel="stylesheet" href="/tap.css">
+</head>
+<body data-page="order">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in"><a class="brand" href="/map-story/">Map Story</a></div></header>
+<main id="main">
+<h1>Your map video</h1>
+
+<section id="brief">
+<p class="lead">Step 1 of 2: tell us what the video is about. Step 2: pay. Your brief stays saved in this browser while you pay.</p>
+<form id="bf" class="card" novalidate>
+  <label for="topic">What is the video about? <span class="hint">For example "How the Godavari reaches the sea" or "Our new shop in Kukatpally".</span></label>
+  <input type="text" id="topic" name="topic" maxlength="200" required autocomplete="off">
+  <label for="facts">Key facts to show <span class="hint">Dates, numbers and short points, one per line. We only state what you give us and well-known basics.</span></label>
+  <textarea id="facts" name="facts" maxlength="1200" aria-describedby="fc"></textarea>
+  <div id="fc" class="count">0 / 1200</div>
+  <label for="places">Places to show <span class="hint">Cities, states or countries, in order. Optional.</span></label>
+  <input type="text" id="places" name="places" maxlength="300" autocomplete="off">
+  <label for="lang">Subtitle language</label>
+  <select id="lang" name="lang"><option value="en">English</option><option value="te">Telugu (తెలుగు)</option><option value="hi">Hindi (हिन्दी)</option></select>
+  <label for="aspect">Format</label>
+  <select id="aspect" name="aspect"><option value="9:16">Reel or Short (9:16, tall)</option><option value="16:9">YouTube (16:9, wide)</option></select>
+  <label for="style">Look</label>
+  <select id="style" name="style"><option value="atlas">Cream paper atlas</option><option value="night">Night (dark)</option></select>
+  <div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input type="text" id="website" name="website" tabindex="-1" autocomplete="off"></div>
+  <label class="check"><input type="checkbox" id="agree" name="agree" value="yes"> <span>My brief has no one's private details (like phone numbers or addresses of people), and I may use these facts in a public video.</span></label>
+  <p id="bmsg" role="alert" class="err"></p>
+  <p class="small muted">We keep your brief and video only to make and deliver it, and delete both 30 days after delivery. A brief that is not paid for is deleted after 2 days. Your brief is read by AI models from Groq and Cloudflare to write the script; they do not use it to train.</p>
+  <p class="row"><button class="btn primary" id="save" type="submit">Save brief and go to payment</button></p>
+</form>
+<section id="pay" class="card" hidden>
+  <p class="okmsg">Brief saved. Step 2: pay for your video.</p>
+  <p class="muted small">₹499 in India (UPI or card, Razorpay); paying from outside India opens soon. The price shown is the full price: no extra charges at checkout. After paying, tap the button on the payment page to come back here.</p>
+  <div class="pick"><a class="btn primary" href="/apps/pay/mapstory-video-in/">Pay ₹499 (India)</a><!-- PayPal $15: put back <a class="btn" href="/apps/pay/mapstory-video-intl/">Pay $15 (outside India)</a> once PayPal keys are set and mapstory-video-intl is on_sale --></div>
+  <p class="small"><button class="btn" id="edit" type="button">Change my brief</button></p>
+</section>
+<p class="small muted">Paid already on another phone? Restore it on the payment page with your payment ID, then come back here.</p>
+</section>
+
+<section id="claiming" hidden><p><span class="skel" aria-hidden="true"></span> Confirming your payment…</p><p id="cmsg" role="alert" class="err"></p></section>
+
+<section id="status" hidden>
+<p class="muted small">Bookmark this page: it is your private order link. Keep your payment ID too.</p>
+<div class="card">
+  <p id="words" role="status" aria-live="polite"><span class="skel" aria-hidden="true"></span> Loading…</p>
+  <p id="topicline" class="muted small"></p>
+  <div class="row" id="getrow" hidden><a class="btn primary" id="get" href="#">Download your video (MP4)</a></div>
+  <p id="exp" class="small muted"></p>
+</div>
+<div id="scriptbox" hidden><h2>Script lines</h2><ol class="script" id="script"></ol><p id="sources" class="small muted"></p></div>
+<form id="cf" class="card" hidden novalidate>
+  <h2>One free change</h2>
+  <label for="change">What should we change? <span class="hint">For example "use 1,465 km" or "show Bhadrachalam too".</span></label>
+  <textarea id="change" maxlength="600"></textarea>
+  <p id="chmsg" role="alert"></p>
+  <button class="btn primary" type="submit">Send my change</button>
+</form>
+</section>
+<p class="small muted">Help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>. Never send us card numbers or passwords.</p>
+</main>
+<footer><a href="/map-story/">Map Story</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy#map-story">Privacy notice</a><br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>
+<script src="/map-story/ms.js" defer></script>
+<script src="/tap.js" defer></script>
+</body>
+</html>

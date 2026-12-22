@@ -1,107 +1,107 @@
 {
- "date": "2026-12-17",
- "ranked_on": "2026-12-18",
+ "date": "2026-12-21",
+ "ranked_on": "2026-12-22",
  "relevance": "char-3gram gate + multilingual-e5-small rank",
  "topics": [
   {
    "topic": "Staff Selection Commission",
    "wiki": "en.wikipedia",
-   "views": 683,
+   "views": 6298,
    "source": "syllabus watch",
-   "growth_z": 3.252,
+   "growth_z": 2.998,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.9134
+   "score": 0.9293
   },
   {
-   "topic": "Graduate Aptitude Test in Engineering",
+   "topic": "National Payments Corporation of India",
    "wiki": "en.wikipedia",
-   "views": 275,
-   "source": "syllabus watch",
-   "growth_z": 3.598,
-   "relevance": 1.0,
-   "pillar": "exam-prep",
-   "score": 0.9134
-  },
-  {
-   "topic": "Fundamental Rights in India",
-   "wiki": "en.wikipedia",
-   "views": 6,
-   "source": "syllabus watch",
-   "growth_z": 1.866,
-   "relevance": 1.0,
-   "pillar": "exam-prep",
-   "score": 0.7622
-  },
-  {
-   "topic": "ChatGPT",
-   "wiki": "en.wikipedia",
-   "views": 35795,
+   "views": 33271,
    "source": "top list",
-   "growth_z": 1.497,
-   "relevance": 0.902,
+   "growth_z": 2.398,
+   "relevance": 0.89,
+   "pillar": "exam-prep",
+   "score": 0.8053
+  },
+  {
+   "topic": "Supreme Court of India",
+   "wiki": "en.wikipedia",
+   "views": 568,
+   "source": "syllabus watch",
+   "growth_z": 1.981,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.7937
+  },
+  {
+   "topic": "Union Public Service Commission",
+   "wiki": "en.wikipedia",
+   "views": 1375,
+   "source": "syllabus watch",
+   "growth_z": 1.696,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.7557
+  },
+  {
+   "topic": "International Convention on the Elimination of All Forms of Racial Discrimination",
+   "wiki": "en.wikipedia",
+   "views": 19040,
+   "source": "top list",
+   "growth_z": 2.205,
+   "relevance": 0.815,
+   "pillar": "exam-prep",
+   "score": 0.7496
+  },
+  {
+   "topic": "Google",
+   "wiki": "en.wikipedia",
+   "views": 19199,
+   "source": "top list",
+   "growth_z": 2.208,
+   "relevance": 0.925,
    "pillar": "tech-tools",
-   "score": 0.5604
+   "score": 0.6644
   },
   {
-   "topic": "भारत का संविधान",
+   "topic": "मनोवैज्ञानिक परीक्षण",
    "wiki": "hi.wikipedia",
-   "views": 860,
+   "views": 671,
    "source": "top list",
-   "growth_z": 0.111,
-   "relevance": 0.945,
+   "growth_z": 1.048,
+   "relevance": 0.907,
    "pillar": "exam-prep",
-   "score": 0.5062
+   "score": 0.6321
   },
   {
-   "topic": "विधान सभा",
+   "topic": "आद्य-इतिहास",
    "wiki": "hi.wikipedia",
-   "views": 399,
+   "views": 164,
    "source": "top list",
-   "growth_z": -0.174,
-   "relevance": 0.898,
+   "growth_z": 0.562,
+   "relevance": 0.916,
    "pillar": "exam-prep",
-   "score": 0.4494
+   "score": 0.5709
   },
   {
-   "topic": "भूगोल",
-   "wiki": "hi.wikipedia",
-   "views": 165,
+   "topic": "పవిత్ర గౌడ",
+   "wiki": "te.wikipedia",
+   "views": 30,
    "source": "top list",
-   "growth_z": -0.5,
-   "relevance": 1.0,
+   "growth_z": -0.017,
+   "relevance": 0.846,
    "pillar": "exam-prep",
-   "score": 0.4467
+   "score": 0.4657
   },
   {
-   "topic": "भारतीय संविधान सभा",
-   "wiki": "hi.wikipedia",
-   "views": 221,
+   "topic": "ఆంధ్రప్రదేశ్ శాసనసభ నియోజకవర్గాల జాబితా",
+   "wiki": "te.wikipedia",
+   "views": 39,
    "source": "top list",
-   "growth_z": -0.392,
-   "relevance": 0.921,
+   "growth_z": -0.246,
+   "relevance": 0.87,
    "pillar": "exam-prep",
-   "score": 0.4295
-  },
-  {
-   "topic": "भारत का इतिहास",
-   "wiki": "hi.wikipedia",
-   "views": 186,
-   "source": "top list",
-   "growth_z": -0.456,
-   "relevance": 0.939,
-   "pillar": "exam-prep",
-   "score": 0.4282
-  },
-  {
-   "topic": "छत्तीसगढ़ विधान सभा",
-   "wiki": "hi.wikipedia",
-   "views": 295,
-   "source": "top list",
-   "growth_z": -0.285,
-   "relevance": 0.854,
-   "pillar": "exam-prep",
-   "score": 0.417
+   "score": 0.4448
   }
  ],
  "exams": [
@@ -109,40 +109,40 @@
    "exam": "GATE 2027 CS",
    "event": "City allotment notification",
    "date": "2027-01-04",
-   "days": 17,
-   "nearness": 0.567,
+   "days": 13,
+   "nearness": 0.648,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   },
   {
    "exam": "UPSC CSE 2027",
    "event": "Notification: CSE 2027",
    "date": "2027-01-13",
-   "days": 26,
-   "nearness": 0.42,
+   "days": 22,
+   "nearness": 0.48,
    "source": "https://www.upsc.gov.in/examinations/exam-calendar"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS1 forenoon, CS2 afternoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-06",
-   "days": 50,
-   "nearness": 0.189,
+   "days": 46,
+   "nearness": 0.216,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS3 forenoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-07",
-   "days": 51,
-   "nearness": 0.183,
+   "days": 47,
+   "nearness": 0.209,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Result",
    "date": "2027-03-19",
-   "days": 91,
-   "nearness": 0.048,
+   "days": 87,
+   "nearness": 0.055,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   }
  ],

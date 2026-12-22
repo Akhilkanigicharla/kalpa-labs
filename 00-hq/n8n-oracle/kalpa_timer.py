@@ -8,7 +8,8 @@ Each run, by UTC time:
     daily-brief.yml at 15:30 (21:00 IST); since 18 Dec 2026 ("worlds must run without Claude") also worlds-health.yml at
     :05 every hour (its 03:05 run = the 08:35 IST all-worlds note), live-rooms.yml at :11 of odd hours 03-17 (08:41-22:41
     IST, the job a Claude routine used to do) and gold-demo-daily.yml at 16:30 Monday-Friday (22:00 IST); and facts-audit.yml
-    at 06:35 on even days of the month (12:05 IST, the free version of the paused Claude fact-check task). Needs a fine-grained GitHub token (Actions: write, kalpa-labs only) in
+    at 06:35 on even days of the month (12:05 IST, the free version of the paused Claude fact-check task); since 19 Dec 2026
+    autoship.yml at 04:25 and 10:25 (09:55 and 15:55 IST) and autoship-deploy.yml at 14:55 (20:25 IST), 00-hq/autoship. Needs a fine-grained GitHub token (Actions: write, kalpa-labs only) in
     /etc/kalpa/gh_token; without it only the ping runs.
 Settings: /etc/kalpa/timer.env (N8N_PING_URL=...). Standard library only; prints status codes, never the token.
 Run: python3 kalpa_timer.py [--now 2026-12-11T01:50:00Z] [--dry-run]
@@ -44,6 +45,12 @@ def due(t):
         out.append("gold-demo-daily.yml")
     if (t.hour, t.minute) == (6, 35) and t.day % 2 == 0:
         out.append("facts-audit.yml")
+    if (t.hour, t.minute) == (3, 40):  # 09:10 IST: daily CEO job (money note + tasks), after the 08:35 worlds note
+        out.append("ceo-autopilot.yml")
+    if (t.hour, t.minute) in ((4, 25), (10, 25)):  # 09:55 IST research + one fix, 15:55 IST one more fix (00-hq/autoship)
+        out.append("autoship.yml")
+    if (t.hour, t.minute) == (14, 55):  # 20:25 IST: autoship deploy check (batched, budget-aware, rollback on a bad smoke)
+        out.append("autoship-deploy.yml")
     return out
 
 

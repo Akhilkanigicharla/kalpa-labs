@@ -22,8 +22,11 @@ check(K.due(U(15, 35)) == [], "nothing at :35")
 check(K.due(U(3, 5)) == ["worlds-health.yml"], "worlds health hourly (03:05 = 08:35 IST note)")
 check(K.due(U(3, 10)) == ["live-rooms.yml"] and K.due(U(4, 10)) == [] and K.due(U(19, 10)) == [], "live rooms odd hours 03-17")
 check("gold-demo-daily.yml" in K.due(U(16, 30)), "gold demo check 22:00 IST on a weekday")
-check(sum(len(K.due(U(h, m))) for h in range(24) for m in range(0, 60, 5)) == 48 + 12 + 1 + 24 + 8 + 1, "94 starts on an odd weekday")
+check(sum(len(K.due(U(h, m))) for h in range(24) for m in range(0, 60, 5)) == 48 + 12 + 1 + 24 + 8 + 1 + 1 + 3, "98 starts on an odd weekday (daily CEO job + autoship included)")
 check(K.due(datetime(2026, 12, 18, 6, 35, tzinfo=timezone.utc)) == ["facts-audit.yml"] and K.due(U(6, 35)) == [], "free audit on even days 12:05 IST")
+check(K.due(U(3, 40)) == ["ceo-autopilot.yml"] and "ceo-autopilot.yml" not in K.due(U(3, 45)), "daily CEO money job at 09:10 IST")
+check(K.due(U(4, 25)) == ["autoship.yml"] and K.due(U(10, 25)) == ["autoship.yml"] and K.due(U(14, 55)) == ["autoship-deploy.yml"],
+      "autoship 09:55 + 15:55 IST, deploy check 20:25 IST")
 check(K.tick(U(7, 50, 3)) == U(7, 50) and K.tick(U(7, 52, 0)) == U(7, 50), "late start rounds down to the tick")
 
 calls = []

@@ -113,3 +113,32 @@ describe("site readers", () => {
     expect(c.tags).toEqual(["work"]);
   });
 });
+
+describe("save everything (artifacts, canvas, images, sources)", () => {
+  it("keeps Perplexity sources and web images, not its own links or icons", () => {
+    const d = page(`<div class="group/query"><span class="whitespace-pre-line">best sql book</span></div>
+      <div id="markdown-content-1"><div class="prose"><p>Try this <a href="https://example.org/sql">SQL Guide</a> and <a href="https://www.perplexity.ai/x">more</a>.
+      <a href="https://example.org/sql">dup</a> <a href="javascript:alert(1)">bad</a></p><img src="https://cdn.example.org/cover.png" alt="Book cover">
+      <img src="https://ex.org/fav.ico" width="16" height="16"><img src="blob:https://x/1" alt="made"></div></div>`, "SQL - Perplexity");
+    const c = ok(extract(d, "https://www.perplexity.ai/search/abc"));
+    const parts = c.messages.find((m) => m.role === "assistant")!.parts!;
+    expect(parts.filter((p) => p.kind === "citation").map((p) => p.url)).toEqual(["https://example.org/sql"]);
+    expect(parts.filter((p) => p.kind === "image").map((p) => p.url ?? p.text?.slice(0, 4))).toEqual(["https://cdn.example.org/cover.png", "Made"]);
+  });
+  it("keeps a Claude artifact's name, and its code when the panel is open", () => {
+    const d = page(`<div data-testid="user-message">make a game</div>
+      <div class="font-claude-response"><p>Here you go</p><div class="artifact-block-cell"><div class="leading-tight">Snake game</div><div>Click to open</div></div></div>
+      <div data-testid="artifact-view"><h2>Snake game</h2><pre><code class="language-html">&lt;canvas id="c"&gt;&lt;/canvas&gt;</code></pre></div>`, "Game - Claude");
+    const c = ok(extract(d, "https://claude.ai/chat/123"));
+    const art = c.messages.find((m) => m.role === "assistant")!.parts!.find((p) => p.kind === "artifact")!;
+    expect(art.title).toBe("Snake game");
+    expect(art.text).toContain('<canvas id="c">');
+    expect(art.lang).toBe("html");
+  });
+  it("drops malformed parts that arrive from a page", async () => {
+    const { cleanParts, partsToMarkdown } = await import("../lib/parts");
+    expect(cleanParts([{ kind: "image", url: "http://x.com/a.png" }, { kind: "evil", text: "x" }, { kind: "citation", title: "A", url: "https://a.com/" }, null])).toEqual([{ kind: "citation", title: "A", url: "https://a.com/" }]);
+    expect(cleanParts("nope")).toBeUndefined();
+    expect(partsToMarkdown([{ kind: "artifact", title: "T", text: "x=1", lang: "py" }, { kind: "citation", title: "A", url: "https://a.com/" }])).toBe("**Artifact: T**\n\n```py\nx=1\n```\n\nSources:\n\n1. [A](https://a.com/)");
+  });
+});

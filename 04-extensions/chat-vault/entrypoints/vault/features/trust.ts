@@ -8,7 +8,7 @@ import { maskChat, maskSummary } from "../../../lib/pii";
 import { accessOf, explain, UPDATE_KEY, type UpdateNote } from "../../../lib/trust";
 import { folders } from "../state";
 import { download, h, main, put, toast } from "../ui";
-import { chatActions, nav, onBoot, routes, settingsSections } from "../hooks";
+import { chatActions, msgExtras, nav, onBoot, routes, settingsSections } from "../hooks";
 
 const SHIELD = '<path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/>';
 const kb = (n: number) => (n < 1024 ? `${n} bytes` : `${(n / 1024).toFixed(1)} KB`);
@@ -80,3 +80,28 @@ settingsSections.push(async () => {
 });
 
 export const maskExports = maskOn;
+
+// ---------- Save everything: artifacts, canvas, images and sources under the message they belong to
+msgExtras.push((c, m) => {
+  if (!m.parts?.length) return null;
+  const docs = m.parts.filter((p) => p.kind === "artifact" || p.kind === "canvas");
+  const imgs = m.parts.filter((p) => p.kind === "image");
+  const src = m.parts.filter((p) => p.kind === "citation");
+  const link = (url: string, text: string) => h("a", { href: url, target: "_blank", rel: "noopener noreferrer" }, text);
+  return h("div", { class: "parts" },
+    ...docs.map((p) => {
+      const pre = h("pre", {}, h("code", {}, p.text ?? ""));
+      const copy = h("button", { class: "btn small", type: "button", onclick: async () => { await navigator.clipboard.writeText(p.text ?? ""); toast("Copied."); } }, "Copy");
+      const save = h("button", { class: "btn small", type: "button", onclick: () => download(`${safeName(p.title ?? c.title)}.${extFor(p.lang)}`, p.text ?? "", "text/plain") }, "Download");
+      return h("details", { class: "part-doc card", open: false },
+        h("summary", {}, h("span", { class: "part-kind" }, p.kind === "canvas" ? "Canvas" : "Artifact"), ` ${p.title ?? "Untitled"}`),
+        p.text ? h("div", { class: "stack" }, h("div", { class: "row" }, copy, save), pre)
+          : h("p", { class: "small muted" }, "Only its name was on the page. Open it on the site, then save the chat again to keep its content."));
+    }),
+    imgs.length ? h("div", { class: "part-imgs" }, h("h4", {}, imgs.length === 1 ? "Image" : `Images (${imgs.length})`),
+      h("ul", {}, ...imgs.map((p) => h("li", {}, p.url ? link(p.url, p.title || "Image") : h("span", { class: "muted" }, `${p.title}: ${p.text ?? ""}`)))),
+      h("p", { class: "small muted" }, "Shown as links so the vault never contacts other websites by itself.")) : null,
+    src.length ? h("div", { class: "part-src" }, h("h4", {}, `Sources (${src.length})`),
+      h("ol", {}, ...src.map((p) => h("li", {}, link(p.url!, p.title || new URL(p.url!).host), h("span", { class: "muted small" }, ` ${new URL(p.url!).host}`))))) : null);
+});
+const extFor = (lang?: string) => ({ html: "html", javascript: "js", js: "js", typescript: "ts", ts: "ts", python: "py", py: "py", css: "css", json: "json", markdown: "md", md: "md", jsx: "jsx", tsx: "tsx", svg: "svg" } as Record<string, string>)[(lang ?? "").toLowerCase()] ?? "txt";

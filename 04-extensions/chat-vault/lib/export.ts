@@ -1,5 +1,6 @@
 // Exports made on this computer: no server ever sees a chat (ChatGPT Exporter, a rival, makes its PDFs on its own server).
 import { BRAND } from "./brand";
+import { partsToMarkdown } from "./parts";
 import { strToU8, zipSync } from "fflate";
 import { type Chat, type Folder, SITE_NAMES } from "./model";
 
@@ -30,7 +31,7 @@ export function chatToMarkdown(c: Chat, folder?: Folder | null): string {
     `# ${c.title}`,
     "",
   ].filter((l) => l !== null);
-  const body = c.messages.map((m) => `## ${m.role === "user" ? "You" : who}${m.starred ? " ⭐" : ""}\n\n${m.text}\n`);
+  const body = c.messages.map((m) => `## ${m.role === "user" ? "You" : who}${m.starred ? " ⭐" : ""}\n\n${m.text}\n${m.parts?.length ? `\n${partsToMarkdown(m.parts)}\n` : ""}`);
   return `${head.join("\n")}\n${body.join("\n")}`;
 }
 

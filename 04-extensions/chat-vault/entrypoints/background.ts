@@ -1,5 +1,6 @@
 // The extension's background: saves what the page reader sends, opens the side panel from the toolbar button,
 // runs the keyboard shortcut and tidies the trash. It has no network code at all (Pro checks run in the vault page).
+import { cleanParts } from "../lib/parts";
 import { type Access, accessOf, diffAccess, MANIFEST_KEY, UPDATE_KEY, type UpdateNote } from "../lib/trust";
 import { emptyOldTrash, saveChat } from "../lib/db";
 import { SITE_IDS, type SiteId } from "../lib/model";
@@ -35,6 +36,8 @@ export default defineBackground(() => {
     if (m?.type !== "save") return false;
     // only our own content script on an AI site may save (never another extension or a web page)
     if (sender.id !== browser.runtime.id || !sender.tab || !okChat(m.chat)) { reply({ ok: false }); return false; }
+    // parts (artifacts, images, sources) come from a web page: keep only well-formed ones
+    m.chat.messages = m.chat.messages.map((x) => { const parts = cleanParts((x as { parts?: unknown }).parts); const { parts: _drop, ...rest } = x as typeof x & { parts?: unknown }; return parts ? { ...rest, parts } : rest; });
     saveChat(m.chat, "page").then((r) => {
       reply({ ok: true, added: r.added, total: r.chat.messages.length, created: r.created });
       if (sender.tab?.id !== undefined) {

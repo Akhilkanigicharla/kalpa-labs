@@ -2,9 +2,10 @@
 // Selectors are facts gathered 19 Dec 2026 from recently updated open-source exporters (research/site-selectors-2026-12-19.md):
 // newest markup first, older markup as a fallback, because sites change their pages often (the top complaint about rivals).
 import { toMarkdown } from "./md";
-import { makeMsg, type Msg, type Role, type SiteId, titleTags } from "./model";
+import { makeMsg, type Msg, type Part, type Role, type SiteId, titleTags } from "./model";
+import { MAX_PARTS, MAX_PART_TEXT, partsIn } from "./parts";
 
-export interface Turn { role: Role; el: Element }
+export interface Turn { role: Role; el: Element; parts?: Part[] }
 export interface SiteDef {
   id: SiteId;
   hosts: string[];
@@ -34,6 +35,29 @@ function claudeAnswer(el: Element): Element {
     }
   }
   return c.textContent?.trim() ? c : el;
+}
+
+/** Claude artifact cards inside an answer: their names (the code itself is in the side panel, added in extract). */
+function claudeArtifacts(el: Element): Part[] {
+  return Array.from(el.querySelectorAll(".artifact-block-cell")).map((a) => ({
+    kind: "artifact" as const,
+    title: (a.querySelector(".leading-tight, [class*='title']")?.textContent ?? a.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 120) || "Artifact",
+  }));
+}
+
+/** The open side panel (Claude artifact or ChatGPT canvas), if any: its title, text and language. */
+export function openPanel(doc: Document, site: SiteId): Part | null {
+  const sel = site === "claude"
+    ? ["#markdown-artifact", "[data-testid='artifact-view'] pre", "[data-testid='artifact-view']"]
+    : site === "chatgpt" ? ["[data-testid='textdoc-editor'] .ProseMirror", "#prosemirror-editor-container .ProseMirror", "section[aria-label*='canvas' i] .ProseMirror", "[data-testid='canvas'] pre", "[data-testid='canvas']"] : [];
+  const el = firstOf(doc, sel);
+  if (!el) return null;
+  const text = ((el as HTMLElement).innerText ?? el.textContent ?? "").trim().slice(0, MAX_PART_TEXT);
+  if (!text) return null;
+  const head = el.closest("[data-testid='artifact-view'], section, aside, [role='dialog']")?.querySelector("h1, h2, h3, header [class*='title'], [data-testid*='title']");
+  const code = el.matches("pre") ? el : el.querySelector("code[class*='language-']");
+  const lang = /language-([\w+#-]+)/.exec(code?.querySelector?.("code")?.className ?? code?.className ?? "")?.[1];
+  return { kind: site === "claude" ? "artifact" : "canvas", title: (head?.textContent ?? "").trim().slice(0, 120) || (site === "claude" ? "Artifact" : "Canvas"), text, ...(lang ? { lang } : {}) };
 }
 
 /** Turns from two selectors (user, assistant), merged in page order, keeping only the outermost match. */
@@ -70,7 +94,7 @@ export const SITES: SiteDef[] = [
     chatId: (u) => u.pathname.match(/^\/chat\/([^/?#]+)/)?.[1] ?? null,
     title: (d) => cleanTitle(d.title, /\s+[-|]\s+Claude$/i, /^Claude$/i),
     turns: (d) => pair(d, "[data-testid='user-message']", "[data-testid='assistant-message'], [data-cds='AssistantMessage'], .font-claude-response:not(#markdown-artifact), .font-claude-message")
-      .map((t) => (t.role === "assistant" ? { ...t, el: claudeAnswer(t.el) } : t)),
+      .map((t) => (t.role === "assistant" ? { ...t, el: claudeAnswer(t.el), parts: claudeArtifacts(t.el) } : t)),
   },
   {
     id: "gemini",
@@ -141,8 +165,23 @@ export function extract(doc: Document, href: string): ExtractResult {
   const id = site.chatId(url);
   if (!id) return { ok: false, reason: "no-chat" };
   const messages = site.turns(doc)
-    .map((t) => makeMsg(t.role, t.role === "user" ? ((t.el as HTMLElement).innerText ?? t.el.textContent ?? "").replace(/^\s*You said:?\s*/i, "") : toMarkdown(t.el)))
-    .filter((m) => m.text);
+    .map((t) => {
+      const m = makeMsg(t.role, t.role === "user" ? ((t.el as HTMLElement).innerText ?? t.el.textContent ?? "").replace(/^\s*You said:?\s*/i, "") : toMarkdown(t.el));
+      const parts = [...(t.parts ?? []), ...partsIn(t.el, url.hostname, t.role)].slice(0, MAX_PARTS);
+      return parts.length ? { ...m, parts } : m;
+    })
+    .filter((m) => m.text || m.parts?.length);
+  // the open artifact / canvas panel belongs to the last answer that names it (or the last answer)
+  const panel = openPanel(doc, site.id);
+  if (panel) {
+    const answers = messages.filter((m) => m.role === "assistant");
+    const named = [...answers].reverse().find((m) => m.parts?.some((p) => p.kind === panel.kind && p.title && panel.title && p.title.toLowerCase() === panel.title.toLowerCase()));
+    const target = named ?? answers.at(-1);
+    if (target) {
+      const same = target.parts?.find((p) => p.kind === panel.kind && (!panel.title || p.title?.toLowerCase() === panel.title.toLowerCase()) && !p.text);
+      if (same) Object.assign(same, panel); else target.parts = [...(target.parts ?? []), panel].slice(0, MAX_PARTS);
+    }
+  }
   if (!messages.length) return { ok: false, reason: "empty" };
   const firstUser = messages.find((m) => m.role === "user")?.text ?? "";
   const raw = titleTags(site.title(doc));

@@ -85,7 +85,7 @@ export class VaultIndex {
   add(c: Chat) {
     if (this.chats.has(c.id)) this.remove(c.id);
     this.chats.set(c.id, c);
-    this.ms.addAll(c.messages.map((m, i) => ({ id: `${c.id}#${i}`, chatId: c.id, i, role: m.role, site: c.site, ts: m.ts ?? c.updatedAt, title: i === 0 ? c.title : "", text: m.text, code: m.code.length > 0 })));
+    this.ms.addAll(c.messages.map((m, i) => ({ id: `${c.id}#${i}`, chatId: c.id, i, role: m.role, site: c.site, ts: m.ts ?? c.updatedAt, title: i === 0 ? c.title : "", text: m.parts?.length ? `${m.text}\n${m.parts.map((p) => `${p.title ?? ""} ${(p.text ?? "").slice(0, 20000)}`).join("\n")}` : m.text, code: m.code.length > 0 })));
     if (!c.messages.length) this.ms.add({ id: `${c.id}#t`, chatId: c.id, i: -1, role: "user", site: c.site, ts: c.updatedAt, title: c.title, text: "", code: false });
   }
   remove(id: string) {

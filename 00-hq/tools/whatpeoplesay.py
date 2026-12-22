@@ -20,7 +20,7 @@ BLOCKED_WORDS = ("instagram", "insta", "twitter", "tweet", "x.com", "tiktok", "f
                  "phone number", "mobile number", "address of", "contact of", "who is",
                  "profile of", "home address", "email of")
 HONORIFICS = r"\b(mr|mrs|ms|dr|sri|shri|smt|garu|ji|sir|madam)\b\.?"
-UA = "kalpa-labs-research/1.0 (monthly topic research; github.com/Akhilkanigicharla/kalpa-labs)"
+UA = "kalpa-labs-research/1.0 (monthly topic research; +https://kalpalabs.dpdns.org/)"
 
 
 class Refused(ValueError):

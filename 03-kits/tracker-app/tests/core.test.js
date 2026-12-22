@@ -646,3 +646,82 @@ test('exam window: once it has started, count to its last day and say so; a wind
   assert.equal(KT.countdown(gateKit, '2027-02-10', '2027-02-13').win, false);             // the student's own day wins
   assert.ok(KT.plan(gateKit, KT.fresh(gateKit, '2027-02-10'), '2027-02-10').perDay > 0);   // still a plan, not "exam today"
 });
+
+test('fresh start: next Monday and the 1st of next month, with the real dates (Monday -> a week later, December -> January)', () => {
+  assert.equal(KT.nextMonday('2026-12-22'), '2026-12-28');               // Tuesday
+  assert.equal(KT.nextMonday('2026-12-27'), '2026-12-28');               // Sunday: tomorrow
+  assert.equal(KT.nextMonday('2026-12-28'), '2027-01-04');               // Monday: the following Monday
+  assert.equal(KT.nextMonday('2026-12-31'), '2027-01-04');               // across the year
+  assert.equal(KT.nextMonday('2028-02-26'), '2028-02-28');               // Saturday, leap year
+  assert.equal(KT.firstOfNextMonth('2026-12-22'), '2027-01-01');
+  assert.equal(KT.firstOfNextMonth('2026-12-01'), '2027-01-01');
+  assert.equal(KT.firstOfNextMonth('2027-01-31'), '2027-02-01');         // no 31 Feb overflow
+  assert.equal(KT.firstOfNextMonth('2028-02-29'), '2028-03-01');
+  assert.deepEqual(KT.startChoices('2026-12-22'), [['today', '2026-12-22'], ['monday', '2026-12-28'], ['month', '2027-01-01']]);
+  assert.equal(KT.checkBegin('', '2026-12-22'), '');
+  assert.equal(KT.checkBegin('2026-12-22', '2026-12-22'), '');            // today is the default, stored as ''
+  assert.equal(KT.checkBegin('2027-01-01', '2026-12-22'), '2027-01-01');
+  for (const bad of ['2026-12-21', '2027-12-01', '2026-02-30', 'monday', 20261228, {}]) assert.equal(KT.checkBegin(bad, '2026-12-22'), null);
+});
+
+test('fresh start: nothing new before the start day, the pace counts from it, and the calendar starts on it', () => {
+  const s = S('2026-12-22'); s.begin = '2026-12-28';
+  const before = KT.today(kit, s, '2026-12-22');
+  assert.equal(before.waiting, '2026-12-28'); assert.equal(before.left, 0); assert.equal(before.finished, false);
+  const p = KT.plan(kit, s, '2026-12-22');
+  assert.equal(p.start, '2026-12-28'); assert.equal(p.days, KT.daysBetween('2026-12-28', '2027-02-06'));
+  assert.equal(p.finish, KT.addDays('2026-12-28', Math.ceil(p.sittings / p.perDay) - 1));
+  const on = KT.today(kit, s, '2026-12-28');                               // the day comes: the plan starts, nothing to change
+  assert.equal(on.waiting, ''); assert.deepEqual(on.tasks.map(x => x.topic.id), ['t0', 't1']);
+  const ics = KT.reminderIcs(kit, s, { time: '07:00', today: '2026-12-22', now: 0, title: 'Study', body: 'b', examTitle: 'Exam' });
+  assert.match(ics.text, /DTSTART:20261228T070000/);
+  const s0 = S('2026-12-22');                                                // default stays today, exactly as before
+  assert.equal(KT.today(kit, s0, '2026-12-22').waiting, '');
+  assert.match(KT.reminderIcs(kit, s0, { time: '07:00', today: '2026-12-22', now: 0, title: 'S', body: 'b', examTitle: 'E' }).text, /DTSTART:20261222T070000/);
+  assert.equal(KT.plan(kit, s0, '2026-12-22').days, KT.countdown(kit, '2026-12-22', '').days);
+  const late = S('2027-02-01'); late.begin = '2027-02-06';                   // a start on the exam day (the exam moved): ignored, the plan runs from today
+  assert.equal(KT.startDay(kit, late, '2027-02-01'), '2027-02-01'); assert.equal(KT.today(kit, late, '2027-02-01').waiting, '');
+  assert.ok(KT.plan(kit, late, '2027-02-01').perDay > 0);
+  assert.equal(KT.startDay(kit, { ...late, begin: '2027-02-03' }, '2027-02-01'), '2027-02-03');
+});
+
+test('fresh start: a backup keeps a coming start day; a past, far or junk one becomes today', () => {
+  const s = S(KT.iso(new Date())), soon = KT.addDays(s.start, 3);
+  s.begin = soon; s.cal = true; s.gsOff = true;
+  const r = KT.importState(KT.exportState(s), kit);
+  assert.equal(r.state.begin, soon); assert.equal(r.state.cal, true); assert.equal(r.state.gsOff, true);
+  for (const bad of [KT.addDays(s.start, -1), KT.addDays(s.start, 400), '<img>', 7]) {
+    assert.equal(KT.importState(JSON.stringify({ ...s, begin: bad, cal: 'yes', gsOff: 1 }), kit).state.begin, '');
+  }
+  assert.equal(KT.importState(JSON.stringify({ ...s, cal: 'yes' }), kit).state.cal, false);
+});
+
+test('getting started: only true steps are ticked, each the moment it happens', () => {
+  const s = S('2026-12-22');
+  let g = KT.setupSteps(kit, s);
+  assert.deepEqual(g.steps.map(x => [x.k, x.done]), [['unlock', true], ['syllabus', true], ['cal', false], ['first', false]]);
+  assert.equal(g.steps[1].n, 10); assert.equal(g.done, 2); assert.equal(g.all, false);
+  KT.startWhere(kit, s, ['t0'], '2026-12-22');                               // telling the welcome what you already know is not a tick
+  KT.logMinutes(s, '', '2026-12-22', 20);                                    // nor is the study timer
+  assert.equal(KT.setupSteps(kit, s).steps[3].done, false);
+  s.cal = true; KT.study(kit, s, 't1', '2026-12-22');
+  g = KT.setupSteps(kit, s); assert.equal(g.done, 4); assert.equal(g.all, true);
+  const p = S('2026-12-22'); KT.setStatus(p, 't3', 2, '2026-12-22'); assert.equal(KT.setupSteps(kit, p).steps[3].done, true);   // a tick on Progress counts
+  assert.equal(KT.setupSteps({ ...kit, topics: [] }, S()).steps[1].done, false);
+  const old = { ...S('2026-12-01'), topics: { t0: { s: 2, d: '2026-12-01', r: 1, rd: '' } }, days: ['2026-12-01'] }; delete old.ticked;
+  assert.equal(KT.importState(JSON.stringify(old), kit).state.ticked, true);   // a save from before 22 Dec 2026 that has ticks
+  assert.equal(KT.importState(JSON.stringify({ ...old, days: [] }), kit).state.ticked, false);
+});
+
+test('subject badge: earned when every topic of a subject is done, gone when one is unticked', () => {
+  const s = S('2026-12-01'), maths = () => KT.subjects(kit, s)[0];
+  assert.equal(maths().complete, false);
+  for (let i = 0; i < 5; i++) KT.setStatus(s, 't' + i, 2, '2026-12-01');
+  assert.equal(maths().complete, false);                                     // 5 of 6
+  KT.setStatus(s, 't5', 3, '2026-12-01');
+  assert.equal(maths().complete, true); assert.equal(maths().pctDone, 100);
+  assert.equal(KT.subjects(kit, s)[1].complete, false);
+  KT.setStatus(s, 't2', 1, '2026-12-01');                                    // back to "learning": the badge goes
+  assert.equal(maths().complete, false);
+  assert.equal(KT.subjects({ ...kit, subjects: ['Maths', 'x', 'Empty'] }, s)[2].complete, false);   // a subject with no topics earns nothing
+});

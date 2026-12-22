@@ -1184,14 +1184,15 @@
   "status": "todo",
   "created": "2026-12-22T00:00:00Z",
   "source_task": "CEO-b1-20261221-1",
-  "updated": "2026-12-22T00:22:13Z",
+  "updated": "2026-12-22T00:53:38Z",
   "model": "gemini-3.8-flash",
   "vmodel": "facts_check",
   "lint_last": [
    "line 9: the quoted words \"Is the voice‑agent ready? – Yes, basic voice comma\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
   "tries": 2,
-  "vigil_notes": "FIX:\n- line 9: the quoted words \"Is the voice‑agent ready? – Yes, basic voice comma\" are not in the file reviewed; copy them exactly or drop the finding"
+  "vigil_notes": "FIX:\n- line 9: the quoted words \"Is the voice‑agent ready? – Yes, basic voice comma\" are not in the file reviewed; copy them exactly or drop the finding",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-CEO-b3-20261221-2",
@@ -1207,20 +1208,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-22T00:00:00Z",
   "source_task": "CEO-b3-20261221-2",
-  "updated": "2026-12-22T00:23:40Z",
-  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-22T00:55:04Z",
+  "model": "gemini-3.8-flash",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- L7: \"Kit opens soon\" is not dated; the draft claims a specific date (Jan 2027) not in repo files (UNVERIFIED).\n- L18: Draft claims \"marks are hiding\" and \"lock the fact in,\" implying exam results; add outcome disclaimer.\n- L1/L2: Missing legal name, address, and grievance officer details in the post footer.\n- L26: Missing privacy policy link or data retention notice for the \"early list\" sign-up.\n- L29: \"Join the early list\" implies data collection; ensure opt-in log and STOP mechanism are documented."
+  "tries": 3,
+  "vigil_notes": "FIX:\n- L7: \"Opens soon\" is not dated; add a specific date or remove the urgency claim.\n- L18: Add a brief disclaimer that study tips do not guarantee exam results.\n- L1/L2: Ensure the social profile footer or linked page contains legal identity and grievance officer details.\n- L26: Verify the \"early list\" signup form includes a privacy policy link and data retention info.\n- L27: Confirm the \"early list\" opt-in is separate from any WhatsApp or SMS consent."
  },
  {
   "id": "L-R-b1-post-20261221",

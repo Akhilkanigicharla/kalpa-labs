@@ -39,12 +39,22 @@ def route(kind):
 
 
 class Counter:
+    """Counts answered calls, failed calls (429/413/503) and tokens: prompt, answer, prompt tokens served from the host's cache."""
     def __init__(self):
-        self.n = 0
+        self.n, self.errors, self.tok = 0, 0, [0, 0, 0]
 
     def __call__(self, url, hdr, pay):
+        try:
+            body = R.http_post(url, hdr, pay)
+        except Exception:
+            self.errors += 1
+            raise
         self.n += 1
-        return R.http_post(url, hdr, pay)
+        u = body.get("usage") or {}
+        det = u.get("prompt_tokens_details") or {}
+        for i, v in enumerate((u.get("prompt_tokens"), u.get("completion_tokens"), det.get("cached_tokens") if isinstance(det, dict) else 0)):
+            self.tok[i] += int(v or 0)
+        return body
 
 
 def clean(task):
@@ -62,7 +72,7 @@ def run_arm(task, env, first, first_res, new, tmp):
     """Rounds 1-3 of one arm. first = (draft, model) shared by both arms; first_res = its checked result (old checks)."""
     t, post = clean(task), Counter()
     models, rounds, res, best = route(R.task_kind(task)), 0, None, None
-    T.NORMALISE_V2 = new
+    T.NORMALISE_V2 = R.CACHE_ORDER = new
     try:
         while rounds < 3:
             rounds += 1
@@ -82,22 +92,23 @@ def run_arm(task, env, first, first_res, new, tmp):
             if st in ("review", "rejected"):
                 break
     finally:
-        T.NORMALISE_V2 = True
+        T.NORMALISE_V2 = R.CACHE_ORDER = True
     final = best[1] if best else res
-    return {"passed": passed(final), "rounds": rounds, "calls": post.n, "model": (final or {}).get("model"),
+    return {"passed": passed(final), "rounds": rounds, "calls": post.n, "errors": post.errors, "tokens": post.tok,
+            "model": (final or {}).get("model"),
             "repaired": (final or {}).get("repaired", 0), "draft": (final or {}).get("draft", ""),
             "lint": len((final or {}).get("lint") or []), "vigil": R.parse_verdict((final or {}).get("verdict") or "")[1]}
 
 
 def first_draft(task, env):
     """One writer call + the OLD checks (shared starting point)."""
-    T.NORMALISE_V2 = False
+    T.NORMALISE_V2 = R.CACHE_ORDER = False
     try:
         post = Counter()
         res = R.work(clean(task), env, post, models=route(R.task_kind(task)), revise=False, repair=False)
     finally:
-        T.NORMALISE_V2 = True
-    return res, post.n
+        T.NORMALISE_V2 = R.CACHE_ORDER = True
+    return res, post
 
 
 def context(task):
@@ -153,13 +164,13 @@ def main(argv):
             if "--dry-run" in argv:
                 print("would eval", tid, kind, [m[2] for m in route(kind)])
                 continue
-            first_res, n1 = first_draft(task, env)
+            first_res, p1 = first_draft(task, env)
             if not first_res:
                 print(f"{tid}: no model answered")
                 rows.append({"id": tid, "kind": kind, "no_draft": True})
                 continue
             first = (first_res["draft"], first_res["model"])
-            row, ctx = {"id": tid, "kind": kind, "owner": task.get("owner"), "first_calls": n1}, context(task)
+            row, ctx = {"id": tid, "kind": kind, "owner": task.get("owner"), "first_calls": p1.n, "first_tokens": p1.tok}, context(task)
             for arm, new in (("old", False), ("new", True)):
                 a = run_arm(task, env, first, first_res, new, tmp)
                 time.sleep(WAIT)
@@ -167,16 +178,19 @@ def main(argv):
                 row[arm] = a
             rows.append(row)
             o, n = row["old"], row["new"]
-            print(f"{tid} {kind:10s} old {'PASS' if o['passed'] else 'fail'} r{o['rounds']} c{o['calls']} jury {mean([row], 'old', 'mean')}"
-                  f" | new {'PASS' if n['passed'] else 'fail'} r{n['rounds']} c{n['calls']} jury {mean([row], 'new', 'mean')}", flush=True)
+            print(f"{tid} {kind:10s} old {'PASS' if o['passed'] else 'fail'} r{o['rounds']} c{o['calls']} t{o['tokens']} jury {mean([row], 'old', 'mean')}"
+                  f" | new {'PASS' if n['passed'] else 'fail'} r{n['rounds']} c{n['calls']} t{n['tokens']} jury {mean([row], 'new', 'mean')}", flush=True)
         if "--dry-run" in argv:
             return 0
         done = [r for r in rows if not r.get("no_draft")]
-        summary = {"cases": len(done)}
+        summary = {"cases": len(done), "shared_first_draft_calls": sum(r["first_calls"] for r in done)}
         for arm in ("old", "new"):
             a = [r[arm] for r in done]
             summary[arm] = {"passed": sum(x["passed"] for x in a), "first_round_pass": sum(x["passed"] and x["rounds"] == 1 for x in a),
-                            "rounds": sum(x["rounds"] for x in a), "calls": sum(x["calls"] for x in a) + sum(r["first_calls"] for r in done),
+                            "rounds": sum(x["rounds"] for x in a), "calls_after_first_draft": sum(x["calls"] for x in a),
+                            "failed_calls": sum(x["errors"] for x in a),
+                            "prompt_tokens": sum(x["tokens"][0] for x in a), "answer_tokens": sum(x["tokens"][1] for x in a),
+                            "cached_prompt_tokens": sum(x["tokens"][2] for x in a),
                             "code_flags_left": sum(x["lint"] for x in a),
                             **{k: mean(done, arm, k) for k in ("mean", "accuracy", "usefulness", "complete", "rules", "rework_share")}}
         pairs = [(mean([r], "new", "mean"), mean([r], "old", "mean")) for r in done]

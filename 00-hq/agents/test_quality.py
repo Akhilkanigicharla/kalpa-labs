@@ -145,9 +145,27 @@ class CompanyFacts(unittest.TestCase):
         post = fake_post(["Photo Studio costs ₹99 and opens soon.", "SCORES accuracy=4 usefulness=4 complete=4 rules=4\nPASS"])
         R.RUN_SKIP.clear(); R.USAGE.clear()
         res = R.work({"id": "T5", "title": "Photo Studio caption", "owner": "Kavi"}, {"GROQ_API_KEY": "g"}, post, root)
-        self.assertIn("ON SALE TODAY: NOTHING", post.calls[0][1]["messages"][1]["content"])
-        self.assertIn("ON SALE TODAY: NOTHING", post.calls[1][1]["messages"][1]["content"])
+        writer, judge = (" ".join(m["content"] for m in post.calls[i][1]["messages"]) for i in (0, 1))
+        self.assertIn("ON SALE TODAY: NOTHING", writer)
+        self.assertIn("ON SALE TODAY: NOTHING", judge)
         self.assertTrue(R.vigil_ok(res["verdict"]))
+
+    def test_fixed_part_opens_every_prompt(self):  # A527: same opening words for every agent and judge, so hosts cache them
+        root = tempfile.mkdtemp()
+        os.makedirs(os.path.join(root, "00-hq/agents"))
+        with open(os.path.join(root, R.FACTS_FILE), "w") as fh:
+            fh.write("ON SALE TODAY: NOTHING.")
+        sys_msgs = []
+        for owner in ("Kavi", "Vidhi"):
+            post = fake_post(["Fine draft.", "SCORES accuracy=4 usefulness=4 complete=4 rules=4\nPASS"])
+            R.RUN_SKIP.clear(); R.USAGE.clear()
+            R.work({"id": "T6", "title": "Caption", "owner": owner}, {"GROQ_API_KEY": "g"}, post, root)
+            sys_msgs.append(post.calls[0][1]["messages"][0]["content"])
+            self.assertNotIn("ON SALE TODAY", post.calls[1][1]["messages"][1]["content"])  # judge: facts in its fixed system part
+            self.assertIn("ON SALE TODAY", post.calls[1][1]["messages"][0]["content"])
+        head = os.path.commonprefix(sys_msgs)
+        self.assertIn("ON SALE TODAY: NOTHING", head)
+        self.assertTrue(head.startswith("KALPA RULES"))
 
     def test_sale_claim_next_to_a_price_is_flagged(self):
         c = lambda t: F.check(t, "", allowed={"99", "199"})

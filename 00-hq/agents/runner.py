@@ -262,12 +262,14 @@ def load_usage(world, folder=USAGE_DIR):
     if own.get("date") != today():
         own = {}
     USAGE.clear()
-    USAGE.update({"date": today(), "calls": own.get("calls", {}), "spent": own.get("spent", []), "base": day_totals(folder, skip=world)})
+    USAGE.update({"date": today(), "calls": own.get("calls", {}), "spent": own.get("spent", []), "tokens": own.get("tokens", {}),
+                  "base": day_totals(folder, skip=world)})
 
 
 def save_usage(world, folder=USAGE_DIR):
     os.makedirs(folder, exist_ok=True)
-    out = {"date": USAGE.get("date", today()), "calls": USAGE.get("calls", {}), "spent": USAGE.get("spent", [])}
+    out = {"date": USAGE.get("date", today()), "calls": USAGE.get("calls", {}), "spent": USAGE.get("spent", []),
+           "tokens": USAGE.get("tokens", {})}
     with open(os.path.join(folder, world + ".json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
         fh.write("\n")
@@ -314,6 +316,17 @@ def count(key, model):
     USAGE["calls"][k] = USAGE["calls"].get(k, 0) + 1
 
 
+def tokens(key, model, usage):
+    """Add one answer's tokens to today's log: [prompt, answer, prompt tokens the host served from its cache]."""
+    if not isinstance(usage, dict):
+        return
+    det = usage.get("prompt_tokens_details") or {}
+    row = USAGE.setdefault("tokens", {}).setdefault(f"{key}|{model}", [0, 0, 0])
+    for i, v in enumerate((usage.get("prompt_tokens"), usage.get("completion_tokens"),
+                           det.get("cached_tokens") if isinstance(det, dict) else 0)):
+        row[i] += int(v or 0)
+
+
 def call(models, messages, env, post):
     for entry in models:
         key, url, model = entry[:3]
@@ -355,6 +368,7 @@ def call(models, messages, env, post):
                         else:
                             RUN_SKIP.add(key)  # per-minute or busy-upstream 429: skip this provider for the rest of this run only
                     raise
+            tokens(key, model, body.get("usage"))
             choice = (body.get("choices") or [{}])[0]
             text = choice.get("message", {}).get("content") or ""
             if choice.get("finish_reason") == "length":  # ran out of room mid-answer: never accept half a draft
@@ -450,6 +464,12 @@ def vigil_ok(verdict):
     return bool(re.match(r"\s*PASS\b", parse_verdict(verdict)[0], re.I))
 
 
+# A527 token savers (Akhil's "10 tricks" card, 22 Dec 2026: put the fixed part once, at the start): the rules, the style line and
+# the locked COMPANY FACTS are the same for every agent and every judge, so they now open the system prompt and the agent's own
+# name and playbook follow. Groq caches a repeated opening on gpt-oss-120b/20b and "cached tokens do not count towards your rate
+# limits" (console.groq.com/docs/prompt-caching, read 22 Dec 2026); Gemini 2.5+ caches it too ("put large and common contents
+# at the beginning of your prompt", ai.google.dev/gemini-api/docs/caching). Tokens per call are logged in usage/<world>.json.
+CACHE_ORDER = True
 REVISE_CAP = 8000  # characters of the last draft given back to the writer (longer drafts are rewritten from the notes, as before)
 REVISE_NOTE = ("\n\nYOUR LAST DRAFT is below. Edit THIS draft: keep every part that was right, change only what the fixes ask, "
                "add whatever is missing, and return the whole corrected deliverable (not a list of changes).\n<<<LAST DRAFT\n{d}\nLAST DRAFT>>>")
@@ -460,9 +480,15 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
     Madaan et al. 2023, arXiv 2303.17651; CRITIC, Gou et al. 2024, arXiv 2305.11738), and legal quotes that are nearly
     word for word are put back to the file's exact words in code (team_checks.repair_quotes). Both can be switched off
     (eval_revise.py compares). draft = (text, model) of a ready first draft (eval only): no writer call."""
-    sys_msg = (f"You are {task.get('owner', 'a Kalpa Labs agent')}, an agent of Kalpa Labs (Hyderabad, one founder, Akhil). "
-               f"Write the finished deliverable, ready to use, not a plan to make it.\n{RULES}\n{style_rules(root)}\n"
-               + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
+    facts = company_facts(root)
+    who = (f"You are {task.get('owner', 'a Kalpa Labs agent')}, an agent of Kalpa Labs (Hyderabad, one founder, Akhil). "
+           f"Write the finished deliverable, ready to use, not a plan to make it.")
+    if CACHE_ORDER:  # the same words first in every agent's prompt, so the free hosts can cache them (see CACHE_ORDER)
+        sys_msg = (f"{RULES}\n{style_rules(root)}\n" + (f"\nCOMPANY FACTS (locked by Akhil; they win over any other file):\n{facts}\n" if facts else "")
+                   + f"\n{who}\n" + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
+    else:
+        sys_msg = (f"{who}\n{RULES}\n{style_rules(root)}\n"
+                   + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
     try:  # Autoresearch ON (Akhil, 11 Nov 2026): kept + pending playbook lines from autoresearch-ledger.json. Add-only;
         import autoresearch  # compose() refuses output that lost a KALPA RULES line. Lazy import (autoresearch imports runner).
         sys_msg = autoresearch.compose(sys_msg, task.get("owner", ""), autoresearch.load_ledger())
@@ -479,8 +505,7 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
     if lessons:
         user += "\n\nLESSONS FROM PAST TASKS (Vigil's earlier fixes; follow them):\n" + "\n".join(f"- {l}" for l in lessons)
     web = reach.context_for(f"{task['title']}\n{task.get('details', '')}", MAX_CONTEXT // 2)  # '' when no links
-    facts = company_facts(root)
-    if facts:
+    if facts and not CACHE_ORDER:
         user += f"\n\nCOMPANY FACTS (locked by Akhil; they win over any other file):\n{facts}"
     ctx = read_context(task.get("read"), root, max(2000, context_limit(task) - len(web) - len(facts)))
     if ctx:
@@ -516,10 +541,11 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
              "First line: SCORES accuracy=<1-5> usefulness=<1-5> complete=<1-5> rules=<1-5> (accuracy = every fact is in the REPO "
              "FILES or marked UNVERIFIED; usefulness = Akhil could use it today with no rewrite; complete = every part the task asks for; "
              "rules = KALPA RULES kept). Second line: 'PASS' (only if every score is 3 or more) or 'FIX:' followed by at most 5 short bullet fixes."
+             + (f"\nCOMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n" if CACHE_ORDER else "")
              + JUDGE_NOTES.get(kind, "")
              + (f"\nA code check flagged these lines; judge whether each is a real problem: {'; '.join(lint)}" if lint else ""))
     verdict, vmodel = call(judges_for(model), [{"role": "system", "content": check},
-                                          {"role": "user", "content": f"TASK: {task['title']}\n\nCOMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\nREPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)
+                                          {"role": "user", "content": f"TASK: {task['title']}\n\n" + ("" if CACHE_ORDER else f"COMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\n") + f"REPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)
     return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": verdict, "vmodel": vmodel, "repaired": repaired}
 
 

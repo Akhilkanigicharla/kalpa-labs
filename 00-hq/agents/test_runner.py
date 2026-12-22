@@ -268,6 +268,19 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         self.assertEqual(R.call(models[1:2], [], env, post), (None, None))
         self.assertEqual(seen, ["b:free", "b:free"])  # OpenRouter tried again next run
 
+    def test_tokens_logged_with_cache_hits(self):  # A527: tokens per model, and how many the host served from its cache
+        R.load_usage("b1", self.d)
+        def post(url, hdr, pay):
+            return {"choices": [{"message": {"content": "ok"}}],
+                    "usage": {"prompt_tokens": 1200, "completion_tokens": 300, "prompt_tokens_details": {"cached_tokens": 1024}}}
+        R.call([("GROQ_API_KEY", "u", "openai/gpt-oss-120b")], [], {"GROQ_API_KEY": "g"}, post)
+        R.call([("GROQ_API_KEY", "u", "openai/gpt-oss-120b")], [], {"GROQ_API_KEY": "g"}, post)
+        R.save_usage("b1", self.d)
+        saved = json.load(open(os.path.join(self.d, "b1.json")))
+        self.assertEqual(saved["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"], [2400, 600, 2048])
+        R.load_usage("b1", self.d)
+        self.assertEqual(R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"], [2400, 600, 2048])
+
     def test_429_near_cap_counts_as_daily(self):
         env = {"KL_RETRY_WAIT": "0", "OPENROUTER_API_KEY": "k"}
         R.used("OPENROUTER_API_KEY", "")  # start today's counters

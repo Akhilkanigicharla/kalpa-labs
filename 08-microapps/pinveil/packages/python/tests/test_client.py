@@ -108,7 +108,7 @@ class ClientTests(unittest.TestCase):
 
 
 class WebhookTests(unittest.TestCase):
-    secret = "pv_hook_test_0123456789abcdef"
+    secret = "pv_hook_FAKEFAKEFAKEFAKEFAKE"
     body = json.dumps({"id": "evt_1", "type": "pin.verified", "created": "2026-12-22T10:00:00Z",
                        "data": {"session": "ses_x", "user": "cust_42", "mode": "shuffle", "attempts_left": 5}})
     now = 1_800_000_000

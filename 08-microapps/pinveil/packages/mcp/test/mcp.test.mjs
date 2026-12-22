@@ -125,7 +125,7 @@ test("check_integration: finds the three mistakes and passes the shipped templat
   const bad = tmp();
   mkdirSync(path.join(bad, "src/components"), { recursive: true });
   writeFileSync(path.join(bad, "src/components/Pad.jsx"), `import { PinVeilPad } from "@kalpalabs/pinveil/react";
-const KEY = "pv_secret_live_abcdefgh12345678";
+const KEY = "pv_secret_live_FAKEFAKEFAKEFAKE";
 export default () => <PinVeilPad session={s} token={t} onDone={() => { setVerified(true); router.push("/account"); }} />;
 `);
   writeFileSync(path.join(bad, ".env.local"), "NEXT_PUBLIC_PINVEIL_SECRET_KEY=x\n");
@@ -133,7 +133,7 @@ export default () => <PinVeilPad session={s} token={t} onDone={() => { setVerifi
   const rules = r.json.findings.map((f) => f.rule).sort();
   assert.deepEqual(rules, ["missing-server-verify", "secret-key-in-client", "secret-key-in-public-env", "trusts-browser-done"]);
   assert.equal(r.json.ok, false);
-  assert.ok(!r.text.includes("pv_secret_live_abcdefgh12345678"), "the key is masked in the report");
+  assert.ok(!r.text.includes("pv_secret_live_FAKEFAKEFAKEFAKE"), "the key is masked in the report");
   const keyFinding = r.json.findings.find((f) => f.rule === "secret-key-in-client");
   assert.equal(keyFinding.file, "src/components/Pad.jsx");
   assert.equal(keyFinding.line, 2);

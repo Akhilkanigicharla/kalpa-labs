@@ -55,3 +55,32 @@ describe("folder storage", () => {
     expect(await db.allSearches()).toEqual([]);
   });
 });
+
+import { proposeGroups } from "../lib/organise";
+import { type Chat, makeMsg } from "../lib/model";
+const ch = (id: string, title: string, text: string, folderId: string | null = null): Chat => ({ id, site: "chatgpt", siteChatId: id, title, url: "", createdAt: 0, updatedAt: 0, savedAt: 0, source: "page", folderId, tags: [], pinned: false, messages: [makeMsg("user", text), makeMsg("assistant", text)] });
+describe("auto-organise", () => {
+  const chats = [
+    ch("1", "Postgres index slow", "postgres query index explain analyze slow table"),
+    ch("2", "Postgres vacuum", "postgres vacuum autovacuum table bloat index"),
+    ch("3", "Postgres replication", "postgres replication replica wal slot"),
+    ch("4", "Banana bread recipe", "banana bread flour sugar oven bake"),
+    ch("5", "Chocolate cake recipe", "chocolate cake flour sugar oven bake"),
+    ch("6", "Trip to Lisbon", "lisbon flights hotel tram"),
+  ];
+  it("groups by topic and names groups from their words", () => {
+    const g = proposeGroups(chats, []);
+    const sets = g.map((x) => [...x.chatIds].sort().join(","));
+    expect(sets).toContain("1,2,3");
+    expect(sets).toContain("4,5");
+    expect(g.flatMap((x) => x.chatIds)).not.toContain("6");
+    expect(g.find((x) => x.chatIds.includes("1"))!.name.toLowerCase()).toContain("postgres");
+  });
+  it("suggests an existing folder when it fits and leaves filed chats alone", () => {
+    const filed = [...chats, ch("7", "Postgres partitions", "postgres partition table index", "db"), ch("8", "Postgres roles", "postgres roles grant table", "db")];
+    const g = proposeGroups(filed, [{ id: "db", name: "Databases", createdAt: 0 }]);
+    const pg = g.find((x) => x.chatIds.includes("1"))!;
+    expect(pg.folderId).toBe("db");
+    expect(g.flatMap((x) => x.chatIds)).not.toContain("7");
+  });
+});

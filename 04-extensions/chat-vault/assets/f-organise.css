@@ -16,3 +16,7 @@ button.ftog:hover { background: color-mix(in srgb, var(--accent) 10%, transparen
 .subfolders { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin: 10px 0 16px; }
 .subfolder { display: grid; gap: 2px; text-decoration: none; color: inherit; padding: 12px 14px; }
 .subfolder:hover { border-color: var(--accent); }
+.org-group { display: grid; gap: 10px; }
+.org-group input[type=text] { font-weight: 600; font-size: 1.05rem; max-width: 320px; }
+.org-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; max-height: 260px; overflow: auto; }
+.pro-note { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }

@@ -23,7 +23,7 @@ function readCookie(req, name) {
   return "";
 }
 function withCookies(res, lines) {
-  for (const l of lines) res.headers.append("set-cookie", l);
+  for (const l of lines) res.headers.append("set-cookie", l);   // eng-check: ok every line comes from cookieLine (HttpOnly; Secure; SameSite=Strict)
   return res;
 }
 const signed = (ctx, value) => value + "." + hmac(ctx.k.cookie, value);

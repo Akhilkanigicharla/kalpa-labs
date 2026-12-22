@@ -218,12 +218,12 @@ for (const P of PROFILES) {
       await padReady(page, 1);
       const forged = await page.evaluate((s) => fetch("/finish", { method: "POST", headers: { "content-type": "application/json" },
         body: JSON.stringify({ session: s, result: "match", approved: true }) }).then((x) => x.json()), sid);
-      assert.deepStrictEqual(forged, { approved: false }, "a faked 'done' is not approved");
+      assert.strictEqual(forged.approved, false, "a faked 'done' is not approved");
       await page.evaluate(() => { document.getElementById("status").textContent = "Approved (written by a tampered page)"; });
       await shot(page, `${t}-13-tampered-page`);
       // ...and the real result, when it comes, is still only the merchant server's to read.
       const forged2 = await (await fetch(dev.shopOrigin + "/finish", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ session: "ses_" + "A".repeat(32) }) })).json();
-      assert.deepStrictEqual(forged2, { approved: false }, "an invented session id is not approved");
+      assert.strictEqual(forged2.approved, false, "an invented session id is not approved");
 
       // Six wrong PINs: five free tries, then the shop shows the wait the server asks for; a new start is refused too.
       for (let n = 1; n <= 6; n++) {

@@ -1,4 +1,4 @@
-// AI Chat Vault, tested like a real customer in a real Chrome with the built extension loaded:
+// SearchMyAIChats, tested like a real customer in a real Chrome with the built extension loaded:
 // welcome + consent → save a chat from a (stand-in) ChatGPT page → search it → open it → export Markdown →
 // delete + Undo → sample chats → every screen at 1280 px and 390 px, light and dark.
 // Also fails on: any page error or CSP violation, any network request from the vault (it must make none),

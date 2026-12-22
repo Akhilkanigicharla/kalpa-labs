@@ -1,4 +1,4 @@
-/* AI Chat Vault's own look (Dec 2026): calm white and blue, Inter for every word, so it reads clean and familiar to
+/* SearchMyAIChats's own look (Dec 2026): calm white and blue, Inter for every word, so it reads clean and familiar to
    people anywhere. Overrides the shared Kalpa tokens only for this product. Inter: OFL (rsms.me/inter). */
 :root{
   --bg:#F6F7F9; --panel:#FFFFFF; --fg:#111827; --muted:#5B6475; --rule:#E2E6ED; --soft:#EEF2F8;

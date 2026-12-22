@@ -154,9 +154,9 @@ describe("exports", () => {
     expect(safeName("CON")).toBe("chat CON");
     const z = unzipSync(vaultZip([c, { ...c, id: "chatgpt:y", folderId: "f1" }], [{ id: "f1", name: "Work", createdAt: 0 }]));
     const names = Object.keys(z);
-    expect(names.some((n) => n.startsWith("AI Chat Vault/No folder/"))).toBe(true);
-    expect(names.some((n) => n.startsWith("AI Chat Vault/Work/"))).toBe(true);
-    expect(strFromU8(z["AI Chat Vault/README.md"]!)).toContain("2 chats");
+    expect(names.some((n) => n.startsWith("SearchMyAIChats/No folder/"))).toBe(true);
+    expect(names.some((n) => n.startsWith("SearchMyAIChats/Work/"))).toBe(true);
+    expect(strFromU8(z["SearchMyAIChats/README.md"]!)).toContain("2 chats");
   });
 });
 

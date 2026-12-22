@@ -1,4 +1,4 @@
-"""Draws the AI Chat Vault toolbar icons (16-128 px) from the same shapes as the vault's logo:
+"""Draws the SearchMyAIChats toolbar icons (16-128 px) from the same shapes as the vault's logo:
 a green rounded box (Kalpa accent #2F6A3A), three white text lines and a gold dot (#C38E12).
 Run: python3 tools/icons.py  (needs Pillow). Drawn at 8x and scaled down for clean edges."""
 from pathlib import Path

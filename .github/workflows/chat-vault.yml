@@ -1,7 +1,7 @@
-# AI Chat Vault: compile, lint, unit tests, build, then the real-Chrome customer test with screenshots.
+# SearchMyAIChats: compile, lint, unit tests, build, then the real-Chrome customer test with screenshots.
 # Screenshots go to the bot-only branch shots/chat-vault (force-pushed each run; nothing else lives there) so they
 # can be seen on GitHub from a phone. Never touches main, never publishes the extension anywhere.
-name: AI Chat Vault
+name: SearchMyAIChats
 on:
   pull_request:
     paths: ["04-extensions/chat-vault/**", "00-hq/site/chat-vault/**", ".github/workflows/chat-vault.yml"]
@@ -48,8 +48,8 @@ jobs:
         run: |
           mkdir -p cv && cd cv
           cp "$SRC"/*.png . 2>/dev/null || true
-          printf '# AI Chat Vault screenshots\n\nBuilt from commit %s.\n' "$REF" > README.md
+          printf '# SearchMyAIChats screenshots\n\nBuilt from commit %s.\n' "$REF" > README.md
           git init -q -b shots/chat-vault
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
-          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "AI Chat Vault screenshots from $REF"
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "SearchMyAIChats screenshots from $REF"
           git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" shots/chat-vault

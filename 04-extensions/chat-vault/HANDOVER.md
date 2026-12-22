@@ -49,3 +49,6 @@ Left (need Akhil):
 - Top complaints about rivals: newsletter spam (18), breaks after site changes (~17), paywalls (~9), privacy fears (~9), slow pages (8), data loss (5).
 - 2025 incidents: extensions with 8M+ and ~900K users sent people's AI chats to outside servers. Our pitch: no server, only the AI sites' permissions.
 - Site terms: importing official exports is lowest risk; reading the open page on click is low–medium; never call private APIs or bulk-fetch history.
+
+## Name (22 Dec 2026)
+Akhil picked **SearchMyAIChats** on 22 Dec 2026 (adds up to 6 in Chaldean; US trademark search 0 results; no Chrome Web Store item; .com free on 22 Dec). Internal folder names, storage keys and the backup kind stay as before so old data and backups still work.

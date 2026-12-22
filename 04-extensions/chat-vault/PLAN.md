@@ -1,4 +1,4 @@
-# AI Chat Vault (working name) · feature plan, 19 Dec 2026
+# SearchMyAIChats (working name) · feature plan, 19 Dec 2026
 
 Akhil, 19 Dec 2026: "Ai chat vault focus on this and include all the best features out there add some more go through and read research papers … build it money worthable." Picked from the ranking in `../research/next-extensions-2026-12-19.md`. Full research: `research/` in this folder.
 
@@ -63,4 +63,4 @@ No lifetime plan at launch (a lifetime promise needs years of upkeep as 7 sites 
 3. **Auto-save** (opt-in per site): same reading, only when the user has the chat open.
 4. Never: private APIs, bulk fetching of all history, or anything that sends requests to the AI sites.
 
-Name: "AI Chat Vault" is a working name. Products called "Chat Vault – AI Chat Backup & Export" (112 users) and "ChatVault" (31 users) already exist, so Akhil picks the final name before the store. OpenAI's brand rules ban "ChatGPT"/"GPT" in the product name; the description can say "works with ChatGPT, Claude, Gemini…".
+Name: "SearchMyAIChats" is a working name. Products called "Chat Vault – AI Chat Backup & Export" (112 users) and "ChatVault" (31 users) already exist, so Akhil picks the final name before the store. OpenAI's brand rules ban "ChatGPT"/"GPT" in the product name; the description can say "works with ChatGPT, Claude, Gemini…".

@@ -1,4 +1,4 @@
-// The AI Chat Vault product page (00-hq/site/chat-vault/) at 390 px and 1280 px, light and dark, for review.
+// The SearchMyAIChats product page (00-hq/site/chat-vault/) at 390 px and 1280 px, light and dark, for review.
 // Serves the site folder locally; no network. Checks no sideways scroll and that every image loaded.
 import fs from "node:fs";
 import http from "node:http";

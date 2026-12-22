@@ -1,4 +1,4 @@
-# UX check: AI Chat Vault (vault page, side panel, page button) · 22 Dec 2026
+# UX check: SearchMyAIChats (vault page, side panel, page button) · 22 Dec 2026
 
 Against `00-hq/design/UX-PATTERNS.md` (20 patterns) and the launch-exposure-20 standard (19 Dec 2026). Checked in code and by
 `tests/e2e/vault.e2e.mjs`, which runs the built extension in real Chrome on GitHub's runner (`.github/workflows/chat-vault.yml`):

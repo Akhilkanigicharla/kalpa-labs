@@ -1,5 +1,5 @@
 {
-  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/. AI Chat Vault Pro (19 Dec 2026, b4; Akhil picked the product, prices are the plan's starting prices ₹199/mo ₹1,499/yr, $4.99/mo $39/yr): on_sale false until his go; after paying, the buyer pastes the payment ID in the extension's Pro screen (unlocks chatvault); /chat-vault/ product page still to make before going on sale.",
+  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/. SearchMyAIChats Pro (19 Dec 2026, b4; Akhil picked the product, prices are the plan's starting prices ₹199/mo ₹1,499/yr, $4.99/mo $39/yr): on_sale false until his go; after paying, the buyer pastes the payment ID in the extension's Pro screen (unlocks chatvault); /chat-vault/ product page still to make before going on sale.",
   "items": {
     "photo-in": {
       "name": "Kalpa Photo Studio: clean photos for 30 days",
@@ -117,56 +117,56 @@
       "what": "We make one 20-45 second map video on your topic from the brief you wrote, in English, Telugu or Hindi, as a reel (9:16) or for YouTube (16:9). Ready within 24 hours, with one free change."
     },
     "chatvault-month-in": {
-      "name": "AI Chat Vault Pro, 1 month",
+      "name": "SearchMyAIChats Pro, 1 month",
       "amount": 19900,
       "currency": "INR",
       "days": 30,
       "on_sale": false,
       "unlocks": "chatvault",
       "app": "/chat-vault/",
-      "app_name": "AI Chat Vault",
-      "next": "Back to AI Chat Vault",
-      "off": "AI Chat Vault Pro isn't on sale yet. Everything free in the extension works fully now.",
-      "what": "Pro for AI Chat Vault: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
+      "app_name": "SearchMyAIChats",
+      "next": "Back to SearchMyAIChats",
+      "off": "SearchMyAIChats Pro isn't on sale yet. Everything free in the extension works fully now.",
+      "what": "Pro for SearchMyAIChats: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
     },
     "chatvault-year-in": {
-      "name": "AI Chat Vault Pro, 1 year",
+      "name": "SearchMyAIChats Pro, 1 year",
       "amount": 149900,
       "currency": "INR",
       "days": 365,
       "on_sale": false,
       "unlocks": "chatvault",
       "app": "/chat-vault/",
-      "app_name": "AI Chat Vault",
-      "next": "Back to AI Chat Vault",
-      "off": "AI Chat Vault Pro isn't on sale yet. Everything free in the extension works fully now.",
-      "what": "Pro for AI Chat Vault: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
+      "app_name": "SearchMyAIChats",
+      "next": "Back to SearchMyAIChats",
+      "off": "SearchMyAIChats Pro isn't on sale yet. Everything free in the extension works fully now.",
+      "what": "Pro for SearchMyAIChats: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
     },
     "chatvault-month-intl": {
-      "name": "AI Chat Vault Pro, 1 month",
+      "name": "SearchMyAIChats Pro, 1 month",
       "amount": 499,
       "currency": "USD",
       "days": 30,
       "on_sale": false,
       "unlocks": "chatvault",
       "app": "/chat-vault/",
-      "app_name": "AI Chat Vault",
-      "next": "Back to AI Chat Vault",
-      "off": "AI Chat Vault Pro isn't on sale yet. Everything free in the extension works fully now.",
-      "what": "Pro for AI Chat Vault: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
+      "app_name": "SearchMyAIChats",
+      "next": "Back to SearchMyAIChats",
+      "off": "SearchMyAIChats Pro isn't on sale yet. Everything free in the extension works fully now.",
+      "what": "Pro for SearchMyAIChats: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
     },
     "chatvault-year-intl": {
-      "name": "AI Chat Vault Pro, 1 year",
+      "name": "SearchMyAIChats Pro, 1 year",
       "amount": 3900,
       "currency": "USD",
       "days": 365,
       "on_sale": false,
       "unlocks": "chatvault",
       "app": "/chat-vault/",
-      "app_name": "AI Chat Vault",
-      "next": "Back to AI Chat Vault",
-      "off": "AI Chat Vault Pro isn't on sale yet. Everything free in the extension works fully now.",
-      "what": "Pro for AI Chat Vault: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
+      "app_name": "SearchMyAIChats",
+      "next": "Back to SearchMyAIChats",
+      "off": "SearchMyAIChats Pro isn't on sale yet. Everything free in the extension works fully now.",
+      "what": "Pro for SearchMyAIChats: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
     },
     "chartstory-in": {
       "name": "Chart Story skill for Claude",

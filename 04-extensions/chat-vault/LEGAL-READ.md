@@ -1,4 +1,4 @@
-# AI Chat Vault: legal read of the page, privacy section and policy rows (22 Dec 2026)
+# SearchMyAIChats: legal read of the page, privacy section and policy rows (22 Dec 2026)
 
 An AI review done as Kalpa's legal team (Akhil asked Claude to act as the company's lawyer, 13 Dec 2026). It is not a
 registered advocate's opinion. Read against the rules below; each line says what we checked and where it is met.

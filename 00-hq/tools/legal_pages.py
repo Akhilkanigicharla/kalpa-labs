@@ -58,7 +58,7 @@ TERMS = f"""
 <tr><td>Map Story + Chart Story skills</td><td>₹499 or $15, one payment</td><td>Both add-on skills above together, each downloaded right after payment.</td></tr>
 <tr><td>Map Story video made for you</td><td>₹499 or $15 a video</td><td>One map video of 20 to 45 seconds made from the brief you write, on a private order page within 24 hours, with one free change</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>$1.99 (₹99) a week or $2.99 (₹149) a month, renewing until you cancel; or $12 (₹599) once for lifetime</td><td>Pro features in the extension; renewals and cancelling as in our refund and cancellation policy</td></tr>
-<tr><td>AI Chat Vault Pro (opens soon)</td><td>₹199 or $4.99 for 30 days; ₹1,499 or $39 for 365 days; one payment each time, never renewed by itself</td><td>Pro features in the AI Chat Vault browser extension for that time. When it ends, nothing you saved is deleted</td></tr>
+<tr><td>SearchMyAIChats Pro (opens soon)</td><td>₹199 or $4.99 for 30 days; ₹1,499 or $39 for 365 days; one payment each time, never renewed by itself</td><td>Pro features in the SearchMyAIChats browser extension for that time. When it ends, nothing you saved is deleted</td></tr>
 </tbody>
 </table>
 <p>A product is on sale only when its page shows a working buy button. The price shown at checkout is the full price you pay. Kalpa Labs is not registered under GST, so no GST is added.</p>
@@ -72,7 +72,7 @@ TERMS = f"""
 <h2>Your licence</h2>
 <p>Digital products are for your own use, or your family's for the family pack. Please don't resell, share publicly or copy them for others. Schools and institutes can ask us for a separate licence.</p>
 <h2>Products that stay on your device</h2>
-<p>Photo Studio, the naming kit, Bhasha Kids and the AI Chat Vault extension work in your browser. Your photos, birth details and saved chats stay on your device and are not sent to us. After you pay, the unlock is saved in that browser. If you clear your browser data or change phones, write to us with your payment ID and we will help you unlock it again.</p>
+<p>Photo Studio, the naming kit, Bhasha Kids and the SearchMyAIChats extension work in your browser. Your photos, birth details and saved chats stay on your device and are not sent to us. After you pay, the unlock is saved in that browser. If you clear your browser data or change phones, write to us with your payment ID and we will help you unlock it again.</p>
 <h2>What our products do not promise</h2>
 <ul>
 <li><b>Exam kits</b> are study aids. They don't promise marks, ranks or selection, and exam names belong to their conducting bodies, which don't endorse us.</li>
@@ -112,7 +112,7 @@ REFUNDS = f"""
 <tr><td>Chart Story skill, or both skills</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup steps and can't get a first video or GIF.</td></tr>
 <tr><td>Map Story video made for you</td><td>If your video isn't ready within 24 hours of paying, you can ask for a full refund. One change after you see it is free, and we fix our own mistakes at no cost.</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>Full refund of any payment, including a renewal, if you ask within 14 days of that payment.</td></tr>
-<tr><td>AI Chat Vault Pro</td><td>Full refund if you ask within 14 days of paying. Pro then switches off; your saved chats stay on your computer.</td></tr>
+<tr><td>SearchMyAIChats Pro</td><td>Full refund if you ask within 14 days of paying. Pro then switches off; your saved chats stay on your computer.</td></tr>
 </tbody>
 </table>
 <p>These time limits are our promise of a quick refund. If a product turns out to be faulty or not as described later, write to us anyway: we will fix it or refund it. Nothing in this policy limits your rights under the Consumer Protection Act, 2019, or under the consumer law of the country where you live.</p>
@@ -134,7 +134,7 @@ SHIPPING = f"""
 <tr><td>Kalpa Photo Studio, Telugu naming kit, Bhasha Kids family pack</td><td>Unlocked in your browser as soon as the payment is confirmed, usually within a minute.</td></tr>
 <tr><td>Agent template</td><td>A download link sent to the email you give at payment, within 24 hours.</td></tr>
 <tr><td>Tab Lifeboat Pro</td><td>Switched on inside the extension after payment.</td></tr>
-<tr><td>AI Chat Vault Pro</td><td>Switched on inside the extension when you enter the payment ID from your receipt on its Pro screen.</td></tr>
+<tr><td>SearchMyAIChats Pro</td><td>Switched on inside the extension when you enter the payment ID from your receipt on its Pro screen.</td></tr>
 <tr><td>Map Story skill</td><td>A download button on the Map Story download page as soon as the payment is confirmed.</td></tr>
 <tr><td>Chart Story skill, or both skills</td><td>Download buttons on the Map Story download page as soon as the payment is confirmed.</td></tr>
 <tr><td>Map Story video made for you</td><td>On your private order page within 24 hours of payment. You can watch and download it there for 30 days.</td></tr>

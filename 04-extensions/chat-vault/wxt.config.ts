@@ -3,7 +3,7 @@ import { defineConfig } from "wxt";
 import { BRAND } from "./lib/brand";
 import { HOSTS } from "./lib/hosts";
 
-// AI Chat Vault (working name). Permissions are the narrowest that do the job (Chrome Web Store policy, read 19 Dec 2026):
+// SearchMyAIChats (name picked by Akhil on 22 Dec 2026). Permissions are the narrowest that do the job (Chrome Web Store policy, read 19 Dec 2026):
 //  - host_permissions: only the AI chat sites in lib/hosts.ts, never "all websites" and never "tabs".
 //  - storage + unlimitedStorage: the vault lives in this browser (IndexedDB); unlimitedStorage stops Chrome evicting it.
 //  - sidePanel: quick save and search beside the chat (no install warning).

@@ -1,4 +1,4 @@
-"""Makes the AI Chat Vault page images from the e2e screenshots (branch shots/chat-vault):
+"""Makes the SearchMyAIChats page images from the e2e screenshots (branch shots/chat-vault):
 og.png (1200x630 share card) and two WebP screenshots. Run with the screenshot folder as the first argument:
   python3 04-extensions/chat-vault/tools/site_media.py /path/to/shots"""
 import sys
@@ -20,7 +20,7 @@ og = Image.new("RGB", (1200, 630), "#1D3A25")
 d = ImageDraw.Draw(og)
 title = ImageFont.truetype(str(fonts / "rozha-one-latin-400-normal.woff"), 68)
 body = ImageFont.truetype(str(fonts / "anek-latin-latin-600-normal.woff"), 32)
-d.text((64, 70), "AI Chat Vault", font=title, fill="#F4EEDC")
+d.text((64, 70), "SearchMyAIChats", font=title, fill="#F4EEDC")
 for i, line in enumerate(["Every AI chat you've had,", "searchable in one place.", "Private: it stays on your computer."]):
     d.text((64, 190 + i * 48), line, font=body, fill="#F4EEDC" if i < 2 else "#E8B64A")
 shot = desk.crop((220, 66, 1200, 320)).resize((560, 145), Image.LANCZOS)

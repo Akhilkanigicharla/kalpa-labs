@@ -52,7 +52,10 @@ check("ST14", "server logs only a route pattern and a short error text", logs.ev
 // Site pages: strict meta CSP; the HQ site adds a stricter header CSP for /pinveil/*.
 const toml = readFileSync(path.join(ROOT, "00-hq/site/netlify.toml"), "utf8");
 check("ST15", "HQ site sends a strict CSP (no 'unsafe-inline', form-action 'none', frame-ancestors 'none') for /pinveil/*", /for = "\/pinveil\/\*"[\s\S]{0,200}Content-Security-Policy = "[^"]*style-src 'self';[^"]*form-action 'none';[^"]*frame-ancestors 'none'/.test(toml));
-const pages = walk(PV, /\.html$/).filter((f) => !f.includes("/packages/"));
+// The sample shop's page gets its CSP as a header from examples/shop/server.mjs (it names the API's origin, known only at start).
+const pages = walk(PV, /\.html$/).filter((f) => !f.includes("/packages/") && !f.includes("/examples/shop/"));
+const shopSrv = readFileSync(path.join(PV, "examples/shop/server.mjs"), "utf8");
+check("ST16b", "the sample shop sends a CSP header with no 'unsafe-inline' and frame-ancestors 'none'", /content-security-policy/.test(shopSrv) && /frame-ancestors 'none'/.test(shopSrv) && !/unsafe-inline|unsafe-eval/.test(shopSrv));
 const weak = pages.filter((f) => { const m = /http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(readFileSync(f, "utf8")); return !m || /unsafe-inline|unsafe-eval/.test(m[1]); });
 check("ST16", "every PinVeil page has a meta CSP without 'unsafe-inline' or 'unsafe-eval'", !weak.length, weak.map(rel).join(" "));
 const repo = pages.filter((f) => /github\.com\/[^"]*kalpa|gitlab\.com/i.test(readFileSync(f, "utf8")));

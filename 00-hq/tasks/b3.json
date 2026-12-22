@@ -3770,7 +3770,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-22T21:28:56Z",
+  "updated": "2026-12-22T21:43:14Z",
   "last_error": "no model answered"
  },
  {
@@ -3795,7 +3795,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 03-kits (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/design/eng-check.md",
    "03-kits/README.md"
@@ -3803,17 +3803,17 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-22T21:27:11Z",
+  "updated": "2026-12-22T21:41:29Z",
   "kind": "review",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "gemini-3.5-flash-lite",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX: Use only free tools (Cloudflare free tier allowed, but no paid DB load-test tools).\nFIX: Limit table or list to at most 5 items (currently 7).\nFIX: Plain short English, remove overly verbose risk descriptions.\nFIX: Ensure all facts align strictly with repo (tracker has no backend/server, so rate limiting and HTTP status codes for server routes are not applicable here).\nFIX: No invented server endpoints or DB migrations since repo explicitly states no accounts/server."
+  "output": "00-hq/knowledge/R-b3-security-20261223.md"
  }
 ]

@@ -103,8 +103,9 @@ test("390 px, light + dark: layout, tap sizes and all three modes work like a cu
         await page.locator("#pad .pv-key[data-slot]").nth(slot).tap();
       }
       await waitMsg(page, /Unlocked/);
-      // the in-page simulated phone showed the same labels
-      assert.ok(await page.isVisible("#phone .pv-phone-grid"));
+      // the in-page phone view and the second window both end on "Done" and stop showing numbers
+      await page.waitForFunction(() => /Done/.test(document.querySelector("#phone .pv-phone-info").textContent));
+      await phone.waitForFunction(() => /Done/.test(document.querySelector(".pv-phone-info").textContent));
       await phone.close();
 
       // 2d. A real second phone: scan the QR code, open the link in its own browser, unlock from its labels

@@ -32,6 +32,8 @@ jobs:
       - run: node tests/e2e/store.e2e.mjs
       - run: node tests/e2e/screens.e2e.mjs
       - run: LANG_CODE=hi node tests/e2e/i18n.e2e.mjs
+      - run: node tests/e2e/newuser.e2e.mjs || true     # v2.7 review: a new user's first popup, Save & close, welcome page
+      - run: node tests/e2e/share-page.e2e.mjs || true  # v2.7: share and invite pages in 7 languages
       - run: node tests/e2e/pay.e2e.mjs   # last: rebuilds with a throwaway test key
       - name: Push the images to shots/tab-lifeboat
         working-directory: ${{ runner.temp }}
@@ -47,7 +49,7 @@ jobs:
           mkdir -p directions
           cp "$SRC"/design/directions/shots/*.png directions/ 2>/dev/null || true
           # Is the public privacy page (linked from the store listing) up? Read-only GET, result kept with the shots.
-          for u in https://akhilkanigicharla.github.io/kalpa-labs/privacy.html https://akhilkanigicharla.github.io/kalpa-labs/ https://kalpalabs.dpdns.org/; do
+          for u in https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html https://kalpalabs.dpdns.org/tab-lifeboat/ https://kalpalabs.dpdns.org/; do
             printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' -L --max-time 20 "$u")" "$u" >> live.txt
           done
           printf '# Tab Lifeboat screenshots\n\nBuilt from commit %s. Store images are in store/, every screen in screens/.\n' "$REF" > README.md

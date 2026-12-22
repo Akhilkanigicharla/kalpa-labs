@@ -47,7 +47,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T00:00:00Z",
   "source_task": "R-b4-outreach-20261213",
   "updated": "2026-12-13T15:22:22Z",
@@ -60,7 +60,10 @@
    "complete": 3,
    "rules": 3
   },
-  "output": "00-hq/knowledge/L-R-b4-outreach-20261213.md"
+  "output": "00-hq/knowledge/L-R-b4-outreach-20261213.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b8-faq-20261213",
@@ -108,7 +111,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T00:00:00Z",
   "source_task": "R-b5-post-20261213",
   "updated": "2026-12-17T14:48:25Z",
@@ -121,7 +124,10 @@
    "complete": 4,
    "rules": 3
   },
-  "output": "00-hq/knowledge/L-R-b5-post-20261213.md"
+  "output": "00-hq/knowledge/L-R-b5-post-20261213.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b1-post-20261213",
@@ -137,7 +143,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-13T00:00:00Z",
   "source_task": "R-b1-post-20261213",
   "updated": "2026-12-17T16:50:45Z",
@@ -150,7 +156,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/L-R-b1-post-20261213.md"
+  "output": "00-hq/knowledge/L-R-b1-post-20261213.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-legal-pages-terms-20261217",
@@ -221,7 +230,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-b2-store-copy-20261212",
   "updated": "2026-12-17T20:43:51Z",
@@ -234,7 +243,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/L-R-b2-store-copy-20261212.md"
+  "output": "00-hq/knowledge/L-R-b2-store-copy-20261212.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b5-post-20261212",
@@ -250,7 +262,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-b5-post-20261212",
   "updated": "2026-12-17T21:33:32Z",
@@ -263,7 +275,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/L-R-b5-post-20261212.md"
+  "output": "00-hq/knowledge/L-R-b5-post-20261212.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b4-faq-20261212",
@@ -279,7 +294,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-b4-faq-20261212",
   "updated": "2026-12-17T22:16:34Z",
@@ -292,7 +307,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b4-faq-20261212.md"
+  "output": "00-hq/knowledge/L-R-b4-faq-20261212.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-hq-youtube-20261217",
@@ -308,7 +326,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-17T00:00:00Z",
   "source_task": "R-hq-youtube-20261217",
   "updated": "2026-12-17T22:21:48Z",
@@ -320,7 +338,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-hq-youtube-20261217.md"
+  "output": "00-hq/knowledge/L-R-hq-youtube-20261217.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b8-seo-20261217",
@@ -336,7 +357,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "R-b8-seo-20261217",
   "updated": "2026-12-17T22:34:28Z",
@@ -348,7 +369,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b8-seo-20261217.md"
+  "output": "00-hq/knowledge/L-R-b8-seo-20261217.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b1-post-20261217",
@@ -399,7 +423,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "R-b6-insight-20261218",
   "updated": "2026-12-17T22:41:46Z",
@@ -411,7 +435,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b6-insight-20261218.md"
+  "output": "00-hq/knowledge/L-R-b6-insight-20261218.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b5-seo-20261218",
@@ -427,7 +454,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-18T00:00:00Z",
   "source_task": "R-b5-seo-20261218",
   "updated": "2026-12-17T22:53:46Z",
@@ -440,7 +467,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/L-R-b5-seo-20261218.md"
+  "output": "00-hq/knowledge/L-R-b5-seo-20261218.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-legal-claims-lifeboat-20261218",
@@ -837,7 +867,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-20T00:00:00Z",
   "source_task": "R-b4-faq-20261219",
   "updated": "2026-12-20T14:51:52Z",
@@ -849,7 +879,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b4-faq-20261219.md"
+  "output": "00-hq/knowledge/L-R-b4-faq-20261219.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b5-post-20261219",
@@ -865,7 +898,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-20T00:00:00Z",
   "source_task": "R-b5-post-20261219",
   "updated": "2026-12-20T15:21:04Z",
@@ -877,7 +910,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b5-post-20261219.md"
+  "output": "00-hq/knowledge/L-R-b5-post-20261219.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-legal-pages-privacy-20261221",
@@ -1009,7 +1045,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "R-b8-faq-20261220",
   "updated": "2026-12-21T03:22:04Z",
@@ -1021,7 +1057,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b8-faq-20261220.md"
+  "output": "00-hq/knowledge/L-R-b8-faq-20261220.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b3-tip-20261220",
@@ -1037,7 +1076,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "R-b3-tip-20261220",
   "updated": "2026-12-21T04:51:03Z",
@@ -1050,7 +1089,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/L-R-b3-tip-20261220.md"
+  "output": "00-hq/knowledge/L-R-b3-tip-20261220.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b1-post-20261220",
@@ -1066,7 +1108,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-21T00:00:00Z",
   "source_task": "R-b1-post-20261220",
   "updated": "2026-12-21T04:52:21Z",
@@ -1078,7 +1120,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b1-post-20261220.md"
+  "output": "00-hq/knowledge/L-R-b1-post-20261220.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-legal-claims-kits-20261222",
@@ -1236,7 +1281,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-22T00:00:00Z",
   "source_task": "R-b1-post-20261221",
   "updated": "2026-12-22T01:23:03Z",
@@ -1248,7 +1293,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b1-post-20261221.md"
+  "output": "00-hq/knowledge/L-R-b1-post-20261221.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b1-outreach-20261221",
@@ -1264,7 +1312,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-22T00:00:00Z",
   "source_task": "R-b1-outreach-20261221",
   "updated": "2026-12-22T01:51:13Z",
@@ -1276,6 +1324,155 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b1-outreach-20261221.md"
+  "output": "00-hq/knowledge/L-R-b1-outreach-20261221.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-legal-sebi-data-20261223",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Raksha",
+  "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
+  "details": "Follow your SOP. Say per file whether it is internal (for Akhil) or public. Public trading text with returns, calls or a strategy for sale is P0.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "07-trading/README.md",
+   "02-jobcard/apps/bhasha-kids/README.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "sebi-data",
+  "playbook": "sebi-data-guard",
+  "kind": "legal",
+  "context_chars": 20000,
+  "updated": "2026-12-22T20:03:16Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
+  "last_error": "vigil unavailable"
+ },
+ {
+  "id": "L-M-tips-b8-2026w52-pack-r2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b8-2026w52-pack-r2 (marketing): Marketing pack for legal review: posts, page and outreach (M-tips-b8-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "M-tips-b8-2026w52-pack-r2",
+  "pack": true,
+  "updated": "2026-12-22T20:05:03Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 4: the quoted words \"Grievance officer name and contact; 48 h / 1 month\" are not in the file reviewed; copy them exactly or drop the finding"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 4: the quoted words \"Grievance officer name and contact; 48 h / 1 month\" are not in the file reviewed; copy them exactly or drop the finding"
+ },
+ {
+  "id": "L-M-b8-pinveil-launch-pack-r2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-b8-pinveil-launch-pack-r2 (marketing): Marketing pack for legal review: posts, page and outreach (M-b8-pinvei",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-b8-pinveil-launch-r2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "M-b8-pinveil-launch-pack-r2",
+  "pack": true
+ },
+ {
+  "id": "L-CEO-b5-20261222-3",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of CEO-b5-20261222-3 (b5): Telugu Deals channel post for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/CEO-b5-20261222-3.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "CEO-b5-20261222-3"
+ },
+ {
+  "id": "L-R-b1-objections-20261222",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-objections-20261222 (b1): Weekly: 5 owner objections + short honest replies for BotBhai",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-objections-20261222.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "R-b1-objections-20261222"
+ },
+ {
+  "id": "L-R-b1-post-20261222",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-post-20261222 (b1): One social post draft for BotBhai (gyms, salons or real estate, rotate",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-post-20261222.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "R-b1-post-20261222"
+ },
+ {
+  "id": "L-R-b5-post-20261222",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-post-20261222 (b5): Telugu Deals: one channel post template for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-post-20261222.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "R-b5-post-20261222"
  }
 ]

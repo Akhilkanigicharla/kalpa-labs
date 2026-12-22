@@ -76,17 +76,19 @@
   "priority": "P1",
   "owner": "Goldfish",
   "title": "Elephant-Goldfish review of 04-extensions/PLAN.md: you are a zero-context goldfish reviewer",
-  "details": "Follow the two EGM reviewer prompts given (zoom-out + implementation readiness). Read ONLY the plan text. Output: 1) up to 10 findings, each with severity (blocker/major/minor), the exact plan line it is about, and a one-line fix; 2) unstated assumptions; 3) open questions only Akhil can answer. Do not invent facts about the code; say UNVERIFIED where unsure. Plain short English.",
+  "details": "Follow the two EGM reviewer prompts given (zoom-out + implementation readiness). Read ONLY the plan text. Output: 1) up to 10 findings, each with severity (blocker/major/minor), the exact plan line it is about, and a one-line fix; 2) unstated assumptions; 3) open questions only Akhil can answer. Do not invent facts about the code; say UNVERIFIED where unsure. Plain short English.\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft invents specific line numbers (e.g., Line 140, 166) and details (e.g., \"9 programmatic agent definitions\") that are not provided in the input context, violating the rule against inventing facts.",
   "read": [
    "00-hq/vendor/egm/agents/zoom_out.md",
    "00-hq/vendor/egm/agents/implementation_readiness.md",
    "04-extensions/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "review",
+  "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-11-06T18:55:04Z",
-  "output": "00-hq/knowledge/K040.md"
+  "updated": "2026-12-22T19:54:50Z",
+  "output": "00-hq/knowledge/K040.md",
+  "editor_fix": 1,
+  "last_error": "vigil unavailable"
  },
  {
   "id": "K051",
@@ -264,7 +266,7 @@
   "context_chars": 8000,
   "owner": "Lifeboat",
   "world": "b4",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-27T18:41:30Z",
   "id": "K190",
   "title": "A356 #6 importer formats: Edge Collections CSV, Pocket export, Toby JSON, bookmarks HTML",
@@ -274,7 +276,10 @@
    "04-extensions/src/lib/importers.ts"
   ],
   "output": "00-hq/knowledge/K190.md",
-  "updated": "2026-12-05T08:51:06Z"
+  "updated": "2026-12-05T08:51:06Z",
+  "reviewed": "2026-12-22T19:06:40Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft contains a specific factual error in item 2, claiming Pocket's HTML export uses an un-nested list, whereas the Netscape-based format supports nested folders.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -400,17 +405,20 @@
   ],
   "context_chars": 12000,
   "min_items": 4,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-06T07:30:00Z",
   "output": "00-hq/knowledge/K245.md",
-  "updated": "2026-12-06T07:25:40Z"
+  "updated": "2026-12-06T07:25:40Z",
+  "reviewed": "2026-12-22T19:06:40Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft is well-structured, follows all task requirements, and properly marks unverified claims without inventing data or prices.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K266",
   "world": "b4",
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-07T08:00:00Z",
   "context_chars": 6000,
   "read": [
@@ -421,11 +429,14 @@
   "min_items": 4,
   "updated": "2026-12-07T10:42:53Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K266.md"
+  "output": "00-hq/knowledge/K266.md",
+  "reviewed": "2026-12-22T19:06:40Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft provides no actual header support details or documentation links, which are required for the task.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-09T09:30:00Z",
   "context_chars": 12000,
   "id": "K322",
@@ -438,7 +449,10 @@
    "00-hq/design/ENGINEERING-CHECKS.md"
   ],
   "output": "00-hq/knowledge/K322.md",
-  "updated": "2026-12-09T08:45:40Z"
+  "updated": "2026-12-09T08:45:40Z",
+  "reviewed": "2026-12-22T19:40:02Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly provides the Netlify header block, 5-step move plan respecting Akhil's approval rule, and WARN mappings without any unverified data or new accounts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-listing-20261210",
@@ -470,13 +484,16 @@
    "04-extensions/design/eng-check.md",
    "04-extensions/README.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-12-10T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
   "updated": "2026-12-09T19:26:47Z",
   "tries": 2,
-  "output": "00-hq/knowledge/R-b4-security-20261210.md"
+  "output": "00-hq/knowledge/R-b4-security-20261210.md",
+  "reviewed": "2026-12-22T19:40:02Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly follows the required format, lists up to seven rows, and marks unverified locations properly.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-faq-20261212",
@@ -488,12 +505,15 @@
   "read": [
    "04-extensions/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "faq",
   "playbook": "support-legal-compliance-checker",
   "updated": "2026-12-11T18:41:45Z",
-  "output": "00-hq/knowledge/R-b4-faq-20261212.md"
+  "output": "00-hq/knowledge/R-b4-faq-20261212.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b4-faq-20261219)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-enhance-20261213",
@@ -506,7 +526,7 @@
    "04-extensions/design/ux-check.md",
    "04-extensions/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-13T00:00:00Z",
   "recurring": "enhance",
   "updated": "2026-12-12T19:54:03Z",
@@ -520,7 +540,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b4-enhance-20261213.md"
+  "output": "00-hq/knowledge/R-b4-enhance-20261213.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b4-enhance-20261220)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-outreach-20261213",
@@ -533,7 +556,7 @@
    "00-hq/marketing/gtm/README.md",
    "04-extensions/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-13T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
@@ -548,7 +571,10 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b4-outreach-20261213.md"
+  "output": "00-hq/knowledge/R-b4-outreach-20261213.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b4-outreach-20261220)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-listing-20261217",
@@ -557,7 +583,7 @@
   "owner": "Lifeboat",
   "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
   "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "04-extensions/BUSINESS.md",
    "04-extensions/README.md"
@@ -576,7 +602,10 @@
    "rules": 4
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b4-listing-20261217.md"
+  "output": "00-hq/knowledge/R-b4-listing-20261217.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b4-listing-20261221)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-security-20261217",
@@ -613,7 +642,7 @@
   "owner": "Sahaya",
   "title": "Customer FAQ for Tab Lifeboat: 5 questions a first-time user really asks",
   "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying or paying: what it does, what it costs, what data it keeps, how to get help, how to stop. Answer only from the world README and PLAN. Where the README has no answer, write 'NEEDS AKHIL: <question>' instead of guessing. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "04-extensions/README.md"
   ],
@@ -630,7 +659,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b4-faq-20261219.md"
+  "output": "00-hq/knowledge/R-b4-faq-20261219.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "legal: 1. P0 · L3 · \"The core plan is free and includes 3 spaces. Pro will offer up to 12 spaces for $1.99 a week (₹99), $2.99 a month (₹149), or $12 lifetime (₹599). Pro is not on sale yet because payment setup is pending.\" · Rule: Total price an",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-enhance-20261220",
@@ -712,5 +744,24 @@
    "rules": 4
   },
   "output": "00-hq/knowledge/R-b4-listing-20261221.md"
+ },
+ {
+  "id": "R-b4-seo-20261223",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Sutra",
+  "title": "SEO page draft for Tab Lifeboat: next 'todo' row in the content plan",
+  "details": "Open CONTENT-PLAN.md, section b4. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/design/SEO-CHECKS.md",
+   "04-extensions/README.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "seo",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-22T19:56:35Z",
+  "last_error": "no model answered"
  }
 ]

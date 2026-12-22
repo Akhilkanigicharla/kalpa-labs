@@ -108,6 +108,7 @@ jobs:
       - run: python3 00-hq/design/test_design_md.py && python3 00-hq/tools/test_web_guidelines_skill.py   # A510: DESIGN.md in sync with tokens.css + pinned Vercel guidelines skill (19 Dec 2026)
       - run: node 00-hq/design/theme.test.mjs
       - run: python3 00-hq/design/test_tap.py   # tap feedback copies + tags on every public page (Akhil, 12 Dec 2026)
+      - run: python3 00-hq/design/test_motion.py   # proposed 20-transition motion kit, static checks (reel, 22 Dec 2026)
       - run: node 00-hq/agents/tooling.test.mjs
       - run: node 00-hq/mods/smoke.test.mjs
       - run: node 00-hq/agent-engine/flows/test_b4_review_replies.js
@@ -118,7 +119,7 @@ jobs:
       - run: node 00-hq/agent-engine/flows/test_b5_deal_checker.js
       - run: node 00-hq/agent-engine/flows/test_hq_morning_brief.js
       - run: python3 00-hq/agents/test_council.py && python3 00-hq/agents/test_live_status.py
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py  # A479 routing + quality gates; A491 legal/advisory teams
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py  # A479 routing + quality gates; A491 legal/advisory teams
 
   dashboards:
     # Akhil's owner dashboards (CEO Room, Kingdom, HQ office, live rooms data): their tests never ran in CI before the
@@ -159,8 +160,12 @@ jobs:
       - run: npm ci --no-audit --no-fund
         working-directory: 00-hq/site
       - run: node --test 00-hq/site/tests/kit-pay.test.mjs  # kit checkout, Razorpay API mocked
+      - run: node --test 00-hq/site/tests/reviews.test.mjs  # verified buyer reviews: signed link, consent, all ratings shown, delete, ask off by default
       - run: node --test 00-hq/site/tests/kit-delivery.test.mjs 03-kits/delivery/kit-mailer.test.mjs  # kit webhook: alert/mail failures, duplicates, bad signatures; Apps Script mailer with fake Google services
       - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs 00-hq/site/tests/app-paypal.test.mjs 00-hq/site/tests/app-stand.test.mjs
+      - run: node --test 00-hq/site/tests/app-dodo.test.mjs  # EU, EEA and UK buyers through Dodo (seller of record): checkout, confirm, restore, webhook, Dodo faked
+      - run: node --test 00-hq/site/tests/region.test.mjs  # worldwide prices: /api/region + /region.js (rupees in India, dollars elsewhere, EU/UK VAT hold)
+      - run: node --test 00-hq/site/tests/pinveil-relay.test.mjs  # PinVeil Phone Veil relay: room/seq/ciphertext checks, replay order, expiry, limits
       - run: node --test 00-hq/site/tests/mapstory.test.mjs  # b8 Map Story: brief, claim after payment, status link, one free change, skill download
       - run: node --test 00-hq/site/tests/tlb.test.mjs  # v2.6 Tab Lifeboat licence server: signed test webhooks for every payment case, Dodo faked
 
@@ -187,6 +192,7 @@ jobs:
       - name: Tap feedback at 390 px (light, dark, reduced motion) on the site, apps, tracker, BotBhai, Tab Lifeboat, Ledger Peaks
         run: |
           python 00-hq/design/test_tap_feel.py --shots /tmp/tap-shots
+          python 00-hq/design/test_motion_feel.py --shots /tmp/tap-shots
           (cd 03-kits/tracker-app && python build.py --only ssc-cgl --out /tmp/trk)
           python 00-hq/design/test_tap_feel.py --site /tmp/trk /ssc-cgl/
           python 06-finops/site/build.py
@@ -218,7 +224,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils postgresql-client ffmpeg
-      - run: pip install openpyxl==3.1.5 pillow==13.0.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4 pypdf==6.21.4   # pypdf: test_inbox_pwa reads the PDF export (A392)
+      - run: pip install openpyxl==3.1.5 pillow==13.0.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4 pypdf==7.2.0   # pypdf: test_inbox_pwa reads the PDF export (A392)
       - run: python -m playwright install --with-deps chromium
       - run: bash 01-botbhai/botbhai/tools/test-all.sh
 
@@ -354,6 +360,7 @@ jobs:
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_map_story.py
           npm ci --prefix 00-hq/site --ignore-scripts --no-audit --no-fund
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_service.py   # order worker: fake models + local Blobs server
+          /tmp/mapstory/bin/python 08-microapps/chart-story/tests/test_chart_story.py   # b8 Chart Story skill: races, lines, number formats, resume, GIF, zip
       - name: Expo app, tsc + Jest (A36)
         working-directory: 02-jobcard/src
         run: corepack enable && pnpm install --frozen-lockfile && pnpm type-check && CI=1 pnpm test
@@ -391,11 +398,13 @@ jobs:
       # Triple check before 2.2 (12 Dec 2026): the 2.x features as a customer uses them, every screen in all 6 languages,
       # accessibility, a big library, and updating from the store version (0.7.0) and from 2.1 with real saved data.
       - run: node tests/e2e/v2.e2e.mjs
-      - name: Every screen in all 6 languages
+      - name: Every screen in all 12 languages
         run: |
           bad=""
-          for l in ro es de fr pt hi; do LANG_CODE=$l node tests/e2e/i18n.e2e.mjs || bad="$bad $l"; done
+          for l in ro es de fr pt hi ja ru id it tr pl; do LANG_CODE=$l node tests/e2e/i18n.e2e.mjs || bad="$bad $l"; done
           if [ -n "$bad" ]; then echo "languages with English left:$bad"; exit 1; fi
+      - run: node tests/e2e/newuser.e2e.mjs     # v2.7 review: a new user in real Chrome (first popup, closed window, Save & close, 2-window schedule)
+      - run: node tests/e2e/share-page.e2e.mjs   # 2.7: share + invite pages in 7 languages at 390 px, and the hand-off to Tab Lifeboat
       - run: node tests/e2e/a11y.e2e.mjs
       - run: node tests/e2e/load.e2e.mjs
       - name: Build 0.7.0 (the store version) and 2.1 for the update tests
@@ -411,3 +420,7 @@ jobs:
       - run: node tests/e2e/store.e2e.mjs     # store images from the real extension, sizes checked (A40)
       - run: node tests/e2e/site.e2e.mjs      # policy/landing site at 390 + 1280 px, light + dark (A40)
       - run: node tests/e2e/pay.e2e.mjs       # payment walkthrough in test mode, every case (Akhil, 17 Dec 2026); last: it rebuilds with a test key
+      # v2.7: the store images and the new-user / share-page screenshots, for the listing and for review before a merge
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: store-images, path: "04-extensions/store/*.png\n04-extensions/design/screens/newuser-*.png\n04-extensions/design/screens/share-*.png\n04-extensions/design/screens/invite-*.png", retention-days: 14, if-no-files-found: ignore }

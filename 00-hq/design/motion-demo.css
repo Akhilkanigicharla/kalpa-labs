@@ -1,0 +1,29 @@
+/* Layout for the internal motion-demo.html only (not part of the kit). */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body)}
+main{max-width:720px;margin:0 auto;padding:24px 16px 96px}
+h1{font:2rem/1.15 var(--f-display);margin:0 0 8px}
+h2{font-size:1rem;margin:0 0 10px;color:var(--muted)}
+.lede{color:var(--muted)}
+section{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);padding:16px;margin:14px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;min-width:44px;padding:0 18px;border-radius:999px;border:0;background:var(--accent);color:var(--accent-fg);font:inherit;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--rule)}
+.btn.round{padding:0;width:44px}
+.card{background:var(--bg);border:1px solid var(--rule);border-radius:var(--r-m);padding:18px;box-shadow:var(--shadow)}
+.big{font-size:1.5rem;font-weight:700;margin:0}
+.av{display:inline-grid;place-items:center;width:44px;height:44px;background:var(--accent);color:var(--accent-fg);font-weight:700}
+.av:nth-child(2){background:var(--l2)}.av:nth-child(3){background:var(--madder)}.av:nth-child(4){background:var(--l7)}
+.kl-m-stack{padding-bottom:20px}
+label{display:block;font-weight:600;margin-bottom:4px}
+.kl-m-checkbox{font-weight:400;margin:0}
+input[type=email],input[type=search]{min-height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--bg);color:var(--fg);font:inherit;width:min(100%,260px)}
+input[aria-invalid=true]{border-color:var(--bad)}
+.err{color:var(--bad);min-height:1.5em;margin:6px 0 0}
+.field{display:inline-flex;gap:6px;align-items:center}
+.line{height:16px;margin:8px 0}.line.short{width:60%}
+.block{height:120px}
+#list{margin-bottom:10px}
+.menu{list-style:none;margin:0;padding:6px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);box-shadow:var(--shadow)}
+.menu a{display:flex;align-items:center;min-height:44px;padding:0 12px;color:var(--fg);text-decoration:none;border-radius:var(--r-s)}
+.kl-m-more{color:var(--accent);font-weight:600}
+.kl-m-check{vertical-align:middle;margin-inline-start:8px}

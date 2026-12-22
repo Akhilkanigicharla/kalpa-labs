@@ -21,6 +21,7 @@ import CATALOG from "./catalog.json" with { type: "json" };
 export const TERMS_VERSION = "draft-0.3-2026-12-13"; // legal read 13 Dec: the pay box also accepts the Terms, Refund and Delivery pages
 import { PID, recordSale, isEnded, endSale, lastChecked, noteChecked, CHECK_MS } from "./sales.mjs";
 import { paypalKeys, createPaypalOrder, capturePaypalOrder, getCapture, captureMatches, ENDED } from "./paypal.mjs";
+import { dodoKeys, dodoProduct, viaDodoCountry, createDodoCheckout, getDodoPayment, dodoState, toPid, fromPid, DODO_PAY_ID } from "./dodo.mjs";
 
 const API = "https://api.razorpay.com/v1";
 export const SUPPORT = "hustlerlobo29@gmail.com"; // the support email Akhil chose for buyers (4 Dec 2026)
@@ -72,6 +73,10 @@ export const viaPaypal = (p) => p.currency !== "INR";
 export const ready = (env) => !!(keys(env) && unlockKey(env));
 export const paypalReady = (env) => !!(paypalKeys(env) && unlockKey(env));
 export const liveFor = (p, env) => (viaPaypal(p) ? paypalReady(env) : ready(env));
+// EU, EEA and UK buyers of a non-rupee offer pay through Dodo (seller of record, handles their VAT; 22 Dec 2026, Akhil: "Yes, use
+// Dodo"). Off until APP_DODO_ON=yes, DODO_API_KEY and that offer's APP_DODO_PRODUCT_<OFFER> are set (see dodo.mjs).
+export const dodoReady = (env, id) => !!(dodoKeys(env) && unlockKey(env) && dodoProduct(env, id));
+export const viaDodo = (p, country) => viaPaypal(p) && viaDodoCountry(country);
 
 export function unlockSig(u, key) {
   return createHmac("sha256", key).update(`kalpa-app-unlock-v2|${u.item}|${u.pid}|${u.exp}`).digest("hex");
@@ -200,7 +205,18 @@ const capped = (p, ms) => Promise.race([p.catch(() => false), new Promise((r) =>
 async function refundedNow(pid, { env, fetchImpl, store, now }) {
   if (now - await lastChecked(pid, store) < CHECK_MS) return false;
   let ended = false, asked = false;
-  if (pid.startsWith("pay_")) {
+  if (pid.startsWith("dd_")) {
+    const k = dodoKeys(env);
+    if (!k) return false;
+    const r = await getDodoPayment(k, fromPid(pid), { fetchImpl, timeoutMs: 2500 });
+    asked = r.ok;
+    const st = r.ok ? dodoState(r.pay, String((r.pay.metadata && r.pay.metadata.item) || ""), String((r.pay.product_cart && r.pay.product_cart[0] && r.pay.product_cart[0].product_id) || "")) : "";
+    if (st === "refunded" || st === "disputed") {
+      await noteChecked(pid, store, now);
+      await endSale({ pid, state: st, provider: "dodo" }, { store, env, fetchImpl, now, alertMs: 1500 });
+      return true;
+    }
+  } else if (pid.startsWith("pay_")) {
     const k = keys(env);
     if (!k) return false;
     const r = await rzp(`/payments/${pid}`, k, { fetchImpl, timeoutMs: 2500 });
@@ -247,10 +263,11 @@ export async function restoreUnlock(req, { env = process.env, fetchImpl = fetch,
   if (limited(ip, Date.now(), "restore", 10)) return json(429, { error: "Too many tries. Please wait a minute and try again." });
   const b = await readJson(req);
   const pid = b && String(b.payment_id || "").trim(), want = b && String(b.unlocks || "");
-  if (!PID.test(pid || "")) return json(400, { error: "A payment ID starts with pay_ (Razorpay email) or pp_ (shown after a PayPal payment)." });
+  if (!PID.test(pid || "")) return json(400, { error: "A payment ID starts with pay_ (Razorpay email), pp_ (shown after a PayPal payment) or dd_ (shown after a Dodo payment)." });
   if (!byUnlock(want)) return json(400, { error: "Unknown app." });
   if (await isEnded(pid, store)) return json(410, { paid: false, payment_id: pid, error: `This payment was refunded, so the unlock has ended. Questions? Write to ${SUPPORT}.` });
   if (pid.startsWith("pp_")) return restorePaypal(pid, want, { env, fetchImpl, now, store });
+  if (pid.startsWith("dd_")) return confirmDodoPid(pid, { want, env, fetchImpl, now, store, how: "Restored" });
   const k = keys(env), uk = unlockKey(env);
   if (!k || !uk) return json(503, { error: "Restoring is not switched on yet. Please write to " + SUPPORT + " with your payment ID." });
   const p = await rzp(`/payments/${pid}`, k, { fetchImpl });
@@ -286,7 +303,7 @@ const ORIGIN = "https://kalpalabs.dpdns.org";
 
 // POST /apps/api/paypal-order {item, age:"yes"} -> {approve}: the PayPal page where the buyer pays. Amount and currency come
 // from catalog.json only. The return and cancel pages are always this site's own pay page, never one the browser names.
-export async function createPaypal(req, { env = process.env, fetchImpl = fetch, ip, origin = ORIGIN } = {}) {
+export async function createPaypal(req, { env = process.env, fetchImpl = fetch, ip, origin = ORIGIN, country = "" } = {}) {
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   if (limited(ip, Date.now(), "order")) return json(429, { error: "Too many tries. Please wait a minute and try again." });
   const b = await readJson(req);
@@ -294,6 +311,8 @@ export async function createPaypal(req, { env = process.env, fetchImpl = fetch, 
   if (!p) return json(400, { error: "Unknown item." });
   if (!p.on_sale) return json(409, { error: p.off || "This is not on sale yet." });
   if (!viaPaypal(p)) return json(400, { error: "This offer is paid with Razorpay." });
+  // EU, EEA and UK: their VAT is due from the first sale, which only Dodo (seller of record) handles for us.
+  if (viaDodoCountry(country)) return json(409, { error: "From the EU, EEA or UK, please pay on this page with Dodo Payments. Reload the page to see it." });
   const k = paypalKeys(env);
   if (!k || !unlockKey(env)) return json(503, { error: p.off || "Payments are not switched on yet. Please try again later." });
   if (b.age !== "yes") return json(400, { error: "Please tick the box first (18+, and the terms)." });
@@ -356,6 +375,71 @@ async function restorePaypal(pid, want, { env, fetchImpl, now, store }) {
   await recordSale({ pid, item: c.custom_id, provider: "paypal", amount: item.amount, currency: item.currency, mode: k.mode }, { store, env, fetchImpl, now, alertMs: 1500 });
   log("unlock_restored", { item: c.custom_id, pid, status: 200 });
   return json(200, paidBody(item, pid, out.unlock, "Restored"));
+}
+
+// ---------- Dodo Payments (buyers in the EU, EEA and UK; seller of record). Off until set up, see dodo.mjs.
+
+// POST /apps/api/dodo-checkout {item, age:"yes", waive:"yes"} -> {checkout_url}: Dodo's page, where the buyer pays (price and VAT
+// from the Dodo product, which matches catalog.json). waive = "deliver now, and I lose my 14-day right to cancel" (EU CRD
+// Art 16(m), UK CCRs reg 37), ticked before paying; it rides on the payment's metadata as the record.
+export async function createDodo(req, { env = process.env, fetchImpl = fetch, ip, origin = ORIGIN } = {}) {
+  if (req.method !== "POST") return json(405, { error: "Use POST." });
+  if (limited(ip, Date.now(), "order")) return json(429, { error: "Too many tries. Please wait a minute and try again." });
+  const b = await readJson(req);
+  const id = b && String(b.item || ""), p = b && product(id);
+  if (!p) return json(400, { error: "Unknown item." });
+  if (!p.on_sale) return json(409, { error: p.off || "This is not on sale yet." });
+  if (!viaPaypal(p)) return json(400, { error: "This offer is paid with Razorpay." });
+  const k = dodoKeys(env), prod = dodoProduct(env, id);
+  if (!k || !prod || !unlockKey(env)) return json(503, { error: "Paying from the EU, EEA or UK opens soon. Nothing was charged." });
+  if (b.age !== "yes" || b.waive !== "yes") return json(400, { error: "Please tick both boxes first." });
+  const r = await createDodoCheckout(k, prod, id, { origin, fetchImpl });
+  if (!r.ok) {
+    log("dodo_checkout_failed", { item: id, status: r.status });
+    return json(502, { error: "We could not open the Dodo checkout. Nothing was charged. Please try again in a minute." });
+  }
+  log("dodo_checkout", { item: id, status: 200 });
+  return json(200, { checkout_url: r.url });
+}
+
+// The one check behind confirm and restore: Dodo is asked for the payment, and only "succeeded" for this offer's own Dodo
+// product counts. Our payment ID is "dd_" + Dodo's ID without its "pay_" (dodo.mjs), so it never looks like Razorpay's.
+async function confirmDodoPid(pid, { want = "", env, fetchImpl, now, store, how }) {
+  const k = dodoKeys(env), uk = unlockKey(env);
+  if (!k || !uk) return json(503, { error: `Dodo payments are not switched on yet. Please write to ${SUPPORT} with your payment ID.` });
+  const r = await getDodoPayment(k, fromPid(pid), { fetchImpl });
+  if (r.status === 400 || r.status === 404) return json(404, { error: `We could not find that payment ID. Check it, or write to ${SUPPORT}.` });
+  if (!r.ok) {
+    log("dodo_check_failed", { pid, status: r.status });
+    return json(502, { error: `We could not reach Dodo just now. Please try again in a minute, or write to ${SUPPORT} with payment ID ${pid}.` });
+  }
+  const pay = r.pay, id = String((pay.metadata && pay.metadata.item) || ""), item = product(id);
+  if (!item || !viaPaypal(item) || (want && item.unlocks !== want)) return json(409, { error: `That payment was not for this app. Questions? Write to ${SUPPORT} with your payment ID.` });
+  const st = dodoState(pay, id, dodoProduct(env, id));
+  if (st === "mismatch") { log("dodo_mismatch", { item: id, pid, status: 409 }); return json(409, { error: `That payment was not for this app. Questions? Write to ${SUPPORT} with your payment ID.` }); }
+  if (st === "refunded" || st === "disputed") {
+    await endSale({ pid, state: st, provider: "dodo", item: id }, { store, env, fetchImpl, now, alertMs: 1500 });
+    return json(410, { paid: false, payment_id: pid, error: `This payment was refunded, so the unlock has ended. Questions? Write to ${SUPPORT}.` });
+  }
+  if (st === "pending") return json(202, { paid: false, payment_id: pid, message: `Dodo is still confirming this payment. Tap "Check again" in a few minutes, or write to ${SUPPORT} with payment ID ${pid}.` });
+  if (st !== "paid") return json(409, { error: `Dodo did not confirm this payment (${String(pay.status || "unknown").replace(/_/g, " ")}). Nothing unlocked, and nothing more was charged. Questions? Write to ${SUPPORT}.` });
+  const out = issue(item, pid, { created_at: secs(pay.created_at) }, now, uk);
+  if (out.expired) return json(410, { paid: false, payment_id: pid, error: `This payment's ${item.days} days ended on ${day(out.exp)}.` });
+  const amount = Number.isSafeInteger(pay.total_amount) ? pay.total_amount : item.amount;
+  const currency = /^[A-Z]{3}$/.test(String(pay.currency || "")) ? pay.currency : item.currency;
+  await recordSale({ pid, item: id, provider: "dodo", amount, currency, mode: k.mode }, { store, env, fetchImpl, now, alertMs: 1500 });
+  log(how === "Restored" ? "unlock_restored" : "unlock_issued", { item: id, pid, status: 200 });
+  return json(200, paidBody(item, pid, out.unlock, how));
+}
+
+// POST /apps/api/dodo-confirm {payment_id}: after the buyer paid on Dodo and came back (Dodo adds payment_id to the return link).
+export async function confirmDodo(req, { env = process.env, fetchImpl = fetch, ip, now = Date.now(), store = null } = {}) {
+  if (req.method !== "POST") return json(405, { error: "Use POST." });
+  if (limited(ip, Date.now(), "verify")) return json(429, { error: "Too many tries. Please wait a minute; your payment is safe with Dodo." });
+  const b = await readJson(req);
+  const dodoId = b && String(b.payment_id || "");
+  if (!DODO_PAY_ID.test(dodoId)) return json(400, { error: "That Dodo reply was not complete." });
+  return confirmDodoPid(toPid(dodoId), { env, fetchImpl, now, store, how: "Payment complete" });
 }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -445,17 +529,20 @@ input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline
 // one row of footer links, 44 px tall (brief rule 14); no address, nothing internal
 export const CHECKOUT_FOOT = `<nav class="foot" aria-label="Kalpa Labs"><a href="/">Kalpa Labs</a><a href="/privacy">Privacy notice</a></nav>`;
 
-export function payPage(id, { env = process.env, nonce = randomBytes(16).toString("base64"), ip } = {}) {
+export function payPage(id, { env = process.env, nonce = randomBytes(16).toString("base64"), ip, country = "" } = {}) {
   if (ip && limited(ip, Date.now(), "page", PAGE_LIMIT)) return new Response("Too many requests. Please wait a minute.",
     { status: 429, headers: { "content-type": "text/plain; charset=utf-8", "retry-after": "60" } });
   const p = product(id);
   if (!p) return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Not found · Kalpa Labs</title>${CHECKOUT_TOKENS}<style>${CHECKOUT_CSS}</style></head><body><main><h1>Not found</h1><p class="what">This checkout page does not exist.</p><a class="btn primary" href="/">Kalpa Labs home</a></main></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   if (p.kind === "stand") return new Response(null, { status: 302, headers: { location: "/apps/stand/", "cache-control": "no-store" } });
-  const pp = viaPaypal(p), live = liveFor(p, env), on = p.on_sale && live, cost = price(p);
-  const anyLive = ready(env) || paypalReady(env);
-  const why = !p.on_sale || (pp && p.off) ? `<p id="off"><b>${esc(p.off)}</b></p>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`;
-  const via = pp ? "PayPal" : "Razorpay";
+  // dd: a buyer in the EU, EEA or UK (Netlify geolocation) buying a non-rupee offer pays through Dodo, never PayPal.
+  const dd = viaDodo(p, country), pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
+  const anyLive = ready(env) || paypalReady(env) || !!dodoKeys(env);
+  const why = !p.on_sale ? `<p id="off"><b>${esc(p.off)}</b></p>`
+    : dd ? `<p id="off"><b>Paying from the EU, EEA or UK opens soon.</b> Nothing is charged until then.</p>`
+    : pp && p.off ? `<p id="off"><b>${esc(p.off)}</b></p>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`;
+  const via = dd ? "Dodo Payments" : pp ? "PayPal" : "Razorpay";
   // What you get: the catalog's own line plus facts the page already promises (length, one payment, restore by payment ID).
   const ticks = [p.days ? `Works on this phone for ${p.days} days` : "Yours to keep, no end date", "One payment, no subscription",
     "Bring it back on another phone with your payment ID"].map((t) => `<li>${ICON.check}<span>${t}</span></li>`).join("");
@@ -463,7 +550,7 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Pay for ${esc(p.name)} · Kalpa Labs</title>
 ${CHECKOUT_TOKENS}
-<link rel="stylesheet" href="/apps/tokens.css"><link rel="stylesheet" href="/tap.css">
+<link rel="stylesheet" href="/apps/tokens.css"><link rel="stylesheet" href="/tap.css"><link rel="stylesheet" href="/motion.css">
 <style>
 ${CHECKOUT_CSS}
 </style></head><body>
@@ -475,43 +562,46 @@ ${CHECKOUT_CSS}
 <p class="what">${esc(p.what)}</p>
 <ul class="ticks">${ticks}</ul></section>
 ${on ? `<div class="step"><p class="links"><a href="/terms">Terms</a><a href="/refunds">Refund and cancellation policy</a><a href="/shipping">Delivery policy</a><a href="/privacy">Privacy notice</a></p>
-<label class="tick"><input type="checkbox" id="age"><span>I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}, and I agree to the Terms, Refund and cancellation policy and Delivery policy above.</span></label>
+<label class="tick"><span class="kl-m-box"><input type="checkbox" id="age"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span><span>I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}, and I agree to the Terms, Refund and cancellation policy and Delivery policy above.</span></label>
+${dd ? `<label class="tick"><span class="kl-m-box"><input type="checkbox" id="waive"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span><span>I want my purchase delivered now, and I understand that I lose my 14-day right to cancel once delivery starts.</span></label>` : ""}
 <button id="pay" class="btn primary" type="button" disabled>Pay ${cost} with ${via}</button>
-<p class="why">Tick the box above to pay.</p>
-<p class="trust">${ICON.lock}<span><b>Secured by ${via}.</b> ${pp ? "Pay with a PayPal account or a card on PayPal's page. We never see your card." : "Payments are handled by Razorpay; we never see your card or UPI PIN."}</span></p></div>`
+<p class="why">Tick ${dd ? "both boxes" : "the box"} above to pay.</p>
+<p class="trust">${ICON.lock}<span><b>Secured by ${via}.</b> ${dd ? "Dodo Payments sells this to buyers in the EU, EEA and UK for us and handles the VAT; its page shows the final price, with any VAT, before you pay. We never see your card." : pp ? "Pay with a PayPal account or a card on PayPal's page. We never see your card." : "Payments are handled by Razorpay; we never see your card or UPI PIN."}</span></p></div>`
     : `<div class="notice">${ICON.clock}${why}</div><a class="btn" href="${esc(p.app)}">Back to ${esc(p.app_name)}</a>`}
 <p id="msg" role="status" aria-live="polite"></p></div>
 <section class="card done" id="done" hidden aria-labelledby="doneH">
 <span class="mark" aria-hidden="true">${ICON.check}</span><h2 id="doneH" tabindex="-1">Payment complete</h2>
 <p id="doneWhat" class="what"></p>
+<p class="what">Paid <b id="doneAmt">${esc(cost)}</b></p>
 <ul class="ticks"><li>${ICON.mail}<span>Receipt: ${via} emails it to you.</span></li>
 <li>${ICON.restore}<span>Your payment ID: <b id="donePid"></b>. Keep it: it brings the unlock back on another phone or browser.</span></li>
 <li>${ICON.check}<span>Added ${esc(p.app_name)} to your iPhone Home Screen? Open it there and use "Paid already? Restore" with this payment ID.</span></li></ul>
 <a class="btn primary" id="next" href="${esc(p.app)}">${esc(p.next || `Open ${p.app_name}`)}</a></section>
 ${anyLive ? `<details class="restore" id="rs"><summary>${ICON.restore}Paid already? Restore it here${ICON.down}</summary>
 <p>For a new phone, another browser, cleared data, or a page that closed after paying.</p>
-<label for="rpid">Payment ID (starts with pay_ in the Razorpay email, or pp_ after a PayPal payment)</label>
+<label for="rpid">Payment ID (starts with pay_ in the Razorpay email, or pp_ or dd_, shown after a PayPal or Dodo payment)</label>
 <input type="text" id="rpid" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" maxlength="44" placeholder="pay_">
 <button id="rbtn" class="btn" type="button">Restore</button><p id="rmsg" role="status" aria-live="polite"></p></details>` : ""}
 <p class="help">${ICON.mail}<span>Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a> with your payment ID.</span></p>
 ${CHECKOUT_FOOT}
 </main>
-<script nonce="${nonce}" src="/tap.js" defer></script>
-${on && !pp ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>` : ""}
+<script nonce="${nonce}" src="/tap.js" defer></script><script nonce="${nonce}" src="/motion.js" defer></script>
+${on && !pp && !dd ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>` : ""}
 ${anyLive ? `<script nonce="${nonce}">
 (function(){var item=${JSON.stringify(id)},unl=${JSON.stringify(p.unlocks)},age=document.getElementById("age"),pay=document.getElementById("pay"),msg=document.getElementById("msg"),busy=false,pending=null;
 function say(el,t,cls){el.className=cls||"";el.textContent=t}
 function wait(el){el.className="";var k=document.createElement("span");k.className="skel";k.setAttribute("aria-hidden","true");var w=document.createElement("span");w.className="mute";w.textContent=" Working…";el.replaceChildren(k,w)}
 function post(u,b){return fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}
 function fmt(ms){try{return new Date(ms).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}catch(e){return new Date(ms).toISOString().slice(0,10)}}
-function success(v){try{localStorage.setItem("kalpa-unlock:"+v.unlock.item,JSON.stringify(v.unlock))}catch(e){}
+function success(v,fresh){try{localStorage.setItem("kalpa-unlock:"+v.unlock.item,JSON.stringify(v.unlock))}catch(e){}
  document.getElementById("buy").hidden=true;var rs=document.getElementById("rs");if(rs)rs.hidden=true;document.getElementById("back").hidden=true;
  document.getElementById("doneWhat").textContent=v.unlock.exp?"Unlocked in this browser until "+fmt(v.unlock.exp)+".":"Unlocked in this browser.";
- document.getElementById("donePid").textContent=v.payment_id;var d=document.getElementById("done");d.hidden=false;document.getElementById("doneH").focus()}
+ document.getElementById("donePid").textContent=v.payment_id;var d=document.getElementById("done");d.hidden=false;document.getElementById("doneH").focus();
+ var M=window.KlMotion;if(fresh&&M){M.count(document.getElementById("doneAmt"),${p.amount / 100},{prefix:${JSON.stringify(p.currency === "INR" ? "₹" : p.currency === "USD" ? "$" : "")},suffix:${JSON.stringify(p.currency === "INR" || p.currency === "USD" ? "" : " " + p.currency)},decimals:${p.currency === "INR" && p.amount % 100 === 0 ? 0 : 2}});M.confetti(d.querySelector(".mark")||d)}}
 ${on && pp ? `age.addEventListener("change",function(){pay.disabled=!age.checked||busy});
 var q=new URLSearchParams(location.search),tok=q.get("token")||"";
 function cap(){busy=true;pay.disabled=true;wait(msg);post("/apps/api/paypal-capture",{order_id:tok}).then(function(v){busy=false;
- if(v.paid&&v.unlock){history.replaceState(null,"",location.pathname);success(v)}
+ if(v.paid&&v.unlock){history.replaceState(null,"",location.pathname);success(v,true)}
  else if(v.message){say(msg,v.message,"");pay.textContent="Check again";pay.disabled=false;pending=tok}
  else{say(msg,v.error||"We could not confirm the PayPal payment. Write to ${SUPPORT} with PayPal order "+tok+".","bad");pay.disabled=!age.checked}})
  .catch(function(){busy=false;pending=tok;say(msg,"Network problem while confirming. Tap Check again. PayPal order: "+tok+".","bad");pay.textContent="Check again";pay.disabled=false})}
@@ -522,10 +612,24 @@ busy=true;pay.disabled=true;wait(msg);
 post("/apps/api/paypal-order",{item:item,age:"yes"}).then(function(o){if(o.error||!o.approve){busy=false;pay.disabled=!age.checked;say(msg,o.error||"Could not start the payment. Nothing was charged.","bad");return}
 var w=document.createElement("span");w.className="mute";w.textContent="Opening PayPal…";msg.replaceChildren(w);location.assign(o.approve)})
 .catch(function(){busy=false;pay.disabled=!age.checked;say(msg,"Network problem. Nothing was charged. Please try again.","bad")})});` : ""}
-${on && !pp ? `age.addEventListener("change",function(){pay.disabled=(!age.checked&&!pending)||busy});
+${on && dd ? `var wv=document.getElementById("waive");function ok2(){return age.checked&&wv.checked}
+age.addEventListener("change",function(){pay.disabled=(!ok2()&&!pending)||busy});wv.addEventListener("change",function(){pay.disabled=(!ok2()&&!pending)||busy});
+var q=new URLSearchParams(location.search),did=q.get("payment_id")||"";
+function conf(){busy=true;pay.disabled=true;wait(msg);post("/apps/api/dodo-confirm",{payment_id:did}).then(function(v){busy=false;
+ if(v.paid&&v.unlock){history.replaceState(null,"",location.pathname);success(v,true)}
+ else if(v.message){say(msg,v.message,"");pay.textContent="Check again";pay.disabled=false;pending=did}
+ else{say(msg,v.error||"We could not confirm the Dodo payment. Write to ${SUPPORT} with Dodo payment "+did+".","bad");pay.disabled=!ok2()}})
+ .catch(function(){busy=false;pending=did;say(msg,"Network problem while confirming. Tap Check again. Dodo payment: "+did+".","bad");pay.textContent="Check again";pay.disabled=false})}
+if(q.get("dd")==="return"&&/^pay_[A-Za-z0-9]{6,40}$/.test(did)){if(q.get("status")&&q.get("status")!=="succeeded"&&q.get("status")!=="processing"){history.replaceState(null,"",location.pathname);say(msg,"The payment on Dodo did not go through. Nothing was charged for this try. You can try again.","")}else conf()}
+pay.addEventListener("click",function(){if(busy)return;if(pending){conf();return}if(!ok2())return;if(!navigator.onLine){say(msg,"You seem to be offline. Connect to the internet and try again.","bad");return}
+busy=true;pay.disabled=true;wait(msg);
+post("/apps/api/dodo-checkout",{item:item,age:"yes",waive:"yes"}).then(function(o){if(o.error||!o.checkout_url){busy=false;pay.disabled=!ok2();say(msg,o.error||"Could not start the payment. Nothing was charged.","bad");return}
+var w=document.createElement("span");w.className="mute";w.textContent="Opening Dodo Payments…";msg.replaceChildren(w);location.assign(o.checkout_url)})
+.catch(function(){busy=false;pay.disabled=!ok2();say(msg,"Network problem. Nothing was charged. Please try again.","bad")})});` : ""}
+${on && !pp && !dd ? `age.addEventListener("change",function(){pay.disabled=(!age.checked&&!pending)||busy});
 function done(){busy=false;pay.disabled=!age.checked}
 function check(r){pending=null;wait(msg);post("/apps/api/verify",r).then(function(v){busy=false;
- if(v.paid&&v.unlock){success(v)}
+ if(v.paid&&v.unlock){success(v,true)}
  else if(v.message){pending=r;say(msg,v.message,"");pay.textContent="Check again";pay.disabled=false}
  else{say(msg,v.error||"We could not confirm the payment. Write to ${SUPPORT} with your payment ID: "+r.razorpay_payment_id,"bad")}})
  .catch(function(){busy=false;say(msg,"Network problem while confirming. Your payment ID is "+r.razorpay_payment_id+". Tap Check again, or write to ${SUPPORT}.","bad");pending=r;pay.textContent="Check again";pay.disabled=false})}
@@ -539,7 +643,7 @@ rz.on("payment.failed",function(e){var d=e&&e.error&&e.error.description;say(msg
 rz.open()}).catch(function(){say(msg,"Network problem. Nothing was charged. Please try again.","bad");done()})});` : ""}
 var rb=document.getElementById("rbtn"),ri=document.getElementById("rpid"),rm=document.getElementById("rmsg"),rbusy=false;
 rb.addEventListener("click",function(){if(rbusy)return;var v=ri.value.trim();
- if(!/^(pay_|pp_)[A-Za-z0-9]{6,40}$/.test(v)){say(rm,"A payment ID starts with pay_ (in the Razorpay email) or pp_ (shown after a PayPal payment).","bad");ri.focus();return}
+ if(!/^(pay_|pp_|dd_)[A-Za-z0-9]{6,40}$/.test(v)){say(rm,"A payment ID starts with pay_ (in the Razorpay email), or pp_ or dd_ (shown after a PayPal or Dodo payment).","bad");ri.focus();return}
  rbusy=true;rb.disabled=true;wait(rm);
  post("/apps/api/restore",{payment_id:v,unlocks:unl}).then(function(j){rbusy=false;rb.disabled=false;if(j.paid&&j.unlock){success(j)}else{say(rm,j.error||j.message||"We could not restore it. Please try again.","bad")}})
  .catch(function(){rbusy=false;rb.disabled=false;say(rm,"Network problem. Please check your internet and try again.","bad")})});

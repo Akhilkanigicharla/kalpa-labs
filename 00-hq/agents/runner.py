@@ -85,7 +85,7 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # Team files are long (pages + checklist, 16-36k characters): the 13 Dec sample run got Groq 413/429 on them (free Groq =
     # 8k tokens/min), so Gemini comes before Groq here; Groq stays for the shorter jobs.
     "legal": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
-              (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
+              (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 22 Dec: flash-lite wrote 6 of 9 weak legal reviews
               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
     "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
                (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
@@ -335,8 +335,8 @@ def call(models, messages, env, post):
         try:
             hdr = {"Authorization": f"Bearer {env[key]}", "Content-Type": "application/json"}
             pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": 8000}
-            if "generativelanguage" in url:  # Gemini thinks inside max_tokens: keep thinking short so the answer fits
-                pay["reasoning_effort"] = "low"
+            if "generativelanguage" in url and "gemma" not in model:  # Gemini thinks inside max_tokens: keep thinking short so the answer fits
+                pay["reasoning_effort"] = "low"  # 22 Dec 2026 probe: Gemma on the Gemini API answers 400 to reasoning_effort, 503/200 without it
             try:
                 count(key, model)
                 body = post(url, hdr, pay)
@@ -532,7 +532,7 @@ def apply(task, result, root=ROOT):
         path = f"00-hq/knowledge/{task['id']}.md"
         with open(os.path.join(root, path), "w", encoding="utf-8") as f:
             f.write(f"# {task['id']} · {task['title']}\n\n_Agent: {task.get('owner', '?')} · model {result['model']} · "
-                    f"Vigil: PASS ({result['vmodel'] or 'n/a'}{', ' + ' '.join(f'{k} {v}/5' for k, v in scores.items()) if scores else ''}) · {task['updated']} · status: needs Akhil/Claude review_\n\n{result['draft']}\n")
+                    f"Vigil: PASS ({result['vmodel'] or 'n/a'}{', ' + ' '.join(f'{k} {v}/5' for k, v in scores.items()) if scores else ''}) · {task['updated']} · status: waits for the free editor (closer.py)_\n\n{result['draft']}\n")
         task.update(status="review", output=path)
         task.pop("vigil_notes", None)
         return "review"

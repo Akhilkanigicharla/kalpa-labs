@@ -1,9 +1,16 @@
 """Phone check (bug 7 Nov 2026): tapping "Chat with our AI" must show the typing box above the
 bottom bar and focus it. Run: python3 00-hq/site/tests/test_chat_button.py [url]"""
-import pathlib, sys
+import functools, http.server, pathlib, sys, threading
 from playwright.sync_api import sync_playwright
 
-url = sys.argv[1] if len(sys.argv) > 1 else (pathlib.Path(__file__).resolve().parents[1] / "index.html").as_uri()
+if len(sys.argv) > 1:
+    url = sys.argv[1]
+else:  # 22 Dec 2026: the chat moved to /botbhai/, whose assets use root paths, so serve the site over http (file:// can't)
+    h = functools.partial(type("Q", (http.server.SimpleHTTPRequestHandler,), {"log_message": lambda *a: None}),
+                          directory=str(pathlib.Path(__file__).resolve().parents[1]))
+    srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    url = f"http://127.0.0.1:{srv.server_address[1]}/botbhai/"
 fails = []
 with sync_playwright() as p:
     b = p.chromium.launch()

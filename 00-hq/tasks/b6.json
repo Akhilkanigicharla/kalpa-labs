@@ -26,10 +26,13 @@
   "read": [
    "06-finops/PLAN.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T13:20:00Z",
   "updated": "2026-11-06T12:31:50Z",
-  "output": "00-hq/knowledge/K030.md"
+  "output": "00-hq/knowledge/K030.md",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft fully addresses the prompt requirements with clearly labelled example data, proper sections, six charts, and plain-English cost explanations without violating any Kalpa rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K034",
@@ -38,15 +41,17 @@
   "owner": "Ledger",
   "playbook": "research-synthesist",
   "title": "Pilot test plan for lead A1 (startup parsing ~20,000 job descriptions/day with Claude Opus at about Rs 2.20 each): a cheap-model -> schema check -> stronger model -> Opus fallback cascade test on 500 sample JDs",
-  "details": "Write: 1) what we ask the startup for (500 JDs with their Opus outputs as the answer key, field list; never API keys, never LinkedIn scraping help), 2) test steps using only free models first, 3) how to score field-by-field accuracy against Opus, 4) the cost-per-1,000-JDs table we fill in, 5) a 1-page report template. Mark any price you are not sure of as UNVERIFIED.",
+  "details": "Write: 1) what we ask the startup for (500 JDs with their Opus outputs as the answer key, field list; never API keys, never LinkedIn scraping help), 2) test steps using only free models first, 3) how to score field-by-field accuracy against Opus, 4) the cost-per-1,000-JDs table we fill in, 5) a 1-page report template. Mark any price you are not sure of as UNVERIFIED.\nEDITOR FIX (redo once): claim problems: price ₹2,200 is not in the price files or the repo files given; price ₹44,000 is not in the price files or the repo files given; price ₹110 is not in the price files or the repo files given; unfinished placeholder \"[X]\"",
   "read": [
    "06-finops/docs/pilot-leads.md",
    "06-finops/docs/offer-pack.md"
   ],
-  "status": "review",
+  "status": "todo",
   "created": "2026-11-06T18:40:00Z",
-  "updated": "2026-11-06T18:38:38Z",
-  "output": "00-hq/knowledge/K034.md"
+  "updated": "2026-12-22T19:58:24Z",
+  "output": "00-hq/knowledge/K034.md",
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "K035",
@@ -60,10 +65,13 @@
    "06-finops/docs/offer-pack.md",
    "06-finops/docs/pilot-leads.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T18:40:00Z",
   "updated": "2026-11-06T18:39:36Z",
-  "output": "00-hq/knowledge/K035.md"
+  "output": "00-hq/knowledge/K035.md",
+  "reviewed": "2026-12-22T17:22:49Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The templates meet length, content, and compliance requirements without invented claims or disallowed language.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K042",
@@ -78,10 +86,13 @@
    "06-finops/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-06T19:05:00Z",
   "updated": "2026-11-06T19:01:27Z",
-  "output": "00-hq/knowledge/K042.md"
+  "output": "00-hq/knowledge/K042.md",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor dropped (gemini-3.5-flash-lite): The draft invents specific line numbers and technical fixes not grounded in the actual repo file, violating Kalpa grounding rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K052",
@@ -204,7 +215,7 @@
   "owner": "Forge",
   "context_chars": 30000,
   "tries": 2,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-12T17:15:00Z",
   "id": "K091",
   "title": "Goldfish review of the Ledger Peaks site titles, descriptions and llms.txt (A192 follow-up)",
@@ -215,7 +226,10 @@
   "details": "You are a zero-context reviewer. Read the PAGES titles/descriptions and the LLMS text in 06-finops/site/build.py and the landing page. For each: does it claim anything the landing page does not show? Is it plain English an Indian founder understands? Suggest at most one better wording each (title 30-60 chars, description 70-160 chars). Mark anything you cannot check as UNVERIFIED.",
   "output": "00-hq/knowledge/K091.md",
   "min_items": 5,
-  "updated": "2026-11-13T00:56:23Z"
+  "updated": "2026-11-13T00:56:23Z",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly reviews the site titles, descriptions, and llms.txt against the landing page, keeps suggestions within the requested character limits, and uses plain English suitable for an Indian founder.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K108",
@@ -298,31 +312,37 @@
   "world": "b6",
   "priority": "P2",
   "owner": "FinOps",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-03T10:30:00Z",
   "context_chars": 4000,
   "title": "A149 prep: TimesFM licence, model size and CPU run time, with sources",
   "details": "For google-research/timesfm: (1) the licence of the code and of the model weights on Hugging Face (quote the licence line and link both pages); (2) the smallest current checkpoint name and its size in MB; (3) any published CPU-only inference time for a 30-step forecast; (4) the minimal Python install line. Two sources per fact, write 'unverified' if only one. Do not invent numbers.",
   "updated": "2026-12-05T08:49:11Z",
-  "output": "00-hq/knowledge/K207.md"
+  "output": "00-hq/knowledge/K207.md",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft is well-structured, directly answers all parts of the task, provides proper sources, and correctly marks unverified items without inventing data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K208",
   "world": "b6",
   "priority": "P2",
   "owner": "FinOps",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-03T10:30:00Z",
   "context_chars": 8000,
   "title": "A91 prep: Ledger Peaks DEPTH.md gap list",
   "details": "Read 06-finops/DEPTH.md and 06-finops/PLAN.md. List every DEPTH item that is not marked built, one line each with the file or test that would prove it, in DEPTH order. Max 20 lines. Do not mark anything built.",
   "updated": "2026-12-05T08:59:39Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K208.md"
+  "output": "00-hq/knowledge/K208.md",
+  "reviewed": "2026-12-22T15:52:07Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft incorrectly claims the files have no data and provides no gap list, which must be corrected.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T05:30:00Z",
   "tries": 0,
   "id": "K286",
@@ -335,7 +355,10 @@
   "title": "A149 prep: TimesFM licence, model size and CPU run time",
   "details": "For A149: from github.com/google-research/timesfm and its Hugging Face model card give (1) the licence of code and weights with URLs, (2) newest checkpoint name + parameter count, (3) any reported CPU inference time or memory, (4) minimum Python/torch versions. Mark anything not on an official page UNVERIFIED.",
   "updated": "2026-12-08T06:49:58Z",
-  "output": "00-hq/knowledge/K286.md"
+  "output": "00-hq/knowledge/K286.md",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft accurately answers all parts of the task using official URLs, includes proper UNVERIFIED markings, and follows all Kalpa Labs rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-insight-20261208",
@@ -348,12 +371,15 @@
    "06-finops/README.md",
    "06-finops/research/a150-consulting-plan.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-08T00:00:00Z",
   "recurring": "insight",
   "playbook": "research-synthesist",
   "updated": "2026-12-08T07:04:23Z",
-  "output": "00-hq/knowledge/R-b6-insight-20261208.md"
+  "output": "00-hq/knowledge/R-b6-insight-20261208.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b6-insight-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-enhance-20261208",
@@ -402,13 +428,16 @@
    "06-finops/README.md",
    "06-finops/research/a150-consulting-plan.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "insight",
   "playbook": "research-synthesist",
   "updated": "2026-12-10T18:52:35Z",
   "tries": 1,
-  "output": "00-hq/knowledge/R-b6-insight-20261211.md"
+  "output": "00-hq/knowledge/R-b6-insight-20261211.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b6-insight-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-security-20261212",
@@ -421,12 +450,15 @@
    "06-finops/design/eng-check.md",
    "06-finops/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
   "updated": "2026-12-11T18:41:13Z",
-  "output": "00-hq/knowledge/R-b6-security-20261212.md"
+  "output": "00-hq/knowledge/R-b6-security-20261212.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b6-security-20261219)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-outreach-20261217",
@@ -435,7 +467,7 @@
   "owner": "Doot",
   "title": "Outreach drafts for AI FinOps + guardrails (first-10-customers plan)",
   "details": "Follow the first-10 plan for b6 in the go-to-market sheet. Write two public replies for founders who already posted about high LLM bills: a useful cost tip with numbers from the repo's sample X-ray, then one line offering a free pilot. Never say certified. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "06-finops/README.md"
@@ -454,7 +486,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b6-outreach-20261217.md"
+  "output": "00-hq/knowledge/R-b6-outreach-20261217.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a daily draft 4 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-insight-20261218",
@@ -463,7 +498,7 @@
   "owner": "Ledger",
   "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
   "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "06-finops/README.md",
    "06-finops/research/a150-consulting-plan.md"
@@ -481,7 +516,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b6-insight-20261218.md"
+  "output": "00-hq/knowledge/R-b6-insight-20261218.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b6-insight-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-security-20261219",
@@ -490,7 +528,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 06-finops (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "06-finops/design/eng-check.md",
    "06-finops/README.md"
@@ -508,7 +546,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b6-security-20261219.md"
+  "output": "00-hq/knowledge/R-b6-security-20261219.md",
+  "reviewed": "2026-12-22T16:23:25Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents specific row numbers (2, 6, 7, 13, 81) and a specific report ID (R-b6-security-20261219) that are not present in the provided context or files, violating the rule against inventing facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-faq-20261221",
@@ -570,7 +611,7 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 06-finops",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "06-finops/design/ux-check.md",
    "06-finops/README.md"
@@ -588,6 +629,28 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b6-enhance-20261222.md"
+  "output": "00-hq/knowledge/R-b6-enhance-20261222.md",
+  "reviewed": "2026-12-22T16:53:10Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The second improvement (X-ray Intake Form) is off‑task and not a customer‑visible enhancement for the 06‑finops app.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b6-seo-20261223",
+  "world": "b6",
+  "priority": "P1",
+  "owner": "Sutra",
+  "title": "SEO page draft for AI FinOps + guardrails: next 'todo' row in the content plan",
+  "details": "Open CONTENT-PLAN.md, section b6. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/design/SEO-CHECKS.md",
+   "06-finops/README.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "seo",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-22T20:00:10Z",
+  "last_error": "no model answered"
  }
 ]

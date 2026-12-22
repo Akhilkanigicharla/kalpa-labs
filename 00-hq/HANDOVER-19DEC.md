@@ -89,7 +89,30 @@ Steps left (deploy session in the `kalpa-labs` cloud env, the only one that reac
 1. Batch with the next site deploy (deploy_budget.py first): DEPLOY-SITE.md steps 1-3, then `bash 00-hq/launch/stage_apps.sh $S` adds `/pinveil/`. Draft deploy, then `test_tap_sweep.py <draft>/pinveil/`, then `--prod`.
 2. Live check from outside on a phone: `/pinveil/` loads, set a test PIN, unlock in Shuffle, Earphones and Phone Veil; `/pinveil/privacy` and `/pinveil/phone` open.
 3. Add `"pinveil": {"url": "https://kalpalabs.dpdns.org/pinveil/", "checks": ["page","headers","tap"]}` to `00-hq/launch/smoke-targets.json` so the 6-hourly smoke run watches it; add it to the Kalpa Launch checklist in the Kingdom control room.
-Waiting on Akhil: name PinVeil (pinveil.com/.in free on 19 Dec), prices (proposed Free / ₹999 / ₹2,999 a month), domain purchase. Next build: cross-device QR pairing (needs a small relay on the free stack, e.g. Supabase Realtime) + server PIN check.
+Waiting on Akhil: name PinVeil (pinveil.com/.in free on 19 Dec), prices (proposed Free / ₹999 / ₹2,999 a month), domain purchase.
+22 Dec: worldwide prices proposed in USD (Free / $19 / $49 a month, PayPal abroad; India ₹999 / ₹2,999 by Razorpay) with sources in `08-microapps/research/pinveil-2026-12-22-worldwide-prices.md`; pinveil.com still free on 22 Dec ($12.08 first year at Namecheap).
+22 Dec: cross-device Phone Veil built: QR pairing through `/pinveil/api/relay` (site function `pv-relay.mjs` + Blobs store `pinveil-relay`, ships with the site deploy, no new secret), end-to-end encrypted in the browser. Deploy steps above are unchanged; at the live check also pair a second phone by scanning the QR. Next build: server check of the PIN (Pro), Telugu/Hindi page.
+
+## Tab Lifeboat 2.7: share tab groups, refer a friend, schedules, focus timer, starter packs (19 Dec 2026)
+Branch `feat/tab-lifeboat-share`, draft PR. Nothing is merged, nothing went to the Chrome Web Store, prices unchanged, Pro payments still off.
+
+**Built (code + unit tests, 292 pass; all GitHub checks green on 22 Dec):**
+- Share any saved session, any tab group inside it, or the tab group you're in (popup "Share this tab group"): WhatsApp, Telegram, email, text message, X, Copy link, QR code, system share sheet. Tabs travel inside the link after `#` (deflate-raw + base64url, spec `04-extensions/docs/share-spec-2.7.md`), so nothing is stored on our server and the friend needs no account. Tracking bits and sign-in codes are stripped; password-reset, OAuth and home-network pages are left out, and the person is told. Free shares 20 tabs per link, Pro 100. Code: `04-extensions/src/lib/share.ts`, `lib/share-ui.ts`.
+- Friend's side: web page `00-hq/site/tab-lifeboat/s/` lists the tabs (works without the extension); with the extension, "Open all in Tab Lifeboat" opens our own preview page `entrypoints/share/` where the friend taps Open all (opens as coloured tab groups) or Save for later. Settings also has "Open a link someone sent you".
+- Refer a friend: invite code made from a secret kept only in the browser (`lib/refer.ts`); friend gets 7 extra days of Pro once; inviter gets 1 month of Pro per friend who pays (credited after 14 days, cap 12 a year, never for installs or reviews: Chrome Web Store policy). Server: `00-hq/site/netlify/functions/_tlb/core.mjs` (refCode, creditRef, claimRefs), `tlb-ref.mjs`, `tlb-buy.mjs?ref=`; 7 new server tests pass. Invite page `00-hq/site/tab-lifeboat/invite/`.
+- Scheduled tab groups (Free 1, Pro 20): open a saved session at a time on chosen days, optionally save and close it later (`lib/schedule.ts`, settings card "Open tabs on a schedule").
+- Focus timer (Pro): the tab group you're in gets 15-90 minutes, then it's saved and closed; minutes left on the toolbar badge (popup).
+- Starter packs (6, shipped inside the extension, `lib/packs.ts`): exam prep India, job hunt, learn to code, morning news, research, plan a trip.
+- Product page demo: 3-step CSS demo on `04-extensions/site/index.html`. Pro list updated (3 new lines). Version 2.7.0.
+- Research: `04-extensions/research/v27-share-referral-2026-12-19.md`, `v27-unique-features-2026-12-19.md` (includes the "only in Tab Lifeboat" list for marketing; note GroupShare and Tab Group Share already share groups by link, so don't claim sharing itself is unique; schedules, focus timer that saves first, whole group to phone by QR, starter packs are the safe claims).
+
+**Left to do (in this order):**
+1. Done 22 Dec: skipped test fixed (40 tabs fit under 2,000 characters with titles; the test now uses 80). In-extension demo built on the welcome page (`#demo`, with "Try it with a starter pack"). Privacy page has a "Sharing tabs and inviting friends" section. Branch history squashed into one commit so the secret scanners stop flagging an old test value.
+2. (was the demo; done)
+3. Translations for the new strings (ro, es, de, fr, pt, hi in `lib/locales/`); until then they show in English.
+4. Browser tests in CI (this session had no Chromium): add an e2e for share (build link, open preview, Open all, Save), schedules and focus; run the 390 px tap sweep light + dark on the share and invite pages; screenshots for Sir.
+5. Kalpa checks: `python3 00-hq/tools/eng_check.py b4 --md`, `node 00-hq/design/polishcheck.mjs`, update `04-extensions/design/ux-check.md` and `eng-check.md`, privacy page line about share links and the referral server call.
+6. Show Sir screenshots; merge only on his words; deploy the site pages (Netlify, via the kalpa-labs env session) so share links work; then store upload with `.github/workflows/tab-lifeboat-store.yml` (service account already set; check `tab-lifeboat-store-status.yml` first because 2.6.0 is still in review).
 
 ## TET notes + organic plan
 
@@ -108,3 +131,87 @@ Waiting on Akhil: name PinVeil (pinveil.com/.in free on 19 Dec), prices (propose
 - One "Approve all" tap a day on the Telegram card (3 of 6 study posts expired 16–19 Dec).
 - Yes or no to renaming the two Telegram channels for Telegram search.
 - Kit email setup, which reopens ₹199 kit sales.
+
+## Gold bot
+
+**State (19 Dec, 10:30 UTC).** v1.7 runs on the MetaQuotes demo on the Oracle VM (129.225.86.248, service `kalpa-mt5`,
+one terminal, one chart, preset `Demo_v17_stack_10K.set`). Nothing on the server or the demo account was changed today.
+All research is on branch `research/best-gold-bots`, PR 133 (all checks green, mergeable):
+- Gold Reaper rebuilt from its public trades as **KalpaGRStyle** (`07-trading/ea/kalpa_gr_style/KalpaGRStyle.mq5` + `.ex5`,
+  compiled 0 errors 0 warnings, demo-only by default, 0.30% risk, magics 770100-770106). It matches Gold Reaper's live
+  weeks (PF 2.03) but loses after costs 2016-2024 (PF 1.07 then 0.98).
+- ML brains with every finding (A513, A514, A514b): none beats v1.8 out of sample 2017 to Oct 2024 at double costs.
+  v1.8 $4,062; best brain $1,222 (0.8 trades a day). Write-up: `07-trading/research/validation/best-bots-ideas-2026-12-19.md`.
+- Akhil said "Run it on demo" for KalpaGRStyle (4 weeks). Open question to him: same account or a separate demo
+  account. **Do not attach until he picks.** Gold is closed until Monday.
+
+**Why the choice matters.** v1.7's day stop (`CGuardCoordinator.mqh` ~line 507) closes all its trades and stops for the
+day when the whole account's equity or balance is 1.5% below the day base (about $147). KalpaGRStyle's losses on the
+same account count toward it. v1.7's own magics are 20260522 + mix range, so it never touches 770100-770106.
+
+### Option 1: same account (suggested)
+1. KalpaGRStyle inputs for this option: `InpRiskPct=0.30`, `InpDayLossPct=0.5` ($50), `InpOpenRiskCapPct=0.6`,
+   `InpDemoOnly=true`. Worst KalpaGRStyle-only day is then about $110, under v1.7's $147 stop.
+2. Copy `KalpaGRStyle.mq5` and `.ex5` to `MQL5/Experts/KalpaGRStyle/` on the server (owner `mt5`) and compile with
+   MetaEditor as `setup_mt5_free_cloud.sh` does for EA_XAUUSD (lines ~170-200).
+3. Make the second chart: copy `MQL5/Profiles/Charts/Default/chart01.chr` (MT5's own file for the v1.7 chart) to
+   `chart02.chr`, give it a new `id`, keep `symbol=XAUUSD` and H1, and replace its `<expert>` block with
+   `name=KalpaGRStyle`, `path=Experts\KalpaGRStyle\KalpaGRStyle.ex5`, the same `expertmode` as chart01, and an
+   `<inputs>` block with the values in step 1. Do not edit chart01.chr or `C:\kalpa_start.ini`.
+4. Restart only on a weekend or when v1.7 has no open trade: `sudo systemctl restart kalpa-mt5`.
+5. Check: the EA log in `MQL5/Logs` shows `KalpaGRStyle` initialised on XAUUSD,H1 with no "real account" refusal, and
+   v1.7's `EA_XAUUSD_log.txt` shows its normal INIT line.
+6. Keep it after redeploys: `setup_mt5_free_cloud.sh` deletes `Profiles/Charts/*/chart*.chr` on every deploy
+   (line ~365). Add a step after that line that puts chart02.chr back, or the next v1.7 deploy removes KalpaGRStyle.
+
+### Option 2: separate demo account
+1. Akhil opens a free MetaQuotes demo account ($10K, same server as now) and logs in on his laptop (logins don't
+   work on his phone). The password is typed only on the server.
+2. Second portable MT5 copy in its own folder (for example `C:\MT5-GR`), its own ini with that login and
+   `[StartUp] Expert=KalpaGRStyle\KalpaGRStyle`, `Symbol=XAUUSD`, `Period=H1`, and its own systemd unit
+   (`kalpa-mt5-gr`), on Xvfb :99.
+3. Memory risk: the VM has 952 MB and was already using 547 MB of swap on 19 Dec. Watch `free -m` for a day. If v1.7
+   slows down, stop `kalpa-mt5-gr` first.
+4. KalpaGRStyle keeps its tested limits here (1.5% day stop, 2% open risk), since it can't affect v1.7.
+
+### Weekly comparison (either option)
+Extend `.github/workflows/gold-demo-daily.yml` (read-only, Fridays go to Telegram): read deals for magics
+770100-770106 (KalpaGRStyle) beside v1.7's, and report per week trades, win rate, profit, PF and worst drawdown for
+each, plus KalpaGRStyle against its replay (`07-trading/research/validation/final-bot-*`). Stop after 4 weeks.
+Option 1 note: v1.7's numbers can change on days KalpaGRStyle loses, because they share the day stop.
+
+### Rules that still hold
+Demo only, no real money. Nothing goes on the demo without Akhil's yes (he gave it for KalpaGRStyle; the account
+choice is still his). Don't change v1.7's preset or settings.
+
+**ML brain retrain through Dec 2026 (19 Dec, 10:35 UTC).** The size-weighted brains (A514b, `meta_brain_v2.py`) already
+retrain every quarter on all data up to 11 Dec 2026, scored only on later trades. 2017 to Dec 2026 at double costs:
+v1.8 $9,111, 4.65 trades a day, drawdown $2,987; best brain (v1.8 + LightGBM return) $3,043, 0.75 trades a day,
+drawdown $1,287; all strategies + weighted logistic $2,964, 1.98 a day, drawdown $1,612. The brains cut drawdown but
+earn about a third as much, so the rule "ship only if it beats v1.8 on profit and drawdown" fails: nothing shipped,
+demo unchanged. Next idea if wanted: use the brain only to size trades (0.5x-1.5x), never to skip, so the trade
+count stays at v1.8's.
+
+**22 Dec, A516 sizing brain.** Akhil chose "Update existing ml brain" over attaching KalpaGRStyle (KalpaGRStyle stays off
+the demo). The brain now sizes v1.8 trades 0.5x-1.5x instead of skipping them. 2017 to Dec 2026 at double costs: v1.8
+$9,111 / drawdown $2,987; best sizing brain $8,631 / $3,445; 2 of 5 shuffled brains did better. Not shipped, demo
+unchanged. Write-up section 9.
+
+**22 Dec, A517 full pass.** Inventory of 66 shared resources (`gold-resources-inventory-2026-12-22.md`). Of 8 new quant/ML
+versions only the wild-gold skip (skip Donchian H1 and Pullback M15 on very volatile days) beats v1.8: $9,498 vs $9,111 at
+double costs 2017 to Dec 2026, same worst drop $2,987; 1 of 20 random skips did as well. Not built into the EA yet; it
+needs Akhil's yes. The demo has run v1.8 (`Demo_v18_noemt_10K.set`) since 22 Dec 08:20 UTC.
+
+**22 Dec, A518-A519.** Competition-winner methods tested on green days: v1.9 (wild-gold skip, cut 1.5) is best, $9,498 vs
+$9,111, green days 38.5% vs 38.1%; the ensemble brain lifts green days to 40.6% but earns a third less. v1.9 is built:
+`inp_WildGoldCut` in the EA and preset `Demo_v19_wildgold_10K.set` (deploy choice added to gold-bot-deploy). Waiting on
+Akhil's yes before it replaces v1.8 on the demo.
+
+## UI v2 (22 Dec 2026, draft PR 175, branch ui-v2-global-skin)
+State: Akhil first said "Not yet", then "replace it" (22 Dec, 18:52 IST). The new home is now `00-hq/site/index.html` in PR 175;
+the old BotBhai home (live chat, signup form) moved to `/botbhai/` and every link to its sections now points there.
+Kit shop got a real tracker screen (built by 03-kits/shop/build_shop.py, copied to site/kits). Still a draft: do not merge.
+Next pages, one at a time, in the same style: one kit page, Map Story, BotBhai add-ons.
+In the PR: `00-hq/site/v2/kalpa-v2.css` (Geist OFL skin on every site page) and `00-hq/site/v2-home/` (new home preview,
+noindex, in test_seo PRIVATE). Scores and next steps: `00-hq/design/V2-SKIN-2026-12-22.md`. Pictures:
+`/mnt/project-files/kalpa-ui-2026-12-22/`. Lighthouse CLS on index.html fixed (hero content-visibility made visible).

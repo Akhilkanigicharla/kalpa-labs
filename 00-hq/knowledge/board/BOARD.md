@@ -4,12 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-19T17:18 | autopilot | blocked | 20261221-tg-evening | marketing | legal review blocked: 1. P0 · L1 · MISSING: Legal name, registered address, email, and phone in footer/profile bio · Rule: E-commerce platform/publisher must display entity identity and contact details · Fix: Add Kalpa Lab |
-| 2026-12-19T18:20 | marketing | handoff | M-b8-map-story-launch-backcheck | Setu | Bhasha + Vani -> Setu |
-| 2026-12-19T18:50 | marketing | handoff | M-b8-pinveil-launch-carousel | Chitra | Kavi -> Chitra |
-| 2026-12-19T18:50 | marketing | handoff | M-b8-pinveil-launch-reel | Natya | Kavi -> Natya |
-| 2026-12-19T18:50 | marketing | handoff | M-b8-pinveil-launch-image | Rekha | Kavi -> Rekha |
-| 2026-12-19T18:50 | marketing | handoff | M-b8-pinveil-launch-telugu | Bhasha | Kavi -> Bhasha |
 | 2026-12-19T18:50 | marketing | handoff | M-b8-pinveil-launch-hindi | Vani | Kavi -> Vani |
 | 2026-12-19T18:50 | marketing | handoff | M-b8-pinveil-launch-seo | Sutra | Kavi -> Sutra |
 | 2026-12-19T18:50 | marketing | handoff | M-b8-pinveil-launch-outreach | Doot | Kavi -> Doot |
@@ -44,3 +38,9 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-22T03:50 | marketing | handoff | M-tips-b8-2026w52-backcheck | Setu | Bhasha + Vani -> Setu |
 | 2026-12-22T04:20 | marketing | handoff | M-tips-b8-2026w52-copy-r2 | Kavi | queue checks back to Kavi before legal |
 | 2026-12-22T08:02 | marketing | request | M-tips-b8-2026w52-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
+| 2026-12-22T14:07 | marketing | result | M-b8-map-story-launch | autopilot | legal clear; 3 posts sent to the approval queue |
+| 2026-12-22T14:07 | marketing | request | M-b8-pinveil-launch-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
+| 2026-12-22T14:07 | marketing | handoff | M-b3-tracker-2026w52-brief | Sutradhar | Janata -> Sutradhar |
+| 2026-12-22T19:38 | autopilot | blocked | 20261224-tg-study | marketing | legal review blocked: 1. P0 · L1 · MISSING: Legal name, address, email, phone in footer · Rule: E-Commerce rules require platform identity on the website/app · Fix: Ensure the website linked has full identity disclosures.  |
+| 2026-12-22T19:40 | autopilot | blocked | 20261225-tg-study | marketing | legal review blocked: 1. P0 · L1 · MISSING: Website footer with identity details (site-wide check) · Rule: E-commerce rules require identity, address, email, and phone on platform footer · Fix: Ensure the website/platform  |
+| 2026-12-22T19:41 | autopilot | waiting | 20261225-tg-evening | marketing | legal review unavailable: no free model answered |

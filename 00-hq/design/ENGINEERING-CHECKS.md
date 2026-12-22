@@ -201,3 +201,8 @@ e-filed for an individual or small enterprise, IP India fee table) · final clon
 | 144 | Nothing Internal in a Deploy | a published folder carries only what visitors need: no notes (`*.md`), tests, build config, source maps (`.map` or a `sourceMappingURL` line), internal API docs (`openapi.json`, `/api/docs`); Vite `sourcemap` stays `false` (`'hidden'` still writes `.map` files, so delete them before upload) | eng_check FAIL (inline maps, Next.js production maps) + `pentest_live.py` after every deploy + `netlify.toml` 404 rules + `DEPLOY-SITE.md` deletes `*.md` |
 | 145 | Clone Test | before a product's Depth item is ticked, a fresh free-model agent gets only the live URL and is asked to rebuild it; it must get only the front: no prompts, prices logic, unlock keys, admin screens or customer data. Findings become roadmap items | manual, per product |
 
+### Checked 22 Dec 2026: Akhil's reel "Vibecoders need to run this before deploying your app" (Zach McGriff, Facebook)
+DevTools key search ("sk-") → row 4: the eng_check key pattern now also catches `sk-or-v1-`, `sk-proj-` and `sk-ant-` keys,
+and `pentest_live.py` checks the live page and scripts for keys after every deploy (A523). Strix AI pen test → row 107,
+trial A524. Note: `00-hq/research/reel-strix-four-repos-2026-12-22.md`.
+

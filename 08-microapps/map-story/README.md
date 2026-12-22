@@ -22,8 +22,8 @@ officially claimed outline.
 | `skill/map-story/assets/` | map data (Natural Earth, public domain) + Noto fonts (OFL) |
 | `skill/map-story/examples/` | 3 fact-checked demo stories (Salt March, Telangana in Telugu, Suez 16:9) |
 | `tools/build_mapdata.py` | rebuilds `world.json` from Natural Earth |
-| `tools/package.py` | makes the upload zip `dist/map-story-v1.0.0.zip` (~870 KB) |
-| `tests/test_map_story.py` | 19 tests; also run in the Kalpa quality workflow |
+| `tools/package.py` | makes the upload zip `dist/map-story-v1.1.0.zip` (~870 KB) |
+| `tests/test_map_story.py` | 22 tests; also run in the Kalpa quality workflow |
 | `SELLING-PLAN.md` | how to sell it, prices with sources, what needs Akhil |
 
 Run: `python3 08-microapps/map-story/tests/test_map_story.py` ·

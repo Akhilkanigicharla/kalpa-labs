@@ -17,7 +17,7 @@
       </header>
       <div class="rule-dots" aria-hidden="true"></div>
       <nav class="jump" aria-label="On this page">
-        <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#h-auto-a">Settings</a><a href="#pro">Pro</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a>
+        <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#share-a">Share &amp; invite</a><a href="#sched-a">Schedules</a><a href="#packs-a">Starter packs</a><a href="#auto-a">Auto groups</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#h-auto-a">Settings</a><a href="#pro">Pro</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a>
       </nav>
 
       <section class="card proof" aria-labelledby="h-proof">
@@ -33,6 +33,8 @@
       <section id="sessions" class="card" aria-labelledby="h-list">
         <div class="row"><h2 id="h-list">Saved sessions</h2>
           <input id="q" type="search" placeholder="Search names, notes, #tags" aria-label="Search saved sessions by name, note or tag" /></div>
+        <!-- v2.7 review: inside the list card, so it is in view wherever the page lands -->
+        <p id="just-saved" class="hint undo just-saved" role="status" aria-live="polite" hidden><span>Saved and closed. Your tabs are at the top of the list below.</span> <button id="just-reopen" type="button">Reopen them</button></p>
         <fieldset id="tag-box" class="tag-box" hidden><legend class="sr-only">Show only sessions with this tag</legend><div id="tag-chips" class="tag-chips"></div></fieldset>
         <p id="undo" class="hint undo" role="status" aria-live="polite" hidden><span id="undo-msg"></span> <button id="undo-btn" type="button">Undo</button></p>
         <ul id="list" class="sess-list" aria-live="polite"><li class="empty">Loading…</li></ul>
@@ -68,7 +70,7 @@
         <label class="check"><input id="dupes" type="checkbox" /> Open duplicates anyway</label>
         <p id="dupes-msg" class="hint" role="status" aria-live="polite">Off: Restore skips pages that are already open, so nothing opens twice.</p>
 <label class="field" for="lang">Language</label>
-        <select id="lang" translate="no"><option value="auto">Auto</option><option value="en">English</option><option value="ro">Română</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="hi">हिन्दी</option></select>
+        <select id="lang" translate="no"><option value="auto">Auto</option><option value="en">English</option><option value="ro">Română</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="it">Italiano</option><option value="id">Bahasa Indonesia</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option></select>
                 <h3 class="sub">Quick save</h3>
         <p>Right-click the Tab Lifeboat icon to save all tabs, this window, or the tabs you selected. Keyboard shortcut: <b id="shortcut">Alt+Shift+Y</b>.</p>
         <button id="shortcut-change" type="button" class="ghost">Change the shortcut</button>
@@ -149,6 +151,68 @@
         <ul id="diff-list" class="sessions" aria-live="polite"></ul>
       </section>
 
+      <section id="share-a" class="card" aria-labelledby="h-share">
+        <h2 id="h-share">Share tabs and invite friends</h2>
+        <p>Every saved session and tab group has a <b>Share</b> button: send it on WhatsApp, Telegram, email or as a QR code, and your friend opens all the tabs in one tap. No account needed, and Tab Lifeboat doesn't store them. <a href="welcome.html#demo">See how it works</a></p>
+        <h3 class="sub-h">Open a link someone sent you</h3>
+        <div class="row field-row">
+          <input id="share-in" type="url" inputmode="url" autocomplete="off" placeholder="Paste the Tab Lifeboat link here" aria-label="A Tab Lifeboat share link" />
+          <button id="share-go" type="button">Show the tabs</button>
+        </div>
+        <p id="share-in-msg" class="hint" role="status" aria-live="polite"></p>
+        <h3 class="sub-h">Invite friends, get Pro</h3>
+        <p>Your friends get <b>7 extra days of Pro</b>. When a friend you invited buys Pro, you get <b>1 month of Pro free</b> (up to 12 a year). We count paid upgrades only, never installs or reviews.</p>
+        <p class="code-line">Your invite code: <b id="my-code" class="code" translate="no">…</b></p>
+        <div id="invite-targets" class="share-targets"></div>
+        <div class="row"><button id="refer-claim" type="button" class="secondary">Check my rewards</button></div>
+        <p id="refer-msg" class="hint" role="status" aria-live="polite"></p>
+        <h3 class="sub-h">Got an invite code?</h3>
+        <div class="row field-row">
+          <input id="invite-in" type="text" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. K7M2Q9XA" aria-label="Invite code from a friend" />
+          <button id="invite-go" type="button">Use code</button>
+        </div>
+        <p id="invite-msg" class="hint" role="status" aria-live="polite"></p>
+      </section>
+      <section id="sched-a" class="card" aria-labelledby="h-sched">
+        <h2 id="h-sched">Open tabs on a schedule</h2>
+        <p>Open a saved session at a set time, like your Work tabs at 9:00 on weekdays, and save and close them when the day ends. Tomorrow they open just as you left them. Free has 1 schedule; Pro has 20.</p>
+        <ul id="sched-list" class="sched-list" aria-live="polite"><li class="empty">No schedules yet.</li></ul>
+        <form id="sched-form" class="sched-form" novalidate>
+          <label for="sched-session">Saved session</label>
+          <select id="sched-session"><option value="">Pick a saved session…</option></select>
+          <fieldset class="days"><legend>Days</legend>
+            <label><input type="checkbox" value="1" checked />Mon</label><label><input type="checkbox" value="2" checked />Tue</label><label><input type="checkbox" value="3" checked />Wed</label><label><input type="checkbox" value="4" checked />Thu</label><label><input type="checkbox" value="5" checked />Fri</label><label><input type="checkbox" value="6" />Sat</label><label><input type="checkbox" value="0" />Sun</label>
+          </fieldset>
+          <div class="row">
+            <label>Open at <input id="sched-at" type="time" value="09:00" required /></label>
+            <label>Save and close at (optional) <input id="sched-close" type="time" value="" /></label>
+          </div>
+          <div class="row"><button id="sched-save" type="submit" class="primary">Add schedule</button></div>
+          <p id="sched-msg" class="hint" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section id="packs-a" class="card" aria-labelledby="h-packs">
+        <h2 id="h-packs">Starter packs</h2>
+        <p>Ready-made tab groups. Add one to your saved sessions, open it as a coloured group, and share it with a friend.</p>
+        <ul id="packs" class="packs"></ul>
+        <p id="packs-msg" class="hint" role="status" aria-live="polite"></p>
+      </section>
+      <section id="auto-a" class="card" aria-labelledby="h-auto-g">
+        <h2 id="h-auto-g">Group tabs automatically</h2>
+        <p>Tell Tab Lifeboat which sites belong together, and new tabs from those sites go straight into their tab group. Nothing is closed or moved out of a group you made.</p>
+        <label class="check-row"><input id="auto-on" type="checkbox" /> Group new tabs by these rules</label>
+        <ul id="auto-list" class="sched-list" aria-live="polite"><li class="empty">No rules yet.</li></ul>
+        <form id="auto-form" class="sched-form" novalidate>
+          <label for="auto-title">Group name</label>
+          <input id="auto-title" type="text" maxlength="40" autocomplete="off" placeholder="e.g. Work" />
+          <label for="auto-color">Colour</label>
+          <select id="auto-color"><option value="blue">Blue</option><option value="red">Red</option><option value="yellow">Yellow</option><option value="green">Green</option><option value="pink">Pink</option><option value="purple">Purple</option><option value="cyan">Cyan</option><option value="orange">Orange</option><option value="grey">Grey</option></select>
+          <label for="auto-sites">Sites, separated by commas</label>
+          <input id="auto-sites" type="text" maxlength="1200" autocomplete="off" spellcheck="false" placeholder="e.g. github.com, *.atlassian.net, docs.google.com/document" />
+          <div class="row"><button id="auto-add" type="submit" class="primary">Add rule</button></div>
+          <p id="auto-msg" class="hint" role="status" aria-live="polite"></p>
+        </form>
+      </section>
       <section id="pro" class="card pro" aria-labelledby="h-pro">
         <h2 id="h-pro">Tab Lifeboat Pro: backups that look after themselves</h2>
         <p id="trial-state" class="trial-state" role="status" aria-live="polite">Pro · opens soon</p>
@@ -163,6 +227,9 @@
           <li>A backup file every day, saved by itself to Downloads/Tab Lifeboat</li>
           <li>Close duplicate tabs and tabs you haven't opened for a week, with an undo</li>
           <li>"Where did this tab go?": when a page was last open, and when it vanished</li>
+          <li>Share up to 100 tabs in one link (Free shares 20)</li>
+          <li>Up to 20 tab groups that open on a schedule (Free has 1)</li>
+          <li>Focus timer: give a tab group 25 minutes, then it's saved and closed</li>
         </ul>
         <div id="pro-tools" hidden>
           <section class="drive" aria-labelledby="h-drive">

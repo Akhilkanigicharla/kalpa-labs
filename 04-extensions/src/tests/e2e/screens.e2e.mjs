@@ -127,6 +127,7 @@ try {
   await ctx.route("https://eu.i.posthog.com/**", async (route) => { posted.push(route.request().postData() || ""); await route.fulfill({ status: 200, body: '{"status":"Ok"}', contentType: "application/json" }); });
   const st5 = await msg({ type: "status" });
   check(st5.planKind === "trial" && st5.trialEnds - Date.now() > 13 * 864e5, `Pro trial is on after install (${st5.planKind}, ${Math.round((st5.trialEnds - Date.now()) / 864e5)} days)`);
+  await sw.evaluate(() => chrome.storage.local.set({ installedAt: Date.now() - 5 * 864e5 }));   // v2.7: asks wait 3 days
   await pg.goto(`chrome-extension://${id}/popup.html`); await pg.waitForSelector("#list:not([aria-busy]) li"); await pg.waitForTimeout(400);
   check(await pg.locator("#insights").isVisible() && /Pro trial · 1[34] days left/.test((await pg.textContent("#trial")) || ""), "popup asks about insights once and shows the trial");
   for (const scheme of ["light", "dark"]) { await pg.emulateMedia({ colorScheme: scheme }); await pg.waitForTimeout(150); await pg.screenshot({ path: path.join(out, `popup-ask-${scheme}.png`), fullPage: true }); }

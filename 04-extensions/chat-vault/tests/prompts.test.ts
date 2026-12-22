@@ -47,3 +47,24 @@ describe("insert into an AI site", () => {
     expect(pendingFor(undefined, "claude")).toBeNull();
   });
 });
+
+import { buildHandoff, LIMIT } from "../lib/handoff";
+describe("carry a chat to another AI", () => {
+  const long = (n: number): Chat => ({ id: "c", site: "claude", siteChatId: "c", title: "Plan a trip", url: "", createdAt: 0, updatedAt: 0, savedAt: 0, source: "page", folderId: null, tags: [], pinned: false, summary: "Lisbon in May",
+    messages: Array.from({ length: n }, (_, i) => makeMsg(i % 2 ? "assistant" : "user", `${i % 2 ? "answer" : "question"} ${i} ${"word ".repeat(i % 2 ? 900 : 20)}`)) });
+  it("fits the target's box, keeps the first question and the latest turns", () => {
+    const h = buildHandoff(long(40), "copilot");
+    expect(h.text.length).toBeLessThanOrEqual(LIMIT.copilot);
+    expect(h.text).toContain('about "Plan a trip"');
+    expect(h.text).toContain("Short summary: Lisbon in May");
+    expect(h.text).toContain("question 0");
+    expect(h.text).toContain("answer 39");
+    expect(h.trimmed).toBe(true);
+  });
+  it("sends a short chat whole", () => {
+    const h = buildHandoff(long(4), "chatgpt");
+    expect(h.used).toBe(4); expect(h.trimmed).toBe(false);
+    expect(h.text.endsWith("My next question:")).toBe(true);
+  });
+  it("can carry only the last messages", () => { expect(buildHandoff(long(20), "claude", "last", 6).used).toBe(6); });
+});

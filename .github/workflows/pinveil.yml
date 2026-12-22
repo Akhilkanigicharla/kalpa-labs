@@ -25,5 +25,12 @@ jobs:
       # v2 server (Netlify Functions + Blobs): API, dashboard, fuzz and relay tests with an in-memory store, no network.
       - run: npm ci --ignore-scripts --no-audit --no-fund && node --test tests/pinveil-v2-api.test.mjs tests/pinveil-v2-dash.test.mjs tests/pinveil-v2-fuzz.test.mjs tests/pinveil-relay.test.mjs
         working-directory: 00-hq/site
+      - name: Developer kits (browser SDK, Node, MCP, Python) + WordPress php -l
+        run: |
+          (cd packages/js && npm ci --ignore-scripts --no-audit --no-fund && npm test)
+          (cd packages/node && npm test)
+          (cd packages/mcp && npm ci --ignore-scripts --no-audit --no-fund && npm test)
+          (cd packages/python && python3 -m unittest discover -s tests -v)
+          find packages/wordpress -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: npm i --no-save --no-audit --no-fund playwright@1.56.0 jsqr@1.4.0 && npx playwright install --with-deps chromium
       - run: npm run test:browser

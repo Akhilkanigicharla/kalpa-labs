@@ -1,0 +1,40 @@
+[Unit]
+Description=Kalpa company brain: heals jobs, ranks money blockers, Telegram approve-or-skip (00-hq/brain/brain.py)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=kalpabrain
+Group=kalpabrain
+ExecStart=/usr/bin/python3 /opt/kalpa-brain/brain.py serve
+# keys and Telegram settings (root-only file; systemd reads it before dropping to kalpabrain)
+EnvironmentFile=-/etc/kalpa/brain.env
+Environment=BRAIN_STATE_DIR=/var/lib/kalpa-brain PYTHONUNBUFFERED=1
+# the GitHub token stays root-owned; the service gets a private read-only copy at $CREDENTIALS_DIRECTORY/gh_token
+LoadCredential=gh_token:/etc/kalpa/gh_token
+Restart=always
+RestartSec=30
+StartLimitIntervalSec=0
+# small box (1 GB shared with n8n): hard cap the brain
+MemoryMax=150M
+CPUQuota=50%
+Nice=5
+# hardening: no new privileges, read-only system, only its state folder is writable
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictSUIDSGID=yes
+LockPersonality=yes
+ReadWritePaths=/var/lib/kalpa-brain
+RestrictAddressFamilies=AF_INET AF_INET6
+CapabilityBoundingSet=
+SystemCallFilter=@system-service
+
+[Install]
+WantedBy=multi-user.target

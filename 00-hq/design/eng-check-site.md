@@ -56,8 +56,6 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Input caps: 00-hq/site/netlify/functions/app-dodo-webhook.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/tlb-buy.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/tlb-buy.mjs | PASS | no input length cap |
-| Rate Limiting: 00-hq/site/netlify/functions/tlb-ref.mjs | PASS | no limit |
-| Input caps: 00-hq/site/netlify/functions/tlb-ref.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/ms-claim.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/ms-claim.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-verify.mjs | PASS | no limit |
@@ -96,7 +94,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 11 file(s) call the server, all catch errors |
 | Performance Budgets (page + JS < 250 KB) | PASS | index.html: 199 KB |
-| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 52 server file(s) checked per call |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 51 server file(s) checked per call |
 | Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
 | Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
 | Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |

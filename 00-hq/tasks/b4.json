@@ -671,7 +671,7 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 04-extensions",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "04-extensions/design/ux-check.md",
    "04-extensions/README.md"
@@ -688,7 +688,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b4-enhance-20261220.md"
+  "output": "00-hq/knowledge/R-b4-enhance-20261220.md",
+  "reviewed": "2026-12-22T20:11:13Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The suggested changes reference specific files and UI states that cannot be confirmed from the provided repository, so they need verification and possible correction.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-outreach-20261220",

@@ -42,6 +42,8 @@ npx expo start                                                                  
 `package.json` overrides pin patched tar, image-size and postcss inside the Expo CLI and Metro (the repo's dependency
 audit fails on any high advisory). Jest, the web build and the tap sweep pass with them. The moderate advisories left are
 build tools that run on the build machine, not in the app. Drop the overrides when moving to the next Expo SDK.
+plist is pinned to 5.2.2 (GHSA-rwwr-mcmf-whxp, 22 Dec 2026). It is used only by the iOS prebuild step (xcode → simple-plist).
+plist 5 is an ES module, so that step needs Node 20.19+ or 22.12+ (`require` of ES modules); a parse/stringify round trip was checked on Node 22.
 
 ## Before "go"
 1. **A560 food values**: run the QA workflow; a person checks flagged rows against IFCT 2017 / INDB (INDB has no licence file: ask the authors before copying values).

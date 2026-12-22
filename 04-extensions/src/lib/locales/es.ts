@@ -426,5 +426,6 @@ export const ES: Listed = {
   852: "Eliminar la regla $1",
   853: "p. ej., github.com, *.atlassian.net, docs.google.com/document",
 854: "Ventana cerrada", 855: "Más herramientas", 856: "Guardadas y cerradas. Tus pestañas están arriba en la lista de abajo.", 857: "Volver a abrirlas", 
-858: "¿Tab Lifeboat hace lo que necesitas?", 859: "Un toque nos dice qué arreglar.", 860: "Sí", 861: "No mucho", 
+858: "¿Tab Lifeboat hace lo que necesitas?", 859: "Un toque nos dice qué arreglar.", 860: "Sí", 861: "No mucho",
+862: "Se renueva cada año hasta que lo canceles.",
 };

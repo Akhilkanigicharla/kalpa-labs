@@ -1,4 +1,4 @@
-// GET /tlb/buy?bill=week|month|lifetime[&cur=usd|eur|inr][&ref=CODE] : makes a Dodo checkout session for Tab Lifeboat Pro and sends the buyer there.
+// GET /tlb/buy?bill=month|year|lifetime[&cur=usd|eur|inr][&ref=CODE] : makes a Dodo checkout session for Tab Lifeboat Pro and sends the buyer there.
 // Input cap: a link whose .length > 2000 gets 414; bill and cur are allow-listed (KINDS, CURS); ref is kept only if it matches REF_RE. Rate limit: 20 a minute per visitor. Until Akhil sets the DODO_* and TLB_* settings it answers 503 and nothing is sold.
 import { checkoutBody, CURS, KINDS, limited, logLine, okCheckoutUrl, settings } from "./_tlb/core.mjs";
 export async function buy(req, { env = process.env, ip, fetchFn = fetch } = {}) {
@@ -6,7 +6,7 @@ export async function buy(req, { env = process.env, ip, fetchFn = fetch } = {}) 
   const s = settings(env);
   const q = new URL(req.url).searchParams; const bill = q.get("bill") || "";
   const cur = CURS.includes(q.get("cur") || "") ? q.get("cur") : "usd";   // the currency the extension showed; its own product, its own price
-  if (!KINDS.includes(bill)) return page("Pick a plan", "Open Tab Lifeboat, go to Pro and choose weekly, monthly or lifetime.", 400);
+  if (!KINDS.includes(bill)) return page("Pick a plan", "Open Tab Lifeboat, go to Pro and choose monthly, yearly or lifetime.", 400);
   if (limited(ip, "tlb-buy", 20)) return page("Too many tries", "Please wait a minute, then try again from Tab Lifeboat.", 429);
   if (s.missing.length) return page("Checkout opens soon", "Tab Lifeboat Pro isn't on sale yet. Your trial and everything you saved keep working.", 503);
   const r = await fetchFn(`${s.api}/checkouts`, { method: "POST", headers: { authorization: `Bearer ${s.apiKey}`, "content-type": "application/json" }, body: JSON.stringify(checkoutBody(s, bill, cur, q.get("ref") || "")), signal: AbortSignal.timeout(8000) }).catch(() => null);

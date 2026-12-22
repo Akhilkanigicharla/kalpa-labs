@@ -22,5 +22,12 @@ jobs:
         with: { node-version: "22" }
       - run: npm ci --ignore-scripts
       - run: npm test
+      - name: Developer kits (browser SDK, Node, MCP, Python) + WordPress php -l
+        run: |
+          (cd packages/js && npm ci --ignore-scripts --no-audit --no-fund && npm test)
+          (cd packages/node && npm test)
+          (cd packages/mcp && npm ci --ignore-scripts --no-audit --no-fund && npm test)
+          (cd packages/python && python3 -m unittest discover -s tests -v)
+          find packages/wordpress -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: npm i --no-save --no-audit --no-fund playwright@1.56.0 jsqr@1.4.0 && npx playwright install --with-deps chromium
       - run: npm run test:browser

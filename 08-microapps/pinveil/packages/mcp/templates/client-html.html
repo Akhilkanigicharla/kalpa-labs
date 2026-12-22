@@ -2,14 +2,4 @@
 <div id="pinveil"></div>
 <p id="pinveil-status" role="status" aria-live="polite"></p>
 <script src="/pinveil.min.js" defer></script>
-<script type="module">
-  const post = (url, body) => fetch(url, { method: "POST", credentials: "same-origin", headers: { "content-type": "application/json" }, body: JSON.stringify(body || {}) }).then((r) => r.json());
-  const status = document.getElementById("pinveil-status");
-  const refresh = () => post("/api/pinveil/session");
-  const s = await refresh();
-  PinVeil.mount("#pinveil", {
-    session: s.session, token: s.token, pairUrl: s.pairUrl, refresh,
-    // onDone carries no result: ask your server, which calls /verify with the secret key
-    onDone: async ({ session }) => { const r = await post("/api/pinveil/result", { session }); status.textContent = r.ok ? "PIN accepted." : "PIN not accepted."; },
-  });
-</script>
+<script src="/pinveil-pad.js" defer></script>

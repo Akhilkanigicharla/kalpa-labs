@@ -1347,8 +1347,14 @@
   "playbook": "sebi-data-guard",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-22T18:57:20Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T19:31:23Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
  },
  {
   "id": "L-M-tips-b8-2026w52-pack-r2",
@@ -1368,8 +1374,8 @@
   "created": "2026-12-23T00:00:00Z",
   "source_task": "M-tips-b8-2026w52-pack-r2",
   "pack": true,
-  "updated": "2026-12-22T18:59:06Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T19:34:10Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-M-b8-pinveil-launch-pack-r2",

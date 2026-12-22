@@ -615,17 +615,17 @@
   "playbook": "marketing-growth-hacker",
   "title": "Why no sale yet: Telugu deals channel (affiliate)",
   "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft includes invented details not present in the repository files, so it is not fully grounded in the provided data.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "00-hq/MONEY-LOOP.md"
   ],
   "created": "2026-12-19T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-22T19:06:40Z",
+  "updated": "2026-12-22T19:34:39Z",
   "kind": "indic",
   "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -633,7 +633,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/CEO-b5-20261219-1.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-22T19:40:02Z",
+  "review_note": "free editor dropped (gemini-3.5-flash-lite): The draft includes invented details and ungrounded visitor numbers that violate repository rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261220",
@@ -801,7 +804,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-22T19:01:09Z",
+  "updated": "2026-12-22T19:58:23Z",
   "last_error": "no model answered"
  }
 ]

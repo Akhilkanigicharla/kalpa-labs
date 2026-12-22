@@ -26,6 +26,9 @@ rm -rf "$TRK"
 npx -y esbuild@0.24.0 "$R/00-hq/site/netlify/functions/chat.mjs" --bundle --platform=node --format=esm \
   --external:@netlify/blobs --outfile="$S/netlify/functions/chat.mjs" --allow-overwrite --log-level=warning
 node --check "$S/netlify/functions/chat.mjs"
+# PinVeil is not on sale yet (Akhil, 22 Dec 2026: the site deploy takes the PinVeil page down). Keep its relay function and
+# server code out of the upload until its launch PR removes this line.
+rm -rf "$S/netlify/functions/_pinveil" "$S/netlify/functions/pv-relay.mjs" "$S/netlify/functions/pv-api.mjs" "$S/pinveil"
 rm -rf "$S/tests" "$S/test_headers.py" "$S/lighthouserc.json" "$S/site.js" "$S/.netlify" "$S"/*.md   # *.md: internal notes such as LEGAL-PAGES.md (eng row 144)
 if [ "$APPS" = "--apps" ]; then bash "$R/00-hq/launch/stage_apps.sh" "$S"; fi
 echo "staged $(find "$S" -type f | wc -l) files in $S (apps: ${APPS:-no})"

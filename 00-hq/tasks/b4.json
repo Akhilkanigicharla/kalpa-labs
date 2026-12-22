@@ -85,9 +85,10 @@
   "context_chars": 38000,
   "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T19:06:40Z",
+  "updated": "2026-12-22T19:54:50Z",
   "output": "00-hq/knowledge/K040.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "vigil unavailable"
  },
  {
   "id": "K051",
@@ -435,7 +436,7 @@
  },
  {
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-09T09:30:00Z",
   "context_chars": 12000,
   "id": "K322",
@@ -448,7 +449,10 @@
    "00-hq/design/ENGINEERING-CHECKS.md"
   ],
   "output": "00-hq/knowledge/K322.md",
-  "updated": "2026-12-09T08:45:40Z"
+  "updated": "2026-12-09T08:45:40Z",
+  "reviewed": "2026-12-22T19:40:02Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly provides the Netlify header block, 5-step move plan respecting Akhil's approval rule, and WARN mappings without any unverified data or new accounts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-listing-20261210",
@@ -480,13 +484,16 @@
    "04-extensions/design/eng-check.md",
    "04-extensions/README.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-12-10T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
   "updated": "2026-12-09T19:26:47Z",
   "tries": 2,
-  "output": "00-hq/knowledge/R-b4-security-20261210.md"
+  "output": "00-hq/knowledge/R-b4-security-20261210.md",
+  "reviewed": "2026-12-22T19:40:02Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly follows the required format, lists up to seven rows, and marks unverified locations properly.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-faq-20261212",
@@ -754,7 +761,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-22T18:58:34Z",
+  "updated": "2026-12-22T19:56:35Z",
   "last_error": "no model answered"
  }
 ]

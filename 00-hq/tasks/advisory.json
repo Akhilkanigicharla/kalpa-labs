@@ -571,8 +571,8 @@
   "status": "todo",
   "created": "2026-12-23T00:00:00Z",
   "source_task": "C90",
-  "updated": "2026-12-22T19:00:53Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T19:37:12Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "D-C89",
@@ -592,7 +592,7 @@
   "status": "todo",
   "created": "2026-12-23T00:00:00Z",
   "source_task": "C89",
-  "updated": "2026-12-22T19:03:15Z",
+  "updated": "2026-12-22T19:39:29Z",
   "last_error": "vigil unavailable"
  }
 ]

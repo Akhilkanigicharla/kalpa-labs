@@ -703,7 +703,7 @@
   "playbook": "marketing-content-creator",
   "title": "Telugu Deals channel post for today's calculator",
   "details": "Create one ready-to-post Telugu template for today's calculator deal (from a154-calculators.md) with affiliate link placeholder, clear benefit, and urgency. No gates; can be posted immediately after Akhil's Post/Skip approval. Use affiliate-links.md and cuelinks-setup.md for link format. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "todo",
+  "status": "review",
   "read": [
    "05-deals/docs/a154-calculators.md",
    "05-deals/docs/affiliate-links.md",
@@ -711,6 +711,17 @@
    "05-deals/PLAN.md"
   ],
   "created": "2026-12-22T00:00:00Z",
-  "from": "ceo-autopilot"
+  "from": "ceo-autopilot",
+  "updated": "2026-12-22T03:51:23Z",
+  "kind": "indic",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b5-20261222-3.md"
  }
 ]

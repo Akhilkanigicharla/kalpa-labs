@@ -7,7 +7,7 @@
 // payload) is read defensively and listed in RELEASE-CHECKLIST.md as "confirm with the first test webhook".
 //
 // What it does:
-//   GET  /tlb/buy?bill=week|month|lifetime   makes a Dodo checkout session and sends the buyer to it
+//   GET  /tlb/buy?bill=month|year|lifetime   makes a Dodo checkout session and sends the buyer to it
 //   POST /tlb/api/webhook                     checks Dodo's signature, records the purchase, signs a TLB1 licence key
 //   GET  /tlb/api/key?payment_id|subscription_id&email   the thank-you page fetches the key (email must match)
 //   POST /tlb/api/refresh {key}               the extension swaps a key for the newest one (renewals), or learns it was refunded;
@@ -17,7 +17,7 @@
 import { createHash } from "node:crypto";
 
 export const DAY = 864e5;
-export const KINDS = ["week", "month", "lifetime"];
+export const KINDS = ["month", "year", "lifetime"];   // 22 Dec 2026: weekly dropped, yearly added ($4 a month / $19 a year / $36 lifetime)
 export const CURS = ["usd", "eur", "inr"];
 const ID_RE = /^[A-Za-z0-9_-]{4,64}$/;
 const enc = new TextEncoder();
@@ -50,7 +50,7 @@ export async function verifyWebhook(secret, headers, body, now = Date.now()) {
   if (!secret || !id || !ts || !sigs || !/^\d{1,12}$/.test(ts)) return false;
   if (Math.abs(now / 1000 - Number(ts)) > TOLERANCE_S) return false;   // replayed or badly delayed
   let raw;
-  try { raw = Buffer.from(secret.replace(/^pv_hook_/, ""), "base64"); } catch { return false; }
+  try { raw = Buffer.from(secret.replace(/^whsec_/, ""), "base64"); } catch { return false; }
   if (!raw.length) return false;
   const key = await crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const want = Buffer.from(await crypto.subtle.sign("HMAC", key, enc.encode(`${id}.${ts}.${body}`)));

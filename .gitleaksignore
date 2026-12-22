@@ -14,3 +14,7 @@ a7d5fee1403f2399804b93cc70512ef090617d1f:04-extensions/src/tests/v2.test.ts:gene
 # 18 Dec 2026: the same made-up test key "LK-ABCD-1234-EFGH" moved to lines 191/198 in commit 31862e28 (#86); not a secret.
 31862e288ad923111ae31ed251637f74ec201dbf:00-hq/site/tests/tlb.test.mjs:generic-api-key:191
 31862e288ad923111ae31ed251637f74ec201dbf:00-hq/site/tests/tlb.test.mjs:generic-api-key:198
+# 22 Dec 2026: Tab Lifeboat 2.7 refer-a-friend test (tlb.test.mjs, draft branch commit 73483d13) uses a made-up 43-character
+# referral secret marked "test only" in the test itself; not a real secret (read in that commit). Every PR's whole-history scan
+# fetches that branch, so main's Kalpa quality was red on it since 19 Dec.
+73483d13dd5663eba96e4ec25e11a3b9e78a0d97:00-hq/site/tests/tlb.test.mjs:generic-api-key:264

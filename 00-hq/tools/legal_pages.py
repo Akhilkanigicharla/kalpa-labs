@@ -10,7 +10,7 @@ import html, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = os.path.join(ROOT, "00-hq", "site")
-VERSION = "Version 1.0 · 19 December 2026"
+VERSION = "Version 1.1 · 22 December 2026"
 EMAIL = "aakhiil51458@gmail.com"  # business and legal contact, grievance officer (Akhil, 13 Dec)
 SUPPORT = "hustlerlobo29@gmail.com"  # refunds, delivery and help (Akhil, 13 Dec)
 SELLER = "Kalpa Labs, a sole proprietorship of Akhil Kanigicharla"
@@ -60,7 +60,12 @@ TERMS = f"""
 </table>
 <p>A product is on sale only when its page shows a working buy button. The price shown at checkout is the full price you pay. Kalpa Labs is not registered under GST, so no GST is added.</p>
 <h2>Payments</h2>
-<p>Payments are handled by Razorpay. We never see your card number, UPI PIN or bank login. Payments in US dollars are taken only once international cards are switched on for our account.</p>
+<p>Payments in India, in rupees, are handled by Razorpay. Buyers outside India pay in US dollars through PayPal, once PayPal checkout is switched on for a product; until then its page says so and takes no money. We never see your card number, UPI PIN or bank login. Your bank or card may add its own foreign-exchange or overseas fee; we add none.</p>
+<p>Kalpa Labs sells to buyers worldwide. Sales to buyers in the European Union, the European Economic Area and the United Kingdom open product by product, once the VAT those countries charge on digital sales is set up; until then the checkout says so and takes no money.</p>
+<h2>Buyers outside India</h2>
+<p>If you live outside India, you keep every protection the consumer law of your own country gives you, and nothing in these terms takes it away.</p>
+<p><b>EU, EEA and UK buyers: your 14-day right to cancel.</b> You can cancel a purchase within 14 days without giving a reason. For a download or an in-browser unlock we deliver straight away, checkout asks you to agree to delivery starting now and to confirm that you then lose this right once delivery starts; the confirmation email repeats it. If you don't agree, delivery waits until the 14 days are over. For a subscription, you can cancel within 14 days of starting it and we refund the unused part. For a video made for you, you can cancel any time before we start making it for a full refund. To cancel, email <a href="mailto:{SUPPORT}?subject=Cancel%20my%20order">{SUPPORT}</a> with your payment ID, or use the cancel link in your order email where it is shown; we confirm by email with the date and time. Faulty products and products not as described are always fixed or refunded, whatever the time.</p>
+
 <h2>Your licence</h2>
 <p>Digital products are for your own use, or your family's for the family pack. Please don't resell, share publicly or copy them for others. Schools and institutes can ask us for a separate licence.</p>
 <h2>Products that stay on your device</h2>
@@ -79,7 +84,8 @@ TERMS = f"""
 <h2>Changes</h2>
 <p>We will post any change here with a new date. A change does not affect an order you have already paid for.</p>
 <h2>Law and courts</h2>
-<p>Indian law applies. For business customers, only the courts at Hyderabad, Telangana have jurisdiction. If you are a consumer, this does not take away your right to complain to a Consumer Commission where you live or work, or any other right under the Consumer Protection Act, 2019.</p>
+<p>These terms are governed by the laws of India. For business customers, only the courts at Hyderabad, Telangana have jurisdiction. If you are a consumer, this does not take away your right to complain to a Consumer Commission where you live or work, or any other right under the Consumer Protection Act, 2019.</p>
+<p>If you are a consumer living outside India, you also benefit from any mandatory provisions of the law of the country where you live, and nothing in these terms, including this clause, affects your right to rely on them. You may also bring a claim in the courts of the country where you live.</p>
 """
 
 REFUNDS = f"""
@@ -104,7 +110,10 @@ REFUNDS = f"""
 <tr><td>Tab Lifeboat Pro</td><td>Full refund of any payment, including a renewal, if you ask within 14 days of that payment.</td></tr>
 </tbody>
 </table>
-<p>These time limits are our promise of a quick refund. If a product turns out to be faulty or not as described later, write to us anyway: we will fix it or refund it. Nothing in this policy limits your rights under the Consumer Protection Act, 2019.</p>
+<p>These time limits are our promise of a quick refund. If a product turns out to be faulty or not as described later, write to us anyway: we will fix it or refund it. Nothing in this policy limits your rights under the Consumer Protection Act, 2019, or under the consumer law of the country where you live.</p>
+<h2>Buyers outside India</h2>
+<p>Refunds to PayPal go back to your PayPal account or card, usually within 5 to 7 working days. EU, EEA and UK buyers also have the 14-day right to cancel set out in our <a href="/terms">terms</a>: a download or unlock you asked us to deliver straight away can't be cancelled once delivery has started, but the refund rules above still apply, and a subscription cancelled in its first 14 days is refunded for the unused part. Your own country's consumer law always applies on top of this policy.</p>
+<p>If something is wrong, please email us before opening a dispute with your bank or PayPal: we usually fix it or refund it faster, and a refund from us reaches you sooner than a dispute does.</p>
 <h2>Cancelling a subscription</h2>
 <p>Tab Lifeboat Pro weekly and monthly plans renew until you cancel. Cancel any time by email to <a href="mailto:{SUPPORT}">{SUPPORT}</a>. Cancelling stops the next renewal; Pro stays on until the end of the period you paid for. For Indian cards and UPI, your bank or UPI app tells you at least 24 hours before each renewal.</p>
 <h2>Contact</h2>

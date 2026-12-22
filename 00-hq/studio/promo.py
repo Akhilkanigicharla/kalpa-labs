@@ -72,22 +72,25 @@ def phone_parts(mask_path, bezel_path):
     return pad + bz
 
 
-def title_png(text, path, big=88, top_pad=0):
-    im = Image.new("RGBA", (W, 330), (0, 0, 0, 0))
-    d = ImageDraw.Draw(im)
+def title_pngs(text, prefix, big=88):
+    """One transparent PNG per headline line (they come in one after another); the last carries the accent bar."""
+    d = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     lines = []
     for part in text.split("\n"):
         lines += wrap(d, part, font(part, big), 940)
-    f = font(text, big)
-    lh = int(big * 1.15)
-    y = top_pad + max(0, (300 - len(lines) * lh) // 2)
-    for line in lines:
-        x = (W - d.textlength(line, font=f)) / 2
-        d.text((x + 3, y + 4), line, font=f, fill=(0, 0, 0, 110))
-        d.text((x, y), line, font=f, fill=(255, 255, 255, 255))
-        y += lh
-    d.rounded_rectangle([W // 2 - 60, min(y + 14, 318), W // 2 + 60, min(y + 24, 328)], 5, fill=LIGHT + (255,))
-    im.save(path)
+    f, lh, paths = font(text, big), int(big * 1.22), []
+    for k, line in enumerate(lines):
+        im = Image.new("RGBA", (W, lh + 50), (0, 0, 0, 0))
+        dd = ImageDraw.Draw(im)
+        x = (W - dd.textlength(line, font=f)) / 2
+        dd.text((x + 3, 5), line, font=f, fill=(0, 0, 0, 120))
+        dd.text((x, 0), line, font=f, fill=(255, 255, 255, 255))
+        if k == len(lines) - 1:
+            dd.rounded_rectangle([W // 2 - 60, lh + 22, W // 2 + 60, lh + 32], 5, fill=LIGHT + (255,))
+        p = f"{prefix}-{k}.png"
+        im.save(p)
+        paths.append(p)
+    return paths, lh
 
 
 def caption_png(text, path):
@@ -152,12 +155,11 @@ def plan(promo, voice, footage):
 def scene_video(s, tmp, footage_dir, footage, promo):
     i, dur = s["id"], s["dur"]
     bg, mask, bezel = (os.path.join(tmp, n) for n in ("bg.png", "mask.png", "bezel.png"))
-    tp = os.path.join(tmp, f"t-{i}.png")
-    big = 112 if s["kind"] != "footage" else 80
-    title_png(s["title"], tp, big)
+    big = 112 if s["kind"] != "footage" else 78
+    tps, lh = title_pngs(s["title"], os.path.join(tmp, f"t-{i}"), big)
     inputs = ["-loop", "1", "-t", f"{dur}", "-i", bg]
-    fc, last, n = [f"[0:v]scale={W}:{H},setsar=1,format=rgba[base]"], "base", 1
-    ty = 210 if s["kind"] == "footage" else 640
+    fc, last, n = [f"[0:v]scale={W * 1.06:.0f}:-2,zoompan=z='1+0.0004*on':d=1:s={W}x{H}:fps={FPS},setsar=1,format=rgba[base]"], "base", 1
+    ty = 150 if s["kind"] == "footage" else 620
     if s["kind"] == "footage":
         c = footage["clips"][s["footage"]]
         inputs += ["-ss", f"{c['start']}", "-i", os.path.join(footage_dir, c["file"]), "-loop", "1", "-i", mask,
@@ -169,10 +171,12 @@ def scene_video(s, tmp, footage_dir, footage, promo):
                f"[{last}][scr]overlay=x={PHONE_X}:y='{PHONE_Y}+70*pow(max(0,1-t/0.5),2)':shortest=1[s1]",
                f"[s1][bz]overlay=x={PHONE_X}-{s['_bzoff']}:y='{PHONE_Y}-{s['_bzoff']}+70*pow(max(0,1-t/0.5),2)'[s2]"]
         last, n = "s2", 4
-    inputs += ["-loop", "1", "-i", tp]
-    fc += [f"[{n}:v]format=rgba,fade=t=in:st=0.1:d=0.35:alpha=1,trim=0:{dur},setpts=PTS-STARTPTS[tt]",
-           f"[{last}][tt]overlay=x=0:y='{ty}+40*pow(max(0,1-(t-0.1)/0.4),2)'[s3]"]
-    last, n = "s3", n + 1
+    for k, tp in enumerate(tps):
+        st = 0.1 + 0.3 * k
+        inputs += ["-loop", "1", "-i", tp]
+        fc += [f"[{n}:v]format=rgba,fade=t=in:st={st}:d=0.35:alpha=1,trim=0:{dur},setpts=PTS-STARTPTS[tt{k}]",
+               f"[{last}][tt{k}]overlay=x=0:y='{ty + k * lh}+36*pow(max(0,1-(t-{st})/0.4),2)'[h{k}]"]
+        last, n = f"h{k}", n + 1
     if s["kind"] == "cta":
         cp = os.path.join(tmp, "cta.png")
         cta_png(promo["link"], cp)
@@ -181,11 +185,11 @@ def scene_video(s, tmp, footage_dir, footage, promo):
                f"[{last}][ct]overlay=x=0:y=1000[s4]"]
         last, n = "s4", n + 1
     caps = []
-    for k, (txt, a, b) in enumerate(caption_times(s["say"], LEAD, s["vo"])):
+    for k, (txt, a, b) in enumerate(caption_times(s["say"], LEAD, s["vo"]) if s["kind"] == "footage" else []):
         cpath = os.path.join(tmp, f"c-{i}-{k}.png")
         cw = caption_png(txt, cpath)
         inputs += ["-loop", "1", "-i", cpath]
-        cy = 1500 if s["kind"] == "footage" else 1360
+        cy = 1480
         fc += [f"[{n}:v]format=rgba,trim=0:{dur},setpts=PTS-STARTPTS[c{k}]",
                f"[{last}][c{k}]overlay=x={(W - cw) // 2}:y={cy}:enable='between(t,{a},{b})'[k{k}]"]
         last, n = f"k{k}", n + 1

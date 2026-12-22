@@ -85,5 +85,36 @@ class Make(unittest.TestCase):
             S.make_carousel("# nothing", os.path.join(self.tmp, "x"))
 
 
+class Promo(unittest.TestCase):
+    def test_caption_chunks_cover_the_line_in_order(self):
+        import promo as P
+        caps = P.caption_times("This free tracker turns the official syllabus into day-size tasks.", 0.35, 4.0)
+        self.assertEqual(" ".join(c[0] for c in caps).replace(",", "").rstrip("."), "This free tracker turns the official syllabus into day-size tasks.".rstrip("."))
+        self.assertTrue(all(1 <= len(c[0].split()) <= 4 for c in caps))
+        self.assertAlmostEqual(caps[-1][2], 4.35, places=1)
+
+    def test_promo_script_uses_only_offer_claims_words(self):
+        p = json.load(open(os.path.join(os.path.dirname(S.__file__), "promos", "b3-tracker.json")))
+        self.assertEqual([s["kind"] for s in p["scenes"]][0], "title")
+        self.assertEqual(p["scenes"][-1]["kind"], "cta")
+        joined = " ".join(s["say"] for s in p["scenes"]).lower()
+        for banned in ("guarantee", "best", "rank", "₹", "%"):
+            self.assertNotIn(banned, joined)
+
+    @unittest.skipUnless(shutil.which("ffmpeg"), "ffmpeg not installed")
+    def test_gate_holds_back_the_old_text_card_reel(self):
+        import gate as G
+        tmp = tempfile.mkdtemp()
+        try:
+            out = os.path.join(tmp, "r.mp4")
+            meta = S.make_reel(PACK, out, voice="none")
+            res = G.score(out, meta)
+            self.assertFalse(res["passed"])
+            self.assertFalse(res["client_ready"])
+            self.assertTrue(any("footage" in h for h in res["hard_stops"]))
+        finally:
+            shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

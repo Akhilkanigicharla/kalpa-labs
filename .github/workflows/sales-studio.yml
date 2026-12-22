@@ -49,7 +49,7 @@ jobs:
 
   dry:
     needs: test
-    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'dry')
+    if: (github.event_name == 'push' && contains(github.event.head_commit.message, '[leads]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'dry')
     runs-on: ubuntu-24.04  # Playwright 1.56 has no Chromium for 26.04 (same pin as kalpa-leads.yml)
     timeout-minutes: 60
     env:
@@ -113,6 +113,92 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: leads-private, path: leads/, retention-days: 7, if-no-files-found: ignore }
+
+  promo:
+    # Kits demo v2 (Akhil, 22 Dec 2026, rejected the text-card reel): real app footage, Chatterbox voice, CC0 music,
+    # captions, quality gate, a vision-model review, old vs new side by side and a blind voice test. Nothing public;
+    # files are a private artifact, and Akhil gets them only when the commit message asks ([media]) or on a manual dry run.
+    needs: test
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'dry')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Tools (ffmpeg, espeak-ng, Playwright, Chatterbox + Kokoro on CPU)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng
+          pip install pillow==13.0.0 playwright==1.56.0
+          python -m playwright install --with-deps chromium
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts==0.1.7
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu kokoro==0.9.4 soundfile==0.13.1 || echo "kokoro not installed"
+      - name: Real app footage (kits tracker on a phone screen)
+        run: |
+          python 03-kits/tracker-app/build.py > /dev/null
+          python 00-hq/studio/record.py --exam tg-tet --out out/footage
+      - name: Voice lines (Chatterbox) and blind-test clips
+        run: |
+          python - <<'PY'
+          import json
+          p = json.load(open("00-hq/studio/promos/b3-tracker.json"))
+          json.dump({s["id"]: s["say"] for s in p["scenes"]}, open("lines.json", "w"))
+          json.dump({"tasks": next(s["say"] for s in p["scenes"] if s["id"] == "tasks")}, open("blind.json", "w"))
+          PY
+          python 00-hq/studio/voice.py --engine chatterbox --lines lines.json --out out/vo
+          python 00-hq/studio/voice.py --engine kokoro --lines blind.json --out out/blind-kokoro-heart --voice af_heart || true
+          python 00-hq/studio/voice.py --engine kokoro --lines blind.json --out out/blind-kokoro-michael --voice am_michael || true
+      - name: Music bed (CC0, Openverse)
+        run: python 00-hq/studio/music.py --query "acoustic calm" --out out/music.mp3 || true
+      - name: Kits demo v2, the old reel, side by side, gate
+        run: |
+          m=""; c=""
+          if [ -f out/music.mp3 ]; then
+            m="--music out/music.mp3"
+            c="$(python -c 'import json;d=json.load(open("out/music.json"));print(d["title"]+" by "+d["creator"]+" (CC0)")')"
+          fi
+          # shellcheck disable=SC2086
+          python 00-hq/studio/promo.py --promo 00-hq/studio/promos/b3-tracker.json --footage out/footage --voice out/vo \
+            $m ${c:+--music-credit "$c"} --out out/kits-demo-v2.mp4
+          python 00-hq/studio/studio.py reel --pack "$PACK" --out out/kits-demo-v1.mp4 --voice kokoro || \
+            python 00-hq/studio/studio.py reel --pack "$PACK" --out out/kits-demo-v1.mp4 --voice none
+          ffmpeg -loglevel error -y -i out/kits-demo-v1.mp4 -i out/kits-demo-v2.mp4 -filter_complex \
+            "[0:v]scale=540:960,drawtext=text='BEFORE':fontcolor=white:fontsize=34:box=1:boxcolor=black@0.6:boxborderw=12:x=24:y=24[a];[1:v]scale=540:960,drawtext=text='AFTER':fontcolor=white:fontsize=34:box=1:boxcolor=black@0.6:boxborderw=12:x=24:y=24[b];[a][b]hstack=inputs=2:shortest=0[v]" \
+            -map "[v]" -map 1:a -c:v libx264 -crf 21 -c:a aac out/kits-demo-before-after.mp4
+          { echo '```'; python 00-hq/studio/gate.py --video out/kits-demo-v2.mp4 --json out/gate-v2.json || true
+            python 00-hq/studio/gate.py --video out/kits-demo-v1.mp4 || true; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Vision review of the frames (free model, advisory)
+        run: python 00-hq/studio/look.py --video out/kits-demo-v2.mp4 --sheet out/kits-demo-v2-sheet.png | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Blind voice test (A/B/C)
+        run: |
+          python - <<'PY'
+          import json, os, random, shutil
+          src = {"Chatterbox": "out/vo/tasks.wav", "Kokoro af_heart": "out/blind-kokoro-heart/tasks.wav",
+                 "Kokoro am_michael": "out/blind-kokoro-michael/tasks.wav"}
+          have = [k for k, v in src.items() if os.path.exists(v)]
+          random.Random(20261222).shuffle(have)
+          os.makedirs("out/blind", exist_ok=True)
+          key = {}
+          for label, eng in zip("ABC", have):
+              shutil.copy(src[eng], f"out/blind/voice-{label}.wav")
+              key[label] = eng
+          json.dump(key, open("out/blind/key.json", "w"))
+          print("blind voices made:", sorted(key))
+          PY
+      - name: Send to Akhil's private chat
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[media]')
+        run: |
+          python 00-hq/studio/preview.py --title "Kits demo remade: real app, natural voice, music, captions" --reel out/kits-demo-v2.mp4
+          python 00-hq/studio/preview.py --title "Before (left) and after (right)" --reel out/kits-demo-before-after.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kits-demo-v2, path: out/, retention-days: 14, if-no-files-found: ignore }
 
   live:
     needs: test

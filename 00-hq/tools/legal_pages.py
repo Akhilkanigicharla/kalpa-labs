@@ -160,7 +160,7 @@ COOKIES = f"""
 <thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
 <tbody>
 <tr><td>Language choice (English or Telugu)</td><td>So the page opens in the language you picked</td><td>Until you clear your browser data</td></tr>
-<tr><td>Light or dark look (PinVeil, Kalpa QR)</td><td>So the page keeps the look you picked</td><td>Until you clear your browser data</td></tr>
+<tr><td>Light or dark look (Kalpa QR)</td><td>So the page keeps the look you picked</td><td>Until you clear your browser data</td></tr>
 <tr><td>Chat session number</td><td>So the site chat can follow one conversation. Sent with your chat messages only</td><td>Until you close the tab</td></tr>
 <tr><td>Unlock code and payment ID (Photo Studio, naming kit, Bhasha Kids, Kalpa QR)</td><td>So a product you paid for stays unlocked in that browser</td><td>Until you clear your browser data</td></tr>
 <tr><td>Kit payment receipt</td><td>So a reload after paying shows your payment, not a new form, and you never pay twice</td><td>Until you clear your browser data</td></tr>

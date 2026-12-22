@@ -135,7 +135,10 @@ try {
   await pg.waitForSelector(".chips .chip");
   check((await pg.locator(".results .hit").count()) >= 1, "\"sql from deepseek\" finds the DeepSeek chat with a site chip");
 
-  const screens = [["search", "#search"], ["query", "#search"], ["chats", "#chats"], ["starred", "#starred"], ["snippets", "#snippets"], ["prompts", "#prompts"], ["import", "#import"], ["settings", "#settings"], ["pro", "#pro"]];
+  const longest = await pg.evaluate(async () => (await new Promise((res) => { const r = indexedDB.open("chat-vault"); r.onsuccess = () => { const t = r.result.transaction("chats").objectStore("chats").getAll(); t.onsuccess = () => res(t.result.sort((a, b) => b.messages.length - a.messages.length)[0].id); }; })));
+  const screens = [["search", "#search"], ["query", "#search"], ["chat", `#chat/${encodeURIComponent(longest)}`], ["chats", "#chats"], ["starred", "#starred"], ["snippets", "#snippets"], ["prompts", "#prompts"], ["trust", "#trust"], ["organise", "#organise"], ["cards", "#cards"], ["sync", "#sync"], ["import", "#import"], ["settings", "#settings"], ["pro", "#pro"]];
+  // the new feature screens open without errors
+  for (const [name, hash] of screens.slice(7, 11)) { await pg.goto(V(hash)); await pg.waitForSelector("#main h1"); check((await pg.locator("#main h1").count()) === 1, `${name} screen opens with one heading`); }
   for (const [w, h] of [[1280, 860], [390, 844]]) {
     await pg.setViewportSize({ width: w, height: h });
     for (const theme of ["light", "dark"]) {

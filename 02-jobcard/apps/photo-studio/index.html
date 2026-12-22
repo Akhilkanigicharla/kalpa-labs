@@ -26,6 +26,7 @@
 <script src="tap.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="hero">
   <div class="hero-in">
     <h1>Kalpa Photo Studio</h1>
@@ -34,7 +35,7 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="card done" id="payDone" aria-labelledby="doneH" tabindex="-1" hidden>
     <h2 id="doneH"><span class="num ok" aria-hidden="true">✓</span>Payment complete</h2>
     <p id="doneWhat"></p>
@@ -106,7 +107,7 @@
       <button class="btn wide" id="payRetry" type="button" hidden>Check again</button>
       <a class="btn primary wide" id="payIn" href="/apps/pay/photo-in/">Remove the mark: ₹99 for 30 days</a>
       <a class="quiet" id="payIntl" href="/apps/pay/photo-intl/">Paying from outside India: $4.99 with PayPal<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
-      <p class="hint" id="payNote">Unlimited clean photos and print sheets on this phone for 30 days. One payment, no subscription.</p>
+      <p class="hint" id="payNote">Unlimited clean photos and print sheets on this phone for 30 days. One payment, no subscription, no extra charges at checkout.</p>
       <details class="restore" id="restoreBox">
         <summary>Paid already? Restore with your payment ID<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
         <p class="hint">For a new phone, another browser, cleared data, or an iPhone Home Screen copy of this app.</p>
@@ -136,7 +137,7 @@
 <footer class="foot">
   <p>Each photo rule shows the date it was checked against the official page. Rules can change, so confirm with the office that takes your application.</p>
   <p>Questions or a payment problem? Write to <a class="mail" href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> with your payment ID.</p>
-  <nav class="links" aria-label="Kalpa Labs"><a href="/">Made by Kalpa Labs</a><a href="/privacy">Privacy notice</a></nav>
+  <nav class="links" aria-label="Kalpa Labs"><a href="/">Made by Kalpa Labs</a><a href="/privacy">Privacy notice</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a></nav>
 </footer>
 </body>
 </html>

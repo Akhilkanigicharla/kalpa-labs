@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat"
+  "message": "Tab Lifeboat – Autoguardar pestañas y grupos"
  },
  "extDesc": {
-  "message": "Guarda todas tus pestañas y grupos con un clic. Copias automáticas: ningún fallo ni actualización las borra."
+  "message": "Guarda tus pestañas y grupos cada 5 minutos, sin hacer nada. Restaura con un clic. Comparte por enlace o QR. Sin cuenta."
  }
 }

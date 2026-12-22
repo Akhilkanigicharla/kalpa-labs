@@ -464,6 +464,7 @@ def home_page(ds, base):
 <h1>Kalpa exam kits</h1>
 <p class="lead">Planner, tracker and exam-date alerts for Telangana and central government exams, Telugu first.</p>
 <p class="trust">{TICK}<span>One payment, no expiry · {rupees(p['kit'])} a kit</span></p><span class="te" lang="te">{TE['once']}</span>
+<figure class="kshow"><img src="/v2/kit-tracker.webp" width="336" height="696" alt="The kit's study tracker on a phone: 23 days to the exam, a final-stretch tip and today's topics"><figcaption>Every kit comes with a tracker like this: a countdown to your exam, today's topics and revision rounds.</figcaption></figure>
 <h2 class="first">Pick your exam</h2><ul class="list">{rows}</ul>
 <p class="prose">Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a reminder when the official date is out. Pair it with any free mock test.</p>
 <a class="more" href="{pre}/notes/">Free memory notes for {len({v[0] for v in _NOTES[1].EXAMS.values()} if _notes_ids() else ())} exams{CHEV}</a>
@@ -540,7 +541,7 @@ def copy_icons(out):
 
 def _tap(pre):
     """Kalpa tap feedback (00-hq/design/tap.css + tap.js, copied into the shop folder by build()); pre ends in "/" or is ""."""
-    return f'<link rel="stylesheet" href="{pre}tap.css"><script src="{pre}tap.js" defer></script>'
+    return f'<link rel="stylesheet" href="{pre}tap.css"><script src="{pre}tap.js" defer></script><link rel="stylesheet" href="/v2/kalpa-v2.css">'
 
 
 NOT_FOUND = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

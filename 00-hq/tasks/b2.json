@@ -516,5 +516,22 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b2-seo-photo-20261222.md"
+ },
+ {
+  "id": "R-b2-rules-watch-20261223",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Photo rules watch: which specs.json entries are unchecked or older than 6 months",
+  "details": "List every entry in specs.json with verified:false or verified_on older than 6 months, with its verify_url and verify_also links, and the exact numbers a person must compare (size, head, background, upload limits). Table only. Do not change specs.json and do not guess numbers.",
+  "status": "todo",
+  "read": [
+   "02-jobcard/apps/photo-studio/specs.json"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "rules-watch",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-22T18:58:56Z",
+  "last_error": "no model answered"
  }
 ]

@@ -176,12 +176,14 @@
   "read": [
    "03-kits/README.md"
   ],
-  "status": "done",
+  "status": "rejected",
   "created": "2026-11-12T10:50:00Z",
   "output": "00-hq/knowledge/K078.md",
   "min_items": 15,
   "updated": "2026-11-13T01:05:00Z",
-  "review_note": "A201 built 2026-11-13: K082 scripts used in 03-kits/explainers/clips.json (Telugu fixed: principal=అసలు, rectangle=దీర్ఘచతురస్రం); K075/K078 read, storyboard ideas folded in."
+  "review_note": "claim problems found by the 22 Dec free fact-check after it was accepted: price ₹500 is not in the price files or the repo files given; price ₹400 is not in the price files or the repo files given",
+  "reviewed": "2026-12-22T08:30:00Z",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -190,7 +192,7 @@
   "world": "b3",
   "id": "K082",
   "tries": 0,
-  "status": "done",
+  "status": "rejected",
   "created": "2026-11-12T14:41:36Z",
   "updated": "2026-11-13T01:05:00Z",
   "title": "A201 prep: 3 Manim explainer clip scripts, English + Telugu captions",
@@ -198,7 +200,9 @@
   "read": "[]",
   "output": "00-hq/knowledge/K082.md",
   "min_items": 3,
-  "review_note": "A201 built 2026-11-13: K082 scripts used in 03-kits/explainers/clips.json (Telugu fixed: principal=అసలు, rectangle=దీర్ఘచతురస్రం); K075/K078 read, storyboard ideas folded in."
+  "review_note": "claim problems found by the 22 Dec free fact-check after it was accepted: price ₹500, is not in the price files or the repo files given",
+  "reviewed": "2026-12-22T08:30:00Z",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "b3",

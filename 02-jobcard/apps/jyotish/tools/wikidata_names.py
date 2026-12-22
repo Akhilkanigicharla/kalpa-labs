@@ -54,9 +54,17 @@ def main(out, prev=None):
             seen.add(item)
             rows.append({"qid": item, "type": g, "en": x.get("en", {}).get("value", ""),
                          "te": x.get("te", {}).get("value", ""), "hi": x.get("hi", {}).get("value", "")})
-        time.sleep(65)
-    json.dump({"source": "Wikidata (CC0 1.0)", "fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rows": rows},
-              open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
+        time.sleep(15)
+    doc = {"source": "Wikidata (CC0 1.0)", "fetched": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "rows": rows}
+    # 22 Dec 2026: evidence for the two-source name check (tools/name_evidence.py, tools/checked_names.js)
+    try:
+        import os
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import name_evidence
+        name_evidence.add_evidence(doc, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "names.js"))
+    except Exception as e:  # keep the native-label rows even if an evidence source fails
+        print("evidence failed", type(e).__name__, str(e)[:200], file=sys.stderr)
+    json.dump(doc, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=0)
     print(len(rows), "candidate names written to", out)
 
 

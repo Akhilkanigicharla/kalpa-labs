@@ -37,7 +37,7 @@
 [aria-pressed=true]>.kl-m-icon-swap>:last-child,.kl-m-icon-swap[data-on]>:last-child{opacity:1;transform:none}
 
 /* 7 Success check (an SVG path that draws itself) and 20 Checkbox check share the draw */
-.kl-m-check path,.kl-m-checkbox svg path{stroke-dasharray:30;stroke-dashoffset:30;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.kl-m-check path,.kl-m-box svg path{stroke-dasharray:30;stroke-dashoffset:30;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 .kl-m-check.is-on path{transition:stroke-dashoffset var(--kl-m-slow) var(--kl-m-ease) 80ms;stroke-dashoffset:0}
 .kl-m-check{color:var(--ok);transition:transform var(--kl-m-mid) var(--kl-m-spring)}
 .kl-m-check:not(.is-on){transform:scale(.85)}
@@ -74,8 +74,9 @@
 [data-kl-reveal] .kl-m-w{display:inline-block;opacity:0;transform:translateY(.6em);transition:opacity var(--kl-m-slow) var(--kl-m-ease),transform var(--kl-m-slow) var(--kl-m-ease);transition-delay:calc(var(--i,0) * 40ms)}
 [data-kl-reveal].is-in .kl-m-w{opacity:1;transform:none}
 
-/* 14 Shimmer text ("Thinking...", "Saving..."): muted text with a lighter sweep; still readable mid-sweep */
-.kl-m-shimmer-text{color:var(--muted);background:linear-gradient(90deg,var(--muted) 40%,var(--fg) 50%,var(--muted) 60%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:kl-m-sweep 1.8s linear infinite}
+/* 14 Shimmer text ("Thinking...", "Saving..."): muted text with a soft light band sweeping across (a mask, so the words stay solid colour and readable) */
+.kl-m-shimmer-text{color:var(--muted);-webkit-mask-image:linear-gradient(90deg,#000 35%,rgba(0,0,0,.35) 50%,#000 65%);mask-image:linear-gradient(90deg,#000 35%,rgba(0,0,0,.35) 50%,#000 65%);-webkit-mask-size:250% 100%;mask-size:250% 100%;animation:kl-m-mask 1.8s linear infinite}
+@keyframes kl-m-mask{from{-webkit-mask-position:120% 0;mask-position:120% 0}to{-webkit-mask-position:-20% 0;mask-position:-20% 0}}
 
 /* 16 Dropdown menu morph (a <details class="kl-m-menu">: the panel grows from the button) */
 .kl-m-menu{position:relative}
@@ -108,15 +109,20 @@
 .kl-m-more:is(:focus-visible,:active)>.kl-m-arrow{transform:translateX(4px)}
 @media (hover:hover){.kl-m-more:hover{background-size:100% 2px}.kl-m-more:hover>.kl-m-arrow{transform:translateX(4px)}}
 
-/* 20 Checkbox check: the native checkbox stays (keyboard, screen readers, forms); an SVG tick draws over it */
-.kl-m-checkbox{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;position:relative}
-.kl-m-checkbox>input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;border:2px solid var(--muted);border-radius:6px;background:var(--panel);transition:background var(--kl-m-fast),border-color var(--kl-m-fast);flex:none}
-.kl-m-checkbox>input:checked{background:var(--accent);border-color:var(--accent)}
-.kl-m-checkbox>input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.kl-m-checkbox>svg{position:absolute;inset-inline-start:3px;width:16px;height:16px;color:var(--accent-fg);pointer-events:none}
-.kl-m-checkbox>input:checked+svg path{transition:stroke-dashoffset var(--kl-m-mid) var(--kl-m-ease);stroke-dashoffset:0}
+/* 20 Checkbox check: the native checkbox stays (keyboard, screen readers, forms); an SVG tick draws over it.
+   Markup: <span class="kl-m-box"><input type="checkbox" ...><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span>
+   inside any label (label.kl-m-checkbox gives a ready 44 px row). Without this CSS the path has no stroke, so nothing stray shows. */
+.kl-m-checkbox{display:inline-flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}
+.kl-m-box{display:inline-grid;place-items:center;flex:none;vertical-align:middle}
+.kl-m-box>*{grid-area:1/1}
+.kl-m-box>input{appearance:none;-webkit-appearance:none;margin:0;width:22px;height:22px;border:2px solid var(--muted);border-radius:6px;background:var(--panel);cursor:pointer;transition:background var(--kl-m-fast),border-color var(--kl-m-fast)}
+.kl-m-box>input::before{content:none!important}
+.kl-m-box>input:checked{background:var(--accent);border-color:var(--accent)}
+.kl-m-box>input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.kl-m-box>svg{width:16px;height:16px;color:var(--accent-fg);pointer-events:none}
+.kl-m-box>input:checked+svg path{transition:stroke-dashoffset var(--kl-m-mid) var(--kl-m-ease);stroke-dashoffset:0}
 
-@media (forced-colors:active){.kl-m-confetti{display:none}.kl-m-shimmer-text{-webkit-text-fill-color:currentColor;background:none}}
+@media (forced-colors:active){.kl-m-confetti{display:none}.kl-m-shimmer-text{-webkit-mask-image:none;mask-image:none}}
 
 /* Reduced motion: nothing moves; every state still changes, at once. */
 @media (prefers-reduced-motion:reduce){

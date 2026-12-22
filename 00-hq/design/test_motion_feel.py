@@ -9,7 +9,7 @@ with a text error, clear empties the box, menu opens, checkbox ticks, toast open
 exact number; with reduced motion there is no confetti, no shimmer and no tilt, but every state still changes.
 Needs Playwright (pip install playwright==1.56.0 && python -m playwright install chromium), as test_tap_feel.py.
 """
-import functools, http.server, sys, threading
+import functools, http.server, shutil, subprocess, sys, tempfile, threading
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -18,8 +18,8 @@ shots = Path(sys.argv[sys.argv.index("--shots") + 1]) if "--shots" in sys.argv e
 fails = []
 
 
-def serve():
-    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(HERE))
+def serve(root=HERE):
+    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(root))
     h.log_message = lambda *a: None
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -114,14 +114,71 @@ def run(pw, base, scheme, motion):
     b.close()
 
 
+RENDER = """
+const env = { RAZORPAY_KEY_ID: "rzp_test_MOTION0nly", RAZORPAY_KEY_SECRET: "x", APP_UNLOCK_SECRET: "a".repeat(40) };
+const kits = await import(process.argv[1] + "/_kits/pay-core.mjs"), apps = await import(process.argv[1] + "/_apps/pay-core.mjs");
+const k = await (await kits.payPage("ssc-cgl", { env })).text(), a = await (await apps.payPage("mapstory-in", { env })).text();
+process.stdout.write(JSON.stringify([k, a]));
+"""
+
+
+def pay_pages(pw):
+    """The real kit and Map Story checkout pages: the consent box draws its tick when tapped, light/dark, motion on/off."""
+    import json
+    fn = HERE.parent / "site/netlify/functions"
+    k, a = json.loads(subprocess.run(["node", "--input-type=module", "-e", RENDER, str(fn)], capture_output=True, text=True, check=True).stdout)
+    tmp = Path(tempfile.mkdtemp())
+    for rel, html in (("kits/pay/ssc-cgl/index.html", k), ("apps/pay/mapstory-in/index.html", a)):
+        (tmp / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp / rel).write_text(html, encoding="utf-8")
+    (tmp / "kits").mkdir(exist_ok=True)
+    for f in ("tap.css", "tap.js"):
+        shutil.copy(HERE / f, tmp / "kits" / f); shutil.copy(HERE / f, tmp / f)
+    for f in ("motion.css", "motion.js"):
+        shutil.copy(HERE / f, tmp / f)
+    shutil.copy(HERE / "tokens.css", tmp / "apps" / "tokens.css")
+    s = serve(tmp)
+    url = f"http://127.0.0.1:{s.server_address[1]}"
+    for scheme in ("light", "dark"):
+        for motion in ("no-preference", "reduce"):
+            b = pw.chromium.launch()
+            ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, color_scheme=scheme, reduced_motion=motion)
+            ctx.route("https://checkout.razorpay.com/**", lambda r: r.fulfill(status=200, body="", content_type="text/javascript"))
+            for path in ("/kits/pay/ssc-cgl/", "/apps/pay/mapstory-in/"):
+                page = ctx.new_page()
+                errs = []
+                page.on("pageerror", lambda e: errs.append(str(e)))
+                page.goto(url + path, wait_until="networkidle")
+                page.wait_for_function("window.KlMotion")
+                box = page.locator("#age").locator("xpath=ancestor::label[1]")
+                box.scroll_into_view_if_needed(); box.tap(); page.wait_for_timeout(450)
+                tag = f"{scheme}/{motion} {path}"
+                if not page.is_checked("#age"):
+                    fails.append(f"{tag}: tapping the consent box did not tick it")
+                off = page.evaluate("getComputedStyle(document.querySelector('.kl-m-box svg path')).strokeDashoffset")
+                if off not in ("0", "0px"):
+                    fails.append(f"{tag}: the tick did not draw (stroke-dashoffset {off})")
+                r = page.evaluate("(() => { const r = document.querySelector('.kl-m-box').getBoundingClientRect(); return [r.width, r.height]; })()")
+                if r[0] < 20 or r[1] < 20:
+                    fails.append(f"{tag}: consent box is {r}, too small to see")
+                if page.evaluate("document.documentElement.scrollWidth") > 390:
+                    fails.append(f"{tag}: page wider than 390 px")
+                if errs:
+                    fails.append(f"{tag}: page errors {errs[:2]}")
+                page.close()
+            b.close()
+    s.shutdown()
+
+
 srv = serve()
 base = f"http://127.0.0.1:{srv.server_address[1]}"
 with sync_playwright() as pw:
     for scheme in ("light", "dark"):
         for motion in ("no-preference", "reduce"):
             run(pw, base, scheme, motion)
+    pay_pages(pw)
 srv.shutdown()
 if fails:
     print("FAIL test_motion_feel:\n  " + "\n  ".join(fails))
     raise SystemExit(1)
-print("PASS test_motion_feel: 20 demos at 390 px, light + dark, motion on + reduced")
+print("PASS test_motion_feel: 20 demos + kit and Map Story consent ticks at 390 px, light + dark, motion on + reduced")

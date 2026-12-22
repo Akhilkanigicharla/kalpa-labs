@@ -463,7 +463,7 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Pay for ${esc(p.name)} · Kalpa Labs</title>
 ${CHECKOUT_TOKENS}
-<link rel="stylesheet" href="/apps/tokens.css"><link rel="stylesheet" href="/tap.css">
+<link rel="stylesheet" href="/apps/tokens.css"><link rel="stylesheet" href="/tap.css"><link rel="stylesheet" href="/motion.css">
 <style>
 ${CHECKOUT_CSS}
 </style></head><body>
@@ -475,7 +475,7 @@ ${CHECKOUT_CSS}
 <p class="what">${esc(p.what)}</p>
 <ul class="ticks">${ticks}</ul></section>
 ${on ? `<div class="step"><p class="links"><a href="/terms">Terms</a><a href="/refunds">Refund and cancellation policy</a><a href="/shipping">Delivery policy</a><a href="/privacy">Privacy notice</a></p>
-<label class="tick"><input type="checkbox" id="age"><span>I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}, and I agree to the Terms, Refund and cancellation policy and Delivery policy above.</span></label>
+<label class="tick"><span class="kl-m-box"><input type="checkbox" id="age"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span><span>I am 18 or older${p.unlocks === "kids-pack" ? ", and I am the parent or guardian" : ""}, and I agree to the Terms, Refund and cancellation policy and Delivery policy above.</span></label>
 <button id="pay" class="btn primary" type="button" disabled>Pay ${cost} with ${via}</button>
 <p class="why">Tick the box above to pay.</p>
 <p class="trust">${ICON.lock}<span><b>Secured by ${via}.</b> ${pp ? "Pay with a PayPal account or a card on PayPal's page. We never see your card." : "Payments are handled by Razorpay; we never see your card or UPI PIN."}</span></p></div>`
@@ -484,6 +484,7 @@ ${on ? `<div class="step"><p class="links"><a href="/terms">Terms</a><a href="/r
 <section class="card done" id="done" hidden aria-labelledby="doneH">
 <span class="mark" aria-hidden="true">${ICON.check}</span><h2 id="doneH" tabindex="-1">Payment complete</h2>
 <p id="doneWhat" class="what"></p>
+<p class="what">Paid <b id="doneAmt">${esc(cost)}</b></p>
 <ul class="ticks"><li>${ICON.mail}<span>Receipt: ${via} emails it to you.</span></li>
 <li>${ICON.restore}<span>Your payment ID: <b id="donePid"></b>. Keep it: it brings the unlock back on another phone or browser.</span></li>
 <li>${ICON.check}<span>Added ${esc(p.app_name)} to your iPhone Home Screen? Open it there and use "Paid already? Restore" with this payment ID.</span></li></ul>
@@ -496,7 +497,7 @@ ${anyLive ? `<details class="restore" id="rs"><summary>${ICON.restore}Paid alrea
 <p class="help">${ICON.mail}<span>Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a> with your payment ID.</span></p>
 ${CHECKOUT_FOOT}
 </main>
-<script nonce="${nonce}" src="/tap.js" defer></script>
+<script nonce="${nonce}" src="/tap.js" defer></script><script nonce="${nonce}" src="/motion.js" defer></script>
 ${on && !pp ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>` : ""}
 ${anyLive ? `<script nonce="${nonce}">
 (function(){var item=${JSON.stringify(id)},unl=${JSON.stringify(p.unlocks)},age=document.getElementById("age"),pay=document.getElementById("pay"),msg=document.getElementById("msg"),busy=false,pending=null;
@@ -504,14 +505,15 @@ function say(el,t,cls){el.className=cls||"";el.textContent=t}
 function wait(el){el.className="";var k=document.createElement("span");k.className="skel";k.setAttribute("aria-hidden","true");var w=document.createElement("span");w.className="mute";w.textContent=" Working…";el.replaceChildren(k,w)}
 function post(u,b){return fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}
 function fmt(ms){try{return new Date(ms).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}catch(e){return new Date(ms).toISOString().slice(0,10)}}
-function success(v){try{localStorage.setItem("kalpa-unlock:"+v.unlock.item,JSON.stringify(v.unlock))}catch(e){}
+function success(v,fresh){try{localStorage.setItem("kalpa-unlock:"+v.unlock.item,JSON.stringify(v.unlock))}catch(e){}
  document.getElementById("buy").hidden=true;var rs=document.getElementById("rs");if(rs)rs.hidden=true;document.getElementById("back").hidden=true;
  document.getElementById("doneWhat").textContent=v.unlock.exp?"Unlocked in this browser until "+fmt(v.unlock.exp)+".":"Unlocked in this browser.";
- document.getElementById("donePid").textContent=v.payment_id;var d=document.getElementById("done");d.hidden=false;document.getElementById("doneH").focus()}
+ document.getElementById("donePid").textContent=v.payment_id;var d=document.getElementById("done");d.hidden=false;document.getElementById("doneH").focus();
+ var M=window.KlMotion;if(fresh&&M){M.count(document.getElementById("doneAmt"),${p.amount / 100},{prefix:${JSON.stringify(p.currency === "INR" ? "₹" : p.currency === "USD" ? "$" : "")},suffix:${JSON.stringify(p.currency === "INR" || p.currency === "USD" ? "" : " " + p.currency)},decimals:${p.currency === "INR" && p.amount % 100 === 0 ? 0 : 2}});M.confetti(d.querySelector(".mark")||d)}}
 ${on && pp ? `age.addEventListener("change",function(){pay.disabled=!age.checked||busy});
 var q=new URLSearchParams(location.search),tok=q.get("token")||"";
 function cap(){busy=true;pay.disabled=true;wait(msg);post("/apps/api/paypal-capture",{order_id:tok}).then(function(v){busy=false;
- if(v.paid&&v.unlock){history.replaceState(null,"",location.pathname);success(v)}
+ if(v.paid&&v.unlock){history.replaceState(null,"",location.pathname);success(v,true)}
  else if(v.message){say(msg,v.message,"");pay.textContent="Check again";pay.disabled=false;pending=tok}
  else{say(msg,v.error||"We could not confirm the PayPal payment. Write to ${SUPPORT} with PayPal order "+tok+".","bad");pay.disabled=!age.checked}})
  .catch(function(){busy=false;pending=tok;say(msg,"Network problem while confirming. Tap Check again. PayPal order: "+tok+".","bad");pay.textContent="Check again";pay.disabled=false})}
@@ -525,7 +527,7 @@ var w=document.createElement("span");w.className="mute";w.textContent="Opening P
 ${on && !pp ? `age.addEventListener("change",function(){pay.disabled=(!age.checked&&!pending)||busy});
 function done(){busy=false;pay.disabled=!age.checked}
 function check(r){pending=null;wait(msg);post("/apps/api/verify",r).then(function(v){busy=false;
- if(v.paid&&v.unlock){success(v)}
+ if(v.paid&&v.unlock){success(v,true)}
  else if(v.message){pending=r;say(msg,v.message,"");pay.textContent="Check again";pay.disabled=false}
  else{say(msg,v.error||"We could not confirm the payment. Write to ${SUPPORT} with your payment ID: "+r.razorpay_payment_id,"bad")}})
  .catch(function(){busy=false;say(msg,"Network problem while confirming. Your payment ID is "+r.razorpay_payment_id+". Tap Check again, or write to ${SUPPORT}.","bad");pending=r;pay.textContent="Check again";pay.disabled=false})}

@@ -1,6 +1,6 @@
 # Kalpa motion: 20 small transitions (proposed standard)
 
-**Status: proposed, 22 Dec 2026.** Waits on Akhil's yes before it joins the Kalpa standard in CLAUDE.md rule 6.
+**Status: proposed, 22 Dec 2026.** Akhil said yes to using it on the pages below; joining the Kalpa standard in CLAUDE.md rule 6 still waits on his word.
 Source: Charles Liu's reel "20 High Craft Transitions AI Won't Do Unless You Ask" (Facebook, shared by Akhil 22 Dec 2026).
 The list of names is from the reel; every rule and line of code here is written fresh for Kalpa (no code was copied).
 
@@ -40,13 +40,17 @@ and `python 00-hq/design/test_motion_feel.py` (Playwright, 390 px, light + dark 
 | 17 | Toast open/close | `KlMotion.toast('Saved')` | short confirmations that need no action | errors that need a fix (show them next to the field) |
 | 18 | Like button | `.kl-m-like` + `data-kl-like` | save a deal, favourite a kit note | anything that costs money |
 | 19 | Learn more hover | `a.kl-m-more` | "Learn more" / "See plans" links | buttons (they already press in via tap.js) |
-| 20 | Checkbox check | `label.kl-m-checkbox` (native input + SVG) | consent boxes, notify-me, to-do lists | the legal-consent box keeps its full text label next to it |
+| 20 | Checkbox check | `.kl-m-box` (native input + SVG tick), `.kl-m-checkbox` row | consent boxes, notify-me, to-do lists | the legal-consent box keeps its full text label next to it |
 
 ## Check for a UI (fill in that world's `design/ux-check.md` next to the 20 UX patterns)
 Each row used: ✅ done (hook named), ➖ not relevant (why), ❌ missing (roadmap id). A page needs none of the 20 to pass;
 the rule is that any motion it has comes from this kit, honours reduced motion and never hides a state behind animation.
 
-## Not done yet (needs Akhil's yes)
-- Adding the kit to live customer pages: suggested first uses are 12 + 14 in BotBhai web chat, 2 + 4 on the kit and
-  Map Story "payment done" pages, 20 on consent boxes, 17 for copy/save confirmations. Each goes through the 390 px tap test.
-- A `motion_sync.py` copy step like `tap_sync.py`, once a second site uses it.
+## Where it is used (Akhil, 22 Dec 2026: "Add it to those pages")
+- BotBhai web chat (`01-botbhai/botbhai/web`): the reply bubble shows the dots plus a shimmering "Thinking…" (14); the message-card
+  pictures show organic loading shapes until each picture arrives (15).
+- Kit checkout (`_kits/pay-core.mjs`) and app checkout incl. Map Story (`_apps/pay-core.mjs`): the consent box draws its tick (20);
+  after a payment is confirmed the paid amount counts up (2) and one confetti burst plays (4). A restored or reloaded
+  payment shows the same screen with no count-up or confetti.
+- Copies served at `/motion.css` + `/motion.js` (00-hq/site) and in BotBhai `web/` (build.py ships them); `test_motion.py --sync` refreshes them.
+- Next candidates (not done): 17 for copy/save confirmations, 12 for lists that load.

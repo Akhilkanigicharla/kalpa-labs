@@ -34,6 +34,17 @@ for name, text, budget in (("motion.css", css, 4000), ("motion.js", js, 3800)):
     check(size <= budget, f"{name} is {size} bytes gzipped (budget {budget})")
     check(not re.search(r"https?://|@import|url\(", text), f"{name} must not load anything from the network")
 
+# served copies (pay pages load /motion.*; BotBhai build.py ships web/ copies into dist): run with --sync to refresh
+COPIES = ["00-hq/site", "01-botbhai/botbhai/web"]
+ROOT = HERE.parents[1]
+import sys
+for d in COPIES:
+    for f in ("motion.css", "motion.js"):
+        dst = ROOT / d / f
+        if "--sync" in sys.argv:
+            dst.write_bytes((HERE / f).read_bytes())
+        check(dst.exists() and dst.read_bytes() == (HERE / f).read_bytes(), f"{d}/{f} missing or differs from 00-hq/design (python3 00-hq/design/test_motion.py --sync)")
+
 check("@media (prefers-reduced-motion:reduce)" in css, "motion.css needs a prefers-reduced-motion block")
 check("@media (forced-colors:active)" in css, "motion.css needs a forced-colors block")
 check(js.count("still()") >= 8, "every motion.js helper must check reduced motion")
@@ -47,6 +58,17 @@ check("transition:all" not in css.replace(" ", ""), "no transition:all (animate 
 for prop in ("width", "height", "top", "left", "margin-top"):
     check(not re.search(rf"transition:[^;}}]*\b{prop}\b", css), f"motion.css must not animate layout property {prop}")
 
+# where the kit is wired in (Akhil, 22 Dec 2026: "Add it to those pages")
+WIRED = {
+    "01-botbhai/botbhai/web/index.src.html": ['href="/motion.css"', 'src="/motion.js" defer'],
+    "01-botbhai/botbhai/web/page.js": ["kl-m-shimmer-text", "kl-m-skel kl-m-organic"],
+    "00-hq/site/netlify/functions/_kits/pay-core.mjs": ['href="/motion.css"', 'src="/motion.js" defer', 'class="kl-m-box"', "paid(s.v,true)", "M.confetti(", "M.count("],
+    "00-hq/site/netlify/functions/_apps/pay-core.mjs": ['href="/motion.css"', 'src="/motion.js" defer', 'class="kl-m-box"', "success(v,true)", "M.confetti(", "M.count("],
+}
+for rel, needles in WIRED.items():
+    text = (ROOT / rel).read_text(encoding="utf-8")
+    for n in needles:
+        check(n in text, f"{rel}: motion kit wiring lost ({n})")
 check('name="robots" content="noindex' in demo, "motion-demo.html must be noindex")
 check("script-src 'self'" in demo and "'unsafe-inline'" not in demo, "motion-demo.html CSP must forbid inline script")
 check(not re.search(r"<script>(?!\s*</script>)|<style>| style=\"| on[a-z]+=\"", demo), "motion-demo.html has inline script/style/handlers")

@@ -26,7 +26,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: sales-studio-${{ github.event.inputs.mode || 'dry' }}
+  group: sales-studio-${{ github.event_name }}-${{ github.event.inputs.mode || 'dry' }}
   cancel-in-progress: false
 env:
   WORLD: ${{ github.event.inputs.world || 'b3' }}

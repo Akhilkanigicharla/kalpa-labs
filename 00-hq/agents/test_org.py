@@ -16,6 +16,7 @@ import pipeline  # noqa: E402
 import ideas  # noqa: E402
 
 ROOT = runner.ROOT
+FAKE_KEY = "gsk" + "_" + "abcdefghijklmnopqrstuvwxyz" + "123456"  # built at run time so no key-shaped text sits in the code
 ENV = {"GROQ_API_KEY": "k", "GEMINI_API_KEY": "k", "OPENROUTER_API_KEY": "k", "KL_RETRY_WAIT": "0"}
 
 
@@ -73,7 +74,7 @@ class Gates(unittest.TestCase):
         ("eng-backend", "I would change the webhook to verify the signature.", "no code"),
         ("product-pricing", "We should charge a fair price for every market. https://example.com/p", "no numbers"),
         ("content-translator", "Hello, see our repo github.com/akhilkanigicharla/kalpa-labs for details", "repository"),
-        ("cs-support", "Use key gsk_abcdefghijklmnopqrstuvwxyz123456 to log in", "secret"),
+        ("cs-support", "Use key " + FAKE_KEY + " to log in", "secret"),
         ("product-pm-kits", "We will build a kit. It will be good.", "Acceptance"),
         ("qa-exploratory", "The page broke when I tapped pay.", "numbered steps"),
         ("rnd-market-validator", "People want this. https://a.example/x https://b.example/y", "3 source"),
@@ -234,7 +235,7 @@ class Ideas(unittest.TestCase):
         dup, probs = ideas.propose({"title": "Sell a syllabus-diff API to coaching centres!", "reach": 1, "impact": 1}, "rnd-idea-generator", self.path)
         self.assertIsNone(dup)
         self.assertIn("duplicate", probs[0])
-        bad, probs = ideas.propose({"title": "Leak idea with key gsk_abcdefghijklmnopqrstuvwxyz123456", "reach": 1, "impact": 1}, "rnd-idea-generator", self.path)
+        bad, probs = ideas.propose({"title": "Leak idea with key " + FAKE_KEY, "reach": 1, "impact": 1}, "rnd-idea-generator", self.path)
         self.assertIsNone(bad)
         one_src, _ = ideas.propose({"title": "Gym BotBhai upsell bundle", "reach": 100, "impact": 1, "confidence": 1, "effort_weeks": 1,
                                     "sources": ["https://a.example/3"]}, "sales-closer", self.path)

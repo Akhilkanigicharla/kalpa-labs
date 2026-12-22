@@ -1,3 +1,4 @@
+import { netFetch } from "./net";
 // Pro: what it unlocks, what it costs, and how a payment becomes Pro in this browser.
 // Payments (Akhil, 18 Dec 2026): Razorpay for buyers in India, PayPal for buyers abroad, through Kalpa's existing app checkout
 // (00-hq/site/netlify/functions/_apps: /apps/pay/<item>/, /apps/api/restore, /apps/api/unlock). The server signs an unlock
@@ -55,10 +56,12 @@ export function proState(r: ProRecord | null | undefined, now = Date.now()): Pro
 export const needsCheck = (r: ProRecord | null | undefined, now = Date.now()) => !!r && validUnlockShape(r.unlock) && now - r.checkedAt > RECHECK_MS;
 
 type Fetch = typeof fetch;
+/** Licence checks go through netFetch so they show on the Privacy proof screen. */
+const licenceFetch: Fetch = (u, i) => netFetch(String(u), { ...(i ?? {}), purpose: "Check your Pro licence (sends the payment ID only)" });
 const post = (f: Fetch, path: string, body: unknown) => f(`${SITE}${path}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), signal: AbortSignal.timeout(10000) });
 
 /** "I paid": swaps a payment id (pay_… from the Razorpay email, pp_… shown after PayPal) for the signed unlock. */
-export async function restoreFromPayment(paymentId: string, f: Fetch = fetch, now = Date.now()): Promise<{ ok: true; record: ProRecord } | { ok: false; message: string }> {
+export async function restoreFromPayment(paymentId: string, f: Fetch = licenceFetch, now = Date.now()): Promise<{ ok: true; record: ProRecord } | { ok: false; message: string }> {
   const pid = paymentId.trim();
   if (!/^(pay|pp)_[A-Za-z0-9_-]{6,64}$/.test(pid)) return { ok: false, message: "A payment ID starts with pay_ (in your Razorpay email) or pp_ (shown after a PayPal payment)." };
   if (!PAYMENTS_ON) return { ok: false, message: "Pro isn't on sale yet. Everything free keeps working." };
@@ -70,7 +73,7 @@ export async function restoreFromPayment(paymentId: string, f: Fetch = fetch, no
 }
 
 /** Daily: asks the server whether the stored unlock is still good (refunds end it). Unreachable server = keep it (grace). */
-export async function recheck(rec: ProRecord, f: Fetch = fetch, now = Date.now()): Promise<ProRecord> {
+export async function recheck(rec: ProRecord, f: Fetch = licenceFetch, now = Date.now()): Promise<ProRecord> {
   if (!PAYMENTS_ON) return rec;
   try {
     const r = await post(f, "/apps/api/unlock", { unlock: rec.unlock });

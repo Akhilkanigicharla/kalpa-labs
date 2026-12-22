@@ -1,6 +1,8 @@
 // import screen of the vault.
 import { BRAND } from "../../../lib/brand";
 import * as db from "../../../lib/db";
+import { kvGet } from "../../../lib/db";
+import { maskChat } from "../../../lib/pii";
 import type { Chat, } from "../../../lib/model";
 import { chats, folders, isPro, reload, } from "../state";
 import { download, h, plural, put, safely, toast, today } from "../ui";
@@ -9,9 +11,10 @@ import { vaultZip } from "../../../lib/export";
 import { importFile, MAX_FILE } from "../../../lib/importers";
 
 // ---------- import and backup
-export function exportZip(list: Chat[]) {
+export async function exportZip(list: Chat[]) {
   if (!isPro()) { toast("Exporting many chats at once is part of Pro. One chat at a time is free, from the chat itself."); location.hash = "#pro"; return; }
-  download(`${BRAND.name} ${today()}.zip`, vaultZip(list, folders) as BlobPart, "application/zip");
+  const mask = (await kvGet<{ mask?: boolean }>("trust.settings"))?.mask === true;
+  download(`${BRAND.name} ${today()}.zip`, vaultZip(mask ? list.map((c) => maskChat(c).chat) : list, folders) as BlobPart, "application/zip");
 }
 export function viewImport() {
   const input = h("input", { type: "file", accept: ".json,.zip,application/json,application/zip", multiple: true, id: "files" }) as HTMLInputElement;

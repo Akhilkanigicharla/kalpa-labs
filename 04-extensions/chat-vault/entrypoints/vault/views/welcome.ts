@@ -33,7 +33,7 @@ export function viewWelcome() {
       ),
       h("label", { class: "check", for: "agree" }, box, h("span", {}, `I understand, and I'm happy for ${BRAND.name} to save the chats I choose on this computer.`)),
       h("div", { class: "row" }, go, demo),
-      h("p", { class: "small muted" }, "Full details: Settings › Privacy."),
+      h("p", { class: "small" }, "No ads, no pop-ups on the AI sites, no selling data, ever. ", h("a", { href: "#trust" }, "See the privacy proof")),
     ),
   );
 }

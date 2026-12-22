@@ -1,0 +1,8 @@
+.trust-meter { display: grid; gap: 6px; text-align: center; padding: 28px 20px; }
+.trust-big { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 1.05rem; }
+.trust-zero { font-size: clamp(3rem, 9vw, 4.5rem); line-height: 1; font-weight: 600; color: var(--accent); font-variant-numeric: tabular-nums; }
+.trust-log { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.trust-log li { display: grid; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.trust-promises { display: grid; gap: 6px; padding-left: 1.2em; }
+.trust-update { margin: 12px 16px 0; display: grid; gap: 8px; border-left: 4px solid var(--accent); }
+main section.card + section.card { margin-top: 16px; }

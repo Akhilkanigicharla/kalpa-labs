@@ -1,5 +1,6 @@
 // The extension's background: saves what the page reader sends, opens the side panel from the toolbar button,
 // runs the keyboard shortcut and tidies the trash. It has no network code at all (Pro checks run in the vault page).
+import { type Access, accessOf, diffAccess, MANIFEST_KEY, UPDATE_KEY, type UpdateNote } from "../lib/trust";
 import { emptyOldTrash, saveChat } from "../lib/db";
 import { SITE_IDS, type SiteId } from "../lib/model";
 import type { Extracted } from "../lib/sites";
@@ -17,6 +18,17 @@ export default defineBackground(() => {
 
   browser.runtime.onInstalled.addListener((d) => {
     if (d.reason === "install") void browser.tabs.create({ url: browser.runtime.getURL("/vault.html#welcome") });
+    // Privacy proof: remember what the extension may access, and after an update say exactly what changed.
+    void (async () => {
+      const m = browser.runtime.getManifest();
+      const now = accessOf(m as never);
+      const before = (await browser.storage.local.get(MANIFEST_KEY))[MANIFEST_KEY] as Access | undefined;
+      if (d.reason === "update") {
+        const diff = diffAccess(before, now);
+        await browser.storage.local.set({ [UPDATE_KEY]: { version: m.version, at: Date.now(), ...diff } satisfies UpdateNote });
+      }
+      await browser.storage.local.set({ [MANIFEST_KEY]: now });
+    })();
   });
 
   browser.runtime.onMessage.addListener((m: { type?: string; chat?: unknown }, sender, reply) => {

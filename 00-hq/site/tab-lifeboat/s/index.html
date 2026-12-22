@@ -16,35 +16,35 @@
 <body>
 <main>
   <section class="card" aria-labelledby="title" aria-busy="true" id="card">
-    <p class="brand"><span class="mark" aria-hidden="true">⛵</span><span>Shared with Tab Lifeboat</span></p>
+    <p class="brand"><span class="mark" aria-hidden="true">⛵</span><span data-i18n="brandShared">Shared with Tab Lifeboat</span></p>
 
     <!-- loading: replaced as soon as the link is read (usually under a second) -->
     <div id="loading" aria-hidden="true">
       <span class="sk h1"></span><span class="sk w40"></span><span class="sk btn"></span>
       <span class="sk l"></span><span class="sk l"></span><span class="sk l"></span>
     </div>
-    <p id="loading-sr" class="sr" role="status">Reading the shared tabs…</p>
+    <p id="loading-sr" class="sr" role="status" data-i18n="reading">Reading the shared tabs…</p>
 
     <!-- a share that opened -->
-    <h1 id="title" tabindex="-1" hidden>Shared tabs</h1>
+    <h1 id="title" tabindex="-1" hidden data-i18n="sharedTabs">Shared tabs</h1>
     <div id="share" hidden>
       <p id="meta" class="meta"></p>
 
       <div id="has-ext" hidden>
-        <div class="row"><button id="open-all" type="button" class="p wide">Open all in Tab Lifeboat</button></div>
+        <div class="row"><button id="open-all" type="button" class="p wide" data-i18n="openAll">Open all in Tab Lifeboat</button></div>
         <p id="open-status" class="status" role="status" hidden></p>
       </div>
 
       <div id="no-ext" hidden>
-        <div class="row"><a id="store" class="btn p wide" href="https://chromewebstore.google.com/detail/tab-lifeboat/kkdmhgljkdoclnifiegbiaklgjmnbfcc" target="_blank" rel="noopener noreferrer">Get Tab Lifeboat (free) to open all tabs in one tap</a></div>
-        <p class="note">Browsers allow only one new tab per tap from a web page, so each link below opens one tab. Tab Lifeboat opens them all, in their groups.</p>
+        <div class="row"><a id="store" class="btn p wide" href="https://chromewebstore.google.com/detail/tab-lifeboat/kkdmhgljkdoclnifiegbiaklgjmnbfcc" target="_blank" rel="noopener noreferrer" data-i18n="getFreeAll">Get Tab Lifeboat (free) to open all tabs in one tap</a></div>
+        <p class="note" data-i18n="oneTabNote">Browsers allow only one new tab per tap from a web page, so each link below opens one tab. Tab Lifeboat opens them all, in their groups.</p>
         <div id="invite" hidden>
           <div class="code">
-            <span class="lbl">Your friend's invite code: you get 7 extra days of Pro with it.</span>
+            <span class="lbl" data-i18n="inviteLbl">Your friend's invite code: you get 7 extra days of Pro with it.</span>
             <b id="code"></b>
-            <button id="copy" type="button">Copy code</button>
+            <button id="copy" type="button" data-i18n="copyCode">Copy code</button>
           </div>
-          <p class="note">After you add Tab Lifeboat, <a id="use-invite" href="/tab-lifeboat/invite/">use your invite here</a>.</p>
+          <p class="note" data-i18n-rich="afterAdd">After you add Tab Lifeboat, <a id="use-invite" href="/tab-lifeboat/invite/">use your invite here</a>.</p>
         </div>
       </div>
 
@@ -54,16 +54,18 @@
 
     <!-- a link that could not be read -->
     <div id="error" hidden>
-      <p id="err-line">Part of the link is missing. This often happens when a long link is copied in pieces.</p>
-      <p id="err-what">Ask your friend to send it again, and open it by tapping the whole link.</p>
-      <div class="row"><a class="btn" href="https://chromewebstore.google.com/detail/tab-lifeboat/kkdmhgljkdoclnifiegbiaklgjmnbfcc" target="_blank" rel="noopener noreferrer">Get Tab Lifeboat (free)</a></div>
+      <p id="err-line" data-i18n="badL">Part of the link is missing or changed. This often happens when a long link is copied in pieces.</p>
+      <p id="err-what" data-i18n="badW">Ask your friend to send it again, and open it by tapping the whole link.</p>
+      <div class="row"><a class="btn" href="https://chromewebstore.google.com/detail/tab-lifeboat/kkdmhgljkdoclnifiegbiaklgjmnbfcc" target="_blank" rel="noopener noreferrer" data-i18n="getFree">Get Tab Lifeboat (free)</a></div>
     </div>
 
     <noscript><p class="status bad">This page needs JavaScript to read the shared tabs from the link. Nothing is sent anywhere: the tabs are inside the link itself.</p></noscript>
 
-    <p class="small">Your tabs are inside this link. They are not stored on our server. Questions: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p>
+    <p class="small"><span data-i18n="privacyShare">Your tabs are inside this link. They are not stored on our server. Questions:</span> <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p>
   </section>
 </main>
+<script src="/tab-lifeboat/i18n-langs.js" defer></script>
+<script src="/tab-lifeboat/i18n.js" defer></script>
 <script src="/tab-lifeboat/ext.js" defer></script>
 <script src="./share.js" defer></script>
 <link rel="stylesheet" href="/tap.css">

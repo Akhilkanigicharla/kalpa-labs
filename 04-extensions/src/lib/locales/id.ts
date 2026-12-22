@@ -171,7 +171,7 @@ export const ID: Listed = {
 178: "Tidak ada sesi yang cocok.",
 179: "Belum ada yang disimpan. Gunakan tombol di toolbar: Simpan semua tab.",
 180: "Edit sesi",
-181: "Edit: $1",
+181: "Ubah: $1",
 182: "Selesai",
 183: "Nama",
 184: "Simpan nama",

@@ -21,14 +21,15 @@
       });
     } catch { if (!over) { over = true; clearTimeout(timer); done(null); } }
   });
+  const T = (id) => (globalThis.TLBT ? globalThis.TLBT.t(id) : id === "copied" ? "Copied" : "Selected: copy it");
   const isUs = (r) => !!(r && r.ok === true && r.app === "tab-lifeboat");
 
   /** Copy text; if the clipboard is blocked, select the text on the page so the person can copy it by hand. */
   async function copyText(btn, text, shown, label) {
-    try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+    try { await navigator.clipboard.writeText(text); btn.textContent = T("copied"); }
     catch {
       try { const r = document.createRange(); r.selectNodeContents(shown); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); } catch { /* nothing to select */ }
-      btn.textContent = "Selected: copy it";
+      btn.textContent = T("selected");
     }
     clearTimeout(btn._t); btn._t = setTimeout(() => { btn.textContent = label; }, 2500);
   }

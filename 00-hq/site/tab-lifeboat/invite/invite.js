@@ -4,6 +4,7 @@
 (() => {
   "use strict";
   const { STORE, REF_RE, ask, isUs, copyText } = globalThis.TLBExt;
+  const { t, n } = globalThis.TLBT;   // 2.7 worldwide: the visitor's language (i18n.js)
   const $ = (id) => document.getElementById(id);
   const raw = location.hash.slice(1);
   const code = (() => { try { return decodeURIComponent(raw); } catch { return raw; } })().trim().toUpperCase().slice(0, 32);
@@ -12,16 +13,14 @@
 
   if (valid) {
     $("code").textContent = code; $("code-box").hidden = false;
-    $("copy").addEventListener("click", () => copyText($("copy"), code, $("code"), "Copy code"));
+    $("copy").addEventListener("click", () => copyText($("copy"), code, $("code"), t("copyCode")));
   } else {
     $("bad").hidden = false; $("after").hidden = true;
   }
 
   const say = (text, tone) => { const r = $("result"); r.className = `status ${tone || ""}`.trim(); r.textContent = text; r.hidden = false; };
   const ANSWERS = {
-    used: ["This Tab Lifeboat has already used an invite code. Each install can use one.", "bad"],
-    own: ["That's your own code. Send this link to a friend instead: when they buy Pro, you get 30 days of Pro.", "bad"],
-    bad: ["Tab Lifeboat didn't accept this code. Ask your friend to send the invite link again.", "bad"],
+    used: [t("used"), "bad"], own: [t("own"), "bad"], bad: [t("badCode"), "bad"],
   };
 
   let found = false, busy = false;
@@ -34,23 +33,23 @@
     found = has;
     $("has-ext").hidden = !(has && valid);
     $("no-ext").hidden = has;
-    if (has && !valid) say("Tab Lifeboat is already in this browser. This link has no code to use.", "");
+    if (has && !valid) say(t("hasNoCode"), "");
   }
 
   $("use").addEventListener("click", async () => {
     const b = $("use");
-    b.disabled = true; b.textContent = "Sending to Tab Lifeboat…";
+    b.disabled = true; b.textContent = t("sending");
     const r = await ask({ type: "invite", code }, 4000);
     if (r && r.ok === true) {
       const days = Number.isInteger(r.days) && r.days > 0 && r.days <= 60 ? r.days : 7;
-      say(`Done: ${days} extra days of Pro are on. Open Tab Lifeboat to see them.`, "ok");
-      b.textContent = "Invite used";
-      $("title").textContent = "Your invite is on"; $("title").focus({ preventScroll: true });
+      say(n("done", days), "ok");
+      b.textContent = t("inviteUsed");
+      $("title").textContent = t("inviteOn"); $("title").focus({ preventScroll: true });
       return;
     }
-    const [text, tone] = (r && ANSWERS[r.error]) || ["Tab Lifeboat didn't answer. Update it from the Chrome Web Store, then try again.", "bad"];
+    const [text, tone] = (r && ANSWERS[r.error]) || [t("noAnswerInvite"), "bad"];
     say(text, tone);
-    b.disabled = false; b.textContent = "Use my invite";
+    b.disabled = false; b.textContent = t("useInvite");
   });
 
   // Someone who adds Tab Lifeboat from here comes back to this tab: look again, so the button appears without a reload.

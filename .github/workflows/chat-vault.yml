@@ -24,6 +24,8 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: npm ci
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip   # only the CPU files bundled in the package are needed; the extra download times out
       - run: npm run compile
       - run: npm run lint
       - run: npm test

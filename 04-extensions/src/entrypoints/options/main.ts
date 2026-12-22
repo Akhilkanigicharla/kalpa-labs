@@ -9,6 +9,11 @@ import { type Phase, planWord, type ProState } from "../../lib/pay";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
+import { INVITE_ERRORS, inviteText, inviteUrl } from "../../lib/refer";
+import { PACKS } from "../../lib/packs";
+import type { GroupRule } from "../../lib/autogroup";
+import { describe as describeSchedule, type Schedule } from "../../lib/schedule";
+import { decodeShare, type Target, targetUrl } from "../../lib/share";
 import { LANG, startI18n } from "../../lib/i18n-dom";
 /** v2.6: a confirmation box in the page itself, in the person's language. Cancel has the focus, Esc cancels. */
 const ask = (text: string) => new Promise<boolean>((done) => {
@@ -20,7 +25,7 @@ const ask = (text: string) => new Promise<boolean>((done) => {
 });
 document.getElementById("ask-yes")!.addEventListener("click", () => (document.getElementById("ask-box") as HTMLDialogElement).close("yes"));
 document.getElementById("ask-no")!.addEventListener("click", () => (document.getElementById("ask-box") as HTMLDialogElement).close("no"));
-void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#rest-after option, #archive-after option, #restore-mode option, #diff-since option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
+void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#rest-after option, #archive-after option, #restore-mode option, #diff-since option, #auto-color option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 type Status = { planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; lastSnapshot: number | null; lastFileAt: number | null; sessions: number; persisted: boolean; plan: "free" | "pro"; every: number; limits: { freeAutoSnapshots: number; proAutoDays: number } };
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
@@ -566,9 +571,21 @@ $<HTMLInputElement>("insights-on").addEventListener("change", async (e) => {
 });
 const SECTION: Record<string, string> = { "#h-diff-a": "diff", "#h-tidy-a": "tidy", "#sessions": "sessions", "#h-trash-a": "trash", "#h-find-a": "find", "#import": "import", "#h-file-a": "file", "#h-auto-a": "auto", "#pro": "pro", "#h-priv-a": "priv" };
 track("options_opened", { section: SECTION[location.hash] });
+// v2.7 review: after "Save & close" this page opens with what happened at the top, and one button to undo it
+{
+  const m = /^#saved=([\w-]{1,64})$/.exec(location.hash);
+  if (m) {
+    const id = m[1]!; const box = $("just-saved"), b = $<HTMLButtonElement>("just-reopen");
+    box.hidden = false; history.replaceState(null, "", "#sessions");
+    b.addEventListener("click", async () => {
+      b.disabled = true; const r = await send<{ tabs: number }>({ type: "restore", id, scope: "here" });
+      if (r.ok) box.hidden = true; else { b.disabled = false; b.textContent = err(r.error); }
+    });
+  }
+}
 
 // v0.6 language: Auto follows the browser; a choice is remembered and the pages reload in it
-void browser.storage.local.get("lang").then(({ lang }) => { $<HTMLSelectElement>("lang").value = typeof lang === "string" && ["en", "ro", "es", "de", "fr", "pt", "hi"].includes(lang) ? lang : "auto"; });
+void browser.storage.local.get("lang").then(({ lang }) => { $<HTMLSelectElement>("lang").value = typeof lang === "string" && ["en", "ro", "es", "de", "fr", "pt", "hi", "ja", "ru", "id", "it", "tr", "pl"].includes(lang) ? lang : "auto"; });
 $<HTMLSelectElement>("lang").addEventListener("change", async (e) => { await browser.storage.local.set({ lang: (e.target as HTMLSelectElement).value }); location.reload(); });
 
 // v2.6 delete your data: everything to Recently deleted first (7 days to undo), and a way to empty it now.
@@ -583,3 +600,130 @@ $("trash-empty").addEventListener("click", async () => {
   const r = await send<{ n: number }>({ type: "trash-empty" }); if (!r.ok) return;
   await drawTrash();
 });
+
+// ---- v2.7 share and invite, schedules, starter packs
+{
+  const msg = (id: string, text: string, good = true) => { const p = $(id); p.textContent = text; p.classList.toggle("warn", !good); };
+  // open a link a friend sent: shown in our preview page, where nothing opens until the person taps
+  const go = async () => {
+    const v = $<HTMLInputElement>("share-in").value.trim();
+    if (!v) { msg("share-in-msg", "Paste the link your friend sent first.", false); return; }
+    try { const sh = await decodeShare(v); void browser.tabs.create({ url: `${browser.runtime.getURL("/share.html" as "/options.html")}#${sh.link}` }); msg("share-in-msg", `Opened a preview of ${plural(sh.tabs, "tab")}. Nothing opens until you choose.`); $<HTMLInputElement>("share-in").value = ""; }
+    catch { msg("share-in-msg", "That isn't a working Tab Lifeboat link. Check that you copied all of it.", false); }
+  };
+  $("share-go").addEventListener("click", () => void go());
+  $<HTMLInputElement>("share-in").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); void go(); } });
+
+  void (async () => {
+    const r = await send<{ code: string; invitedBy: string | null }>({ type: "refer-status" });
+    if (!r.ok) { $("my-code").textContent = "not ready yet, reopen this page"; return; }
+    $("my-code").textContent = r.code;
+    const NAMES: Record<string, string> = { whatsapp: "WhatsApp", telegram: "Telegram", email: "Email", x: "X" };
+    const box = $("invite-targets");
+    for (const t of ["whatsapp", "telegram", "email", "x"] as Target[]) {
+      const a = document.createElement("a"); a.className = `share-btn share-${t}`; a.textContent = NAMES[t]!; a.target = "_blank"; a.rel = "noopener noreferrer"; a.referrerPolicy = "no-referrer";
+      a.href = targetUrl(t, inviteUrl(r.code), inviteText(r.code), "Try Tab Lifeboat"); a.onclick = () => track("invite_sent", { to: t }); box.append(a);
+    }
+    const copy = document.createElement("button"); copy.type = "button"; copy.className = "share-btn"; copy.textContent = "Copy invite";
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(`${inviteText(r.code)} ${inviteUrl(r.code)}`); msg("refer-msg", "Invite copied. Paste it in any chat."); track("invite_sent", { to: "copy" }); } catch { msg("refer-msg", `Couldn't copy. Your code is ${r.code}.`, false); } };
+    box.append(copy);
+    if (r.invitedBy) { msg("invite-msg", `You joined with the code ${r.invitedBy}. Thank you!`); $<HTMLButtonElement>("invite-go").disabled = true; }
+  })();
+  $("refer-claim").addEventListener("click", async () => {
+    const b = $<HTMLButtonElement>("refer-claim"); b.disabled = true; msg("refer-msg", "Checking…");
+    const r = await send<{ state: string; added: number; pending: number }>({ type: "refer-claim" }); b.disabled = false;
+    if (!r.ok) { msg("refer-msg", err(r.error), false); return; }
+    if (r.state === "soon") msg("refer-msg", "Rewards start when Pro goes on sale. Your invites still count.");
+    else if (r.state === "ready") { msg("refer-msg", `${plural(r.added, "month")} of Pro added. Thank you for spreading the word!`); void refresh(); void drawKey(); }
+    else msg("refer-msg", r.pending ? `${plural(r.pending, "friend")} bought Pro. Your reward arrives 14 days after their payment.` : "No rewards yet. When a friend you invited buys Pro, you get a month of Pro free.");
+  });
+  const useCode = async () => {
+    const r = await send<{ days: number; error?: string }>({ type: "invite-use", name: $<HTMLInputElement>("invite-in").value });
+    if (!r.ok) { msg("invite-msg", INVITE_ERRORS[r.error ?? "bad"] ?? err(r.error), false); return; }
+    msg("invite-msg", `Done: ${plural(r.days, "extra day")} of Pro added. Enjoy!`); $<HTMLButtonElement>("invite-go").disabled = true; void refresh();
+  };
+  $("invite-go").addEventListener("click", () => void useCode());
+  $<HTMLInputElement>("invite-in").addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); void useCode(); } });
+
+  // schedules
+  const drawSchedules = async () => {
+    const [r, list] = await Promise.all([send<{ schedules: Schedule[]; max: number }>({ type: "schedule-list" }), send<{ sessions: Row[] }>({ type: "list" })]);
+    const sel = $<HTMLSelectElement>("sched-session"); const keep = sel.value;
+    sel.replaceChildren(new Option(translate("Pick a saved session…", LANG), ""), ...(list.sessions ?? []).filter((x) => x.kind !== "auto").map((x) => new Option(`${x.name} (${plural(x.tabs, "tab")})`, x.id)));
+    sel.value = keep;
+    const ul = $("sched-list"); ul.replaceChildren();
+    if (!r.ok || !r.schedules.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "No schedules yet."; ul.append(li); return; }
+    for (const s of r.schedules) {
+      const li = document.createElement("li"); li.className = "sched";
+      const t = document.createElement("span"); t.className = "sched-text"; const b = document.createElement("b"); b.textContent = s.name; b.setAttribute("translate", "no");
+      t.append(b, document.createTextNode(` · ${describeSchedule(s)}`));
+      const del = document.createElement("button"); del.type = "button"; del.className = "danger"; del.textContent = "Remove"; del.setAttribute("aria-label", `Remove the schedule for ${s.name}`);
+      del.onclick = async () => { if (!(await ask(`Remove the schedule for "${s.name}"? The saved session stays.`))) return; await send({ type: "schedule-delete", id: s.id }); msg("sched-msg", "Schedule removed. The saved session is still there."); void drawSchedules(); };
+      li.append(t, del); ul.append(li);
+    }
+  };
+  $("sched-form").addEventListener("submit", async (e) => {
+    e.preventDefault(); const b = $<HTMLButtonElement>("sched-save"); if (b.disabled) return; b.disabled = true;
+    const days = [...document.querySelectorAll<HTMLInputElement>("#sched-form .days input:checked")].map((x) => Number(x.value));
+    const r = await send<{ schedule: Schedule }>({ type: "schedule-set", text: JSON.stringify({ sessionId: $<HTMLSelectElement>("sched-session").value, days, at: $<HTMLInputElement>("sched-at").value, closeAt: $<HTMLInputElement>("sched-close").value || undefined }) });
+    b.disabled = false;
+    if (!r.ok) { msg("sched-msg", err(r.error), false); return; }
+    msg("sched-msg", `Scheduled: ${r.schedule.name}, ${describeSchedule(r.schedule)}. Keep the browser running at that time.`); track("schedule_added", { days: days.length, close: !!r.schedule.closeAt });
+    void drawSchedules();
+  });
+  void drawSchedules();
+
+  // starter packs
+  const ul = $("packs");
+  for (const p of PACKS) {
+    const li = document.createElement("li"); li.className = `pack pack-${p.color}`;
+    const h = document.createElement("b"); h.textContent = p.title; const about = document.createElement("span"); about.className = "hint"; about.textContent = `${p.about} · ${plural(p.tabs.length, "tab")}`;
+    const add = document.createElement("button"); add.type = "button"; add.textContent = "Add"; add.setAttribute("aria-label", `Add the starter pack ${p.title}`);
+    const open = document.createElement("button"); open.type = "button"; open.className = "secondary"; open.textContent = "Add and open"; open.setAttribute("aria-label", `Add and open the starter pack ${p.title}`);
+    const run = async (scope: string, b: HTMLButtonElement) => {
+      b.disabled = true; const r = await send({ type: "pack-add", id: p.id, scope }); b.disabled = false;
+      msg("packs-msg", r.ok ? `Added “${p.title}” to your saved sessions${scope === "open" ? " and opened it as a tab group" : ""}. Share it from there.` : err(r.error), r.ok);
+      if (r.ok) { track("pack_added", { pack: p.id, open: scope === "open" }); void drawSchedules(); void refresh(); }
+    };
+    add.onclick = () => void run("", add); open.onclick = () => void run("open", open);
+    const row = document.createElement("span"); row.className = "pack-row"; row.append(add, open);
+    li.append(h, about, row); ul.append(li);
+  }
+}
+
+// ---- v2.7 auto-group rules (idea from loilo/auto-group-tabs, MIT; our own code)
+{
+  let rules: GroupRule[] = [], on = false;
+  const say = (text: string, good = true) => { const p = $("auto-msg"); p.textContent = text; p.classList.toggle("warn", !good); };
+  const save = async (next: GroupRule[], nextOn: boolean) => {
+    const r = await send<{ rules: GroupRule[]; on: boolean }>({ type: "autogroup-set", text: JSON.stringify({ rules: next, on: nextOn }) });
+    if (!r.ok) { say(err(r.error), false); return false; }
+    rules = r.rules; on = r.on; draw(); return true;
+  };
+  const draw = () => {
+    $<HTMLInputElement>("auto-on").checked = on;
+    const ul = $("auto-list"); ul.replaceChildren();
+    if (!rules.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "No rules yet."; ul.append(li); return; }
+    for (const r of rules) {
+      const li = document.createElement("li"); li.className = "sched";
+      const t = document.createElement("span"); t.className = "sched-text";
+      const b = document.createElement("b"); b.textContent = r.title; b.setAttribute("translate", "no");
+      const sites = document.createElement("span"); sites.textContent = ` · ${r.sites.join(", ")}`; sites.setAttribute("translate", "no");
+      t.append(b, sites);
+      const del = document.createElement("button"); del.type = "button"; del.className = "danger"; del.textContent = "Remove"; del.setAttribute("aria-label", `Remove the rule ${r.title}`);
+      del.onclick = async () => { if (await save(rules.filter((x) => x.id !== r.id), on)) say("Rule removed. Tabs already grouped stay as they are."); };
+      li.append(t, del); ul.append(li);
+    }
+  };
+  $<HTMLInputElement>("auto-on").addEventListener("change", async (e) => {
+    const want = (e.target as HTMLInputElement).checked;
+    if (await save(rules, want)) say(want ? (rules.length ? "On: new tabs from these sites join their group." : "On. Add a rule below.") : "Off: new tabs stay where they open.");
+  });
+  $("auto-form").addEventListener("submit", async (e) => {
+    e.preventDefault(); const b = $<HTMLButtonElement>("auto-add"); if (b.disabled) return; b.disabled = true;
+    const next = [...rules, { id: "", title: $<HTMLInputElement>("auto-title").value, color: $<HTMLSelectElement>("auto-color").value as GroupRule["color"], sites: $<HTMLInputElement>("auto-sites").value.split(",") }];
+    const ok = await save(next, on || !rules.length); b.disabled = false;
+    if (ok) { say(on ? "Rule added. New tabs from those sites join the group." : "Rule added."); $<HTMLInputElement>("auto-title").value = ""; $<HTMLInputElement>("auto-sites").value = ""; track("autogroup_added", { sites: next[next.length - 1]!.sites.length }); }
+  });
+  void (async () => { const r = await send<{ rules: GroupRule[]; on: boolean }>({ type: "autogroup-list" }); if (r.ok) { rules = r.rules; on = r.on; draw(); } })();
+}

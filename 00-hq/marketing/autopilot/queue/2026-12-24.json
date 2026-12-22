@@ -12,16 +12,22 @@
     "telegram"
    ],
    "due": "2026-12-24T03:00:00+00:00",
-   "text": "పరీక్షల కోసం ఎంత చదివారు తెలియదా?\n\nచదవాల్సిన అంశాలు రాయండి. రోజువారీ లక్ష్యాన్ని నిర్ణయించండి. పురోగతిని చూడండి.\n\nKalpa Kits ఉచిత పరీక్ష అధ్యయన ట్రాకర్ అందిస్తుంది. ఇది తెలుగు, ఇంగ్లీష్, హిందీలో పనిచేస్తుంది.\n\nDon't know how much you've studied for your exams?\n\nList the topics you need to study. Set a daily goal. Check your progress.\n\nKalpa Kits offers a free exam study tracker. It works in Telugu, English and Hindi.\n\n#Hyderabad #ExamPrep #KalpaKits\nhttps://kalpalabs.dpdns.org/kits/app/",
+   "text": "హైదరాబాద్‌లో పరీక్షల కోసం చదవడం కష్టంగా ఉందా?\n\n1. మీ సిలబస్‌ను చిన్న భాగాలుగా విభజించండి.\n2. ప్రతిరోజూ ఒక నిర్దిష్ట సమయం కేటాయించండి.\n3. Kalpa Kits ట్రాకర్‌తో మీ పురోగతిని గుర్తించండి.\n\nఇది తెలుగు, ఇంగ్లీష్, హిందీలో లభిస్తుంది.\n\nStruggling to keep up with exam prep in Hyderabad?\n\n1. Break your syllabus into small daily topics.\n2. Set aside a fixed time to study each day.\n3. Use the Kalpa Kits tracker to mark what you finish.\n\nIt is available in Telugu, English, and Hindi.\n\n#Hyderabad #ExamPrep #StudyTracker\nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
    "problems": [
-    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+    "legal: 1. P0 · L1 · MISSING: Legal name, address, email, phone in footer · Rule: E-Commerce rules require platform identity on the website/app · Fix: Ensure the website linked has full identity disclosures. (Checked against SITE-WIDE block: no site-wide identity block present in the post itself, but linked URL must comply)."
    ],
-   "status": "rejected_by_lint",
-   "tries": 2,
+   "status": "legal_hold",
+   "tries": 3,
    "results": {},
    "card": null,
-   "made_at": "2026-12-22T07:01:29.393795+00:00"
+   "made_at": "2026-12-22T19:37:01.272433+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.5-flash-lite",
+    "state": "blocked",
+    "notes": "1. P0 · L1 · MISSING: Legal name, address, email, phone in footer · Rule: E-Commerce rules require platform identity on the website/app · Fix: Ensure the website linked has full identity disclosures. (Checked against SITE-WIDE block: no site-wide identity block present in the post itself, but linked URL must comply)."
+   }
   },
   {
    "id": "20261224-tg-evening",

@@ -109,6 +109,22 @@ t3 = C.run(root, {}, post, max_judge=8, at=AT, dry=True)
 t("no model key: drafts wait, nothing is guessed", t3["done"] == 0 and t3["waiting"] == 2)
 t("judge answers parse", C.parse_judge("**VERDICT:** accept\nREASON: fine") == (None, "fine") or C.parse_judge("VERDICT: accept\nREASON: fine") == ("ACCEPT", "fine"))
 
+# 22 Dec 2026: backup judges with their own free quotas; never the writer's family; one all-refused draft ends the run's judging
+jm = [m[2] for m in C.judge_models("gemini-3.8-flash")]
+t("backup judges added, none from the writer's family", "qwen/qwen3.8-27b" in jm and not any("gemma" in m or "gemini" in m for m in jm))
+t("old drafts with no writer get the review route plus the backups", [m[2] for m in C.judge_models("")][:4] == [m[2] for m in C.runner.ROUTES["review"]][:4]
+  and "gemma-4-26b-a4b-it" in [m[2] for m in C.judge_models("")])
+for i in ("Z1", "Z2", "Z3"):
+    q4 = [{"id": i, "world": "b2", "status": "review", "title": "Research notes", "output": draft(i, "Notes from the files."), "created": "2026-12-20"}]
+    json.dump(json.load(open(os.path.join(root, "00-hq/tasks/b2.json"))) + q4 if os.path.exists(os.path.join(root, "00-hq/tasks/b2.json")) else q4,
+              open(os.path.join(root, "00-hq/tasks/b2.json"), "w"))
+refused = []
+def post429(url, hdr, pay):
+    refused.append(pay["model"])
+    raise C.runner.urllib.error.HTTPError(url, 429, "Too Many Requests", {}, None)
+t5 = C.run(root, {"GROQ_API_KEY": "k", "KL_RETRY_WAIT": "0"}, post429, max_judge=8, at=AT, dry=True)
+t("when every free model refuses, the run stops judging after that draft", t5["judge_calls"] == 1 and t5["waiting"] >= 3)
+
 shutil.rmtree(root)
 print(f"closer: {ok} checks passed" if not fail else f"closer: {fail} FAILED")
 sys.exit(1 if fail else 0)

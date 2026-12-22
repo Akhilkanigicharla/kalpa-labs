@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kalpalabs.dpdns.org/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kalpalabs.dpdns.org/privacy</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/privacy</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/reviews-policy</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/tgpsc-group2/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/tgpsc-group3/</loc><lastmod>2026-12-17</lastmod></url>
@@ -9,6 +10,7 @@
   <url><loc>https://kalpalabs.dpdns.org/kits/ssc-cgl/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/upsc-cse-2027/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/tax-sip-2026-27/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/botbhai/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/botbhai/add-ons/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/botbhai/add-ons/starter-pack/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/botbhai/add-ons/win-back/</loc><lastmod>2026-12-11</lastmod></url>
@@ -31,6 +33,7 @@
   <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/privacy</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/terms</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/compare</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/privacy-ro</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

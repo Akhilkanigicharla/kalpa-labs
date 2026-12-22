@@ -108,8 +108,26 @@ def parse_judge(text):
     return (m.group(1).upper() if m else None), (r.group(1).strip()[:240] if r else "")
 
 
+# 22 Dec 2026: the editor ran on the review route alone (Nemotron, Groq gpt-oss-120b, Gemini 3.8 Flash, Cloudflare). With
+# OpenRouter's 50 a day spent, Groq answering 429, Flash at its 20 a day and the Cloudflare token refused (401), 12 judge
+# calls closed 2 drafts and 122 waited. These answered on our keys on 18 Dec (PR 117 probe) and have their own free quotas,
+# so they back the list up. The writer's family is still never its own judge.
+EDITOR_BACKUP = [(runner.GQ, runner.GQ_URL, "qwen/qwen3.8-27b"), (runner.GM, runner.GM_URL, "gemma-4-31b-it"),
+                 (runner.GM, runner.GM_URL, "gemma-4-26b-a4b-it"), (runner.GM, runner.GM_URL, "gemini-3.5-flash-lite"),
+                 (runner.OR, runner.OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
+                 # Cloudflare Workers AI free tier (10,000 neurons a day, resets 00:00 UTC; developers.cloudflare.com/workers-ai/
+                 # platform/pricing, checked 22 Dec 2026): GLM 4.7 Flash (Zhipu, a Chinese open model) and gpt-oss-20b.
+                 (runner.CF, runner.CF_URL, "@cf/zai-org/glm-4.7-flash"), (runner.CF, runner.CF_URL, "@cf/openai/gpt-oss-20b")]
+
+
+def judge_models(writer=""):
+    base = runner.judges_for(writer) if writer else runner.ROUTES["review"]
+    fam, have = runner.family(writer) if writer else None, {m[2] for m in base}
+    return list(base) + [m for m in EDITOR_BACKUP if m[2] not in have and runner.family(m[2]) != fam]
+
+
 def judge(t, body, env, post):
-    models = runner.judges_for(t.get("model") or "") if t.get("model") else runner.ROUTES["review"]
+    models = judge_models(t.get("model") or "")
     msg = JUDGE.format(title=t.get("title", "")[:200], details=t.get("details", "")[:1200], draft=body[:9000])
     text, model = runner.call(models, [{"role": "system", "content": runner.RULES}, {"role": "user", "content": msg}], env, post)
     verdict, reason = parse_judge(text)
@@ -150,7 +168,7 @@ def decide(t, q, legal_q, root, at, env, post, budget):
         return "rejected", f"free editor dropped ({model}): {reason}", True
     if verdict == "FIX":
         return "fix", f"free editor ({model}): {reason}", True
-    return None, "no free model answered", True
+    return None, "no free model answered", "none"
 
 
 def apply(t, status, note, at):
@@ -172,14 +190,18 @@ def run(root=ROOT, env=None, post=runner.http_post, max_judge=8, dry=False, at=N
     env, at = env or {}, at or now()
     legal_path = os.path.join(root, "00-hq/tasks/legal.json")
     legal_q = load(legal_path, [])
-    tally, budget, closed_ids = {"done": 0, "rejected": 0, "todo": 0, "waiting": 0}, max_judge, {}
+    tally, budget, closed_ids, calls = {"done": 0, "rejected": 0, "todo": 0, "waiting": 0}, max_judge, {}, 0
     for w in WORLDS:
         path = os.path.join(root, "00-hq/tasks", w + ".json")
         q = load(path, [])
         changed = False
         for t in sorted((x for x in q if x.get("status") == "review"), key=lambda x: str(x.get("updated") or x.get("created") or "")):
             status, note, used = decide(t, q, legal_q, root, at, env, post, budget)
-            budget -= used
+            calls += bool(used)
+            if used == "none":   # every free model refused: the rest of this run would only wait on the same 429s
+                budget = 0
+            else:
+                budget -= used
             if status is None:
                 tally["waiting"] += 1
                 continue
@@ -208,7 +230,7 @@ def run(root=ROOT, env=None, post=runner.http_post, max_judge=8, dry=False, at=N
     if lchanged and not dry:
         save(legal_path, legal_q)
     tally["legal_closed"] = lchanged
-    tally["judge_calls"] = max_judge - budget
+    tally["judge_calls"] = calls
     return tally
 
 

@@ -125,7 +125,8 @@ export const BANNER_DAYS = 3;
  *  (else the newest session of any kind). null when there is nothing worth restoring. */
 export function bannerSession(sessions: Session[], at: number): Session | null {
   const before = sessions.filter((s) => s.createdAt <= at && s.windows.some((w) => w.tabs.length)).sort((a, b) => b.createdAt - a.createdAt);
-  return before.find((s) => s.kind === "auto") ?? before[0] ?? null;
+  const whole = before.filter((s) => !s.closed);   // v2.7: a single closed window is not "your tabs before the restart"
+  return whole.find((s) => s.kind === "auto") ?? whole[0] ?? null;
 }
 
 /** "Open N anyway": only the pages the last restore of this same session skipped. Null when that memory is about
@@ -141,4 +142,12 @@ export function skippedPart(s: Session, mem: { id?: unknown; keys?: unknown } | 
 export function missingTabs(s: Session, openUrls: Iterable<string>): number {
   const open = new Set([...openUrls].map(sameKey));
   return s.windows.reduce((n, w) => n + w.tabs.filter((t) => restorable(t.url) && !open.has(sameKey(t.url))).length, 0);
+}
+
+/** v2.7 review: the first days are for the main job only. The usage-sharing question, the backup-file reminder and the
+ *  Pro trial line wait until the person has had Tab Lifeboat for QUIET_DAYS (a new user saw three asks and a warning on
+ *  their very first popup). An unknown install date counts as an old install (updates from before installedAt existed). */
+export const QUIET_DAYS = 3;
+export function quietStart(installedAt: number | null | undefined, now = Date.now()): boolean {
+  return typeof installedAt === "number" && installedAt > 0 && now - installedAt < QUIET_DAYS * 864e5;
 }

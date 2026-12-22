@@ -170,11 +170,11 @@
   "context_chars": 38000,
   "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T17:20:34Z",
+  "updated": "2026-12-22T17:55:34Z",
   "tries": 1,
   "output": "00-hq/knowledge/K037.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable"
  },
  {
   "id": "K049",
@@ -1385,7 +1385,7 @@
   ],
   "output": "00-hq/knowledge/K313.md",
   "min_items": 25,
-  "updated": "2026-12-22T17:22:19Z",
+  "updated": "2026-12-22T17:57:20Z",
   "tries": 2,
   "editor_fix": 1,
   "last_error": "no model answered"

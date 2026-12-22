@@ -26,6 +26,12 @@ Not deployed: waits for Akhil's "go".
 - `npm test`: jsdom tests of every page against `test/fake-api.js`, an in-memory stand-in for the API.
 - `npm run test:browser`: Chromium at 390 px, light + dark (needs `playwright`); screenshots in `test-results/`, uploaded by
   `.github/workflows/pinveil.yml` as the `pinveil-screenshots` artifact.
+- Local dev: `node dev/server.mjs` (after `cd 00-hq/site && npm ci --ignore-scripts`) runs the real API handler with an
+  in-memory store and a fake secret at http://localhost:4000/pinveil/, and the sample kiosk `examples/shop` at
+  http://localhost:4100/ (customer `cust_42`, PIN `4821`). Nothing is deployed or sent out.
+- `npm run test:e2e`: end-to-end proof on that dev server, desktop 1280x800 and phone 390x844 with video: Shuffle, Earphones,
+  Phone Veil (a second context scans the QR), 6 wrong PINs, replayed tap, tampered page, no digits in the kiosk DOM, and the
+  dashboard with a virtual passkey. Uploaded as the `pinveil-e2e` artifact (14 days).
 - Kalpa checks: `python3 00-hq/tools/eng_check.py`, `python3 00-hq/tools/launch20.py`, `node 00-hq/design/polishcheck.mjs`,
-  `python3 00-hq/site/tests/test_seo.py 08-microapps/pinveil https://pinveil.netlify.app/ --private=phone.html,dashboard/index.html`,
+  `python3 00-hq/site/tests/test_seo.py 08-microapps/pinveil https://pinveil.netlify.app/ --private=phone.html,dashboard/index.html,examples/shop/public/index.html`,
   `python3 00-hq/tools/tap_sync.py`.

@@ -14,6 +14,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import memory  # noqa: E402  A171 lesson memory
 import facts_check  # noqa: E402  A479 claim check in code before Vigil
 import team_checks  # noqa: E402  A491 legal quotes, advisory sources + maths checked in code before Vigil
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org"))
+import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
 
@@ -79,22 +81,22 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # gpt-oss-120b 62.4 (cards). So reasoning starts on Qwen (also keeps OpenRouter's 50 a day for legal and advice), code keeps
     # Nemotron first and Qwen second. Evidence and limits: 00-hq/research/agent-quality-2026-12-22.md (most scores vendor-reported).
     "code": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG, LOCAL],
+             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "reasoning": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GM, GM_URL, "gemini-3.8-flash"),
-                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG, LOCAL],
+                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     # 18 Dec 2026 (marketing swarm research, 00-hq/marketing/swarm/research/free-models-2026-12-18.md): Gemma 4 31B scored
     # Telugu 61.4% / Hindi 66.9% on IndicQuest v2 vs Sarvam 30B 37.6% / 38.6%; no Telugu score was found for Qwen 3.8, so
     # Gemini 3.8 Flash (strongest free writer) and Gemma 4 31B now come first. Telugu still gets a native-speaker read.
     "indic": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-              (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"), (GQ, GQ_URL, "openai/gpt-oss-120b"), SN_GEMMA, LOCAL],
+              (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "copy": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-             (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_GEMMA, LOCAL],
+             (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "review": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 30), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-               (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG, LOCAL],
+               (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "extract": [(GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "openai/gpt-oss-20b"),
-                (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10), (CF, CF_URL, "@cf/openai/gpt-oss-20b"), SN_BIG, LOCAL],
+                (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10), (CF, CF_URL, "@cf/openai/gpt-oss-20b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "long": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
-             (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG, LOCAL],  # Groq free = 8k tokens/min: too small for 30k+ characters
+             (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],  # Groq free = 8k tokens/min: too small for 30k+ characters
     # A491 (13 Dec 2026, Akhil: legal + advisory teams; "OpenRouter first, including Chinese open models and Google's free
     # models"). Checked 12-13 Dec (00-hq/research/agent-patterns-2026-12-13.md): OpenRouter's free list has no Chinese model
     # today, so Qwen 3.8 (Groq) and GLM 4.7 Flash (Cloudflare) are the Chinese open models in the chain. Legal = careful long
@@ -103,10 +105,10 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # 8k tokens/min), so Gemini comes before Groq here; Groq stays for the shorter jobs.
     "legal": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
               (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 22 Dec: flash-lite wrote 6 of 9 weak legal reviews
-              (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG, LOCAL],
+              (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
                (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG, LOCAL],
+               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     # Marketing team v3 (Akhil, 18 Dec 2026: "best AI marketing team in the world ... use open source best model"): every
     # marketing agent gets its own best-first free list, spread over 4 providers so one quota running out never stops the team.
     # Evidence (00-hq/marketing/swarm/research/team-v3-2026-12-18.md, checked 18 Dec): Gemini 4 Hydrogen on the Gemini free tier
@@ -119,28 +121,28 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # to the next model, so Gemma 4 26B (Gemini API) now backs up Gemma 4 31B, and GLM-5.3 (429 twice) is never first: each
     # failed OpenRouter call still counts toward its 50 a day.
     "mkt_research": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
-                     (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), SN_BIG, LOCAL],
+                     (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "mkt_plan": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GM, GM_URL, "gemini-3.5-flash-lite"),
-                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG, LOCAL],
+                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "mkt_hooks": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-                  (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA, LOCAL],
+                  (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "mkt_copy": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20),
-                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA, LOCAL],
+                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "mkt_script": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20),
-                   (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA, LOCAL],
+                   (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "mkt_reel": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"),
-                 (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA, LOCAL],
+                 (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "mkt_image": [(GQ, GQ_URL, "openai/gpt-oss-20b"), (GM, GM_URL, "gemma-4-26b-a4b-it"),
-                  (OR, OR_URL, "nvidia/nemotron-3.5-lightning:free", 10), (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA, LOCAL],
+                  (OR, OR_URL, "nvidia/nemotron-3.5-lightning:free", 10), (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "mkt_outreach": [(GQ, GQ_URL, "openai/gpt-oss-120b"), (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemma-4-31b-it"),
-                     (GM, GM_URL, "gemini-3.5-flash-lite"), SN_BIG, LOCAL],
+                     (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "telugu": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20),
-               (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), SN_GEMMA, LOCAL],
+               (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "hindi": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
-              (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA, LOCAL],
+              (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     # Setu reads Telugu/Hindi written by Google models, so its list holds no Google model (judges favour their own family).
     "mkt_check": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-                  (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), SN_BIG, LOCAL],
+                  (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
 }
 # A491: what the judge must hold each team to (rubric added to Vigil's prompt for that kind).
 JUDGE_NOTES = {
@@ -171,6 +173,9 @@ def task_kind(task):
     """code | reasoning | indic | copy | review | extract | long: the explicit "kind" field wins, else read from owner/playbook/title."""
     if task.get("kind") in ROUTES:
         return task["kind"]
+    role = org_role(task, by_owner=False)  # A530: a task with an explicit role writes with that role's route
+    if role and role["kind"] in ROUTES:
+        return role["kind"]
     text = f"{task.get('title', '')} {task.get('details', '')}".lower()
     owner, play = task.get("owner", ""), task.get("playbook") or ""
     if int(task.get("context_chars") or 0) > 20000:
@@ -192,6 +197,21 @@ def task_kind(task):
             re.search(r"\b(plan|strategy|pricing|forecast|analysis|compare|decide|decision|risk)\b", text):
         return "reasoning"
     return "copy"
+
+
+def org_role(task, by_owner=True):
+    """A530: the task's specialist role. An explicit "role" field always counts. A role found only from the owner's name
+    (Vidhi, Kavi, ...) counts only when the work is that role's kind, so Kavi fixing a .js bug is not judged as an Instagram post."""
+    try:
+        role = org.role_for(task)
+    except Exception as e:  # a broken roles.json never stops an agent
+        print(f"org roles skipped: {e}", file=sys.stderr)
+        return None
+    if not role or task.get("role") == role["id"]:
+        return role
+    if not by_owner:
+        return None
+    return role if task_kind(task) == role["kind"] else None
 
 
 def models_for(task):
@@ -239,6 +259,10 @@ def now():
 # openrouter.ai/docs/api/reference/limits: 50 requests/day across all :free models while under $10 credits bought.
 # Gemini and Cloudflare are counted but not capped here (caps unverified).
 CAP_MODEL = {"GROQ_API_KEY": 1000}
+# A530: Gemma 4 on the Gemini API key has its own free limits per model (30 RPM, 14.4K requests a day each per
+# freeinference.dev, 22 Dec 2026; Google only shows them signed in at aistudio.google.com/rate-limit) and gemini-3.6-flash has its
+# own quota too ("Rate limits are applied per project", per model: ai.google.dev/gemini-api/docs/rate-limits). Both now sit before
+# SambaNova in every route. More keys or projects do not add quota and would go against Google APIs Terms 2d, so we use one.
 CAP_MODEL_ID = {"gemini-3.8-flash": 20, "gpt-oss-120b": 20, "gemma-4-31B-it": 20}  # A529: SambaNova free = 20 a day per model  # Google publishes no free numbers; 20/day is what developers report (aifreeapi, activepieces, Dec 2026)
 CAP_PROVIDER = {"OPENROUTER_API_KEY": 50}
 USAGE = {}  # {"date", "calls": {"KEY|model": n} made by this world today, "base": same for other worlds, "spent": [KEY]}
@@ -507,10 +531,19 @@ def playbook(name, root=ROOT):
     return ""
 
 
-def pick(queue, n):
+def work_weights(root=ROOT):
+    """A530: org/performance.json work weights (top-rated roles get their tasks first within the same priority)."""
+    try:
+        return json.load(open(os.path.join(root, "00-hq/agents/org/performance.json"), encoding="utf-8")).get("work_weight", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def pick(queue, n, weights=None):
     order = {"P0": 0, "P1": 1, "P2": 2}
+    weights = work_weights() if weights is None else weights
     todo = [t for t in queue if t.get("status") == "todo"]
-    todo.sort(key=lambda t: (order.get(t.get("priority"), 3), t.get("created", "")))
+    todo.sort(key=lambda t: (order.get(t.get("priority"), 3), -weights.get((org_role(t) or {}).get("id", ""), 1.0), t.get("created", "")))
     return todo[:n]
 
 
@@ -560,9 +593,12 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
     (eval_revise.py compares). draft = (text, model) of a ready first draft (eval only): no writer call."""
     facts = company_facts(root)
     kind = task_kind(task)
+    role = org_role(task)
     skill = skill_core(kind, root)
-    who = (f"You are {task.get('owner', 'a Kalpa Labs agent')}, an agent of Kalpa Labs (Hyderabad, one founder, Akhil). "
-           f"Write the finished deliverable, ready to use, not a plan to make it.")
+    if role:  # A530: the specialist's own skill (job, method, the checklist its reviewer rejects on) comes before the craft skill
+        skill = (org.role_skill_core(role, root) + "\n\n" + skill).strip()
+    who = (f"You are {task.get('owner', 'a Kalpa Labs agent')}, " + (f"the {role['name']} of Kalpa Labs" if role else "an agent of Kalpa Labs")
+           + " (Hyderabad, one founder, Akhil). Write the finished deliverable, ready to use, not a plan to make it.")
     if CACHE_ORDER:  # the same words first in every agent's prompt, so the free hosts can cache them (see CACHE_ORDER)
         sys_msg = (f"{RULES}\n{style_rules(root)}\n" + (f"\nCOMPANY FACTS (locked by Akhil; they win over any other file):\n{facts}\n" if facts else "")
                    + f"\n{who}\n" + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "") + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
@@ -613,6 +649,10 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
     lint = facts_check.check(draft, seen_text, root, allowed=allowed, kind=kind)
     lint = (lint + [i for i in team_checks.check(kind, draft, seen_text, root, allowed)
                     if i not in lint])[:8]  # A491
+    gate = org.gate_check(role, draft)  # A530: the department gate's checks in code (0 tokens); these never go to a judge
+    if gate:
+        return {"draft": draft, "model": model, "kind": kind, "role": role["id"] if role else "", "lint": gate,
+                "verdict": "FIX:\n" + "\n".join(f"- {g}" for g in gate), "vmodel": "gate", "repaired": repaired}
     if lint and lint != task.get("lint_last"):  # A479: claims checked in code first; the same flags twice go to Vigil to judge
         return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": facts_check.as_fix(lint), "vmodel": "facts_check", "repaired": repaired}
     check = (f"You are Vigil, Kalpa Labs' fact and rules checker. {RULES}\nCheck the DRAFT for: invented facts not marked "
@@ -622,16 +662,17 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
              "rules = KALPA RULES kept). Second line: 'PASS' (only if every score is 3 or more) or 'FIX:' followed by at most 5 short bullet fixes."
              + (f"\nCOMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n" if CACHE_ORDER else "")
              + JUDGE_NOTES.get(kind, "")
+             + (org.gate_note(role) if role else "")
              + (f"\nA code check flagged these lines; judge whether each is a real problem: {'; '.join(lint)}" if lint else ""))
     verdict, vmodel = call(judges_for(model), [{"role": "system", "content": check},
                                           {"role": "user", "content": f"TASK: {task['title']}\n\n" + ("" if CACHE_ORDER else f"COMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\n") + f"REPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)
-    return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": verdict, "vmodel": vmodel, "repaired": repaired}
+    return {"draft": draft, "model": model, "kind": kind, "role": role["id"] if role else "", "lint": lint, "verdict": verdict, "vmodel": vmodel, "repaired": repaired}
 
 
 def draft_rank(result, scores):
     """A failed draft's rank: code-check failures rank below any judged draft (fewer flags = better); judged drafts by the sum
     of their four judge scores."""
-    if result.get("vmodel") in ("facts_check", "runner"):
+    if result.get("vmodel") in ("facts_check", "runner", "gate"):
         return -len(result.get("lint") or [1])
     return sum(scores.values()) if scores else 0
 
@@ -654,6 +695,8 @@ def apply(task, result, root=ROOT):
     task.pop("last_error", None)
     verdict, scores = parse_verdict(result["verdict"])
     task.update(kind=result.get("kind", task.get("kind", "")), model=result["model"], vmodel=result.get("vmodel") or "")
+    if result.get("role"):
+        task["role"] = result["role"]
     if scores:
         task["scores"] = scores
     if result.get("lint"):
@@ -671,7 +714,7 @@ def apply(task, result, root=ROOT):
             task.pop(k, None)
         return "review"
     task["tries"] = task.get("tries", 0) + 1
-    repeat = same_fix(task.get("vigil_notes"), verdict) and result.get("vmodel") != "facts_check"
+    repeat = same_fix(task.get("vigil_notes"), verdict) and result.get("vmodel") not in ("facts_check", "gate")
     task["vigil_notes"] = verdict[:1500]
     rank = draft_rank(result, scores)
     if rank >= task.get("best_rank", -99):  # Self-Refine keeps the best round, not the last: the next try edits this one

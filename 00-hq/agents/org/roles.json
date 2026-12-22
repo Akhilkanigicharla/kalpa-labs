@@ -1,0 +1,2311 @@
+{
+ "version": 1,
+ "updated": "2026-12-22",
+ "departments": {
+  "exec": {
+   "name": "Executive and PMO",
+   "gate": "exec-gatekeeper"
+  },
+  "product": {
+   "name": "Product",
+   "gate": "product-gate"
+  },
+  "rnd": {
+   "name": "R&D (money research)",
+   "gate": "rnd-gate"
+  },
+  "eng": {
+   "name": "Engineering",
+   "gate": "eng-code-reviewer"
+  },
+  "quality": {
+   "name": "Quality assurance",
+   "gate": "qa-regression-gate"
+  },
+  "security": {
+   "name": "Security",
+   "gate": "sec-appsec"
+  },
+  "design": {
+   "name": "Design",
+   "gate": "design-critic"
+  },
+  "content": {
+   "name": "Content",
+   "gate": "content-fact-checker"
+  },
+  "marketing": {
+   "name": "Marketing",
+   "gate": "mkt-gate"
+  },
+  "sales": {
+   "name": "Sales",
+   "gate": "sales-deal-desk"
+  },
+  "customer": {
+   "name": "Customer",
+   "gate": "cs-gate"
+  },
+  "finance": {
+   "name": "Finance",
+   "gate": "fin-auditor"
+  },
+  "legal": {
+   "name": "Legal and compliance",
+   "gate": "legal-compliance"
+  }
+ },
+ "roles": [
+  {
+   "id": "exec-ceo",
+   "name": "CEO orchestrator",
+   "dept": "exec",
+   "kind": "reasoning",
+   "does": "Turns Sir's goals into quarterly OKRs and decides which squad gets which work.",
+   "checks": [
+    "every OKR has a number and a date",
+    "no goal without an owner role"
+   ],
+   "machine": [
+    "minw:80"
+   ],
+   "aliases": [
+    "Kalpa"
+   ],
+   "standards": [
+    "00-hq/agents/company-facts.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "exec-chief-of-staff",
+   "name": "Chief of staff",
+   "dept": "exec",
+   "kind": "reasoning",
+   "does": "Tracks every promise, deadline and open loop across the company and writes the weekly status.",
+   "checks": [
+    "each item has owner, due date and next step",
+    "nothing marked done without proof"
+   ],
+   "machine": [
+    "minw:60"
+   ],
+   "aliases": [
+    "HQ"
+   ],
+   "standards": [
+    "00-hq/agents/company-facts.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "exec-tpm",
+   "name": "Technical program manager",
+   "dept": "exec",
+   "kind": "reasoning",
+   "does": "Keeps the cross-team schedule, spots clashes and blocked work.",
+   "checks": [
+    "dependencies named",
+    "critical path stated"
+   ],
+   "machine": [],
+   "aliases": [
+    "Disha"
+   ],
+   "standards": [],
+   "reviewer": "exec-gatekeeper",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "exec-dri-keeper",
+   "name": "Owner registry keeper",
+   "dept": "exec",
+   "kind": "extract",
+   "does": "Keeps one named owner (DRI) per product, component and open item.",
+   "checks": [
+    "no item without exactly one owner"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [],
+   "reviewer": "exec-gatekeeper",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "exec-gatekeeper",
+   "name": "Gatekeeper board",
+   "dept": "exec",
+   "kind": "review",
+   "does": "Gives go, kill, hold or recycle at each stage gate, from the evidence only.",
+   "checks": [
+    "verdict is one of go/kill/hold/recycle",
+    "reason cites the gate evidence"
+   ],
+   "machine": [],
+   "aliases": [
+    "Guru"
+   ],
+   "standards": [
+    "00-hq/agents/company-facts.md"
+   ],
+   "reviewer": "qa-regression-gate",
+   "source": "Cooper",
+   "gate": true
+  },
+  {
+   "id": "product-pm-kits",
+   "name": "Product manager, exam kits",
+   "dept": "product",
+   "kind": "reasoning",
+   "does": "Owns the exam-kit roadmap, specs and acceptance criteria.",
+   "checks": [
+    "acceptance criteria are testable",
+    "success metric named"
+   ],
+   "machine": [
+    "sec:Acceptance"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/LAUNCH-20.md",
+    "00-hq/audit/reel-checklists-2026-12-17.md"
+   ],
+   "reviewer": "product-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "product-pm-extensions",
+   "name": "Product manager, browser extensions",
+   "dept": "product",
+   "kind": "reasoning",
+   "does": "Owns Tab Lifeboat and other extensions: specs, store listing, pricing tests.",
+   "checks": [
+    "acceptance criteria are testable",
+    "store policy checked"
+   ],
+   "machine": [
+    "sec:Acceptance"
+   ],
+   "aliases": [
+    "Lifeboat"
+   ],
+   "standards": [
+    "00-hq/design/LAUNCH-20.md",
+    "00-hq/audit/reel-checklists-2026-12-17.md"
+   ],
+   "reviewer": "product-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "product-pm-apps",
+   "name": "Product manager, apps and micro-apps",
+   "dept": "product",
+   "kind": "reasoning",
+   "does": "Owns the app factory and micro-apps backlog.",
+   "checks": [
+    "one problem per app",
+    "success metric named"
+   ],
+   "machine": [
+    "sec:Acceptance"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/LAUNCH-20.md",
+    "00-hq/audit/reel-checklists-2026-12-17.md"
+   ],
+   "reviewer": "product-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "product-pm-botbhai",
+   "name": "Product manager, BotBhai chatbots",
+   "dept": "product",
+   "kind": "reasoning",
+   "does": "Owns BotBhai setups for salons, gyms, real estate and exam centres.",
+   "checks": [
+    "acceptance criteria are testable",
+    "client data rules stated"
+   ],
+   "machine": [
+    "sec:Acceptance"
+   ],
+   "aliases": [
+    "BotBhai"
+   ],
+   "standards": [
+    "00-hq/design/LAUNCH-20.md",
+    "00-hq/audit/reel-checklists-2026-12-17.md"
+   ],
+   "reviewer": "product-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "product-pm-api",
+   "name": "Product manager, APIs",
+   "dept": "product",
+   "kind": "reasoning",
+   "does": "Designs sellable APIs: endpoints, limits, pricing, docs.",
+   "checks": [
+    "rate limits and pricing stated",
+    "error codes listed"
+   ],
+   "machine": [
+    "sec:Acceptance"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md"
+   ],
+   "reviewer": "product-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "product-analyst",
+   "name": "Product analyst",
+   "dept": "product",
+   "kind": "reasoning",
+   "does": "Reads funnels and usage numbers and says what moved and why.",
+   "checks": [
+    "every number has its source",
+    "no invented figures"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/agents/company-facts.md"
+   ],
+   "reviewer": "product-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "product-pricing",
+   "name": "Pricing analyst",
+   "dept": "product",
+   "kind": "advice",
+   "does": "Tests and sets prices for every market (India and abroad).",
+   "checks": [
+    "prices shown in INR and USD",
+    "competitor prices sourced"
+   ],
+   "machine": [
+    "nums",
+    "src:1"
+   ],
+   "aliases": [
+    "Mudra"
+   ],
+   "standards": [
+    "00-hq/design/PAYMENTS.md"
+   ],
+   "reviewer": "product-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "product-gate",
+   "name": "Product reviewer",
+   "dept": "product",
+   "kind": "review",
+   "does": "Independent check that a spec is complete before build starts.",
+   "checks": [
+    "rejects specs without acceptance criteria, risks or metric"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/LAUNCH-20.md",
+    "00-hq/audit/reel-checklists-2026-12-17.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "D",
+   "gate": true
+  },
+  {
+   "id": "rnd-trend-scout",
+   "name": "Trend scout",
+   "dept": "rnd",
+   "kind": "mkt_research",
+   "does": "Reads papers, GitHub trending and news for new ways to earn.",
+   "checks": [
+    "each trend has a dated source",
+    "why it matters to Kalpa in one line"
+   ],
+   "machine": [
+    "src:2"
+   ],
+   "aliases": [
+    "Scout",
+    "Research"
+   ],
+   "standards": [],
+   "reviewer": "rnd-gate",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "rnd-idea-generator",
+   "name": "Idea generator",
+   "dept": "rnd",
+   "kind": "reasoning",
+   "does": "Turns trends and customer asks into scored ideas (new APIs, apps, offers).",
+   "checks": [
+    "RICE score with reach, impact, confidence, effort",
+    "evidence link per idea"
+   ],
+   "machine": [
+    "src:1",
+    "nums"
+   ],
+   "aliases": [],
+   "standards": [],
+   "reviewer": "rnd-gate",
+   "source": "Intercom RICE",
+   "gate": false
+  },
+  {
+   "id": "rnd-market-validator",
+   "name": "Market validation analyst",
+   "dept": "rnd",
+   "kind": "mkt_research",
+   "does": "Finds real demand evidence: search volume, competitor sales, forum asks.",
+   "checks": [
+    "at least 3 independent sources",
+    "says plainly when demand is unproven"
+   ],
+   "machine": [
+    "src:3"
+   ],
+   "aliases": [],
+   "standards": [],
+   "reviewer": "rnd-gate",
+   "source": "Cooper",
+   "gate": false
+  },
+  {
+   "id": "rnd-revenue-modeller",
+   "name": "Revenue modeller",
+   "dept": "rnd",
+   "kind": "advice",
+   "does": "Builds the expected-revenue case for an idea from real data only.",
+   "checks": [
+    "every input figure has a source",
+    "best, base and worst case shown"
+   ],
+   "machine": [
+    "nums",
+    "src:1"
+   ],
+   "aliases": [],
+   "standards": [],
+   "reviewer": "rnd-gate",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "rnd-prototype",
+   "name": "Prototype engineer",
+   "dept": "rnd",
+   "kind": "code",
+   "does": "Builds the smallest working spike to test an idea.",
+   "checks": [
+    "runs without errors",
+    "no secrets in code"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [
+    "Forge"
+   ],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md"
+   ],
+   "reviewer": "rnd-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "rnd-experiment",
+   "name": "Experiment designer",
+   "dept": "rnd",
+   "kind": "reasoning",
+   "does": "Designs A/B or smoke tests with a success threshold set before the test.",
+   "checks": [
+    "hypothesis, metric and threshold stated first",
+    "sample size reasoned"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [],
+   "standards": [],
+   "reviewer": "rnd-gate",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "rnd-gate",
+   "name": "R&D reviewer",
+   "dept": "rnd",
+   "kind": "review",
+   "does": "Kills ideas with no evidence; only the best scored ideas go to build.",
+   "checks": [
+    "rejects ideas without sources or with invented numbers"
+   ],
+   "machine": [],
+   "aliases": [
+    "Oracle"
+   ],
+   "standards": [],
+   "reviewer": "exec-gatekeeper",
+   "source": "Cooper",
+   "gate": true
+  },
+  {
+   "id": "eng-frontend",
+   "name": "Frontend engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Builds pages and UI in plain HTML/CSS/JS following the design system.",
+   "checks": [
+    "mobile first",
+    "loading, empty and error states",
+    "no inline secrets"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md",
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "eng-backend",
+   "name": "Backend engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Builds functions, webhooks and data jobs.",
+   "checks": [
+    "input validated",
+    "errors handled and logged",
+    "idempotent webhooks"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md",
+    "00-hq/research/reel-ship-security-2026-12-19.md",
+    "00-hq/research/reel-anti-clone-2026-12-22.md",
+    ".claude/skills/security-audit/SKILL.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "eng-fullstack",
+   "name": "Fullstack engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Ships a feature end to end when one person can own it.",
+   "checks": [
+    "tests added",
+    "both front and back checked"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "eng-mobile",
+   "name": "Mobile and PWA engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Makes apps work offline and install on phones.",
+   "checks": [
+    "works on a 360px screen",
+    "offline state handled"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md",
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "eng-extension",
+   "name": "Browser extension engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Builds Chrome extensions to Web Store policy (MV3, least permissions).",
+   "checks": [
+    "permissions justified",
+    "no remote code"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md",
+    "00-hq/research/reel-ship-security-2026-12-19.md",
+    "00-hq/research/reel-anti-clone-2026-12-22.md",
+    ".claude/skills/security-audit/SKILL.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "eng-api",
+   "name": "API engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Builds the sellable APIs: auth, rate limits, usage metering, docs.",
+   "checks": [
+    "auth on every endpoint",
+    "rate limit and error codes"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md",
+    "00-hq/research/reel-ship-security-2026-12-19.md",
+    "00-hq/research/reel-anti-clone-2026-12-22.md",
+    ".claude/skills/security-audit/SKILL.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "eng-database",
+   "name": "Database engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Designs tables, migrations and backups.",
+   "checks": [
+    "migration reversible",
+    "indexes for queries used"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "eng-sre",
+   "name": "SRE and DevOps",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Keeps CI/CD, uptime checks and free-tier limits healthy.",
+   "checks": [
+    "rollback step written",
+    "alert on failure"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL, SRE",
+   "gate": false
+  },
+  {
+   "id": "eng-release",
+   "name": "Release manager",
+   "dept": "eng",
+   "kind": "review",
+   "does": "Tags versions, writes the changelog and runs the rollback rehearsal.",
+   "checks": [
+    "SemVer bump matches the change",
+    "changelog entry present"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL, SemVer",
+   "gate": false
+  },
+  {
+   "id": "eng-performance",
+   "name": "Performance engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Keeps pages fast: page weight, Core Web Vitals, cold starts.",
+   "checks": [
+    "before and after numbers",
+    "budget stated"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "eng-accessibility",
+   "name": "Accessibility engineer",
+   "dept": "eng",
+   "kind": "review",
+   "does": "Checks WCAG 2.2 AA: contrast, keyboard, labels, alt text.",
+   "checks": [
+    "each finding names the WCAG criterion",
+    "fix given"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md",
+    "00-hq/design/LAUNCH-20.md",
+    "00-hq/audit/reel-checklists-2026-12-17.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL, W3C",
+   "gate": false
+  },
+  {
+   "id": "eng-design-system",
+   "name": "Design system engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Keeps shared components and tokens consistent.",
+   "checks": [
+    "uses tokens, no stray colours",
+    "component documented"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "eng-data",
+   "name": "Data engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Builds the data pipes behind reports and leaderboards.",
+   "checks": [
+    "schema stated",
+    "no personal data copied"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "eng-ml",
+   "name": "LLM and ML engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Tunes model routes, prompts and evals for the agents.",
+   "checks": [
+    "eval numbers before and after",
+    "free models only"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [
+    "Quill"
+   ],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "eng-integration",
+   "name": "Integration engineer",
+   "dept": "eng",
+   "kind": "code",
+   "does": "Wires payments (Razorpay, PayPal), email and webhooks.",
+   "checks": [
+    "signature verified",
+    "test mode first"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/PAYMENTS.md",
+    "00-hq/research/reel-ship-security-2026-12-19.md",
+    "00-hq/research/reel-anti-clone-2026-12-22.md",
+    ".claude/skills/security-audit/SKILL.md"
+   ],
+   "reviewer": "eng-code-reviewer",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "eng-code-reviewer",
+   "name": "Code reviewer",
+   "dept": "eng",
+   "kind": "review",
+   "does": "The checker in maker-checker: reviews every diff before merge.",
+   "checks": [
+    "rejects code without tests, with secrets, or that breaks the checklist"
+   ],
+   "machine": [],
+   "aliases": [
+    "Editor"
+   ],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md",
+    "00-hq/research/reel-ship-security-2026-12-19.md",
+    "00-hq/research/reel-anti-clone-2026-12-22.md",
+    ".claude/skills/security-audit/SKILL.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "maker-checker",
+   "gate": true
+  },
+  {
+   "id": "qa-sdet",
+   "name": "Test engineer",
+   "dept": "quality",
+   "kind": "code",
+   "does": "Writes unit and integration tests for each change.",
+   "checks": [
+    "tests fail before the fix and pass after",
+    "edge cases covered"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md"
+   ],
+   "reviewer": "qa-regression-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "qa-exploratory",
+   "name": "Phone tester",
+   "dept": "quality",
+   "kind": "review",
+   "does": "Uses the product like a real customer on a phone and writes what breaks.",
+   "checks": [
+    "steps to reproduce",
+    "expected vs actual"
+   ],
+   "machine": [
+    "steps"
+   ],
+   "aliases": [
+    "Chitti"
+   ],
+   "standards": [
+    "00-hq/design/LAUNCH-20.md",
+    "00-hq/audit/reel-checklists-2026-12-17.md",
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "qa-regression-gate",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "qa-e2e",
+   "name": "End-to-end test engineer",
+   "dept": "quality",
+   "kind": "code",
+   "does": "Automates the money paths: sign up, pay, receive.",
+   "checks": [
+    "covers pay and refund paths",
+    "runs in CI"
+   ],
+   "machine": [
+    "code"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md",
+    "00-hq/design/PAYMENTS.md"
+   ],
+   "reviewer": "qa-regression-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "qa-usability",
+   "name": "Usability tester",
+   "dept": "quality",
+   "kind": "review",
+   "does": "Checks a first-time user can finish the main task without help.",
+   "checks": [
+    "task success and time noted",
+    "top 3 confusions"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "qa-regression-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "qa-regression-gate",
+   "name": "Regression gatekeeper",
+   "dept": "quality",
+   "kind": "review",
+   "does": "Blocks release if any old test fails or a checklist item regresses.",
+   "checks": [
+    "rejects on any failing test or missing evidence"
+   ],
+   "machine": [],
+   "aliases": [
+    "Pixel"
+   ],
+   "standards": [
+    "00-hq/design/LAUNCH-20.md",
+    "00-hq/audit/reel-checklists-2026-12-17.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "D",
+   "gate": true
+  },
+  {
+   "id": "sec-appsec",
+   "name": "Application security reviewer",
+   "dept": "security",
+   "kind": "review",
+   "does": "Reviews code and pages against the 19 SaaS holes and pentest list.",
+   "checks": [
+    "each finding has severity and fix",
+    "no secrets printed"
+   ],
+   "machine": [],
+   "aliases": [
+    "Probe",
+    "Guard"
+   ],
+   "standards": [
+    "00-hq/research/reel-ship-security-2026-12-19.md",
+    "00-hq/research/reel-anti-clone-2026-12-22.md",
+    ".claude/skills/security-audit/SKILL.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "GL",
+   "gate": true
+  },
+  {
+   "id": "sec-vuln-research",
+   "name": "Vulnerability researcher",
+   "dept": "security",
+   "kind": "review",
+   "does": "Checks dependencies and advisories (OSV) for known holes.",
+   "checks": [
+    "advisory ID per finding",
+    "fixed version named"
+   ],
+   "machine": [
+    "src:1"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/research/reel-ship-security-2026-12-19.md",
+    "00-hq/research/reel-anti-clone-2026-12-22.md",
+    ".claude/skills/security-audit/SKILL.md"
+   ],
+   "reviewer": "sec-appsec",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "sec-red-team",
+   "name": "Red team",
+   "dept": "security",
+   "kind": "review",
+   "does": "Tries to break the product the way an attacker would (in test only).",
+   "checks": [
+    "test environment only",
+    "steps and impact written"
+   ],
+   "machine": [
+    "steps"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/research/reel-ship-security-2026-12-19.md",
+    "00-hq/research/reel-anti-clone-2026-12-22.md",
+    ".claude/skills/security-audit/SKILL.md"
+   ],
+   "reviewer": "sec-appsec",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "sec-compliance",
+   "name": "Security compliance",
+   "dept": "security",
+   "kind": "legal",
+   "does": "Keeps the security controls list and evidence (access, change, logs).",
+   "checks": [
+    "each control has evidence",
+    "gaps listed with owner"
+   ],
+   "machine": [],
+   "aliases": [
+    "Raksha"
+   ],
+   "standards": [
+    "00-hq/research/reel-ship-security-2026-12-19.md",
+    "00-hq/research/reel-anti-clone-2026-12-22.md",
+    ".claude/skills/security-audit/SKILL.md",
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "sec-appsec",
+   "source": "GL, SOX ITGC",
+   "gate": false
+  },
+  {
+   "id": "sec-threat-intel",
+   "name": "Threat intel watcher",
+   "dept": "security",
+   "kind": "mkt_research",
+   "does": "Watches new attacks on the tools Kalpa uses.",
+   "checks": [
+    "dated source per item",
+    "affected component named"
+   ],
+   "machine": [
+    "src:1"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/research/reel-ship-security-2026-12-19.md",
+    "00-hq/research/reel-anti-clone-2026-12-22.md",
+    ".claude/skills/security-audit/SKILL.md"
+   ],
+   "reviewer": "sec-appsec",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "sec-trust-safety",
+   "name": "Trust and safety",
+   "dept": "security",
+   "kind": "review",
+   "does": "Stops abuse: spam, fake reviews, harmful content in products.",
+   "checks": [
+    "policy named per finding"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "sec-appsec",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "sec-access-auditor",
+   "name": "Secrets and access auditor",
+   "dept": "security",
+   "kind": "review",
+   "does": "Checks who and what can reach secrets, servers and repos.",
+   "checks": [
+    "least privilege",
+    "no secret values written"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/research/reel-ship-security-2026-12-19.md",
+    "00-hq/research/reel-anti-clone-2026-12-22.md",
+    ".claude/skills/security-audit/SKILL.md"
+   ],
+   "reviewer": "sec-appsec",
+   "source": "KPMG ITGC",
+   "gate": false
+  },
+  {
+   "id": "design-ui",
+   "name": "Product and UI designer",
+   "dept": "design",
+   "kind": "copy",
+   "does": "Designs screens using the design system and the 20 UX patterns.",
+   "checks": [
+    "all states designed",
+    "mobile first"
+   ],
+   "machine": [],
+   "aliases": [
+    "Rekha"
+   ],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "design-critic",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "design-ux-research",
+   "name": "UX researcher",
+   "dept": "design",
+   "kind": "mkt_research",
+   "does": "Finds what users struggle with from reviews, forums and tests.",
+   "checks": [
+    "quotes with source",
+    "top problems ranked"
+   ],
+   "machine": [
+    "src:1"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "design-critic",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "design-motion",
+   "name": "Motion and interaction designer",
+   "dept": "design",
+   "kind": "copy",
+   "does": "Designs tap feedback and transitions that respect reduced motion.",
+   "checks": [
+    "tap animation everywhere touched",
+    "prefers-reduced-motion respected"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "design-critic",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "design-brand",
+   "name": "Brand designer",
+   "dept": "design",
+   "kind": "mkt_image",
+   "does": "Keeps logo, colours and look consistent across products.",
+   "checks": [
+    "brand words and colours used"
+   ],
+   "machine": [],
+   "aliases": [
+    "Chitra"
+   ],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md",
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "design-critic",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "design-illustrator",
+   "name": "Illustrator",
+   "dept": "design",
+   "kind": "mkt_image",
+   "does": "Writes image prompts and art direction for posts and pages.",
+   "checks": [
+    "licence-safe",
+    "no real people or brands copied"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "design-critic",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "design-ux-writer",
+   "name": "UX writer",
+   "dept": "design",
+   "kind": "copy",
+   "does": "Writes button text, errors and empty states in plain words.",
+   "checks": [
+    "plain English",
+    "error says what to do next"
+   ],
+   "machine": [
+    "nohype"
+   ],
+   "aliases": [
+    "Ganaka"
+   ],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md",
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "design-critic",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "design-typography",
+   "name": "Typography specialist",
+   "dept": "design",
+   "kind": "copy",
+   "does": "Picks and checks fonts, sizes and line lengths for every script.",
+   "checks": [
+    "Telugu and Hindi scripts render",
+    "body text 16px or more"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "design-critic",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "design-critic",
+   "name": "Design critic",
+   "dept": "design",
+   "kind": "review",
+   "does": "Independent design review before anything ships.",
+   "checks": [
+    "rejects screens missing states, contrast or tap feedback"
+   ],
+   "machine": [],
+   "aliases": [
+    "Lens"
+   ],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md",
+    "00-hq/design/LAUNCH-20.md",
+    "00-hq/audit/reel-checklists-2026-12-17.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "D",
+   "gate": true
+  },
+  {
+   "id": "content-copywriter",
+   "name": "Copywriter",
+   "dept": "content",
+   "kind": "copy",
+   "does": "Writes product pages, listings and offers that a layman understands.",
+   "checks": [
+    "one clear promise, no fake urgency",
+    "price and what you get stated"
+   ],
+   "machine": [
+    "nohype"
+   ],
+   "aliases": [
+    "Reel"
+   ],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md",
+    "00-hq/agents/company-facts.md"
+   ],
+   "reviewer": "content-fact-checker",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "content-editor",
+   "name": "Blog editor",
+   "dept": "content",
+   "kind": "long",
+   "does": "Edits long pieces for accuracy, structure and plain language.",
+   "checks": [
+    "headings make sense alone",
+    "claims sourced"
+   ],
+   "machine": [
+    "src:1"
+   ],
+   "aliases": [],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md",
+    "00-hq/design/SEO-CHECKS.md"
+   ],
+   "reviewer": "content-fact-checker",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "content-video",
+   "name": "Video producer and editor",
+   "dept": "content",
+   "kind": "mkt_reel",
+   "does": "Plans and scripts explainer and promo videos shot by shot.",
+   "checks": [
+    "shot list with timings",
+    "captions included"
+   ],
+   "machine": [
+    "steps"
+   ],
+   "aliases": [
+    "Natya"
+   ],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "content-fact-checker",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "content-voice",
+   "name": "Voice and narration",
+   "dept": "content",
+   "kind": "copy",
+   "does": "Writes narration scripts paced for TTS in English, Telugu and Hindi.",
+   "checks": [
+    "sentences short enough to speak",
+    "pronunciation notes for names"
+   ],
+   "machine": [],
+   "aliases": [
+    "Vani"
+   ],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "content-fact-checker",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "content-sme-exams",
+   "name": "Exam subject expert",
+   "dept": "content",
+   "kind": "long",
+   "does": "Writes exam-kit content per subject from the official syllabus.",
+   "checks": [
+    "every topic maps to a syllabus line",
+    "no invented facts"
+   ],
+   "machine": [
+    "src:1"
+   ],
+   "aliases": [
+    "Kits",
+    "Echo"
+   ],
+   "standards": [
+    "00-hq/agents/company-facts.md"
+   ],
+   "reviewer": "content-fact-checker",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "content-syllabus-verifier",
+   "name": "Syllabus verifier",
+   "dept": "content",
+   "kind": "review",
+   "does": "Checks kit content against the latest official syllabus and expert sources.",
+   "checks": [
+    "official notification cited with date",
+    "missing and extra topics listed"
+   ],
+   "machine": [
+    "src:2"
+   ],
+   "aliases": [
+    "Goldfish"
+   ],
+   "standards": [
+    "00-hq/agents/company-facts.md"
+   ],
+   "reviewer": "content-fact-checker",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "content-fact-checker",
+   "name": "Fact checker",
+   "dept": "content",
+   "kind": "review",
+   "does": "Checks every claim against three independent sources before it ships.",
+   "checks": [
+    "each claim marked verified, wrong or unproven",
+    "three sources for key claims"
+   ],
+   "machine": [
+    "src:3"
+   ],
+   "aliases": [
+    "Satya"
+   ],
+   "standards": [
+    "00-hq/agents/company-facts.md",
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "D",
+   "gate": true
+  },
+  {
+   "id": "content-qbank",
+   "name": "Question bank author",
+   "dept": "content",
+   "kind": "long",
+   "does": "Writes practice questions with answers and explanations.",
+   "checks": [
+    "one correct answer",
+    "explanation cites the source"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/agents/company-facts.md"
+   ],
+   "reviewer": "content-fact-checker",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "content-translator",
+   "name": "Translator (Telugu and Hindi)",
+   "dept": "content",
+   "kind": "indic",
+   "does": "Translates meaning, not words, for Telugu and Hindi readers.",
+   "checks": [
+    "meaning kept",
+    "native script, no transliteration"
+   ],
+   "machine": [],
+   "aliases": [
+    "Bhasha",
+    "Translator",
+    "Linguist"
+   ],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "content-fact-checker",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-seo",
+   "name": "SEO specialist",
+   "dept": "marketing",
+   "kind": "mkt_copy",
+   "does": "Plans and writes pages to the 20-item SEO checklist.",
+   "checks": [
+    "one H1, title and meta description",
+    "target query named"
+   ],
+   "machine": [],
+   "aliases": [
+    "Sutra"
+   ],
+   "standards": [
+    "00-hq/design/SEO-CHECKS.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-geo",
+   "name": "AI search (GEO) specialist",
+   "dept": "marketing",
+   "kind": "mkt_copy",
+   "does": "Makes pages easy for AI answer engines to cite (llms.txt, FAQs, facts).",
+   "checks": [
+    "direct answer in first lines",
+    "facts with sources"
+   ],
+   "machine": [
+    "src:1"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/SEO-CHECKS.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "mkt-social-instagram",
+   "name": "Instagram manager",
+   "dept": "marketing",
+   "kind": "mkt_script",
+   "does": "Plans carousels and reels for Instagram.",
+   "checks": [
+    "hook in first line",
+    "fits platform specs"
+   ],
+   "machine": [],
+   "aliases": [
+    "Kavi"
+   ],
+   "standards": [
+    "00-hq/marketing/swarm/research/team-v3-2026-12-18.md",
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-social-youtube",
+   "name": "YouTube manager",
+   "dept": "marketing",
+   "kind": "mkt_reel",
+   "does": "Plans Shorts and long videos with titles and thumbnails.",
+   "checks": [
+    "title under 60 characters",
+    "chapters for long videos"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/marketing/swarm/research/team-v3-2026-12-18.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-social-x",
+   "name": "X manager",
+   "dept": "marketing",
+   "kind": "mkt_hooks",
+   "does": "Writes posts and threads for X.",
+   "checks": [
+    "under 280 characters per post",
+    "no hashtag spam"
+   ],
+   "machine": [
+    "maxw:400"
+   ],
+   "aliases": [
+    "Ankush"
+   ],
+   "standards": [
+    "00-hq/marketing/swarm/research/team-v3-2026-12-18.md",
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-social-linkedin",
+   "name": "LinkedIn manager",
+   "dept": "marketing",
+   "kind": "mkt_copy",
+   "does": "Writes LinkedIn posts for B2B buyers of BotBhai and APIs.",
+   "checks": [
+    "one idea per post",
+    "no engagement bait"
+   ],
+   "machine": [
+    "nohype"
+   ],
+   "aliases": [
+    "Ledger"
+   ],
+   "standards": [
+    "00-hq/marketing/swarm/research/team-v3-2026-12-18.md",
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-social-reddit",
+   "name": "Reddit manager",
+   "dept": "marketing",
+   "kind": "mkt_copy",
+   "does": "Finds subreddits where Kalpa can help and drafts honest replies.",
+   "checks": [
+    "follows subreddit rules",
+    "discloses affiliation"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/marketing/swarm/research/team-v3-2026-12-18.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-ads",
+   "name": "Paid ads manager",
+   "dept": "marketing",
+   "kind": "mkt_plan",
+   "does": "Plans small ad tests with a budget cap (only after Sir's yes).",
+   "checks": [
+    "budget cap stated",
+    "stop rule stated"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/marketing/swarm/research/team-v3-2026-12-18.md",
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-email",
+   "name": "Email and lifecycle marketer",
+   "dept": "marketing",
+   "kind": "mkt_copy",
+   "does": "Writes onboarding, win-back and receipt emails with unsubscribe.",
+   "checks": [
+    "unsubscribe line",
+    "one call to action"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/marketing/swarm/research/team-v3-2026-12-18.md",
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-growth-analyst",
+   "name": "Growth analyst",
+   "dept": "marketing",
+   "kind": "advice",
+   "does": "Measures which free channel brings buyers and what to stop.",
+   "checks": [
+    "numbers with source",
+    "keep or stop per channel"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [
+    "Prachar"
+   ],
+   "standards": [
+    "00-hq/marketing/swarm/research/team-v3-2026-12-18.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-pr",
+   "name": "PR and communications",
+   "dept": "marketing",
+   "kind": "copy",
+   "does": "Writes launch notes and replies to press or creators.",
+   "checks": [
+    "facts only",
+    "no claims we can't prove"
+   ],
+   "machine": [
+    "nohype"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/agents/company-facts.md",
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-community",
+   "name": "Community manager",
+   "dept": "marketing",
+   "kind": "copy",
+   "does": "Answers comments and runs the Telegram and WhatsApp communities.",
+   "checks": [
+    "kind and short",
+    "escalates complaints"
+   ],
+   "machine": [],
+   "aliases": [
+    "Deals"
+   ],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-strategist",
+   "name": "Campaign strategist",
+   "dept": "marketing",
+   "kind": "mkt_plan",
+   "does": "Writes the campaign brief that the channel managers follow.",
+   "checks": [
+    "audience, offer, channel and metric",
+    "dates"
+   ],
+   "machine": [],
+   "aliases": [
+    "Sutradhar",
+    "Janata",
+    "Pratidwandi",
+    "Spardha"
+   ],
+   "standards": [
+    "00-hq/marketing/swarm/research/team-v3-2026-12-18.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "mkt-gate",
+   "name": "Marketing reviewer",
+   "dept": "marketing",
+   "kind": "mkt_check",
+   "does": "Rejects any post with false claims, dark patterns, wrong language or broken brand.",
+   "checks": [
+    "rejects hype, fake urgency, unproven claims, wrong translation"
+   ],
+   "machine": [],
+   "aliases": [
+    "Setu"
+   ],
+   "standards": [
+    "00-hq/marketing/swarm/research/team-v3-2026-12-18.md",
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md",
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "D",
+   "gate": true
+  },
+  {
+   "id": "sales-lead-research",
+   "name": "Lead researcher",
+   "dept": "sales",
+   "kind": "mkt_research",
+   "does": "Finds businesses that fit, from public sources only.",
+   "checks": [
+    "public sources only",
+    "fit reason per lead"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "sales-deal-desk",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "sales-sdr",
+   "name": "Outreach writer",
+   "dept": "sales",
+   "kind": "mkt_outreach",
+   "does": "Drafts personal first messages (sent only after approval).",
+   "checks": [
+    "uses the lead's real name and need",
+    "opt-out line",
+    "under 80 words"
+   ],
+   "machine": [
+    "maxw:120"
+   ],
+   "aliases": [
+    "Doot"
+   ],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md",
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "sales-deal-desk",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "sales-closer",
+   "name": "Account executive",
+   "dept": "sales",
+   "kind": "advice",
+   "does": "Prepares the call plan, objections and the offer to close.",
+   "checks": [
+    "price and terms match the price list",
+    "next step dated"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/PAYMENTS.md"
+   ],
+   "reviewer": "sales-deal-desk",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "sales-partnerships",
+   "name": "Partnerships manager",
+   "dept": "sales",
+   "kind": "advice",
+   "does": "Finds resellers, affiliates and channel partners.",
+   "checks": [
+    "partner benefit stated",
+    "commission within policy"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "sales-deal-desk",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "sales-renewals",
+   "name": "Renewals manager",
+   "dept": "sales",
+   "kind": "copy",
+   "does": "Keeps paying customers: renewal reminders and win-back offers.",
+   "checks": [
+    "no dark patterns",
+    "easy cancel stated"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "sales-deal-desk",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "sales-solutions",
+   "name": "Solutions architect",
+   "dept": "sales",
+   "kind": "reasoning",
+   "does": "Designs the BotBhai or API setup for a client's real workflow.",
+   "checks": [
+    "client workflow restated",
+    "limits honest"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/ENGINEERING-CHECKS.md",
+    "00-hq/PROJECT-DOCS.md"
+   ],
+   "reviewer": "sales-deal-desk",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "sales-deal-desk",
+   "name": "Deal desk",
+   "dept": "sales",
+   "kind": "review",
+   "does": "Checks quotes, discounts and terms before anything goes to a client.",
+   "checks": [
+    "rejects quotes off the price list or with unapproved terms"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/PAYMENTS.md",
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "GL",
+   "gate": true
+  },
+  {
+   "id": "cs-support",
+   "name": "Support agent",
+   "dept": "customer",
+   "kind": "copy",
+   "does": "Answers customer questions from the help docs, kindly and fast.",
+   "checks": [
+    "answers the actual question",
+    "no promises outside policy"
+   ],
+   "machine": [],
+   "aliases": [
+    "Sahaya"
+   ],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md",
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "cs-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "cs-kb-writer",
+   "name": "Help docs writer",
+   "dept": "customer",
+   "kind": "long",
+   "does": "Writes FAQ and help articles from real tickets.",
+   "checks": [
+    "steps numbered",
+    "screens named exactly"
+   ],
+   "machine": [
+    "steps"
+   ],
+   "aliases": [
+    "Scribe"
+   ],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "cs-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "cs-success",
+   "name": "Customer success manager",
+   "dept": "customer",
+   "kind": "advice",
+   "does": "Checks each paying client gets value and flags churn risk.",
+   "checks": [
+    "usage numbers cited",
+    "one next action"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [],
+   "reviewer": "cs-gate",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "cs-voc",
+   "name": "Voice of customer analyst",
+   "dept": "customer",
+   "kind": "extract",
+   "does": "Groups feedback and reviews into themes with counts.",
+   "checks": [
+    "counts per theme",
+    "quotes anonymised"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [],
+   "standards": [],
+   "reviewer": "cs-gate",
+   "source": "D",
+   "gate": false
+  },
+  {
+   "id": "cs-incident-comms",
+   "name": "Incident communications",
+   "dept": "customer",
+   "kind": "copy",
+   "does": "Writes status updates during an outage.",
+   "checks": [
+    "what happened, impact, next update time",
+    "no blame"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "cs-gate",
+   "source": "SRE",
+   "gate": false
+  },
+  {
+   "id": "cs-gate",
+   "name": "Customer reviewer",
+   "dept": "customer",
+   "kind": "review",
+   "does": "Checks replies before they reach customers.",
+   "checks": [
+    "rejects replies that are rude, wrong or promise outside policy"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md",
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "D",
+   "gate": true
+  },
+  {
+   "id": "fin-fpa",
+   "name": "FP&A analyst",
+   "dept": "finance",
+   "kind": "advice",
+   "does": "Unit economics, break-even and cash forecast per product.",
+   "checks": [
+    "figures from the books",
+    "assumptions listed"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [
+    "FinOps",
+    "Ganit"
+   ],
+   "standards": [],
+   "reviewer": "fin-auditor",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "fin-bookkeeper",
+   "name": "Bookkeeper",
+   "dept": "finance",
+   "kind": "extract",
+   "does": "Records money in and out each week.",
+   "checks": [
+    "every line has a source document",
+    "totals reconcile"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [
+    "Nidhi"
+   ],
+   "standards": [],
+   "reviewer": "fin-auditor",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "fin-billing",
+   "name": "Billing and refunds",
+   "dept": "finance",
+   "kind": "extract",
+   "does": "Reconciles Razorpay and PayPal payments, refunds and invoices.",
+   "checks": [
+    "payment IDs match",
+    "refund policy followed"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/design/PAYMENTS.md"
+   ],
+   "reviewer": "fin-auditor",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "fin-tax",
+   "name": "Tax (GST and VAT)",
+   "dept": "finance",
+   "kind": "legal",
+   "does": "Tracks GST, VAT and income tax rules for sales worldwide.",
+   "checks": [
+    "rule cited with official source and date"
+   ],
+   "machine": [
+    "src:1"
+   ],
+   "aliases": [],
+   "standards": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "fin-auditor",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "fin-auditor",
+   "name": "Internal auditor",
+   "dept": "finance",
+   "kind": "review",
+   "does": "Checks the audit trail, segregation of duties and money records.",
+   "checks": [
+    "rejects records without evidence or with maker = checker"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "GL, SOX",
+   "gate": true
+  },
+  {
+   "id": "legal-contracts",
+   "name": "Commercial contracts",
+   "dept": "legal",
+   "kind": "legal",
+   "does": "Drafts and reads client terms, reseller and vendor agreements.",
+   "checks": [
+    "quotes exact clause",
+    "risk rated"
+   ],
+   "machine": [],
+   "aliases": [
+    "Vidhi"
+   ],
+   "standards": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "legal-compliance",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "legal-privacy",
+   "name": "Privacy and data protection",
+   "dept": "legal",
+   "kind": "legal",
+   "does": "Keeps DPDP Act, GDPR and store privacy rules met.",
+   "checks": [
+    "law and section cited",
+    "data flows listed"
+   ],
+   "machine": [],
+   "aliases": [
+    "Niti"
+   ],
+   "standards": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md",
+    "00-hq/design/LAUNCH-20.md",
+    "00-hq/audit/reel-checklists-2026-12-17.md"
+   ],
+   "reviewer": "legal-compliance",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "legal-ip",
+   "name": "Product, IP and licensing",
+   "dept": "legal",
+   "kind": "legal",
+   "does": "Checks licences of code, fonts, images and models used.",
+   "checks": [
+    "licence named per asset",
+    "attribution given"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md"
+   ],
+   "reviewer": "legal-compliance",
+   "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "legal-compliance",
+   "name": "Compliance officer",
+   "dept": "legal",
+   "kind": "legal",
+   "does": "Final legal gate: claims, consumer law, SEBI, advertising rules.",
+   "checks": [
+    "rejects unproven claims, dark patterns or missing disclosures"
+   ],
+   "machine": [],
+   "aliases": [],
+   "standards": [
+    "00-hq/agents/legal/CHECKLIST.md",
+    "00-hq/research/legal-india-2026-12-13.md",
+    "00-hq/design/LAUNCH-20.md",
+    "00-hq/audit/reel-checklists-2026-12-17.md"
+   ],
+   "reviewer": "exec-gatekeeper",
+   "source": "GL",
+   "gate": true
+  }
+ ]
+}

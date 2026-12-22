@@ -119,7 +119,7 @@ jobs:
       - run: node 00-hq/agent-engine/flows/test_b5_deal_checker.js
       - run: node 00-hq/agent-engine/flows/test_hq_morning_brief.js
       - run: python3 00-hq/agents/test_council.py && python3 00-hq/agents/test_live_status.py
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py && python3 00-hq/agents/test_model_scout.py  # A479 routing + quality gates; A491 legal/advisory teams
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py && python3 00-hq/agents/test_model_scout.py && python3 00-hq/agents/test_org.py && python3 00-hq/agents/org/org.py --check  # A479 routing + quality gates; A491 legal/advisory teams
 
   dashboards:
     # Akhil's owner dashboards (CEO Room, Kingdom, HQ office, live rooms data): their tests never ran in CI before the

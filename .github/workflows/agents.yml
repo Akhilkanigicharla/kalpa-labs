@@ -122,11 +122,21 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
         run: python3 00-hq/agents/autoresearch.py --write --reflect || echo "autoresearch skipped this run"
+      - name: Stars, leaderboard and one R&D idea (A530; 1 free call)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+        run: |
+          python3 00-hq/agents/org/performance.py || echo "stars skipped this run"
+          python3 00-hq/agents/org/ideas.py --daily || echo "ideas skipped this run"
+          python3 00-hq/agents/org/pipeline.py > 00-hq/agents/org/PIPELINE.md || echo "pipeline check failed"
       - name: Save the closed drafts and the ranked queue
         run: |
           git config user.name "kalpa-agents"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
-          git add 00-hq/tasks 00-hq/agents/memory 00-hq/agents/usage 00-hq/knowledge/REVIEW-QUEUE.md 00-hq/agents/autoresearch-ledger.json || true
+          git add 00-hq/tasks 00-hq/agents/memory 00-hq/agents/usage 00-hq/knowledge/REVIEW-QUEUE.md 00-hq/agents/autoresearch-ledger.json 00-hq/agents/org || true
           git diff --cached --quiet && exit 0
           git commit -q -m "agents(editor): close drafts + review queue $(date -u +%FT%TZ)"
           for _ in 1 2 3 4 5; do

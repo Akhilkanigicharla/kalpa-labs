@@ -8,7 +8,7 @@ on:
         description: "quality = model routes (A479); revise = edit-the-best-draft vs rewrite (A529); probe = a new free model vs the current one; roles = one real task per agent role on its route (A529)"
         default: quality
         type: choice
-        options: [quality, revise, probe, roles, assigned, local, scout]
+        options: [quality, revise, probe, roles, assigned, local, scout, gates]
       tasks:
         description: "assigned mode: task ids, comma-separated"
         default: ""
@@ -19,7 +19,7 @@ on:
 # agents runs wait while it works; it also leaves OpenRouter and the 20-a-day Gemini models to the live team. probe is short.
 permissions:
   contents: read
-concurrency: { group: "${{ (inputs.mode == 'probe' || inputs.mode == 'roles' || inputs.mode == 'assigned' || inputs.mode == 'local' || inputs.mode == 'scout') && format('agent-{0}', inputs.mode) || 'agents' }}", cancel-in-progress: false }  # never shares the free per-minute limits with a live agents run
+concurrency: { group: "${{ (inputs.mode == 'probe' || inputs.mode == 'roles' || inputs.mode == 'assigned' || inputs.mode == 'local' || inputs.mode == 'scout' || inputs.mode == 'gates') && format('agent-{0}', inputs.mode) || 'agents' }}", cancel-in-progress: false }  # never shares the free per-minute limits with a live agents run
 jobs:
   eval:
     runs-on: ubuntu-latest
@@ -52,6 +52,7 @@ jobs:
             roles)  python3 00-hq/agents/eval_revise.py --roles ;;
             local)  KL_ONLY_LOCAL=1 python3 00-hq/agents/eval_revise.py --roles ;;
             scout)  python3 00-hq/agents/model_scout.py ;;
+            gates)  python3 00-hq/agents/org/eval_gates.py ;;
             assigned) case "$TASKS" in ''|*[!A-Za-z0-9,_-]*) echo "tasks must be ids"; exit 1;; esac
                       python3 00-hq/agents/eval_revise.py --assigned "$TASKS" ;;
             *)      python3 00-hq/agents/eval_quality.py ;;

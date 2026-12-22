@@ -190,7 +190,7 @@ class NetlifySites(unittest.TestCase, Common):
                 p = self.assert_page(f, ROOT / f)
                 self.assertEqual(p.scripts, [], f)
         sitemap = (ROOT / "00-hq/site/sitemap.xml").read_text()
-        self.assertNotIn("/tab-lifeboat/s", sitemap); self.assertNotIn("/tab-lifeboat/invite", sitemap)
+        self.assertNotIn("/tab-lifeboat/s/", sitemap); self.assertNotIn("/tab-lifeboat/invite/", sitemap)   # the public switch-... pages also start with /s
 
     def test_hq_style_unsafe_inline_is_documented(self):
         # style-src 'unsafe-inline' only where the page/script writes style="" attributes; the toml must say why

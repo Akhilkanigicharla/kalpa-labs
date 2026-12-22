@@ -55,6 +55,15 @@
     X-Robots-Tag = "noindex, nofollow"
     Cache-Control = "public, max-age=300"
 
+# Verified buyer review form (22 Dec 2026): the address carries the buyer's own review link, so it is never indexed, cached
+# or sent on as a referrer. Same CSP as /* (review.js is 'self'; its fetches go to /review/api/*).
+[[headers]]
+  for = "/review/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+    Referrer-Policy = "no-referrer"
+    Cache-Control = "no-store"
+
 [[headers]]
   for = "/app.js"
   [headers.values]

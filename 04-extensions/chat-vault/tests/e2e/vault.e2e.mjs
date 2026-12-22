@@ -117,11 +117,14 @@ try {
   check(dl.suggestedFilename().endsWith(".md") && md.includes("sorted(names, key=len, reverse=True)") && md.includes("```python"), `Markdown export ${dl.suggestedFilename()} has the code`);
 
   // 6. delete, then Undo
-  const chatUrl = pg.url();
   await pg.getByRole("button", { name: "Delete", exact: true }).click();
+  await pg.waitForURL(/#chats/);
+  check((await pg.locator("#main").innerText()).includes("Sorting lists") === false, "deleted chat leaves the list");
   await pg.getByRole("button", { name: "Undo" }).click();
-  await pg.goto(chatUrl); await pg.waitForSelector("h1");
-  check((await pg.locator("h1").first().textContent()) === "Sorting lists", "Undo brings the deleted chat back");
+  await pg.waitForSelector("h1[contenteditable]");   // Undo puts it back and reopens it
+  check((await pg.locator("h1[contenteditable]").textContent()) === "Sorting lists", "Undo brings the deleted chat back");
+  await pg.reload(); await pg.waitForSelector("h1[contenteditable]");
+  check(true, "the chat is still there after a reload");
 
   // 7. sample chats, then every screen
   await pg.goto(V("#welcome")); await pg.getByRole("button", { name: /sample chats/ }).click();

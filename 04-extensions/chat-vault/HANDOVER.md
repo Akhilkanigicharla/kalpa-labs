@@ -22,16 +22,21 @@ Akhil picked AI Chat Vault on 19 Dec 2026 ("focus on this … include all the be
 | Page reader + Save button + auto-save (opt-in) | `entrypoints/content.ts` | written |
 | Background: save handler with input checks, side panel, Alt+Shift+S shortcut, trash cleanup | `entrypoints/background.ts` | written |
 
-## 2. What is left, in order (each step: build → test → tick)
-1. **Install and compile:** `cd 04-extensions/chat-vault && npm ci && npm run compile && npm run lint`. Fix type errors (none run yet).
-2. **Vault page** `entrypoints/vault/` (index.html, main.ts, style.css using `assets/tokens.css`, Anek Latin + Rozha One, `public/tap.js`): welcome + consent screen (`#welcome`), search box with chips (Ctrl+K), results with prompt + answer + date + site + "Open original", chat reader with star per answer, folders, tags, pin, bulk select with Undo, Starred answers, Code snippets, Prompts, Import (file picker, several files), Backup/restore (plain; Pro: locked), Settings & privacy proof page, Pro card ("opens soon" while `PAYMENTS_ON` is false), demo vault button (`lib/demo.ts`, 6 sample chats). Follow `00-hq/design/UX-PATTERNS.md` (20) and fill `design/ux-check.md`.
-3. **Side panel** `entrypoints/sidepanel/`: "Save this chat" (sends `save-here` to the tab), quick search, "Open vault".
-4. **Icons**: `public/icon/{16,32,48,96,128}.png` (a vault/leaf mark in Kalpa green); `tools/icons.mjs` renders an SVG with Playwright.
-5. **Unit tests** `tests/*.test.ts` (vitest + happy-dom + fake-indexeddb): fixture HTML per site (from the selectors in research), every importer with a small sample of each format, merge, query parser (dates, sites, code), search ranking, exports, zip, crypto round trip + wrong passphrase, pro state.
-6. **E2E** `tests/e2e/vault.e2e.mjs` (Playwright `launchPersistentContext` + `--load-extension`; `context.route` serves a fake `https://chatgpt.com/c/test` page): consent → save from page → search → open → export → delete + Undo; screenshots at 1280 px and 390 px, light + dark.
-7. **Kalpa checks:** `python3 00-hq/tools/eng_check.py b4 --md` (no FAIL), `node 00-hq/design/polishcheck.mjs`, 20 UX rows, the 10 "normal user" tests.
-8. **Payments (off):** add `chatvault-month-in` ₹199/30 days, `chatvault-year-in` ₹1,499/365, `chatvault-month-intl` $4.99, `chatvault-year-intl` $39 to `00-hq/site/netlify/functions/_apps/catalog.json` with `"on_sale": false`, `"unlocks": "chatvault"`; run the site's pay tests. Turn on only after Akhil's "go" and his PayPal keys.
-9. **Store (Akhil, laptop):** pick the final name (clashes: "Chat Vault – AI Chat Backup & Export", "ChatVault"); the store gives 2 slots and Tab Lifeboat uses 1, so this fills slot 2; privacy policy page; upload only after his "go".
+## 2. Status on 22 Dec 2026 (resumed after the usage reset)
+Done and pushed to draft PR 143:
+1. ✅ Install, compile, lint: clean (`npm run compile`, `npm run lint`).
+2. ✅ Vault page `entrypoints/vault/`: welcome + consent, search with chips, chats with bulk actions, chat reader (stars, tags, pin, exports), Starred, Code snippets, Prompts, Import + backups (locked backups are Pro), Settings with the privacy proof, Pro screen ("Opens soon" while `PAYMENTS_ON` is false), 6 sample chats.
+3. ✅ Side panel `entrypoints/sidepanel/`: this tab's status, Save this chat, quick search, Open the full vault.
+4. ✅ Icons `public/icon/*` drawn by `tools/icons.py` (Pillow; no browser needed).
+5. ✅ Unit tests: 30 pass (one 1-in-64 flaky case fixed 22 Dec).
+6. ✅ E2E `tests/e2e/vault.e2e.mjs` runs in real Chrome on GitHub (`.github/workflows/chat-vault.yml`); screenshots go to the branch `shots/chat-vault`. It found and we fixed: a result opened right after typing bounced back to search.
+7. ✅ UX + launch-exposure check: `design/ux-check.md`.
+8. ✅ Payments (off): `chatvault-month-in` ₹199/30 d, `chatvault-year-in` ₹1,499/365 d, `chatvault-month-intl` $4.99, `chatvault-year-intl` $39 in `00-hq/site/netlify/functions/_apps/catalog.json`, `on_sale: false`, `unlocks: chatvault`; a site test fails if any goes on sale by mistake; the site's 122 tests pass.
+
+Left (need Akhil):
+9. **Name:** final store name (clashes: "Chat Vault – AI Chat Backup & Export", "ChatVault"). OpenAI's brand rules bar "ChatGPT"/"GPT" in the name.
+10. **Before going on sale:** a `/chat-vault/` product page with the store privacy policy (the pay page's "Back to AI Chat Vault" link points there), his "go", and PayPal keys for buyers abroad. Then flip `PAYMENTS_ON` in `lib/pro.ts` and `on_sale` in the catalog.
+11. **Store upload (laptop):** slot 2 of 2 (Tab Lifeboat has slot 1); only after his "go".
 
 ## 3. What runs without Claude
 - GitHub Actions can run steps 1, 5, 6, 7 once a workflow `chat-vault.yml` is added (copy `.github/workflows/tab-lifeboat-*.yml`: `npm ci`, compile, lint, test, e2e with `npx playwright install --with-deps chromium`).

@@ -68,12 +68,13 @@
   "read": [
    "05-deals/PLAN.md"
   ],
-  "status": "done",
+  "status": "rejected",
   "created": "2026-11-06T13:20:00Z",
   "updated": "2026-11-06T12:31:01Z",
   "output": "00-hq/knowledge/K029.md",
-  "reviewed": "2026-12-17T12:38:25Z",
-  "review_note": "20 evergreen money tips, no stock tips and no invented numbers; strip the Dec dates and fix 'rain-y-day' before use; Telugu lines still need the native reader (C137)"
+  "reviewed": "2026-12-22T08:30:00Z",
+  "review_note": "claim problems found by the 22 Dec free fact-check after it was accepted: unfinished placeholder \"[amount]\"",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K041",

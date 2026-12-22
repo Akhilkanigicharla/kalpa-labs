@@ -508,6 +508,12 @@ def export_csv(db: dict, path: str):
         w = csv.DictWriter(f, fieldnames=cols, extrasaction="ignore")
         w.writeheader()
         w.writerows(sorted(db["leads"].values(), key=lambda l: -l["score"]))
+    with open(os.path.splitext(path)[0] + "-drafts.md", "w", encoding="utf-8") as f:  # same private place as the CSV
+        for l in db["leads"].values():
+            if l.get("draft"):
+                d = l["draft"]
+                f.write(f"## {l['name']} ({l['host']}) · {d['kind']} · {d['model']}\nSubject: {d['subject']}\n\n{d['body']}"
+                        f"\n\nChecks: {d['checks'] or 'pass'} · notes: {d['notes']}\n\n")
 
 
 # ---------- secrets bootstrap ----------

@@ -102,7 +102,7 @@
     pad: {
       step: function (s, t) { return get("/step?" + q({ s: s, t: t })); },
       imageUrl: function (s, t, i) { return BASE + "/pad?" + q({ s: s, t: t, i: i }); },
-      tap: function (s, t, slot) { return post("/tap", { s: s, t: t, slot: slot }, { timeout: 8000 }); },
+      tap: function (s, t, slot, i) { var b = { s: s, t: t, slot: slot }; if (typeof i === "number") b.i = i; return post("/tap", b, { timeout: 8000 }); },
       confirm: function (s, t, match) { return post("/confirm", { s: s, t: t, match: !!match }); },
       pair: function (s, p) { return post("/pair", { s: s, p: p }); },
       phone: function (s, qq) { return get("/phone?" + q({ s: s, q: qq })); }

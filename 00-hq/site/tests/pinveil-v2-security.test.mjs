@@ -175,3 +175,21 @@ test("F14 shared rate-limit counters (and the keyed IP hashes in their names) ar
   await sweep({ store: env.store, now: env.now + 2 * 3600_000 + 1 }, 500);
   assert.equal(rl().length, 0);
 });
+
+// A copied or doubled tap names a step that's already past (tap body field i), so it's refused mid-entry too.
+test("tap with a past step number is refused mid-entry; tap without i still works", async () => {
+  const H = await import("./pinveil-v2-helpers.mjs");
+  const env = H.makeEnv(), p = await H.seedProject(env);
+  assert.equal((await H.setPin(env, p, "u1", "4821")).status, 200);
+  const ses = (await H.startSession(env, p, "u1", "shuffle")).data;
+  const pad0 = await H.call(env, "GET", `pad?s=${ses.session}&t=${ses.token}&i=0`);
+  const first = { s: ses.session, t: ses.token, slot: H.readPad(pad0.text).indexOf("4"), i: 0 };
+  assert.equal((await H.call(env, "POST", "tap", { body: first })).status, 200);
+  const replay = await H.call(env, "POST", "tap", { body: first });
+  assert.equal(replay.status, 409);
+  assert.equal(replay.data.error.code, "wrong_step");
+  const pad1 = await H.call(env, "GET", `pad?s=${ses.session}&t=${ses.token}&i=1`);
+  const b = await H.call(env, "POST", "tap", { body: { s: ses.session, t: ses.token, slot: H.readPad(pad1.text).indexOf("8") } });
+  assert.equal(b.status, 200);
+  assert.equal(b.data.i, 2);
+});

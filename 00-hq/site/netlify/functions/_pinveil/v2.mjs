@@ -173,11 +173,14 @@ async function api(ctx, req, route, q) {
   if (R === "POST tap") {
     const b = await readBody(req); ids(b.s, b.t);
     if (!Number.isInteger(b.slot) || b.slot < 0 || b.slot > 9) fail(400, "invalid_slot", "slot must be a whole number 0 to 9.");
+    if (b.i !== undefined && (!Number.isInteger(b.i) || b.i < 0 || b.i > 7)) fail(400, "invalid_step", "i must be the step number 0 to 7.");
     const started = Date.now();
     const step = await cas(store, "ses/" + b.s, (ses) => {
       liveSession(ctx, ses, b.t, "tap");
       if (ses.done) fail(409, "already_done", "This PIN was already entered.");
       if (ses.pair && !ses.pair.confirmed) fail(409, "pair_first", "Pair the phone and confirm the codes first.");
+      // i is the step this tap was made on. A copied or doubled tap names a step that's already past, so it's refused.
+      if (b.i !== undefined && b.i !== ses.taps.length) fail(409, "wrong_step", "That tap was for an earlier step.");
       const taps = [...ses.taps, b.slot], done = taps.length >= ses.len;
       return { value: { ...ses, taps, done }, out: { ses: { ...ses, taps }, done } };
     });

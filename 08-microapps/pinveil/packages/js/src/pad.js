@@ -324,7 +324,7 @@ export function mount(target, options) {
     if (typeof window !== "undefined" && window.speechSynthesis) window.speechSynthesis.cancel();
     let r;
     try {
-      r = await api.tap(slot);
+      r = await api.tap(slot, st.i);
       if (dead) return;
     } catch (e) {
       wrap.classList.remove("pv-busy");

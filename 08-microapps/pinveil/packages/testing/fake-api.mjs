@@ -104,6 +104,7 @@ export function createFakeApi({ secretKey = "pv_secret_test_fakekey_0123456789ab
       if (s.done) return err(409, "done");
       if (s.mode === "veil" && s.pairing !== "confirmed") return err(409, "not_paired");
       if (!Number.isInteger(body.slot) || body.slot < 0 || body.slot > 9) return err(400, "bad_slot");
+      if (body.i !== undefined && body.i !== s.i) return err(409, "wrong_step");
       let d = +s.layout[body.slot];
       if (s.mode === "shift") d = (d - s.k + 10) % 10;
       s.digits.push(d); s.i++;

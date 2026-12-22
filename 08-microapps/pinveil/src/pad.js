@@ -159,7 +159,7 @@
       busy = true; enable(false);
       face.classList.remove("pulse"); void face.offsetWidth; face.classList.add("pulse");
       if (g.navigator.vibrate) { try { g.navigator.vibrate(12); } catch (e) { /* ignore */ } }
-      A.pad.tap(s, t, slot).then(function (r) {
+      A.pad.tap(s, t, slot, i).then(function (r) {
         if (dead) return;
         i = r.i; drawDots();
         if (o.onTap) o.onTap(slot, i);

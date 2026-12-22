@@ -144,7 +144,7 @@ test("sandbox, Shuffle: set a PIN, unlock through the server pad, the camera pan
   assert.strictEqual(t.$("camHand").textContent, "10,000");
   assert.strictEqual(t.$("camScreen").textContent, "1", "shuffle alone: hand + screen gives the PIN away, and the page says so");
   const taps = t.fake.state.calls.filter((c) => c.route === "tap");
-  assert.ok(taps.every((c) => Object.keys(c.body).sort().join() === "s,slot,t"), "a tap sends only session, token and position");
+  assert.ok(taps.every((c) => Object.keys(c.body).sort().join() === "i,s,slot,t"), "a tap sends only session, token, position and step number");
   // a wrong PIN counts down
   t.$("sbStart").click();
   await padReady(t.d, 0);

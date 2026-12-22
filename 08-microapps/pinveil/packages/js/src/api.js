@@ -76,7 +76,7 @@ export function createApi(opts) {
     use(s, t) { session = s; token = t; },
     step: () => call("GET", "/step?" + q(), null, { retries: 2 }),
     padUrl: (i) => base + "/pad?" + q("&i=" + (i | 0)),
-    tap: (slot) => call("POST", "/tap", { s: session, t: token, slot }),
+    tap: (slot, i) => call("POST", "/tap", i === undefined ? { s: session, t: token, slot } : { s: session, t: token, slot, i }),
     confirm: (match) => call("POST", "/confirm", { s: session, t: token, match: !!match }),
     pair: (s, p) => call("POST", "/pair", { s, p }),
     phone: (s, phone) => call("GET", "/phone?s=" + encodeURIComponent(s) + "&q=" + encodeURIComponent(phone), null, { retries: 2 }),

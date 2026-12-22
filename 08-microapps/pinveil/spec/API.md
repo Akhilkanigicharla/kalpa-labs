@@ -26,7 +26,7 @@ Browser routes answer CORS only for the project's allowed origins (exact `https:
 ## Browser routes (session token; CORS)
 - `GET /step?s=&t=` -> `{"i":0,"length":4,"mode":"shift","k":7?,"pairing":"waiting|claimed|confirmed|expired"?,"sas":"0381"?}`
 - `GET /pad?s=&t=&i=` -> `image/svg+xml` picture of step i's keys (3x4 grid; slots 0-8 rows of three, slot 9 bottom middle). `409` in veil mode.
-- `POST /tap` `{"s","t","slot":0-9}` -> `{"i":1,"done":false}`; last tap -> `{"i":4,"done":true}` after at least 700 ms whatever the result.
+- `POST /tap` `{"s","t","slot":0-9,"i":step}` (`i` optional but the kits always send it; a tap for a step already past is refused with `409 wrong_step`) -> `{"i":1,"done":false}`; last tap -> `{"i":4,"done":true}` after at least 700 ms whatever the result.
 - `POST /confirm` `{"s","t","match":true|false}` -> `{"ok":true}` (veil: the person says the 4-digit codes match).
 - Phone: `POST /pair` `{"s","p"}` -> `{"phone":"..","sas":"0381","merchant":"Shop name","length":4}`; second use of a pair code kills the session (`409 pair_reused`). `GET /phone?s=&q=` -> `{"confirmed":bool,"i":0,"length":4,"layout":["7","2",…]?,"done":bool}`.
 

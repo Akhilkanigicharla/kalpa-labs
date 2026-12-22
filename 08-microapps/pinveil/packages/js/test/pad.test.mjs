@@ -54,10 +54,10 @@ test("shuffle: picture per step, taps by slot, count-only progress, done carries
   assert.deepEqual(digitLeaks(t.b.d.body), []);
   const v = await verify(t);
   assert.equal(v.body.result, "match");
-  // the browser only ever sent slots
+  // the browser only ever sent slots and step numbers
   const taps = t.fake.calls.filter((c) => c.path === "/tap");
   assert.equal(taps.length, 4);
-  for (const c of taps) assert.deepEqual(Object.keys(c.body).sort(), ["s", "slot", "t"]);
+  for (const c of taps) assert.deepEqual(Object.keys(c.body).sort(), ["i", "s", "slot", "t"]);
   t.close();
 });
 

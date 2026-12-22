@@ -88,10 +88,20 @@
   ],
   "status": "todo",
   "created": "2026-11-04T08:00:00Z",
-  "updated": "2026-12-22T15:21:07Z",
+  "updated": "2026-12-22T15:50:40Z",
   "output": "00-hq/knowledge/K005.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Remove \"7 bookings\" and \"0 missed calls\" from the Day 14 script; these are invented results not in the repo.\n- Remove \"4 hours of call time\" and \"₹32 in message costs\" as savings; these are invented metrics not verified in the repo.\n- Change \"opens soon\" to \"not on sale yet\" or remove the phrase; the pilot is free, but the paid plans are not \"opening soon\" in a way that implies immediate availability without a yes.\n- Mark the \"7-day extension\" as UNVERIFIED or remove it, as the repo does not confirm a second free week.\n- Clarify that the \"Starter pack\" is a one-time option, not an add-on to Standard/Lite, to avoid confusion with the \"add-ons\" listed in Company Facts (win-back, website glow-up)."
  },
  {
   "id": "K025",
@@ -158,11 +168,11 @@
   "context_chars": 38000,
   "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T15:23:01Z",
+  "updated": "2026-12-22T15:51:27Z",
   "tries": 1,
   "output": "00-hq/knowledge/K037.md",
   "editor_fix": 1,
-  "last_error": "vigil unavailable"
+  "last_error": "no model answered"
  },
  {
   "id": "K049",

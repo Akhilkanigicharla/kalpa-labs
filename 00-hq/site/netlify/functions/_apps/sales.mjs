@@ -8,7 +8,7 @@
 import { tellAkhil, istTime } from "../_kits/alert.mjs";
 
 let memo = new Map();
-export const PID = /^(pay_|pp_)[A-Za-z0-9]{6,40}$/;   // Razorpay payment IDs, and PayPal capture IDs with a pp_ prefix
+export const PID = /^(pay_|pp_|dd_)[A-Za-z0-9]{6,40}$/;   // Razorpay payment IDs, PayPal capture IDs with a pp_ prefix, Dodo payment IDs with dd_ (dodo.mjs)
 
 export async function getSale(pid, store) {
   if (!PID.test(String(pid || ""))) return null;

@@ -65,10 +65,13 @@
    "02-jobcard/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T19:05:00Z",
   "updated": "2026-11-06T18:55:01Z",
-  "output": "00-hq/knowledge/K038.md"
+  "output": "00-hq/knowledge/K038.md",
+  "reviewed": "2026-12-22T20:11:13Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft follows the goldfish review instructions well, uses UNVERIFIED for external facts, and contains no invented prices or unsafe content.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K050",
@@ -108,10 +111,13 @@
   ],
   "min_items": 20,
   "context_chars": 38000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-21T10:55:00Z",
   "updated": "2026-11-21T16:45:24Z",
-  "output": "00-hq/knowledge/K159.md"
+  "output": "00-hq/knowledge/K159.md",
+  "reviewed": "2026-12-22T20:11:13Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft cites `00-hq/design/UX-PATTERNS.md` as the source for the review, but the task explicitly requires checking against `02-jobcard/apps/bhasha-kids/design/ux-check.md`.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K160",
@@ -127,10 +133,13 @@
   ],
   "min_items": 15,
   "context_chars": 30000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-21T10:55:00Z",
   "updated": "2026-11-21T16:47:13Z",
-  "output": "00-hq/knowledge/K160.md"
+  "output": "00-hq/knowledge/K160.md",
+  "reviewed": "2026-12-22T20:11:13Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The checklist is thorough, grounded in the requested WCAG criteria, and accurately references the app structures and file names without any pricing or policy violations.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -189,7 +198,7 @@
  {
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T03:30:00Z",
   "context_chars": 4000,
   "read": [
@@ -202,7 +211,10 @@
   "details": "For idea 1 in 02-jobcard/research/a152-fresh-2026-12-08.md: list 20 common South and North Indian dishes (one per row) with a typical home serving size in grams and kcal per serving, each with a public source URL (IFCT/NIN tables, USDA, or a hospital diet sheet). Mark any number without a source 'unverified'.",
   "output": "00-hq/knowledge/K280.md",
   "min_items": 20,
-  "updated": "2026-12-08T02:41:33Z"
+  "updated": "2026-12-08T02:41:33Z",
+  "reviewed": "2026-12-22T20:11:13Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft lists 20 South and North Indian dishes with serving sizes, calories, and public sources or 'unverified' markings as requested.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -353,7 +365,7 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for Kalpa Photo Studio",
   "details": "From the UX check and README of Photo Studio (ranked first to earn, 11 Dec), pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, in which file, and how to test it on a phone. Never change a photo rule number in specs.json: those come only from official pages. No new colours or fonts (Kalpa design system).",
-  "status": "review",
+  "status": "done",
   "read": [
    "02-jobcard/apps/photo-studio/design/ux-check.md",
    "02-jobcard/apps/photo-studio/README.md"
@@ -370,7 +382,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b2-enhance-20261218.md"
+  "output": "00-hq/knowledge/R-b2-enhance-20261218.md",
+  "reviewed": "2026-12-22T20:11:13Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft meets the task by proposing three concrete, customer‑visible UI text improvements with file locations and phone testing steps, without altering spec numbers or adding new styles.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-seo-photo-20261218",
@@ -440,7 +455,7 @@
   "owner": "Goldfish",
   "title": "Weekly goldfish review of the b2 apps (Photo Studio, Jyotish, Bhasha Kids)",
   "details": "Read each app README cold. List up to 7 gaps, contradictions or unclear steps across the three apps, each with the file and line it refers to and a one-line fix. JobCard is parked: skip it.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/README.md",
    "02-jobcard/apps/jyotish/README.md",
@@ -460,7 +475,10 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b2-goldfish-20261221.md"
+  "output": "00-hq/knowledge/R-b2-goldfish-20261221.md",
+  "reviewed": "2026-12-22T20:11:13Z",
+  "review_note": "free editor (gemini-3.5-flash-lite): Specific file lines are cited without being marked UNVERIFIED since the repo files were not provided.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-security-20261222",

@@ -371,7 +371,7 @@ USERS = [
      re.compile(r"(?i)privaterelay|\\\.\[a-z\]\{2,[34]\}\$|\\\.\[A-Za-z\]\{2,[34]\}\$"), "any"),
     ("CORS Lockdown (no wildcard origin on routes that read a login)", "WARN", None, "server"),
     ("Debug Mode Off in Production", "FAIL",
-     re.compile(r"(?i)\bapp\.run\([^)]*debug\s*=\s*True|^\s*DEBUG\s*=\s*True\b|[\"']debug[\"']\s*:\s*true\b|\bsourcemap\s*:\s*true\b"), "any"),
+     re.compile(r"(?i)\bapp\.run\([^)]*debug\s*=\s*True|^\s*DEBUG\s*=\s*True\b|[\"']debug[\"']\s*:\s*true\b|\bsourcemap\s*:\s*(?:true\b|[\"']inline[\"'])|\bproductionBrowserSourceMaps\s*:\s*true\b"), "any"),   # row 144: public or inline source maps hand a cloner the source
 ]
 
 

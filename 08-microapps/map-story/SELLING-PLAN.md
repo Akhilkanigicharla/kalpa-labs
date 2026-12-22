@@ -13,7 +13,7 @@ PayPal (abroad), his standing default. Marketing is done by the marketing/sales 
 | # | Way to sell | Price (proposal) | Why this price | Needs from Akhil |
 |---|---|---|---|---|
 | 1 | **Skill zip on kalpalabs.dpdns.org** (Razorpay / PayPal checkout, emailed download) | ₹299 India · $9 abroad | Same tier he picked for the agent template (₹299/$9, 12 Dec); below Gumroad's $29 skills pack; above SkillHQ's €2 floor | Yes to price; legal read of LICENSE.md; "go" for the page |
-| 2 | **Done-for-you map video** (we make the reel with our own skill) | ₹499 per 30 s video · $15 abroad | Fiverr basic gigs are $5-50 for 10-20 s; ours takes ~2 min to render, so margin is the script + checking | Yes to offer; customer messages stay his |
+| 2 | **Done-for-you map video** (we make the reel with our own skill) | ₹499 per 30 s video · $20 abroad (Akhil, 22 Dec 2026) | Fiverr basic gigs are $5-50 for 10-20 s; ours takes ~2 min to render, so margin is the script + checking | Yes to offer; customer messages stay his |
 | 3 | **Exam map-revision reels inside the exam kits** (TGPSC, APPSC, UPSC) | Free add-on to raise kit value | Uses the kits we already sell; Telugu captions are the edge | Yes to add |
 | 4 | **Skill marketplaces** (SkillHQ keeps 80%; Agensi 70%) | $9 | Reach outside India | He makes the seller accounts |
 | 5 | Chrome extension | **Not recommended** | Chrome Web Store has no payments (gone since 2021), and an extension can't install a skill into Claude or render better; it would only be a downloader | none |

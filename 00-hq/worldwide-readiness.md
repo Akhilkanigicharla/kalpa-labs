@@ -34,7 +34,7 @@ Then repeat that sentence and the date in the order email or the after-payment p
 
 ## 3. Product by product
 
-Status words: **Ready** = nothing more needed for buyers abroad; **Needs work** = list below; **Doesn't fit abroad** = say so on its page. Proposed prices are proposals from competitor data, not decisions: Akhil decides every price.
+Status words: **Ready** = nothing more needed for buyers abroad; **Needs work** = list below; **Doesn't fit abroad** = say so on its page. Proposed prices are proposals from competitor data. **Decided 22 Dec 2026:** Akhil said yes to every USD price in this table ("yes and merge all"), and to Ledger Peaks' India audit at ₹4,999; PinVeil takes Free / $19 / $49 a month. Record: `00-hq/DECISIONS.md`.
 
 | Product (owner) | Abroad status | What's missing | Proposed USD (competitor prices, verified on their own pages) |
 |---|---|---|---|
@@ -60,7 +60,7 @@ Status words: **Ready** = nothing more needed for buyers abroad; **Needs work** 
 1. **Dodo for EU and UK (chosen 22 Dec; verification document sent the same day).** Once Dodo approves: in Dodo, make one product per offer sold abroad at the catalog price (Photo Studio $4.99, Map Story skill $9, video $15, Bhasha Kids $9.99, and any later `-intl` offer), and add the webhook URL `https://kalpalabs.dpdns.org/apps/api/dodo-webhook` for payment.succeeded, refund.succeeded and dispute.lost. Then in Netlify (Functions scope): `APP_DODO_ON=yes`, `DODO_API_KEY`, `DODO_ENV=live` (leave it out to test first), `APP_DODO_WEBHOOK_SECRET` (the secret Dodo shows for that webhook), and `APP_DODO_PRODUCT_<OFFER>` for each product, e.g. `APP_DODO_PRODUCT_PHOTO_INTL`. Tab Lifeboat uses the same Dodo account and key.
 2. **PayPal Business keys** in Netlify (`PAYPAL_CLIENT_ID`, `PAYPAL_CLIENT_SECRET`) and the purpose code in PayPal, so buyers abroad can pay.
 3. **Razorpay international payments**: switch on in the dashboard and set the purpose code. Lets kits take foreign cards in rupees straight away.
-4. **Prices**: yes or no to each proposed USD price above.
+4. **Prices**: done 22 Dec 2026, Akhil said yes to every proposed USD price.
 5. **EU representative (GDPR Art 27)**: the exemption covers only "occasional" processing; steady sales may not count, and a representative service costs money. Decide once EU sales open.
 
 ## 5. Not checked yet

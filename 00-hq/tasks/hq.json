@@ -11,7 +11,7 @@
    "00-hq/SOFT-LAUNCH.md",
    "00-hq/launch/readiness.json"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-12-22T21:41:35Z",
   "output": "00-hq/knowledge/K016.md",
@@ -25,7 +25,10 @@
    "complete": 4,
    "rules": 5
   },
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor (gemini-3.5-flash-lite): Owner names do not follow the required Claude/Akhil/agents format specified in the instructions.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K017",
@@ -141,7 +144,7 @@
   "context_chars": 38000,
   "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T22:22:09Z",
+  "updated": "2026-12-22T23:12:06Z",
   "tries": 2,
   "output": "00-hq/knowledge/K036.md",
   "editor_fix": 1,
@@ -714,7 +717,7 @@
   "tries": 1,
   "status": "todo",
   "created": "2026-11-19T10:50:00Z",
-  "updated": "2026-12-22T22:23:55Z",
+  "updated": "2026-12-22T23:13:52Z",
   "output": "00-hq/knowledge/K115.md",
   "editor_fix": 1,
   "kind": "code",
@@ -2386,7 +2389,7 @@
    "00-hq/PLAN.md"
   ],
   "context_chars": 20000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-13T08:50:00Z",
   "output": "00-hq/knowledge/K419.md",
   "kind": "review",
@@ -2399,7 +2402,10 @@
    "complete": 5,
    "rules": 5
   },
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft misidentifies a hardware line as a Docker Space reference, omits other relevant lines, and includes an unverified rewording note.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K420",
@@ -2414,7 +2420,7 @@
    "00-hq/log/2026-12-13.md"
   ],
   "context_chars": 20000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-13T08:50:00Z",
   "output": "00-hq/knowledge/K420.md",
   "kind": "reasoning",
@@ -2427,7 +2433,10 @@
    "usefulness": 5,
    "complete": 5,
    "rules": 5
-  }
+  },
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft omits checking the roadmap line and provides no evidence for most parts, so it lacks required log/file citations.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-youtube-20261217",
@@ -2495,7 +2504,7 @@
   "owner": "Goldfish",
   "title": "Weekly goldfish review of HQ PLAN.md",
   "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix. Never suggest payments, sign-ups or taking money (build-mode rule).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/PLAN.md",
    "00-hq/VISION.md"
@@ -2512,7 +2521,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-hq-goldfish-20261218.md"
+  "output": "00-hq/knowledge/R-hq-goldfish-20261218.md",
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents specific prices (₹4,999, ₹2,999, etc.) and dates (12 May 2027) that are not present in the provided context, violating the rule against inventing facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-scorecard-20261219",
@@ -2521,7 +2533,7 @@
   "owner": "Ganaka",
   "title": "Weekly scorecard: sign-ups, pilots, paid customers and rupees per world",
   "details": "From the files given, write a table per world: free sign-ups, pilots, paid customers, rupees received this week and last week, and the launch board status. Use only numbers in the files; write 'no data' where a file has none and name the file that would hold it. Then 3 lines: the best-moving world, the stuck world, and the missing measurement that matters most.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/revenue/received.csv",
    "00-hq/launch/readiness.json",
@@ -2543,7 +2555,10 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-hq-scorecard-20261219.md"
+  "output": "00-hq/knowledge/R-hq-scorecard-20261219.md",
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents specific file paths (e.g., `00-hq/revenue/received.csv`) and claims they are empty, which violates the rule to mark facts not visible in the provided repo files as UNVERIFIED rather than asserting their existence or conten",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-mentor-20261220",
@@ -2552,7 +2567,7 @@
   "owner": "Guru",
   "title": "Weekly mentor review: the one move worth the most money next week",
   "details": "Act as the mentor in 00-hq/marketing/skills/mentor.md and write exactly its 5 sections (scoreboard, one metric, one move with the quoted YC or Paul Graham line it follows, one thing to stop, one risk). Use only numbers from the repo files given; say 'no data' otherwise. Under 250 words. Advice for Akhil to decide; nothing is done or sent.",
-  "status": "review",
+  "status": "done",
   "read": [
    "00-hq/marketing/skills/mentor.md",
    "00-hq/marketing/gtm/README.md",
@@ -2573,7 +2588,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-hq-mentor-20261220.md"
+  "output": "00-hq/knowledge/R-hq-mentor-20261220.md",
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft strictly follows the mentor persona, uses repo data correctly, cites valid quotes, and contains no invented facts or prices.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-pm-20261220",
@@ -2582,7 +2600,7 @@
   "owner": "Disha",
   "title": "Sunday product plan: next week's 5 agent items and Akhil's 3 smallest steps",
   "details": "Follow your SOP. Use only ids that exist in the roadmap and launch files. Money and launch blockers first.",
-  "status": "review",
+  "status": "done",
   "read": [
    "00-hq/SOFT-LAUNCH.md",
    "00-hq/ROADMAP.md#L14-L70"
@@ -2601,7 +2619,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-hq-pm-20261220.md"
+  "output": "00-hq/knowledge/R-hq-pm-20261220.md",
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft strictly follows the required format with five agent items, three CEO steps, and three risks without inventing unverified prices or dates.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-books-20261221",
@@ -2610,7 +2631,7 @@
   "owner": "Nidhi",
   "title": "Weekly books: money in, money out, free-tier headroom (Monday)",
   "details": "Follow your SOP. Count only what the repo files show: received.csv rows for money in, deploys.csv for Netlify credits. No estimates, no customer names.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/revenue/received.csv",
    "00-hq/log/deploys.csv",
@@ -2629,7 +2650,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-hq-books-20261221.md"
+  "output": "00-hq/knowledge/R-hq-books-20261221.md",
+  "reviewed": "2026-12-22T22:26:21Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents specific credit values (15 per deploy, 300 total) and a calculation that are not provided in the task details or visible in the repo files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-compliance-20261223",

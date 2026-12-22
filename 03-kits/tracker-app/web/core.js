@@ -20,7 +20,23 @@
 
   function fresh(kit, today) {
     return { v: 2, exam: kit.id, lang: kit.lang || 'en', theme: 'system', welcomed: false, start: today, topics: {}, days: [], mocks: [], tm: {}, mins: {}, timer: null,
-      target: '', load: 'normal', remind: '07:00', mistakes: [], skip: [], skipSub: [], picked: false };
+      target: '', load: 'normal', remind: '07:00', mistakes: [], skip: [], skipSub: [], picked: false, begin: '', cal: false, ticked: false, gsOff: false };
+  }
+  // Fresh start (Dai, Milkman & Riis 2014: a new week or month makes a new start easier). begin = the day the plan
+  // starts: '' = today (the old behaviour). Only three choices are offered: today, next Monday, the 1st of next month.
+  function nextMonday(day) {   // on a Monday, "next Monday" is the one a week later
+    var n = (8 - parse(day).getDay()) % 7; return addDays(day, n || 7);
+  }
+  function firstOfNextMonth(day) { var d = parse(day); return iso(new Date(d.getFullYear(), d.getMonth() + 1, 1)); }   // December -> 1 January
+  function startChoices(day) { return [['today', day], ['monday', nextMonday(day)], ['month', firstOfNextMonth(day)]]; }
+  // '' or null -> ''; today -> ''; a later day up to 62 days ahead -> that day; anything else (junk, past, far future) -> null.
+  function checkBegin(v, today) {
+    if (v === '' || v == null) return '';
+    return isIso(v) && v >= today && v <= addDays(today, 62) ? (v === today ? '' : v) : null;
+  }
+  function startDay(kit, state, today) {   // a start on or after the exam day is ignored (the app never offers one; an exam date can move)
+    var c = countdown(kit, today, state.target);
+    return isIso(state.begin) && state.begin > today && !(c && state.begin >= c.date) ? state.begin : today;
   }
   // "My papers": some kits hold papers a student does not take (TS DSC School Assistant: one subject of six; TET: Paper I or II).
   // skip = paper numbers left out of the plan. Never every paper, never an unknown one. Records of a skipped paper are kept.
@@ -64,6 +80,7 @@
   }
   function topicState(state, id) { return state.topics[id] || { s: 0, d: '', r: 0, rd: '' }; }
   function markActive(state, today) { if (state.days.indexOf(today) < 0) state.days.push(today); }
+  function did(state, today) { markActive(state, today); state.ticked = true; }   // a topic ticked by the student (not the timer, not the welcome)
 
   // Countdown: the student's own exam date ("My exam date") if set and not past, else the first CONFIRMED official
   // exam day from today on (only official dates reach the kit, build.py). A multi-day window counts until its last day.
@@ -108,24 +125,25 @@
       if (x.s === 0) fresh_++; else if (isOpen(x)) { open++; owed += openQ(x) - openK(x); if (x.kd === today) used++; }
       else if (x.d === today && x.r === 0) used++;
     });
-    var m = loadBase(kit, state.load), c = countdown(kit, today, state.target);
-    var out = { left: fresh_ + open, days: c ? c.days : null, date: c ? c.date : '', load: m, perDay: Math.min(m, MAX_PER_DAY), depth: 1, tight: false, unfit: 0, finish: '', sittings: fresh_ + owed };
-    if (c && c.days === 0) { out.perDay = 0; return out; }
+    var m = loadBase(kit, state.load), c = countdown(kit, today, state.target), from = startDay(kit, state, today);
+    var cd = c ? c.days - daysBetween(today, from) : null;          // days from the plan's first day to the exam
+    var out = { left: fresh_ + open, days: cd, date: c ? c.date : '', start: from, load: m, perDay: Math.min(m, MAX_PER_DAY), depth: 1, tight: false, unfit: 0, finish: '', sittings: fresh_ + owed };
+    if (c && cd <= 0) { out.perDay = 0; return out; }
     if (c) {
-      var D = Math.max(1, c.days - BUFFER, Math.ceil(c.days / 2));   // study days: all but the last 14, or half the days when under 28 are left (no one-day cram at day 15)
+      var D = Math.max(1, cd - BUFFER, Math.ceil(cd / 2));   // study days: all but the last 14, or half the days when under 28 are left (no one-day cram at day 15)
       if (fresh_ + owed > m * D) {                                 // not enough sittings: one day per topic, open topics close at their next sitting
         if (fresh_ + open > m * D) { out.tight = true; out.perDay = Math.min(Math.ceil((fresh_ + open) / D), MAX_PER_DAY); }
         out.sittings = fresh_ + open;
-        out.unfit = Math.max(0, out.sittings - MAX_PER_DAY * c.days);
+        out.unfit = Math.max(0, out.sittings - MAX_PER_DAY * cd);
       } else if (fresh_) {                                         // extra days per topic come only out of the days before the last 14, never out of them
-        var Ds = Math.max(0, c.days - BUFFER);                    // a topic gets one sitting a day, so it cannot have more days than are left
+        var Ds = Math.max(0, cd - BUFFER);                    // a topic gets one sitting a day, so it cannot have more days than are left
         out.depth = Math.max(1, Math.min(DEPTH_MAX, Ds, Math.floor((m * Ds - used - owed) / fresh_)));
         out.sittings = owed + fresh_ * out.depth;
       }
     }
     out.squeeze = !!c && out.sittings === fresh_ + open && owed > open;   // open topics lose their extra days
     out.revs = Math.round(revNeed(kit, out)); out.revLate = revNeed(kit, out) > REV_MAX;   // revisions a day this pace creates; over 20 they will run late
-    if (out.sittings && !out.unfit) out.finish = addDays(today, Math.ceil(out.sittings / out.perDay) - 1);
+    if (out.sittings && !out.unfit) out.finish = addDays(from, Math.ceil(out.sittings / out.perDay) - 1);
     return out;
   }
   function perDay(kit, state, today) { return plan(kit, state, today).perDay; }
@@ -172,7 +190,7 @@
     var p = plan(kit, state, day), sat = [], open = [];
     var learnt = kit.topics.filter(function (t) { var x = state.topics[t.id]; return x && x.d === day && x.r === 0; });
     kit.topics.forEach(function (t) { var x = state.topics[t.id]; if (isOpen(x)) (x.kd === day ? sat : open).push(t); });
-    var need = Math.max(0, p.perDay - learnt.length - sat.length - open.length);
+    var wait = p.start > day, need = wait ? 0 : Math.max(0, p.perDay - learnt.length - sat.length - open.length);   // before a fresh start: no new topics
     var fresh_ = kit.topics.filter(function (t) { return topicState(state, t.id).s === 0; }).slice(0, need);
     function of(x) { return p.squeeze ? openK(x) + 1 : openQ(x); }
     var revised = kit.topics.filter(function (t) { var x = state.topics[t.id]; return x && x.rd === day; });
@@ -186,13 +204,13 @@
     fresh_.forEach(function (t) { tasks.push({ kind: 'learn', topic: t, done: false, sit: 1, of: p.depth }); });
     var left = tasks.filter(function (x) { return !x.done; }).length;
     return { tasks: tasks, left: left, done: tasks.length - left, later: allDue.length - due.length,
-      finished: !p.left && !allDue.length };
+      finished: !p.left && !allDue.length, waiting: wait ? p.start : '' };
   }
 
   function learn(state, id, day) {
     var x = topicState(state, id);
     state.topics[id] = { s: Math.max(x.s, 1), d: day, r: 0, rd: '' };
-    markActive(state, day);
+    did(state, day);
   }
   // One day's work on a topic. The last planned day (or any day when time is short) closes it: first-study date set, revisions start.
   function study(kit, state, id, day) {
@@ -203,7 +221,7 @@
     var p = plan(kit, state, day), k = openK(x) + 1, q = isOpen(x) ? (p.squeeze ? k : openQ(x)) : p.depth;
     if (k >= q) { learn(state, id, day); if (q > 1) { state.topics[id].k = q; state.topics[id].q = q; } return; }
     state.topics[id] = { s: 1, d: '', r: 0, rd: '', k: k, q: q, kd: day };
-    markActive(state, day);
+    did(state, day);
   }
   function revise(kit, state, id, day) {
     var rev = (kit.plan && kit.plan.revision) || [1, 3, 7, 21], x = topicState(state, id);
@@ -211,7 +229,7 @@
     if (!x.d) x.d = day;
     x.r = Math.min(x.r + 1, rev.length); x.rd = day;
     x.s = x.r >= rev.length ? 3 : Math.max(x.s, 2);
-    state.topics[id] = x; markActive(state, day);
+    state.topics[id] = x; did(state, day);
   }
   function undo(state, id, kind, day) {   // untick a task done by mistake today
     var x = state.topics[id]; if (!x) return;
@@ -226,7 +244,7 @@
     if (s === 0) { delete state.topics[id]; return; }
     var x = topicState(state, id);
     state.topics[id] = { s: s, d: x.d || day, r: s === 3 ? Math.max(x.r, 4) : s === 2 ? Math.max(x.r, 1) : x.r, rd: x.rd };
-    markActive(state, day);
+    did(state, day);
   }
 
   // Streak: days in a row with any study. Still alive until the end of today if yesterday counted.
@@ -243,8 +261,18 @@
       ts.forEach(function (t) { c[topicState(state, t.id).s]++; });
       var started = ts.length - c[0], done = c[2] + c[3];   // done = revised + confident; "learning" is only started
       return { i: i, name: s, total: ts.length, counts: c, started: started, done: done,
-        pct: ts.length ? Math.round(100 * started / ts.length) : 0, pctDone: ts.length ? Math.round(100 * done / ts.length) : 0 };
+        pct: ts.length ? Math.round(100 * started / ts.length) : 0, pctDone: ts.length ? Math.round(100 * done / ts.length) : 0,
+        complete: ts.length > 0 && done === ts.length };   // earned badge: every topic revised or confident (the ring shows 100%)
     });
+  }
+
+  // "Getting started" (endowed progress, Nunes & Dreze 2006), true steps only: each one is read from what really happened.
+  // cal = the calendar file was made on this phone; ticked = the student ticked a topic (Today or Progress).
+  function setupSteps(kit, state) {
+    var s = [{ k: 'unlock', done: true }, { k: 'syllabus', done: kit.topics.length > 0, n: kit.topics.length },
+      { k: 'cal', done: state.cal === true }, { k: 'first', done: state.ticked === true }];
+    var n = s.filter(function (x) { return x.done; }).length;
+    return { steps: s, done: n, all: n === s.length };
   }
 
   function mockRows(mocks) {
@@ -412,6 +440,8 @@
     out.load = LOADS.indexOf(raw.load) >= 0 ? raw.load : 'normal';
     out.remind = typeof raw.remind === 'string' && TIME.test(raw.remind) ? raw.remind : '07:00';
     out.skip = checkSkip(raw.skip, kit); out.skipSub = checkSkip(raw.skipSub, kit, true); out.picked = raw.picked === true;
+    out.begin = checkBegin(raw.begin, iso(new Date())) || '';    // a start day that has come (or junk) is simply today
+    out.cal = raw.cal === true; out.gsOff = raw.gsOff === true;
     var t = raw.topics && typeof raw.topics === 'object' && !Array.isArray(raw.topics) ? raw.topics : {};
     t = moveOld(t, kit);
     Object.keys(t).forEach(function (k) {
@@ -459,6 +489,8 @@
     var tmr = raw.timer;
     if (tmr && typeof tmr === 'object' && Number.isFinite(tmr.start) && tmr.start > 0 && (tmr.topic === '' || Object.prototype.hasOwnProperty.call(ids, tmr.topic)))
       out.timer = { start: tmr.start, topic: tmr.topic };
+    // ticked: saved since 22 Dec 2026; an older save with study days and topics was made by ticking (the only other day-maker is the timer)
+    out.ticked = raw.ticked === true || (raw.ticked === undefined && out.days.length > 0 && Object.keys(out.topics).length > 0);
     return { ok: true, state: out };
   }
 
@@ -502,7 +534,7 @@
   function stamp(d) { return d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
   function reminderIcs(kit, state, o) {   // o = { time: 'HH:MM', today, now (ms), title, body, examTitle }
     if (!o || !TIME.test(o.time) || !isIso(o.today)) return { ok: false, error: 'rem_bad' };
-    var ds = o.today.replace(/-/g, ''), hm = o.time.replace(':', ''), now = stamp(new Date(o.now || Date.now()));
+    var ds = startDay(kit, state, o.today).replace(/-/g, ''), hm = o.time.replace(':', ''), now = stamp(new Date(o.now || Date.now()));
     var uid = function (k) { return 'kalpa-' + kit.id.replace(/[^a-z0-9-]/gi, '') + '-' + k + '@kalpa-tracker'; };
     var c = countdown(kit, o.today, state.target), L = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Kalpa Labs//Study tracker//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
       'BEGIN:VEVENT', 'UID:' + uid('daily'), 'DTSTAMP:' + now, 'DTSTART:' + ds + 'T' + hm + '00', 'DURATION:PT30M',
@@ -523,6 +555,7 @@
     undo: undo, setStatus: setStatus, streak: streak, subjects: subjects, mockRows: mockRows, checkMock: checkMock,
     importState: importState, exportState: exportState,
     TIMER_MIN: TIMER_MIN, timerLeft: timerLeft, logMinutes: logMinutes, stopTimer: stopTimer,
+    nextMonday: nextMonday, firstOfNextMonth: firstOfNextMonth, startChoices: startChoices, checkBegin: checkBegin, startDay: startDay, setupSteps: setupSteps,
     LOADS: LOADS, MAX_PER_DAY: MAX_PER_DAY, loadBase: loadBase, checkTarget: checkTarget, startWhere: startWhere, reminderIcs: reminderIcs, fold: fold };
   if (typeof module === 'object' && module.exports) module.exports = KT; else root.KT = KT;
 })(this);

@@ -3383,7 +3383,7 @@
   "kind": "long",
   "context_chars": 30000,
   "min_items": 5,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-18T07:15:00Z",
   "tries": 0,
   "owner": "Goldfish",
@@ -3402,7 +3402,10 @@
    "usefulness": 4,
    "complete": 4,
    "rules": 5
-  }
+  },
+  "reviewed": "2026-12-22T14:58:59Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft omits the mandatory Telugu language quality check and specific verification of the item-analysis formulas and FA marks requested in the task details.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "b3",
@@ -3410,7 +3413,7 @@
   "kind": "long",
   "context_chars": 30000,
   "min_items": 5,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-18T07:15:00Z",
   "tries": 0,
   "owner": "Echo",
@@ -3429,7 +3432,10 @@
    "usefulness": 4,
    "complete": 4,
    "rules": 5
-  }
+  },
+  "reviewed": "2026-12-22T14:58:59Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft repeats the syllabus topics as \"key facts\" rather than providing specific D.El.Ed methodology content, and it incorrectly cites \"Telangana SCERT\" for a TS DSC exam which is governed by TSCERT.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "b3",
@@ -3437,7 +3443,7 @@
   "kind": "long",
   "context_chars": 30000,
   "min_items": 5,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-18T09:10:00Z",
   "tries": 1,
   "owner": "Goldfish",
@@ -3456,7 +3462,10 @@
    "usefulness": 4,
    "complete": 5,
    "rules": 5
-  }
+  },
+  "reviewed": "2026-12-22T15:23:28Z",
+  "review_note": "free editor dropped (qwen/qwen3.8-27b): The draft provides a general summary instead of the required 5-row table with specific error checks and Telugu language analysis.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "b3",
@@ -3464,7 +3473,7 @@
   "kind": "long",
   "context_chars": 30000,
   "min_items": 2,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-18T09:10:00Z",
   "tries": 1,
   "owner": "Echo",
@@ -3483,7 +3492,10 @@
    "usefulness": 4,
    "complete": 5,
    "rules": 5
-  }
+  },
+  "reviewed": "2026-12-22T15:23:28Z",
+  "review_note": "free editor dropped (openai/gpt-oss-120b): The draft provides no verified facts or proper source URLs and does not meet the task requirements.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b3-tip-20261219",
@@ -3522,7 +3534,7 @@
   "owner": "Goldfish",
   "title": "Weekly goldfish review of exam kits PLAN.md",
   "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/PLAN.md"
   ],
@@ -3539,7 +3551,10 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b3-goldfish-20261219.md"
+  "output": "00-hq/knowledge/R-b3-goldfish-20261219.md",
+  "reviewed": "2026-12-22T15:23:28Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents a specific \"Institute copy ₹99\" price and minimum quantity that are not present in the provided files, violating the rule against inventing prices.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b3-enhance-20261219",
@@ -3548,7 +3563,7 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 03-kits",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/design/ux-check.md",
    "03-kits/README.md"
@@ -3565,7 +3580,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b3-enhance-20261219.md"
+  "output": "00-hq/knowledge/R-b3-enhance-20261219.md",
+  "reviewed": "2026-12-22T15:23:28Z",
+  "review_note": "free editor (gemini-3.5-flash-lite): The draft suggests specific font sizes, colors, and new translated copy that are unverified in the repository files and violate the Kalpa rule against inventing details.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b3-tip-20261220",
@@ -3736,5 +3754,56 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b3-outreach-20261222.md"
+ },
+ {
+  "id": "R-b3-tip-20261223",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "status": "todo",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-22T19:57:58Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "R-b3-faq-20261223",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "Weekly: 5 buyer FAQs for the exam kits with answers from our docs",
+  "details": "5 questions a student or parent asks before buying, each answered only from the docs (support email hustlerlobo29@gmail.com). Mark anything not in the docs as 'unknown'.",
+  "status": "todo",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "faq"
+ },
+ {
+  "id": "R-b3-security-20261223",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 03-kits (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "todo",
+  "read": [
+   "03-kits/design/eng-check.md",
+   "03-kits/README.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-22T19:56:12Z",
+  "last_error": "no model answered"
  }
 ]

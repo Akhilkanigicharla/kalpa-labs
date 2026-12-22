@@ -1,0 +1,27 @@
+# Keeps the "Kalpa tasks & PRs" table in Sir's Notion wiki current (22 Dec 2026).
+# Free GitHub runner, no AI model, no Claude. Logic + tests: 00-hq/tools/notion_sync.py, test_notion_sync.py.
+# Needs the secret NOTION_TOKEN (Notion internal integration connected to the "Kalpa Labs Wiki" page).
+# Without it the job passes and prints a notice.
+name: notion-sync
+on:
+  schedule:
+    - cron: '20 */4 * * *'
+  pull_request:
+    paths: ['00-hq/tools/notion_sync.py', '00-hq/tools/test_notion_sync.py', '.github/workflows/notion-sync.yml']
+  workflow_dispatch:
+permissions: { contents: read, pull-requests: read }
+concurrency: { group: notion-sync, cancel-in-progress: false }
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 00-hq/tools/test_notion_sync.py
+      - name: Sync open PRs to Notion
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_TASKS_DB: ${{ vars.NOTION_TASKS_DB }}
+        run: python3 00-hq/tools/notion_sync.py

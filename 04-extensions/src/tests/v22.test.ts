@@ -114,7 +114,7 @@ describe("confirmation boxes in every language (triple check, 12 Dec 2026)", () 
     const texts = ['Close these tabs? All open tabs are saved first as "Before cleanup", so you can restore them.',
       "Stop backing up to Google Drive? Backups already in your Drive stay there and can be restored if you connect again.",
       "Stop locking new backups? Backups that are already locked still need your passphrase to open.", "Cancel this snooze? The tab won't come back by itself."];
-    for (const l of ["ro", "es", "de", "fr", "pt", "hi"]) {
+    for (const l of ["ro", "es", "de", "fr", "pt", "hi", "ja", "ru", "id", "it", "tr", "pl"]) {
       for (const t of texts) expect(translate(t, l)).not.toBe(t);
       const d = translate('Delete "Thesis 📚 तेलुगु" forever? This can\'t be undone.', l);
       expect(d).toContain("Thesis 📚 तेलुगु"); expect(d).not.toMatch(/forever/);

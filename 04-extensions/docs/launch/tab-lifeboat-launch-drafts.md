@@ -1,6 +1,6 @@
 # Tab Lifeboat launch drafts (A216, 12 Nov 2026)
 
-Ready for Akhil to post himself. Claude posts nothing. Store link: https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc · Site: https://akhilkanigicharla.github.io/kalpa-labs/
+Ready for Akhil to post himself. Claude posts nothing. Store link: https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc · Site: https://kalpalabs.dpdns.org/tab-lifeboat/
 
 Rules checked 12 Nov 2026:
 - **Product Hunt:** never ask for upvotes; ask for feedback instead. Never pay anyone to hunt or send traffic (producthunt.com/launch/sharing-your-launch and /launch/how-product-hunt-works).

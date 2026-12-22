@@ -110,10 +110,13 @@
   ],
   "min_items": 20,
   "context_chars": 38000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-09T00:00:00Z",
   "output": "00-hq/knowledge/K053.md",
-  "updated": "2026-11-08T19:24:42Z"
+  "updated": "2026-11-08T19:24:42Z",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly follows the 20 Kalpa SEO checks table format, lists the top 5 fixes, and checks for ASCI labels without inventing data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K065",
@@ -136,7 +139,7 @@
  },
  {
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-11-11T10:45:00Z",
   "context_chars": 12000,
   "id": "K067",
@@ -150,7 +153,10 @@
   ],
   "min_items": 11,
   "output": "00-hq/knowledge/K067.md",
-  "updated": "2026-11-11T10:45:04Z"
+  "updated": "2026-11-11T10:45:04Z",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly provides the 3 search phrases in English and Telugu script for all 11 calculators as requested.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K107",
@@ -180,12 +186,15 @@
   "details": "Read the Telugu strings in verdict.py (history_line, emi_line, card_line, HEAD). For each of the 8 strings: (1) quote it, (2) say if it reads naturally to a Hyderabad shopper, (3) give a better Telugu-script version keeping every {placeholder} and number exactly, (4) give a Tenglish version. Never add 'no cost', 'free', loan or investment words. Number them 1 to 8.",
   "min_items": 8,
   "tries": 0,
-  "status": "review",
+  "status": "done",
   "priority": "P2",
   "owner": "Deals",
   "created": "2026-11-14T03:00:00Z",
   "updated": "2026-11-14T02:42:43Z",
-  "output": "00-hq/knowledge/K109.md"
+  "output": "00-hq/knowledge/K109.md",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly reviews all 8 Telugu strings from verdict.py keeping placeholders intact and adheres to all Kalpa rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K213",
@@ -220,10 +229,13 @@
   ],
   "context_chars": 14000,
   "min_items": 6,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T08:55:00Z",
   "output": "00-hq/knowledge/K249.md",
-  "updated": "2026-12-06T08:40:03Z"
+  "updated": "2026-12-06T08:40:03Z",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor (gemini-3.5-flash-lite): The draft lists repo paths that were not actually read or verified in the workspace, violating the rule to only list paths you read and mark others as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -510,7 +522,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 05-deals (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "05-deals/design/eng-check.md",
    "05-deals/README.md"
@@ -528,7 +540,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-security-20261218.md"
+  "output": "00-hq/knowledge/R-b5-security-20261218.md",
+  "reviewed": "2026-12-22T19:06:40Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents a \"Load-balancing\" row and specific technical details (Redis, S3, Cloudflare) that are not present in the provided repo files, violating the rule to only list items backed by the eng-check.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-seo-20261218",
@@ -599,25 +614,29 @@
   "owner": "Sutra",
   "playbook": "marketing-growth-hacker",
   "title": "Why no sale yet: Telugu deals channel (affiliate)",
-  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft includes invented details not present in the repository files, so it is not fully grounded in the provided data.",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "00-hq/MONEY-LOOP.md"
   ],
   "created": "2026-12-19T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-19T08:56:35Z",
+  "updated": "2026-12-22T19:34:39Z",
   "kind": "indic",
   "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/CEO-b5-20261219-1.md"
+  "output": "00-hq/knowledge/CEO-b5-20261219-1.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-22T19:40:02Z",
+  "review_note": "free editor dropped (gemini-3.5-flash-lite): The draft includes invented details and ungrounded visitor numbers that violate repository rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261220",
@@ -657,7 +676,7 @@
   "playbook": "marketing-growth-hacker",
   "title": "Why no sale yet: Telugu deals channel (affiliate)",
   "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "status": "done",
   "read": [
    "05-deals/README.md",
    "00-hq/MONEY-LOOP.md"
@@ -675,7 +694,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/CEO-b5-20261220-1.md"
+  "output": "00-hq/knowledge/CEO-b5-20261220-1.md",
+  "reviewed": "2026-12-22T19:06:40Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly follows repo facts, marks unverified items, and lists five clear reasons grounded in the files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261221",
@@ -766,5 +788,23 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/CEO-b5-20261222-3.md"
+ },
+ {
+  "id": "R-b5-post-20261223",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "todo",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-22T19:58:23Z",
+  "last_error": "no model answered"
  }
 ]

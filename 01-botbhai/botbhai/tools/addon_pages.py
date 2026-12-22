@@ -246,7 +246,7 @@ def page(path, title, desc, h1, te, lead, body, ld):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{style}</style>
-<link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script></head><body>
+<link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script><link rel="stylesheet" href="/v2/kalpa-v2.css"></head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap"><a class="brand" href="/">{LOGO}Kalpa Labs</a>{back}</div></header>
 <main id="main" class="wrap">
@@ -279,7 +279,7 @@ def price_line(o):
 def cta(slug, o):
     # 17 Dec 2026 (design polish tip 5): "Ask about the Win-back campaign" wrapped at 390 px; the page's own heading
     # already names the add-on, the label stays one line and the full name stays for screen readers
-    return f'<a class="btn" href="/?addon={slug}#signup" aria-label="Ask about this add-on: {esc(o["name"])}">Ask about this add-on</a>'
+    return f'<a class="btn" href="/botbhai/?addon={slug}#signup" aria-label="Ask about this add-on: {esc(o["name"])}">Ask about this add-on</a>'
 
 
 def org():
@@ -325,9 +325,9 @@ def hub_page(os_):
                    for s, o in os_.items())
     body = (f'<h2>Add-ons</h2><ul class="list">{rows}</ul>'
             '<p class="note after">These help on their own or next to a BotBhai plan. Every BotBhai plan starts with a free '
-            '14-day pilot, and nothing is billed before you say yes.</p>'
+            '14-day pilot, and nothing is billed before you say yes. The price shown is the full price: no extra charges.</p>'
             '<div class="card end"><h3>Not sure which one?</h3><p class="note">Tell us about your business. Akhil replies personally on WhatsApp.</p>'
-            '<a class="btn" href="/#signup">Ask Akhil</a></div>')
+            '<a class="btn" href="/botbhai/#signup">Ask Akhil</a></div>')
     ld = {"@context": "https://schema.org", "@graph": [org(), {"@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i, "url": f"{BASE}{HUB}{s}/", "name": o["name"]} for i, (s, o) in enumerate(os_.items(), 1)]}]}
     return page(HUB, "BotBhai add-ons for salons, gyms and agents",

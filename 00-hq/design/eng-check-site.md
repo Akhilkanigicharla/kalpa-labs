@@ -28,6 +28,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Input caps: 00-hq/site/netlify/functions/chat.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-stand-verify.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/app-stand-verify.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/pv-relay.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/pv-relay.mjs | WARN | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-restore.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/app-restore.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-stand-order.mjs | PASS | no limit |
@@ -46,12 +48,16 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Input caps: 00-hq/site/netlify/functions/tlb-refresh.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/ms-link.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/ms-link.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/app-dodo-webhook.mjs | WARN | webhook: platform-signed, rate set by sender |
+| Input caps: 00-hq/site/netlify/functions/app-dodo-webhook.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/tlb-buy.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/tlb-buy.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/ms-claim.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/ms-claim.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-verify.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/app-verify.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/region.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/region.mjs | WARN | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/ms-video.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/ms-video.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/tlb-key.mjs | PASS | no limit |
@@ -66,21 +72,25 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Input caps: 00-hq/site/netlify/functions/app-paypal-capture.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/ms-revise.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/ms-revise.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/app-dodo-checkout.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/app-dodo-checkout.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/kit-pay.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/kit-pay.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/kit-webhook.mjs | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 00-hq/site/netlify/functions/kit-webhook.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-unlock.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/app-unlock.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/app-dodo-confirm.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/app-dodo-confirm.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/ms-brief.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/ms-brief.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-webhook.mjs | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 00-hq/site/netlify/functions/app-webhook.mjs | PASS | no input length cap |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
-| Graceful Degradation (browser fetch failures are caught) | PASS | 7 file(s) call the server, all catch errors |
+| Graceful Degradation (browser fetch failures are caught) | PASS | 8 file(s) call the server, all catch errors |
 | Performance Budgets (page + JS < 250 KB) | PASS | index.html: 199 KB |
-| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 39 server file(s) checked per call |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 47 server file(s) checked per call |
 | Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
 | Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
 | Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
@@ -91,7 +101,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 | Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
-| CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets, cron runs locked) | PASS | 93 workflow(s) checked |
+| CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets, cron runs locked) | PASS | 98 workflow(s) checked |
 
 ## All 145 items (fill: done / not relevant + why / missing + roadmap id)
 

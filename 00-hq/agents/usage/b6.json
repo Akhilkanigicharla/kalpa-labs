@@ -1,9 +1,9 @@
 {
  "calls": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 13,
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 14,
   "GEMINI_API_KEY|gemini-3.8-flash": 1,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 32,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 6
+  "GROQ_API_KEY|openai/gpt-oss-120b": 36,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 8
  },
  "date": "2026-12-22",
  "spent": []

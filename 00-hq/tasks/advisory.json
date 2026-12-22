@@ -473,7 +473,7 @@
   "owner": "Spardha",
   "title": "Competitor read-out: Tab Lifeboat (Tuesday)",
   "details": "Follow your SOP for Tab Lifeboat. Date every fact with its file's date; data older than 60 days is a gap.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/research/v2-competitors-2026-12-12.md",
    "04-extensions/research/competitor-teardown-2026-12-04.md"
@@ -483,21 +483,17 @@
   "playbook": "competitor-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-22T00:54:44Z",
-  "model": "gemini-3.8-flash",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "source https://gettoby.com/pricing is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://workona.com/pricing is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://workona.com/help/subscriptions-billing is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://partizion.io/pricing is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://tabsoutliner.com is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://one-tab.com is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://raindrop.io/pro/buy is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://github.com/Glench/ExtPay is not in the files given; cite only links that appear there (no invented URLs)"
-  ],
+  "updated": "2026-12-22T01:22:58Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "gemini-3.5-flash-lite",
   "tries": 2,
-  "vigil_notes": "FIX:\n- source https://gettoby.com/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://workona.com/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://workona.com/help/subscriptions-billing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://partizion.io/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://tabsoutliner.com is not in the files given; cite only links that appear there (no invented URLs)"
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-rivals-lifeboat-20261222.md"
  },
  {
   "id": "D-C98",
@@ -546,17 +542,16 @@
   "status": "todo",
   "created": "2026-12-22T00:00:00Z",
   "source_task": "C96",
-  "updated": "2026-12-22T00:53:34Z",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "qwen/qwen3.8-27b",
+  "updated": "2026-12-22T01:20:45Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 2,
+   "accuracy": 3,
    "usefulness": 3,
-   "complete": 3,
-   "rules": 4
+   "complete": 2,
+   "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Remove invented \"Bull\" and \"Bear\" points not found in the repo file (e.g., \"card integrity,\" \"cascading failures\").\n- Mark \"Pre-mortem\" scenarios as UNVERIFIED or remove them, as they are speculative and not in the repo.\n- Replace \"Maths: 1 + 1 = 2\" with a statement that no quantitative data is available in the provided files.\n- Clarify that the \"RECOMMEND\" is based solely on the task description in ROADMAP.md, not on external operational risks.",
-  "last_error": "vigil unavailable"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Mark the speculative benefit “Centralizing daily call counts … could give Akhil direct visibility” as UNVERIFIED.\n- Replace the “INSUFFICIENT DATA” verdict with a clear yes/no answer (e.g., “No – insufficient evidence that the Build sprint may write to the CEO Room’s `or_usage` card”).\n- Ensure any pre‑mortem predictions are labeled UNVERIFIED or removed.\n- Remove or re‑label any other unverified assumptions (e.g., “The `--usage` flag is implemented or planned”) as UNVERIFIED.\n- Keep the brief concise (≤1 min read) and in plain English."
  }
 ]

@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **R-advisory-rivals-lifeboat-20261222** Competitor read-out: Tab Lifeboat (Tuesday) → RECOMMEND Add Google Drive backup as Pro feature | DON'T | INSUFFICIENT DATA - Biggest unmet need is trust; Drive backup fills gap at near-zero marginal cost and differentiates from account-based riva (`00-hq/knowledge/R-advisory-rivals-lifeboat-20261222.md`)
+
 - **D-C98** Decision brief for C98: b4 · (Akhil, decide, 3 min) Extension 2 route: read the 27 Nov tab → RECOMMEND money route | DON'T - rebuild a removed extension from the 27 Nov table (`00-hq/knowledge/D-C98.md`)
 
 - **D-C105** Decision brief for C105: hq · (decide, 2 min) SignuDoc for client agreements (A298, 00-hq/ → RECOMMEND (c) wait until the first client needs e-signing - Nothing is on sale today and deploying early incurs unnecessary SaaS fees or setup work. (`00-hq/knowledge/D-C105.md`)

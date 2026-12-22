@@ -14,7 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://kalpalabs.dpdns.org"
 PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html",   # v2.6: the Tab Lifeboat thank-you page carries a purchase id; never indexed
-           "map-story/download/index.html", "map-story/order/index.html"}   # b8 Map Story: after-payment pages, noindex
+           "map-story/download/index.html", "map-story/order/index.html",
+           "v2-home/index.html"}   # 22 Dec 2026: new home preview (draft PR); noindex until Akhil says yes and it replaces index.html   # b8 Map Story: after-payment pages, noindex
 
 
 _ROUTES = {}

@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Install or update the Kalpa company brain on the SECOND Oracle server (the n8n box). Idempotent.
+# Run by .github/workflows/brain.yml:  sudo bash install.sh   (files next to this script)
+# Python 3 standard library only: nothing is downloaded. Opens no port. Refuses the gold-bot server.
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"; cd "$DIR"
+U="${SUDO_USER:-ubuntu}"
+if pgrep -f terminal64.exe >/dev/null 2>&1 || [ -d "/home/$U/.wine" ] || [ -e /usr/local/bin/kalpa-kill ]; then
+  echo "STOP: this looks like the gold-bot server (MT5/wine found). Nothing changed."; exit 3
+fi
+python3 -c 'import sys; sys.exit(sys.version_info < (3, 10))' || { echo "needs Python 3.10+"; exit 1; }
+
+echo "1/4 user and folders"
+id kalpabrain >/dev/null 2>&1 || useradd --system --no-create-home --shell /usr/sbin/nologin kalpabrain
+install -d -m 755 /opt/kalpa-brain
+install -d -o kalpabrain -g kalpabrain -m 700 /var/lib/kalpa-brain
+install -d -m 700 /etc/kalpa
+[ -f /etc/kalpa/brain.env ] || { umask 077; : > /etc/kalpa/brain.env; }
+chmod 600 /etc/kalpa/brain.env
+
+echo "2/4 code"
+install -m 644 brain.py config.json /opt/kalpa-brain/
+python3 -m py_compile /opt/kalpa-brain/brain.py
+
+echo "3/4 config check"
+(cd /opt/kalpa-brain && python3 -c "import brain, json; c=brain.load_config(); print('config ok:', len(c['dispatch_allow']), 'menu jobs')")
+
+echo "4/4 service"
+install -m 644 kalpa-brain.service /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable kalpa-brain.service >/dev/null
+systemctl restart kalpa-brain.service
+sleep 5
+echo "service: $(systemctl is-active kalpa-brain.service); RAM $(free -m | awk '/Mem:/{print $2}') MB total, $(free -m | awk '/Mem:/{print $7}') MB free"
+[ -s /etc/kalpa/gh_token ] && echo "GitHub token: present" || echo "GitHub token: MISSING (heal/plan cannot read or start jobs)"
+for k in BRAIN_BOT_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY SAMBANOVA_API_KEY CLOUDFLARE_API_TOKEN KL_LOCAL_URL; do
+  grep -q "^$k=." /etc/kalpa/brain.env && echo "$k: present" || echo "$k: missing"
+done

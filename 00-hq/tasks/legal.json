@@ -1347,15 +1347,17 @@
   "playbook": "sebi-data-guard",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-22T21:02:52Z",
+  "updated": "2026-12-22T21:25:18Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
-  "last_error": "vigil unavailable"
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "tries": 2,
+  "vigil_notes": "FIX:  \n- The draft incorrectly claims “No issues found”; the Bhasha Kids privacy notice lacks a contact and grievance officer, violating L26 and L2.  \n- No method for verifiable parental consent is described, violating L28.  \n- The privacy notice does not provide a contact or a grievance contact, violating L26 and L2.  \n- The README does not include a privacy notice for the app itself, which is required by L26.  \n- The draft omits these findings, so it is incomplete and inaccurate.",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  }
  },
  {
   "id": "L-M-tips-b8-2026w52-pack-r2",
@@ -1375,15 +1377,17 @@
   "created": "2026-12-23T00:00:00Z",
   "source_task": "M-tips-b8-2026w52-pack-r2",
   "pack": true,
-  "updated": "2026-12-22T21:05:40Z",
+  "updated": "2026-12-22T21:27:05Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 4: the quoted words \"Grievance officer name and contact; 48 h / 1 month\" are not in the file reviewed; copy them exactly or drop the finding"
+   "line 3: the quoted words \"MISSING: affiliate disclosure\" are not in the file reviewed; copy them exactly or drop the finding",
+   "line 4: the quoted words \"MISSING: specific date for opens soon\" are not in the file reviewed; copy them exactly or drop the finding",
+   "line 5: the quoted words \"MISSING: exam outcome disclaimer\" are not in the file reviewed; copy them exactly or drop the finding",
+   "line 6: the quoted words \"MISSING: privacy policy link and data retention in\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"Grievance officer name and contact; 48 h / 1 month\" are not in the file reviewed; copy them exactly or drop the finding",
-  "last_error": "vigil unavailable"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- line 3: the quoted words \"MISSING: affiliate disclosure\" are not in the file reviewed; copy them exactly or drop the finding\n- line 4: the quoted words \"MISSING: specific date for opens soon\" are not in the file reviewed; copy them exactly or drop the finding\n- line 5: the quoted words \"MISSING: exam outcome disclaimer\" are not in the file reviewed; copy them exactly or drop the finding\n- line 6: the quoted words \"MISSING: privacy policy link and data retention in\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "L-M-b8-pinveil-launch-pack-r2",

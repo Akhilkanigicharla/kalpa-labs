@@ -3,7 +3,6 @@ import "@fontsource/anek-latin/400.css";
 import "@fontsource/anek-latin/600.css";
 import "@fontsource/rozha-one/400.css";
 import "../../assets/ui.css";
-import { strToU8 } from "fflate";
 import { lock, passOk, unlock as unlockFile } from "../../lib/crypto";
 import * as db from "../../lib/db";
 import { demoChats } from "../../lib/demo";
@@ -23,6 +22,7 @@ function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, 
     if (v === undefined || v === null || v === false) continue;
     if (k.startsWith("on") && typeof v === "function") el.addEventListener(k.slice(2), v as EventListener);
     else if (k === "class") el.className = String(v);
+    else if (k === "style") el.style.cssText = String(v);   // CSSOM, allowed by the strict CSP (a style attribute is not)
     else el.setAttribute(k, v === true ? "" : String(v));
   }
   for (const c of kids) if (c !== null && c !== undefined && c !== false) el.append(c);
@@ -31,6 +31,7 @@ function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, 
 const icon = (path: string) => { const s = document.createElementNS("http://www.w3.org/2000/svg", "svg"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); s.innerHTML = path; return s; };
 const STAR = '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>';
 const main = document.getElementById("main") as HTMLElement;
+const put = (...kids: Kid[]) => { for (const k of kids) if (k) main.append(k); };
 const qInput = document.getElementById("q") as HTMLInputElement;
 const day = (t: number) => new Date(t).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
 const siteBadge = (s: SiteId) => h("span", { class: "site", "data-s": s }, SITE_NAMES[s]);
@@ -112,7 +113,7 @@ function viewWelcome() {
     await safely("add the sample chats", async () => { for (const c of demoChats()) await db.saveChat(c, "demo"); await reload(); });
     location.hash = "#search";
   });
-  main.append(
+  put(
     h("section", { class: "hero" },
       h("h1", {}, "Every AI chat you've had, in one place you control"),
       h("p", {}, "Save chats from ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Copilot. Search all of them at once, star the answers you need, and export them. Your chats stay on this computer."),
@@ -139,7 +140,7 @@ function viewSearch() {
   const q = qInput.value;
   const p = parseQuery(q);
   if (!chats.length) {
-    main.append(emptyVault());
+    put(emptyVault());
     return;
   }
   const chips = h("div", { class: "chips", "aria-label": "Filters found in your search" }, ...p.chips.map((c) =>
@@ -155,7 +156,7 @@ function viewSearch() {
       hit.prompt ? h("p", { class: "q" }, `You: ${firstLine(hit.prompt, 140)}`) : null,
       markTerms(h("p", { class: "a" }, snippet(hit.answer || hit.prompt, hit.terms)), hit.terms),
     )))));
-  main.append(chips, head, list);
+  put(chips, head, list);
 }
 function markTerms(el: HTMLElement, terms: string[]): HTMLElement {
   if (!terms.length) return el;
@@ -206,7 +207,7 @@ function viewChats(folderArg: string) {
   const update = () => { bar.hidden = selected.size === 0; count.textContent = `${selected.size} selected`; };
   const all = h("input", { type: "checkbox", "aria-label": "Select all shown chats" }) as HTMLInputElement;
   all.addEventListener("change", () => { for (const b of main.querySelectorAll<HTMLInputElement>("input[data-id]")) { b.checked = all.checked; all.checked ? selected.add(b.dataset.id!) : selected.delete(b.dataset.id!); } update(); });
-  main.append(
+  put(
     h("div", { class: "row", style: "justify-content:space-between" }, h("h1", {}, folderName ?? "All chats"), h("div", { class: "row" }, siteSel, folderId && folderId !== "none" ? folderMenu(folderId) : null)),
     h("p", { class: "muted small" }, plural(shown.length, "chat")),
     bar,
@@ -297,7 +298,7 @@ async function viewChat(arg: string) {
     });
     return h("article", { class: `msg ${m.role}`, id: `m${i}` }, h("header", {}, h("span", {}, m.role === "user" ? "You" : SITE_NAMES[c.site]), star), body);
   });
-  main.append(
+  put(
     h("div", { class: "meta" }, siteBadge(c.site), h("span", {}, `Started ${day(c.createdAt)}`), h("span", {}, `Saved ${day(c.savedAt)}`), h("span", {}, plural(c.messages.length, "message"))),
     title,
     h("div", { class: "row", style: "margin:10px 0" }, folderSel, pin, tagInput),
@@ -311,9 +312,9 @@ async function viewChat(arg: string) {
 // ---------- starred answers
 function viewStarred() {
   const items = chats.flatMap((c) => c.messages.map((m, i) => ({ c, m, i })).filter((x) => x.m.starred));
-  main.append(h("h1", {}, "Starred answers"), h("p", { class: "muted" }, "Answers you starred, from every AI site. Star one with the ☆ next to any answer."));
+  put(h("h1", {}, "Starred answers"), h("p", { class: "muted" }, "Answers you starred, from every AI site. Star one with the ☆ next to any answer."));
   if (!items.length) { main.append(h("div", { class: "card empty" }, icon(STAR), h("p", {}, "No starred answers yet. Open a chat and tap the star next to an answer you'll want again."))); return; }
-  main.append(h("ul", { class: "results" }, ...items.map(({ c, m, i }) => h("li", {}, h("a", { class: "hit", href: `#chat/${encodeURIComponent(c.id)}/${i}` }, h("div", { class: "card" },
+  put(h("ul", { class: "results" }, ...items.map(({ c, m, i }) => h("li", {}, h("a", { class: "hit", href: `#chat/${encodeURIComponent(c.id)}/${i}` }, h("div", { class: "card" },
     h("div", { class: "meta" }, siteBadge(c.site), h("span", {}, day(m.ts ?? c.updatedAt))), h("h3", {}, c.title),
     c.messages[i - 1]?.role === "user" ? h("p", { class: "q" }, `You: ${firstLine(c.messages[i - 1]!.text, 140)}`) : null,
     h("p", { class: "a" }, firstLine(m.text, 220))))))));
@@ -342,7 +343,7 @@ function viewSnippets() {
   let t = 0;
   find.addEventListener("input", () => { clearTimeout(t); t = window.setTimeout(draw, 300); });   // debounced (UX pattern 7)
   langSel.addEventListener("change", draw);
-  main.append(h("h1", {}, "Code"), h("p", { class: "muted" }, `${plural(all.length, "code block")} from your chats.`, isPro() ? "" : " ", isPro() ? null : h("span", { class: "lock" }, "Pro")), h("div", { class: "row", style: "margin:10px 0" }, find, langSel), list);
+  put(h("h1", {}, "Code"), h("p", { class: "muted" }, `${plural(all.length, "code block")} from your chats.`, isPro() ? "" : " ", isPro() ? null : h("span", { class: "lock" }, "Pro")), h("div", { class: "row", style: "margin:10px 0" }, find, langSel), list);
   draw();
 }
 
@@ -359,7 +360,7 @@ async function viewPrompts() {
   });
   text.value = localStorage.getItem("acv-draft") ?? "";   // autosave the draft (UX pattern 6)
   text.addEventListener("input", () => localStorage.setItem("acv-draft", text.value));
-  main.append(h("h1", {}, "Prompts"), h("p", { class: "muted" }, "Keep the prompts that work, and copy them into any AI site."),
+  put(h("h1", {}, "Prompts"), h("p", { class: "muted" }, "Keep the prompts that work, and copy them into any AI site."),
     h("div", { class: "card stack" }, text, err, h("div", { class: "row" }, save, h("span", { class: "small muted" }, isPro() ? "" : `${prompts.length} of ${FREE.prompts} on Free`))),
     h("ul", { class: "results", style: "margin-top:16px" }, ...prompts.map((p: Prompt) => {
       const copy = h("button", { class: "btn small", type: "button" }, "Copy");
@@ -422,7 +423,7 @@ function viewImport() {
     });
     restoreIn.value = "";
   });
-  main.append(
+  put(
     h("h1", {}, "Import and backup"),
     h("section", { class: "card stack" },
       h("h2", {}, "Bring in your whole history"),
@@ -477,7 +478,7 @@ async function viewSettings() {
     toast("Everything was moved to the trash. It's emptied after 30 days.", { undo: async () => { const d = await db.db(); const ids = (await d.getAllKeys("trash")).map(String); await db.undoTrash(ids); await reload(); render(); } });
     render();
   });
-  main.append(
+  put(
     h("h1", {}, "Settings"),
     h("section", { class: "card stack" }, h("h2", {}, "Saving"),
       h("label", { class: "check" }, pageBtn, h("span", {}, "Show the small Save button on AI chat pages")),
@@ -486,7 +487,7 @@ async function viewSettings() {
     h("section", { class: "card stack", style: "margin-top:16px", id: "privacy" }, h("h2", {}, "Privacy, checked"),
       h("p", {}, "What this extension is allowed to do, read straight from its own manifest:"),
       h("ul", { class: "small" },
-        h("li", {}, `Read pages only on: ${(perms.host_permissions ?? []).map((p) => p.replace(/^https:\/\/|\/\*$/g, "")).join(", ")}.`),
+        h("li", {}, `Read pages only on: ${(perms.host_permissions ?? []).map((p: string) => p.replace(/^https:\/\/|\/\*$/g, "")).join(", ")}.`),
         h("li", {}, `Other permissions: ${(perms.permissions ?? []).join(", ")}. No "all websites", no "tabs", no history.`),
         h("li", {}, "Network: none, except Kalpa Labs' licence check, used only if you restore a Pro payment and allow it. It receives your payment ID, never a chat."),
         h("li", {}, "No analytics, no ads, no newsletter, no remote code."),
@@ -517,7 +518,7 @@ function viewPro() {
   const offers = (region: "in" | "intl") => OFFERS.filter((o) => o.region === region).map((o) => h("div", { class: "card offer stack" },
     h("div", {}, h("strong", {}, o.label)), h("div", { class: "price" }, o.price, h("span", { class: "small muted" }, ` ${o.per}`)), h("p", { class: "small muted" }, o.note),
     PAYMENTS_ON ? h("a", { class: "btn primary", href: payUrl(o.item), target: "_blank", rel: "noopener" }, `Get Pro ${o.label.toLowerCase()}`) : h("button", { class: "btn", type: "button", disabled: true }, "Opens soon")));
-  main.append(
+  put(
     h("h1", {}, st.pro ? "You have Pro" : "AI Chat Vault Pro"),
     st.pro ? h("p", { class: "notice" }, `Pro is on until ${day(st.endsAt!)}. Thank you for supporting a small Indian team.`) : st.reason === "ended" ? h("p", { class: "notice" }, `Your Pro ended on ${day(st.endsAt!)}. Everything you saved is still here.`) : null,
     h("ul", { class: "ticks" }, ...PRO_LINES.map((l) => h("li", {}, l))),
@@ -532,7 +533,7 @@ function viewPro() {
 
 // ---------- theme, keyboard, boot
 function applyTheme() { if (settings.theme === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", settings.theme); }
-document.getElementById("searchForm")!.addEventListener("submit", (e) => { e.preventDefault(); location.hash === "#search" ? render() : (location.hash = "#search"); });
+document.getElementById("searchForm")!.addEventListener("submit", (e) => { e.preventDefault(); if (location.hash === "#search") render(); else location.hash = "#search"; });
 qInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = window.setTimeout(() => { if (route().name !== "search") location.hash = "#search"; else render(); }, 250); });   // debounced
 document.addEventListener("keydown", (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName) || (e.target as HTMLElement).isContentEditable;
@@ -556,4 +557,3 @@ browser.storage.onChanged.addListener((_c, area) => { if (area === "local") void
   browser.runtime.onMessage.addListener(() => undefined);
   setInterval(async () => { const n = (await db.allChats()).length; if (n !== chats.length) { await reload(); if (route().name === "search") render(); } }, 5000);
 })();
-void strToU8;

@@ -12,7 +12,7 @@
     "test": "vitest run",
     "lint": "biome lint lib entrypoints tests",
     "test:e2e": "npm run build && node tests/e2e/vault.e2e.mjs",
-    "icons": "node tools/icons.mjs",
+    "icons": "python3 tools/icons.py",
     "postinstall": "wxt prepare"
   },
   "dependencies": {

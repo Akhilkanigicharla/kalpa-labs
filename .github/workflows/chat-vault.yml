@@ -1,0 +1,48 @@
+# AI Chat Vault: compile, lint, unit tests, build, then the real-Chrome customer test with screenshots.
+# Screenshots go to the bot-only branch shots/chat-vault (force-pushed each run; nothing else lives there) so they
+# can be seen on GitHub from a phone. Never touches main, never publishes the extension anywhere.
+name: AI Chat Vault
+on:
+  pull_request:
+    paths: ["04-extensions/chat-vault/**", ".github/workflows/chat-vault.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: chat-vault-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 04-extensions/chat-vault
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm ci
+      - run: npm run compile
+      - run: npm run lint
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: node tests/e2e/vault.e2e.mjs
+      - name: Push the screenshots to shots/chat-vault
+        if: always()
+        working-directory: ${{ runner.temp }}
+        env:
+          SRC: ${{ github.workspace }}/04-extensions/chat-vault/design/screens
+          REF: ${{ github.event.pull_request.head.sha || github.sha }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p cv && cd cv
+          cp "$SRC"/*.png . 2>/dev/null || true
+          printf '# AI Chat Vault screenshots\n\nBuilt from commit %s.\n' "$REF" > README.md
+          git init -q -b shots/chat-vault
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "AI Chat Vault screenshots from $REF"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" shots/chat-vault

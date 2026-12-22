@@ -431,7 +431,7 @@ def call(models, messages, env, post):
             url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", env["CLOUDFLARE_ACCOUNT_ID"])
         try:
             hdr = {"Authorization": f"Bearer {env.get('KL_LOCAL_KEY', 'local') if key == 'KL_LOCAL_URL' else env[key]}", "Content-Type": "application/json"}
-            pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": 8000}
+            pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": 2500 if key == "KL_LOCAL_URL" else 8000}
             if "generativelanguage" in url:  # Gemini thinks inside max_tokens: keep thinking short so the answer fits
                 pay["reasoning_effort"] = "low"
             try:
@@ -474,9 +474,13 @@ def call(models, messages, env, post):
     return None, None
 
 
+LOCAL_TIMEOUT = 900  # A529: the runner's CPU model reads a 5K-token prompt and writes ~8 tokens a second; hosted models get 120 s
+
+
 def http_post(url, headers, payload):
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={**headers, "User-Agent": "kalpa-runner"})
-    with urllib.request.urlopen(req, timeout=120) as r:
+    local = bool(os.environ.get("KL_LOCAL_URL")) and url.startswith(os.environ["KL_LOCAL_URL"])
+    with urllib.request.urlopen(req, timeout=LOCAL_TIMEOUT if local else 120) as r:
         return json.load(r)
 
 

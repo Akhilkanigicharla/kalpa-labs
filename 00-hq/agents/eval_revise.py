@@ -154,7 +154,10 @@ def roles(idx, env):
             if k not in pick or t.get("updated", "") > pick[k].get("updated", ""):
                 pick[k] = t
     rows = []
+    only = [k for k in os.environ.get("KL_EVAL_KINDS", "").split(",") if k]  # local mode: a few kinds (CPU is slow)
     for k in sorted(pick):
+        if only and k not in only:
+            continue
         task, post = pick[k], Counter()
         res = R.work(clean(task), env, post, models=[R.LOCAL] if env.get("KL_ONLY_LOCAL") else None)
         row = {"kind": k, "id": task["id"], "first_choice": R.ROUTES[k][0][2], "model": (res or {}).get("model"),

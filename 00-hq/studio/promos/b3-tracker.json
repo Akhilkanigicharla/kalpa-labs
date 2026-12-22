@@ -33,7 +33,7 @@
    "footage": "progress",
    "say": "Topics come back for revision after one, three, seven and twenty-one days, and it tells you plainly when time is short.",
    "title": "Revision on days\n1, 3, 7 and 21",
-   "focus_y": 60
+   "focus_y": 150
   },
   {
    "id": "offer",
@@ -41,7 +41,7 @@
    "footage": "telugu",
    "say": "It works in Telugu, English and Hindi. It's free, needs no sign-up, and works offline.",
    "title": "Telugu. English. Hindi.\nFree, no sign-up.",
-   "focus_y": 60
+   "focus_y": 300
   },
   {
    "id": "cta",

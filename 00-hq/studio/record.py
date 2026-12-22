@@ -39,6 +39,17 @@ def sample(exam: str, lang: str = "en") -> dict:
             "topics": topics, "days": days, "mocks": [], "tm": {}, "mins": {"2026-12-21": 45}, "timer": None}
 
 
+TAPS: list = []   # (wall time, x, y) of every tap in the clip being recorded; promo.py draws a touch ripple there
+
+
+def tap(pg, locator, pause: int = 900):
+    box = locator.bounding_box()
+    if box:
+        TAPS.append((time.time(), box["x"] + box["width"] / 2, box["y"] + box["height"] / 2 + pg.evaluate("window.scrollY")))
+    locator.click()
+    pg.wait_for_timeout(pause)
+
+
 def soft_scroll(pg, dy: int, ms: int = 1600, steps: int = 32):
     for _ in range(steps):
         pg.mouse.wheel(0, dy / steps)
@@ -86,6 +97,7 @@ def record(exam: str, out: pathlib.Path) -> dict:
         cdp.send("Page.startScreencast", {"format": "jpeg", "quality": 92, "maxWidth": W * DSF, "maxHeight": H * DSF,
                                           "everyNthFrame": 1})
         pg.wait_for_timeout(400)
+        TAPS.clear()
         steps(pg)
         pg.wait_for_timeout(300)
         cdp.send("Page.stopScreencast")
@@ -106,36 +118,38 @@ def record(exam: str, out: pathlib.Path) -> dict:
                         "-crf", "16", "-preset", "medium", str(dst)], check=True)
         shutil.rmtree(folder, ignore_errors=True)
         total = frames[-1][1] - frames[0][1] + 0.5
-        meta["clips"][name] = {"file": dst.name, "start": 0.0, "end": round(total, 2), "frames": len(frames)}
+        t0 = frames[0][1]
+        meta["clips"][name] = {"file": dst.name, "start": 0.0, "end": round(total, 2), "frames": len(frames),
+                               "taps": [{"t": round(t - t0, 2), "x": round(x), "y": round(y)} for t, x, y in TAPS if t >= t0]}
 
     def welcome(pg):  # English only here; Telugu gets its own scene, so one scene never mixes languages
-        pg.wait_for_timeout(1600)
-        soft_scroll(pg, 220, 1400)
-        pg.wait_for_timeout(900)
+        pg.wait_for_timeout(1800)
+        nxt = pg.locator(".welcome .btn").first
+        if nxt.count():
+            tap(pg, nxt, 1400)
 
     def today(pg):
         pg.wait_for_timeout(700)
-        tasks = pg.locator(".task:not(.done)")
-        for i in range(min(2, tasks.count())):
-            pg.locator(".task:not(.done)").first.click()
-            pg.wait_for_timeout(1100)
-        soft_scroll(pg, 260, 1200)
-        pg.wait_for_timeout(500)
+        for _ in range(2):
+            if pg.locator(".task:not(.done)").count():
+                tap(pg, pg.locator(".task:not(.done)").first, 1100)
+        soft_scroll(pg, 200, 1100)
+        pg.wait_for_timeout(400)
 
     def progress(pg):
-        pg.get_by_role("button", name="Progress", exact=True).click()
-        pg.wait_for_timeout(800)
+        tap(pg, pg.get_by_role("button", name="Progress", exact=True), 800)
         subj = pg.locator(".subj summary")
         if subj.count():
-            subj.first.click()
-            pg.wait_for_timeout(600)
-        soft_scroll(pg, 520, 2200)
-        pg.wait_for_timeout(600)
+            tap(pg, subj.first, 700)
+        soft_scroll(pg, 360, 1800)
+        pg.wait_for_timeout(500)
 
     def telugu(pg):
-        pg.wait_for_timeout(1200)
-        soft_scroll(pg, 300, 1500)
         pg.wait_for_timeout(900)
+        if pg.locator(".task:not(.done)").count():
+            tap(pg, pg.locator(".task:not(.done)").first, 1100)
+        soft_scroll(pg, 160, 1000)
+        pg.wait_for_timeout(600)
 
     with sync_playwright() as p:
         b = p.chromium.launch()

@@ -80,6 +80,13 @@ def phone_parts(mask_path, bezel_path):
     hole = Image.new("L", b.size, 0)
     ImageDraw.Draw(hole).rounded_rectangle([pad, pad, pad + SCREEN_W - 1, pad + SCREEN_H - 1], r, fill=255)
     b.putalpha(Image.composite(Image.new("L", b.size, 0), b.getchannel("A"), hole))
+    fade = Image.new("RGBA", b.size, (0, 0, 0, 0))   # the card's lower edge fades out instead of slicing text
+    fd = ImageDraw.Draw(fade)
+    top = pad + SCREEN_H - 170
+    for k in range(170):
+        fd.line([(pad, top + k), (pad + SCREEN_W, top + k)], fill=(250, 247, 240, int(255 * (k / 170) ** 1.6)))
+    fade.putalpha(Image.composite(fade.getchannel("A"), Image.new("L", b.size, 0), hole))
+    b = Image.alpha_composite(b, fade)
     b.save(bezel_path)
     return pad
 
@@ -101,6 +108,14 @@ def title_pngs(text, prefix, big=88):
         im.save(p)
         paths.append(p)
     return paths, lh
+
+
+def ripple_png(path):
+    im = Image.new("RGBA", (120, 120), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.ellipse([10, 10, 110, 110], fill=(255, 255, 255, 90), outline=(47, 106, 58, 230), width=6)
+    d.ellipse([46, 46, 74, 74], fill=(255, 255, 255, 200))
+    im.save(path)
 
 
 def caption_png(text, path):
@@ -198,6 +213,18 @@ def scene_video(s, tmp, footage_dir, footage, promo):
                f"[{last}][scr]overlay=x={PHONE_X}:y='{PHONE_Y}+70*pow(max(0,1-t/0.5),2)':shortest=1[s1]",
                f"[s1][bz]overlay=x={PHONE_X}-{s['_bzoff']}:y='{PHONE_Y}-{s['_bzoff']}+70*pow(max(0,1-t/0.5),2)'[s2]"]
         last, n = "s2", 4
+        sx, sy = SCREEN_W / CROP_W, SCREEN_H / CROP_H
+        for k, tp_ in enumerate(c.get("taps", [])):   # touch ripple where the finger tapped, if it is inside the card
+            x = PHONE_X + tp_["x"] * sx - 60
+            y = PHONE_Y + (tp_["y"] - fy / 2) * sy - 60
+            if not (PHONE_X - 60 <= x <= PHONE_X + SCREEN_W - 60 and PHONE_Y - 60 <= y <= PHONE_Y + SCREEN_H - 60):
+                continue
+            t0 = max(0.0, tp_["t"] - 0.15)
+            inputs += ["-loop", "1", "-i", os.path.join(tmp, "ripple.png")]
+            fc += [f"[{n}:v]format=rgba,trim=0:{dur},setpts=PTS-STARTPTS,fade=t=in:st={t0:.2f}:d=0.12:alpha=1,"
+                   f"fade=t=out:st={t0 + 0.35:.2f}:d=0.3:alpha=1[rp{k}]",
+                   f"[{last}][rp{k}]overlay=x={x:.0f}:y={y:.0f}:enable='between(t,{t0:.2f},{t0 + 0.7:.2f})'[r{k}]"]
+            last, n = f"r{k}", n + 1
     for k, tp in enumerate(tps):
         st = 0.1 + 0.3 * k
         inputs += ["-loop", "1", "-i", tp]
@@ -273,6 +300,7 @@ def build(promo_path, footage_dir, voice_dir, out, music=None, music_credit=None
     tmp = tempfile.mkdtemp(prefix="promo-")
     background(os.path.join(tmp, "bg.png"))
     app_still(footage_dir, footage, os.path.join(tmp, "app-still.png"))
+    ripple_png(os.path.join(tmp, "ripple.png"))
     bzoff = phone_parts(os.path.join(tmp, "mask.png"), os.path.join(tmp, "bezel.png"))
     scenes, total = plan(promo, voice, footage)
     parts, captions = [], []

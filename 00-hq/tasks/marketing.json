@@ -5960,17 +5960,17 @@
    "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
    "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
   ],
-  "updated": "2026-12-22T05:22:04Z",
-  "model": "gemini-4-hydrogen",
-  "vmodel": "qwen/qwen3.8-27b",
+  "updated": "2026-12-22T05:51:06Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 4,
-   "rules": 5
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 3
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Add the other two campaign topics (why codes stop working, static vs dynamic) to complete the \"week of tips\" scope.\n- Ensure the final video includes Telugu, Hindi, Tenglish, and Hinglish versions to meet the 5-language rule."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Remove the “https://t.me/KalpaLabs” URL from the script and caption; keep only the call to join the Telegram channel without a link."
  },
  {
   "id": "M-tips-b8-2026w52-image-r2",
@@ -5981,7 +5981,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-tips-b8-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-22T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "image",
@@ -5999,7 +5999,17 @@
    "00-hq/knowledge/marketing/cards/M-tips-b8-2026w52.md",
    "00-hq/knowledge/M-tips-b8-2026w52-copy-r2.md",
    "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
-  ]
+  ],
+  "updated": "2026-12-22T05:52:36Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-image-r2.md"
  },
  {
   "id": "M-tips-b8-2026w52-telugu-r2",

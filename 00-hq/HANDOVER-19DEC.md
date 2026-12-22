@@ -90,6 +90,7 @@ Steps left (deploy session in the `kalpa-labs` cloud env, the only one that reac
 2. Live check from outside on a phone: `/pinveil/` loads, set a test PIN, unlock in Shuffle, Earphones and Phone Veil; `/pinveil/privacy` and `/pinveil/phone` open.
 3. Add `"pinveil": {"url": "https://kalpalabs.dpdns.org/pinveil/", "checks": ["page","headers","tap"]}` to `00-hq/launch/smoke-targets.json` so the 6-hourly smoke run watches it; add it to the Kalpa Launch checklist in the Kingdom control room.
 Waiting on Akhil: name PinVeil (pinveil.com/.in free on 19 Dec), prices (proposed Free / ₹999 / ₹2,999 a month), domain purchase.
+22 Dec: worldwide prices proposed in USD (Free / $19 / $49 a month, PayPal abroad; India ₹999 / ₹2,999 by Razorpay) with sources in `08-microapps/research/pinveil-2026-12-22-worldwide-prices.md`; pinveil.com still free on 22 Dec ($12.08 first year at Namecheap).
 22 Dec: cross-device Phone Veil built: QR pairing through `/pinveil/api/relay` (site function `pv-relay.mjs` + Blobs store `pinveil-relay`, ships with the site deploy, no new secret), end-to-end encrypted in the browser. Deploy steps above are unchanged; at the live check also pair a second phone by scanning the QR. Next build: server check of the PIN (Pro), Telugu/Hindi page.
 
 ## TET notes + organic plan

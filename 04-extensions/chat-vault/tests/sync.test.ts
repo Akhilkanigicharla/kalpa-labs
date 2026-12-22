@@ -34,11 +34,10 @@ describe("Obsidian notes", () => {
   it("syncs through a folder and updates in place the second time", async () => {
     const files = new Map<string, string>();
     const fs: NoteFS = {
-      read: async (p) => files.get(p.join("/")) ?? null,
-      write: async (p, t) => { files.set(p.join("/"), t); },
-      exists: async (p) => files.has(p.join("/")),
-      remove: async (p) => { files.delete(p.join("/")); },
-    } as unknown as NoteFS;
+      read: async (p: string[]) => files.get(p.join("/")) ?? null,
+      write: async (p: string[], t: string) => { files.set(p.join("/"), t); },
+      remove: async (p: string[]) => { files.delete(p.join("/")); },
+    };
     const mem = { map: {}, state: {} };
     const r1 = await syncNotes([chat("1", "Hi", { folderId: "w" })], folders, fs, mem, "AI Chats");
     expect(r1.created).toBe(1);

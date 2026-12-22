@@ -349,7 +349,7 @@
   "owner": "Scout",
   "title": "Micro-apps: score 3 one-problem app ideas from our notes",
   "details": "Pick 3 ideas from the repo notes and score each 1-5 on: clear problem, buyer in India, 1-week build, free to run. Table only; Akhil picks.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "08-microapps/README.md"
   ],
@@ -366,6 +366,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b8-idea-20261223.md"
+  "output": "00-hq/knowledge/R-b8-idea-20261223.md",
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor dropped (qwen/qwen3.8-27b): The draft does not identify the specific one-problem app ideas from the notes, making it impossible to verify the scores or usefulness.",
+  "closed_by": "closer (free models)"
  }
 ]

@@ -46,7 +46,7 @@
    "06-finops/docs/pilot-leads.md",
    "06-finops/docs/offer-pack.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-06T18:40:00Z",
   "updated": "2026-12-22T21:27:11Z",
   "output": "00-hq/knowledge/K034.md",
@@ -59,7 +59,10 @@
    "usefulness": 4,
    "complete": 5,
    "rules": 5
-  }
+  },
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft contains the specific unfinished placeholder \"[X]\" and unverified price figures (₹2,200, ₹44,000, ₹110) that were flagged in the editor's fix instructions.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K035",

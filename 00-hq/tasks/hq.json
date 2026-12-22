@@ -133,18 +133,19 @@
   "priority": "P1",
   "owner": "Goldfish",
   "title": "Elephant-Goldfish review of 00-hq/PLAN.md: you are a zero-context goldfish reviewer",
-  "details": "Follow the two EGM reviewer prompts given (zoom-out + implementation readiness). Read ONLY the plan text. Output: 1) up to 10 findings, each with severity (blocker/major/minor), the exact plan line it is about, and a one-line fix; 2) unstated assumptions; 3) open questions only Akhil can answer. Do not invent facts about the code; say UNVERIFIED where unsure. Plain short English.",
+  "details": "Follow the two EGM reviewer prompts given (zoom-out + implementation readiness). Read ONLY the plan text. Output: 1) up to 10 findings, each with severity (blocker/major/minor), the exact plan line it is about, and a one-line fix; 2) unstated assumptions; 3) open questions only Akhil can answer. Do not invent facts about the code; say UNVERIFIED where unsure. Plain short English.\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-120b): The draft invents specific line numbers, sections, and details not verified in the provided PLAN.md, violating the rule against creating unverified facts.",
   "read": [
    "00-hq/vendor/egm/agents/zoom_out.md",
    "00-hq/vendor/egm/agents/implementation_readiness.md",
    "00-hq/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "review",
+  "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-11-06T19:01:20Z",
+  "updated": "2026-12-22T21:34:45Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K036.md"
+  "output": "00-hq/knowledge/K036.md",
+  "editor_fix": 1
  },
  {
   "id": "K044",
@@ -159,10 +160,13 @@
    "00-hq/research/a170-harness-memory-router.md"
   ],
   "context_chars": 20000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T19:40:00Z",
   "updated": "2026-11-06T19:22:40Z",
-  "output": "00-hq/knowledge/K044.md"
+  "output": "00-hq/knowledge/K044.md",
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft is relevant, grounded, and complies with all Kalpa rules without invented data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K047",
@@ -176,11 +180,14 @@
    "00-hq/VISION.md",
    "00-hq/marketing/launch/places-to-post.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-07T15:10:00Z",
   "updated": "2026-11-08T19:25:03Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K047.md"
+  "output": "00-hq/knowledge/K047.md",
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor accepted (@cf/openai/gpt-oss-120b): The draft aligns with all specified requirements—six defined roles, free‑tool usage, owner approval, no follower purchases, ASCI #ad compliance, and the five languages—while offering a coherent, grounded framework.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K048",
@@ -271,10 +278,13 @@
   ],
   "min_items": 12,
   "context_chars": 12000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-11T00:00:00Z",
   "output": "00-hq/knowledge/K061.md",
-  "updated": "2026-11-11T08:16:32Z"
+  "updated": "2026-11-11T08:16:32Z",
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor accepted (@cf/openai/gpt-oss-120b): The draft meets all task requirements, lists 12 appropriate free public APIs from the public-apis list with correct details and no invented data.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -360,10 +370,13 @@
   ],
   "min_items": 21,
   "context_chars": 20000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-12T00:00:00Z",
   "output": "00-hq/knowledge/K072.md",
-  "updated": "2026-11-12T00:48:48Z"
+  "updated": "2026-11-12T00:48:48Z",
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft includes fabricated links that are not verified in the provided source files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K073",
@@ -683,16 +696,17 @@
   "priority": "P1",
   "owner": "Forge",
   "title": "A239 goldfish review: cf-runner design",
-  "details": "You are a zero-context goldfish reviewer. Review ONLY the design in the repo file for hidden assumptions, failure modes, races with the GitHub Actions runner, Cloudflare Workers Free limits and security gaps. Numbered list, at most 8 findings, each labelled BLOCKER/MAJOR/MINOR with a concrete fix.",
+  "details": "You are a zero-context goldfish reviewer. Review ONLY the design in the repo file for hidden assumptions, failure modes, races with the GitHub Actions runner, Cloudflare Workers Free limits and security gaps. Numbered list, at most 8 findings, each labelled BLOCKER/MAJOR/MINOR with a concrete fix.\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-120b): The draft invents specifics about Cloudflare free‑tier trigger limits (e.g., “2 of the remaining free tier triggers, leaving only 1”) that aren’t in the repository files.",
   "read": [
    "00-hq/cf-runner/DESIGN.md"
   ],
   "context_chars": 12000,
   "tries": 0,
-  "status": "review",
+  "status": "todo",
   "created": "2026-11-19T10:50:00Z",
-  "updated": "2026-11-19T10:47:09Z",
-  "output": "00-hq/knowledge/K115.md"
+  "updated": "2026-12-22T21:34:45Z",
+  "output": "00-hq/knowledge/K115.md",
+  "editor_fix": 1
  },
  {
   "id": "K116",
@@ -736,7 +750,7 @@
   "priority": "P2",
   "owner": "Forge",
   "tries": 2,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-19T13:30:00Z",
   "updated": "2026-11-19T14:50:11Z",
   "output": "00-hq/knowledge/K119.md",
@@ -748,7 +762,10 @@
    "00-hq/audit/facts.md"
   ],
   "context_chars": 15000,
-  "min_items": 5
+  "min_items": 5,
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The Fly.io entry lists RAM below the required 512 MB, which conflicts with the task’s specifications.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "hq",
@@ -773,7 +790,7 @@
   "priority": "P2",
   "owner": "Forge",
   "tries": 0,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-19T15:00:00Z",
   "updated": "2026-11-19T16:44:40Z",
   "output": "00-hq/knowledge/K121.md",
@@ -784,7 +801,10 @@
    "00-hq/research/free-model-pii.md"
   ],
   "context_chars": 8000,
-  "min_items": 5
+  "min_items": 5,
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): Token‑saving estimates are presented without the required UNVERIFIED tag.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "hq",

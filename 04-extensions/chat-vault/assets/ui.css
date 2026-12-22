@@ -32,6 +32,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .side a:hover{background:var(--soft)}
 .side a[aria-current="page"]{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
 .side .pro-link{color:var(--madder)}
+.more-btn{display:none}
 .folders{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
 .folders h3{font:600 12px var(--f-body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 12px 6px}
 .folders a{min-height:36px;font-size:15px}
@@ -143,7 +144,14 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   .shell{display:block}
   .side{position:fixed;inset:auto 0 0 0;top:auto;height:auto;z-index:6;flex-direction:row;justify-content:space-around;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:var(--panel);border-right:0;border-top:1px solid var(--rule);overflow-x:auto}
   .side a{flex-direction:column;gap:2px;min-height:52px;min-width:44px;flex:1;padding:4px 1px;font-size:10.5px}
-  .folders{display:none}
+  .folders,.side-extra{display:none}
+  .side a:not([data-nav=search]):not([data-nav=chats]):not([data-nav=starred]):not([data-nav=prompts]){display:none}
+  .more-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;min-height:52px;min-width:44px;padding:4px 1px;border:0;border-radius:var(--r-s);background:transparent;color:var(--fg);font:10.5px var(--f-body);cursor:pointer}
+  .more-btn[aria-expanded=true],.side:has(a[aria-current=page]:not([data-nav=search]):not([data-nav=chats]):not([data-nav=starred]):not([data-nav=prompts])) .more-btn{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
+  .more-btn svg{fill:currentColor;stroke:none}
+  .side.open{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:12px 8px calc(8px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);max-height:75vh;overflow:auto}
+  .side.open a{display:flex!important}
+  .side.open .more-btn{order:99}
   main{padding:16px 14px 100px}
   .toast-host{bottom:84px}
   .list li{grid-template-columns:auto 1fr;}

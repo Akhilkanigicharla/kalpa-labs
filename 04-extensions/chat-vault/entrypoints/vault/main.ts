@@ -93,6 +93,14 @@ browser.storage.onChanged.addListener((_c, area) => { if (area === "local") void
 // feature links in the side bar (before Settings) and feature blocks under the folders
 const settingsLink = document.querySelector('[data-nav="settings"]');
 for (const n of nav) settingsLink?.before(h("a", { href: `#${n.id}`, "data-nav": n.id, class: n.pro ? "has-pro" : undefined }, icon(n.icon), h("span", {}, n.label)));
+// phone: the bottom bar keeps four places and a More button that opens the rest as a sheet
+const side = document.querySelector<HTMLElement>(".side");
+const more = h("button", { type: "button", class: "more-btn", "aria-expanded": "false", "aria-label": "More places" }, icon('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'), h("span", {}, "More"));
+const closeMore = () => { side?.classList.remove("open"); more.setAttribute("aria-expanded", "false"); };
+more.addEventListener("click", () => { const open = !side?.classList.contains("open"); side?.classList.toggle("open", open); more.setAttribute("aria-expanded", String(open)); });
+window.addEventListener("hashchange", closeMore);
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMore(); });
+document.querySelector('[data-nav="pro"]')?.after(more);
 const sideExtra = h("div", { class: "side-extra", id: "sideExtra" });
 document.getElementById("folders")?.after(sideExtra);
 onReload(renderFolders);

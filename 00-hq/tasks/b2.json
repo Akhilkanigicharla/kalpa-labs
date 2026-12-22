@@ -555,17 +555,17 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "rules-watch",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-22T21:23:45Z",
+  "updated": "2026-12-22T21:41:35Z",
   "kind": "review",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "gemini-3.5-flash-lite",
   "scores": {
-   "accuracy": 1,
-   "usefulness": 1,
-   "complete": 1,
-   "rules": 1
+   "accuracy": 3,
+   "usefulness": 5,
+   "complete": 4,
+   "rules": 4
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Do not claim inability to see repo files; use the provided repo data.\n- List specs that are unchecked (`verified: false`) or older than 6 months.\n- Keep output in plain short English, up to 5 items.\n- Maintain Vigil persona without breaking character or mentioning AI/ChatGPT constraints."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Schengen and UAE example URLs are invented and not in the repo file; remove them or mark as UNVERIFIED.\n- Ensure the table lists up to 5 items maximum.\n- Check date math: 11 Dec 2026 is less than 6 months from 11 June 2026, so only `verified: false` items need to be listed."
  }
 ]

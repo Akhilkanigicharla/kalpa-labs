@@ -6,7 +6,7 @@ export const FEEDBACK_FORM_URL = "";   // "Tell us what you need" form, e.g. htt
 export const UNINSTALL_FORM_URL = "";  // "Why did you remove Tab Lifeboat?" form
 export const STORE_REVIEW_URL = "https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc/reviews";
 
-export const RATE_AFTER_RESTORES = 3;      // ask only after Tab Lifeboat has really helped someone
+export const RATE_AFTER_RESTORES = 1;      // v2.7 (reach plan 3): ask once it has really helped, i.e. after the first restore
 export const RATE_SNOOZE_DAYS = 30;        // "Not now" hides it for a month
 export const RATE_MAX_ASKS = 2;            // never more than twice in total
 

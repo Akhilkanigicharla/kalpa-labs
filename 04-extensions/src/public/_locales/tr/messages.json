@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat"
+  "message": "Tab Lifeboat – Otomatik Sekme ve Grup Kaydı"
  },
  "extDesc": {
-  "message": "Tüm sekmeleri ve sekme gruplarını tek tıkla kaydedin. Otomatik anlık görüntüler sayesinde çökme ya da güncelleme onları silmez."
+  "message": "Tüm sekmeler ve gruplar 5 dakikada bir otomatik kaydedilir. Tek tıkla geri yükleme. QR ya da bağlantıyla paylaşın. Hesap yok."
  }
 }

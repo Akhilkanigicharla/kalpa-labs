@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat"
+  "message": "Tab Lifeboat – Simpan Otomatis Tab & Grup Tab"
  },
  "extDesc": {
-  "message": "Simpan semua tab dan grup tab dengan satu klik. Snapshot otomatis, jadi crash atau update tidak akan menghapusnya."
+  "message": "Simpan semua tab dan grup otomatis tiap 5 menit. Pulihkan dengan satu klik setelah crash. Bagikan lewat link atau QR. Tanpa akun."
  }
 }

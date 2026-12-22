@@ -136,7 +136,7 @@ describe("v0.6 languages", () => {
   it("every store-listing language has a name and a description of at most 132 characters", async () => {
     const fs = await import("node:fs"); const path = await import("node:path");
     const dir = path.resolve(__dirname, "../public/_locales");
-    for (const l of fs.readdirSync(dir)) { const m = JSON.parse(fs.readFileSync(path.join(dir, l, "messages.json"), "utf8")); expect(m.extName.message).toBe("Tab Lifeboat"); expect(m.extDesc.message.length).toBeLessThanOrEqual(132); }
+    for (const l of fs.readdirSync(dir)) { const m = JSON.parse(fs.readFileSync(path.join(dir, l, "messages.json"), "utf8")); expect(m.extName.message.startsWith("Tab Lifeboat")).toBe(true); expect(m.extName.message.length).toBeLessThanOrEqual(45); expect(m.extDesc.message.length).toBeLessThanOrEqual(132); }
     expect(fs.readdirSync(dir).sort()).toEqual(["de", "en", "es", "fr", "hi", "id", "it", "ja", "pl", "pt_BR", "ro", "ru", "tr"]);
   });
 });

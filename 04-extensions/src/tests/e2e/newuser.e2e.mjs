@@ -18,8 +18,10 @@ const until = async (f, ms = 10000) => { const end = Date.now() + ms; for (;;) {
 await ctx.route("https://eu.i.posthog.com/**", (r) => r.fulfill({ status: 200, body: "{}" }));
 try {
   let [sw] = ctx.serviceWorkers(); sw ??= await ctx.waitForEvent("serviceworker"); const id = new URL(sw.url()).host;
-  const sessions = () => sw.evaluate(() => new Promise((ok) => chrome.runtime.sendMessage({ type: "list" }, (r) => ok(r?.sessions ?? []))));
-  const viaPage = async (m) => { const p = await ctx.newPage(); await p.goto(`chrome-extension://${id}/popup.html`); const r = await p.evaluate((x) => chrome.runtime.sendMessage(x), m); await p.close(); return r; };
+  // messages go from an extension page (a service worker can't message itself)
+  const ctl = await ctx.newPage(); await ctl.goto(`chrome-extension://${id}/options.html`);
+  const viaPage = (m) => ctl.evaluate((x) => chrome.runtime.sendMessage(x), m);
+  const sessions = async () => (await viaPage({ type: "list" })).sessions ?? [];
 
   console.log("install");
   const welcome = await until(() => ctx.pages().find((p) => p.url().includes("/welcome.html")));
@@ -63,7 +65,8 @@ try {
 
   console.log("a schedule with two windows");
   const two = await viaPage({ type: "import", text: `${base}/s1 | One\n${base}/s2 | Two\n\n${base}/s3 | Three\n${base}/s4 | Four` });
-  const sid = two.session?.id ?? (await sessions()).find((s) => s.tabs === 4)?.id;
+  check(two.ok && two.tabs === 4, `the 2-window session was imported (${two.tabs} tabs)`);
+  const sid = (await sessions()).find((s) => s.tabs === 4 && s.windows === 2)?.id;
   const set = await viaPage({ type: "schedule-set", text: JSON.stringify({ id: "t1", sessionId: sid, days: [0, 1, 2, 3, 4, 5, 6], at: "09:00", closeAt: "18:00" }) });
   check(set.ok !== false, "a schedule can be set on a 2-window session");
   await sw.evaluate(() => chrome.alarms.create("sched:open:t1", { when: Date.now() + 200 }));   // as if it were 09:00

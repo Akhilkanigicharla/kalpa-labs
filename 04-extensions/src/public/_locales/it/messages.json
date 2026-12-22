@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat"
+  "message": "Tab Lifeboat – Autosalva schede e gruppi"
  },
  "extDesc": {
-  "message": "Salva tutte le schede e i gruppi di schede con un clic. Copie automatiche: né un crash né un aggiornamento le cancellano."
+  "message": "Salva da solo schede e gruppi ogni 5 minuti. Ripristino con un clic dopo un crash. Condividi via link o QR. Senza account."
  }
 }

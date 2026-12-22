@@ -3770,7 +3770,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-22T21:03:46Z",
+  "updated": "2026-12-22T21:28:56Z",
   "last_error": "no model answered"
  },
  {
@@ -3803,7 +3803,17 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-22T21:02:01Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T21:27:11Z",
+  "kind": "review",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX: Use only free tools (Cloudflare free tier allowed, but no paid DB load-test tools).\nFIX: Limit table or list to at most 5 items (currently 7).\nFIX: Plain short English, remove overly verbose risk descriptions.\nFIX: Ensure all facts align strictly with repo (tracker has no backend/server, so rate limiting and HTTP status codes for server routes are not applicable here).\nFIX: No invented server endpoints or DB migrations since repo explicitly states no accounts/server."
  }
 ]

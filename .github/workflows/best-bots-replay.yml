@@ -5,13 +5,13 @@ on:
   workflow_dispatch:
   push:
     branches: [research/best-gold-bots, research/scalp-brain]
-    paths: ["07-trading/research/scalp_brain.py", ".github/workflows/best-bots-replay.yml"]
+    paths: ["07-trading/research/quick_brain.py", ".github/workflows/best-bots-replay.yml"]
 permissions:
   contents: write
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 180
+    timeout-minutes: 340
     defaults:
       run:
         working-directory: 07-trading
@@ -41,14 +41,15 @@ jobs:
           out = out.drop_duplicates("time_utc").sort_values("time_utc")
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
-      - run: set -o pipefail; mkdir -p /tmp/qw && python3 research/scalp_brain.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/scalp-brain-run.log && python3 research/verify_ml.py /tmp/qw/scalp-brain-2026-12-22.json /tmp/qw/scalp-brain-account-trades.csv 2>&1 | tee /tmp/qw/scalp-brain-verify.log
+      - run: set -o pipefail; mkdir -p /tmp/sm && QUICK_SMOKE=1 python3 research/quick_brain.py /tmp/oanda_m1.parquet /tmp/sm 2>&1 | tail -40
+      - run: set -o pipefail; mkdir -p /tmp/qw && python3 research/quick_brain.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/quick-brain-run.log && python3 research/verify_ml.py /tmp/qw/quick-brain-2026-12-22.json /tmp/qw/quick-brain-account-trades.csv 2>&1 | tee /tmp/qw/quick-brain-verify.log
       - name: Commit the report and the walk-forward trade list to this branch
         run: |
-          cp /tmp/qw/scalp-brain-2026-12-22.json reports/
-          cp /tmp/qw/scalp-brain-run.log /tmp/qw/scalp-brain-verify.log research/validation/
+          cp /tmp/qw/quick-brain-2026-12-22.json reports/
+          cp /tmp/qw/quick-brain-run.log /tmp/qw/quick-brain-verify.log research/validation/
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f reports/scalp-brain-2026-12-22.json research/validation/scalp-brain-run.log research/validation/scalp-brain-verify.log   # reports/ is git-ignored
-          git diff --cached --quiet || git commit -m "b7: A520 scalp brain (workflow run ${GITHUB_RUN_ID})"
+          git add -f reports/quick-brain-2026-12-22.json research/validation/quick-brain-run.log research/validation/quick-brain-verify.log   # reports/ is git-ignored
+          git diff --cached --quiet || git commit -m "b7: A521 quick brain (workflow run ${GITHUB_RUN_ID})"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:

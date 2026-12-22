@@ -472,6 +472,20 @@ def read_context(paths, root=ROOT, limit=MAX_CONTEXT):
     return "\n".join(out)
 
 
+SKILLS = os.path.join("00-hq", "agents", "skills")
+
+
+def skill_core(kind, root=ROOT, cap=1500):
+    """A529: the role's SKILL.md Method + Quality bar (00-hq/agents/skills/<kind>/SKILL.md); models, repos and references
+    stay in the file for people and for tasks that read it."""
+    try:
+        text = open(os.path.join(root, SKILLS, kind, "SKILL.md"), encoding="utf-8").read()
+    except OSError:
+        return ""
+    m = re.search(r"^## Method\n[\s\S]*?(?=^## Models)", text, re.M)
+    return m.group(0).strip()[:cap] if m else ""
+
+
 def playbook(name, root=ROOT):
     if not name:
         return ""
@@ -538,11 +552,13 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
     word for word are put back to the file's exact words in code (team_checks.repair_quotes). Both can be switched off
     (eval_revise.py compares). draft = (text, model) of a ready first draft (eval only): no writer call."""
     facts = company_facts(root)
+    kind = task_kind(task)
+    skill = skill_core(kind, root)
     who = (f"You are {task.get('owner', 'a Kalpa Labs agent')}, an agent of Kalpa Labs (Hyderabad, one founder, Akhil). "
            f"Write the finished deliverable, ready to use, not a plan to make it.")
     if CACHE_ORDER:  # the same words first in every agent's prompt, so the free hosts can cache them (see CACHE_ORDER)
         sys_msg = (f"{RULES}\n{style_rules(root)}\n" + (f"\nCOMPANY FACTS (locked by Akhil; they win over any other file):\n{facts}\n" if facts else "")
-                   + f"\n{who}\n" + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
+                   + f"\n{who}\n" + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "") + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
     else:
         sys_msg = (f"{who}\n{RULES}\n{style_rules(root)}\n"
                    + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
@@ -569,7 +585,6 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
         user += f"\n\nREPO FILES (the truth about what is built):\n{ctx}"
     if web:
         user += f"\n\n{web}"
-    kind = task_kind(task)
     if draft is None:
         draft, model = call(models or ROUTES[kind], [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
     else:

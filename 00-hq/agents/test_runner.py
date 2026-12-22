@@ -1,4 +1,4 @@
-import io, json, os, sys, tempfile, unittest
+import io, json, os, re, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(__file__))
 import runner as R
 from runner import family
@@ -313,6 +313,30 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         R.USAGE["calls"]["SAMBANOVA_API_KEY|gpt-oss-120b"] = 20
         self.assertTrue(R.at_cap("SAMBANOVA_API_KEY", "gpt-oss-120b"))
         self.assertFalse(R.at_cap("GROQ_API_KEY", "openai/gpt-oss-120b"))  # Groq's model of the same name is counted apart
+
+    def test_every_role_has_a_skill(self):  # A529: one SKILL.md per task kind; every agent's task maps to a kind
+        for kind in R.ROUTES:
+            path = os.path.join(R.ROOT, R.SKILLS, kind, "SKILL.md")
+            self.assertTrue(os.path.isfile(path), kind)
+            text = open(path, encoding="utf-8").read()
+            self.assertTrue(text.startswith(f"---\nname: {kind}\ndescription: "), kind)
+            for head in ("## Method", "## Quality bar", "## Models", "## Open-source tools to copy from", "## Standards and references"):
+                self.assertIn(head, text, f"{kind}: {head}")
+            for ref in re.findall(r"^- `([^`]+)`$", text, re.M):
+                self.assertTrue(os.path.exists(os.path.join(R.ROOT, ref)), f"{kind}: {ref}")
+            core = R.skill_core(kind)
+            self.assertIn("## Quality bar", core)
+            self.assertNotIn("## Models", core)
+            self.assertLessEqual(len(core), 1500)
+        for f in os.listdir(os.path.join(R.ROOT, "00-hq/tasks")):  # every queued task lands on a role that has a skill
+            for t in json.load(open(os.path.join(R.ROOT, "00-hq/tasks", f), encoding="utf-8")):
+                self.assertIn(R.task_kind(t), R.ROUTES, t.get("id"))
+
+    def test_skill_core_reaches_the_writer(self):
+        post = fake_post(["Legal draft.", "PASS"])
+        R.work({"id": "L9", "title": "Legal review", "owner": "Vidhi", "kind": "legal", "status": "todo"}, {"GEMINI_API_KEY": "m"}, post)
+        self.assertIn("YOUR ROLE SKILL (legal)", post.calls[0][1]["messages"][0]["content"])
+        self.assertIn("Copy the exact words from the file first", post.calls[0][1]["messages"][0]["content"])
 
     def test_429_near_cap_counts_as_daily(self):
         env = {"KL_RETRY_WAIT": "0", "OPENROUTER_API_KEY": "k"}

@@ -57,6 +57,7 @@ const LAYOUT = () => {
   return { scrollW: document.documentElement.scrollWidth, vw, bad: bad.slice(0, 5), small, fonts };
 };
 
+let pg;
 try {
   let [sw] = ctx.serviceWorkers(); sw ??= await ctx.waitForEvent("serviceworker");
   const id = new URL(sw.url()).host;
@@ -64,7 +65,7 @@ try {
 
   // 1. the welcome tab opens by itself on install
   await new Promise((r) => setTimeout(r, 1500));
-  let pg = ctx.pages().find((p) => p.url().startsWith(V()));
+  pg = ctx.pages().find((p) => p.url().startsWith(V()));
   check(!!pg, "welcome tab opened on install");
   pg ??= await ctx.newPage();
   watch(pg);
@@ -163,6 +164,12 @@ try {
   check(!problems.length, `no page errors or CSP violations ${problems.slice(0, 5).join(" | ")}`);
 } catch (e) {
   console.error(e); failed = true;
+  if (pg) {   // what the person would have seen at that moment
+    console.error("URL at failure:", pg.url());
+    console.error("Screen text:", (await pg.locator("#main").innerText().catch(() => "")).slice(0, 600));
+    await pg.screenshot({ path: `${out}/FAILED-at-this-screen.png`, fullPage: true }).catch(() => {});
+  }
+  if (problems.length) console.error("Page errors:", problems.slice(0, 5));
 } finally {
   await ctx.close();
 }

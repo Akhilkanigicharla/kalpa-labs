@@ -21,8 +21,10 @@ The first run only records what is already there, so old notices are never poste
 **Run:** `python3 03-kits/job-alerts/alerts.py --preview /tmp/preview.html` (dry run) ·
 tests `python3 -m pytest -q 03-kits/job-alerts/test_alerts.py`.
 
-**Going live (Akhil, about 5 minutes on the phone):** create a public Telegram channel, add the existing Kalpa bot
-as an admin that can post, add its id as the GitHub secret `TG_JOBS_CHANNEL_ID`, then set the repo variable `JOBS_LIVE=go`.
+**Going live (Akhil: one word):** alerts post to the existing public channel @Kalplabs, where the Kalpa bot is already an
+admin, so no new channel or secret is needed. When Akhil says "go", commit the file `03-kits/job-alerts/LIVE` containing
+`go` (the repo variable `JOBS_LIVE=go` also works). To move alerts to a separate channel later, set the secret
+`TG_JOBS_CHANNEL_ID` (a `@name` or `-100…` id). Delete `LIVE` to stop.
 
 **Why not Telegram Serverless (checked 22 Dec 2026):** it runs plain JavaScript with no npm packages and SQLite, and its
 docs list no scheduled jobs, so it can't poll the boards on a timer. Durov called it free on 2 Dec 2026, but no limits are

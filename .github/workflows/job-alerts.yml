@@ -1,7 +1,8 @@
 # b3 add-on (A525, Akhil 22 Dec 2026: "Build the bot"): Telangana / AP government job alerts to a Telegram channel.
 # Free on GitHub Actions; Python standard library only; reads only official board sites (03-kits/job-alerts/sources.json).
-# Dry run (prints only) until ALL of these exist: secret TELEGRAM_BOT_TOKEN (exists), secret TG_JOBS_CHANNEL_ID (the new
-# public channel, which Akhil creates and adds the bot to as admin) AND repo variable JOBS_LIVE=go (Akhil's "go").
+# Dry run (prints only) until Akhil's "go": the file 03-kits/job-alerts/LIVE with the word go (or repo variable
+# JOBS_LIVE=go). Posts go to the existing public channel @Kalplabs, where the Kalpa bot (secret TELEGRAM_BOT_TOKEN) is
+# already admin; the optional secret TG_JOBS_CHANNEL_ID moves them to a separate channel later.
 # Started by the Oracle timer at :45 of odd UTC hours 01-15 (07:15-21:15 IST); the cron below is the fallback.
 name: b3 job alerts
 on:
@@ -39,14 +40,14 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium   # TGPRB's page is built by JavaScript
-      - name: Scheduled pass (dry run unless the secrets and JOBS_LIVE=go exist)
+      - name: Scheduled pass (dry run until Akhil's go)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TG_JOBS_CHANNEL_ID: ${{ secrets.TG_JOBS_CHANNEL_ID }}
           JOBS_LIVE: ${{ vars.JOBS_LIVE }}
         run: python 03-kits/job-alerts/alerts.py --live
       - name: Save the duplicate-guard state (live runs only)
-        if: vars.JOBS_LIVE == 'go'
+        if: vars.JOBS_LIVE == 'go' || hashFiles('03-kits/job-alerts/LIVE') != ''
         run: |
           if [ -n "$(git status --porcelain 03-kits/job-alerts/state.json)" ]; then
             git config user.name "kalpa-jobs-bot"

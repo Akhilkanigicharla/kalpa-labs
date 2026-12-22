@@ -13,14 +13,15 @@ The first run of a source only records what is already there ("seeding") and pos
 a flood of old notices. Nothing is rewritten by an AI: the title is the board's own text.
 
 Safety:
-  * Dry run is the default (prints only). A real post needs --live, TELEGRAM_BOT_TOKEN and TG_JOBS_CHANNEL_ID
-    (secrets Akhil sets himself) and repo variable JOBS_LIVE=go (Akhil's "go"). The token is never printed or stored.
+  * Dry run is the default (prints only). A real post needs --live, TELEGRAM_BOT_TOKEN and Akhil's "go" (the file LIVE
+    next to this script, or repo variable JOBS_LIVE=go). Posts go to @Kalplabs unless TG_JOBS_CHANNEL_ID is set.
+    The token is never printed or stored.
   * A source that can't be read is reported and skipped; it never produces an alert and never wipes its state.
   * No personal data: the bot posts to a channel and stores nothing about readers.
 
 Usage:
   python alerts.py                       # dry run: fetch, update a copy of the state, print what would be posted
-  python alerts.py --live                # post (needs the secrets and JOBS_LIVE=go) and save state.json
+  python alerts.py --live                # post (needs the token and Akhil's go) and save state.json
   python alerts.py --preview out.html    # also write a phone-size preview of the messages
 """
 from __future__ import annotations
@@ -394,6 +395,30 @@ def run(cfg: dict, state: dict, now: datetime, get=fetch, check=alive, render=fe
     return ready, report
 
 
+# The existing public channel @Kalplabs: the Kalpa bot (TELEGRAM_BOT_TOKEN) is already its admin and posts there
+# (00-hq/marketing/autopilot/README.md). A separate channel can still be used later with the secret TG_JOBS_CHANNEL_ID.
+DEFAULT_CHANNEL = "@Kalplabs"
+CHANNEL = re.compile(r"^(@[A-Za-z][A-Za-z0-9_]{4,31}|-100\d{6,15})$")
+
+
+def channel_id(env) -> str:
+    """Channel to post to: the TG_JOBS_CHANNEL_ID secret when set and well-formed, else the existing @Kalplabs."""
+    c = str(env.get("TG_JOBS_CHANNEL_ID", "") or "").strip()
+    return c if CHANNEL.match(c) else DEFAULT_CHANNEL
+
+
+def is_go(env, here: Path) -> bool:
+    """Akhil's go: the file LIVE (one word "go") committed next to this script, or the repo variable JOBS_LIVE=go.
+    The file exists so the switch needs no GitHub settings page (his phone can't sign in there)."""
+    if str(env.get("JOBS_LIVE", "") or "").strip().lower() == "go":
+        return True
+    f = here / "LIVE"
+    try:
+        return f.is_file() and f.read_text(encoding="utf-8").strip().lower() == "go"
+    except OSError:
+        return False
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--live", action="store_true")
@@ -411,10 +436,11 @@ def main(argv: list[str]) -> int:
     ready, report = run(cfg, state, now, samples=samples)
     print("\n".join(report))
 
-    token, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TG_JOBS_CHANNEL_ID", "")
-    live = a.live and token and chat and os.environ.get("JOBS_LIVE", "").strip().lower() == "go"
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+    chat = channel_id(os.environ)
+    live = bool(a.live and token and chat and is_go(os.environ, HERE))
     if a.live and not live:
-        print("Dry run: posting needs TELEGRAM_BOT_TOKEN, TG_JOBS_CHANNEL_ID and JOBS_LIVE=go.")
+        print("Dry run: posting needs TELEGRAM_BOT_TOKEN and Akhil's go (file 03-kits/job-alerts/LIVE, or JOBS_LIVE=go).")
 
     msgs, posted = [], 0
     for alert, src in ready[:MAX_POSTS_PER_RUN]:

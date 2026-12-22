@@ -168,3 +168,21 @@ def test_render_sources_use_the_browser_reader():
     cfg = {"sources": [SRC["tgprb"]], "kits": []}
     A.run(cfg, {}, NOW, get=lambda u: (403, ""), check=lambda u: 200, render=render)
     assert calls == [SRC["tgprb"]["page"]]
+
+
+def test_channel_defaults_to_existing_kalplabs_and_rejects_junk():
+    assert A.channel_id({}) == "@Kalplabs"
+    assert A.channel_id({"TG_JOBS_CHANNEL_ID": "  "}) == "@Kalplabs"
+    assert A.channel_id({"TG_JOBS_CHANNEL_ID": "-1001234567890"}) == "-1001234567890"
+    assert A.channel_id({"TG_JOBS_CHANNEL_ID": "@TGJobsAlerts"}) == "@TGJobsAlerts"
+    assert A.channel_id({"TG_JOBS_CHANNEL_ID": "https://t.me/x"}) == "@Kalplabs"     # not an id: falls back
+
+
+def test_go_needs_the_live_file_or_the_variable(tmp_path):
+    assert not A.is_go({}, tmp_path)
+    assert A.is_go({"JOBS_LIVE": "GO "}, tmp_path)
+    (tmp_path / "LIVE").write_text("maybe\n", encoding="utf-8")
+    assert not A.is_go({}, tmp_path)
+    (tmp_path / "LIVE").write_text("go\n", encoding="utf-8")
+    assert A.is_go({}, tmp_path)
+    assert not (Path(A.__file__).parent / "LIVE").exists()    # the repo ships switched off until Akhil's go

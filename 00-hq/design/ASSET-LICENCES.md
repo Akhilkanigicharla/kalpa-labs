@@ -8,7 +8,7 @@ Started 22 Dec 2026 (Akhil's "20 things so your app isn't exposed at launch" ree
 | Font | Files | Source | Licence file |
 |---|---|---|---|
 | Rozha One (headings, Latin only) | `rozha-one-latin-400-normal.woff` | Google Fonts via @fontsource | `OFL-rozha-one.txt` |
-| Anek Latin, Anek Telugu, Anek Devanagari (body) | `anek-*-normal.woff(2)` | Google Fonts via @fontsource | `OFL-anek.txt` |
+| Anek Latin, Anek Telugu, Anek Devanagari (body) | `anek-*-normal.woff(2)`; `anek-telugu-label-700.woff2` is our 2 KB subset of Anek Telugu 700 holding only the letters of తెలుగు (OFL allows subsetting) | Google Fonts via @fontsource | `OFL-anek.txt` |
 | Noto Sans Telugu (apps, Map Story) | `noto-sans-telugu-*.woff2` | Google Fonts via @fontsource | `OFL-noto.txt` |
 | JetBrains Mono (numbers in apps) | `jetbrains-mono-latin-600-normal.woff2` | JetBrains via @fontsource | `OFL-jetbrains-mono.txt` |
 

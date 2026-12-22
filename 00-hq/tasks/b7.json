@@ -618,5 +618,212 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b7-desk-technicals-20261218.md"
+ },
+ {
+  "id": "R-b7-goldfish-20261220",
+  "world": "b7",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of the trading PLAN.md (risk rules first)",
+  "details": "Read PLAN.md cold. Check stop-loss, daily loss cap and demo-before-real rules are clear. List up to 7 gaps with line refs and one-line fixes. Never suggest trades.",
+  "status": "rejected",
+  "read": [
+   "07-trading/PLAN.md",
+   "07-trading/README.md"
+  ],
+  "created": "2026-12-20T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-19T22:21:02Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Remove items 4, 5, and 6; they reference text not present in the provided repo file, violating the \"invented facts\" rule.\n- Correct item 3: The 90-day paper trading gate is explicitly stated in the repo (Section 1), so it is not a gap.\n- Clarify that the file is truncated at Section 2b, so \"EOF\" gaps may simply be due to missing content rather than plan errors.\n- Ensure no specific numeric thresholds (like \"X hours\") are suggested without marking them UNVERIFIED.",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
+  }
+ },
+ {
+  "id": "R-b7-security-20261220",
+  "world": "b7",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 07-trading (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "review",
+  "read": [
+   "07-trading/design/eng-check.md",
+   "07-trading/README.md"
+  ],
+  "created": "2026-12-20T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-19T19:50:35Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b7-security-20261220.md"
+ },
+ {
+  "id": "R-b7-desk-fundamentals-20261221",
+  "world": "b7",
+  "priority": "P2",
+  "owner": "Oracle",
+  "title": "Research desk: company figures and filings for the 5 paper names",
+  "details": "Read the fact sheet (A486). For each name write up to 3 short bullets: what the figures say (P/E, growth, margin), the next results date, and any NSE filing listed, with its link. Say 'no new filing' when the sheet has none. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
+  "status": "review",
+  "read": [
+   "07-trading/research/desk/latest.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "desk-fundamentals",
+  "updated": "2026-12-20T21:20:33Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261221.md"
+ },
+ {
+  "id": "R-b7-desk-news-20261221",
+  "world": "b7",
+  "priority": "P2",
+  "owner": "Oracle",
+  "title": "Research desk: bull and bear points for the 5 paper names",
+  "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
+  "status": "review",
+  "read": [
+   "07-trading/research/desk/latest.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "desk-news",
+  "updated": "2026-12-20T21:50:33Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-news-20261221.md"
+ },
+ {
+  "id": "R-b7-desk-technicals-20261221",
+  "world": "b7",
+  "priority": "P2",
+  "owner": "Trading",
+  "title": "Research desk: trend facts for the 5 paper names",
+  "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
+  "status": "review",
+  "read": [
+   "07-trading/research/desk/latest.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "desk-technicals",
+  "updated": "2026-12-20T23:50:35Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261221.md"
+ },
+ {
+  "id": "R-b7-desk-fundamentals-20261222",
+  "world": "b7",
+  "priority": "P2",
+  "owner": "Oracle",
+  "title": "Research desk: company figures and filings for the 5 paper names",
+  "details": "Read the fact sheet (A486). For each name write up to 3 short bullets: what the figures say (P/E, growth, margin), the next results date, and any NSE filing listed, with its link. Say 'no new filing' when the sheet has none. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
+  "status": "review",
+  "read": [
+   "07-trading/research/desk/latest.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "desk-fundamentals",
+  "updated": "2026-12-21T18:51:15Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 4
+  },
+  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261222.md"
+ },
+ {
+  "id": "R-b7-desk-news-20261222",
+  "world": "b7",
+  "priority": "P2",
+  "owner": "Oracle",
+  "title": "Research desk: bull and bear points for the 5 paper names",
+  "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
+  "status": "review",
+  "read": [
+   "07-trading/research/desk/latest.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "desk-news",
+  "updated": "2026-12-21T19:21:07Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b7-desk-news-20261222.md"
+ },
+ {
+  "id": "R-b7-desk-technicals-20261222",
+  "world": "b7",
+  "priority": "P2",
+  "owner": "Trading",
+  "title": "Research desk: trend facts for the 5 paper names",
+  "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
+  "status": "review",
+  "read": [
+   "07-trading/research/desk/latest.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "desk-technicals",
+  "updated": "2026-12-21T19:22:56Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261222.md"
  }
 ]

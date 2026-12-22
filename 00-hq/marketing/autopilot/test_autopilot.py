@@ -76,7 +76,7 @@ class Fake:
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp())
-        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "PRODUCTS", "FACTS", "HTTP", "CALENDAR", "LEGAL",
+        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "SHIP_CONTROL", "PRODUCTS", "FACTS", "HTTP", "CALENDAR", "LEGAL",
                                                   "OUTBOX", "BOARD")}
         ap.LEGAL = lambda text, cfg: ("clear", "", "test-model")  # the real legal review needs a model; tests stub it
         # These tests cover the model-written path; the kit-notes slots have their own test (KitNotesSlot).
@@ -338,6 +338,22 @@ class Approvals(Base):
         ap.poll()
         os.environ["KL_NOW"] = "2026-12-14T03:05:00+00:00"
         self.assertTrue(ap.publish()["paused"])
+
+    def test_ship_commands_flip_autoship_switch(self):
+        ap.SHIP_CONTROL = self.tmp / "ship-control.json"
+        for i, text in enumerate(("/shipoff", "/ship_on", "/shipgo")):
+            self.fake.updates.append({"update_id": 1000 + i, "message": {"from": {"id": int(BOSS)}, "chat": {"type": "private"}, "text": text}})
+            ap.poll()
+            c = json.loads(ap.SHIP_CONTROL.read_text())
+            if text == "/shipoff":
+                self.assertTrue(c["paused"])
+        self.assertFalse(c["paused"])
+        self.assertIn("go_at", c)
+        self.fake.updates.append({"update_id": 1010, "message": {"from": {"id": 42}, "chat": {"type": "private"}, "text": "/shipoff"}})
+        ap.poll()
+        self.assertFalse(json.loads(ap.SHIP_CONTROL.read_text())["paused"], "only Akhil's own id counts")
+        replies = [kw["body"]["text"] for m, u, kw in self.fake.calls if u.endswith("sendMessage") and kw.get("body")]
+        self.assertTrue(any("Autoship paused" in r for r in replies))
 
     def test_late_approval_expires_instead_of_posting_stale(self):
         ap.ask_cards()

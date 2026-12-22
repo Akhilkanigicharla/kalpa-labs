@@ -64,7 +64,25 @@ test("brief: checks fields, strips markup and control characters, refuses bots",
   assert.equal(clean("<script>x</script>\u0000 hi", 50), "script x /script  hi".replace("  ", " "));
   assert.equal(checkBrief({ ...BRIEF, topic: "a".repeat(500) }).brief.topic.length, 200);
   const big = await saveBrief(post("/map-story/api/brief", { ...BRIEF, facts: "x".repeat(5000) }), { store: s, ip: ip() });
-  assert.equal(big.status, 400, "bodies over the cap are refused");
+  assert.equal(big.status, 413, "bodies over the cap are refused as too large");
+});
+
+test("input caps: allow-lists ignore inherited names, text fields must be text, long links and bodies are refused", async () => {
+  const s = memStore();
+  for (const lang of ["constructor", "__proto__", "toString"]) assert.ok(checkBrief({ ...BRIEF, lang }).errs.length, `lang ${lang} refused`);
+  assert.ok(checkBrief({ ...BRIEF, aspect: "hasOwnProperty" }).errs.length);
+  const obj = await saveBrief(post("/map-story/api/brief", { ...BRIEF, topic: { a: "How rivers reach the sea" } }), { store: s, ip: ip() });
+  assert.equal(obj.status, 400); assert.equal(s.m.size, 0, "nothing saved");
+  const opts = { env: RZ, store: s, ip: ip(), fetchImpl: rzp() };
+  const huge = JSON.stringify({ unlock: unlock("mapstory"), pad: "x".repeat(5000) });
+  for (const fn of [claimBrief, linkAgain, skillFile, askChange]) assert.equal((await fn(post("/map-story/api/x", huge), opts)).status, 413, fn.name);
+  const arr = await askChange(post("/map-story/api/revise", { p: ["pay_MAPS0002"], k: "0".repeat(32), change: "Change it please" }), opts);
+  assert.equal(arr.status, 400);
+  const pid = "pay_MAPS0003", k = statusKey(pid, RZ);
+  await s.setJSON(`order:${pid}`, { brief: { topic: "T", lang: "en", aspect: "9:16" }, state: "ready", video_key: `video:${pid}`, at: 1 });
+  await s.set(`video:${pid}`, "MP4DATA");
+  const long = await videoFile(get(`/map-story/api/video?p=${pid}&k=${k}&x=${"a".repeat(2100)}`), { env: RZ, store: s, ip: ip() });
+  assert.equal(long.status, 404, "an over-long link is not ours");
 });
 
 test("claim: a paid video unlock binds to exactly one brief, repeat is safe, a skill unlock is refused", async () => {

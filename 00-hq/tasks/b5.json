@@ -581,5 +581,147 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/CEO-b5-20261219-1.md"
+ },
+ {
+  "id": "R-b5-post-20261220",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "review",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-20T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-19T18:51:15Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261220.md"
+ },
+ {
+  "id": "CEO-b5-20261220-1",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Sutra",
+  "playbook": "marketing-growth-hacker",
+  "title": "Why no sale yet: Telugu deals channel (affiliate)",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "05-deals/README.md",
+   "00-hq/MONEY-LOOP.md"
+  ],
+  "created": "2026-12-20T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-20T04:20:35Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/CEO-b5-20261220-1.md"
+ },
+ {
+  "id": "R-b5-post-20261221",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "review",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-20T19:21:20Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "lint_last": [
+   "guarantee: \"guaranteed returns\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+  ],
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261221.md"
+ },
+ {
+  "id": "R-b5-post-20261222",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "review",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-21T18:53:04Z",
+  "kind": "indic",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b5-post-20261222.md"
+ },
+ {
+  "id": "CEO-b5-20261222-3",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Deals",
+  "playbook": "marketing-content-creator",
+  "title": "Telugu Deals channel post for today's calculator",
+  "details": "Create one ready-to-post Telugu template for today's calculator deal (from a154-calculators.md) with affiliate link placeholder, clear benefit, and urgency. No gates; can be posted immediately after Akhil's Post/Skip approval. Use affiliate-links.md and cuelinks-setup.md for link format. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "05-deals/docs/a154-calculators.md",
+   "05-deals/docs/affiliate-links.md",
+   "05-deals/docs/cuelinks-setup.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-22T03:51:23Z",
+  "kind": "indic",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b5-20261222-3.md"
  }
 ]

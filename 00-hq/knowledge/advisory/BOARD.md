@@ -2,6 +2,20 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **D-C96** Decision brief for C96: hq · (Akhil, decide, 1 min) Reply yes/no: may the Build sprint wri → DON'T – insufficient evidence that the Build sprint may write to the CEO Room's `or_usage` card; standing rules restrict CEO Room to roadmap and workers data only. (`00-hq/knowledge/D-C96.md`)
+
+- **R-advisory-rivals-lifeboat-20261222** Competitor read-out: Tab Lifeboat (Tuesday) → RECOMMEND Add Google Drive backup as Pro feature | DON'T | INSUFFICIENT DATA - Biggest unmet need is trust; Drive backup fills gap at near-zero marginal cost and differentiates from account-based riva (`00-hq/knowledge/R-advisory-rivals-lifeboat-20261222.md`)
+
+- **D-C98** Decision brief for C98: b4 · (Akhil, decide, 3 min) Extension 2 route: read the 27 Nov tab → RECOMMEND money route | DON'T - rebuild a removed extension from the 27 Nov table (`00-hq/knowledge/D-C98.md`)
+
+- **D-C105** Decision brief for C105: hq · (decide, 2 min) SignuDoc for client agreements (A298, 00-hq/ → RECOMMEND (c) wait until the first client needs e-signing - Nothing is on sale today and deploying early incurs unnecessary SaaS fees or setup work. (`00-hq/knowledge/D-C105.md`)
+
+- **D-C104** Decision brief for C104: b7 · (decide, 2 min) Gate check 8 pass bar per ETF: Sharpe >= 0.5 → INSUFFICIENT DATA - The repo files do not contain the specific ETF backtest distributions needed to evaluate tightening Gate check 8. (`00-hq/knowledge/D-C104.md`)
+
+- **D-C114** Decision brief for C114: b7 · Choice (1 min, reply in chat): "44" = Claude adds a target s → DON'T - the underlying strategy fails validation and demo changes distract from viable work. (`00-hq/knowledge/D-C114.md`)
+
+- **D-C116** Decision brief for C116: b7 · Choice (1 min, reply in chat): "pause" = Claude writes the 2 → ** RECOMMEND pause – the EA shows consistent negative expectancy; no money is at risk, and pausing frees resources for higher‑value work. (`00-hq/knowledge/D-C116.md`)
+
 - **D-C120** Decision brief for C120: b7 · (decision, 2 min) Brain bot on E8 rules: the replay failed 1 → RECOMMEND KEEP LOG-ONLY - Run the demo weeks first per the roadmap gates. (`00-hq/knowledge/D-C120.md`)
 
 - **D-C121** Decision brief for C121: b7 · (decision, 2 min, after the demo weeks in C118) 12h bot on E → RECOMMEND DON'T - A 2.3-year median wait to earn $275 a year does not justify paying an upfront challenge fee or risking 21% failure at higher sizes. (`00-hq/knowledge/D-C121.md`)

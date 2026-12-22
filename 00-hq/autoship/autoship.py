@@ -321,7 +321,8 @@ def github_ideas(queries, token, fetch=None, n=3):
 
 RESEARCH_SYS = """You improve one live product of Kalpa Labs, a one-person company in Hyderabad. You may only suggest SMALL changes
 (one idea = at most 3 files, at most 60 changed lines) to the files listed. Never touch prices, payments, legal text, policies,
-secrets, scripts from other sites, or customer messages. Every idea must fix or improve one finding below; copy that finding
+secrets, scripts from other sites, or customer messages. The site's Content-Security-Policy blocks inline scripts and
+onload=/onclick= attributes, so never suggest them. Every idea must fix or improve one finding below; copy that finding
 line EXACTLY into "evidence" (or a GitHub link from the list). No finding, no idea. Plain English, no hype.
 Answer ONLY a JSON list (max 2 items): [{"title": "...", "why": "...", "evidence": "...", "files": ["path"], "change": "what
 exactly to change, where", "check": "which existing test or check proves it"}]. Answer [] if nothing is worth doing."""
@@ -430,7 +431,9 @@ def cmd_research(a, env):
 
 # ------------------------------------------------------------------ code
 CODE_SYS = """You are a careful web developer. Make the change described, as SMALL exact edits to the files given. Keep the house
-style. Never change prices, payment, legal or policy text, secrets, or add scripts from other sites. Answer ONLY JSON:
+style. Never change prices, payment, legal or policy text, secrets, or add scripts from other sites. The site's
+Content-Security-Policy is script-src 'self': no inline <script> blocks and no onload=/onclick= attributes (they are blocked
+live); put behaviour in the page's own .js file instead. Answer ONLY JSON:
 {"edits": [{"file": "path", "search": "exact text copied from the file, unique in it", "replace": "new text"}], "note": "one line"}
 "search" must appear exactly once in that file. Use at most 6 edits. If the change is unsafe or unclear, answer {"edits": []}."""
 

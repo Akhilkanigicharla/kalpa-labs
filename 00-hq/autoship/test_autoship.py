@@ -63,6 +63,8 @@ t("a logic change needs a test", any("test" in p for p in A.check_change([("2", 
 t("logic change with its test is fine", A.check_change([("2", "1", "03-kits/tracker-app/web/app.js"),
                                                         ("5", "0", "03-kits/tracker-app/tests/test_app.py")], {}, POL) == [])
 t("no change is not shipped", A.check_change([], {}, POL) == ["no change"])
+t("inline onload handler refused (CSP blocks it live)", A.line_hits(['<link rel="stylesheet" href="/tap.css" media="print" onload="this.media=\'all\'">'], POL) != [])
+t("inline script refused, script file allowed", A.line_hits(["<script>alert(1)</script>"], POL) != [] and A.line_hits(['<script src="/tap.js" defer></script>'], POL) == [])
 t("secret-looking line refused", A.line_hits(["const API_KEY = 'x'"], POL) != [])
 
 # ---- pause switch and /shipgo

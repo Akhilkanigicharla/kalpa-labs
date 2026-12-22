@@ -130,7 +130,10 @@
   "claude-(opus|sonnet|haiku|fable)",
   "noindex",
   "\\brobots\\b",
-  "\\{\\{"
+  "\\{\\{",
+  "\\son[a-z]+\\s*=",
+  "<script(?![^>]*\\bsrc=)",
+  "javascript:"
  ],
  "test_required_for": [
   ".js",
@@ -177,5 +180,6 @@
    "kits-shop",
    "kits-tracker"
   ]
- }
+ },
+ "_csp": "The live site's CSP is script-src 'self' (no inline scripts or onload= handlers), so autoship refuses them: they would be blocked on the live site (rehearsal 22 Dec 2026)."
 }

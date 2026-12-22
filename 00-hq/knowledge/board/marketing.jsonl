@@ -95,3 +95,4 @@
 {"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-telugu", "to": "Bhasha", "note": "Kavi -> Bhasha"}
 {"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-hindi", "to": "Vani", "note": "Kavi -> Vani"}
 {"at": "2026-12-22T03:50:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-backcheck", "to": "Setu", "note": "Bhasha + Vani -> Setu"}
+{"at": "2026-12-22T04:20:27+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-copy-r2", "to": "Kavi", "note": "queue checks back to Kavi before legal"}

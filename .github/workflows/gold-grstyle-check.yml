@@ -24,7 +24,11 @@ jobs:
             echo "== experts"; sudo -n ls "$M/MQL5/Experts/" 2>&1;
             echo "== services"; systemctl is-active kalpa-mt5 kalpa-watchdog.timer; sudo -n /usr/local/bin/kalpa-status 2>&1 | head -20;
             echo "== preset"; sudo -n sed -n "s/^\(ExpertParameters\|Symbol\|Period\)=/&/p" /home/mt5/.wine/drive_c/kalpa_start.ini;
-            F="$M/MQL5/Files"; echo "== init lines"; sudo -n grep -a "INIT\|dry_run=" "$F/EA_XAUUSD_log.txt" | tail -n 3 | cut -c1-200;
-            echo "== closes since 21 Dec"; sudo -n grep -a "Trade close recorded" "$F/EA_XAUUSD_log.txt" | awk "/2026.12.2[1-9]/" | cut -c1-230 | tail -n 40;
-            echo "== last heartbeat"; sudo -n grep -a "Heartbeat" "$F/EA_XAUUSD_log.txt" | tail -n 2 | cut -c1-200' || true
+            F="$M/MQL5/Files"; L="$F/EA_XAUUSD_log.txt"; T="2026.12.22";
+            echo "== init today"; sudo -n grep -a "$T" "$L" | grep -a "INITIALIZATION COMPLETE\|Mix engine init\|WildGold\|wild" | cut -c1-220 | tail -n 6;
+            echo "== reasons today (count)"; sudo -n grep -a "$T" "$L" | grep -aoE "gate closed: [a-z_ ]+|skipped: [A-Za-z_ ]+|-> (take|skip)|wild-gold skip|ML inputs not ready|DAILY STOP|Suspend[a-zA-Z_ ]*|not allowed[a-z ]*|retcode[= ][0-9]+|order[a-z ]+failed" | sort | uniq -c | sort -rn | head -25;
+            echo "== mix lines today (not gate)"; sudo -n grep -a "$T" "$L" | grep -a "MIX\|ORDER\|TRADE\|EXEC" | grep -av "gate closed" | cut -c1-230 | tail -n 30;
+            echo "== state changes today"; sudo -n grep -a "$T" "$L" | grep -ai "state\|suspend\|resume" | grep -av Heartbeat | cut -c1-200 | tail -n 12;
+            echo "== terminal journal"; J="$M/logs"; f=$(sudo -n ls -t "$J" 2>/dev/null | head -1); sudo -n sh -c "iconv -f UTF-16LE -t UTF-8 \"$J/$f\" 2>/dev/null || cat \"$J/$f\"" | grep -aiE "autotrad|algo|trading is disabled|not allowed|expert|login|authoriz|connect" | tail -n 15 | cut -c1-200;
+            echo "== experts journal"; E="$M/MQL5/Logs"; f=$(sudo -n ls -t "$E" 2>/dev/null | head -1); sudo -n sh -c "iconv -f UTF-16LE -t UTF-8 \"$E/$f\" 2>/dev/null || cat \"$E/$f\"" | grep -aiE "error|failed|disabled|not allowed|retcode|10027|10017|10018" | tail -n 15 | cut -c1-200' || true
           rm -f ~/.ssh/k

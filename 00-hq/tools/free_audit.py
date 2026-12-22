@@ -9,7 +9,11 @@ Akhil paused that Claude task ("Yes build it I will pause those"). Every 2 days 
      guarantees, invented customers);
   3. writes 00-hq/audit/free-YYYY-MM-DD.md and sends a short summary to Akhil's private Telegram.
 It never edits facts.md or any product file: a CHANGED fact is a lead for a person to confirm (rule 8: two sources).
-Usage: python3 00-hq/tools/free_audit.py [--max 8] [--out FILE] [--dry-run]. Standard library only; never prints keys.
+Live web without a paid search (22 Dec 2026: Gemini's free Google Search answered 429 and the report said "no live web"):
+before asking, it fetches the pages each fact names as its sources (and, when none load, the top DuckDuckGo results), and
+gives the model only those page excerpts. A fact with a page read today counts as checked on the live web, whichever free
+model answers.
+Usage: python3 00-hq/tools/free_audit.py [--max 8] [--out FILE] [--dry-run] [--offline]. Standard library only; never prints keys.
 """
 import json, os, re, subprocess, sys, urllib.request
 from datetime import date, datetime, timedelta, timezone
@@ -50,6 +54,82 @@ def stale_rows(text, today, days=STALE_DAYS):
     return sorted(out, key=lambda r: r["checked"])
 
 
+URL = re.compile(r"(?:https?://)?(?:[a-z0-9-]+\.)+(?:com|org|net|io|ai|dev|in|co|app|cloud|so|sh|me|gov|edu|tech|info|page|site)"
+                 r"(?:/[^\s;,|)\]]*)?", re.I)
+UA = {"User-Agent": "Mozilla/5.0 (compatible; kalpa-factcheck/1.0; +https://kalpalabs.dpdns.org)", "Accept-Language": "en"}
+EXCERPT = 2500
+
+
+def urls_in(cell):
+    out = []
+    for m in URL.finditer(cell or ""):
+        u = m.group(0).rstrip(".")
+        if "." not in u.split("/")[0] or u.lower().startswith(("e.g", "i.e")):
+            continue
+        out.append(u if u.startswith("http") else "https://" + u)
+    return out
+
+
+def page_text(url, timeout=15):
+    """Readable text of one public page (scripts, styles and tags removed), or "" if it does not load."""
+    try:
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=timeout) as r:
+            if "html" not in (r.headers.get("Content-Type") or "html") and "text" not in (r.headers.get("Content-Type") or ""):
+                return ""
+            raw = r.read(600_000).decode("utf-8", "replace")
+    except Exception as e:
+        print(f"  page {url[:60]} {type(e).__name__}", file=sys.stderr)
+        return ""
+    raw = re.sub(r"(?is)<(script|style|noscript|svg)[^>]*>.*?</\1>", " ", raw)
+    text = re.sub(r"(?s)<[^>]+>", " ", raw)
+    text = re.sub(r"&nbsp;|&#160;", " ", text).replace("&amp;", "&")
+    return re.sub(r"\s+", " ", text).strip()
+
+
+def search_links(query, get=None, n=2):
+    """Top result links from DuckDuckGo's plain HTML page (free, no key)."""
+    from urllib.parse import quote_plus, unquote, urlparse, parse_qs
+    url = "https://html.duckduckgo.com/html/?q=" + quote_plus(query[:180])
+    try:
+        html = get(url) if get else urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=15).read(400_000).decode("utf-8", "replace")
+    except Exception as e:
+        print(f"  search {type(e).__name__}", file=sys.stderr)
+        return []
+    out = []
+    for href in re.findall(r'class="result__a"[^>]*href="([^"]+)"', html):
+        if "uddg=" in href:
+            href = unquote(parse_qs(urlparse(href.replace("&amp;", "&")).query).get("uddg", [""])[0])
+        if href.startswith("http") and "duckduckgo.com" not in href and href not in out:
+            out.append(href)
+        if len(out) >= n:
+            break
+    return out
+
+
+def ground(rows, fetch=page_text, search=search_links, per_fact=2):
+    """{row index: [(url, excerpt)]}: the fact's own source pages first, search results when none of them load."""
+    pages = {}
+    for i, r in enumerate(rows):
+        got = []
+        for u in urls_in(r["sources"])[:3]:
+            t = fetch(u)
+            if len(t) > 200:
+                got.append((u, t[:EXCERPT]))
+            if len(got) >= per_fact:
+                break
+        if not got:
+            for u in search(r["fact"][:160]):
+                t = fetch(u)
+                if len(t) > 200:
+                    got.append((u, t[:EXCERPT]))
+                if len(got) >= per_fact:
+                    break
+        if got:
+            pages[i] = got
+    return pages
+
+
 def openrouter(prompt, key):
     for model in OR_MODELS:
         body = {"model": model, "messages": [{"role": "user", "content": prompt}], "temperature": 0.1, "max_tokens": 6000}
@@ -62,10 +142,21 @@ def openrouter(prompt, key):
     return None, "", []
 
 
-def ask(rows, env, today, callers=None):
-    """One batch to the best free model that answers: Gemini (live web) -> Groq -> OpenRouter. Returns (model, live_web, verdicts)."""
+GROUNDED = """
+Pages fetched from the live web today (each fact's own sources, or search results). Judge each fact ONLY from its pages:
+if its pages do not show the answer, say UNSURE, and put the page URLs you relied on in "sources".
+{pages}"""
+
+
+def ask(rows, env, today, callers=None, pages=None):
+    """One batch to the best free model that answers: Gemini (live web) -> Groq -> OpenRouter. Returns (model, live_web, verdicts).
+    With pages (ground()), every model reads today's pages, so the answer counts as live web when every fact had a page."""
+    pages = pages or {}
     facts = "\n".join(f"F{i + 1} (true on {r['checked']}): {r['fact']}" for i, r in enumerate(rows))
     prompt = PROMPT.format(today=today.strftime("%d %B %Y"), facts=facts)
+    if pages:
+        prompt += GROUNDED.format(pages="\n".join(f"--- F{i + 1} · {u}\n{t}" for i in sorted(pages) for u, t in pages[i]))
+    grounded = bool(rows) and len(pages) == len(rows)
     callers = callers or [("GEMINI_API_KEY", M.gemini, True), ("GROQ_API_KEY", M.groq, False), ("OPENROUTER_API_KEY", openrouter, False)]
     for key_name, fn, web in callers:
         if not env.get(key_name):
@@ -73,7 +164,7 @@ def ask(rows, env, today, callers=None):
         model, text, links = fn(prompt, env[key_name])
         got = M.parse(text) if model else None
         if got:
-            return model, web, got
+            return model, web or grounded, got
     return None, False, []
 
 
@@ -139,7 +230,9 @@ def main(argv):
     n = int(argv[argv.index("--max") + 1]) if "--max" in argv else 8
     out = argv[argv.index("--out") + 1] if "--out" in argv else os.path.join(ROOT, "00-hq", "audit", f"free-{today.isoformat()}.md")
     rows = stale_rows(open(FACTS, encoding="utf-8").read(), today)[:n]
-    model, web, verdicts = ask(rows, env, today) if rows else ("no stale facts", True, [])
+    pages = ground(rows) if rows and "--offline" not in argv else {}
+    print(f"pages read live: {len(pages)} of {len(rows)} facts")
+    model, web, verdicts = ask(rows, env, today, pages=pages) if rows else ("no stale facts", True, [])
     drafts = drafts_check()
     text, counts, changed = report(rows, model, web, verdicts, drafts, today)
     open(out, "w", encoding="utf-8").write(text + "\n")

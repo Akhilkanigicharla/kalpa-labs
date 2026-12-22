@@ -21,6 +21,7 @@ Claude is only used for *building and fixing* (threads, build sprint) and for 5 
 | b7 Trading Lab | gold bot on Oracle 1; Nifty paper bot; demo-vs-replay check | MT5 on Oracle; `b7-bot.yml`, `paper-trade.yml`, `gold-demo-daily.yml` | No | worlds-health (read-only SSH every hour) |
 | b8 Micro-apps | QR + apps pages and checkout | Netlify (when deployed) | No | add a check once live |
 | Agent team (22 agents) | task queue, drafts, reviews | `agents.yml` on free models, each job type with 3-4 providers as fallbacks (`00-hq/agents/runner.py`) | No | heartbeat (after every run), worlds-health |
+| Closing agent drafts | after every agents run | `closer.py` in the `agents.yml` editor job: code checks (missing file, stale repeat, invented claims, legal answer) plus a free judge from another model family; public copy still waits for legal and Akhil's Post/Skip | No | closer usage file, REVIEW-QUEUE.md |
 | Marketing | daily posts drafted, cards sent | `promo-autopilot.yml` | No (public posts still wait for his tap) | worlds-health |
 | Live robot rooms | CEO Room data | `live-rooms.yml` → Cloudflare D1 | No | worlds-health |
 | Night-shift coder | one queued fix → draft PR, twice a day | Claude Code **program** on Oracle 2, driven by free OpenRouter models, not Anthropic | No Claude usage | its own Telegram line |

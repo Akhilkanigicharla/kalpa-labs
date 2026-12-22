@@ -51,9 +51,10 @@
   "created": "2026-12-08T08:55:00Z",
   "output": "00-hq/knowledge/K287.md",
   "min_items": 20,
-  "updated": "2026-12-22T20:11:13Z",
+  "updated": "2026-12-22T20:58:40Z",
   "tries": 1,
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "K288",
@@ -355,7 +356,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "idea",
   "playbook": "product-trend-researcher",
-  "updated": "2026-12-22T19:58:39Z",
+  "updated": "2026-12-22T20:59:55Z",
   "last_error": "no model answered"
  }
 ]

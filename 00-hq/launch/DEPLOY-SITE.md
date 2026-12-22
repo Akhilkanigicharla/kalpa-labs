@@ -24,7 +24,7 @@ rm -rf $S/kits/app && mkdir -p $S/kits/app && cp -r /tmp/trk/* $S/kits/app/ && r
 npx -y esbuild@0.24.0 $R/00-hq/site/netlify/functions/chat.mjs --bundle --platform=node --format=esm \
   --external:@netlify/blobs --outfile=$S/netlify/functions/chat.mjs --allow-overwrite
 node --check $S/netlify/functions/chat.mjs
-rm -rf $S/tests $S/test_headers.py $S/lighthouserc.json $S/site.js
+rm -rf $S/tests $S/test_headers.py $S/lighthouserc.json $S/site.js $S/*.md   # *.md: internal notes such as LEGAL-PAGES.md (eng row 144)
 ```
 **Kit sales switch (17 Dec 2026):** with live Razorpay keys, `/kits/pay/<kit>/` shows "Payments open soon" and `/kits/api/order` and `/kits/api/verify` answer 503 until BOTH `RAZORPAY_WEBHOOK_SECRET` is set and the Netlify env var `KIT_SALES` is `on` (Functions scope). Akhil sets `KIT_SALES=on` after testing one real sale; a redeploy is needed for the change to take effect. Test keys ignore the switch.
 

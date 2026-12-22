@@ -184,4 +184,4 @@ class RedirectTests(unittest.TestCase):
             self.assertEqual(cm.exception.status, 302)
             self.assertEqual(seen, [])
         finally:
-            evil.shutdown(); bounce.shutdown()
+            evil.shutdown(); bounce.shutdown(); evil.server_close(); bounce.server_close()

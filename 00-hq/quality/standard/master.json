@@ -40,9 +40,11 @@
    "trading-bot",
    "agent-system"
   ],
-  "check": "manual",
+  "check": "auto",
   "how": [
-   "manual review (row text)"
+   "eng_check: Rate Limiting: 00-hq/site/netlify/functions/app-dodo-checkout.mjs",
+   "eng_check: Rate Limiting: 00-hq/site/netlify/functions/app-dodo-confirm.mjs",
+   "eng_check: Rate Limiting: 00-hq/site/netlify/functions/app-dodo-webhook.mjs"
   ],
   "site_status": "done",
   "id": "M002"
@@ -91,6 +93,8 @@
   ],
   "check": "auto",
   "how": [
+   "eng_check: Secrets Management (no keys in browser code)",
+   "eng_check: Secrets Management (no keys in code)",
    "CI hygiene"
   ],
   "site_status": "done",
@@ -112,9 +116,9 @@
    "trading-bot",
    "web-app"
   ],
-  "check": "manual",
+  "check": "auto",
   "how": [
-   "manual review (row text)"
+   "eng_check: Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies)"
   ],
   "site_status": "n/a site; botbhai owner app",
   "id": "M005"
@@ -420,6 +424,8 @@
   ],
   "check": "auto",
   "how": [
+   "eng_check: Timeouts (every HTTP call has timeout=)",
+   "eng_check: Timeouts (every server fetch() call has signal: AbortSignal.timeout)",
    "eng_check NET-TIMEOUT-JS",
    "eng_check NET-TIMEOUT-PY"
   ],
@@ -1826,6 +1832,7 @@
   ],
   "check": "auto",
   "how": [
+   "eng_check: Performance Budgets (page + JS < 250 KB)",
    "CI lighthouse.yml"
   ],
   "site_status": "done",
@@ -1920,6 +1927,7 @@
   ],
   "check": "auto",
   "how": [
+   "eng_check: Content Security Policy",
    "eng_check HDR-CSP"
   ],
   "site_status": "done",
@@ -1942,6 +1950,9 @@
   ],
   "check": "auto",
   "how": [
+   "eng_check: Security Headers: Permissions-Policy",
+   "eng_check: Security Headers: Referrer-Policy",
+   "eng_check: Security Headers: Strict-Transport-Security",
    "eng_check HDR-HSTS",
    "eng_check HDR-NOSNIFF",
    "eng_check HDR-REFERRER"
@@ -1966,6 +1977,7 @@
   ],
   "check": "auto",
   "how": [
+   "eng_check: Clickjacking",
    "eng_check HDR-FRAME"
   ],
   "site_status": "done",
@@ -2467,6 +2479,7 @@
   ],
   "check": "auto",
   "how": [
+   "eng_check: Encryption in Transit (no http:// links)",
    "eng_check PLAIN-HTTP",
    "eng_check TLS-OFF"
   ],
@@ -2623,9 +2636,10 @@
    "mobile-app",
    "serverless-function"
   ],
-  "check": "manual",
+  "check": "auto",
   "how": [
-   "manual review (row text)"
+   "eng_check: Pagination + Limits (every list read has limit= or pages)",
+   "eng_check: Pagination + Limits (every list read has limit=)"
   ],
   "site_status": "done (eng_check 111)",
   "id": "M111"
@@ -2645,9 +2659,9 @@
    "trading-bot",
    "web-app"
   ],
-  "check": "manual",
+  "check": "auto",
   "how": [
-   "manual review (row text)"
+   "eng_check: Failover (AI calls fall back to another model or a fixed reply)"
   ],
   "site_status": "done (eng_check 112)",
   "id": "M112"
@@ -2666,9 +2680,9 @@
    "mobile-app",
    "serverless-function"
   ],
-  "check": "manual",
+  "check": "auto",
   "how": [
-   "manual review (row text)"
+   "eng_check: Graceful Degradation (browser fetch failures are caught)"
   ],
   "site_status": "done (eng_check 113)",
   "id": "M113"
@@ -2689,9 +2703,9 @@
    "trading-bot",
    "agent-system"
   ],
-  "check": "manual",
+  "check": "auto",
   "how": [
-   "manual review (row text)"
+   "eng_check: Email Normalisation (trim + lowercase before storing or looking up)"
   ],
   "site_status": "eng_check warn rule; per world in eng-check.md",
   "id": "M114"
@@ -2712,9 +2726,9 @@
    "trading-bot",
    "agent-system"
   ],
-  "check": "manual",
+  "check": "auto",
   "how": [
-   "manual review (row text)"
+   "eng_check: Real Names (apostrophes, accents, Indian scripts pass)"
   ],
   "site_status": "eng_check warn rule (letters-only name regex)",
   "id": "M115"
@@ -2735,9 +2749,9 @@
    "trading-bot",
    "agent-system"
   ],
-  "check": "manual",
+  "check": "auto",
   "how": [
-   "manual review (row text)"
+   "eng_check: Phone Photo Uploads (iPhone HEIC accepted: accept=\"image/*\" or lists heic)"
   ],
   "site_status": "eng_check warn rule (photo input that shuts out heic)",
   "id": "M116"
@@ -2802,9 +2816,9 @@
    "trading-bot",
    "agent-system"
   ],
-  "check": "manual",
+  "check": "auto",
   "how": [
-   "manual review (row text)"
+   "eng_check: Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass)"
   ],
   "site_status": "eng_check warn rule (relay block or 2-4 letter domain cap)",
   "id": "M119"
@@ -2824,9 +2838,9 @@
    "trading-bot",
    "web-app"
   ],
-  "check": "manual",
+  "check": "auto",
   "how": [
-   "manual review (row text)"
+   "eng_check: CORS Lockdown (no wildcard origin on routes that read a login)"
   ],
   "site_status": "eng_check warn rule",
   "id": "M120"
@@ -2847,9 +2861,9 @@
    "trading-bot",
    "agent-system"
   ],
-  "check": "manual",
+  "check": "auto",
   "how": [
-   "manual review (row text)"
+   "eng_check: Debug Mode Off in Production"
   ],
   "site_status": "eng_check fail rule",
   "id": "M121"

@@ -94,6 +94,18 @@ def build():
         ci = re.findall(r"CI `([^`]+)`", c[-1])
         pra[norm(c[1])] = {"id": f"PRA-{int(c[0]):03d}", "auto": sorted(set(auto)), "ci": ci, "worlds": c[-2] if len(c) > 5 else ""}
     used_pra = set()
+    # Check names eng_check.py writes under "## Automatic checks" in every world's eng-check*.md; eng_check maps a name to an
+    # ENG row when the name starts with the row's first 14 letters, and so do we.
+    auto_names = set()
+    for f in sorted(ROOT.glob("0*/**/eng-check*.md")):
+        if "vendor" in str(f) or "archive" in str(f):
+            continue
+        sect = ""
+        for line in f.read_text(encoding="utf-8").splitlines():
+            if line.startswith("## "):
+                sect = line
+            elif sect == "## Automatic checks" and line.startswith("| ") and not line.startswith(("| Check", "|---")):
+                auto_names.add(line.split("|")[1].strip())
     for c in rows("00-hq/design/ENGINEERING-CHECKS.md"):
         n, title = int(c[0]), re.sub(r"\*\*", "", c[1])
         p = pra.get(norm(title))
@@ -103,6 +115,9 @@ def build():
             src.append(p["id"])
             used_pra.add(norm(title))
             auto = [f"eng_check {r}" for r in p["auto"]] + [f"CI {x}" for x in p["ci"]]
+        hit = sorted(n2 for n2 in auto_names if n2.lower().startswith(title.lower()[:14]))
+        if hit:
+            auto = [f"eng_check: {h}" for h in hit[:3]] + auto
         status = c[-1].lower() if len(c) > 3 else ""
         items.append({"title": title, "detail": c[2][:240] if len(c) > 2 else "", "sources": src,
                       "category": cat_of(title + " " + (c[2] if len(c) > 2 else ""), "backend"),
@@ -202,15 +217,33 @@ def render(items):
     return "\n".join(out) + "\n"
 
 
+def release(items):
+    """The items no tool can check: a person ticks them for each release, with the product's types in mind."""
+    man = [i for i in items if i["check"] == "manual"]
+    out = ["# Kalpa release checklist (built by `build_master.py`; do not edit by hand)", "",
+           f"{len(man)} items need a person before a product goes live or ships an update. Copy the rows for your product's types",
+           "into its release note and mark each one done, not relevant (with why), or missing (with a task id).", ""]
+    cats = []
+    for i in man:
+        if i["category"] not in cats:
+            cats.append(i["category"])
+    for c in cats:
+        out += [f"## {c}", ""] + [f"- [ ] {i['id']} {i['title'][:100]} ({', '.join(i['applies_to'])})" for i in man if i["category"] == c] + [""]
+    return "\n".join(out)
+
+
 def main():
     items = build()
     j, m = json.dumps(items, indent=1, ensure_ascii=False) + "\n", render(items)
+    r = release(items)
     if "--check" in sys.argv:
-        stale = (HERE / "master.json").read_text() != j or (HERE / "MASTER-STANDARD.md").read_text() != m
+        stale = ((HERE / "master.json").read_text() != j or (HERE / "MASTER-STANDARD.md").read_text() != m
+                 or not (HERE / "RELEASE-CHECKLIST.md").exists() or (HERE / "RELEASE-CHECKLIST.md").read_text() != r)
         print("master standard is stale: run build_master.py" if stale else f"master standard ok ({len(items)} items)")
         return 1 if stale else 0
     (HERE / "master.json").write_text(j)
     (HERE / "MASTER-STANDARD.md").write_text(m)
+    (HERE / "RELEASE-CHECKLIST.md").write_text(r)
     print(f"{len(items)} items written")
     return 0
 

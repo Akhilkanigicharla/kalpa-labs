@@ -1,7 +1,7 @@
 # Kalpa master standard (built by `00-hq/quality/standard/build_master.py`; do not edit by hand)
 
 291 items, every one applies to every product of its type, every time (Akhil, 22 Dec 2026).
-Checked by a tool: 128. Checked by a person at release (see RELEASE-CHECKLIST in the product): 163.
+Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in the product): 152.
 
 | Category | Items |
 |---|---|
@@ -57,13 +57,13 @@ Checked by a tool: 128. Checked by a person at release (see RELEASE-CHECKLIST in
 | M096 | Role-Based Access Control | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-096, PRA-036 |
 | M098 | API Keys | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check LOG-SECRET | ENG-098, PRA-040 |
 | M103 | Encryption at Rest | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-103, PRA-022 |
-| M104 | Encryption in Transit | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check PLAIN-HTTP; eng_check TLS-OFF | ENG-104, PRA-021 |
+| M104 | Encryption in Transit | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Encryption in Transit (no http:// links); eng_check PLAIN-HTTP; eng_check TLS-O | ENG-104, PRA-021 |
 | M105 | Hashing vs Encryption | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-105, PRA-023 |
 | M106 | Salting | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-106, PRA-024 |
 | M110 | Sharding | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-110 |
-| M114 | Email Normalisation | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-114 |
-| M115 | Real Names | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-115 |
-| M119 | Relay and Alias Emails | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-119 |
+| M114 | Email Normalisation | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Email Normalisation (trim + lowercase before storing or looking up) | ENG-114 |
+| M115 | Real Names | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Real Names (apostrophes, accents, Indian scripts pass) | ENG-115 |
+| M119 | Relay and Alias Emails | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | ENG-119 |
 | M129 | 2FA / one-time code replay (RFC 6238 §5.2) | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-129 |
 | M147 | Sso | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-035 |
 | M150 | Cap theorem | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-108 |
@@ -78,8 +78,8 @@ Checked by a tool: 128. Checked by a person at release (see RELEASE-CHECKLIST in
 
 | ID | Item | Applies to | Check | Sources |
 |---|---|---|---|---|
-| M004 | Secrets Management | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: CI hygiene | ENG-004, PRA-003 |
-| M005 | Authentication | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-005, PRA-026 |
+| M004 | Secrets Management | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Secrets Management (no keys in browser code); eng_check: Secrets Management (no | ENG-004, PRA-003 |
+| M005 | Authentication | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | auto: eng_check: Authentication: login safety (tokens, JWT, roles, OTP, default passwords, accou | ENG-005, PRA-026 |
 | M006 | Authorization | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | auto: CI jobcard | ENG-006, PRA-027 |
 | M027 | HTTPS / TLS | web-page, web-app, browser-extension, mobile-app, serverless-function | auto: eng_check HDR-HSTS; eng_check PLAIN-HTTP; eng_check TLS-OFF | ENG-027, PRA-020 |
 | M029 | Two-Factor Authentication | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-029, PRA-029 |
@@ -89,17 +89,17 @@ Checked by a tool: 128. Checked by a person at release (see RELEASE-CHECKLIST in
 | M040 | File Upload Security | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-040, PRA-019 |
 | M065 | Debugging | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-065, PRA-078 |
 | M072 | Cost Monitoring | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-072, PRA-077 |
-| M081 | Content Security Policy | web-page, web-app, browser-extension, mobile-app, serverless-function | auto: eng_check HDR-CSP | ENG-081, PRA-011 |
-| M082 | Security Headers | web-page, web-app, browser-extension, mobile-app, serverless-function | auto: eng_check HDR-HSTS; eng_check HDR-NOSNIFF; eng_check HDR-REFERRER | ENG-082, PRA-012 |
-| M083 | Clickjacking | web-page, web-app, browser-extension, mobile-app, serverless-function | auto: eng_check HDR-FRAME | ENG-083, PRA-013 |
+| M081 | Content Security Policy | web-page, web-app, browser-extension, mobile-app, serverless-function | auto: eng_check: Content Security Policy; eng_check HDR-CSP | ENG-081, PRA-011 |
+| M082 | Security Headers | web-page, web-app, browser-extension, mobile-app, serverless-function | auto: eng_check: Security Headers: Permissions-Policy; eng_check: Security Headers: Referrer-Pol | ENG-082, PRA-012 |
+| M083 | Clickjacking | web-page, web-app, browser-extension, mobile-app, serverless-function | auto: eng_check: Clickjacking; eng_check HDR-FRAME | ENG-083, PRA-013 |
 | M087 | Command Injection | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check CMD-INJECTION | ENG-087, PRA-017 |
 | M092 | Password Reset Flows | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-092, PRA-032 |
 | M097 | Row-Level Security | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check DEFINER-SEARCH-PATH; eng_check RLS-MISSING; eng_check VIEW-DEFINER | ENG-097, PRA-037 |
 | M099 | Token Expiration and Refresh | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-099, PRA-041 |
 | M100 | Cookie Flags (HttpOnly, Secure, SameSite) | web-page, web-app, browser-extension, mobile-app, serverless-function | auto: eng_check COOKIE-FLAGS; eng_check COOKIE-JS | ENG-100, PRA-042 |
 | M101 | Secret Rotation | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-101, PRA-004 |
-| M120 | CORS Lockdown | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-120 |
-| M121 | Debug Mode Off in Production | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-121 |
+| M120 | CORS Lockdown | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | auto: eng_check: CORS Lockdown (no wildcard origin on routes that read a login) | ENG-120 |
+| M121 | Debug Mode Off in Production | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Debug Mode Off in Production | ENG-121 |
 | M124 | HTTP/2 Rapid Reset (CVE-2023-44487) | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-124 |
 | M125 | Long usernames vs bcrypt's 72 bytes (Okta, Nov 2024, "52-character username") | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-125 |
 | M126 | SAML signature bypass (ruby-saml CVE-2024-45409, CVE-2025-25291/25292) | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-126 |
@@ -123,11 +123,11 @@ Checked by a tool: 128. Checked by a person at release (see RELEASE-CHECKLIST in
 | ID | Item | Applies to | Check | Sources |
 |---|---|---|---|---|
 | M001 | Load Balancing | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-001, PRA-095 |
-| M002 | Rate Limiting | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-002, PRA-001 |
+| M002 | Rate Limiting | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Rate Limiting: 00-hq/site/netlify/functions/app-dodo-checkout.mjs; eng_check: R | ENG-002, PRA-001 |
 | M015 | CDNs | web-page, web-app, browser-extension, mobile-app, serverless-function | manual: manual review (row text) | ENG-015, PRA-099 |
 | M016 | Logging | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check LOG-SECRET | ENG-016, PRA-070 |
 | M017 | Monitoring | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-017, PRA-072 |
-| M018 | Timeouts | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check NET-TIMEOUT-JS; eng_check NET-TIMEOUT-PY | ENG-018, PRA-055 |
+| M018 | Timeouts | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Timeouts (every HTTP call has timeout=); eng_check: Timeouts (every server fetc | ENG-018, PRA-055 |
 | M019 | Exponential Backoff | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-019, PRA-056 |
 | M021 | Circuit Breakers | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: CI botbhai | ENG-021, PRA-058 |
 | M025 | CI/CD | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check CI-ECHO-SECRET; eng_check CI-PR-TARGET; eng_check CI-SCRIPT-INJECTION; eng_check | ENG-025, PRA-083 |
@@ -143,12 +143,12 @@ Checked by a tool: 128. Checked by a person at release (see RELEASE-CHECKLIST in
 | M063 | Unit vs Integration vs End-to-End Tests | web-page, web-app, browser-extension, mobile-app, serverless-function | manual: manual review (row text) | ENG-063 |
 | M064 | Load Testing | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-064, PRA-103 |
 | M076 | Mobile Responsiveness | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-076, PRA-107 |
-| M077 | Performance Budgets | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | auto: CI lighthouse.yml | ENG-077, PRA-104 |
+| M077 | Performance Budgets | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | auto: eng_check: Performance Budgets (page + JS < 250 KB); CI lighthouse.yml | ENG-077, PRA-104 |
 | M102 | Audit Logs | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-102, PRA-043 |
 | M107 | Penetration Testing | web-page, web-app, browser-extension, mobile-app, serverless-function | manual: manual review (row text) | ENG-107, PRA-025 |
 | M108 | Multiple Servers / Redundancy | web-page, web-app, browser-extension, mobile-app, serverless-function | manual: manual review (row text) | ENG-108 |
 | M109 | Auto Scaling | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-109 |
-| M112 | Failover | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-112 |
+| M112 | Failover | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | auto: eng_check: Failover (AI calls fall back to another model or a fixed reply) | ENG-112 |
 | M128 | GraphQL aliases and batching | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-128 |
 | M148 | Unit vs integration vs e2e tests | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: CI botbhai | PRA-082 |
 | M286 | Tested like a real customer on a phone, 390 px light and dark | web-page, web-app, browser-extension, mobile-app | auto: ui-audit.yml; site-scorecard.yml | OWN-06 |
@@ -165,9 +165,9 @@ Checked by a tool: 128. Checked by a person at release (see RELEASE-CHECKLIST in
 | M056 | Staging Environments | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-056, PRA-090 |
 | M058 | Code Review | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-058, PRA-084 |
 | M080 | Reading Error Messages | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-080, PRA-080 |
-| M111 | Pagination + Limits | web-page, web-app, browser-extension, mobile-app, serverless-function | manual: manual review (row text) | ENG-111 |
-| M113 | Graceful Degradation | web-page, web-app, browser-extension, mobile-app, serverless-function | manual: manual review (row text) | ENG-113 |
-| M116 | Phone Photo Uploads | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-116 |
+| M111 | Pagination + Limits | web-page, web-app, browser-extension, mobile-app, serverless-function | auto: eng_check: Pagination + Limits (every list read has limit= or pages); eng_check: Paginatio | ENG-111 |
+| M113 | Graceful Degradation | web-page, web-app, browser-extension, mobile-app, serverless-function | auto: eng_check: Graceful Degradation (browser fetch failures are caught) | ENG-113 |
+| M116 | Phone Photo Uploads | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Phone Photo Uploads (iPhone HEIC accepted: accept="image/*" or lists heic) | ENG-116 |
 | M122 | Bot Check on Public Forms | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-122 |
 | M123 | Private Storage Buckets | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-123 |
 | M198 | Fewer alignment lines | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-01 |

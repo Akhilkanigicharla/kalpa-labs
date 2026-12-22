@@ -121,6 +121,14 @@ def main():
             if m and int(m[3]):
                 FAILS.append((p["name"], f"eng_check {w}: {m[3]} FAIL"))
         web = p["web"]
+        elif_pages = [str(f.relative_to(ROOT)) for f in files(web, {".html"}) if "<body" in f.read_text(errors="ignore")] if web else []
+        if web and elif_pages and not any(w.startswith(("00-hq/site", "02-jobcard/apps")) for w in web):
+            # launch-exposure 20 on this product's own pages; WARN only until the product's own launch (the site's rows stay FAIL)
+            tools.add("launch20")
+            rc2, o2 = run([sys.executable, "00-hq/tools/launch20.py"] + elif_pages[:60])
+            for kind, f, why in sorted(set(re.findall(r"^(FAIL|WARN)\s+\d+\s+(\S+?): (.*)$", o2, re.M))):
+                if any(f.startswith(w) for w in web):
+                    WARNS.append((p["name"], f"launch-exposure 20 {f}: {kind} {why[:100]}"))
         if any(w.startswith(("00-hq/site", "02-jobcard/apps")) for w in web):
             tools.add("launch20")
             for kind, f, why in l20:

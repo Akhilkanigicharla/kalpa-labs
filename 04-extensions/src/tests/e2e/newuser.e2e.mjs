@@ -56,7 +56,7 @@ try {
   check(!!opt && /options\.html/.test(opt.url()), "Save & close opens the saved list");
   if (opt) {
     await opt.waitForSelector("#just-saved:not([hidden])", { timeout: 5000 }).catch(() => {});
-    check(await opt.isVisible("#just-saved"), "it says what happened at the top, with Reopen");
+    check(await opt.isVisible("#just-saved") && await opt.evaluate(() => { const r = document.getElementById("just-saved").getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight; }), "it says what happened, in view, with Reopen");
     await opt.screenshot({ path: path.join(out, "newuser-saved-closed.png") });
     const before = await sw.evaluate(() => chrome.tabs.query({}).then((t) => t.length));
     await opt.click("#just-reopen");

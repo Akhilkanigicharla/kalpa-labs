@@ -20,7 +20,6 @@
         <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#share-a">Share &amp; invite</a><a href="#sched-a">Schedules</a><a href="#packs-a">Starter packs</a><a href="#auto-a">Auto groups</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#h-auto-a">Settings</a><a href="#pro">Pro</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a>
       </nav>
 
-      <p id="just-saved" class="hint undo just-saved" role="status" aria-live="polite" hidden><span>Saved and closed. Your tabs are at the top of the list below.</span> <button id="just-reopen" type="button">Reopen them</button></p>
       <section class="card proof" aria-labelledby="h-proof">
         <h2 id="h-proof">Your tabs are safe</h2>
         <div class="stats">
@@ -34,6 +33,8 @@
       <section id="sessions" class="card" aria-labelledby="h-list">
         <div class="row"><h2 id="h-list">Saved sessions</h2>
           <input id="q" type="search" placeholder="Search names, notes, #tags" aria-label="Search saved sessions by name, note or tag" /></div>
+        <!-- v2.7 review: inside the list card, so it is in view wherever the page lands -->
+        <p id="just-saved" class="hint undo just-saved" role="status" aria-live="polite" hidden><span>Saved and closed. Your tabs are at the top of the list below.</span> <button id="just-reopen" type="button">Reopen them</button></p>
         <fieldset id="tag-box" class="tag-box" hidden><legend class="sr-only">Show only sessions with this tag</legend><div id="tag-chips" class="tag-chips"></div></fieldset>
         <p id="undo" class="hint undo" role="status" aria-live="polite" hidden><span id="undo-msg"></span> <button id="undo-btn" type="button">Undo</button></p>
         <ul id="list" class="sess-list" aria-live="polite"><li class="empty">Loading…</li></ul>

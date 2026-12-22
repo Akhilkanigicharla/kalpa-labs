@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#1D3A25">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17301F">
+<meta name="color-scheme" content="light dark">
+<title>Tab Lifeboat: your tabs, backed up automatically</title>
+<link rel="icon" href="icon/128.png">
+<link rel="stylesheet" href="vendor/tokens.css">
+<link rel="stylesheet" href="vendor/tap.css">
+<link rel="stylesheet" href="site.css">
+<script src="vendor/tap.js" defer></script>
+<meta name="description" content="A Chrome extension that saves all your tabs and groups in one click and keeps automatic snapshots, so a crash or update never wipes them.">
+<link rel="canonical" href="https://kalpalabs.dpdns.org/tab-lifeboat/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Tab Lifeboat">
+<meta property="og:title" content="Tab Lifeboat: your tabs, backed up automatically"><meta property="og:description" content="A Chrome extension that saves all your tabs and groups in one click and keeps automatic snapshots, so a crash or update never wipes them.">
+<meta property="og:url" content="https://kalpalabs.dpdns.org/tab-lifeboat/"><meta property="og:image" content="https://kalpalabs.dpdns.org/tab-lifeboat/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tab Lifeboat: your tabs, backed up automatically.">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://kalpalabs.dpdns.org/tab-lifeboat/og.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kalpalabs.dpdns.org/tab-lifeboat/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","address":{"@type":"PostalAddress","addressLocality":"Hyderabad","addressRegion":"Telangana","addressCountry":"IN"}},{"@type":"WebSite","@id":"https://kalpalabs.dpdns.org/tab-lifeboat/#site","name":"Tab Lifeboat","url":"https://kalpalabs.dpdns.org/tab-lifeboat/","publisher":{"@id":"https://kalpalabs.dpdns.org/tab-lifeboat/#org"}},{"@type":"SoftwareApplication","name":"Tab Lifeboat","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","description":"A Chrome extension that saves all your tabs and groups in one click and keeps automatic snapshots, so a crash or update never wipes them.","publisher":{"@id":"https://kalpalabs.dpdns.org/tab-lifeboat/#org"}}]}</script>
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="brand" href="index.html" aria-current="page"><img src="icon/128.png" alt="" width="32" height="32">Tab Lifeboat</a>
+<nav class="links" aria-label="Site"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></div></header>
+<main>
+  <section class="hero wrap">
+    <h1>Never lose your tabs.</h1>
+    <p class="lede">Save every tab and tab group in one click. Automatic snapshots keep them safe from crashes and updates.</p>
+    <p class="cta"><a class="btn" href="https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v12"/><path d="M6.5 10.5L12 16l5.5-5.5"/><path d="M5 20h14"/></svg>Add to Chrome, free</a></p>
+    <p class="trust"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></svg><span>No account. We never see your tabs. <a class="more" href="privacy.html">Privacy policy</a></span></p>
+  </section>
+
+  <figure class="device wrap">
+    <picture><source srcset="shots/popup-dark.png" media="(prefers-color-scheme: dark)"><img src="shots/popup-light.png" width="358" height="692" alt="The Tab Lifeboat popup: Save 3 tabs, the search box, and saved sessions ready to restore"></picture>
+    <figcaption>The real popup in Chrome. One click saves every open tab.</figcaption>
+  </figure>
+
+  <section class="wrap" aria-labelledby="what">
+    <h2 id="what">What it does</h2>
+    <ul class="features">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4"/><path d="M8 20v-6h8v6"/></svg><div><h3>Save everything, close nothing</h3><p>One click saves all windows, pinned tabs and tab groups. Your tabs stay open.</p></div></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="8" height="6" rx="1.5"/><rect x="13" y="5" width="8" height="6" rx="1.5"/><rect x="3" y="13" width="18" height="6" rx="1.5"/></svg><div><h3>Groups come back right</h3><p>Restore brings back group names, colours and collapsed state, window by window.</p></div></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div><h3>Automatic snapshots</h3><p>A snapshot every few minutes, so a crash or an update costs you nothing.</p></div></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h12"/><path d="M12 7l5 5-5 5"/><path d="M20 4v16"/></svg><div><h3>Move in from OneTab or Session Buddy</h3><p>Paste OneTab's export or open a Session Buddy file. You see a preview before anything is added.</p><p class="links"><a class="more" href="switch-onetab.html">From OneTab</a><a class="more" href="switch-session-buddy.html">From Session Buddy</a></p></div></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="M9.5 14.5L12 17l2.5-2.5"/></svg><div><h3>A backup file you own</h3><p>Download one file with every session. Restoring it twice never makes doubles.</p></div></li>
+    </ul>
+  </section>
+
+  <section class="wrap" aria-labelledby="price">
+    <h2 id="price">Price</h2>
+    <p>Free covers saving and restoring with no daily limit, imports from OneTab and Session Buddy, the backup file and the last 3 snapshots, for ever and with no account.</p>
+    <div class="plans">
+      <div class="plan"><div class="plan-head"><h3>Free</h3><p class="price">$0</p></div><p class="muted">No account, no tab limit. Your tabs never leave your computer.</p></div>
+      <div class="plan"><div class="plan-head"><h3>Pro, later</h3><p class="soon">Nothing is on sale yet</p></div><p class="muted">Backup to your own Google Drive every hour and restore on any computer, plus longer snapshot history. Monthly or a one-time lifetime licence; the price will be shown here before it opens.</p></div>
+    </div>
+    <p class="muted">The rules for using Tab Lifeboat are short: <a class="more" href="terms.html">Terms and refunds</a></p>
+  </section>
+
+  <section class="wrap" aria-labelledby="faq">
+    <h2 id="faq">Questions</h2>
+    <div class="faq">
+    <details><summary>OneTab lost my tabs. Can Tab Lifeboat get them back?</summary><p>No tool can bring back tabs another extension has already deleted. If OneTab still shows some of them, use its "Export URLs" and paste the text into Tab Lifeboat: you get a preview, then they are saved and snapshotted from then on.</p></details>
+    <details><summary>Do you see my tabs?</summary><p>No. Your tab titles and links are stored in your browser on your computer and are never sent to us. Optional anonymous usage counts (off until you say yes) and feedback you choose to send never include them. Details are in the <a href="privacy.html">privacy policy</a>.</p></details>
+    <details><summary>What happens if I uninstall?</summary><p>Chrome deletes the extension's data on uninstall, ours included. Download the backup file first (Backups and settings → Backup file) and restore it after you reinstall.</p></details>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <h2>Keep every tab safe</h2>
+    <p class="cta"><a class="btn" href="https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc" target="_blank" rel="noopener">Add to Chrome, free</a></p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+<p class="foot-brand"><img src="icon/128.png" alt="" width="24" height="24"><span><b>Tab Lifeboat</b> is made by Kalpa Labs, Hyderabad, India.</span></p>
+<ul class="foot-links"><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms &amp; refunds</a></li><li><a href="switch-onetab.html">From OneTab</a></li><li><a href="switch-session-buddy.html">From Session Buddy</a></li><li><a href="mailto:hustlerlobo29@gmail.com">Contact</a></li></ul>
+<p class="foot-copy">© 2026 Kalpa Labs · <a href="https://kalpalabs.dpdns.org/terms">Kalpa Labs terms</a></p>
+</div></footer>
+</body>
+</html>

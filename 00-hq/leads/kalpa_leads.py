@@ -33,7 +33,7 @@ import leadfinder as LF     # noqa: E402  (Overpass helpers)
 
 WORLDS = json.load(open(os.path.join(HERE, "worlds.json"), encoding="utf-8"))
 WORLD_IDS = [k for k in WORLDS if not k.startswith("_")]
-UA = "KalpaLabs-LeadFinder/1.0 (+https://github.com/Akhilkanigicharla)"
+UA = "KalpaLabs-LeadFinder/1.0 (+https://kalpalabs.dpdns.org/)"
 BANNED_HOSTS = re.compile(r"(^|\.)(google\.[a-z.]+|goo\.gl|justdial\.com|instagram\.com|facebook\.com|fb\.com|linkedin\.com|indiamart\.com|sulekha\.com)$", re.I)
 COLS = ["world", "score", "name", "website", "email", "phone", "whatsapp_link", "instagram", "facebook", "online_booking",
         "schema_type", "category", "address", "source", "fetched", "ai_summary", "ai_fields", "signals_hit", "why", "status", "notes"]

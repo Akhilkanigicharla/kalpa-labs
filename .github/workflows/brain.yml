@@ -13,8 +13,8 @@ on:
     paths: ["00-hq/brain/**", ".github/workflows/brain.yml"]
   workflow_dispatch:
     inputs:
-      action: { description: "install | status | restart | stop", default: "status" }
-      host: { description: "Server IP (empty = variable N8N_ORACLE_HOST)", default: "" }
+      action: { description: "install | local-model | status | restart | stop", default: "status" }
+      host: { description: "Server IP (empty = variable BRAIN_HOST, else N8N_ORACLE_HOST)", default: "" }
 permissions: { contents: read, actions: read, pull-requests: read, checks: read }
 concurrency:
   group: brain-${{ github.event_name }}
@@ -77,12 +77,13 @@ jobs:
           sys.exit(0 if p['model'] == 'local' and p['top'] else 1)" "$BRAIN_STATE_DIR/state.json"
 
   deploy:
-    if: github.event_name != 'pull_request' && (inputs.host != '' || vars.N8N_ORACLE_HOST != '')
+    if: github.event_name != 'pull_request' && (inputs.host != '' || vars.BRAIN_HOST != '' || vars.N8N_ORACLE_HOST != '')
     needs: test
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     env:
-      HOST: ${{ inputs.host || vars.N8N_ORACLE_HOST }}
+      HOST: ${{ inputs.host || vars.BRAIN_HOST || vars.N8N_ORACLE_HOST }}
+      OLD: ${{ vars.N8N_ORACLE_HOST }}
       GOLD: ${{ vars.ORACLE_HOST }}
       U: ${{ vars.ORACLE_USER || 'ubuntu' }}
       ACTION: ${{ inputs.action || 'install' }}
@@ -92,7 +93,7 @@ jobs:
         run: |
           [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
           [ "$HOST" != "$GOLD" ] || { echo "::error::that is the gold-bot server (ORACLE_HOST); refusing"; exit 1; }
-          [[ "$ACTION" =~ ^(install|status|restart|stop)$ ]] || { echo "::error::unknown action $ACTION"; exit 1; }
+          [[ "$ACTION" =~ ^(install|local-model|status|restart|stop)$ ]] || { echo "::error::unknown action $ACTION"; exit 1; }
       - name: SSH key
         env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}" }
         run: |
@@ -129,6 +130,11 @@ jobs:
             v="${!k:-}"; [ -n "$v" ] && printf '%s=%s\n' "$k" "$v"
           done | ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "umask 077; install -d -m 700 /etc/kalpa; t=\$(mktemp); cat > \$t; grep -E \"^KL_LOCAL_(URL|KEY)=\" /etc/kalpa/brain.env >> \$t 2>/dev/null || true; install -m 600 \$t /etc/kalpa/brain.env; rm -f \$t"'
           ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-brain/install.sh'
+          # one brain only: when it moves to its own server (BRAIN_HOST, e.g. the Ampere A1), stop the copy on the n8n box
+          if [ -n "$OLD" ] && [ "$OLD" != "$HOST" ] && [ "$OLD" != "$GOLD" ]; then
+            ssh-keyscan -T 20 "$OLD" >> ~/.ssh/known_hosts 2>/dev/null || true
+            ssh "${O[@]}" "$U@$OLD" 'sudo systemctl disable --now kalpa-brain.service 2>/dev/null; echo "old copy on the n8n box: $(systemctl is-active kalpa-brain.service 2>/dev/null)"' || true
+          fi
       - uses: actions/setup-node@v4
         if: env.ACTION == 'install'
         with: { node-version: "22" }
@@ -141,6 +147,12 @@ jobs:
           mkdir -p .tgcloud
           npx -y @tgcloud/cli@0.3.0 push --force
           npx -y @tgcloud/cli@0.3.0 webhook
+      - name: Local model (Ampere A1 only; refuses a box under 6 GB RAM)
+        if: env.ACTION == 'local-model'
+        run: |
+          O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20 -o ServerAliveInterval=30)
+          scp "${O[@]}" 00-hq/brain/local_model.sh "$U@$HOST:~/kalpa-brain/" 2>/dev/null || { ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-brain'; scp "${O[@]}" 00-hq/brain/local_model.sh "$U@$HOST:~/kalpa-brain/"; }
+          ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-brain/local_model.sh install'
       - name: Restart or stop
         if: env.ACTION == 'restart' || env.ACTION == 'stop'
         run: ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" "sudo systemctl $ACTION kalpa-brain.service"

@@ -93,8 +93,10 @@ the Oracle server is down.
 
 Without step 1-2 it still runs, sends its notes through the existing Kalpa bot, but cannot take taps (no Merge cards).
 Optional, for more free model room: `SAMBANOVA_API_KEY`, `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`.
-Optional, for the no-quota local model: create the Ampere A1 server (C109), then run the brain there with
-`brain` workflow `install` and host = its IP, and once on that box `sudo bash ~/kalpa-brain/local_model.sh install`.
+Next step, the brain's own server with the no-quota local model (Oracle's unused Ampere A1, 2 Arm cores + 12 GB):
+create the A1 (Ubuntu 24.04, 100 GB boot, same SSH key), set the GitHub **variable** `BRAIN_HOST` = its IP, then Actions →
+**brain** → Run workflow → `install`, and again with `local-model`. The install stops the copy on the n8n box, so only one
+brain runs. Full free-resources map and sizing: `00-hq/research/free-resources-map-2026-12-22.md`.
 
 ## Check it
 - Actions → **brain** → Run workflow → `status`: memory, service state and the last 25 log lines.

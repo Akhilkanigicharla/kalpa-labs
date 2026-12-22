@@ -1184,15 +1184,14 @@
   "status": "todo",
   "created": "2026-12-22T00:00:00Z",
   "source_task": "CEO-b1-20261221-1",
-  "updated": "2026-12-21T23:51:40Z",
-  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-22T00:22:13Z",
+  "model": "gemini-3.8-flash",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 3: the quoted words \"No-show rates of 10-30 % eat into your revenue; ma\" are not in the file reviewed; copy them exactly or drop the finding"
+   "line 9: the quoted words \"Is the voice‑agent ready? – Yes, basic voice comma\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 3: the quoted words \"No-show rates of 10-30 % eat into your revenue; ma\" are not in the file reviewed; copy them exactly or drop the finding",
-  "last_error": "vigil unavailable"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- line 9: the quoted words \"Is the voice‑agent ready? – Yes, basic voice comma\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "L-CEO-b3-20261221-2",
@@ -1211,18 +1210,17 @@
   "status": "todo",
   "created": "2026-12-22T00:00:00Z",
   "source_task": "CEO-b3-20261221-2",
-  "updated": "2026-12-21T23:53:27Z",
+  "updated": "2026-12-22T00:23:40Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
    "accuracy": 2,
    "usefulness": 3,
    "complete": 3,
-   "rules": 5
+   "rules": 4
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- L1/L2: Remove findings 1 and 2; checklist states site-wide checks (L1, L2) are not findings for individual social posts.\n- L7: Flag \"opens soon\" as P0; urgency claims must be true and dated, but no specific date is provided in the draft.\n- L18: Flag missing outcome disclaimer as P1; edtech posts require a disclaimer even if no specific result is claimed, to avoid implied guarantees.\n- Accuracy: Do not label the draft \"legal\" or \"compliant\"; state \"no issue found against checks L1-L30; not legal advice\".",
-  "last_error": "no model answered"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- L7: \"Kit opens soon\" is not dated; the draft claims a specific date (Jan 2027) not in repo files (UNVERIFIED).\n- L18: Draft claims \"marks are hiding\" and \"lock the fact in,\" implying exam results; add outcome disclaimer.\n- L1/L2: Missing legal name, address, and grievance officer details in the post footer.\n- L26: Missing privacy policy link or data retention notice for the \"early list\" sign-up.\n- L29: \"Join the early list\" implies data collection; ensure opt-in log and STOP mechanism are documented."
  },
  {
   "id": "L-R-b1-post-20261221",

@@ -56,7 +56,7 @@ URL = re.compile(r"https?://[^\s)>\]]+", re.I)
 OPTOUT_WORDS = re.compile(r"\b(unsubscribe|no thanks|not interested|stop|remove me|don'?t (email|contact)|opt.?out)\b", re.I)
 OOO_WORDS = re.compile(r"\b(out of (the )?office|auto.?reply|automatic reply|on leave|vacation)\b", re.I)
 GROQ = "https://api.groq.com/openai/v1/chat/completions"
-GROQ_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b"]
+GROQ_MODELS = ["openai/gpt-oss-120b", "qwen/qwen3.8-27b", "openai/gpt-oss-20b"]
 TG = "https://api.telegram.org/bot{token}/{method}"
 
 
@@ -159,7 +159,7 @@ def groq(messages, key: str, models=GROQ_MODELS, timeout=60) -> tuple[str, str]:
     last = ""
     for m in models:
         body = json.dumps({"model": m, "temperature": 0.4, "max_tokens": 700, "messages": messages}).encode()
-        req = urllib.request.Request(GROQ, data=body, headers={"Authorization": f"Bearer {key}",
+        req = urllib.request.Request(GROQ, data=body, headers={"Authorization": f"Bearer {key}", "User-Agent": "kalpa-sales-desk",
                                                                "Content-Type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=timeout) as r:

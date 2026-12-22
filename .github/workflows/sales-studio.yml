@@ -57,6 +57,7 @@ jobs:
       MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}  # sends only; taps come back through MARKETING_BOT_TOKEN
       CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+      ASK_PREVIEW: ${{ contains(github.event.head_commit.message, '[preview]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -79,7 +80,8 @@ jobs:
           f="leads/${WORLD}-leads.csv"
           if [ -f "$f" ]; then python 00-hq/sales/desk.py import --db dry/crm.enc --csv "$f" --product "$PRODUCT"; fi
           python 00-hq/sales/desk.py draft --db dry/crm.enc --dry --max 3
-          python 00-hq/sales/desk.py cards --db dry/crm.enc --dry
+          # a push sends Akhil cards only when its commit message asks ([preview]); a manual dry run always does
+          if [ "$GITHUB_EVENT_NAME" != push ] || [ "$ASK_PREVIEW" = true ]; then python 00-hq/sales/desk.py cards --db dry/crm.enc --dry; fi
           python 00-hq/sales/desk.py export --db dry/crm.enc --out leads/crm-dry.csv
           # the repo's logs are public: show the drafts' quality with names, sites and addresses masked
           python - <<'PY'
@@ -100,6 +102,7 @@ jobs:
           python 00-hq/studio/studio.py check --path media/reel.mp4
           cat media/reel.json
       - name: 4. Preview to Akhil's private chat (DRY RUN)
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[media]')
         run: |
           f="leads/${WORLD}-leads.csv"; [ -f "$f" ] || f=""
           python 00-hq/studio/preview.py --title "Campaign: free study tracker (b3) · carousel, reel, partner leads" \

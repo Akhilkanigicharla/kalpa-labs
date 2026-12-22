@@ -85,9 +85,10 @@
   "context_chars": 38000,
   "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T19:06:40Z",
+  "updated": "2026-12-22T19:23:55Z",
   "output": "00-hq/knowledge/K040.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "vigil unavailable"
  },
  {
   "id": "K051",
@@ -754,7 +755,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-22T18:58:34Z",
+  "updated": "2026-12-22T19:25:40Z",
   "last_error": "no model answered"
  }
 ]

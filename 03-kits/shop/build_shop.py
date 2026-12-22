@@ -157,8 +157,9 @@ FULL_PRICE = "The price shown is the full price: no extra charges at checkout."
 # Risk reversal next to the price (22 Dec 2026 review; AMA review of 22 studies: lenient return terms lift purchases).
 # Same promise as the Exam kits row of /refunds and the footer, so nothing new is promised here.
 def works_or_refund(base):
-    return ("Works-or-refund: if a link fails or a formula is wrong, tell us within 7 days and we fix it within 48 hours or "
-            f'<a href="{_h(_origin(base))}/refunds">refund in full</a>.')
+    # Plain text on purpose: an inline link here wrapped across lines at 390 px and failed the tap sweep (22 Dec 2026);
+    # the footer's Refunds link is one tap away on every kit page.
+    return "Works-or-refund: if a link fails or a formula is wrong, tell us within 7 days and we fix it within 48 hours or refund in full."
 
 
 def BUNDLE_LINE():

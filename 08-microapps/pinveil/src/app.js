@@ -107,7 +107,11 @@
       return;
     }
     say("Checking…");
+    // Every answer takes at least 700 ms, right or wrong, so the time to reply says nothing (idea from MotionShield, MIT).
+    var asked = Date.now();
     C.verifyPin(pin, record).then(function (ok) {
+      return new Promise(function (res) { setTimeout(function () { res(ok); }, Math.max(0, 700 - (Date.now() - asked))); });
+    }).then(function (ok) {
       camera();
       if (ok) { fails = 0; say("Unlocked. Now look at what the camera got.", "ok"); return; }
       fails++;

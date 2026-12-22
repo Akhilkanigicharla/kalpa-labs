@@ -15,7 +15,8 @@ Honest limit: anyone who also sees the user's phone or hears their earphones sti
 - `src/relay.js` Phone Veil across devices (encrypt, send, poll) · `src/render.js` + `vendor/qrcode.js` QR code (copied from Kalpa QR, MIT)
 - `src/core.js` maths (shuffle, decode, shift, watcher table, lockout, PBKDF2) · `src/keypad.js` the `<pin-veil>` web component + phone view · `src/app.js` demo page · `src/phone.js` phone view page
 - `index.html` client page (demo, comparison, plans, FAQ) · `phone.html` private phone view (noindex) · `privacy.html` · `404.html`
-- Research, sources and the business case: `../research/pinveil-2026-12-19.md`
+- Research, sources, the business case and the GitHub comparison (22 Dec): `../research/pinveil-2026-12-19.md`
+- Theme: set `--pv-key-bg`, `--pv-key-fg`, `--pv-key-border`, `--pv-fn-fg`, `--pv-radius` on `<pin-veil>` to use your own colours
 
 ## Commands
 - `cd 08-microapps/pinveil && npm ci --ignore-scripts && npm test` (27 tests: core, jsdom, relay encryption against the real relay function)

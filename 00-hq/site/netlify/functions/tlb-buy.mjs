@@ -14,11 +14,15 @@ export async function buy(req, { env = process.env, ip, fetchFn = fetch } = {}) 
   if (!j || !okCheckoutUrl(j.checkout_url)) { logLine("buy", { bill, cur, result: "dodo-error", status: r?.status ?? 0 }); return page("Checkout isn't reachable right now", "Nothing was charged. Please try again in a minute from Tab Lifeboat, under Pro.", 502); }
   return new Response(null, { status: 303, headers: { location: j.checkout_url, "cache-control": "no-store", "referrer-policy": "no-referrer" } });
 }
+// Function answers don't get netlify.toml's [[headers]], so the page carries the site's own security headers (scorecard 22 Dec 2026).
+const PAGE_HEADERS = { "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+  "x-content-type-options": "nosniff", "referrer-policy": "no-referrer", "x-frame-options": "DENY", "cross-origin-opener-policy": "same-origin",
+  "strict-transport-security": "max-age=31536000; includeSubDomains", "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()", "x-robots-tag": "noindex" };
 /** A plain, readable page (not bare text) for every answer that isn't a redirect, with a way back. */
 const esc = (t) => t.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 function page(title, line, status) {
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>${esc(title)} · Tab Lifeboat</title><style>body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;font:16px/1.5 system-ui,sans-serif;background:#F6F1E7;color:#2A2024}@media (prefers-color-scheme:dark){body{background:#1A1417;color:#F3EBE4}}main{max-width:480px}h1{font-size:24px;margin:0 0 8px}p{margin:0 0 16px}</style></head><body><main><h1>${esc(title)}</h1><p>${esc(line)}</p><p>Questions: hustlerlobo29@gmail.com</p></main></body></html>`;
-  return new Response(html, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...(status === 429 ? { "retry-after": "60" } : {}) } });
+  return new Response(html, { status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", ...PAGE_HEADERS, ...(status === 429 ? { "retry-after": "60" } : {}) } });
 }
 export default async (req, context) => buy(req, { ip: context.ip });
 export const config = { path: "/tlb/buy", method: "GET" };

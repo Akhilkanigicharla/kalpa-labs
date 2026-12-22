@@ -15,6 +15,7 @@ export const SITES = {
   'Tab Lifeboat site + popup': ['04-extensions/site', '04-extensions/src/entrypoints'],
   'Deals & Tools site': ['05-deals/site/src'],
   'Ledger Peaks pages': ['06-finops/design'],
+  'PinVeil site + dashboard': ['08-microapps/pinveil/index.html', '08-microapps/pinveil/docs', '08-microapps/pinveil/dashboard', '08-microapps/pinveil/status', '08-microapps/pinveil/phone.html', '08-microapps/pinveil/privacy.html', '08-microapps/pinveil/404.html', '08-microapps/pinveil/styles.css', '08-microapps/pinveil/src'],
   'CEO Room dashboard': ['00-hq/design/ceo-room-dashboard.html', '00-hq/design/ceo-room-office.css', '00-hq/design/ceo-room-office.js', '00-hq/design/ceo-room-rooms.js'],
 };
 const EXT = /\.(html|css|astro|mjs|js|jsx|tsx|vue)$/;

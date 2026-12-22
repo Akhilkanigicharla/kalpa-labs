@@ -6,15 +6,19 @@
   "facebook": {"name": "Kalpa Labs Facebook Page", "max": 2000, "secrets": ["FB_PAGE_TOKEN", "FB_PAGE_ID"], "image": "optional"},
   "threads": {"name": "Kalpa Labs Threads", "max": 500, "secrets": ["THREADS_ACCESS_TOKEN", "THREADS_USER_ID"], "image": "optional"},
   "bluesky": {"name": "Kalpa Labs Bluesky", "max": 300, "secrets": ["BSKY_HANDLE", "BSKY_APP_PASSWORD"], "image": "none"},
-  "youtube": {"name": "@KalpaLabs YouTube Shorts", "max": 5000, "secrets": ["YT_OAUTH_JSON"], "image": "video"}
+  "youtube": {"name": "@KalpaLabs YouTube Shorts", "max": 5000, "secrets": ["YT_OAUTH_JSON"], "image": "video"},
+  "mastodon": {"name": "Kalpa Labs Mastodon", "max": 500, "secrets": ["MASTODON_BASE_URL", "MASTODON_TOKEN"], "image": "none", "_note": "Free, no app review: a token with write:statuses made in the brand account's own Settings > Development (A529, docs.joinmastodon.org read 22 Dec 2026). 500 characters on mastodon.social; other servers may allow more."},
+  "discord": {"name": "Kalpa Labs Discord server", "max": 2000, "secrets": ["DISCORD_WEBHOOK_URL"], "image": "none", "_note": "Free: a webhook on the brand server's announcements channel; 2,000 characters; mentions switched off (A529)."}
  },
  "not_auto": {
-  "linkedin": "Posting as a company page needs LinkedIn's Community Management API approval (registered organisations only; review takes weeks). Drafts only until approved.",
-  "x": "No free posting tier: pay per post ($0.015, $0.20 with a link) and a card. Off.",
+  "linkedin": "Company page posting needs LinkedIn's Community Management API review (registered organisations, screencast). A personal profile works through the self-serve 'Share on LinkedIn' product, but that is Akhil's own account, which the agents never use, and it needs a new login every 60 days. Drafts only.",
+  "x": "Paid only since Feb 2026: $0.015 per post, $0.20 per post with a link, prepaid credits and a card (docs.x.com pricing + 3 news sources, read 22 Dec 2026). Off unless Akhil says yes to paying.",
   "whatsapp_channel": "WhatsApp has no API to post to a Channel; only unofficial logins that risk a ban. Off.",
   "google_business": "Google lists online-only businesses as not eligible for a Business Profile. Off.",
   "pinterest": "Pins stay private until a Standard-access review with a screen-recorded demo. Later.",
-  "reddit_quora_sharechat": "No official posting API (Quora, ShareChat, Moj) or bots need Reddit's approval and an App label; self-promotion reads as spam. Off.",
-  "newsletter": "Brevo free (300 emails a day) works, but it rewrites a gmail.com sender to brevosend.com; needs a sender on our own domain first. Later."
+  "reddit_quora_sharechat": "Reddit stopped self-serve API keys in Nov 2025 and takes no new requests since 31 Oct 2026 (TechCrunch 30 Sep 2026, ppc.land); Quora, ShareChat and Moj have no posting API. Off.",
+  "newsletter": "Brevo free (300 emails a day) works, but it rewrites a gmail.com sender to brevosend.com; needs a sender on our own domain first. Later.",
+  "tiktok": "Posts from an app that hasn't passed TikTok's audit stay private (SELF_ONLY), and the audit rules say tools that only post to your own accounts are not accepted (developers.tiktok.com, read 22 Dec 2026). Off.",
+  "hashnode": "API access needs the paid Pro plan since Jun 2026. Off."
  }
 }

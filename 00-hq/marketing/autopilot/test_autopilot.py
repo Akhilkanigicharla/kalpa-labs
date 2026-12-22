@@ -62,6 +62,10 @@ class Fake:
             return {"accessJwt": "jwt", "did": "did:plc:x"}
         if "createRecord" in url:
             return {"uri": "at://did:plc:x/app.bsky.feed.post/abc"}
+        if url.endswith("/api/v1/statuses"):
+            return {"id": "m1", "url": "https://mastodon.social/@kalpalabs/m1"}
+        if "/api/webhooks/" in url:
+            return {"id": "d1"}
         if "api.netlify.com" in url and url.endswith("/submissions"):
             return self.subs
         if "api.netlify.com/api/v1/submissions/" in url:
@@ -94,7 +98,7 @@ class Base(unittest.TestCase):
         ap.PRODUCTS.write_text(json.dumps(db))
         self.env_keep = dict(os.environ)
         for k in list(os.environ):
-            if k.startswith(("IG_", "FB_", "THREADS_", "BSKY_", "YT_", "TELEGRAM_", "MARKETING_", "NETLIFY_", "WA_", "GH_SECRETS")):
+            if k.startswith(("IG_", "FB_", "THREADS_", "BSKY_", "YT_", "TELEGRAM_", "MARKETING_", "NETLIFY_", "WA_", "GH_SECRETS", "MASTODON_", "DISCORD_")):
                 del os.environ[k]
         os.environ.update(CEO_CHAT_ID=BOSS, TELEGRAM_BOT_TOKEN="123:abc", KL_NOW="2026-12-13T01:00:00+00:00")
         self.fake = Fake()
@@ -606,6 +610,89 @@ class Outbox(Base):
         self.assertNotIn("LINK_HERE", made[0]["text"])
         self.assertEqual(made[0]["problems"], [], "the filled-in link passes the product-link lint")
 
+
+LONG_TIP = ("Re-reading feels like work but fades fast.\n"
+            "1. Close the book and write three things you remember from today's topic.\n"
+            "2. Open the book and tick what you got right. Circle what you missed.\n"
+            "3. Tomorrow, start with the circled points before anything new.\n"
+            "This recall habit beats re-reading. Your brain has to work to bring the idea back.\n"
+            "That small effort is what makes it stay. Do it for one week and see how much you keep.\n"
+            "Keep the notebook next to your bed so the habit is easy to start.\n"
+            "If you miss a night, do not restart from zero. Pick up the circled points the next morning.")
+
+
+class OneTapEverywhere(Base):
+    """A529: one approved post, each channel gets the text its limits allow, new free channels Mastodon and Discord."""
+
+    def slot(self, chans):
+        ap.save(ap.CALENDAR, {"slots": [{"id": "social-main", "days": "daily", "time": "12:30", "channels": chans,
+                                          "rotate": ["b3"], "product_every": 3, "products": {"b3": "b3-tracker"},
+                                          "topics": {"b3": ["Recall practice"]}}]})
+
+    def test_new_channels_wait_for_their_own_secrets(self):
+        self.assertEqual(ap.ready("mastodon")[1], "waiting for setup: MASTODON_BASE_URL, MASTODON_TOKEN")
+        self.assertEqual(ap.ready("discord")[1], "waiting for setup: DISCORD_WEBHOOK_URL")
+
+    def test_long_post_goes_whole_to_long_channels_and_cut_to_short_ones(self):
+        os.environ.update(FB_PAGE_TOKEN="f" * 20, FB_PAGE_ID="9", MASTODON_BASE_URL="https://mastodon.social",
+                          MASTODON_TOKEN="m" * 20, DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/1/abc")
+        self.slot(["facebook", "mastodon", "discord"])
+        made = ap.plan(1, ask=lambda m: LONG_TIP)
+        self.assertEqual(len(made), 1, made)
+        it = made[0]
+        self.assertEqual(it["status"], "draft", it.get("problems"))
+        self.assertEqual(it["channels"], ["facebook", "mastodon", "discord"])
+        self.assertEqual(set(it["variants"]), {"mastodon"}, "only Mastodon (500) needs a cut")
+        self.assertLessEqual(len(it["variants"]["mastodon"]), 500)
+        self.assertTrue(it["variants"]["mastodon"].startswith("Re-reading feels like work"))
+        self.assertIn("shorter cut", ap.card_text(it), "Akhil sees the short version before he taps")
+
+    def test_publish_sends_each_channel_its_own_text(self):
+        os.environ.update(FB_PAGE_TOKEN="f" * 20, FB_PAGE_ID="9", MASTODON_BASE_URL="https://mastodon.social",
+                          MASTODON_TOKEN="m" * 20, DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/1/abc")
+        ap.QUEUE.mkdir(parents=True, exist_ok=True)
+        it = {"id": "20261214-social-main", "kind": "audience", "product": None, "channels": ["facebook", "mastodon", "discord"],
+              "due": "2026-12-13T00:00:00+00:00", "text": LONG_TIP, "variants": {"mastodon": "Short cut."}, "image": None,
+              "status": "approved", "results": {}}
+        ap.save(ap.QUEUE / "2026-12-14.json", {"items": [it]})
+        rep = ap.publish()
+        self.assertEqual(len(rep["posted"]), 3, rep)
+        sent = {u: kw for m, u, kw in self.fake.calls if m == "POST"}
+        self.assertEqual(sent["https://mastodon.social/api/v1/statuses"]["form"]["status"], "Short cut.")
+        self.assertEqual(sent["https://graph.facebook.com/v23.0/9/feed"]["form"]["message"], LONG_TIP)
+        disc = [kw for u, kw in sent.items() if "/api/webhooks/" in u][0]["body"]
+        self.assertEqual(disc["content"], LONG_TIP)
+        self.assertEqual(disc["allowed_mentions"], {"parse": []}, "a post can never ping @everyone")
+        self.assertEqual(ap.load(ap.QUEUE / "2026-12-14.json")["items"][0]["status"], "posted")
+
+    def test_mastodon_sends_an_idempotency_key_so_a_retry_never_doubles(self):
+        env = {"MASTODON_BASE_URL": "https://mastodon.social/", "MASTODON_TOKEN": "m" * 20}
+        r = ap.post_mastodon({"id": "x1", "text": "Hi."}, {}, env)
+        self.assertEqual(r["url"], "https://mastodon.social/@kalpalabs/m1")
+        kw = self.fake.calls[-1][2]
+        self.assertEqual(kw["headers"]["Idempotency-Key"], "kalpa-x1")
+        self.assertEqual(kw["form"]["visibility"], "public")
+
+    def test_bad_addresses_are_refused_before_any_call(self):
+        with self.assertRaises(RuntimeError):
+            ap.post_mastodon({"id": "x", "text": "Hi."}, {}, {"MASTODON_BASE_URL": "http://169.254.169.254", "MASTODON_TOKEN": "t"})
+        with self.assertRaises(RuntimeError):
+            ap.post_discord({"id": "x", "text": "Hi."}, {}, {"DISCORD_WEBHOOK_URL": "https://evil.example/api/webhooks/1/a"})
+        self.assertEqual(self.fake.calls, [])
+
+    def test_webhook_address_is_redacted_from_errors(self):
+        os.environ["DISCORD_WEBHOOK_URL"] = "https://discord.com/api/webhooks/123/secretpart"
+        self.assertNotIn("secretpart", ap.redact("failed at https://discord.com/api/webhooks/123/secretpart"))
+
+    def test_channel_with_no_clean_cut_is_left_out_not_broken(self):
+        one_long_sentence = "Re-reading " + "feels like work and " * 20 + "fades fast."
+        item = {"id": "x", "kind": "audience", "channels": ["facebook", "bluesky"], "text": one_long_sentence, "status": "draft"}
+        ap.shape(item, ap.brand_cfg("b3"), None)
+        self.assertEqual(item["channels"], ["facebook"])
+        self.assertIn("bluesky", item["left_out"])
+        item = {"id": "y", "kind": "audience", "channels": ["bluesky"], "text": one_long_sentence, "status": "draft"}
+        ap.shape(item, ap.brand_cfg("b3"), None)
+        self.assertEqual(item["status"], "rejected_by_lint", "no channel left means the post is held, never sent broken")
 
 class Files(unittest.TestCase):
     def test_config_files_are_consistent(self):

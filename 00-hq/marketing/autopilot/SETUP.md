@@ -15,6 +15,8 @@ aakhiil51458@gmail.com** for brand accounts. Never paste a token or password in 
 | 6 | WhatsApp Business number | Laptop + a spare SIM | 60 + Meta review | Agents reply to sign-ups after your tap (paid per message) |
 | 7 | YouTube @KalpaLabs upload key | Laptop | 30–45 | Shorts, once videos are made automatically |
 | 8 | LinkedIn page API request (optional) | Laptop | 20 + weeks of review | LinkedIn page posts, if LinkedIn approves |
+| 9 | Mastodon (A529) | Laptop | 10 | The 12:30 post and the Mon/Wed/Fri tip on Mastodon |
+| 10 | Discord server (A529) | Laptop or phone + laptop for the secret | 10 | The 12:30 post in the Kalpa Labs Discord |
 
 ## 1. Telegram brand channel (phone, 5 min)
 1. Telegram → pencil icon → **New Channel** → name **Kalpa Labs** → **Public**, link e.g. `t.me/kalpalabs_hq` (any free name).
@@ -72,3 +74,16 @@ production; left in Testing, the key dies every 7 days) → OAuth client (Web) �
 ## 8. LinkedIn company page (optional)
 linkedin.com/developers → Create app for the Kalpa Labs page → request **Community Management API**. LinkedIn gives it only to
 registered organisations (Udyam may count; unverified) and review takes weeks. Until it is approved, LinkedIn stays off.
+
+## 9. Mastodon (laptop, 10 min, free, no review)
+1. mastodon.social → **Create account** with the business email (handle e.g. `@kalpalabs`) → confirm the email.
+2. Preferences → **Development** → **New application** → name `kalpa-agents` → tick only **write:statuses** (untick the rest) → Submit.
+3. Open the new application → copy **Your access token**.
+4. Secrets **MASTODON_BASE_URL** = `https://mastodon.social` (the server's address, nothing after it) and **MASTODON_TOKEN** = the token.
+Posts are public, 500 characters; longer posts get a cut that you see on the approval card first.
+
+## 10. Discord server (10 min, free, no review)
+1. Discord → **+** (Add a Server) → **Create My Own** → **For a club or community** → name **Kalpa Labs**.
+2. Make a text channel `announcements` → ⚙ Edit Channel → **Integrations** → **Webhooks** → **New Webhook** → name `Kalpa agents` → **Copy Webhook URL**.
+3. Laptop: secret **DISCORD_WEBHOOK_URL** = that address (it is a password: never paste it in chat).
+The agents switch mentions off, so a post can never ping @everyone.

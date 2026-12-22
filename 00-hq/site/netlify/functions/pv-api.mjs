@@ -1,0 +1,12 @@
+// /pinveil/api/v1/*: PinVeil v2 server-verified PIN entry, business API and owner dashboard (see _pinveil/v2.mjs).
+// Contract: 08-microapps/pinveil/spec/API.md. Data model and limits: 08-microapps/pinveil/spec/SERVER.md.
+// One env var, PINVEIL_SECRET (32+ characters), set by the owner in Netlify; without it every route but /health answers 503.
+import { handle, apiStore } from "./_pinveil/v2.mjs";
+
+export default async (req, context) => handle(req, {
+  ip: context.ip || "?",
+  store: await apiStore(),
+  secret: process.env.PINVEIL_SECRET,
+  waitUntil: typeof context.waitUntil === "function" ? (p) => context.waitUntil(p) : undefined,
+});
+export const config = { path: "/pinveil/api/v1/*" };

@@ -18,6 +18,7 @@ import { emit, gcKey, listEvents, maintain } from "./webhooks.mjs";
 import { dash, EVT_ID } from "./dash.mjs";
 
 export { LIMITS, layout, padSvg, pinHash };
+export const VERSION = "2.0.0";
 const BROWSER = new Set(["step", "pad", "tap", "confirm", "pair", "phone"]);
 const hits = new Map();
 let lastChores = 0;
@@ -232,6 +233,16 @@ async function api(ctx, req, route, q) {
   fail(404, "not_found", "Unknown route.");
 }
 
+// GET /health: is the store reachable and is PINVEIL_SECRET set (32+ characters)? Says only "ok" or "missing"/"error",
+// never a value, a key name or an error text.
+async function health(req, store, secretOk) {
+  if (req.method !== "GET") fail(405, "method_not_allowed", "Use GET.");
+  let st = "missing";
+  if (store) { try { await store.get("health/probe"); st = "ok"; } catch { st = "error"; } }
+  const ok = st === "ok" && secretOk;
+  return json(ok ? 200 : 503, { ok, version: VERSION, checks: { store: st, secret: secretOk ? "ok" : "missing" } });
+}
+
 function safeDecode(s) { try { return decodeURIComponent(s); } catch { return ""; } }
 async function saveAccount(ctx, key, pin) {
   const salt = tok(16);
@@ -254,9 +265,10 @@ export async function handle(req, { ip = "?", store, secret, now = Date.now(), w
     if (req.url.length > 1000) fail(414, "uri_too_long", "The address is too long.");
     if (limited(hits, ip, LIMITS.IP_PER_MIN, 60_000, now)) fail(429, "rate_limited", "Too many requests. Wait a minute.");
     ctx.k = deriveKeys(secret);
-    if (!store || !ctx.k) fail(503, "not_configured", "PinVeil server checking isn't switched on yet.");
     const u = new URL(req.url);
     route = u.pathname.replace(/^.*?\/pinveil\/api\/v1\//, "").replace(/\/+$/, "");
+    if (route === "health") return await health(req, store, !!ctx.k);
+    if (!store || !ctx.k) fail(503, "not_configured", "PinVeil server checking isn't switched on yet.");
     ctx.own = u.origin; ctx.origin = req.headers.get("origin") || "";
     if (BROWSER.has(route)) ctx.cors = { vary: "Origin" };
     if (req.method === "OPTIONS") {

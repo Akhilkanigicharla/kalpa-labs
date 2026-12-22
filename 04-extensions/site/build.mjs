@@ -67,7 +67,8 @@ const footLinks = [["privacy.html", "Privacy"], ["terms.html", "Terms &amp; refu
 const footer = `<footer class="foot"><div class="wrap">
 <p class="foot-brand"><img src="icon/128.png" alt="" width="24" height="24"><span><b>Tab Lifeboat</b> is made by Kalpa Labs, Hyderabad, India.</span></p>
 <ul class="foot-links">${footLinks.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul>
-</div></footer>`;
+<p class="foot-copy">© ${new Date().getUTCFullYear()} Kalpa Labs · <a href="https://kalpalabs.dpdns.org/terms">Kalpa Labs terms</a></p>
+</div></footer>`;   // launch20 rows 2 and 16 (22 Dec 2026)
 for (const p of [...Object.keys(pages), ...Object.keys(extra)]) {
   const html = fs.readFileSync(path.join(here, `${p}.html`), "utf8").replace(/\{\{NAV:([\w-]+)\}\}/, (_, c) => nav(c)).replace("{{FOOTER}}", footer)
     .replaceAll("{{UPDATED}}", updated).replaceAll("{{CONTACT_EMAIL}}", email || "{{CONTACT_EMAIL}}");

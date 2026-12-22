@@ -33,5 +33,5 @@ Not deployed: waits for Akhil's "go".
   Phone Veil (a second context scans the QR), 6 wrong PINs, replayed tap, tampered page, no digits in the kiosk DOM, and the
   dashboard with a virtual passkey. Uploaded as the `pinveil-e2e` artifact (14 days).
 - Kalpa checks: `python3 00-hq/tools/eng_check.py`, `python3 00-hq/tools/launch20.py`, `node 00-hq/design/polishcheck.mjs`,
-  `python3 00-hq/site/tests/test_seo.py 08-microapps/pinveil https://pinveil.netlify.app/ --private=phone.html,dashboard/index.html`,
+  `python3 00-hq/site/tests/test_seo.py 08-microapps/pinveil https://pinveil.netlify.app/ --private=phone.html,dashboard/index.html,examples/shop/public/index.html`,
   `python3 00-hq/tools/tap_sync.py`.

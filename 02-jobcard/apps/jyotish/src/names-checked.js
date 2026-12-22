@@ -9,6 +9,6 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   return [
-
+    { en: 'Prithu', hi: 'पृथु', te: 'పృథు', g: 'm', meaning: 'wide, broad', src: 'vishnu-sahasranama:410 wikidata:L1576765 wikidata:Q2568475' },
   ];
 });

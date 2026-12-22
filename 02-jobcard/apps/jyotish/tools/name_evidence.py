@@ -17,6 +17,17 @@ turns it into src/names-checked.js with the two-source rule."""
 import gzip, io, json, re, sys, time, urllib.parse, urllib.request, zipfile
 
 ENDPOINT = "https://query.wikidata.org/sparql"
+# QLever (University of Freiburg) serves the same Wikidata dump (CC0) without the WDQS outage limit; tried first.
+QLEVER = "https://qlever.cs.uni-freiburg.de/api/wikidata"
+PREFIXES = """PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX schema: <http://schema.org/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+PREFIX ontolex: <http://www.w3.org/ns/lemon/ontolex#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+"""
 UA = "KalpaLabs-names/1.1 (github.com/Akhilkanigicharla/kalpa-labs; CC0 data use)"
 GIVEN = {"Q12308941": "m", "Q11879590": "f", "Q3409032": "u", "Q202444": "u"}
 LANGS = {"Q1568": "hi", "Q11059": "sa", "Q8097": "te"}
@@ -44,7 +55,24 @@ GAP = 63                 # WDQS has been limited to 1 request a minute since its
 _last = [0.0]
 
 
+def qlever(q):
+    url = QLEVER + "?" + urllib.parse.urlencode({"query": PREFIXES + q})
+    try:
+        b = json.loads(get(url, 120, "application/sparql-results+json"))["results"]["bindings"]
+        log("qlever ok", len(b))
+        return b
+    except Exception as e:
+        log("qlever failed", type(e).__name__, str(e)[:160])
+        return None
+
+
 def sparql(q, tries=2):
+    if time.time() - T0 > SPARQL_BUDGET:
+        log("sparql budget used up, skipping")
+        return None
+    b = qlever(q)
+    if b:
+        return b
     url = ENDPOINT + "?" + urllib.parse.urlencode({"query": q, "format": "json"})
     for i in range(tries):
         wait = _last[0] + GAP - time.time()
@@ -111,6 +139,16 @@ def people():
     log("people gn en", None if b is None else len(b))
     gn_en = {qid(x, "gn"): v(x, "en") for x in b or []}
     return rows, sex, gn_en
+
+
+def named_after():
+    """Given names whose Wikidata item says what they are named after (P138), with that item's English label and description."""
+    q = """SELECT ?gn ?t ?tl ?td WHERE { VALUES ?cls { wd:Q12308941 wd:Q11879590 wd:Q3409032 wd:Q202444 }
+      ?gn wdt:P31 ?cls ; wdt:P138 ?t . ?t rdfs:label ?tl . FILTER(LANG(?tl) = "en")
+      OPTIONAL { ?t schema:description ?td FILTER(LANG(?td) = "en") } }"""
+    b = sparql(q)
+    log("named after", None if b is None else len(b))
+    return [{"gn": qid(x, "gn"), "target": qid(x, "t"), "label": v(x, "tl"), "desc": v(x, "td")[:160]} for x in b or []]
 
 
 def lexemes():
@@ -211,6 +249,7 @@ def add_evidence(doc, names_js_path=None, prev=None):
     pt, ps, pg = people()
     doc["people_te"], doc["people_sex"], doc["people_gn_en"] = keep("people_te", pt), keep("people_sex", ps), keep("people_gn_en", pg)
     doc["given"] = keep("given", given_names())
+    doc["named_after"] = keep("named_after", named_after())
     sah = sahasranama()
     cands = list(doc.get("rows", [])) + doc["given"]
     gn_en = doc["people_gn_en"]

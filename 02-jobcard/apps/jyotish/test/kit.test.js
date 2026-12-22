@@ -48,3 +48,43 @@ test('candidate names never reach the app or the kit before review', () => {
     assert.doesNotMatch(fs.readFileSync(path.join(__dirname, '..', 'src', f), 'utf8'), /name-candidates|review-sheet/, f);
   }
 });
+
+test('the kit gives exactly what the pay page promises (catalog "what" line)', () => {
+  const fs = require('node:fs'), path = require('node:path'), I = require('../src/i18n.js');
+  const cat = JSON.parse(fs.readFileSync(path.join(__dirname, '../../../../00-hq/site/netlify/functions/_apps/catalog.json'), 'utf8'));
+  const item = (cat.items || cat)['naming-kit'];
+  assert.equal(item.amount, 19900);
+  assert.equal(item.on_sale, false, 'switching the kit on is the owner\'s decision');
+  const promise = item.what;
+  for (const part of ['birth star and pada', 'naming syllable in Telugu, Hindi and English', 'checked names with meanings', 'good days for the naming ceremony', 'printable']) {
+    assert.ok(promise.toLowerCase().includes(part.toLowerCase()), part);
+    assert.ok(I.t('en', 'kitWhat').toLowerCase().includes(part.toLowerCase()), 'app says: ' + part);
+  }
+  const all = N.concat(require('../src/names-checked.js'));
+  const k = K.buildKit(J, D, all, birth);
+  assert.ok(k.nakshatra && k.pada >= 1 && k.pada <= 4);
+  assert.ok(k.syllable.te && k.syllable.dev && k.syllable.ro);
+  assert.ok(k.names.length > 0 && k.names.every((n) => n.meaning && n.te && n.hi && n.en));
+  assert.ok(k.days.length > 0);
+  const css = fs.readFileSync(path.join(__dirname, '../styles.css'), 'utf8');
+  assert.match(css, /@media print/);
+  assert.match(fs.readFileSync(path.join(__dirname, '../src/app.js'), 'utf8'), /window\.print\(\)/);
+});
+
+test('names checked against open sources: valid rows, a source on each, no overlap with the curated list', () => {
+  const C = require('../src/names-checked.js');
+  const seen = new Set(N.map((r) => r.en));
+  for (const r of C) {
+    assert.ok(/^[A-Z][a-z]+$/.test(r.en), r.en);
+    assert.ok(/^[ऀ-ॿ]+$/.test(r.hi), r.en);
+    assert.ok(/^[ఀ-౿]+$/.test(r.te), r.en);
+    assert.ok(r.g === 'm' || r.g === 'f', r.en);
+    assert.ok(r.meaning.length > 2 && r.meaning.length <= 90, r.en);
+    assert.match(r.src, /wikidata:L\d+/, r.en + ' meaning has a Wikidata lexeme source');
+    assert.ok(!seen.has(r.en), 'duplicate ' + r.en);
+    seen.add(r.en);
+  }
+  const s = K.coverage(J, D, N.concat(C));
+  assert.equal(s.total, 108);
+  assert.ok(s.ready >= K.coverage(J, D, N).ready);
+});

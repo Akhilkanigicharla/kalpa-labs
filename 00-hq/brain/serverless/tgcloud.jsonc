@@ -1,0 +1,10 @@
+// Telegram Serverless front for the company brain (00-hq/brain/README.md, "Telegram Serverless").
+// Telegram's own hosting answers Akhil's taps and /status at once and keeps them safe while the Oracle server is down;
+// the brain on Oracle pulls them every minute (endpoints/sync) and does the work. The watchdog tells Akhil if the
+// brain goes quiet. No models run here: the runtime has no packages and no secrets store.
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  "schedules": {
+    "brain-watchdog": { "task": "watchdog", "cron": "*/30 * * * *" }
+  }
+}

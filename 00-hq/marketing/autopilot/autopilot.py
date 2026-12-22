@@ -682,6 +682,9 @@ def poll(st: dict | None = None) -> dict:
                 done["ignored"] += 1
                 continue
             parts = (cq.get("data") or "").split(":", 2)
+            if parts[0] not in ("ap", "ch", "ld"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
+                done["ignored"] += 1
+                continue
             note = "Done"
             if len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
                 ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")

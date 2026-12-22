@@ -11,7 +11,7 @@ USES_CLAUDE = re.compile(r"secrets\.(ANTHROPIC_API_KEY|CLAUDE_CODE_OAUTH_TOKEN|C
                          r"api\.anthropic\.com|\bclaude-(opus|sonnet|haiku|fable)-\d", re.I)
 RUNTIME = [".github/workflows/*.yml", "00-hq/n8n-oracle/*.py", "00-hq/n8n-oracle/*.json", "00-hq/oracle-coder/*.py",
            "00-hq/agents/*.py", "00-hq/tools/*.py", "00-hq/tools/*.mjs", "00-hq/site/netlify/functions/**/*.mjs",
-           "00-hq/marketing/**/*.py", "05-deals/site/src/bot/*.py", "00-hq/autoship/*.py", "00-hq/autoship/*.sh", "00-hq/launch/*.sh"]
+           "00-hq/marketing/**/*.py", "05-deals/site/src/bot/*.py", "00-hq/autoship/*.py", "00-hq/autoship/*.sh", "00-hq/brain/*.py", "00-hq/brain/*.sh", "00-hq/launch/*.sh"]
 SKIP = re.compile(r"(^|/)test_|\.test\.|/tests?/|test_no_claude_runtime\.py$")
 
 bad = []

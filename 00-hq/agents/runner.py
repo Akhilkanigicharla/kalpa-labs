@@ -258,7 +258,7 @@ def now():
 # 1,000 requests/day per model (gpt-oss-120b, gpt-oss-20b, qwen3.8-27b), per organization. OpenRouter
 # openrouter.ai/docs/api/reference/limits: 50 requests/day across all :free models while under $10 credits bought.
 # Gemini and Cloudflare are counted but not capped here (caps unverified).
-CAP_MODEL = {"GROQ_API_KEY": 1000}
+CAP_MODEL = {"GROQ_API_KEY": 100}  # 22 Dec 2026: Groq free is 100 requests a day per model since 14 Dec (console.groq.com rate-limits; 00-hq/MODELS.md A540)
 # A530: Gemma 4 on the Gemini API key has its own free limits per model (30 RPM, 14.4K requests a day each per
 # freeinference.dev, 22 Dec 2026; Google only shows them signed in at aistudio.google.com/rate-limit) and gemini-3.6-flash has its
 # own quota too ("Rate limits are applied per project", per model: ai.google.dev/gemini-api/docs/rate-limits). Both now sit before

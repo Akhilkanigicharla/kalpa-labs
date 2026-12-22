@@ -1906,7 +1906,16 @@
    "01-botbhai/docs/DEPTH.md"
   ],
   "created": "2026-12-22T00:00:00Z",
-  "from": "ceo-autopilot"
+  "from": "ceo-autopilot",
+  "updated": "2026-12-22T03:51:42Z",
+  "kind": "copy",
+  "model": "gemini-3.8-flash",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "price ₹15,000 is not in the price files or the repo files given"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- price ₹15,000 is not in the price files or the repo files given"
  },
  {
   "id": "CEO-b1-20261222-2",
@@ -1916,7 +1925,7 @@
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "BotBhai weekly objection handling",
   "details": "Produce 5 common salon owner objections (price, trust, tech skill, time, ROI) with concise, honest replies grounded in the product's current capabilities and pricing. This equips Akhil for live responses once outreach gets replies. Base replies on OFFER.md and DEPTH.md realities. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "todo",
+  "status": "review",
   "read": [
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/docs/DEPTH.md",
@@ -1924,6 +1933,17 @@
    "01-botbhai/README.md"
   ],
   "created": "2026-12-22T00:00:00Z",
-  "from": "ceo-autopilot"
+  "from": "ceo-autopilot",
+  "updated": "2026-12-22T03:53:10Z",
+  "kind": "review",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b1-20261222-2.md"
  }
 ]

@@ -11,8 +11,11 @@ import { deliver, gcKey, listEvents, newEvent, validWebhookUrl } from "./webhook
 import * as pk from "./passkeys.mjs";
 
 export const SESSION_S = 12 * 3600, CHAL_S = 300, MAX_PASSKEYS = 10, PASSKEY_BODY = 16_384;
+// Adding a passkey needs a sign-in from the last 10 minutes, so a stolen or left-open session can't quietly plant the
+// attacker's own passkey (ASVS 5 re-authentication for new authenticators; pen test F8).
+export const FRESH_MS = 10 * 60_000, AUDIT_DAYS = 90;
 const COOKIE = "__Host-pv_dash", CHAL = "__Host-pv_chal";
-const EVT_ID = /^evt_[0-9a-z]{9}[A-Za-z0-9_-]{16}$/, CRED_ID = /^[A-Za-z0-9_-]{16,1366}$/;
+const EVT_ID = /^evt_[0-9a-z]{9}[A-Za-z0-9_-]{16}$/, AUD_ID = /^aud_[0-9a-z]{13}[A-Za-z0-9_-]{12}$/, CRED_ID = /^[A-Za-z0-9_-]{16,1366}$/;
 
 const cookieLine = (name, value, maxAge) => `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
 function readCookie(req, name) {
@@ -43,7 +46,7 @@ async function signedIn(ctx, req) {
   const s = await ctx.store.get("dses/" + sid, { type: "json" });
   if (!s || s.exp <= ctx.now) return null;
   const owner = await ctx.store.get("owner/" + s.oid, { type: "json" });
-  return owner ? { owner, sid } : null;
+  return owner ? { owner, sid, at: s.at || 0 } : null;
 }
 async function needOwner(ctx, req) {
   const s = await signedIn(ctx, req);
@@ -52,9 +55,20 @@ async function needOwner(ctx, req) {
 }
 async function startSession(ctx, oid) {
   const sid = tok(24), exp = ctx.now + SESSION_S * 1000;
-  await ctx.store.setJSON("dses/" + sid, { oid, exp });
+  await ctx.store.setJSON("dses/" + sid, { oid, exp, at: ctx.now });
   await ctx.store.setJSON(gcKey(exp, "dses/" + sid), {});
   return cookieLine(COOKIE, signed(ctx, `${sid}.${exp}`), SESSION_S);
+}
+
+// Audit trail of what an owner did in the dashboard (19 holes: "log admin actions"; ASVS 5 V16). One small record per
+// action under aud/<owner>/<id>, kept 90 days, listed by GET /dash/audit. Never holds a key, secret, URL path or IP.
+let audSeq = 0;
+export async function audit(ctx, oid, action, more = {}) {
+  const exp = ctx.now + AUDIT_DAYS * 86_400_000;          // id = time + a counter (order within one millisecond) + random
+  const id = "aud_" + ctx.now.toString(36).padStart(9, "0") + (audSeq = (audSeq + 1) % 1_679_616).toString(36).padStart(4, "0") + tok(9);
+  const rec = { id, at: iso(ctx.now), action, ...more };
+  await ctx.store.setJSON(`aud/${oid}/${rec.id}`, rec);
+  await ctx.store.setJSON(gcKey(exp, `aud/${oid}/${rec.id}`), {});
 }
 
 // One-time WebAuthn challenge: stored server-side, pointed to by a short signed cookie, used at most once.
@@ -112,6 +126,7 @@ export async function dash(ctx, req, route) {
     const b = await readBody(req), me = await signedIn(ctx, req);
     let data;
     if (me) {                                      // signed in: add another passkey to this account
+      if (now - me.at > FRESH_MS) fail(403, "reauth_required", "For safety, sign in again, then add the new passkey within 10 minutes.");
       if ((me.owner.creds || []).length >= MAX_PASSKEYS) fail(409, "too_many_passkeys", `An account can hold up to ${MAX_PASSKEYS} passkeys.`);
       data = { kind: "reg", oid: me.owner.id, uid: me.owner.uid, name: me.owner.name };
     } else {
@@ -144,6 +159,7 @@ export async function dash(ctx, req, route) {
       owner = { id: oid, name: c.name, uid: c.uid, plan: "free", created: iso(now), projects: [], creds: [cred] };
       await store.setJSON("owner/" + oid, owner, { onlyIfNew: true });
     }
+    await audit(ctx, oid, c.oid ? "passkey.added" : "account.created");
     return withCookies(json(200, { owner: publicOwner(owner) }), [await startSession(ctx, oid), cookieLine(CHAL, "", 0)]);
   }
   if (R === "POST login/options") {
@@ -164,11 +180,12 @@ export async function dash(ctx, req, route) {
     try { counter = await pk.checkAuthentication(lib, rp, b.response, c.challenge, cred); } catch { counter = null; }
     if (counter === null) no();
     await cas(store, "owner/" + owner.id, (o) => ({ value: { ...o, creds: o.creds.map((x) => (x.id === id ? { ...x, counter, last_used: iso(now) } : x)) }, out: 1 }));
+    await audit(ctx, owner.id, "signed_in");
     return withCookies(json(200, { owner: publicOwner(owner) }), [await startSession(ctx, owner.id), cookieLine(CHAL, "", 0)]);
   }
   if (R === "POST logout") {
     const s = await signedIn(ctx, req);
-    if (s) await store.delete("dses/" + s.sid);
+    if (s) { await store.delete("dses/" + s.sid); await audit(ctx, s.owner.id, "signed_out"); }
     return withCookies(json(204, null), [cookieLine(COOKIE, "", 0)]);
   }
 
@@ -176,6 +193,15 @@ export async function dash(ctx, req, route) {
   const { owner } = await needOwner(ctx, req);
   if (R === "GET me") return json(200, publicOwner(owner));
   if (R === "GET plan") return json(200, { plan: owner.plan || "free", ...planOf(owner), billing: "off", plans: PLANS });
+  if (R === "GET audit") {
+    const u = new URL(req.url), limit = Number(u.searchParams.get("limit") || 50), after = u.searchParams.get("starting_after");
+    if (!Number.isInteger(limit) || limit < 1 || limit > 100) fail(400, "invalid_limit", "limit must be 1 to 100.");
+    if (after && !AUD_ID.test(after)) fail(400, "invalid_cursor", "starting_after must be an audit id.");
+    const { blobs } = await store.list({ prefix: `aud/${owner.id}/` });
+    const ids = blobs.map((b) => b.key.split("/").pop()).filter((i) => !after || i < after).sort().reverse();
+    const page = ids.slice(0, limit), data = (await Promise.all(page.map((i) => store.get(`aud/${owner.id}/${i}`, { type: "json" })))).filter(Boolean);
+    return json(200, { data, has_more: ids.length > limit });
+  }
 
   if (R === "GET projects") {
     const ps = await Promise.all((owner.projects || []).map((p) => store.get("proj/" + p, { type: "json" })));
@@ -191,6 +217,7 @@ export async function dash(ctx, req, route) {
     });
     const p = { id: pid, owner: owner.id, name, created: iso(now), origins: [], keys: {}, webhooks: {} };
     await store.setJSON("proj/" + pid, p, { onlyIfNew: true });
+    await audit(ctx, owner.id, "project.created", { project: pid });
     return json(201, publicProject(p));
   }
   const pid = parts[2];
@@ -199,7 +226,9 @@ export async function dash(ctx, req, route) {
     await ownProject(ctx, owner, pid);
     const name = cleanName((await readBody(req)).name);
     if (!name) fail(400, "invalid_name", "Give the project a name of 1 to 60 characters.");
-    return json(200, publicProject(await editProject(ctx, owner, pid, (p) => ({ ...p, name }))));
+    const out = publicProject(await editProject(ctx, owner, pid, (p) => ({ ...p, name })));
+    await audit(ctx, owner.id, "project.renamed", { project: pid });
+    return json(200, out);
   }
   if (R === "POST projects/:pid/keys") {
     await ownProject(ctx, owner, pid);
@@ -209,6 +238,7 @@ export async function dash(ctx, req, route) {
       if (p.keys && p.keys[mode]) fail(409, "keys_exist", `This project already has ${mode} keys. Roll or revoke them first.`);
       return { ...p, keys: { ...(p.keys || {}), [mode]: rec } };
     });
+    await audit(ctx, owner.id, "keys.created", { project: pid, mode });
     return json(201, { mode, secret_key: keys.sk, publishable_key: keys.pk, created: rec.created, note: "Copy the secret key now. It won't be shown again." });
   }
   if (R === "POST projects/:pid/keys/:mode/roll") {
@@ -220,6 +250,7 @@ export async function dash(ctx, req, route) {
       return { ...p, keys: { ...p.keys, [mode]: { ...p.keys[mode], sk: h, sk_hint: hint(sk), old: p.keys[mode].sk } } };
     });
     await store.delete("key/" + old.keys[mode].old);   // the old key stopped working at the project write above
+    await audit(ctx, owner.id, "secret_key.rolled", { project: pid, mode });
     return json(200, { mode, secret_key: sk, note: "The old secret key no longer works. Copy this one now." });
   }
   if (R === "DELETE projects/:pid/keys/:mode") {
@@ -227,12 +258,14 @@ export async function dash(ctx, req, route) {
     const mode = parts[4];
     let gone = null;
     await editProject(ctx, owner, pid, (p) => { gone = p.keys && p.keys[mode]; const keys = { ...(p.keys || {}) }; delete keys[mode]; return { ...p, keys }; });
-    if (gone) { await store.delete("key/" + gone.sk); await store.delete("key/" + gone.pk); }
+    if (gone) { await store.delete("key/" + gone.sk); await store.delete("key/" + gone.pk); await audit(ctx, owner.id, "keys.revoked", { project: pid, mode }); }
     return json(204, null);
   }
   if (R === "PUT projects/:pid/origins") {
     await ownProject(ctx, owner, pid);
-    return json(200, { origins: await setOrigins(store, pid, owner.id, (await readBody(req)).origins) });
+    const origins = await setOrigins(store, pid, owner.id, (await readBody(req)).origins);
+    await audit(ctx, owner.id, "origins.changed", { project: pid, count: origins.length });
+    return json(200, { origins });
   }
   if (R === "PUT projects/:pid/webhook") {
     await ownProject(ctx, owner, pid);
@@ -247,6 +280,7 @@ export async function dash(ctx, req, route) {
       else { secret = newWhsec(); hooks[mode] = { url: b.url, sec: seal(ctx.k.whenc, secret) }; }
       return { ...p, webhooks: hooks };
     });
+    await audit(ctx, owner.id, b.url === null ? "webhook.removed" : "webhook.set", { project: pid, mode });
     return json(200, { mode, url: b.url, ...(secret ? { secret, note: "Copy the signing secret now. It won't be shown again." } : {}) });
   }
   if (R === "POST projects/:pid/webhook/:mode/roll") {
@@ -256,6 +290,7 @@ export async function dash(ctx, req, route) {
       if (!p.webhooks || !p.webhooks[mode]) fail(404, "not_found", `No ${mode} webhook is set.`);
       return { ...p, webhooks: { ...p.webhooks, [mode]: { ...p.webhooks[mode], sec: seal(ctx.k.whenc, secret) } } };
     });
+    await audit(ctx, owner.id, "webhook_secret.rolled", { project: pid, mode });
     return json(200, { mode, secret, note: "The old signing secret no longer works. Copy this one now." });
   }
   if (R === "POST projects/:pid/webhook/:mode/test") {

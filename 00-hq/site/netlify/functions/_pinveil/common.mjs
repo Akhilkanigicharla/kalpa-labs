@@ -83,8 +83,14 @@ export async function cas(store, key, change, tries = 6) {
 export function limited(map, key, max, windowMs, now) {
   const t = (map.get(key) || []).filter((x) => now - x < windowMs);
   t.push(now); map.set(key, t);
-  if (map.size > 5000) map.clear();
+  if (map.size > 5000) trim(map, windowMs, now);
   return t.length > max;
+}
+// Keeps the map small without wiping everyone's count: a flood of fresh addresses must not reset a busy one (pen test F5).
+// Drop idle keys first, then light ones (1-2 hits), and only then the oldest.
+function trim(map, windowMs, now) {
+  for (const pass of [(v) => !v.length || now - v[v.length - 1] >= windowMs, (v) => v.length <= 2, () => true])
+    for (const [k, v] of map) { if (map.size <= 4000) return; if (pass(v)) map.delete(k); }
 }
 // Shared across every copy through Blobs (fixed window, one small blob per key). Used where the count must hold
 // everywhere: sessions per project, demo pads and sign-ups per IP. Fails closed (counts as limited) if Blobs is too busy.

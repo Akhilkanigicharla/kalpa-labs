@@ -34,13 +34,14 @@ Browser route errors: `410 expired` for a gone, finished, expired or wrong-token
 
 ## Public routes
 - `GET /health` -> `200 {"ok":true,"version":"2.0.0","checks":{"store":"ok","secret":"ok"}}`, or `503` with `"missing"`/`"error"` in a check. Never shows a secret or error text.
-- `POST /demo/enrol` `{"pin":"9731"}` -> `200 {"secret_key":"pv_secret_test_..","user":"demo","mode":"test","expires_at":..}`: a throwaway test project for the public demo page, deleted after 1 hour; 20 per IP per hour.
+- `POST /demo/enrol` `{"pin":"9731"}` -> `200 {"secret_key":"pv_secret_test_..","user":"demo","mode":"test","expires_at":..}`: a throwaway test project for the public demo page, deleted after 1 hour; 20 per IP per hour. A demo key can set the PIN of the user `demo` only (`403 demo_only` for any other user).
 
 ## Dashboard routes (`/dash/*`, owner's browser, same origin)
 Passkey (WebAuthn) sign-in only. Session cookie `__Host-pv_dash`: HttpOnly, Secure, SameSite=Strict, 12 h. Every non-GET route needs header `X-PinVeil-CSRF: 1` (else `403 csrf_failed`). Signed out -> `401 signed_out`. A project the owner doesn't own -> `404 not_found`.
-- `POST /dash/register/options` `{"name":"Shop"}` (signed out: new account, 10 per IP per hour; signed in: add a passkey, up to 10) -> WebAuthn creation options. `POST /dash/register/verify` `{"response":<attestation JSON>}` -> `{"owner":{..}}` + cookie.
+- `POST /dash/register/options` `{"name":"Shop"}` (signed out: new account, 10 per IP per hour; signed in: add a passkey, up to 10, only within 10 minutes of signing in, else `403 reauth_required`) -> WebAuthn creation options. `POST /dash/register/verify` `{"response":<attestation JSON>}` -> `{"owner":{..}}` + cookie.
 - `POST /dash/login/options` `{}` -> WebAuthn request options. `POST /dash/login/verify` `{"response":<assertion JSON>}` -> `{"owner":{..}}` + cookie. `POST /dash/logout` -> `204`.
 - `GET /dash/me`, `GET /dash/plan` (read-only, `"billing":"off"`).
+- `GET /dash/audit?limit=50&starting_after=aud_..` -> `{"data":[{"id":"aud_..","at":..,"action":"keys.created","project"?,"mode"?,"count"?}],"has_more":bool}`: the owner's own actions, newest first, kept 90 days. Actions: `account.created`, `signed_in`, `signed_out`, `passkey.added`, `project.created`, `project.renamed`, `keys.created`, `secret_key.rolled`, `keys.revoked`, `origins.changed`, `webhook.set`, `webhook.removed`, `webhook_secret.rolled`. Never holds a key, secret, URL or IP.
 - `GET /dash/projects`, `POST /dash/projects` `{"name"}` (`402 plan_limit` past the plan's projects), `GET|PATCH /dash/projects/{pid}` `{"name"}`.
 - `POST /dash/projects/{pid}/keys` `{"mode":"test"|"live"}` -> `201 {"secret_key","publishable_key",..}` shown once (`409` if that mode has keys); `POST /dash/projects/{pid}/keys/{mode}/roll` -> new secret key once, the old one stops at once; `DELETE /dash/projects/{pid}/keys/{mode}` -> `204`.
 - `PUT /dash/projects/{pid}/origins` `{"origins":["https://shop.example.com"]}` (exact https origins, up to 20).
@@ -52,6 +53,8 @@ Passkey (WebAuthn) sign-in only. Session cookie `__Host-pv_dash`: HttpOnly, Secu
 Events: `pin.verified`, `pin.failed`, `pin.locked`, `pairing.rejected`, `account.unlocked` (plus `webhook.test` from the dashboard's test button). Body `{"id":"evt_..","type":..,"created":..,"data":{"session","user","mode","attempts_left"}}`. Retries 3 times (1 min, 10 min, 1 h). At least once: dedupe on `id`. Live webhooks need Starter or Pro. Never contains PINs, taps or layouts.
 
 ## Limits and security rules (server enforces)
+- Earphone Shift offset `k` is drawn fresh for every step, uniform over 0-9 (0 included), so a seen key says nothing about the digit.
+- Webhook URLs must be public https; IPv6 forms that carry an IPv4 address (::ffff:, NAT64, 6to4) are judged by that address, and the address is checked again when the connection is made.
 - Session lives 3 min; pair code single use, 60 s; PIN hashed HMAC-SHA256(pepper, salt:pin), pepper derived from env `PINVEIL_SECRET` (≥32 chars). Missing secret -> 503.
 - Lockout per user: 5 free tries, then waits 30 s, 5 min, 1 h; hard lock at 10 (business unlocks).
 - Rate limits: 240 requests/min per IP; 60 sessions/min per project; demo enrol 20/hour per IP; dashboard sign-ups 10/hour per IP.

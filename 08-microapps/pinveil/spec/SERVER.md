@@ -39,7 +39,8 @@ reveals another: `pepper` (PIN hashes), `ids` (account record names), `dash-cook
 | `orig/<sha256(origin)>` | `{p:[pid…]}`: which projects allow an origin; used only to answer CORS preflights. | While listed |
 | `owner/<oid>` | `{id, name, uid, plan, created, projects[], creds:[{id, publicKey, counter, transports, created, last_used}]}` | Until deleted |
 | `cred/<sha256(credential id)>` | `{oid}`: passkey to owner. Written with `onlyIfNew`, so one passkey can't join two accounts. | Until deleted |
-| `dses/<sid>` | `{oid, exp}`: dashboard session; the cookie only points here. Sign-out deletes it. | 12 h |
+| `dses/<sid>` | `{oid, exp, at}`: dashboard session; the cookie only points here. Sign-out deletes it. `at` (sign-in time) gates adding a passkey to 10 minutes. | 12 h |
+| `aud/<oid>/<aud_id>` | `{id, at, action, project?, mode?, count?}`: the owner's audit trail (`GET /dash/audit`). No keys, secrets, URLs or IPs. | 90 days (gc index) |
 | `chal/<cid>` | `{kind:"reg"\|"auth", challenge, …, exp, used?}`: WebAuthn challenge, used at most once. | 5 min |
 | `acct/<env>/<HMAC(ids, env:user)>` | `{salt, hash, len, fails, until, at}`; `hash` = HMAC-SHA256(pepper, salt + ":" + pin). The user id isn't in the key. | Until deleted |
 | `ses/<sid>` | `{pid, km, env, demo, org[], merchant, user, mode, meta, len, lays[], taps[], exp, th, shifts?, pair?, done?, dead?}`. `th` = SHA-256 of the session token. | Deleted when the entry ends; at most 3 min |

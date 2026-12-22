@@ -6,6 +6,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { lookup as dnsLookup } from "node:dns/promises";
 import { isIP } from "node:net";
+import { request as httpsRequest } from "node:https";
 import { cas, iso, tok } from "./common.mjs";
 import { envOf, unseal } from "./projects.mjs";
 import { planOf } from "./usage.mjs";
@@ -36,16 +37,41 @@ const dayOf = (ms) => iso(ms).slice(0, 10).replace(/-/g, "");
 export const newEvent = (type, data, now) => ({ id: "evt_" + now.toString(36).padStart(9, "0") + tok(12), type, created: iso(now), data });
 const evtTime = (id) => parseInt(String(id).slice(4, 13), 36);
 
-// --- SSRF guard: webhooks may only reach public internet addresses over https.
-function privateIp(ip) {
-  if (isIP(ip) === 4) {
-    const [a, b] = ip.split(".").map(Number);
-    return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) ||
-      (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 192 && b === 0) || (a === 198 && (b === 18 || b === 19)) || a >= 224;
-  }
-  const x = ip.toLowerCase();
-  if (x.startsWith("::ffff:")) return privateIp(x.slice(7));
-  return x === "::" || x === "::1" || /^f[cd]/.test(x) || /^fe[89ab]/.test(x) || x.startsWith("ff");
+// --- SSRF guard: webhooks may only reach public internet addresses over https. Pen test 22 Dec 2026 (PENTEST-2026-12-22.md
+// F1, F2): IPv6 addresses that carry an IPv4 address inside them (::ffff:7f00:1, NAT64 64:ff9b::, 6to4 2002::, ::a.b.c.d) are
+// judged by that IPv4 address, and the address is checked again at connect time (DNS rebinding) by the sender itself.
+function v4Private(a, b) {
+  return a === 0 || a === 10 || a === 127 || (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) ||
+    (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) || (a === 192 && b === 0) || (a === 198 && (b === 18 || b === 19)) ||
+    (a === 198 && b === 51) || (a === 203 && b === 0) || a >= 224;     // 198.51.100/24 and 203.0.113/24 are documentation ranges
+}
+// 16 bytes of an IPv6 address (any spelling node:net accepts, zone id dropped), or null.
+function v6Bytes(ip) {
+  let x = ip.toLowerCase().replace(/%.*$/, "");
+  if (isIP(x) !== 6) return null;
+  const tail = /(\d+\.\d+\.\d+\.\d+)$/.exec(x);
+  if (tail) { const q = tail[1].split(".").map(Number); x = x.slice(0, -tail[1].length) + ((q[0] << 8) | q[1]).toString(16) + ":" + ((q[2] << 8) | q[3]).toString(16); }
+  const [head, rest] = x.includes("::") ? x.split("::") : [x, null];
+  const h = head ? head.split(":") : [], r = rest ? rest.split(":") : [];
+  const groups = rest === null ? h : [...h, ...new Array(8 - h.length - r.length).fill("0"), ...r];
+  if (groups.length !== 8) return null;
+  const out = [];
+  for (const g of groups) { const n = parseInt(g, 16); out.push(n >> 8, n & 255); }
+  return out;
+}
+export function privateIp(ip) {
+  if (isIP(ip) === 4) { const [a, b] = ip.split(".").map(Number); return v4Private(a, b); }
+  const by = v6Bytes(ip);
+  if (!by) return true;                                                   // anything unreadable counts as private
+  const zero = (from, to) => by.slice(from, to).every((v) => v === 0);
+  if (zero(0, 10) && by[10] === 255 && by[11] === 255) return v4Private(by[12], by[13]);           // ::ffff:a.b.c.d (mapped)
+  if (zero(0, 12)) return true;                                                                       // ::, ::1, ::a.b.c.d (old compatible form)
+  if (by[0] === 0x00 && by[1] === 0x64 && by[2] === 0xff && by[3] === 0x9b) return true;            // NAT64 64:ff9b::/96 and 64:ff9b:1::/48
+  if (by[0] === 0x20 && by[1] === 0x02) return true;                                                  // 6to4 2002::/16 (tunnels to any IPv4)
+  if (by[0] === 0x20 && by[1] === 0x01 && by[2] === 0x00 && by[3] === 0x00) return true;             // Teredo 2001::/32
+  if (by[0] === 0x20 && by[1] === 0x01 && by[2] === 0x0d && by[3] === 0xb8) return true;             // documentation 2001:db8::/32
+  if (by[0] === 0x01 && by[1] === 0x00 && zero(2, 8)) return true;                                    // discard 100::/64
+  return (by[0] & 0xfe) === 0xfc || (by[0] === 0xfe && (by[1] & 0xc0) !== 0) || by[0] === 0xff;     // fc00::/7, fe80::/10 + fec0::/10, ff00::/8
 }
 export function validWebhookUrl(s) {
   if (typeof s !== "string" || s.length > 500) return false;
@@ -53,7 +79,7 @@ export function validWebhookUrl(s) {
   if (u.protocol !== "https:" || u.username || u.password || u.hash) return false;
   const h = u.hostname.replace(/^\[|\]$/g, "");
   if (isIP(h)) return !privateIp(h);
-  return h.includes(".") && !/(^|\.)(localhost|local|internal|localdomain|home|lan|test|invalid)$/i.test(h);
+  return h.includes(".") && !h.endsWith(".") && !/(^|\.)(localhost|local|internal|localdomain|home|lan|test|invalid|example|onion|arpa)$/i.test(h);
 }
 async function publicHost(host, lookup) {
   const h = host.replace(/^\[|\]$/g, "");
@@ -61,14 +87,44 @@ async function publicHost(host, lookup) {
   const addrs = await lookup(h, { all: true });
   return addrs.length > 0 && addrs.every((a) => !privateIp(a.address));
 }
+// The lookup the socket itself uses: every answer is checked at connect time, so a name that answered "public" a moment ago
+// and "127.0.0.1" now (DNS rebinding) is refused before any byte is sent.
+export function guardedLookup(lookup) {
+  return (host, opts, cb) => {
+    if (typeof opts === "function") { cb = opts; opts = {}; }
+    Promise.resolve(lookup(host, { all: true })).then((addrs) => {
+      const list = (addrs || []).filter((a) => a && (opts.family ? a.family === opts.family : true));
+      if (!list.length || list.some((a) => privateIp(a.address))) { const e = new Error("webhook host is not public"); e.code = "EPRIVATE"; return cb(e); }
+      if (opts.all) cb(null, list.map((a) => ({ address: a.address, family: a.family })));
+      else cb(null, list[0].address, list[0].family);
+    }, (e) => cb(e));
+  };
+}
+// The production sender: node:https with the guarded lookup, no redirects, 3 s for the whole exchange, body never read.
+function httpsPost(url, headers, body, lookup) {
+  return new Promise((resolve) => {
+    const u = new URL(url);
+    const req = httpsRequest({ protocol: "https:", hostname: u.hostname.replace(/^\[|\]$/g, ""), port: u.port || 443, path: u.pathname + u.search,
+      method: "POST", headers: { ...headers, "content-length": Buffer.byteLength(body) }, lookup: guardedLookup(lookup), timeout: TIMEOUT_MS,
+      servername: isIP(u.hostname.replace(/^\[|\]$/g, "")) ? undefined : u.hostname, agent: false }, (res) => {
+      res.resume(); res.destroy(); clearTimeout(t); resolve({ ok: res.statusCode >= 200 && res.statusCode < 300, status: res.statusCode });
+    });
+    const t = setTimeout(() => req.destroy(new Error("timeout")), TIMEOUT_MS);
+    req.on("timeout", () => req.destroy(new Error("timeout")));
+    req.on("error", () => { clearTimeout(t); resolve({ ok: false, status: 0 }); });
+    req.end(body);
+  });
+}
 
 // One signed POST. Never follows redirects (a redirect could point inside a network). Returns {ok, status}.
+// ctx.fetch is the tests' fake outside world; without it the guarded node:https sender is used.
 export async function deliver(ctx, url, secret, raw, now) {
   try {
-    if (!validWebhookUrl(url) || !(await publicHost(new URL(url).hostname, ctx.lookup || dnsLookup))) return { ok: false, status: 0 };
-    const res = await (ctx.fetch || fetch)(url, { method: "POST", redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS),
-      headers: { "content-type": "application/json", "user-agent": "PinVeil-Webhooks/1", "pinveil-signature": sign(secret, Math.floor(now / 1000), raw) },
-      body: raw });
+    const lookup = ctx.lookup || dnsLookup;
+    if (!validWebhookUrl(url) || !(await publicHost(new URL(url).hostname, lookup))) return { ok: false, status: 0 };
+    const headers = { "content-type": "application/json", "user-agent": "PinVeil-Webhooks/1", "pinveil-signature": sign(secret, Math.floor(now / 1000), raw) };
+    if (!ctx.fetch) return await httpsPost(url, headers, raw, lookup);
+    const res = await ctx.fetch(url, { method: "POST", redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS), headers, body: raw });
     return { ok: res.status >= 200 && res.status < 300, status: res.status };
   } catch { return { ok: false, status: 0 }; }
 }

@@ -77,7 +77,7 @@ test("shift (Earphone Shift): the page shows k, the key shown is digit + k, the 
   await setPin(env, p, "u", "905173");
   const s = (await startSession(env, p, "u", "shift")).data;
   const st = await call(env, "GET", `step?s=${s.session}&t=${s.token}`);
-  assert.ok(st.data.k >= 1 && st.data.k <= 9);
+  assert.ok(Number.isInteger(st.data.k) && st.data.k >= 0 && st.data.k <= 9);   // 0-9 uniform since the 22 Dec pen test (F3); see pinveil-v2-security
   assert.equal((await enterPin(env, s, "905173")).data.done, true);
   assert.equal((await verify(env, p, s.session)).data.result, "match");
 });

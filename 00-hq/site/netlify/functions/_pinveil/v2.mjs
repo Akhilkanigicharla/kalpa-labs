@@ -56,7 +56,8 @@ function liveSession(ctx, ses, t, route) {
   if (ctx.origin && route !== "pad") ctx.cors = corsHeaders(ctx.origin, true);
   return ses;
 }
-const ids = (s, t) => { if (!RX.ID.test(s || "") || !RX.ID.test(t || "")) fail(400, "invalid_session", "Bad session or token."); };
+const isId = (x) => typeof x === "string" && RX.ID.test(x);   // strings only: ["ses_…"] would otherwise pass as "ses_…" (pen test F6)
+const ids = (s, t) => { if (!isId(s) || !isId(t)) fail(400, "invalid_session", "Bad session or token."); };
 const sesKey = (s) => { if (!RX.ID.test(s || "")) fail(400, "invalid_session", "Bad session or token."); return "ses/" + s; };
 
 // Decides the result of a finished entry and updates the lockout counter in one atomic step.
@@ -89,6 +90,9 @@ async function api(ctx, req, route, q) {
   }
   if (R === "POST accounts") {
     const a = await authSecret(req, store, now), b = await readBody(req), user = needUser(b.user), pin = needPin(b.pin);
+    // A demo key is public (the landing page hands it out), so its project holds only the one "demo" user that is cleaned
+    // up with it; anything else would be storage nobody ever deletes (pen test F4).
+    if (a.project.demo && user !== "demo") fail(403, "demo_only", "A demo key can only set the PIN of the user \"demo\".");
     await saveAccount(ctx, acctKey(ctx, a.env, user), pin);
     return json(200, { user, length: pin.length });
   }
@@ -119,7 +123,7 @@ async function api(ctx, req, route, q) {
     const sid = "ses_" + tok(24), t = tok(24), lays = [];
     for (let i = 0; i < acct.len; i++) lays.push(layout(lays[i - 1]));
     const ses = { pid: p.id, km: a.mode, env: a.env, demo: !!p.demo, org: p.origins || [], merchant: p.name, user, mode: b.mode, meta,
-      len: acct.len, lays, taps: [], exp: now + LIMITS.SESSION_MS, th: sha(t), shifts: b.mode === "shift" ? lays.map(() => randomInt(1, 10)) : null };
+      len: acct.len, lays, taps: [], exp: now + LIMITS.SESSION_MS, th: sha(t), shifts: b.mode === "shift" ? lays.map(() => randomInt(0, 10)) : null };   // uniform 0-9: a one-time pad per digit (pen test F3)
     const out = { session: sid, token: t, length: acct.len, mode: b.mode, expires_at: iso(ses.exp) };
     if (b.mode === "veil") {
       const pc = tok(24);
@@ -132,7 +136,7 @@ async function api(ctx, req, route, q) {
   }
   if (R === "POST verify") {
     const a = await authSecret(req, store, now), b = await readBody(req);
-    if (!RX.ID.test(b.session || "")) fail(400, "invalid_session", "Bad session id.");
+    if (!isId(b.session)) fail(400, "invalid_session", "Bad session id.");
     const res = await cas(store, "res/" + b.session, (r) =>
       !r || r.read || r.pid !== a.project.id || r.km !== a.mode || now > r.exp ? { out: null } : { value: { ...r, read: true }, out: r });
     if (!res) fail(404, "not_found", "No result for this session: not finished, already read, or not this project's.");
@@ -204,7 +208,7 @@ async function api(ctx, req, route, q) {
   }
   if (R === "POST pair") {
     const b = await readBody(req);
-    if (!RX.ID.test(b.s || "") || !RX.ID.test(b.p || "")) fail(400, "invalid_pairing", "This pairing code isn't valid.");
+    if (!isId(b.s) || !isId(b.p)) fail(400, "invalid_pairing", "This pairing code isn't valid.");
     const gone = () => fail(410, "pair_expired", "This code has expired. Scan the new one on the screen.");
     const r = await cas(store, "ses/" + b.s, (s) => {
       if (!s || s.dead || s.done || !s.pair || now > s.exp || !eq(sha(b.p), s.pair.ph)) gone();

@@ -5,6 +5,8 @@ export type Role = "user" | "assistant";
 export type Source = "page" | "import" | "demo";
 
 export interface Code { lang: string; code: string }
+/** Things inside an answer that are not plain text: Claude artifacts, ChatGPT canvas, images, cited sources (feature 5). */
+export interface Part { kind: "artifact" | "canvas" | "image" | "citation"; title?: string; text?: string; lang?: string; url?: string }
 export interface Msg {
   /** Stable within a chat: a hash of role + text, so saving the same chat twice never doubles a message. */
   key: string;
@@ -15,6 +17,10 @@ export interface Msg {
   /** When the message was written, if the site or export says (ms UTC). */
   ts?: number;
   starred?: boolean;
+  /** Artifacts, canvas, images and sources kept with the answer (feature 5). */
+  parts?: Part[];
+  /** Earlier answers this one replaced when the person regenerated it (feature 13), oldest first. */
+  versions?: { text: string; at: number }[];
 }
 export interface Chat {
   /** `${site}:${siteChatId}` */
@@ -31,8 +37,22 @@ export interface Chat {
   tags: string[];
   pinned: boolean;
   messages: Msg[];
+  /** Short summary made on this computer (feature 9). */
+  summary?: string;
+  /** When the person last opened it in the vault (feature 2: "hide chats I've seen"). */
+  seenAt?: number;
 }
-export interface Folder { id: string; name: string; createdAt: number }
+export interface Folder {
+  id: string; name: string; createdAt: number;
+  /** Nested folders (feature 3). null or missing = top level. */
+  parentId?: string | null;
+  /** Private folder lock (feature 12): chats inside are sealed with a passphrase only the person knows. */
+  lock?: { salt: string; iter: number; check: string };
+}
+/** A smart folder is a saved search (feature 3). */
+export interface SavedSearch { id: string; name: string; query: string; createdAt: number; pinned?: boolean }
+/** One flashcard (feature 15). */
+export interface Card { id: string; chatId: string; msgKey: string; front: string; back: string; createdAt: number; due: number; interval: number; ease: number; reps: number }
 export interface Prompt { id: string; title: string; text: string; createdAt: number; usedAt?: number }
 
 export const SITE_NAMES: Record<SiteId, string> = {

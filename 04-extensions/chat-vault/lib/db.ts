@@ -1,32 +1,52 @@
 // The vault: IndexedDB in this browser only (extension origin). unlimitedStorage in the manifest stops Chrome evicting it,
 // and clearing browsing data does not touch extension storage (developer.chrome.com storage docs, read 19 Dec 2026).
 import { type DBSchema, type IDBPDatabase, openDB } from "idb";
-import { type Chat, type Folder, mergeMessages, type Msg, type Prompt, type SiteId, type Source } from "./model";
+import { type Card, type Chat, type Folder, mergeMessages, type Msg, type Prompt, type SavedSearch, type SiteId, type Source } from "./model";
 
 interface VaultDB extends DBSchema {
   chats: { key: string; value: Chat; indexes: { updatedAt: number; site: string } };
   folders: { key: string; value: Folder };
   prompts: { key: string; value: Prompt };
   trash: { key: string; value: { id: string; at: number; chat: Chat } };
+  // v2 (Dec 2026, the 15 features)
+  searches: { key: string; value: SavedSearch };
+  cards: { key: string; value: Card; indexes: { due: number; chatId: string } };
+  /** Meaning-search vectors, one per message: id = `${chatId}|${msgKey}` (feature 10). */
+  vectors: { key: string; value: { id: string; chatId: string; v: Float32Array } ; indexes: { chatId: string } };
+  /** Small values a feature keeps for itself (sync handles, last run, etc.). */
+  kv: { key: string; value: { k: string; v: unknown } };
 }
 
 let dbp: Promise<IDBPDatabase<VaultDB>> | null = null;
 export const DB_NAME = "chat-vault";
 export function db(): Promise<IDBPDatabase<VaultDB>> {
-  dbp ??= openDB<VaultDB>(DB_NAME, 1, {
-    upgrade(d) {
-      const c = d.createObjectStore("chats", { keyPath: "id" });
-      c.createIndex("updatedAt", "updatedAt");
-      c.createIndex("site", "site");
-      d.createObjectStore("folders", { keyPath: "id" });
-      d.createObjectStore("prompts", { keyPath: "id" });
-      d.createObjectStore("trash", { keyPath: "id" });
+  dbp ??= openDB<VaultDB>(DB_NAME, 2, {
+    upgrade(d, old) {
+      if (old < 1) {
+        const c = d.createObjectStore("chats", { keyPath: "id" });
+        c.createIndex("updatedAt", "updatedAt");
+        c.createIndex("site", "site");
+        d.createObjectStore("folders", { keyPath: "id" });
+        d.createObjectStore("prompts", { keyPath: "id" });
+        d.createObjectStore("trash", { keyPath: "id" });
+      }
+      if (old < 2) {   // existing vaults keep every chat; only new stores are added
+        d.createObjectStore("searches", { keyPath: "id" });
+        const k = d.createObjectStore("cards", { keyPath: "id" });
+        k.createIndex("due", "due");
+        k.createIndex("chatId", "chatId");
+        d.createObjectStore("vectors", { keyPath: "id" }).createIndex("chatId", "chatId");
+        d.createObjectStore("kv", { keyPath: "k" });
+      }
     },
   });
   return dbp;
 }
 /** Tests only: forget the open connection (fake-indexeddb is reset between tests). */
 export const _reset = () => { dbp = null; };
+
+export async function kvGet<T>(k: string): Promise<T | undefined> { return (await (await db()).get("kv", k))?.v as T | undefined; }
+export async function kvSet(k: string, v: unknown) { await (await db()).put("kv", { k, v }); }
 
 export const uid = () => `${Date.now().toString(36)}${crypto.getRandomValues(new Uint32Array(1))[0]!.toString(36)}`;
 

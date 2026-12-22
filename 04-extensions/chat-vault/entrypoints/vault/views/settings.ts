@@ -5,6 +5,7 @@ import { chats, reload, render, settings, updateSettings } from "../state";
 import { h, put, safely, toast, } from "../ui";
 import type { Settings } from "../../../lib/settings";
 import { applyTheme } from "../theme";
+import { each, settingsSections } from "../hooks";
 
 // ---------- settings and privacy proof
 export async function viewSettings() {
@@ -45,5 +46,6 @@ export async function viewSettings() {
       h("p", { class: "small" }, "Moves every chat to the trash (kept 30 days, then gone for good)."), h("div", { class: "row" }, confirmBox, wipe),
       chats.some((c) => c.source === "demo") ? h("button", { class: "btn small", type: "button", onclick: async () => { const ids = chats.filter((c) => c.source === "demo").map((c) => c.id); await db.trashChats(ids); await reload(); render(); toast("Sample chats removed.", { undo: async () => { await db.undoTrash(ids); await reload(); render(); } }); } }, "Remove the 6 sample chats") : null),
   );
+  put(...(await each(settingsSections)));
 }
 

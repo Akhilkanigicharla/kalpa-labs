@@ -5,6 +5,7 @@ import { chats, folders, isPro, reload, render, } from "../state";
 import { day, download, h, icon, main, plural, put, safely, siteBadge, STAR, toast, } from "../ui";
 import { chatToHtml, chatToJson, chatToMarkdown, mdToHtml, safeName } from "../../../lib/export";
 import { suggestTags } from "../../../lib/tags";
+import { chatActions, chatBottom, chatTop, each, msgExtras } from "../hooks";
 
 // ---------- one chat
 export async function viewChat(arg: string) {
@@ -33,6 +34,7 @@ export async function viewChat(arg: string) {
     h("button", { class: "btn small", type: "button", onclick: () => download(`${safeName(c.title)}.md`, chatToMarkdown(c, folders.find((f) => f.id === c.folderId)), "text/markdown") }, "Markdown"),
     h("button", { class: "btn small", type: "button", onclick: () => download(`${safeName(c.title)}.json`, chatToJson(c), "application/json") }, "JSON"),
     h("button", { class: "btn small", type: "button", onclick: () => { const w = window.open(URL.createObjectURL(new Blob([chatToHtml(c)], { type: "text/html" }))); if (!w) toast("Your browser blocked the print page. Allow pop-ups for this extension.", { bad: true }); } }, "Print or PDF"),
+    ...chatActions.map((fn) => { try { return fn(c) ?? null; } catch { return null; } }),
     c.url ? h("a", { class: "btn small", href: c.url, target: "_blank", rel: "noopener noreferrer" }, `Open in ${SITE_NAMES[c.site]}`) : null,
     h("button", { class: "btn small danger", type: "button", onclick: async () => {
       await db.trashChats([c.id]); await reload(); location.hash = "#chats";
@@ -53,7 +55,8 @@ export async function viewChat(arg: string) {
       const ok = await safely("star this answer", () => db.starMessage(c.id, m.key, on));
       if (!ok) star.setAttribute("aria-pressed", String(!on)); else { await reload(); toast(on ? "Starred. Find it under Starred." : "Unstarred."); }
     });
-    return h("article", { class: `msg ${m.role}`, id: `m${i}` }, h("header", {}, h("span", {}, m.role === "user" ? "You" : SITE_NAMES[c.site]), star), body);
+    const extras = msgExtras.map((fn) => { try { return fn(c, m, i) ?? null; } catch { return null; } });
+    return h("article", { class: `msg ${m.role}`, id: `m${i}`, "data-key": m.key }, h("header", {}, h("span", {}, m.role === "user" ? "You" : SITE_NAMES[c.site]), star), body, ...extras);
   });
   put(
     h("div", { class: "meta" }, siteBadge(c.site), h("span", {}, `Started ${day(c.createdAt)}`), h("span", {}, `Saved ${day(c.savedAt)}`), h("span", {}, plural(c.messages.length, "message"))),
@@ -61,8 +64,10 @@ export async function viewChat(arg: string) {
     h("div", { class: "row", style: "margin:10px 0" }, folderSel, pin, tagInput),
     tags,
     h("div", { style: "margin:12px 0" }, exportRow),
+    ...(await each(chatTop, c)),
     outline(c),
     ...msgs,
+    ...(await each(chatBottom, c)),
   );
   if (at) requestAnimationFrame(() => document.getElementById(`m${at}`)?.scrollIntoView({ block: "center" }));
 }

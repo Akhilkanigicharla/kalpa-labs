@@ -10,7 +10,7 @@ import { needsCheck, recheck } from "../../lib/pro";
 import { getSettings } from "../../lib/settings";
 import { chats, loadSettings, onReload, ready, reload, setRender, settings, updateSettings, useSettings } from "./state";
 import { applyTheme } from "./theme";
-import { h, main, qInput, toast } from "./ui";
+import { h, icon, main, qInput, toast } from "./ui";
 import { viewChat } from "./views/chat";
 import { renderFolders, viewChats } from "./views/chats";
 import { viewImport } from "./views/import";
@@ -19,6 +19,12 @@ import { viewPro } from "./views/pro";
 import { viewSearch } from "./views/search";
 import { viewSettings } from "./views/settings";
 import { viewWelcome } from "./views/welcome";
+import { each, nav, onBoot, routes, sidebar } from "./hooks";
+import "./features/trust";
+import "./features/reading";
+import "./features/organise";
+import "./features/prompts";
+import "./features/sync";
 
 // the name lives in lib/brand.ts (still Akhil's pick); the static page shows it from there
 document.title = BRAND.name;
@@ -47,6 +53,7 @@ async function render() {
     welcome: viewWelcome, search: viewSearch, chats: () => viewChats(arg), chat: () => viewChat(arg), starred: viewStarred,
     snippets: viewSnippets, prompts: viewPrompts, import: viewImport, settings: viewSettings, pro: viewPro,
   };
+  for (const [k, fn] of Object.entries(routes)) views[k] ??= () => fn(arg);
   await (views[name] ?? viewSearch)();
   if (name !== "search") main.focus({ preventScroll: true });
   window.scrollTo(0, 0);
@@ -83,5 +90,12 @@ browser.storage.onChanged.addListener((_c, area) => { if (area === "local") void
 })();
 
 
+// feature links in the side bar (before Settings) and feature blocks under the folders
+const settingsLink = document.querySelector('[data-nav="settings"]');
+for (const n of nav) settingsLink?.before(h("a", { href: `#${n.id}`, "data-nav": n.id, class: n.pro ? "has-pro" : undefined }, icon(n.icon), h("span", {}, n.label)));
+const sideExtra = h("div", { class: "side-extra", id: "sideExtra" });
+document.getElementById("folders")?.after(sideExtra);
 onReload(renderFolders);
+onReload(() => { void each(sidebar).then((n) => sideExtra.replaceChildren(...n)); });
+onReload(() => { for (const fn of onBoot.splice(0)) void Promise.resolve(fn()).catch((e) => console.warn(e)); });
 setRender(render);

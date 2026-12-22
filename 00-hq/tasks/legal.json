@@ -1404,7 +1404,7 @@
   "created": "2026-12-23T00:00:00Z",
   "source_task": "M-b8-pinveil-launch-pack-r2",
   "pack": true,
-  "updated": "2026-12-22T21:56:50Z",
+  "updated": "2026-12-22T22:23:05Z",
   "last_error": "vigil unavailable"
  },
  {
@@ -1454,7 +1454,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-23T00:00:00Z",
-  "source_task": "R-b1-objections-20261222"
+  "source_task": "R-b1-objections-20261222",
+  "updated": "2026-12-22T22:25:55Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-R-b1-post-20261222",

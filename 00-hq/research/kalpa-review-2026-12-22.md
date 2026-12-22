@@ -64,7 +64,7 @@ Ranking = expected sales effect from the data above first, then legal safety, th
 
 **Tab Lifeboat / AI Chat Vault**
 1. Show the real Chrome Web Store rating and user count once it exists (never typed by hand). S.
-2. Thanks page still says "Dodo Payments" while memory says Razorpay + PayPal (Dodo parked): confirm which is live. S.
+2. Payments: Akhil chose Razorpay in India and PayPal abroad (18 Dec), Dodo parked. But the whole Pro checkout on main is still Dodo (`_tlb/core.mjs`, `tlb-buy`, webhook, key fetch, thanks page), so only rewording the thanks page would be false. Rebuild the Pro checkout on Razorpay + PayPal (same TLB1 key signing), after PR 147 merges because it changes `core.mjs` and `tlb-buy.mjs`. M.
 3. Lifetime vs monthly: show 12 months of the monthly plan beside the lifetime price, both read from the live checkout prices (not typed by hand), as an honest anchor. S.
 
 **Map Story / Chart Story**

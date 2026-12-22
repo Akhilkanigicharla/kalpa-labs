@@ -87,3 +87,11 @@ export function restorePlan(stored: Session | undefined, b: Session): Session[] 
   const day = new Date(when(b)).toLocaleDateString("en-GB", { day: "numeric", month: "short" });   // the person's own time zone (was fixed to India time)
   return [{ ...b, id: `${b.id}-bk${when(b).toString(36)}`, name: `${b.name} (from backup ${day})`.slice(0, CAPS.name) }];
 }
+
+/** v2.7 review: what the daily backup file holds. It is written through a data: URL, which Chrome caps at 2 MB; 90 days
+ *  of automatic snapshots went past that and the file failed. Every saved, imported, starred and closed-window session
+ *  stays in; of the 5-minute snapshots, only the newest `autos`. */
+export function backupSet<T extends Pick<Session, "kind" | "createdAt" | "closed">>(sessions: T[], autos = 3): T[] {
+  const keep = new Set([...sessions].filter((s) => s.kind === "auto" && !s.closed).sort((a, b) => b.createdAt - a.createdAt).slice(0, autos));
+  return sessions.filter((s) => s.kind !== "auto" || s.closed || keep.has(s));
+}

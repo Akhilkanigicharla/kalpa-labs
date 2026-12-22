@@ -27,7 +27,7 @@ for (const f of ["uninstall.html", "uninstall.js", "uninstall-i18n.js"]) fs.copy
 
 const pages = { index: "Home", privacy: "Privacy", terms: "Terms & refunds" };
 // pages built the same way but not in the top bar (linked from the home page and footer)
-const extra = { "switch-onetab": "From OneTab", "switch-session-buddy": "From Session Buddy", "privacy-ro": "Confidențialitate (română)" };
+const extra = { compare: "Compare", "switch-onetab": "From OneTab", "switch-session-buddy": "From Session Buddy", "privacy-ro": "Confidențialitate (română)" };
 // SEO (00-hq/design/SEO-CHECKS.md). GitHub Pages project URL; override with SITE_URL when a custom domain is set.
 const SITE = (process.env.SITE_URL || "https://kalpalabs.dpdns.org/tab-lifeboat").replace(/\/$/, "");
 const urlOf = (p) => (p === "index" ? `${SITE}/` : `${SITE}/${p}`);
@@ -35,6 +35,7 @@ const SEO = {
   index: { title: null, desc: "A Chrome extension that saves all your tabs and groups in one click and keeps automatic snapshots, so a crash or update never wipes them." },
   privacy: { title: "Privacy policy · Tab Lifeboat Chrome extension", desc: "What Tab Lifeboat stores (only on your computer), what it never collects, and how to delete your data. Plain words, India DPDP Act." },
   "privacy-ro": { title: "Politica de confidențialitate · extensia Chrome Tab Lifeboat", desc: "Ce păstrează Tab Lifeboat (doar pe calculatorul tău), ce nu colectează niciodată și cum îți ștergi datele. Pe înțelesul tuturor, GDPR." },
+  compare: { title: null, desc: "Tab Lifeboat, OneTab, Session Buddy and Tab Session Manager side by side: auto-save, tab groups, sharing, storage and price, with sources." },
   "switch-onetab": { title: null, desc: "Move your saved OneTab lists into Tab Lifeboat in two minutes: export from OneTab, paste or choose the file, import. Nothing is uploaded." },
   "switch-session-buddy": { title: null, desc: "Move your Session Buddy collections into Tab Lifeboat: export as JSON from Session Buddy, choose the file, import. Nothing is uploaded." },
   terms: { title: "Terms and refunds · Tab Lifeboat Chrome extension", desc: "The terms for using Tab Lifeboat, what the free and Pro plans include, and how refunds work. Made by Kalpa Labs, Hyderabad." },
@@ -63,7 +64,7 @@ function seoHead(p, title) {
 const navLinks = { privacy: "Privacy", terms: "Terms" };
 const nav = (cur) => `<header class="top"><div class="wrap bar"><a class="brand" href="index.html"${cur === "index" ? ' aria-current="page"' : ""}><img src="icon/128.png" alt="" width="32" height="32">Tab Lifeboat</a>
 <nav class="links" aria-label="Site">${Object.entries(navLinks).map(([p, label]) => `<a href="${p}.html"${p === cur ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav></div></header>`;
-const footLinks = [["privacy.html", "Privacy"], ["terms.html", "Terms &amp; refunds"], ["switch-onetab.html", "From OneTab"], ["switch-session-buddy.html", "From Session Buddy"], [`mailto:${email || "{{CONTACT_EMAIL}}"}`, "Contact"]];
+const footLinks = [["privacy.html", "Privacy"], ["terms.html", "Terms &amp; refunds"], ["switch-onetab.html", "From OneTab"], ["switch-session-buddy.html", "From Session Buddy"], ["compare.html", "Compare"], [`mailto:${email || "{{CONTACT_EMAIL}}"}`, "Contact"]];
 const footer = `<footer class="foot"><div class="wrap">
 <p class="foot-brand"><img src="icon/128.png" alt="" width="24" height="24"><span><b>Tab Lifeboat</b> is made by Kalpa Labs, Hyderabad, India.</span></p>
 <ul class="foot-links">${footLinks.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul>

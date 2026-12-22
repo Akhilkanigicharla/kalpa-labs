@@ -36,6 +36,25 @@
   [headers.values]
     Permissions-Policy = "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()"
 
+# Tab Lifeboat 2.7 share links and invites (SHARE-SPEC-2.7.md). The tabs travel in the #fragment, which browsers never send
+# to a server; no-referrer keeps the page address (and so the share) out of every site the friend opens from it, and the
+# pages are never indexed (not in sitemap.xml either). Everything else, CSP included, is the site-wide /* policy above.
+# Keep these after /*: if Netlify joins two Referrer-Policy values into one header, the last valid token wins
+# (W3C Referrer Policy, "parse a referrer policy from a Referrer-Policy header"), which test_headers.py models.
+[[headers]]
+  for = "/tab-lifeboat/s/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "public, max-age=300"
+
+[[headers]]
+  for = "/tab-lifeboat/invite/*"
+  [headers.values]
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex, nofollow"
+    Cache-Control = "public, max-age=300"
+
 # Verified buyer review form (22 Dec 2026): the address carries the buyer's own review link, so it is never indexed, cached
 # or sent on as a referrer. Same CSP as /* (review.js is 'self'; its fetches go to /review/api/*).
 [[headers]]

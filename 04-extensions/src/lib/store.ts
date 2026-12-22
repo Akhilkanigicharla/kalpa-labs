@@ -1,6 +1,7 @@
 // Sessions live in IndexedDB (not chrome.storage, whose quota and wipe-on-update stories sank OneTab users).
 import { openDB, type IDBPDatabase } from "idb";
 import { restorePlan } from "./backup";
+import { closedToDrop } from "./closed";
 import type { Session } from "./model";
 
 export const LIMITS = { freeAutoSnapshots: 3, proAutoDays: 90 }; // pending CEO approval (E7)
@@ -72,13 +73,15 @@ export function thinHistory(autos: Pick<Session, "id" | "createdAt">[], now: num
 /** Keep manual and imported sessions forever; prune automatic snapshots by plan. */
 export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: string[] = [], graceUntil = 0) {
   // keep = the snapshot the restart banner points at: it must outlive the new snapshots taken after a crash
-  const autos = (await listSessions()).filter((s) => s.kind === "auto" && !keep.includes(s.id));
+  const every = await listSessions();
+  // v2.7 review: "Closed window" copies have their own limit (lib/closed.ts) and never push out a 5-minute snapshot
+  const autos = every.filter((s) => s.kind === "auto" && !s.closed && !keep.includes(s.id));
   // Free: the newest 3. Pro/trial: thinned history (above). v0.5: snapshots taken during the Pro trial
   // (createdAt <= graceUntil) keep the thinned Pro history even after it ends, so the trial ending deletes nothing new.
   const thinned = thinHistory(plan === "pro" ? autos : autos.filter((s) => s.createdAt <= graceUntil), now);
   const newest = new Set(autos.slice(0, LIMITS.freeAutoSnapshots).map((s) => s.id));
   const drop = autos.filter((s) => !thinned.has(s.id) && (plan === "pro" || !newest.has(s.id)));
-  return dropAutos(drop.map((s) => s.id));
+  return dropAutos([...drop.map((s) => s.id), ...closedToDrop(every.filter((s) => !keep.includes(s.id)))]);
 }
 /** Deletes the listed snapshots in one transaction, each only if it is still an unstarred automatic one: a snapshot
  *  starred or edited after the list was read (it became "manual") is kept. Returns how many went. */

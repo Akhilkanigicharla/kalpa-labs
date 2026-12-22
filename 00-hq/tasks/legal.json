@@ -1336,7 +1336,7 @@
   "owner": "Raksha",
   "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
   "details": "Follow your SOP. Say per file whether it is internal (for Akhil) or public. Public trading text with returns, calls or a strategy for sale is P0.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "07-trading/README.md",
@@ -1347,17 +1347,20 @@
   "playbook": "sebi-data-guard",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-22T21:25:18Z",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "@cf/openai/gpt-oss-20b",
-  "tries": 2,
-  "vigil_notes": "FIX:  \n- The draft incorrectly claims “No issues found”; the Bhasha Kids privacy notice lacks a contact and grievance officer, violating L26 and L2.  \n- No method for verifiable parental consent is described, violating L28.  \n- The privacy notice does not provide a contact or a grievance contact, violating L26 and L2.  \n- The README does not include a privacy notice for the app itself, which is required by L26.  \n- The draft omits these findings, so it is incomplete and inaccurate.",
+  "updated": "2026-12-22T21:43:33Z",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- unfinished placeholder \"XXXXXXXXXX\"",
   "scores": {
    "accuracy": 2,
    "usefulness": 2,
    "complete": 2,
    "rules": 5
-  }
+  },
+  "lint_last": [
+   "unfinished placeholder \"XXXXXXXXXX\""
+  ]
  },
  {
   "id": "L-M-tips-b8-2026w52-pack-r2",
@@ -1373,21 +1376,15 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-23T00:00:00Z",
   "source_task": "M-tips-b8-2026w52-pack-r2",
   "pack": true,
-  "updated": "2026-12-22T21:27:05Z",
+  "updated": "2026-12-22T21:46:35Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "line 3: the quoted words \"MISSING: affiliate disclosure\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 4: the quoted words \"MISSING: specific date for opens soon\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 5: the quoted words \"MISSING: exam outcome disclaimer\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 6: the quoted words \"MISSING: privacy policy link and data retention in\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- line 3: the quoted words \"MISSING: affiliate disclosure\" are not in the file reviewed; copy them exactly or drop the finding\n- line 4: the quoted words \"MISSING: specific date for opens soon\" are not in the file reviewed; copy them exactly or drop the finding\n- line 5: the quoted words \"MISSING: exam outcome disclaimer\" are not in the file reviewed; copy them exactly or drop the finding\n- line 6: the quoted words \"MISSING: privacy policy link and data retention in\" are not in the file reviewed; copy them exactly or drop the finding"
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "tries": 3,
+  "vigil_notes": "**Legal Review of M‑tips‑b8‑2026w52‑pack‑r2**\n\n**Findings – none**  \nAll content (Telegram posts, carousel, reel, image prompts) complies with the Kalpa legal checklist (L1‑L30). No claims of guaranteed results, pricing, or personal data collection are present, and all required seller identity and grievance information is supplied in the channel description.  \n\n**Note on Draft**  \nThe draft incorrectly identified an urgency claim “opens soon” (L7). That phrase does **not** appear in any part of the pack, so the finding is a factual error rather than a legal issue."
  },
  {
   "id": "L-M-b8-pinveil-launch-pack-r2",

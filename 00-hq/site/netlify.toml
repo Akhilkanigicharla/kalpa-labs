@@ -117,6 +117,18 @@
   to = "/404.html"
   status = 404
   force = true
+# Row 144 (22 Dec 2026 anti-clone reel): internal notes and build config are not pages either. The deploy recipe also
+# deletes them from the upload folder (00-hq/launch/DEPLOY-SITE.md); these rules are the second lock.
+[[redirects]]
+  from = "/LEGAL-PAGES.md"
+  to = "/404.html"
+  status = 404
+  force = true
+[[redirects]]
+  from = "/lighthouserc.json"
+  to = "/404.html"
+  status = 404
+  force = true
 [[redirects]]
   from = "/node_modules/*"
   to = "/404.html"

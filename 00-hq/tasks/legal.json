@@ -1264,8 +1264,18 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-22T00:00:00Z",
-  "source_task": "R-b1-outreach-20261221"
+  "source_task": "R-b1-outreach-20261221",
+  "updated": "2026-12-22T01:51:13Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b1-outreach-20261221.md"
  }
 ]

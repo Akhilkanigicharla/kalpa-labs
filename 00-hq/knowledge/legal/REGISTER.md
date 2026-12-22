@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b1-outreach-20261221 · Legal check of R-b1-outreach-20261221 (b1): Outreach drafts for BotBhai (first-10-customer
+_2026-12-22T01:51:13Z · `00-hq/knowledge/L-R-b1-outreach-20261221.md`_
+- 1. P0 · L7 · "Pilot ends soon" · Rule: Urgency claims must be true and dated · Fix: Replace with "Your 14-day pilot ends on [specific date]"
+
 ### L-R-b1-post-20261221 · Legal check of R-b1-post-20261221 (b1): One social post draft for BotBhai (gyms, salons or
 _2026-12-22T01:23:03Z · `00-hq/knowledge/L-R-b1-post-20261221.md`_
 - 1. P0 · L7 · "14-day free pilot opens soon" · Rule: Urgency claims must be true and dated · Fix: Add a launch date or "from [date]" after "opens soon"

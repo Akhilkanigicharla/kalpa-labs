@@ -41,7 +41,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check the step and the secret
         run: |
-          STEP="${INPUT_STEP:-$(tr -dc 'a-z' < 00-hq/marketing/autopilot/serverless/trial-step.txt)}"
+          STEP="${INPUT_STEP:-$(tr -dc '[:lower:]' < 00-hq/marketing/autopilot/serverless/trial-step.txt)}"
           echo "STEP=$STEP" >> "$GITHUB_ENV"
           case "$STEP" in wait) echo "Waiting for the test bot; nothing to run"; exit 0 ;; deploy|card|pull|webhook) ;; *) echo "unknown step"; exit 1 ;; esac
           [ -n "$TGCLOUD_TOKEN" ] || { echo "TGCLOUD_TEST_TOKEN is not saved yet (README.md, step 3)"; exit 1; }

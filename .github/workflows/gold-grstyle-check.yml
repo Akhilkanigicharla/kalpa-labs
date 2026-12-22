@@ -1,4 +1,4 @@
-# A515: READ-ONLY look at the gold demo server before KalpaGRStyle is added (memory, running terminals, chart profile).
+# A515/A517: READ-ONLY look at the gold demo server (memory, chart profile, which preset runs, today's trades).
 # Changes nothing on the server or the account. Research branch only.
 name: gold-grstyle-check
 on:
@@ -22,5 +22,9 @@ jobs:
             echo "== top memory"; ps -eo rss,comm --sort=-rss | head -8;
             M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; echo "== charts"; sudo -n ls -la "$M/MQL5/Profiles/Charts/" 2>&1; sudo -n sh -c "ls -la \"$M/MQL5/Profiles/Charts/\"*/" 2>&1 | head -20;
             echo "== experts"; sudo -n ls "$M/MQL5/Experts/" 2>&1;
-            echo "== services"; systemctl is-active kalpa-mt5 kalpa-watchdog.timer; sudo -n /usr/local/bin/kalpa-status 2>&1 | head -20' || true
+            echo "== services"; systemctl is-active kalpa-mt5 kalpa-watchdog.timer; sudo -n /usr/local/bin/kalpa-status 2>&1 | head -20;
+            echo "== preset"; sudo -n sed -n "s/^\(ExpertParameters\|Symbol\|Period\)=/&/p" /home/mt5/.wine/drive_c/kalpa_start.ini;
+            F="$M/MQL5/Files"; echo "== init lines"; sudo -n grep -a "INIT\|dry_run=" "$F/EA_XAUUSD_log.txt" | tail -n 3 | cut -c1-200;
+            echo "== closes since 21 Dec"; sudo -n grep -a "Trade close recorded" "$F/EA_XAUUSD_log.txt" | awk "/2026.12.2[1-9]/" | cut -c1-230 | tail -n 40;
+            echo "== last heartbeat"; sudo -n grep -a "Heartbeat" "$F/EA_XAUUSD_log.txt" | tail -n 2 | cut -c1-200' || true
           rm -f ~/.ssh/k

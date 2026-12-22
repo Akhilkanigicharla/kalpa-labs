@@ -6207,7 +6207,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/knowledge/advisory/BOARD.md"
   ],
-  "updated": "2026-12-22T17:21:05Z",
+  "updated": "2026-12-22T17:45:54Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
@@ -6217,6 +6217,7 @@
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n* Add the required Telegram post copy (16-word hook + 3 steps)\n* Include the product name \"Free exam study tracker\" in the post\n* Ensure the post includes the link exactly once"
+  "vigil_notes": "FIX:\n* Add the required Telegram post copy (16-word hook + 3 steps)\n* Include the product name \"Free exam study tracker\" in the post\n* Ensure the post includes the link exactly once",
+  "last_error": "vigil unavailable"
  }
 ]

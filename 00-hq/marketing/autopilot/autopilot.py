@@ -700,6 +700,14 @@ def poll(st: dict | None = None) -> dict:
                     lead["status"] = "approved" if parts[1] == "y" else "skipped"
                     done["leads"].append(parts[2])
                     note = "Approved: the reply goes out in the next run" if parts[1] == "y" else "Skipped"
+            elif len(parts) == 3 and parts[0] == "sd" and parts[1] in "ynrwl":
+                # sales desk cards (00-hq/sales/desk.py) share this bot; the desk applies these taps on its next run
+                taps = st.setdefault("sales_taps", [])
+                taps.append({"tap": cq["id"], "action": parts[1], "lead": parts[2][:16],
+                             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
+                del taps[:-300]
+                note = {"y": "Send: it goes out in the next sales run", "n": "Skipped", "r": "A new draft comes next run",
+                        "w": "Marked won", "l": "Marked lost"}[parts[1]]
             try:
                 tg("answerCallbackQuery", callback_query_id=cq["id"], text=note[:190])
                 m = cq.get("message") or {}

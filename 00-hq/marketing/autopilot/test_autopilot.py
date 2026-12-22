@@ -453,6 +453,14 @@ class Leads(Base):
         for pii in ("Ravi", "98480", "Kukatpally"):
             self.assertNotIn(pii, saved)
 
+    def test_sales_desk_taps_are_saved_for_the_desk_and_strangers_ignored(self):
+        for i, who in enumerate((int(BOSS), 42)):
+            self.fake.updates.append({"update_id": 10 + i, "callback_query": {"id": f"s{i}", "from": {"id": who},
+                                      "data": "sd:y:0123456789", "message": {"message_id": 5, "chat": {"id": who}}}})
+        ap.poll()
+        taps = json.loads(ap.STATE.read_text()).get("sales_taps", [])
+        self.assertEqual([(t["tap"], t["action"], t["lead"]) for t in taps], [("s0", "y", "0123456789")])
+
     def test_phone_rules(self):
         self.assertEqual(ap.phone_e164("+91 98480-12345"), "919848012345")
         self.assertIsNone(ap.phone_e164("12345"))

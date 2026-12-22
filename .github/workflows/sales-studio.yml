@@ -1,0 +1,151 @@
+# Sales desk + Studio (Akhil, 22 Dec 2026: agents should make videos and posts, run campaigns, find and close leads).
+# - test: offline tests for 00-hq/studio and 00-hq/sales on every change.
+# - dry: one campaign end to end with nothing sent to anyone: finds leads (Kalpa Leads, organisations' own websites),
+#   puts them in a throwaway encrypted CRM, drafts partner notes with a free Groq model, renders the campaign's carousel and
+#   reel (Kokoro voice), and sends Akhil a DRY RUN preview in his private Telegram chat. Lead lists stay a 7-day artifact.
+# - live (manual, after Akhil's yes): reads his taps, replies and due follow-ups, drafts, sends cards, sends ONLY what he
+#   tapped Send on (needs SALES_SMTP_USER/SALES_SMTP_PASS), and saves the encrypted CRM on the crm-data branch.
+# No schedule yet: switching the live loop on is Akhil's call (add the cron below then).
+name: Sales desk + Studio
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "dry (preview only) or live", type: choice, options: [dry, live], default: dry }
+      world: { description: "Kalpa Leads world to search (b3 = coaching institutes)", default: "b3" }
+      city: { description: "City (OpenStreetMap name)", default: "Hyderabad" }
+      product: { description: "Offer in 00-hq/sales/offers.json", default: "b3-tracker" }
+      pack: { description: "Legal-checked marketing pack with CAROUSEL + REEL", default: "00-hq/knowledge/marketing/packs/M-b3-tracker-2026w51-r4.md" }
+      find_leads: { description: "Search for new leads in this run", type: boolean, default: true }
+  push:
+    branches: ["studio-sales/**"]
+    paths: ["00-hq/studio/**", "00-hq/sales/**", ".github/workflows/sales-studio.yml"]
+  pull_request:
+    paths: ["00-hq/studio/**", "00-hq/sales/**", "00-hq/marketing/autopilot/**", ".github/workflows/sales-studio.yml"]
+  # schedule:
+  #   - cron: "40 3,9,15 * * *"   # 09:10, 15:10, 21:10 IST, live loop (switch on only with Akhil's yes)
+permissions:
+  contents: read
+concurrency:
+  group: sales-studio-${{ github.event.inputs.mode || 'dry' }}
+  cancel-in-progress: false
+env:
+  WORLD: ${{ github.event.inputs.world || 'b3' }}
+  CITY: ${{ github.event.inputs.city || 'Hyderabad' }}
+  PRODUCT: ${{ github.event.inputs.product || 'b3-tracker' }}
+  PACK: ${{ github.event.inputs.pack || '00-hq/knowledge/marketing/packs/M-b3-tracker-2026w51-r4.md' }}
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - run: pip install pillow==13.0.0 cryptography==46.0.3
+      - run: python 00-hq/studio/test_studio.py
+      - run: python 00-hq/sales/test_desk.py
+      - run: python 00-hq/marketing/autopilot/test_autopilot.py
+
+  dry:
+    needs: test
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'dry')
+    runs-on: ubuntu-24.04  # Playwright 1.56 has no Chromium for 26.04 (same pin as kalpa-leads.yml)
+    timeout-minutes: 60
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
+      CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: System tools (ffmpeg, espeak-ng for Kokoro)
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng
+      - name: Python tools (pinned)
+        run: |
+          pip install pillow==13.0.0 cryptography==46.0.3 "crawl4ai==0.9.5"
+          python -m playwright install --with-deps chromium
+          pip install torch==2.9.1 --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro==0.9.4 soundfile==0.13.1
+      - name: 1. Find leads (organisations' own websites only)
+        run: |
+          python 00-hq/leads/kalpa_leads.py --world "$WORLD" --city "$CITY" --max 25 --llm none --out leads || true
+          ls leads || true
+      - name: 2. Throwaway encrypted CRM + drafted partner notes (DRY RUN)
+        run: |
+          export CRM_KEY="$(python -c 'from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())')"
+          f="leads/${WORLD}-leads.csv"
+          if [ -f "$f" ]; then python 00-hq/sales/desk.py import --db dry/crm.enc --csv "$f" --product "$PRODUCT"; fi
+          python 00-hq/sales/desk.py draft --db dry/crm.enc --dry --max 3
+          python 00-hq/sales/desk.py cards --db dry/crm.enc --dry
+          python 00-hq/sales/desk.py export --db dry/crm.enc --out leads/crm-dry.csv
+      - name: 3. Studio: carousel + reel from the legal-checked pack
+        run: |
+          python 00-hq/studio/studio.py carousel --pack "$PACK" --out media/carousel
+          python 00-hq/studio/studio.py check --path media/carousel
+          python 00-hq/studio/studio.py reel --pack "$PACK" --out media/reel.mp4 --voice kokoro
+          python 00-hq/studio/studio.py check --path media/reel.mp4
+          cat media/reel.json
+      - name: 4. Preview to Akhil's private chat (DRY RUN)
+        run: |
+          f="leads/${WORLD}-leads.csv"; [ -f "$f" ] || f=""
+          python 00-hq/studio/preview.py --title "Campaign: free study tracker (b3) · carousel, reel, partner leads" \
+            --carousel media/carousel --reel media/reel.mp4 ${f:+--leads "$f"}
+      - uses: actions/upload-artifact@v4
+        with: { name: campaign-media, path: media/, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: leads-private, path: leads/, retention-days: 7, if-no-files-found: ignore }
+
+  live:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'live'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      CRM_KEY: ${{ secrets.CRM_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
+      CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+      SALES_SMTP_USER: ${{ secrets.SALES_SMTP_USER }}
+      SALES_SMTP_PASS: ${{ secrets.SALES_SMTP_PASS }}
+      SALES_FROM_NAME: ${{ vars.SALES_FROM_NAME || 'Kalpa Labs' }}
+      SALES_SIGNATURE: ${{ vars.SALES_SIGNATURE || 'Akhil, Kalpa Labs' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install cryptography==46.0.3 pynacl==1.6.2
+      - name: CRM key (made once and saved as a secret, never printed)
+        if: env.CRM_KEY == ''
+        env:
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          python 00-hq/sales/desk.py keygen
+          echo "::warning::CRM_KEY was just created. Run this workflow once more to use it." && exit 1
+      - name: Open the encrypted CRM (crm-data branch)
+        run: |
+          git fetch origin crm-data:crm-data 2>/dev/null && git worktree add crm crm-data \
+            || { git worktree add --detach crm && git -C crm checkout --orphan crm-data && git -C crm rm -rfq . ; }
+      - name: Find leads
+        if: github.event.inputs.find_leads == 'true'
+        run: |
+          pip install "crawl4ai==0.9.5" && python -m playwright install --with-deps chromium
+          python 00-hq/leads/kalpa_leads.py --world "$WORLD" --city "$CITY" --max 25 --llm none --out leads || true
+          f="leads/${WORLD}-leads.csv"; [ -f "$f" ] && python 00-hq/sales/desk.py import --db crm/crm.json.enc --csv "$f" --product "$PRODUCT" || true
+      - name: Taps, replies, drafts, cards, sends
+        run: |
+          d=crm/crm.json.enc
+          python 00-hq/sales/desk.py taps  --db $d --state 00-hq/marketing/autopilot/state.json
+          python 00-hq/sales/desk.py inbox --db $d
+          python 00-hq/sales/desk.py send  --db $d
+          python 00-hq/sales/desk.py draft --db $d --max 5
+          python 00-hq/sales/desk.py cards --db $d | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the encrypted CRM
+        run: |
+          cd crm
+          git config user.name "kalpa-sales-desk" && git config user.email "actions@users.noreply.github.com"
+          git add crm.json.enc && git commit -qm "CRM update (encrypted)" && git push origin HEAD:crm-data || echo "no change"

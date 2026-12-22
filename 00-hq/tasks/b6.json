@@ -509,5 +509,85 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b6-security-20261219.md"
+ },
+ {
+  "id": "R-b6-faq-20261221",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Sahaya",
+  "title": "Customer FAQ for AI FinOps + guardrails: 5 questions a first-time user really asks",
+  "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying or paying: what it does, what it costs, what data it keeps, how to get help, how to stop. Answer only from the world README and PLAN. Where the README has no answer, write 'NEEDS AKHIL: <question>' instead of guessing. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "review",
+  "read": [
+   "06-finops/README.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "faq",
+  "playbook": "support-legal-compliance-checker",
+  "updated": "2026-12-20T19:21:51Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b6-faq-20261221.md"
+ },
+ {
+  "id": "R-b6-insight-20261222",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Ledger",
+  "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
+  "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
+  "status": "review",
+  "read": [
+   "06-finops/README.md",
+   "06-finops/research/a150-consulting-plan.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "insight",
+  "playbook": "research-synthesist",
+  "updated": "2026-12-21T18:51:47Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 4
+  },
+  "output": "00-hq/knowledge/R-b6-insight-20261222.md"
+ },
+ {
+  "id": "R-b6-enhance-20261222",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 06-finops",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "status": "review",
+  "read": [
+   "06-finops/design/ux-check.md",
+   "06-finops/README.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "enhance",
+  "updated": "2026-12-21T20:20:47Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/R-b6-enhance-20261222.md"
  }
 ]

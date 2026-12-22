@@ -923,7 +923,7 @@
   "world": "b1",
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-06T09:30:00Z",
   "context_chars": 6000,
   "min_items": 4,
@@ -931,7 +931,10 @@
   "details": "For each of the 4 data types give: retention period on the Free plan, whether a user can delete it and how, and two source URLs (Netlify's own docs page first, then a second source). Write 'unverified' where the docs do not say. Markdown table, 4 rows.",
   "updated": "2026-12-06T00:46:29Z",
   "tries": 2,
-  "output": "00-hq/knowledge/K237.md"
+  "output": "00-hq/knowledge/K237.md",
+  "reviewed": "2026-12-22T14:50:16Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): Meets the task requirements, correctly marks unknown data as UNVERIFIED and provides two sources per row.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K238",
@@ -1670,7 +1673,7 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 01-botbhai",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "review",
+  "status": "done",
   "read": [
    "01-botbhai/design/ux-check.md",
    "01-botbhai/README.md"
@@ -1687,7 +1690,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b1-enhance-20261217.md"
+  "output": "00-hq/knowledge/R-b1-enhance-20261217.md",
+  "reviewed": "2026-12-22T14:50:16Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft provides three clear, grounded customer-visible improvements for a 390 px phone with testing steps and translations in all five required languages.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-post-20261218",
@@ -1816,7 +1822,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 01-botbhai (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "01-botbhai/design/eng-check.md",
    "01-botbhai/README.md"
@@ -1835,7 +1841,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b1-security-20261221.md"
+  "output": "00-hq/knowledge/R-b1-security-20261221.md",
+  "reviewed": "2026-12-22T14:50:16Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents specific file names (flow.js, telegram.js, reminders.js) and row numbers that are not provided in the context, violating the rule to mark unseen facts as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-outreach-20261221",

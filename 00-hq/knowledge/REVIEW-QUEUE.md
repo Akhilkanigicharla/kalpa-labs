@@ -13,8 +13,8 @@
 | 6 | [R-b3-outreach-20261222](R-b3-outreach-20261222.md) Outreach drafts for Exam kits (first-10-customers plan) | b3 | Doot | 5/4/4/5 |  | 0 d |
 | 7 | [CEO-b1-20261221-1](CEO-b1-20261221-1.md) Outreach drafts for BotBhai (first‑10‑customers plan) | b1 | Doot | 4/5/4/4 |  | 1 d |
 | 8 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 46 d |
-| 9 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 45 d |
-| 10 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 45 d |
+| 9 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 46 d |
+| 10 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 46 d |
 | 11 | [K316](K316.md) A135 follow-up: full Telugu version of the 8 BotBhai policy pages | b1 | Kavi | - |  | 13 d |
 | 12 | [K319](K319.md) A136 Telugu review: team activity feed words | b1 | Kavi | - |  | 13 d |
 | 13 | [K320](K320.md) A136 goldfish review: abuse cases for the agent approval feed | b1 | Vigil | - |  | 13 d |

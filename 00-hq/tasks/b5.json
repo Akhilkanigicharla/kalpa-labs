@@ -110,10 +110,13 @@
   ],
   "min_items": 20,
   "context_chars": 38000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-09T00:00:00Z",
   "output": "00-hq/knowledge/K053.md",
-  "updated": "2026-11-08T19:24:42Z"
+  "updated": "2026-11-08T19:24:42Z",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly follows the 20 Kalpa SEO checks table format, lists the top 5 fixes, and checks for ASCI labels without inventing data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K065",
@@ -136,7 +139,7 @@
  },
  {
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-11-11T10:45:00Z",
   "context_chars": 12000,
   "id": "K067",
@@ -150,7 +153,10 @@
   ],
   "min_items": 11,
   "output": "00-hq/knowledge/K067.md",
-  "updated": "2026-11-11T10:45:04Z"
+  "updated": "2026-11-11T10:45:04Z",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly provides the 3 search phrases in English and Telugu script for all 11 calculators as requested.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K107",
@@ -180,12 +186,15 @@
   "details": "Read the Telugu strings in verdict.py (history_line, emi_line, card_line, HEAD). For each of the 8 strings: (1) quote it, (2) say if it reads naturally to a Hyderabad shopper, (3) give a better Telugu-script version keeping every {placeholder} and number exactly, (4) give a Tenglish version. Never add 'no cost', 'free', loan or investment words. Number them 1 to 8.",
   "min_items": 8,
   "tries": 0,
-  "status": "review",
+  "status": "done",
   "priority": "P2",
   "owner": "Deals",
   "created": "2026-11-14T03:00:00Z",
   "updated": "2026-11-14T02:42:43Z",
-  "output": "00-hq/knowledge/K109.md"
+  "output": "00-hq/knowledge/K109.md",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly reviews all 8 Telugu strings from verdict.py keeping placeholders intact and adheres to all Kalpa rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K213",
@@ -220,10 +229,13 @@
   ],
   "context_chars": 14000,
   "min_items": 6,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T08:55:00Z",
   "output": "00-hq/knowledge/K249.md",
-  "updated": "2026-12-06T08:40:03Z"
+  "updated": "2026-12-06T08:40:03Z",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor (gemini-3.5-flash-lite): The draft lists repo paths that were not actually read or verified in the workspace, violating the rule to only list paths you read and mark others as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",

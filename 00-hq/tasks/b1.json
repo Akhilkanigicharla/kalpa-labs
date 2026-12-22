@@ -1428,7 +1428,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-09T05:30:00Z",
   "context_chars": 20000,
   "id": "K316",
@@ -1443,7 +1443,10 @@
   "output": "00-hq/knowledge/K316.md",
   "min_items": 8,
   "updated": "2026-12-09T07:21:23Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft marks 4 out of 8 pages as UNVERIFIED, failing the task requirement to translate all 8 policy pages into Telugu.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "b1",
@@ -1469,7 +1472,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-09T12:30:00Z",
   "context_chars": 20000,
   "id": "K319",
@@ -1481,12 +1484,15 @@
   ],
   "min_items": 20,
   "updated": "2026-12-09T07:50:08Z",
-  "output": "00-hq/knowledge/K319.md"
+  "output": "00-hq/knowledge/K319.md",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft meets the task requirements, provides the 20 numbered reviews with English, current Telugu, improved Telugu where needed, and concise reasons, without adding any unverified or extraneous information.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "b1",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-09T12:30:00Z",
   "context_chars": 20000,
   "id": "K320",
@@ -1500,7 +1506,10 @@
   "min_items": 10,
   "updated": "2026-12-09T07:54:45Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K320.md"
+  "output": "00-hq/knowledge/K320.md",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft cites specific line numbers and code logic that are not present in the provided context, making the findings unverifiable and potentially hallucinated.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-post-20261210",

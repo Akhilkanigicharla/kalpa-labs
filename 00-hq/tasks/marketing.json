@@ -5602,16 +5602,16 @@
    "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-21T23:50:37Z",
+  "updated": "2026-12-22T00:21:02Z",
   "model": "gemini-4-hydrogen",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 4,
+   "accuracy": 2,
+   "usefulness": 3,
    "complete": 5,
-   "rules": 4
+   "rules": 2
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Add a real Telegram link to the CTA (e.g., “Join the Kalpa Labs Telegram channel: https://t.me/kalpalabs”).\n- Remove the “UNVERIFIED” tag from the first line of POST 2; keep it only on the fact statement if needed.\n- Ensure each post’s CTA includes the link so it counts as a real CTA."
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Add “(UNVERIFIED)” after the sentence “Low contrast prints make QR codes fail.” in POST 2.\n- Insert a local reference (e.g., “in Hyderabad”) in the opening line or a step of each post.\n- Verify that any other statements not found in repo files are marked “(UNVERIFIED)”.\n- Keep each sentence ≤ 18 words (already satisfied).\n- Ensure each post still has only one CTA link."
  }
 ]

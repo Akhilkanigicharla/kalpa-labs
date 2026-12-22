@@ -335,8 +335,8 @@ def call(models, messages, env, post):
         try:
             hdr = {"Authorization": f"Bearer {env[key]}", "Content-Type": "application/json"}
             pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": 8000}
-            if "generativelanguage" in url:  # Gemini thinks inside max_tokens: keep thinking short so the answer fits
-                pay["reasoning_effort"] = "low"
+            if "generativelanguage" in url and "gemma" not in model:  # Gemini thinks inside max_tokens: keep thinking short so the answer fits
+                pay["reasoning_effort"] = "low"  # 22 Dec 2026 probe: Gemma on the Gemini API answers 400 to reasoning_effort, 503/200 without it
             try:
                 count(key, model)
                 body = post(url, hdr, pay)

@@ -3,7 +3,7 @@ bottom bar and focus it. Run: python3 00-hq/site/tests/test_chat_button.py [url]
 import pathlib, sys
 from playwright.sync_api import sync_playwright
 
-url = sys.argv[1] if len(sys.argv) > 1 else (pathlib.Path(__file__).resolve().parents[1] / "index.html").as_uri()
+url = sys.argv[1] if len(sys.argv) > 1 else (pathlib.Path(__file__).resolve().parents[1] / "botbhai" / "index.html").as_uri()
 fails = []
 with sync_playwright() as p:
     b = p.chromium.launch()

@@ -381,6 +381,7 @@ export function mount(target, options) {
     get length() { return st.length; },
     get mode() { return st.mode; },
     get phase() { return phase; },
+    get busy() { return busy; },
     restart: () => restart("manual"),
     destroy() {
       dead = true; stopTimers();

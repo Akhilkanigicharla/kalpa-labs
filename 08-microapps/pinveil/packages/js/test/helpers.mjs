@@ -8,7 +8,7 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 export const PKG = path.resolve(here, "..");
 // jsdom is the devDependency of the PinVeil app one level up (08-microapps/pinveil/package.json); reuse it.
 const req = createRequire(path.resolve(PKG, "../../package.json"));
-export const { JSDOM } = req("jsdom");
+export const { JSDOM, VirtualConsole } = req("jsdom");
 export function tryRequire(name) { try { return req(name); } catch { return null; } }
 
 export const API = "https://api.test/pinveil/api/v1";
@@ -19,7 +19,10 @@ export async function waitFor(fn, ms = 2000, what = "condition") {
 }
 
 export function browser({ url = "https://shop.test/checkout", file = "dist/pinveil.min.js", reducedMotion = false } = {}) {
-  const dom = new JSDOM('<!doctype html><html><body><div id="pad"></div></body></html>', { url, runScripts: "outside-only", pretendToBeVisual: true });
+  // jsdom has no canvas: drop its "Not implemented" notices, keep every other page error visible
+  const virtualConsole = new VirtualConsole();
+  virtualConsole.on("jsdomError", (e) => { if (!/Not implemented/.test(e.message)) console.error(e); });
+  const dom = new JSDOM('<!doctype html><html><body><div id="pad"></div></body></html>', { url, runScripts: "outside-only", pretendToBeVisual: true, virtualConsole });
   const w = dom.window;
   const spoken = [], vibrations = [];
   w.speechSynthesis = { cancel() {}, speak(u) { spoken.push(u.text); } };

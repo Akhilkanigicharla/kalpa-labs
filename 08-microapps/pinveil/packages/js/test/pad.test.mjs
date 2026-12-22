@@ -13,7 +13,7 @@ async function setup(mode = "shuffle", pin = "4071", extra = {}) {
   const refreshCalls = [];
   const opts = Object.assign({
     session: ses.session, token: ses.token, apiBase: API, fetch: fake.fetch, pairUrl: ses.pair_url,
-    onDone: (d) => seen.done.push(d), onChange: (d) => seen.change.push(d), onError: (e) => seen.errors.push(e), onRestart: (d) => seen.restarts.push(d),
+    onDone: (d) => seen.done.push(plain(d)), onChange: (d) => seen.change.push(plain(d)), onError: (e) => seen.errors.push(e), onRestart: (d) => seen.restarts.push(d),
     refresh: async (why) => { refreshCalls.push(why); ses = await fake.createSession("cust_42", mode); return ses; },
   }, extra.opts || {});
   const ctl = b.w.PinVeil.mount(b.d.getElementById("pad"), opts);
@@ -21,6 +21,8 @@ async function setup(mode = "shuffle", pin = "4071", extra = {}) {
   return { fake, b, ctl, root, seen, refreshCalls, current: () => ses, close: () => { ctl.destroy(); b.close(); } };
 }
 
+// objects made inside jsdom have another realm's prototype; compare plain copies
+const plain = (o) => JSON.parse(JSON.stringify(o));
 const ready = (t) => waitFor(() => t.ctl.phase === "ready", 2000, "ready");
 async function tapDigit(t, digit) {
   const s = t.fake.session(t.current().session);
@@ -28,7 +30,7 @@ async function tapDigit(t, digit) {
   if (s.mode === "shift") label = (label + s.k) % 10;
   const before = s.i;
   slotButton(t.root, s.layout.indexOf(String(label))).click();
-  await waitFor(() => s.i > before && (t.ctl.phase === "ready" || t.ctl.phase === "finished"), 2000, "tap");
+  await waitFor(() => s.i > before && !t.ctl.busy && (t.ctl.phase === "ready" || t.ctl.phase === "finished"), 2000, "tap");
 }
 const verify = (t) => t.fake.handle("POST", "/verify", { authorization: "Bearer " + t.fake.secretKey }, JSON.stringify({ session: t.current().session }));
 
@@ -164,7 +166,7 @@ test("Phone Veil: QR, match code as a picture, confirm, blank keys, taps from th
     const ph = await t.fake.handle("GET", "/phone?s=" + s + "&q=" + paired.body.phone);
     const sess = t.fake.session(s), before = sess.i;
     slotButton(t.root, ph.body.layout.indexOf(d)).click();
-    await waitFor(() => sess.i > before && t.ctl.phase !== "loading");
+    await waitFor(() => sess.i > before && !t.ctl.busy && t.ctl.phase !== "loading");
   }
   assert.equal(t.ctl.phase, "finished");
   assert.equal((await verify(t)).body.result, "match");
@@ -191,11 +193,11 @@ test("idle: reminder at the first limit, clear (new session) at the second", asy
   await tapDigit(t, "4");
   await waitFor(() => text(t.root, ".pv-msg") === "Still there? Tap your next number.", 1000, "reminder");
   await waitFor(() => t.refreshCalls.length === 1, 1000, "clear");
-  assert.deepEqual(t.refreshCalls[0], { reason: "timeout" });
+  assert.equal(t.refreshCalls[0].reason, "timeout");
   await ready(t);
   assert.notEqual(t.current().session, first);
   assert.match(t.root.querySelector(".pv-img").getAttribute("src"), new RegExp("s=" + t.current().session));
-  assert.equal(text(t.root, ".pv-sr"), "zero of four entered");
+  await waitFor(() => text(t.root, ".pv-sr") === "zero of four entered", 1000, "count reset");
   t.close();
 });
 
@@ -277,10 +279,10 @@ test("<pin-veil-pad> element fires DOM events", async () => {
   const got = [];
   b.d.body.insertAdjacentHTML("beforeend", `<pin-veil-pad id="p" session="${ses.session}" token="${ses.token}" api-base="${API}"></pin-veil-pad>`);
   const el = b.d.getElementById("p");
-  el.addEventListener("pinveil-done", (e) => got.push(e.detail));
+  el.addEventListener("pinveil-done", (e) => got.push(plain(e.detail)));
   const ctl = await waitFor(() => el.controller && el.controller.phase === "ready" && el.controller);
   const root = el.querySelector(".pinveil-host").shadowRoot;
-  for (const d of "4071") { const s = fake.session(ses.session), i = s.i; slotButton(root, s.layout.indexOf(d)).click(); await waitFor(() => s.i > i && ctl.phase !== "loading"); }
+  for (const d of "4071") { const s = fake.session(ses.session), i = s.i; slotButton(root, s.layout.indexOf(d)).click(); await waitFor(() => s.i > i && !ctl.busy && ctl.phase !== "loading"); }
   await waitFor(() => got.length === 1);
   assert.deepEqual(got[0], { session: ses.session });
   el.remove();

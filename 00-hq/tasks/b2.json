@@ -555,7 +555,17 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "rules-watch",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-22T20:54:51Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T21:23:45Z",
+  "kind": "review",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 1,
+   "usefulness": 1,
+   "complete": 1,
+   "rules": 1
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Do not claim inability to see repo files; use the provided repo data.\n- List specs that are unchecked (`verified: false`) or older than 6 months.\n- Keep output in plain short English, up to 5 items.\n- Maintain Vigil persona without breaking character or mentioning AI/ChatGPT constraints."
  }
 ]

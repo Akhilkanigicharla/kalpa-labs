@@ -1,0 +1,66 @@
+# PDF desk (Akhil, 22 Dec 2026: "use this tool our marketing agents and enhance that tool"): Stirling PDF 3.6.2
+# (MIT core, open-source endpoints only) runs as a service container on a free runner. No Claude tokens, no paid plan.
+# Pull requests: offline + live tests. Manual run: make a lead-magnet sample or a carousel PDF from files already in the
+# repo and keep it as a 7-day workflow artifact. This repo is public, so artifacts are visible to signed-in GitHub users:
+# only public marketing material goes through here. The buyer "stamp" job never runs here (it carries personal data);
+# it runs on the private Oracle box. Nothing here posts anything.
+name: pdf-desk
+on:
+  pull_request:
+    paths: ["00-hq/marketing/pdfdesk/**", ".github/workflows/pdf-desk.yml"]
+  workflow_dispatch:
+    inputs:
+      job: { description: "sample or carousel", type: choice, options: [sample, carousel], default: sample }
+      input: { description: "repo path: a PDF (sample) or a folder of .png/.jpg slides (carousel)", required: true }
+      pages: { description: "sample: first N pages (1-20)", default: "3" }
+permissions:
+  contents: read
+concurrency:
+  group: pdf-desk-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      stirling:
+        # stirlingtools/stirling-pdf:latest-ultra-lite = 3.6.2-ultra-lite, pinned by digest (checked 22 Dec 2026)
+        image: stirlingtools/stirling-pdf@sha256:bbd448b485387534afe34c33089c618472c1730f14dcc84cb991fe7d3ef3f873
+        ports: ["8080:8080"]
+        env:
+          SECURITY_ENABLELOGIN: "false"
+          SYSTEM_ENABLEANALYTICS: "false"
+    env:
+      STIRLING_URL: http://localhost:8080
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pypdf==7.2.0
+      - name: Wait for Stirling PDF
+        run: |
+          for i in $(seq 1 60); do curl -fsS "$STIRLING_URL/api/v1/info/status" && exit 0; sleep 3; done
+          echo "Stirling PDF did not start"; exit 1
+      - name: Tests (offline + live)
+        run: python3 00-hq/marketing/pdfdesk/test_pdfdesk.py
+      - name: Make the PDF
+        if: github.event_name == 'workflow_dispatch'
+        env:
+          JOB: ${{ inputs.job }}
+          INPUT: ${{ inputs.input }}
+          PAGES: ${{ inputs.pages }}
+        run: |
+          case "$INPUT" in /*|*..*) echo "input must be a path inside the repo"; exit 1;; esac
+          mkdir -p out
+          if [ "$JOB" = sample ]; then
+            python3 00-hq/marketing/pdfdesk/pdfdesk.py sample "$INPUT" --pages "$PAGES" --out out/sample.pdf
+          else
+            mapfile -t slides < <(find "$INPUT" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' \) | sort)
+            python3 00-hq/marketing/pdfdesk/pdfdesk.py carousel "${slides[@]}" --out out/carousel.pdf
+          fi
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'workflow_dispatch'
+        with:
+          name: pdf-desk-${{ inputs.job }}
+          path: out/
+          retention-days: 7

@@ -21,4 +21,5 @@ A package that a web page, README or AI draft merely names is not approved until
 | b6 Ledger Peaks | `06-finops/requirements.txt` + pinned pip line in quality.yml | see file |
 | b7 Trading | `07-trading/requirements.txt` + pinned pip line in quality.yml | see file |
 | Agents | standard library only (`00-hq/agents/runner.py`) | 0 |
+| Marketing PDF desk | standard library client (`00-hq/marketing/pdfdesk/`) + Stirling PDF service container pinned by digest in `pdf-desk.yml` | 0 packages (22 Dec 2026) |
 | Claude skills | `skills-lock.json` + `00-hq/vendor/` (unmodified MIT/Apache copies) | see file |

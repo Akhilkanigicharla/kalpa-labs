@@ -224,7 +224,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils postgresql-client ffmpeg
-      - run: pip install openpyxl==3.1.5 pillow==13.0.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4 pypdf==6.21.4   # pypdf: test_inbox_pwa reads the PDF export (A392)
+      - run: pip install openpyxl==3.1.5 pillow==13.0.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4 pypdf==7.4.2   # pypdf: test_inbox_pwa reads the PDF export (A392)
       - run: python -m playwright install --with-deps chromium
       - run: bash 01-botbhai/botbhai/tools/test-all.sh
 

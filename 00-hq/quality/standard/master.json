@@ -1,0 +1,6273 @@
+[
+ {
+  "title": "Load Balancing",
+  "detail": "Netlify/Render do it for us",
+  "sources": [
+   "ENG-001",
+   "PRA-095"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "platform",
+  "id": "M001"
+ },
+ {
+  "title": "Rate Limiting",
+  "detail": "chat: 12 msgs/min per visitor (429)",
+  "sources": [
+   "ENG-002",
+   "PRA-001"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M002"
+ },
+ {
+  "title": "Environment Variables",
+  "detail": "keys only in Netlify env",
+  "sources": [
+   "ENG-003",
+   "PRA-002"
+  ],
+  "category": "accessibility",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check ENV-EXAMPLE",
+   "eng_check ENV-UNDOCUMENTED"
+  ],
+  "site_status": "done",
+  "id": "M003"
+ },
+ {
+  "title": "Secrets Management",
+  "detail": "GitHub/Netlify secrets set by Akhil",
+  "sources": [
+   "ENG-004",
+   "PRA-003"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "CI hygiene"
+  ],
+  "site_status": "done",
+  "id": "M004"
+ },
+ {
+  "title": "Authentication",
+  "detail": "no logins on the public site",
+  "sources": [
+   "ENG-005",
+   "PRA-026"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "n/a site; botbhai owner app",
+  "id": "M005"
+ },
+ {
+  "title": "Authorization",
+  "detail": "-",
+  "sources": [
+   "ENG-006",
+   "PRA-027"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "CI jobcard"
+  ],
+  "site_status": "n/a site; botbhai owner app",
+  "id": "M006"
+ },
+ {
+  "title": "Input Validation",
+  "detail": "form + chat check length, phone, name",
+  "sources": [
+   "ENG-007",
+   "PRA-005"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M007"
+ },
+ {
+  "title": "HTTP Status Codes",
+  "detail": "chat returns 400/405/413/429/503",
+  "sources": [
+   "ENG-008",
+   "PRA-060"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M008"
+ },
+ {
+  "title": "Error Handling",
+  "detail": "form \"details are safe\" + Try again",
+  "sources": [
+   "ENG-009",
+   "PRA-059"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M009"
+ },
+ {
+  "title": "Automated Testing",
+  "detail": "tap sweep, SEO, form, chat tests",
+  "sources": [
+   "ENG-010",
+   "PRA-081"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check TESTS-MISSING",
+   "eng_check TESTS-NOT-IN-CI"
+  ],
+  "site_status": "done",
+  "id": "M010"
+ },
+ {
+  "title": "Database Indexing",
+  "detail": "-",
+  "sources": [
+   "ENG-011",
+   "PRA-044"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai / jobcard",
+  "id": "M011"
+ },
+ {
+  "title": "Database Migrations",
+  "detail": "-",
+  "sources": [
+   "ENG-012",
+   "PRA-045"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "CI botbhai"
+  ],
+  "site_status": "botbhai / jobcard",
+  "id": "M012"
+ },
+ {
+  "title": "Backups",
+  "detail": "-",
+  "sources": [
+   "ENG-013",
+   "PRA-046"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai / jobcard",
+  "id": "M013"
+ },
+ {
+  "title": "Caching",
+  "detail": "fonts cached 1 year",
+  "sources": [
+   "ENG-014",
+   "PRA-098"
+  ],
+  "category": "fonts",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M014"
+ },
+ {
+  "title": "CDNs",
+  "detail": "Netlify edge",
+  "sources": [
+   "ENG-015",
+   "PRA-099"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "platform",
+  "id": "M015"
+ },
+ {
+  "title": "Logging",
+  "detail": "-",
+  "sources": [
+   "ENG-016",
+   "PRA-070"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check LOG-SECRET"
+  ],
+  "site_status": "chat fn logs to netlify",
+  "id": "M016"
+ },
+ {
+  "title": "Monitoring",
+  "detail": "-",
+  "sources": [
+   "ENG-017",
+   "PRA-072"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "daily scheduled check",
+  "id": "M017"
+ },
+ {
+  "title": "Timeouts",
+  "detail": "model calls stop after 20 s",
+  "sources": [
+   "ENG-018",
+   "PRA-055"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check NET-TIMEOUT-JS",
+   "eng_check NET-TIMEOUT-PY"
+  ],
+  "site_status": "done",
+  "id": "M018"
+ },
+ {
+  "title": "Exponential Backoff",
+  "detail": "chat retries 1 s, 2 s + jitter; 429 not retried",
+  "sources": [
+   "ENG-019",
+   "PRA-056"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M019"
+ },
+ {
+  "title": "Idempotency",
+  "detail": "form double-tap guard",
+  "sources": [
+   "ENG-020",
+   "PRA-057"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "check",
+  "id": "M020"
+ },
+ {
+  "title": "Circuit Breakers",
+  "detail": "falls to next free model",
+  "sources": [
+   "ENG-021",
+   "PRA-058"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "CI botbhai"
+  ],
+  "site_status": "done",
+  "id": "M021"
+ },
+ {
+  "title": "Reverse Proxies",
+  "detail": "platform",
+  "sources": [
+   "ENG-022",
+   "PRA-101"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "platform",
+  "id": "M022"
+ },
+ {
+  "title": "API Gateways",
+  "detail": "platform",
+  "sources": [
+   "ENG-023",
+   "PRA-102"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "platform",
+  "id": "M023"
+ },
+ {
+  "title": "Docker",
+  "detail": "n8n on Render",
+  "sources": [
+   "ENG-024",
+   "PRA-092"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "n8n",
+  "id": "M024"
+ },
+ {
+  "title": "CI/CD",
+  "detail": "GitHub Actions",
+  "sources": [
+   "ENG-025",
+   "PRA-083"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check CI-ECHO-SECRET",
+   "eng_check CI-PR-TARGET",
+   "eng_check CI-SCRIPT-INJECTION",
+   "eng_check CI-TIMEOUT",
+   "eng_check CI-UNPINNED-ACTION",
+   "CI hygiene"
+  ],
+  "site_status": "done",
+  "id": "M025"
+ },
+ {
+  "title": "Message Queues",
+  "detail": "KL Tasks table",
+  "sources": [
+   "ENG-026",
+   "PRA-064"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "n8n",
+  "id": "M026"
+ },
+ {
+  "title": "HTTPS / TLS",
+  "detail": "HSTS header",
+  "sources": [
+   "ENG-027",
+   "PRA-020"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check HDR-HSTS",
+   "eng_check PLAIN-HTTP",
+   "eng_check TLS-OFF"
+  ],
+  "site_status": "done",
+  "id": "M027"
+ },
+ {
+  "title": "Session Management",
+  "detail": "-",
+  "sources": [
+   "ENG-028",
+   "PRA-028"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai owner app",
+  "id": "M028"
+ },
+ {
+  "title": "Two-Factor Authentication",
+  "detail": "-",
+  "sources": [
+   "ENG-029",
+   "PRA-029"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "akhil's accounts",
+  "id": "M029"
+ },
+ {
+  "title": "SQL Injection",
+  "detail": "no SQL on site",
+  "sources": [
+   "ENG-030",
+   "PRA-007"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check SQL-STRING"
+  ],
+  "site_status": "botbhai",
+  "id": "M030"
+ },
+ {
+  "title": "XSS (Cross-Site Scripting)",
+  "detail": "textContent only; 404 hostile-address test",
+  "sources": [
+   "ENG-031"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M031"
+ },
+ {
+  "title": "CSRF",
+  "detail": "-",
+  "sources": [
+   "ENG-032",
+   "PRA-009"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check COOKIE-FLAGS"
+  ],
+  "site_status": "n/a no cookies on site",
+  "id": "M032"
+ },
+ {
+  "title": "Dependency Vulnerabilities",
+  "detail": "HQ site: 1 pinned dependency (`@netlify/blobs`); `00-hq/tools/dep_audit.py` audits every package-lock.json in CI, high/critical fails; `00-hq/tools/py_dep_audit.py` (A504, 19 Dec 2026) audits every requirements*.txt tree and every pinned `p",
+  "sources": [
+   "ENG-033",
+   "PRA-010"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check DEPS-BOT"
+  ],
+  "site_status": "done",
+  "id": "M033"
+ },
+ {
+  "title": "Principle of Least Privilege",
+  "detail": "-",
+  "sources": [
+   "ENG-034",
+   "PRA-039"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check CI-PERMISSIONS"
+  ],
+  "site_status": "all worlds",
+  "id": "M034"
+ },
+ {
+  "title": "Race Conditions",
+  "detail": "-",
+  "sources": [
+   "ENG-035",
+   "PRA-052"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai bookings",
+  "id": "M035"
+ },
+ {
+  "title": "Connection Pooling",
+  "detail": "-",
+  "sources": [
+   "ENG-036",
+   "PRA-050"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai",
+  "id": "M036"
+ },
+ {
+  "title": "Database Normalization",
+  "detail": "-",
+  "sources": [
+   "ENG-037",
+   "PRA-048"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai",
+  "id": "M037"
+ },
+ {
+  "title": "Soft Deletes",
+  "detail": "-",
+  "sources": [
+   "ENG-038",
+   "PRA-049"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai",
+  "id": "M038"
+ },
+ {
+  "title": "Data Validation on the Server",
+  "detail": "chat fn re-checks lead fields, caps text at 1,000",
+  "sources": [
+   "ENG-039",
+   "PRA-006"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M039"
+ },
+ {
+  "title": "File Upload Security",
+  "detail": "no uploads on site",
+  "sources": [
+   "ENG-040",
+   "PRA-019"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "jobcard",
+  "id": "M040"
+ },
+ {
+  "title": "Webhooks",
+  "detail": "-",
+  "sources": [
+   "ENG-041",
+   "PRA-061"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai whatsapp",
+  "id": "M041"
+ },
+ {
+  "title": "Background Jobs",
+  "detail": "-",
+  "sources": [
+   "ENG-042",
+   "PRA-062"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "n8n",
+  "id": "M042"
+ },
+ {
+  "title": "Cron Jobs",
+  "detail": "-",
+  "sources": [
+   "ENG-043",
+   "PRA-063"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check CI-TIMEOUT"
+  ],
+  "site_status": "github actions",
+  "id": "M043"
+ },
+ {
+  "title": "Cache Invalidation",
+  "detail": "app.js?v=<hash>, checked by test_assets.py",
+  "sources": [
+   "ENG-044",
+   "PRA-100"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M044"
+ },
+ {
+  "title": "Read Replicas",
+  "detail": "-",
+  "sources": [
+   "ENG-045",
+   "PRA-051"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "later",
+  "id": "M045"
+ },
+ {
+  "title": "Horizontal vs Vertical Scaling",
+  "detail": "-",
+  "sources": [
+   "ENG-046",
+   "PRA-096"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "later",
+  "id": "M046"
+ },
+ {
+  "title": "Stateless Services",
+  "detail": "chat fn keeps no state",
+  "sources": [
+   "ENG-047",
+   "PRA-097"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M047"
+ },
+ {
+  "title": "Health Checks",
+  "detail": "-",
+  "sources": [
+   "ENG-048",
+   "PRA-065"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "daily scheduled check",
+  "id": "M048"
+ },
+ {
+  "title": "Graceful Shutdown",
+  "detail": "-",
+  "sources": [
+   "ENG-049",
+   "PRA-066"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "n8n",
+  "id": "M049"
+ },
+ {
+  "title": "Alerting",
+  "detail": "-",
+  "sources": [
+   "ENG-050",
+   "PRA-073"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "telegram 9 pm",
+  "id": "M050"
+ },
+ {
+  "title": "Distributed Tracing",
+  "detail": "-",
+  "sources": [
+   "ENG-051",
+   "PRA-074"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "later",
+  "id": "M051"
+ },
+ {
+  "title": "Structured Logging",
+  "detail": "chat fn: one JSON line per request, no text or IP",
+  "sources": [
+   "ENG-052",
+   "PRA-071"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M052"
+ },
+ {
+  "title": "Error Tracking",
+  "detail": "window.onerror + unhandledrejection → /api/chat `client_error` log line; emails, numbers, query strings scrubbed; 3 per page (`tests/test_error_beacon.py`, `chat.test.mjs`)",
+  "sources": [
+   "ENG-053",
+   "PRA-075"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done (live after next deploy, c91)",
+  "id": "M053"
+ },
+ {
+  "title": "Uptime Monitoring",
+  "detail": "-",
+  "sources": [
+   "ENG-054",
+   "PRA-076"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "scheduled check",
+  "id": "M054"
+ },
+ {
+  "title": "Feature Flags",
+  "detail": "-",
+  "sources": [
+   "ENG-055",
+   "PRA-089"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check ENV-EXAMPLE"
+  ],
+  "site_status": "later",
+  "id": "M055"
+ },
+ {
+  "title": "Staging Environments",
+  "detail": "Netlify deploy preview",
+  "sources": [
+   "ENG-056",
+   "PRA-090"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "check",
+  "id": "M056"
+ },
+ {
+  "title": "Infrastructure as Code",
+  "detail": "netlify.toml, workflows",
+  "sources": [
+   "ENG-057",
+   "PRA-091"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M057"
+ },
+ {
+  "title": "Code Review",
+  "detail": "ponytail-review",
+  "sources": [
+   "ENG-058",
+   "PRA-084"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M058"
+ },
+ {
+  "title": "Branching Strategies",
+  "detail": "main + lanes",
+  "sources": [
+   "ENG-059",
+   "PRA-085"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M059"
+ },
+ {
+  "title": "Semantic Versioning",
+  "detail": "extension 0.1.0",
+  "sources": [
+   "ENG-060",
+   "PRA-086"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M060"
+ },
+ {
+  "title": "API Versioning",
+  "detail": "-",
+  "sources": [
+   "ENG-061",
+   "PRA-087"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "later",
+  "id": "M061"
+ },
+ {
+  "title": "API Documentation",
+  "detail": "-",
+  "sources": [
+   "ENG-062",
+   "PRA-088"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "later",
+  "id": "M062"
+ },
+ {
+  "title": "Unit vs Integration vs End-to-End Tests",
+  "detail": "unit + browser tests",
+  "sources": [
+   "ENG-063"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M063"
+ },
+ {
+  "title": "Load Testing",
+  "detail": "`tests/load_chat.mjs`: local 50 users p95 1.4 s PASS; live 20 Nov p95 8.1 s, 4/70 = 503, limiter gave 0 429s",
+  "sources": [
+   "ENG-064",
+   "PRA-103"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "missing: a303",
+  "id": "M064"
+ },
+ {
+  "title": "Debugging",
+  "detail": "systematic-debugging skill",
+  "sources": [
+   "ENG-065",
+   "PRA-078"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M065"
+ },
+ {
+  "title": "Profiling",
+  "detail": "Lighthouse budget `00-hq/site/lighthouserc.json` (job hq-site in lighthouse.yml): LCP 1.9 s, 275 KB, 0 third-party PASS; CLS 0.116 + TBT 1.1 s warn",
+  "sources": [
+   "ENG-066",
+   "PRA-079"
+  ],
+  "category": "performance",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "missing: a302",
+  "id": "M066"
+ },
+ {
+  "title": "Time Zones",
+  "detail": "IST shown",
+  "sources": [
+   "ENG-067",
+   "PRA-053"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check NAIVE-DATETIME"
+  ],
+  "site_status": "check",
+  "id": "M067"
+ },
+ {
+  "title": "Character Encoding",
+  "detail": "UTF-8, Telugu text",
+  "sources": [
+   "ENG-068",
+   "PRA-054"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check TEXT-ENCODING"
+  ],
+  "site_status": "done",
+  "id": "M068"
+ },
+ {
+  "title": "Concurrency",
+  "detail": "-",
+  "sources": [
+   "ENG-069",
+   "PRA-067"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai",
+  "id": "M069"
+ },
+ {
+  "title": "Async / Await",
+  "detail": "-",
+  "sources": [
+   "ENG-070",
+   "PRA-068"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M070"
+ },
+ {
+  "title": "Memory Leaks",
+  "detail": "one animation loop, pauses off-screen",
+  "sources": [
+   "ENG-071",
+   "PRA-069"
+  ],
+  "category": "motion",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M071"
+ },
+ {
+  "title": "Cost Monitoring",
+  "detail": "free tiers, tokens.csv",
+  "sources": [
+   "ENG-072",
+   "PRA-077"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M072"
+ },
+ {
+  "title": "Disaster Recovery",
+  "detail": "code in GitHub",
+  "sources": [
+   "ENG-073",
+   "PRA-047"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "check",
+  "id": "M073"
+ },
+ {
+  "title": "Data Privacy (GDPR)",
+  "detail": "DPDP privacy notice",
+  "sources": [
+   "ENG-074"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M074"
+ },
+ {
+  "title": "Accessibility",
+  "detail": "keyboard, labels, 44 px taps",
+  "sources": [
+   "ENG-075",
+   "PRA-106"
+  ],
+  "category": "accessibility",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "CI design"
+  ],
+  "site_status": "done",
+  "id": "M075"
+ },
+ {
+  "title": "Mobile Responsiveness",
+  "detail": "390 px tests",
+  "sources": [
+   "ENG-076",
+   "PRA-107"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M076"
+ },
+ {
+  "title": "Performance Budgets",
+  "detail": "index + app.js under 160 KB (test)",
+  "sources": [
+   "ENG-077",
+   "PRA-104"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "CI lighthouse.yml"
+  ],
+  "site_status": "done",
+  "id": "M077"
+ },
+ {
+  "title": "Technical Debt",
+  "detail": "-",
+  "sources": [
+   "ENG-078",
+   "PRA-093"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "ongoing",
+  "id": "M078"
+ },
+ {
+  "title": "Reading Documentation",
+  "detail": "-",
+  "sources": [
+   "ENG-079",
+   "PRA-094"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "habit",
+  "id": "M079"
+ },
+ {
+  "title": "Reading Error Messages",
+  "detail": "-",
+  "sources": [
+   "ENG-080",
+   "PRA-080"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "habit",
+  "id": "M080"
+ },
+ {
+  "title": "Content Security Policy",
+  "detail": "script-src 'self', tested with the header on",
+  "sources": [
+   "ENG-081",
+   "PRA-011"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check HDR-CSP"
+  ],
+  "site_status": "done",
+  "id": "M081"
+ },
+ {
+  "title": "Security Headers",
+  "detail": "+ X-Frame-Options, Permissions-Policy, COOP",
+  "sources": [
+   "ENG-082",
+   "PRA-012"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check HDR-HSTS",
+   "eng_check HDR-NOSNIFF",
+   "eng_check HDR-REFERRER"
+  ],
+  "site_status": "done",
+  "id": "M082"
+ },
+ {
+  "title": "Clickjacking",
+  "detail": "frame-ancestors 'none' + DENY",
+  "sources": [
+   "ENG-083",
+   "PRA-013"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check HDR-FRAME"
+  ],
+  "site_status": "done",
+  "id": "M083"
+ },
+ {
+  "title": "SSRF",
+  "detail": "chat fn calls fixed hosts only",
+  "sources": [
+   "ENG-084",
+   "PRA-014"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M084"
+ },
+ {
+  "title": "Open Redirects",
+  "detail": "no redirect params; the one off-site rule `/go/*` reaches only `https://clnk.in/` (`test_headers.py`) and is `Disallow`ed in robots.txt",
+  "sources": [
+   "ENG-085",
+   "PRA-015"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check OPEN-REDIRECT"
+  ],
+  "site_status": "done",
+  "id": "M085"
+ },
+ {
+  "title": "Path Traversal",
+  "detail": "no file paths from users",
+  "sources": [
+   "ENG-086",
+   "PRA-016"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check PATH-TRAVERSAL"
+  ],
+  "site_status": "done",
+  "id": "M086"
+ },
+ {
+  "title": "Command Injection",
+  "detail": "no shell from users",
+  "sources": [
+   "ENG-087",
+   "PRA-017"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check CMD-INJECTION"
+  ],
+  "site_status": "done",
+  "id": "M087"
+ },
+ {
+  "title": "Mass Assignment",
+  "detail": "lead fields whitelisted",
+  "sources": [
+   "ENG-088",
+   "PRA-018"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done",
+  "id": "M088"
+ },
+ {
+  "title": "IDOR",
+  "detail": "-",
+  "sources": [
+   "ENG-089",
+   "PRA-038"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai owner app",
+  "id": "M089"
+ },
+ {
+  "title": "Brute Force Protection",
+  "detail": "-",
+  "sources": [
+   "ENG-090",
+   "PRA-030"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai owner app",
+  "id": "M090"
+ },
+ {
+  "title": "Account Lockout",
+  "detail": "-",
+  "sources": [
+   "ENG-091",
+   "PRA-031"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai owner app",
+  "id": "M091"
+ },
+ {
+  "title": "Password Reset Flows",
+  "detail": "-",
+  "sources": [
+   "ENG-092",
+   "PRA-032"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai owner app",
+  "id": "M092"
+ },
+ {
+  "title": "Magic Links",
+  "detail": "-",
+  "sources": [
+   "ENG-093",
+   "PRA-033"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai owner app",
+  "id": "M093"
+ },
+ {
+  "title": "Passkeys",
+  "detail": "-",
+  "sources": [
+   "ENG-094",
+   "PRA-034"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "later",
+  "id": "M094"
+ },
+ {
+  "title": "Single Sign-On (SSO)",
+  "detail": "-",
+  "sources": [
+   "ENG-095"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "later",
+  "id": "M095"
+ },
+ {
+  "title": "Role-Based Access Control",
+  "detail": "-",
+  "sources": [
+   "ENG-096",
+   "PRA-036"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai owner app",
+  "id": "M096"
+ },
+ {
+  "title": "Row-Level Security",
+  "detail": "-",
+  "sources": [
+   "ENG-097",
+   "PRA-037"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check DEFINER-SEARCH-PATH",
+   "eng_check RLS-MISSING",
+   "eng_check VIEW-DEFINER"
+  ],
+  "site_status": "supabase tables",
+  "id": "M097"
+ },
+ {
+  "title": "API Keys",
+  "detail": "server only",
+  "sources": [
+   "ENG-098",
+   "PRA-040"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check LOG-SECRET"
+  ],
+  "site_status": "done",
+  "id": "M098"
+ },
+ {
+  "title": "Token Expiration and Refresh",
+  "detail": "-",
+  "sources": [
+   "ENG-099",
+   "PRA-041"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai owner app",
+  "id": "M099"
+ },
+ {
+  "title": "Cookie Flags (HttpOnly, Secure, SameSite)",
+  "detail": "site sets no cookies",
+  "sources": [
+   "ENG-100",
+   "PRA-042"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check COOKIE-FLAGS",
+   "eng_check COOKIE-JS"
+  ],
+  "site_status": "done",
+  "id": "M100"
+ },
+ {
+  "title": "Secret Rotation",
+  "detail": "-",
+  "sources": [
+   "ENG-101",
+   "PRA-004"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "akhil, every 90 days",
+  "id": "M101"
+ },
+ {
+  "title": "Audit Logs",
+  "detail": "-",
+  "sources": [
+   "ENG-102",
+   "PRA-043"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai owner app",
+  "id": "M102"
+ },
+ {
+  "title": "Encryption at Rest",
+  "detail": "-",
+  "sources": [
+   "ENG-103",
+   "PRA-022"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "supabase default",
+  "id": "M103"
+ },
+ {
+  "title": "Encryption in Transit",
+  "detail": "HTTPS",
+  "sources": [
+   "ENG-104",
+   "PRA-021"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check PLAIN-HTTP",
+   "eng_check TLS-OFF"
+  ],
+  "site_status": "done",
+  "id": "M104"
+ },
+ {
+  "title": "Hashing vs Encryption",
+  "detail": "-",
+  "sources": [
+   "ENG-105",
+   "PRA-023"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai owner app",
+  "id": "M105"
+ },
+ {
+  "title": "Salting",
+  "detail": "-",
+  "sources": [
+   "ENG-106",
+   "PRA-024"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai owner app",
+  "id": "M106"
+ },
+ {
+  "title": "Penetration Testing",
+  "detail": "`tests/pentest_live.py` (passive, ~25 requests): 21 pass, 3 fail (test + function source served) → 404 redirects in netlify.toml",
+  "sources": [
+   "ENG-107",
+   "PRA-025"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "fix built, live after c91",
+  "id": "M107"
+ },
+ {
+  "title": "Multiple Servers / Redundancy",
+  "detail": "Netlify CDN edges; chat calls models directly, so the single free Render router isn't on the path",
+  "sources": [
+   "ENG-108"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done (per-world rows in each eng-check.md)",
+  "id": "M108"
+ },
+ {
+  "title": "Auto Scaling",
+  "detail": "Netlify functions scale by platform",
+  "sources": [
+   "ENG-109"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "platform",
+  "id": "M109"
+ },
+ {
+  "title": "Sharding",
+  "detail": "one small Supabase DB per world; not needed below ~10 lakh rows",
+  "sources": [
+   "ENG-110"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "not relevant (scale)",
+  "id": "M110"
+ },
+ {
+  "title": "Pagination + Limits",
+  "detail": "every list read pages (dbAll/restAll) or has limit=; machine-checked",
+  "sources": [
+   "ENG-111"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done (eng_check 111)",
+  "id": "M111"
+ },
+ {
+  "title": "Failover",
+  "detail": "AI calls fall back model → model → fixed reply; DB calls time out; machine-checked",
+  "sources": [
+   "ENG-112"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done (eng_check 112)",
+  "id": "M112"
+ },
+ {
+  "title": "Graceful Degradation",
+  "detail": "every browser call catches failure and the page keeps working; machine-checked",
+  "sources": [
+   "ENG-113"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done (eng_check 113)",
+  "id": "M113"
+ },
+ {
+  "title": "Email Normalisation",
+  "detail": "trim + lowercase an email before storing, comparing or looking it up (`Ravi@Gmail.com ` and `ravi@gmail.com` are one person); show it back as typed",
+  "sources": [
+   "ENG-114"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check warn rule; per world in eng-check.md",
+  "id": "M114"
+ },
+ {
+  "title": "Real Names",
+  "detail": "names with apostrophes, hyphens, dots, accents, Telugu/Hindi script and emoji are accepted (O'Brien, D'Souza, Sai-Kiran, రవి); escape on output and use parameterised writes instead of rejecting characters",
+  "sources": [
+   "ENG-115"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check warn rule (letters-only name regex)",
+  "id": "M115"
+ },
+ {
+  "title": "Phone Photo Uploads",
+  "detail": "photo inputs use `accept=\"image/*\"` (an iPhone then hands over a JPG copy of its HEIC photo); a HEIC that arrives anyway gets a clear \"save it as JPG\" message; huge photos get a size message; EXIF rotation respected",
+  "sources": [
+   "ENG-116"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check warn rule (photo input that shuts out heic)",
+  "id": "M116"
+ },
+ {
+  "title": "Payment After Lost Signal",
+  "detail": "if the phone loses signal after paying: the payment is checked on the server (verify retry or a signed webhook), the page offers \"Check again\" with the payment ID, delivery never depends on the browser staying open, and nobody is charged tw",
+  "sources": [
+   "ENG-117"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "serverless-function"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "manual, per payment flow",
+  "id": "M117"
+ },
+ {
+  "title": "Delete Account and Data",
+  "detail": "every product that keeps a person's data has an in-product delete (local apps: one \"clear everything\" button) or a one-message delete request that really deletes (DPDP right to erasure; app stores require in-app account deletion when an app",
+  "sources": [
+   "ENG-118"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "manual, per product",
+  "id": "M118"
+ },
+ {
+  "title": "Relay and Alias Emails",
+  "detail": "Apple \"Hide My Email\" (`@privaterelay.appleid.com`), `+tags` and long domains (`.photography`) pass every email check; never demand a \"real\" address",
+  "sources": [
+   "ENG-119"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check warn rule (relay block or 2-4 letter domain cap)",
+  "id": "M119"
+ },
+ {
+  "title": "CORS Lockdown",
+  "detail": "`Access-Control-Allow-Origin: *` only on public, login-free endpoints (website chat); routes that read a login send no CORS header (same-site only); never echo `Origin` with credentials",
+  "sources": [
+   "ENG-120"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check warn rule",
+  "id": "M120"
+ },
+ {
+  "title": "Debug Mode Off in Production",
+  "detail": "no `debug=True`, `DEBUG = True`, `\"debug\": true` or public source maps in anything deployed; errors reach users as plain words, stack traces stay in logs",
+  "sources": [
+   "ENG-121"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check fail rule",
+  "id": "M121"
+ },
+ {
+  "title": "Bot Check on Public Forms",
+  "detail": "every public form that sends a message, books or creates something has a free bot check: Cloudflare Turnstile (BotBhai bookings), or a honeypot field + rate limit for simple contact forms",
+  "sources": [
+   "ENG-122"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "manual, per form",
+  "id": "M122"
+ },
+ {
+  "title": "Private Storage Buckets",
+  "detail": "Supabase/R2 buckets are private; files go out by short signed links; no bucket is created `public`",
+  "sources": [
+   "ENG-123"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check fail rule (storage-public in the database row)",
+  "id": "M123"
+ },
+ {
+  "title": "HTTP/2 Rapid Reset (CVE-2023-44487)",
+  "detail": "no server of ours faces the internet without a patched front: Netlify (mitigated Oct 2023), Cloudflare (Deals site, webhook door); the Oracle servers open only SSH (n8n and the coder on 127.0.0.1). A new public server goes behind Cloudflare",
+  "sources": [
+   "ENG-124"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "platform + manual",
+  "id": "M124"
+ },
+ {
+  "title": "Long usernames vs bcrypt's 72 bytes (Okta, Nov 2024, \"52-character username\")",
+  "detail": "never bcrypt joined values (id + name + password); bcrypt only a password, or use PBKDF2/Argon2",
+  "sources": [
+   "ENG-125"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check bcrypt-concat (fail)",
+  "id": "M125"
+ },
+ {
+  "title": "SAML signature bypass (ruby-saml CVE-2024-45409, CVE-2025-25291/25292)",
+  "detail": "no SAML in Kalpa; if a client ever needs SSO, use the provider's maintained library at the patched version and test a forged response",
+  "sources": [
+   "ENG-126"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "not relevant (no saml)",
+  "id": "M126"
+ },
+ {
+  "title": "nOAuth email spoof (Descope, Jun 2023)",
+  "detail": "a login is tied to the provider's user id (`sub`, or Supabase's user id), never to the email claim; accounts are not merged by email",
+  "sources": [
+   "ENG-127"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "manual (botbhai admin: supabase user id)",
+  "id": "M127"
+ },
+ {
+  "title": "GraphQL aliases and batching",
+  "detail": "no GraphQL in Kalpa; a GraphQL server must cap aliases, depth and batch size and rate-limit per operation",
+  "sources": [
+   "ENG-128"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check graphql-aliases (warn)",
+  "id": "M128"
+ },
+ {
+  "title": "2FA / one-time code replay (RFC 6238 §5.2)",
+  "detail": "a code works once: a used code is refused for any other session or chat; tries are capped",
+  "sources": [
+   "ENG-129"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "done: botbhai `/owner` code (telegram.test.js)",
+  "id": "M129"
+ },
+ {
+  "title": "ReDoS (catastrophic backtracking)",
+  "detail": "no exponential regex anywhere; cut the input to its cap before any regex runs; never build a regex from outside text",
+  "sources": [
+   "ENG-130"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "`redos_check.mjs` (exponential fail, quadratic warn) + eng_check regex-from-input",
+  "id": "M130"
+ },
+ {
+  "title": "JWT algorithm confusion (alg none, RS256→HS256)",
+  "detail": "`jwt.verify` / `jwt.decode` always get a pinned `algorithms` list, or the token goes to Supabase Auth to check",
+  "sources": [
+   "ENG-131"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check jwt-alg + jwt-no-verify (fail)",
+  "id": "M131"
+ },
+ {
+  "title": "HTTP request smuggling",
+  "detail": "one front (Netlify/Cloudflare) speaks to our code; we run no proxy chain of our own; a new self-hosted proxy rejects requests with both Content-Length and Transfer-Encoding",
+  "sources": [
+   "ENG-132"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "platform + manual",
+  "id": "M132"
+ },
+ {
+  "title": "Web cache poisoning",
+  "detail": "function responses are not cached publicly; no link or page is built from `X-Forwarded-Host` or other unkeyed headers",
+  "sources": [
+   "ENG-133"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check cache-poison (fail)",
+  "id": "M133"
+ },
+ {
+  "title": "Spoofed IP header",
+  "detail": "limits key on `context.ip` / `x-nf-client-connection-ip` (Netlify) or `cf-connecting-ip` (Cloudflare), never on `X-Forwarded-For`",
+  "sources": [
+   "ENG-134"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check ip-spoof (fail)",
+  "id": "M134"
+ },
+ {
+  "title": "Views bypass RLS (Supabase linter 0010)",
+  "detail": "every view is `with (security_invoker = on)` (Postgres 15+)",
+  "sources": [
+   "ENG-135"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check view-definer (fail)",
+  "id": "M135"
+ },
+ {
+  "title": "Math.random tokens",
+  "detail": "ids and codes a server trusts come from `crypto.randomUUID()` / `getRandomValues()` / `randomBytes()` / Python `secrets`",
+  "sources": [
+   "ENG-136"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check weak-random-js + weak-random (fail)",
+  "id": "M136"
+ },
+ {
+  "title": "Timing attack on secret comparison",
+  "detail": "signatures, keys and codes are compared with `timingSafeEqual` / `hmac.compare_digest` (or a hash of both)",
+  "sources": [
+   "ENG-137"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check secret-eq (warn)",
+  "id": "M137"
+ },
+ {
+  "title": "Padding oracle",
+  "detail": "AES-GCM only (authenticated); no AES-CBC",
+  "sources": [
+   "ENG-138"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check cbc-mode (fail)",
+  "id": "M138"
+ },
+ {
+  "title": "Prototype pollution",
+  "detail": "outside JSON is read into known fields only; hand-written deep merges skip `__proto__`, `constructor`, `prototype`",
+  "sources": [
+   "ENG-139"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check proto-pollution (warn)",
+  "id": "M139"
+ },
+ {
+  "title": "Server-side template injection",
+  "detail": "templates are fixed files; outside text is only ever a value; no `new Function`, `vm`, `render_template_string` on outside text",
+  "sources": [
+   "ENG-140"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check template-injection (fail)",
+  "id": "M140"
+ },
+ {
+  "title": "XXE file read",
+  "detail": "outside XML goes through `defusedxml` or lxml with `resolve_entities=False` (lxml ≥ 6.1.0, CVE-2026-41066); Python's ElementTree is used only on fixed trusted feeds",
+  "sources": [
+   "ENG-141"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check xxe-entities (fail)",
+  "id": "M141"
+ },
+ {
+  "title": "WebSocket hijacking (CWE-1385)",
+  "detail": "a WebSocket server checks Origin against an allow-list and signs in before the upgrade",
+  "sources": [
+   "ENG-142"
+  ],
+  "category": "security",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check ws-origin (fail); none today",
+  "id": "M142"
+ },
+ {
+  "title": "Unicode username takeover (Spotify, 2013)",
+  "detail": "a name or email that identifies a person is canonicalised once (trim, lowercase, NFKC) and must equal its own canonical form; recovery uses the stored address, never the typed one",
+  "sources": [
+   "ENG-143"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "manual (no usernames today; emails come from verified payment pages)",
+  "id": "M143"
+ },
+ {
+  "title": "Nothing Internal in a Deploy",
+  "detail": "a published folder carries only what visitors need: no notes (`*.md`), tests, build config, source maps (`.map` or a `sourceMappingURL` line), internal API docs (`openapi.json`, `/api/docs`); Vite `sourcemap` stays `false` (`'hidden'` still",
+  "sources": [
+   "ENG-144"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "eng_check fail (inline maps, next.js production maps) + `pentest_live.py` after every deploy + `netlify.toml` 404 rules + `deploy-site.md` deletes `*.md`",
+  "id": "M144"
+ },
+ {
+  "title": "Clone Test",
+  "detail": "before a product's Depth item is ticked, a fresh free-model agent gets only the live URL and is asked to rebuild it; it must get only the front: no prompts, prices logic, unlock keys, admin screens or customer data. Findings become roadmap ",
+  "sources": [
+   "ENG-145"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "manual, per product",
+  "id": "M145"
+ },
+ {
+  "title": "Xss",
+  "detail": "",
+  "sources": [
+   "PRA-008"
+  ],
+  "category": "security",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "eng_check CODE-EVAL",
+   "eng_check XSS-HTML-SINK",
+   "CI design"
+  ],
+  "id": "M146"
+ },
+ {
+  "title": "Sso",
+  "detail": "",
+  "sources": [
+   "PRA-035"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review"
+  ],
+  "id": "M147"
+ },
+ {
+  "title": "Unit vs integration vs e2e tests",
+  "detail": "",
+  "sources": [
+   "PRA-082"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "auto",
+  "how": [
+   "CI botbhai"
+  ],
+  "id": "M148"
+ },
+ {
+  "title": "Data privacy gdpr india dpdp act 2023",
+  "detail": "",
+  "sources": [
+   "PRA-105"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review"
+  ],
+  "id": "M149"
+ },
+ {
+  "title": "Cap theorem",
+  "detail": "",
+  "sources": [
+   "PRA-108"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review"
+  ],
+  "id": "M150"
+ },
+ {
+  "title": "Sql vs nosql",
+  "detail": "",
+  "sources": [
+   "PRA-109"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review"
+  ],
+  "id": "M151"
+ },
+ {
+  "title": "Db sharding",
+  "detail": "",
+  "sources": [
+   "PRA-110"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review"
+  ],
+  "id": "M152"
+ },
+ {
+  "title": "Db replication",
+  "detail": "",
+  "sources": [
+   "PRA-111"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review"
+  ],
+  "id": "M153"
+ },
+ {
+  "title": "Consistent hashing",
+  "detail": "",
+  "sources": [
+   "PRA-112"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review"
+  ],
+  "id": "M154"
+ },
+ {
+  "title": "Bloom filters",
+  "detail": "",
+  "sources": [
+   "PRA-113"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review"
+  ],
+  "id": "M155"
+ },
+ {
+  "title": "Distributed locking",
+  "detail": "",
+  "sources": [
+   "PRA-114"
+  ],
+  "category": "backend",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review"
+  ],
+  "id": "M156"
+ },
+ {
+  "title": "Optimistic UI updates",
+  "detail": "A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+  "sources": [
+   "UX-01"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M157"
+ },
+ {
+  "title": "Skeleton loaders",
+  "detail": "Grey shapes where content will appear, never a blank page or a lone spinner; respect reduced motion.",
+  "sources": [
+   "UX-02"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M158"
+ },
+ {
+  "title": "Loading and empty states",
+  "detail": "Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+  "sources": [
+   "UX-05"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M159"
+ },
+ {
+  "title": "Autosave",
+  "detail": "Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+  "sources": [
+   "UX-06"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M160"
+ },
+ {
+  "title": "Debouncing",
+  "detail": "Search and live validation wait ~300 ms after typing stops; no request per keystroke.",
+  "sources": [
+   "UX-07"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M161"
+ },
+ {
+  "title": "Throttling",
+  "detail": "Send / submit / refresh buttons can't fire twice; scroll and resize handlers are throttled.",
+  "sources": [
+   "UX-08"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M162"
+ },
+ {
+  "title": "Command palette",
+  "detail": "Ctrl/⌘+K to jump to any page or action. Not for phone-first screens: mark ➖ there.",
+  "sources": [
+   "UX-03"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M163"
+ },
+ {
+  "title": "Persistent navigation",
+  "detail": "Same nav on every screen: sidebar on desktop, bottom bar on phone (thumb reach, 44 px targets).",
+  "sources": [
+   "UX-04"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M164"
+ },
+ {
+  "title": "Keyboard shortcuts",
+  "detail": "Common actions have shortcuts, listed on \"?\"; never the only way to do something.",
+  "sources": [
+   "UX-13"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M165"
+ },
+ {
+  "title": "Mobile-optimised layout",
+  "detail": "Works at 390 px light + dark: no sideways scroll, nothing covered, 16 px inputs (no zoom), safe areas. Tested by `test_tap_sweep.py`.",
+  "sources": [
+   "UX-18"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "test_form_ux.py / test_tap_sweep.py / site 404 check"
+  ],
+  "id": "M166"
+ },
+ {
+  "title": "Reusable data table",
+  "detail": "One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+  "sources": [
+   "UX-11"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M167"
+ },
+ {
+  "title": "Advanced filtering",
+  "detail": "Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+  "sources": [
+   "UX-12"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "test_form_ux.py / test_tap_sweep.py / site 404 check"
+  ],
+  "id": "M168"
+ },
+ {
+  "title": "Bulk actions",
+  "detail": "Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+  "sources": [
+   "UX-10"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M169"
+ },
+ {
+  "title": "Smart form validation",
+  "detail": "Check on blur, plain-language messages next to the field, in the user's language; Indian phone, PIN and GST formats.",
+  "sources": [
+   "UX-09"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M170"
+ },
+ {
+  "title": "Onboarding data capture",
+  "detail": "Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+  "sources": [
+   "UX-15"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M171"
+ },
+ {
+  "title": "Tier-based UI indicators",
+  "detail": "Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+  "sources": [
+   "UX-14"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M172"
+ },
+ {
+  "title": "Referral and affiliate pages",
+  "detail": "Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+  "sources": [
+   "UX-16"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M173"
+ },
+ {
+  "title": "Custom 404 page",
+  "detail": "Branded 404 with a way home and to chat; same for the extension's error page.",
+  "sources": [
+   "UX-17"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "test_form_ux.py / test_tap_sweep.py / site 404 check"
+  ],
+  "id": "M174"
+ },
+ {
+  "title": "Destructive action protection",
+  "detail": "Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+  "sources": [
+   "UX-19"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M175"
+ },
+ {
+  "title": "Graceful error recovery",
+  "detail": "Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+  "sources": [
+   "UX-20"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "world design/ux-check.md row"
+  ],
+  "id": "M176"
+ },
+ {
+  "title": "sitemap.xml",
+  "detail": "Lists every public page with its full https URL and lastmod; linked from robots.txt.",
+  "sources": [
+   "SEO-01"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M177"
+ },
+ {
+  "title": "robots.txt",
+  "detail": "Allows the site, names the sitemap, blocks only private paths (functions, previews).",
+  "sources": [
+   "SEO-02"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M178"
+ },
+ {
+  "title": "No stray noindex",
+  "detail": "Public pages never carry `noindex`; private/app pages always do.",
+  "sources": [
+   "SEO-03"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M179"
+ },
+ {
+  "title": "Canonical tag",
+  "detail": "Each page has one `<link rel=\"canonical\">` with its own full https URL.",
+  "sources": [
+   "SEO-04"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M180"
+ },
+ {
+  "title": "Meta title",
+  "detail": "30–60 characters, says what it is and for whom (\"… for Indian small businesses\").",
+  "sources": [
+   "SEO-05"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M181"
+ },
+ {
+  "title": "Meta description",
+  "detail": "70–160 characters, plain words, one clear offer; never claims more than is built.",
+  "sources": [
+   "SEO-06"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M182"
+ },
+ {
+  "title": "One H1",
+  "detail": "Exactly one `<h1>` per page.",
+  "sources": [
+   "SEO-07"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M183"
+ },
+ {
+  "title": "Heading order",
+  "detail": "No skipped levels (h2 → h4).",
+  "sources": [
+   "SEO-08"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M184"
+ },
+ {
+  "title": "Alt text",
+  "detail": "Every `<img>` has `alt` (empty `alt=\"\"` only for decoration); inline SVG icons are `aria-hidden` or titled.",
+  "sources": [
+   "SEO-09"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M185"
+ },
+ {
+  "title": "Schema markup",
+  "detail": "JSON-LD that parses: Organization + WebSite on home; Product/Offer, FAQPage, Event, LocalBusiness where true.",
+  "sources": [
+   "SEO-10"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M186"
+ },
+ {
+  "title": "Internal links",
+  "detail": "Every `#anchor` and `/path` points at something that exists.",
+  "sources": [
+   "SEO-11"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M187"
+ },
+ {
+  "title": "No broken links",
+  "detail": "External links answer (the live check); bot-blocked sites are noted, not \"fixed\".",
+  "sources": [
+   "SEO-12"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M188"
+ },
+ {
+  "title": "Compressed images",
+  "detail": "Images WebP/AVIF/PNG under 200 KB each, with width and height set; fonts self-hosted and cached.",
+  "sources": [
+   "SEO-13"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M189"
+ },
+ {
+  "title": "Core Web Vitals",
+  "detail": "Page weight small (< 300 KB HTML), no render-blocking third-party scripts; real numbers from PageSpeed when live.",
+  "sources": [
+   "SEO-14"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual (Search Console etc.)"
+  ],
+  "id": "M190"
+ },
+ {
+  "title": "Mobile layout",
+  "detail": "`viewport` meta + the 390 px tap sweep (`test_tap_sweep.py`) passes, light and dark.",
+  "sources": [
+   "SEO-15"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M191"
+ },
+ {
+  "title": "HTTPS everywhere",
+  "detail": "No `http://` links or assets; HTTPS redirect + HSTS header on the host.",
+  "sources": [
+   "SEO-16"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M192"
+ },
+ {
+  "title": "Clean URL slugs",
+  "detail": "Lowercase, hyphens, no `.html` in links we share, no query junk.",
+  "sources": [
+   "SEO-17"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual (Search Console etc.)"
+  ],
+  "id": "M193"
+ },
+ {
+  "title": "og:image",
+  "detail": "og:title, og:description, og:url, og:image (1200×630, < 300 KB) + twitter:card, so WhatsApp/LinkedIn previews look right.",
+  "sources": [
+   "SEO-18"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M194"
+ },
+ {
+  "title": "Search Console",
+  "detail": "Site verified in Google Search Console and the sitemap submitted (Akhil's Google account, laptop).",
+  "sources": [
+   "SEO-19"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual (Search Console etc.)"
+  ],
+  "id": "M195"
+ },
+ {
+  "title": "llms.txt",
+  "detail": "`/llms.txt` says in plain words what Kalpa offers, for whom, prices only if live, and links to key pages.",
+  "sources": [
+   "SEO-20"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M196"
+ },
+ {
+  "title": "Favicon",
+  "detail": "Every public page has `<link rel=\"icon\">` (Kalpa trio: `/favicon.ico` 32×32, `/favicon.svg`, `/apple-touch-icon.png` 180×180) and the file exists, so the tab, bookmarks and phone home screen show our mark. Added 19 Dec 2026 from the \"10 thi",
+  "sources": [
+   "SEO-21"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M197"
+ },
+ {
+  "title": "Fewer alignment lines",
+  "detail": "every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+  "sources": [
+   "POL-01"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "screenshot review 390 px light+dark"
+  ],
+  "id": "M198"
+ },
+ {
+  "title": "Meta tags + preview image",
+  "detail": "every public page has a title, description and a 1200 x 630 `og:image`, so a WhatsApp share shows a card, not a bare link",
+  "sources": [
+   "POL-02"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/design/polishcheck.mjs WARN `preview-image` + `test_seo.py` (SEO-CHECKS 4-6)"
+  ],
+  "id": "M199"
+ },
+ {
+  "title": "24 fps or more",
+  "detail": "motion uses CSS transitions or `requestAnimationFrame`; nothing animates by `setInterval` slower than 24 frames a second; `prefers-reduced-motion` turns it off",
+  "sources": [
+   "POL-03"
+  ],
+  "category": "motion",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/design/polishcheck.mjs WARN `low-fps`"
+  ],
+  "id": "M200"
+ },
+ {
+  "title": "All shades the same hue",
+  "detail": "a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+  "sources": [
+   "POL-04"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "screenshot review 390 px light+dark"
+  ],
+  "id": "M201"
+ },
+ {
+  "title": "Buttons on one line",
+  "detail": "a button label never wraps to two lines at 390 px; shorten the words instead of shrinking the text",
+  "sources": [
+   "POL-05"
+  ],
+  "category": "design",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "screenshot review 390 px light+dark"
+  ],
+  "id": "M202"
+ },
+ {
+  "title": "Eased gradients",
+  "detail": "gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+  "sources": [
+   "POL-06"
+  ],
+  "category": "design",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "screenshot review 390 px light+dark"
+  ],
+  "id": "M203"
+ },
+ {
+  "title": "Slashed zeros in code",
+  "detail": "`code`, `pre`, `kbd` text sets `font-variant-numeric: slashed-zero` so 0 and O never mix in IDs and codes (not on prices)",
+  "sources": [
+   "POL-07"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/design/polishcheck.mjs WARN `slashed-zero`"
+  ],
+  "id": "M204"
+ },
+ {
+  "title": "Fade overlaps as a group",
+  "detail": "when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+  "sources": [
+   "POL-08"
+  ],
+  "category": "design",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "screenshot review 390 px light+dark"
+  ],
+  "id": "M205"
+ },
+ {
+  "title": "Highlights stick out",
+  "detail": "one accent per screen, on the action that matters most; everything else stays quiet",
+  "sources": [
+   "POL-09"
+  ],
+  "category": "design",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "screenshot review 390 px light+dark"
+  ],
+  "id": "M206"
+ },
+ {
+  "title": "Use the design system",
+  "detail": "tokens, fonts and components from `00-hq/design/` only (rule 6)",
+  "sources": [
+   "POL-10"
+  ],
+  "category": "fonts",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/design/polishcheck.mjs `vibecheck.mjs` + review"
+  ],
+  "id": "M207"
+ },
+ {
+  "title": "Keep the focus ring",
+  "detail": "never remove the focus outline without a `:focus-visible` ring in its place; keyboard and switch users must see where they are",
+  "sources": [
+   "POL-11"
+  ],
+  "category": "accessibility",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/design/polishcheck.mjs FAIL `focus-ring`"
+  ],
+  "id": "M208"
+ },
+ {
+  "title": "Nothing scrolls sideways",
+  "detail": "the page never scrolls left-right at 390 px; wide tables and drawings scroll inside their own box; no `width: 100vw`",
+  "sources": [
+   "POL-12"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/design/polishcheck.mjs FAIL `sideways` + tap sweep"
+  ],
+  "id": "M209"
+ },
+ {
+  "title": "No thin small text",
+  "detail": "weights 100-300 only at 14 px and above; small text stays 400+",
+  "sources": [
+   "POL-13"
+  ],
+  "category": "design",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/design/polishcheck.mjs FAIL `thin-small-text`"
+  ],
+  "id": "M210"
+ },
+ {
+  "title": "Urgency in words",
+  "detail": "a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+  "sources": [
+   "POL-14"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "screenshot review 390 px light+dark"
+  ],
+  "id": "M211"
+ },
+ {
+  "title": "Full screens in svh",
+  "detail": "full-height screens use `100svh` (or `dvh`) after the `100vh` fallback, so phone address bars don't hide the bottom button",
+  "sources": [
+   "POL-15"
+  ],
+  "category": "design",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/design/polishcheck.mjs FAIL `vh-not-svh`"
+  ],
+  "id": "M212"
+ },
+ {
+  "title": "Tint shadows on colour",
+  "detail": "a shadow on a coloured background is a darker shade of that colour, not grey or black",
+  "sources": [
+   "POL-16"
+  ],
+  "category": "design",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "screenshot review 390 px light+dark"
+  ],
+  "id": "M213"
+ },
+ {
+  "title": "Hang the quote marks",
+  "detail": "pull quotes use `hanging-punctuation: first` (with a small negative `text-indent` fallback) so every line of text starts on one edge",
+  "sources": [
+   "POL-17"
+  ],
+  "category": "design",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/design/polishcheck.mjs WARN `hang-quotes`"
+  ],
+  "id": "M214"
+ },
+ {
+  "title": "Privacy policy",
+  "detail": "Privacy policy",
+  "sources": [
+   "L20-01"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M215"
+ },
+ {
+  "title": "Terms of service",
+  "detail": "Terms of service",
+  "sources": [
+   "L20-02"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M216"
+ },
+ {
+  "title": "Refund policy",
+  "detail": "Refund policy",
+  "sources": [
+   "L20-03"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M217"
+ },
+ {
+  "title": "Cookie policy",
+  "detail": "Cookie policy",
+  "sources": [
+   "L20-04"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M218"
+ },
+ {
+  "title": "Cookie consent banner (only if non-essential cookies/analytics are used; otherwise state \"essential cookies only\")",
+  "detail": "Cookie consent banner (only if non-essential cookies/analytics are used; otherwise state \"essential cookies only\")",
+  "sources": [
+   "L20-05"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M219"
+ },
+ {
+  "title": "Check form consents (no pre-ticked boxes; consent text next to every form that collects data)",
+  "detail": "Check form consents (no pre-ticked boxes; consent text next to every form that collects data)",
+  "sources": [
+   "L20-06"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M220"
+ },
+ {
+  "title": "Collect only needed data (DPDP Act 2023 data minimisation)",
+  "detail": "Collect only needed data (DPDP Act 2023 data minimisation)",
+  "sources": [
+   "L20-07"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M221"
+ },
+ {
+  "title": "Audit third-party SDKs/scripts (list each, what data it gets, remove unused)",
+  "detail": "Audit third-party SDKs/scripts (list each, what data it gets, remove unused)",
+  "sources": [
+   "L20-08"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M222"
+ },
+ {
+  "title": "Remove dark patterns (CCPA India Guidelines for Prevention and Regulation of Dark Patterns, 2023: no fake urgency, baske",
+  "detail": "Remove dark patterns (CCPA India Guidelines for Prevention and Regulation of Dark Patterns, 2023: no fake urgency, basket sneaking, confirm-shaming, forced action, subscription traps, drip pricing, disguised ads, nagging)",
+  "sources": [
+   "L20-09"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M223"
+ },
+ {
+  "title": "No hidden fees (final price incl. GST/fees shown before pay)",
+  "detail": "No hidden fees (final price incl. GST/fees shown before pay)",
+  "sources": [
+   "L20-10"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M224"
+ },
+ {
+  "title": "No fake reviews (only real reviews; CCPA/BIS online review standard IS 19000:2022)",
+  "detail": "No fake reviews (only real reviews; CCPA/BIS online review standard IS 19000:2022)",
+  "sources": [
+   "L20-11"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M225"
+ },
+ {
+  "title": "No unsupported claims (every claim/number has a source or is removed)",
+  "detail": "No unsupported claims (every claim/number has a source or is removed)",
+  "sources": [
+   "L20-12"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M226"
+ },
+ {
+  "title": "Alt text on every meaningful image",
+  "detail": "Alt text on every meaningful image",
+  "sources": [
+   "L20-13"
+  ],
+  "category": "accessibility",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M227"
+ },
+ {
+  "title": "Colour contrast WCAG 2.2 AA (4.5:1 text, 3:1 large text/UI)",
+  "detail": "Colour contrast WCAG 2.2 AA (4.5:1 text, 3:1 large text/UI)",
+  "sources": [
+   "L20-14"
+  ],
+  "category": "accessibility",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M228"
+ },
+ {
+  "title": "Keyboard navigation (tab order, visible focus, no traps, skip link)",
+  "detail": "Keyboard navigation (tab order, visible focus, no traps, skip link)",
+  "sources": [
+   "L20-15"
+  ],
+  "category": "accessibility",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M229"
+ },
+ {
+  "title": "Business details (name, contact email, grievance officer contact per Consumer Protection (E-Commerce) Rules 2020; NO str",
+  "detail": "Business details (name, contact email, grievance officer contact per Consumer Protection (E-Commerce) Rules 2020; NO street address of Sir's anywhere)",
+  "sources": [
+   "L20-16"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M230"
+ },
+ {
+  "title": "Age consent for kids (DPDP: verifiable parental consent for under-18 data; no tracking/targeted ads at children)",
+  "detail": "Age consent for kids (DPDP: verifiable parental consent for under-18 data; no tracking/targeted ads at children)",
+  "sources": [
+   "L20-17"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M231"
+ },
+ {
+  "title": "Unsubscribe link in every marketing email/message",
+  "detail": "Unsubscribe link in every marketing email/message",
+  "sources": [
+   "L20-18"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M232"
+ },
+ {
+  "title": "License stock images/fonts/icons (record source + licence for each asset)",
+  "detail": "License stock images/fonts/icons (record source + licence for each asset)",
+  "sources": [
+   "L20-19"
+  ],
+  "category": "fonts",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M233"
+ },
+ {
+  "title": "Data deletion option (user can request deletion; documented process + response time)",
+  "detail": "Data deletion option (user can request deletion; documented process + response time)",
+  "sources": [
+   "L20-20"
+  ],
+  "category": "privacy-data",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product",
+   "chat-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py"
+  ],
+  "id": "M234"
+ },
+ {
+  "title": "Project doc: CONSTRAINTS.md",
+  "detail": "the strict list of what may not be touched, added or done",
+  "sources": [
+   "DOC-01"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M235"
+ },
+ {
+  "title": "Project doc: ARCHITECTURE.md",
+  "detail": "map of the stack and data stores",
+  "sources": [
+   "DOC-02"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M236"
+ },
+ {
+  "title": "Project doc: DECISIONS.md",
+  "detail": "why a choice was made, not only what",
+  "sources": [
+   "DOC-03"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M237"
+ },
+ {
+  "title": "Project doc: FLOW.md",
+  "detail": "how user data moves across APIs, logins and state",
+  "sources": [
+   "DOC-04"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M238"
+ },
+ {
+  "title": "Project doc: CLAUDE.md / AGENTS.md",
+  "detail": "stack conventions and AI instructions",
+  "sources": [
+   "DOC-05"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M239"
+ },
+ {
+  "title": "Project doc: HANDOVER.md",
+  "detail": "living context so a fresh session picks up at once",
+  "sources": [
+   "DOC-06"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M240"
+ },
+ {
+  "title": "Project doc: CHECKLIST.md",
+  "detail": "hard checks before a change is approved",
+  "sources": [
+   "DOC-07"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M241"
+ },
+ {
+  "title": "Project doc: BUGS.md",
+  "detail": "running ledger of regressions, bad AI output and fixes",
+  "sources": [
+   "DOC-08"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M242"
+ },
+ {
+  "title": "Project doc: ROADMAP.md",
+  "detail": "small, scoped tasks one at a time",
+  "sources": [
+   "DOC-09"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M243"
+ },
+ {
+  "title": "Project doc: ROLLBACK.md",
+  "detail": "safe ways back when a change goes wrong",
+  "sources": [
+   "DOC-10"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M244"
+ },
+ {
+  "title": "Project doc: DEPENDENCIES.md",
+  "detail": "approved packages, so no hallucinated installs",
+  "sources": [
+   "DOC-11"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M245"
+ },
+ {
+  "title": "Project doc: DIFFS.md",
+  "detail": "audit trail of approved changes and commits",
+  "sources": [
+   "DOC-12"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M246"
+ },
+ {
+  "title": "Project doc: ENV.template.md",
+  "detail": "plain-English list of every secret and key",
+  "sources": [
+   "DOC-13"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M247"
+ },
+ {
+  "title": "Project doc: MODELS.md",
+  "detail": "which AI model does which job",
+  "sources": [
+   "DOC-14"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M248"
+ },
+ {
+  "title": "Project doc: MENTAL-MODEL.md",
+  "detail": "plain-English system logic so the owner never loses control",
+  "sources": [
+   "DOC-15"
+  ],
+  "category": "docs",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/test_project_docs.py"
+  ],
+  "id": "M249"
+ },
+ {
+  "title": "Overfitting",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-01"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M250"
+ },
+ {
+  "title": "Revenge trading",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-02"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M251"
+ },
+ {
+  "title": "Look-ahead bias",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-03"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M252"
+ },
+ {
+  "title": "FOMO entries",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-04"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M253"
+ },
+ {
+  "title": "Averaging down",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-05"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M254"
+ },
+ {
+  "title": "Over-leverage",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-06"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M255"
+ },
+ {
+  "title": "Gambler's fallacy",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-07"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M256"
+ },
+ {
+  "title": "Ignoring costs",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-08"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M257"
+ },
+ {
+  "title": "Survivorship bias",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-09"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M258"
+ },
+ {
+  "title": "No stop-loss",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-10"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M259"
+ },
+ {
+  "title": "Small samples",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-11"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M260"
+ },
+ {
+  "title": "Confirmation bias",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-12"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M261"
+ },
+ {
+  "title": "Recency bias",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-13"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M262"
+ },
+ {
+  "title": "Anchoring",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-14"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M263"
+ },
+ {
+  "title": "Sunk cost",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-15"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M264"
+ },
+ {
+  "title": "Correlation is not causation",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-16"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M265"
+ },
+ {
+  "title": "Regime blindness",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-17"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M266"
+ },
+ {
+  "title": "Data snooping",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-18"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M267"
+ },
+ {
+  "title": "All-in on one",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-19"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M268"
+ },
+ {
+  "title": "Ignoring tail risk",
+  "detail": "quant mistakes 20 (07-trading/research/reel-quant-mistakes-2026-12-19.md)",
+  "sources": [
+   "QNT-20"
+  ],
+  "category": "trading",
+  "applies_to": [
+   "trading-bot"
+  ],
+  "check": "auto",
+  "how": [
+   "07-trading/tests/test_metrics_reel_checklist.py",
+   "07-trading/tests/test_a247_gate_checklist.py"
+  ],
+  "id": "M269"
+ },
+ {
+  "title": "Terms forbid copying and scraping",
+  "detail": "anti-clone 16",
+  "sources": [
+   "ACL-12"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py (copyright)",
+   "grep terms page"
+  ],
+  "id": "M270"
+ },
+ {
+  "title": "Copyright line in the footer of every customer page",
+  "detail": "anti-clone 16",
+  "sources": [
+   "ACL-13"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/tools/launch20.py (copyright)",
+   "grep terms page"
+  ],
+  "id": "M271"
+ },
+ {
+  "title": "Dated commits on GitHub as proof of creation",
+  "detail": "anti-clone 16",
+  "sources": [
+   "ACL-14"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product"
+  ],
+  "check": "manual",
+  "how": [
+   "owner"
+  ],
+  "id": "M272"
+ },
+ {
+  "title": "Trademark decision (owner's call)",
+  "detail": "anti-clone 16",
+  "sources": [
+   "ACL-15"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product"
+  ],
+  "check": "manual",
+  "how": [
+   "owner"
+  ],
+  "id": "M273"
+ },
+ {
+  "title": "Tap/touch feedback wherever the page is touched",
+  "detail": "tap.js/tap.css on every page (owner rule, Dec 2026)",
+  "sources": [
+   "MOT-01"
+  ],
+  "category": "motion",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "scorecard tap_feedback",
+   "00-hq/design/test_tap.py"
+  ],
+  "id": "M274"
+ },
+ {
+  "title": "No animation on actions done 100+ times a day",
+  "detail": "frequency table",
+  "sources": [
+   "MOT-02"
+  ],
+  "category": "motion",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "review-animations skill"
+  ],
+  "id": "M275"
+ },
+ {
+  "title": "Ease-out for entering, ease-in for leaving; no linear UI motion",
+  "detail": "easing",
+  "sources": [
+   "MOT-03"
+  ],
+  "category": "motion",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "review-animations skill"
+  ],
+  "id": "M276"
+ },
+ {
+  "title": "UI motion 150-300 ms; nothing over 500 ms blocks the user",
+  "detail": "duration",
+  "sources": [
+   "MOT-04"
+  ],
+  "category": "motion",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "review-animations skill"
+  ],
+  "id": "M277"
+ },
+ {
+  "title": "Respect prefers-reduced-motion everywhere",
+  "detail": "reduced motion",
+  "sources": [
+   "MOT-05"
+  ],
+  "category": "motion",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "grep @media (prefers-reduced-motion) per CSS"
+  ],
+  "id": "M278"
+ },
+ {
+  "title": "Animations are interruptible (no locked UI while animating)",
+  "detail": "interruptibility",
+  "sources": [
+   "MOT-06"
+  ],
+  "category": "motion",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "review-animations skill"
+  ],
+  "id": "M279"
+ },
+ {
+  "title": "Animate only transform/opacity (no layout jank, CLS under 0.1)",
+  "detail": "physicality / CLS",
+  "sources": [
+   "MOT-07"
+  ],
+  "category": "motion",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "lighthouse cls"
+  ],
+  "id": "M280"
+ },
+ {
+  "title": "Never show the owner's street address anywhere",
+  "detail": "17 Dec 2026",
+  "sources": [
+   "OWN-01"
+  ],
+  "category": "content-brand",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "scorecard owner_address_like",
+   "launch20.py row 16"
+  ],
+  "id": "M281"
+ },
+ {
+  "title": "Never show the code repository link publicly",
+  "detail": "22 Dec 2026",
+  "sources": [
+   "OWN-02"
+  ],
+  "category": "content-brand",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "scorecard owner_repo_link",
+   "gate grep"
+  ],
+  "id": "M282"
+ },
+ {
+  "title": "Client pages carry only what a client needs (no agents, models, build status)",
+  "detail": "Nov 2026",
+  "sources": [
+   "OWN-03"
+  ],
+  "category": "content-brand",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product"
+  ],
+  "check": "auto",
+  "how": [
+   "scorecard internal_words"
+  ],
+  "id": "M283"
+ },
+ {
+  "title": "Built for the whole world: global prices/currencies, not India-only",
+  "detail": "22 Dec 2026",
+  "sources": [
+   "OWN-04"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product"
+  ],
+  "check": "manual",
+  "how": [
+   "region.js / pricing review"
+  ],
+  "id": "M284"
+ },
+ {
+  "title": "Payments: Razorpay (India) + PayPal (abroad), live keys only in env",
+  "detail": "18 Dec 2026",
+  "sources": [
+   "OWN-05"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "digital-product"
+  ],
+  "check": "manual",
+  "how": [
+   "PAYMENTS.md review"
+  ],
+  "id": "M285"
+ },
+ {
+  "title": "Tested like a real customer on a phone, 390 px light and dark",
+  "detail": "Nov 2026",
+  "sources": [
+   "OWN-06"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "ui-audit.yml",
+   "site-scorecard.yml"
+  ],
+  "id": "M286"
+ },
+ {
+  "title": "Shown to the owner before going live or demoed",
+  "detail": "Nov 2026",
+  "sources": [
+   "OWN-07"
+  ],
+  "category": "content-brand",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system",
+   "digital-product",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "owner"
+  ],
+  "id": "M287"
+ },
+ {
+  "title": "Free tools and free models only; agents use the best free model per task",
+  "detail": "Dec 2026",
+  "sources": [
+   "OWN-08"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "agent-system",
+   "chat-bot"
+  ],
+  "check": "manual",
+  "how": [
+   "MODELS.md review"
+  ],
+  "id": "M288"
+ },
+ {
+  "title": "Kalpa design system: tokens.css, approved fonts and palette only",
+  "detail": "CLAUDE.md rule 6",
+  "sources": [
+   "OWN-09"
+  ],
+  "category": "fonts",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "vibecheck.test.mjs",
+   "scorecard font families"
+  ],
+  "id": "M289"
+ },
+ {
+  "title": "Every claim and number on a page has a source",
+  "detail": "data rule, Nov 2026",
+  "sources": [
+   "OWN-10"
+  ],
+  "category": "legal-launch",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app",
+   "digital-product"
+  ],
+  "check": "manual",
+  "how": [
+   "facts-audit.yml"
+  ],
+  "id": "M290"
+ },
+ {
+  "title": "Exam syllabus checked against the latest official notice + expert sources",
+  "detail": "Dec 2026",
+  "sources": [
+   "OWN-11"
+  ],
+  "category": "ops-reliability",
+  "applies_to": [
+   "digital-product"
+  ],
+  "check": "auto",
+  "how": [
+   "kit-factcheck.yml"
+  ],
+  "id": "M291"
+ }
+]

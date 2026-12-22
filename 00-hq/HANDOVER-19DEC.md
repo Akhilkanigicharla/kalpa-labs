@@ -35,7 +35,7 @@ Left to do (no Claude needed unless something fails):
 
 ## AI Chat Vault
 
-Full handover: `04-extensions/chat-vault/HANDOVER.md`. Feature plan: `04-extensions/chat-vault/PLAN.md`. Research: `04-extensions/research/next-extensions-2026-12-19.md`. Branch `research/next-extensions-2026-12-19`, draft PR 143 (not merged). Core code (site readers, importers, search, export, encryption, Pro off) is written but not yet compiled or tested; next: vault screens, side panel, icons, tests, then Akhil's go.
+Full handover: `04-extensions/chat-vault/HANDOVER.md`. Feature plan: `04-extensions/chat-vault/PLAN.md`. Research: `04-extensions/research/next-extensions-2026-12-19.md`. Branch `research/next-extensions-2026-12-19`, draft PR 143 (not merged). **Update 22 Dec 2026:** built end to end: vault screens, side panel, icons, 31 unit tests and a real-Chrome customer test on GitHub (44 checks pass; screenshots on branch `shots/chat-vault`); Pro prices in the site catalog, off sale. The tables below are the 19 Dec snapshot; current status is section 2 of `04-extensions/chat-vault/HANDOVER.md`. Left for Akhil: final name, a `/chat-vault/` page with the store privacy policy, his go for sale and store upload, PayPal keys.
 
 Akhil picked AI Chat Vault on 19 Dec 2026 ("focus on this … include all the best features … build it money worthable"). Claude usage ran low mid-build, so this file says exactly what exists, what is left, and in what order. **Nothing is on the Chrome Web Store, nothing is public, payments are off** (root CLAUDE.md rule 9).
 

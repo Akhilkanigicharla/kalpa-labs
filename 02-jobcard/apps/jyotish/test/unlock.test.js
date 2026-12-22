@@ -86,8 +86,8 @@ test('restore sends only the payment ID and saves the signed receipt', async () 
 test('the app asks the server only through src/unlock.js and passes its answer to kitUnlocked', () => {
   const app = fs.readFileSync(path.join(__dirname, '../src/app.js'), 'utf8');
   assert.match(app, /K\.kitUnlocked\(store\.get\(U\.KEY\), kitCheck\.paid === true\)/);
-  assert.match(app, /U\.check\(localStorage\)/);
-  assert.match(app, /if \(!U\.readStored\(localStorage\)\)/);
+  assert.match(app, /U\.check\(LS\)/);
+  assert.match(app, /if \(!U\.readStored\(LS\)\)/);
   const html = fs.readFileSync(path.join(__dirname, '../index.html'), 'utf8');
   assert.ok(html.indexOf('src/unlock.js') > 0 && html.indexOf('src/unlock.js') < html.indexOf('src/app.js'));
   // every reason the check or restore can give has words in all three languages

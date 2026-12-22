@@ -163,12 +163,13 @@
   /* ---------- naming kit (₹199, sold on the Kalpa site's pay page; the receipt is kept in this browser) ---------- */
   // The kit opens only with the Kalpa server's yes (POST /apps/api/unlock via src/unlock.js). A receipt typed by hand gets nothing.
   // The check runs once per page load, only when a receipt is stored, and sends only that receipt.
+  const LS = (() => { try { return window.localStorage; } catch { return null; } })(); // null when the browser blocks storage
   let kitCheck = null; // null: not asked yet; 'busy'; or the answer {paid, why}
   function askServer() {
     if (kitCheck === 'busy') return;
-    if (!U.readStored(localStorage)) { kitCheck = { paid: false, why: 'none' }; return; }
+    if (!U.readStored(LS)) { kitCheck = { paid: false, why: 'none' }; return; }
     kitCheck = 'busy';
-    U.check(localStorage).then((r) => { kitCheck = r; }, () => { kitCheck = { paid: false, why: 'offline' }; })
+    U.check(LS).then((r) => { kitCheck = r; }, () => { kitCheck = { paid: false, why: 'offline' }; })
       .then(() => { if (!$('view-kit').hidden) renderKit(); });
   }
   const WHY = { offline: 'kitR_offline', storage: 'kitR_storage', pending: 'kitR_pending', refunded: 'kitR_refunded', off: 'kitR_off',
@@ -191,7 +192,7 @@
       e.preventDefault();
       if (!U.PID.test(inp.value.trim())) { msg.className = 'err'; msg.textContent = whyText('badId'); inp.focus(); return; }
       btn.disabled = true; msg.className = 'muted'; msg.replaceChildren(h('span', { class: 'skel', 'aria-hidden': 'true' }), ' ', t('kitChecking'));
-      U.restore(localStorage, inp.value).then((r) => {
+      U.restore(LS, inp.value).then((r) => {
         btn.disabled = false;
         if (r.ok) { kitCheck = null; renderKit(); return; }
         msg.className = 'err'; msg.textContent = whyText(r.why);

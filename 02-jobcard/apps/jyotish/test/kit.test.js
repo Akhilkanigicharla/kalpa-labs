@@ -80,7 +80,7 @@ test('names checked against open sources: valid rows, a source on each, no overl
     assert.ok(/^[ఀ-౿]+$/.test(r.te), r.en);
     assert.ok(r.g === 'm' || r.g === 'f', r.en);
     assert.ok(r.meaning.length > 2 && r.meaning.length <= 90, r.en);
-    assert.match(r.src, /wikidata:L\d+/, r.en + ' meaning has a Wikidata lexeme source');
+    assert.match(r.src, /wikidata:(L\d+|Q\d+-P138-Q\d+)/, r.en + ' meaning has a Wikidata source');
     assert.ok(!seen.has(r.en), 'duplicate ' + r.en);
     seen.add(r.en);
   }

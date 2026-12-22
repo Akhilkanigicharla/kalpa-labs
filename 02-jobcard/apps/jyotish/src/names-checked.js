@@ -9,6 +9,10 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
   return [
+    { en: 'Anand', hi: 'आनन्द', te: 'ఆనంద్', g: 'm', meaning: 'happiness, joy', src: 'vishnu-sahasranama:526 wikidata:L1323962 wikidata:Q20000094 wikidata:Q23457534' },
+    { en: 'Anant', hi: 'अनन्त', te: 'అనంత్', g: 'm', meaning: 'infinite', src: 'vishnu-sahasranama:659 vishnu-sahasranama:886 wikidata:L692075 wikidata:Q50280901' },
     { en: 'Prithu', hi: 'पृथु', te: 'పృథు', g: 'm', meaning: 'wide, broad', src: 'vishnu-sahasranama:410 wikidata:L1576765 wikidata:Q2568475' },
+    { en: 'Sundar', hi: 'सुन्दर', te: 'సుందర్', g: 'm', meaning: 'beautiful', src: 'vishnu-sahasranama:791 wikidata:L1576627 wikidata:Q21079821 wikidata:Q7639205' },
+    { en: 'Vishnu', hi: 'विष्णु', te: 'విష్ణు', g: 'm', meaning: 'Vishnu, the Hindu deity', src: 'vishnu-sahasranama:2 vishnu-sahasranama:258 vishnu-sahasranama:657 wikidata:L579886' },
   ];
 });

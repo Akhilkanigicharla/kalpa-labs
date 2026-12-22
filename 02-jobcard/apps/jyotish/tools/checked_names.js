@@ -15,23 +15,29 @@
      English      the same spelling in 2+ publishers (Wikidata en label, Aksharantar pair, Sahasranama roman)
      gender       m or f from 2+ publishers (Wikidata given-name class or the sex of 3+ people with 80%+ one way, Sahasranama
                   names are male epithets, Wiktionary "male/female given name"); no publisher may say the other gender
-     meaning      the printed line is a Wikidata lexeme gloss (CC0) of exactly this word, and the Sahasranama meaning or a
-                  Wiktionary gloss of the same word shares a content word with it; glosses about death, demons, weapons and
+     meaning      the printed line is a Wikidata lexeme gloss (CC0) of exactly this word, or "named after X, <description>"
+                  from the given-name item's P138 (CC0), and the Sahasranama meaning or a Wiktionary gloss of the same word
+                  shares a content word with it (the name's own spelling does not count); glosses about death, demons, weapons and
                   the like are dropped (names-datasets-2026-12-12.md section 4)
    It must also be a personal name somewhere (a Wikidata given-name item, people bearing it, a Sahasranama name, or a
    Wiktionary given name): a dictionary word alone is not a name.
    Output: src/names-checked.js (app + kit), research/name-checks-<date>.csv (evidence per row, for the native-speaker and
    priest review), coverage table on stdout. Nothing is made up: a field with one source fails the row.
-   Usage: node tools/checked_names.js DIR_WITH_INPUTS [YYYY-MM-DD] > research/name-coverage-<date>.txt */
+   Usage: node tools/checked_names.js DIR_WITH_INPUTS [YYYY-MM-DD] > research/name-coverage-<date>.txt
+   Rebuild today's list from the committed snapshot:
+     node tools/checked_names.js research/name-evidence-2026-12-22 2026-12-22 > research/name-coverage-2026-12-22.txt
+   Fresh data: run the names-candidates workflow (GitHub Actions), then use the files on branch data/names-candidates. */
 'use strict';
 const fs = require('fs'), path = require('path');
 const J = require('../src/core.js'), D = require('../src/data.js');
 const CURATED = require('../src/names.js');
 
 const DIR = process.argv[2] || '.', DAY = process.argv[3] || new Date().toISOString().slice(0, 10);
-const doc = JSON.parse(fs.readFileSync(path.join(DIR, 'wikidata-names.json'), 'utf8'));
-const sahFile = path.join(DIR, 'vishnu-sahasranama.jsonl');
-const SAH = fs.existsSync(sahFile) ? fs.readFileSync(sahFile, 'utf8').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l)) : [];
+// Plain files from the data branch, or the gzipped snapshot kept in research/name-evidence-<date>/.
+const readIn = (name) => { const f = path.join(DIR, name); if (fs.existsSync(f)) return fs.readFileSync(f, 'utf8');
+  if (fs.existsSync(f + '.gz')) return require('zlib').gunzipSync(fs.readFileSync(f + '.gz')).toString('utf8'); return null; };
+const doc = JSON.parse(readIn('wikidata-names.json'));
+const SAH = (readIn('vishnu-sahasranama.jsonl') || '').split('\n').filter((l) => l.trim()).map((l) => JSON.parse(l));
 
 const DEV = /^[\u0900-\u097F]+$/, TEL = /^[\u0C00-\u0C7F]+$/;
 const first = (s) => String(s || '').trim().split(/\s+/)[0];
@@ -48,7 +54,8 @@ const STOP = new Set('the one who and of with a an he she is in to all his her t
 const BAD = /\b(death|dead|die|kill|slay|destroy|destruct|demon|asura|poison|invisib|disease|sin|fear|enemy|enemies|war|weapon|anger|angry|grief|sorrow|corpse|cremat|dissolution|consum|terrible|fierce|cruel|curse|blind|evil|thief|ghost|violence|wound)/i;
 const stem = (w) => w.replace(/(ies)$/, 'y').replace(/(es|s)$/, '');
 const words = (s) => new Set(String(s || '').toLowerCase().match(/[a-z]{3,}/g)?.filter((w) => !STOP.has(w)).map(stem) || []);
-const shares = (a, b) => { const x = words(a); for (const w of words(b)) if (x.has(w)) return true; return false; };
+// Two texts agree when they share a content word other than the name itself (a gloss naming the word proves nothing).
+const shares = (a, b, skip) => { const x = words(a); for (const w of words(b)) if (x.has(w) && !(skip && skip.has(w))) return true; return false; };
 
 /* ---------- index the evidence by word ---------- */
 const ev = new Map(); // devKey -> evidence
@@ -64,7 +71,8 @@ for (const r of [...(doc.rows || []), ...(doc.given || [])]) {
 const gnEn = doc.people_gn_en || {};
 for (const [q, en] of Object.entries(gnEn)) if (!gnById.has(q)) gnById.set(q, { qid: q, type: '', en, te: '', hi: '' });
 // people: Telugu spellings and sex by given name
-const peopleTe = new Map(), sex = new Map();
+const peopleTe = new Map(), sex = new Map(), namedAfter = new Map();
+for (const na of doc.named_after || []) { if (!namedAfter.has(na.gn)) namedAfter.set(na.gn, []); namedAfter.get(na.gn).push(na); }
 for (const p of doc.people_te || []) { const t = first(p.te); if (TEL.test(t)) addTo(peopleTe, p.gn, t); }
 for (const s of doc.people_sex || []) { const o = sex.get(s.gn) || { m: 0, f: 0 }; o[s.sex] += s.n; sex.set(s.gn, o); }
 for (const [q, r] of gnById) {
@@ -79,6 +87,8 @@ for (const [q, r] of gnById) {
     const s = sex.get(q), n = s ? s.m + s.f : 0;
     const g = r.type === 'm' || r.type === 'f' ? r.type : (n >= 3 && s.m / n >= 0.8 ? 'm' : n >= 3 && s.f / n >= 0.8 ? 'f' : '');
     if (g) addTo(e.g, g, 'wikidata');
+    for (const na of namedAfter.get(q) || []) if (!BAD.test(na.desc + ' ' + na.label))
+      e.gloss.push({ text: `named after ${na.label}${na.desc ? ', ' + na.desc : ''}`, ref: 'wikidata:' + q + '-P138-' + na.target });
     if (s && n >= 3 && r.type && r.type !== 'u' && ((r.type === 'm' && s.f / n >= 0.5) || (r.type === 'f' && s.m / n >= 0.5))) addTo(e.g, 'conflict', 'wikidata');
   }
 }
@@ -125,30 +135,41 @@ for (const w of doc.wiktionary_confirm_only || []) {
 const pubs = (set) => new Set([...set].map((x) => x.split(':')[0]));
 const best = (m) => [...m.entries()].map(([k, s]) => [k, s]).sort((a, b) => b[1].size - a[1].size || a[0].localeCompare(b[0]))[0];
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+
 const curatedEn = new Set(CURATED.map((r) => r.en.toLowerCase())), curatedDev = new Set(CURATED.map((r) => devKey(r.hi)));
-const out = [], why = {};
+const out = [], why = {}, near = [];
 const fail = (k) => { why[k] = (why[k] || 0) + 1; };
 for (const [k, e] of ev) {
   if (!e.isName.size) { fail('not a name in any source'); continue; }
   const devs = [...e.dev].map((x) => x.split(':').slice(1).join(':')).filter((d) => devKey(d) === k);
   const dev = devs.sort((a, b) => b.length - a.length)[0];
   if (!dev || pubs(e.dev).size < 2) { fail('Devanagari in < 2 publishers'); continue; }
-  const teBest = [...e.te.entries()].filter(([t]) => devOfTe(t) === k).sort((a, b) => b[1].size - a[1].size)[0];
-  if (!teBest || teBest[1].size < 2) { fail('Telugu in < 2 publishers'); continue; }
   const enBest = best(e.en);
   if (!enBest || enBest[1].size < 2 || !/^[a-z]{2,}$/.test(enBest[0])) { fail('English spelling in < 2 publishers'); continue; }
+  // The Telugu spelling must end the way the English one does: a final consonant takes a virama (Anand: ఆనంద్, not ఆనంద).
+  const endsCons = !/[aeiouy]$/.test(enBest[0]);
+  const teBest = [...e.te.entries()].filter(([t]) => devOfTe(t) === k && /్$/.test(t) === endsCons).sort((a, b) => b[1].size - a[1].size)[0];
+  if (!teBest || teBest[1].size < 2) { fail('Telugu in < 2 publishers'); continue; }
   if (e.g.has('conflict') || (e.g.has('m') && e.g.has('f'))) { fail('gender sources disagree'); continue; }
   const g = e.g.has('m') ? 'm' : e.g.has('f') ? 'f' : '';
   if (!g || e.g.get(g).size < 2) { fail('gender in < 2 publishers'); continue; }
-  const gloss = e.gloss.find((x) => !BAD.test(x.text) && (e.sah.some((s) => shares(x.text, s)) || e.confirm.some((c) => shares(x.text, c))));
-  if (!gloss) { fail(e.gloss.length ? 'meaning not confirmed by a second publisher' : 'no reusable meaning (no Wikidata lexeme gloss)'); continue; }
+  const own = new Set([...e.en.keys()].map(stem));
+  const nearRow = () => ({ en: cap(enBest[0]), hi: dev, te: teBest[0], g, src: [...e.refs].sort().slice(0, 4).join(' '),
+    lexeme: e.gloss.filter((x) => !BAD.test(x.text)).map((x) => x.text).slice(0, 2).join(' / '), wiktionary_sense: e.confirm.length ? 'yes' : 'no',
+    ev: { dev: [...pubs(e.dev)].join('+'), te: [...teBest[1]].join('+'), en: [...enBest[1]].join('+'), g: [...e.g.get(g)].join('+') } });
+  const gloss = e.gloss.find((x) => !BAD.test(x.text) && (e.sah.some((s) => shares(x.text, s, own)) || e.confirm.some((c) => shares(x.text, c, own))));
+  if (!gloss) {
+    fail(e.gloss.length ? 'meaning not confirmed by a second publisher' : 'no reusable meaning (no Wikidata lexeme gloss)');
+    if (!curatedEn.has(enBest[0]) && !curatedDev.has(k) && !e.sah.some((x) => BAD.test(x))) near.push(nearRow());
+    continue;
+  }
   if (e.gloss.some((x) => BAD.test(x.text)) || e.sah.some((s) => BAD.test(s))) { fail('meaning not suitable for a baby name'); continue; }
   const en = cap(enBest[0]);
   if (curatedEn.has(en.toLowerCase()) || curatedDev.has(k)) { fail('already in the curated list'); continue; }
-  const meaning = gloss.text.replace(/\s+/g, ' ').replace(/[.;:,\s]+$/, '').slice(0, 90);
+  const meaning = gloss.text.replace(/\bhindu\b/g, 'Hindu').replace(/\s+/g, ' ').slice(0, 90).replace(/[.;:, ]{1,9}$/, '');
   out.push({ en, hi: dev, te: teBest[0], g, meaning, src: [...new Set([...e.refs, gloss.ref])].sort().slice(0, 4).join(' '),
     ev: { dev: [...pubs(e.dev)].join('+'), te: [...teBest[1]].join('+'), en: [...enBest[1]].join('+'), g: [...e.g.get(g)].join('+'),
-      meaning: gloss.ref.split(':')[0] + '+' + (e.sah.some((s) => shares(gloss.text, s)) ? 'sahasranama' : 'wiktionary') } });
+      meaning: gloss.ref.split(':')[0] + '+' + (e.sah.some((s) => shares(gloss.text, s, own)) ? 'sahasranama' : 'wiktionary') } });
 }
 // One row per English spelling (keep the one with more evidence), stable order.
 const byEn = new Map();
@@ -179,13 +200,37 @@ const head = ['english', 'devanagari', 'telugu', 'gender', 'meaning', 'sources',
 fs.writeFileSync(path.join(__dirname, '..', 'research', `name-checks-${DAY}.csv`), '\ufeff' + [head.join(',')].concat(rows.map((r) =>
   [r.en, r.hi, r.te, r.g, r.meaning, r.src, r.ev.dev, r.ev.te, r.ev.en, r.ev.g, r.ev.meaning, '', '', '', ''].map(q).join(','))).join('\n') + '\n');
 
+// Names whose spelling, transliteration and gender already agree across two publishers but that have no reusable meaning:
+// the best next rows for the native speaker and the priest, who write and sign the meaning (names-datasets section 4).
+const nearByEn = new Map();
+for (const r of near.sort((a, b) => a.en.localeCompare(b.en))) if (!nearByEn.has(r.en) && !byEn.has(r.en)) nearByEn.set(r.en, r);
+const nearRows = [...nearByEn.values()];
+const nhead = ['english', 'devanagari', 'telugu', 'gender', 'fits_pada', 'sources', 'devanagari_from', 'telugu_from', 'english_from', 'gender_from',
+  'wikidata_gloss_hint_cc0', 'wiktionary_has_sense', 'meaning_by_kalpa', 'native_speaker_ok_Y_N', 'priest_ok_Y_N', 'reviewer', 'date'];
+const padaOf = (dev) => { const key = J.syllableKey(dev), hits = []; D.NAKSHATRAS.forEach((nk, i) => nk.ak.forEach((a, p) => { if (J.syllableKey(a) === key) hits.push(nk.en + '-' + (p + 1)); })); return hits.join(' '); };
+fs.writeFileSync(path.join(__dirname, '..', 'research', `name-review-next-${DAY}.csv`), '\ufeff' + [nhead.join(',')].concat(nearRows.map((r) =>
+  [r.en, r.hi, r.te, r.g, padaOf(r.hi), r.src, r.ev.dev, r.ev.te, r.ev.en, r.ev.g, r.lexeme, r.wiktionary_sense, '', '', '', '', ''].map(q).join(','))).join('\n') + '\n');
+
 const all = CURATED.concat(rows);
 const K = require('../src/kit.js');
 const before = K.coverage(J, D, CURATED), after = K.coverage(J, D, all);
 console.log(`two-source checked names ${DAY}: ${rows.length} new (curated list: ${CURATED.length})`);
 console.log('evidence words looked at:', ev.size, ' rejected by first failing rule:', JSON.stringify(why));
 console.log('coverage, curated only (ready/thin/none of 108):', JSON.stringify(before), '  with checked names:', JSON.stringify(after));
+const ifReviewed = K.coverage(J, D, all.concat(nearRows.map((r) => ({ ...r, meaning: 'pending review' }))));
+console.log(`review queue: ${nearRows.length} names agree on spelling, transliteration and gender in 2+ publishers but lack a reusable meaning (research/name-review-next-${DAY}.csv); if reviewers approve all of them:`, JSON.stringify(ifReviewed));
 for (const nk of D.NAKSHATRAS) nk.ak.forEach((a, p) => {
   const now = J.suggestNames(CURATED, a, {}).length, both = J.suggestNames(all, a, {}).length;
   console.log(`${(nk.en || '').padEnd(17)} ${p + 1} ${nk.ro[p].padEnd(16)} curated ${String(now).padStart(2)}  + checked ${String(both - now).padStart(3)}  = ${String(both).padStart(3)}${both >= K.MIN_NAMES ? '  ready' : ''}`);
 });
+
+// The curated list against the same evidence (report only; the curated names stay as the app's existing list).
+let cTe = 0, cEn = 0, cDev = 0, cMean = 0, cAll = 0;
+for (const r of CURATED) {
+  const e = ev.get(devKey(r.hi)); if (!e) continue;
+  const te = J.teluguName(r), tePub = e.te.get(te), enPub = e.en.get(r.en.toLowerCase());
+  const okDev = pubs(e.dev).size >= 1, okTe = !!tePub && tePub.size >= 1, okEn = !!enPub && enPub.size >= 1;
+  const okMean = e.gloss.some((x) => shares(x.text, r.meaning)) || e.sah.some((x) => shares(x, r.meaning)) || e.confirm.some((x) => shares(x, r.meaning));
+  cDev += okDev; cTe += okTe; cEn += okEn; cMean += okMean; cAll += okDev && okTe && okEn && okMean;
+}
+console.log(`curated list (${CURATED.length}) seen in at least one open source: Devanagari ${cDev}, Telugu spelling ${cTe}, English spelling ${cEn}, meaning sense ${cMean}, all four ${cAll}`);

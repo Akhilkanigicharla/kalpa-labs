@@ -20,6 +20,7 @@ Started 22 Dec 2026 (Akhil's "20 things so your app isn't exposed at launch" ree
 | App icons (`icon.svg`, `icon-192.png`, `icon-512.png`) | Bhasha Kids, Jyotish, Photo Studio, PinVeil, Kalpa QR | Drawn for Kalpa Labs | Owned by Kalpa Labs |
 | Inline line icons in pages | every page | Drawn for us, or copied from Phosphor Icons | Ours / MIT (Phosphor) |
 | Map Story demo videos and posters (`map-story/media/*.mp4`, `*.jpg`) | `/map-story/` | Rendered by our own Map Story renderer from Natural Earth map data with Noto fonts | Natural Earth: public domain; Noto: OFL; render owned by Kalpa Labs |
+| Chart Story demo videos and posters (`map-story/media/chart-*.mp4`, `chart-*.jpg`) | `/map-story/#chart` | Rendered by our own Chart Story renderer from World Bank WDI data with Noto fonts; data credited on screen | World Bank WDI: CC BY 4.0; Noto: OFL; render owned by Kalpa Labs |
 
 ## Rules
 - No stock photos, no pictures found on the web, no logos of other companies (trademarks) except where a payment

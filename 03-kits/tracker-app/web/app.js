@@ -20,7 +20,8 @@
     party: 'M4 20l4-12 8 8-12 4zM14 4l1 2M19 9l2-1M17 3l-1 3M20 13l-3-1',
     book: 'M4 5a2 2 0 0 1 2-2h5v17H6a2 2 0 0 0-2 2V5zM20 5a2 2 0 0 0-2-2h-5v17h5a2 2 0 0 1 2 2V5z',
     back: 'M15 18l-6-6 6-6',
-    bell: 'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4'
+    bell: 'M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21h4',
+    close: 'M6 6l12 12M18 6L6 18'
   };
 
   // ---------- tiny DOM helpers (textContent only) ----------
@@ -49,6 +50,10 @@
   function day() { return KT.iso(new Date()); }
   function fmtDate(s) {
     try { return KT.isIso(s) ? new Date(s + 'T00:00:00').toLocaleDateString(S.lang === 'en' ? 'en-IN' : S.lang + '-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : s; }
+    catch (e) { return s; }
+  }
+  function fmtDay(s) {   // "Mon, 28 Dec": the weekday matters when choosing a start day
+    try { return new Date(s + 'T00:00:00').toLocaleDateString(S.lang === 'en' ? 'en-IN' : S.lang + '-IN', { weekday: 'short', day: 'numeric', month: 'short' }); }
     catch (e) { return s; }
   }
   function name(x) { return x && (S.lang !== 'en' && x[S.lang] ? x[S.lang] : x.en); }
@@ -235,6 +240,7 @@
     var p = KT.plan(K(), S, day()), out = [], k = (kit.plan.revision || []).length;
     function line(text, warn) { out.push(h('p', { class: warn ? 'stretch' : 'muted small', role: warn ? 'note' : null }, warn ? [svg('alert'), h('span', { text: text })] : [text])); }
     if (!p.left || !p.perDay) return out;
+    if (p.start > day()) line(t('plan_begins', { date: fmtDay(p.start) }));
     line(p.tight ? t('load_fit', { n: p.perDay }) : p.depth > 1 ? t('plan_deep', { q: p.depth, n: p.perDay }) : t('load_sub', { n: p.perDay }));
     if (p.revs >= 1) line(t('plan_revs', { k: k, n: p.revs }));
     if (p.revLate) line(t('plan_rev_late'), true);
@@ -255,6 +261,9 @@
       h('ul', { class: 'papers-list' }, kit.papers.map(function (pp) { return h('li', { text: name(pp) }); })),   // name every paper, e.g. Paper II (Classes VI to VIII)
       h('button', { type: 'button', class: 'btn primary wide', text: t('pick_btn'), on: { click: papersDialog } })]));
     if (pl.unfit) out.appendChild(h('p', { class: 'stretch', role: 'note' }, [svg('alert'), h('span', { text: t('plan_unfit', { n: pl.perDay, x: pl.unfit, date: fmtDate(pl.date) }) })]));
+    if (plan.waiting) out.appendChild(h('section', { class: 'card stack' }, [h('b', { text: t('wait_title', { date: fmtDay(plan.waiting) }) }), h('p', { class: 'muted', text: t('wait_sub') }),
+      h('button', { type: 'button', class: 'btn wide', text: t('wait_now'), on: { click: function () { S.begin = ''; save(); render(); } } })]));
+    var gs = gettingStarted(plan); if (gs) out.appendChild(gs);
     out.appendChild(h('button', { type: 'button', class: 'btn wide know', on: { click: function () { go('guide'); } } }, [svg('book'), h('span', { text: t('guide_title') + ': ' + t('guide_sub') }), svg('chev', 'go')]));
     out.appendChild(timerCard(plan));
     var due = KT.mistakesDue(S, d);
@@ -266,7 +275,7 @@
       if (due.length > 5) out.appendChild(h('p', { class: 'muted small', text: t('later', { n: due.length - 5 }) }));
     }
     out.appendChild(h('div', { class: 'h' }, [h('h2', { text: t('today_title') }), plan.left ? h('span', { class: 'num', text: t('left', { n: plan.left }) }) : null]));
-    if (!plan.left) {
+    if (!plan.left && !plan.waiting) {
       out.appendChild(h('div', { class: 'card empty' }, [svg('party'), h('b', { text: plan.finished ? t('finished') : t('all_done') }),
         h('p', { class: 'muted', text: plan.finished ? t('finished_sub') : t('all_done_sub') })]));
     }
@@ -289,6 +298,28 @@
       h('button', { type: 'button', class: 'btn wide', on: { click: function () { mistakeForm(''); } } }, [svg('plus'), t('mis_add')]),
       methodCard((KT.daysBetween('2026-01-01', d) % METHODS + METHODS) % METHODS + 1, true)]));
     return out;
+  }
+
+  // "Getting started" (endowed progress): real steps only, each ticked from what the app knows has happened (KT.setupSteps).
+  // It goes away once every step is done, or when the student closes it.
+  function gettingStarted(plan) {
+    var g = KT.setupSteps(K(), S);
+    if (g.all || S.gsOff) return null;
+    var next = plan.tasks.filter(function (x) { return !x.done; })[0];
+    var act = { cal: function () { go('more'); var f = document.getElementById('f-remind'); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center' }); } },
+      first: next ? function () { var b = app.querySelector('.task:not(.done)'); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'center' }); } } : null };
+    var rows = g.steps.map(function (x) {
+      var txt = t('gs_' + x.k, { n: x.n }), kids = [h('span', { class: 'dot' }, x.done ? [svg('check')] : []), h('span', { class: 'gs-t', text: txt }),
+        h('span', { class: 'sr', text: ' · ' + t(x.done ? 'gs_yes' : 'gs_no') })];
+      if (!x.done && act[x.k]) kids.push(h('button', { type: 'button', class: 'btn', 'aria-label': t('gs_do') + ': ' + txt, text: t('gs_do'), on: { click: act[x.k] } }));
+      return h('li', { class: x.done ? 'ok' : '' }, kids);
+    });
+    var bar = h('i'); bar.style.width = Math.round(100 * g.done / g.steps.length) + '%';   // CSSOM, not a style attribute (CSP)
+    return h('section', { class: 'card stack gs', 'aria-labelledby': 'gs-h' }, [h('div', { class: 'gs-head' }, [h('h2', { id: 'gs-h', text: t('gs_title') }),
+      h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('gs_hide'), on: { click: function () { S.gsOff = true; save(); render(); } } }, [svg('close')])]),
+      h('div', { class: 'gs-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(g.steps.length), 'aria-valuenow': String(g.done), 'aria-label': t('gs_count', { a: g.done, b: g.steps.length }) },
+        [bar]),
+      h('p', { class: 'muted small num', text: t('gs_count', { a: g.done, b: g.steps.length }) }), h('ol', {}, rows)]);
   }
 
   // ---------- Mistake notebook: a wrong answer comes back after 1, 3 and 7 days; you answer from memory, then check ----------
@@ -509,7 +540,7 @@
       if ((S.skipSub || []).indexOf(s.i) >= 0) { out.appendChild(h('p', { class: 'muted small subj-off', text: name(sj) + ' · ' + t('pick_off') })); return; }
       var det = h('details', { class: 'subj' });
       det.appendChild(h('summary', {}, [ring(s.pctDone, 56, s.pctDone + '%'), h('span', { class: 'tb' }, [h('b', { text: name(kit.subjects[s.i]) }),
-        h('span', { class: 'muted small num', text: (sj.m ? t('marks_n', { m: sj.m }) + ' · ' : '') + t('prog_sub', { d: s.done, a: s.started, b: s.total }) })]), svg('chev', 'chev')]));
+        h('span', { class: 'muted small num', text: (sj.m ? t('marks_n', { m: sj.m }) + ' · ' : '') + t('prog_sub', { d: s.done, a: s.started, b: s.total }) }), badge(s)]), svg('chev', 'chev')]));
       det.addEventListener('toggle', function () { if (det.open && det.children.length === 1) topicsInto(det, s.i); }, { once: false });
       out.appendChild(det);
     });
@@ -529,9 +560,16 @@
     });
   }
   function refreshSummary(det, sub) {
-    var s = KT.subjects(K(), S)[sub], old = det.querySelector('summary .ring');
+    var s = KT.subjects(K(), S)[sub], old = det.querySelector('summary .ring'), sj = kit.subjects[sub];
     old.parentNode.replaceChild(ring(s.pctDone, 56, s.pctDone + '%'), old);
-    det.querySelector('summary .small').textContent = t('prog_sub', { d: s.done, a: s.started, b: s.total });
+    det.querySelector('summary .small').textContent = (sj.m ? t('marks_n', { m: sj.m }) + ' · ' : '') + t('prog_sub', { d: s.done, a: s.started, b: s.total });
+    var b = det.querySelector('summary .badge'), nb = badge(s);
+    if (b) b.remove(); if (nb) det.querySelector('summary .tb').appendChild(nb);
+  }
+  // Earned badge: shown only while every topic of the subject is done (revised or confident); unticking one takes it away.
+  function badge(s) {
+    if (!s.complete) return null;
+    return h('span', { class: 'badge', role: 'img', 'aria-label': t('badge_aria', { name: name(kit.subjects[s.i]), n: s.total }) }, [svg('check'), h('span', { text: t('badge') })]);
   }
 
   // ---------- Mock tests: one button to add, a trend chart, a plain list ----------
@@ -795,7 +833,7 @@
       h('button', { type: 'button', class: 'btn wide', text: S.target ? fmtDate(S.target) + ' · ' + t('date_title') : t('date_add'), on: { click: dateDialog } }),
       liveStatus(), kit.rev && location.protocol !== 'file:' ? h('button', { type: 'button', class: 'btn wide', text: t('live_now'), on: { click: function () {
         liveCheck(true, function () { if (view === 'more') render(); toast(t(LIVE.state === 'ok' ? (LIVE.news ? 'live_title' : 'live_none') : LIVE.state === 'off' ? 'live_off' : 'live_fail')); }); } } }) : null,
-      h('h3', { text: t('set_load') }), loadSeg(function () { save(); render(); }), loadFit()]));
+      h('h3', { text: t('set_load') }), loadSeg(function () { save(); render(); }), startPick(function () { save(); render(); }), loadFit()]));
     if (kit.papers.length > 1) out.appendChild(h('section', { class: 'card stack' }, [h('h3', { text: t('pick_h') }), h('p', { class: 'muted', text: t('pick_sub') }), papersBtn()]));
     out.appendChild(reminderCard());
     if (installEvt) out.appendChild(h('button', { type: 'button', class: 'btn primary wide', text: t('install'), on: { click: function () {
@@ -844,16 +882,30 @@
   function loadSeg(after) {
     return seg(KT.LOADS.map(function (l) { return [l, t('load_' + l)]; }), S.load, function (v) { S.load = v; after(); }, t('set_load'));
   }
+  // Fresh start: today (default), next Monday or the 1st of next month, each with its real date. A day on or after the
+  // exam is not offered. Nothing to choose when only today is left.
+  function startPick(after) {
+    var d = day(), c = KT.countdown(kit, d, S.target), cur = KT.startDay(kit, S, d), seen = {};
+    var opts = KT.startChoices(d).filter(function (o) { var ok = !seen[o[1]] && (o[1] === d || !c || o[1] < c.date); seen[o[1]] = 1; return ok; });
+    if (opts.length < 2) return null;
+    return h('div', { class: 'stack' }, [h('h3', { text: t('begin_title') }), h('p', { class: 'muted small', text: t('begin_sub') }),
+      h('div', { class: 'langs starts', role: 'group', 'aria-label': t('begin_title') }, opts.map(function (o) {
+        return h('button', { type: 'button', 'aria-pressed': String(o[1] === cur), text: t('begin_' + o[0], { date: fmtDay(o[1]) }),
+          on: { click: function () { S.begin = KT.checkBegin(o[1], d) || ''; after(); } } });
+      }))]);
+  }
   function loadFit() { return h('div', { class: 'stack plan' }, planLines()); }   // plain words for the pace under the load picker
   function reminderCard() {
     var f = field('remind', t('rem_time'), 'time', { value: S.remind || '07:00', step: 60 });
-    return h('section', { class: 'card stack' }, [h('h3', {}, [svg('bell', 'h-ic'), t('rem_title')]), h('p', { class: 'muted', text: t('rem_note') }), f.el,
+    var from = KT.startDay(K(), S, day());
+    return h('section', { class: 'card stack' }, [h('h3', {}, [svg('bell', 'h-ic'), t('rem_title')]), h('p', { class: 'muted', text: t('rem_note') }),
+      from > day() ? h('p', { class: 'muted small', text: t('rem_from', { date: fmtDay(from) }) }) : null, f.el,
       h('button', { type: 'button', class: 'btn primary wide', text: t('rem_btn'), on: { click: function () {
         var tm = f.inp.value.trim().slice(0, 5), ex = name({ en: kit.short, te: kit.name_te });
         var r = KT.reminderIcs(kit, S, { time: tm, today: day(), now: Date.now(), title: t('rem_ev', { exam: ex }), body: t('rem_ev_body'), examTitle: t('rem_exam', { exam: ex }) });
         if (!r.ok) { f.inp.setAttribute('aria-invalid', 'true'); document.getElementById('f-remind-e').textContent = t('rem_bad'); return; }
         f.inp.setAttribute('aria-invalid', 'false'); document.getElementById('f-remind-e').textContent = '';
-        S.remind = tm; save();
+        S.remind = tm; S.cal = true; save();
         download(new Blob([r.text], { type: 'text/calendar;charset=utf-8' }), 'kalpa-' + kit.id + '-study-reminder.ics');
         toast(t('rem_done'));
       } } })]);
@@ -977,7 +1029,7 @@
       };
     }
     if (step === 3) body.push.apply(body, whereStep());
-    if (step === 4) body.push(h('h2', { class: 'w-t', text: t('w_load_title') }), loadSeg(function () { welcome(4); }), loadFit(),
+    if (step === 4) body.push(h('h2', { class: 'w-t', text: t('w_load_title') }), loadSeg(function () { welcome(4); }), startPick(function () { welcome(4); }), loadFit(),
       h('p', { class: 'small', text: t('w3_title') + '. ' + t('w3_body') }));
     var next = h('button', { type: 'button', class: 'btn primary wide', text: step < N ? t('next') : t('start'), on: { click: function () {
       if (check && !check()) return;

@@ -124,3 +124,24 @@ Missing: a native reader for the Telugu and Hindi wording (C107). "How to rememb
 | 20 | Graceful error recovery | Done: offline, broken, oversized or hostile live file changes nothing and shows no error (test). |
 
 Other rows: not relevant to this change (no new form, table, search, tier or page).
+
+# UX check: planner upgrades, fresh start + getting started + subject badge (`03-kits/tracker-app`) · 22 Dec 2026
+
+Owner's pick, 22 Dec 2026 ("Build all three"). Honest psychology only: fresh start (Dai, Milkman & Riis 2014), endowed progress with true steps only (Nunes & Drèze 2006), earned badges. No streak guilt, no new notifications.
+Tests: `node --test 03-kits/tracker-app/tests/core.test.js` (62, incl. 5 new: start-day maths, start before/after, backup, true steps, badge) PASS; phone test `test_fresh_start_getting_started_and_subject_badge` (390 px light + dark, tap sweep, Telugu) added, runs in CI (no Chromium in the build sandbox).
+
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Optimistic UI | Done: a tick on Today updates the "Getting started" count on the redraw; the badge appears or goes the moment a topic's status changes on Progress. |
+| 2 | Empty states | Done: before a chosen start day Today says "Fresh start on Mon, 28 Dec" with "Start today instead", never a blank list or "all done". |
+| 4 | Autosave | Done: start day, calendar step and "hide" are saved on the phone and survive reload and backup/restore (core test). |
+| 6 | Smart form validation | Done: only today, next Monday or the 1st of next month can be chosen; a day on or after the exam is not offered; a junk, past or far start in a backup becomes today (core test). |
+| 8 | Destructive action protection | Done: changing the start day touches no ticks; "Start today instead" is one tap back. |
+| 10 | Keyboard support | Done: every new control is a real button with a visible focus ring; "Do it" moves focus to the step's place (first task, or the reminder time). |
+| 12 | Notifications | Done: nothing new; the calendar file starts on the chosen day. |
+| 13 | Onboarding | Done: welcome step 4 asks "When do you start?" with the real dates; "Getting started" lists 4 real steps, 2 already true. |
+| 16 | Mobile-optimised layout | Done: start buttons 52 px, step buttons 44 px, long Telugu lines wrap, no sideways scroll (phone test). |
+| 19 | Accessible contrast and structure | Done: badge is world-colour text on the panel (same pair as the existing task tags) with an aria-label naming the subject; the steps carry "done / not done yet" for screen readers; motion follows reduced-motion. |
+| 20 | Graceful error recovery | Done: an exam date that moves before a chosen start day makes the plan start today (core test). |
+
+Other rows: not relevant to this change (no new table, search, tier or page). Missing: native-speaker read of the new Telugu/Hindi strings (C107).

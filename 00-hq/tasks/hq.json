@@ -13,9 +13,20 @@
   ],
   "status": "todo",
   "created": "2026-11-04T08:00:00Z",
-  "updated": "2026-12-22T21:11:15Z",
+  "updated": "2026-12-22T21:21:36Z",
   "output": "00-hq/knowledge/K016.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "kind": "reasoning",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Remove the Telugu workshop; COMPANY FACTS state the workshop is dropped and off the readiness board.\n- Update the 13 Dec readiness gaps to match the 11 Dec/12 Dec revised scope (only website/chat, free study tracker, and BotBhai free pilot go live on 13 Dec; paid plans and deals follow later).\n- Assign specific owners from the repo/facts (e.g., Chitti, Scout, Vani, Kavi) instead of a blanket \"agents\"."
  },
  {
   "id": "K017",
@@ -2533,7 +2544,16 @@
   "playbook": "compliance-checker",
   "kind": "review",
   "context_chars": 24000,
-  "updated": "2026-12-22T20:48:16Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T21:24:22Z",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Cut the list down to 5 items at most (the draft had 6).\n- Acknowledge that BotBhai and Map Story prices are in the repo files, but COMPANY FACTS requires them to say \"opens soon\" instead of implying immediate sale since payments are off."
  }
 ]

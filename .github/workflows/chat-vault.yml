@@ -4,7 +4,7 @@
 name: AI Chat Vault
 on:
   pull_request:
-    paths: ["04-extensions/chat-vault/**", ".github/workflows/chat-vault.yml"]
+    paths: ["04-extensions/chat-vault/**", "00-hq/site/chat-vault/**", ".github/workflows/chat-vault.yml"]
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,6 +30,8 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run build
       - run: node tests/e2e/vault.e2e.mjs
+      - run: node tests/e2e/page.e2e.mjs
+        if: always()
       - name: Push the screenshots to shots/chat-vault
         if: always()
         working-directory: ${{ runner.temp }}

@@ -64,8 +64,8 @@ def owner_checks(p):
     res["repo_link"] = repo
     html = [f for f in shipped if f.suffix in (".html", ".astro")]
     res["address_like"] = [str(f.relative_to(ROOT)) for f in html if ADDRESS.search(f.read_text(errors="ignore"))]
-    res["internal_words"] = {str(f.relative_to(ROOT)): sorted({w.lower() for w in INTERNAL.findall(re.sub(r"<!--.*?-->|<script.*?</script>", "", f.read_text(errors="ignore"), flags=re.S))})
-                             for f in html}
+    res["internal_words"] = {str(f.relative_to(ROOT)): sorted({w.lower() for w in INTERNAL.findall(re.sub(r"<!--.*?-->|<script.*?</script>|AI models from [^.]{0,120}", "", f.read_text(errors="ignore"), flags=re.S))})
+                             for f in html if not re.search(r"(privacy|dpa|terms|cookies|subprocessors|/legal/)", str(f))}  # legal pages must name processors
     res["internal_words"] = {k: v for k, v in res["internal_words"].items() if v}
     pages = [f for f in html if f.name not in ("404.html",) and "<body" in f.read_text(errors="ignore")]
     res["pages"] = len(pages)

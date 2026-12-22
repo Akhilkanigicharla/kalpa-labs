@@ -2,10 +2,10 @@
  "calls": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 1,
   "GEMINI_API_KEY|gemini-3.5-flash-lite": 4,
-  "GEMINI_API_KEY|gemini-4-hydrogen": 6,
+  "GEMINI_API_KEY|gemini-4-hydrogen": 7,
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 5,
   "GEMINI_API_KEY|gemma-4-31b-it": 5,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 16,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 17,
   "GROQ_API_KEY|openai/gpt-oss-20b": 1,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 11,
   "OPENROUTER_API_KEY|z-ai/glm-5.3:free": 4

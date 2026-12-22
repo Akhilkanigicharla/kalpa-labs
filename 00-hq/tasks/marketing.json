@@ -5858,7 +5858,7 @@
   "kind": "mkt_copy",
   "title": "3 English posts: M-tips-b8-2026w52",
   "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. Check this before you print a QR code.\n2. Low contrast prints make QR codes fail. UNVERIFIED\n3. Which QR code never stops working?\nTHE QUEUE'S CHECKS REFUSED THESE POSTS; REWRITE EVERY POST TO PASS THEM:\nen1: audience post links somewhere else: https://t.me/kalpalabs\nen2: calm: 0 '!', shouting: UNVERIFIED\nen2: unchecked fact or claim 'unverified' (audience posts carry no prices, dates or numbers)\nen2: audience post links somewhere else: https://t.me/kalpalabs\nen3: audience post links somewhere else: https://t.me/kalpalabs\nte1: audience post links somewhere else: https://t.me/kalpalabs\nte1: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\nte2: calm: 0 '!', shouting: UNVERIFIED\nte2: unchecked fact or claim 'unverified' (audience posts carry no prices, dates or numbers)\nte2: audience post links somewhere else: https://t.me/kalpalabs\nte2: hook: the first line must be one short line (16 words or fewer) that names the reader's problem\nte3: audience post links somewhere else: https://t.me/kalpalabs\n- Telegram, Facebook and Instagram posts (the queue checks these before Akhil sees them): the first line is one short line, 16 words or fewer, that names the reader's problem; then 3 numbered steps (1. 2. 3.), each one thing the reader can do today; sentences of 18 words or fewer; at most one '!'; no 'follow for more' or 'stay tuned'.\n- A no-product post carries no link. A product post names the product and carries its link once.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-22T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "copy",
@@ -5879,16 +5879,16 @@
    "00-hq/marketing/skills/brand-voice.md"
   ],
   "lint_fix": true,
-  "updated": "2026-12-22T04:20:37Z",
+  "updated": "2026-12-22T04:50:41Z",
   "model": "gemini-4-hydrogen",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 4,
+   "accuracy": 5,
+   "usefulness": 5,
    "complete": 5,
-   "rules": 3
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Rephrase or mark the claim “Low contrast prints make QR codes fail” as UNVERIFIED (it isn’t in the repo).\n- Add a real Telegram link to the CTA (e.g., “Join the Kalpa Labs Telegram channel: https://t.me/KalpaLabs”).\n- Ensure the opening line of each post clearly states the reader’s problem in ≤16 words (e.g., “Your QR code might stop working—check this before you print”)."
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-copy-r2.md"
  }
 ]

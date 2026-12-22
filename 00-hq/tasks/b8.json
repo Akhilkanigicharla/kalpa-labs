@@ -51,7 +51,7 @@
   "created": "2026-12-08T08:55:00Z",
   "output": "00-hq/knowledge/K287.md",
   "min_items": 20,
-  "updated": "2026-12-22T20:58:40Z",
+  "updated": "2026-12-22T21:20:19Z",
   "tries": 1,
   "editor_fix": 1,
   "last_error": "no model answered"
@@ -349,14 +349,23 @@
   "owner": "Scout",
   "title": "Micro-apps: score 3 one-problem app ideas from our notes",
   "details": "Pick 3 ideas from the repo notes and score each 1-5 on: clear problem, buyer in India, 1-week build, free to run. Table only; Akhil picks.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "08-microapps/README.md"
   ],
   "created": "2026-12-23T00:00:00Z",
   "recurring": "idea",
   "playbook": "product-trend-researcher",
-  "updated": "2026-12-22T20:59:55Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T21:22:13Z",
+  "kind": "reasoning",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b8-idea-20261223.md"
  }
 ]

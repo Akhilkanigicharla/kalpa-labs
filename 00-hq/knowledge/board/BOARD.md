@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-19T16:50 | marketing | handoff | M-b8-pinveil-launch-copy | Kavi | Ankush -> Kavi |
 | 2026-12-19T17:18 | autopilot | blocked | 20261221-tg-evening | marketing | legal review blocked: 1. P0 · L1 · MISSING: Legal name, registered address, email, and phone in footer/profile bio · Rule: E-commerce platform/publisher must display entity identity and contact details · Fix: Add Kalpa Lab |
 | 2026-12-19T18:20 | marketing | handoff | M-b8-map-story-launch-backcheck | Setu | Bhasha + Vani -> Setu |
 | 2026-12-19T18:50 | marketing | handoff | M-b8-pinveil-launch-carousel | Chitra | Kavi -> Chitra |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-22T01:20 | marketing | handoff | M-tips-b8-2026w52-hindi | Vani | Kavi -> Vani |
 | 2026-12-22T03:50 | marketing | handoff | M-tips-b8-2026w52-backcheck | Setu | Bhasha + Vani -> Setu |
 | 2026-12-22T04:20 | marketing | handoff | M-tips-b8-2026w52-copy-r2 | Kavi | queue checks back to Kavi before legal |
+| 2026-12-22T08:02 | marketing | request | M-tips-b8-2026w52-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |

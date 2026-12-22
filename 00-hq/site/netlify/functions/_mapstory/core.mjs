@@ -21,6 +21,11 @@ export const LANGS = { en: "English", te: "Telugu", hi: "Hindi" };
 export const ASPECTS = { "9:16": "Reel / Short (9:16)", "16:9": "YouTube (16:9)" };
 export const BRIEF_ID = /^[a-f0-9]{24}$/;
 const TOKEN = /^[a-f0-9]{32}$/;
+export const MAX_URL = 2000;   // a status or video link is ~120 characters; anything far longer is not ours
+export const BIG = Object.freeze({ tooBig: true });   // readJson's answer for a body over MAX_BODY (413, not 400)
+const tooBig = () => json(413, { error: "That is too long. Please shorten it and try again." });
+const own = (o, k) => Object.hasOwn(o, k);   // allow-lists: "constructor" or "__proto__" are not a language or a shape
+const str = (v) => v === undefined || v === null || typeof v === "string";   // text fields must be text, not objects or arrays
 const MIN_FILL_MS = 3000;   // a form sent faster than a person can type is a bot (engineering row 123)
 
 export async function msStore() {
@@ -40,9 +45,9 @@ const same = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(Strin
 
 export async function readJson(req) {
   if (!(req.headers.get("content-type") || "").includes("application/json")) return null;
-  if (Number(req.headers.get("content-length") || 0) > MAX_BODY) return null;
+  if (Number(req.headers.get("content-length") || 0) > MAX_BODY) return BIG;
   const t = await req.text();
-  if (t.length > MAX_BODY) return null;
+  if (t.length > MAX_BODY) return BIG;
   try { const v = JSON.parse(t); return v && typeof v === "object" && !Array.isArray(v) ? v : null; } catch { return null; }
 }
 
@@ -69,13 +74,14 @@ async function getJson(store, key) {
 
 export function checkBrief(b) {
   const errs = [];
+  if (![b.topic, b.facts, b.places, b.lang, b.aspect, b.style].every(str)) errs.push("Please fill the form as text and send it again.");
   const brief = {
     topic: clean(b.topic, 200), lang: String(b.lang || "en"), aspect: String(b.aspect || "9:16"),
     facts: clean(b.facts, 1200), places: clean(b.places, 300), style: b.style === "night" ? "night" : "atlas",
   };
   if (brief.topic.length < 5) errs.push("Please say what the video is about (at least a few words).");
-  if (!LANGS[brief.lang]) errs.push("Pick English, Telugu or Hindi.");
-  if (!ASPECTS[brief.aspect]) errs.push("Pick a reel (9:16) or YouTube (16:9).");
+  if (!own(LANGS, brief.lang)) errs.push("Pick English, Telugu or Hindi.");
+  if (!own(ASPECTS, brief.aspect)) errs.push("Pick a reel (9:16) or YouTube (16:9).");
   if (b.agree !== "yes") errs.push("Please tick that the brief has no one's private details and you may use these facts.");
   return { brief, errs };
 }
@@ -85,6 +91,7 @@ export async function saveBrief(req, { store, ip, now = Date.now() } = {}) {
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   if (limited(ip, now, "ms-brief", 10)) return json(429, { error: "Too many tries. Please wait a minute." });
   const b = await readJson(req);
+  if (b === BIG) return tooBig();
   if (!b) return json(400, { error: "That form did not come through. Please try again." });
   if (b.website) return json(200, { ok: true, id: randomBytes(12).toString("hex") });   // honeypot filled: quietly drop
   if (!(Number(b.elapsed) >= MIN_FILL_MS)) return json(400, { error: "Please take a moment to fill the form, then send it." });
@@ -102,6 +109,7 @@ export async function claimBrief(req, { env = process.env, store, ip, fetchImpl 
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   if (limited(ip, now, "ms-claim", 20)) return json(429, { error: "Too many tries. Please wait a minute." });
   const b = await readJson(req);
+  if (b === BIG) return tooBig();
   if (!b || !BRIEF_ID.test(String(b.brief || ""))) return json(400, { error: "Your brief was not found on this phone. Please fill it again." });
   if (!store || !statusKey("x", env)) return json(503, { error: `Orders are not open yet. Please write to ${SUPPORT}.` });
   if (!(await unlockOk(b.unlock, "mapstory-video", { env, store: salesStore, ip, fetchImpl }))) return json(402, { error: "We could not find a paid video order on this phone. Use 'Paid already?' with your payment ID." });
@@ -127,12 +135,14 @@ export async function linkAgain(req, { env = process.env, store, ip, fetchImpl =
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   if (limited(ip, now, "ms-link", 20)) return json(429, { error: "Too many tries. Please wait a minute." });
   const b = await readJson(req);
+  if (b === BIG) return tooBig();
   if (!b || !(await unlockOk(b.unlock, "mapstory-video", { env, store: salesStore, ip, fetchImpl }))) return json(402, { error: "That payment could not be checked." });
   const have = await getJson(store, `order:${b.unlock.pid}`);
   return have ? json(200, { ok: true, status: statusUrl(b.unlock.pid, env) }) : json(200, { ok: true, status: null });
 }
 
 function authed(url, env) {
+  if (url.href.length > MAX_URL) return null;
   const p = url.searchParams.get("p") || "", k = url.searchParams.get("k") || "";
   const want = PID.test(p) ? statusKey(p, env) : null;
   return want && TOKEN.test(k) && same(want, k) ? p : null;
@@ -185,7 +195,9 @@ export async function askChange(req, { env = process.env, store, ip, now = Date.
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   if (limited(ip, now, "ms-revise", 10)) return json(429, { error: "Too many tries. Please wait a minute." });
   const b = await readJson(req);
+  if (b === BIG) return tooBig();
   if (!b) return json(400, { error: "That did not come through. Please try again." });
+  if (![b.p, b.k, b.change].every(str)) return json(400, { error: "That did not come through. Please try again." });
   const url = new URL(`https://local/?p=${encodeURIComponent(String(b.p || ""))}&k=${encodeURIComponent(String(b.k || ""))}`);
   const pid = authed(url, env);
   if (!pid) return json(404, { error: "That order link is not complete." });
@@ -205,6 +217,7 @@ export async function skillFile(req, { env = process.env, store, ip, fetchImpl =
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   if (limited(ip, now, "ms-file", 20)) return json(429, { error: "Too many downloads. Please wait a minute." });
   const b = await readJson(req);
+  if (b === BIG) return tooBig();
   if (!b || !(await unlockOk(b.unlock, "mapstory", { env, store: salesStore, ip, fetchImpl }))) {
     return json(402, { error: "We could not find a paid Map Story skill on this phone. Use 'Paid already?' with your payment ID." });
   }

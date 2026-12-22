@@ -225,8 +225,12 @@ def style_hash(style):
     return "'sha256-" + base64.b64encode(hashlib.sha256(style.encode("utf-8")).digest()).decode() + "'"
 
 
+# Keyboard users jump past the top bar (launch-exposure row 15, 22 Dec 2026).
+SKIP_CSS = ".skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:8px}"
+
+
 def page(path, title, desc, h1, te, lead, body, ld):
-    style = TOKENS.read_text().strip() + "\n" + CSS_PAGE
+    style = TOKENS.read_text().strip() + "\n" + CSS_PAGE + SKIP_CSS
     url = BASE + path
     back = "" if path == HUB else f'<a class="back" href="{HUB}">All add-ons</a>'
     csp = (f"default-src 'none'; style-src {style_hash(style)} 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; "
@@ -243,15 +247,16 @@ def page(path, title, desc, h1, te, lead, body, ld):
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 <style>{style}</style>
 <link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script></head><body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar"><div class="wrap"><a class="brand" href="/">{LOGO}Kalpa Labs</a>{back}</div></header>
-<main class="wrap">
+<main id="main" class="wrap">
 <div class="head"><h1>{esc(h1)}</h1>
 <p class="lead">{esc(lead)}</p><span class="te" lang="te">{esc(te)}</span></div>
 {body}
 </main>
-<footer><div class="wrap"><ul aria-label="Footer"><li><a href="/">Kalpa Labs home</a></li><li><a href="{HUB}">All add-ons</a></li><li><a href="/privacy">Privacy notice</a></li></ul>
+<footer><div class="wrap"><ul aria-label="Footer"><li><a href="/">Kalpa Labs home</a></li><li><a href="{HUB}">All add-ons</a></li><li><a href="/privacy">Privacy notice</a></li><li><a href="/terms">Terms</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/cookies">Cookies</a></li></ul>
 <p class="note">Questions or help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>. We use your number only to reply to your request.</p>
-<p class="note">Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p></div></footer>
+<p class="note">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p></div></footer>
 </body></html>
 """
 
@@ -260,7 +265,7 @@ def price_block(o):
     amount, unit = o["price"]
     if amount is None:
         return f'<p class="price ask">{ASK}</p><p class="note">{esc(unit.capitalize())}. Akhil replies on WhatsApp with the price.</p>'
-    return f'<p class="price">{esc(amount)}</p><p class="note">{esc(unit.capitalize())}.</p>'
+    return f'<p class="price">{esc(amount)}</p><p class="note">{esc(unit.capitalize())}. The price shown is the full price: no extra charges.</p>'
 
 
 def price_line(o):

@@ -25,6 +25,7 @@ def check(ok, msg):
 
 
 SECTIONS = {
+    "cookies": ["What your browser keeps", "Cookies set by others", "How to clear", "Contact"],
     "terms": ["Who we are", "What we sell", "Payments", "Refund", "Law and courts", "Age"],
     "refunds": ["How to ask for a refund", "Cancelling an order", "Refund rules for each product", "5 to 7 working days"],
     "shipping": ["Digital products", "Kalpa QR shop stand", "We don't ship outside Hyderabad yet", "within 24 hours"],

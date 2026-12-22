@@ -12,6 +12,8 @@ Written 12 Dec 2026 for the deploy before the 13 Dec soft launch. One Netlify si
 3. `node 00-hq/site/tests/chat.test.mjs`, `python3 00-hq/site/test_headers.py`, `python3 00-hq/site/tests/test_seo.py 00-hq/site` and `python3 00-hq/site/tests/test_home_static.py` pass. The last one fails if `index.html` loads a stale `app.js?v=` (app.js is cached for a year, so a stale version keeps old JS on returning phones); fix with `python3 00-hq/site/tests/test_assets.py --fix` and commit.
 
 ## 2. Build the upload folder (same recipe as 10–11 Dec)
+Since 19 Dec 2026 the block below is also one script: `bash 00-hq/launch/stage_site.sh /tmp/stage` (add `--apps` for the
+/apps/ step). The autoship deploy job (`00-hq/autoship/README.md`) uses it.
 ```bash
 R=$PWD; S=/tmp/stage; rm -rf $S /tmp/trk; mkdir -p $S
 git archive HEAD 00-hq/site | tar -x -C $S --strip-components=2
@@ -22,7 +24,7 @@ rm -rf $S/kits/app && mkdir -p $S/kits/app && cp -r /tmp/trk/* $S/kits/app/ && r
 npx -y esbuild@0.24.0 $R/00-hq/site/netlify/functions/chat.mjs --bundle --platform=node --format=esm \
   --external:@netlify/blobs --outfile=$S/netlify/functions/chat.mjs --allow-overwrite
 node --check $S/netlify/functions/chat.mjs
-rm -rf $S/tests $S/test_headers.py $S/lighthouserc.json $S/site.js
+rm -rf $S/tests $S/test_headers.py $S/lighthouserc.json $S/site.js $S/*.md   # *.md: internal notes such as LEGAL-PAGES.md (eng row 144)
 ```
 **Kit sales switch (17 Dec 2026):** with live Razorpay keys, `/kits/pay/<kit>/` shows "Payments open soon" and `/kits/api/order` and `/kits/api/verify` answer 503 until BOTH `RAZORPAY_WEBHOOK_SECRET` is set and the Netlify env var `KIT_SALES` is `on` (Functions scope). Akhil sets `KIT_SALES=on` after testing one real sale; a redeploy is needed for the change to take effect. Test keys ignore the switch.
 

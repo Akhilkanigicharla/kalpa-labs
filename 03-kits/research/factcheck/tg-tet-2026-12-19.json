@@ -1,0 +1,2908 @@
+[
+ {
+  "id": 0,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook",
+   "E.B. Hurlock, Developmental Psychology: A Life-Span Approach (5th ed., Tata McGraw-Hill), chs. on babyhood-adolescence",
+   "A. Gesell & H. Thompson (1929) co-twin control study of stair-climbing (maturation and readiness), Genetic Psychology Monographs 6"
+  ]
+ },
+ {
+  "id": 1,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook",
+   "E.B. Hurlock, Developmental Psychology: A Life-Span Approach (5th ed., Tata McGraw-Hill), chs. on babyhood-adolescence",
+   "https://openstax.org/books/fundamentals-nursing/pages/39-2-theories-related-to-growth-and-development"
+  ]
+ },
+ {
+  "id": 2,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook",
+   "S.K. Mangal, Advanced Educational Psychology (PHI), ch. Heredity and Environment",
+   "E.B. Hurlock, Developmental Psychology: A Life-Span Approach (5th ed., Tata McGraw-Hill), chs. on babyhood-adolescence"
+  ]
+ },
+ {
+  "id": 3,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "E.B. Hurlock, Developmental Psychology: A Life-Span Approach (5th ed., Tata McGraw-Hill), chs. on babyhood-adolescence",
+   "https://pt.slideshare.net/atulunik/late-childhood-meaning-characteristics-and-hazards",
+   "G. Stanley Hall, Adolescence (1904) - storm and stress"
+  ]
+ },
+ {
+  "id": 4,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Psychology Class XI, Ch. 4 The Process of Development (Piaget, Erikson, Kohlberg)",
+   "https://openstax.org/books/fundamentals-nursing/pages/39-2-theories-related-to-growth-and-development",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ]
+ },
+ {
+  "id": 5,
+  "verdict": "fix",
+  "problem": "Telugu labels: intra was \"అంతర\" and inter \"అంతర్\", which mean the same (inner) in Telugu and confuse the two; relabelled clearly. English unchanged.",
+  "en_fixed": "Intra = differences inside one child (good at maths, weak at drawing). Inter = differences between children. Divergent thinking = many answers, creativity (Guilford); convergent = one right answer. IQ = MA ÷ CA × 100. Assess with intelligence tests (Binet-Simon, 1905), aptitude tests, interest inventories, attitude scales.",
+  "te_fixed": "వ్యక్తి అంతర్గత (ఇంట్రా) = ఒకే పిల్లవాడిలో భేదాలు (గణితంలో బలం, బొమ్మల్లో బలహీనం). వ్యక్తుల మధ్య (ఇంటర్) = పిల్లల మధ్య భేదాలు. అపసారి ఆలోచన = అనేక సమాధానాలు, సృజనాత్మకత (గిల్‌ఫర్డ్); అభిసారి = ఒకే సరైన సమాధానం. IQ = MA ÷ CA × 100. మాపనం: బుద్ధి పరీక్షలు (బినే-సైమన్, 1905), సహజ సామర్థ్య పరీక్షలు, అభిరుచి సూచికలు, వైఖరి మాపనులు.",
+  "sources": [
+   "https://testbook.com/question-answer/the-differences-that-exist-between-two-or-more-abi--602e73d212d227ff6ac88b2e",
+   "https://www.nios.ac.in/media/documents/secpsycour/English/Chapter-3.pdf",
+   "J.P. Guilford, The Nature of Human Intelligence (1967) - convergent/divergent production",
+   "Binet & Simon (1905) scale; Stern (1912)/Terman (1916) ratio IQ = MA/CA x 100"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Binet-Simon scale 1905; Stern/Terman IQ = MA/CA x 100; Guilford (1967) Structure of Intellect: divergent/convergent production."
+  }
+ },
+ {
+  "id": 6,
+  "verdict": "fix",
+  "problem": "Over-generalisation: Baumrind found authoritarian and permissive styles linked to poorer outcomes on average, not that they always \"harm\"; research shows authoritarian effects vary by culture.",
+  "en_fixed": "Personality comes from Latin 'persona' (mask): the whole pattern of how a person thinks, feels and acts. Shaped by heredity + environment (home, school, culture). Rearing styles (Baumrind): authoritative (warm + firm) gives the best results; authoritarian (strict, cold) and permissive (warm, few rules) are linked to poorer outcomes. Self-concept = how I see myself; praise of effort builds it.",
+  "te_fixed": "మూర్తిమత్వం లాటిన్ 'పర్సోనా' (ముసుగు) నుంచి: ఒక వ్యక్తి ఆలోచించే, అనుభూతి చెందే, ప్రవర్తించే మొత్తం తీరు. అనువంశికత + పరిసరాలు (ఇల్లు, పాఠశాల, సంస్కృతి) రూపొందిస్తాయి. పోషణ శైలులు (బామ్‌రిండ్): ప్రజాస్వామిక/ఆధికారిక (ప్రేమ + నియమం) ఉత్తమ ఫలితాలు; నిరంకుశ (కఠినం, ఆప్యాయత తక్కువ), అతి స్వేచ్ఛ (ప్రేమ ఉన్నా నియమాలు తక్కువ) శైలులు బలహీన ఫలితాలకు దారితీస్తాయి. స్వీయ భావన = నన్ను నేను చూసుకునే తీరు; కృషిని మెచ్చుకుంటే పెరుగుతుంది.",
+  "sources": [
+   "https://open.maricopa.edu/culturepsychology/chapter/parenting-styles/",
+   "https://iastate.pressbooks.pub/parentingfamilydiversity/?p=304",
+   "D. Baumrind (1966/1971) Current patterns of parental authority, Developmental Psychology Monographs 4(1)"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Baumrind (1966, 1971) parenting typology; Allport (1937) on 'persona'."
+  }
+ },
+ {
+  "id": 7,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "S. Freud (1894) The Neuro-Psychoses of Defence; A. Freud (1936) The Ego and the Mechanisms of Defence",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook",
+   "WHO Constitution (1946) and WHO mental health fact sheet: health is not merely the absence of disease"
+  ]
+ },
+ {
+  "id": 8,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook",
+   "https://plato.stanford.edu/ENTRIES/wilhelm-wundt/",
+   "E.B. Hurlock, Developmental Psychology: A Life-Span Approach (5th ed., Tata McGraw-Hill), chs. on babyhood-adolescence"
+  ]
+ },
+ {
+  "id": 9,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://encyclopedia.com/education/encyclopedias-almanacs-transcripts-and-maps/developmental-tasks",
+   "R.J. Havighurst, Developmental Tasks and Education (1948/1972)",
+   "E.B. Hurlock, Developmental Psychology: A Life-Span Approach (5th ed., Tata McGraw-Hill), chs. on babyhood-adolescence"
+  ]
+ },
+ {
+  "id": 10,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook",
+   "S.K. Mangal, Advanced Educational Psychology (PHI), ch. Learning",
+   "NCERT Psychology Class XI, Ch. 6 Learning"
+  ]
+ },
+ {
+  "id": 11,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook",
+   "S.K. Mangal, Advanced Educational Psychology (PHI), ch. Factors affecting learning"
+  ]
+ },
+ {
+  "id": 12,
+  "verdict": "fix",
+  "problem": "Wrong attribution: the term \"scaffolding\" was coined by Wood, Bruner & Ross (1976); Vygotsky never used it, though it builds on his ZPD.",
+  "en_fixed": "Pavlov: classical conditioning, dog, bell + food → saliva. Thorndike: trial and error, cat in puzzle box, laws of readiness, exercise, effect. Skinner: operant conditioning, rat in Skinner box, reinforcement. Piaget: schema, assimilation, accommodation. Vygotsky: ZPD; scaffolding (term by Wood, Bruner & Ross, 1976) builds on it. Kohler (Sultan the chimpanzee), Koffka: insight. Bandura: Bobo doll, imitation.",
+  "te_fixed": "పావ్‌లోవ్: శాస్త్రీయ నిబంధనం, కుక్క, గంట + ఆహారం → లాలాజలం. థార్న్‌డైక్: యత్న-దోష, పజిల్ పెట్టెలో పిల్లి, సంసిద్ధత, అభ్యాస, ఫలిత నియమాలు. స్కిన్నర్: కార్యసాధక నిబంధనం, స్కిన్నర్ పెట్టెలో ఎలుక, పునర్బలనం. పియాజే: స్కీమా, సాంశీకరణం, అనుగుణ్యత. వైగోట్‌స్కీ: ZPD; దీని ఆధారంగా స్కాఫోల్డింగ్ (ఆధారం; ఈ పదం వుడ్, బ్రూనర్, రాస్, 1976). కోహ్లర్ (సుల్తాన్ చింపాంజీ), కాఫ్కా: అంతర్దృష్టి. బండూరా: బోబో బొమ్మ, అనుకరణ.",
+  "sources": [
+   "https://www.merriam-webster.com/words-at-play/scaffolding-meaning-education",
+   "https://www.sfu.ca/~jcnesbit/EDUC220/ThinkPaper/Stone1998.htm",
+   "D. Wood, J.S. Bruner & G. Ross (1976) The role of tutoring in problem solving, J. Child Psychol. Psychiatry 17:89-100",
+   "NCERT Psychology Class XI, Ch. 6 Learning (Pavlov, Skinner, Bandura, Kohler)"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Wood, Bruner & Ross (1976) J. Child Psychol. Psychiatry 17:89-100; Kohler, The Mentality of Apes (1925); Thorndike 1898/1911; Skinner 1938; Bandura 1961."
+  }
+ },
+ {
+  "id": 13,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://mason.gmu.edu/~ndabbagh/cehdclass/Resources/IDKB/krathstax.htm",
+   "https://www.astate.edu/a/assessment/assessment-resource-links/files/Revised-Bloom s-Taxonomy-All-Domains.pdf",
+   "Bloom et al. (1956); Anderson & Krathwohl (2001); Krathwohl, Bloom & Masia (1964); R.H. Dave (1970)"
+  ]
+ },
+ {
+  "id": 14,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "A.H. Maslow (1943) A Theory of Human Motivation, Psychological Review 50:370-396",
+   "NCERT Psychology Class XI, Ch. 9 Motivation and Emotion",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ]
+ },
+ {
+  "id": 15,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "H. Ebbinghaus (1885) Memory: A Contribution to Experimental Psychology",
+   "NCERT Psychology Class XI, Ch. 7 Human Memory (interference, decay, repression)"
+  ]
+ },
+ {
+  "id": 16,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Transfer_of_learning",
+   "https://ir.avinuty.ac.in/bitstreams/3c28b280-dd8a-46ca-aad9-46e0234a8186/download",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ]
+ },
+ {
+  "id": 17,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook",
+   "NCF 2005, NCERT, ch. 2 Learning and Knowledge",
+   "https://pib.gov.in/newsite/PrintRelease.aspx?relid=9606"
+  ]
+ },
+ {
+  "id": 18,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCF 2005, NCERT, ch. 1 Perspective and ch. 2",
+   "https://pib.gov.in/newsite/PrintRelease.aspx?relid=9606",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ]
+ },
+ {
+  "id": 19,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://indiacode.nic.in/bitstream/123456789/15939/1/the_rights_of_persons_with_disabilities_act%2C_2016.pdf",
+   "https://en.vikaspedia.in/viewcontent/social-welfare/differently-abled-welfare/types-of-disabilites",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ]
+ },
+ {
+  "id": 20,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://education-uk.org/documents/kilpatrick1918/index.html",
+   "https://en.wikipedia.org/wiki/Project_method",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ]
+ },
+ {
+  "id": 21,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/SQ3R",
+   "https://www.cpp.edu/ramp/program-materials/sq3r-method-of-studying.shtml",
+   "J.H. Flavell (1979) Metacognition and cognitive monitoring, American Psychologist 34"
+  ]
+ },
+ {
+  "id": 22,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook",
+   "NCF 2005, NCERT, ch. 5 Systemic Reforms; RTE Act 2009 s.29(2)",
+   "https://indiacode.nic.in/bitstream/123456789/2086/5/a2009-35.pdf"
+  ]
+ },
+ {
+  "id": 23,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://indiacode.nic.in/bitstream/123456789/2086/5/a2009-35.pdf (Section 29(2)(e)-(g): child-friendly, child-centred, activity-based learning)",
+   "NCF 2005, NCERT",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ]
+ },
+ {
+  "id": 24,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "J.S. Bruner (1966) Toward a Theory of Instruction, Harvard Univ. Press, pp. 40-41 (predispositions, structure, sequence, reinforcement)",
+   "https://newlearningonline.com/new-learning/chapter-8/bruners-theory-of-instruction",
+   "https://serc.carleton.edu/resources/36590.html"
+  ]
+ },
+ {
+  "id": 25,
+  "verdict": "fix",
+  "problem": "Attribution imprecise: the five formal steps (preparation ... application) were set out by Herbart's followers (Herbartians), not by Herbart himself.",
+  "en_fixed": "Teaching is planned: year plan → unit plan → lesson (period) plan. Elements: learning objectives, content analysis, method and activities, teaching-learning material (TLM), time, assessment and follow-up. Herbartian 5 steps (set out by Herbart's followers): preparation, presentation, association, generalisation, application.",
+  "te_fixed": "బోధన ప్రణాళికాబద్ధం: వార్షిక ప్రణాళిక → యూనిట్ ప్రణాళిక → పాఠ (పీరియడ్) ప్రణాళిక. అంశాలు: అభ్యసన లక్ష్యాలు, విషయ విశ్లేషణ, పద్ధతి, కృత్యాలు, బోధనాభ్యసన సామగ్రి (TLM), సమయం, మూల్యాంకనం, అనుసరణ. హెర్బార్ట్ అనుయాయులు రూపొందించిన 5 సోపానాలు: సన్నాహం, సమర్పణ, సంసర్గం, సామాన్యీకరణ, వినియోగం.",
+  "sources": [
+   "https://encyclopedia.com/history/encyclopedias-almanacs-transcripts-and-maps/johann-friedrich-herbart",
+   "https://en.wikipedia.org/wiki/Herbartianism",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Herbartian formal steps (Ziller, Rein): preparation, presentation, association, generalisation, application - standard D.Ed/B.Ed methods texts."
+  }
+ },
+ {
+  "id": 26,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://adda247.com/wp-content/uploads/2022/06/16173439/Formatted-phases-of-teaching-.pdf",
+   "P.W. Jackson (1968) Life in Classrooms, Holt Rinehart Winston",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ]
+ },
+ {
+  "id": 27,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "D.W. Allen & K. Ryan (1969) Microteaching, Addison-Wesley",
+   "B.K. Passi (1976) Becoming Better Teachers: Microteaching Approach",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ]
+ },
+ {
+  "id": 28,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook",
+   "DIKSHA national digital platform, Ministry of Education",
+   "NCF 2005, NCERT, ch. 3 and 5"
+  ]
+ },
+ {
+  "id": 29,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://indiacode.nic.in/bitstream/123456789/2086/5/a2009-35.pdf",
+   "https://faculty.fiu.edu/~brownj/Abstracts/Leadership_Styles.pdf",
+   "UN Convention on the Rights of the Child (1989); UNICEF grouping of rights: survival, development, protection, participation",
+   "Protection of Children from Sexual Offences Act, 2012 (indiacode.nic.in)"
+  ]
+ },
+ {
+  "id": 30,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://indiacode.nic.in/bitstream/123456789/2086/5/a2009-35.pdf (Section 29(2)(h))",
+   "CBSE/NCERT CCE manual; NCF 2005 ch. 5",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ]
+ },
+ {
+  "id": 31,
+  "verdict": "fix",
+  "problem": "Imprecise: Section 12(1)(c) requires at least 25% of Class I (entry-level) seats in private unaided schools for weaker sections and disadvantaged groups, not 25% of all seats in private schools.",
+  "en_fixed": "NCF 2005 (chair Yash Pal), 5 guiding principles: link knowledge to life outside school, move away from rote learning, enrich the curriculum beyond textbooks, make exams flexible and part of class life, nurture a caring, democratic identity. RTE 2009 (Article 21A): free, compulsory schooling for ages 6-14, in force from 1 April 2010; at least 25% of entry-class seats in private unaided schools for weaker and disadvantaged groups.",
+  "te_fixed": "NCF 2005 (అధ్యక్షుడు యశ్‌పాల్), 5 మార్గదర్శక సూత్రాలు: పాఠశాల బయటి జీవితంతో జ్ఞానాన్ని ముడిపెట్టడం, బట్టీ విధానం నుంచి దూరం, పాఠ్యపుస్తకాలకు మించి పాఠ్యప్రణాళిక, పరీక్షలను సరళంగా, తరగతి జీవితంలో భాగంగా చేయడం, శ్రద్ధగల ప్రజాస్వామిక గుర్తింపు. RTE 2009 (ఆర్టికల్ 21A): 6-14 ఏళ్ల పిల్లలకు ఉచిత, నిర్బంధ విద్య, 1 ఏప్రిల్ 2010 నుంచి అమలు; ప్రైవేట్ అన్‌ఎయిడెడ్ పాఠశాలల్లో ప్రవేశ తరగతి సీట్లలో కనీసం 25% బలహీన, వెనుకబడిన వర్గాలకు.",
+  "sources": [
+   "https://indiacode.nic.in/bitstream/123456789/2086/5/a2009-35.pdf",
+   "https://pib.gov.in/newsite/PrintRelease.aspx?relid=9606",
+   "https://en.wikipedia.org/wiki/National_Curriculum_Framework_2005",
+   "https://www.ncpcr.gov.in/uploads/165605512962b56559735d7165599572062b47d48d80d2_Standard Operating Procedures(SOP) for Implementation of Section 12(1)(c) of the RTE ACT, 2009- Model Procedures for Effective Implementation (1).pdf"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NCF 2005 (NCERT) Executive summary - 5 guiding principles, National Steering Committee chaired by Prof. Yash Pal; RTE Act 2009 s.3, s.12(1)(c) (indiacode.nic.in); in force 1 April 2010 (MHRD notification)."
+  }
+ },
+ {
+  "id": 32,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 6 Mathematics, Ch. 2 Whole Numbers (closure, identities) and Class 8 Ch. 1 Rational Numbers (closure of Q, division by non-zero)",
+   "TS SCERT Class 8 Mathematics, Ch. 1 Rational Numbers"
+  ]
+ },
+ {
+  "id": 33,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: 25 primes <=100; LCM(12,18)=36, HCF=6, 36x6=216=12x18; HCF(8,15)=1",
+   "NCERT Class 6 Mathematics, Ch. 3 Playing with Numbers (1 neither prime nor composite, 2 only even prime, twin primes, co-primes)"
+  ]
+ },
+ {
+  "id": 34,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: 7/20=0.35; squares end only in 0,1,4,5,6,9; (4,3,5) is a triplet; 2n non-squares between n^2 and (n+1)^2",
+   "NCERT Class 8 Mathematics, Ch. 6 Squares and Square Roots (last digits, Pythagorean triplet 2m, m^2-1, m^2+1, 2n numbers between squares)",
+   "NCERT Class 10 Mathematics, Ch. 1 Real Numbers (terminating decimal iff denominator is 2^a5^b)"
+  ]
+ },
+ {
+  "id": 35,
+  "verdict": "fix",
+  "problem": "'Improper: numerator >= denominator' is stated as settled, but the NCERT Class 6 textbook defines improper fractions as numerator bigger than denominator (strict); dictionaries such as Merriam-Webster include equal. Note now gives the NCERT rule and flags the other convention so candidates are not misled. All worked examples recomputed and correct.",
+  "en_fixed": "Proper: numerator < denominator; improper: numerator > denominator (NCERT; many books also count equal ones like 4/4 as improper); mixed = whole + proper (7/4 = 1 3/4). Compare by cross-multiplying: 3/4 vs 5/7 gives 21 > 20, so 3/4 is bigger. Add after making denominators equal (LCM). Divide = multiply by the reciprocal: 2/3 divided by 4/5 = 2/3 x 5/4 = 10/12 = 5/6. 0 has no reciprocal.",
+  "te_fixed": "క్రమ భిన్నం: లవం < హారం; అపక్రమ భిన్నం: లవం > హారం (NCERT; 4/4 లాంటి లవం = హారం భిన్నాలనూ చాలా పుస్తకాలు అపక్రమంగా చెబుతాయి); మిశ్రమ భిన్నం = పూర్ణసంఖ్య + క్రమ భిన్నం (7/4 = 1 3/4). అడ్డ గుణకారంతో పోల్చండి: 3/4, 5/7 లో 21 > 20, కాబట్టి 3/4 పెద్దది. హారాలు సమానం చేసి (క.సా.గు) కూడండి. భాగహారం = వ్యుత్క్రమంతో గుణకారం: 2/3 ను 4/5 తో భాగిస్తే 2/3 x 5/4 = 10/12 = 5/6. 0 కి వ్యుత్క్రమం లేదు.",
+  "sources": [
+   "https://sathee.iitk.ac.in/ncert-books/class-06/mathematics/chapter-07-fractions",
+   "https://www.merriam-webster.com/dictionary/improper%20fraction",
+   "https://byjus.com/us/math/improper-fractions"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NCERT Class 6 Maths, Fractions chapter (improper = numerator bigger than denominator); arithmetic recomputed in Python."
+  }
+ },
+ {
+  "id": 36,
+  "verdict": "fix",
+  "problem": "'VAT was replaced by GST from 1 July 2017' is overstated: GST subsumed state VAT on most goods, but petrol, diesel and alcoholic liquor are outside GST and states still levy VAT/sales tax on them. Formulas and the 28% successive-discount example recomputed and correct.",
+  "en_fixed": "Profit % is on cost price; discount is on marked price. SI = PTR/100; CI amount = P(1 + R/100)^n. Successive discounts of 10% and 20% = 28%, not 30%. Work: A alone a days, B alone b days, together ab/(a + b) days. km/h to m/s: multiply by 5/18. From 1 July 2017 GST replaced VAT on most goods; petrol, diesel and liquor still carry state VAT.",
+  "te_fixed": "లాభ శాతం కొన్న వెల మీద; తగ్గింపు ప్రకటిత వెల మీద. సాధారణ వడ్డీ = PTR/100; చక్రవడ్డీ మొత్తం = P(1 + R/100)^n. 10%, 20% వరుస తగ్గింపులు = 28%, 30% కాదు. పని: A ఒక్కడే a రోజులు, B ఒక్కడే b రోజులు, ఇద్దరూ కలిసి ab/(a + b) రోజులు. కి.మీ/గం ను మీ/సె గా: 5/18 తో గుణించండి. 1 July 2017 నుంచి చాలా వస్తువులపై VAT స్థానంలో GST; పెట్రోల్, డీజిల్, మద్యంపై ఇంకా రాష్ట్ర VAT ఉంది.",
+  "sources": [
+   "https://ies.gov.in/arthapedia/concept/goods-and-services-tax",
+   "https://www.avalara.com/in/en/blog/2016/11/taxes-outside-the-purview-of-gst.html",
+   "NCERT Class 8 Mathematics, Ch. 8 Comparing Quantities (profit on CP, discount on marked price, CI formula)"
+  ],
+  "check3": {
+   "verdict": "fix",
+   "problem": "Telugu gives the GST date in English script ('1 July 2017'); natural Telugu needs the Telugu month name. English facts verified (GST from 1 July 2017; petroleum products and alcohol for human consumption remain outside GST and carry state VAT; arithmetic 1-0.9*0.8=0.28 recomputed).",
+   "sources": "GST Council / CBIC: GST in force 1 July 2017; Constitution (101st Amendment) Act 2016 keeps alcohol for human consumption out and petroleum products outside until notified; arithmetic recomputed in Python."
+  }
+ },
+ {
+  "id": 37,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: (n-2)x180; cube 6+8-12=2",
+   "NCERT Class 7 Mathematics, Ch. 7 Congruence of Triangles (SSS, SAS, ASA, RHS; SSA/AAA not valid)",
+   "NCERT Class 8 Mathematics, Ch. 10 Visualising Solid Shapes (Euler F+V-E=2); NCERT Class 7 Ch. 14 Symmetry (lines of symmetry)"
+  ]
+ },
+ {
+  "id": 38,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 7 Ch. 11 Perimeter and Area; NCERT Class 8 Ch. 11 Mensuration (rhombus 1/2 d1 d2, trapezium, cube/cuboid surface area and volume, 1 L = 1000 cm^3, 1 m^3 = 1000 L)",
+   "TS SCERT Class 8 Mathematics, Ch. Surface Areas and Volumes (1 L = 1000 cm^3)"
+  ]
+ },
+ {
+  "id": 39,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: 2 x 22/7 x 7 = 44",
+   "NCERT Class 7 Mathematics, Ch. 11 Perimeter and Area (circumference, area, circular path); NCERT Class 10 Ch. 12 Areas Related to Circles (sector area and arc = x/360)"
+  ]
+ },
+ {
+  "id": 40,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 Mathematics, Ch. 14 Statistics (bar graph vs histogram, mean, median, mode); NCERT Class 10 Ch. 14 Statistics (assumed-mean/deviation method, empirical relation 3 median = mode + 2 mean, ogive gives median)",
+   "TS SCERT Class 10 Mathematics, Ch. Statistics"
+  ]
+ },
+ {
+  "id": 41,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: 3x+5=20 gives x=5",
+   "NCERT Class 8 Mathematics, Ch. 9 Algebraic Expressions and Identities; Ch. 12 Exponents and Powers"
+  ]
+ },
+ {
+  "id": 42,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/quotations",
+   "https://mathshistory.st-andrews.ac.uk/Biographies/Bacon/quotations",
+   "https://plato.stanford.edu/ENTRIES/peirce-benjamin/",
+   "https://www.slideshare.net/slideshow/mathpdf-75129131/75129131 (NCERT NCF 2005 Position Paper on Teaching of Mathematics: \"main goal ... is the mathematisation of the child's thinking\")"
+  ]
+ },
+ {
+  "id": 43,
+  "verdict": "fix",
+  "problem": "Says instructional objectives 'follow Bloom: knowledge, understanding, application, skill'. Bloom's cognitive taxonomy (1956) has six levels (knowledge, comprehension, application, analysis, synthesis, evaluation); the four-part list is an Indian adaptation, not Bloom's own. Values list and the 5 TS maths academic standards verified.",
+  "en_fixed": "Values: practical (daily use), disciplinary (trains reasoning), cultural, social, aesthetic (patterns, symmetry), recreational (puzzles). Instructional objectives are based on Bloom's taxonomy (1956): knowledge, comprehension, application, analysis, synthesis, evaluation. TS SCERT academic standards in maths: problem solving, reasoning and proof, communication, connections, visualisation and representation.",
+  "te_fixed": "విలువలు: ప్రయోజన (రోజువారీ వాడకం), క్రమశిక్షణ (తర్కం), సాంస్కృతిక, సామాజిక, సౌందర్య (అమరికలు, సౌష్ఠవం), వినోద (పజిల్స్). బోధనా లక్ష్యాలు బ్లూమ్ వర్గీకరణ (1956) ఆధారంగా: జ్ఞానం, అవగాహన, వినియోగం, విశ్లేషణ, సంశ్లేషణ, మూల్యాంకనం. TS SCERT గణిత విద్యా ప్రమాణాలు: సమస్యా సాధన, కారణాలు చెప్పడం-నిరూపణ, వ్యక్తపరచడం, అనుసంధానం, దృశ్యీకరణ-ప్రాతినిధ్యం.",
+  "sources": [
+   "https://www.adda247.com/teaching-jobs-exam/wp-content/uploads/2020/08/28152032/Bloom%E2%80%99s-Taxonomy-Interpreted-for-Mathematics-Notes.pdf",
+   "https://www.slideshare.net/JAGANMOHANARAO5/objectives-of-teaching-mathematics",
+   "https://www.slideshare.net/ranimercy/types-of-approaches-238990425",
+   "https://teachersbadi.in/academic-standards-all-subjects-academic-standards/"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "https://teachersbadi.in/academic-standards-all-subjects-academic-standards/ (TS/AP maths academic standards); Bloom et al. 1956."
+  }
+ },
+ {
+  "id": 44,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.slideshare.net/slideshow/methods-of-teaching-mathematics-56555590/56555590",
+   "https://www.adda247.com/teaching-jobs-exam/wp-content/uploads/2020/06/15151609/Techniques-of-Mathematics-teaching-Notes-.pdf",
+   "Kilpatrick, W. H. (1918) \"The Project Method\", Teachers College Record 19(4)"
+  ]
+ },
+ {
+  "id": 45,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://open.byu.edu/docx/151 (Edgar Dale cone: direct purposeful experience at the base)",
+   "NCERT Class 1-5 Mathematics (Math-Magic) teacher notes on bundles-and-sticks, abacus, tangrams, geoboard; NCERT position paper on Teaching of Mathematics (low-cost materials)"
+  ]
+ },
+ {
+  "id": 46,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Herbartianism",
+   "https://www.slideshare.net/slideshow/steps-to-make-a-lesson-plan-herbartian/128814375"
+  ]
+ },
+ {
+  "id": 47,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://indiacode.nic.in/bitstream/123456789/2086/5/a2009-35.pdf (RTE Act 2009, s.29(2)(h) comprehensive and continuous evaluation)",
+   "https://www.cbse.gov.in/circulars/cir2405.pdf",
+   "NCERT Source Book on Assessment for Classes I-V (formative = assessment for learning, summative = of learning)"
+  ]
+ },
+ {
+  "id": 48,
+  "verdict": "fix",
+  "problem": "Item-analysis formulas and 27% groups are right, but 'keep items with D of 0.4 or more' is wrong as a rule: by the standard (Ebel) guide 0.40+ is very good, 0.30-0.39 good, 0.20-0.29 marginal/keep-and-improve, below 0.20 poor (revise or drop); acceptable difficulty is a band (about 0.25-0.75), not only 0.5.",
+  "en_fixed": "Steps: design (weightage to objectives, content and question types; blueprint = a 3-way table), write items, assemble, administer, score, analyse. Item analysis uses the top and bottom 27% of scripts: difficulty P = (RU + RL)/(NU + NL); discrimination D = (RU - RL)/NU. Best items have P near 0.5 (about 0.25 to 0.75 is acceptable); D of 0.4 or more is very good, 0.2 to 0.39 keep or improve, below 0.2 revise or drop.",
+  "te_fixed": "సోపానాలు: రూపకల్పన (లక్ష్యాలు, విషయం, ప్రశ్నల రకాలకు భారత్వం; బ్లూప్రింట్ = 3 కోణాల పట్టిక), ప్రశ్నలు రాయడం, కూర్చడం, నిర్వహణ, మార్కులు, విశ్లేషణ. అంశ విశ్లేషణకు పై 27%, కింది 27% జవాబు పత్రాలు: కాఠిన్య సూచి P = (RU + RL)/(NU + NL); విచక్షణ సూచి D = (RU - RL)/NU. P దాదాపు 0.5 ఉత్తమం (సుమారు 0.25 నుంచి 0.75 ఆమోదయోగ్యం); D 0.4 లేదా ఎక్కువ అయితే చాలా మంచిది, 0.2 నుంచి 0.39 ఉంచి మెరుగుపరచవచ్చు, 0.2 కంటే తక్కువ అయితే మార్చాలి లేదా తీసేయాలి.",
+  "sources": [
+   "https://www.slideshare.net/slideshow/item-analysis-discrimination-and-difficulty-index/53399958",
+   "https://testingservices.utexas.edu/interpreting-test-results",
+   "https://mcgill.ca/exams/files/exams/test_reports_interpretation.pdf"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Kelley (1939) 27% groups; Ebel & Frisbie discrimination index guidelines; standard Indian B.Ed measurement texts."
+  }
+ },
+ {
+  "id": 49,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: 52-27=25; taking the smaller digit from the bigger in each column gives 35, as stated",
+   "NCERT Source Book on Assessment / diagnostic and remedial teaching (Pedagogy of Mathematics, NCERT 2012, Ch. on assessment)",
+   "https://www.adda247.com/teaching-jobs-exam/wp-content/uploads/2020/06/15151609/Techniques-of-Mathematics-teaching-Notes-.pdf"
+  ]
+ },
+ {
+  "id": 50,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT NCF 2005 Position Paper on Teaching of Mathematics (teacher role, removing fear of maths, multiple solution paths): https://www.slideshare.net/slideshow/mathpdf-75129131/75129131",
+   "NCERT Pedagogy of Mathematics textbook for B.Ed (2012), chapter on the mathematics teacher"
+  ]
+ },
+ {
+  "id": 51,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/National_Mathematics_Day_(India)",
+   "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/dec/doc20221222146801.pdf"
+  ]
+ },
+ {
+  "id": 52,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Spiral_approach (Bruner, revisit at higher level)",
+   "https://www.slideshare.net/slideshow/concentric/39340534 (concentric/spiral treated as closely related)",
+   "https://www.slideshare.net/slideshow/mathematics-curriculum-52957285/52957285 (topical approach exhausts a topic at once)"
+  ]
+ },
+ {
+  "id": 53,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.thehansindia.com/posts/index/Telangana/2014-06-17/Bonalu-Bathukamma-declared-State-festivals/98705",
+   "https://www.business-standard.com/article/news-ians/telangana-to-officially-celebrate-bonalu-114061601218_1.html",
+   "NCERT Class 3 EVS Looking Around, Ch. 2 The Plant Fairy / Ch. on family tree; NCERT Class 5 EVS (migration, family)"
+  ]
+ },
+ {
+  "id": 54,
+  "verdict": "fix",
+  "problem": "'The Child Labour Act 1986 (amended 2016) bans all work below 14' is inaccurate: Section 3 bans employing children in any occupation but explicitly allows helping the family/family enterprise outside school hours and work as child artists. Article 24 also covers other hazardous employment.",
+  "en_fixed": "Child labour: Article 24 bans children below 14 in factories, mines and other hazardous work; the Child Labour Act 1986 (amended 2016) bans employing children below 14 in any work, except helping the family after school hours and child artists. Local games: kabaddi, kho-kho, gilli-danda; the Olympics come every 4 years. Martial arts: karate, judo, kalaripayattu (Kerala). Play makes breathing faster and deeper and the lungs stronger.",
+  "te_fixed": "బాల కార్మికులు: ఆర్టికల్ 24 ప్రకారం 14 ఏళ్ల లోపు పిల్లలు కర్మాగారాలు, గనులు, ఇతర ప్రమాదకర పనుల్లో పని చేయకూడదు; బాల కార్మిక చట్టం 1986 (2016 సవరణ) 14 లోపు పిల్లలను ఏ పనిలోనూ పెట్టకూడదు, బడి వేళల తర్వాత కుటుంబానికి సాయం, బాల కళాకారులు మాత్రమే మినహాయింపు. స్థానిక ఆటలు: కబడ్డీ, ఖో-ఖో, గిల్లీ-దండా; ఒలింపిక్స్ ప్రతి 4 ఏళ్లకు. యుద్ధ కళలు: కరాటే, జూడో, కలరిపయట్టు (కేరళ). ఆటల వల్ల శ్వాస వేగంగా, లోతుగా జరిగి ఊపిరితిత్తులు బలపడతాయి.",
+  "sources": [
+   "https://labour.gov.in/sites/default/files/the_child_and_adolescent_labour_prohibition_amp_regulation_act_1986_0.pdf",
+   "https://digital.nios.ac.in/content/376en/2/files/basic-html/page15.html",
+   "https://nishithdesai.com/research-and-articles/hotline/hr-law-hotline/indias-law-on-child-labour-prohibition-revamped-5897"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Constitution Art. 24; Child and Adolescent Labour (Prohibition and Regulation) Act 1986 as amended 2016, s.3 (indiacode.nic.in)."
+  }
+ },
+ {
+  "id": 55,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 7 Science, Ch. 1 Nutrition in Plants (photosynthesis); NCERT Class 7 Science Ch. 12 Reproduction in Plants (flower parts, ovary to fruit, ovule to seed)",
+   "NCERT Class 10 Science, Ch. 6 Life Processes (6CO2 + 6H2O -> C6H12O6 + 6O2); NCERT Class 4 EVS Ch. Mangoes Round the Year / teeth: 20 milk teeth, 32 permanent"
+  ]
+ },
+ {
+  "id": 56,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 6 Science, Ch. 2 Components of Food (deficiency diseases table)",
+   "NCERT Class 8 Science, Ch. 1 Crop Production (dried neem leaves for storing grain); NCERT Class 9 Science Ch. 15 Improvement in Food Resources (animal husbandry: dairy, poultry, fisheries, bee-keeping)"
+  ]
+ },
+ {
+  "id": 57,
+  "verdict": "fix",
+  "problem": "Says ants and bees have 'one queen' and 'drones are males' for both. Honey-bee colonies have one queen and males called drones, but many ant colonies have several queens (polygyny), and 'drone' is the bee term.",
+  "en_fixed": "Houses: kutcha (mud, thatch), pucca (brick, cement), tent, igloo, houseboat, houses on stilts in flood areas. Honey bees and ants live in colonies: a queen lays eggs (some ant colonies have several queens), workers (sterile females) collect food and guard; male bees are called drones. Animal homes: nest, burrow, den, hive, web, shed. Use appliances with dry hands and buy ISI-marked ones.",
+  "te_fixed": "ఇళ్లు: కచ్చా (మట్టి, గడ్డి), పక్కా (ఇటుక, సిమెంటు), గుడారం, ఇగ్లూ, పడవ ఇల్లు, వరద ప్రాంతాల్లో స్తంభాలపై ఇళ్లు. తేనెటీగలు, చీమలు సమూహంగా జీవిస్తాయి: రాణి గుడ్లు పెడుతుంది (కొన్ని చీమల సమూహాల్లో పలు రాణులు ఉంటాయి), కూలీలు (వంధ్య ఆడ) ఆహారం తెచ్చి కాపలా కాస్తాయి; మగ తేనెటీగలను డ్రోన్లు అంటారు. జంతువుల నివాసాలు: గూడు, బొరియ, గుహ, తేనెపట్టు, సాలెగూడు, పాక. విద్యుత్ పరికరాలను పొడి చేతులతో వాడాలి, ISI గుర్తు ఉన్నవి కొనాలి.",
+  "sources": [
+   "https://genent.cals.ncsu.edu/bug-bytes/social-insects/ants",
+   "https://antwiki.org/wiki/Polygyny",
+   "NCERT Class 8 Science (old), Ch. 10 / Class 5 EVS Ch. 2 A Snake Charmer's Story and Ch. on bees"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NCERT EVS Class 3-5; standard biology of honey bee/ant castes; BIS ISI mark."
+  }
+ },
+ {
+  "id": 58,
+  "verdict": "fix",
+  "problem": "English facts verified, but the Telugu drops 'ventilate rooms' (only says cover the mouth when coughing).",
+  "en_fixed": "Air: about 78% nitrogen, 21% oxygen, 0.93% argon, 0.04% carbon dioxide, plus water vapour. Air pressure at sea level holds up 76 cm of mercury. Airborne diseases: TB, cold, flu, measles, chickenpox; cover coughs, ventilate rooms. Greenhouse gases (CO2, methane, water vapour) trap heat and warm the Earth; pollution comes from vehicles, factories, burning waste.",
+  "te_fixed": "గాలి: సుమారు 78% నత్రజని, 21% ఆక్సిజన్, 0.93% ఆర్గాన్, 0.04% కార్బన్ డయాక్సైడ్, నీటి ఆవిరి. సముద్ర మట్టం వద్ద వాతావరణ పీడనం 76 సెం.మీ. పాదరసాన్ని నిలుపుతుంది. గాలి ద్వారా వ్యాధులు: క్షయ, జలుబు, ఫ్లూ, తట్టు, ఆటలమ్మ; దగ్గేటప్పుడు నోరు కప్పాలి, గదుల్లో గాలి ఆడేలా చూడాలి. హరితగృహ వాయువులు (CO2, మీథేన్, నీటి ఆవిరి) వేడిని బంధించి భూమిని వేడెక్కిస్తాయి; కాలుష్యం వాహనాలు, కర్మాగారాలు, చెత్త కాల్చడం వల్ల.",
+  "sources": [
+   "https://www.noaa.gov/jetstream/atmosphere",
+   "https://courses.ems.psu.edu/meteo3/node/1948",
+   "NCERT Class 7 Science, Ch. Winds, Storms and Cyclones / Class 11 Physics (76 cm Hg at sea level)"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NOAA/NASA dry air composition (N2 78.08%, O2 20.95%, Ar 0.93%, CO2 ~0.04%); 760 mm Hg standard atmosphere."
+  }
+ },
+ {
+  "id": 59,
+  "verdict": "fix",
+  "problem": "English verified, but Telugu says fossil fuels formed over 'లక్షల ఏళ్లు' (hundreds of thousands of years) while English says millions of years; fossil fuels took millions of years.",
+  "en_fixed": "Renewable energy is replaced by nature: sun, wind, flowing water (hydro), tides, geothermal heat, biomass and biogas. Non-renewable energy is used up: coal, petroleum, natural gas (fossil fuels, formed over millions of years). Future energy: hydrogen fuel, better solar cells, nuclear fusion. Save energy: switch off, use LED bulbs, public transport.",
+  "te_fixed": "పునరుత్పాదక శక్తి ప్రకృతి మళ్లీ ఇస్తుంది: సూర్యుడు, గాలి, ప్రవహించే నీరు (జల విద్యుత్), అలలు, భూతాపం, జీవ ద్రవ్యం, బయోగ్యాస్. పునరుత్పాదకం కాని శక్తి అయిపోతుంది: బొగ్గు, పెట్రోలియం, సహజ వాయువు (శిలాజ ఇంధనాలు, మిలియన్ల ఏళ్లలో ఏర్పడినవి). భవిష్యత్ శక్తి: హైడ్రోజన్ ఇంధనం, మెరుగైన సౌర ఘటాలు, కేంద్రక సంలీనం. పొదుపు: స్విచ్ ఆపడం, LED బల్బులు, ప్రజా రవాణా.",
+  "sources": [
+   "NCERT Class 8 Science, Ch. 5 Coal and Petroleum (fossil fuels formed over millions of years; exhaustible resources)",
+   "https://www.nationalgeographic.com/environment/energy/reference/fossil-fuels.html",
+   "https://www.eia.gov/energyexplained/what-is-energy/sources-of-energy.php?utm_id=SocialPlan"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NCERT Class 8 Science, Coal and Petroleum; MNRE renewable energy categories."
+  }
+ },
+ {
+  "id": 60,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth",
+   "https://business-standard.com/amp/article/pti-stories/telangana-cm-launches-programme-to-restore-water-tanks-115031201215_1.html",
+   "NCERT Class 6 Science (old) Ch. Separation of Substances (sedimentation, decantation, filtration); NCERT Class 8 Science Ch. Microorganisms (cholera, typhoid via water)"
+  ]
+ },
+ {
+  "id": 61,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.livescience.com/longest-bone-shortest-bone",
+   "https://www.ucdavis.edu/research/labs-to-lives/blog/childrens-community-health/bone-basics",
+   "NCERT Class 7 Science, Ch. 2 Nutrition in Animals (digestion starts in mouth, completed in small intestine); NCERT Class 7 Ch. Transportation (heart rate about 72/min)"
+  ]
+ },
+ {
+  "id": 62,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://knowindia.india.gov.in/states-uts/ (28 states, 8 UTs)",
+   "https://en.wikipedia.org/wiki/List_of_districts_of_Telangana (33 districts since 17 Feb 2019)",
+   "https://www.thestatesman.com/india/telangana-congress-govt-to-review-kcrs-district-reorganisation-exercise-1503539458.html (Jan 2026: review commission announced, count still 33)",
+   "https://www.telangana360.com/2026/08/telangana-state-india-from-2-jun-2014.html (33 districts as of Aug 2026)"
+  ]
+ },
+ {
+  "id": 63,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 6 History Our Pasts I (Harappan cities about 4700 years ago, Great Bath, Lothal dockyard, Mahavira 24th tirthankara, Buddha at Bodh Gaya and Sarnath)",
+   "NCERT Class 7 History Our Pasts II (Bhakti: Kabir, Mirabai); NCERT Class 8 Our Pasts III (1857, Dandi 1930, Quit India 1942)"
+  ]
+ },
+ {
+  "id": 64,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://sathee.iitk.ac.in/ncert-books/class-09/social-science/contemporary-india-01/chapter-01-india-size-and-location",
+   "NCERT Class 9 Contemporary India I, Ch. 2 Physical Features of India (six divisions)",
+   "Census of India 2011, Primary Census Abstract: population 1,210.8 million (Office of the Registrar General, censusindia.gov.in)"
+  ]
+ },
+ {
+  "id": 65,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.telangana.gov.in/?p=2138 (state symbols)",
+   "https://testbook.com/telangana-gk/state-symbols-of-telangana",
+   "https://en.wikipedia.org/wiki/Seventy-third_Amendment_of_the_Constitution_of_India",
+   "Andhra Pradesh Reorganisation Act 2014, appointed day 2 June 2014 (indiacode.nic.in)"
+  ]
+ },
+ {
+  "id": 66,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Preamble_to_the_Constitution_of_India",
+   "https://en.wikipedia.org/wiki/Fundamental_Duties_of_India",
+   "https://digital.nios.ac.in/content/376en/2/files/basic-html/page15.html (Art. 24, 21A)",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1942873 (Child Helpline 1098)"
+  ]
+ },
+ {
+  "id": 67,
+  "verdict": "fix",
+  "problem": "Calls 104 a 'health help line'. In Telangana (the syllabus says '108, 104 Vehicles'), 104 was the fixed-day health service: vehicles that visited villages; Telangana's 104 helpline closed in 2011 and the 104 vehicles stopped in 2022 (vehicles ordered auctioned in 2026). Also 101 fire, 100 police, 108 ambulance and 112 verified.",
+  "en_fixed": "Earthquake: drop, cover, hold on; stay away from glass, go to open ground after. Flood: move to higher ground, drink boiled water. Fire: stop, drop and roll if clothes catch fire; call 101. Numbers: 108 ambulance, 100 police, 112 all emergencies. Telangana's 104 vehicles gave fixed-day health check-ups in villages (stopped in 2022; this care is now at PHCs). First aid: keep calm, check breathing, keep the person still until help comes.",
+  "te_fixed": "భూకంపం: కిందకు వంగి, బల్ల కింద దాక్కుని, పట్టుకోవాలి; అద్దాలకు దూరం, తర్వాత ఖాళీ మైదానానికి. వరద: ఎత్తైన చోటుకు వెళ్లాలి, మరిగించిన నీరు తాగాలి. అగ్ని: బట్టలకు నిప్పంటితే ఆగి, పడుకుని, దొర్లాలి; 101కి కాల్ చేయాలి. నంబర్లు: 108 అంబులెన్స్, 100 పోలీస్, 112 అన్ని అత్యవసరాలు. తెలంగాణలో 104 వాహనాలు గ్రామాలకు నిర్ణీత రోజుల్లో వెళ్లి ఆరోగ్య పరీక్షలు చేసేవి (2022లో ఆగిపోయాయి; ఈ సేవలు ఇప్పుడు PHC లలో). ప్రథమ చికిత్స: ప్రశాంతంగా ఉండి, శ్వాస చూసి, సహాయం వచ్చే వరకు కదల్చకూడదు.",
+  "sources": [
+   "https://www.thehansindia.com/hans/opinion/news-analysis/108-104-totally-dissimilar-services-751732",
+   "https://www.thehansindia.com/news/cities/hyderabad/104-ambulance-service-on-deathbed-1146475",
+   "https://112.gov.in/about"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "https://www.thehansindia.com/news/cities/hyderabad/104-ambulance-service-on-deathbed-1146475 (DPH official: 104 vehicle use stopped in 2022, staff moved to PHCs/clinics); 101 fire, 100 police, 112 ERSS, 108 ambulance."
+  }
+ },
+ {
+  "id": 68,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://cambridgeschoolranchi.com/the_schl/syllabus/vol1/08Environmental (III-V).pdf (NCERT EVS syllabus III-V: integrated, draws on sciences, social sciences, environmental education; Classes I-II via language and maths)",
+   "https://en.wikipedia.org/wiki/National_Curriculum_Framework_2005",
+   "https://egyankosh.ac.in/bitstream/123456789/46626/1/Unit-5.pdf"
+  ]
+ },
+ {
+  "id": 69,
+  "verdict": "fix",
+  "problem": "Lists 7 'TS EVS academic standards' that match the TS high-school Science list. The TS SCERT EVS textbook lists 6: conceptual understanding; questioning and hypotheses; doing experiments; information skills and projects; drawing, model making and mapping; appreciation, application and concern for biodiversity. Mapping was missing.",
+  "en_fixed": "Aims: curiosity, observing and asking questions, love for nature and conservation, healthy habits, respect for every culture. TS SCERT EVS textbooks list 6 academic standards: conceptual understanding; asking questions and making hypotheses; doing experiments; information skills and projects; drawing, model making and mapping; appreciation, application to daily life and concern for biodiversity.",
+  "te_fixed": "లక్ష్యాలు: జిజ్ఞాస, పరిశీలించి ప్రశ్నించడం, ప్రకృతి ప్రేమ, సంరక్షణ, ఆరోగ్య అలవాట్లు, అన్ని సంస్కృతుల పట్ల గౌరవం. తెలంగాణ SCERT EVS పాఠ్యపుస్తకాల్లో 6 విద్యా ప్రమాణాలు: విషయావగాహన; ప్రశ్నించడం, పరికల్పనలు చేయడం; ప్రయోగాలు చేయడం; సమాచార నైపుణ్యాలు, ప్రాజెక్టులు; బొమ్మలు, నమూనాలు, పటాల తయారీ; ప్రశంస, నిత్యజీవిత వినియోగం, జీవ వైవిధ్యం పట్ల శ్రద్ధ.",
+  "sources": [
+   "https://studiestoday.com/sites/default/files/books/telangana/Telangana-Board-SCERT-Class-3-EVS-Book-English-Medium.pdf (TS SCERT Class 3 EVS, foreword: competencies/academic standards)",
+   "https://teachersbadi.in/academic-standards-all-subjects-academic-standards/"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "https://studiestoday.com/sites/default/files/books/telangana/Telangana-Board-SCERT-Class-3-EVS-Book-English-Medium.pdf (TS SCERT EVS: 6 academic standards incl. drawing, models, mapping skills; appreciation, application, bio-diversity)."
+  }
+ },
+ {
+  "id": 70,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://cambridgeschoolranchi.com/the_schl/syllabus/vol1/08Environmental (III-V).pdf (NCERT EVS syllabus: integrated perspective for primary stage)",
+   "NCERT NCF 2005, Ch. 3 (science and social science as EVS at primary; separate subjects from upper primary)"
+  ]
+ },
+ {
+  "id": 71,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://cambridgeschoolranchi.com/the_schl/syllabus/vol1/08Environmental (III-V).pdf (six themes listed verbatim)",
+   "https://gssa.goa.gov.in/modules/teacher_trg_mat/EVS.pdf",
+   "NCERT NCF 2005 (teacher as facilitator, local environment)"
+  ]
+ },
+ {
+  "id": 72,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://indiacode.nic.in/bitstream/123456789/2086/5/a2009-35.pdf (RTE s.17: no physical punishment or mental harassment)",
+   "https://cisce.org/wp-content/uploads/2022/10/201408201156571325621557CORPORAL-PUNISHMENT.pdf",
+   "NCERT NCF 2005 (learning beyond the classroom, fear-free environment)"
+  ]
+ },
+ {
+  "id": 73,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://indiacode.nic.in/bitstream/123456789/2086/5/a2009-35.pdf (RTE s.29(2)(h))",
+   "https://www.cbse.gov.in/circulars/cir2405.pdf",
+   "NCERT Source Book on Assessment for Classes I-V: Environmental Studies (assessing process skills: observation, recording, drawing, questioning)"
+  ]
+ },
+ {
+  "id": 74,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://learnenglish.britishcouncil.org/skills/reading",
+   "https://www.apteacher.net/?p=6651"
+  ]
+ },
+ {
+  "id": 75,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Palkuriki_Somanatha",
+   "https://www.telangana360.com/2022/09/palakuriki-somantha.html",
+   "https://rural.tourism.gov.in/Palakurthy-destination.html",
+   "https://en.wikipedia.org/wiki/C._Narayana_Reddy",
+   "https://en.wikipedia.org/wiki/Telangana_Language_Day",
+   "https://thehansindia.com/posts/index/Telangana/2015-09-08/KCR-declares-September-9-as-Telangana-Language-Day/175019",
+   "https://en.wikipedia.org/wiki/Kaloji_Narayana_Rao",
+   "https://www.telangana360.com/2015/12/daasarathi-krishnamacharyulu.html",
+   "https://en.wikipedia.org/wiki/Perini_Sivatandavam",
+   "https://en.wikipedia.org/wiki/Oggu_Katha"
+  ]
+ },
+ {
+  "id": 76,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://te.wikipedia.org/wiki/%E0%B0%A8%E0%B0%BE%E0%B0%A8%E0%B0%BE%E0%B0%B0%E0%B1%8D%E0%B0%A5%E0%B0%BE%E0%B0%B2%E0%B1%81",
+   "http://telugumalika.blogspot.com/2012/05/blog-post_13.html",
+   "https://peddabaalasiksha.com/prakruti-vikrutulu-pedda-bala-siksha/",
+   "http://telugukiranaalu.blogspot.com/2013/09/telugu-prakruti-vikruti.html",
+   "https://pratibha.eenadu.net/tenth/lesson/english-medium/education/1-32-4-218-481-808-869-2616-20040002713"
+  ]
+ },
+ {
+  "id": 77,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://hrishim.github.io/sanskrit_notes/notes/sandhi.html",
+   "https://vemurione.blogspot.com/2020/04/10-sandhi-borrowed-from-sanskrit-part-1.html",
+   "https://sharmaeklavya2.github.io/notes/telugu/grammar/01-nouns-pronouns-vibhakti.html",
+   "https://dn721100.ca.archive.org/0/items/balavyakaranam014578mbp/balavyakaranam014578mbp.pdf",
+   "https://apboardsolutions.com/ap-ssc-10th-class-telugu-grammar-chandassu/",
+   "https://bandlatarakesh.com/champakamala"
+  ]
+ },
+ {
+  "id": 78,
+  "verdict": "fix",
+  "problem": "NEP 2020 para 4.11 says 'wherever possible' and 'till Grade 8 and beyond'; the note dropped both qualifiers, so it reads as a firm mandate. RTE clause made precise as 29(2)(f).",
+  "en_fixed": "The mother tongue is the child's first language and the best medium for early learning. RTE 2009 Section 29(2)(f): medium of instruction, as far as practicable, in the child's mother tongue; NEP 2020 (para 4.11): wherever possible, home language or mother tongue at least till Grade 5, preferably till Grade 8 and beyond. Aims: listen and speak well, read with understanding, write clearly, enjoy literature, love the language and culture.",
+  "te_fixed": "మాతృభాష పిల్లల మొదటి భాష, ప్రారంభ అభ్యసనానికి ఉత్తమ మాధ్యమం. RTE 2009 సెక్షన్ 29(2)(f): వీలైనంత వరకు బోధనా మాధ్యమం మాతృభాషలో; NEP 2020 (పేరా 4.11): సాధ్యమైన చోట కనీసం 5వ తరగతి వరకు, వీలైతే 8వ తరగతి, ఆ పైన కూడా ఇంటి భాష లేదా మాతృభాష. లక్ష్యాలు: బాగా వినడం, మాట్లాడటం, అర్థం చేసుకుని చదవడం, స్పష్టంగా రాయడం, సాహిత్యాన్ని ఆస్వాదించడం, భాష, సంస్కృతిపై ప్రేమ.",
+  "sources": [
+   "https://www.advocatekhoj.com/library/bareacts/rightofchildrentofree/29.php",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1847061",
+   "https://www.education.gov.in/sites/upload_files/mhrd/files/NEP_Final_English_0.pdf"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "RTE Act 2009 s.29(2)(f); NEP 2020 para 4.11."
+  }
+ },
+ {
+  "id": 79,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Language_acquisition_device",
+   "https://en.wikipedia.org/wiki/Lev_Vygotsky",
+   "https://en.wikipedia.org/wiki/National_Curriculum_Framework_2005",
+   "https://casi.ssc.upenn.edu/sites/default/files/iit/National%20Focus%20Group%20on%20Teaching%20of%20English%20-%20March%202006.pdf"
+  ]
+ },
+ {
+  "id": 80,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://casi.ssc.upenn.edu/sites/default/files/iit/National%20Focus%20Group%20on%20Teaching%20of%20English%20-%20March%202006.pdf",
+   "https://www.apteacher.net/?p=6651"
+  ]
+ },
+ {
+  "id": 81,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/William_Heard_Kilpatrick",
+   "https://www.apteacher.net/?p=6651",
+   "https://en.wikipedia.org/wiki/National_Curriculum_Framework_2005"
+  ]
+ },
+ {
+  "id": 82,
+  "verdict": "fix",
+  "problem": "Telugu version drops 'Telugu' from 'Telugu Language Day events' (says only 'భాషా దినోత్సవం'). English unchanged.",
+  "en_fixed": "Three levels of plan: year plan, unit plan and period (lesson) plan, each with objectives, activities, materials and evaluation. Resources: textbook, library, newspapers, children's magazines, radio, TV, DIKSHA e-content, local poets and artists. Co-curricular: elocution, debate, quiz, essay and poem writing, wall magazine, drama, literary club, Telugu Language Day events.",
+  "te_fixed": "మూడు స్థాయిల ప్రణాళిక: వార్షిక ప్రణాళిక, యూనిట్ ప్రణాళిక, పీరియడ్ (పాఠ) ప్రణాళిక; ప్రతిదానిలో లక్ష్యాలు, కృత్యాలు, సామగ్రి, మూల్యాంకనం. వనరులు: పాఠ్యపుస్తకం, గ్రంథాలయం, వార్తాపత్రికలు, బాల పత్రికలు, రేడియో, టీవీ, DIKSHA, స్థానిక కవులు, కళాకారులు. సహపాఠ్య కార్యక్రమాలు: వక్తృత్వం, చర్చ, క్విజ్, వ్యాస, పద్య రచన, గోడ పత్రిక, నాటకం, సాహిత్య సంఘం, తెలుగు భాషా దినోత్సవ కార్యక్రమాలు.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Digital_Infrastructure_for_Knowledge_Sharing",
+   "https://www.apteacher.net/?p=6651"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "TS D.El.Ed Telugu methods; DIKSHA; Telugu Language Day 29 August."
+  }
+ },
+ {
+  "id": 83,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://elearningindustry.com/cone-of-experience-what-really-is",
+   "https://en.wikipedia.org/wiki/Edgar_Dale"
+  ]
+ },
+ {
+  "id": 84,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.advocatekhoj.com/library/bareacts/rightofchildrentofree/29.php",
+   "https://teachersbadi.in/cce-formative-assessment-tools-fa1-fa2-fa3-fa4-ap-ts-schools/"
+  ]
+ },
+ {
+  "id": 85,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/word-classes-and-phrase-classes",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/adverbs-and-adverb-phrases"
+  ]
+ },
+ {
+  "id": 86,
+  "verdict": "fix",
+  "problem": "'Since/for go with the perfect continuous' is too absolute: for/since are used with all perfect tenses, simple as well as continuous ('I have known him for years'); stative verbs take only the perfect simple.",
+  "en_fixed": "3 times (present, past, future) x 4 aspects (simple, continuous, perfect, perfect continuous) = 12 tense forms. Since/for go with perfect tenses, simple or continuous ('I have known him for years', 'I have been waiting for 2 hours'); a universal truth stays in the simple present ('The sun rises in the east').",
+  "te_fixed": "3 కాలాలు (present, past, future) x 4 రూపాలు (simple, continuous, perfect, perfect continuous) = 12 tense రూపాలు. since/for perfect tenses తో, simple లేదా continuous ('I have known him for years', 'I have been waiting for 2 hours'); సార్వత్రిక సత్యం simple present లోనే ఉంటుంది ('The sun rises in the east').",
+  "sources": [
+   "https://www.oxfordlearnersdictionaries.com/grammar/online-grammar/present-perfect-simple-with-for-and-since",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/for-or-since",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/present-perfect-simple-i-have-worked",
+   "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect-simple-continuous"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Standard English grammar (12 tense forms; since/for with perfect forms)."
+  }
+ },
+ {
+  "id": 87,
+  "verdict": "fix",
+  "problem": "A compound sentence has two OR MORE main clauses; the note said exactly 2 (note 239 correctly says 2 or more).",
+  "en_fixed": "By purpose, 4 kinds: declarative/assertive (.), interrogative (?), imperative (order, request: 'Shut the door.') and exclamatory (!). By structure: simple (1 main clause), compound (2 or more main clauses joined by and/but/or) and complex (main clause + subordinate clause with because, when, who).",
+  "te_fixed": "ప్రయోజనం బట్టి 4 రకాలు: declarative/assertive (.), interrogative (?), imperative (ఆజ్ఞ, అభ్యర్థన: 'Shut the door.'), exclamatory (!). నిర్మాణం బట్టి: simple (1 ప్రధాన ఉపవాక్యం), compound (and/but/or తో 2 లేదా అంతకంటే ఎక్కువ ప్రధాన ఉపవాక్యాలు), complex (ప్రధాన + because, when, who తో ఆధార ఉపవాక్యం).",
+  "sources": [
+   "https://www.unr.edu/writing-speaking-center/writing-speaking-resources/sentence-types",
+   "https://www.open.edu/openlearn/mod/oucontent/view.php?id=19325&section=5",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/sentences-and-clauses"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Standard English grammar (sentence types by purpose and structure)."
+  }
+ },
+ {
+  "id": 88,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/grammar/british-grammar/a-and-the",
+   "https://dictionary.cambridge.org/grammar/british-grammar/at-on-and-in-time",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/for-or-since"
+  ]
+ },
+ {
+  "id": 89,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/grammar/british-grammar/comparison-adjectives-bigger-biggest-more-interesting",
+   "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech"
+  ]
+ },
+ {
+  "id": 90,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech",
+   "https://sathee.iitk.ac.in/ncert-books/class-11/nb-english/hornbill/writing-skills/chapter-05-letter-writing"
+  ]
+ },
+ {
+  "id": 91,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/question-tags",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/tags",
+   "https://busuu.com/en/english/tag-questions",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/wh-questions"
+  ]
+ },
+ {
+  "id": 92,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/active-passive-voice",
+   "https://dictionary.cambridge.org/grammar/british-grammar/passive-voice"
+  ]
+ },
+ {
+  "id": 93,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/grammar/british-grammar/phrasal-verbs-and-multi-word-verbs",
+   "https://www.merriam-webster.com/dictionary/piece%20of%20cake"
+  ]
+ },
+ {
+  "id": 94,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://learnenglish.britishcouncil.org/skills/reading",
+   "https://www.apteacher.net/?p=6651"
+  ]
+ },
+ {
+  "id": 95,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://sathee.iitk.ac.in/ncert-books/class-11/nb-english/hornbill/writing-skills/chapter-05-letter-writing",
+   "https://www.vedantu.com/english/letter-writing-for-class-12"
+  ]
+ },
+ {
+  "id": 96,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/word-classes-and-phrase-classes",
+   "https://www.merriam-webster.com/dictionary/piece%20of%20cake"
+  ]
+ },
+ {
+  "id": 97,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.merriam-webster.com/dictionary/piece%20of%20cake",
+   "https://dictionary.cambridge.org/grammar/british-grammar/phrasal-verbs-and-multi-word-verbs"
+  ]
+ },
+ {
+  "id": 98,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/subject-verb-agreement",
+   "https://dictionary.cambridge.org/grammar/british-grammar/comparison-adjectives-bigger-biggest-more-interesting"
+  ]
+ },
+ {
+  "id": 99,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://learnenglish.britishcouncil.org/skills/reading",
+   "https://www.apteacher.net/?p=6651"
+  ]
+ },
+ {
+  "id": 100,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/grammar/british-grammar/comparison-adjectives-bigger-biggest-more-interesting",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/subject-verb-agreement"
+  ]
+ },
+ {
+  "id": 101,
+  "verdict": "fix",
+  "problem": "Macaulay's Minute (2 Feb 1835) was a recommendation; English became the medium of higher education through Bentinck's approval/resolution of 7 March 1835 (English Education Act 1835). Rest checks out.",
+  "en_fixed": "English came with the East India Company (charter 1600); Macaulay's Minute (2 February 1835), approved by Bentinck on 7 March 1835, made it the medium of higher education. Today it is a second language, link language and library language; three-language formula (NPE 1968, NEP 2020). Principles: exposure, habit formation, oral work first, situational use. Problems: mother-tongue interference, large classes, no exposure.",
+  "te_fixed": "English ఈస్ట్ ఇండియా కంపెనీతో వచ్చింది (charter 1600); మెకాలే మినిట్ (2 February 1835)ను బెంటింక్ 7 March 1835న ఆమోదించడంతో అది ఉన్నత విద్యలో మాధ్యమమైంది. ఇప్పుడు ద్వితీయ భాష, అనుసంధాన భాష, గ్రంథాలయ భాష; త్రిభాషా సూత్రం (NPE 1968, NEP 2020). సూత్రాలు: exposure, అలవాటు, ముందు మౌఖికం, సందర్భ వినియోగం. సమస్యలు: మాతృభాష ప్రభావం, పెద్ద తరగతులు, exposure లేకపోవడం.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/English_Education_Act_1835",
+   "https://www.gktoday.in/macaulays-minute-on-education/",
+   "https://en.wikisource.org/wiki/Minutes_on_Education_In_India/Minute_by_Mr._Macaulay_(2_February,_1835)",
+   "https://en.wikipedia.org/wiki/East_India_Company",
+   "https://en.wikipedia.org/wiki/Three-language_formula"
+  ],
+  "check3": {
+   "verdict": "fix",
+   "problem": "Telugu writes the two Macaulay/Bentinck dates with English month names; changed to Telugu month names (same dates). English facts verified: EIC charter 31 Dec 1600; Macaulay's Minute 2 Feb 1835; Bentinck's resolution 7 Mar 1835; three-language formula in NPE 1968, kept in NEP 2020.",
+   "sources": "Macaulay's Minute on Education (2 Feb 1835) and Bentinck's resolution of 7 Mar 1835; NPE 1968 para 4(3); NEP 2020 para 4.13."
+  }
+ },
+ {
+  "id": 102,
+  "verdict": "fix",
+  "problem": "Bloom's taxonomy (1956) levels are knowledge, comprehension, application, analysis, synthesis, evaluation; 'knowledge, understanding, application, skill' is the shorter grouping used in Indian teacher-training texts, not Bloom's own list.",
+  "en_fixed": "Aims (broad, long-term) vs objectives (specific, classroom). Objectives come from Bloom's taxonomy (1956: knowledge, comprehension, application, analysis, synthesis, evaluation), often grouped in India as knowledge, understanding, application, skill. They target LSRW: listen with understanding, speak fluently, read silently with comprehension, write correctly; plus communicative competence, vocabulary growth and enjoyment of English literature.",
+  "te_fixed": "Aims (విస్తృత, దీర్ఘకాల) vs objectives (నిర్దిష్ట, తరగతి స్థాయి). Objectives బ్లూమ్ వర్గీకరణ (1956: knowledge, comprehension, application, analysis, synthesis, evaluation) నుంచి వస్తాయి; మన దగ్గర తరచూ knowledge, understanding, application, skill గా వర్గీకరిస్తారు. LSRW లక్ష్యం: అర్థంతో వినడం, ధారాళంగా మాట్లాడడం, మౌనపఠనంతో అవగాహన, సరిగ్గా రాయడం; అలాగే communicative competence, పదసంపద, ఆంగ్ల సాహిత్య ఆనందం.",
+  "sources": [
+   "https://www.slideshare.net/JAGANMOHANARAO5/aims-objectives-and-booms-taxonomy",
+   "https://muslimcollegeofeducation.in/pdf/slides/INSTRUCTIONAL-OBJECTIVES.pdf",
+   "https://www.scribd.com/document/387779629/The-Rcem-Approach"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Bloom et al. 1956; standard English methods texts (knowledge, understanding, application, skill)."
+  }
+ },
+ {
+  "id": 103,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://books.openbookpublishers.com/10.11647/obp.0053/ch2.xhtml",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/tags"
+  ]
+ },
+ {
+  "id": 104,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://learnenglish.britishcouncil.org/skills/reading",
+   "https://casi.ssc.upenn.edu/sites/default/files/iit/National%20Focus%20Group%20on%20Teaching%20of%20English%20-%20March%202006.pdf"
+  ]
+ },
+ {
+  "id": 105,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://webhome.auburn.edu/~nunnath/engl6240/method.html",
+   "https://en.wikipedia.org/wiki/Bilingual_method",
+   "https://nimshav.github.io/EthnoComm-Repository/EOC_Library/Hymes - 1972 - On Communicative Competence.pdf"
+  ]
+ },
+ {
+  "id": 106,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/General_Service_List",
+   "https://casi.ssc.upenn.edu/sites/default/files/iit/National%20Focus%20Group%20on%20Teaching%20of%20English%20-%20March%202006.pdf"
+  ]
+ },
+ {
+  "id": 107,
+  "verdict": "fix",
+  "problem": "'Direct experience at the base teaches most' is a common myth: Dale's cone orders experiences from concrete to abstract, not by how much they teach, and the retention percentages linked to it are not Dale's.",
+  "en_fixed": "TLM makes language concrete: realia (real objects), flash cards, picture cards, charts, word wheels, puppets, blackboard sketches, audio stories and songs, radio and TV lessons, digital content, language lab. Edgar Dale's Cone of Experience: direct experience at the base is the most concrete, words at the top the most abstract; it is not a ranking of what teaches best. Low-cost, no-cost TLM from the child's surroundings is preferred.",
+  "te_fixed": "TLM భాషను మూర్తంగా చేస్తుంది: realia (నిజ వస్తువులు), flash cards, picture cards, charts, word wheels, తోలుబొమ్మలు, నల్లబల్లపై చిత్రాలు, ఆడియో కథలు, పాటలు, రేడియో, TV పాఠాలు, డిజిటల్ కంటెంట్, language lab. ఎడ్గర్ డేల్ అనుభవ శంకువు: అడుగున ప్రత్యక్ష అనుభవం అత్యంత మూర్తం, పైన మాటలు అత్యంత అమూర్తం; ఏది ఎక్కువ నేర్పుతుందో చూపే క్రమం కాదు. పరిసరాల నుండి తక్కువ ఖర్చు, ఖర్చు లేని TLM మేలు.",
+  "sources": [
+   "https://elearningindustry.com/cone-of-experience-what-really-is",
+   "https://peer.asee.org/a-refutation-of-the-percentages-often-associated-with-edgar-dale-s-cone-of-learning.pdf",
+   "https://en.wikipedia.org/wiki/Edgar_Dale"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Dale, Audio-Visual Methods in Teaching (1946/1969); Molenda (2003) on the false retention percentages."
+  }
+ },
+ {
+  "id": 108,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Johann_Friedrich_Herbart",
+   "https://www.apteacher.net/?p=6651"
+  ]
+ },
+ {
+  "id": 109,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/National_Curriculum_Framework_2005",
+   "https://pib.gov.in/newsite/PrintRelease.aspx?relid=9606",
+   "https://casi.ssc.upenn.edu/sites/default/files/iit/National%20Focus%20Group%20on%20Teaching%20of%20English%20-%20March%202006.pdf"
+  ]
+ },
+ {
+  "id": 110,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.advocatekhoj.com/library/bareacts/rightofchildrentofree/29.php",
+   "https://teachersbadi.in/cce-formative-assessment-tools-fa1-fa2-fa3-fa4-ap-ts-schools/"
+  ]
+ },
+ {
+  "id": 111,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: 25 primes <=100; LCM(8,12)=24, HCF=4, 24x4=96=8x12",
+   "NCERT Class 6 Mathematics, Ch. 3 Playing with Numbers (divisibility tests for 3, 4, 8, 9, 11)",
+   "NCERT Class 9 Mathematics, Ch. 1 Number Systems (√2, π irrational; 22/7 an approximation)"
+  ]
+ },
+ {
+  "id": 112,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: 42x10+35=455; log10(1000)=3",
+   "NCERT Class 8 Ch. 6 Squares (last digits); TS SCERT Class 10 Mathematics, Ch. 1 Real Numbers (Euclid division lemma, logarithms)"
+  ]
+ },
+ {
+  "id": 113,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: SI 200, CI 210 on Rs 1000 at 10% for 2 years; 72 km/h = 20 m/s; 1-(0.8x0.9)=28%; 1/10+1/15=1/6",
+   "NCERT Class 8 Mathematics, Ch. 8 Comparing Quantities (SI, CI, discount on marked price, sales tax/GST added to sale price)"
+  ]
+ },
+ {
+  "id": 114,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: 20+15-5=30; 2^3=8",
+   "NCERT Class 11 Mathematics, Ch. 1 Sets (empty set subset of every set, 2^n subsets, n(A∪B) formula); TS SCERT Class 10 Mathematics, Ch. 2 Sets (equal and equivalent sets)"
+  ]
+ },
+ {
+  "id": 115,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: 1+...+100=5050",
+   "NCERT Class 10 Mathematics, Ch. 4 Quadratic Equations (quadratic formula, discriminant) and Ch. 5 Arithmetic Progressions; NCERT Class 10 Ch. 2 Polynomials (sum -b/a, product c/a); NCERT Class 11 Ch. 9 Sequences (GP nth term)"
+  ]
+ },
+ {
+  "id": 116,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 Mathematics, Ch. 5 Introduction to Euclid's Geometry (Euclid c.300 BC, Elements, 5 postulates; Baudhayana Sulba Sutra)",
+   "NCERT Class 9 Ch. 7 Triangles (SSS, SAS, ASA, AAS, RHS); NCERT Class 9 Ch. 6 Lines and Angles (exterior angle)"
+  ]
+ },
+ {
+  "id": 117,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: distance (0,0)-(3,4) = 5",
+   "NCERT Class 10 Mathematics, Ch. 7 Coordinate Geometry (distance, section formula, area of triangle, collinearity); NCERT Class 11 Ch. 10 Straight Lines (slope, -a/b, parallel lines)"
+  ]
+ },
+ {
+  "id": 118,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: Heron 3,4,5 gives 6; r=7 gives C=44, A=154",
+   "NCERT Class 9 Mathematics, Ch. 10 Heron's Formula; NCERT Class 7 Ch. 11 Perimeter and Area"
+  ]
+ },
+ {
+  "id": 119,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 Mathematics, Ch. 11 Surface Areas and Volumes (cylinder, cone, sphere, hemisphere formulas)",
+   "NCERT Class 10 Ch. 12 Surface Areas and Volumes (conversion of solids keeps volume); SI: 1 m^3 = 1000 L"
+  ]
+ },
+ {
+  "id": 120,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: P(even on a die) = 3/6 = 1/2",
+   "NCERT Class 10 Mathematics, Ch. 13 Statistics (grouped mean, median, mode formulas; empirical relation; ogives meet at median) and Ch. 14 Probability; NCERT Class 8 Ch. 5 Data Handling (pie chart angle)"
+  ]
+ },
+ {
+  "id": 121,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Recomputed in Python 3 (fractions/math): all numeric examples check out: sin values 0, 0.5, 0.7071, 0.8660, 1; 50 tan45 = 50",
+   "NCERT Class 10 Mathematics, Ch. 8 Introduction to Trigonometry (ratios, standard values, identities, complementary angles) and Ch. 9 Some Applications (heights and distances)"
+  ]
+ },
+ {
+  "id": 122,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://mathshistory.st-andrews.ac.uk/Biographies/Gauss/quotations",
+   "https://mathshistory.st-andrews.ac.uk/Biographies/Bacon/quotations",
+   "https://plato.stanford.edu/ENTRIES/peirce-benjamin/",
+   "https://www.slideshare.net/slideshow/mathpdf-75129131/75129131 (NCERT NCF 2005 Position Paper on Teaching of Mathematics: \"main goal ... is the mathematisation of the child's thinking\")"
+  ]
+ },
+ {
+  "id": 123,
+  "verdict": "fix",
+  "problem": "Item-analysis formulas and 27% groups are right, but 'keep items with D of 0.4 or more' is wrong as a rule: by the standard (Ebel) guide 0.40+ is very good, 0.30-0.39 good, 0.20-0.29 marginal/keep-and-improve, below 0.20 poor (revise or drop); acceptable difficulty is a band (about 0.25-0.75), not only 0.5.",
+  "en_fixed": "Steps: design (weightage to objectives, content and question types; blueprint = a 3-way table), write items, assemble, administer, score, analyse. Item analysis uses the top and bottom 27% of scripts: difficulty P = (RU + RL)/(NU + NL); discrimination D = (RU - RL)/NU. Best items have P near 0.5 (about 0.25 to 0.75 is acceptable); D of 0.4 or more is very good, 0.2 to 0.39 keep or improve, below 0.2 revise or drop.",
+  "te_fixed": "సోపానాలు: రూపకల్పన (లక్ష్యాలు, విషయం, ప్రశ్నల రకాలకు భారత్వం; బ్లూప్రింట్ = 3 కోణాల పట్టిక), ప్రశ్నలు రాయడం, కూర్చడం, నిర్వహణ, మార్కులు, విశ్లేషణ. అంశ విశ్లేషణకు పై 27%, కింది 27% జవాబు పత్రాలు: కాఠిన్య సూచి P = (RU + RL)/(NU + NL); విచక్షణ సూచి D = (RU - RL)/NU. P దాదాపు 0.5 ఉత్తమం (సుమారు 0.25 నుంచి 0.75 ఆమోదయోగ్యం); D 0.4 లేదా ఎక్కువ అయితే చాలా మంచిది, 0.2 నుంచి 0.39 ఉంచి మెరుగుపరచవచ్చు, 0.2 కంటే తక్కువ అయితే మార్చాలి లేదా తీసేయాలి.",
+  "sources": [
+   "https://www.slideshare.net/slideshow/item-analysis-discrimination-and-difficulty-index/53399958",
+   "https://testingservices.utexas.edu/interpreting-test-results",
+   "https://mcgill.ca/exams/files/exams/test_reports_interpretation.pdf"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Same as note 48: Kelley 27% rule; Ebel discrimination guidelines."
+  }
+ },
+ {
+  "id": 124,
+  "verdict": "fix",
+  "problem": "Telugu calls upthrust 'ఊర్ధ్వ పీడనం' (upward pressure). Upthrust is a force (buoyant force), standard Telugu term ప్లవన బలం / ఉత్ప్లవన బలం; pressure vs force is a common exam trap. English is correct.",
+  "en_fixed": "Pressure depends on depth: P = hρg. Pascal's law: pressure on an enclosed liquid passes equally in all directions. Archimedes: upthrust = weight of liquid displaced. Bernoulli: faster flow, lower pressure (aeroplane wing). Air pressure at sea level = 76 cm of mercury (barometer); hydrometer reads a liquid's density. Temporary hardness goes on boiling; permanent needs washing soda.",
+  "te_fixed": "లోతు పెరిగితే పీడనం పెరుగుతుంది: P = hρg. పాస్కల్ నియమం: మూసిన ద్రవంపై పీడనం అన్ని దిశలకూ సమానంగా వ్యాపిస్తుంది. ఆర్కిమెడిస్: ప్లవన బలం (ఊర్ధ్వ బలం) = తొలగించిన ద్రవం బరువు. బెర్నౌలీ: వేగం ఎక్కువ, పీడనం తక్కువ (విమానం రెక్క). సముద్ర మట్టం వద్ద వాతావరణ పీడనం = 76 cm పాదరసం (భారమితి); హైడ్రోమీటర్ ద్రవ సాంద్రతను కొలుస్తుంది. తాత్కాలిక కాఠిన్యం మరిగిస్తే పోతుంది; శాశ్వత కాఠిన్యానికి చాకలి సోడా.",
+  "sources": [
+   "NCERT Class 9 Science (rationalised), Ch. 9 Gravitation: thrust, pressure, buoyancy, Archimedes' principle; Ch. 10 Work and Energy context (ncert.nic.in/textbook/pdf/iesc109.pdf)",
+   "NCERT Class 11 Physics Part 2, Ch. 9 Mechanical Properties of Fluids: P = hρg, Pascal's law, Bernoulli's principle, 1 atm = 76 cm Hg",
+   "NCERT Class 10 Science, Ch. 2 Acids, Bases and Salts (washing soda removes permanent hardness)",
+   "https://testbook.com/objective-questions/te/mcq-on-archimedes%E2%80%99-principle--5eea6a1339140f30f369ef6c (Telugu term ప్లవన బలం for upthrust)",
+   "https://en.wikipedia.org/wiki/Archimedes%27_principle"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NCERT Class 8/9 Science (pressure, Archimedes, Pascal); standard atmosphere 76 cm Hg; hardness of water."
+  }
+ },
+ {
+  "id": 125,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 Science, Ch. 9 Gravitation (flotation, relative density has no unit)",
+   "NCERT Class 11 Physics, Ch. 9 Mechanical Properties of Fluids (surface tension, viscosity)",
+   "https://www.britannica.com/science/specific-gravity",
+   "CRC Handbook densities: ice 0.917 g/cm3, iron 7.87 g/cm3"
+  ]
+ },
+ {
+  "id": 126,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 6 Science (old), Ch. on The Earth in the Solar System / Class 8 Ch. 17 Stars and the Solar System",
+   "https://www.iau.org/public/themes/constellations/ (88 constellations)",
+   "https://www.iau.org/news/pressreleases/detail/iau0603/ (Pluto dwarf planet, 2006)",
+   "https://www.isro.gov.in/Chandrayaan3_Details.html (landing 23 Aug 2023, south polar region)",
+   "https://www.britannica.com/topic/Halleys-Comet (period about 76 years)"
+  ]
+ },
+ {
+  "id": 127,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 10 Science, Ch. 9 Light: Reflection and Refraction (jesc109): f = R/2, 1/v + 1/u = 1/f, n water 1.33, crown glass 1.52",
+   "NCERT Class 10 Science, Ch. 10 The Human Eye and the Colourful World (jesc110): least distance 25 cm, myopia concave, hypermetropia convex",
+   "NCERT Class 12 Physics Ch. 9 Ray Optics (total internal reflection, optical fibres)"
+  ]
+ },
+ {
+  "id": 128,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 Science, Ch. 11 Sound (iesc111): medium needed, 20 Hz to 20 kHz, echo distance about 17.2 m, loudness/pitch/quality",
+   "https://www.britannica.com/science/sound-physics",
+   "Python check: 340*0.1/2 = 17.0 m"
+  ]
+ },
+ {
+  "id": 129,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 11 Physics, Ch. 10 Thermal Properties of Matter (F = 9C/5+32, specific heat of water, method of mixtures)",
+   "https://www.nist.gov/pml/owm/si-units-temperature (K = C + 273.15)",
+   "Python check: 37*9/5+32 = 98.6"
+  ]
+ },
+ {
+  "id": 130,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 Science, Ch. 7 Motion, Ch. 8 Force and Laws of Motion, Ch. 9 Gravitation (g = 9.8 m/s2)",
+   "NCERT Class 8 Science (old) Ch. 12 Friction: static > sliding > rolling",
+   "Python check: v = 0+2*5 = 10 m/s; s = 0.5*2*25 = 25 m"
+  ]
+ },
+ {
+  "id": 131,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 Science, Ch. 10 Work and Energy (iesc110): W = Fs, KE = mv^2/2, PE = mgh, law of conservation of energy",
+   "https://www.britannica.com/science/horsepower (1 hp about 746 W)",
+   "Python check: 2*9.8*10 = 196 J"
+  ]
+ },
+ {
+  "id": 132,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 6 Science (old) Ch. 13 Fun with Magnets",
+   "NCERT Class 10 Science Ch. 12 Magnetic Effects of Electric Current (field lines N to S outside, never cross)",
+   "https://www.britannica.com/science/lodestone"
+  ]
+ },
+ {
+  "id": 133,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 10 Science, Ch. 11 Electricity (jesc111): V = IR, R = ρl/A, series/parallel, P = VI = I^2R, 1 kWh = 1 unit",
+   "NCERT Class 10 Science, Ch. 12 Magnetic Effects (Fleming's left-hand rule, motor; generator/EMI in older edition)",
+   "NCERT Class 8 Science (old) Ch. 14 Chemical Effects of Electric Current (electroplating)",
+   "Python check: 1/(1/6+1/3) = 2 ohm"
+  ]
+ },
+ {
+  "id": 134,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 6 Science (old) Ch. 5 Separation of Substances; Class 9 Ch. 2 Is Matter Around Us Pure (sublimation, chromatography)",
+   "NCERT Class 8 Science (old) Ch. 3 Synthetic Fibres and Plastics (rayon from wood pulp, thermoplastics vs thermosetting, bakelite, melamine)",
+   "https://www.britannica.com/technology/rayon"
+  ]
+ },
+ {
+  "id": 135,
+  "verdict": "fix",
+  "problem": "Telugu dropped 'dull' for non-metals (says only పెళుసు). Added to match English.",
+  "en_fixed": "Acids: sour, blue litmus to red, pH below 7; bases: bitter, soapy, red litmus to blue, pH above 7. Neutralisation: HCl + NaOH → NaCl + H2O. Metals: lustrous, malleable, ductile, good conductors (mercury is liquid); non-metals: dull, brittle (bromine liquid). Coal, petroleum: exhaustible fossil fuels. Combustion needs fuel, oxygen and ignition temperature; hydrogen has the highest calorific value.",
+  "te_fixed": "ఆమ్లాలు: పులుపు, నీలి లిట్మస్ ఎరుపుగా, pH 7 కన్నా తక్కువ; క్షారాలు: చేదు, జారుడు, ఎరుపు లిట్మస్ నీలిగా, pH 7 కన్నా ఎక్కువ. తటస్థీకరణం: HCl + NaOH → NaCl + H2O. లోహాలు: మెరుపు, స్తరణీయత, తాంతవత, మంచి వాహకాలు (పాదరసం ద్రవం); అలోహాలు: మెరుపు ఉండదు, పెళుసు (బ్రోమిన్ ద్రవం). బొగ్గు, పెట్రోలియం తరిగిపోయే శిలాజ ఇంధనాలు. దహనానికి ఇంధనం, ఆక్సిజన్, జ్వలన ఉష్ణోగ్రత అవసరం; హైడ్రోజన్ కెలోరిఫిక్ విలువ అత్యధికం.",
+  "sources": [
+   "NCERT Class 10 Science Ch. 2 Acids, Bases and Salts (jesc102)",
+   "NCERT Class 10 Science Ch. 3 Metals and Non-metals (jesc103): mercury liquid metal, bromine liquid non-metal, non-metals dull and brittle",
+   "NCERT Class 8 Science (old) Ch. 6 Combustion and Flame: calorific value table, hydrogen 150,000 kJ/kg highest"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NCERT Class 7/8/10 Science (acids/bases, metals/non-metals, combustion, calorific value table: hydrogen highest)."
+  }
+ },
+ {
+  "id": 136,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 Science Ch. 3 Atoms and Molecules (iesc103): Lavoisier, Proust, water H:O = 1:8 by mass",
+   "NCERT Class 10 Science Ch. 1 Chemical Reactions and Equations (jesc101): types, Fe + CuSO4",
+   "Python check: 2*2 + 32 = 36"
+  ]
+ },
+ {
+  "id": 137,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 Science Ch. 3 Atoms and Molecules and Ch. 4 Structure of the Atom (iesc104): Dalton, mole, Rutherford, Bohr, isotopes, 2n^2, Na 2,8,1",
+   "https://physics.nist.gov/cgi-bin/cuu/Value?na (Avogadro 6.02214076e23 mol^-1, exact)",
+   "NCERT Class 11 Chemistry Ch. 2 Structure of Atom (four quantum numbers)"
+  ]
+ },
+ {
+  "id": 138,
+  "verdict": "fix",
+  "problem": "Telugu 'పీరియడ్‌లో పరిమాణం తగ్గుతుంది' gives no direction; size decreases left to right across a period. Direction made explicit in both versions.",
+  "en_fixed": "Dobereiner's triads: the middle mass is the mean of the other two (Li 7, K 39, so Na 23). Newlands' octaves: every 8th element is like the 1st. Mendeleev (1869) arranged elements by atomic mass and left gaps (eka-aluminium = gallium). Modern table: by atomic number (Moseley), 18 groups, 7 periods. Across a period (left to right) atoms shrink; down a group size and metallic character rise.",
+  "te_fixed": "డోబరైనర్ త్రికాలు: మధ్య మూలకం ద్రవ్యరాశి మిగతా రెండింటి సగటు (Li 7, K 39, కాబట్టి Na 23). న్యూలాండ్స్ అష్టక నియమం: ప్రతి 8వ మూలకం 1వ దాన్ని పోలి ఉంటుంది. మెండలీఫ్ (1869) పరమాణు ద్రవ్యరాశి ప్రకారం అమర్చి ఖాళీలు వదిలాడు (ఏకా-అల్యూమినియం = గాలియం). ఆధునిక పట్టిక: పరమాణు సంఖ్య ప్రకారం (మోస్లే), 18 గ్రూపులు, 7 పీరియడ్లు. పీరియడ్‌లో ఎడమ నుంచి కుడికి పరిమాణం తగ్గుతుంది; గ్రూపులో కిందికి పరిమాణం, లోహ స్వభావం పెరుగుతాయి.",
+  "sources": [
+   "NCERT Class 10 Science (pre-2023) Ch. 5 Periodic Classification of Elements: Dobereiner, Newlands, Mendeleev 1869, eka-aluminium = gallium, Moseley, 18 groups 7 periods, trends",
+   "https://www.britannica.com/science/periodic-table",
+   "Python check: (7+39)/2 = 23"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NCERT Class 10 (old) Periodic Classification chapter; Li 7, Na 23, K 39 checked: (7+39)/2 = 23."
+  }
+ },
+ {
+  "id": 139,
+  "verdict": "fix",
+  "problem": "Telugu says ionic substances 'dissolve in water' (నీటిలో కరుగుతాయి) instead of 'conduct electricity when molten or dissolved'. Changed fact; corrected.",
+  "en_fixed": "Atoms bond to get 8 outer electrons (octet). Ionic bond: electrons transferred (Na+ Cl-); ionic solids: high melting point, conduct when molten or dissolved. Covalent bond: electrons shared (H2 single, O2 double, N2 triple). Shapes (VSEPR): BeCl2 linear 180°, BF3 trigonal 120°, CH4 tetrahedral 109°28', H2O bent 104°31'.",
+  "te_fixed": "పరమాణువులు బాహ్య కక్ష్యలో 8 ఎలక్ట్రాన్లు (అష్టకం) పొందడానికి బంధం ఏర్పరుస్తాయి. అయానిక బంధం: ఎలక్ట్రాన్ల బదిలీ (Na+ Cl-); అయానిక పదార్థాలు: అధిక ద్రవీభవన స్థానం, ద్రవ స్థితిలో లేదా నీటిలో కరిగినప్పుడు విద్యుత్తును ప్రసరిస్తాయి. సమయోజనీయ బంధం: ఎలక్ట్రాన్ల పంపకం (H2 ఏక, O2 ద్వి, N2 త్రి బంధం). ఆకారాలు (VSEPR): BeCl2 రేఖీయం 180°, BF3 త్రికోణీయం 120°, CH4 చతుర్ముఖీయం 109°28', H2O వంగిన 104°31'.",
+  "sources": [
+   "Telangana SCERT Class 10 Physical Science, Chemical Bonding chapter (VSEPR shapes; H2O 104°31' as used in TS/AP Telugu-medium material: https://allen.in/dn/qna/644327434)",
+   "https://education.sakshi.com/sites/default/files/pdf/2015/01/20/Chemical_Bonding_10.pdf (Sakshi: BeCl2 180°, CH4 109°28', ionic high melting points)",
+   "NCERT Class 10 Science Ch. 3 Metals and Non-metals: ionic compounds conduct in molten state and in aqueous solution",
+   "NCERT Class 11 Chemistry Ch. 4 Chemical Bonding (BF3 120°, H2O 104.5°)"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "https://allen.in/dn/qna/644327434 and https://apboardsolutions.com/?p=4025 (TS/AP Class 10 Chemical Bonding uses 104 deg 31' for H2O); VSEPR angles BeCl2 180, BF3 120, CH4 109 deg 28'."
+  }
+ },
+ {
+  "id": 140,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 10 Science Ch. 3 Metals and Non-metals (jesc103): froth flotation, roasting, calcination, reduction, electrolytic refining, thermit reaction, activity series and extraction",
+   "NCERT Class 12 Chemistry Ch. 6 General Principles and Processes of Isolation of Elements"
+  ]
+ },
+ {
+  "id": 141,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.britannica.com/biography/Edward-Jenner (smallpox vaccine 1796)",
+   "https://www.britannica.com/biography/Alexander-Fleming (penicillin 1928)",
+   "NCF 2005 (NCERT) on connecting knowledge to life outside school"
+  ]
+ },
+ {
+  "id": 142,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 Science Ch. 5 The Fundamental Unit of Life and Ch. 6 Tissues",
+   "NCERT Class 11 Biology Ch. 2 Biological Classification (Whittaker 1969 five kingdoms) and Ch. 8 Cell: Hooke 1665, Schleiden, Schwann, Virchow",
+   "https://www.britannica.com/science/cell-theory"
+  ]
+ },
+ {
+  "id": 143,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 6 Science (old) Ch. 7 Getting to Know Plants; Class 7 (old) Ch. 12 Reproduction in Plants: seed dispersal by wind (drumstick, maple, madar, cotton), water (coconut), animals (Xanthium, Urena), bursting (castor, balsam)",
+   "NCERT Class 6 Science (old) Ch. 3 Fibre to Fabric (cotton seed hairs, jute stem, coir)"
+  ]
+ },
+ {
+  "id": 144,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 7 Science (old) Ch. 12 Reproduction in Plants (budding, fragmentation, spores, vegetative propagation)",
+   "NCERT Class 10 Science Ch. 5 Life Processes (photosynthesis equation, respiration)",
+   "NCERT Class 8 Science (old) Ch. 2 Microorganisms table: rust of wheat (fungi); https://www.britannica.com/science/rice-blast (fungal)"
+  ]
+ },
+ {
+  "id": 145,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 10 Science Ch. 5 Life Processes (four-chambered heart)",
+   "NCERT Class 6 Science (old) Ch. 2 Components of Food: deficiency diseases table",
+   "https://www.who.int/news-room/fact-sheets/detail/hiv-aids (HIV transmission routes; not by casual contact)",
+   "https://www.britannica.com/science/human-skeleton (206 bones)"
+  ]
+ },
+ {
+  "id": 146,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 8 Science (old) Ch. 2 Microorganisms: Friend and Foe (Lactobacillus, yeast, Rhizobium, malaria by female Anopheles; citrus canker bacteria, rust of wheat fungi, yellow vein mosaic of okra virus)",
+   "https://www.who.int/news-room/fact-sheets/detail/malaria"
+  ]
+ },
+ {
+  "id": 147,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 10 Science Ch. 13 Our Environment (10 per cent law)",
+   "NCERT Class 9 Science (old) Ch. 14 Natural Resources (nitrogen 78%, nitrogen fixation by Rhizobium and lightning)",
+   "https://ebooks.inflibnet.ac.in/esp03/chapter/hot-spots-of-biodiversity/ (India: Himalaya, Indo-Burma, Western Ghats-Sri Lanka, Sundaland)"
+  ]
+ },
+ {
+  "id": 148,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.nature.com/articles/nbt0502-415 (GEAC cleared three Bt cotton hybrids, 2002)",
+   "https://www.britannica.com/science/gene-therapy (first approved trial 1990, ADA deficiency)",
+   "NCERT Class 12 Biology Ch. 10/12 Biotechnology and its Applications (human insulin from bacteria, Bt cotton)",
+   "https://www.britannica.com/biography/Norman-Borlaug"
+  ]
+ },
+ {
+  "id": 149,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.britannica.com/biography/Chandrasekhara-Venkata-Raman (Raman effect 28 Feb 1928, Nobel 1930)",
+   "https://dst.gov.in/national-science-day (28 February)",
+   "Schwab, J.J. (1962/1964) on substantive and syntactical structures of a discipline",
+   "https://www.britannica.com/biography/Aryabhata-I (Aryabhatiya 499 CE)"
+  ]
+ },
+ {
+  "id": 150,
+  "verdict": "fix",
+  "problem": "Misattribution: 'knowledge, understanding, application, skill' is the Indian classroom (NCERT-style) set of instructional objectives, not Bloom's 1956 list. Bloom's cognitive domain has 6 levels: knowledge, comprehension, application, analysis, synthesis, evaluation. An exam question on Bloom's levels would be answered wrongly.",
+  "en_fixed": "Values: intellectual, utilitarian, disciplinary, cultural, moral, aesthetic, vocational. Main aim: the scientific temper of Article 51A(h). Instructional objectives used in Indian classrooms: knowledge, understanding, application, skill (Bloom's 1956 cognitive domain has 6 levels: knowledge, comprehension, application, analysis, synthesis, evaluation). TS academic standards: conceptual understanding; questions and hypotheses; experiments and field work; information skills, projects; drawing, models; appreciation, values; daily-life use.",
+  "te_fixed": "విలువలు: బౌద్ధిక, ప్రయోజన, క్రమశిక్షణ, సాంస్కృతిక, నైతిక, సౌందర్య, వృత్తి. ప్రధాన లక్ష్యం: ఆర్టికల్ 51A(h) చెప్పే శాస్త్రీయ దృక్పథం. భారతీయ తరగతి గదుల్లో బోధనా లక్ష్యాలు: జ్ఞానం, అవగాహన, వినియోగం, నైపుణ్యం (బ్లూమ్ 1956 జ్ఞానాత్మక రంగంలో 6 స్థాయిలు: జ్ఞానం, గ్రహణం, వినియోగం, విశ్లేషణ, సంశ్లేషణ, మూల్యాంకనం). TS విద్యా ప్రమాణాలు: విషయావగాహన; ప్రశ్నించడం, పరికల్పన; ప్రయోగాలు, క్షేత్ర పరిశీలన; సమాచార నైపుణ్యాలు, ప్రాజెక్టులు; బొమ్మలు, నమూనాలు; ప్రశంస, విలువలు; నిత్యజీవిత వినియోగం.",
+  "sources": [
+   "https://www.ebsco.com/research-starters/education/taxonomy-educational-objectives-cognitive-domain (Bloom's six levels: knowledge, comprehension, application, analysis, synthesis, evaluation)",
+   "Bloom, B.S. et al. (1956) Taxonomy of Educational Objectives, Handbook I: Cognitive Domain",
+   "https://www.slideshare.net/slideshow/academic-standards-in-biological-science-text-bookspptx/260024921 (TS science academic standards AS1-AS7)",
+   "Constitution of India, Article 51A(h)"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "https://cdn1.byjus.com/wp-content/uploads/2019/07/Telangana-board-class-8-Biological-Science-TextbookEnglish-Medium.pdf (7 TS science academic standards); Constitution Art. 51A(h)."
+  }
+ },
+ {
+  "id": 151,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://science-education-research.com/?p=43923 (heuristic method, H.E. Armstrong)",
+   "https://education-uk.org/documents/kilpatrick1918/index.html (Kilpatrick 1918: 'wholehearted purposeful activity')",
+   "Dewey, J. (1910) How We Think (steps of reflective thinking)"
+  ]
+ },
+ {
+  "id": 152,
+  "verdict": "fix",
+  "problem": "'The more senses used, the longer it is remembered' is attributed to Dale's Cone, but Dale made no retention claim; the cone orders experiences from concrete (base) to abstract (top). The retention link is a well-documented myth.",
+  "en_fixed": "Edgar Dale's Cone of Experience: direct, purposeful experience at the base, verbal symbols at the top; experiences become more abstract going up the cone (the retention percentages often shown with it are not Dale's). Types: audio (radio), visual (charts, models, specimens), audio-visual (videos); projected and non-projected. Improvised low-cost or no-cost TLM from local things (bottles, straws, balloons). A science kit helps a school without a lab.",
+  "te_fixed": "ఎడ్గార్ డేల్ అనుభవ శంకువు: అడుగున ప్రత్యక్ష, ఉద్దేశపూర్వక అనుభవాలు, పైన మాటల సంకేతాలు; పైకి వెళ్లే కొద్దీ అనుభవాలు అమూర్తంగా మారతాయి (దానితో చూపించే గుర్తుంచుకునే శాతాలు డేల్ ఇచ్చినవి కావు). రకాలు: శ్రవ్య (రేడియో), దృశ్య (చార్టులు, నమూనాలు, స్పెసిమెన్లు), దృశ్య-శ్రవ్య (వీడియోలు); ప్రక్షేపిత, అప్రక్షేపిత. స్థానిక వస్తువులతో (సీసాలు, స్ట్రాలు, బెలూన్లు) తక్కువ ఖర్చు లేదా ఖర్చు లేని బోధనోపకరణాలు. ప్రయోగశాల లేని బడికి సైన్స్ కిట్ ఉపయోగం.",
+  "sources": [
+   "https://peer.asee.org/a-refutation-of-the-percentages-often-associated-with-edgar-dale-s-cone-of-learning.pdf (Dale gave no retention numbers; cone ranks media by concreteness)",
+   "https://en.wikipedia.org/wiki/Learning_pyramid",
+   "Dale, E. (1946/1969) Audio-Visual Methods in Teaching (direct purposeful experiences at base, verbal symbols at top)"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Dale (1946); Molenda (2003) on misattributed retention figures."
+  }
+ },
+ {
+  "id": 153,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Lab manuals / Class 10 Science Ch. 2 (dilute by adding acid to water, never water to acid)",
+   "Telangana/SCERT science methodology texts on lab organisation (stock and breakage registers)"
+  ]
+ },
+ {
+  "id": 154,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCF 2005 (NCERT), Ch. 3 and Ch. 5: teacher as facilitator, linking to local context",
+   "Constitution of India, Article 51A(h)",
+   "NCERT Position Paper, National Focus Group on Teaching of Science (2006)"
+  ]
+ },
+ {
+  "id": 155,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dbuniversity.ac.in/pdfs/ncte/11-science.pdf (NCERT Position Paper on Teaching of Science: six validities cognitive, content, process, historical, environmental, ethical)",
+   "NCF 2005, National Steering Committee chaired by Prof. Yash Pal (ncert.nic.in/pdf/nc-framework/nf2005-english.pdf)",
+   "AP SCERT State Curriculum Framework 2011 (academic standards, CCE)"
+  ]
+ },
+ {
+  "id": 156,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.ebsco.com/research-starters/education/spiral-curriculum (Bruner's spiral curriculum)",
+   "https://scert.telangana.gov.in (SCERT Telangana publishes state science textbooks)",
+   "NCF 2005 on textbooks as one of many resources"
+  ]
+ },
+ {
+  "id": 157,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "RTE Act 2009 Section 29(2)(h): comprehensive and continuous evaluation",
+   "https://teachersbadi.in/formative-assessment-fa-i-ii-iii-iv-tools-marks-grades-guidelines-ps-ups-high-schools/ (Telangana FA tools: children participation and reflection / read and reflect, written works, project works, slip test)",
+   "Kelley (1939) 27% upper/lower groups for item analysis; Python check: P = 30/50 = 0.6, D = (20-10)/25 = 0.4"
+  ]
+ },
+ {
+  "id": 158,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 6 Geography 'The Earth: Our Habitat', Ch. 4 Maps (scale, directions, conventional signs)",
+   "https://surveyofindia.gov.in (Survey of India, est. 1767)",
+   "https://www.britannica.com/biography/Ptolemy (Geography, c. 150 CE)"
+  ]
+ },
+ {
+  "id": 159,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 6 Geography Ch. 2 Globe: Latitudes and Longitudes (181 parallels incl. equator, 360 meridians, IST 82°30'E = GMT+5:30) and Ch. 3 Motions of the Earth",
+   "TS SCERT Class 6 Social Studies, 'Globe – A Model of the Earth'",
+   "https://www.britannica.com/place/Earth (age c. 4.6 billion years)"
+  ]
+ },
+ {
+  "id": 160,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 11 'Fundamentals of Physical Geography' Ch. 9 Solar Radiation, Heat Balance and Temperature (normal lapse rate 6.5°C per 1,000 m)",
+   "https://www.britannica.com/science/insolation",
+   "Arithmetic: 40×9/5+32 = 104 (checked in Python)"
+  ]
+ },
+ {
+  "id": 161,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 7 Geography 'Our Environment' Ch. 4 Air and Ch. 5 Water; NCERT Class 9 Contemporary India Ch. 4 Climate (rain shadow east of Western Ghats)",
+   "https://www.britannica.com/science/orographic-precipitation"
+  ]
+ },
+ {
+  "id": 162,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 8 / TS SCERT Class 7 Social Studies chapters on Africa and Europe",
+   "https://www.britannica.com/place/Nile-River (c. 6,650 km)",
+   "https://www.britannica.com/place/Africa (only continent crossed by both tropics and the equator)",
+   "https://www.britannica.com/place/Volga-River (longest river in Europe)"
+  ]
+ },
+ {
+  "id": 163,
+  "verdict": "fix",
+  "problem": "Sex ratio 940 is the provisional Census 2011 figure; the final figure is 943 (also used in note 192). Other figures verified.",
+  "en_fixed": "India: 32.87 lakh sq km (2.4% of world land). Census 2011: 121 crore people, density 382 per sq km, literacy 74.04%, sex ratio 943. IMD seasons: winter, summer, south-west monsoon (June-September), retreating monsoon. Telangana: 1,12,077 sq km on the Deccan plateau; Godavari and Krishna basins; black and red soils; coal mined by Singareni Collieries in the Godavari valley.",
+  "te_fixed": "భారత్: 32.87 లక్షల చ.కి.మీ. (ప్రపంచ భూభాగంలో 2.4%). జనగణన 2011: 121 కోట్ల జనాభా, జనసాంద్రత చ.కి.మీ.కు 382, అక్షరాస్యత 74.04%, లింగ నిష్పత్తి 943. IMD రుతువులు: శీతాకాలం, వేసవి, నైరుతి రుతుపవనాలు (జూన్-సెప్టెంబర్), తిరోగమన రుతుపవనాలు. తెలంగాణ: దక్కన్ పీఠభూమిపై 1,12,077 చ.కి.మీ.; గోదావరి, కృష్ణా పరీవాహకాలు; నల్లరేగడి, ఎర్ర నేలలు; గోదావరి లోయలో సింగరేణి బొగ్గు గనులు.",
+  "sources": [
+   "https://mospi.gov.in/sites/default/files/reports_and_publication/statistical_publication/Women_Men/mw21/Chapter%201%20Population%20and%20Related%20Statistics.pdf (Census 2011 sex ratio 943)",
+   "https://knowindia.india.gov.in/profile/literacy.php (literacy 74.04%)",
+   "https://ecostat.telangana.gov.in/telangana_glance.html (Telangana 1,12,077 sq km)"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "https://ecostat.telangana.gov.in/telangana_glance.html (area 1,12,077 sq km); Census 2011 PCA (121.09 crore, density 382, literacy 74.04%, sex ratio 943); IMD four seasons."
+  }
+ },
+ {
+  "id": 164,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 10 Contemporary India II Ch. 4 Agriculture (kharif/rabi/zaid)",
+   "https://agriwelfare.gov.in Agriculture Census (marginal <1 ha, small 1-2 ha, large >=10 ha)",
+   "https://cacp.da.gov.in (MSP fixed by Government on CACP recommendation)",
+   "NABARD SHG-Bank Linkage guidelines (10-20 members)"
+  ]
+ },
+ {
+  "id": 165,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "TS SCERT Class 8 Social Studies (handicrafts, Sirpur Kagaznagar paper)",
+   "https://amul.com/m/about-us (Kaira union registered 1946)",
+   "https://www.britannica.com/event/Industrial-Revolution"
+  ]
+ },
+ {
+  "id": 166,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 10 Contemporary India II Ch. 6 Manufacturing Industries",
+   "https://www.indiacode.nic.in/bitstream/123456789/8562/1/act_3_of_2014.pdf (TS-iPASS Act 3 of 2014)",
+   "https://en.wikipedia.org/wiki/TG-iPASS"
+  ]
+ },
+ {
+  "id": 167,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 10 Economics 'Understanding Economic Development' Ch. 2 Sectors of the Indian Economy",
+   "Economic Survey of India (services > 50% of GVA, ~30% of employment)"
+  ]
+ },
+ {
+  "id": 168,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 10 Economics Ch. 3 Money and Credit",
+   "https://www.rbi.org.in/Scripts/AboutusDisplay.aspx (RBI est. 1 April 1935)",
+   "https://www.npci.org.in/what-we-do/upi/product-overview (UPI launched 2016)"
+  ]
+ },
+ {
+  "id": 169,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 11/12 economics (CPI, inflation)",
+   "https://www.gstcouncil.gov.in (GST from 1 July 2017)",
+   "Arithmetic: (212-200)/200 = 6% (checked in Python)"
+  ]
+ },
+ {
+  "id": 170,
+  "verdict": "fix",
+  "problem": "Outdated: MGNREGA (100 days) was replaced by the VB-G RAM G Act 2025 (125 days), in force across India from 1 July 2026.",
+  "en_fixed": "Sectors: primary (farming, mining), secondary (industry), tertiary (services). GDP = value of all final goods and services produced in a year (final only: no double counting). Per capita income = national income / population. HDI (UNDP, since 1990): life expectancy, schooling, income. Organised: registered, regular pay, labour laws; unorganised: small, irregular. MGNREGA 2005 gave 100 days of work; from 1 July 2026 the VB-G RAM G Act 2025 replaced it with 125 days.",
+  "te_fixed": "రంగాలు: ప్రాథమిక (వ్యవసాయం, గనులు), ద్వితీయ (తయారీ), తృతీయ (సేవలు). GDP = ఒక సంవత్సరంలో ఉత్పత్తైన అంతిమ వస్తుసేవల విలువ (రెండుసార్లు లెక్కించకుండా అంతిమ వస్తువులే). తలసరి ఆదాయం = జాతీయ ఆదాయం / జనాభా. HDI (UNDP, 1990 నుంచి): ఆయుర్దాయం, చదువు, ఆదాయం. సంఘటిత రంగం: నమోదు, క్రమ వేతనం, కార్మిక చట్టాలు; అసంఘటిత: చిన్న, అక్రమ ఉపాధి. MGNREGA 2005 ద్వారా 100 రోజుల పని; 1 జులై 2026 నుంచి దాని స్థానంలో VB-G RAM G చట్టం 2025: 125 రోజులు.",
+  "sources": [
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=2259773 (in force 1 July 2026, 125 days)",
+   "https://www.newsonair.gov.in/president-murmu-assents-to-vb-g-ram-g-bill-2025 (replaces MGNREGA)",
+   "https://en.wikipedia.org/wiki/Viksit_Bharat%E2%80%93Guarantee_for_Rozgar_and_Ajeevika_Mission_(Gramin)_Act,_2025",
+   "NCERT Class 10 Economics Ch. 2 (sectors, organised/unorganised)"
+  ],
+  "check3": {
+   "verdict": "fix",
+   "problem": "Telugu mistranslations: 'అక్రమ' (unorganised = irregular) normally means 'illegal' in Telugu, which changes the meaning; secondary sector given as 'తయారీ' (manufacturing) while English says industry. English facts verified: VB-G RAM G Act 2025 came into force 1 July 2026 with 125 days, replacing MGNREGA (100 days); HDI from 1990.",
+   "sources": "https://newsonair.gov.in/vb-g-ram-g-act-comes-into-force-shivraj-singh-chouhan-calls-it-historic-milestone/ ; https://www.business-standard.com/india-news/vb-g-ram-g-replacing-mgnrega-to-come-into-force-across-india-from-july-1-126051100540_1.html ; UNDP HDR 1990."
+  }
+ },
+ {
+  "id": 171,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Indian Public Health Standards (MoHFW): sub-centre 5,000, PHC 30,000, CHC 1,20,000 in plains",
+   "https://nha.gov.in/PM-JAY (Rs 5 lakh per family per year, launched 2018)",
+   "https://aarogyasri.telangana.gov.in"
+  ]
+ },
+ {
+  "id": 172,
+  "verdict": "fix",
+  "problem": "Telugu adds 'rapid' (వేగవంతమైన) not in the English definition; English facts verified (WTO 1995 Geneva, GATT 1947, IMF 1944 Bretton Woods).",
+  "en_fixed": "Globalisation = integration of countries by flows of goods, services, investment, technology, people. An MNC owns or controls production in more than one country. Enablers: IT, containers, liberalisation (India, 1991). WTO: 1 January 1995, Geneva, replaced GATT (1947). IMF: Bretton Woods 1944, Washington DC. Risk: small producers lose out.",
+  "te_fixed": "ప్రపంచీకరణ = వస్తువులు, సేవలు, పెట్టుబడి, సాంకేతికత, ప్రజల ప్రవాహాలతో దేశాల అనుసంధానం. బహుళజాతి సంస్థ (MNC) ఒకటి కంటే ఎక్కువ దేశాల్లో ఉత్పత్తిని కలిగి ఉంటుంది లేదా నియంత్రిస్తుంది. కారకాలు: IT, కంటైనర్లు, సరళీకరణ (భారత్, 1991). WTO: 1 జనవరి 1995, జెనీవా, GATT (1947) స్థానంలో. IMF: 1944 బ్రెట్టన్ వుడ్స్, వాషింగ్టన్ DC. ముప్పు: చిన్న ఉత్పత్తిదారులకు నష్టం.",
+  "sources": [
+   "https://www.wto.org/english/thewto_e/whatis_e/whatis_e.htm",
+   "https://www.imf.org/en/About/Factsheets/IMF-at-a-Glance",
+   "NCERT Class 10 Economics Ch. 4 Globalisation and the Indian Economy"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "WTO.org (established 1 Jan 1995, Geneva; GATT 1947); IMF.org (Bretton Woods 1944, Washington DC)."
+  }
+ },
+ {
+  "id": 173,
+  "verdict": "fix",
+  "problem": "Outdated: since 1 January 2023 NFSA grain is given free of cost under PMGKAY (extended for five years from 1 January 2024), so 'ration shops sell grain cheaply' is no longer accurate for NFSA.",
+  "en_fixed": "Food security = availability, access and absorption of enough food for all. FCI (1965) keeps buffer stocks; PDS ration shops give NFSA grain free since 1 January 2023 (PMGKAY). NFSA 2013 covers up to 75% of rural and 50% of urban people: 5 kg grain per person a month; Antyodaya households 35 kg. Sustainable development (Brundtland Report, 1987): meet today's needs without harming future generations.",
+  "te_fixed": "ఆహార భద్రత = అందరికీ సరిపడా ఆహారం లభ్యత, అందుబాటు, పోషణ. FCI (1965) బఫర్ నిల్వలు ఉంచుతుంది; PDS రేషన్ దుకాణాలు 1 జనవరి 2023 నుంచి NFSA ధాన్యాన్ని ఉచితంగా ఇస్తున్నాయి (PMGKAY). NFSA 2013: గ్రామాల్లో 75%, పట్టణాల్లో 50% వరకు ప్రజలు; నెలకు మనిషికి 5 కిలోల ధాన్యం; అంత్యోదయ కుటుంబాలకు 35 కిలోలు. సుస్థిర అభివృద్ధి (బ్రంట్‌లాండ్ నివేదిక, 1987): భవిష్యత్ తరాలకు హాని లేకుండా నేటి అవసరాలు.",
+  "sources": [
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1890272 (free foodgrains to AAY/PHH from 1 Jan 2023)",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1980686 (extended five years from 1 Jan 2024)",
+   "https://nfsa.gov.in (75%/50% coverage, 5 kg, AAY 35 kg)",
+   "NCERT Class 9 Economics Ch. 4 Food Security in India"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NFSA 2013 s.3, Schedule (indiacode.nic.in); FCI set up 14 Jan 1965 under Food Corporations Act 1964; PIB: free foodgrains under NFSA/PMGKAY from 1 Jan 2023; Brundtland Report 1987."
+  }
+ },
+ {
+  "id": 174,
+  "verdict": "fix",
+  "problem": "Telugu adds '(మేయర్)' (mayor), which is not in the English; English facts verified.",
+  "en_fixed": "Balwant Rai Mehta Committee (1957) proposed 3 tiers. 73rd Amendment (1992, in force 24 April 1993): Gram Panchayat (Sarpanch, Gram Sabha of all voters), Mandal Parishad (MPTCs), Zilla Parishad (ZPTCs); one-third seats for women; elections every 5 years. PESA Act 1996 gives tribal Gram Sabhas power over land and forest produce. 74th Amendment: Nagar Panchayat, Municipality, Municipal Corporation.",
+  "te_fixed": "బల్వంతరాయ్ మెహతా కమిటీ (1957) 3 అంచెలు సూచించింది. 73వ సవరణ (1992, అమలు 24 ఏప్రిల్ 1993): గ్రామ పంచాయతీ (సర్పంచ్, ఓటర్లందరి గ్రామసభ), మండల పరిషత్ (MPTCలు), జిల్లా పరిషత్ (ZPTCలు); మహిళలకు మూడో వంతు సీట్లు; ప్రతి 5 ఏళ్లకు ఎన్నికలు. PESA చట్టం 1996: గిరిజన గ్రామసభలకు భూమి, అటవీ ఉత్పత్తులపై అధికారం. 74వ సవరణ: నగర పంచాయతీ, మున్సిపాలిటీ, మున్సిపల్ కార్పొరేషన్.",
+  "sources": [
+   "https://legislative.gov.in/constitution-of-india/ (Arts 243-243ZG, 73rd and 74th Amendments)",
+   "https://www.indiacode.nic.in PESA Act 1996",
+   "NCERT Class 6 Social and Political Life I, Rural/Urban Administration"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Constitution (73rd Amendment) Act 1992, in force 24 April 1993; (74th Amendment) Act; PESA Act 1996; Balwant Rai Mehta Committee 1957."
+  }
+ },
+ {
+  "id": 175,
+  "verdict": "fix",
+  "problem": "Disputed points stated as certain: Kotilingala as 'early capital' is a contested claim (Satavahana capitals usually given as Pratishthana and Amaravati); founding of the 78 CE Saka era by Kanishka is no longer accepted by most historians (accession now dated c. 127 CE). Other facts verified.",
+  "en_fixed": "16 Mahajanapadas (c. 600 BCE); Vajji was a republic (gana-sangha). Mauryas: Chandragupta (c. 321 BCE); Ashoka took up dhamma after the Kalinga war (c. 261 BCE). Satavahanas: capitals Pratishthana (Paithan), later Amaravati; early coins at Kotilingala (Telangana), which some historians call their first capital. Kushans: Kanishka (the Saka era of 78 CE was once credited to him; many now date his rise to c. 127 CE). Guptas: Chandragupta I (320 CE), Samudragupta. Rashtrakutas: Ellora's Kailasa temple; Chola Rajaraja I: Brihadeeswara, Thanjavur.",
+  "te_fixed": "16 మహాజనపదాలు (సు. క్రీ.పూ. 600); వజ్జి గణతంత్రం. మౌర్యులు: చంద్రగుప్తుడు (సు. క్రీ.పూ. 321); కళింగ యుద్ధం (సు. క్రీ.పూ. 261) తర్వాత అశోకుడు ధమ్మం స్వీకరించాడు. శాతవాహనులు: రాజధానులు ప్రతిష్ఠానం (పైఠాన్), తర్వాత అమరావతి; కోటిలింగాల (తెలంగాణ)లో తొలి నాణేలు దొరికాయి, కొందరు చరిత్రకారులు దీన్ని తొలి రాజధాని అంటారు. కుషాణులు: కనిష్కుడు (క్రీ.శ. 78 శక శకాన్ని ఒకప్పుడు ఇతనికి ఆపాదించారు; ఇప్పుడు చాలామంది ఇతని పాలన సు. క్రీ.శ. 127 నుంచి అంటారు). గుప్తులు: మొదటి చంద్రగుప్తుడు (క్రీ.శ. 320), సముద్రగుప్తుడు. రాష్ట్రకూటులు: ఎల్లోరా కైలాస ఆలయం; చోళ రాజరాజు: తంజావూరు బృహదీశ్వరాలయం.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Satavahana_dynasty (capitals Pratishthana, Amaravati; Kotilingala coins, caution)",
+   "https://en.wikipedia.org/wiki/Kotilingala (homeland/capital claim disputed)",
+   "https://thehansindia.com/posts/index/Hans/2017-02-05/Kotalingala-The-First-Capital-of-Telugu-People/278396 (Telangana view)",
+   "https://en.wikipedia.org/wiki/Kanishka (Falk: accession 127 CE)",
+   "NCERT Class 6 Our Pasts I Ch. 6-11"
+  ],
+  "check3": {
+   "verdict": "fix",
+   "problem": "Telugu drops the regnal number: English says Chola Rajaraja I, Telugu says only 'రాజరాజు'. Added 'మొదటి'. Other dates (Chandragupta c.321 BCE, Kalinga c.261 BCE, Gupta era 320 CE, Kanishka 78 vs c.127 CE debate) consistent with standard histories.",
+   "sources": "NCERT Class 6/7 history (Our Pasts); R.S. Sharma, India's Ancient Past; Falk (2001) on Kanishka year 1 = c.127 CE."
+  }
+ },
+ {
+  "id": 176,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "TS SCERT Class 7 Social Studies chapters on Kakatiyas, Vijayanagara and Qutb Shahis",
+   "https://whc.unesco.org/en/list/1570 (Kakatiya Rudreshwara (Ramappa) Temple, inscribed 2021)",
+   "https://www.britannica.com/place/Vijayanagar (founded 1336; Talikota 1565)",
+   "https://www.britannica.com/place/Golconda (taken by Aurangzeb 1687)"
+  ]
+ },
+ {
+  "id": 177,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 7 Our Pasts II Ch. The Mughal Empire; NCERT Class 8 Our Pasts III Ch. 2-3",
+   "TS SCERT Class 8/9 Social Studies (Asaf Jahis, Telangana armed struggle 1946-51)",
+   "https://www.britannica.com/biography/Nizam-al-Mulk (Asaf Jah I, independent 1724)"
+  ]
+ },
+ {
+  "id": 178,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 12 Themes in Indian History III (Partition); NCERT Class 12 Politics in India since Independence Ch. 1",
+   "Sakshi Education, TS 10th Social: Hyderabad State and Operation Polo",
+   "https://en.wikipedia.org/wiki/Swami_Ramanand_Tirtha"
+  ]
+ },
+ {
+  "id": 179,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://legislative.gov.in/constitution-of-india/ (Art. 324; 61st Amendment Act 1988)",
+   "https://www.indiacode.nic.in (AP Water, Land and Trees Act 2002)",
+   "https://www.telanganalegislature.org.in (Assembly 119, Council 40)"
+  ]
+ },
+ {
+  "id": 180,
+  "verdict": "fix",
+  "problem": "Telugu parenthesis '(42వ సవరణ, 1976)' after only 'లౌకిక' does not say that both 'socialist' and 'secular' were added, as the English does. English facts verified.",
+  "en_fixed": "Constituent Assembly first met 9 Dec 1946; Drafting Committee chair Dr B.R. Ambedkar; adopted 26 Nov 1949, in force 26 Jan 1950. Preamble: sovereign, socialist, secular (both added 1976, 42nd Amendment), democratic republic; justice, liberty, equality, fraternity. Rule of law: equality before law (Art. 14). Courts: Supreme, High, district. Civil = disputes (suit); criminal = crimes (FIR).",
+  "te_fixed": "రాజ్యాంగ సభ తొలి సమావేశం 9 డిసెంబర్ 1946; ముసాయిదా కమిటీ అధ్యక్షుడు డా. బి.ఆర్. అంబేద్కర్; 26 నవంబర్ 1949న ఆమోదం, 26 జనవరి 1950 నుంచి అమలు. ప్రవేశిక: సార్వభౌమ, సామ్యవాద, లౌకిక (ఈ రెండూ 42వ సవరణ, 1976లో చేరాయి), ప్రజాస్వామ్య గణతంత్రం; న్యాయం, స్వేచ్ఛ, సమానత్వం, సౌభ్రాతృత్వం. చట్ట పాలన: చట్టం ముందు అందరూ సమానం (ఆర్టికల్ 14). కోర్టులు: సుప్రీం, హై, జిల్లా. సివిల్ = తగాదాలు (దావా); క్రిమినల్ = నేరాలు (FIR).",
+  "sources": [
+   "https://legislative.gov.in/constitution-of-india/ (Preamble; 42nd Amendment 1976; Art. 14)",
+   "NCERT Class 11 Indian Constitution at Work Ch. 1"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Constitution of India; Constituent Assembly Debates (first sitting 9 Dec 1946); 42nd Amendment 1976."
+  }
+ },
+ {
+  "id": 181,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 11 Themes in World History Ch. 7 Changing Cultural Traditions",
+   "https://www.britannica.com/event/Reformation (95 Theses 1517)"
+  ]
+ },
+ {
+  "id": 182,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 India and the Contemporary World I Ch. 1 French Revolution; TS SCERT Class 9/10 Social Studies",
+   "https://www.britannica.com/event/Glorious-Revolution",
+   "https://www.britannica.com/place/Myanmar (2015 election, 2021 coup)"
+  ]
+ },
+ {
+  "id": 183,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 11 Themes in World History Ch. 9 The Industrial Revolution",
+   "https://www.britannica.com/topic/Communist-Manifesto",
+   "https://www.parliament.uk/about/living-heritage/transformingsociety/electionsvoting/womenvote/ (1918 and 1928)"
+  ]
+ },
+ {
+  "id": 184,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 8 Our Pasts III Ch. 2/9; TS SCERT Class 9 Social Studies, Colonialism",
+   "https://www.britannica.com/event/Berlin-West-Africa-Conference (1884-85)"
+  ]
+ },
+ {
+  "id": 185,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 India and the Contemporary World I Ch. 3 Nazism and the Rise of Hitler",
+   "https://www.britannica.com/event/World-War-I",
+   "https://www.ushmm.org (about 6 million Jews killed)"
+  ]
+ },
+ {
+  "id": 186,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "TS SCERT Class 10 Social Studies, National Liberation Movements in the Colonies",
+   "https://www.britannica.com/event/Chinese-Revolution-1911-1912",
+   "https://www.britannica.com/event/Nigerian-civil-war (1967-70)"
+  ]
+ },
+ {
+  "id": 187,
+  "verdict": "fix",
+  "problem": "Telugu drops 'ending the Cold War'. English facts verified (UN 24 Oct 1945, 51 members, now 193; NAM Belgrade 1961; USSR dissolved 26 Dec 1991).",
+  "en_fixed": "UNO formed 24 October 1945 with 51 members; now 193. Cold War: USA vs USSR blocs. NAM: first summit at Belgrade (1961), led by Nehru, Nasser and Tito; India stayed out of both blocs. West Asia: Israel formed in 1948; Arab-Israeli wars and the Palestine question continue. Peace movements opposed nuclear arms. USSR broke up on 26 December 1991 into 15 countries, ending the Cold War.",
+  "te_fixed": "ఐరాస 24 అక్టోబర్ 1945న 51 సభ్య దేశాలతో ఏర్పడింది; ఇప్పుడు 193. ప్రచ్ఛన్న యుద్ధం: అమెరికా, సోవియట్ కూటములు. అలీనోద్యమం: తొలి సదస్సు బెల్‌గ్రేడ్ (1961), నెహ్రూ, నాసర్, టిటో నాయకత్వం; భారత్ ఏ కూటమిలోనూ చేరలేదు. పశ్చిమాసియా: 1948లో ఇజ్రాయెల్ ఏర్పాటు; అరబ్-ఇజ్రాయెల్ యుద్ధాలు, పాలస్తీనా సమస్య. శాంతి ఉద్యమాలు అణ్వాయుధాలను వ్యతిరేకించాయి. 26 డిసెంబర్ 1991న సోవియట్ యూనియన్ 15 దేశాలుగా విడిపోయింది, ప్రచ్ఛన్న యుద్ధం ముగిసింది.",
+  "sources": [
+   "https://www.un.org/en/about-us/history-of-the-un",
+   "https://www.un.org/en/about-us/member-states (193)",
+   "NCERT Class 12 Contemporary World Politics Ch. 1-2"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "UN.org (Charter in force 24 Oct 1945, 51 founding members, 193 members); NAM Belgrade 1961; USSR dissolution 26 Dec 1991."
+  }
+ },
+ {
+  "id": 188,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 12 Politics in India since Independence (Chs. 1-6)",
+   "https://www.britannica.com/place/India/The-Emergency (25 June 1975 - March 1977)"
+  ]
+ },
+ {
+  "id": 189,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Gentlemen%27s_Agreement_of_1956 (20 February 1956)",
+   "https://education.sakshi.com/en/ts-10th/study-material/social/movement-formation-telangana-state-3452 (KCR fast 29 Nov 2009; Telangana 2 June 2014)",
+   "Andhra Pradesh Reorganisation Act 2014, https://www.indiacode.nic.in"
+  ]
+ },
+ {
+  "id": 190,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://ndma.gov.in (Disaster Management Act 2005; NDMA chaired by PM)",
+   "https://112.gov.in (ERSS emergency number)",
+   "NCERT Class 8/9 disaster management supplementary material"
+  ]
+ },
+ {
+  "id": 191,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.indiacode.nic.in Motor Vehicles Act 1988, s.4 (16 years for motorcycle up to 50 cc without gear)",
+   "https://morth.nic.in (road signs: mandatory, cautionary, informatory)"
+  ]
+ },
+ {
+  "id": 192,
+  "verdict": "fix",
+  "problem": "Incomplete/outdated: the Equal Remuneration Act 1976 and the Maternity Benefit Act are now subsumed in the Code on Wages 2019 and Code on Social Security 2020 (Labour Codes in force from 21 November 2025; 26-week maternity leave retained). Census figures verified.",
+  "en_fixed": "Census 2011: sex ratio 943 females per 1,000 males (child 0-6: 918; Telangana 988). Women do most unpaid care work and often get lower wages. Acts: Dowry Prohibition 1961, Equal Remuneration 1976, PCPNDT 1994, Domestic Violence 2005, POSH (workplace) 2013; maternity leave 26 weeks (2017 amendment). Equal pay and maternity leave now sit in the Labour Codes (in force from 21 November 2025).",
+  "te_fixed": "జనగణన 2011: 1,000 మంది పురుషులకు 943 మంది స్త్రీలు (0-6 ఏళ్ల పిల్లలు: 918; తెలంగాణ 988). జీతం లేని ఇంటి పని ఎక్కువగా స్త్రీలదే, వేతనాలూ తరచూ తక్కువ. చట్టాలు: వరకట్న నిషేధం 1961, సమాన వేతనం 1976, PCPNDT 1994, గృహ హింస 2005, POSH (పని ప్రదేశం) 2013; ప్రసూతి సెలవు 26 వారాలు (2017 సవరణ). సమాన వేతనం, ప్రసూతి సెలవు ఇప్పుడు కార్మిక కోడ్‌లలో ఉన్నాయి (21 నవంబర్ 2025 నుంచి అమలు).",
+  "sources": [
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=2192463 (Labour Codes effective 21 Nov 2025)",
+   "https://www.barandbench.com/law-firms/view-point/labour-codes-key-highlights (Code on Wages repeals Equal Remuneration Act; CoSS repeals Maternity Benefit Act)",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=2195247 (26 weeks maternity leave; equal pay)",
+   "https://mospi.gov.in/sites/default/files/reports_and_publication/statistical_publication/Women_Men/mw21/Chapter%201%20Population%20and%20Related%20Statistics.pdf (943; child 918)",
+   "https://ecostat.telangana.gov.in/telangana_glance.html (Telangana 988)"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "https://scroll.in/latest/801191/scroll_in (child sex ratio 918); https://ecostat.telangana.gov.in/telangana_glance.html (TS sex ratio 988); https://pib.gov.in/PressReleasePage.aspx?PRID=2192463 (Labour Codes in force 21 Nov 2025); Maternity Benefit (Amendment) Act 2017."
+  }
+ },
+ {
+  "id": 193,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 8 Our Pasts III Ch. 'Women, Caste and Reform'",
+   "https://legislative.gov.in/constitution-of-india/ (Art. 17)",
+   "TS SCERT Class 8 Social Studies (Bhagya Reddy Varma, Adi Hindu movement)"
+  ]
+ },
+ {
+  "id": 194,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.mkgandhi.org/vinoba/bhoodan.htm (Pochampally, 18 April 1951, 100 acres)",
+   "https://www.thehansindia.com/telangana/pochampally-to-celebrate-75-years-of-bhoodan-movement-963742",
+   "https://future.indiankanoon.org/doc/1382012 (Hyderabad (Abolition of Jagirs) Regulation 1358F, August 1949)",
+   "https://telanganatoday.com/tag/jagir-abolition-regulation"
+  ]
+ },
+ {
+  "id": 195,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 9 Economics Ch. 3 Poverty and Ch. 4 Food Security",
+   "Planning Commission press note July 2013 (Tendulkar: 21.9% in 2011-12)",
+   "https://nfsa.gov.in (NFSA entitlements)",
+   "PUCL v. Union of India (WP(C) 196/2001), Supreme Court"
+  ]
+ },
+ {
+  "id": 196,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://legislative.gov.in/constitution-of-india/ (Part III Arts 12-35, Art 21A)",
+   "https://rti.gov.in (RTI Act 2005, s.7)",
+   "https://nalsa.gov.in/lok-adalat (Legal Services Authorities Act 1987)",
+   "https://www.un.org/en/about-us/universal-declaration-of-human-rights"
+  ]
+ },
+ {
+  "id": 197,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 12 Contemporary World Politics / TS SCERT Class 10 Social Movements chapter",
+   "https://www.britannica.com/event/Montgomery-bus-boycott",
+   "https://www.nobelprize.org/prizes/peace/1975/sakharov/facts/",
+   "https://www.britannica.com/event/Bhopal-disaster"
+  ]
+ },
+ {
+  "id": 198,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 6 Our Pasts I; NCERT Class 12 Themes in Indian History I Ch. 1 & 4",
+   "https://www.britannica.com/topic/Alvar and https://www.britannica.com/topic/Nayanar (12 Alvars, 63 Nayanars)"
+  ]
+ },
+ {
+  "id": 199,
+  "verdict": "fix",
+  "problem": "Telugu adds 'often without a Brahmin priest' (తరచూ బ్రాహ్మణ పూజారి లేకుండా), not in the English. English facts verified (Bonalu and Bathukamma declared state festivals 16 June 2014; Medaram biennial).",
+  "en_fixed": "Folk religion = worship of village deities (grama devatalu) such as Pochamma, Maisamma and Yellamma, with offerings and jataras. Mother goddess figures go back to Harappan times. Mixing: Yellamma is seen as Renuka; Jagannath of Puri began as a tribal god. Telangana: Bonalu (Ashada; state festival from 2014), Bathukamma, Sammakka-Saralamma jatara at Medaram every 2 years.",
+  "te_fixed": "జానపద మతం = పోచమ్మ, మైసమ్మ, ఎల్లమ్మ వంటి గ్రామ దేవతల పూజ; నైవేద్యాలు, జాతరలు. మాతృదేవత బొమ్మలు హరప్పా కాలం నాటివి. కలయిక: ఎల్లమ్మను రేణుకగా, పూరీ జగన్నాథుడు మొదట గిరిజన దేవుడు. తెలంగాణ: బోనాలు (ఆషాఢం; 2014 నుంచి రాష్ట్ర పండుగ), బతుకమ్మ, మేడారం సమ్మక్క-సారలమ్మ జాతర ప్రతి 2 ఏళ్లకు.",
+  "sources": [
+   "https://www.thehansindia.com/posts/index/Telangana/2014-06-17/Bonalu-Bathukamma-declared-State-festivals/98705",
+   "NCERT Class 7 Our Pasts II Ch. 'New Kings and Kingdoms'/'Tribes' (Jagannath cult)",
+   "TS SCERT Class 7 Social Studies 'Folk Religion'"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "https://www.thehansindia.com/posts/index/Telangana/2014-06-17/Bonalu-Bathukamma-declared-State-festivals/98705 ; NCERT Class 7 Our Pasts II (Jagannatha); Medaram jatara biennial."
+  }
+ },
+ {
+  "id": 200,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 8 Our Pasts III Ch. 'Women, Caste and Reform' and 'Civilising the Native' (MAO College 1875)",
+   "TS SCERT Class 8 Social Studies (Andhra Jana Sangham 1921, Andhra Mahasabha 1930)",
+   "https://www.britannica.com/topic/Brahmo-Samaj"
+  ]
+ },
+ {
+  "id": 201,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 8 Social and Political Life III Ch. 2 Understanding Secularism",
+   "https://legislative.gov.in/constitution-of-india/ (Arts 15, 25-28)",
+   "S.R. Bommai v. Union of India (1994) 3 SCC 1"
+  ]
+ },
+ {
+  "id": 202,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://asi.nic.in/about-us/ (ASI 1861; AMASR Act 1958)",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1738864 (Ramappa, built 1213, inscribed 25 July 2021)",
+   "https://legislative.gov.in/constitution-of-india/ (Art. 49, Art. 51A(f))"
+  ]
+ },
+ {
+  "id": 203,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 6 Our Pasts I; NCERT Class 12 Themes in Indian History I Ch. 2 (Prinsep deciphered Brahmi 1838/1837)",
+   "https://www.britannica.com/topic/Jataka",
+   "https://www.britannica.com/art/Sangam-literature"
+  ]
+ },
+ {
+  "id": 204,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 12 Themes in Indian History I Ch. 1 & 4",
+   "https://whc.unesco.org/en/list/1645 (Dholavira 2021)",
+   "https://whc.unesco.org/en/list/242 (Ajanta)",
+   "https://whc.unesco.org/en/list/524 (Sanchi)"
+  ]
+ },
+ {
+  "id": 205,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Class 7 Our Pasts II Ch. 5 Rulers and Buildings",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1738864 (Ramappa 1213, sandbox technique)",
+   "https://en.wikipedia.org/wiki/Qutb_Minar (begun 1199)",
+   "https://whc.unesco.org/en/list/241 (Hampi 1986)"
+  ]
+ },
+ {
+  "id": 206,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "TS SCERT Class 8 Social Studies 'Performing Arts', 'Film and Print Media'",
+   "https://www.britannica.com/topic/Raja-Harishchandra",
+   "https://www.britannica.com/topic/Hickys-Bengal-Gazette",
+   "Golconda Patrika started 10 May 1926 by Suravaram Pratapa Reddy (Telangana Today)"
+  ]
+ },
+ {
+  "id": 207,
+  "verdict": "fix",
+  "problem": "Imprecise: Nikhat Zareen is from Nizamabad and Saina Nehwal was born in Haryana (Hyderabad-based), so 'Hyderabad stars' is inaccurate; 'Telangana stars' with Nizamabad named is correct. Other facts verified.",
+  "en_fixed": "Sport and pride: hockey won 8 Olympic golds (1928-1980); Dhyan Chand's birthday, 29 August, is National Sports Day; first cricket Test 1932, World Cup win 1983. Commerce: TV rights, sponsors and the IPL (from 2008) made cricket a business. Delhi hosted the first Asian Games in 1951. Telangana stars: Saina Nehwal (bronze, London 2012), P.V. Sindhu (silver 2016), Nizamabad's Nikhat Zareen (boxing).",
+  "te_fixed": "క్రీడలు జాతీయ గర్వాన్ని పెంచాయి: హాకీలో 8 ఒలింపిక్ స్వర్ణాలు (1928-1980); ధ్యాన్‌చంద్ జయంతి 29 ఆగస్టు జాతీయ క్రీడా దినం; భారత తొలి క్రికెట్ టెస్ట్ 1932, ప్రపంచ కప్ 1983. వ్యాపారం: TV హక్కులు, స్పాన్సర్లు, IPL (2008 నుంచి) క్రికెట్‌ను పెద్ద వ్యాపారం చేశాయి. తొలి ఆసియా క్రీడలు ఢిల్లీలో 1951. తెలంగాణ తారలు: సైనా నెహ్వాల్ (కాంస్యం, లండన్ 2012), పి.వి. సింధు (రజతం 2016), నిజామాబాద్‌కు చెందిన నిఖత్ జరీన్ (బాక్సింగ్).",
+  "sources": [
+   "https://telanganatoday.com/nikhat-zareens-inspiring-journey-from-nizamabad-to-top-of-the-world",
+   "https://olympics.com/en/athletes/nikhat-zareen",
+   "https://yas.gov.in (National Sports Day, 29 August)",
+   "https://www.olympics.com/en/news/indian-hockey-olympic-gold-medals (8 golds)"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Olympics.com (India hockey 8 golds 1928-1980); National Sports Day 29 Aug; first Test 1932 Lord's; first Asian Games Delhi 1951; IPL 2008."
+  }
+ },
+ {
+  "id": 208,
+  "verdict": "fix",
+  "problem": "Telugu drops two parts of the English: 'so results are less exact' and 'Wealth of Nations'. English facts verified.",
+  "en_fixed": "Natural sciences test nature by experiment; social sciences study people and society, so results are less exact. Social Studies joins history, geography, economics and political science (the US NEA committee named it, 1916). Fathers: Herodotus (history), Eratosthenes (geography), Aristotle (political science), Adam Smith (economics, Wealth of Nations 1776). Amartya Sen: Nobel 1998.",
+  "te_fixed": "సహజ శాస్త్రాలు ప్రయోగాలతో ప్రకృతిని పరీక్షిస్తాయి; సాంఘిక శాస్త్రాలు మనిషిని, సమాజాన్ని చదువుతాయి, కాబట్టి ఫలితాలు అంత కచ్చితంగా ఉండవు. సాంఘిక అధ్యయనాలు = చరిత్ర + భూగోళం + అర్థశాస్త్రం + రాజనీతి (అమెరికా NEA కమిటీ, 1916). పితామహులు: హెరోడోటస్ (చరిత్ర), ఎరటోస్తనీస్ (భూగోళం), అరిస్టాటిల్ (రాజనీతి), ఆడమ్ స్మిత్ (అర్థశాస్త్రం, వెల్త్ ఆఫ్ నేషన్స్ 1776). అమర్త్యసేన్: నోబెల్ 1998.",
+  "sources": [
+   "NEA Committee on Social Studies Report (US Bureau of Education Bulletin 1916, No. 28)",
+   "https://www.nobelprize.org/prizes/economic-sciences/1998/sen/facts/",
+   "https://www.britannica.com/topic/The-Wealth-of-Nations"
+  ],
+  "check3": {
+   "verdict": "fix",
+   "problem": "Telugu drops 'named it' (that the 1916 NEA committee gave the subject the name Social Studies); restored. English facts consistent with standard Social Studies methods texts (NEA Committee on Social Studies report 1916; Wealth of Nations 1776; Sen Nobel 1998).",
+   "sources": "NEA Committee on Social Studies report (US Bureau of Education Bulletin 1916 No. 28); NobelPrize.org (Amartya Sen 1998)."
+  }
+ },
+ {
+  "id": 209,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "TS SCERT Social Studies textbooks, Academic Standards AS1-AS6",
+   "https://static.collegedekho.com/media/uploads/2023/04/08/social-model-paper.pdf (BSE Telangana SS academic standards)",
+   "Anderson & Krathwohl (2001), A Taxonomy for Learning, Teaching and Assessing"
+  ]
+ },
+ {
+  "id": 210,
+  "verdict": "fix",
+  "problem": "Telugu writes the date in English ('1 April 2010'), not natural Telugu. English facts verified.",
+  "en_fixed": "NCF-2005 (NCERT, steering committee chaired by Yash Pal): link school to life outside, no rote; social science from the view of women, Dalits and the poor. RTE-2009: free schooling for ages 6-14, in force 1 April 2010. SCF-2011: the state framework behind TS textbooks. Dale's Cone (Edgar Dale, 1946): direct purposeful experience at the base, verbal symbols (most abstract) at the top.",
+  "te_fixed": "NCF-2005 (NCERT, యశ్‌పాల్ అధ్యక్షత): బడి చదువును బయటి జీవితంతో కలపాలి, బట్టీ వద్దు; స్త్రీలు, దళితులు, పేదల దృష్టితో సాంఘిక శాస్త్రం. RTE-2009: 6-14 ఏళ్లకు ఉచిత విద్య, 1 ఏప్రిల్ 2010 నుంచి అమలు. SCF-2011: TS పాఠ్యపుస్తకాలకు ఆధారమైన రాష్ట్ర ప్రణాళిక. డేల్ అనుభవ శంకువు (ఎడ్గర్ డేల్, 1946): అడుగున ప్రత్యక్ష అనుభవం, పైన మాటల గుర్తులు (అత్యంత నైరూప్యం).",
+  "sources": [
+   "https://ncert.nic.in/pdf/nc-framework/nf2005-english.pdf (NSC chaired by Prof. Yash Pal)",
+   "https://www.education.gov.in/rte (RTE in force 1 April 2010)",
+   "Edgar Dale, Audio-Visual Methods in Teaching (1946)"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NCF 2005 (NCERT); RTE 2009; AP/TS SCF 2011; Dale 1946."
+  }
+ },
+ {
+  "id": 211,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "TS D.El.Ed/B.Ed Social Studies Methods; NCERT Pedagogy of Social Sciences",
+   "https://sustainabledevelopment.un.org (Brundtland 1987; Rio 1992)"
+  ]
+ },
+ {
+  "id": 212,
+  "verdict": "fix",
+  "problem": "Telugu writes the date in English ('1 January 2015'), not natural Telugu. English facts verified.",
+  "en_fixed": "Economics: how the state and the market share work. Adam Smith's 'invisible hand' (1776) = free market; India chose a mixed economy, Five-Year Plans from 1951, NITI Aayog replaced the Planning Commission on 1 January 2015. Development is read through per capita income and the Human Development Index (UNDP, from 1990). Teach with local market visits, price data, budgets and case studies.",
+  "te_fixed": "అర్థశాస్త్రం: ప్రభుత్వం, మార్కెట్ పాత్రలు. ఆడమ్ స్మిత్ 'అదృశ్య హస్తం' (1776) = స్వేచ్ఛా మార్కెట్; భారత్ మిశ్రమ ఆర్థిక వ్యవస్థ, పంచవర్ష ప్రణాళికలు 1951 నుంచి, 1 జనవరి 2015న ప్రణాళికా సంఘం స్థానంలో నీతి ఆయోగ్. అభివృద్ధి కొలత: తలసరి ఆదాయం, మానవ అభివృద్ధి సూచిక (UNDP, 1990 నుంచి). బోధన: సంత సందర్శన, ధరల సమాచారం, బడ్జెట్, కేస్ స్టడీ.",
+  "sources": [
+   "https://niti.gov.in (NITI Aayog formed 1 January 2015)",
+   "https://hdr.undp.org (HDI since 1990)",
+   "https://www.britannica.com/topic/invisible-hand"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NITI Aayog formed 1 Jan 2015 (Cabinet resolution); First Five-Year Plan 1951; UNDP HDR 1990."
+  }
+ },
+ {
+  "id": 213,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Bybee et al. (2006) The BSCS 5E Instructional Model (origin 1987)",
+   "https://www.jigsaw.org (Aronson, 1971)",
+   "Novak & Canas (2008) The Theory Underlying Concept Maps (IHMC)"
+  ]
+ },
+ {
+  "id": 214,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "NCERT Pedagogy of Social Sciences (teaching history through sources)",
+   "E.H. Carr, What is History? (1961), Penguin"
+  ]
+ },
+ {
+  "id": 215,
+  "verdict": "fix",
+  "problem": "Telugu writes dates in English ('26 November 1949', '26 January 1950'), not natural Telugu. English facts verified.",
+  "en_fixed": "Political science: Aristotle is its father (Politics). Lincoln (Gettysburg, 1863): democracy is government of, by and for the people. Constitution adopted 26 November 1949, in force 26 January 1950; voting age cut from 21 to 18 by the 61st Amendment (1988); 73rd and 74th Amendments gave local self-government. Teach with mock parliament, school elections, gram sabha visits and newspaper debates.",
+  "te_fixed": "రాజనీతి శాస్త్ర పితామహుడు అరిస్టాటిల్ (Politics). లింకన్ (గెటిస్‌బర్గ్, 1863): ప్రజల యొక్క, ప్రజల చేత, ప్రజల కొరకు ప్రభుత్వం. రాజ్యాంగం 26 నవంబర్ 1949న ఆమోదం, 26 జనవరి 1950 నుంచి అమలు; 61వ సవరణ (1988) ఓటు వయసు 21 నుంచి 18; 73, 74వ సవరణలు స్థానిక స్వపరిపాలన. బోధన: మాదిరి పార్లమెంట్, బడి ఎన్నికలు, గ్రామసభ సందర్శన, వార్తాపత్రిక చర్చలు.",
+  "sources": [
+   "https://legislative.gov.in/constitution-of-india/ (Art. 394; 61st Amendment 1988)",
+   "https://www.britannica.com/event/Gettysburg-Address"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Constitution (61st Amendment) Act 1988; Gettysburg Address 19 Nov 1863."
+  }
+ },
+ {
+  "id": 216,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.salarjungmuseum.in (opened 16 December 1951)",
+   "NCERT Pedagogy of Social Sciences (community resources, SS lab)"
+  ]
+ },
+ {
+  "id": 217,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.indiacode.nic.in RTE Act 2009, s.29(2)(h) (CCE)",
+   "https://www.indiacode.nic.in RPwD Act 2016",
+   "NCERT CCE guidelines"
+  ]
+ },
+ {
+  "id": 218,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook",
+   "E.B. Hurlock, Developmental Psychology: A Life-Span Approach (5th ed., Tata McGraw-Hill), chs. on babyhood-adolescence",
+   "https://openstax.org/books/fundamentals-nursing/pages/39-2-theories-related-to-growth-and-development"
+  ]
+ },
+ {
+  "id": 219,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://plato.stanford.edu/ENTRIES/wilhelm-wundt/",
+   "https://sk.sagepub.com/ency/edvol/embed/researchdesign/chpt/technique-the-measurement-attitudes-a",
+   "R. Likert (1932) A Technique for the Measurement of Attitudes, Archives of Psychology 140",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ]
+ },
+ {
+  "id": 220,
+  "verdict": "fix",
+  "problem": "Wrong source/date: Thorndike's 1898 dissertation (Animal Intelligence) reported the puzzle-box experiments, but the laws of effect and exercise were named in his 1911 book and the law of readiness in Educational Psychology (1913).",
+  "en_fixed": "Learning = a relatively lasting change in behaviour from experience or practice (not maturation or fatigue). Input: learner's readiness, teacher, materials, stimulus. Process: attention, perception, practice, thinking, motivation. Outcome: knowledge, skills, attitudes, changed behaviour. Thorndike (puzzle-box studies from 1898; laws named 1911-1913): readiness, exercise and effect. It is lifelong and purposive.",
+  "te_fixed": "అభ్యసనం = అనుభవం లేదా సాధనతో ప్రవర్తనలో దాదాపు శాశ్వత మార్పు (పరిపక్వత, అలసట వల్ల కాదు). ఇన్‌పుట్: అభ్యాసకుడి సంసిద్ధత, ఉపాధ్యాయుడు, సామగ్రి, ఉద్దీపన. ప్రక్రియ: అవధానం, ప్రత్యక్షం, సాధన, ఆలోచన, ప్రేరణ. ఫలితం: జ్ఞానం, నైపుణ్యాలు, వైఖరులు, మారిన ప్రవర్తన. థార్న్‌డైక్ (పజిల్ పెట్టె ప్రయోగాలు 1898 నుంచి; నియమాలకు పేర్లు 1911-1913): సంసిద్ధత, అభ్యాస, ఫల నియమాలు. అభ్యసనం జీవితాంతం, ఉద్దేశపూర్వకం.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/EL_Thorndike",
+   "https://www.yorku.ca/pclassic/Thorndike/Animal/chap5.htm",
+   "E.L. Thorndike (1913) Educational Psychology, Vol. 1-2 (law of readiness)"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "https://www.simplypsychology.org/edward-thorndike.html ; https://psychclassics.yorku.ca/Thorndike/Animal/chap5.htm (laws of effect and exercise named in 1911); readiness in Educational Psychology 1913."
+  }
+ },
+ {
+  "id": 221,
+  "verdict": "fix",
+  "problem": "Telugu adds a fact: \"ఉపాధ్యాయుడు మార్గదర్శి మాత్రమే\" (teacher is ONLY a guide) where English says \"teacher guides\". English unchanged.",
+  "en_fixed": "Enquiry-based: question, guess, investigate, conclude. Project method (Kilpatrick, 1918), 6 steps: situation, purpose, planning, execution, evaluation, recording. Survey: collect local data (e.g. water use in 20 homes). Observation and activity: learning by doing (Dewey). Co-operative: small teams, each member has a role; collaborative: the group builds one answer together, teacher guides.",
+  "te_fixed": "అన్వేషణ ఆధారిత: ప్రశ్న, ఊహ, పరిశోధన, నిర్ణయం. ప్రాజెక్టు పద్ధతి (కిల్‌పాట్రిక్, 1918), 6 సోపానాలు: సందర్భం, ఉద్దేశం, ప్రణాళిక, అమలు, మూల్యాంకనం, నమోదు. సర్వే: స్థానిక సమాచారం సేకరణ (ఉదా. 20 ఇళ్లలో నీటి వాడకం). పరిశీలన, కృత్యం: చేస్తూ నేర్చుకోవడం (డ్యూయీ). సహకార: చిన్న జట్లు, ప్రతి సభ్యుడికి పాత్ర; సహభాగిత్వ: జట్టు కలిసి ఒకే సమాధానం కడుతుంది, ఉపాధ్యాయుడు మార్గనిర్దేశం చేస్తాడు.",
+  "sources": [
+   "https://education-uk.org/documents/kilpatrick1918/index.html",
+   "https://en.wikipedia.org/wiki/Project_method",
+   "Telangana SCERT D.El.Ed Year 1, Child Development and Psychology (Telugu Academy) textbook"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Kilpatrick, 'The Project Method' (1918); standard Indian B.Ed texts give the 6 steps."
+  }
+ },
+ {
+  "id": 222,
+  "verdict": "fix",
+  "problem": "Outdated name: Childline was renamed the Child (Children) Helpline under MWCD and integrated with ERSS-112; number 1098 still works.",
+  "en_fixed": "Leadership styles (Lewin, Lippitt, White, 1939): autocratic, democratic, laissez-faire; democratic works best. Safe room: clear rules, praise, no ridicule. Guidance = help to choose; counselling = one-to-one help. RTE 2009 Section 17 bans physical punishment and mental harassment; POCSO 2012 covers sexual abuse; child helpline 1098 (formerly Childline). UNCRC 1989 rights: survival, development, protection, participation.",
+  "te_fixed": "నాయకత్వ శైలులు (లెవిన్, లిప్పిట్, వైట్, 1939): నిరంకుశ, ప్రజాస్వామ్య, స్వేచ్ఛా; ప్రజాస్వామ్య శైలితో ఉత్తమ వాతావరణం. భయం లేని తరగతి: స్పష్టమైన నియమాలు, ప్రశంస, ఎగతాళి లేదు. మార్గదర్శనం = ఎంపికకు సహాయం; మంత్రణం = వ్యక్తిగత సహాయం. RTE 2009 సెక్షన్ 17 శారీరక శిక్ష, మానసిక వేధింపు నిషేధం; POCSO 2012 లైంగిక వేధింపులు; బాలల హెల్ప్‌లైన్ 1098 (గతంలో చైల్డ్‌లైన్). UNCRC 1989 హక్కులు: మనుగడ, వికాసం, రక్షణ, భాగస్వామ్యం.",
+  "sources": [
+   "https://indiacode.nic.in/bitstream/123456789/2086/5/a2009-35.pdf",
+   "https://faculty.fiu.edu/~brownj/Abstracts/Leadership_Styles.pdf",
+   "https://www.inkl.com/news/helpline-1098-will-remain-in-service-centre",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1942873",
+   "UN Convention on the Rights of the Child (1989); UNICEF grouping of rights: survival, development, protection, participation"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Lewin, Lippitt & White (1939); RTE 2009 s.17; POCSO Act 2012; UNCRC 1989."
+  }
+ },
+ {
+  "id": 223,
+  "verdict": "fix",
+  "problem": "Imprecise: Section 12(1)(c) is at least 25% of Class I (entry-level) seats in private unaided schools for weaker and disadvantaged groups; Telugu also wrote the date in English letters (\"1 April 2010\").",
+  "en_fixed": "NCF 2005 (chair Prof. Yash Pal), 5 principles: link knowledge to life outside school, move away from rote, enrich beyond textbooks, flexible exams within class life, caring citizenship. RTE 2009 (Article 21A, in force 1 April 2010): free schooling at ages 6-14, at least 25% of entry-class seats in private unaided schools for weaker and disadvantaged groups (Section 12), CCE (Section 29), pupil-teacher ratio 30:1 primary and 35:1 upper primary.",
+  "te_fixed": "NCF 2005 (అధ్యక్షుడు ప్రొ. యశ్‌పాల్), 5 సూత్రాలు: జ్ఞానాన్ని బడి బయటి జీవితంతో జోడించడం, బట్టీ నుంచి దూరం, పాఠ్యపుస్తకాలకు మించి, తరగతి జీవితంలో భాగమైన సరళ పరీక్షలు, శ్రద్ధగల పౌరసత్వం. RTE 2009 (ఆర్టికల్ 21A, 1 ఏప్రిల్ 2010 నుంచి అమలు): 6-14 ఏళ్లకు ఉచిత విద్య, ప్రైవేటు అన్‌ఎయిడెడ్ బడుల్లో ప్రవేశ తరగతి సీట్లలో కనీసం 25% బలహీన, వెనుకబడిన వర్గాలకు (సెక్షన్ 12), CCE (సెక్షన్ 29), విద్యార్థి-ఉపాధ్యాయ నిష్పత్తి ప్రాథమిక 30:1, ప్రాథమికోన్నత 35:1.",
+  "sources": [
+   "https://indiacode.nic.in/bitstream/123456789/2086/5/a2009-35.pdf",
+   "https://dsel.education.gov.in/sites/default/files/update/Student-Teacher-Ratio.pdf",
+   "https://pib.gov.in/newsite/PrintRelease.aspx?relid=9606",
+   "https://en.wikipedia.org/wiki/National_Curriculum_Framework_2005"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "NCF 2005; RTE Act 2009 s.12(1)(c), s.29(2)(h), Schedule (PTR 30:1, 35:1)."
+  }
+ },
+ {
+  "id": 224,
+  "verdict": "fix",
+  "problem": "Article 350A asks states to provide facilities for mother-tongue instruction at the primary stage for children of linguistic minority groups; the note omitted who it covers. Telugu classical 2008 and Telangana Act 10 of 2018 (Classes 1 to 10, all schools) verified.",
+  "en_fixed": "Classes VI-VIII build on primary aims: read and enjoy poems and prose, write on their own, use grammar correctly, love Telugu literature and culture. Article 350A: states to provide instruction in the mother tongue at the primary stage for children of linguistic minorities; Telugu became a classical language in 2008; Telangana Act 10 of 2018 makes Telugu a compulsory subject in all schools, Classes I to X.",
+  "te_fixed": "6-8 తరగతుల్లో ప్రాథమిక లక్ష్యాలపై నిర్మాణం: పద్యాలు, గద్యం చదివి ఆస్వాదించడం, సొంతంగా రాయడం, వ్యాకరణాన్ని సరిగా వాడటం, తెలుగు సాహిత్యం, సంస్కృతిపై ప్రేమ. అధికరణం 350A: భాషా అల్పసంఖ్యాక వర్గాల పిల్లలకు ప్రాథమిక దశలో మాతృభాషలో బోధనా సౌకర్యాలు కల్పించాలి; 2008లో తెలుగుకు ప్రాచీన భాష హోదా; తెలంగాణ చట్టం 10 (2018) అన్ని పాఠశాలల్లో 1 నుంచి 10వ తరగతి (I to X) వరకు తెలుగును తప్పనిసరి సబ్జెక్టు చేసింది.",
+  "sources": [
+   "https://www.mea.gov.in/Images/pdf1/Part17.pdf",
+   "https://constitution.org/1-Constitution/cons/india/p17350a.html",
+   "https://www.oneindia.com/2008/10/31/classical-language-status-granted-to-kannada-telugu-1225555510.html",
+   "https://listserv.linguistlist.org/pipermail/lgpolicy-list/2008-November/008323.html",
+   "https://www.indiacode.nic.in/bitstream/123456789/8614/1/act_10_of_2018.pdf"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "https://www.indiacode.nic.in/handle/123456789/8614 and act_10_of_2018.pdf s.3(1) (Telugu compulsory Classes 1-10 in all schools); Constitution Art. 350A; Telugu classical status 2008."
+  }
+ },
+ {
+  "id": 225,
+  "verdict": "fix",
+  "problem": "English is correct. The Telugu label 'సంశ్లిష్ట' for agglutinative could not be verified and in Telugu linguistics can suggest a synthetic/inflectional type; replaced with a plain description.",
+  "en_fixed": "Telugu is a Dravidian, agglutinative language: suffixes join the root (pustakam + lu = pustakalu, books). Levels: sounds, words, sentences, meaning, use. Halliday's 7 functions include instrumental, regulatory, interactional, personal, heuristic, imaginative and representational. Bullock Report 1975: language across the curriculum, every teacher a language teacher.",
+  "te_fixed": "తెలుగు ద్రావిడ భాష, ప్రత్యయాలు అతుక్కునే (agglutinative) భాష: ప్రత్యయాలు మూలానికి చేరతాయి (పుస్తకం + లు = పుస్తకాలు). స్థాయిలు: ధ్వని, పదం, వాక్యం, అర్థం, వినియోగం. హాలిడే చెప్పిన 7 విధులు: సాధన, నియంత్రణ, పరస్పర, వ్యక్తిగత, అన్వేషణ, ఊహాత్మక, ప్రాతినిధ్య. బుల్లక్ నివేదిక 1975: పాఠ్యప్రణాళిక అంతటా భాష, ప్రతి ఉపాధ్యాయుడూ భాషా ఉపాధ్యాయుడే.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Agglutinative_language",
+   "https://en.wikipedia.org/wiki/Telugu_grammar",
+   "https://mytutor.co.uk/answers/4533/A-Level/English-Language/Language-Development-Acquisition-What-are-Halliday-s-seven-functions-of-a-child-s-language",
+   "https://en.wikipedia.org/wiki/Bullock_Report_(A_Language_for_Life)",
+   "https://www.education-uk.org/documents/bullock/bullock1975.html"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Halliday, Learning How to Mean (1975); Bullock Report, A Language for Life (1975)."
+  }
+ },
+ {
+  "id": 226,
+  "verdict": "fix",
+  "problem": "Bloom (1956) levels are knowledge, comprehension, application, analysis, synthesis, evaluation; 'knowledge, understanding, application and higher skills' is not Bloom's list.",
+  "en_fixed": "At Classes VI-VIII the 4 skills (LSRW) grow into higher competencies: reading with understanding, self-expression in writing, creative writing, vocabulary, language elements (grammar in use) and appreciation. Write objectives from Bloom (1956): knowledge, comprehension, application, analysis, synthesis, evaluation, often grouped in India as knowledge, understanding, application, skill. In class: group reading, discussion, essay, letter, review and report writing.",
+  "te_fixed": "6-8 తరగతుల్లో 4 నైపుణ్యాలు (LSRW) ఉన్నత సామర్థ్యాలుగా పెరుగుతాయి: అర్థం చేసుకుంటూ చదవడం, స్వీయ రచన, సృజనాత్మక రచన, పదజాలం, భాషాంశాలు (వాడుకలో వ్యాకరణం), ప్రశంస. లక్ష్యాలను బ్లూమ్ (1956) ప్రకారం రాయాలి: జ్ఞానం, అవగాహన, వినియోగం, విశ్లేషణ, సంశ్లేషణ, మూల్యాంకనం; మన దగ్గర తరచూ జ్ఞానం, అవగాహన, వినియోగం, నైపుణ్యం గా వర్గీకరిస్తారు. తరగతిలో: బృంద పఠనం, చర్చ, వ్యాసం, లేఖ, సమీక్ష, నివేదిక రచన.",
+  "sources": [
+   "https://www.slideshare.net/JAGANMOHANARAO5/aims-objectives-and-booms-taxonomy",
+   "https://muslimcollegeofeducation.in/pdf/slides/INSTRUCTIONAL-OBJECTIVES.pdf",
+   "https://www.scribd.com/document/387779629/The-Rcem-Approach"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "https://teachersbadi.in/academic-standards-all-subjects-academic-standards/ (TS Telugu academic standards); Bloom 1956."
+  }
+ },
+ {
+  "id": 227,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Johann_Friedrich_Herbart",
+   "https://en.wikipedia.org/wiki/National_Curriculum_Framework_2005"
+  ]
+ },
+ {
+  "id": 228,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.slideshare.net/DrDeepaBisht/micro-teachingintroduction",
+   "https://en.wikipedia.org/wiki/Dwight_W._Allen",
+   "https://www.apteacher.net/?p=6651"
+  ]
+ },
+ {
+  "id": 229,
+  "verdict": "fix",
+  "problem": "Telugu version drops 'e-books' (English: 'Telugu dictionaries and e-books'). English verified (DIKSHA launched 5 Sept 2017; QR-coded textbooks).",
+  "en_fixed": "Teaching-learning material (TLM): visual (blackboard, charts, flash cards, maps), audio (radio, recorded songs and poems) and audio-visual (TV, video, film); projected and non-projected; low-cost aids from local things. Dale's Cone of Experience: concrete experience before words. Digital: DIKSHA e-content (from 2017), QR-coded textbooks, Telugu dictionaries and e-books.",
+  "te_fixed": "బోధనాభ్యసన సామగ్రి (TLM): దృశ్య (నల్లబల్ల, చార్టులు, ఫ్లాష్ కార్డులు, పటాలు), శ్రవ్య (రేడియో, రికార్డు చేసిన పాటలు, పద్యాలు), దృశ్య-శ్రవ్య (TV, వీడియో, సినిమా); ప్రక్షేపిత, అప్రక్షేపిత; స్థానిక వస్తువులతో తక్కువ ఖర్చు సామగ్రి. డేల్ అనుభవ శంకువు: మాటలకంటే ముందు మూర్త అనుభవం. డిజిటల్: DIKSHA ఈ-కంటెంట్ (2017 నుంచి), QR కోడ్ పాఠ్యపుస్తకాలు, తెలుగు నిఘంటువులు, ఈ-పుస్తకాలు.",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Digital_Infrastructure_for_Knowledge_Sharing",
+   "https://diksha.gov.in/about-us/",
+   "https://elearningindustry.com/cone-of-experience-what-really-is"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "DIKSHA launched Sept 2017 (MoE/PIB); Dale 1946."
+  }
+ },
+ {
+  "id": 230,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.advocatekhoj.com/library/bareacts/rightofchildrentofree/29.php",
+   "https://teachersbadi.in/cce-formative-assessment-tools-fa1-fa2-fa3-fa4-ap-ts-schools/",
+   "https://ncsl.niepa.ac.in/schoolleadershipacademy/pdf/telangana/Modules/2023-2024/TG23MO4.pdf",
+   "https://PRSINDIA.org/files/bills_acts/bills_parliament/2017/Right of Children to Free and Compulsory Education (Amendment) Act, 2019.pdf",
+   "https://drishtiias.com/daily-updates/daily-news-analysis/rajya-sabha-passes-the-bill-to-abolish-the-no-detention-policy"
+  ]
+ },
+ {
+  "id": 231,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/active-passive-voice",
+   "https://dictionary.cambridge.org/grammar/british-grammar/passive-voice"
+  ]
+ },
+ {
+  "id": 232,
+  "verdict": "fix",
+  "problem": "'between two, among more than 2' is an exam-guide oversimplification: 'between' is also standard for more than two separate, named items (e.g. 'between India, China and Japan'); 'among' is for a group.",
+  "en_fixed": "A/an go by sound, not spelling: 'an hour', 'an MLA', 'a university', 'a one-rupee coin'. 'The' for a thing already known, unique (the sun), rivers, oceans, superlatives. Time: at 6 o'clock, on Monday, in June/2027. Since = a point in time, for = a length of time; 'between' for two, or for separate named items; 'among' for a group.",
+  "te_fixed": "A/an ధ్వనిని బట్టి, అక్షరాన్ని బట్టి కాదు: 'an hour', 'an MLA', 'a university', 'a one-rupee coin'. 'The': ముందే తెలిసినది, ఒక్కటే ఉన్నది (the sun), నదులు, సముద్రాలు, superlative. సమయం: at 6 o'clock, on Monday, in June/2027. Since = ఒక సమయ బిందువు, for = కాల వ్యవధి; ఇద్దరి మధ్య లేదా విడివిడిగా పేర్కొన్న వాటి మధ్య 'between', ఒక గుంపు మధ్య 'among'.",
+  "sources": [
+   "https://www.merriam-webster.com/grammar/between-among",
+   "https://dictionary.cambridge.org/grammar/british-grammar/between-or-among",
+   "https://dictionary.cambridge.org/grammar/british-grammar/a-and-the",
+   "https://dictionary.cambridge.org/grammar/british-grammar/at-on-and-in-time"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Standard English grammar (articles, prepositions)."
+  }
+ },
+ {
+  "id": 233,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/grammar/british-grammar/comparison-adjectives-bigger-biggest-more-interesting",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/subject-verb-agreement"
+  ]
+ },
+ {
+  "id": 234,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/clauses",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/relative-clauses_1"
+  ]
+ },
+ {
+  "id": 235,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/modal-verbs-and-modality",
+   "https://dictionary.cambridge.org/grammar/british-grammar/verb-phrases"
+  ]
+ },
+ {
+  "id": 236,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/adverbs-and-adverb-phrases",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/word-classes-and-phrase-classes"
+  ]
+ },
+ {
+  "id": 237,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions",
+   "https://www.unr.edu/writing-speaking-center/writing-speaking-resources/sentence-types"
+  ]
+ },
+ {
+  "id": 238,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/grammar/british-grammar/reported-speech-indirect-speech",
+   "https://sathee.iitk.ac.in/ncert-books/class-11/nb-english/hornbill/writing-skills/chapter-05-letter-writing"
+  ]
+ },
+ {
+  "id": 239,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.unr.edu/writing-speaking-center/writing-speaking-resources/sentence-types",
+   "https://www.open.edu/openlearn/mod/oucontent/view.php?id=19325&section=5",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/sentences-and-clauses"
+  ]
+ },
+ {
+  "id": 240,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://dictionary.cambridge.org/grammar/british-grammar/verb-phrases",
+   "https://dictionary.cambridge.org/grammar/british-grammar/phrasal-verbs-and-multi-word-verbs"
+  ]
+ },
+ {
+  "id": 241,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://sathee.iitk.ac.in/ncert-books/class-11/nb-english/hornbill/writing-skills/chapter-05-letter-writing",
+   "https://www.vedantu.com/english/letter-writing-for-class-12",
+   "https://www.vedantu.com/commerce/dos-and-donts-of-precis-writing",
+   "https://www.pw.live/curious-jr/exams/precis-writing"
+  ]
+ },
+ {
+  "id": 242,
+  "verdict": "fix",
+  "problem": "'always, never and only are usually traps' is an exam-guide myth: if the passage itself says 'always' or 'only', such a statement is true. The answer must be checked against the passage.",
+  "en_fixed": "Read the questions first, then the passage. Answer only from the passage, not from general knowledge. Look for: the main idea (often the first or last line), the meaning of a word from its context, the writer's tone, and the best title. In true/false items, check words like 'always', 'never' and 'only' against the exact words of the passage.",
+  "te_fixed": "ముందు ప్రశ్నలు చదవండి, తర్వాత పేరా. జవాబులు పేరా నుంచే, సాధారణ జ్ఞానం నుంచి కాదు. చూడాల్సినవి: ప్రధాన భావం (తరచుగా మొదటి లేదా చివరి వాక్యం), సందర్భం నుంచి పదం అర్థం, రచయిత స్వరం (tone), సరైన శీర్షిక. True/false లో 'always', 'never', 'only' వంటి పదాలను పేరాలోని అసలు మాటలతో పోల్చి చూడండి.",
+  "sources": [
+   "https://learnenglish.britishcouncil.org/skills/reading",
+   "https://www.apteacher.net/?p=6651"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Standard reading-comprehension practice."
+  }
+ },
+ {
+  "id": 243,
+  "verdict": "fix",
+  "problem": "Telugu gloss of the spelling rule is reversed: 'i ముందు e' reads as 'e before i'. The rule is 'i before e, except after c' (hence rec-ei-ve). English unchanged.",
+  "en_fixed": "Synonyms mean the same (abundant = plentiful), antonyms the opposite (ancient x modern). Prefixes make antonyms: un-, in-, im-, il-, ir-, dis- (legal -> illegal, regular -> irregular). Often misspelt: accommodation, occurrence, separate, necessary, receive (i before e except after c), committee, embarrass, definitely.",
+  "te_fixed": "Synonyms ఒకే అర్థం (abundant = plentiful), antonyms వ్యతిరేకం (ancient x modern). Prefixes తో antonyms: un-, in-, im-, il-, ir-, dis- (legal -> illegal, regular -> irregular). తరచు తప్పుగా రాసేవి: accommodation, occurrence, separate, necessary, receive (నియమం: సాధారణంగా e కంటే ముందు i, కానీ c తర్వాత e ముందు), committee, embarrass, definitely.",
+  "sources": [
+   "https://merriam-webster.com/grammar/i-before-e-except-after-c",
+   "https://our-languages.canada.ca/en/writing-tips-plus/spelling-words-with-ei-and-ie"
+  ],
+  "check3": {
+   "verdict": "ok",
+   "problem": "",
+   "sources": "Standard spelling/vocabulary; spellings checked."
+  }
+ },
+ {
+  "id": 244,
+  "verdict": "fix",
+  "problem": "'In India since Macaulay's Minute 1835' is wrong: English was in India from the East India Company period (1600s); 1835 is when it became the medium of higher education. Periods, West Germanic and the 1963 Act check out.",
+  "en_fixed": "English is West Germanic: Old (450-1100), Middle (1100-1500), Modern (1500 on). Medium of higher education in India after Macaulay's Minute 1835; an associate official language under the Official Languages Act 1963. ESL principles: speech before writing, habit formation, selection and gradation. Problems: little exposure, mother-tongue interference, large classes, exam-only learning.",
+  "te_fixed": "ఇంగ్లీష్ West Germanic భాష: Old (450-1100), Middle (1100-1500), Modern (1500 నుండి). Macaulay Minute 1835 తర్వాత భారత్‌లో ఉన్నత విద్యా మాధ్యమం; Official Languages Act 1963 ప్రకారం సహ అధికార భాష. ESL సూత్రాలు: రాతకు ముందు మాట, అలవాటు ఏర్పాటు, ఎంపిక మరియు క్రమం. సమస్యలు: తక్కువ వినికిడి, మాతృభాష జోక్యం, పెద్ద తరగతులు, పరీక్ష కోసమే చదువు.",
+  "sources": [
+   "https://www.open.edu/openlearn/history-the-arts/english-language/from-old-english-modern-english",
+   "https://en.wikipedia.org/wiki/English_Education_Act_1835",
+   "https://www.gktoday.in/macaulays-minute-on-education/",
+   "https://en.wikipedia.org/wiki/East_India_Company",
+   "https://en.wikipedia.org/wiki/Official_Languages_Act,_1963",
+   "https://socialjustice.assam.gov.in/sites/default/files/public_utility/The%20Official%20Languages%20Act%2C%201963.pdf"
+  ],
+  "check3": {
+   "verdict": "fix",
+   "problem": "Telugu narrows 'little exposure' to 'తక్కువ వినికిడి' (little hearing); exposure means contact with the language in all forms. English facts verified (Macaulay 1835; Official Languages Act 1963 lets English continue alongside Hindi).",
+   "sources": "Official Languages Act 1963 s.3 (indiacode.nic.in); Macaulay's Minute 1835."
+  }
+ },
+ {
+  "id": 245,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://books.openbookpublishers.com/10.11647/obp.0053/ch2.xhtml",
+   "https://dictionary.cambridge.org/us/grammar/british-grammar/word-classes-and-phrase-classes"
+  ]
+ },
+ {
+  "id": 246,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://learnenglish.britishcouncil.org/skills/reading",
+   "https://casi.ssc.upenn.edu/sites/default/files/iit/National%20Focus%20Group%20on%20Teaching%20of%20English%20-%20March%202006.pdf"
+  ]
+ },
+ {
+  "id": 247,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://webhome.auburn.edu/~nunnath/engl6240/method.html",
+   "https://en.wikipedia.org/wiki/Bilingual_method",
+   "https://nimshav.github.io/EthnoComm-Repository/EOC_Library/Hymes - 1972 - On Communicative Competence.pdf"
+  ]
+ },
+ {
+  "id": 248,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/General_Service_List",
+   "https://www.encyclopedia.com/humanities/encyclopedias-almanacs-transcripts-and-maps/general-service-list",
+   "https://casi.ssc.upenn.edu/sites/default/files/iit/National%20Focus%20Group%20on%20Teaching%20of%20English%20-%20March%202006.pdf"
+  ]
+ },
+ {
+  "id": 249,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://elearningindustry.com/cone-of-experience-what-really-is",
+   "https://en.wikipedia.org/wiki/Edgar_Dale",
+   "https://en.wikipedia.org/wiki/Digital_Infrastructure_for_Knowledge_Sharing",
+   "https://diksha.gov.in/about-us/"
+  ]
+ },
+ {
+  "id": 250,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://en.wikipedia.org/wiki/National_Curriculum_Framework_2005",
+   "https://casi.ssc.upenn.edu/sites/default/files/iit/National%20Focus%20Group%20on%20Teaching%20of%20English%20-%20March%202006.pdf",
+   "https://pib.gov.in/PressReleasePage.aspx?PRID=1951485",
+   "https://www.drishtiias.com/daily-updates/daily-news-analysis/national-curriculum-framework-4"
+  ]
+ },
+ {
+  "id": 251,
+  "verdict": "ok",
+  "problem": "",
+  "sources": [
+   "https://www.advocatekhoj.com/library/bareacts/rightofchildrentofree/29.php",
+   "https://teachersbadi.in/cce-formative-assessment-tools-fa1-fa2-fa3-fa4-ap-ts-schools/",
+   "https://ncsl.niepa.ac.in/schoolleadershipacademy/pdf/telangana/Modules/2023-2024/TG23MO4.pdf"
+  ]
+ }
+]

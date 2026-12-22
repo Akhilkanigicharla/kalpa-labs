@@ -85,7 +85,7 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # Team files are long (pages + checklist, 16-36k characters): the 13 Dec sample run got Groq 413/429 on them (free Groq =
     # 8k tokens/min), so Gemini comes before Groq here; Groq stays for the shorter jobs.
     "legal": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
-              (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
+              (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 22 Dec: flash-lite wrote 6 of 9 weak legal reviews
               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
     "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
                (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),

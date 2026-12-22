@@ -573,7 +573,7 @@ const SECTION: Record<string, string> = { "#h-diff-a": "diff", "#h-tidy-a": "tid
 track("options_opened", { section: SECTION[location.hash] });
 
 // v0.6 language: Auto follows the browser; a choice is remembered and the pages reload in it
-void browser.storage.local.get("lang").then(({ lang }) => { $<HTMLSelectElement>("lang").value = typeof lang === "string" && ["en", "ro", "es", "de", "fr", "pt", "hi"].includes(lang) ? lang : "auto"; });
+void browser.storage.local.get("lang").then(({ lang }) => { $<HTMLSelectElement>("lang").value = typeof lang === "string" && ["en", "ro", "es", "de", "fr", "pt", "hi", "ja", "ru", "id", "it", "tr", "pl"].includes(lang) ? lang : "auto"; });
 $<HTMLSelectElement>("lang").addEventListener("change", async (e) => { await browser.storage.local.set({ lang: (e.target as HTMLSelectElement).value }); location.reload(); });
 
 // v2.6 delete your data: everything to Recently deleted first (7 days to undo), and a way to empty it now.

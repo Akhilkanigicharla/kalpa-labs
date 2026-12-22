@@ -92,7 +92,7 @@ function leftEnglish(src: string, out: string): boolean {
 }
 
 describe("2.x replies in every language", () => {
-  for (const l of ["ro", "es", "de", "fr", "pt", "hi"]) it(l, () => {
+  for (const l of ["ro", "es", "de", "fr", "pt", "hi", "ja", "ru", "id", "it", "tr", "pl"]) it(l, () => {
     expect(SAMPLES.filter((s) => leftEnglish(s, translate(s, l)))).toEqual([]);
   });
 });

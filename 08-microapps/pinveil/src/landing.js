@@ -175,8 +175,9 @@
         $("camNote").textContent = "Shuffle alone does not stop a camera that sees your hand and the screen together. That's what the other two modes are for.";
       } else if (st.mode === "shift") {
         $("camDigits").textContent = "digits that are each off by a number only you heard";
-        $("camScreen").textContent = total;
-        $("camNote").textContent = "Holds only while nobody hears the numbers: earphones, not a speaker, and no microphone nearby.";
+        // the spoken number is 1-9, never 0, so each tapped digit rules out exactly one digit: 9 options per tap, not 10
+        $("camScreen").textContent = Math.pow(9, st.length).toLocaleString("en-US");
+        $("camNote").textContent = "Each spoken number is 1 to 9, so a tapped digit is never your digit: that leaves 9 options per digit, not 10. Holds only while nobody hears the numbers.";
       } else {
         $("camDigits").textContent = "none: the keys are blank";
         $("camScreen").textContent = total;

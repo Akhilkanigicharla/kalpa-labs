@@ -419,11 +419,13 @@ dialog .row{justify-content:flex-end;margin:24px 0 0}
 .tabbar a[aria-current="page"]{color:var(--world)}
 @media (min-width:880px){.tabbar{display:none}}
 .view-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin:0 0 24px}
-.view-head h1{font-size:clamp(30px,4vw,40px);margin:0}
 .grid2{display:grid;gap:16px}
 @media (min-width:880px){.grid2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
 .stack{display:grid;gap:16px}
-.card h2{font:700 19px/1.3 var(--f-body);margin:0 0 8px}
+.card h2,.card h3{font:700 19px/1.3 var(--f-body);margin:0 0 8px}
+.view-head h2{font:400 clamp(30px,4vw,40px)/1.15 var(--f-display);margin:0}
+.auth-title{font:400 36px/1.15 var(--f-display)}
+.hook h4{display:flex;align-items:center;gap:8px}
 .projsel{display:flex;align-items:center;gap:8px}
 .projsel select{width:auto;min-width:160px}
 .meter{height:10px;border-radius:999px;background:var(--tint-2);overflow:hidden;margin:8px 0}
@@ -458,7 +460,6 @@ dialog .row{justify-content:flex-end;margin:24px 0 0}
 }
 .auth{max-width:440px;margin:40px auto}
 .auth .card{padding:28px}
-.auth h1{font-size:36px}
 .auth .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:14px;margin:20px 0}
 .auth .or::before,.auth .or::after{content:"";flex:1;height:1px;background:var(--line)}
 .dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:0}
@@ -557,7 +558,6 @@ dialog .row{justify-content:flex-end;margin:24px 0 0}
 .checklist-steps li.done .tick{background:var(--world);border-color:var(--world);color:var(--accent-fg)}
 .checklist-steps li.done a{color:var(--muted)}
 .hook{border-top:1px solid var(--line);padding:16px 0 0}
-.hook h3{display:flex;align-items:center;gap:8px}
 .chart-skel{height:180px}
 .chart-empty{margin:8px 0 0;font-size:15px}
 .inline-form{max-width:440px;margin:0 auto;text-align:left}

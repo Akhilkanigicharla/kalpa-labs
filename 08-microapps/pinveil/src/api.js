@@ -28,7 +28,7 @@
   ApiError.prototype = Object.create(Error.prototype);
 
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
-  function jitter() { var b = new Uint8Array(1); g.crypto.getRandomValues(b); return b[0]; }  // 0-255 ms, no Math.random
+  function jitter() { var b = new Uint8Array(1); g.crypto.getRandomValues(b); return b[0]; }  // 0-255 ms from the secure random source
 
   // the API's error shape is {error:{code,message}}; the early v2 server sends {error:"text"}; both are read
   function toError(status, body) {

@@ -314,7 +314,7 @@
     MODES.forEach(function (mode) {
       var k = p.keys[mode], live = mode === "live";
       var card = h("section", { class: "card", "aria-labelledby": "kh-" + mode },
-        h("div", { class: "card-head" }, h("h2", { id: "kh-" + mode }, live ? "Live keys" : "Test keys"),
+        h("div", { class: "card-head" }, h("h3", { id: "kh-" + mode }, live ? "Live keys" : "Test keys"),
           h("span", { class: "pill " + (k ? "ok" : "unknown") }, k ? "Active" : "None yet")),
         h("p", { class: "muted" }, live ? "For real customers. Finished entries count toward your plan." : "For building and testing. Never billed; capped at 10,000 finished entries a month per project. http://localhost on any port is allowed."));
       if (!k) {
@@ -446,7 +446,7 @@
       var err = h("p", { class: "err", id: id + "-err", role: "alert" });
       var save = h("button", { type: "submit", class: "btn small" }, w ? "Save address" : "Add webhook");
       var form = h("form", { class: "hook", novalidate: true },
-        h("h3", null, live ? "Live webhook" : "Test webhook", locked ? h("span", { class: "tag" }, "Starter plan") : null),
+        h("h4", null, live ? "Live webhook" : "Test webhook", locked ? h("span", { class: "tag" }, "Starter plan") : null),
         h("div", { class: "field" }, h("label", { for: id }, "Address we send events to"), input, err));
       if (locked) { input.disabled = true; save.disabled = true; form.appendChild(h("p", { class: "muted" }, "Live webhooks come with the Starter and Pro plans. Test webhooks work on every plan.")); }
       var acts = h("div", { class: "row" }, save);

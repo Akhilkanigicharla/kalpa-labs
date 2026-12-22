@@ -313,6 +313,11 @@ class Approvals(Base):
         self.assertEqual([v for k, v in st.items() if k.startswith(day)], ["approved"])
         self.assertEqual([v for k, v in st.items() if not k.startswith(day)], ["waiting"])
 
+    def test_brain_cards_on_the_same_bot_are_left_alone(self):
+        rep = self.tap("bk:y:m184-1")  # the company brain (00-hq/brain) reads the same bot and answers its own cards
+        self.assertEqual(rep["ignored"], 1)
+        self.assertFalse([u for m, u, kw in self.fake.calls if u.endswith(("answerCallbackQuery", "editMessageReplyMarkup"))])
+
     def test_nothing_posts_without_a_tap(self):
         ap.ask_cards()
         os.environ["KL_NOW"] = "2026-12-14T03:05:00+00:00"

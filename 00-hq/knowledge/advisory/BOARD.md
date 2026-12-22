@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **D-C96** Decision brief for C96: hq · (Akhil, decide, 1 min) Reply yes/no: may the Build sprint wri → DON'T – insufficient evidence that the Build sprint may write to the CEO Room's `or_usage` card; standing rules restrict CEO Room to roadmap and workers data only. (`00-hq/knowledge/D-C96.md`)
+
 - **R-advisory-rivals-lifeboat-20261222** Competitor read-out: Tab Lifeboat (Tuesday) → RECOMMEND Add Google Drive backup as Pro feature | DON'T | INSUFFICIENT DATA - Biggest unmet need is trust; Drive backup fills gap at near-zero marginal cost and differentiates from account-based riva (`00-hq/knowledge/R-advisory-rivals-lifeboat-20261222.md`)
 
 - **D-C98** Decision brief for C98: b4 · (Akhil, decide, 3 min) Extension 2 route: read the 27 Nov tab → RECOMMEND money route | DON'T - rebuild a removed extension from the 27 Nov table (`00-hq/knowledge/D-C98.md`)

@@ -539,19 +539,19 @@
    "00-hq/research/reel-ship-security-2026-12-19.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-22T00:00:00Z",
   "source_task": "C96",
-  "updated": "2026-12-22T01:20:45Z",
+  "updated": "2026-12-22T01:51:46Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 3,
-   "complete": 2,
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 4,
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Mark the speculative benefit “Centralizing daily call counts … could give Akhil direct visibility” as UNVERIFIED.\n- Replace the “INSUFFICIENT DATA” verdict with a clear yes/no answer (e.g., “No – insufficient evidence that the Build sprint may write to the CEO Room’s `or_usage` card”).\n- Ensure any pre‑mortem predictions are labeled UNVERIFIED or removed.\n- Remove or re‑label any other unverified assumptions (e.g., “The `--usage` flag is implemented or planned”) as UNVERIFIED.\n- Keep the brief concise (≤1 min read) and in plain English."
+  "output": "00-hq/knowledge/D-C96.md"
  }
 ]

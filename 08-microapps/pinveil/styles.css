@@ -1,6 +1,7 @@
 /* PinVeil: Kalpavruksha tokens (tokens.css); this product's world colour is --l7 (blue). Fonts self-hosted, OFL. */
 @font-face{font-family:"Rozha One";src:url(fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 600;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 
 :root{--world:var(--l7);--ease:cubic-bezier(.2,.8,.2,1)}

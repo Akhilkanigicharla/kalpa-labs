@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Cookie and browser storage policy · Kalpa Labs, Hyderabad</title>
+<meta name="description" content="Kalpa Labs sets no cookies of its own and runs no analytics or ads. What your browser keeps for our pages, why, and how to clear it.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="canonical" href="https://kalpalabs.dpdns.org/cookies">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cookie and browser storage policy · Kalpa Labs">
+<meta property="og:description" content="Kalpa Labs sets no cookies of its own and runs no analytics or ads. What your browser keeps for our pages, why, and how to clear it.">
+<meta property="og:url" content="https://kalpalabs.dpdns.org/cookies">
+<meta property="og:site_name" content="Kalpa Labs">
+<meta property="og:locale" content="en_IN">
+<meta property="og:image" content="https://kalpalabs.dpdns.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Cookie and browser storage policy", "url": "https://kalpalabs.dpdns.org/cookies", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/"}}</script>
+<link rel="preload" href="/fonts/rozha-one-latin-400-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/anek-latin-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script>
+<style>
+@font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:optional}
+@font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 600;font-display:optional}
+@font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--accent:#2F6A3A;--accent-fg:#fff;--gold:#C38E12}
+/* polish 10 (17 Dec 2026 audit): tokens.css values. The page is cream like the home page (data-theme="light", Akhil 31 Oct);
+   the dark block applies only if a page ever drops that attribute, and then in the same greens as tokens.css. */
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A}}
+/* pro pass 18 Dec 2026: a quiet top bar, the notice as plain reading text (no boxes), a one-line language switch */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.6 "Anek Latin",system-ui,sans-serif;overflow-wrap:anywhere}
+.bar{background:var(--panel);border-bottom:1px solid var(--rule)}
+.bar a{display:flex;align-items:center;gap:8px;min-height:64px;max-width:720px;margin:0 auto;padding:0 20px;color:var(--fg);text-decoration:none;font:400 22px "Rozha One",serif}
+.bar svg{width:32px;height:32px}
+.wrap{max-width:720px;margin:0 auto;padding:32px max(20px,env(safe-area-inset-left)) 48px}
+a{color:var(--accent)}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+h1{font:400 clamp(32px,8vw,44px)/1.15 "Rozha One",serif;margin:0 0 8px}
+.meta{color:var(--muted);font-size:14px;margin:0 0 20px}
+nav.langs{display:flex;flex-wrap:nowrap;gap:4px;margin:0 0 8px;padding:4px;overflow-x:auto;scrollbar-width:none;background:var(--panel);border:1px solid var(--rule);border-radius:12px;width:max-content;max-width:100%}
+nav.langs::-webkit-scrollbar{display:none}
+nav.langs a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;border-radius:8px;color:var(--fg);text-decoration:none;font-size:15px;font-weight:600;transition:background-color .15s}
+@media (hover:hover){nav.langs a:hover{background:color-mix(in srgb,var(--accent) 10%,transparent)}}
+section{padding:32px 0 8px;border-top:1px solid var(--rule);margin-top:32px;scroll-margin-top:16px;max-width:66ch}
+h2{font:400 28px/1.2 "Rozha One",serif;margin:0 0 4px}
+h3{font-size:18px;font-weight:600;line-height:1.3;margin:24px 0 4px}
+ul{padding-left:1.2em;margin:4px 0}
+li{margin:6px 0}
+p{margin:4px 0}
+.te{font-family:"Anek Telugu","Anek Latin",sans-serif}
+.te h2{font-family:"Anek Telugu","Anek Latin",sans-serif;font-weight:700}
+.hi{font-family:system-ui,"Noto Sans Devanagari",sans-serif}
+.hi h2{font-family:system-ui,"Noto Sans Devanagari",sans-serif;font-weight:700}
+.top{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;font-size:15px;font-weight:600;text-decoration:none}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--rule);margin-top:40px;padding-top:16px}
+footer p{margin:0}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+.skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:8px}table{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:16px}
+th,td{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--rule)}
+th{font-weight:600}
+.todo{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;padding:0 4px;border-radius:4px}
+section a{white-space:nowrap}
+footer{padding-bottom:80px}
+html{scroll-padding-bottom:96px}
+.draft{border:1px solid var(--gold);border-radius:12px;padding:12px 16px;margin:0 0 20px;background:var(--panel)}
+@media (max-width:480px){thead{display:none}tr{display:block;border-bottom:1px solid var(--rule);padding:8px 0}td{display:block;border:0;padding:2px 0}td:first-child{font-weight:600}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar"><a class="home" href="/" aria-label="Kalpa Labs home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 56c5-2.5 11-3.5 18-3.5s13 1 18 3.5" fill="none" stroke="#6B4226" stroke-width="2.5" stroke-linecap="round"/><path d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z" fill="#6B4226"/><g fill="#2F6A3A"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g><g fill="#5E9E4C"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g><g fill="#E8B64A"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/><circle cx="29" cy="26" r="2.2"/><circle cx="38" cy="28" r="2.2"/></g></svg>Kalpa Labs</a></header>
+<div class="wrap">
+<main id="main">
+<h1>Cookie and browser storage policy</h1>
+<p class="meta">Version 1.0 · 19 December 2026 · kalpalabs.dpdns.org</p>
+<section>
+<p>Short version: our own pages set no cookies, run no analytics and show no ads. Your browser keeps a few small settings and receipts for you, on your device only. Because nothing here tracks you, we don't show a cookie banner.</p>
+<h2>What your browser keeps for our pages</h2>
+<p>These are kept in your browser's local or session storage, not in cookies. They never leave your device unless the table says so.</p>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
+<tbody>
+<tr><td>Language choice (English or Telugu)</td><td>So the page opens in the language you picked</td><td>Until you clear your browser data</td></tr>
+<tr><td>Light or dark look (PinVeil, Kalpa QR)</td><td>So the page keeps the look you picked</td><td>Until you clear your browser data</td></tr>
+<tr><td>Chat session number</td><td>So the site chat can follow one conversation. Sent with your chat messages only</td><td>Until you close the tab</td></tr>
+<tr><td>Unlock code and payment ID (Photo Studio, naming kit, Bhasha Kids, Kalpa QR)</td><td>So a product you paid for stays unlocked in that browser</td><td>Until you clear your browser data</td></tr>
+<tr><td>Kit payment receipt</td><td>So a reload after paying shows your payment, not a new form, and you never pay twice</td><td>Until you clear your browser data</td></tr>
+<tr><td>Study progress (exam kit tracker) and child's progress (Bhasha Kids)</td><td>So your ticks and scores are there next time. Stays on your device</td><td>Until you clear your browser data</td></tr>
+<tr><td>Form drafts (contact form, QR stand order)</td><td>So you don't lose what you typed if the page reloads</td><td>Until you send the form or close the tab</td></tr>
+<tr><td>Map Story order link</td><td>So you can reopen your video order page</td><td>Until you clear your browser data</td></tr>
+</tbody>
+</table>
+<h2>Cookies set by others when you pay</h2>
+<p>When you press Pay, Razorpay's checkout (or PayPal's, for buyers outside India) opens on its own page or window. It may set its own cookies to process the payment safely and stop fraud. Those cookies belong to Razorpay or PayPal and follow their own privacy policies, which you can read on their websites.</p>
+<h2>How to clear or block them</h2>
+<p>Open your browser's settings and clear site data for kalpalabs.dpdns.org. Our pages still work without stored settings; a paid product may ask for your payment ID again to unlock. Write to us with your payment ID and we will help.</p>
+<p>If we ever add analytics or any cookie that is not needed for the page to work, we will ask you first, with a clear choice, and update this page.</p>
+<p>More about what we collect and how to ask us to delete it: our <a href="/privacy">privacy notice</a>.</p>
+<h2>Contact</h2>
+<p>Kalpa Labs, a sole proprietorship of Akhil Kanigicharla, Hyderabad, Telangana, India. Udyam registration UDYAM-TS-02-0382711.</p><p>Help with an order, refunds and delivery: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>, or ask for a callback in the chat on this site. Monday to Saturday, 10:00 to 18:00 IST, except public holidays. We reply within one working day.</p><p>Business and legal matters: <a href="mailto:aakhiil51458@gmail.com">aakhiil51458@gmail.com</a>. Grievance officer: Akhil Kanigicharla, Proprietor, at the same email. We acknowledge every complaint within 48 hours, email you a copy of your complaint with a complaint number, and resolve it within one month. Formal and legal notices to us can be sent by email to this address and count as received on the day we receive them.</p>
+</section>
+</main>
+<footer><p>© 2026 Kalpa Labs · Hyderabad · <a href="/">Home</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/shipping">Shipping</a> · <a href="/privacy">Privacy</a> · <a href="/cookies">Cookies</a></p></footer>
+</div>
+</body>
+</html>

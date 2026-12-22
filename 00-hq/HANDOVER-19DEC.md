@@ -150,3 +150,8 @@ drawdown $1,287; all strategies + weighted logistic $2,964, 1.98 a day, drawdown
 earn about a third as much, so the rule "ship only if it beats v1.8 on profit and drawdown" fails: nothing shipped,
 demo unchanged. Next idea if wanted: use the brain only to size trades (0.5x-1.5x), never to skip, so the trade
 count stays at v1.8's.
+
+**22 Dec, A516 sizing brain.** Akhil chose "Update existing ml brain" over attaching KalpaGRStyle (KalpaGRStyle stays off
+the demo). The brain now sizes v1.8 trades 0.5x-1.5x instead of skipping them. 2017 to Dec 2026 at double costs: v1.8
+$9,111 / drawdown $2,987; best sizing brain $8,631 / $3,445; 2 of 5 shuffled brains did better. Not shipped, demo
+unchanged. Write-up section 9.

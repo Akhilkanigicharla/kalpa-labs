@@ -217,3 +217,23 @@ edge after costs in these years, so adding them gives the brain more noise to so
 - Verdict: no version beats v1.8 out of sample, and none takes more trades with profit holding. No MT5 build.
 - Checks: `verify_ml.py` recomputed every headline number from the saved trades for both runs (PASS); the v1.8 row
   matches sections 6 and 7 exactly.
+
+## 9. A516 (22 Dec): the existing brain used to size trades, not skip them (`brain_sizing.py`)
+
+Akhil (22 Dec): "Update existing ml brain". v1.8 keeps every trade; a sizing layer (meta-labelling for bet size, Lopez de
+Prado 2018 ch. 10; Joubert 2022) sets each trade's size between 0.5x and 1.5x from the brain's score, refitted every
+quarter through Dec 2026. 2017 to Dec 2026, all out of sample, fixed $10K, double costs:
+
+| | Trades/day | Win | $ | $ at double costs | PF (double costs) | Max DD |
+|---|---|---|---|---|---|---|
+| v1.8 | 4.65 | 24.7% | 13,618 | 9,111 | 1.17 (1.11) | $2,987 |
+| + sizing brain, LightGBM return | 4.56 | 25.3% | 13,534 | 8,631 | 1.15 (1.09) | $3,445 |
+| + sizing brain, weighted logistic | 4.46 | 24.7% | 11,448 | 6,887 | 1.15 (1.08) | $3,380 |
+
+- Neither beats v1.8 on profit or drawdown, so nothing ships. The score barely relates to the result (correlation
+  +0.005 and -0.009). Shuffled-label versions made $5,768 to $12,834; 2 of 5 beat the real one, so the sizing is luck.
+- A few trades drop out because 0.5x hits the minimum lot (12,058 to 11,809).
+- Re-run with the training rows in another order gave slightly different sizes (LightGBM row sampling), 9% identical
+  to the last digit; the account result is what the shuffle test judges.
+- `verify_ml.py` PASS. Conclusion across A513-A516: with these inputs no brain can tell v1.8's better trades from its
+  worse ones at entry. v1.8 stays as is.

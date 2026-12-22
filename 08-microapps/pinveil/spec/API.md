@@ -20,7 +20,8 @@ Browser routes answer CORS only for the project's allowed origins (exact `https:
 - `DELETE /accounts/{user}` -> `204`. `POST /accounts/{user}/unlock` -> `200 {"user":..,"fails":0}`.
 - `POST /sessions` `{"user":"cust_42","mode":"shuffle"|"shift"|"veil","metadata":{..≤10 string pairs}}` -> `200 {"session":"ses_..","token":"..","length":4,"mode":"veil","expires_at":..,"pair_url":"https://…/pinveil/phone#s=..&p=.."(veil only)}`. `423 locked` with `retry_after_s` if the user is locked.
 - `POST /verify` `{"session":"ses_.."}` -> `200 {"session":"..","user":"cust_42","result":"match"|"no_match"|"locked","attempts_left":4,"retry_after_s":0,"mode":"veil","completed_at":".."}`; `404 not_found` if not finished, already read, or another project's. Read once.
-- `GET /events?limit=50&starting_after=evt_..` -> `200 {"data":[event…],"has_more":bool}`.
+- `GET /events?limit=50&starting_after=evt_..` -> `200 {"data":[event…],"has_more":bool}` (newest first, limit 1-100, kept 30 days).
+- `POST /sessions` also answers `402 plan_limit` / `402 plan_feature` (see Usage), `404 not_found` if the user has no PIN, `429 rate_limited`.
 
 ## Browser routes (session token; CORS)
 - `GET /step?s=&t=` -> `{"i":0,"length":4,"mode":"shift","k":7?,"pairing":"waiting|claimed|confirmed|expired"?,"sas":"0381"?}`
@@ -29,15 +30,32 @@ Browser routes answer CORS only for the project's allowed origins (exact `https:
 - `POST /confirm` `{"s","t","match":true|false}` -> `{"ok":true}` (veil: the person says the 4-digit codes match).
 - Phone: `POST /pair` `{"s","p"}` -> `{"phone":"..","sas":"0381","merchant":"Shop name","length":4}`; second use of a pair code kills the session (`409 pair_reused`). `GET /phone?s=&q=` -> `{"confirmed":bool,"i":0,"length":4,"layout":["7","2",…]?,"done":bool}`.
 
+Browser route errors: `410 expired` for a gone, finished, expired or wrong-token session (all read the same); `403 origin_not_allowed` for an Origin the project doesn't allow; `409` for out-of-order steps (`wrong_step`, `pair_first`, `already_done`, `veil_mode`). Only these six routes answer CORS (including `OPTIONS` preflight, `Vary: Origin`); the pad picture is never readable cross-origin (show it with `<img>`).
+
+## Public routes
+- `GET /health` -> `200 {"ok":true,"version":"2.0.0","checks":{"store":"ok","secret":"ok"}}`, or `503` with `"missing"`/`"error"` in a check. Never shows a secret or error text.
+- `POST /demo/enrol` `{"pin":"9731"}` -> `200 {"secret_key":"sk_test_..","user":"demo","mode":"test","expires_at":..}`: a throwaway test project for the public demo page, deleted after 1 hour; 20 per IP per hour.
+
+## Dashboard routes (`/dash/*`, owner's browser, same origin)
+Passkey (WebAuthn) sign-in only. Session cookie `__Host-pv_dash`: HttpOnly, Secure, SameSite=Strict, 12 h. Every non-GET route needs header `X-PinVeil-CSRF: 1` (else `403 csrf_failed`). Signed out -> `401 signed_out`. A project the owner doesn't own -> `404 not_found`.
+- `POST /dash/register/options` `{"name":"Shop"}` (signed out: new account, 10 per IP per hour; signed in: add a passkey, up to 10) -> WebAuthn creation options. `POST /dash/register/verify` `{"response":<attestation JSON>}` -> `{"owner":{..}}` + cookie.
+- `POST /dash/login/options` `{}` -> WebAuthn request options. `POST /dash/login/verify` `{"response":<assertion JSON>}` -> `{"owner":{..}}` + cookie. `POST /dash/logout` -> `204`.
+- `GET /dash/me`, `GET /dash/plan` (read-only, `"billing":"off"`).
+- `GET /dash/projects`, `POST /dash/projects` `{"name"}` (`402 plan_limit` past the plan's projects), `GET|PATCH /dash/projects/{pid}` `{"name"}`.
+- `POST /dash/projects/{pid}/keys` `{"mode":"test"|"live"}` -> `201 {"secret_key","publishable_key",..}` shown once (`409` if that mode has keys); `POST /dash/projects/{pid}/keys/{mode}/roll` -> new secret key once, the old one stops at once; `DELETE /dash/projects/{pid}/keys/{mode}` -> `204`.
+- `PUT /dash/projects/{pid}/origins` `{"origins":["https://shop.example.com"]}` (exact https origins, up to 20).
+- `PUT /dash/projects/{pid}/webhook` `{"mode","url"}` (public https URL; `null` removes) -> the `whsec_` secret once when first set; `POST /dash/projects/{pid}/webhook/{mode}/roll`; `POST /dash/projects/{pid}/webhook/{mode}/test` -> `{"delivered","status","event"}` (sends a signed `webhook.test` event).
+- `GET /dash/projects/{pid}/usage` -> this month + 6 before (`live`, `test`) and the plan limit; `GET /dash/projects/{pid}/events?mode=&limit=&starting_after=`.
+
 ## Webhooks
 `POST` to the project's endpoint, header `PinVeil-Signature: t=<unix>,v1=<hex HMAC-SHA256(whsec, t + "." + raw body)>`; reject if older than 300 s.
-Events: `pin.verified`, `pin.failed`, `pin.locked`, `pairing.rejected`, `account.unlocked`. Body `{"id":"evt_..","type":..,"created":..,"data":{"session","user","mode","attempts_left"}}`. Retries 3 times with backoff. Never contains PINs, taps or layouts.
+Events: `pin.verified`, `pin.failed`, `pin.locked`, `pairing.rejected`, `account.unlocked` (plus `webhook.test` from the dashboard's test button). Body `{"id":"evt_..","type":..,"created":..,"data":{"session","user","mode","attempts_left"}}`. Retries 3 times (1 min, 10 min, 1 h). At least once: dedupe on `id`. Live webhooks need Starter or Pro. Never contains PINs, taps or layouts.
 
 ## Limits and security rules (server enforces)
 - Session lives 3 min; pair code single use, 60 s; PIN hashed HMAC-SHA256(pepper, salt:pin), pepper derived from env `PINVEIL_SECRET` (≥32 chars). Missing secret -> 503.
 - Lockout per user: 5 free tries, then waits 30 s, 5 min, 1 h; hard lock at 10 (business unlocks).
-- Rate limits: 240 requests/min per IP; 60 sessions/min per project; demo enrol 20/hour per IP.
+- Rate limits: 240 requests/min per IP; 60 sessions/min per project; demo enrol 20/hour per IP; dashboard sign-ups 10/hour per IP.
 - Never log or store PIN, tap slots together with layouts after the session ends, or keys in clear.
 
 ## Usage and plans (counted per project per calendar month, UTC)
-`completed_sessions`. Free: 1,000/month, 1 project, shuffle+shift. Starter $19: 50,000, veil, webhooks, no badge. Pro $49: 250,000, 5 projects, events export, priority email. Over the limit -> `402 plan_limit`. Billing is switched off: plans are set by the owner only.
+`completed_sessions`. Free: 1,000/month, 1 project, shuffle+shift. Starter $19: 50,000, veil, webhooks, no badge. Pro $49: 250,000, 5 projects, events export, priority email. Over the limit -> `402 plan_limit`; a mode or webhook the plan lacks -> `402 plan_feature`. Test keys: every mode and webhooks, 10,000 completed sessions/month per project, never billed. Billing is switched off: plans are set by the owner only.

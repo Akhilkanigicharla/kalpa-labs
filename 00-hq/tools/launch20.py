@@ -169,6 +169,8 @@ def check_page(p: Path) -> list[tuple[str, int, str, str]]:
     if not app_screen:
         add("kalpa labs" in tl or "kalpa" in tl, 16, "Business name", "no business name on the page")
         add(re.search(r"mailto:|@gmail\.com|/contact", low), 16, "Contact", "no contact email or contact link")
+        # Anti-clone checklist item 13 (Akhil's reel, 22 Dec 2026): a copyright line on every customer page.
+        add(re.search(r"©|&copy;", src), 16, "Copyright line", "no '© 2026 Kalpa Labs' line")
     for pat in ADDRESS:
         m = re.search(pat, tl)
         if m and not re.search(r"udyam|order|payment|pay_|id[: ]", tl[max(0, m.start() - 25):m.start()]):

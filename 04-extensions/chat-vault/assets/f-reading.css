@@ -1,0 +1,17 @@
+.group { display: grid; gap: 8px; }
+.group h3 a { color: inherit; text-decoration: none; }
+.group h3 a:hover { text-decoration: underline; }
+.hit-row { border-top: 1px solid var(--line); padding-top: 8px; display: grid; gap: 4px; }
+.hit-row .hit { display: block; color: inherit; text-decoration: none; border-radius: 8px; padding: 4px 6px; margin: 0 -6px; }
+.hit-row .hit:hover, .hit-row .hit:focus-visible { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.linkish { background: none; border: 0; padding: 2px 0; color: var(--accent); cursor: pointer; justify-self: start; font: inherit; }
+.ctx { list-style: none; margin: 4px 0 0; padding: 0 0 0 10px; border-left: 2px solid var(--line); display: grid; gap: 4px; }
+.ctx li a { display: block; color: var(--muted); text-decoration: none; font-size: .9rem; }
+.ctx li.on a { color: inherit; }
+.ctx .who { font-weight: 600; margin-right: 6px; }
+.res-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+mark.hl { background: color-mix(in srgb, var(--gold) 45%, transparent); color: inherit; border-radius: 3px; padding: 0 1px; }
+.msg.flash { animation: cv-flash 1.6s ease-out; }
+@keyframes cv-flash { 0% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@media (prefers-reduced-motion: reduce) { .msg.flash { animation: none; outline: 3px solid var(--accent); } }
+.match-bar { position: sticky; bottom: 16px; margin: 16px auto 0; width: max-content; display: flex; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 999px; background: var(--card, var(--bg)); border: 1px solid var(--line); box-shadow: 0 6px 20px rgb(0 0 0 / .12); z-index: 5; }

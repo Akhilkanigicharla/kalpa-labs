@@ -34,8 +34,8 @@ for (const el of document.querySelectorAll("[data-brand-label]")) el.setAttribut
 let searchTimer = 0;
 // ---------- navigation (hash routes) + persistent nav (UX pattern 4)
 function route(): { name: string; arg: string } {
-  const [name = "search", arg = ""] = decodeURIComponent(location.hash.slice(1)).split("/");
-  return { name: name || "search", arg };
+  const [name = "search", ...rest] = location.hash.slice(1).split("/");
+  return { name: decodeURIComponent(name) || "search", arg: rest.join("/") };   // arg keeps its own encoding (#chat/<id>/<message>)
 }
 function setNav(name: string) {
   for (const a of document.querySelectorAll<HTMLAnchorElement>("[data-nav]")) a.toggleAttribute("aria-current", a.dataset.nav === name || (name === "chat" && a.dataset.nav === "chats"));

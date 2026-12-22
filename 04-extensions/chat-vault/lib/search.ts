@@ -96,6 +96,17 @@ export class VaultIndex {
     this.chats.delete(id);
   }
   chat(id: string) { return this.chats.get(id); }
+  /** Every chat in the index (for related chats and meaning search). */
+  all() { return [...this.chats.values()]; }
+
+  /** Every message in one chat that matches the words, in reading order, with the words that matched. */
+  matchesIn(chatId: string, query: string): InChat[] {
+    if (!query.trim() || !this.chats.has(chatId)) return [];
+    const filter = (r: { [k: string]: unknown }) => r.chatId === chatId;
+    let res = this.ms.search(query, { filter });
+    if (!res.length) res = this.ms.search(query, { filter, combineWith: "OR" });
+    return res.filter((r) => (r.i as number) >= 0).map((r) => ({ i: r.i as number, terms: r.terms })).sort((a, b) => a.i - b.i);
+  }
 
   /** Best matching messages, at most `limit`, each shown with the prompt before it and the answer after it. */
   search(query: string, filters: Filters = emptyFilters(), limit = 50): Hit[] {
@@ -145,6 +156,47 @@ export class VaultIndex {
     }
     return hits;
   }
+}
+
+/** In one chat, every message that matches the words, in reading order (the "match 2 of 7" bar). */
+export interface InChat { i: number; terms: string[] }
+
+/** Results grouped by chat (ReFind, arXiv 2608.12888: group by session, best session first). */
+export interface ChatGroup { chat: Chat; hits: Hit[]; score: number; total: number }
+
+/** One card per chat, best chat first, with up to `perChat` matching places inside it (best first). */
+export function groupHits(hits: Hit[], perChat = 3): ChatGroup[] {
+  const by = new Map<string, ChatGroup>();
+  for (const h of hits) {
+    const g = by.get(h.chat.id);
+    if (!g) { by.set(h.chat.id, { chat: h.chat, hits: [h], score: h.score, total: 1 }); continue; }
+    g.total++;
+    if (g.hits.length < perChat) g.hits.push(h);
+    if (h.score > g.score) g.score = h.score;
+  }
+  // a chat that matches in many places is a little more likely the one: a small bonus on top of its best hit
+  const rank = (g: ChatGroup) => g.score * (1 + Math.log(g.total) / 10);
+  return [...by.values()].sort((a, b) => rank(b) - rank(a));
+}
+
+/** The prompt/answer pair a message belongs to: [first, last] message index. */
+export function pairOf(c: Chat, i: number): [number, number] {
+  const m = c.messages[i];
+  if (!m) return [Math.max(0, i), Math.max(0, i)];
+  if (m.role === "assistant" && c.messages[i - 1]?.role === "user") return [i - 1, i];
+  if (m.role === "user" && c.messages[i + 1]?.role === "assistant") return [i, i + 1];
+  return [i, i];
+}
+
+/** The messages around a match: `n` before its pair and `n` after (ReFind: neighbouring turns were the biggest gain). */
+export function around(c: Chat, i: number, n = 2): { i: number; role: Role; text: string; hit: boolean }[] {
+  const [a, b] = pairOf(c, i);
+  const out = [];
+  for (let j = Math.max(0, a - n); j <= Math.min(c.messages.length - 1, b + n); j++) {
+    const m = c.messages[j]!;
+    out.push({ i: j, role: m.role, text: m.text, hit: j >= a && j <= b });
+  }
+  return out;
 }
 
 /** A short piece of text around the first matching word, for result lists. */

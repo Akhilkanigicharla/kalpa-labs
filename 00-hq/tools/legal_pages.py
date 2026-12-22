@@ -5,7 +5,7 @@ international cards (razorpay.com docs international-debit-credit-cards + its me
 The E-Commerce Rules 2020 ask for the seller's name, address, contact and grievance officer.
 DRAFT: every rule Akhil has not set is a highlighted blank. While any blank is left, the pages carry noindex and a draft
 banner, stay out of the sitemap, and tests/test_legal_pages.py says so. A lawyer reads them before launch (00-hq/site/LEGAL-PAGES.md).
-Run: python3 00-hq/tools/legal_pages.py   (writes 00-hq/site/terms.html, refunds.html, shipping.html)"""
+Run: python3 00-hq/tools/legal_pages.py   (writes 00-hq/site/terms.html, refunds.html, shipping.html, cookies.html)"""
 import html, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -139,9 +139,37 @@ SHIPPING = f"""
 {CONTACT}
 """
 
+COOKIES = f"""
+<p>Short version: our own pages set no cookies, run no analytics and show no ads. Your browser keeps a few small settings and receipts for you, on your device only. Because nothing here tracks you, we don't show a cookie banner.</p>
+<h2>What your browser keeps for our pages</h2>
+<p>These are kept in your browser's local or session storage, not in cookies. They never leave your device unless the table says so.</p>
+<table>
+<thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead>
+<tbody>
+<tr><td>Language choice (English or Telugu)</td><td>So the page opens in the language you picked</td><td>Until you clear your browser data</td></tr>
+<tr><td>Light or dark look (PinVeil, Kalpa QR)</td><td>So the page keeps the look you picked</td><td>Until you clear your browser data</td></tr>
+<tr><td>Chat session number</td><td>So the site chat can follow one conversation. Sent with your chat messages only</td><td>Until you close the tab</td></tr>
+<tr><td>Unlock code and payment ID (Photo Studio, naming kit, Bhasha Kids, Kalpa QR)</td><td>So a product you paid for stays unlocked in that browser</td><td>Until you clear your browser data</td></tr>
+<tr><td>Kit payment receipt</td><td>So a reload after paying shows your payment, not a new form, and you never pay twice</td><td>Until you clear your browser data</td></tr>
+<tr><td>Study progress (exam kit tracker) and child's progress (Bhasha Kids)</td><td>So your ticks and scores are there next time. Stays on your device</td><td>Until you clear your browser data</td></tr>
+<tr><td>Form drafts (contact form, QR stand order)</td><td>So you don't lose what you typed if the page reloads</td><td>Until you send the form or close the tab</td></tr>
+<tr><td>Map Story order link</td><td>So you can reopen your video order page</td><td>Until you clear your browser data</td></tr>
+</tbody>
+</table>
+<h2>Cookies set by others when you pay</h2>
+<p>When you press Pay, Razorpay's checkout (or PayPal's, for buyers outside India) opens on its own page or window. It may set its own cookies to process the payment safely and stop fraud. Those cookies belong to Razorpay or PayPal and follow their own privacy policies, which you can read on their websites.</p>
+<h2>How to clear or block them</h2>
+<p>Open your browser's settings and clear site data for kalpalabs.dpdns.org. Our pages still work without stored settings; a paid product may ask for your payment ID again to unlock. Write to us with your payment ID and we will help.</p>
+<p>If we ever add analytics or any cookie that is not needed for the page to work, we will ask you first, with a clear choice, and update this page.</p>
+<p>More about what we collect and how to ask us to delete it: our <a href="/privacy">privacy notice</a>.</p>
+<h2>Contact</h2>
+{CONTACT}
+"""
+
 PAGES = {
     "terms": ("Terms and conditions", "Terms for buying from Kalpa Labs, Hyderabad: what we sell, prices, payments by Razorpay, licences, age, and the law that applies.", TERMS),
     "refunds": ("Refund and cancellation policy", "How to ask Kalpa Labs for a refund, how long it takes, and the refund rule for each product.", REFUNDS),
+    "cookies": ("Cookie and browser storage policy", "Kalpa Labs sets no cookies of its own and runs no analytics or ads. What your browser keeps for our pages, why, and how to clear it.", COOKIES),
     "shipping": ("Shipping and delivery policy", "How Kalpa Labs delivers digital products by email or in your browser, and how printed QR shop stands are shipped.", SHIPPING),
 }
 
@@ -206,16 +234,17 @@ html{{scroll-padding-bottom:96px}}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 {bar()}
 <div class="wrap">
-<main>
+<main id="main">
 <h1>{title}</h1>
 <p class="meta">{VERSION} · kalpalabs.dpdns.org</p>
 {banner}<section>
 {body.strip()}
 </section>
 </main>
-<footer><p>© 2026 Kalpa Labs · Hyderabad · <a href="/">Home</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/shipping">Shipping</a> · <a href="/privacy">Privacy</a></p></footer>
+<footer><p>© 2026 Kalpa Labs · Hyderabad · <a href="/">Home</a> · <a href="/terms">Terms</a> · <a href="/refunds">Refunds</a> · <a href="/shipping">Shipping</a> · <a href="/privacy">Privacy</a> · <a href="/cookies">Cookies</a></p></footer>
 </div>
 </body>
 </html>

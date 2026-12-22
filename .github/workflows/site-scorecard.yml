@@ -5,7 +5,7 @@
 #   Lighthouse 13 (mobile + desktop) · axe-core 4.14 · W3C Nu HTML Checker · Playwright (fonts, taps, sideways scroll,
 #   console errors, screenshots 390 light/dark + 1366) · OWASP ZAP baseline (passive) · testssl.sh · lychee links ·
 #   header/leak/function probes (00-hq/quality/scorecard/scan_security.py)
-# Results: run summary (scores only, the repo is public) + artifact scorecard-report (findings, JSON, screenshots; 7 days).
+# Results: run summary (scores only) + branch scorecard-results-<branch> (scores, JSON, 390 px shots; findings encrypted).
 name: site-scorecard
 on:
   workflow_dispatch:
@@ -13,7 +13,7 @@ on:
     branches: ["audit/**"]
     paths: ["00-hq/site/**", "00-hq/quality/scorecard/**", ".github/workflows/site-scorecard.yml"]
 permissions:
-  contents: read
+  contents: write   # only to push the results branch scorecard-results-<branch>
 concurrency:
   group: site-scorecard-${{ github.ref }}
   cancel-in-progress: true
@@ -115,5 +115,20 @@ jobs:
           python 00-hq/quality/scorecard/report.py res > res/SCORECARD.md
           # The repo is public, so the run page shows scores only; findings (some are security) stay in the 7-day artifact.
           sed -n '1,/^\*\*Findings/p' res/SCORECARD.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep results on a branch (scores + phone shots in the clear; findings encrypted)
+        # The repo is public. Findings (some are security) are encrypted to results-key.pub, whose private half stays with
+        # the reviewing session, so a stranger reading the branch sees scores and screenshots only.
+        run: |
+          mkdir -p pub && cp -r res/live res/build pub/ 2>/dev/null || true
+          find pub -name '*--1366-light.png' ! -name 'home--*' -delete
+          sed -n '1,/^\*\*Findings/p' res/SCORECARD.md > pub/SCORES.md
+          tar czf /tmp/private.tgz -C res SCORECARD.md $(cd res && ls security.json zap.json testssl.json lychee.json 2>/dev/null)
+          openssl rand -out /tmp/k.bin 32
+          openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/private.tgz -out pub/private.tgz.enc -pass file:/tmp/k.bin
+          openssl pkeyutl -encrypt -pubin -inkey 00-hq/quality/scorecard/results-key.pub -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out pub/private.key.enc
+          rm -f /tmp/k.bin /tmp/private.tgz
+          cd pub && git init -q -b r . && git add -A
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -qm "scorecard ${GITHUB_SHA::7}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/scorecard-results-${GITHUB_REF_NAME//\//-}"
       - uses: actions/upload-artifact@v4
         with: { name: scorecard-report, path: res, retention-days: 7 }

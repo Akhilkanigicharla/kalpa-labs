@@ -1,0 +1,2024 @@
+[
+ {
+  "path": "/botbhai/",
+  "url": "http://localhost:8080/botbhai/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 92,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "max-potential-fid",
+    "network-dependency-tree-insight",
+    "render-blocking-insight",
+    "total-blocking-time",
+    "unminified-javascript"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 1061.2174,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 358.3913,
+    "first-contentful-paint": 1061.2174
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "http://localhost:8080/app.js?v=e200a116 314 ms",
+     "Unattributable 0 ms",
+     "http://localhost:8080/botbhai/ 10 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight",
+    "unminified-javascript"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 350.6969,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 350.6969
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "http://localhost:8080/app.js?v=e200a116 78 ms",
+     "http://localhost:8080/botbhai/ 2 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "oot-legal\">Kalpa Labs is a sole proprietorship of Akhil Kanigicharla \u00b7 Udyam UDYAM-TS-02-0382711 \u00b7 Grievance officer: Akhil Kanigicharla, Proprietor, aakhiil51458@gmail.com<br><span data-i=\"ft1\">Hyderabad, Telangana \u00b7 Udyam-registered MSME (proprietorship)</span><br><span data-i=\"ft2\">Clear prices. No hidden fees.</span> \u00a9 2026 Kalpa Labs</p>\n </div>\n</footer>\n<div class=\"mbar\"><a class=\"btn btn-gold\" href=\"#demo\" data-i=\"mb1\">Chat with our AI</a><a class=\"btn btn-ghost\" href=\"#founding\" data-i=\"mb2\">Free 14-day pilot</a></div>\n\n<script src=\"/app.js?v=e200a116\" defer></script>\n</body>\n</html>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Geist": 120,
+    "Anek Telugu Label": 1
+   },
+   "font_sizes": {
+    "16px": 29,
+    "20px": 8,
+    "14px": 24,
+    "38.4px": 2,
+    "17.94px": 1,
+    "32px": 4,
+    "28.8px": 2,
+    "17.28px": 1,
+    "15px": 18,
+    "12px": 1,
+    "14.5px": 1,
+    "10.5px": 1,
+    "13.5px": 4,
+    "13px": 4,
+    "28px": 4,
+    "18px": 2,
+    "24px": 4,
+    "44px": 1,
+    "17px": 9,
+    "22px": 1
+   },
+   "font_weights": {
+    "400": 57,
+    "600": 47,
+    "650": 14,
+    "700": 3
+   },
+   "text_under_12px": 1,
+   "small_taps": 1,
+   "small_tap_examples": [
+    "INPUT 22x22"
+   ],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "700",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Telugu Label",
+     "weight": "500 700",
+     "status": "loaded"
+    },
+    {
+     "family": "Geist",
+     "weight": "100 900",
+     "status": "loaded"
+    }
+   ],
+   "title": "Kalpa Labs \u00b7 AI helpers for Indian small businesses",
+   "description": "Kalpa Labs, Hyderabad: an AI helper that answers your customers in Telugu, Hindi and English and books slots. Free 14-day pilot for gyms, salons, real estate.",
+   "canonical": "https://kalpalabs.dpdns.org/botbhai/",
+   "og_image": "https://kalpalabs.dpdns.org/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/botbhai/add-ons/starter-pack/",
+  "url": "http://localhost:8080/botbhai/add-ons/starter-pack/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 904.4604999999999,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 904.4604999999999
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "Unattributable 0 ms",
+     "http://localhost:8080/botbhai/add-ons/starter-pack/ 8 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 243.2699,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 243.2699
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "<ul aria-label=\"Footer\"><li><a href=\"/\">Kalpa Labs home</a></li><li><a href=\"/botbhai/add-ons/\">All add-ons</a></li><li><a href=\"/privacy\">Privacy notice</a></li><li><a href=\"/terms\">Terms</a></li><li><a href=\"/refunds\">Refunds</a></li><li><a href=\"/cookies\">Cookies</a></li></ul>\n<p class=\"note\">Questions or help: <a href=\"mailto:hustlerlobo29@gmail.com\">hustlerlobo29@gmail.com</a>. We use your number only to reply to your request.</p>\n<p class=\"note\">\u00a9 2026 Kalpa Labs, Hyderabad \u00b7 Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p></div></footer>\n</body></html>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Geist": 41,
+    "Anek Telugu": 1
+   },
+   "font_sizes": {
+    "16px": 27,
+    "20px": 1,
+    "15px": 1,
+    "32px": 1,
+    "18px": 2,
+    "40px": 1,
+    "14px": 5,
+    "24px": 4
+   },
+   "font_weights": {
+    "400": 20,
+    "600": 15,
+    "650": 7
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "normal",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "600",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "normal",
+     "status": "loaded"
+    },
+    {
+     "family": "Geist",
+     "weight": "100 900",
+     "status": "loaded"
+    }
+   ],
+   "title": "BotBhai Starter pack: WhatsApp link, QR poster, Google",
+   "description": "A one-time \u20b9999 pack for salons, gyms and real estate agents: a WhatsApp chat link, a counter QR poster, quick replies and a Google Business Profile tidy-up.",
+   "canonical": "https://kalpalabs.dpdns.org/botbhai/add-ons/starter-pack/",
+   "og_image": "https://kalpalabs.dpdns.org/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/cookies",
+  "url": "http://localhost:8080/cookies",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 904.0900999999999,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 904.0900999999999
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "Unattributable 0 ms",
+     "http://localhost:8080/cookies 8 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 244.9038,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 244.9038
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "er: Akhil Kanigicharla, Proprietor, at the same email. We acknowledge every complaint within 48 hours, email you a copy of your complaint with a complaint number, and resolve it within one month. Formal and legal notices to us can be sent by email to this address and count as received on the day we receive them.</p>\n</section>\n</main>\n<footer><p>\u00a9 2026 Kalpa Labs \u00b7 Hyderabad \u00b7 <a href=\"/\">Home</a> \u00b7 <a href=\"/terms\">Terms</a> \u00b7 <a href=\"/refunds\">Refunds</a> \u00b7 <a href=\"/shipping\">Shipping</a> \u00b7 <a href=\"/privacy\">Privacy</a> \u00b7 <a href=\"/cookies\">Cookies</a></p></footer>\n</div>\n</body>\n</html>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Geist": 50,
+    "Rozha One": 1
+   },
+   "font_sizes": {
+    "16px": 37,
+    "22px": 1,
+    "32px": 1,
+    "14px": 8,
+    "28px": 4
+   },
+   "font_weights": {
+    "400": 37,
+    "600": 9,
+    "650": 5
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "normal",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "normal",
+     "status": "unloaded"
+    },
+    {
+     "family": "Geist",
+     "weight": "100 900",
+     "status": "loaded"
+    }
+   ],
+   "title": "Cookie and browser storage policy \u00b7 Kalpa Labs, Hyderabad",
+   "description": "Kalpa Labs sets no cookies of its own and runs no analytics or ads. What your browser keeps for our pages, why, and how to clear it.",
+   "canonical": "https://kalpalabs.dpdns.org/cookies",
+   "og_image": "https://kalpalabs.dpdns.org/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/kits/gate-2027-cs/",
+  "url": "http://localhost:8080/kits/gate-2027-cs/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 906.5336,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 906.5336
+   },
+   "why": {
+    "console": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8080/reviews/api/kits/gate-2027-cs"
+    ],
+    "inspector": [],
+    "bootup": [
+     "http://localhost:8080/kits/gate-2027-cs/ 9 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 244.82299999999998,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 244.82299999999998
+   },
+   "why": {
+    "console": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8080/reviews/api/kits/gate-2027-cs"
+    ],
+    "inspector": [],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "://kalpalabs.dpdns.org/cookies\">Cookies</a></nav>\n<p class=\"note\">\u00a9 2026 Kalpa Labs, Hyderabad \u00b7 Udyam UDYAM-TS-02-0382711. Not an official product of any exam body; dates come only from official sites.\nNo pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.\nUnder 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:\n<a href=\"https://kalpalabs.dpdns.org/privacy#kits\">privacy notice</a>.</p></div></footer>\n</body></html>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Geist": 58,
+    "JetBrains Mono": 9
+   },
+   "font_sizes": {
+    "16px": 18,
+    "17px": 2,
+    "15px": 22,
+    "14px": 9,
+    "36px": 1,
+    "18px": 3,
+    "32px": 1,
+    "28px": 5,
+    "24px": 1,
+    "12px": 5
+   },
+   "font_weights": {
+    "400": 30,
+    "600": 22,
+    "650": 9,
+    "700": 6
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "500 700",
+     "status": "unloaded"
+    },
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "unloaded"
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": "600",
+     "status": "loaded"
+    },
+    {
+     "family": "Geist",
+     "weight": "100 900",
+     "status": "loaded"
+    }
+   ],
+   "title": "GATE 2027 CS exam kit: one payment, no expiry",
+   "description": "GATE 2027 CS planner, tracker and exam-date alerts. \u20b9199 once, no expiry. Free mock tests linked as a companion.",
+   "canonical": "https://kalpalabs.dpdns.org/kits/gate-2027-cs/",
+   "og_image": "https://kalpalabs.dpdns.org/kits/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "390-dark": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "1366-light": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [
+    "404 http://localhost:8080/reviews/api/kits/gate-2027-cs"
+   ],
+   "390-dark": [
+    "404 http://localhost:8080/reviews/api/kits/gate-2027-cs"
+   ],
+   "1366-light": [
+    "404 http://localhost:8080/reviews/api/kits/gate-2027-cs"
+   ]
+  }
+ },
+ {
+  "path": "/kits/notes/ssc-cgl/",
+  "url": "http://localhost:8080/kits/notes/ssc-cgl/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 1205.0154,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 1205.0154
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "http://localhost:8080/kits/notes/ssc-cgl/ 8 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 325.09259999999995,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 325.09259999999995
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "http://localhost:8080/kits/notes/ssc-cgl/ 2 ms"
+    ]
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "://kalpalabs.dpdns.org/cookies\">Cookies</a></nav>\n<p class=\"note\">\u00a9 2026 Kalpa Labs, Hyderabad \u00b7 Udyam UDYAM-TS-02-0382711. Not an official product of any exam body; dates come only from official sites.\nNo pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.\nUnder 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:\n<a href=\"https://kalpalabs.dpdns.org/privacy#kits\">privacy notice</a>.</p></div></footer>\n</body></html>\n",
+  "axe": {
+   "390-light": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ],
+   "390-dark": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ],
+   "1366-light": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ]
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Geist": 297,
+    "JetBrains Mono": 22,
+    "Noto Sans Telugu": 119
+   },
+   "font_sizes": {
+    "16px": 244,
+    "17px": 3,
+    "15px": 23,
+    "14px": 14,
+    "36px": 1,
+    "18px": 118,
+    "24px": 1,
+    "13px": 22,
+    "28px": 12
+   },
+   "font_weights": {
+    "400": 246,
+    "600": 173,
+    "650": 15,
+    "700": 4
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "500 700",
+     "status": "unloaded"
+    },
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "unloaded"
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": "600",
+     "status": "loaded"
+    },
+    {
+     "family": "Geist",
+     "weight": "100 900",
+     "status": "loaded"
+    }
+   ],
+   "title": "SSC CGL memory notes in Telugu & English: free",
+   "description": "117 free, checked memory notes for the SSC CGL syllabus, in Telugu and English: one simple way to remember each topic.",
+   "canonical": "https://kalpalabs.dpdns.org/kits/notes/ssc-cgl/",
+   "og_image": "https://kalpalabs.dpdns.org/kits/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/kits/notes/tg-tet-paper-2/",
+  "url": "http://localhost:8080/kits/notes/tg-tet-paper-2/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 1203.4805,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 1203.4805
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "http://localhost:8080/kits/notes/tg-tet-paper-2/ 7 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 324.72270000000003,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 324.72270000000003
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "http://localhost:8080/kits/notes/tg-tet-paper-2/ 2 ms"
+    ]
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "://kalpalabs.dpdns.org/cookies\">Cookies</a></nav>\n<p class=\"note\">\u00a9 2026 Kalpa Labs, Hyderabad \u00b7 Udyam UDYAM-TS-02-0382711. Not an official product of any exam body; dates come only from official sites.\nNo pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.\nUnder 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:\n<a href=\"https://kalpalabs.dpdns.org/privacy#kits\">privacy notice</a>.</p></div></footer>\n</body></html>\n",
+  "axe": {
+   "390-light": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ],
+   "390-dark": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ],
+   "1366-light": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ]
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Geist": 311,
+    "Noto Sans Telugu": 132,
+    "JetBrains Mono": 16
+   },
+   "font_sizes": {
+    "16px": 267,
+    "17px": 3,
+    "15px": 21,
+    "14px": 11,
+    "36px": 1,
+    "18px": 130,
+    "24px": 1,
+    "13px": 16,
+    "28px": 9
+   },
+   "font_weights": {
+    "400": 271,
+    "600": 172,
+    "650": 12,
+    "700": 4
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "500 700",
+     "status": "unloaded"
+    },
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "unloaded"
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": "600",
+     "status": "loaded"
+    },
+    {
+     "family": "Geist",
+     "weight": "100 900",
+     "status": "loaded"
+    }
+   ],
+   "title": "TG TET Paper 2 Maths & Science notes, Telugu: free",
+   "description": "129 free, checked memory notes for the TG TET Paper 2 (Maths & Science) syllabus, in Telugu and English: one simple way to remember each topic.",
+   "canonical": "https://kalpalabs.dpdns.org/kits/notes/tg-tet-paper-2/",
+   "og_image": "https://kalpalabs.dpdns.org/kits/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/kits/pay/ssc-cgl/",
+  "url": "http://localhost:8080/kits/pay/ssc-cgl/",
+  "lh_mobile": {
+   "scores": {
+    "performance": null,
+    "accessibility": null,
+    "best-practices": null,
+    "seo": null
+   },
+   "failing": [],
+   "metrics": {
+    "largest-contentful-paint": null,
+    "cumulative-layout-shift": null,
+    "total-blocking-time": null,
+    "first-contentful-paint": null
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": []
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": null,
+    "accessibility": null,
+    "best-practices": null,
+    "seo": null
+   },
+   "failing": [],
+   "metrics": {
+    "largest-contentful-paint": null,
+    "cumulative-layout-shift": null,
+    "total-blocking-time": null,
+    "first-contentful-paint": null
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 404,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Rozha One": 2,
+    "Geist": 15,
+    "ui-monospace": 1,
+    "Anek Telugu": 1
+   },
+   "font_sizes": {
+    "22px": 2,
+    "32px": 1,
+    "18px": 1,
+    "14px": 9,
+    "16px": 2,
+    "17px": 4
+   },
+   "font_weights": {
+    "400": 12,
+    "600": 5,
+    "650": 2
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "normal",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "normal",
+     "status": "loaded"
+    },
+    {
+     "family": "Geist",
+     "weight": "100 900",
+     "status": "loaded"
+    }
+   ],
+   "title": "Page not found \u00b7 Kalpa Labs",
+   "description": "This page does not exist. Go back to Kalpa Labs or chat with our AI.",
+   "canonical": null,
+   "og_image": null,
+   "robots": "noindex",
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 0,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "390-dark": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "1366-light": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [
+    "404 http://localhost:8080/kits/pay/ssc-cgl/"
+   ],
+   "390-dark": [
+    "404 http://localhost:8080/kits/pay/ssc-cgl/"
+   ],
+   "1366-light": [
+    "404 http://localhost:8080/kits/pay/ssc-cgl/"
+   ]
+  }
+ },
+ {
+  "path": "/kits/tgpsc-group2/",
+  "url": "http://localhost:8080/kits/tgpsc-group2/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 903.0205000000001,
+    "cumulative-layout-shift": 0.008354668445173572,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 903.0205000000001
+   },
+   "why": {
+    "console": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8080/reviews/api/kits/tgpsc-group2"
+    ],
+    "inspector": [],
+    "bootup": [
+     "http://localhost:8080/kits/tgpsc-group2/ 9 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 96,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 243.94940000000003,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 243.94940000000003
+   },
+   "why": {
+    "console": [
+     "Failed to load resource: the server responded with a status of 404 (Not Found) http://localhost:8080/reviews/api/kits/tgpsc-group2"
+    ],
+    "inspector": [],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "://kalpalabs.dpdns.org/cookies\">Cookies</a></nav>\n<p class=\"note\">\u00a9 2026 Kalpa Labs, Hyderabad \u00b7 Udyam UDYAM-TS-02-0382711. Not an official product of any exam body; dates come only from official sites.\nNo pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.\nUnder 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:\n<a href=\"https://kalpalabs.dpdns.org/privacy#kits\">privacy notice</a>.</p></div></footer>\n</body></html>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Geist": 60,
+    "Noto Sans Telugu": 14,
+    "JetBrains Mono": 7
+   },
+   "font_sizes": {
+    "16px": 21,
+    "17px": 2,
+    "15px": 31,
+    "14px": 9,
+    "36px": 1,
+    "18px": 3,
+    "32px": 1,
+    "28px": 5,
+    "24px": 1,
+    "12px": 7
+   },
+   "font_weights": {
+    "400": 46,
+    "600": 20,
+    "650": 9,
+    "700": 6
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "500 700",
+     "status": "unloaded"
+    },
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "unloaded"
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": "600",
+     "status": "loaded"
+    },
+    {
+     "family": "Geist",
+     "weight": "100 900",
+     "status": "loaded"
+    }
+   ],
+   "title": "TGPSC Group 2 exam kit: one payment, no expiry",
+   "description": "TGPSC Group 2 planner, tracker and exam-date alerts in Telugu and English. \u20b9199 once, no expiry. Free mock tests linked as a companion.",
+   "canonical": "https://kalpalabs.dpdns.org/kits/tgpsc-group2/",
+   "og_image": "https://kalpalabs.dpdns.org/kits/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "390-dark": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ],
+   "1366-light": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [
+    "404 http://localhost:8080/reviews/api/kits/tgpsc-group2"
+   ],
+   "390-dark": [
+    "404 http://localhost:8080/reviews/api/kits/tgpsc-group2"
+   ],
+   "1366-light": [
+    "404 http://localhost:8080/reviews/api/kits/tgpsc-group2"
+   ]
+  }
+ },
+ {
+  "path": "/map-story/",
+  "url": "http://localhost:8080/map-story/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "image-delivery-insight",
+    "lcp-discovery-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 1955.8422999999998,
+    "cumulative-layout-shift": 0.001299077571787653,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 905.8423
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "http://localhost:8080/map-story/ 8 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "image-delivery-insight",
+    "lcp-discovery-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 388.955,
+    "cumulative-layout-shift": 0.00130701720417014,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 247.164
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "http://localhost:8080/map-story/ 2 ms"
+    ]
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "payment company sends the receipt. Your order page link is your way back; keep the payment ID from your receipt in case you change phones.</p></details>\n</main>\n<footer><a href=\"/\">Kalpa Labs</a><a href=\"/terms\">Terms</a><a href=\"/refunds\">Refunds</a><a href=\"/privacy#map-story\">Privacy notice</a><a href=\"mailto:hustlerlobo29@gmail.com\">Support</a><br>Claude is a trademark of Anthropic. Kalpa Labs is not linked to or endorsed by Anthropic.<br><span class=\"small muted\">\u00a9 2026 Kalpa Labs, Hyderabad \u00b7 Udyam UDYAM-TS-02-0382711</span></footer>\n<script src=\"/tap.js\" defer></script>\n</body>\n</html>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Geist": 87
+   },
+   "font_sizes": {
+    "17px": 47,
+    "20px": 1,
+    "34px": 5,
+    "19px": 5,
+    "26px": 5,
+    "14px": 13,
+    "16px": 7,
+    "15px": 4
+   },
+   "font_weights": {
+    "400": 53,
+    "600": 20,
+    "650": 11,
+    "700": 3
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "normal",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "600",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Geist",
+     "weight": "100 900",
+     "status": "loaded"
+    }
+   ],
+   "title": "Map Story and Chart Story: map and chart videos \u00b7 Kalpa",
+   "description": "Old-atlas map videos and animated chart videos (bar chart races, line charts) for reels and YouTube. Claude skills, or a map video made for you.",
+   "canonical": "https://kalpalabs.dpdns.org/map-story/",
+   "og_image": "https://kalpalabs.dpdns.org/map-story/media/og.jpg",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": [
+    "claude"
+   ]
+  },
+  "console_errors": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/reviews-policy",
+  "url": "http://localhost:8080/reviews-policy",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 753.4566,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 753.4566
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "Unattributable 0 ms",
+     "http://localhost:8080/reviews-policy 8 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 205.7344,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 205.7344
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "o:hustlerlobo29@gmail.com?subject=My%20review\">hustlerlobo29@gmail.com</a> with your payment ID. We keep a review only until you delete it, and it holds no email or payment details. More in our <a href=\"/privacy#kit-reviews\">privacy notice</a>.</p>\n</section>\n</main>\n<footer><p>\u00a9 2026 Kalpa Labs \u00b7 Hyderabad \u00b7 <a href=\"mailto:hustlerlobo29@gmail.com\">hustlerlobo29@gmail.com</a> \u00b7 <a href=\"/\">Home</a> \u00b7 <a href=\"/kits/\">Exam kits</a> \u00b7 <a href=\"/privacy\">Privacy</a> \u00b7 <a href=\"/terms\">Terms</a> \u00b7 <a href=\"/refunds\">Refunds</a> \u00b7 <a href=\"/cookies\">Cookies</a></p></footer>\n</div>\n</body>\n</html>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Anek Latin": 20,
+    "Rozha One": 6
+   },
+   "font_sizes": {
+    "16px": 11,
+    "22px": 1,
+    "32px": 1,
+    "14px": 9,
+    "28px": 4
+   },
+   "font_weights": {
+    "400": 25,
+    "600": 1
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "normal",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "normal",
+     "status": "unloaded"
+    }
+   ],
+   "title": "How reviews work \u00b7 Kalpa Labs, Hyderabad",
+   "description": "Kalpa Labs reviews come only from paid orders. Every rating is shown, low ones too, and buyers can change or delete theirs any time.",
+   "canonical": "https://kalpalabs.dpdns.org/reviews-policy",
+   "og_image": "https://kalpalabs.dpdns.org/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/tab-lifeboat/compare",
+  "url": "http://localhost:8080/tab-lifeboat/compare",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 92
+   },
+   "failing": [
+    "cache-insight",
+    "image-delivery-insight",
+    "link-text",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 904.9356,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 904.9356
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "Unattributable 0 ms",
+     "http://localhost:8080/tab-lifeboat/compare 9 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 92
+   },
+   "failing": [
+    "cache-insight",
+    "image-delivery-insight",
+    "link-text",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 244.1952,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 244.1952
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": " alt=\"\" width=\"24\" height=\"24\"><span><b>Tab Lifeboat</b> is made by Kalpa Labs, Hyderabad, India.</span></p>\n<ul class=\"foot-links\"><li><a href=\"privacy.html\">Privacy</a></li><li><a href=\"terms.html\">Terms &amp; refunds</a></li><li><a href=\"switch-onetab.html\">From OneTab</a></li><li><a href=\"switch-session-buddy.html\">From Session Buddy</a></li><li><a href=\"compare.html\">Compare</a></li><li><a href=\"mailto:hustlerlobo29@gmail.com\">Contact</a></li></ul>\n<p class=\"foot-copy\">\u00a9 2026 Kalpa Labs \u00b7 <a href=\"https://kalpalabs.dpdns.org/terms\">Kalpa Labs terms</a></p>\n</div></footer>\n</body>\n</html>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Rozha One": 5,
+    "Anek Latin": 102
+   },
+   "font_sizes": {
+    "20px": 1,
+    "15px": 52,
+    "40px": 1,
+    "16px": 19,
+    "14px": 30,
+    "24px": 3,
+    "17px": 1
+   },
+   "font_weights": {
+    "400": 73,
+    "600": 8,
+    "700": 26
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "loaded"
+    }
+   ],
+   "title": "Tab Lifeboat vs OneTab, Session Buddy and others",
+   "description": "Tab Lifeboat, OneTab, Session Buddy and Tab Session Manager side by side: auto-save, tab groups, sharing, storage and price, with sources.",
+   "canonical": "https://kalpalabs.dpdns.org/tab-lifeboat/compare",
+   "og_image": "https://kalpalabs.dpdns.org/tab-lifeboat/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 2,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/tab-lifeboat/switch-onetab",
+  "url": "http://localhost:8080/tab-lifeboat/switch-onetab",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "image-delivery-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 904.1763000000001,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 904.1763000000001
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "Unattributable 0 ms",
+     "http://localhost:8080/tab-lifeboat/switch-onetab 9 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "image-delivery-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 243.29790000000003,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 243.29790000000003
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": " alt=\"\" width=\"24\" height=\"24\"><span><b>Tab Lifeboat</b> is made by Kalpa Labs, Hyderabad, India.</span></p>\n<ul class=\"foot-links\"><li><a href=\"privacy.html\">Privacy</a></li><li><a href=\"terms.html\">Terms &amp; refunds</a></li><li><a href=\"switch-onetab.html\">From OneTab</a></li><li><a href=\"switch-session-buddy.html\">From Session Buddy</a></li><li><a href=\"compare.html\">Compare</a></li><li><a href=\"mailto:hustlerlobo29@gmail.com\">Contact</a></li></ul>\n<p class=\"foot-copy\">\u00a9 2026 Kalpa Labs \u00b7 <a href=\"https://kalpalabs.dpdns.org/terms\">Kalpa Labs terms</a></p>\n</div></footer>\n</body>\n</html>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Rozha One": 5,
+    "Anek Latin": 28
+   },
+   "font_sizes": {
+    "20px": 1,
+    "15px": 2,
+    "40px": 1,
+    "16px": 15,
+    "24px": 3,
+    "17px": 1,
+    "14px": 10
+   },
+   "font_weights": {
+    "400": 18,
+    "600": 8,
+    "700": 7
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "loaded"
+    }
+   ],
+   "title": "Moving from OneTab \u00b7 Tab Lifeboat",
+   "description": "Move your saved OneTab lists into Tab Lifeboat in two minutes: export from OneTab, paste or choose the file, import. Nothing is uploaded.",
+   "canonical": "https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab",
+   "og_image": "https://kalpalabs.dpdns.org/tab-lifeboat/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/terms",
+  "url": "http://localhost:8080/terms",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 905.5156999999999,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 905.5156999999999
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": [
+     "Unattributable 0 ms",
+     "http://localhost:8080/terms 8 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 248.0102,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 248.0102
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "ion Act, 2019.</p>\n<p>If you are a consumer living outside India, you also benefit from any mandatory provisions of the law of the country where you live, and nothing in these terms, including this clause, affects your right to rely on them. You may also bring a claim in the courts of the country where you live.</p>\n</section>\n</main>\n<footer><p>\u00a9 2026 Kalpa Labs \u00b7 Hyderabad \u00b7 <a href=\"/\">Home</a> \u00b7 <a href=\"/terms\">Terms</a> \u00b7 <a href=\"/refunds\">Refunds</a> \u00b7 <a href=\"/shipping\">Shipping</a> \u00b7 <a href=\"/privacy\">Privacy</a> \u00b7 <a href=\"/cookies\">Cookies</a></p></footer>\n</div>\n</body>\n</html>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Geist": 89,
+    "Rozha One": 1
+   },
+   "font_sizes": {
+    "16px": 68,
+    "22px": 1,
+    "32px": 1,
+    "14px": 8,
+    "28px": 12
+   },
+   "font_weights": {
+    "400": 59,
+    "600": 13,
+    "650": 13,
+    "700": 5
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "normal",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "unloaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "normal",
+     "status": "unloaded"
+    },
+    {
+     "family": "Geist",
+     "weight": "100 900",
+     "status": "loaded"
+    }
+   ],
+   "title": "Terms and conditions \u00b7 Kalpa Labs, Hyderabad",
+   "description": "Terms for buying from Kalpa Labs, Hyderabad: what we sell, prices, payments by Razorpay, licences, age, and the law that applies.",
+   "canonical": "https://kalpalabs.dpdns.org/terms",
+   "og_image": "https://kalpalabs.dpdns.org/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": [
+    "claude"
+   ]
+  },
+  "console_errors": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ }
+]

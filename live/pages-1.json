@@ -1,0 +1,1952 @@
+[
+ {
+  "path": "/apps/photo/",
+  "url": "https://kalpalabs.dpdns.org/apps/photo/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 80,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "cls-culprits-insight",
+    "cumulative-layout-shift",
+    "errors-in-console",
+    "inspector-issues",
+    "layout-shifts",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 1095.298,
+    "cumulative-layout-shift": 0.45650835157949876,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 1095.298
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-K8euXiZol",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/apps/photo/ 23 ms",
+     "Unattributable 23 ms",
+     "https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public 30 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 402.5635,
+    "cumulative-layout-shift": 0.09286663290051653,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 402.5635
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-hhwpibRbn",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 2,
+   "examples": [
+    "Stray start tag \u201cscript\u201d.",
+    "Cannot recover after last error. Any further errors will be ignored."
+   ]
+  },
+  "html_tail": "p>\n  <p>Questions or a payment problem? Write to <a class=\"mail\" href=\"mailto:hustlerlobo29@gmail.com\">hustlerlobo29@gmail.com</a> with your payment ID.</p>\n  <nav class=\"links\" aria-label=\"Kalpa Labs\"><a href=\"/\">\u00a9 2026 Kalpa Labs</a><a href=\"/privacy\">Privacy notice</a><a href=\"/terms\">Terms</a><a href=\"/refunds\">Refunds</a><a href=\"/cookies\">Cookies</a></nav>\n</footer>\n</body>\n</html>\n<script async src=\"/.netlify/scripts/hud?variant=public\" data-nf-variant=\"public\" data-netlify-site-id=\"187b4397-f16b-4642-ab64-87d15bd43b47\" data-app-host=\"app.netlify.com\" data-account-tier=\"free\"></script>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Anek Latin": 26,
+    "Rozha One": 3,
+    "JetBrains Mono": 2
+   },
+   "font_sizes": {
+    "16px": 3,
+    "28px": 1,
+    "18px": 1,
+    "14px": 11,
+    "20px": 2,
+    "15px": 8,
+    "13px": 4,
+    "17px": 1
+   },
+   "font_weights": {
+    "400": 18,
+    "600": 10,
+    "700": 3
+   },
+   "text_under_12px": 0,
+   "small_taps": 1,
+   "small_tap_examples": [
+    "Terms 35x44"
+   ],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "loaded"
+    }
+   ],
+   "title": "Passport and visa photos on your phone \u00b7 Kalpa Photo Studio",
+   "description": "Passport and visa photos on your phone for India (new 630 x 810 rule), the US, UK, Canada and Australia. Checked against official pages. Never uploaded.",
+   "canonical": "https://kalpalabs.dpdns.org/apps/photo/",
+   "og_image": "https://kalpalabs.dpdns.org/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'self'\". Either the 'unsafe-inline' keyword, a has",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "390-dark": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'self'\". Either the 'unsafe-inline' keyword, a has",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "1366-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'self'\". Either the 'unsafe-inline' keyword, a has",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/botbhai/add-ons/starter-pack/",
+  "url": "https://kalpalabs.dpdns.org/botbhai/add-ons/starter-pack/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 924.439,
+    "cumulative-layout-shift": 0.02153086896886969,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 924.439
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'sha256-dIY6r2Qv0rQMjuFD13rtqoIqcuiidYzMA/nSF21DE2w=' 'self''. Either ",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/botbhai/add-ons/starter-pack/ 9 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 277.9375,
+    "cumulative-layout-shift": 0.001822790988911482,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 277.9375
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'sha256-dIY6r2Qv0rQMjuFD13rtqoIqcuiidYzMA/nSF21DE2w=' 'self''. Either ",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 2,
+   "examples": [
+    "Stray start tag \u201cscript\u201d.",
+    "Cannot recover after last error. Any further errors will be ignored."
+   ]
+  },
+  "html_tail": "\"/refunds\">Refunds</a></li><li><a href=\"/cookies\">Cookies</a></li></ul>\n<p class=\"note\">Questions or help: <a href=\"mailto:hustlerlobo29@gmail.com\">hustlerlobo29@gmail.com</a>. We use your number only to reply to your request.</p>\n<p class=\"note\">\u00a9 2026 Kalpa Labs, Hyderabad \u00b7 Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p></div></footer>\n</body></html>\n<script async src=\"/.netlify/scripts/hud?variant=public\" data-nf-variant=\"public\" data-netlify-site-id=\"187b4397-f16b-4642-ab64-87d15bd43b47\" data-app-host=\"app.netlify.com\" data-account-tier=\"free\"></script>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Anek Latin": 34,
+    "Rozha One": 7,
+    "Anek Telugu": 1
+   },
+   "font_sizes": {
+    "16px": 27,
+    "20px": 1,
+    "15px": 1,
+    "32px": 1,
+    "18px": 2,
+    "40px": 1,
+    "14px": 5,
+    "24px": 4
+   },
+   "font_weights": {
+    "400": 27,
+    "600": 14,
+    "700": 1
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "normal",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "normal",
+     "status": "loaded"
+    }
+   ],
+   "title": "BotBhai Starter pack: WhatsApp link, QR poster, Google",
+   "description": "A one-time \u20b9999 pack for salons, gyms and real estate agents: a WhatsApp chat link, a counter QR poster, quick replies and a Google Business Profile tidy-up.",
+   "canonical": "https://kalpalabs.dpdns.org/botbhai/add-ons/starter-pack/",
+   "og_image": "https://kalpalabs.dpdns.org/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-dIY6r2Qv0rQMjuFD13rtqoIqcuiidYzMA/nSF21DE2",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "390-dark": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-dIY6r2Qv0rQMjuFD13rtqoIqcuiidYzMA/nSF21DE2",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "1366-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-dIY6r2Qv0rQMjuFD13rtqoIqcuiidYzMA/nSF21DE2",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/cookies",
+  "url": "https://kalpalabs.dpdns.org/cookies",
+  "lh_mobile": {
+   "scores": {
+    "performance": null,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "errors-in-console",
+    "inspector-issues"
+   ],
+   "metrics": {
+    "largest-contentful-paint": null,
+    "cumulative-layout-shift": null,
+    "total-blocking-time": null,
+    "first-contentful-paint": null
+   },
+   "why": {
+    "console": [
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": []
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 275.807,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 275.807
+   },
+   "why": {
+    "console": [
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 2,
+   "examples": [
+    "Stray start tag \u201cscript\u201d.",
+    "Cannot recover after last error. Any further errors will be ignored."
+   ]
+  },
+  "html_tail": "gal notices to us can be sent by email to this address and count as received on the day we receive them.</p>\n</section>\n</main>\n<footer><p>\u00a9 2026 Kalpa Labs \u00b7 Hyderabad \u00b7 <a href=\"/\">Home</a> \u00b7 <a href=\"/terms\">Terms</a> \u00b7 <a href=\"/refunds\">Refunds</a> \u00b7 <a href=\"/shipping\">Shipping</a> \u00b7 <a href=\"/privacy\">Privacy</a> \u00b7 <a href=\"/cookies\">Cookies</a></p></footer>\n</div>\n</body>\n</html>\n<script async src=\"/.netlify/scripts/hud?variant=public\" data-nf-variant=\"public\" data-netlify-site-id=\"187b4397-f16b-4642-ab64-87d15bd43b47\" data-app-host=\"app.netlify.com\" data-account-tier=\"free\"></script>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Anek Latin": 45,
+    "Rozha One": 6
+   },
+   "font_sizes": {
+    "16px": 37,
+    "22px": 1,
+    "32px": 1,
+    "14px": 8,
+    "28px": 4
+   },
+   "font_weights": {
+    "400": 42,
+    "600": 9
+   },
+   "text_under_12px": 0,
+   "small_taps": 3,
+   "small_tap_examples": [
+    "Home 34x44",
+    "Terms 35x44",
+    "Privacy 43x44"
+   ],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "normal",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "normal",
+     "status": "unloaded"
+    }
+   ],
+   "title": "Cookie and browser storage policy \u00b7 Kalpa Labs, Hyderabad",
+   "description": "Kalpa Labs sets no cookies of its own and runs no analytics or ads. What your browser keeps for our pages, why, and how to clear it.",
+   "canonical": "https://kalpalabs.dpdns.org/cookies",
+   "og_image": "https://kalpalabs.dpdns.org/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "390-dark": [
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "1366-light": [
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/kits/gate-2027-cs/",
+  "url": "https://kalpalabs.dpdns.org/kits/gate-2027-cs/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 903.5105,
+    "cumulative-layout-shift": 0.05131804968737354,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 903.5105
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'sha256-Aa91ESr2rYrToSfAwB0s1uFKJ1KOY+8SVQqsCiWgNgE=' 'self''. Either ",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/kits/gate-2027-cs/ 9 ms",
+     "Unattributable 0 ms",
+     "https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public 12 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 278.5135,
+    "cumulative-layout-shift": 0.00985754699256816,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 278.5135
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'sha256-Aa91ESr2rYrToSfAwB0s1uFKJ1KOY+8SVQqsCiWgNgE=' 'self''. Either ",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 2,
+   "examples": [
+    "Stray start tag \u201cscript\u201d.",
+    "Cannot recover after last error. Any further errors will be ignored."
+   ]
+  },
+  "html_tail": "s or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.\nUnder 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:\n<a href=\"https://kalpalabs.dpdns.org/privacy#kits\">privacy notice</a>.</p></div></footer>\n</body></html>\n<script async src=\"/.netlify/scripts/hud?variant=public\" data-nf-variant=\"public\" data-netlify-site-id=\"187b4397-f16b-4642-ab64-87d15bd43b47\" data-app-host=\"app.netlify.com\" data-account-tier=\"free\"></script>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Anek Latin": 50,
+    "Rozha One": 6,
+    "JetBrains Mono": 11
+   },
+   "font_sizes": {
+    "16px": 18,
+    "17px": 2,
+    "15px": 22,
+    "14px": 9,
+    "36px": 1,
+    "18px": 3,
+    "32px": 1,
+    "28px": 5,
+    "24px": 1,
+    "12px": 5
+   },
+   "font_weights": {
+    "400": 36,
+    "600": 23,
+    "700": 8
+   },
+   "text_under_12px": 0,
+   "small_taps": 1,
+   "small_tap_examples": [
+    "Terms 42x44"
+   ],
+   "fonts": [
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "500 700",
+     "status": "unloaded"
+    },
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "loaded"
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": "600",
+     "status": "loaded"
+    }
+   ],
+   "title": "GATE 2027 CS exam kit: one payment, no expiry",
+   "description": "GATE 2027 CS planner, tracker and exam-date alerts. \u20b9199 once, no expiry. Free mock tests linked as a companion.",
+   "canonical": "https://kalpalabs.dpdns.org/kits/gate-2027-cs/",
+   "og_image": "https://kalpalabs.dpdns.org/kits/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-Aa91ESr2rYrToSfAwB0s1uFKJ1KOY+8SVQqsCiWgNg",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "390-dark": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-Aa91ESr2rYrToSfAwB0s1uFKJ1KOY+8SVQqsCiWgNg",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "1366-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-Aa91ESr2rYrToSfAwB0s1uFKJ1KOY+8SVQqsCiWgNg",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/kits/notes/ssc-cgl/",
+  "url": "https://kalpalabs.dpdns.org/kits/notes/ssc-cgl/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 99,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 1074.577,
+    "cumulative-layout-shift": 0.05662513953383885,
+    "total-blocking-time": 6,
+    "first-contentful-paint": 1074.577
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'sha256-RLQk/5t1EF/HbjUAWr2/jdBcXOiqiBcOPsdDZ4oLf2k=' 'self''. Either ",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/kits/notes/ssc-cgl/ 8 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 306.547,
+    "cumulative-layout-shift": 0.010198089481740938,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 306.547
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'sha256-RLQk/5t1EF/HbjUAWr2/jdBcXOiqiBcOPsdDZ4oLf2k=' 'self''. Either ",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/kits/notes/ssc-cgl/ 2 ms"
+    ]
+   }
+  },
+  "html": {
+   "errors": 2,
+   "examples": [
+    "Stray start tag \u201cscript\u201d.",
+    "Cannot recover after last error. Any further errors will be ignored."
+   ]
+  },
+  "html_tail": "s or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.\nUnder 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:\n<a href=\"https://kalpalabs.dpdns.org/privacy#kits\">privacy notice</a>.</p></div></footer>\n</body></html>\n<script async src=\"/.netlify/scripts/hud?variant=public\" data-nf-variant=\"public\" data-netlify-site-id=\"187b4397-f16b-4642-ab64-87d15bd43b47\" data-app-host=\"app.netlify.com\" data-account-tier=\"free\"></script>\n",
+  "axe": {
+   "390-light": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ],
+   "390-dark": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ],
+   "1366-light": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ]
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Anek Latin": 283,
+    "Rozha One": 14,
+    "JetBrains Mono": 22,
+    "Noto Sans Telugu": 119
+   },
+   "font_sizes": {
+    "16px": 244,
+    "17px": 3,
+    "15px": 23,
+    "14px": 14,
+    "36px": 1,
+    "18px": 118,
+    "24px": 1,
+    "13px": 22,
+    "28px": 12
+   },
+   "font_weights": {
+    "400": 260,
+    "600": 54,
+    "700": 124
+   },
+   "text_under_12px": 0,
+   "small_taps": 1,
+   "small_tap_examples": [
+    "Terms 42x44"
+   ],
+   "fonts": [
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "500 700",
+     "status": "unloaded"
+    },
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "loaded"
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": "600",
+     "status": "loaded"
+    }
+   ],
+   "title": "SSC CGL memory notes in Telugu & English: free",
+   "description": "117 free, checked memory notes for the SSC CGL syllabus, in Telugu and English: one simple way to remember each topic.",
+   "canonical": "https://kalpalabs.dpdns.org/kits/notes/ssc-cgl/",
+   "og_image": "https://kalpalabs.dpdns.org/kits/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-RLQk/5t1EF/HbjUAWr2/jdBcXOiqiBcOPsdDZ4oLf2",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "390-dark": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-RLQk/5t1EF/HbjUAWr2/jdBcXOiqiBcOPsdDZ4oLf2",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "1366-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-RLQk/5t1EF/HbjUAWr2/jdBcXOiqiBcOPsdDZ4oLf2",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/kits/notes/tg-tet-paper-2/",
+  "url": "https://kalpalabs.dpdns.org/kits/notes/tg-tet-paper-2/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 1224.746,
+    "cumulative-layout-shift": 0.08476692221976936,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 1224.746
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'sha256-RLQk/5t1EF/HbjUAWr2/jdBcXOiqiBcOPsdDZ4oLf2k=' 'self''. Either ",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/kits/notes/tg-tet-paper-2/ 8 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 344.392,
+    "cumulative-layout-shift": 0.01586645376341968,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 344.392
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'sha256-RLQk/5t1EF/HbjUAWr2/jdBcXOiqiBcOPsdDZ4oLf2k=' 'self''. Either ",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/kits/notes/tg-tet-paper-2/ 2 ms"
+    ]
+   }
+  },
+  "html": {
+   "errors": 2,
+   "examples": [
+    "Stray start tag \u201cscript\u201d.",
+    "Cannot recover after last error. Any further errors will be ignored."
+   ]
+  },
+  "html_tail": "s or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.\nUnder 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:\n<a href=\"https://kalpalabs.dpdns.org/privacy#kits\">privacy notice</a>.</p></div></footer>\n</body></html>\n<script async src=\"/.netlify/scripts/hud?variant=public\" data-nf-variant=\"public\" data-netlify-site-id=\"187b4397-f16b-4642-ab64-87d15bd43b47\" data-app-host=\"app.netlify.com\" data-account-tier=\"free\"></script>\n",
+  "axe": {
+   "390-light": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ],
+   "390-dark": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ],
+   "1366-light": [
+    {
+     "id": "landmark-unique",
+     "impact": "moderate",
+     "n": 1
+    }
+   ]
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Anek Latin": 300,
+    "Rozha One": 11,
+    "Noto Sans Telugu": 132,
+    "JetBrains Mono": 16
+   },
+   "font_sizes": {
+    "16px": 267,
+    "17px": 3,
+    "15px": 21,
+    "14px": 11,
+    "36px": 1,
+    "18px": 130,
+    "24px": 1,
+    "13px": 16,
+    "28px": 9
+   },
+   "font_weights": {
+    "400": 282,
+    "600": 41,
+    "700": 136
+   },
+   "text_under_12px": 0,
+   "small_taps": 1,
+   "small_tap_examples": [
+    "Terms 42x44"
+   ],
+   "fonts": [
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "500 700",
+     "status": "unloaded"
+    },
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "loaded"
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": "600",
+     "status": "loaded"
+    }
+   ],
+   "title": "TG TET Paper 2 Maths & Science notes, Telugu: free",
+   "description": "129 free, checked memory notes for the TG TET Paper 2 (Maths & Science) syllabus, in Telugu and English: one simple way to remember each topic.",
+   "canonical": "https://kalpalabs.dpdns.org/kits/notes/tg-tet-paper-2/",
+   "og_image": "https://kalpalabs.dpdns.org/kits/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-RLQk/5t1EF/HbjUAWr2/jdBcXOiqiBcOPsdDZ4oLf2",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "390-dark": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-RLQk/5t1EF/HbjUAWr2/jdBcXOiqiBcOPsdDZ4oLf2",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "1366-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-RLQk/5t1EF/HbjUAWr2/jdBcXOiqiBcOPsdDZ4oLf2",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/kits/pay/ssc-cgl/",
+  "url": "https://kalpalabs.dpdns.org/kits/pay/ssc-cgl/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 96,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 54
+   },
+   "failing": [
+    "cls-culprits-insight",
+    "cumulative-layout-shift",
+    "errors-in-console",
+    "inspector-issues",
+    "is-crawlable",
+    "layout-shifts",
+    "meta-description",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 946.867,
+    "cumulative-layout-shift": 0.12490043730066169,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 946.867
+   },
+   "why": {
+    "console": [
+     "Loading the script 'https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public' violates the following Content Security Policy directive: \"script-src 'nonc"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/kits/pay/ssc-cgl/ 8 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 54
+   },
+   "failing": [
+    "errors-in-console",
+    "inspector-issues",
+    "is-crawlable",
+    "meta-description",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 289.43600000000004,
+    "cumulative-layout-shift": 0.002229507695984006,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 289.43600000000004
+   },
+   "why": {
+    "console": [
+     "Loading the script 'https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public' violates the following Content Security Policy directive: \"script-src 'nonc"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 2,
+   "examples": [
+    "Stray start tag \u201cscript\u201d.",
+    "Cannot recover after last error. Any further errors will be ignored."
+   ]
+  },
+  "html_tail": "com\">hustlerlobo29@gmail.com</a>. If a kit file fails or a formula is wrong, tell us within 7 days of paying: we fix it within 48 hours, or refund in full if we can't or you prefer.</p>\n<a class=\"back\" href=\"/kits/ssc-cgl/\"><svg class=\"ic\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M15 5.5L8.5 12l6.5 6.5\"/></svg>Back to the kit page</a></div>\n</main>\n\n</body></html><script async src=\"/.netlify/scripts/hud?variant=public\" data-nf-variant=\"public\" data-netlify-site-id=\"187b4397-f16b-4642-ab64-87d15bd43b47\" data-app-host=\"app.netlify.com\" data-account-tier=\"free\"></script>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Anek Latin": 15,
+    "Rozha One": 1,
+    "JetBrains Mono": 2
+   },
+   "font_sizes": {
+    "17px": 1,
+    "14px": 2,
+    "15px": 8,
+    "28px": 1,
+    "13px": 1,
+    "18px": 1,
+    "16px": 3,
+    "32px": 1
+   },
+   "font_weights": {
+    "400": 9,
+    "600": 6,
+    "700": 3
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "loaded"
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": "600",
+     "status": "loaded"
+    },
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "400",
+     "status": "unloaded"
+    },
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "500 700",
+     "status": "unloaded"
+    }
+   ],
+   "title": "Pay for the SSC CGL exam kit \u00b7 Kalpa exam kits",
+   "description": null,
+   "canonical": null,
+   "og_image": "https://kalpalabs.dpdns.org/.netlify/og-image/1c1260b321cd8b9603b6a9a3e27ad21f.jpg",
+   "robots": "noindex",
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 0,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Refused to load the script 'https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public' because it violates the following Content Security Policy directive"
+   ],
+   "390-dark": [
+    "Refused to load the script 'https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public' because it violates the following Content Security Policy directive"
+   ],
+   "1366-light": [
+    "Refused to load the script 'https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public' because it violates the following Content Security Policy directive"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [
+    "https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public"
+   ],
+   "390-dark": [
+    "https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public"
+   ],
+   "1366-light": [
+    "https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public"
+   ]
+  }
+ },
+ {
+  "path": "/kits/tgpsc-group2/",
+  "url": "https://kalpalabs.dpdns.org/kits/tgpsc-group2/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 98,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 935.668,
+    "cumulative-layout-shift": 0.08331379732973695,
+    "total-blocking-time": 9,
+    "first-contentful-paint": 935.668
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'sha256-Aa91ESr2rYrToSfAwB0s1uFKJ1KOY+8SVQqsCiWgNgE=' 'self''. Either ",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public 22 ms",
+     "https://kalpalabs.dpdns.org/kits/tgpsc-group2/ 8 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 266.373,
+    "cumulative-layout-shift": 0.015605043025348122,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 266.373
+   },
+   "why": {
+    "console": [
+     "Applying inline style violates the following Content Security Policy directive 'style-src 'sha256-Aa91ESr2rYrToSfAwB0s1uFKJ1KOY+8SVQqsCiWgNgE=' 'self''. Either ",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X",
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/kits/tgpsc-group2/ 2 ms"
+    ]
+   }
+  },
+  "html": {
+   "errors": 2,
+   "examples": [
+    "Stray start tag \u201cscript\u201d.",
+    "Cannot recover after last error. Any further errors will be ignored."
+   ]
+  },
+  "html_tail": "s or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.\nUnder 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:\n<a href=\"https://kalpalabs.dpdns.org/privacy#kits\">privacy notice</a>.</p></div></footer>\n</body></html>\n<script async src=\"/.netlify/scripts/hud?variant=public\" data-nf-variant=\"public\" data-netlify-site-id=\"187b4397-f16b-4642-ab64-87d15bd43b47\" data-app-host=\"app.netlify.com\" data-account-tier=\"free\"></script>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Anek Latin": 52,
+    "Rozha One": 6,
+    "Noto Sans Telugu": 14,
+    "JetBrains Mono": 9
+   },
+   "font_sizes": {
+    "16px": 21,
+    "17px": 2,
+    "15px": 31,
+    "14px": 9,
+    "36px": 1,
+    "18px": 3,
+    "32px": 1,
+    "28px": 5,
+    "24px": 1,
+    "12px": 7
+   },
+   "font_weights": {
+    "400": 52,
+    "600": 21,
+    "700": 8
+   },
+   "text_under_12px": 0,
+   "small_taps": 1,
+   "small_tap_examples": [
+    "Terms 42x44"
+   ],
+   "fonts": [
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Noto Sans Telugu",
+     "weight": "500 700",
+     "status": "unloaded"
+    },
+    {
+     "family": "Rozha One",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "700",
+     "status": "loaded"
+    },
+    {
+     "family": "JetBrains Mono",
+     "weight": "600",
+     "status": "loaded"
+    }
+   ],
+   "title": "TGPSC Group 2 exam kit: one payment, no expiry",
+   "description": "TGPSC Group 2 planner, tracker and exam-date alerts in Telugu and English. \u20b9199 once, no expiry. Free mock tests linked as a companion.",
+   "canonical": "https://kalpalabs.dpdns.org/kits/tgpsc-group2/",
+   "og_image": "https://kalpalabs.dpdns.org/kits/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-Aa91ESr2rYrToSfAwB0s1uFKJ1KOY+8SVQqsCiWgNg",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "390-dark": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-Aa91ESr2rYrToSfAwB0s1uFKJ1KOY+8SVQqsCiWgNg",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "1366-light": [
+    "Refused to apply inline style because it violates the following Content Security Policy directive: \"style-src 'sha256-Aa91ESr2rYrToSfAwB0s1uFKJ1KOY+8SVQqsCiWgNg",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/map-story/",
+  "url": "https://kalpalabs.dpdns.org/map-story/",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "image-delivery-insight",
+    "inspector-issues",
+    "lcp-discovery-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 1665.6805,
+    "cumulative-layout-shift": 0.029611850756312407,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 970.1805
+   },
+   "why": {
+    "console": [
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/.netlify/scripts/hud?variant=public 14 ms",
+     "https://kalpalabs.dpdns.org/map-story/ 10 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "image-delivery-insight",
+    "inspector-issues",
+    "lcp-discovery-insight",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 302.31100000000004,
+    "cumulative-layout-shift": 0.021031587264067182,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 242.311
+   },
+   "why": {
+    "console": [
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/map-story/ 3 ms"
+    ]
+   }
+  },
+  "html": {
+   "errors": 2,
+   "examples": [
+    "Stray start tag \u201cscript\u201d.",
+    "Cannot recover after last error. Any further errors will be ignored."
+   ]
+  },
+  "html_tail": "s\">Terms</a><a href=\"/refunds\">Refunds</a><a href=\"/privacy#map-story\">Privacy notice</a><a href=\"mailto:hustlerlobo29@gmail.com\">Support</a><br>Claude is a trademark of Anthropic. Kalpa Labs is not linked to or endorsed by Anthropic.<br><span class=\"small muted\">\u00a9 2026 Kalpa Labs, Hyderabad \u00b7 Udyam UDYAM-TS-02-0382711</span></footer>\n<script src=\"/tap.js\" defer></script>\n</body>\n</html>\n<script async src=\"/.netlify/scripts/hud?variant=public\" data-nf-variant=\"public\" data-netlify-site-id=\"187b4397-f16b-4642-ab64-87d15bd43b47\" data-app-host=\"app.netlify.com\" data-account-tier=\"free\"></script>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Anek Latin": 56,
+    "Rozha One": 8
+   },
+   "font_sizes": {
+    "17px": 37,
+    "20px": 1,
+    "34px": 3,
+    "19px": 3,
+    "26px": 4,
+    "14px": 11,
+    "16px": 3,
+    "15px": 2
+   },
+   "font_weights": {
+    "400": 46,
+    "600": 15,
+    "700": 3
+   },
+   "text_under_12px": 0,
+   "small_taps": 1,
+   "small_tap_examples": [
+    "Terms 35x44"
+   ],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "normal",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "400",
+     "status": "loaded"
+    }
+   ],
+   "title": "Map Story: animated map videos with Claude \u00b7 Kalpa Labs",
+   "description": "Vintage-map explainer videos for reels and YouTube, with routes, pins and subtitles in English, Telugu or Hindi. Get the Claude skill or order a video.",
+   "canonical": "https://kalpalabs.dpdns.org/map-story/",
+   "og_image": "https://kalpalabs.dpdns.org/map-story/media/og.jpg",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": [
+    "claude"
+   ]
+  },
+  "console_errors": {
+   "390-light": [
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "390-dark": [
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "1366-light": [
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/refunds",
+  "url": "https://kalpalabs.dpdns.org/refunds",
+  "lh_mobile": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 926.8205,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 926.8205
+   },
+   "why": {
+    "console": [
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": [
+     "https://kalpalabs.dpdns.org/refunds 9 ms",
+     "Unattributable 0 ms"
+    ]
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 92,
+    "seo": 100
+   },
+   "failing": [
+    "cache-insight",
+    "errors-in-console",
+    "inspector-issues",
+    "network-dependency-tree-insight",
+    "render-blocking-insight"
+   ],
+   "metrics": {
+    "largest-contentful-paint": 270.395,
+    "cumulative-layout-shift": 0,
+    "total-blocking-time": 0,
+    "first-contentful-paint": 270.395
+   },
+   "why": {
+    "console": [
+     "Executing inline script violates the following Content Security Policy directive 'script-src 'self''. Either the 'unsafe-inline' keyword, a hash ('sha256-BkKP2X"
+    ],
+    "inspector": [
+     "Content security policy"
+    ],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 2,
+   "examples": [
+    "Stray start tag \u201cscript\u201d.",
+    "Cannot recover after last error. Any further errors will be ignored."
+   ]
+  },
+  "html_tail": "gal notices to us can be sent by email to this address and count as received on the day we receive them.</p>\n</section>\n</main>\n<footer><p>\u00a9 2026 Kalpa Labs \u00b7 Hyderabad \u00b7 <a href=\"/\">Home</a> \u00b7 <a href=\"/terms\">Terms</a> \u00b7 <a href=\"/refunds\">Refunds</a> \u00b7 <a href=\"/shipping\">Shipping</a> \u00b7 <a href=\"/privacy\">Privacy</a> \u00b7 <a href=\"/cookies\">Cookies</a></p></footer>\n</div>\n</body>\n</html>\n<script async src=\"/.netlify/scripts/hud?variant=public\" data-nf-variant=\"public\" data-netlify-site-id=\"187b4397-f16b-4642-ab64-87d15bd43b47\" data-app-host=\"app.netlify.com\" data-account-tier=\"free\"></script>\n",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 200,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Anek Latin": 41,
+    "Rozha One": 7
+   },
+   "font_sizes": {
+    "16px": 33,
+    "22px": 1,
+    "32px": 1,
+    "14px": 8,
+    "28px": 5
+   },
+   "font_weights": {
+    "400": 37,
+    "600": 11
+   },
+   "text_under_12px": 0,
+   "small_taps": 3,
+   "small_tap_examples": [
+    "Home 34x44",
+    "Terms 35x44",
+    "Privacy 43x44"
+   ],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "normal",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "normal",
+     "status": "unloaded"
+    }
+   ],
+   "title": "Refund and cancellation policy \u00b7 Kalpa Labs, Hyderabad",
+   "description": "How to ask Kalpa Labs for a refund, how long it takes, and the refund rule for each product.",
+   "canonical": "https://kalpalabs.dpdns.org/refunds",
+   "og_image": "https://kalpalabs.dpdns.org/og.png",
+   "robots": null,
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 1,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "390-dark": [
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "1366-light": [
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  }
+ },
+ {
+  "path": "/this-page-does-not-exist/",
+  "url": "https://kalpalabs.dpdns.org/this-page-does-not-exist/",
+  "lh_mobile": {
+   "scores": {
+    "performance": null,
+    "accessibility": null,
+    "best-practices": null,
+    "seo": null
+   },
+   "failing": [],
+   "metrics": {
+    "largest-contentful-paint": null,
+    "cumulative-layout-shift": null,
+    "total-blocking-time": null,
+    "first-contentful-paint": null
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": []
+   }
+  },
+  "lh_desktop": {
+   "scores": {
+    "performance": null,
+    "accessibility": null,
+    "best-practices": null,
+    "seo": null
+   },
+   "failing": [],
+   "metrics": {
+    "largest-contentful-paint": null,
+    "cumulative-layout-shift": null,
+    "total-blocking-time": null,
+    "first-contentful-paint": null
+   },
+   "why": {
+    "console": [],
+    "inspector": [],
+    "bootup": []
+   }
+  },
+  "html": {
+   "errors": 0,
+   "examples": []
+  },
+  "html_tail": "",
+  "axe": {
+   "390-light": [],
+   "390-dark": [],
+   "1366-light": []
+  },
+  "status": 404,
+  "page": {
+   "sideways": false,
+   "font_families": {
+    "Rozha One": 3,
+    "Anek Latin": 14,
+    "ui-monospace": 1,
+    "Anek Telugu": 1
+   },
+   "font_sizes": {
+    "22px": 2,
+    "32px": 1,
+    "18px": 1,
+    "14px": 9,
+    "16px": 2,
+    "17px": 4
+   },
+   "font_weights": {
+    "400": 13,
+    "600": 6
+   },
+   "text_under_12px": 0,
+   "small_taps": 0,
+   "small_tap_examples": [],
+   "fonts": [
+    {
+     "family": "Rozha One",
+     "weight": "normal",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "400",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Latin",
+     "weight": "500 600",
+     "status": "loaded"
+    },
+    {
+     "family": "Anek Telugu",
+     "weight": "normal",
+     "status": "loaded"
+    }
+   ],
+   "title": "Page not found \u00b7 Kalpa Labs",
+   "description": "This page does not exist. Go back to Kalpa Labs or chat with our AI.",
+   "canonical": null,
+   "og_image": "https://kalpalabs.dpdns.org/.netlify/og-image/1c1260b321cd8b9603b6a9a3e27ad21f.jpg",
+   "robots": "noindex",
+   "h1": 1,
+   "imgs_no_alt": 0,
+   "jsonld": 0,
+   "lang": "en",
+   "viewport": true,
+   "tap_feedback": true,
+   "owner_repo_link": false,
+   "owner_address_like": [],
+   "internal_words": []
+  },
+  "console_errors": {
+   "390-light": [
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "390-dark": [
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ],
+   "1366-light": [
+    "Failed to load resource: the server responded with a status of 404 ()",
+    "Refused to execute inline script because it violates the following Content Security Policy directive: \"script-src 'self'\". Either the 'unsafe-inline' keyword, a"
+   ]
+  },
+  "failed_requests": {
+   "390-light": [
+    "404 https://kalpalabs.dpdns.org/this-page-does-not-exist/"
+   ],
+   "390-dark": [
+    "404 https://kalpalabs.dpdns.org/this-page-does-not-exist/"
+   ],
+   "1366-light": [
+    "404 https://kalpalabs.dpdns.org/this-page-does-not-exist/"
+   ]
+  }
+ }
+]

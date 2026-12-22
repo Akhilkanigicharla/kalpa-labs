@@ -112,7 +112,17 @@ def build(root=ROOT, path=org.ROLES_PATH, previous=None):
         weights[rid] = 1.5 if action == "more work" else 0.8 if action in ("retrain", "swap") else 1.0
         out[rid] = {"name": rs[rid]["name"], "dept": rs[rid]["dept"], "tasks": n, "good": good, "stars": stars, "score": round(raw, 2),
                     "rank_score": round(wilson_lower(good, n), 4), "provisional": n < M_PRIOR, "action": action, "retrains": retrains}
-    return {"updated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
+    at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    rej = {rid: 0 for rid in rs}
+    for _, q in task_queues(root):
+        for t in q:
+            role = rs.get(t.get("role")) or rs.get(org.alias_map(path).get(t.get("owner", "")))
+            if role and t.get("status") == "rejected":
+                rej[role["id"]] += 1
+    # the Oracle company brain (PR 184) reads this list for its /agents view and day note, so there is one star system
+    agents = [{"agent": r["name"], "role": rid, "dept": r["dept"], "stars": r["stars"] if r["tasks"] else None, "n": r["tasks"],
+               "rejected": rej[rid]} for rid, r in out.items()]
+    return {"at": at, "agents": agents, "updated": at, "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
             "roles": out, "work_weight": weights, "company_mean": round(C, 3), "dept_mean": {d: (round(v, 3) if v is not None else None) for d, v in dept_mean.items()}}
 
 

@@ -42,17 +42,18 @@
   "owner": "Linguist",
   "playbook": "support-responder",
   "title": "Kalpa QR: review the Telugu and Hindi UI strings for natural, simple shop-owner language",
-  "details": "Read the T.te and T.hi objects in 08-microapps/qr/src/app.js. For each key, give: key | current text | better text (or 'OK') | why, in a table. Keep the meaning identical to T.en, keep ₹ amounts and examples, keep UPI/Wi-Fi/QR in Latin script. Plain words a kirana owner in Hyderabad or Lucknow would use. Do not add new keys.",
+  "details": "Read the T.te and T.hi objects in 08-microapps/qr/src/app.js. For each key, give: key | current text | better text (or 'OK') | why, in a table. Keep the meaning identical to T.en, keep ₹ amounts and examples, keep UPI/Wi-Fi/QR in Latin script. Plain words a kirana owner in Hyderabad or Lucknow would use. Do not add new keys.\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft only reviews the Telugu strings and completely omits the required review of the Hindi UI strings.",
   "read": [
    "08-microapps/qr/src/app.js"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "todo",
   "created": "2026-12-08T08:55:00Z",
   "output": "00-hq/knowledge/K287.md",
   "min_items": 20,
-  "updated": "2026-12-08T10:58:15Z",
-  "tries": 1
+  "updated": "2026-12-22T20:11:13Z",
+  "tries": 1,
+  "editor_fix": 1
  },
  {
   "id": "K288",
@@ -227,7 +228,7 @@
   "owner": "Doot",
   "title": "Outreach drafts for Kalpa QR (first-10-customers plan)",
   "details": "Follow the first-10 plan for b8 in the go-to-market sheet. Write two helpful answers for people whose printed QR code stopped working: explain static vs dynamic first, then mention Kalpa QR once with 'I made this, free, nothing stored'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "08-microapps/README.md"
@@ -245,7 +246,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b8-outreach-20261218.md"
+  "output": "00-hq/knowledge/R-b8-outreach-20261218.md",
+  "reviewed": "2026-12-22T20:11:13Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft includes specific third-party domain examples (qrco.de, bit.ly) and technical claims about trial expiration that are not present in the provided files, violating the rule against inventing facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b8-idea-20261219",
@@ -254,7 +258,7 @@
   "owner": "Scout",
   "title": "Micro-apps: score 3 one-problem app ideas from our notes",
   "details": "Pick 3 ideas from the repo notes and score each 1-5 on: clear problem, buyer in India, 1-week build, free to run. Table only; Akhil picks.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "08-microapps/README.md"
   ],
@@ -271,7 +275,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b8-idea-20261219.md"
+  "output": "00-hq/knowledge/R-b8-idea-20261219.md",
+  "reviewed": "2026-12-22T20:11:13Z",
+  "review_note": "free editor dropped (qwen/qwen3.8-27b): The draft fails the task requirement to score 3 ideas by marking two of them as UNVERIFIED and empty, making it not useful.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b8-faq-20261220",
@@ -310,7 +317,7 @@
   "owner": "Guard",
   "title": "Weekly reality check for Kalpa QR: claims vs code",
   "details": "Compare every claim in the Kalpa QR page text (index.html, README) with what the code does (src/). List any claim the code does not back, any outside request, and any QR type that is not tested. PASS only if every claim is backed.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "08-microapps/README.md",
    "08-microapps/qr/README.md",
@@ -329,7 +336,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b8-security-20261221.md"
+  "output": "00-hq/knowledge/R-b8-security-20261221.md",
+  "reviewed": "2026-12-22T20:11:13Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents a specific date (2026-12-21) and claims the vendor library is \"unmodified\" without providing verifiable evidence from the repo files, violating the rule against inventing dates and requiring facts to be grounded in provide",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b8-idea-20261223",

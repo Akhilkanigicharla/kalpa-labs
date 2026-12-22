@@ -1347,14 +1347,15 @@
   "playbook": "sebi-data-guard",
   "kind": "legal",
   "context_chars": 20000,
-  "updated": "2026-12-22T19:31:23Z",
+  "updated": "2026-12-22T20:03:16Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
    "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
   ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-M-tips-b8-2026w52-pack-r2",
@@ -1374,8 +1375,14 @@
   "created": "2026-12-23T00:00:00Z",
   "source_task": "M-tips-b8-2026w52-pack-r2",
   "pack": true,
-  "updated": "2026-12-22T19:34:10Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-22T20:05:03Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 4: the quoted words \"Grievance officer name and contact; 48 h / 1 month\" are not in the file reviewed; copy them exactly or drop the finding"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 4: the quoted words \"Grievance officer name and contact; 48 h / 1 month\" are not in the file reviewed; copy them exactly or drop the finding"
  },
  {
   "id": "L-M-b8-pinveil-launch-pack-r2",

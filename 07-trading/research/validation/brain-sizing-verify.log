@@ -1,0 +1,76 @@
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) trades report 12058 recomputed 12058
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) usd report 13618.0 recomputed 13618.0
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) pf report 1.17 recomputed 1.17
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) win report 0.247 recomputed 0.247
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 | 2017-2020 trades report 5002 recomputed 5002
+CHECK OK  v1.8 | 2017-2020 usd report 4729.0 recomputed 4729.0
+CHECK OK  v1.8 | 2017-2020 pf report 1.15 recomputed 1.15
+CHECK OK  v1.8 | 2017-2020 win report 0.257 recomputed 0.257
+CHECK OK  v1.8 | 2017-2020 max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 | 2021-2024 trades report 5442 recomputed 5442
+CHECK OK  v1.8 | 2021-2024 usd report 4489.0 recomputed 4489.0
+CHECK OK  v1.8 | 2021-2024 pf report 1.14 recomputed 1.14
+CHECK OK  v1.8 | 2021-2024 win report 0.233 recomputed 0.233
+CHECK OK  v1.8 | 2021-2024 max_dd report 2090.0 recomputed 2090.0
+CHECK OK  v1.8 | 2025 to Dec 2026 trades report 1614 recomputed 1614
+CHECK OK  v1.8 | 2025 to Dec 2026 usd report 4400.0 recomputed 4400.0
+CHECK OK  v1.8 | 2025 to Dec 2026 pf report 1.29 recomputed 1.29
+CHECK OK  v1.8 | 2025 to Dec 2026 win report 0.261 recomputed 0.261
+CHECK OK  v1.8 | 2025 to Dec 2026 max_dd report 2770.0 recomputed 2770.0
+CHECK OK  v1.8 | last 12 months trades report 459 recomputed 459
+CHECK OK  v1.8 | last 12 months usd report 3470.0 recomputed 3470.0
+CHECK OK  v1.8 | last 12 months pf report 1.59 recomputed 1.59
+CHECK OK  v1.8 | last 12 months win report 0.279 recomputed 0.279
+CHECK OK  v1.8 | last 12 months max_dd report 1633.0 recomputed 1633.0
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2017 to Dec 2026 (out of sample) trades report 11552 recomputed 11552
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2017 to Dec 2026 (out of sample) usd report 11448.0 recomputed 11448.0
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2017 to Dec 2026 (out of sample) pf report 1.15 recomputed 1.15
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2017 to Dec 2026 (out of sample) win report 0.247 recomputed 0.247
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2017 to Dec 2026 (out of sample) max_dd report 3380.0 recomputed 3380.0
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2017-2020 trades report 4944 recomputed 4944
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2017-2020 usd report 3834.0 recomputed 3834.0
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2017-2020 pf report 1.12 recomputed 1.12
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2017-2020 win report 0.256 recomputed 0.256
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2017-2020 max_dd report 3380.0 recomputed 3380.0
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2021-2024 trades report 5274 recomputed 5274
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2021-2024 usd report 4286.0 recomputed 4286.0
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2021-2024 pf report 1.12 recomputed 1.12
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2021-2024 win report 0.233 recomputed 0.233
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2021-2024 max_dd report 2644.0 recomputed 2644.0
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2025 to Dec 2026 trades report 1334 recomputed 1334
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2025 to Dec 2026 usd report 3328.0 recomputed 3328.0
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2025 to Dec 2026 pf report 1.25 recomputed 1.25
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2025 to Dec 2026 win report 0.264 recomputed 0.264
+CHECK OK  v1.8 + sizing brain (weighted logistic) | 2025 to Dec 2026 max_dd report 2114.0 recomputed 2114.0
+CHECK OK  v1.8 + sizing brain (weighted logistic) | last 12 months trades report 370 recomputed 370
+CHECK OK  v1.8 + sizing brain (weighted logistic) | last 12 months usd report 282.0 recomputed 282.0
+CHECK OK  v1.8 + sizing brain (weighted logistic) | last 12 months pf report 1.05 recomputed 1.05
+CHECK OK  v1.8 + sizing brain (weighted logistic) | last 12 months win report 0.262 recomputed 0.262
+CHECK OK  v1.8 + sizing brain (weighted logistic) | last 12 months max_dd report 1495.0 recomputed 1495.0
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2017 to Dec 2026 (out of sample) trades report 11809 recomputed 11809
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2017 to Dec 2026 (out of sample) usd report 13534.0 recomputed 13534.0
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2017 to Dec 2026 (out of sample) pf report 1.15 recomputed 1.15
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2017 to Dec 2026 (out of sample) win report 0.253 recomputed 0.253
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2017 to Dec 2026 (out of sample) max_dd report 3445.0 recomputed 3445.0
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2017-2020 trades report 4938 recomputed 4938
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2017-2020 usd report 5794.0 recomputed 5794.0
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2017-2020 pf report 1.17 recomputed 1.17
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2017-2020 win report 0.257 recomputed 0.257
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2017-2020 max_dd report 3445.0 recomputed 3445.0
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2021-2024 trades report 5355 recomputed 5355
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2021-2024 usd report 3158.0 recomputed 3158.0
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2021-2024 pf report 1.09 recomputed 1.09
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2021-2024 win report 0.233 recomputed 0.233
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2021-2024 max_dd report 3178.0 recomputed 3178.0
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2025 to Dec 2026 trades report 1516 recomputed 1516
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2025 to Dec 2026 usd report 4581.0 recomputed 4581.0
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2025 to Dec 2026 pf report 1.26 recomputed 1.26
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2025 to Dec 2026 win report 0.315 recomputed 0.315
+CHECK OK  v1.8 + sizing brain (LightGBM return) | 2025 to Dec 2026 max_dd report 3038.0 recomputed 3038.0
+CHECK OK  v1.8 + sizing brain (LightGBM return) | last 12 months trades report 480 recomputed 480
+CHECK OK  v1.8 + sizing brain (LightGBM return) | last 12 months usd report 2647.0 recomputed 2647.0
+CHECK OK  v1.8 + sizing brain (LightGBM return) | last 12 months pf report 1.32 recomputed 1.32
+CHECK OK  v1.8 + sizing brain (LightGBM return) | last 12 months win report 0.379 recomputed 0.379
+CHECK OK  v1.8 + sizing brain (LightGBM return) | last 12 months max_dd report 1270.0 recomputed 1270.0
+VERIFY PASS

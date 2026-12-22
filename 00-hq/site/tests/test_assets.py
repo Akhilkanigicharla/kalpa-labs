@@ -30,11 +30,13 @@ if "--fix" in sys.argv and m and m.group(1) != ver:
     m = re.search(r'src="app\.js\?v=([0-9a-f]{8})"', html)
 # A302: Anek Telugu (~85 KB a file) must carry a unicode-range, or the browser fetches it for any
 # glyph Anek Latin lacks and it lands in the LCP chain on English pages; the one Telugu word on the
-# English page (the language button) uses the phone's own Telugu font.
+# English page (the language button) uses a 2 KB subset with only its own letters (22 Dec 2026).
 for page in ("index.html", "404.html", "privacy.html"):
     for face in re.findall(r'@font-face\{font-family:"Anek Telugu";[^}]*\}', (SITE / page).read_text(encoding="utf-8")):
         check("unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F" in face, f"{page}: Anek Telugu @font-face has no Telugu unicode-range")
-check('html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Latin"' in html, "index.html: Telugu language button would load the Anek Telugu files on the English page")
+check('html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Telugu Label","Anek Latin"' in html
+      and (SITE / "fonts/anek-telugu-label-700.woff2").stat().st_size < 4000,
+      "index.html: the Telugu language button must use the 2 KB label subset, not the full Anek Telugu files or a phone font")
 
 import subprocess  # noqa: E402
 syn = subprocess.run(["node", "--check", str(SITE / "app.js")], capture_output=True, text=True)

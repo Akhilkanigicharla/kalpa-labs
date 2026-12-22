@@ -176,6 +176,12 @@ class Pipeline(Base):
         got = {t["stage"] for t in self.q() if t["campaign"] == cid}
         self.assertTrue({"competitor", "telugu", "hindi", "seo", "outreach", "reel"} <= got)
 
+    def test_pack_tells_legal_where_the_site_wide_details_are(self):
+        pack = self.run_tips_to_pack()
+        text = (self.tmp / pack["output"]).read_text()
+        self.assertIn("## SITE-WIDE", text)
+        self.assertIn("kalpalabs.dpdns.org/terms", text)
+
     def test_legal_clear_sends_posts_to_outbox_once(self):
         pack = self.run_tips_to_pack()
         swarm.advance(self.day)
@@ -411,6 +417,65 @@ class Fixes(Base):
         text = "Claims banned:\n- Don't write: \"guaranteed results\"\n- Don't write: \"best\""
         self.assertEqual(facts_check.check(text), [])
         self.assertTrue(facts_check.check("Results: guaranteed results in 30 days"))  # the same words as a claim still fail
+
+
+class Unstick(Base):
+    def test_a_side_piece_rejected_3_times_is_left_out_not_a_stop(self):
+        swarm.advance(self.day)
+        for stage, text in TIPS_FLOW:
+            self.finish(stage, text, status="rejected" if stage == "reel" else "review")
+            swarm.advance(self.day)
+        q = self.q()
+        self.assertFalse(any(t.get("stage") == "stopped" for t in q))
+        pack = next(t for t in q if t.get("stage") == "pack")
+        self.assertNotIn("Scene 1", (self.tmp / pack["output"]).read_text(), "the rejected reel stays out of the pack")
+
+    def test_core_stage_rejected_still_stops(self):
+        swarm.advance(self.day)
+        self.finish("audience", status="rejected")
+        swarm.advance(self.day)
+        self.assertTrue(any(t.get("stage") == "stopped" for t in self.q()))
+
+    def test_old_stop_over_a_side_piece_reopens(self):
+        q = [{"id": "M-x-seo", "campaign": "M-x", "stage": "seo", "status": "rejected"},
+             {"id": "M-x-stopped", "campaign": "M-x", "stage": "stopped", "status": "done",
+              "title": "Stopped: a stage was rejected 3 times (M-x)"}]
+        log = []
+        swarm.reopen_optional_stops(q, log)
+        self.assertEqual(q[1]["stage"], "stopped-reopened")
+        self.assertTrue(log)
+
+    def test_legal_stop_over_site_wide_items_reopens_and_clears(self):
+        pack = self.run_tips_to_pack()
+        q = self.q()
+        q.append({"id": f"{pack['campaign']}-stopped", "campaign": pack["campaign"], "stage": "stopped", "status": "done",
+                  "priority": "P2", "crew_version": swarm.crew().get("version", 1),
+                  "title": f"Stopped after 2 legal reviews: needs a human ({pack['campaign']})"})
+        swarm.save(swarm.QUEUE, q)
+        self.legal(pack["id"], "Findings:\n1. P0 · L1 · MISSING: identity · Fix: x\nLawyer read: none needed for these findings")
+        swarm.advance(self.day)
+        self.assertTrue(any(t.get("stage") == "cleared" for t in self.q()))
+
+    def test_site_wide_findings_do_not_block_a_pack(self):
+        pack = self.run_tips_to_pack()
+        self.legal(pack["id"], "Findings:\n1. P0 · L1 · MISSING: seller identity · Fix: x\n"
+                               "2. P1 · L2 · MISSING: grievance officer · Fix: y\n3. P2 · L7 · \"today\" · Fix: z\n"
+                               "Lawyer read: none needed for these findings")
+        swarm.advance(self.day)
+        self.assertTrue(any(t.get("stage") == "cleared" for t in self.q()))
+
+    def test_a_real_finding_still_blocks(self):
+        pack = self.run_tips_to_pack()
+        self.legal(pack["id"], "Findings:\n1. P0 · L1 · MISSING: identity · Fix: x\n2. P1 · L17 · \"the best\" · Fix: y")
+        swarm.advance(self.day)
+        self.assertTrue(any(t["id"].endswith("-copy-r2") for t in self.q()))
+
+    def test_product_card_aims_at_the_whole_world(self):
+        self.pass_product("b3-tracker")
+        swarm.advance(self.day)
+        t = next(t for t in self.q() if t.get("product") == "b3-tracker")
+        self.assertIn("anywhere in the world", (self.tmp / t["read"][0]).read_text())
+        self.assertIn("anywhere in the world", t["details"])
 
 
 NO_STEPS = """POST 1 | channels: telegram

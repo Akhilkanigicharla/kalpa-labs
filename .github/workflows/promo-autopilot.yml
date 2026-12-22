@@ -12,7 +12,7 @@ on:
     - cron: "0 4 * * 1"       # Monday 09:30 IST: refresh the 60-day Instagram/Threads tokens
   workflow_dispatch:
     inputs:
-      action: { description: "plan, cycle, refresh, status, check or unhook", default: "status" }
+      action: { description: "plan, cycle, refresh, status, check, unhook or bio", default: "status" }
   push:
     branches: [main]
     paths: ["00-hq/marketing/autopilot/**.py", "00-hq/marketing/autopilot/*.json", ".github/workflows/promo-autopilot.yml"]
@@ -89,7 +89,7 @@ jobs:
             "") a="${ACTION:-status}" ;;
             *) a=cycle ;;
           esac
-          case "$a" in plan|cycle|refresh|status|check|unhook) ;; *) echo "unknown action"; exit 1 ;; esac
+          case "$a" in plan|cycle|refresh|status|check|unhook|bio) ;; *) echo "unknown action"; exit 1 ;; esac
           echo "action=$a" >> "$GITHUB_OUTPUT"
       - run: pip install pillow==13.0.0
         if: steps.pick.outputs.action == 'plan'
@@ -115,6 +115,7 @@ jobs:
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
           git add 00-hq/marketing/autopilot/queue 00-hq/marketing/autopilot/media 00-hq/marketing/autopilot/state.json 2>/dev/null || true
           git add 00-hq/knowledge/board/autopilot.jsonl 2>/dev/null || true
+          git add 00-hq/autoship/control.json 2>/dev/null || true   # his /shipoff /shipon /shipgo (autoship pause switch)
           git diff --cached --quiet && exit 0
           git commit -q -m "marketing autopilot: ${{ steps.pick.outputs.action }} $(date -u +%FT%TZ)"
           for _ in 1 2 3 4 5; do

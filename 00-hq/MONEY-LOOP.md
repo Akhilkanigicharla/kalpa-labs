@@ -25,6 +25,14 @@ joins by adding its row to `money-loop.json` (all 6 steps, each marked free / ga
 Clock: Oracle timer (`kalpa_timer.py`); `oracle-backup.yml` starts it from GitHub if Oracle misses; `worlds-health`
 warns if it has not run green for 28 h.
 
+## Improve and ship without Claude: autoship (19 Dec 2026)
+
+Akhil, 19 Dec 2026: "searching enhancing and updating and pushing into production all in automate jobs even your tokens out
+the deployment must be happen". `00-hq/autoship/` finds improvements for the live site (Lighthouse, Kalpa checks, GitHub),
+codes one small change at a time with free models, gates it (rules, Kalpa quality, sloplint, lighthouse, an independent
+free-model review), merges it, and deploys once a day with a draft check and automatic rollback. Telegram `/shipoff`
+pauses it; changes not made by autoship wait for `/shipgo`. Needs the `NETLIFY_AUTH_TOKEN` secret to deploy.
+
 ## Each way Kalpa earns, step by step
 
 `free` = runs by itself on free tools · `gate` = waits for Akhil by his rule · `manual` = nobody does it yet

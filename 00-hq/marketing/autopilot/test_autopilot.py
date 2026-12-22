@@ -76,7 +76,7 @@ class Fake:
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp())
-        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "PRODUCTS", "FACTS", "HTTP", "CALENDAR", "LEGAL",
+        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "SHIP_CONTROL", "PRODUCTS", "FACTS", "HTTP", "CALENDAR", "LEGAL",
                                                   "OUTBOX", "BOARD")}
         ap.LEGAL = lambda text, cfg: ("clear", "", "test-model")  # the real legal review needs a model; tests stub it
         # These tests cover the model-written path; the kit-notes slots have their own test (KitNotesSlot).
@@ -122,6 +122,35 @@ class Base(unittest.TestCase):
         st = ap.state()
         st["telegram_channel"] = {"id": "-100777", "title": "Kalpa Labs", "link": "https://t.me/kalpalabs"}
         ap.save(ap.STATE, st)
+
+
+class Bio(Base):
+    def run_bio(self, desc):
+        self.pick_channel()
+        calls = []
+        def fake(method, tok, **kw):
+            calls.append((method, kw))
+            if method == "getChat":
+                return {"description": calls[-2][1]["description"] if len(calls) > 1 and calls[-2][0] == "setChatDescription" else desc}
+            return True
+        keep = ap.tg
+        ap.tg = fake
+        try:
+            return ap.bio({"TELEGRAM_BOT_TOKEN": "t"}), calls
+        finally:
+            ap.tg = keep
+
+    def test_adds_only_the_terms_link_and_keeps_the_rest(self):
+        out, calls = self.run_bio("Study tips in Telugu and English.")
+        sets = [kw for m, kw in calls if m == "setChatDescription"]
+        self.assertEqual(sets[0]["description"], "Study tips in Telugu and English.\n" + ap.BIO_LINE)
+        self.assertEqual(out, "added the terms page link")
+
+    def test_no_change_when_already_linked_or_too_long(self):
+        self.assertEqual(self.run_bio("x " + ap.TERMS_URL)[0], "already links to the terms page")
+        out, calls = self.run_bio("y" * 240)
+        self.assertIn("255", out)
+        self.assertFalse([m for m, _ in calls if m == "setChatDescription"])
 
 
 class Gate(Base):
@@ -309,6 +338,22 @@ class Approvals(Base):
         ap.poll()
         os.environ["KL_NOW"] = "2026-12-14T03:05:00+00:00"
         self.assertTrue(ap.publish()["paused"])
+
+    def test_ship_commands_flip_autoship_switch(self):
+        ap.SHIP_CONTROL = self.tmp / "ship-control.json"
+        for i, text in enumerate(("/shipoff", "/ship_on", "/shipgo")):
+            self.fake.updates.append({"update_id": 1000 + i, "message": {"from": {"id": int(BOSS)}, "chat": {"type": "private"}, "text": text}})
+            ap.poll()
+            c = json.loads(ap.SHIP_CONTROL.read_text())
+            if text == "/shipoff":
+                self.assertTrue(c["paused"])
+        self.assertFalse(c["paused"])
+        self.assertIn("go_at", c)
+        self.fake.updates.append({"update_id": 1010, "message": {"from": {"id": 42}, "chat": {"type": "private"}, "text": "/shipoff"}})
+        ap.poll()
+        self.assertFalse(json.loads(ap.SHIP_CONTROL.read_text())["paused"], "only Akhil's own id counts")
+        replies = [kw["body"]["text"] for m, u, kw in self.fake.calls if u.endswith("sendMessage") and kw.get("body")]
+        self.assertTrue(any("Autoship paused" in r for r in replies))
 
     def test_late_approval_expires_instead_of_posting_stale(self):
         ap.ask_cards()

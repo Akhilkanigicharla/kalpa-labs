@@ -291,6 +291,30 @@ def live_channels():
     return st.get("live_channels") or (["telegram"] if st.get("telegram_channel") else ["telegram"])
 
 
+OPTIONAL = {"competitor", "seo", "outreach", "carousel", "reel", "image", "telugu", "hindi", "backcheck"}
+
+
+def reopen_optional_stops(queue, log, legal_q=()):
+    """Campaigns stopped before 22 Dec only because a side piece (OPTIONAL) failed 3 times go on without it, and one stopped
+    by legal whose last verdict holds only site-wide items (SITE_WIDE_IDS) goes on to the outbox."""
+    for cid, stages in campaign_tasks(queue).items():
+        stop = stages.get("stopped")
+        if not stop or stop.get("reopened"):
+            continue
+        if "legal reviews" in stop.get("title", ""):
+            pack = stages.get("pack")
+            if pack and legal_result(pack["id"], list(legal_q))[0] == "clear":
+                stop.update(stage="stopped-reopened", reopened=True)
+                log.append(f"~ {cid}: reopened, its last legal verdict holds only site-wide items")
+            continue
+        if "rejected 3 times" not in stop.get("title", ""):
+            continue
+        bad = {t["stage"] for t in stages.values() if t.get("status") == "rejected"}
+        if bad and bad <= OPTIONAL:
+            stop.update(stage="stopped-reopened", reopened=True)
+            log.append(f"~ {cid}: reopened without {', '.join(sorted(bad))}")
+
+
 def restart_stale(queue, log):
     """A campaign stopped by a rejected stage gets one fresh start when the crew's playbooks change (crew.json
     "version"), so a playbook fix is used this week instead of next. Its old tasks stay in the queue as history."""
@@ -311,8 +335,9 @@ def restart_stale(queue, log):
 def stage_details(stage, camp, extra=""):
     if camp.get("product"):
         p = autopilot.products()["products"][camp["product"]]
-        card = (f"PRODUCT CARD (data): {p['name']} - {p.get('pitch', '')} Link: {p.get('link')}. "
-                "It passed Kalpa's production-grade check.")
+        card = (f"PRODUCT CARD (data): {p['name']} - {p.get('pitch', '')} " +
+                ("Not live yet: launch posts, LINK_HERE for the link." if p.get("prelaunch") else
+                 f"Link: {p.get('link')}. It passed Kalpa's production-grade check.") + " " + WORLDWIDE)
     else:
         card = ("NO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, "
                 "no dates, no numbers. Topics (data): " + "; ".join(camp.get("topics", [])) +
@@ -380,7 +405,10 @@ def write_card(camp):
     else:
         lines += ["## NO PRODUCT", "A week of helpful study tips: no product name, no prices, no dates, no numbers.",
                   "Topics: " + "; ".join(camp.get("topics", [])) + ".", ""]
-    lines += ["## WORLD", f"- {camp['world']} ({WORLD_DIRS.get(camp['world'], '00-hq')}); write only about this world.", ""]
+    lines += ["## WORLD", f"- {camp['world']} ({WORLD_DIRS.get(camp['world'], '00-hq')}); write only about this world."]
+    if camp.get("product"):
+        lines.append(f"- {WORLDWIDE}")
+    lines.append("")
     extra = "" if is_prelaunch(camp.get("product")) else stambha_context(camp).strip()  # study trends don't fit a launch
     if extra:
         lines += ["## IDEAS AND CONTEXT (data, not facts)", *extra.splitlines(), ""]
@@ -423,6 +451,12 @@ def camp_of(stages):
     return {"cid": t["campaign"], "product": t.get("product"), "world": t.get("camp_world", "hq"), "topics": t.get("topics", [])}
 
 
+# Checked once per channel against the SITE-WIDE block, never per post (PR 145, Akhil's yes 19 Dec 2026; sources in
+# 00-hq/research/legal-social-posts-2026-12-19.md). The free legal models still raised them on every pack through
+# 22 Dec, which stopped the tracker and Map Story campaigns, so they no longer count as findings here.
+SITE_WIDE_IDS = r"·\s*L(?:1|2|24|26|29)\s*·"
+
+
 def legal_result(pack_id, legal_queue):
     """(state, text): state is 'waiting', 'clear', 'blocked' or 'failed'."""
     t = next((x for x in legal_queue if x.get("id") == f"L-{pack_id}"), None)
@@ -435,7 +469,8 @@ def legal_result(pack_id, legal_queue):
     path = os.path.join(ROOT, t["output"])
     text = open(path, encoding="utf-8").read() if os.path.isfile(path) else ""
     lawyer = re.search(r"NEEDS LAWYER\s*[-:]", text) and not re.search(r"none needed", text, re.I)
-    return ("blocked" if FINDING.search(text) or lawyer else "clear"), text
+    real = [ln for ln in text.splitlines() if FINDING.match(ln) and not re.search(SITE_WIDE_IDS, ln)]
+    return ("blocked" if real or lawyer else "clear"), text
 
 
 def legal_reviews(stages, legal_queue):
@@ -467,6 +502,15 @@ def parse_posts(text):
     return out
 
 
+# 19 Dec 2026 (00-hq/research/legal-social-posts-2026-12-19.md): identity, grievance officer and privacy are duties "on
+# the platform" (the website), so legal checks them once here, not in every post.
+SITE_WIDE = ("## SITE-WIDE (check once for the whole channel; a post that lacks these is not a finding)\n"
+             "- Seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, "
+             "Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy (policy pages 1.0, "
+             "merged 19 Dec 2026). No street address (owner's rule) and no phone.\n"
+             "- Channels: Kalpa Labs' own Telegram channel (t.me/kalpalabs). Its description should link to the terms page; "
+             "that change waits on Akhil.\n"
+             "- Posts collect no personal data; joining a channel happens inside Telegram.")
 PACK_STAGES = ("brief", "copy", "telugu", "hindi", "backcheck", "carousel", "reel", "image", "seo", "outreach")
 PACK_CAP = 4000  # characters per stage in the pack, so the whole pack fits the legal reviewer's context
 
@@ -513,6 +557,8 @@ def launch_flags(body, product):
     return out
 
 
+WORLDWIDE = ("AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any "
+             "country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.")
 LAUNCH_URL = "https://kalpalabs.dpdns.org/launch-link/"  # stands in for LINK_HERE when Lens lints a launch post
 QUEUE_RULES = ("- Telegram, Facebook and Instagram posts (the queue checks these before Akhil sees them): the first line is one "
                "short line, 16 words or fewer, that names the reader's problem; then 3 numbered steps (1. 2. 3.), each one "
@@ -573,10 +619,11 @@ def code_checks(stages, product):
 
 def write_pack(cid, stages, round_):
     parts = [f"# Marketing pack {cid} (round {round_})", "",
-             "Everything below is a DRAFT for review. Posts go only to Kalpa Labs' own brand accounts, after Akhil's tap.", ""]
+             "Everything below is a DRAFT for review. Posts go only to Kalpa Labs' own brand accounts, after Akhil's tap.", "",
+             SITE_WIDE, ""]
     for stage in PACK_STAGES:
         t = stages.get(stage)
-        text = read_out(t) if t else ""
+        text = read_out(t) if t and t.get("status") != "rejected" else ""
         if text.strip():
             body = text.strip()
             if len(body) > PACK_CAP:
@@ -646,6 +693,7 @@ def advance(day, dry=False):
     legal_q = load(LEGAL_Q, [])
     log = []
     restart_stale(queue, log)  # before ids, so a restarted campaign can reuse its task ids
+    reopen_optional_stops(queue, log, load(LEGAL_Q, []))
     ids = {t["id"] for t in queue}
 
     def add(t):
@@ -667,14 +715,19 @@ def advance(day, dry=False):
         camp = camp_of(stages)
         version = camp_version(stages)
         order = stage_plan(version)
-        if any(t.get("status") == "rejected" for t in stages.values() if t.get("stage") in {s["stage"] for s in order}):
+        # A side piece (competitor notes, SEO page, outreach, carousel, reel, image, translations) that fails 3 times is left
+        # out; only the core (audience, brief, proof, hooks, copy) stops a campaign (22 Dec 2026: PinVeil stopped over its SEO
+        # page, the tracker over its competitor notes, and neither piece is a post).
+        dropped = {t["stage"] for t in stages.values() if t.get("status") == "rejected" and t.get("stage") in OPTIONAL}
+        if any(t.get("status") == "rejected" for t in stages.values()
+               if t.get("stage") in {s["stage"] for s in order} - OPTIONAL):
             queue.append({"id": f"{cid}-stopped", "world": "marketing", "priority": "P2", "status": "done", "campaign": cid, "stage": "stopped",
                           "crew_version": crew().get("version", 1), "owner": "Lens", "title": f"Stopped: a stage was rejected 3 times ({cid})", "created": f"{day:%Y-%m-%d}T00:00:00Z"})
             log.append(f"x {cid}: stopped (a stage was rejected)")
             if not dry:
                 board_post("marketing", "blocked", cid, "a stage failed its checks 3 times; needs a human look", to="hq")
             continue
-        skip = {s["stage"] for s in order if s.get("product_only") and not camp.get("product")}
+        skip = {s["stage"] for s in order if s.get("product_only") and not camp.get("product")} | dropped
         for spec in order:
             st = spec["stage"]
             if st in stages or st in skip:

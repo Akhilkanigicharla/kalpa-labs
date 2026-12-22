@@ -59,6 +59,8 @@ META = re.compile(r"brand profile|\bcta\b|please provide|\bi (?:cannot|can't|can
                   re.IGNORECASE)
 FILLER = [r"shares this tip", r"hope this helps", r"follow (?:us )?for more", r"stay tuned", r"like and share"]
 STEP_LINE = re.compile(r"^\s*(?:\d{1,2}[.)]|[-•▪✅👉])\s*\S", re.MULTILINE)
+SHIP_CONTROL = ROOT / "00-hq" / "autoship" / "control.json"  # autoship's pause switch: his /shipoff /shipon /shipgo arrive here
+SHIP_CMDS = ("/shipoff", "/shipon", "/shipgo", "/shipstatus")
 LONG_FORM = 700  # channels with room for a hook + 3 steps (Telegram, Facebook, Instagram); Bluesky/Threads stay short
 
 
@@ -727,8 +729,20 @@ def poll(st: dict | None = None) -> dict:
                     st["paused"] = cmd == "/pause"
                 tg("sendMessage", chat_id=boss, text=status_text(st))
                 done["commands"].append(cmd)
+            elif cmd.split("@")[0].replace("_", "") in SHIP_CMDS:  # one bot, one reader: autoship's commands come through here
+                ship = cmd.split("@")[0].replace("_", "")
+                tg("sendMessage", chat_id=boss, text=ship_command(ship))
+                done["commands"].append(ship)
     save(STATE, st)
     return done
+
+
+def ship_command(cmd: str) -> str:
+    """Autoship (00-hq/autoship, 19 Dec 2026): /shipoff pauses automatic changes and deploys, /shipon resumes, /shipgo lets
+    the site changes waiting on main go live at the next deploy check, /shipstatus answers. Writes autoship's control.json."""
+    sys.path.insert(0, str(ROOT / "00-hq" / "autoship"))
+    import autoship  # noqa: E402  (standard library only)
+    return autoship.set_control(cmd, by="telegram", path=str(SHIP_CONTROL)) or "Unknown autoship command"
 
 
 # ---------------------------------------------------------------- publish: official APIs, brand accounts only
@@ -1025,6 +1039,29 @@ def check_telegram(env=None) -> str:
     return "\n".join(lines)
 
 
+TERMS_URL = "https://kalpalabs.dpdns.org/terms"
+BIO_LINE = f"Terms, refunds, privacy and grievance contact: {TERMS_URL}"
+
+
+def bio(env=None) -> str:
+    """Akhil, 19 Dec 2026 ("Yes to both"): the channel description links to the terms page, where the seller details and
+    grievance officer are (E-Commerce Rules r.4: "on its platform"). Adds only that line, keeps the rest, changes nothing
+    if the link is already there or the description would pass Telegram's 255-character limit."""
+    env = os.environ if env is None else env
+    tok, chat = env.get("TELEGRAM_BOT_TOKEN"), (state().get("telegram_channel") or {}).get("id")
+    if not tok or not chat:
+        return "not changed: posting bot token or channel missing"
+    now = (tg("getChat", tok, chat_id=chat) or {}).get("description", "") or ""
+    if TERMS_URL in now:
+        return "already links to the terms page"
+    new = f"{now.rstrip()}\n{BIO_LINE}" if now.strip() else BIO_LINE
+    if len(new) > 255:
+        return f"not changed: the description would be {len(new)} characters (Telegram allows 255)"
+    tg("setChatDescription", tok, chat_id=chat, description=new)
+    after = (tg("getChat", tok, chat_id=chat) or {}).get("description", "") or ""
+    return "added the terms page link" if TERMS_URL in after else "change did not stick"
+
+
 DEAD_HOOKS = {"kalpalabs.app.n8n.cloud"}  # n8n Cloud trial ended 31 Oct 2026; nothing receives these updates
 
 
@@ -1048,7 +1085,7 @@ def unhook(env=None) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle", "check", "unhook"])
+    ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle", "check", "unhook", "bio"])
     ap.add_argument("--days", type=int, default=2)
     ap.add_argument("--offline", action="store_true", help="plan with a fixed sample text (no model calls)")
     a = ap.parse_args(argv)
@@ -1061,6 +1098,8 @@ def main(argv=None) -> int:
     elif a.cmd == "unhook":
         print(unhook())
         print(check_telegram())
+    elif a.cmd == "bio":  # one-off: link the terms page in the channel description (keeps the rest)
+        print(bio())
     elif a.cmd == "check":  # read-only: is the bot admin of the channel, and can taps be read?
         print(check_telegram())
     elif a.cmd == "ask":

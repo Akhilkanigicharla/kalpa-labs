@@ -6,7 +6,18 @@
   "title": "Kalpa Labs",
   "link": "https://t.me/kalpalabs"
  },
- "leads": {},
+ "leads": {
+  "9f827746cf768a5b": {
+   "sub": "6b267621da00a7de1404cc75",
+   "status": "no_channel",
+   "at": "2026-12-22T21:13:15.336592+00:00"
+  },
+  "b167c51041327710": {
+   "sub": "6b2675e9ca44999856a1a2dc",
+   "status": "no_channel",
+   "at": "2026-12-22T21:13:15.892389+00:00"
+  }
+ },
  "tokens": {},
  "channel_candidates": {
   "-1005948662582": {

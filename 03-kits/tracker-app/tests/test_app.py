@@ -174,7 +174,9 @@ def test_window_end_rows_are_not_exam_days():
         assert build.date_row("2027-01-03", ev, src)["exam"] is True, ev
     kits = {k["id"]: k for k in build.exams()}
     assert not [x for x in kits["ssc-chsl"]["dates"] if x["exam"]]
-    assert [x["date"] for x in kits["tg-tet"]["dates"] if x["exam"]] == ["2027-01-03"]
+    # TG TET Jan 2027: the official paper-wise schedule (22 Dec 2026) replaced the 3-15 Jan window
+    assert [(x["date"], x.get("paper"), x.get("sub"), x.get("end")) for x in kits["tg-tet"]["dates"] if x["exam"]] == [
+        ("2027-01-03", 0, None, None), ("2027-01-04", 1, "Social Studies", None), ("2027-01-05", 0, None, None), ("2027-01-06", 1, "option (a)", "2027-01-07")]
     assert [(x["date"], x.get("end")) for x in kits["gate-2027-cs"]["dates"] if x["exam"]] == [("2027-02-06", None), ("2027-02-07", None)]   # the GATE family's other weekends are not CS days
 
 # ---------------------------------------------------------------- flows

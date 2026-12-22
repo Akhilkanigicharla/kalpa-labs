@@ -108,10 +108,18 @@ def part_head(text):
     return cut.rstrip(" ,;:-–") + "…"
 
 
-def date_row(date, event, source, event_te=""):
+def date_row(date, event, source, event_te="", paper=None, sub=None):
+    """paper/sub (optional): the row belongs to one paper (index) and, inside it, to the sections whose name holds `sub`
+    (TG TET Jan 2027: Paper I on 3 and 5 Jan, Paper II Social Studies on 4 Jan, Maths & Science on 6-7 Jan). The app
+    drops such a row for a student who left that paper or section out, so the countdown is to their own paper."""
     if not (isinstance(date, str) and ISO.match(date) and HTTPS.match(str(source or ""))):
         return None
-    return {"date": date, "event": str(event)[:120], "event_te": str(event_te or "")[:120], "source": source, "exam": bool(EXAM.search(str(event))) and not NOT_EXAM.search(str(event))}
+    row = {"date": date, "event": str(event)[:120], "event_te": str(event_te or "")[:120], "source": source, "exam": bool(EXAM.search(str(event))) and not NOT_EXAM.search(str(event))}
+    if isinstance(paper, int) and paper >= 0:
+        row["paper"] = paper
+        if sub:
+            row["sub"] = str(sub)[:40]
+    return row
 
 
 def from_yaml(d):
@@ -210,7 +218,7 @@ def exams():
         for r in rows:
             same = r.get("exam") == k["id"]
             if same or k["id"].startswith(str(r.get("exam")) + "-"):
-                x = date_row(r.get("date"), r.get("event", ""), r.get("source"))
+                x = date_row(r.get("date"), r.get("event", ""), r.get("source"), paper=r.get("paper"), sub=r.get("sub"))
                 if x and (same or not (own_exam_days and x["exam"])):   # a paper's own exam days beat the family's (GATE CS: 6-7 Feb only)
                     k["dates"].append(x)
         k["dates"] = sorted({(x["date"], x["exam"] or x["event"]): x for x in reversed(k["dates"])}.values(), key=lambda x: x["date"])   # one row per exam day (the first source wins)

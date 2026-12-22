@@ -70,19 +70,20 @@ def main(kit):
         pos = buf.find(q)
         if pos >= 0:
             ln, grade, ratio, best = line_at(pos), "EXACT", 1.0, q
-        else:  # best window of the same length
-            words, qw = buf.split(" "), q.split(" ")
-            best_r, best_i = 0, 0
-            for i in range(0, max(1, len(words) - len(qw) + 1)):
-                cand = " ".join(words[i:i + len(qw)])
-                r = difflib.SequenceMatcher(None, q, cand, autojunk=False).quick_ratio()
-                if r > best_r:
-                    r = difflib.SequenceMatcher(None, q, cand, autojunk=False).ratio()
+        else:  # best official passage: 1 to 4 joined lines starting at any line (fast enough, and keeps line numbers)
+            best_r, ln, best = 0.0, 1, ""
+            for i in range(len(lines)):
+                for span in (1, 2, 3, 4):
+                    cand = norm(" ".join(lines[i:i + span]))
+                    if not cand:
+                        continue
+                    sm = difflib.SequenceMatcher(None, q, cand, autojunk=False)
+                    if sm.real_quick_ratio() <= best_r or sm.quick_ratio() <= best_r:
+                        continue
+                    r = sm.ratio()
                     if r > best_r:
-                        best_r, best_i = r, i
-            best = " ".join(words[best_i:best_i + len(qw)])
+                        best_r, ln, best = r, i + 1, cand
             ratio = best_r
-            ln = line_at(len(" ".join(words[:best_i])))
             grade = "CLOSE" if ratio >= 0.9 else "CHECK" if ratio >= 0.6 else "NOT_FOUND"
         for k in range(ln, ln + max(1, len(item) // 70 + 1)):
             covered.add(k)

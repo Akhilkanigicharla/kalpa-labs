@@ -98,10 +98,50 @@
  {
   "exam": "tg-tet",
   "name": "TG TET January 2027",
-  "event": "Exam window opens (CBT, 3 to 15 Jan)",
+  "event": "Paper I exam (your day is on your hall ticket)",
   "date": "2027-01-03",
-  "source": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf",
-  "checked": "2026-12-04"
+  "source": "https://tgtet.aptonline.in/Documents/TGTET-JAN-2027%20Exam%20Schedule.pdf",
+  "checked": "2026-12-22",
+  "paper": 0
+ },
+ {
+  "exam": "tg-tet",
+  "name": "TG TET January 2027",
+  "event": "Paper II Social Studies exam (your shift is on your hall ticket)",
+  "date": "2027-01-04",
+  "source": "https://tgtet.aptonline.in/Documents/TGTET-JAN-2027%20Exam%20Schedule.pdf",
+  "checked": "2026-12-22",
+  "paper": 1,
+  "sub": "Social Studies"
+ },
+ {
+  "exam": "tg-tet",
+  "name": "TG TET January 2027",
+  "event": "Paper I exam (your day is on your hall ticket)",
+  "date": "2027-01-05",
+  "source": "https://tgtet.aptonline.in/Documents/TGTET-JAN-2027%20Exam%20Schedule.pdf",
+  "checked": "2026-12-22",
+  "paper": 0
+ },
+ {
+  "exam": "tg-tet",
+  "name": "TG TET January 2027",
+  "event": "Paper II Maths & Science exam (your day is on your hall ticket)",
+  "date": "2027-01-06",
+  "source": "https://tgtet.aptonline.in/Documents/TGTET-JAN-2027%20Exam%20Schedule.pdf",
+  "checked": "2026-12-22",
+  "paper": 1,
+  "sub": "option (a)"
+ },
+ {
+  "exam": "tg-tet",
+  "name": "TG TET January 2027",
+  "event": "Paper II Maths & Science exam (your day is on your hall ticket)",
+  "date": "2027-01-07",
+  "source": "https://tgtet.aptonline.in/Documents/TGTET-JAN-2027%20Exam%20Schedule.pdf",
+  "checked": "2026-12-22",
+  "paper": 1,
+  "sub": "option (a)"
  },
  {
   "exam": "upsc-cse",
@@ -110,14 +150,6 @@
   "date": "2027-01-13",
   "source": "https://www.upsc.gov.in/examinations/exam-calendar",
   "checked": "2026-12-10"
- },
- {
-  "exam": "tg-tet",
-  "name": "TG TET January 2027",
-  "event": "Exam window closes",
-  "date": "2027-01-15",
-  "source": "https://tgtet.aptonline.in/Documents/TGTET-Janury-2027-Notificaiton.pdf",
-  "checked": "2026-12-04"
  },
  {
   "exam": "ibps-rrb-clerk",

@@ -40,6 +40,11 @@
     if (!mine.length) return kit;                                  // a choice that leaves nothing is ignored
     Object.keys(kit).forEach(function (k) { copy[k] = kit[k]; });
     copy.topics = mine;
+    copy.dates = (kit.dates || []).filter(function (x) {   // a paper's own exam days (TG TET 2027: Paper I 3 and 5 Jan, Social 4 Jan, Maths & Science 6-7 Jan)
+      if (!Number.isInteger(x.paper)) return true;
+      if (off[x.paper]) return false;
+      return !x.sub || kit.subjects.some(function (s, i) { return s && s.p === x.paper && !sub[i] && String(s.en).indexOf(x.sub) >= 0; });
+    });
     return copy;
   }
   // A line that was later broken into sub-topics keeps the student's work: its saved record is copied to each sub-topic
@@ -376,6 +381,8 @@
       var row = { date: x.date, event: x.event, source: x.source, exam: x.exam };
       if (x.event_te) row.event_te = x.event_te;
       if (x.end) row.end = x.end;
+      if (x.paper !== undefined) { if (!Number.isInteger(x.paper) || x.paper < 0 || x.paper > 9) return null; row.paper = x.paper; }
+      if (x.sub !== undefined) { if (typeof x.sub !== 'string' || x.sub.length > 40) return null; row.sub = x.sub; }
       dates.push(row);
     }
     return { rev: raw.rev, trev: raw.trev, checked: raw.checked, dates: dates };

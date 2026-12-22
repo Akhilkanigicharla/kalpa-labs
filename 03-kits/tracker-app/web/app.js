@@ -125,7 +125,7 @@
 
   // ---------- Today: one job, tick what you finished ----------
   function hero() {
-    var c = KT.countdown(kit, day(), S.target), past = S.target && S.target < day();
+    var c = KT.countdown(K(), day(), S.target), past = S.target && S.target < day();
     if (!c) return h('section', { class: 'hero' }, [h('div', { class: 'stack' }, [h('b', { text: past ? t('date_past', { date: fmtDate(S.target) }) : t('no_date') }),
       h('p', { text: t('no_date_sub') }), h('button', { type: 'button', class: 'btn on-hero', text: t('date_add'), on: { click: dateDialog } })])]);
     if (c.days === 0) return h('section', { class: 'hero' }, [h('div', {}, [h('b', { text: t('exam_today') })])]);
@@ -244,9 +244,9 @@
     return out;
   }
   function tentative(d) { return kit.dates.some(function (x) { return x.exam && x.date === d && /tentative/i.test(x.event); }); }
-  function officialNext() { return KT.countdown(kit, day(), ''); }
+  function officialNext() { return KT.countdown(K(), day(), ''); }
   function today() {
-    var d = day(), plan = KT.today(K(), S, d), c = KT.countdown(kit, d, S.target), out = h('div', {});
+    var d = day(), plan = KT.today(K(), S, d), c = KT.countdown(K(), d, S.target), out = h('div', {});
     out.appendChild(hero());
     var news = liveCard(); if (news) out.appendChild(news);
     var pl = KT.plan(K(), S, d);

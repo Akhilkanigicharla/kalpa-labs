@@ -136,7 +136,7 @@ def main():
             row["axe"] = {}
             for name, vp, scheme in (("390-light", (390, 844), "light"), ("390-dark", (390, 844), "dark"),
                                      ("1366-light", (1366, 900), "light")):
-                ctx = b.new_context(viewport={"width": vp[0], "height": vp[1]}, color_scheme=scheme, bypass_csp=True,
+                ctx = b.new_context(viewport={"width": vp[0], "height": vp[1]}, color_scheme=scheme,
                                     device_scale_factor=2 if vp[0] == 390 else 1, is_mobile=vp[0] == 390, has_touch=vp[0] == 390)
                 pg = ctx.new_page()
                 cons, bad = [], []
@@ -148,7 +148,7 @@ def main():
                     row.setdefault("status", resp.status if resp else None)
                     pg.wait_for_timeout(600)
                     pg.screenshot(path=str(out / "shots" / f"{slug}--{name}.png"), full_page=False)
-                    pg.add_script_tag(content=axe)
+                    pg.evaluate(axe + "\n;true")  # via DevTools, so the page keeps its real CSP (a CSP bypass showed a blocked Netlify badge)
                     v = pg.evaluate("async () => (await axe.run(document, {resultTypes: ['violations']})).violations"
                                     ".map(v => ({id: v.id, impact: v.impact, n: v.nodes.length}))")
                     row["axe"][name] = v

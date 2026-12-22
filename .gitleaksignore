@@ -28,5 +28,5 @@ a7d5fee1403f2399804b93cc70512ef090617d1f:04-extensions/src/tests/v2.test.ts:gene
 a2acb55c2f56091b89497ac9eabe3d05a59388a0:08-microapps/pinveil/packages/mcp/test/mcp.test.mjs:generic-api-key:128
 # 22 Dec 2026 (A530): an actions/cache key name ("brain-qwen3-4b-q4km") in brain.yml, not a secret.
 be01078c5b3a7d383d13e6da2191167edc8425f8:.github/workflows/brain.yml:generic-api-key:56
-# 22 Dec 2026: the same cache key name again, as squash-merged into main by #184 (line 59); this one is what turns hygiene red on every PR.
+# 22 Dec 2026: same cache key after the #184 squash merge (new commit, line 59), not a secret.
 a539c48bac8199d57fc1211b059a2ee25320b3ba:.github/workflows/brain.yml:generic-api-key:59

@@ -98,3 +98,11 @@ def test_v18_yardstick_leaves_emt_out(tmp_path):
     ev = D.parse("", D.VERSIONS["v1.8"]["start"])
     assert "1 of 1 replay trades" in D.report(ev, rp, pd.Timestamp("2026-12-21 10:00"), "v1.8")
     assert "2 of 2 replay trades" in D.report(ev, rp, pd.Timestamp("2026-12-21 10:00"), "v1.7")
+
+
+def test_daily_check_runs_v18_since_22_dec():
+    """A500: v1.8 went on the demo on 22 Dec (EA init 10:20:58 server); the 10 PM check uses its yardstick from then."""
+    import importlib; D = importlib.import_module("demo_vs_replay")
+    assert D.VERSIONS["v1.8"]["start"] == pd.Timestamp("2026-12-22 10:20:00")
+    wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "gold-demo-daily.yml").read_text()
+    assert "v17-replay-trades-2026-09-01.csv v1.8" in wf

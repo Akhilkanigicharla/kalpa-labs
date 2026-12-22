@@ -185,3 +185,10 @@ needs Akhil's yes. The demo has run v1.8 (`Demo_v18_noemt_10K.set`) since 22 Dec
 $9,111, green days 38.5% vs 38.1%; the ensemble brain lifts green days to 40.6% but earns a third less. v1.9 is built:
 `inp_WildGoldCut` in the EA and preset `Demo_v19_wildgold_10K.set` (deploy choice added to gold-bot-deploy). Waiting on
 Akhil's yes before it replaces v1.8 on the demo.
+
+## UI v2 (22 Dec 2026, draft PR 175, branch ui-v2-global-skin)
+State: Akhil said "Not yet" (22 Dec, 18:51 IST) to the new home replacing the current one. Keep PR 175 as a draft; do not merge,
+do not swap `/v2-home/` in, do not restyle more pages until he asks.
+In the PR: `00-hq/site/v2/kalpa-v2.css` (Geist OFL skin on every site page) and `00-hq/site/v2-home/` (new home preview,
+noindex, in test_seo PRIVATE). Scores and next steps: `00-hq/design/V2-SKIN-2026-12-22.md`. Pictures:
+`/mnt/project-files/kalpa-ui-2026-12-22/`. Lighthouse CLS on index.html fixed (hero content-visibility made visible).

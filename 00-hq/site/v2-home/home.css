@@ -1,6 +1,6 @@
 /* Kalpa Labs home, v2 preview (22 Dec 2026, draft for Akhil's yes). Phone first (390 px), light + dark.
    Type: Geist (OFL, /v2/OFL-geist.txt). Pictures are real product screens and real Map Story frames. */
-@font-face{font-family:"Geist";src:url(/v2/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Geist";src:url(/v2/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:optional}
 :root{--bg:#FAFAF8;--panel:#FFFFFF;--fg:#0D130F;--muted:#59615B;--rule:#E6E7E2;--soft:#F1F2EE;--accent:#16653A;--accent-fg:#FFFFFF;
  --stage:#0B110D;--gold:#A87C0A;--r:20px;--ease:cubic-bezier(.2,.8,.2,1);
  --shadow:0 1px 2px rgb(13 19 15/.05),0 12px 32px -16px rgb(13 19 15/.18);

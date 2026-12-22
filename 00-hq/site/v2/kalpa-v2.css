@@ -4,7 +4,7 @@
    one modern sans (Geist, OFL, Vercel, 00-hq/site/v2/OFL-geist.txt) for headings and text, a quiet near-white
    ground, ink-black primary buttons, one green accent, no vine bands, no dot grid, softer two-layer shadows.
    Telugu keeps Anek Telugu / Noto Sans Telugu through the font fallback. Load it last in <head>. */
-@font-face{font-family:"Geist";src:url(/v2/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url(/v2/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:optional}
 html:root{
   --bg:#FAFAF8;--panel:#FFFFFF;--fg:#0D130F;--muted:#59615B;--rule:#E6E7E2;--soft:#F3F4F0;
   --accent:#16653A;--accent-fg:#FFFFFF;--hero:#0D1A12;--hero-fg:#F5F7F2;--hero-mute:#B7C2B9;--gold:#A87C0A;
@@ -46,6 +46,8 @@ html .link-more{font-weight:600;letter-spacing:-.01em}
 /* Home hero: the headline and one action own the first screen. The illustrated tree, falling leaves and the
    nature-sound toggle stay on wide screens and step aside on phones (the product tabs below do the same job). */
 html .hero{background:var(--bg);border-bottom:0}
+/* The hero is above the fold: render it at once, so its reserved 900 px (content-visibility) never shifts the numbers below */
+html main>.hero{content-visibility:visible;contain-intrinsic-size:none}
 html .hero h1{font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.02;max-width:14ch;margin-bottom:16px}
 html .hero p.lead{font-size:clamp(17px,4.6vw,20px);line-height:1.5}
 html .trust li{color:var(--muted)}

@@ -4,11 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-carousel | Chitra | Kavi -> Chitra |
-| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-reel | Natya | Kavi -> Natya |
-| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-image | Rekha | Kavi -> Rekha |
-| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-telugu | Bhasha | Kavi -> Bhasha |
-| 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-hindi | Vani | Kavi -> Vani |
 | 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-seo | Sutra | Kavi -> Sutra |
 | 2026-12-19T16:50 | marketing | handoff | M-b8-map-story-launch-outreach | Doot | Kavi -> Doot |
 | 2026-12-19T16:50 | marketing | handoff | M-b8-pinveil-launch-copy | Kavi | Ankush -> Kavi |
@@ -44,3 +39,8 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-21T22:50 | marketing | blocked | M-b8-map-story-launch | hq | legal still found P0/P1 after a rewrite; needs a human |
 | 2026-12-21T22:50 | marketing | handoff | M-tips-b8-2026w52-hooks | Ankush | Scout -> Ankush |
 | 2026-12-21T23:50 | marketing | handoff | M-tips-b8-2026w52-copy | Kavi | Ankush -> Kavi |
+| 2026-12-22T01:20 | marketing | handoff | M-tips-b8-2026w52-carousel | Chitra | Kavi -> Chitra |
+| 2026-12-22T01:20 | marketing | handoff | M-tips-b8-2026w52-reel | Natya | Kavi -> Natya |
+| 2026-12-22T01:20 | marketing | handoff | M-tips-b8-2026w52-image | Rekha | Kavi -> Rekha |
+| 2026-12-22T01:20 | marketing | handoff | M-tips-b8-2026w52-telugu | Bhasha | Kavi -> Bhasha |
+| 2026-12-22T01:20 | marketing | handoff | M-tips-b8-2026w52-hindi | Vani | Kavi -> Vani |

@@ -89,3 +89,8 @@
 {"at": "2026-12-21T22:50:29+00:00", "team": "marketing", "kind": "blocked", "ref": "M-b8-map-story-launch", "to": "hq", "note": "legal still found P0/P1 after a rewrite; needs a human"}
 {"at": "2026-12-21T22:50:29+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-hooks", "to": "Ankush", "note": "Scout -> Ankush"}
 {"at": "2026-12-21T23:50:29+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-copy", "to": "Kavi", "note": "Ankush -> Kavi"}
+{"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-carousel", "to": "Chitra", "note": "Kavi -> Chitra"}
+{"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-reel", "to": "Natya", "note": "Kavi -> Natya"}
+{"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-image", "to": "Rekha", "note": "Kavi -> Rekha"}
+{"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-telugu", "to": "Bhasha", "note": "Kavi -> Bhasha"}
+{"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-hindi", "to": "Vani", "note": "Kavi -> Vani"}

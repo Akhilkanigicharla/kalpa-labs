@@ -1,0 +1,145 @@
+# Autoship (19 Dec 2026, Akhil: "Make sure searching enhancing and updating and pushing into production all in automate jobs
+# even your tokens out the deployment must be happen"; "Run everything on Oracle or n8n or GitHub"). No Claude session, no paid
+# model: free models through 00-hq/agents/runner.py, a free GitHub runner, started by the Oracle timer at 09:55 IST (research +
+# one fix) and 15:55 IST (one more fix); oracle-backup.yml starts it if Oracle misses a slot.
+# Research -> one small change -> rules check -> Kalpa quality + sloplint + lighthouse on the branch -> independent free-model
+# review -> squash onto main. Deploying is autoship-deploy.yml (once a day, batched). Rules: 00-hq/autoship/policy.json.
+# Pause: /shipoff in the Kalpa Telegram bot chat, or the GitHub variable AUTOSHIP=off. Map: 00-hq/autoship/README.md.
+name: autoship
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "auto (by time), research+build, build or research", default: "auto" }
+  pull_request:
+    paths: ["00-hq/autoship/**", "00-hq/launch/stage_site.sh", ".github/workflows/autoship.yml", ".github/workflows/autoship-deploy.yml",
+            "00-hq/marketing/autopilot/autopilot.py", "00-hq/n8n-oracle/kalpa_timer.py"]
+permissions: { contents: read }
+concurrency: { group: autoship, cancel-in-progress: false }
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python3 00-hq/autoship/test_autoship.py
+      - run: python3 00-hq/autoship/autoship.py status
+
+  # On a pull request the same job runs as a full rehearsal on the pull request's code: real research, real free coder, real
+  # gates on a throwaway branch autoship-rehearsal/<id>, real review; it never merges, never saves the queue, deletes its branch.
+  ship:
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    permissions: { contents: write, actions: write, pull-requests: write }
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+      AUTOSHIP: ${{ vars.AUTOSHIP }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}", fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Mode and pause switch
+        id: on
+        env:
+          MODE: ${{ github.event.inputs.mode }}
+        run: |
+          git config user.name "Akhilkanigicharla"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          m="${MODE:-auto}"
+          [ "$GITHUB_EVENT_NAME" = pull_request ] && m="research+build"
+          if [ "$m" = auto ]; then [ "$(date -u +%H)" -lt 8 ] && m="research+build" || m=build; fi
+          case "$m" in research+build|build|research) ;; *) echo "unknown mode"; exit 1 ;; esac
+          echo "mode=$m" >> "$GITHUB_OUTPUT"
+          if python3 -c "import sys; sys.path.insert(0,'00-hq/autoship'); import autoship; sys.exit(0 if autoship.control()['paused'] else 1)"; then
+            echo "paused (Telegram /shipoff or variable AUTOSHIP=off): nothing runs"; echo "go=no" >> "$GITHUB_OUTPUT"
+          else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+          echo "base=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          [ "$GITHUB_EVENT_NAME" = pull_request ] && echo "prefix=autoship-rehearsal" >> "$GITHUB_OUTPUT" || echo "prefix=autoship" >> "$GITHUB_OUTPUT"
+      - name: Lighthouse on the live pages (mobile, read-only)
+        if: steps.on.outputs.go == 'yes' && contains(steps.on.outputs.mode, 'research')
+        run: bash 00-hq/autoship/lighthouse.sh "$RUNNER_TEMP/lh"
+      - name: Research (checks + GitHub + free model -> small proposals)
+        if: steps.on.outputs.go == 'yes' && contains(steps.on.outputs.mode, 'research')
+        run: python3 00-hq/autoship/autoship.py research --lighthouse-dir "$RUNNER_TEMP/lh"
+      - name: Code the oldest ready proposal (free coding model)
+        id: code
+        if: steps.on.outputs.go == 'yes' && contains(steps.on.outputs.mode, 'build')
+        run: |
+          set +e; python3 00-hq/autoship/autoship.py code; rc=$?; set -e
+          [ $rc -eq 3 ] && { echo "nothing to build"; exit 0; }
+          [ $rc -eq 4 ] && { echo "the free model's edit was not usable; recorded in the queue, tried again next run"; exit 0; }
+          exit $rc
+      - name: Commit it on its own branch
+        id: branch
+        if: steps.code.outputs.id != ''
+        env: { ID: "${{ steps.code.outputs.id }}", B: "${{ steps.on.outputs.prefix }}/${{ steps.code.outputs.id }}" }
+        run: |
+          files=$(python3 -c "import json,sys; q=json.load(open('00-hq/autoship/queue.json')); print('\n'.join(next(i for i in q['items'] if i['id']==sys.argv[1])['files']))" "$ID")
+          title=$(python3 -c "import json,sys; q=json.load(open('00-hq/autoship/queue.json')); print(next(i for i in q['items'] if i['id']==sys.argv[1])['title'][:100])" "$ID")
+          git checkout -q -b "$B"   # the proposal queue stays an uncommitted change in the work tree until the last step
+          echo "$files" | while read -r f; do [ -n "$f" ] && git add -- "$f"; done
+          git commit -q -m "Autoship: $title" -m "Autoship-Id: $ID"
+          git push -q -f origin "$B"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Gate 1 - rules (paths, size, no price/payment/legal/secret/script lines, tests for logic)
+        id: g1
+        continue-on-error: true   # a "no" from a gate is a normal result: recorded below, the run stays green
+        if: steps.branch.outputs.sha != ''
+        run: python3 00-hq/autoship/autoship.py check-diff --base "${{ steps.on.outputs.base }}" --head "${{ steps.branch.outputs.sha }}"
+      - name: Gate 2 - Kalpa quality, sloplint, lighthouse on this exact commit (secrets scans, 390 px taps, SEO, no-Claude guard)
+        id: g2
+        continue-on-error: true
+        if: steps.g1.outcome == 'success'
+        run: python3 00-hq/autoship/autoship.py wait --ref "${{ steps.on.outputs.prefix }}/${{ steps.code.outputs.id }}" --sha "${{ steps.branch.outputs.sha }}"
+      - name: Gate 3 - independent review by a free model of another family
+        id: g3
+        continue-on-error: true
+        if: steps.g2.outcome == 'success'
+        run: |
+          python3 00-hq/autoship/autoship.py review --base "${{ steps.on.outputs.base }}" --head "${{ steps.branch.outputs.sha }}" \
+            --id "${{ steps.code.outputs.id }}" --coder-model "${{ steps.code.outputs.model }}"
+      - name: Merge onto main (squash, Autoship-Id line)
+        id: merge
+        continue-on-error: true
+        if: steps.g3.outcome == 'success' && github.event_name != 'pull_request'
+        run: |
+          python3 00-hq/autoship/autoship.py merge --branch "autoship/${{ steps.code.outputs.id }}" --id "${{ steps.code.outputs.id }}" \
+            --sha "${{ steps.branch.outputs.sha }}"
+      - name: A gate said no - record why, remove the branch
+        if: steps.branch.outputs.sha != '' && steps.merge.outcome != 'success'
+        env: { ID: "${{ steps.code.outputs.id }}", B: "${{ steps.on.outputs.prefix }}/${{ steps.code.outputs.id }}" }
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            echo "rehearsal: rules ${{ steps.g1.outcome }}, checks ${{ steps.g2.outcome }}, review ${{ steps.g3.outcome }}; nothing merged"
+            git push -q origin --delete "$B" || true; exit 0
+          fi
+          python3 00-hq/autoship/autoship.py mark --id "$ID" --status rejected --why "gates: rules ${{ steps.g1.outcome }}, checks ${{ steps.g2.outcome }}, review ${{ steps.g3.outcome }}, merge ${{ steps.merge.outcome }} (run ${{ github.run_id }})"
+          git push -q origin --delete "$B" || true
+      - name: Save the proposal queue on main
+        if: always() && steps.on.outputs.go == 'yes' && github.event_name != 'pull_request'
+        run: |
+          cp 00-hq/autoship/queue.json "$RUNNER_TEMP/queue.json"
+          cp 00-hq/agents/usage/autoship.json "$RUNNER_TEMP/usage.json" 2>/dev/null || true   # today's free-model calls count for every world
+          git checkout -q -f main 2>/dev/null || true
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/queue.json" 00-hq/autoship/queue.json
+            [ -f "$RUNNER_TEMP/usage.json" ] && cp "$RUNNER_TEMP/usage.json" 00-hq/agents/usage/autoship.json
+            git add 00-hq/autoship/queue.json 00-hq/agents/usage/autoship.json 2>/dev/null || git add 00-hq/autoship/queue.json
+            git diff --cached --quiet && { echo "queue unchanged"; exit 0; }
+            git commit -q -m "autoship: queue $(TZ=Asia/Kolkata date +%F' '%H:%M) IST"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done; exit 1

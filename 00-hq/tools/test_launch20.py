@@ -8,7 +8,7 @@ L = importlib.util.module_from_spec(spec); spec.loader.exec_module(L)
 
 GOOD = """<!DOCTYPE html><html><body><a class="skip" href="#main">Skip to content</a><main id="main">
 <h1>Kalpa Labs kit</h1><p>₹199. Pay once. The price shown is the full price: no extra charges.</p><a href="/pay">Pay</a>
-<img src="a.png" alt="Kit cover"></main><footer>Kalpa Labs · <a href="mailto:x@gmail.com">x@gmail.com</a>
+<img src="a.png" alt="Kit cover"></main><footer>© 2026 Kalpa Labs · <a href="mailto:x@gmail.com">x@gmail.com</a>
 <a href="/privacy">Privacy</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a></footer></body></html>"""
 
 
@@ -44,6 +44,7 @@ check(9 in fails(GOOD.replace("Pay once.", "Hurry, only 3 left!")), "fake scarci
 check(13 in fails(GOOD.replace(' alt="Kit cover"', "")), "an image without alt fails row 13")
 check(15 in fails(GOOD.replace("<a href=\"/pay\">", '<a tabindex="3" href="/pay">')), "a positive tabindex fails row 15")
 check(16 in fails(GOOD.replace("</footer>", "Plot no 12, Ameerpet, Hyderabad 500016</footer>")), "a street address fails row 16")
+check(16 in fails(GOOD.replace("© 2026 ", "")), "a page with no copyright line fails row 16 (anti-clone item 13)")
 check(16 not in fails(GOOD.replace("</footer>", "Udyam UDYAM-TS-02-0382711</footer>")), "an Udyam number is not an address")
 warn = run(GOOD.replace("Pay once.", "India's #1 exam kit, 10,000+ students."))
 check((("WARN", 12) in warn), "an unsourced claim is a WARN for a person to read")

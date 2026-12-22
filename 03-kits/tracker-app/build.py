@@ -378,7 +378,7 @@ def build_one(k, out):
     (o / "kit.json").write_text(json.dumps(kit, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # live.json: the small file a phone asks for when it is online (never cached, see sw.js and _headers).
     live = {"v": 1, "id": kit["id"], "rev": kit["rev"], "trev": kit["trev"], "checked": kit["checked"],
-            "dates": [{a: b for a, b in d.items() if a in ("date", "event", "event_te", "source", "exam", "end") and b not in ("", None)} for d in kit["dates"]]}
+            "dates": [{a: b for a, b in d.items() if a in ("date", "event", "event_te", "source", "exam", "end", "paper", "sub") and b not in ("", None)} for d in kit["dates"]]}
     (o / "live.json").write_text(json.dumps(live, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     (o / "manifest.webmanifest").write_text(json.dumps(manifest(k), ensure_ascii=False, indent=1), encoding="utf-8")
     man = json.loads(MANUAL.read_text(encoding="utf-8"))   # A369 "How to use" screen: the manual's app sections, offline

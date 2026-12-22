@@ -234,6 +234,7 @@ html{{scroll-padding-bottom:96px}}
 .draft{{border:1px solid var(--gold);border-radius:12px;padding:12px 16px;margin:0 0 20px;background:var(--panel)}}
 @media (max-width:480px){{thead{{display:none}}tr{{display:block;border-bottom:1px solid var(--rule);padding:8px 0}}td{{display:block;border:0;padding:2px 0}}td:first-child{{font-weight:600}}}}
 </style>
+<link rel="stylesheet" href="/v2/kalpa-v2.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

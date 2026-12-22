@@ -1,0 +1,28 @@
+event file missing: payrolls by rule only
+event file missing: payrolls by rule only
+DATA 2009-01-01 20:31:00 2026-12-11 20:07:00
+ACCOUNT v1.8 | 2017 to Dec 2026 (out of sample) {'trades': 12058, 'trades_per_day': 4.65, 'win': 0.247, 'usd': 13618.0, 'pf': 1.17, 'pf_stress': 1.11, 'usd_stress': 9111.0, 'max_dd': 2987.0, 'max_dd_pct': 25.1}
+ACCOUNT v1.8 | 2017-2020 {'trades': 5002, 'trades_per_day': 4.8, 'win': 0.257, 'usd': 4729.0, 'pf': 1.15, 'pf_stress': 1.07, 'usd_stress': 2273.0, 'max_dd': 2987.0, 'max_dd_pct': 25.1}
+ACCOUNT v1.8 | 2021-2024 {'trades': 5442, 'trades_per_day': 5.22, 'win': 0.233, 'usd': 4489.0, 'pf': 1.14, 'pf_stress': 1.08, 'usd_stress': 2790.0, 'max_dd': 2090.0, 'max_dd_pct': 19.6}
+ACCOUNT v1.8 | 2025 to Dec 2026 {'trades': 1614, 'trades_per_day': 3.2, 'win': 0.261, 'usd': 4400.0, 'pf': 1.29, 'pf_stress': 1.26, 'usd_stress': 4048.0, 'max_dd': 2770.0, 'max_dd_pct': 23.2}
+ACCOUNT v1.8 | last 12 months {'trades': 459, 'trades_per_day': 1.77, 'win': 0.279, 'usd': 3470.0, 'pf': 1.59, 'pf_stress': 1.56, 'usd_stress': 3371.0, 'max_dd': 1633.0, 'max_dd_pct': 12.4}
+YEARS v1.8 {2016: 885.0, 2017: 1627.0, 2018: -2223.0, 2019: 1149.0, 2020: 4177.0, 2021: -644.0, 2022: 1723.0, 2023: 1864.0, 2024: 1546.0, 2025: 1151.0, 2026: 3249.0}
+SIZECHECK v1.8 + sizing brain (weighted logistic) {'mean_size': 0.952, 'big_trades_r_stress': -0.002, 'small_trades_r_stress': 0.1309, 'corr_size_r': -0.0087}
+ACCOUNT v1.8 + sizing brain (weighted logistic) | 2017 to Dec 2026 (out of sample) {'trades': 11552, 'trades_per_day': 4.46, 'win': 0.247, 'usd': 11448.0, 'pf': 1.15, 'pf_stress': 1.08, 'usd_stress': 6887.0, 'max_dd': 3380.0, 'max_dd_pct': 29.2}
+ACCOUNT v1.8 + sizing brain (weighted logistic) | 2017-2020 {'trades': 4944, 'trades_per_day': 4.74, 'win': 0.256, 'usd': 3834.0, 'pf': 1.12, 'pf_stress': 1.04, 'usd_stress': 1380.0, 'max_dd': 3380.0, 'max_dd_pct': 29.2}
+ACCOUNT v1.8 + sizing brain (weighted logistic) | 2021-2024 {'trades': 5274, 'trades_per_day': 5.06, 'win': 0.233, 'usd': 4286.0, 'pf': 1.12, 'pf_stress': 1.07, 'usd_stress': 2487.0, 'max_dd': 2644.0, 'max_dd_pct': 23.8}
+ACCOUNT v1.8 + sizing brain (weighted logistic) | 2025 to Dec 2026 {'trades': 1334, 'trades_per_day': 2.64, 'win': 0.264, 'usd': 3328.0, 'pf': 1.25, 'pf_stress': 1.23, 'usd_stress': 3020.0, 'max_dd': 2114.0, 'max_dd_pct': 16.9}
+ACCOUNT v1.8 + sizing brain (weighted logistic) | last 12 months {'trades': 370, 'trades_per_day': 1.42, 'win': 0.262, 'usd': 282.0, 'pf': 1.05, 'pf_stress': 1.03, 'usd_stress': 198.0, 'max_dd': 1495.0, 'max_dd_pct': 13.3}
+YEARS v1.8 + sizing brain (weighted logistic) {2016: 885.0, 2017: 1382.0, 2018: -2753.0, 2019: 1202.0, 2020: 4003.0, 2021: -588.0, 2022: 1839.0, 2023: 1397.0, 2024: 1638.0, 2025: 2971.0, 2026: 358.0}
+SIZECHECK v1.8 + sizing brain (LightGBM return) {'mean_size': 1.016, 'big_trades_r_stress': 0.1412, 'small_trades_r_stress': 0.035, 'corr_size_r': 0.0046}
+ACCOUNT v1.8 + sizing brain (LightGBM return) | 2017 to Dec 2026 (out of sample) {'trades': 11809, 'trades_per_day': 4.56, 'win': 0.253, 'usd': 13534.0, 'pf': 1.15, 'pf_stress': 1.09, 'usd_stress': 8631.0, 'max_dd': 3445.0, 'max_dd_pct': 27.9}
+ACCOUNT v1.8 + sizing brain (LightGBM return) | 2017-2020 {'trades': 4938, 'trades_per_day': 4.73, 'win': 0.257, 'usd': 5794.0, 'pf': 1.17, 'pf_stress': 1.08, 'usd_stress': 3082.0, 'max_dd': 3445.0, 'max_dd_pct': 27.9}
+ACCOUNT v1.8 + sizing brain (LightGBM return) | 2021-2024 {'trades': 5355, 'trades_per_day': 5.14, 'win': 0.233, 'usd': 3158.0, 'pf': 1.09, 'pf_stress': 1.03, 'usd_stress': 1314.0, 'max_dd': 3178.0, 'max_dd_pct': 29.6}
+ACCOUNT v1.8 + sizing brain (LightGBM return) | 2025 to Dec 2026 {'trades': 1516, 'trades_per_day': 3.01, 'win': 0.315, 'usd': 4581.0, 'pf': 1.26, 'pf_stress': 1.24, 'usd_stress': 4235.0, 'max_dd': 3038.0, 'max_dd_pct': 24.8}
+ACCOUNT v1.8 + sizing brain (LightGBM return) | last 12 months {'trades': 480, 'trades_per_day': 1.85, 'win': 0.379, 'usd': 2647.0, 'pf': 1.32, 'pf_stress': 1.31, 'usd_stress': 2543.0, 'max_dd': 1270.0, 'max_dd_pct': 10.3}
+YEARS v1.8 + sizing brain (LightGBM return) {2016: 885.0, 2017: 2017.0, 2018: -2640.0, 2019: 1723.0, 2020: 4695.0, 2021: -946.0, 2022: 669.0, 2023: 1941.0, 2024: 1496.0, 2025: 1979.0, 2026: 2602.0}
+VERDICT {'best': 'v1.8 + sizing brain (LightGBM return)', 'beats_profit': False, 'beats_dd': False, 'ship': False}
+SHUFFLE {'real': 8631.0, 'shuffled': [6077.0, 12834.0, 5768.0, 12000.0, 6830.0], 'share_shuffled_at_least_real': 0.4}
+REPRO 0.0929
+/home/runner/work/kalpa-labs/kalpa-labs/07-trading/research/brain_sizing.py:109: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  pd.concat(lists, ignore_index=True)[["variant", "t_in", "t_out", "name", "side", "entry", "stop", "r", "w", "lot", "usd"]].round(5).to_csv(out / "brain-sizing-account-trades.csv", index=False)

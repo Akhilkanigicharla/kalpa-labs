@@ -83,12 +83,23 @@
    "04-extensions/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T19:54:50Z",
+  "updated": "2026-12-22T21:30:40Z",
   "output": "00-hq/knowledge/K040.md",
   "editor_fix": 1,
-  "last_error": "vigil unavailable"
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft invents line numbers and specific details not present in the PLAN.md, violating the rule against creating unverified facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K051",
@@ -700,7 +711,7 @@
   "owner": "Doot",
   "title": "Outreach drafts for Tab Lifeboat (first-10-customers plan)",
   "details": "Follow the first-10 plan for b4 in the go-to-market sheet. Write two helpful answers for public questions about losing Chrome tabs after a crash, each solving the problem fully first and mentioning Tab Lifeboat once with 'I made this'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "04-extensions/README.md"
@@ -719,7 +730,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b4-outreach-20261220.md"
+  "output": "00-hq/knowledge/R-b4-outreach-20261220.md",
+  "reviewed": "2026-12-22T23:34:50Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-listing-20261221",
@@ -764,7 +778,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-22T19:56:35Z",
+  "updated": "2026-12-22T23:42:35Z",
   "last_error": "no model answered"
  }
 ]

@@ -32,7 +32,7 @@ test("no buyer email, name or payment ID ever reaches the output", async () => {
   writeFileSync(fx, JSON.stringify({
     kits: [{ kit: "ssc-cgl", sale: true, at: "2026-12-19T01:00:00Z", email: "buyer@example.com", pid: "pay_ABCDEF123456" }],
     apps: [{ item: "photo-in", provider: "razorpay", amount: 9900, currency: "INR", at: "2026-12-18T01:00:00Z", state: "paid", email: "a@b.co" }],
-    tlb: [[{ state: "paid", lic: "pay_SECRETID123", email: "c@d.co", at: 1766100000000 }, { kind: "week", status: "active", key: "KEY-xyz" }]],
+    tlb: [[{ state: "paid", lic: "pay_SECRETID123", email: "c@d.co", at: 1766100000000 }, { kind: "year", status: "active", key: "KEY-xyz" }]],
   }));
   const r = await main(["--fixture", fx]);
   assert.equal(r.ok, true); assert.equal(r.sales.length, 3);

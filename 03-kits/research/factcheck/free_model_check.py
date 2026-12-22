@@ -9,12 +9,13 @@ Results go to results/<model>-<unit>.json (uploaded as a workflow artifact). Sta
 
     GEMINI_API_KEY=... GROQ_API_KEY=... python3 03-kits/research/factcheck/free_model_check.py [--units g2,ssc] [--batch 10]
 """
-import argparse, json, os, pathlib, re, sys, time, urllib.error, urllib.request
+import argparse, datetime, json, os, pathlib, re, sys, time, urllib.error, urllib.request
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 HERE = pathlib.Path(__file__).resolve().parent
-GEMINI_MODELS = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-2.5-flash"]
+GEMINI_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash", "gemini-flash-latest"]  # 22 Dec: 2.5 gone (404)
 GROQ_MODEL = "qwen/qwen3.8-27b"
-TODAY = "12 December 2026"
+TODAY = datetime.date.today().strftime("%d %B %Y")  # was fixed "12 December 2026"
 
 PROMPT = """You are a strict fact checker for paid study material sold to Indian exam students. Today is {today}.
 Check every claim below. A claim may hold several facts (dates, numbers, names, places, formulas, exam rules, tax rules):
@@ -86,6 +87,13 @@ def groq(prompt, key):
     return None, "", []
 
 
+def second(prompt, key):
+    """Second opinion from another model family: OpenRouter Nemotron, then Groq (free_llm 'check' route)."""
+    from free_llm import chat
+    model, text = chat(prompt, "check", max_tokens=8000)
+    return model, text, []
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--units", default=""); ap.add_argument("--batch", type=int, default=10)
     a = ap.parse_args()
@@ -95,7 +103,7 @@ def main():
         files = [f for f in files if f.stem in a.units.split(",")]
     for f in files:
         claims = [json.loads(l) for l in f.read_text(encoding="utf-8").splitlines() if l.strip()]
-        for name, fn, key in (("gemini", gemini, "GEMINI_API_KEY"), ("qwen", groq, "GROQ_API_KEY")):
+        for name, fn, key in (("gemini", gemini, "GEMINI_API_KEY"), ("second", second, "OPENROUTER_API_KEY")):
             if not os.environ.get(key):
                 print(f"{name}: no key, skipped"); continue
             res = []
@@ -110,6 +118,9 @@ def main():
                         g["model"] = model; g["grounding"] = web[:8]
                     res += got
                 print(f"{name} {f.stem} {i}-{i + len(part)}: {'ok' if got else 'no answer'}")
+                for g in got or []:  # non-OK verdicts in the log too: artifact download is blocked from some sandboxes
+                    if g.get("verdict") != "OK":
+                        print(f"  {g.get('verdict')} {g.get('id')}: {g.get('problem', '')} | fix: {g.get('fix', '')} | {', '.join(g.get('sources', [])[:3])}")
                 time.sleep(8 if name == "gemini" else 15)
             (out / f"{name}-{f.stem}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 

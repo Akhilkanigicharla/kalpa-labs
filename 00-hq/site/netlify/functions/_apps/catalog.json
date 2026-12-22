@@ -1,5 +1,5 @@
 {
-  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/.",
+  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). 22 Dec 2026 Akhil said yes to the worldwide prices (\"yes and merge all\"): Map Story video $20 abroad, Telugu naming kit $9.99 abroad (naming-kit-intl, off until the kit opens). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/.",
   "items": {
     "photo-in": {
       "name": "Kalpa Photo Studio: clean photos for 30 days",
@@ -30,6 +30,19 @@
       "name": "Telugu naming kit",
       "amount": 19900,
       "currency": "INR",
+      "on_sale": false,
+      "off": "The naming kit opens soon, once every naming syllable has enough checked names.",
+      "unlocks": "naming-kit",
+      "days": 0,
+      "app": "/apps/jyotish/",
+      "app_name": "Kalpa Jyotish",
+      "next": "Open your naming kit",
+      "what": "A printable kit for your baby: birth star and pada, the naming syllable in Telugu, Hindi and English, checked names with meanings, and good days for the naming ceremony."
+    },
+    "naming-kit-intl": {
+      "name": "Telugu naming kit",
+      "amount": 999,
+      "currency": "USD",
       "on_sale": false,
       "off": "The naming kit opens soon, once every naming syllable has enough checked names.",
       "unlocks": "naming-kit",
@@ -105,7 +118,7 @@
     },
     "mapstory-video-intl": {
       "name": "Map Story: one map video made for you",
-      "amount": 1500,
+      "amount": 2000,
       "currency": "USD",
       "on_sale": false,
       "off": "Map Story opens for sale soon. Nothing is charged until then.",

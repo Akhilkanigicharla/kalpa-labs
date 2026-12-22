@@ -38,15 +38,16 @@
   "owner": "Ledger",
   "playbook": "research-synthesist",
   "title": "Pilot test plan for lead A1 (startup parsing ~20,000 job descriptions/day with Claude Opus at about Rs 2.20 each): a cheap-model -> schema check -> stronger model -> Opus fallback cascade test on 500 sample JDs",
-  "details": "Write: 1) what we ask the startup for (500 JDs with their Opus outputs as the answer key, field list; never API keys, never LinkedIn scraping help), 2) test steps using only free models first, 3) how to score field-by-field accuracy against Opus, 4) the cost-per-1,000-JDs table we fill in, 5) a 1-page report template. Mark any price you are not sure of as UNVERIFIED.",
+  "details": "Write: 1) what we ask the startup for (500 JDs with their Opus outputs as the answer key, field list; never API keys, never LinkedIn scraping help), 2) test steps using only free models first, 3) how to score field-by-field accuracy against Opus, 4) the cost-per-1,000-JDs table we fill in, 5) a 1-page report template. Mark any price you are not sure of as UNVERIFIED.\nEDITOR FIX (redo once): claim problems: price ₹2,200 is not in the price files or the repo files given; price ₹44,000 is not in the price files or the repo files given; price ₹110 is not in the price files or the repo files given; unfinished placeholder \"[X]\"",
   "read": [
    "06-finops/docs/pilot-leads.md",
    "06-finops/docs/offer-pack.md"
   ],
-  "status": "review",
+  "status": "todo",
   "created": "2026-11-06T18:40:00Z",
-  "updated": "2026-11-06T18:38:38Z",
-  "output": "00-hq/knowledge/K034.md"
+  "updated": "2026-12-22T12:34:12Z",
+  "output": "00-hq/knowledge/K034.md",
+  "editor_fix": 1
  },
  {
   "id": "K035",
@@ -348,12 +349,15 @@
    "06-finops/README.md",
    "06-finops/research/a150-consulting-plan.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-08T00:00:00Z",
   "recurring": "insight",
   "playbook": "research-synthesist",
   "updated": "2026-12-08T07:04:23Z",
-  "output": "00-hq/knowledge/R-b6-insight-20261208.md"
+  "output": "00-hq/knowledge/R-b6-insight-20261208.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b6-insight-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-enhance-20261208",
@@ -402,13 +406,16 @@
    "06-finops/README.md",
    "06-finops/research/a150-consulting-plan.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "insight",
   "playbook": "research-synthesist",
   "updated": "2026-12-10T18:52:35Z",
   "tries": 1,
-  "output": "00-hq/knowledge/R-b6-insight-20261211.md"
+  "output": "00-hq/knowledge/R-b6-insight-20261211.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b6-insight-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-security-20261212",
@@ -421,12 +428,15 @@
    "06-finops/design/eng-check.md",
    "06-finops/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
   "updated": "2026-12-11T18:41:13Z",
-  "output": "00-hq/knowledge/R-b6-security-20261212.md"
+  "output": "00-hq/knowledge/R-b6-security-20261212.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b6-security-20261219)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-outreach-20261217",
@@ -435,7 +445,7 @@
   "owner": "Doot",
   "title": "Outreach drafts for AI FinOps + guardrails (first-10-customers plan)",
   "details": "Follow the first-10 plan for b6 in the go-to-market sheet. Write two public replies for founders who already posted about high LLM bills: a useful cost tip with numbers from the repo's sample X-ray, then one line offering a free pilot. Never say certified. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "06-finops/README.md"
@@ -454,7 +464,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b6-outreach-20261217.md"
+  "output": "00-hq/knowledge/R-b6-outreach-20261217.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a daily draft 4 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-insight-20261218",
@@ -463,7 +476,7 @@
   "owner": "Ledger",
   "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
   "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "06-finops/README.md",
    "06-finops/research/a150-consulting-plan.md"
@@ -481,7 +494,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b6-insight-20261218.md"
+  "output": "00-hq/knowledge/R-b6-insight-20261218.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b6-insight-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-security-20261219",

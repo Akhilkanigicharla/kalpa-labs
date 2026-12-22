@@ -167,6 +167,58 @@
       "next": "Back to AI Chat Vault",
       "off": "AI Chat Vault Pro isn't on sale yet. Everything free in the extension works fully now.",
       "what": "Pro for AI Chat Vault: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
+    },
+    "chartstory-in": {
+      "name": "Chart Story skill for Claude",
+      "amount": 29900,
+      "currency": "INR",
+      "on_sale": true,
+      "off": "Chart Story opens for sale soon. Nothing is charged until then.",
+      "unlocks": "chartstory",
+      "days": 0,
+      "app": "/map-story/download/",
+      "app_name": "Kalpa Map Story",
+      "next": "Download the skill",
+      "what": "The Chart Story skill for Claude: upload it once in Claude's settings and turn your numbers into short animated chart videos: bar chart races, self-drawing line charts, rising columns and cards, with English, Telugu or Hindi subtitles. Needs a paid Claude plan with code execution on."
+    },
+    "chartstory-intl": {
+      "name": "Chart Story skill for Claude",
+      "amount": 900,
+      "currency": "USD",
+      "on_sale": false,
+      "off": "Chart Story opens for sale soon. Nothing is charged until then.",
+      "unlocks": "chartstory",
+      "days": 0,
+      "app": "/map-story/download/",
+      "app_name": "Kalpa Map Story",
+      "next": "Download the skill",
+      "what": "The Chart Story skill for Claude: upload it once in Claude's settings and turn your numbers into short animated chart videos: bar chart races, self-drawing line charts, rising columns and cards, with English, Telugu or Hindi subtitles. Needs a paid Claude plan with code execution on."
+    },
+    "storypack-in": {
+      "name": "Map Story + Chart Story skills for Claude",
+      "amount": 49900,
+      "currency": "INR",
+      "on_sale": true,
+      "off": "Chart Story opens for sale soon. Nothing is charged until then.",
+      "unlocks": "storypack",
+      "days": 0,
+      "app": "/map-story/download/",
+      "app_name": "Kalpa Map Story",
+      "next": "Download the skills",
+      "what": "Both Claude skills, Map Story and Chart Story: animated map videos and animated chart videos, with English, Telugu or Hindi subtitles. Upload each once in Claude's settings. Needs a paid Claude plan with code execution on."
+    },
+    "storypack-intl": {
+      "name": "Map Story + Chart Story skills for Claude",
+      "amount": 1500,
+      "currency": "USD",
+      "on_sale": false,
+      "off": "Chart Story opens for sale soon. Nothing is charged until then.",
+      "unlocks": "storypack",
+      "days": 0,
+      "app": "/map-story/download/",
+      "app_name": "Kalpa Map Story",
+      "next": "Download the skills",
+      "what": "Both Claude skills, Map Story and Chart Story: animated map videos and animated chart videos, with English, Telugu or Hindi subtitles. Upload each once in Claude's settings. Needs a paid Claude plan with code execution on."
     }
   }
 }

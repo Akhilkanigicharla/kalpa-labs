@@ -1,0 +1,126 @@
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) trades report 12058 recomputed 12058
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) usd report 13618.0 recomputed 13618.0
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) pf report 1.17 recomputed 1.17
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) win report 0.247 recomputed 0.247
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 | 2017-2020 trades report 5002 recomputed 5002
+CHECK OK  v1.8 | 2017-2020 usd report 4729.0 recomputed 4729.0
+CHECK OK  v1.8 | 2017-2020 pf report 1.15 recomputed 1.15
+CHECK OK  v1.8 | 2017-2020 win report 0.257 recomputed 0.257
+CHECK OK  v1.8 | 2017-2020 max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 | 2021-2024 trades report 5442 recomputed 5442
+CHECK OK  v1.8 | 2021-2024 usd report 4489.0 recomputed 4489.0
+CHECK OK  v1.8 | 2021-2024 pf report 1.14 recomputed 1.14
+CHECK OK  v1.8 | 2021-2024 win report 0.233 recomputed 0.233
+CHECK OK  v1.8 | 2021-2024 max_dd report 2090.0 recomputed 2090.0
+CHECK OK  v1.8 | 2025 to Dec 2026 trades report 1614 recomputed 1614
+CHECK OK  v1.8 | 2025 to Dec 2026 usd report 4400.0 recomputed 4400.0
+CHECK OK  v1.8 | 2025 to Dec 2026 pf report 1.29 recomputed 1.29
+CHECK OK  v1.8 | 2025 to Dec 2026 win report 0.261 recomputed 0.261
+CHECK OK  v1.8 | 2025 to Dec 2026 max_dd report 2770.0 recomputed 2770.0
+CHECK OK  v1.8 | last 12 months trades report 459 recomputed 459
+CHECK OK  v1.8 | last 12 months usd report 3470.0 recomputed 3470.0
+CHECK OK  v1.8 | last 12 months pf report 1.59 recomputed 1.59
+CHECK OK  v1.8 | last 12 months win report 0.279 recomputed 0.279
+CHECK OK  v1.8 | last 12 months max_dd report 1633.0 recomputed 1633.0
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2017 to Dec 2026 (out of sample) trades report 11712 recomputed 11712
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2017 to Dec 2026 (out of sample) usd report 13923.0 recomputed 13923.0
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2017 to Dec 2026 (out of sample) pf report 1.18 recomputed 1.18
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2017 to Dec 2026 (out of sample) win report 0.249 recomputed 0.249
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2017 to Dec 2026 (out of sample) max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2017-2020 trades report 4841 recomputed 4841
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2017-2020 usd report 4333.0 recomputed 4333.0
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2017-2020 pf report 1.14 recomputed 1.14
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2017-2020 win report 0.259 recomputed 0.259
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2017-2020 max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2021-2024 trades report 5328 recomputed 5328
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2021-2024 usd report 5030.0 recomputed 5030.0
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2021-2024 pf report 1.16 recomputed 1.16
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2021-2024 win report 0.236 recomputed 0.236
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2021-2024 max_dd report 2090.0 recomputed 2090.0
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2025 to Dec 2026 trades report 1543 recomputed 1543
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2025 to Dec 2026 usd report 4560.0 recomputed 4560.0
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2025 to Dec 2026 pf report 1.32 recomputed 1.32
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2025 to Dec 2026 win report 0.264 recomputed 0.264
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | 2025 to Dec 2026 max_dd report 2468.0 recomputed 2468.0
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | last 12 months trades report 458 recomputed 458
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | last 12 months usd report 3483.0 recomputed 3483.0
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | last 12 months pf report 1.59 recomputed 1.59
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | last 12 months win report 0.279 recomputed 0.279
+CHECK OK  v1.9 (v1.8 + wild-gold skip) | last 12 months max_dd report 1633.0 recomputed 1633.0
+CHECK OK  v1.9 + ensemble brain | 2017 to Dec 2026 (out of sample) trades report 7682 recomputed 7682
+CHECK OK  v1.9 + ensemble brain | 2017 to Dec 2026 (out of sample) usd report 9474.0 recomputed 9474.0
+CHECK OK  v1.9 + ensemble brain | 2017 to Dec 2026 (out of sample) pf report 1.16 recomputed 1.16
+CHECK OK  v1.9 + ensemble brain | 2017 to Dec 2026 (out of sample) win report 0.309 recomputed 0.309
+CHECK OK  v1.9 + ensemble brain | 2017 to Dec 2026 (out of sample) max_dd report 2341.0 recomputed 2341.0
+CHECK OK  v1.9 + ensemble brain | 2017-2020 trades report 3109 recomputed 3109
+CHECK OK  v1.9 + ensemble brain | 2017-2020 usd report 3389.0 recomputed 3389.0
+CHECK OK  v1.9 + ensemble brain | 2017-2020 pf report 1.15 recomputed 1.15
+CHECK OK  v1.9 + ensemble brain | 2017-2020 win report 0.319 recomputed 0.319
+CHECK OK  v1.9 + ensemble brain | 2017-2020 max_dd report 2341.0 recomputed 2341.0
+CHECK OK  v1.9 + ensemble brain | 2021-2024 trades report 3425 recomputed 3425
+CHECK OK  v1.9 + ensemble brain | 2021-2024 usd report 1851.0 recomputed 1851.0
+CHECK OK  v1.9 + ensemble brain | 2021-2024 pf report 1.08 recomputed 1.08
+CHECK OK  v1.9 + ensemble brain | 2021-2024 win report 0.294 recomputed 0.294
+CHECK OK  v1.9 + ensemble brain | 2021-2024 max_dd report 1595.0 recomputed 1595.0
+CHECK OK  v1.9 + ensemble brain | 2025 to Dec 2026 trades report 1148 recomputed 1148
+CHECK OK  v1.9 + ensemble brain | 2025 to Dec 2026 usd report 4235.0 recomputed 4235.0
+CHECK OK  v1.9 + ensemble brain | 2025 to Dec 2026 pf report 1.35 recomputed 1.35
+CHECK OK  v1.9 + ensemble brain | 2025 to Dec 2026 win report 0.324 recomputed 0.324
+CHECK OK  v1.9 + ensemble brain | 2025 to Dec 2026 max_dd report 1584.0 recomputed 1584.0
+CHECK OK  v1.9 + ensemble brain | last 12 months trades report 377 recomputed 377
+CHECK OK  v1.9 + ensemble brain | last 12 months usd report 2335.0 recomputed 2335.0
+CHECK OK  v1.9 + ensemble brain | last 12 months pf report 1.44 recomputed 1.44
+CHECK OK  v1.9 + ensemble brain | last 12 months win report 0.316 recomputed 0.316
+CHECK OK  v1.9 + ensemble brain | last 12 months max_dd report 1540.0 recomputed 1540.0
+CHECK OK  v1.9 + day profit lock | 2017 to Dec 2026 (out of sample) trades report 11684 recomputed 11684
+CHECK OK  v1.9 + day profit lock | 2017 to Dec 2026 (out of sample) usd report 13901.0 recomputed 13901.0
+CHECK OK  v1.9 + day profit lock | 2017 to Dec 2026 (out of sample) pf report 1.18 recomputed 1.18
+CHECK OK  v1.9 + day profit lock | 2017 to Dec 2026 (out of sample) win report 0.249 recomputed 0.249
+CHECK OK  v1.9 + day profit lock | 2017 to Dec 2026 (out of sample) max_dd report 3003.0 recomputed 3003.0
+CHECK OK  v1.9 + day profit lock | 2017-2020 trades report 4813 recomputed 4813
+CHECK OK  v1.9 + day profit lock | 2017-2020 usd report 4311.0 recomputed 4311.0
+CHECK OK  v1.9 + day profit lock | 2017-2020 pf report 1.14 recomputed 1.14
+CHECK OK  v1.9 + day profit lock | 2017-2020 win report 0.258 recomputed 0.258
+CHECK OK  v1.9 + day profit lock | 2017-2020 max_dd report 3003.0 recomputed 3003.0
+CHECK OK  v1.9 + day profit lock | 2021-2024 trades report 5328 recomputed 5328
+CHECK OK  v1.9 + day profit lock | 2021-2024 usd report 5030.0 recomputed 5030.0
+CHECK OK  v1.9 + day profit lock | 2021-2024 pf report 1.16 recomputed 1.16
+CHECK OK  v1.9 + day profit lock | 2021-2024 win report 0.236 recomputed 0.236
+CHECK OK  v1.9 + day profit lock | 2021-2024 max_dd report 2090.0 recomputed 2090.0
+CHECK OK  v1.9 + day profit lock | 2025 to Dec 2026 trades report 1543 recomputed 1543
+CHECK OK  v1.9 + day profit lock | 2025 to Dec 2026 usd report 4560.0 recomputed 4560.0
+CHECK OK  v1.9 + day profit lock | 2025 to Dec 2026 pf report 1.32 recomputed 1.32
+CHECK OK  v1.9 + day profit lock | 2025 to Dec 2026 win report 0.264 recomputed 0.264
+CHECK OK  v1.9 + day profit lock | 2025 to Dec 2026 max_dd report 2468.0 recomputed 2468.0
+CHECK OK  v1.9 + day profit lock | last 12 months trades report 458 recomputed 458
+CHECK OK  v1.9 + day profit lock | last 12 months usd report 3483.0 recomputed 3483.0
+CHECK OK  v1.9 + day profit lock | last 12 months pf report 1.59 recomputed 1.59
+CHECK OK  v1.9 + day profit lock | last 12 months win report 0.279 recomputed 0.279
+CHECK OK  v1.9 + day profit lock | last 12 months max_dd report 1633.0 recomputed 1633.0
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2017 to Dec 2026 (out of sample) trades report 7664 recomputed 7664
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2017 to Dec 2026 (out of sample) usd report 9459.0 recomputed 9459.0
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2017 to Dec 2026 (out of sample) pf report 1.16 recomputed 1.16
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2017 to Dec 2026 (out of sample) win report 0.308 recomputed 0.308
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2017 to Dec 2026 (out of sample) max_dd report 2351.0 recomputed 2351.0
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2017-2020 trades report 3097 recomputed 3097
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2017-2020 usd report 3349.0 recomputed 3349.0
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2017-2020 pf report 1.15 recomputed 1.15
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2017-2020 win report 0.317 recomputed 0.317
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2017-2020 max_dd report 2351.0 recomputed 2351.0
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2021-2024 trades report 3420 recomputed 3420
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2021-2024 usd report 1832.0 recomputed 1832.0
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2021-2024 pf report 1.08 recomputed 1.08
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2021-2024 win report 0.294 recomputed 0.294
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2021-2024 max_dd report 1639.0 recomputed 1639.0
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2025 to Dec 2026 trades report 1147 recomputed 1147
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2025 to Dec 2026 usd report 4279.0 recomputed 4279.0
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2025 to Dec 2026 pf report 1.35 recomputed 1.35
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2025 to Dec 2026 win report 0.324 recomputed 0.324
+CHECK OK  v1.9 + ensemble brain + day profit lock | 2025 to Dec 2026 max_dd report 1584.0 recomputed 1584.0
+CHECK OK  v1.9 + ensemble brain + day profit lock | last 12 months trades report 376 recomputed 376
+CHECK OK  v1.9 + ensemble brain + day profit lock | last 12 months usd report 2379.0 recomputed 2379.0
+CHECK OK  v1.9 + ensemble brain + day profit lock | last 12 months pf report 1.45 recomputed 1.45
+CHECK OK  v1.9 + ensemble brain + day profit lock | last 12 months win report 0.316 recomputed 0.316
+CHECK OK  v1.9 + ensemble brain + day profit lock | last 12 months max_dd report 1496.0 recomputed 1496.0
+VERIFY PASS

@@ -252,6 +252,12 @@ def test_user_break_rules(tmp_path):   # rows 114-123 (17 Dec 2026 reels): one b
 
 
 
+def test_key_pattern_catches_prefixed_sk_keys():   # 22 Dec 2026 reel: anyone can search DevTools for "sk-"
+    for k in ["sk-or-v1-" + "0a" * 32, "sk-proj-" + "Ab1" * 10, "sk-ant-api03-" + "x9" * 15, "sk-" + "A1b2" * 6]:
+        assert e.KEY.search(f"const key = '{k}';"), k
+    for word in ["task-management-for-the-whole-team", "risk-assessment-for-the-whole-company", "ask-claude-to-review-everything"]:
+        assert not e.KEY.search(word), word
+
 def test_source_maps_rule(tmp_path):   # row 144 (22 Dec 2026 anti-clone reel): inline or Next.js production maps are debug output too
     rows = lambda server: {r[0].split(" (")[0]: r[1] for r in e.users_rows([], server)}
     for i, text in enumerate(["export default { build: { sourcemap: 'inline' } }", "module.exports = { productionBrowserSourceMaps: true }"]):

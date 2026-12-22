@@ -27,7 +27,12 @@ VERSIONS = {"v1.4": dict(start=START, days=REPLAY_DAYS, window="1 Nov - 10 Dec",
                          weights=V17_WEIGHTS, max_x=2.0)}
 #--- A500: v1.8 = v1.7 with EMT M5 off (Demo_v18_noemt_10K.set), so its yardstick is the v1.7 list without EMT M5.
 #    start: set to the server time of the v1.8 deploy when it goes on the demo (Akhil's yes); until then the daily check stays on v1.7.
-VERSIONS["v1.8"] = dict(VERSIONS["v1.7"], since="the v1.8 deploy", exclude=("EMT M5",))
+VERSIONS["v1.8"] = dict(VERSIONS["v1.7"], start=pd.Timestamp("2026-12-22 10:20:00"), since="22 Dec 1:50 PM IST",   # deploy run 51003474076, EA init 10:20:58 server
+                        exclude=("EMT M5",))
+#--- A519: v1.9 = v1.8 + the wild-gold skip (Donchian H1 and Pullback M15 skipped when D1 ATR14 / its 100-day median > 1.5),
+#    on the demo since 22 Dec 11:52 server (3:22 PM IST, deploy run 51021677093). The replay list has no ATR column, so the
+#    yardstick is v1.8's list; the skip removes few trades (v1.9 replay 4.52 vs 4.65 trades a day).
+VERSIONS["v1.9"] = dict(VERSIONS["v1.8"], start=pd.Timestamp("2026-12-22 11:52:00"), since="22 Dec 3:22 PM IST")
 TS = r"(?P<t>\d{4}\.\d{2}\.\d{2} \d{2}:\d{2}:\d{2})"
 PAT = {
     "open": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) (?P<side>BUY|SELL) (?:market|limit [\d.]+) lot=(?P<lot>[\d.]+).* ok=1"),

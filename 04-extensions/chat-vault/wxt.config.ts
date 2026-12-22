@@ -1,4 +1,5 @@
 import { defineConfig } from "wxt";
+import { BRAND } from "./lib/brand";
 import { HOSTS } from "./lib/hosts";
 
 // AI Chat Vault (working name). Permissions are the narrowest that do the job (Chrome Web Store policy, read 19 Dec 2026):
@@ -8,13 +9,13 @@ import { HOSTS } from "./lib/hosts";
 //  - kalpalabs.dpdns.org is OPTIONAL and asked only when the person restores a Pro payment (it gets a payment id, never a chat).
 export default defineConfig({
   manifest: {
-    name: "AI Chat Vault",
+    name: BRAND.name,
     description: "Save, search and export your AI chats from ChatGPT, Claude, Gemini and more, privately on your own computer.",
     permissions: ["storage", "unlimitedStorage", "sidePanel"],
     host_permissions: HOSTS.map((h) => `https://${h}/*`),
     optional_host_permissions: ["https://kalpalabs.dpdns.org/*"],
     side_panel: { default_path: "sidepanel.html" },
-    action: { default_title: "AI Chat Vault" },
+    action: { default_title: BRAND.name },
     commands: {
       "save-chat": { suggested_key: { default: "Alt+Shift+S" }, description: "Save the chat on this page" },
     },

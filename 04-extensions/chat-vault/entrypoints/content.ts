@@ -2,6 +2,7 @@
 // side panel) or, if they turned on auto-save for that site, a few seconds after the page stops changing.
 // It never calls the site's private APIs, never sends requests to the site, and never sends anything off this computer:
 // the chat goes straight to this extension's own storage.
+import { BRAND } from "../lib/brand";
 import { HOSTS } from "../lib/hosts";
 import { extract, type ExtractResult, siteFor } from "../lib/sites";
 import type { Settings } from "../lib/settings";
@@ -43,7 +44,7 @@ export default defineContentScript({
     }
 
     async function save(full: boolean, quiet: boolean) {
-      if (!settings.consent) { if (!quiet) toast("Open AI Chat Vault once to say yes, then save.", "warn"); return; }
+      if (!settings.consent) { if (!quiet) toast(`Open ${BRAND.name} once to say yes, then save.`, "warn"); return; }
       const r = full ? await readFull() : extract(document, location.href);
       if (!r.ok) {
         if (!quiet) toast(r.reason === "no-chat" ? "Open a chat first: this page isn't a saved chat yet." : "Couldn't read this chat. The site may have changed its page; we'll fix it soon.", "warn");
@@ -70,7 +71,7 @@ export default defineContentScript({
       .t{position:fixed;right:16px;bottom:136px;z-index:2147483000;max-width:320px;padding:10px 14px;border-radius:12px;background:#1D3A25;color:#F4EEDC;font:14px/1.4 system-ui,sans-serif;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
       .t.warn{background:#7A3F1E}
       @media (prefers-reduced-motion:reduce){button{transition:none}}
-    </style><button type="button" aria-label="Save this chat to AI Chat Vault"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Save</button>`;
+    </style><button type="button" aria-label="Save this chat to ${BRAND.name}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Save</button>`;
     const btn = root.querySelector("button") as HTMLButtonElement;
     let busy = false;
     btn.addEventListener("click", async () => {

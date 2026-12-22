@@ -1,4 +1,5 @@
 // Exports made on this computer: no server ever sees a chat (ChatGPT Exporter, a rival, makes its PDFs on its own server).
+import { BRAND } from "./brand";
 import { strToU8, zipSync } from "fflate";
 import { type Chat, type Folder, SITE_NAMES } from "./model";
 
@@ -23,7 +24,7 @@ export function chatToMarkdown(c: Chat, folder?: Folder | null): string {
     `updated: ${iso(c.updatedAt)}`,
     folder ? `folder: ${yamlStr(folder.name)}` : null,
     c.tags.length ? `tags: [${c.tags.map(yamlStr).join(", ")}]` : null,
-    "source: AI Chat Vault",
+    `source: ${BRAND.name}`,
     "---",
     "",
     `# ${c.title}`,
@@ -86,11 +87,11 @@ export function vaultZip(chats: Chat[], folders: Folder[]): Uint8Array {
   for (const c of chats) {
     const f = c.folderId ? byId.get(c.folderId) : null;
     const dir = f ? safeName(f.name) : "No folder";
-    let path = `AI Chat Vault/${dir}/${day(c.createdAt)} ${safeName(c.title)} (${SITE_NAMES[c.site]}).md`;
+    let path = `${BRAND.name}/${dir}/${day(c.createdAt)} ${safeName(c.title)} (${SITE_NAMES[c.site]}).md`;
     for (let n = 2; used.has(path.toLowerCase()); n++) path = path.replace(/( \d+)?\.md$/, ` ${n}.md`);
     used.add(path.toLowerCase());
     files[path] = strToU8(chatToMarkdown(c, f));
   }
-  files["AI Chat Vault/README.md"] = strToU8(`# AI Chat Vault export\n\nMade ${iso(Date.now())} on your own computer. ${chats.length} chats.\nEach file is Markdown with front-matter (title, site, url, dates, tags).\n`);
+  files[`${BRAND.name}/README.md`] = strToU8(`# ${BRAND.name} export\n\nMade ${iso(Date.now())} on your own computer. ${chats.length} chats.\nEach file is Markdown with front-matter (title, site, url, dates, tags).\n`);
   return zipSync(files, { level: 6 });
 }

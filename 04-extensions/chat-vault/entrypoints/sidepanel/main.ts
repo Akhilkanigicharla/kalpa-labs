@@ -1,4 +1,6 @@
 // The side panel: what's on this tab, one-tap save, a quick search and a way into the full vault.
+import { BRAND } from "../../lib/brand";
+document.title = BRAND.name;
 import "@fontsource/anek-latin/400.css";
 import "@fontsource/anek-latin/600.css";
 import "@fontsource/rozha-one/400.css";
@@ -36,7 +38,7 @@ async function render() {
   const [settings, chats, { tab, site }] = await Promise.all([getSettings(), allChats(), currentTab()]);
   const index = new VaultIndex(chats);
   main.replaceChildren();
-  main.append(h("h1", {}, "AI Chat Vault"));
+  main.append(h("h1", {}, BRAND.name));
 
   if (!settings.consent) {
     main.append(h("section", { class: "card stack" },

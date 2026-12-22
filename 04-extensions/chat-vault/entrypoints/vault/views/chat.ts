@@ -1,0 +1,77 @@
+// chat screen of the vault.
+import * as db from "../../../lib/db";
+import { type Chat, firstLine, SITE_NAMES, } from "../../../lib/model";
+import { chats, folders, isPro, reload, render, } from "../state";
+import { day, download, h, icon, main, plural, put, safely, siteBadge, STAR, toast, } from "../ui";
+import { chatToHtml, chatToJson, chatToMarkdown, mdToHtml, safeName } from "../../../lib/export";
+import { suggestTags } from "../../../lib/tags";
+
+// ---------- one chat
+export async function viewChat(arg: string) {
+  const [rawId, at] = arg.split("/");
+  const c = chats.find((x) => x.id === decodeURIComponent(rawId ?? ""));
+  if (!c) { main.append(h("div", { class: "card empty" }, h("h2", {}, "This chat isn't in your vault"), h("p", { class: "muted" }, "It may have been deleted. Deleted chats stay in the trash for 30 days; use Undo right after deleting."), h("a", { class: "btn", href: "#search" }, "Back to search"))); return; }
+  const title = h("h1", { contenteditable: "plaintext-only", spellcheck: "false", "aria-label": "Chat title (click to rename)" }, c.title);
+  title.addEventListener("blur", async () => { const t = (title.textContent ?? "").trim(); if (t && t !== c.title) { await db.updateChat(c.id, { title: t }); await reload(); toast("Renamed. Saved."); } });   // autosave
+  title.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); title.blur(); } });
+  const folderSel = h("select", { "aria-label": "Folder" }, h("option", { value: "" }, "No folder"), ...folders.map((f) => h("option", { value: f.id, selected: f.id === c.folderId }, f.name)));
+  folderSel.addEventListener("change", async () => { await db.updateChat(c.id, { folderId: folderSel.value || null }); await reload(); toast(folderSel.value ? `Moved to ${folderSel.selectedOptions[0]?.textContent}.` : "Removed from its folder."); });
+  const pin = h("button", { class: "btn small", type: "button", "aria-pressed": String(c.pinned) }, c.pinned ? "Unpin" : "Pin to top");
+  pin.addEventListener("click", async () => { await db.updateChat(c.id, { pinned: !c.pinned }); await reload(); render(); });
+  const tagInput = h("input", { type: "text", placeholder: "Add a tag and press Enter", "aria-label": "Add a tag", maxlength: "30", style: "max-width:220px" }) as HTMLInputElement;
+  tagInput.addEventListener("keydown", async (e) => {
+    if (e.key !== "Enter") return;
+    const t = tagInput.value.trim().toLowerCase().replace(/\s+/g, "-").slice(0, 30);
+    if (t && !c.tags.includes(t)) { await db.updateChat(c.id, { tags: [...c.tags, t] }); await reload(); render(); }
+  });
+  const tags = h("div", { class: "tags" }, ...c.tags.map((t) => h("button", { class: "tag", type: "button", title: "Remove tag", onclick: async () => { await db.updateChat(c.id, { tags: c.tags.filter((x) => x !== t) }); await reload(); render(); } }, `${t} ×`)));
+  if (isPro()) {
+    const sug = suggestTags(chats, 4).get(c.id) ?? [];
+    for (const s of sug) tags.append(h("button", { class: "tag suggest", type: "button", title: "Suggested from this chat: click to add", onclick: async () => { await db.updateChat(c.id, { tags: [...c.tags, s] }); await reload(); render(); } }, `+ ${s}`));
+  }
+  const exportRow = h("div", { class: "row" },
+    h("button", { class: "btn small", type: "button", onclick: () => download(`${safeName(c.title)}.md`, chatToMarkdown(c, folders.find((f) => f.id === c.folderId)), "text/markdown") }, "Markdown"),
+    h("button", { class: "btn small", type: "button", onclick: () => download(`${safeName(c.title)}.json`, chatToJson(c), "application/json") }, "JSON"),
+    h("button", { class: "btn small", type: "button", onclick: () => { const w = window.open(URL.createObjectURL(new Blob([chatToHtml(c)], { type: "text/html" }))); if (!w) toast("Your browser blocked the print page. Allow pop-ups for this extension.", { bad: true }); } }, "Print or PDF"),
+    c.url ? h("a", { class: "btn small", href: c.url, target: "_blank", rel: "noopener noreferrer" }, `Open in ${SITE_NAMES[c.site]}`) : null,
+    h("button", { class: "btn small danger", type: "button", onclick: async () => {
+      await db.trashChats([c.id]); await reload(); location.hash = "#chats";
+      toast(`Deleted "${firstLine(c.title, 40)}".`, { undo: async () => { await db.undoTrash([c.id]); await reload(); location.hash = `#chat/${encodeURIComponent(c.id)}`; } });
+    } }, "Delete"));
+  const msgs = c.messages.map((m, i) => {
+    const body = h("div", { class: "md" });
+    body.innerHTML = mdToHtml(m.text);   // mdToHtml escapes all text and allows only http(s) links (tests/core.test.ts)
+    for (const pre of body.querySelectorAll("pre")) {
+      const b = h("button", { class: "copy", type: "button" }, "Copy");
+      b.addEventListener("click", async () => { await navigator.clipboard.writeText(pre.textContent ?? ""); b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy"; }, 1500); });
+      pre.append(b);
+    }
+    const star = m.role === "assistant" ? h("button", { class: "icon-btn", type: "button", "aria-pressed": String(!!m.starred), "aria-label": m.starred ? "Unstar this answer" : "Star this answer" }, icon(STAR)) : null;
+    star?.addEventListener("click", async () => {
+      const on = star.getAttribute("aria-pressed") !== "true";
+      star.setAttribute("aria-pressed", String(on));   // optimistic (UX pattern 1); rolled back below if the save fails
+      const ok = await safely("star this answer", () => db.starMessage(c.id, m.key, on));
+      if (!ok) star.setAttribute("aria-pressed", String(!on)); else { await reload(); toast(on ? "Starred. Find it under Starred." : "Unstarred."); }
+    });
+    return h("article", { class: `msg ${m.role}`, id: `m${i}` }, h("header", {}, h("span", {}, m.role === "user" ? "You" : SITE_NAMES[c.site]), star), body);
+  });
+  put(
+    h("div", { class: "meta" }, siteBadge(c.site), h("span", {}, `Started ${day(c.createdAt)}`), h("span", {}, `Saved ${day(c.savedAt)}`), h("span", {}, plural(c.messages.length, "message"))),
+    title,
+    h("div", { class: "row", style: "margin:10px 0" }, folderSel, pin, tagInput),
+    tags,
+    h("div", { style: "margin:12px 0" }, exportRow),
+    outline(c),
+    ...msgs,
+  );
+  if (at) requestAnimationFrame(() => document.getElementById(`m${at}`)?.scrollIntoView({ block: "center" }));
+}
+
+/** Long chats get a list of the questions asked, each a jump to its place (idea: revivalstack/ai-chat-exporter, MIT). */
+export function outline(c: Chat): HTMLElement | null {
+  const qs = c.messages.map((m, i) => ({ m, i })).filter(({ m }) => m.role === "user");
+  if (qs.length < 4) return null;
+  return h("details", { class: "outline card" }, h("summary", {}, `Questions in this chat (${qs.length})`),
+    h("ol", {}, ...qs.map(({ m, i }) => h("li", {}, h("a", { href: `#chat/${encodeURIComponent(c.id)}/${i}` }, firstLine(m.text, 90))))));
+}
+

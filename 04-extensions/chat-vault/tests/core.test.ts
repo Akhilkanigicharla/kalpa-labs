@@ -13,7 +13,7 @@ import { suggestTags } from "../lib/tags";
 const NOW = Date.UTC(2026, 11, 19, 10, 0);   // Sat 19 Dec 2026
 const chat = (id: string, title: string, msgs: [string, string][], extra: Partial<Chat> = {}): Chat => ({
   id: `chatgpt:${id}`, site: "chatgpt", siteChatId: id, title, url: `https://chatgpt.com/c/${id}`, createdAt: NOW - 864e5, updatedAt: NOW - 864e5, savedAt: NOW,
-  source: "page", folderId: null, tags: [], pinned: false, messages: msgs.map(([q, a]) => [makeMsg("user", q), makeMsg("assistant", a)]).flat(), ...extra,
+  source: "page", folderId: null, tags: [], pinned: false, messages: msgs.flatMap(([q, a]) => [makeMsg("user", q), makeMsg("assistant", a)]), ...extra,
 });
 
 describe("messages", () => {

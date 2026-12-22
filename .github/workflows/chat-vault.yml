@@ -32,6 +32,9 @@ jobs:
       - run: node tests/e2e/vault.e2e.mjs
       - run: node tests/e2e/page.e2e.mjs
         if: always()
+      - name: Meaning-search model check (downloads the model on GitHub's machine)
+        if: always()
+        run: node tests/model-check.mjs
       - name: Push the screenshots to shots/chat-vault
         if: always()
         working-directory: ${{ runner.temp }}

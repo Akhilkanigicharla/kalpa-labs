@@ -22,6 +22,7 @@ svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .search input{width:100%;min-height:46px;padding:10px 70px 10px 16px;font:16px var(--f-body);color:var(--fg);background:var(--panel);border:1.5px solid var(--rule);border-radius:999px}
 .search input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
 .search .hint{position:absolute;right:14px;top:50%;transform:translateY(-50%)}
+.search input:not(:placeholder-shown)~.hint{display:none}
 
 /* layout */
 .shell{display:grid;grid-template-columns:220px 1fr;min-height:calc(100vh - 67px)}
@@ -140,8 +141,8 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   .search input{padding-right:16px}
   .shell{display:block}
   .side{position:fixed;inset:auto 0 0 0;top:auto;height:auto;z-index:6;flex-direction:row;justify-content:space-around;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:var(--panel);border-right:0;border-top:1px solid var(--rule);overflow-x:auto}
-  .side a{flex-direction:column;gap:2px;min-height:52px;min-width:48px;padding:4px 6px;font-size:11px}
-  .side a[data-nav="prompts"],.side a[data-nav="settings"],.folders{display:none}
+  .side a{flex-direction:column;gap:2px;min-height:52px;min-width:44px;flex:1;padding:4px 1px;font-size:10.5px}
+  .folders{display:none}
   main{padding:16px 14px 100px}
   .toast-host{bottom:84px}
   .list li{grid-template-columns:auto 1fr;}

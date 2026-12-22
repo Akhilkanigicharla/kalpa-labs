@@ -149,7 +149,9 @@ export class VaultIndex {
 
 /** A short piece of text around the first matching word, for result lists. */
 export function snippet(text: string, terms: string[], len = 180): string {
-  const flat = text.replace(/```[^\n]*\n/g, "").replace(/```/g, "").replace(/\s+/g, " ").trim();
+  // plain words for a result line: no code fences, bold/italic marks, inline code ticks, headings or list dashes
+  const flat = text.replace(/```[^\n]*\n/g, "").replace(/```/g, "").replace(/(\*\*|__)(?=\S)|(?<=\S)(\*\*|__)/g, "").replace(/`([^`\n]*)`/g, "$1")
+    .replace(/^\s{0,3}(#{1,6}\s+|[-*+]\s+|>\s?)/gm, "").replace(/\s+/g, " ").trim();
   const lower = flat.toLowerCase();
   let at = -1;
   for (const t of terms) { const k = lower.indexOf(t.toLowerCase()); if (k >= 0 && (at < 0 || k < at)) at = k; }

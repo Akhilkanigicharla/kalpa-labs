@@ -113,6 +113,9 @@ describe("search", () => {
     idx.remove("claude:b");
     expect(idx.search("golconda")).toHaveLength(0);
   });
+  it("snippets show plain words, not Markdown marks", () => {
+    expect(snippet("**Day 1**\n- Morning: `sorted()` and **lunch**\n## Notes", [])).toBe("Day 1 Morning: sorted() and lunch Notes");
+  });
   it("snippets centre on the match", () => {
     const s = snippet(`${"a ".repeat(200)}needle here ${"b ".repeat(200)}`, ["needle"], 60);
     expect(s).toContain("needle");

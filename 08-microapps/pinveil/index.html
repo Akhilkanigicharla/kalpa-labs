@@ -228,7 +228,7 @@ const emit = defineEmits([&quot;finished&quot;]);
   /&gt;
 &lt;/template&gt;</code></pre></div></div><div class="tabpanel" role="tabpanel" id="panel-node" aria-labelledby="tab-node" hidden><div class="code" data-lang="Node"><pre><code>// Node 18+ (built-in fetch), shown with Express. The secret key stays on this server.
 const API = &quot;https://kalpalabs.dpdns.org/pinveil/api/v1&quot;;
-const KEY = process.env.PINVEIL_SECRET_KEY; // sk_test_… while building, sk_live_… for customers
+const KEY = process.env.PINVEIL_SECRET_KEY; // pv_secret_test_… while building, pv_secret_live_… for customers
 
 async function pv(path, body) {
   const r = await fetch(API + path, {
@@ -282,7 +282,7 @@ def pin_finish():
     v = pv(&quot;/verify&quot;, {&quot;session&quot;: session[&quot;pin_session&quot;]})  # read once
     return {&quot;ok&quot;: v[&quot;result&quot;] == &quot;match&quot;, &quot;attempts_left&quot;: v[&quot;attempts_left&quot;]}</code></pre></div></div><div class="tabpanel" role="tabpanel" id="panel-wordpress" aria-labelledby="tab-wordpress" hidden><div class="code" data-lang="WordPress"><pre><code>&lt;?php
 // In a small plugin or your theme&#x27;s functions.php. Put the key in wp-config.php:
-// define(&#x27;PINVEIL_SECRET_KEY&#x27;, &#x27;sk_live_…&#x27;);
+// define(&#x27;PINVEIL_SECRET_KEY&#x27;, &#x27;pv_secret_live_…&#x27;);
 function pinveil_call($path, $body) {
   $r = wp_remote_post(&#x27;https://kalpalabs.dpdns.org/pinveil/api/v1&#x27; . $path, [
     &#x27;headers&#x27; =&gt; [&#x27;Authorization&#x27; =&gt; &#x27;Bearer &#x27; . PINVEIL_SECRET_KEY,
@@ -313,7 +313,7 @@ add_action(&#x27;rest_api_init&#x27;, function () {
     },
   ]);
 });</code></pre></div></div>
-      <p class="fine">The browser SDK (script tag, React, Vue) comes with PinVeil 2.0. Its npm package, @kalpalabs/pinveil, isn't published yet: until it is, <a href="docs/#sdk">download the files</a>. Node, Python and WordPress call the plain HTTPS API, so they need no PinVeil library. There's no WordPress plugin yet; the snippet above is the whole integration.</p>
+      <p class="fine">PinVeil 2.0 comes with a browser kit (script tag, React, Vue, Svelte), server kits for Node and Python, a WordPress plugin and an MCP server for coding assistants. They aren't on npm, PyPI or WordPress.org yet: until they are, <a href="docs/#sdk">download the browser files</a> or ask us for the others. Any language can call the plain HTTPS API without a kit.</p>
     </div>
   </section>
 

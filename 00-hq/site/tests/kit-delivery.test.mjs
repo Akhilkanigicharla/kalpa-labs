@@ -8,7 +8,7 @@ import { tellAkhil, cleanToken } from "../netlify/functions/_kits/alert.mjs";
 import { verifyPayment, payPage, signature } from "../netlify/functions/_kits/pay-core.mjs";
 
 const TOKEN = `1234567890:AA${"x".repeat(33)}`;   // BotFather shape, made up (low entropy so secret scanners stay quiet)
-const WSECRET = "whsec_test_value_1234", KSECRET = "test_secret_value_never_shown";
+const WSECRET = "pv_hook_test_value_1234", KSECRET = "test_secret_value_never_shown";
 const MAIL = "https://script.google.com/macros/s/AKfycbFakeDeploymentId_0123456789abcdef/exec";
 const LINK = "https://docs.google.com/spreadsheets/d/1FakeSheetId0123456789/copy";
 const BASE = { RAZORPAY_KEY_ID: "rzp_test_ABC123xyz", RAZORPAY_KEY_SECRET: KSECRET, RAZORPAY_WEBHOOK_SECRET: WSECRET,

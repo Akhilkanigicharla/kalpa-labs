@@ -62,13 +62,13 @@ test("add_to_project: preview writes nothing; apply writes only new files inside
   const prev = await c.call("pinveil_add_to_project", { folder: dir, framework: "react" });
   assert.equal(prev.json.applied, false);
   assert.match(prev.json.patch, /\+\+\+ b\/src\/components\/PinPad\.jsx/);
-  assert.match(prev.json.patch, /\+PINVEIL_SECRET_KEY=sk_test_your_key_here/);
+  assert.match(prev.json.patch, /\+PINVEIL_SECRET_KEY=pv_secret_test_your_key_here/);
   assert.ok(!existsSync(path.join(dir, "src/components/PinPad.jsx")), "preview wrote nothing");
   assert.equal(readFileSync(path.join(dir, ".env.example"), "utf8"), "OTHER=1\n");
   const done = await c.call("pinveil_add_to_project", { folder: dir, framework: "react", apply: true });
   assert.deepEqual(done.json.results.map((x) => x.status), ["created", "created", "appended"]);
   assert.match(readFileSync(path.join(dir, "pinveil/server.mjs"), "utf8"), /pv\.verify/);
-  assert.equal(readFileSync(path.join(dir, ".env.example"), "utf8"), "OTHER=1\nPINVEIL_SECRET_KEY=sk_test_your_key_here\n");
+  assert.equal(readFileSync(path.join(dir, ".env.example"), "utf8"), "OTHER=1\nPINVEIL_SECRET_KEY=pv_secret_test_your_key_here\n");
   // second run: never overwrites, nothing to append
   writeFileSync(path.join(dir, "src/components/PinPad.jsx"), "mine");
   const again = await c.call("pinveil_add_to_project", { folder: dir, framework: "react", apply: true });
@@ -97,7 +97,7 @@ test("test sessions: refuses a missing or live key; creates and verifies with a 
   const none = await connect({}, fake.fetch);
   assert.match((await none.call("pinveil_create_test_session", { user: "u1" })).text, /Set PINVEIL_SECRET_KEY/);
   await none.close();
-  const live = await connect({ PINVEIL_SECRET_KEY: "sk_live_realrealreal123", PINVEIL_API_BASE: API }, fake.fetch);
+  const live = await connect({ PINVEIL_SECRET_KEY: "pv_secret_live_FAKE_TEST_ONLY_0001", PINVEIL_API_BASE: API }, fake.fetch);
   const lr = await live.call("pinveil_create_test_session", { user: "u1", pin: "4071" });
   assert.ok(lr.error); assert.match(lr.text, /live key/);
   assert.ok((await live.call("pinveil_verify", { session: "ses_abcdefghijkl" })).error);
@@ -125,7 +125,7 @@ test("check_integration: finds the three mistakes and passes the shipped templat
   const bad = tmp();
   mkdirSync(path.join(bad, "src/components"), { recursive: true });
   writeFileSync(path.join(bad, "src/components/Pad.jsx"), `import { PinVeilPad } from "@kalpalabs/pinveil/react";
-const KEY = "sk_live_abcdefgh12345678";
+const KEY = "pv_secret_live_abcdefgh12345678";
 export default () => <PinVeilPad session={s} token={t} onDone={() => { setVerified(true); router.push("/account"); }} />;
 `);
   writeFileSync(path.join(bad, ".env.local"), "NEXT_PUBLIC_PINVEIL_SECRET_KEY=x\n");
@@ -133,7 +133,7 @@ export default () => <PinVeilPad session={s} token={t} onDone={() => { setVerifi
   const rules = r.json.findings.map((f) => f.rule).sort();
   assert.deepEqual(rules, ["missing-server-verify", "secret-key-in-client", "secret-key-in-public-env", "trusts-browser-done"]);
   assert.equal(r.json.ok, false);
-  assert.ok(!r.text.includes("sk_live_abcdefgh12345678"), "the key is masked in the report");
+  assert.ok(!r.text.includes("pv_secret_live_abcdefgh12345678"), "the key is masked in the report");
   const keyFinding = r.json.findings.find((f) => f.rule === "secret-key-in-client");
   assert.equal(keyFinding.file, "src/components/Pad.jsx");
   assert.equal(keyFinding.line, 2);

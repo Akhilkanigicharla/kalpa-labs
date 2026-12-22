@@ -8,10 +8,10 @@ Times are ISO 8601 UTC. IDs are base64url, 22-64 chars.
 ## Keys (per project, made in the dashboard)
 | Key | Prefix | Where it lives | Can call |
 |---|---|---|---|
-| Secret key | `sk_test_` / `sk_live_` | Business server only | accounts, sessions, verify, events |
-| Publishable key | `pk_test_` / `pk_live_` | Browser | nothing alone; identifies the project for CORS |
+| Secret key | `pv_secret_test_` / `pv_secret_live_` | Business server only | accounts, sessions, verify, events |
+| Publishable key | `pv_pub_test_` / `pv_pub_live_` | Browser | nothing alone; identifies the project for CORS |
 | Session token | (random) | Browser, one PIN entry | step, pad, tap, confirm |
-| Webhook secret | `whsec_` | Business server | verifying our webhooks |
+| Webhook secret | `pv_hook_` | Business server | verifying our webhooks |
 Keys are stored only as SHA-256 hashes and shown once. Test keys use the same server but data is separate and never billed.
 Browser routes answer CORS only for the project's allowed origins (exact `https://host[:port]`; `http://localhost:*` allowed for test keys).
 
@@ -34,7 +34,7 @@ Browser route errors: `410 expired` for a gone, finished, expired or wrong-token
 
 ## Public routes
 - `GET /health` -> `200 {"ok":true,"version":"2.0.0","checks":{"store":"ok","secret":"ok"}}`, or `503` with `"missing"`/`"error"` in a check. Never shows a secret or error text.
-- `POST /demo/enrol` `{"pin":"9731"}` -> `200 {"secret_key":"sk_test_..","user":"demo","mode":"test","expires_at":..}`: a throwaway test project for the public demo page, deleted after 1 hour; 20 per IP per hour.
+- `POST /demo/enrol` `{"pin":"9731"}` -> `200 {"secret_key":"pv_secret_test_..","user":"demo","mode":"test","expires_at":..}`: a throwaway test project for the public demo page, deleted after 1 hour; 20 per IP per hour.
 
 ## Dashboard routes (`/dash/*`, owner's browser, same origin)
 Passkey (WebAuthn) sign-in only. Session cookie `__Host-pv_dash`: HttpOnly, Secure, SameSite=Strict, 12 h. Every non-GET route needs header `X-PinVeil-CSRF: 1` (else `403 csrf_failed`). Signed out -> `401 signed_out`. A project the owner doesn't own -> `404 not_found`.
@@ -44,7 +44,7 @@ Passkey (WebAuthn) sign-in only. Session cookie `__Host-pv_dash`: HttpOnly, Secu
 - `GET /dash/projects`, `POST /dash/projects` `{"name"}` (`402 plan_limit` past the plan's projects), `GET|PATCH /dash/projects/{pid}` `{"name"}`.
 - `POST /dash/projects/{pid}/keys` `{"mode":"test"|"live"}` -> `201 {"secret_key","publishable_key",..}` shown once (`409` if that mode has keys); `POST /dash/projects/{pid}/keys/{mode}/roll` -> new secret key once, the old one stops at once; `DELETE /dash/projects/{pid}/keys/{mode}` -> `204`.
 - `PUT /dash/projects/{pid}/origins` `{"origins":["https://shop.example.com"]}` (exact https origins, up to 20).
-- `PUT /dash/projects/{pid}/webhook` `{"mode","url"}` (public https URL; `null` removes) -> the `whsec_` secret once when first set; `POST /dash/projects/{pid}/webhook/{mode}/roll`; `POST /dash/projects/{pid}/webhook/{mode}/test` -> `{"delivered","status","event"}` (sends a signed `webhook.test` event).
+- `PUT /dash/projects/{pid}/webhook` `{"mode","url"}` (public https URL; `null` removes) -> the `pv_hook_` secret once when first set; `POST /dash/projects/{pid}/webhook/{mode}/roll`; `POST /dash/projects/{pid}/webhook/{mode}/test` -> `{"delivered","status","event"}` (sends a signed `webhook.test` event).
 - `GET /dash/projects/{pid}/usage` -> this month + 6 before (`live`, `test`) and the plan limit; `GET /dash/projects/{pid}/events?mode=&limit=&starting_after=`.
 
 ## Webhooks

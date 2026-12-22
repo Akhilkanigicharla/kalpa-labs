@@ -453,7 +453,7 @@ test("eng 64: load, 600 orders and 600 verifies at once from 300 phones (Razorpa
 });
 
 // Razorpay webhook (eng 41/50/117, Payments case 2): off without the secret, signed, one line per payment, no full email.
-const WSECRET = "whsec_test_value_1234";
+const WSECRET = "pv_hook_test_value_1234";
 const WENV = { ...ENV, RAZORPAY_WEBHOOK_SECRET: WSECRET, OPS_ALERT_BOT_TOKEN: TOKEN, OPS_ALERT_CHAT_ID: "42" };
 const event = (over = {}, name = "order.paid") => ({ entity: "event", event: name, payload: {
   payment: { entity: { id: "pay_Test987654", order_id: "order_Test123456", amount: 19900, currency: "INR", status: "captured", email: "void@razorpay.com", ...over } },

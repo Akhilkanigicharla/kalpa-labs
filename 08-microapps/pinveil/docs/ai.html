@@ -49,9 +49,15 @@
       <p class="lead">How to let a coding assistant add PinVeil without handing it your keys.</p>
       
 <p>Coding assistants such as Claude Code, Cursor or Copilot can wire PinVeil into your app quickly if you give them the right context and a few hard rules.</p>
-<h2 id="mcp">Is there a PinVeil MCP server?</h2>
-<p>Not yet. PinVeil doesn't publish a Model Context Protocol server today, and we'd rather tell you that than point you at one that doesn't exist. If you'd use one, <a href="mailto:aakhiil51458@gmail.com?subject=PinVeil%20MCP">tell us what it should do</a>.</p>
-<p>You don't need one to build with PinVeil: the API is small, plain HTTPS, and fully described on these pages.</p>
+<h2 id="mcp">The PinVeil MCP server</h2>
+<p>PinVeil has a Model Context Protocol server, <code>@kalpalabs/pinveil-mcp</code>, that runs on your own computer. It isn't on the npm registry yet: <a href="mailto:aakhiil51458@gmail.com?subject=PinVeil%20MCP">ask us for the package</a> until it is. It gives your assistant five tools:</p>
+<ul>
+<li><code>pinveil_quickstart</code>: install lines and working code for HTML, React, Next.js, Vue, Svelte, Express, Flask and WordPress.</li>
+<li><code>pinveil_add_to_project</code>: shows the file changes for your framework first. It writes only when you pass <code>apply: true</code>, only inside the folder you name, and never overwrites a file.</li>
+<li><code>pinveil_create_test_session</code> and <code>pinveil_verify</code>: try a real session with a test key from <code>PINVEIL_SECRET_KEY</code>. Live keys are refused.</li>
+<li><code>pinveil_check_integration</code>: finds a secret key in browser code, a missing server-side verify, or code that trusts the browser's "done" event.</li>
+</ul>
+<p>Claude Code: <code>claude mcp add pinveil -e PINVEIL_SECRET_KEY=pv_secret_test_… -- npx @kalpalabs/pinveil-mcp</code>. Cursor and VS Code take the same command in their MCP settings.</p>
 
 <h2 id="context">Give your assistant the docs</h2>
 <ul>
@@ -66,7 +72,7 @@
 Read https://pinveil.netlify.app/llms.txt and the pages it links before writing code.
 
 Rules:
-- The secret key (sk_test_/sk_live_) is read from the PINVEIL_SECRET_KEY environment variable on the server.
+- The secret key (pv_secret_test_/pv_secret_live_) is read from the PINVEIL_SECRET_KEY environment variable on the server.
   Never put it in browser code, in git, or in this chat.
 - The server calls POST /accounts (once per user), POST /sessions (each time), POST /verify (after the pad says done).
 - The browser gets only session, token, mode and pair_url, and mounts the pad with PinVeil.mount().

@@ -18,7 +18,7 @@ class PinVeil_API {
 	 * @return bool
 	 */
 	public static function has_key() {
-		return (bool) preg_match( '/^sk_(test|live)_[A-Za-z0-9_-]{8,}$/', (string) get_option( 'pinveil_secret_key', '' ) );
+		return (bool) preg_match( '/^pv_secret_(test|live)_[A-Za-z0-9_-]{8,}$/', (string) get_option( 'pinveil_secret_key', '' ) );
 	}
 
 	/**

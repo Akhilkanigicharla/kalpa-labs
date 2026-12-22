@@ -10,7 +10,7 @@ import { _resetToken, value } from "../netlify/functions/_apps/paypal.mjs";
 
 const UK = "u".repeat(40);
 const PP = { PAYPAL_CLIENT_ID: "A".repeat(40), PAYPAL_CLIENT_SECRET: "S".repeat(40), APP_UNLOCK_SECRET: UK };
-const RZ = { RAZORPAY_KEY_ID: "rzp_test_abc123", RAZORPAY_KEY_SECRET: "s3cret", APP_UNLOCK_SECRET: UK, RAZORPAY_WEBHOOK_SECRET: "whsec_test_value_1234" };
+const RZ = { RAZORPAY_KEY_ID: "rzp_test_abc123", RAZORPAY_KEY_SECRET: "s3cret", APP_UNLOCK_SECRET: UK, RAZORPAY_WEBHOOK_SECRET: "pv_hook_test_value_1234" };
 const NOW = Date.UTC(2026, 11, 18, 6);
 let n = 0;
 const ip = () => `10.7.0.${++n}`;

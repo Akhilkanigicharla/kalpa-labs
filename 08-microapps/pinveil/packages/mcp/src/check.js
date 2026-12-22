@@ -8,7 +8,7 @@ const SKIP_DIRS = new Set(["node_modules", ".git", "dist", "build", ".next", ".n
 const EXT = /\.(m?[jt]sx?|cjs|vue|svelte|html?|php|py|astro|env(\..+)?)$/i;
 const MAX_FILES = 3000, MAX_BYTES = 512 * 1024;
 
-const SECRET = /\bsk_(live|test)_[A-Za-z0-9_-]{8,}/g;
+const SECRET = /\bpv_secret_(live|test)_[A-Za-z0-9_-]{8,}/g;
 const PUBLIC_ENV = /\b(NEXT_PUBLIC|VITE|REACT_APP|PUBLIC|NUXT_PUBLIC|EXPO_PUBLIC|GATSBY)_[A-Z0-9_]*PINVEIL[A-Z0-9_]*SECRET[A-Z0-9_]*|\b(NEXT_PUBLIC|VITE|REACT_APP|PUBLIC|NUXT_PUBLIC|EXPO_PUBLIC|GATSBY)_[A-Z0-9_]*SECRET[A-Z0-9_]*PINVEIL[A-Z0-9_]*/g;
 const USES_PAD = /PinVeil\.mount\s*\(|<PinVeilPad\b|from\s*["']@kalpalabs\/pinveil(\/(react|vue|svelte))?["']|usePinVeil\s*\(|<pin-veil-pad\b|use:pinveil\b|\[pinveil[\s\]]|class=["']pinveil-wp/;
 const SERVER_VERIFY = /\/verify\b|\bpv\.verify\s*\(|\.verify\s*\(\s*(session|s\.session|sid|ses)|PinVeil_API::verify|pinveil\/v1\/result|verify_webhook|\bpinveil_verified\b/;

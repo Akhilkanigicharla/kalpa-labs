@@ -56,7 +56,7 @@ test("fuzz: 3,000 malformed requests across every route get a 4xx in the error s
   for (let i = 0; i < 3000; i++) {
     if (i % 200 === 0) _reset();                                          // keep the per-IP limiter out of the way
     const [m, path] = pick(ROUTES(sid)), b = m === "GET" || m === "DELETE" ? {} : rawBody();
-    const headers = { ...(rnd() < 0.5 ? p.auth : rnd() < 0.5 ? { authorization: pick(["Bearer", "Bearer sk_live_" + encodeURIComponent(pick(ODD)), "Basic x", encodeURIComponent(pick(ODD))]) } : {}),
+    const headers = { ...(rnd() < 0.5 ? p.auth : rnd() < 0.5 ? { authorization: pick(["Bearer", "Bearer pv_secret_live_" + encodeURIComponent(pick(ODD)), "Basic x", encodeURIComponent(pick(ODD))]) } : {}),
       ...(path.startsWith("dash/") && rnd() < 0.8 ? { "x-pinveil-csrf": "1", cookie: "__Host-pv_dash=" + encodeURIComponent(pick(ODD)) + "; __Host-pv_chal=" + encodeURIComponent(pick(ODD)) } : {}) };
     let r;
     try { r = await call({ ...env, ip: freshIp() }, m, path, { ...b, headers }); }

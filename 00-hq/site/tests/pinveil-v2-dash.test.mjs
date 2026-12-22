@@ -173,7 +173,7 @@ test("keys: secret shown once, only hints afterwards, roll cuts the old key off,
   const env = env0(), { j } = await signUp(env), pid = await newProject(env, j);
   assert.equal((await dash(env, j, "POST", `projects/${pid}/keys`, { body: { mode: "prod" } })).data.error.code, "invalid_mode");
   const k = (await dash(env, j, "POST", `projects/${pid}/keys`, { body: { mode: "test" } })).data;
-  assert.match(k.secret_key, /^sk_test_[A-Za-z0-9_-]{43}$/); assert.match(k.publishable_key, /^pk_test_/);
+  assert.match(k.secret_key, /^pv_secret_test_[A-Za-z0-9_-]{43}$/); assert.match(k.publishable_key, /^pv_pub_test_/);
   assert.equal((await dash(env, j, "POST", `projects/${pid}/keys`, { body: { mode: "test" } })).status, 409);
   const shown = JSON.stringify((await dash(env, j, "GET", "projects/" + pid)).data) + JSON.stringify((await dash(env, j, "GET", "projects")).data);
   assert.ok(!shown.includes(k.secret_key) && !shown.includes(k.publishable_key));
@@ -189,7 +189,7 @@ test("keys: secret shown once, only hints afterwards, roll cuts the old key off,
   assert.equal((await dash(env, j, "DELETE", `projects/${pid}/keys/test`)).status, 204);
   assert.equal((await setPin(env, p2, "u", "4821")).status, 401);
   const live = (await dash(env, j, "POST", `projects/${pid}/keys`, { body: { mode: "live" } })).data;
-  assert.match(live.secret_key, /^sk_live_/);
+  assert.match(live.secret_key, /^pv_secret_live_/);
 });
 
 test("origins: exact https origins only; the preflight index follows the list", async () => {
@@ -215,7 +215,7 @@ test("webhook: public https only, secret shown once, signed test event, roll, re
   }
   assert.equal((await dash(env, j, "PUT", `projects/${pid}/webhook`, { body: { mode: "live", url: "https://hooks.example.com/pv" } })).data.error.code, "plan_feature");
   const set = (await dash(env, j, "PUT", `projects/${pid}/webhook`, { body: { mode: "test", url: "https://hooks.example.com/pv" } })).data;
-  assert.match(set.secret, /^whsec_/);
+  assert.match(set.secret, /^pv_hook_/);
   const again = (await dash(env, j, "PUT", `projects/${pid}/webhook`, { body: { mode: "test", url: "https://hooks.example.com/v2" } })).data;
   assert.equal(again.secret, undefined);                                    // changing the URL keeps the secret, and doesn't show it
   assert.ok(!JSON.stringify((await dash(env, j, "GET", "projects/" + pid)).data).includes(set.secret));

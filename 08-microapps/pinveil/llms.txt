@@ -2,7 +2,7 @@
 
 > PinVeil by Kalpa Labs is a server-checked PIN pad for screens people can watch: kiosks, shop counters, gym and door tablets, staff logins and web wallets. The server draws a fresh keypad picture for every tap, the browser sends back only the key position (0-9), and the business's own server reads the result once with POST /verify (match, no_match or locked). Three modes: Shuffle (new layout per tap), Earphones (a spoken number 1-9 is added to each digit) and Phone Veil (blank keys on the big screen; the customer's own phone shows the layout after a QR pairing with a 4-digit match code). Not for bank card PINs: it is not PCI PTS or MPoC certified.
 
-Key rules for anyone writing integration code: the secret key (sk_test_/sk_live_) is used only on the business's server; the browser gets only the session id and token from POST /sessions. API base: https://kalpalabs.dpdns.org/pinveil/api/v1. There is no PinVeil MCP server yet.
+Key rules for anyone writing integration code: the secret key (pv_secret_test_/pv_secret_live_) is used only on the business's server; the browser gets only the session id and token from POST /sessions. API base: https://kalpalabs.dpdns.org/pinveil/api/v1. An MCP server (@kalpalabs/pinveil-mcp) gives coding assistants quickstart, add-to-project, test-session, verify and integration-check tools; it isn't on npm yet.
 
 ## Docs
 - [Quickstart](https://pinveil.netlify.app/docs/): five steps from keys to a verified PIN, with Node code.

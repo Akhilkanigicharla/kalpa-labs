@@ -53,7 +53,7 @@ class ClientTests(unittest.TestCase):
         # key only ever in the Authorization header, never in repr
         method, path, headers = self.fake.requests[0]
         self.assertEqual(headers["Authorization"], "Bearer " + SECRET_KEY)
-        self.assertNotIn("sk_", repr(self.pv))
+        self.assertNotIn("pv_secret_", repr(self.pv))
 
     def test_typed_errors(self):
         with self.assertRaises(InvalidRequestError) as cm:
@@ -67,11 +67,11 @@ class ClientTests(unittest.TestCase):
             self.pv.sessions.create(user="u2")
         self.assertEqual(cm.exception.retry_after_s, 30)
         with self.assertRaises(AuthenticationError):
-            PinVeil("sk_test_wrongwrongwrong", api_base=self.url, max_retries=0).events.list()
+            PinVeil("pv_secret_test_wrongwrongwrong", api_base=self.url, max_retries=0).events.list()
 
     def test_argument_checks(self):
         with self.assertRaisesRegex(InvalidRequestError, "publishable"):
-            PinVeil("pk_test_abcdefgh")
+            PinVeil("pv_pub_test_abcdefgh")
         with self.assertRaisesRegex(InvalidRequestError, "https"):
             PinVeil(SECRET_KEY, api_base="http://evil.test/api")
         with self.assertRaisesRegex(InvalidRequestError, "user must be"):
@@ -108,7 +108,7 @@ class ClientTests(unittest.TestCase):
 
 
 class WebhookTests(unittest.TestCase):
-    secret = "whsec_test_0123456789abcdef"
+    secret = "pv_hook_test_0123456789abcdef"
     body = json.dumps({"id": "evt_1", "type": "pin.verified", "created": "2026-12-22T10:00:00Z",
                        "data": {"session": "ses_x", "user": "cust_42", "mode": "shuffle", "attempts_left": 5}})
     now = 1_800_000_000
@@ -126,7 +126,7 @@ class WebhookTests(unittest.TestCase):
         self.assertEqual(verify_webhook(self.body.encode(), h, self.secret, now=self.now + 300)["id"], "evt_1")
         self.assertEqual(PinVeil(SECRET_KEY).webhooks.verify(self.body, h, self.secret, now=self.now)["id"], "evt_1")
         self.assertEqual(self.code(self.body.replace("cust_42", "cust_43"), h, self.secret, now=self.now), "signature_mismatch")
-        self.assertEqual(self.code(self.body, h, "whsec_other", now=self.now), "signature_mismatch")
+        self.assertEqual(self.code(self.body, h, "pv_hook_other", now=self.now), "signature_mismatch")
         self.assertEqual(self.code(self.body, h, self.secret, now=self.now + 301), "timestamp_out_of_range")
         self.assertEqual(self.code(self.body, h, self.secret, now=self.now - 301), "timestamp_out_of_range")
         self.assertEqual(self.code(self.body, "v1=abc", self.secret, now=self.now), "bad_signature_header")
@@ -139,8 +139,8 @@ class WebhookTests(unittest.TestCase):
 
     def test_same_signature_as_node_reference(self):
         # the JS fake's signWebhook (packages/testing) uses HMAC-SHA256(whsec, t + "." + body) in hex
-        h = sign("{}", "whsec_x", 1)
-        self.assertEqual(h, "t=1,v1=" + hmac.new(b"whsec_x", b"1.{}", hashlib.sha256).hexdigest())
+        h = sign("{}", "pv_hook_x", 1)
+        self.assertEqual(h, "t=1,v1=" + hmac.new(b"pv_hook_x", b"1.{}", hashlib.sha256).hexdigest())
 
 
 if __name__ == "__main__":

@@ -25,8 +25,8 @@ function createFake(opts = {}) {
   const out = (status, body, headers = {}) => ({ status, body: body === null ? "" : JSON.stringify(body), headers: { "content-type": "application/json", "cache-control": "no-store", ...headers } });
   const err = (status, code, message, extra) => out(status, { error: { code, message }, ...(extra || {}) });
   const pub = (p) => ({ id: p.id, name: p.name, created: p.created, origins: p.origins,
-    keys: { test: p.keys.test ? { secret_key: "sk_test_…" + p.keys.test.slice(-4), publishable_key: "pk_test_…abcd", created: p.created } : null,
-            live: p.keys.live ? { secret_key: "sk_live_…" + p.keys.live.slice(-4), publishable_key: "pk_live_…abcd", created: p.created } : null },
+    keys: { test: p.keys.test ? { secret_key: "pv_secret_test_…" + p.keys.test.slice(-4), publishable_key: "pv_pub_test_…abcd", created: p.created } : null,
+            live: p.keys.live ? { secret_key: "pv_secret_live_…" + p.keys.live.slice(-4), publishable_key: "pv_pub_live_…abcd", created: p.created } : null },
     webhooks: { test: p.hooks.test ? { url: p.hooks.test } : null, live: p.hooks.live ? { url: p.hooks.live } : null } });
 
   function padSvg(lay) {
@@ -60,7 +60,7 @@ function createFake(opts = {}) {
     if (method === "POST" && route === "demo/enrol") {
       if (!/^\d{4,8}$/.test(b.pin || "")) return err(400, "invalid_pin", "Use 4 to 8 digits.");
       if (/^(\d)\1+$/.test(b.pin) || "0123456789012".includes(b.pin)) return err(400, "weak_pin", "That PIN is too easy to guess.");
-      const key = "sk_test_" + tok(); st.keys.set(key, { demo: true }); st.accounts.set("demo", { pin: b.pin, fails: 0 });
+      const key = "pv_secret_test_" + tok(); st.keys.set(key, { demo: true }); st.accounts.set("demo", { pin: b.pin, fails: 0 });
       return out(200, { secret_key: key, user: "demo", mode: "test", expires_at: iso(Date.now() + 3600e3) });
     }
     if (method === "POST" && route === "sessions") {
@@ -143,10 +143,10 @@ function createFake(opts = {}) {
     if (rest === "" && method === "PATCH") { p.name = b.name; return out(200, pub(p)); }
     if (rest === "keys" && method === "POST") {
       if (p.keys[b.mode]) return err(409, "keys_exist", "This project already has keys.");
-      p.keys[b.mode] = "sk_" + b.mode + "_" + tok(32);
-      return out(201, { mode: b.mode, secret_key: p.keys[b.mode], publishable_key: "pk_" + b.mode + "_" + tok(24), created: p.created, note: "Copy the secret key now. It won't be shown again." });
+      p.keys[b.mode] = "pv_secret_" + b.mode + "_" + tok(32);
+      return out(201, { mode: b.mode, secret_key: p.keys[b.mode], publishable_key: "pv_pub_" + b.mode + "_" + tok(24), created: p.created, note: "Copy the secret key now. It won't be shown again." });
     }
-    if (/^keys\/(test|live)\/roll$/.test(rest)) { const m = parts[3]; p.keys[m] = "sk_" + m + "_" + tok(32); return out(200, { mode: m, secret_key: p.keys[m], note: "The old secret key no longer works. Copy this one now." }); }
+    if (/^keys\/(test|live)\/roll$/.test(rest)) { const m = parts[3]; p.keys[m] = "pv_secret_" + m + "_" + tok(32); return out(200, { mode: m, secret_key: p.keys[m], note: "The old secret key no longer works. Copy this one now." }); }
     if (/^keys\/(test|live)$/.test(rest) && method === "DELETE") { delete p.keys[parts[3]]; return out(204, null); }
     if (rest === "origins" && method === "PUT") {
       if (!Array.isArray(b.origins) || b.origins.some((o) => { try { return new URL(o).origin !== o || !o.startsWith("https://"); } catch (e) { return true; } }))
@@ -156,10 +156,10 @@ function createFake(opts = {}) {
     if (rest === "webhook" && method === "PUT") {
       if (b.url !== null && b.mode === "live" && !PLANS[st.plan].webhooks) return err(402, "plan_feature", "The Free plan doesn't include webhooks.");
       const fresh = b.url && !p.hooks[b.mode]; if (b.url === null) delete p.hooks[b.mode]; else p.hooks[b.mode] = b.url;
-      return out(200, { mode: b.mode, url: b.url, ...(fresh ? { secret: "whsec_" + tok(32), note: "Copy the signing secret now. It won't be shown again." } : {}) });
+      return out(200, { mode: b.mode, url: b.url, ...(fresh ? { secret: "pv_hook_" + tok(32), note: "Copy the signing secret now. It won't be shown again." } : {}) });
     }
     if (/^webhook\/(test|live)\/test$/.test(rest)) return out(200, { delivered: true, status: 200, event: "evt_test" });
-    if (/^webhook\/(test|live)\/roll$/.test(rest)) return out(200, { mode: parts[3], secret: "whsec_" + tok(32), note: "The old signing secret no longer works." });
+    if (/^webhook\/(test|live)\/roll$/.test(rest)) return out(200, { mode: parts[3], secret: "pv_hook_" + tok(32), note: "The old signing secret no longer works." });
     if (rest === "usage") return out(200, { months: [{ month: "2026-12", live: 12, test: 40 }, { month: "2026-11", live: 0, test: 3 }], plan: st.plan, limit: PLANS[st.plan].monthly, used_this_month_all_projects: 12 });
     if (rest === "events") return out(200, { data: st.events, has_more: false });
     return err(404, "not_found", "Unknown dashboard route.");

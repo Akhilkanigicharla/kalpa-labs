@@ -7,7 +7,7 @@ of this plugin and are not GPL.
 
 ## Quickstart (5 lines)
 1. Copy the `pinveil` folder to `wp-content/plugins/` and activate **PinVeil**.
-2. Settings > PinVeil: paste your `sk_test_…` key (stored in wp_options, shown afterwards only as `sk_test_…abcd`).
+2. Settings > PinVeil: paste your `pv_secret_test_…` key (stored in wp_options, shown afterwards only as `pv_secret_test_…abcd`).
 3. Set each person's PIN from your own code: `PinVeil_API::request( 'POST', '/accounts', array( 'user' => 'wp_' . $id, 'pin' => $pin ) )`.
 4. Add `[pinveil mode="shuffle"]` (or the **PinVeil PIN pad** block) to a page for logged-in people.
 5. React to a match: `add_action( 'pinveil_verified', function ( $wp_user_id ) { /* unlock */ } );` or `pinveil_recently_verified( $id )`.
@@ -21,7 +21,7 @@ of this plugin and are not GPL.
 - When the pad finishes, the browser asks `POST /wp-json/pinveil/v1/result`; your server calls PinVeil's
   `/verify` with the secret key, checks the answer is for the same person and visitor, and only then fires
   `pinveil_verified` / `pinveil_result`. The browser learns only ok / not ok.
-- All output is escaped; options are sanitised (https only, `sk_` keys only); `uninstall.php` removes them.
+- All output is escaped; options are sanitised (https only, `pv_secret_` keys only); `uninstall.php` removes them.
 
 ## Shortcode
 `[pinveil user="current" mode="shuffle|shift|veil" redirect="/my-account/"]` (redirect must be on your site).

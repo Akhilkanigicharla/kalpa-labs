@@ -31,7 +31,7 @@ __all__ = [
 VERSION = "0.2.0"
 DEFAULT_API_BASE = "https://kalpalabs.dpdns.org/pinveil/api/v1"
 _USER = re.compile(r"^[A-Za-z0-9._@-]{1,64}$")
-_KEY = re.compile(r"^sk_(test|live)_[A-Za-z0-9_-]{8,}$")
+_KEY = re.compile(r"^pv_secret_(test|live)_[A-Za-z0-9_-]{8,}$")
 _SESSION = re.compile(r"^ses_[A-Za-z0-9_-]{8,64}$")
 _MODES = ("shuffle", "shift", "veil")
 
@@ -155,9 +155,9 @@ class PinVeil:
 
     def __init__(self, secret_key: str, api_base: str = DEFAULT_API_BASE, timeout: float = 10.0, max_retries: int = 2):
         if not isinstance(secret_key, str) or not _KEY.match(secret_key):
-            if isinstance(secret_key, str) and secret_key.startswith("pk_"):
-                raise _bad("That is a publishable key. Use the secret key (sk_...) on your server.", "bad_key")
-            raise _bad("Pass your secret key (sk_test_... or sk_live_...).", "bad_key")
+            if isinstance(secret_key, str) and secret_key.startswith("pv_pub_"):
+                raise _bad("That is a publishable key. Use the secret key (pv_secret_...) on your server.", "bad_key")
+            raise _bad("Pass your secret key (pv_secret_test_... or pv_secret_live_...).", "bad_key")
         base = str(api_base or DEFAULT_API_BASE).rstrip("/")
         u = urllib.parse.urlsplit(base)
         local = u.hostname in ("localhost", "127.0.0.1", "::1")
@@ -165,7 +165,7 @@ class PinVeil:
             raise _bad("api_base must use https (http only for localhost).", "bad_api_base")
         self.__key = secret_key
         self.api_base = base
-        self.livemode = secret_key.startswith("sk_live_")
+        self.livemode = secret_key.startswith("pv_secret_live_")
         self.timeout = timeout
         self.max_retries = max_retries
         self.accounts = _Accounts(self)
@@ -236,8 +236,8 @@ def verify_webhook(raw_body: Union[str, bytes], header: Optional[str], secret: s
     def fail(m: str, code: str) -> SignatureVerificationError:
         return SignatureVerificationError(m, code)
 
-    if not isinstance(secret, str) or not secret.startswith("whsec_"):
-        raise fail("Pass your whsec_... webhook secret.", "bad_secret")
+    if not isinstance(secret, str) or not secret.startswith("pv_hook_"):
+        raise fail("Pass your pv_hook_... webhook secret.", "bad_secret")
     if not isinstance(header, str) or not header or len(header) > 1024:
         raise fail("Missing PinVeil-Signature header.", "no_signature")
     if isinstance(raw_body, str):

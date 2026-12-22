@@ -11,7 +11,7 @@ import { dodoOn } from "../netlify/functions/_region/core.mjs";
 import region from "../netlify/functions/region.mjs";
 
 const UK = "u".repeat(40);
-const SECRET = "whsec_" + Buffer.from("k".repeat(32)).toString("base64");
+const SECRET = "pv_hook_" + Buffer.from("k".repeat(32)).toString("base64");
 const DD = { APP_DODO_ON: "yes", DODO_API_KEY: "dodo_test_" + "x".repeat(20), APP_UNLOCK_SECRET: UK, APP_DODO_WEBHOOK_SECRET: SECRET,
   APP_DODO_PRODUCT_PHOTO_INTL: "pdt_photo123", APP_DODO_PRODUCT_MAPSTORY_INTL: "pdt_map4567" };
 const PP = { PAYPAL_CLIENT_ID: "A".repeat(40), PAYPAL_CLIENT_SECRET: "S".repeat(40), APP_UNLOCK_SECRET: UK };
@@ -141,7 +141,7 @@ test("PayPal refuses EU, EEA and UK buyers (their VAT goes through Dodo)", async
 });
 
 function signed(body, { secret = SECRET, ts = Math.floor(NOW / 1000), id = "msg_1" } = {}) {
-  const key = Buffer.from(secret.replace(/^whsec_/, ""), "base64");
+  const key = Buffer.from(secret.replace(/^pv_hook_/, ""), "base64");
   const sig = createHmac("sha256", key).update(`${id}.${ts}.${body}`).digest("base64");
   return post("/apps/api/dodo-webhook", body, { "webhook-id": id, "webhook-timestamp": String(ts), "webhook-signature": `v1,${sig}` });
 }
@@ -150,7 +150,7 @@ test("webhook: signed sale is written down, a refund ends it, a bad signature or
   const pay = { payment_id: DID, status: "succeeded", total_amount: 599, currency: "EUR", product_cart: [{ product_id: "pdt_photo123", quantity: 1 }], metadata: { app: "kalpa-apps", item: "photo-intl" } };
   const sale = JSON.stringify({ type: "payment.succeeded", data: pay });
   assert.equal((await dodoAppWebhook(signed(sale), { env: { ...DD, APP_DODO_WEBHOOK_SECRET: "" }, now: NOW })).status, 503);
-  assert.equal((await dodoAppWebhook(signed(sale, { secret: "whsec_" + Buffer.from("z".repeat(32)).toString("base64") }), { env: DD, now: NOW })).status, 401);
+  assert.equal((await dodoAppWebhook(signed(sale, { secret: "pv_hook_" + Buffer.from("z".repeat(32)).toString("base64") }), { env: DD, now: NOW })).status, 401);
   assert.equal((await dodoAppWebhook(signed(sale, { ts: Math.floor(NOW / 1000) - 3600 }), { env: DD, now: NOW })).status, 401);   // replayed
   const ok = await dodoAppWebhook(signed(sale), { env: DD, now: NOW, fetchImpl: tg });
   assert.equal((await ok.json()).result, "sale");

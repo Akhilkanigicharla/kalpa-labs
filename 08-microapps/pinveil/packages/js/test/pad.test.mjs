@@ -255,7 +255,7 @@ test("network failure on a tap: nothing is retried, the entry starts over", asyn
 test("refuses secret keys and digit labels; checks apiBase", () => {
   const b = browser();
   const el = b.d.getElementById("pad");
-  assert.throws(() => b.w.PinVeil.mount(el, { session: "ses_x", token: "sk_live_abc" }), /secret key/);
+  assert.throws(() => b.w.PinVeil.mount(el, { session: "ses_x", token: "pv_secret_live_abc" }), /secret key/);
   assert.throws(() => b.w.PinVeil.mount(el, { session: "ses_x", token: "tok", labels: { title: "Enter 4 digits" } }), /must not contain digits/);
   assert.throws(() => b.w.PinVeil.mount(el, { session: "ses_x", token: "tok", apiBase: "http://evil.test/api" }), /https/);
   assert.throws(() => b.w.PinVeil.mount(el, { token: "tok" }), /session and token/);

@@ -51,12 +51,12 @@ function checkUser(user) {
 
 class PinVeil {
   /**
-   * @param {string} secretKey sk_test_… or sk_live_…, from your server's environment
+   * @param {string} secretKey pv_secret_test_… or pv_secret_live_…, from your server's environment
    * @param {{apiBase?: string, timeoutMs?: number, maxRetries?: number, fetch?: typeof fetch}} [options]
    */
   constructor(secretKey, options = {}) {
-    if (typeof secretKey !== "string" || !/^sk_(test|live)_[A-Za-z0-9_-]{8,}$/.test(secretKey)) {
-      throw bad(/^pk_/.test(String(secretKey)) ? "That is a publishable key. Use the secret key (sk_…) on your server." : "Pass your secret key (sk_test_… or sk_live_…).", "bad_key");
+    if (typeof secretKey !== "string" || !/^pv_secret_(test|live)_[A-Za-z0-9_-]{8,}$/.test(secretKey)) {
+      throw bad(/^pv_pub_/.test(String(secretKey)) ? "That is a publishable key. Use the secret key (pv_secret_…) on your server." : "Pass your secret key (pv_secret_test_… or pv_secret_live_…).", "bad_key");
     }
     if (typeof window !== "undefined" && typeof window.document !== "undefined") {
       throw bad("@kalpalabs/pinveil-node runs on your server only. A secret key must never reach a browser.", "browser_not_allowed");
@@ -69,7 +69,7 @@ class PinVeil {
     // keep the key off enumerable properties so it doesn't show up in logs or JSON.stringify
     Object.defineProperty(this, "_key", { value: secretKey, enumerable: false });
     this.apiBase = base;
-    this.livemode = secretKey.startsWith("sk_live_");
+    this.livemode = secretKey.startsWith("pv_secret_live_");
     this.timeoutMs = options.timeoutMs || 10000;
     this.maxRetries = options.maxRetries == null ? 2 : options.maxRetries;
     this._fetch = options.fetch || globalThis.fetch;
@@ -176,12 +176,12 @@ function backoff(attempt) { return Math.min(4000, 250 * 2 ** attempt) * (0.75 + 
  * Check a webhook's PinVeil-Signature header and return the parsed event.
  * @param {string|Buffer|Uint8Array} rawBody the exact bytes you received (not re-serialised JSON)
  * @param {string} header the PinVeil-Signature header: t=<unix>,v1=<hex>
- * @param {string} secret your whsec_… webhook secret
+ * @param {string} secret your pv_hook_… webhook secret
  * @param {number} [tolerance=300] seconds of clock difference allowed
  */
 function verifyWebhook(rawBody, header, secret, tolerance = 300, now = Math.floor(Date.now() / 1000)) {
   const fail = (m, code) => new SignatureVerificationError(m, { code });
-  if (typeof secret !== "string" || !secret.startsWith("whsec_")) throw fail("Pass your whsec_… webhook secret.", "bad_secret");
+  if (typeof secret !== "string" || !secret.startsWith("pv_hook_")) throw fail("Pass your pv_hook_… webhook secret.", "bad_secret");
   if (typeof header !== "string" || header.length > 1024) throw fail("Missing PinVeil-Signature header.", "no_signature");
   let body;
   if (typeof rawBody === "string") body = Buffer.from(rawBody, "utf8");

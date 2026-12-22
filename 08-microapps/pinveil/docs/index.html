@@ -54,8 +54,8 @@
 
 <h2 id="step-1">1. Make a project and test keys</h2>
 <p>Open the <a href="../dashboard/">dashboard</a> and create an account with a passkey: your face, fingerprint or device PIN. There is no password. Create a project, then press <strong>Create test keys</strong>.</p>
-<p>You get two keys. Copy the <strong>secret key</strong> (<code>sk_test_…</code>) into your server's environment now: it is shown once. The publishable key (<code>pk_test_…</code>) only names the project.</p>
-<div class="code" data-lang="Terminal"><pre><code>export PINVEIL_SECRET_KEY=&quot;sk_test_…&quot;   # never in the browser, never in git</code></pre></div>
+<p>You get two keys. Copy the <strong>secret key</strong> (<code>pv_secret_test_…</code>) into your server's environment now: it is shown once. The publishable key (<code>pv_pub_test_…</code>) only names the project.</p>
+<div class="code" data-lang="Terminal"><pre><code>export PINVEIL_SECRET_KEY=&quot;pv_secret_test_…&quot;   # never in the browser, never in git</code></pre></div>
 <p>Test keys already allow pages on <code>http://localhost</code> at any port. For anything else, add your site under <strong>Settings → Allowed websites</strong>, exactly like <code>https://shop.example.com</code>.</p>
 
 <h2 id="step-2">2. Set a PIN for a user</h2>
@@ -70,7 +70,7 @@
 <p>Each time the customer needs to type their PIN, your server starts a session and passes only <code>session</code>, <code>token</code>, <code>mode</code> and (for Phone Veil) <code>pair_url</code> to the page. A session lives 3 minutes.</p>
 <div class="code" data-lang="Node"><pre><code>// Node 18+ (built-in fetch), shown with Express. The secret key stays on this server.
 const API = &quot;https://kalpalabs.dpdns.org/pinveil/api/v1&quot;;
-const KEY = process.env.PINVEIL_SECRET_KEY; // sk_test_… while building, sk_live_… for customers
+const KEY = process.env.PINVEIL_SECRET_KEY; // pv_secret_test_… while building, pv_secret_live_… for customers
 
 async function pv(path, body) {
   const r = await fetch(API + path, {
@@ -143,7 +143,7 @@ app.post(&quot;/pin/finish&quot;, async (req, res) =&gt; {
 <li>Handle <code>423 locked</code> from POST /sessions: tell the customer to wait <code>retry_after_s</code> seconds or ask staff.</li>
 <li>Decide your fallback for people who can't use the pad (see <a href="accessibility">Accessibility</a>) and for when PinVeil is unreachable.</li>
 <li>Add a webhook if you want to hear about lockouts as they happen (Starter and Pro for live keys).</li>
-<li>Check that no secret key reaches the browser: the SDK refuses a value that starts with <code>sk_</code>.</li>
+<li>Check that no secret key reaches the browser: the SDK refuses a value that starts with <code>pv_secret_</code>.</li>
 </ul>
       <nav class="pager" aria-label="Previous and next page"><span></span><a href="concepts"><span>Next</span>Concepts</a></nav>
     </article>

@@ -40,7 +40,7 @@ export function mount(target, options) {
   if (!el || !el.appendChild) throw new PinVeilError("no_element", "PinVeil.mount: element not found.", 0);
   const o = Object.assign({ idleReminderMs: 10000, idleClearMs: 30000, pollMs: 1500, haptics: false, sound: false, leftHand: false, largeKeys: false }, options || {});
   if (!o.session || !o.token) throw new PinVeilError("missing_session", "PinVeil.mount needs the session and token your server got from POST /sessions.", 0);
-  if (/^sk_/.test(o.token) || /^sk_/.test(o.session)) throw new PinVeilError("secret_key_in_browser", "Never put a secret key in the browser. Pass the session token.", 0);
+  if (/^pv_secret_/.test(o.token) || /^pv_secret_/.test(o.session)) throw new PinVeilError("secret_key_in_browser", "Never put a secret key in the browser. Pass the session token.", 0);
   if (o.mode && MODES.indexOf(o.mode) < 0) throw new PinVeilError("bad_mode", "mode must be shuffle, shift or veil.", 0);
   const L = mergeLabels(o.labels);
   const api = createApi(o);

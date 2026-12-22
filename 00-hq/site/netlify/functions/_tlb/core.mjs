@@ -48,7 +48,7 @@ export async function verifyWebhook(secret, headers, body, now = Date.now()) {
   if (!secret || !id || !ts || !sigs || !/^\d{1,12}$/.test(ts)) return false;
   if (Math.abs(now / 1000 - Number(ts)) > TOLERANCE_S) return false;   // replayed or badly delayed
   let raw;
-  try { raw = Buffer.from(secret.replace(/^whsec_/, ""), "base64"); } catch { return false; }
+  try { raw = Buffer.from(secret.replace(/^pv_hook_/, ""), "base64"); } catch { return false; }
   if (!raw.length) return false;
   const key = await crypto.subtle.importKey("raw", raw, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const want = Buffer.from(await crypto.subtle.sign("HMAC", key, enc.encode(`${id}.${ts}.${body}`)));

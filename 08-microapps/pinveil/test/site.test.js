@@ -239,7 +239,7 @@ test("dashboard: empty state, first project, keys shown once behind a 'stored it
   assert.ok(!t.$("secDone").disabled);
   t.$("secDone").click();
   assert.strictEqual(t.$("secRows").textContent, "", "the secret is wiped from the page");
-  await until(() => /sk_test_…/.test(t.$("keysBox").textContent), "hint only after");
+  await until(() => /pv_secret_test_…/.test(t.$("keysBox").textContent), "hint only after");
   assert.ok(!t.$("keysBox").textContent.includes(t.fake.state.projects[0].keys.test), "the full key never shows again");
   // live keys, then revoke needs the project name typed
   [...t.$("keysBox").querySelectorAll("button")].find((b) => b.textContent === "Create live keys").click();
@@ -277,7 +277,7 @@ test("dashboard settings: origin rules explained inline, optimistic add, webhook
   forms[0].querySelector("input").value = "https://hooks.example.com/pinveil";
   forms[0].dispatchEvent(new t.w.Event("submit", { cancelable: true }));
   await until(() => t.$("dlgSecret").hasAttribute("open"), "signing secret");
-  assert.match(t.$("secRows").querySelector("input").value, /^whsec_/);
+  assert.match(t.$("secRows").querySelector("input").value, /^pv_hook_/);
   t.close();
 });
 

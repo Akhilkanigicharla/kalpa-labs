@@ -4,13 +4,13 @@
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 import { cas, fail, sha, tok, RX } from "./common.mjs";
 
-export const KEY_RX = /^Bearer ((sk)_(test|live)_[A-Za-z0-9_-]{43})$/;
+export const KEY_RX = /^Bearer ((pv_secret)_(test|live)_[A-Za-z0-9_-]{43})$/;
 export const MODES_KEY = new Set(["test", "live"]);
 export const envOf = (pid, mode) => pid + (mode === "live" ? ".l" : ".t");
 export const hint = (key) => key.slice(0, 8) + "…" + key.slice(-4);
 
 export function newKeys(mode) {
-  return { sk: `sk_${mode}_${tok(32)}`, pk: `pk_${mode}_${tok(24)}` };
+  return { sk: `pv_secret_${mode}_${tok(32)}`, pk: `pv_pub_${mode}_${tok(24)}` };
 }
 
 // Writes the two lookup records for a fresh key pair and returns what the project record keeps (hashes and hints only).
@@ -22,7 +22,7 @@ export async function storeKeys(store, pid, mode, keys, now, exp) {
   return { sk: sha(keys.sk), pk: sha(keys.pk), sk_hint: hint(keys.sk), pk_hint: hint(keys.pk), created: new Date(now).toISOString() };
 }
 
-// Business server auth: "Authorization: Bearer sk_test_…|sk_live_…" -> { project, mode, env }.
+// Business server auth: "Authorization: Bearer pv_secret_test_…|pv_secret_live_…" -> { project, mode, env }.
 export async function authSecret(req, store, now) {
   const m = KEY_RX.exec(req.headers.get("authorization") || "");
   const bad = () => fail(401, "unauthorized", "Missing or wrong secret key.");
@@ -98,6 +98,6 @@ export function unseal(key, box) {
   const d = createDecipheriv("aes-256-gcm", key, iv); d.setAuthTag(tag);
   return Buffer.concat([d.update(ct), d.final()]).toString("utf8");
 }
-export const newWhsec = () => "whsec_" + tok(32);
+export const newWhsec = () => "pv_hook_" + tok(32);
 
 export const validPid = (pid) => RX.PID.test(pid || "");

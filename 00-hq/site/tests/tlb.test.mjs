@@ -15,7 +15,7 @@ import { verifyLicence, publicJwk } from "../../../04-extensions/src/lib/licence
 const kp = await webcrypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, true, ["sign", "verify"]);
 const priv = await webcrypto.subtle.exportKey("jwk", kp.privateKey), pub = await webcrypto.subtle.exportKey("jwk", kp.publicKey);
 const SECRET_RAW = Buffer.from("test-only-webhook-secret-0123456789");
-const env = { DODO_ENV: "test", DODO_API_KEY: "test_key", DODO_WEBHOOK_SECRET: `whsec_${SECRET_RAW.toString("base64")}`, TLB_LICENCE_PRIVATE_JWK: JSON.stringify(priv), TLB_LICENCE_PUBLIC_KEY: `${pub.x}.${pub.y}`,
+const env = { DODO_ENV: "test", DODO_API_KEY: "test_key", DODO_WEBHOOK_SECRET: `pv_hook_${SECRET_RAW.toString("base64")}`, TLB_LICENCE_PRIVATE_JWK: JSON.stringify(priv), TLB_LICENCE_PUBLIC_KEY: `${pub.x}.${pub.y}`,
   TLB_PRODUCT_WEEK: "pdt_week", TLB_PRODUCT_MONTH: "pdt_month", TLB_PRODUCT_LIFETIME: "pdt_life", TLB_PRODUCT_WEEK_INR: "pdt_week_inr", TLB_PRODUCT_MONTH_INR: "pdt_month_inr", TLB_PRODUCT_LIFETIME_INR: "pdt_life_inr", TLB_PRODUCT_WEEK_EUR: "pdt_week_eur", TLB_PRODUCT_MONTH_EUR: "pdt_month_eur", TLB_PRODUCT_LIFETIME_EUR: "pdt_life_eur" };
 const S = settings(env); const PUB = publicJwk(env.TLB_LICENCE_PUBLIC_KEY);
 const NOW = Date.UTC(2026, 11, 17, 12);

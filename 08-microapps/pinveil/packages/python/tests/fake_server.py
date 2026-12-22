@@ -7,7 +7,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, unquote, urlsplit
 
-SECRET_KEY = "sk_test_fakekey_0123456789abcdef"
+SECRET_KEY = "pv_secret_test_fakekey_0123456789abcdef"
 
 
 class Fake:

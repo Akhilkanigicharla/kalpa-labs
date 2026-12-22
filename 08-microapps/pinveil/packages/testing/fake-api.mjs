@@ -8,7 +8,7 @@ const USER = /^[A-Za-z0-9._@-]{1,64}$/;
 const shuffle = () => { const a = [..."0123456789"]; for (let i = 9; i > 0; i--) { const j = randomBytes(1)[0] % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const weak = (pin) => /^(\d)\1+$/.test(pin) || "01234567890".includes(pin) || "98765432109".includes(pin);
 
-export function createFakeApi({ secretKey = "sk_test_fakekey_0123456789abcdef", merchant = "Test Shop", doneDelayMs = 0, origin = "https://api.test" } = {}) {
+export function createFakeApi({ secretKey = "pv_secret_test_fakekey_0123456789abcdef", merchant = "Test Shop", doneDelayMs = 0, origin = "https://api.test" } = {}) {
   const accounts = new Map(), sessions = new Map(), events = [];
   const calls = [];
   let evtN = 0;

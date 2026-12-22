@@ -489,7 +489,7 @@
         if (w && v === w.url) { err.textContent = "That's already the address."; return; }
         setBusy(save, true, "Saving…");
         D.setWebhook(p.id, mode, v).then(function (r) {
-          if (r.secret) showSecret({ title: (live ? "Live" : "Test") + " webhook signing secret", note: r.note, rows: [{ label: "Signing secret (whsec_)", value: r.secret }] });
+          if (r.secret) showSecret({ title: (live ? "Live" : "Test") + " webhook signing secret", note: r.note, rows: [{ label: "Signing secret (pv_hook_)", value: r.secret }] });
           else S.toast("Webhook address saved.");
           return refreshProject().then(drawHooks);
         }).catch(function (e2) { if (!guard(e2)) err.textContent = e2.message; }).then(function () { setBusy(save, false); });

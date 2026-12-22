@@ -46,7 +46,7 @@ test("accounts: weak PINs refused, bad users refused, set / delete / unlock", as
   assert.equal((await call(env, "DELETE", "accounts/cust_42", { headers: p.auth })).status, 204);
   assert.equal((await startSession(env, p, "cust_42")).status, 404);
   assert.equal((await call(env, "POST", "accounts", { body: { user: "a", pin: "4821" } })).status, 401);
-  assert.equal((await call(env, "POST", "accounts", { headers: { authorization: "Bearer sk_test_" + "A".repeat(43) }, body: { user: "a", pin: "4821" } })).status, 401);
+  assert.equal((await call(env, "POST", "accounts", { headers: { authorization: "Bearer pv_secret_test_" + "A".repeat(43) }, body: { user: "a", pin: "4821" } })).status, 401);
 });
 
 test("shuffle: a fresh layout every step, no digits outside the picture, the right PIN matches", async () => {
@@ -380,7 +380,7 @@ test("demo enrol: a throwaway test project that works for an hour, then its key 
   const env = makeEnv();
   assert.equal((await call(env, "POST", "demo/enrol", { body: { pin: "1111" } })).data.error.code, "weak_pin");
   const d = await call(env, "POST", "demo/enrol", { body: { pin: "9731" } });
-  assert.equal(d.status, 200); assert.match(d.data.secret_key, /^sk_test_/); assert.equal(d.data.user, "demo");
+  assert.equal(d.status, 200); assert.match(d.data.secret_key, /^pv_secret_test_/); assert.equal(d.data.user, "demo");
   assert.equal(Date.parse(d.data.expires_at), T0 + LIMITS.DEMO_MS);
   const p = { auth: { authorization: "Bearer " + d.data.secret_key } };
   const s = (await startSession(env, p, "demo", "veil")).data;

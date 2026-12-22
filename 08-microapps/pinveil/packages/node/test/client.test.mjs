@@ -44,7 +44,7 @@ test("full flow: set PIN, create session, browser taps, verify once, events", as
   assert.equal((await pv.accounts.unlock("cust_42")).fails, 0);
   assert.equal(await pv.accounts.delete("cust_42"), null);
   // the secret key is sent as a Bearer token only
-  assert.ok(!JSON.stringify(pv).includes("sk_"));
+  assert.ok(!JSON.stringify(pv).includes("pv_secret_"));
 });
 
 test("typed errors: weak PIN, unknown user, locked, bad key", async (t) => {
@@ -55,15 +55,15 @@ test("typed errors: weak PIN, unknown user, locked, bad key", async (t) => {
   fake.setPin("cust_9", "5308");
   fake.accounts.get("cust_9").fails = 10;
   await assert.rejects(pv.sessions.create({ user: "cust_9" }), (e) => e instanceof LockedError && e.status === 423 && e.retryAfterS === 0);
-  const wrong = new PinVeil("sk_test_wrongwrongwrong", { apiBase: srv.url, maxRetries: 0 });
+  const wrong = new PinVeil("pv_secret_test_wrongwrongwrong", { apiBase: srv.url, maxRetries: 0 });
   await assert.rejects(wrong.sessions.create({ user: "cust_9" }), AuthenticationError);
 });
 
 test("arguments are checked before anything is sent", () => {
-  assert.throws(() => new PinVeil("pk_test_abcdefgh"), /publishable key/);
+  assert.throws(() => new PinVeil("pv_pub_test_abcdefgh"), /publishable key/);
   assert.throws(() => new PinVeil(""), InvalidRequestError);
-  assert.throws(() => new PinVeil("sk_test_abcdefgh", { apiBase: "http://evil.test/api" }), /https/);
-  const pv = new PinVeil("sk_test_abcdefgh", { fetch: () => { throw new Error("must not be called"); } });
+  assert.throws(() => new PinVeil("pv_secret_test_abcdefgh", { apiBase: "http://evil.test/api" }), /https/);
+  const pv = new PinVeil("pv_secret_test_abcdefgh", { fetch: () => { throw new Error("must not be called"); } });
   assert.throws(() => pv.accounts.set("bad user!", "4071"), /user must be/);
   assert.throws(() => pv.accounts.set("u", 4071), /4-8 digits/);
   assert.throws(() => pv.sessions.create({ user: "u", mode: "loud" }), /mode/);
@@ -74,32 +74,32 @@ test("arguments are checked before anything is sent", () => {
 test("retries: 429 is retried with Retry-After; verify is never retried after a network error", async () => {
   let calls = 0;
   const flaky = async () => { calls++; if (calls === 1) return new Response(JSON.stringify({ error: { code: "rate_limited", message: "Slow down." } }), { status: 429, headers: { "retry-after": "0" } }); return new Response(JSON.stringify({ user: "u", length: 4 }), { status: 200 }); };
-  const pv = new PinVeil("sk_test_abcdefgh", { fetch: flaky });
+  const pv = new PinVeil("pv_secret_test_abcdefgh", { fetch: flaky });
   assert.deepEqual(await pv.accounts.set("u", "4071"), { user: "u", length: 4 });
   assert.equal(calls, 2);
   let n = 0;
-  const down = new PinVeil("sk_test_abcdefgh", { fetch: async () => { n++; throw new TypeError("fetch failed"); } });
+  const down = new PinVeil("pv_secret_test_abcdefgh", { fetch: async () => { n++; throw new TypeError("fetch failed"); } });
   await assert.rejects(down.verify("ses_abcdefghijkl"), (e) => e instanceof ConnectionError && e.code === "network");
   assert.equal(n, 1, "verify is read-once: not repeated");
   n = 0;
   await assert.rejects(down.events.list(), ConnectionError);
   assert.equal(n, 3, "GETs are retried twice");
-  const busy = new PinVeil("sk_test_abcdefgh", { maxRetries: 0, fetch: async () => new Response("{}", { status: 429 }) });
+  const busy = new PinVeil("pv_secret_test_abcdefgh", { maxRetries: 0, fetch: async () => new Response("{}", { status: 429 }) });
   await assert.rejects(busy.events.list(), RateLimitError);
 });
 
 test("webhooks: good signature passes; tampered, old, wrong secret and malformed headers fail", () => {
-  const whsec = "whsec_test_0123456789abcdef";
+  const whsec = "pv_hook_test_0123456789abcdef";
   const body = JSON.stringify({ id: "evt_1", type: "pin.verified", created: "2026-12-22T10:00:00Z", data: { session: "ses_x", user: "cust_42", mode: "shuffle", attempts_left: 5 } });
   const now = 1_800_000_000;
   const header = signWebhook(body, whsec, now);
   assert.equal(verifyWebhook(body, header, whsec, 300, now).type, "pin.verified");
   assert.equal(verifyWebhook(Buffer.from(body), header, whsec, 300, now + 299).id, "evt_1", "Buffer body, inside tolerance");
-  const pv = new PinVeil("sk_test_abcdefgh");
+  const pv = new PinVeil("pv_secret_test_abcdefgh");
   assert.equal(pv.webhooks.verify(body, header, whsec, 300, now).id, "evt_1");
   const code = (fn) => { try { fn(); } catch (e) { assert.ok(e instanceof SignatureVerificationError); return e.code; } return "passed"; };
   assert.equal(code(() => verifyWebhook(body.replace("cust_42", "cust_43"), header, whsec, 300, now)), "signature_mismatch");
-  assert.equal(code(() => verifyWebhook(body, header, "whsec_other", 300, now)), "signature_mismatch");
+  assert.equal(code(() => verifyWebhook(body, header, "pv_hook_other", 300, now)), "signature_mismatch");
   assert.equal(code(() => verifyWebhook(body, header, whsec, 300, now + 301)), "timestamp_out_of_range");
   assert.equal(code(() => verifyWebhook(body, "v1=abc", whsec, 300, now)), "bad_signature_header");
   assert.equal(code(() => verifyWebhook(body, undefined, whsec)), "no_signature");

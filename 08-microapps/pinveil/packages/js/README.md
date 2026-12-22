@@ -13,7 +13,7 @@ result with `POST /verify`. Contract: `../../spec/API.md`.
 </script>
 ```
 `session` and `token` come from your server (`POST /sessions` with your secret key). `onDone` carries no
-result: your server calls `POST /verify` and decides. Never put a `sk_` key in the browser (mount refuses it).
+result: your server calls `POST /verify` and decides. Never put a `pv_secret_` key in the browser (mount refuses it).
 
 ## Install
 Not published to npm yet. Build it here: `npm ci && npm run build` gives `dist/pinveil.min.js` (global

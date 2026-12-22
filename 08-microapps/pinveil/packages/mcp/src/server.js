@@ -15,9 +15,9 @@ const problem = (message) => ({ isError: true, content: [{ type: "text", text: m
 /** The test key from the environment; live keys are refused so an agent can never touch real customers. */
 function testKey(env) {
   const k = env.PINVEIL_SECRET_KEY;
-  if (!k) return { error: "Set PINVEIL_SECRET_KEY to a sk_test_… key in this MCP server's environment (see README)." };
-  if (/^sk_live_/.test(k)) return { error: "PINVEIL_SECRET_KEY is a live key. This tool works with test keys (sk_test_…) only." };
-  if (!/^sk_test_[A-Za-z0-9_-]{8,}$/.test(k)) return { error: "PINVEIL_SECRET_KEY must be a sk_test_… key." };
+  if (!k) return { error: "Set PINVEIL_SECRET_KEY to a pv_secret_test_… key in this MCP server's environment (see README)." };
+  if (/^pv_secret_live_/.test(k)) return { error: "PINVEIL_SECRET_KEY is a live key. This tool works with test keys (pv_secret_test_…) only." };
+  if (!/^pv_secret_test_[A-Za-z0-9_-]{8,}$/.test(k)) return { error: "PINVEIL_SECRET_KEY must be a pv_secret_test_… key." };
   return { key: k };
 }
 function apiBase(env) {
@@ -97,7 +97,7 @@ export function createServer({ env = process.env, fetch: fetchImpl = globalThis.
 
   server.registerTool("pinveil_create_test_session", {
     title: "Create a PinVeil test session",
-    description: "Uses the sk_test_ key from PINVEIL_SECRET_KEY (live keys are refused). Optionally sets a test PIN for the user first, then starts a session and returns session, token and pair_url for the browser.",
+    description: "Uses the pv_secret_test_ key from PINVEIL_SECRET_KEY (live keys are refused). Optionally sets a test PIN for the user first, then starts a session and returns session, token and pair_url for the browser.",
     inputSchema: {
       user: z.string().regex(/^[A-Za-z0-9._@-]{1,64}$/).default("test_user").describe("Test user id"),
       mode: z.enum(["shuffle", "shift", "veil"]).default("shuffle"),
@@ -116,7 +116,7 @@ export function createServer({ env = process.env, fetch: fetchImpl = globalThis.
 
   server.registerTool("pinveil_verify", {
     title: "Verify a PinVeil test session",
-    description: "Reads the result of a finished test session (once), with the sk_test_ key from PINVEIL_SECRET_KEY. Live keys are refused.",
+    description: "Reads the result of a finished test session (once), with the pv_secret_test_ key from PINVEIL_SECRET_KEY. Live keys are refused.",
     inputSchema: { session: z.string().regex(/^ses_[A-Za-z0-9_-]{8,64}$/) },
     annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: true },
   }, async ({ session }) => {

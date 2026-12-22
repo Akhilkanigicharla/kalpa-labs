@@ -27,7 +27,7 @@ function pinveil_register_settings() {
 }
 
 /**
- * Keep the saved key when the field is left empty; accept only sk_test_/sk_live_ keys.
+ * Keep the saved key when the field is left empty; accept only pv_secret_test_/pv_secret_live_ keys.
  *
  * @param mixed $value Submitted value.
  * @return string
@@ -38,8 +38,8 @@ function pinveil_sanitize_key( $value ) {
 	if ( '' === $value ) {
 		return $old;
 	}
-	if ( ! preg_match( '/^sk_(test|live)_[A-Za-z0-9_-]{8,200}$/', $value ) ) {
-		add_settings_error( 'pinveil_secret_key', 'pinveil_bad_key', __( 'That is not a PinVeil secret key (it starts with sk_test_ or sk_live_). The old key was kept.', 'pinveil' ) );
+	if ( ! preg_match( '/^pv_secret_(test|live)_[A-Za-z0-9_-]{8,200}$/', $value ) ) {
+		add_settings_error( 'pinveil_secret_key', 'pinveil_bad_key', __( 'That is not a PinVeil secret key (it starts with pv_secret_test_ or pv_secret_live_). The old key was kept.', 'pinveil' ) );
 		return $old;
 	}
 	return $value;
@@ -57,13 +57,13 @@ function pinveil_sanitize_https( $value ) {
 }
 
 /**
- * Show a saved key as sk_live_…wxyz.
+ * Show a saved key as pv_secret_live_…wxyz.
  *
  * @param string $key Secret key.
  * @return string
  */
 function pinveil_mask_key( $key ) {
-	if ( ! preg_match( '/^(sk_(?:test|live)_)/', $key, $m ) ) {
+	if ( ! preg_match( '/^(pv_secret_(?:test|live)_)/', $key, $m ) ) {
 		return '';
 	}
 	return $m[1] . '…' . substr( $key, -4 );
@@ -91,10 +91,10 @@ function pinveil_settings_page() {
 						<p class="description">
 							<?php
 							if ( $key ) {
-								/* translators: %s: masked key such as sk_live_…wxyz */
+								/* translators: %s: masked key such as pv_secret_live_…wxyz */
 								echo esc_html( sprintf( __( 'Saved: %s. Leave empty to keep it.', 'pinveil' ), pinveil_mask_key( $key ) ) );
 							} else {
-								esc_html_e( 'Paste the sk_test_ or sk_live_ key from your PinVeil dashboard.', 'pinveil' );
+								esc_html_e( 'Paste the pv_secret_test_ or pv_secret_live_ key from your PinVeil dashboard.', 'pinveil' );
 							}
 							?>
 						</p>

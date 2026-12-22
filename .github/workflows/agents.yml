@@ -108,11 +108,17 @@ jobs:
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}  # A529: free tier, last fallback (empty until Akhil adds it)
         run: python3 00-hq/agents/closer.py --max-judge 12
       - run: python3 00-hq/agents/review_queue.py
+      - name: Agents improve their own rules (A529, atlas-gic loop; add-only, kept or reverted on the pass rate)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+        run: python3 00-hq/agents/autoresearch.py --write --reflect || echo "autoresearch skipped this run"
       - name: Save the closed drafts and the ranked queue
         run: |
           git config user.name "kalpa-agents"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
-          git add 00-hq/tasks 00-hq/agents/memory 00-hq/agents/usage 00-hq/knowledge/REVIEW-QUEUE.md || true
+          git add 00-hq/tasks 00-hq/agents/memory 00-hq/agents/usage 00-hq/knowledge/REVIEW-QUEUE.md 00-hq/agents/autoresearch-ledger.json || true
           git diff --cached --quiet && exit 0
           git commit -q -m "agents(editor): close drafts + review queue $(date -u +%FT%TZ)"
           for _ in 1 2 3 4 5; do

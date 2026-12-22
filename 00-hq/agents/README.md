@@ -46,6 +46,22 @@ python3 -m pytest -q 00-hq/agents/test_autoresearch.py      # 19 tests
 2. In the hourly workflow, after the runner jobs, run `python3 00-hq/agents/autoresearch.py --write` once and commit the ledger.
 3. Watch `log` for a week; to undo, delete step 2 and the line from step 1 (the ledger keeps the history).
 
+### A529 (22 Dec 2026): the loop now runs by itself, with reflection
+Akhil, 22 Dec: agents that "auto update themselves based on tasks" (the atlas-gic reel, 11 Nov, Tauhid IQ). Until today step 2 was
+never done, so the ledger had no entries. Now the agents workflow's editor job runs `autoresearch.py --write --reflect` after every
+agents run and commits the ledger. Every feature of the video's system, mapped:
+| atlas-gic feature | Kalpa |
+|---|---|
+| prompts are the weights, one targeted change to the worst agent | one added line on the worst agent's prompt (on top of its SKILL.md and SOP) |
+| a real metric | the checker's pass rate over the agent's last 10 attempts |
+| 5-iteration test, keep or revert | judged after 5 new attempts: kept if the pass rate beat the baseline, else reverted; 14 days with none = reverted |
+| Darwinian weights 0.3-2.5, ×1.05 / ×0.95 daily | same, once a day |
+| new specialist when the same gap shows 3+ times in 5 days | `gap` entry in the ledger log (report only: a new agent is Akhil's call) |
+| extinction after 20+ days at the floor | `retire_candidate` entry (report only) |
+| change written by a model | `--reflect`: a free model reads the agent's own fix notes and writes the line; it still passes `check_line()` (no weakening, links, PASS or skip words) and the keep/revert test; no key = fixed themes |
+Safety stays as above: add-only, KALPA RULES and approval gates can't be edited, every step in the append-only `log`.
+Tests: `python3 -m pytest -q 00-hq/agents/test_autoresearch.py` (21).
+
 ## Always-on work (A446)
 `feeder.py` runs before each world's queue in `agents.yml` (twice an hour) and adds that day's recurring tasks from
 `recurring.json` (posts, tips, FAQs, goldfish reviews, Chief of Staff top 3). Ids `R-<world>-<key>-<YYYYMMDD>`, once per day,

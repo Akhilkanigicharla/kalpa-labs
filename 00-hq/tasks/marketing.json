@@ -5643,18 +5643,17 @@
    "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
    "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
   ],
-  "updated": "2026-12-22T01:51:07Z",
+  "updated": "2026-12-22T02:20:48Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
+   "accuracy": 3,
    "usefulness": 4,
-   "complete": 3,
+   "complete": 4,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- The task asks for a \"Carousel script\" (plural slides), but the draft only covers POST 1. Add slides for POST 2 and POST 3 to be complete.\n- The caption \"Check POST 1...\" is an internal instruction, not a public caption. Rewrite it as a user-facing summary or remove it.\n- Ensure the final output clearly distinguishes between the three separate carousel posts or combines them logically, as the current draft implies a single 5-slide carousel for just one post.",
-  "last_error": "no model answered"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Add an UNVERIFIED label (or remove) for the slide stating “Low contrast prints make QR codes fail,” as this claim isn’t verified in the repo."
  },
  {
   "id": "M-tips-b8-2026w52-reel",
@@ -5705,7 +5704,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-tips-b8-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-22T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "image",
@@ -5723,7 +5722,17 @@
    "00-hq/knowledge/marketing/cards/M-tips-b8-2026w52.md",
    "00-hq/knowledge/M-tips-b8-2026w52-copy.md",
    "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
-  ]
+  ],
+  "updated": "2026-12-22T02:21:36Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-image.md"
  },
  {
   "id": "M-tips-b8-2026w52-telugu",

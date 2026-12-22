@@ -75,5 +75,13 @@ try {
   check(!!after && after.windows === 2 && after.tabs === 5, `save-and-close kept both windows (${after?.windows} windows, ${after?.tabs} tabs; it used to keep 1)`);
   const trash = await viaPage({ type: "trash-list" });
   check(trash.ok === false || (trash.sessions ?? []).some((s) => /before/.test(s.name ?? "")), "the copy from before is in Recently deleted");
+
+  console.log("day 4: one question about how it's going");
+  await sw.evaluate(() => chrome.storage.local.set({ installedAt: Date.now() - 4 * 864e5, insights: "no" }));
+  await pop.bringToFront(); await pop.reload(); await pop.waitForSelector("#list:not([aria-busy])"); await pop.waitForTimeout(500);
+  check(await pop.isVisible("#checkin"), "after 3 days the popup asks once: is it doing what you need?");
+  const fb = ctx.waitForEvent("page", { timeout: 5000 }).catch(() => null); await pop.click("#checkin-no"); const fp = await fb;
+  check(!!fp && /feedback\.html/.test(fp.url()), "'Not really' opens the feedback form");
+  await pop.reload(); await pop.waitForTimeout(500); check(!(await pop.isVisible("#checkin")), "and it is never asked again");
 } finally { await ctx.close(); server.close(); }
 console.log(failed ? "NEW USER FAILED" : "NEW USER PASSED"); process.exit(failed ? 1 : 0);

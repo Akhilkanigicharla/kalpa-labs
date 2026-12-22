@@ -284,4 +284,5 @@ export const PL: Listed = {
 845: "Włączone. Dodaj regułę poniżej.", 846: "Wyłączone: nowe karty zostają tam, gdzie się otworzą.", 847: "Reguła dodana. Nowe karty z tych witryn trafią do grupy.", 848: "Reguła dodana.",
 849: "Nadaj grupie nazwę.", 850: "Dodaj co najmniej jedną witrynę dla „$1”, np. github.com.", 851: "Limit reguł to $1.", 852: "Usuń regułę $1", 853: "np. github.com, *.atlassian.net, docs.google.com/document",
 854: "Zamknięte okno", 855: "Więcej narzędzi", 856: "Zapisano i zamknięto. Twoje karty są na górze listy poniżej.", 857: "Otwórz ponownie", 
+858: "Czy Tab Lifeboat robi to, czego potrzebujesz?", 859: "Jedno kliknięcie powie nam, co poprawić.", 860: "Tak", 861: "Nie bardzo", 
 };

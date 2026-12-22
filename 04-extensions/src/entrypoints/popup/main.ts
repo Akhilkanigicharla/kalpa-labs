@@ -1,4 +1,4 @@
-import { daysLeft } from "../../lib/feedback";
+import { daysLeft, shouldCheckIn } from "../../lib/feedback";
 import type { ProState } from "../../lib/pay";
 import { type GroupColor, restorable } from "../../lib/model";
 import type { ShareGroup } from "../../lib/share";
@@ -92,6 +92,9 @@ async function status() {
   const r = await send<{ lastSnapshot: number | null; lastFileAt: number | null; sessions: number; stale: number | null; banner: BannerInfo | null; planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; installedAt: number | null }>({ type: "status" }); if (!r.ok) return;
   const quiet = quietStart(r.installedAt);   // v2.7 review: no asks or reminders in the first 3 days
   $("insights").hidden = quiet || r.insights !== null || r.sessions < 1;   // ask once the person has used it, not on first sight
+  // v2.7 review: one "is it doing what you need?" after the first 3 days, so we learn why people stop
+  const { checkinDone } = await browser.storage.local.get("checkinDone");
+  $("checkin").hidden = !shouldCheckIn({ installedAt: r.installedAt, done: checkinDone === true, otherAsk: !$("insights").hidden || !$("rate").hidden });
   const left = daysLeft(r.trialEnds);
   $("trial").hidden = r.planKind === "pro" ? true : quiet || (r.planKind !== "trial" && !r.trialEnds);
   $("trial").textContent = r.planKind === "trial" ? `Pro trial · ${left} day${left === 1 ? "" : "s"} left · See what's included` : "Your Pro trial has ended · See Pro";
@@ -305,3 +308,7 @@ void focusShow();
   void browser.storage.local.get("toolsOpen").then(({ toolsOpen }) => { if (toolsOpen === true) d.open = true; }).catch(() => {});
   d.addEventListener("toggle", () => { void browser.storage.local.set({ toolsOpen: d.open }).catch(() => {}); });
 }
+
+// v2.7 review: the one-time check-in. "Not really" opens the feedback form; either answer hides it for good.
+for (const [btn, no] of [["checkin-yes", false], ["checkin-no", true]] as const)
+  $(btn).addEventListener("click", () => { $("checkin").hidden = true; void browser.storage.local.set({ checkinDone: true }).catch(() => {}); if (no) feedback("other"); });

@@ -262,4 +262,13 @@ describe("v2.7 review fixes", () => {
     const now = 100 * 864e5;
     expect(quietStart(now - 864e5, now)).toBe(true); expect(quietStart(now - 4 * 864e5, now)).toBe(false); expect(quietStart(null, now)).toBe(false);
   });
+  it("one check-in after 3 days, once, never on top of another question", async () => {
+    const { shouldCheckIn } = await import("../lib/feedback");
+    const now = 100 * 864e5, old = now - 4 * 864e5;
+    expect(shouldCheckIn({ installedAt: now - 864e5, done: false, otherAsk: false }, now)).toBe(false);
+    expect(shouldCheckIn({ installedAt: old, done: false, otherAsk: false }, now)).toBe(true);
+    expect(shouldCheckIn({ installedAt: old, done: true, otherAsk: false }, now)).toBe(false);
+    expect(shouldCheckIn({ installedAt: old, done: false, otherAsk: true }, now)).toBe(false);
+    expect(shouldCheckIn({ installedAt: null, done: false, otherAsk: false }, now)).toBe(false);
+  });
 });

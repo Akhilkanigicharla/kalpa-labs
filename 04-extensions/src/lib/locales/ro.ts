@@ -697,4 +697,8 @@ export const RO: Dict = {
   "More tools": "Mai multe unelte",
   "Saved and closed. Your tabs are at the top of the list below.": "Salvate și închise. Filele tale sunt sus în lista de mai jos.",
   "Reopen them": "Redeschide-le",
+  "Is Tab Lifeboat doing what you need?": "Face Tab Lifeboat ce ai nevoie?",
+  "One tap tells us what to fix.": "O atingere ne spune ce să reparăm.",
+  "Yes": "Da",
+  "Not really": "Nu chiar",
 };

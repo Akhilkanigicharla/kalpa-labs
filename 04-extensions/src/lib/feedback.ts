@@ -56,3 +56,11 @@ export function monthlySaving(week: string, month: string): number {
   const w = n(week), m = n(month);
   return w > 0 && m > 0 ? Math.max(0, Math.round((1 - m / ((w * 52) / 12)) * 100)) : 0;
 }
+
+/** v2.7 review: nobody had told us why they stopped (no uninstall answers, no feedback). So once, after the first 3 quiet
+ *  days, the popup asks one question: "Is Tab Lifeboat doing what you need?" "Not really" opens the feedback form.
+ *  Never while another question is on screen, never twice. */
+export const CHECKIN_AFTER_DAYS = 3;
+export function shouldCheckIn(s: { installedAt: number | null; done: boolean; otherAsk: boolean }, now = Date.now()): boolean {
+  return !s.done && !s.otherAsk && s.installedAt !== null && now - s.installedAt >= CHECKIN_AFTER_DAYS * 864e5;
+}

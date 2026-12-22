@@ -426,4 +426,5 @@ export const FR: Listed = {
   852: "Supprimer la règle $1",
   853: "p. ex. github.com, *.atlassian.net, docs.google.com/document",
 854: "Fenêtre fermée", 855: "Plus d'outils", 856: "Enregistrés et fermés. Vos onglets sont en haut de la liste ci-dessous.", 857: "Les rouvrir", 
+858: "Tab Lifeboat fait-il ce dont vous avez besoin ?", 859: "Un clic nous dit quoi corriger.", 860: "Oui", 861: "Pas vraiment", 
 };

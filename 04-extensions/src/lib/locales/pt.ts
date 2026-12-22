@@ -426,4 +426,5 @@ export const PT: Listed = {
   852: "Remover a regra $1",
   853: "ex.: github.com, *.atlassian.net, docs.google.com/document",
 854: "Janela fechada", 855: "Mais ferramentas", 856: "Salvas e fechadas. Suas guias estão no topo da lista abaixo.", 857: "Reabrir", 
+858: "O Tab Lifeboat faz o que você precisa?", 859: "Um toque nos diz o que corrigir.", 860: "Sim", 861: "Não muito", 
 };

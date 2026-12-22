@@ -150,6 +150,8 @@ def rupees(n):
     return f"₹{n}"
 
 
+# CCPA dark-pattern guidelines 2023 (drip pricing) + launch-exposure row 10: say the shown price is the whole price.
+FULL_PRICE = "The price shown is the full price: no extra charges at checkout."
 BY_MAIL = "After you pay, the kit comes to the email you give on the payment page within 24 hours."  # Akhil, 10 Dec 2026: kits go out by email
 AGE_LINE = "I am 18 or older, or I am the parent or guardian buying for a student under 18."
 
@@ -307,9 +309,13 @@ def copy_fonts(out):
         shutil.copy((SHOP_FONTS if (SHOP_FONTS / f).exists() else KALPA_FONTS) / f, out / "fonts" / f)
 
 
+# Keyboard users jump past the top bar (launch-exposure row 15, 22 Dec 2026).
+SKIP_CSS = ".skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:8px}"
+
+
 def page(path, title, desc, body, ld, base):
     url = base + "/" + path.removesuffix("index.html")
-    style = "\n" + font_css(base) + E.TOKENS.read_text(encoding="utf-8") + CSS
+    style = "\n" + font_css(base) + E.TOKENS.read_text(encoding="utf-8") + CSS + SKIP_CSS
     sha = "'sha256-" + base64.b64encode(hashlib.sha256(style.encode("utf-8")).digest()).decode() + "'"
     csp = (f"default-src 'none'; style-src {sha} 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'")
     rel = "../" * path.count("/")   # relative, so the page finds the shop's own copy wherever the shop is served
@@ -325,9 +331,10 @@ def page(path, title, desc, body, ld, base):
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ldj}</script>
 <style>{style}</style>{_tap(rel)}</head><body>
-{body}
+<a class="skip" href="#main">Skip to content</a>
+{body.replace('<main class="wrap">', '<main id="main" class="wrap">', 1)}
 <footer><div class="wrap"><p class="help"><b>Questions, or a problem with your kit or payment?</b> Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
-<nav class="flinks" aria-label="More"><a href="{_pre(base)}/">All exam kits</a><a href="{_pre(base)}/notes/">Free notes</a><a href="{_h(_origin(base))}/privacy#kits">Privacy</a></nav>
+<nav class="flinks" aria-label="More"><a href="{_pre(base)}/">All exam kits</a><a href="{_pre(base)}/notes/">Free notes</a><a href="{_h(_origin(base))}/privacy#kits">Privacy</a><a href="{_h(_origin(base))}/terms">Terms</a><a href="{_h(_origin(base))}/refunds">Refunds</a><a href="{_h(_origin(base))}/cookies">Cookies</a></nav>
 <p class="note">Kalpa Labs, Hyderabad · Udyam {UDYAM}. Not an official product of any exam body; dates come only from official sites.
 No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.
 Under 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:
@@ -375,14 +382,14 @@ def kit_page(d, base):
 <section class="card offer" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This kit</h2><p class="m">One payment, no expiry</p>{t('once')}</div>
 <p class="price">{rupees(p['kit'])}</p></div>
 {ticks(["Daily study planner in your phone calendar", "Tracker: tick topics, see % done", "Exam-date alerts"], "ticks sm")}
-{buy}<p class="note">No subscription. {BY_MAIL}</p></section>
+{buy}<p class="note">No subscription. {BY_MAIL} {FULL_PRICE}</p></section>
 {nlink}
 <h2>What you get</h2>{ticks([
     f"<b>Study planner:</b> a daily plan of {d['plan']['topics_per_day']} topics, with revisions on days {', '.join(map(str, d['plan']['revision_days']))}, in your phone calendar.{t('plan')}",
     f"<b>Tracker:</b> a Google Sheet copy plus a phone page; tick topics and see % done per subject.{t('track')}",
     f"<b>Exam-date alerts:</b> {alerts} ({CFG.get('dates_note', {}).get(d['id']) or (f'{conf} official dates so far; {_h(d['body'])} can still change them' if conf else 'no official date is out yet')}). We add or update a date when {_h(d['body'])} publishes it.{t('alert')}"])}
 <section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">Every kit in the shop, one payment.</p></div>
-<p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}<p class="note">{BY_MAIL}</p></section>
+<p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}<p class="note">{BY_MAIL} {FULL_PRICE}</p></section>
 <h2>Mock tests: use the free ones</h2><p class="prose">Mock-test passes stop working when they expire. We do not sell mock tests. Take free mocks wherever you like and log your scores in the kit's mock sheet.{t('mock')}</p>
 <ul class="links">{mock_html}<li><a href="{_h(d['official_site'])}" rel="noopener" target="_blank"><span>Official site</span>{OUT}</a></li></ul>
 <p class="note">The syllabus PDF comes from {_h(d['body'])}. {_h(CFG.get('papers_note', {}).get(d['id'], ''))} Kalpa is not linked to any mock-test company.</p>
@@ -418,7 +425,7 @@ def home_page(ds, base):
 <h2 class="first">Pick your exam</h2><ul class="list">{rows}</ul>
 <p class="prose">Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a reminder when the official date is out. Pair it with any free mock test.</p>
 <a class="more" href="{pre}/notes/">Free memory notes for {len({v[0] for v in _NOTES[1].EXAMS.values()} if _notes_ids() else ())} exams{CHEV}</a>
-<h2 id="buy">Prices</h2><p class="prose"><b>One kit: {rupees(p['kit'])}.</b> One payment, no expiry. {BY_MAIL}</p>
+<h2 id="buy">Prices</h2><p class="prose"><b>One kit: {rupees(p['kit'])}.</b> One payment, no expiry. {BY_MAIL} {FULL_PRICE}</p>
 <section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h3 id="bundle-h">All kits bundle</h3><p class="m">Every kit in the shop, one payment.</p></div>
 <p class="price">{rupees(p['bundle'])}</p></div>{pay('bundle', 'Buy the bundle', base=base)}</section>
 <h3>Institutes</h3><p>{rupees(p['institute'])} a copy, at least {p['institute_min']} copies.</p>{pay_more('institute', 'Order for an institute')}
@@ -453,7 +460,7 @@ def tax_page(base):
 <section class="card offer" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This planner</h2><p class="m">One payment, no expiry</p></div>
 <p class="price">{rupees(p['kit'])}</p></div>
 {ticks(["Old vs new regime, side by side", "HRA, SIP goal and home-loan tabs", "A self-check tab with 3 worked salaries"], "ticks sm")}
-{pay('kit', 'Buy the tax planner', TAX_ID, base)}<p class="note">No subscription. {BY_MAIL}</p></section>
+{pay('kit', 'Buy the tax planner', TAX_ID, base)}<p class="note">No subscription. {BY_MAIL} {FULL_PRICE}</p></section>
 <h2>What you get</h2><p class="prose">A Google Sheet you copy to your own Drive. Type your salary and the deductions you really have, and it shows both regimes side by side for tax year 2026-27.</p>
 {ticks(["<b>Old vs new regime:</b> slabs, the rebate up to ₹12 lakh with marginal relief, standard deduction and 4% cess, with the caps applied for you.",
         "<b>HRA:</b> your exemption, with the 50% limit for Delhi, Mumbai, Chennai, Kolkata, Bengaluru, Hyderabad, Pune and Ahmedabad.",
@@ -461,7 +468,7 @@ def tax_page(base):
         "<b>Home loan:</b> EMI, and how much an extra monthly payment saves.",
         "<b>Self-check tab:</b> 3 worked salaries run through the same formulas; all must say PASS."])}
 <section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">Every kit in the shop, one payment.</p></div>
-<p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}<p class="note">{BY_MAIL}</p></section>
+<p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}<p class="note">{BY_MAIL} {FULL_PRICE}</p></section>
 <h2>Rules it follows</h2><p class="prose">Income-tax Act 2025 and Income-tax Rules 2026, re-checked on 10 Dec 2026 against incometaxindia.gov.in. For salaried residents.
 Above ₹50 lakh the sheet warns you, because it does not add surcharge.</p>
 <p class="note">A calculator, not tax, investment or legal advice. Check big decisions with a chartered accountant.</p>

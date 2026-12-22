@@ -65,6 +65,9 @@ jobs:
         run: python3 00-hq/tools/eng_check.py | tee -a "$GITHUB_STEP_SUMMARY"
       - name: eng_check world ids b1–b7 (A328)
         run: python3 00-hq/tools/test_eng_check.py
+      - name: Launch-exposure 20 (Akhil's reel, 19 Dec 2026; legal pages, consent, dark patterns, alt text, address, licences)
+        shell: bash
+        run: python3 00-hq/tools/launch20.py --md | tee -a "$GITHUB_STEP_SUMMARY" && python3 00-hq/tools/test_launch20.py
       - name: Security headers of every site (A266; reads the Deals pages built above)
         run: python3 00-hq/site/test_headers.py
       - name: Home, 404 and privacy static checks (17 Dec 2026 site audit; incl. the app.js?v= cache-bust, no browser needed)

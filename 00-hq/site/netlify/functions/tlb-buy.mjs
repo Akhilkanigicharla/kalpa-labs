@@ -1,7 +1,8 @@
 // GET /tlb/buy?bill=week|month|lifetime : makes a Dodo checkout session for Tab Lifeboat Pro and sends the buyer there.
-// Rate limit: 20 a minute per visitor. Until Akhil sets the DODO_* and TLB_* settings it answers 503 and nothing is sold.
+// Input cap: a link whose .length > 2000 gets 414; bill and cur are allow-listed (KINDS, CURS). Rate limit: 20 a minute per visitor. Until Akhil sets the DODO_* and TLB_* settings it answers 503 and nothing is sold.
 import { checkoutBody, CURS, KINDS, limited, logLine, okCheckoutUrl, settings } from "./_tlb/core.mjs";
 export async function buy(req, { env = process.env, ip, fetchFn = fetch } = {}) {
+  if (req.url.length > 2000) return page("That link is too long", "Open Tab Lifeboat, go to Pro and choose your plan again.", 414);
   const s = settings(env);
   const q = new URL(req.url).searchParams; const bill = q.get("bill") || "";
   const cur = CURS.includes(q.get("cur") || "") ? q.get("cur") : "usd";   // the currency the extension showed; its own product, its own price

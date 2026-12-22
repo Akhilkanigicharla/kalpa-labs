@@ -5781,7 +5781,7 @@
   "kind": "hindi",
   "title": "Hindi versions of the 3 posts: M-tips-b8-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write the Hindi posts in the exact POST HI format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-22T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "hindi",
@@ -5798,6 +5798,16 @@
   "read": [
    "00-hq/knowledge/M-tips-b8-2026w52-copy.md",
    "00-hq/knowledge/M-tips-b8-2026w52-brief.md"
-  ]
+  ],
+  "updated": "2026-12-22T03:20:35Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-hindi.md"
  }
 ]

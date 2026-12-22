@@ -534,14 +534,17 @@ function viewPro() {
 // ---------- theme, keyboard, boot
 function applyTheme() { if (settings.theme === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", settings.theme); }
 document.getElementById("searchForm")!.addEventListener("submit", (e) => { e.preventDefault(); if (location.hash === "#search") render(); else location.hash = "#search"; });
-qInput.addEventListener("input", () => { clearTimeout(searchTimer); searchTimer = window.setTimeout(() => { if (route().name !== "search") location.hash = "#search"; else render(); }, 250); });   // debounced
+qInput.addEventListener("input", () => {   // debounced; only jumps to results while the person is still in the search box
+  clearTimeout(searchTimer);
+  searchTimer = window.setTimeout(() => { if (route().name === "search") render(); else if (document.activeElement === qInput) location.hash = "#search"; }, 250);
+});
 document.addEventListener("keydown", (e) => {
   const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName) || (e.target as HTMLElement).isContentEditable;
   if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) { e.preventDefault(); qInput.focus(); qInput.select(); }
   else if (e.key === "?" && !typing) (document.getElementById("help") as HTMLDialogElement).showModal();
   else if (e.key === "Escape" && document.activeElement === qInput && qInput.value) { qInput.value = ""; render(); }
 });
-window.addEventListener("hashchange", () => void render());
+window.addEventListener("hashchange", () => { if (route().name !== "search") clearTimeout(searchTimer); void render(); });   // a result clicked mid-typing stays open
 window.addEventListener("unhandledrejection", () => toast("Something went wrong. Your vault is safe. Try again.", { bad: true }));
 browser.storage.onChanged.addListener((_c, area) => { if (area === "local") void getSettings().then((s) => { settings = s; }); });
 

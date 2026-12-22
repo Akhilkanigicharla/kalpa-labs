@@ -6,7 +6,7 @@
   var pad = $("pad"), msg = $("msg"), note = $("modeNote"), ears = $("ears"), earsBox = $("earsBox");
   var phoneBox = $("phoneBox"), phoneLink = $("phoneLink"), again = $("again"), restart = $("restart");
   var stepSet = $("stepSet"), stepUnlock = $("stepUnlock"), title = $("padTitle");
-  var record = null, fails = 0, timer = null, stopPhone = null, mode = "shuffle";
+  var record = null, fails = 0, timer = null, stopPhone = null, mode = "shuffle", sender = null, pairGen = 0;
   var NOTES = {
     shuffle: "The numbers jump to new places after every tap. A camera that sees only your hand learns nothing.",
     shift: "Put your earphones in. Before each tap you hear a number. Add it to your digit and tap the last digit of the answer (7 + 5 = 12, so tap 2).",
@@ -36,9 +36,28 @@
     earsBox.classList.toggle("hidden", m !== "shift" || !record);
     phoneBox.classList.toggle("hidden", m !== "veil" || !record);
     if (stopPhone) { stopPhone(); stopPhone = null; }
-    if (m === "veil" && record) stopPhone = window.PinVeilPhone($("phone"), id);
+    if (m === "veil" && record) { stopPhone = window.PinVeilPhone($("phone"), id); pairPhone(); } else { sender = null; pairGen++; }
     if (m === "shift" && record) pad.lock(!ears.checked);
     camera();
+  }
+
+  // Cross-device Phone Veil: a fresh encrypted pairing every time Phone Veil is chosen (see src/relay.js).
+  function pairPhone() {
+    var gen = ++pairGen, box = $("pairQr"), pm = $("pairMsg");
+    box.textContent = ""; pm.textContent = ""; pm.className = "msg"; sender = null;
+    window.PinVeilRelay.create().then(function (pair) {
+      if (gen !== pairGen) return;
+      var link = pair.link(new URL("phone", location.href).href);
+      var R = window.KalpaRender, doc = new DOMParser().parseFromString(R.svg(R.matrix(link, "M")), "image/svg+xml");
+      box.appendChild(document.importNode(doc.documentElement, true));
+      sender = new window.PinVeilRelay.Sender(pair);
+      sender.onerror = function () {
+        if (gen !== pairGen) return;
+        pm.textContent = "Phone pairing isn't reachable from here. The view below still works on this device.";
+        pm.className = "msg bad";
+      };
+      pad.announce();
+    }).catch(function () { pm.textContent = "This browser can't make a secure pairing code."; pm.className = "msg bad"; });
   }
 
   function camera() {
@@ -68,6 +87,7 @@
   }
 
   pad.addEventListener("pinveil-change", camera);
+  pad.addEventListener("pinveil-layout", function (e) { if (sender && mode === "veil") sender.send(e.detail); });
   pad.addEventListener("pinveil-shift", function (e) { if (mode === "shift" && record && ears.checked) speak(e.detail.shift); });
   pad.addEventListener("pinveil-done", function (e) {
     var pin = e.detail.pin;

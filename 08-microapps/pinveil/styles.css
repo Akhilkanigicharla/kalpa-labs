@@ -96,3 +96,5 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:p
 @media (prefers-reduced-motion:reduce){.pv-pulse{animation:none}}
 code{font-family:var(--f-mono);font-variant-numeric:slashed-zero;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:6px;overflow-wrap:anywhere}
 .pv-key,.pv-phone-cell,.cam-cell{font-variant-numeric:slashed-zero}
+.pair-qr{background:#fff;padding:10px;border-radius:12px;max-width:200px;margin:8px auto}
+.pair-qr svg{display:block;width:100%;height:auto}

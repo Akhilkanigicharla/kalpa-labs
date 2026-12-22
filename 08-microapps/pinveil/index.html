@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1D3A25">
 <meta name="description" content="PinVeil is a PIN pad that cameras and AI can't read: numbers move after every tap and hide from anyone but you. For kiosks, apps and shared screens.">
@@ -64,7 +64,10 @@
       <div class="side">
         <div id="phoneBox" class="card hidden">
           <h3>Your phone</h3>
-          <p class="muted">Only you look at this screen.</p>
+          <p class="muted">Scan this code with your phone's camera. Only you look at your phone.</p>
+          <div class="pair-qr" id="pairQr" role="img" aria-label="Pairing code for your phone"></div>
+          <p class="msg" id="pairMsg" role="status"></p>
+          <p class="muted">No second phone? This is what it would show:</p>
           <div class="phone" id="phone"></div>
           <p class="row"><a id="phoneLink" href="phone" target="_blank" rel="noopener">Open the phone view in a new window</a></p>
         </div>
@@ -125,7 +128,7 @@
 
   <section aria-labelledby="faqH">
     <h2 id="faqH">Questions</h2>
-    <details><summary>Is my PIN sent anywhere?</summary><p>No. On this page the PIN never leaves your browser, and the page is not allowed to make network requests at all.</p></details>
+    <details><summary>Is my PIN sent anywhere?</summary><p>No. Your PIN and your taps never leave the keypad. Only in Phone Veil, the positions of the numbers go to your own phone, locked with a key that exists only inside the code you scan. Our server passes them on without being able to read them and forgets them within 10 minutes.</p></details>
     <details><summary>Does shuffling alone stop every camera?</summary><p>No. If a camera sees both your hand and the screen, it can read the numbers you press. That is why PinVeil adds Earphones and Phone Veil on top of the shuffle.</p></details>
     <details><summary>Is the Earphones mode hard to use?</summary><p>It takes a few seconds more. You hear one number, add it to your digit and tap the last digit of the answer. 7 plus 5 is 12, so you tap 2.</p></details>
     <details><summary>Can blind or low-vision people use it?</summary><p>Yes. In Shuffle mode every key is read aloud by the phone's screen reader, which is private when you wear earphones. Physical number keys work too.</p></details>
@@ -137,6 +140,9 @@
 </div></footer>
 <script src="src/core.js"></script>
 <script src="src/keypad.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="src/render.js"></script>
+<script src="src/relay.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>

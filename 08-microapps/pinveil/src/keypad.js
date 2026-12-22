@@ -91,6 +91,8 @@
       this._emitShift();
     }
 
+    announce() { this._post(); }  // send the current layout again (a new phone just paired)
+
     lock(on) { this._locked = !!on; this._pad.classList.toggle("pv-locked", this._locked); this._render(); }
 
     _openChannel() {
@@ -103,8 +105,11 @@
     }
 
     _post() {
-      if (!this._chan) return;
-      this._chan.postMessage({ t: "layout", layout: this._s.layout.slice(), count: this._s.count(), length: this._s.length });
+      if (this.mode !== "veil") return;
+      var m = { t: "layout", layout: this._s.layout.slice(), count: this._s.count(), length: this._s.length };
+      if (this._chan) this._chan.postMessage(m);
+      // for a cross-device pairing (src/relay.js): the page encrypts this and sends it to the user's phone
+      this.dispatchEvent(new CustomEvent("pinveil-layout", { detail: m }));
     }
 
     _emitShift() {
@@ -146,6 +151,7 @@
       if (this._s.done()) {
         var pin = this._s.value();
         if (this._chan) this._chan.postMessage({ t: "done" });
+        if (this.mode === "veil") this.dispatchEvent(new CustomEvent("pinveil-layout", { detail: { t: "done" } }));
         this.dispatchEvent(new CustomEvent("pinveil-done", { detail: { pin: pin } }));
       } else this._emitShift();
     }
@@ -169,26 +175,34 @@
 
   if (!customElements.get("pin-veil")) customElements.define("pin-veil", PinVeil);
 
-  /* Phone view for Phone Veil: renders the labels for channel `id` into `host`. Returns a stop() function. */
-  window.PinVeilPhone = function (host, id) {
-    if (typeof BroadcastChannel === "undefined") { host.textContent = "This browser can't pair. Use Earphone Shift instead."; return function () {}; }
-    var chan = new BroadcastChannel("pinveil:" + id);
+  /* Phone view: draws the labels the shared screen sends. view(host) returns show(message). */
+  function view(host) {
     var grid = el("div", "pv-phone-grid"), info = el("p", "pv-phone-info", "Waiting for the keypad…");
     grid.setAttribute("aria-hidden", "true");
     host.textContent = "";
     host.append(info, grid);
-    chan.onmessage = function (e) {
-      var m = e.data || {};
+    return function (m) {
+      m = m || {};
       if (m.t === "done") { grid.textContent = ""; info.textContent = "Done. Nothing to show."; return; }
+      if (m.t === "expired") { grid.textContent = ""; info.textContent = "This pairing has ended. Scan the new code on the big screen."; return; }
+      if (m.t === "error") { info.textContent = "Can't reach the keypad right now. Trying again…"; return; }
       if (m.t !== "layout" || !Array.isArray(m.layout) || m.layout.length !== 10) return;
       grid.textContent = "";
       GRID.forEach(function (g) {
-        var cell = el("span", "pv-phone-cell" + (typeof g === "number" ? "" : " fn"),
-          typeof g === "number" ? String(m.layout[g]).replace(/[^0-9]/g, "") : (g === "clear" ? "Clear" : "⌫"));
-        grid.appendChild(cell);
+        grid.appendChild(el("span", "pv-phone-cell" + (typeof g === "number" ? "" : " fn"),
+          typeof g === "number" ? String(m.layout[g]).replace(/[^0-9]/g, "").slice(0, 1) : (g === "clear" ? "Clear" : "⌫")));
       });
-      info.textContent = "Tap the same spot on the big screen. " + m.count + " of " + m.length + " entered.";
+      var n = Math.max(0, Math.min(8, m.count | 0)), len = Math.max(4, Math.min(8, m.length | 0));
+      info.textContent = "Tap the same spot on the big screen. " + n + " of " + len + " entered.";
     };
+  }
+  window.PinVeilView = view;
+
+  /* Phone Veil in the same browser (a second window): BroadcastChannel. Returns a stop() function. */
+  window.PinVeilPhone = function (host, id) {
+    if (typeof BroadcastChannel === "undefined") { host.textContent = "This browser can't pair. Use Earphones instead."; return function () {}; }
+    var chan = new BroadcastChannel("pinveil:" + id), show = view(host);
+    chan.onmessage = function (e) { show(e.data); };
     chan.postMessage({ t: "hello" });
     var stop = function () { chan.close(); window.removeEventListener("pagehide", stop); };
     window.addEventListener("pagehide", stop);  // leaving the page ends the pairing

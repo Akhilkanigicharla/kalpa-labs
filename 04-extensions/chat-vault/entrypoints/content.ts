@@ -4,6 +4,7 @@
 // the chat goes straight to this extension's own storage.
 import { BRAND } from "../lib/brand";
 import { HOSTS } from "../lib/hosts";
+import { findComposer, insertText, PENDING_KEY, type Pending, pendingFor } from "../lib/insert";
 import { extract, type ExtractResult, siteFor } from "../lib/sites";
 import type { Settings } from "../lib/settings";
 
@@ -54,9 +55,10 @@ export default defineContentScript({
       if (!quiet) toast(res?.ok ? `Saved to your vault · ${res.total} message${res.total === 1 ? "" : "s"}` : "Couldn't save. Your chat on this page is untouched. Try again.", res?.ok ? "ok" : "warn");
     }
 
-    browser.runtime.onMessage.addListener((m: { type?: string; full?: boolean }, _s, reply) => {
+    browser.runtime.onMessage.addListener((m: { type?: string; full?: boolean }, sender, reply) => {
       if (m?.type === "extract") { (m.full ? readFull() : Promise.resolve(extract(document, location.href))).then(reply); return true; }
       if (m?.type === "save-here") { void save(true, false).then(() => reply({ done: true })); return true; }
+      if (m?.type === "insert" && typeof (m as { text?: unknown }).text === "string" && sender.id === browser.runtime.id) { void putIn((m as { text: string }).text).then((ok) => reply({ ok })); return true; }
       return false;
     });
 
@@ -100,6 +102,23 @@ export default defineContentScript({
     const schedule = () => { if (!autoOn()) return; clearTimeout(quietTimer); quietTimer = window.setTimeout(() => void save(false, true), 5000); };
     new MutationObserver(schedule).observe(document.body, { childList: true, subtree: true, characterData: true });
     setInterval(() => { if (location.href !== lastHref) { lastHref = location.href; render(); schedule(); } }, 1000);
+    // ---- text from the vault (a prompt, or a chat carried over from another AI): put in the box, never sent
+    async function putIn(text: string): Promise<boolean> {
+      for (let i = 0; i < 30; i++) {   // the box can take a few seconds to appear on a fresh page
+        const box = findComposer(document, site!.id);
+        if (box) { const ok = insertText(box, text); toast(ok ? "Added from your vault. Check it, then send." : "Couldn't reach the message box. The text is copied: paste it with Ctrl+V.", ok ? "ok" : "warn"); if (!ok) await navigator.clipboard.writeText(text).catch(() => {}); return ok; }
+        await new Promise((r) => setTimeout(r, 500));
+      }
+      return false;
+    }
+    async function takePending() {
+      const p = (await browser.storage.local.get(PENDING_KEY))[PENDING_KEY] as Pending | undefined;
+      const text = pendingFor(p, site!.id);
+      if (!p) return;
+      await browser.storage.local.remove(PENDING_KEY);   // used once, or dropped when stale
+      if (text) await putIn(text);
+    }
+    void takePending();
     void load();
   },
 });

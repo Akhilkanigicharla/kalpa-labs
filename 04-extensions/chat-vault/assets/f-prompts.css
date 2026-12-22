@@ -1,0 +1,13 @@
+.pk-editor input[type=text] { flex: 1; min-width: 160px; }
+.pk-editor textarea { min-height: 110px; }
+.pk-tools { margin: 16px 0 8px; }
+.pk-tools input[type=search] { flex: 1; min-width: 180px; }
+.pk-card h3 { font: 600 16px var(--f-body); margin: 0; }
+.pk-text { white-space: pre-wrap; }
+.pk-preview { white-space: pre-wrap; padding: 12px; border: 1px dashed var(--line); border-radius: var(--radius, 12px); line-height: 1.5; }
+.pk-preview mark { border-radius: 4px; padding: 0 3px; }
+.pk-filled { background: color-mix(in srgb, var(--accent) 16%, transparent); color: inherit; }
+.pk-empty { background: color-mix(in srgb, var(--gold) 30%, transparent); color: inherit; font-style: italic; }
+.pk-mined { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.pk-mined li { display: flex; gap: 12px; justify-content: space-between; align-items: center; border-top: 1px solid var(--line); padding-top: 10px; }
+.pk-mined p { margin: 0; }

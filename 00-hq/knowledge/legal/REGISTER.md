@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b1-post-20261221 · Legal check of R-b1-post-20261221 (b1): One social post draft for BotBhai (gyms, salons or
+_2026-12-22T01:23:03Z · `00-hq/knowledge/L-R-b1-post-20261221.md`_
+- 1. P0 · L7 · "14-day free pilot opens soon" · Rule: Urgency claims must be true and dated · Fix: Add a launch date or "from [date]" after "opens soon"
+
 ### L-M-b8-map-story-launch-pack-r3 · Legal check of M-b8-map-story-launch-pack-r3 (marketing): Marketing pack for legal review:
 _2026-12-21T22:20:31Z · `00-hq/knowledge/L-M-b8-map-story-launch-pack-r3.md`_
 - 1. P0 · L1 · "We write" · Rule: Seller identity (name, location) missing from the body text or footer of marketing drafts · Fix: Add seller identity in the footer: Kalpa Labs, Hyderabad.

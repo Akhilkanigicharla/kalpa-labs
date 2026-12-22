@@ -1181,18 +1181,17 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-22T00:00:00Z",
   "source_task": "CEO-b1-20261221-1",
-  "updated": "2026-12-22T00:53:38Z",
-  "model": "gemini-3.8-flash",
+  "updated": "2026-12-22T01:21:00Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "facts_check",
   "lint_last": [
-   "line 9: the quoted words \"Is the voice‑agent ready? – Yes, basic voice comma\" are not in the file reviewed; copy them exactly or drop the finding"
+   "unfinished placeholder \"xxxxxxxxxx\""
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- line 9: the quoted words \"Is the voice‑agent ready? – Yes, basic voice comma\" are not in the file reviewed; copy them exactly or drop the finding",
-  "last_error": "vigil unavailable"
+  "tries": 3,
+  "vigil_notes": "FIX:\n- unfinished placeholder \"xxxxxxxxxx\""
  },
  {
   "id": "L-CEO-b3-20261221-2",
@@ -1237,9 +1236,19 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-22T00:00:00Z",
-  "source_task": "R-b1-post-20261221"
+  "source_task": "R-b1-post-20261221",
+  "updated": "2026-12-22T01:23:03Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b1-post-20261221.md"
  },
  {
   "id": "L-R-b1-outreach-20261221",

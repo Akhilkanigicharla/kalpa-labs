@@ -917,11 +917,22 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-23T00:00:00Z",
-  "recurring": "desk-technicals"
+  "recurring": "desk-technicals",
+  "updated": "2026-12-22T21:41:51Z",
+  "kind": "reasoning",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261223.md"
  }
 ]

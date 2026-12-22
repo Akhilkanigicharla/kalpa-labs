@@ -237,3 +237,29 @@ quarter through Dec 2026. 2017 to Dec 2026, all out of sample, fixed $10K, doubl
   to the last digit; the account result is what the shuffle test judges.
 - `verify_ml.py` PASS. Conclusion across A513-A516: with these inputs no brain can tell v1.8's better trades from its
   worse ones at entry. v1.8 stays as is.
+
+## 10. A517 (22 Dec): every untested idea as quant rules + multi-timeframe ML (`quant_ml_final.py`)
+
+Inventory of all 66 resources shared for the gold bot: `gold-resources-inventory-2026-12-22.md` (49 tested, 7 fully in
+v1.8, 17 never tested). The untested ones that can be tested on MT5 gold data became 5 quant rules, one ML model with
+multi-timeframe inputs (H1/H4/D1 RSI, Bollinger width, EMA20 slope, M15/D1 ATR ratio on top of the 21 A514 inputs), and 2
+combinations, all fixed before the run and fitted quarterly on earlier data only. 2017 to Dec 2026, fixed $10K, double costs:
+
+| Version | Trades/day | Win | $ at double costs | PF (double) | Max DD |
+|---|---|---|---|---|---|
+| v1.8 | 4.65 | 24.7% | 9,111 | 1.11 | $2,987 |
+| Q1 wild-gold skip (Donchian H1, Pullback M15) | 4.52 | 24.9% | **9,498** | 1.12 | $2,987 |
+| Q2 regime gate (setup x volatility x trend) | 2.17 | 28.0% | 4,721 | 1.10 | $2,287 |
+| Q3 setup retirement (half size) | 4.48 | 24.7% | 7,087 | 1.11 | $2,749 |
+| Q4 pause after 3 losses | 1.65 | 30.0% | 3,251 | 1.10 | $1,402 |
+| Q5 max 3 trades a day | 2.10 | 28.1% | 4,759 | 1.11 | $1,402 |
+| M1 multi-timeframe ML | 1.48 | 35.2% | 4,458 | 1.13 | $2,129 |
+| C1 regime gate + retirement + ML | 0.83 | 37.6% | 2,501 | 1.13 | $1,228 |
+| C2 wild-gold + retirement + loss pause | 1.57 | 29.7% | 831 | 1.03 | $2,434 |
+
+- Only Q1 makes more money than v1.8: +$387 at double costs over 10 years, better in 2021-2024 (+$568) and 2025 to Dec
+  2026 (+$175, worst drop $2,468 vs $2,770). Its 448 skipped trades averaged -0.09 R. Dropping 448 trades at random 20
+  times beat it once (5%). Worst drop over the whole period is the same as v1.8 ($2,987, in 2018), so it does not meet
+  the "better on both" rule; it is a small, likely real gain.
+- Everything else raises win rate and cuts drawdown by trading less, and loses half or more of the profit.
+- `verify_ml.py` PASS.

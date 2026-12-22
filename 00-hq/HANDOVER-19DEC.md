@@ -155,3 +155,8 @@ count stays at v1.8's.
 the demo). The brain now sizes v1.8 trades 0.5x-1.5x instead of skipping them. 2017 to Dec 2026 at double costs: v1.8
 $9,111 / drawdown $2,987; best sizing brain $8,631 / $3,445; 2 of 5 shuffled brains did better. Not shipped, demo
 unchanged. Write-up section 9.
+
+**22 Dec, A517 full pass.** Inventory of 66 shared resources (`gold-resources-inventory-2026-12-22.md`). Of 8 new quant/ML
+versions only the wild-gold skip (skip Donchian H1 and Pullback M15 on very volatile days) beats v1.8: $9,498 vs $9,111 at
+double costs 2017 to Dec 2026, same worst drop $2,987; 1 of 20 random skips did as well. Not built into the EA yet; it
+needs Akhil's yes. The demo has run v1.8 (`Demo_v18_noemt_10K.set`) since 22 Dec 08:20 UTC.

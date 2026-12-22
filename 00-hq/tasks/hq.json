@@ -6,15 +6,26 @@
   "owner": "Kalpa",
   "playbook": "specialized-chief-of-staff",
   "title": "Soft-launch readiness gap list: for each of the 5 offers, what is missing for 13 Dec, owner (Claude/Akhil/agents) and the smallest next step",
-  "details": "Use the readiness board and roadmap.",
+  "details": "Use the readiness board and roadmap.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Owner names don’t follow the required Claude/Akhil/agents format.",
   "read": [
    "00-hq/SOFT-LAUNCH.md",
    "00-hq/launch/readiness.json"
   ],
   "status": "review",
   "created": "2026-11-04T08:00:00Z",
-  "updated": "2026-11-04T08:07:24Z",
-  "output": "00-hq/knowledge/K016.md"
+  "updated": "2026-12-22T21:41:35Z",
+  "output": "00-hq/knowledge/K016.md",
+  "editor_fix": 1,
+  "kind": "reasoning",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1
  },
  {
   "id": "K017",
@@ -27,11 +38,14 @@
   "read": [
    "00-hq/SOFT-LAUNCH.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-04T16:25:29Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K017.md"
+  "output": "00-hq/knowledge/K017.md",
+  "reviewed": "2026-12-22T21:11:15Z",
+  "review_note": "free editor (gemini-3.5-flash-lite): The draft includes a specific price (₹1,499/నెల) which violates the rule against inventing prices without company facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K018",
@@ -44,10 +58,13 @@
   "read": [
    "00-hq/SOFT-LAUNCH.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-04T16:26:48Z",
-  "output": "00-hq/knowledge/K018.md"
+  "output": "00-hq/knowledge/K018.md",
+  "reviewed": "2026-12-22T21:11:15Z",
+  "review_note": "free editor accepted (qwen/qwen3.8-27b): The draft provides exactly 5 questions in English and Telugu for each of the three specified audiences, includes the required DPDP consent line, and contains no invented facts, prices, or unsafe content.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K022",
@@ -81,10 +98,13 @@
    ".claude/skills/first-customer-finder/references/research-framework.md",
    "01-botbhai/docs/OFFER.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T13:20:00Z",
   "updated": "2026-11-06T12:31:12Z",
-  "output": "00-hq/knowledge/K023.md"
+  "output": "00-hq/knowledge/K023.md",
+  "reviewed": "2026-12-22T21:11:15Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft supplies concrete public places and precise search queries for each product without inventing data, meeting the task requirements.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K024",
@@ -98,10 +118,13 @@
    "00-hq/SOFT-LAUNCH.md",
    "00-hq/launch/readiness.json"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T13:20:00Z",
   "updated": "2026-11-06T17:33:02Z",
-  "output": "00-hq/knowledge/K024.md"
+  "output": "00-hq/knowledge/K024.md",
+  "reviewed": "2026-12-22T21:11:15Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft is well-structured, grounded in soft-launch requirements, respects pricing rules and Akhil's control, and contains no unsafe elements.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K036",
@@ -109,18 +132,30 @@
   "priority": "P1",
   "owner": "Goldfish",
   "title": "Elephant-Goldfish review of 00-hq/PLAN.md: you are a zero-context goldfish reviewer",
-  "details": "Follow the two EGM reviewer prompts given (zoom-out + implementation readiness). Read ONLY the plan text. Output: 1) up to 10 findings, each with severity (blocker/major/minor), the exact plan line it is about, and a one-line fix; 2) unstated assumptions; 3) open questions only Akhil can answer. Do not invent facts about the code; say UNVERIFIED where unsure. Plain short English.",
+  "details": "Follow the two EGM reviewer prompts given (zoom-out + implementation readiness). Read ONLY the plan text. Output: 1) up to 10 findings, each with severity (blocker/major/minor), the exact plan line it is about, and a one-line fix; 2) unstated assumptions; 3) open questions only Akhil can answer. Do not invent facts about the code; say UNVERIFIED where unsure. Plain short English.\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-120b): The draft invents specific line numbers, sections, and details not verified in the provided PLAN.md, violating the rule against creating unverified facts.",
   "read": [
    "00-hq/vendor/egm/agents/zoom_out.md",
    "00-hq/vendor/egm/agents/implementation_readiness.md",
    "00-hq/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "review",
+  "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-11-06T19:01:20Z",
-  "tries": 1,
-  "output": "00-hq/knowledge/K036.md"
+  "updated": "2026-12-22T22:22:09Z",
+  "tries": 2,
+  "output": "00-hq/knowledge/K036.md",
+  "editor_fix": 1,
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 5
+  },
+  "vigil_notes": "FIX:  \n- Remove the recommendation to delete the Udyam number UDYAM‑TS‑02‑0382711; it is a verified fact in the company facts.  \n- Remove the suggestion to mark the Supabase Pro $25 / month pricing claim as UNVERIFIED; it is a verified fact.  \n- Explicitly note that the Udyam number and Supabase Pro pricing are verified facts in the review.  \n- Keep the actionable suggestions (column headers, file paths) as they are not factual claims.",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "K044",
@@ -135,10 +170,13 @@
    "00-hq/research/a170-harness-memory-router.md"
   ],
   "context_chars": 20000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T19:40:00Z",
   "updated": "2026-11-06T19:22:40Z",
-  "output": "00-hq/knowledge/K044.md"
+  "output": "00-hq/knowledge/K044.md",
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft is relevant, grounded, and complies with all Kalpa rules without invented data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K047",
@@ -152,11 +190,14 @@
    "00-hq/VISION.md",
    "00-hq/marketing/launch/places-to-post.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-07T15:10:00Z",
   "updated": "2026-11-08T19:25:03Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K047.md"
+  "output": "00-hq/knowledge/K047.md",
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor accepted (@cf/openai/gpt-oss-120b): The draft aligns with all specified requirements—six defined roles, free‑tool usage, owner approval, no follower purchases, ASCI #ad compliance, and the five languages—while offering a coherent, grounded framework.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K048",
@@ -247,10 +288,13 @@
   ],
   "min_items": 12,
   "context_chars": 12000,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-11T00:00:00Z",
   "output": "00-hq/knowledge/K061.md",
-  "updated": "2026-11-11T08:16:32Z"
+  "updated": "2026-11-11T08:16:32Z",
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor accepted (@cf/openai/gpt-oss-120b): The draft meets all task requirements, lists 12 appropriate free public APIs from the public-apis list with correct details and no invented data.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -336,10 +380,13 @@
   ],
   "min_items": 21,
   "context_chars": 20000,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-12T00:00:00Z",
   "output": "00-hq/knowledge/K072.md",
-  "updated": "2026-11-12T00:48:48Z"
+  "updated": "2026-11-12T00:48:48Z",
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft includes fabricated links that are not verified in the provided source files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K073",
@@ -659,16 +706,28 @@
   "priority": "P1",
   "owner": "Forge",
   "title": "A239 goldfish review: cf-runner design",
-  "details": "You are a zero-context goldfish reviewer. Review ONLY the design in the repo file for hidden assumptions, failure modes, races with the GitHub Actions runner, Cloudflare Workers Free limits and security gaps. Numbered list, at most 8 findings, each labelled BLOCKER/MAJOR/MINOR with a concrete fix.",
+  "details": "You are a zero-context goldfish reviewer. Review ONLY the design in the repo file for hidden assumptions, failure modes, races with the GitHub Actions runner, Cloudflare Workers Free limits and security gaps. Numbered list, at most 8 findings, each labelled BLOCKER/MAJOR/MINOR with a concrete fix.\nEDITOR FIX (redo once): free editor (@cf/openai/gpt-oss-120b): The draft invents specifics about Cloudflare free‑tier trigger limits (e.g., “2 of the remaining free tier triggers, leaving only 1”) that aren’t in the repository files.",
   "read": [
    "00-hq/cf-runner/DESIGN.md"
   ],
   "context_chars": 12000,
-  "tries": 0,
-  "status": "review",
+  "tries": 1,
+  "status": "todo",
   "created": "2026-11-19T10:50:00Z",
-  "updated": "2026-11-19T10:47:09Z",
-  "output": "00-hq/knowledge/K115.md"
+  "updated": "2026-12-22T22:23:55Z",
+  "output": "00-hq/knowledge/K115.md",
+  "editor_fix": 1,
+  "kind": "code",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 3,
+   "rules": 2
+  },
+  "vigil_notes": "FIX: Limit list to 5 items maximum (Kalpa rule).\nFIX: Use only the actual findings from DESIGN.md instead of inventing new technical designs.",
+  "last_error": "no model answered"
  },
  {
   "id": "K116",
@@ -712,7 +771,7 @@
   "priority": "P2",
   "owner": "Forge",
   "tries": 2,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-19T13:30:00Z",
   "updated": "2026-11-19T14:50:11Z",
   "output": "00-hq/knowledge/K119.md",
@@ -724,7 +783,10 @@
    "00-hq/audit/facts.md"
   ],
   "context_chars": 15000,
-  "min_items": 5
+  "min_items": 5,
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The Fly.io entry lists RAM below the required 512 MB, which conflicts with the task’s specifications.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "hq",
@@ -749,7 +811,7 @@
   "priority": "P2",
   "owner": "Forge",
   "tries": 0,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-19T15:00:00Z",
   "updated": "2026-11-19T16:44:40Z",
   "output": "00-hq/knowledge/K121.md",
@@ -760,7 +822,10 @@
    "00-hq/research/free-model-pii.md"
   ],
   "context_chars": 8000,
-  "min_items": 5
+  "min_items": 5,
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): Token‑saving estimates are presented without the required UNVERIFIED tag.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "hq",
@@ -915,7 +980,7 @@
  {
   "priority": "P2",
   "tries": 1,
-  "status": "review",
+  "status": "done",
   "created": "2026-11-20T03:10:00Z",
   "updated": "2026-11-20T08:42:55Z",
   "context_chars": 8000,
@@ -928,7 +993,10 @@
   "id": "K131",
   "title": "A242 b6 flow (X-ray intake): 10 test cases for intake checks + 14-day purge",
   "details": "List 10 test cases (input + expected) for a flow that checks uploaded document metadata (file type, size, page count, upload date) and deletes files older than 14 days: normal PDF, 0-byte file, 30 MB file, .exe renamed .pdf, file exactly 14 days old, 15 days old, future upload date, missing date, Telugu filename, filename with ../ path. Metadata only, never file contents. Plain JSON lines {case, input, expect}.",
-  "output": "00-hq/knowledge/K131.md"
+  "output": "00-hq/knowledge/K131.md",
+  "reviewed": "2026-12-22T21:47:01Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): Provides 10 well‑formed JSON test cases covering all required metadata checks and the 14‑day purge rule without any invented or disallowed content.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -970,7 +1038,7 @@
  {
   "priority": "P2",
   "tries": 0,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-20T12:39:36Z",
   "updated": "2026-11-20T12:40:45Z",
   "context_chars": 8000,
@@ -983,7 +1051,10 @@
    "00-hq/research/a276-repo-fit.md"
   ],
   "min_items": 8,
-  "output": "00-hq/knowledge/K138.md"
+  "output": "00-hq/knowledge/K138.md",
+  "reviewed": "2026-12-22T21:47:01Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft includes specific price ranges that may be invented and not verified from the source document.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -1045,7 +1116,7 @@
   "priority": "P2",
   "owner": "Forge",
   "tries": 0,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-21T06:00:00Z",
   "updated": "2026-11-20T20:40:11Z",
   "context_chars": 12000,
@@ -1057,13 +1128,16 @@
    "00-hq/ROADMAP.md"
   ],
   "min_items": 5,
-  "output": "00-hq/knowledge/K146.md"
+  "output": "00-hq/knowledge/K146.md",
+  "reviewed": "2026-12-22T21:47:01Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft incorrectly states that Render suspends free services when free hours are exhausted; it should note that usage beyond free hours is billed.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
   "owner": "Forge",
   "tries": 0,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-21T06:00:00Z",
   "updated": "2026-11-20T20:41:26Z",
   "context_chars": 12000,
@@ -1075,12 +1149,15 @@
    "00-hq/LINKS.md"
   ],
   "min_items": 5,
-  "output": "00-hq/knowledge/K147.md"
+  "output": "00-hq/knowledge/K147.md",
+  "reviewed": "2026-12-22T21:47:01Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft omits cron expressions, may use invented task names, and lacks verification against the source file.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
   "tries": 0,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-20T22:48:06Z",
   "updated": "2026-11-20T22:49:01Z",
   "context_chars": 8000,
@@ -1093,7 +1170,10 @@
    "01-botbhai/botbhai/supabase/test.sh"
   ],
   "min_items": 5,
-  "output": "00-hq/knowledge/K149.md"
+  "output": "00-hq/knowledge/K149.md",
+  "reviewed": "2026-12-22T21:47:01Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft incorrectly states that the Free plan lacks automatic backups and includes undocumented details about IPv4/IPv6 and Postgres 16 restoration.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -1295,11 +1375,14 @@
   "details": "Read both files. List 5 questions we must answer before using freellmapi (licence, which providers it supports, where keys live, rate-limit and fallback behaviour, the README's personal-use note) and for each say where the answer must come from (its GitHub repo files); mark every fact not in these two files 'unverified'. Then draft a 6-line 'Third route: freellmapi' section for DELEGATE.md in plain English. No install steps, no invented numbers.",
   "min_items": 5,
   "tries": 0,
-  "status": "review",
+  "status": "rejected",
   "priority": "P2",
   "created": "2026-11-27T06:30:00Z",
   "updated": "2026-11-27T00:41:40Z",
-  "output": "00-hq/knowledge/K180.md"
+  "output": "00-hq/knowledge/K180.md",
+  "reviewed": "2026-12-22T21:47:01Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft cites unrelated files and invents details not found in the two repository files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K182",
@@ -1376,7 +1459,7 @@
   "id": "K229",
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-05T13:00:00Z",
   "context_chars": 8000,
   "owner": "HQ",
@@ -1384,13 +1467,16 @@
   "details": "From developers.cloudflare.com (workers-ai pricing and limits pages) plus one second source: the daily free neuron allowance on the Workers Free plan, what happens when it runs out, which text models are available and their neuron cost per 1k tokens, rate limits, and which API token permissions are needed. Quote the page and give the URL for each fact; 'unverified' if only one source.",
   "updated": "2026-12-05T09:45:09Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K229.md"
+  "output": "00-hq/knowledge/K229.md",
+  "reviewed": "2026-12-22T21:47:01Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft contains several likely invented facts and unverified entries that need correction or proper sourcing before it can be accepted.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K230",
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-05T05:30:00Z",
   "updated": "2026-12-05T09:02:55Z",
   "context_chars": 6000,
@@ -1402,13 +1488,16 @@
   "read": [
    "00-hq/ROADMAP.md"
   ],
-  "output": "00-hq/knowledge/K230.md"
+  "output": "00-hq/knowledge/K230.md",
+  "reviewed": "2026-12-22T21:47:01Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft includes invented specifics (e.g., 4 KB chunks, 30 % token reduction, env var CAVEMAN, task IDs) that aren’t verified from the source and mislabels everything as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K232",
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-05T09:30:00Z",
   "updated": "2026-12-05T09:03:44Z",
   "context_chars": 4000,
@@ -1420,7 +1509,10 @@
    "00-hq/audit/2026-12-05-1245.md",
    "00-hq/ROADMAP.md"
   ],
-  "output": "00-hq/knowledge/K232.md"
+  "output": "00-hq/knowledge/K232.md",
+  "reviewed": "2026-12-22T21:47:01Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft fails to mark several unverified statements (e.g., specific workflow files, shellcheck warnings, spacing drift, CI log handling) as UNVERIFIED, violating the task requirement.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K234",
@@ -1445,7 +1537,7 @@
   "id": "K235",
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-05T16:10:00Z",
   "updated": "2026-12-05T16:46:12Z",
   "context_chars": 4000,
@@ -1458,12 +1550,15 @@
    "00-hq/site/netlify.toml",
    "00-hq/site/privacy.html"
   ],
-  "output": "00-hq/knowledge/K235.md"
+  "output": "00-hq/knowledge/K235.md",
+  "reviewed": "2026-12-22T21:47:01Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft omits the required second sentence in each privacy line and includes init options not confirmed in PostHog docs, needing correction.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T00:50:00Z",
   "updated": "2026-12-06T00:50:46Z",
   "context_chars": 4000,
@@ -1477,7 +1572,10 @@
    "02-jobcard/design/load-pen-test.md"
   ],
   "output": "00-hq/knowledge/K240.md",
-  "min_items": 3
+  "min_items": 3,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft has incorrect ZAP alert URLs, may include extra or missing alerts, and likely exceeds the 350‑word limit, requiring correction.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "hq",
@@ -1499,7 +1597,7 @@
  {
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T09:30:00Z",
   "updated": "2026-12-06T04:57:42Z",
   "context_chars": 4000,
@@ -1511,12 +1609,15 @@
   "id": "K243",
   "title": "A296 check: GitHub Actions minutes for public repos + KVM on ubuntu-latest",
   "details": "For roadmap A296 (Android emulator tap test in .github/workflows/phone-tap.yml, public repo): from GitHub's own docs pages, (1) are standard GitHub-hosted runner minutes free for public repositories, and is there any job/monthly cap; (2) do ubuntu-latest Linux runners support KVM hardware acceleration for the Android emulator (GitHub changelog or docs). Quote the sentence and give the URL for each fact, plus one second source; write 'unverified' otherwise. Under 250 words.",
-  "output": "00-hq/knowledge/K243.md"
+  "output": "00-hq/knowledge/K243.md",
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft includes quoted sentences that may not match the exact wording in GitHub’s official documentation and thus need verification and correction.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T09:30:00Z",
   "updated": "2026-12-06T06:25:57Z",
   "context_chars": 4000,
@@ -1528,7 +1629,10 @@
   "id": "K244",
   "title": "A349 prep: how long Netlify keeps form submissions, function logs and access logs",
   "details": "For roadmap A349 (DPDP one-year retention): from Netlify's own docs/pricing pages for the Free plan, how long are (1) Netlify Forms submissions kept, (2) Netlify Functions logs kept, (3) site access/traffic logs kept, and can form submissions be deleted by API. Quote the sentence and URL for each fact plus a second source; write 'unverified' otherwise. Under 300 words.",
-  "output": "00-hq/knowledge/K244.md"
+  "output": "00-hq/knowledge/K244.md",
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (@cf/openai/gpt-oss-120b): The draft incorrectly cites URLs as official sources without verification from the repository, violating the rule to mark such information as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K246",
@@ -1562,11 +1666,14 @@
   ],
   "context_chars": 8000,
   "min_items": 7,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-06T13:40:00Z",
   "output": "00-hq/knowledge/K250.md",
   "updated": "2026-12-06T12:42:42Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor accepted (@cf/openai/gpt-oss-120b): The draft meets all requirements—seven rows, plain‑English danger and fix statements under 20 words, no invented data.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -1611,7 +1718,7 @@
  },
  {
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-06T17:40:00Z",
   "read": [
    "00-hq/design/ENGINEERING-CHECKS.md",
@@ -1626,7 +1733,10 @@
   "min_items": 12,
   "output": "00-hq/knowledge/K255.md",
   "updated": "2026-12-06T16:50:25Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft covers all 12 rules, follows the required format, and correctly marks the incorrect URL in rule 8 as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -1648,7 +1758,7 @@
  },
  {
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T18:50:00Z",
   "world": "hq",
   "owner": "Vigil",
@@ -1661,7 +1771,10 @@
   "details": "For the GitHub repo freellmapi (find the exact owner/repo): licence file name and type, star count today, last commit date, which free model providers it routes to, whether it needs any paid key, how it is run (Docker / Node / Python), and any open security issues. Two sources per fact (repo page + one other), mark each VERIFIED or UNVERIFIED. Table, max 12 rows.",
   "min_items": 6,
   "updated": "2026-12-06T18:40:54Z",
-  "output": "00-hq/knowledge/K257.md"
+  "output": "00-hq/knowledge/K257.md",
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents a specific last commit date (2026-11-28) and fabricates source URLs (e.g., gitlab mirror, specific issue numbers) that are not provided in the repo files, violating the rule against inventing dates and facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -1722,7 +1835,7 @@
   "world": "hq",
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-07T08:00:00Z",
   "context_chars": 6000,
   "read": [
@@ -1732,7 +1845,10 @@
   "details": "For A238 (move self-hosted n8n to a free Hugging Face Space with Postgres in Supabase): list in 5 rows the free CPU Basic Space limits that matter: vCPU, RAM, sleep after inactivity, whether disk survives a restart, and any rule on running n8n. Each row: the limit, the exact quote, the URL of the provider page it came from. Write \"unverified\" for anything without a quote. No sign-up steps.",
   "min_items": 5,
   "updated": "2026-12-07T10:40:53Z",
-  "output": "00-hq/knowledge/K265.md"
+  "output": "00-hq/knowledge/K265.md",
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft includes unverified quoted limits that may be invented; it should list “unverified” instead of speculative quotes and ensure only verified information is presented.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K270",
@@ -1824,12 +1940,15 @@
    "00-hq/ROADMAP.md"
   ],
   "context_chars": 8000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T08:55:00Z",
   "output": "00-hq/knowledge/K290.md",
   "min_items": 8,
   "updated": "2026-12-08T10:57:44Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft is useful, properly grounded, marks all numbers as unverified, includes official URLs, and follows all Kalpa rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K294",
@@ -2012,7 +2131,7 @@
  {
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-09T03:30:00Z",
   "id": "K304",
   "owner": "Vigil",
@@ -2030,7 +2149,10 @@
   "output": "00-hq/knowledge/K304.md",
   "min_items": 5,
   "updated": "2026-12-08T20:58:35Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft claims specific details (like \"8 lines\" in seo-audit.md or \"4-5 days\" in outreach.md) that are not visible in the provided context, violating the rule to mark unseen facts as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "hq",
@@ -2095,7 +2217,7 @@
   "id": "K323",
   "world": "hq",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-09T14:30:00Z",
   "context_chars": 20000,
   "owner": "Vigil",
@@ -2106,7 +2228,10 @@
   ],
   "output": "00-hq/knowledge/K323.md",
   "min_items": 8,
-  "updated": "2026-12-09T12:48:31Z"
+  "updated": "2026-12-09T12:48:31Z",
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): * The draft accurately identifies weaknesses using the required categories and provides actionable fixes without inventing results.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-goldfish-20261211",
@@ -2163,7 +2288,7 @@
    ".claude/settings.json"
   ],
   "context_chars": 6000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-12T16:45:00Z",
   "min_items": 40,
   "output": "00-hq/knowledge/K402.md",
@@ -2177,7 +2302,10 @@
    "complete": 5,
    "rules": 5
   },
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T22:00:16Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly provides a table of 40 varied commands (20 destructive, 20 everyday) with placeholders and proper marking for unverified facts as required by the task.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-mentor-20261213",
@@ -2520,7 +2648,16 @@
   "playbook": "compliance-checker",
   "kind": "review",
   "context_chars": 24000,
-  "updated": "2026-12-22T19:57:14Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T21:24:22Z",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Cut the list down to 5 items at most (the draft had 6).\n- Acknowledge that BotBhai and Map Story prices are in the repo files, but COMPANY FACTS requires them to say \"opens soon\" instead of implying immediate sale since payments are off."
  }
 ]

@@ -11,24 +11,56 @@
   "types": "./types/index.d.ts",
   "unpkg": "./dist/pinveil.min.js",
   "exports": {
-    ".": { "types": "./types/index.d.ts", "import": "./dist/esm/index.js" },
-    "./phone": { "types": "./types/phone.d.ts", "import": "./dist/esm/phone.js" },
-    "./react": { "types": "./types/react.d.ts", "import": "./dist/esm/react.js" },
-    "./vue": { "types": "./types/vue.d.ts", "import": "./dist/esm/vue.js" },
-    "./svelte": { "types": "./types/svelte.d.ts", "import": "./dist/esm/svelte.js" },
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./dist/esm/index.js"
+    },
+    "./phone": {
+      "types": "./types/phone.d.ts",
+      "import": "./dist/esm/phone.js"
+    },
+    "./react": {
+      "types": "./types/react.d.ts",
+      "import": "./dist/esm/react.js"
+    },
+    "./vue": {
+      "types": "./types/vue.d.ts",
+      "import": "./dist/esm/vue.js"
+    },
+    "./svelte": {
+      "types": "./types/svelte.d.ts",
+      "import": "./dist/esm/svelte.js"
+    },
     "./dist/pinveil.min.js": "./dist/pinveil.min.js",
     "./dist/pinveil-phone.min.js": "./dist/pinveil-phone.min.js",
     "./package.json": "./package.json"
   },
-  "files": ["dist", "types", "examples", "README.md", "THIRD_PARTY_NOTICES.md"],
-  "peerDependencies": { "react": ">=17", "vue": ">=3.3" },
-  "peerDependenciesMeta": { "react": { "optional": true }, "vue": { "optional": true } },
+  "files": [
+    "dist",
+    "types",
+    "examples",
+    "README.md",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "peerDependencies": {
+    "react": ">=17",
+    "vue": ">=3.3"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
   "scripts": {
     "build": "node build.mjs",
-    "test": "node build.mjs && node --test test/*.test.mjs",
+    "test": "node build.mjs && tsc -p types/tsconfig.json && node --test test/*.test.mjs",
     "types": "tsc -p types/tsconfig.json"
   },
   "devDependencies": {
+    "@types/react": "19.3.4",
     "esbuild": "0.28.2",
     "react": "19.3.1",
     "react-dom": "19.3.1",

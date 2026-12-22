@@ -7,7 +7,7 @@ Runs in GitHub Actions (this repo's cloud sessions cannot reach query.wikidata.o
 import json, sys, time, urllib.parse, urllib.request
 
 ENDPOINT = "https://query.wikidata.org/sparql"
-UA = "KalpaLabs-names/1.0 (github.com/Akhilkanigicharla/kalpa-labs; CC0 data use)"
+UA = "KalpaLabs-names/1.0 (+https://kalpalabs.dpdns.org/; CC0 data use)"
 TYPES = {"Q12308941": "m", "Q11879590": "f", "Q3409032": "u", "Q202444": "u"}
 Q = """SELECT ?item ?en ?te ?hi WHERE {
   ?item wdt:P31 wd:%s ; wdt:P1705 ?native .

@@ -30,7 +30,7 @@
   .mbtn.wa { animation: tlb-pulse 3.6s var(--ease) infinite 1.2s; }
   .bubble { animation: tlb-in 3.6s var(--ease) infinite 2s; }
 }
-@keyframes tlb-pop { 0%, 10% { opacity: 0; transform: scale(.8); } 25%, 100% { opacity: 1; transform: none; } }
-@keyframes tlb-slide { 0%, 10% { transform: translateX(16px); opacity: .4; } 30%, 100% { transform: none; opacity: 1; } }
+@keyframes tlb-pop { 0%, 10% { transform: scale(.8); } 25%, 100% { transform: none; } }
+@keyframes tlb-slide { 0%, 10% { transform: translateX(16px); } 30%, 100% { transform: none; } }
 @keyframes tlb-pulse { 0%, 100% { box-shadow: none; } 20% { box-shadow: 0 0 0 4px rgb(31 122 77 / .3); } }
-@keyframes tlb-in { 0%, 5% { opacity: 0; transform: translateY(8px); } 20%, 100% { opacity: 1; transform: none; } }
+@keyframes tlb-in { 0%, 5% { transform: translateY(8px); } 20%, 100% { transform: none; } }

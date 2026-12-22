@@ -186,29 +186,18 @@ Machine rows come from `python3 00-hq/tools/eng_check.py pinveil --md`; the rest
 | 144 | Nothing Internal in a Deploy | manual |
 | 145 | Clone Test | manual |
 
-## Manual rows that matter for a PIN pad
+## Manual rows that matter for a PIN pad (v2 site, 22 Dec 2026)
+
+The PIN check itself moved to the server in v2 (`00-hq/site/netlify/functions/_pinveil/`, its own checks). These rows cover the site.
 
 | Check | Status | Proof |
 |---|---|---|
-| Random numbers from a secure source (pen-test 136, "Math.random tokens") | ✅ | `core.js` uses `crypto.getRandomValues` with rejection sampling; test fails if `Math.random` appears in `src/`; chi-square test over 20,000 layouts |
-| Constant-time compare (pen-test 137, timing) | ✅ | `constEq` + PBKDF2 hash compare; tested |
-| Stored secret hashing | ✅ | PBKDF2-SHA256, 600,000 rounds (OWASP 2023), 16-byte random salt |
-| Rate limits / brute force | ✅ | 5 free tries, then 30 s doubling to 1 h (`lockoutMs`), tested |
-| Input validation / Unicode digits (pen-test 143) | ✅ | only ASCII `0-9`, length 4-8; full-width digits rejected (test) |
-| Secrets in code | ✅ | none; no keys, no server |
-| Network / data leaving the page | ✅ | CSP `connect-src 'none'` in page meta and `netlify.toml`; test fails on fetch/XHR/beacon/WebSocket |
+| Random numbers from a secure source (pen-test 136) | ✅ | the site makes no secrets; the only randomness (retry jitter) uses `crypto.getRandomValues`; `test/site.test.js` fails if `Math.random` appears in `src/` |
+| Digits never in the page | ✅ | keys are blank buttons named by position over a server picture; test asserts every key's text is empty and a tap sends only `s`, `t`, `slot` |
+| Secrets in the browser | ✅ | the dashboard shows a new secret once in a dialog, wipes it on Done and only shows hints afterwards (tested); the sandbox's demo key is a throwaway 1-hour test key held in memory only |
+| XSS | ✅ | no `innerHTML`/`insertAdjacentHTML`/`eval` in `src/` (test); every string goes in as text through `PVSite.h` |
+| CSRF on the dashboard | ✅ | every non-GET carries `X-PinVeil-CSRF: 1` (api.js; tested); the server refuses changes without it and checks Origin |
+| Network / data leaving the page | ✅ | CSP `connect-src 'self'` in page meta and `netlify.toml`; only `src/api.js` calls `fetch` (test); no third-party scripts, fonts or analytics (test) |
+| Retries and timeouts | ✅ | GETs retry twice on network/502/503/504 with backoff + jitter; POSTs never auto-retry; every request times out (10 s, taps 8 s) |
 | Clickjacking | ✅ | `X-Frame-Options: DENY` + `frame-ancestors 'none'` |
-| Phone Veil channel input | ✅ | phone view accepts only a 16-hex id and only 10-digit layouts; labels stripped to digits |
-| Wipe on leave | ✅ | `visibilitychange` resets the pad (test) |
-| Logging of PINs | ✅ | nothing logged; the demo PIN lives only as a hash in tab memory |
-| Phone Veil relay (22 Dec) | ✅ | `00-hq/site/netlify/functions/_pinveil/relay.mjs`: strict room (32 hex) / seq / base64url checks, 1,200-byte body cap, 414 on long URLs, JSON content-type only, 300/min per visitor, 10-minute expiry, sequence only goes up (replay refused), no-store + nosniff, no IP stored; 5 tests in `00-hq/site/tests/pinveil-relay.test.mjs` |
-| End-to-end encryption | ✅ | AES-256-GCM in the browser, key only in the QR #fragment (never sent), AAD binds room + seq, key wiped from the phone's address bar; tamper / wrong room / wrong seq / wrong key all fail (`test/relay.test.mjs`) |
-| Server-side rows (auth, DB, CORS, RLS, SAML, JWT, GraphQL, smuggling, cache poisoning…) | ➖ | The relay has no accounts, no database and no cross-site use (same-origin only); a server check of the PIN (Pro) is not built |
-ails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
-| CORS Lockdown (no wildcard origin on routes that read a login) | PASS | no hit |
-| Debug Mode Off in Production | PASS | no hit |
-| Phone Photo Uploads (iPhone HEIC accepted: accept="image/*" or lists heic) | PASS | no photo input that shuts out HEIC |
-| Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
-| Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
-| Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
-| Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
+| Honest claims | ✅ | `docs/security` lists nine things PinVeil does not protect against (research section 6); test fails on "AI-proof"-style claims or a missing limits list |

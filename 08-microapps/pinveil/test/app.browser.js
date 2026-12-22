@@ -1,142 +1,147 @@
-// Real-customer test in Chromium at 390 px, light + dark (CLAUDE.md rule 5): nothing off-screen, every tap target
-// at least 44 px, no console or CSP errors, and a full set-PIN + unlock run in all three modes, with Phone Veil
-// paired to a second "phone" page. Runs in GitHub Actions (.github/workflows/pinveil.yml) or `npm run test:browser`.
+// Real-customer run in Chromium at 390 px, light + dark (Kalpa rule 5), against the in-memory fake API
+// (test/fake-api.js) served on the same origin, like the company site serves /pinveil/api/v1:
+// - landing: no sideways scroll, 44 px controls, the live sandbox unlocks in Shuffle, and Phone Veil with a second
+//   "phone" page that reads the layout and taps it on the big screen;
+// - dashboard empty state, docs and status pages render without sideways scroll or console/CSP errors.
+// Screenshots go to test-results/ (uploaded as a CI artifact). Runs in GitHub Actions (.github/workflows/pinveil.yml)
+// or locally with `npm run test:browser` after `npm i --no-save playwright && npx playwright install chromium`.
+"use strict";
 const test = require("node:test");
 const assert = require("node:assert");
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const { chromium } = require("playwright");
-const jsQR = require("jsqr");
+const { createFake } = require("./fake-api.js");
 
 const ROOT = path.resolve(__dirname, "..");
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff": "font/woff", ".png": "image/png" };
-// The relay function's real core, with an in-memory store, answers /api/relay like Netlify does on the company site.
-async function relayRoute(q, r) {
-  const { relay } = await import("../../../00-hq/site/netlify/functions/_pinveil/relay.mjs");
-  const m = relayRoute.m || (relayRoute.m = new Map());
-  const store = { async get(k) { return m.has(k) ? JSON.parse(m.get(k)) : null; }, async setJSON(k, v) { m.set(k, JSON.stringify(v)); } };
-  let body = ""; for await (const ch of q) body += ch;
-  const res = await relay(new Request("http://local" + q.url, { method: q.method, headers: q.headers, body: q.method === "POST" ? body : undefined }), { ip: "127.0.0.1:" + q.socket.remotePort, store });  // each browser page is its own visitor, as on the real site
-  r.writeHead(res.status, Object.fromEntries(res.headers)); r.end(await res.text());
-}
-function serve() {
+const SHOTS = path.join(ROOT, "test-results");
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".woff": "font/woff", ".woff2": "font/woff2", ".png": "image/png", ".txt": "text/plain", ".xml": "application/xml" };
+
+function serve(fake) {
   return new Promise((res) => {
-    const s = http.createServer((q, r) => {
-      if (q.url.startsWith("/api/relay")) return void relayRoute(q, r);
+    const s = http.createServer(async (q, r) => {
+      if (q.url.startsWith("/pinveil/api/v1/") || q.url.startsWith("/__test/")) {
+        let body = ""; for await (const ch of q) body += ch;
+        const a = fake.handle(q.method, q.url, q.headers, body);
+        r.writeHead(a.status, a.headers); return void r.end(a.body);
+      }
       let u = decodeURIComponent(q.url.split("?")[0].split("#")[0]);
-      if (u === "/") u = "/index.html"; else if (!path.extname(u)) u += ".html";
+      if (u.endsWith("/")) u += "index.html"; else if (!path.extname(u)) u += ".html";
       const p = path.join(ROOT, u);
-      if (!p.startsWith(ROOT) || !fs.existsSync(p)) { r.writeHead(404); return r.end(); }
+      if (!p.startsWith(ROOT) || !fs.existsSync(p)) { r.writeHead(404, { "content-type": "text/html" }); return void fs.createReadStream(path.join(ROOT, "404.html")).pipe(r); }
       r.writeHead(200, { "content-type": TYPES[path.extname(p)] || "application/octet-stream" });
       fs.createReadStream(p).pipe(r);
-    }).listen(0, () => res(s));
+    }).listen(0, "127.0.0.1", () => res(s));
   });
 }
 
-const tapLabel = (page, d) => page.locator(`#pad .pv-key[data-slot]`, { hasText: new RegExp(`^${d}$`) }).tap();
-async function waitMsg(page, re) { await page.waitForFunction((src) => new RegExp(src).test(document.getElementById("msg").textContent), re.source, { timeout: 15000 }); }
+async function check(page, name, problems) {
+  const bad = await page.evaluate(() => {
+    const out = [];
+    if (document.documentElement.scrollWidth > innerWidth + 1) out.push("page scrolls sideways: " + document.documentElement.scrollWidth + " px");
+    document.querySelectorAll("button, summary, .btn, .nav a, .menu a, .foot a, .tabbar a, input:not([type=checkbox]):not([type=radio]), select").forEach((e) => {
+      const r = e.getBoundingClientRect(), st = getComputedStyle(e);
+      if (!r.width || st.visibility === "hidden" || e.closest("[hidden], .hidden, dialog:not([open])")) return;
+      if (r.height < 43.5) out.push(`${e.tagName.toLowerCase()}.${e.className} "${(e.textContent || e.getAttribute("aria-label") || "").trim().slice(0, 30)}" is ${Math.round(r.height)} px tall`);
+    });
+    return out;
+  });
+  assert.deepStrictEqual(bad, [], name);
+  assert.deepStrictEqual(problems.splice(0), [], name + ": console or CSP errors");
+}
 
-test("390 px, light + dark: layout, tap sizes and all three modes work like a customer would use them", async () => {
-  const srv = await serve(), base = `http://127.0.0.1:${srv.address().port}/`;
+async function tapPin(page, base, pin, fromPhone) {
+  for (let i = 0; i < pin.length; i++) {
+    let slot;
+    if (fromPhone) {   // read the layout the way a customer does: from their own phone's big grid
+      await fromPhone.waitForFunction((n) => document.getElementById("progress").getAttribute("aria-label").startsWith(n + " of"), i);
+      const cells = await fromPhone.$$eval("#grid .bigcell:not(.fn)", (cs) => cs.map((c) => c.textContent));
+      slot = cells.indexOf(pin[i]);
+    } else {
+      await page.waitForFunction(() => { const f = document.querySelector("#device .face"); const im = f && f.querySelector("img.digits"); return f && !f.classList.contains("loading") && im && im.complete; });
+      const lay = await (await fetch(base + "__test/layout?s=" + (await (await fetch(base + "__test/last")).json()).session)).json();
+      slot = lay.layout.indexOf(String((Number(pin[i]) + (lay.k || 0)) % 10));
+    }
+    await page.locator(`#device .key[data-slot="${slot}"]`).tap();
+  }
+}
+
+test("390 px, light + dark: landing sandbox (Shuffle and Phone Veil), dashboard empty state, docs and status", async () => {
+  fs.mkdirSync(SHOTS, { recursive: true });
   const browser = await chromium.launch();
   try {
     for (const scheme of ["light", "dark"]) {
+      const fake = createFake({ merchant: "Corner Gym" });
+      const srv = await serve(fake), base = `http://127.0.0.1:${srv.address().port}/`;
       const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, hasTouch: true, isMobile: true });
-      await ctx.addInitScript(() => {  // record what the page tries to speak
-        window.__spoken = [];
-        window.speechSynthesis.speak = (u) => window.__spoken.push(u.text);
-      });
       const page = await ctx.newPage(), problems = [];
       page.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
       page.on("pageerror", (e) => problems.push(String(e)));
+
+      // landing
       await page.goto(base);
+      await page.screenshot({ path: path.join(SHOTS, `landing-top-${scheme}.png`) });
+      await check(page, `landing ${scheme}`, problems);
+      await page.fill("#sbPin", "4071");
+      await page.locator("#sbSet").tap();
+      await tapPin(page, base, "4071");
+      await page.waitForFunction(() => document.getElementById("sbVerdict").textContent === "Unlocked", null, { timeout: 15000 });
+      assert.strictEqual(await page.locator("#camHand").textContent(), "10,000");
+      await page.locator("#try").scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(SHOTS, `sandbox-shuffle-${scheme}.png`) });
+      await page.screenshot({ path: path.join(SHOTS, `landing-full-${scheme}.png`), fullPage: true });
 
-      // nothing wider than the phone, every visible control at least 44 px tall and wide-ish
-      const layout = await page.evaluate(() => {
-        const bad = [];
-        if (document.documentElement.scrollWidth > innerWidth + 1) bad.push("page scrolls sideways: " + document.documentElement.scrollWidth);
-        document.querySelectorAll("a[href],button,summary,input").forEach((e) => {
-          const r = e.getBoundingClientRect(), st = getComputedStyle(e);
-          if (!r.width || st.visibility === "hidden" || e.closest(".hidden")) return;
-          if (e.classList.contains("skip")) return;  // skip link is off-screen until focused, by design
-          const minH = e.tagName === "INPUT" ? 22 : 44;
-          if (r.height < minH - 0.5) bad.push(`${e.tagName} "${(e.textContent || e.id).trim().slice(0, 20)}" is ${r.height.toFixed(0)}px tall`);
-          if (r.right > innerWidth + 1 && !e.closest(".scroll")) bad.push(`${e.tagName} "${e.textContent.trim().slice(0, 20)}" off-screen`);
-        });
-        return bad;
-      });
-      assert.deepStrictEqual(layout, [], scheme);
-
-      // 1. set a test PIN with the shuffled pad
-      for (const d of "1590") await tapLabel(page, d);
-      await waitMsg(page, /Test PIN saved/);
-
-      // 2a. unlock in Shuffle
-      for (const d of "1590") await tapLabel(page, d);
-      await waitMsg(page, /Unlocked/);
-
-      // 2b. Earphones: confirm, hear a number, tap digit + number
-      await page.tap("#tryAgain");
-      await page.tap('[data-mode="shift"]');
-      await page.tap("#ears");
-      for (const d of "1590") {
-        const k = await page.evaluate(() => document.getElementById("pad").shift);
-        const said = await page.evaluate(() => window.__spoken.at(-1));
-        assert.strictEqual(said, "Add " + k);
-        await tapLabel(page, String((+d + k) % 10));
-      }
-      await waitMsg(page, /Unlocked/);
-      assert.strictEqual(await page.textContent("#leftScreen"), "10,000");
-
-      // 2c. Phone Veil, with the phone view in a second page of the same browser
-      await page.tap('[data-mode="veil"]');
-      const blank = await page.$$eval("#pad .pv-key[data-slot]", (ks) => ks.every((k) => k.textContent === ""));
-      assert.ok(blank, "big screen shows no digits");
-      const href = await page.getAttribute("#phoneLink", "href");
-      const phone = await ctx.newPage();
-      await phone.goto(base + href);
-      for (let n = 0; n < 4; n++) {
-        await phone.waitForFunction((n) => document.querySelector(".pv-phone-info").textContent.includes(n + " of 4"), n);
-        const cells = await phone.$$eval(".pv-phone-cell:not(.fn)", (cs) => cs.map((c) => c.textContent));
-        const slot = cells.indexOf("1590"[n]);
-        await page.locator("#pad .pv-key[data-slot]").nth(slot).tap();
-      }
-      await waitMsg(page, /Unlocked/);
-      // the in-page phone view and the second window both end on "Done" and stop showing numbers
-      await page.waitForFunction(() => /Done/.test(document.querySelector("#phone .pv-phone-info").textContent));
-      await phone.waitForFunction(() => /Done/.test(document.querySelector(".pv-phone-info").textContent));
-      await phone.close();
-
-      // 2d. A real second phone: scan the QR code, open the link in its own browser, unlock from its labels
-      await page.tap("#tryAgain");
-      await page.tap('[data-mode="shuffle"]'); await page.tap('[data-mode="veil"]');  // a fresh pairing
-      await page.waitForSelector("#pairQr svg");
-      const px = await page.evaluate(async () => {
-        const svg = document.querySelector("#pairQr svg"), img = new Image(), c = document.createElement("canvas");
-        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(new XMLSerializer().serializeToString(svg));
-        await img.decode(); c.width = c.height = 600;
-        const x = c.getContext("2d"); x.imageSmoothingEnabled = false; x.drawImage(img, 0, 0, 600, 600);
-        return Array.from(x.getImageData(0, 0, 600, 600).data);
-      });
-      const link = jsQR(new Uint8ClampedArray(px), 600, 600).data;
-      assert.match(link, /\/phone#r=[0-9a-f]{32}&k=[A-Za-z0-9_-]{43}$/);
+      // Phone Veil with a second "phone"
+      await page.locator('#sbModes [data-mode="veil"]').tap();
+      await page.waitForSelector("#device .qr svg");
+      const last = await (await fetch(base + "__test/last")).json();
       const phoneCtx = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: scheme, hasTouch: true, isMobile: true });
-      const realPhone = await phoneCtx.newPage();
-      realPhone.on("pageerror", (e) => problems.push("phone: " + e));
-      await realPhone.goto(link);
-      assert.strictEqual(new URL(realPhone.url()).hash, "", "the key is wiped from the phone's address bar");
-      for (let n = 0; n < 4; n++) {
-        await realPhone.waitForFunction((n) => document.querySelector(".pv-phone-info").textContent.includes(n + " of 4"), n, { timeout: 15000 });
-        const cells = await realPhone.$$eval(".pv-phone-cell:not(.fn)", (cs) => cs.map((c) => c.textContent));
-        await page.locator("#pad .pv-key[data-slot]").nth(cells.indexOf("1590"[n])).tap();
-      }
-      await waitMsg(page, /Unlocked/);
-      await realPhone.waitForFunction(() => /Done/.test(document.querySelector(".pv-phone-info").textContent));
+      const phone = await phoneCtx.newPage(), phoneProblems = [];
+      phone.on("pageerror", (e) => phoneProblems.push(String(e)));
+      await phone.goto(`${base}phone#s=${last.session}&p=${last.p}`);
+      assert.strictEqual(new URL(phone.url()).hash, "", "pair code wiped from the phone's address bar");
+      await phone.waitForSelector("#vMatch:not(.hidden)");
+      assert.strictEqual(await phone.locator("#merchant").textContent(), "Corner Gym");
+      const sas = await phone.locator("#sas").textContent();
+      await page.waitForSelector("#device .sas");
+      assert.strictEqual(await page.locator("#device .sas").textContent(), sas, "same match code on both screens");
+      await phone.screenshot({ path: path.join(SHOTS, `phone-match-${scheme}.png`) });
+      await page.getByRole("button", { name: "Codes match" }).tap();
+      await phone.waitForSelector("#vKeys:not(.hidden)");
+      await phone.screenshot({ path: path.join(SHOTS, `phone-keys-${scheme}.png`) });
+      await tapPin(page, base, "4071", phone);
+      await page.waitForFunction(() => document.getElementById("sbVerdict").textContent === "Unlocked", null, { timeout: 15000 });
+      await phone.waitForSelector("#vEnd:not(.hidden)");
+      await check(phone, `phone ${scheme}`, phoneProblems);
       await phoneCtx.close();
+      await check(page, `landing after Phone Veil ${scheme}`, problems);
 
-      assert.deepStrictEqual(problems, [], scheme + " console/CSP errors");
+      // dashboard: signed in, no projects yet
+      fake.state.signedIn = true;
+      await page.goto(base + "dashboard/");
+      await page.waitForSelector("#empty:not(.hidden)");
+      await page.screenshot({ path: path.join(SHOTS, `dashboard-empty-${scheme}.png`), fullPage: true });
+      await check(page, `dashboard ${scheme}`, problems);
+      await page.fill("#projName0", "Front desk");
+      await page.locator("#emptyBtn").tap();
+      await page.waitForSelector("#v-keys:not([hidden])");
+      await page.getByRole("button", { name: "Create test keys" }).tap();
+      await page.waitForSelector("#dlgSecret[open]");
+      await page.screenshot({ path: path.join(SHOTS, `dashboard-secret-${scheme}.png`) });
+      fake.state.signedIn = false;
+
+      // docs and status
+      for (const [p, shot] of [["docs/", "docs-quickstart"], ["docs/api", "docs-api"], ["docs/security", "docs-security"], ["status/", "status"]]) {
+        await page.goto(base + p);
+        if (p === "status/") await page.waitForFunction(() => document.getElementById("statusTitle").textContent !== "Checking…");
+        await page.screenshot({ path: path.join(SHOTS, `${shot}-${scheme}.png`), fullPage: p !== "docs/api" });
+        await check(page, `${p} ${scheme}`, problems);
+      }
       await ctx.close();
+      srv.close();
     }
-  } finally { await browser.close(); srv.close(); }
+  } finally {
+    await browser.close();
+  }
 });

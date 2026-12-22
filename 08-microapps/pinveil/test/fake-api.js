@@ -51,6 +51,7 @@ function createFake(opts = {}) {
     st.calls.push({ method, route, headers, body: b });
     const auth = String(headers.authorization || headers.Authorization || "").replace(/^Bearer /, "");
 
+    if (u.pathname.startsWith("/__test/last")) { const s = [...st.sessions.values()].pop(); return out(200, s ? { session: s.id, p: s.pair && s.pair.p } : null); }
     if (u.pathname.startsWith("/__test/layout")) { const s = st.sessions.get(qp("s")); return out(200, s ? { layout: s.lays[s.taps.length], k: s.shifts && s.shifts[s.taps.length] } : null); }
     if (route === "health") return out(st.health.status, st.health.body);
     if (route.startsWith("dash/")) return dash(method, route.slice(5), b, headers);

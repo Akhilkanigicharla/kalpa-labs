@@ -8,13 +8,13 @@ for the result and decides. The page never learns the PIN or the result from Pin
 |---|---|---|
 | `server.mjs` | Merchant backend, plain Node `http`, no framework: `POST /start`, `POST /finish`, optional `POST /webhook`, serves the page | 51 |
 | `public/index.html` | Kiosk page: customer number, three "how to type" buttons, one `<script>` tag for the SDK | 26 |
-| `public/kiosk.js` | Opens the pad, posts the session id to `/finish`, shows the shop's answer | 22 |
+| `public/kiosk.js` | Opens the pad, posts the session id to `/finish`, shows the shop's answer | 24 |
 | `public/kiosk.css` | Optional looks | 7 |
 
-**106 lines in all, of which 19 touch PinVeil** (counted 22 Dec 2026): in `server.mjs` the import, `new PinVeil(...)`,
+**108 lines in all, of which 20 touch PinVeil** (counted 22 Dec 2026): in `server.mjs` the import, `new PinVeil(...)`,
 `sessions.create` and remembering which customer it is for (2), the locked-PIN message (1), `verify` and the decision
-(3), the webhook check (2); in the page the `<script src>` tag (1) and the `PinVeil.mount(...)` call with `onDone` (8).
-The rest is an ordinary web page and HTTP server. That is the "under 10 minutes" proof: copy the 19 lines, change the
+(3), the webhook check (2); in the page the `<script src>` tag (1) and the `PinVeil.mount(...)` call with `onDone` (9).
+The rest is an ordinary web page and HTTP server. That is the "under 10 minutes" proof: copy the 20 lines, change the
 names, done.
 
 ## Steps (about 10 minutes)

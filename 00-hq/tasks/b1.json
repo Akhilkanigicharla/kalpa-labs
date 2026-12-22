@@ -1889,5 +1889,41 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b1-seo-20261222.md"
+ },
+ {
+  "id": "CEO-b1-20261222-1",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "BotBhai outreach drafts for first 10 customers",
+  "details": "Write 5 personalized outreach messages (DM/email/WhatsApp) targeting salon owners per the first-10-customers plan, using the offer, blueprint, and depth docs. Each draft must be ready for Akhil's approval before sending. Check against OFFER.md for pricing (₹999/₹4,999) and BLUEPRINT.md for value props. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "todo",
+  "read": [
+   "01-botbhai/PLAN.md",
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/docs/BLUEPRINT.md",
+   "01-botbhai/docs/DEPTH.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "from": "ceo-autopilot"
+ },
+ {
+  "id": "CEO-b1-20261222-2",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "BotBhai weekly objection handling",
+  "details": "Produce 5 common salon owner objections (price, trust, tech skill, time, ROI) with concise, honest replies grounded in the product's current capabilities and pricing. This equips Akhil for live responses once outreach gets replies. Base replies on OFFER.md and DEPTH.md realities. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "todo",
+  "read": [
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/docs/DEPTH.md",
+   "01-botbhai/docs/ADDONS.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "from": "ceo-autopilot"
  }
 ]

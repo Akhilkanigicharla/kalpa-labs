@@ -1,0 +1,60 @@
+# One-off check (22 Dec 2026): why Cloudflare Workers AI answers 401 and Gemma on the Gemini API answers 400 for the agents.
+# Prints only HTTP status codes and the providers' error codes/messages; never a key, token or account id. Branch-only, deleted after.
+name: diag providers
+on:
+  push:
+    branches: [diag/providers-2212]
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Probe
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACC: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          GM_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json, os, re, urllib.request, urllib.error
+          tok, acc, gm = os.environ.get("CF_TOKEN", ""), os.environ.get("CF_ACC", ""), os.environ.get("GM_KEY", "")
+          def scrub(s):
+              for v in (tok, acc, gm):
+                  if v: s = s.replace(v, "***")
+              return s[:400]
+          def req(url, data=None, hdr=None):
+              r = urllib.request.Request(url, data=json.dumps(data).encode() if data is not None else None,
+                                         headers={"Content-Type": "application/json", **(hdr or {})})
+              try:
+                  with urllib.request.urlopen(r, timeout=60) as x:
+                      return x.status, x.read(3000).decode("utf-8", "replace")
+              except urllib.error.HTTPError as e:
+                  return e.code, e.read(3000).decode("utf-8", "replace")
+              except Exception as e:
+                  return 0, str(e)
+          print("CLOUDFLARE_API_TOKEN set:", bool(tok), "length", len(tok), "has spaces/newline:", tok != tok.strip())
+          print("CLOUDFLARE_ACCOUNT_ID set:", bool(acc), "length", len(acc), "looks like 32 hex:", bool(re.fullmatch(r"[0-9a-f]{32}", acc.strip())))
+          if tok:
+              s, b = req("https://api.cloudflare.com/client/v4/user/tokens/verify", hdr={"Authorization": f"Bearer {tok.strip()}"})
+              print("user token verify:", s, scrub(b))
+              if acc:
+                  s, b = req(f"https://api.cloudflare.com/client/v4/accounts/{acc.strip()}/tokens/verify", hdr={"Authorization": f"Bearer {tok.strip()}"})
+                  print("account token verify:", s, scrub(b))
+          if tok and acc:
+              msg = [{"role": "user", "content": "Reply with the word ok."}]
+              for model in ("@cf/openai/gpt-oss-20b", "@cf/meta/llama-3.1-8b-instruct"):
+                  s, b = req(f"https://api.cloudflare.com/client/v4/accounts/{acc.strip()}/ai/v1/chat/completions",
+                             {"model": model, "messages": msg, "max_tokens": 50}, {"Authorization": f"Bearer {tok.strip()}"})
+                  print("workers ai", model, s, scrub(b)[:300])
+          if gm:
+              url = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+              base = [{"role": "user", "content": "Reply with the word ok."}]
+              sysm = [{"role": "system", "content": "Be brief."}] + base
+              for model in ("gemma-4-26b-a4b-it", "gemma-4-31b-it"):
+                  for name, pay in (("plain", {"messages": base}), ("system", {"messages": sysm}),
+                                    ("effort", {"messages": base, "reasoning_effort": "low"}),
+                                    ("max8000", {"messages": base, "max_tokens": 8000})):
+                      s, b = req(url, {"model": model, **pay}, {"Authorization": f"Bearer {gm}"})
+                      print("gemini api", model, name, s, scrub(b)[:250])
+          PY

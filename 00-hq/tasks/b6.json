@@ -593,7 +593,7 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 06-finops",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "06-finops/design/ux-check.md",
    "06-finops/README.md"
@@ -611,6 +611,9 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b6-enhance-20261222.md"
+  "output": "00-hq/knowledge/R-b6-enhance-20261222.md",
+  "reviewed": "2026-12-22T16:53:10Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The second improvement (X-ray Intake Form) is off‑task and not a customer‑visible enhancement for the 06‑finops app.",
+  "closed_by": "closer (free models)"
  }
 ]

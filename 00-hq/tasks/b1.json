@@ -86,7 +86,7 @@
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/docs/BLUEPRINT.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-12-22T16:50:53Z",
   "output": "00-hq/knowledge/K005.md",
@@ -100,7 +100,10 @@
    "complete": 4,
    "rules": 4
   },
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T16:53:10Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents specific pricing (₹2,999, ₹1,499, etc.) and file paths that are not present in the provided context, violating the rule against inventing facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K025",

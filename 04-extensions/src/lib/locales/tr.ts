@@ -316,5 +316,6 @@ export const TR: Listed = {
 847: "Kural eklendi. Bu sitelerden açılan yeni sekmeler gruba katılır.", 848: "Kural eklendi.", 849: "Gruba bir ad verin.",
 850: "“$1” için en az bir site ekleyin, örneğin github.com.", 851: "En fazla $1 kuralınız olabilir.", 852: "Kuralı kaldır: $1", 853: "ör. github.com, *.atlassian.net, docs.google.com/document",
 854: "Kapatılan pencere", 855: "Diğer araçlar", 856: "Kaydedildi ve kapatıldı. Sekmeleriniz aşağıdaki listenin en üstünde.", 857: "Yeniden açın", 
-858: "Tab Lifeboat ihtiyacınızı karşılıyor mu?", 859: "Tek dokunuşla neyi düzeltmemiz gerektiğini söyleyin.", 860: "Evet", 861: "Pek değil", 
+858: "Tab Lifeboat ihtiyacınızı karşılıyor mu?", 859: "Tek dokunuşla neyi düzeltmemiz gerektiğini söyleyin.", 860: "Evet", 861: "Pek değil",
+862: "Siz iptal edene kadar her yıl yenilenir.",
 };

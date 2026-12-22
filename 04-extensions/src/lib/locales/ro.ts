@@ -701,4 +701,5 @@ export const RO: Dict = {
   "One tap tells us what to fix.": "O atingere ne spune ce să reparăm.",
   "Yes": "Da",
   "Not really": "Nu chiar",
+  "Renews every year until you cancel.": "Se reînnoiește în fiecare an până anulezi.",
 };

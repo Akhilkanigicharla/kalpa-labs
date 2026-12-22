@@ -45,16 +45,19 @@ export const UNINSTALL_PAGE = "https://kalpalabs.dpdns.org/tab-lifeboat/uninstal
 /** v2.0 prices (Akhil 12 Dec 2026: weekly "like 2 or 1", monthly and lifetime). Approved by Akhil 12 Dec 2026 19:28 IST; month and lifetime
  *  lowered on his pick 12 Dec 2026 23:24 IST ("Keep week at $1.99": $2.99 a month, $12 lifetime, after the wide rival search); research
  *  in /mnt/project-files/tab-lifeboat-2/research/. INR for India, EUR across Europe, USD elsewhere. Order = the cards. */
+// Prices of 22 Dec 2026 (Akhil said yes to the USD prices in 00-hq/worldwide-readiness.md §3: $4 a month, $36 a year,
+// $19 lifetime, weekly plan dropped). Euro prices use the same numbers, as before. Rupee monthly and lifetime stay as
+// approved on 12 Dec (₹149, ₹599); the rupee yearly price ₹1,299 is a proposal waiting on his word.
 export const PRICES = {
-  week: { usd: "$1.99", eur: "€1.99", inr: "₹99", per: "/week" },
-  month: { usd: "$2.99", eur: "€2.99", inr: "₹149", per: "/month" },
-  lifetime: { usd: "$12", eur: "€12", inr: "₹599", per: " once" },
+  month: { usd: "$4", eur: "€4", inr: "₹149", per: "/month" },
+  year: { usd: "$36", eur: "€36", inr: "₹1,299", per: "/year" },
+  lifetime: { usd: "$19", eur: "€19", inr: "₹599", per: " once" },
 } as const;
-/** "Save N%" for the monthly card: a month of weekly payments (52/12 weeks) against one monthly payment. */
-export function monthlySaving(week: string, month: string): number {
+/** "Save N%" for the yearly card: one yearly payment against twelve monthly ones, from the shown currency's numbers. */
+export function yearlySaving(month: string, year: string): number {
   const n = (t: string) => Number(t.replace(/[^0-9.]/g, ""));
-  const w = n(week), m = n(month);
-  return w > 0 && m > 0 ? Math.max(0, Math.round((1 - m / ((w * 52) / 12)) * 100)) : 0;
+  const m = n(month), y = n(year);
+  return m > 0 && y > 0 ? Math.max(0, Math.round((1 - y / (m * 12)) * 100)) : 0;
 }
 
 /** v2.7 review: nobody had told us why they stopped (no uninstall answers, no feedback). So once, after the first 3 quiet

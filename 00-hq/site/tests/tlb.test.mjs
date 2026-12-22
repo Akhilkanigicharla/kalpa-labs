@@ -16,7 +16,7 @@ const kp = await webcrypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-25
 const priv = await webcrypto.subtle.exportKey("jwk", kp.privateKey), pub = await webcrypto.subtle.exportKey("jwk", kp.publicKey);
 const SECRET_RAW = Buffer.from("test-only-webhook-secret-0123456789");
 const env = { DODO_ENV: "test", DODO_API_KEY: "test_key", DODO_WEBHOOK_SECRET: `whsec_${SECRET_RAW.toString("base64")}`, TLB_LICENCE_PRIVATE_JWK: JSON.stringify(priv), TLB_LICENCE_PUBLIC_KEY: `${pub.x}.${pub.y}`,
-  TLB_PRODUCT_WEEK: "pdt_week", TLB_PRODUCT_MONTH: "pdt_month", TLB_PRODUCT_LIFETIME: "pdt_life", TLB_PRODUCT_WEEK_INR: "pdt_week_inr", TLB_PRODUCT_MONTH_INR: "pdt_month_inr", TLB_PRODUCT_LIFETIME_INR: "pdt_life_inr", TLB_PRODUCT_WEEK_EUR: "pdt_week_eur", TLB_PRODUCT_MONTH_EUR: "pdt_month_eur", TLB_PRODUCT_LIFETIME_EUR: "pdt_life_eur" };
+  TLB_PRODUCT_YEAR: "pdt_year", TLB_PRODUCT_MONTH: "pdt_month", TLB_PRODUCT_LIFETIME: "pdt_life", TLB_PRODUCT_YEAR_INR: "pdt_year_inr", TLB_PRODUCT_MONTH_INR: "pdt_month_inr", TLB_PRODUCT_LIFETIME_INR: "pdt_life_inr", TLB_PRODUCT_YEAR_EUR: "pdt_year_eur", TLB_PRODUCT_MONTH_EUR: "pdt_month_eur", TLB_PRODUCT_LIFETIME_EUR: "pdt_life_eur" };
 const S = settings(env); const PUB = publicJwk(env.TLB_LICENCE_PUBLIC_KEY);
 const NOW = Date.UTC(2026, 11, 17, 12);
 const memStore = () => { const m = new Map(); return { m, get: async (k) => (m.has(k) ? structuredClone(m.get(k)) : null), set: async (k, v) => void m.set(k, structuredClone(v)) }; };
@@ -27,11 +27,11 @@ function signed(ev, { now = NOW, id = `msg_${++hookN}`, secret = SECRET_RAW } = 
   return new Request("https://x/tlb/api/webhook", { method: "POST", body, headers: { "webhook-id": id, "webhook-timestamp": ts, "webhook-signature": `v1,${sig}`, "content-type": "application/json" } });
 }
 const iso = (t) => new Date(t).toISOString();
-const sub = (type, over = {}) => ({ type, data: { subscription_id: "sub_TEST01", product_id: "pdt_week", status: "active", next_billing_date: iso(NOW + 7 * DAY), customer: { email: "Buyer@Example.com" }, metadata: { app: "tab-lifeboat", bill: "week" }, ...over } });
+const sub = (type, over = {}) => ({ type, data: { subscription_id: "sub_TEST01", product_id: "pdt_year", status: "active", next_billing_date: iso(NOW + 7 * DAY), customer: { email: "Buyer@Example.com" }, metadata: { app: "tab-lifeboat", bill: "year" }, ...over } });
 const pay = (type, over = {}) => ({ type, data: { payment_id: "pay_TEST01", product_cart: [{ product_id: "pdt_life", quantity: 1 }], customer: { email: "buyer@example.com" }, metadata: { app: "tab-lifeboat", bill: "lifetime" }, ...over } });
 
 test("nothing is sold until every setting is in place", async () => {
-  const r = await buy(new Request("https://x/tlb/buy?bill=week"), { env: {}, ip: "1.1.1.1" });
+  const r = await buy(new Request("https://x/tlb/buy?bill=year"), { env: {}, ip: "1.1.1.1" });
   assert.equal(r.status, 503);
   assert.equal(settings({}).missing.length, 13);   // 4 secrets/keys + 9 products (3 plans × USD, EUR, INR)
   assert.deepEqual(settings(env).missing, []);
@@ -44,7 +44,7 @@ test("nothing is sold until every setting is in place", async () => {
 });
 
 test("checkout: an over-long link is refused (414) before anything else", async () => {
-  const r = await buy(new Request(`https://x/tlb/buy?bill=week&x=${"a".repeat(2100)}`), { env, ip: "1.1.1.9" });
+  const r = await buy(new Request(`https://x/tlb/buy?bill=year&x=${"a".repeat(2100)}`), { env, ip: "1.1.1.9" });
   assert.equal(r.status, 414); assert.match(await r.text(), /too long/);
 });
 
@@ -58,7 +58,7 @@ test("checkout: our product, our thank-you page, our metadata; only a Dodo addre
   assert.deepEqual(b, { product_cart: [{ product_id: "pdt_month_inr", quantity: 1 }], return_url: "https://kalpalabs.dpdns.org/tab-lifeboat/thanks/", metadata: { app: "tab-lifeboat", bill: "month", cur: "inr" } });   // ₹149 shown, ₹149 product charged
   assert.equal(calls[0].init.headers.authorization, "Bearer test_key");
   assert.equal((await buy(new Request("https://x/tlb/buy?bill=month"), { env, ip: "2.2.2.3", fetchFn: fake("https://evil.example/pay") })).status, 502);
-  const down = await buy(new Request("https://x/tlb/buy?bill=week"), { env, ip: "2.2.2.4", fetchFn: async () => { throw new Error("offline"); } });
+  const down = await buy(new Request("https://x/tlb/buy?bill=year"), { env, ip: "2.2.2.4", fetchFn: async () => { throw new Error("offline"); } });
   assert.equal(down.status, 502); assert.match(await down.text(), /Nothing was charged/); assert.match(down.headers.get("content-type"), /text\/html/);
   assert.equal((await buy(new Request("https://x/tlb/buy?bill=yearly"), { env, ip: "2.2.2.5" })).status, 400);
 });
@@ -117,9 +117,9 @@ test("case 3 and 4: pending and failed payments unlock nothing and say so", asyn
   assert.equal((await lookup(st, { paymentId: "pay_UPI001", email: "buyer@example.com" }, NOW)).state, "ready");
 });
 
-test("case 5 and 6: weekly renewals give a fresh key through refresh; a late Indian debit stays inside the grace days", async () => {
+test("case 5 and 6: yearly renewals give a fresh key through refresh; a late Indian debit stays inside the grace days", async () => {
   const st = memStore();
-  await handleEvent(S, st, { type: "payment.succeeded", data: { payment_id: "pay_W1", subscription_id: "sub_TEST01", customer: { email: "buyer@example.com" }, metadata: { app: "tab-lifeboat", bill: "week" } } }, NOW);
+  await handleEvent(S, st, { type: "payment.succeeded", data: { payment_id: "pay_W1", subscription_id: "sub_TEST01", customer: { email: "buyer@example.com" }, metadata: { app: "tab-lifeboat", bill: "year" } } }, NOW);
   assert.equal((await lookup(st, { paymentId: "pay_W1", email: "buyer@example.com" }, NOW)).state, "paid");   // key comes with subscription.active
   await handleEvent(S, st, sub("subscription.active"), NOW);
   const first = await lookup(st, { subscriptionId: "sub_TEST01", email: "buyer@example.com" }, NOW);
@@ -233,7 +233,7 @@ test("audit 6: a refund that arrives before its payment still ends Pro; a subscr
   assert.equal((await refresh(S, st, (await st.get("lic:sub_S5")).key)).state, "revoked");
 });
 
-test("audit 5 / case 12: buying lifetime stops the same buyer's weekly plan from renewing", async () => {
+test("audit 5 / case 12: buying lifetime stops the same buyer's yearly plan from renewing", async () => {
   const st = memStore(); const calls = [];
   const fetchFn = async (u, init) => { calls.push([u, init?.method, init?.body]); return new Response("{}", { status: 200 }); };
   await webhook(signed(sub("subscription.active")), { env, store: st, now: NOW, fetchFn });
@@ -281,9 +281,9 @@ test("ref 1: the invite code is stable, 8 chars of the spec's alphabet, and matc
 });
 
 test("ref 2: checkout carries metadata.ref only for a valid code; /tlb/buy passes it through", async () => {
-  assert.equal(checkoutBody(S, "week", "usd", CODE).metadata.ref, CODE);
-  for (const bad of ["", "abcdefgh", "ABCDEFG1", "ABCDEFGHI", "ABCDEFGO", "<script>", null, 12345678]) assert.equal("ref" in checkoutBody(S, "week", "usd", bad).metadata, false, String(bad));
-  assert.equal("ref" in checkoutBody(S, "week").metadata, false);
+  assert.equal(checkoutBody(S, "year", "usd", CODE).metadata.ref, CODE);
+  for (const bad of ["", "abcdefgh", "ABCDEFG1", "ABCDEFGHI", "ABCDEFGO", "<script>", null, 12345678]) assert.equal("ref" in checkoutBody(S, "year", "usd", bad).metadata, false, String(bad));
+  assert.equal("ref" in checkoutBody(S, "year").metadata, false);
   const calls = []; const fetchFn = async (u, init) => { calls.push(JSON.parse(init.body)); return new Response(JSON.stringify({ checkout_url: "https://test.checkout.dodopayments.com/s/1" }), { status: 200 }); };
   await buy(new Request(`https://x/tlb/buy?bill=lifetime&cur=inr&ref=${CODE}`), { env, ip: "7.7.7.1", fetchFn });
   await buy(new Request("https://x/tlb/buy?bill=lifetime&ref=bad%20code"), { env, ip: "7.7.7.2", fetchFn });
@@ -291,7 +291,7 @@ test("ref 2: checkout carries metadata.ref only for a valid code; /tlb/buy passe
 });
 
 const refPay = (id, over = {}) => pay("payment.succeeded", { payment_id: id, metadata: { app: "tab-lifeboat", bill: "lifetime", ref: CODE }, ...over });
-const refSub = (type, id, over = {}) => sub(type, { subscription_id: id, metadata: { app: "tab-lifeboat", bill: "week", ref: CODE }, ...over });
+const refSub = (type, id, over = {}) => sub(type, { subscription_id: id, metadata: { app: "tab-lifeboat", bill: "year", ref: CODE }, ...over });
 const credits = async (st) => (await st.get(`ref:${CODE}`))?.credits ?? [];
 
 test("ref 3: a credit is recorded once for a first lifetime and a first subscription, never for a renewal or a repeat", async () => {

@@ -57,7 +57,7 @@ TERMS = f"""
 <tr><td>Chart Story skill</td><td>₹299 or $9, one payment</td><td>An add-on skill for Claude that makes animated chart videos (bar chart races, line charts, columns), downloaded right after payment. It needs a paid Claude plan with code execution turned on.</td></tr>
 <tr><td>Map Story + Chart Story skills</td><td>₹499 or $15, one payment</td><td>Both add-on skills above together, each downloaded right after payment.</td></tr>
 <tr><td>Map Story video made for you</td><td>₹499 or $15 a video</td><td>One map video of 20 to 45 seconds made from the brief you write, on a private order page within 24 hours, with one free change</td></tr>
-<tr><td>Tab Lifeboat Pro</td><td>$1.99 (₹99) a week or $2.99 (₹149) a month, renewing until you cancel; or $12 (₹599) once for lifetime</td><td>Pro features in the extension; renewals and cancelling as in our refund and cancellation policy</td></tr>
+<tr><td>Tab Lifeboat Pro</td><td>$4 (₹149) a month or $36 (₹1,299) a year, renewing until you cancel; or $19 (₹599) once for lifetime</td><td>Pro features in the extension; renewals and cancelling as in our refund and cancellation policy</td></tr>
 </tbody>
 </table>
 <p>A product is on sale only when its page shows a working buy button. The price shown at checkout is the full price you pay. Kalpa Labs is not registered under GST, so no GST is added.</p>
@@ -118,7 +118,7 @@ REFUNDS = f"""
 <p>Refunds to PayPal or Dodo Payments go back to the account or card you paid with, usually within 5 to 7 working days. EU, EEA and UK buyers also have the 14-day right to cancel set out in our <a href="/terms">terms</a>: a download or unlock you asked us to deliver straight away can't be cancelled once delivery has started, but the refund rules above still apply, and a subscription cancelled in its first 14 days is refunded for the unused part. Your own country's consumer law always applies on top of this policy.</p>
 <p>If something is wrong, please email us before opening a dispute with your bank or PayPal: we usually fix it or refund it faster, and a refund from us reaches you sooner than a dispute does.</p>
 <h2>Cancelling a subscription</h2>
-<p>Tab Lifeboat Pro weekly and monthly plans renew until you cancel. Cancel any time by email to <a href="mailto:{SUPPORT}">{SUPPORT}</a>. Cancelling stops the next renewal; Pro stays on until the end of the period you paid for. For Indian cards and UPI, your bank or UPI app tells you at least 24 hours before each renewal.</p>
+<p>Tab Lifeboat Pro monthly and yearly plans renew until you cancel. Cancel any time by email to <a href="mailto:{SUPPORT}">{SUPPORT}</a>. Cancelling stops the next renewal; Pro stays on until the end of the period you paid for. For Indian cards and UPI, your bank or UPI app tells you at least 24 hours before each renewal.</p>
 <h2>Contact</h2>
 {CONTACT}
 """

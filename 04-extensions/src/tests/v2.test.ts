@@ -4,7 +4,7 @@ import { describe, expect, it } from "vitest";
 // @ts-expect-error plain Node ESM tool without types
 import { keygen, sign } from "../tools/licence.mjs";
 import { driveFileName, pack, unpack, upload, verifyBackup } from "../lib/drive";
-import { monthlySaving, PRICES } from "../lib/feedback";
+import { PRICES, yearlySaving } from "../lib/feedback";
 import { detectAndParse, looksMarkdown, parseMarkdown } from "../lib/importers";
 import { GRACE_MS, graceFor, publicJwk, verifyLicence } from "../lib/licence";
 import { checkMsg } from "../lib/messages";
@@ -37,12 +37,14 @@ describe("plans: weekly, monthly, lifetime", async () => {
     await expect(sign(a.priv, { kind: "decade", id: "pay_X1234", now: NOW })).rejects.toThrow(/week, month/);
   });
   it("price cards: week, month, lifetime in every currency; monthly saving computed from the shown prices", () => {
-    expect(Object.keys(PRICES)).toEqual(["week", "month", "lifetime"]);
-    expect(monthlySaving("$1.99", "$3.99")).toBe(54);
-    expect(monthlySaving("₹99", "₹249")).toBe(42);
-    expect(monthlySaving("$1.99", "$2.99")).toBe(65); expect(monthlySaving("₹99", "₹149")).toBe(65);   // prices of 12 Dec 2026 23:24 IST
-    expect(monthlySaving("$1", "$9")).toBe(0);   // never a negative "saving"
-    expect(monthlySaving("", "$3")).toBe(0);
+    expect(Object.keys(PRICES)).toEqual(["month", "year", "lifetime"]);   // 22 Dec 2026: weekly dropped, yearly added
+    expect([PRICES.month.usd, PRICES.year.usd, PRICES.lifetime.usd]).toEqual(["$4", "$36", "$19"]);   // Akhil's yes, 22 Dec 2026
+    expect([PRICES.month.eur, PRICES.year.eur, PRICES.lifetime.eur]).toEqual(["€4", "€36", "€19"]);
+    expect([PRICES.month.inr, PRICES.lifetime.inr]).toEqual(["₹149", "₹599"]);
+    expect(yearlySaving("$4", "$36")).toBe(25);
+    expect(yearlySaving("₹149", "₹1,299")).toBe(27);   // the comma in ₹1,299 is read as a thousands mark
+    expect(yearlySaving("$1", "$20")).toBe(0);   // never a negative "saving"
+    expect(yearlySaving("", "$3")).toBe(0);
   });
 });
 

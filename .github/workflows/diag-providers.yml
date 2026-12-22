@@ -1,5 +1,6 @@
-# One-off check (22 Dec 2026): why Cloudflare Workers AI answers 401 and Gemma on the Gemini API answers 400 for the agents.
-# Prints only HTTP status codes and the providers' error codes/messages; never a key, token or account id. Branch-only, deleted after.
+# One-off check (22 Dec 2026): does the Cloudflare token now work for Workers AI, and which Cloudflare APIs can it read?
+# Read-only calls plus a few free Workers AI test calls. Prints only status codes, counts and provider error codes;
+# never a key, token or account id. Branch-only.
 name: diag providers
 on:
   push:
@@ -8,53 +9,63 @@ permissions: { contents: read }
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 6
     steps:
       - name: Probe
         env:
           CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CF_ACC: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          GM_KEY: ${{ secrets.GEMINI_API_KEY }}
+          D1_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN }}
         run: |
           python3 - <<'PY'
-          import json, os, re, urllib.request, urllib.error
-          tok, acc, gm = os.environ.get("CF_TOKEN", ""), os.environ.get("CF_ACC", ""), os.environ.get("GM_KEY", "")
+          import json, os, urllib.request, urllib.error
+          tok, acc, d1 = (os.environ.get(k, "").strip() for k in ("CF_TOKEN", "CF_ACC", "D1_TOKEN"))
+          B = f"https://api.cloudflare.com/client/v4/accounts/{acc}"
           def scrub(s):
-              for v in (tok, acc, gm):
+              for v in (tok, acc, d1):
                   if v: s = s.replace(v, "***")
-              return s[:400]
-          def req(url, data=None, hdr=None):
+              return s
+          def req(url, data=None, t=tok, raw=False):
               r = urllib.request.Request(url, data=json.dumps(data).encode() if data is not None else None,
-                                         headers={"Content-Type": "application/json", **(hdr or {})})
+                                         headers={"Content-Type": "application/json", "Authorization": f"Bearer {t}"})
               try:
-                  with urllib.request.urlopen(r, timeout=60) as x:
-                      return x.status, x.read(3000).decode("utf-8", "replace")
+                  with urllib.request.urlopen(r, timeout=90) as x:
+                      body = x.read()
+                      return x.status, x.headers.get("Content-Type", ""), body
               except urllib.error.HTTPError as e:
-                  return e.code, e.read(3000).decode("utf-8", "replace")
+                  return e.code, e.headers.get("Content-Type", ""), e.read()
               except Exception as e:
-                  return 0, str(e)
-          print("CLOUDFLARE_API_TOKEN set:", bool(tok), "length", len(tok), "has spaces/newline:", tok != tok.strip())
-          print("CLOUDFLARE_ACCOUNT_ID set:", bool(acc), "length", len(acc), "looks like 32 hex:", bool(re.fullmatch(r"[0-9a-f]{32}", acc.strip())))
-          if tok:
-              s, b = req("https://api.cloudflare.com/client/v4/user/tokens/verify", hdr={"Authorization": f"Bearer {tok.strip()}"})
-              print("user token verify:", s, scrub(b))
-              if acc:
-                  s, b = req(f"https://api.cloudflare.com/client/v4/accounts/{acc.strip()}/tokens/verify", hdr={"Authorization": f"Bearer {tok.strip()}"})
-                  print("account token verify:", s, scrub(b))
-          if tok and acc:
-              msg = [{"role": "user", "content": "Reply with the word ok."}]
-              for model in ("@cf/openai/gpt-oss-20b", "@cf/meta/llama-3.1-8b-instruct"):
-                  s, b = req(f"https://api.cloudflare.com/client/v4/accounts/{acc.strip()}/ai/v1/chat/completions",
-                             {"model": model, "messages": msg, "max_tokens": 50}, {"Authorization": f"Bearer {tok.strip()}"})
-                  print("workers ai", model, s, scrub(b)[:300])
-          if gm:
-              url = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-              base = [{"role": "user", "content": "Reply with the word ok."}]
-              sysm = [{"role": "system", "content": "Be brief."}] + base
-              for model in ("gemma-4-26b-a4b-it", "gemma-4-31b-it"):
-                  for name, pay in (("plain", {"messages": base}), ("system", {"messages": sysm}),
-                                    ("effort", {"messages": base, "reasoning_effort": "low"}),
-                                    ("max8000", {"messages": base, "max_tokens": 8000})):
-                      s, b = req(url, {"model": model, **pay}, {"Authorization": f"Bearer {gm}"})
-                      print("gemini api", model, name, s, scrub(b)[:250])
+                  return 0, "", str(e).encode()
+          def show(name, s, ct, body):
+              if "json" in ct:
+                  try:
+                      d = json.loads(body); r = d.get("result")
+                      size = len(r) if isinstance(r, list) else (len(json.dumps(r)) if r else 0)
+                      err = "; ".join(f"{e.get('code')} {e.get('message','')[:90]}" for e in (d.get("errors") or []))
+                      print(f"{name}: {s} success={d.get('success', '?')} items={size} {scrub(err)}")
+                      return d
+                  except Exception:
+                      pass
+              print(f"{name}: {s} {ct} {len(body)} bytes")
+          print("token set", bool(tok), "| account id set", bool(acc), "| separate D1 token set", bool(d1))
+          show("token verify", *req("https://api.cloudflare.com/client/v4/user/tokens/verify"))
+          d = show("workers ai chat gpt-oss-120b", *req(f"{B}/ai/v1/chat/completions", {"model": "@cf/openai/gpt-oss-120b", "messages": [{"role": "user", "content": "Reply with the word ok."}], "max_tokens": 200}))
+          if d and d.get("choices"): print("  answer:", (d["choices"][0]["message"].get("content") or "")[:40])
+          d = show("workers ai chat glm-4.7-flash", *req(f"{B}/ai/v1/chat/completions", {"model": "@cf/zai-org/glm-4.7-flash", "messages": [{"role": "user", "content": "Reply with the word ok."}], "max_tokens": 200}))
+          show("workers ai embeddings bge-m3", *req(f"{B}/ai/run/@cf/baai/bge-m3", {"text": ["hello"]}))
+          show("workers ai image flux-1-schnell", *req(f"{B}/ai/run/@cf/black-forest-labs/flux-1-schnell", {"prompt": "a blue paper boat on calm water", "steps": 4}))
+          s, ct, body = req(f"{B}/ai/models/search?per_page=200")
+          d = show("workers ai model list", s, ct, body)
+          if d and isinstance(d.get("result"), list):
+              tasks = {}
+              for m in d["result"]:
+                  tasks.setdefault((m.get("task") or {}).get("name", "?"), []).append(m.get("name"))
+              for k, v in sorted(tasks.items()): print(f"  {k}: {len(v)} e.g. {', '.join(sorted(v)[:4])}")
+          for name, path in (("workers scripts", "/workers/scripts"), ("kv namespaces", "/storage/kv/namespaces"), ("d1 databases", "/d1/database"),
+                             ("queues", "/queues"), ("r2 buckets", "/r2/buckets"), ("ai gateways", "/ai-gateway/gateways"),
+                             ("pages projects", "/pages/projects"), ("turnstile widgets", "/challenges/widgets"),
+                             ("vectorize indexes", "/vectorize/v2/indexes"), ("workflows", "/workflows"), ("account", "")):
+              show(name, *req(B + path))
+          if d1:
+              show("d1 databases (D1 token)", *req(B + "/d1/database", t=d1))
           PY

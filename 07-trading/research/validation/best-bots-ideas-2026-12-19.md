@@ -263,3 +263,30 @@ combinations, all fixed before the run and fitted quarterly on earlier data only
   the "better on both" rule; it is a small, likely real gain.
 - Everything else raises win rate and cuts drawdown by trading less, and loses half or more of the profit.
 - `verify_ml.py` PASS.
+
+## 11. A518-A519 (22 Dec): competition winners' methods, scored on green days; v1.9
+
+Akhil: "enhance the ml brain to quant level which makes profit by every end of the day". Research on the winners of
+Jane Street, Optiver, G-Research, Ubiquant, Numerai, the MQL5 championships and the futures World Cup:
+`competition-winners-2026-12-22.md`. Applied (`green_days.py`, all fixed before the run): an ensemble brain (|R|-weighted
+logistic + LightGBM on three labels x 3 seeds + LightGBM return model, refitted monthly with a 5-day purge, skips only when
+all three agree a trade is bad), and a day profit lock picked each quarter by the Jane Street daily utility score.
+2017 to Dec 2026, fixed $10K, double costs (green day = the day's closed trades made money after double costs):
+
+| Version | Trades/day | $ at double costs | Max DD | Green days | Worst day | Daily utility |
+|---|---|---|---|---|---|---|
+| v1.8 | 4.65 | 9,111 | $2,987 | 38.1% | -$188 | 5,378 |
+| **v1.9 = v1.8 + wild-gold skip** | 4.52 | **9,498** | $2,987 | 38.5% | -$188 | **5,963** |
+| v1.9 + ensemble brain | 2.96 | 6,259 | $2,341 | **40.6%** | -$176 | 3,627 |
+| v1.9 + day profit lock | 4.51 | 9,486 | $3,003 | 38.6% | -$188 | 5,950 |
+| v1.9 + ensemble + day lock | 2.96 | 6,251 | $2,351 | 40.6% | -$176 | 3,620 |
+
+- v1.9 is the best by profit and by the daily score. Random skips of the same size matched its daily score 1 time in 20
+  and never matched its green-day share. In 2025 to Dec 2026 its worst drop is $2,468 vs $2,770.
+- The ensemble brain gives the most green days (40.6%) and the smallest worst day, but skips 4,585 trades that averaged
+  +0.14 R and earns a third less. The day lock almost never triggers (most green days come from one or two trades).
+- v1.8's profit comes from fewer, larger winning days: 38% of days are green. No version tested lifts that above 41%
+  without giving up profit. `verify_ml.py` PASS.
+- A519: the cut v1.9 ships with is 1.5 (the walk-forward pick in every quarter since mid-2019; 11% of Donchian H1 and
+  pullback M15 trades are skipped at that cut). EA: `inp_WildGoldCut` in `CMixEngine.mqh` (0 = off, v1.8 behaviour),
+  preset `Demo_v19_wildgold_10K.set` = v1.8's preset + `inp_WildGoldCut=1.5`. Not on the demo; that needs Akhil's yes.

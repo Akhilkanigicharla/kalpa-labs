@@ -178,3 +178,8 @@ unchanged. Write-up section 9.
 versions only the wild-gold skip (skip Donchian H1 and Pullback M15 on very volatile days) beats v1.8: $9,498 vs $9,111 at
 double costs 2017 to Dec 2026, same worst drop $2,987; 1 of 20 random skips did as well. Not built into the EA yet; it
 needs Akhil's yes. The demo has run v1.8 (`Demo_v18_noemt_10K.set`) since 22 Dec 08:20 UTC.
+
+**22 Dec, A518-A519.** Competition-winner methods tested on green days: v1.9 (wild-gold skip, cut 1.5) is best, $9,498 vs
+$9,111, green days 38.5% vs 38.1%; the ensemble brain lifts green days to 40.6% but earns a third less. v1.9 is built:
+`inp_WildGoldCut` in the EA and preset `Demo_v19_wildgold_10K.set` (deploy choice added to gold-bot-deploy). Waiting on
+Akhil's yes before it replaces v1.8 on the demo.

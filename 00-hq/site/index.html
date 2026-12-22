@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kalpa Labs · AI helpers for Indian small businesses</title>
-<meta name="description" content="Kalpa Labs, Hyderabad: an AI helper that answers your customers in Telugu, Hindi and English and books slots. Free 14-day pilot for gyms, salons, real estate.">
+<title>Kalpa Labs · Small tools for people and small businesses</title>
+<meta name="description" content="Kalpa Labs makes small, focused tools for people and small businesses everywhere: Tab Lifeboat for Chrome, Map Story videos, exam kits and BotBhai.">
 <meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: dark)"><!-- cream on every phone (data-theme=light, 31 Oct), so the address bar matches -->
-<meta property="og:title" content="Kalpa Labs · AI helpers for Indian small businesses">
-<meta property="og:description" content="BotBhai answers your customers in 5 languages, books slots and site visits, and reminds them. For gyms, salons and real estate agents.">
+<meta property="og:title" content="Kalpa Labs · Small tools for people and small businesses">
+<meta property="og:description" content="Small, focused tools for people and small businesses everywhere, each made to do one job well.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -23,7 +23,7 @@
 <meta property="og:image:alt" content="Kalpa Labs: replies in Telugu, Hindi or English, even at 11 PM.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kalpalabs.dpdns.org/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kalpalabs.dpdns.org/#org", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/", "logo": "https://kalpalabs.dpdns.org/og.png", "description": "AI helpers for Indian small businesses: website and Telegram chat assistants that reply in Telugu, Hindi and English, with WhatsApp next.", "address": {"@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN"}, "areaServed": "IN", "knowsLanguage": ["en", "te", "hi"]}, {"@type": "WebSite", "@id": "https://kalpalabs.dpdns.org/#site", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/", "inLanguage": ["en", "te"], "publisher": {"@id": "https://kalpalabs.dpdns.org/#org"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kalpalabs.dpdns.org/#org", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/", "logo": "https://kalpalabs.dpdns.org/og.png", "description": "Small, focused tools for people and small businesses everywhere: a Chrome extension that saves your tabs, map explainer videos, exam kits for Indian exams and chat assistants for businesses in India.", "address": {"@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN"}, "knowsLanguage": ["en", "te", "hi"]}, {"@type": "WebSite", "@id": "https://kalpalabs.dpdns.org/#site", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/", "inLanguage": ["en", "te"], "publisher": {"@id": "https://kalpalabs.dpdns.org/#org"}}]}</script>
 <link rel="preload" href="fonts/rozha-one-latin-400-normal.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/anek-latin-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
@@ -229,8 +229,8 @@ section.s{padding-block:clamp(56px,8vw,96px)}
 .ptabs button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
 @media (hover:hover){.ptabs button:hover{color:var(--fg);border-color:color-mix(in srgb,var(--fg) 30%,var(--rule))}}
 .ptabs button[aria-selected=true]{background:var(--panel);color:var(--fg);border-color:var(--fg)}
-/* 4 tabs sit in a 2 x 2 grid on a phone, so no tab is cut off at the edge */
-@media (max-width:560px){.ptabs{display:grid;grid-template-columns:1fr 1fr}.ptabs button{padding:0 12px;font-size:14px;justify-content:flex-start}}
+/* the tabs sit in a 2-column grid on a phone, so no tab is cut off at the edge; an odd last tab takes the whole row */
+@media (max-width:560px){.ptabs{display:grid;grid-template-columns:1fr 1fr}.ptabs button{padding:0 12px;font-size:14px;justify-content:flex-start}.ptabs button:last-child:nth-child(odd){grid-column:1/-1}}
 .pview{max-width:720px;overflow:hidden}
 .pview .txt{padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
 .pview h3{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15}
@@ -372,11 +372,11 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
  <div class="wrap">
   <a class="brand" href="#top" aria-label="Kalpa Labs home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 56c5-2.5 11-3.5 18-3.5s13 1 18 3.5" fill="none" stroke="var(--bark)" stroke-width="2.5" stroke-linecap="round"/><path d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z" fill="var(--bark)"/><g fill="var(--accent)"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g><g fill="var(--leaf)"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g><g fill="#E8B64A"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/><circle cx="29" cy="26" r="2.2"/><circle cx="38" cy="28" r="2.2"/></g></svg>Kalpa Labs</a>
   <nav class="links" aria-label="Main">
-   <a href="#demo" data-i="nav_live">Live AI</a><a href="#products" data-i="nav_products">Products</a><a href="#how" data-i="nav_how">How it works</a><a href="#founding" data-i="nav_prices">Prices</a><a href="#faq" data-i="nav_faq">FAQ</a>
+   <a href="#products" data-i="nav_products">Products</a><a href="#demo" data-i="nav_live">Live AI</a><a href="#how">BotBhai</a><a href="#faq" data-i="nav_faq">FAQ</a>
   </nav>
   <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="te" aria-pressed="false">తెలుగు</button></div>
   <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Nature sounds" title="Breeze and birds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-  <a class="btn btn-ghost btn-cta" href="#founding" data-i="cta_salon">Get a free 14-day pilot</a>
+  <a class="btn btn-ghost btn-cta" href="#products" data-i="cta_products">See our products</a>
  </div>
 </header>
 
@@ -385,10 +385,10 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
  <div class="falling" id="falling" aria-hidden="true"></div>
  <div class="wrap">
   <div class="hero-copy">
-   <h1 id="h1" data-i="h1" data-html="1">Replies in <em>Telugu, Hindi or English</em>, even at 11 PM.</h1>
-   <p class="lead" data-i="lead">BotBhai answers customers of gyms, salons and real estate agents, and books the slot.</p>
-   <div class="ctas"><a class="btn btn-acc" href="#founding" data-i="cta_salon">Get a free 14-day pilot</a><a class="link-more" href="#demo" data-i="cta_demo">Chat with our AI</a></div>
-   <ul class="trust"><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="trust1">No payment until you say yes</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span data-i="trust3">Udyam-registered MSME</span></li></ul>
+   <h1 id="h1" data-i="h1" data-html="1">Small tools that each do <em>one job well</em>.</h1>
+   <p class="lead" data-i="lead">Kalpa Labs makes simple, focused tools for people and small businesses everywhere.</p>
+   <div class="ctas"><a class="btn btn-acc" href="#products" data-i="cta_products">See our products</a><a class="link-more" href="#demo" data-i="cta_demo">Chat with our AI</a></div>
+   <ul class="trust"><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="trust1">Clear prices, no hidden fees</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span data-i="trust3">Udyam-registered MSME</span></li></ul>
   </div>
   <div>
    <div class="treebox" id="treebox">
@@ -423,12 +423,21 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 
 <div class="wrap strip">
  <div class="stats">
-  <div class="stat"><b class="gold">6</b><span data-i="st_products">products growing on one tree</span></div>
-  <div class="stat"><b>₹0</b><span data-i="st_try">to try BotBhai for 14 days</span></div>
-  <div class="stat"><b class="madder">24×7</b><span data-i="st_agents">replies, even after your shop closes</span></div>
-  <div class="stat"><b>5</b><span data-i="st_langs">languages: English, Telugu, Hindi, Tenglish, Hinglish</span></div>
+  <div class="stat"><b class="gold">8</b><span data-i="st_products">products on one tree: 4 ready, 4 coming soon</span></div>
+  <div class="stat"><b>3</b><span data-i="st_try">free to start today: Tab Lifeboat, the study tracker and the BotBhai pilot</span></div>
+  <div class="stat"><b class="madder">7</b><span data-i="st_tlb">languages in Tab Lifeboat</span></div>
+  <div class="stat"><b>5</b><span data-i="st_langs">languages BotBhai replies in: English, Telugu, Hindi, Tenglish, Hinglish</span></div>
  </div>
 </div>
+
+<section class="s" id="products">
+ <div class="wrap">
+  <div class="s-head"><h2 data-i="p_h">Eight products, each for one job</h2><p data-i="p_p">Start with what is free today. The price shown is the full price.</p></div>
+  <!-- UX 2 (17 Dec 2026 audit): the default panel (Tab Lifeboat since 22 Dec 2026) is in the HTML, so products show before app.js runs; app.js redraws it -->
+  <div class="ptabs" role="tablist" id="ptabs" aria-label="Products"><button type="button" role="tab" id="ptab-lifeboat" aria-selected="true" aria-controls="pview" tabindex="0" style="--c:var(--l4)"><i></i>Tab Lifeboat</button><button type="button" role="tab" id="ptab-mapstory" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l7)"><i></i>Map Story</button><button type="button" role="tab" id="ptab-kits" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l3)"><i></i>Exam &amp; Money Kits</button><button type="button" role="tab" id="ptab-botbhai" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l1)"><i></i>BotBhai</button><button type="button" role="tab" id="ptab-soon" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l0)"><i></i>Coming soon</button></div>
+  <div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-lifeboat" style="--c:var(--l4)"><div class="txt"><span class="pill" style="--pc:var(--ok)"><i></i><span class="st">Free on Chrome</span></span><h3>Tab Lifeboat</h3><p class="for">For anyone with too many browser tabs, anywhere</p><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Saves every tab and group every 5 minutes, on your own computer</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>One-click restore, and moving in from OneTab or Session Buddy</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>No account, no ads, in 7 languages</span></li></ul><div class="price">Free</div><a class="btn btn-acc" href="https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc" target="_blank" rel="noopener">Add to Chrome</a></div></div>
+ </div>
+</section>
 
 <section class="s demo" id="demo" aria-labelledby="dh">
  <div class="wrap">
@@ -456,18 +465,9 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
  </div>
 </section>
 
-<section class="s" id="products" style="padding-top:0">
- <div class="wrap">
-  <div class="s-head"><h2 data-i="p_h">Six products, each for one job</h2><p data-i="p_p">Prices are in rupees. You can stop any time.</p></div>
-  <!-- UX 2 (17 Dec 2026 audit): the default BotBhai panel is in the HTML, so products show before app.js runs; app.js redraws it -->
-  <div class="ptabs" role="tablist" id="ptabs" aria-label="Products"><button type="button" role="tab" id="ptab-botbhai" aria-selected="true" aria-controls="pview" tabindex="0" style="--c:var(--l1)"><i></i>BotBhai</button><button type="button" role="tab" id="ptab-kits" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l3)"><i></i>Exam &amp; Money Kits</button><button type="button" role="tab" id="ptab-lifeboat" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l4)"><i></i>Tab Lifeboat</button><button type="button" role="tab" id="ptab-soon" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l0)"><i></i>Coming soon</button></div>
-  <div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-botbhai" style="--c:var(--l1)"><div class="txt"><span class="pill" style="--pc:var(--ok)"><i></i><span class="st">Free 14-day pilot</span></span><h3>BotBhai</h3><p class="for">For gyms, salons and real estate agents</p><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Website + Telegram chat in 5 languages, WhatsApp next</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Bookings, 24 h and 2 h reminders</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Owner alerts and a one-tap shared inbox</span></li></ul><div class="price">Free pilot, then ₹1,499/mo</div><a class="btn btn-acc" href="#founding">I'm interested</a><a class="btn btn-ghost more" href="/botbhai/add-ons/">See add-ons</a></div></div>
- </div>
-</section>
-
 <section class="s" id="how" style="padding-top:0">
  <div class="wrap">
-  <div class="s-head"><h2 data-i="h_h">From "slot undha?" to a confirmed booking</h2></div>
+  <div class="s-head"><h2 data-i="h_h">From "slot undha?" to a confirmed booking</h2><p data-i="h_p">BotBhai, step by step, for salons, gyms and real estate agents in India.</p></div>
   <div class="steps"><div class="vine" aria-hidden="true"><i></i></div>
    <div class="step"><div class="n">1</div><h3 data-i="s1h">Customer messages</h3><p data-i="s1p">On your website chat or Telegram today (WhatsApp next), in Telugu, Hindi, English, or a mix. "Repu" is understood as tomorrow.</p></div>
    <div class="step"><div class="n">2</div><h3 data-i="s2h">BotBhai answers</h3><p data-i="s2p">Prices, timings and free slots from your own business details. It never makes up a price; anything unsure goes to your staff.</p></div>
@@ -478,7 +478,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 
 
 <section class="s" id="founding" style="padding-top:0">
- <div class="wrap"><div class="s-head"><h2 data-i="pr_h">Simple prices</h2><p data-i="pr_p">Every plan starts with a free 14-day pilot.</p></div></div>
+ <div class="wrap"><div class="s-head"><h2 data-i="pr_h">BotBhai prices</h2><p data-i="pr_p">Every plan starts with a free 14-day pilot.</p></div></div>
  <div class="wrap two">
   <div class="card offer" style="--c:var(--l1)">
    <h3 data-i="f_h">Standard plan</h3>
@@ -531,7 +531,8 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 <section class="s" id="faq" style="padding-top:0">
  <div class="wrap" style="max-width:820px">
   <div class="s-head"><h2 data-i="q_h">Straight answers</h2></div>
-  <details><summary data-i="q1">Will my customers know it's a bot?</summary><p data-i="a1">Yes. BotBhai says it is an automated assistant at the start of a chat, and hands over to your staff whenever asked.</p></details>
+  <details><summary data-i="q0">Can I use Kalpa Labs tools outside India?</summary><p data-i="a0">Yes. Tab Lifeboat is free on the Chrome Web Store. Map Story can be paid from India today; paying from outside India opens soon. The exam kits and BotBhai are made for India.</p></details>
+  <details><summary data-i="q1">Will my customers know BotBhai is a bot?</summary><p data-i="a1">Yes. BotBhai says it is an automated assistant at the start of a chat, and hands over to your staff whenever asked.</p></details>
   <details><summary data-i="q2">What if it gives a wrong answer?</summary><p data-i="a2">It only uses the prices and timings you give us. If it is not sure, or the customer is upset, it hands the chat to you instead of guessing.</p></details>
   <details><summary data-i="q3">Do I need a computer or a new phone number?</summary><p data-i="a3">No computer, no new number. It works on your website chat and Telegram today, and on WhatsApp as soon as Meta approves your number. We set everything up with you during the pilot.</p></details>
   <details><summary data-i="q4">Is my customers' data safe?</summary><p data-i="a4">We act only on your instructions, keep it in a database we run for your business, and delete it when you ask. Messages go only to customers who opted in.</p></details>
@@ -543,7 +544,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
  <div class="wrap">
   <div class="founder">
    <svg viewBox="-34 -66 68 74" aria-hidden="true"><g data-human="1"></g></svg>
-   <div><h2 style="font-size:clamp(1.5rem,3.4vw,2.1rem);margin:.5rem 0" data-i="fo_h">"I build the tools I wish my neighbours' shops had."</h2><p style="margin:0;color:var(--muted)" data-i="fo_p">Akhil Kanigicharla, founder. Kalpa Labs is named after the Kalpavruksha, the wish-fulfilling tree: one tree, many branches, each a simple tool for everyday business. Based in Hyderabad.</p></div>
+   <div><h2 style="font-size:clamp(1.5rem,3.4vw,2.1rem);margin:.5rem 0" data-i="fo_h">"I build the tools I wish my neighbours' shops had."</h2><p style="margin:0;color:var(--muted)" data-i="fo_p">Akhil Kanigicharla, founder. Kalpa Labs is named after the Kalpavruksha, the wish-fulfilling tree: one tree, many branches, each a simple tool for everyday life and work. Made in Hyderabad, for people everywhere.</p></div>
   </div>
  </div>
 </section>
@@ -551,14 +552,14 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 
 <footer>
  <div class="wrap">
-  <p class="foot-brand"><b>Kalpa Labs</b><span data-i="ft0">6 products for small Indian businesses.</span></p>
-  <ul class="foot-links" aria-label="Footer"><li><a href="#products" data-i="nav_products">Products</a></li><li><a href="#founding" data-i="nav_prices">Prices</a></li><li><a href="#faq" data-i="nav_faq">FAQ</a></li><li><a href="/botbhai/add-ons/" data-i="ft5">BotBhai add-ons</a></li><li><a href="/privacy" data-i="ft4">Privacy notice</a></li><li><a href="/terms">Terms</a></li><li><a href="/refunds">Refunds and cancellation</a></li><li><a href="/shipping">Delivery</a></li></ul>
+  <p class="foot-brand"><b>Kalpa Labs</b><span data-i="ft0">Small, focused tools for people and small businesses everywhere.</span></p>
+  <ul class="foot-links" aria-label="Footer"><li><a href="#products" data-i="nav_products">Products</a></li><li><a href="/map-story/">Map Story</a></li><li><a href="/kits/" data-i="ft7">Exam kits</a></li><li><a href="#founding" data-i="ft6">BotBhai prices</a></li><li><a href="/botbhai/add-ons/" data-i="ft5">BotBhai add-ons</a></li><li><a href="#faq" data-i="nav_faq">FAQ</a></li><li><a href="/privacy" data-i="ft4">Privacy notice</a></li><li><a href="/terms">Terms</a></li><li><a href="/refunds">Refunds and cancellation</a></li><li><a href="/shipping">Delivery</a></li><li><a href="/cookies">Cookies</a></li></ul>
   <p><span data-i="ft3">Questions or help:</span> <a class="priv-link" href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a></p>
   <p class="foot-legal">Kalpa Labs is a sole proprietorship of Akhil Kanigicharla · Udyam UDYAM-TS-02-0382711 · Grievance officer: Akhil Kanigicharla, Proprietor, aakhiil51458@gmail.com<br><span data-i="ft1">Hyderabad, Telangana · Udyam-registered MSME (proprietorship)</span><br><span data-i="ft2">Clear prices. No hidden fees.</span> © 2026 Kalpa Labs</p>
  </div>
 </footer>
-<div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#founding" data-i="mb2">Free 14-day pilot</a></div>
+<div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#products" data-i="mb2">See products</a></div>
 
-<script src="app.js?v=e200a116" defer></script>
+<script src="app.js?v=b2b179de" defer></script>
 </body>
 </html>

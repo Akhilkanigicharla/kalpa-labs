@@ -8,7 +8,7 @@ Against `00-hq/design/UX-PATTERNS.md`. Tests: `test_tap_sweep.py`, `test_chat_bu
 | 2 | Skeleton loaders | ✅ Chat typing bubble while waiting; page is static HTML (no data loads that need a skeleton). |
 | 3 | Command palette | ➖ Phone-first marketing page with 6 sections; nothing to jump between. |
 | 4 | Persistent navigation | ✅ Top nav on desktop, fixed bottom bar on phones (lifted above the Netlify badge). |
-| 5 | Loading and empty states | ✅ Chat opens with a greeting + 3 starter questions (never an empty box); the products section shows the BotBhai panel from the HTML before app.js runs (17 Dec 2026 audit; `tests/test_home_static.py`). |
+| 5 | Loading and empty states | ✅ Chat opens with a greeting + 3 starter questions (never an empty box); the products section shows its first panel from the HTML before app.js runs (17 Dec 2026 audit; Tab Lifeboat since the 22 Dec worldwide home page; `tests/test_home_static.py`). "Coming soon" never shows an empty tab: it lists the four tools on the way and an email link. |
 | 6 | Autosave | ✅ Pilot form draft (name, phone, interest) saved in this browser as you type, restored after reload, deleted after sending. |
 | 7 | Debouncing | ✅ Draft save waits 250 ms after typing stops; chat sends only on Send. |
 | 8 | Throttling | ✅ Chat and form buttons disable while sending; form button says "Sending…". |

@@ -30,12 +30,16 @@ class Home(unittest.TestCase):
         self.assertIn(f'src="app.js?v={want}"', HTML, "stale app.js?v=: run python3 00-hq/site/tests/test_assets.py --fix")
 
     def test_products_panel_is_in_the_html(self):  # UX 2 skeleton / no empty section before app.js
-        panel = re.search(r'<div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-botbhai"[^>]*>(.*?)</div></div>', HTML, re.S)
-        self.assertTrue(panel, "the BotBhai panel must be server-rendered in #pview")
-        self.assertIn("<h3>BotBhai</h3>", panel.group(1))
+        panel = re.search(r'<div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-lifeboat"[^>]*>(.*?)</div></div>', HTML, re.S)
+        self.assertTrue(panel, "the first panel (Tab Lifeboat) must be server-rendered in #pview")
+        self.assertIn("<h3>Tab Lifeboat</h3>", panel.group(1))
+        self.assertIn('target="_blank" rel="noopener">Add to Chrome</a>', panel.group(1))
         tabs = re.findall(r'<button type="button" role="tab" id="ptab-(\w+)" aria-selected="(\w+)" aria-controls="pview"', HTML)
-        self.assertEqual([t[0] for t in tabs], ["botbhai", "kits", "lifeboat", "soon"])
-        self.assertEqual([t[1] for t in tabs], ["true", "false", "false", "false"])
+        order = ["lifeboat", "mapstory", "kits", "botbhai", "soon"]  # 22 Dec 2026: free or on sale worldwide first
+        self.assertEqual([t[0] for t in tabs], order)
+        self.assertEqual([t[1] for t in tabs], ["true"] + ["false"] * 4)
+        self.assertEqual(re.findall(r"^ \{id:'(\w+)',c:", JS, re.M), order[:-1], "the HTML tabs and app.js agree")
+        self.assertIn("let cur='lifeboat';", JS)
 
     def test_no_placeholder_art(self):  # pro pass 18 Dec 2026 rule 10: no grey fake chat bars or blank cards
         self.assertNotIn('class="art"', HTML)
@@ -46,22 +50,29 @@ class Home(unittest.TestCase):
         hero = HTML[HTML.index('<div class="hero-copy">'):HTML.index('<div class="treebox"')]
         self.assertEqual(len(re.findall(r'class="btn ', hero)), 1, "one button in the hero text (the tree's tip button only shows on a tap)")
         self.assertIn('<a class="link-more" href="#demo" data-i="cta_demo">', hero)
+        self.assertIn('<a class="btn btn-acc" href="#products" data-i="cta_products">', hero)
 
     def test_tabs_follow_the_aria_tab_pattern(self):  # row 75 accessibility, L18 at most 5 choices
         for needle in ("aria-controls','pview'", "aria-labelledby','ptab-'", "ArrowRight", "ArrowLeft", "b.tabIndex=on?0:-1"):
             self.assertIn(needle, JS)
-        self.assertEqual(len(re.findall(r"\{id:'\w+',soon:1,", JS)), 3, "the three not-live products share the Coming soon tab")
+        self.assertEqual(len(re.findall(r"\{id:'\w+',soon:1,", JS)), 4, "the four not-live products share the Coming soon tab")
 
-    def test_product_count_is_honest(self):  # audit fix 6: six products, Trading Lab is own use
+    def test_product_count_is_honest(self):  # audit fix 6: count matches the list; Trading Lab is own use, never on the client page
         products = re.findall(r"^ \{id:'(\w+)'", JS, re.M)
-        self.assertEqual(len(products), 6, products)
-        self.assertIn(">Six products, each for one job</h2>", HTML)
-        self.assertIn('<b class="gold">6</b>', HTML)
-        self.assertIn('data-i="ft0">6 products', HTML)
-        self.assertNotIn("Seven products", HTML)
+        self.assertEqual(len(products), 8, products)
+        self.assertIn(">Eight products, each for one job</h2>", HTML)
+        self.assertIn('<b class="gold">8</b><span data-i="st_products">products on one tree: 4 ready, 4 coming soon</span>', HTML)
+        self.assertEqual(len(re.findall(r"^ \{id:'\w+',c:", JS, re.M)), 4, "4 ready")
+        self.assertFalse("Trading Lab" in JS + HTML, "no own-use branch on the client page")
+        branches = re.findall(r"^ \['M[^']+',\d+,'(\w+)'", JS, re.M)
+        self.assertEqual(sorted(branches), sorted(products), "one branch and one fruit for each product")
 
     def test_product_copy_matches_the_shop_and_extension(self):  # audit fix 6
         self.assertNotIn("payment page soon", JS)
+        self.assertIn("paying from outside India opens soon", JS)  # Map Story page, 19 Dec 2026: PayPal not set yet
+        self.assertIn("cta:'/map-story/'", JS)
+        self.assertNotRegex(JS[JS.index("{id:'lifeboat'"):JS.index("{id:'mapstory'")], r"\$|₹", "Tab Lifeboat Pro is not on sale (store listing)")
+        self.assertIn("mailto:hustlerlobo29@gmail.com", JS)  # Coming soon: email, since the form takes Indian numbers only
         self.assertIn("all 6 for ₹499", JS)
         self.assertIn("more:'/kits/'", JS)
         self.assertNotIn("Planned: import from OneTab", JS)

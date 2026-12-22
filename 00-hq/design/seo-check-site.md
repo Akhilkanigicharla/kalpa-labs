@@ -9,6 +9,13 @@ WhatsApp next". **Still saying WhatsApp, left for the website task:** the pricin
 "WhatsApp chat link + QR poster", Lite "WhatsApp bot") in `index.html` and `app.js`; the form's "WhatsApp number" + consent
 lines are fine (Akhil replies from his own WhatsApp). Goes live with the next site deploy (laptop zip must be rebuilt).
 
+**22 Dec 2026, home page for the whole world:** title, meta description, OG text, Organization JSON-LD (no `areaServed: IN`)
+and `llms.txt` now describe Kalpa Labs as small, focused tools for people and small businesses everywhere, with each
+product's real state (Tab Lifeboat free on Chrome; Map Story on sale in India, paying from outside India opens soon; exam kits
+and BotBhai for India; Photo Studio, Kalpa QR, Telugu Deals and Ledger Peaks coming soon). `test_seo.py` PASS. Still open:
+`og.png` shows the old BotBhai line ("replies in Telugu, Hindi or English"), so its alt text was kept true to the picture; a new
+worldwide card image is a follow-up.
+
 | # | Manual check | Status |
 |---|---|---|
 | 14 | Core Web Vitals | `lighthouse.yml` asserts LCP ≤ 2.5 s, TBT ≤ 200 ms; A126 Lighthouse SEO 100 on all 8 pages (8 Dec). Real PageSpeed mobile number: after the next deploy. |

@@ -1,6 +1,6 @@
 # Kalpa Labs
 
-> Kalpa Labs (Hyderabad, India; Udyam-registered MSME) builds small, honest AI tools for Indian small businesses. Our first product, BotBhai, answers a business's customers on its website chat and on Telegram today (WhatsApp once Meta approves the business's number) in Telugu, Hindi and English (and Tenglish/Hinglish mixes), books slots and site visits, and sends reminders.
+> Kalpa Labs (Hyderabad, India; Udyam-registered MSME) makes small, focused tools for people and small businesses everywhere: Tab Lifeboat (a free Chrome extension that saves your tabs), Map Story (animated map videos), exam kits for Indian exams and BotBhai. BotBhai answers a business's customers on its website chat and on Telegram today (WhatsApp once Meta approves the business's number) in Telugu, Hindi and English (and Tenglish/Hinglish mixes), books slots and site visits, and sends reminders.
 
 - Who it is for: gyms, salons and real estate agents in Telangana and Andhra Pradesh first.
 - How it works: website chat and Telegram today; WhatsApp through the official WhatsApp Business API once Meta approves the number; customers opt in; BotBhai answers from the business's own prices and timings, never invents a price, and hands unsure questions to the staff. The owner can take over any chat.
@@ -9,7 +9,8 @@
 
 ## Pages
 
-- [Home](https://kalpalabs.dpdns.org/): what BotBhai does, the live AI demo, products, how it works, FAQ and the free pilot form.
+- [Home](https://kalpalabs.dpdns.org/): every Kalpa Labs product with its status and price, the live AI demo, how BotBhai works, FAQ and the free BotBhai pilot form.
+- [Tab Lifeboat on the Chrome Web Store](https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc): free Chrome extension that saves every tab and tab group every 5 minutes on your own computer and restores them in one click; no account, 7 languages.
 - [BotBhai add-ons](https://kalpalabs.dpdns.org/botbhai/add-ons/): Starter pack (WhatsApp chat link, counter QR poster, quick replies, Google profile tidy-up), win-back campaigns to past customers who agreed to hear from the business, a yearly plan (pay 10 months, get 12) and a website glow-up.
 - [Exam kits](https://kalpalabs.dpdns.org/kits/): one-payment, no-expiry exam planners, trackers and exam-date alerts (Telugu for Telangana exams).
 - [TGPSC Group 2 kit](https://kalpalabs.dpdns.org/kits/tgpsc-group2/)
@@ -27,4 +28,4 @@
 - [UPSC CSE 2027 kit](https://kalpalabs.dpdns.org/kits/upsc-cse-2027/)
 - [Salary Tax and SIP Planner 2026-27](https://kalpalabs.dpdns.org/kits/tax-sip-2026-27/)
 - [Map Story](https://kalpalabs.dpdns.org/map-story/): animated vintage-atlas map videos for reels and YouTube in English, Telugu or Hindi; a Claude skill to make them yourself (₹299) or a done-for-you video from your brief within 24 hours (₹499); payments from India for now.
-- [Kalpa Photo Studio](https://kalpalabs.dpdns.org/apps/photo/): passport and visa photos made on your phone (India, US, UK, Canada, Australia), checked against official pages; free preview with a light mark, ₹99 for 30 days of clean photos and print sheets. Photos never leave the phone.
+- Kalpa Photo Studio (coming soon, not open yet): passport and visa photos made on your phone (India, US, UK, Canada, Australia), checked against official pages; free preview with a light mark, ₹99 for 30 days of clean photos and print sheets. Photos never leave the phone.

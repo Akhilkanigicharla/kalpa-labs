@@ -11,22 +11,21 @@
    "00-hq/SOFT-LAUNCH.md",
    "00-hq/launch/readiness.json"
   ],
-  "status": "todo",
+  "status": "review",
   "created": "2026-11-04T08:00:00Z",
-  "updated": "2026-12-22T21:21:36Z",
+  "updated": "2026-12-22T21:41:35Z",
   "output": "00-hq/knowledge/K016.md",
   "editor_fix": 1,
   "kind": "reasoning",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "gemini-3.5-flash-lite",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 2
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 4,
+   "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Remove the Telugu workshop; COMPANY FACTS state the workshop is dropped and off the readiness board.\n- Update the 13 Dec readiness gaps to match the 11 Dec/12 Dec revised scope (only website/chat, free study tracker, and BotBhai free pilot go live on 13 Dec; paid plans and deals follow later).\n- Assign specific owners from the repo/facts (e.g., Chitti, Scout, Vani, Kavi) instead of a blanket \"agents\"."
+  "tries": 1
  },
  {
   "id": "K017",
@@ -142,10 +141,20 @@
   "context_chars": 38000,
   "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T21:34:45Z",
-  "tries": 1,
+  "updated": "2026-12-22T21:43:36Z",
+  "tries": 2,
   "output": "00-hq/knowledge/K036.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 5
+  },
+  "vigil_notes": "FIX:  \n- Remove the recommendation to delete the Udyam number UDYAM‑TS‑02‑0382711; it is a verified fact in the company facts.  \n- Remove the suggestion to mark the Supabase Pro $25 / month pricing claim as UNVERIFIED; it is a verified fact.  \n- Explicitly note that the Udyam number and Supabase Pro pricing are verified facts in the review.  \n- Keep the actionable suggestions (column headers, file paths) as they are not factual claims."
  },
  {
   "id": "K044",

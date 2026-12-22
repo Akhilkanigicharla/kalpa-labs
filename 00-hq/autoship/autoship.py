@@ -499,16 +499,24 @@ def cmd_code(a, env):
            {"role": "user", "content": "\n".join([f"CHANGE: {it['title']}", f"WHY: {it['why']}", f"WHAT: {it['change']}",
                                                   f"CHECK: {it['check']}", ""] + [f"=== {f}\n{t}" for f, t in files.items()])}]
     it["tries"] = it.get("tries", 0) + 1
-    text, model = (None, None) if a.dry_run and not any(env.get(k) for k in (runner.OR, runner.GQ, runner.GM)) else \
-        runner.call(runner.ROUTES["code"], msg, env, runner.http_post)
-    ans = parse_json(text) or {}
-    ok, problems = apply_edits(ans.get("edits") if isinstance(ans, dict) else None, list(files))
-    if ok:
-        ns, diff = work_change(list(files))
-        problems = check_change(ns, diff, pol)
-        if problems:
-            git("checkout", "--", *files.keys())
-            ok = False
+    ok, problems, model = False, ["no model answered"], None
+    if not (a.dry_run and not any(env.get(k) for k in (runner.OR, runner.GQ, runner.GM))):
+        for entry in runner.ROUTES["code"][:3]:  # one model at a time: an empty or unusable answer goes to the next model
+            text, m = runner.call([entry], msg, env, runner.http_post)
+            if not text:
+                continue
+            model = m
+            ans = parse_json(text) or {}
+            ok, problems = apply_edits(ans.get("edits") if isinstance(ans, dict) else None, list(files))
+            if ok:
+                ns, diff = work_change(list(files))
+                problems = check_change(ns, diff, pol)
+                if problems:
+                    git("checkout", "--", *files.keys())
+                    ok = False
+            if ok:
+                break
+            print(f"  {m}: {'; '.join(problems)[:200]}", file=sys.stderr)
     it["coder_model"], it["last_try"] = model, iso(now())
     if not ok:
         it["why_status"] = "; ".join(problems)[:300]

@@ -220,13 +220,15 @@ A.save(A.QUEUE, {"items": [{"id": "S1", "product": "hq-site", "status": "ready",
                             "evidence": "e", "files": ["00-hq/site/index.html"], "change": "add alt", "check": "seo", "tries": 0}]})
 A.save(A.STATE, {"last_deployed_commit": live})
 old_call = A.runner.call
-A.runner.call = lambda models, msg, env, post: ('{"edits": [{"file": "00-hq/site/index.html", "search": "<img src=og.png>", '
-                                                '"replace": "<img src=og.png alt=\\"Kalpa Labs\\">"}]}', "test/coder-model")
+FIRST = A.runner.ROUTES["code"][0][2]
+A.runner.call = lambda models, msg, env, post: (('{"edits": []}', FIRST) if models[0][2] == FIRST else
+                                                ('{"edits": [{"file": "00-hq/site/index.html", "search": "<img src=og.png>", '
+                                                 '"replace": "<img src=og.png alt=\\"Kalpa Labs\\">"}]}', models[0][2]))
 A.runner.load_usage = A.runner.save_usage = lambda *a, **k: None
 rc = A.main(["code"], env={"OPENROUTER_API_KEY": "x"})
 t("code: free model's edit applied and in scope", rc == 0 and "alt=" in open(os.path.join(repo, "00-hq/site/index.html")).read())
-t("code: proposal marked coded with its model", A.load(A.QUEUE)["items"][0]["status"] == "coded"
-  and A.load(A.QUEUE)["items"][0]["coder_model"] == "test/coder-model")
+t("code: an empty answer goes to the next free model, which is recorded", A.load(A.QUEUE)["items"][0]["status"] == "coded"
+  and A.load(A.QUEUE)["items"][0]["coder_model"] == A.runner.ROUTES["code"][1][2])
 sh("git", "checkout", "-qb", "autoship/S1", cwd=repo)
 sh("git", "commit", "-qam", "autoship S1", cwd=repo)
 tested = sh("git", "rev-parse", "HEAD", cwd=repo).strip()

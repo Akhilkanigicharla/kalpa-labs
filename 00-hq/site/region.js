@@ -9,7 +9,8 @@
    Without JavaScript, or until the region is known, the page shows everything, so nobody sees a blank price.
    Rules match netlify/functions/_region/core.mjs (tests/region.test.mjs checks the EU/UK list and India zones match).
    EU/UK hold: both charge VAT on a foreign seller's digital sales from the first sale (legal-tax.md section 5,
-   00-hq/research/worldwide-2026-12-22/). Akhil decides; the server's HOLD_EU_UK=false opens them. */
+   00-hq/research/worldwide-2026-12-22/). Akhil chose Dodo (seller of record) for them; the server lifts the hold once Dodo is on,
+   and the app pay page then shows Dodo, not PayPal, to EU/EEA/UK visitors. */
 var KalpaRegion = (function () {
   'use strict';
   var EU_EEA_UK = ['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL',

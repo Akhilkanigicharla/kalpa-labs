@@ -5,259 +5,273 @@
 // Phone Veil: the shared screen gets no picture at all; only the paired phone (single-use 60 s QR, 4-digit match code
 // confirmed on the shared screen) sees where each digit is.
 //
-// Rules taken from NIST SP 800-63B-4 (PIN hashed with salt + secret pepper, at most 10 failures), OWASP Authentication
-// Cheat Sheet (lockout per account not per IP, same reply time), PCI PTS POI (clear entry on timeout, same feedback for
-// every key). What it does NOT protect against is written in 08-microapps/pinveil/SECURITY.md.
-//
-// Routes (all under /pinveil/api/v1/):
-//   POST demo/enrol      {pin}                         -> {site_key, user, expires_in}      demo only, 1 h
-//   POST accounts        Bearer sk {user, pin}         -> {user, length}                    business sets a PIN
-//   POST sessions        Bearer sk {user, mode}        -> {session, token, length, expires_in, pair?}
-//   GET  step?s=&t=                                    -> {i, length, k?, pairing?, sas?}    shared screen
-//   GET  pad?s=&t=&i=                                  -> image/svg+xml of step i's layout  (not in veil mode)
-//   POST tap             {s, t, slot}                  -> {i, done}
-//   POST confirm         {s, t, match}                 -> {ok}                              veil: codes match?
-//   POST pair            {s, p}                        -> {phone, sas, merchant}            phone claims the QR
-//   GET  phone?s=&q=                                   -> {confirmed, i, length, layout?, done}
-//   POST verify          Bearer sk {session}           -> {result, attempts_left, retry_after_s, mode, at}
-import { createHmac, createHash, randomBytes, randomInt, timingSafeEqual } from "node:crypto";
+// The contract is 08-microapps/pinveil/spec/API.md; data model, limits and atomicity are in spec/SERVER.md. What it does
+// NOT protect against is written in 08-microapps/pinveil/SECURITY.md. Modules: common (HTTP, crypto, compare-and-swap,
+// limits), pin (layouts, lockout), projects (keys, origins, CORS), usage (plans), webhooks (events, delivery, cleanup),
+// dash + passkeys (owner dashboard).
+import { randomInt } from "node:crypto";
+import { cas, deriveKeys, eq, err, fail, hmac, iso, json, limited, readBody, sha, sharedLimited, sleep, tok, HEAD, RX } from "./common.mjs";
+import { LIMITS, MODES, afterFail, decode, layout, lockState, lockText, padSvg, pinHash, weakPin } from "./pin.mjs";
+import { authSecret, corsHeaders, envOf, newKeys, originAllowed, preflightAllowed, storeKeys } from "./projects.mjs";
+import { checkPlan, countCompleted } from "./usage.mjs";
+import { emit, gcKey, listEvents, maintain } from "./webhooks.mjs";
+import { dash, EVT_ID } from "./dash.mjs";
 
-export const LIMITS = {
-  SESSION_MS: 3 * 60_000,        // a whole PIN entry must finish in 3 minutes
-  PAIR_MS: 60_000,               // the QR code works once, for 60 seconds
-  DEMO_MS: 60 * 60_000,          // demo sites vanish after an hour
-  FREE_TRIES: 5, HARD_LOCK: 10,  // NIST 800-63B-4: no more than 100; we stop at 10
-  WAITS_S: [30, 300, 3600],      // pauses after the 6th, 7th and later failures
-  MIN_REPLY_MS: 700,             // the last tap answers no faster than this, right PIN or wrong
-  BODY: 2048, IP_PER_MIN: 240, ENROL_PER_HOUR: 20,
-};
-const MODES = new Set(["shuffle", "shift", "veil"]);
-const ID = /^[A-Za-z0-9_-]{22,64}$/, USER = /^[A-Za-z0-9._@-]{1,64}$/, PIN = /^[0-9]{4,8}$/;
+export { LIMITS, layout, padSvg, pinHash };
+const BROWSER = new Set(["step", "pad", "tap", "confirm", "pair", "phone"]);
 const hits = new Map();
+let lastChores = 0;
+export const _reset = () => { hits.clear(); lastChores = 0; };
 
-const b64u = (buf) => Buffer.from(buf).toString("base64url");
-const tok = (n = 24) => b64u(randomBytes(n));
-const sha = (s) => createHash("sha256").update(String(s)).digest("base64url");
-const eq = (a, b) => { const x = Buffer.from(String(a)), y = Buffer.from(String(b)); return x.length === y.length && timingSafeEqual(x, y); };
-const sleep = (ms) => new Promise((r) => setTimeout(r, Math.max(0, ms)));
-
-export function keys(secret) {
-  if (typeof secret !== "string" || secret.length < 32) return null;
-  const k = (label) => createHmac("sha256", secret).update("pinveil/v2/" + label).digest();
-  return { pepper: k("pepper") };
-}
-export const pinHash = (pepper, salt, pin) => createHmac("sha256", pepper).update(salt + ":" + pin).digest("base64url");
-
-// Unbiased Fisher-Yates from node:crypto; never repeats the previous layout.
-export function layout(prev) {
-  for (;;) {
-    const a = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"];
-    for (let i = 9; i > 0; i--) { const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; }
-    if (!prev || a.join("") !== prev.join("")) return a;
-  }
-}
-
-const HEAD = { "cache-control": "no-store", "x-content-type-options": "nosniff", "referrer-policy": "no-referrer" };
-export const json = (status, obj) => new Response(JSON.stringify(obj), { status, headers: { ...HEAD, "content-type": "application/json; charset=utf-8" } });
-
-// The pad as a picture: 3 x 4 grid, slots 0-8 in rows of 3, slot 9 in the bottom middle (left and right cells are the
-// page's own Clear and OK keys). Text is drawn inside the SVG, so the page's DOM and accessibility tree never hold it.
-export function padSvg(lay) {
-  const cells = lay.map((d, slot) => {
-    const col = slot < 9 ? slot % 3 : 1, row = slot < 9 ? Math.floor(slot / 3) : 3;
-    return `<text x="${col * 100 + 50}" y="${row * 100 + 64}">${d}</text>`;
-  }).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400" width="300" height="400"><style>text{font:600 46px ui-monospace,Menlo,Consolas,monospace;text-anchor:middle;fill:#1b2240}</style>${cells}</svg>`;
-}
-
-export function limited(map, key, max, windowMs, now) {
-  const t = (map.get(key) || []).filter((x) => now - x < windowMs);
-  t.push(now); map.set(key, t);
-  if (map.size > 5000) map.clear();
-  return t.length > max;
-}
-const enrolHits = new Map();
-export const _reset = () => { hits.clear(); enrolHits.clear(); };
-
-export async function v2Store() {
+export async function apiStore() {
   try { const { getStore } = await import("@netlify/blobs"); return getStore({ name: "pinveil-v2", consistency: "strong" }); }
   catch { return null; }
 }
 
-async function body(req) {
-  if (!/^application\/json\b/.test(req.headers.get("content-type") || "")) throw json(415, { error: "Send JSON." });
-  const raw = await req.text();
-  if (raw.length > LIMITS.BODY) throw json(413, { error: "Too big." });
-  let b; try { b = JSON.parse(raw); } catch { throw json(400, { error: "Bad JSON." }); }
-  if (!b || typeof b !== "object" || Array.isArray(b)) throw json(400, { error: "Bad request." });
-  return b;
+const acctKey = (ctx, env, user) => `acct/${env}/${hmac(ctx.k.ids, env + ":" + user)}`;
+const needUser = (u) => { if (typeof u !== "string" || !RX.USER.test(u)) fail(400, "invalid_user", "user must be 1-64 characters of A-Z, a-z, 0-9 and . _ @ -"); return u; };
+function needPin(pin) {
+  if (typeof pin !== "string" || !RX.PIN.test(pin)) fail(400, "invalid_pin", "The PIN must be 4 to 8 digits, sent as a string.");
+  if (weakPin(pin)) fail(400, "weak_pin", "That PIN is too easy to guess (a run, a repeat or a very common PIN). Pick another.");
+  return pin;
+}
+function needMeta(m) {
+  if (m === undefined) return {};
+  if (!m || typeof m !== "object" || Array.isArray(m)) fail(400, "invalid_metadata", "metadata must be an object.");
+  const ks = Object.keys(m), out = {};
+  if (ks.length > 10) fail(400, "invalid_metadata", "metadata holds up to 10 pairs.");
+  for (const k of ks) {
+    if (!/^[A-Za-z0-9_.-]{1,40}$/.test(k) || k === "__proto__" || typeof m[k] !== "string" || m[k].length > 200)
+      fail(400, "invalid_metadata", "metadata keys are 1-40 of A-Z a-z 0-9 _ . - and values are strings up to 200 characters.");
+    out[k] = m[k];
+  }
+  return out;
 }
 
-async function siteFor(req, store, now) {
-  const m = /^Bearer (sk_[A-Za-z0-9_-]{30,80})$/.exec(req.headers.get("authorization") || "");
-  if (!m) throw json(401, { error: "Missing or bad site key." });
-  const site = await store.get("site/" + sha(m[1]), { type: "json" });
-  if (!site || (site.exp && now > site.exp)) throw json(401, { error: "Missing or bad site key." });
-  return site;
-}
-
-async function sessionFor(store, s, t, now) {
-  if (!ID.test(s || "") || !ID.test(t || "")) throw json(400, { error: "Bad session." });
-  const ses = await store.get("ses/" + s, { type: "json" });
-  if (!ses || now > ses.exp || !eq(sha(t), ses.th)) throw json(410, { error: "This PIN pad expired. Start again." });
+// Checks a session token and the calling page's Origin. Gone, expired, wrong token or closed all read the same: 410.
+function liveSession(ctx, ses, t, route) {
+  if (!RX.ID.test(t || "") || !ses || ses.dead || ctx.now > ses.exp || !eq(sha(t), ses.th)) fail(410, "expired", "This PIN pad expired. Start again.");
+  if (!originAllowed({ origins: ses.org, demo: ses.demo }, ses.km, ctx.origin, ctx.own, route)) fail(403, "origin_not_allowed", "This website isn't on the project's allowed list.");
+  if (ctx.origin && route !== "pad") ctx.cors = corsHeaders(ctx.origin, true);
   return ses;
 }
+const ids = (s, t) => { if (!RX.ID.test(s || "") || !RX.ID.test(t || "")) fail(400, "invalid_session", "Bad session or token."); };
+const sesKey = (s) => { if (!RX.ID.test(s || "")) fail(400, "invalid_session", "Bad session or token."); return "ses/" + s; };
 
-function lockState(acct, now) {
-  if (acct.fails >= LIMITS.HARD_LOCK) return { locked: true, retry_after_s: null };
-  if (acct.until && now < acct.until) return { locked: true, retry_after_s: Math.ceil((acct.until - now) / 1000) };
-  return { locked: false };
+// Decides the result of a finished entry and updates the lockout counter in one atomic step.
+function finish(ctx, ses) {
+  return cas(ctx.store, acctKey(ctx, ses.env, ses.user), (acct) => {
+    if (!acct) return { out: { result: "no_match", attempts_left: 0, retry_after_s: 0 } };
+    const lock = lockState(acct, ctx.now);
+    if (lock.locked) return { out: { result: "locked", attempts_left: Math.max(0, LIMITS.HARD_LOCK - acct.fails), retry_after_s: lock.retry_after_s } };
+    const ok = eq(pinHash(ctx.k.pepper, acct.salt, decode(ses)), acct.hash);
+    const next = ok ? { ...acct, fails: 0, until: 0 } : afterFail(acct, ctx.now), after = lockState(next, ctx.now);
+    return { value: next, out: { result: ok ? "match" : after.retry_after_s == null ? "locked" : "no_match",
+      attempts_left: LIMITS.HARD_LOCK - next.fails, retry_after_s: ok ? 0 : after.retry_after_s } };
+  });
 }
+const EVENT_FOR = { match: "pin.verified", no_match: "pin.failed", locked: "pin.locked" };
 
-export async function handle(req, { ip = "?", store, secret, now = Date.now(), merchant = "PinVeil demo" } = {}) {
-  try {
-    if (req.url.length > 400) return json(414, { error: "Too long." });
-    if (limited(hits, ip, LIMITS.IP_PER_MIN, 60_000, now)) return json(429, { error: "Too many requests. Wait a minute." });
-    const k = keys(secret);
-    if (!store || !k) return json(503, { error: "PinVeil server checking isn't switched on yet." });
-    const u = new URL(req.url), route = u.pathname.replace(/^.*\/v1\//, ""), q = (n) => u.searchParams.get(n) || "";
-    const R = req.method + " " + route;
+async function api(ctx, req, route, q) {
+  const { store, now } = ctx, R = req.method + " " + route.replace(/^accounts\/[^/]+/, "accounts/:user");
 
-    if (R === "POST demo/enrol") {
-      if (limited(enrolHits, ip, LIMITS.ENROL_PER_HOUR, 3600_000, now)) return json(429, { error: "Too many demo pads from here. Try in an hour." });
-      const b = await body(req);
-      if (!PIN.test(b.pin || "")) return json(400, { error: "Pick a PIN of 4 to 8 digits." });
-      const sk = "sk_demo_" + tok(), site = { id: "demo_" + tok(9), merchant, exp: now + LIMITS.DEMO_MS, demo: true };
-      await store.setJSON("site/" + sha(sk), site);
-      await saveAccount(store, k, site, "demo", b.pin, now);
-      return json(200, { site_key: sk, user: "demo", expires_in: LIMITS.DEMO_MS / 1000 });
-    }
-    if (R === "POST accounts") {
-      const site = await siteFor(req, store, now), b = await body(req);
-      if (!USER.test(b.user || "")) return json(400, { error: "Bad user." });
-      if (!PIN.test(b.pin || "")) return json(400, { error: "PIN must be 4 to 8 digits." });
-      await saveAccount(store, k, site, b.user, b.pin, now);
-      return json(200, { user: b.user, length: b.pin.length });
-    }
-    if (R === "POST sessions") {
-      const site = await siteFor(req, store, now), b = await body(req);
-      if (!USER.test(b.user || "") || !MODES.has(b.mode)) return json(400, { error: "Bad user or mode." });
-      const acct = await store.get(acctKey(site, b.user), { type: "json" });
-      if (!acct) return json(404, { error: "No PIN set for this user." });
-      const lock = lockState(acct, now);
-      if (lock.locked) return json(423, { error: lockText(lock), retry_after_s: lock.retry_after_s });
-      const s = tok(), t = tok(), lays = [];
-      for (let i = 0; i < acct.len; i++) lays.push(layout(lays[i - 1]));
-      const ses = { site: site.id, user: b.user, mode: b.mode, len: acct.len, lays, taps: [], exp: now + LIMITS.SESSION_MS, th: sha(t),
-        shifts: b.mode === "shift" ? lays.map(() => randomInt(1, 10)) : null };
-      const out = { session: s, token: t, length: acct.len, mode: b.mode, expires_in: LIMITS.SESSION_MS / 1000 };
-      if (b.mode === "veil") { const p = tok(); ses.pair = { ph: sha(p), exp: now + LIMITS.PAIR_MS, claimed: false, confirmed: false }; out.pair = p; }
-      await store.setJSON("ses/" + s, ses);
-      return json(200, out);
-    }
-    if (R === "GET step") {
-      const ses = await sessionFor(store, q("s"), q("t"), now), i = ses.taps.length;
-      const out = { i, length: ses.len, mode: ses.mode };
-      if (ses.shifts && i < ses.len) out.k = ses.shifts[i];
-      if (ses.pair) { out.pairing = ses.pair.confirmed ? "confirmed" : ses.pair.claimed ? "claimed" : now > ses.pair.exp ? "expired" : "waiting"; if (ses.pair.claimed && !ses.pair.confirmed) out.sas = ses.pair.sas; }
-      return json(200, out);
-    }
-    if (R === "GET pad") {
-      const ses = await sessionFor(store, q("s"), q("t"), now), i = Number(q("i"));
-      if (ses.mode === "veil") return json(409, { error: "In Phone Veil mode only the paired phone shows the numbers." });
-      if (!Number.isInteger(i) || i !== ses.taps.length || i >= ses.len) return json(409, { error: "Old pad." });
-      return new Response(padSvg(ses.lays[i]), { status: 200, headers: { ...HEAD, "content-type": "image/svg+xml",
-        "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'", "cross-origin-resource-policy": "same-site" } });
-    }
-    if (R === "POST tap") {
-      const b = await body(req), ses = await sessionFor(store, b.s, b.t, now);
-      if (!Number.isInteger(b.slot) || b.slot < 0 || b.slot > 9) return json(400, { error: "Bad key." });
-      if (ses.pair && !ses.pair.confirmed) return json(409, { error: "Pair your phone first." });
-      if (ses.taps.length >= ses.len) return json(409, { error: "Already done." });
-      ses.taps.push(b.slot);
-      if (ses.taps.length < ses.len) { await store.setJSON("ses/" + b.s, ses); return json(200, { i: ses.taps.length, done: false }); }
-      const started = Date.now();
-      await store.delete("ses/" + b.s);           // single use: a replayed last tap finds nothing
-      const res = await finish(store, k, ses, now);
-      await store.setJSON("res/" + b.s, { ...res, site: ses.site, exp: now + LIMITS.SESSION_MS });
-      await sleep(LIMITS.MIN_REPLY_MS - (Date.now() - started));
-      return json(200, { i: ses.len, done: true });
-    }
-    if (R === "POST confirm") {
-      const b = await body(req), ses = await sessionFor(store, b.s, b.t, now);
-      if (!ses.pair || !ses.pair.claimed || ses.pair.confirmed) return json(409, { error: "Nothing to confirm." });
-      if (b.match !== true) { await store.delete("ses/" + b.s); return json(200, { ok: false, error: "Pairing cancelled. Start again." }); }
-      ses.pair.confirmed = true; await store.setJSON("ses/" + b.s, ses);
-      return json(200, { ok: true });
-    }
-    if (R === "POST pair") {
-      const b = await body(req);
-      if (!ID.test(b.s || "") || !ID.test(b.p || "")) return json(400, { error: "This pairing code isn't valid." });
-      const ses = await store.get("ses/" + b.s, { type: "json" });
-      if (!ses || !ses.pair || now > ses.exp || !eq(sha(b.p), ses.pair.ph)) return json(410, { error: "This code has expired. Scan the new one on the screen." });
-      if (ses.pair.claimed) { await store.delete("ses/" + b.s); return json(409, { error: "This code was already used, so the PIN pad was closed for safety." }); }
-      if (now > ses.pair.exp) return json(410, { error: "This code has expired. Scan the new one on the screen." });
-      const q2 = tok(); ses.pair.claimed = true; ses.pair.qh = sha(q2); ses.pair.sas = String(randomInt(0, 10000)).padStart(4, "0");
-      await store.setJSON("ses/" + b.s, ses);
-      const site = { merchant };
-      return json(200, { phone: q2, sas: ses.pair.sas, merchant: site.merchant, length: ses.len });
-    }
-    if (R === "GET phone") {
-      const s = q("s"), q2 = q("q");
-      if (!ID.test(s) || !ID.test(q2)) return json(400, { error: "Bad pairing." });
-      const ses = await store.get("ses/" + s, { type: "json" });
-      if (!ses || !ses.pair || !ses.pair.qh || !eq(sha(q2), ses.pair.qh)) return json(200, { done: true });
-      if (now > ses.exp) return json(200, { done: true });
-      const i = ses.taps.length, out = { confirmed: ses.pair.confirmed, i, length: ses.len, sas: ses.pair.sas, done: false };
-      if (ses.pair.confirmed && i < ses.len) out.layout = ses.lays[i];
-      return json(200, out);
-    }
-    if (R === "POST verify") {
-      const site = await siteFor(req, store, now), b = await body(req);
-      if (!ID.test(b.session || "")) return json(400, { error: "Bad session." });
-      const res = await store.get("res/" + b.session, { type: "json" });
-      if (!res || res.site !== site.id || now > res.exp) return json(404, { error: "No result for this session." });
-      await store.delete("res/" + b.session);   // read once: a copied answer can't be replayed
-      const { site: _s, exp: _e, ...out } = res;
-      return json(200, out);
-    }
-    return json(404, { error: "Unknown route." });
-  } catch (e) {
-    if (e instanceof Response) return e;
-    console.error("pinveil v2", e && e.message);   // never logs request bodies, PINs, taps or layouts
-    return json(500, { error: "Something went wrong. Start again." });
+  if (R === "POST demo/enrol") {
+    if (await sharedLimited(store, "enrol/" + hmac(ctx.k.ip, ctx.ip), LIMITS.ENROL_PER_HOUR, 3600_000, now))
+      fail(429, "rate_limited", "Too many demo pads from here. Try again in an hour.");
+    const pin = needPin((await readBody(req)).pin), pid = "prj_" + tok(16), exp = now + LIMITS.DEMO_MS, keys = newKeys("test");
+    const rec = await storeKeys(store, pid, "test", keys, now, exp);
+    await store.setJSON("proj/" + pid, { id: pid, demo: true, name: "PinVeil demo", created: iso(now), exp, origins: [], keys: { test: rec } });
+    const ak = acctKey(ctx, envOf(pid, "test"), "demo");
+    await saveAccount(ctx, ak, pin);
+    for (const k of ["proj/" + pid, "key/" + rec.sk, "key/" + rec.pk, ak]) await store.setJSON(gcKey(exp, k), {});
+    return json(200, { secret_key: keys.sk, user: "demo", mode: "test", expires_at: iso(exp) });
   }
+  if (R === "POST accounts") {
+    const a = await authSecret(req, store, now), b = await readBody(req), user = needUser(b.user), pin = needPin(b.pin);
+    await saveAccount(ctx, acctKey(ctx, a.env, user), pin);
+    return json(200, { user, length: pin.length });
+  }
+  if (R === "DELETE accounts/:user") {
+    const a = await authSecret(req, store, now), user = needUser(safeDecode(route.slice(9)));
+    await store.delete(acctKey(ctx, a.env, user));
+    return json(204, null);
+  }
+  if (R === "POST accounts/:user/unlock") {
+    const a = await authSecret(req, store, now), user = needUser(safeDecode(route.slice(9, -7)));
+    await cas(store, acctKey(ctx, a.env, user), (acct) => {
+      if (!acct) fail(404, "not_found", "No PIN is set for this user.");
+      return { value: { ...acct, fails: 0, until: 0 }, out: 1 };
+    });
+    await emit(ctx, a.project, a.mode, "account.unlocked", { session: null, user, mode: null, attempts_left: LIMITS.HARD_LOCK });
+    return json(200, { user, fails: 0 });
+  }
+  if (R === "POST sessions") {
+    const a = await authSecret(req, store, now), p = a.project;
+    if (await sharedLimited(store, "ses/" + p.id, LIMITS.SESSIONS_PER_MIN, 60_000, now)) fail(429, "rate_limited", "Too many PIN sessions this minute for this project.");
+    const b = await readBody(req), user = needUser(b.user), meta = needMeta(b.metadata);
+    if (!MODES.has(b.mode)) fail(400, "invalid_mode", "mode must be shuffle, shift or veil.");
+    const acct = await store.get(acctKey(ctx, a.env, user), { type: "json" });
+    if (!acct) fail(404, "not_found", "No PIN is set for this user.");
+    const lock = lockState(acct, now);
+    if (lock.locked) fail(423, "locked", lockText(lock), { retry_after_s: lock.retry_after_s });
+    await checkPlan(store, p, p.owner ? await store.get("owner/" + p.owner, { type: "json" }) : null, a.mode, b.mode, now);
+    const sid = "ses_" + tok(24), t = tok(24), lays = [];
+    for (let i = 0; i < acct.len; i++) lays.push(layout(lays[i - 1]));
+    const ses = { pid: p.id, km: a.mode, env: a.env, demo: !!p.demo, org: p.origins || [], merchant: p.name, user, mode: b.mode, meta,
+      len: acct.len, lays, taps: [], exp: now + LIMITS.SESSION_MS, th: sha(t), shifts: b.mode === "shift" ? lays.map(() => randomInt(1, 10)) : null };
+    const out = { session: sid, token: t, length: acct.len, mode: b.mode, expires_at: iso(ses.exp) };
+    if (b.mode === "veil") {
+      const pc = tok(24);
+      ses.pair = { ph: sha(pc), exp: now + LIMITS.PAIR_MS, claimed: false, confirmed: false };
+      out.pair_url = `${ctx.own}/pinveil/phone#s=${sid}&p=${pc}`;
+    }
+    await store.setJSON("ses/" + sid, ses, { onlyIfNew: true });
+    await store.setJSON(gcKey(ses.exp, "ses/" + sid), {});
+    return json(200, out);
+  }
+  if (R === "POST verify") {
+    const a = await authSecret(req, store, now), b = await readBody(req);
+    if (!RX.ID.test(b.session || "")) fail(400, "invalid_session", "Bad session id.");
+    const res = await cas(store, "res/" + b.session, (r) =>
+      !r || r.read || r.pid !== a.project.id || r.km !== a.mode || now > r.exp ? { out: null } : { value: { ...r, read: true }, out: r });
+    if (!res) fail(404, "not_found", "No result for this session: not finished, already read, or not this project's.");
+    await store.delete("res/" + b.session);         // read once: a copied answer can't be replayed
+    const { session, user, result, attempts_left, retry_after_s, mode, completed_at } = res;
+    return json(200, { session, user, result, attempts_left, retry_after_s, mode, completed_at });
+  }
+  if (R === "GET events") {
+    const a = await authSecret(req, store, now), limit = Number(q("limit") || 50), after = q("starting_after");
+    if (!Number.isInteger(limit) || limit < 1 || limit > 100) fail(400, "invalid_limit", "limit must be 1 to 100.");
+    if (after && !EVT_ID.test(after)) fail(400, "invalid_cursor", "starting_after must be an event id.");
+    return json(200, await listEvents(store, a.env, { limit, starting_after: after || null }));
+  }
+
+  // ---- Browser routes (session token; CORS) ----
+  if (R === "GET step") {
+    const ses = liveSession(ctx, await store.get(sesKey(q("s")), { type: "json" }), q("t"), "step"), i = ses.taps.length;
+    const out = { i, length: ses.len, mode: ses.mode };
+    if (ses.shifts && i < ses.len) out.k = ses.shifts[i];
+    if (ses.pair) {
+      out.pairing = ses.pair.confirmed ? "confirmed" : ses.pair.claimed ? "claimed" : now > ses.pair.exp ? "expired" : "waiting";
+      if (ses.pair.claimed && !ses.pair.confirmed) out.sas = ses.pair.sas;
+    }
+    return json(200, out);
+  }
+  if (R === "GET pad") {
+    const ses = liveSession(ctx, await store.get(sesKey(q("s")), { type: "json" }), q("t"), "pad"), i = Number(q("i"));
+    if (ses.mode === "veil") fail(409, "veil_mode", "In Phone Veil mode only the paired phone shows the numbers.");
+    if (!/^\d{1,2}$/.test(q("i")) || i !== ses.taps.length || i >= ses.len || ses.done) fail(409, "wrong_step", "That pad is old. Ask for the current step.");
+    // No CORS on purpose: an <img> can show it, but page scripts can't read its pixels.
+    return new Response(padSvg(ses.lays[i]), { status: 200, headers: { ...HEAD, "content-type": "image/svg+xml",
+      "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'", "cross-origin-resource-policy": "cross-origin" } });
+  }
+  if (R === "POST tap") {
+    const b = await readBody(req); ids(b.s, b.t);
+    if (!Number.isInteger(b.slot) || b.slot < 0 || b.slot > 9) fail(400, "invalid_slot", "slot must be a whole number 0 to 9.");
+    const started = Date.now();
+    const step = await cas(store, "ses/" + b.s, (ses) => {
+      liveSession(ctx, ses, b.t, "tap");
+      if (ses.done) fail(409, "already_done", "This PIN was already entered.");
+      if (ses.pair && !ses.pair.confirmed) fail(409, "pair_first", "Pair the phone and confirm the codes first.");
+      const taps = [...ses.taps, b.slot], done = taps.length >= ses.len;
+      return { value: { ...ses, taps, done }, out: { ses: { ...ses, taps }, done } };
+    });
+    if (!step.done) return json(200, { i: step.ses.taps.length, done: false });
+    const ses = step.ses, r = await finish(ctx, ses);
+    const res = { session: b.s, user: ses.user, result: r.result, attempts_left: r.attempts_left, retry_after_s: r.retry_after_s,
+      mode: ses.mode, completed_at: iso(now), pid: ses.pid, km: ses.km, exp: now + LIMITS.RESULT_MS };
+    await store.setJSON("res/" + b.s, res, { onlyIfNew: true });
+    await store.setJSON(gcKey(res.exp, "res/" + b.s), {});
+    await store.delete("ses/" + b.s);               // layouts and taps are gone the moment the entry ends
+    if (!ses.demo) await countCompleted(store, ses.pid, ses.km, now);
+    const project = ses.demo ? null : await store.get("proj/" + ses.pid, { type: "json" });
+    if (project) await emit(ctx, project, ses.km, EVENT_FOR[r.result], { session: b.s, user: ses.user, mode: ses.mode, attempts_left: r.attempts_left });
+    await sleep(LIMITS.MIN_REPLY_MS - (Date.now() - started));
+    return json(200, { i: ses.len, done: true });
+  }
+  if (R === "POST confirm") {
+    const b = await readBody(req); ids(b.s, b.t);
+    if (typeof b.match !== "boolean") fail(400, "invalid_match", "match must be true or false.");
+    const ses = await cas(store, "ses/" + b.s, (s) => {
+      liveSession(ctx, s, b.t, "confirm");
+      if (!s.pair || !s.pair.claimed || s.pair.confirmed) fail(409, "nothing_to_confirm", "There is no phone pairing waiting to be confirmed.");
+      return { value: b.match ? { ...s, pair: { ...s.pair, confirmed: true } } : { ...s, dead: true }, out: s };
+    });
+    if (b.match) return json(200, { ok: true });
+    await rejectPairing(ctx, b.s, ses);
+    return json(200, { ok: false, error: { code: "pairing_rejected", message: "The codes didn't match, so the PIN pad was closed. Start again." } });
+  }
+  if (R === "POST pair") {
+    const b = await readBody(req);
+    if (!RX.ID.test(b.s || "") || !RX.ID.test(b.p || "")) fail(400, "invalid_pairing", "This pairing code isn't valid.");
+    const gone = () => fail(410, "pair_expired", "This code has expired. Scan the new one on the screen.");
+    const r = await cas(store, "ses/" + b.s, (s) => {
+      if (!s || s.dead || s.done || !s.pair || now > s.exp || !eq(sha(b.p), s.pair.ph)) gone();
+      if (!originAllowed({ origins: s.org, demo: s.demo }, s.km, ctx.origin, ctx.own, "pair")) fail(403, "origin_not_allowed", "This page may not pair.");
+      if (s.pair.claimed) return { value: { ...s, dead: true }, out: { reused: true, s } };
+      if (now > s.pair.exp) gone();
+      const qtok = tok(24), sas = String(randomInt(0, 10000)).padStart(4, "0");
+      return { value: { ...s, pair: { ...s.pair, claimed: true, qh: sha(qtok), sas } }, out: { qtok, sas, s } };
+    });
+    if (r.reused) {
+      await rejectPairing(ctx, b.s, r.s);
+      fail(409, "pair_reused", "This code was already used, so the PIN pad was closed for safety.");
+    }
+    return json(200, { phone: r.qtok, sas: r.sas, merchant: r.s.merchant, length: r.s.len });
+  }
+  if (R === "GET phone") {
+    const s = q("s"), qt = q("q");
+    if (!RX.ID.test(s) || !RX.ID.test(qt)) fail(400, "invalid_pairing", "Bad pairing.");
+    const ses = await store.get("ses/" + s, { type: "json" });
+    if (!ses || ses.dead || ses.done || !ses.pair || !ses.pair.qh || !eq(sha(qt), ses.pair.qh) || now > ses.exp) return json(200, { done: true });
+    if (!originAllowed({ origins: ses.org, demo: ses.demo }, ses.km, ctx.origin, ctx.own, "phone")) fail(403, "origin_not_allowed", "This page may not read the pairing.");
+    const i = ses.taps.length, out = { confirmed: ses.pair.confirmed, i, length: ses.len, done: false };
+    if (ses.pair.confirmed && i < ses.len) out.layout = ses.lays[i];
+    return json(200, out);
+  }
+  fail(404, "not_found", "Unknown route.");
 }
 
-const acctKey = (site, user) => "acct/" + site.id + "/" + sha(user);
-async function saveAccount(store, k, site, user, pin, now) {
+function safeDecode(s) { try { return decodeURIComponent(s); } catch { return ""; } }
+async function saveAccount(ctx, key, pin) {
   const salt = tok(16);
-  await store.setJSON(acctKey(site, user), { salt, hash: pinHash(k.pepper, salt, pin), len: pin.length, fails: 0, until: 0, at: now });
+  await cas(ctx.store, key, () => ({ value: { salt, hash: pinHash(ctx.k.pepper, salt, pin), len: pin.length, fails: 0, until: 0, at: ctx.now }, out: 1 }));
 }
-function lockText(lock) {
-  return lock.retry_after_s == null ? "This PIN is locked after too many wrong tries. The business has to reset it."
-    : "Too many wrong tries. Try again in " + (lock.retry_after_s >= 120 ? Math.ceil(lock.retry_after_s / 60) + " minutes." : lock.retry_after_s + " seconds.");
+async function rejectPairing(ctx, sid, ses) {
+  await ctx.store.delete("ses/" + sid);
+  if (ses.demo) return;
+  const project = await ctx.store.get("proj/" + ses.pid, { type: "json" });
+  if (project) await emit(ctx, project, ses.km, "pairing.rejected", { session: sid, user: ses.user, mode: ses.mode, attempts_left: null });
 }
 
-async function finish(store, k, ses, now) {
-  const key = "acct/" + ses.site + "/" + sha(ses.user), acct = await store.get(key, { type: "json" });
-  if (!acct) return { result: "no_match", attempts_left: 0, retry_after_s: null, mode: ses.mode, at: new Date(now).toISOString() };
-  const lock = lockState(acct, now);
-  if (lock.locked) return { result: "locked", attempts_left: 0, retry_after_s: lock.retry_after_s, mode: ses.mode, at: new Date(now).toISOString() };
-  const pin = ses.taps.map((slot, i) => {
-    const shown = Number(ses.lays[i][slot]);
-    return String(ses.shifts ? (shown - ses.shifts[i] + 10) % 10 : shown);
-  }).join("");
-  const ok = eq(pinHash(k.pepper, acct.salt, pin), acct.hash);
-  if (ok) { acct.fails = 0; acct.until = 0; }
-  else {
-    acct.fails += 1;
-    const over = acct.fails - LIMITS.FREE_TRIES;
-    acct.until = over > 0 ? now + 1000 * LIMITS.WAITS_S[Math.min(over - 1, LIMITS.WAITS_S.length - 1)] : 0;
+// Entry point for /pinveil/api/v1/*. `waitUntil` (Netlify's context.waitUntil) lets webhooks and cleanup run after the reply.
+export async function handle(req, { ip = "?", store, secret, now = Date.now(), waitUntil, deps = {} } = {}) {
+  const later = [];
+  const ctx = { store, now, ip, deps, fetch: deps.fetch, lookup: deps.lookup, cors: null,
+    defer: (p) => { const c = Promise.resolve(p).catch((e) => console.error("pinveil later", e && e.message)); if (waitUntil) waitUntil(c); else later.push(c); } };
+  let res, route = "";
+  try {
+    if (req.url.length > 1000) fail(414, "uri_too_long", "The address is too long.");
+    if (limited(hits, ip, LIMITS.IP_PER_MIN, 60_000, now)) fail(429, "rate_limited", "Too many requests. Wait a minute.");
+    ctx.k = deriveKeys(secret);
+    if (!store || !ctx.k) fail(503, "not_configured", "PinVeil server checking isn't switched on yet.");
+    const u = new URL(req.url);
+    route = u.pathname.replace(/^.*?\/pinveil\/api\/v1\//, "").replace(/\/+$/, "");
+    ctx.own = u.origin; ctx.origin = req.headers.get("origin") || "";
+    if (BROWSER.has(route)) ctx.cors = { vary: "Origin" };
+    if (req.method === "OPTIONS") {
+      if (!BROWSER.has(route) || !(await preflightAllowed(store, ctx.origin, ctx.own))) fail(403, "cors_refused", "This origin may not call this route from a browser.");
+      res = json(204, null, { vary: "Origin", "access-control-allow-origin": ctx.origin, "access-control-allow-methods": "GET, POST",
+        "access-control-allow-headers": "content-type", "access-control-max-age": "600" });
+    } else {
+      if (waitUntil && now - lastChores > 30_000) { lastChores = now; ctx.defer(maintain(ctx)); }
+      res = route.startsWith("dash/") ? await dash(ctx, req, route) : await api(ctx, req, route, (n) => u.searchParams.get(n) || "");
+    }
+  } catch (e) {
+    if (e instanceof Response) res = e;
+    else { console.error("pinveil v2", route, e && e.message); res = err(500, "server_error", "Something went wrong. Start again."); }   // never logs bodies, PINs, taps or layouts
   }
-  await store.setJSON(key, acct);
-  const after = lockState(acct, now);
-  return { result: ok ? "match" : after.locked && after.retry_after_s == null ? "locked" : "no_match",
-    attempts_left: Math.max(0, LIMITS.HARD_LOCK - acct.fails), retry_after_s: after.locked ? after.retry_after_s : 0,
-    mode: ses.mode, at: new Date(now).toISOString() };
+  if (ctx.cors && req.method !== "OPTIONS") for (const [k, v] of Object.entries(ctx.cors)) res.headers.set(k, v);
+  if (later.length) await Promise.all(later);
+  return res;
 }

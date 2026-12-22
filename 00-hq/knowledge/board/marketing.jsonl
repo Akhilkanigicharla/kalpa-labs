@@ -100,3 +100,4 @@
 {"at": "2026-12-22T14:07:20+00:00", "team": "marketing", "kind": "result", "ref": "M-b8-map-story-launch", "to": "autopilot", "note": "legal clear; 3 posts sent to the approval queue"}
 {"at": "2026-12-22T14:07:20+00:00", "team": "marketing", "kind": "request", "ref": "M-b8-pinveil-launch-pack-r2", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
 {"at": "2026-12-22T14:07:20+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-brief", "to": "Sutradhar", "note": "Janata -> Sutradhar"}
+{"at": "2026-12-22T21:40:10+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-proof", "to": "Scout", "note": "Sutradhar -> Scout"}

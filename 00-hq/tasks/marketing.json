@@ -6218,5 +6218,42 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
+ },
+ {
+  "id": "M-b3-tracker-2026w52-proof",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Scout",
+  "playbook": "mkt-researcher",
+  "kind": "mkt_research",
+  "title": "Proof points from the files: M-b3-tracker-2026w52",
+  "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "review",
+  "created": "2026-12-23T00:00:00Z",
+  "campaign": "M-b3-tracker-2026w52",
+  "stage": "proof",
+  "round": 1,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b3-tracker-2026w52.md",
+   "03-kits/docs/tracker-release-2026-12-05.md",
+   "00-hq/knowledge/M-b3-tracker-2026w52-brief.md",
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "updated": "2026-12-22T21:41:20Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-proof.md"
  }
 ]

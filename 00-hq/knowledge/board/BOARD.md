@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-19T18:50 | marketing | handoff | M-b8-pinveil-launch-hindi | Vani | Kavi -> Vani |
 | 2026-12-19T18:50 | marketing | handoff | M-b8-pinveil-launch-seo | Sutra | Kavi -> Sutra |
 | 2026-12-19T18:50 | marketing | handoff | M-b8-pinveil-launch-outreach | Doot | Kavi -> Doot |
 | 2026-12-19T22:20 | marketing | handoff | M-b8-map-story-launch-copy-r2 | Kavi | queue checks back to Kavi before legal |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-22T19:38 | autopilot | blocked | 20261224-tg-study | marketing | legal review blocked: 1. P0 · L1 · MISSING: Legal name, address, email, phone in footer · Rule: E-Commerce rules require platform identity on the website/app · Fix: Ensure the website linked has full identity disclosures.  |
 | 2026-12-22T19:40 | autopilot | blocked | 20261225-tg-study | marketing | legal review blocked: 1. P0 · L1 · MISSING: Website footer with identity details (site-wide check) · Rule: E-commerce rules require identity, address, email, and phone on platform footer · Fix: Ensure the website/platform  |
 | 2026-12-22T19:41 | autopilot | waiting | 20261225-tg-evening | marketing | legal review unavailable: no free model answered |
+| 2026-12-22T21:40 | marketing | handoff | M-b3-tracker-2026w52-proof | Scout | Sutradhar -> Scout |

@@ -424,7 +424,7 @@ def home_page(ds, base):
 <p class="trust">{TICK}<span>One payment, no expiry · {rupees(p['kit'])} a kit</span></p><span class="te" lang="te">{TE['once']}</span>
 <h2 class="first">Pick your exam</h2><ul class="list">{rows}</ul>
 <p class="prose">Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a reminder when the official date is out. Pair it with any free mock test.</p>
-<a class="more" href="{pre}/notes/">Free memory notes for {len(_notes_ids())} exams{CHEV}</a>
+<a class="more" href="{pre}/notes/">Free memory notes for {len({v[0] for v in _NOTES[1].EXAMS.values()} if _notes_ids() else ())} exams{CHEV}</a>
 <h2 id="buy">Prices</h2><p class="prose"><b>One kit: {rupees(p['kit'])}.</b> One payment, no expiry. {BY_MAIL} {FULL_PRICE}</p>
 <section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h3 id="bundle-h">All kits bundle</h3><p class="m">Every kit in the shop, one payment.</p></div>
 <p class="price">{rupees(p['bundle'])}</p></div>{pay('bundle', 'Buy the bundle', base=base)}</section>

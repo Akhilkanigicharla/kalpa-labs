@@ -1,0 +1,170 @@
+# Autoship deploy (19 Dec 2026, Akhil: "... pushing into production all in automate jobs even your tokens out the deployment
+# must be happen"). Once a day at 20:25 IST (Oracle timer; oracle-backup.yml covers a missed slot) on a free GitHub runner, no
+# Claude, no model. It deploys kalpalabs.dpdns.org (Netlify site kalpa-labs: home, /kits/, /kits/app/) only when ALL hold:
+#   * not paused (Telegram /shipoff or variable AUTOSHIP=off);
+#   * the staged site differs from what is live, and every change since the live commit was made by autoship inside
+#     00-hq/autoship/policy.json, or Akhil sent /shipgo after it (other changes are held and he gets one Telegram note);
+#   * Kalpa quality, sloplint and lighthouse passed on that exact commit;
+#   * the Netlify budget allows it (deploy_budget.py; one deploy kept back for Akhil; at most one automatic deploy every 2 days).
+# Steps: draft deploy (visitors never see it) -> pen test + 390 px tap sweep on the draft -> production -> live smoke + pen test
+# from outside -> if anything fails, the last good deploy is restored (no credit) -> deploys.csv + state -> Telegram note.
+# Needs the GitHub secret NETLIFY_AUTH_TOKEN (Akhil's laptop job); without it the job stops before deploying and says so once.
+# Pull requests stage the site and print the plan only.
+name: autoship-deploy
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["00-hq/autoship/**", "00-hq/launch/stage_site.sh", ".github/workflows/autoship-deploy.yml"]
+permissions: { contents: read }
+concurrency: { group: autoship-deploy, cancel-in-progress: false }
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04   # Playwright 1.56 has Chromium for 24.04 (see quality.yml)
+    timeout-minutes: 120
+    permissions: { contents: write, actions: write }
+    env:
+      GITHUB_TOKEN: ${{ github.token }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+      AUTOSHIP: ${{ vars.AUTOSHIP }}
+      SITE_ID: "187b4397-f16b-4642-ab64-87d15bd43b47"
+      SITE_URL: "https://kalpalabs.dpdns.org"
+      NETLIFY_CLI: "netlify-cli@27.31.0"
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: "${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'main' }}", fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Which commit (main now; checks must have passed on exactly this one)
+        id: sha
+        run: |
+          git config user.name "Akhilkanigicharla"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "live=$(python3 -c "import json; print(json.load(open('00-hq/autoship/state.json'))['last_deployed_commit'])")" >> "$GITHUB_OUTPUT"
+      - name: Stage the site at this commit and at the live commit
+        id: stage
+        env: { LIVE: "${{ steps.sha.outputs.live }}" }
+        run: |
+          pip install -q pyyaml==6.0.3 openpyxl==3.1.5   # the tracker build reads the kit data (same pins as quality.yml)
+          bash 00-hq/launch/stage_site.sh "$RUNNER_TEMP/new"
+          git worktree add -q "$RUNNER_TEMP/live-src" "$LIVE"
+          cp 00-hq/launch/stage_site.sh "$RUNNER_TEMP/live-src/00-hq/launch/stage_site.sh"
+          bash "$RUNNER_TEMP/live-src/00-hq/launch/stage_site.sh" "$RUNNER_TEMP/live"
+          if diff -rq "$RUNNER_TEMP/live" "$RUNNER_TEMP/new" > "$RUNNER_TEMP/changed.txt"; then same=yes; else same=no; fi
+          echo "same=$same" >> "$GITHUB_OUTPUT"
+          echo "$(wc -l < "$RUNNER_TEMP/changed.txt") staged files differ from the live site"; head -20 "$RUNNER_TEMP/changed.txt"
+      - name: Plan (paused? held changes? budget?)
+        id: plan
+        run: |
+          python3 00-hq/autoship/autoship.py deploy-plan --sha "${{ steps.sha.outputs.sha }}" --staged-same "${{ steps.stage.outputs.same }}" \
+            --out "$RUNNER_TEMP/plan.json" ${{ github.event_name == 'pull_request' && '--dry-run' || '' }}
+      - name: Checks on this exact commit (Kalpa quality, sloplint, lighthouse)
+        id: gates
+        if: steps.plan.outputs.action == 'go' && github.event_name != 'pull_request'
+        run: python3 00-hq/autoship/autoship.py wait --ref main --sha "${{ steps.sha.outputs.sha }}" --reuse
+      - name: Netlify key present?
+        id: key
+        if: steps.gates.outcome == 'success'
+        env: { NETLIFY_AUTH_TOKEN: "${{ secrets.NETLIFY_AUTH_TOKEN }}" }
+        run: |
+          if [ -n "$NETLIFY_AUTH_TOKEN" ]; then echo "ok=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "ok=no" >> "$GITHUB_OUTPUT"
+          python3 00-hq/autoship/autoship.py remind-token
+          cp 00-hq/autoship/state.json "$RUNNER_TEMP/state.json"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 -c "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); b['token_note']=a.get('token_note'); json.dump(b,open(sys.argv[2],'w'),indent=1,ensure_ascii=False); open(sys.argv[2],'a').write('\n')" "$RUNNER_TEMP/state.json" 00-hq/autoship/state.json
+            git add 00-hq/autoship/state.json; git diff --cached --quiet && exit 0
+            git commit -q -m "autoship: Netlify key reminder sent" && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done; exit 1
+      - name: Draft deploy (not visible to visitors) + pen test + 390 px tap sweep on it
+        id: draft
+        if: steps.key.outputs.ok == 'yes'
+        env: { NETLIFY_AUTH_TOKEN: "${{ secrets.NETLIFY_AUTH_TOKEN }}" }
+        run: |
+          cd "$RUNNER_TEMP/new"
+          npm install --no-audit --no-fund --omit=dev >/dev/null   # @netlify/blobs for the functions (package.json pins it)
+          npx -y "$NETLIFY_CLI" deploy --no-build --dir . --functions netlify/functions --site "$SITE_ID" \
+            --message "autoship draft ${{ steps.sha.outputs.sha }}" --json > "$RUNNER_TEMP/draft.json"
+          url=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['deploy_url'])" "$RUNNER_TEMP/draft.json")
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+          cd "$GITHUB_WORKSPACE"
+          python3 00-hq/site/tests/pentest_live.py "$url"
+          pip install -q playwright==1.56.0 pyyaml==6.0.3 pillow==13.0.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium >/dev/null
+          python3 00-hq/site/tests/test_tap_sweep.py "$url" / /kits/ /kits/app/
+      - name: Production deploy
+        id: prod
+        if: steps.draft.outcome == 'success'
+        env: { NETLIFY_AUTH_TOKEN: "${{ secrets.NETLIFY_AUTH_TOKEN }}" }
+        run: |
+          prev=$(curl -sf -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "https://api.netlify.com/api/v1/sites/$SITE_ID" \
+                 | python3 -c "import json,sys; print((json.load(sys.stdin).get('published_deploy') or {}).get('id',''))")
+          echo "prev=$prev" >> "$GITHUB_OUTPUT"
+          cd "$RUNNER_TEMP/new"
+          npx -y "$NETLIFY_CLI" deploy --no-build --prod --dir . --functions netlify/functions --site "$SITE_ID" \
+            --message "autoship ${{ steps.sha.outputs.sha }}" --json > "$RUNNER_TEMP/prod.json"
+          echo "id=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['deploy_id'])" "$RUNNER_TEMP/prod.json")" >> "$GITHUB_OUTPUT"
+      - name: Live smoke + pen test from outside
+        id: smoke
+        if: steps.prod.outcome == 'success'
+        continue-on-error: true
+        run: |
+          sleep 20
+          python3 00-hq/launch/smoke.py --only hq-site kits-shop kits-tracker
+          python3 00-hq/site/tests/pentest_live.py "$SITE_URL"
+      - name: Roll back to the last good deploy (no credit)
+        id: rollback
+        if: steps.smoke.outcome == 'failure' && steps.prod.outputs.prev != ''
+        env: { NETLIFY_AUTH_TOKEN: "${{ secrets.NETLIFY_AUTH_TOKEN }}", PREV: "${{ steps.prod.outputs.prev }}" }
+        run: |
+          curl -sf -X POST -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "https://api.netlify.com/api/v1/sites/$SITE_ID/deploys/$PREV/restore" >/dev/null
+          sleep 20
+          python3 00-hq/launch/smoke.py --only hq-site kits-shop kits-tracker || echo "smoke still failing after the rollback"
+      - name: Record the deploy (deploys.csv, state.json)
+        id: record
+        if: always() && steps.prod.outputs.id != ''
+        env:
+          ID: "${{ steps.prod.outputs.id }}"
+          SHA: "${{ steps.sha.outputs.sha }}"
+          BACK: "${{ steps.rollback.outcome == 'success' && steps.prod.outputs.prev || '' }}"
+        run: |
+          cp 00-hq/launch/smoke-results.json "$RUNNER_TEMP/smoke.json" 2>/dev/null || true
+          for i in 1 2 3 4 5; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 00-hq/autoship/autoship.py record --deploy-id "$ID" --sha "$SHA" --rolled-back-to "$BACK"
+            [ -f "$RUNNER_TEMP/smoke.json" ] && cp "$RUNNER_TEMP/smoke.json" 00-hq/launch/smoke-results.json
+            git add 00-hq/log/deploys.csv 00-hq/autoship/state.json 00-hq/autoship/control.json 00-hq/launch/smoke-results.json
+            git commit -q -m "autoship: deploy $(echo "$ID" | cut -c1-8) of main $(echo "$SHA" | cut -c1-7)${BACK:+ (rolled back)}" || true
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done; exit 1
+      - name: Tell Akhil what went live (or that it was rolled back)
+        if: always() && steps.prod.outputs.id != ''
+        env:
+          ID: "${{ steps.prod.outputs.id }}"
+          SHA: "${{ steps.sha.outputs.sha }}"
+          BACK: "${{ steps.rollback.outcome == 'success' && steps.prod.outputs.prev || '' }}"
+          SMOKE: "${{ steps.smoke.outcome }}"
+        run: |
+          python3 00-hq/autoship/autoship.py deploy-note --deploy-id "$ID" --sha "$SHA" --rolled-back-to "$BACK" --smoke "$SMOKE" --plan "$RUNNER_TEMP/plan.json"
+          [ -z "$BACK" ] && [ "$SMOKE" = success ]
+      - name: Draft checks failed - nothing went live
+        if: steps.draft.outcome == 'failure'
+        run: |
+          python3 00-hq/autoship/autoship.py notify "⚠️ Autoship did not deploy main ${{ steps.sha.outputs.sha }}: the draft failed the pen test or the 390 px tap sweep. The live site is unchanged. Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          exit 1
+      - name: Save the held-changes note marker
+        if: steps.plan.outputs.action == 'held' && github.event_name != 'pull_request'
+        run: |
+          cp 00-hq/autoship/state.json "$RUNNER_TEMP/state.json"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 -c "import json,sys; a=json.load(open(sys.argv[1])); b=json.load(open(sys.argv[2])); b['held_note']=a.get('held_note'); json.dump(b,open(sys.argv[2],'w'),indent=1,ensure_ascii=False); open(sys.argv[2],'a').write('\n')" "$RUNNER_TEMP/state.json" 00-hq/autoship/state.json
+            git add 00-hq/autoship/state.json; git diff --cached --quiet && exit 0
+            git commit -q -m "autoship: held changes noted" && git push -q origin HEAD:main && exit 0
+            sleep $((i * 10))
+          done; exit 1

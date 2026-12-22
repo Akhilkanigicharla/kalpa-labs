@@ -13,7 +13,8 @@ export default defineConfig({
     description: "Save, search and export your AI chats from ChatGPT, Claude, Gemini and more, privately on your own computer.",
     permissions: ["storage", "unlimitedStorage", "sidePanel"],
     host_permissions: HOSTS.map((h) => `https://${h}/*`),
-    optional_host_permissions: ["https://kalpalabs.dpdns.org/*"],
+    optional_permissions: ["identity"],   // only for the Google Drive backup, asked when the person turns it on
+    optional_host_permissions: ["https://kalpalabs.dpdns.org/*", "https://www.googleapis.com/*"],
     side_panel: { default_path: "sidepanel.html" },
     action: { default_title: BRAND.name },
     commands: {
@@ -21,7 +22,7 @@ export default defineConfig({
     },
     // Only our own scripts; network only to our licence check (used only after the person allows it).
     content_security_policy: {
-      extension_pages: "default-src 'self'; script-src 'self'; object-src 'none'; img-src 'self' data:; connect-src https://kalpalabs.dpdns.org; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      extension_pages: "default-src 'self'; script-src 'self'; object-src 'none'; img-src 'self' data:; connect-src https://kalpalabs.dpdns.org https://www.googleapis.com; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
     },
   },
 });

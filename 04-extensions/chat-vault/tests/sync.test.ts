@@ -68,3 +68,23 @@ describe("titles and summaries", () => {
     expect((await summarise(c("How do I make Postgres faster today?", "Add an index on the column you filter by most often."), undefined, bad)).how).toBe("built-in");
   });
 });
+
+import { authUrl, multipart, tokenFrom, toPrune } from "../lib/drive";
+describe("Google Drive backup", () => {
+  it("asks only for the hidden app folder and checks the answer is ours", () => {
+    const u = new URL(authUrl("cid", "https://abc.chromiumapp.org/", "s1"));
+    expect(u.searchParams.get("scope")).toBe("https://www.googleapis.com/auth/drive.appdata");
+    expect(tokenFrom("https://abc.chromiumapp.org/#access_token=T&state=s1", "s1")).toBe("T");
+    expect(() => tokenFrom("https://abc.chromiumapp.org/#access_token=T&state=evil", "s1")).toThrow("bad-state");
+  });
+  it("builds a multipart upload into the app folder", () => {
+    const m = multipart("b.json", '{"x":1}', "BB");
+    expect(m.type).toBe("multipart/related; boundary=BB");
+    expect(m.body).toContain('"parents":["appDataFolder"]');
+    expect(m.body.endsWith("--BB--")).toBe(true);
+  });
+  it("keeps the newest three backups", () => {
+    const f = (n: number) => ({ id: String(n), name: `chat-vault-backup-${n}`, createdTime: `2026-12-0${n}T00:00:00Z` });
+    expect(toPrune([f(1), f(4), f(2), f(5), f(3)]).map((x) => x.id)).toEqual(["2", "1"]);
+  });
+});

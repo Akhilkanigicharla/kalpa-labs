@@ -1,5 +1,7 @@
-Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-21 · Rs 5,000
-Busiest sectors by opening volume (x normal): Infra 23.5x, Pharma 2.52x, Consumer 1.92x
-  no breakout today
-Running: 15 trades over 22 sessions, win 7%, net -1.00% of capital
+Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-22 · Rs 5,000
+Busiest sectors by opening volume (x normal): FMCG 4.79x, Financials 1.7x, IT 1.31x
+  BRITANNIA  FMCG       short vol 4.79x in 09:25 @ 4810.64 out 15:15 @ 4755.95 (eod) +1.03%
+  SBILIFE    Financials short vol 2.46x in 09:25 @ 1778.64 out 15:15 @ 1742.85 (eod) +1.91%
+  SBIN       Financials short vol 1.86x in 09:25 @ 1076.38 out 09:25 @ 1078.99 (stop) -0.35%
+Running: 18 trades over 23 sessions, win 17%, net -0.15% of capital
 REJECTED on Aug-Nov 2026 data (-3.7% after costs). Paper only. Not advice.

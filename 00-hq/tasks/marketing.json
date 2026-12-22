@@ -4272,11 +4272,12 @@
   "priority": "P2",
   "status": "done",
   "campaign": "M-b8-pinveil-launch",
-  "stage": "stopped",
+  "stage": "stopped-reopened",
   "crew_version": 3,
   "owner": "Lens",
   "title": "Stopped: a stage was rejected 3 times (M-b8-pinveil-launch)",
-  "created": "2026-12-20T00:00:00Z"
+  "created": "2026-12-20T00:00:00Z",
+  "reopened": true
  },
  {
   "id": "M-b8-map-story-launch-backcheck-r2",
@@ -4763,11 +4764,12 @@
   "priority": "P2",
   "status": "done",
   "campaign": "M-b3-tracker-2026w52",
-  "stage": "stopped",
+  "stage": "stopped-reopened",
   "crew_version": 3,
   "owner": "Lens",
   "title": "Stopped: a stage was rejected 3 times (M-b3-tracker-2026w52)",
-  "created": "2026-12-21T00:00:00Z"
+  "created": "2026-12-21T00:00:00Z",
+  "reopened": true
  },
  {
   "id": "M-b3-tracker-2026w51-carousel-r4",
@@ -5526,11 +5528,12 @@
   "priority": "P2",
   "status": "done",
   "campaign": "M-b8-map-story-launch",
-  "stage": "stopped",
+  "stage": "stopped-reopened",
   "crew_version": 3,
   "owner": "Vidhi",
   "title": "Stopped after 3 legal reviews: needs a human (M-b8-map-story-launch)",
-  "created": "2026-12-22T00:00:00Z"
+  "created": "2026-12-22T00:00:00Z",
+  "reopened": true
  },
  {
   "id": "M-tips-b8-2026w52-hooks",
@@ -6144,5 +6147,67 @@
   "camp_world": "b8",
   "created": "2026-12-22T00:00:00Z",
   "updated": "2026-12-22T00:00:00Z"
+ },
+ {
+  "id": "M-b8-map-story-launch-cleared",
+  "world": "marketing",
+  "priority": "P2",
+  "status": "done",
+  "campaign": "M-b8-map-story-launch",
+  "stage": "cleared",
+  "owner": "Vidhi",
+  "title": "Legal cleared M-b8-map-story-launch: 3 posts to Akhil's approve-or-skip queue",
+  "created": "2026-12-22T00:00:00Z"
+ },
+ {
+  "id": "M-b8-pinveil-launch-pack-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-b8-pinveil-launch)",
+  "output": "00-hq/knowledge/marketing/packs/M-b8-pinveil-launch-r2.md",
+  "legal_gate": true,
+  "lint_checked": true,
+  "campaign": "M-b8-pinveil-launch",
+  "stage": "pack",
+  "round": 2,
+  "product": "b8-pinveil",
+  "camp_world": "b8",
+  "created": "2026-12-22T00:00:00Z",
+  "updated": "2026-12-22T00:00:00Z"
+ },
+ {
+  "id": "M-b3-tracker-2026w52-brief",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Sutradhar",
+  "playbook": "mkt-strategist",
+  "kind": "mkt_plan",
+  "title": "Campaign brief: M-b3-tracker-2026w52",
+  "details": "Follow your SOP. Files: the audience notes (and competitor notes for a product), then the rest. Write the campaign brief for this card.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post. Live channels (data, pick only from these): telegram.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Staff Selection Commission; National Payments Corporation of India; Supreme Court of India; Union Public Service Commission; International Convention on the Elimination of All Forms of Racial Discrimination.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-22T00:00:00Z",
+  "campaign": "M-b3-tracker-2026w52",
+  "stage": "brief",
+  "round": 1,
+  "product": "b3-tracker",
+  "camp_world": "b3",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b3-tracker-2026w52.md",
+   "03-kits/docs/tracker-release-2026-12-05.md",
+   "00-hq/knowledge/M-b3-tracker-2026w52-audience.md",
+   "00-hq/marketing/brands/b3.json",
+   "00-hq/marketing/autopilot/products.json",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/knowledge/advisory/BOARD.md"
+  ],
+  "updated": "2026-12-22T14:08:22Z",
+  "last_error": "vigil unavailable"
  }
 ]

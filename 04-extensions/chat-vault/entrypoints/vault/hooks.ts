@@ -1,6 +1,6 @@
 // Feature hooks. Each feature file in features/ registers what it adds here; the screens call these lists.
 // One file per feature keeps the 15 features apart (they were built side by side).
-import type { Chat, Msg } from "../../lib/model";
+import type { Chat, Folder, Msg } from "../../lib/model";
 
 type Maybe<T> = T | null | undefined;
 export interface NavItem { id: string; label: string; icon: string; pro?: boolean }
@@ -19,6 +19,8 @@ export const msgExtras: Array<(c: Chat, m: Msg, i: number) => Maybe<Node>> = [];
 export const settingsSections: Array<() => Maybe<Node> | Promise<Maybe<Node>>> = [];
 /** Blocks added to the side bar under the folders (smart folders...). */
 export const sidebar: Array<() => Maybe<Node> | Promise<Maybe<Node>>> = [];
+/** Buttons on a folder's own page. */
+export const folderActions: Array<(f: Folder) => Maybe<Node>> = [];
 /** Runs once after the vault has loaded. */
 export const onBoot: Array<() => void | Promise<void>> = [];
 

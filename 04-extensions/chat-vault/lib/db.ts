@@ -59,6 +59,7 @@ export async function saveChat(inc: Incoming, source: Source, now = Date.now()):
   const id = `${inc.site}:${inc.siteChatId}`;
   const tx = d.transaction("chats", "readwrite");
   const old = await tx.store.get(id);
+  if (old?.sealed) { await tx.done; throw new Error("sealed"); }   // in a locked folder: unlock it to save new messages
   const messages = mergeMessages(old?.messages ?? [], inc.messages);
   const chat: Chat = {
     id, site: inc.site, siteChatId: inc.siteChatId,
@@ -86,6 +87,9 @@ export async function updateChat(id: string, patch: Partial<Pick<Chat, "title" |
   const tx = d.transaction("chats", "readwrite");
   const c = await tx.store.get(id);
   if (!c) { await tx.done; return null; }
+  // a sealed chat (private folder lock) is only ever rewritten by lib/lock.ts, so plain text never lands next to it
+  if (c.sealed && Object.keys(patch).some((k) => k !== "pinned")) { await tx.done; throw new Error("sealed"); }
+  if (patch.folderId && patch.folderId !== c.folderId && (await d.get("folders", patch.folderId))?.lock) { await tx.done; throw new Error("locked-folder"); }
   const next = { ...c, ...patch };
   await tx.store.put(next);
   await tx.done;
@@ -201,6 +205,9 @@ export async function savePrompt(p: Partial<Prompt> & { text: string }): Promise
   return v;
 }
 export const removePrompt = async (id: string) => (await db()).delete("prompts", id);
+
+/** Writes a whole chat as given (used by the folder lock to seal and unseal). */
+export async function putChat(c: Chat) { await (await db()).put("chats", c); }
 
 /** Everything, for a backup file. Chats in a locked folder stay sealed in it (only their passphrase opens them). */
 export async function dump() {

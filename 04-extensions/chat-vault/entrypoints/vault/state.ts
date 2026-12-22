@@ -1,5 +1,7 @@
 // The vault's shared state. ES module exports are live: screens read these directly; only this file changes them.
 import * as db from "../../lib/db";
+import { openChat } from "../../lib/lock";
+import { openKeys } from "./locks";
 import type { Chat, Folder } from "../../lib/model";
 import { proState } from "../../lib/pro";
 import { VaultIndex } from "../../lib/search";
@@ -18,6 +20,8 @@ export const onReload = (fn: () => void) => { after.push(fn); };
 
 export async function reload() {
   [chats, folders] = await Promise.all([db.allChats(), db.allFolders()]);
+  // chats in a locked folder that is open this session are read in memory only (never written back as plain text)
+  if (openKeys.size) chats = await Promise.all(chats.map((c) => { const k = c.sealed && c.folderId ? openKeys.get(c.folderId) : undefined; return k ? openChat(c, k).catch(() => c) : c; }));
   index = new VaultIndex(chats);
   ready = true;
   for (const fn of after) fn();

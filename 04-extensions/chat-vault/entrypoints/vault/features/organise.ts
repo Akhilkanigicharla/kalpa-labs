@@ -97,3 +97,61 @@ async function undoAll(s: UndoSnap) {
   });
   toast("Put back the way it was."); void render();
 }
+
+// ---------- feature 12: private folder lock (Pro)
+import { changePass, lockFolder, removeLock, strength, unlockFolder } from "../../../lib/lock";
+import type { Folder } from "../../../lib/model";
+import { chatTop, folderActions } from "../hooks";
+import { keepOpen, openKeys } from "../locks";
+
+const relock = () => { toast("Locked folders closed after 15 quiet minutes."); void reload().then(() => render()); };
+for (const ev of ["pointerdown", "keydown"]) document.addEventListener(ev, () => keepOpen(relock), { passive: true });
+
+function passDialog(title: string, intro: string, twice: boolean, act: (pass: string) => Promise<void>) {
+  const p1 = h("input", { type: "password", autocomplete: "new-password", "aria-label": "Passphrase", minlength: "10" }) as HTMLInputElement;
+  const p2 = h("input", { type: "password", autocomplete: "new-password", "aria-label": "Passphrase again" }) as HTMLInputElement;
+  const hint = h("p", { class: "small", "aria-live": "polite" });
+  if (twice) p1.addEventListener("input", () => { hint.textContent = p1.value ? strength(p1.value).words : ""; });
+  const go = h("button", { class: "btn primary", type: "submit" }, title);
+  const form = h("form", { method: "dialog", class: "stack" }) as HTMLFormElement;
+  const dlg = h("dialog", { class: "carry lockdlg", "aria-label": title }, h("h2", {}, title), h("p", { class: "small" }, intro), form) as HTMLDialogElement;
+  form.append(h("label", { class: "stack small" }, h("span", {}, "Passphrase"), p1), twice ? h("label", { class: "stack small" }, h("span", {}, "Type it again"), p2) : "", hint,
+    h("div", { class: "row" }, go, h("button", { class: "btn", type: "button", onclick: () => dlg.close() }, "Cancel")));
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (twice && !strength(p1.value).ok) { hint.textContent = strength(p1.value).words; return; }
+    if (twice && p1.value !== p2.value) { hint.textContent = "The two don't match."; return; }
+    go.disabled = true; go.textContent = "Working…";
+    try { await act(p1.value); dlg.close(); }
+    catch (err) { hint.textContent = (err as Error).message === "wrong-pass" ? "That passphrase doesn't open this folder." : "Something went wrong. Nothing was changed."; go.disabled = false; go.textContent = title; }
+  });
+  dlg.addEventListener("close", () => dlg.remove());
+  document.body.append(dlg); dlg.showModal(); p1.focus();
+}
+
+folderActions.push((f: Folder) => {
+  const n = chats.filter((c) => c.folderId === f.id).length;
+  if (!f.lock) return h("button", { class: "btn small", type: "button", onclick: () => {
+    if (!isPro()) { toast("Locking a folder is part of Pro."); location.hash = "#pro"; return; }
+    passDialog("Lock folder", `The ${plural(n, "chat")} in "${f.name}" will be stored encrypted and hidden from search until you unlock them. If you forget the passphrase, nobody can open these chats, not even us.`, true, async (pass) => {
+      openKeys.set(f.id, await lockFolder(f, pass)); keepOpen(relock); await reload(); void render(); toast(`"${f.name}" is locked. It stays open until you close the vault or lock it now.`);
+    });
+  } }, "Lock folder");
+  const open = openKeys.has(f.id);
+  return h("span", { class: "row" },
+    open ? h("button", { class: "btn small", type: "button", onclick: async () => { openKeys.delete(f.id); await reload(); void render(); toast(`"${f.name}" is locked.`); } }, "Lock now")
+      : h("button", { class: "btn small primary", type: "button", onclick: () => passDialog("Unlock", `Opens "${f.name}" on this page only, until you close the vault or leave it for 15 minutes.`, false, async (pass) => {
+        openKeys.set(f.id, await unlockFolder(f, pass)); keepOpen(relock); await reload(); void render(); toast("Unlocked for this session.");
+      }) }, "Unlock"),
+    open ? h("button", { class: "btn small", type: "button", onclick: () => passDialog("Change passphrase", "Pick a new passphrase for this folder. Every chat in it is sealed again.", true, async (pass) => {
+      openKeys.set(f.id, await changePass(f, openKeys.get(f.id)!, pass)); toast("Passphrase changed.");
+    }) }, "Change passphrase") : null,
+    open ? h("button", { class: "btn small danger", type: "button", onclick: async () => {
+      if (!confirm(`Remove the lock from "${f.name}"? Its chats will be stored as normal, readable and searchable again.`)) return;
+      await safely("remove the lock", async () => { await removeLock(f, openKeys.get(f.id)!); openKeys.delete(f.id); await reload(); }); void render(); toast("Lock removed.");
+    } }, "Remove lock") : null);
+});
+
+chatTop.push((c) => (c.sealed ? h("div", { class: "card lock-note" }, c.messages.length
+  ? h("p", { class: "small" }, "In a locked folder, opened for this session. Read-only: unlock is kept in this page only and nothing readable is saved. New messages for this chat aren't saved until you remove the lock.")
+  : h("p", {}, "This chat is in a locked folder. ", h("a", { href: `#chats/${c.folderId}` }, "Open the folder to unlock it"), ".")) : null));

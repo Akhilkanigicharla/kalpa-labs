@@ -6,6 +6,8 @@ import { day, h, main, plural, put, safely, siteBadge, toast, } from "../ui";
 import { canCreate, canMove, childrenOf, countWithin, flatten, pathLabel, pathTo, subtreeIds, whyText } from "../../../lib/folders";
 import { kvGet, kvSet } from "../../../lib/db";
 import { exportZip } from "./import";
+import { folderActions } from "../hooks";
+import { moveChat } from "../locks";
 
 // ---------- chats list with bulk actions (UX patterns 10, 11, 12)
 export function viewChats(folderArg: string) {
@@ -24,8 +26,9 @@ export function viewChats(folderArg: string) {
   moveSel.addEventListener("change", async () => {
     const to = moveSel.value === "none" ? null : moveSel.value;
     if (!moveSel.value) return;
-    await safely("move the chats", async () => { for (const id of ids()) await db.updateChat(id, { folderId: to }); await reload(); });
-    toast(`Moved ${plural(selected.size, "chat")}.`); render();
+    let refused: string | null = null;
+    await safely("move the chats", async () => { for (const id of ids()) refused = (await moveChat(id, to)) ?? refused; await reload(); });
+    toast(refused ?? `Moved ${plural(selected.size, "chat")}.`, { bad: !!refused }); render();
   });
   bar.append(count,
     moveSel,
@@ -80,7 +83,8 @@ export function folderMenu(id: string) {
     toast(`Moved "${f.name}".`, { undo: async () => { await db.moveFolder(id, before); await reload(); render(); } });
   });
   return h("div", { class: "row" },
-    h("button", { class: "btn small", type: "button", onclick: () => newFolder(id) }, "+ Subfolder"),
+    ...folderActions.map((fn) => fn(f) ?? null),
+    f.lock ? null : h("button", { class: "btn small", type: "button", onclick: () => newFolder(id) }, "+ Subfolder"),
     h("button", { class: "btn small", type: "button", onclick: async () => {
       const name = prompt("Folder name", f.name);
       if (name?.trim()) { await db.renameFolder(id, name); await reload(); render(); }
@@ -120,9 +124,11 @@ export function renderFolders() {
       const list = (e.dataTransfer?.getData("text/x-chat") ?? "").split("\n").filter(Boolean);
       if (!list.length) return;
       const before = list.map((id) => [id, chats.find((c) => c.id === id)?.folderId ?? null] as const);
-      await safely("move the chats", async () => { for (const id of list) await db.updateChat(id, { folderId: f.id }); await reload(); });
+      let refused: string | null = null;
+      await safely("move the chats", async () => { for (const id of list) refused = (await moveChat(id, f.id)) ?? refused; await reload(); });
       render();
-      toast(`Moved ${plural(list.length, "chat")} to "${f.name}".`, { undo: async () => { for (const [id, to] of before) await db.updateChat(id, { folderId: to }); await reload(); render(); } });
+      if (refused) { toast(refused, { bad: true }); return; }
+      toast(`Moved ${plural(list.length, "chat")} to "${f.name}".`, { undo: async () => { for (const [id, to] of before) await moveChat(id, to); await reload(); render(); } });
     });
     return li;
   }));

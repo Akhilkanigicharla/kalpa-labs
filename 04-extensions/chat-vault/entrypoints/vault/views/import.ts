@@ -11,7 +11,8 @@ import { vaultZip } from "../../../lib/export";
 import { importFile, MAX_FILE } from "../../../lib/importers";
 
 // ---------- import and backup
-export async function exportZip(list: Chat[]) {
+export async function exportZip(all: Chat[]) {
+  const list = all.filter((c) => !c.sealed);   // chats in a locked folder never leave the vault as plain files
   if (!isPro()) { toast("Exporting many chats at once is part of Pro. One chat at a time is free, from the chat itself."); location.hash = "#pro"; return; }
   const mask = (await kvGet<{ mask?: boolean }>("trust.settings"))?.mask === true;
   download(`${BRAND.name} ${today()}.zip`, vaultZip(mask ? list.map((c) => maskChat(c).chat) : list, folders) as BlobPart, "application/zip");

@@ -41,6 +41,9 @@ export interface Chat {
   summary?: string;
   /** When the person last opened it in the vault (feature 2: "hide chats I've seen"). */
   seenAt?: number;
+  /** Private folder lock (feature 12): title, messages, tags and summary sealed with the folder's passphrase
+   *  (AES-256-GCM). While sealed, the plain fields hold nothing private ("Locked chat", no messages, no tags). */
+  sealed?: string;
 }
 export interface Folder {
   id: string; name: string; createdAt: number;

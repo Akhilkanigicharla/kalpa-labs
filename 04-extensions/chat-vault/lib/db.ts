@@ -134,8 +134,8 @@ export async function emptyOldTrash(now = Date.now(), days = 30): Promise<number
 }
 
 export const allFolders = async () => (await (await db()).getAll("folders")).sort((a, b) => a.name.localeCompare(b.name));
-export async function addFolder(name: string): Promise<Folder> {
-  const f: Folder = { id: uid(), name: name.trim().slice(0, 60) || "New folder", createdAt: Date.now() };
+export async function addFolder(name: string, parentId: string | null = null): Promise<Folder> {
+  const f: Folder = { id: uid(), name: name.trim().slice(0, 60) || "New folder", createdAt: Date.now(), parentId };
   await (await db()).put("folders", f);
   return f;
 }
@@ -143,14 +143,56 @@ export async function renameFolder(id: string, name: string) {
   const d = await db(); const f = await d.get("folders", id);
   if (f) await d.put("folders", { ...f, name: name.trim().slice(0, 60) || f.name });
 }
-/** Removing a folder never removes chats: they move back to "No folder". */
-export async function removeFolder(id: string) {
+/** Moves a folder (and everything inside it) under another folder, or to the top level (null). Never into itself. */
+export async function moveFolder(id: string, parentId: string | null) {
   const d = await db();
-  const tx = d.transaction(["folders", "chats"], "readwrite");
-  for (const c of await tx.objectStore("chats").getAll()) if (c.folderId === id) await tx.objectStore("chats").put({ ...c, folderId: null });
-  await tx.objectStore("folders").delete(id);
+  const tx = d.transaction("folders", "readwrite");
+  const all = await tx.store.getAll();
+  const f = all.find((x) => x.id === id);
+  if (!f) { await tx.done; throw new Error("missing"); }
+  if (parentId !== null) {
+    if (!all.some((x) => x.id === parentId)) { await tx.done; throw new Error("missing"); }
+    for (let p: string | null | undefined = parentId; p; p = all.find((x) => x.id === p)?.parentId) if (p === id) { await tx.done; throw new Error("cycle"); }
+  }
+  await tx.store.put({ ...f, parentId });
   await tx.done;
 }
+/** What removing a folder changed, so Undo can put it all back. */
+export interface FolderRemoval { folder: Folder; chatIds: string[]; childIds: string[] }
+/** Removing a folder never removes chats: its chats and its folders move up one level (to "No folder" at the top). */
+export async function removeFolder(id: string): Promise<FolderRemoval | null> {
+  const d = await db();
+  const tx = d.transaction(["folders", "chats"], "readwrite");
+  const folder = await tx.objectStore("folders").get(id);
+  if (!folder) { await tx.done; return null; }
+  if (folder.lock) { await tx.done; throw new Error("locked"); }   // its chats are sealed with the folder's passphrase
+  const up = folder.parentId ?? null;
+  const chatIds: string[] = [];
+  const childIds: string[] = [];
+  for (const c of await tx.objectStore("chats").getAll()) if (c.folderId === id) { chatIds.push(c.id); await tx.objectStore("chats").put({ ...c, folderId: up }); }
+  for (const f of await tx.objectStore("folders").getAll()) if (f.parentId === id) { childIds.push(f.id); await tx.objectStore("folders").put({ ...f, parentId: up }); }
+  await tx.objectStore("folders").delete(id);
+  await tx.done;
+  return { folder, chatIds, childIds };
+}
+/** Undo for removeFolder. */
+export async function restoreFolder(r: FolderRemoval) {
+  const d = await db();
+  const tx = d.transaction(["folders", "chats"], "readwrite");
+  await tx.objectStore("folders").put(r.folder);
+  for (const id of r.chatIds) { const c = await tx.objectStore("chats").get(id); if (c && !c.sealed) await tx.objectStore("chats").put({ ...c, folderId: r.folder.id }); }
+  for (const id of r.childIds) { const f = await tx.objectStore("folders").get(id); if (f) await tx.objectStore("folders").put({ ...f, parentId: r.folder.id }); }
+  await tx.done;
+}
+
+// ---------- smart folders: saved searches (feature 3)
+export const allSearches = async () => (await (await db()).getAll("searches")).sort((a, b) => a.name.localeCompare(b.name));
+export async function saveSearch(s: Partial<SavedSearch> & { query: string }): Promise<SavedSearch> {
+  const v: SavedSearch = { id: s.id ?? uid(), name: (s.name || s.query).trim().slice(0, 60) || "Saved search", query: s.query.trim().slice(0, 300), createdAt: s.createdAt ?? Date.now(), ...(s.pinned ? { pinned: true } : {}) };
+  await (await db()).put("searches", v);
+  return v;
+}
+export const removeSearch = async (id: string) => (await db()).delete("searches", id);
 
 export const allPrompts = async () => (await (await db()).getAll("prompts")).sort((a, b) => (b.usedAt ?? b.createdAt) - (a.usedAt ?? a.createdAt));
 export async function savePrompt(p: Partial<Prompt> & { text: string }): Promise<Prompt> {
@@ -160,22 +202,26 @@ export async function savePrompt(p: Partial<Prompt> & { text: string }): Promise
 }
 export const removePrompt = async (id: string) => (await db()).delete("prompts", id);
 
-/** Everything, for a backup file. */
+/** Everything, for a backup file. Chats in a locked folder stay sealed in it (only their passphrase opens them). */
 export async function dump() {
   const d = await db();
-  return { kind: "ai-chat-vault-backup", v: 1, at: Date.now(), chats: await d.getAll("chats"), folders: await d.getAll("folders"), prompts: await d.getAll("prompts") };
+  return { kind: "ai-chat-vault-backup", v: 1, at: Date.now(), chats: await d.getAll("chats"), folders: await d.getAll("folders"), prompts: await d.getAll("prompts"), searches: await d.getAll("searches"), cards: await d.getAll("cards") };
 }
-export type Dump = Awaited<ReturnType<typeof dump>>;
+export type Dump = Omit<Awaited<ReturnType<typeof dump>>, "searches" | "cards"> & { searches?: SavedSearch[]; cards?: Card[] };
 /** Restore merges: nothing already in the vault is removed. */
 export async function restoreDump(b: Dump): Promise<{ chats: number; folders: number; prompts: number }> {
   if (b?.kind !== "ai-chat-vault-backup" || !Array.isArray(b.chats)) throw new Error("not-a-backup");
   const d = await db();
-  for (const f of b.folders ?? []) if (f?.id && f.name) await d.put("folders", f);
+  // a folder already here wins: its lock (if any) is the one its sealed chats were made with
+  for (const f of b.folders ?? []) if (f?.id && f.name && !(await d.get("folders", f.id))) await d.put("folders", f);
   for (const p of b.prompts ?? []) if (p?.id && p.text) await d.put("prompts", p);
+  for (const s of b.searches ?? []) if (s?.id && typeof s.query === "string" && s.name) await d.put("searches", s);
+  for (const k of b.cards ?? []) if (k?.id && k.chatId && typeof k.front === "string" && !(await d.get("cards", k.id))) await d.put("cards", k);
   let n = 0;
   for (const c of b.chats) {
     if (!c?.id || !c.site || !Array.isArray(c.messages)) continue;
     const old = await d.get("chats", c.id);
+    if (old && (old.sealed || c.sealed)) { n++; continue; }   // sealed text can't be merged; the copy already here is kept
     await d.put("chats", old ? { ...c, messages: mergeMessages(old.messages, c.messages), folderId: old.folderId ?? c.folderId, tags: [...new Set([...old.tags, ...c.tags])] } : c);
     n++;
   }

@@ -103,7 +103,7 @@ try {
   await pg.reload(); await pg.waitForSelector("#main h1, #main .results");
   await pg.fill("#q", "longest first");
   await pg.waitForSelector(".results .hit");
-  const firstHit = await pg.locator(".results .hit h3").first().textContent();
+  const firstHit = await pg.locator(".results .group h3").first().textContent();
   check(firstHit === "Sorting lists", `search finds the saved chat ("${firstHit}")`);
   await pg.screenshot({ path: `${out}/03-search-1280.png` });
 

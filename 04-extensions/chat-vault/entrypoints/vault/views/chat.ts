@@ -8,6 +8,7 @@ import { suggestTags } from "../../../lib/tags";
 import { markIn, queryWords } from "../../../lib/highlight";
 import { parseQuery } from "../../../lib/search";
 import { markSeen } from "../../../lib/seen";
+import { folderOptions } from "./chats";
 import { chatActions, chatBottom, chatTop, each, msgExtras } from "../hooks";
 
 // ---------- one chat
@@ -18,7 +19,7 @@ export async function viewChat(arg: string) {
   const title = h("h1", { contenteditable: "plaintext-only", spellcheck: "false", "aria-label": "Chat title (click to rename)" }, c.title);
   title.addEventListener("blur", async () => { const t = (title.textContent ?? "").trim(); if (t && t !== c.title) { await db.updateChat(c.id, { title: t }); await reload(); toast("Renamed. Saved."); } });   // autosave
   title.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); title.blur(); } });
-  const folderSel = h("select", { "aria-label": "Folder" }, h("option", { value: "" }, "No folder"), ...folders.map((f) => h("option", { value: f.id, selected: f.id === c.folderId }, f.name)));
+  const folderSel = h("select", { "aria-label": "Folder" }, h("option", { value: "" }, "No folder"), ...folderOptions().map((o) => { if (o.value === c.folderId) o.selected = true; return o; }));
   folderSel.addEventListener("change", async () => { await db.updateChat(c.id, { folderId: folderSel.value || null }); await reload(); toast(folderSel.value ? `Moved to ${folderSel.selectedOptions[0]?.textContent}.` : "Removed from its folder."); });
   const pin = h("button", { class: "btn small", type: "button", "aria-pressed": String(c.pinned) }, c.pinned ? "Unpin" : "Pin to top");
   pin.addEventListener("click", async () => { await db.updateChat(c.id, { pinned: !c.pinned }); await reload(); render(); });

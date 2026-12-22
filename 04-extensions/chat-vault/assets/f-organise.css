@@ -1,0 +1,18 @@
+.ftree, .smart-list { list-style: none; margin: 0; padding: 0; }
+.frow { display: flex; align-items: center; padding-left: calc(var(--d, 0) * 14px); border-radius: 8px; }
+.frow > a { flex: 1; display: flex; gap: 6px; align-items: center; min-width: 0; }
+.frow.drop { outline: 2px dashed var(--accent); outline-offset: -2px; background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.ftog { width: 22px; height: 22px; flex: none; display: inline-grid; place-items: center; background: none; border: 0; color: var(--muted); cursor: pointer; border-radius: 6px; font-size: 12px; }
+button.ftog:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.fname { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fcount { margin-left: auto; font-variant-numeric: tabular-nums; }
+.smart h3 { margin-top: 14px; }
+.smart-list li { display: flex; align-items: center; }
+.smart-list li > a { flex: 1; display: flex; gap: 6px; min-width: 0; }
+.smart-add { display: flex; gap: 6px; margin: 6px 12px; }
+.smart-add input { flex: 1; min-width: 0; }
+.crumbs { color: var(--muted); margin-bottom: 4px; }
+.crumbs a { color: inherit; }
+.subfolders { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; margin: 10px 0 16px; }
+.subfolder { display: grid; gap: 2px; text-decoration: none; color: inherit; padding: 12px 14px; }
+.subfolder:hover { border-color: var(--accent); }

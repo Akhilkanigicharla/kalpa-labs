@@ -96,6 +96,8 @@ for (const n of nav) settingsLink?.before(h("a", { href: `#${n.id}`, "data-nav":
 const sideExtra = h("div", { class: "side-extra", id: "sideExtra" });
 document.getElementById("folders")?.after(sideExtra);
 onReload(renderFolders);
-onReload(() => { void each(sidebar).then((n) => sideExtra.replaceChildren(...n)); });
+const drawSide = () => { void each(sidebar).then((n) => sideExtra.replaceChildren(...n)); };
+onReload(drawSide);
+document.addEventListener("cv:sidebar", drawSide);   // a feature asks for the side bar to be redrawn
 onReload(() => { for (const fn of onBoot.splice(0)) void Promise.resolve(fn()).catch((e) => console.warn(e)); });
 setRender(render);

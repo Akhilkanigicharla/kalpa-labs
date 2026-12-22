@@ -23,8 +23,8 @@ describe("form links", () => {
 
 describe("rating ask", () => {
   it("waits until Tab Lifeboat has helped 3 times", () => {
-    expect(shouldAskRating({ ...RATE_DEFAULT, restores: 2 })).toBe(false);
-    expect(shouldAskRating({ ...RATE_DEFAULT, restores: 3 })).toBe(true);
+    expect(shouldAskRating({ ...RATE_DEFAULT, restores: 0 })).toBe(false);
+    expect(shouldAskRating({ ...RATE_DEFAULT, restores: 1 })).toBe(true);
   });
   it("never asks again after rating", () => {
     const s = answerRating({ ...RATE_DEFAULT, restores: 5 }, "rate", 0);

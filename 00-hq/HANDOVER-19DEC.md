@@ -93,6 +93,27 @@ Waiting on Akhil: name PinVeil (pinveil.com/.in free on 19 Dec), prices (propose
 22 Dec: worldwide prices proposed in USD (Free / $19 / $49 a month, PayPal abroad; India ₹999 / ₹2,999 by Razorpay) with sources in `08-microapps/research/pinveil-2026-12-22-worldwide-prices.md`; pinveil.com still free on 22 Dec ($12.08 first year at Namecheap).
 22 Dec: cross-device Phone Veil built: QR pairing through `/pinveil/api/relay` (site function `pv-relay.mjs` + Blobs store `pinveil-relay`, ships with the site deploy, no new secret), end-to-end encrypted in the browser. Deploy steps above are unchanged; at the live check also pair a second phone by scanning the QR. Next build: server check of the PIN (Pro), Telugu/Hindi page.
 
+## Tab Lifeboat 2.7: share tab groups, refer a friend, schedules, focus timer, starter packs (19 Dec 2026)
+Branch `feat/tab-lifeboat-share`, draft PR. Nothing is merged, nothing went to the Chrome Web Store, prices unchanged, Pro payments still off.
+
+**Built (code + unit tests, 292 pass; all GitHub checks green on 22 Dec):**
+- Share any saved session, any tab group inside it, or the tab group you're in (popup "Share this tab group"): WhatsApp, Telegram, email, text message, X, Copy link, QR code, system share sheet. Tabs travel inside the link after `#` (deflate-raw + base64url, spec `04-extensions/docs/share-spec-2.7.md`), so nothing is stored on our server and the friend needs no account. Tracking bits and sign-in codes are stripped; password-reset, OAuth and home-network pages are left out, and the person is told. Free shares 20 tabs per link, Pro 100. Code: `04-extensions/src/lib/share.ts`, `lib/share-ui.ts`.
+- Friend's side: web page `00-hq/site/tab-lifeboat/s/` lists the tabs (works without the extension); with the extension, "Open all in Tab Lifeboat" opens our own preview page `entrypoints/share/` where the friend taps Open all (opens as coloured tab groups) or Save for later. Settings also has "Open a link someone sent you".
+- Refer a friend: invite code made from a secret kept only in the browser (`lib/refer.ts`); friend gets 7 extra days of Pro once; inviter gets 1 month of Pro per friend who pays (credited after 14 days, cap 12 a year, never for installs or reviews: Chrome Web Store policy). Server: `00-hq/site/netlify/functions/_tlb/core.mjs` (refCode, creditRef, claimRefs), `tlb-ref.mjs`, `tlb-buy.mjs?ref=`; 7 new server tests pass. Invite page `00-hq/site/tab-lifeboat/invite/`.
+- Scheduled tab groups (Free 1, Pro 20): open a saved session at a time on chosen days, optionally save and close it later (`lib/schedule.ts`, settings card "Open tabs on a schedule").
+- Focus timer (Pro): the tab group you're in gets 15-90 minutes, then it's saved and closed; minutes left on the toolbar badge (popup).
+- Starter packs (6, shipped inside the extension, `lib/packs.ts`): exam prep India, job hunt, learn to code, morning news, research, plan a trip.
+- Product page demo: 3-step CSS demo on `04-extensions/site/index.html`. Pro list updated (3 new lines). Version 2.7.0.
+- Research: `04-extensions/research/v27-share-referral-2026-12-19.md`, `v27-unique-features-2026-12-19.md` (includes the "only in Tab Lifeboat" list for marketing; note GroupShare and Tab Group Share already share groups by link, so don't claim sharing itself is unique; schedules, focus timer that saves first, whole group to phone by QR, starter packs are the safe claims).
+
+**Left to do (in this order):**
+1. Done 22 Dec: skipped test fixed (40 tabs fit under 2,000 characters with titles; the test now uses 80). In-extension demo built on the welcome page (`#demo`, with "Try it with a starter pack"). Privacy page has a "Sharing tabs and inviting friends" section. Branch history squashed into one commit so the secret scanners stop flagging an old test value.
+2. (was the demo; done)
+3. Translations for the new strings (ro, es, de, fr, pt, hi in `lib/locales/`); until then they show in English.
+4. Browser tests in CI (this session had no Chromium): add an e2e for share (build link, open preview, Open all, Save), schedules and focus; run the 390 px tap sweep light + dark on the share and invite pages; screenshots for Sir.
+5. Kalpa checks: `python3 00-hq/tools/eng_check.py b4 --md`, `node 00-hq/design/polishcheck.mjs`, update `04-extensions/design/ux-check.md` and `eng-check.md`, privacy page line about share links and the referral server call.
+6. Show Sir screenshots; merge only on his words; deploy the site pages (Netlify, via the kalpa-labs env session) so share links work; then store upload with `.github/workflows/tab-lifeboat-store.yml` (service account already set; check `tab-lifeboat-store-status.yml` first because 2.6.0 is still in review).
+
 ## TET notes + organic plan
 
 **Done**

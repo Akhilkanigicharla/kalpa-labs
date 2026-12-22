@@ -2,7 +2,7 @@
   "name": "tab-lifeboat",
   "description": "Save all tabs and tab groups in one click, with automatic snapshots so a crash, update or reinstall never wipes them.",
   "private": true,
-  "version": "2.6.0",
+  "version": "2.7.0",
   "type": "module",
   "scripts": {
     "dev": "wxt",
@@ -30,7 +30,8 @@
     "@fontsource/anek-latin": "5.3.0",
     "@fontsource/jetbrains-mono": "5.3.0",
     "@fontsource/rozha-one": "5.3.0",
-    "idb": "8.0.4"
+    "idb": "8.0.4",
+    "qrcode-generator": "2.0.4"
   },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",

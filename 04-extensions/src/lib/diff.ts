@@ -12,7 +12,7 @@ export const SINCE: { id: Since; label: string }[] = [
  *  first one taken today ("morning"). Manual saves count when no snapshot fits. */
 export function baseline(sessions: Session[], since: Since, now: number): Session | null {
   const has = (s: Session) => s.windows.some((w) => w.tabs.length);
-  const pool = sessions.filter((s) => has(s) && s.source !== "space" && s.source !== "archive");
+  const pool = sessions.filter((s) => has(s) && !s.closed && s.source !== "space" && s.source !== "archive");
   const pick = (list: Session[]) => list.find((s) => s.kind === "auto") ?? list[0] ?? null;
   if (since === "morning") {
     const start = new Date(now); start.setHours(0, 0, 0, 0);

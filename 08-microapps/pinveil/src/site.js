@@ -37,7 +37,7 @@
   function copyText(text) {
     if (g.navigator.clipboard && g.isSecureContext) return g.navigator.clipboard.writeText(text);
     return new Promise(function (res, rej) {
-      var ta = h("textarea", { "aria-hidden": "true", style: "position:fixed;left:-9999px" });
+      var ta = h("textarea", { "aria-hidden": "true", class: "sr", readonly: true });
       ta.value = text; d.body.appendChild(ta); ta.select();
       try { d.execCommand("copy") ? res() : rej(new Error("copy")); } catch (e) { rej(e); } finally { ta.remove(); }
     });

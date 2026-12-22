@@ -1,7 +1,6 @@
 /* Every call the PinVeil site makes to the PinVeil API lives in this file, so wiring a new server or the JS SDK means
-   changing one place. Contracts: spec/API.md (browser + business routes) and spec/DASHBOARD-API.md (dashboard routes,
-   our proposal for the server team). The site only talks to its own origin (CSP connect-src 'self'): on the
-   standalone site Netlify proxies /pinveil/api/* to the company site (netlify.toml).
+   changing one place. Contract: spec/API.md (browser, business, site and dashboard routes). The site only talks to its
+   own origin (CSP connect-src 'self'), so it is served from the same host as /pinveil/api/v1 (see netlify.toml).
    - GET requests retry twice on a network error, 502, 503 or 504 (backoff 400 ms, 800 ms + jitter); a POST never
      retries on its own, so a tap or a key is never sent twice.
    - Every request times out after 10 s (8 s for a tap), and errors come back as PVApi.ApiError with a plain message. */
@@ -67,7 +66,7 @@
 
   function request(method, path, opts) {
     opts = opts || {};
-    var tries = method === "GET" ? 3 : 1;
+    var tries = method === "GET" && opts.retry !== false ? 3 : 1;
     return (function go(n) {
       return once(method, path, opts).catch(function (err) {
         var again = n + 1 < tries && (err.status === 0 || err.status === 502 || err.status === 503 || err.status === 504);
@@ -89,8 +88,8 @@
     ApiError: ApiError,
     request: request,
 
-    // status page: {ok, version, checks:{name: "ok"|"degraded"|"down"}} (the server team adds this route)
-    health: function () { return request("GET", "/health", { timeout: 6000 }); },
+    // status page: {ok, version, checks:{store, secret}}; answers 503 with the same body when a check fails
+    health: function () { return request("GET", "/health", { timeout: 6000, retry: false }); },
 
     // the public sandbox on the landing page: a throwaway one-hour site with one user called "demo"
     demo: {
@@ -109,25 +108,28 @@
       phone: function (s, qq) { return get("/phone?" + q({ s: s, q: qq })); }
     },
 
-    // dashboard (cookie session set by the passkey sign-in; spec/DASHBOARD-API.md)
+    // dashboard (HttpOnly cookie set by the passkey sign-in; spec/API.md "Dashboard routes"). Keys and webhooks are
+    // per mode: "test" or "live". Secrets come back once, in the answer to the call that made them.
     dash: {
       me: function () { return get("/dash/me"); },
-      registerOptions: function (email) { return post("/dash/register/options", { email: email }); },
-      registerVerify: function (credential) { return post("/dash/register/verify", { credential: credential }); },
+      plan: function () { return get("/dash/plan"); },
+      registerOptions: function (name) { return post("/dash/register/options", name ? { name: name } : {}); },
+      registerVerify: function (response) { return post("/dash/register/verify", { response: response }); },
       loginOptions: function () { return post("/dash/login/options", {}); },
-      loginVerify: function (credential) { return post("/dash/login/verify", { credential: credential }); },
+      loginVerify: function (response) { return post("/dash/login/verify", { response: response }); },
       logout: function () { return post("/dash/logout", {}); },
       projects: function () { return get("/dash/projects"); },
       createProject: function (name) { return post("/dash/projects", { name: name }); },
-      updateProject: function (id, patch) { return request("PATCH", "/dash/projects/" + enc(id), { body: patch }); },
-      keys: function (id) { return get("/dash/projects/" + enc(id) + "/keys"); },
-      createKey: function (id, kind, env) { return post("/dash/projects/" + enc(id) + "/keys", { kind: kind, env: env }); },
-      rollKey: function (id, kid) { return post("/dash/projects/" + enc(id) + "/keys/" + enc(kid) + "/roll", {}); },
-      revokeKey: function (id, kid) { return request("DELETE", "/dash/projects/" + enc(id) + "/keys/" + enc(kid)); },
-      testWebhook: function (id) { return post("/dash/projects/" + enc(id) + "/webhook/test", {}); },
-      rollWebhookSecret: function (id) { return post("/dash/projects/" + enc(id) + "/webhook/secret", {}); },
-      usage: function (id, days) { return get("/dash/projects/" + enc(id) + "/usage?" + q({ days: days || 30 })); },
-      events: function (id, o) { o = o || {}; return get("/dash/projects/" + enc(id) + "/events?" + q({ limit: o.limit || 25, starting_after: o.starting_after, type: o.type })); }
+      renameProject: function (id, name) { return request("PATCH", "/dash/projects/" + enc(id), { body: { name: name } }); },
+      createKeys: function (id, mode) { return post("/dash/projects/" + enc(id) + "/keys", { mode: mode }); },
+      rollKey: function (id, mode) { return post("/dash/projects/" + enc(id) + "/keys/" + enc(mode) + "/roll", {}); },
+      revokeKeys: function (id, mode) { return request("DELETE", "/dash/projects/" + enc(id) + "/keys/" + enc(mode)); },
+      setOrigins: function (id, origins) { return request("PUT", "/dash/projects/" + enc(id) + "/origins", { body: { origins: origins } }); },
+      setWebhook: function (id, mode, url) { return request("PUT", "/dash/projects/" + enc(id) + "/webhook", { body: { mode: mode, url: url } }); },
+      rollWebhook: function (id, mode) { return post("/dash/projects/" + enc(id) + "/webhook/" + enc(mode) + "/roll", {}); },
+      testWebhook: function (id, mode) { return post("/dash/projects/" + enc(id) + "/webhook/" + enc(mode) + "/test", {}); },
+      usage: function (id) { return get("/dash/projects/" + enc(id) + "/usage"); },
+      events: function (id, o) { o = o || {}; return get("/dash/projects/" + enc(id) + "/events?" + q({ mode: o.mode || "live", limit: o.limit || 25, starting_after: o.starting_after })); }
     },
 
     // Put a PIN pad in an element. Uses the PinVeil JS SDK (sdk/pinveil.min.js, window.PinVeil.mount) when the page

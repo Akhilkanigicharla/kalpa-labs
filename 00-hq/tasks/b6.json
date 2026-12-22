@@ -62,10 +62,13 @@
    "06-finops/docs/offer-pack.md",
    "06-finops/docs/pilot-leads.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T18:40:00Z",
   "updated": "2026-11-06T18:39:36Z",
-  "output": "00-hq/knowledge/K035.md"
+  "output": "00-hq/knowledge/K035.md",
+  "reviewed": "2026-12-22T17:22:49Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The templates meet length, content, and compliance requirements without invented claims or disallowed language.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K042",

@@ -6283,8 +6283,8 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-audience.md"
   ],
-  "updated": "2026-12-22T21:55:19Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T22:22:10Z",
+  "last_error": "vigil unavailable"
  },
  {
   "world": "marketing",
@@ -6302,6 +6302,7 @@
   "legal_gate": true,
   "stage": "pack",
   "created": "2026-12-23T00:00:00Z",
-  "updated": "2026-12-23T00:00:00Z"
+  "updated": "2026-12-23T00:00:00Z",
+  "lint_checked": true
  }
 ]

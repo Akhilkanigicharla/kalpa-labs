@@ -131,13 +131,13 @@ describe("v0.6 languages", () => {
     expect(translate('Deleted "Restore".', "ro")).toBe("Am șters „Restore”.");
     expect(translate("Some brand new sentence.", "ro")).toBe("Some brand new sentence.");
     expect(translate("Restore", "en")).toBe("Restore");
-    expect([supported("ro-RO"), supported("RO"), supported("pt-BR"), supported("ja"), supported(undefined)]).toEqual(["ro", "ro", "pt", "en", "en"]);
+    expect([supported("ro-RO"), supported("RO"), supported("pt-BR"), supported("ko"), supported(undefined)]).toEqual(["ro", "ro", "pt", "en", "en"]);
   });
   it("every store-listing language has a name and a description of at most 132 characters", async () => {
     const fs = await import("node:fs"); const path = await import("node:path");
     const dir = path.resolve(__dirname, "../public/_locales");
-    for (const l of fs.readdirSync(dir)) { const m = JSON.parse(fs.readFileSync(path.join(dir, l, "messages.json"), "utf8")); expect(m.extName.message).toBe("Tab Lifeboat"); expect(m.extDesc.message.length).toBeLessThanOrEqual(132); }
-    expect(fs.readdirSync(dir).sort()).toEqual(["de", "en", "es", "fr", "hi", "pt_BR", "ro"]);
+    for (const l of fs.readdirSync(dir)) { const m = JSON.parse(fs.readFileSync(path.join(dir, l, "messages.json"), "utf8")); expect(m.extName.message.startsWith("Tab Lifeboat")).toBe(true); expect(m.extName.message.length).toBeLessThanOrEqual(45); expect(m.extDesc.message.length).toBeLessThanOrEqual(132); }
+    expect(fs.readdirSync(dir).sort()).toEqual(["de", "en", "es", "fr", "hi", "id", "it", "ja", "pl", "pt_BR", "ro", "ru", "tr"]);
   });
 });
 
@@ -145,7 +145,7 @@ describe("v0.7 every language file is complete and well-formed", () => {
   it("each language has every key, and uses only the placeholders its key provides", async () => {
     const { LANGS } = await import("../lib/i18n");
     const keys = Object.keys(LANGS.ro!.dict);
-    expect(Object.keys(LANGS).sort()).toEqual(["de", "es", "fr", "hi", "pt", "ro"]);
+    expect(Object.keys(LANGS).sort()).toEqual(["de", "es", "fr", "hi", "id", "it", "ja", "pl", "pt", "ro", "ru", "tr"]);
     for (const [code, { dict }] of Object.entries(LANGS)) for (const k of keys) {
       const v = dict[k]; expect(v, `${code}: missing "${k.slice(0, 40)}"`).toBeDefined();
       const slots = (k.match(/\{[nts]\}/g) ?? []).length;
@@ -179,8 +179,8 @@ describe("v0.7 review fixes", () => {
   });
   it("the key list other languages are aligned to has not shifted", async () => {
     const { LANGS } = await import("../lib/i18n"); const keys = Object.keys(LANGS.ro!.dict);
-    // v2.0 appends 23 keys after 348, v2.1 31 more and v2.2 19 more; earlier positions must never move (other languages are lists by position)
-    expect([keys[0], keys[17], keys[78], keys[157], keys[224], keys[348], keys[349], keys[371], keys[372], keys[402], keys[403], keys[421], keys[422], keys[423], keys[427], keys[428], keys[506], keys[515], keys[516], keys[552], keys[554], keys[597], keys[618], keys.length]).toEqual(["{n} tab", "just now", "Restore", "Feedback", "Language", "Something went wrong. Nothing was sent.", "Weekly", "Off. Backups are private to your Google account but not locked.", "Snooze this tab…", "Nothing snoozed.", "Spaces", "Auto-archive tabs you haven't used for a day, saved first so nothing is lost", "Up to 12 spaces (Free has 3)", "Delete \"{s}\" forever? This can't be undone.", "Cancel this snooze? The tab won't come back by itself.", "Snoozed. It comes back {t}. Find it in Backups & settings.", "{n} page", "{n} computers", "Edit note", "Private by design: your tabs never leave this computer unless you turn on Google Drive backup, and then they go only to your own Drive.", "Bookmarks file: Chrome, Edge, Brave, Firefox and Safari can all import it.", "Yes, go ahead", "{t} saved · a new copy every 5 minutes", 619]);
+    // v2.0 appends 23 keys after 348, v2.1 31 more and v2.2 19 more, v2.7 206 more after 618; earlier positions must never move (other languages are lists by position)
+    expect([keys[0], keys[17], keys[78], keys[157], keys[224], keys[348], keys[349], keys[371], keys[372], keys[402], keys[403], keys[421], keys[422], keys[423], keys[427], keys[428], keys[506], keys[515], keys[516], keys[552], keys[554], keys[597], keys[618], keys[619], keys[824], keys[825], keys[853], keys[854], keys[857], keys[861], keys.length]).toEqual(["{n} tab", "just now", "Restore", "Feedback", "Language", "Something went wrong. Nothing was sent.", "Weekly", "Off. Backups are private to your Google account but not locked.", "Snooze this tab…", "Nothing snoozed.", "Spaces", "Auto-archive tabs you haven't used for a day, saved first so nothing is lost", "Up to 12 spaces (Free has 3)", "Delete \"{s}\" forever? This can't be undone.", "Cancel this snooze? The tab won't come back by itself.", "Snoozed. It comes back {t}. Find it in Backups & settings.", "{n} page", "{n} computers", "Edit note", "Private by design: your tabs never leave this computer unless you turn on Google Drive backup, and then they go only to your own Drive.", "Bookmarks file: Chrome, Edge, Brave, Firefox and Safari can all import it.", "Yes, go ahead", "{t} saved · a new copy every 5 minutes", "{n} tab group", "Share the group Unnamed group", "Auto groups", "e.g. github.com, *.atlassian.net, docs.google.com/document", "Closed window", "Reopen them", "Not really", 862]);
   });
   it("old records without a groups list are completed when read", async () => {
     const { putSession, getSession, listSessions, _clearForTests } = await import("../lib/store"); const { countTabs } = await import("../lib/model");

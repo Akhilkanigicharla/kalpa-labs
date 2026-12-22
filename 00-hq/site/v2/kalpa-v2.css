@@ -1,0 +1,76 @@
+/* Kalpa v2 skin, 22 Dec 2026 (draft PR, waits for Akhil's yes before it goes live).
+   Why: two passes inside the Kalpavruksha look (17 and 18 Dec) still read as a local, hand-made site next to
+   Linear, Stripe and Gumroad. This layer keeps every page, feature, price and test, and changes only the look:
+   one modern sans (Geist, OFL, Vercel, 00-hq/site/v2/OFL-geist.txt) for headings and text, a quiet near-white
+   ground, ink-black primary buttons, one green accent, no vine bands, no dot grid, softer two-layer shadows.
+   Telugu keeps Anek Telugu / Noto Sans Telugu through the font fallback. Load it last in <head>. */
+@font-face{font-family:"Geist";src:url(/v2/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:optional}
+html:root{
+  --bg:#FAFAF8;--panel:#FFFFFF;--fg:#0D130F;--muted:#59615B;--rule:#E6E7E2;--soft:#F3F4F0;
+  --accent:#16653A;--accent-fg:#FFFFFF;--hero:#0D1A12;--hero-fg:#F5F7F2;--hero-mute:#B7C2B9;--gold:#A87C0A;
+  --f-display:"Geist","Anek Telugu","Noto Sans Telugu",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Geist","Anek Telugu","Noto Sans Telugu",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-s:10px;--r-m:14px;--r-l:20px;
+  --shadow:0 1px 2px rgb(13 19 15/.05),0 12px 32px -16px rgb(13 19 15/.16);
+  --vine:none;
+}
+@media (prefers-color-scheme:dark){html:root:not([data-theme=light]){
+  --bg:#0A0D0B;--panel:#121714;--fg:#EEF1EC;--muted:#9DA69F;--rule:#242B26;--soft:#171D19;
+  --accent:#7ED49B;--accent-fg:#06110A;--hero:#0F1812;--hero-fg:#EEF1EC;--hero-mute:#9DA69F;--gold:#E3B44E;
+  --shadow:0 1px 0 rgb(255 255 255/.04),0 16px 40px -20px rgb(0 0 0/.7)}}
+html:root[data-theme=dark]{
+  --bg:#0A0D0B;--panel:#121714;--fg:#EEF1EC;--muted:#9DA69F;--rule:#242B26;--soft:#171D19;
+  --accent:#7ED49B;--accent-fg:#06110A;--hero:#0F1812;--hero-fg:#EEF1EC;--hero-mute:#9DA69F;--gold:#E3B44E;
+  --shadow:0 1px 0 rgb(255 255 255/.04),0 16px 40px -20px rgb(0 0 0/.7)}
+
+/* Type: one family, weight and tight tracking for hierarchy (Refactoring UI; Linear, Vercel) */
+html body{font-family:var(--f-body);background-image:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;letter-spacing:-.005em;text-rendering:optimizeLegibility}
+html h1,html h2{font-family:var(--f-display);font-weight:650;letter-spacing:-.035em;line-height:1.06;text-wrap:balance}
+html h3{font-family:var(--f-body);font-weight:600;letter-spacing:-.015em}
+html .hero h1 em,html h1 em,html h2 em{font-style:normal;background:none;color:var(--accent)}
+html .lead,html p.lead{color:var(--muted);letter-spacing:-.01em}
+html .price,html .stat b,html .big,html .num{font-family:var(--f-display);font-weight:650;letter-spacing:-.03em}
+html :lang(te) h1,html :lang(te) h2,html [lang=te] h1,html [lang=te] h2{letter-spacing:0;font-weight:700}
+
+/* Surfaces: plain ground, white cards with a hairline and a soft two-layer shadow; no vine, no seed dots */
+html .vine,html .vine-band{display:none}
+html .card,html .pview,html .tip{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);box-shadow:var(--shadow)}
+html header.top{background:var(--bg);border-bottom:1px solid var(--rule)}
+html .brand{font-family:var(--f-display);font-weight:650;letter-spacing:-.03em}
+
+/* Buttons: one deep-green primary on every page (brand colour as the single action colour, as Stripe does with its purple) */
+html .btn-acc,html .btn.primary{box-shadow:0 1px 2px rgb(0 0 0/.12),inset 0 1px 0 rgb(255 255 255/.12)}
+html .btn{font-family:var(--f-body);font-weight:600;letter-spacing:-.01em}
+html .link-more{font-weight:600;letter-spacing:-.01em}
+
+/* Home hero: the headline and one action own the first screen. The illustrated tree, falling leaves and the
+   nature-sound toggle stay on wide screens and step aside on phones (the product tabs below do the same job). */
+html .hero{background:var(--bg);border-bottom:0}
+/* The hero is above the fold: render it at once, so its reserved 900 px (content-visibility) never shifts the numbers below */
+html main>.hero{content-visibility:visible;contain-intrinsic-size:none}
+html .hero h1{font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.02;max-width:14ch;margin-bottom:16px}
+html .hero p.lead{font-size:clamp(17px,4.6vw,20px);line-height:1.5}
+html .trust li{color:var(--muted)}
+@media (max-width:760px){
+  html .treebox,html .tree-note,html .falling{display:none}
+  html #snd{display:none}
+  html .hero .wrap{padding-block:28px 8px}
+}
+@media (min-width:761px){html .treebox{max-width:440px;margin-inline:auto}}
+
+/* Section rhythm */
+html .s-head h2,html section h2{font-size:clamp(1.75rem,6.4vw,2.75rem)}
+html .stat{border-top-color:var(--rule)}
+html .stat b{font-size:32px}
+
+/* Lists of products become tappable rows with real weight */
+html details summary{font-weight:600;letter-spacing:-.01em}
+
+/* Kit shop: a real tracker screen under the intro (22 Dec 2026) */
+html .kshow{margin:24px 0 8px;padding:20px 16px 0;max-height:300px;border-radius:var(--r-l);background:linear-gradient(160deg,#E5EFE3,#CFE2CB);overflow:hidden;display:grid;gap:16px;justify-items:center}
+html .kshow img{width:min(168px,48%);border-radius:24px 24px 0 0;box-shadow:0 18px 40px -18px rgb(0 0 0/.45)}
+html .kshow figcaption{order:-1;font-size:15px;font-weight:600;letter-spacing:-.015em;color:#0D130F;text-align:center;max-width:34ch}
+@media (prefers-color-scheme:dark){html .kshow{background:linear-gradient(160deg,#16261A,#0F1A12)}html .kshow figcaption{color:#EEF1EC}}
+
+/* Keep a button that scrolls into view clear of the host's corner badge (tap sweep, 22 Dec 2026) */
+html:root{scroll-padding-bottom:96px}

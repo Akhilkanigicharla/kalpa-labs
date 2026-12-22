@@ -3754,5 +3754,56 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b3-outreach-20261222.md"
+ },
+ {
+  "id": "R-b3-tip-20261223",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "status": "todo",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-22T19:57:58Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "R-b3-faq-20261223",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "Weekly: 5 buyer FAQs for the exam kits with answers from our docs",
+  "details": "5 questions a student or parent asks before buying, each answered only from the docs (support email hustlerlobo29@gmail.com). Mark anything not in the docs as 'unknown'.",
+  "status": "todo",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "faq"
+ },
+ {
+  "id": "R-b3-security-20261223",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 03-kits (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "todo",
+  "read": [
+   "03-kits/design/eng-check.md",
+   "03-kits/README.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-22T19:56:12Z",
+  "last_error": "no model answered"
  }
 ]

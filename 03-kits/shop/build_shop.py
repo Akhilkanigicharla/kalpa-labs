@@ -152,6 +152,21 @@ def rupees(n):
 
 # CCPA dark-pattern guidelines 2023 (drip pricing) + launch-exposure row 10: say the shown price is the whole price.
 FULL_PRICE = "The price shown is the full price: no extra charges at checkout."
+
+
+# Risk reversal next to the price (22 Dec 2026 review; AMA review of 22 studies: lenient return terms lift purchases).
+# Same promise as the Exam kits row of /refunds and the footer, so nothing new is promised here.
+def works_or_refund(base):
+    # Plain text on purpose: an inline link here wrapped across lines at 390 px and failed the tap sweep (22 Dec 2026);
+    # the footer's Refunds link is one tap away on every kit page.
+    return "Works-or-refund: if a link fails or a formula is wrong, tell us within 7 days and we fix it within 48 hours or refund in full."
+
+
+def BUNDLE_LINE():
+    """Honest price anchor (22 Dec 2026 review): the bundle against today's real price of the same kits bought one by one.
+    Not a 'was' price or a discount claim, so no 30-day price history is needed; it moves with shop.json and the kits on sale."""
+    n, kit = len(on_sale()) + (1 if tax_on_sale() else 0), CFG["prices"]["kit"]
+    return f"Every kit in the shop, one payment: {n} kits that cost {rupees(f"{n * kit:,}")} one by one."
 BY_MAIL = "After you pay, the kit comes to the email you give on the payment page within 24 hours."  # Akhil, 10 Dec 2026: kits go out by email
 AGE_LINE = "I am 18 or older, or I am the parent or guardian buying for a student under 18."
 
@@ -408,14 +423,14 @@ def kit_page(d, base):
 <section class="card offer" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This kit</h2><p class="m">One payment, no expiry</p>{t('once')}</div>
 <p class="price">{rupees(p['kit'])}</p></div>
 {ticks(["Daily study planner in your phone calendar", "Tracker: tick topics, see % done", "Exam-date alerts"], "ticks sm")}
-{buy}<p class="note">No subscription. {BY_MAIL} {FULL_PRICE}</p></section>
+{buy}<p class="note">No subscription. {BY_MAIL} {FULL_PRICE} {works_or_refund(base)}</p></section>
 {nlink}
 {reviews(f"kits/{d['id']}", base)}
 <h2>What you get</h2>{ticks([
     f"<b>Study planner:</b> a daily plan of {d['plan']['topics_per_day']} topics, with revisions on days {', '.join(map(str, d['plan']['revision_days']))}, in your phone calendar.{t('plan')}",
     f"<b>Tracker:</b> a Google Sheet copy plus a phone page; tick topics and see % done per subject.{t('track')}",
     f"<b>Exam-date alerts:</b> {alerts} ({CFG.get('dates_note', {}).get(d['id']) or (f'{conf} official dates so far; {_h(d['body'])} can still change them' if conf else 'no official date is out yet')}). We add or update a date when {_h(d['body'])} publishes it.{t('alert')}"])}
-<section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">Every kit in the shop, one payment.</p></div>
+<section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">{BUNDLE_LINE()}</p></div>
 <p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}<p class="note">{BY_MAIL} {FULL_PRICE}</p></section>
 <h2>Mock tests: use the free ones</h2><p class="prose">Mock-test passes stop working when they expire. We do not sell mock tests. Take free mocks wherever you like and log your scores in the kit's mock sheet.{t('mock')}</p>
 <ul class="links">{mock_html}<li><a href="{_h(d['official_site'])}" rel="noopener" target="_blank"><span>Official site</span>{OUT}</a></li></ul>
@@ -449,11 +464,12 @@ def home_page(ds, base):
 <h1>Kalpa exam kits</h1>
 <p class="lead">Planner, tracker and exam-date alerts for Telangana and central government exams, Telugu first.</p>
 <p class="trust">{TICK}<span>One payment, no expiry · {rupees(p['kit'])} a kit</span></p><span class="te" lang="te">{TE['once']}</span>
+<figure class="kshow"><img src="/v2/kit-tracker.webp" width="336" height="696" alt="The kit's study tracker on a phone: 23 days to the exam, a final-stretch tip and today's topics"><figcaption>Every kit comes with a tracker like this: a countdown to your exam, today's topics and revision rounds.</figcaption></figure>
 <h2 class="first">Pick your exam</h2><ul class="list">{rows}</ul>
 <p class="prose">Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a reminder when the official date is out. Pair it with any free mock test.</p>
 <a class="more" href="{pre}/notes/">Free memory notes for {len({v[0] for v in _NOTES[1].EXAMS.values()} if _notes_ids() else ())} exams{CHEV}</a>
-<h2 id="buy">Prices</h2><p class="prose"><b>One kit: {rupees(p['kit'])}.</b> One payment, no expiry. {BY_MAIL} {FULL_PRICE}</p>
-<section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h3 id="bundle-h">All kits bundle</h3><p class="m">Every kit in the shop, one payment.</p></div>
+<h2 id="buy">Prices</h2><p class="prose"><b>One kit: {rupees(p['kit'])}.</b> One payment, no expiry. {BY_MAIL} {FULL_PRICE} {works_or_refund(base)}</p>
+<section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h3 id="bundle-h">All kits bundle</h3><p class="m">{BUNDLE_LINE()}</p></div>
 <p class="price">{rupees(p['bundle'])}</p></div>{pay('bundle', 'Buy the bundle', base=base)}</section>
 <h3>Institutes</h3><p>{rupees(p['institute'])} a copy, at least {p['institute_min']} copies.</p>{pay_more('institute', 'Order for an institute')}
 {reviews("kits/bundle", base, "Bundle reviews from verified buyers")}
@@ -488,7 +504,7 @@ def tax_page(base):
 <section class="card offer" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This planner</h2><p class="m">One payment, no expiry</p></div>
 <p class="price">{rupees(p['kit'])}</p></div>
 {ticks(["Old vs new regime, side by side", "HRA, SIP goal and home-loan tabs", "A self-check tab with 3 worked salaries"], "ticks sm")}
-{pay('kit', 'Buy the tax planner', TAX_ID, base)}<p class="note">No subscription. {BY_MAIL} {FULL_PRICE}</p></section>
+{pay('kit', 'Buy the tax planner', TAX_ID, base)}<p class="note">No subscription. {BY_MAIL} {FULL_PRICE} {works_or_refund(base)}</p></section>
 {reviews(f"kits/{TAX_ID}", base)}
 <h2>What you get</h2><p class="prose">A Google Sheet you copy to your own Drive. Type your salary and the deductions you really have, and it shows both regimes side by side for tax year 2026-27.</p>
 {ticks(["<b>Old vs new regime:</b> slabs, the rebate up to ₹12 lakh with marginal relief, standard deduction and 4% cess, with the caps applied for you.",
@@ -496,7 +512,7 @@ def tax_page(base):
         "<b>SIP goal:</b> the monthly SIP a goal needs, with a yearly step-up. You choose the return; we name no funds.",
         "<b>Home loan:</b> EMI, and how much an extra monthly payment saves.",
         "<b>Self-check tab:</b> 3 worked salaries run through the same formulas; all must say PASS."])}
-<section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">Every kit in the shop, one payment.</p></div>
+<section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">{BUNDLE_LINE()}</p></div>
 <p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}<p class="note">{BY_MAIL} {FULL_PRICE}</p></section>
 <h2>Rules it follows</h2><p class="prose">Income-tax Act 2025 and Income-tax Rules 2026, re-checked on 10 Dec 2026 against incometaxindia.gov.in. For salaried residents.
 Above ₹50 lakh the sheet warns you, because it does not add surcharge.</p>
@@ -525,7 +541,7 @@ def copy_icons(out):
 
 def _tap(pre):
     """Kalpa tap feedback (00-hq/design/tap.css + tap.js, copied into the shop folder by build()); pre ends in "/" or is ""."""
-    return f'<link rel="stylesheet" href="{pre}tap.css"><script src="{pre}tap.js" defer></script>'
+    return f'<link rel="stylesheet" href="{pre}tap.css"><script src="{pre}tap.js" defer></script><link rel="stylesheet" href="/v2/kalpa-v2.css">'
 
 
 NOT_FOUND = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

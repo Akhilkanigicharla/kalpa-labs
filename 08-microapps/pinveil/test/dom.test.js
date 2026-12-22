@@ -141,6 +141,34 @@ test("Phone Veil across devices: the big screen draws a pairing QR code and send
   close();
 });
 
+test("Phone Veil across devices, end to end: the phone opens the QR link, shows labels, the PIN unlocks, the phone says Done", async () => {
+  const { relay, _reset } = await import("../../../00-hq/site/netlify/functions/_pinveil/relay.mjs");
+  _reset();
+  const m = new Map();
+  const store = { async get(k) { return m.has(k) ? JSON.parse(m.get(k)) : null; }, async setJSON(k, v) { m.set(k, JSON.stringify(v)); } };
+  const fetchAs = (ip) => async (url, init = {}) => relay(new Request(new URL(url, "https://pinveil.test/"), init), { ip, store });
+  const big = page("index.html", "", { fetch: fetchAs("10.3.0.1") });
+  const pairs = [], orig = big.w.PinVeilRelay.create;   // keep the pairing the page makes: the test plays the phone's camera
+  big.w.PinVeilRelay.create = () => orig().then((p) => { pairs.push(p); return p; });
+  const pad = big.d.getElementById("pad"), msg = big.d.getElementById("msg");
+  for (const c of "3141") tapDigit(pad, c);
+  for (let i = 0; i < 100 && !/saved/.test(msg.textContent); i++) await tick(50);
+  big.d.querySelector('[data-mode="veil"]').click();
+  for (let i = 0; i < 50 && !pairs.length; i++) await tick(20);
+  const phone = page("phone.html", "#" + pairs[0].fragment, { fetch: fetchAs("10.3.0.2") });
+  const info = () => phone.d.querySelector(".pv-phone-info") ? phone.d.querySelector(".pv-phone-info").textContent : "";
+  for (let n = 0; n < 4; n++) {
+    for (let i = 0; i < 100 && !info().includes(n + " of 4"); i++) await tick(50);
+    const cells = [...phone.d.querySelectorAll(".pv-phone-cell:not(.fn)")].map((c) => c.textContent);
+    keys(pad)[cells.indexOf("3141"[n])].click();
+  }
+  for (let i = 0; i < 100 && !/Unlocked/.test(msg.textContent); i++) await tick(50);
+  assert.match(msg.textContent, /Unlocked/);
+  for (let i = 0; i < 100 && !/Done/.test(info()); i++) await tick(50);
+  assert.match(info(), /Done/);
+  phone.close(); big.close();
+});
+
 test("phone view refuses a bad pairing code and wipes the code from the address bar", async () => {
   const { w, d, close } = page("phone.html", "#not-an-id");
   await tick(20);

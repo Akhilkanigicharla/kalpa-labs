@@ -17,7 +17,7 @@ async function relayRoute(q, r) {
   const m = relayRoute.m || (relayRoute.m = new Map());
   const store = { async get(k) { return m.has(k) ? JSON.parse(m.get(k)) : null; }, async setJSON(k, v) { m.set(k, JSON.stringify(v)); } };
   let body = ""; for await (const ch of q) body += ch;
-  const res = await relay(new Request("http://local" + q.url, { method: q.method, headers: q.headers, body: q.method === "POST" ? body : undefined }), { ip: "127.0.0.1", store });
+  const res = await relay(new Request("http://local" + q.url, { method: q.method, headers: q.headers, body: q.method === "POST" ? body : undefined }), { ip: "127.0.0.1:" + q.socket.remotePort, store });  // each browser page is its own visitor, as on the real site
   r.writeHead(res.status, Object.fromEntries(res.headers)); r.end(await res.text());
 }
 function serve() {

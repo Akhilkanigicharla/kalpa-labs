@@ -5,7 +5,7 @@
    number, so a message can't be moved to another room or replayed as a newer one. No PIN and no taps are ever sent. */
 (function (root) {
   "use strict";
-  var ENDPOINT = "api/relay", POLL_MS = 500, LIFE_MS = 10 * 60 * 1000;
+  var ENDPOINT = "api/relay", POLL_MS = 500, IDLE_MS = 2000, LIFE_MS = 10 * 60 * 1000, TRIES = 6;
   function c() { return (typeof globalThis !== "undefined" && globalThis.crypto) || root.crypto; }
   function hex(b) { return Array.prototype.map.call(b, function (x) { return (x + 256).toString(16).slice(1); }).join(""); }
   function b64u(bytes) {
@@ -51,7 +51,8 @@
     this.fetch = (opts && opts.fetch) || root.fetch.bind(root);
     this.onerror = function () {};
   }
-  Sender.prototype.send = function (obj) { this.next = obj; if (!this.busy) this._flush(); };
+  // A failed send is tried again (up to 6 times, waiting longer each time) unless a newer message replaces it.
+  Sender.prototype.send = function (obj) { this.next = obj; this.tries = 0; if (!this.busy) this._flush(); };
   Sender.prototype._flush = function () {
     var self = this, obj = this.next; if (!obj) return;
     this.next = null; this.busy = true;
@@ -59,14 +60,22 @@
     encrypt(this.pair.key, this.pair.room, seq, obj).then(function (ct) {
       return self.fetch(ENDPOINT, { method: "POST", headers: { "content-type": "application/json" }, cache: "no-store",
         body: JSON.stringify({ r: self.pair.room, s: seq, c: ct }) });
-    }).then(function (res) { if (!res.ok) throw new Error("relay " + res.status); })
-      .catch(function (e) { self.onerror(e); })
-      .then(function () { self.busy = false; if (self.next) self._flush(); });
+    }).then(function (res) { if (!res.ok) throw new Error("relay " + res.status); return 0; })
+      .catch(function (e) {
+        self.onerror(e);
+        if (!self.next && ++self.tries < TRIES) { self.next = obj; return Math.min(500 * Math.pow(2, self.tries), 8000); }
+        return 0;
+      })
+      .then(function (delay) {
+        self.busy = false;
+        if (self.next) { if (delay) setTimeout(function () { if (!self.busy) self._flush(); }, delay); else self._flush(); }
+      });
   };
 
-  // Phone side: poll for newer layouts; slower after errors; stops after 10 minutes or when the entry is done.
+  // Phone side: poll for newer layouts twice a second while keys are being typed, every 2 s when idle for 20 s,
+  // slower after errors; stops after 10 minutes or when the entry is done.
   function Receiver(pair, onmsg, opts) {
-    this.pair = pair; this.after = -1; this.stopped = false; this.wait = POLL_MS; this.start = Date.now();
+    this.pair = pair; this.after = -1; this.stopped = false; this.wait = POLL_MS; this.start = this.last = Date.now();
     this.fetch = (opts && opts.fetch) || root.fetch.bind(root);
     this.onmsg = onmsg; this.onerror = function () {};
     this._tick();
@@ -82,8 +91,8 @@
       return res.json();
     }).then(function (m) {
       if (!m || !(m.s > self.after)) return;
-      return decrypt(self.pair.key, self.pair.room, m.s, m.c).then(function (obj) { self.after = m.s; self.onmsg(obj); });
-    }).then(function () { self.wait = POLL_MS; }, function (e) { self.wait = Math.min(self.wait * 2, 8000); self.onerror(e); })
+      return decrypt(self.pair.key, self.pair.room, m.s, m.c).then(function (obj) { self.after = m.s; self.last = Date.now(); self.onmsg(obj); });
+    }).then(function () { self.wait = Date.now() - self.last > 20000 ? IDLE_MS : POLL_MS; }, function (e) { self.wait = Math.min(self.wait * 2, 8000); self.onerror(e); })
       .then(function () { if (!self.stopped) self.t = setTimeout(function () { self._tick(); }, self.wait); });
   };
 

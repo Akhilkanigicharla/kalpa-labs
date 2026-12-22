@@ -106,7 +106,8 @@
 
     _post() {
       if (this.mode !== "veil") return;
-      var m = { t: "layout", layout: this._s.layout.slice(), count: this._s.count(), length: this._s.length };
+      // once the PIN is complete the phone is only told "done", even if the pad redraws (a lock, say) after that
+      var m = this._s.done() ? { t: "done" } : { t: "layout", layout: this._s.layout.slice(), count: this._s.count(), length: this._s.length };
       if (this._chan) this._chan.postMessage(m);
       // for a cross-device pairing (src/relay.js): the page encrypts this and sends it to the user's phone
       this.dispatchEvent(new CustomEvent("pinveil-layout", { detail: m }));
@@ -150,8 +151,6 @@
       this.dispatchEvent(new CustomEvent("pinveil-change", { detail: { count: this._s.count(), length: this._s.length } }));
       if (this._s.done()) {
         var pin = this._s.value();
-        if (this._chan) this._chan.postMessage({ t: "done" });
-        if (this.mode === "veil") this.dispatchEvent(new CustomEvent("pinveil-layout", { detail: { t: "done" } }));
         this.dispatchEvent(new CustomEvent("pinveil-done", { detail: { pin: pin } }));
       } else this._emitShift();
     }

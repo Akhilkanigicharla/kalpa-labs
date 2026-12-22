@@ -76,3 +76,17 @@ test("a forged message on the relay is ignored by the phone (wrong key), and err
   assert.ok(errs.length >= 1);
   assert.ok(rx.wait > 500, "backs off after a failure");
 });
+
+test("a send that fails is tried again, and still arrives", async () => {
+  _reset();
+  const srv = server(), pair = await P.create();
+  let fails = 2;
+  const flaky = async (url, init) => (init && init.method === "POST" && fails-- > 0) ? new Response("busy", { status: 503 }) : srv.fetch(url, init);
+  const tx = new P.Sender(pair, { fetch: flaky });
+  tx.send({ t: "done" });
+  const got = [];
+  const rx = new P.Receiver(pair, (m) => got.push(m), { fetch: srv.fetch });
+  for (let i = 0; i < 80 && !got.length; i++) await wait(50);
+  rx.stop();
+  assert.deepEqual(got[0], { t: "done" });
+});

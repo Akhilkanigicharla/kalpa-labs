@@ -1321,6 +1321,7 @@ def test_fresh_start_getting_started_and_subject_badge(site, browser, tmp_path):
         pg.get_by_role("button", name="Progress", exact=True).click()             # the badge: earned, then taken back
         pg.locator(".subj summary").first.click()
         sels = pg.locator(".subj").first.locator("select")
+        expect(sels.first).to_be_visible()                                      # topics are added on the toggle event
         for i in range(sels.count()):
             sels.nth(i).select_option("2")
         b = pg.locator(".subj").first.locator(".badge")

@@ -19,7 +19,7 @@ on:
 # agents runs wait while it works; it also leaves OpenRouter and the 20-a-day Gemini models to the live team. probe is short.
 permissions:
   contents: read
-concurrency: { group: "${{ inputs.mode == 'probe' && 'agent-probe' || 'agents' }}", cancel-in-progress: false }  # never shares the free per-minute limits with a live agents run
+concurrency: { group: "${{ (inputs.mode == 'probe' || inputs.mode == 'roles' || inputs.mode == 'assigned') && format('agent-{0}', inputs.mode) || 'agents' }}", cancel-in-progress: false }  # never shares the free per-minute limits with a live agents run
 jobs:
   eval:
     runs-on: ubuntu-latest

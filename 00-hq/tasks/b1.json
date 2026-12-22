@@ -1907,15 +1907,18 @@
   ],
   "created": "2026-12-22T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-22T03:51:42Z",
+  "updated": "2026-12-22T04:22:17Z",
   "kind": "copy",
   "model": "gemini-3.8-flash",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "price ₹15,000 is not in the price files or the repo files given"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- price ₹15,000 is not in the price files or the repo files given"
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 2,
+  "vigil_notes": "FIX:\n* Task asked for 10 drafts, only 5 provided.\n* Draft 1 targets Instagram DMs, which violates the rule against scraping/using Instagram for outreach.\n* Draft 3 uses WhatsApp, which is only allowed with opt-in; ensure the \"opt-in\" context is strictly verified or switch to Telegram/Email to be safe.",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 2,
+   "rules": 5
+  }
  },
  {
   "id": "CEO-b1-20261222-2",

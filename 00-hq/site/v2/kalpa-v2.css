@@ -65,3 +65,9 @@ html .stat b{font-size:32px}
 
 /* Lists of products become tappable rows with real weight */
 html details summary{font-weight:600;letter-spacing:-.01em}
+
+/* Kit shop: a real tracker screen under the intro (22 Dec 2026) */
+html .kshow{margin:24px 0 8px;padding:20px 16px 0;max-height:300px;border-radius:var(--r-l);background:linear-gradient(160deg,#E5EFE3,#CFE2CB);overflow:hidden;display:grid;gap:16px;justify-items:center}
+html .kshow img{width:min(168px,48%);border-radius:24px 24px 0 0;box-shadow:0 18px 40px -18px rgb(0 0 0/.45)}
+html .kshow figcaption{order:-1;font-size:15px;font-weight:600;letter-spacing:-.015em;color:#0D130F;text-align:center;max-width:34ch}
+@media (prefers-color-scheme:dark){html .kshow{background:linear-gradient(160deg,#16261A,#0F1A12)}html .kshow figcaption{color:#EEF1EC}}

@@ -94,7 +94,7 @@ Waiting on Akhil: name PinVeil (pinveil.com/.in free on 19 Dec), prices (propose
 ## Tab Lifeboat 2.7: share tab groups, refer a friend, schedules, focus timer, starter packs (19 Dec 2026)
 Branch `feat/tab-lifeboat-share`, draft PR. Nothing is merged, nothing went to the Chrome Web Store, prices unchanged, Pro payments still off.
 
-**Built (code + unit tests, 289 pass):**
+**Built (code + unit tests, 292 pass; all GitHub checks green on 22 Dec):**
 - Share any saved session, any tab group inside it, or the tab group you're in (popup "Share this tab group"): WhatsApp, Telegram, email, text message, X, Copy link, QR code, system share sheet. Tabs travel inside the link after `#` (deflate-raw + base64url, spec `04-extensions/docs/share-spec-2.7.md`), so nothing is stored on our server and the friend needs no account. Tracking bits and sign-in codes are stripped; password-reset, OAuth and home-network pages are left out, and the person is told. Free shares 20 tabs per link, Pro 100. Code: `04-extensions/src/lib/share.ts`, `lib/share-ui.ts`.
 - Friend's side: web page `00-hq/site/tab-lifeboat/s/` lists the tabs (works without the extension); with the extension, "Open all in Tab Lifeboat" opens our own preview page `entrypoints/share/` where the friend taps Open all (opens as coloured tab groups) or Save for later. Settings also has "Open a link someone sent you".
 - Refer a friend: invite code made from a secret kept only in the browser (`lib/refer.ts`); friend gets 7 extra days of Pro once; inviter gets 1 month of Pro per friend who pays (credited after 14 days, cap 12 a year, never for installs or reviews: Chrome Web Store policy). Server: `00-hq/site/netlify/functions/_tlb/core.mjs` (refCode, creditRef, claimRefs), `tlb-ref.mjs`, `tlb-buy.mjs?ref=`; 7 new server tests pass. Invite page `00-hq/site/tab-lifeboat/invite/`.
@@ -111,3 +111,21 @@ Branch `feat/tab-lifeboat-share`, draft PR. Nothing is merged, nothing went to t
 4. Browser tests in CI (this session had no Chromium): add an e2e for share (build link, open preview, Open all, Save), schedules and focus; run the 390 px tap sweep light + dark on the share and invite pages; screenshots for Sir.
 5. Kalpa checks: `python3 00-hq/tools/eng_check.py b4 --md`, `node 00-hq/design/polishcheck.mjs`, update `04-extensions/design/ux-check.md` and `eng-check.md`, privacy page line about share links and the referral server call.
 6. Show Sir screenshots; merge only on his words; deploy the site pages (Netlify, via the kalpa-labs env session) so share links work; then store upload with `.github/workflows/tab-lifeboat-store.yml` (service account already set; check `tab-lifeboat-store-status.yml` first because 2.6.0 is still in review).
+
+## TET notes + organic plan
+
+**Done**
+- Organic customers plan: `00-hq/marketing/ORGANIC-CUSTOMERS-PLAN-2026-12-19.md`, merged to main (PR 141, Akhil: "Merge all 5").
+- TG TET free notes: PR 146 (branch `b3/tg-tet-notes`). It adds `/kits/notes/tg-tet-paper-1/` (111 notes), `/kits/notes/tg-tet-paper-2/` (Maths & Science, 129) and `/kits/notes/tg-tet-paper-2-social/` (133); each page is under the 250 KB budget. All 252 notes were checked three ways: 196 held, 56 corrected, 0 dropped (`03-kits/research/factcheck/tg-tet-2026-12-19.json`). Sitemap, llms.txt and the CI 390 px tap sweep include the new pages.
+
+**Left, in order (no Claude needed after step 1)**
+1. Merge PR 146 (Akhil's yes).
+2. Deploy the site in the next batch, before hall tickets on 28 Dec: `python3 00-hq/tools/deploy_budget.py --site kalpa-labs`, then the staged deploy from the kalpa-labs Claude Code env or Akhil's laptop (recipe in `00-hq/log/2026-12-11.md`, `00-hq/launch/DEPLOY-SITE.md`), then `python3 00-hq/launch/smoke.py` and `python3 00-hq/tools/indexnow.py`. Under the standing go this can go live once the checks pass; tell Akhil after.
+3. Add `tg-tet` notes to the Telegram study-post rotation (`00-hq/marketing/autopilot/calendar.json` kit-notes slots), TET first until 15 Jan. Posts still wait for Akhil's Post / Approve all tap.
+4. From the plan (section 8): Tab Lifeboat listing rewrite + rating ask after the 3rd restore; the CEO job reads Netlify request logs daily (`NETLIFY_AUTH_TOKEN`); Shorts from checked notes; launch packs held for gated products.
+
+**Akhil only (taps and one-time laptop steps)**
+- Google Search Console (ROADMAP C66, about 10 min), then the Bing import from Search Console.
+- One "Approve all" tap a day on the Telegram card (3 of 6 study posts expired 16–19 Dec).
+- Yes or no to renaming the two Telegram channels for Telegram search.
+- Kit email setup, which reopens ₹199 kit sales.

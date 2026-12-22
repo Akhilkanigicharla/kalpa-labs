@@ -17,7 +17,11 @@ ROOT = Path(__file__).resolve().parents[2]
 # key, label, built folder, pages a customer opens
 WORLDS = [
     ("site", "Kalpa Labs site", "00-hq/site", ["/", "/privacy.html", "/404.html"]),
-    ("kits", "Exam kits shop + notes", "00-hq/site", ["/kits/", "/kits/ssc-cgl/", "/kits/notes/", "/kits/notes/ssc-cgl/"]),
+    ("kits", "Exam kits shop + notes", "00-hq/site", ["/kits/", "/kits/ssc-cgl/", "/kits/notes/", "/kits/notes/ssc-cgl/", "/kits/notes/tgpsc-group2/"]),
+    # 22 Dec 2026 quality pass: every live sales and policy page gets a picture and a score, not only the home page
+    ("mapstory", "Map Story pages", "00-hq/site", ["/map-story/", "/map-story/order/", "/map-story/download/"]),
+    ("legal", "Policy pages", "00-hq/site", ["/terms.html", "/refunds.html", "/shipping.html", "/cookies.html"]),
+    ("pinveil", "PinVeil", "08-microapps/pinveil", ["/", "/privacy.html"]),
     ("botbhai-addons", "BotBhai add-on pages", "00-hq/site", ["/botbhai/add-ons/", "/botbhai/add-ons/win-back/"]),
     ("botbhai", "BotBhai salon page + chat", "01-botbhai/botbhai/web/dist", ["/", "/legal/"]),
     ("botbhai-owner", "BotBhai owner screens", "01-botbhai/botbhai/web/dist", ["/dashboard.html", "/inbox.html"]),

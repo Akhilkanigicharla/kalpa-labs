@@ -48,5 +48,20 @@ deepeval 20.4k (Apache-2.0; G-Eval with fixed steps), gepa 7.9k (MIT). Nothing v
 | measure | prompt / answer / cached tokens per model in `usage/<world>.json` | new |
 | spread the work | agents.yml cron spreads runs; soft caps keep OpenRouter's 50/day for hard jobs | kept |
 
+## 4b. Free inference pool (checked 22 Dec 2026 on each provider's own page; recurring, no card)
+| Provider | Free limit | Models we use | Role | State |
+|---|---|---|---|---|
+| Groq | 10 req/min, 8K tokens/min, 200K tokens/day per model (console.groq.com/docs/rate-limits) | gpt-oss-120b, gpt-oss-20b, qwen3.8-27b | reasoning, code, judges | in use; now skipped near its day tokens |
+| OpenRouter `:free` | 20 req/min, 50 req/day all free models (openrouter.ai/docs) | Nemotron 3 Ultra / 3.5 Super VL / Lightning, GLM-5.3, Gemma 4 | legal, advice, code first | in use (soft caps) |
+| Google Gemini API free | per model; 3.8 Flash ~20/day (unverified), Gemma ~14,400/day (unverified) | Gemini 3.8 Flash, 3.5 Flash-Lite, Gemma 4 31B/26B | copy, Telugu/Hindi, long, extract | in use (free tier may train on prompts: agents only, no customer data) |
+| Cloudflare Workers AI | 10,000 neurons/day (cloudflare.com/plans, checked 12 Nov) | gpt-oss-120b, GLM-4.7 Flash, Gemma 4 26B | fallback | in routes, **needs CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID** (C65) |
+| SambaNova Cloud | 20 req/day, 200K tokens/day per model, free while no payment method is linked (docs.sambanova.ai rate-limits) | gpt-oss-120b, gemma-4-31B-it | last fallback on every route | added (A529), **needs a free account + SAMBANOVA_API_KEY** |
+| GitHub Models | retired 30 Jul 2026 (docs.github.com) | - | - | out |
+| Mistral | free mode has "no API usage", 402 (docs.mistral.ai usage-limits, 21 Dec) | - | - | out |
+| Cerebras | one-time $5 credit, needs a card (cerebras.ai/pricing) | - | - | out |
+| NVIDIA NIM, Hugging Face Inference | trial credit / no monthly free credit (llm-router/allowed.json, Oct 2026) | - | - | out |
+| Self-hosted on the free Oracle ARM server | no quota; CPU only (4 OCPU, 24 GB, shared with n8n) | e.g. a 4B model on llama.cpp (MIT) | extract/format | not built: it needs an authenticated HTTPS endpoint or agents running on Oracle; next step |
+Router: the runner's per-role chains already rotate across providers, so no new router (LiteLLM) is added; the HF-hosted FreeLLMAPI router (A120) stays for n8n and bots.
+
 ## 5. Results
 See the A529 line in `00-hq/log/2026-12-22.md` and PR 162 (eval_revise.py, 16 real hard tasks, same first draft for both arms).

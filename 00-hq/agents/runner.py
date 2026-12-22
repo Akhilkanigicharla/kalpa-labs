@@ -60,6 +60,13 @@ OR_URL, GQ_URL = "https://openrouter.ai/api/v1/chat/completions", "https://api.g
 GM_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 CF_URL = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
 OR, GQ, GM, CF = "OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN"
+# A529 (22 Dec 2026, Akhil: "use ... all the free open or free options out there"): SambaNova Cloud's free tier (no payment
+# method linked) gives gpt-oss-120b and gemma-4-31B-it at 20 requests/day and 200K tokens/day each (docs.sambanova.ai/docs/en/
+# models/rate-limits, read 22 Dec 2026). A last fallback on every route below; skipped until Akhil adds SAMBANOVA_API_KEY.
+# Checked and left out the same day: GitHub Models (retired 30 Jul 2026, docs.github.com), Mistral (free mode has "no API
+# usage", docs.mistral.ai usage-limits), Cerebras (one-time $5 credit that needs a card, cerebras.ai/pricing).
+SN, SN_URL = "SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1/chat/completions"
+SN_BIG, SN_GEMMA = (SN, SN_URL, "gpt-oss-120b"), (SN, SN_URL, "gemma-4-31B-it")
 ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # A529 (22 Dec 2026, Akhil: "assign best open source benchmark model for each agent"): Qwen3.8-27B (Apache-2.0, Groq,
     # 1,000 calls a day) reports GPQA-Diamond 89.2 vs Nemotron 3 Ultra 87.0 and gpt-oss-120b 80.1, and LiveCodeBench v6 90.3
@@ -67,22 +74,22 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # gpt-oss-120b 62.4 (cards). So reasoning starts on Qwen (also keeps OpenRouter's 50 a day for legal and advice), code keeps
     # Nemotron first and Qwen second. Evidence and limits: 00-hq/research/agent-quality-2026-12-22.md (most scores vendor-reported).
     "code": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG],
     "reasoning": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GM, GM_URL, "gemini-3.8-flash"),
-                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG],
     # 18 Dec 2026 (marketing swarm research, 00-hq/marketing/swarm/research/free-models-2026-12-18.md): Gemma 4 31B scored
     # Telugu 61.4% / Hindi 66.9% on IndicQuest v2 vs Sarvam 30B 37.6% / 38.6%; no Telugu score was found for Qwen 3.8, so
     # Gemini 3.8 Flash (strongest free writer) and Gemma 4 31B now come first. Telugu still gets a native-speaker read.
     "indic": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-              (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"), (GQ, GQ_URL, "openai/gpt-oss-120b")],
+              (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"), (GQ, GQ_URL, "openai/gpt-oss-120b"), SN_GEMMA],
     "copy": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-             (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+             (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_GEMMA],
     "review": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 30), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-               (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+               (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG],
     "extract": [(GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "openai/gpt-oss-20b"),
-                (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10), (CF, CF_URL, "@cf/openai/gpt-oss-20b")],
+                (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10), (CF, CF_URL, "@cf/openai/gpt-oss-20b"), SN_BIG],
     "long": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
-             (CF, CF_URL, "@cf/openai/gpt-oss-120b")],  # Groq free = 8k tokens/min: too small for 30k+ characters
+             (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG],  # Groq free = 8k tokens/min: too small for 30k+ characters
     # A491 (13 Dec 2026, Akhil: legal + advisory teams; "OpenRouter first, including Chinese open models and Google's free
     # models"). Checked 12-13 Dec (00-hq/research/agent-patterns-2026-12-13.md): OpenRouter's free list has no Chinese model
     # today, so Qwen 3.8 (Groq) and GLM 4.7 Flash (Cloudflare) are the Chinese open models in the chain. Legal = careful long
@@ -91,10 +98,10 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # 8k tokens/min), so Gemini comes before Groq here; Groq stays for the shorter jobs.
     "legal": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
               (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 22 Dec: flash-lite wrote 6 of 9 weak legal reviews
-              (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+              (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG],
     "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
                (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG],
     # Marketing team v3 (Akhil, 18 Dec 2026: "best AI marketing team in the world ... use open source best model"): every
     # marketing agent gets its own best-first free list, spread over 4 providers so one quota running out never stops the team.
     # Evidence (00-hq/marketing/swarm/research/team-v3-2026-12-18.md, checked 18 Dec): Gemini 4 Hydrogen on the Gemini free tier
@@ -107,28 +114,28 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # to the next model, so Gemma 4 26B (Gemini API) now backs up Gemma 4 31B, and GLM-5.3 (429 twice) is never first: each
     # failed OpenRouter call still counts toward its 50 a day.
     "mkt_research": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
-                     (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
+                     (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), SN_BIG],
     "mkt_plan": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GM, GM_URL, "gemini-3.5-flash-lite"),
-                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), SN_BIG],
     "mkt_hooks": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-                  (GM, GM_URL, "gemini-3.5-flash-lite")],
+                  (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA],
     "mkt_copy": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20),
-                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite")],
+                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA],
     "mkt_script": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20),
-                   (GM, GM_URL, "gemini-3.5-flash-lite")],
+                   (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA],
     "mkt_reel": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"),
-                 (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemini-3.5-flash-lite")],
+                 (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA],
     "mkt_image": [(GQ, GQ_URL, "openai/gpt-oss-20b"), (GM, GM_URL, "gemma-4-26b-a4b-it"),
-                  (OR, OR_URL, "nvidia/nemotron-3.5-lightning:free", 10), (GM, GM_URL, "gemini-3.5-flash-lite")],
+                  (OR, OR_URL, "nvidia/nemotron-3.5-lightning:free", 10), (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA],
     "mkt_outreach": [(GQ, GQ_URL, "openai/gpt-oss-120b"), (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemma-4-31b-it"),
-                     (GM, GM_URL, "gemini-3.5-flash-lite")],
+                     (GM, GM_URL, "gemini-3.5-flash-lite"), SN_BIG],
     "telugu": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20),
-               (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
+               (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), SN_GEMMA],
     "hindi": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
-              (GM, GM_URL, "gemini-3.5-flash-lite")],
+              (GM, GM_URL, "gemini-3.5-flash-lite"), SN_GEMMA],
     # Setu reads Telugu/Hindi written by Google models, so its list holds no Google model (judges favour their own family).
     "mkt_check": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-                  (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
+                  (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), SN_BIG],
 }
 # A491: what the judge must hold each team to (rubric added to Vigil's prompt for that kind).
 JUDGE_NOTES = {
@@ -227,7 +234,7 @@ def now():
 # openrouter.ai/docs/api/reference/limits: 50 requests/day across all :free models while under $10 credits bought.
 # Gemini and Cloudflare are counted but not capped here (caps unverified).
 CAP_MODEL = {"GROQ_API_KEY": 1000}
-CAP_MODEL_ID = {"gemini-3.8-flash": 20}  # Google publishes no free numbers; 20/day is what developers report (aifreeapi, activepieces, Dec 2026)
+CAP_MODEL_ID = {"gemini-3.8-flash": 20, "gpt-oss-120b": 20, "gemma-4-31B-it": 20}  # A529: SambaNova free = 20 a day per model  # Google publishes no free numbers; 20/day is what developers report (aifreeapi, activepieces, Dec 2026)
 CAP_PROVIDER = {"OPENROUTER_API_KEY": 50}
 USAGE = {}  # {"date", "calls": {"KEY|model": n} made by this world today, "base": same for other worlds, "spent": [KEY]}
 USAGE_DIR = os.path.join(ROOT, "00-hq/agents/usage")  # one file per world so parallel jobs never conflict

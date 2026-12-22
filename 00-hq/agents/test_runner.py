@@ -305,6 +305,15 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         self.assertEqual(R.call(models, [], env, post), ("ok", "gemini-3.5-flash-lite"))
         self.assertEqual(seen, ["gemini-3.5-flash-lite"])
 
+    def test_every_route_ends_on_sambanova_free(self):  # A529: one more free pool, 20 calls a day per model
+        for kind, route in R.ROUTES.items():
+            self.assertEqual(route[-1][0], "SAMBANOVA_API_KEY", kind)
+        self.assertEqual(R.CAP_MODEL_ID["gemma-4-31B-it"], 20)
+        R.load_usage("b4", self.d)
+        R.USAGE["calls"]["SAMBANOVA_API_KEY|gpt-oss-120b"] = 20
+        self.assertTrue(R.at_cap("SAMBANOVA_API_KEY", "gpt-oss-120b"))
+        self.assertFalse(R.at_cap("GROQ_API_KEY", "openai/gpt-oss-120b"))  # Groq's model of the same name is counted apart
+
     def test_429_near_cap_counts_as_daily(self):
         env = {"KL_RETRY_WAIT": "0", "OPENROUTER_API_KEY": "k"}
         R.used("OPENROUTER_API_KEY", "")  # start today's counters

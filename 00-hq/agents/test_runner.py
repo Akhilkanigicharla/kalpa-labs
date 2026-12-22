@@ -281,6 +281,30 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         R.load_usage("b1", self.d)
         self.assertEqual(R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"], [2400, 600, 2048])
 
+    def test_groq_day_tokens_and_long_retry_after(self):  # A527: Groq's 200K tokens/day per model run out before 1,000 calls
+        R.load_usage("b1", self.d)
+        R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"] = [200_000, 0, 20_000]  # cached tokens are free: 180K counted
+        self.assertFalse(R.at_cap("GROQ_API_KEY", "openai/gpt-oss-120b"))
+        R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"] = [200_000, 0, 0]
+        self.assertTrue(R.at_cap("GROQ_API_KEY", "openai/gpt-oss-120b"))
+        self.assertFalse(R.at_cap("GROQ_API_KEY", "qwen/qwen3.8-27b"))  # per model, not per provider
+        R.load_usage("b2", self.d)
+        seen = []
+        def post(url, hdr, pay):
+            seen.append(pay["model"])
+            if pay["model"] == "qwen/qwen3.8-27b":
+                raise R.urllib.error.HTTPError(url, 429, "limit", {"retry-after": "3600"}, io.BytesIO(b"{}"))
+            return {"choices": [{"message": {"content": "ok"}}]}
+        env = {"GROQ_API_KEY": "g", "GEMINI_API_KEY": "m", "KL_RETRY_WAIT": "999"}  # a wait would hang the test
+        models = [("GROQ_API_KEY", "u", "qwen/qwen3.8-27b"), ("GEMINI_API_KEY", "u", "gemini-3.5-flash-lite")]
+        self.assertEqual(R.call(models, [], env, post), ("ok", "gemini-3.5-flash-lite"))
+        self.assertEqual(seen, ["qwen/qwen3.8-27b", "gemini-3.5-flash-lite"])  # no retry on a daily 429
+        R.save_usage("b2", self.d)
+        R.load_usage("b3", self.d)  # another world the same day skips it without a call
+        seen.clear()
+        self.assertEqual(R.call(models, [], env, post), ("ok", "gemini-3.5-flash-lite"))
+        self.assertEqual(seen, ["gemini-3.5-flash-lite"])
+
     def test_429_near_cap_counts_as_daily(self):
         env = {"KL_RETRY_WAIT": "0", "OPENROUTER_API_KEY": "k"}
         R.used("OPENROUTER_API_KEY", "")  # start today's counters

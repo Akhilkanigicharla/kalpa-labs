@@ -254,6 +254,10 @@ def day_totals(folder=USAGE_DIR, skip=None):
             tot[k.split("|")[0]] = tot.get(k.split("|")[0], 0) + n
         for k in d.get("spent", []):
             tot[k] = max(tot.get(k, 0), CAP_PROVIDER.get(k, 0))
+        for k, row in (d.get("tokens") or {}).items():  # A527: tokens a host counts against its daily token cap
+            tot["tok|" + k] = tot.get("tok|" + k, 0) + billable(row)
+        for k in d.get("spent_models", []):
+            tot["out|" + k] = 1
     return tot
 
 
@@ -268,13 +272,14 @@ def load_usage(world, folder=USAGE_DIR):
         own = {}
     USAGE.clear()
     USAGE.update({"date": today(), "calls": own.get("calls", {}), "spent": own.get("spent", []), "tokens": own.get("tokens", {}),
+                  "spent_models": own.get("spent_models", []),
                   "base": day_totals(folder, skip=world)})
 
 
 def save_usage(world, folder=USAGE_DIR):
     os.makedirs(folder, exist_ok=True)
     out = {"date": USAGE.get("date", today()), "calls": USAGE.get("calls", {}), "spent": USAGE.get("spent", []),
-           "tokens": USAGE.get("tokens", {})}
+           "tokens": USAGE.get("tokens", {}), "spent_models": sorted(set(USAGE.get("spent_models", [])))}
     with open(os.path.join(folder, world + ".json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
         fh.write("\n")
@@ -294,12 +299,48 @@ def used(key, model):
     return m, p
 
 
+# A527 (22 Dec 2026): Groq's rate-limit page now lists, per model, 10 requests/min, 8K tokens/min and 200K tokens/day for
+# gpt-oss-120b, gpt-oss-20b and qwen3.8-27b (console.groq.com/docs/rate-limits, read 22 Dec 2026; the same 200K/day as in 2025).
+# Our agent prompts are 7-25K tokens, so the day's tokens, not the 1,000 requests, run out first: on 22 Dec two evals got 188
+# Groq 429s for 39 answers. A model at 95% of its day's tokens is skipped (no 30 s wait + retry on a sure 429), and a 429 whose
+# retry-after is over 2 minutes ends that model for the day. Cached prompt tokens don't count (Groq prompt-caching docs).
+CAP_TOKENS_MODEL = {"GROQ_API_KEY": 200_000}
+LONG_WAIT = 120
+
+
+def billable(row):
+    """[prompt, answer, cached] → tokens the host counts: cached prompt tokens are free on Groq."""
+    p, c, h = (list(row) + [0, 0, 0])[:3]
+    return max(0, p - h) + c
+
+
+def tokens_today(key, model):
+    own = billable(USAGE.get("tokens", {}).get(f"{key}|{model}", [0, 0, 0]))
+    return own + USAGE.get("base", {}).get(f"tok|{key}|{model}", 0)
+
+
+def model_out(key, model):
+    k = f"{key}|{model}"
+    return k in USAGE.get("spent_models", []) or bool(USAGE.get("base", {}).get("out|" + k))
+
+
 def at_cap(key, model):
     m, p = used(key, model)
+    if model_out(key, model) or tokens_today(key, model) >= 0.95 * CAP_TOKENS_MODEL.get(key, 10**12):
+        return True
     return m >= min(CAP_MODEL.get(key, 10**9), CAP_MODEL_ID.get(model, 10**9)) or p >= CAP_PROVIDER.get(key, 10**9)
 
 
 RUN_SKIP = set()  # providers that still answered 429 after the wait, but not for the day: skipped until the next run
+
+
+def retry_after(err):
+    """Seconds from a 429's retry-after header (Groq sends it on 429s), or None."""
+    try:
+        v = (err.headers or {}).get("retry-after")
+        return float(v) if v not in (None, "") else None
+    except (TypeError, ValueError, AttributeError):
+        return None
 
 
 def daily_cap_hit(key, err):
@@ -360,6 +401,10 @@ def call(models, messages, env, post):
                 body = post(url, hdr, pay)
             except urllib.error.HTTPError as e:
                 if e.code != 429:
+                    raise
+                wait = retry_after(e)
+                if wait is not None and wait > LONG_WAIT:  # a daily limit, not a per-minute one: no wait, no retry
+                    USAGE.setdefault("spent_models", []).append(f"{key}|{model}")
                     raise
                 time.sleep(float(env.get("KL_RETRY_WAIT", 30)))  # free per-minute limit: wait once, retry
                 try:

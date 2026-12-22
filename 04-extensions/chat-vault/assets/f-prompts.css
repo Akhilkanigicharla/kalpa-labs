@@ -14,3 +14,8 @@
 dialog.carry { width: min(720px, calc(100vw - 24px)); border: 1px solid var(--line); border-radius: 16px; padding: 20px; display: grid; gap: 10px; background: var(--bg); color: inherit; }
 dialog.carry::backdrop { background: rgb(0 0 0 / .45); }
 .carry-preview { max-height: 300px; overflow: auto; white-space: pre-wrap; font-size: .85rem; }
+.fc-stats { gap: 14px; margin: 8px 0 16px; align-items: center; }
+.fc { display: grid; gap: 16px; max-width: 720px; padding: 28px; }
+.fc-front { font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+.fc-back { white-space: pre-wrap; line-height: 1.6; border-top: 1px solid var(--line); padding-top: 14px; }
+.fc-grades { gap: 8px; }

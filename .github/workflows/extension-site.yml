@@ -23,8 +23,11 @@ jobs:
       - name: Phone tap sweep, 390 px light + dark (CLAUDE.md rule 5)
         run: |
           pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
-          (cd 04-extensions/site/_dist && python3 -m http.server 8767 >/dev/null 2>&1 &) && sleep 1
-          for p in "" privacy.html privacy-ro.html terms.html 404.html uninstall.html "uninstall.html?l=ro" "uninstall.html?l=de" "uninstall.html?l=hi"; do python3 00-hq/site/tests/test_tap_sweep.py "http://127.0.0.1:8767/$p"; done
+          # Serve the site under /kalpa-labs/ as GitHub Pages does: the 404 page loads its styles from /kalpa-labs/...,
+          # so at the server root it was unstyled and its links measured 17px tall (22 Dec 2026 publish run).
+          mkdir -p /tmp/pages && ln -sfn "$PWD/04-extensions/site/_dist" /tmp/pages/kalpa-labs
+          (cd /tmp/pages && python3 -m http.server 8767 >/dev/null 2>&1 &) && sleep 1
+          for p in "" privacy.html privacy-ro.html terms.html 404.html uninstall.html "uninstall.html?l=ro" "uninstall.html?l=de" "uninstall.html?l=hi"; do python3 00-hq/site/tests/test_tap_sweep.py "http://127.0.0.1:8767/kalpa-labs/$p"; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with: { path: 04-extensions/site/_dist }

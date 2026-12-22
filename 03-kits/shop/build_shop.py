@@ -114,7 +114,7 @@ ul.ticks.sm li{margin:8px 0;font-size:15px}
 .badge{display:inline-block;font:600 12px/1 var(--f-mono);padding:4px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;margin-left:8px;vertical-align:middle}
 .CONFIRMED{color:var(--ok)}.EXPECTED{color:var(--warn)}.NOT_ANNOUNCED{color:var(--madder)}
 /* footer: help line, one row of links, the legal lines */
-footer{border-top:1px solid var(--rule);background:var(--panel);margin-top:32px;padding:24px 0 88px}  /* 88px: clear of the 64px Netlify badge (site-taps, 22 Dec 2026) */
+footer{border-top:1px solid var(--rule);background:var(--panel);margin-top:32px;padding:24px 0 96px}  /* 96px: clear of the 64px Netlify badge (site-taps, 22 Dec 2026) */
 footer .help{margin:0 0 8px;font-size:15px}
 .flinks{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 8px}
 .flinks a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:none}

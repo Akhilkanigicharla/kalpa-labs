@@ -54,7 +54,21 @@ sub-7B open models for tool calling (BFCL v4 high 80s), ahead of Gemma 4 E4B and
 approximate, so the PR's `local-model` CI job checks it ourselves: it must return a valid plan with every hosted key removed.
 About 2.5 GB, so it needs the A1 box; it cannot run on the 1 GB box. Text-only, so it loads faster than multimodal 4B models.
 
-## 5. Not done, and why
+## 5. Google and Telegram Serverless (Akhil, 22 Dec: "What about Google service" / "telegram serverless we can use that")
+- Google AI API (free tier): three models in the chain with separate quotas (Gemini 3.8 Flash, Gemma 4 31B, Gemini 3.5
+  Flash-Lite); names as used on our key by `runner.py` (PR 117 probe 18 Dec: Flash-Lite and Gemma 26B answered 200, Gemma
+  31B gave 503 "high demand" twice, so it is not first). Free-tier prompts may be used by Google to train, so the brain sends
+  only company facts (PR titles, counts), never customer data.
+- Google Cloud always-free e2-micro VM: "A Google Cloud billing account is required to access the Google Cloud Free Tier"
+  (docs.cloud.google.com/free/docs/free-cloud-features, stored copy 22 Dec 2026); not used (no-payment-method rule).
+- Telegram Serverless: read from `@tgcloud/cli` 0.3.0's own docs (npm, `src/templates/docs/tgcloud-sdk.md` and the
+  config schema): JavaScript handlers, `kv` (values up to 64 KB, ttl up to 30 days), `tasks` and cron `schedules` (UTC,
+  one run at a time), `fetch`, no npm packages, no timers; the CLI's run API is `POST https://cloud.telegram.org/app<id>/manage/run`
+  (`src/api/client.js` + `endpoints.js`). It cannot run models or hold our GitHub token, so it is the brain's Telegram
+  front (instant taps, `/status` while Oracle is down, a quiet-brain watchdog), not the brain. Price and quotas are not
+  published; access is by request in BotFather (PR 178 notes, 22 Dec 2026).
+
+## 6. Not done, and why
 - No support-inbox agent, no posting, no outreach: those reach customers or the public (Akhil's gates, CLAUDE.md rule 9).
 - No "marking PRs ready": GitHub's REST API cannot take a PR out of draft, and the brain gets no GraphQL; draft PRs are listed, not offered.
 - The A1 box is not created yet (C109), so the local model is optional until then.

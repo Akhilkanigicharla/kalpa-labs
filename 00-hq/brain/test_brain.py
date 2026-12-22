@@ -352,5 +352,83 @@ class MiscTests(unittest.TestCase):
         self.assertLess(len(text), 1200)
 
 
+class AgentTests(unittest.TestCase):
+    def tasks(self):
+        t = lambda owner, status, sc, world="b1": {"owner": owner, "status": status, "scores": {"accuracy": sc, "usefulness": sc},
+                                                    "updated": ago(days=1), "world": world, "id": f"{owner}-{status}"}
+        return ([t("Good", "done", 5)] * 4 + [t("Bad", "rejected", 3)] * 3 + [t("Bad", "done", 3)] * 2 + [t("New", "done", 5)]
+                + [{"owner": "Old", "status": "done", "scores": {"a": 5}, "updated": ago(days=40), "world": "hq"}])
+
+    def test_stars(self):
+        b, _, _ = make()
+        rows = {r["agent"]: r for r in b.scorecard(self.tasks())}
+        self.assertEqual(rows["Good"]["stars"], 5)
+        self.assertEqual(rows["Bad"]["stars"], 1)  # avg 3 x (1 - 3/5) = 1.2
+        self.assertTrue(rows["Bad"]["weak"])
+        self.assertIsNone(rows["New"]["stars"])  # one task: not rated yet
+        self.assertNotIn("Old", rows)  # older than the window
+
+    def test_check_and_money_push(self):
+        b, call, _ = make([("POST", r"/dispatches$", (204, {}))])
+        tasks = self.tasks() + [{"owner": "X", "status": "todo", "world": "b3", "created": ago(days=3), "id": "t1"}]
+        g = b.agent_check({"tasks": tasks})
+        self.assertEqual(g["money_todo"], 1)
+        self.assertEqual(g["stuck_todo"], {"b3": 1})
+        self.assertTrue(any("Bad" in w for w in g["weak"]))
+        self.assertIn("Needs help", b.agents_text())
+        with self.assertRaises(B.PolicyError):
+            b.gh.dispatch("agents.yml", inputs={"max": "50"})
+        self.assertEqual(b.gh.dispatch("agents.yml", inputs={"max": "3"})[0], 204)
+        self.assertEqual(call.calls[-1][2], {"ref": "main", "inputs": {"max": "3"}})
+
+
+class ServerlessTests(unittest.TestCase):
+    SHA = "e" * 40
+
+    def front(self, inbox, fail=False):
+        seen = []
+
+        def run(body):
+            seen.append(body)
+            if fail:
+                return 502, {"error": "down"}
+            return 200, {"ok": True, "result": {"result": {"inbox": inbox, "sent": len(body["args"]["outbox"])}, "log": []}}
+        tg = Fake([("POST", r"cloud\.telegram\.org/app12/manage/run", run)])
+        gh = [("GET", r"/pulls/7$", (200, {"state": "open", "head": {"sha": self.SHA}, "mergeable": True})),
+              ("GET", r"/check-runs", (200, {"check_runs": []})), ("PUT", r"/pulls/7/merge$", (200, {}))]
+        b, call, _ = make(gh, env={"TGCLOUD_TOKEN": "app12:secret", "BRAIN_BOT_TOKEN": ""}, tg=tg)
+        return b, call, seen
+
+    def test_tap_through_the_front(self):
+        b, call, seen = self.front([])
+        aid = b.ask_approval("merge", 7, self.SHA, "Merge PR 7?")
+        self.assertEqual(b.out_queue[0]["buttons"][0]["callback_data"], f"bk:y:{aid}")  # card goes out with buttons
+        b.sync()
+        self.assertEqual(seen[0]["args"]["outbox"][0]["text"], "Merge PR 7?")
+        self.assertEqual(seen[0]["ctx"]["initData"]["user"]["id"], int(OWNER))
+        self.assertIn("handlers/callback_query", seen[0]["sources"])
+        b2, call2, seen2 = self.front([{"key": "in:00000000000009", "type": "tap", "data": f"bk:y:{aid}"},
+                                       {"key": "in:00000000000010", "type": "cmd", "text": "/pause"}])
+        b2.st.d["approvals"] = b.st.d["approvals"]
+        b2.sync()
+        self.assertTrue(any(c[0] == "PUT" for c in call2.calls))  # merged on his Yes
+        self.assertTrue(b2.st.paused)
+        self.assertEqual(b2.st.d["tg_acks"], ["in:00000000000009", "in:00000000000010"])
+        self.assertTrue(any("Merged PR 7" in o["text"] for o in b2.out_queue))
+
+    def test_front_down_keeps_outbox(self):
+        b, _, _ = self.front([], fail=True)
+        b.say("hello")
+        with self.assertRaises(RuntimeError):
+            b.sync()
+        self.assertEqual([o["text"] for o in b.out_queue], ["hello"])
+
+    def test_bad_token_refused(self):
+        b, _, _ = self.front([])
+        b.tgc = "not-a-token"
+        with self.assertRaises(RuntimeError):
+            b.sync()
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=1)

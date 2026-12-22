@@ -2,12 +2,35 @@
   "_about": "Settings for the company brain (00-hq/brain/brain.py). Workflow lists are allowlists: anything not named here is refused by code. test_brain.py checks every name exists, can be started by hand, and is not a deploy/post/pay job unless it sits in gated_dispatch.",
   "repo": "Akhilkanigicharla/kalpa-labs",
   "branch": "main",
-  "schedule_ist": {"plan": "09:40", "report": "20:45"},
-  "every_min": {"heal": 15, "watch": 60},
+  "schedule_ist": {
+    "plan": "09:40",
+    "report": "20:45",
+    "agents": "09:30"
+  },
+  "every_min": {
+    "heal": 15,
+    "watch": 60
+  },
   "heal": {
-    "rerun_allow": ["agents.yml", "heartbeat.yml", "worlds-health.yml", "live-rooms.yml", "facts-audit.yml", "kit-links.yml",
-                    "kit-factcheck.yml", "smoke.yml", "lighthouse.yml", "research-desk.yml", "marketing-ml.yml", "notion-sync.yml",
-                    "quality.yml", "oracle-backup.yml", "n8n-watchdog.yml", "tab-lifeboat-store-status.yml", "site-perf.yml"],
+    "rerun_allow": [
+      "agents.yml",
+      "heartbeat.yml",
+      "worlds-health.yml",
+      "live-rooms.yml",
+      "facts-audit.yml",
+      "kit-links.yml",
+      "kit-factcheck.yml",
+      "smoke.yml",
+      "lighthouse.yml",
+      "research-desk.yml",
+      "marketing-ml.yml",
+      "notion-sync.yml",
+      "quality.yml",
+      "oracle-backup.yml",
+      "n8n-watchdog.yml",
+      "tab-lifeboat-store-status.yml",
+      "site-perf.yml"
+    ],
     "max_reruns_per_workflow_day": 2,
     "stuck_minutes": 150,
     "look_back_hours": 6
@@ -28,20 +51,126 @@
     "n8n-oracle-deploy.yml": "update n8n and the on-time timer on the Oracle server",
     "oracle-coder-deploy.yml": "update the night-shift coder on the Oracle server"
   },
-  "never_touch": ["deals-poster.yml", "promo-autopilot.yml", "job-alerts.yml", "exam-alerts.yml", "gold-bot-deploy.yml",
-                  "b7-bot.yml", "paper-trade.yml", "tab-lifeboat-store.yml", "extension-site.yml", "botbhai-schema.yml",
-                  "deals-cleanup.yml", "map-story-orders.yml", "db-backup.yml", "llm-router.yml", "cf-timer-deploy.yml"],
-  "limits": {"writes_per_day": 30, "llm_calls_per_day": 40, "asks_per_day": 12, "plans_per_day": 3, "approval_hours": 48},
+  "never_touch": [
+    "deals-poster.yml",
+    "promo-autopilot.yml",
+    "job-alerts.yml",
+    "exam-alerts.yml",
+    "gold-bot-deploy.yml",
+    "b7-bot.yml",
+    "paper-trade.yml",
+    "tab-lifeboat-store.yml",
+    "extension-site.yml",
+    "botbhai-schema.yml",
+    "deals-cleanup.yml",
+    "map-story-orders.yml",
+    "db-backup.yml",
+    "llm-router.yml",
+    "cf-timer-deploy.yml"
+  ],
+  "limits": {
+    "writes_per_day": 30,
+    "llm_calls_per_day": 40,
+    "asks_per_day": 12,
+    "plans_per_day": 3,
+    "approval_hours": 48
+  },
   "llm": {
-    "_why": "Best-first free chain for the planner (sources in 00-hq/research/company-brain-2026-12-22.md). Each provider is a different company, so one quota or outage never stops the brain; after the hosted pool, the local model on the Oracle ARM box (no quota), then plain rules.",
+    "_why": "Best-first free chain for the planner (sources in 00-hq/research/company-brain-2026-12-22.md). Each provider is a different company, so one quota or outage never stops the brain; after the hosted pool, the local model on the Oracle ARM box (no quota), then plain rules. Google's free API is used three ways (Gemini 3.8 Flash, Gemma 4 31B, Gemini 3.5 Flash-Lite), each with its own free quota.",
     "chain": [
-      {"key": "GROQ_API_KEY", "url": "https://api.groq.com/openai/v1/chat/completions", "model": "openai/gpt-oss-120b", "day_cap": 15},
-      {"key": "GEMINI_API_KEY", "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "model": "gemini-3.8-flash", "day_cap": 5},
-      {"key": "GROQ_API_KEY", "url": "https://api.groq.com/openai/v1/chat/completions", "model": "qwen/qwen3.8-27b", "day_cap": 10},
-      {"key": "SAMBANOVA_API_KEY", "url": "https://api.sambanova.ai/v1/chat/completions", "model": "gpt-oss-120b", "day_cap": 5},
-      {"key": "CLOUDFLARE_API_TOKEN", "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions", "model": "@cf/openai/gpt-oss-120b", "day_cap": 5},
-      {"key": "OPENROUTER_API_KEY", "url": "https://openrouter.ai/api/v1/chat/completions", "model": "nvidia/nemotron-3-ultra-550b-a55b:free", "day_cap": 3},
-      {"key": "KL_LOCAL_URL", "url": "{KL_LOCAL_URL}/v1/chat/completions", "model": "local", "day_cap": 200, "local": true}
+      {
+        "key": "GROQ_API_KEY",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "model": "openai/gpt-oss-120b",
+        "day_cap": 15
+      },
+      {
+        "key": "GEMINI_API_KEY",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "model": "gemini-3.8-flash",
+        "day_cap": 5
+      },
+      {
+        "key": "GEMINI_API_KEY",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "model": "gemma-4-31b-it",
+        "day_cap": 8
+      },
+      {
+        "key": "GEMINI_API_KEY",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "model": "gemini-3.5-flash-lite",
+        "day_cap": 8
+      },
+      {
+        "key": "GROQ_API_KEY",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "model": "qwen/qwen3.8-27b",
+        "day_cap": 10
+      },
+      {
+        "key": "SAMBANOVA_API_KEY",
+        "url": "https://api.sambanova.ai/v1/chat/completions",
+        "model": "gpt-oss-120b",
+        "day_cap": 5
+      },
+      {
+        "key": "CLOUDFLARE_API_TOKEN",
+        "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions",
+        "model": "@cf/openai/gpt-oss-120b",
+        "day_cap": 5
+      },
+      {
+        "key": "OPENROUTER_API_KEY",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+        "day_cap": 3
+      },
+      {
+        "key": "KL_LOCAL_URL",
+        "url": "{KL_LOCAL_URL}/v1/chat/completions",
+        "model": "local",
+        "day_cap": 200,
+        "local": true
+      }
     ]
+  },
+  "dispatch_inputs": {
+    "agents.yml": {
+      "max": [
+        "2",
+        "3",
+        "4"
+      ]
+    }
+  },
+  "agents": {
+    "days": 14,
+    "min_tasks": 3,
+    "weak_stars": 2,
+    "weak_reject": 0.4,
+    "stuck_todo_hours": 48,
+    "money_worlds": [
+      "b1",
+      "b2",
+      "b3",
+      "b4",
+      "b5",
+      "b8"
+    ],
+    "world_value": {
+      "b1": 5,
+      "b3": 5,
+      "b2": 3,
+      "b4": 3,
+      "b8": 3,
+      "b5": 3,
+      "b6": 2,
+      "hq": 1,
+      "legal": 1,
+      "advisory": 1,
+      "marketing": 2,
+      "b7": 0
+    }
   }
 }

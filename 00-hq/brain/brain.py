@@ -38,6 +38,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 IST = timezone(timedelta(hours=5, minutes=30))
 API = "https://api.github.com"
 TG = "https://api.telegram.org"
+TGC = "https://cloud.telegram.org"  # Telegram Serverless management API (as @tgcloud/cli 0.3.0 calls it)
+SERVERLESS = os.path.join(HERE, "serverless", "tgcloud")
 UA = "kalpa-brain/1.0"
 MONEY_WORDS = re.compile(r"\b(switch|orders?|price|checkout|sale|sales|pay|payments?|launch|buy|kit|kits|razorpay|paypal|"
                          r"store|revenue|refund promise|live)\b", re.I)
@@ -198,6 +200,10 @@ class Policy:
                 raise PolicyError(f"{workflow} may not be started")
             if (body or {}).get("ref") != self.cfg["branch"]:
                 raise PolicyError("dispatch only on the main branch")
+            allowed = self.cfg.get("dispatch_inputs", {}).get(workflow, {})
+            for k, v in ((body or {}).get("inputs") or {}).items():
+                if str(v) not in allowed.get(k, []):
+                    raise PolicyError(f"{workflow}: input {k}={v} is not allowed")
         if kind == "merge":
             pr = int(rx.match(path).group(1))
             self._approved(approval, "merge", pr)
@@ -276,9 +282,10 @@ class GitHub:
     def cancel(self, run):
         return self.write("cancel", "POST", f"/repos/{self.r}/actions/runs/{int(run['id'])}/cancel", workflow=wf_name(run))
 
-    def dispatch(self, workflow, approval=None):
+    def dispatch(self, workflow, approval=None, inputs=None):
+        body = {"ref": self.cfg["branch"], **({"inputs": inputs} if inputs else {})}
         return self.write("dispatch", "POST", f"/repos/{self.r}/actions/workflows/{workflow}/dispatches",
-                          body={"ref": self.cfg["branch"]}, workflow=workflow, approval=approval)
+                          body=body, workflow=workflow, approval=approval)
 
     def merge(self, pr, sha, approval):
         return self.write("merge", "PUT", f"/repos/{self.r}/pulls/{int(pr)}/merge",
@@ -368,7 +375,8 @@ class Brain:
         self.owner = str(cfg.get("owner_id") or "")
         self.bot = env.get("BRAIN_BOT_TOKEN", "")
         self.send_bot = self.bot or env.get("TELEGRAM_BOT_TOKEN", "")
-        self.outbox = []
+        self.tgc = env.get("TGCLOUD_TOKEN", "")  # Telegram Serverless front: taps and sends go through endpoints/sync
+        self.outbox, self.out_queue = [], []
 
     # ---------- Telegram: only Akhil's private chat
     def tg(self, method, **params):
@@ -394,6 +402,9 @@ class Brain:
         if not self.owner.isdigit():  # a channel or group id starts with "-": never post there
             print("refusing to send: owner id is not a private chat", file=sys.stderr)
             return None
+        if self.tgc and not self.dry:  # sent by the serverless front at the next sync (within a minute)
+            self.out_queue.append({"text": text[:4000], "buttons": buttons or []})
+            return {"queued": True}
         params = {"chat_id": self.owner, "text": text[:4000], "disable_web_page_preview": True}
         if buttons and self.bot:
             params["reply_markup"] = {"inline_keyboard": [buttons]}
@@ -421,7 +432,7 @@ class Brain:
             snap["received"] = rows
         except Exception:
             snap["received"] = []
-        queues = {}
+        queues, tasks = {}, []
         for w in ("hq", "b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "legal", "advisory", "marketing"):
             try:
                 d = json.loads(self.gh.file(f"00-hq/tasks/{w}.json"))
@@ -430,10 +441,12 @@ class Brain:
                 for t in q:
                     if isinstance(t, dict):
                         c[t.get("status", "?")] = c.get(t.get("status", "?"), 0) + 1
+                        tasks.append({k: t.get(k) for k in ("id", "owner", "status", "scores", "updated", "created",
+                                                            "title", "priority", "recurring")} | {"world": w})
                 queues[w] = c
             except Exception:
                 continue
-        snap["queues"] = queues
+        snap["queues"], snap["tasks"] = queues, tasks
         return snap
 
     def revenue(self, snap):
@@ -508,6 +521,79 @@ class Brain:
             self.st.log("error", what=label, why=f"{type(e).__name__} {str(e)[:120]}")
         return False
 
+    # ---------- agents: check every agent's work (judge scores + review gate outcomes), push them onto money work
+    def scorecard(self, tasks):
+        """Per agent, last N days: tasks done / waiting review / rejected, average judge score (1-5, the Vigil rubric each
+        draft gets) and stars = round(average score x (1 - rejection rate)), 1-5. Fewer than min_tasks: no stars yet."""
+        a = self.cfg["agents"]
+        since = now_utc() - timedelta(days=a["days"])
+        per = {}
+        for t in tasks:
+            when = parse_ts(t.get("updated") or t.get("created") or "")
+            if not when or when < since:
+                continue
+            p = per.setdefault(t.get("owner") or "?", {"done": 0, "review": 0, "rejected": 0, "todo": 0, "s": [], "worlds": set()})
+            if t.get("status") in p:
+                p[t["status"]] += 1
+            vals = [v for v in (t.get("scores") or {}).values() if isinstance(v, (int, float))]
+            if vals:
+                p["s"].append(sum(vals) / len(vals))
+            p["worlds"].add(t.get("world"))
+        rows = []
+        for owner, p in per.items():
+            n = p["done"] + p["review"] + p["rejected"]
+            avg = sum(p["s"]) / len(p["s"]) if p["s"] else None
+            rej = p["rejected"] / n if n else 0
+            stars = max(1, min(5, round(avg * (1 - rej)))) if (n >= a["min_tasks"] and avg is not None) else None
+            weak = stars is not None and (stars <= a["weak_stars"] or (n >= 5 and rej >= a["weak_reject"]))
+            rows.append({"agent": owner, "n": n, "done": p["done"], "review": p["review"], "rejected": p["rejected"],
+                         "avg": round(avg, 2) if avg is not None else None, "reject_rate": round(rej, 2), "stars": stars,
+                         "weak": weak, "worlds": sorted(w for w in p["worlds"] if w)})
+        return sorted(rows, key=lambda r: (r["stars"] is None, -(r["stars"] or 0), -r["n"]))
+
+    def agent_check(self, snap=None):
+        snap = snap or self.read_files()
+        tasks = snap.get("tasks") or []
+        a = self.cfg["agents"]
+        card = self.scorecard(tasks)
+        old = now_utc() - timedelta(hours=a["stuck_todo_hours"])
+        stuck = {}
+        for t in tasks:
+            c = parse_ts(t.get("created") or "")
+            if t.get("status") == "todo" and c and c < old:
+                stuck[t["world"]] = stuck.get(t["world"], 0) + 1
+        money_todo = sum(1 for t in tasks if t.get("status") == "todo" and t["world"] in a["money_worlds"])
+        wv = a["world_value"]
+        review_money = sorted((t for t in tasks if t.get("status") == "review" and wv.get(t["world"], 1) >= 3),
+                              key=lambda t: (-wv.get(t["world"], 1), t.get("updated") or ""))
+        rated = [r for r in card if r["stars"]]
+        self.st.d["agents"] = {
+            "at": iso(now_utc()), "rated": len(rated), "active": len(card),
+            "avg_stars": round(sum(r["stars"] for r in rated) / len(rated), 1) if rated else None,
+            "top": [f"{r['agent']} {'★' * r['stars']}" for r in rated[:3]],
+            "weak": [f"{r['agent']} {'★' * r['stars']} ({r['rejected']} of {r['n']} rejected)" for r in rated if r["weak"]][:6],
+            "stuck_todo": stuck, "money_todo": money_todo,
+            "money_review": [f"{t['world']}: {clean_line(t.get('title'), 70)}" for t in review_money[:5]],
+            "money_review_count": len(review_money)}
+        self.st.d["last"]["agents"] = iso(now_utc())
+        return self.st.d["agents"]
+
+    def agents_text(self):
+        g = self.st.d.get("agents") or {}
+        if not g:
+            return "No agent check yet."
+        lines = [f"🤖 Agents, last {self.cfg['agents']['days']} days: {g['active']} active, {g['rated']} rated, average "
+                 f"{g['avg_stars'] or '-'}★ (judge score × share not rejected)."]
+        if g["top"]:
+            lines.append("Best: " + ", ".join(g["top"]))
+        if g["weak"]:
+            lines.append("Needs help: " + "; ".join(g["weak"]))
+        if g["stuck_todo"]:
+            lines.append("Waiting over 2 days to start: " + ", ".join(f"{w} {n}" for w, n in sorted(g["stuck_todo"].items())))
+        if g["money_review_count"]:
+            lines.append(f"Money-world drafts waiting for review: {g['money_review_count']}. First: " + g["money_review"][0])
+        return "\n".join(lines)
+
     # ---------- watch: blockers + approval cards
     def blockers(self, snap, prs, runs_latest):
         out = []
@@ -529,6 +615,11 @@ class Brain:
                      if v.get("auto") in ("gate", "manual")]
             out.append({"id": f"stream:{s.get('id')}", "text": f"{clean_line(s.get('name'), 50)} takes no money (page {s.get('page')})"
                         + (f"; waits on {'; '.join(gates[:2])}" if gates else ""), "score": 45})
+        g = self.st.d.get("agents") or {}
+        if g.get("weak"):
+            out.append({"id": "agents:weak", "text": "weak agents: " + "; ".join(g["weak"][:3]), "score": 30})
+        if g.get("money_todo"):
+            out.append({"id": "agents:money-todo", "text": f"{g['money_todo']} money-world agent tasks wait to be worked", "score": 35})
         for w, c in (snap.get("queues") or {}).items():
             if c.get("review", 0) >= 15:
                 out.append({"id": f"queue:{w}", "text": f"{w} queue: {c['review']} agent drafts wait for review", "score": 20})
@@ -567,7 +658,7 @@ class Brain:
         hours = self.cfg["limits"]["approval_hours"]
         self.st.d["approvals"][aid] = {"kind": kind, "target": target, "sha": sha, "status": "waiting",
                                        "created": iso(now_utc()), "expires": iso(now_utc() + timedelta(hours=hours))}
-        if not self.bot:
+        if not self.bot and not self.tgc:
             self.say(text + "\n(To approve this from Telegram the brain needs its own bot: BRAIN_BOT_TOKEN.)")
             return aid
         self.say(text, buttons=[{"text": "✅ Yes", "callback_data": f"bk:y:{aid}"}, {"text": "⏭ Skip", "callback_data": f"bk:n:{aid}"}])
@@ -586,6 +677,7 @@ class Brain:
             except Exception:
                 pass
         self.offer_merges(prs)
+        self.agent_check(snap)
         b = self.blockers(snap, prs, runs_latest)
         self.st.d["blockers"] = b[:15]
         self.st.d["money_now"] = self.revenue(snap)
@@ -613,6 +705,7 @@ class Brain:
                 f"₹{money.get('received_total_inr', 0):.0f}, checkout records readable: {money.get('sales_ok')}\n"
                 f"Blockers (id: what):\n{lines or '- none'}\n"
                 f"Menu (workflow: what it does):\n{menu}\n"
+                f"Agents: {json.dumps({k: (self.st.d.get('agents') or {}).get(k) for k in ('avg_stars', 'weak', 'money_todo', 'money_review_count')}, ensure_ascii=False)[:600]}\n"
                 f"Already green today: {', '.join(green_today) or 'none'}\n"
                 f"Yesterday's picks: {json.dumps(last.get('run', []))[:300]}")
         return [{"role": "system", "content": system}, {"role": "user", "content": user}]
@@ -654,9 +747,13 @@ class Brain:
         if not plan or (not plan["top"] and blockers):
             plan, model = self.rule_plan(blockers, runs_latest), "rules"
         plan["model"], plan["at"] = model or "rules", iso(now_utc())
+        g = self.st.d.get("agents") or {}
+        if g.get("money_todo") and len(plan["run"]) < 3 and "agents.yml" not in [r["workflow"] for r in plan["run"]]:
+            plan["run"].append({"workflow": "agents.yml", "why": f"{g['money_todo']} money-world tasks waiting: an extra agents run"})
         started = []
         for r in plan["run"]:
-            if self._try(lambda: self.gh.dispatch(r["workflow"]), f"started {r['workflow']}", started):
+            extra = {"max": "3"} if r["workflow"] == "agents.yml" and g.get("money_todo") else None
+            if self._try(lambda: self.gh.dispatch(r["workflow"], inputs=extra), f"started {r['workflow']}", started):
                 r["started"] = True
         self.st.bump("plans")
         self.st.d["plan"] = plan
@@ -684,6 +781,10 @@ class Brain:
             lines.append("Still red: " + ", ".join(sorted(self.st.d["needs_akhil"]))[:300])
         if waiting:
             lines.append(f"Waiting for your tap: {len(waiting)} card(s).")
+        g = self.st.d.get("agents") or {}
+        if g:
+            lines.append(f"Agents: average {g.get('avg_stars') or '-'}★ over {g.get('rated', 0)} rated"
+                         + (f"; needs help: {', '.join(x.split(' ')[0] for x in g['weak'][:4])}" if g.get("weak") else "") + ".")
         top = (self.st.d.get("plan") or {}).get("top") or []
         if top:
             lines.append("Top blocker: " + top[0]["why"])
@@ -733,6 +834,9 @@ class Brain:
                 note = self.execute(a)
         elif a and a["status"] == "waiting":
             a["status"] = "expired"
+        if not cq.get("id"):  # came through the serverless front, which already answered the tap
+            self.say(f"☑ {note}")
+            return
         self.tg("answerCallbackQuery", callback_query_id=cq["id"], text=note[:190])
         msg = cq.get("message") or {}
         if msg.get("message_id"):
@@ -784,9 +888,9 @@ class Brain:
         elif cmd == "/status":
             self.say(self.report_text())
         elif cmd == "/queue":
-            w = [f"{k}: {v['kind']} {v['target']}" for k, v in self.st.d["approvals"].items() if v["status"] == "waiting"]
-            b = [x["text"] for x in (self.st.d.get("blockers") or [])[:6]]
-            self.say("Waiting for your tap:\n" + ("\n".join(w) or "nothing") + "\n\nBlockers:\n" + ("\n".join(b) or "none"))
+            self.say(self.queue_text())
+        elif cmd == "/agents":
+            self.say(self.agents_text())
         elif cmd == "/plan":
             self.plan(force=True)
         elif cmd == "/ask" and rest:
@@ -803,7 +907,64 @@ class Brain:
                 self.say(f"{clean_line(w, 60)} is not one I may start. Allowed: " + ", ".join(list(self.cfg["dispatch_allow"]) + list(self.cfg["gated_dispatch"])))
         else:
             self.say("I'm Kalpa's brain. /status day note · /queue what waits for you · /plan rank today's money blockers · "
-                     "/ask <question> · /run <workflow> · /pause · /resume. I never pay, post, sign or deploy without your Yes.")
+                     "/agents scores of every agent · /ask <question> · /run <workflow> · /pause · /resume. I never pay, post, sign or deploy without your Yes.")
+
+    def queue_text(self):
+        w = [f"{v['kind']} {v['target']}" for v in self.st.d["approvals"].values()
+             if v["status"] == "waiting" and parse_ts(v["expires"]) > now_utc()]
+        b = [x["text"] for x in (self.st.d.get("blockers") or [])[:6]]
+        return "Waiting for your tap:\n" + ("\n".join(w) or "nothing") + "\n\nBlockers:\n" + ("\n".join(b) or "none")
+
+    # ---------- Telegram Serverless front (optional; TGCLOUD_TOKEN)
+    def tgcloud_run(self, module, args):
+        """Runs one front module on Telegram's platform, as `npx tgcloud run` does (@tgcloud/cli 0.3.0: POST
+        /app<id>/manage/run with the CLI access token, sources sent along). ctx.initData.user is Akhil."""
+        tok = self.tgc
+        app = tok.split(":", 1)[0]
+        if not re.fullmatch(r"app\d+", app) or tok.count(":") != 1 or not self.owner:
+            raise RuntimeError("TGCLOUD_TOKEN not in the app<id>:<secret> form, or CEO_CHAT_ID missing")
+        sources = {}
+        for root, _, files in os.walk(SERVERLESS):
+            for f in sorted(files):
+                if f.endswith(".js"):
+                    path = os.path.join(root, f)
+                    with open(path, encoding="utf-8") as fh:
+                        sources[os.path.relpath(path, SERVERLESS)[:-3].replace(os.sep, "/")] = fh.read()
+        st, out = self.tg_call("POST", f"{TGC}/{app}/manage/run", {"Authorization": f"Bearer {tok}"},
+                               body={"module": module, "sources": sources, "args": args,
+                                     "ctx": {"initData": {"user": {"id": int(self.owner)}}}}, timeout=60)
+        if st != 200 or not isinstance(out, dict) or not out.get("ok", False):
+            raise RuntimeError(f"Telegram Serverless {module}: HTTP {st}")
+        res = out.get("result") or {}
+        return res.get("result") if isinstance(res, dict) and "result" in res else res
+
+    def sync(self):
+        """Every minute: hand the front what to send and the latest /status, take what Akhil sent, ack what is done."""
+        out, self.out_queue = self.out_queue[:20], self.out_queue[20:]
+        acks = self.st.d.setdefault("tg_acks", [])
+        snap = {"status": self.report_text(), "queue": self.queue_text(), "at": int(time.time())}
+        try:
+            res = self.tgcloud_run("endpoints/sync", {"ack": acks[:200], "outbox": out, "snapshot": snap}) or {}
+        except Exception:
+            self.out_queue = out + self.out_queue  # nothing was lost: try again next minute
+            raise
+        self.st.d["tg_acks"] = []
+        boss = {"id": int(self.owner)}
+        for item in (res.get("inbox") or [])[:200]:
+            key = str(item.get("key", ""))
+            if not key.startswith("in:"):
+                continue
+            try:
+                if item.get("type") == "tap":
+                    self.on_tap({"id": None, "from": boss, "data": item.get("data", ""), "message": {}})
+                elif item.get("type") == "cmd":
+                    self.on_message({"from": boss, "chat": {"id": boss["id"]}, "text": item.get("text", "")})
+            except Exception as e:
+                self.st.log("error", what="serverless item", why=f"{type(e).__name__} {str(e)[:120]}")
+            self.st.d["tg_acks"].append(key)
+        self.st.d["last"]["sync"] = iso(now_utc())
+        self.st.save()
+        return len(res.get("inbox") or [])
 
     def answer(self, question):
         if self.st.today("asks") >= self.cfg["limits"]["asks_per_day"]:
@@ -832,7 +993,8 @@ class Brain:
 
     def tick(self, force=False):
         did = {}
-        for job, fn in (("heal", self.heal), ("watch", self.watch), ("plan", self.plan), ("report", self.report)):
+        for job, fn in (("heal", self.heal), ("watch", self.watch), ("agents", self.agent_check), ("plan", self.plan),
+                        ("report", self.report)):
             if force or self.due(job):
                 try:
                     did[job] = fn()
@@ -883,7 +1045,10 @@ def main(argv):
         while True:
             try:
                 b.tick()
-                if b.bot:
+                if b.tgc:
+                    b.sync()
+                    time.sleep(60)
+                elif b.bot:
                     b.poll(timeout=50)
                 else:
                     time.sleep(60)

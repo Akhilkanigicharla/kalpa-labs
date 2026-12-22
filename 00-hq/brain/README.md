@@ -14,9 +14,29 @@ Claude usage and even with every free quota used up.
 |---|---|---|
 | Heal | every 15 min | newest failed run of a safe workflow on `main` (list in `config.json`): re-runs the failed jobs once, at most 2 a day per workflow; a run stuck over 150 min is cancelled and re-run; still red → on Akhil's list |
 | Watch | hourly | reads open PRs (mergeable? checks green?), red workflows, `money.json` / `money-loop.json` (which streams take money and what each waits on), agent queues; a PR that is not a draft, merges cleanly and has no red or running check gets a **Merge / Skip** card |
-| Plan | 09:40 | the planner model ranks today's top 3 money blockers (only ids code found) and picks up to 3 jobs from the menu (`dispatch_allow`); code drops anything else; rules decide if no model answers |
+| Agents | hourly + 09:30 | checks every agent's work in the task queues (last 14 days): stars 1-5 = the judge's rubric score × the share not rejected (fewer than 3 tasks: not rated yet); flags agents at 2★ or below or with 40%+ rejected, money-world tasks waiting, tasks not started for 2 days, money-world drafts waiting for review; `/agents` shows it |
+| Plan | 09:40 | the planner model ranks today's top 3 money blockers (only ids code found) and picks up to 3 jobs from the menu (`dispatch_allow`); code drops anything else; rules decide if no model answers; when money-world agent tasks are waiting it starts an extra agents run (3 tasks per world) so the agents work on what can earn first |
 | Report | 20:45 | one short note: sales 7/30 days, money received, what it fixed, what is still red, cards waiting |
-| Chat | always | its own Telegram bot: `/status` `/queue` `/plan` `/ask <question>` `/run <workflow>` `/pause` `/resume`; only Akhil's user id counts |
+| Chat | always | its own Telegram bot: `/status` `/queue` `/agents` `/plan` `/ask <question>` `/run <workflow>` `/pause` `/resume`; only Akhil's user id counts |
+
+**First day on real data (dry run, 22 Dec 23:35 IST):** 43 agents active, 28 rated, average 3.1★; needs help: Deals ★
+(10 of 12 rejected), Oracle ★ (6 of 8), Guard ★★ (7 of 13), Pixel ★★ (5 of 10), Sutra ★★★ (8 of 20); 3 money-world tasks
+waiting and 59 money-world drafts waiting for review; 0 sales; 1 failed smoke run to re-run; 3 red workflows.
+
+## Telegram Serverless front (optional, Akhil 22 Dec: "what about telegram serverless we can use that also")
+With `TGCLOUD_BRAIN_TOKEN` saved, the brain's bot runs a small front on Telegram's own hosting (`serverless/tgcloud/`):
+his taps and commands are answered the moment he sends them and kept for 30 days, `/status` and `/queue` answer from the
+brain's last snapshot even while the Oracle server is down, and a watchdog every 30 minutes tells him once if the brain has
+not checked in for 45 minutes (and once when it is back). The brain on Oracle syncs with it every minute (sends its cards
+and notes through it, takes his taps). Models and GitHub work stay on Oracle: the Serverless runtime has no packages and no
+secrets store. Telegram gives Serverless access by request in BotFather for now and publishes no price or quota yet
+(checked 22 Dec 2026, see PR 178's notes), so the plain bot (`BRAIN_BOT_TOKEN`) stays the default.
+
+## Google's free services
+Google's free AI API is used three ways in the model chain (Gemini 3.8 Flash, Gemma 4 31B, Gemini 3.5 Flash-Lite), each
+with its own free quota, so Groq running out never stops the brain. Google Cloud's always-free VM is not used: Google says
+"A Google Cloud billing account is required to access the Google Cloud Free Tier" (docs.cloud.google.com/free, read 22 Dec
+2026), and Kalpa only uses tiers with no payment method.
 
 It does not replace what already runs: the Oracle timer still starts jobs on time, `oracle-backup.yml` still starts what the
 timer missed, `ceo-autopilot.yml` still assigns the daily money tasks, `worlds-health` still checks pages. The brain sits
@@ -41,7 +61,7 @@ above them: it fixes failed runs, connects the money facts to the open decisions
 | Order | Model | Free limit (checked 22 Dec 2026) | Why |
 |---|---|---|---|
 | 1 | Groq `openai/gpt-oss-120b` | 100 requests + 200K tokens a day per model, 8K tokens/min | strongest free reasoning model with JSON output that answers on our key; fast |
-| 2 | Gemini `gemini-3.8-flash` | about 20 a day (Google publishes no number) | different company, so a Groq outage does not stop it |
+| 2 | Google Gemini `gemini-3.8-flash`, then Gemma 4 31B, then Gemini 3.5 Flash-Lite | about 20 a day for Flash; Gemma and Flash-Lite much more (Google publishes no number) | another company, so a Groq outage does not stop it |
 | 3 | Groq `qwen/qwen3.8-27b` | same as 1, own quota | Chinese open model, separate daily quota |
 | 4 | SambaNova `gpt-oss-120b` | 20 a day | needs `SAMBANOVA_API_KEY` (free, no card) |
 | 5 | Cloudflare `@cf/openai/gpt-oss-120b` | 10,000 neurons a day | needs `CLOUDFLARE_API_TOKEN` + account id |
@@ -52,7 +72,7 @@ The brain uses about 2-6 model calls a day, so the agent team's quotas are barel
 
 ## Files
 `brain.py` (service, standard library only) · `config.json` (allowlists, schedule, limits, model chain) · `test_brain.py`
-(33 offline tests) · `kalpa-brain.service` (systemd: own user, 150 MB cap, read-only system, token via `LoadCredential`) ·
+(38 offline tests) · `serverless/` (Telegram Serverless front + 6 node tests) · `kalpa-brain.service` (systemd: own user, 150 MB cap, read-only system, token via `LoadCredential`) ·
 `install.sh` · `local_model.sh` · workflow `.github/workflows/brain.yml`.
 
 ## Switch it on (Akhil, laptop, about 10 minutes)
@@ -66,6 +86,10 @@ The brain uses about 2-6 model calls a day, so the agent team's quotas are barel
 Merge cards need the GitHub token on the server (`GH_DISPATCH_TOKEN`) to have **Contents: Read and write** and **Pull
 requests: Read and write** as well as Actions (the same change the night-shift coder is waiting for). Until then a Yes tap
 answers "GitHub refused the merge" and nothing changes; healing and starting jobs only need Actions.
+
+Instead of steps 1-3, if BotFather offers **Serverless** for the bot: turn it on, copy **Serverless → CLI Access →
+Access token** into the secret `TGCLOUD_BRAIN_TOKEN`, press Start in the bot, then merge. Taps then answer at once even when
+the Oracle server is down.
 
 Without step 1-2 it still runs, sends its notes through the existing Kalpa bot, but cannot take taps (no Merge cards).
 Optional, for more free model room: `SAMBANOVA_API_KEY`, `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`.

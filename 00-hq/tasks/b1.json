@@ -86,12 +86,24 @@
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/docs/BLUEPRINT.md"
   ],
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
-  "updated": "2026-12-22T14:01:07Z",
+  "updated": "2026-12-22T16:50:53Z",
   "output": "00-hq/knowledge/K005.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 4
+  },
+  "tries": 1,
+  "reviewed": "2026-12-22T16:53:10Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents specific pricing (₹2,999, ₹1,499, etc.) and file paths that are not present in the provided context, violating the rule against inventing facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K025",
@@ -158,7 +170,7 @@
   "context_chars": 38000,
   "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T14:01:54Z",
+  "updated": "2026-12-22T17:20:34Z",
   "tries": 1,
   "output": "00-hq/knowledge/K037.md",
   "editor_fix": 1,
@@ -923,7 +935,7 @@
   "world": "b1",
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-06T09:30:00Z",
   "context_chars": 6000,
   "min_items": 4,
@@ -931,7 +943,10 @@
   "details": "For each of the 4 data types give: retention period on the Free plan, whether a user can delete it and how, and two source URLs (Netlify's own docs page first, then a second source). Write 'unverified' where the docs do not say. Markdown table, 4 rows.",
   "updated": "2026-12-06T00:46:29Z",
   "tries": 2,
-  "output": "00-hq/knowledge/K237.md"
+  "output": "00-hq/knowledge/K237.md",
+  "reviewed": "2026-12-22T14:50:16Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): Meets the task requirements, correctly marks unknown data as UNVERIFIED and provides two sources per row.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K238",
@@ -986,10 +1001,13 @@
   "context_chars": 12000,
   "min_items": 5,
   "tries": 1,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-06T02:20:00Z",
   "output": "00-hq/knowledge/K242.md",
-  "updated": "2026-12-06T02:58:53Z"
+  "updated": "2026-12-06T02:58:53Z",
+  "reviewed": "2026-12-22T14:58:59Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft accurately lists the required facts, cites the provided license file and official SIL source, and correctly marks the independent source as UNVERIFIED without adding any invented details.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K247",
@@ -1003,11 +1021,14 @@
   ],
   "context_chars": 12000,
   "min_items": 4,
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T07:30:00Z",
   "output": "00-hq/knowledge/K247.md",
   "updated": "2026-12-06T08:49:43Z",
-  "tries": 2
+  "tries": 2,
+  "reviewed": "2026-12-22T15:23:28Z",
+  "review_note": "free editor (openai/gpt-oss-120b): Missing required source URLs for each fact, making the draft incomplete.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K269",
@@ -1047,7 +1068,7 @@
  {
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-08T00:00:00Z",
   "context_chars": 4000,
   "read": [
@@ -1060,14 +1081,17 @@
   "title": "A349 prep: one-year retention notice text (English + Telugu)",
   "details": "For A349 (BotBhai keeps messages and logs for 365 days, DPDP Rule 8(3)): write the customer privacy-notice paragraph about how long chats, booking records and logs are kept (one year after last contact, then deleted unless the person is a paying customer), in plain English and in Telugu script, max 80 words each. Then list 5 questions the lawyer (C23) should answer about this paragraph. No prices, no provider claims, no legal advice presented as fact.",
   "min_items": 5,
-  "output": "00-hq/knowledge/K273.md"
+  "output": "00-hq/knowledge/K273.md",
+  "reviewed": "2026-12-22T15:23:28Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft meets the word limit, provides English and Telugu notices with UNVERIFIED tags, and includes five lawyer questions without invented facts or disallowed content.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K275",
   "world": "b1",
   "priority": "P2",
   "owner": "Research",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-08T00:00:00Z",
   "context_chars": 4000,
   "read": [
@@ -1078,7 +1102,10 @@
   "min_items": 6,
   "output": "00-hq/knowledge/K275.md",
   "updated": "2026-12-07T23:11:37Z",
-  "tries": 2
+  "tries": 2,
+  "reviewed": "2026-12-22T15:23:28Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft provides no actual information and marks every item unverified, needing real data from the repository.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -1321,7 +1348,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-09T05:30:00Z",
   "context_chars": 20000,
   "id": "K312",
@@ -1334,18 +1361,21 @@
   ],
   "output": "00-hq/knowledge/K312.md",
   "min_items": 20,
-  "updated": "2026-12-09T06:56:07Z"
+  "updated": "2026-12-09T06:56:07Z",
+  "reviewed": "2026-12-22T17:22:49Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft assumes all strings are covered without marking any UNVERIFIED entries, which may miss or misrepresent strings not seen in the repository.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "b1",
   "priority": "P1",
-  "status": "review",
+  "status": "todo",
   "created": "2026-12-09T09:00:00Z",
   "context_chars": 20000,
   "id": "K313",
   "owner": "Kavi",
   "title": "A134 follow-up: review the Telugu words in the BotBhai owner app",
-  "details": "Read every Telugu string in web/ownerapp.js, core/daysummary.js, core/functions/push.js (WORDS), the data-te attributes in web/dashboard.html and web/inbox.html, and the T(...) Telugu in web/dashboard.js and web/inbox.js. For each one: the current Telugu, whether a Hyderabad salon owner would read it as natural at a glance (yes/no), and a simpler Telugu-script version if no. Keep meaning identical; keep numbers and the words BotBhai, WhatsApp, Google, Instagram, Excel, Share, Add to Home Screen, Kalpa in English. The push alert title must stay under 60 characters. Do not add new strings.",
+  "details": "Read every Telugu string in web/ownerapp.js, core/daysummary.js, core/functions/push.js (WORDS), the data-te attributes in web/dashboard.html and web/inbox.html, and the T(...) Telugu in web/dashboard.js and web/inbox.js. For each one: the current Telugu, whether a Hyderabad salon owner would read it as natural at a glance (yes/no), and a simpler Telugu-script version if no. Keep meaning identical; keep numbers and the words BotBhai, WhatsApp, Google, Instagram, Excel, Share, Add to Home Screen, Kalpa in English. The push alert title must stay under 60 characters. Do not add new strings.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft adds unnecessary language columns and likely omits some Telugu strings from the listed files, so it needs correction to match the exact task requirements.",
   "read": [
    "01-botbhai/botbhai/web/ownerapp.js",
    "01-botbhai/botbhai/core/daysummary.js",
@@ -1355,8 +1385,10 @@
   ],
   "output": "00-hq/knowledge/K313.md",
   "min_items": 25,
-  "updated": "2026-12-09T06:14:25Z",
-  "tries": 2
+  "updated": "2026-12-22T17:22:19Z",
+  "tries": 2,
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "world": "b1",
@@ -1670,7 +1702,7 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 01-botbhai",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "review",
+  "status": "done",
   "read": [
    "01-botbhai/design/ux-check.md",
    "01-botbhai/README.md"
@@ -1687,7 +1719,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b1-enhance-20261217.md"
+  "output": "00-hq/knowledge/R-b1-enhance-20261217.md",
+  "reviewed": "2026-12-22T14:50:16Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft provides three clear, grounded customer-visible improvements for a 390 px phone with testing steps and translations in all five required languages.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-post-20261218",
@@ -1816,7 +1851,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 01-botbhai (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "01-botbhai/design/eng-check.md",
    "01-botbhai/README.md"
@@ -1835,7 +1870,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b1-security-20261221.md"
+  "output": "00-hq/knowledge/R-b1-security-20261221.md",
+  "reviewed": "2026-12-22T14:50:16Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents specific file names (flow.js, telegram.js, reminders.js) and row numbers that are not provided in the context, violating the rule to mark unseen facts as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-outreach-20261221",
@@ -2019,8 +2057,8 @@
   "owner": "Kavi",
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "BotBhai weekly objection handling",
-  "details": "Produce 5 common salon owner objections (price, trust, tech skill, time, ROI) with concise, honest replies grounded in the product's current capabilities and pricing. This equips Akhil for live responses once outreach gets replies. Base replies on OFFER.md and DEPTH.md realities. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "details": "Produce 5 common salon owner objections (price, trust, tech skill, time, ROI) with concise, honest replies grounded in the product's current capabilities and pricing. This equips Akhil for live responses once outreach gets replies. Base replies on OFFER.md and DEPTH.md realities. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): free editor (qwen/qwen3.8-27b): The draft cites specific dates (e.g., \"30 Oct 2026\", \"12 Dec 2026\") and a specific approval date (\"11 Nov 2026\") that are not present in the provided context, violating the rule against inventing dates.",
+  "status": "todo",
   "read": [
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/docs/DEPTH.md",
@@ -2029,7 +2067,7 @@
   ],
   "created": "2026-12-22T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-22T03:53:10Z",
+  "updated": "2026-12-22T14:58:59Z",
   "kind": "review",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "qwen/qwen3.8-27b",
@@ -2039,6 +2077,7 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/CEO-b1-20261222-2.md"
+  "output": "00-hq/knowledge/CEO-b1-20261222-2.md",
+  "editor_fix": 1
  }
 ]

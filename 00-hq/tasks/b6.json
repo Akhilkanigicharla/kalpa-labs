@@ -45,7 +45,7 @@
   ],
   "status": "todo",
   "created": "2026-11-06T18:40:00Z",
-  "updated": "2026-12-22T14:05:55Z",
+  "updated": "2026-12-22T17:21:02Z",
   "output": "00-hq/knowledge/K034.md",
   "editor_fix": 1,
   "last_error": "no model answered"
@@ -62,10 +62,13 @@
    "06-finops/docs/offer-pack.md",
    "06-finops/docs/pilot-leads.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T18:40:00Z",
   "updated": "2026-11-06T18:39:36Z",
-  "output": "00-hq/knowledge/K035.md"
+  "output": "00-hq/knowledge/K035.md",
+  "reviewed": "2026-12-22T17:22:49Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The templates meet length, content, and compliance requirements without invented claims or disallowed language.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K042",
@@ -313,14 +316,17 @@
   "world": "b6",
   "priority": "P2",
   "owner": "FinOps",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-03T10:30:00Z",
   "context_chars": 8000,
   "title": "A91 prep: Ledger Peaks DEPTH.md gap list",
   "details": "Read 06-finops/DEPTH.md and 06-finops/PLAN.md. List every DEPTH item that is not marked built, one line each with the file or test that would prove it, in DEPTH order. Max 20 lines. Do not mark anything built.",
   "updated": "2026-12-05T08:59:39Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K208.md"
+  "output": "00-hq/knowledge/K208.md",
+  "reviewed": "2026-12-22T15:52:07Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft incorrectly claims the files have no data and provides no gap list, which must be corrected.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",
@@ -507,7 +513,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 06-finops (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "06-finops/design/eng-check.md",
    "06-finops/README.md"
@@ -525,7 +531,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b6-security-20261219.md"
+  "output": "00-hq/knowledge/R-b6-security-20261219.md",
+  "reviewed": "2026-12-22T16:23:25Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents specific row numbers (2, 6, 7, 13, 81) and a specific report ID (R-b6-security-20261219) that are not present in the provided context or files, violating the rule against inventing facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-faq-20261221",
@@ -587,7 +596,7 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for 06-finops",
   "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "06-finops/design/ux-check.md",
    "06-finops/README.md"
@@ -605,6 +614,9 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/R-b6-enhance-20261222.md"
+  "output": "00-hq/knowledge/R-b6-enhance-20261222.md",
+  "reviewed": "2026-12-22T16:53:10Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The second improvement (X-ray Intake Form) is off‑task and not a customer‑visible enhancement for the 06‑finops app.",
+  "closed_by": "closer (free models)"
  }
 ]

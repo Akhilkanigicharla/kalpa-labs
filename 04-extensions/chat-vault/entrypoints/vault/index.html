@@ -1,1 +1,46 @@
-<!doctype html><html><head><meta charset="utf-8"><title>x</title></head><body><script type="module" src="./main.ts"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AI Chat Vault</title>
+  <link rel="stylesheet" href="/tap.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the vault</a>
+  <header class="top">
+    <a class="brand" href="#search" aria-label="AI Chat Vault home">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="22" rx="5" fill="var(--accent)"/><path d="M10 13h12M10 17h8M10 21h10" stroke="var(--accent-fg)" stroke-width="2.2" stroke-linecap="round"/><circle cx="24" cy="21" r="3" fill="var(--gold)"/></svg>
+      <span>AI Chat Vault</span>
+    </a>
+    <form class="search" role="search" id="searchForm">
+      <label class="sr" for="q">Search every saved chat</label>
+      <input id="q" type="search" autocomplete="off" spellcheck="false" placeholder="Search all your AI chats… try “sql from deepseek last month”" enterkeyhint="search">
+      <kbd class="hint" aria-hidden="true">Ctrl K</kbd>
+    </form>
+  </header>
+  <div class="shell">
+    <nav class="side" aria-label="Vault">
+      <a href="#search" data-nav="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Search</span></a>
+      <a href="#chats" data-nav="chats"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H8l-4 4z"/></svg><span>Chats</span></a>
+      <a href="#starred" data-nav="starred"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg><span>Starred</span></a>
+      <a href="#snippets" data-nav="snippets"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg><span>Code</span></a>
+      <a href="#prompts" data-nav="prompts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5"/></svg><span>Prompts</span></a>
+      <a href="#import" data-nav="import"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg><span>Import</span></a>
+      <a href="#settings" data-nav="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2m10-10 2-2"/></svg><span>Settings</span></a>
+      <a href="#pro" data-nav="pro" class="pro-link"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 5 4 4-7 4 7 5-4-2 11H5z"/></svg><span>Pro</span></a>
+      <div class="folders" id="folders"></div>
+    </nav>
+    <main id="main" tabindex="-1"></main>
+  </div>
+  <div class="toast-host" id="toasts" role="status" aria-live="polite"></div>
+  <dialog id="help" aria-labelledby="helpTitle">
+    <h2 id="helpTitle">Keyboard shortcuts</h2>
+    <dl class="keys"><dt><kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd></dt><dd>Search</dd><dt><kbd>Alt</kbd> <kbd>Shift</kbd> <kbd>S</kbd></dt><dd>Save the chat you have open (on the AI site)</dd><dt><kbd>?</kbd></dt><dd>This list</dd><dt><kbd>Esc</kbd></dt><dd>Close</dd></dl>
+    <form method="dialog"><button class="btn">Close</button></form>
+  </dialog>
+  <script src="/tap.js" defer></script>
+  <script type="module" src="./main.ts"></script>
+</body>
+</html>

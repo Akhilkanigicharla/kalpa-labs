@@ -2484,5 +2484,33 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-hq-books-20261221.md"
+ },
+ {
+  "id": "A527-hq-hhem-brief",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Research",
+  "kind": "reasoning",
+  "status": "todo",
+  "created": "2026-12-22T14:00:00Z",
+  "title": "Decision brief: a free factual-consistency gate for agent drafts (HHEM-2.1-Open vs MiniCheck vs none)",
+  "details": "Assigned by Claude (A527). From the research note only: compare HHEM-2.1-Open and MiniCheck as a CPU check that runs on GitHub's free runners before Vigil. Give: what each needs (size, licence, run time), what it would catch in our rejected drafts, the risk, and a verdict line RECOMMEND / DON'T / INSUFFICIENT DATA. Mark anything the note does not show as UNVERIFIED. No install, no code.",
+  "read": [
+   "00-hq/research/agent-quality-2026-12-22.md"
+  ]
+ },
+ {
+  "id": "A527-hq-goldfish-note",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Goldfish",
+  "kind": "review",
+  "status": "todo",
+  "created": "2026-12-22T14:00:00Z",
+  "title": "Goldfish review of the agent quality note (22 Dec): what a zero-context reader finds unclear or unsupported",
+  "details": "Assigned by Claude (A527). You have no other context. List up to 8 findings, each quoting the exact words from the note, saying why it is unclear, unsupported or wrong, and the fix. Numbers must match the note. Do not judge the decision, only the note.",
+  "read": [
+   "00-hq/research/agent-quality-2026-12-22.md"
+  ]
  }
 ]

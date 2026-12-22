@@ -61,9 +61,14 @@ GM_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completio
 CF_URL = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
 OR, GQ, GM, CF = "OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN"
 ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
-    "code": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
+    # A527 (22 Dec 2026, Akhil: "assign best open source benchmark model for each agent"): Qwen3.8-27B (Apache-2.0, Groq,
+    # 1,000 calls a day) reports GPQA-Diamond 89.2 vs Nemotron 3 Ultra 87.0 and gpt-oss-120b 80.1, and LiveCodeBench v6 90.3
+    # (Qwen card Aug 2026; qubrid.com independent AA Index 52 on v4.1.1); Nemotron 3 Ultra SWE-bench Verified 71.9 vs
+    # gpt-oss-120b 62.4 (cards). So reasoning starts on Qwen (also keeps OpenRouter's 50 a day for legal and advice), code keeps
+    # Nemotron first and Qwen second. Evidence and limits: 00-hq/research/agent-quality-2026-12-22.md (most scores vendor-reported).
+    "code": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
              (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
-    "reasoning": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GM, GM_URL, "gemini-3.8-flash"),
+    "reasoning": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GM, GM_URL, "gemini-3.8-flash"),
                   (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
     # 18 Dec 2026 (marketing swarm research, 00-hq/marketing/swarm/research/free-models-2026-12-18.md): Gemma 4 31B scored
     # Telugu 61.4% / Hindi 66.9% on IndicQuest v2 vs Sarvam 30B 37.6% / 38.6%; no Telugu score was found for Qwen 3.8, so

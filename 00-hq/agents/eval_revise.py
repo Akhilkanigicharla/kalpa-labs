@@ -18,7 +18,9 @@ small daily quotas; both arms always use the same list.
 (Nemotron 3 Ultra) and from a candidate (default prime-intellect/intellect-4:free, free on OpenRouter since 19 Dec 2026),
 same prompt, scored by the same jury. A few OpenRouter calls only.
 
-    python3 00-hq/agents/eval_revise.py [--only ID,ID] [--dry-run] [--probe [model]]
+--roles: one real, already-passed task per kind through that kind's own route (the A527 role picks), checks + judge + jury.
+
+    python3 00-hq/agents/eval_revise.py [--only ID,ID] [--dry-run] [--probe [model]] [--roles]
 """
 import copy, json, os, re, sys, tempfile, time
 from datetime import datetime, timezone
@@ -141,6 +143,34 @@ def probe(gold, idx, env, cand):
     return summary, rows
 
 
+def roles(idx, env):
+    """A527 role check: for every kind with a route, the newest real task of that kind that already passed (review/done),
+    run once through the route's own model list (first model that answers), the live checks and the judge, then the jury."""
+    pick = {}
+    for t in idx.values():
+        k = R.task_kind(t)
+        reads = t.get("read") or []
+        if t.get("status") in ("review", "done") and reads and all(os.path.isfile(os.path.join(R.ROOT, r.split("#")[0])) for r in reads):
+            if k not in pick or t.get("updated", "") > pick[k].get("updated", ""):
+                pick[k] = t
+    rows = []
+    for k in sorted(pick):
+        task, post = pick[k], Counter()
+        res = R.work(clean(task), env, post)
+        row = {"kind": k, "id": task["id"], "first_choice": R.ROUTES[k][0][2], "model": (res or {}).get("model"),
+               "passed_checks": passed(res), "failed_calls": post.errors, "tokens": post.tok,
+               "score": Q.judge(task, context(task), res["draft"], res["model"], env) if res else None}
+        rows.append(row)
+        print(f"{k:12s} {task['id'][:30]:30s} first {row['first_choice'][:28]:28s} answered {str(row['model'])[:28]:28s} "
+              f"{'PASS' if row['passed_checks'] else 'fail'} jury {(row['score'] or {}).get('avg', {}).get('mean')}", flush=True)
+        time.sleep(WAIT)
+    ok = [r for r in rows if r["score"]]
+    summary = {"kinds": len(rows), "answered": sum(1 for r in rows if r["model"]), "first_choice_answered": sum(1 for r in rows if r["model"] == r["first_choice"]),
+               "passed_checks": sum(r["passed_checks"] for r in rows),
+               "jury_mean": round(sum(r["score"]["avg"]["mean"] for r in ok) / len(ok), 2) if ok else None}
+    return summary, rows
+
+
 def main(argv):
     gold = json.load(open(os.path.join(HERE, "evals/golden-revise.json"), encoding="utf-8"))
     only = set(argv[argv.index("--only") + 1].split(",")) if "--only" in argv else None
@@ -148,7 +178,10 @@ def main(argv):
     R.load_usage("eval")
     if only:
         gold["ids"] = [i for i in gold["ids"] if i in only]
-    if "--probe" in argv:
+    if "--roles" in argv:
+        summary, rows = roles(idx, env)
+        name = "roles"
+    elif "--probe" in argv:
         i = argv.index("--probe")
         cand = argv[i + 1] if len(argv) > i + 1 and not argv[i + 1].startswith("--") else "prime-intellect/intellect-4:free"
         summary, rows = probe(gold, idx, env, cand)

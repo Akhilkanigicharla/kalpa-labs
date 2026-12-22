@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat"
+  "message": "Tab Lifeboat – Auto-save Tabs & Tab Groups"
  },
  "extDesc": {
-  "message": "Save all tabs and tab groups in one click. Automatic snapshots, so a crash or update never wipes them."
+  "message": "Auto-saves every tab and tab group every 5 minutes. One-click restore after a crash. Share tabs by link or QR. No account needed."
  }
 }

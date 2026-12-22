@@ -9,7 +9,7 @@ const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.t
   args: ["--headless=new", `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--no-sandbox"] });
 let failed = false; const check = (ok, m) => { console.log(`  ${ok ? "✓" : "✗"} ${m}`); if (!ok) failed = true; };
 const all = new Set();
-const L = process.env.LANG_CODE || "ro"; const SAVE = { ro: "Salvează", es: "Guardar", de: "speichern", fr: "Enregistrer", pt: "Salvar", hi: "सेव" }[L];
+const L = process.env.LANG_CODE || "ro"; const SAVE = { ro: "Salvează", es: "Guardar", de: "speichern", fr: "Enregistrer", pt: "Salvar", hi: "सेव", ja: "保存", ru: "Сохранить", id: "Simpan", it: "Salva", tr: "kaydet", pl: "Zapisz" }[L];
 try {
   let [sw] = ctx.serviceWorkers(); sw ??= await ctx.waitForEvent("serviceworker"); const id = new URL(sw.url()).host;
   await ctx.route("https://eu.i.posthog.com/**", (r) => r.fulfill({ status: 200, body: "{}" }));
@@ -41,6 +41,7 @@ try {
   await pg.click("#toast-btn"); await pg.waitForTimeout(400);
   await pg.click("#insights-yes").catch(() => {}); await pg.waitForTimeout(400); await grab(pg);
   // v2.x (triple check 12 Dec 2026): every reply the tidy tools and spaces can show
+  await pg.click("#more-tools > summary"); await pg.waitForTimeout(150);   // v2.7: the tools fold under "More tools"
   for (const sel of ["#group", "#rest"]) { await pg.click(sel); await pg.waitForTimeout(400); await grab(pg); }
   await pg.selectOption("#snooze", "hour"); await pg.waitForTimeout(400); await grab(pg);
   await pg.click("#space-add"); await pg.waitForTimeout(300); await grab(pg);
@@ -52,7 +53,7 @@ try {
   await pg.fill("#importText", "https://a.example | A\nhttps://b.example | B"); await pg.waitForTimeout(500);
   await pg.fill("#importText", "nothing here"); await pg.waitForTimeout(500);
   await pg.locator(".sess", { hasText: "My work" }).first().locator(".sess-toggle").click(); await pg.waitForTimeout(300);
-  await pg.locator(".act", { hasText: /Edit|Editează|Editar|bearbeiten|Modifier|संपादित/ }).first().click(); await pg.waitForTimeout(500);
+  await pg.locator(".act", { hasText: /Edit|Editează|Editar|bearbeiten|Modifier|संपादित|編集|Изменить|Modifica|düzenle|Edytuj/ }).first().click(); await pg.waitForTimeout(500);
   await pg.locator("#edit-tabs button").first().click().catch(() => {}); await pg.waitForTimeout(400);
   await pg.click("button.buy[data-bill=week]"); await pg.waitForTimeout(300);
   await pg.locator("#find").fill("Page 5"); await pg.waitForTimeout(500);

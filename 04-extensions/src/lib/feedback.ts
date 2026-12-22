@@ -6,7 +6,7 @@ export const FEEDBACK_FORM_URL = "";   // "Tell us what you need" form, e.g. htt
 export const UNINSTALL_FORM_URL = "";  // "Why did you remove Tab Lifeboat?" form
 export const STORE_REVIEW_URL = "https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc/reviews";
 
-export const RATE_AFTER_RESTORES = 3;      // ask only after Tab Lifeboat has really helped someone
+export const RATE_AFTER_RESTORES = 1;      // v2.7 (reach plan 3): ask once it has really helped, i.e. after the first restore
 export const RATE_SNOOZE_DAYS = 30;        // "Not now" hides it for a month
 export const RATE_MAX_ASKS = 2;            // never more than twice in total
 
@@ -55,4 +55,12 @@ export function monthlySaving(week: string, month: string): number {
   const n = (t: string) => Number(t.replace(/[^0-9.]/g, ""));
   const w = n(week), m = n(month);
   return w > 0 && m > 0 ? Math.max(0, Math.round((1 - m / ((w * 52) / 12)) * 100)) : 0;
+}
+
+/** v2.7 review: nobody had told us why they stopped (no uninstall answers, no feedback). So once, after the first 3 quiet
+ *  days, the popup asks one question: "Is Tab Lifeboat doing what you need?" "Not really" opens the feedback form.
+ *  Never while another question is on screen, never twice. */
+export const CHECKIN_AFTER_DAYS = 3;
+export function shouldCheckIn(s: { installedAt: number | null; done: boolean; otherAsk: boolean }, now = Date.now()): boolean {
+  return !s.done && !s.otherAsk && s.installedAt !== null && now - s.installedAt >= CHECKIN_AFTER_DAYS * 864e5;
 }

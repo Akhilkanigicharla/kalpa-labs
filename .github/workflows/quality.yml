@@ -398,11 +398,13 @@ jobs:
       # Triple check before 2.2 (12 Dec 2026): the 2.x features as a customer uses them, every screen in all 6 languages,
       # accessibility, a big library, and updating from the store version (0.7.0) and from 2.1 with real saved data.
       - run: node tests/e2e/v2.e2e.mjs
-      - name: Every screen in all 6 languages
+      - name: Every screen in all 12 languages
         run: |
           bad=""
-          for l in ro es de fr pt hi; do LANG_CODE=$l node tests/e2e/i18n.e2e.mjs || bad="$bad $l"; done
+          for l in ro es de fr pt hi ja ru id it tr pl; do LANG_CODE=$l node tests/e2e/i18n.e2e.mjs || bad="$bad $l"; done
           if [ -n "$bad" ]; then echo "languages with English left:$bad"; exit 1; fi
+      - run: node tests/e2e/newuser.e2e.mjs     # v2.7 review: a new user in real Chrome (first popup, closed window, Save & close, 2-window schedule)
+      - run: node tests/e2e/share-page.e2e.mjs   # 2.7: share + invite pages in 7 languages at 390 px, and the hand-off to Tab Lifeboat
       - run: node tests/e2e/a11y.e2e.mjs
       - run: node tests/e2e/load.e2e.mjs
       - name: Build 0.7.0 (the store version) and 2.1 for the update tests
@@ -418,3 +420,7 @@ jobs:
       - run: node tests/e2e/store.e2e.mjs     # store images from the real extension, sizes checked (A40)
       - run: node tests/e2e/site.e2e.mjs      # policy/landing site at 390 + 1280 px, light + dark (A40)
       - run: node tests/e2e/pay.e2e.mjs       # payment walkthrough in test mode, every case (Akhil, 17 Dec 2026); last: it rebuilds with a test key
+      # v2.7: the store images and the new-user / share-page screenshots, for the listing and for review before a merge
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: store-images, path: "04-extensions/store/*.png\n04-extensions/design/screens/newuser-*.png\n04-extensions/design/screens/share-*.png\n04-extensions/design/screens/invite-*.png", retention-days: 14, if-no-files-found: ignore }

@@ -1898,7 +1898,7 @@
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "BotBhai outreach drafts for first 10 customers",
   "details": "Write 5 personalized outreach messages (DM/email/WhatsApp) targeting salon owners per the first-10-customers plan, using the offer, blueprint, and depth docs. Each draft must be ready for Akhil's approval before sending. Check against OFFER.md for pricing (₹999/₹4,999) and BLUEPRINT.md for value props. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "01-botbhai/PLAN.md",
    "01-botbhai/docs/OFFER.md",
@@ -1907,18 +1907,19 @@
   ],
   "created": "2026-12-22T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-22T04:22:17Z",
+  "updated": "2026-12-22T04:52:48Z",
   "kind": "copy",
   "model": "gemini-3.8-flash",
   "vmodel": "qwen/qwen3.8-27b",
-  "tries": 2,
-  "vigil_notes": "FIX:\n* Task asked for 10 drafts, only 5 provided.\n* Draft 1 targets Instagram DMs, which violates the rule against scraping/using Instagram for outreach.\n* Draft 3 uses WhatsApp, which is only allowed with opt-in; ensure the \"opt-in\" context is strictly verified or switch to Telegram/Email to be safe.",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Task asked for 10 drafts; only 5 provided.\n- Drafts 1, 2, 4, and 5 use email, which is not listed as a live channel (only website chat and Telegram are live).\n- Draft 3 mentions \"Tenglish and Hinglish\" which are not in the verified repo file (only Telugu, Hindi, English are listed).",
   "scores": {
    "accuracy": 5,
    "usefulness": 4,
    "complete": 2,
    "rules": 5
-  }
+  },
+  "last_error": "same fix asked twice: the brief or the repo facts are missing"
  },
  {
   "id": "CEO-b1-20261222-2",

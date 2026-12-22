@@ -83,12 +83,23 @@
    "04-extensions/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T19:54:50Z",
+  "updated": "2026-12-22T21:30:40Z",
   "output": "00-hq/knowledge/K040.md",
   "editor_fix": 1,
-  "last_error": "vigil unavailable"
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "reviewed": "2026-12-22T21:34:45Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft invents line numbers and specific details not present in the PLAN.md, violating the rule against creating unverified facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K051",
@@ -764,7 +775,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-22T19:56:35Z",
+  "updated": "2026-12-22T22:21:33Z",
   "last_error": "no model answered"
  }
 ]

@@ -29,7 +29,7 @@ const pages = { index: "Home", privacy: "Privacy", terms: "Terms & refunds" };
 // pages built the same way but not in the top bar (linked from the home page and footer)
 const extra = { "switch-onetab": "From OneTab", "switch-session-buddy": "From Session Buddy", "privacy-ro": "Confidențialitate (română)" };
 // SEO (00-hq/design/SEO-CHECKS.md). GitHub Pages project URL; override with SITE_URL when a custom domain is set.
-const SITE = (process.env.SITE_URL || "https://akhilkanigicharla.github.io/kalpa-labs").replace(/\/$/, "");
+const SITE = (process.env.SITE_URL || "https://kalpalabs.dpdns.org/tab-lifeboat").replace(/\/$/, "");
 const urlOf = (p) => (p === "index" ? `${SITE}/` : `${SITE}/${p}`);
 const SEO = {
   index: { title: null, desc: "A Chrome extension that saves all your tabs and groups in one click and keeps automatic snapshots, so a crash or update never wipes them." },

@@ -42,7 +42,8 @@ Kalpa standard: no web UI yet, so the UX/SEO/tap rows apply to the sales page wh
 | `service/worker.py` | GitHub Actions (`map-story-orders.yml`, every 15 min) | free Groq model writes the story (Cloudflare backup), code checks it, a second model checks every line against the brief, the runner draws the MP4, Blobs keeps it 30 days |
 | `service/blobs.mjs` | GitHub Actions | Netlify Blobs bridge (the site's pinned `@netlify/blobs`) |
 
-Off until go-live: the queue runs only when the repository variable `MAP_STORY_ORDERS` is `on`, and checkout items stay
-`on_sale: false`. A manual run with "Self test" draws a made-up sample with the real free models and keeps it as an artifact.
+Switch (22 Dec 2026, Akhil: "do it"): the queue is on unless the repository variable `MAP_STORY_ORDERS` is `off` (kill
+switch). It needs the GitHub secret `NETLIFY_AUTH_TOKEN`; until that exists each scheduled run stops at its first step
+in seconds. `NETLIFY_SITE_ID` defaults to the kalpa-labs site. A manual run with "Self test" draws a made-up sample with the real free models and keeps it as an artifact.
 Tests: `python3 tests/test_service.py` (fake models + local Blobs server), `node --test 00-hq/site/tests/mapstory.test.mjs`.
 Legal read: `research/legal-read-2026-12-19.md`.

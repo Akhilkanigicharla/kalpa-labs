@@ -3,11 +3,15 @@
 # the runner draws the MP4 (Pillow + ffmpeg) and it goes to Netlify Blobs for the customer's private link.
 # Customer briefs never go to free Gemini or OpenRouter (00-hq/research/free-model-pii.md).
 #
-# OFF until go-live: the queue runs only when the repository variable MAP_STORY_ORDERS is "on" (Akhil sets it when he
-# says go). "Self test" (manual run) drafts and draws a made-up sample with the real free models and keeps the video
-# as a run artifact, so the whole chain can be seen working before any customer pays. It needs no Netlify access.
+# ON (Akhil 22 Dec 2026: "do it" for the Map Story orders switch). GitHub's variables page can't be set from his phone or
+# from Claude, so the switch is reversed: the queue runs unless the repository variable MAP_STORY_ORDERS is "off" (the
+# kill switch). Until the secret NETLIFY_AUTH_TOKEN exists, each scheduled run stops at the first step in a few seconds
+# (no apt, no models, nothing red). "Self test" (manual run) drafts and draws a made-up sample with the real free models
+# and keeps the video as a run artifact, so the whole chain can be seen working before any customer pays. It needs no
+# Netlify access.
 # Secrets: GROQ_API_KEY, CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID (backup), NETLIFY_AUTH_TOKEN, TELEGRAM_BOT_TOKEN.
-# Variables: NETLIFY_SITE_ID, CEO_CHAT_ID (private chat only), MAP_STORY_ORDERS.
+# Variables (all optional): NETLIFY_SITE_ID (defaults to the kalpa-labs site), CEO_CHAT_ID (private chat only),
+# MAP_STORY_ORDERS ("off" stops the queue).
 name: map-story-orders
 on:
   schedule:
@@ -22,41 +26,56 @@ permissions: { contents: read }
 concurrency: { group: map-story-orders, cancel-in-progress: false }   # one worker at a time: no order is drawn twice
 jobs:
   orders:
-    if: github.event_name == 'workflow_dispatch' || vars.MAP_STORY_ORDERS == 'on'
+    if: github.event_name == 'workflow_dispatch' || vars.MAP_STORY_ORDERS != 'off'
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    env:
+      SELF_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.self_test }}
     steps:
+      - name: Gate (orders need the Netlify token; a self test does not)
+        id: gate
+        env: { HAS_TOKEN: "${{ secrets.NETLIFY_AUTH_TOKEN != '' }}" }
+        run: |
+          if [ "$SELF_TEST" = "true" ] || [ "$HAS_TOKEN" = "true" ]; then echo "go=yes" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "go=no" >> "$GITHUB_OUTPUT"
+          echo "::notice::Map Story orders wait for the GitHub secret NETLIFY_AUTH_TOKEN; nothing to do yet."
       - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'yes'
       - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == 'yes'
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'yes'
         with: { node-version: "22" }
       - name: ffmpeg + FriBiDi (Pillow wheels bundle Raqm and HarfBuzz; FriBiDi turns on Telugu and Hindi shaping)
+        if: steps.gate.outputs.go == 'yes'
         run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg libfribidi0
       - name: Python + Node packages (pinned)
+        if: steps.gate.outputs.go == 'yes'
         run: |
           pip install --quiet pillow==13.0.0
           npm ci --prefix 00-hq/site --ignore-scripts --no-audit --no-fund
       - name: Tests first
+        if: steps.gate.outputs.go == 'yes'
         run: python3 08-microapps/map-story/tests/test_service.py
       - name: Self test (sample brief, real free models, video kept as an artifact)
-        if: github.event_name == 'workflow_dispatch' && inputs.self_test
+        if: steps.gate.outputs.go == 'yes' && github.event_name == 'workflow_dispatch' && inputs.self_test
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: python3 08-microapps/map-story/service/worker.py --self-test map-story-self-test
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && inputs.self_test
+        if: steps.gate.outputs.go == 'yes' && github.event_name == 'workflow_dispatch' && inputs.self_test
         with: { name: map-story-self-test, path: map-story-self-test/*.mp4, retention-days: 7 }
       - name: Orders (paid briefs -> videos), then the 30-day clean-up
-        if: github.event_name == 'schedule' || !inputs.self_test
+        if: steps.gate.outputs.go == 'yes' && (github.event_name == 'schedule' || !inputs.self_test)
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
-          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID || '187b4397-f16b-4642-ab64-87d15bd43b47' }}   # kalpa-labs site
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID }}
         run: python3 08-microapps/map-story/service/worker.py

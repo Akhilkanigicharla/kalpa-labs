@@ -40,9 +40,11 @@ jobs:
           pip install -q playwright==1.56.0 pyyaml==6.0.3 openpyxl==3.1.5 && python -m playwright install --with-deps chromium
           npm i -g --silent lighthouse@13.9.1
           npm i --prefix /tmp/t --silent axe-core@4.14.1 vnu-jar@26.12.22 serve@14.2.8
-          echo "CHROME_PATH=$(which google-chrome || which google-chrome-stable)" >> "$GITHUB_ENV"
-          echo "AXE_JS=/tmp/t/node_modules/axe-core/axe.min.js" >> "$GITHUB_ENV"
-          echo "VNU_JAR=$(find /tmp/t/node_modules/vnu-jar -name vnu.jar | head -1)" >> "$GITHUB_ENV"
+          {
+            echo "CHROME_PATH=$(which google-chrome || which google-chrome-stable)"
+            echo "AXE_JS=/tmp/t/node_modules/axe-core/axe.min.js"
+            echo "VNU_JAR=$(find /tmp/t/node_modules/vnu-jar -name vnu.jar | head -1)"
+          } >> "$GITHUB_ENV"
       - name: Pick base URL and pages
         run: |
           if [ "${{ matrix.target }}" = live ]; then
@@ -110,7 +112,7 @@ jobs:
       - name: Join results
         run: |
           mkdir -p res/live res/build
-          for d in art/pages-*; do cp -r "$d"/* res/ 2>/dev/null || true; done
+          for d in art/pages-*; do cp -R "$d"/* res/ 2>/dev/null || true; done
           cp art/security/* res/ 2>/dev/null || true
           python 00-hq/quality/scorecard/report.py res > res/SCORECARD.md
           # The repo is public, so the run page shows scores only; findings (some are security) stay in the 7-day artifact.
@@ -119,10 +121,13 @@ jobs:
         # The repo is public. Findings (some are security) are encrypted to results-key.pub, whose private half stays with
         # the reviewing session, so a stranger reading the branch sees scores and screenshots only.
         run: |
-          mkdir -p pub && cp -r res/live res/build pub/ 2>/dev/null || true
+          mkdir -p pub
+          cp -R res/live res/build pub/ 2>/dev/null || true
           find pub -name '*--1366-light.png' ! -name 'home--*' -delete
           sed -n '1,/^\*\*Findings/p' res/SCORECARD.md > pub/SCORES.md
-          tar czf /tmp/private.tgz -C res SCORECARD.md $(cd res && ls security.json zap.json testssl.json lychee.json 2>/dev/null)
+          extra=()
+          for f in security.json zap.json testssl.json lychee.json; do if [ -f "res/$f" ]; then extra+=("$f"); fi; done
+          tar czf /tmp/private.tgz -C res SCORECARD.md "${extra[@]}"
           openssl rand -out /tmp/k.bin 32
           openssl enc -aes-256-cbc -pbkdf2 -salt -in /tmp/private.tgz -out pub/private.tgz.enc -pass file:/tmp/k.bin
           openssl pkeyutl -encrypt -pubin -inkey 00-hq/quality/scorecard/results-key.pub -pkeyopt rsa_padding_mode:oaep -in /tmp/k.bin -out pub/private.key.enc

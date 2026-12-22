@@ -255,7 +255,7 @@ combinations, all fixed before the run and fitted quarterly on earlier data only
 | Q5 max 3 trades a day | 2.10 | 28.1% | 4,759 | 1.11 | $1,402 |
 | M1 multi-timeframe ML | 1.48 | 35.2% | 4,458 | 1.13 | $2,129 |
 | C1 regime gate + retirement + ML | 0.83 | 37.6% | 2,501 | 1.13 | $1,228 |
-| C2 wild-gold + retirement + loss pause | 1.57 | 29.7% | 831 | 1.03 | $2,434 |
+| C2 wild-gold + retirement + loss pause | 1.57 | 29.7% | 831 | 1.03 | $1,434 |
 
 - Only Q1 makes more money than v1.8: +$387 at double costs over 10 years, better in 2021-2024 (+$568) and 2025 to Dec
   2026 (+$175, worst drop $2,468 vs $2,770). Its 448 skipped trades averaged -0.09 R. Dropping 448 trades at random 20

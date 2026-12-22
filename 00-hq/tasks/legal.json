@@ -1328,5 +1328,144 @@
   "reviewed": "2026-12-22T12:34:12Z",
   "review_note": "its draft was closed (rejected)",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-legal-sebi-data-20261223",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Raksha",
+  "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
+  "details": "Follow your SOP. Say per file whether it is internal (for Akhil) or public. Public trading text with returns, calls or a strategy for sale is P0.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "07-trading/README.md",
+   "02-jobcard/apps/bhasha-kids/README.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "sebi-data",
+  "playbook": "sebi-data-guard",
+  "kind": "legal",
+  "context_chars": 20000,
+  "updated": "2026-12-22T19:31:23Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+ },
+ {
+  "id": "L-M-tips-b8-2026w52-pack-r2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b8-2026w52-pack-r2 (marketing): Marketing pack for legal review: posts, page and outreach (M-tips-b8-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "M-tips-b8-2026w52-pack-r2",
+  "pack": true,
+  "updated": "2026-12-22T19:34:10Z",
+  "last_error": "vigil unavailable"
+ },
+ {
+  "id": "L-M-b8-pinveil-launch-pack-r2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-b8-pinveil-launch-pack-r2 (marketing): Marketing pack for legal review: posts, page and outreach (M-b8-pinvei",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-b8-pinveil-launch-r2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "M-b8-pinveil-launch-pack-r2",
+  "pack": true
+ },
+ {
+  "id": "L-CEO-b5-20261222-3",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of CEO-b5-20261222-3 (b5): Telugu Deals channel post for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/CEO-b5-20261222-3.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "CEO-b5-20261222-3"
+ },
+ {
+  "id": "L-R-b1-objections-20261222",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-objections-20261222 (b1): Weekly: 5 owner objections + short honest replies for BotBhai",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-objections-20261222.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "R-b1-objections-20261222"
+ },
+ {
+  "id": "L-R-b1-post-20261222",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b1-post-20261222 (b1): One social post draft for BotBhai (gyms, salons or real estate, rotate",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b1-post-20261222.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "R-b1-post-20261222"
+ },
+ {
+  "id": "L-R-b5-post-20261222",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-post-20261222 (b5): Telugu Deals: one channel post template for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-post-20261222.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "source_task": "R-b5-post-20261222"
  }
 ]

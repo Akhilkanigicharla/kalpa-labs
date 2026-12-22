@@ -57,7 +57,7 @@ for slug, html in pages.items():
 # 5. each offer page's button goes to the home form with a slug app.js understands
 app = (ROOT / "00-hq/site/app.js").read_text()
 for slug in ap.SLUGS:
-    check(f'href="/?addon={slug}#signup"' in pages[slug], f"{slug}: button must link to /?addon={slug}#signup")
+    check(f'href="/botbhai/?addon={slug}#signup"' in pages[slug], f"{slug}: button must link to /botbhai/?addon={slug}#signup")
     check(f"'{slug}':" in app, f"app.js ADDON map misses {slug}")
 check("more:'/botbhai/add-ons/'" in app, "home BotBhai card must link to the add-ons page")
 

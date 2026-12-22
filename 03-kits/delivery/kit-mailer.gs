@@ -10,6 +10,12 @@ var SUPPORT = 'hustlerlobo29@gmail.com';
 var LINK = /^https:\/\/(docs|drive)\.google\.com\/[^\s"'<>]{1,400}$/;
 var EMAIL = /^[^\s@<>()",;:]{1,64}@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
 var PID = /^pay_[A-Za-z0-9]{6,30}$/;
+// Review ask (22 Dec 2026, off until Akhil approves the words and sets REVIEWS_ASK=on in Netlify): the caller may add the
+// buyer's own review link. Only a link to our review page for this same payment ID is used; anything else is left out.
+var REVIEW = /^https:\/\/kalpalabs\.dpdns\.org\/review\/\?p=(pay_[A-Za-z0-9]{6,30})&t=[a-f0-9]{32}$/;
+var ASK = 'After you have used the kit for a few days, would you tell other buyers what you think? Any rating is welcome, '
+  + 'high or low, and it is completely up to you.';
+var ASK_NOTE = 'This link is only for your order. You can change or delete your review with it at any time.';
 
 function out_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
@@ -36,6 +42,7 @@ function doPost(e) {
     var to = String(b.to || '').trim().toLowerCase(), pid = String(b.pid || ''), kit = clean_(b.kit, 80);
     var links = (Array.isArray(b.links) ? b.links : []).slice(0, 8).filter(function (l) { return l && LINK.test(String(l.url)); });
     if (to.length > 254 || !EMAIL.test(to) || !PID.test(pid) || !kit || !links.length) return out_({ ok: false, error: 'bad_request' });
+    var rm = REVIEW.exec(String(b.review || '')), review = rm && rm[1] === pid ? rm[0] : '';
     var cache = CacheService.getScriptCache();
     if (cache.get('sent:' + pid)) return out_({ ok: true, duplicate: true, left: MailApp.getRemainingDailyQuota() });
     if (MailApp.getRemainingDailyQuota() < 1) return out_({ ok: false, error: 'quota' });
@@ -52,13 +59,18 @@ function doPost(e) {
     text = text.concat(['', 'The link opens your own copy in Google Sheets. Keep this email: the link works on any device.', '',
       'Payment ID (your receipt): ' + pid,
       'If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.',
-      'Questions? Just reply to this email.', '', 'Kalpa Labs']);
+      'Questions? Just reply to this email.']);
+    if (review) text = text.concat(['', ASK, 'Rate the kit: ' + review, ASK_NOTE]);
+    text = text.concat(['', 'Kalpa Labs']);
     var html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1E2A1F;max-width:560px">'
       + '<p>Hi,</p><p>Thank you for buying the <b>' + esc_(kit) + '</b> from Kalpa Labs. Here is your kit:</p>' + rows
       + '<p>The link opens your own copy in Google Sheets. Keep this email: the link works on any device.</p>'
       + '<p><b>Payment ID (your receipt):</b> ' + esc_(pid) + '</p>'
       + '<p style="font-size:13px;color:#5A6152">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days. '
-      + 'Questions? Just reply to this email.</p><p>Kalpa Labs</p></div>';
+      + 'Questions? Just reply to this email.</p>'
+      + (review ? '<p>' + esc_(ASK) + '</p><p><a href="' + esc_(review) + '">Rate the kit</a></p>'
+        + '<p style="font-size:13px;color:#5A6152">' + esc_(ASK_NOTE) + '</p>' : '')
+      + '<p>Kalpa Labs</p></div>';
 
     MailApp.sendEmail({ to: to, subject: 'Your Kalpa kit: ' + kit, body: text.join('\n'), htmlBody: html, name: 'Kalpa Labs', replyTo: SUPPORT });
     cache.put('sent:' + pid, '1', 21600);

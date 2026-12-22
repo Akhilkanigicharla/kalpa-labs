@@ -14,6 +14,8 @@
 //                                             {dodoKey} swaps the licence key Dodo emailed for our signed key
 // The extension checks every key offline with the public key; this server only signs. No card data ever reaches it.
 
+import { createHash } from "node:crypto";
+
 export const DAY = 864e5;
 export const KINDS = ["week", "month", "lifetime"];
 export const CURS = ["usd", "eur", "inr"];
@@ -129,6 +131,7 @@ export async function handleEvent(s, store, ev, now = Date.now(), dodo = null) {
       const rec = old?.key ? old : await mint({ id: payId, kind: "lifetime", exp: null, status: "active", email, pay: payId, createdAt: now });
       if (await refunded(payId)) rec.status = "revoked";
       await save(rec); await store.set(`pay:${payId}`, { lic: payId, state: "paid", email, at: now }); await remember(rec);
+      if (!old?.key && rec.status === "active") await creditRef(store, d?.metadata?.ref, payId, now);   // first time this licence is minted
       // Upgrade (case 12): a lifetime buyer's weekly or monthly plan stops renewing. Asked of Dodo; the result is logged.
       const stopped = [];
       if (dodo && rec.status === "active" && rec.email) for (const id of (await store.get(`em:${await sha256(rec.email)}`))?.lics ?? []) {
@@ -149,6 +152,7 @@ export async function handleEvent(s, store, ev, now = Date.now(), dodo = null) {
       if (payId && (await refunded(payId))) rec.status = "revoked";
       await save(rec); await store.set(`sub:${subId}`, { lic: subId }); await remember(rec);
       if (payId) await store.set(`pay:${payId}`, { lic: subId, state: "paid", email: rec.email, at: now });
+      if (!old && rec.status === "active" && (type === "subscription.active" || type === "subscription.renewed")) await creditRef(store, d?.metadata?.ref, subId, now);   // first paid period only
       return { ok: true, licence: subId, exp: rec.exp };
     }
     case "subscription.on_hold": case "subscription.failed": case "subscription.past_due": case "subscription.cancelled": case "subscription.expired": {
@@ -210,9 +214,63 @@ export async function refresh(s, store, key) {
   return { state: "current", status: rec.status };
 }
 
+// ---- Refer a friend (2.7, spec 00 SHARE-SPEC-2.7.md). The referrer is known only by a code made from a secret that lives
+// in their extension; the friend's checkout carries that code as metadata.ref. A credit is recorded once per new paid
+// licence, held 14 days (refund window), and turned into 30 days of Pro per credit, at most 12 a rolling year.
+// Installs, ratings and reviews are never rewarded (Chrome Web Store policy).
+export const REF_RE = /^[A-HJ-NP-Z2-9]{8}$/;
+export const REF_SECRET_RE = /^[A-Za-z0-9_-]{43}$/;
+const B32 = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+export const REF_HOLD = 14 * DAY, REF_DAYS = 30 * DAY, REF_CAP = 12, YEAR = 365 * DAY;
+/** Invite code: first 8 chars of base32 (alphabet above, 5 bits per char, most significant bit first) of SHA-256 of the
+ *  secret string's UTF-8 bytes. The extension makes the same code from the same secret. */
+export function refCode(secret) {
+  const d = createHash("sha256").update(String(secret), "utf8").digest();
+  let out = "";
+  for (let i = 0; i < 8; i++) {
+    const bit = i * 5, byte = bit >> 3, off = bit & 7;
+    const two = (d[byte] << 8) | d[byte + 1];   // 40 bits used of 256, so byte + 1 always exists
+    out += B32[(two >> (11 - off)) & 31];
+  }
+  return out;
+}
+async function creditRef(store, ref, lic, now) {
+  if (typeof ref !== "string" || !REF_RE.test(ref)) return;
+  const k = `ref:${ref}`, r = (await store.get(k)) ?? { credits: [] };
+  if (r.credits.some((c) => c.lic === lic)) return;   // one credit per licence, however many events arrive
+  r.credits.push({ lic, at: now }); r.credits = r.credits.slice(-200);
+  await store.set(k, r);
+}
+/** POST /tlb/api/ref: the referrer's extension sends its secret; credits older than 14 days whose licence was not
+ *  refunded become 30 days each on the referrer's own reward licence "ref-<CODE>" (refresh keeps working for it). */
+export async function claimRefs(s, store, secret, now = Date.now()) {
+  if (typeof secret !== "string" || !REF_SECRET_RE.test(secret)) return { state: "bad" };
+  const code = refCode(secret), k = `ref:${code}`, r = (await store.get(k)) ?? { credits: [] };
+  const live = [];
+  for (const c of r.credits) {
+    if (c.claimed) continue;
+    const lic = await store.get(`lic:${c.lic}`);
+    if (!lic || lic.status === "revoked") continue;   // refunded or disputed: never pays out
+    live.push(c);
+  }
+  const used = r.credits.filter((c) => c.claimed && now - c.claimed < YEAR).length;
+  const ready = live.filter((c) => now - c.at >= REF_HOLD).slice(0, Math.max(0, REF_CAP - used));
+  const pending = live.length - ready.length;
+  if (!ready.length) return { state: "none", pending };
+  const id = `ref-${code}`, old = await store.get(`lic:${id}`);
+  const exp = Math.max(now, old?.exp ?? 0) + REF_DAYS * ready.length;
+  const key = await signKey(s.privJwk, { id, kind: "month", exp, now });
+  await store.set(`lic:${id}`, { ...(old ?? { createdAt: now }), id, kind: "month", exp, status: "active", key, ref: code, updatedAt: now });
+  for (const c of ready) c.claimed = now;
+  await store.set(k, r);
+  return { state: "ready", key, exp, added: ready.length, pending };
+}
+
 /** Body of a Dodo checkout session for one plan. The buyer's details are typed on Dodo's page, never here. */
-export function checkoutBody(s, bill, cur = "usd") {
-  return { product_cart: [{ product_id: s.products[bill][CURS.includes(cur) ? cur : "usd"], quantity: 1 }], return_url: `${s.site}/tab-lifeboat/thanks/`, metadata: { app: "tab-lifeboat", bill, cur } };
+export function checkoutBody(s, bill, cur = "usd", ref = "") {
+  const metadata = { app: "tab-lifeboat", bill, cur };
+  if (typeof ref === "string" && REF_RE.test(ref)) metadata.ref = ref;   // a friend's invite code (2.7); anything else is left out
+  return { product_cart: [{ product_id: s.products[bill][CURS.includes(cur) ? cur : "usd"], quantity: 1 }], return_url: `${s.site}/tab-lifeboat/thanks/`, metadata };
 }
 /** The two Dodo calls the webhook may need (injected, so tests fake them). Field and route names from Dodo's API
  *  reference (GET /payments/{id}, GET /subscriptions/{id}, PATCH /subscriptions/{id}); confirmed in test mode. */

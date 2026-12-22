@@ -170,11 +170,11 @@
   "context_chars": 38000,
   "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T17:20:34Z",
+  "updated": "2026-12-22T19:58:56Z",
   "tries": 1,
   "output": "00-hq/knowledge/K037.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable"
  },
  {
   "id": "K049",
@@ -1385,7 +1385,7 @@
   ],
   "output": "00-hq/knowledge/K313.md",
   "min_items": 25,
-  "updated": "2026-12-22T17:22:19Z",
+  "updated": "2026-12-22T20:00:41Z",
   "tries": 2,
   "editor_fix": 1,
   "last_error": "no model answered"
@@ -1428,7 +1428,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-09T05:30:00Z",
   "context_chars": 20000,
   "id": "K316",
@@ -1443,7 +1443,10 @@
   "output": "00-hq/knowledge/K316.md",
   "min_items": 8,
   "updated": "2026-12-09T07:21:23Z",
-  "tries": 1
+  "tries": 1,
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft marks 4 out of 8 pages as UNVERIFIED, failing the task requirement to translate all 8 policy pages into Telugu.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "b1",
@@ -1469,7 +1472,7 @@
  {
   "world": "b1",
   "priority": "P2",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-09T12:30:00Z",
   "context_chars": 20000,
   "id": "K319",
@@ -1481,12 +1484,15 @@
   ],
   "min_items": 20,
   "updated": "2026-12-09T07:50:08Z",
-  "output": "00-hq/knowledge/K319.md"
+  "output": "00-hq/knowledge/K319.md",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft meets the task requirements, provides the 20 numbered reviews with English, current Telugu, improved Telugu where needed, and concise reasons, without adding any unverified or extraneous information.",
+  "closed_by": "closer (free models)"
  },
  {
   "world": "b1",
   "priority": "P2",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-09T12:30:00Z",
   "context_chars": 20000,
   "id": "K320",
@@ -1500,7 +1506,10 @@
   "min_items": 10,
   "updated": "2026-12-09T07:54:45Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K320.md"
+  "output": "00-hq/knowledge/K320.md",
+  "reviewed": "2026-12-22T18:40:12Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft cites specific line numbers and code logic that are not present in the provided context, making the findings unverifiable and potentially hallucinated.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-post-20261210",
@@ -2079,5 +2088,21 @@
   },
   "output": "00-hq/knowledge/CEO-b1-20261222-2.md",
   "editor_fix": 1
+ },
+ {
+  "id": "R-b1-post-20261223",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator"
  }
 ]

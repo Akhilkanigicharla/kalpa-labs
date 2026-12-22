@@ -29,3 +29,19 @@ test("the home page has one Add to Chrome primary above the fold and a real prod
   assert.match(hero, /href="privacy\.html"/, "privacy is a text link in the hero");
   for (const s of ["light", "dark"]) assert.ok(fs.existsSync(path.join(dist, `shots/popup-${s}.png`)), `popup-${s}.png copied`);
 });
+
+test("the home page shows sharing in three steps: decorative CSS mock, real captions, still frames with reduced motion", () => {
+  const h = read("index.html");
+  const demo = h.slice(h.indexOf('aria-labelledby="demo"'), h.indexOf("</section>", h.indexOf('aria-labelledby="demo"')));
+  assert.match(demo, /<h2 id="demo">See it work<\/h2>/);
+  assert.equal((demo.match(/<li class="step/g) || []).length, 3, "three steps");
+  assert.equal((demo.match(/class="mock[^"]*" aria-hidden="true"/g) || []).length, 3, "each mock is hidden from screen readers");
+  for (const t of ["Group your tabs", "Tap Share", "Your friend taps Open all"]) assert.match(demo, new RegExp(`<h3>${t}</h3>`));
+  assert.doesNotMatch(demo, /<(img|video|iframe|script)\b|https?:\/\/(?!kalpalabs)/, "no media, scripts or outside assets in the mock");
+  const css = fs.readFileSync(path.join(dist, "site.css"), "utf8");
+  const motion = css.indexOf("@media (prefers-reduced-motion:no-preference){\n  /* each step");
+  assert.ok(motion > 0, "the demo animates only when motion is allowed");
+  const outside = css.slice(css.indexOf("/* \"See it work\""), motion);
+  assert.doesNotMatch(outside, /animation\s*:/, "no demo animation outside the no-preference block, so reduced motion shows still frames");
+  assert.doesNotMatch(css.slice(motion), /@media \(prefers-reduced-motion:reduce\)/);
+});

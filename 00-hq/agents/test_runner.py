@@ -110,6 +110,11 @@ class Runner(unittest.TestCase):
         self.assertIn("generativelanguage", url)
         self.assertEqual((pay["max_tokens"], pay.get("reasoning_effort")), (8000, "low"))
 
+    def test_gemma_on_gemini_api_gets_no_reasoning_effort(self):
+        post = fake_post(["ok"])
+        R.call([("GEMINI_API_KEY", R.GM_URL, "gemma-4-26b-a4b-it")], [{"role": "user", "content": "hi"}], {"GEMINI_API_KEY": "x"}, post)
+        self.assertNotIn("reasoning_effort", post.calls[0][1])
+
     def test_min_items_sends_short_drafts_back(self):
         self.task["min_items"] = 20
         short = "\n".join(f"{i}. row" for i in range(1, 13))

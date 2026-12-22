@@ -145,3 +145,17 @@ Tests: `node --test 03-kits/tracker-app/tests/core.test.js` (62, incl. 5 new: st
 | 20 | Graceful error recovery | Done: an exam date that moves before a chosen start day makes the plan start today (core test). |
 
 Other rows: not relevant to this change (no new table, search, tier or page). Missing: native-speaker read of the new Telugu/Hindi strings (C107).
+
+## Verified buyer reviews (22 Dec 2026): review form `00-hq/site/review/` and the reviews block on kit pages
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Optimistic UI | Not relevant: a review save must be confirmed by the server before "saved" shows. |
+| 2 | Skeleton loaders | Done: the form shows grey skeleton lines while the order loads. |
+| 5 | Loading and empty states | Done: zero shown reviews = the block stays hidden (no placeholder); a broken or old link shows a plain message. |
+| 6 | Autosave | Not relevant: a short form; on a failed save the words stay in the boxes. |
+| 7 | Smart form validation | Done: rating required with a message, 600/40 character caps with a live counter, server checks again. |
+| 8 | Destructive-action protection | Done: "Delete my review" asks "Delete your review for good?" with "Keep it" focused. |
+| 9 | Graceful error recovery | Done: offline and server errors keep the form and say what to do; double taps save once. |
+| 12 | Mobile layout | Done in code (48 px stars and fields, 52 px button); 390 px tap sweep runs in CI (not run in the build session: no browser). |
+| other rows | as above for the shop pages | unchanged |
+

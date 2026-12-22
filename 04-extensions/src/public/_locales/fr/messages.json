@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat"
+  "message": "Tab Lifeboat – Sauvegarde onglets et groupes"
  },
  "extDesc": {
-  "message": "Enregistrez tous vos onglets et groupes en un clic. Instantanés automatiques : ni plantage ni mise à jour ne les efface."
+  "message": "Sauvegarde auto des onglets et groupes toutes les 5 min. Restauration en un clic. Partage par lien ou QR. Sans compte."
  }
 }

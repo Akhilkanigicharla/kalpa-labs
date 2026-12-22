@@ -6096,7 +6096,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-tips-b8-2026w52",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-22T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "backcheck",
@@ -6115,7 +6115,34 @@
    "00-hq/knowledge/M-tips-b8-2026w52-telugu-r2.md",
    "00-hq/knowledge/M-tips-b8-2026w52-hindi-r2.md"
   ],
-  "updated": "2026-12-22T07:21:34Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-22T07:56:15Z",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-backcheck-r2.md"
+ },
+ {
+  "id": "M-tips-b8-2026w52-pack-r2",
+  "world": "marketing",
+  "priority": "P1",
+  "status": "review",
+  "owner": "Lens",
+  "kind": "copy",
+  "title": "Marketing pack for legal review: posts, page and outreach (M-tips-b8-2026w52)",
+  "output": "00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r2.md",
+  "legal_gate": true,
+  "lint_checked": true,
+  "campaign": "M-tips-b8-2026w52",
+  "stage": "pack",
+  "round": 2,
+  "product": null,
+  "camp_world": "b8",
+  "created": "2026-12-22T00:00:00Z",
+  "updated": "2026-12-22T00:00:00Z"
  }
 ]

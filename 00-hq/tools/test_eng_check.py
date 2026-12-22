@@ -252,6 +252,16 @@ def test_user_break_rules(tmp_path):   # rows 114-123 (17 Dec 2026 reels): one b
 
 
 
+def test_source_maps_rule(tmp_path):   # row 144 (22 Dec 2026 anti-clone reel): inline or Next.js production maps are debug output too
+    rows = lambda server: {r[0].split(" (")[0]: r[1] for r in e.users_rows([], server)}
+    for i, text in enumerate(["export default { build: { sourcemap: 'inline' } }", "module.exports = { productionBrowserSourceMaps: true }"]):
+        q = tmp_path / f"cfg{i}.js"
+        q.write_text(text, encoding="utf-8")
+        assert rows([q])["Debug Mode Off in Production"] == "FAIL", text
+    ok = tmp_path / "cfg_ok.js"
+    ok.write_text("export default { build: { sourcemap: false } }\n", encoding="utf-8")
+    assert rows([ok])["Debug Mode Off in Production"] == "PASS"
+
 def test_pentest_rules(tmp_path):   # rows 124-143 (18 Dec 2026 reel "20 pen-test level ways a stranger hacks your app")
     def f(name, text):
         q = tmp_path / name

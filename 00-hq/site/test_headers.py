@@ -161,6 +161,30 @@ class NetlifySites(unittest.TestCase, Common):
                 self.assertEqual(h.get("x-frame-options"), "DENY", path)
                 self.assert_csp(path, h["content-security-policy"])
 
+    def test_pinveil_on_hq(self):
+        # PinVeil is served from the HQ site under /pinveil/ (stage_apps.sh). Its pages get a second CSP with no 'unsafe-inline'
+        # anywhere and form-action 'none' (pen test 22 Dec 2026); dashboard and phone page are no-store and noindex.
+        rules = netlify_rules("00-hq/site/netlify.toml")
+        for path in ["/pinveil/", "/pinveil/index.html", "/pinveil/dashboard/", "/pinveil/phone.html", "/pinveil/docs/api.html"]:
+            with self.subTest(path=path):
+                h = headers_for(rules, path)
+                self.assert_basics(path, h, False)
+                self.assertEqual(h.get("x-frame-options"), "DENY", path)
+                policies = h["content-security-policy"].split(", ")
+                self.assertEqual(len(policies), 2, path)
+                strict = csp(policies[1])
+                self.assert_csp(path, policies[1])
+                self.assertEqual(strict["style-src"], ["'self'"], path)
+                self.assertEqual(strict["form-action"], ["'none'"], path)
+                self.assertEqual(strict["connect-src"], ["'self'"], path)
+        for path in ["/pinveil/dashboard/", "/pinveil/phone.html", "/pinveil/phone"]:
+            h = headers_for(rules, path)
+            self.assertEqual(h.get("cache-control"), "no-store", path)
+            self.assertIn("noindex", h.get("x-robots-tag", ""), path)
+        for f in sorted((ROOT / "08-microapps/pinveil").rglob("*.html")):
+            if "node_modules" in f.parts or "test" in f.parts or "packages" in f.parts: continue
+            self.assert_page("PinVeil " + str(f.relative_to(ROOT)), f)
+
     def test_hq_style_unsafe_inline_is_documented(self):
         # style-src 'unsafe-inline' only where the page/script writes style="" attributes; the toml must say why
         for name, (cfg, _, _) in NETLIFY.items():

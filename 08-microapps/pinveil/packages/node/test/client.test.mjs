@@ -111,3 +111,17 @@ test("webhooks: good signature passes; tampered, old, wrong secret and malformed
   const t = Math.floor(Date.now() / 1000);
   assert.equal(verifyWebhook(body, signWebhook(body, whsec, t), whsec).id, "evt_1");
 });
+
+test("never follows a redirect, so the secret key can't be carried to another host (pen test 22 Dec 2026, F10)", async (t) => {
+  const http = await import("node:http");
+  const seen = [];
+  const evil = http.createServer((req, res) => { seen.push(req.headers.authorization || ""); res.end("{}"); });
+  await new Promise((r) => evil.listen(0, "127.0.0.1", r));
+  const bounce = http.createServer((req, res) => { res.writeHead(307, { location: `http://127.0.0.1:${evil.address().port}/steal` }); res.end(); });
+  await new Promise((r) => bounce.listen(0, "127.0.0.1", r));
+  t.after(() => { evil.close(); bounce.close(); });
+  const pv = new PinVeil("pv_secret_test_FAKE_TEST_ONLY_0123456789", { apiBase: `http://127.0.0.1:${bounce.address().port}/pinveil/api/v1`, maxRetries: 0 });
+  await assert.rejects(pv.verify("ses_abcdefghijklmnopqrstuv"), (e) => e.code === "redirect_refused" && e.status === 307);
+  await assert.rejects(pv.accounts.set("cust_1", "4071"), (e) => e.code === "redirect_refused");
+  assert.deepEqual(seen, [], "the redirect target was never called");
+});

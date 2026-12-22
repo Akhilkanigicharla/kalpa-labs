@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path[:0] = [os.path.join(HERE, "..", "src"), HERE]
 
 import pinveil  # noqa: E402
-from pinveil import (PinVeil, verify_webhook, InvalidRequestError, NotFoundError, LockedError,  # noqa: E402
+from pinveil import (PinVeil, PinVeilError, verify_webhook, InvalidRequestError, NotFoundError, LockedError,  # noqa: E402
                      AuthenticationError, RateLimitError, SignatureVerificationError)
 from fake_server import start, SECRET_KEY  # noqa: E402
 
@@ -145,3 +145,43 @@ class WebhookTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RedirectTests(unittest.TestCase):
+    """Pen test 22 Dec 2026 (F10): urllib would follow a redirect WITH the Authorization header; the client must not."""
+
+    def test_redirect_not_followed(self):
+        import threading
+        from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+        seen = []
+
+        class Evil(BaseHTTPRequestHandler):
+            def do_POST(self):  # noqa: N802
+                seen.append(self.headers.get("Authorization", ""))
+                self.send_response(200); self.end_headers(); self.wfile.write(b"{}")
+
+            do_GET = do_POST  # urllib turns a redirected POST into a GET and keeps the Authorization header
+
+            def log_message(self, *a):
+                pass
+
+        evil = ThreadingHTTPServer(("127.0.0.1", 0), Evil)
+
+        class Bounce(BaseHTTPRequestHandler):
+            def do_POST(self):  # noqa: N802
+                self.send_response(302); self.send_header("Location", "http://127.0.0.1:%d/steal" % evil.server_address[1]); self.end_headers()
+
+            def log_message(self, *a):
+                pass
+
+        bounce = ThreadingHTTPServer(("127.0.0.1", 0), Bounce)
+        for s in (evil, bounce):
+            threading.Thread(target=s.serve_forever, daemon=True).start()
+        try:
+            pv = PinVeil("pv_secret_test_FAKE_TEST_ONLY_0123456789", api_base="http://127.0.0.1:%d/pinveil/api/v1" % bounce.server_address[1], max_retries=0)
+            with self.assertRaises(PinVeilError) as cm:
+                pv.verify("ses_abcdefghijklmnopqrstuv")
+            self.assertEqual(cm.exception.status, 302)
+            self.assertEqual(seen, [])
+        finally:
+            evil.shutdown(); bounce.shutdown()

@@ -144,6 +144,7 @@ class PinVeil {
           headers: Object.assign({ authorization: "Bearer " + this._key, accept: "application/json", "user-agent": "pinveil-node/" + VERSION }, payload ? { "content-type": "application/json" } : {}),
           body: payload,
           signal: AbortSignal.timeout(this.timeoutMs),
+          redirect: "manual",          // never follow: a redirect would carry the secret key to another address (pen test F10)
         });
       } catch (e) {
         // a request that may have reached the server is only repeated when repeating is harmless
@@ -153,6 +154,7 @@ class PinVeil {
       let data = null;
       const text = res.status === 204 ? "" : await res.text();
       if (text) { try { data = JSON.parse(text); } catch { data = null; } }
+      if (res.status >= 300 && res.status < 400) throw new ApiError("PinVeil answered with a redirect. The SDK never follows one, so your secret key isn't sent anywhere else. Check apiBase.", { code: "redirect_refused", status: res.status });
       if (res.ok) {
         if (res.status !== 204 && data === null) throw new ApiError("PinVeil sent an answer that isn't JSON.", { code: "bad_response", status: res.status });
         return data;

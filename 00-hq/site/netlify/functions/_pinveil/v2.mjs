@@ -285,7 +285,11 @@ export async function handle(req, { ip = "?", store, secret, now = Date.now(), w
     }
   } catch (e) {
     if (e instanceof Response) res = e;
-    else { console.error("pinveil v2", route, e && e.message); res = err(500, "server_error", "Something went wrong. Start again."); }   // never logs bodies, PINs, taps or layouts
+    else {   // never logs bodies, PINs, taps, layouts, tokens or end-user ids: the route pattern and a short error text only (pen test F12)
+      console.error("pinveil v2", route.replace(/^accounts\/[^/]+/, "accounts/:user").replace(/^dash\/projects\/[^/]+/, "dash/projects/:pid").slice(0, 80),
+        String((e && e.message) || "").slice(0, 200));
+      res = err(500, "server_error", "Something went wrong. Start again.");
+    }
   }
   if (ctx.cors && req.method !== "OPTIONS") for (const [k, v] of Object.entries(ctx.cors)) res.headers.set(k, v);
   if (later.length) await Promise.all(later);

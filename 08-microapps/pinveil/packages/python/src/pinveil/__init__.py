@@ -194,7 +194,7 @@ class PinVeil:
         while True:
             req = urllib.request.Request(self.api_base + path, data=data, method=method, headers=headers)
             try:
-                with urllib.request.urlopen(req, timeout=self.timeout) as res:  # noqa: S310 (scheme checked above)
+                with _OPENER.open(req, timeout=self.timeout) as res:  # noqa: S310 (scheme checked above)
                     status, text = res.status, res.read(1 << 20).decode("utf-8", "replace")
                     retry_after = res.headers.get("Retry-After")
             except urllib.error.HTTPError as e:
@@ -222,6 +222,17 @@ class PinVeil:
                     ra = 0.0
                 time.sleep(ra if 0 < ra <= 30 else _backoff(attempt)); attempt += 1; continue
             raise _error_for(status, parsed)
+
+
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    """urllib would follow a redirect and send the Authorization header with it, even to another host. Never follow one
+    (pen test F10): a 3xx comes back as an error and the secret key goes nowhere else."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):  # noqa: D102
+        return None
+
+
+_OPENER = urllib.request.build_opener(_NoRedirect)
 
 
 def _backoff(attempt: int) -> float:

@@ -160,3 +160,24 @@ test("stdio entry point answers an MCP client", async () => {
   assert.equal(client.getServerVersion().name, "pinveil");
   await client.close();
 });
+
+test("pen test 22 Dec 2026: API calls never follow a redirect (the test key stays put); add_to_project refuses paths that leave the folder", async () => {
+  const inits = [];
+  const bouncing = async (url, init) => { inits.push(init); return new Response("", { status: 302, headers: { location: "https://evil.test/" } }); };
+  const c = await connect({ PINVEIL_SECRET_KEY: "pv_secret_test_FAKE_TEST_ONLY_0001", PINVEIL_API_BASE: API }, bouncing);
+  const r = await c.call("pinveil_create_test_session", { user: "u1" });
+  assert.ok(r.error, r.text);
+  assert.ok(inits.length > 0 && inits.every((i) => i.redirect === "manual"));
+  for (const folder of ["relative/path", "/", "/definitely/not/here/" + Date.now()]) {
+    const w = await c.call("pinveil_add_to_project", { folder, framework: "express", apply: true });
+    assert.ok(w.error, folder + ": " + w.text);
+  }
+  await c.close();
+  const { inside } = await import("../src/fsguard.js");
+  const root = mkdtempSync(path.join(tmpdir(), "pv-guard-"));
+  for (const bad of ["../x", "a/../../x", "/etc/passwd", "a\0b", ""]) assert.throws(() => inside(root, bad), bad);
+  mkdirSync(path.join(root, "real")); symlinkSync("/tmp", path.join(root, "link"));
+  assert.throws(() => inside(root, "link/x"), /link/);
+  assert.ok(inside(root, "real/x").startsWith(root + path.sep));
+  rmSync(root, { recursive: true, force: true });
+});

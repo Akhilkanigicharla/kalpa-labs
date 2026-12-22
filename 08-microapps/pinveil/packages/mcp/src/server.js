@@ -29,7 +29,7 @@ function apiBase(env) {
 }
 async function call(env, fetchImpl, key, method, p, body) {
   const res = await fetchImpl(apiBase(env) + p, {
-    method, signal: AbortSignal.timeout(10000),
+    method, signal: AbortSignal.timeout(10000), redirect: "manual",   // a redirect would carry the key elsewhere: never followed
     headers: Object.assign({ authorization: "Bearer " + key, accept: "application/json", "user-agent": "pinveil-mcp/" + VERSION }, body ? { "content-type": "application/json" } : {}),
     body: body ? JSON.stringify(body) : undefined,
   });

@@ -636,7 +636,7 @@ $("trash-empty").addEventListener("click", async () => {
   const drawSchedules = async () => {
     const [r, list] = await Promise.all([send<{ schedules: Schedule[]; max: number }>({ type: "schedule-list" }), send<{ sessions: Row[] }>({ type: "list" })]);
     const sel = $<HTMLSelectElement>("sched-session"); const keep = sel.value;
-    sel.replaceChildren(new Option("Pick a saved session…", ""), ...(list.sessions ?? []).filter((x) => x.kind !== "auto").map((x) => new Option(`${x.name} (${plural(x.tabs, "tab")})`, x.id)));
+    sel.replaceChildren(new Option(translate("Pick a saved session…", LANG), ""), ...(list.sessions ?? []).filter((x) => x.kind !== "auto").map((x) => new Option(`${x.name} (${plural(x.tabs, "tab")})`, x.id)));
     sel.value = keep;
     const ul = $("sched-list"); ul.replaceChildren();
     if (!r.ok || !r.schedules.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "No schedules yet."; ul.append(li); return; }

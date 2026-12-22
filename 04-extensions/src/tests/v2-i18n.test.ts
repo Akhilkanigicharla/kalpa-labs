@@ -59,10 +59,29 @@ const SAMPLES = [
   "Keep a copy outside the browser.", "Download a backup file now and then, or back up to your own Google Drive with Pro.", "14 days of Pro, free",
   "Every feature is open for 14 days: Google Drive backup, sync between your computers, up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.",
   "Private by design: your tabs never leave this computer unless you turn on Google Drive backup, and then they go only to your own Drive.",
+  // v2.7 sharing, invites, schedules, focus timer, starter packs, share page (22 Dec 2026)
+  "Share this tab group", "Share group", "Share “Work 💼”", "Making the link…", "3 tabs in 2 groups. Your friend opens them in one tap, no account needed.",
+  "Sign-in codes were removed from 2 addresses, so your accounts stay yours.", "Free shares up to 20 tabs at a time; 5 tabs left out. Pro shares up to 100.",
+  "1 tab left out: only web pages can be shared.", "Link copied. Paste it in any chat or email.", "Point your phone's camera here to open these tabs on your phone.",
+  "Focus on this tab group: 25 min left. Then it's saved and closed.", "Focus started on Work 💼. When the time is up it's saved, then closed. Nothing is lost.",
+  "Timer stopped. Your tabs stay open.", "The focus timer is part of Pro. Your free trial or Pro turns it on.",
+  "Share tabs and invite friends", "Every saved session and tab group has a", "(up to 12 a year). We count paid upgrades only, never installs or reviews.",
+  "Opened a preview of 4 tabs. Nothing opens until you choose.", "2 months of Pro added. Thank you for spreading the word!",
+  "1 friend bought Pro. Your reward arrives 14 days after their payment.", "Done: 7 extra days of Pro added. Enjoy!",
+  "That doesn't look like an invite code. It has 8 letters and numbers, like K7M2Q9XA.", "This browser has already used an invite code.",
+  "Open tabs on a schedule", "Save and close at (optional)", "Weekdays at 09:00, saves and closes at 18:00", "· Mon, Wed, Fri at 07:30",
+  "Scheduled: Work 💼, Sun, Mon, Tue, Wed, Thu, Fri at 09:00, saves and closes at 18:00. Keep the browser running at that time.",
+  "Pick a time to close it, or leave it empty.", "The close time must be different from the open time.", "Free has 1 schedule. Pro has up to 20.",
+  "Ready-made tab groups. Add one to your saved sessions, open it as a coloured group, and share it with a friend.", "Free, well-known courses · 5 tabs",
+  "Look things up, read papers, translate · 4 tabs", "Group your tabs, then share them", "3. Your friend opens all of them in one tap.",
+  "Private by design: your tabs never leave this computer unless you turn on Google Drive backup (then they go only to your own Drive) or share a link yourself.",
+  "Tab Lifeboat · tabs shared with you", "Checking the link…", "Open all 12", "3 tabs in 2 groups · 2 left out (not web pages)",
+  "Opened 3 tabs in a new window, in 2 tab groups.", "This link was made by a newer Tab Lifeboat. Update Tab Lifeboat, then open the link again.",
+  "Saved to your sessions. Open it any time from the Tab Lifeboat button.",
 ];
 const NAMES = ["Work 💼", "Study", "work", "Archived tabs"];
 
-const KEEP = [...NAMES, "Tab Lifeboat", "Google Drive", "Google", "Pro", "Free", "KB", "OneTab", "Session Buddy", "Toby", "Arc"];
+const KEEP = [...NAMES, "Tab Lifeboat", "Google Drive", "Google", "Pro", "Free", "KB", "OneTab", "Session Buddy", "Toby", "Arc", "K7M2Q9XA"];
 const strip = (x: string) => { let r = x; for (const k of KEEP) r = r.split(k).join(" "); return r.toLowerCase(); };
 /** Three English words in a row from the original still in the output means a sentence was left in English. */
 function leftEnglish(src: string, out: string): boolean {

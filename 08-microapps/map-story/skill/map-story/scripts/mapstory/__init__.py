@@ -1,2 +1,2 @@
 """map-story: animated vintage-atlas map videos from a JSON story file."""
-VERSION = "1.0.0"
+VERSION = "1.1.0"

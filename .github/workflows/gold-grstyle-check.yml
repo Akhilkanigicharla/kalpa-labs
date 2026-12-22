@@ -1,0 +1,35 @@
+# A515/A517: READ-ONLY look at the gold demo server (memory, chart profile, which preset runs, today's trades).
+# Changes nothing on the server or the account. Research branch only.
+name: gold-grstyle-check
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/best-gold-bots]
+    paths: [".github/workflows/gold-grstyle-check.yml"]
+permissions: { contents: read }
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Read-only server look
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          set -euo pipefail
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'set +e; echo "== cpu/mem"; nproc; free -m; uname -m; df -h / | tail -1;
+            echo "== top memory"; ps -eo rss,comm --sort=-rss | head -8;
+            M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; echo "== charts"; sudo -n ls -la "$M/MQL5/Profiles/Charts/" 2>&1; sudo -n sh -c "ls -la \"$M/MQL5/Profiles/Charts/\"*/" 2>&1 | head -20;
+            echo "== experts"; sudo -n ls "$M/MQL5/Experts/" 2>&1;
+            echo "== services"; systemctl is-active kalpa-mt5 kalpa-watchdog.timer; sudo -n /usr/local/bin/kalpa-status 2>&1 | head -20;
+            echo "== v19 on server"; X="$M/MQL5/Experts/EA_XAUUSD"; sudo -n grep -c "inp_WildGoldCut" "$X/Execution/CMixEngine.mqh"; sudo -n ls -la --time-style=full-iso "$X/EA_XAUUSD.ex5" "$X/Execution/CMixEngine.mqh" | cut -c30-200; sudo -n tail -n 2 "$M/MQL5/Presets/Demo_v19_wildgold_10K.set"; sudo -n grep -c "=" "$M/MQL5/Presets/Demo_v19_wildgold_10K.set"; sudo -n grep -ac "WildGoldCut" "$X/EA_XAUUSD.ex5";
+            echo "== preset"; sudo -n sed -n "s/^\(ExpertParameters\|Symbol\|Period\)=/&/p" /home/mt5/.wine/drive_c/kalpa_start.ini;
+            F="$M/MQL5/Files"; L="$F/EA_XAUUSD_log.txt"; T="2026.12.22";
+            echo "== init today"; sudo -n grep -a "$T" "$L" | grep -a "INITIALIZATION COMPLETE\|Mix engine init\|WildGold\|wild" | cut -c1-220 | tail -n 6;
+            echo "== reasons today (count)"; sudo -n grep -a "$T" "$L" | grep -aoE "gate closed: [a-z_ ]+|skipped: [A-Za-z_ ]+|-> (take|skip)|wild-gold skip|ML inputs not ready|DAILY STOP|Suspend[a-zA-Z_ ]*|not allowed[a-z ]*|retcode[= ][0-9]+|order[a-z ]+failed" | sort | uniq -c | sort -rn | head -25;
+            echo "== mix lines today (not gate)"; sudo -n grep -a "$T" "$L" | grep -a "MIX\|ORDER\|TRADE\|EXEC" | grep -av "gate closed" | cut -c1-230 | tail -n 30;
+            echo "== state changes today"; sudo -n grep -a "$T" "$L" | grep -ai "state\|suspend\|resume" | grep -av Heartbeat | cut -c1-200 | tail -n 12;
+            echo "== terminal journal"; J="$M/logs"; f=$(sudo -n ls -t "$J" 2>/dev/null | head -1); sudo -n sh -c "iconv -f UTF-16LE -t UTF-8 \"$J/$f\" 2>/dev/null || cat \"$J/$f\"" | grep -aiE "autotrad|algo|trading is disabled|not allowed|expert|login|authoriz|connect" | tail -n 15 | cut -c1-200;
+            echo "== experts journal"; E="$M/MQL5/Logs"; f=$(sudo -n ls -t "$E" 2>/dev/null | head -1); sudo -n sh -c "iconv -f UTF-16LE -t UTF-8 \"$E/$f\" 2>/dev/null || cat \"$E/$f\"" | grep -aiE "error|failed|disabled|not allowed|retcode|10027|10017|10018" | tail -n 15 | cut -c1-200' || true
+          rm -f ~/.ssh/k

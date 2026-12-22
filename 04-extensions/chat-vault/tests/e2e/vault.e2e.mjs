@@ -53,7 +53,7 @@ const LAYOUT = () => {
     if (!clip && (r.right > vw + 1 || r.left < -1)) bad.push(`${el.tagName.toLowerCase()}${el.className ? `.${String(el.className).split(" ")[0]}` : ""} ${Math.round(r.right)}`);
   }
   const small = [...document.querySelectorAll("main button, main a.btn, main select")].filter((b) => { const r = b.getBoundingClientRect(); return r.width && r.height < 44; }).map((b) => (b.textContent || b.getAttribute("aria-label") || "").trim().slice(0, 24));
-  const fonts = ["Rozha One", "Anek Latin"].every((n) => [...document.fonts].some((f) => f.family.includes(n) && f.status === "loaded"));
+  const fonts = ["Inter"].every((n) => [...document.fonts].some((f) => f.family.includes(n) && f.status === "loaded"));
   return { scrollW: document.documentElement.scrollWidth, vw, bad: bad.slice(0, 5), small, fonts };
 };
 
@@ -152,7 +152,7 @@ try {
           const L = await pg.evaluate(LAYOUT);
           check(L.scrollW <= L.vw + 1 && !L.bad.length, `${name} @390: no sideways scroll ${L.bad.join(", ")}`);
           check(!L.small.length, `${name} @390: touch targets ≥ 44 px ${L.small.join(", ")}`);
-          check(L.fonts, `${name}: Rozha One + Anek Latin loaded`);
+          check(L.fonts, `${name}: Inter loaded`);
         }
       }
     }

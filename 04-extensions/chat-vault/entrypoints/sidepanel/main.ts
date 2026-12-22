@@ -1,9 +1,9 @@
 // The side panel: what's on this tab, one-tap save, a quick search and a way into the full vault.
 import { BRAND } from "../../lib/brand";
 document.title = BRAND.name;
-import "@fontsource/anek-latin/400.css";
-import "@fontsource/anek-latin/600.css";
-import "@fontsource/rozha-one/400.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
 import "../../assets/ui.css";
 import { allChats } from "../../lib/db";
 import { SITE_NAMES, type SiteId } from "../../lib/model";

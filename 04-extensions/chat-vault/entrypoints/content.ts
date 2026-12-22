@@ -67,11 +67,11 @@ export default defineContentScript({
     const root = host.attachShadow({ mode: "closed" });
     root.innerHTML = `<style>
       :host{all:initial}
-      button{position:fixed;right:16px;bottom:88px;z-index:2147483000;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid #2F6A3A;border-radius:999px;background:#FCFAF4;color:#1E2A1F;font:600 13px/1 system-ui,sans-serif;box-shadow:0 6px 18px -10px rgba(0,0,0,.45);cursor:pointer;opacity:.9;transition:opacity .15s,transform .15s}
-      button:hover{opacity:1}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid #C38E12;outline-offset:2px}
-      @media (prefers-color-scheme:dark){button{background:#16231A;color:#ECE7D8;border-color:#8FCB8C}}
-      .t{position:fixed;right:16px;bottom:136px;z-index:2147483000;max-width:320px;padding:10px 14px;border-radius:12px;background:#1D3A25;color:#F4EEDC;font:14px/1.4 system-ui,sans-serif;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
-      .t.warn{background:#7A3F1E}
+      button{position:fixed;right:16px;bottom:88px;z-index:2147483000;display:flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border:1px solid #1E4FD8;border-radius:999px;background:#FFFFFF;color:#111827;font:600 13px/1 system-ui,sans-serif;box-shadow:0 6px 18px -10px rgba(0,0,0,.45);cursor:pointer;opacity:.9;transition:opacity .15s,transform .15s}
+      button:hover{opacity:1}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid #F2B705;outline-offset:2px}
+      @media (prefers-color-scheme:dark){button{background:#121A2E;color:#E8ECF4;border-color:#7DA2FF}}
+      .t{position:fixed;right:16px;bottom:136px;z-index:2147483000;max-width:320px;padding:10px 14px;border-radius:12px;background:#111827;color:#F5F7FB;font:14px/1.4 system-ui,sans-serif;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)}
+      .t.warn{background:#9A3412}
       @media (prefers-reduced-motion:reduce){button{transition:none}}
     </style><button type="button" aria-label="Save this chat to ${BRAND.name}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>Save</button>`;
     const btn = root.querySelector("button") as HTMLButtonElement;

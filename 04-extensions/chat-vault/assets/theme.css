@@ -1,0 +1,27 @@
+/* AI Chat Vault's own look (Dec 2026): calm white and blue, Inter for every word, so it reads clean and familiar to
+   people anywhere. Overrides the shared Kalpa tokens only for this product. Inter: OFL (rsms.me/inter). */
+:root{
+  --bg:#F6F7F9; --panel:#FFFFFF; --fg:#111827; --muted:#5B6475; --rule:#E2E6ED; --soft:#EEF2F8;
+  --accent:#1E4FD8; --accent-fg:#FFFFFF; --gold:#F2B705; --ok:#16794C; --warn:#9A6400; --bad:#C2362B;
+  --hero:#0F1B3D; --hero-fg:#F5F7FB; --hero-mute:#B7C3DE; --leaf:#1E4FD8; --madder:#B4532A;
+  --f-display:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r-s:8px; --r-m:12px; --r-l:16px;
+  --shadow:0 1px 2px rgb(16 24 40 / .05),0 1px 3px rgb(16 24 40 / .06);
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1020; --panel:#121A2E; --fg:#E8ECF4; --muted:#9AA6BD; --rule:#25304A; --soft:#18223A;
+  --accent:#7DA2FF; --accent-fg:#0B1020; --gold:#F2C94C; --ok:#4FC98A; --warn:#F2C94C; --bad:#F07A6B; --leaf:#7DA2FF;
+  --shadow:0 1px 2px rgb(0 0 0 / .4)}}
+:root[data-theme="dark"]{
+  --bg:#0B1020; --panel:#121A2E; --fg:#E8ECF4; --muted:#9AA6BD; --rule:#25304A; --soft:#18223A;
+  --accent:#7DA2FF; --accent-fg:#0B1020; --gold:#F2C94C; --ok:#4FC98A; --warn:#F2C94C; --bad:#F07A6B; --leaf:#7DA2FF;
+  --shadow:0 1px 2px rgb(0 0 0 / .4)}
+html,body{font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:650;letter-spacing:-.015em}
+h1{font-size:clamp(1.5rem,2.4vw,1.85rem)}
+h2{font-size:1.15rem}
+.brand{font:650 18px var(--f-display);letter-spacing:-.01em}
+.card{box-shadow:var(--shadow)}
+[hidden]{display:none!important}
+mark,mark.hl{background:color-mix(in srgb,var(--gold) 38%,transparent);color:inherit;border-radius:3px;padding:0 2px}

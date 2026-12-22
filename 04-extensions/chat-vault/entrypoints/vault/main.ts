@@ -1,9 +1,9 @@
 // The vault screen: router, keyboard and boot. Each screen lives in views/; shared helpers in ui.ts, state in state.ts.
 // Everything runs on this computer.
 import { BRAND } from "../../lib/brand";
-import "@fontsource/anek-latin/400.css";
-import "@fontsource/anek-latin/600.css";
-import "@fontsource/rozha-one/400.css";
+import "@fontsource/inter/400.css";
+import "@fontsource/inter/600.css";
+import "@fontsource/inter/700.css";
 import "../../assets/ui.css";
 import * as db from "../../lib/db";
 import { needsCheck, recheck } from "../../lib/pro";

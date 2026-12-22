@@ -1,5 +1,6 @@
 /* AI Chat Vault screens. Kalpa design system: tokens.css (Kalpavruksha greens, bark, gold), Rozha One + Anek Latin. */
 @import "./tokens.css";
+@import "./theme.css";
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);-webkit-text-size-adjust:100%}
 :root[data-theme="light"]{color-scheme:light}

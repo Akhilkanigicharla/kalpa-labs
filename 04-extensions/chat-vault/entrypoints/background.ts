@@ -41,7 +41,7 @@ export default defineBackground(() => {
     saveChat(m.chat, "page").then((r) => {
       reply({ ok: true, added: r.added, total: r.chat.messages.length, created: r.created });
       if (sender.tab?.id !== undefined) {
-        void browser.action.setBadgeBackgroundColor({ color: "#2F6A3A", tabId: sender.tab.id });
+        void browser.action.setBadgeBackgroundColor({ color: "#1E4FD8", tabId: sender.tab.id });
         void browser.action.setBadgeText({ text: "✓", tabId: sender.tab.id });
         setTimeout(() => void browser.action.setBadgeText({ text: "", tabId: sender.tab?.id }), 3000);
       }

@@ -80,7 +80,7 @@ jobs:
           python 00-hq/sales/desk.py draft --db dry/crm.enc --dry --max 3
           python 00-hq/sales/desk.py cards --db dry/crm.enc --dry
           python 00-hq/sales/desk.py export --db dry/crm.enc --out leads/crm-dry.csv
-      - name: 3. Studio: carousel + reel from the legal-checked pack
+      - name: "3. Studio, carousel + reel from the legal-checked pack"
         run: |
           python 00-hq/studio/studio.py carousel --pack "$PACK" --out media/carousel
           python 00-hq/studio/studio.py check --path media/carousel

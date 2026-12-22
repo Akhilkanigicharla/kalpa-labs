@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pinveil"
+version = "0.2.0"
+description = "PinVeil server library for Python: set PINs, create sessions, verify results, read events, check webhook signatures. Standard library only."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "Proprietary (UNLICENSED), Kalpa Labs" }
+dependencies = []
+classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed", "Private :: Do Not Upload"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+pinveil = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -324,7 +324,7 @@ def hub_page(os_):
     rows = "".join(f'<li><a class="item" href="{HUB}{s}/"><h3>{esc(o["name"])}</h3><p>{esc(o["card"])}</p>{price_line(o)}{CHEV}</a></li>'
                    for s, o in os_.items())
     body = (f'<h2>Add-ons</h2><ul class="list">{rows}</ul>'
-            '<p class="note after">These help on their own or next to a BotBhai plan. Every BotBhai plan starts with a free '
+            '<p class="note after">These help on their own or next to a BotBhai plan. The prices shown are the full price: no extra charges. Every BotBhai plan starts with a free '
             '14-day pilot, and nothing is billed before you say yes.</p>'
             '<div class="card end"><h3>Not sure which one?</h3><p class="note">Tell us about your business. Akhil replies personally on WhatsApp.</p>'
             '<a class="btn" href="/#signup">Ask Akhil</a></div>')

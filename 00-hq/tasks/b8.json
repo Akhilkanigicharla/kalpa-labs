@@ -330,5 +330,22 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b8-security-20261221.md"
+ },
+ {
+  "id": "R-b8-idea-20261223",
+  "world": "b8",
+  "priority": "P2",
+  "owner": "Scout",
+  "title": "Micro-apps: score 3 one-problem app ideas from our notes",
+  "details": "Pick 3 ideas from the repo notes and score each 1-5 on: clear problem, buyer in India, 1-week build, free to run. Table only; Akhil picks.",
+  "status": "todo",
+  "read": [
+   "08-microapps/README.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "idea",
+  "playbook": "product-trend-researcher",
+  "updated": "2026-12-22T18:58:53Z",
+  "last_error": "no model answered"
  }
 ]

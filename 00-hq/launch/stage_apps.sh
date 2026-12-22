@@ -26,12 +26,12 @@ copy 02-jobcard/apps/photo-studio photo
 copy 02-jobcard/apps/jyotish jyotish
 copy 02-jobcard/apps/bhasha-kids bhasha-kids
 copy 08-microapps/qr qr
-for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook; do
+for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video; do
   npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 --external:@netlify/blobs \
     --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
   node --check "$S/netlify/functions/$f.mjs"
 done
-rm -rf "$S/netlify/functions/_apps"
+rm -rf "$S/netlify/functions/_apps" "$S/netlify/functions/_mapstory"   # ms-* import _apps through _mapstory, so they are bundled above (22 Dec 2026)
 cp "$R/00-hq/design/tokens.css" "$S/apps/tokens.css"
 # Kalpa QR was built as its own site; point its canonical at its place here. Only the app on sale goes in the sitemap.
 sed -i 's#https://kalpa-qr.netlify.app/#https://kalpalabs.dpdns.org/apps/qr/#g' "$S/apps/qr/index.html"

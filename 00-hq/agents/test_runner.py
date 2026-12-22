@@ -307,7 +307,8 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
 
     def test_every_route_ends_on_sambanova_free(self):  # A529: one more free pool, 20 calls a day per model
         for kind, route in R.ROUTES.items():
-            self.assertEqual(route[-1][0], "SAMBANOVA_API_KEY", kind)
+            self.assertEqual(route[-2][0], "SAMBANOVA_API_KEY", kind)
+            self.assertEqual(route[-1], R.LOCAL, kind)  # then the no-quota model on the runner itself
         self.assertEqual(R.CAP_MODEL_ID["gemma-4-31B-it"], 20)
         R.load_usage("b4", self.d)
         R.USAGE["calls"]["SAMBANOVA_API_KEY|gpt-oss-120b"] = 20
@@ -337,6 +338,18 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         R.work({"id": "L9", "title": "Legal review", "owner": "Vidhi", "kind": "legal", "status": "todo"}, {"GEMINI_API_KEY": "m"}, post)
         self.assertIn("YOUR ROLE SKILL (legal)", post.calls[0][1]["messages"][0]["content"])
         self.assertIn("Copy the exact words from the file first", post.calls[0][1]["messages"][0]["content"])
+
+    def test_local_fallback_and_defer_when_all_pools_are_spent(self):  # A529
+        seen = []
+        def post(url, hdr, pay):
+            seen.append((url, hdr["Authorization"], pay["model"]))
+            return {"choices": [{"message": {"content": "local ok"}}]}
+        self.assertEqual(R.call([R.LOCAL], [], {}, post), (None, None))  # not started: skipped, no call
+        env = {"KL_LOCAL_URL": "http://127.0.0.1:8080"}
+        self.assertEqual(R.call([R.LOCAL], [], env, post), ("local ok", "local/gemma-4-e4b"))
+        self.assertEqual(seen[0][:2], ("http://127.0.0.1:8080/v1/chat/completions", "Bearer local"))
+        self.assertNotIn("local", [R.family(j[2]) for j in R.judges_for("local/gemma-4-e4b")])  # never judges itself
+        self.assertNotIn("google", [R.family(j[2]) for j in R.judges_for("local/gemma-4-e4b")])
 
     def test_429_near_cap_counts_as_daily(self):
         env = {"KL_RETRY_WAIT": "0", "OPENROUTER_API_KEY": "k"}

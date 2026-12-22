@@ -57,6 +57,14 @@ jobs:
       - name: Marketing swarm hands work on and reads legal's answers (no model calls, idempotent)
         if: matrix.world == 'marketing'
         run: python3 00-hq/marketing/swarm/swarm.py advance
+      - name: Keep the fallback model file between runs (A529)
+        if: vars.LOCAL_LLM == 'on'
+        uses: actions/cache@v4
+        with: { path: ~/.cache/llama.cpp, key: llama-gemma-4-e4b }
+      - name: Start the no-quota fallback model on this runner (A529, only when LOCAL_LLM=on)
+        if: vars.LOCAL_LLM == 'on'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash 00-hq/agents/local_llm.sh && echo "KL_LOCAL_URL=http://127.0.0.1:8088" >> "$GITHUB_ENV" || echo "fallback model not started; hosted models only"
       - name: Agents of ${{ matrix.world }} work their queue
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}

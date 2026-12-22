@@ -156,7 +156,7 @@ def roles(idx, env):
     rows = []
     for k in sorted(pick):
         task, post = pick[k], Counter()
-        res = R.work(clean(task), env, post)
+        res = R.work(clean(task), env, post, models=[R.LOCAL] if env.get("KL_ONLY_LOCAL") else None)
         row = {"kind": k, "id": task["id"], "first_choice": R.ROUTES[k][0][2], "model": (res or {}).get("model"),
                "passed_checks": passed(res), "failed_calls": post.errors, "tokens": post.tok,
                "score": Q.judge(task, context(task), res["draft"], res["model"], env) if res else None}

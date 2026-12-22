@@ -83,12 +83,20 @@
    "04-extensions/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T20:52:25Z",
+  "updated": "2026-12-22T21:30:40Z",
   "output": "00-hq/knowledge/K040.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  }
  },
  {
   "id": "K051",
@@ -764,7 +772,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-22T20:54:11Z",
+  "updated": "2026-12-22T21:32:26Z",
   "last_error": "no model answered"
  }
 ]

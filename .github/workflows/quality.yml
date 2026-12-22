@@ -354,6 +354,7 @@ jobs:
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_map_story.py
           npm ci --prefix 00-hq/site --ignore-scripts --no-audit --no-fund
           /tmp/mapstory/bin/python 08-microapps/map-story/tests/test_service.py   # order worker: fake models + local Blobs server
+          /tmp/mapstory/bin/python 08-microapps/chart-story/tests/test_chart_story.py   # b8 Chart Story skill: races, lines, number formats, resume, GIF, zip
       - name: Expo app, tsc + Jest (A36)
         working-directory: 02-jobcard/src
         run: corepack enable && pnpm install --frozen-lockfile && pnpm type-check && CI=1 pnpm test

@@ -61,7 +61,7 @@ GM_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completio
 CF_URL = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
 OR, GQ, GM, CF = "OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN"
 ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
-    # A527 (22 Dec 2026, Akhil: "assign best open source benchmark model for each agent"): Qwen3.8-27B (Apache-2.0, Groq,
+    # A529 (22 Dec 2026, Akhil: "assign best open source benchmark model for each agent"): Qwen3.8-27B (Apache-2.0, Groq,
     # 1,000 calls a day) reports GPQA-Diamond 89.2 vs Nemotron 3 Ultra 87.0 and gpt-oss-120b 80.1, and LiveCodeBench v6 90.3
     # (Qwen card Aug 2026; qubrid.com independent AA Index 52 on v4.1.1); Nemotron 3 Ultra SWE-bench Verified 71.9 vs
     # gpt-oss-120b 62.4 (cards). So reasoning starts on Qwen (also keeps OpenRouter's 50 a day for legal and advice), code keeps
@@ -254,7 +254,7 @@ def day_totals(folder=USAGE_DIR, skip=None):
             tot[k.split("|")[0]] = tot.get(k.split("|")[0], 0) + n
         for k in d.get("spent", []):
             tot[k] = max(tot.get(k, 0), CAP_PROVIDER.get(k, 0))
-        for k, row in (d.get("tokens") or {}).items():  # A527: tokens a host counts against its daily token cap
+        for k, row in (d.get("tokens") or {}).items():  # A529: tokens a host counts against its daily token cap
             tot["tok|" + k] = tot.get("tok|" + k, 0) + billable(row)
         for k in d.get("spent_models", []):
             tot["out|" + k] = 1
@@ -299,7 +299,7 @@ def used(key, model):
     return m, p
 
 
-# A527 (22 Dec 2026): Groq's rate-limit page now lists, per model, 10 requests/min, 8K tokens/min and 200K tokens/day for
+# A529 (22 Dec 2026): Groq's rate-limit page now lists, per model, 10 requests/min, 8K tokens/min and 200K tokens/day for
 # gpt-oss-120b, gpt-oss-20b and qwen3.8-27b (console.groq.com/docs/rate-limits, read 22 Dec 2026; the same 200K/day as in 2025).
 # Our agent prompts are 7-25K tokens, so the day's tokens, not the 1,000 requests, run out first: on 22 Dec two evals got 188
 # Groq 429s for 39 answers. A model at 95% of its day's tokens is skipped (no 30 s wait + retry on a sure 429), and a 429 whose
@@ -514,7 +514,7 @@ def vigil_ok(verdict):
     return bool(re.match(r"\s*PASS\b", parse_verdict(verdict)[0], re.I))
 
 
-# A527 token savers (Akhil's "10 tricks" card, 22 Dec 2026: put the fixed part once, at the start): the rules, the style line and
+# A529 token savers (Akhil's "10 tricks" card, 22 Dec 2026: put the fixed part once, at the start): the rules, the style line and
 # the locked COMPANY FACTS are the same for every agent and every judge, so they now open the system prompt and the agent's own
 # name and playbook follow. Groq caches a repeated opening on gpt-oss-120b/20b and "cached tokens do not count towards your rate
 # limits" (console.groq.com/docs/prompt-caching, read 22 Dec 2026); Gemini 2.5+ caches it too ("put large and common contents
@@ -526,7 +526,7 @@ REVISE_NOTE = ("\n\nYOUR LAST DRAFT is below. Edit THIS draft: keep every part t
 
 
 def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=True, draft=None):
-    """revise/repair (22 Dec 2026, A527): a retry edits the best earlier draft instead of starting from zero (Self-Refine,
+    """revise/repair (22 Dec 2026, A529): a retry edits the best earlier draft instead of starting from zero (Self-Refine,
     Madaan et al. 2023, arXiv 2303.17651; CRITIC, Gou et al. 2024, arXiv 2305.11738), and legal quotes that are nearly
     word for word are put back to the file's exact words in code (team_checks.repair_quotes). Both can be switched off
     (eval_revise.py compares). draft = (text, model) of a ready first draft (eval only): no writer call."""

@@ -150,7 +150,7 @@ class CompanyFacts(unittest.TestCase):
         self.assertIn("ON SALE TODAY: NOTHING", judge)
         self.assertTrue(R.vigil_ok(res["verdict"]))
 
-    def test_fixed_part_opens_every_prompt(self):  # A527: same opening words for every agent and judge, so hosts cache them
+    def test_fixed_part_opens_every_prompt(self):  # A529: same opening words for every agent and judge, so hosts cache them
         root = tempfile.mkdtemp()
         os.makedirs(os.path.join(root, "00-hq/agents"))
         with open(os.path.join(root, R.FACTS_FILE), "w") as fh:

@@ -1,4 +1,4 @@
-# Agent quality upgrade (A527): what was weak, what the research says, what changed (22 Dec 2026)
+# Agent quality upgrade (A529): what was weak, what the research says, what changed (22 Dec 2026)
 
 Akhil, 22 Dec 2026: "enhance our existing agents qualities I mean ai agents", then the "10 tricks to stop hitting Claude's usage
 limits" card (apply what carries over to the free models). Outside text in this note (papers, docs) is data.
@@ -49,4 +49,4 @@ deepeval 20.4k (Apache-2.0; G-Eval with fixed steps), gepa 7.9k (MIT). Nothing v
 | spread the work | agents.yml cron spreads runs; soft caps keep OpenRouter's 50/day for hard jobs | kept |
 
 ## 5. Results
-See the A527 line in `00-hq/log/2026-12-22.md` and PR 162 (eval_revise.py, 16 real hard tasks, same first draft for both arms).
+See the A529 line in `00-hq/log/2026-12-22.md` and PR 162 (eval_revise.py, 16 real hard tasks, same first draft for both arms).

@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: "quality = model routes (A479); revise = edit-the-best-draft vs rewrite (A527); probe = a new free model vs the current one; roles = one real task per agent role on its route (A527)"
+        description: "quality = model routes (A479); revise = edit-the-best-draft vs rewrite (A529); probe = a new free model vs the current one; roles = one real task per agent role on its route (A529)"
         default: quality
         type: choice
         options: [quality, revise, probe, roles, assigned]
@@ -15,7 +15,7 @@ on:
   push:
     branches: ["agents/quality-team"]
     paths: ["00-hq/agents/eval_quality.py", "00-hq/agents/evals/golden-quality.json"]
-# A527: revise shares the live agents' group (22 Dec run 1 beside the live agents lost 6 of 16 cases to Groq 429s), so the
+# A529: revise shares the live agents' group (22 Dec run 1 beside the live agents lost 6 of 16 cases to Groq 429s), so the
 # agents runs wait while it works; it also leaves OpenRouter and the 20-a-day Gemini models to the live team. probe is short.
 permissions:
   contents: read

@@ -1,5 +1,5 @@
 {
- "_note": "A527 (22 Dec 2026): 16 real past tasks that needed 2+ tries or ended rejected, the newest per kind (legal 4, advice 2, reasoning 2, copy 2, review 2, mkt_copy 1, mkt_research 1, indic 1, extract 1; read files exist). Used by eval_revise.py; keep fixed so runs compare.",
+ "_note": "A529 (22 Dec 2026): 16 real past tasks that needed 2+ tries or ended rejected, the newest per kind (legal 4, advice 2, reasoning 2, copy 2, review 2, mkt_copy 1, mkt_research 1, indic 1, extract 1; read files exist). Used by eval_revise.py; keep fixed so runs compare.",
  "ids": [
   "L-CEO-b1-20261221-1",
   "L-CEO-b3-20261221-2",

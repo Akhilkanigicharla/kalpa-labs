@@ -54,7 +54,7 @@ class Runner(unittest.TestCase):
         self.assertEqual(st, "rejected")
         self.assertIn("invented price", self.task["vigil_notes"])
 
-    def test_retry_edits_the_best_draft_then_forgets_it(self):  # A527: Self-Refine, revise in place, keep the best round
+    def test_retry_edits_the_best_draft_then_forgets_it(self):  # A529: Self-Refine, revise in place, keep the best round
         post = fake_post(["Draft one: items 1-5.", "SCORES accuracy=4 usefulness=3 complete=2 rules=5\nFIX:\n- 5 of 10 items"])
         self.assertEqual(R.apply(self.task, R.work(self.task, self.env, post, self.root), self.root), "todo")
         self.assertEqual(self.task["draft_prev"], "Draft one: items 1-5.")
@@ -72,7 +72,7 @@ class Runner(unittest.TestCase):
         R.work(t, self.env, post, self.root, revise=False)
         self.assertNotIn("old words", post.calls[0][1]["messages"][1]["content"])
 
-    def test_legal_quotes_put_back_to_exact_words(self):  # A527: attribute-first in code
+    def test_legal_quotes_put_back_to_exact_words(self):  # A529: attribute-first in code
         open(os.path.join(self.root, "PAGE.md"), "w").write("Refunds within **7 days** of payment, at our sole discretion.")
         t = {"id": "L1", "title": "Legal review of PAGE.md", "owner": "Vidhi", "kind": "legal", "status": "todo", "read": ["PAGE.md"]}
         draft = ('1. P1 · L9 · "Refunds within 7 day of payment at our sole discretion" · Fix: name the cases\n'
@@ -268,7 +268,7 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         self.assertEqual(R.call(models[1:2], [], env, post), (None, None))
         self.assertEqual(seen, ["b:free", "b:free"])  # OpenRouter tried again next run
 
-    def test_tokens_logged_with_cache_hits(self):  # A527: tokens per model, and how many the host served from its cache
+    def test_tokens_logged_with_cache_hits(self):  # A529: tokens per model, and how many the host served from its cache
         R.load_usage("b1", self.d)
         def post(url, hdr, pay):
             return {"choices": [{"message": {"content": "ok"}}],
@@ -281,7 +281,7 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         R.load_usage("b1", self.d)
         self.assertEqual(R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"], [2400, 600, 2048])
 
-    def test_groq_day_tokens_and_long_retry_after(self):  # A527: Groq's 200K tokens/day per model run out before 1,000 calls
+    def test_groq_day_tokens_and_long_retry_after(self):  # A529: Groq's 200K tokens/day per model run out before 1,000 calls
         R.load_usage("b1", self.d)
         R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"] = [200_000, 0, 20_000]  # cached tokens are free: 180K counted
         self.assertFalse(R.at_cap("GROQ_API_KEY", "openai/gpt-oss-120b"))

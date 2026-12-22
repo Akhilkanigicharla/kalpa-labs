@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""A527 before/after eval: does "edit the best draft" + legal quote repair beat "rewrite from the fix notes"?
+"""A529 before/after eval: does "edit the best draft" + legal quote repair beat "rewrite from the fix notes"?
 
 Runs in GitHub Actions (agent-eval.yml, input mode=revise) with the free keys. Nothing is posted or written to the queues.
 
 Cases: evals/golden-revise.json, real past tasks that needed 2+ tries or ended rejected (the hard ones), spread over kinds.
 For each case both arms start from the SAME first draft (one writer call, shared), so the only difference is what happens after:
   old = the runner as it was on 21 Dec: a FIX means a fresh draft from the fix notes only; quotes checked as written.
-  new = A527: a FIX means the writer edits its best earlier draft (Self-Refine, arXiv 2303.17651; CRITIC, arXiv 2305.11738),
+  new = A529: a FIX means the writer edits its best earlier draft (Self-Refine, arXiv 2303.17651; CRITIC, arXiv 2305.11738),
         legal quotes that are nearly word for word go back to the file's exact words in code, and Markdown / Unicode
         hyphens no longer break a correct quote (team_checks.plain V2).
 Up to 3 rounds each, like the live runner. Then a blind jury from other model families scores each arm's final draft
@@ -18,7 +18,7 @@ small daily quotas; both arms always use the same list.
 (Nemotron 3 Ultra) and from a candidate (default prime-intellect/intellect-4:free, free on OpenRouter since 19 Dec 2026),
 same prompt, scored by the same jury. A few OpenRouter calls only.
 
---roles: one real, already-passed task per kind through that kind's own route (the A527 role picks), checks + judge + jury.
+--roles: one real, already-passed task per kind through that kind's own route (the A529 role picks), checks + judge + jury.
 
     python3 00-hq/agents/eval_revise.py [--only ID,ID] [--dry-run] [--probe [model]] [--roles]
 """
@@ -144,7 +144,7 @@ def probe(gold, idx, env, cand):
 
 
 def roles(idx, env):
-    """A527 role check: for every kind with a route, the newest real task of that kind that already passed (review/done),
+    """A529 role check: for every kind with a route, the newest real task of that kind that already passed (review/done),
     run once through the route's own model list (first model that answers), the live checks and the judge, then the jury."""
     pick = {}
     for t in idx.values():
@@ -178,7 +178,7 @@ def main(argv):
     R.load_usage("eval")
     if only:
         gold["ids"] = [i for i in gold["ids"] if i in only]
-    if "--assigned" in argv:  # A527: run tasks Claude assigned, the live way (new runner, full routes, up to 3 rounds), keep the drafts for review
+    if "--assigned" in argv:  # A529: run tasks Claude assigned, the live way (new runner, full routes, up to 3 rounds), keep the drafts for review
         rows, tmp = [], tempfile.mkdtemp()
         for tid in argv[argv.index("--assigned") + 1].split(","):
             task = idx.get(tid)

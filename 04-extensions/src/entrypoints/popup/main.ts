@@ -6,7 +6,7 @@ import { openSharePanel } from "../../lib/share-ui";
 import { wireRestore } from "../../lib/restore-ui";
 import { favicon, hostOf, plural, type Row, relTime, renderSessions } from "../../lib/session-ui";
 import { findOpen } from "../../lib/sites";
-import { backupReminder, clock } from "../../lib/tools";
+import { backupReminder, clock, quietStart } from "../../lib/tools";
 import "./style.css";
 import { translate } from "../../lib/i18n";
 import { startI18n } from "../../lib/i18n-dom";
@@ -89,10 +89,11 @@ $("save-name").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key
 type BannerInfo = { kind: "restart" | "update" | "chrome-update"; id: string; tabs: number; missing: number; savedAt: number };
 const BANNER_TEXT = { restart: "Chrome restarted.", update: "Tab Lifeboat was updated.", "chrome-update": "Chrome was updated." };
 async function status() {
-  const r = await send<{ lastSnapshot: number | null; lastFileAt: number | null; sessions: number; stale: number | null; banner: BannerInfo | null; planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null }>({ type: "status" }); if (!r.ok) return;
-  $("insights").hidden = r.insights !== null || r.sessions < 1;   // ask once the person has used it, not on first sight
+  const r = await send<{ lastSnapshot: number | null; lastFileAt: number | null; sessions: number; stale: number | null; banner: BannerInfo | null; planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; installedAt: number | null }>({ type: "status" }); if (!r.ok) return;
+  const quiet = quietStart(r.installedAt);   // v2.7 review: no asks or reminders in the first 3 days
+  $("insights").hidden = quiet || r.insights !== null || r.sessions < 1;   // ask once the person has used it, not on first sight
   const left = daysLeft(r.trialEnds);
-  $("trial").hidden = r.planKind === "pro" ? true : r.planKind !== "trial" && !r.trialEnds;
+  $("trial").hidden = r.planKind === "pro" ? true : quiet || (r.planKind !== "trial" && !r.trialEnds);
   $("trial").textContent = r.planKind === "trial" ? `Pro trial · ${left} day${left === 1 ? "" : "s"} left · See what's included` : "Your Pro trial has ended · See Pro";
   // v2.4: a bought plan in its last days, a renewal still processing, or a plan that ended: said once, plainly, no countdown
   const lic = await send<ProState>({ type: "licence-status" });
@@ -111,7 +112,7 @@ async function status() {
     });
     $("banner-msg").textContent = `${BANNER_TEXT[b.kind] ?? "Chrome restarted."} Your ${plural(b.tabs, "tab")} from ${clock(b.savedAt)} are safe.`;
   }
-  const nudge = backupReminder({ lastFileAt: r.lastFileAt, sessions: r.sessions });
+  const nudge = quiet ? null : backupReminder({ lastFileAt: r.lastFileAt, sessions: r.sessions });
   $("nudge").hidden = !nudge; $("nudge").textContent = nudge ? `${nudge} Download one in Backups & settings.` : "";
   // v2.6: one calm line that says the work is done, only when nothing else needs saying
   const safe = r.stale == null && !b && !nudge && r.sessions > 0;
@@ -284,6 +285,7 @@ $("share").addEventListener("click", async () => {
 async function focusShow() {
   const r = await send<{ focus: { label: string; minutes: number } | null; left: number }>({ type: "focus-status" });
   const on = r.ok && !!r.focus; $("focus-line").hidden = !on; $<HTMLSelectElement>("focus").hidden = on;
+  if (on) $<HTMLDetailsElement>("more-tools").open = true;   // a running timer is never hidden
   if (on && r.focus) $("focus-text").textContent = `Focus on ${r.focus.label}: ${r.left} min left. Then it's saved and closed.`;
 }
 $<HTMLSelectElement>("focus").addEventListener("change", async (e) => {
@@ -296,3 +298,10 @@ $<HTMLSelectElement>("focus").addEventListener("change", async (e) => {
 $("focus-end").addEventListener("click", async () => { await send({ type: "focus-stop", name: "now" }); toolsMsg("Saved and closed. Restore it any time from Saved sessions."); void focusShow(); void refresh(); });
 $("focus-cancel").addEventListener("click", async () => { await send({ type: "focus-stop" }); toolsMsg("Timer stopped. Your tabs stay open."); void focusShow(); });
 void focusShow();
+
+// v2.7 review: "More tools" stays as the person left it (closed for a new user, so the saved list is in view)
+{
+  const d = $<HTMLDetailsElement>("more-tools");
+  void browser.storage.local.get("toolsOpen").then(({ toolsOpen }) => { if (toolsOpen === true) d.open = true; }).catch(() => {});
+  d.addEventListener("toggle", () => { void browser.storage.local.set({ toolsOpen: d.open }).catch(() => {}); });
+}

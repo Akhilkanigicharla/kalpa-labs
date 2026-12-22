@@ -283,4 +283,5 @@ export const PL: Listed = {
 841: "Witryny oddzielone przecinkami", 842: "Dodaj regułę", 843: "Reguła usunięta. Już pogrupowane karty zostają bez zmian.", 844: "Włączone: nowe karty z tych witryn trafiają do ich grupy.",
 845: "Włączone. Dodaj regułę poniżej.", 846: "Wyłączone: nowe karty zostają tam, gdzie się otworzą.", 847: "Reguła dodana. Nowe karty z tych witryn trafią do grupy.", 848: "Reguła dodana.",
 849: "Nadaj grupie nazwę.", 850: "Dodaj co najmniej jedną witrynę dla „$1”, np. github.com.", 851: "Limit reguł to $1.", 852: "Usuń regułę $1", 853: "np. github.com, *.atlassian.net, docs.google.com/document",
+854: "Zamknięte okno", 855: "Więcej narzędzi", 856: "Zapisano i zamknięto. Twoje karty są na górze listy poniżej.", 857: "Otwórz ponownie", 
 };

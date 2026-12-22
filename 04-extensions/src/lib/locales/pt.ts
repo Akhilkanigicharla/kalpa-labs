@@ -425,4 +425,5 @@ export const PT: Listed = {
   851: "Você pode ter até $1 regras.",
   852: "Remover a regra $1",
   853: "ex.: github.com, *.atlassian.net, docs.google.com/document",
+854: "Janela fechada", 855: "Mais ferramentas", 856: "Salvas e fechadas. Suas guias estão no topo da lista abaixo.", 857: "Reabrir", 
 };

@@ -425,4 +425,5 @@ export const ES: Listed = {
   851: "Puedes tener hasta $1 reglas.",
   852: "Eliminar la regla $1",
   853: "p. ej., github.com, *.atlassian.net, docs.google.com/document",
+854: "Ventana cerrada", 855: "Más herramientas", 856: "Guardadas y cerradas. Tus pestañas están arriba en la lista de abajo.", 857: "Volver a abrirlas", 
 };

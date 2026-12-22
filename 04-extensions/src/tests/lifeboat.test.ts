@@ -198,3 +198,68 @@ describe("A231 undo delete: Recently deleted keeps a session 7 days", () => {
     expect(await listTrash()).toEqual([]); expect(await undeleteSession("c")).toBe(false);
   });
 });
+
+// ---- v2.7 review (22 Dec 2026): the defects found by the hard review, each with its test
+import { closedSession, closedToDrop, CLOSED_KEEP, mergeWindows, upsertLive } from "../lib/closed";
+import { backupSet } from "../lib/backup";
+import { bannerSession, quietStart } from "../lib/tools";
+describe("v2.7 review fixes", () => {
+  const win = (urls: string[], group?: string) => ({ tabs: urls.map((url) => ({ url, title: url, groupKey: group ?? null })), groups: group ? [{ key: group, title: "G", color: "blue" as const, collapsed: false }] : [] });
+  it("a closed window is saved at once, with its group; a lone tab or only chrome:// pages are not", () => {
+    const s = closedSession(win(["https://a.test", "https://b.test", "chrome://settings"], "7"), 1000, "Closed window 10:00")!;
+    expect(s.kind).toBe("auto"); expect(s.closed).toBe(true); expect(countTabs(s)).toEqual({ tabs: 2, groups: 1, windows: 1 });
+    expect(closedSession(win(["https://a.test"]), 1, "x")).toBeNull();
+    expect(closedSession(win(["chrome://a", "chrome://b"]), 1, "x")).toBeNull();
+    expect(closedSession(undefined, 1, "x")).toBeNull();
+  });
+  it("the live window list only grows until a window closes: a capture taken mid-close can't erase what we're about to save", () => {
+    const live = upsertLive({}, [1, 2], [win(["https://a.test"]), win(["https://b.test"])]);
+    const after = upsertLive(live, [2], [win(["https://c.test"])]);   // window 1 is closing and no longer seen
+    expect(Object.keys(after).sort()).toEqual(["1", "2"]); expect(after["2"]!.tabs[0]!.url).toBe("https://c.test");
+  });
+  it("closed-window copies keep the newest 10, never touch starred ones, and never push out Free's 3 snapshots", async () => {
+    const ss = Array.from({ length: 14 }, (_, i) => ({ id: `c${i}`, createdAt: i, kind: "auto" as const, closed: true as const, starred: i === 0 ? true : undefined }));
+    expect(closedToDrop(ss).sort()).toEqual(["c1", "c2", "c3"]); expect(CLOSED_KEEP).toBe(10);
+    await _clearForTests();
+    const now = Date.now(); const mk = (id: string, t: number, closed?: true): Session => ({ id, name: id, kind: "auto", createdAt: now - t, ...(closed ? { closed } : {}), windows: [win(["https://a.test", "https://b.test"])] });
+    for (const s of [mk("a1", 1000), mk("a2", 2000), mk("a3", 3000), mk("w1", 10, true), mk("w2", 20, true), mk("w3", 30, true), mk("w4", 40, true)]) await putSession(s);
+    await pruneAuto("free", now);
+    expect((await listSessions()).map((s) => s.id).sort()).toEqual(["a1", "a2", "a3", "w1", "w2", "w3", "w4"]);
+  });
+  it("a schedule's save-and-close keeps every window it opened (it used to keep only the last)", () => {
+    expect(mergeWindows([[win(["https://a.test"])], [win([])], [win(["https://b.test"]), win(["https://c.test"])]]).map((w) => w.tabs[0]!.url)).toEqual(["https://a.test", "https://b.test", "https://c.test"]);
+  });
+  it("a group that closes while saving no longer fails the whole save (its tabs are kept, ungrouped)", async () => {
+    const { br } = fakeBrowser([{ tabs: [{ url: "https://a.test", groupId: 7 }, { url: "https://b.test", groupId: 8 }] }], { 7: { title: "Kept", color: "blue", collapsed: false } });
+    const real = br.tabGroups.get; (br.tabGroups as unknown as { get: (id: number) => Promise<unknown> }).get = async (id: number) => { if (id === 8) throw new Error("No group with id: 8."); return real(id); };
+    const s = await captureAll(br, "manual", "x");
+    expect(countTabs(s)).toEqual({ tabs: 2, groups: 1, windows: 1 });
+    expect(s.windows[0]!.tabs.map((t) => t.groupKey)).toEqual(["7", null]);
+  });
+  it("closing one restored tab mid-restore no longer drops every group and the windows after it", async () => {
+    const { br, created, madeGroups } = fakeBrowser([], {});
+    const s: Session = { id: "x", name: "x", kind: "manual", createdAt: 1, windows: [
+      { tabs: [{ url: "https://a.test", title: "a", groupKey: "g" }, { url: "https://b.test", title: "b", groupKey: "g" }], groups: [{ key: "g", title: "Work", color: "blue", collapsed: false }] },
+      { tabs: [{ url: "https://c.test", title: "c", groupKey: "h" }, { url: "https://d.test", title: "d", groupKey: "h" }], groups: [{ key: "h", title: "Home", color: "green", collapsed: false }] } ] };
+    const get = br.tabs.get; let gone = -1;
+    (br.tabs as unknown as { get: (id: number) => Promise<unknown> }).get = async (id: number) => { if (id === gone) throw new Error(`No tab with id: ${id}.`); return get(id); };
+    const create = br.tabs.create; (br.tabs as unknown as { create: (p: unknown) => Promise<{ id: number }> }).create = async (p) => { const t = await (create as unknown as (p: unknown) => Promise<{ id: number }>)(p); if (gone < 0) gone = t.id; return t; };   // the person closes the first extra tab
+    const group = br.tabs.group; (br.tabs as unknown as { group: (p: { tabIds: number[] }) => Promise<number> }).group = async (p) => { if (p.tabIds.includes(gone)) throw new Error(`No tab with id: ${gone}.`); return (group as unknown as (p: unknown) => Promise<number>)(p); };   // as Chrome does
+    const r = await restore(br, s);
+    expect(r.windows).toBe(2); expect(created.map((c) => c.url)).toEqual(["https://a.test", "https://b.test", "https://c.test", "https://d.test"]);
+    expect(Object.values(madeGroups)).toEqual([{ title: "Work", color: "blue", collapsed: false }, { title: "Home", color: "green", collapsed: false }]);
+  });
+  it("the daily backup file stays small: all kept sessions, closed windows, and only the newest 3 snapshots", () => {
+    const ss = [...Array.from({ length: 160 }, (_, i) => ({ id: `a${i}`, kind: "auto" as const, createdAt: i })), { id: "m", kind: "manual" as const, createdAt: 5 }, { id: "c", kind: "auto" as const, closed: true as const, createdAt: 1 }];
+    expect(backupSet(ss).map((s) => s.id).sort()).toEqual(["a157", "a158", "a159", "c", "m"]);
+  });
+  it("a closed window is never offered as 'your tabs before the restart'", () => {
+    const full: Session = { id: "full", name: "f", kind: "auto", createdAt: 10, windows: [win(["https://a.test"]), win(["https://b.test"])] };
+    const shut: Session = { id: "shut", name: "s", kind: "auto", closed: true, createdAt: 20, windows: [win(["https://c.test", "https://d.test"])] };
+    expect(bannerSession([shut, full], 30)?.id).toBe("full");
+  });
+  it("no asks or reminders in a new user's first 3 days; old installs without a date are not held back", () => {
+    const now = 100 * 864e5;
+    expect(quietStart(now - 864e5, now)).toBe(true); expect(quietStart(now - 4 * 864e5, now)).toBe(false); expect(quietStart(null, now)).toBe(false);
+  });
+});

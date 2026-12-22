@@ -396,6 +396,7 @@ jobs:
           bad=""
           for l in ro es de fr pt hi ja ru id it tr pl; do LANG_CODE=$l node tests/e2e/i18n.e2e.mjs || bad="$bad $l"; done
           if [ -n "$bad" ]; then echo "languages with English left:$bad"; exit 1; fi
+      - run: node tests/e2e/newuser.e2e.mjs     # v2.7 review: a new user in real Chrome (first popup, closed window, Save & close, 2-window schedule)
       - run: node tests/e2e/share-page.e2e.mjs   # 2.7: share + invite pages in 7 languages at 390 px, and the hand-off to Tab Lifeboat
       - run: node tests/e2e/a11y.e2e.mjs
       - run: node tests/e2e/load.e2e.mjs

@@ -287,3 +287,10 @@ select.tool { appearance: none; background-image: linear-gradient(45deg, transpa
 #share-a p a { color: var(--accent-ink); font-weight: 600; }
 .check-row { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
 .check-row input { width: 20px; height: 20px; accent-color: var(--accent); }
+/* v2.7 review: tools and spaces fold into one row under the saved list */
+.more-tools { margin: 8px 0 4px; border-top: 1px solid var(--rule); }
+.more-tools > summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font: 600 13px var(--f-body); color: var(--fg); list-style: none; }
+.more-tools > summary::-webkit-details-marker { display: none; }
+.more-tools > summary::after { content: "+"; margin-left: auto; font-size: 16px; color: var(--muted, var(--fg)); }
+.more-tools[open] > summary::after { content: "–"; }
+.more-tools > summary:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; border-radius: 4px; }

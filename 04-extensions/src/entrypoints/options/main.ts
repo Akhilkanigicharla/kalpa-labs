@@ -571,6 +571,18 @@ $<HTMLInputElement>("insights-on").addEventListener("change", async (e) => {
 });
 const SECTION: Record<string, string> = { "#h-diff-a": "diff", "#h-tidy-a": "tidy", "#sessions": "sessions", "#h-trash-a": "trash", "#h-find-a": "find", "#import": "import", "#h-file-a": "file", "#h-auto-a": "auto", "#pro": "pro", "#h-priv-a": "priv" };
 track("options_opened", { section: SECTION[location.hash] });
+// v2.7 review: after "Save & close" this page opens with what happened at the top, and one button to undo it
+{
+  const m = /^#saved=([\w-]{1,64})$/.exec(location.hash);
+  if (m) {
+    const id = m[1]!; const box = $("just-saved"), b = $<HTMLButtonElement>("just-reopen");
+    box.hidden = false; history.replaceState(null, "", "#sessions");
+    b.addEventListener("click", async () => {
+      b.disabled = true; const r = await send<{ tabs: number }>({ type: "restore", id, scope: "here" });
+      if (r.ok) box.hidden = true; else { b.disabled = false; b.textContent = err(r.error); }
+    });
+  }
+}
 
 // v0.6 language: Auto follows the browser; a choice is remembered and the pages reload in it
 void browser.storage.local.get("lang").then(({ lang }) => { $<HTMLSelectElement>("lang").value = typeof lang === "string" && ["en", "ro", "es", "de", "fr", "pt", "hi", "ja", "ru", "id", "it", "tr", "pl"].includes(lang) ? lang : "auto"; });

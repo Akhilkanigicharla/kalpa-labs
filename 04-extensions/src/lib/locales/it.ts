@@ -269,4 +269,5 @@ export const IT: Listed = {
 841: "Siti, separati da virgole", 842: "Aggiungi regola", 843: "Regola rimossa. Le schede già raggruppate restano come sono.", 844: "Attivo: le nuove schede di questi siti entrano nel loro gruppo.",
 845: "Attivo. Aggiungi una regola qui sotto.", 846: "Disattivato: le nuove schede restano dove si aprono.", 847: "Regola aggiunta. Le nuove schede di quei siti entrano nel gruppo.", 848: "Regola aggiunta.",
 849: "Dai un nome al gruppo.", 850: "Aggiungi almeno un sito per «$1», come github.com.", 851: "Puoi avere fino a $1 regole.", 852: "Rimuovi la regola $1", 853: "es. github.com, *.atlassian.net, docs.google.com/document",
+854: "Finestra chiusa", 855: "Altri strumenti", 856: "Salvate e chiuse. Le tue schede sono in cima all'elenco qui sotto.", 857: "Riaprile", 
 };

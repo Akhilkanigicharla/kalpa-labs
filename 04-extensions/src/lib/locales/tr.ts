@@ -315,4 +315,5 @@ export const TR: Listed = {
 844: "Açık: bu sitelerden açılan yeni sekmeler kendi gruplarına katılır.", 845: "Açık. Aşağıya bir kural ekleyin.", 846: "Kapalı: yeni sekmeler açıldıkları yerde kalır.",
 847: "Kural eklendi. Bu sitelerden açılan yeni sekmeler gruba katılır.", 848: "Kural eklendi.", 849: "Gruba bir ad verin.",
 850: "“$1” için en az bir site ekleyin, örneğin github.com.", 851: "En fazla $1 kuralınız olabilir.", 852: "Kuralı kaldır: $1", 853: "ör. github.com, *.atlassian.net, docs.google.com/document",
+854: "Kapatılan pencere", 855: "Diğer araçlar", 856: "Kaydedildi ve kapatıldı. Sekmeleriniz aşağıdaki listenin en üstünde.", 857: "Yeniden açın", 
 };

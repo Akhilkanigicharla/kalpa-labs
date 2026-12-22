@@ -692,4 +692,9 @@ export const RO: Dict = {
   "You can have up to {n} rules.": "Poți avea cel mult $1 reguli.",
   "Remove the rule {s}": "Elimină regula $1",
   "e.g. github.com, *.atlassian.net, docs.google.com/document": "de ex. github.com, *.atlassian.net, docs.google.com/document",
+  // v2.7 review (22 Dec 2026)
+  "Closed window": "Fereastră închisă",
+  "More tools": "Mai multe unelte",
+  "Saved and closed. Your tabs are at the top of the list below.": "Salvate și închise. Filele tale sunt sus în lista de mai jos.",
+  "Reopen them": "Redeschide-le",
 };

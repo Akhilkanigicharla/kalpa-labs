@@ -42,6 +42,11 @@
         </div>
         <p id="save-msg" class="hint" role="status" aria-live="polite">Save keeps your tabs open. Save &amp; close frees memory; reopen them in one tap.</p>
       </section>
+      <div class="list-head"><h2>Saved sessions</h2><span id="count" class="count"></span></div>
+      <ul id="list" class="sess-list" aria-live="polite" aria-busy="true"><li class="empty">Loading…</li></ul>
+      <!-- v2.7 review: the saved list comes first (Chrome caps a popup at 600 px, and the list sat below it). The tools
+           and spaces fold into one row; it opens by itself while a focus timer runs, and remembers if you leave it open. -->
+      <details id="more-tools" class="more-tools"><summary>More tools</summary>
       <section class="tools" aria-label="Tidy tabs">
         <select id="snooze" class="tool" aria-label="Snooze this tab: close it now and bring it back later">
           <option value="">Snooze this tab…</option>
@@ -77,8 +82,7 @@
         </div>
         <p id="space-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
-      <div class="list-head"><h2>Saved sessions</h2><span id="count" class="count"></span></div>
-      <ul id="list" class="sess-list" aria-live="polite" aria-busy="true"><li class="empty">Loading…</li></ul>
+      </details>
       <p id="nudge" class="hint" role="status" aria-live="polite" hidden></p>
       <p id="rate" class="hint rate" role="status" aria-live="polite" hidden>Has Tab Lifeboat saved your tabs? A quick rating helps other people find it.
         <span class="row"><button id="rate-yes" type="button">Rate Tab Lifeboat</button><button id="rate-bad" type="button">Something's wrong</button><button id="rate-no" type="button" class="ghost">Not now</button></span></p>

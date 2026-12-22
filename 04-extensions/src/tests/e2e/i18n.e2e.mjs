@@ -41,6 +41,7 @@ try {
   await pg.click("#toast-btn"); await pg.waitForTimeout(400);
   await pg.click("#insights-yes").catch(() => {}); await pg.waitForTimeout(400); await grab(pg);
   // v2.x (triple check 12 Dec 2026): every reply the tidy tools and spaces can show
+  await pg.click("#more-tools > summary"); await pg.waitForTimeout(150);   // v2.7: the tools fold under "More tools"
   for (const sel of ["#group", "#rest"]) { await pg.click(sel); await pg.waitForTimeout(400); await grab(pg); }
   await pg.selectOption("#snooze", "hour"); await pg.waitForTimeout(400); await grab(pg);
   await pg.click("#space-add"); await pg.waitForTimeout(300); await grab(pg);

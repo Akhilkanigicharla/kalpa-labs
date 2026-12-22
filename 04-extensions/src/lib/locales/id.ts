@@ -843,4 +843,5 @@ export const ID: Listed = {
 851: "Anda bisa memiliki hingga $1 aturan.",
 852: "Hapus aturan $1",
 853: "mis. github.com, *.atlassian.net, docs.google.com/document",
+854: "Jendela yang ditutup", 855: "Alat lainnya", 856: "Disimpan dan ditutup. Tab Anda ada di bagian atas daftar di bawah.", 857: "Buka lagi", 
 };

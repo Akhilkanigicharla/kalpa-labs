@@ -425,4 +425,5 @@ export const DE: Listed = {
   851: "Du kannst bis zu $1 Regeln haben.",
   852: "Regel $1 entfernen",
   853: "z. B. github.com, *.atlassian.net, docs.google.com/document",
+854: "Geschlossenes Fenster", 855: "Weitere Werkzeuge", 856: "Gespeichert und geschlossen. Deine Tabs stehen oben in der Liste unten.", 857: "Wieder öffnen", 
 };

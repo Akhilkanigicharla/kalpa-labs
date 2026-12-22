@@ -42,12 +42,12 @@ def test_untagged_pages_have_no_ad_and_plain_links(tmp_path):
 
 
 def test_tagged_pages_disclose_upfront(tmp_path):
-    out, _ = build(tmp_path, "kalpalabs-21")
+    out, _ = build(tmp_path, "kalpalabs21-21")
     for x, ex in B.CFG["exams"].items():
         t = (out / f"books/{x}/index.html").read_text(encoding="utf-8")
         first_amazon = t.index("https://www.amazon.in/dp/")
         assert t.index("As an Amazon Associate I earn from qualifying purchases") < first_amazon   # before the list
-        amazon = [m for m in re.finditer(r'<a [^>]*href="https://www\.amazon\.in/dp/([0-9A-Z]{10})\?tag=kalpalabs-21"[^>]*>', t)]
+        amazon = [m for m in re.finditer(r'<a [^>]*href="https://www\.amazon\.in/dp/([0-9A-Z]{10})\?tag=kalpalabs21-21"[^>]*>', t)]
         assert len(amazon) == len(ex["books"])
         for m in amazon:
             assert 'rel="sponsored noopener"' in m.group(0)
@@ -94,7 +94,7 @@ def test_tap_sweep_390_light_and_dark(tmp_path):
         pytest.skip("needs Playwright Chromium (runs in CI)")
     _t = importlib.util.spec_from_file_location("tap", HERE.parents[1] / "00-hq" / "site" / "tests" / "test_tap_sweep.py")
     TAP = importlib.util.module_from_spec(_t); _t.loader.exec_module(TAP)
-    out, pages = build(tmp_path, "kalpalabs-21")
+    out, pages = build(tmp_path, "kalpalabs21-21")
     h = functools.partial(type("Q", (http.server.SimpleHTTPRequestHandler,), {"log_message": lambda *a: None}), directory=str(out))
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h)
     threading.Thread(target=srv.serve_forever, daemon=True).start()

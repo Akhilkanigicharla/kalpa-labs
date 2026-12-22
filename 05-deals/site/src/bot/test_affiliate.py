@@ -160,9 +160,9 @@ class AmazonAssociates(unittest.TestCase):
     PAGE = "https://www.amazon.in/boAt-Airdopes-141/dp/B09N3ZNHTY/ref=sr_1_3?keywords=boat&th=1"
 
     def test_tagged_dp_link(self):
-        self.assertEqual(af.amazon_link(self.PAGE, {}), "https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs-21")
+        self.assertEqual(af.amazon_link(self.PAGE, {}), "https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs21-21")
         self.assertEqual(af.amazon_link("https://amazon.in/gp/product/B0ABCDEFGH", {}),
-                         "https://www.amazon.in/dp/B0ABCDEFGH/?tag=kalpalabs-21")
+                         "https://www.amazon.in/dp/B0ABCDEFGH/?tag=kalpalabs21-21")
 
     def test_bad_pages_and_tags(self):
         for page in ("http://www.amazon.in/dp/B09N3ZNHTY", "https://www.amazon.com/dp/B09N3ZNHTY",
@@ -177,8 +177,18 @@ class AmazonAssociates(unittest.TestCase):
         got = af.fill_links([{"id": "a1", "product_page": self.PAGE}, {"id": "f1", "product_page": "https://www.flipkart.com/x/p/itm1"}],
                             {}, out=out.append, post=lambda *a: 1 / 0, hop=lambda u: 1 / 0)
         self.assertEqual([d["id"] for d in got], ["a1"])
-        self.assertEqual(got[0]["link"], "https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs-21")
+        self.assertEqual(got[0]["link"], "https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs21-21")
         self.assertEqual(got[0]["link_made_by"], "amazon-associates")
+
+
+    def test_store_id_is_akhils_real_one_everywhere(self):
+        # Akhil, 22 Dec 2026: the store ID is kalpalabs21-21; the old form earned nothing, so it must not come back anywhere
+        self.assertEqual(af.AMAZON_TAG, "kalpalabs21-21")
+        import pathlib, subprocess
+        root = pathlib.Path(__file__).resolve().parents[4]
+        old = "kalpalabs" + "-21"
+        hits = subprocess.run(["git", "grep", "-l", "-w", old], cwd=root, capture_output=True, text=True).stdout.split()
+        self.assertEqual(hits, [], f"old Amazon store ID still in: {hits}")
 
 
 if __name__ == "__main__":

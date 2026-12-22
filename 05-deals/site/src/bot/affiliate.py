@@ -60,11 +60,12 @@ def needs_link(d: dict) -> bool:
     return bool(d.get("product_page")) and not link.startswith("https://")
 
 
-# Amazon Associates India (17 Dec 2026): Akhil's own account, store/tracking ID "kalpalabs-21" (not a secret; it is
+# Amazon Associates India (17 Dec 2026): Akhil's own account, store/tracking ID "kalpalabs21-21" (corrected by Akhil 22 Dec 2026;
+# the earlier "kalpalabs" + "-21" form was wrong and earned nothing) (not a secret; it is
 # visible in every Amazon link). Amazon.in links are made here, with no network call, in Amazon's own tagged format
 # (www.amazon.in/dp/<ASIN>/?tag=<id>), never shortened or redirected (Operating Agreement s.3 "Special Links", s.7
 # "Redirecting Link"; linking requirements in 05-deals/docs/affiliate-links.md). Override: env AMAZON_ASSOCIATE_TAG.
-AMAZON_TAG = "kalpalabs-21"
+AMAZON_TAG = "kalpalabs21-21"
 AMAZON_TAG_RE = re.compile(r"[a-z0-9][a-z0-9-]{1,40}-21")
 ASIN_RE = re.compile(r"/(?:dp|gp/product|gp/aw/d)/([A-Z0-9]{10})(?:[/?]|$)")
 # Amazon Operating Agreement s.10 (affiliate-program.amazon.in/gp/associates/agreement, read 17 Dec 2026): this exact

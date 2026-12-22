@@ -496,7 +496,7 @@ def copy_icons(out):
 
 def _tap(pre):
     """Kalpa tap feedback (00-hq/design/tap.css + tap.js, copied into the shop folder by build()); pre ends in "/" or is ""."""
-    return f'<link rel="stylesheet" href="{pre}tap.css"><script src="{pre}tap.js" defer></script>'
+    return f'<link rel="stylesheet" href="{pre}tap.css"><script src="{pre}tap.js" defer></script><link rel="stylesheet" href="/v2/kalpa-v2.css">'
 
 
 NOT_FOUND = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

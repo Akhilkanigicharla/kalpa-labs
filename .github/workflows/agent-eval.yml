@@ -8,7 +8,10 @@ on:
         description: "quality = model routes (A479); revise = edit-the-best-draft vs rewrite (A527); probe = a new free model vs the current one; roles = one real task per agent role on its route (A527)"
         default: quality
         type: choice
-        options: [quality, revise, probe, roles]
+        options: [quality, revise, probe, roles, assigned]
+      tasks:
+        description: "assigned mode: task ids, comma-separated"
+        default: ""
   push:
     branches: ["agents/quality-team"]
     paths: ["00-hq/agents/eval_quality.py", "00-hq/agents/evals/golden-quality.json"]
@@ -31,11 +34,14 @@ jobs:
           KL_RETRY_WAIT: "20"
           KL_EVAL_WAIT: "20"
           MODE: ${{ inputs.mode || 'quality' }}
+          TASKS: ${{ inputs.tasks }}
         run: |
           case "$MODE" in
             revise) python3 00-hq/agents/eval_revise.py ;;
             probe)  python3 00-hq/agents/eval_revise.py --probe ;;
             roles)  python3 00-hq/agents/eval_revise.py --roles ;;
+            assigned) case "$TASKS" in ''|*[!A-Za-z0-9,_-]*) echo "tasks must be ids"; exit 1;; esac
+                      python3 00-hq/agents/eval_revise.py --assigned "$TASKS" ;;
             *)      python3 00-hq/agents/eval_quality.py ;;
           esac
       - uses: actions/upload-artifact@v4

@@ -178,7 +178,28 @@ def main(argv):
     R.load_usage("eval")
     if only:
         gold["ids"] = [i for i in gold["ids"] if i in only]
-    if "--roles" in argv:
+    if "--assigned" in argv:  # A527: run tasks Claude assigned, the live way (new runner, full routes, up to 3 rounds), keep the drafts for review
+        rows, tmp = [], tempfile.mkdtemp()
+        for tid in argv[argv.index("--assigned") + 1].split(","):
+            task = idx.get(tid)
+            if not task:
+                print(f"{tid}: not in the queues"); continue
+            t, post, res, rounds = clean(task), Counter(), None, 0
+            while rounds < 3:
+                rounds += 1
+                res = R.work(t, env, post)
+                if not res or not res.get("verdict"):
+                    break
+                st = R.apply(t, res, tmp)
+                if st in ("review", "rejected"):
+                    break
+                time.sleep(WAIT)
+            rows.append({"id": tid, "kind": R.task_kind(task), "status": t.get("status"), "rounds": rounds, "model": (res or {}).get("model"),
+                         "judge": (res or {}).get("vmodel"), "scores": t.get("scores"), "tokens": post.tok, "failed_calls": post.errors,
+                         "notes": t.get("vigil_notes", "")[:600], "draft": (res or {}).get("draft", "")})
+            print(f"{tid}: {t.get('status')} after {rounds} round(s), writer {(res or {}).get('model')}, judge {(res or {}).get('vmodel')}", flush=True)
+        summary, name = {"tasks": len(rows), "review": sum(r["status"] == "review" for r in rows)}, "assigned"
+    elif "--roles" in argv:
         summary, rows = roles(idx, env)
         name = "roles"
     elif "--probe" in argv:

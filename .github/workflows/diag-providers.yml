@@ -69,7 +69,21 @@ jobs:
           if d1:
               print("--- same checks with the CLOUDFLARE_D1_TOKEN secret ---")
               show("D1 token verify", *req("https://api.cloudflare.com/client/v4/user/tokens/verify", t=d1))
-              show("D1 token: workers ai chat", *req(f"{B}/ai/v1/chat/completions", {"model": "@cf/openai/gpt-oss-120b", "messages": [{"role": "user", "content": "Reply with the word ok."}], "max_tokens": 200}, t=d1))
+              for m in ("@cf/openai/gpt-oss-120b", "@cf/openai/gpt-oss-20b", "@cf/zai-org/glm-4.7-flash", "@cf/google/gemma-4-26b-a4b-it"):
+                  s, ct, body = req(f"{B}/ai/v1/chat/completions", {"model": m, "messages": [{"role": "user", "content": "Reply with the word ok."}], "max_tokens": 300}, t=d1)
+                  try: ans = (json.loads(body)["choices"][0]["message"].get("content") or "")[:20]
+                  except Exception: ans = scrub(body.decode("utf-8", "replace"))[:120]
+                  print(f"D1 token: chat {m}: {s} {ans!r}")
+              show("D1 token: embeddings bge-m3", *req(f"{B}/ai/run/@cf/baai/bge-m3", {"text": ["hello"]}, t=d1))
+              show("D1 token: image flux-1-schnell", *req(f"{B}/ai/run/@cf/black-forest-labs/flux-1-schnell", {"prompt": "a blue paper boat", "steps": 4}, t=d1))
+              s, ct, body = req(f"{B}/ai/models/search?per_page=300", t=d1)
+              try:
+                  tasks = {}
+                  for m in json.loads(body)["result"]:
+                      tasks.setdefault((m.get("task") or {}).get("name", "?"), []).append(m.get("name"))
+                  for k, v in sorted(tasks.items()): print(f"  models {k}: {len(v)}: {', '.join(sorted(v))[:400]}")
+              except Exception as e:
+                  print("model list:", s, str(e)[:80])
               for name, path in (("workers scripts", "/workers/scripts"), ("kv namespaces", "/storage/kv/namespaces"), ("d1 databases", "/d1/database"),
                                  ("queues", "/queues"), ("r2 buckets", "/r2/buckets"), ("pages projects", "/pages/projects"),
                                  ("turnstile widgets", "/challenges/widgets"), ("vectorize indexes", "/vectorize/v2/indexes")):

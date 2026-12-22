@@ -41,7 +41,7 @@ export const trialActive = (ends: number | null, now = Date.now()) => ends !== n
 /** Whole days left (rounded up), 0 when over or never started. */
 export const daysLeft = (ends: number | null, now = Date.now()) => (ends !== null && ends > now ? Math.ceil((ends - now) / 864e5) : 0);
 /** "Why did you leave?" page, shown by the browser after an uninstall. Sends only if the person presses Send there. */
-export const UNINSTALL_PAGE = "https://akhilkanigicharla.github.io/kalpa-labs/uninstall.html";
+export const UNINSTALL_PAGE = "https://kalpalabs.dpdns.org/tab-lifeboat/uninstall.html";
 /** v2.0 prices (Akhil 12 Dec 2026: weekly "like 2 or 1", monthly and lifetime). Approved by Akhil 12 Dec 2026 19:28 IST; month and lifetime
  *  lowered on his pick 12 Dec 2026 23:24 IST ("Keep week at $1.99": $2.99 a month, $12 lifetime, after the wide rival search); research
  *  in /mnt/project-files/tab-lifeboat-2/research/. INR for India, EUR across Europe, USD elsewhere. Order = the cards. */

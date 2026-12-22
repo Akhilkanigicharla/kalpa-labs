@@ -35,7 +35,7 @@ def overpass(query, retries=3):
     for attempt in range(retries):
         for url in ENDPOINTS:
             try:
-                req = urllib.request.Request(url, data=data, headers={"User-Agent": "KalpaLabs-BotBhai-LeadFinder/1.0 (contact via github.com/Akhilkanigicharla)"})
+                req = urllib.request.Request(url, data=data, headers={"User-Agent": "KalpaLabs-BotBhai-LeadFinder/1.0 (+https://kalpalabs.dpdns.org/)"})
                 with urllib.request.urlopen(req, timeout=180) as r:
                     return json.load(r)
             except Exception as e:  # rate limit / busy server → wait and try the mirror

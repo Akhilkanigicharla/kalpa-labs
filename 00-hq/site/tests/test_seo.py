@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://kalpalabs.dpdns.org"
 PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html",   # v2.6: the Tab Lifeboat thank-you page carries a purchase id; never indexed
            "map-story/download/index.html", "map-story/order/index.html"}   # b8 Map Story: after-payment pages, noindex
+PRIVATE.add("tab-lifeboat/uninstall.html")   # "why did you leave?" page after an uninstall, noindex (moved off GitHub Pages 22 Dec 2026)
 
 
 _ROUTES = {}

@@ -81,6 +81,17 @@ jobs:
           python 00-hq/sales/desk.py draft --db dry/crm.enc --dry --max 3
           python 00-hq/sales/desk.py cards --db dry/crm.enc --dry
           python 00-hq/sales/desk.py export --db dry/crm.enc --out leads/crm-dry.csv
+          # the repo's logs are public: show the drafts' quality with names, sites and addresses masked
+          python - <<'PY'
+          import csv, re
+          rows = list(csv.DictReader(open("leads/crm-dry.csv", encoding="utf-8")))
+          text = open("leads/crm-dry-drafts.md", encoding="utf-8").read()
+          for r in rows:
+              for v in (r["name"], r["website"], r["email"], r["website"].split("//")[-1].strip("/").removeprefix("www.")):
+                  if v and len(v) > 3:
+                      text = text.replace(v, "[ORG]")
+          print(re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "[EMAIL]", text))
+          PY
       - name: "3. Studio, carousel + reel from the legal-checked pack"
         run: |
           python 00-hq/studio/studio.py carousel --pack "$PACK" --out media/carousel

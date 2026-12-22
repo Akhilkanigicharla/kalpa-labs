@@ -2119,11 +2119,14 @@
    "00-hq/PLAN.md",
    "00-hq/VISION.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "goldfish",
   "updated": "2026-12-10T18:50:52Z",
-  "output": "00-hq/knowledge/R-hq-goldfish-20261211.md"
+  "output": "00-hq/knowledge/R-hq-goldfish-20261211.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-hq-goldfish-20261218)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-scorecard-20261212",
@@ -2139,12 +2142,15 @@
    "00-hq/status/worlds.json",
    "00-hq/marketing/gtm/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "scorecard",
   "playbook": "research-synthesist",
   "updated": "2026-12-11T18:41:45Z",
-  "output": "00-hq/knowledge/R-hq-scorecard-20261212.md"
+  "output": "00-hq/knowledge/R-hq-scorecard-20261212.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-hq-scorecard-20261219)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K402",
@@ -2187,7 +2193,7 @@
    "00-hq/launch/readiness.json",
    "00-hq/SOFT-LAUNCH.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-13T00:00:00Z",
   "recurring": "mentor",
   "playbook": "business-strategist",
@@ -2202,7 +2208,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-hq-mentor-20261213.md"
+  "output": "00-hq/knowledge/R-hq-mentor-20261213.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-hq-mentor-20261220)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-pm-20261213",
@@ -2215,7 +2224,7 @@
    "00-hq/SOFT-LAUNCH.md",
    "00-hq/ROADMAP.md#L14-L70"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-13T00:00:00Z",
   "recurring": "pm",
   "playbook": "product-manager",
@@ -2230,7 +2239,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-hq-pm-20261213.md"
+  "output": "00-hq/knowledge/R-hq-pm-20261213.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-hq-pm-20261220)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K419",
@@ -2296,7 +2308,7 @@
   "owner": "Reel",
   "title": "YouTube Short script for @KalpaLabs: this week's row in the content plan",
   "details": "Open CONTENT-PLAN.md, section 'Kalpa Labs YouTube'. Take the row for the coming week. Write a 25-45 second faceless Short: a hook in the first 3 seconds, timed lines, on-screen text, and a description with one link to that world's free offer. Write it in the row's language. Claim only what the world README says is built; no prices, no rank or income promises; never trading. Draft only: it waits for Akhil's OK and is never posted by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/marketing/gtm/README.md"
@@ -2315,7 +2327,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-hq-youtube-20261217.md"
+  "output": "00-hq/knowledge/R-hq-youtube-20261217.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "legal: 1. P0 · L1 · MISSING: legal name, address, email, and phone in footer · Rule: Display legal entity name, geographic address, email, and telephone number · Fix: Add a footer block with Kalpa Labs contact details.; 2. P0 · L2 · MISSING: Griev",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-security-20261217",

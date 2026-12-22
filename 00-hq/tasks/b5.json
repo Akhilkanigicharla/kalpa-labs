@@ -274,12 +274,15 @@
    "05-deals/README.md",
    "05-deals/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-08T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
   "updated": "2026-12-08T07:03:22Z",
-  "output": "00-hq/knowledge/R-b5-post-20261208.md"
+  "output": "00-hq/knowledge/R-b5-post-20261208.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261209",
@@ -292,12 +295,15 @@
    "05-deals/README.md",
    "05-deals/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-09T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
   "updated": "2026-12-08T18:48:31Z",
-  "output": "00-hq/knowledge/R-b5-post-20261209.md"
+  "output": "00-hq/knowledge/R-b5-post-20261209.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261210",
@@ -310,12 +316,15 @@
    "05-deals/README.md",
    "05-deals/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-10T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
   "updated": "2026-12-09T18:50:11Z",
-  "output": "00-hq/knowledge/R-b5-post-20261210.md"
+  "output": "00-hq/knowledge/R-b5-post-20261210.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261211",
@@ -328,12 +337,15 @@
    "05-deals/README.md",
    "05-deals/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
   "updated": "2026-12-10T18:51:13Z",
-  "output": "00-hq/knowledge/R-b5-post-20261211.md"
+  "output": "00-hq/knowledge/R-b5-post-20261211.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-security-20261211",
@@ -346,13 +358,16 @@
    "05-deals/design/eng-check.md",
    "05-deals/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
   "updated": "2026-12-10T18:52:35Z",
   "tries": 1,
-  "output": "00-hq/knowledge/R-b5-security-20261211.md"
+  "output": "00-hq/knowledge/R-b5-security-20261211.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-security-20261218)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-seo-20261211",
@@ -366,12 +381,15 @@
    "00-hq/design/SEO-CHECKS.md",
    "05-deals/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-11T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
   "updated": "2026-12-10T20:38:53Z",
-  "output": "00-hq/knowledge/R-b5-seo-20261211.md"
+  "output": "00-hq/knowledge/R-b5-seo-20261211.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-seo-20261218)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261212",
@@ -384,12 +402,15 @@
    "05-deals/README.md",
    "05-deals/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-12T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
   "updated": "2026-12-11T18:42:15Z",
-  "output": "00-hq/knowledge/R-b5-post-20261212.md"
+  "output": "00-hq/knowledge/R-b5-post-20261212.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261213",
@@ -402,7 +423,7 @@
    "05-deals/README.md",
    "05-deals/PLAN.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-13T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
@@ -417,7 +438,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b5-post-20261213.md"
+  "output": "00-hq/knowledge/R-b5-post-20261213.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261217",
@@ -426,7 +450,7 @@
   "owner": "Deals",
   "title": "Telugu Deals: one channel post template for today's calculator",
   "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "05-deals/PLAN.md"
@@ -444,7 +468,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-post-20261217.md"
+  "output": "00-hq/knowledge/R-b5-post-20261217.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261218",
@@ -453,7 +480,7 @@
   "owner": "Deals",
   "title": "Telugu Deals: one channel post template for today's calculator",
   "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "05-deals/PLAN.md"
@@ -471,7 +498,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-post-20261218.md"
+  "output": "00-hq/knowledge/R-b5-post-20261218.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-security-20261218",
@@ -507,7 +537,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Telugu Deals: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b5. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -527,7 +557,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-seo-20261218.md"
+  "output": "00-hq/knowledge/R-b5-seo-20261218.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "legal: 1. P0 · L7 · \"Opens soon\" · Rule: \"Limited/ends/opens soon\" is true and dated · Fix: \"Opens soon (Target: Q1 2027)\"; 2. P0 · L26 · MISSING: Privacy notice containing data, purpose, retention, and delete route. · Rule: Privacy notice require",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261219",
@@ -536,7 +569,7 @@
   "owner": "Deals",
   "title": "Telugu Deals: one channel post template for today's calculator",
   "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "05-deals/PLAN.md"
@@ -554,7 +587,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-post-20261219.md"
+  "output": "00-hq/knowledge/R-b5-post-20261219.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "CEO-b5-20261219-1",
@@ -590,7 +626,7 @@
   "owner": "Deals",
   "title": "Telugu Deals: one channel post template for today's calculator",
   "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "05-deals/PLAN.md"
@@ -608,7 +644,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-post-20261220.md"
+  "output": "00-hq/knowledge/R-b5-post-20261220.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "CEO-b5-20261220-1",
@@ -645,7 +684,7 @@
   "owner": "Deals",
   "title": "Telugu Deals: one channel post template for today's calculator",
   "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "05-deals/PLAN.md"
@@ -667,7 +706,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-post-20261221.md"
+  "output": "00-hq/knowledge/R-b5-post-20261221.md",
+  "reviewed": "2026-12-22T12:34:12Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261222)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261222",

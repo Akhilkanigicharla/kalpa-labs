@@ -483,19 +483,21 @@
   "playbook": "competitor-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-22T00:26:06Z",
+  "updated": "2026-12-22T00:54:44Z",
   "model": "gemini-3.8-flash",
   "vmodel": "facts_check",
   "lint_last": [
    "source https://gettoby.com/pricing is not in the files given; cite only links that appear there (no invented URLs)",
-   "source https://tabsoutliner.com is not in the files given; cite only links that appear there (no invented URLs)",
    "source https://workona.com/pricing is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://workona.com/help/subscriptions-billing is not in the files given; cite only links that appear there (no invented URLs)",
    "source https://partizion.io/pricing is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://tabsoutliner.com is not in the files given; cite only links that appear there (no invented URLs)",
+   "source https://one-tab.com is not in the files given; cite only links that appear there (no invented URLs)",
    "source https://raindrop.io/pro/buy is not in the files given; cite only links that appear there (no invented URLs)",
    "source https://github.com/Glench/ExtPay is not in the files given; cite only links that appear there (no invented URLs)"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- source https://gettoby.com/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://tabsoutliner.com is not in the files given; cite only links that appear there (no invented URLs)\n- source https://workona.com/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://partizion.io/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://raindrop.io/pro/buy is not in the files given; cite only links that appear there (no invented URLs)"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- source https://gettoby.com/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://workona.com/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://workona.com/help/subscriptions-billing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://partizion.io/pricing is not in the files given; cite only links that appear there (no invented URLs)\n- source https://tabsoutliner.com is not in the files given; cite only links that appear there (no invented URLs)"
  },
  {
   "id": "D-C98",
@@ -544,7 +546,7 @@
   "status": "todo",
   "created": "2026-12-22T00:00:00Z",
   "source_task": "C96",
-  "updated": "2026-12-22T00:24:11Z",
+  "updated": "2026-12-22T00:53:34Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {

@@ -258,7 +258,7 @@ const csp = (nonce) => ["default-src 'none'", `script-src 'nonce-${nonce}' https
 
 const HEADERS = (nonce) => ({
   "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": csp(nonce), "x-robots-tag": "noindex",
-  "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY",
+  "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY", "cross-origin-opener-policy": "same-origin-allow-popups",
   "strict-transport-security": "max-age=31536000", "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(self \"https://api.razorpay.com\" \"https://checkout.razorpay.com\")" });
 
 export function payPage(kit, { env = process.env, nonce = randomBytes(16).toString("base64"), ip } = {}) {

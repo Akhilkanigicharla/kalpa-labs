@@ -114,7 +114,10 @@ def parse_judge(text):
 # so they back the list up. The writer's family is still never its own judge.
 EDITOR_BACKUP = [(runner.GQ, runner.GQ_URL, "qwen/qwen3.8-27b"), (runner.GM, runner.GM_URL, "gemma-4-31b-it"),
                  (runner.GM, runner.GM_URL, "gemma-4-26b-a4b-it"), (runner.GM, runner.GM_URL, "gemini-3.5-flash-lite"),
-                 (runner.OR, runner.OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10)]
+                 (runner.OR, runner.OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
+                 # Cloudflare Workers AI free tier (10,000 neurons a day, resets 00:00 UTC; developers.cloudflare.com/workers-ai/
+                 # platform/pricing, checked 22 Dec 2026): GLM 4.7 Flash (Zhipu, a Chinese open model) and gpt-oss-20b.
+                 (runner.CF, runner.CF_URL, "@cf/zai-org/glm-4.7-flash"), (runner.CF, runner.CF_URL, "@cf/openai/gpt-oss-20b")]
 
 
 def judge_models(writer=""):

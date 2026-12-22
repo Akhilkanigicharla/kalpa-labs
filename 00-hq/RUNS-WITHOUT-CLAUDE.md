@@ -86,8 +86,8 @@ models and sends the money note. Every way Kalpa earns, step by step, and Akhil'
 Akhil, 22 Dec 2026, after Claude's limit stopped every Claude task for about 3 hours: "I don't want this dependency".
 `kalpa-brain` (`00-hq/brain/`) runs on Oracle 2 all the time with free models, then a local model, then plain rules: it
 re-runs failed safe jobs, ranks the blockers between Kalpa and its next sale, starts menu jobs, sends a day note, answers
-`/status` `/ask` in its own Telegram bot, and merges a PR or starts a deploy only after Akhil taps Yes on that card.
-Switch-on steps (bot token, merge): `00-hq/brain/README.md`.
+plain questions and `/brain` in the existing Kalpa bot, and merges a PR or starts a deploy only after Akhil taps Yes on that card.
+Switch-on (merge only): `00-hq/brain/README.md`.
 
 ## Only Akhil can do (phone is fine)
 1. ~~Pause the 4 Claude scheduled tasks~~ (Claude did it on 18 Dec 2026).

@@ -8,8 +8,9 @@ export const INBOX = 'in:';
 export const TTL = 2592000;          // kv's longest life, 30 days: an unread pile never fills the store
 export const QUIET_SECONDS = 2700;    // 45 min without a sync = the brain is down
 
-// Commands that go to the brain. /status and /queue are answered here from the last snapshot.
-export const FORWARD = ['/plan', '/ask', '/run', '/pause', '/resume', '/help', '/start'];
+// Commands that go to the brain (same names as in brain.py). /brain and /queue are answered here from the last snapshot;
+// plain text goes to the brain as a question. /status /pause /resume /ship* belong to the marketing autopilot's handlers.
+export const FORWARD = ['/plan', '/ask', '/run', '/agents', '/brainpause', '/brainresume', '/help', '/start'];
 
 export function isBoss(user) {
   return String(user?.id ?? '') === BOSS;
@@ -23,8 +24,10 @@ export function parseTap(data) {
 
 export function commandOf(text) {
   const t = String(text ?? '').trim();
+  if (!t) return null;
+  if (!t.startsWith('/')) return { cmd: '/ask', rest: t.slice(0, 500) };  // a plain question
   const cmd = t.split(/\s+/)[0].split('@')[0].toLowerCase();
-  return cmd.startsWith('/') ? { cmd, rest: t.slice(t.split(/\s+/)[0].length).trim().slice(0, 500) } : null;
+  return { cmd, rest: t.slice(t.split(/\s+/)[0].length).trim().slice(0, 500) };
 }
 
 export function inboxKey(updateId) {

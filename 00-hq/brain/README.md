@@ -17,7 +17,7 @@ Claude usage and even with every free quota used up.
 | Agents | hourly + 09:30 | checks every agent's work in the task queues (last 14 days): stars 1-5 = the judge's rubric score × the share not rejected (fewer than 3 tasks: not rated yet); flags agents at 2★ or below or with 40%+ rejected, money-world tasks waiting, tasks not started for 2 days, money-world drafts waiting for review; `/agents` shows it |
 | Plan | 09:40 | the planner model ranks today's top 3 money blockers (only ids code found) and picks up to 3 jobs from the menu (`dispatch_allow`); code drops anything else; rules decide if no model answers; when money-world agent tasks are waiting it starts an extra agents run (3 tasks per world) so the agents work on what can earn first |
 | Report | 20:45 | one short note: sales 7/30 days, money received, what it fixed, what is still red, cards waiting |
-| Chat | always | its own Telegram bot: `/status` `/queue` `/agents` `/plan` `/ask <question>` `/run <workflow>` `/pause` `/resume`; only Akhil's user id counts |
+| Chat | always | **the existing Kalpa bot** (one bot, Akhil 22 Dec: "use existing bots and make those bots interactable"): type any question, or `/brain` `/queue` `/agents` `/plan` `/run <job>` `/brainpause` `/brainresume`; Yes / Skip on its cards; only Akhil's user id counts |
 
 **First day on real data (dry run, 22 Dec 23:35 IST):** 43 agents active, 28 rated, average 3.1★; needs help: Deals ★
 (10 of 12 rejected), Oracle ★ (6 of 8), Guard ★★ (7 of 13), Pixel ★★ (5 of 10), Sutra ★★★ (8 of 20); 3 money-world tasks
@@ -30,7 +30,17 @@ brain's last snapshot even while the Oracle server is down, and a watchdog every
 not checked in for 45 minutes (and once when it is back). The brain on Oracle syncs with it every minute (sends its cards
 and notes through it, takes his taps). Models and GitHub work stay on Oracle: the Serverless runtime has no packages and no
 secrets store. Telegram gives Serverless access by request in BotFather for now and publishes no price or quota yet
-(checked 22 Dec 2026, see PR 178's notes), so the plain bot (`BRAIN_BOT_TOKEN`) stays the default.
+(checked 22 Dec 2026, see PR 178's notes). Turning Serverless on for a bot sets a webhook, which stops every getUpdates
+reader of that bot, so this front is only for the day the whole Kalpa bot moves there together with the marketing cards'
+handlers (PR 178's trial). Until then it stays off and the brain reads the Kalpa bot as below.
+
+## One bot, two readers (how the brain shares the Kalpa bot)
+Telegram lets one bot have either a webhook or getUpdates readers. The Kalpa bot has no webhook (promo-autopilot log, 22
+Dec: "posting bot (TELEGRAM_BOT_TOKEN): @Kalplabsbot; no webhook"); the marketing autopilot reads it every 30 minutes and
+confirms updates. The brain reads the same updates every 15 seconds **without confirming them** (short polls, no offset, so
+it never cuts off the autopilot's read), remembers the newest update id it has handled, and takes only its own: plain
+questions, its commands and its `bk:` card taps. Marketing taps (`ap:` `ch:` `ld:`) and `/status` `/pause` `/resume`
+`/ship…` stay with the autopilot, which now skips `bk:` taps without answering them (`autopilot.py poll`).
 
 ## Google's free services
 Google's free AI API is used three ways in the model chain (Gemini 3.8 Flash, Gemma 4 31B, Gemini 3.5 Flash-Lite), each
@@ -75,23 +85,17 @@ The brain uses about 2-6 model calls a day, so the agent team's quotas are barel
 (38 offline tests) · `serverless/` (Telegram Serverless front + 6 node tests) · `kalpa-brain.service` (systemd: own user, 150 MB cap, read-only system, token via `LoadCredential`) ·
 `install.sh` · `local_model.sh` · workflow `.github/workflows/brain.yml`.
 
-## Switch it on (Akhil, laptop, about 10 minutes)
-1. Telegram → @BotFather → `/newbot` → name it (for example "Kalpa Brain"). Copy the token it gives you.
-2. GitHub → kalpa-labs → Settings → Secrets and variables → Actions → New secret `BRAIN_BOT_TOKEN` = that token.
-3. Open your new bot in Telegram and press **Start** (a bot can only message you after that).
-4. Merge the brain pull request. That installs it on the Oracle server (`brain` workflow). Or run Actions → **brain** →
-   Run workflow → `install`.
-5. Within a minute the bot says "Kalpa brain is running". Send `/status`.
+## Switch it on (Akhil)
+Nothing new to create: the brain talks through the existing Kalpa bot (@Kalplabsbot, secret `TELEGRAM_BOT_TOKEN`) that
+already sends your alerts, and uses the server's existing GitHub token.
+1. Merge the brain pull request. That installs it on the Oracle n8n box (`brain` workflow). Or Actions → **brain** → Run
+   workflow → `install`.
+2. Within a minute the Kalpa bot says "Kalpa brain is running in this bot". Type any question, or `/brain`.
 
 Merge cards need the GitHub token on the server (`GH_DISPATCH_TOKEN`) to have **Contents: Read and write** and **Pull
 requests: Read and write** as well as Actions (the same change the night-shift coder is waiting for). Until then a Yes tap
 answers "GitHub refused the merge" and nothing changes; healing and starting jobs only need Actions.
 
-Instead of steps 1-3, if BotFather offers **Serverless** for the bot: turn it on, copy **Serverless → CLI Access →
-Access token** into the secret `TGCLOUD_BRAIN_TOKEN`, press Start in the bot, then merge. Taps then answer at once even when
-the Oracle server is down.
-
-Without step 1-2 it still runs, sends its notes through the existing Kalpa bot, but cannot take taps (no Merge cards).
 Optional, for more free model room: `SAMBANOVA_API_KEY`, `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID`.
 Next step, the brain's own server with the no-quota local model (Oracle's unused Ampere A1, 2 Arm cores + 12 GB):
 create the A1 (Ubuntu 24.04, 100 GB boot, same SSH key), set the GitHub **variable** `BRAIN_HOST` = its IP, then Actions →

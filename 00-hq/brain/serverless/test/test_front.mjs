@@ -33,20 +33,27 @@ test('strangers and odd buttons save nothing', async () => {
   assert.equal(parseTap('bk:y:../../x'), null);
 });
 
-test('/status is answered here from the snapshot, with a warning when the brain is quiet', async () => {
-  await message(pm('/status'), ctx(1));
+test('/brain is answered here from the snapshot, with a warning when the brain is quiet', async () => {
+  await message(pm('/brain'), ctx(1));
   assert.match(calls.at(-1)[1].text, /No word from the brain yet/);
   store.set('snapshot', { status: 'Money: 0 sales', queue: 'nothing', at: nowUnix() - 4000 });
-  await message(pm('/status'), ctx(2));
+  await message(pm('/brain'), ctx(2));
   assert.match(calls.at(-1)[1].text, /Money: 0 sales/);
   assert.match(calls.at(-1)[1].text, /last checked in/);
   assert.equal([...store.keys()].filter((k) => k.startsWith('in:')).length, 0); // not forwarded
 });
 
-test('other commands wait for the brain', async () => {
+test('brain commands and plain questions wait for the brain; marketing commands are left alone', async () => {
   await message(pm('/ask how many sales this week?'), ctx(9));
   assert.deepEqual(store.get(inboxKey(9)).text, '/ask how many sales this week?');
   assert.match(calls.at(-1)[1].text, /with the brain/);
+  await message(pm('which kit sells best?'), ctx(10));
+  assert.equal(store.get(inboxKey(10)).text, '/ask which kit sells best?');
+  const before = calls.length;
+  await message(pm('/status'), ctx(11));
+  await message(pm('/shipgo'), ctx(12));
+  assert.equal(calls.length, before);
+  assert.equal(store.has(inboxKey(11)) || store.has(inboxKey(12)), false);
 });
 
 test('sync: only Akhil, sends only to him, clears acked, returns the inbox', async () => {

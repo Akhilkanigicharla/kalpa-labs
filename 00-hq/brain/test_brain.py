@@ -35,7 +35,7 @@ def make(table=None, env=None, tg=None, dry=False, models_call=None):
     gh_call = Fake(table)
     pol = B.Policy(cfg, st, dry=dry)
     gh = B.GitHub(cfg, "t", pol, call=gh_call)
-    env = {"BRAIN_BOT_TOKEN": "x", "CEO_CHAT_ID": OWNER, **(env or {})}
+    env = {"TELEGRAM_BOT_TOKEN": "x", "CEO_CHAT_ID": OWNER, **(env or {})}
     models = B.Models(cfg, env, st, call=models_call or Fake())
     tg = tg or Fake([("POST", r"/sendMessage$", (200, {"ok": True, "result": {"message_id": 1}})),
                      ("POST", r"/(answerCallbackQuery|editMessageText)$", (200, {"ok": True, "result": True}))])
@@ -141,9 +141,9 @@ class TelegramTests(unittest.TestCase):
     def test_pause_resume_commands(self):
         b, _, _ = make()
         msg = lambda t: {"from": {"id": int(OWNER)}, "chat": {"id": int(OWNER)}, "text": t}
-        b.on_message(msg("/pause"))
+        b.on_message(msg("/brainpause"))
         self.assertTrue(b.st.paused)
-        b.on_message(msg("/resume"))
+        b.on_message(msg("/brainresume"))
         self.assertFalse(b.st.paused)
 
     def test_run_command_gated(self):
@@ -396,7 +396,7 @@ class ServerlessTests(unittest.TestCase):
         tg = Fake([("POST", r"cloud\.telegram\.org/app12/manage/run", run)])
         gh = [("GET", r"/pulls/7$", (200, {"state": "open", "head": {"sha": self.SHA}, "mergeable": True})),
               ("GET", r"/check-runs", (200, {"check_runs": []})), ("PUT", r"/pulls/7/merge$", (200, {}))]
-        b, call, _ = make(gh, env={"TGCLOUD_TOKEN": "app12:secret", "BRAIN_BOT_TOKEN": ""}, tg=tg)
+        b, call, _ = make(gh, env={"TGCLOUD_TOKEN": "app12:secret", "TELEGRAM_BOT_TOKEN": ""}, tg=tg)
         return b, call, seen
 
     def test_tap_through_the_front(self):
@@ -408,7 +408,7 @@ class ServerlessTests(unittest.TestCase):
         self.assertEqual(seen[0]["ctx"]["initData"]["user"]["id"], int(OWNER))
         self.assertIn("handlers/callback_query", seen[0]["sources"])
         b2, call2, seen2 = self.front([{"key": "in:00000000000009", "type": "tap", "data": f"bk:y:{aid}"},
-                                       {"key": "in:00000000000010", "type": "cmd", "text": "/pause"}])
+                                       {"key": "in:00000000000010", "type": "cmd", "text": "/brainpause"}])
         b2.st.d["approvals"] = b.st.d["approvals"]
         b2.sync()
         self.assertTrue(any(c[0] == "PUT" for c in call2.calls))  # merged on his Yes
@@ -428,6 +428,35 @@ class ServerlessTests(unittest.TestCase):
         b.tgc = "not-a-token"
         with self.assertRaises(RuntimeError):
             b.sync()
+
+
+class SharedBotTests(unittest.TestCase):
+    """One Kalpa bot for alerts, marketing cards and the brain: the brain peeks, the autopilot confirms."""
+    def ups(self):
+        boss = {"id": int(OWNER)}
+        pm = lambda uid, text: {"update_id": uid, "message": {"from": boss, "chat": {"id": int(OWNER), "type": "private"}, "text": text}}
+        return [pm(10, "/status"), pm(11, "/shipgo"),
+                {"update_id": 12, "callback_query": {"id": "c1", "from": boss, "data": "ap:y:post1", "message": {}}},
+                pm(13, "/brainpause"), pm(14, "how many sales this week?"),
+                {"update_id": 15, "callback_query": {"id": "c2", "from": boss, "data": "bk:n:m9-1", "message": {}}}]
+
+    def test_peeks_and_takes_only_its_own(self):
+        ups = self.ups()
+        tg = Fake([("POST", r"/getUpdates$", (200, {"ok": True, "result": ups})),
+                   ("POST", r"/(sendMessage|answerCallbackQuery|editMessageText)$", (200, {"ok": True, "result": {"message_id": 1}}))])
+        b, _, _ = make(tg=tg)
+        self.assertEqual(b.poll(), 3)  # /brainpause, the question, the bk: tap
+        get = [c for c in tg.calls if c[1].endswith("/getUpdates")][0][2]
+        self.assertNotIn("offset", get)  # never confirms: the marketing autopilot still gets every update
+        self.assertEqual(get["timeout"], 0)  # never cuts off the autopilot's own read
+        self.assertTrue(b.st.paused)
+        answered = [c[2]["callback_query_id"] for c in tg.calls if c[1].endswith("/answerCallbackQuery")]
+        self.assertEqual(answered, ["c2"])  # the marketing tap is left for the autopilot
+        self.assertEqual(b.st.d["tg_seen"], 15)
+        n = len(tg.calls)
+        self.assertEqual(b.poll(), 0)  # same updates again (not confirmed yet): nothing handled twice
+        self.assertEqual(len(tg.calls), n + 1)
+
 
 
 if __name__ == "__main__":

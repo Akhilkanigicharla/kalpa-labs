@@ -18,8 +18,9 @@ What it does
   plan    09:40 IST: the planner model ranks today's money blockers and picks up to 3 extra jobs from `dispatch_allow`; code
           drops any pick that is not on the menu. If no model answers, rules decide.
   report  20:45 IST: one short note: money in, what the brain fixed, what waits for Akhil.
-  chat    always: long-polls the brain's own Telegram bot. Only Akhil's user id counts. /status /queue /plan /ask /pause
-          /resume /help, and his Merge / Skip taps.
+  chat    always: reads the existing Kalpa Telegram bot (shared with the marketing autopilot, see Brain.poll). Only
+          Akhil's user id counts. Plain questions, /brain /queue /agents /plan /run /brainpause /brainresume /help, and
+          his Yes / Skip taps on the brain's cards.
 
 Hard limits, in code (Policy) and in the planner prompt: it never spends, moves or refunds money; never posts publicly or
 messages anyone but Akhil's private chat; never signs, accepts terms, opens accounts or changes secrets, settings or account
@@ -46,6 +47,8 @@ MONEY_WORDS = re.compile(r"\b(switch|orders?|price|checkout|sale|sales|pay|payme
 SECRETISH = re.compile(r"(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9-]{20,}|gsk_[A-Za-z0-9]{20,}|"
                        r"AIza[0-9A-Za-z_-]{30,}|\d{8,10}:[A-Za-z0-9_-]{30,})")
 URLISH = re.compile(r"https?://\S+")
+# Commands the brain answers in the shared Kalpa bot; /status /pause /resume /ship* stay with the marketing autopilot.
+BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/run", "/brainpause", "/brainresume", "/help", "/start"}
 
 
 class PolicyError(Exception):
@@ -373,8 +376,12 @@ class Brain:
     def __init__(self, cfg, env, state, gh, models, tg_call=http, dry=False):
         self.cfg, self.env, self.st, self.gh, self.models, self.tg_call, self.dry = cfg, env, state, gh, models, tg_call, dry
         self.owner = str(cfg.get("owner_id") or "")
-        self.bot = env.get("BRAIN_BOT_TOKEN", "")
-        self.send_bot = self.bot or env.get("TELEGRAM_BOT_TOKEN", "")
+        # One bot for everything (Akhil, 22 Dec: "use existing bots and make those bots interactable"): the existing Kalpa
+        # bot that already sends his alerts. The marketing autopilot also reads it (promo-autopilot.yml, every 30 min),
+        # so the brain only peeks: it reads new updates without confirming them, handles its own (bk: taps, its
+        # commands, plain questions) and leaves the rest (marketing ap:/ch:/ld: taps, /status /pause /resume /ship*).
+        self.bot = env.get("TELEGRAM_BOT_TOKEN", "")
+        self.send_bot = self.bot
         self.tgc = env.get("TGCLOUD_TOKEN", "")  # Telegram Serverless front: taps and sends go through endpoints/sync
         self.outbox, self.out_queue = [], []
 
@@ -659,7 +666,7 @@ class Brain:
         self.st.d["approvals"][aid] = {"kind": kind, "target": target, "sha": sha, "status": "waiting",
                                        "created": iso(now_utc()), "expires": iso(now_utc() + timedelta(hours=hours))}
         if not self.bot and not self.tgc:
-            self.say(text + "\n(To approve this from Telegram the brain needs its own bot: BRAIN_BOT_TOKEN.)")
+            self.say(text + "\n(Taps need the Kalpa bot token, TELEGRAM_BOT_TOKEN, on the server.)")
             return aid
         self.say(text, buttons=[{"text": "✅ Yes", "callback_data": f"bk:y:{aid}"}, {"text": "⏭ Skip", "callback_data": f"bk:n:{aid}"}])
         return aid
@@ -798,23 +805,50 @@ class Brain:
         self.st.d["last"]["report"] = iso(now_utc())
 
     # ---------- Telegram in
-    def poll(self, timeout=50):
+    def mine(self, u):
+        """Is this update for the brain? Its card taps, its commands and plain text; everything else belongs to the
+        marketing autopilot that reads the same bot."""
+        if "callback_query" in u:
+            return (u["callback_query"].get("data") or "").startswith("bk:")
+        if "message" in u:
+            text = (u["message"].get("text") or "").strip()
+            if not text:
+                return False
+            if not text.startswith("/"):
+                return True  # a plain question: the brain answers it
+            return text.split()[0].split("@")[0].lower() in BRAIN_COMMANDS
+        return False
+
+    def poll(self, timeout=0):
+        """Short poll (timeout 0, so it never cuts off the autopilot's own read) with NO offset: Telegram keeps every
+        update until the autopilot confirms it (every 30 min), so both read the same stream. The brain remembers the
+        newest update id it has seen so nothing is handled twice."""
         if not self.bot:
             return 0
-        ups = self.tg("getUpdates", offset=self.st.d["tg_offset"], timeout=timeout,
-                      allowed_updates=["callback_query", "message"]) or []
-        for u in ups:
-            self.st.d["tg_offset"] = u["update_id"] + 1
+        ups = self.tg("getUpdates", timeout=timeout, limit=100, allowed_updates=["callback_query", "message", "my_chat_member"])
+        if ups is None:
+            return 0
+        seen = int(self.st.d.get("tg_seen", 0))
+        handled = 0
+        for u in sorted(ups, key=lambda x: x.get("update_id", 0)):
+            uid = int(u.get("update_id", 0))
+            if uid <= seen:
+                continue
+            seen = uid
+            if not self.mine(u):
+                continue
+            handled += 1
             try:
                 if "callback_query" in u:
                     self.on_tap(u["callback_query"])
-                elif "message" in u:
+                else:
                     self.on_message(u["message"])
             except Exception as e:
                 self.st.log("error", what="telegram update", why=f"{type(e).__name__} {str(e)[:120]}")
-        if ups:
+        if seen != int(self.st.d.get("tg_seen", 0)):
+            self.st.d["tg_seen"] = seen
             self.st.save()
-        return len(ups)
+        return handled
 
     def on_tap(self, cq):
         who = str((cq.get("from") or {}).get("id"))
@@ -879,13 +913,15 @@ class Brain:
         text = (msg.get("text") or "").strip()
         cmd, _, rest = text.partition(" ")
         cmd = cmd.split("@")[0].lower()
-        if cmd == "/pause":
+        if not text.startswith("/"):
+            self.answer(text)
+        elif cmd == "/brainpause":
             self.st.set_paused(True)
-            self.say("Paused: I keep answering here but change nothing until /resume.")
-        elif cmd == "/resume":
+            self.say("Brain paused: I keep answering here but change nothing until /brainresume.")
+        elif cmd == "/brainresume":
             self.st.set_paused(False)
-            self.say("Running again.")
-        elif cmd == "/status":
+            self.say("Brain running again.")
+        elif cmd == "/brain":
             self.say(self.report_text())
         elif cmd == "/queue":
             self.say(self.queue_text())
@@ -906,8 +942,9 @@ class Brain:
             else:
                 self.say(f"{clean_line(w, 60)} is not one I may start. Allowed: " + ", ".join(list(self.cfg["dispatch_allow"]) + list(self.cfg["gated_dispatch"])))
         else:
-            self.say("I'm Kalpa's brain. /status day note · /queue what waits for you · /plan rank today's money blockers · "
-                     "/agents scores of every agent · /ask <question> · /run <workflow> · /pause · /resume. I never pay, post, sign or deploy without your Yes.")
+            self.say("I'm Kalpa's brain, in this same bot. Just type a question, or: /brain day note · /queue what waits for you · "
+                     "/agents scores of every agent · /plan today's money blockers · /run <job> · /brainpause · /brainresume. "
+                     "(/status, /pause, /resume and /ship… stay with the marketing autopilot.) I never pay, post, sign or deploy without your Yes.")
 
     def queue_text(self):
         w = [f"{v['kind']} {v['target']}" for v in self.st.d["approvals"].values()
@@ -1038,7 +1075,7 @@ def main(argv):
             print("CEO_CHAT_ID (Akhil's private chat id) is not set; Telegram is off", file=sys.stderr)
         started = parse_ts(b.st.d["last"].get("started"))
         if not started or now_utc() - started > timedelta(hours=6):  # no hello spam if systemd restarts it
-            b.say("🧠 Kalpa brain is running. /help for commands.")
+            b.say("🧠 Kalpa brain is running in this bot. Type a question, or /help.")
         b.st.d["last"]["started"] = iso(now_utc())
         b.st.save()
         errors = 0
@@ -1049,7 +1086,9 @@ def main(argv):
                     b.sync()
                     time.sleep(60)
                 elif b.bot:
-                    b.poll(timeout=50)
+                    for _ in range(4):  # quick replies: a short poll every 15 s, the jobs check once a minute
+                        b.poll()
+                        time.sleep(15)
                 else:
                     time.sleep(60)
                 errors = 0

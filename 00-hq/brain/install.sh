@@ -35,6 +35,6 @@ systemctl restart kalpa-brain.service
 sleep 5
 echo "service: $(systemctl is-active kalpa-brain.service); RAM $(free -m | awk '/Mem:/{print $2}') MB total, $(free -m | awk '/Mem:/{print $7}') MB free"
 [ -s /etc/kalpa/gh_token ] && echo "GitHub token: present" || echo "GitHub token: MISSING (heal/plan cannot read or start jobs)"
-for k in TGCLOUD_TOKEN BRAIN_BOT_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY SAMBANOVA_API_KEY CLOUDFLARE_API_TOKEN KL_LOCAL_URL; do
+for k in TGCLOUD_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY SAMBANOVA_API_KEY CLOUDFLARE_API_TOKEN KL_LOCAL_URL; do
   grep -q "^$k=." /etc/kalpa/brain.env && echo "$k: present" || echo "$k: missing"
 done

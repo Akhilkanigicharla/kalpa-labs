@@ -111,7 +111,6 @@ jobs:
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
-          BRAIN_BOT_TOKEN: ${{ secrets.BRAIN_BOT_TOKEN }}
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_BRAIN_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
@@ -127,7 +126,7 @@ jobs:
             printf '%s' "$TOK" | ssh "${O[@]}" "$U@$HOST" 'sudo install -d -m 700 /etc/kalpa && sudo sh -c "[ -s /etc/kalpa/gh_token ] || { umask 077; cat > /etc/kalpa/gh_token; }"'
           fi
           # brain.env: model keys + Telegram settings; keeps the local-model lines local_model.sh wrote; values never printed
-          for k in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY SAMBANOVA_API_KEY CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TGCLOUD_TOKEN BRAIN_BOT_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID; do
+          for k in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY SAMBANOVA_API_KEY CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TGCLOUD_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID; do
             v="${!k:-}"; [ -n "$v" ] && printf '%s=%s\n' "$k" "$v"
           done | ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "umask 077; install -d -m 700 /etc/kalpa; t=\$(mktemp); cat > \$t; grep -E \"^KL_LOCAL_(URL|KEY)=\" /etc/kalpa/brain.env >> \$t 2>/dev/null || true; install -m 600 \$t /etc/kalpa/brain.env; rm -f \$t"'
           ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-brain/install.sh'
@@ -144,7 +143,7 @@ jobs:
         env: { TGCLOUD_TOKEN: "${{ secrets.TGCLOUD_BRAIN_TOKEN }}" }
         working-directory: 00-hq/brain/serverless
         run: |
-          [ -n "$TGCLOUD_TOKEN" ] || { echo "no TGCLOUD_BRAIN_TOKEN: the brain uses its own bot (BRAIN_BOT_TOKEN) instead"; exit 0; }
+          [ -n "$TGCLOUD_TOKEN" ] || { echo "no TGCLOUD_BRAIN_TOKEN: the brain reads the Kalpa bot directly (shared with the marketing autopilot)"; exit 0; }
           mkdir -p .tgcloud
           npx -y @tgcloud/cli@0.3.0 push --force
           npx -y @tgcloud/cli@0.3.0 webhook

@@ -290,3 +290,20 @@ all three agree a trade is bad), and a day profit lock picked each quarter by th
 - A519: the cut v1.9 ships with is 1.5 (the walk-forward pick in every quarter since mid-2019; 11% of Donchian H1 and
   pullback M15 trades are skipped at that cut). EA: `inp_WildGoldCut` in `CMixEngine.mqh` (0 = off, v1.8 behaviour),
   preset `Demo_v19_wildgold_10K.set` = v1.8's preset + `inp_WildGoldCut=1.5`. Not on the demo; that needs Akhil's yes.
+
+## 12. Quick +$2 / +$3 trades on every strategy, with the ML brain (A520, 22 Dec 2026)
+
+Ask: use all strategies, take many more quick trades that close at +$2 or +$3, plus the longer trades, with a quant/ML layer picking entries.
+Test: every v1.8 and idea-bot entry (M5 to D1) re-run from the same entry and stop with the target moved to +$2 or +$3; walk-forward ML brain (monthly refits, 5-day embargo) skipping likely losers; fixed $10K account, out of sample 2017 to Dec 2026, double costs. Script: `07-trading/research/scalp_brain.py`, results `reports/scalp-brain-2026-12-22.json`. verify_ml.py: PASS.
+
+Raw entries (20,440): the +$2 target is hit 64.6% of the time and +$3 55.9%, but after double costs the average trade loses $0.16 (+$2) and $0.10 (+$3) per 0.01 lot. Small targets do not survive costs: the stops are much bigger than the targets.
+
+| Version | Trades/day | Win rate | Net, normal costs | Net, double costs | Worst drop | Green days | Worst day | Last 12 months, double costs |
+|---|---|---|---|---|---|---|---|---|
+| v1.9 (on the demo) | 4.52 | 24.9% | $13,923 | $9,498 | $2,987 | 38.5% | -$188 | +$3,384 |
+| All, close at +$2 | 6.81 | 66.6% | $1,303 | -$5,037 | $854 | 52.2% | -$81 | -$325 |
+| All, +$2, ML brain | 4.64 | 69.6% | $2,728 | -$1,334 | $492 | 58.6% | -$64 | -$300 |
+| All, close at +$3 | 6.64 | 59.7% | $3,098 | -$3,050 | $892 | 51.8% | -$94 | -$488 |
+| All, +$3, ML brain | 5.06 | 60.9% | $3,209 | -$1,311 | $855 | 54.7% | -$102 | -$477 |
+
+Verdict: more trades, higher win rate, more green days and far smaller drops, but every scalp version loses money after double costs and in the last 12 months even at normal costs. v1.9 stays. No demo change.

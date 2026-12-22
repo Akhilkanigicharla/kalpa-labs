@@ -256,7 +256,7 @@ def main(path, out_dir=None):
             tt = one_open(t); s_ = tt.r - BB.STRESS / tt.risk
             res["raw"][nm + " picked"] = dict(trades=int(len(tt)), win=round(float((tt.r > 0).mean()), 4), avg_r_stress=round(float(s_.mean()), 4))
             print("PICKED", nm, res["raw"][nm + " picked"], flush=True)
-    lists = {"v1.9 (now on the demo)": v19, "Quick brain auto": as_list(au, "Quick"), "v1.9 + quick brain auto": pd.concat([v19, as_list(au, "Quick")], ignore_index=True),
+    lists = {"v1.9 (now on the demo)": v19, "Quick brain auto": as_list(au, "Quick"), "v1.9 + quick brain auto": pd.concat([v19] + ([as_list(au, "Quick")] if len(au) else []), ignore_index=True),
              "Quick brain auto placebo": as_list(ap, "Quick placebo")}
     for shape, p in picks.items():
         lists[f"Quick brain {shape}"] = as_list(p, "Quick " + shape)
@@ -264,6 +264,8 @@ def main(path, out_dir=None):
     for nm, sel in lists.items():
         if not len(sel):
             print("EMPTY", nm, flush=True); continue
+        sel = sel.assign(t_in=pd.to_datetime(sel.t_in), t_out=pd.to_datetime(sel.t_out), side=sel.side.astype(int), w=sel.w.astype(float),
+                         entry=sel.entry.astype(float), stop=sel.stop.astype(float), r=sel.r.astype(float))
         r, d = BS.account(nm, sel)
         for p_, (x, y) in BS.PERIODS.items():
             r[p_].update(GD.daily(d[(d.t_in >= x) & (d.t_in < y)]))

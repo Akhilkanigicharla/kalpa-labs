@@ -55,6 +55,7 @@ jobs:
     env:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}  # sends only; taps come back through MARKETING_BOT_TOKEN
       CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
     steps:
       - uses: actions/checkout@v4
@@ -109,6 +110,7 @@ jobs:
       CRM_KEY: ${{ secrets.CRM_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}  # sends only; taps come back through MARKETING_BOT_TOKEN
       CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
       SALES_SMTP_USER: ${{ secrets.SALES_SMTP_USER }}
       SALES_SMTP_PASS: ${{ secrets.SALES_SMTP_PASS }}

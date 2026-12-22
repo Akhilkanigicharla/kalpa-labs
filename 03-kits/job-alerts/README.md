@@ -4,7 +4,7 @@
 the boards put them on their own sites, with the official link and, where one fits, a free Kalpa notes page.
 Akhil asked for it on 22 Dec 2026 ("Build the bot") as a free way to bring exam students to the kits.
 
-**Sources (official only):** TGPSC, APPSC and TGPRB recruitment pages, listed in `sources.json`. No news, coaching
+**Sources (official only):** TGPSC, APPSC and TGPRB recruitment pages, listed in `sources.json`. TGPRB's page is built by JavaScript, so the workflow reads it in headless Chromium (Playwright, pinned). No news, coaching
 or job-aggregator site is ever read. A link is posted only if its host is the board's own.
 
 **Three checks before any post:** official host · seen on two runs in a row · the link itself answers.
@@ -14,7 +14,7 @@ The first run only records what is already there, so old notices are never poste
 |---|---|
 | `alerts.py` | Fetch, find new official links, the three checks, the Telegram message, the phone preview |
 | `sources.json` | Official pages, allowed hosts, which notes page fits which notice |
-| `test_alerts.py` | 12 tests: look-alike hosts, http links, click-here titles, seeding, seen twice, dead links, escaping |
+| `test_alerts.py` | 14 tests: look-alike hosts, http links, click-here titles, headings, seeding, seen twice, dead links, escaping |
 | `state.json` | Written by live runs only: what was already seen or posted |
 | `.github/workflows/job-alerts.yml` | Free schedule, 07:15-21:15 IST every 2 h (Oracle timer starts it; cron is the fallback) |
 

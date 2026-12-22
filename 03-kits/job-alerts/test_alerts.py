@@ -138,3 +138,33 @@ def test_preview_is_phone_sized_and_keeps_only_safe_tags():
     assert 'name="viewport"' in page and "noindex" in page and "prefers-color-scheme:dark" in page
     assert "&lt;b&gt;x&lt;/b&gt;" in page and 'rel="noopener noreferrer"' in page
     assert "<script" not in page
+
+
+TGPRB_PAGE = """<main><h2>Police Recruitment — 2026</h2>
+<div><h3>SCT PC Civil and / or Equivalent</h3><ul>
+<li><a href="https://doc.tgprb.in/PC+(Civil+et+al)+2026+Notification+dated+29-07-2026.pdf">↗ Notification</a></li>
+<li><a href=" https://www.tgprb.in/SI_PC_2026/SI PWT Preliminary Key.pdf">↗ PWT Preliminary Key New</a></li></ul></div>
+<aside><div>Latest News</div>
+<a href="https://www.tgprb.in/SI_PC_2026/Press%20Note%20dated%2020-12-2026.pdf"><span>20 Dec 2026</span> Police Recruitment — Press Release</a>
+<a href="https://www.tslprb.in/account/login?Length=7">.</a></aside></main>"""
+
+
+def test_tgprb_rendered_page_titles_come_from_headings_and_links_are_quoted():
+    src = SRC["tgprb"]
+    found = A.candidates(src, src["page"], TGPRB_PAGE)
+    titles = sorted(v["title"] for v in found.values())
+    assert "SCT PC Civil and / or Equivalent: Notification" in titles
+    assert "20 Dec 2026 Police Recruitment — Press Release" in titles
+    urls = [v["url"] for v in found.values()]
+    assert "https://www.tgprb.in/SI_PC_2026/SI%20PWT%20Preliminary%20Key.pdf" in urls      # spaces quoted, no stray space
+    assert not any("tslprb.in/account" in u for u in urls)                                 # login link is not a notice
+
+
+def test_render_sources_use_the_browser_reader():
+    calls = []
+    def render(url):
+        calls.append(url)
+        return 200, TGPRB_PAGE
+    cfg = {"sources": [SRC["tgprb"]], "kits": []}
+    A.run(cfg, {}, NOW, get=lambda u: (403, ""), check=lambda u: 200, render=render)
+    assert calls == [SRC["tgprb"]["page"]]

@@ -7,9 +7,21 @@
       "full_name": "Telangana State Public Service Commission",
       "state": "TG",
       "page": "https://websitenew.tgpsc.gov.in/notifications",
-      "also": ["https://websitenew.tgpsc.gov.in/"],
-      "allowed_hosts": ["websitenew.tgpsc.gov.in", "www.tgpsc.gov.in", "tgpsc.gov.in", "tspscdeptltest.telangana.gov.in"],
-      "include": ["/preview/", "\\.pdf($|\\?)", "notification", "recruitment"]
+      "also": [
+        "https://websitenew.tgpsc.gov.in/"
+      ],
+      "allowed_hosts": [
+        "websitenew.tgpsc.gov.in",
+        "www.tgpsc.gov.in",
+        "tgpsc.gov.in",
+        "tspscdeptltest.telangana.gov.in"
+      ],
+      "include": [
+        "/preview/",
+        "\\.pdf($|\\?)",
+        "notification",
+        "recruitment"
+      ]
     },
     {
       "id": "appsc",
@@ -17,9 +29,19 @@
       "full_name": "Andhra Pradesh Public Service Commission",
       "state": "AP",
       "page": "https://portal-psc.ap.gov.in/HomePages/RecruitmentNotifications",
-      "also": ["https://portal-psc.ap.gov.in/Announcements"],
-      "allowed_hosts": ["portal-psc.ap.gov.in", "psc.ap.gov.in"],
-      "include": ["\\.pdf($|\\?)", "notification", "recruitment", "Documents/"]
+      "also": [
+        "https://portal-psc.ap.gov.in/Announcements"
+      ],
+      "allowed_hosts": [
+        "portal-psc.ap.gov.in",
+        "psc.ap.gov.in"
+      ],
+      "include": [
+        "\\.pdf($|\\?)",
+        "notification",
+        "recruitment",
+        "Documents/"
+      ]
     },
     {
       "id": "tgprb",
@@ -28,13 +50,43 @@
       "state": "TG",
       "page": "https://www.tgprb.in/",
       "also": [],
-      "allowed_hosts": ["www.tgprb.in", "tgprb.in"],
-      "include": ["\\.pdf($|\\?)", "notification", "press"]
+      "allowed_hosts": [
+        "www.tgprb.in",
+        "tgprb.in",
+        "doc.tgprb.in"
+      ],
+      "include": [
+        "\\.pdf($|\\?)",
+        "notification",
+        "press"
+      ],
+      "render": true
     }
   ],
   "kits": [
-    {"match": "group[\\s-]*(ii|2)\\b", "label": "TGPSC Group 2 notes", "url": "https://kalpalabs.dpdns.org/kits/notes/tgpsc-group2/", "states": ["TG"]},
-    {"match": "group[\\s-]*(iii|3)\\b", "label": "TGPSC Group 3 notes", "url": "https://kalpalabs.dpdns.org/kits/notes/tgpsc-group3/", "states": ["TG"]},
-    {"match": "\\bt\\.?e\\.?t\\b|teacher eligibility", "label": "TG TET free notes", "url": "https://kalpalabs.dpdns.org/kits/notes/tg-tet-paper-1/", "states": ["TG"]}
+    {
+      "match": "group[\\s-]*(ii|2)\\b",
+      "label": "TGPSC Group 2 notes",
+      "url": "https://kalpalabs.dpdns.org/kits/notes/tgpsc-group2/",
+      "states": [
+        "TG"
+      ]
+    },
+    {
+      "match": "group[\\s-]*(iii|3)\\b",
+      "label": "TGPSC Group 3 notes",
+      "url": "https://kalpalabs.dpdns.org/kits/notes/tgpsc-group3/",
+      "states": [
+        "TG"
+      ]
+    },
+    {
+      "match": "\\bt\\.?e\\.?t\\b|teacher eligibility",
+      "label": "TG TET free notes",
+      "url": "https://kalpalabs.dpdns.org/kits/notes/tg-tet-paper-1/",
+      "states": [
+        "TG"
+      ]
+    }
   ]
 }

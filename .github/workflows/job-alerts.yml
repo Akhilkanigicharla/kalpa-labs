@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: pip install pytest==9.1.1
+      - run: pip install pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
       - run: python -m pytest -q 03-kits/job-alerts/test_alerts.py
       - name: Reach the official sites (dry run, posts nothing, saves nothing)
         run: python 03-kits/job-alerts/alerts.py --state /tmp/probe-state.json --preview /tmp/preview.html
@@ -38,6 +38,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium   # TGPRB's page is built by JavaScript
       - name: Scheduled pass (dry run unless the secrets and JOBS_LIVE=go exist)
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}

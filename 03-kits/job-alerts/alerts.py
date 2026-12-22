@@ -55,19 +55,24 @@ UTM = "utm_source=telegram&utm_medium=job_alerts"
 
 # ---------------------------------------------------------------- parsing
 class LinkParser(HTMLParser):
-    """Collects (href, anchor text, text of the enclosing table row or list item)."""
+    """Collects (href, anchor text, text of the enclosing table row or list item, last heading above it)."""
 
     BLOCKS = ("tr", "li", "p", "div")
+    HEADINGS = ("h1", "h2", "h3", "h4", "h5")
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.links: list[tuple[str, str, str]] = []
+        self.links: list[tuple[str, str, str, str]] = []
         self._a: list | None = None        # [href, text parts]
         self._blocks: list[list] = []      # stack of [tag, text parts, pending links]
+        self._h: list | None = None        # text parts of the heading being read
+        self.heading = ""
 
     def handle_starttag(self, tag, attrs):
         if tag in self.BLOCKS:
             self._blocks.append([tag, [], []])
+        if tag in self.HEADINGS:
+            self._h = []
         if tag == "a":
             href = dict(attrs).get("href") or ""
             self._a = [href, []]
@@ -75,26 +80,31 @@ class LinkParser(HTMLParser):
     def handle_data(self, data):
         if self._a is not None:
             self._a[1].append(data)
+        if self._h is not None:
+            self._h.append(data)
         if self._blocks:
             self._blocks[-1][1].append(data)
 
     def handle_endtag(self, tag):
+        if tag in self.HEADINGS and self._h is not None:
+            self.heading = clean(" ".join(self._h))
+            self._h = None
         if tag == "a" and self._a is not None:
             href, parts = self._a
             self._a = None
             text = clean(" ".join(parts))
             if self._blocks:
-                self._blocks[-1][2].append((href, text))
+                self._blocks[-1][2].append((href, text, self.heading))
             else:
-                self.links.append((href, text, ""))
+                self.links.append((href, text, "", self.heading))
         if tag in self.BLOCKS:
             # close the nearest open block of this tag (tolerates sloppy government HTML)
             for i in range(len(self._blocks) - 1, -1, -1):
                 if self._blocks[i][0] == tag:
                     blk = self._blocks.pop(i)
                     row = clean(" ".join(blk[1]))
-                    for href, text in blk[2]:
-                        self.links.append((href, text, row))
+                    for href, text, head in blk[2]:
+                        self.links.append((href, text, row, head))
                     if self._blocks:   # outer blocks also see this text
                         self._blocks[-1][1].extend(blk[1])
                     break
@@ -104,19 +114,29 @@ class LinkParser(HTMLParser):
         while self._blocks:
             blk = self._blocks.pop()
             row = clean(" ".join(blk[1]))
-            for href, text in blk[2]:
-                self.links.append((href, text, row))
+            for href, text, head in blk[2]:
+                self.links.append((href, text, row, head))
 
 
 def clean(text: str) -> str:
     return re.sub(r"\s+", " ", text or "").strip()
 
 
-def title_for(text: str, row: str) -> str:
-    """The board's own words: the link text, or the row around it when the link only says 'click here'."""
-    t = clean(text)
-    if (not t or t.lower().strip(" .:-|") in GENERIC or len(t) < 6) and row:
-        t = row
+def bare(text: str) -> str:
+    """Text without leading/trailing arrows, bullets and emoji (some boards put '↗' before every link)."""
+    return re.sub(r"^[^\w(]+|[^\w).]+$", "", clean(text))
+
+
+def title_for(text: str, row: str, heading: str = "") -> str:
+    """The board's own words: the link text, else the row around it, else the heading above it plus the link text."""
+    t = bare(text)
+    generic = not t or t.lower().strip(" .:-|") in GENERIC or len(t) < 6 or len(t.split()) <= 3
+    if generic:
+        r = bare(row)
+        if r and r.lower() != t.lower() and len(r) > len(t):
+            t = r
+        elif heading:
+            t = f"{bare(heading)}: {t}" if t else bare(heading)
     t = re.sub(r"\b(click here|download|view)\b\.?$", "", t, flags=re.I).strip(" -|:")
     return t[:MAX_TITLE].rstrip() + ("…" if len(t) > MAX_TITLE else "")
 
@@ -149,11 +169,11 @@ def candidates(source: dict, page_url: str, page_html: str) -> dict[str, dict]:
     allowed = {h.lower() for h in source["allowed_hosts"]}
     include = [re.compile(p, re.I) for p in source.get("include", [])]
     out: dict[str, dict] = {}
-    for href, text, row in parser.links:
+    for href, text, row, head in parser.links:
         href = (href or "").strip()
         if not href or href.startswith(("#", "javascript:", "mailto:", "tel:")):
             continue
-        url = urllib.parse.urljoin(page_url, href)
+        url = safe_url(urllib.parse.urljoin(page_url, href))
         p = urllib.parse.urlsplit(url)
         if p.scheme != "https" or p.hostname is None or p.hostname.lower() not in allowed:
             continue                                   # check 1: official host only
@@ -161,7 +181,7 @@ def candidates(source: dict, page_url: str, page_html: str) -> dict[str, dict]:
             continue
         if include and not any(rx.search(url) or rx.search(text) for rx in include):
             continue
-        title = title_for(text, row)
+        title = title_for(text, row, head)
         if len(title) < 6:
             continue
         key = item_key(url)
@@ -184,6 +204,33 @@ def fetch(url: str, timeout: int = 30) -> tuple[int, str]:
         return e.code, ""
     except Exception:  # noqa: BLE001 - any network failure means "not readable this run"
         return 0, ""
+
+
+def fetch_rendered(url: str, timeout: int = 45) -> tuple[int, str]:
+    """For boards whose page is built by JavaScript (TGPRB): open it in headless Chromium and read the finished page.
+    Playwright is installed only in the workflow (pinned there); without it the source is reported as not read."""
+    try:
+        from playwright.sync_api import sync_playwright  # noqa: PLC0415 - optional, CI only
+    except ImportError:
+        return 0, ""
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            page = browser.new_page(user_agent=UA)
+            resp = page.goto(url, wait_until="networkidle", timeout=timeout * 1000)
+            body = page.content()
+            code = resp.status if resp else 0
+            browser.close()
+            return code, body[:MAX_PAGE_BYTES]
+    except Exception:  # noqa: BLE001 - a page that won't render is "not readable this run"
+        return 0, ""
+
+
+def safe_url(url: str) -> str:
+    """Boards sometimes put spaces in PDF names; send a properly quoted link to Telegram and to the link check."""
+    p = urllib.parse.urlsplit(url.strip())
+    return urllib.parse.urlunsplit((p.scheme, p.netloc, urllib.parse.quote(urllib.parse.unquote(p.path), safe="/+()&,-._~:@"),
+                                    p.query, ""))
 
 
 def alive(url: str, timeout: int = 30) -> int:
@@ -322,7 +369,7 @@ def load(path: Path, default):
         return default
 
 
-def run(cfg: dict, state: dict, now: datetime, get=fetch, check=alive) -> tuple[list[tuple[dict, dict]], list[str]]:
+def run(cfg: dict, state: dict, now: datetime, get=fetch, check=alive, render=fetch_rendered) -> tuple[list[tuple[dict, dict]], list[str]]:
     """One pass over every source. Returns ([(alert, source)], report lines)."""
     stamp = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     ready, report = [], []
@@ -330,7 +377,7 @@ def run(cfg: dict, state: dict, now: datetime, get=fetch, check=alive) -> tuple[
         found: dict[str, dict] = {}
         ok = False
         for url in [src["page"], *src.get("also", [])]:
-            code, body = get(url)
+            code, body = (render if src.get("render") else get)(url)
             if 200 <= code < 300 and body:
                 ok = True
                 found.update(candidates(src, url, body))

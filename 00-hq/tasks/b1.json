@@ -1365,13 +1365,13 @@
  {
   "world": "b1",
   "priority": "P1",
-  "status": "review",
+  "status": "todo",
   "created": "2026-12-09T09:00:00Z",
   "context_chars": 20000,
   "id": "K313",
   "owner": "Kavi",
   "title": "A134 follow-up: review the Telugu words in the BotBhai owner app",
-  "details": "Read every Telugu string in web/ownerapp.js, core/daysummary.js, core/functions/push.js (WORDS), the data-te attributes in web/dashboard.html and web/inbox.html, and the T(...) Telugu in web/dashboard.js and web/inbox.js. For each one: the current Telugu, whether a Hyderabad salon owner would read it as natural at a glance (yes/no), and a simpler Telugu-script version if no. Keep meaning identical; keep numbers and the words BotBhai, WhatsApp, Google, Instagram, Excel, Share, Add to Home Screen, Kalpa in English. The push alert title must stay under 60 characters. Do not add new strings.",
+  "details": "Read every Telugu string in web/ownerapp.js, core/daysummary.js, core/functions/push.js (WORDS), the data-te attributes in web/dashboard.html and web/inbox.html, and the T(...) Telugu in web/dashboard.js and web/inbox.js. For each one: the current Telugu, whether a Hyderabad salon owner would read it as natural at a glance (yes/no), and a simpler Telugu-script version if no. Keep meaning identical; keep numbers and the words BotBhai, WhatsApp, Google, Instagram, Excel, Share, Add to Home Screen, Kalpa in English. The push alert title must stay under 60 characters. Do not add new strings.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft adds unnecessary language columns and likely omits some Telugu strings from the listed files, so it needs correction to match the exact task requirements.",
   "read": [
    "01-botbhai/botbhai/web/ownerapp.js",
    "01-botbhai/botbhai/core/daysummary.js",
@@ -1381,8 +1381,9 @@
   ],
   "output": "00-hq/knowledge/K313.md",
   "min_items": 25,
-  "updated": "2026-12-09T06:14:25Z",
-  "tries": 2
+  "updated": "2026-12-22T16:23:25Z",
+  "tries": 2,
+  "editor_fix": 1
  },
  {
   "world": "b1",

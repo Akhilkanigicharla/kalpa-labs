@@ -510,7 +510,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 06-finops (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "06-finops/design/eng-check.md",
    "06-finops/README.md"
@@ -528,7 +528,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b6-security-20261219.md"
+  "output": "00-hq/knowledge/R-b6-security-20261219.md",
+  "reviewed": "2026-12-22T16:23:25Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents specific row numbers (2, 6, 7, 13, 81) and a specific report ID (R-b6-security-20261219) that are not present in the provided context or files, violating the rule against inventing facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-faq-20261221",

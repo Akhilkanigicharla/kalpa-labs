@@ -6,15 +6,16 @@
   "owner": "Kalpa",
   "playbook": "specialized-chief-of-staff",
   "title": "Soft-launch readiness gap list: for each of the 5 offers, what is missing for 13 Dec, owner (Claude/Akhil/agents) and the smallest next step",
-  "details": "Use the readiness board and roadmap.",
+  "details": "Use the readiness board and roadmap.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): Owner names don’t follow the required Claude/Akhil/agents format.",
   "read": [
    "00-hq/SOFT-LAUNCH.md",
    "00-hq/launch/readiness.json"
   ],
-  "status": "review",
+  "status": "todo",
   "created": "2026-11-04T08:00:00Z",
-  "updated": "2026-11-04T08:07:24Z",
-  "output": "00-hq/knowledge/K016.md"
+  "updated": "2026-12-22T21:11:15Z",
+  "output": "00-hq/knowledge/K016.md",
+  "editor_fix": 1
  },
  {
   "id": "K017",
@@ -27,11 +28,14 @@
   "read": [
    "00-hq/SOFT-LAUNCH.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-04T16:25:29Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K017.md"
+  "output": "00-hq/knowledge/K017.md",
+  "reviewed": "2026-12-22T21:11:15Z",
+  "review_note": "free editor (gemini-3.5-flash-lite): The draft includes a specific price (₹1,499/నెల) which violates the rule against inventing prices without company facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K018",
@@ -44,10 +48,13 @@
   "read": [
    "00-hq/SOFT-LAUNCH.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-04T08:00:00Z",
   "updated": "2026-11-04T16:26:48Z",
-  "output": "00-hq/knowledge/K018.md"
+  "output": "00-hq/knowledge/K018.md",
+  "reviewed": "2026-12-22T21:11:15Z",
+  "review_note": "free editor accepted (qwen/qwen3.8-27b): The draft provides exactly 5 questions in English and Telugu for each of the three specified audiences, includes the required DPDP consent line, and contains no invented facts, prices, or unsafe content.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K022",
@@ -81,10 +88,13 @@
    ".claude/skills/first-customer-finder/references/research-framework.md",
    "01-botbhai/docs/OFFER.md"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T13:20:00Z",
   "updated": "2026-11-06T12:31:12Z",
-  "output": "00-hq/knowledge/K023.md"
+  "output": "00-hq/knowledge/K023.md",
+  "reviewed": "2026-12-22T21:11:15Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft supplies concrete public places and precise search queries for each product without inventing data, meeting the task requirements.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K024",
@@ -98,10 +108,13 @@
    "00-hq/SOFT-LAUNCH.md",
    "00-hq/launch/readiness.json"
   ],
-  "status": "review",
+  "status": "done",
   "created": "2026-11-06T13:20:00Z",
   "updated": "2026-11-06T17:33:02Z",
-  "output": "00-hq/knowledge/K024.md"
+  "output": "00-hq/knowledge/K024.md",
+  "reviewed": "2026-12-22T21:11:15Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft is well-structured, grounded in soft-launch requirements, respects pricing rules and Akhil's control, and contains no unsafe elements.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K036",

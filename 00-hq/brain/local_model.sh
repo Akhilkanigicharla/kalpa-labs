@@ -19,15 +19,20 @@ fetch_llama() {  # $1 = install dir. Prebuilt CPU binary for this CPU if the rel
   local dst="$1" arch tag asset tmp
   mkdir -p "$dst"; tmp=$(mktemp -d)
   case "$(uname -m)" in x86_64) arch='(x64|x86_64|amd64)';; aarch64) arch='(arm64|aarch64)';; *) echo "unsupported CPU"; exit 1;; esac
-  tag=$(curl -fsSL https://api.github.com/repos/ggml-org/llama.cpp/releases/latest | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])')
-  asset=$(curl -fsSL "https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/$tag" | python3 -c '
+  # GitHub's API allows 60 calls an hour without a token (shared runner IPs hit that), so send one when there is one,
+  # and if the API still refuses, build the newest source instead of stopping.
+  gh_api() { if [ -n "${GH_TOKEN:-}" ]; then curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "$1"; else curl -fsSL "$1"; fi; }
+  tag=$(gh_api https://api.github.com/repos/ggml-org/llama.cpp/releases/latest 2>/dev/null \
+        | python3 -c 'import json,sys; print(json.load(sys.stdin)["tag_name"])' 2>/dev/null) || tag=""
+  asset=""
+  [ -n "$tag" ] && asset=$(gh_api "https://api.github.com/repos/ggml-org/llama.cpp/releases/tags/$tag" 2>/dev/null | python3 -c '
 import json, re, sys
 arch = sys.argv[1]
 for a in json.load(sys.stdin)["assets"]:
     n = a["name"].lower()
     if re.search(r"(ubuntu|linux)", n) and re.search(arch, n) and re.search(r"\.(zip|tar\.gz)$", n) \
        and not re.search(r"vulkan|cuda|rocm|hip|sycl|openvino|kompute|musa", n):
-        print(a["browser_download_url"]); break' "$arch")
+        print(a["browser_download_url"]); break' "$arch" 2>/dev/null) || asset=""
   if [ -n "$asset" ]; then
     echo "llama.cpp $tag prebuilt: $(basename "$asset")"
     curl -fsSL "$asset" -o "$tmp/pkg"
@@ -35,9 +40,9 @@ for a in json.load(sys.stdin)["assets"]:
     bin=$(find "$tmp/x" -name llama-server -type f | head -1)
     cp -f "$(dirname "$bin")"/* "$dst/"
   else
-    echo "llama.cpp $tag: no prebuilt CPU binary for $(uname -m); building from source (10-20 min on 2 CPUs)"
-    command -v cmake >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get -y -qq -o DPkg::Lock::Timeout=600 install cmake build-essential git >/dev/null
-    git clone -q --depth 1 --branch "$tag" https://github.com/ggml-org/llama.cpp "$tmp/src"
+    echo "llama.cpp ${tag:-newest}: no prebuilt CPU binary for $(uname -m); building from source (10-20 min on 2 CPUs)"
+    command -v cmake >/dev/null || DEBIAN_FRONTEND=noninteractive apt-get -y -qq -o DPkg::Lock::Timeout=600 install cmake build-essential git libcurl4-openssl-dev >/dev/null
+    git clone -q --depth 1 ${tag:+--branch "$tag"} https://github.com/ggml-org/llama.cpp "$tmp/src"
     cmake -S "$tmp/src" -B "$tmp/build" -DGGML_NATIVE=ON -DLLAMA_CURL=ON -DCMAKE_BUILD_TYPE=Release >/dev/null
     cmake --build "$tmp/build" --target llama-server -j "$(nproc)" >/dev/null
     cp -f "$tmp/build/bin/"* "$dst/"

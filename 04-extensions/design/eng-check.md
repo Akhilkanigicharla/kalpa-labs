@@ -1,6 +1,6 @@
 # Engineering checks: extension
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (143) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (145) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -27,7 +27,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 | Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
 
-## All 143 items (fill: done / not relevant + why / missing + roadmap id)
+## All 145 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -174,6 +174,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 | 141 | XXE file read | manual |
 | 142 | WebSocket hijacking (CWE-1385) | manual |
 | 143 | Unicode username takeover (Spotify, 2013) | manual |
+| 144 | Nothing Internal in a Deploy | manual |
+| 145 | Clone Test | manual |
 
 ## 2.0 to 2.2 additions (triple check, 12 Dec 2026)
 - Input validation: every new message type (rest, archive, snooze, group, sync, spaces, diff, restore mode) is in the allowlist in `lib/messages.ts` and checks its own values (choices lists, name rules); a made-up choice is refused (tested in `v2.e2e.mjs`).

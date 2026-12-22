@@ -90,7 +90,7 @@ class Promo(unittest.TestCase):
         import promo as P
         caps = P.caption_times("This free tracker turns the official syllabus into day-size tasks.", 0.35, 4.0)
         self.assertEqual(" ".join(c[0] for c in caps).replace(",", "").rstrip("."), "This free tracker turns the official syllabus into day-size tasks.".rstrip("."))
-        self.assertTrue(all(1 <= len(c[0].split()) <= 4 for c in caps))
+        self.assertTrue(all(1 <= len(c[0].split()) <= 7 for c in caps))
         self.assertAlmostEqual(caps[-1][2], 4.35, places=1)
 
     def test_promo_script_uses_only_offer_claims_words(self):

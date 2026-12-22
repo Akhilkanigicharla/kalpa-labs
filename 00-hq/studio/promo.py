@@ -24,8 +24,11 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from studio import CREAM, DARK, GREEN, font, wrap  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
-SCREEN_W, SCREEN_H = 760, 1645           # 390x844 phone at ~1.95x so app text reads on a phone; runs off the bottom edge
-PHONE_X, PHONE_Y = (W - SCREEN_W) // 2, 496
+# The app is shown as a big rounded "screen card": a 390x540 CSS-px window of the phone screen at 2.56x, so app text is
+# about 36 px tall on the video (a design review scored full-phone shots 3/10 for unreadable micro-text, 22 Dec 2026).
+CROP_W, CROP_H = 390, 540                # CSS px of the app shown per scene
+SCREEN_W, SCREEN_H = 1000, 1385          # on the video
+PHONE_X, PHONE_Y = (W - SCREEN_W) // 2, 500
 LIGHT = (143, 203, 140)
 XF = 0.3                                 # cross-fade between scenes (s)
 LEAD, TAIL = 0.35, 0.55                  # silence before and after each voice line
@@ -52,37 +55,33 @@ def background(path):
     im.save(path)
 
 
-def app_backdrop(footage_dir, footage, path):
-    """Hook and call-to-action scenes sit on the real app, blurred and darkened, instead of an empty gradient."""
+def app_still(footage_dir, footage, path):
+    """A crisp still of the app (Today screen) used as a card on the hook and call-to-action scenes."""
     c = footage["clips"].get("today") or next(iter(footage["clips"].values()))
     frame = path + ".raw.png"
-    run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "1.0", "-i", os.path.join(footage_dir, c["file"]), "-frames:v", "1", frame])
-    im = Image.open(frame).convert("RGB")
-    scale = max(W / im.width, H / im.height)
-    im = im.resize((int(im.width * scale) + 1, int(im.height * scale) + 1)).crop((0, 0, W, H))
-    im = im.filter(ImageFilter.GaussianBlur(26))
-    shade = Image.new("RGB", (W, H), (12, 22, 15))
-    Image.blend(im, shade, 0.72).save(path)
+    run(["ffmpeg", "-loglevel", "error", "-y", "-ss", "0.6", "-i", os.path.join(footage_dir, c["file"]), "-frames:v", "1", frame])
+    im = Image.open(frame).convert("RGB").crop((0, 0, CROP_W * 2, CROP_H * 2)).resize((SCREEN_W, SCREEN_H), Image.LANCZOS)
+    im.save(path)
 
 
 def phone_parts(mask_path, bezel_path):
-    r, bz = 58, 16
+    """Mask and frame for the screen card: rounded corners, a hairline edge and a soft drop shadow."""
+    r = 44
     m = Image.new("L", (SCREEN_W, SCREEN_H), 0)
     ImageDraw.Draw(m).rounded_rectangle([0, 0, SCREEN_W - 1, SCREEN_H - 1], r, fill=255)
     m.save(mask_path)
-    pad = 60
-    b = Image.new("RGBA", (SCREEN_W + 2 * (bz + pad), SCREEN_H + 2 * (bz + pad)), (0, 0, 0, 0))
+    pad = 50
+    b = Image.new("RGBA", (SCREEN_W + 2 * pad, SCREEN_H + 2 * pad), (0, 0, 0, 0))
     sh = Image.new("L", b.size, 0)
-    ImageDraw.Draw(sh).rounded_rectangle([pad, pad + 24, b.width - pad, b.height - pad + 24], r + bz, fill=150)
-    b.paste(Image.new("RGBA", b.size, (0, 0, 0, 255)), (0, 0), sh.filter(ImageFilter.GaussianBlur(28)))
+    ImageDraw.Draw(sh).rounded_rectangle([pad, pad + 26, b.width - pad, b.height - pad + 26], r, fill=140)
+    b.paste(Image.new("RGBA", b.size, (0, 0, 0, 255)), (0, 0), sh.filter(ImageFilter.GaussianBlur(30)))
     d = ImageDraw.Draw(b)
-    d.rounded_rectangle([pad, pad, b.width - pad, b.height - pad], r + bz, fill=(18, 20, 19, 255))
-    d.rounded_rectangle([pad + 3, pad + 3, b.width - pad - 3, b.height - pad - 3], r + bz - 3, outline=(70, 78, 72, 255), width=2)
+    d.rounded_rectangle([pad - 2, pad - 2, b.width - pad + 1, b.height - pad + 1], r + 2, outline=(255, 255, 255, 70), width=2)
     hole = Image.new("L", b.size, 0)
-    ImageDraw.Draw(hole).rounded_rectangle([pad + bz, pad + bz, pad + bz + SCREEN_W - 1, pad + bz + SCREEN_H - 1], r, fill=255)
-    b.putalpha(Image.eval(Image.composite(Image.new("L", b.size, 0), b.getchannel("A"), hole), lambda v: v))
+    ImageDraw.Draw(hole).rounded_rectangle([pad, pad, pad + SCREEN_W - 1, pad + SCREEN_H - 1], r, fill=255)
+    b.putalpha(Image.composite(Image.new("L", b.size, 0), b.getchannel("A"), hole))
     b.save(bezel_path)
-    return pad + bz
+    return pad
 
 
 def title_pngs(text, prefix, big=88):
@@ -106,6 +105,8 @@ def title_pngs(text, prefix, big=88):
 
 def caption_png(text, path):
     f = font(text, 50)
+    while ImageDraw.Draw(Image.new("RGBA", (10, 10))).textlength(text, font=f) > 960 and f.size > 34:
+        f = font(text, f.size - 4)
     d = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     tw = d.textlength(text, font=f)
     im = Image.new("RGBA", (int(tw) + 64, 92), (0, 0, 0, 0))
@@ -132,7 +133,7 @@ def cta_png(link, path):
 
 
 # ---------- timing ----------
-def chunks(text, max_words=4):
+def chunks(text, max_words=7):
     words, out, cur = text.split(), [], []
     for w in words:
         cur.append(w)
@@ -173,16 +174,24 @@ def scene_video(s, tmp, footage_dir, footage, promo):
     bg, mask, bezel = (os.path.join(tmp, n) for n in ("bg.png", "mask.png", "bezel.png"))
     big = 112 if s["kind"] != "footage" else 70
     tps, lh = title_pngs(s["title"], os.path.join(tmp, f"t-{i}"), big)
-    if s["kind"] != "footage":
-        bg = os.path.join(tmp, "app-bg.png")
     inputs = ["-loop", "1", "-t", f"{dur}", "-i", bg]
     fc, last, n = [f"[0:v]scale={W * 1.06:.0f}:-2,zoompan=z='1+0.0004*on':d=1:s={W}x{H}:fps={FPS},setsar=1,format=rgba[base]"], "base", 1
-    ty = 112 if s["kind"] == "footage" else 600
+    ty = 112 if s["kind"] == "footage" else 330
+    if s["kind"] != "footage":   # hook and CTA: the app card rises from the bottom, half visible, under the words
+        still = os.path.join(tmp, "app-still.png")
+        inputs += ["-loop", "1", "-i", still, "-loop", "1", "-i", mask, "-loop", "1", "-i", bezel]
+        y0 = 1150
+        fc += [f"[1:v]format=rgba,trim=0:{dur},setpts=PTS-STARTPTS[f]", f"[2:v]format=gray,trim=0:{dur},setpts=PTS-STARTPTS[m]",
+               "[f][m]alphamerge[scr]", f"[3:v]trim=0:{dur},setpts=PTS-STARTPTS[bz]",
+               f"[{last}][scr]overlay=x={PHONE_X}:y='{y0}+160*pow(max(0,1-t/0.7),2)'[s1]",
+               f"[s1][bz]overlay=x={PHONE_X}-{s['_bzoff']}:y='{y0}-{s['_bzoff']}+160*pow(max(0,1-t/0.7),2)'[s2]"]
+        last, n = "s2", 4
     if s["kind"] == "footage":
         c = footage["clips"][s["footage"]]
         inputs += ["-ss", f"{c['start']}", "-i", os.path.join(footage_dir, c["file"]), "-loop", "1", "-i", mask,
                    "-loop", "1", "-i", bezel]
-        fc += [f"[1:v]fps={FPS},scale={SCREEN_W}:{SCREEN_H},tpad=stop_mode=clone:stop_duration={dur},trim=0:{dur},"
+        fy = int(s.get("focus_y", 60)) * 2   # footage is 2x
+        fc += [f"[1:v]fps={FPS},crop={CROP_W * 2}:{CROP_H * 2}:0:{fy},scale={SCREEN_W}:{SCREEN_H}:flags=lanczos,tpad=stop_mode=clone:stop_duration={dur},trim=0:{dur},"
                f"setpts=PTS-STARTPTS,format=rgba[f]",
                f"[2:v]format=gray,trim=0:{dur},setpts=PTS-STARTPTS[m]", "[f][m]alphamerge[scr]",
                f"[3:v]trim=0:{dur},setpts=PTS-STARTPTS[bz]",
@@ -200,7 +209,7 @@ def scene_video(s, tmp, footage_dir, footage, promo):
         cta_png(promo["link"], cp)
         inputs += ["-loop", "1", "-i", cp]
         fc += [f"[{n}:v]format=rgba,fade=t=in:st=0.5:d=0.4:alpha=1,trim=0:{dur},setpts=PTS-STARTPTS[ct]",
-               f"[{last}][ct]overlay=x=0:y=1000[s4]"]
+               f"[{last}][ct]overlay=x=0:y=600[s4]"]
         last, n = "s4", n + 1
     caps = []
     for k, (txt, a, b) in enumerate(caption_times(s["say"], LEAD, s["vo"]) if s["kind"] == "footage" else []):
@@ -263,7 +272,7 @@ def build(promo_path, footage_dir, voice_dir, out, music=None, music_credit=None
     voice = json.load(open(os.path.join(voice_dir, "voice.json"), encoding="utf-8"))
     tmp = tempfile.mkdtemp(prefix="promo-")
     background(os.path.join(tmp, "bg.png"))
-    app_backdrop(footage_dir, footage, os.path.join(tmp, "app-bg.png"))
+    app_still(footage_dir, footage, os.path.join(tmp, "app-still.png"))
     bzoff = phone_parts(os.path.join(tmp, "mask.png"), os.path.join(tmp, "bezel.png"))
     scenes, total = plan(promo, voice, footage)
     parts, captions = [], []

@@ -16,28 +16,32 @@
    "kind": "footage",
    "footage": "welcome",
    "say": "Planning what to study each day can eat the hours you need for studying.",
-   "title": "Stop planning.\nStart studying."
+   "title": "Stop planning.\nStart studying.",
+   "focus_y": 190
   },
   {
    "id": "tasks",
    "kind": "footage",
    "footage": "today",
    "say": "This free tracker turns the official syllabus into day-size tasks. Tick each one off as you finish.",
-   "title": "The official syllabus,\nin day-size tasks"
+   "title": "The official syllabus,\nin day-size tasks",
+   "focus_y": 150
   },
   {
    "id": "revise",
    "kind": "footage",
    "footage": "progress",
    "say": "Topics come back for revision after one, three, seven and twenty-one days, and it tells you plainly when time is short.",
-   "title": "Revision on days\n1, 3, 7 and 21"
+   "title": "Revision on days\n1, 3, 7 and 21",
+   "focus_y": 60
   },
   {
    "id": "offer",
    "kind": "footage",
    "footage": "telugu",
-   "say": "It's free, needs no sign-up, works offline, and speaks Telugu, English and Hindi.",
-   "title": "Free. No sign-up.\nWorks offline."
+   "say": "It works in Telugu, English and Hindi. It's free, needs no sign-up, and works offline.",
+   "title": "Telugu. English. Hindi.\nFree, no sign-up.",
+   "focus_y": 60
   },
   {
    "id": "cta",

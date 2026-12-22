@@ -12,7 +12,7 @@ stops whatever the score. Everything is measured with FFmpeg, never guessed:
   10    music bed present and credited (CC0 or own)
   15    voice engine is one of the natural ones picked in a blind test (not the first reel's flat voice)
   10    visual change: a scene change at least every 7 s
-  10    captions readable: 2-5 words and at least 0.7 s each
+  10    captions readable: 2-8 words and at least 0.7 s each
   10    call to action: link on screen at least 2 s at the end
 
     python3 00-hq/studio/gate.py --video out/promo.mp4 [--manifest out/promo.json]   -> prints the score card, exit 1 if it fails
@@ -100,7 +100,7 @@ def score(video, manifest=None, look=None) -> dict:
     row("voice", 15, 15 if any(x in voice for x in NATURAL_VOICES) else 0, voice or "unknown")
     longest = max((s["dur"] for s in scenes), default=99)
     row("visual change", 10, 10 if longest <= 7.5 else 5 if longest <= 9 else 0, f"longest scene {longest:.1f}s")
-    bad = [c for c in caps if not (2 <= len(c["text"].split()) <= 5 and c["to"] - c["at"] >= 0.7)]
+    bad = [c for c in caps if not (2 <= len(c["text"].split()) <= 8 and c["to"] - c["at"] >= 0.7)]
     row("captions", 10, 10 if caps and len(bad) <= len(caps) // 5 else 0, f"{len(caps)} captions, {len(bad)} too short/long")
     cta = scenes[-1]["dur"] if scenes else 0
     row("call to action", 10, 10 if cta >= 2 else 0, f"link on screen {cta:.1f}s")

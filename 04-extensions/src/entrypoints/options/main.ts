@@ -3,7 +3,7 @@ import "./options.css";
 import { stamp } from "../../lib/capture";
 import { prepareImport } from "../../lib/html-import";
 import { CAPS, restorable } from "../../lib/model";
-import { daysLeft, monthlySaving, PRICES } from "../../lib/feedback";
+import { daysLeft, PRICES, yearlySaving } from "../../lib/feedback";
 import { allTags, sessionMatches } from "../../lib/notes";
 import { type Phase, planWord, type ProState } from "../../lib/pay";
 import { type Row, renderSessions } from "../../lib/session-ui";
@@ -512,14 +512,14 @@ for (const el of document.querySelectorAll<HTMLElement>(".amt")) {
   const p = PRICES[el.dataset.bill as keyof typeof PRICES]; if (!p) continue;
   el.textContent = `${p[cur]}${p.per}`;
 }
-{ // "Save N%" on the monthly card, from the shown currency's own numbers (₹ and $ differ)
-  const save = document.querySelector<HTMLElement>(".save"); const pc = monthlySaving(PRICES.week[cur], PRICES.month[cur]);
+{ // "Save N%" on the yearly card, from the shown currency's own numbers (₹ and $ differ)
+  const save = document.querySelector<HTMLElement>(".save"); const pc = yearlySaving(PRICES.month[cur], PRICES.year[cur]);
   if (save) { save.textContent = `Save ${pc}%`; save.hidden = pc < 5; }
 }
 for (const b of document.querySelectorAll<HTMLButtonElement>(".buy")) b.addEventListener("click", () => {
   track("upgrade_clicked", { bill: b.dataset.bill, plan: planNow });
   // v2.6: checkout opens only in a build made with WXT_CHECKOUT_OPEN=1 (Release B, after Akhil's "go"); our server makes the Dodo session.
-  if (import.meta.env.WXT_CHECKOUT_OPEN === "1" && /^(week|month|lifetime)$/.test(b.dataset.bill ?? "")) {
+  if (import.meta.env.WXT_CHECKOUT_OPEN === "1" && /^(month|year|lifetime)$/.test(b.dataset.bill ?? "")) {
     for (const x of document.querySelectorAll<HTMLButtonElement>(".buy")) { x.disabled = true; setTimeout(() => { x.disabled = false; }, 4000); }   // one tap, one checkout
     void browser.tabs.create({ url: `https://kalpalabs.dpdns.org/tlb/buy?bill=${b.dataset.bill}&cur=${cur}` }); return;   // the currency shown is the currency charged
   }

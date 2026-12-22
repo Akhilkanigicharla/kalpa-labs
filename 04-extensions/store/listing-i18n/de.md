@@ -33,11 +33,11 @@ Ein Absturz, ein Update oder ein Aufräumen kann einen ganzen Arbeitstag lösche
 • Lade einen Freund ein: Er bekommt 7 zusätzliche Tage Pro. Sobald Pro zu kaufen ist, bekommst du für jeden Freund, der bezahlt, einen Monat Pro gratis (bis zu 12 pro Jahr).
 • In 13 Sprachen: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe und Polski.
 
-Datenschutz: Deine Tabs bleiben auf deinem Computer, außer du verschickst selbst einen Link. Kein Konto, keine Werbung. Anonyme Nutzungszahlen sind aus, bis du Ja sagst, und enthalten nie deine Tabs, Adressen oder Titel. Richtlinie: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+Datenschutz: Deine Tabs bleiben auf deinem Computer, außer du verschickst selbst einen Link. Kein Konto, keine Werbung. Anonyme Nutzungszahlen sind aus, bis du Ja sagst, und enthalten nie deine Tabs, Adressen oder Titel. Richtlinie: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Kostenlos und ohne Tageslimit: Speichern, Wiederherstellen, Importe, die Backup-Datei, die letzten 3 automatischen Schnappschüsse plus Fenster, die beim Schließen gesichert werden, bis zu 20 Tabs pro Link und 1 Zeitplan. Pro bringt den Fokus-Timer, bis zu 20 Zeitpläne und bis zu 100 Tabs pro Link; jede Installation startet mit 14 Tagen Pro zum Testen. Noch wird nichts verkauft; falls je ein Bezahlplan kommt, wird sein Preis vorher angezeigt. Bedingungen: https://akhilkanigicharla.github.io/kalpa-labs/terms.html
+Kostenlos und ohne Tageslimit: Speichern, Wiederherstellen, Importe, die Backup-Datei, die letzten 3 automatischen Schnappschüsse plus Fenster, die beim Schließen gesichert werden, bis zu 20 Tabs pro Link und 1 Zeitplan. Pro bringt den Fokus-Timer, bis zu 20 Zeitpläne und bis zu 100 Tabs pro Link; jede Installation startet mit 14 Tagen Pro zum Testen. Noch wird nichts verkauft; falls je ein Bezahlplan kommt, wird sein Preis vorher angezeigt. Bedingungen: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
-Du kommst von einem anderen Tab-Speicher? Schritt-für-Schritt-Anleitungen (auf Englisch): https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html und https://akhilkanigicharla.github.io/kalpa-labs/switch-session-buddy.html
+Du kommst von einem anderen Tab-Speicher? Schritt-für-Schritt-Anleitungen (auf Englisch): https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html und https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
 ## Screenshot captions
 

@@ -1,4 +1,4 @@
-/* Kalpa Map Story pages: download (paid skill zip) and order (brief -> pay -> claim -> status). No library, no tracking.
+/* Kalpa Map Story pages: download (paid skill zips: Map Story, Chart Story) and order (brief -> pay -> claim -> status). No library, no tracking.
    Talks only to this site's /map-story/api/* and reads the signed purchase record the app checkout saved in this browser. */
 (function () {
   "use strict";
@@ -15,24 +15,30 @@
   function busy(btn, on, label) { btn.disabled = on; if (label) btn.textContent = label; }
 
   if (page === "download") {
-    var u = unlock("mapstory");
-    if (!u) return;
-    $("none").hidden = true; $("have").hidden = false;
-    var dl = $("dl"), msg = $("dlmsg");
-    dl.addEventListener("click", function () {
-      if (dl.disabled) return;
-      busy(dl, true, "Preparing your download…"); say(msg, "", "small");
-      post("/map-story/api/file", { unlock: u }).then(function (r) {
-        if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || "The download did not start. Please try again."); });
-        var name = (/filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "") || [])[1] || "map-story.zip";
-        return r.blob().then(function (b) {
-          var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name;
-          document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
-          say(msg, "Downloaded " + name + ". Next: add it to Claude with the steps below.", "small okmsg");
-        });
-      }).catch(function (e) { say(msg, e && e.message && e.name !== "TimeoutError" ? e.message : "The connection dropped. Please try again.", "small err"); })
-        .then(function () { busy(dl, false, "Download the skill (zip)"); });
+    // Map Story: "mapstory" or the two-skill pack "storypack"; Chart Story: "chartstory" or "storypack" (22 Dec 2026).
+    var pack = unlock("storypack"), found = false;
+    [["map", unlock("mapstory") || pack, "map-story.zip"], ["chart", unlock("chartstory") || pack, "chart-story.zip"]].forEach(function (k) {
+      var skill = k[0], u = k[1], fallback = k[2];
+      if (!u) return;
+      found = true;
+      $("have-" + skill).hidden = false;
+      var dl = $("dl-" + skill), msg = $("dlmsg-" + skill), label = dl.textContent;
+      dl.addEventListener("click", function () {
+        if (dl.disabled) return;
+        busy(dl, true, "Preparing your download…"); say(msg, "", "small");
+        post("/map-story/api/file", { unlock: u, skill: skill }).then(function (r) {
+          if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || "The download did not start. Please try again."); });
+          var name = (/filename="([^"]+)"/.exec(r.headers.get("content-disposition") || "") || [])[1] || fallback;
+          return r.blob().then(function (b) {
+            var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = name;
+            document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+            say(msg, "Downloaded " + name + ". Next: add it to Claude with the steps below.", "small okmsg");
+          });
+        }).catch(function (e) { say(msg, e && e.message && e.name !== "TimeoutError" ? e.message : "The connection dropped. Please try again.", "small err"); })
+          .then(function () { busy(dl, false, label); });
+      });
     });
+    if (found) { $("none").hidden = true; $("steps").hidden = false; }
     return;
   }
 

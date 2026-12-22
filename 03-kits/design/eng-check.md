@@ -1,6 +1,6 @@
 # Engineering checks: kits
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (123) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (145) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py kits --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -17,9 +17,10 @@ Machine rows come from `python3 00-hq/tools/eng_check.py kits --md`; the rest ar
 | Debug Mode Off in Production | PASS | no hit |
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
+| Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
 | Python safety (UNSAFE-LOAD, TEXT-ENCODING, NAIVE-DATETIME) | PASS | no pickle/yaml/torch load of outside data, text files opened with encoding=, time zones on every now() |
 
-## All 123 items (fill: done / not relevant + why / missing + roadmap id)
+## All 145 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -146,6 +147,28 @@ Machine rows come from `python3 00-hq/tools/eng_check.py kits --md`; the rest ar
 | 121 | Debug Mode Off in Production | auto: PASS |
 | 122 | Bot Check on Public Forms | not relevant: no public form in the kit builders |
 | 123 | Private Storage Buckets | not relevant: no storage buckets |
+| 124 | HTTP/2 Rapid Reset (CVE-2023-44487) | manual |
+| 125 | Long usernames vs bcrypt's 72 bytes (Okta, Nov 2024, "52-character username") | manual |
+| 126 | SAML signature bypass (ruby-saml CVE-2024-45409, CVE-2025-25291/25292) | manual |
+| 127 | nOAuth email spoof (Descope, Jun 2023) | manual |
+| 128 | GraphQL aliases and batching | manual |
+| 129 | 2FA / one-time code replay (RFC 6238 §5.2) | manual |
+| 130 | ReDoS (catastrophic backtracking) | manual |
+| 131 | JWT algorithm confusion (alg none, RS256→HS256) | manual |
+| 132 | HTTP request smuggling | manual |
+| 133 | Web cache poisoning | manual |
+| 134 | Spoofed IP header | manual |
+| 135 | Views bypass RLS (Supabase linter 0010) | manual |
+| 136 | Math.random tokens | manual |
+| 137 | Timing attack on secret comparison | manual |
+| 138 | Padding oracle | manual |
+| 139 | Prototype pollution | manual |
+| 140 | Server-side template injection | manual |
+| 141 | XXE file read | manual |
+| 142 | WebSocket hijacking (CWE-1385) | manual |
+| 143 | Unicode username takeover (Spotify, 2013) | manual |
+| 144 | Nothing Internal in a Deploy | manual |
+| 145 | Clone Test | manual |
 
 ## A242 engine flow: exam-date alert drafts (`00-hq/agent-engine/flows/b3-exam-alerts.json`, 20 Nov 2026)
 | Check | Status |

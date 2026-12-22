@@ -33,11 +33,11 @@ Un crash, un aggiornamento o una pulizia possono cancellare un'intera giornata d
 • Invita un amico: riceve 7 giorni in più di Pro. Quando Pro sarà in vendita, ricevi un mese di Pro gratis per ogni amico che paga (fino a 12 all'anno).
 • In 13 lingue: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe e Polski.
 
-Privacy: le tue schede restano sul tuo computer, a meno che tu non invii un link. Nessun account, nessuna pubblicità. I conteggi d'uso anonimi sono spenti finché non dici di sì, e non includono mai le tue schede, gli indirizzi o i titoli. Informativa: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+Privacy: le tue schede restano sul tuo computer, a meno che tu non invii un link. Nessun account, nessuna pubblicità. I conteggi d'uso anonimi sono spenti finché non dici di sì, e non includono mai le tue schede, gli indirizzi o i titoli. Informativa: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Gratis, senza limiti giornalieri: salvare, ripristinare, importare, il file di backup, le ultime 3 copie automatiche più le finestre salvate quando le chiudi, inviare fino a 20 schede in un link e 1 programmazione. Pro aggiunge il timer di concentrazione, fino a 20 programmazioni e fino a 100 schede per link; ogni installazione parte con una prova di Pro di 14 giorni. Per ora non si vende nulla; se un piano a pagamento aprirà, il prezzo sarà mostrato prima. Termini: https://akhilkanigicharla.github.io/kalpa-labs/terms.html
+Gratis, senza limiti giornalieri: salvare, ripristinare, importare, il file di backup, le ultime 3 copie automatiche più le finestre salvate quando le chiudi, inviare fino a 20 schede in un link e 1 programmazione. Pro aggiunge il timer di concentrazione, fino a 20 programmazioni e fino a 100 schede per link; ogni installazione parte con una prova di Pro di 14 giorni. Per ora non si vende nulla; se un piano a pagamento aprirà, il prezzo sarà mostrato prima. Termini: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
-Arrivi da un'altra estensione che salva le schede? Guide passo passo (in inglese): https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html e https://akhilkanigicharla.github.io/kalpa-labs/switch-session-buddy.html
+Arrivi da un'altra estensione che salva le schede? Guide passo passo (in inglese): https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html e https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
 ## Screenshot captions
 

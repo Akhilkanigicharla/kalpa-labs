@@ -33,11 +33,11 @@ Tab Lifeboat – タブとタブグループを自動保存
 • 友だちを招待: 友だちは Pro を 7 日間多く使えます。Pro の販売開始後は、支払った友だち1人ごとに、あなたは Pro を1か月無料で使えます（年 12 回まで）。
 • 13 言語に対応: English、Română、Español、Deutsch、Français、Português、हिन्दी、日本語、Русский、Bahasa Indonesia、Italiano、Türkçe、Polski。
 
-プライバシー: あなたが自分でリンクを送らない限り、タブはあなたのパソコンから出ません。アカウントも広告もありません。匿名の利用回数はあなたが「はい」と答えるまでオフで、タブ、アドレス、タイトルは一切含みません。ポリシー: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+プライバシー: あなたが自分でリンクを送らない限り、タブはあなたのパソコンから出ません。アカウントも広告もありません。匿名の利用回数はあなたが「はい」と答えるまでオフで、タブ、アドレス、タイトルは一切含みません。ポリシー: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-無料・1日の上限なし: 保存、元に戻す操作、読み込み、バックアップファイル、直近 3 件の自動コピーと閉じたときに保存されたウィンドウ、1つのリンクで 20 タブまで送信、スケジュール 1 件。Pro では集中タイマー、スケジュール 20 件まで、リンク1つで 100 タブまで使えます。インストールするとまず Pro を 14 日間お試しできます。まだ何も販売していません。有料プランを始める場合は、先に価格をお知らせします。規約: https://akhilkanigicharla.github.io/kalpa-labs/terms.html
+無料・1日の上限なし: 保存、元に戻す操作、読み込み、バックアップファイル、直近 3 件の自動コピーと閉じたときに保存されたウィンドウ、1つのリンクで 20 タブまで送信、スケジュール 1 件。Pro では集中タイマー、スケジュール 20 件まで、リンク1つで 100 タブまで使えます。インストールするとまず Pro を 14 日間お試しできます。まだ何も販売していません。有料プランを始める場合は、先に価格をお知らせします。規約: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
-ほかのタブ保存拡張機能から移りますか？手順ガイド（英語）: https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html と https://akhilkanigicharla.github.io/kalpa-labs/switch-session-buddy.html
+ほかのタブ保存拡張機能から移りますか？手順ガイド（英語）: https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html と https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
 ## Screenshot captions
 

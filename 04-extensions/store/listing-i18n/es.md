@@ -33,11 +33,11 @@ Un fallo, una actualización o una limpieza pueden borrar un día entero de trab
 • Invita a un amigo: recibe 7 días más de Pro. Cuando Pro salga a la venta, tú recibes un mes de Pro gratis por cada amigo que pague (hasta 12 al año).
 • En 13 idiomas: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe y Polski.
 
-Privacidad: tus pestañas se quedan en tu ordenador, salvo que tú envíes un enlace. Sin cuenta ni anuncios. Las estadísticas anónimas de uso están apagadas hasta que digas que sí, y nunca incluyen tus pestañas, direcciones ni títulos. Política: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+Privacidad: tus pestañas se quedan en tu ordenador, salvo que tú envíes un enlace. Sin cuenta ni anuncios. Las estadísticas anónimas de uso están apagadas hasta que digas que sí, y nunca incluyen tus pestañas, direcciones ni títulos. Política: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Gratis, sin límite diario: guardar, restaurar, importar, el archivo de copia de seguridad, las 3 últimas copias automáticas más las ventanas guardadas al cerrarlas, enviar hasta 20 pestañas en un enlace y 1 horario. Pro añade el temporizador de concentración, hasta 20 horarios y hasta 100 pestañas por enlace; cada instalación empieza con una prueba de Pro de 14 días. Todavía no se vende nada; si algún día se abre un plan de pago, su precio se mostrará antes. Condiciones: https://akhilkanigicharla.github.io/kalpa-labs/terms.html
+Gratis, sin límite diario: guardar, restaurar, importar, el archivo de copia de seguridad, las 3 últimas copias automáticas más las ventanas guardadas al cerrarlas, enviar hasta 20 pestañas en un enlace y 1 horario. Pro añade el temporizador de concentración, hasta 20 horarios y hasta 100 pestañas por enlace; cada instalación empieza con una prueba de Pro de 14 días. Todavía no se vende nada; si algún día se abre un plan de pago, su precio se mostrará antes. Condiciones: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
-¿Vienes de otra extensión para guardar pestañas? Guías paso a paso (en inglés): https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html y https://akhilkanigicharla.github.io/kalpa-labs/switch-session-buddy.html
+¿Vienes de otra extensión para guardar pestañas? Guías paso a paso (en inglés): https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html y https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
 ## Screenshot captions
 

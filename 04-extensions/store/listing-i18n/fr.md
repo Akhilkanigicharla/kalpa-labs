@@ -33,11 +33,11 @@ Un plantage, une mise à jour ou un grand ménage peut effacer une journée de t
 • Invitez un ami : il reçoit 7 jours de Pro en plus. Quand Pro sera en vente, vous recevrez un mois de Pro offert pour chaque ami qui paie (jusqu’à 12 par an).
 • En 13 langues : English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe et Polski.
 
-Confidentialité : vos onglets restent sur votre ordinateur, sauf si vous envoyez vous-même un lien. Pas de compte, pas de publicité. Les statistiques d’utilisation anonymes sont désactivées tant que vous n’avez pas dit oui, et ne contiennent jamais vos onglets, adresses ou titres. Politique : https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+Confidentialité : vos onglets restent sur votre ordinateur, sauf si vous envoyez vous-même un lien. Pas de compte, pas de publicité. Les statistiques d’utilisation anonymes sont désactivées tant que vous n’avez pas dit oui, et ne contiennent jamais vos onglets, adresses ou titres. Politique : https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Gratuit, sans limite quotidienne : enregistrer, restaurer, importer, le fichier de secours, les 3 derniers instantanés automatiques plus les fenêtres enregistrées à la fermeture, jusqu’à 20 onglets par lien et 1 horaire. Pro ajoute le minuteur de concentration, jusqu’à 20 horaires et jusqu’à 100 onglets par lien ; chaque installation commence par un essai de Pro de 14 jours. Rien n’est encore en vente ; si une offre payante ouvre un jour, son prix sera affiché avant. Conditions : https://akhilkanigicharla.github.io/kalpa-labs/terms.html
+Gratuit, sans limite quotidienne : enregistrer, restaurer, importer, le fichier de secours, les 3 derniers instantanés automatiques plus les fenêtres enregistrées à la fermeture, jusqu’à 20 onglets par lien et 1 horaire. Pro ajoute le minuteur de concentration, jusqu’à 20 horaires et jusqu’à 100 onglets par lien ; chaque installation commence par un essai de Pro de 14 jours. Rien n’est encore en vente ; si une offre payante ouvre un jour, son prix sera affiché avant. Conditions : https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
-Vous venez d’une autre extension qui garde les onglets ? Guides pas à pas (en anglais) : https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html et https://akhilkanigicharla.github.io/kalpa-labs/switch-session-buddy.html
+Vous venez d’une autre extension qui garde les onglets ? Guides pas à pas (en anglais) : https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html et https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
 ## Screenshot captions
 

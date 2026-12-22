@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
 <meta name="description" content="PinVeil phone view: shows where the numbers are on the big screen's blank keypad. Only you look at this screen.">
@@ -25,8 +25,12 @@
   <div class="phone" id="phone"></div>
   <p class="row"><a href="./">Back to PinVeil</a></p>
 </main>
+<footer class="foot"><div class="foot-in">
+  <p>PinVeil by <a href="https://kalpalabs.dpdns.org/">Kalpa Labs</a>. <a href="privacy">Privacy</a> · <a href="https://kalpalabs.dpdns.org/terms">Terms</a> · <a href="https://kalpalabs.dpdns.org/cookies">Cookies</a></p>
+</div></footer>
 <script src="src/core.js"></script>
 <script src="src/keypad.js"></script>
+<script src="src/relay.js"></script>
 <script src="src/phone.js"></script>
 </body>
 </html>

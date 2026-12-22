@@ -33,11 +33,11 @@ Crash, update, atau bersih-bersih bisa menghapus kerja seharian. Tab Lifeboat se
 • Ajak teman: teman Anda mendapat 7 hari tambahan Pro. Setelah Pro mulai dijual, Anda mendapat satu bulan Pro gratis untuk setiap teman yang membayar (maksimal 12 per tahun).
 • Dalam 13 bahasa: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe, dan Polski.
 
-Privasi: tab Anda tetap di komputer Anda, kecuali Anda sendiri mengirim link. Tanpa akun, tanpa iklan. Hitungan penggunaan anonim mati sampai Anda setuju, dan tidak pernah berisi tab, alamat, atau judul Anda. Kebijakan: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+Privasi: tab Anda tetap di komputer Anda, kecuali Anda sendiri mengirim link. Tanpa akun, tanpa iklan. Hitungan penggunaan anonim mati sampai Anda setuju, dan tidak pernah berisi tab, alamat, atau judul Anda. Kebijakan: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Gratis, tanpa batas harian: menyimpan, memulihkan, impor, file cadangan, 3 salinan otomatis terakhir ditambah jendela yang disimpan saat ditutup, kirim hingga 20 tab dalam satu link, dan 1 jadwal. Pro menambahkan timer fokus, hingga 20 jadwal, dan hingga 100 tab per link; setiap pemasangan dimulai dengan uji coba Pro 14 hari. Belum ada yang dijual; jika suatu saat ada paket berbayar, harganya akan ditampilkan lebih dulu. Ketentuan: https://akhilkanigicharla.github.io/kalpa-labs/terms.html
+Gratis, tanpa batas harian: menyimpan, memulihkan, impor, file cadangan, 3 salinan otomatis terakhir ditambah jendela yang disimpan saat ditutup, kirim hingga 20 tab dalam satu link, dan 1 jadwal. Pro menambahkan timer fokus, hingga 20 jadwal, dan hingga 100 tab per link; setiap pemasangan dimulai dengan uji coba Pro 14 hari. Belum ada yang dijual; jika suatu saat ada paket berbayar, harganya akan ditampilkan lebih dulu. Ketentuan: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
-Pindah dari ekstensi penyimpan tab lain? Panduan langkah demi langkah (bahasa Inggris): https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html dan https://akhilkanigicharla.github.io/kalpa-labs/switch-session-buddy.html
+Pindah dari ekstensi penyimpan tab lain? Panduan langkah demi langkah (bahasa Inggris): https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html dan https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
 ## Screenshot captions
 

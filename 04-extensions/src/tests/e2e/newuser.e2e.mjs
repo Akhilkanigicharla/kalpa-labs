@@ -80,6 +80,10 @@ try {
   check(trash.ok === false || (trash.sessions ?? []).some((s) => /before/.test(s.name ?? "")), "the copy from before is in Recently deleted");
 
   console.log("day 4: one question about how it's going");
+  // after Reopen (a real restore) the rating line shows first; one question at a time, so answer it, then reload
+  await pop.bringToFront(); await pop.reload(); await pop.waitForSelector("#list:not([aria-busy])"); await pop.waitForTimeout(500);
+  check(await pop.isVisible("#rate"), "after the first restore, the popup offers a rating once");
+  await pop.click("#rate-no");
   await sw.evaluate(() => chrome.storage.local.set({ installedAt: Date.now() - 4 * 864e5, insights: "no" }));
   await pop.bringToFront(); await pop.reload(); await pop.waitForSelector("#list:not([aria-busy])"); await pop.waitForTimeout(500);
   check(await pop.isVisible("#checkin"), "after 3 days the popup asks once: is it doing what you need?");

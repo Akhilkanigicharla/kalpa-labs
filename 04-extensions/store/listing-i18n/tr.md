@@ -33,11 +33,11 @@ Bir çökme, bir güncelleme ya da bir temizlik koca bir iş gününü silebilir
 • Bir arkadaşınızı davet edin: 7 gün ek Pro kazanır. Pro satışa çıktığında, ödeme yapan her arkadaşınız için siz de bir ay ücretsiz Pro kazanırsınız (yılda en fazla 12).
 • 13 dilde: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe ve Polski.
 
-Gizlilik: siz bir bağlantı göndermedikçe sekmeleriniz bilgisayarınızda kalır. Hesap yok, reklam yok. Anonim kullanım sayıları siz evet diyene kadar kapalıdır ve asla sekmelerinizi, adreslerinizi veya başlıklarınızı içermez. Politika: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+Gizlilik: siz bir bağlantı göndermedikçe sekmeleriniz bilgisayarınızda kalır. Hesap yok, reklam yok. Anonim kullanım sayıları siz evet diyene kadar kapalıdır ve asla sekmelerinizi, adreslerinizi veya başlıklarınızı içermez. Politika: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Ücretsiz, günlük sınır yok: kaydetme, geri yükleme, içe aktarma, yedek dosyası, son 3 otomatik kopya ile kapatırken kaydedilen pencereler, bir bağlantıda 20 sekmeye kadar gönderme ve 1 zamanlama. Pro; odak zamanlayıcısını, 20'ye kadar zamanlamayı ve bağlantı başına 100 sekmeye kadar göndermeyi ekler; her kurulum 14 günlük Pro denemesiyle başlar. Henüz hiçbir şey satışta değil; ücretli bir plan açılırsa fiyatı önceden gösterilir. Şartlar: https://akhilkanigicharla.github.io/kalpa-labs/terms.html
+Ücretsiz, günlük sınır yok: kaydetme, geri yükleme, içe aktarma, yedek dosyası, son 3 otomatik kopya ile kapatırken kaydedilen pencereler, bir bağlantıda 20 sekmeye kadar gönderme ve 1 zamanlama. Pro; odak zamanlayıcısını, 20'ye kadar zamanlamayı ve bağlantı başına 100 sekmeye kadar göndermeyi ekler; her kurulum 14 günlük Pro denemesiyle başlar. Henüz hiçbir şey satışta değil; ücretli bir plan açılırsa fiyatı önceden gösterilir. Şartlar: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
-Başka bir sekme kaydetme uzantısından mı geliyorsunuz? Adım adım rehberler (İngilizce): https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html ve https://akhilkanigicharla.github.io/kalpa-labs/switch-session-buddy.html
+Başka bir sekme kaydetme uzantısından mı geliyorsunuz? Adım adım rehberler (İngilizce): https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html ve https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
 ## Screenshot captions
 

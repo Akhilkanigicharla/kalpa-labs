@@ -1,4 +1,6 @@
 {
  "_note": "Akhil's switch. Changed by his Telegram commands /shipoff /shipon /shipgo (00-hq/marketing/autopilot reads them) or by hand. The GitHub variable AUTOSHIP=off also pauses everything.",
- "paused": false
+ "paused": false,
+ "go_at": "2026-12-22T15:19:48Z",
+ "go_by": "telegram"
 }

@@ -97,3 +97,6 @@
 {"at": "2026-12-22T03:50:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-backcheck", "to": "Setu", "note": "Bhasha + Vani -> Setu"}
 {"at": "2026-12-22T04:20:27+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-copy-r2", "to": "Kavi", "note": "queue checks back to Kavi before legal"}
 {"at": "2026-12-22T08:02:02+00:00", "team": "marketing", "kind": "request", "ref": "M-tips-b8-2026w52-pack-r2", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-22T14:07:20+00:00", "team": "marketing", "kind": "result", "ref": "M-b8-map-story-launch", "to": "autopilot", "note": "legal clear; 3 posts sent to the approval queue"}
+{"at": "2026-12-22T14:07:20+00:00", "team": "marketing", "kind": "request", "ref": "M-b8-pinveil-launch-pack-r2", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-22T14:07:20+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-brief", "to": "Sutradhar", "note": "Janata -> Sutradhar"}

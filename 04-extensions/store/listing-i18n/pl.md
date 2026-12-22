@@ -33,11 +33,11 @@ Awaria, aktualizacja albo porządki mogą skasować cały dzień pracy. Tab Life
 • Zaproś znajomego: dostaje 7 dodatkowych dni Pro. Gdy Pro trafi do sprzedaży, za każdego znajomego, który zapłaci, dostajesz miesiąc Pro za darmo (do 12 rocznie).
 • W 13 językach: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe i Polski.
 
-Prywatność: twoje karty zostają na twoim komputerze, chyba że to ty wyślesz link. Bez konta, bez reklam. Anonimowe statystyki użycia są wyłączone, dopóki się nie zgodzisz, i nigdy nie zawierają twoich kart, adresów ani tytułów. Zasady: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+Prywatność: twoje karty zostają na twoim komputerze, chyba że to ty wyślesz link. Bez konta, bez reklam. Anonimowe statystyki użycia są wyłączone, dopóki się nie zgodzisz, i nigdy nie zawierają twoich kart, adresów ani tytułów. Zasady: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Za darmo, bez dziennego limitu: zapisywanie, przywracanie, import, plik kopii zapasowej, 3 ostatnie automatyczne migawki plus okna zapisane przy zamykaniu, wysyłanie do 20 kart w jednym linku i 1 harmonogram. Pro dodaje timer skupienia, do 20 harmonogramów i do 100 kart w linku; każda instalacja zaczyna się od 14-dniowego okresu próbnego Pro. Nic nie jest jeszcze w sprzedaży; jeśli kiedyś pojawi się płatny plan, jego cena zostanie pokazana wcześniej. Warunki: https://akhilkanigicharla.github.io/kalpa-labs/terms.html
+Za darmo, bez dziennego limitu: zapisywanie, przywracanie, import, plik kopii zapasowej, 3 ostatnie automatyczne migawki plus okna zapisane przy zamykaniu, wysyłanie do 20 kart w jednym linku i 1 harmonogram. Pro dodaje timer skupienia, do 20 harmonogramów i do 100 kart w linku; każda instalacja zaczyna się od 14-dniowego okresu próbnego Pro. Nic nie jest jeszcze w sprzedaży; jeśli kiedyś pojawi się płatny plan, jego cena zostanie pokazana wcześniej. Warunki: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
-Przechodzisz z innego rozszerzenia do zapisywania kart? Poradniki krok po kroku (po angielsku): https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html i https://akhilkanigicharla.github.io/kalpa-labs/switch-session-buddy.html
+Przechodzisz z innego rozszerzenia do zapisywania kart? Poradniki krok po kroku (po angielsku): https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html i https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
 ## Screenshot captions
 

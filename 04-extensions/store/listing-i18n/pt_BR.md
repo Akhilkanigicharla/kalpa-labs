@@ -33,11 +33,11 @@ Uma falha, uma atualização ou uma faxina nas abas podem apagar um dia inteiro 
 • Convide um amigo: ele ganha 7 dias extras de Pro. Quando o Pro estiver à venda, você ganha um mês de Pro grátis para cada amigo que pagar (até 12 por ano).
 • Em 13 idiomas: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe e Polski.
 
-Privacidade: suas abas ficam no seu computador, a menos que você mesmo envie um link. Sem conta, sem anúncios. As contagens de uso anônimas ficam desligadas até você dizer sim, e nunca incluem suas abas, endereços ou títulos. Política: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+Privacidade: suas abas ficam no seu computador, a menos que você mesmo envie um link. Sem conta, sem anúncios. As contagens de uso anônimas ficam desligadas até você dizer sim, e nunca incluem suas abas, endereços ou títulos. Política: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Grátis, sem limite diário: salvar, restaurar, importar, o arquivo de backup, as 3 últimas cópias automáticas mais as janelas salvas ao fechar, enviar até 20 abas em um link e 1 agendamento. O Pro adiciona o timer de foco, até 20 agendamentos e até 100 abas por link; toda instalação começa com um teste do Pro de 14 dias. Nada está à venda ainda; se um plano pago abrir algum dia, o preço será mostrado antes. Termos: https://akhilkanigicharla.github.io/kalpa-labs/terms.html
+Grátis, sem limite diário: salvar, restaurar, importar, o arquivo de backup, as 3 últimas cópias automáticas mais as janelas salvas ao fechar, enviar até 20 abas em um link e 1 agendamento. O Pro adiciona o timer de foco, até 20 agendamentos e até 100 abas por link; toda instalação começa com um teste do Pro de 14 dias. Nada está à venda ainda; se um plano pago abrir algum dia, o preço será mostrado antes. Termos: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
-Vindo de outra extensão que salva abas? Guias passo a passo (em inglês): https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html e https://akhilkanigicharla.github.io/kalpa-labs/switch-session-buddy.html
+Vindo de outra extensão que salva abas? Guias passo a passo (em inglês): https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html e https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
 ## Screenshot captions
 

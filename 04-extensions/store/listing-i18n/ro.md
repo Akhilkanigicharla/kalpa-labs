@@ -33,11 +33,11 @@ O blocare, o actualizare sau o curățenie pot șterge o zi întreagă de muncă
 • Invită un prieten: el primește 7 zile în plus de Pro. Când Pro va fi de vânzare, tu primești o lună de Pro gratuit pentru fiecare prieten care plătește (până la 12 pe an).
 • În 13 limbi: English, Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe și Polski.
 
-Confidențialitate: filele tale rămân pe calculatorul tău, dacă nu trimiți tu un link. Fără cont, fără reclame. Statisticile anonime de utilizare sunt oprite până spui da și nu conțin niciodată filele, adresele sau titlurile tale. Politica: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+Confidențialitate: filele tale rămân pe calculatorul tău, dacă nu trimiți tu un link. Fără cont, fără reclame. Statisticile anonime de utilizare sunt oprite până spui da și nu conțin niciodată filele, adresele sau titlurile tale. Politica: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Gratuit, fără limită zilnică: salvare, restaurare, importuri, fișierul de rezervă, ultimele 3 instantanee automate plus ferestrele salvate când le închizi, până la 20 de file într-un link și 1 program. Pro adaugă cronometrul de concentrare, până la 20 de programe și până la 100 de file într-un link; fiecare instalare începe cu 14 zile de Pro de probă. Nimic nu e de vânzare încă; dacă se va deschide un plan plătit, prețul va fi arătat întâi. Termeni: https://akhilkanigicharla.github.io/kalpa-labs/terms.html
+Gratuit, fără limită zilnică: salvare, restaurare, importuri, fișierul de rezervă, ultimele 3 instantanee automate plus ferestrele salvate când le închizi, până la 20 de file într-un link și 1 program. Pro adaugă cronometrul de concentrare, până la 20 de programe și până la 100 de file într-un link; fiecare instalare începe cu 14 zile de Pro de probă. Nimic nu e de vânzare încă; dacă se va deschide un plan plătit, prețul va fi arătat întâi. Termeni: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
-Vii de la alt program care salvează file? Ghiduri pas cu pas (în engleză): https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html și https://akhilkanigicharla.github.io/kalpa-labs/switch-session-buddy.html
+Vii de la alt program care salvează file? Ghiduri pas cu pas (în engleză): https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html și https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
 ## Screenshot captions
 

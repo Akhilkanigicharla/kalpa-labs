@@ -134,10 +134,13 @@ class SceneRenderer:
         if self.sc["_routes"] or self.sc["_pins"]:
             ov = Image.new("RGBA", (W * SS, H * SS), (0, 0, 0, 0))
             d = ImageDraw.Draw(ov)
+            icons = []
             for r in self.sc["_routes"]:
-                self._route(d, cam, r, t)
+                self._route(d, cam, r, t, icons)
             for p in self.sc["_pins"]:
                 self._pin_dot(d, cam, p, t)
+            for icon, x, y in icons:  # vehicles ride on top of pins
+                paste_icon(ov, icon, x, y)
             img.alpha_composite(ov.resize((W, H), Image.LANCZOS))
         d = ImageDraw.Draw(img, "RGBA")
         taken = []
@@ -149,6 +152,7 @@ class SceneRenderer:
             self._pin_label(d, cam, p, t, taken)
         for r in self.sc["_routes"]:
             self._route_label(d, cam, r, t)
+            self._route_distance(d, cam, r, t)
         if self.sc.get("_stamp"):
             self._stamp(img, t)
         if self.sc.get("_number"):
@@ -256,28 +260,37 @@ class SceneRenderer:
         img.alpha_composite(part, (fx0, fy0))
 
     # ---------- routes ----------
-    def _path(self, cam, r):
-        pts = []
-        for (lon0, lat0), (lon1, lat1) in zip(r["_pts"], r["_pts"][1:]):
-            for i in range(65):
-                lon, lat = great_circle(lon0, lat0, lon1, lat1, i / 64)
-                if pts:
-                    prev = pts[-1][0]
-                    while lon - prev > 180:
-                        lon -= 360
-                    while lon - prev < -180:
-                        lon += 360
-                pts.append((lon, lat))
-        return [(x * SS, y * SS) for x, y in (self.to_frame(cam, lon, lat) for lon, lat in pts)]
+    def _geo(self, r):
+        """Points along the great circle between stops (65 per leg) and the distance in km to each one."""
+        if "_geo" not in r:
+            pts, km = [], [0.0]
+            for (lon0, lat0), (lon1, lat1) in zip(r["_pts"], r["_pts"][1:]):
+                for i in range(65):
+                    lon, lat = great_circle(lon0, lat0, lon1, lat1, i / 64)
+                    if pts:
+                        prev = pts[-1][0]
+                        while lon - prev > 180:
+                            lon -= 360
+                        while lon - prev < -180:
+                            lon += 360
+                        km.append(km[-1] + haversine_km(pts[-1], (lon, lat)))
+                    pts.append((lon, lat))
+            r["_geo"] = (pts, km)
+        return r["_geo"]
 
-    def _route(self, d, cam, r, t):
+    def _path(self, cam, r):
+        return [(x * SS, y * SS) for x, y in (self.to_frame(cam, lon, lat) for lon, lat in self._geo(r)[0])]
+
+    def _head(self, cam, r, t):
+        """Where the moving head is: drawn points, heading (radians, screen), km so far, total km and progress."""
         p = ease_io((t - r["at"]) / r["dur"])
         if p <= 0:
-            return
+            return None
         pts = self._path(cam, r)
+        gkm = self._geo(r)[1]
         seg = cumulative(pts)
         upto = seg[-1] * p
-        drawn = [pts[0]]
+        drawn, km = [pts[0]], gkm[-1]
         for i in range(1, len(pts)):
             if seg[i] <= upto:
                 drawn.append(pts[i])
@@ -285,16 +298,53 @@ class SceneRenderer:
                 a = (upto - seg[i - 1]) / max(1e-6, seg[i] - seg[i - 1])
                 drawn.append((pts[i - 1][0] + (pts[i][0] - pts[i - 1][0]) * a,
                               pts[i - 1][1] + (pts[i][1] - pts[i - 1][1]) * a))
+                km = gkm[i - 1] + (gkm[i] - gkm[i - 1]) * a
                 break
+        # heading from a point a little way back, so the icon turns smoothly along curves
+        hx, hy = drawn[-1]
+        back = next(((x, y) for x, y in reversed(drawn[:-1]) if math.hypot(hx - x, hy - y) >= 18 * self.u * SS), None)
+        if back is None:  # just set off: face along the first bit of the route
+            (x0, y0), (x1, y1) = pts[0], pts[min(1, len(pts) - 1)]
+            ang = math.atan2(y1 - y0, x1 - x0)
+        else:
+            ang = math.atan2(hy - back[1], hx - back[0])
+        return drawn, ang, km, gkm[-1], p
+
+    def _route(self, d, cam, r, t, icons=None):
+        head = self._head(cam, r, t)
+        if head is None:
+            return
+        drawn, ang, _, _, _ = head
         c = color(self.style, r["color"])
         w = max(2, round(5 * self.u * SS))
         from .plate import dashed
         dashed(d, drawn, self.st["paper"] + (255,), w + round(4 * self.u * SS), 22 * self.u * SS, 12 * self.u * SS)
         dashed(d, drawn, c + (255,), w, 18 * self.u * SS, 16 * self.u * SS)
         hx, hy = drawn[-1]
+        k = t - r["at"] - r["dur"]
+        if 0 < k < 1.2:  # arrival pulse at the last stop
+            rr = (14 + 56 * ease_out(k / 1.2)) * self.u * SS
+            d.ellipse([hx - rr, hy - rr, hx + rr, hy + rr], outline=c + (int(210 * (1 - k / 1.2)),),
+                      width=max(1, round(3 * self.u * SS)))
+        if r.get("mode") and icons is not None:
+            icons.append((vehicle_icon(r["mode"], ang, 30 * self.u * SS, c, self.st["ink"], self.st["paper"]), hx, hy))
+            return
         rad = 11 * self.u * SS
         d.ellipse([hx - rad, hy - rad, hx + rad, hy + rad], fill=c + (255,), outline=self.st["ink"] + (255,),
                   width=max(1, round(2.5 * self.u * SS)))
+
+    def _route_distance(self, d, cam, r, t):
+        dist = r.get("_distance")
+        head = self._head(cam, r, t) if dist else None
+        if head is None:
+            return
+        drawn, _, km, total_km, p = head
+        shown = (dist["total"] * km / max(total_km, 1e-9)) if dist["total"] else km * UNIT_FACTOR[dist["unit"]]
+        step = 10 if shown >= 1000 else 1
+        text = f"{int(round(shown / step) * step):,} {dist['unit']}"
+        hx, hy = drawn[-1][0] / SS, drawn[-1][1] / SS
+        a = min(1.0, ease_out((t - r["at"]) / 0.3))
+        self._chip(d, (hx, hy - 58 * self.u), text, 26 * self.u, a)
 
     def _route_label(self, d, cam, r, t):
         if not r.get("label"):
@@ -586,3 +636,74 @@ def cumulative(pts):
     for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
         out.append(out[-1] + math.hypot(x1 - x0, y1 - y0))
     return out
+
+
+UNIT_FACTOR = {"km": 1.0, "mi": 0.621371}
+
+
+def haversine_km(a, b):
+    (lon0, lat0), (lon1, lat1) = a, b
+    p0, p1 = math.radians(lat0), math.radians(lat1)
+    h = math.sin((p1 - p0) / 2) ** 2 + math.cos(p0) * math.cos(p1) * math.sin(math.radians(lon1 - lon0) / 2) ** 2
+    return 2 * 6371.0088 * math.asin(min(1.0, math.sqrt(h)))
+
+
+# Top-down vehicle shapes facing +x in a [-1, 1] box (drawn for Map Story; the idea of a travel-mode icon riding the
+# route comes from TripTrail and Map My Trip, both MIT; no code or artwork copied).
+_SHAPES = {
+    "plane": [("body", [(1.0, 0), (0.8, 0.1), (-0.85, 0.1), (-1.0, 0.05), (-1.0, -0.05), (-0.85, -0.1), (0.8, -0.1)]),
+              ("body", [(0.3, 0.08), (-0.12, 0.95), (-0.34, 0.95), (-0.18, 0.08)]),
+              ("body", [(0.3, -0.08), (-0.12, -0.95), (-0.34, -0.95), (-0.18, -0.08)]),
+              ("body", [(-0.68, 0.08), (-0.9, 0.42), (-1.0, 0.42), (-0.92, 0.08)]),
+              ("body", [(-0.68, -0.08), (-0.9, -0.42), (-1.0, -0.42), (-0.92, -0.08)])],
+    "train": [("body", [(-1.0, -0.36), (0.72, -0.36), (1.0, -0.12), (1.0, 0.12), (0.72, 0.36), (-1.0, 0.36)]),
+              ("glass", [(0.7, -0.26), (0.84, -0.26), (0.84, 0.26), (0.7, 0.26)]),
+              ("line", [(-0.38, -0.36), (-0.38, 0.36)]), ("line", [(0.16, -0.36), (0.16, 0.36)])],
+    "car": [("body", [(-0.92, -0.46), (0.8, -0.46), (0.95, -0.3), (0.95, 0.3), (0.8, 0.46), (-0.92, 0.46)]),
+            ("glass", [(0.12, -0.36), (0.42, -0.36), (0.42, 0.36), (0.12, 0.36)]),
+            ("glass", [(-0.66, -0.32), (-0.46, -0.32), (-0.46, 0.32), (-0.66, 0.32)])],
+    "bus": [("body", [(-1.0, -0.42), (1.0, -0.42), (1.0, 0.42), (-1.0, 0.42)]),
+            ("glass", [(0.74, -0.32), (0.9, -0.32), (0.9, 0.32), (0.74, 0.32)]),
+            ("line", [(-0.6, -0.18), (0.4, -0.18)]), ("line", [(-0.6, 0.18), (0.4, 0.18)])],
+    "boat": [("body", [(1.0, 0), (0.5, -0.44), (-0.95, -0.44), (-0.95, 0.44), (0.5, 0.44)]),
+             ("deck", [(-0.62, -0.22), (0.12, -0.22), (0.12, 0.22), (-0.62, 0.22)])],
+}
+
+
+def vehicle_icon(mode, ang, half, col, ink, paper):
+    """A small RGBA picture of the vehicle, turned to the route's heading, with a paper halo so it reads on any map."""
+    n = int(half * 2.6)
+    img = Image.new("RGBA", (n, n), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    c, s, o = math.cos(ang), math.sin(ang), n / 2
+
+    def tr(pts):
+        return [(o + (x * c - y * s) * half, o + (x * s + y * c) * half) for x, y in pts]
+
+    for kind, pts in _SHAPES[mode]:
+        if kind == "body":
+            d.polygon(tr(pts), fill=col + (255,))
+        elif kind == "glass":
+            d.polygon(tr(pts), fill=ink + (255,))
+        elif kind == "deck":
+            d.polygon(tr(pts), fill=paper + (255,))
+        else:
+            d.line(tr(pts), fill=ink + (255,), width=max(1, round(half * 0.07)))
+    mask = img.getchannel("A")
+    edge = mask.filter(ImageFilter.MaxFilter(3 if half < 30 else 5))
+    halo = edge.filter(ImageFilter.MaxFilter(5 if half < 30 else 9))
+    out = Image.new("RGBA", (n, n), paper + (0,))
+    out.putalpha(halo)
+    out.alpha_composite(Image.merge("RGBA", (*Image.new("RGB", (n, n), ink).split(), edge)))
+    out.alpha_composite(img)
+    return out
+
+
+def paste_icon(ov, icon, x, y):
+    """Alpha-composite icon centred on (x, y), clipped to the overlay."""
+    bx, by = round(x - icon.width / 2), round(y - icon.height / 2)
+    cx0, cy0 = max(0, -bx), max(0, -by)
+    cx1, cy1 = min(icon.width, ov.width - bx), min(icon.height, ov.height - by)
+    if cx1 <= cx0 or cy1 <= cy0:
+        return
+    ov.alpha_composite(icon.crop((cx0, cy0, cx1, cy1)), dest=(bx + cx0, by + cy0))

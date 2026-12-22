@@ -1,0 +1,32 @@
+event file missing: payrolls by rule only
+DATA 2009-01-01 20:31:00 2026-12-11 20:07:00
+FILTER {'features': ['hour', 'dow', 'fam_h1', 'fam_h4', 'fam_d1', 'atr_h1_pct', 'atr_d1_pct', 'gap_atr', 'trend_h1', 'trend_d1', 'mom4h', 'mom24h', 'dayrange_atr', 'mins_since_last'], 'mean': [np.float64(11.809792), np.float64(2.139561), np.float64(0.667417), np.float64(0.140405), np.float64(0.192178), np.float64(0.373214), np.float64(1.96154), np.float64(1.063453), np.float64(0.999437), np.float64(0.53686), np.float64(1.616842), np.float64(0.839394), np.float64(0.718736), np.float64(2203.337085)], 'scale': [np.float64(6.628485), np.float64(1.301354), np.float64(0.471139), np.float64(0.347407), np.float64(0.394012), np.float64(0.174145), np.float64(0.736146), np.float64(0.704069), np.float64(0.033544), np.float64(0.843671), np.float64(1.057525), np.float64(0.481449), np.float64(0.484391), np.float64(4772.048396)], 'coef': [np.float64(0.311557), np.float64(0.05878), np.float64(-0.179524), np.float64(0.045428), np.float64(0.174611), np.float64(-0.058212), np.float64(-0.130401), np.float64(0.539347), np.float64(0.119279), np.float64(-0.018578), np.float64(0.238358), np.float64(-1.124961), np.float64(0.363359), np.float64(1.314893)], 'intercept': -0.791256, 'threshold': 0.522496}
+MATCH {'precision': 0.544, 'recall': 0.809}
+R 2009-2015 {'trades': 4245, 'win': 0.519, 'r': 0.064, 'r_stress': 0.033, 'pf_r': 1.52, 'pf_r_stress': 1.24, 'avg_risk': 6.64, 'by_period': {'2009-2015': 0.033, '2016-2020': None, '2021-2024': None, '2025 on': None, 'last 12m': -0.017}}
+R before live {'trades': 9559, 'win': 0.465, 'r': 0.03, 'r_stress': 0.002, 'pf_r': 1.23, 'pf_r_stress': 1.01, 'avg_risk': 7.49, 'by_period': {'2009-2015': 0.033, '2016-2020': -0.021, '2021-2024': -0.025, '2025 on': None, 'last 12m': 0.018}}
+NULL {'real_stress_r': 0.002, 'null_mean': -0.055, 'null_p95': -0.049, 'share_null_beats_real': 0.0}
+ACCOUNT v1.8 | 2016-2020 {'trades': 6292, 'win': 0.254, 'usd': 5614.0, 'usd_per_trade': 0.89, 'pf': 1.14, 'pf_stress': 1.06, 'usd_stress': 2612.0, 'max_dd': 2987.0, 'max_dd_pct': 23.3}
+ACCOUNT v1.8 | 2021 to 21 Oct 2024 {'trades': 5211, 'win': 0.229, 'usd': 3433.0, 'usd_per_trade': 0.66, 'pf': 1.11, 'pf_stress': 1.06, 'usd_stress': 1789.0, 'max_dd': 2090.0, 'max_dd_pct': 19.6}
+ACCOUNT v1.8 | Gold Reaper's live weeks {'trades': 1845, 'win': 0.272, 'usd': 5456.0, 'usd_per_trade': 2.96, 'pf': 1.33, 'pf_stress': 1.3, 'usd_stress': 5050.0, 'max_dd': 2770.0, 'max_dd_pct': 21.3}
+ACCOUNT v1.8 | 2016 on {'trades': 13348, 'win': 0.247, 'usd': 14504.0, 'usd_per_trade': 1.09, 'pf': 1.17, 'pf_stress': 1.11, 'usd_stress': 9451.0, 'max_dd': 2987.0, 'max_dd_pct': 23.3}
+YEARS v1.8 {2016: 885.0, 2017: 1627.0, 2018: -2223.0, 2019: 1149.0, 2020: 4177.0, 2021: -644.0, 2022: 1723.0, 2023: 1864.0, 2024: 1546.0, 2025: 1151.0, 2026: 3249.0}
+ACCOUNT Gold Reaper rebuild | 2016-2020 {'trades': 2937, 'win': 0.418, 'usd': 659.0, 'usd_per_trade': 0.22, 'pf': 1.07, 'pf_stress': 0.86, 'usd_stress': -1549.0, 'max_dd': 654.0, 'max_dd_pct': 6.4}
+ACCOUNT Gold Reaper rebuild | 2021 to 21 Oct 2024 {'trades': 2337, 'win': 0.429, 'usd': -208.0, 'usd_per_trade': -0.09, 'pf': 0.98, 'pf_stress': 0.84, 'usd_stress': -1464.0, 'max_dd': 1292.0, 'max_dd_pct': 12.8}
+ACCOUNT Gold Reaper rebuild | Gold Reaper's live weeks {'trades': 963, 'win': 0.589, 'usd': 2139.0, 'usd_per_trade': 2.22, 'pf': 2.03, 'pf_stress': 1.88, 'usd_stress': 1904.0, 'max_dd': 275.0, 'max_dd_pct': 2.5}
+ACCOUNT Gold Reaper rebuild | 2016 on {'trades': 6237, 'win': 0.449, 'usd': 2590.0, 'usd_per_trade': 0.42, 'pf': 1.13, 'pf_stress': 0.95, 'usd_stress': -1109.0, 'max_dd': 1292.0, 'max_dd_pct': 12.0}
+YEARS Gold Reaper rebuild {2016: -3.0, 2017: -187.0, 2018: -14.0, 2019: 655.0, 2020: 208.0, 2021: -181.0, 2022: -410.0, 2023: -142.0, 2024: 740.0, 2025: 566.0, 2026: 1359.0}
+ACCOUNT v1.8 + rebuild (0.5) | 2016-2020 {'trades': 9215, 'win': 0.306, 'usd': 5940.0, 'usd_per_trade': 0.64, 'pf': 1.14, 'pf_stress': 1.04, 'usd_stress': 1921.0, 'max_dd': 3006.0, 'max_dd_pct': 23.6}
+ACCOUNT v1.8 + rebuild (0.5) | 2021 to 21 Oct 2024 {'trades': 7567, 'win': 0.291, 'usd': 3331.0, 'usd_per_trade': 0.44, 'pf': 1.1, 'pf_stress': 1.03, 'usd_stress': 1217.0, 'max_dd': 2193.0, 'max_dd_pct': 20.7}
+ACCOUNT v1.8 + rebuild (0.5) | Gold Reaper's live weeks {'trades': 2753, 'win': 0.378, 'usd': 7408.0, 'usd_per_trade': 2.69, 'pf': 1.41, 'pf_stress': 1.37, 'usd_stress': 6820.0, 'max_dd': 2606.0, 'max_dd_pct': 19.6}
+ACCOUNT v1.8 + rebuild (0.5) | 2016 on {'trades': 19535, 'win': 0.31, 'usd': 16679.0, 'usd_per_trade': 0.85, 'pf': 1.18, 'pf_stress': 1.1, 'usd_stress': 9959.0, 'max_dd': 3006.0, 'max_dd_pct': 23.6}
+YEARS v1.8 + rebuild (0.5) {2016: 896.0, 2017: 1516.0, 2018: -2237.0, 2019: 1504.0, 2020: 4261.0, 2021: -820.0, 2022: 1543.0, 2023: 1840.0, 2024: 1931.0, 2025: 1701.0, 2026: 4544.0}
+ACCOUNT v1.8 + rebuild (1.0) | 2016-2020 {'trades': 8981, 'win': 0.304, 'usd': 6503.0, 'usd_per_trade': 0.72, 'pf': 1.14, 'pf_stress': 1.03, 'usd_stress': 1485.0, 'max_dd': 2879.0, 'max_dd_pct': 22.7}
+ACCOUNT v1.8 + rebuild (1.0) | 2021 to 21 Oct 2024 {'trades': 7332, 'win': 0.287, 'usd': 3116.0, 'usd_per_trade': 0.42, 'pf': 1.08, 'pf_stress': 1.01, 'usd_stress': 328.0, 'max_dd': 2387.0, 'max_dd_pct': 22.0}
+ACCOUNT v1.8 + rebuild (1.0) | Gold Reaper's live weeks {'trades': 2720, 'win': 0.376, 'usd': 7568.0, 'usd_per_trade': 2.78, 'pf': 1.42, 'pf_stress': 1.38, 'usd_stress': 6950.0, 'max_dd': 2606.0, 'max_dd_pct': 19.4}
+ACCOUNT v1.8 + rebuild (1.0) | 2016 on {'trades': 19033, 'win': 0.308, 'usd': 17187.0, 'usd_per_trade': 0.9, 'pf': 1.17, 'pf_stress': 1.08, 'usd_stress': 8763.0, 'max_dd': 2879.0, 'max_dd_pct': 22.7}
+YEARS v1.8 + rebuild (1.0) {2016: 874.0, 2017: 1471.0, 2018: -2140.0, 2019: 1965.0, 2020: 4334.0, 2021: -761.0, 2022: 1321.0, 2023: 1669.0, 2024: 2090.0, 2025: 1821.0, 2026: 4544.0}
+RESIM {'trades': 300, 'same_exit_and_time': 0.997}
+/home/runner/work/kalpa-labs/kalpa-labs/07-trading/research/final_bot.py:133: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  pd.concat(lists, ignore_index=True)[["variant", "t_in", "t_out", "name", "side", "entry", "stop", "r", "w", "lot", "usd"]].round(5).to_csv(out / "final-bot-account-trades.csv", index=False)
+/home/runner/work/kalpa-labs/kalpa-labs/07-trading/research/final_bot.py:134: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  rb.round(5).to_csv(out / "final-bot-rebuild-trades.csv", index=False)

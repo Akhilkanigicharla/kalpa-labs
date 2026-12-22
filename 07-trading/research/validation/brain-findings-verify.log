@@ -1,0 +1,126 @@
+CHECK OK  v1.8 | 2017 to 21 Oct 2024 (out of sample) trades report 10213 recomputed 10213
+CHECK OK  v1.8 | 2017 to 21 Oct 2024 (out of sample) usd report 8162.0 recomputed 8162.0
+CHECK OK  v1.8 | 2017 to 21 Oct 2024 (out of sample) pf report 1.13 recomputed 1.13
+CHECK OK  v1.8 | 2017 to 21 Oct 2024 (out of sample) win report 0.243 recomputed 0.243
+CHECK OK  v1.8 | 2017 to 21 Oct 2024 (out of sample) max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 | 2017-2020 trades report 5002 recomputed 5002
+CHECK OK  v1.8 | 2017-2020 usd report 4729.0 recomputed 4729.0
+CHECK OK  v1.8 | 2017-2020 pf report 1.15 recomputed 1.15
+CHECK OK  v1.8 | 2017-2020 win report 0.257 recomputed 0.257
+CHECK OK  v1.8 | 2017-2020 max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 trades report 5211 recomputed 5211
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 usd report 3433.0 recomputed 3433.0
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 pf report 1.11 recomputed 1.11
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 win report 0.229 recomputed 0.229
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 max_dd report 2090.0 recomputed 2090.0
+CHECK OK  v1.8 | Gold Reaper's live weeks trades report 1845 recomputed 1845
+CHECK OK  v1.8 | Gold Reaper's live weeks usd report 5456.0 recomputed 5456.0
+CHECK OK  v1.8 | Gold Reaper's live weeks pf report 1.33 recomputed 1.33
+CHECK OK  v1.8 | Gold Reaper's live weeks win report 0.272 recomputed 0.272
+CHECK OK  v1.8 | Gold Reaper's live weeks max_dd report 2770.0 recomputed 2770.0
+CHECK OK  v1.8 | 2017 on trades report 12058 recomputed 12058
+CHECK OK  v1.8 | 2017 on usd report 13618.0 recomputed 13618.0
+CHECK OK  v1.8 | 2017 on pf report 1.17 recomputed 1.17
+CHECK OK  v1.8 | 2017 on win report 0.247 recomputed 0.247
+CHECK OK  v1.8 | 2017 on max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 + logistic brain | 2017 to 21 Oct 2024 (out of sample) trades report 5824 recomputed 5824
+CHECK OK  v1.8 + logistic brain | 2017 to 21 Oct 2024 (out of sample) usd report 6527.0 recomputed 6527.0
+CHECK OK  v1.8 + logistic brain | 2017 to 21 Oct 2024 (out of sample) pf report 1.14 recomputed 1.14
+CHECK OK  v1.8 + logistic brain | 2017 to 21 Oct 2024 (out of sample) win report 0.335 recomputed 0.335
+CHECK OK  v1.8 + logistic brain | 2017 to 21 Oct 2024 (out of sample) max_dd report 1707.0 recomputed 1707.0
+CHECK OK  v1.8 + logistic brain | 2017-2020 trades report 2742 recomputed 2742
+CHECK OK  v1.8 + logistic brain | 2017-2020 usd report 4935.0 recomputed 4935.0
+CHECK OK  v1.8 + logistic brain | 2017-2020 pf report 1.22 recomputed 1.22
+CHECK OK  v1.8 + logistic brain | 2017-2020 win report 0.362 recomputed 0.362
+CHECK OK  v1.8 + logistic brain | 2017-2020 max_dd report 1619.0 recomputed 1619.0
+CHECK OK  v1.8 + logistic brain | 2021 to 21 Oct 2024 trades report 3082 recomputed 3082
+CHECK OK  v1.8 + logistic brain | 2021 to 21 Oct 2024 usd report 1593.0 recomputed 1593.0
+CHECK OK  v1.8 + logistic brain | 2021 to 21 Oct 2024 pf report 1.07 recomputed 1.07
+CHECK OK  v1.8 + logistic brain | 2021 to 21 Oct 2024 win report 0.311 recomputed 0.311
+CHECK OK  v1.8 + logistic brain | 2021 to 21 Oct 2024 max_dd report 1707.0 recomputed 1707.0
+CHECK OK  v1.8 + logistic brain | Gold Reaper's live weeks trades report 1306 recomputed 1306
+CHECK OK  v1.8 + logistic brain | Gold Reaper's live weeks usd report 4948.0 recomputed 4948.0
+CHECK OK  v1.8 + logistic brain | Gold Reaper's live weeks pf report 1.36 recomputed 1.36
+CHECK OK  v1.8 + logistic brain | Gold Reaper's live weeks win report 0.357 recomputed 0.357
+CHECK OK  v1.8 + logistic brain | Gold Reaper's live weeks max_dd report 1728.0 recomputed 1728.0
+CHECK OK  v1.8 + logistic brain | 2017 on trades report 7130 recomputed 7130
+CHECK OK  v1.8 + logistic brain | 2017 on usd report 11475.0 recomputed 11475.0
+CHECK OK  v1.8 + logistic brain | 2017 on pf report 1.19 recomputed 1.19
+CHECK OK  v1.8 + logistic brain | 2017 on win report 0.339 recomputed 0.339
+CHECK OK  v1.8 + logistic brain | 2017 on max_dd report 1728.0 recomputed 1728.0
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017 to 21 Oct 2024 (out of sample) trades report 22036 recomputed 22036
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017 to 21 Oct 2024 (out of sample) usd report 6644.0 recomputed 6644.0
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017 to 21 Oct 2024 (out of sample) pf report 1.09 recomputed 1.09
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017 to 21 Oct 2024 (out of sample) win report 0.321 recomputed 0.321
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017 to 21 Oct 2024 (out of sample) max_dd report 3204.0 recomputed 3204.0
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017-2020 trades report 11167 recomputed 11167
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017-2020 usd report 4118.0 recomputed 4118.0
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017-2020 pf report 1.1 recomputed 1.1
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017-2020 win report 0.322 recomputed 0.322
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017-2020 max_dd report 3204.0 recomputed 3204.0
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2021 to 21 Oct 2024 trades report 10869 recomputed 10869
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2021 to 21 Oct 2024 usd report 2525.0 recomputed 2525.0
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2021 to 21 Oct 2024 pf report 1.07 recomputed 1.07
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2021 to 21 Oct 2024 win report 0.319 recomputed 0.319
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2021 to 21 Oct 2024 max_dd report 2619.0 recomputed 2619.0
+CHECK OK  v1.8 + Gold Reaper setup, no brain | Gold Reaper's live weeks trades report 5222 recomputed 5222
+CHECK OK  v1.8 + Gold Reaper setup, no brain | Gold Reaper's live weeks usd report 8977.0 recomputed 8977.0
+CHECK OK  v1.8 + Gold Reaper setup, no brain | Gold Reaper's live weeks pf report 1.38 recomputed 1.38
+CHECK OK  v1.8 + Gold Reaper setup, no brain | Gold Reaper's live weeks win report 0.43 recomputed 0.43
+CHECK OK  v1.8 + Gold Reaper setup, no brain | Gold Reaper's live weeks max_dd report 2448.0 recomputed 2448.0
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017 on trades report 27258 recomputed 27258
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017 on usd report 15621.0 recomputed 15621.0
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017 on pf report 1.15 recomputed 1.15
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017 on win report 0.342 recomputed 0.342
+CHECK OK  v1.8 + Gold Reaper setup, no brain | 2017 on max_dd report 3204.0 recomputed 3204.0
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017 to 21 Oct 2024 (out of sample) trades report 11523 recomputed 11523
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017 to 21 Oct 2024 (out of sample) usd report 3035.0 recomputed 3035.0
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017 to 21 Oct 2024 (out of sample) pf report 1.07 recomputed 1.07
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017 to 21 Oct 2024 (out of sample) win report 0.412 recomputed 0.412
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017 to 21 Oct 2024 (out of sample) max_dd report 1379.0 recomputed 1379.0
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017-2020 trades report 5914 recomputed 5914
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017-2020 usd report 2474.0 recomputed 2474.0
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017-2020 pf report 1.11 recomputed 1.11
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017-2020 win report 0.4 recomputed 0.4
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017-2020 max_dd report 1379.0 recomputed 1379.0
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2021 to 21 Oct 2024 trades report 5609 recomputed 5609
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2021 to 21 Oct 2024 usd report 561.0 recomputed 561.0
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2021 to 21 Oct 2024 pf report 1.03 recomputed 1.03
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2021 to 21 Oct 2024 win report 0.424 recomputed 0.424
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2021 to 21 Oct 2024 max_dd report 816.0 recomputed 816.0
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | Gold Reaper's live weeks trades report 4054 recomputed 4054
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | Gold Reaper's live weeks usd report 7253.0 recomputed 7253.0
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | Gold Reaper's live weeks pf report 1.39 recomputed 1.39
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | Gold Reaper's live weeks win report 0.48 recomputed 0.48
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | Gold Reaper's live weeks max_dd report 1732.0 recomputed 1732.0
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017 on trades report 15577 recomputed 15577
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017 on usd report 10288.0 recomputed 10288.0
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017 on pf report 1.17 recomputed 1.17
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017 on win report 0.429 recomputed 0.429
+CHECK OK  v1.8 + Gold Reaper setup + logistic brain | 2017 on max_dd report 1732.0 recomputed 1732.0
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017 to 21 Oct 2024 (out of sample) trades report 11142 recomputed 11142
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017 to 21 Oct 2024 (out of sample) usd report 3483.0 recomputed 3483.0
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017 to 21 Oct 2024 (out of sample) pf report 1.09 recomputed 1.09
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017 to 21 Oct 2024 (out of sample) win report 0.414 recomputed 0.414
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017 to 21 Oct 2024 (out of sample) max_dd report 1129.0 recomputed 1129.0
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017-2020 trades report 5694 recomputed 5694
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017-2020 usd report 2541.0 recomputed 2541.0
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017-2020 pf report 1.13 recomputed 1.13
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017-2020 win report 0.399 recomputed 0.399
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017-2020 max_dd report 1129.0 recomputed 1129.0
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2021 to 21 Oct 2024 trades report 5448 recomputed 5448
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2021 to 21 Oct 2024 usd report 942.0 recomputed 942.0
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2021 to 21 Oct 2024 pf report 1.05 recomputed 1.05
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2021 to 21 Oct 2024 win report 0.431 recomputed 0.431
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2021 to 21 Oct 2024 max_dd report 784.0 recomputed 784.0
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | Gold Reaper's live weeks trades report 3633 recomputed 3633
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | Gold Reaper's live weeks usd report 5651.0 recomputed 5651.0
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | Gold Reaper's live weeks pf report 1.38 recomputed 1.38
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | Gold Reaper's live weeks win report 0.516 recomputed 0.516
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | Gold Reaper's live weeks max_dd report 796.0 recomputed 796.0
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017 on trades report 14775 recomputed 14775
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017 on usd report 9134.0 recomputed 9134.0
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017 on pf report 1.17 recomputed 1.17
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017 on win report 0.439 recomputed 0.439
+CHECK OK  v1.8 + Gold Reaper setup + LightGBM brain | 2017 on max_dd report 1129.0 recomputed 1129.0
+VERIFY PASS

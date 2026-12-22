@@ -46,6 +46,10 @@ FACTS = HERE / "facts.json"
 IST = timezone(timedelta(hours=5, minutes=30))
 RAW = "https://raw.githubusercontent.com/Akhilkanigicharla/kalpa-labs/main/"
 TG = "https://api.telegram.org/bot{token}/{method}"
+# Telegram Serverless (trial, 22 Dec 2026): with TGCLOUD_TOKEN set, the cards bot runs serverless/tgcloud/ on Telegram's
+# own hosting, which answers each tap the moment it is made; this script then pulls the saved taps instead of getUpdates.
+TGCLOUD_DIR = HERE / "serverless" / "tgcloud"
+TGCLOUD_API = "https://cloud.telegram.org"
 LATE_H = 12          # an approved post more than 12 h past its slot is not posted (stale), it expires
 NEVER_WORLDS = {"b7", "b5"}  # b7: SEBI, never promoted; b5: Telugu Deals has its own poster and growth team
 GUARD_CHECKS = {"safe", "length", "short sentences", "plain words", "calm", "hashtags", "honest"}
@@ -550,7 +554,10 @@ _TAPS = {}
 
 
 def taps_ready() -> tuple[bool, str]:
-    """Cards are useful only if their taps come back here: the cards bot must have no webhook (getUpdates gives 409)."""
+    """Cards are useful only if their taps come back here: the cards bot must have no webhook (getUpdates gives 409),
+    unless the bot runs on Telegram Serverless, whose own webhook saves the taps for serverless_updates()."""
+    if os.environ.get("TGCLOUD_TOKEN"):
+        return True, "ready (Telegram Serverless)"
     tok = taps_token()
     if not tok:
         return False, "no bot token for cards"
@@ -574,6 +581,49 @@ def tg(method: str, _token: str | None = None, **params):
     if not out.get("ok", False):
         raise RuntimeError(f"Telegram {method}: {out.get('description', 'not ok')}")
     return out.get("result")
+
+
+def tgcloud_run(module: str, args: dict) -> dict:
+    """Run one serverless/tgcloud module on Telegram's platform, as `npx tgcloud run` does (@tgcloud/cli 0.3.0:
+    POST /app<id>/manage/run with the CLI access token). ctx.initData.user is Akhil, which pullTaps and testCard
+    require. Standard library only, so the GitHub runner needs no Node for the half-hourly cycle."""
+    tok = os.environ.get("TGCLOUD_TOKEN", "")
+    app = tok.split(":", 1)[0]
+    if not re.fullmatch(r"app\d+", app) or tok.count(":") != 1:
+        raise RuntimeError("TGCLOUD_TOKEN missing or not in the app<id>:<secret> form")
+    if not ceo():
+        raise RuntimeError("CEO_CHAT_ID missing")
+    sources = {p.relative_to(TGCLOUD_DIR).with_suffix("").as_posix(): p.read_text(encoding="utf-8")
+               for p in sorted(TGCLOUD_DIR.rglob("*.js"))}
+    out = HTTP("POST", f"{TGCLOUD_API}/{app}/manage/run", headers={"Authorization": f"Bearer {tok}"},
+               body={"module": module, "sources": sources, "args": args,
+                     "ctx": {"initData": {"user": {"id": int(ceo())}}}})
+    if not out.get("ok", False):
+        raise RuntimeError(f"Telegram Serverless {module}: {redact(str(out.get('description', 'not ok')))[:160]}")
+    res = out.get("result") or {}
+    return res.get("result") if isinstance(res, dict) and "result" in res else res
+
+
+def serverless_updates() -> tuple[list[dict], list[str]]:
+    """Taps saved by serverless/tgcloud, turned back into the Update shapes poll() already understands. The
+    serverless code has already answered each tap and marked its card, so these callback queries carry no id."""
+    boss = {"id": int(ceo())}
+    ups, keys = [], []
+    for t in (tgcloud_run("endpoints/pullTaps", {}) or {}).get("taps", []):
+        key = str(t.get("key", ""))
+        if not key.startswith("tap:"):
+            continue
+        keys.append(key)
+        uid = int(key[4:] or 0)
+        if t.get("type") == "tap":
+            msg = {"message_id": t.get("message_id"), "chat": {"id": t.get("chat_id")}}
+            ups.append({"update_id": uid, "callback_query": {"id": None, "from": boss, "data": t.get("data", ""), "message": msg}})
+        elif t.get("type") == "cmd":
+            ups.append({"update_id": uid, "message": {"from": boss, "chat": {"id": boss["id"], "type": "private"}, "text": t.get("text", "")}})
+        elif t.get("type") == "member":
+            ups.append({"update_id": uid, "my_chat_member": {"from": boss, "chat": t.get("chat") or {},
+                                                            "new_chat_member": {"status": t.get("status")}}})
+    return ups, keys
 
 
 def ceo() -> str:
@@ -666,13 +716,17 @@ def poll(st: dict | None = None) -> dict:
     ok, why = taps_ready()
     if not ok:
         return {"skipped": why}
-    try:
-        ups = tg("getUpdates", offset=st["tg_offset"], timeout=0,
-                 allowed_updates=["callback_query", "message", "my_chat_member"]) or []
-    except RuntimeError as e:
-        if "409" in str(e) or "webhook" in str(e).lower():
-            print("Telegram says a webhook is set on this bot, so taps can't be read here. Use a second bot for n8n.")
-        raise
+    serverless, acks = bool(os.environ.get("TGCLOUD_TOKEN")), []
+    if serverless:
+        ups, acks = serverless_updates()
+    else:
+        try:
+            ups = tg("getUpdates", offset=st["tg_offset"], timeout=0,
+                     allowed_updates=["callback_query", "message", "my_chat_member"]) or []
+        except RuntimeError as e:
+            if "409" in str(e) or "webhook" in str(e).lower():
+                print("Telegram says a webhook is set on this bot, so taps can't be read here. Use a second bot for n8n.")
+            raise
     done = {"approved": [], "skipped": [], "redo": [], "leads": [], "ignored": 0, "commands": []}
     for u in ups:
         st["tg_offset"] = max(st["tg_offset"], u["update_id"] + 1)
@@ -700,6 +754,8 @@ def poll(st: dict | None = None) -> dict:
                     lead["status"] = "approved" if parts[1] == "y" else "skipped"
                     done["leads"].append(parts[2])
                     note = "Approved: the reply goes out in the next run" if parts[1] == "y" else "Skipped"
+            if cq.get("id") is None:  # Telegram Serverless already answered this tap and marked its card
+                continue
             try:
                 tg("answerCallbackQuery", callback_query_id=cq["id"], text=note[:190])
                 m = cq.get("message") or {}
@@ -734,6 +790,9 @@ def poll(st: dict | None = None) -> dict:
                 tg("sendMessage", chat_id=boss, text=ship_command(ship))
                 done["commands"].append(ship)
     save(STATE, st)
+    if serverless:  # clear the applied taps only after the state is saved; /status then shows this run's status
+        tgcloud_run("endpoints/pullTaps", {"ack": acks, "status_text": status_text(st)})
+        done["serverless"] = len(acks)
     return done
 
 

@@ -1,0 +1,5 @@
+// Telegram Serverless project for the approve-or-skip cards bot (see README.md).
+// No "static" (no Mini App site) and no "schedules": GitHub Actions still plans, sends cards and posts.
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json"
+}

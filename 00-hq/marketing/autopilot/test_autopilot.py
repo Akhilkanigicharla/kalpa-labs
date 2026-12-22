@@ -27,6 +27,7 @@ class Fake:
     def __init__(self, updates=None, fail=()):
         self.calls, self.updates, self.fail, self.mid = [], list(updates or []), set(fail), 100
         self.webhook, self.member = "", {"status": "member"}
+        self.tgcloud, self.taps = [], []
 
     def __call__(self, method, url, **kw):
         self.calls.append((method, url, kw))
@@ -50,6 +51,14 @@ class Fake:
                 self.mid += 1
                 return {"ok": True, "result": {"message_id": self.mid}}
             return {"ok": True, "result": True}
+        if "cloud.telegram.org" in url:  # Telegram Serverless CLI run API (serverless/tgcloud)
+            self.tgcloud.append(kw["body"])
+            if kw["body"]["module"] == "endpoints/pullTaps":
+                if kw["body"]["args"].get("ack"):
+                    return {"ok": True, "result": {"result": {"taps": [], "cleared": len(kw["body"]["args"]["ack"])}}}
+                taps, self.taps = self.taps, []
+                return {"ok": True, "result": {"result": {"taps": taps}, "log": [], "time": 0.01}}
+            return {"ok": True, "result": {"result": {"sent": 2}}}
         if url.endswith("/media") or url.endswith("/threads"):
             return {"id": "container1"}
         if url.endswith("/media_publish") or url.endswith("/threads_publish"):
@@ -605,6 +614,79 @@ class Outbox(Base):
         self.assertIn("https://kalpalabs.dpdns.org/x/", made[0]["text"])
         self.assertNotIn("LINK_HERE", made[0]["text"])
         self.assertEqual(made[0]["problems"], [], "the filled-in link passes the product-link lint")
+
+
+class Serverless(Base):
+    """The cards bot on Telegram Serverless: taps are answered there at once and pulled here instead of getUpdates."""
+
+    def setUp(self):
+        super().setUp()
+        os.environ["TGCLOUD_TOKEN"] = "app123456:s3cr3t-value-for-tests"
+        os.environ["MARKETING_BOT_TOKEN"] = "999:cards"
+        self.fake.webhook = "https://cloud.telegram.org/hook/app123456"  # the platform's own webhook
+        ap.QUEUE.mkdir(parents=True, exist_ok=True)
+        items = [{"id": f"20261214-tg-{i}", "status": "waiting", "due": "2026-12-14T03:30:00+00:00", "channels": ["telegram"]}
+                 for i in range(3)]
+        (ap.QUEUE / "20261214.json").write_text(json.dumps({"items": items}))
+
+    def test_ready_although_the_platform_holds_the_webhook(self):
+        self.assertEqual(ap.taps_ready(), (True, "ready (Telegram Serverless)"))
+
+    def test_poll_applies_pulled_taps_without_answering_again_then_clears_them(self):
+        self.fake.taps = [
+            {"key": "tap:00000000001001", "type": "tap", "data": "ap:y:20261214-tg-0", "chat_id": int(BOSS), "message_id": 5},
+            {"key": "tap:00000000001002", "type": "tap", "data": "ap:n:20261214-tg-1", "chat_id": int(BOSS), "message_id": 6},
+            {"key": "tap:00000000001003", "type": "cmd", "text": "/pause"},
+            {"key": "bogus", "type": "tap", "data": "ap:y:20261214-tg-2"},
+        ]
+        out = ap.poll()
+        self.assertEqual(out["approved"], ["20261214-tg-0"])
+        self.assertEqual(out["skipped"], ["20261214-tg-1"])
+        self.assertEqual(out["commands"], ["/pause"])
+        self.assertEqual(out["serverless"], 3)
+        self.assertTrue(ap.state()["paused"])
+        items = {i["id"]: i["status"] for i in json.loads((ap.QUEUE / "20261214.json").read_text())["items"]}
+        self.assertEqual(items, {"20261214-tg-0": "approved", "20261214-tg-1": "skipped", "20261214-tg-2": "waiting"})
+        tg = [u.rsplit("/", 1)[-1] for _, u, _ in self.fake.calls if "api.telegram.org" in u]
+        self.assertNotIn("getUpdates", tg)
+        self.assertNotIn("answerCallbackQuery", tg)       # Serverless answered at tap time
+        self.assertNotIn("editMessageReplyMarkup", tg)
+        self.assertIn("sendMessage", tg)                   # the /pause confirmation with the full status
+        ack = self.fake.tgcloud[-1]["args"]
+        self.assertEqual(ack["ack"], ["tap:00000000001001", "tap:00000000001002", "tap:00000000001003"])
+        self.assertIn("PAUSED", ack["status_text"])
+        sent = self.fake.calls[[i for i, c in enumerate(self.fake.calls) if "cloud.telegram.org" in c[1]][0]]
+        self.assertEqual(sent[2]["headers"]["Authorization"], "Bearer app123456:s3cr3t-value-for-tests")
+        self.assertEqual(sent[1], "https://cloud.telegram.org/app123456/manage/run")
+        body = sent[2]["body"]
+        self.assertEqual(body["ctx"], {"initData": {"user": {"id": int(BOSS)}}})
+        self.assertIn("handlers/callback_query", body["sources"])
+        self.assertIn("lib/queue", body["sources"])
+
+    def test_approve_all_and_channel_admin_from_serverless(self):
+        self.fake.taps = [
+            {"key": "tap:00000000002001", "type": "tap", "data": "ap:Y:20261214", "chat_id": int(BOSS), "message_id": 9},
+            {"key": "tap:00000000002002", "type": "member", "status": "administrator",
+             "chat": {"id": -100555, "type": "channel", "title": "Kalpa Labs", "username": "kalpalabs"}},
+        ]
+        out = ap.poll()
+        self.assertEqual(sorted(out["approved"]), ["20261214-tg-0", "20261214-tg-1", "20261214-tg-2"])
+        self.assertIn("-100555", ap.state()["channel_candidates"])
+
+    def test_bad_token_is_refused_before_any_call(self):
+        os.environ["TGCLOUD_TOKEN"] = "not-a-token"
+        with self.assertRaises(RuntimeError):
+            ap.poll()
+        self.assertFalse(any("cloud.telegram.org" in u for _, u, _ in self.fake.calls))
+
+    def test_without_tgcloud_token_nothing_changes(self):
+        del os.environ["TGCLOUD_TOKEN"]
+        self.fake.webhook = ""
+        ap._TAPS.clear()
+        ap.poll()
+        tg = [u.rsplit("/", 1)[-1] for _, u, _ in self.fake.calls if "api.telegram.org" in u]
+        self.assertIn("getUpdates", tg)
+        self.assertFalse(self.fake.tgcloud)
 
 
 class Files(unittest.TestCase):

@@ -1,0 +1,63 @@
+# Trial (22 Dec 2026, Akhil: "Test it on the queue bot"): the approve-or-skip cards bot on Telegram Serverless,
+# on a separate TEST bot only. The live cards bot and promo-autopilot.yml are untouched: they never see TGCLOUD_TEST_TOKEN.
+# Code: 00-hq/marketing/autopilot/serverless/ (README.md has the steps). One secret: TGCLOUD_TEST_TOKEN, the test bot's
+# CLI access token from BotFather (Serverless > CLI Access). No bot token is needed: the bot's own code sends and answers.
+name: Serverless queue bot trial
+on:
+  workflow_dispatch:
+    inputs:
+      step: { description: "wait, deploy, card, pull or webhook", default: "deploy" }
+  pull_request:
+    paths: ["00-hq/marketing/autopilot/serverless/**", ".github/workflows/serverless-queue-test.yml"]
+  push:  # the trial branch runs before any merge: the step to run is the one word in serverless/trial-step.txt
+    branches: [serverless-queue-test]
+    paths: ["00-hq/marketing/autopilot/serverless/trial-step.txt"]
+permissions:
+  contents: read
+concurrency:
+  group: serverless-queue-test
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Offline tests (no network, no secrets)
+        working-directory: 00-hq/marketing/autopilot/serverless
+        run: node --import ./test/register.mjs --test ./test/test_handlers.mjs
+  live:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TEST_TOKEN }}
+      CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+      INPUT_STEP: ${{ github.event.inputs.step }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the step and the secret
+        run: |
+          STEP="${INPUT_STEP:-$(tr -dc 'a-z' < 00-hq/marketing/autopilot/serverless/trial-step.txt)}"
+          echo "STEP=$STEP" >> "$GITHUB_ENV"
+          case "$STEP" in wait) echo "Waiting for the test bot; nothing to run"; exit 0 ;; deploy|card|pull|webhook) ;; *) echo "unknown step"; exit 1 ;; esac
+          [ -n "$TGCLOUD_TOKEN" ] || { echo "TGCLOUD_TEST_TOKEN is not saved yet (README.md, step 3)"; exit 1; }
+      - uses: actions/setup-node@v4
+        if: env.STEP == 'deploy'
+        with: { node-version: "22" }
+      - name: Deploy the bot code to Telegram (pinned CLI 0.3.0)
+        if: env.STEP == 'deploy'
+        working-directory: 00-hq/marketing/autopilot/serverless
+        run: |
+          mkdir -p .tgcloud
+          npx -y @tgcloud/cli@0.3.0 push --force
+          npx -y @tgcloud/cli@0.3.0 webhook
+      - uses: actions/setup-python@v5
+        if: env.STEP != 'deploy' && env.STEP != 'wait'
+        with: { python-version: "3.12" }
+      - name: Run the step
+        if: env.STEP != 'deploy' && env.STEP != 'wait'
+        run: python3 00-hq/marketing/autopilot/serverless/smoke.py "$STEP"

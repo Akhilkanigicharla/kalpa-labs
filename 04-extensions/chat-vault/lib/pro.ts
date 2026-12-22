@@ -64,8 +64,8 @@ export async function restoreFromPayment(paymentId: string, f: Fetch = fetch, no
   if (!PAYMENTS_ON) return { ok: false, message: "Pro isn't on sale yet. Everything free keeps working." };
   let r: Response;
   try { r = await post(f, "/apps/api/restore", { payment_id: pid, unlocks: UNLOCKS }); } catch { return { ok: false, message: "Couldn't reach Kalpa Labs just now. Your vault is safe. Try again in a minute." }; }
-  const j = await r.json().catch(() => ({})) as { unlock?: unknown; error?: string };
-  if (!r.ok || !validUnlockShape(j.unlock)) return { ok: false, message: j.error || "That payment couldn't be confirmed. Write to hustlerlobo29@gmail.com with your payment ID." };
+  const j = await r.json().catch(() => ({})) as { unlock?: unknown; error?: string; message?: string };
+  if (!r.ok || !validUnlockShape(j.unlock)) return { ok: false, message: j.error || j.message || "That payment couldn't be confirmed. Write to hustlerlobo29@gmail.com with your payment ID." };
   return { ok: true, record: { unlock: j.unlock, checkedAt: now, ok: true } };
 }
 

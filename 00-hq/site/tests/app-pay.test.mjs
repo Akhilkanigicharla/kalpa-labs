@@ -39,6 +39,15 @@ test("catalog: prices Akhil approved on 12 Dec; photo offers on sale (abroad wai
   assert.equal(product("__proto__"), null); assert.equal(product("nope"), null);
 });
 
+test("catalog: AI Chat Vault Pro stays off sale until Akhil says go (₹199/mo, ₹1,499/yr, $4.99/mo, $39/yr)", () => {
+  const want = { "chatvault-month-in": [19900, "INR", 30], "chatvault-year-in": [149900, "INR", 365], "chatvault-month-intl": [499, "USD", 30], "chatvault-year-intl": [3900, "USD", 365] };
+  for (const [id, [amount, currency, days]] of Object.entries(want)) {
+    const p = product(id);
+    assert.equal(p.amount, amount); assert.equal(p.currency, currency); assert.equal(p.days, days);
+    assert.equal(p.unlocks, "chatvault"); assert.equal(p.on_sale, false, `${id} must stay off sale`);
+  }
+});
+
 test("order: amount and currency come from the catalog, never from the browser", async () => {
   const f = fakeRzp();
   const r = await createOrder(post({ item: "photo-in", age: "yes", amount: 1 }), { env, fetchImpl: f, ip: ip() });

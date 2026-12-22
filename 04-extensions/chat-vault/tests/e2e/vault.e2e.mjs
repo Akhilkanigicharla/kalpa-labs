@@ -77,19 +77,24 @@ try {
   // 2. saving before consent is refused on the AI page
   const chat = await ctx.newPage(); watch(chat);
   await chat.goto("https://chatgpt.com/c/test-123");
-  await chat.waitForSelector("ai-chat-vault-button", { state: "attached", timeout: 10000 });
-  check(true, "Save button added to the ChatGPT page (own shadow root)");
+  // same message the side panel and the keyboard shortcut send; retried until the page reader has loaded
   const saveHere = () => pg.evaluate(async () => {
     const [t] = await chrome.tabs.query({ url: "https://chatgpt.com/*" });
-    return chrome.tabs.sendMessage(t.id, { type: "save-here" });
+    for (let i = 0; i < 40; i++) {
+      try { return await chrome.tabs.sendMessage(t.id, { type: "save-here" }); } catch { await new Promise((r) => setTimeout(r, 250)); }
+    }
+    return null;
   });
-  await saveHere();
+  check((await saveHere())?.done === true, "page reader answers on the ChatGPT page");
+  check((await chat.locator("ai-chat-vault-button").count()) === 0, "no Save button on the AI page before consent");
   check((await pg.evaluate(async () => (await chrome.storage.local.get("consent")).consent)) !== true, "nothing saved without consent");
 
   // 3. consent, then save (same path as the button, shortcut and side panel)
   await pg.getByLabel(/I understand/).check();
   await start.click();
   await pg.waitForURL(/#search/);
+  await chat.waitForSelector("ai-chat-vault-button", { state: "attached", timeout: 10000 });
+  check(true, "Save button appears on the ChatGPT page once the person said yes");
   await saveHere();
   await chat.screenshot({ path: `${out}/02-chatgpt-page-saved-1280.png` });
 

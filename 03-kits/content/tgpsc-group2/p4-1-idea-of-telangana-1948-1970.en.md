@@ -105,7 +105,7 @@ What made Telangana a distinct cultural unit:
 ### Why the States Reorganisation Commission (SRC) was formed
 
 - **Andhra State** was formed on **1 October 1953**, after Potti Sriramulu's death in his fast (December 1952), out of the Telugu districts of Madras State.
-- Demands for linguistic states rose across India. The Centre announced a commission on **22 December 1953**.
+- Demands for linguistic states rose across India. Prime Minister Nehru announced the commission in Parliament on **22 December 1953**, and a Home Ministry resolution set it up later that month (question papers and keys usually give **29 December 1953** as the date it was constituted). If a question says "announced", pick 22 Dec; if it says "constituted" or "appointed", pick 29 Dec.
 - **SRC members:** **Fazal Ali** (Chairman), **K.M. Panikkar**, **H.N. Kunzru**.
 
 ### What the SRC said about Telangana
@@ -253,7 +253,7 @@ Announced by **Prime Minister Indira Gandhi** in Parliament on **11 April 1969**
 | 1952 | 26 Jul | Mulki agitation begins in Warangal |
 | 1952 | 3–4 Sept | City College firing |
 | 1953 | 1 Oct | Andhra State formed; Khammam district formed |
-| 1953 | 22 Dec | SRC announced (Fazal Ali, Panikkar, Kunzru) |
+| 1953 | 22 Dec / 29 Dec | SRC announced in Parliament / constituted by resolution (Fazal Ali, Panikkar, Kunzru) |
 | 1955 | 30 Sept | SRC report: Telangana separate "for the present" |
 | 1956 | 20 Feb | Gentlemen's Agreement, Delhi |
 | 1956 | 1 Nov | Andhra Pradesh formed; N. Sanjiva Reddy CM |

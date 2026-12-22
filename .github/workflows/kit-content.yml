@@ -1,0 +1,36 @@
+name: kit-content
+# Study chapters (03-kits/content): a free model (Gemini, free key) writes the Telugu version of each English chapter and
+# commits it back to the same fix/kit-* branch. Chapters are drafts until Akhil says yes; nothing here deploys.
+on:
+  workflow_dispatch: {}
+  push:
+    branches: ["fix/kit-*"]
+    paths: ["03-kits/content/**/*.en.md", "03-kits/content/translate_te.py"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: kit-content-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  telugu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml
+      - name: Telugu version (free model)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: python3 03-kits/content/translate_te.py
+      - name: Commit Telugu files to this branch
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git add 03-kits/content
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name="kalpa-content-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "b3 content: Telugu version by free model"
+          git push

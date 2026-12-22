@@ -9,12 +9,12 @@ Results go to results/<model>-<unit>.json (uploaded as a workflow artifact). Sta
 
     GEMINI_API_KEY=... GROQ_API_KEY=... python3 03-kits/research/factcheck/free_model_check.py [--units g2,ssc] [--batch 10]
 """
-import argparse, json, os, pathlib, re, sys, time, urllib.error, urllib.request
+import argparse, datetime, json, os, pathlib, re, sys, time, urllib.error, urllib.request
 
 HERE = pathlib.Path(__file__).resolve().parent
 GEMINI_MODELS = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-2.5-flash"]
 GROQ_MODEL = "qwen/qwen3.8-27b"
-TODAY = "12 December 2026"
+TODAY = datetime.date.today().strftime("%d %B %Y")  # was fixed "12 December 2026"
 
 PROMPT = """You are a strict fact checker for paid study material sold to Indian exam students. Today is {today}.
 Check every claim below. A claim may hold several facts (dates, numbers, names, places, formulas, exam rules, tax rules):
@@ -110,6 +110,9 @@ def main():
                         g["model"] = model; g["grounding"] = web[:8]
                     res += got
                 print(f"{name} {f.stem} {i}-{i + len(part)}: {'ok' if got else 'no answer'}")
+                for g in got or []:  # non-OK verdicts in the log too: artifact download is blocked from some sandboxes
+                    if g.get("verdict") != "OK":
+                        print(f"  {g.get('verdict')} {g.get('id')}: {g.get('problem', '')} | fix: {g.get('fix', '')} | {', '.join(g.get('sources', [])[:3])}")
                 time.sleep(8 if name == "gemini" else 15)
             (out / f"{name}-{f.stem}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
 

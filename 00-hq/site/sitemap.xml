@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kalpalabs.dpdns.org/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kalpalabs.dpdns.org/privacy</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/privacy</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/reviews-policy</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/tgpsc-group2/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/tgpsc-group3/</loc><lastmod>2026-12-17</lastmod></url>
@@ -27,4 +28,10 @@
   <url><loc>https://kalpalabs.dpdns.org/refunds</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/shipping</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/cookies</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/privacy</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/terms</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/privacy-ro</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

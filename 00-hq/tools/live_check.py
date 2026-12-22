@@ -15,7 +15,7 @@ import urllib.request
 SITES = {  # world -> live URL (keep in step with 00-hq/LINKS.md)
     "hq": "https://kalpalabs.dpdns.org",
     "b1 BotBhai": "https://kalpa-botbhai.netlify.app",
-    "b4 Tab Lifeboat": "https://akhilkanigicharla.github.io/kalpa-labs",
+    "b4 Tab Lifeboat": "https://kalpalabs.dpdns.org/tab-lifeboat",
 }
 HEADERS = ["strict-transport-security", "x-content-type-options", "referrer-policy", "content-security-policy"]
 PROBES = ["/.env", "/.git/config", "/secrets.txt"]

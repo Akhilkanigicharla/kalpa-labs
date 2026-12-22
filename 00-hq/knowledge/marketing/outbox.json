@@ -1,0 +1,102 @@
+{
+ "posts": [
+  {
+   "id": "M-b8-map-story-launch-en1",
+   "campaign": "M-b8-map-story-launch",
+   "product": "b8-map-story",
+   "world": "b8",
+   "kind": "product",
+   "lang": "en",
+   "channels": [
+    "telegram"
+   ],
+   "text": "Your map video stays silent; add your own voice.\n1. Meet Map Story for animated map videos on reels and YouTube.\n2. Add the skill to Claude to make as many as you like.\n3. Or let us make your video from a short brief.\nClaude is a trademark of Anthropic.\nLINK_HERE\n#MapStory #KalpaLabs #Reels",
+   "score": 0.8887,
+   "scorer": "hook_model",
+   "legal": "L-M-b8-map-story-launch-pack-r3",
+   "cleared": "2026-12-22"
+  },
+  {
+   "id": "M-b8-map-story-launch-en2",
+   "campaign": "M-b8-map-story-launch",
+   "product": "b8-map-story",
+   "world": "b8",
+   "kind": "product",
+   "lang": "en",
+   "channels": [
+    "telegram"
+   ],
+   "text": "Most map tools need a computer install first.\n1. Map Story runs directly inside the Claude app with no install.\n2. Choose English, Telugu, or Hindi subtitles for your map.\n3. Get your video ready in a few hours, at most 24 hours.\nClaude is a trademark of Anthropic.\nLINK_HERE\n#MapStory #YouTube #Explainer",
+   "score": 0.8502,
+   "scorer": "hook_model",
+   "legal": "L-M-b8-map-story-launch-pack-r3",
+   "cleared": "2026-12-22"
+  },
+  {
+   "id": "M-b8-map-story-launch-en3",
+   "campaign": "M-b8-map-story-launch",
+   "product": "b8-map-story",
+   "world": "b8",
+   "kind": "product",
+   "lang": "en",
+   "channels": [
+    "telegram"
+   ],
+   "text": "Start with English; add Telugu or Hindi.\n1. See the camera glide over an old-style atlas with custom routes.\n2. Use a paid Claude plan with code execution turned on.\n3. Share your finished MP4 on reels or YouTube without hassle.\nClaude is a trademark of Anthropic.\nLINK_HERE\n#MapStory #VideoMaker #Telugu",
+   "score": 0.7185,
+   "scorer": "hook_model",
+   "legal": "L-M-b8-map-story-launch-pack-r3",
+   "cleared": "2026-12-22"
+  }
+ ],
+ "held": [
+  {
+   "id": "M-b8-map-story-launch-te1",
+   "campaign": "M-b8-map-story-launch",
+   "why": [
+    "queue: hook: the first line must be one short line (16 words or fewer) that names the reader's problem"
+   ],
+   "on": "2026-12-22"
+  },
+  {
+   "id": "M-b8-map-story-launch-te2",
+   "campaign": "M-b8-map-story-launch",
+   "why": [
+    "queue: hook: the first line must be one short line (16 words or fewer) that names the reader's problem"
+   ],
+   "on": "2026-12-22"
+  },
+  {
+   "id": "M-b8-map-story-launch-te3",
+   "campaign": "M-b8-map-story-launch",
+   "why": [
+    "queue: hook: the first line must be one short line (16 words or fewer) that names the reader's problem"
+   ],
+   "on": "2026-12-22"
+  },
+  {
+   "id": "M-b8-map-story-launch-hi1",
+   "campaign": "M-b8-map-story-launch",
+   "why": [
+    "queue: hook: the first line must be one short line (16 words or fewer) that names the reader's problem"
+   ],
+   "on": "2026-12-22"
+  },
+  {
+   "id": "M-b8-map-story-launch-hi2",
+   "campaign": "M-b8-map-story-launch",
+   "why": [
+    "queue: hook: the first line must be one short line (16 words or fewer) that names the reader's problem"
+   ],
+   "on": "2026-12-22"
+  },
+  {
+   "id": "M-b8-map-story-launch-hi3",
+   "campaign": "M-b8-map-story-launch",
+   "why": [
+    "queue: hook: the first line must be one short line (16 words or fewer) that names the reader's problem"
+   ],
+   "on": "2026-12-22"
+  }
+ ]
+}

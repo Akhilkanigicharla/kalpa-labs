@@ -48,7 +48,7 @@
   ],
   "status": "todo",
   "created": "2026-11-06T18:40:00Z",
-  "updated": "2026-12-22T18:20:07Z",
+  "updated": "2026-12-22T19:00:08Z",
   "output": "00-hq/knowledge/K034.md",
   "editor_fix": 1,
   "last_error": "no model answered"
@@ -633,5 +633,24 @@
   "reviewed": "2026-12-22T16:53:10Z",
   "review_note": "free editor (openai/gpt-oss-120b): The second improvement (X-ray Intake Form) is off‑task and not a customer‑visible enhancement for the 06‑finops app.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b6-seo-20261223",
+  "world": "b6",
+  "priority": "P1",
+  "owner": "Sutra",
+  "title": "SEO page draft for AI FinOps + guardrails: next 'todo' row in the content plan",
+  "details": "Open CONTENT-PLAN.md, section b6. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/design/SEO-CHECKS.md",
+   "06-finops/README.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "seo",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-22T19:01:53Z",
+  "last_error": "no model answered"
  }
 ]

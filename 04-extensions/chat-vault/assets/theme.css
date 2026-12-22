@@ -25,3 +25,4 @@ h2{font-size:1.15rem}
 .card{box-shadow:var(--shadow)}
 [hidden]{display:none!important}
 mark,mark.hl{background:color-mix(in srgb,var(--gold) 38%,transparent);color:inherit;border-radius:3px;padding:0 2px}
+@media (pointer:coarse),(max-width:600px){.copy{min-height:44px;min-width:56px}}

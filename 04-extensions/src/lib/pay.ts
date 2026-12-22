@@ -34,6 +34,9 @@ export const UNLOCKS = [
   "Auto-archive tabs you haven't used for a day, saved first so nothing is lost",
   "A backup file every day, saved by itself to Downloads/Tab Lifeboat",
   "Close duplicate tabs and tabs you haven't opened for a week, with an undo",
+  "Share up to 100 tabs in one link (Free shares 20)",
+  "Up to 20 tab groups that open on a schedule (Free has 1)",
+  "Focus timer: give a tab group 25 minutes, then it's saved and closed",
 ] as const;
 /** v2.6: Drive lines only where Google Drive backup can actually be turned on (no OAuth client yet = not promised). */
 export const unlocksFor = (driveReady: boolean): string[] => UNLOCKS.filter((u) => driveReady || !/Drive/.test(u));
@@ -72,4 +75,18 @@ export function refreshDue(lic: Pick<Licence, "exp"> | null | undefined, lastChe
   if (lic.exp === null) return lastCheck === null || now - lastCheck >= 7 * D;
   if (now > lic.exp + 30 * D) return false;
   return now >= lic.exp - 2 * D || lastCheck === null || now - lastCheck >= 7 * D;   // near renewal, or weekly so a refund ends a monthly plan too
+}
+
+/** v2.7: what the share and invite pages on our site may ask (manifest externally_connectable). Only from PAY_ORIGINS and
+ *  only from pages under /tab-lifeboat/; a share link only as "v1." + base64url under 60,000 characters; a code only as
+ *  8 letters and digits. Returns the checked request, or null (then the licence check below still runs). */
+export function externalShare(origin: string | undefined, url: string | undefined, m: unknown): { type: "ping" | "share-open" | "invite"; value: string } | null {
+  if (!origin || !PAY_ORIGINS.includes(origin)) return null;
+  try { if (!url || !new URL(url).pathname.startsWith("/tab-lifeboat/")) return null; } catch { return null; }
+  if (!m || typeof m !== "object" || Array.isArray(m)) return null;
+  const o = m as Record<string, unknown>;
+  if (o.type === "ping") return { type: "ping", value: "" };
+  if (o.type === "share-open" && typeof o.link === "string" && o.link.length <= 60_003 && /^v1\.[A-Za-z0-9_-]+$/.test(o.link)) return { type: "share-open", value: o.link };
+  if (o.type === "invite" && typeof o.code === "string" && /^[A-HJ-NP-Z2-9]{8}$/.test(o.code)) return { type: "invite", value: o.code };
+  return null;
 }

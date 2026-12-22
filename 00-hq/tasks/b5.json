@@ -522,7 +522,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 05-deals (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "05-deals/design/eng-check.md",
    "05-deals/README.md"
@@ -540,7 +540,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-security-20261218.md"
+  "output": "00-hq/knowledge/R-b5-security-20261218.md",
+  "reviewed": "2026-12-22T19:06:40Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents a \"Load-balancing\" row and specific technical details (Redis, S3, Cloudflare) that are not present in the provided repo files, violating the rule to only list items backed by the eng-check.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-seo-20261218",
@@ -611,25 +614,29 @@
   "owner": "Sutra",
   "playbook": "marketing-growth-hacker",
   "title": "Why no sale yet: Telugu deals channel (affiliate)",
-  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The draft includes invented details not present in the repository files, so it is not fully grounded in the provided data.",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "00-hq/MONEY-LOOP.md"
   ],
   "created": "2026-12-19T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-19T08:56:35Z",
+  "updated": "2026-12-22T19:34:39Z",
   "kind": "indic",
   "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/CEO-b5-20261219-1.md"
+  "output": "00-hq/knowledge/CEO-b5-20261219-1.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-22T19:40:02Z",
+  "review_note": "free editor dropped (gemini-3.5-flash-lite): The draft includes invented details and ungrounded visitor numbers that violate repository rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261220",
@@ -669,7 +676,7 @@
   "playbook": "marketing-growth-hacker",
   "title": "Why no sale yet: Telugu deals channel (affiliate)",
   "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "status": "done",
   "read": [
    "05-deals/README.md",
    "00-hq/MONEY-LOOP.md"
@@ -687,7 +694,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/CEO-b5-20261220-1.md"
+  "output": "00-hq/knowledge/CEO-b5-20261220-1.md",
+  "reviewed": "2026-12-22T19:06:40Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly follows repo facts, marks unverified items, and lists five clear reasons grounded in the files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261221",
@@ -794,7 +804,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-22T19:01:09Z",
+  "updated": "2026-12-22T19:58:23Z",
   "last_error": "no model answered"
  }
 ]

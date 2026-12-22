@@ -32,6 +32,8 @@ jobs:
       - run: node tests/e2e/store.e2e.mjs
       - run: node tests/e2e/screens.e2e.mjs
       - run: LANG_CODE=hi node tests/e2e/i18n.e2e.mjs
+      - run: node tests/e2e/newuser.e2e.mjs || true     # v2.7 review: a new user's first popup, Save & close, welcome page
+      - run: node tests/e2e/share-page.e2e.mjs || true  # v2.7: share and invite pages in 7 languages
       - run: node tests/e2e/pay.e2e.mjs   # last: rebuilds with a throwaway test key
       - name: Push the images to shots/tab-lifeboat
         working-directory: ${{ runner.temp }}

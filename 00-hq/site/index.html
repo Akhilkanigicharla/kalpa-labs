@@ -1,564 +1,122 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Kalpa Labs · AI helpers for Indian small businesses</title>
-<meta name="description" content="Kalpa Labs, Hyderabad: an AI helper that answers your customers in Telugu, Hindi and English and books slots. Free 14-day pilot for gyms, salons, real estate.">
-<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: dark)"><!-- cream on every phone (data-theme=light, 31 Oct), so the address bar matches -->
-<meta property="og:title" content="Kalpa Labs · AI helpers for Indian small businesses">
-<meta property="og:description" content="BotBhai answers your customers in 5 languages, books slots and site visits, and reminds them. For gyms, salons and real estate agents.">
+<title>Kalpa Labs: small software that does the work for you</title>
+<meta name="description" content="Focused products from Kalpa Labs: an AI assistant for your customers, animated map videos, a Chrome tab saver and exam study kits.">
+<meta name="theme-color" content="#FAFAF8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0D0B" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://kalpalabs.dpdns.org/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="canonical" href="https://kalpalabs.dpdns.org/">
+<meta property="og:title" content="Kalpa Labs: small software that does the work for you">
+<meta property="og:description" content="AI customer replies, animated map videos, a Chrome tab saver and exam study kits.">
+<meta property="og:image" content="https://kalpalabs.dpdns.org/og.png">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://kalpalabs.dpdns.org/">
-<meta property="og:site_name" content="Kalpa Labs">
-<meta property="og:locale" content="en_IN">
-<meta property="og:image" content="https://kalpalabs.dpdns.org/og.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Kalpa Labs: replies in Telugu, Hindi or English, even at 11 PM.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://kalpalabs.dpdns.org/og.png">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://kalpalabs.dpdns.org/#org", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/", "logo": "https://kalpalabs.dpdns.org/og.png", "description": "AI helpers for Indian small businesses: website and Telegram chat assistants that reply in Telugu, Hindi and English, with WhatsApp next.", "address": {"@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN"}, "areaServed": "Worldwide", "knowsLanguage": ["en", "te", "hi"]}, {"@type": "WebSite", "@id": "https://kalpalabs.dpdns.org/#site", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/", "inLanguage": ["en", "te"], "publisher": {"@id": "https://kalpalabs.dpdns.org/#org"}}]}</script>
-<link rel="preload" href="fonts/rozha-one-latin-400-normal.woff" as="font" type="font/woff" crossorigin>
-<link rel="preload" href="fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/anek-latin-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
-<style>
-@font-face{font-family:"Rozha One";src:url(fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:optional}@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 600;font-display:optional}
-@font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:optional}
-@font-face{font-family:"Anek Telugu";src:url(fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
-@font-face{font-family:"Anek Telugu";src:url(fonts/anek-telugu-telugu-700-normal.woff) format("woff");font-weight:700;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
-/* Kalpavruksha tokens (00-hq/design/tokens.css) */
-:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--soft:#E9E3D3;--accent:#2F6A3A;--accent-fg:#fff;--madder:#8A4A28;--gold:#C38E12;--ok:#2C7A43;--warn:#A06400;--hero:#1D3A25;--hero-fg:#F4EEDC;--hero-mute:#BFCDAE;
- --leaf:#5E9E4C; --bark:#6B4226; --l0:#66655A;--l1:#8A4A28;--l2:#2F6F78;--l3:#3B7A3A;--l4:#7A3F5E;--l5:#9C700E;--l6:#A8324F;--l7:#4A5590;
- --f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;
- --r-s:8px;--r-m:12px;--r-l:18px;--shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 14px 30px -18px color-mix(in srgb,var(--accent) 55%,transparent);
- --wa:#08704a;--wa-bg:#e7ddd3;--bubble-in:#ffffff;--bubble-out:#d9fdd3;--bubble-fg:#111b21;--sky:#FFFDF7;--bird:#2A3326;--on-color:#FCFAF4;--gold-ink:#241A04;--phone:#1E2A1F;--phone-rim:#3B4A3C;--shade:#000;--typing:#8696a0;--live:#7CFC9A;--wa-ink:#08704a;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--madder:#D98B5F;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--hero:#17301F;
- --leaf:#8FCB8C; --bark:#C08A5E; --l0:#B4B3A4;--l1:#D98B5F;--l2:#6FC2CB;--l3:#6FD08F;--l4:#D59AB9;--l5:#E8B64A;--l6:#FF7F9E;--l7:#9DA8E6;--wa-bg:#0b141a;--bubble-in:#202c33;--bubble-out:#005c4b;--bubble-fg:#e9edef;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--madder:#D98B5F;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--hero:#17301F;
- --leaf:#8FCB8C; --bark:#C08A5E; --l0:#B4B3A4;--l1:#D98B5F;--l2:#6FC2CB;--l3:#6FD08F;--l4:#D59AB9;--l5:#E8B64A;--l6:#FF7F9E;--l7:#9DA8E6;--wa-bg:#0b141a;--bubble-in:#202c33;--bubble-out:#005c4b;--bubble-fg:#e9edef;color-scheme:dark}
-*{box-sizing:border-box}
-html{overflow-x:clip;-webkit-text-size-adjust:100%}
-@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}.chat{scroll-behavior:smooth}}
-body{margin:0;overflow-x:clip;background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--f-body);
- background-image:linear-gradient(var(--sky),color-mix(in srgb,var(--sky) 70%,var(--bg)) 270px,color-mix(in srgb,var(--sky) 35%,var(--bg)) 540px,color-mix(in srgb,var(--sky) 10%,var(--bg)) 765px,var(--bg) 900px);background-repeat:no-repeat}
-a{color:var(--accent)}
-img,svg{max-width:100%}
-.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left));padding-right:max(20px,env(safe-area-inset-right))}
-h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
-[lang=te] h1,[lang=te] h2,[lang=te] h3,.te h1,.te h2,.te h3{font-family:var(--f-body);font-weight:700}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:48px;padding:0 24px;border-radius:999px;border:0;font:600 16px var(--f-body);white-space:nowrap;cursor:pointer;text-decoration:none;transition:transform .15s cubic-bezier(.2,.8,.2,1),box-shadow .15s cubic-bezier(.2,.8,.2,1),background-color .15s}
-.btn:active{transform:scale(.97)}
-.btn-gold{background:var(--gold);color:var(--gold-ink);box-shadow:0 8px 20px -8px color-mix(in srgb,var(--gold) 70%,transparent)}
-.btn-ghost{background:transparent;color:inherit;border:1.5px solid currentColor}
-.btn-acc{background:var(--accent);color:var(--accent-fg);box-shadow:0 1px 0 color-mix(in srgb,var(--hero) 30%,transparent),0 8px 18px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
-@media (hover:hover){.btn-acc:hover{background:color-mix(in srgb,var(--accent) 88%,var(--hero))}.btn-gold:hover{background:color-mix(in srgb,var(--gold) 90%,var(--bark))}}
-/* pro pass 18 Dec: the one secondary action of a block is a quiet text link with a chevron, never a second pill */
-.link-more{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--accent);font:600 16px var(--f-body);text-decoration:none}
-.link-more::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg);margin-left:2px;transition:transform .15s cubic-bezier(.2,.8,.2,1)}
-@media (hover:hover){.link-more:hover{text-decoration:underline;text-underline-offset:4px}.link-more:hover::after{transform:translateX(2px) rotate(45deg)}}
-:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
-/* header */
-header.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--rule)}
-header.top .wrap{display:flex;align-items:center;gap:1rem;min-height:64px}
-.brand{display:flex;align-items:center;min-height:44px;gap:8px;text-decoration:none;color:var(--fg);font:400 22px var(--f-display);white-space:nowrap}
-.brand svg{width:34px;height:34px}
-nav.links{display:flex;gap:1.25rem;margin-left:auto}
-nav.links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px}
-nav.links a:hover{color:var(--fg)}
-.lang{display:flex;border:1px solid var(--rule);border-radius:999px;padding:4px;background:var(--panel)}
-.lang button{border:0;background:transparent;color:var(--muted);font:600 14px var(--f-body);min-height:44px;min-width:44px;padding:0 .75rem;border-radius:999px;cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--hero);color:var(--hero-fg)}
-/* A302: the 170 KB Anek Telugu files load only after a switch to Telugu (they sat in the LCP chain). The one Telugu word on the English page uses a 2 KB subset holding only its own letters, so it never falls back to a phone or desktop font that can't join Telugu letters (22 Dec 2026 font pass) */
-@font-face{font-family:"Anek Telugu Label";src:url(fonts/anek-telugu-label-700.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0C00-0C7F}
-html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Telugu Label","Anek Latin",ui-sans-serif,system-ui,sans-serif}
-.snd{flex:none;width:44px;height:44px;margin-left:8px;border:1px solid var(--rule);border-radius:50%;background:var(--panel);color:var(--muted);display:grid;place-items:center;cursor:pointer}
-.snd svg{width:20px;height:20px}.snd .w{display:none}.snd[aria-pressed=true]{background:var(--hero);color:var(--hero-fg);border-color:var(--hero)}.snd[aria-pressed=true] .w{display:inline}.snd[aria-pressed=true] .x{display:none}
-@media (max-width:860px){nav.links{display:none}.lang{margin-left:auto}header .btn-cta{display:none}}
-@media (max-width:420px){header.top .wrap{gap:8px}.brand{font-size:20px;gap:6px}.brand svg{width:30px;height:30px}.lang{padding:2px}.lang button{padding:0 10px}.snd{margin-left:0}}
-/* hero */
-.hero{background:radial-gradient(60% 70% at 80% 55%,color-mix(in srgb,var(--leaf) 12%,transparent),color-mix(in srgb,var(--leaf) 8%,transparent) 22%,color-mix(in srgb,var(--leaf) 4%,transparent) 44%,color-mix(in srgb,var(--leaf) 1%,transparent) 58%,transparent 70%),var(--panel);color:var(--fg);position:relative;overflow:hidden;border-bottom:1px solid var(--rule)}
-.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;padding-block:clamp(32px,5vw,72px);position:relative;z-index:1}
-@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;gap:24px}}
-.hero h1{font-size:clamp(2.25rem,5.6vw,3.75rem);line-height:1.12;margin:0 0 16px;max-width:15ch}
-.hero h1 em{font-style:normal;color:var(--accent);background:linear-gradient(var(--gold),var(--gold)) 0 96%/100% .08em no-repeat}
-.hero p.lead{font-size:18px;line-height:1.5;color:var(--muted);max-width:40ch;margin:0 0 24px}
-.hero .ctas{display:flex;gap:8px 24px;flex-wrap:wrap;align-items:center}
-.trust{display:flex;flex-wrap:wrap;gap:4px 20px;margin:20px 0 0;padding:0;list-style:none;color:var(--muted);font-size:14px;line-height:1.4}
-.trust li{display:flex;align-items:center;gap:8px;white-space:nowrap}
-.trust svg{flex:none;width:18px;height:18px;color:var(--accent)}
-/* the living Kalpa tree */
-:root{--tl1:#2F6A3A;--tl2:#3B7A3A;--tl3:#5E9E4C;--tl4:#7DB462;--tl5:#4E8B3F}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--tl1:#24502C;--tl2:#2F6A3A;--tl3:#46803F;--tl4:#62A055;--tl5:#386F36}}
-:root[data-theme=dark]{--tl1:#24502C;--tl2:#2F6A3A;--tl3:#46803F;--tl4:#62A055;--tl5:#386F36}
-.treebox{position:relative;width:min(520px,100%);margin-inline:auto}
-/* pro pass 18 Dec: on a phone the tree is art, not the page: at most ~40% of the first screen (300 px of 844) */
-@media (max-width:900px){.treebox{width:min(300px,78vw)}}
-#wind{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:15}
-#tree{display:block;cursor:grab;touch-action:manipulation;width:100%;height:auto;overflow:visible;-webkit-tap-highlight-color:transparent}
-#tree .trunk{fill:url(#barkG)}
-#tree .perch{cursor:pointer;transition:opacity .2s cubic-bezier(0.23,1,0.32,1),transform .2s cubic-bezier(0.23,1,0.32,1)}#tree .perch.away{opacity:0;transform:translateY(-6px);pointer-events:none}#tree .perch .bd{fill:var(--bird)}#tree .perch .bk{fill:var(--gold)}#tree .perch .ey{fill:var(--panel)}#tree .perch .hd{transform-box:fill-box;transform-origin:30% 90%}
-@media (prefers-reduced-motion:no-preference){#tree .perch .hd{animation:peck 4.2s ease-in-out var(--pd,0s) infinite}@keyframes peck{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-14deg)}84%{transform:rotate(6deg)}}}#tree .root{fill:none;stroke:var(--bark);stroke-linecap:round}
-#tree .walker{transition:opacity .6s}.grow #tree .walker,#tree.grow .walker{opacity:0}#tree.grown .walker{opacity:1}
-#tree .br{fill:none;stroke:var(--bark);stroke-linecap:round}
-#tree .ground{fill:color-mix(in srgb,var(--leaf) 26%,transparent)}
-#tree .grass{fill:none;stroke:var(--leaf);stroke-width:2.4;stroke-linecap:round}
-#tree .blob{opacity:.9;transform-box:fill-box;transform-origin:50% 50%}
-#tree .lf{transform-box:fill-box;transform-origin:0 50%}
-#tree .fruit{cursor:pointer;outline:none}
-#tree .fb{transform-box:fill-box;transform-origin:50% 50%;transition:transform .2s}
-#tree .fruit:hover .fb,#tree .fruit:focus-visible .fb,#tree .fruit.on .fb{transform:scale(1.18)}
-#tree .fruit:focus-visible .ring{stroke:var(--gold);stroke-width:5}
-#tree .halo{fill:var(--gold);opacity:.22;transform-box:fill-box;transform-origin:50% 50%}
-#tree .flabel{font:700 17px var(--f-body);fill:var(--fg);paint-order:stroke;stroke:var(--panel);stroke-width:5px;stroke-linejoin:round;text-anchor:middle;pointer-events:none}
-@media (max-width:700px){#tree .flabel{display:none}}
-/* Kalamkari look: hand-drawn ink outlines, veined leaves, medallion fruits, lotus pond, peacocks, arch */
-:root{--ink:#3A2416;--pond:#2F6F78}
-:root[data-theme=dark]{--ink:#E2CFA6;--pond:#2F6F78}
-#tree .lf{stroke:var(--ink);stroke-width:.9;stroke-opacity:.75;stroke-linejoin:round}
-#tree .vein{fill:none;stroke:var(--ink);stroke-width:.7;stroke-opacity:.55;stroke-linecap:round;pointer-events:none}
-#tree .blob{stroke:var(--ink);stroke-width:1.6;stroke-opacity:.35}
-#tree .guide{fill:none;stroke:none}
-:root[data-theme=dark] #tree{--bark:color-mix(in srgb,#C08A5E 72%,#000)} /* deeper wood at night, same token */
-.bub:not(.on){transition-duration:.12s}
-#tree .limb-s{fill:url(#limbG);stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}
-#tree .limb-lit{fill:none;stroke:color-mix(in srgb,var(--gold) 55%,#fff);stroke-width:1.6;stroke-linecap:round;opacity:.35}
-#tree .blos ellipse{fill:#FFF8E7;stroke:var(--ink);stroke-width:.5}#tree .blos .hb{fill:var(--gold)}
-#tree .bead{fill:var(--gold);stroke:var(--ink);stroke-width:.6}#tree .bell{fill:var(--gold);stroke:var(--ink);stroke-width:.8}
-#tree .trunk{stroke:var(--ink);stroke-width:2.2;stroke-linejoin:round}
-#tree .bark-mark{fill:none;stroke:var(--ink);stroke-width:1.4;stroke-opacity:.45;stroke-linecap:round}
-#tree .dots{fill:none;stroke:var(--gold);stroke-width:2.6;stroke-linecap:round;stroke-dasharray:.1 6}
-#tree .petal{fill:var(--panel);stroke:var(--ink);stroke-width:.8}
-#tree .pond{fill:color-mix(in srgb,var(--pond) 55%,var(--bg));stroke:var(--ink);stroke-width:1.6}
-#tree .wave{fill:none;stroke:color-mix(in srgb,var(--panel) 70%,transparent);stroke-width:1.4;stroke-linecap:round}
-#tree .lotus{fill:color-mix(in srgb,var(--l6) 55%,var(--panel));stroke:var(--ink);stroke-width:1}
-#tree .pad{fill:var(--tl3);stroke:var(--ink);stroke-width:1}
-#tree .pea .bd{fill:#1F5B6E;stroke:var(--ink);stroke-width:1.2}
-#tree .pea .tl{fill:var(--tl2);stroke:var(--ink);stroke-width:1}
-#tree .pea .eye{fill:var(--gold);stroke:#1F5B6E;stroke-width:1.6}
-#tree .pea .bk{fill:var(--gold)}
-@media (prefers-reduced-motion:no-preference){
- .grow .trunk{transform-box:fill-box;transform-origin:50% 100%;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
- .grow .root{stroke-dasharray:200;stroke-dashoffset:200;animation:draw .9s ease-out .1s forwards}
- @keyframes rise{from{transform:scaleY(0)}}
- .grow .br{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1s ease-out .2s forwards}
- .grow .blob{animation:leafin .7s cubic-bezier(.2,.8,.3,1.2) both}
- .leafset{transform-box:fill-box;transform-origin:50% 50%}.grow .leafset{animation:leafin .5s cubic-bezier(.2,.8,.3,1.4) both}.grow .leafset .blos{animation:none}
- .grow .limbs{animation:ripen .7s ease-out both}
- .grow .blos{animation:leafin .6s cubic-bezier(.2,.8,.3,1.4) both}.blos{transform-box:fill-box;transform-origin:50% 50%}
- .grow .fruit{animation:ripen .5s ease-out both}
- #tree .halo{animation:halo 2.6s ease-in-out infinite}
- @keyframes draw{to{stroke-dashoffset:0}}
- @keyframes leafin{from{transform:scale(0)}}
- @keyframes ripen{from{opacity:0;transform:translateY(-6px)}}
- @keyframes halo{0%,100%{transform:scale(.8);opacity:.12}50%{transform:scale(1.25);opacity:.3}}}
-.bub{position:absolute;left:0;top:0;max-width:210px;width:max-content;background:var(--panel);color:var(--fg);border:1px solid var(--rule);border-radius:12px;padding:.5rem .75rem;font-size:13.5px;line-height:1.3;box-shadow:var(--shadow);opacity:0;transition:opacity .35s;pointer-events:none;z-index:3}
-.bub.on{opacity:1}.bub b{color:var(--accent);margin-right:.25rem}
-.bub::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:10px;background:var(--panel);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);transform:translateX(-50%) rotate(45deg)}
-.tip{position:absolute;z-index:4;width:min(290px,92%);background:var(--panel);border:1px solid var(--rule);border-top:5px solid var(--c);border-radius:var(--r-m);box-shadow:var(--shadow);padding:12px 16px;display:grid;gap:.5rem}
-.tip[hidden],.btn[hidden]{display:none}.tip .tipname{font:400 1.35rem/1.1 var(--f-display);color:var(--fg)}.tip p{margin:0;color:var(--muted);font-size:14.5px}
-.tip .x{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;color:var(--muted);font-size:22px;cursor:pointer;border-radius:50%}
-.tip .btn{min-height:44px;font-size:15px;width:max-content}
-.tree-note{text-align:center;color:var(--muted);font-size:13px;margin:8px auto 0;max-width:46ch}
-.falling{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
-.falling i{position:absolute;top:-24px;width:15px;height:9px;border-radius:0 100% 0 100%;background:var(--tl4);opacity:0}
-.falling .ff{display:none;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 3px color-mix(in srgb,var(--gold) 60%,transparent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .falling .ff{display:block}}
-:root[data-theme=dark] .falling .ff{display:block}
-@media (prefers-reduced-motion:no-preference){
- .falling i{animation:fall var(--t,14s) linear var(--d,0s) infinite}
- .falling .ff{animation:firefly 4s ease-in-out var(--d,0s) infinite}
- @keyframes fall{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.75}50%{transform:translate(var(--dx,40px),55vh) rotate(260deg)}92%{opacity:.6}100%{opacity:0;transform:translate(calc(var(--dx,40px)*-.4),110vh) rotate(520deg)}}
- @keyframes firefly{0%,100%{opacity:0;transform:translate(0,0)}50%{opacity:1;transform:translate(14px,-18px)}}}
-/* phone demo */
-.phone{width:min(360px,100%);margin-inline:auto;border-radius:38px;padding:12px;background:var(--phone);box-shadow:0 30px 70px -30px color-mix(in srgb,var(--phone) 67%,transparent),inset 0 0 0 2px var(--phone-rim)}
-.screen{border-radius:28px;overflow:hidden;background:var(--wa-bg);display:flex;flex-direction:column;height:560px}
-.wa-head{background:var(--wa);color:var(--on-color);display:flex;align-items:center;gap:.5rem;padding:.75rem 1rem}
-.wa-head .av{width:36px;height:36px;border-radius:50%;background:var(--on-color);display:grid;place-items:center}
-.wa-head .av svg{width:28px;height:28px}
-.wa-head b{display:block;font-size:15px}.wa-head small{opacity:.85;font-size:12px}
-.chat{flex:1;overflow-y:auto;padding:1rem .75rem;display:flex;flex-direction:column;gap:.5rem}
-.msg{white-space:pre-line;max-width:82%;padding:.5rem .75rem .25rem;border-radius:12px;font-size:14.5px;line-height:1.4;color:var(--bubble-fg);box-shadow:0 1px 1px color-mix(in srgb,color-mix(in srgb,var(--wa-bg) 60%,var(--shade)) 22%,transparent);overflow-wrap:anywhere}
-.msg.in{background:var(--bubble-in);align-self:flex-start;border-top-left-radius:4px}
-.msg.out{background:var(--bubble-out);align-self:flex-end;border-top-right-radius:4px}
-.msg time{display:block;text-align:right;font-size:10.5px;opacity:.6;margin-top:2px}
-.typing{align-self:flex-start;background:var(--bubble-in);border-radius:12px;padding:.5rem .75rem;display:flex;gap:4px}
-.typing i{width:7px;height:7px;border-radius:50%;background:var(--typing);opacity:.6}
-@media (prefers-reduced-motion:no-preference){.msg{animation:pop .28s ease-out both}.typing i{animation:blink 1.2s infinite}.typing i:nth-child(2){animation-delay:.2s}.typing i:nth-child(3){animation-delay:.4s}}
-.chips{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem .5rem;background:color-mix(in srgb,var(--wa-bg) 85%,var(--shade) 4%);scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
-.chips button{flex:none;border:1px solid var(--wa-ink);color:var(--wa-ink);background:var(--bubble-in);border-radius:999px;min-height:44px;padding:0 .75rem;font:600 13.5px var(--f-body);cursor:pointer}
-:root[data-theme=dark]{--wa-ink:var(--l3)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--wa-ink:var(--l3)}}
-.ask{display:flex;gap:.5rem;padding:.5rem .5rem calc(.5rem + 2px);background:color-mix(in srgb,var(--wa-bg) 85%,var(--shade) 4%)}
-.ask input{flex:1;min-width:0;min-height:44px;border:0;border-radius:999px;padding:0 1rem;font:400 16px var(--f-body);background:var(--bubble-in);color:var(--bubble-fg)}
-.ask button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--wa);color:var(--on-color);display:grid;place-items:center;cursor:pointer}
-.ask button svg{width:20px;height:20px}
-.ask button:disabled{background:var(--muted);color:var(--panel);cursor:not-allowed;opacity:.75}
-.live-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--live);margin-right:8px;vertical-align:middle;box-shadow:0 0 0 0 color-mix(in srgb,var(--live) 53%,transparent)}
-/* perf: the live ring grows with transform + opacity (runs on the graphics chip) instead of an animated box-shadow (repainted every frame) */
-.live-dot{position:relative}.live-dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--live);opacity:0}
-@media (prefers-reduced-motion:no-preference){.live-dot::after{animation:ping 2s ease-out infinite}@keyframes ping{0%{transform:scale(1);opacity:.55}70%,100%{transform:scale(3);opacity:0}}}
-.screen{height:600px}
-.demo-note{text-align:center;color:var(--muted);font-size:13px;margin-top:.75rem}
-.priv-link{display:inline-flex;align-items:center;min-height:44px;font-size:14px;color:var(--accent)}
-@keyframes pop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:none}}
-@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
-/* live strip */
-.strip{position:relative;z-index:2}
-/* pro pass 18 Dec: plain facts on the page, not a box (cards only for things you can act on) */
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 24px;padding:32px 0 0}
-@media (max-width:760px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.stat{border-top:1px solid var(--rule);padding-top:12px}
-.stat b{display:block;font:400 28px/1.1 var(--f-display);font-variant-numeric:tabular-nums;color:var(--fg);margin-bottom:4px}
-.stat span{display:block;color:var(--muted);font-size:14px;line-height:1.4}
-/* sections */
-section.s{padding-block:clamp(56px,8vw,96px)}
-.s-head{max-width:640px;margin-bottom:24px}
-.s-head h2{font-size:clamp(1.75rem,4.2vw,2.6rem);line-height:1.15;margin:0 0 8px}
-.s-head p{color:var(--muted);margin:0;font-size:18px;line-height:1.5}
-.card{background:var(--panel);color:var(--fg);border:1px solid var(--rule);border-radius:var(--r-l);box-shadow:var(--shadow);min-width:0}
-/* products */
-.ptabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;max-width:720px}
-.ptabs button{flex:none;border:1px solid var(--rule);background:transparent;color:var(--muted);border-radius:999px;min-height:44px;padding:0 16px;font:600 15px var(--f-body);white-space:nowrap;cursor:pointer;display:flex;align-items:center;gap:8px;transition:background-color .15s,border-color .15s,color .15s}
-.ptabs button i{width:8px;height:8px;border-radius:50%;background:var(--c)}
-@media (hover:hover){.ptabs button:hover{color:var(--fg);border-color:color-mix(in srgb,var(--fg) 30%,var(--rule))}}
-.ptabs button[aria-selected=true]{background:var(--panel);color:var(--fg);border-color:var(--fg)}
-/* 4 tabs sit in a 2 x 2 grid on a phone, so no tab is cut off at the edge */
-@media (max-width:560px){.ptabs{display:grid;grid-template-columns:1fr 1fr}.ptabs button{padding:0 12px;font-size:14px;justify-content:flex-start}}
-.pview{max-width:720px;overflow:hidden}
-.pview .txt{padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.pview h3{font-size:clamp(1.5rem,3.6vw,2rem);line-height:1.15}
-.pview .for{color:var(--muted);margin:-4px 0 4px}
-.pview ul{margin:0 0 4px;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;max-width:60ch}
-.pview li{display:flex;gap:10px;align-items:flex-start}
-.pview li svg{flex:none;width:20px;height:20px;color:var(--accent);margin-top:2px}
-.pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.25rem .75rem;font:600 13px var(--f-body);background:color-mix(in srgb,var(--pc) 14%,transparent);color:color-mix(in srgb,var(--pc) 75%,var(--fg));width:max-content}
-.pill i{width:7px;height:7px;border-radius:50%;background:currentColor}
-.pview .price{font:600 20px/1.3 var(--f-body);font-variant-numeric:tabular-nums;padding-top:12px;border-top:1px solid var(--rule);align-self:stretch}
-.pview .btn-acc{margin-top:4px}
-/* "See add-ons" / "See the kits": the second action of the card is a text link (class kept for tests) */
-.pview .btn-ghost.more{min-height:44px;padding:0;border:0;border-radius:0;background:none;color:var(--accent);gap:6px}
-.pview .btn-ghost.more::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
-@media (hover:hover){.pview .btn-ghost.more:hover{text-decoration:underline;text-underline-offset:4px}}
-/* how */
-.steps{display:grid;max-width:760px}
-.step{display:grid;grid-template-columns:48px 1fr;column-gap:16px;row-gap:4px;padding:20px 0;border-top:1px solid var(--rule)}
-.step .n{grid-row:span 2}
-.step .n{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--accent);border:3px solid var(--accent);font:400 20px var(--f-display);position:relative;z-index:1;transition:background .4s,color .4s}
-.step.lit .n{background:var(--accent);color:var(--accent-fg)}
-.steps{position:relative}.vine{position:absolute;left:19px;top:28px;bottom:28px;width:3px;background:var(--rule);border-radius:3px}
-.vine i{display:block;height:100%;background:var(--accent);border-radius:3px;transform-origin:top;transform:scaleY(var(--p,1))}
-.step h3{font-size:20px;line-height:1.25}
-.step p{margin:0;color:var(--muted)}
-/* team */
-.team{display:flex;gap:16px;overflow-x:auto;padding:8px 4px 16px;scroll-snap-type:x mandatory;scrollbar-width:thin}
-.mate{flex:0 0 150px;scroll-snap-align:start;padding:16px 12px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.25rem}
-.mate svg{width:76px;height:100px}
-.mate b{font-weight:700}.mate span{font-size:13px;color:var(--muted)}
-/* offer + starter */
-.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media (max-width:860px){.two{grid-template-columns:1fr}}
-.offer{padding:clamp(20px,4vw,32px);display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
-.offer h3{font-size:24px;line-height:1.2}
-.offer .big{font:400 44px/1 var(--f-display);font-variant-numeric:tabular-nums;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-.offer .big small{font:600 16px var(--f-body);color:var(--muted)}
-.offer .sub{margin:-4px 0 0;color:var(--muted);font-size:15px}
-.offer ul{margin:4px 0;padding:0;list-style:none;color:var(--fg);display:flex;flex-direction:column;gap:8px}
-.offer li{display:flex;gap:10px;align-items:flex-start}
-.offer li svg{flex:none;width:20px;height:20px;color:var(--accent);margin-top:2px}
-.offer .btn{margin-top:4px}
-.offer .fine{margin:0;color:var(--muted);font-size:14px}
-#founding .two{align-items:start}
-/* Starter / Lite: two rows, name and price on one line, one short line under each */
-.plan-row{padding:16px 0;border-top:1px solid var(--rule);display:grid;grid-template-columns:1fr auto;gap:4px 16px}
-.plan-row b{font-weight:700;font-size:17px}
-.plan-row .amt{font:600 17px var(--f-body);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-.plan-row .amt small{font-weight:400;color:var(--muted);font-size:14px}
-.plan-row p{grid-column:1/-1;margin:0;color:var(--muted);font-size:15px;line-height:1.45}
-#starter .btn-ghost{align-self:flex-start;min-height:44px;padding:0;border:0;border-radius:0;color:var(--accent);gap:6px}
-#starter .btn-ghost::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
-@media (hover:hover){#starter .btn-ghost:hover{text-decoration:underline;text-underline-offset:4px}}
-form.signup{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
-form.signup label,form.signup input,form.signup select{min-width:0;max-width:100%}form.signup input:not([type=checkbox]),form.signup select{width:100%;box-sizing:border-box}
-form.signup{gap:16px}
-form.signup label{font-weight:600;font-size:15px;display:grid;gap:8px}
-form.signup input:not([type=checkbox]),form.signup select{min-height:48px;border-radius:12px;border:1px solid color-mix(in srgb,var(--fg) 22%,var(--rule));background:var(--panel);color:var(--fg);padding:0 16px;font:400 16px var(--f-body);transition:border-color .15s}
-form.signup select{appearance:none;-webkit-appearance:none;padding-right:48px;background:var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235A6152' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/18px}
-@media (hover:hover){form.signup input:not([type=checkbox]):hover,form.signup select:hover{border-color:color-mix(in srgb,var(--fg) 40%,var(--rule))}}
-form.signup input:focus-visible,form.signup select:focus-visible{border-color:var(--accent);outline-offset:1px}
-form.signup .consent{display:flex;gap:12px;align-items:flex-start;font-weight:400;font-size:14px;line-height:1.45;min-height:44px;cursor:pointer}
-form.signup .consent input{min-height:auto;width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--accent)}
-form.signup button[type=submit]{width:100%}
-.form-msg{font-weight:600;color:var(--ok);min-height:1.4em}.field-err[hidden]{display:none}.field-err{display:block;color:var(--madder);font-size:14px;font-weight:600;margin-top:4px}form.signup [aria-invalid=true]{border-color:var(--madder)}
-.hp{position:absolute;left:-9999px}
-/* faq */
-details{border-bottom:1px solid var(--rule);padding:8px 0}
-details summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:48px}
-details summary::-webkit-details-marker{display:none}
-details summary::after{content:"+";font:400 1.6rem/1 var(--f-display);color:var(--gold);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{margin:0 0 12px;color:var(--muted);max-width:64ch}
-/* founder */
-.founder{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding-top:32px;border-top:1px solid var(--rule);max-width:820px}
-.founder svg{width:88px;height:88px}
-@media (max-width:640px){.founder{grid-template-columns:72px 1fr;align-items:start;gap:16px}.founder svg{width:72px;height:72px}}
-.founder h2{hanging-punctuation:first}@supports not (hanging-punctuation:first){.founder h2{text-indent:-.45em}}
-footer{border-top:1px solid var(--rule);background:var(--panel);padding-block:40px 48px;color:var(--muted);font-size:14px}
-footer .wrap{display:grid;gap:16px}
-.foot-brand{display:flex;flex-direction:column;gap:4px;font-size:15px}
-.foot-brand b{font:400 22px/1.2 var(--f-display);color:var(--fg)}
-.foot-links{display:flex;flex-wrap:wrap;gap:0 24px;margin:0;padding:0;list-style:none}
-.foot-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--fg);font-weight:600;font-size:15px;text-decoration:none}
-@media (hover:hover){.foot-links a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}}
-footer p{margin:0;line-height:1.5}
-.foot-legal{padding-top:16px;border-top:1px solid var(--rule)}
-/* bottom bar (phone) */
-.mbar{display:none}
-@media (max-width:760px){html{scroll-padding-bottom:calc(96px + var(--badge-h,0px))}.mbar{display:flex;position:fixed;left:0;right:0;bottom:var(--badge-h,0px);z-index:30;gap:8px;padding:12px max(12px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:var(--panel);border-top:1px solid var(--rule)}
- .mbar .btn{flex:1;min-height:48px;font-size:15px;padding:0 12px}
- .mbar .btn-ghost{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--rule))}
- .mbar{transition:transform .2s ease-out,visibility .2s}.mbar.mbar-off{transform:translateY(110%);visibility:hidden}
- @media (prefers-reduced-motion:reduce){.mbar{transition:none}}
- footer{padding-bottom:calc(112px + var(--badge-h,0px))}
- #ask{scroll-margin-bottom:112px}}
-/* robot animations: Kalpa helper bots */
-.limb{transform-box:fill-box;transform-origin:50% 8%}
-.head,.eyes{transform-box:fill-box}.head{transform-origin:50% 100%}.eyes{transform-origin:50% 50%}
-@media (prefers-reduced-motion:no-preference){
- .working .arm-a{animation:typeA .5s ease-in-out infinite alternate}.working .arm-b{animation:typeB .9s ease-in-out infinite alternate}
- .working .leg-a{animation:step .5s ease-in-out infinite alternate}.working .leg-b{animation:step .5s ease-in-out -.5s infinite alternate}
- .waving .arm-b{animation:wave 1.8s ease-in-out infinite}
- .working .torso,.waving .torso{animation:breathe 3s ease-in-out infinite}
- .head{animation:tilt 5s ease-in-out infinite}.eyes{animation:botblink 4.5s ease-in-out infinite}
- .glow{animation:glow 2.2s ease-in-out infinite}.dot{animation:glow 1.2s ease-in-out infinite}.dot+.dot{animation-delay:.2s}.dot+.dot+.dot{animation-delay:.4s}
- @keyframes typeA{from{transform:rotate(-14deg)}to{transform:rotate(10deg)}}
- @keyframes typeB{from{transform:rotate(-48deg)}to{transform:rotate(-34deg)}}
- @keyframes step{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
- @keyframes wave{0%,55%,100%{transform:rotate(150deg)}65%{transform:rotate(120deg)}75%{transform:rotate(165deg)}85%{transform:rotate(125deg)}}
- @keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-1px)}}
- @keyframes tilt{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-7deg)}88%{transform:rotate(5deg)}}
- @keyframes botblink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.12)}}
- @keyframes glow{0%,100%{opacity:1}50%{opacity:.35}}
- @keyframes spin{to{transform:rotate(360deg)}}
-}
-/* live demo section */
-.demo .wrap{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center}
-@media (max-width:900px){.demo .wrap{grid-template-columns:1fr}}
-.demo ul{list-style:none;margin:1.25rem 0 0;padding:0;display:grid;gap:.75rem}
-.demo li{display:flex;gap:.5rem;align-items:flex-start}.demo li svg{flex:none;width:22px;height:22px;color:var(--accent);margin-top:2px}
-/* team: tap a robot */
-button.mate{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--rule);transition:transform .2s,border-color .2s}
-button.mate:hover{transform:translateY(-3px)}button.mate[aria-expanded=true]{border-color:var(--accent)}
-.mate .say{font-size:13px;color:var(--fg);background:color-mix(in srgb,var(--accent) 10%,transparent);border-radius:10px;padding:.25rem .5rem;margin-top:.25rem}
-.mate .say[hidden]{display:none}
-.te .en-only{display:none}.en .te-only{display:none}
-/* perf (11 Dec 2026, "it lags when I open"): the browser skips styling and drawing any section that is off screen,
-   so the tree, robots and birds stop costing anything once you scroll past them (measured: fewer stutters than pausing
-   animations with a class, which restyled the whole tree each time). The chat demo is left out so its scroll keeps working. */
-main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:auto 900px}
-.skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:8px}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://kalpalabs.dpdns.org/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","logo":"https://kalpalabs.dpdns.org/og.png"},{"@type":"WebSite","@id":"https://kalpalabs.dpdns.org/#site","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","publisher":{"@id":"https://kalpalabs.dpdns.org/#org"}}]}</script>
+<link rel="preload" href="/v2/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/v2-home/home.css">
+<link rel="stylesheet" href="/v2-home/motion.css">
 <link rel="stylesheet" href="/tap.css">
 <script src="/tap.js" defer></script>
+<script src="/v2-home/motion.js" defer></script>
 </head>
-<body class="en">
-<a class="skip" href="#top">Skip to content</a>
-<header class="top">
- <div class="wrap">
-  <a class="brand" href="#top" aria-label="Kalpa Labs home"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 56c5-2.5 11-3.5 18-3.5s13 1 18 3.5" fill="none" stroke="var(--bark)" stroke-width="2.5" stroke-linecap="round"/><path d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z" fill="var(--bark)"/><g fill="var(--accent)"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g><g fill="var(--leaf)"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g><g fill="#E8B64A"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/><circle cx="29" cy="26" r="2.2"/><circle cx="38" cy="28" r="2.2"/></g></svg>Kalpa Labs</a>
-  <nav class="links" aria-label="Main">
-   <a href="#demo" data-i="nav_live">Live AI</a><a href="#products" data-i="nav_products">Products</a><a href="#how" data-i="nav_how">How it works</a><a href="#founding" data-i="nav_prices">Prices</a><a href="#faq" data-i="nav_faq">FAQ</a>
-  </nav>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="te" aria-pressed="false">తెలుగు</button></div>
-  <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Nature sounds" title="Breeze and birds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-  <a class="btn btn-ghost btn-cta" href="#founding" data-i="cta_salon">Get a free 14-day pilot</a>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+ <div class="in">
+  <a class="logo" href="/" aria-label="Kalpa Labs home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kalpa Labs</span></a>
+  <nav aria-label="Main"><a class="nl" href="#products">Products</a><a class="nl hide-s" href="#faq">FAQ</a><a class="pill sm" href="#contact">Contact</a></nav>
  </div>
 </header>
 
-<main id="top">
+<main id="main">
 <section class="hero" aria-labelledby="h1">
- <div class="falling" id="falling" aria-hidden="true"></div>
- <div class="wrap">
-  <div class="hero-copy">
-   <h1 id="h1" data-i="h1" data-html="1">Replies in <em>Telugu, Hindi or English</em>, even at 11 PM.</h1>
-   <p class="lead" data-i="lead">BotBhai answers customers of gyms, salons and real estate agents, and books the slot.</p>
-   <div class="ctas"><a class="btn btn-acc" href="#founding" data-i="cta_salon">Get a free 14-day pilot</a><a class="link-more" href="#demo" data-i="cta_demo">Chat with our AI</a></div>
-   <ul class="trust"><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i="trust1">No payment until you say yes</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><span data-i="trust3">Udyam-registered MSME</span></li></ul>
+ <div class="in">
+  <h1 id="h1" data-kl-reveal>Small software that does the work for you.</h1>
+  <p class="lead">Kalpa Labs builds focused products for small businesses, creators and students. Each one does one job, and does it well.</p>
+  <div class="ctas"><a class="pill" href="#products">See the products</a><a class="more" href="/botbhai/#demo">Talk to our AI <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+ </div>
+ <div class="stage" aria-label="Kalpa Labs products">
+  <div class="stage-map"><img src="/v2-home/img/map-suez.webp" width="960" height="540" alt="A Map Story video frame: a night-style world map with the Suez Canal and the year 1869"></div>
+  <figure class="dev phone"><img src="/v2-home/img/botbhai-inbox.webp" width="390" height="844" alt="BotBhai shared inbox on a phone, showing two customer chats waiting for the owner"></figure>
+  <figure class="dev pop"><img src="/v2-home/img/tab-lifeboat.webp" width="334" height="712" alt="Tab Lifeboat in Chrome, with a Save 3 tabs button and saved sessions"></figure>
+ </div>
+ <ul class="facts" aria-label="At a glance">
+  <li><b>4</b><span>products, each for one job</span></li>
+  <li><b>5</b><span>languages in BotBhai chats</span></li>
+  <li><b>₹0</b><span>to try BotBhai for 14 days</span></li>
+ </ul>
+</section>
+
+<section class="sec" id="products" aria-labelledby="ph">
+ <div class="in">
+  <h2 id="ph">Pick the one that fits your job.</h2>
+  <div class="bento">
+   <a class="card c-bot" href="/botbhai/#demo">
+    <div class="txt"><h3>BotBhai</h3><p>An AI assistant that answers your customers on your website and Telegram, in English, Hindi or Telugu, and books the slot.</p><p class="price">Free 14-day pilot, then ₹1,499 a month</p><span class="go">Try the live chat</span></div>
+    <div class="vis"><img src="/v2-home/img/botbhai-inbox.webp" width="390" height="844" loading="lazy" alt="BotBhai inbox with chats that need the owner"></div>
+   </a>
+   <a class="card c-map" href="/map-story/">
+    <div class="vis"><img src="/v2-home/img/map-salt.webp" width="540" height="960" loading="lazy" alt="A Map Story reel frame about the 1930 Salt March on an old atlas map"></div>
+    <div class="txt"><h3>Map Story</h3><p>Animated old-atlas map videos for reels and YouTube, in English, Hindi or Telugu.</p><p class="price">From ₹299</p><span class="go">Watch the samples</span></div>
+   </a>
+   <a class="card c-tab" href="/#products">
+    <div class="vis"><img src="/v2-home/img/tab-lifeboat.webp" width="334" height="712" loading="lazy" alt="Tab Lifeboat popup with saved sessions"></div>
+    <div class="txt"><h3>Tab Lifeboat</h3><p>Save every Chrome tab and tab group in one click, and bring a whole session back later. Your tabs stay on your computer.</p><p class="price">Free on Chrome</p><span class="go">See how it works</span></div>
+   </a>
+   <a class="card c-kit" href="/kits/">
+    <div class="vis"><img src="/v2-home/img/kit-tracker.webp" width="336" height="696" loading="lazy" alt="Exam kit tracker on a phone showing 23 days to the exam and today's topics"></div>
+    <div class="txt"><h3>Exam kits</h3><p>A daily study plan, a topic tracker and exam-date alerts for TGPSC, GATE, SSC, UPSC and more.</p><p class="price">₹199 a kit · free notes today</p><span class="go">Pick your exam</span></div>
+   </a>
   </div>
+ </div>
+</section>
+
+<section class="sec how" aria-labelledby="hh">
+ <div class="in two">
   <div>
-   <div class="treebox" id="treebox">
-    <svg id="tree" class="grow" viewBox="0 0 600 600" role="group" aria-labelledby="treetitle">
-     <title id="treetitle">The Kalpa tree: one branch and one fruit for each Kalpa Labs product, with AI helper robots at work and birds resting in it</title>
-     <defs>
-      <linearGradient id="barkG" x1="0" x2="1" y1="0" y2="0"><stop offset="0" style="stop-color:color-mix(in srgb,var(--bark) 72%,var(--gold))"/><stop offset=".45" style="stop-color:var(--bark)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--bark) 62%,#000)"/></linearGradient>
-      <radialGradient id="blob1" cx=".35" cy=".3" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--tl3) 70%,var(--gold))"/><stop offset=".6" style="stop-color:var(--tl1)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--tl1) 70%,#000)"/></radialGradient>
-      <radialGradient id="blob2" cx=".35" cy=".3" r=".75"><stop offset="0" style="stop-color:color-mix(in srgb,var(--tl4) 75%,var(--gold))"/><stop offset=".6" style="stop-color:var(--tl2)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--tl2) 70%,#000)"/></radialGradient>
-      <linearGradient id="limbG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" style="stop-color:color-mix(in srgb,var(--bark) 70%,var(--gold))"/><stop offset=".55" style="stop-color:var(--bark)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--bark) 70%,#000)"/></linearGradient>
-      <radialGradient id="dropG" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:#000;stop-opacity:.22"/><stop offset="1" style="stop-color:#000;stop-opacity:0"/></radialGradient>
-     </defs>
-     <ellipse class="ground" cx="300" cy="566" rx="260" ry="22"/>
-     <ellipse cx="300" cy="566" rx="150" ry="16" fill="url(#dropG)"/>
-     <g id="tback"></g>
-     <path class="root" stroke-width="7" d="M282 552C262 560 240 566 214 570"/><path class="root" stroke-width="7" d="M318 552C340 560 364 566 392 572"/><path class="root" stroke-width="5" d="M296 556C292 566 286 572 276 578"/>
-     <g id="tlimbs"></g>
-     <path class="trunk" d="M248 563C266 553 276 522 279 482C282 432 279 384 282 342C284 306 288 282 292 256L308 256C312 282 316 306 318 342C321 384 318 432 321 482C324 522 334 553 354 563C332 567 313 561 300 556C287 561 268 567 248 563Z"/>
-     <path d="M292 520C294 480 293 430 291 390M306 500C308 460 309 420 307 380" fill="none" stroke="#000" stroke-opacity=".18" stroke-width="3" stroke-linecap="round"/>
-     <path class="bark-mark" d="M290 540q6-8 12 0t12 0M288 500q6-8 12 0t12 0M287 460q6-8 12 0t12 0M286 420q6-8 12 0t12 0M287 380q6-8 12 0t12 0M290 340q5-7 10 0t10 0M293 300q4-6 7 0t7 0"/>
-     <g id="grass"></g>
-     <g id="pond" aria-hidden="true"></g>
-     <g id="tfront"></g>
-    </svg>
-    <div id="bubbles" aria-hidden="true"></div>
-    <div class="tip" id="tip" role="dialog" aria-modal="false" aria-labelledby="tipname" hidden><button type="button" class="x" aria-label="Close">×</button><span class="pill" id="tipst"><i></i><span></span></span><p class="tipname" id="tipname"></p><p id="tipfor"></p><a class="btn btn-acc" id="tipgo" href="#products" data-i="tip_go">See details</a></div>
-   </div>
-   <p class="tree-note" data-i="tree_note">Tap a fruit to see that product.</p>
+   <h2 id="hh">Plain prices. A real company behind every product.</h2>
   </div>
+  <dl class="points">
+   <div><dt>You see the full price first</dt><dd>The price on the page is what you pay. No hidden fees at checkout.</dd></div>
+   <div><dt>Try before you pay</dt><dd>BotBhai runs free for 14 days. No payment until you say yes.</dd></div>
+   <div><dt>Your data stays small</dt><dd>We keep only what the product needs, and you can ask us to delete it.</dd></div>
+   <div><dt>A registered company</dt><dd>Kalpa Labs is a Udyam-registered MSME in Hyderabad, India. Payments go through Razorpay.</dd></div>
+  </dl>
  </div>
 </section>
 
-<div class="wrap strip">
- <div class="stats">
-  <div class="stat"><b class="gold">6</b><span data-i="st_products">products growing on one tree</span></div>
-  <div class="stat"><b>₹0</b><span data-i="st_try">to try BotBhai for 14 days</span></div>
-  <div class="stat"><b class="madder">24×7</b><span data-i="st_agents">replies, even after your shop closes</span></div>
-  <div class="stat"><b>5</b><span data-i="st_langs">languages: English, Telugu, Hindi, Tenglish, Hinglish</span></div>
- </div>
-</div>
-
-<section class="s demo" id="demo" aria-labelledby="dh">
- <div class="wrap">
-  <div>
-   <h2 id="dh" style="font-size:clamp(1.8rem,4.2vw,2.8rem)" data-i="d_h">Talk to our AI right now</h2>
-   <p style="color:var(--muted);font-size:1.08rem" data-i="d_p">Kalpa Bhai is a real AI, the same kind BotBhai puts in your business. If it can't help, it asks for your number so Akhil can call you.</p>
-   <ul>
-    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="d_l1">Ask about prices, the free pilot or how setup works</span></li>
-    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="d_l2">Type in Telugu, Hindi, English or a mix</span></li>
-    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="d_l3">Say "call me" and leave your number</span></li>
-   </ul>
-  </div>
-  <div>
-   <div class="phone" role="region" aria-label="Kalpa Bhai live chat">
-    <div class="screen">
-     <div class="wa-head"><div class="av"><svg viewBox="-20 -74 40 78" aria-hidden="true"><g data-bot="#25D366"></g></svg></div><div><b>Kalpa Bhai</b><small><span class="live-dot" id="livedot"></span><span data-i="online">AI assistant · 5 languages</span></small></div></div>
-     <div class="chat" id="chat" aria-live="polite"></div>
-     <div class="chips" id="chips"></div>
-     <form class="ask" id="ask" autocomplete="off"><input id="askin" maxlength="500" aria-label="Type your message" placeholder="Type in any language…" data-ph="ph"><button type="submit" aria-label="Send"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20l18-8L3 4v6l12 2-12 2z"/></svg></button></form>
-    </div>
-   </div>
-   <p class="demo-note" data-i="demo_note">This is a real AI, the same kind BotBhai puts in your business. Ask anything, or ask for a call back.</p>
-   <p class="demo-note"><span data-i="chat_priv">Chat messages go to an AI provider only to write the reply; we don't save them.</span> <a href="/privacy" data-i="priv_link">Privacy notice</a></p>
-  </div>
+<section class="band" aria-labelledby="bh">
+ <div class="in">
+  <h2 id="bh">Ask our AI anything, right now.</h2>
+  <p>It's the same kind of assistant BotBhai puts in your business. Type in any language.</p>
+  <a class="pill inv" href="/botbhai/#demo">Open the live chat</a>
  </div>
 </section>
 
-<section class="s" id="products" style="padding-top:0">
- <div class="wrap">
-  <div class="s-head"><h2 data-i="p_h">Six products, each for one job</h2><p data-i="p_p">Prices are in rupees. You can stop any time.</p></div>
-  <!-- UX 2 (17 Dec 2026 audit): the default BotBhai panel is in the HTML, so products show before app.js runs; app.js redraws it -->
-  <div class="ptabs" role="tablist" id="ptabs" aria-label="Products"><button type="button" role="tab" id="ptab-botbhai" aria-selected="true" aria-controls="pview" tabindex="0" style="--c:var(--l1)"><i></i>BotBhai</button><button type="button" role="tab" id="ptab-kits" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l3)"><i></i>Exam &amp; Money Kits</button><button type="button" role="tab" id="ptab-lifeboat" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l4)"><i></i>Tab Lifeboat</button><button type="button" role="tab" id="ptab-soon" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l0)"><i></i>Coming soon</button></div>
-  <div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-botbhai" style="--c:var(--l1)"><div class="txt"><span class="pill" style="--pc:var(--ok)"><i></i><span class="st">Free 14-day pilot</span></span><h3>BotBhai</h3><p class="for">For gyms, salons and real estate agents</p><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Website + Telegram chat in 5 languages, WhatsApp next</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Bookings, 24 h and 2 h reminders</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Owner alerts and a one-tap shared inbox</span></li></ul><div class="price">Free pilot, then ₹1,499/mo</div><a class="btn btn-acc" href="#founding">I'm interested</a><a class="btn btn-ghost more" href="/botbhai/add-ons/">See add-ons</a></div></div>
- </div>
-</section>
-
-<section class="s" id="how" style="padding-top:0">
- <div class="wrap">
-  <div class="s-head"><h2 data-i="h_h">From "slot undha?" to a confirmed booking</h2></div>
-  <div class="steps"><div class="vine" aria-hidden="true"><i></i></div>
-   <div class="step"><div class="n">1</div><h3 data-i="s1h">Customer messages</h3><p data-i="s1p">On your website chat or Telegram today (WhatsApp next), in Telugu, Hindi, English, or a mix. "Repu" is understood as tomorrow.</p></div>
-   <div class="step"><div class="n">2</div><h3 data-i="s2h">BotBhai answers</h3><p data-i="s2p">Prices, timings and free slots from your own business details. It never makes up a price; anything unsure goes to your staff.</p></div>
-   <div class="step"><div class="n">3</div><h3 data-i="s3h">You stay in control</h3><p data-i="s3p">Booking confirmed, reminders 24 h and 2 h before, and a daily list for the owner. Take over any chat with one tap.</p></div>
-  </div>
- </div>
-</section>
-
-
-<section class="s" id="founding" style="padding-top:0">
- <div class="wrap"><div class="s-head"><h2 data-i="pr_h">Simple prices</h2><p data-i="pr_p">Every plan starts with a free 14-day pilot.</p></div></div>
- <div class="wrap two">
-  <div class="card offer" style="--c:var(--l1)">
-   <h3 data-i="f_h">Standard plan</h3>
-   <div class="big">₹1,499<small data-i="f_per"> / month</small></div>
-   <p class="sub" data-i="f1">₹2,999 one-time setup, done for you</p>
-   <ul>
-    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="f2">Website and Telegram chat, then WhatsApp once Meta approves your number</span></li>
-    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="f5">Bookings, reminders, owner alerts and a dashboard</span></li>
-    <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span data-i="f3">Replies in English, Telugu, Hindi, Tenglish and Hinglish</span></li>
-   </ul>
-   <a class="btn btn-gold" href="#signup" data-i="f_cta" data-pick="salon">Ask for a pilot</a>
-   <p class="fine" data-i="f_small">No payment until the pilot ends and you say yes.</p>
-   <p class="fine" data-i="f_stop">Monthly plan. Stop any time with one WhatsApp message.</p>
-   <p class="fine" data-i="f4">Optional Social Team add-on: ₹999 / month</p>
-  </div>
-  <div class="card offer" id="starter">
-   <h3 data-i="s_h">Not ready for a monthly plan?</h3>
-   <div class="plan-row"><b data-i="sp_name">Starter pack</b><span class="amt">₹999<small data-i="s_per"> once</small></span><p data-i="s_p">WhatsApp chat link, a QR poster for your counter, quick replies and a Google Business Profile tidy-up. No monthly fee.</p></div>
-   <div class="plan-row"><b data-i="li_name">Lite plan</b><span class="amt">₹999<small data-i="li_per"> / month</small></span><p data-i="s_lite">₹1,999 setup. Chat on your website and Telegram (WhatsApp once Meta approves your number), with bookings, reminders, owner alerts and the dashboard.</p></div>
-   <a class="btn btn-ghost" href="#signup" data-i="s_cta" data-pick="salon">Ask about Starter or Lite</a>
-  </div>
- </div>
-</section>
-
-<section class="s" id="signup" style="padding-top:0">
- <div class="wrap two">
-  <div>
-   <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);margin:.5rem 0" data-i="g_h">Tell us what you need. Akhil replies personally.</h2>
-   <p style="color:var(--muted)" data-i="g_p">We use your number only to reply about this request. No spam, no sharing, ever.</p>
-  </div>
-  <form class="card signup" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" novalidate style="padding:24px">
-   <input type="hidden" name="form-name" value="contact"><input type="hidden" name="notes" value="">
-   <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
-   <label><span data-i="l_interest">I'm interested in</span>
-    <select name="interest" id="interest">
-     <option value="salon" data-i="o_salon">BotBhai free pilot for my business</option>
-     <option value="kits" data-i="o_kits">Exam / money kits</option>
-     <option value="other" data-i="o_other">Something else</option>
-    </select></label>
-   <label><span data-i="l_name">Your name</span><input name="name" required autocomplete="name" aria-describedby="name-err"><span class="field-err" id="name-err" hidden></span></label>
-   <label><span data-i="l_phone">WhatsApp number</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="+91" aria-describedby="phone-err"><span class="field-err" id="phone-err" hidden></span></label>
-   <label class="consent"><input type="checkbox" name="consent" required><span data-i="l_consent">I am 18 or older, and I agree that Kalpa Labs may contact me on WhatsApp about this request. I can ask for my data to be deleted any time.</span></label><span class="field-err" id="consent-err" hidden></span>
-   <a class="priv-link" href="/privacy" data-i="priv_form">How we use your details (privacy notice)</a>
-   <button class="btn btn-acc" type="submit" data-i="l_send">Send</button>
-   <div class="form-msg" id="formmsg" role="status"></div><button class="btn btn-ghost" type="button" id="formretry" hidden>Try again</button>
-  </form>
- </div>
-</section>
-
-<section class="s" id="faq" style="padding-top:0">
- <div class="wrap" style="max-width:820px">
-  <div class="s-head"><h2 data-i="q_h">Straight answers</h2></div>
-  <details><summary data-i="q1">Will my customers know it's a bot?</summary><p data-i="a1">Yes. BotBhai says it is an automated assistant at the start of a chat, and hands over to your staff whenever asked.</p></details>
-  <details><summary data-i="q2">What if it gives a wrong answer?</summary><p data-i="a2">It only uses the prices and timings you give us. If it is not sure, or the customer is upset, it hands the chat to you instead of guessing.</p></details>
-  <details><summary data-i="q3">Do I need a computer or a new phone number?</summary><p data-i="a3">No computer, no new number. It works on your website chat and Telegram today, and on WhatsApp as soon as Meta approves your number. We set everything up with you during the pilot.</p></details>
-  <details><summary data-i="q4">Is my customers' data safe?</summary><p data-i="a4">We act only on your instructions, keep it in a database we run for your business, and delete it when you ask. Messages go only to customers who opted in.</p></details>
-  <details><summary data-i="q5">You are new. Why should I trust you?</summary><p data-i="a5">Every business starts with a free 14-day pilot, so you see the results before you pay anything. You can stop any time, and your data is deleted on request.</p></details>
- </div>
-</section>
-
-<section class="s" style="padding-top:0">
- <div class="wrap">
-  <div class="founder">
-   <svg viewBox="-34 -66 68 74" aria-hidden="true"><g data-human="1"></g></svg>
-   <div><h2 style="font-size:clamp(1.5rem,3.4vw,2.1rem);margin:.5rem 0" data-i="fo_h">"I build the tools I wish my neighbours' shops had."</h2><p style="margin:0;color:var(--muted)" data-i="fo_p">Akhil Kanigicharla, founder. Kalpa Labs is named after the Kalpavruksha, the wish-fulfilling tree: one tree, many branches, each a simple tool for everyday business. Based in Hyderabad.</p></div>
-  </div>
+<section class="sec" id="faq" aria-labelledby="fh">
+ <div class="in narrow">
+  <h2 id="fh">Questions</h2>
+  <details><summary>Can I use Kalpa products outside India?</summary><p>Yes. Map Story, Tab Lifeboat and BotBhai work anywhere. Prices are in rupees today; paying from outside India is coming soon on each product page.</p></details>
+  <details><summary>How do refunds work?</summary><p>Each product page says what you get back and when. The full rules are on our <a href="/refunds">refund page</a>.</p></details>
+  <details><summary>Do you keep my chats or files?</summary><p>Only what the product needs to work. Our <a href="/privacy">privacy notice</a> lists exactly what we keep and for how long.</p></details>
+  <details><summary>Who builds these products?</summary><p>Kalpa Labs, a small company in Hyderabad. Every product is tested on a real phone before it goes on sale.</p></details>
  </div>
 </section>
 </main>
 
-<footer>
- <div class="wrap">
-  <p class="foot-brand"><b>Kalpa Labs</b><span data-i="ft0">6 products for small Indian businesses.</span></p>
-  <ul class="foot-links" aria-label="Footer"><li><a href="#products" data-i="nav_products">Products</a></li><li><a href="#founding" data-i="nav_prices">Prices</a></li><li><a href="#faq" data-i="nav_faq">FAQ</a></li><li><a href="/botbhai/add-ons/" data-i="ft5">BotBhai add-ons</a></li><li><a href="/privacy" data-i="ft4">Privacy notice</a></li><li><a href="/terms">Terms</a></li><li><a href="/refunds">Refunds and cancellation</a></li><li><a href="/shipping">Delivery</a></li><li><a href="/cookies">Cookies</a></li></ul>
-  <p><span data-i="ft3">Questions or help:</span> <a class="priv-link" href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a></p>
-  <p class="foot-legal">Kalpa Labs is a sole proprietorship of Akhil Kanigicharla · Udyam UDYAM-TS-02-0382711 · Grievance officer: Akhil Kanigicharla, Proprietor, aakhiil51458@gmail.com<br><span data-i="ft1">Hyderabad, Telangana · Udyam-registered MSME (proprietorship)</span><br><span data-i="ft2">Clear prices. No hidden fees.</span> © 2026 Kalpa Labs</p>
+<footer class="foot" id="contact">
+ <div class="in">
+  <a class="logo" href="/" aria-label="Kalpa Labs home"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kalpa Labs</span></a>
+  <p class="muted">Questions or a problem with a payment? Write to <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p>
+  <nav class="flinks" aria-label="Footer"><a href="/kits/">Exam kits</a><a href="/map-story/">Map Story</a><a href="/botbhai/add-ons/">BotBhai add-ons</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/refunds">Refunds</a><a href="/cookies">Cookies</a></nav>
+  <p class="muted small">Kalpa Labs is a sole proprietorship of Akhil Kanigicharla, Hyderabad · Udyam UDYAM-TS-02-0382711 · Grievance officer: Akhil Kanigicharla, Proprietor, <a href="mailto:aakhiil51458@gmail.com">aakhiil51458@gmail.com</a> · © 2026 Kalpa Labs</p>
  </div>
 </footer>
-<div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#founding" data-i="mb2">Free 14-day pilot</a></div>
-
-<script src="app.js?v=e200a116" defer></script>
 </body>
 </html>

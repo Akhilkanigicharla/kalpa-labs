@@ -532,7 +532,7 @@ def apply(task, result, root=ROOT):
         path = f"00-hq/knowledge/{task['id']}.md"
         with open(os.path.join(root, path), "w", encoding="utf-8") as f:
             f.write(f"# {task['id']} · {task['title']}\n\n_Agent: {task.get('owner', '?')} · model {result['model']} · "
-                    f"Vigil: PASS ({result['vmodel'] or 'n/a'}{', ' + ' '.join(f'{k} {v}/5' for k, v in scores.items()) if scores else ''}) · {task['updated']} · status: needs Akhil/Claude review_\n\n{result['draft']}\n")
+                    f"Vigil: PASS ({result['vmodel'] or 'n/a'}{', ' + ' '.join(f'{k} {v}/5' for k, v in scores.items()) if scores else ''}) · {task['updated']} · status: waits for the free editor (closer.py)_\n\n{result['draft']}\n")
         task.update(status="review", output=path)
         task.pop("vigil_notes", None)
         return "review"

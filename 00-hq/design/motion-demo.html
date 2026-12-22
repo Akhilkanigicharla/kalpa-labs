@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Kalpa motion kit: 20 transitions (internal demo)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="tap.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="motion-demo.css">
+<script src="tap.js" defer></script>
+<script src="motion.js" defer></script>
+<script src="motion-demo.js" defer></script>
+</head>
+<body>
+<main>
+<h1 data-kl-reveal>Twenty small motions, one calm kit</h1>
+<p class="lede">Internal test page for <code>motion.css</code> + <code>motion.js</code>. Every control below can be tapped at 390 px, works by keyboard, and stands still under reduced motion.</p>
+
+<section aria-labelledby="h1"><h2 id="h1">1. 3D tilt</h2>
+<div class="card" data-kl-tilt tabindex="0">Move a mouse over this card. On a phone it stays flat.</div></section>
+
+<section aria-labelledby="h2"><h2 id="h2">2. Number pop-in</h2>
+<p class="big"><span data-kl-count="1250" data-kl-prefix="₹">₹1,250</span> saved this month</p></section>
+
+<section aria-labelledby="h3"><h2 id="h3">3. Text state swap</h2>
+<button type="button" class="btn" id="copy"><span class="kl-m-swap" id="copyLabel"><span>Copy link</span></span></button></section>
+
+<section aria-labelledby="h4"><h2 id="h4">4. Confetti burst</h2>
+<button type="button" class="btn" id="win">Mark quest complete</button></section>
+
+<section aria-labelledby="h5"><h2 id="h5">5. Plus reveal</h2>
+<div class="kl-m-plus">
+<button type="button" class="btn round" data-kl-plus aria-expanded="false" aria-controls="plusItems" aria-label="More actions"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button>
+<div class="kl-m-plus-items" id="plusItems"><a class="btn ghost" href="#h5">Add job</a> <a class="btn ghost" href="#h5">Add customer</a></div>
+</div></section>
+
+<section aria-labelledby="h6"><h2 id="h6">6. Icon swap</h2>
+<button type="button" class="btn" id="mute" aria-pressed="false" aria-label="Sound"><span class="kl-m-icon-swap" aria-hidden="true"><span>🔊</span><span>🔇</span></span></button></section>
+
+<section aria-labelledby="h7"><h2 id="h7">7. Success check</h2>
+<button type="button" class="btn" id="save">Save</button>
+<svg class="kl-m-check" id="saved" viewBox="0 0 24 24" width="32" height="32" role="img" aria-label="Saved"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></section>
+
+<section aria-labelledby="h8"><h2 id="h8">8. Avatar group</h2>
+<div class="kl-m-avatars" data-kl-open role="group" aria-label="Team: Asha, Ravi, Meena, Kiran">
+<span class="av" tabindex="0">A</span><span class="av" tabindex="0">R</span><span class="av" tabindex="0">M</span><span class="av" tabindex="0">K</span></div></section>
+
+<section aria-labelledby="h9"><h2 id="h9">9. Card stack</h2>
+<div class="kl-m-stack" data-kl-open tabindex="0" role="group" aria-label="Three saved plans">
+<div class="card">Plan A: Monthly</div><div class="card">Plan B: Yearly</div><div class="card">Plan C: Lifetime</div></div></section>
+
+<section aria-labelledby="h10"><h2 id="h10">10. Error shake</h2>
+<form id="emailForm" novalidate><label for="email">Email</label>
+<input id="email" type="email" autocomplete="email" aria-describedby="emailErr"> <button class="btn" type="submit">Join</button>
+<p id="emailErr" class="err" aria-live="polite"></p></form></section>
+
+<section aria-labelledby="h11"><h2 id="h11">11. Input clear with dissolve</h2>
+<label for="q">Search</label>
+<span class="field"><input id="q" type="search" value="gold rate today"><button type="button" class="btn ghost round" data-kl-clear="#q" aria-label="Clear search">×</button></span></section>
+
+<section aria-labelledby="h12"><h2 id="h12">12. Skeleton loader and reveal</h2>
+<div id="list" aria-busy="true"><div class="kl-m-skel line"></div><div class="kl-m-skel line short"></div></div>
+<button type="button" class="btn" id="load">Load again</button></section>
+
+<section aria-labelledby="h13"><h2 id="h13">13. Text reveal</h2>
+<p class="big" data-kl-reveal>Your kit is ready to download</p></section>
+
+<section aria-labelledby="h14"><h2 id="h14">14. Shimmer text</h2>
+<p class="kl-m-shimmer-text">Thinking about your answer…</p></section>
+
+<section aria-labelledby="h15"><h2 id="h15">15. Organic shimmer</h2>
+<div class="kl-m-skel kl-m-organic block" role="img" aria-label="Picture loading"></div></section>
+
+<section aria-labelledby="h16"><h2 id="h16">16. Dropdown menu morph</h2>
+<details class="kl-m-menu"><summary class="btn">Sort by</summary>
+<ul class="menu"><li><a href="#h16">Newest</a></li><li><a href="#h16">Price</a></li><li><a href="#h16">Rating</a></li></ul></details></section>
+
+<section aria-labelledby="h17"><h2 id="h17">17. Toast open and close</h2>
+<button type="button" class="btn" id="toast">Show a toast</button></section>
+
+<section aria-labelledby="h18"><h2 id="h18">18. Like button</h2>
+<button type="button" class="btn round kl-m-like" data-kl-like aria-pressed="false" aria-label="Like"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z" stroke-width="2"/></svg></button></section>
+
+<section aria-labelledby="h19"><h2 id="h19">19. Learn more hover</h2>
+<a class="kl-m-more" href="#h19">Learn more <span class="kl-m-arrow" aria-hidden="true">→</span></a></section>
+
+<section aria-labelledby="h20"><h2 id="h20">20. Checkbox check</h2>
+<label class="kl-m-checkbox"><input type="checkbox" id="notify"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>Notify me</label></section>
+</main>
+</body>
+</html>

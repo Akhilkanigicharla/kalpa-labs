@@ -1,6 +1,6 @@
 # Engineering checks: hq-site
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (123) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (145) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -22,6 +22,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | XSS sinks (innerHTML/eval with variables) | WARN | review: pay-core.mjs, site.js |
 | Rate Limiting: 00-hq/site/netlify/functions/app-order.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/app-order.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/ms-file.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/ms-file.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/chat.mjs | PASS | webhook: platform-signed, rate set by sender |
 | Input caps: 00-hq/site/netlify/functions/chat.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-stand-verify.mjs | PASS | no limit |
@@ -33,7 +35,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Rate Limiting: 00-hq/site/netlify/functions/kit-verify.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/kit-verify.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-stand.mjs | PASS | no limit |
-| Input caps: 00-hq/site/netlify/functions/app-stand.mjs | WARN | no input length cap |
+| Input caps: 00-hq/site/netlify/functions/app-stand.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-pay.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/app-pay.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-paypal-webhook.mjs | WARN | webhook: platform-signed, rate set by sender |
@@ -42,31 +44,43 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Input caps: 00-hq/site/netlify/functions/app-paypal-order.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/tlb-refresh.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/tlb-refresh.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/ms-link.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/ms-link.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/tlb-buy.mjs | PASS | no limit |
-| Input caps: 00-hq/site/netlify/functions/tlb-buy.mjs | WARN | no input length cap |
+| Input caps: 00-hq/site/netlify/functions/tlb-buy.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/ms-claim.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/ms-claim.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-verify.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/app-verify.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/ms-video.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/ms-video.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/tlb-key.mjs | PASS | no limit |
-| Input caps: 00-hq/site/netlify/functions/tlb-key.mjs | WARN | no input length cap |
+| Input caps: 00-hq/site/netlify/functions/tlb-key.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/ms-status.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/ms-status.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/tlb-webhook.mjs | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 00-hq/site/netlify/functions/tlb-webhook.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/kit-order.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/kit-order.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-paypal-capture.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/app-paypal-capture.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/ms-revise.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/ms-revise.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/kit-pay.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/kit-pay.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/kit-webhook.mjs | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 00-hq/site/netlify/functions/kit-webhook.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-unlock.mjs | PASS | no limit |
 | Input caps: 00-hq/site/netlify/functions/app-unlock.mjs | PASS | no input length cap |
+| Rate Limiting: 00-hq/site/netlify/functions/ms-brief.mjs | PASS | no limit |
+| Input caps: 00-hq/site/netlify/functions/ms-brief.mjs | PASS | no input length cap |
 | Rate Limiting: 00-hq/site/netlify/functions/app-webhook.mjs | WARN | webhook: platform-signed, rate set by sender |
 | Input caps: 00-hq/site/netlify/functions/app-webhook.mjs | PASS | no input length cap |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
-| Graceful Degradation (browser fetch failures are caught) | PASS | 6 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 136 KB |
-| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 31 server file(s) checked per call |
+| Graceful Degradation (browser fetch failures are caught) | PASS | 7 file(s) call the server, all catch errors |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 199 KB |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 39 server file(s) checked per call |
 | Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
 | Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
 | Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
@@ -76,9 +90,10 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | Authentication: login safety (tokens, JWT, roles, OTP, default passwords, account-exists replies) | PASS | no token in localStorage, JWTs verified, no default passwords |
 | Cookies, logs, redirects (COOKIE-FLAGS, LOG-SECRET, OPEN-REDIRECT) | PASS | no cookie missing HttpOnly/Secure/SameSite, no secret logged, no request-built redirect |
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
-| CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets, cron runs locked) | PASS | 83 workflow(s) checked |
+| Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
+| CI safety (workflow permissions, job timeouts, SHA-pinned actions, no script injection or echoed secrets, cron runs locked) | PASS | 93 workflow(s) checked |
 
-## All 123 items (fill: done / not relevant + why / missing + roadmap id)
+## All 145 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -205,6 +220,28 @@ Machine rows come from `python3 00-hq/tools/eng_check.py hq-site --md`; the rest
 | 121 | Debug Mode Off in Production | auto: PASS |
 | 122 | Bot Check on Public Forms | done: contact form honeypot + Netlify Forms; chat per-visitor limit |
 | 123 | Private Storage Buckets | not relevant: no storage buckets; Netlify Blobs holds only rate counts |
+| 124 | HTTP/2 Rapid Reset (CVE-2023-44487) | manual |
+| 125 | Long usernames vs bcrypt's 72 bytes (Okta, Nov 2024, "52-character username") | manual |
+| 126 | SAML signature bypass (ruby-saml CVE-2024-45409, CVE-2025-25291/25292) | manual |
+| 127 | nOAuth email spoof (Descope, Jun 2023) | manual |
+| 128 | GraphQL aliases and batching | manual |
+| 129 | 2FA / one-time code replay (RFC 6238 §5.2) | manual |
+| 130 | ReDoS (catastrophic backtracking) | manual |
+| 131 | JWT algorithm confusion (alg none, RS256→HS256) | manual |
+| 132 | HTTP request smuggling | manual |
+| 133 | Web cache poisoning | manual |
+| 134 | Spoofed IP header | manual |
+| 135 | Views bypass RLS (Supabase linter 0010) | manual |
+| 136 | Math.random tokens | manual |
+| 137 | Timing attack on secret comparison | manual |
+| 138 | Padding oracle | manual |
+| 139 | Prototype pollution | manual |
+| 140 | Server-side template injection | manual |
+| 141 | XXE file read | manual |
+| 142 | WebSocket hijacking (CWE-1385) | manual |
+| 143 | Unicode username takeover (Spotify, 2013) | manual |
+| 144 | Nothing Internal in a Deploy | manual |
+| 145 | Clone Test | manual |
 
 ## A242 engine flow: HQ morning brief (`00-hq/agent-engine/flows/hq-morning-brief.json`, 20 Nov 2026)
 | Check | Status |

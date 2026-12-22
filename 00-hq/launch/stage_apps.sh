@@ -7,6 +7,7 @@
 #   /apps/qr/           Kalpa QR            (08-microapps/qr)
 #   /apps/pay/:item/, /apps/api/order, /apps/api/verify, /apps/api/unlock, /apps/api/restore  (Netlify functions, bundled here like chat.mjs)
 #   /apps/api/webhook (Razorpay), /apps/api/paypal-order, /apps/api/paypal-capture, /apps/api/paypal-webhook (18 Dec 2026, PR 109)
+#   /apps/api/dodo-checkout, /apps/api/dodo-confirm, /apps/api/dodo-webhook (EU, EEA and UK buyers through Dodo, 22 Dec 2026)
 #   kit-webhook is bundled here too: since 18 Dec it hands app payments to _apps/webhook.mjs, and _apps/ is removed below
 #   @netlify/blobs stays external: Netlify installs it from 00-hq/site/package.json, as for chat.mjs
 #   /pinveil/          PinVeil             (08-microapps/pinveil; free early access, no checkout)
@@ -25,7 +26,7 @@ copy 02-jobcard/apps/photo-studio photo
 copy 02-jobcard/apps/jyotish jyotish
 copy 02-jobcard/apps/bhasha-kids bhasha-kids
 copy 08-microapps/qr qr
-for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video; do
+for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video; do
   npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 --external:@netlify/blobs \
     --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
   node --check "$S/netlify/functions/$f.mjs"

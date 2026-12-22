@@ -20,7 +20,7 @@ Today: one kit ₹199 to ₹299, bundle ₹499.
 |---|---|---|---|
 | 1 | **Coaching-institute bulk licence**: 50 stamped copies for one fee (for example ₹99 each). | One sale equals 50 students; institutes already have the audience we lack. | [no data] |
 | 2 | **Free mini-kit in exchange for a Telegram/email follow**, then sell the full kit to that list. | Followers convert far better than strangers. | [data] landing pages convert 6.94% from email vs 1.94% from organic social (Visionary Marketing 2026, 2.4 M sessions). |
-| 3 | **Book links inside each kit** (affiliate, with #ad). | Aspirants buy the standard books anyway. | [data] Amazon India books commission about 7% (fluxnote 2026; Amazon's own page not checked). |
+| 3 | **Book links inside each kit** (affiliate, with #ad). | Aspirants buy the standard books anyway. | [data] Amazon India books commission about 7% (fluxnote 2026; Amazon's own page not checked).  **Corrected 22 Dec 2026: Amazon.in's own fee schedule (Dec 2026) pays 1% on books and 0% on Kindle e-books; the 7% figure was wrong (`00-hq/research/amazon-income-2026-12-22.md`).** |
 
 ## b5 Telugu Deals
 Today: Amazon affiliate links + calculators.

@@ -170,7 +170,7 @@
   "context_chars": 38000,
   "status": "todo",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T17:55:34Z",
+  "updated": "2026-12-22T18:32:38Z",
   "tries": 1,
   "output": "00-hq/knowledge/K037.md",
   "editor_fix": 1,
@@ -1385,7 +1385,7 @@
   ],
   "output": "00-hq/knowledge/K313.md",
   "min_items": 25,
-  "updated": "2026-12-22T17:57:20Z",
+  "updated": "2026-12-22T18:34:24Z",
   "tries": 2,
   "editor_fix": 1,
   "last_error": "no model answered"
@@ -2079,5 +2079,21 @@
   },
   "output": "00-hq/knowledge/CEO-b1-20261222-2.md",
   "editor_fix": 1
+ },
+ {
+  "id": "R-b1-post-20261223",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator"
  }
 ]

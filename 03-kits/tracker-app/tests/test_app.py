@@ -327,11 +327,11 @@ def test_language_and_theme_settings(site, browser):
     expect(pg.locator(".tab").nth(3)).to_have_text("ఇంకా")                     # opens in Telugu
     pg.locator(".tab").nth(3).click()
     pg.get_by_role("button", name="हिन्दी").click()
-    expect(pg.get_by_role("button", name="आज")).to_be_visible()
+    expect(pg.get_by_role("button", name="आज", exact=True)).to_be_visible()
     pg.get_by_role("button", name="తెలుగు").click()
     pg.get_by_role("button", name="డార్క్").click()
     assert pg.evaluate("document.documentElement.dataset.theme") == "dark"
-    pg.get_by_role("button", name="ఈరోజు").click()
+    pg.get_by_role("button", name="ఈరోజు", exact=True).click()
     expect(pg.locator(".task .tn").first).to_have_text(re.compile("[ఀ-౿]"))   # Telugu topic names
     assert pg.evaluate("document.documentElement.lang") == "te"
     ctx.close()
@@ -491,7 +491,7 @@ def test_no_official_date_ask_student_then_countdown_tentative(site, browser):
     expect(pg.locator(".big")).to_have_text("90")
     expect(pg.locator(".hero")).to_contain_text("(tentative)")
     pg.get_by_role("button", name="More").click(); pg.get_by_role("button", name="తెలుగు").click()
-    pg.get_by_role("button", name="ఈరోజు").click()
+    pg.get_by_role("button", name="ఈరోజు", exact=True).click()
     expect(pg.locator(".hero")).to_contain_text("(తాత్కాలికం)")
     ctx.close()
 

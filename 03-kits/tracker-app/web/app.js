@@ -309,8 +309,8 @@
     var act = { cal: function () { go('more'); var f = document.getElementById('f-remind'); if (f) { f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center' }); } },
       first: next ? function () { var b = app.querySelector('.task:not(.done)'); if (b) { b.focus({ preventScroll: true }); b.scrollIntoView({ block: 'center' }); } } : null };
     var rows = g.steps.map(function (x) {
-      var txt = t('gs_' + x.k, { n: x.n }), kids = [h('span', { class: 'dot' }, x.done ? [svg('check')] : []), h('span', { class: 'gs-t', text: txt }),
-        h('span', { class: 'sr', text: ' · ' + t(x.done ? 'gs_yes' : 'gs_no') })];
+      var txt = t('gs_' + x.k, { n: x.n }), kids = [h('span', { class: 'dot', role: 'img', 'aria-label': t(x.done ? 'gs_yes' : 'gs_no') }, x.done ? [svg('check')] : []),
+        h('span', { class: 'gs-t', text: txt })];
       if (!x.done && act[x.k]) kids.push(h('button', { type: 'button', class: 'btn', 'aria-label': t('gs_do') + ': ' + txt, text: t('gs_do'), on: { click: act[x.k] } }));
       return h('li', { class: x.done ? 'ok' : '' }, kids);
     });

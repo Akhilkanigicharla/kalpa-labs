@@ -39,13 +39,14 @@ test("catalog: prices Akhil approved on 12 Dec; photo offers on sale (abroad wai
   assert.equal(product("__proto__"), null); assert.equal(product("nope"), null);
 });
 
-test("catalog: SearchMyAIChats Pro stays off sale until Akhil says go (₹199/mo, ₹1,499/yr, $4.99/mo, $39/yr)", () => {
-  const want = { "chatvault-month-in": [19900, "INR", 30], "chatvault-year-in": [149900, "INR", 365], "chatvault-month-intl": [499, "USD", 30], "chatvault-year-intl": [3900, "USD", 365] };
+test("catalog: SearchMyAIChats Pro stays off sale until Akhil says go (₹199/mo, ₹1,499/yr, $9.99 once abroad)", () => {
+  const want = { "chatvault-month-in": [19900, "INR", 30], "chatvault-year-in": [149900, "INR", 365], "chatvault-life-intl": [999, "USD", 0] };
   for (const [id, [amount, currency, days]] of Object.entries(want)) {
     const p = product(id);
     assert.equal(p.amount, amount); assert.equal(p.currency, currency); assert.equal(p.days, days);
     assert.equal(p.unlocks, "chatvault"); assert.equal(p.on_sale, false, `${id} must stay off sale`);
   }
+  assert.ok(!product("chatvault-month-intl") && !product("chatvault-year-intl"), "old USD subscriptions are gone");
 });
 
 test("order: amount and currency come from the catalog, never from the browser", async () => {

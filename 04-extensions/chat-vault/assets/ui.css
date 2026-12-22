@@ -114,7 +114,7 @@ label.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accen
 .skel{height:92px;border-radius:var(--r-m);background:linear-gradient(90deg,var(--soft),var(--panel),var(--soft));background-size:200% 100%;animation:sh 1.2s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
 .lock{display:inline-flex;align-items:center;gap:4px;font:600 11px var(--f-body);text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--madder)}
-.notice{border-left:4px solid var(--gold);background:color-mix(in srgb,var(--gold) 10%,var(--panel));padding:12px 14px;border-radius:var(--r-s)}
+.notice{border:1px solid color-mix(in srgb,var(--gold) 55%,var(--rule));border-radius:var(--r-m);background:color-mix(in srgb,var(--gold) 10%,var(--panel));padding:12px 14px;border-radius:var(--r-s)}
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .offer .price{font:30px var(--f-display)}
 .hero{background:var(--hero);color:var(--hero-fg);border-radius:var(--r-l);padding:24px}

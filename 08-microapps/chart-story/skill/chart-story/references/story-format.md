@@ -43,6 +43,12 @@ Every scene has `type` and `duration` (1-60 seconds), and may have `title`, `sma
 - `top`: how many bars show (3-15, default 8).
 - `highlight`: names to colour; the rest turn grey. Leave out to colour all.
 - About 0.5-0.8 seconds per period reads well (25 years ≈ 14-18 s).
+- `"cumulative": true`: add each period to the ones before (monthly sales → sales so far). Also works in `line`.
+- `"fixed_scale": true`: keep the axis at the biggest value of the whole race, so growth shows
+  as bars getting longer (by default the axis follows the leading bar).
+- `"summary": "World total:"`: a small running total of every series, under the chart.
+- `"marker": "mean"` or `"median"`: a dashed line at the average or median of the bars on
+  screen, with its value. Or `{"kind": "median", "label": "Middle of the top 10"}` for your own words.
 
 ### `line`
 Same `periods` / `series` / `csv` / `highlight` as a race. Lines draw from left to right and

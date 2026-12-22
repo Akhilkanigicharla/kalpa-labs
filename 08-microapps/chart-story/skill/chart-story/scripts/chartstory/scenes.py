@@ -224,6 +224,7 @@ class Race(Scene):
         hl = set(sc.get("highlight") or [])
         self.colors = [series_color(self.story, self.style, n, sc.get("colors")) if (not hl or n in hl)
                        else self.st["dim"] for n in self.names]
+        self.fixed_max = max(max(v) for v in self.vals) if sc.get("fixed_scale") else None
 
     def values(self, t):
         f = self.progress(t) * (self.P - 1)
@@ -260,9 +261,21 @@ class Race(Scene):
                       max(measure(nm, "sans-bold", min(34 * u, bar_h * 0.62))[0] for nm in self.names) + 4 * u)
         bx0 = x0 + label_w + 14 * u
         shown = [i for i in range(len(vals)) if pos[i] < n - 0.001]
-        vmax = max([vals[i] for i in shown] + [1e-9])
+        vmax = self.fixed_max or max([vals[i] for i in shown] + [1e-9])
         value_w = measure(fmt(vmax, self.unit), "sans-bold", min(32 * u, bar_h * 0.58))[0] + 24 * u
         span_w = x1 - bx0 - value_w
+        # an average or median line (its label takes the tick row, so ticks under it step aside)
+        mark = None
+        mk = self.sc.get("_marker")
+        if mk and shown:
+            tv = sorted(vals[i] for i in shown)
+            h = len(tv) // 2
+            mv = sum(tv) / len(tv) if mk["kind"] == "mean" else (tv[h] if len(tv) % 2 else (tv[h - 1] + tv[h]) / 2)
+            mx = bx0 + span_w * mv / vmax
+            mtxt = f"{mk['label']} {fmt(mv, self.unit)}"
+            mw = measure(mtxt, "sans-bold", 22 * u)[0]
+            ml = min(max(mx - mw / 2, x0), x1 - mw)
+            mark = (mx, mtxt, ml, ml + mw)
         # ticks along the top, scaled smoothly with the biggest bar
         step = nice_step(vmax, 3)
         gy0, gy1 = y0, y0 + n * slot + 20 * u
@@ -272,7 +285,8 @@ class Race(Scene):
             d.line([(x, gy0 + 34 * u), (x, gy1)], fill=self.st["grid"], width=max(1, int(2 * u)))
             tick = fmt(v, self.unit)
             tw = measure(tick, "sans-bold", 22 * u)[0]
-            if x - tw / 2 > last_r + 12 * u:
+            clear = not mark or x + tw / 2 < mark[2] - 12 * u or x - tw / 2 > mark[3] + 12 * u
+            if clear and x - tw / 2 > last_r + 12 * u:
                 draw_text(d, (x, gy0 + 22 * u), tick, "sans-bold", 22 * u, self.st["muted"], anchor="ms")
                 last_r = x + tw / 2
             v += step
@@ -280,6 +294,10 @@ class Race(Scene):
         # big period label in the empty corner
         psize = (150 if self.tall else 130) * u
         draw_text(d, (x1, gy1 - 18 * u), period, "serif-bold", psize, (*self.st["grid"], 255), anchor="rs")
+        if self.sc.get("summary"):  # running total of every series, under-stated so the bars stay the story
+            ttxt = f"{self.sc['summary']} {fmt(sum(vals), self.unit)}"
+            tsize = fit_size(ttxt, "sans-bold", 30 * u, (x1 - x0) * 0.9, 18 * u)
+            draw_text(d, (x1, gy1 + 30 * u), ttxt, "sans-bold", tsize, self.st["muted"], anchor="rs")
         top_pad = 44 * u
         for i in sorted(shown, key=lambda i: -pos[i]):
             y = y0 + top_pad + pos[i] * slot
@@ -295,6 +313,13 @@ class Race(Scene):
             vtxt = fmt(vals[i], self.unit)
             vsize = min(32 * u, bar_h * 0.58)
             draw_text(d, (bx0 + w + 12 * u, y + bar_h / 2), vtxt, "sans-bold", vsize, ink, anchor="lm")
+        if mark:
+            mx, mtxt, ml, mr = mark
+            yy, dash = gy0 + 34 * u, 14 * u
+            while yy < gy1:
+                d.line([(mx, yy), (mx, min(gy1, yy + dash))], fill=(*self.st["ink"], 210), width=max(2, int(3 * u)))
+                yy += dash * 1.8
+            draw_text(d, ((ml + mr) / 2, gy0 + 22 * u), mtxt, "sans-bold", 22 * u, self.st["ink"], anchor="ms")
         return img
 
 

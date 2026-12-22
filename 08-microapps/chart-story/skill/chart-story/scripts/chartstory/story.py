@@ -13,7 +13,8 @@ UNIT_STYLES = ("indian", "western", "plain", "short", "short-indian")
 MAX_SCENES, MAX_TOTAL, MAX_SERIES, MAX_PERIODS = 30, 180.0, 40, 400
 HEX = re.compile(r"^#[0-9a-fA-F]{6}$")
 SCENE_KEYS = {"type", "duration", "title", "small", "subtitle", "periods", "series", "csv", "top", "highlight", "colors",
-              "unit", "items", "text", "zero", "note", "hold"}
+              "unit", "items", "text", "zero", "note", "hold", "cumulative", "fixed_scale", "summary", "marker"}
+MARKERS = {"mean": "Average", "median": "Median"}
 
 
 class StoryError(Exception):
@@ -103,11 +104,18 @@ def normalise(story, *_):
         if typ in ("race", "line"):
             data_err(s, sc, where, errs, warns)
             names += [n for n in sc.get("series", {}) if n not in names]
+            cum = sc.get("cumulative", False)
+            if not isinstance(cum, bool):
+                errs.append(f"{where}: cumulative must be true or false")
+            elif cum and isinstance(sc.get("series"), dict):
+                sc["series"] = {n: running_sum(v) if isinstance(v, list) and all(isinstance(x, float) for x in v) else v
+                                for n, v in sc["series"].items()}
             if typ == "race":
                 top = sc.get("top", 8)
                 if not isinstance(top, int) or not 3 <= top <= 15:
                     errs.append(f"{where}: top must be a whole number from 3 to 15")
                 sc["top"] = top if isinstance(top, int) else 8
+                race_extras(sc, where, errs)
         elif typ == "compare":
             items = sc.get("items")
             if not isinstance(items, list) or not 2 <= len(items) <= 5:
@@ -124,6 +132,12 @@ def normalise(story, *_):
             sc["items"] = clean
         elif typ == "card" and not isinstance(sc.get("text"), str):
             errs.append(f"{where}: a card needs 'text'")
+        if typ != "race":
+            for k in ("fixed_scale", "summary", "marker"):
+                if k in sc:
+                    errs.append(f"{where}: '{k}' only works in a race scene")
+        if typ not in ("race", "line") and "cumulative" in sc:
+            errs.append(f"{where}: 'cumulative' only works in a race or line scene")
         for name, c in (sc.get("colors") or {}).items():
             if not (isinstance(c, str) and (HEX.match(c) or c in ("accent", "accent2", "accent3", "muted"))):
                 errs.append(f"{where}: colour for '{name}' must be #rrggbb or accent/accent2/accent3/muted")
@@ -146,6 +160,37 @@ def normalise(story, *_):
         raise StoryError("Story problems:\n- " + "\n- ".join(errs))
     s["scenes"], s["_total"], s["_names"] = out, t, names
     return s, warns
+
+
+def race_extras(sc, where, errs):
+    """Ideas from the best-starred open-source chart races (dexplo/bar_chart_race, hatemhosny/racing-bars; MIT, no code copied): fixed scale, a running total, an
+    average or median line."""
+    if not isinstance(sc.get("fixed_scale", False), bool):
+        errs.append(f"{where}: fixed_scale must be true or false")
+    summ = sc.get("summary")
+    if summ is not None and (not isinstance(summ, str) or not 1 <= len(summ) <= 40):
+        errs.append(f"{where}: summary must be a short label (up to 40 characters) shown before the running total")
+    m = sc.get("marker")
+    if m is None:
+        return
+    if isinstance(m, str):
+        m = {"kind": m}
+    if not isinstance(m, dict) or m.get("kind") not in MARKERS:
+        errs.append(f"{where}: marker must be \"mean\" or \"median\" (or {{\"kind\": \"mean\", \"label\": \"...\"}})")
+        return
+    label = m.get("label", MARKERS[m["kind"]])
+    if not isinstance(label, str) or len(label) > 30:
+        errs.append(f"{where}: marker label must be text up to 30 characters")
+        return
+    sc["_marker"] = {"kind": m["kind"], "label": label}
+
+
+def running_sum(vals):
+    out, tot = [], 0.0
+    for v in vals:
+        tot += v
+        out.append(tot)
+    return out
 
 
 def unit_err(u, where, errs):

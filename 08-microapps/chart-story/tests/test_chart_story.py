@@ -138,6 +138,31 @@ class Drawing(unittest.TestCase):
         self.assertEqual(p0, "2020")
         self.assertEqual([round(p) for p in pos0], [1, 0, 2])
 
+    def test_race_extras_from_open_source_races(self):
+        story = json.loads(json.dumps(TINY))
+        race = story["scenes"][0]
+        race.update({"cumulative": True, "fixed_scale": True, "summary": "All three:",
+                     "marker": {"kind": "median", "label": "Middle"}})
+        s, _ = normalise(story)
+        sc = s["scenes"][0]
+        raw = TINY["scenes"][0]["series"]
+        for name, vals in sc["series"].items():  # running sums, with gaps filled first
+            self.assertAlmostEqual(vals[-1], sum(fill([None if v is None else float(v) for v in raw[name]])))
+        r = make(s, sc, 0, 540, 960)
+        self.assertEqual(r.fixed_max, max(max(v) for v in sc["series"].values()))
+        for t in (0, sc["duration"] / 2, sc["duration"]):
+            self.assertEqual(r.frame(t).size, (540, 960))
+        self.assertEqual(sc["_marker"], {"kind": "median", "label": "Middle"})
+        bad = json.loads(json.dumps(TINY))
+        bad["scenes"][0].update({"cumulative": "yes", "marker": "mode", "summary": "x" * 41, "fixed_scale": 1})
+        bad["scenes"][1]["summary"] = "Total"
+        with self.assertRaises(StoryError) as cm:
+            normalise(bad)
+        msg = str(cm.exception)
+        for part in ("cumulative must be true or false", "marker must be", "summary must be a short label",
+                     "fixed_scale must be true or false", "'summary' only works in a race scene"):
+            self.assertIn(part, msg)
+
     def test_every_scene_draws_at_every_size(self):
         s, _ = normalise(json.loads(json.dumps(TINY)))
         for W, H in ((540, 960), (960, 540), (540, 540)):

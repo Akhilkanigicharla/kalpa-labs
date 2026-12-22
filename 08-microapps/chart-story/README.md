@@ -8,7 +8,7 @@ Hindi and Indian (12,34,567 · lakh · crore) or Western number formats. Sibling
 |---|---|
 | `skill/chart-story/` | the skill the buyer uploads (SKILL.md, scripts, fonts, examples, references, LICENSE.md) |
 | `tools/package.py` | builds `chart-story-v<version>.zip` (repeatable bytes) |
-| `tests/test_chart_story.py` | 19 tests: limits, number formats, story checks, CSV, ranks, drawing at 3 sizes, resume, GIF, zip |
+| `tests/test_chart_story.py` | 20 tests: limits, number formats, story checks, CSV, ranks, race extras, drawing at 3 sizes, resume, GIF, zip |
 | `research/research-2026-12-22.md` | prior art, prices people pay, example data sources, proposed offer |
 
 Run: `python3 skill/chart-story/scripts/render.py video skill/chart-story/examples/gdp-race.json -o out.mp4`

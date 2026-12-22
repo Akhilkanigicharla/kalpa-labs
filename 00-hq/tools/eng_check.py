@@ -65,7 +65,9 @@ REVIEWED = {"app.js": "i18n text from our own dictionary + constant markup",
             "app.mjs": "every value goes through esc()",
             "page.js": "BotBhai demo page script (moved verbatim from index.src.html, A220): fmt() escapes first; tables use esc()",
             "widget.js": "constant SVG markup"}
-KEY = re.compile(r"(sk-[A-Za-z0-9]{20,}|gsk_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,}|xox[bp]-[A-Za-z0-9-]{20,}|-----BEGIN (RSA )?PRIVATE KEY)")
+# sk- keys (22 Dec 2026 reel "search DevTools for sk-"): OpenRouter sk-or-v1-, OpenAI sk-proj-, Anthropic sk-ant- have hyphens
+# after the prefix that the old [A-Za-z0-9]{20,} missed; \b keeps words like "task-..." out.
+KEY = re.compile(r"(\bsk-(?:or-v1-|proj-|ant-api03-|ant-)?[A-Za-z0-9_]{20,}|gsk_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,}|xox[bp]-[A-Za-z0-9-]{20,}|-----BEGIN (RSA )?PRIVATE KEY)")
 
 
 SELECT = re.compile(r"""\b(?:L\.)?(db|rest|sb|fetchFn|fetch|call)\(\s*(?:http,\s*)?f?[`"']([^`"'\n]*\?[^`"'\n]*select=[^`"'\n]*)[`"']""")

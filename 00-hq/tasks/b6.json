@@ -313,14 +313,17 @@
   "world": "b6",
   "priority": "P2",
   "owner": "FinOps",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-03T10:30:00Z",
   "context_chars": 8000,
   "title": "A91 prep: Ledger Peaks DEPTH.md gap list",
   "details": "Read 06-finops/DEPTH.md and 06-finops/PLAN.md. List every DEPTH item that is not marked built, one line each with the file or test that would prove it, in DEPTH order. Max 20 lines. Do not mark anything built.",
   "updated": "2026-12-05T08:59:39Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K208.md"
+  "output": "00-hq/knowledge/K208.md",
+  "reviewed": "2026-12-22T15:52:07Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft incorrectly claims the files have no data and provides no gap list, which must be corrected.",
+  "closed_by": "closer (free models)"
  },
  {
   "priority": "P2",

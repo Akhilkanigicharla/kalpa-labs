@@ -73,6 +73,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}  # A479: last fallback in every task route (empty until C65)
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}  # A529: free tier, last fallback (empty until Akhil adds it)
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}  # A530: Z.ai GLM-4.7-Flash, free (empty until Akhil adds it)
           KL_PREFER: ${{ matrix.prefer }}
           MAX: ${{ github.event.inputs.max || '2' }}  # hacker checklist 12 Dec 2026: input via env, never pasted into the shell line
         run: |
@@ -114,6 +115,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}  # A529: free tier, last fallback (empty until Akhil adds it)
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}  # A530: Z.ai GLM-4.7-Flash, free (empty until Akhil adds it)
         run: python3 00-hq/agents/closer.py --max-judge 12
       - run: python3 00-hq/agents/review_queue.py
       - name: Agents improve their own rules (A529, atlas-gic loop; add-only, kept or reverted on the pass rate)

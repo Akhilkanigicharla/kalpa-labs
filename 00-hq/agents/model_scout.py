@@ -20,6 +20,7 @@ LISTS = [  # provider, list url, key env (None = public), how to read ids, chat 
     ("Groq", "https://api.groq.com/openai/v1/models", R.GQ, lambda d: [m["id"] for m in d.get("data", []) if m.get("active", True)], R.GQ_URL, R.GQ),
     ("Gemini API", "https://generativelanguage.googleapis.com/v1beta/openai/models", R.GM, lambda d: [m["id"].split("/")[-1] for m in d.get("data", [])], R.GM_URL, R.GM),
     ("SambaNova", "https://api.sambanova.ai/v1/models", R.SN, lambda d: [m["id"] for m in d.get("data", [])], R.SN_URL, R.SN),
+    ("Z.ai", "https://api.z.ai/api/paas/v4/models", R.ZAI, lambda d: [m["id"] for m in d.get("data", [])], R.ZAI_URL, R.ZAI),
 ]
 SKIP = ("embed", "whisper", "tts", "guard", "image", "vision-preview", "orpheus", "audio", "imagen", "veo", "aqa", "toolcall")
 

@@ -147,11 +147,12 @@ def chunks(text, max_words=4):
 def caption_times(text, start, seconds):
     parts = chunks(text)
     total = sum(len(p) + 3 for p in parts)
-    t, res = start, []
+    t, res, new_sentence = start, [], True
     for p in parts:
         d = seconds * (len(p) + 3) / total
         c = p.strip(",;:.")
-        res.append((c[:1].upper() + c[1:], round(t, 2), round(t + d, 2)))
+        res.append(((c[:1].upper() + c[1:]) if new_sentence else c, round(t, 2), round(t + d, 2)))
+        new_sentence = p.rstrip().endswith((".", "?", "!"))
         t += d
     return res
 

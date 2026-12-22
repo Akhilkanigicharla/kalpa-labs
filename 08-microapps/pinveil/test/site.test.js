@@ -61,7 +61,7 @@ test("honest copy: the security page lists what PinVeil does not protect against
     assert.doesNotMatch(text, /cameras and AI can't read/i, f + ": the old overclaim");
   }
   assert.match(read("index.html"), /not for bank card PINs/i);
-  assert.match(read("docs/ai.html"), /Not yet\. PinVeil doesn't publish a Model Context Protocol server/);
+  assert.match(read("docs/ai.html"), /isn't on the npm registry yet/);
 });
 
 test("code: no Math.random, no innerHTML, and only src/api.js talks to the network", () => {

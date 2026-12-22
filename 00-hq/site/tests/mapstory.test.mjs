@@ -49,6 +49,19 @@ test("catalog: skill ₹299 / $9 and video ₹499 / $15, all off until Akhil's g
   for (const k of ["mapstory-in", "mapstory-intl", "mapstory-video-in", "mapstory-video-intl"]) assert.equal(c[k].days, 0);
 });
 
+test("catalog: Chart Story ₹299 / $9 and both skills ₹499 / $15 (22 Dec 2026, Akhil: \"chart story use both\")", () => {
+  const c = CATALOG.items;
+  assert.deepEqual([c["chartstory-in"].amount, c["chartstory-in"].currency, c["chartstory-in"].unlocks], [29900, "INR", "chartstory"]);
+  assert.deepEqual([c["chartstory-intl"].amount, c["chartstory-intl"].currency], [900, "USD"]);
+  assert.deepEqual([c["storypack-in"].amount, c["storypack-in"].currency, c["storypack-in"].unlocks], [49900, "INR", "storypack"]);
+  assert.deepEqual([c["storypack-intl"].amount, c["storypack-intl"].currency], [1500, "USD"]);
+  for (const k of ["chartstory-in", "storypack-in"]) assert.equal(c[k].on_sale, true, `${k} is on sale`);
+  for (const k of ["chartstory-intl", "storypack-intl"]) assert.equal(c[k].on_sale, false, `${k} waits for PayPal keys`);
+  for (const k of ["chartstory-in", "chartstory-intl", "storypack-in", "storypack-intl"]) {
+    assert.equal(c[k].days, 0); assert.equal(c[k].app, "/map-story/download/");
+  }
+});
+
 test("brief: checks fields, strips markup and control characters, refuses bots", async () => {
   const s = memStore();
   const ok = await (await saveBrief(post("/map-story/api/brief", BRIEF), { store: s, ip: ip() })).json();
@@ -145,4 +158,29 @@ test("skill file: only a paid mapstory unlock gets the zip", async () => {
   assert.equal(ok.status, 200); assert.match(ok.headers.get("content-disposition"), /map-story-v1\.0\.0\.zip/);
   const vid = await skillFile(post("/map-story/api/file", { unlock: unlock("mapstory-video") }), opts);
   assert.equal(vid.status, 402);
+});
+
+test("skill file: Chart Story for chartstory or storypack; the pack also gets Map Story; nothing else crosses over", async () => {
+  const s = memStore();
+  const opts = { env: RZ, store: s, ip: ip(), fetchImpl: rzp() };
+  await s.set("skill:zip", "PK\u0003\u0004map", { metadata: { name: "map-story-v1.1.0.zip" } });
+  const none = await skillFile(post("/map-story/api/file", { unlock: unlock("chartstory"), skill: "chart" }), opts);
+  assert.equal(none.status, 503, "chart zip not uploaded yet");
+  await s.set("chart:zip", "PK\u0003\u0004chart", { metadata: { name: "chart-story-v1.0.0.zip" } });
+  for (const [item, skill, status, name] of [
+    ["chartstory", "chart", 200, "chart-story-v1.0.0.zip"], ["storypack", "chart", 200, "chart-story-v1.0.0.zip"],
+    ["storypack", "map", 200, "map-story-v1.1.0.zip"], ["storypack", undefined, 200, "map-story-v1.1.0.zip"],
+    ["chartstory", "map", 402], ["mapstory", "chart", 402], ["mapstory-video", "chart", 402],
+  ]) {
+    const r = await skillFile(post("/map-story/api/file", { unlock: unlock(item), skill }), { ...opts, ip: ip() });
+    assert.equal(r.status, status, `${item} -> ${skill}`);
+    if (name) assert.match(r.headers.get("content-disposition"), new RegExp(name.replace(/\./g, "\\.")));
+  }
+  for (const skill of ["both", "", 1, ["chart"], "__proto__", "constructor"]) {
+    const r = await skillFile(post("/map-story/api/file", { unlock: unlock("storypack"), skill }), { ...opts, ip: ip() });
+    assert.equal(r.status, 400, `skill ${JSON.stringify(skill)} is refused`);
+  }
+  await s.set("chart:zip", "PK\u0003\u0004chart", { metadata: { name: "../evil.zip" } });
+  const odd = await skillFile(post("/map-story/api/file", { unlock: unlock("chartstory"), skill: "chart" }), { ...opts, ip: ip() });
+  assert.match(odd.headers.get("content-disposition"), /filename="chart-story\.zip"/);
 });

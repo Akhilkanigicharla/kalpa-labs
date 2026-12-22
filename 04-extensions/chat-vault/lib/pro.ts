@@ -26,7 +26,7 @@ export const PRO_LINES = [
   "Unlimited folders and prompts",
   "Code snippet library: every code block from every chat",
   "Smart tags suggested from your own chats",
-  "Export everything for Obsidian or Notes as one zip",
+  "Export everything for Obsidian or Notion as one zip",
   "Backups locked with your own passphrase",
 ] as const;
 

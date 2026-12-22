@@ -1,7 +1,8 @@
 {
  "calls": {
-  "GEMINI_API_KEY|gemini-4-hydrogen": 1,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 1
+  "GEMINI_API_KEY|gemini-4-hydrogen": 2,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 3,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 1
  },
  "date": "2026-12-22",
  "spent": []

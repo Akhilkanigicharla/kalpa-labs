@@ -5582,7 +5582,7 @@
   "kind": "mkt_copy",
   "title": "3 English posts: M-tips-b8-2026w52",
   "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. Check this before you print a QR code.\n2. Low contrast prints make QR codes fail. UNVERIFIED\n3. Which QR code never stops working?",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-22T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "copy",
@@ -5602,16 +5602,16 @@
    "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-22T00:21:02Z",
+  "updated": "2026-12-22T00:51:29Z",
   "model": "gemini-4-hydrogen",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
+   "accuracy": 5,
+   "usefulness": 4,
    "complete": 5,
-   "rules": 2
+   "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Add “(UNVERIFIED)” after the sentence “Low contrast prints make QR codes fail.” in POST 2.\n- Insert a local reference (e.g., “in Hyderabad”) in the opening line or a step of each post.\n- Verify that any other statements not found in repo files are marked “(UNVERIFIED)”.\n- Keep each sentence ≤ 18 words (already satisfied).\n- Ensure each post still has only one CTA link."
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-copy.md"
  }
 ]

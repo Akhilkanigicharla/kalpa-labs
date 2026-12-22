@@ -1,0 +1,372 @@
+{
+ "periods": {
+  "2017 to Dec 2026 (out of sample)": [
+   "2017-01-01",
+   "2100-01-01"
+  ],
+  "2017-2020": [
+   "2017-01-01",
+   "2021-01-01"
+  ],
+  "2021-2024": [
+   "2021-01-01",
+   "2025-01-01"
+  ],
+  "2025 to Dec 2026": [
+   "2025-01-01",
+   "2100-01-01"
+  ],
+  "last 12 months": [
+   "2025-12-11",
+   "2100-01-01"
+  ]
+ },
+ "embargo_days": 5,
+ "size_range": [
+  0.5,
+  1.5
+ ],
+ "features": [
+  "side",
+  "hour_sin",
+  "hour_cos",
+  "dow",
+  "atr_h1_pct",
+  "atr_d1_pct",
+  "vol_ratio",
+  "trend20",
+  "dist20",
+  "mom4h",
+  "mom24h",
+  "dayrange_atr",
+  "stop_atr",
+  "ema_d1_side",
+  "min_to_gate",
+  "min_since_gate",
+  "agree4h",
+  "against4h",
+  "open_same",
+  "recent_setup",
+  "recent_all"
+ ],
+ "variants": {
+  "v1.8": {
+   "2017 to Dec 2026 (out of sample)": {
+    "trades": 12058,
+    "win": 0.247,
+    "avg_r": 0.107,
+    "usd": 13618.0,
+    "usd_per_trade": 1.13,
+    "pf": 1.17,
+    "usd_stress": 9111.0,
+    "pf_stress": 1.11,
+    "avg_win": 30.79,
+    "avg_loss": -8.6,
+    "max_dd": 2987.0,
+    "avg_risk_usd": 11.38,
+    "max_dd_pct": 25.1,
+    "trades_per_day": 4.65
+   },
+   "2017-2020": {
+    "trades": 5002,
+    "win": 0.257,
+    "avg_r": 0.018,
+    "usd": 4729.0,
+    "usd_per_trade": 0.95,
+    "pf": 1.15,
+    "usd_stress": 2273.0,
+    "pf_stress": 1.07,
+    "avg_win": 27.68,
+    "avg_loss": -8.31,
+    "max_dd": 2987.0,
+    "avg_risk_usd": 11.13,
+    "max_dd_pct": 25.1,
+    "trades_per_day": 4.8
+   },
+   "2021-2024": {
+    "trades": 5442,
+    "win": 0.233,
+    "avg_r": 0.134,
+    "usd": 4489.0,
+    "usd_per_trade": 0.82,
+    "pf": 1.14,
+    "usd_stress": 2790.0,
+    "pf_stress": 1.08,
+    "avg_win": 28.71,
+    "avg_loss": -7.66,
+    "max_dd": 2090.0,
+    "avg_risk_usd": 10.04,
+    "max_dd_pct": 19.6,
+    "trades_per_day": 5.22
+   },
+   "2025 to Dec 2026": {
+    "trades": 1614,
+    "win": 0.261,
+    "avg_r": 0.29,
+    "usd": 4400.0,
+    "usd_per_trade": 2.73,
+    "pf": 1.29,
+    "usd_stress": 4048.0,
+    "pf_stress": 1.26,
+    "avg_win": 46.52,
+    "avg_loss": -12.78,
+    "max_dd": 2770.0,
+    "avg_risk_usd": 16.7,
+    "max_dd_pct": 23.2,
+    "trades_per_day": 3.2
+   },
+   "last 12 months": {
+    "trades": 459,
+    "win": 0.279,
+    "avg_r": 0.654,
+    "usd": 3470.0,
+    "usd_per_trade": 7.56,
+    "pf": 1.59,
+    "usd_stress": 3371.0,
+    "pf_stress": 1.56,
+    "avg_win": 73.31,
+    "avg_loss": -17.87,
+    "max_dd": 1633.0,
+    "avg_risk_usd": 23.4,
+    "max_dd_pct": 12.4,
+    "trades_per_day": 1.77
+   },
+   "years": {
+    "2016": 885.0,
+    "2017": 1627.0,
+    "2018": -2223.0,
+    "2019": 1149.0,
+    "2020": 4177.0,
+    "2021": -644.0,
+    "2022": 1723.0,
+    "2023": 1864.0,
+    "2024": 1546.0,
+    "2025": 1151.0,
+    "2026": 3249.0
+   }
+  },
+  "v1.8 + sizing brain (weighted logistic)": {
+   "2017 to Dec 2026 (out of sample)": {
+    "trades": 11552,
+    "win": 0.247,
+    "avg_r": 0.085,
+    "usd": 11448.0,
+    "usd_per_trade": 0.99,
+    "pf": 1.15,
+    "usd_stress": 6887.0,
+    "pf_stress": 1.08,
+    "avg_win": 31.73,
+    "avg_loss": -9.07,
+    "max_dd": 3380.0,
+    "avg_risk_usd": 12.02,
+    "max_dd_pct": 29.2,
+    "trades_per_day": 4.46
+   },
+   "2017-2020": {
+    "trades": 4944,
+    "win": 0.256,
+    "avg_r": -0.002,
+    "usd": 3834.0,
+    "usd_per_trade": 0.78,
+    "pf": 1.12,
+    "usd_stress": 1380.0,
+    "pf_stress": 1.04,
+    "avg_win": 27.81,
+    "avg_loss": -8.52,
+    "max_dd": 3380.0,
+    "avg_risk_usd": 11.49,
+    "max_dd_pct": 29.2,
+    "trades_per_day": 4.74
+   },
+   "2021-2024": {
+    "trades": 5274,
+    "win": 0.233,
+    "avg_r": 0.144,
+    "usd": 4286.0,
+    "usd_per_trade": 0.81,
+    "pf": 1.12,
+    "usd_stress": 2487.0,
+    "pf_stress": 1.07,
+    "avg_win": 31.48,
+    "avg_loss": -8.53,
+    "max_dd": 2644.0,
+    "avg_risk_usd": 11.16,
+    "max_dd_pct": 23.8,
+    "trades_per_day": 5.06
+   },
+   "2025 to Dec 2026": {
+    "trades": 1334,
+    "win": 0.264,
+    "avg_r": 0.178,
+    "usd": 3328.0,
+    "usd_per_trade": 2.49,
+    "pf": 1.25,
+    "usd_stress": 3020.0,
+    "pf_stress": 1.23,
+    "avg_win": 46.68,
+    "avg_loss": -13.34,
+    "max_dd": 2114.0,
+    "avg_risk_usd": 17.38,
+    "max_dd_pct": 16.9,
+    "trades_per_day": 2.64
+   },
+   "last 12 months": {
+    "trades": 370,
+    "win": 0.262,
+    "avg_r": -0.041,
+    "usd": 282.0,
+    "usd_per_trade": 0.76,
+    "pf": 1.05,
+    "usd_stress": 198.0,
+    "pf_stress": 1.03,
+    "avg_win": 60.89,
+    "avg_loss": -20.6,
+    "max_dd": 1495.0,
+    "avg_risk_usd": 25.48,
+    "max_dd_pct": 13.3,
+    "trades_per_day": 1.42
+   },
+   "years": {
+    "2016": 885.0,
+    "2017": 1382.0,
+    "2018": -2753.0,
+    "2019": 1202.0,
+    "2020": 4003.0,
+    "2021": -588.0,
+    "2022": 1839.0,
+    "2023": 1397.0,
+    "2024": 1638.0,
+    "2025": 2971.0,
+    "2026": 358.0
+   }
+  },
+  "v1.8 + sizing brain (LightGBM return)": {
+   "2017 to Dec 2026 (out of sample)": {
+    "trades": 11809,
+    "win": 0.253,
+    "avg_r": 0.087,
+    "usd": 13534.0,
+    "usd_per_trade": 1.15,
+    "pf": 1.15,
+    "usd_stress": 8631.0,
+    "pf_stress": 1.09,
+    "avg_win": 34.48,
+    "avg_loss": -10.17,
+    "max_dd": 3445.0,
+    "avg_risk_usd": 13.77,
+    "max_dd_pct": 27.9,
+    "trades_per_day": 4.56
+   },
+   "2017-2020": {
+    "trades": 4938,
+    "win": 0.257,
+    "avg_r": -0.007,
+    "usd": 5794.0,
+    "usd_per_trade": 1.17,
+    "pf": 1.17,
+    "usd_stress": 3082.0,
+    "pf_stress": 1.08,
+    "avg_win": 32.15,
+    "avg_loss": -9.52,
+    "max_dd": 3445.0,
+    "avg_risk_usd": 13.14,
+    "max_dd_pct": 27.9,
+    "trades_per_day": 4.73
+   },
+   "2021-2024": {
+    "trades": 5355,
+    "win": 0.233,
+    "avg_r": 0.135,
+    "usd": 3158.0,
+    "usd_per_trade": 0.59,
+    "pf": 1.09,
+    "usd_stress": 1314.0,
+    "pf_stress": 1.03,
+    "avg_win": 32.12,
+    "avg_loss": -8.99,
+    "max_dd": 3178.0,
+    "avg_risk_usd": 12.01,
+    "max_dd_pct": 29.6,
+    "trades_per_day": 5.14
+   },
+   "2025 to Dec 2026": {
+    "trades": 1516,
+    "win": 0.315,
+    "avg_r": 0.223,
+    "usd": 4581.0,
+    "usd_per_trade": 3.02,
+    "pf": 1.26,
+    "usd_stress": 4235.0,
+    "pf_stress": 1.24,
+    "avg_win": 46.83,
+    "avg_loss": -17.09,
+    "max_dd": 3038.0,
+    "avg_risk_usd": 22.0,
+    "max_dd_pct": 24.8,
+    "trades_per_day": 3.01
+   },
+   "last 12 months": {
+    "trades": 480,
+    "win": 0.379,
+    "avg_r": 0.162,
+    "usd": 2647.0,
+    "usd_per_trade": 5.52,
+    "pf": 1.32,
+    "usd_stress": 2543.0,
+    "pf_stress": 1.31,
+    "avg_win": 59.45,
+    "avg_loss": -27.43,
+    "max_dd": 1270.0,
+    "avg_risk_usd": 33.08,
+    "max_dd_pct": 10.3,
+    "trades_per_day": 1.85
+   },
+   "years": {
+    "2016": 885.0,
+    "2017": 2017.0,
+    "2018": -2640.0,
+    "2019": 1723.0,
+    "2020": 4695.0,
+    "2021": -946.0,
+    "2022": 669.0,
+    "2023": 1941.0,
+    "2024": 1496.0,
+    "2025": 1979.0,
+    "2026": 2602.0
+   }
+  }
+ },
+ "size_check": {
+  "v1.8 + sizing brain (weighted logistic)": {
+   "mean_size": 0.952,
+   "big_trades_r_stress": -0.002,
+   "small_trades_r_stress": 0.1309,
+   "corr_size_r": -0.0087
+  },
+  "v1.8 + sizing brain (LightGBM return)": {
+   "mean_size": 1.016,
+   "big_trades_r_stress": 0.1412,
+   "small_trades_r_stress": 0.035,
+   "corr_size_r": 0.0046
+  }
+ },
+ "best": "v1.8 + sizing brain (LightGBM return)",
+ "verdict": {
+  "best": "v1.8 + sizing brain (LightGBM return)",
+  "beats_profit": false,
+  "beats_dd": false,
+  "ship": false
+ },
+ "label_shuffle_usd_stress": {
+  "real": 8631.0,
+  "shuffled": [
+   6077.0,
+   12834.0,
+   5768.0,
+   12000.0,
+   6830.0
+  ],
+  "share_shuffled_at_least_real": 0.4
+ },
+ "reproducible_size_share": 0.0929
+}

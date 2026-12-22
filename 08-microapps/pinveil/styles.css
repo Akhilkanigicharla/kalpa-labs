@@ -56,14 +56,16 @@ section{padding:28px 0}
 /* the keypad */
 .pv{display:block;max-width:340px;margin:0 auto}
 .pv-dots{display:flex;justify-content:center;gap:14px;min-height:24px;margin:6px 0 16px}
-.pv-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--muted)}
-.pv-dot.on{background:var(--fg);border-color:var(--fg)}
+.pv-dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--pv-fn-fg)}
+.pv-dot.on{background:var(--pv-key-fg);border-color:var(--pv-key-fg)}
 .pv-pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pv-key{min-height:64px;border-radius:16px;border:1px solid var(--rule);background:var(--soft);color:var(--fg);font:700 28px/1 var(--f-mono);cursor:pointer;user-select:none;-webkit-user-select:none}
-.pv-key.pv-fn{font:600 16px/1 var(--f-body);color:var(--muted);background:transparent}
+/* Theme hooks for businesses (idea from simple-keyboard, MIT): set these on <pin-veil> or any parent to use your own colours. */
+.pv{--pv-key-bg:var(--soft);--pv-key-fg:var(--fg);--pv-key-border:var(--rule);--pv-fn-fg:var(--muted);--pv-radius:16px}
+.pv-key{min-height:64px;border-radius:var(--pv-radius);border:1px solid var(--pv-key-border);background:var(--pv-key-bg);color:var(--pv-key-fg);font:700 28px/1 var(--f-mono);cursor:pointer;user-select:none;-webkit-user-select:none}
+.pv-key.pv-fn{font:600 16px/1 var(--f-body);color:var(--pv-fn-fg);background:transparent}
 .pv-key:disabled{opacity:.5;cursor:not-allowed}
 .pv-pressing .pv-key[data-slot]{color:transparent}            /* labels hide while a finger is down */
-.pv-veiled .pv-key[data-slot]{background:repeating-linear-gradient(135deg,var(--soft) 0 8px,var(--panel) 8px 16px)}
+.pv-veiled .pv-key[data-slot]{background:repeating-linear-gradient(135deg,var(--pv-key-bg) 0 8px,var(--panel) 8px 16px)}
 .pv-pulse{animation:pv-pulse 220ms var(--ease)}               /* the same pulse for every key: says nothing about which */
 @keyframes pv-pulse{50%{transform:scale(.985)}}
 .pv-locked{opacity:.6}
@@ -96,3 +98,5 @@ summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:p
 @media (prefers-reduced-motion:reduce){.pv-pulse{animation:none}}
 code{font-family:var(--f-mono);font-variant-numeric:slashed-zero;font-size:.92em;background:var(--soft);padding:1px 5px;border-radius:6px;overflow-wrap:anywhere}
 .pv-key,.pv-phone-cell,.cam-cell{font-variant-numeric:slashed-zero}
+.pair-qr{background:#fff;padding:10px;border-radius:12px;max-width:200px;margin:8px auto}
+.pair-qr svg{display:block;width:100%;height:auto}

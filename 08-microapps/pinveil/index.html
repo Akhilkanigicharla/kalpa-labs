@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'none'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="theme-color" content="#1D3A25">
 <meta name="description" content="PinVeil is a PIN pad that cameras and AI can't read: numbers move after every tap and hide from anyone but you. For kiosks, apps and shared screens.">
@@ -18,7 +18,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pinveil.netlify.app/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","logo":"https://pinveil.netlify.app/og.png"},{"@type":"WebSite","@id":"https://pinveil.netlify.app/#site","name":"PinVeil","url":"https://pinveil.netlify.app/","inLanguage":"en","publisher":{"@id":"https://pinveil.netlify.app/#org"}},{"@type":"SoftwareApplication","name":"PinVeil","url":"https://pinveil.netlify.app/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","description":"A PIN pad that cameras and AI can't read: numbers move after every tap and hide from anyone but the person typing.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"publisher":{"@id":"https://pinveil.netlify.app/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pinveil.netlify.app/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","logo":"https://pinveil.netlify.app/og.png"},{"@type":"WebSite","@id":"https://pinveil.netlify.app/#site","name":"PinVeil","url":"https://pinveil.netlify.app/","inLanguage":"en","publisher":{"@id":"https://pinveil.netlify.app/#org"}},{"@type":"SoftwareApplication","name":"PinVeil","url":"https://pinveil.netlify.app/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","description":"A PIN pad that cameras and AI can't read: numbers move after every tap and hide from anyone but the person typing.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Starter","price":"19","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"49","priceCurrency":"USD"}],"publisher":{"@id":"https://pinveil.netlify.app/#org"}}]}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="tap.css">
@@ -64,7 +64,10 @@
       <div class="side">
         <div id="phoneBox" class="card hidden">
           <h3>Your phone</h3>
-          <p class="muted">Only you look at this screen.</p>
+          <p class="muted">Scan this code with your phone's camera. Only you look at your phone.</p>
+          <div class="pair-qr" id="pairQr" role="img" aria-label="Pairing code for your phone"></div>
+          <p class="msg" id="pairMsg" role="status"></p>
+          <p class="muted">No second phone? This is what it would show:</p>
           <div class="phone" id="phone"></div>
           <p class="row"><a id="phoneLink" href="phone" target="_blank" rel="noopener">Open the phone view in a new window</a></p>
         </div>
@@ -115,17 +118,17 @@
       <li>Wallets, admin panels and staff logins</li>
     </ul>
     <div class="grid3">
-      <div class="card"><h3>Early access</h3><p class="price">Free</p><p>Shuffle and Earphones modes for your website or kiosk while we onboard the first businesses.</p></div>
-      <div class="card"><h3>Business</h3><p class="price">Coming soon</p><p>All three modes, your own colours and email help.</p></div>
-      <div class="card"><h3>Kiosk</h3><p class="price">Coming soon</p><p>Phone Veil across devices by QR pairing, a server check of the PIN, and setup help.</p></div>
+      <div class="card"><h3>Free</h3><p class="price">$0</p><p>Shuffle and Earphones modes on one site, up to 1,000 unlocks a month, with a small PinVeil mark.</p></div>
+      <div class="card"><h3>Starter</h3><p class="price">$19 a month</p><p>Phone Veil pairing by QR code, your own colours, no mark, up to 50,000 unlocks a month. $190 if you pay yearly.</p></div>
+      <div class="card"><h3>Pro</h3><p class="price">$49 a month</p><p>Everything in Starter for kiosks and shared screens, with priority email help. $490 if you pay yearly. Server-drawn keys are coming to this plan.</p></div>
     </div>
     <p class="row"><a class="btn" href="mailto:aakhiil51458@gmail.com?subject=PinVeil%20early%20access&amp;body=Business%20name%3A%0AWhere%20you%20take%20PINs%20(website%2C%20kiosk%2C%20app)%3A%0A">Join early access</a></p>
-    <p class="muted">Or write to aakhiil51458@gmail.com. We reply within one working day.</p>
+    <p class="muted">Prices in US dollars, paid by PayPal, with no hidden fees: the price shown is the price you pay. In India: ₹999 and ₹2,999 a month by Razorpay. Or write to aakhiil51458@gmail.com. We reply within one working day.</p>
   </section>
 
   <section aria-labelledby="faqH">
     <h2 id="faqH">Questions</h2>
-    <details><summary>Is my PIN sent anywhere?</summary><p>No. On this page the PIN never leaves your browser, and the page is not allowed to make network requests at all.</p></details>
+    <details><summary>Is my PIN sent anywhere?</summary><p>No. Your PIN and your taps never leave the keypad. Only in Phone Veil, the positions of the numbers go to your own phone, locked with a key that exists only inside the code you scan. Our server passes them on without being able to read them and forgets them within 10 minutes.</p></details>
     <details><summary>Does shuffling alone stop every camera?</summary><p>No. If a camera sees both your hand and the screen, it can read the numbers you press. That is why PinVeil adds Earphones and Phone Veil on top of the shuffle.</p></details>
     <details><summary>Is the Earphones mode hard to use?</summary><p>It takes a few seconds more. You hear one number, add it to your digit and tap the last digit of the answer. 7 plus 5 is 12, so you tap 2.</p></details>
     <details><summary>Can blind or low-vision people use it?</summary><p>Yes. In Shuffle mode every key is read aloud by the phone's screen reader, which is private when you wear earphones. Physical number keys work too.</p></details>
@@ -133,10 +136,13 @@
   </section>
 </main>
 <footer class="foot"><div class="foot-in">
-  <p>© 2026 <a href="https://kalpalabs.dpdns.org/">Kalpa Labs</a>, Hyderabad, India. PinVeil is made by Kalpa Labs. <a href="privacy">Privacy</a> · <a href="https://kalpalabs.dpdns.org/terms">Terms</a> · <a href="https://kalpalabs.dpdns.org/cookies">Cookies</a></p>
+  <p>© 2026 <a href="https://kalpalabs.dpdns.org/">Kalpa Labs</a>, Hyderabad, India. PinVeil is made by Kalpa Labs. <a href="privacy">Privacy</a> · <a href="https://kalpalabs.dpdns.org/terms">Terms</a> · <a href="https://kalpalabs.dpdns.org/cookies">Cookies</a> · <a href="https://kalpalabs.dpdns.org/refunds">Refunds</a></p>
 </div></footer>
 <script src="src/core.js"></script>
 <script src="src/keypad.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="src/render.js"></script>
+<script src="src/relay.js"></script>
 <script src="src/app.js"></script>
 </body>
 </html>

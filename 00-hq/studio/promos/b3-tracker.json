@@ -1,0 +1,15 @@
+{
+  "_about": "Kits demo, remade 22 Dec 2026 after Akhil rejected the text-card reel. Hook, problem, proof (real app footage), offer, call to action. Every product fact is a claim from 00-hq/sales/offers.json (b3-tracker) or 03-kits/docs/tracker-release-2026-12-05.md. Not public until the marketing legal pack and Akhil's tap.",
+  "product": "b3-tracker",
+  "exam": "tg-tet",
+  "link": "kalpalabs.dpdns.org/kits/app",
+  "music_query": "acoustic calm",
+  "scenes": [
+    {"id": "hook", "kind": "title", "say": "Huge syllabus. Not much time?", "title": "Huge syllabus.\nNot much time?"},
+    {"id": "problem", "kind": "footage", "footage": "welcome", "say": "Planning what to study each day can eat the hours you need for studying.", "title": "Stop planning.\nStart studying."},
+    {"id": "tasks", "kind": "footage", "footage": "today", "say": "This free tracker turns the official syllabus into day-size tasks. Tick each one off as you finish.", "title": "The official syllabus,\nin day-size tasks"},
+    {"id": "revise", "kind": "footage", "footage": "progress", "say": "Topics come back for revision after one, three, seven and twenty-one days, and it tells you plainly when time is short.", "title": "Revision on days\n1, 3, 7 and 21"},
+    {"id": "offer", "kind": "footage", "footage": "telugu", "say": "It's free, needs no sign-up, works offline, and speaks Telugu, English and Hindi.", "title": "Free · No sign-up\nWorks offline"},
+    {"id": "cta", "kind": "cta", "say": "Start free today. The link is on your screen.", "title": "Start free today"}
+  ]
+}

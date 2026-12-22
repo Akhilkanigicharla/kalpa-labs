@@ -369,8 +369,10 @@ def load(path: Path, default):
         return default
 
 
-def run(cfg: dict, state: dict, now: datetime, get=fetch, check=alive, render=fetch_rendered) -> tuple[list[tuple[dict, dict]], list[str]]:
-    """One pass over every source. Returns ([(alert, source)], report lines)."""
+def run(cfg: dict, state: dict, now: datetime, get=fetch, check=alive, render=fetch_rendered,
+        samples: dict | None = None) -> tuple[list[tuple[dict, dict]], list[str]]:
+    """One pass over every source. Returns ([(alert, source)], report lines). `samples` collects what was found
+    on each page (for the --sample preview only; never posted)."""
     stamp = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     ready, report = [], []
     for src in cfg["sources"]:
@@ -382,6 +384,8 @@ def run(cfg: dict, state: dict, now: datetime, get=fetch, check=alive, render=fe
                 ok = True
                 found.update(candidates(src, url, body))
             report.append(f"{src['name']}: {url} -> {code or 'no answer'}")
+        if samples is not None and ok:
+            samples[src["id"]] = list(found.items())
         alerts = step(state, src, found if ok else None, stamp, check=check)
         s = state[src["id"]]
         report.append(f"{src['name']}: {'read' if ok else 'NOT READ'}; {len(found)} official links; "
@@ -395,13 +399,16 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--live", action="store_true")
     ap.add_argument("--preview", default="")
     ap.add_argument("--state", default=str(HERE / "state.json"))
+    ap.add_argument("--sample", type=int, default=0,
+                    help="dry run only: also show N notices from each official page as they would look (for a preview)")
     a = ap.parse_args(argv)
 
     cfg = load(HERE / "sources.json", {})
     state_path = Path(a.state)
     state = load(state_path, {})
     now = datetime.now(timezone.utc)
-    ready, report = run(cfg, state, now)
+    samples: dict = {}
+    ready, report = run(cfg, state, now, samples=samples)
     print("\n".join(report))
 
     token, chat = os.environ.get("TELEGRAM_BOT_TOKEN", ""), os.environ.get("TG_JOBS_CHANNEL_ID", "")
@@ -423,6 +430,16 @@ def main(argv: list[str]) -> int:
             print("---- would post ----\n" + text)
     if len(ready) > MAX_POSTS_PER_RUN:
         print(f"{len(ready) - MAX_POSTS_PER_RUN} more wait for the next run.")
+    if a.sample and not live:
+        by_id = {x["id"]: x for x in cfg["sources"]}
+        for sid, items in samples.items():
+            src = by_id[sid]
+            notices = [it for it in items if re.search(r"notif|recruit|press|key|result", it[1]["title"], re.I)]
+            for key, it in (notices or items)[: a.sample]:
+                text = message({"key": key, "source": sid, "url": it["url"], "title": it["title"], "first": ""},
+                               src, cfg.get("kits", []), now.astimezone(IST))
+                msgs.append(text)
+                print("---- sample (not posted) ----\n" + json.dumps(text, ensure_ascii=False))
     if a.preview:
         Path(a.preview).write_text(preview_html(msgs), encoding="utf-8")
     if live or not state_path.exists():

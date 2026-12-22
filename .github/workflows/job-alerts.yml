@@ -26,7 +26,7 @@ jobs:
       - run: pip install pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
       - run: python -m pytest -q 03-kits/job-alerts/test_alerts.py
       - name: Reach the official sites (dry run, posts nothing, saves nothing)
-        run: python 03-kits/job-alerts/alerts.py --state /tmp/probe-state.json --preview /tmp/preview.html
+        run: python 03-kits/job-alerts/alerts.py --state /tmp/probe-state.json --preview /tmp/preview.html --sample 4
   post:
     if: github.event_name != 'push'
     needs: test

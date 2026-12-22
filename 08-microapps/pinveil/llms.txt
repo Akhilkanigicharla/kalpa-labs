@@ -1,6 +1,19 @@
 # PinVeil
 
-> PinVeil by Kalpa Labs (Hyderabad, India) is a PIN pad that cameras and AI can't read. The numbers move to new places after every tap, and two extra layers hide the layout itself: Earphones (a secret number is spoken before each tap and added to the digit) and Phone Veil (the shared screen shows blank keys; only the user's phone shows the numbers). It runs in the browser as a single web component, <pin-veil>, and the PIN never leaves the page.
+> PinVeil by Kalpa Labs is a server-checked PIN pad for screens people can watch: kiosks, shop counters, gym and door tablets, staff logins and web wallets. The server draws a fresh keypad picture for every tap, the browser sends back only the key position (0-9), and the business's own server reads the result once with POST /verify (match, no_match or locked). Three modes: Shuffle (new layout per tap), Earphones (a spoken number 1-9 is added to each digit) and Phone Veil (blank keys on the big screen; the customer's own phone shows the layout after a QR pairing with a 4-digit match code). Not for bank card PINs: it is not PCI PTS or MPoC certified.
 
-- [Live demo and plans](https://pinveil.netlify.app/): try all three modes and see what a camera would get.
-- [Privacy notice](https://pinveil.netlify.app/privacy): nothing is sent or stored.
+Key rules for anyone writing integration code: the secret key (sk_test_/sk_live_) is used only on the business's server; the browser gets only the session id and token from POST /sessions. API base: https://kalpalabs.dpdns.org/pinveil/api/v1. There is no PinVeil MCP server yet.
+
+## Docs
+- [Quickstart](https://pinveil.netlify.app/docs/): five steps from keys to a verified PIN, with Node code.
+- [Concepts](https://pinveil.netlify.app/docs/concepts): keys, sessions, modes, Phone Veil pairing, lockout, usage, webhooks.
+- [API reference](https://pinveil.netlify.app/docs/api): every route with request and response bodies, errors, webhooks, limits.
+- [Security model](https://pinveil.netlify.app/docs/security): how it is built, research figures per threat, and what it does not protect against.
+- [Accessibility](https://pinveil.netlify.app/docs/accessibility): what works for keyboard, touch and screen-reader users, and what to add.
+- [AI assistants](https://pinveil.netlify.app/docs/ai): a starter prompt and how to keep keys out of chats.
+- [Changelog](https://pinveil.netlify.app/docs/changelog)
+
+## Product
+- [Home, live sandbox and pricing](https://pinveil.netlify.app/): Free $0 (1,000 PIN entries a month), Starter $19 a month (50,000, Phone Veil, webhooks), Pro $49 a month (250,000, 5 projects). India: Rs 999 and Rs 2,999 a month by Razorpay; elsewhere PayPal in US dollars.
+- [Status](https://pinveil.netlify.app/status/)
+- [Privacy notice](https://pinveil.netlify.app/privacy)

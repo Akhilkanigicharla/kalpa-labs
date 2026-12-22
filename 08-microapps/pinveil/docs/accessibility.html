@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#262c4a">
+<meta name="description" content="What works for keyboard, touch and screen-reader users on the PinVeil pad, what doesn&#x27;t, and how to offer everyone a way in.">
+<title>Accessibility guide · PinVeil docs</title>
+<link rel="canonical" href="https://pinveil.netlify.app/docs/accessibility">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PinVeil">
+<meta property="og:title" content="Accessibility guide · PinVeil docs">
+<meta property="og:description" content="What works for keyboard, touch and screen-reader users on the PinVeil pad, what doesn&#x27;t, and how to offer everyone a way in.">
+<meta property="og:url" content="https://pinveil.netlify.app/docs/accessibility">
+<meta property="og:image" content="https://pinveil.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"Accessibility","description":"What works for keyboard, touch and screen-reader users on the PinVeil pad, what doesn't, and how to offer everyone a way in.","url":"https://pinveil.netlify.app/docs/accessibility","dateModified":"2026-12-22","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://pinveil.netlify.app/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","logo":"https://pinveil.netlify.app/og.png","email":"aakhiil51458@gmail.com"},"isPartOf":{"@type":"WebSite","name":"PinVeil","url":"https://pinveil.netlify.app/"}}</script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../tap.css">
+<link rel="stylesheet" href="../styles.css">
+<script src="../tap.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><img src="../icon.svg" alt="" width="32" height="32"><span>PinVeil</span></a>
+    <nav class="nav" aria-label="Main"><a href="../#modes">Modes</a><a href="../#pricing">Pricing</a><a href="../docs/" aria-current="page">Docs</a><a href="../docs/security">Security</a><a href="../status/">Status</a></nav>
+    <a class="btn small quiet bar-cta" href="../dashboard/">Sign in</a>
+    <button type="button" class="icon-btn" id="theme" aria-label="Switch light or dark theme"><svg class="ic i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><svg class="ic i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="menu hidden" id="menu" aria-label="Menu"><a href="../#modes">Modes</a><a href="../#pricing">Pricing</a><a href="../docs/" aria-current="page">Docs</a><a href="../docs/security">Security</a><a href="../status/">Status</a><a href="../dashboard/">Sign in to the dashboard</a></nav>
+</header>
+<main id="main">
+  <div class="wrap docs">
+    <nav class="docnav" aria-label="Docs"><div class="inner"><details open><summary>Docs pages</summary>
+      <h2>Guides</h2><ul><li><a href="./">Quickstart</a></li><li><a href="concepts">Concepts</a></li><li><a href="api">API reference</a></li><li><a href="security">Security model</a></li><li><a href="accessibility" aria-current="page">Accessibility</a></li><li><a href="ai">AI assistants</a></li><li><a href="changelog">Changelog</a></li></ul>
+      <h2>Elsewhere</h2><ul><li><a href="../#try">Live sandbox</a></li><li><a href="../dashboard/">Dashboard</a></li><li><a href="../status/">Status</a></li></ul>
+    </details></div></nav>
+    <article class="doc">
+      <p class="label">Docs</p>
+      <h1>Accessibility</h1>
+      <p class="lead">Who can use the pad today, who can't, and what you should add on your side.</p>
+      
+<p>PinVeil hides the keypad from cameras, and that also hides it from screen readers. We'd rather say that clearly and help you plan for it than claim the pad works for everyone.</p>
+<h2 id="works">What works today</h2>
+<ul class="checklist">
+<li><strong>Keyboard.</strong> The pad is one tab stop. Arrow keys move around the 3 × 4 grid, Enter or Space presses. Focus is always visible.</li>
+<li><strong>Touch.</strong> Keys are at least 56 px tall on a 390 px phone screen, with large digits drawn in dark ink on light keys in both themes.</li>
+<li><strong>Screen readers</strong> hear each key named by its position ("row 2, column 3"), how many digits are entered, and every message, through a polite live region.</li>
+<li><strong>Movement.</strong> With reduced motion turned on, the pad doesn't animate; every key gives the same short pulse otherwise.</li>
+<li><strong>Options in the SDK:</strong> <code>largeKeys</code> for bigger keys, <code>leftHand</code> to swap the Clear and Back keys, <code>haptics</code> and <code>sound</code> for the same short buzz or beep on every key.</li>
+<li><strong>Phone Veil</strong> lets a person read the layout on their own phone, close up and at their own text size.</li>
+</ul>
+
+<h2 id="gaps">What doesn't work, and what to do</h2>
+<ul>
+<li><strong>A screen reader can't read the digits</strong>, by design: they're a picture so that page scripts can't read them either. Offer people another way in, such as staff help, a card, a passkey or a one-time code. WCAG 2.2 treats remembering a PIN as a cognitive test and asks for another method anyway (<a href="https://www.ukfinance.org.uk/system/files/2026-01/Touchscreen%20accessibility.pdf" rel="noopener">UK Finance and RNIB guidance</a> recommends a one-tap accessible mode with a standard layout).</li>
+<li><strong>Earphones mode needs hearing and a quick sum.</strong> Don't make it the only option.</li>
+<li><strong>Phone Veil needs a smartphone with a camera.</strong> Keep Shuffle available beside it.</li>
+<li><strong>Shuffled layouts are slower.</strong> Published studies measured about a third more time for a 4-digit PIN. Give people time: sessions last 3 minutes.</li>
+</ul>
+
+<h2 id="practice">Let people practise</h2>
+<p>People get faster with a moving keypad after a few goes. Link to the <a href="../#try">live sandbox</a> from your help pages, so customers can practise with a made-up PIN before they meet it at your counter.</p>
+      <nav class="pager" aria-label="Previous and next page"><a href="security"><span>Previous</span>Security model</a><a href="ai"><span>Next</span>AI assistants</a></nav>
+    </article>
+  </div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="foot-brand"><img src="../icon.svg" alt="" width="24" height="24"> PinVeil</p>
+      <p>A server-checked PIN pad for screens people can watch. Made by <a href="https://kalpalabs.dpdns.org/">Kalpa Labs</a>.</p>
+      <p>© 2026 Kalpa Labs, Hyderabad, India.</p>
+    </div>
+    <div><h2>Product</h2><ul>
+      <li><a href="../#try">Live sandbox</a></li><li><a href="../#pricing">Pricing</a></li>
+      <li><a href="../dashboard/">Dashboard</a></li><li><a href="../status/">Status</a></li></ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../docs/">Quickstart</a></li><li><a href="../docs/api">API reference</a></li>
+      <li><a href="../docs/security">Security model</a></li><li><a href="../docs/accessibility">Accessibility</a></li>
+      <li><a href="../docs/ai">AI assistants</a></li><li><a href="../docs/changelog">Changelog</a></li></ul></div>
+    <div><h2>Company</h2><ul>
+      <li><a href="../privacy">Privacy</a></li><li><a href="https://kalpalabs.dpdns.org/terms">Terms</a></li>
+      <li><a href="https://kalpalabs.dpdns.org/cookies">Cookies</a></li><li><a href="https://kalpalabs.dpdns.org/refunds">Refunds</a></li>
+      <li><a href="mailto:aakhiil51458@gmail.com?subject=PinVeil">Sales: aakhiil51458@gmail.com</a></li><li><a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20support">Support: hustlerlobo29@gmail.com</a></li></ul></div>
+  </div>
+</footer>
+<script src="../src/site.js"></script>
+</body>
+</html>

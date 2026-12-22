@@ -1,4 +1,4 @@
-# PinVeil (b8 micro-app): unit + DOM tests, then the 390 px light/dark browser run in Chromium.
+# PinVeil (b8 micro-app): unit + DOM tests, then the 390 px light/dark browser run in Chromium, with screenshots kept as an artifact.
 # Runs only when PinVeil changes; GitHub's free runners, no secrets used.
 name: PinVeil
 on:
@@ -34,3 +34,11 @@ jobs:
           find packages/wordpress -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: npm i --no-save --no-audit --no-fund playwright@1.56.0 jsqr@1.4.0 && npx playwright install --with-deps chromium
       - run: npm run test:browser
+      - name: Screenshots (390 px, light + dark)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pinveil-screenshots
+          path: 08-microapps/pinveil/test-results/
+          if-no-files-found: warn
+          retention-days: 14

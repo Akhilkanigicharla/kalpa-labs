@@ -5,32 +5,40 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="robots" content="noindex">
-<meta name="description" content="PinVeil phone view: shows where the numbers are on the big screen's blank keypad. Only you look at this screen.">
-<title>PinVeil · Your private phone view</title>
+<meta name="theme-color" content="#262c4a">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="PinVeil Phone Veil: see where your digits are on the big screen&#x27;s blank keypad. Keep this screen to yourself and away from cameras.">
+<title>PinVeil · Your private keypad view (Phone Veil)</title>
 <link rel="canonical" href="https://pinveil.netlify.app/phone">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PinVeil phone view","url":"https://pinveil.netlify.app/phone"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PinVeil · Your private keypad view (Phone Veil)","url":"https://pinveil.netlify.app/phone","isPartOf":{"@type":"WebSite","name":"PinVeil","url":"https://pinveil.netlify.app/"},"publisher":{"@type":"Organization","@id":"https://pinveil.netlify.app/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","logo":"https://pinveil.netlify.app/og.png","email":"aakhiil51458@gmail.com"}}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="tap.css">
 <link rel="stylesheet" href="styles.css">
 <script src="tap.js" defer></script>
 </head>
-<body>
-<main id="main">
-  <div class="hero">
-    <h1>Your private view</h1>
-    <p class="lead">Keep this screen to yourself. Tap the same spot on the big screen.</p>
-  </div>
-  <div class="phone" id="phone"></div>
-  <p class="row"><a href="./">Back to PinVeil</a></p>
+<body class="phone-page">
+<main id="view" class="phone-main">
+  <p class="merchant-top"><img src="icon.svg" alt="" width="24" height="24"> PinVeil · Phone Veil</p>
+  <h1 class="sr">Your private keypad view</h1>
+  <section id="vPair" class="hidden" aria-label="Connecting"><span class="skel skel-title"></span><span class="skel"></span></section>
+  <section id="vMatch" class="hidden" aria-labelledby="matchH">
+    <p class="merchant">You're typing your PIN at<strong id="merchant">…</strong></p>
+    <div class="match"><h2 id="matchH">Match code</h2><p class="sas" id="sas">····</p><p>Check the big screen shows the same four digits, then press <strong>Codes match</strong> there. If they're different, press <strong>They don't</strong>.</p></div>
+  </section>
+  <section id="vKeys" class="hidden" aria-labelledby="keysH">
+    <h2 id="keysH" class="sr">Where your digits are</h2>
+    <div class="progress" id="progress" role="img" aria-label="0 digits entered"></div>
+    <div class="biggrid" id="grid" aria-live="polite"></div>
+  </section>
+  <section id="vEnd" class="hidden" aria-labelledby="endTitle"><h2 id="endTitle"></h2><p class="lead" id="endText"></p></section>
+  <p class="state" id="state" role="status" aria-live="polite"></p>
+  <div class="tip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12s3.5-6 9-6 9 6 9 6-3.5 6-9 6-9-6-9-6z"/><circle cx="12" cy="12" r="2.5"/><path d="M4 4l16 16"/></svg>
+    <p><strong>Don't show this screen to a camera.</strong> Hold your phone close and tilted towards you. Anyone who sees both this screen and your taps can work out your PIN.</p></div>
 </main>
-<footer class="foot"><div class="foot-in">
-  <p>PinVeil by <a href="https://kalpalabs.dpdns.org/">Kalpa Labs</a>. <a href="privacy">Privacy</a> · <a href="https://kalpalabs.dpdns.org/terms">Terms</a> · <a href="https://kalpalabs.dpdns.org/cookies">Cookies</a></p>
-</div></footer>
-<script src="src/core.js"></script>
-<script src="src/keypad.js"></script>
-<script src="src/relay.js"></script>
-<script src="src/phone.js"></script>
+<footer class="phone-foot"><p>© 2026 Kalpa Labs · PinVeil · <a href="privacy">Privacy</a> · <a href="https://kalpalabs.dpdns.org/terms">Terms</a> · <a href="https://kalpalabs.dpdns.org/cookies">Cookies</a> · <a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20help">Help</a></p></footer>
+<script src="src/site.js"></script>
+<script src="src/api.js"></script>
+<script src="src/phone-page.js"></script>
 </body>
 </html>

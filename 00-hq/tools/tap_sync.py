@@ -44,6 +44,8 @@ PAGES = {
     "02-jobcard/apps/bhasha-kids/index.html": None, "02-jobcard/apps/bhasha-kids/404.html": None,
     "08-microapps/qr/index.html": None, "08-microapps/qr/404.html": None, "08-microapps/qr/privacy.html": None,
     "08-microapps/pinveil/index.html": None, "08-microapps/pinveil/404.html": "/", "08-microapps/pinveil/privacy.html": None, "08-microapps/pinveil/phone.html": None,
+    "08-microapps/pinveil/dashboard/index.html": None, "08-microapps/pinveil/status/index.html": None,
+    **{f"08-microapps/pinveil/docs/{n}.html": None for n in ("index", "concepts", "api", "security", "accessibility", "ai", "changelog")},
     "03-kits/tracker-app/web/index.html": None, "03-kits/tracker-app/web/404.html": None,
     "04-extensions/src/entrypoints/popup/index.html": "/", "04-extensions/src/entrypoints/options/index.html": "/",
     "04-extensions/src/entrypoints/feedback/index.html": "/", "04-extensions/src/entrypoints/welcome/index.html": "/", "04-extensions/src/entrypoints/thanks/index.html": "/",

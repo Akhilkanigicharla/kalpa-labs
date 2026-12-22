@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#262c4a">
+<meta name="description" content="Every PinVeil API route with request and response examples: accounts, sessions, verify, events, browser routes, webhooks and limits.">
+<title>PinVeil API reference: every route · Docs</title>
+<link rel="canonical" href="https://pinveil.netlify.app/docs/api">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PinVeil">
+<meta property="og:title" content="PinVeil API reference: every route · Docs">
+<meta property="og:description" content="Every PinVeil API route with request and response examples: accounts, sessions, verify, events, browser routes, webhooks and limits.">
+<meta property="og:url" content="https://pinveil.netlify.app/docs/api">
+<meta property="og:image" content="https://pinveil.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"TechArticle","headline":"API reference","description":"Every PinVeil API route with request and response examples: accounts, sessions, verify, events, browser routes, webhooks and limits.","url":"https://pinveil.netlify.app/docs/api","dateModified":"2026-12-22","inLanguage":"en","publisher":{"@type":"Organization","@id":"https://pinveil.netlify.app/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","logo":"https://pinveil.netlify.app/og.png","email":"aakhiil51458@gmail.com"},"isPartOf":{"@type":"WebSite","name":"PinVeil","url":"https://pinveil.netlify.app/"}}</script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../tap.css">
+<link rel="stylesheet" href="../styles.css">
+<script src="../tap.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><img src="../icon.svg" alt="" width="32" height="32"><span>PinVeil</span></a>
+    <nav class="nav" aria-label="Main"><a href="../#modes">Modes</a><a href="../#pricing">Pricing</a><a href="../docs/" aria-current="page">Docs</a><a href="../docs/security">Security</a><a href="../status/">Status</a></nav>
+    <a class="btn small quiet bar-cta" href="../dashboard/">Sign in</a>
+    <button type="button" class="icon-btn" id="theme" aria-label="Switch light or dark theme"><svg class="ic i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><svg class="ic i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="menu hidden" id="menu" aria-label="Menu"><a href="../#modes">Modes</a><a href="../#pricing">Pricing</a><a href="../docs/" aria-current="page">Docs</a><a href="../docs/security">Security</a><a href="../status/">Status</a><a href="../dashboard/">Sign in to the dashboard</a></nav>
+</header>
+<main id="main">
+  <div class="wrap docs">
+    <nav class="docnav" aria-label="Docs"><div class="inner"><details open><summary>Docs pages</summary>
+      <h2>Guides</h2><ul><li><a href="./">Quickstart</a></li><li><a href="concepts">Concepts</a></li><li><a href="api" aria-current="page">API reference</a></li><li><a href="security">Security model</a></li><li><a href="accessibility">Accessibility</a></li><li><a href="ai">AI assistants</a></li><li><a href="changelog">Changelog</a></li></ul>
+      <h2>Elsewhere</h2><ul><li><a href="../#try">Live sandbox</a></li><li><a href="../dashboard/">Dashboard</a></li><li><a href="../status/">Status</a></li></ul>
+    </details></div></nav>
+    <article class="doc">
+      <p class="label">Docs</p>
+      <h1>API reference</h1>
+      <p class="lead">Version 1 of the PinVeil HTTPS API. Everything a library would do, you can do with these calls.</p>
+      
+<p>Base URL: <code>https://kalpalabs.dpdns.org/pinveil/api/v1</code>. Bodies are JSON, at most 2 KB. Every answer has <code>cache-control: no-store</code>. Times are ISO 8601 in UTC. IDs are base64url, 22 to 64 characters.</p>
+<h2 id="errors">Errors</h2>
+<p>Errors look the same everywhere, with a message a person can read:</p>
+<div class="code" data-lang="Error"><pre><code>{&quot;error&quot;:{&quot;code&quot;:&quot;weak_pin&quot;,&quot;message&quot;:&quot;That PIN is too easy to guess.&quot;}}</code></pre></div>
+<div class="scroll"><table class=""><thead><tr><th scope="col">Status</th><th scope="col">Code</th><th scope="col">Meaning</th></tr></thead><tbody><tr><th scope="row">400</th><td><code>invalid_*</code>, <code>weak_pin</code></td><td>Something in the request is wrong; the message says what.</td></tr><tr><th scope="row">401</th><td><code>unauthorized</code></td><td>Missing or wrong secret key.</td></tr><tr><th scope="row">402</th><td><code>plan_limit</code>, <code>plan_feature</code></td><td>This month's entries are used up, or the mode needs another plan.</td></tr><tr><th scope="row">403</th><td><code>origin_not_allowed</code>, <code>cors_refused</code></td><td>The page's website isn't on the project's allowed list.</td></tr><tr><th scope="row">404</th><td><code>not_found</code></td><td>No such user or session, a token that doesn't fit, a result already read, or another project's.</td></tr><tr><th scope="row">409</th><td><code>pair_reused</code>, <code>wrong_step</code>, <code>already_done</code></td><td>Out of order: a pair code used twice (the session ends), a tap for an old step, or a finished session.</td></tr><tr><th scope="row">410</th><td><code>expired</code>, <code>pair_expired</code></td><td>The session's 3 minutes, or the pair code's 60 seconds, are over.</td></tr><tr><th scope="row">423</th><td><code>locked</code></td><td>Too many wrong tries; <code>retry_after_s</code> says how long (null means your server must unlock).</td></tr><tr><th scope="row">429</th><td><code>rate_limited</code></td><td>Too many requests; wait a minute.</td></tr><tr><th scope="row">503</th><td><code>not_configured</code>, <code>busy</code></td><td>Server checking isn't switched on, or is briefly busy. See the status page.</td></tr></tbody></table></div>
+
+<h2 id="server">Server routes</h2>
+<p>Call these from your server with <code>Authorization: Bearer sk_…</code>. Never from a browser.</p>
+<div class="endpoint"><span class="verb">POST</span><h3>/accounts</h3></div><p>Sets or replaces one user's PIN. PIN: 4 to 8 digits; 0000, runs like 1234 and repeats like 1212 are refused with <code>weak_pin</code>.</p><div class="code" data-lang="Request"><pre><code>{&quot;user&quot;:&quot;cust_42&quot;,&quot;pin&quot;:&quot;4821&quot;}</code></pre></div><div class="code" data-lang="Response"><pre><code>{&quot;user&quot;:&quot;cust_42&quot;,&quot;length&quot;:4}</code></pre></div>
+<div class="endpoint"><span class="verb">DELETE</span><h3>/accounts/{user}</h3></div><p>Deletes the user's PIN. Answers <code>204</code> with no body.</p>
+<div class="endpoint"><span class="verb">POST</span><h3>/accounts/{user}/unlock</h3></div><p>Clears wrong tries after a lockout. Sends an <code>account.unlocked</code> webhook.</p><div class="code" data-lang="Response"><pre><code>{&quot;user&quot;:&quot;cust_42&quot;,&quot;fails&quot;:0}</code></pre></div>
+<div class="endpoint"><span class="verb">POST</span><h3>/sessions</h3></div><p>Starts one PIN entry. <code>mode</code> is <code>shuffle</code>, <code>shift</code> or <code>veil</code>. <code>metadata</code> is optional, up to 10 string pairs. A locked user answers <code>423 locked</code> with <code>retry_after_s</code>.</p><div class="code" data-lang="Request"><pre><code>{&quot;user&quot;:&quot;cust_42&quot;,&quot;mode&quot;:&quot;veil&quot;,&quot;metadata&quot;:{&quot;till&quot;:&quot;3&quot;}}</code></pre></div><div class="code" data-lang="Response"><pre><code>{&quot;session&quot;:&quot;ses_…&quot;,&quot;token&quot;:&quot;…&quot;,&quot;length&quot;:4,&quot;mode&quot;:&quot;veil&quot;,&quot;expires_at&quot;:&quot;2026-12-22T10:07:00Z&quot;,&quot;pair_url&quot;:&quot;https://kalpalabs.dpdns.org/pinveil/phone#s=…&amp;p=…&quot;}</code></pre></div>
+<div class="endpoint"><span class="verb">POST</span><h3>/verify</h3></div><p>Reads a finished session's result, once. <code>404 not_found</code> if it isn't finished yet, was already read, or belongs to another project.</p><div class="code" data-lang="Request"><pre><code>{&quot;session&quot;:&quot;ses_…&quot;}</code></pre></div><div class="code" data-lang="Response"><pre><code>{&quot;session&quot;:&quot;ses_…&quot;,&quot;user&quot;:&quot;cust_42&quot;,&quot;result&quot;:&quot;match&quot;,&quot;attempts_left&quot;:10,&quot;retry_after_s&quot;:0,&quot;mode&quot;:&quot;veil&quot;,&quot;completed_at&quot;:&quot;2026-12-22T10:04:11Z&quot;}</code></pre></div>
+<div class="endpoint"><span class="verb">GET</span><h3>/events?limit=50&amp;starting_after=evt_…</h3></div><p>Lists recent events for the key's mode, newest first. Page with <code>starting_after</code> set to the last id you have.</p><div class="code" data-lang="Response"><pre><code>{&quot;data&quot;:[{&quot;id&quot;:&quot;evt_…&quot;,&quot;type&quot;:&quot;pin.failed&quot;,&quot;created&quot;:&quot;…&quot;,&quot;data&quot;:{&quot;session&quot;:&quot;ses_…&quot;,&quot;user&quot;:&quot;cust_42&quot;,&quot;mode&quot;:&quot;shuffle&quot;,&quot;attempts_left&quot;:7}}],&quot;has_more&quot;:false}</code></pre></div>
+
+<h2 id="browser">Browser routes</h2>
+<p>The SDK calls these with the session id <code>s</code> and token <code>t</code>. They answer only to websites on the project's allowed list (exactly <code>https://host[:port]</code>; test keys also allow <code>http://localhost</code>). You won't usually call them yourself.</p>
+<div class="endpoint"><span class="verb">GET</span><h3>/step?s=&amp;t=</h3></div><p>Where the entry is. <code>k</code> is the spoken number in Earphones mode; <code>pairing</code> and <code>sas</code> appear in Phone Veil.</p><div class="code" data-lang="Response"><pre><code>{&quot;i&quot;:0,&quot;length&quot;:4,&quot;mode&quot;:&quot;shift&quot;,&quot;k&quot;:7}</code></pre></div>
+<div class="endpoint"><span class="verb">GET</span><h3>/pad?s=&amp;t=&amp;i=</h3></div><p>A picture (SVG) of step <code>i</code>'s keys: a 3 × 4 grid, positions 0 to 8 in rows of three, position 9 at the bottom middle. <code>409</code> in Phone Veil, which has no picture.</p>
+<div class="endpoint"><span class="verb">POST</span><h3>/tap</h3></div><p>Sends the position pressed, 0 to 9. The last tap answers <code>done: true</code> after at least 700 ms, right or wrong.</p><div class="code" data-lang="Request"><pre><code>{&quot;s&quot;:&quot;ses_…&quot;,&quot;t&quot;:&quot;…&quot;,&quot;slot&quot;:4}</code></pre></div><div class="code" data-lang="Response"><pre><code>{&quot;i&quot;:1,&quot;done&quot;:false}</code></pre></div>
+<div class="endpoint"><span class="verb">POST</span><h3>/confirm</h3></div><p>Phone Veil: the person says whether the two match codes are the same. <code>false</code> ends the session.</p><div class="code" data-lang="Request"><pre><code>{&quot;s&quot;:&quot;ses_…&quot;,&quot;t&quot;:&quot;…&quot;,&quot;match&quot;:true}</code></pre></div><div class="code" data-lang="Response"><pre><code>{&quot;ok&quot;:true}</code></pre></div>
+<div class="endpoint"><span class="verb">POST</span><h3>/pair</h3></div><p>Phone Veil, from the phone page. Works once; a second use ends the session with <code>409 pair_reused</code>.</p><div class="code" data-lang="Request"><pre><code>{&quot;s&quot;:&quot;ses_…&quot;,&quot;p&quot;:&quot;…&quot;}</code></pre></div><div class="code" data-lang="Response"><pre><code>{&quot;phone&quot;:&quot;…&quot;,&quot;sas&quot;:&quot;0381&quot;,&quot;merchant&quot;:&quot;Shop name&quot;,&quot;length&quot;:4}</code></pre></div>
+<div class="endpoint"><span class="verb">GET</span><h3>/phone?s=&amp;q=</h3></div><p>Phone Veil, from the phone page: the layout for the current step once the match is confirmed.</p><div class="code" data-lang="Response"><pre><code>{&quot;confirmed&quot;:true,&quot;i&quot;:0,&quot;length&quot;:4,&quot;layout&quot;:[&quot;7&quot;,&quot;2&quot;,&quot;9&quot;,&quot;0&quot;,&quot;4&quot;,&quot;1&quot;,&quot;8&quot;,&quot;3&quot;,&quot;6&quot;,&quot;5&quot;],&quot;done&quot;:false}</code></pre></div>
+
+<h2 id="site">Site routes</h2>
+<div class="endpoint"><span class="verb">GET</span><h3>/health</h3></div><p>Whether the API can run. Answers <code>200</code> when every check is <code>ok</code>, otherwise <code>503</code> with the same body. Used by the <a href="../status/">status page</a>.</p><div class="code" data-lang="Response"><pre><code>{&quot;ok&quot;:true,&quot;version&quot;:&quot;2.0.0&quot;,&quot;checks&quot;:{&quot;store&quot;:&quot;ok&quot;,&quot;secret&quot;:&quot;ok&quot;}}</code></pre></div>
+<div class="endpoint"><span class="verb">POST</span><h3>/demo/enrol</h3></div><p>Makes a throwaway one-hour sandbox with one user, <code>demo</code>, and returns its test secret key. Used by the live sandbox on the home page; 20 an hour per connection.</p><div class="code" data-lang="Request"><pre><code>{&quot;pin&quot;:&quot;4821&quot;}</code></pre></div><div class="code" data-lang="Response"><pre><code>{&quot;secret_key&quot;:&quot;sk_test_…&quot;,&quot;user&quot;:&quot;demo&quot;,&quot;mode&quot;:&quot;test&quot;,&quot;expires_at&quot;:&quot;…&quot;}</code></pre></div>
+
+<h2 id="webhooks">Webhooks</h2>
+<p>We POST JSON to your https address with a <code>PinVeil-Signature</code> header: <code>t=&lt;unix time&gt;,v1=&lt;hex HMAC-SHA256 of t + "." + raw body, keyed with your whsec_ secret&gt;</code>. Refuse anything older than 300 seconds. Failed deliveries are tried 3 more times with growing gaps.</p>
+<div class="scroll"><table class=""><thead><tr><th scope="col">Event</th><th scope="col">When</th></tr></thead><tbody><tr><th scope="row"><code>pin.verified</code></th><td>A right PIN</td></tr><tr><th scope="row"><code>pin.failed</code></th><td>A wrong PIN</td></tr><tr><th scope="row"><code>pin.locked</code></th><td>A wrong PIN that locked the user</td></tr><tr><th scope="row"><code>pairing.rejected</code></th><td>The person said the match codes differ</td></tr><tr><th scope="row"><code>account.unlocked</code></th><td>Your server unlocked a user</td></tr><tr><th scope="row"><code>webhook.test</code></th><td>You pressed Send test event in the dashboard</td></tr></tbody></table></div>
+<div class="code" data-lang="Event"><pre><code>{&quot;id&quot;:&quot;evt_…&quot;,&quot;type&quot;:&quot;pin.failed&quot;,&quot;created&quot;:&quot;2026-12-22T10:04:11Z&quot;,&quot;data&quot;:{&quot;session&quot;:&quot;ses_…&quot;,&quot;user&quot;:&quot;cust_42&quot;,&quot;mode&quot;:&quot;shuffle&quot;,&quot;attempts_left&quot;:7}}</code></pre></div>
+<div class="code" data-lang="Node: check the signature"><pre><code>import crypto from &quot;node:crypto&quot;;
+
+// raw = the request body exactly as received (a string or Buffer), header = req.headers[&quot;pinveil-signature&quot;]
+export function checkPinVeil(raw, header, secret) {
+  const parts = Object.fromEntries(String(header).split(&quot;,&quot;).map((p) =&gt; p.split(&quot;=&quot;)));
+  const t = Number(parts.t);
+  if (!t || Math.abs(Date.now() / 1000 - t) &gt; 300) return false;           // older than 5 minutes: refuse
+  const want = crypto.createHmac(&quot;sha256&quot;, secret).update(`${t}.${raw}`).digest(&quot;hex&quot;);
+  const got = Buffer.from(parts.v1 || &quot;&quot;, &quot;hex&quot;);
+  return got.length === 32 &amp;&amp; crypto.timingSafeEqual(got, Buffer.from(want, &quot;hex&quot;));
+}</code></pre></div>
+
+<h2 id="limits">Limits</h2>
+<div class="scroll"><table class=""><thead><tr><th scope="col">What</th><th scope="col">Limit</th></tr></thead><tbody><tr><th scope="row">Session lifetime</th><td>3 minutes</td></tr><tr><th scope="row">Phone Veil pair code</th><td>Once, within 60 seconds</td></tr><tr><th scope="row">Reading a result</th><td>Once, within 10 minutes</td></tr><tr><th scope="row">Requests per IP address</th><td>240 a minute</td></tr><tr><th scope="row">New sessions per project</th><td>60 a minute</td></tr><tr><th scope="row">Sandbox sandboxes per connection</th><td>20 an hour</td></tr><tr><th scope="row">Free wrong tries</th><td>5, then waits; locked at 10</td></tr></tbody></table></div>
+      <nav class="pager" aria-label="Previous and next page"><a href="concepts"><span>Previous</span>Concepts</a><a href="security"><span>Next</span>Security model</a></nav>
+    </article>
+  </div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="foot-brand"><img src="../icon.svg" alt="" width="24" height="24"> PinVeil</p>
+      <p>A server-checked PIN pad for screens people can watch. Made by <a href="https://kalpalabs.dpdns.org/">Kalpa Labs</a>.</p>
+      <p>© 2026 Kalpa Labs, Hyderabad, India.</p>
+    </div>
+    <div><h2>Product</h2><ul>
+      <li><a href="../#try">Live sandbox</a></li><li><a href="../#pricing">Pricing</a></li>
+      <li><a href="../dashboard/">Dashboard</a></li><li><a href="../status/">Status</a></li></ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../docs/">Quickstart</a></li><li><a href="../docs/api">API reference</a></li>
+      <li><a href="../docs/security">Security model</a></li><li><a href="../docs/accessibility">Accessibility</a></li>
+      <li><a href="../docs/ai">AI assistants</a></li><li><a href="../docs/changelog">Changelog</a></li></ul></div>
+    <div><h2>Company</h2><ul>
+      <li><a href="../privacy">Privacy</a></li><li><a href="https://kalpalabs.dpdns.org/terms">Terms</a></li>
+      <li><a href="https://kalpalabs.dpdns.org/cookies">Cookies</a></li><li><a href="https://kalpalabs.dpdns.org/refunds">Refunds</a></li>
+      <li><a href="mailto:aakhiil51458@gmail.com?subject=PinVeil">Sales: aakhiil51458@gmail.com</a></li><li><a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20support">Support: hustlerlobo29@gmail.com</a></li></ul></div>
+  </div>
+</footer>
+<script src="../src/site.js"></script>
+</body>
+</html>

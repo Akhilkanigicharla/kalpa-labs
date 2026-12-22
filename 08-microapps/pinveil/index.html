@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#1D3A25">
-<meta name="description" content="PinVeil is a PIN pad that cameras and AI can't read: numbers move after every tap and hide from anyone but you. For kiosks, apps and shared screens.">
-<title>PinVeil · A PIN pad that cameras can't read</title>
+<meta name="theme-color" content="#262c4a">
+<meta name="description" content="PinVeil is a server-checked PIN pad for kiosks, counters and door tablets: a new layout every tap, digits kept off the page, results only on your server.">
+<title>PinVeil · A PIN pad built to be watched</title>
 <link rel="canonical" href="https://pinveil.netlify.app/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PinVeil">
-<meta property="og:title" content="PinVeil · A PIN pad that cameras can't read">
-<meta property="og:description" content="Numbers move after every tap and hide from anyone but you. For kiosks, apps and shared screens.">
+<meta property="og:title" content="PinVeil · A PIN pad built to be watched">
+<meta property="og:description" content="PinVeil is a server-checked PIN pad for kiosks, counters and door tablets: a new layout every tap, digits kept off the page, results only on your server.">
 <meta property="og:url" content="https://pinveil.netlify.app/">
 <meta property="og:image" content="https://pinveil.netlify.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pinveil.netlify.app/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","logo":"https://pinveil.netlify.app/og.png"},{"@type":"WebSite","@id":"https://pinveil.netlify.app/#site","name":"PinVeil","url":"https://pinveil.netlify.app/","inLanguage":"en","publisher":{"@id":"https://pinveil.netlify.app/#org"}},{"@type":"SoftwareApplication","name":"PinVeil","url":"https://pinveil.netlify.app/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","description":"A PIN pad that cameras and AI can't read: numbers move after every tap and hide from anyone but the person typing.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Starter","price":"19","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"49","priceCurrency":"USD"}],"publisher":{"@id":"https://pinveil.netlify.app/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://pinveil.netlify.app/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","logo":"https://pinveil.netlify.app/og.png","email":"aakhiil51458@gmail.com"},{"@type":"WebSite","@id":"https://pinveil.netlify.app/#site","name":"PinVeil","url":"https://pinveil.netlify.app/","inLanguage":"en","publisher":{"@id":"https://pinveil.netlify.app/#org"}},{"@type":"SoftwareApplication","name":"PinVeil","url":"https://pinveil.netlify.app/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","description":"A server-checked PIN pad for kiosks, counters and door tablets: a fresh layout for every tap, digits kept off the page, and the result only on your server.","offers":[{"@type":"Offer","name":"Free","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"Starter","price":"19","priceCurrency":"USD"},{"@type":"Offer","name":"Pro","price":"49","priceCurrency":"USD"}],"publisher":{"@id":"https://pinveil.netlify.app/#org"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does my customer's PIN go to PinVeil?","acceptedAnswer":{"@type":"Answer","text":"Your server sends it to us once, when the customer chooses it (POST /accounts), over HTTPS. We keep only a salted hash made with a secret key held apart from the data, never the PIN itself. While typing, the browser sends only which key position was pressed."}},{"@type":"Question","name":"Can I use it for bank card PINs?","acceptedAnswer":{"@type":"Answer","text":"No. PinVeil isn't certified under PCI PTS or MPoC, the standards for card PINs, and a web page can't be. Use it for your own PINs: accounts, members, staff, store credit, door codes."}},{"@type":"Question","name":"Does shuffling alone stop a camera?","acceptedAnswer":{"@type":"Answer","text":"Only a camera that sees just your hand. A camera that sees your hand and the screen can read the digit under your finger. That is why Earphones and Phone Veil exist, and the sandbox above shows the difference."}},{"@type":"Question","name":"What happens after wrong tries?","acceptedAnswer":{"@type":"Answer","text":"Five tries are free. After that each wrong try makes the person wait: 30 seconds, then 5 minutes, then an hour. At 10 wrong tries the PIN locks until your server unlocks it (POST /accounts/{user}/unlock)."}},{"@type":"Question","name":"What if PinVeil is down?","acceptedAnswer":{"@type":"Answer","text":"The pad says it can't reach the server, and your server gets an error from POST /sessions. Plan a fallback, such as staff help or another sign-in method. You can watch the status page."}},{"@type":"Question","name":"Can blind and low-vision people use it?","acceptedAnswer":{"@type":"Answer","text":"Partly, and we'd rather say so. The keys are a picture, so a screen reader can't read the digits. Keys are large, named by position and work with arrow keys. Offer another way in for people who can't see the screen; the accessibility guide shows how."}},{"@type":"Question","name":"What counts as a PIN entry?","acceptedAnswer":{"@type":"Answer","text":"One keypad session that finishes, right PIN or wrong. Sessions that are abandoned or expire aren't counted, and test keys are never billed."}},{"@type":"Question","name":"Do I need an app?","acceptedAnswer":{"@type":"Answer","text":"No. It runs in any modern browser, on kiosks and on phones. Phone Veil uses the customer's own phone camera to scan the code; nothing is installed."}}]}]}</script>
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="tap.css">
@@ -26,123 +26,368 @@
 <script src="tap.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#try">Skip to the demo</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>PinVeil</span></a>
+    <nav class="nav" aria-label="Main"><a href="#modes">Modes</a><a href="#pricing">Pricing</a><a href="docs/">Docs</a><a href="docs/security">Security</a><a href="status/">Status</a></nav>
+    <a class="btn small quiet bar-cta" href="dashboard/">Sign in</a>
     <button type="button" class="icon-btn" id="theme" aria-label="Switch light or dark theme"><svg class="ic i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><svg class="ic i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
+  <nav class="menu hidden" id="menu" aria-label="Menu"><a href="#modes">Modes</a><a href="#pricing">Pricing</a><a href="docs/">Docs</a><a href="docs/security">Security</a><a href="status/">Status</a><a href="dashboard/">Sign in to the dashboard</a></nav>
 </header>
 <main id="main">
-  <div class="hero">
-    <h1>A PIN pad that cameras can't read</h1>
-    <p class="lead">Cameras and AI can now guess a PIN from hand movements alone. PinVeil moves every number after every tap, then hides where they went from everyone but you.</p>
-    <div class="ctas"><a class="btn" href="#try">Try it now</a><a class="btn ghost" href="#business">Add it to your product</a></div>
+  <div class="stage" id="top">
+    <div class="stage-in">
+      <div class="hero-copy">
+        <h1>A PIN pad built to be watched</h1>
+        <p class="lead">Kiosks, counters and door tablets sit in front of cameras. PinVeil draws a fresh keypad for every tap, keeps the digits off the page, and tells your server one thing: match or no match.</p>
+        <div class="ctas"><a class="btn night" href="#try">Try the live keypad</a><a class="btn night quiet" href="docs/">10-minute quickstart</a></div>
+        <ol class="facts">
+          <li><span class="n">01</span><span>The page never holds the digits. They arrive as a picture, drawn by the server for one step.</span></li>
+          <li><span class="n">02</span><span>The browser sends only the key position. Positions are useless once the layout changes.</span></li>
+          <li><span class="n">03</span><span>Your server reads the result once. Lockouts, rate limits and signed webhooks are built in.</span></li>
+        </ol>
+      </div>
+
+      <section class="sandbox" id="sandbox" aria-labelledby="tryH">
+        <div class="sb-device" id="try">
+          <div id="device" class="device-slot" aria-label="PinVeil keypad"><div class="device" data-mode="idle">
+          <div class="device-head"><span class="led" aria-hidden="true"></span><span>PinVeil · Standby</span></div>
+          <div class="window"><div class="dots" aria-hidden="true"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div><p class="window-line">Set a test PIN to wake the keypad.</p></div>
+          <div class="device-body"><div class="face"><div class="keys" aria-hidden="true"><div class="cell"><span class="key idle">1</span></div><div class="cell"><span class="key idle">2</span></div><div class="cell"><span class="key idle">3</span></div><div class="cell"><span class="key idle">4</span></div><div class="cell"><span class="key idle">5</span></div><div class="cell"><span class="key idle">6</span></div><div class="cell"><span class="key idle">7</span></div><div class="cell"><span class="key idle">8</span></div><div class="cell"><span class="key idle">9</span></div><div class="cell"><span class="key plate"></span></div><div class="cell"><span class="key idle">0</span></div><div class="cell"><span class="key plate"></span></div></div></div></div>
+          <div class="device-foot"><span class="mono">ses ……</span><span class="mono">3:00</span></div>
+        </div></div>
+        </div>
+
+        <div class="setup sb-setup">
+          <h2 id="tryH">Live sandbox</h2>
+          <ol class="stepper" id="sbStepper"><li data-step="1" aria-current="step">Test PIN</li><li data-step="2">Mode</li><li data-step="3">Unlock</li></ol>
+          <form id="sbForm" novalidate>
+            <div class="field">
+              <label for="sbPin">Pick a made-up test PIN</label>
+              <input id="sbPin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" aria-describedby="sbPinHint sbPinErr" aria-invalid="false">
+              <p class="hint" id="sbPinHint">4 to 8 digits. Not a real PIN: this one lives on a throwaway sandbox for an hour.</p>
+              <p class="err" id="sbPinErr" role="alert"></p>
+            </div>
+            <div class="field">
+              <span class="label-text" id="sbModeLabel">How to hide it</span>
+              <div class="seg" id="sbModes" role="group" aria-labelledby="sbModeLabel">
+                <button type="button" data-mode="shuffle" aria-pressed="true">Shuffle</button><button type="button" data-mode="shift" aria-pressed="false">Earphones</button><button type="button" data-mode="veil" aria-pressed="false">Phone Veil</button>
+              </div>
+              <p class="hint" id="sbModeNote"></p>
+              <label class="check hidden" id="sbEars"><input type="checkbox" id="sbEarsOk"> My earphones are in</label>
+            </div>
+            <div class="row">
+              <button type="submit" class="btn night" id="sbSet">Set test PIN</button>
+              <button type="button" class="btn night quiet" id="sbStart" disabled>Open keypad</button>
+              <button type="button" class="linkbtn" id="sbChange">Change test PIN</button>
+            </div>
+            <p class="msg" id="sbMsg" role="status" aria-live="polite"></p>
+          </form>
+          <div class="resting hidden" id="sbResting" role="status">
+            <h3>The sandbox is resting</h3>
+            <p id="sbRestWhy">Server checking is switched off right now.</p>
+            <p>Everything else on this page works. The <a href="status/">status page</a> shows when it's back.</p>
+            <button type="button" class="btn night quiet small" id="sbRetryRest">Try again</button>
+          </div>
+        </div>
+
+        <div class="answer sb-answer hidden" id="sbAnswer" aria-live="polite">
+          <p class="label">What your server got from POST /verify</p>
+          <p class="verdict" id="sbVerdict"></p>
+          <p id="sbVerdictNote"></p>
+          <pre id="sbJson"></pre>
+        </div>
+
+        <div class="monitor sb-cam" aria-labelledby="camH">
+          <div class="monitor-head"><h2 id="camH">What a camera sees</h2><span class="rec">REC</span></div>
+          <div class="monitor-body">
+            <div class="camgrid" id="camGrid" aria-hidden="true"><span class="camcell"></span><span class="camcell"></span><span class="camcell"></span><span class="camcell"></span><span class="camcell"></span><span class="camcell"></span><span class="camcell"></span><span class="camcell"></span><span class="camcell"></span><span class="camcell blank"></span><span class="camcell"></span><span class="camcell blank"></span></div>
+            <dl class="readout">
+              <div><dt>Finger positions, in order</dt><dd id="camPos">nothing yet</dd></div>
+              <div><dt>Digits it can read on screen</dt><dd id="camDigits">the digit under each tap</dd></div>
+              <div><dt>PINs left to try, hand only</dt><dd id="camHand">10,000</dd></div>
+              <div><dt>PINs left to try, hand + screen</dt><dd id="camScreen">1</dd></div>
+            </dl>
+          </div>
+          <p class="monitor-note" id="camNote"></p>
+        </div>
+      </section>
+    </div>
   </div>
 
-  <section id="try" aria-labelledby="tryH">
-    <h2 id="tryH">Try it: pick a test PIN, then unlock</h2>
-    <p class="muted">Use a made-up PIN, not your bank PIN. It stays in this tab and is gone when you close it.</p>
-    <div class="try">
-      <div class="card">
-        <ol class="steps"><li id="stepSet" aria-current="step">1. Pick</li><li id="stepUnlock">2. Unlock</li></ol>
-        <h3 id="padTitle">1. Pick a test PIN (4 digits)</h3>
-        <div class="modes" role="group" aria-label="How to hide the numbers">
-          <button type="button" class="mode" data-mode="shuffle" aria-pressed="true">Shuffle</button>
-          <button type="button" class="mode" data-mode="shift" aria-pressed="false">Earphones</button>
-          <button type="button" class="mode" data-mode="veil" aria-pressed="false">Phone Veil</button>
-        </div>
-        <p class="mode-note" id="modeNote"></p>
-        <div id="earsBox" class="hidden">
-          <label class="check"><input type="checkbox" id="ears"> My earphones are in</label>
-          <button type="button" class="btn ghost" id="again">Hear the number again</button>
-        </div>
-        <pin-veil id="pad" length="4" mode="shuffle" label="PIN keypad"></pin-veil>
-        <p class="msg" id="msg" role="status"></p>
-        <div class="row"><button type="button" class="btn ghost" id="tryAgain">Type again</button><button type="button" class="btn ghost hidden" id="restart">Pick a new test PIN</button></div>
-      </div>
-      <div class="side">
-        <div id="phoneBox" class="card hidden">
-          <h3>Your phone</h3>
-          <p class="muted">Scan this code with your phone's camera. Only you look at your phone.</p>
-          <div class="pair-qr" id="pairQr" role="img" aria-label="Pairing code for your phone"></div>
-          <p class="msg" id="pairMsg" role="status"></p>
-          <p class="muted">No second phone? This is what it would show:</p>
-          <div class="phone" id="phone"></div>
-          <p class="row"><a id="phoneLink" href="phone" target="_blank" rel="noopener">Open the phone view in a new window</a></p>
-        </div>
-        <div class="card">
-          <h3>What a camera got</h3>
-          <p class="muted">Where your finger landed, in order:</p>
-          <div class="cam-grid" id="camGrid" aria-hidden="true"><span class="cam-cell"></span><span class="cam-cell"></span><span class="cam-cell"></span><span class="cam-cell"></span><span class="cam-cell"></span><span class="cam-cell"></span><span class="cam-cell"></span><span class="cam-cell"></span><span class="cam-cell"></span><span class="cam-cell"></span><span class="cam-cell"></span><span class="cam-cell"></span></div>
-          <p>Numbers it saw on the keys: <strong id="camLabels">nothing yet</strong></p>
-          <p>PINs still possible for a camera that sees only your hand: <strong id="leftHand">10,000</strong></p>
-          <p>PINs still possible for a camera that sees your hand and this screen: <strong id="leftScreen">1</strong></p>
-        </div>
+  <section id="modes" aria-labelledby="modesH">
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Three modes</p><h2 id="modesH">How each mode hides the PIN</h2>
+        <p>All three share the same core: a server-drawn layout per tap, positions instead of digits, and the result only on your server. They differ in what a camera that also sees the screen can learn.</p></div>
+      <div class="modes-list">
+      <article class="mode-row" id="mode-shuffle" aria-labelledby="mh-shuffle">
+        <div><span class="tag">Free plan</span><h3 id="mh-shuffle">Shuffle</h3></div>
+        <div><p>Every key gets a new digit after every tap. The server draws the keys as a picture for that one step; the page holds only twelve blank buttons on top of it and sends back which position you pressed. Your server learns match or no match, nothing else.</p>
+          <div class="stops"><div class="yes"><h4>Stops</h4><ul><li>A camera or AI that sees only your hand: finger position means nothing once the layout changes</li><li>Finger marks and heat on the glass, which point to positions, not digits</li><li>A script on the page that records taps: it gets positions, and the page never had the digits</li></ul></div>
+          <div class="no"><h4>Doesn't stop</h4><ul><li>A camera that sees your hand and the screen together: it can read the digit under your finger</li></ul></div></div></div>
+        <figure class="fig"><svg viewBox="0 0 260 150" role="img" aria-label="Two keypads side by side. On the first tap the digit 4 sits top right; on the second tap the same spot shows 8, because every key moved."><text class="cap" x="0" y="8">TAP 1</text><text class="cap" x="150" y="8">TAP 2</text><rect class="fk" x="0" y="14" width="30" height="26" rx="6"/><text x="15" y="32" text-anchor="middle">7</text><rect class="fk hit" x="34" y="14" width="30" height="26" rx="6"/><text x="49" y="32" text-anchor="middle">1</text><rect class="fk" x="68" y="14" width="30" height="26" rx="6"/><text x="83" y="32" text-anchor="middle">4</text><rect class="fk" x="0" y="44" width="30" height="26" rx="6"/><text x="15" y="62" text-anchor="middle">3</text><rect class="fk" x="34" y="44" width="30" height="26" rx="6"/><text x="49" y="62" text-anchor="middle">6</text><rect class="fk" x="68" y="44" width="30" height="26" rx="6"/><text x="83" y="62" text-anchor="middle">9</text><rect class="fk" x="0" y="74" width="30" height="26" rx="6"/><text x="15" y="92" text-anchor="middle">5</text><rect class="fk" x="34" y="74" width="30" height="26" rx="6"/><text x="49" y="92" text-anchor="middle">0</text><rect class="fk" x="68" y="74" width="30" height="26" rx="6"/><text x="83" y="92" text-anchor="middle">8</text><rect class="fk" x="34" y="104" width="30" height="26" rx="6"/><text x="49" y="122" text-anchor="middle">2</text><path class="arr" d="M112 75 h24 m-6 -5 l6 5 l-6 5"/><rect class="fk" x="150" y="14" width="30" height="26" rx="6"/><text x="165" y="32" text-anchor="middle">3</text><rect class="fk hit" x="184" y="14" width="30" height="26" rx="6"/><text x="199" y="32" text-anchor="middle">8</text><rect class="fk" x="218" y="14" width="30" height="26" rx="6"/><text x="233" y="32" text-anchor="middle">5</text><rect class="fk" x="150" y="44" width="30" height="26" rx="6"/><text x="165" y="62" text-anchor="middle">9</text><rect class="fk" x="184" y="44" width="30" height="26" rx="6"/><text x="199" y="62" text-anchor="middle">0</text><rect class="fk" x="218" y="44" width="30" height="26" rx="6"/><text x="233" y="62" text-anchor="middle">7</text><rect class="fk" x="150" y="74" width="30" height="26" rx="6"/><text x="165" y="92" text-anchor="middle">1</text><rect class="fk" x="184" y="74" width="30" height="26" rx="6"/><text x="199" y="92" text-anchor="middle">6</text><rect class="fk" x="218" y="74" width="30" height="26" rx="6"/><text x="233" y="92" text-anchor="middle">4</text><rect class="fk" x="184" y="104" width="30" height="26" rx="6"/><text x="199" y="122" text-anchor="middle">2</text></svg></figure>
+      </article>
+      <article class="mode-row" id="mode-shift" aria-labelledby="mh-shift">
+        <div><span class="tag">Free plan</span><h3 id="mh-shift">Earphones</h3></div>
+        <div><p>Before each tap you hear a number from 1 to 9, fresh and random for that tap. Add it to your digit and tap the last digit of the answer. The keys a camera watches you press are not your PIN, and the numbers are never reused.</p>
+          <div class="stops"><div class="yes"><h4>Stops</h4><ul><li>Everything Shuffle stops</li><li>A camera that sees your hand and the screen, as long as it can't hear the numbers</li></ul></div>
+          <div class="no"><h4>Doesn't stop</h4><ul><li>Anyone who hears the numbers: a speaker instead of earphones, or a microphone nearby</li><li>People who can't hear, or can't do the sum comfortably: offer them another way in</li></ul></div></div></div>
+        <figure class="fig"><svg viewBox="0 0 260 150" role="img" aria-label="Earphones play the number 5. The person's digit is 7. 7 plus 5 is 12, so they tap 2. A camera sees 2, which is not the digit."><path class="ln" d="M30 70 a30 30 0 0 1 60 0"/><rect class="fk" x="22" y="66" width="14" height="26" rx="5"/><rect class="fk" x="84" y="66" width="14" height="26" rx="5"/><text class="big" x="60" y="122" text-anchor="middle">5</text><text class="cap" x="60" y="142" text-anchor="middle">YOU HEAR</text><text class="eq" x="130" y="60">7 + 5 = 12</text><text class="cap" x="130" y="80">YOUR DIGIT + NUMBER</text><rect class="fk hit" x="130" y="94" width="40" height="34" rx="8"/><text class="big2" x="150" y="118" text-anchor="middle">2</text><text class="cap" x="178" y="116">YOU TAP</text></svg></figure>
+      </article>
+      <article class="mode-row" id="mode-veil" aria-labelledby="mh-veil">
+        <div><span class="tag">Starter plan</span><h3 id="mh-veil">Phone Veil</h3></div>
+        <div><p>The big screen shows blank keys and a QR code. You scan it with your own phone, check that both screens show the same 4-digit match code, and your phone shows where each digit is. The code works once, for 60 seconds.</p>
+          <div class="stops"><div class="yes"><h4>Stops</h4><ul><li>Everything Shuffle stops</li><li>A camera that sees your hand and the big screen: the keys it sees are blank</li><li>Someone scanning the QR code first: the match code won't match, you say so, and the session ends</li></ul></div>
+          <div class="no"><h4>Doesn't stop</h4><ul><li>A camera that can also see your phone's screen</li><li>A phone that is itself infected</li></ul></div></div></div>
+        <figure class="fig"><svg viewBox="0 0 260 150" role="img" aria-label="The big screen shows ten blank keys. The person's phone, beside it, shows which digit sits on each key, and both show the same match code, 0381."><text class="cap" x="6" y="10">BIG SCREEN</text><rect class="fk blank" x="6" y="20" width="26" height="22" rx="5"/><rect class="fk blank" x="36" y="20" width="26" height="22" rx="5"/><rect class="fk blank" x="66" y="20" width="26" height="22" rx="5"/><rect class="fk blank" x="6" y="46" width="26" height="22" rx="5"/><rect class="fk blank" x="36" y="46" width="26" height="22" rx="5"/><rect class="fk blank" x="66" y="46" width="26" height="22" rx="5"/><rect class="fk blank" x="6" y="72" width="26" height="22" rx="5"/><rect class="fk blank" x="36" y="72" width="26" height="22" rx="5"/><rect class="fk blank" x="66" y="72" width="26" height="22" rx="5"/><rect class="fk blank" x="36" y="98" width="26" height="22" rx="5"/><text class="cap" x="6" y="140">MATCH 0381</text><rect class="ln" x="150" y="12" width="70" height="126" rx="12"/><text class="cap" x="160" y="28">PHONE</text><text x="172" y="44" text-anchor="middle">2</text><text x="194" y="44" text-anchor="middle">8</text><text x="216" y="44" text-anchor="middle">5</text><text x="172" y="66" text-anchor="middle">1</text><text x="194" y="66" text-anchor="middle">9</text><text x="216" y="66" text-anchor="middle">0</text><text x="172" y="88" text-anchor="middle">7</text><text x="194" y="88" text-anchor="middle">3</text><text x="216" y="88" text-anchor="middle">4</text><text x="194" y="110" text-anchor="middle">6</text><text class="cap" x="160" y="128">MATCH 0381</text></svg></figure>
+      </article>
       </div>
     </div>
   </section>
 
-  <section aria-labelledby="howH">
-    <h2 id="howH">Three layers, all in the browser</h2>
-    <div class="grid3">
-      <div class="card"><h3>1. Shuffle every tap</h3><p>The numbers jump to new places after each tap, using the browser's secure random source. Finger position alone tells a watcher nothing.</p></div>
-      <div class="card"><h3>2. Earphones</h3><p>A secret number plays in your earphones before each tap. You add it to your digit. The keys a camera sees you press are not your PIN.</p></div>
-      <div class="card"><h3>3. Phone Veil</h3><p>The big screen shows blank keys. Only your own phone shows where the numbers are, so a camera on the big screen sees nothing useful.</p></div>
+  <section class="rule-top" aria-labelledby="flowH">
+    <div class="wrap two">
+      <div class="sec-head"><p class="label">One PIN entry</p><h2 id="flowH">What the page never sees</h2>
+        <p>The browser is the riskiest place in the chain: extensions, injected scripts and screen recorders live there. So it is given as little as possible.</p>
+        <p><a href="docs/concepts">Read the concepts</a></p></div>
+      <ol class="flow"><li><span class="who">Your server</span><code>POST /sessions</code><span>with your secret key, for one user. Gets a session id and a one-time token.</span></li><li><span class="who">Browser</span><code>PinVeil.mount()</code><span>with the session and token only. No key, no PIN, no digits.</span></li><li><span class="who">PinVeil</span><code>GET /pad</code><span>draws this step's keys as a picture. A new layout for every tap.</span></li><li><span class="who">Browser</span><code>POST /tap</code><span>sends the position pressed, 0 to 9. The server turns it into a digit and forgets the layout.</span></li><li><span class="who">PinVeil</span><code>after the last tap</code><span>checks the PIN against a salted, peppered hash and counts the try. At least 700 ms, right or wrong.</span></li><li><span class="who">Your server</span><code>POST /verify</code><span>reads the result once: match, no_match or locked, with tries left.</span></li></ol>
     </div>
   </section>
 
-  <section aria-labelledby="cmpH">
-    <h2 id="cmpH">What each layer stops</h2>
-    <div class="scroll card">
-      <table>
-        <thead><tr><th scope="col">Who is watching</th><th scope="col">Normal PIN pad</th><th scope="col">Shuffle</th><th scope="col">Shuffle + Earphones</th><th scope="col">Shuffle + Phone Veil</th></tr></thead>
-        <tbody>
-          <tr><th scope="row">Camera or AI that sees your hand</th><td class="no">Gets the PIN</td><td class="yes">Stopped</td><td class="yes">Stopped</td><td class="yes">Stopped</td></tr>
-          <tr><th scope="row">Camera that sees your hand and the screen</th><td class="no">Gets the PIN</td><td class="no">Gets the PIN</td><td class="yes">Stopped</td><td class="yes">Stopped</td></tr>
-          <tr><th scope="row">Finger marks on the glass</th><td class="no">Shows the digits</td><td class="yes">Stopped</td><td class="yes">Stopped</td><td class="yes">Stopped</td></tr>
-          <tr><th scope="row">Script that records taps on the page</th><td class="no">Gets the PIN</td><td class="yes">Stopped</td><td class="yes">Stopped</td><td class="yes">Stopped</td></tr>
-          <tr><th scope="row">Someone who also sees your phone or hears your earphones</th><td class="no">Gets the PIN</td><td class="no">Gets the PIN</td><td class="no">Gets the PIN</td><td class="no">Gets the PIN</td></tr>
-        </tbody>
-      </table>
+  <section class="rule-top" aria-labelledby="usesH">
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Who it's for</p><h2 id="usesH">Screens where someone is always looking</h2>
+        <p>PinVeil protects your own PINs: accounts, members, staff, store credit, doors. It is not for bank card PINs, which need certified hardware.</p></div>
+      <ul class="uses"><li><span class="n">01</span><div><h3>Self-service kiosks</h3><p>Ticket machines, check-in and locker screens in public places, where cameras are everywhere and queues stand close.</p><p class="fit">Good fit: <strong>Phone Veil</strong></p></div></li><li><span class="n">02</span><div><h3>Shop counters</h3><p>Customer-facing tablets for store credit, loyalty or account PINs, turned towards the customer and the shop's own CCTV.</p><p class="fit">Good fit: <strong>Shuffle or Earphones</strong></p></div></li><li><span class="n">03</span><div><h3>Gym and door tablets</h3><p>Member check-in PINs typed in a busy entrance, where the person behind you can see the screen.</p><p class="fit">Good fit: <strong>Shuffle</strong></p></div></li><li><span class="n">04</span><div><h3>Staff logins</h3><p>Shared tills and back-office screens. Lockouts and the events log show when someone keeps guessing a colleague's PIN.</p><p class="fit">Good fit: <strong>Shuffle</strong></p></div></li><li><span class="n">05</span><div><h3>Wallets and member apps</h3><p>A spending or confirmation PIN in a web app that may be on a shared screen or a video call.</p><p class="fit">Good fit: <strong>Earphones or Phone Veil</strong></p></div></li></ul>
     </div>
   </section>
 
-  <section id="business" aria-labelledby="bizH">
-    <h2 id="bizH">For businesses</h2>
-    <p>Drop one tag into any web page or kiosk: <code>&lt;pin-veil length="4" mode="veil"&gt;</code>. No app install for your customers, and the PIN is never sent to us.</p>
-    <ul class="clean">
-      <li>Kiosks, ATMs and payment screens in public places</li>
-      <li>Door and gym check-in tablets</li>
-      <li>Apps used on video calls or shared screens</li>
-      <li>Wallets, admin panels and staff logins</li>
-    </ul>
-    <div class="grid3">
-      <div class="card"><h3>Free</h3><p class="price">$0</p><p>Shuffle and Earphones modes on one site, up to 1,000 unlocks a month, with a small PinVeil mark.</p></div>
-      <div class="card"><h3>Starter</h3><p class="price">$19 a month</p><p>Phone Veil pairing by QR code, your own colours, no mark, up to 50,000 unlocks a month. $190 if you pay yearly.</p></div>
-      <div class="card"><h3>Pro</h3><p class="price">$49 a month</p><p>Everything in Starter for kiosks and shared screens, with priority email help. $490 if you pay yearly. Server-drawn keys are coming to this plan.</p></div>
+  <section class="rule-top" id="integrate" aria-labelledby="intH">
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Integration</p><h2 id="intH">Three steps, about ten minutes</h2></div>
+      <ol class="steps3">
+        <li><h3>Make a project</h3><p>Sign in to the dashboard with a passkey, create a project and its test keys, and add your website to the allowed origins.</p></li>
+        <li><h3>Two calls on your server</h3><p>Set each customer's PIN once with POST /accounts. Start a session with POST /sessions whenever they need to type it.</p></li>
+        <li><h3>Mount the pad, read the result</h3><p>Show the pad with the session token. When it says done, your server calls POST /verify and gets match or no match.</p></li>
+      </ol>
+      <div class="tabs" role="tablist" aria-label="Code examples" data-remember="pinveil-lang"><button type="button" role="tab" id="tab-script" data-key="script" aria-controls="panel-script" aria-selected="true">Script tag</button><button type="button" role="tab" id="tab-react" data-key="react" aria-controls="panel-react" aria-selected="false">React</button><button type="button" role="tab" id="tab-vue" data-key="vue" aria-controls="panel-vue" aria-selected="false">Vue</button><button type="button" role="tab" id="tab-node" data-key="node" aria-controls="panel-node" aria-selected="false">Node</button><button type="button" role="tab" id="tab-python" data-key="python" aria-controls="panel-python" aria-selected="false">Python</button><button type="button" role="tab" id="tab-wordpress" data-key="wordpress" aria-controls="panel-wordpress" aria-selected="false">WordPress</button></div>
+      <div class="tabpanel" role="tabpanel" id="panel-script" aria-labelledby="tab-script"><div class="code" data-lang="Script tag"><pre><code>&lt;!-- 1. The pad. Serve the file from your own site, so your CSP can stay &#x27;self&#x27;. --&gt;
+&lt;script src=&quot;/js/pinveil.min.js&quot;&gt;&lt;/script&gt;
+&lt;div id=&quot;pin&quot;&gt;&lt;/div&gt;
+&lt;script type=&quot;module&quot;&gt;
+  try {
+    // 2. Ask YOUR server for a session. It calls POST /sessions with your secret key.
+    const r = await fetch(&quot;/pin/start&quot;, { method: &quot;POST&quot; });
+    if (!r.ok) throw new Error(&quot;No session&quot;);
+    const { session, token, mode, pair_url } = await r.json();
+
+    // 3. Show the pad. When it finishes, your server asks PinVeil for the result.
+    PinVeil.mount(document.getElementById(&quot;pin&quot;), {
+      session, token, mode, pairUrl: pair_url,
+      apiBase: &quot;https://kalpalabs.dpdns.org/pinveil/api/v1&quot;,
+      onDone: async () =&gt; {
+        const v = await (await fetch(&quot;/pin/finish&quot;, { method: &quot;POST&quot; })).json();
+        if (v.ok) location.assign(&quot;/next-step&quot;);
+      },
+      onError: (e) =&gt; console.warn(&quot;PinVeil&quot;, e.code, e.message),
+    });
+  } catch (e) {
+    showOtherWayIn(); // your fallback: staff help, a card, another sign-in method
+  }
+&lt;/script&gt;</code></pre></div></div><div class="tabpanel" role="tabpanel" id="panel-react" aria-labelledby="tab-react" hidden><div class="code" data-lang="React"><pre><code>import { PinVeilPad } from &quot;@kalpalabs/pinveil/react&quot;;
+
+// session, token, mode and pairUrl come from your server (POST /sessions).
+export function PinStep({ session, token, mode, pairUrl, onFinished }) {
+  return (
+    &lt;PinVeilPad
+      session={session}
+      token={token}
+      mode={mode}
+      pairUrl={pairUrl}
+      apiBase=&quot;https://kalpalabs.dpdns.org/pinveil/api/v1&quot;
+      onDone={() =&gt; onFinished(session)}   // then your server calls POST /verify
+      onError={(e) =&gt; console.warn(e.code, e.message)}
+    /&gt;
+  );
+}</code></pre></div></div><div class="tabpanel" role="tabpanel" id="panel-vue" aria-labelledby="tab-vue" hidden><div class="code" data-lang="Vue"><pre><code>&lt;script setup&gt;
+import { PinVeilPad } from &quot;@kalpalabs/pinveil/vue&quot;;
+defineProps([&quot;session&quot;, &quot;token&quot;, &quot;mode&quot;, &quot;pairUrl&quot;]);
+const emit = defineEmits([&quot;finished&quot;]);
+&lt;/script&gt;
+
+&lt;template&gt;
+  &lt;!-- then your server calls POST /verify --&gt;
+  &lt;PinVeilPad
+    :session=&quot;session&quot; :token=&quot;token&quot; :mode=&quot;mode&quot; :pair-url=&quot;pairUrl&quot;
+    api-base=&quot;https://kalpalabs.dpdns.org/pinveil/api/v1&quot;
+    @done=&quot;emit(&#x27;finished&#x27;)&quot;
+    @error=&quot;(e) =&gt; console.warn(e.code, e.message)&quot;
+  /&gt;
+&lt;/template&gt;</code></pre></div></div><div class="tabpanel" role="tabpanel" id="panel-node" aria-labelledby="tab-node" hidden><div class="code" data-lang="Node"><pre><code>// Node 18+ (built-in fetch), shown with Express. The secret key stays on this server.
+const API = &quot;https://kalpalabs.dpdns.org/pinveil/api/v1&quot;;
+const KEY = process.env.PINVEIL_SECRET_KEY; // sk_test_… while building, sk_live_… for customers
+
+async function pv(path, body) {
+  const r = await fetch(API + path, {
+    method: &quot;POST&quot;,
+    headers: { authorization: `Bearer ${KEY}`, &quot;content-type&quot;: &quot;application/json&quot; },
+    body: JSON.stringify(body),
+  });
+  const j = await r.json();
+  if (!r.ok) throw Object.assign(new Error(j.error.message), { code: j.error.code, status: r.status });
+  return j;
+}
+
+// Once, when the customer chooses their PIN (4 to 8 digits; 1234-style PINs are refused).
+await pv(&quot;/accounts&quot;, { user: &quot;cust_42&quot;, pin: &quot;4821&quot; });
+
+// Every time they need to type it.
+app.post(&quot;/pin/start&quot;, async (req, res) =&gt; {
+  const s = await pv(&quot;/sessions&quot;, { user: req.user.id, mode: &quot;veil&quot; });
+  req.session.pinSession = s.session;
+  res.json({ session: s.session, token: s.token, mode: s.mode, pair_url: s.pair_url });
+});
+
+app.post(&quot;/pin/finish&quot;, async (req, res) =&gt; {
+  const v = await pv(&quot;/verify&quot;, { session: req.session.pinSession }); // read once
+  res.json({ ok: v.result === &quot;match&quot;, attempts_left: v.attempts_left, retry_after_s: v.retry_after_s });
+});</code></pre></div></div><div class="tabpanel" role="tabpanel" id="panel-python" aria-labelledby="tab-python" hidden><div class="code" data-lang="Python"><pre><code># Python 3 with requests, shown with Flask. The secret key stays on this server.
+import os, requests
+from flask import session
+
+API = &quot;https://kalpalabs.dpdns.org/pinveil/api/v1&quot;
+KEY = os.environ[&quot;PINVEIL_SECRET_KEY&quot;]
+
+def pv(path, body):
+    r = requests.post(API + path, json=body, timeout=10,
+                      headers={&quot;Authorization&quot;: f&quot;Bearer {KEY}&quot;})
+    if not r.ok:
+        raise RuntimeError(r.json()[&quot;error&quot;][&quot;message&quot;])
+    return r.json()
+
+# Once, when the customer chooses their PIN.
+pv(&quot;/accounts&quot;, {&quot;user&quot;: &quot;cust_42&quot;, &quot;pin&quot;: &quot;4821&quot;})
+
+@app.post(&quot;/pin/start&quot;)
+def pin_start():
+    s = pv(&quot;/sessions&quot;, {&quot;user&quot;: current_user.id, &quot;mode&quot;: &quot;shuffle&quot;})
+    session[&quot;pin_session&quot;] = s[&quot;session&quot;]
+    return {k: s.get(k) for k in (&quot;session&quot;, &quot;token&quot;, &quot;mode&quot;, &quot;pair_url&quot;)}
+
+@app.post(&quot;/pin/finish&quot;)
+def pin_finish():
+    v = pv(&quot;/verify&quot;, {&quot;session&quot;: session[&quot;pin_session&quot;]})  # read once
+    return {&quot;ok&quot;: v[&quot;result&quot;] == &quot;match&quot;, &quot;attempts_left&quot;: v[&quot;attempts_left&quot;]}</code></pre></div></div><div class="tabpanel" role="tabpanel" id="panel-wordpress" aria-labelledby="tab-wordpress" hidden><div class="code" data-lang="WordPress"><pre><code>&lt;?php
+// In a small plugin or your theme&#x27;s functions.php. Put the key in wp-config.php:
+// define(&#x27;PINVEIL_SECRET_KEY&#x27;, &#x27;sk_live_…&#x27;);
+function pinveil_call($path, $body) {
+  $r = wp_remote_post(&#x27;https://kalpalabs.dpdns.org/pinveil/api/v1&#x27; . $path, [
+    &#x27;headers&#x27; =&gt; [&#x27;Authorization&#x27; =&gt; &#x27;Bearer &#x27; . PINVEIL_SECRET_KEY,
+                  &#x27;Content-Type&#x27;  =&gt; &#x27;application/json&#x27;],
+    &#x27;body&#x27;    =&gt; wp_json_encode($body),
+    &#x27;timeout&#x27; =&gt; 10,
+  ]);
+  if (is_wp_error($r)) return $r;
+  return json_decode(wp_remote_retrieve_body($r), true);
+}
+
+add_action(&#x27;rest_api_init&#x27;, function () {
+  register_rest_route(&#x27;pinveil/v1&#x27;, &#x27;/start&#x27;, [
+    &#x27;methods&#x27; =&gt; &#x27;POST&#x27;, &#x27;permission_callback&#x27; =&gt; &#x27;is_user_logged_in&#x27;,
+    &#x27;callback&#x27; =&gt; function () {
+      $uid = get_current_user_id();
+      $s = pinveil_call(&#x27;/sessions&#x27;, [&#x27;user&#x27; =&gt; &#x27;wp_&#x27; . $uid, &#x27;mode&#x27; =&gt; &#x27;shuffle&#x27;]);
+      update_user_meta($uid, &#x27;pinveil_session&#x27;, $s[&#x27;session&#x27;]);
+      return [&#x27;session&#x27; =&gt; $s[&#x27;session&#x27;], &#x27;token&#x27; =&gt; $s[&#x27;token&#x27;], &#x27;mode&#x27; =&gt; $s[&#x27;mode&#x27;]];
+    },
+  ]);
+  register_rest_route(&#x27;pinveil/v1&#x27;, &#x27;/finish&#x27;, [
+    &#x27;methods&#x27; =&gt; &#x27;POST&#x27;, &#x27;permission_callback&#x27; =&gt; &#x27;is_user_logged_in&#x27;,
+    &#x27;callback&#x27; =&gt; function () {
+      $uid = get_current_user_id();
+      $v = pinveil_call(&#x27;/verify&#x27;, [&#x27;session&#x27; =&gt; get_user_meta($uid, &#x27;pinveil_session&#x27;, true)]);
+      return [&#x27;ok&#x27; =&gt; ($v[&#x27;result&#x27;] ?? &#x27;&#x27;) === &#x27;match&#x27;];
+    },
+  ]);
+});</code></pre></div></div>
+      <p class="fine">The browser SDK (script tag, React, Vue) comes with PinVeil 2.0. Its npm package, @kalpalabs/pinveil, isn't published yet: until it is, <a href="docs/#sdk">download the files</a>. Node, Python and WordPress call the plain HTTPS API, so they need no PinVeil library. There's no WordPress plugin yet; the snippet above is the whole integration.</p>
     </div>
-    <p class="row"><a class="btn" href="mailto:aakhiil51458@gmail.com?subject=PinVeil%20early%20access&amp;body=Business%20name%3A%0AWhere%20you%20take%20PINs%20(website%2C%20kiosk%2C%20app)%3A%0A">Join early access</a></p>
-    <p class="muted">Prices in US dollars, paid by PayPal, with no hidden fees: the price shown is the price you pay. In India: ₹999 and ₹2,999 a month by Razorpay. Or write to aakhiil51458@gmail.com. We reply within one working day.</p>
   </section>
 
-  <section aria-labelledby="faqH">
-    <h2 id="faqH">Questions</h2>
-    <details><summary>Is my PIN sent anywhere?</summary><p>No. Your PIN and your taps never leave the keypad. Only in Phone Veil, the positions of the numbers go to your own phone, locked with a key that exists only inside the code you scan. Our server passes them on without being able to read them and forgets them within 10 minutes.</p></details>
-    <details><summary>Does shuffling alone stop every camera?</summary><p>No. If a camera sees both your hand and the screen, it can read the numbers you press. That is why PinVeil adds Earphones and Phone Veil on top of the shuffle.</p></details>
-    <details><summary>Is the Earphones mode hard to use?</summary><p>It takes a few seconds more. You hear one number, add it to your digit and tap the last digit of the answer. 7 plus 5 is 12, so you tap 2.</p></details>
-    <details><summary>Can blind or low-vision people use it?</summary><p>Yes. In Shuffle mode every key is read aloud by the phone's screen reader, which is private when you wear earphones. Physical number keys work too.</p></details>
-    <details><summary>Does it replace a strong login?</summary><p>No. It protects the PIN while it is typed. Pair it with lockouts after wrong tries (built in) and, where you can, passkeys.</p></details>
+  <section class="rule-top" id="pricing" aria-labelledby="priceH">
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Pricing</p><h2 id="priceH">Pay for finished PIN entries, nothing else</h2>
+        <p>One PIN entry is one keypad session that finishes, right or wrong. Test keys are never billed.</p></div>
+      <div class="price-ctl"><div class="seg" id="billing" role="group" aria-label="Billing period"><button type="button" data-period="month" aria-pressed="true">Monthly</button><button type="button" data-period="year" aria-pressed="false">Yearly</button></div></div>
+      <div class="ledger"><div class="plan">
+          <h3>Free</h3><p class="for">For trying PinVeil and small, quiet screens.</p>
+          <p class="amount"><span class="num">$0</span><span class="per">forever</span></p><p class="alt">No card needed.</p>
+          <ul><li><span>PIN entries a month</span><span>1,000</span></li><li><span>Projects</span><span>1</span></li><li><span>Shuffle and Earphones</span><span>Yes</span></li><li><span>Phone Veil</span><span>No</span></li><li><span>Live webhooks</span><span>No</span></li><li><span>PinVeil badge on the pad</span><span>Yes</span></li><li><span>Help</span><span>Email</span></li></ul><a class="btn quiet" href="dashboard/#signup">Start free</a>
+        </div><div class="plan mark">
+          <h3>Starter</h3><p class="for">For one business with real customers at the screen.</p>
+          <p class="amount"><span class="num" data-month="$19" data-year="$190">$19</span><span class="per" data-per="a month" data-per-year="a year">a month</span></p><p class="alt">Yearly: $190, two months free.</p>
+          <ul><li><span>PIN entries a month</span><span>50,000</span></li><li><span>Projects</span><span>1</span></li><li><span>Shuffle and Earphones</span><span>Yes</span></li><li><span>Phone Veil</span><span>Yes</span></li><li><span>Live webhooks</span><span>Yes</span></li><li><span>PinVeil badge on the pad</span><span>No</span></li><li><span>Help</span><span>Email</span></li></ul><a class="btn" href="mailto:aakhiil51458@gmail.com?subject=PinVeil%20plan&amp;body=Business%20name%3A%0AWhere%20you%20take%20PINs%3A%0APlan%3A%0A">Talk to us</a>
+        </div><div class="plan">
+          <h3>Pro</h3><p class="for">For several sites, kiosks or brands.</p>
+          <p class="amount"><span class="num" data-month="$49" data-year="$490">$49</span><span class="per" data-per="a month" data-per-year="a year">a month</span></p><p class="alt">Yearly: $490, two months free.</p>
+          <ul><li><span>PIN entries a month</span><span>250,000</span></li><li><span>Projects</span><span>5</span></li><li><span>Shuffle and Earphones</span><span>Yes</span></li><li><span>Phone Veil</span><span>Yes</span></li><li><span>Live webhooks</span><span>Yes</span></li><li><span>Events export</span><span>Yes</span></li><li><span>Help</span><span>Priority email</span></li></ul><a class="btn quiet" href="mailto:aakhiil51458@gmail.com?subject=PinVeil%20plan&amp;body=Business%20name%3A%0AWhere%20you%20take%20PINs%3A%0APlan%3A%0A">Talk to us</a>
+        </div>
+      </div>
+      <p class="fine"><strong>The price shown is the price you pay:</strong> no setup fee, no per-seat fee, no hidden fees. In India: Starter ₹999 a month and Pro ₹2,999 a month, paid by Razorpay. Everywhere else: US dollars, paid by PayPal. Going over your plan's entries doesn't cost extra: new live sessions pause until the 1st and your server gets a clear 402 answer.</p>
+      <p class="fine">Upgrades open soon. Online checkout isn't switched on yet, so write to <a href="mailto:aakhiil51458@gmail.com?subject=PinVeil%20plan">aakhiil51458@gmail.com</a> and we'll set up Starter or Pro for you, usually within one working day.</p>
+    </div>
+  </section>
+
+  <section class="rule-top" aria-labelledby="cmpH">
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Others</p><h2 id="cmpH">How PinVeil compares</h2>
+        <p>Every product below is hardware, a native mobile SDK or a research app. We found none that you can embed in a web page with server-side checking, which is the gap PinVeil fills.</p></div>
+      <div class="scroll"><table class="cmp">
+        <caption class="sr">PIN pads that change their layout, compared with PinVeil</caption>
+        <thead><tr><th scope="col">Product</th><th scope="col">What it is</th><th scope="col">In a web page</th><th scope="col">What it does</th><th scope="col">Public price</th></tr></thead>
+        <tbody><tr><th scope="row">Lockly PIN Genie</th><td>Smart door lock</td><td>No</td><td>Digits on 4 buttons reshuffle every use; fingerprint; offline and guest codes</td><td>From $199.99 (2018)</td></tr><tr><th scope="row">Hirsch ScramblePad</th><td>Door access keypad</td><td>No</td><td>Digits scramble on each START; narrow viewing angle; a teardown notes sight-impaired people can't use it</td><td>One reseller: $97.19</td></tr><tr><th scope="row">Zimperium Secure PIN</th><td>Android SDK (MPoC)</td><td>No</td><td>Pad moves after each press; blocks screen capture; detects overlays</td><td>Sales only</td></tr><tr><th scope="row">Adyen MPoC Secure PIN</th><td>Tap to Pay SDK</td><td>No</td><td>Shows only “*”, no per-digit feedback; detects overlays and app switching</td><td>Sales only</td></tr><tr><th scope="row">INCA nProtect KeyCrypt M</th><td>Mobile keypad library</td><td>No</td><td>Keys re-randomised all the time; hidden length; root and jailbreak checks</td><td>Sales only</td></tr><tr><th scope="row">IllusionPIN (NYU)</th><td>Research app</td><td>No</td><td>A picture that looks scrambled from a distance; 0 of 84 shoulder-surfing attacks worked in the study</td><td>Free</td></tr>
+          <tr class="us"><th scope="row">PinVeil</th><td>Web pad and HTTPS API</td><td>Yes</td><td>Server-drawn layout per tap, Earphones, Phone Veil, server-side check and lockout</td><td>$0 to $49 a month</td></tr>
+        </tbody></table></div>
+      <p class="src">From each maker's public pages and reviews, read on 22 December 2026; prices change, so check with them. Sources: <a href="https://www.engadget.com/2018-09-21-lockly-smart-lock.html" rel="noopener">Lockly PIN Genie</a> · <a href="https://hackaday.com/2022/11/18/scramblepad-teardown-reveals-complicated-expensive-innards" rel="noopener">Hirsch ScramblePad</a> · <a href="https://zimperium.com/hubfs/MAPS/WP/FIN/Secure_PIN_entry_on_COTS_Devices_using_Zimperium_Secure_PIN.pdf" rel="noopener">Zimperium Secure PIN</a> · <a href="https://docs.adyen.com/pt/mpoc-documentation/ios/security-guidance" rel="noopener">Adyen MPoC Secure PIN</a> · <a href="https://inca.co.kr/en/products/nprotect/keycrypt-m" rel="noopener">INCA nProtect KeyCrypt M</a> · <a href="https://arxiv.org/pdf/1708.06508" rel="noopener">IllusionPIN</a>.</p>
+    </div>
+  </section>
+
+  <section class="rule-top" aria-labelledby="faqH">
+    <div class="wrap">
+      <div class="sec-head"><p class="label">Questions</p><h2 id="faqH">Asked before you ask</h2></div>
+      <div class="faq"><details><summary>Does my customer's PIN go to PinVeil?</summary><p>Your server sends it to us once, when the customer chooses it (POST /accounts), over HTTPS. We keep only a salted hash made with a secret key held apart from the data, never the PIN itself. While typing, the browser sends only which key position was pressed.</p></details><details><summary>Can I use it for bank card PINs?</summary><p>No. PinVeil isn't certified under PCI PTS or MPoC, the standards for card PINs, and a web page can't be. Use it for your own PINs: accounts, members, staff, store credit, door codes.</p></details><details><summary>Does shuffling alone stop a camera?</summary><p>Only a camera that sees just your hand. A camera that sees your hand and the screen can read the digit under your finger. That is why Earphones and Phone Veil exist, and the sandbox above shows the difference.</p></details><details><summary>What happens after wrong tries?</summary><p>Five tries are free. After that each wrong try makes the person wait: 30 seconds, then 5 minutes, then an hour. At 10 wrong tries the PIN locks until your server unlocks it (POST /accounts/{user}/unlock).</p></details><details><summary>What if PinVeil is down?</summary><p>The pad says it can't reach the server, and your server gets an error from POST /sessions. Plan a fallback, such as staff help or another sign-in method. You can watch the status page.</p></details><details><summary>Can blind and low-vision people use it?</summary><p>Partly, and we'd rather say so. The keys are a picture, so a screen reader can't read the digits. Keys are large, named by position and work with arrow keys. Offer another way in for people who can't see the screen; the accessibility guide shows how.</p></details><details><summary>What counts as a PIN entry?</summary><p>One keypad session that finishes, right PIN or wrong. Sessions that are abandoned or expire aren't counted, and test keys are never billed.</p></details><details><summary>Do I need an app?</summary><p>No. It runs in any modern browser, on kiosks and on phones. Phone Veil uses the customer's own phone camera to scan the code; nothing is installed.</p></details></div>
+      <p class="fine">Something else? Write to <a href="mailto:aakhiil51458@gmail.com?subject=PinVeil%20question">aakhiil51458@gmail.com</a>. We reply within one working day.</p>
+    </div>
   </section>
 </main>
-<footer class="foot"><div class="foot-in">
-  <p>© 2026 <a href="https://kalpalabs.dpdns.org/">Kalpa Labs</a>, Hyderabad, India. PinVeil is made by Kalpa Labs. <a href="privacy">Privacy</a> · <a href="https://kalpalabs.dpdns.org/terms">Terms</a> · <a href="https://kalpalabs.dpdns.org/cookies">Cookies</a> · <a href="https://kalpalabs.dpdns.org/refunds">Refunds</a></p>
-</div></footer>
-<script src="src/core.js"></script>
-<script src="src/keypad.js"></script>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="foot-brand"><img src="icon.svg" alt="" width="24" height="24"> PinVeil</p>
+      <p>A server-checked PIN pad for screens people can watch. Made by <a href="https://kalpalabs.dpdns.org/">Kalpa Labs</a>.</p>
+      <p>© 2026 Kalpa Labs, Hyderabad, India.</p>
+    </div>
+    <div><h2>Product</h2><ul>
+      <li><a href="./#try">Live sandbox</a></li><li><a href="./#pricing">Pricing</a></li>
+      <li><a href="dashboard/">Dashboard</a></li><li><a href="status/">Status</a></li></ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="docs/">Quickstart</a></li><li><a href="docs/api">API reference</a></li>
+      <li><a href="docs/security">Security model</a></li><li><a href="docs/accessibility">Accessibility</a></li>
+      <li><a href="docs/ai">AI assistants</a></li><li><a href="docs/changelog">Changelog</a></li></ul></div>
+    <div><h2>Company</h2><ul>
+      <li><a href="privacy">Privacy</a></li><li><a href="https://kalpalabs.dpdns.org/terms">Terms</a></li>
+      <li><a href="https://kalpalabs.dpdns.org/cookies">Cookies</a></li><li><a href="https://kalpalabs.dpdns.org/refunds">Refunds</a></li>
+      <li><a href="mailto:aakhiil51458@gmail.com?subject=PinVeil">Sales: aakhiil51458@gmail.com</a></li><li><a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20support">Support: hustlerlobo29@gmail.com</a></li></ul></div>
+  </div>
+</footer>
+<script src="src/site.js"></script>
+<script src="src/api.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="src/render.js"></script>
-<script src="src/relay.js"></script>
-<script src="src/app.js"></script>
+<script src="src/pad.js"></script>
+<script src="src/landing.js"></script>
 </body>
 </html>

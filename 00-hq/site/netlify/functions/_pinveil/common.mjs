@@ -95,11 +95,15 @@ function trim(map, windowMs, now) {
 // Shared across every copy through Blobs (fixed window, one small blob per key). Used where the count must hold
 // everywhere: sessions per project, demo pads and sign-ups per IP. Fails closed (counts as limited) if Blobs is too busy.
 export async function sharedLimited(store, key, max, windowMs, now) {
-  const w = Math.floor(now / windowMs);
+  const w = Math.floor(now / windowMs), exp = (w + 1) * windowMs, blob = `rl/${key}/${w}`;   // one blob per window (pen test F14)
   try {
-    return await cas(store, "rl/" + key, (cur) => {
-      const n = cur && cur.w === w ? cur.n + 1 : 1;
-      return { value: { w, n, exp: (w + 1) * windowMs }, out: n > max };
+    const out = await cas(store, blob, (cur) => {
+      const n = cur ? cur.n + 1 : 1;
+      return { value: { w, n, exp }, out: { limited: n > max, first: n === 1 } };
     });
+    // the first hit of a window books the blob for the cleanup sweep (gc/<exp>/<key>, see webhooks.mjs), so counters and the
+    // keyed IP hashes in their names are gone one window after it ends
+    if (out.first) await store.setJSON(`gc/${String(exp + windowMs).padStart(15, "0")}/${blob}`, {});
+    return out.limited;
   } catch (e) { if (e instanceof Response) return true; throw e; }
 }

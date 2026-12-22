@@ -164,3 +164,14 @@ test("browser session ids in query strings: the same rules (strings of 22-64 saf
   assert.equal(LIMITS.SESSION_MS, 180_000);
   assert.equal(HOST.startsWith("https://"), true);
 });
+
+test("F14 shared rate-limit counters (and the keyed IP hashes in their names) are swept away one window after they end", async () => {
+  const { sweep } = await import("../netlify/functions/_pinveil/webhooks.mjs");
+  const env = makeEnv();
+  await call(env, "POST", "demo/enrol", { body: { pin: "9731" } });
+  const rl = () => [...env.store.m.keys()].filter((k) => k.startsWith("rl/"));
+  assert.equal(rl().length, 1);
+  assert.ok([...env.store.m.keys()].some((k) => k.startsWith("gc/") && k.endsWith(rl()[0])), "booked for the sweep");
+  await sweep({ store: env.store, now: env.now + 2 * 3600_000 + 1 }, 500);
+  assert.equal(rl().length, 0);
+});

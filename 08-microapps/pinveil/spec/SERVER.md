@@ -48,7 +48,7 @@ reveals another: `pepper` (PIN hashes), `ids` (account record names), `dash-cook
 | `evt/<env>/<yyyymmdd>/<evt_id>` | The event exactly as sent: `{id, type, created, data:{session, user, mode, attempts_left}}`. | 30 days |
 | `whq/<due ms, 15 digits>_<evt_id>` | `{pid, mode, raw, attempt, lease?}`: a webhook waiting for a retry. | Until sent or 3 retries |
 | `use/<pid>/<yyyy-mm>` | `{live, test}`: finished sessions this UTC month. | Kept |
-| `rl/<bucket>` | `{w, n, exp}`: shared fixed-window counter (sessions per project, demo pads and sign-ups per hashed IP). | One window |
+| `rl/<bucket>/<window>` | `{w, n, exp}`: shared fixed-window counter (sessions per project, demo pads and sign-ups per keyed IP hash), one blob per window. | Deleted by the gc sweep one window after it ends |
 | `gc/<exp ms, 15 digits>/<key>` | `{}`: "delete `<key>` after `exp`" index for cleanup. | Until swept |
 
 Never stored: a PIN, a secret or publishable key, a session or phone token, a pair code, a webhook secret in the
@@ -137,7 +137,7 @@ Credential counters must rise on each sign-in (a cloned passkey with an old coun
 
 ```
 cd 00-hq/site && npm ci --ignore-scripts
-node --test tests/pinveil-v2-api.test.mjs tests/pinveil-v2-dash.test.mjs tests/pinveil-v2-fuzz.test.mjs tests/pinveil-relay.test.mjs
+node --test tests/pinveil-v2-api.test.mjs tests/pinveil-v2-dash.test.mjs tests/pinveil-v2-fuzz.test.mjs tests/pinveil-v2-security.test.mjs tests/pinveil-relay.test.mjs
 ```
 
 In-memory Blobs fake with ETags and conditional writes (`tests/pinveil-v2-helpers.mjs`), a fake clock, fake webhook

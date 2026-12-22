@@ -23,8 +23,10 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test
       # v2 server (Netlify Functions + Blobs): API, dashboard, fuzz and relay tests with an in-memory store, no network.
-      - run: npm ci --ignore-scripts --no-audit --no-fund && node --test tests/pinveil-v2-api.test.mjs tests/pinveil-v2-dash.test.mjs tests/pinveil-v2-fuzz.test.mjs tests/pinveil-relay.test.mjs
+      - run: npm ci --ignore-scripts --no-audit --no-fund && node --test tests/pinveil-v2-api.test.mjs tests/pinveil-v2-dash.test.mjs tests/pinveil-v2-fuzz.test.mjs tests/pinveil-v2-security.test.mjs tests/pinveil-relay.test.mjs
         working-directory: 00-hq/site
+      # pen test 22 Dec 2026: every attack script must still be blocked (security/PENTEST-2026-12-22.md)
+      - run: node security/attacks/run-all.mjs
       - name: Developer kits (browser SDK, Node, MCP, Python) + WordPress php -l
         run: |
           (cd packages/js && npm ci --ignore-scripts --no-audit --no-fund && npm test)

@@ -13,12 +13,15 @@ const ext = path.resolve(import.meta.dirname, "../../.output/chrome-mv3");
 const out = path.resolve(import.meta.dirname, "../../../design/screens"); fs.mkdirSync(out, { recursive: true });
 const ORIGIN = "https://kalpalabs.dpdns.org";
 const types = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".ico": "image/x-icon" };
-const serve = async (ctx) => {
+// extId: an unpacked test build gets its own id, so the page's store id is swapped for it (test plumbing only)
+const serve = async (ctx, extId) => {
   await ctx.route(`${ORIGIN}/**`, (r) => {
     const p = decodeURIComponent(new URL(r.request().url()).pathname).replace(/\/$/, "/index.html");
     const f = path.join(site, p);
     if (!f.startsWith(site) || !fs.existsSync(f)) return r.fulfill({ status: 404, body: "not here" });
-    return r.fulfill({ status: 200, contentType: types[path.extname(f)] || "application/octet-stream", body: fs.readFileSync(f) });
+    let body = fs.readFileSync(f);
+    if (extId && p.endsWith("/tab-lifeboat/ext.js")) body = Buffer.from(body.toString("utf8").replace("kkdmhgljkdoclnifiegbiaklgjmnbfcc", extId));
+    return r.fulfill({ status: 200, contentType: types[path.extname(f)] || "application/octet-stream", body });
   });
   await ctx.route("https://chromewebstore.google.com/**", (r) => r.fulfill({ status: 200, body: "store" }));
 };
@@ -75,7 +78,7 @@ const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.t
   args: ["--headless=new", `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--no-sandbox"], viewport: { width: 390, height: 844 } });
 try {
   let [sw] = ctx.serviceWorkers(); sw ??= await ctx.waitForEvent("serviceworker");
-  await serve(ctx); await ctx.route("https://example.*/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<title>x</title>ok" }));
+  await serve(ctx, new URL(sw.url()).host); await ctx.route("https://example.*/**", (r) => r.fulfill({ status: 200, contentType: "text/html", body: "<title>x</title>ok" }));
   await ctx.route("https://eu.i.posthog.com/**", (r) => r.fulfill({ status: 200, body: "{}" }));
   const pg = await ctx.newPage(); await pg.goto(`${ORIGIN}/tab-lifeboat/s/#${LINK}`);
   await pg.waitForSelector("#has-ext:not([hidden])", { timeout: 5000 }).catch(() => {});

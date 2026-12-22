@@ -18,7 +18,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const siteDir = resolve(here, "../../../00-hq/site");
-const KEY = /^(brief|order|video|skill):[A-Za-z0-9_.-]{1,80}$/;
+const KEY = /^(brief|order|video|skill|chart):[A-Za-z0-9_.-]{1,80}$/;
 
 function out(v) { process.stdout.write(JSON.stringify(v) + "\n"); }
 function fail(msg) { process.stderr.write(`blobs: ${msg}\n`); process.exit(2); }

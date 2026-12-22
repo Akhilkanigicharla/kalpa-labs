@@ -844,5 +844,6 @@ export const ID: Listed = {
 852: "Hapus aturan $1",
 853: "mis. github.com, *.atlassian.net, docs.google.com/document",
 854: "Jendela yang ditutup", 855: "Alat lainnya", 856: "Disimpan dan ditutup. Tab Anda ada di bagian atas daftar di bawah.", 857: "Buka lagi", 
-858: "Apakah Tab Lifeboat melakukan yang Anda butuhkan?", 859: "Satu ketukan memberi tahu kami apa yang perlu diperbaiki.", 860: "Ya", 861: "Tidak juga", 
+858: "Apakah Tab Lifeboat melakukan yang Anda butuhkan?", 859: "Satu ketukan memberi tahu kami apa yang perlu diperbaiki.", 860: "Ya", 861: "Tidak juga",
+862: "Diperpanjang setiap tahun sampai Anda membatalkannya.",
 };

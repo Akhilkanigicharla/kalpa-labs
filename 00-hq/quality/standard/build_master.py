@@ -135,11 +135,7 @@ def build():
         items.append({"title": c[1], "detail": c[2][:240], "sources": [f"POL-{n:02d}"], "category": cat_of(c[1] + " " + c[2], "design"),
                       "applies_to": UI, "check": "auto" if auto else "manual",
                       "how": ["00-hq/design/polishcheck.mjs " + c[-1][:60]] if auto else ["screenshot review 390 px light+dark"]})
-    l20 = Path("/mnt/project-files/standards/launch-exposure-20-2026-12-19.md")
-    l20_src = l20 if l20.exists() else None
-    l20_rows = re.findall(r"^(\d+)\. (.+)$", l20_src.read_text(), re.M) if l20_src else []
-    if not l20_rows:  # repo copy
-        l20_rows = re.findall(r"^\| (\d+) \| ([^|]+)\|", (ROOT / "00-hq/design/LAUNCH-20.md").read_text(), re.M)
+    l20_rows = re.findall(r"^(\d+)\. (.+)$", (ROOT / "00-hq/design/LAUNCH-20.md").read_text(encoding="utf-8"), re.M)
     for n, t in l20_rows[:20]:
         items.append({"title": t.strip()[:120], "detail": t.strip()[:240], "sources": [f"L20-{int(n):02d}"],
                       "category": cat_of(t, "legal-launch"), "applies_to": UI + ["digital-product", "chat-bot"],

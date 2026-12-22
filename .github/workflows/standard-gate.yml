@@ -1,0 +1,36 @@
+# Kalpa standard gate (22 Dec 2026, Akhil: "if we put some as standard it must be standard all the times to all the
+# products"). Every pull request: the one master list (00-hq/quality/standard/master.json, 291 items built from every
+# standard file) is checked against EVERY product in products.json with eng_check, launch-exposure 20, design polish and
+# the owner rules (no repo link, no street address, client-only words, tap feedback, reduced motion, Kalpa fonts,
+# README + tests). Any FAIL blocks the merge; the scorecard is on the run page.
+name: standard-gate
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: standard-gate-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: pip install -q pyyaml==6.0.3 openpyxl==3.1.5
+      - name: Master list is up to date
+        run: python3 00-hq/quality/standard/build_master.py --check
+      - name: Every product against the master list
+        run: |
+          set +e
+          python3 00-hq/quality/standard/standard_gate.py --md gate.md
+          rc=$?
+          cat gate.md >> "$GITHUB_STEP_SUMMARY"
+          exit $rc

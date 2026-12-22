@@ -26,6 +26,8 @@ jobs:
       - name: Telugu version (free model)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
         run: python3 03-kits/content/translate_te.py
       - name: Commit Telugu files to this branch
         if: github.ref != 'refs/heads/main'

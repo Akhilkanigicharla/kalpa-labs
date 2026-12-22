@@ -3,18 +3,20 @@
 
 Why: kits are bilingual, and Akhil wants the heavy writing done on free models, not Claude. For each
 content/<kit>/<name>.en.md this writes <name>.te.md: same front matter (+ `source_sha` of the English), body translated
-section by section by Google Gemini (free API key). Numbers, dates, names, tables and question/answer keys are kept as is.
+section by section by free models (Gemini, then Gemma on OpenRouter: research/factcheck/free_llm.py). Numbers, dates, names, tables and question/answer keys are kept as is.
 The official Telugu syllabus wording in engine/exams/*.yaml is passed as the glossary, so terms match the TGPSC syllabus.
 A chapter whose .te.md already carries the current source_sha is skipped. Then the kit-factcheck pass checks
 English against Telugu (TELUGU_MISMATCH). Standard library + PyYAML.
 
     GEMINI_API_KEY=... python3 03-kits/content/translate_te.py [--only p4-1]
 """
-import argparse, hashlib, json, os, pathlib, re, sys, time, urllib.error, urllib.request
+import argparse, hashlib, os, pathlib, re, sys, time
 import yaml
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "research" / "factcheck"))
+from free_llm import chat  # noqa: E402  (free models with fallbacks)
+
 HERE = pathlib.Path(__file__).resolve().parent
-MODELS = ["gemini-3.5-flash", "gemini-flash-latest", "gemini-2.5-flash"]
 PROMPT = """Translate this part of an exam study chapter from English into Telugu for students of Telangana state exams
 (TGPSC Group 2/3, TG TET). Rules:
 - Clear, simple standard Telugu as used in Telangana exam books; short sentences; no flowery words.
@@ -33,31 +35,6 @@ English part:
 """
 
 
-def gemini(prompt, key):
-    for model in MODELS:
-        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        body = {"contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0.2, "maxOutputTokens": 32000}}
-        for attempt in range(4):
-            try:
-                req = urllib.request.Request(url, data=json.dumps(body).encode(),
-                                             headers={"x-goog-api-key": key, "Content-Type": "application/json"}, method="POST")
-                with urllib.request.urlopen(req, timeout=300) as r:
-                    d = json.loads(r.read().decode())
-                parts = ((d.get("candidates") or [{}])[0].get("content") or {}).get("parts", [])
-                text = "".join(p.get("text", "") for p in parts).strip()
-                if text:
-                    return model, re.sub(r"^```(?:markdown)?\n|\n```$", "", text)
-            except urllib.error.HTTPError as e:
-                print(f"  {model} HTTP {e.code}", file=sys.stderr)
-                if e.code == 429:
-                    time.sleep(60); continue
-                break
-            except Exception as e:
-                print(f"  {model} {type(e).__name__}", file=sys.stderr); time.sleep(15)
-    return None, ""
-
-
 def glossary():
     pairs = []
     for f in sorted((HERE.parent / "engine" / "exams").glob("tgpsc-*.yaml")):
@@ -71,9 +48,8 @@ def glossary():
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--only", default="")
     a = ap.parse_args()
-    key = os.environ.get("GEMINI_API_KEY")
-    if not key:
-        print("GEMINI_API_KEY not set: nothing translated"); return
+    if not any(os.environ.get(k) for k in ("GEMINI_API_KEY", "OPENROUTER_API_KEY")):
+        print("no free-model key set: nothing translated"); return
     gl = glossary()
     for en in sorted(HERE.glob("*/*.en.md")):
         if a.only and a.only not in en.name:
@@ -88,7 +64,8 @@ def main():
         parts = re.split(r"(?m)^(?=## )", body)
         out, used = [], set()
         for i, part in enumerate(parts):
-            model, t = gemini(PROMPT.format(glossary=gl, text=part), key)
+            model, t = chat(PROMPT.format(glossary=gl, text=part), "indic", temperature=0.2)
+            t = re.sub(r"^```(?:markdown)?\n|\n```$", "", t.strip())
             if not t:
                 print(f"{en.name}: part {i} failed, file not written"); break
             out.append(t.rstrip() + "\n"); used.add(model)

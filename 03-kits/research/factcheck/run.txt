@@ -1,1 +1,2 @@
 tsm1
+# 22 Dec rerun: fallbacks to OpenRouter/Groq after Gemini 429 and Groq 403

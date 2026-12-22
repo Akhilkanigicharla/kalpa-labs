@@ -92,3 +92,15 @@ export const firstLine = (s: string, n = 80) => {
   const t = s.replace(/```[\s\S]*?```/g, " ").replace(/[#*_>`[\]]/g, "").replace(/\s+/g, " ").trim();
   return t.length > n ? `${t.slice(0, n - 1).trimEnd()}…` : t;
 };
+
+/** "#work #250731 Q3 plan" → title "Q3 plan", tags ["work"]. People tag chats in the AI site's own title; numbers-only
+ *  tags (often dates) are dropped from the title but not kept as tags. (Idea from revivalstack/ai-chat-exporter, MIT.) */
+export function titleTags(raw: string): { title: string; tags: string[] } {
+  const tags: string[] = [];
+  const title = (raw || "").replace(/(^|\s)#([\p{L}\p{N}_-]{1,30})(?=\s|$)/gu, (_m, _sp, t: string) => {
+    const tag = t.toLowerCase();
+    if (!/^\d+$/.test(tag) && !tags.includes(tag)) tags.push(tag);
+    return " ";
+  }).replace(/\s+/g, " ").trim();
+  return title ? { title, tags: tags.slice(0, 10) } : { title: (raw || "").trim(), tags: [] };
+}

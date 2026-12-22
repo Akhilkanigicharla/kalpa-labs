@@ -90,4 +90,26 @@ describe("site readers", () => {
     expect(extract(page("<p>nothing</p>"), "https://claude.ai/chat/x")).toEqual({ ok: false, reason: "empty" });
     expect(siteFor("CLAUDE.AI")?.id).toBe("claude");
   });
+
+  it("ChatGPT turn sections without data-turn: role from the hidden heading", () => {
+    const d = page(`<main><section data-testid="conversation-turn-1"><h4 class="sr-only">You said:</h4><div class="whitespace-pre-wrap">What is 2+2?</div></section>
+      <section data-testid="conversation-turn-2"><h4 class="sr-only">ChatGPT said:</h4><div class="markdown"><p>It is 4.</p></div></section></main>`, "Maths - ChatGPT");
+    const c = ok(extract(d, "https://chatgpt.com/c/s1"));
+    expect(c.messages.map((m) => [m.role, m.text])).toEqual([["user", "What is 2+2?"], ["assistant", "It is 4."]]);
+  });
+  it("Claude: thinking block left out, artifact kept as one line, page untouched", () => {
+    const d = page(`<div data-testid="user-message">Write a poem</div><div class="font-claude-response"><div class="transition-all">Thinking about rhyme…</div>
+      <div><div class="grid-cols-1"><p>Here it is.</p></div></div><div class="pt-3 pb-3"><div class="artifact-block-cell">Rain poem</div></div></div>`, "Poem - Claude");
+    const c = ok(extract(d, "https://claude.ai/chat/abc"));
+    expect(c.messages[1]!.text).toContain("Here it is.");
+    expect(c.messages[1]!.text).toContain("(Artifact: Rain poem)");
+    expect(c.messages[1]!.text).not.toContain("Thinking");
+    expect(d.querySelector(".transition-all")).not.toBeNull();
+  });
+  it("hashtags in a chat title become tags; numbers-only ones are dropped", () => {
+    const d = page(`<main><div data-message-author-role="user">Plan</div><div data-message-author-role="assistant"><div class="markdown"><p>Ok</p></div></div></main>`, "#work #250731 Q3 plan - ChatGPT");
+    const c = ok(extract(d, "https://chatgpt.com/c/t1"));
+    expect(c.title).toBe("Q3 plan");
+    expect(c.tags).toEqual(["work"]);
+  });
 });

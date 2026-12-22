@@ -8,6 +8,7 @@ const okChat = (c: unknown): c is Extracted => {
   const o = c as Extracted;
   return !!o && SITE_IDS.includes(o.site as SiteId) && typeof o.siteChatId === "string" && o.siteChatId.length > 0 && o.siteChatId.length < 200
     && typeof o.title === "string" && typeof o.url === "string" && Array.isArray(o.messages) && o.messages.length > 0 && o.messages.length < 20000
+    && (o.tags === undefined || (Array.isArray(o.tags) && o.tags.length <= 10 && o.tags.every((t) => typeof t === "string" && t.length <= 30)))
     && o.messages.every((m) => (m.role === "user" || m.role === "assistant") && typeof m.text === "string" && typeof m.key === "string" && Array.isArray(m.code));
 };
 

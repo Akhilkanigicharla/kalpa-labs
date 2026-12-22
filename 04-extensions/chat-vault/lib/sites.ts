@@ -2,7 +2,7 @@
 // Selectors are facts gathered 19 Dec 2026 from recently updated open-source exporters (research/site-selectors-2026-12-19.md):
 // newest markup first, older markup as a fallback, because sites change their pages often (the top complaint about rivals).
 import { toMarkdown } from "./md";
-import { makeMsg, type Msg, type Role, type SiteId } from "./model";
+import { makeMsg, type Msg, type Role, type SiteId, titleTags } from "./model";
 
 export interface Turn { role: Role; el: Element }
 export interface SiteDef {
@@ -19,6 +19,22 @@ const all = (root: ParentNode, sel: string) => Array.from(root.querySelectorAll(
 const firstOf = (root: ParentNode, sels: string[]) => { for (const s of sels) { const e = root.querySelector(s); if (e) return e; } return null; };
 const cleanTitle = (t: string, ...suffixes: RegExp[]) => suffixes.reduce((s, r) => s.replace(r, ""), (t || "").trim()).trim();
 const byOrder = (a: Element, b: Element) => (a.compareDocumentPosition(b) & 4 ? -1 : 1);   // DOCUMENT_POSITION_FOLLOWING
+
+/** Claude's answer without its "thinking" block; an artifact becomes one line naming it. Works on a copy, never the page.
+ *  (Which blocks to skip: revivalstack/ai-chat-exporter, MIT, Dec 2026.) */
+function claudeAnswer(el: Element): Element {
+  const c = el.cloneNode(true) as Element;
+  for (const ch of Array.from(c.children)) {
+    if (/(^|\s)transition-all(\s|$)/.test(ch.getAttribute("class") ?? "")) { ch.remove(); continue; }
+    const art = ch.matches(".artifact-block-cell") ? ch : ch.querySelector(".artifact-block-cell");
+    if (art) {
+      const name = (art.textContent ?? "").replace(/\s+/g, " ").trim().slice(0, 80);
+      const p = c.ownerDocument.createElement("p"); p.textContent = name ? `(Artifact: ${name})` : "(Artifact)";
+      ch.replaceWith(p);
+    }
+  }
+  return c.textContent?.trim() ? c : el;
+}
 
 /** Turns from two selectors (user, assistant), merged in page order, keeping only the outermost match. */
 function pair(doc: Document, user: string, assistant: string): Turn[] {
@@ -37,8 +53,14 @@ export const SITES: SiteDef[] = [
     turns: (d) => {
       const msgs = outermost(all(d, "[data-message-author-role]"));
       if (msgs.length) return msgs.map((el) => ({ role: el.getAttribute("data-message-author-role") === "user" ? "user" : "assistant", el: el.querySelector(".markdown") ?? el }));
-      const sec = all(d, "section[data-turn], [data-testid^='conversation-turn-']");
-      if (sec.length) return sec.map((el) => ({ role: el.getAttribute("data-turn") === "user" ? "user" : "assistant", el }));
+      // newer layout: one section per turn; the role is in data-turn or in its hidden "You said:" / "ChatGPT said:" heading
+      // (heading rule from revivalstack/ai-chat-exporter, MIT, Dec 2026)
+      const sec = outermost(all(d, "section[data-turn], [data-testid^='conversation-turn-']"));
+      if (sec.length) return sec.map((el) => {
+        const turn = el.getAttribute("data-turn");
+        const user = turn ? turn === "user" : /^\s*you said/i.test(el.querySelector("h4, h5")?.textContent ?? "");
+        return { role: user ? "user" as Role : "assistant" as Role, el: el.querySelector(".markdown, .whitespace-pre-wrap") ?? el };
+      });
       return pair(d, "[data-user-message-bubble]", "[data-response-body]");
     },
   },
@@ -47,7 +69,8 @@ export const SITES: SiteDef[] = [
     hosts: ["claude.ai"],
     chatId: (u) => u.pathname.match(/^\/chat\/([^/?#]+)/)?.[1] ?? null,
     title: (d) => cleanTitle(d.title, /\s+[-|]\s+Claude$/i, /^Claude$/i),
-    turns: (d) => pair(d, "[data-testid='user-message']", "[data-testid='assistant-message'], [data-cds='AssistantMessage'], .font-claude-response, .font-claude-message"),
+    turns: (d) => pair(d, "[data-testid='user-message']", "[data-testid='assistant-message'], [data-cds='AssistantMessage'], .font-claude-response:not(#markdown-artifact), .font-claude-message")
+      .map((t) => (t.role === "assistant" ? { ...t, el: claudeAnswer(t.el) } : t)),
   },
   {
     id: "gemini",
@@ -107,7 +130,7 @@ export const SITES: SiteDef[] = [
 
 export const siteFor = (host: string) => SITES.find((s) => s.hosts.includes(host.toLowerCase())) ?? null;
 
-export interface Extracted { site: SiteId; siteChatId: string; title: string; url: string; messages: Msg[] }
+export interface Extracted { site: SiteId; siteChatId: string; title: string; url: string; messages: Msg[]; tags?: string[] }
 export type ExtractResult = { ok: true; chat: Extracted } | { ok: false; reason: "not-a-site" | "no-chat" | "empty" };
 
 /** Reads the chat on this page. Pure: give it a document and its address (tests pass saved pages). */
@@ -122,6 +145,7 @@ export function extract(doc: Document, href: string): ExtractResult {
     .filter((m) => m.text);
   if (!messages.length) return { ok: false, reason: "empty" };
   const firstUser = messages.find((m) => m.role === "user")?.text ?? "";
-  const title = site.title(doc) || firstUser.slice(0, 80) || "Untitled chat";
-  return { ok: true, chat: { site: site.id, siteChatId: id, title, url: `${url.origin}${url.pathname}${url.search}`, messages } };
+  const raw = titleTags(site.title(doc));
+  const title = raw.title || firstUser.slice(0, 80) || "Untitled chat";
+  return { ok: true, chat: { site: site.id, siteChatId: id, title, url: `${url.origin}${url.pathname}${url.search}`, messages, ...(raw.tags.length ? { tags: raw.tags } : {}) } };
 }

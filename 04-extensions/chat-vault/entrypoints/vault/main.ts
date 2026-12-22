@@ -304,9 +304,18 @@ async function viewChat(arg: string) {
     h("div", { class: "row", style: "margin:10px 0" }, folderSel, pin, tagInput),
     tags,
     h("div", { style: "margin:12px 0" }, exportRow),
+    outline(c),
     ...msgs,
   );
   if (at) requestAnimationFrame(() => document.getElementById(`m${at}`)?.scrollIntoView({ block: "center" }));
+}
+
+/** Long chats get a list of the questions asked, each a jump to its place (idea: revivalstack/ai-chat-exporter, MIT). */
+function outline(c: Chat): HTMLElement | null {
+  const qs = c.messages.map((m, i) => ({ m, i })).filter(({ m }) => m.role === "user");
+  if (qs.length < 4) return null;
+  return h("details", { class: "outline card" }, h("summary", {}, `Questions in this chat (${qs.length})`),
+    h("ol", {}, ...qs.map(({ m, i }) => h("li", {}, h("a", { href: `#chat/${encodeURIComponent(c.id)}/${i}` }, firstLine(m.text, 90))))));
 }
 
 // ---------- starred answers

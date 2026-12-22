@@ -30,7 +30,7 @@ export const _reset = () => { dbp = null; };
 
 export const uid = () => `${Date.now().toString(36)}${crypto.getRandomValues(new Uint32Array(1))[0]!.toString(36)}`;
 
-export interface Incoming { site: SiteId; siteChatId: string; title: string; url: string; messages: Msg[]; createdAt?: number; updatedAt?: number }
+export interface Incoming { site: SiteId; siteChatId: string; title: string; url: string; messages: Msg[]; createdAt?: number; updatedAt?: number; tags?: string[] }
 export interface SaveResult { chat: Chat; created: boolean; added: number }
 
 /** Saves or updates one chat. Folder, tags, pin and stars the person set are always kept. */
@@ -48,7 +48,7 @@ export async function saveChat(inc: Incoming, source: Source, now = Date.now()):
     updatedAt: Math.max(old?.updatedAt ?? 0, inc.updatedAt ?? now),
     savedAt: now,
     source: old?.source === "page" ? "page" : source,
-    folderId: old?.folderId ?? null, tags: old?.tags ?? [], pinned: old?.pinned ?? false,
+    folderId: old?.folderId ?? null, tags: old?.tags ?? (inc.tags ?? []).slice(0, 10), pinned: old?.pinned ?? false,
     messages,
   };
   await tx.store.put(chat);

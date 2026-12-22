@@ -945,11 +945,14 @@
   "details": "Translate the 5 owner-report lines built by monthlyRoi() and the weekly line from weeklyCostLine() in 01-botbhai/botbhai/core/costmeter.js into Telugu script, Hindi script, Tenglish and Hinglish. Keep {placeholders} for numbers and the business name, keep the ₹ sign and the words \"before GST\" meaning. Plain words a salon or gym owner uses. Output a table: line key | English | Telugu | Hindi | Tenglish | Hinglish.",
   "min_items": 6,
   "tries": 2,
-  "status": "review",
+  "status": "rejected",
   "priority": "P2",
   "created": "2026-12-05T22:45:00Z",
   "updated": "2026-12-06T00:45:42Z",
-  "output": "00-hq/knowledge/K238.md"
+  "output": "00-hq/knowledge/K238.md",
+  "reviewed": "2026-12-22T14:18:10Z",
+  "review_note": "free editor (openai/gpt-oss-120b): Tenglish translations are missing and remain identical to English instead of using Telugu‑English mixed wording.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "K239",
@@ -1639,7 +1642,7 @@
   "owner": "Goldfish",
   "title": "Weekly goldfish review of BotBhai PLAN.md",
   "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "01-botbhai/PLAN.md"
   ],
@@ -1655,7 +1658,10 @@
    "complete": 3,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b1-goldfish-20261217.md"
+  "output": "00-hq/knowledge/R-b1-goldfish-20261217.md",
+  "reviewed": "2026-12-22T14:18:10Z",
+  "review_note": "free editor dropped (gemini-3.5-flash-lite): The draft violates the Kalpa rule limiting lists to 5 items at most by including 7 items.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-enhance-20261217",

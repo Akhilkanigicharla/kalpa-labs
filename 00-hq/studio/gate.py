@@ -53,7 +53,10 @@ def freezes(path, n=0.002, d=3):
     return [float(x) for x in re.findall(r"freeze_duration: ([\d.]+)", err)]
 
 
-def score(video, manifest=None) -> dict:
+LOOK_BAR = 7.0  # a strict vision-model review (look.py) must give at least 7/10 when it ran
+
+
+def score(video, manifest=None, look=None) -> dict:
     m = manifest or {}
     info = probe(video)
     v = [s for s in info.get("streams", []) if s["codec_type"] == "video"]
@@ -79,6 +82,8 @@ def score(video, manifest=None) -> dict:
     need(not fz, f"frozen picture for {max(fz) if fz else 0:.1f}s")
     share = (m.get("footage_seconds", 0) / dur) if dur else 0
     need(share >= 0.5, f"only {share:.0%} real product footage")
+    if look and look.get("score") is not None:
+        need(look["score"] >= LOOK_BAR, f"design review gave {look['score']:g}/10 (needs {LOOK_BAR:g})")
 
     def row(name, pts, got, note):
         rows.append({"row": name, "max": pts, "got": got, "note": note})
@@ -118,10 +123,12 @@ def main(argv=None) -> int:
     ap.add_argument("--video", required=True)
     ap.add_argument("--manifest")
     ap.add_argument("--json")
+    ap.add_argument("--look", help="look.py result (-look.json)")
     a = ap.parse_args(argv)
     mpath = a.manifest or os.path.splitext(a.video)[0] + ".json"
     m = json.load(open(mpath, encoding="utf-8")) if os.path.exists(mpath) else {}
-    res = score(a.video, m)
+    lk = json.load(open(a.look)) if a.look and os.path.exists(a.look) else None
+    res = score(a.video, m, lk)
     print(card(res))
     if a.json:
         json.dump(res, open(a.json, "w"), indent=1)

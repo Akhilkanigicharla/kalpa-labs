@@ -108,14 +108,10 @@ def record(exam: str, out: pathlib.Path) -> dict:
         total = frames[-1][1] - frames[0][1] + 0.5
         meta["clips"][name] = {"file": dst.name, "start": 0.0, "end": round(total, 2), "frames": len(frames)}
 
-    def welcome(pg):
+    def welcome(pg):  # English only here; Telugu gets its own scene, so one scene never mixes languages
+        pg.wait_for_timeout(1600)
+        soft_scroll(pg, 220, 1400)
         pg.wait_for_timeout(900)
-        langs = pg.locator(".langs button")
-        for i in (1, 2, 0):  # Telugu, Hindi, back to English: shows the three languages
-            if langs.count() > i:
-                langs.nth(i).click()
-                pg.wait_for_timeout(700)
-        pg.wait_for_timeout(500)
 
     def today(pg):
         pg.wait_for_timeout(700)

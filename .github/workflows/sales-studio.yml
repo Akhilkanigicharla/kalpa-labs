@@ -161,7 +161,7 @@ jobs:
           m=""; c=""
           if [ -f out/music.mp3 ]; then
             m="--music out/music.mp3"
-            c="$(python -c 'import json;d=json.load(open("out/music.json"));print(d["title"]+" by "+d["creator"]+" (CC0)")')"
+            c="$(python -c 'import json;print(json.load(open("out/music.json"))["caption_credit"])')"
           fi
           # shellcheck disable=SC2086
           python 00-hq/studio/promo.py --promo 00-hq/studio/promos/b3-tracker.json --footage out/footage --voice out/vo \
@@ -171,10 +171,13 @@ jobs:
           ffmpeg -loglevel error -y -i out/kits-demo-v1.mp4 -i out/kits-demo-v2.mp4 -filter_complex \
             "[0:v]scale=540:960,drawtext=text='BEFORE':fontcolor=white:fontsize=34:box=1:boxcolor=black@0.6:boxborderw=12:x=24:y=24[a];[1:v]scale=540:960,drawtext=text='AFTER':fontcolor=white:fontsize=34:box=1:boxcolor=black@0.6:boxborderw=12:x=24:y=24[b];[a][b]hstack=inputs=2:shortest=0[v]" \
             -map "[v]" -map 1:a -c:v libx264 -crf 21 -c:a aac out/kits-demo-before-after.mp4
-          { echo '```'; python 00-hq/studio/gate.py --video out/kits-demo-v2.mp4 --json out/gate-v2.json || true
+      - name: Design review (free vision model) and quality gate
+        run: |
+          python 00-hq/studio/look.py --video out/kits-demo-v2.mp4 --sheet out/kits-demo-v2-sheet.png | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo '```'
+            if python 00-hq/studio/gate.py --video out/kits-demo-v2.mp4 --look out/kits-demo-v2-sheet-look.json --json out/gate-v2.json; then
+              echo "GATE=pass" >> "$GITHUB_ENV"; else echo "GATE=held" >> "$GITHUB_ENV"; fi
             python 00-hq/studio/gate.py --video out/kits-demo-v1.mp4 || true; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Vision review of the frames (free model, advisory)
-        run: python 00-hq/studio/look.py --video out/kits-demo-v2.mp4 --sheet out/kits-demo-v2-sheet.png | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Blind voice test (A/B/C)
         run: |
           python - <<'PY'
@@ -191,8 +194,8 @@ jobs:
           json.dump(key, open("out/blind/key.json", "w"))
           print("blind voices made:", sorted(key))
           PY
-      - name: Send to Akhil's private chat
-        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[media]')
+      - name: Send to Akhil's private chat (only a video that passed the gate)
+        if: env.GATE == 'pass' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[media]'))
         run: |
           python 00-hq/studio/preview.py --title "Kits demo remade: real app, natural voice, music, captions" --reel out/kits-demo-v2.mp4
           python 00-hq/studio/preview.py --title "Before (left) and after (right)" --reel out/kits-demo-before-after.mp4

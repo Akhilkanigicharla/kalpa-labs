@@ -24,8 +24,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from studio import CREAM, DARK, GREEN, font, wrap  # noqa: E402
 
 W, H, FPS = 1080, 1920, 30
-SCREEN_W, SCREEN_H = 660, 1428           # 390x844 phone at 1.69x; runs off the bottom edge like a hand-held phone
-PHONE_X, PHONE_Y = (W - SCREEN_W) // 2, 440
+SCREEN_W, SCREEN_H = 760, 1645           # 390x844 phone at ~1.95x so app text reads on a phone; runs off the bottom edge
+PHONE_X, PHONE_Y = (W - SCREEN_W) // 2, 496
 LIGHT = (143, 203, 140)
 XF = 0.3                                 # cross-fade between scenes (s)
 LEAD, TAIL = 0.35, 0.55                  # silence before and after each voice line
@@ -171,13 +171,13 @@ def plan(promo, voice, footage):
 def scene_video(s, tmp, footage_dir, footage, promo):
     i, dur = s["id"], s["dur"]
     bg, mask, bezel = (os.path.join(tmp, n) for n in ("bg.png", "mask.png", "bezel.png"))
-    big = 112 if s["kind"] != "footage" else 78
+    big = 112 if s["kind"] != "footage" else 70
     tps, lh = title_pngs(s["title"], os.path.join(tmp, f"t-{i}"), big)
     if s["kind"] != "footage":
         bg = os.path.join(tmp, "app-bg.png")
     inputs = ["-loop", "1", "-t", f"{dur}", "-i", bg]
     fc, last, n = [f"[0:v]scale={W * 1.06:.0f}:-2,zoompan=z='1+0.0004*on':d=1:s={W}x{H}:fps={FPS},setsar=1,format=rgba[base]"], "base", 1
-    ty = 140 if s["kind"] == "footage" else 600
+    ty = 112 if s["kind"] == "footage" else 600
     if s["kind"] == "footage":
         c = footage["clips"][s["footage"]]
         inputs += ["-ss", f"{c['start']}", "-i", os.path.join(footage_dir, c["file"]), "-loop", "1", "-i", mask,
@@ -207,7 +207,7 @@ def scene_video(s, tmp, footage_dir, footage, promo):
         cpath = os.path.join(tmp, f"c-{i}-{k}.png")
         cw = caption_png(txt, cpath)
         inputs += ["-loop", "1", "-i", cpath]
-        cy = 1560
+        cy = 378  # under the headline, above the phone: never covers the app's buttons
         fc += [f"[{n}:v]format=rgba,trim=0:{dur},setpts=PTS-STARTPTS[c{k}]",
                f"[{last}][c{k}]overlay=x={(W - cw) // 2}:y={cy}:enable='between(t,{a},{b})'[k{k}]"]
         last, n = f"k{k}", n + 1

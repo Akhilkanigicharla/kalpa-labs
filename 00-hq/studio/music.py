@@ -51,14 +51,16 @@ def main(argv=None) -> int:
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     for lic, note in LICENCES:
-        for q in (a.query, "acoustic", "piano", "lofi", "corporate", "ambient"):
+        for q in (a.query, "instrumental acoustic", "piano instrumental", "instrumental", "lofi instrumental", "ambient"):
             try:
                 data = json.loads(fetch(API + "?" + urllib.parse.urlencode({"q": q, "license": lic, "category": "music",
                                                                             "page_size": 20})))
             except Exception as e:  # noqa: BLE001
                 print(f"{lic} {q!r}: {str(e)[:100]}")
                 continue
-            cands = pick(data.get("results", []))
+            # a song with singing fights the voice-over: instrumental tracks first, then the rest
+            cands = sorted(pick(data.get("results", [])), key=lambda r: "instrumental" not in json.dumps(
+                [r.get("title", ""), r.get("tags", [])]).lower())
             print(f"{lic} {q!r}: {data.get('result_count')} results, {len(cands)} usable")
             for r in cands[:3]:
                 try:
@@ -67,7 +69,8 @@ def main(argv=None) -> int:
                     continue
                 if seconds(a.out) < 30:
                     continue
-                credit = {"title": r.get("title", ""), "creator": r.get("creator", ""), "licence": note,
+                credit = {"title": r.get("title", ""), "creator": r.get("creator", ""), "licence": note, "licence_code": lic,
+                          "caption_credit": f"Music: {r.get('title', '')} by {r.get('creator', '')} ({r.get('license_url') or note})",
                           "source": r.get("foreign_landing_url") or r["url"], "query": q}
                 json.dump(credit, open(a.out.rsplit(".", 1)[0] + ".json", "w"), indent=1)
                 print(json.dumps(credit))

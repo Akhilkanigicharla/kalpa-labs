@@ -10,6 +10,7 @@ import argparse
 import base64
 import json
 import os
+import re
 import subprocess
 import sys
 import urllib.request
@@ -61,7 +62,11 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     sheet(a.video, a.sheet)
     key = os.environ.get("GEMINI_API_KEY", "")
-    print(look(a.sheet, key) if key else "GEMINI_API_KEY missing: no visual review")
+    text = look(a.sheet, key) if key else "GEMINI_API_KEY missing: no visual review"
+    print(text)
+    nums = re.findall(r"score[^0-9]{0,40}?(\d+(?:\.\d+)?)\s*/\s*10", text, re.I | re.S) or re.findall(r"(\d+(?:\.\d+)?)\s*/\s*10", text)
+    res = {"score": float(nums[-1]) if nums else None, "model_text": text[:6000]}
+    json.dump(res, open(os.path.splitext(a.sheet)[0] + "-look.json", "w"), indent=1)
     return 0
 
 

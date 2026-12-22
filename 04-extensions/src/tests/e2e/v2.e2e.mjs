@@ -33,7 +33,13 @@ try {
   const panel = await sw.evaluate(() => chrome.sidePanel.getOptions({}));
   check(panel.path === "popup.html", `side panel opens Tab Lifeboat (${panel.path})`);
   await ctl.reload(); await ctl.waitForSelector("#list:not([aria-busy])");
+  // v2.7 review: the saved list comes first; the tools are one tap away under "More tools", and stay open once opened
+  check(await ctl.locator("#list").isVisible() && !(await ctl.locator("#group").isVisible()), "a new user sees the saved list, the tools are folded away");
+  check(await ctl.evaluate(() => document.getElementById("list").getBoundingClientRect().top < 600), "the saved list starts inside Chrome's 600 px popup");
+  await ctl.click("#more-tools > summary"); await ctl.waitForTimeout(200);
   for (const sel of ["#snooze", "#group", "#rest", "#spaces-h", "#space-add"]) check(await ctl.locator(sel).isVisible(), `popup shows ${sel}`);
+  await ctl.reload(); await ctl.waitForSelector("#list"); await ctl.waitForTimeout(300);
+  check(await ctl.locator("#group").isVisible(), "More tools stays open after the popup is opened again");
   check((await ctl.locator("#snooze option").count()) === 7, "snooze offers 6 times");
   // v2.3 welcome page: one tab on a fresh install, the first copy already taken there
   const wel = await until(async () => ctx.pages().find((p) => p.url().endsWith("/welcome.html")), 8000);

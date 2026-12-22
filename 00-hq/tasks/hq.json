@@ -2502,5 +2502,25 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-hq-books-20261221.md"
+ },
+ {
+  "id": "R-hq-compliance-20261223",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Nyaya",
+  "title": "Weekly compliance check of the live company site and privacy notice (Wednesday)",
+  "details": "Follow your SOP. Check the home page and the privacy notice against DPDP, ASCI, TRAI, WhatsApp policy and honest-claims rules. Quote the exact words for every problem.",
+  "status": "todo",
+  "read": [
+   "00-hq/site/index.html",
+   "00-hq/site/privacy.html"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "recurring": "compliance",
+  "playbook": "compliance-checker",
+  "kind": "review",
+  "context_chars": 24000,
+  "updated": "2026-12-22T19:57:14Z",
+  "last_error": "no model answered"
  }
 ]

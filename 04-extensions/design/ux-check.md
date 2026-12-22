@@ -65,3 +65,16 @@ New: price cards, locked + checked Drive backups, tidy tools (snooze, group by s
 Rival check (research/v24-rivals-2026-12-17.md): gaps closed here are export to a browser bookmarks file, a save-and-close shortcut,
 a problem-first store listing with 5 screenshots (notes and tags added), and a no-account / no-cap / no new-tab takeover line.
 Left for later: live cross-device sync beyond Drive backup, Firefox store listing, Tabs Outliner / Tab Session Manager import (formats not verified).
+
+## 2.7 additions (22 Dec 2026): share panel, friend's preview page, invite card, schedules, focus timer, starter packs, welcome demo
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Optimistic UI | ✅ Share panel says "Making the link…" then the tab count; Open all / Save for later say what happened. |
+| 2 | Skeleton loaders | ✅ Share preview list shows "Loading…" (aria-busy); the site share page has a skeleton. |
+| 5 | Loading and empty states | ✅ "No schedules yet."; empty or broken links get a plain reason and what to do. |
+| 8 | Prevent double submit | ✅ Schedule save, invite, rewards, Open all, Save for later and pack buttons disable while working. |
+| 10 | Smart form validation | ✅ Invite code forgives spaces, dashes and lower case; schedule form says which field is missing. |
+| 13 | Destructive-action protection | ✅ Removing a schedule asks first and keeps the saved session; nothing from a shared link opens without a tap. |
+| 16 | Mobile-optimised layout | ✅ Every new button 44 px; share buttons wrap; the site pages work at 390 px (tap sweep in CI). |
+| 20 | Graceful error recovery | ✅ Copy falls back to showing the link; a link too big for a QR code says so; server unreachable keeps the code and says try again. |
+| — | Other rows | Same as the page they live on (popup / options / welcome); no new patterns needed. |

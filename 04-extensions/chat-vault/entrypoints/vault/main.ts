@@ -99,6 +99,7 @@ const more = h("button", { type: "button", class: "more-btn", "aria-expanded": "
 const closeMore = () => { side?.classList.remove("open"); more.setAttribute("aria-expanded", "false"); };
 more.addEventListener("click", () => { const open = !side?.classList.contains("open"); side?.classList.toggle("open", open); more.setAttribute("aria-expanded", String(open)); });
 window.addEventListener("hashchange", closeMore);
+side?.addEventListener("click", (e) => { if ((e.target as Element | null)?.closest("a")) closeMore(); });   // also when the place tapped is the one already open
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMore(); });
 document.querySelector('[data-nav="pro"]')?.after(more);
 const sideExtra = h("div", { class: "side-extra", id: "sideExtra" });

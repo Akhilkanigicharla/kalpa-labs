@@ -165,7 +165,7 @@ try {
   await pg.click(".more-btn"); await pg.waitForTimeout(250);
   check((await pg.locator(".side a:visible").count()) >= 12, "More opens every place");
   await pg.screenshot({ path: `${out}/more-390-light.png` });
-  await pg.click('.side a[data-nav="trust"]'); await pg.waitForSelector("#main h1");
+  await pg.click('.side a[data-nav="trust"]'); await pg.waitForURL(/#trust/); await pg.waitForTimeout(200);
   check(!(await pg.locator(".side.open").count()), "picking a place closes the sheet");
 
   // 8. side panel at panel width

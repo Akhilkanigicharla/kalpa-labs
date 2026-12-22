@@ -40,3 +40,59 @@
 {"at": "2026-12-19T10:25:22+00:00", "team": "marketing", "kind": "start", "ref": "M-b8-map-story-launch", "to": "advisory", "note": "campaign started for b8-map-story"}
 {"at": "2026-12-19T10:25:22+00:00", "team": "marketing", "kind": "start", "ref": "M-b8-pinveil-launch", "to": "advisory", "note": "campaign started for b8-pinveil"}
 {"at": "2026-12-19T10:25:22+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-copy-r3", "to": "Kavi", "note": "queue checks back to Kavi before legal"}
+{"at": "2026-12-19T10:29:29+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-competitor", "to": "Pratidwandi", "note": "Janata -> Pratidwandi"}
+{"at": "2026-12-19T10:38:47+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-competitor", "to": "Pratidwandi", "note": "Janata -> Pratidwandi"}
+{"at": "2026-12-19T10:50:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-copy-r3", "to": "Kavi", "note": "queue checks back to Kavi before legal"}
+{"at": "2026-12-19T11:20:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-brief", "to": "Sutradhar", "note": "Janata + Pratidwandi -> Sutradhar"}
+{"at": "2026-12-19T12:50:45+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-brief", "to": "Sutradhar", "note": "Janata + Pratidwandi -> Sutradhar"}
+{"at": "2026-12-19T13:20:33+00:00", "team": "marketing", "kind": "request", "ref": "M-tips-b3-2026w51b-pack-r3", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-19T13:20:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
+{"at": "2026-12-19T15:20:32+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
+{"at": "2026-12-19T15:50:40+00:00", "team": "marketing", "kind": "request", "ref": "M-b3-tracker-2026w51-pack-r3", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-19T15:50:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-hooks", "to": "Ankush", "note": "Scout -> Ankush"}
+{"at": "2026-12-19T16:20:41+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-copy", "to": "Kavi", "note": "Ankush -> Kavi"}
+{"at": "2026-12-19T16:20:41+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-hooks", "to": "Ankush", "note": "Scout -> Ankush"}
+{"at": "2026-12-19T16:50:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-carousel", "to": "Chitra", "note": "Kavi -> Chitra"}
+{"at": "2026-12-19T16:50:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-reel", "to": "Natya", "note": "Kavi -> Natya"}
+{"at": "2026-12-19T16:50:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-image", "to": "Rekha", "note": "Kavi -> Rekha"}
+{"at": "2026-12-19T16:50:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-telugu", "to": "Bhasha", "note": "Kavi -> Bhasha"}
+{"at": "2026-12-19T16:50:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-hindi", "to": "Vani", "note": "Kavi -> Vani"}
+{"at": "2026-12-19T16:50:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-seo", "to": "Sutra", "note": "Kavi -> Sutra"}
+{"at": "2026-12-19T16:50:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-outreach", "to": "Doot", "note": "Kavi -> Doot"}
+{"at": "2026-12-19T16:50:33+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-copy", "to": "Kavi", "note": "Ankush -> Kavi"}
+{"at": "2026-12-19T18:20:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-backcheck", "to": "Setu", "note": "Bhasha + Vani -> Setu"}
+{"at": "2026-12-19T18:50:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-carousel", "to": "Chitra", "note": "Kavi -> Chitra"}
+{"at": "2026-12-19T18:50:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-reel", "to": "Natya", "note": "Kavi -> Natya"}
+{"at": "2026-12-19T18:50:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-image", "to": "Rekha", "note": "Kavi -> Rekha"}
+{"at": "2026-12-19T18:50:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-telugu", "to": "Bhasha", "note": "Kavi -> Bhasha"}
+{"at": "2026-12-19T18:50:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-hindi", "to": "Vani", "note": "Kavi -> Vani"}
+{"at": "2026-12-19T18:50:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-seo", "to": "Sutra", "note": "Kavi -> Sutra"}
+{"at": "2026-12-19T18:50:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-outreach", "to": "Doot", "note": "Kavi -> Doot"}
+{"at": "2026-12-19T22:20:30+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-copy-r2", "to": "Kavi", "note": "queue checks back to Kavi before legal"}
+{"at": "2026-12-20T02:50:30+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-backcheck", "to": "Setu", "note": "Bhasha + Vani -> Setu"}
+{"at": "2026-12-20T03:50:26+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-copy-r2", "to": "Kavi", "note": "queue checks back to Kavi before legal"}
+{"at": "2026-12-20T10:50:32+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b3-2026w51b-copy-r4", "to": "Kavi", "note": "legal findings back to Kavi"}
+{"at": "2026-12-20T12:50:45+00:00", "team": "marketing", "kind": "blocked", "ref": "M-b8-pinveil-launch", "to": "hq", "note": "a stage failed its checks 3 times; needs a human look"}
+{"at": "2026-12-20T13:50:34+00:00", "team": "marketing", "kind": "request", "ref": "M-b3-tracker-2026w51-pack-r3-retry", "to": "legal", "note": "legal review again: the first review failed its own checks"}
+{"at": "2026-12-20T16:50:43+00:00", "team": "marketing", "kind": "request", "ref": "M-b8-map-story-launch-pack-r2", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-20T18:20:30+00:00", "team": "marketing", "kind": "request", "ref": "M-tips-b3-2026w51b-pack-r4", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-20T18:50:30+00:00", "team": "marketing", "kind": "start", "ref": "M-b3-tracker-2026w52", "to": "advisory", "note": "campaign started for b3-tracker"}
+{"at": "2026-12-21T00:50:35+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w51-copy-r4", "to": "Kavi", "note": "legal findings back to Kavi"}
+{"at": "2026-12-21T02:20:31+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-competitor", "to": "Pratidwandi", "note": "Janata -> Pratidwandi"}
+{"at": "2026-12-21T03:50:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-map-story-launch-copy-r3", "to": "Kavi", "note": "legal findings back to Kavi"}
+{"at": "2026-12-21T04:50:42+00:00", "team": "marketing", "kind": "blocked", "ref": "M-b3-tracker-2026w52", "to": "hq", "note": "a stage failed its checks 3 times; needs a human look"}
+{"at": "2026-12-21T12:50:32+00:00", "team": "marketing", "kind": "request", "ref": "M-b3-tracker-2026w51-pack-r4", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-21T13:20:31+00:00", "team": "marketing", "kind": "request", "ref": "M-b8-map-story-launch-pack-r3", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-21T18:50:42+00:00", "team": "marketing", "kind": "start", "ref": "M-tips-b8-2026w52", "to": null, "note": "campaign started for tips, b8"}
+{"at": "2026-12-21T21:20:31+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-brief", "to": "Sutradhar", "note": "Janata -> Sutradhar"}
+{"at": "2026-12-21T21:50:44+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
+{"at": "2026-12-21T22:50:29+00:00", "team": "marketing", "kind": "blocked", "ref": "M-b8-map-story-launch", "to": "hq", "note": "legal still found P0/P1 after a rewrite; needs a human"}
+{"at": "2026-12-21T22:50:29+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-hooks", "to": "Ankush", "note": "Scout -> Ankush"}
+{"at": "2026-12-21T23:50:29+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-copy", "to": "Kavi", "note": "Ankush -> Kavi"}
+{"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-carousel", "to": "Chitra", "note": "Kavi -> Chitra"}
+{"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-reel", "to": "Natya", "note": "Kavi -> Natya"}
+{"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-image", "to": "Rekha", "note": "Kavi -> Rekha"}
+{"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-telugu", "to": "Bhasha", "note": "Kavi -> Bhasha"}
+{"at": "2026-12-22T01:20:48+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-hindi", "to": "Vani", "note": "Kavi -> Vani"}
+{"at": "2026-12-22T03:50:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-backcheck", "to": "Setu", "note": "Bhasha + Vani -> Setu"}
+{"at": "2026-12-22T04:20:27+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-copy-r2", "to": "Kavi", "note": "queue checks back to Kavi before legal"}

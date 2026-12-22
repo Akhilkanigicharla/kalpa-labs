@@ -1,6 +1,5 @@
-Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-18 · Rs 5,000
-Busiest sectors by opening volume (x normal): Infra 3.05x, Consumer 2.11x, FMCG 1.72x
-  ULTRACEMCO Infra      short vol 2.21x in 09:25 @ 11928.61 out 09:25 @ 11956.75 (stop) -0.34%
-  ASIANPAINT Consumer   short vol 2.11x in 09:25 @ 2517.0 out 09:25 @ 2522.77 (stop) -0.34%
-Running: 15 trades over 21 sessions, win 7%, net -1.00% of capital
+Kalpa b7 · Stocks-in-Play 5-min ORB · PAPER · 2026-12-21 · Rs 5,000
+Busiest sectors by opening volume (x normal): Infra 23.5x, Pharma 2.52x, Consumer 1.92x
+  no breakout today
+Running: 15 trades over 22 sessions, win 7%, net -1.00% of capital
 REJECTED on Aug-Nov 2026 data (-3.7% after costs). Paper only. Not advice.

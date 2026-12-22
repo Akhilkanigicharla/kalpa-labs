@@ -1669,5 +1669,285 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b1-post-20261219.md"
+ },
+ {
+  "id": "R-b1-post-20261220",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "review",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-20T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-19T19:21:15Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-post-20261220.md"
+ },
+ {
+  "id": "R-b1-post-20261221",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "review",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-21T01:21:18Z",
+  "kind": "indic",
+  "model": "gemini-3.8-flash",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-post-20261221.md"
+ },
+ {
+  "id": "R-b1-security-20261221",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 01-botbhai (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "review",
+  "read": [
+   "01-botbhai/design/eng-check.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-21T00:20:36Z",
+  "kind": "review",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b1-security-20261221.md"
+ },
+ {
+  "id": "R-b1-outreach-20261221",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Doot",
+  "title": "Outreach drafts for BotBhai (first-10-customers plan)",
+  "details": "Follow the first-10 plan for b1 in the go-to-market sheet. Write a walk-in talk track (60 seconds, English + Telugu) for the free 14-day pilot, and 3 follow-up messages for owners who ticked consent (days 2, 5, 10; stop at no). Web chat + callback only: never mention WhatsApp until it is live. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "review",
+  "read": [
+   "00-hq/marketing/gtm/README.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "recurring": "outreach",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-21T00:51:12Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-outreach-20261221.md"
+ },
+ {
+  "id": "CEO-b1-20261221-1",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "Outreach drafts for BotBhai (first‑10‑customers plan)",
+  "details": "Write ten personalized outreach email templates targeting salon owners, gym managers, and small real‑estate agencies. Each template should include a brief problem statement, a clear value proposition from the BotBhai docs, a simple call‑to‑action, and a short FAQ. Verify the tone and content against the Offer and Blueprint docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/docs/BLUEPRINT.md",
+   "01-botbhai/PLAN.md"
+  ],
+  "created": "2026-12-21T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-21T04:21:06Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 4,
+   "rules": 4
+  },
+  "output": "00-hq/knowledge/CEO-b1-20261221-1.md"
+ },
+ {
+  "id": "R-b1-post-20261222",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "review",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-21T19:21:14Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b1-post-20261222.md"
+ },
+ {
+  "id": "R-b1-objections-20261222",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "Weekly: 5 owner objections + short honest replies for BotBhai",
+  "details": "List 5 objections a gym/salon/real-estate owner in Hyderabad would raise and a 2-line reply each, grounded only in the offer doc.",
+  "status": "review",
+  "read": [
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "objections",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-21T19:51:02Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-objections-20261222.md"
+ },
+ {
+  "id": "R-b1-seo-20261222",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Sutra",
+  "title": "SEO page draft for BotBhai: next 'todo' row in the content plan",
+  "details": "Open CONTENT-PLAN.md, section b1. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "review",
+  "read": [
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/design/SEO-CHECKS.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "recurring": "seo",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-21T18:51:19Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b1-seo-20261222.md"
+ },
+ {
+  "id": "CEO-b1-20261222-1",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "BotBhai outreach drafts for first 10 customers",
+  "details": "Write 5 personalized outreach messages (DM/email/WhatsApp) targeting salon owners per the first-10-customers plan, using the offer, blueprint, and depth docs. Each draft must be ready for Akhil's approval before sending. Check against OFFER.md for pricing (₹999/₹4,999) and BLUEPRINT.md for value props. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "rejected",
+  "read": [
+   "01-botbhai/PLAN.md",
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/docs/BLUEPRINT.md",
+   "01-botbhai/docs/DEPTH.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-22T04:52:48Z",
+  "kind": "copy",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- Task asked for 10 drafts; only 5 provided.\n- Drafts 1, 2, 4, and 5 use email, which is not listed as a live channel (only website chat and Telegram are live).\n- Draft 3 mentions \"Tenglish and Hinglish\" which are not in the verified repo file (only Telugu, Hindi, English are listed).",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 2,
+   "rules": 5
+  },
+  "last_error": "same fix asked twice: the brief or the repo facts are missing"
+ },
+ {
+  "id": "CEO-b1-20261222-2",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "BotBhai weekly objection handling",
+  "details": "Produce 5 common salon owner objections (price, trust, tech skill, time, ROI) with concise, honest replies grounded in the product's current capabilities and pricing. This equips Akhil for live responses once outreach gets replies. Base replies on OFFER.md and DEPTH.md realities. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/docs/DEPTH.md",
+   "01-botbhai/docs/ADDONS.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-22T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-22T03:53:10Z",
+  "kind": "review",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/CEO-b1-20261222-2.md"
  }
 ]

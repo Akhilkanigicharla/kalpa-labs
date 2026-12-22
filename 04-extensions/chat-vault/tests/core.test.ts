@@ -163,7 +163,7 @@ describe("locked backups", () => {
     expect(f.data).not.toContain("secret");
     expect(await unlock(f, "correct horse battery")).toBe("secret chats");
     await expect(unlock(f, "wrong passphrase!!")).rejects.toThrow("wrong-pass");
-    await expect(unlock({ ...f, data: `A${f.data.slice(1)}` }, "correct horse battery")).rejects.toThrow("wrong-pass");
+    await expect(unlock({ ...f, data: `${f.data[0] === "A" ? "B" : "A"}${f.data.slice(1)}` }, "correct horse battery")).rejects.toThrow("wrong-pass");
     await expect(lock("x", "short")).rejects.toThrow("weak-pass");
   });
 });

@@ -14,3 +14,11 @@ mark.hl { background: color-mix(in srgb, var(--gold) 45%, transparent); color: i
 @keyframes cv-flash { 0% { box-shadow: 0 0 0 3px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
 @media (prefers-reduced-motion: reduce) { .msg.flash { animation: none; outline: 3px solid var(--accent); } }
 .match-bar { position: sticky; bottom: 16px; margin: 16px auto 0; width: max-content; display: flex; gap: 6px; align-items: center; padding: 6px 10px; border-radius: 999px; background: var(--card, var(--bg)); border: 1px solid var(--line); box-shadow: 0 6px 20px rgb(0 0 0 / .12); z-index: 5; }
+.versions { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 8px; }
+.versions summary { cursor: pointer; color: var(--accent); font-size: .9rem; }
+.ver { margin-top: 10px; }
+.ver-diff { white-space: pre-wrap; line-height: 1.55; }
+.ver-diff ins, .ver ins { background: color-mix(in srgb, var(--accent) 18%, transparent); text-decoration: none; }
+.ver-diff del, .ver del { background: color-mix(in srgb, #c0392b 16%, transparent); }
+.related { margin-top: 20px; }
+.related ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }

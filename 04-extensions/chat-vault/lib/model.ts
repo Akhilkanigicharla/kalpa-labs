@@ -92,11 +92,29 @@ export function makeMsg(role: Role, text: string, ts?: number): Msg {
  * lost. Sites that only keep the visible part of a long chat in the page (Gemini, DeepSeek, Grok) can give us a part;
  * so older messages missing from the new save are kept in front, stars are kept by key, and duplicates are dropped.
  */
-export function mergeMessages(old: Msg[], fresh: Msg[]): Msg[] {
+export function mergeMessages(old: Msg[], fresh: Msg[], now = Date.now()): Msg[] {
   if (!old.length) return fresh;
   if (!fresh.length) return old;
   const stars = new Set(old.filter((m) => m.starred).map((m) => m.key));
   const freshKeys = new Set(fresh.map((m) => m.key));
+  // Regenerated answers (feature 13): an old answer to the same question that the page no longer shows becomes an
+  // earlier version of the new answer, instead of being lost or piling up at the end.
+  const oldByKey = new Map(old.map((m) => [m.key, m]));
+  const versions = new Map<string, { text: string; at: number }[]>();
+  const superseded = new Set<string>();
+  const freshAfter = new Map<string, Msg>();   // question key -> the answer that follows it now
+  fresh.forEach((m, i) => { const nx = fresh[i + 1]; if (m.role === "user" && nx?.role === "assistant") freshAfter.set(m.key, nx); });
+  old.forEach((m, j) => {
+    const q = old[j - 1];
+    if (m.role !== "assistant" || q?.role !== "user" || freshKeys.has(m.key)) return;
+    const now2 = freshAfter.get(q.key);
+    if (!now2 || now2.key === m.key) return;
+    const list = versions.get(now2.key) ?? [];
+    list.push(...(m.versions ?? []), { text: m.text, at: m.ts ?? now });
+    versions.set(now2.key, list);
+    superseded.add(m.key);
+    if (m.starred) stars.add(now2.key);   // a starred answer keeps its star on the new version
+  });
   const firstFresh = old.findIndex((m) => freshKeys.has(m.key));
   let merged: Msg[];
   if (firstFresh === -1) {
@@ -104,11 +122,16 @@ export function mergeMessages(old: Msg[], fresh: Msg[]): Msg[] {
     merged = [...old, ...fresh];
   } else {
     const before = old.slice(0, firstFresh).filter((m) => !freshKeys.has(m.key));
-    const after = old.slice(firstFresh).filter((m) => !freshKeys.has(m.key));
+    const after = old.slice(firstFresh).filter((m) => !freshKeys.has(m.key) && !superseded.has(m.key));
     merged = [...before, ...fresh, ...after];
   }
   const seen = new Set<string>();
-  return merged.filter((m) => { if (seen.has(m.key)) return false; seen.add(m.key); return true; }).map((m) => (stars.has(m.key) ? { ...m, starred: true } : m));
+  return merged.filter((m) => { if (seen.has(m.key)) return false; seen.add(m.key); return true; }).map((m) => {
+    const carried = [...(oldByKey.get(m.key)?.versions ?? []), ...(m.versions ?? []), ...(versions.get(m.key) ?? [])];
+    const uniq = carried.filter((v, i) => v.text !== m.text && carried.findIndex((x) => x.text === v.text) === i).slice(-10);
+    const out = stars.has(m.key) ? { ...m, starred: true } : m;
+    return uniq.length ? { ...out, versions: uniq } : out;
+  });
 }
 
 export const firstLine = (s: string, n = 80) => {

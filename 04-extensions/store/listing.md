@@ -31,11 +31,11 @@ No account to make, no cap on how many tabs you save, and it never takes over yo
 • One backup file holds every session. Restoring it twice never makes doubles. A reminder comes when your last backup file is over a week old.
 • In 7 languages: English, Română, Español, Deutsch, Français, Português and हिन्दी.
 
-Privacy: your tabs stay on your computer. No account, no ads. Anonymous usage counts are off until you say yes, and never include your tabs, addresses or titles. Policy: https://akhilkanigicharla.github.io/kalpa-labs/privacy.html
+Privacy: your tabs stay on your computer. No account, no ads. Anonymous usage counts are off until you say yes, and never include your tabs, addresses or titles. Policy: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 
-Free, with no daily limit: saving, restoring, imports, the backup file and the last 3 snapshots. Nothing is for sale yet; if a paid plan ever opens, its price will be shown first. Terms: https://akhilkanigicharla.github.io/kalpa-labs/terms.html
+Free, with no daily limit: saving, restoring, imports, the backup file and the last 3 snapshots. Nothing is for sale yet; if a paid plan ever opens, its price will be shown first. Terms: https://kalpalabs.dpdns.org/tab-lifeboat/terms.html
 
-Moving from another tab saver? Step-by-step guides: https://akhilkanigicharla.github.io/kalpa-labs/switch-onetab.html and https://akhilkanigicharla.github.io/kalpa-labs/switch-session-buddy.html
+Moving from another tab saver? Step-by-step guides: https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab.html and https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy.html
 
 ## Headline options (for the promo tile and posts)
 
@@ -89,6 +89,6 @@ Save and restore the user's browser tabs, windows and tab groups, including auto
 | Certify: not sold to third parties | ✅ |
 | Certify: not used or transferred for purposes unrelated to the single purpose | ✅ |
 | Certify: not used or transferred to determine creditworthiness or for lending | ✅ |
-| Privacy policy URL | `https://akhilkanigicharla.github.io/kalpa-labs/privacy.html` |
+| Privacy policy URL | `https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html` |
 
 The **identity** justification is in the list above (added 2.6: the manifest already asks for it as optional, so the Dashboard will want the text). When Pro opens (E8 licence, E13 Drive), add **Authentication information** (licence key → the payment company Akhil chooses, C54) and update both this form and the policy in the same release.

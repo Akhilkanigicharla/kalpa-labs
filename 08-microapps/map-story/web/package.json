@@ -1,0 +1,17 @@
+{
+  "name": "kalpa-map-story-studio",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Map Story Studio: animated map videos made in the browser (b8). Source here; npm run build writes 00-hq/site/map-story/studio.js.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "build": "node tools/build.mjs",
+    "check": "node tools/build.mjs --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.0",
+    "mp4-muxer": "5.2.2"
+  }
+}

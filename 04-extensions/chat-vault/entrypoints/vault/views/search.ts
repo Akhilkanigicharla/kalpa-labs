@@ -12,6 +12,7 @@ import { chats, index, reload, render } from "../state";
 import { day, h, icon, markTerms, plural, put, qInput, safely, siteBadge } from "../ui";
 import { currentStatus, isOn, meaningQuery, passageText, refresh } from "../meaning";
 import { meaningCard } from "./search-meaning";
+import { recentSection } from "./recent";
 
 /** The address of one message in a saved chat: the chat screen opens there, scrolls to it and highlights it. */
 export const messageHref = (chatId: string, i: number) => `#chat/${encodeURIComponent(chatId)}/${i}`;
@@ -33,7 +34,7 @@ export async function viewSearch() {
   const kw = index.find(p.text, p.filters, 200);
   const ms = Math.max(1, Math.round(performance.now() - t0));
   if (!q.trim()) {
-    put(h("div", {}, h("h1", {}, "Your vault"), h("p", { class: "muted" }, `${plural(chats.length, "chat")} from ${new Set(chats.map((c) => c.site)).size} AI sites. Search by words, a site ("from claude") or a time ("last week").`)));
+    put(h("div", {}, h("h1", {}, "Your vault"), h("p", { class: "muted" }, `${plural(chats.length, "chat")} from ${new Set(chats.map((c) => c.site)).size} AI sites. Search by words, a site ("from claude") or a time ("last week").`)), recentSection(5));
   }
   const seenBox = h("input", { type: "checkbox", checked: hideSeen }) as HTMLInputElement;
   seenBox.addEventListener("change", async () => { await kvSet(HIDE_KEY, seenBox.checked); render(); });

@@ -2,7 +2,7 @@
 // chats (lib/demo.ts), as the vault stores them.
 import { readdirSync, readFileSync } from "node:fs";
 import { demoChats } from "../lib/demo";
-import { importFile } from "../lib/importers";
+import { importFile } from "../lib/import-files";
 import type { Chat } from "../lib/model";
 
 const NOW = Date.UTC(2026, 11, 23);

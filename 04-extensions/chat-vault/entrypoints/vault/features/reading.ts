@@ -48,7 +48,7 @@ settingsSections.push(async () => {
   const on = await isOn();
   const msg = h("p", { class: "small", "aria-live": "polite" });
   const sec = h("section", { class: "card stack" }, h("h2", {}, "Meaning search"),
-    h("p", { class: "small" }, "Finds chats that mean the same thing in other words, like \u201cspeed up my database\u201d finding a chat about Postgres indexes. A small model (about 23 MB, downloaded once from Hugging Face) runs on this computer; your chats never leave it."), msg);
+    h("p", { class: "small" }, "Finds chats that mean the same thing in other words, like \u201cspeed up my database\u201d finding a chat about Postgres indexes. A language model file (about 123 MB, downloaded once from Hugging Face) runs on this computer; your chats never leave it."), msg);
   if (!isPro()) { sec.append(h("div", { class: "pro-note" }, h("p", { class: "small" }, "Meaning search is part of Pro."), h("a", { class: "btn small", href: "#pro" }, "See Pro"))); return sec; }
   if (!on) {
     const b = h("button", { class: "btn small primary", type: "button" }, "Turn on meaning search");

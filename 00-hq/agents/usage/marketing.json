@@ -1,11 +1,11 @@
 {
  "calls": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 78,
-  "GEMINI_API_KEY|gemini-3.5-flash-lite": 36,
-  "GEMINI_API_KEY|gemini-3.6-flash": 3,
-  "GEMINI_API_KEY|gemini-4-hydrogen": 55,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 6,
-  "GEMINI_API_KEY|gemma-4-31b-it": 33,
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 82,
+  "GEMINI_API_KEY|gemini-3.5-flash-lite": 37,
+  "GEMINI_API_KEY|gemini-3.6-flash": 4,
+  "GEMINI_API_KEY|gemini-4-hydrogen": 57,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 7,
+  "GEMINI_API_KEY|gemma-4-31b-it": 34,
   "GROQ_API_KEY|openai/gpt-oss-120b": 78,
   "GROQ_API_KEY|openai/gpt-oss-20b": 1,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 53,
@@ -21,9 +21,14 @@
    3688,
    0
   ],
+  "GEMINI_API_KEY|gemini-3.6-flash": [
+   5934,
+   590,
+   0
+  ],
   "GEMINI_API_KEY|gemini-4-hydrogen": [
-   41678,
-   3880,
+   47682,
+   4122,
    0
   ],
   "GEMINI_API_KEY|gemma-4-31b-it": [

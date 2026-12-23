@@ -13,16 +13,20 @@ const norm = (w: string) => w.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
  *  -> "Bake plan 1."). */
 export function dedupeRuns(s: string): string {
   const w = s.split(" ");
-  const out: string[] = [];
+  const wn = w.map(norm);   // normalised once (comparing runs used to re-normalise every word up to 64 times)
+  const out: string[] = [], on: string[] = [];
   for (let i = 0; i < w.length;) {
     let skipped = false;
     for (let n = Math.min(8, w.length - i); n >= 1; n--) {
-      if (out.length < n) continue;
-      const run = w.slice(i, i + n).map(norm);
-      if (!run.some((x) => x.length >= 3)) continue;   // "a a a" or "1 2 1 2" are left alone
-      if (out.slice(-n).map(norm).join(" ") === run.join(" ")) { i += n; skipped = true; break; }
+      if (on.length < n) continue;
+      let real = false;
+      for (let k = 0; k < n && !real; k++) real = wn[i + k]!.length >= 3;
+      if (!real) continue;   // "a a a" or "1 2 1 2" are left alone
+      let same = true;
+      for (let k = 0, o = on.length - n; k < n && same; k++) same = on[o + k] === wn[i + k];
+      if (same) { i += n; skipped = true; break; }
     }
-    if (!skipped) out.push(w[i++]!);
+    if (!skipped) { out.push(w[i]!); on.push(wn[i]!); i++; }
   }
   return out.join(" ");
 }
@@ -41,9 +45,13 @@ export function snippet(text: string, terms: string[], len = 180, drop = ""): st
   if (!at.length) return `${flat.slice(0, len - 1).replace(/\s+\S*$/, "")}…`;
   // best window: most different words, then earliest
   let best = at[0]!.p, bestN = 0;
-  for (const a of at) {
-    const n = new Set(at.filter((b) => b.p >= a.p && b.p + b.t.length <= a.p + len).map((b) => b.t)).size;
-    if (n > bestN) { bestN = n; best = a.p; }
+  for (let i = 0, j = 0; i < at.length; i++) {
+    const a = at[i]!;
+    if (i > 0 && at[i - 1]!.p === a.p) continue;   // the same start gives the same window
+    while (j < at.length && at[j]!.p <= a.p + len) j++;   // places start in order, so the window only grows to the right
+    const seen = new Set<string>();
+    for (let k = i; k < j; k++) { const b = at[k]!; if (b.p + b.t.length <= a.p + len) seen.add(b.t); }
+    if (seen.size > bestN) { bestN = seen.size; best = a.p; }
   }
   // start a little before the first word, on a sentence or word start
   let start = Math.max(0, Math.min(best - Math.floor(len / 4), flat.length - len));

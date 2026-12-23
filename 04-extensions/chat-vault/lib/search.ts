@@ -91,12 +91,14 @@ export class VaultIndex {
     searchOptions: { boost: { title: 2, user: 1.2, assistant: 1, site: 0.5, date: 0.5 }, fuzzy: (term) => (term.length > 4 ? 0.2 : false), prefix: (term) => term.length > 2, combineWith: "AND" },
   });
   private chats = new Map<string, Chat>();
+  private memo = new Map<string, Found>();
 
   constructor(chats: Chat[] = []) { for (const c of chats) this.add(c); }
 
   get size() { return this.chats.size; }
   add(c: Chat) {
     if (this.chats.has(c.id)) this.remove(c.id);
+    this.memo.clear();
     this.chats.set(c.id, c);
     const site = SITE_NAMES[c.site] ?? c.site;
     this.ms.addAll(c.messages.map((m, i) => ({ id: `${c.id}#${i}`, chatId: c.id, i, title: c.title, user: m.role === "user" ? msgText(m) : "", assistant: m.role === "assistant" ? msgText(m) : "", site, date: dateWords(m.ts ?? c.updatedAt) })));
@@ -105,6 +107,7 @@ export class VaultIndex {
   remove(id: string) {
     const c = this.chats.get(id);
     if (!c) return;
+    this.memo.clear();
     const ids = c.messages.length ? c.messages.map((_, i) => `${id}#${i}`) : [`${id}#t`];
     for (const d of ids) if (this.ms.has(d)) this.ms.discard(d);
     this.chats.delete(id);
@@ -151,18 +154,45 @@ export class VaultIndex {
    *  allowed), best first, at most `limit`, each pointing at its best-matching message. With `loose`, places with any
    *  of the words instead. Never mixes the two. */
   search(query: string, filters: Filters = emptyFilters(), limit = 50, opts: { loose?: boolean } = {}): Hit[] {
-    if (!query.trim()) {
-      // no words: newest first, so filters alone ("from claude last week") still list chats
-      const hits: Hit[] = [];
-      for (const c of [...this.chats.values()].sort((a, b) => b.updatedAt - a.updatedAt)) {
-        const i = c.messages.findIndex((_, j) => this.passes(c, j, filters));
-        if (i >= 0 || (!c.messages.length && this.passes(c, -1, filters))) hits.push(this.hitAt(c, Math.max(0, i), 0, []));
-        if (hits.length >= limit) break;
-      }
-      return hits;
+    if (!query.trim()) return this.newest(filters, limit);
+    const { pairs, want } = this.pairs(query, filters);
+    return this.top(opts.loose ? pairs : pairs.filter((p) => p.q.size >= want.size && [...want].every((t) => p.q.has(t))), limit);
+  }
+
+  /** The search box: messages with every word; when none has them all, the closest ones, labelled as such. One pass
+   *  over the index serves both, and the last few answers are kept (typing back and forth, a redraw when meaning
+   *  results arrive) until the vault changes. */
+  find(query: string, filters: Filters = emptyFilters(), limit = 100): Found {
+    const key = `${limit}\u0000${query}\u0000${JSON.stringify(filters)}`;
+    const hit = this.memo.get(key);
+    if (hit) { this.memo.delete(key); this.memo.set(key, hit); return hit; }
+    let out: Found;
+    if (!query.trim()) out = { hits: this.newest(filters, limit), exact: true };
+    else {
+      const { pairs, want } = this.pairs(query, filters);
+      const all = pairs.filter((p) => p.q.size >= want.size && [...want].every((t) => p.q.has(t)));
+      out = all.length ? { hits: this.top(all, limit), exact: true } : { hits: this.top(pairs, limit), exact: false };
     }
+    this.memo.set(key, out);
+    if (this.memo.size > 24) this.memo.delete(this.memo.keys().next().value as string);
+    return out;
+  }
+
+  /** No words: newest first, so filters alone ("from claude last week") still list chats. */
+  private newest(filters: Filters, limit: number): Hit[] {
+    const hits: Hit[] = [];
+    for (const c of [...this.chats.values()].sort((a, b) => b.updatedAt - a.updatedAt)) {
+      const i = c.messages.findIndex((_, j) => this.passes(c, j, filters));
+      if (i >= 0 || (!c.messages.length && this.passes(c, -1, filters))) hits.push(this.hitAt(c, Math.max(0, i), 0, []));
+      if (hits.length >= limit) break;
+    }
+    return hits;
+  }
+
+  /** Every place with any of the words: one any-word pass over the index, messages folded into their prompt/answer pair. */
+  private pairs(query: string, filters: Filters): { pairs: Pair[]; want: Set<string> } {
     const want = new Set(queryTerms(query));
-    const pairs = new Map<string, { c: Chat; i: number; best: number; score: number; q: Set<string>; terms: Set<string> }>();
+    const pairs = new Map<string, Pair>();
     for (const r of this.ms.search(query, { combineWith: "OR" })) {
       const c = this.chats.get(r.chatId as string);
       const i = r.i as number;
@@ -175,17 +205,21 @@ export class VaultIndex {
       for (const t of r.queryTerms) p.q.add(t);
       for (const t of r.terms) p.terms.add(t);
     }
-    return [...pairs.values()].filter((p) => opts.loose || [...want].every((t) => p.q.has(t))).sort((a, b) => b.score - a.score)
-      .slice(0, limit).map((p) => this.hitAt(p.c, p.i, p.score, [...p.terms]));
+    return { pairs: [...pairs.values()], want };
   }
-
-  /** The search box: messages with every word; when none has them all, the closest ones, labelled as such. */
-  find(query: string, filters: Filters = emptyFilters(), limit = 100): Found {
-    const hits = this.search(query, filters, limit);
-    if (hits.length || !query.trim()) return { hits, exact: true };
-    return { hits: this.search(query, filters, limit, { loose: true }), exact: false };
+  /** The best `limit` places, best first (a partial selection: only the kept ones are sorted). */
+  private top(pairs: Pair[], limit: number): Hit[] {
+    let keep = pairs;
+    if (pairs.length > limit * 4) {
+      // the limit-th best score by sampling is overkill here; a threshold from a sorted copy of the scores is cheap enough
+      const cut = pairs.map((p) => p.score).sort((a, b) => b - a)[limit - 1] ?? 0;
+      keep = pairs.filter((p) => p.score >= cut);
+    }
+    return keep.sort((a, b) => b.score - a.score).slice(0, limit).map((p) => this.hitAt(p.c, p.i, p.score, [...p.terms]));
   }
 }
+
+interface Pair { c: Chat; i: number; best: number; score: number; q: Set<string>; terms: Set<string> }
 
 /** In one chat, every message that matches the words, in reading order (the "match 2 of 7" bar). */
 export interface InChat { i: number; terms: string[] }

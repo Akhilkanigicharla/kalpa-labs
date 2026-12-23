@@ -49,7 +49,7 @@ def load_hours(hist: str | None, recent: str | None) -> tuple[pd.DataFrame, dict
         h = FB.hourly(hist); parts.append(h); info["history_to"] = str(h.index.max())
     if recent and Path(recent).exists():
         r = pd.read_csv(recent, index_col=0, parse_dates=True)
-        r.columns = [c.lower() for c in r.columns]; r.index = pd.DatetimeIndex(r.index).tz_localize(None) if r.index.tz is None else pd.DatetimeIndex(r.index).tz_convert("UTC").tz_localize(None)
+        r.columns = [c.lower() for c in r.columns]; r.index = pd.to_datetime(r.index, utc=True).tz_localize(None)
         r = r[["open", "high", "low", "close"]].dropna()
         gap = 0.0
         if parts:

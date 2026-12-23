@@ -12,7 +12,7 @@ Status key: `[ ]` todo · `[~]` started (see log) · `[x]` done · `[!]` blocked
 ---
 
 ## Agent queue
-- [x] **A565** design · Reels 23 Dec evening: SEO rows 22-25 (unique titles, site name, search/AI-search bots, redirects; `00-hq/site/tests/seo_extra.py`), 20 micro-interactions standard + kit (`00-hq/design/MICRO-20.md`, micro.css/js), Sellbird and 5-plugin checks (`00-hq/research/reels-2026-12-23-evening.md`). Check: test_seo + test_seo_extra + test_micro pass; test_micro_feel green in CI. (done 2026-12-23, draft PR)
+- [x] **A565** design · Reels 23 Dec evening: SEO rows 22-25 (unique titles, site name, search/AI-search bots, redirects; `00-hq/site/tests/seo_extra.py`), 20 micro-interactions standard + kit (`00-hq/design/MICRO-20.md`, micro.css/js), Sellbird and 5-plugin checks (`00-hq/research/reels-2026-12-23-evening.md`). Check: test_seo + test_seo_extra + test_micro pass; test_micro_feel green in CI. (done 2026-12-23, b591afe)
 - [ ] **A566** b3/b4 · Use the micro kit in products, one change each with the 390 px tap test: undo + swipe to delete in Tab Lifeboat saved sessions, streak flame in the exam kit planner, accordions on kit/add-on FAQs, slide to confirm before a kit checkout opens the payment window. Check: that product's tap sweep + test_micro_feel green.
 
 ### ⭐ Priority from Akhil (8 Nov 2026: "use the repos, assign these tasks as priority"): repos and UI lessons from his videos. Do these FIRST.

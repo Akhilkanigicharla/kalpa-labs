@@ -1,2 +1,2 @@
-tsm1
-# 22 Dec rerun: fallbacks to OpenRouter/Groq after Gemini 429 and Groq 403
+tsm2
+# 23 Dec: Telangana 1971-90 chapter, first free-model pass

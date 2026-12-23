@@ -179,11 +179,11 @@ class Answers:
                 + (["marketing_scorecard"] if re.search(TOPICS[6][0], question, re.I) else [])
                 + (["live_in_each_world"] if re.search(r"live|site|world|launch", question, re.I) else []))
         part = {k: now.get(k) for k in keys} or {"sales_and_shop": now.get("sales_and_shop")}
-        basics = window("\n".join(h["body"] for h in self.kb.pinned(BASICS)), words, 1500)
-        notes = "\n\n".join(f"[{i}] {h['src']} ({h['date']})\n{window(h['body'], words, 500)}" for i, h in enumerate(hits[:5], 1))
-        user = (f"QUESTION: {question[:400]}\n\nCOMPANY BASICS:\n{basics}\n\nCOMPANY NOW: "
-                f"{json.dumps(part, ensure_ascii=False)[:2500]}\n\nSOURCES:\n{notes}")
-        return system.split("\nHow to answer:")[0] + "\nAnswer in at most 5 short plain lines; first line = the answer; cite [n].", user
+        basics = "\n".join(h["body"] for h in self.kb.pinned(BASICS))[:2500]  # the same every time: llama.cpp keeps it cached
+        notes = "\n\n".join(f"[{i}] {h['src']} ({h['date']})\n{window(h['body'], words, 450)}" for i, h in enumerate(hits[:4], 1))
+        user = (f"COMPANY NOW: {json.dumps(part, ensure_ascii=False)[:2000]}\n\nSOURCES:\n{notes}\n\nQUESTION: {question[:400]}")
+        return (system.split("\nHow to answer:")[0] + "\nAnswer in at most 5 short plain lines; first line = the answer; cite [n]."
+                + f"\n\nCOMPANY BASICS (checked facts):\n{basics}"), user
 
     def from_records(self, question, hits):
         """The answer when no free model answers: the live lines that match the question, then the best notes."""
@@ -193,8 +193,15 @@ class Answers:
             if any(line.startswith(f"PR {n}:") or line.startswith(f"PR {n} ") for n in nums) or (
                     not nums and re.search(r"\b(pr|pull|merged?)\b", question, re.I)):
                 lines.append(line)
-        if re.search(TOPICS[0][0], question, re.I):
+        if re.search(r"\b(pr|prs|pull requests?)\b", question, re.I) and isinstance(now.get("open_pull_requests"), list):
+            lines.insert(0, f"Open pull requests now: {len(now['open_pull_requests'])}")
+        if Knowledge.PENDING.search(question) or re.search(r"\bqueue\b", question, re.I):
+            lines.append(f"Open items in your queue (ROADMAP CEO queue): {self.kb.meta().get('owner_queue', '?')}")
+        if re.search(TOPICS[0][0] + "|" + TOPICS[1][0] + "|" + TOPICS[4][0], question, re.I):
             lines.append(f"Sales and buy pages: {json.dumps(now.get('sales_and_shop'), ensure_ascii=False)[:600]}")
+            words = [w.lower() for w in self.kb.terms(question) if len(w) > 2]
+            shop = "\n".join(h["body"] for h in self.kb.pinned(CATALOG)).splitlines()
+            lines += [x.lstrip("- ") for x in shop if any(w in x.lower() for w in words)][:6]
         if re.search(r"visits?|installs?|members?|scorecard|checkouts?|users?", question, re.I):
             lines.append(f"Scorecard: {json.dumps(now.get('marketing_scorecard'), ensure_ascii=False)[:600]}")
         lines = lines[:12] + [f"[{i}] {h['title']} ({h['src']}, {h['date']}): {' '.join(h['body'].split())[:220]}"
@@ -214,7 +221,7 @@ class Answers:
         if not text and self.env.get("KL_LOCAL_URL"):  # hosted models at their limits: our own model, short context
             system, user = self.compact(question, system, hits)
             text, model = self.models.ask([{"role": "system", "content": system}, {"role": "user", "content": user}],
-                                          max_tokens=500, job="ask", partial_ok=True, local=True)
+                                          max_tokens=300, job="ask", partial_ok=True, local=True)
         if not text:  # every free model is at its limit: answer from the records themselves, never a bare "try later"
             text, model = self.from_records(question, hits), "no AI model: straight from the records"
         body = URLISH.sub("[link]", redact(text)).strip()[:3000]

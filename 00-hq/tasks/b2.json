@@ -579,7 +579,7 @@
   "playbook": "marketing-growth-hacker",
   "title": "SEO page draft for Kalpa Photo Studio – one checked‑photo rule",
   "details": "Create a short SEO‑focused page section (≈150 words) that explains a single “checked‑photo rule” for users (e.g., “All uploaded photos must be under 5 MB, in JPEG or PNG format, and have a minimum resolution of 1080 × 720 px”). Include the rule, why it matters for quality, and a bullet‑point benefit. Ensure the copy contains the target keyword “Kalpa Photo Studio photo upload guidelines”. Check against the product specs in the referenced files for consistency. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "todo",
+  "status": "review",
   "read": [
    "02-jobcard/README.md",
    "02-jobcard/PLAN.md",
@@ -587,18 +587,17 @@
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-23T04:21:34Z",
+  "updated": "2026-12-23T04:50:48Z",
   "kind": "copy",
-  "model": "gemini-3.5-flash-lite",
+  "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n* Remove invented technical specs (JPEG/PNG, 5 MB, 1080x720) not in repo files; mark as UNVERIFIED or remove.\n* Do not claim \"meets official submission standards\" without verification; this is an unverified fact.\n* Add \"opens soon\" and early list offer since payment is not live (per COMPANY FACTS).\n* Include the decided price (₹99, 30-day unlock) as \"opens soon\" info, not as a live purchase option.\n* Ensure language is plain short English; current draft is acceptable but lacks required \"opens soon\" framing.",
-  "last_error": "vigil unavailable"
+  "output": "00-hq/knowledge/CEO-b2-20261223-2.md"
  }
 ]

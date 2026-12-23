@@ -142,23 +142,21 @@
    "00-hq/PLAN.md"
   ],
   "context_chars": 38000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-11-06T19:05:00Z",
-  "updated": "2026-12-22T23:52:17Z",
+  "updated": "2026-12-23T00:08:54Z",
   "tries": 2,
   "output": "00-hq/knowledge/K036.md",
   "editor_fix": 1,
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "@cf/openai/gpt-oss-20b",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 4,
-   "complete": 3,
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
-  },
-  "vigil_notes": "FIX:  \n- Remove the recommendation to delete the Udyam number UDYAM‑TS‑02‑0382711; it is a verified fact in the company facts.  \n- Remove the suggestion to mark the Supabase Pro $25 / month pricing claim as UNVERIFIED; it is a verified fact.  \n- Explicitly note that the Udyam number and Supabase Pro pricing are verified facts in the review.  \n- Keep the actionable suggestions (column headers, file paths) as they are not factual claims.",
-  "last_error": "vigil unavailable"
+  }
  },
  {
   "id": "K044",
@@ -715,22 +713,20 @@
   ],
   "context_chars": 12000,
   "tries": 1,
-  "status": "todo",
+  "status": "review",
   "created": "2026-11-19T10:50:00Z",
-  "updated": "2026-12-22T23:54:03Z",
+  "updated": "2026-12-23T00:12:26Z",
   "output": "00-hq/knowledge/K115.md",
   "editor_fix": 1,
   "kind": "code",
-  "model": "@cf/openai/gpt-oss-120b",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "gemini-3.5-flash-lite",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 3,
-   "rules": 2
-  },
-  "vigil_notes": "FIX: Limit list to 5 items maximum (Kalpa rule).\nFIX: Use only the actual findings from DESIGN.md instead of inventing new technical designs.",
-  "last_error": "no model answered"
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  }
  },
  {
   "id": "K116",

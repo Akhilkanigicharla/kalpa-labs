@@ -57,11 +57,16 @@ def main(path, out_dir=None):
         r = {}
         for k, kw in {"double costs": {}, "triple costs": dict(extra=0.40), "four times costs": dict(extra=0.60),
                       "spread $0.35": dict(spread_add=0.15), "swap $50/lot/night": dict(swap=SWAP_PER_LOT_NIGHT),
-                      "triple costs + spread $0.35 + swap": dict(extra=0.40, spread_add=0.15, swap=SWAP_PER_LOT_NIGHT)}.items():
+                      "triple costs + spread $0.35 + swap": dict(extra=0.40, spread_add=0.15, swap=SWAP_PER_LOT_NIGHT),
+                      # A562: the demo broker's own figures, logged by v2.0 at start (23 Dec 13:38 server): spread 15 points
+                      # ($0.15, under the replay's $0.20), swap long -12.60 / short -4.60 points = $12.60 / $4.60 a lot a night
+                      "broker costs measured + $0.20 slippage": dict(extra=0.15, swap_long=12.60, swap_short=4.60),
+                      "broker costs measured + $0.40 slippage": dict(extra=0.35, swap_long=12.60, swap_short=4.60)}.items():
             r[k] = stats(d, money(d, **kw))
         last = d[d.t_in >= d.t_in.max() - pd.Timedelta(days=365)]; r["last 12 months, double costs"] = stats(last, money(last))
         r["years, double costs"] = {int(y): round(float(money(g).sum()), 0) for y, g in d.groupby(d.t_in.dt.year)}
         r["months green, double costs"] = round(float((money(d).groupby(d.t_out.dt.to_period("M")).sum() > 0).mean()), 3)
+        r["monte carlo, broker costs measured + $0.20 slippage"] = monte_carlo(d, money(d, extra=0.15, swap_long=12.60, swap_short=4.60))
         r["monte carlo, double costs"] = monte_carlo(d, money(d)); r["monte carlo, triple costs + swap"] = monte_carlo(d, money(d, extra=0.40, swap=SWAP_PER_LOT_NIGHT))
         res["bots"][nm] = r; print("BOT", nm, json.dumps(r, default=str), flush=True)
     res["daily ideas on XAUUSD"] = gold_daily_ideas(m)

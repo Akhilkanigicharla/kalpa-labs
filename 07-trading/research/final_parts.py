@@ -17,11 +17,12 @@ SWAP_PER_LOT_NIGHT = 50.0
 CFD_FIN = 0.03
 
 
-def money(d, extra=0.20, spread_add=0.0, swap=0.0):
+def money(d, extra=0.20, spread_add=0.0, swap=0.0, swap_long=None, swap_short=None):
     """Profit after costs of an account frame: `extra` slippage per trade on top of the replay's $0.20 spread, a wider
-    spread, and swap per lot per night held."""
+    spread, and swap per lot per night held (one figure, or swap_long / swap_short by the trade's side, in $ per lot)."""
     nights = (d.t_out.dt.normalize() - d.t_in.dt.normalize()).dt.days.clip(lower=0)
-    u = d.usd - (extra + spread_add) * d.lot * 100.0 - swap * nights * d.lot
+    sw = swap if swap_long is None else np.where(d.side.values > 0, swap_long, swap_short)
+    u = d.usd - (extra + spread_add) * d.lot * 100.0 - sw * nights * d.lot
     return u
 
 

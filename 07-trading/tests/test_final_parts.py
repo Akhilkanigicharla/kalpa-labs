@@ -19,6 +19,8 @@ def test_money_costs_and_swap():
     assert np.allclose(F.money(d, extra=0.0), d.usd)
     assert np.allclose(F.money(d), d.usd - 0.20 * d.lot * 100)                      # double costs = one extra $0.20
     assert np.allclose(F.money(d, extra=0.0, swap=50.0), d.usd - 50.0 * np.array([0, 2, 2]) * d.lot)
+    ds = d.assign(side=[1, -1, 1])                                                   # broker swap differs by side
+    assert np.allclose(F.money(ds, extra=0.0, swap_long=12.6, swap_short=4.6), d.usd - np.array([0, 2 * 4.6, 2 * 12.6]) * d.lot)
 
 
 def test_stats_and_monte_carlo():

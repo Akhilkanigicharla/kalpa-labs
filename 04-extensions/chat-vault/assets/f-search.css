@@ -35,3 +35,11 @@ dialog#help{width:min(560px,92vw)}
 dialog#help .keys dt{white-space:nowrap}
 @media (max-width:760px){.site-tog .k{display:none}.site-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.site-tog{flex:none}}
 @media (prefers-reduced-motion:reduce){.site-tog,.results>li>.group{transition:none}}
+
+/* meaning search learning in the background: a slim bar under the header on every screen */
+.learn-bar{position:sticky;top:67px;z-index:4;display:flex;align-items:center;gap:12px;padding:6px 20px;background:color-mix(in srgb,var(--accent) 6%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--accent) 22%,var(--rule));font-size:13px;color:var(--fg)}
+.lb-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
+.lb-track{flex:1;min-width:80px;max-width:360px;height:4px;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,transparent);overflow:hidden;margin-left:auto}
+.lb-fill{display:block;height:100%;width:0;border-radius:inherit;background:var(--accent);transition:width .4s ease}
+@media (max-width:760px){.learn-bar{top:auto;position:relative;padding:6px 12px;font-size:12px}.lb-track{max-width:120px}}
+@media (prefers-reduced-motion:reduce){.lb-fill{transition:none}}

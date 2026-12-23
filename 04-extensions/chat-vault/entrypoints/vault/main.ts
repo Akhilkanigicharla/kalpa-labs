@@ -14,6 +14,7 @@ import { applyTheme } from "./theme";
 import { updatePlaces } from "./places";
 import { clearToasts, h, icon, main, qInput, toast } from "./ui";
 import { installKeys } from "./keys";
+import { installLearnBar } from "./learnbar";
 import { viewChat } from "./views/chat";
 import { renderFolders, viewChats } from "./views/chats";
 import { viewImport } from "./views/import";
@@ -102,6 +103,7 @@ async function onSaved(ids: string[] | null) {
     history.replaceState(null, "", location.pathname + location.hash);
   }
   await render();
+  if (settings.consent) void installLearnBar().catch(() => {});
   // daily Pro check (refunds end Pro); only when payments are on and a payment was restored
   if (settings.pro && needsCheck(settings.pro)) await updateSettings({ pro: await recheck(settings.pro) });
 })();

@@ -1,6 +1,7 @@
 // Keyboard rules of the results lists (lib/listnav.ts) and marking every searched word (lib/highlight.ts).
 import { describe, expect, it } from "vitest";
 import { highlightTerms, markParts } from "../lib/highlight";
+import { barText } from "../lib/meaning-bar";
 import { enterAction, escapeAction, keepPick, nextIndex, siteForKey, sitesIn, toggleSite } from "../lib/listnav";
 
 describe("picking a result with the arrows", () => {
@@ -76,5 +77,15 @@ describe("every searched word is marked, not only the first", () => {
   it("leaves text alone with nothing to mark, and treats words as text, never patterns", () => {
     expect(markParts("a (b) c", [])).toEqual([{ text: "a (b) c", mark: false }]);
     expect(markParts("x c++ y", ["c++"]).find((p) => p.mark)?.text).toBe("c++");
+  });
+});
+
+describe("the meaning-search bar under the header", () => {
+  it("counts learning progress and hides when ready or off", () => {
+    expect(barText({ phase: "learning", done: 1240, total: 5000 })).toEqual({ text: "Learning your chats for meaning search: 1,240 of 5,000", pct: 24 });
+    expect(barText({ phase: "downloading", done: 50, total: 100 })?.text).toBe("Downloading the meaning-search model: 50%");
+    expect(barText({ phase: "ready", done: 5000, total: 5000 })).toBeNull();
+    expect(barText({ phase: "off", done: 0, total: 0 })).toBeNull();
+    expect(barText({ phase: "learning", done: 0, total: 0 })).toBeNull();
   });
 });

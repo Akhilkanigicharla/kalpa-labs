@@ -7,7 +7,7 @@
 <meta name="description" content="How to ask Kalpa Labs for a refund, how long it takes, and the refund rule for each product.">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark) and (max-width: 0px)">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -33,7 +33,7 @@
 :root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--accent:#2F6A3A;--accent-fg:#fff;--gold:#C38E12}
 /* polish 10 (17 Dec 2026 audit): tokens.css values. The page is cream like the home page (data-theme="light", Akhil 31 Oct);
    the dark block applies only if a page ever drops that attribute, and then in the same greens as tokens.css. */
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A}}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A}}
 /* pro pass 18 Dec 2026: a quiet top bar, the notice as plain reading text (no boxes), a one-line language switch */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}

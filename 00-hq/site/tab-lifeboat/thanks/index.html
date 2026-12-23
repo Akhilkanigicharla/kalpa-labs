@@ -16,7 +16,7 @@
 @font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}
 /* v2.6 thank-you page after Dodo checkout. Never shows a price or an upsell; says what happened in plain words. */
 :root{--bg:#F6F1E7;--surface:#FFFDF8;--divider:#E4DACB;--text:#2A2024;--text-2:#5E5258;--accent:#7A3F5E;--accent-fg:#FFF8F0;--accent-subtle:#F4E6EC;--ok:#2E6B47;--warn:#8A6212;--bad:#A8321F}
-@media (prefers-color-scheme:dark){:root{--bg:#1A1417;--surface:#231B1F;--divider:#3A2F35;--text:#F3EBE4;--text-2:#C2B4B9;--accent:#E3A6C4;--accent-fg:#2A1020;--accent-subtle:#3A2330;--ok:#7DD3A0;--warn:#E2B95A;--bad:#FF9A85}}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root{--bg:#1A1417;--surface:#231B1F;--divider:#3A2F35;--text:#F3EBE4;--text-2:#C2B4B9;--accent:#E3A6C4;--accent-fg:#2A1020;--accent-subtle:#3A2330;--ok:#7DD3A0;--warn:#E2B95A;--bad:#FF9A85}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t-base,16px)/1.55 "Anek Latin",system-ui,sans-serif}
 main{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px}

@@ -6,7 +6,7 @@
 <title>Kalpa Labs · AI helpers for Indian small businesses</title>
 <meta name="description" content="Kalpa Labs, Hyderabad: an AI helper that answers your customers in Telugu, Hindi and English and books slots. Free 14-day pilot for gyms, salons, real estate.">
 <meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: dark)"><!-- cream on every phone (data-theme=light, 31 Oct), so the address bar matches -->
+<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: dark) and (max-width: 0px)"><!-- cream on every phone (data-theme=light, 31 Oct), so the address bar matches -->
 <meta property="og:title" content="Kalpa Labs · AI helpers for Indian small businesses">
 <meta property="og:description" content="BotBhai answers your customers in 5 languages, books slots and site visits, and reminds them. For gyms, salons and real estate agents.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -37,7 +37,7 @@
  --f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;
  --r-s:8px;--r-m:12px;--r-l:18px;--shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 14px 30px -18px color-mix(in srgb,var(--accent) 55%,transparent);
  --wa:#08704a;--wa-bg:#e7ddd3;--bubble-in:#ffffff;--bubble-out:#d9fdd3;--bubble-fg:#111b21;--sky:#FFFDF7;--bird:#2A3326;--on-color:#FCFAF4;--gold-ink:#241A04;--phone:#1E2A1F;--phone-rim:#3B4A3C;--shade:#000;--typing:#8696a0;--live:#7CFC9A;--wa-ink:#08704a;color-scheme:light}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--madder:#D98B5F;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--hero:#17301F;
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme=light]){--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--madder:#D98B5F;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--hero:#17301F;
  --leaf:#8FCB8C; --bark:#C08A5E; --l0:#B4B3A4;--l1:#D98B5F;--l2:#6FC2CB;--l3:#6FD08F;--l4:#D59AB9;--l5:#E8B64A;--l6:#FF7F9E;--l7:#9DA8E6;--wa-bg:#0b141a;--bubble-in:#202c33;--bubble-out:#005c4b;--bubble-fg:#e9edef;color-scheme:dark}}
 :root[data-theme=dark]{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--madder:#D98B5F;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--hero:#17301F;
  --leaf:#8FCB8C; --bark:#C08A5E; --l0:#B4B3A4;--l1:#D98B5F;--l2:#6FC2CB;--l3:#6FD08F;--l4:#D59AB9;--l5:#E8B64A;--l6:#FF7F9E;--l7:#9DA8E6;--wa-bg:#0b141a;--bubble-in:#202c33;--bubble-out:#005c4b;--bubble-fg:#e9edef;color-scheme:dark}
@@ -93,7 +93,7 @@ html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Telugu Label","
 .trust svg{flex:none;width:18px;height:18px;color:var(--accent)}
 /* the living Kalpa tree */
 :root{--tl1:#2F6A3A;--tl2:#3B7A3A;--tl3:#5E9E4C;--tl4:#7DB462;--tl5:#4E8B3F}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--tl1:#24502C;--tl2:#2F6A3A;--tl3:#46803F;--tl4:#62A055;--tl5:#386F36}}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme=light]){--tl1:#24502C;--tl2:#2F6A3A;--tl3:#46803F;--tl4:#62A055;--tl5:#386F36}}
 :root[data-theme=dark]{--tl1:#24502C;--tl2:#2F6A3A;--tl3:#46803F;--tl4:#62A055;--tl5:#386F36}
 .treebox{position:relative;width:min(520px,100%);margin-inline:auto}
 /* pro pass 18 Dec: on a phone the tree is art, not the page: at most ~40% of the first screen (300 px of 844) */
@@ -167,7 +167,7 @@ html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Telugu Label","
 .falling{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .falling i{position:absolute;top:-24px;width:15px;height:9px;border-radius:0 100% 0 100%;background:var(--tl4);opacity:0}
 .falling .ff{display:none;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px 3px color-mix(in srgb,var(--gold) 60%,transparent)}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .falling .ff{display:block}}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme=light]) .falling .ff{display:block}}
 :root[data-theme=dark] .falling .ff{display:block}
 @media (prefers-reduced-motion:no-preference){
  .falling i{animation:fall var(--t,14s) linear var(--d,0s) infinite}
@@ -192,7 +192,7 @@ html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Telugu Label","
 .chips{display:flex;gap:.5rem;overflow-x:auto;padding:.5rem .5rem;background:color-mix(in srgb,var(--wa-bg) 85%,var(--shade) 4%);scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
 .chips button{flex:none;border:1px solid var(--wa-ink);color:var(--wa-ink);background:var(--bubble-in);border-radius:999px;min-height:44px;padding:0 .75rem;font:600 var(--t-sm,14px) var(--f-body);cursor:pointer}
-:root[data-theme=dark]{--wa-ink:var(--l3)}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--wa-ink:var(--l3)}}
+:root[data-theme=dark]{--wa-ink:var(--l3)}@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme=light]){--wa-ink:var(--l3)}}
 .ask{display:flex;gap:.5rem;padding:.5rem .5rem calc(.5rem + 2px);background:color-mix(in srgb,var(--wa-bg) 85%,var(--shade) 4%)}
 .ask input{flex:1;min-width:0;min-height:44px;border:0;border-radius:999px;padding:0 1rem;font:400 var(--t-base,16px) var(--f-body);background:var(--bubble-in);color:var(--bubble-fg)}
 .ask button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--wa);color:var(--on-color);display:grid;place-items:center;cursor:pointer}

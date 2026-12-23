@@ -72,7 +72,7 @@
    its own one accent (--accent or --world), so Tab Lifeboat stays plum and PinVeil indigo. */
 :root:root{--bg:#FAFAF8;--panel:#FFFFFF;--fg:#0D130F;--muted:#59615B;--rule:#E6E7E2;--soft:#F3F4F0;
   --shadow:0 1px 2px rgb(13 19 15/.05),0 12px 32px -16px rgb(13 19 15/.16);--r-s:8px;--r-m:12px;--r-l:16px;--vine:none}
-@media (prefers-color-scheme:dark){:root:root:not([data-theme=light]){
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:root:not([data-theme=light]){
   --bg:#0A0D0B;--panel:#121714;--fg:#EEF1EC;--muted:#9DA69F;--rule:#242B26;--soft:#171D19;
   --shadow:0 1px 0 rgb(255 255 255/.04),0 16px 40px -20px rgb(0 0 0/.7)}}
 :root:root[data-theme=dark]{--bg:#0A0D0B;--panel:#121714;--fg:#EEF1EC;--muted:#9DA69F;--rule:#242B26;--soft:#171D19;

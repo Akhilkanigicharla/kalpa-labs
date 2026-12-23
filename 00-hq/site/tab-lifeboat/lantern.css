@@ -4,7 +4,7 @@
 @font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}
 :root{--bg:#F6F1E7;--surface:#FFFDF8;--divider:#E4DACB;--text:#2A2024;--text-2:#5E5258;--accent:#7A3F5E;--accent-fg:#FFF8F0;--accent-subtle:#F4E6EC;--ok:#2E6B47;--warn:#8A6212;--bad:#A8321F;--skel:#ECE4D7;
   --g-grey:#5F6368;--g-blue:#1A73E8;--g-red:#D93025;--g-yellow:#E8A000;--g-green:#188038;--g-pink:#D01884;--g-purple:#A142F4;--g-cyan:#007B83;--g-orange:#E8710A}
-@media (prefers-color-scheme:dark){:root{--bg:#1A1417;--surface:#231B1F;--divider:#3A2F35;--text:#F3EBE4;--text-2:#C2B4B9;--accent:#E3A6C4;--accent-fg:#2A1020;--accent-subtle:#3A2330;--ok:#7DD3A0;--warn:#E2B95A;--bad:#FF9A85;--skel:#30262B;
+@media (prefers-color-scheme:dark) and (max-width:0px){:root{--bg:#1A1417;--surface:#231B1F;--divider:#3A2F35;--text:#F3EBE4;--text-2:#C2B4B9;--accent:#E3A6C4;--accent-fg:#2A1020;--accent-subtle:#3A2330;--ok:#7DD3A0;--warn:#E2B95A;--bad:#FF9A85;--skel:#30262B;
   --g-grey:#DADCE0;--g-blue:#8AB4F8;--g-red:#F28B82;--g-yellow:#FDD663;--g-green:#81C995;--g-pink:#FF8BCB;--g-purple:#C58AF9;--g-cyan:#78D9EC;--g-orange:#FCAD70}}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--text);font:400 var(--t-base,16px)/1.55 var(--f-body);-webkit-text-size-adjust:100%}

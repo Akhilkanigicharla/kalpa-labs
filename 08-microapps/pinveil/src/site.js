@@ -58,7 +58,7 @@
     var btn = d.getElementById("theme");
     if (!btn) return;
     btn.addEventListener("click", function () {
-      var root = d.documentElement, mq = g.matchMedia ? g.matchMedia("(prefers-color-scheme: dark)").matches : false;
+      var root = d.documentElement, mq = g.matchMedia ? g.matchMedia("(prefers-color-scheme: dark) and (max-width: 0px)").matches : false;
       var dark = root.dataset.theme ? root.dataset.theme === "dark" : mq;
       root.dataset.theme = dark ? "light" : "dark";
       try { g.localStorage.setItem("pinveil-theme", root.dataset.theme); } catch (e) { /* private mode */ }

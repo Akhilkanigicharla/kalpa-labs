@@ -28,7 +28,7 @@
   --line:color-mix(in oklab,var(--l7) 18%,var(--rule));
   --wrap:1120px;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){
   --night:color-mix(in oklab,var(--l7) 16%,black); --night-2:color-mix(in oklab,var(--l7) 22%,black);
   --night-3:color-mix(in oklab,var(--l7) 30%,black); --night-line:color-mix(in oklab,var(--l7) 38%,black);
   --night-mute:color-mix(in oklab,var(--hero-fg) 78%,var(--l7)); --night-shadow:black;
@@ -82,7 +82,7 @@ kbd{font-size:.85em;border:1px solid var(--line);border-bottom-width:2px;border-
 .icon-btn{display:inline-grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--fg);cursor:pointer;padding:0}
 .i-sun{display:none}
 :root[data-theme="dark"] .i-sun{display:block}:root[data-theme="dark"] .i-moon{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .i-sun{display:block}:root:not([data-theme="light"]) .i-moon{display:none}}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .i-sun{display:block}:root:not([data-theme="light"]) .i-moon{display:none}}
 .menu{border-top:1px solid var(--line);background:var(--bg);padding:8px 20px 16px}
 .menu a{display:flex;align-items:center;min-height:48px;color:var(--fg);text-decoration:none;font-weight:600;border-bottom:1px solid var(--line)}
 @media (min-width:880px){.nav{display:flex}.menu-btn,.menu{display:none!important}}

@@ -2158,7 +2158,7 @@
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-23T10:51:25Z",
+  "updated": "2026-12-23T11:12:08Z",
   "kind": "copy",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
@@ -2167,7 +2167,7 @@
   ],
   "tries": 1,
   "vigil_notes": "FIX:\n- sale claim: \"available now\" next to a price, but nothing is on sale yet (company-facts.md): write 'opens soon'",
-  "last_error": "vigil unavailable"
+  "last_error": "no model answered"
  },
  {
   "id": "CEO-b1-20261223-3",

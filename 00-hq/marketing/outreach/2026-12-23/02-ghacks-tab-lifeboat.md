@@ -1,7 +1,7 @@
 # Outreach 02 · gHacks Technology News · Tab Lifeboat review request
 
-Status: **draft, waiting for Akhil's tap**. Name kept (Akhil, 23 Dec)../../directories/2026-12-23/README.md`):
-a reviewer searching "Tab Lifeboat" will also find nexware's product of the same name.
+Status: **draft, waiting for Akhil's tap**. Name kept (Akhil, 23 Dec), though a reviewer searching "Tab Lifeboat"
+will also find nexware's product of the same name.
 
 | | |
 |---|---|

@@ -2,7 +2,7 @@
 
 Status: **held, not counted as ready**, for three reasons: (1) the newsletter's own submission route is a direct message on X or Bluesky,
 and Kalpa has no X or Bluesky account (accounts are Akhil's to make); (2) its submit page says "Submissions via social media will be
-closed until the new year" (webtoolsweekly.com/submit, read 23 Dec 2026); (3) the Tab Lifeboat name decision.
+closed until the new year" (webtoolsweekly.com/submit, read 23 Dec 2026). (The name question is settled: kept, 23 Dec.)
 
 | | |
 |---|---|

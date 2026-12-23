@@ -1,6 +1,6 @@
 # Outreach 03 · Chrome Story (Chrome tips blog) · Tab Lifeboat tip
 
-Status: **draft, waiting for Akhil's tap**. Name kept (Akhil, 23 Dec)../../directories/2026-12-23/README.md`).
+Status: **draft, waiting for Akhil's tap**. Name kept (Akhil, 23 Dec).
 
 | | |
 |---|---|

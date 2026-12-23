@@ -6629,9 +6629,16 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-23T19:52:41Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0
+  "updated": "2026-12-23T20:22:50Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "leaked working (talks about the prompt): \"the brief says\": a reader can't use this; cut it"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- leaked working (talks about the prompt): \"the brief says\": a reader can't use this; cut it",
+  "draft_prev": "<thought>Kavi (Copywriter).\n3 English posts for the \"Free exam study tracker\".\n`M-b3-tracker-2026w52`.\nTelegram (as per brief and campaign card). *Note: Brief mentions Telegram, Facebook, and Instagram in the \"Channels\" section, but \"Live channels\" is only Telegram. I will follow the brief's requested channels for the output format but keep the specific Telegram constraints (16-word hook, 3 steps).*\n\n        1.  Do you need a plan that fits your exam date?\n        2.  Managing a massive syllabus without enough time before the exam?\n        3.  Using a study tracker that works offline?\n\n        *   Product: Free exam study tracker.\n        *   Link: https://kalpalabs.dpdns.org/kits/app/\n        *   Key features: Free, no sign-up, works offline, Telugu/English/Hindi, daily topics, streak counter, fits exam date (14-day buffer).\n        *   Constraints: No hype words, no \"guaranteed\", no \"best\", no prices, no WhatsApp, no AI build status.\n        *   Telegram format: 1st line (hook, $\\le 16$ words), 3 numbered steps ($\\le 18$ words each), link once.\n\n    *   **POST 1**\n        *   Hook: Do you need a plan that fits your exam date? (11 words) - *Matches Tula #1*\n        *   Step 1: Open the Free exam study tracker on your phone without signing up. (12 words)\n        *   Step 2: Enter your exam date to get a plan with daily topics. (12 words)\n        *   Step 3: Use the 14-day buffer at the end for final revision. (11 words)\n        *   CTA: https://kalpalabs.dpdns.org/kits/app/\n\n    *   **POST 2**\n        *   Hook: Managing a massive syllabus without enough time before the exam? (10 words) - *Matches Tula #2*\n        *   Step 1: Use the Free exam study tracker for Telugu state and central exams. (12 words)\n        *   Step 2: Follow the daily topic checklist to stay on track. (10 words)\n        *   Step 3: Tick off completed topics to build your study streak. (10 words)\n        *   CTA: https://kalpalabs.dpdns.org/kits/app/\n\n    *   **POST 3**\n        *   Hook: Using a study tracker that works offline? (8 words) - *Matches Tula #3*\n        *   Step 1: Access the Free exam study tracker in English, Telugu or Hindi. (11 words)\n        *   Step 2: Track your daily progress without needing an internet connection. (10 words)\n        *   Step 3: Manage your syllabus without creating an account. (8 words)\n        *   CTA: https://kalpalabs.dpdns.org/kits/app/\n\n    *   *Free tools only?* Yes.\n    *   *No invented prices/results?* Yes.\n    *   *No \"buy now\"?* Yes.\n    *   *Lists of 5 at most?* Yes (3 steps).\n    *   *Humanizer check:* No \"not x but y\", no \"unlock\", no \"elevate\", no \"seamless\", no \"game-changer\", no passive voice, no bold decoration.\n    *   *Channel limits:* Telegram is the primary. Brief says \"Telegram, Facebook and Instagram posts\".\n    *   *Hook length:* All $\\le 16$ words.\n    *   *Step length:* All $\\le 18$ words.\n    *   *CTA:* Included once.\n    *   *Language:* English.\n    *   *Claims:* All from campaign card/proof notes.\n\n    *   POST 1 | channels: telegram, facebook, instagram\n    *   POST 2 | channels: telegram, facebook, instagram\n    *   POST 3 | channels: telegram, facebook, instagram\n\n    *Wait, the brief says \"Live channels: telegram\" but then lists \"Telegram, Facebook and Instagram posts\" in the queue. I will list all three as requested by the brief's channel section.*\n\n    *Refining Post 1 Step 3:* \"Use the 14-day buffer at the end for final revision.\" (11 words). Verified in `03-kits/docs/tracker-release-2026-12-05.md`.\n\n    *Refining Post 2 Step 1:* \"Use the Free exam study tracker for Telugu state and central exams.\" (12 words). Verified in campaign card.\n\n    *Refining Post 3 Step 2:* \"Track your daily progress without needing an internet connection.\" (10 words). Verified in campaign card (\"works offline\").\n\n    *Check for banned words:* \"Unlock\", \"Elevate\", \"Seamless\", \"Revolutionary\", \"Game-changer\". None used.\n\n    *Check for \"!\" count:* Max one per post.\n    Post 1: 0.\n    Post 2: 0.\n    Post 3: 0.\n\n    *Check for ALL CAPS:* None.\n\n    *Check for \"follow for more\":* None.\n\n    *Check for \"stay tuned\":* None.\n\n    *Check for \"best\":* None.\n\n    *Check for \"guaranteed\":* None.\n\n    *Check for \"WhatsApp\":* None.\n\n    *Check for \"AI\":* None.\n\n    *Check for \"Free exam study tracker\" name:* Included in all.\n\n    *Check for Link:* Included once.\n\n    *Check for Hook order:* 1, 2, 3.\n\n    *Final Polish:*\n    Post 1:\n    Do you need a plan that fits your exam date?\n    1. Open the Free exam study tracker on your phone without signing up.\n    2. Enter your exam date to get a plan with daily topics.\n    3. Use the 14-day buffer at the end for final revision.\n    https://kalpalabs.dpdns.org/kits/app/\n\n    Post 2:\n    Managing a massive syllabus without enough time before the exam?\n    1. Use the Free exam study tracker for Telugu state and central exams.\n    2. Follow the daily topic checklist to stay on track.\n    3. Tick off completed topics to build your study streak.\n    https://kalpalabs.dpdns.org/kits/app/\n\n    Post 3:\n    Using a study tracker that works offline?\n    1. Access the Free exam study tracker in English, Telugu or Hindi.\n    2. Track your daily progress without needing an internet connection.\n    3. Manage your syllabus without creating an account.\n    https://kalpalabs.dpdns.org/kits/app/</thought>POST 1 | channels: telegram, facebook, instagram\nDo you need a plan that fits your exam date?\n1. Open the Free exam study tracker on your phone without signing up.\n2. Enter your exam date to get a plan with daily topics.\n3. Use the 14-day buffer at the end for final revision.\nhttps://kalpalabs.dpdns.org/kits/app/\n\nPOST 2 | channels: telegram, facebook, instagram\nManaging a massive syllabus without enough time before the exam?\n1. Use the Free exam study tracker for Telugu state and central exams.\n2. Follow the daily topic checklist to stay on track.\n3. Tick off completed topics to build your study streak.\nhttps://kalpalabs.dpdns.org/kits/app/\n\nPOST 3 | channels: telegram, facebook, instagram\nUsing a study tracker that works offline?\n1. Access the Free exam study tracker in English, Telugu or Hindi.\n2. Track your daily progress without needing an internet connection.\n3. Manage your syllabus without creating an account.\nhttps://kalpalabs.dpdns.org/kits/app/",
+  "best_rank": -1
  },
  {
   "id": "M-b8-pinveil-launch-backcheck-r3",
@@ -6642,7 +6649,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-b8-pinveil-launch",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-23T00:00:00Z",
   "campaign": "M-b8-pinveil-launch",
   "stage": "backcheck",
@@ -6657,8 +6664,16 @@
    "00-hq/knowledge/M-b8-pinveil-launch-telugu-r3.md",
    "00-hq/knowledge/M-b8-pinveil-launch-hindi-r3.md"
   ],
-  "updated": "2026-12-23T19:54:59Z",
-  "last_error": "no model answered",
-  "judge_misses": 0
+  "updated": "2026-12-23T20:24:59Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "role": "mkt-gate",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-pinveil-launch-backcheck-r3.md"
  }
 ]

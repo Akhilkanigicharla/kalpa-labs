@@ -1143,6 +1143,22 @@
    "rice": 0.0,
    "id": "IDEA0071",
    "at": "2026-12-23T23:29:29Z"
+  },
+  {
+   "title": "Launch 'Reliability Report' API for Enterprise Clients",
+   "kind": "other",
+   "why": "The data shows consistent but imperfect performance (3.0-3.5 stars). By exposing this real-time reliability and task success data via a simple API, Kalpa can offer transparency as a premium feature. This turns a potential weakness (imperfect automation) into a professional selling point for B2B clients who need audit trails and SLA monitoring.",
+   "by": "exec-gatekeeper",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0072",
+   "at": "2026-12-23T23:58:09Z"
   }
  ]
 }

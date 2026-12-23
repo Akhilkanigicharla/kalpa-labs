@@ -647,12 +647,11 @@ body.dash>.app-foot{margin-top:auto}
 .links404 a{display:inline-flex;align-items:center;min-height:44px}
 .src a,.fine a{white-space:nowrap} /* a link that broke across two lines had its middle between the lines, so a tap there missed it (tap sweep, 23 Dec 2026) */
 
-/* round 7, phones: the six language tabs wrap onto two rows instead of hiding "Python" off the edge, and code lines wrap
-   with their indent kept, so nothing is cut off at 390 px */
+/* round 7, phones: the six language tabs sit in two even rows of three instead of hiding "Python" off the edge. Code keeps its
+   lines (wrapping split words like getElementById) and scrolls sideways under the edge glow above */
 @media (max-width:640px){
   .tabs{flex-wrap:wrap;overflow:visible}
-  .code pre{white-space:pre-wrap;overflow-wrap:anywhere;background:none;font-size:var(--t-xs,13px)}
-  .code pre code{overflow-wrap:anywhere}
+  .tabs button{flex:1 1 calc((100% - 8px)/3);padding:0 8px}
 }
 
 /* round 7: dashboard sign-in. In dark mode cards keep their border and drop the shadow (it showed as a blocky grey box);

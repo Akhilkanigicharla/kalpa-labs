@@ -90,7 +90,10 @@ ul.ticks.sm li{margin:8px 0;font-size:var(--t-base,16px)}
 .agechk:not(:checked)~.pay{opacity:.5;pointer-events:none}
 .why{display:none;margin:0;font-size:var(--t-sm,14px);color:var(--muted)}
 .agechk:not(:checked)~.why{display:block}
-.soon{display:block;margin:16px 0 0;padding:12px 16px;border-radius:var(--r-s);background:var(--soft);font-size:var(--t-sm,14px);color:var(--fg)}
+/* round 8: a not-yet-open notice is a plain line led by a small amber status dot, not a grey box (four grey boxes read as
+   disabled controls) */
+.soon{display:block;margin:16px 0 0;font-size:var(--t-sm,14px);color:var(--fg)}
+.soon::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin:0 8px 2px 0;vertical-align:middle}
 .soon a{font-weight:600}
 /* whole-row links: exams, notes */
 .list{list-style:none;margin:16px 0 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);box-shadow:var(--shadow)}
@@ -415,8 +418,7 @@ def kit_page(d, base):
     # C10 (audit 17 Dec 2026): the Telegram reminders need the channel; until shop.json has it, the page promises only what
     # the tracker already does (a calendar reminder file made on the phone, and new official dates when it is opened online)
     alerts = ("a Telegram reminder 7 days before, the day before and on the day of each official date" if CFG["telegram_url"] else
-              "the phone tracker puts a daily study reminder and the exam day, with a reminder the day before, in your phone "
-              "calendar, and shows a new official date the next time you open it online")
+              "a daily study reminder and the exam day in your phone calendar, and new official dates when you open the tracker online")
     t = lambda k: f'<span class="te" lang="te">{TE[k]}</span>' if te else ""
     dates = "".join(
         f'<li><span class="ev">{_h(k["event"])}{(f"<span class=te lang=te>{_h(k["event_te"])}</span>") if te and k.get("event_te") else ""}</span>'
@@ -431,16 +433,18 @@ def kit_page(d, base):
     buy = pay('kit', f"Buy the {d['short']} kit", d['id'], base)
     # Sales closed: the free notes are the one thing a visitor can start today, so they take the filled button
     notes = d["id"] in _notes_ids()
-    nlink = (f'<a class="{"btn" if "soon" in buy else "more"}" href="{pre}/notes/{d["id"]}/">Read the free {_h(d["short"])} notes'
-             f'{"" if "soon" in buy else CHEV}</a>' if notes else "")
+    # round 7 (23 Dec 2026): the filled notes button sat right under the price card and read as the kit's buy button,
+    # so the free notes are now a "Free first" link just under the lead, above the price
+    nlink = (f'<a class="more free1" href="{pre}/notes/{d["id"]}/"><span>Free first: read the {_h(d["short"])} memory notes</span>{CHEV}</a>'
+             if notes else "")
     body = f"""{topbar(base)}<main class="wrap">{crumb(f"{pre}/", "All exam kits")}
 <h1>{_h(d['short'])} exam kit</h1><p class="sub">{_h(d['name'])}{(' · <span lang=te>' + _h(d['name_te']) + '</span>') if te and d.get('name_te') else ''}</p>
 <p class="lead">This kit is yours for good: a plan, a tracker and date alerts for {_h(d['short'])}, {syl} ({n} topics).</p>
+{nlink}
 <section class="card offer" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This kit</h2><p class="m">One payment, no expiry</p>{t('once')}</div>
 <p class="price">{rupees(p['kit'])}</p></div>
 {ticks(["Daily study planner in your phone calendar", "Tracker: tick topics, see % done", "Exam-date alerts"], "ticks sm")}
 {buy}{short_terms()}</section>
-{nlink}
 {reviews(f"kits/{d['id']}", base)}
 <h2>What you get</h2>{ticks([
     f"<b>Study planner:</b> a daily plan of {d['plan']['topics_per_day']} topics, with revisions on days {', '.join(map(str, d['plan']['revision_days']))}, in your phone calendar.{t('plan')}",

@@ -56,7 +56,7 @@ jobs:
         run: curl -fsS --max-time 20 "${{ steps.cf.outputs.url }}/health"
       - name: No brain server named
         if: steps.cf.outputs.url != '' && env.HOST == ''
-        run: echo "::warning::No brain server set (BRAIN_HOST / N8N_ORACLE_HOST are empty): run this workflow with the host input to install the heartbeat."
+        run: 'echo "::warning::No brain server set (BRAIN_HOST and N8N_ORACLE_HOST are empty). Run this workflow with the host input to install the heartbeat."'
       - name: Heartbeat timer on the brain's box
         if: steps.cf.outputs.url != '' && env.HOST != ''
         env:

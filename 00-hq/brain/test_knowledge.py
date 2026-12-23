@@ -68,7 +68,7 @@ class KnowledgeTests(unittest.TestCase):
         self.assertEqual(seen["model"], "gemini-3.8-flash")
         self.assertIn("kit-links.yml", seen["prompt"])       # live facts go in
         self.assertIn("C146", seen["prompt"])                # the owner queue goes in
-        self.assertIn("Sources: [1] 00-hq/ROADMAP.md", out)  # cited with source and date
+        self.assertIn("Sources: [1] 00-hq/ROADMAP.md (", out)  # cited with source and date, once per source
         self.assertNotIn("evil.example", out)
         self.assertIn("Sources:", tg.calls[-1][2]["text"])   # sent to Akhil's private chat only
         self.assertEqual(str(tg.calls[-1][2]["chat_id"]), OWNER)

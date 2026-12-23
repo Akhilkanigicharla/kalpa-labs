@@ -119,7 +119,7 @@
   $$("[data-kind]").forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.kind); }); });
   $$("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { lang = b.dataset.lang; put("kq-lang", lang); paint(); err.textContent = ""; }); });
   $("#theme").addEventListener("click", function () {
-    var root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark) and (max-width: 0px)").matches;
     root.dataset.theme = dark ? "light" : "dark"; put("kq-theme", root.dataset.theme);
   });
   var th = get("kq-theme"); if (th === "light" || th === "dark") document.documentElement.dataset.theme = th;

@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#262c4a">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Sign in with a passkey to manage PinVeil projects: API keys, allowed websites, webhooks, usage and events.">
+<title>PinVeil dashboard · Keys, websites and usage</title>
+<link rel="canonical" href="https://pinveil.netlify.app/dashboard/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PinVeil dashboard · Keys, websites and usage","url":"https://pinveil.netlify.app/dashboard/","isPartOf":{"@type":"WebSite","name":"PinVeil","url":"https://pinveil.netlify.app/"},"publisher":{"@type":"Organization","@id":"https://pinveil.netlify.app/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","logo":"https://pinveil.netlify.app/og.png","email":"aakhiil51458@gmail.com"}}</script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../tap.css">
+<link rel="stylesheet" href="../styles.css">
+<script src="../tap.js" defer></script>
+</head>
+<body class="dash">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><img src="../icon.svg" alt="" width="32" height="32"><span>PinVeil</span></a>
+    <div class="acct hidden" id="acct">
+      <div class="projsel hidden" id="projPick"><label class="sr" for="projSel">Project</label><select id="projSel"></select></div>
+      <button type="button" class="btn small quiet" id="newProj">New project</button>
+      <button type="button" class="icon-btn" id="palBtn" aria-label="Command menu (Ctrl or Cmd + K)"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg></button>
+      <span class="who" id="acctName"></span>
+      <button type="button" class="linkbtn" id="signOut">Sign out</button>
+    </div>
+    <button type="button" class="icon-btn" id="theme" aria-label="Switch light or dark theme"><svg class="ic i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><svg class="ic i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
+  </div>
+</header>
+<main id="main" class="app-main">
+  <h1 class="sr">PinVeil dashboard</h1>
+  <div id="boot" class="boot" aria-busy="true" aria-label="Loading your dashboard">
+    <span class="skel skel-title"></span><span class="skel"></span><span class="skel skel-card"></span><span class="skel skel-card"></span>
+  </div>
+  <div id="bootErr"></div>
+
+  <div id="auth" class="auth hidden">
+    <h2 class="auth-title">Sign in to PinVeil</h2>
+    <p class="lead">Keys, allowed websites, webhooks and usage for your PinVeil projects.</p>
+    <div class="note warn hidden" id="noPasskey" role="alert"><p><strong>This browser can't use passkeys.</strong> Open the dashboard in an up-to-date Chrome, Safari, Edge or Firefox, on https. Nothing else is needed: no password, no email.</p></div>
+    <div class="card">
+      <h2>Sign in</h2>
+      <p class="muted">Use the passkey you made here: your face, fingerprint or device PIN.</p>
+      <button type="button" class="btn" id="signinBtn">Sign in with a passkey</button>
+    </div>
+    <p class="or">New to PinVeil?</p>
+    <form class="card" id="signupForm" novalidate>
+      <h3 id="signup">Create an account</h3>
+      <div class="field">
+        <label for="bizName">Business name</label>
+        <input id="bizName" type="text" autocomplete="organization" maxlength="60" aria-describedby="bizHint bizErr" aria-invalid="false">
+        <p class="hint" id="bizHint">Shown to your customers on their phone in Phone Veil, so they know whose keypad it is.</p>
+        <p class="err" id="bizErr" role="alert"></p>
+      </div>
+      <button type="submit" class="btn" id="signupBtn">Create account with a passkey</button>
+      <p class="fine">We keep your business name and your passkey's public key, nothing else. No email, no password, no card. <a href="../privacy">Privacy</a> · <a href="https://kalpalabs.dpdns.org/terms">Terms</a></p>
+    </form>
+    <p class="msg" id="authMsg" role="status" aria-live="polite"></p>
+  </div>
+
+  <div id="app" class="app-shell hidden">
+    <nav class="sidenav" aria-label="Dashboard"><ul><li><a href="#overview" data-nav="overview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg>Overview</a></li><li><a href="#keys" data-nav="keys"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>Keys</a></li><li><a href="#settings" data-nav="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a></li><li><a href="#events" data-nav="events"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Events</a></li></ul></nav>
+    <div class="views">
+      <section id="empty" class="empty hidden" aria-labelledby="emptyH">
+        <h2 id="emptyH">Create your first project</h2>
+        <p>A project is one product or site: it gets its own keys, users, allowed websites and events. You can rename it later.</p>
+        <form id="emptyForm" class="inline-form" novalidate>
+          <div class="field"><label for="projName0">Project name</label><input id="projName0" type="text" maxlength="60" placeholder="Main shop" aria-describedby="projName0Err" aria-invalid="false"><p class="err" id="projName0Err" role="alert"></p></div>
+          <button type="submit" class="btn" id="emptyBtn">Create project</button>
+        </form>
+      </section>
+
+      <section id="v-overview" hidden aria-labelledby="ovH">
+        <div class="view-head"><div><p class="label">Overview</p><h2 id="ovH"><span id="ovName"></span></h2></div><a class="btn small quiet" href="../docs/">Quickstart</a></div>
+        <div class="grid2">
+          <div class="stack">
+            <div class="card"><h3>PIN entries per month</h3><div class="chart" id="usageChart"></div>
+              <div class="legend"><span class="live">Live</span><span class="test">Test</span></div><p class="msg warn" id="usageStatus" role="status"></p></div>
+            <div class="card"><h3>Getting set up</h3><ol class="checklist-steps" id="checklist"></ol></div>
+          </div>
+          <div class="stack">
+            <div class="card plan-card"><p class="label">Your plan</p><h3 id="planName">Free</h3>
+              <p class="mono" id="planUsed">…</p>
+              <div class="meter" id="planMeterWrap" role="progressbar" aria-label="Share of this month's live PIN entries used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="planMeter"></span></div>
+              <p class="muted small" id="planReset"></p>
+              <ul class="plain" id="planIncludes"></ul>
+              <p class="note"><strong>Upgrades open soon.</strong> Online checkout isn't switched on yet. Write to <a href="mailto:aakhiil51458@gmail.com?subject=PinVeil%20upgrade">aakhiil51458@gmail.com</a> and we'll move you to Starter or Pro by hand.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="v-keys" hidden aria-labelledby="keysH">
+        <div class="view-head"><div><p class="label">Keys</p><h2 id="keysH">API keys</h2></div></div>
+        <div class="stack" id="keysBox"></div>
+      </section>
+
+      <section id="v-settings" hidden aria-labelledby="setH">
+        <div class="view-head"><div><p class="label">Settings</p><h2 id="setH">Project settings</h2></div></div>
+        <div class="stack">
+          <div class="card"><h3>Project name</h3>
+            <div class="field"><label for="setName">Name</label><input id="setName" type="text" maxlength="60" aria-describedby="setNameErr setNameSaved" aria-invalid="false">
+              <p class="hint">Saved as you type. Customers see it on their phone in Phone Veil. <span class="saved" id="setNameSaved" role="status"></span></p><p class="err" id="setNameErr" role="alert"></p></div></div>
+          <div class="card"><h3>Allowed websites</h3>
+            <p class="muted">Only pages on these websites can show your PinVeil pad. Test keys also allow http://localhost on any port. <span class="saved" id="originSaved" role="status"></span></p>
+            <ul class="origins" id="originList"></ul>
+            <form id="originForm" class="addrow" novalidate>
+              <div class="field"><label for="originIn">Add a website</label><input id="originIn" type="url" class="mono" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://shop.example.com" aria-describedby="originErr" aria-invalid="false"><p class="err" id="originErr" role="alert"></p></div>
+              <button type="submit" class="btn small" id="originAdd">Add</button>
+            </form></div>
+          <div class="card"><h3>Webhooks</h3><p class="muted">We send signed events to your server when a PIN is right, wrong or locked. <a href="../docs/api#webhooks">How to check the signature</a>.</p><div id="hooksBox" class="stack"></div></div>
+          <div class="card"><h3>Account</h3>
+            <dl class="dl"><dt>Plan</dt><dd id="acctPlan">Free</dd></dl>
+            <h4>Passkeys</h4><ul class="keylist" id="passkeys"></ul>
+            <div class="row"><button type="button" class="btn small quiet" id="addPasskey">Add another passkey</button><button type="button" class="btn small quiet" id="signOut2">Sign out</button></div>
+            <p class="fine">Add a second passkey on another device, so losing one phone doesn't lock you out. To delete your account and its data, write to <a href="mailto:hustlerlobo29@gmail.com?subject=Delete%20my%20PinVeil%20account">hustlerlobo29@gmail.com</a>.</p></div>
+        </div>
+      </section>
+
+      <section id="v-events" hidden aria-labelledby="evH">
+        <div class="view-head"><div><p class="label">Events</p><h2 id="evH">Events</h2></div>
+          <div class="seg" id="evMode" role="group" aria-label="Key mode"><button type="button" data-mode="live" aria-pressed="true">Live</button><button type="button" data-mode="test" aria-pressed="false">Test</button></div></div>
+        <div class="chips" id="evType" role="group" aria-label="Event type">
+          <button type="button" data-type="all" aria-pressed="true">All</button><button type="button" data-type="pin.verified" aria-pressed="false">PIN right</button><button type="button" data-type="pin.failed" aria-pressed="false">PIN wrong</button><button type="button" data-type="pin.locked" aria-pressed="false">Locked</button><button type="button" data-type="pairing.rejected" aria-pressed="false">Pairing refused</button><button type="button" data-type="account.unlocked" aria-pressed="false">Unlocked</button>
+        </div>
+        <p class="muted small" id="evCount" role="status"></p>
+        <div id="evErr"></div>
+        <div class="scroll"><table class="events"><caption class="sr">Events, newest first</caption>
+          <thead><tr><th scope="col">When</th><th scope="col">Event</th><th scope="col">User</th><th scope="col">Mode</th><th scope="col">Tries left</th></tr></thead>
+          <tbody id="evRows"></tbody></table></div>
+        <div class="empty small hidden" id="evEmpty"><p id="evEmptyText">No events yet.</p></div>
+        <p><button type="button" class="btn small quiet hidden" id="evMore">Load more</button></p>
+      </section>
+    </div>
+  </div>
+</main>
+<nav class="tabbar" aria-label="Dashboard"><a href="#overview" data-nav="overview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg><span>Overview</span></a><a href="#keys" data-nav="keys"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg><span>Keys</span></a><a href="#settings" data-nav="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg><span>Settings</span></a><a href="#events" data-nav="events"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Events</span></a></nav>
+
+<dialog id="dlgNew" aria-labelledby="newH"><form id="newForm" novalidate><h2 id="newH">New project</h2>
+  <div class="field"><label for="newName">Project name</label><input id="newName" type="text" maxlength="60" aria-describedby="newNameErr" aria-invalid="false"><p class="err" id="newNameErr" role="alert"></p></div>
+  <div class="row"><button type="button" class="btn quiet" id="newCancel">Cancel</button><button type="submit" class="btn" id="newGo">Create project</button></div></form></dialog>
+
+<dialog id="dlgConfirm" aria-labelledby="cfTitle" aria-describedby="cfText"><h2 id="cfTitle"></h2><p id="cfText"></p>
+  <div class="field hidden" id="cfTypeWrap"><label for="cfType">Type <strong id="cfTypeName"></strong> to confirm</label><input id="cfType" type="text" autocomplete="off" spellcheck="false"></div>
+  <div class="row"><button type="button" class="btn quiet" id="cfNo">Cancel</button><button type="button" class="btn" id="cfGo">Confirm</button></div></dialog>
+
+<dialog id="dlgSecret" aria-labelledby="secTitle"><h2 id="secTitle"></h2>
+  <p class="note warn" id="secNote"></p>
+  <div id="secRows"></div>
+  <label class="check"><input type="checkbox" id="secOk"> I've stored it somewhere safe</label>
+  <div class="row"><button type="button" class="btn" id="secDone" disabled>Done</button></div></dialog>
+
+<dialog id="dlgPalette" aria-label="Command menu"><div class="field"><label for="palIn">Go to or do</label><input id="palIn" type="text" autocomplete="off" spellcheck="false" placeholder="Keys, settings, new project…"></div><ul class="pal" id="palList"></ul></dialog>
+
+<dialog id="dlgHelp" aria-labelledby="helpH"><h2 id="helpH">Keyboard shortcuts</h2>
+  <dl class="dl"><dt><kbd>1</kbd> to <kbd>4</kbd></dt><dd>Overview, Keys, Settings, Events</dd><dt><kbd>Ctrl</kbd> + <kbd>K</kbd></dt><dd>Command menu (<kbd>Cmd</kbd> + <kbd>K</kbd> on a Mac)</dd><dt><kbd>?</kbd></dt><dd>This list</dd><dt><kbd>Esc</kbd></dt><dd>Close a window</dd></dl>
+  <div class="row"><button type="button" class="btn" id="helpClose">Close</button></div></dialog>
+
+<footer class="foot app-foot"><div class="foot-in"><p>© 2026 Kalpa Labs · <a href="../privacy">Privacy</a> · <a href="https://kalpalabs.dpdns.org/terms">Terms</a> · <a href="https://kalpalabs.dpdns.org/cookies">Cookies</a> · <a href="../docs/">Docs</a> · <a href="../status/">Status</a> · <a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20support">Support</a></p></div></footer>
+<script src="../src/site.js"></script>
+<script src="../src/api.js"></script>
+<script src="../src/dash.js"></script>
+</body>
+</html>

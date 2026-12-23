@@ -416,14 +416,17 @@
   "world": "b7",
   "priority": "P2",
   "owner": "Trading",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-06T09:30:00Z",
   "context_chars": 8000,
   "title": "A249 explainer: what the Critical Trading playlist stress tests found, in plain English + Telugu",
   "details": "Read 07-trading/reports/a249-summary-2026-12-06.md. Write 8 short lines in English, then the same in Telugu script, for Akhil (beginner): what was tested, how many ideas passed the gates, why a FAIL means we do not trade it, and that this is paper research only, not advice or tips. Quote only numbers in the file; do not invent any.",
   "updated": "2026-12-05T22:10:57Z",
   "tries": 1,
-  "output": "00-hq/knowledge/K236.md"
+  "output": "00-hq/knowledge/K236.md",
+  "reviewed": "2026-12-22T23:34:50Z",
+  "review_note": "free editor (openai/gpt-oss-120b): Uses [UNVERIFIED] placeholder instead of quoting the actual number from the report.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-goldfish-20261213",
@@ -436,7 +439,7 @@
    "07-trading/PLAN.md",
    "07-trading/README.md"
   ],
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-13T00:00:00Z",
   "recurring": "goldfish",
   "updated": "2026-12-12T18:57:04Z",
@@ -449,7 +452,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b7-goldfish-20261213.md"
+  "output": "00-hq/knowledge/R-b7-goldfish-20261213.md",
+  "reviewed": "2026-12-22T23:34:50Z",
+  "review_note": "free editor (openai/gpt-oss-120b): The draft lists gaps and line references that cannot be confirmed from the provided files, so it needs verification and correction.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-security-20261213",
@@ -683,7 +689,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 07-trading (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/design/eng-check.md",
    "07-trading/README.md"
@@ -702,7 +708,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b7-security-20261220.md"
+  "output": "00-hq/knowledge/R-b7-security-20261220.md",
+  "reviewed": "2026-12-22T23:34:50Z",
+  "review_note": "free editor (qwen/qwen3.8-27b): The draft invents specific technical implementations (Pydantic, Redis, RBAC) and assumes the existence of a database, which may not be grounded in the provided engineering check files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-desk-fundamentals-20261221",
@@ -881,7 +890,7 @@
   "owner": "Oracle",
   "title": "Research desk: company figures and filings for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name write up to 3 short bullets: what the figures say (P/E, growth, margin), the next results date, and any NSE filing listed, with its link. Say 'no new filing' when the sheet has none. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -898,7 +907,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261223.md"
+  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261223.md",
+  "reviewed": "2026-12-22T23:34:50Z",
+  "review_note": "free editor dropped (qwen/qwen3.8-27b): The draft includes a \"Tested base rate\" section with statistical performance data that is not part of the requested task (company figures and filings) and likely constitutes unverified or off-task content.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-desk-news-20261223",
@@ -907,7 +919,7 @@
   "owner": "Oracle",
   "title": "Research desk: bull and bear points for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "done",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -923,7 +935,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b7-desk-news-20261223.md"
+  "output": "00-hq/knowledge/R-b7-desk-news-20261223.md",
+  "reviewed": "2026-12-22T23:34:50Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft thoroughly covers the five names with grounded bull and bear points, includes necessary links, and ends with the exact mandated disclaimer line.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-desk-technicals-20261223",
@@ -932,7 +947,7 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "done",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -948,6 +963,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b7-desk-technicals-20261223.md"
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261223.md",
+  "reviewed": "2026-12-22T23:34:50Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft correctly follows all task instructions, uses only provided facts without inventing data, avoids prohibited terms, and includes the required ending line.",
+  "closed_by": "closer (free models)"
  }
 ]

@@ -4,8 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-19T22:20 | marketing | handoff | M-b8-map-story-launch-copy-r2 | Kavi | queue checks back to Kavi before legal |
-| 2026-12-20T02:50 | marketing | handoff | M-b8-pinveil-launch-backcheck | Setu | Bhasha + Vani -> Setu |
 | 2026-12-20T03:50 | marketing | handoff | M-b8-pinveil-launch-copy-r2 | Kavi | queue checks back to Kavi before legal |
 | 2026-12-20T05:38 | autopilot | blocked | 20261222-tg-study | marketing | legal review blocked: 1. P1 · L18 · MISSING: outcome disclaimer · Rule: Edtech posts must not guarantee selection or imply a guaranteed outcome · Fix: Add a non-guarantee disclaimer. |
 | 2026-12-20T10:50 | marketing | handoff | M-tips-b3-2026w51b-copy-r4 | Kavi | legal findings back to Kavi |
@@ -44,3 +42,5 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-22T21:40 | marketing | handoff | M-b3-tracker-2026w52-proof | Scout | Sutradhar -> Scout |
 | 2026-12-22T21:54 | marketing | handoff | M-b3-tracker-2026w52-hooks | Ankush | Scout -> Ankush |
 | 2026-12-22T21:54 | marketing | request | M-tips-b8-2026w52-pack-r2-retry | legal | legal review again: the first review failed its own checks |
+| 2026-12-23T00:25 | marketing | handoff | M-b8-pinveil-launch-copy-r3 | Kavi | legal findings back to Kavi |
+| 2026-12-23T00:50 | marketing | handoff | M-b3-tracker-2026w52-copy | Kavi | Ankush -> Kavi |

@@ -3401,6 +3401,51 @@
   "id": "M145"
  },
  {
+  "title": "Owner Admin Page",
+  "detail": "any world where customers sign in or hold a paid unlock gets one admin page that only Kalpa admins open, checked on the server on every call (a hidden link or a front-end check is not a lock; OWASP A01:2025). It shows the 12 items of `00-hq",
+  "sources": [
+   "ENG-146"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "serverless-function",
+   "chat-bot",
+   "agent-system",
+   "web-app",
+   "trading-bot",
+   "web-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "botbhai admin (a132): 1, 2, 4, 5, 6, 9, 10, 12 done; 3 last login, 7 sign-in help, 11 off switch missing; 8 refunds stay in the razorpay dashboard. site worlds keep no buyer accounts (the payment company keeps buyer data): sales ledger + payment dashboards, see the note",
+  "id": "M146"
+ },
+ {
+  "title": "Feature Off Switch Without a Deploy",
+  "detail": "each risky feature (AI chat replies, a checkout, uploads, messages the system sends) has an off switch Akhil can flip in one step without a new deploy (Fowler, \"Feature Toggles\": an ops toggle that needs a release is no use in an incident).",
+  "sources": [
+   "ENG-147"
+  ],
+  "category": "payments",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "serverless-function",
+   "browser-extension",
+   "chat-bot",
+   "trading-bot",
+   "agent-system"
+  ],
+  "check": "manual",
+  "how": [
+   "manual review (row text)"
+  ],
+  "site_status": "missing: today's switches (`kit_sales`, `app_dodo_on`) are netlify env vars that only change on the next deploy; botbhai has a per-salon pause only",
+  "id": "M147"
+ },
+ {
   "title": "Xss",
   "detail": "",
   "sources": [
@@ -3422,7 +3467,7 @@
    "eng_check XSS-HTML-SINK",
    "CI design"
   ],
-  "id": "M146"
+  "id": "M148"
  },
  {
   "title": "Sso",
@@ -3444,7 +3489,7 @@
   "how": [
    "manual review"
   ],
-  "id": "M147"
+  "id": "M149"
  },
  {
   "title": "Unit vs integration vs e2e tests",
@@ -3466,7 +3511,7 @@
   "how": [
    "CI botbhai"
   ],
-  "id": "M148"
+  "id": "M150"
  },
  {
   "title": "Data privacy gdpr india dpdp act 2023",
@@ -3488,7 +3533,7 @@
   "how": [
    "manual review"
   ],
-  "id": "M149"
+  "id": "M151"
  },
  {
   "title": "Cap theorem",
@@ -3510,7 +3555,7 @@
   "how": [
    "manual review"
   ],
-  "id": "M150"
+  "id": "M152"
  },
  {
   "title": "Sql vs nosql",
@@ -3532,7 +3577,7 @@
   "how": [
    "manual review"
   ],
-  "id": "M151"
+  "id": "M153"
  },
  {
   "title": "Db sharding",
@@ -3554,7 +3599,7 @@
   "how": [
    "manual review"
   ],
-  "id": "M152"
+  "id": "M154"
  },
  {
   "title": "Db replication",
@@ -3576,7 +3621,7 @@
   "how": [
    "manual review"
   ],
-  "id": "M153"
+  "id": "M155"
  },
  {
   "title": "Consistent hashing",
@@ -3598,7 +3643,7 @@
   "how": [
    "manual review"
   ],
-  "id": "M154"
+  "id": "M156"
  },
  {
   "title": "Bloom filters",
@@ -3620,7 +3665,7 @@
   "how": [
    "manual review"
   ],
-  "id": "M155"
+  "id": "M157"
  },
  {
   "title": "Distributed locking",
@@ -3642,7 +3687,7 @@
   "how": [
    "manual review"
   ],
-  "id": "M156"
+  "id": "M158"
  },
  {
   "title": "Optimistic UI updates",
@@ -3661,7 +3706,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M157"
+  "id": "M159"
  },
  {
   "title": "Skeleton loaders",
@@ -3680,7 +3725,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M158"
+  "id": "M160"
  },
  {
   "title": "Loading and empty states",
@@ -3699,7 +3744,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M159"
+  "id": "M161"
  },
  {
   "title": "Autosave",
@@ -3718,7 +3763,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M160"
+  "id": "M162"
  },
  {
   "title": "Debouncing",
@@ -3737,7 +3782,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M161"
+  "id": "M163"
  },
  {
   "title": "Throttling",
@@ -3756,7 +3801,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M162"
+  "id": "M164"
  },
  {
   "title": "Command palette",
@@ -3775,7 +3820,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M163"
+  "id": "M165"
  },
  {
   "title": "Persistent navigation",
@@ -3794,7 +3839,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M164"
+  "id": "M166"
  },
  {
   "title": "Keyboard shortcuts",
@@ -3813,7 +3858,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M165"
+  "id": "M167"
  },
  {
   "title": "Mobile-optimised layout",
@@ -3832,7 +3877,7 @@
   "how": [
    "test_form_ux.py / test_tap_sweep.py / site 404 check"
   ],
-  "id": "M166"
+  "id": "M168"
  },
  {
   "title": "Reusable data table",
@@ -3851,7 +3896,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M167"
+  "id": "M169"
  },
  {
   "title": "Advanced filtering",
@@ -3870,7 +3915,7 @@
   "how": [
    "test_form_ux.py / test_tap_sweep.py / site 404 check"
   ],
-  "id": "M168"
+  "id": "M170"
  },
  {
   "title": "Bulk actions",
@@ -3889,7 +3934,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M169"
+  "id": "M171"
  },
  {
   "title": "Smart form validation",
@@ -3908,7 +3953,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M170"
+  "id": "M172"
  },
  {
   "title": "Onboarding data capture",
@@ -3927,7 +3972,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M171"
+  "id": "M173"
  },
  {
   "title": "Tier-based UI indicators",
@@ -3946,7 +3991,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M172"
+  "id": "M174"
  },
  {
   "title": "Referral and affiliate pages",
@@ -3965,7 +4010,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M173"
+  "id": "M175"
  },
  {
   "title": "Custom 404 page",
@@ -3984,7 +4029,7 @@
   "how": [
    "test_form_ux.py / test_tap_sweep.py / site 404 check"
   ],
-  "id": "M174"
+  "id": "M176"
  },
  {
   "title": "Destructive action protection",
@@ -4003,7 +4048,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M175"
+  "id": "M177"
  },
  {
   "title": "Graceful error recovery",
@@ -4022,7 +4067,7 @@
   "how": [
    "world design/ux-check.md row"
   ],
-  "id": "M176"
+  "id": "M178"
  },
  {
   "title": "sitemap.xml",
@@ -4040,7 +4085,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M177"
+  "id": "M179"
  },
  {
   "title": "robots.txt",
@@ -4058,7 +4103,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M178"
+  "id": "M180"
  },
  {
   "title": "No stray noindex",
@@ -4076,7 +4121,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M179"
+  "id": "M181"
  },
  {
   "title": "Canonical tag",
@@ -4094,7 +4139,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M180"
+  "id": "M182"
  },
  {
   "title": "Meta title",
@@ -4112,7 +4157,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M181"
+  "id": "M183"
  },
  {
   "title": "Meta description",
@@ -4130,7 +4175,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M182"
+  "id": "M184"
  },
  {
   "title": "One H1",
@@ -4148,7 +4193,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M183"
+  "id": "M185"
  },
  {
   "title": "Heading order",
@@ -4166,7 +4211,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M184"
+  "id": "M186"
  },
  {
   "title": "Alt text",
@@ -4184,7 +4229,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M185"
+  "id": "M187"
  },
  {
   "title": "Schema markup",
@@ -4202,7 +4247,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M186"
+  "id": "M188"
  },
  {
   "title": "Internal links",
@@ -4220,7 +4265,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M187"
+  "id": "M189"
  },
  {
   "title": "No broken links",
@@ -4238,7 +4283,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M188"
+  "id": "M190"
  },
  {
   "title": "Compressed images",
@@ -4256,7 +4301,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M189"
+  "id": "M191"
  },
  {
   "title": "Core Web Vitals",
@@ -4273,7 +4318,7 @@
   "how": [
    "manual (Search Console etc.)"
   ],
-  "id": "M190"
+  "id": "M192"
  },
  {
   "title": "Mobile layout",
@@ -4291,7 +4336,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M191"
+  "id": "M193"
  },
  {
   "title": "HTTPS everywhere",
@@ -4309,7 +4354,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M192"
+  "id": "M194"
  },
  {
   "title": "Clean URL slugs",
@@ -4326,7 +4371,7 @@
   "how": [
    "manual (Search Console etc.)"
   ],
-  "id": "M193"
+  "id": "M195"
  },
  {
   "title": "og:image",
@@ -4344,7 +4389,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M194"
+  "id": "M196"
  },
  {
   "title": "Search Console",
@@ -4361,7 +4406,7 @@
   "how": [
    "manual (Search Console etc.)"
   ],
-  "id": "M195"
+  "id": "M197"
  },
  {
   "title": "llms.txt",
@@ -4379,7 +4424,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M196"
+  "id": "M198"
  },
  {
   "title": "Favicon",
@@ -4397,7 +4442,7 @@
    "00-hq/site/tests/test_seo.py",
    "lighthouse seo"
   ],
-  "id": "M197"
+  "id": "M199"
  },
  {
   "title": "Fewer alignment lines",
@@ -4416,7 +4461,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M198"
+  "id": "M200"
  },
  {
   "title": "Meta tags + preview image",
@@ -4435,7 +4480,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs WARN `preview-image` + `test_seo.py` (SEO-CHECKS 4-6)"
   ],
-  "id": "M199"
+  "id": "M201"
  },
  {
   "title": "24 fps or more",
@@ -4454,7 +4499,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs WARN `low-fps`"
   ],
-  "id": "M200"
+  "id": "M202"
  },
  {
   "title": "All shades the same hue",
@@ -4473,7 +4518,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M201"
+  "id": "M203"
  },
  {
   "title": "Buttons on one line",
@@ -4492,7 +4537,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M202"
+  "id": "M204"
  },
  {
   "title": "Eased gradients",
@@ -4511,7 +4556,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M203"
+  "id": "M205"
  },
  {
   "title": "Slashed zeros in code",
@@ -4530,7 +4575,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs WARN `slashed-zero`"
   ],
-  "id": "M204"
+  "id": "M206"
  },
  {
   "title": "Fade overlaps as a group",
@@ -4549,7 +4594,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M205"
+  "id": "M207"
  },
  {
   "title": "Highlights stick out",
@@ -4568,7 +4613,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M206"
+  "id": "M208"
  },
  {
   "title": "Use the design system",
@@ -4587,7 +4632,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs `vibecheck.mjs` + review"
   ],
-  "id": "M207"
+  "id": "M209"
  },
  {
   "title": "Keep the focus ring",
@@ -4606,7 +4651,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs FAIL `focus-ring`"
   ],
-  "id": "M208"
+  "id": "M210"
  },
  {
   "title": "Nothing scrolls sideways",
@@ -4625,7 +4670,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs FAIL `sideways` + tap sweep"
   ],
-  "id": "M209"
+  "id": "M211"
  },
  {
   "title": "No thin small text",
@@ -4644,7 +4689,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs FAIL `thin-small-text`"
   ],
-  "id": "M210"
+  "id": "M212"
  },
  {
   "title": "Urgency in words",
@@ -4663,7 +4708,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M211"
+  "id": "M213"
  },
  {
   "title": "Full screens in svh",
@@ -4682,7 +4727,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs FAIL `vh-not-svh`"
   ],
-  "id": "M212"
+  "id": "M214"
  },
  {
   "title": "Tint shadows on colour",
@@ -4701,7 +4746,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M213"
+  "id": "M215"
  },
  {
   "title": "Hang the quote marks",
@@ -4720,7 +4765,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs WARN `hang-quotes`"
   ],
-  "id": "M214"
+  "id": "M216"
  },
  {
   "title": "Privacy policy",
@@ -4741,7 +4786,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M215"
+  "id": "M217"
  },
  {
   "title": "Terms of service",
@@ -4762,7 +4807,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M216"
+  "id": "M218"
  },
  {
   "title": "Refund policy",
@@ -4783,7 +4828,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M217"
+  "id": "M219"
  },
  {
   "title": "Cookie policy",
@@ -4804,7 +4849,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M218"
+  "id": "M220"
  },
  {
   "title": "Cookie consent banner (only if non-essential cookies/analytics are used; otherwise state \"essential cookies only\")",
@@ -4825,7 +4870,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M219"
+  "id": "M221"
  },
  {
   "title": "Check form consents (no pre-ticked boxes; consent text next to every form that collects data)",
@@ -4846,7 +4891,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M220"
+  "id": "M222"
  },
  {
   "title": "Collect only needed data (DPDP Act 2023 data minimisation)",
@@ -4867,7 +4912,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M221"
+  "id": "M223"
  },
  {
   "title": "Audit third-party SDKs/scripts (list each, what data it gets, remove unused)",
@@ -4888,7 +4933,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M222"
+  "id": "M224"
  },
  {
   "title": "Remove dark patterns (CCPA India Guidelines for Prevention and Regulation of Dark Patterns, 2023: no fake urgency, baske",
@@ -4909,7 +4954,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M223"
+  "id": "M225"
  },
  {
   "title": "No hidden fees (final price incl. GST/fees shown before pay)",
@@ -4930,7 +4975,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M224"
+  "id": "M226"
  },
  {
   "title": "No fake reviews (only real reviews; CCPA/BIS online review standard IS 19000:2022)",
@@ -4951,7 +4996,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M225"
+  "id": "M227"
  },
  {
   "title": "No unsupported claims (every claim/number has a source or is removed)",
@@ -4972,7 +5017,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M226"
+  "id": "M228"
  },
  {
   "title": "Alt text on every meaningful image",
@@ -4993,7 +5038,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M227"
+  "id": "M229"
  },
  {
   "title": "Colour contrast WCAG 2.2 AA (4.5:1 text, 3:1 large text/UI)",
@@ -5014,7 +5059,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M228"
+  "id": "M230"
  },
  {
   "title": "Keyboard navigation (tab order, visible focus, no traps, skip link)",
@@ -5035,7 +5080,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M229"
+  "id": "M231"
  },
  {
   "title": "Business details (name, contact email, grievance officer contact per Consumer Protection (E-Commerce) Rules 2020; NO str",
@@ -5056,7 +5101,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M230"
+  "id": "M232"
  },
  {
   "title": "Age consent for kids (DPDP: verifiable parental consent for under-18 data; no tracking/targeted ads at children)",
@@ -5077,7 +5122,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M231"
+  "id": "M233"
  },
  {
   "title": "Unsubscribe link in every marketing email/message",
@@ -5098,7 +5143,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M232"
+  "id": "M234"
  },
  {
   "title": "License stock images/fonts/icons (record source + licence for each asset)",
@@ -5119,7 +5164,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M233"
+  "id": "M235"
  },
  {
   "title": "Data deletion option (user can request deletion; documented process + response time)",
@@ -5140,7 +5185,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M234"
+  "id": "M236"
  },
  {
   "title": "Project doc: CONSTRAINTS.md",
@@ -5164,7 +5209,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M235"
+  "id": "M237"
  },
  {
   "title": "Project doc: ARCHITECTURE.md",
@@ -5188,7 +5233,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M236"
+  "id": "M238"
  },
  {
   "title": "Project doc: DECISIONS.md",
@@ -5212,7 +5257,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M237"
+  "id": "M239"
  },
  {
   "title": "Project doc: FLOW.md",
@@ -5236,7 +5281,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M238"
+  "id": "M240"
  },
  {
   "title": "Project doc: CLAUDE.md / AGENTS.md",
@@ -5260,7 +5305,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M239"
+  "id": "M241"
  },
  {
   "title": "Project doc: HANDOVER.md",
@@ -5284,7 +5329,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M240"
+  "id": "M242"
  },
  {
   "title": "Project doc: CHECKLIST.md",
@@ -5308,7 +5353,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M241"
+  "id": "M243"
  },
  {
   "title": "Project doc: BUGS.md",
@@ -5332,7 +5377,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M242"
+  "id": "M244"
  },
  {
   "title": "Project doc: ROADMAP.md",
@@ -5356,7 +5401,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M243"
+  "id": "M245"
  },
  {
   "title": "Project doc: ROLLBACK.md",
@@ -5380,7 +5425,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M244"
+  "id": "M246"
  },
  {
   "title": "Project doc: DEPENDENCIES.md",
@@ -5404,7 +5449,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M245"
+  "id": "M247"
  },
  {
   "title": "Project doc: DIFFS.md",
@@ -5428,7 +5473,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M246"
+  "id": "M248"
  },
  {
   "title": "Project doc: ENV.template.md",
@@ -5452,7 +5497,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M247"
+  "id": "M249"
  },
  {
   "title": "Project doc: MODELS.md",
@@ -5476,7 +5521,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M248"
+  "id": "M250"
  },
  {
   "title": "Project doc: MENTAL-MODEL.md",
@@ -5500,7 +5545,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M249"
+  "id": "M251"
  },
  {
   "title": "Overfitting",
@@ -5517,7 +5562,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M250"
+  "id": "M252"
  },
  {
   "title": "Revenge trading",
@@ -5534,7 +5579,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M251"
+  "id": "M253"
  },
  {
   "title": "Look-ahead bias",
@@ -5551,7 +5596,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M252"
+  "id": "M254"
  },
  {
   "title": "FOMO entries",
@@ -5568,7 +5613,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M253"
+  "id": "M255"
  },
  {
   "title": "Averaging down",
@@ -5585,7 +5630,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M254"
+  "id": "M256"
  },
  {
   "title": "Over-leverage",
@@ -5602,7 +5647,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M255"
+  "id": "M257"
  },
  {
   "title": "Gambler's fallacy",
@@ -5619,7 +5664,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M256"
+  "id": "M258"
  },
  {
   "title": "Ignoring costs",
@@ -5636,7 +5681,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M257"
+  "id": "M259"
  },
  {
   "title": "Survivorship bias",
@@ -5653,7 +5698,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M258"
+  "id": "M260"
  },
  {
   "title": "No stop-loss",
@@ -5670,7 +5715,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M259"
+  "id": "M261"
  },
  {
   "title": "Small samples",
@@ -5687,7 +5732,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M260"
+  "id": "M262"
  },
  {
   "title": "Confirmation bias",
@@ -5704,7 +5749,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M261"
+  "id": "M263"
  },
  {
   "title": "Recency bias",
@@ -5721,7 +5766,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M262"
+  "id": "M264"
  },
  {
   "title": "Anchoring",
@@ -5738,7 +5783,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M263"
+  "id": "M265"
  },
  {
   "title": "Sunk cost",
@@ -5755,7 +5800,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M264"
+  "id": "M266"
  },
  {
   "title": "Correlation is not causation",
@@ -5772,7 +5817,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M265"
+  "id": "M267"
  },
  {
   "title": "Regime blindness",
@@ -5789,7 +5834,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M266"
+  "id": "M268"
  },
  {
   "title": "Data snooping",
@@ -5806,7 +5851,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M267"
+  "id": "M269"
  },
  {
   "title": "All-in on one",
@@ -5823,7 +5868,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M268"
+  "id": "M270"
  },
  {
   "title": "Ignoring tail risk",
@@ -5840,7 +5885,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M269"
+  "id": "M271"
  },
  {
   "title": "Terms forbid copying and scraping",
@@ -5861,7 +5906,7 @@
    "00-hq/tools/launch20.py (copyright)",
    "grep terms page"
   ],
-  "id": "M270"
+  "id": "M272"
  },
  {
   "title": "Copyright line in the footer of every customer page",
@@ -5882,7 +5927,7 @@
    "00-hq/tools/launch20.py (copyright)",
    "grep terms page"
   ],
-  "id": "M271"
+  "id": "M273"
  },
  {
   "title": "Dated commits on GitHub as proof of creation",
@@ -5902,7 +5947,7 @@
   "how": [
    "owner"
   ],
-  "id": "M272"
+  "id": "M274"
  },
  {
   "title": "Trademark decision (owner's call)",
@@ -5922,7 +5967,7 @@
   "how": [
    "owner"
   ],
-  "id": "M273"
+  "id": "M275"
  },
  {
   "title": "Tap/touch feedback wherever the page is touched",
@@ -5942,7 +5987,7 @@
    "scorecard tap_feedback",
    "00-hq/design/test_tap.py"
   ],
-  "id": "M274"
+  "id": "M276"
  },
  {
   "title": "No animation on actions done 100+ times a day",
@@ -5961,7 +6006,7 @@
   "how": [
    "review-animations skill"
   ],
-  "id": "M275"
+  "id": "M277"
  },
  {
   "title": "Ease-out for entering, ease-in for leaving; no linear UI motion",
@@ -5980,7 +6025,7 @@
   "how": [
    "review-animations skill"
   ],
-  "id": "M276"
+  "id": "M278"
  },
  {
   "title": "UI motion 150-300 ms; nothing over 500 ms blocks the user",
@@ -5999,7 +6044,7 @@
   "how": [
    "review-animations skill"
   ],
-  "id": "M277"
+  "id": "M279"
  },
  {
   "title": "Respect prefers-reduced-motion everywhere",
@@ -6018,7 +6063,7 @@
   "how": [
    "grep @media (prefers-reduced-motion) per CSS"
   ],
-  "id": "M278"
+  "id": "M280"
  },
  {
   "title": "Animations are interruptible (no locked UI while animating)",
@@ -6037,7 +6082,7 @@
   "how": [
    "review-animations skill"
   ],
-  "id": "M279"
+  "id": "M281"
  },
  {
   "title": "Animate only transform/opacity (no layout jank, CLS under 0.1)",
@@ -6056,7 +6101,7 @@
   "how": [
    "lighthouse cls"
   ],
-  "id": "M280"
+  "id": "M282"
  },
  {
   "title": "Never show the owner's street address anywhere",
@@ -6081,7 +6126,7 @@
    "scorecard owner_address_like",
    "launch20.py row 16"
   ],
-  "id": "M281"
+  "id": "M283"
  },
  {
   "title": "Never show the code repository link publicly",
@@ -6106,7 +6151,7 @@
    "scorecard owner_repo_link",
    "gate grep"
   ],
-  "id": "M282"
+  "id": "M284"
  },
  {
   "title": "Client pages carry only what a client needs (no agents, models, build status)",
@@ -6126,7 +6171,7 @@
   "how": [
    "scorecard internal_words"
   ],
-  "id": "M283"
+  "id": "M285"
  },
  {
   "title": "Built for the whole world: global prices/currencies, not India-only",
@@ -6146,7 +6191,7 @@
   "how": [
    "region.js / pricing review"
   ],
-  "id": "M284"
+  "id": "M286"
  },
  {
   "title": "Payments: Razorpay (India) + PayPal (abroad), live keys only in env",
@@ -6165,7 +6210,7 @@
   "how": [
    "PAYMENTS.md review"
   ],
-  "id": "M285"
+  "id": "M287"
  },
  {
   "title": "Tested like a real customer on a phone, 390 px light and dark",
@@ -6185,7 +6230,7 @@
    "ui-audit.yml",
    "site-scorecard.yml"
   ],
-  "id": "M286"
+  "id": "M288"
  },
  {
   "title": "Shown to the owner before going live or demoed",
@@ -6209,7 +6254,7 @@
   "how": [
    "owner"
   ],
-  "id": "M287"
+  "id": "M289"
  },
  {
   "title": "Free tools and free models only; agents use the best free model per task",
@@ -6226,7 +6271,7 @@
   "how": [
    "MODELS.md review"
   ],
-  "id": "M288"
+  "id": "M290"
  },
  {
   "title": "Kalpa design system: tokens.css, approved fonts and palette only",
@@ -6246,7 +6291,7 @@
    "vibecheck.test.mjs",
    "scorecard font families"
   ],
-  "id": "M289"
+  "id": "M291"
  },
  {
   "title": "Every claim and number on a page has a source",
@@ -6266,7 +6311,7 @@
   "how": [
    "facts-audit.yml"
   ],
-  "id": "M290"
+  "id": "M292"
  },
  {
   "title": "Exam syllabus checked against the latest official notice + expert sources",
@@ -6282,6 +6327,6 @@
   "how": [
    "kit-factcheck.yml"
   ],
-  "id": "M291"
+  "id": "M293"
  }
 ]

@@ -50,8 +50,9 @@ class Models:
     def chain(self, job):
         return [dict(self.models[i], id=i) for i in self.routes.get(job, self.routes["plan"]) if i in self.models]
 
-    def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False):
-        """(text, model) from the first free model on the job's route that answers, or (None, None)."""
+    def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False):
+        """(text, model) from the first free model on the job's route that answers, or (None, None). partial_ok: a
+        reply cut off at max_tokens is kept up to its last full line (fine for a chat answer, never for JSON)."""
         day = self._day()
         if sum(day["calls"].values()) >= self.cap:
             return None, None
@@ -94,6 +95,8 @@ class Models:
                 continue
             choice = (body.get("choices") or [{}])[0]
             text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()
+            if partial_ok and choice.get("finish_reason") == "length" and "<think>" not in text and text.count("\n") >= 2:
+                return text.rsplit("\n", 1)[0].strip() + "\n(cut short)", name
             if choice.get("finish_reason") == "length" or not text or "<think>" in text:
                 print(f"model {name}: {'cut off at max_tokens' if choice.get('finish_reason') == 'length' else 'empty reply'}", file=sys.stderr)
                 continue

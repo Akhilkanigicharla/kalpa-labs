@@ -114,14 +114,34 @@ class AnswerTests(unittest.TestCase):
 
     def test_rewrite_words_search_too(self):
         b, _, _, prompts = self.brain("ok")
-        _, user, hits = b.context("why no money?")
+        _, user, hits = b.context("why is nobody paying us?")  # no topic word: a small model rewrites it
         self.assertIn("03-kits/delivery.md", [h["src"] for h in hits])  # found by the rewritten "kit page"
+        n = len(prompts)
+        b.context("why no money?")  # a topic word is enough: no model call spent on the rewrite
+        self.assertEqual(len(prompts), n)
 
     def test_bare_dont_know_shows_what_was_checked(self):
         b, _, tg, _ = self.brain("I don't know.")
         out = b.answer("What is our best seller?")
         self.assertIn("I checked:", out)
         self.assertIn("pull requests", out)
+
+    def test_no_model_still_answers_from_the_records(self):
+        b, _, _, _ = self.brain("unused")
+        b.models.call = Fake([("POST", r".", (429, {"error": {"message": "limit: 20 per day"}}))])
+        out = b.answer("Is PR 214 merged?")
+        self.assertIn("straight from the records", out)
+        self.assertIn("PR 214 (draft): Gold research", out)
+        out = b.answer("How many sales this month?")
+        self.assertIn("Exam kits (₹199)", out)
+
+    def test_long_answer_is_kept_not_dropped(self):
+        long = "0 sales so far [live].\nKits page is closed.\nPayPal waits on a bank check.\nhalf a li"
+        b, _, _, _ = self.brain("x")
+        b.models.call = Fake([("POST", r".", (200, {"choices": [{"message": {"content": long}, "finish_reason": "length"}]}))])
+        out = b.answer("How much money have we made?")
+        self.assertIn("PayPal waits on a bank check.\n(cut short)", out)
+        self.assertNotIn("half a li", out)
 
     def test_company_now_is_cached_and_survives_errors(self):
         b, gh, _, _ = self.brain("x", table=[])

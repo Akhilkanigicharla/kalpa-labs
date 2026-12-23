@@ -88,6 +88,8 @@ class Answers:
             if re.search(rx, question, re.I):
                 extra += words
                 prefer += kinds
+        if prefer or extra or Knowledge.IDS.search(question) or Knowledge.PENDING.search(question):
+            return list(dict.fromkeys(extra)), list(dict.fromkeys(prefer))  # topic words are enough: save the free quota
         text, _ = self.models.ask([
             {"role": "system", "content": "Turn the owner's question into search words for Kalpa Labs' company notes (docs, "
              "pull requests, Notion pages about products, prices, sales, the gold trading bot, agents, rules). Add synonyms, "
@@ -136,6 +138,23 @@ class Answers:
                 f"KNOWLEDGE BASE: built {km.get('built', 'never')[:10]}\nSOURCES:\n{sources or '(none found)'}")
         return system, user, hits
 
+    def from_records(self, question, hits):
+        """The answer when no free model answers: the live lines that match the question, then the best notes."""
+        now, lines = self.company_now(), []
+        nums = {a or b for a, b in Knowledge.IDS.findall(question)}
+        for line in (now.get("open_pull_requests") or []) + (now.get("merged_last_48h") or []):
+            if any(line.startswith(f"PR {n}:") or line.startswith(f"PR {n} ") for n in nums) or (
+                    not nums and re.search(r"\b(pr|pull|merged?)\b", question, re.I)):
+                lines.append(line)
+        if re.search(TOPICS[0][0], question, re.I):
+            lines.append(f"Sales and buy pages: {json.dumps(now.get('sales_and_shop'), ensure_ascii=False)[:600]}")
+        if re.search(r"visits?|installs?|members?|scorecard|checkouts?|users?", question, re.I):
+            lines.append(f"Scorecard: {json.dumps(now.get('marketing_scorecard'), ensure_ascii=False)[:600]}")
+        lines = lines[:12] + [f"[{i}] {h['title']} ({h['src']}, {h['date']}): {' '.join(h['body'].split())[:220]}"
+                              for i, h in enumerate(hits[:4], 1)]
+        return ("Every free AI model is at its limit right now, so this comes straight from the records, without an AI "
+                "summary:\n" + "\n".join(f"- {x}" for x in lines))
+
     def answer(self, question):
         """Akhil asks anything in the bot: an answer with its sources, from the `ask` route (long-context models first)."""
         if self.st.today("asks") >= self.cfg["limits"]["asks_per_day"]:
@@ -144,12 +163,11 @@ class Answers:
         self.st.bump("asks")
         system, user, hits = self.context(question)
         text, model = self.models.ask([{"role": "system", "content": system}, {"role": "user", "content": user}],
-                                      max_tokens=1600, job="ask", trim=True)
-        if not text:
-            self.say("No free model answered just now; try again in an hour. /queue shows what waits for you.")
-            return None
+                                      max_tokens=1600, job="ask", trim=True, partial_ok=True)
+        if not text:  # every free model is at its limit: answer from the records themselves, never a bare "try later"
+            text, model = self.from_records(question, hits), "no AI model: straight from the records"
         body = URLISH.sub("[link]", redact(text)).strip()[:3000]
-        if DONT_KNOW.search(body) and len(body) < 160:  # a bare "I don't know" never goes out alone
+        if DONT_KNOW.search(body) and not re.search(r"\b(checked|looked|searched)\b", body, re.I):  # never a bare "I don't know"
             body += "\n\nI checked: " + ("; ".join(dict.fromkeys(h["src"] for h in hits[:5])) or "the knowledge base") + \
                     ", plus open pull requests, sales and the scorecard. Try /queue or name the product or PR."
         used = sorted({int(n) for n in re.findall(r"\[(\d{1,2})\]", body) if 0 < int(n) <= len(hits)})

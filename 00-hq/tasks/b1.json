@@ -1380,7 +1380,7 @@
  {
   "world": "b1",
   "priority": "P1",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-09T09:00:00Z",
   "context_chars": 20000,
   "id": "K313",
@@ -1396,10 +1396,16 @@
   ],
   "output": "00-hq/knowledge/K313.md",
   "min_items": 25,
-  "updated": "2026-12-23T03:21:43Z",
-  "tries": 2,
+  "updated": "2026-12-23T08:11:47Z",
+  "tries": 3,
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "runner",
+  "lint_last": [
+   "9 of 25 items"
+  ],
+  "vigil_notes": "FIX: incomplete, 9 of 25 required items. Write all 25, numbered 1 to 25."
  },
  {
   "world": "b1",
@@ -2135,5 +2141,50 @@
   "reviewed": "2026-12-23T01:56:33Z",
   "review_note": "claim problems: whatsapp api claim: \"whatsapp business api\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b1-20261223-1",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "Outreach drafts for BotBhai – first 10 prospects",
+  "details": "Write ten concise outreach messages (email or WhatsApp) aimed at the target verticals (gym owners, salon owners, real‑estate agents). Each draft must state the problem BotBhai solves, the pricing tiers (₹999 / ₹4,999), a short testimonial snippet from the docs, and a clear call‑to‑action (schedule a demo). Verify completeness by checking that every draft includes: greeting, pain point, solution, price, CTA, and signature. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "todo",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md",
+   "01-botbhai/PLAN.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-23T08:38:00Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "sale claim: \"available now\" next to a price, but nothing is on sale yet (company-facts.md): write 'opens soon'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- sale claim: \"available now\" next to a price, but nothing is on sale yet (company-facts.md): write 'opens soon'",
+  "last_error": "vigil unavailable"
+ },
+ {
+  "id": "CEO-b1-20261223-3",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "playbook": "marketing-content-creator",
+  "title": "Social post draft for BotBhai (rotating vertical)",
+  "details": "Write a single social‑media post (≈80 words) that promotes BotBhai for one of the three verticals (gym, salon, real‑estate). The post should highlight a specific use‑case, include the price tier, a relevant emoji, and a short CTA (“DM us for a free demo”). Verify that the post mentions the vertical explicitly and uses the brand voice from the docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "todo",
+  "read": [
+   "01-botbhai/docs/ADDONS.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-23T08:39:18Z",
+  "last_error": "vigil unavailable"
  }
 ]

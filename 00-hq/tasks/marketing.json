@@ -6557,7 +6557,14 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-23T03:25:04Z",
+  "updated": "2026-12-23T08:38:31Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "guarantee: \"guaranteed result\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- guarantee: \"guaranteed result\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
   "last_error": "vigil unavailable"
  },
  {
@@ -6622,7 +6629,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-23T03:28:15Z",
+  "updated": "2026-12-23T08:40:20Z",
   "last_error": "vigil unavailable"
  },
  {

@@ -30,3 +30,22 @@ describe("side-bar places", () => {
     expect(showPlace("cards", countVault([], 0, 0), "cards")).toBe(true);
   });
 });
+
+import { demoChats, inLastMonth } from "../lib/demo";
+import { VaultIndex, parseQuery } from "../lib/search";
+import { saveable } from "./demo-helper";
+describe("sample chats", () => {
+  it("the search box's own example finds a result, whatever today's date", () => {
+    for (const day of ["2026-01-01T09:00:00", "2026-03-31T23:00:00", "2026-12-23T12:00:00"]) {
+      const now = new Date(day).getTime();
+      const idx = new VaultIndex(demoChats(now).map(saveable));
+      const p = parseQuery("sql from deepseek last month", now);
+      expect(idx.search(p.text, p.filters).length).toBeGreaterThan(0);
+      expect(new Date(inLastMonth(now)).getMonth()).toBe((new Date(now).getMonth() + 11) % 12);
+    }
+  });
+  it("are world-neutral", () => {
+    const text = JSON.stringify(demoChats());
+    for (const w of ["Hyderabad", "UPI", "NEFT", "India", "₹", "lakh"]) expect(text).not.toContain(w);
+  });
+});

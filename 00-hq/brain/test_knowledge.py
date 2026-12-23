@@ -3,6 +3,7 @@
 import json, os, unittest
 
 from testkit import OWNER, B, Fake, make
+from test_notion import NotionTests  # noqa: F401  (test_brain.py runs it from here)
 
 
 class KnowledgeTests(unittest.TestCase):
@@ -78,6 +79,28 @@ class KnowledgeTests(unittest.TestCase):
                                                                              "finish_reason": "stop"}]}))]))
         out = b.answer("what's pending for me")
         self.assertIn("Sources: 00-hq/ROADMAP.md", out)
+
+    def test_follows_docs_map_links(self):
+        import shutil, sqlite3
+        path = os.path.join(self.tmp, "linked.sqlite")
+        shutil.copy(self.db, path)
+        with sqlite3.connect(path) as db:
+            db.execute("INSERT INTO links VALUES ('00-hq/knowledge/K1.md', '00-hq/DECISIONS.md')")  # a backlink
+        hits = B.Knowledge(path).search("What is the price of Ledger Peaks?", k=1)
+        self.assertEqual(hits[0]["src"], "00-hq/DECISIONS.md")
+        self.assertEqual(hits[-1].get("via"), "link")
+        self.assertEqual(hits[-1]["src"], "00-hq/knowledge/K1.md")
+
+    def test_dropoff_counts_only(self):
+        import kb_build, sqlite3
+        f = os.path.join(self.tmp, "dropoff.json")
+        json.dump({"ok": True, "days": 30, "read_at": "2026-12-23T03:00:00Z",
+                   "items": {"kit-tgpsc": {"created": 4, "attempted": 1, "paid": 2, "refunded": 0}}}, open(f, "w"))
+        out = os.path.join(self.tmp, "money.sqlite")
+        meta = kb_build.build(out, os.path.join(self.tmp, "repo"), prs=False, dropoff=f)
+        self.assertEqual(meta["money"], "1")
+        body = sqlite3.connect(out).execute("SELECT body FROM kb WHERE kind = 'money'").fetchone()[0]
+        self.assertIn("kit-tgpsc: opened checkout and left 4, tried and failed 1, paid 2", body)
 
     def test_kb_refresh_downloads_only_changes(self):
         import gzip as gz

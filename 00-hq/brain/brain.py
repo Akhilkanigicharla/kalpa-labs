@@ -713,7 +713,7 @@ class Brain(Talk):
             lines.append(plan["note"])
         if plan.get("dropped"):
             lines.append("Second model dropped: " + "; ".join(plan["dropped"])[:300])
-        self.say("\n".join(lines))
+        self.say_logged("\n".join(lines), "Daily plan")
         return plan
 
     def report_text(self):
@@ -744,7 +744,7 @@ class Brain(Talk):
     def report(self):
         if not self.st.d.get("money_now"):
             self.watch()
-        self.say(self.report_text())
+        self.say_logged(self.report_text(), "Day note")
         self.st.d["last"]["report"] = iso(now_utc())
 
     # ---------- Telegram in
@@ -805,10 +805,10 @@ class Brain(Talk):
             if parts[1] == "n":
                 a["status"] = "skipped"
                 self.st.d["skipped"][f"{a['kind']}:{a['target']}:{(a.get('sha') or '')[:12]}"] = iso(now_utc())
-                note = "Skipped."
+                note = self.decided(a, "Skipped.")
             else:
                 a.update(status="approved", by=who, at=iso(now_utc()))
-                note = self.execute(a)
+                note = self.decided(a, self.execute(a))
         elif a and a["status"] == "waiting":
             a["status"] = "expired"
         if not cq.get("id"):  # came through the serverless front, which already answered the tap
@@ -962,7 +962,7 @@ class Brain(Talk):
     def tick(self, force=False):
         did = {}
         for job, fn in (("kb", self.kb_refresh), ("heal", self.heal), ("watch", self.watch), ("agents", self.agent_check),
-                        ("plan", self.plan), ("report", self.report)):
+                        ("plan", self.plan), ("report", self.report), ("notion", self.notion_sync)):
             if force or self.due(job):
                 try:
                     did[job] = fn()

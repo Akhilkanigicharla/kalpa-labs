@@ -16,7 +16,10 @@ What goes in
             when GH_TOKEN is set.
 Anything that looks like a key or token is replaced with [redacted] before it is stored.
 
-Run:  kb_build.py OUT.sqlite [--repo DIR] [--no-prs]
+  issues    open GitHub issues.
+  money     checkout drop-off counts per item from Razorpay (PR 212), when the nightly run has the key: counts only.
+  links     the docs map (00-hq/tools/docs_map.py): which page links to which, so the brain can follow links.
+Run:  kb_build.py OUT.sqlite [--repo DIR] [--no-prs] [--dropoff dropoff.json] [--gzip]
 A GitHub workflow (brain-kb.yml) runs it every night and on every merge to main, and puts the gzipped file on the
 `brain-kb` branch; the brain downloads it from there (Knowledge.refresh in brain.py).
 """
@@ -118,7 +121,36 @@ def merged_prs(repo_name, token, pages=12):
     return out
 
 
-def build(out, repo, prs=True, repo_name="Akhilkanigicharla/kalpa-labs"):
+def open_issues(repo_name, token):
+    req = urllib.request.Request(f"https://api.github.com/repos/{repo_name}/issues?state=open&per_page=100",
+                                 headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json",
+                                          "User-Agent": "kalpa-brain-kb"})
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return [i for i in json.loads(r.read().decode()) if "pull_request" not in i]
+    except Exception as e:
+        print(f"issues: {type(e).__name__}", file=sys.stderr)
+        return []
+
+
+def doc_links(repo):
+    """Page-to-page links from the docs map (00-hq/tools/docs_map.py, A550), when it is in the repo."""
+    tools = os.path.join(repo, "00-hq", "tools")
+    if not os.path.exists(os.path.join(tools, "docs_map.py")):
+        return []
+    sys.path.insert(0, tools)
+    try:
+        import docs_map
+        pages = docs_map.build(repo)
+    except Exception as e:
+        print(f"docs map: {type(e).__name__} {e}", file=sys.stderr)
+        return []
+    finally:
+        sys.path.remove(tools)
+    return sorted({(src, dst) for src, info in pages.items() for dst in info["links"] if dst in pages and dst != src})
+
+
+def build(out, repo, prs=True, repo_name="Akhilkanigicharla/kalpa-labs", dropoff=None):
     if os.path.exists(out):
         os.remove(out)
     db = sqlite3.connect(out)
@@ -127,7 +159,7 @@ def build(out, repo, prs=True, repo_name="Akhilkanigicharla/kalpa-labs"):
     db.execute("CREATE TABLE meta (k TEXT PRIMARY KEY, v TEXT)")
     dates = git_dates(repo)
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
-    n = {"docs": 0, "pieces": 0, "tasks": 0, "products": 0, "prs": 0, "owner_queue": 0}
+    n = {"docs": 0, "pieces": 0, "tasks": 0, "products": 0, "prs": 0, "owner_queue": 0, "issues": 0, "money": 0, "links": 0}
     rows = []
     files = repo_files(repo)
     for f in files:
@@ -197,7 +229,28 @@ def build(out, repo, prs=True, repo_name="Akhilkanigicharla/kalpa-labs"):
             body = re.sub(r"<!--[\s\S]*?-->", "", body)
             rows.append((f"PR {num}: {title}", redact(body[:1200]), f"PR {num}", "pr", (merged or "")[:10]))
             n["prs"] += 1
+        for i in open_issues(repo_name, token):
+            rows.append((f"Issue {i['number']}: {i['title']}", redact((i.get("body") or "")[:1200]), f"Issue {i['number']}",
+                         "issue", (i.get("updated_at") or "")[:10]))
+            n["issues"] += 1
+    if dropoff and os.path.exists(dropoff):  # checkout drop-off counts (PR 212): counts per item only, never a buyer
+        try:
+            d = json.load(open(dropoff, encoding="utf-8"))
+            if d.get("ok"):
+                lines = [f"- {k}: opened checkout and left {v.get('created', 0)}, tried and failed {v.get('attempted', 0)}, "
+                         f"paid {v.get('paid', 0)}, refunded {v.get('refunded', 0)}" for k, v in (d.get("items") or {}).items()]
+                rows.append((f"Checkout drop-off, last {d.get('days', 30)} days (Razorpay orders, read {str(d.get('read_at', ''))[:16]})",
+                             "\n".join(lines) or "no orders", "Razorpay checkout drop-off", "money", str(d.get("read_at", today))[:10]))
+                n["money"] = len(lines)
+        except Exception as e:
+            print(f"drop-off: {type(e).__name__}", file=sys.stderr)
     db.executemany("INSERT INTO kb (title, body, src, kind, date) VALUES (?,?,?,?,?)", rows)
+    links = doc_links(repo)
+    db.execute("CREATE TABLE links (src TEXT, dst TEXT)")
+    db.executemany("INSERT INTO links VALUES (?,?)", links)
+    db.execute("CREATE INDEX links_src ON links(src)")
+    db.execute("CREATE INDEX links_dst ON links(dst)")
+    n["links"] = len(links)
     n["pieces"] = len(rows)
     head = ""
     try:
@@ -219,7 +272,8 @@ def main(argv):
         return 2
     out = argv[0]
     repo = argv[argv.index("--repo") + 1] if "--repo" in argv else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-    meta = build(out, repo, prs="--no-prs" not in argv)
+    dropoff = argv[argv.index("--dropoff") + 1] if "--dropoff" in argv else None
+    meta = build(out, repo, prs="--no-prs" not in argv, dropoff=dropoff)
     if "--gzip" in argv:
         with open(out, "rb") as f, gzip.open(out + ".gz", "wb", 9) as g:
             g.write(f.read())

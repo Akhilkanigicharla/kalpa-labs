@@ -10,7 +10,8 @@
   "every_min": {
     "heal": 15,
     "watch": 60,
-    "kb": 180
+    "kb": 180,
+    "notion": 15
   },
   "heal": {
     "rerun_allow": [
@@ -242,5 +243,11 @@
     "branch": "brain-kb",
     "file": "kb.sqlite.gz",
     "max_bytes": 60000000
+  },
+  "notion": {
+    "_why": "23 Dec 2026, Akhil: 'Use notion and other tools to help company brain'. The brain reads the wiki (pages the integration sees, newest edits first) into a private search file on the server, and writes only to its own 'Company brain' page under the wiki page: the daily plan, the day note and each Yes / Skip. tasks_db is the 'Kalpa tasks & PRs' table notion-sync keeps; its parent is the wiki page.",
+    "tasks_db": "43e13b417b7c81baa852d0fdfac266dd",
+    "pages_per_step": 25,
+    "search_pages": 3
   }
 }

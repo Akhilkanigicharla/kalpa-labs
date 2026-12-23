@@ -459,7 +459,7 @@ class SharedBotTests(unittest.TestCase):
 
 
 from test_models import MultiModelTests  # noqa: E402,F401  (brain v2 tests live in their own files; one command runs all)
-from test_knowledge import KnowledgeTests  # noqa: E402,F401
+from test_knowledge import KnowledgeTests, NotionTests  # noqa: E402,F401
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

@@ -81,6 +81,19 @@ queue, prices, merged PRs and standards above research, logs and agent drafts, a
 First build (23 Dec): about 9,800 pieces from 1,676 docs, 95 open CEO-queue items, 587 open agent tasks, 18 prices,
 plus the merged pull requests.
 
+## Notion, the docs map and other free tools (23 Dec 2026, Akhil: "Use notion and other tools to help company brain")
+- **Notion wiki (private):** with `NOTION_TOKEN` (the wiki's integration, already a GitHub secret for notion-sync; the deploy
+  copies it to the server), the brain reads the wiki's pages (newest edits first, only changed pages, 25 per step) into
+  a private search file on the server (`notion.sqlite`, never on GitHub: the repo is public). Answers then cite Notion pages
+  too. It writes only to its own page, **Company brain**, under the wiki page: the daily plan, the day note and each
+  Yes / Skip Akhil taps, so he can read them there. It creates that page once and can touch no other page or row
+  (`notion.py`, tested).
+- **Docs map (A550, PR 218):** the knowledge base stores which page links to which (`00-hq/tools/docs_map.py`); after the
+  best hits, the brain follows those links one hop and adds the linked page's best matching piece.
+- **GitHub:** merged PRs and open issues are in the knowledge base; open PRs, checks and runs are read live.
+- **Razorpay checkout drop-off (PR 212):** when the Razorpay key is a GitHub secret, the nightly build adds counts per item
+  (opened checkout and left / tried and failed / paid / refunded), never a buyer's details.
+
 ## Models: one route per job (23 Dec 2026, Akhil: "Use multi model company brain")
 Built on the agent team's evidence (`00-hq/agents/runner.py` ROUTES, the 23 Dec bake-off, `00-hq/research/agent-quality-2026-12-22.md`).
 | Job | Best first | Then | Why |
@@ -93,7 +106,7 @@ daily cap (`day_cap`, under its free quota, shared with the agents) and cools fo
 daily-limit 429). Every route ends on the local Qwen3-4B (no quota) once the A1 box exists, then plain rules.
 
 ## Files
-`brain.py` (service, standard library only) · `util.py` (time, redaction, HTTP) · `models.py` (model routes) · `knowledge.py` (knowledge base search) · `talk.py` (answers, knowledge download, plan check) · `config.json` (allowlists, schedule, limits, model chain) · `kb_build.py` (knowledge base) · `knowledge/owner-rules.md` · `test_brain.py` + `test_models.py` + `test_knowledge.py` (55 offline tests; `python3 test_brain.py` runs all) · `testkit.py` (fakes) · `serverless/` (Telegram Serverless front + 6 node tests) · `kalpa-brain.service` (systemd: own user, 150 MB cap, read-only system, token via `LoadCredential`) ·
+`brain.py` (service, standard library only) · `util.py` (time, redaction, HTTP) · `models.py` (model routes) · `knowledge.py` (knowledge base search) · `talk.py` (answers, knowledge download, plan check, Notion hooks) · `notion.py` (wiki reader, its own page) · `config.json` (allowlists, schedule, limits, model chain) · `kb_build.py` (knowledge base) · `knowledge/owner-rules.md` · `test_brain.py` + `test_models.py` + `test_knowledge.py` (62 offline tests with `test_notion.py`; `python3 test_brain.py` runs all) · `testkit.py` (fakes) · `serverless/` (Telegram Serverless front + 6 node tests) · `kalpa-brain.service` (systemd: own user, 150 MB cap, read-only system, token via `LoadCredential`) ·
 `install.sh` · `local_model.sh` · workflows `.github/workflows/brain.yml` and `brain-kb.yml`.
 
 ## Switch it on (Akhil)

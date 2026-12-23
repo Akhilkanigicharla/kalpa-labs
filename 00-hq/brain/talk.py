@@ -1,12 +1,50 @@
 """What Akhil hears from the brain besides the daily jobs: answers from live facts plus the knowledge base, the
 knowledge base download, and the second-model check on the daily plan. A mixin for Brain (brain.py)."""
-import json, re
+import json, os, re
 
 from knowledge import Knowledge
+from notion import Notion, NotionError
 from util import IST, URLISH, clean_line, first_json, now_utc, parse_ts, redact
 
 
 class Talk:
+    # ---------- Notion (Akhil 23 Dec: "Use notion and other tools to help company brain")
+    @property
+    def notion(self):
+        if not hasattr(self, "_notion"):
+            tok = self.env.get("NOTION_TOKEN", "")
+            self._notion = Notion(tok, self.cfg, self.st, dry=self.dry) if tok and self.cfg.get("notion") else None
+            self.kb.extra = [self.notion_db()]
+        return self._notion
+
+    def notion_db(self):
+        return self.env.get("BRAIN_NOTION_DB") or os.path.join(self.st.dir, "notion.sqlite")
+
+    def notion_sync(self):
+        """Reads changed wiki pages into the private search file (a few per step, so the bot never waits)."""
+        if not self.notion:
+            return "off"
+        return f"{self.notion.index_step(self.notion_db())} pages read"
+
+    def say_logged(self, text, heading):
+        """Sends to Akhil's chat and writes the same note on the brain's own Notion page."""
+        sent = self.say(text)
+        if self.notion:
+            try:
+                self.notion.append(heading, text)
+            except (NotionError, KeyError) as e:
+                self.st.log("error", what="notion", why=str(e)[:160])
+        return sent
+
+    def decided(self, a, note):
+        """Akhil's Yes / Skip on a card goes on the brain's Notion page as a decision; returns the note unchanged."""
+        if self.notion:
+            try:
+                self.notion.append("Decision", f"{a['kind']} {a['target']}: {note}")
+            except (NotionError, KeyError) as e:
+                self.st.log("error", what="notion", why=str(e)[:160])
+        return note
+
     def live_facts(self):
         """What is true right now, from the brain's own checks (not from the knowledge base)."""
         waiting = [f"{a['kind']} {a['target']}" for a in self.st.d["approvals"].values()
@@ -27,6 +65,7 @@ class Talk:
             return None
         self.st.bump("asks")
         q = question.strip()[:800]
+        self.notion  # noqa: B018  (first use sets the private Notion index as a second search file)
         pending = bool(Knowledge.PENDING.search(q))
         hits = self.kb.search(q, k=14 if pending else 10, kinds=("owner-queue",) if pending else None)
         host = lambda t: URLISH.sub("[link]", t)  # no links in or out: a link in a doc or an answer is never vouched for

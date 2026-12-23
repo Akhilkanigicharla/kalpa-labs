@@ -1,5 +1,6 @@
 """Tests for the map-story skill. Run: python3 08-microapps/map-story/tests/test_map_story.py"""
 import json
+import math
 import os
 import re
 import shutil
@@ -185,6 +186,42 @@ class Render(unittest.TestCase):
                            capture_output=True, text=True, env=env, timeout=600)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertTrue(os.path.exists(os.path.join(self.tmp, "nogif.gif")))
+
+
+class TravelModes(unittest.TestCase):
+    """Vehicle icons and a distance counter (ideas from TripTrail and Map My Trip, MIT; no code copied)."""
+
+    def story(self, **route):
+        r = {"from": "Hyderabad", "to": "Delhi", "at": 0.2, "dur": 2, **route}
+        return {"aspect": "9:16", "scenes": [{"duration": 3, "view": {"fit": ["India"]}, "routes": [r]}]}
+
+    def test_checks(self):
+        s, _ = normalise(self.story(mode="plane", distance={"unit": "km", "total": 1250}), WORLD)
+        self.assertEqual(s["scenes"][0]["_routes"][0]["_distance"], {"unit": "km", "total": 1250})
+        with self.assertRaises(StoryError) as e:
+            normalise(self.story(mode="rocket", distance={"unit": "furlong", "total": -1}), WORLD)
+        self.assertIn("mode must be one of plane, train, car, bus, boat", str(e.exception))
+        self.assertIn("distance must be", str(e.exception))
+
+    def test_distance_and_heading(self):
+        from mapstory.scene import SceneRenderer
+        s, _ = normalise(self.story(mode="plane", distance="km"), WORLD)
+        sc = s["scenes"][0]
+        r = SceneRenderer(WORLD, s, sc, 0, 270, 480)
+        route = sc["_routes"][0]
+        cam = r.cam(3.0)
+        drawn, ang, km, total, p = r._head(cam, route, 3.0)
+        self.assertEqual(p, 1.0)
+        self.assertAlmostEqual(km, total)
+        # Hyderabad to Delhi is about 1,250 km in a straight line (great circle); allow for city-centre points
+        self.assertTrue(1180 < total < 1330, total)
+        # Delhi is north of Hyderabad, so the plane points up the screen (negative y)
+        self.assertLess(math.sin(ang), -0.8)
+        self.assertIsNone(r._head(cam, route, 0.1))  # not started yet
+        for mode in ("plane", "train", "car", "bus", "boat"):
+            route["mode"] = mode
+            for t in (0.5, 1.4, 2.6):
+                self.assertEqual(r.frame(t).size, (270, 480))
 
 
 class Sizes(unittest.TestCase):

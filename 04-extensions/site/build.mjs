@@ -10,12 +10,14 @@ const dist = path.join(here, "_dist");
 const release = process.argv.includes("--release");
 const email = process.env.CONTACT_EMAIL || "";
 if (release && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) throw new Error("Set the CONTACT_EMAIL repository variable before publishing the privacy policy");
-const updated = process.env.POLICY_UPDATED || "18 October 2026";
+const updated = process.env.POLICY_UPDATED || "18 October 2026";   // the terms page; the privacy pages carry their own date (23 Dec 2026 rewrite)
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(path.join(dist, "vendor/fonts"), { recursive: true });
 fs.copyFileSync(path.join(root, "00-hq/design/tokens.css"), path.join(dist, "vendor/tokens.css"));
 for (const f of ["tap.css", "tap.js"]) fs.copyFileSync(path.join(root, "00-hq/design", f), path.join(dist, "vendor", f)); // Kalpa tap feedback
+// Kalpa UI type + spacing system (00-hq/design/kui, 23 Dec 2026): IBM Plex Sans for every heading and text, loaded after site.css
+fs.cpSync(path.join(root, "00-hq/design/kui"), path.join(dist, "vendor/kui"), { recursive: true, filter: (s) => !/\.(mjs|md|py|js)$/.test(s) });
 for (const f of ["anek-latin-latin-600-normal.woff", "anek-latin-latin-700-normal.woff", "rozha-one-latin-400-normal.woff"]) fs.copyFileSync(path.join(root, "00-hq/design/fonts", f), path.join(dist, "vendor/fonts", f));
 fs.cpSync(path.join(here, "..", "src/public/icon"), path.join(dist, "icon"), { recursive: true });
 // The home page shows the real popup, cut from the store screenshot store/screenshot-1-save-{light,dark}.png (x 866-1224, y 42-734)
@@ -27,14 +29,15 @@ for (const f of ["uninstall.html", "uninstall.js", "uninstall-i18n.js"]) fs.copy
 
 const pages = { index: "Home", privacy: "Privacy", terms: "Terms & refunds" };
 // pages built the same way but not in the top bar (linked from the home page and footer)
-const extra = { "switch-onetab": "From OneTab", "switch-session-buddy": "From Session Buddy", "privacy-ro": "Confidențialitate (română)" };
+const extra = { compare: "Compare", "switch-onetab": "From OneTab", "switch-session-buddy": "From Session Buddy", "privacy-ro": "Confidențialitate (română)" };
 // SEO (00-hq/design/SEO-CHECKS.md). GitHub Pages project URL; override with SITE_URL when a custom domain is set.
-const SITE = (process.env.SITE_URL || "https://akhilkanigicharla.github.io/kalpa-labs").replace(/\/$/, "");
+const SITE = (process.env.SITE_URL || "https://kalpalabs.dpdns.org/tab-lifeboat").replace(/\/$/, "");
 const urlOf = (p) => (p === "index" ? `${SITE}/` : `${SITE}/${p}`);
 const SEO = {
   index: { title: null, desc: "A Chrome extension that saves all your tabs and groups in one click and keeps automatic snapshots, so a crash or update never wipes them." },
-  privacy: { title: "Privacy policy · Tab Lifeboat Chrome extension", desc: "What Tab Lifeboat stores (only on your computer), what it never collects, and how to delete your data. Plain words, India DPDP Act." },
-  "privacy-ro": { title: "Politica de confidențialitate · extensia Chrome Tab Lifeboat", desc: "Ce păstrează Tab Lifeboat (doar pe calculatorul tău), ce nu colectează niciodată și cum îți ștergi datele. Pe înțelesul tuturor, GDPR." },
+  privacy: { title: "Privacy policy · Tab Lifeboat Chrome extension", desc: "Your saved tabs stay in your browser. What can leave your computer and only when you choose, who handles it, your rights, and how to delete it." },
+  "privacy-ro": { title: "Politica de confidențialitate · extensia Chrome Tab Lifeboat", desc: "Filele salvate rămân în browserul tău. Ce poate pleca de pe calculator doar când alegi tu, cine lucrează cu datele, drepturile tale și ștergerea lor." },
+  compare: { title: null, desc: "Tab Lifeboat, OneTab, Session Buddy and Tab Session Manager side by side: auto-save, tab groups, sharing, storage and price, with sources." },
   "switch-onetab": { title: null, desc: "Move your saved OneTab lists into Tab Lifeboat in two minutes: export from OneTab, paste or choose the file, import. Nothing is uploaded." },
   "switch-session-buddy": { title: null, desc: "Move your Session Buddy collections into Tab Lifeboat: export as JSON from Session Buddy, choose the file, import. Nothing is uploaded." },
   terms: { title: "Terms and refunds · Tab Lifeboat Chrome extension", desc: "The terms for using Tab Lifeboat, what the free and Pro plans include, and how refunds work. Made by Kalpa Labs, Hyderabad." },
@@ -63,11 +66,12 @@ function seoHead(p, title) {
 const navLinks = { privacy: "Privacy", terms: "Terms" };
 const nav = (cur) => `<header class="top"><div class="wrap bar"><a class="brand" href="index.html"${cur === "index" ? ' aria-current="page"' : ""}><img src="icon/128.png" alt="" width="32" height="32">Tab Lifeboat</a>
 <nav class="links" aria-label="Site">${Object.entries(navLinks).map(([p, label]) => `<a href="${p}.html"${p === cur ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav></div></header>`;
-const footLinks = [["privacy.html", "Privacy"], ["terms.html", "Terms &amp; refunds"], ["switch-onetab.html", "From OneTab"], ["switch-session-buddy.html", "From Session Buddy"], [`mailto:${email || "{{CONTACT_EMAIL}}"}`, "Contact"]];
+const footLinks = [["privacy.html", "Privacy"], ["terms.html", "Terms &amp; refunds"], ["switch-onetab.html", "From OneTab"], ["switch-session-buddy.html", "From Session Buddy"], ["compare.html", "Compare"], [`mailto:${email || "{{CONTACT_EMAIL}}"}`, "Contact"]];
 const footer = `<footer class="foot"><div class="wrap">
 <p class="foot-brand"><img src="icon/128.png" alt="" width="24" height="24"><span><b>Tab Lifeboat</b> is made by Kalpa Labs, Hyderabad, India.</span></p>
 <ul class="foot-links">${footLinks.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul>
-</div></footer>`;
+<p class="foot-copy">© ${new Date().getUTCFullYear()} Kalpa Labs · <a href="https://kalpalabs.dpdns.org/terms">Kalpa Labs terms</a></p>
+</div></footer>`;   // launch20 rows 2 and 16 (22 Dec 2026)
 for (const p of [...Object.keys(pages), ...Object.keys(extra)]) {
   const html = fs.readFileSync(path.join(here, `${p}.html`), "utf8").replace(/\{\{NAV:([\w-]+)\}\}/, (_, c) => nav(c)).replace("{{FOOTER}}", footer)
     .replaceAll("{{UPDATED}}", updated).replaceAll("{{CONTACT_EMAIL}}", email || "{{CONTACT_EMAIL}}");

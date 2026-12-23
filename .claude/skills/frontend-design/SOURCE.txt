@@ -1,0 +1,1 @@
+anthropics/skills 719bc4d770751e89b8937629f83a2f87bcdef070 (skills/frontend-design: SKILL.md + LICENSE.txt copied unmodified on 2026-12-23, A546). Apache-2.0 (LICENSE.txt in the skill folder; the repo itself has per-skill licences). #5 in AIwithchan's "top five Claude skills" reel; 1.3M installs on the skills.sh all-time board on 23 Dec 2026.

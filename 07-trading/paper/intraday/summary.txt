@@ -1,10 +1,11 @@
-Kalpa b7 · 5-min intraday · PAPER · 2026-12-21 · Rs 5,000 per strategy
-Today: 3 trades
-  orb     short in 10:20 @ 291.84 out 15:15 @ 291.85 (eod) net Rs -5.39
-  vwap    short in 09:50 @ 292.33 out 15:15 @ 291.85 (eod) net Rs +2.94
-  rsi_mr  long  in 09:35 @ 292.47 out 15:15 @ 291.73 (eod) net Rs -17.80
-Running total since 2026-11-13 (22 sessions):
-  orb      31 trades, win 35%, before costs Rs -103, costs Rs 161, NET Rs -264
-  vwap     19 trades, win 26%, before costs Rs -86, costs Rs 98, NET Rs -185
-  rsi_mr   27 trades, win 37%, before costs Rs -45, costs Rs 139, NET Rs -184
+Kalpa b7 · 5-min intraday · PAPER · 2026-12-22 · Rs 5,000 per strategy
+Today: 4 trades
+  orb     short in 09:45 @ 290.34 out 15:15 @ 290.73 (eod) net Rs -11.81
+  vwap    short in 11:05 @ 290.54 out 15:15 @ 290.73 (eod) net Rs -8.42
+  rsi_mr  long  in 09:35 @ 290.76 out 12:35 @ 288.89 (stop) net Rs -37.02
+  rsi_mr  long  in 12:45 @ 288.86 out 14:40 @ 290.47 (target) net Rs +22.25
+Running total since 2026-11-13 (23 sessions):
+  orb      32 trades, win 34%, before costs Rs -110, costs Rs 166, NET Rs -276
+  vwap     20 trades, win 25%, before costs Rs -90, costs Rs 104, NET Rs -193
+  rsi_mr   29 trades, win 38%, before costs Rs -49, costs Rs 150, NET Rs -199
 All 3 were REJECTED on Aug-Nov 2026 data (they lose after costs). Paper only, to collect evidence. Not advice.

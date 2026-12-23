@@ -13,6 +13,9 @@ Standard library only.
 """
 import json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import draft_checks  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PRICE_FILES = ["00-hq/agents/company-facts.md", "01-botbhai/docs/sales/prices.json", "03-kits/shop/shop.json", "06-finops/README.md"]
 
@@ -73,6 +76,7 @@ def check(draft, context="", root=ROOT, allowed=None, kind=""):
         m = re.search(PLACEHOLDER, line, re.I)
         if m:
             issues.append(f"unfinished placeholder \"{m.group(0)[:30]}\"")
+    issues += draft_checks.check(draft, context, kind)  # 23 Dec 2026: leaked working + trust claims (DeepSeek Harness skills)
     seen, out = set(), []
     for i in issues:  # one line per distinct issue, at most 8
         if i not in seen:
@@ -107,7 +111,12 @@ def scan(root=ROOT):
         ctx = read_context(t.get("read"), root, MAX_CONTEXT_CAP) + "\n" + t.get("title", "") + "\n" + t.get("details", "")
         body = open(os.path.join(kdir, f), encoding="utf-8").read()
         body = body.split("\n", 3)[-1] if body.startswith("# ") else body  # skip the runner's header lines
-        rows.append({"id": tid, "owner": t.get("owner", "?"), "status": t.get("status", "?"), "issues": check(body, ctx, root)})
+        if t.get("status") == "rejected":   # dropped drafts are not used anywhere (22 Dec 2026: they still counted as problems)
+            continue
+        issues = check(body, ctx, root)
+        if t.get("world") == "b7":   # market prices in Trading Lab research are data, not sale prices (b7 is never sold)
+            issues = [i for i in issues if not i.startswith("price ")]
+        rows.append({"id": tid, "owner": t.get("owner", "?"), "status": t.get("status", "?"), "issues": issues})
     return rows
 
 

@@ -1,0 +1,84 @@
+event file missing: payrolls by rule only
+DATA 2009-01-01 20:31:00 2026-12-11 20:07:00
+LABELS 3554 taken 0.183
+FEAT hour {'taken': 13.636, 'skipped': 11.402}
+FEAT dow {'taken': 1.978, 'skipped': 2.176}
+FEAT fam_h1 {'taken': 0.391, 'skipped': 0.729}
+FEAT fam_h4 {'taken': 0.163, 'skipped': 0.135}
+FEAT fam_d1 {'taken': 0.445, 'skipped': 0.136}
+FEAT atr_h1_pct {'taken': 0.332, 'skipped': 0.382}
+FEAT atr_d1_pct {'taken': 1.939, 'skipped': 1.967}
+FEAT gap_atr {'taken': 1.561, 'skipped': 0.952}
+FEAT trend_h1 {'taken': 1.0, 'skipped': 0.999}
+FEAT trend_d1 {'taken': 0.47, 'skipped': 0.552}
+FEAT mom4h {'taken': 1.918, 'skipped': 1.55}
+FEAT mom24h {'taken': 0.557, 'skipped': 0.902}
+FEAT dayrange_atr {'taken': 0.691, 'skipped': 0.725}
+FEAT mins_since_last {'taken': 6323.995, 'skipped': 1282.749}
+TREE
+|--- mins_since_last <= 1310.50
+|   |--- atr_h1_pct <= 0.22
+|   |   |--- gap_atr <= 0.71
+|   |   |   |--- class: False
+|   |   |--- gap_atr >  0.71
+|   |   |   |--- class: True
+|   |--- atr_h1_pct >  0.22
+|   |   |--- gap_atr <= 1.25
+|   |   |   |--- class: False
+|   |   |--- gap_atr >  1.25
+|   |   |   |--- class: False
+|--- mins_since_last >  1310.50
+|   |--- mom4h <= 1.08
+|   |   |--- mom24h <= 0.72
+|   |   |   |--- class: True
+|   |   |--- mom24h >  0.72
+|   |   |   |--- class: False
+|   |--- mom4h >  1.08
+|   |   |--- gap_atr <= 0.90
+|   |   |   |--- class: True
+|   |   |--- gap_atr >  0.90
+|   |   |   |--- class: True
+
+LOGIT {'hour': 0.248, 'dow': 0.145, 'fam_h1': -0.111, 'fam_h4': 0.03, 'fam_d1': 0.106, 'atr_h1_pct': 0.128, 'atr_d1_pct': -0.059, 'gap_atr': 0.697, 'trend_h1': 0.15, 'trend_d1': 0.003, 'mom4h': 0.24, 'mom24h': -1.071, 'dayrange_atr': 0.135, 'mins_since_last': 1.198}
+FILTER tree {'threshold': 0.5057, 'holdout_precision': 0.556, 'holdout_recall': 0.811, 'base_precision_holdout': 0.182}
+FILTER tree live {'trades': 1111, 'per_week': 10.0, 'win': 0.564, 'long': 0.613, 'hold_h_mean': 1.14, 'hold_min_median': 10.0, 'move_pf': 2.01, 'move_pf_double_cost': 1.857, 'avg_move_pct': 0.0474, 'r': 0.095}
+FILTER tree OOS {'trades': 12586, 'per_week': 15.4, 'win': 0.434, 'long': 0.575, 'hold_h_mean': 1.28, 'hold_min_median': 10.0, 'move_pf': 1.101, 'move_pf_double_cost': 0.906, 'avg_move_pct': 0.0082, 'r': 0.016}
+FYEAR tree 2009 597 0.541 1.3 1.052
+FYEAR tree 2010 842 0.476 1.412 1.12
+FYEAR tree 2011 882 0.431 1.569 1.253
+FYEAR tree 2012 818 0.468 1.218 1.036
+FYEAR tree 2013 625 0.554 1.604 1.357
+FYEAR tree 2014 793 0.491 1.339 1.084
+FYEAR tree 2015 759 0.462 1.172 0.895
+FYEAR tree 2016 614 0.425 1.034 0.811
+FYEAR tree 2017 1095 0.383 0.939 0.708
+FYEAR tree 2018 1039 0.366 0.958 0.746
+FYEAR tree 2019 896 0.408 1.166 0.933
+FYEAR tree 2020 635 0.398 1.028 0.876
+FYEAR tree 2021 737 0.398 0.756 0.646
+FYEAR tree 2022 741 0.439 0.926 0.792
+FYEAR tree 2023 920 0.365 0.779 0.667
+FYEAR tree 2024 593 0.425 1.166 1.031
+FILTER logistic {'threshold': 0.5129, 'holdout_precision': 0.479, 'holdout_recall': 0.846, 'base_precision_holdout': 0.182}
+FILTER logistic live {'trades': 1037, 'per_week': 9.3, 'win': 0.592, 'long': 0.547, 'hold_h_mean': 0.98, 'hold_min_median': 9.0, 'move_pf': 1.992, 'move_pf_double_cost': 1.855, 'avg_move_pct': 0.0497, 'r': 0.099}
+FILTER logistic OOS {'trades': 9505, 'per_week': 11.6, 'win': 0.468, 'long': 0.544, 'hold_h_mean': 1.02, 'hold_min_median': 9.0, 'move_pf': 1.215, 'move_pf_double_cost': 1.009, 'avg_move_pct': 0.015, 'r': 0.03}
+FYEAR logistic 2009 534 0.56 1.368 1.103
+FYEAR logistic 2010 677 0.505 1.498 1.196
+FYEAR logistic 2011 594 0.492 2.082 1.671
+FYEAR logistic 2012 607 0.527 1.658 1.413
+FYEAR logistic 2013 560 0.577 1.648 1.4
+FYEAR logistic 2014 653 0.484 1.285 1.044
+FYEAR logistic 2015 634 0.489 1.117 0.872
+FYEAR logistic 2016 547 0.45 1.017 0.811
+FYEAR logistic 2017 631 0.39 0.902 0.698
+FYEAR logistic 2018 598 0.381 1.03 0.803
+FYEAR logistic 2019 592 0.449 1.379 1.116
+FYEAR logistic 2020 524 0.464 1.191 1.025
+FYEAR logistic 2021 593 0.427 0.833 0.718
+FYEAR logistic 2022 599 0.432 0.792 0.674
+FYEAR logistic 2023 655 0.402 1.007 0.86
+FYEAR logistic 2024 507 0.471 1.348 1.2
+UNFILTERED {'live': {'trades': 3554, 'per_week': 31.9, 'win': 0.518, 'long': 0.61, 'hold_h_mean': 1.06, 'hold_min_median': 11.0, 'move_pf': 1.482, 'move_pf_double_cost': 1.37, 'avg_move_pct': 0.0268, 'r': 0.054}, 'oos': {'trades': 23651, 'per_week': 28.9, 'win': 0.428, 'long': 0.577, 'hold_h_mean': 1.33, 'hold_min_median': 11.0, 'move_pf': 1.048, 'move_pf_double_cost': 0.864, 'avg_move_pct': 0.0044, 'r': 0.009}}
+EXITS {'pairs': 649, 'our_win': 0.663, 'gr_win': 0.789, 'both_win': 0.593, 'gr_win_we_lose': 0.196, 'we_win_gr_loses': 0.069, 'our_avg_move': 3.191, 'gr_avg_move': 3.524, 'our_median_hold_min': 8.0}
+/home/runner/work/kalpa-labs/kalpa-labs/07-trading/research/gr_learn.py:131: UserWarning: obj.round has no effect with datetime, timedelta, or period dtypes. Use obj.dt.round(...) instead.
+  full.round(5).to_csv(out / "gr-learn-trades.csv", index=False)

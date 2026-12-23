@@ -277,6 +277,7 @@ class WorkerTests(unittest.TestCase):
         b = FakeBlobs()
         self.assertTrue(worker.skill_upload(b, log=QUIET))
         self.assertTrue(b.files["skill:zip"][1].startswith("map-story-v"))
+        self.assertTrue(b.files["chart:zip"][1].startswith("chart-story-v"))  # Chart Story, sold since 22 Dec 2026
         self.assertFalse(worker.skill_upload(b, log=QUIET))
 
     def test_main_without_netlify_secrets_does_nothing(self):
@@ -353,6 +354,7 @@ class BlobsBridgeTests(unittest.TestCase):
         self.assertEqual(o["state"], "ready", o.get("last_error"))
         self.assertIsNotNone(b.meta("video:pay_FULL01"))
         self.assertTrue(b.meta("skill:zip")["name"].startswith("map-story-v"))
+        self.assertTrue(b.meta("chart:zip")["name"].startswith("chart-story-v"))
 
 
 if __name__ == "__main__":

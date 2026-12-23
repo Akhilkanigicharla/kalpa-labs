@@ -97,6 +97,21 @@ v1.7 replay, 2016 to 11 Dec 2026 (the end of the public OANDA data): 14,828 trad
 - Test "skip Donchian H1 and Pullback M15 entries when gold is wild" as a new pre-registered trial with a held-out period (the cells were found on all the data, so the same data cannot confirm them).
 - Write a retirement rule for running setups (mistake 15), e.g. switch a setup off after N demo trades below its replay's lower band; EMT M5 would be its first case.
 
+## 5. Re-check on v1.8 (22 Dec 2026, Akhil re-sent the screenshot)
+
+Asked 22 Dec 2026 14:02 IST ("go through them add to whole kalpalabs"). The demo switched from v1.7 to v1.8 today on Akhil's "Switch to v1.8" (07:40 UTC). v1.8 = v1.7 with EMT M5 off (`inp_W_EMT=0.0` in `ea/phase5/presets/Demo_v18_noemt_10K.set`, A500); every other input is the same, so the rows in section 3 that rest on presets, gates and rails hold unchanged. No search, no new trial; the bot is unchanged.
+
+What v1.8 changes in the 20 rows:
+- **15 Sunk cost:** EMT M5 is the first running setup retired on the data (loss audit: 78.5% wins but +$6.46 a win vs -$32.74 a loss, profit factor 0.72, 0.50 at double costs; `research/validation/loss-audit-2026-12-19.md`). Still no written rule for the next one (question below stands).
+- **17 Regime blindness:** the setup that lost in every volatility and trend cell (D4) is gone. Still open: wild gold hurts Donchian H1 (523 trades, -0.205R) and Pullback M15 (1,001, -0.057R).
+- **19 All-in on one:** EMT's -5.1% share of profit is gone; the same-side share of multi-trade days (57%) was measured on v1.7 and is not re-run.
+- **8 Ignoring costs:** v1.8 replay on a fixed $10K: +$14,504, profit factor 1.17, 1.11 at double costs, worst drawdown $2,987, 13,348 trades (v1.7: +$13,484, 1.15 / 1.08, $3,018); preset header, from the A500 replay. Swap is still not in the replay.
+- **12 Confirmation bias:** the daily demo check moves to a v1.8 yardstick in PR 152 (open).
+- **3 Look-ahead bias:** gap closed. New test `test_v17_v18_lower_signals_with_trend_have_no_look_ahead` builds all four stacking setups the way the replay does (H4 trend filter included, so Pullback M15/M5 too) and checks 40 cut points: entries and closed exits before each cut never change when later bars arrive. A planted one-H4-bar look-ahead in the pullback trend lookup makes it fail, so the test can see the bug it guards against.
+- **Rails:** `tests/test_quant_mistakes_rails.py` already reads the v1.8 preset (13 presets, 15 passed on 22 Dec).
+
+Still partly (unchanged from section 3): 2 (no pause after a loss, on purpose, A347), 5 (stacking can add to a loser; it paid in D1), 16 (ML gate has no out-of-sample score of its own), 20 (2% open-risk cap fits the $250 E8 day line only with the 1.25x slip allowance).
+
 ## Sources (read 19 Dec 2026)
 - Reel 1: https://www.instagram.com/reel/Dg9wygZv3H7/ (logged out). Reel 2: Akhil's screenshot (Facebook, QuantFinance AI).
 - MetaQuotes, Reverse Engineering of Strategy Using AI: https://www.metatrader5.com/en/terminal/help/practical_examples/strategy_reverse_engineering

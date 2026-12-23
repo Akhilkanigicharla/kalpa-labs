@@ -10,7 +10,7 @@
   var store = { get: function () { try { return sessionStorage.getItem(KEY) || ""; } catch (e) { return ""; } },
                 set: function (v) { try { v ? sessionStorage.setItem(KEY, v) : sessionStorage.removeItem(KEY); } catch (e) {} },
                 lang: function (v) { try { if (v) localStorage.setItem("kalpa.admin.lang", v); return localStorage.getItem("kalpa.admin.lang") || "en"; } catch (e) { return v || "en"; } } };
-  var S = { key: store.get(), data: null, armed: null, busy: false, lang: store.lang() };
+  var S = { key: store.get(), data: null, armed: null, busy: false, lang: store.lang(), q: "" };
 
   // Words from K307 (free-model draft, checked by Claude 9 Dec 2026).
   var T = {
@@ -19,13 +19,15 @@
       ro: "Read-only. Opening this was written to the audit log.", last: "Last message", rem: "Reminders this week", err: "Errors today",
       pause: "Pause bot", resume: "Turn bot on", again: "Tap again to pause", view: "Support view", none: "No salons yet", never: "never",
       ok: "OK", errors: "Errors", quiet: "Quiet 3+ days", paused: "Paused", nomsg: "No messages yet.", lang: "తెలుగు",
-      k_salons: "salons", k_err: "with errors", k_paused: "paused" },
+      k_salons: "salons", k_err: "with errors", k_paused: "paused",
+      find: "Find a salon", findph: "Type a name", joined: "Joined", bill: "Last bill", nobill: "No bill yet", due: "due", paid: "paid", nomatch: "No salon with that name" },
     te: { title: "సలూన్లు", open: "అడ్మిన్ తెరవండి", openbtn: "తెరవండి", list: "ఆరోగ్యం", demo: "నమూనా సలూన్లతో డెమో చూడండి", back: "సలూన్లకు తిరిగి",
       keyhelp: "మీ Kalpa అడ్మిన్ కీ (Netlifyలో పెట్టిన BILLING_ADMIN_KEY) ఇక్కడ పెట్టండి. ఈ ట్యాబ్ మూసేస్తే ఇది మరిచిపోతుంది.",
       ro: "చదవడానికి మాత్రమే. ఇది తెరిచినట్లు ఆడిట్ లాగ్‌లో రాశాం.", last: "చివరి సందేశం", rem: "ఈ వారం రిమైండర్లు", err: "ఈ రోజు తప్పులు",
       pause: "బాట్‌ను నిలిపివేయండి", resume: "బాట్ ఆన్ చేయండి", again: "బాట్ నిలిపివేయాలా? మళ్ళీ నొక్కండి", view: "సపోర్ట్ వ్యూ", none: "ఇంకా సలూన్లు లేవు", never: "ఎప్పుడూ లేదు",
       ok: "బాగుంది", errors: "తప్పులు", quiet: "3+ రోజులు నిశ్శబ్దం", paused: "ఆపేశారు", nomsg: "ఇంకా సందేశాలు లేవు.", lang: "English",
-      k_salons: "సలూన్లు", k_err: "తప్పులతో", k_paused: "ఆపేశారు" }
+      k_salons: "సలూన్లు", k_err: "తప్పులతో", k_paused: "ఆపేశారు",
+      find: "సలూన్ వెతకండి", findph: "పేరు టైప్ చేయండి", joined: "చేరిన రోజు", bill: "చివరి బిల్లు", nobill: "ఇంకా బిల్లు లేదు", due: "బాకీ", paid: "చెల్లించారు", nomatch: "ఆ పేరుతో సలూన్ లేదు" }
   };
   function t(k) { return (T[S.lang] || T.en)[k] || T.en[k]; }
 
@@ -40,6 +42,11 @@
     var m = Math.max(0, Math.round((Date.now() - Date.parse(iso)) / 60000));
     return m < 60 ? m + " min" : m < 2880 ? Math.round(m / 60) + " h" : Math.round(m / 1440) + " d";
   }
+  // Admin page reel (23 Dec 2026): the day a salon joined, in IST, and its newest bill.
+  function day(iso) { var d = iso ? new Date(iso) : null; return d && !isNaN(d) ? d.toLocaleDateString(S.lang === "te" ? "te-IN" : "en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" }) : "—"; }
+  function billText(b) { return b ? "₹" + Number(b.rupees || 0).toLocaleString("en-IN") + (b.period ? " · " + b.period : "") + " · " + t(b.status === "paid" ? "paid" : "due") : t("nobill"); }
+  // Search: lower-case, accents and spaces ignored, so "glow studio" finds "Glow  Studio" and Telugu names match as typed.
+  function norm(x) { return String(x || "").normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim(); }
   function toast(m) { var x = $("toast"); x.textContent = m; x.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { x.hidden = true; }, 4200); }
 
   function call(method, body) {
@@ -60,7 +67,7 @@
   function render() {
     document.documentElement.lang = S.lang === "te" ? "te" : "en";
     document.querySelectorAll("[data-t]").forEach(function (n) { n.textContent = t(n.getAttribute("data-t")); });
-    $("lang").textContent = t("lang"); $("lang").setAttribute("lang", S.lang === "te" ? "en" : "te");
+    $("lang").textContent = t("lang"); $("lang").setAttribute("lang", S.lang === "te" ? "en" : "te"); $("q").placeholder = t("findph");
     if (!S.data) return;
     var cs = S.data.clients || [], list = $("salons");
     var kp = $("kpis"); kp.textContent = "";
@@ -68,7 +75,9 @@
       .forEach(function (k) { kp.appendChild(el("div", { class: "kpi" }, [el("b", { text: String(k[0]) }), el("span", { text: k[1] })])); });
     list.textContent = ""; list.setAttribute("aria-busy", "false");
     if (!cs.length) { list.appendChild(el("li", { class: "empty", text: t("none") })); return; }
-    cs.forEach(function (c) {
+    var q = norm(S.q), shown = q ? cs.filter(function (c) { return norm(c.name).indexOf(q) !== -1; }) : cs;
+    if (!shown.length) { list.appendChild(el("li", { class: "empty", text: t("nomatch") })); return; }
+    shown.forEach(function (c) {
       var armed = S.armed === c.id;
       var toggle = el("button", { type: "button", class: c.active ? "btn danger" : "btn ok", "data-id": c.id, onclick: function () { flip(c); } }, [c.active ? (armed ? t("again") : t("pause")) : t("resume")]);
       list.appendChild(el("li", { class: "inv salon " + c.health }, [
@@ -76,7 +85,9 @@
         el("dl", { class: "stats" }, [
           el("div", {}, [el("dt", { text: t("last") }), el("dd", { text: ago(c.last_message_at) })]),
           el("div", {}, [el("dt", { text: t("rem") }), el("dd", { text: String(c.reminders_week) })]),
-          el("div", {}, [el("dt", { text: t("err") }), el("dd", { text: String(c.errors_today) })])]),
+          el("div", {}, [el("dt", { text: t("err") }), el("dd", { text: String(c.errors_today) })]),
+          el("div", {}, [el("dt", { text: t("joined") }), el("dd", { text: day(c.joined_at) })]),
+          el("div", { class: "wide" }, [el("dt", { text: t("bill") }), el("dd", { class: c.last_bill && c.last_bill.status === "due" ? "due" : null, text: billText(c.last_bill) })])]),
         el("div", { class: "acts" }, [toggle, el("button", { type: "button", class: "btn ghost", onclick: function () { view(c); } }, [t("view")])])
       ]));
     });
@@ -106,6 +117,7 @@
   }
 
   $("close").addEventListener("click", function () { $("view").hidden = true; $("main").hidden = false; });
+  $("q").addEventListener("input", function () { S.q = $("q").value.slice(0, 80); render(); });
   $("lang").addEventListener("click", function () { S.lang = store.lang(S.lang === "te" ? "en" : "te"); render(); });
   $("signin-form").addEventListener("submit", function (e) {
     e.preventDefault(); var v = $("key").value.trim();
@@ -115,9 +127,9 @@
 
   var Demo = { // sample salons, worst cases included (long Telugu name with emoji, errors, paused, no messages)
     clients: [
-      { id: "d1", name: "శ్రీ లక్ష్మి 💇 Beauty Parlour & Spa, Dilsukhnagar Main Road Branch", niche: "salon", active: true, health: "errors", last_message_at: new Date(Date.now() - 5 * 60000).toISOString(), reminders_week: 128, errors_today: 3 },
-      { id: "d2", name: "Glow Studio", niche: "salon", active: true, health: "ok", last_message_at: new Date(Date.now() - 2 * 3600e3).toISOString(), reminders_week: 14, errors_today: 0 },
-      { id: "d3", name: "Old Gym", niche: "gym", active: false, health: "paused", last_message_at: null, reminders_week: 0, errors_today: 0 }],
+      { id: "d1", name: "శ్రీ లక్ష్మి 💇 Beauty Parlour & Spa, Dilsukhnagar Main Road Branch", niche: "salon", active: true, health: "errors", last_message_at: new Date(Date.now() - 5 * 60000).toISOString(), reminders_week: 128, errors_today: 3, joined_at: "2026-11-02T04:30:00Z", last_bill: { period: "Dec 2026", rupees: 1499, status: "due" } },
+      { id: "d2", name: "Glow Studio", niche: "salon", active: true, health: "ok", last_message_at: new Date(Date.now() - 2 * 3600e3).toISOString(), reminders_week: 14, errors_today: 0, joined_at: "2026-12-01T06:00:00Z", last_bill: { period: "Nov 2026", rupees: 1499, status: "paid" } },
+      { id: "d3", name: "Old Gym", niche: "gym", active: false, health: "paused", last_message_at: null, reminders_week: 0, errors_today: 0, joined_at: null, last_bill: null }],
     call: function (method, body) {
       var self = this;
       return new Promise(function (res) { setTimeout(function () {

@@ -23,7 +23,7 @@
   --r-s:8px; --r-m:12px; --r-l:18px;
   --shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 10px 24px -18px color-mix(in srgb,var(--accent) 55%,transparent);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme: dark) and (max-width: 0px){:root:not([data-theme="light"]){
   --bg:#0F1912; --panel:#16231A; --fg:#ECE7D8; --muted:#A8B39B; --rule:#2A3A2D; --soft:#1D2C21;
   --accent:#8FCB8C; --accent-fg:#0F1912; --madder:#D98B5F; --gold:#E8B64A; --flame:#E5925A;
   --ok:#6FD08F; --warn:#E8B64A; --bad:#F07A6B;
@@ -116,6 +116,8 @@ footer{color:var(--muted);font-size:12.5px;text-align:center}
 .stats div{background:var(--soft);border-radius:var(--r-s);padding:6px 8px;min-width:0}
 .stats dt{font:600 10.5px var(--f-mono);color:var(--muted)}
 .stats dd{margin:0;font-weight:600;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stats .wide{grid-column:span 2}
+.stats dd.due{color:var(--warn)}
 .msgs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .msg{max-width:88%;padding:8px 12px;border-radius:var(--r-m);background:var(--soft);overflow-wrap:anywhere;white-space:pre-wrap}
 .msg.out{align-self:flex-end;background:color-mix(in srgb,var(--accent) 16%,var(--panel))}
@@ -148,6 +150,7 @@ footer{color:var(--muted);font-size:12.5px;text-align:center}
 
   <section class="card" id="main" hidden aria-labelledby="list-h">
     <h2 id="list-h" data-t="list">Health</h2>
+    <div class="field"><label for="q" data-t="find">Find a salon</label><input id="q" type="search" autocomplete="off" spellcheck="false" maxlength="80" enterkeyhint="search"></div>
     <ul class="salons" id="salons" aria-busy="true"><li aria-hidden="true"><div class="skeleton"></div><div class="skeleton" style="width:70%"></div></li><li aria-hidden="true"><div class="skeleton"></div><div class="skeleton" style="width:55%"></div></li></ul>
   </section>
 

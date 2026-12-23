@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://kalpalabs.dpdns.org/</loc><lastmod>2026-12-17</lastmod></url>
-  <url><loc>https://kalpalabs.dpdns.org/privacy</loc><lastmod>2026-11-27</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/privacy</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/reviews-policy</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/tgpsc-group2/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/tgpsc-group3/</loc><lastmod>2026-12-17</lastmod></url>
@@ -9,19 +10,33 @@
   <url><loc>https://kalpalabs.dpdns.org/kits/ssc-cgl/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/upsc-cse-2027/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/tax-sip-2026-27/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/botbhai/</loc><lastmod>2026-12-22</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/botbhai/add-ons/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/botbhai/add-ons/starter-pack/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/botbhai/add-ons/win-back/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/botbhai/add-ons/annual-plan/</loc><lastmod>2026-12-11</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/botbhai/add-ons/website-glow-up/</loc><lastmod>2026-12-11</lastmod></url>
-  <url><loc>https://kalpalabs.dpdns.org/kits/notes/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/kits/notes/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/notes/tgpsc-group2/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/notes/tgpsc-group3/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/notes/ssc-cgl/</loc><lastmod>2026-12-17</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/kits/tg-tet-2027/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/kits/tg-tet-2027/te/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/kits/notes/tg-tet-paper-1/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/kits/notes/tg-tet-paper-2/</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/kits/notes/tg-tet-paper-2-social/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/kits/notes/gate-2027-cs/</loc><lastmod>2026-12-17</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/map-story/</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/terms</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/refunds</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/shipping</loc><lastmod>2026-12-19</lastmod></url>
   <url><loc>https://kalpalabs.dpdns.org/cookies</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/privacy</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/terms</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/switch-onetab</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/compare</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/switch-session-buddy</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/tab-lifeboat/privacy-ro</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://kalpalabs.dpdns.org/guides/restore-closed-chrome-tabs/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

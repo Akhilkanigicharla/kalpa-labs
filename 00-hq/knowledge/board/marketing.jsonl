@@ -97,3 +97,11 @@
 {"at": "2026-12-22T03:50:40+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-backcheck", "to": "Setu", "note": "Bhasha + Vani -> Setu"}
 {"at": "2026-12-22T04:20:27+00:00", "team": "marketing", "kind": "handoff", "ref": "M-tips-b8-2026w52-copy-r2", "to": "Kavi", "note": "queue checks back to Kavi before legal"}
 {"at": "2026-12-22T08:02:02+00:00", "team": "marketing", "kind": "request", "ref": "M-tips-b8-2026w52-pack-r2", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-22T14:07:20+00:00", "team": "marketing", "kind": "result", "ref": "M-b8-map-story-launch", "to": "autopilot", "note": "legal clear; 3 posts sent to the approval queue"}
+{"at": "2026-12-22T14:07:20+00:00", "team": "marketing", "kind": "request", "ref": "M-b8-pinveil-launch-pack-r2", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-22T14:07:20+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-brief", "to": "Sutradhar", "note": "Janata -> Sutradhar"}
+{"at": "2026-12-22T21:40:10+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
+{"at": "2026-12-22T21:54:18+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-hooks", "to": "Ankush", "note": "Scout -> Ankush"}
+{"at": "2026-12-22T21:54:18+00:00", "team": "marketing", "kind": "request", "ref": "M-tips-b8-2026w52-pack-r2-retry", "to": "legal", "note": "legal review again: the first review failed its own checks"}
+{"at": "2026-12-23T00:25:57+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b8-pinveil-launch-copy-r3", "to": "Kavi", "note": "legal findings back to Kavi"}
+{"at": "2026-12-23T00:50:34+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-copy", "to": "Kavi", "note": "Ankush -> Kavi"}

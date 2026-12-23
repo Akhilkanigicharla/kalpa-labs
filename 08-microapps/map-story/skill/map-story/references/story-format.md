@@ -49,7 +49,11 @@ Fills the region with colour and hatching, fading in at `at`.
 ### `routes`
 `{"from": "London", "via": [[-10, 37], [32.3, 31.26]], "to": "Mumbai", "at": 0.5, "dur": 3, "label": "through Suez", "color": "accent2"}`.
 Draws a dashed line along the great-circle path between stops, with a moving head.
-Add `via` points to bend a sea route around land.
+Add `via` points to bend a sea route around land. A ring pulses at the last stop when the line arrives.
+- `"mode": "plane" | "train" | "car" | "bus" | "boat"`: the head becomes that vehicle, turned to face where it is going.
+- `"distance": "km"` (or `"mi"`): a small counter above the head counts the distance as the line draws. It measures
+  the straight great-circle line between stops (right for flights). For a road, rail or sea trip, only add it when the
+  brief gives the real distance, as `{"unit": "km", "total": 1450}`: the counter then counts up to that number.
 
 ### `card`
 `"Some text"` or `{"text": "...", "at": 0.3, "pos": "top" | "center" | "bottom", "color": "accent"}`.

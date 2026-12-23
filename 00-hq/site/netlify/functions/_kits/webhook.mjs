@@ -2,6 +2,7 @@
 // only runs while the buyer's tab is open; this is the server-side record that a sale happened, even when the tab closed
 // or the signal dropped after paying. It writes the sale down, emails the kit (deliver.mjs) and tells Akhil on Telegram
 // (alert.mjs); when the email cannot go, his Telegram line says to send the kit by hand.
+// Review ask (22 Dec 2026): with REVIEWS_ASK=on and REVIEW_SECRET set, the kit email also carries the buyer's own review link.
 // Rules (as written in 03-kits/delivery.md from Razorpay's webhook docs; re-read the docs page before switching it on):
 //   * the raw body is checked with HMAC-SHA256 and RAZORPAY_WEBHOOK_SECRET against the X-Razorpay-Signature header;
 //   * Razorpay can send the same event more than once, and both payment.captured and order.paid come for one sale, so one
@@ -13,6 +14,7 @@ import { createHmac } from "node:crypto";
 import { product, sameSig, keys, rzp, cleanEmail } from "./pay-core.mjs";
 import { kitLinks, mailKit } from "./deliver.mjs";
 import { tellAkhil, istTime } from "./alert.mjs";
+import { reviewLink } from "../_reviews/core.mjs";
 
 export const MAX_BODY = 64_000;   // input cap: Razorpay event bodies are a few KB
 const ID = /^[A-Za-z0-9_]{6,40}$/;
@@ -114,14 +116,14 @@ export async function kitWebhook(req, { env = process.env, fetchImpl = fetch, st
   const to = sale ? cleanEmail(o.notes && o.notes.email) : "";
   const links = sale ? kitLinks(kit, env) : [];
   const rec = { kit: item ? kit : null, sale, at: before ? before.at : new Date(now).toISOString(), tries: (before ? before.tries || 0 : 0) + 1,
-    mail: sale ? "pending" : "none" };
+    mail: sale ? "pending" : "none", mode: k ? k.mode : null };   // mode: reviews from test-mode sales are never shown (_reviews/api.mjs)
   await write(key, rec, store);   // written down before anything that can fail
   log(sale ? "kit_sale" : "kit_payment_review", { payment_id: pid, kit: item ? kit : null });
 
   if (sale) {
     // Budget: order lookup (only for payment.captured, up to 2.5 s) + email + Telegram must stay under 5 s. A short email
     // window that runs out is retried by the twin order.paid event, which needs no lookup.
-    const m = await mailKit({ to, kit: item.name, links, pid }, { env, fetchImpl, timeoutMs: Math.max(1000, Math.min(3000, 3800 - (clock() - t0))) });
+    const m = await mailKit({ to, kit: item.name, links, pid, review: reviewLink(pid, env) }, { env, fetchImpl, timeoutMs: Math.max(1000, Math.min(3000, 3800 - (clock() - t0))) });
     rec.mail = m.sent ? "sent" : m.reason === "off" || m.reason === "no_links" || m.reason === "no_email" ? "none" : "failed";
     rec.mail_reason = m.sent ? null : m.reason;
     if (m.sent) log("kit_mailed", { payment_id: pid, quota_left: m.left });

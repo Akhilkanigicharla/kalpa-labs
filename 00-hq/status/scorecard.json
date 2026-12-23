@@ -1,0 +1,31 @@
+{
+ "days": [
+  {
+   "day": "2026-12-23",
+   "visits": {
+    "ok": false,
+    "why": "Netlify didn't answer (HTTPError)"
+   },
+   "installs": {
+    "ok": false,
+    "why": "store page shows no user count"
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
+  }
+ ]
+}

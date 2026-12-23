@@ -102,7 +102,10 @@ def check_page(p: Path) -> list[tuple[str, int, str, str]]:
         add("/cookies" in norm or "https://kalpalabs.dpdns.org/cookies" in low, 4, "Cookie link", "no link to /cookies", warn=True)
 
     # Row 5: a banner is needed only when a non-essential cookie or tracker is set.
-    trackers = re.findall(r"(googletagmanager|google-analytics|gtag\(|fbq\(|connect\.facebook|clarity\.ms|hotjar|mixpanel|segment\.com|umami|plausible|posthog)", low)
+    # Only code the page runs counts: inline scripts and src= addresses. A privacy policy naming PostHog, or a CSP <meta> that lets
+    # a press-to-send form reach it, is not a tracker (22 Dec 2026, Tab Lifeboat pages moved onto the main site).
+    code = " ".join(re.findall(r"<script\b.*?</script>", low, flags=re.S) + re.findall(r'\ssrc="[^"]*"', low))
+    trackers = re.findall(r"(googletagmanager|google-analytics|gtag\(|fbq\(|connect\.facebook|clarity\.ms|hotjar|mixpanel|segment\.com|umami|plausible|posthog)", code)
     sets_cookie = "document.cookie" in low and "document.cookie=" in low.replace(" ", "")
     add(not trackers and not sets_cookie or "cookie-consent" in low, 5, "No tracker without consent", f"loads {sorted(set(trackers)) or 'a cookie'} with no consent banner")
 
@@ -169,6 +172,8 @@ def check_page(p: Path) -> list[tuple[str, int, str, str]]:
     if not app_screen:
         add("kalpa labs" in tl or "kalpa" in tl, 16, "Business name", "no business name on the page")
         add(re.search(r"mailto:|@gmail\.com|/contact", low), 16, "Contact", "no contact email or contact link")
+        # Anti-clone checklist item 13 (Akhil's reel, 22 Dec 2026): a copyright line on every customer page.
+        add(re.search(r"©|&copy;", src), 16, "Copyright line", "no '© 2026 Kalpa Labs' line")
     for pat in ADDRESS:
         m = re.search(pat, tl)
         if m and not re.search(r"udyam|order|payment|pay_|id[: ]", tl[max(0, m.start() - 25):m.start()]):

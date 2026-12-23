@@ -6,6 +6,8 @@ from .text import needs_indic, shaping_ok
 ASPECTS = {"9:16": (1080, 1920), "16:9": (1920, 1080), "1:1": (1080, 1080), "4:5": (1080, 1350)}
 SCENE_KEYS = {"duration", "view", "highlight", "pins", "routes", "card", "number", "stamp", "subtitle", "note"}
 COLORS = {"accent", "accent2", "accent3", "ink"}
+MODES = ("plane", "train", "car", "bus", "boat")
+UNITS = {"km": 1.0, "mi": 0.621371}
 
 
 class StoryError(ValueError):
@@ -108,6 +110,19 @@ def normalise(story, world):
             r.setdefault("at", 0.3)
             r.setdefault("dur", max(0.8, sc["duration"] - r["at"] - 0.6))
             r.setdefault("color", "accent")
+            if r.get("mode") is not None and r["mode"] not in MODES:
+                errs.append(f"{where} route: mode must be one of {', '.join(MODES)}")
+            dist = r.get("distance")
+            if dist is not None:
+                dist = {"unit": dist} if isinstance(dist, str) else dist
+                dtotal = dist.get("total") if isinstance(dist, dict) else None
+                if not isinstance(dist, dict) or dist.get("unit", "km") not in UNITS or (
+                        dtotal is not None and (isinstance(dtotal, bool) or not isinstance(dtotal, (int, float))
+                                               or not 0 < dtotal <= 50000)):
+                    errs.append(f"{where} route: distance must be \"km\", \"mi\" or "
+                                "{\"unit\": \"km\", \"total\": 1450} (total = the real trip length, up to 50,000)")
+                else:
+                    r["_distance"] = {"unit": dist.get("unit", "km"), "total": dtotal}
             routes.append(r)
         sc["_routes"] = routes
         for key in ("card", "number", "stamp"):

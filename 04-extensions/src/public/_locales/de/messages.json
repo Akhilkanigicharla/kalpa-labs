@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat"
+  "message": "Tab Lifeboat – Tabs & Gruppen auto-speichern"
  },
  "extDesc": {
-  "message": "Alle Tabs und Tabgruppen mit einem Klick speichern. Automatische Schnappschüsse: Kein Absturz oder Update löscht sie."
+  "message": "Sichert Tabs und Gruppen alle 5 Minuten von selbst. Nach einem Absturz mit einem Klick zurück. Per Link oder QR teilen. Ohne Konto."
  }
 }

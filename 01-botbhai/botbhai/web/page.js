@@ -57,7 +57,11 @@ const CARD_SETS = { salon: ["booking_confirmed", "day_before", "two_hours", "aft
 const CARD_WHEN = { booking_confirmed: "Right after booking", day_before: "Day before", two_hours: "2 hours before", after_visit: "Day after the visit", winback: "Lapsed customer", festival: "Festival week", renew_7: "7 days before renewal / fee", daily_question: "Daily 7 AM question" };
 function renderCards() {
   const g = document.getElementById("cardgrid"); if (!g) return;
-  g.innerHTML = (CARD_SETS[niche] || []).map((k) => `<figure><img loading="lazy" src="cards/demo/${niche}-${k}.png" alt="${esc(CARD_WHEN[k])} card"><figcaption>${esc(CARD_WHEN[k])}</figcaption></figure>`).join("");
+  g.innerHTML = (CARD_SETS[niche] || []).map((k) => `<figure><img loading="lazy" src="cards/demo/${niche}-${k}.png" alt="${esc(CARD_WHEN[k])} card" class="kl-m-skel kl-m-organic"><figcaption>${esc(CARD_WHEN[k])}</figcaption></figure>`).join("");
+  g.querySelectorAll("img").forEach((i) => { // loading shapes until each card picture arrives (MOTION-20 #15)
+    const ok = () => i.classList.remove("kl-m-skel", "kl-m-organic");
+    if (i.complete && i.naturalWidth) ok(); else { i.addEventListener("load", ok, { once: true, passive: true }); i.addEventListener("error", ok, { once: true, passive: true }); }
+  });
 }
 
 // ---- chat rendering
@@ -85,7 +89,7 @@ function bubble(dir, text, options) {
 }
 function typing(on) {
   const m = $("#msgs"); m.querySelectorAll(".typing").forEach((t) => t.remove());
-  if (on) { const t = document.createElement("div"); t.className = "typing"; t.setAttribute("aria-label", "typing"); t.innerHTML = "<i></i><i></i><i></i>"; m.appendChild(t); m.scrollTop = m.scrollHeight; }
+  if (on) { const t = document.createElement("div"); t.className = "typing"; t.setAttribute("aria-label", "Thinking"); t.innerHTML = "<i></i><i></i><i></i><span class=\"kl-m-shimmer-text\" aria-hidden=\"true\">Thinking…</span>"; m.appendChild(t); m.scrollTop = m.scrollHeight; }
 }
 // ---- Cloudflare Turnstile (A50): the script loads only when the server asks for a check before saving a booking
 let tsLoad = null;
@@ -99,7 +103,7 @@ function loadTurnstile() {
 async function humanCheck(sitekey, text, shown) {
   const m = $("#msgs"); m.querySelectorAll(".ts").forEach((x) => x.remove());
   const box = document.createElement("div"); box.className = "ts"; m.appendChild(box); m.scrollTop = m.scrollHeight;
-  const dark = (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+  const dark = (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark) and (max-width: 0px)").matches ? "dark" : "light")) === "dark";
   try {
     (await loadTurnstile()).render(box, { sitekey, action: "booking", theme: dark ? "dark" : "light", size: "flexible",
       callback: (token) => { box.remove(); send(text, shown, token); } }); // resend the same message: the server replays the same booking

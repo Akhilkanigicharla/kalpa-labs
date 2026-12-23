@@ -26,8 +26,10 @@ one scene per fact (highlight or pin + subtitle with the exam-style fact) -> fin
 with a quick quiz line ("Which state borders all three?"). Check facts against the
 current NCERT/state board text; name the source in `credit`.
 
-**Travel or trade route:** pins at start and end -> route with `via` points -> distance
-`number` -> card with time taken.
+**Travel or trade route:** pins at start and end -> route with `via` points and a `mode`
+(plane, train, car, bus, boat) -> distance `number` or the route's own `distance` counter ->
+card with time taken. One vehicle per leg reads best; for a trip with several legs, give each
+leg its own scene.
 
 **Local business / hometown:** `{"around": "<town>", "span": 1}` -> pin the shop with its
 name -> route from a landmark -> card with timings. Use `[lon, lat]` for the exact spot

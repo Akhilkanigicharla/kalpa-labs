@@ -47,7 +47,8 @@
           "at": 0.9,
           "dur": 3.4,
           "color": "accent2",
-          "label": "around Africa"
+          "label": "around Africa",
+          "mode": "boat"
         }
       ],
       "subtitle": "Before 1869, a ship from London to Bombay sailed all the way around Africa."
@@ -101,7 +102,8 @@
           "to": "Mumbai",
           "at": 1.0,
           "dur": 3.2,
-          "label": "through Suez"
+          "label": "through Suez",
+          "mode": "boat"
         }
       ],
       "stamp": {

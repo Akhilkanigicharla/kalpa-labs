@@ -2591,6 +2591,467 @@
     ]
    },
    "started": "2026-12-23T17:26:20Z"
+  },
+  {
+   "id": "AR033",
+   "agent": "Echo",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly output the exact number of required items (numbered sequentially) and mark any fact not found directly in the repo files as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "K269": [
+     0,
+     true
+    ],
+    "K012": [
+     0,
+     false
+    ],
+    "K013": [
+     1,
+     false
+    ],
+    "K015": [
+     3,
+     false
+    ],
+    "K027": [
+     0,
+     false
+    ],
+    "K063": [
+     0,
+     false
+    ],
+    "K262": [
+     1,
+     true
+    ],
+    "K268": [
+     1,
+     false
+    ],
+    "K277": [
+     3,
+     false
+    ],
+    "K278": [
+     3,
+     false
+    ],
+    "K279": [
+     1,
+     true
+    ],
+    "R-b3-tip-20261208": [
+     0,
+     true
+    ],
+    "R-b3-tip-20261209": [
+     0,
+     true
+    ],
+    "K324": [
+     1,
+     true
+    ],
+    "K325": [
+     1,
+     true
+    ],
+    "K326": [
+     2,
+     true
+    ],
+    "K327": [
+     1,
+     true
+    ],
+    "K328": [
+     2,
+     true
+    ],
+    "K329": [
+     0,
+     true
+    ],
+    "K330": [
+     1,
+     true
+    ],
+    "R-b3-tip-20261210": [
+     0,
+     true
+    ],
+    "K331": [
+     1,
+     true
+    ],
+    "K332": [
+     3,
+     false
+    ],
+    "K333": [
+     3,
+     false
+    ],
+    "K334": [
+     0,
+     true
+    ],
+    "K335": [
+     0,
+     false
+    ],
+    "K336": [
+     0,
+     true
+    ],
+    "K337": [
+     0,
+     true
+    ],
+    "K338": [
+     0,
+     true
+    ],
+    "K339": [
+     3,
+     false
+    ],
+    "K340": [
+     3,
+     false
+    ],
+    "K341": [
+     0,
+     true
+    ],
+    "K342": [
+     1,
+     true
+    ],
+    "K343": [
+     1,
+     true
+    ],
+    "K344": [
+     2,
+     true
+    ],
+    "K345": [
+     2,
+     true
+    ],
+    "K346": [
+     1,
+     true
+    ],
+    "K347": [
+     2,
+     true
+    ],
+    "K348": [
+     1,
+     true
+    ],
+    "K349": [
+     1,
+     true
+    ],
+    "R-b3-tip-20261211": [
+     0,
+     true
+    ],
+    "K350": [
+     1,
+     true
+    ],
+    "K351": [
+     1,
+     true
+    ],
+    "K352": [
+     0,
+     true
+    ],
+    "K353": [
+     0,
+     true
+    ],
+    "K354": [
+     0,
+     true
+    ],
+    "K355": [
+     0,
+     true
+    ],
+    "K356": [
+     0,
+     true
+    ],
+    "K357": [
+     1,
+     true
+    ],
+    "K358": [
+     3,
+     false
+    ],
+    "K359": [
+     1,
+     true
+    ],
+    "K360": [
+     1,
+     false
+    ],
+    "K361": [
+     1,
+     true
+    ],
+    "K362": [
+     1,
+     false
+    ],
+    "K363": [
+     0,
+     true
+    ],
+    "K364": [
+     0,
+     true
+    ],
+    "K365": [
+     1,
+     true
+    ],
+    "K366": [
+     0,
+     true
+    ],
+    "K367": [
+     0,
+     true
+    ],
+    "K368": [
+     1,
+     true
+    ],
+    "K369": [
+     1,
+     true
+    ],
+    "K370": [
+     1,
+     false
+    ],
+    "K372": [
+     0,
+     true
+    ],
+    "K374": [
+     0,
+     true
+    ],
+    "R-b3-tip-20261212": [
+     0,
+     true
+    ],
+    "K376": [
+     1,
+     false
+    ],
+    "K377": [
+     1,
+     true
+    ],
+    "K379": [
+     1,
+     false
+    ],
+    "K380": [
+     0,
+     true
+    ],
+    "K382": [
+     0,
+     false
+    ],
+    "K383": [
+     3,
+     false
+    ],
+    "K385": [
+     0,
+     true
+    ],
+    "K387": [
+     1,
+     false
+    ],
+    "K388": [
+     3,
+     false
+    ],
+    "K390": [
+     0,
+     true
+    ],
+    "K391": [
+     0,
+     false
+    ],
+    "K393": [
+     2,
+     true
+    ],
+    "K394": [
+     0,
+     true
+    ],
+    "K396": [
+     3,
+     false
+    ],
+    "K397": [
+     1,
+     true
+    ],
+    "K399": [
+     2,
+     true
+    ],
+    "K401": [
+     0,
+     true
+    ],
+    "K403": [
+     3,
+     false
+    ],
+    "R-b3-tip-20261213": [
+     0,
+     true
+    ],
+    "K406": [
+     1,
+     true
+    ],
+    "K408": [
+     2,
+     true
+    ],
+    "K409": [
+     1,
+     true
+    ],
+    "K411": [
+     0,
+     false
+    ],
+    "K413": [
+     0,
+     false
+    ],
+    "K415": [
+     1,
+     false
+    ],
+    "K417": [
+     0,
+     true
+    ],
+    "K418": [
+     0,
+     true
+    ],
+    "K422": [
+     1,
+     true
+    ],
+    "K424": [
+     0,
+     false
+    ],
+    "K426": [
+     3,
+     false
+    ],
+    "K427": [
+     0,
+     true
+    ],
+    "K429": [
+     0,
+     true
+    ],
+    "R-b3-tip-20261217": [
+     0,
+     false
+    ],
+    "K432": [
+     0,
+     true
+    ],
+    "R-b3-tip-20261218": [
+     0,
+     false
+    ],
+    "K434": [
+     0,
+     true
+    ],
+    "K436": [
+     2,
+     false
+    ],
+    "K438": [
+     0,
+     false
+    ],
+    "K440": [
+     0,
+     false
+    ],
+    "K442": [
+     1,
+     false
+    ],
+    "R-b3-tip-20261219": [
+     0,
+     false
+    ],
+    "R-b3-tip-20261220": [
+     0,
+     false
+    ],
+    "R-b3-tip-20261221": [
+     0,
+     false
+    ],
+    "CEO-b3-20261221-2": [
+     0,
+     true
+    ],
+    "R-b3-tip-20261222": [
+     0,
+     false
+    ],
+    "R-b3-tip-20261223": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T17:55:07Z"
   }
  ],
  "log": [
@@ -2911,6 +3372,15 @@
    "id": "AR032",
    "agent": "Doot",
    "line": "Verify exact output counts, use only live channels (website chat and Telegram) and verified languages from company facts, and never claim items are on sale or available now unless explicitly stated.",
+   "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T17:55:07Z",
+   "event": "started",
+   "id": "AR033",
+   "agent": "Echo",
+   "line": "Strictly output the exact number of required items (numbered sequentially) and mark any fact not found directly in the repo files as UNVERIFIED.",
    "baseline_rate": 0.6,
    "baseline_n": 10
   }

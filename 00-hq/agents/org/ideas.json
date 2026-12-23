@@ -855,6 +855,38 @@
    "rice": 0.0,
    "id": "IDEA0053",
    "at": "2026-12-23T17:26:53Z"
+  },
+  {
+   "title": "Implement Owner Registry Automation to Resolve Zero-Task Bottleneck",
+   "kind": "process",
+   "why": "The 'Owner registry keeper' role has 0 tasks and 0 good outcomes, indicating a critical gap in asset ownership or a broken workflow. Automating this registry ensures every product (API, app, kit) has a clear owner, reducing confusion and enabling better accountability for sales and support.",
+   "by": "exec-gatekeeper",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0054",
+   "at": "2026-12-23T17:55:08Z"
+  },
+  {
+   "title": "Standardize Quality Control for CEO & Chief of Staff Outputs",
+   "kind": "reliability",
+   "why": "Both the CEO orchestrator and Chief of staff have a 3.0 star rating with only 3 and 2 'good' tasks out of 7 respectively. This suggests inconsistent output quality. Implementing a stricter review gate or template standardization for these high-level roles will improve reliability and professional perception of the firm's deliverables.",
+   "by": "exec-gatekeeper",
+   "reach": 0.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0055",
+   "at": "2026-12-23T17:55:08Z"
   }
  ]
 }

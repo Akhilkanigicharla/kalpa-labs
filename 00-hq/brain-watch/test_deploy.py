@@ -1,0 +1,47 @@
+"""python3 00-hq/brain-watch/test_deploy.py — deploy steps against a fake Cloudflare API; checks no secret is printed."""
+import io, json, os, sys, tempfile, contextlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import deploy
+
+ENV = {"CLOUDFLARE_API_TOKEN": "cf-tok-SECRET", "CLOUDFLARE_ACCOUNT_ID": "acc1", "BEAT_KEY": "b" * 40,
+       "TELEGRAM_BOT_TOKEN": "tg-SECRET", "CEO_CHAT_ID": "1905524851"}
+
+
+def fake(sub="kalpalabs"):
+    calls = []
+    def call(method, path, token, body=None, ctype="application/json"):
+        calls.append((method, path, body))
+        if path.endswith("/workers/subdomain"):
+            return (200, {"success": True, "result": {"subdomain": sub}}) if sub else (404, {"success": False, "errors": [{"code": 10007}]})
+        return 200, {"success": True}
+    return call, calls
+
+
+cfg = deploy.config()
+assert cfg["d1"]["id"] == "c1717b85-df7d-47e3-ae18-bf90967aa313" and cfg["crons"] == ["*/15 * * * *"]
+assert cfg["modules"] == ["lib.js", "worker.js"], cfg["modules"]          # test.mjs is not .js, so never uploaded
+md = deploy.metadata(cfg, ENV)
+types = {b["name"]: b["type"] for b in md["bindings"]}
+assert types == {"DB": "d1", "ENABLED": "plain_text", "QUIET_MIN": "plain_text", "BEAT_KEY": "secret_text",
+                 "TELEGRAM_BOT_TOKEN": "secret_text", "CEO_CHAT_ID": "secret_text"}, types
+
+call, calls = fake()
+buf, outf = io.StringIO(), tempfile.NamedTemporaryFile("r", delete=False)
+with contextlib.redirect_stdout(buf):
+    rc = deploy.main([], ENV, call, out=outf.name)
+assert rc == 0
+log = buf.getvalue()
+assert "SECRET" not in log and "b" * 40 not in log, "a secret was printed"
+assert open(outf.name).read().strip() == "url=https://kalpa-brain-watch.kalpalabs.workers.dev"
+paths = [c[1] for c in calls]
+assert sum("/d1/database/" in p for p in paths) == 4                      # 3 tables + 1 index
+assert paths[-1].endswith("/kalpa-brain-watch/subdomain")
+
+call, calls = fake(sub=None)
+with contextlib.redirect_stdout(io.StringIO()):
+    assert deploy.main([], ENV, call) == 0                                  # runs without an address, says so
+assert not any(p.endswith("/kalpa-brain-watch/subdomain") for _, p, _ in calls)
+
+with contextlib.redirect_stdout(io.StringIO()):
+    assert deploy.main([], {**ENV, "BEAT_KEY": "short"}, fake()[0]) == 1
+print("brain-watch deploy: all checks passed")

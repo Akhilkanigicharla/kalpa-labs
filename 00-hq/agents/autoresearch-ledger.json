@@ -519,6 +519,120 @@
     ]
    },
    "started": "2026-12-23T09:25:53Z"
+  },
+  {
+   "id": "AR009",
+   "agent": "Lifeboat",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly cross-verify every price, tier, feature gating, and detail against the repo facts, marking anything absent as UNVERIFIED, and always match the exact required output item count."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "K009": [
+     0,
+     true
+    ],
+    "K010": [
+     3,
+     false
+    ],
+    "K011": [
+     0,
+     true
+    ],
+    "K028": [
+     0,
+     true
+    ],
+    "K064": [
+     1,
+     true
+    ],
+    "K100": [
+     3,
+     false
+    ],
+    "K139": [
+     3,
+     false
+    ],
+    "K190": [
+     0,
+     false
+    ],
+    "K191": [
+     1,
+     true
+    ],
+    "K194": [
+     3,
+     false
+    ],
+    "K195": [
+     0,
+     true
+    ],
+    "K197": [
+     3,
+     false
+    ],
+    "R-b4-listing-20261210": [
+     3,
+     false
+    ],
+    "R-b4-listing-20261217": [
+     1,
+     false
+    ],
+    "R-b4-listing-20261221": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T09:44:24Z"
+  },
+  {
+   "id": "AR010",
+   "agent": "Satya",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-legal-claims-deals-20261213": [
+     3,
+     false
+    ],
+    "R-legal-claims-botbhai-20261217": [
+     3,
+     false
+    ],
+    "R-legal-claims-lifeboat-20261218": [
+     3,
+     false
+    ],
+    "R-legal-claims-deals-20261220": [
+     0,
+     true
+    ],
+    "R-legal-claims-kits-20261222": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T09:56:34Z"
   }
  ],
  "log": [
@@ -623,6 +737,24 @@
    "id": "AR008",
    "agent": "Guard",
    "line": "Strictly verify every claim against the provided source files before writing, never inventing missing headers, tests, or risks not explicitly present in the text.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T09:44:24Z",
+   "event": "started",
+   "id": "AR009",
+   "agent": "Lifeboat",
+   "line": "Strictly cross-verify every price, tier, feature gating, and detail against the repo facts, marking anything absent as UNVERIFIED, and always match the exact required output item count.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T09:56:34Z",
+   "event": "started",
+   "id": "AR010",
+   "agent": "Satya",
+   "line": "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING.",
    "baseline_rate": 0.1,
    "baseline_n": 10
   }

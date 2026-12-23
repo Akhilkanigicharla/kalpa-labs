@@ -1,0 +1,86 @@
+# A546 gold quant brain, daily loop: one job per agent role (data, research, planner + model + replan + judge).
+# Free GitHub runners only: no Claude, no server access, no orders, no secrets. Writes the plan to 07-trading/reports/quant-daily/.
+# Re-plans every 6 hours on weekdays (schedules run from the default branch once this file is merged).
+name: Gold quant brain daily plan
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "30 0,6,12,18 * * 1-5"
+  push:
+    branches: [research/topdown-brain]
+    paths: ["07-trading/research/quant_daily.py", ".github/workflows/gold-quant-daily.yml"]
+permissions:
+  contents: write
+concurrency: { group: gold-quant-daily, cancel-in-progress: false }
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy==2.5.4 pandas==3.0.6 pyarrow==26.0.0 yfinance==1.7.0
+      - name: OANDA gold 1-minute history (2019 on) + COMEX GC=F hours from Yahoo (last 60 days)
+        run: |
+          python - <<'PY'
+          import calendar, datetime as dt, io, urllib.request, pandas as pd, yfinance as yf
+          base = "https://huggingface.co/datasets/bunqi/OANDA_XAUUSD_Gold/resolve/main/1/"; parts = []
+          for y in range(2019, dt.date.today().year + 1):
+              for m in range(1, 13):
+                  last = calendar.monthrange(y, m)[1]; f = f"OANDA_XAUUSD_Gold_1_{y}-{m:02d}-01_to_{y}-{m:02d}-{last:02d}.parquet"
+                  try:
+                      parts.append(pd.read_parquet(io.BytesIO(urllib.request.urlopen(base + f, timeout=60).read())))
+                  except Exception:
+                      pass
+          d = pd.concat(parts); t = pd.to_datetime(d["time"], unit="s", utc=True)
+          pd.DataFrame(dict(time_utc=t, open=d.open.astype(float), high=d.high.astype(float), low=d.low.astype(float), close=d.close.astype(float))).drop_duplicates("time_utc").sort_values("time_utc").to_parquet("oanda_m1.parquet", index=False)
+          g = yf.download("GC=F", period="60d", interval="1h", progress=False, auto_adjust=False)
+          g.columns = [c[0] if isinstance(c, tuple) else c for c in g.columns]; g.to_csv("gc_1h.csv"); print(len(d), len(g), g.index.max())
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: qd-data, path: "*.parquet\n*.csv", retention-days: 2 }
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas==3.0.6
+      - name: Gold macro drivers from FRED (US dollar index, 10-year real yield)
+        run: |
+          python - <<'PY'
+          import io, urllib.request, pandas as pd
+          out = None
+          for sid, col in (("DTWEXBGS", "dxy"), ("DFII10", "ry")):
+              d = pd.read_csv(io.BytesIO(urllib.request.urlopen(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=60).read()))
+              d.columns = ["date", col]; d[col] = pd.to_numeric(d[col], errors="coerce"); out = d if out is None else out.merge(d, on="date", how="outer")
+          out.sort_values("date").to_csv("macro.csv", index=False); print(out.tail(3))
+          PY
+      - uses: actions/upload-artifact@v4
+        with: { name: qd-macro, path: macro.csv, retention-days: 2 }
+  plan:
+    needs: [data, research]
+    if: always() && needs.data.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install numpy==2.5.4 pandas==3.0.6 pyarrow==26.0.0 scikit-learn==1.9.1 lightgbm==4.7.0
+      - uses: actions/download-artifact@v4
+        with: { path: /tmp/in, merge-multiple: true }
+      - name: Model, planner, re-plan and judge
+        working-directory: 07-trading
+        run: |
+          set -o pipefail
+          python3 research/quant_daily.py --hist /tmp/in/oanda_m1.parquet --recent /tmp/in/gc_1h.csv --macro /tmp/in/macro.csv \
+            --events research/events.json --bench reports/forecast-bench-2026-12-23.json --brain reports/quant-brain-2026-12-23.json \
+            --out reports/quant-daily 2>&1 | tee /tmp/plan.log
+      - name: Save the plan
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f 07-trading/reports/quant-daily
+          git diff --cached --quiet || git commit -m "b7: gold quant daily plan (run ${GITHUB_RUN_ID})"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

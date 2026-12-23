@@ -64,6 +64,13 @@
    "slot": "2026-12-18 21:30",
    "at": "2026-12-18T22:39:00+05:30",
    "offer_id": 133951
+  },
+  {
+   "id": "amz-todays-deals-20261223",
+   "url": "https://www.amazon.in/deals?tag=kalpalabs21-21",
+   "kind": "offer",
+   "slot": "2026-12-23 17:30",
+   "at": "2026-12-23T18:20:00+05:30"
   }
  ],
  "dead": [],

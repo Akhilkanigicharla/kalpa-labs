@@ -1562,7 +1562,7 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 34000,
-  "updated": "2026-12-23T21:25:05Z",
+  "updated": "2026-12-23T21:53:10Z",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "facts_check",
   "lint_last": [

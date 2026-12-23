@@ -6557,7 +6557,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-23T07:28:55Z",
+  "updated": "2026-12-23T08:00:42Z",
   "model": "gemini-4-hydrogen",
   "vmodel": "facts_check",
   "lint_last": [
@@ -6565,7 +6565,7 @@
   ],
   "tries": 1,
   "vigil_notes": "FIX:\n- guarantee: \"guaranteed result\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
-  "last_error": "vigil unavailable"
+  "last_error": "no model answered"
  },
  {
   "id": "M-b8-pinveil-launch-outreach-r3",

@@ -18,7 +18,8 @@ test("health: says ok only with a store and a 32+ character secret, and never sh
   const env = makeEnv();
   const ok = await call(env, "GET", "health");
   assert.equal(ok.status, 200);
-  assert.deepEqual(ok.data, { ok: true, version: "2.0.0", checks: { store: "ok", secret: "ok" } });
+  const { store_ms, ...rest } = ok.data; assert.ok(Number.isInteger(store_ms) && store_ms >= 0);
+  assert.deepEqual(rest, { ok: true, status: "operational", version: "2.1.0", checked_at: new Date(T0).toISOString(), checks: { store: "ok", secret: "ok", webhooks: "ok" } });
   assert.ok(!ok.text.includes(SECRET));
   const none = await call(env, "GET", "health", { secret: null });
   assert.equal(none.status, 503); assert.equal(none.data.checks.secret, "missing");
@@ -311,7 +312,7 @@ test("webhooks: signed with t and v1 = HMAC-SHA256(whsec, t.body); stale, tamper
   assert.equal(verifySignature(flipped, body, whsec, { now: t }), false);
 });
 
-test("webhooks: a failed delivery is queued and retried (1 min, 10 min, 1 h), then dropped; private hosts never called", async () => {
+test("webhooks: a failed delivery is queued and retried (1 min, 10 min, 1 h, 6 h, 24 h, +-10% jitter), then dropped; private hosts never called", async () => {
   const env = makeEnv(), whsec = newWhsec();
   const p = await seedProject(env, { webhook: { url: "https://hooks.example.com/pv", sec: seal(keysK.whenc, whsec) } });
   await setPin(env, p, "u", "4821");
@@ -320,14 +321,14 @@ test("webhooks: a failed delivery is queued and retried (1 min, 10 min, 1 h), th
   const queued = () => [...env.store.m.keys()].filter((k) => k.startsWith("whq/"));
   assert.equal(queued().length, 1);
   const ctx = (now) => ({ store: env.store, now, k: keysK, fetch: env.world.fetch, lookup: env.world.lookup });
-  assert.equal(await processQueue(ctx(T0 + 59_000)), 0); assert.equal(env.world.sent.length, 1);   // not due yet
+  assert.equal(await processQueue(ctx(T0 + 53_000)), 0); assert.equal(env.world.sent.length, 1);   // not due (60 s - 10%)
   let now = T0;
-  for (const wait of RETRY_S) { now += wait * 1000; await processQueue(ctx(now)); }
-  assert.equal(env.world.sent.length, 4); assert.equal(queued().length, 0);                       // 1 + 3 retries, then dropped
+  for (const wait of RETRY_S) { now += wait * 1100; await processQueue(ctx(now)); }
+  assert.equal(env.world.sent.length, 1 + RETRY_S.length); assert.equal(queued().length, 0);     // 1 + 5 retries, then dropped
   env.world.setReply(200);
   const s2 = (await startSession(env, p, "u")).data; env.world.setReply("throw"); await enterPin(env, s2, "4821");
   env.world.setReply(200);
-  assert.equal(await processQueue(ctx(T0 + 61_000)), 1); assert.equal(queued().length, 0);
+  assert.equal(await processQueue(ctx(T0 + 67_000)), 1); assert.equal(queued().length, 0);
   // The SSRF guard: a host that resolves inside a private network is never POSTed to.
   const q = await seedProject(env, { webhook: { url: "https://private.example.com/x", sec: seal(keysK.whenc, whsec) } });
   await setPin(env, q, "u", "4821");

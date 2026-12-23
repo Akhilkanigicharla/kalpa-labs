@@ -1,9 +1,11 @@
 // PinVeil v2 events and webhooks. Every event is logged per project and key mode (30 days) and, where a webhook is set,
-// POSTed signed: header "PinVeil-Signature: t=<unix>,v1=<hex HMAC-SHA256(whsec, t + "." + raw body)>". Delivery is tried
-// once right away (3 s timeout, after the reply where the platform allows), then up to 3 retries (1 min, 10 min, 1 h)
-// from a queue in Blobs that busy function copies work through now and then. At-least-once: receivers dedupe on `id`.
-// Events never carry PINs, taps or layouts.
-import { createHmac, timingSafeEqual } from "node:crypto";
+// POSTed signed: header "PinVeil-Signature: t=<unix>,v1=<hex HMAC-SHA256(whsec, t + "." + raw body)>", plus the
+// Standard Webhooks "webhook-id" (the event id, same on every retry) and "webhook-timestamp" headers. Delivery is tried
+// once right away (5 s timeout, after the reply where the platform allows), then up to 5 retries (1 min, 10 min, 1 h, 6 h,
+// 24 h, each +-10% jitter so retries from one outage don't arrive together) from a queue in Blobs that busy function copies
+// work through now and then. 410 Gone stops the retries. Every attempt is written to a delivery log (30 days) that the
+// dashboard shows live. At-least-once: receivers dedupe on `id`. Events and the log never carry PINs, taps or layouts.
+import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { lookup as dnsLookup } from "node:dns/promises";
 import { isIP } from "node:net";
 import { request as httpsRequest } from "node:https";
@@ -12,8 +14,10 @@ import { envOf, unseal } from "./projects.mjs";
 import { planOf } from "./usage.mjs";
 
 export const TYPES = new Set(["pin.verified", "pin.failed", "pin.locked", "pairing.rejected", "account.unlocked"]);
-export const RETRY_S = [60, 600, 3600];
-export const TOLERANCE_S = 300, TIMEOUT_MS = 3000, KEEP_DAYS = 30;
+export const RETRY_S = [60, 600, 3600, 21600, 86400];
+export const TOLERANCE_S = 300, TIMEOUT_MS = 5000, KEEP_DAYS = 30;
+// The wait before retry n (1-based), with +-10% jitter (Standard Webhooks spec: exponential backoff with random jitter).
+export const retryDelayMs = (n) => Math.round(RETRY_S[n - 1] * 1000 * (0.9 + randomInt(0, 201) / 1000));
 
 export function sign(secret, t, raw) {
   return `t=${t},v1=${createHmac("sha256", secret).update(t + "." + raw).digest("hex")}`;
@@ -122,7 +126,9 @@ export async function deliver(ctx, url, secret, raw, now) {
   try {
     const lookup = ctx.lookup || dnsLookup;
     if (!validWebhookUrl(url) || !(await publicHost(new URL(url).hostname, lookup))) return { ok: false, status: 0 };
-    const headers = { "content-type": "application/json", "user-agent": "PinVeil-Webhooks/1", "pinveil-signature": sign(secret, Math.floor(now / 1000), raw) };
+    const t = Math.floor(now / 1000), id = /^\{"id":"(evt_[0-9A-Za-z_-]{9,40})"/.exec(raw);
+    const headers = { "content-type": "application/json", "user-agent": "PinVeil-Webhooks/1", "pinveil-signature": sign(secret, t, raw),
+      "webhook-timestamp": String(t), ...(id ? { "webhook-id": id[1] } : {}) };
     if (!ctx.fetch) return await httpsPost(url, headers, raw, lookup);
     const res = await ctx.fetch(url, { method: "POST", redirect: "manual", signal: AbortSignal.timeout(TIMEOUT_MS), headers, body: raw });
     return { ok: res.status >= 200 && res.status < 300, status: res.status };
@@ -146,8 +152,10 @@ export async function emit(ctx, project, mode, type, data) {
   if (hook) {
     const raw = JSON.stringify(ev);
     ctx.defer((async () => {
-      const r = await deliver(ctx, hook.url, hook.secret, raw, Date.now());
-      if (!r.ok) await enqueue(ctx.store, { pid: project.id, mode, raw, attempt: 1 }, ctx.now + RETRY_S[0] * 1000, ev.id);
+      const t0 = Date.now(), r = await deliver(ctx, hook.url, hook.secret, raw, t0);
+      const next = r.ok || r.status === 410 ? null : ctx.now + retryDelayMs(1);
+      await logDelivery(ctx.store, env, ev, 1, r, t0, Date.now() - t0, next, "auto");
+      if (next) await enqueue(ctx.store, { pid: project.id, mode, raw, attempt: 1 }, next, ev.id);
     })());
   }
   return ev;
@@ -169,31 +177,47 @@ export async function processQueue(ctx, max = 5) {
     const project = await store.get("proj/" + item.pid, { type: "json" });
     const owner = project && project.owner ? await store.get("owner/" + project.owner, { type: "json" }) : null;
     const hook = project ? hookFor(ctx, project, owner, item.mode) : null;
-    const r = hook ? await deliver(ctx, hook.url, hook.secret, item.raw, Date.now()) : { ok: false };
+    const t0 = Date.now(), r = hook ? await deliver(ctx, hook.url, hook.secret, item.raw, t0) : { ok: false, status: 0 };
     await store.delete(key);
+    const ev = JSON.parse(item.raw), more = hook && !r.ok && r.status !== 410 && item.attempt < RETRY_S.length;
+    const next = more ? now + retryDelayMs(item.attempt + 1) : null;
+    if (hook) await logDelivery(store, envOf(item.pid, item.mode), ev, item.attempt + 1, r, t0, Date.now() - t0, next, "auto");
     if (r.ok) sent++;
-    else if (hook && item.attempt <= RETRY_S.length - 1)
-      await enqueue(store, { pid: item.pid, mode: item.mode, raw: item.raw, attempt: item.attempt + 1 }, now + RETRY_S[item.attempt] * 1000, JSON.parse(item.raw).id);
+    else if (next) await enqueue(store, { pid: item.pid, mode: item.mode, raw: item.raw, attempt: item.attempt + 1 }, next, ev.id);
   }
   return sent;
 }
 
-// Paged list, newest first. Events live under evt/<env>/<yyyymmdd>/<id>; ids sort by time.
-export async function listEvents(store, env, { limit = 50, starting_after = null } = {}) {
-  const { directories = [] } = await store.list({ prefix: `evt/${env}/`, directories: true });
+// Paged lists, newest first. Events live under evt/<env>/<yyyymmdd>/<id>, delivery attempts under dlv/<env>/<yyyymmdd>/<id>;
+// both kinds of id start with the time in base 36, so they sort by time.
+async function listDays(store, root, { limit = 50, starting_after = null } = {}) {
+  const { directories = [] } = await store.list({ prefix: root, directories: true });
   let days = directories.map((d) => d.replace(/\/$/, "").split("/").pop()).filter((d) => /^\d{8}$/.test(d)).sort().reverse();
   if (starting_after) { const cd = dayOf(evtTime(starting_after)); days = days.filter((d) => d <= cd); }
   const ids = [];
   for (const d of days) {
-    const { blobs } = await store.list({ prefix: `evt/${env}/${d}/` });
+    const { blobs } = await store.list({ prefix: root + d + "/" });
     let day = blobs.map((b) => b.key.split("/").pop()).sort().reverse();
     if (starting_after) day = day.filter((i) => i < starting_after);
-    for (const i of day) { ids.push(`evt/${env}/${d}/${i}`); if (ids.length > limit) break; }
+    for (const i of day) { ids.push(root + d + "/" + i); if (ids.length > limit) break; }
     if (ids.length > limit) break;
   }
   const page = ids.slice(0, limit);
   const data = (await Promise.all(page.map((k) => store.get(k, { type: "json" })))).filter(Boolean);
   return { data, has_more: ids.length > limit };
+}
+export const listEvents = (store, env, opts) => listDays(store, `evt/${env}/`, opts);
+export const listDeliveries = (store, env, opts) => listDays(store, `dlv/${env}/`, opts);
+export const getEvent = (store, env, id) => store.get(`evt/${env}/${dayOf(evtTime(id))}/${id}`, { type: "json" });
+
+// One line per attempt: which event, attempt number, HTTP status (0 = no answer), time taken, and when the next retry is due.
+// `how`: "auto" (sent by PinVeil), "test" (the dashboard's test button) or "resend" (sent again by hand). No URL, no body.
+export async function logDelivery(store, env, ev, attempt, r, at, ms, nextAt, how) {
+  const id = "dlv_" + at.toString(36).padStart(9, "0") + tok(12);
+  const row = { id, event: ev.id, type: ev.type, attempt, ok: !!r.ok, status: r.status | 0, at: iso(at), ms: Math.max(0, ms | 0),
+    next_retry_at: nextAt ? iso(nextAt) : null, gave_up: !r.ok && !nextAt && how === "auto", how };
+  await store.setJSON(`dlv/${env}/${dayOf(at)}/${id}`, row);
+  return row;
 }
 
 // --- Housekeeping, run now and then from busy requests: retries, expired keys (gc index) and old event days.
@@ -208,7 +232,8 @@ export async function sweep(ctx, budget = 50) {
     await store.delete(target); await store.delete(b.key); budget -= 2;
   }
   const cutoff = dayOf(now - KEEP_DAYS * 86_400_000);
-  const envs = (await store.list({ prefix: "evt/", directories: true })).directories || [];
+  const envs = [...((await store.list({ prefix: "evt/", directories: true })).directories || []),
+    ...((await store.list({ prefix: "dlv/", directories: true })).directories || [])];
   for (const e of envs) {
     if (budget <= 0) break;
     const days = (await store.list({ prefix: e.replace(/\/?$/, "/"), directories: true })).directories || [];

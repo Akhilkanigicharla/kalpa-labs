@@ -5,9 +5,10 @@
 // Every project route checks that the signed-in owner owns the project; someone else's project answers 404.
 import { cas, eq, fail, hmac, iso, json, readBody, sha, tok, sharedLimited, RX } from "./common.mjs";
 import { LIMITS } from "./pin.mjs";
-import { cleanName, envOf, hint, newKeys, newWhsec, seal, unseal, setOrigins, storeKeys, validPid, MODES_KEY } from "./projects.mjs";
-import { PLANS, planOf, lastMonths, monthUsage } from "./usage.mjs";
-import { deliver, gcKey, listEvents, newEvent, validWebhookUrl } from "./webhooks.mjs";
+import { cleanName, envOf, hint, newKeys, setOrigins, storeKeys, validPid, MODES_KEY } from "./projects.mjs";
+import { PLANS, planOf } from "./usage.mjs";
+import { gcKey } from "./webhooks.mjs";
+import { hookRoutes, EVT_ID } from "./dash-hooks.mjs";
 import * as pk from "./passkeys.mjs";
 
 export const SESSION_S = 12 * 3600, CHAL_S = 300, MAX_PASSKEYS = 10, PASSKEY_BODY = 16_384;
@@ -15,7 +16,7 @@ export const SESSION_S = 12 * 3600, CHAL_S = 300, MAX_PASSKEYS = 10, PASSKEY_BOD
 // attacker's own passkey (ASVS 5 re-authentication for new authenticators; pen test F8).
 export const FRESH_MS = 10 * 60_000, AUDIT_DAYS = 90;
 const COOKIE = "__Host-pv_dash", CHAL = "__Host-pv_chal";
-const EVT_ID = /^evt_[0-9a-z]{9}[A-Za-z0-9_-]{16}$/, AUD_ID = /^aud_[0-9a-z]{13}[A-Za-z0-9_-]{12}$/, CRED_ID = /^[A-Za-z0-9_-]{16,1366}$/;
+const AUD_ID = /^aud_[0-9a-z]{13}[A-Za-z0-9_-]{12}$/, CRED_ID = /^[A-Za-z0-9_-]{16,1366}$/;
 
 const cookieLine = (name, value, maxAge) => `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
 function readCookie(req, name) {
@@ -133,7 +134,7 @@ export async function dash(ctx, req, route) {
       const name = cleanName(b.name);
       if (!name) fail(400, "invalid_name", "Give your business a name of 1 to 60 characters.");
       if (await sharedLimited(store, "signup/" + hmac(ctx.k.ip, ctx.ip), LIMITS.SIGNUP_PER_HOUR, 3600_000, now))
-        fail(429, "rate_limited", "Too many new accounts from here. Try again in an hour.");
+        fail(429, "rate_limited", "Too many new accounts from here. Try again in an hour.", { retry_after_s: 3600 });
       data = { kind: "reg", uid: tok(16), name };
     }
     const opts = await pk.registrationOptions(lib, rp, { userName: data.name, userID: new Uint8Array(Buffer.from(data.uid, "base64url")),
@@ -267,54 +268,8 @@ export async function dash(ctx, req, route) {
     await audit(ctx, owner.id, "origins.changed", { project: pid, count: origins.length });
     return json(200, { origins });
   }
-  if (R === "PUT projects/:pid/webhook") {
-    await ownProject(ctx, owner, pid);
-    const b = await readBody(req), mode = keyMode(b.mode);
-    if (b.url !== null && !validWebhookUrl(b.url)) fail(400, "invalid_url", "The webhook address must be a public https:// URL.");
-    if (b.url !== null && mode === "live" && !planOf(owner).webhooks) fail(402, "plan_feature", `The ${planOf(owner).name} plan doesn't include webhooks.`);
-    let secret = null;
-    await editProject(ctx, owner, pid, (p) => {
-      const hooks = { ...(p.webhooks || {}) };
-      if (b.url === null) delete hooks[mode];
-      else if (hooks[mode]) hooks[mode] = { ...hooks[mode], url: b.url };
-      else { secret = newWhsec(); hooks[mode] = { url: b.url, sec: seal(ctx.k.whenc, secret) }; }
-      return { ...p, webhooks: hooks };
-    });
-    await audit(ctx, owner.id, b.url === null ? "webhook.removed" : "webhook.set", { project: pid, mode });
-    return json(200, { mode, url: b.url, ...(secret ? { secret, note: "Copy the signing secret now. It won't be shown again." } : {}) });
-  }
-  if (R === "POST projects/:pid/webhook/:mode/roll") {
-    await ownProject(ctx, owner, pid);
-    const mode = parts[4], secret = newWhsec();
-    await editProject(ctx, owner, pid, (p) => {
-      if (!p.webhooks || !p.webhooks[mode]) fail(404, "not_found", `No ${mode} webhook is set.`);
-      return { ...p, webhooks: { ...p.webhooks, [mode]: { ...p.webhooks[mode], sec: seal(ctx.k.whenc, secret) } } };
-    });
-    await audit(ctx, owner.id, "webhook_secret.rolled", { project: pid, mode });
-    return json(200, { mode, secret, note: "The old signing secret no longer works. Copy this one now." });
-  }
-  if (R === "POST projects/:pid/webhook/:mode/test") {
-    const p = await ownProject(ctx, owner, pid), mode = parts[4], w = p.webhooks && p.webhooks[mode];
-    if (!w) fail(404, "not_found", `No ${mode} webhook is set.`);
-    const ev = newEvent("webhook.test", { session: "ses_test_" + tok(16), user: "test_user", mode: "shuffle", attempts_left: 10 }, now);
-    const r = await deliver(ctx, w.url, unseal(ctx.k.whenc, w.sec), JSON.stringify(ev), now);
-    return json(200, { delivered: r.ok, status: r.status, event: ev.id });
-  }
-  if (R === "GET projects/:pid/usage") {
-    await ownProject(ctx, owner, pid);
-    const months = await Promise.all(lastMonths(now, 7).map((m) => monthUsage(store, pid, m)));
-    const plan = planOf(owner);
-    const allLive = (await Promise.all((owner.projects || []).map((p) => monthUsage(store, p, months[0].month)))).reduce((s, u) => s + u.live, 0);
-    return json(200, { months, plan: owner.plan || "free", limit: plan.monthly, used_this_month_all_projects: allLive });
-  }
-  if (R === "GET projects/:pid/events") {
-    await ownProject(ctx, owner, pid);
-    const u = new URL(req.url), mode = keyMode(u.searchParams.get("mode") || "live");
-    const limit = Number(u.searchParams.get("limit") || 50), after = u.searchParams.get("starting_after");
-    if (!Number.isInteger(limit) || limit < 1 || limit > 100) fail(400, "invalid_limit", "limit must be 1 to 100.");
-    if (after && !EVT_ID.test(after)) fail(400, "invalid_cursor", "starting_after must be an event id.");
-    return json(200, await listEvents(store, envOf(pid, mode), { limit, starting_after: after }));
-  }
+  const hooked = await hookRoutes(ctx, req, R, parts, owner, pid, { ownProject, editProject, audit, keyMode });
+  if (hooked) return hooked;
   fail(404, "not_found", "Unknown dashboard route.");
 }
 export { EVT_ID };

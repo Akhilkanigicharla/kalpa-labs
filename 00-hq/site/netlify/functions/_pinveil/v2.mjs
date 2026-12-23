@@ -16,9 +16,10 @@ import { authSecret, corsHeaders, envOf, newKeys, originAllowed, preflightAllowe
 import { checkPlan, countCompleted } from "./usage.mjs";
 import { emit, gcKey, listEvents, maintain } from "./webhooks.mjs";
 import { dash, EVT_ID } from "./dash.mjs";
+import { health } from "./health.mjs";
 
 export { LIMITS, layout, padSvg, pinHash };
-export const VERSION = "2.0.0";
+export const VERSION = "2.1.0";
 const BROWSER = new Set(["step", "pad", "tap", "confirm", "pair", "phone"]);
 const hits = new Map();
 let lastChores = 0;
@@ -79,7 +80,7 @@ async function api(ctx, req, route, q) {
 
   if (R === "POST demo/enrol") {
     if (await sharedLimited(store, "enrol/" + hmac(ctx.k.ip, ctx.ip), LIMITS.ENROL_PER_HOUR, 3600_000, now))
-      fail(429, "rate_limited", "Too many demo pads from here. Try again in an hour.");
+      fail(429, "rate_limited", "Too many demo pads from here. Try again in an hour.", { retry_after_s: 3600 });
     const pin = needPin((await readBody(req)).pin), pid = "prj_" + tok(16), exp = now + LIMITS.DEMO_MS, keys = newKeys("test");
     const rec = await storeKeys(store, pid, "test", keys, now, exp);
     await store.setJSON("proj/" + pid, { id: pid, demo: true, name: "PinVeil demo", created: iso(now), exp, origins: [], keys: { test: rec } });
@@ -112,7 +113,7 @@ async function api(ctx, req, route, q) {
   }
   if (R === "POST sessions") {
     const a = await authSecret(req, store, now), p = a.project;
-    if (await sharedLimited(store, "ses/" + p.id, LIMITS.SESSIONS_PER_MIN, 60_000, now)) fail(429, "rate_limited", "Too many PIN sessions this minute for this project.");
+    if (await sharedLimited(store, "ses/" + p.id, LIMITS.SESSIONS_PER_MIN, 60_000, now)) fail(429, "rate_limited", "Too many PIN sessions this minute for this project.", { retry_after_s: 60 });
     const b = await readBody(req), user = needUser(b.user), meta = needMeta(b.metadata);
     if (!MODES.has(b.mode)) fail(400, "invalid_mode", "mode must be shuffle, shift or veil.");
     const acct = await store.get(acctKey(ctx, a.env, user), { type: "json" });
@@ -240,16 +241,6 @@ async function api(ctx, req, route, q) {
   fail(404, "not_found", "Unknown route.");
 }
 
-// GET /health: is the store reachable and is PINVEIL_SECRET set (32+ characters)? Says only "ok" or "missing"/"error",
-// never a value, a key name or an error text.
-async function health(req, store, secretOk) {
-  if (req.method !== "GET") fail(405, "method_not_allowed", "Use GET.");
-  let st = "missing";
-  if (store) { try { await store.get("health/probe"); st = "ok"; } catch { st = "error"; } }
-  const ok = st === "ok" && secretOk;
-  return json(ok ? 200 : 503, { ok, version: VERSION, checks: { store: st, secret: secretOk ? "ok" : "missing" } });
-}
-
 function safeDecode(s) { try { return decodeURIComponent(s); } catch { return ""; } }
 async function saveAccount(ctx, key, pin) {
   const salt = tok(16);
@@ -274,7 +265,7 @@ export async function handle(req, { ip = "?", store, secret, now = Date.now(), w
     ctx.k = deriveKeys(secret);
     const u = new URL(req.url);
     route = u.pathname.replace(/^.*?\/pinveil\/api\/v1\//, "").replace(/\/+$/, "");   // redos: ok, the URL is capped at 1,000 characters above
-    if (route === "health") return await health(req, store, !!ctx.k);
+    if (route === "health") return await health(req, store, !!ctx.k, now, VERSION);
     if (!store || !ctx.k) fail(503, "not_configured", "PinVeil server checking isn't switched on yet.");
     ctx.own = u.origin; ctx.origin = req.headers.get("origin") || "";
     if (BROWSER.has(route)) ctx.cors = { vary: "Origin" };

@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "0 16 * * *"   # 21:30 IST
   workflow_dispatch:
+    inputs:
+      send:
+        description: "Send the card to Telegram (false = print and save nothing)"
+        type: boolean
+        default: true
   pull_request:
     paths:
       - "00-hq/marketing/scorecard/**"
@@ -50,9 +55,10 @@ jobs:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
-        run: python3 00-hq/marketing/scorecard/scorecard.py --sales "$RUNNER_TEMP/sales.json" --dropoff "$RUNNER_TEMP/dropoff.json" --send
+          SEND: ${{ github.event_name == 'schedule' || inputs.send }}
+        run: python3 00-hq/marketing/scorecard/scorecard.py --sales "$RUNNER_TEMP/sales.json" --dropoff "$RUNNER_TEMP/dropoff.json" $([ "$SEND" = "true" ] && echo --send)
       - name: Save today's numbers
-        if: github.event_name != 'pull_request'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send)
         run: |
           git config user.name "Akhilkanigicharla"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"

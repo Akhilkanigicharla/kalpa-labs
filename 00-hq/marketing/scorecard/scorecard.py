@@ -34,6 +34,7 @@ IST = timezone(timedelta(hours=5, minutes=30))
 SITE_ID = "187b4397-f16b-4642-ab64-87d15bd43b47"  # kalpa-labs on Netlify (not secret: it is in deploy logs and URLs)
 CWS_ID = "kkdmhgljkdoclnifiegbiaklgjmnbfcc"       # Tab Lifeboat on the Chrome Web Store
 CHANNELS = {"Kalpa Labs channel": "-1005948662582", "Telugu Deals": "@Telugudeals2027"}
+BROWSER_UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 NETLIFY = "https://api.netlify.com/api/v1/sites/{site}/observability/query/topk"
 
 
@@ -64,6 +65,8 @@ def visits(env, now: datetime) -> dict:
     try:
         raw = HTTP("POST", url, {"data": [{"attributes": {"queries": [q]}}]}, {"Authorization": f"Bearer {tok}"})
         items = json.loads(raw)["data"][0]["attributes"]["items"]
+    except urllib.error.HTTPError as e:
+        return {"ok": False, "why": f"Netlify answered HTTP {e.code}"}
     except (urllib.error.URLError, KeyError, IndexError, ValueError, TimeoutError) as e:
         return {"ok": False, "why": f"Netlify didn't answer ({type(e).__name__})"}
     robots = [i for i in items if is_robot(i)]
@@ -82,13 +85,17 @@ def is_robot(item: dict) -> bool:
 
 def installs(now: datetime) -> dict:
     try:
-        html = HTTP("GET", f"https://chromewebstore.google.com/detail/{CWS_ID}?hl=en")
+        html = HTTP("GET", f"https://chromewebstore.google.com/detail/{CWS_ID}?hl=en&gl=US",
+                    headers={"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"})
+    except urllib.error.HTTPError as e:
+        return {"ok": False, "why": f"store page answered HTTP {e.code}"}
     except (urllib.error.URLError, TimeoutError) as e:
         return {"ok": False, "why": f"store page didn't open ({type(e).__name__})"}
-    m = re.search(r"([\d,]+)\s+users?\b", html)
+    m = re.search(r"([\d,.]+)\s*(?:&nbsp;|\u00a0)?\s*users?\b", html, re.I)
     if not m:
-        return {"ok": False, "why": "store page shows no user count"}
-    return {"ok": True, "users": int(m.group(1).replace(",", ""))}
+        hint = "a consent page" if "consent." in html else f"{len(html)} bytes without a user count"
+        return {"ok": False, "why": f"store page gave {hint}"}
+    return {"ok": True, "users": int(re.sub(r"[,.]", "", m.group(1)))}
 
 
 def members(env) -> dict:

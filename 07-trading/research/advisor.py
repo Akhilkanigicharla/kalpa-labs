@@ -1,4 +1,4 @@
-"""A560: R&D advisory desk in SHADOW mode (23 Dec 2026, Akhil: "the r&d agent team work always enhancing and analyzing how
+"""A563: R&D advisory desk in SHADOW mode (23 Dec 2026, Akhil: "the r&d agent team work always enhancing and analyzing how
 brain taking trades and help them to take best decision as advisory").
 
 For every trade the demo bot (v1.9) opened since 22 Dec 11:52 server time, four advisers give advice from what was known

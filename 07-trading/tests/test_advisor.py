@@ -1,4 +1,4 @@
-"""A560 shadow advisory desk: trade pairing, +1R check and scoring (no lightgbm needed)."""
+"""A563 shadow advisory desk: trade pairing, +1R check and scoring (no lightgbm needed)."""
 import sys
 from pathlib import Path
 

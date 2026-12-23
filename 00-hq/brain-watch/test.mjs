@@ -1,0 +1,97 @@
+// node 00-hq/brain-watch/test.mjs — runs lib.js against a real SQLite (node:sqlite) shaped like D1, with a fake Telegram.
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { DatabaseSync } from "node:sqlite";
+import { handleFetch, runCheck, decide, authorized, parseBeat, MAX_STATE } from "./lib.js";
+
+function fakeD1() {
+  const s = new DatabaseSync(":memory:");
+  s.exec(readFileSync(new URL("./schema.sql", import.meta.url), "utf8"));
+  const prep = (sql) => {
+    let args = [];
+    const st = {
+      bind: (...a) => { args = a; return st; },
+      run: async () => { s.prepare(sql).run(...args); return { success: true }; },
+      first: async () => s.prepare(sql).get(...args) ?? null,
+      all: async () => ({ results: s.prepare(sql).all(...args) }),
+    };
+    return st;
+  };
+  return { prepare: prep, batch: async (sts) => { for (const x of sts) await x.run(); }, raw: s };
+}
+
+const KEY = "k".repeat(40);
+let sent = [];
+const tg = async (url, init) => { sent.push(JSON.parse(init.body)); return { ok: true }; };
+const env = () => ({ DB: fakeD1(), BEAT_KEY: KEY, TELEGRAM_BOT_TOKEN: "t", CEO_CHAT_ID: "1905524851", ENABLED: "1", QUIET_MIN: "45" });
+const req = (path, { method = "GET", key = KEY, headers = {}, body } = {}) =>
+  new Request("https://w.example" + path, { method, body, headers: { ...(key ? { authorization: "Bearer " + key } : {}), ...headers } });
+const beatH = { "x-brain-host": "oracle-n8n", "x-brain-service": "active", "x-brain-mem-free-mb": "540", "x-brain-load1": "0.3", "x-brain-state-age-s": "12" };
+let ok = 0; const t = async (name, fn) => { await fn(); ok++; };
+
+await t("auth: no key set refuses everything", () => assert.equal(authorized(req("/beat"), ""), false));
+await t("auth: short key refused", () => assert.equal(authorized(req("/beat", { key: "abc" }), "abc"), false));
+await t("auth: wrong key refused", () => assert.equal(authorized(req("/beat", { key: "x".repeat(40) }), KEY), false));
+await t("health is open and says nothing", async () => {
+  const r = await handleFetch(req("/health", { key: "" }), env()); assert.equal(await r.text(), "ok"); });
+await t("unauthorized beat looks like 404", async () => {
+  const r = await handleFetch(req("/beat", { method: "POST", key: "", headers: beatH, body: "{}" }), env()); assert.equal(r.status, 404); });
+await t("bad host refused", () => assert.equal(parseBeat(new Headers({ "x-brain-host": "a b/../c" }), "", 0).error, "bad host"));
+await t("oversize state refused", () => assert.equal(parseBeat(new Headers(beatH), "x".repeat(MAX_STATE + 1), 0).error, "state too big"));
+await t("junk numbers become null", () => assert.equal(parseBeat(new Headers({ ...beatH, "x-brain-load1": "NaN" }), "", 0).load, null));
+
+await t("beat stores row + state, status and state read back", async () => {
+  const e = env();
+  let r = await handleFetch(req("/beat", { method: "POST", headers: beatH, body: '{"plan":1}' }), e, 1_700_000_000_000);
+  assert.equal(r.status, 204);
+  r = await handleFetch(req("/beat", { method: "POST", headers: beatH, body: '{"plan":2}' }), e, 1_700_000_300_000);
+  r = await handleFetch(req("/state?host=oracle-n8n"), e); assert.equal(await r.text(), '{"plan":2}');
+  assert.equal(r.headers.get("x-brain-ts"), "1700000300");
+  r = await handleFetch(req("/status"), e); const j = await r.json();
+  assert.equal(j.hosts.length, 1); assert.equal(j.hosts[0].ts, 1700000300);
+  r = await handleFetch(req("/state?host=other"), e); assert.equal(r.status, 404);
+});
+
+const A = (ts, host = "h") => ({ ts, host, service: "active" });
+await t("decide: fresh + active = quiet", () => assert.equal(decide(A(1000), A(1000), "0", 1060, 45).alert, false));
+await t("decide: quiet 46 min alerts once", () => {
+  const d = decide(A(0), A(0), "0", 46 * 60, 45); assert.equal(d.alert, true); assert.equal(d.set, "1"); assert.match(d.text, /quiet since/);
+  assert.equal(decide(A(0), A(0), "1", 46 * 60, 45).alert, false); });
+await t("decide: box up, service failed alerts", () =>
+  assert.match(decide(A(0), { ts: 2700, host: "h", service: "failed" }, "0", 2760, 45).text, /reads "failed"/));
+await t("decide: old box inactive, new box active = no alarm", () =>
+  assert.equal(decide(A(2700, "a1"), { ts: 2750, host: "n8n", service: "inactive" }, "0", 2760, 45).alert, false));
+await t("decide: back after alert says so", () => assert.match(decide(A(100), A(100), "1", 160, 45).text, /is back/));
+
+await t("check: no beats ever = silent", async () => { sent = []; const d = await runCheck(env(), Date.now(), tg); assert.equal(d.alert, false); assert.equal(sent.length, 0); });
+await t("check: quiet sends one Telegram, then nothing, then back", async () => {
+  const e = env(); sent = [];
+  await handleFetch(req("/beat", { method: "POST", headers: beatH, body: "" }), e, 0);
+  await runCheck(e, 50 * 60_000, tg); await runCheck(e, 65 * 60_000, tg);
+  assert.equal(sent.length, 1); assert.equal(sent[0].chat_id, "1905524851"); assert.match(sent[0].text, /quiet since/);
+  await handleFetch(req("/beat", { method: "POST", headers: beatH, body: "" }), e, 70 * 60_000);
+  await runCheck(e, 71 * 60_000, tg); assert.equal(sent.length, 2); assert.match(sent[1].text, /is back/);
+});
+await t("check: service down on a beating box alerts", async () => {
+  const e = env(); sent = [];
+  await handleFetch(req("/beat", { method: "POST", headers: beatH, body: "" }), e, 0);
+  await handleFetch(req("/beat", { method: "POST", headers: { ...beatH, "x-brain-service": "failed" }, body: "" }), e, 50 * 60_000);
+  await runCheck(e, 51 * 60_000, tg); assert.equal(sent.length, 1); assert.match(sent[0].text, /is not running/); });
+await t("check: kill switch keeps silent", async () => {
+  const e = { ...env(), ENABLED: "0" }; sent = [];
+  await handleFetch(req("/beat", { method: "POST", headers: beatH, body: "" }), e, 0);
+  await runCheck(e, 99 * 60_000, tg); assert.equal(sent.length, 0); });
+await t("check: group/channel chat ids are never used", async () => {
+  const e = { ...env(), CEO_CHAT_ID: "-100123" }; sent = [];
+  await handleFetch(req("/beat", { method: "POST", headers: beatH, body: "" }), e, 0);
+  await runCheck(e, 99 * 60_000, tg); assert.equal(sent.length, 0); });
+await t("check: old beats pruned to the newest 2016", async () => {
+  const e = env();
+  for (let i = 0; i < 2030; i++) e.DB.raw.prepare("INSERT INTO beats (ts, host) VALUES (?, 'h')").run(i);
+  await runCheck(e, 2030 * 1000, tg);
+  assert.equal(e.DB.raw.prepare("SELECT COUNT(*) AS n FROM beats").get().n, 2016);
+});
+await t("worker.js has only a default export", () => {
+  const src = readFileSync(new URL("./worker.js", import.meta.url), "utf8");
+  assert.equal((src.match(/^export /gm) || []).length, 1); assert.match(src, /^export default/m); });
+console.log(`brain-watch: ${ok} checks passed`);

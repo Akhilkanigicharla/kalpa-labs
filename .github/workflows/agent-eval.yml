@@ -3,25 +3,61 @@ name: Agent quality eval
 # Free models only; nothing is posted or written to the queues. Results: job log line "SUMMARY" + the artifact.
 on:
   workflow_dispatch:
+    inputs:
+      mode:
+        description: "quality = model routes (A479); revise = edit-the-best-draft vs rewrite (A529); probe = a new free model vs the current one; roles = one real task per agent role on its route (A529)"
+        default: quality
+        type: choice
+        options: [quality, revise, probe, roles, assigned, local, scout, gates, bakeoff]
+      tasks:
+        description: "assigned mode: task ids, comma-separated"
+        default: ""
   push:
     branches: ["agents/quality-team"]
     paths: ["00-hq/agents/eval_quality.py", "00-hq/agents/evals/golden-quality.json"]
+# A529: revise shares the live agents' group (22 Dec run 1 beside the live agents lost 6 of 16 cases to Groq 429s), so the
+# agents runs wait while it works; it also leaves OpenRouter and the 20-a-day Gemini models to the live team. probe is short.
 permissions:
   contents: read
-concurrency: { group: agents, cancel-in-progress: false }  # never shares the free per-minute limits with a live agents run
+concurrency: { group: "${{ (inputs.mode && inputs.mode != 'quality') && format('agent-{0}', inputs.mode) || 'agents' }}", cancel-in-progress: false }  # A530: every eval mode has its own group, so a live agents run queued behind it can't cancel it while it waits (22 Dec: pending runs were cancelled)
 jobs:
   eval:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: ${{ inputs.mode == 'revise' && 240 || 120 }}
     steps:
       - uses: actions/checkout@v4
+      - if: inputs.mode == 'local'
+        uses: actions/cache@v4
+        with: { path: ~/.cache/llama.cpp, key: llama-gemma-4-e4b }
+      - name: Start the no-quota fallback model (local mode)
+        if: inputs.mode == 'local'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash 00-hq/agents/local_llm.sh && echo "KL_LOCAL_URL=http://127.0.0.1:8088" >> "$GITHUB_ENV"
       - name: Score old drafts and new drafts with the same jury
         env:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
           KL_RETRY_WAIT: "20"
-        run: python3 00-hq/agents/eval_quality.py
+          KL_EVAL_WAIT: "20"
+          MODE: ${{ inputs.mode || 'quality' }}
+          TASKS: ${{ inputs.tasks }}
+        run: |
+          case "$MODE" in
+            revise) python3 00-hq/agents/eval_revise.py ;;
+            probe)  python3 00-hq/agents/eval_revise.py --probe ;;
+            roles)  python3 00-hq/agents/eval_revise.py --roles ;;
+            local)  KL_ONLY_LOCAL=1 KL_EVAL_KINDS=copy,extract,reasoning,indic python3 00-hq/agents/eval_revise.py --roles ;;
+            scout)  python3 00-hq/agents/model_scout.py ;;
+            gates)  python3 00-hq/agents/org/eval_gates.py ;;
+            bakeoff) python3 00-hq/agents/eval_revise.py --bakeoff ;;
+            assigned) case "$TASKS" in ''|*[!A-Za-z0-9,_-]*) echo "tasks must be ids"; exit 1;; esac
+                      python3 00-hq/agents/eval_revise.py --assigned "$TASKS" ;;
+            *)      python3 00-hq/agents/eval_quality.py ;;
+          esac
       - uses: actions/upload-artifact@v4
         if: always()
         with:

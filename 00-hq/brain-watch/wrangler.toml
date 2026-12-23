@@ -1,0 +1,13 @@
+name = "kalpa-brain-watch"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+# 1 of the 5 free cron triggers on the account (no other Worker is deployed on 23 Dec 2026). UTC.
+[triggers]
+crons = ["*/15 * * * *"]
+[[d1_databases]]
+binding = "DB"
+database_name = "kalpa-brain"
+database_id = "c1717b85-df7d-47e3-ae18-bf90967aa313"
+[vars]
+ENABLED = "1"     # "0" = kill switch (beats still kept, no Telegram)
+QUIET_MIN = "45"  # minutes without a beat before Akhil hears about it

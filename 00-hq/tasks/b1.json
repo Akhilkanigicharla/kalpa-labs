@@ -1380,7 +1380,7 @@
  {
   "world": "b1",
   "priority": "P1",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-09T09:00:00Z",
   "context_chars": 20000,
   "id": "K313",
@@ -1396,10 +1396,16 @@
   ],
   "output": "00-hq/knowledge/K313.md",
   "min_items": 25,
-  "updated": "2026-12-23T06:51:43Z",
-  "tries": 2,
+  "updated": "2026-12-23T08:11:47Z",
+  "tries": 3,
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "kind": "indic",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "runner",
+  "lint_last": [
+   "9 of 25 items"
+  ],
+  "vigil_notes": "FIX: incomplete, 9 of 25 required items. Write all 25, numbered 1 to 25."
  },
  {
   "world": "b1",
@@ -2152,7 +2158,7 @@
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-23T06:53:32Z",
+  "updated": "2026-12-23T10:22:13Z",
   "kind": "copy",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
@@ -2177,6 +2183,8 @@
    "01-botbhai/docs/OFFER.md"
   ],
   "created": "2026-12-23T00:00:00Z",
-  "from": "ceo-autopilot"
+  "from": "ceo-autopilot",
+  "updated": "2026-12-23T10:23:31Z",
+  "last_error": "vigil unavailable"
  }
 ]

@@ -1,9 +1,797 @@
 {
  "version": 1,
  "credit": "Method: chrisworsey55/atlas-gic (MIT) autoresearch + Darwinian weights; Kalpa re-implementation.",
- "weights": {},
- "last_weight_day": null,
+ "weights": {
+  "Ankush": 1.05,
+  "Bhasha": 1.05,
+  "BotBhai": 1.0,
+  "Chitra": 1.05,
+  "Chitti": 0.95,
+  "Deals": 1.0,
+  "Disha": 1.05,
+  "Doot": 1.0,
+  "Echo": 1.0,
+  "Editor": 0.95,
+  "FinOps": 1.0,
+  "Forge": 1.0,
+  "Ganaka": 1.0,
+  "Ganit": 1.05,
+  "Goldfish": 0.95,
+  "Guard": 0.95,
+  "Guru": 1.0,
+  "HQ": 1.0,
+  "Janata": 1.0,
+  "Kalpa": 1.0,
+  "Kavi": 1.0,
+  "Kits": 0.95,
+  "Ledger": 1.05,
+  "Lens": 1.05,
+  "Lifeboat": 0.95,
+  "Linguist": 0.95,
+  "Mantri": 1.0,
+  "Mudra": 0.95,
+  "Natya": 1.05,
+  "Niti": 1.0,
+  "Nyaya": 1.0,
+  "Oracle": 1.0,
+  "Pixel": 1.0,
+  "Prachar": 0.95,
+  "Pratidwandi": 1.0,
+  "Probe": 0.95,
+  "Quill": 1.0,
+  "Raksha": 0.95,
+  "Reel": 0.95,
+  "Rekha": 1.05,
+  "Research": 1.0,
+  "Sahaya": 1.0,
+  "Satya": 1.0,
+  "Scout": 1.05,
+  "Scribe": 0.95,
+  "Setu": 1.05,
+  "Spardha": 1.0,
+  "Sutra": 1.0,
+  "Sutradhar": 1.05,
+  "Trading": 1.0,
+  "Translator": 1.0,
+  "Vani": 1.05,
+  "Vidhi": 1.0,
+  "Vigil": 1.0
+ },
+ "last_weight_day": "2026-12-23",
  "overlays": {},
- "experiments": [],
- "log": []
+ "experiments": [
+  {
+   "id": "AR001",
+   "agent": "Goldfish",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "All statements must be directly supported by repo files, cited with line numbers, labeled VERIFIED; otherwise mark UNVERIFIED; do not include subjective opinions as facts; limit lists to 5 items."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 10,
+    "passes": 0
+   },
+   "snapshot": {
+    "K037": [
+     1,
+     false
+    ],
+    "R-b1-goldfish-20261210": [
+     1,
+     false
+    ],
+    "R-b1-goldfish-20261217": [
+     0,
+     false
+    ],
+    "K038": [
+     0,
+     true
+    ],
+    "R-b2-goldfish-20261221": [
+     2,
+     false
+    ],
+    "K039": [
+     0,
+     true
+    ],
+    "K046": [
+     1,
+     true
+    ],
+    "K371": [
+     0,
+     false
+    ],
+    "K373": [
+     0,
+     true
+    ],
+    "R-b3-goldfish-20261212": [
+     0,
+     false
+    ],
+    "K375": [
+     0,
+     true
+    ],
+    "K378": [
+     0,
+     true
+    ],
+    "K381": [
+     0,
+     true
+    ],
+    "K384": [
+     0,
+     true
+    ],
+    "K386": [
+     0,
+     false
+    ],
+    "K389": [
+     0,
+     false
+    ],
+    "K392": [
+     0,
+     true
+    ],
+    "K395": [
+     0,
+     true
+    ],
+    "K398": [
+     1,
+     true
+    ],
+    "K400": [
+     0,
+     true
+    ],
+    "K404": [
+     0,
+     true
+    ],
+    "K405": [
+     1,
+     true
+    ],
+    "K407": [
+     0,
+     true
+    ],
+    "K410": [
+     3,
+     false
+    ],
+    "K412": [
+     1,
+     true
+    ],
+    "K414": [
+     2,
+     true
+    ],
+    "K416": [
+     0,
+     true
+    ],
+    "K421": [
+     0,
+     true
+    ],
+    "K423": [
+     3,
+     false
+    ],
+    "K425": [
+     1,
+     true
+    ],
+    "K428": [
+     2,
+     true
+    ],
+    "K430": [
+     3,
+     false
+    ],
+    "K431": [
+     2,
+     true
+    ],
+    "K433": [
+     3,
+     false
+    ],
+    "K435": [
+     1,
+     true
+    ],
+    "K437": [
+     1,
+     true
+    ],
+    "K439": [
+     0,
+     false
+    ],
+    "K441": [
+     1,
+     false
+    ],
+    "R-b3-goldfish-20261219": [
+     2,
+     false
+    ],
+    "K040": [
+     0,
+     false
+    ],
+    "K041": [
+     0,
+     false
+    ],
+    "K042": [
+     0,
+     false
+    ],
+    "K043": [
+     0,
+     false
+    ],
+    "K135": [
+     0,
+     true
+    ],
+    "K136": [
+     3,
+     false
+    ],
+    "K137": [
+     3,
+     false
+    ],
+    "K193": [
+     0,
+     true
+    ],
+    "K198": [
+     1,
+     true
+    ],
+    "R-b7-goldfish-20261213": [
+     0,
+     false
+    ],
+    "R-b7-goldfish-20261220": [
+     3,
+     false
+    ],
+    "K036": [
+     2,
+     false
+    ],
+    "K044": [
+     0,
+     true
+    ],
+    "R-hq-goldfish-20261211": [
+     0,
+     false
+    ],
+    "R-hq-goldfish-20261218": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-23T07:32:45Z"
+  },
+  {
+   "id": "AR002",
+   "agent": "Raksha",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always copy quotes verbatim from the source file without truncation, and replace all placeholders with final content before finishing."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 6,
+    "passes": 0
+   },
+   "snapshot": {
+    "R-legal-sebi-data-20261219": [
+     3,
+     false
+    ],
+    "R-legal-sebi-data-20261223": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T08:01:54Z"
+  },
+  {
+   "id": "AR003",
+   "agent": "Kits",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "You must generate all requested items completely, verifying the exact count before finishing; never truncate or provide partial lists."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 4,
+    "passes": 0
+   },
+   "snapshot": {
+    "K106": [
+     4,
+     false
+    ]
+   },
+   "started": "2026-12-23T08:14:42Z"
+  },
+  {
+   "id": "AR004",
+   "agent": "Mudra",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never state a price unless it is explicitly found in the provided repo files; otherwise, mark it as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "R-advisory-pricing-20261221": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T08:28:04Z"
+  },
+  {
+   "id": "AR005",
+   "agent": "Prachar",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Ensure every generated list, including channels and rule flags, contains a maximum of five items to strictly obey the Kalpa list length rule."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "R-advisory-promotion-20261219": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T08:43:43Z"
+  },
+  {
+   "id": "AR006",
+   "agent": "Probe",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Label all claims not directly found in the provided repository as UNVERIFIED, and format the entire response strictly in plain text using only simple sentences without markdown tables, headings, or bullet points."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "R-hq-security-20261217": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T08:53:51Z"
+  },
+  {
+   "id": "AR007",
+   "agent": "Chitti",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Count output lines before finalizing to guarantee exact line counts, complete all sentences, and strictly verify all facts against provided files without truncation."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "K003": [
+     3,
+     false
+    ],
+    "K025": [
+     0,
+     true
+    ],
+    "K077": [
+     3,
+     false
+    ],
+    "K086": [
+     4,
+     false
+    ],
+    "K088": [
+     3,
+     true
+    ]
+   },
+   "started": "2026-12-23T09:11:00Z"
+  },
+  {
+   "id": "AR008",
+   "agent": "Guard",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly verify every claim against the provided source files before writing, never inventing missing headers, tests, or risks not explicitly present in the text."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-b1-security-20261221": [
+     1,
+     false
+    ],
+    "R-b2-security-20261208": [
+     0,
+     false
+    ],
+    "R-b2-security-20261222": [
+     0,
+     false
+    ],
+    "R-b2-rules-watch-20261223": [
+     2,
+     true
+    ],
+    "R-b3-security-20261209": [
+     2,
+     false
+    ],
+    "R-b3-security-20261223": [
+     1,
+     false
+    ],
+    "R-b4-security-20261210": [
+     2,
+     true
+    ],
+    "R-b4-security-20261217": [
+     3,
+     false
+    ],
+    "R-b5-security-20261211": [
+     1,
+     false
+    ],
+    "R-b5-security-20261218": [
+     0,
+     false
+    ],
+    "R-b6-security-20261212": [
+     0,
+     false
+    ],
+    "R-b6-security-20261219": [
+     0,
+     false
+    ],
+    "R-b7-security-20261213": [
+     2,
+     false
+    ],
+    "R-b7-security-20261220": [
+     1,
+     false
+    ],
+    "R-b8-security-20261221": [
+     0,
+     false
+    ],
+    "K402": [
+     1,
+     true
+    ]
+   },
+   "started": "2026-12-23T09:25:53Z"
+  },
+  {
+   "id": "AR009",
+   "agent": "Lifeboat",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly cross-verify every price, tier, feature gating, and detail against the repo facts, marking anything absent as UNVERIFIED, and always match the exact required output item count."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "K009": [
+     0,
+     true
+    ],
+    "K010": [
+     3,
+     false
+    ],
+    "K011": [
+     0,
+     true
+    ],
+    "K028": [
+     0,
+     true
+    ],
+    "K064": [
+     1,
+     true
+    ],
+    "K100": [
+     3,
+     false
+    ],
+    "K139": [
+     3,
+     false
+    ],
+    "K190": [
+     0,
+     false
+    ],
+    "K191": [
+     1,
+     true
+    ],
+    "K194": [
+     3,
+     false
+    ],
+    "K195": [
+     0,
+     true
+    ],
+    "K197": [
+     3,
+     false
+    ],
+    "R-b4-listing-20261210": [
+     3,
+     false
+    ],
+    "R-b4-listing-20261217": [
+     1,
+     false
+    ],
+    "R-b4-listing-20261221": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T09:44:24Z"
+  },
+  {
+   "id": "AR010",
+   "agent": "Satya",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-legal-claims-deals-20261213": [
+     3,
+     false
+    ],
+    "R-legal-claims-botbhai-20261217": [
+     3,
+     false
+    ],
+    "R-legal-claims-lifeboat-20261218": [
+     3,
+     false
+    ],
+    "R-legal-claims-deals-20261220": [
+     0,
+     true
+    ],
+    "R-legal-claims-kits-20261222": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T09:56:34Z"
+  },
+  {
+   "id": "AR011",
+   "agent": "Niti",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never use placeholders like XXXXXXXXXX, and always copy quoted text word for word directly from the provided files without altering or hallucinating any content."
+   },
+   "baseline": {
+    "rate": 0.16666666666666666,
+    "n": 6,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-legal-pages-terms-20261217": [
+     2,
+     true
+    ],
+    "R-legal-pages-privacy-20261221": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T10:29:37Z"
+  }
+ ],
+ "log": [
+  {
+   "at": "2026-12-23T07:32:45Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.05,
+    "Bhasha": 1.05,
+    "Chitra": 1.05,
+    "Chitti": 0.95,
+    "Disha": 1.05,
+    "Editor": 0.95,
+    "Ganit": 1.05,
+    "Goldfish": 0.95,
+    "Guard": 0.95,
+    "Kits": 0.95,
+    "Ledger": 1.05,
+    "Lens": 1.05,
+    "Lifeboat": 0.95,
+    "Linguist": 0.95,
+    "Mudra": 0.95,
+    "Natya": 1.05,
+    "Prachar": 0.95,
+    "Probe": 0.95,
+    "Raksha": 0.95,
+    "Reel": 0.95,
+    "Rekha": 1.05,
+    "Scout": 1.05,
+    "Scribe": 0.95,
+    "Setu": 1.05,
+    "Sutradhar": 1.05,
+    "Vani": 1.05
+   }
+  },
+  {
+   "at": "2026-12-23T07:32:45Z",
+   "event": "started",
+   "id": "AR001",
+   "agent": "Goldfish",
+   "line": "All statements must be directly supported by repo files, cited with line numbers, labeled VERIFIED; otherwise mark UNVERIFIED; do not include subjective opinions as facts; limit lists to 5 items.",
+   "baseline_rate": 0.0,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T08:01:54Z",
+   "event": "started",
+   "id": "AR002",
+   "agent": "Raksha",
+   "line": "Always copy quotes verbatim from the source file without truncation, and replace all placeholders with final content before finishing.",
+   "baseline_rate": 0.0,
+   "baseline_n": 6
+  },
+  {
+   "at": "2026-12-23T08:14:42Z",
+   "event": "started",
+   "id": "AR003",
+   "agent": "Kits",
+   "line": "You must generate all requested items completely, verifying the exact count before finishing; never truncate or provide partial lists.",
+   "baseline_rate": 0.0,
+   "baseline_n": 4
+  },
+  {
+   "at": "2026-12-23T08:28:04Z",
+   "event": "started",
+   "id": "AR004",
+   "agent": "Mudra",
+   "line": "Never state a price unless it is explicitly found in the provided repo files; otherwise, mark it as UNVERIFIED.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T08:43:43Z",
+   "event": "started",
+   "id": "AR005",
+   "agent": "Prachar",
+   "line": "Ensure every generated list, including channels and rule flags, contains a maximum of five items to strictly obey the Kalpa list length rule.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T08:53:51Z",
+   "event": "started",
+   "id": "AR006",
+   "agent": "Probe",
+   "line": "Label all claims not directly found in the provided repository as UNVERIFIED, and format the entire response strictly in plain text using only simple sentences without markdown tables, headings, or bullet points.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T09:11:00Z",
+   "event": "started",
+   "id": "AR007",
+   "agent": "Chitti",
+   "line": "Count output lines before finalizing to guarantee exact line counts, complete all sentences, and strictly verify all facts against provided files without truncation.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T09:25:53Z",
+   "event": "started",
+   "id": "AR008",
+   "agent": "Guard",
+   "line": "Strictly verify every claim against the provided source files before writing, never inventing missing headers, tests, or risks not explicitly present in the text.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T09:44:24Z",
+   "event": "started",
+   "id": "AR009",
+   "agent": "Lifeboat",
+   "line": "Strictly cross-verify every price, tier, feature gating, and detail against the repo facts, marking anything absent as UNVERIFIED, and always match the exact required output item count.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T09:56:34Z",
+   "event": "started",
+   "id": "AR010",
+   "agent": "Satya",
+   "line": "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T10:29:37Z",
+   "event": "started",
+   "id": "AR011",
+   "agent": "Niti",
+   "line": "Never use placeholders like XXXXXXXXXX, and always copy quoted text word for word directly from the provided files without altering or hallucinating any content.",
+   "baseline_rate": 0.167,
+   "baseline_n": 6
+  }
+ ],
+ "floor_since": {}
 }

@@ -103,6 +103,7 @@ jobs:
       - run: python3 00-hq/tools/test_project_docs.py   # the 15 project docs map + world CLAUDE.md sections (17 Dec 2026)
       - run: python3 00-hq/tools/test_oracle_backup.py   # GitHub starts what the Oracle timer missed (18 Dec 2026)
       - run: python3 00-hq/tools/test_ceo_autopilot.py   # daily CEO money job (19 Dec 2026)
+      - run: python3 00-hq/tools/test_docs_map.py   # A550: docs map (links + roadmap ids), no model, no install (23 Dec 2026)
       - run: python3 00-hq/tools/test_no_claude_runtime.py   # nothing live runs on Claude: Oracle, n8n or GitHub only (Akhil, 19 Dec 2026)
       - run: python3 00-hq/brain/test_brain.py   # company brain on the Oracle server: policy, heal, approvals, models (22 Dec 2026)
       - run: python3 00-hq/tools/test_vendored_skills.py   # unslop + logo-design licences, pins, no trademark logos in git (19 Dec 2026)
@@ -111,6 +112,10 @@ jobs:
       - run: python3 00-hq/design/test_tap.py   # tap feedback copies + tags on every public page (Akhil, 12 Dec 2026)
       - run: python3 00-hq/design/test_motion.py   # proposed 20-transition motion kit, static checks (reel, 22 Dec 2026)
       - run: node 00-hq/agents/tooling.test.mjs
+      - run: python3 00-hq/tools/test_file_size_check.py && python3 00-hq/tools/file_size_check.py --md | tee -a "$GITHUB_STEP_SUMMARY"   # one job per file, new code <= 300 lines (Akhil's reel, 23 Dec 2026)
+      - name: Prompt cruft check (A553, Anthropic prompt-audit signals on CLAUDE.md + our skills, no model; Akhil's reel 23 Dec 2026)
+        shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
+        run: python3 00-hq/tools/test_prompt_cruft_check.py && python3 00-hq/tools/prompt_cruft_check.py --md | tee -a "$GITHUB_STEP_SUMMARY"
       - run: node 00-hq/mods/smoke.test.mjs
       - run: node 00-hq/agent-engine/flows/test_b4_review_replies.js
       - run: node 00-hq/agent-engine/flows/test_b1_frontdesk_watchdog.js
@@ -120,7 +125,7 @@ jobs:
       - run: node 00-hq/agent-engine/flows/test_b5_deal_checker.js
       - run: node 00-hq/agent-engine/flows/test_hq_morning_brief.js
       - run: python3 00-hq/agents/test_council.py && python3 00-hq/agents/test_live_status.py
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py  # A479 routing + quality gates; A491 legal/advisory teams
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py && python3 00-hq/agents/test_model_scout.py && python3 00-hq/agents/test_org.py && python3 00-hq/agents/org/org.py --check  # A479 routing + quality gates; A491 legal/advisory teams
 
   dashboards:
     # Akhil's owner dashboards (CEO Room, Kingdom, HQ office, live rooms data): their tests never ran in CI before the

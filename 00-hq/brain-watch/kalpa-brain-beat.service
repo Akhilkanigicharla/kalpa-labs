@@ -1,0 +1,14 @@
+[Unit]
+Description=Kalpa brain heartbeat to brain-watch (Cloudflare)
+After=network-online.target
+
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/kalpa/brain-watch.env
+Environment=BRAIN_STATE_DIR=/var/lib/kalpa-brain
+ExecStart=/usr/bin/python3 /opt/kalpa-brain-watch/beat.py beat
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+TimeoutStartSec=60

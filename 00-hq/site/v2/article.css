@@ -124,7 +124,9 @@ footer p{font-size:15px;color:var(--muted)}
 .flinks a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:none}
 
 /* phones: block controls end left of the 201 px Netlify badge's area, so it never covers their centre */
-@media (max-width:420px){.rows,.faq,.btn,.tablewrap{margin-right:24px}.lead{font-size:17px}}
+@media (max-width:420px){.rows,.faq,.btn,.tablewrap{margin-right:24px}.lead{font-size:17px}
+  .flinks{flex-direction:column;align-items:flex-start}}  /* footer links start at the left edge, clear of the badge */
+footer .help a{display:inline-flex;align-items:center;min-height:44px;font-weight:600}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .tree .sway,.tree .fall{animation:none}

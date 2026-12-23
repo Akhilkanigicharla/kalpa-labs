@@ -633,8 +633,9 @@
   "playbook": "unit-economics",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-23T19:55:08Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-23T20:23:04Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0
  },
  {
   "id": "D-C87",
@@ -653,7 +654,10 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
-  "source_task": "C87"
+  "source_task": "C87",
+  "updated": "2026-12-23T20:26:03Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable"
  },
  {
   "id": "D-C85",

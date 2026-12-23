@@ -2,7 +2,7 @@
 # The brain's second home on Cloudflare's free Workers plan: heartbeat + off-box state copy + a Telegram note to Akhil when
 # the brain goes quiet. Code and notes: 00-hq/brain-watch/. No Claude, no paid service.
 # Pull requests: offline tests. Merge to main / Run workflow: deploys the Worker, then installs the 5-minute heartbeat timer
-# on the brain's box (BRAIN_HOST, else N8N_ORACLE_HOST; never the gold-bot server) and checks one beat arrives.
+# on the brain's box (host input, else BRAIN_HOST, else N8N_ORACLE_HOST; never the gold-bot server) and checks one beat arrives.
 name: brain-watch
 on:
   pull_request:
@@ -11,6 +11,8 @@ on:
     branches: [main]
     paths: ["00-hq/brain-watch/**", ".github/workflows/brain-watch.yml"]
   workflow_dispatch:
+    inputs:
+      host: { description: "Brain server IP (empty = variable BRAIN_HOST, else N8N_ORACLE_HOST)", default: "" }
 permissions: { contents: read }
 concurrency:
   group: brain-watch-${{ github.event_name }}
@@ -33,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      HOST: ${{ vars.BRAIN_HOST || vars.N8N_ORACLE_HOST }}
+      HOST: ${{ inputs.host || vars.BRAIN_HOST || vars.N8N_ORACLE_HOST }}
       GOLD: ${{ vars.ORACLE_HOST }}
       U: ${{ vars.ORACLE_USER || 'ubuntu' }}
     steps:
@@ -52,6 +54,9 @@ jobs:
       - name: Worker answers
         if: steps.cf.outputs.url != ''
         run: curl -fsS --max-time 20 "${{ steps.cf.outputs.url }}/health"
+      - name: No brain server named
+        if: steps.cf.outputs.url != '' && env.HOST == ''
+        run: echo "::warning::No brain server set (BRAIN_HOST / N8N_ORACLE_HOST are empty): run this workflow with the host input to install the heartbeat."
       - name: Heartbeat timer on the brain's box
         if: steps.cf.outputs.url != '' && env.HOST != ''
         env:

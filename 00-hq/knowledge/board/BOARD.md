@@ -4,13 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-20T10:50 | marketing | handoff | M-tips-b3-2026w51b-copy-r4 | Kavi | legal findings back to Kavi |
-| 2026-12-20T12:50 | marketing | blocked | M-b8-pinveil-launch | hq | a stage failed its checks 3 times; needs a human look |
-| 2026-12-20T13:50 | marketing | request | M-b3-tracker-2026w51-pack-r3-retry | legal | legal review again: the first review failed its own checks |
-| 2026-12-20T16:50 | marketing | request | M-b8-map-story-launch-pack-r2 | legal | legal review of the full pack (posts, page, outreach) |
-| 2026-12-20T17:31 | autopilot | blocked | 20261221-tg-study | marketing | legal review blocked: 1. P0 · L3 · "free exam study tracker" · Rule: Check every price, plan, refund or "free" claim against COMPANY FACTS (nothing is on sale yet). · Fix: "exam study tracker" 2. P0 · L3 · "ఉచిత పరీక్ష అధ్ |
-| 2026-12-20T18:20 | marketing | request | M-tips-b3-2026w51b-pack-r4 | legal | legal review of the full pack (posts, page, outreach) |
-| 2026-12-20T18:50 | marketing | start | M-b3-tracker-2026w52 | advisory | campaign started for b3-tracker |
 | 2026-12-21T00:50 | marketing | handoff | M-b3-tracker-2026w51-copy-r4 | Kavi | legal findings back to Kavi |
 | 2026-12-21T02:20 | marketing | handoff | M-b3-tracker-2026w52-competitor | Pratidwandi | Janata -> Pratidwandi |
 | 2026-12-21T03:50 | marketing | handoff | M-b8-map-story-launch-copy-r3 | Kavi | legal findings back to Kavi |
@@ -44,3 +37,10 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-23T00:50 | marketing | handoff | M-b3-tracker-2026w52-copy | Kavi | Ankush -> Kavi |
 | 2026-12-23T06:36 | autopilot | waiting | 20261225-tg-evening | marketing | legal review unavailable: no free model answered |
 | 2026-12-23T20:50 | marketing | request | M-b8-pinveil-launch-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
+| 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-carousel | Chitra | Kavi -> Chitra |
+| 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-reel | Natya | Kavi -> Natya |
+| 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-image | Rekha | Kavi -> Rekha |
+| 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-telugu | Bhasha | Kavi -> Bhasha |
+| 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-hindi | Vani | Kavi -> Vani |
+| 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-seo | Sutra | Kavi -> Sutra |
+| 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-outreach | Doot | Kavi -> Doot |

@@ -10,8 +10,7 @@ Checks come from 00-hq/status/health-checks.json, one block per world:
   timer     the Oracle timer started `file` (event workflow_dispatch) within max_hours
   provider  a free model provider still accepts our key (lists models / reads key info: no tokens spent)
   extra     a result handed in by the workflow (WORLDS_EXTRA, JSON), e.g. the gold bot over read-only SSH
-  output    the job really produced something: the newest `field` time in the `list` of a repo JSON `file` is within
-            max_hours (23 Dec 2026: the deals poster ran green for 5 days while posting nothing; a green run is not output)
+  output    the job produced something lately (output_check.py; 23 Dec 2026: deals poster green 5 days, 0 posts)
 A world is DOWN if a `down` check fails, WARN if a `warn` check fails, else OK; `info` checks never alert.
 A check with "active_ist": "HH:MM-HH:MM" only counts inside that IST window (no night alarms for daytime jobs).
 
@@ -23,8 +22,7 @@ has its own backup: an hourly check after 09:30 IST sends it if nothing did yet 
 
 Modes:
   --mode check  (hourly) Telegram only when a world changes state, and again every 12 h while it stays bad
-  --mode daily  (08:30 IST) the full all-worlds note, sent once per IST day (a late GitHub cron and the Oracle timer may both
-                start it; the second one stays quiet)
+  --mode daily  (08:30 IST) the full all-worlds note, sent once per IST day (a second start that day stays quiet)
   --mode auto   daily between 08:30 and 08:59 IST, else check (what the Oracle timer starts)
 State (last status per world) lives in --state FILE (kept between runs by the Actions cache).
 Sends to Akhil's PRIVATE chat only (CEO_CHAT_ID); without TELEGRAM_BOT_TOKEN, or with --dry-run, it prints.
@@ -32,6 +30,7 @@ Sends to Akhil's PRIVATE chat only (CEO_CHAT_ID); without TELEGRAM_BOT_TOKEN, or
 Exit code 0 always for check/daily (alerts are the signal); 2 for bad usage. Standard library only; never prints keys.
 """
 import json, os, sys, urllib.error, urllib.request
+from output_check import check_output
 from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
@@ -98,23 +97,6 @@ def check_timer(c, runs, now):
         return "has not started any run (GitHub cron is the only clock now)"
     h = (now - parse_ts(started[0]["created_at"])).total_seconds() / 3600
     return f"last start {ago(h)}" if h > c["max_hours"] else None
-
-
-def check_output(c, now, root=ROOT):
-    """The newest c["field"] timestamp in the list c["list"] of the JSON file c["file"] (repo path) is within max_hours."""
-    path = os.path.normpath(os.path.join(root, c["file"]))
-    if not path.startswith(os.path.normpath(root) + os.sep):
-        return "file is outside the repo"
-    try:
-        rows = json.load(open(path, encoding="utf-8")).get(c["list"]) or []
-    except (OSError, ValueError):
-        return "could not read its record"
-    times = [t for t in (parse_ts(str(r.get(c["field"], ""))) for r in rows if isinstance(r, dict)) if t]
-    if not times:
-        return "nothing recorded yet"
-    newest = max(t if t.tzinfo else t.replace(tzinfo=IST) for t in times)
-    h = (now - newest).total_seconds() / 3600
-    return f"last one {ago(h)} (job runs green but produced nothing)" if h > c["max_hours"] else None
 
 
 PROVIDERS = {  # url, env key, header builder. Listing models or reading key info costs no tokens.
@@ -198,8 +180,7 @@ def oracle_from_ssh(text):
     if kv.get("coder_timer") not in ("enabled", None):
         coder = {"ok": False, "detail": f"night-shift coder timer is {kv.get('coder_timer') or 'missing'}"}
     n8n = kv.get("n8n", "")
-    return {"timer_svc": svc("on-time timer", "timer_result", "timer_exit", 0.5),
-            "coder": coder,
+    return {"timer_svc": svc("on-time timer", "timer_result", "timer_exit", 0.5), "coder": coder,
             "n8n_oracle": {"ok": n8n == "healthy", "detail": "n8n healthy" if n8n == "healthy" else f"n8n container is {n8n or 'missing'}"}}
 
 
@@ -233,10 +214,8 @@ def run_checks(cfg, now, env, extra, runs_for, get=http):
                     p = check_timer(c, runs_for(c["file"]), now)
                 elif t == "provider":
                     p = check_provider(c, env, get)
-                elif t == "extra":
-                    p = check_extra(c, extra)
-                elif t == "output":
-                    p = check_output(c, now)
+                elif t in ("extra", "output"):  # output: output_check.py (a green run that produced nothing)
+                    p = check_extra(c, extra) if t == "extra" else check_output(c, now)
                 else:
                     p = f"unknown check type {t}"
             except Exception as e:  # one broken check never hides the others

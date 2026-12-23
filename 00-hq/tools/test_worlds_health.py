@@ -4,6 +4,7 @@ import json, os, sys, tempfile
 from datetime import datetime, timedelta, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import worlds_health as wh
+import output_check as oc_mod
 
 NOW = datetime(2026, 12, 18, 3, 0, tzinfo=timezone.utc)
 iso = lambda d: d.strftime("%Y-%m-%dT%H:%M:%SZ")
@@ -219,16 +220,16 @@ oc = {"file": "x/state.json", "list": "posted", "field": "at", "max_hours": 30}
 def write_state(rows):
     json.dump({"posted": rows}, open(os.path.join(od, "x", "state.json"), "w"))
 write_state([{"at": "2026-12-14T10:42:00+05:30"}, {"at": (NOW - timedelta(hours=5)).isoformat()}])
-check(wh.check_output(oc, NOW, od) is None, "a post 5 h ago is healthy (newest wins, not the last row)")
+check(oc_mod.check_output(oc, NOW, od) is None, "a post 5 h ago is healthy (newest wins, not the last row)")
 write_state([{"at": "2026-12-18T22:39:00+05:30"}])
-p = wh.check_output(oc, datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc), od)
+p = oc_mod.check_output(oc, datetime(2026, 12, 23, 12, 0, tzinfo=timezone.utc), od)
 check(p and "h ago" in p and "produced nothing" in p, f"5 quiet days are caught: {p}")
 write_state([])
-check(wh.check_output(oc, NOW, od) == "nothing recorded yet", "empty record is named")
-check(wh.check_output({**oc, "file": "../etc/passwd"}, NOW, od) == "file is outside the repo", "no reading outside the repo")
-check(wh.check_output({**oc, "file": "x/missing.json"}, NOW, od) == "could not read its record", "missing file is named")
+check(oc_mod.check_output(oc, NOW, od) == "nothing recorded yet", "empty record is named")
+check(oc_mod.check_output({**oc, "file": "../etc/passwd"}, NOW, od) == "file is outside the repo", "no reading outside the repo")
+check(oc_mod.check_output({**oc, "file": "x/missing.json"}, NOW, od) == "could not read its record", "missing file is named")
 write_state([{"at": "2026-12-23T10:00:00"}])  # no zone: read as IST, like the poster writes
-check(wh.check_output(oc, datetime(2026, 12, 23, 5, 0, tzinfo=timezone.utc), od) is None, "naive time read as IST")
+check(oc_mod.check_output(oc, datetime(2026, 12, 23, 5, 0, tzinfo=timezone.utc), od) is None, "naive time read as IST")
 
 # the real config is valid: every check has a known type, a label and a level
 real = json.load(open(os.path.join(wh.ROOT, "00-hq", "status", "health-checks.json"), encoding="utf-8"))

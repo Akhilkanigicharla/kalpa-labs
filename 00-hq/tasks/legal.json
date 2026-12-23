@@ -1542,5 +1542,156 @@
   "reviewed": "2026-12-23T02:25:53Z",
   "review_note": "its draft was closed (rejected)",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-legal-pages-terms-20261224",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Niti",
+  "title": "Terms, refund and delivery pages vs company facts (Thursday)",
+  "details": "Follow your SOP. Compare every price, refund window and delivery promise on these pages with COMPANY FACTS, then check them against L1-L30. If no page follows the checklist, the pages are not built yet: list terms, refunds and shipping under Missing pages and stop.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "00-hq/site/terms.html",
+   "00-hq/site/refunds.html",
+   "00-hq/site/shipping.html"
+  ],
+  "created": "2026-12-24T00:00:00Z",
+  "recurring": "pages-terms",
+  "playbook": "legal-pages-keeper",
+  "kind": "legal",
+  "context_chars": 34000,
+  "updated": "2026-12-23T18:53:47Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "R-legal-claims-botbhai-20261224",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Claims and dark-patterns check: BotBhai add-on pages (Thursday)",
+  "details": "Follow your SOP. Check the add-on pages for unbacked results, WhatsApp claims (the number is parked), price and renewal wording.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "00-hq/site/botbhai/add-ons/index.html",
+   "00-hq/site/botbhai/add-ons/win-back/index.html"
+  ],
+  "created": "2026-12-24T00:00:00Z",
+  "recurring": "claims-botbhai",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 20000
+ },
+ {
+  "id": "L-M-tips-b8-2026w52-pack-r2-retry",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b8-2026w52-pack-r2-retry (marketing): Marketing pack for legal review: posts, page and outreach (M-tips-b8-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-24T00:00:00Z",
+  "source_task": "M-tips-b8-2026w52-pack-r2-retry",
+  "pack": true
+ },
+ {
+  "id": "L-M-tips-b3-2026w51b-pack-r4",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-tips-b3-2026w51b-pack-r4 (marketing): Marketing pack for legal review: posts, page and outreach (M-tips-b3-2",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-tips-b3-2026w51b-r4.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-24T00:00:00Z",
+  "source_task": "M-tips-b3-2026w51b-pack-r4",
+  "pack": true
+ },
+ {
+  "id": "L-CEO-b2-20261223-2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of CEO-b2-20261223-2 (b2): SEO page draft for Kalpa Photo Studio – one checked‑photo rule",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sutra); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/CEO-b2-20261223-2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-24T00:00:00Z",
+  "source_task": "CEO-b2-20261223-2"
+ },
+ {
+  "id": "L-R-b4-seo-20261223",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b4-seo-20261223 (b4): SEO page draft for Tab Lifeboat: next 'todo' row in the content plan",
+  "details": "Follow your SOP. The first file is the draft to check (written by Sutra); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b4-seo-20261223.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-24T00:00:00Z",
+  "source_task": "R-b4-seo-20261223"
+ },
+ {
+  "id": "L-R-b5-post-20261223",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-post-20261223 (b5): Telugu Deals: one channel post template for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-post-20261223.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-24T00:00:00Z",
+  "source_task": "R-b5-post-20261223"
+ },
+ {
+  "id": "L-R-b3-tip-20261223",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b3-tip-20261223 (b3): Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Echo); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b3-tip-20261223.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-24T00:00:00Z",
+  "source_task": "R-b3-tip-20261223"
  }
 ]

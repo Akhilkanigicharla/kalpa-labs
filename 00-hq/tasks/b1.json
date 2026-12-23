@@ -2158,7 +2158,7 @@
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-23T16:52:20Z",
+  "updated": "2026-12-23T17:21:09Z",
   "kind": "copy",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
@@ -2167,7 +2167,7 @@
   ],
   "tries": 1,
   "vigil_notes": "FIX:\n- sale claim: \"available now\" next to a price, but nothing is on sale yet (company-facts.md): write 'opens soon'",
-  "last_error": "no model answered",
+  "last_error": "vigil unavailable",
   "judge_misses": 0
  },
  {
@@ -2185,7 +2185,7 @@
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-23T16:03:20Z",
+  "updated": "2026-12-23T17:22:31Z",
   "kind": "copy",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
@@ -2196,6 +2196,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- leaked working (our prompt's labels): \"Vigil\": a reader can't use this; cut it\n- leaked working (talks about the prompt): \"the prompt asks\": a reader can't use this; cut it",
   "draft_prev": "<thought>Social post draft for BotBhai.\nOne of three verticals: Gym, Salon, Real Estate. (I'll choose Gym).\n~80 words.\nSpecific use-case, price tier, relevant emoji, CTA (\"DM us for a free demo\").\nMention vertical explicitly, use brand voice, follow Kalpa Rules (no \"buy now\", no \"on sale\", no WhatsApp API claims, no fake results).\nEnglish, Telugu, Hindi, Tenglish, Hinglish.\n\n    *   *BotBhai Prices:*\n        *   Starter: ₹999 once.\n        *   Lite: ₹1,999 setup + ₹999/month.\n        *   Standard: ₹2,999 setup + ₹1,499/month.\n        *   Pro: ₹9,999 setup + ₹4,999/month.\n    *   *Sale Status:* NOTHING is on sale. Use \"opens soon\" and offer the early list.\n    *   *WhatsApp:* No WhatsApp Business API claim. Use website chat/Telegram.\n    *   *Humanizer:* No \"not x but y\", no dramatic fragments, no \"guaranteed\", no bold as decoration.\n\n    *   *Vertical:* Gym.\n    *   *Use-case:* Handling membership queries or booking trial sessions.\n    *   *Price Tier:* Lite (₹1,999 setup + ₹999/month).\n    *   *CTA:* DM us for a free demo.\n\n    *   *Drafting (English):*\n        Gym owners, stop losing leads to slow replies. BotBhai handles your membership queries and trial bookings automatically. Get your gym on autopilot.\n        Lite plan: ₹1,999 setup + ₹999/month.\n        Opens soon. DM us for a free demo. 🏋️\n\n    *   *Adding other languages (as per Vigil's fix):*\n        Telugu: జిమ్ ఓనర్స్, మీ క్వరీస్ ఆటోమేటిక్‌గా 핸들 చేయండి. (Gym owners, handle your queries automatically.)\n        Hindi: जिम ओनर्स, अपनी मेंबरशिप क्वेरीज को ऑटोमेट करें। (Gym owners, automate your membership queries.)\n        Tenglish: Gym owners, queries ni automate cheyandi.\n        Hinglish: Gym owners, membership queries ko automate karo.\n\n    *   *Wait, the prompt asks for a \"single social-media post\".* Usually, this means one post that might be multilingual or a set of versions. Vigil's fix says \"add the language switcher or a short note in Telugu/Hindi/Tenglish/Hinglish\". I will provide the main post in English and the translated versions for the other 4 languages.\n\n    *   *Refining the English version for \"Humanizer\" rules:*\n        Avoid: \"Stop losing leads\" (salesy/dramatic).\n        Better: \"Manage your gym membership queries and trial bookings without manual typing.\"\n\n    *   *Checking Price/Sale rules:*\n        \"Lite plan: ₹1,999 setup + ₹999/month. Opens soon.\" (Correct).\n\n    *   *Checking WhatsApp API:*\n        No mention of API.\n\n    *   *Checking Lists:*\n        Max 5 items. (I have 5 languages).\n\n    *   *English:*\n        Manage your gym membership queries and trial bookings without manual typing. BotBhai handles the routine questions so you can focus on training. 🏋️\n\n        Lite plan: ₹1,999 setup + ₹999/month.\n        Opens soon. DM us for a free demo.\n\n    *   *Telugu:*\n        మీ జిమ్ మెంబర్‌షిప్ క్వరీస్ మరియు ట్రయల్ బుకింగ్స్‌ను ఆటోమేట్ చేయండి. BotBhai మీ పనిని సులభతరం చేస్తుంది. 🏋️\n\n        Lite plan: ₹1,999 setup + ₹999/month.\n        త్వరలో ప్రారంభం. ఫ్రీ డెమో కోసం DM చేయండి.\n\n    *   *Hindi:*\n        अपने जिम की मेंबरशिप क्वेरीज और ट्रायल बुकिंग्स को ऑटोमेट करें। BotBhai आपके रूटीन सवालों को संभालता है। 🏋️\n\n        Lite plan: ₹1,999 setup + ₹999/month.\n        जल्द शुरू होगा। फ्री डेमो के लिए DM करें।\n\n    *   *Tenglish:*\n        Mee gym membership queries and trial bookings ni automate cheyandi. BotBhai routine questions ni handle chestundi. 🏋️\n\n        Lite plan: ₹1,999 setup + ₹999/month.\n        Opens soon. Free demo kosam DM cheyandi.\n\n    *   *Hinglish:*\n        Apne gym ki membership queries aur trial bookings ko automate karo. BotBhai routine questions handle kar lega. 🏋️\n\n        Lite plan: ₹1,999 setup + ₹999/month.\n        Opens soon. Free demo ke liye DM karo.\n\n    *   Single post? Yes (provided in 5 languages).\n    *   ~80 words? Yes.\n    *   Vertical (Gym)? Yes.\n    *   Use-case (Queries/Bookings)? Yes.\n    *   Price tier (Lite)? Yes.\n    *   Emoji? Yes.\n    *   CTA (\"DM us for a free demo\")? Yes.\n    *   No \"buy now\"? Yes.\n    *   No API claim? Yes.\n    *   No fake results? Yes.\n    *   Humanized? Yes.\n\n    *Self-Correction during final polish:* Ensure I don't use bold for decoration. Ensure I don't use \"not x but y\".\n\n    *Wait, the prompt asks for \"a single social-media post\".* I will present it as one post with the language options.\n\n    *Final check on \"Opens soon\":* COMPANY FACTS says \"Never write 'buy now'... Write 'opens soon' and offer the early list.\"\n\n    *Final check on \"Free demo\":* The prompt explicitly asks for \"DM us for a free demo\". This is allowed as it's a demo, not a sale.\n\n    *Final check on \"BotBhai 14-day pilot\":* COMPANY FACTS says \"Free today: BotBhai 14-day pilot\". I can mention this or stick to the prompt's CTA. The prompt's CTA is specific: \"DM us for a free demo\". I will stick to that.</thought>1. English\nManage your gym membership queries and trial bookings without manual typing. BotBhai handles the routine questions so you can focus on training. 🏋️\n\nLite plan: ₹1,999 setup + ₹999/month.\nOpens soon. DM us for a free demo.\n\n2. Telugu\nమీ జిమ్ మెంబర్‌షిప్ క్వరీస్ మరియు ట్రయల్ బుకింగ్స్‌ను ఆటోమేట్ చేయండి. BotBhai మీ పనిని సులభతరం చేస్తుంది. 🏋️\n\nLite plan: ₹1,999 setup + ₹999/month.\nత్వరలో ప్రారంభం. ఫ్రీ డెమో కోసం DM చేయండి.\n\n3. Hindi\nअपने जिम की मेंबरशिप क्वेरीज और ट्रायल बुकिंग्स को ऑटोमेट करें। BotBhai आपके रूटीन सवालों को संभालता है। 🏋️\n\nLite plan: ₹1,999 setup + ₹999/month.\nजल्द शुरू होगा। फ्री डेमो के लिए DM करें।\n\n4. Tenglish\nMee gym membership queries and trial bookings ni automate cheyandi. BotBhai routine questions ni handle chestundi. 🏋️\n\nLite plan: ₹1,999 setup + ₹999/month.\nOpens soon. Free demo kosam DM cheyandi.\n\n5. Hinglish\nApne gym ki membership queries aur trial bookings ko automate karo. BotBhai routine questions handle kar lega. 🏋️\n\nLite plan: ₹1,999 setup + ₹999/month.\nOpens soon. Free demo ke liye DM karo.",
-  "best_rank": -2
+  "best_rank": -2,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable"
  }
 ]

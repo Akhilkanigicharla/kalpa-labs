@@ -7,7 +7,7 @@
   "hours": 47180,
   "last_hour": "2026-12-23 09:00:00"
  },
- "price": 3608.52,
+ "price": 3608.41,
  "regime": {
   "kind": "trend down",
   "d1_volatility_vs_100d": 0.92,
@@ -38,34 +38,34 @@
  },
  "papers": [
   {
-   "title": "Same Agent, Different Conclusion: Why Recovery-Method Evaluation Is Underspecified",
-   "published": "2026-12-21",
-   "link": "http://arxiv.org/abs/2612.34839v1",
+   "title": "Markovian Shock-Source Tracing and Multidimensional Asset Roles in Exchange Rates, Gold Futures, and Bitcoin",
+   "published": "2026-09-03",
+   "link": "http://arxiv.org/abs/2609.03437v1",
+   "rule_to_test": "dollar index as an input"
+  },
+  {
+   "title": "Distribution-Free test for Changepoint Detection in Angular Mean Direction: Application in Finance",
+   "published": "2026-08-08",
+   "link": "http://arxiv.org/abs/2608.08112v1",
    "rule_to_test": ""
   },
   {
-   "title": "Engineered Price Integration and Locally Formed Trading: Evidence from Onchain Perpetuals",
-   "published": "2026-12-18",
-   "link": "http://arxiv.org/abs/2612.34649v2",
+   "title": "Testing for Smooth Structural Change in Cointegrated Systems",
+   "published": "2026-08-04",
+   "link": "http://arxiv.org/abs/2608.03773v1",
    "rule_to_test": ""
   },
   {
-   "title": "Trading Loops for Layers: Distilling Recurrent-Depth Transformers into Feed-Forward Students",
-   "published": "2026-12-16",
-   "link": "http://arxiv.org/abs/2612.26865v1",
-   "rule_to_test": "transformer model in the forecast benchmark"
-  },
-  {
-   "title": "When Does Hindsight Supervision Help Commodity Futures Forecasting? Evidence from Matched Neural Controls, Latent Factor Audits, and Signal-to-Noise Transitions",
-   "published": "2026-12-09",
-   "link": "http://arxiv.org/abs/2612.14486v2",
+   "title": "Trend-Adjusted Time Series Models with an Application to Gold Price Forecasting",
+   "published": "2026-01-19",
+   "link": "http://arxiv.org/abs/2601.12706v2",
    "rule_to_test": "deep sequence model in the forecast benchmark"
   },
   {
-   "title": "ParetoPush: Expanding the Accuracy-Efficiency Frontier of Search Agents Beyond Their Natural Rollouts",
-   "published": "2026-12-08",
-   "link": "http://arxiv.org/abs/2612.14034v1",
-   "rule_to_test": ""
+   "title": "Gold Price Prediction Using Long Short-Term Memory and Multi-Layer Perceptron with Gray Wolf Optimizer",
+   "published": "2025-12-27",
+   "link": "http://arxiv.org/abs/2512.22606v1",
+   "rule_to_test": "deep sequence model in the forecast benchmark"
   }
  ],
  "events_next_48h": [],
@@ -81,7 +81,7 @@
    "setup": "H1 liquidity (untaken swing low)",
    "side": -1,
    "trigger": 3583.91,
-   "cancel": 3631.79,
+   "cancel": 3631.69,
    "kind": "run through resting sell stops",
    "distance_atr": 2.11,
    "direction_to_reach": -1,
@@ -103,14 +103,14 @@
    "trigger": 3625.41,
    "cancel": 3570.91,
    "kind": "breakout above the channel",
-   "distance_atr": 1.45,
+   "distance_atr": 1.46,
    "direction_to_reach": 1,
    "skip_by_forecast_gate": false,
-   "p_reach_24h": 0.676,
+   "p_reach_24h": 0.674,
    "p_side_24h": 0.473,
    "confirmations": [],
    "allowed_by_v19": true,
-   "score": 0.3198,
+   "score": 0.3188,
    "rank": 2
   },
   {
@@ -119,10 +119,10 @@
    "trigger": 3570.91,
    "cancel": 3695.02,
    "kind": "breakout below the channel",
-   "distance_atr": 3.23,
+   "distance_atr": 3.22,
    "direction_to_reach": -1,
    "skip_by_forecast_gate": false,
-   "p_reach_24h": 0.333,
+   "p_reach_24h": 0.335,
    "p_side_24h": 0.527,
    "confirmations": [
     "4H EMA50 agrees",
@@ -130,23 +130,23 @@
     "dollar and real yields agree"
    ],
    "allowed_by_v19": true,
-   "score": 0.3074,
+   "score": 0.3085,
    "rank": 3
   },
   {
    "setup": "H1 liquidity (untaken swing high)",
    "side": 1,
    "trigger": 3631.22,
-   "cancel": 3585.24,
+   "cancel": 3585.14,
    "kind": "run through resting buy stops",
-   "distance_atr": 1.95,
+   "distance_atr": 1.96,
    "direction_to_reach": 1,
    "skip_by_forecast_gate": false,
-   "p_reach_24h": 0.577,
+   "p_reach_24h": 0.575,
    "p_side_24h": 0.473,
    "confirmations": [],
    "allowed_by_v19": true,
-   "score": 0.2728,
+   "score": 0.2718,
    "rank": 4
   },
   {
@@ -155,14 +155,14 @@
    "trigger": 3631.72,
    "cancel": 3570.91,
    "kind": "break of yesterday's high",
-   "distance_atr": 1.99,
+   "distance_atr": 2.0,
    "direction_to_reach": 1,
    "skip_by_forecast_gate": false,
-   "p_reach_24h": 0.569,
+   "p_reach_24h": 0.567,
    "p_side_24h": 0.473,
    "confirmations": [],
    "allowed_by_v19": true,
-   "score": 0.269,
+   "score": 0.2681,
    "rank": 5
   },
   {
@@ -171,7 +171,7 @@
    "trigger": 3695.02,
    "cancel": 3570.91,
    "kind": "breakout above the channel",
-   "distance_atr": 7.43,
+   "distance_atr": 7.44,
    "direction_to_reach": 1,
    "skip_by_forecast_gate": false,
    "p_reach_24h": 0.0,

@@ -117,7 +117,7 @@ def regime(h: pd.DataFrame) -> dict:
 
 
 # ------------------------------------------------------------------ model agent
-def p_up_24h(h: pd.DataFrame, bench: dict | None) -> dict:
+def p_up_24h(h: pd.DataFrame, bench: dict | None, brain: dict | None = None) -> dict:
     """P(gold higher in 24 h) from the last closed hour."""
     X = FB.features(h); c = h.close.values; y = (np.r_[c[24:], [np.nan] * 24] > c).astype(float); y[-24:] = np.nan
     tr = np.arange(250, len(h) - 24); tr = tr[~np.isnan(y[tr])][-60000:]
@@ -129,9 +129,15 @@ def p_up_24h(h: pd.DataFrame, bench: dict | None) -> dict:
     except ImportError:
         p = float(np.nanmean(y[tr][-2000:])); used = "base rate (LightGBM not installed)"
     edge = bool(bench and bench.get("any_passes"))
-    return dict(p_up=round(p, 3), model=used, proven_edge=edge,
-                note=("a benchmark model passed: " + str(bench["best"]["model"])) if edge else
-                     "no model beat a coin flip after costs in the benchmark: treat this probability as a weak hint")
+    gate = bool(brain and any(w.startswith("g") for w in brain.get("verdict", {}).get("winners", [])))
+    if edge:
+        note = "a benchmark model passed: " + str(bench["best"]["model"])
+    elif gate:
+        note = ("on its own it does not call gold's direction better than a coin flip after costs, but as a filter on v1.9's "
+                "trades (skip a trade it gives under 40%) it passed the walk-forward test")
+    else:
+        note = "no model beat a coin flip after costs in the benchmark: treat this probability as a weak hint"
+    return dict(p_up=round(p, 3), model=used, proven_edge=edge, passed_as_trade_filter=gate, note=note)
 
 
 # ------------------------------------------------------------------ planner agent
@@ -189,10 +195,17 @@ def plan(h: pd.DataFrame, reg: dict, fc: dict, macro: dict) -> list:
         if macro.get("available") and ((macro["gold_reading"] == "tailwind" and o["side"] > 0) or (macro["gold_reading"] == "headwind" and o["side"] < 0)):
             conf.append("dollar and real yields agree")
         allowed = not (reg["wild_gold_skip_on"] and o["setup"] in WILD_SETUPS)
-        rows.append(dict(o, trigger=round(o["trigger"], 2), cancel=round(o["cancel"], 2), p_reach_24h=round(pt, 3),
+        rows.append(dict(o, trigger=round(o["trigger"], 2), skip_by_forecast_gate=bool(p_side < 0.40), cancel=round(o["cancel"], 2), p_reach_24h=round(pt, 3),
                          p_side_24h=round(p_side, 3), confirmations=conf, allowed_by_v19=allowed,
                          score=round(pt * p_side * (1 + 0.25 * len(conf)) * (1.0 if allowed else 0.0), 4)))
-    rows = sorted(rows, key=lambda r: -r["score"])[:N_SETUPS]
+    merged = {}
+    for r in sorted(rows, key=lambda r: -r["score"]):                       # one scenario per side and level
+        key = (r["side"], r["trigger"])
+        if key in merged:
+            merged[key]["setup"] += " + " + r["setup"]; merged[key]["allowed_by_v19"] |= r["allowed_by_v19"]
+        else:
+            merged[key] = dict(r)
+    rows = sorted(merged.values(), key=lambda r: -r["score"])[:N_SETUPS]
     for i, r in enumerate(rows, 1):
         r["rank"] = i
     return rows
@@ -239,7 +252,7 @@ def run(args) -> dict:
     bench = json.loads(Path(args.bench).read_text()) if args.bench and Path(args.bench).exists() else None
     brain = json.loads(Path(args.brain).read_text()) if args.brain and Path(args.brain).exists() else None
     now = h.index.max() + pd.Timedelta("1h")
-    reg = regime(h); mac = macro_now(args.macro); fc = p_up_24h(h, bench)
+    reg = regime(h); mac = macro_now(args.macro); fc = p_up_24h(h, bench, brain)
     out_dir = Path(args.out); out_dir.mkdir(parents=True, exist_ok=True)
     prev = json.loads((out_dir / "latest.json").read_text()) if (out_dir / "latest.json").exists() else None
     rep = dict(made_at_utc=str(now), data=info, price=round(float(h.close.iloc[-1]), 2), regime=reg, macro=mac,
@@ -272,7 +285,7 @@ def markdown(r: dict) -> str:
     L_ += ["", "| # | Setup | Side | Trigger | Cancel if | Chance to reach in 24 h | Forecast agrees | Confirmations |", "|---|---|---|---|---|---|---|---|"]
     for s in r["setups"]:
         L_.append(f"| {s['rank']} | {s['setup']} ({s['kind']}) | {'buy' if s['side'] > 0 else 'sell'} | {s['trigger']:,.2f} | {s['cancel']:,.2f} | "
-                  f"{round(s['p_reach_24h'] * 100)}% | {round(s['p_side_24h'] * 100)}% | {', '.join(s['confirmations']) or 'none'} |")
+                  f"{round(s['p_reach_24h'] * 100)}% | {round(s['p_side_24h'] * 100)}%{' (gate skips)' if s.get('skip_by_forecast_gate') else ''} | {', '.join(s['confirmations']) or 'none'} |")
     y = r.get("yesterday")
     if y and "n" in y:
         L_ += ["", f"Yesterday's plan: {y['reached']} of {y['n']} setups reached (the plan expected {y['predicted_reached']})."]

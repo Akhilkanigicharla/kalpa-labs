@@ -5,7 +5,7 @@ const { chromium } = require('playwright');
 const tag = process.argv[2] || 'after', out = path.join(__dirname, 'unslop', 'ceoroom');
 const d3 = fs.readFileSync(process.env.D3 || require.resolve('d3/dist/d3.min.js'), 'utf8');
 const page0 = fs.readFileSync(path.join(__dirname, 'ceo-room-dashboard.html'), 'utf8')
-  .replace('<link rel="stylesheet" href="office.css">', '').replace('<script src="office.js"></script>', '').replace('<script src="rooms.js"></script>', '')
+  .replace('<link rel="stylesheet" href="office.css">', '').replace('<script src="office.js"></script>', '').replace('<script src="rooms.js"></script>', '').replace('<script src="ideas.js"></script>', '')
   .replace('<link rel="stylesheet" href="tap.css">', () => `<style>${fs.readFileSync(path.join(__dirname, 'tap.css'), 'utf8')}</style>`)
   .replace('<script src="tap.js" defer></script>', () => `<script>${fs.readFileSync(path.join(__dirname, 'tap.js'), 'utf8')}</script>`);
 const roadmap = [

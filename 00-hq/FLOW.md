@@ -22,3 +22,7 @@ settings that Akhil sets (rule 1).
 
 ## Marketing ML (A501, 18 Dec 2026)
 In: Wikimedia pageviews (public, CC0), Kalpa's exam calendar, the Upworthy archive (public, CC BY 4.0), and later results of Kalpa's own posts from official APIs (`00-hq/knowledge/marketing/ml/results.jsonl`). Out: trends.json and slot_times.json read by the swarm and the autopilot; no personal data enters or leaves.
+
+## Idea pipeline view (money scout, 23 Dec 2026)
+In: `00-hq/status/money-scout.json` (written by the money scout run; shape in `00-hq/status/money-scout.sample.json`). Out: a read-only view, no writes back.
+Two readers of the same file through `00-hq/design/ceo-room-ideas.js`: the CEO Room (dataset `money_scout` = the JSON uploaded as an artifact file; the card mounts at the top of the Work tab) and the private page `00-hq/design/idea-pipeline.html` (fetches `../status/money-scout.json`). The file holds internet text, so it is shown as text only and only http(s) addresses become links.

@@ -160,7 +160,7 @@ jobs:
       - run: node 00-hq/design/kingdom-launch.test.js && node 00-hq/design/kingdom-streak.test.js && node 00-hq/design/kingdom-safety.test.js
       - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
       - run: python 00-hq/design/test_kingdom_ux.py && python 00-hq/design/test_hq_office_ux.py
-      - name: CEO Room in Chromium at 390 px (UX, office, rooms, company/tree/agents, screenshots)
+      - name: CEO Room in Chromium at 390 px (UX, office, rooms, company/tree/agents, idea pipeline, screenshots)
         run: |
           mkdir -p /tmp/dash && (cd /tmp/dash && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.56.0 d3@7.9.0)
           export NODE_PATH=/tmp/dash/node_modules D3=/tmp/dash/node_modules/d3/dist/d3.min.js
@@ -168,6 +168,7 @@ jobs:
           node 00-hq/design/ceo-room-office.test.js
           node 00-hq/design/ceo-room-rooms.test.js
           node 00-hq/design/ceo-room-parts.test.js
+          node 00-hq/design/ceo-room-ideas.test.js
           node 00-hq/design/ceo-room-shots.js ci
       - uses: actions/upload-artifact@v4
         if: always()

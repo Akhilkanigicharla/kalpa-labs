@@ -61,6 +61,7 @@ PAGES = {
     "02-jobcard/web/index.html": None,  # tap files land in web/vendor/ via web/build.mjs (vendor/ is built, not committed)
     "06-finops/design/landing.html": None, "06-finops/design/xray.html": None, "06-finops/design/dashboard.html": None,
     "00-hq/design/ceo-room-dashboard.html": "",  # CEO Room artifact (published from files: tap.css + tap.js sit beside it)
+    "00-hq/design/idea-pipeline.html": "",  # money scout idea pipeline, private owner page beside tap.css + tap.js
 }
 
 # owner dashboards published as ONE html document (Kingdom control room, HQ office template -> hq_office.py output)

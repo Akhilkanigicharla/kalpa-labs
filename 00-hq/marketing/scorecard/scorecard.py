@@ -66,7 +66,8 @@ def visits(env, now: datetime) -> dict:
         raw = HTTP("POST", url, {"data": [{"attributes": {"queries": [q]}}]}, {"Authorization": f"Bearer {tok}"})
         items = json.loads(raw)["data"][0]["attributes"]["items"]
     except urllib.error.HTTPError as e:
-        return {"ok": False, "why": f"Netlify answered HTTP {e.code}"}
+        msg = re.sub(r"\s+", " ", e.read().decode("utf-8", "replace"))[:160] if hasattr(e, "read") else ""
+        return {"ok": False, "why": f"Netlify answered HTTP {e.code}" + (f": {msg}" if msg else "")}
     except (urllib.error.URLError, KeyError, IndexError, ValueError, TimeoutError) as e:
         return {"ok": False, "why": f"Netlify didn't answer ({type(e).__name__})"}
     robots = [i for i in items if is_robot(i)]
@@ -94,6 +95,9 @@ def installs(now: datetime) -> dict:
     m = re.search(r"([\d,.]+)\s*(?:&nbsp;|\u00a0)?\s*users?\b", html, re.I)
     if not m:
         hint = "a consent page" if "consent." in html else f"{len(html)} bytes without a user count"
+        near = [html[max(0, i.start() - 60):i.end() + 30] for i in re.finditer(r"[Uu]sers", html)][:3]
+        if near and os.environ.get("SCORECARD_DEBUG"):
+            print("store page near 'users':", [re.sub(r"\s+", " ", n) for n in near])
         return {"ok": False, "why": f"store page gave {hint}"}
     return {"ok": True, "users": int(re.sub(r"[,.]", "", m.group(1)))}
 

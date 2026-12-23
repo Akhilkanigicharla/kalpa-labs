@@ -4,6 +4,7 @@
   "type": "module",
   "description": "A303: @netlify/blobs (MIT) holds the shared chat rate-limit count across function copies",
   "dependencies": {
-    "@netlify/blobs": "11.1.12"
+    "@netlify/blobs": "11.1.12",
+    "@simplewebauthn/server": "14.2.1"
   }
 }

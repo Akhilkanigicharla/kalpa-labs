@@ -661,7 +661,17 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-22T22:21:35Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-23T02:51:06Z",
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 2,
+  "vigil_notes": "FIX:\n- You need the full b6 section from `CONTENT-PLAN.md` (title, target words, evidence, status) to draft the SEO page.\n- Provide a list of existing files in `00-hq/knowledge/` to ensure the draft isn’t duplicate.\n- Share the b6 world README (or equivalent) that describes built features, pricing, and any guardrail details.\n- Once the missing information is supplied, create the SEO draft following Kalpa rules (no sales language, only verified facts, English/Telugu as needed)."
  }
 ]

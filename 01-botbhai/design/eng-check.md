@@ -1,6 +1,6 @@
 # Engineering checks: botbhai
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (145) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (147) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -75,7 +75,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
 | Database rules (RLS on every table, security_invoker views, DEFINER functions pin search_path, private storage buckets) | PASS | 3 SQL file(s) checked |
 
-## All 145 items (fill: done / not relevant + why / missing + roadmap id)
+## All 147 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -224,6 +224,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 143 | Unicode username takeover (Spotify, 2013) | manual |
 | 144 | Nothing Internal in a Deploy | manual |
 | 145 | Clone Test | manual |
+| 146 | Owner Admin Page | partly done: admin console A132 + A541 (joined date, newest bill, search); last sign-in + sign-in help → A543 |
+| 147 | Feature Off Switch Without a Deploy | missing: A542 (per-salon pause only) |
 
 ## Webhook door (A245, `botbhai/webhook-door/`, 14 Nov 2026)
 Test: `node 01-botbhai/botbhai/webhook-door/test.mjs` (37 checks, also in `test-all.sh`).

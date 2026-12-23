@@ -5,7 +5,7 @@ Object.assign(process.env, { BILLING_ADMIN_KEY: ADMIN });
 const now = Date.now(), ago = (h) => new Date(now - h * 3600e3).toISOString();
 const { store } = require("./_fake.js")({
   clients: [
-    { id: "11111111-1111-4111-8111-111111111111", name: "Glow Studio", niche: "salon", active: true, config: { business: "Glow Studio" }, dashboard_token: "secret-key-never-shown" },
+    { id: "11111111-1111-4111-8111-111111111111", name: "Glow Studio", niche: "salon", active: true, config: { business: "Glow Studio" }, dashboard_token: "secret-key-never-shown", created_at: "2026-11-20T05:00:00Z" },
     { id: "22222222-2222-4222-8222-222222222222", name: "శ్రీ లక్ష్మి 💇 Beauty Parlour & Spa With A Very Long Name Indeed", niche: "salon", active: true, config: {} },
     { id: "33333333-3333-4333-8333-333333333333", name: "Old Gym", niche: "gym", active: false, config: {} },
   ],
@@ -23,6 +23,11 @@ const { store } = require("./_fake.js")({
     { client_id: "22222222-2222-4222-8222-222222222222", fn: "reminders", detail: "send failed", at: new Date(now - 60e3).toISOString() },
   ],
   sessions: [{ client_id: "11111111-1111-4111-8111-111111111111", contact: "919812345678", status: "bot", state: {} }],
+  invoices: [
+    { number: "KL/26-27/010", client_id: "11111111-1111-4111-8111-111111111111", period: "Nov 2026", total_paise: 149900, status: "paid", issued_on: "2026-11-30", view_key: "vk-never-shown-1", paid_ref: "UTR123456" },
+    { number: "KL/26-27/011", client_id: "11111111-1111-4111-8111-111111111111", period: "Dec 2026", total_paise: 149900, status: "due", issued_on: "2026-12-20", view_key: "vk-never-shown-2" },
+    { number: "KL/26-27/012", client_id: "11111111-1111-4111-8111-111111111111", period: "Dec 2026 (typo)", total_paise: 999900, status: "void", issued_on: "2026-12-21", view_key: "vk-never-shown-3" },
+  ],
   kalpa_admins: [{ user_id: "aaaaaaaa-0000-4000-8000-000000000001" }],
   audit_log: [],
 });
@@ -73,6 +78,13 @@ let k = 0; const ok = (name) => { k++; console.log("  ✓ " + name); };
   assert.ok(!JSON.stringify(r.data).includes("secret-key-never-shown") && !/dashboard_key|owner_whatsapp|phone_number_id/.test(r.body), "no keys or numbers leave the server");
   assert.strictEqual(r.headers["Cache-Control"], "no-store");
   ok("health: last message, reminders this week, errors today, paused/errors/quiet/ok; no secrets in the reply");
+
+  // ---- admin page reel (23 Dec 2026): the day they joined and their newest bill (void ones skipped), no invoice keys or UTRs
+  assert.strictEqual(byId[C1].joined_at, "2026-11-20T05:00:00Z");
+  assert.deepStrictEqual(byId[C1].last_bill, { period: "Dec 2026", rupees: 1499, status: "due" }, "newest non-void bill; the void typo is skipped");
+  assert.strictEqual(byId[C2].joined_at, null); assert.strictEqual(byId[C2].last_bill, null, "no bill yet → null, never a guess");
+  assert.ok(!/vk-never-shown|UTR123456|KL\/26-27/.test(r.body), "no invoice view keys, payment refs or numbers leave the server");
+  ok("joined date + newest bill (period, ₹, due/paid) per salon; void bills skipped; no invoice keys or UTRs in the reply");
 
   // ---- pause + resume (logged with who did it)
   r = await call("POST", { action: "pause", client_id: C1 });

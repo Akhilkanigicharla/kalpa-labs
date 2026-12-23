@@ -1528,13 +1528,14 @@
   "status": "todo",
   "created": "2026-12-23T00:00:00Z",
   "source_task": "R-b5-post-20261222",
-  "updated": "2026-12-23T00:54:37Z",
+  "updated": "2026-12-23T01:23:28Z",
   "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
   "vmodel": "facts_check",
   "lint_last": [
    "line 5: the quoted words \"ASCI Disclosure: This post contains affiliate link\" are not in the file reviewed; copy them exactly or drop the finding"
   ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- line 5: the quoted words \"ASCI Disclosure: This post contains affiliate link\" are not in the file reviewed; copy them exactly or drop the finding"
+  "vigil_notes": "FIX:\n- line 5: the quoted words \"ASCI Disclosure: This post contains affiliate link\" are not in the file reviewed; copy them exactly or drop the finding",
+  "last_error": "vigil unavailable"
  }
 ]

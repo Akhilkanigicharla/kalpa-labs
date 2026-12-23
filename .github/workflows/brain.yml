@@ -103,6 +103,45 @@ jobs:
                   print(f"| {mode}: {cat} | {pb[0]}/{pb[1]} | {pa[0]}/{pa[1]} |")
           EOF
 
+  local-arm:
+    # The always-on local model on an ARM CPU like Oracle's free Ampere A1 (now 2 OCPU / 12 GB): llama.cpp held to 2
+    # threads on GitHub's free ARM runner (Neoverse N2, a little faster than the A1's N1). Speed (llama-bench) and the
+    # brain's real answers to 14 of the 56 questions with NO hosted model, so every answer is the local model's or the records'.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["unsloth/Qwen3-4B-Instruct-2507-GGUF:Q4_0", "ggml-org/gemma-4-E4B-it-GGUF:Q4_0", "ggml-org/Qwen3.5-4B-GGUF:Q4_K_M"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Start the local model on 2 threads
+        env: { GH_TOKEN: "${{ github.token }}", KL_LOCAL_MODEL: "${{ matrix.model }}", KL_LOCAL_THREADS: "2" }
+        run: bash 00-hq/brain/local_model.sh ci
+      - name: Speed on 2 threads (llama-bench, 512-token prompt, 128-token reply)
+        run: |
+          D="$RUNNER_TEMP/llama"; f=$(find ~/.cache/llama.cpp -name '*.gguf' ! -name 'mmproj*' ! -name 'mtp*' | head -1)
+          if [ -x "$D/llama-bench" ]; then LD_LIBRARY_PATH="$D" "$D/llama-bench" -m "$f" -t 2 -p 512 -n 128 -r 1 -o md | tee -a "$GITHUB_STEP_SUMMARY"; else echo "no llama-bench in this build"; fi
+      - name: The brain's answers with only the local model (14 questions)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CEO_CHAT_ID: "1"
+          KL_LOCAL_URL: http://127.0.0.1:8088
+          KL_LOCAL_KEY: local
+        run: |
+          python3 00-hq/brain/kb_build.py "$RUNNER_TEMP/kb.sqlite" > /dev/null
+          python3 00-hq/brain/eval_brain.py answer --sample 14 --kb "$RUNNER_TEMP/kb.sqlite" --out "$RUNNER_TEMP/local.json"
+          python3 - "$RUNNER_TEMP/local.json" "${{ matrix.model }}" <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, statistics, sys
+          d = json.load(open(sys.argv[1])); secs = [r["seconds"] for r in d["rows"]]
+          local = sum(1 for r in d["rows"] if r["answer"].rstrip().endswith("(local)"))
+          print(f"### {sys.argv[2]} on 2 threads: {d['score']}/{d['of']} right; {local} answered by the local model; "
+                f"median {statistics.median(secs)} s, slowest {max(secs)} s per answer")
+          EOF
+
   local-model:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest

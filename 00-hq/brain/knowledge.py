@@ -84,9 +84,12 @@ class Knowledge:
             for rank, row in enumerate(rows[:60]):
                 key = (row[2], row[1][:120])
                 fused.setdefault(key, [0.0, row])[0] += 1.0 / (60 + rank)
-        scored = []
+        scored, words = [], set(self.terms(question))
         for score, (title, body, src, kind, date) in fused.values():
             lift = (2.0 if kinds and kind in kinds else 1.0) * (1.6 if kind in prefer else 1.0)
+            if words:  # re-rank: a piece that holds more of the question's own words comes first
+                low = (title + " " + body).lower()
+                lift *= 1 + 0.6 * sum(w in low for w in words) / len(words)
             scored.append((score * math.sqrt(self.WEIGHT.get(kind, 1.0) * self._fresh(date, today)) * lift, title, body, src, kind, date))
         scored.sort(key=lambda x: -x[0])
         out, per = [], {}
@@ -98,6 +101,14 @@ class Knowledge:
             if len(out) >= k:
                 break
         return out + self.linked(out[:2], terms, set(per), follow) if follow and terms else out
+
+    def pinned(self, src, limit=6):
+        """Every piece of one source, in order (company basics, the shop catalogue): given with answers as they are."""
+        if not self.ok():
+            return []
+        with sqlite3.connect(f"file:{self.path}?mode=ro", uri=True) as db:
+            rows = db.execute("SELECT title, body, src, kind, date FROM kb WHERE src = ? ORDER BY rowid LIMIT ?", (src, limit)).fetchall()
+        return [{"title": r[0], "body": r[1], "src": r[2], "kind": r[3], "date": r[4]} for r in rows]
 
     @staticmethod
     def _fresh(date, today):

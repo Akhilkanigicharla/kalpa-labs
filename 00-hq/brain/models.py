@@ -50,16 +50,17 @@ class Models:
     def chain(self, job):
         return [dict(self.models[i], id=i) for i in self.routes.get(job, self.routes["plan"]) if i in self.models]
 
-    def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False):
+    def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False, local=None):
         """(text, model) from the first free model on the job's route that answers, or (None, None). partial_ok: a
-        reply cut off at max_tokens is kept up to its last full line (fine for a chat answer, never for JSON)."""
+        reply cut off at max_tokens is kept up to its last full line (fine for a chat answer, never for JSON).
+        local: None = the whole route, False = hosted models only, True = only the local model on our own server."""
         day = self._day()
         if sum(day["calls"].values()) >= self.cap:
             return None, None
         size = sum(len(m.get("content", "")) for m in messages)
         for m in self.chain(job):
             key = self.env.get(m["key"], "")
-            if not key or (avoid and m.get("family") == avoid):
+            if not key or (avoid and m.get("family") == avoid) or (local is not None and bool(m.get("local")) != local):
                 continue
             name, url = m["model"], m["url"]
             if day["calls"].get(name, 0) >= m.get("day_cap", 10):

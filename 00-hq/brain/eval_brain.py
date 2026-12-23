@@ -5,7 +5,7 @@ questions it says I don't know and or zero".
   python3 eval_brain.py context [--code DIR] [--kb FILE] [--notion FILE] [--out FILE]
       Do the facts a right answer needs reach the model? Builds the brain's real prompt (live facts read from GitHub +
       the knowledge base search) for every question and checks each expected fact is in it. No model is called.
-  python3 eval_brain.py answer  [same options] [--part I/N] [--pause SECONDS]
+  python3 eval_brain.py answer  [same options] [--part I/N] [--pause SECONDS] [--sample N]
       The full answer from the free models, checked the same way, plus: a bare "I don't know" always fails.
 
 --code DIR runs another copy of the brain (for example main's, to measure "before"). Reads GitHub with GH_TOKEN or
@@ -82,11 +82,13 @@ def check(text, gs):
     return not missing, missing
 
 
-def run(mode, code, kb, notion, out, part="1/1", pause=0.0):
+def run(mode, code, kb, notion, out, part="1/1", pause=0.0, sample=0):
     with open(os.path.join(HERE, "eval_questions.json")) as f:
         qs = json.load(f)["questions"]
     i, n = (int(x) for x in part.split("/"))
     qs = qs[(i - 1) * len(qs) // n:i * len(qs) // n]  # parts let two runs take turns on the same free quotas
+    if sample:  # every k-th question, for slow runs (the local model on 2 CPU cores)
+        qs = qs[::max(1, len(qs) // sample)][:sample]
     b = load_brain(code, kb, notion)
     try:
         b.watch()  # the live facts the server keeps: money, blockers, open PRs, scorecard
@@ -108,17 +110,21 @@ def run(mode, code, kb, notion, out, part="1/1", pause=0.0):
             why = "" if ok else f"missing {missing}"
         else:
             time.sleep(pause)  # free models limit requests per minute; Akhil does not ask 56 questions a minute
+            t0 = time.time()
             text = b.answer(item["q"]) or ""
+            secs = round(time.time() - t0, 1)
             ok, missing = check(text, gs)
             bare = bool(DONT_KNOW.search(text)) and not SHOWED_WORK.search(text)
             ok = ok and bare is False and bool(text)
             why = "no answer" if not text else ("bare 'I don't know'" if bare else ("" if not missing else f"missing {missing}"))
         rows.append({"id": item["id"], "cat": item["cat"], "q": item["q"], "ok": ok, "why": why,
-                     **({"answer": text[:1200]} if mode == "answer" else {})})
+                     **({"answer": text[:1200], "seconds": secs} if mode == "answer" else {})})
         p = per.setdefault(item["cat"], [0, 0])
         p[0] += ok
         p[1] += 1
-        print(f"{'PASS' if ok else 'FAIL'} {item['id']} {item['q']}" + (f"  ({why})"[:160] if why else ""), flush=True)
+        tag = re.search(r"\(([\w./:@ -]{2,60})\)\s*$", text) if mode == "answer" else None  # the model's name only
+        took = f" [{rows[-1]['seconds']} s, {tag.group(1) if tag else '?'}]" if mode == "answer" else ""
+        print(f"{'PASS' if ok else 'FAIL'} {item['id']} {item['q']}{took}" + (f"  ({why})"[:160] if why else ""), flush=True)
     total = sum(r["ok"] for r in rows)
     print(f"\n{mode} score: {total}/{len(rows)}  " + "  ".join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(per.items())))
     if out:  # parts add up in one file
@@ -144,4 +150,4 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(2)
     run(a[0], os.path.abspath(arg(a, "--code", HERE)), arg(a, "--kb", os.environ.get("BRAIN_KB", "")),
-        arg(a, "--notion"), arg(a, "--out"), arg(a, "--part", "1/1"), float(arg(a, "--pause", "0")))
+        arg(a, "--notion"), arg(a, "--out"), arg(a, "--part", "1/1"), float(arg(a, "--pause", "0")), int(arg(a, "--sample", "0")))

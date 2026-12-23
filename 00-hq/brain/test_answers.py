@@ -135,6 +135,24 @@ class AnswerTests(unittest.TestCase):
         out = b.answer("How many sales this month?")
         self.assertIn("Exam kits (₹199)", out)
 
+    def test_local_model_gets_a_short_prompt_when_hosted_models_are_out(self):
+        b, _, _, _ = self.brain("x")
+        b.env["KL_LOCAL_URL"] = "http://127.0.0.1:8088"
+        b.models.env["KL_LOCAL_URL"] = "http://127.0.0.1:8088"
+        sent = []
+        def call(body):
+            sent.append(body)
+            if body["model"] != "local":
+                return 429, {"error": {"message": "limit: 20 per day"}}
+            return reply("0 sales so far [live].\nThe kits page is closed.")
+        b.models.call = Fake([("POST", r".", call)])
+        out = b.answer("How much money have we made?")
+        local = [x for x in sent if x["model"] == "local"]
+        self.assertEqual(len(local), 1)
+        self.assertLess(len(local[0]["messages"][1]["content"]), 8000)
+        self.assertIn("0 sales so far", out)
+        self.assertIn("(local)", out)
+
     def test_long_answer_is_kept_not_dropped(self):
         long = "0 sales so far [live].\nKits page is closed.\nPayPal waits on a bank check.\nhalf a li"
         b, _, _, _ = self.brain("x")
@@ -159,6 +177,33 @@ class AnswerTests(unittest.TestCase):
         with open(os.path.join(b.st.dir, "actions.jsonl")) as f:
             self.assertNotIn("private client", f.read())
         self.assertEqual(b.st.d["asks_log"][-1]["q"], "How much money did my private client pay?")
+
+
+class CheckTests(unittest.TestCase):
+    def test_window_finds_the_number_deep_in_a_note(self):
+        import answers
+        body = "intro " * 400 + "The advisory desk rule made $10,775 against $9,498." + " tail" * 50
+        self.assertIn("10,775", answers.window(body, ["advisory", "desk"], 300))
+
+    def test_fact_check_flags_numbers_it_was_not_given(self):
+        import answers
+        ctx = "v1.9 made $9,498; the desk rule made $10,775; PR 214 is a draft"
+        self.assertEqual(answers.unsupported("The desk rule made $10,775 (PR 214).", ctx, "q"), [])
+        self.assertEqual(answers.unsupported("It made $12,400 last year.", ctx, "q"), ["$12,400"])
+
+    def test_basics_reach_the_model_and_odd_numbers_are_flagged(self):
+        path = os.path.join(tempfile.mkdtemp(), "kb.sqlite")
+        toy_kb(path, [("Company basics", "Website: kalpalabs.dpdns.org", "00-hq/brain/knowledge/company-basics.md", "owner", "2026-12-23")]
+               + [(f"Doc {i}", "filler words", f"d{i}.md", "doc", "2026-12-01") for i in range(3)], {"site": "s"})
+        seen = []
+        def model(body):
+            seen.append(body["messages"][1]["content"])
+            return reply("Our site is kalpalabs.dpdns.org and it had 4,321 visits.")
+        b, _, _ = make(env={"GEMINI_API_KEY": "m", "BRAIN_KB": path}, models_call=Fake([("POST", r".", model)]))
+        b.company_now = lambda max_age_min=10: {}
+        out = b.answer("What is our website address?")
+        self.assertIn("kalpalabs.dpdns.org", seen[-1])
+        self.assertIn("could not find 4,321", out)
 
 
 class EvalSetTests(unittest.TestCase):

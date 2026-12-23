@@ -42,7 +42,8 @@ from of_features import of_features  # noqa: E402
 
 REAL = dict(extra=0.15, swap_long=12.60, swap_short=4.60)          # demo broker's logged figures + $0.20 slippage
 NOT_X = set(MB.COLS) | {"y", "r_stress", "usd", "lot", "skip", "mult"}
-N_TRIALS = 134                                                       # every trial in research/trials.csv up to this run
+MISTAKE_RULES: dict = {}
+N_TRIALS = 136                                                       # every trial in research/trials.csv up to this run
 
 
 def build_v20(m):
@@ -124,6 +125,8 @@ def walk_forward(t, X):
         if k in ("lgbm", "ensemble"):
             mult[f"{k} kelly x vol"] = km * vm
     mult["vol target (no ML)"] = vm
+    sk, hf, used = QM.mistake_rules_wf(t, P.folds(t.t_in.values, t.t_out.values))
+    mult["mistake rules: skip (no ML)"] = sk; mult["mistake rules: half size (no ML)"] = hf; MISTAKE_RULES.update(used)
     for k in er:
         ok = ~np.isnan(er[k]); q20, med = erq[k][:, 0], erq[k][:, 1]
         mult[f"{k} filter"] = np.where(ok & (er[k] < q20), 0.0, 1.0)
@@ -134,7 +137,8 @@ def walk_forward(t, X):
 
 def expected_r(t, X):
     """Wave 2: learn the trade's R itself (a 3-to-1 winner is worth three 1R losers), not just win or lose.
-    lgbm_er: LightGBM regression on R after stress costs (Huber loss, winners clipped at 8R);
+    lgbm_er: LightGBM regression on R after stress costs (squared error, so it learns the MEAN R; run 2 used Huber,
+    which learns something near the median R of -1 for a 25% win rate, and skipped nearly everything; winners clipped at 8R);
     lgbm_wt: LightGBM win/lose classifier weighted by |R|, turned into an expected R with the training payoff."""
     import lightgbm as lgb
     y = np.clip(t.r_stress.values, -1.5, 8.0); A = t[X].values.astype(float); out = {k: np.full(len(t), np.nan) for k in ("lgbm_er", "lgbm_wt")}
@@ -143,7 +147,7 @@ def expected_r(t, X):
               colsample_bytree=0.6, reg_lambda=5.0, random_state=0, deterministic=True, force_row_wise=True, verbose=-1)
     for qs, tr, te in P.folds(t.t_in.values, t.t_out.values):
         cut = int(len(tr) * 0.8); fit, cal = tr[:cut], tr[cut:]
-        rg = lgb.LGBMRegressor(objective="huber", alpha=1.5, **kw).fit(A[fit], y[fit])
+        rg = lgb.LGBMRegressor(objective="regression", **kw).fit(A[fit], y[fit])
         pc = rg.predict(A[cal]); out["lgbm_er"][te] = rg.predict(A[te]); q["lgbm_er"][te] = [np.quantile(pc, 0.2), np.median(pc)]
         yb = (y[fit] > 0).astype(int); cl = lgb.LGBMClassifier(**kw).fit(A[fit], yb, sample_weight=np.abs(y[fit]) + 0.05)
         aw = y[fit][y[fit] > 0].mean(); al = -y[fit][y[fit] <= 0].mean()
@@ -198,7 +202,7 @@ def main(path, out_dir, macro_csv=None, cot_csv=None):
         rk = I.rank(); res["importance_stability_spearman"] = round(float(np.nanmean([rk.iloc[:, i].corr(rk.iloc[:, i + 1], method="spearman")
                                                                                        for i in range(rk.shape[1] - 1)])), 3)
     mk = QM.mistakes(t)
-    res["mistakes"] = mk.to_dict("records"); (out / "mistakes-journal.md").write_text(QM.journal(mk, str(pd.Timestamp.now(tz="UTC").date())))
+    res["mistakes"] = mk.to_dict("records"); res["mistake_rules_by_quarter"] = MISTAKE_RULES; (out / "mistakes-journal.md").write_text(QM.journal(mk, str(pd.Timestamp.now(tz="UTC").date())))
     (out / "quant-ml-2026-12-23.json").write_text(json.dumps(res, indent=1, default=str))
     print("PASSED", [k for k, b in res["bots"].items() if b.get("pass")], flush=True)
     return 0

@@ -65,3 +65,13 @@ def test_memory_uses_closed_trades_only():
     assert np.isnan(a.mem_setup_r20.values[0]) and a.mem_setup_r20.values[10] == 1.0
     mk = QM.mistakes(t.assign(t_in=t.t_in + pd.DateOffset(years=0)).assign(t_in=pd.date_range("2018-01-01", periods=40, freq="1D")))
     assert {"lens", "value", "r_sum"} <= set(mk.columns)
+
+
+def test_mistake_rules_learn_from_past_only():
+    import quant_ml_mistakes as QM
+    ti = pd.date_range("2014-01-01", "2018-12-31", freq="8h"); n = len(ti); side = np.where(np.arange(n) % 2, 1, -1)
+    r = np.where(side < 0, -0.5, 0.5); r[ti >= "2018-01-01"] = 0.5                        # sells lose until 2018
+    t = pd.DataFrame(dict(t_in=ti, t_out=ti + pd.Timedelta(hours=4), name="A", side=side, r_stress=r))
+    sk, hf, used = QM.mistake_rules_wf(t, P.folds(t.t_in.values, t.t_out.values))
+    assert "side: sell" in used["2017-01-01"] and sk[(t.t_in >= "2017-01-01").values & (side < 0)].max() == 0.0
+    assert sk[(t.t_in < "2017-01-01").values].min() == 1.0 and set(hf) <= {0.5, 1.0}

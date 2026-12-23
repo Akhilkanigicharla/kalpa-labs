@@ -44,9 +44,8 @@ def memory(t: pd.DataFrame) -> pd.DataFrame:
     return t
 
 
-def mistakes(t: pd.DataFrame, usd: pd.Series | None = None) -> pd.DataFrame:
-    """One row per (lens, value): trades, R sum, win share, $ if given; worst first. Uses 2017+ trades."""
-    d = t[t.t_in >= "2017-01-01"].copy(); d["usd_"] = usd.reindex(d.index).values if usd is not None else np.nan
+def lenses(d: pd.DataFrame) -> dict:
+    """Each trade's value under every lens (what was true at entry)."""
     lens = {"setup": d.name.astype(str), "session": pd.Series(_sess(d), index=d.index), "side": np.where(d.side > 0, "buy", "sell")}
     if "vol_rank250" in d:
         lens["volatility"] = pd.cut(d.vol_rank250, [-0.01, 0.33, 0.66, 1.01], labels=["calm", "normal", "wild"]).astype(str)
@@ -60,7 +59,13 @@ def mistakes(t: pd.DataFrame, usd: pd.Series | None = None) -> pd.DataFrame:
         lens["Asian range"] = np.select([d.asia_break > 0, d.asia_break < 0], ["broken with trade", "broken against trade"], "inside")
     if "td_h4_bos" in d:
         lens["4H structure"] = np.select([d.td_h4_bos > 0, d.td_h4_bos < 0], ["with trade", "against trade"], "none")
-    rows = []
+    return {k: np.asarray(v).astype(str) for k, v in lens.items()}
+
+
+def mistakes(t: pd.DataFrame, usd: pd.Series | None = None) -> pd.DataFrame:
+    """One row per (lens, value): trades, R sum, win share, $ if given; worst first. Uses 2017+ trades."""
+    d = t[t.t_in >= "2017-01-01"].copy(); d["usd_"] = usd.reindex(d.index).values if usd is not None else np.nan
+    lens = lenses(d); rows = []
     for ln, v in lens.items():
         g = d.groupby(pd.Series(np.asarray(v), index=d.index))
         for k, x in g:
@@ -68,6 +73,23 @@ def mistakes(t: pd.DataFrame, usd: pd.Series | None = None) -> pd.DataFrame:
                              r_avg=round(float(x.r_stress.mean()), 3), win=round(float((x.r_stress > 0).mean()), 3),
                              usd=round(float(x.usd_.sum()), 0) if x.usd_.notna().any() else None))
     return pd.DataFrame(rows).sort_values("r_sum").reset_index(drop=True)
+
+
+def mistake_rules_wf(t: pd.DataFrame, folds, min_trades: int = 200, worst_r: float = -20.0):
+    """The self-improving loop, tested honestly: before each test quarter, read the mistakes of trades CLOSED before it
+    (purged), and avoid any (lens, value) with at least `min_trades` trades, average R below 0 and R total below
+    `worst_r`. Returns (skip multiplier, half-size multiplier, rules used per quarter)."""
+    L = lenses(t); r = t.r_stress.values; skip = np.ones(len(t)); half = np.ones(len(t)); used = {}
+    for qs, tr, te in folds:
+        bad = []
+        for ln, v in L.items():
+            s = pd.DataFrame(dict(v=v[tr], r=r[tr])).groupby("v").r.agg(["count", "mean", "sum"])
+            bad += [(ln, k) for k, x in s.iterrows() if x["count"] >= min_trades and x["mean"] < 0 and x["sum"] < worst_r]
+        hit = np.zeros(len(te), bool)
+        for ln, k in bad:
+            hit |= L[ln][te] == k
+        skip[te[hit]] = 0.0; half[te[hit]] = 0.5; used[str(qs.date())] = [f"{a}: {b}" for a, b in bad]
+    return skip, half, used
 
 
 def journal(mk: pd.DataFrame, when: str, n: int = 12) -> str:

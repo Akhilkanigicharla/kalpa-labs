@@ -128,3 +128,5 @@ T0131,2026-12-23 18:00,H-quant-ml-meta,lgbm_er_filter,"{""desc"": ""LightGBM Hub
 T0132,2026-12-23 18:00,H-quant-ml-meta,lgbm_er_size,"{""desc"": ""expected-R size 0-1.5x, skip E[R]<=0""}","OANDA M1 2009-2026, research/quant_ml_run.py",1,,,,,,,,,,,,,
 T0133,2026-12-23 18:00,H-quant-ml-meta,lgbm_wt_filter_size,"{""desc"": ""|R|-weighted classifier -> expected R: filter / size""}","OANDA M1 2009-2026, research/quant_ml_run.py",1,,,,,,,,,,,,,
 T0134,2026-12-23 18:00,H-quant-ml-meta,mistakes_journal,"{""desc"": ""loss analysis by setup/session/regime/news/EMA/FVG/Asia/4H""}","OANDA M1 2009-2026, research/quant_ml_run.py",1,,,,,,,,,,,,,
+T0135,2026-12-23 18:15,H-quant-ml-meta,mistake_rules_skip,"{""desc"": ""walk-forward: skip lens/value groups with 200+ past trades, avg R<0, total < -20R""}","OANDA M1 2009-2026, research/quant_ml_run.py",1,,,,,,,,,,,,,
+T0136,2026-12-23 18:15,H-quant-ml-meta,mistake_rules_half,"{""desc"": ""same groups at half size""}","OANDA M1 2009-2026, research/quant_ml_run.py",1,,,,,,,,,,,,,

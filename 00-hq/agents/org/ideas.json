@@ -1,0 +1,36 @@
+{
+ "ideas": [
+  {
+   "title": "Implement Automated Task Handoff Protocol for Zero-Activity Roles",
+   "kind": "process",
+   "why": "The 'Owner registry keeper' role has 0 tasks and 0 good outcomes, indicating a broken workflow or lack of defined responsibilities. Standardizing a handoff protocol ensures every role has active, trackable tasks, improving overall reliability and professional accountability.",
+   "by": "exec-gatekeeper",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0001",
+   "at": "2026-12-23T07:33:17Z"
+  },
+  {
+   "title": "Standardize Quality Control Checklist for Orchestrator Outputs",
+   "kind": "reliability",
+   "why": "The CEO orchestrator and Chief of staff both have 3.0 stars with only 3 and 2 good tasks out of 7 respectively. Implementing a strict QC checklist before task completion will reduce error rates and increase the 'good' task ratio, making the service more reliable for clients.",
+   "by": "exec-gatekeeper",
+   "reach": 0.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0002",
+   "at": "2026-12-23T07:33:17Z"
+  }
+ ]
+}

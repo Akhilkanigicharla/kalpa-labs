@@ -1,9 +1,341 @@
 {
  "version": 1,
  "credit": "Method: chrisworsey55/atlas-gic (MIT) autoresearch + Darwinian weights; Kalpa re-implementation.",
- "weights": {},
- "last_weight_day": null,
+ "weights": {
+  "Ankush": 1.05,
+  "Bhasha": 1.05,
+  "BotBhai": 1.0,
+  "Chitra": 1.05,
+  "Chitti": 0.95,
+  "Deals": 1.0,
+  "Disha": 1.05,
+  "Doot": 1.0,
+  "Echo": 1.0,
+  "Editor": 0.95,
+  "FinOps": 1.0,
+  "Forge": 1.0,
+  "Ganaka": 1.0,
+  "Ganit": 1.05,
+  "Goldfish": 0.95,
+  "Guard": 0.95,
+  "Guru": 1.0,
+  "HQ": 1.0,
+  "Janata": 1.0,
+  "Kalpa": 1.0,
+  "Kavi": 1.0,
+  "Kits": 0.95,
+  "Ledger": 1.05,
+  "Lens": 1.05,
+  "Lifeboat": 0.95,
+  "Linguist": 0.95,
+  "Mantri": 1.0,
+  "Mudra": 0.95,
+  "Natya": 1.05,
+  "Niti": 1.0,
+  "Nyaya": 1.0,
+  "Oracle": 1.0,
+  "Pixel": 1.0,
+  "Prachar": 0.95,
+  "Pratidwandi": 1.0,
+  "Probe": 0.95,
+  "Quill": 1.0,
+  "Raksha": 0.95,
+  "Reel": 0.95,
+  "Rekha": 1.05,
+  "Research": 1.0,
+  "Sahaya": 1.0,
+  "Satya": 1.0,
+  "Scout": 1.05,
+  "Scribe": 0.95,
+  "Setu": 1.05,
+  "Spardha": 1.0,
+  "Sutra": 1.0,
+  "Sutradhar": 1.05,
+  "Trading": 1.0,
+  "Translator": 1.0,
+  "Vani": 1.05,
+  "Vidhi": 1.0,
+  "Vigil": 1.0
+ },
+ "last_weight_day": "2026-12-23",
  "overlays": {},
- "experiments": [],
- "log": []
+ "experiments": [
+  {
+   "id": "AR001",
+   "agent": "Goldfish",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "All statements must be directly supported by repo files, cited with line numbers, labeled VERIFIED; otherwise mark UNVERIFIED; do not include subjective opinions as facts; limit lists to 5 items."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 10,
+    "passes": 0
+   },
+   "snapshot": {
+    "K037": [
+     1,
+     false
+    ],
+    "R-b1-goldfish-20261210": [
+     1,
+     false
+    ],
+    "R-b1-goldfish-20261217": [
+     0,
+     false
+    ],
+    "K038": [
+     0,
+     true
+    ],
+    "R-b2-goldfish-20261221": [
+     2,
+     false
+    ],
+    "K039": [
+     0,
+     true
+    ],
+    "K046": [
+     1,
+     true
+    ],
+    "K371": [
+     0,
+     false
+    ],
+    "K373": [
+     0,
+     true
+    ],
+    "R-b3-goldfish-20261212": [
+     0,
+     false
+    ],
+    "K375": [
+     0,
+     true
+    ],
+    "K378": [
+     0,
+     true
+    ],
+    "K381": [
+     0,
+     true
+    ],
+    "K384": [
+     0,
+     true
+    ],
+    "K386": [
+     0,
+     false
+    ],
+    "K389": [
+     0,
+     false
+    ],
+    "K392": [
+     0,
+     true
+    ],
+    "K395": [
+     0,
+     true
+    ],
+    "K398": [
+     1,
+     true
+    ],
+    "K400": [
+     0,
+     true
+    ],
+    "K404": [
+     0,
+     true
+    ],
+    "K405": [
+     1,
+     true
+    ],
+    "K407": [
+     0,
+     true
+    ],
+    "K410": [
+     3,
+     false
+    ],
+    "K412": [
+     1,
+     true
+    ],
+    "K414": [
+     2,
+     true
+    ],
+    "K416": [
+     0,
+     true
+    ],
+    "K421": [
+     0,
+     true
+    ],
+    "K423": [
+     3,
+     false
+    ],
+    "K425": [
+     1,
+     true
+    ],
+    "K428": [
+     2,
+     true
+    ],
+    "K430": [
+     3,
+     false
+    ],
+    "K431": [
+     2,
+     true
+    ],
+    "K433": [
+     3,
+     false
+    ],
+    "K435": [
+     1,
+     true
+    ],
+    "K437": [
+     1,
+     true
+    ],
+    "K439": [
+     0,
+     false
+    ],
+    "K441": [
+     1,
+     false
+    ],
+    "R-b3-goldfish-20261219": [
+     2,
+     false
+    ],
+    "K040": [
+     0,
+     false
+    ],
+    "K041": [
+     0,
+     false
+    ],
+    "K042": [
+     0,
+     false
+    ],
+    "K043": [
+     0,
+     false
+    ],
+    "K135": [
+     0,
+     true
+    ],
+    "K136": [
+     3,
+     false
+    ],
+    "K137": [
+     3,
+     false
+    ],
+    "K193": [
+     0,
+     true
+    ],
+    "K198": [
+     1,
+     true
+    ],
+    "R-b7-goldfish-20261213": [
+     0,
+     false
+    ],
+    "R-b7-goldfish-20261220": [
+     3,
+     false
+    ],
+    "K036": [
+     2,
+     false
+    ],
+    "K044": [
+     0,
+     true
+    ],
+    "R-hq-goldfish-20261211": [
+     0,
+     false
+    ],
+    "R-hq-goldfish-20261218": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-23T07:32:45Z"
+  }
+ ],
+ "log": [
+  {
+   "at": "2026-12-23T07:32:45Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.05,
+    "Bhasha": 1.05,
+    "Chitra": 1.05,
+    "Chitti": 0.95,
+    "Disha": 1.05,
+    "Editor": 0.95,
+    "Ganit": 1.05,
+    "Goldfish": 0.95,
+    "Guard": 0.95,
+    "Kits": 0.95,
+    "Ledger": 1.05,
+    "Lens": 1.05,
+    "Lifeboat": 0.95,
+    "Linguist": 0.95,
+    "Mudra": 0.95,
+    "Natya": 1.05,
+    "Prachar": 0.95,
+    "Probe": 0.95,
+    "Raksha": 0.95,
+    "Reel": 0.95,
+    "Rekha": 1.05,
+    "Scout": 1.05,
+    "Scribe": 0.95,
+    "Setu": 1.05,
+    "Sutradhar": 1.05,
+    "Vani": 1.05
+   }
+  },
+  {
+   "at": "2026-12-23T07:32:45Z",
+   "event": "started",
+   "id": "AR001",
+   "agent": "Goldfish",
+   "line": "All statements must be directly supported by repo files, cited with line numbers, labeled VERIFIED; otherwise mark UNVERIFIED; do not include subjective opinions as facts; limit lists to 5 items.",
+   "baseline_rate": 0.0,
+   "baseline_n": 10
+  }
+ ],
+ "floor_since": {}
 }

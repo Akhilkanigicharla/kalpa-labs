@@ -14,7 +14,9 @@ export const json = (status, obj) => new Response(obj === null ? null : JSON.str
 export function limited(ip, now = Date.now()) {
   const k = ip || "?", t = (hits.get(k) || []).filter((x) => now - x < 60_000);
   t.push(now); hits.set(k, t);
-  if (hits.size > 5000) hits.clear();
+  // Trim without wiping everyone's count (pen test F5): idle keys first, then light ones, then the oldest.
+  if (hits.size > 5000) for (const pass of [(v) => now - v[v.length - 1] >= 60_000, (v) => v.length <= 2, () => true])
+    for (const [key, v] of hits) { if (hits.size <= 4000) break; if (pass(v)) hits.delete(key); }
   return t.length > LIMIT;
 }
 export const _reset = () => hits.clear();
@@ -38,8 +40,9 @@ export async function relay(req, { ip, store, now = Date.now() } = {}) {
   }
   if (req.method !== "POST") return json(405, { error: "Use GET or POST." });
   if (!/^application\/json\b/.test(req.headers.get("content-type") || "")) return json(415, { error: "Send JSON." });
-  const raw = await req.text();
-  if (raw.length > 1200) return json(413, { error: "Too big." });
+  if (Number(req.headers.get("content-length") || 0) > 1200) return json(413, { error: "Too big." });
+  const raw = await readCapped(req, 1200);           // never holds more than 1,200 bytes, whatever the sender claims (pen test F7)
+  if (raw === null) return json(413, { error: "Too big." });
   let b; try { b = JSON.parse(raw); } catch { return json(400, { error: "Bad JSON." }); }
   if (!b || typeof b !== "object" || Array.isArray(b)) return json(400, { error: "Bad message." });
   if (!ROOM.test(b.r) || !Number.isInteger(b.s) || b.s < 0 || b.s > MAX_SEQ || typeof b.c !== "string" || !CT.test(b.c))
@@ -48,4 +51,18 @@ export async function relay(req, { ip, store, now = Date.now() } = {}) {
   if (old && now - old.t <= TTL_MS && b.s <= old.s) return json(409, { error: "Old message." });
   await store.setJSON(key, { s: b.s, c: b.c, t: now });
   return json(204, null);
+}
+
+async function readCapped(req, max) {
+  if (!req.body) return "";
+  const reader = req.body.getReader(), parts = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) { reader.cancel().catch(() => {}); return null; }
+    parts.push(value);
+  }
+  return Buffer.concat(parts).toString("utf8");
 }

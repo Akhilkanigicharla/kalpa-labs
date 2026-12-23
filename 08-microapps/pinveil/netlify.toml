@@ -1,5 +1,7 @@
 # PinVeil on Netlify (free), a separate site with base directory 08-microapps/pinveil. NOT deployed: waits for Akhil's "go" (CLAUDE.md rule 9).
-# Static files only here; on the company site Phone Veil pairing uses /pinveil/api/relay (encrypted). connect-src 'self': the page talks only to its own server.
+# Static files only. The pages call /pinveil/api/v1 on their own origin (connect-src 'self') and dashboard passkeys are bound to
+# the host, so the live site must be served from the API's host (the company site, under /pinveil/). This standalone
+# config is for a static preview; a proxy to another host would break passkeys and the API's Origin checks.
 # https://pinveil.netlify.app/ is an unclaimed placeholder; change canonical/og/sitemap URLs if Akhil picks a domain (pinveil.com/.in were free on 19 Dec 2026).
 [build]
   publish = "."

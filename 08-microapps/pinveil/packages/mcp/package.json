@@ -1,0 +1,28 @@
+{
+  "name": "@kalpalabs/pinveil-mcp",
+  "version": "0.2.0",
+  "private": true,
+  "description": "PinVeil MCP server: lets coding agents add PinVeil to a project, create test sessions and check an integration for common mistakes.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "bin": {
+    "pinveil-mcp": "./src/index.js"
+  },
+  "main": "./src/server.js",
+  "files": [
+    "src",
+    "templates",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  }
+}

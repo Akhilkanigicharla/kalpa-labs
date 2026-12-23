@@ -1,7 +1,7 @@
 # Kalpa master standard (built by `00-hq/quality/standard/build_master.py`; do not edit by hand)
 
-291 items, every one applies to every product of its type, every time (Akhil, 22 Dec 2026).
-Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in the product): 152.
+293 items, every one applies to every product of its type, every time (Akhil, 22 Dec 2026).
+Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in the product): 154.
 
 | Category | Items |
 |---|---|
@@ -14,7 +14,7 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | trading | 20 |
 | docs | 18 |
 | privacy-data | 17 |
-| payments | 10 |
+| payments | 12 |
 | motion | 9 |
 | design | 8 |
 | accessibility | 6 |
@@ -65,14 +65,14 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | M115 | Real Names | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Real Names (apostrophes, accents, Indian scripts pass) | ENG-115 |
 | M119 | Relay and Alias Emails | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | ENG-119 |
 | M129 | 2FA / one-time code replay (RFC 6238 §5.2) | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-129 |
-| M147 | Sso | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-035 |
-| M150 | Cap theorem | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-108 |
-| M151 | Sql vs nosql | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-109 |
-| M152 | Db sharding | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-110 |
-| M153 | Db replication | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-111 |
-| M154 | Consistent hashing | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-112 |
-| M155 | Bloom filters | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-113 |
-| M156 | Distributed locking | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-114 |
+| M149 | Sso | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-035 |
+| M152 | Cap theorem | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-108 |
+| M153 | Sql vs nosql | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-109 |
+| M154 | Db sharding | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-110 |
+| M155 | Db replication | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-111 |
+| M156 | Consistent hashing | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-112 |
+| M157 | Bloom filters | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-113 |
+| M158 | Distributed locking | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-114 |
 
 ## security
 
@@ -116,7 +116,7 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | M140 | Server-side template injection | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-140 |
 | M142 | WebSocket hijacking (CWE-1385) | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-142 |
 | M144 | Nothing Internal in a Deploy | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-144 |
-| M146 | Xss | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check CODE-EVAL; eng_check XSS-HTML-SINK; CI design | PRA-008 |
+| M148 | Xss | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check CODE-EVAL; eng_check XSS-HTML-SINK; CI design | PRA-008 |
 
 ## ops-reliability
 
@@ -150,9 +150,9 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | M109 | Auto Scaling | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-109 |
 | M112 | Failover | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | auto: eng_check: Failover (AI calls fall back to another model or a fixed reply) | ENG-112 |
 | M128 | GraphQL aliases and batching | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-128 |
-| M148 | Unit vs integration vs e2e tests | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: CI botbhai | PRA-082 |
-| M286 | Tested like a real customer on a phone, 390 px light and dark | web-page, web-app, browser-extension, mobile-app | auto: ui-audit.yml; site-scorecard.yml | OWN-06 |
-| M291 | Exam syllabus checked against the latest official notice + expert sources | digital-product | auto: kit-factcheck.yml | OWN-11 |
+| M150 | Unit vs integration vs e2e tests | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: CI botbhai | PRA-082 |
+| M288 | Tested like a real customer on a phone, 390 px light and dark | web-page, web-app, browser-extension, mobile-app | auto: ui-audit.yml; site-scorecard.yml | OWN-06 |
+| M293 | Exam syllabus checked against the latest official notice + expert sources | digital-product | auto: kit-factcheck.yml | OWN-11 |
 
 ## legal-launch
 
@@ -170,21 +170,21 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | M116 | Phone Photo Uploads | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check: Phone Photo Uploads (iPhone HEIC accepted: accept="image/*" or lists heic) | ENG-116 |
 | M122 | Bot Check on Public Forms | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-122 |
 | M123 | Private Storage Buckets | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-123 |
-| M198 | Fewer alignment lines | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-01 |
-| M201 | All shades the same hue | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-04 |
-| M209 | Nothing scrolls sideways | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs FAIL `sideways` + tap sweep | POL-12 |
-| M216 | Terms of service | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-02 |
-| M223 | Remove dark patterns (CCPA India Guidelines for Prevention and Regulation of Dark Patterns | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-09 |
-| M225 | No fake reviews (only real reviews; CCPA/BIS online review standard IS 19000:2022) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-11 |
-| M226 | No unsupported claims (every claim/number has a source or is removed) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-12 |
-| M230 | Business details (name, contact email, grievance officer contact per Consumer Protection ( | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-16 |
-| M232 | Unsubscribe link in every marketing email/message | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-18 |
-| M270 | Terms forbid copying and scraping | web-page, web-app, browser-extension, mobile-app, digital-product | auto: 00-hq/tools/launch20.py (copyright); grep terms page | ACL-12 |
-| M271 | Copyright line in the footer of every customer page | web-page, web-app, browser-extension, mobile-app, digital-product | auto: 00-hq/tools/launch20.py (copyright); grep terms page | ACL-13 |
-| M272 | Dated commits on GitHub as proof of creation | web-page, web-app, browser-extension, mobile-app, digital-product | manual: owner | ACL-14 |
-| M273 | Trademark decision (owner's call) | web-page, web-app, browser-extension, mobile-app, digital-product | manual: owner | ACL-15 |
-| M288 | Free tools and free models only; agents use the best free model per task | agent-system, chat-bot | manual: MODELS.md review | OWN-08 |
-| M290 | Every claim and number on a page has a source | web-page, web-app, browser-extension, mobile-app, digital-product | manual: facts-audit.yml | OWN-10 |
+| M200 | Fewer alignment lines | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-01 |
+| M203 | All shades the same hue | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-04 |
+| M211 | Nothing scrolls sideways | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs FAIL `sideways` + tap sweep | POL-12 |
+| M218 | Terms of service | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-02 |
+| M225 | Remove dark patterns (CCPA India Guidelines for Prevention and Regulation of Dark Patterns | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-09 |
+| M227 | No fake reviews (only real reviews; CCPA/BIS online review standard IS 19000:2022) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-11 |
+| M228 | No unsupported claims (every claim/number has a source or is removed) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-12 |
+| M232 | Business details (name, contact email, grievance officer contact per Consumer Protection ( | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-16 |
+| M234 | Unsubscribe link in every marketing email/message | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-18 |
+| M272 | Terms forbid copying and scraping | web-page, web-app, browser-extension, mobile-app, digital-product | auto: 00-hq/tools/launch20.py (copyright); grep terms page | ACL-12 |
+| M273 | Copyright line in the footer of every customer page | web-page, web-app, browser-extension, mobile-app, digital-product | auto: 00-hq/tools/launch20.py (copyright); grep terms page | ACL-13 |
+| M274 | Dated commits on GitHub as proof of creation | web-page, web-app, browser-extension, mobile-app, digital-product | manual: owner | ACL-14 |
+| M275 | Trademark decision (owner's call) | web-page, web-app, browser-extension, mobile-app, digital-product | manual: owner | ACL-15 |
+| M290 | Free tools and free models only; agents use the best free model per task | agent-system, chat-bot | manual: MODELS.md review | OWN-08 |
+| M292 | Every claim and number on a page has a source | web-page, web-app, browser-extension, mobile-app, digital-product | manual: facts-audit.yml | OWN-10 |
 
 ## ux
 
@@ -195,26 +195,26 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | M020 | Idempotency | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-020, PRA-057 |
 | M022 | Reverse Proxies | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-022, PRA-101 |
 | M023 | API Gateways | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-023, PRA-102 |
-| M157 | Optimistic UI updates | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-01 |
-| M158 | Skeleton loaders | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-02 |
-| M159 | Loading and empty states | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-05 |
-| M160 | Autosave | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-06 |
-| M161 | Debouncing | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-07 |
-| M162 | Throttling | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-08 |
-| M163 | Command palette | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-03 |
-| M164 | Persistent navigation | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-04 |
-| M165 | Keyboard shortcuts | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-13 |
-| M166 | Mobile-optimised layout | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-18 |
-| M167 | Reusable data table | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-11 |
-| M168 | Advanced filtering | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-12 |
-| M169 | Bulk actions | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-10 |
-| M170 | Smart form validation | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-09 |
-| M171 | Onboarding data capture | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-15 |
-| M172 | Tier-based UI indicators | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-14 |
-| M173 | Referral and affiliate pages | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-16 |
-| M174 | Custom 404 page | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-17 |
-| M175 | Destructive action protection | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-19 |
-| M176 | Graceful error recovery | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-20 |
+| M159 | Optimistic UI updates | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-01 |
+| M160 | Skeleton loaders | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-02 |
+| M161 | Loading and empty states | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-05 |
+| M162 | Autosave | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-06 |
+| M163 | Debouncing | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-07 |
+| M164 | Throttling | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-08 |
+| M165 | Command palette | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-03 |
+| M166 | Persistent navigation | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-04 |
+| M167 | Keyboard shortcuts | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-13 |
+| M168 | Mobile-optimised layout | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-18 |
+| M169 | Reusable data table | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-11 |
+| M170 | Advanced filtering | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-12 |
+| M171 | Bulk actions | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-10 |
+| M172 | Smart form validation | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-09 |
+| M173 | Onboarding data capture | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-15 |
+| M174 | Tier-based UI indicators | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-14 |
+| M175 | Referral and affiliate pages | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-16 |
+| M176 | Custom 404 page | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-17 |
+| M177 | Destructive action protection | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-19 |
+| M178 | Graceful error recovery | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-20 |
 
 ## seo
 
@@ -223,53 +223,53 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | M010 | Automated Testing | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check TESTS-MISSING; eng_check TESTS-NOT-IN-CI | ENG-010, PRA-081 |
 | M085 | Open Redirects | web-page, web-app, browser-extension, mobile-app, serverless-function | auto: eng_check OPEN-REDIRECT | ENG-085, PRA-015 |
 | M143 | Unicode username takeover (Spotify, 2013) | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-143 |
-| M177 | sitemap.xml | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-01 |
-| M178 | robots.txt | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-02 |
-| M179 | No stray noindex | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-03 |
-| M180 | Canonical tag | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-04 |
-| M181 | Meta title | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-05 |
-| M182 | Meta description | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-06 |
-| M183 | One H1 | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-07 |
-| M184 | Heading order | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-08 |
-| M185 | Alt text | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-09 |
-| M186 | Schema markup | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-10 |
-| M187 | Internal links | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-11 |
-| M188 | No broken links | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-12 |
-| M189 | Compressed images | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-13 |
-| M190 | Core Web Vitals | web-page, web-app | manual: manual (Search Console etc.) | SEO-14 |
-| M191 | Mobile layout | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-15 |
-| M192 | HTTPS everywhere | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-16 |
-| M193 | Clean URL slugs | web-page, web-app | manual: manual (Search Console etc.) | SEO-17 |
-| M194 | og:image | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-18 |
-| M195 | Search Console | web-page, web-app | manual: manual (Search Console etc.) | SEO-19 |
-| M196 | llms.txt | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-20 |
-| M197 | Favicon | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-21 |
-| M199 | Meta tags + preview image | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs WARN `preview-image` + `test_seo.py` (SEO-CHECKS 4-6) | POL-02 |
+| M179 | sitemap.xml | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-01 |
+| M180 | robots.txt | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-02 |
+| M181 | No stray noindex | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-03 |
+| M182 | Canonical tag | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-04 |
+| M183 | Meta title | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-05 |
+| M184 | Meta description | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-06 |
+| M185 | One H1 | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-07 |
+| M186 | Heading order | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-08 |
+| M187 | Alt text | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-09 |
+| M188 | Schema markup | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-10 |
+| M189 | Internal links | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-11 |
+| M190 | No broken links | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-12 |
+| M191 | Compressed images | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-13 |
+| M192 | Core Web Vitals | web-page, web-app | manual: manual (Search Console etc.) | SEO-14 |
+| M193 | Mobile layout | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-15 |
+| M194 | HTTPS everywhere | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-16 |
+| M195 | Clean URL slugs | web-page, web-app | manual: manual (Search Console etc.) | SEO-17 |
+| M196 | og:image | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-18 |
+| M197 | Search Console | web-page, web-app | manual: manual (Search Console etc.) | SEO-19 |
+| M198 | llms.txt | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-20 |
+| M199 | Favicon | web-page, web-app | auto: 00-hq/site/tests/test_seo.py; lighthouse seo | SEO-21 |
+| M201 | Meta tags + preview image | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs WARN `preview-image` + `test_seo.py` (SEO-CHECKS 4-6) | POL-02 |
 
 ## trading
 
 | ID | Item | Applies to | Check | Sources |
 |---|---|---|---|---|
-| M250 | Overfitting | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-01 |
-| M251 | Revenge trading | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-02 |
-| M252 | Look-ahead bias | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-03 |
-| M253 | FOMO entries | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-04 |
-| M254 | Averaging down | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-05 |
-| M255 | Over-leverage | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-06 |
-| M256 | Gambler's fallacy | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-07 |
-| M257 | Ignoring costs | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-08 |
-| M258 | Survivorship bias | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-09 |
-| M259 | No stop-loss | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-10 |
-| M260 | Small samples | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-11 |
-| M261 | Confirmation bias | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-12 |
-| M262 | Recency bias | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-13 |
-| M263 | Anchoring | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-14 |
-| M264 | Sunk cost | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-15 |
-| M265 | Correlation is not causation | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-16 |
-| M266 | Regime blindness | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-17 |
-| M267 | Data snooping | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-18 |
-| M268 | All-in on one | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-19 |
-| M269 | Ignoring tail risk | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-20 |
+| M252 | Overfitting | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-01 |
+| M253 | Revenge trading | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-02 |
+| M254 | Look-ahead bias | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-03 |
+| M255 | FOMO entries | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-04 |
+| M256 | Averaging down | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-05 |
+| M257 | Over-leverage | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-06 |
+| M258 | Gambler's fallacy | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-07 |
+| M259 | Ignoring costs | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-08 |
+| M260 | Survivorship bias | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-09 |
+| M261 | No stop-loss | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-10 |
+| M262 | Small samples | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-11 |
+| M263 | Confirmation bias | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-12 |
+| M264 | Recency bias | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-13 |
+| M265 | Anchoring | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-14 |
+| M266 | Sunk cost | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-15 |
+| M267 | Correlation is not causation | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-16 |
+| M268 | Regime blindness | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-17 |
+| M269 | Data snooping | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-18 |
+| M270 | All-in on one | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-19 |
+| M271 | Ignoring tail risk | trading-bot | auto: 07-trading/tests/test_metrics_reel_checklist.py; 07-trading/tests/test_a247_gate_checklist | QNT-20 |
 
 ## docs
 
@@ -278,21 +278,21 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | M024 | Docker | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-024, PRA-092 |
 | M062 | API Documentation | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-062, PRA-088 |
 | M079 | Reading Documentation | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-079, PRA-094 |
-| M235 | Project doc: CONSTRAINTS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-01 |
-| M236 | Project doc: ARCHITECTURE.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-02 |
-| M237 | Project doc: DECISIONS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-03 |
-| M238 | Project doc: FLOW.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-04 |
-| M239 | Project doc: CLAUDE.md / AGENTS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-05 |
-| M240 | Project doc: HANDOVER.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-06 |
-| M241 | Project doc: CHECKLIST.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-07 |
-| M242 | Project doc: BUGS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-08 |
-| M243 | Project doc: ROADMAP.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-09 |
-| M244 | Project doc: ROLLBACK.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-10 |
-| M245 | Project doc: DEPENDENCIES.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-11 |
-| M246 | Project doc: DIFFS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-12 |
-| M247 | Project doc: ENV.template.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-13 |
-| M248 | Project doc: MODELS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-14 |
-| M249 | Project doc: MENTAL-MODEL.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-15 |
+| M237 | Project doc: CONSTRAINTS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-01 |
+| M238 | Project doc: ARCHITECTURE.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-02 |
+| M239 | Project doc: DECISIONS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-03 |
+| M240 | Project doc: FLOW.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-04 |
+| M241 | Project doc: CLAUDE.md / AGENTS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-05 |
+| M242 | Project doc: HANDOVER.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-06 |
+| M243 | Project doc: CHECKLIST.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-07 |
+| M244 | Project doc: BUGS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-08 |
+| M245 | Project doc: ROADMAP.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-09 |
+| M246 | Project doc: ROLLBACK.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-10 |
+| M247 | Project doc: DEPENDENCIES.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-11 |
+| M248 | Project doc: DIFFS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-12 |
+| M249 | Project doc: ENV.template.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-13 |
+| M250 | Project doc: MODELS.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-14 |
+| M251 | Project doc: MENTAL-MODEL.md | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: 00-hq/tools/test_project_docs.py | DOC-15 |
 
 ## privacy-data
 
@@ -306,15 +306,15 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | M039 | Data Validation on the Server | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-039, PRA-006 |
 | M074 | Data Privacy (GDPR) | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-074 |
 | M118 | Delete Account and Data | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-118 |
-| M149 | Data privacy gdpr india dpdp act 2023 | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-105 |
-| M215 | Privacy policy | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-01 |
-| M218 | Cookie policy | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-04 |
-| M219 | Cookie consent banner (only if non-essential cookies/analytics are used; otherwise state " | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-05 |
-| M220 | Check form consents (no pre-ticked boxes; consent text next to every form that collects da | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-06 |
-| M221 | Collect only needed data (DPDP Act 2023 data minimisation) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-07 |
-| M222 | Audit third-party SDKs/scripts (list each, what data it gets, remove unused) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-08 |
-| M231 | Age consent for kids (DPDP: verifiable parental consent for under-18 data; no tracking/tar | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-17 |
-| M234 | Data deletion option (user can request deletion; documented process + response time) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-20 |
+| M151 | Data privacy gdpr india dpdp act 2023 | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-105 |
+| M217 | Privacy policy | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-01 |
+| M220 | Cookie policy | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-04 |
+| M221 | Cookie consent banner (only if non-essential cookies/analytics are used; otherwise state " | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-05 |
+| M222 | Check form consents (no pre-ticked boxes; consent text next to every form that collects da | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-06 |
+| M223 | Collect only needed data (DPDP Act 2023 data minimisation) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-07 |
+| M224 | Audit third-party SDKs/scripts (list each, what data it gets, remove unused) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-08 |
+| M233 | Age consent for kids (DPDP: verifiable parental consent for under-18 data; no tracking/tar | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-17 |
+| M236 | Data deletion option (user can request deletion; documented process + response time) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-20 |
 
 ## payments
 
@@ -324,39 +324,41 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | M137 | Timing attack on secret comparison | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-137 |
 | M141 | XXE file read | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-141 |
 | M145 | Clone Test | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-145 |
-| M204 | Slashed zeros in code | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs WARN `slashed-zero` | POL-07 |
-| M211 | Urgency in words | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-14 |
-| M217 | Refund policy | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-03 |
-| M224 | No hidden fees (final price incl. GST/fees shown before pay) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-10 |
-| M284 | Built for the whole world: global prices/currencies, not India-only | web-page, web-app, browser-extension, mobile-app, digital-product | manual: region.js / pricing review | OWN-04 |
-| M285 | Payments: Razorpay (India) + PayPal (abroad), live keys only in env | web-page, web-app, browser-extension, digital-product | manual: PAYMENTS.md review | OWN-05 |
+| M146 | Owner Admin Page | serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app | manual: manual review (row text) | ENG-146 |
+| M147 | Feature Off Switch Without a Deploy | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-147 |
+| M206 | Slashed zeros in code | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs WARN `slashed-zero` | POL-07 |
+| M213 | Urgency in words | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-14 |
+| M219 | Refund policy | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-03 |
+| M226 | No hidden fees (final price incl. GST/fees shown before pay) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-10 |
+| M286 | Built for the whole world: global prices/currencies, not India-only | web-page, web-app, browser-extension, mobile-app, digital-product | manual: region.js / pricing review | OWN-04 |
+| M287 | Payments: Razorpay (India) + PayPal (abroad), live keys only in env | web-page, web-app, browser-extension, digital-product | manual: PAYMENTS.md review | OWN-05 |
 
 ## motion
 
 | ID | Item | Applies to | Check | Sources |
 |---|---|---|---|---|
 | M071 | Memory Leaks | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-071, PRA-069 |
-| M200 | 24 fps or more | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs WARN `low-fps` | POL-03 |
-| M274 | Tap/touch feedback wherever the page is touched | web-page, web-app, browser-extension, mobile-app | auto: scorecard tap_feedback; 00-hq/design/test_tap.py | MOT-01 |
-| M275 | No animation on actions done 100+ times a day | web-page, web-app, browser-extension, mobile-app | manual: review-animations skill | MOT-02 |
-| M276 | Ease-out for entering, ease-in for leaving; no linear UI motion | web-page, web-app, browser-extension, mobile-app | manual: review-animations skill | MOT-03 |
-| M277 | UI motion 150-300 ms; nothing over 500 ms blocks the user | web-page, web-app, browser-extension, mobile-app | manual: review-animations skill | MOT-04 |
-| M278 | Respect prefers-reduced-motion everywhere | web-page, web-app, browser-extension, mobile-app | auto: grep @media (prefers-reduced-motion) per CSS | MOT-05 |
-| M279 | Animations are interruptible (no locked UI while animating) | web-page, web-app, browser-extension, mobile-app | manual: review-animations skill | MOT-06 |
-| M280 | Animate only transform/opacity (no layout jank, CLS under 0.1) | web-page, web-app, browser-extension, mobile-app | auto: lighthouse cls | MOT-07 |
+| M202 | 24 fps or more | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs WARN `low-fps` | POL-03 |
+| M276 | Tap/touch feedback wherever the page is touched | web-page, web-app, browser-extension, mobile-app | auto: scorecard tap_feedback; 00-hq/design/test_tap.py | MOT-01 |
+| M277 | No animation on actions done 100+ times a day | web-page, web-app, browser-extension, mobile-app | manual: review-animations skill | MOT-02 |
+| M278 | Ease-out for entering, ease-in for leaving; no linear UI motion | web-page, web-app, browser-extension, mobile-app | manual: review-animations skill | MOT-03 |
+| M279 | UI motion 150-300 ms; nothing over 500 ms blocks the user | web-page, web-app, browser-extension, mobile-app | manual: review-animations skill | MOT-04 |
+| M280 | Respect prefers-reduced-motion everywhere | web-page, web-app, browser-extension, mobile-app | auto: grep @media (prefers-reduced-motion) per CSS | MOT-05 |
+| M281 | Animations are interruptible (no locked UI while animating) | web-page, web-app, browser-extension, mobile-app | manual: review-animations skill | MOT-06 |
+| M282 | Animate only transform/opacity (no layout jank, CLS under 0.1) | web-page, web-app, browser-extension, mobile-app | auto: lighthouse cls | MOT-07 |
 
 ## design
 
 | ID | Item | Applies to | Check | Sources |
 |---|---|---|---|---|
-| M202 | Buttons on one line | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-05 |
-| M203 | Eased gradients | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-06 |
-| M205 | Fade overlaps as a group | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-08 |
-| M206 | Highlights stick out | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-09 |
-| M210 | No thin small text | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs FAIL `thin-small-text` | POL-13 |
-| M212 | Full screens in svh | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs FAIL `vh-not-svh` | POL-15 |
-| M213 | Tint shadows on colour | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-16 |
-| M214 | Hang the quote marks | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs WARN `hang-quotes` | POL-17 |
+| M204 | Buttons on one line | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-05 |
+| M205 | Eased gradients | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-06 |
+| M207 | Fade overlaps as a group | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-08 |
+| M208 | Highlights stick out | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-09 |
+| M212 | No thin small text | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs FAIL `thin-small-text` | POL-13 |
+| M214 | Full screens in svh | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs FAIL `vh-not-svh` | POL-15 |
+| M215 | Tint shadows on colour | web-page, web-app, browser-extension, mobile-app | manual: screenshot review 390 px light+dark | POL-16 |
+| M216 | Hang the quote marks | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs WARN `hang-quotes` | POL-17 |
 
 ## accessibility
 
@@ -364,28 +366,28 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 |---|---|---|---|---|
 | M003 | Environment Variables | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: eng_check ENV-EXAMPLE; eng_check ENV-UNDOCUMENTED | ENG-003, PRA-002 |
 | M075 | Accessibility | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | auto: CI design | ENG-075, PRA-106 |
-| M208 | Keep the focus ring | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs FAIL `focus-ring` | POL-11 |
-| M227 | Alt text on every meaningful image | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-13 |
-| M228 | Colour contrast WCAG 2.2 AA (4.5:1 text, 3:1 large text/UI) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-14 |
-| M229 | Keyboard navigation (tab order, visible focus, no traps, skip link) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-15 |
+| M210 | Keep the focus ring | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs FAIL `focus-ring` | POL-11 |
+| M229 | Alt text on every meaningful image | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-13 |
+| M230 | Colour contrast WCAG 2.2 AA (4.5:1 text, 3:1 large text/UI) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-14 |
+| M231 | Keyboard navigation (tab order, visible focus, no traps, skip link) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-15 |
 
 ## fonts
 
 | ID | Item | Applies to | Check | Sources |
 |---|---|---|---|---|
 | M014 | Caching | web-page, web-app, browser-extension, mobile-app, serverless-function | manual: manual review (row text) | ENG-014, PRA-098 |
-| M207 | Use the design system | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs `vibecheck.mjs` + review | POL-10 |
-| M233 | License stock images/fonts/icons (record source + licence for each asset) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-19 |
-| M289 | Kalpa design system: tokens.css, approved fonts and palette only | web-page, web-app, browser-extension, mobile-app | auto: vibecheck.test.mjs; scorecard font families | OWN-09 |
+| M209 | Use the design system | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs `vibecheck.mjs` + review | POL-10 |
+| M235 | License stock images/fonts/icons (record source + licence for each asset) | web-page, web-app, browser-extension, mobile-app, digital-product, chat-bot | auto: 00-hq/tools/launch20.py | L20-19 |
+| M291 | Kalpa design system: tokens.css, approved fonts and palette only | web-page, web-app, browser-extension, mobile-app | auto: vibecheck.test.mjs; scorecard font families | OWN-09 |
 
 ## content-brand
 
 | ID | Item | Applies to | Check | Sources |
 |---|---|---|---|---|
-| M281 | Never show the owner's street address anywhere | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: scorecard owner_address_like; launch20.py row 16 | OWN-01 |
-| M282 | Never show the code repository link publicly | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: scorecard owner_repo_link; gate grep | OWN-02 |
-| M283 | Client pages carry only what a client needs (no agents, models, build status) | web-page, web-app, browser-extension, mobile-app, digital-product | auto: scorecard internal_words | OWN-03 |
-| M287 | Shown to the owner before going live or demoed | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | manual: owner | OWN-07 |
+| M283 | Never show the owner's street address anywhere | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: scorecard owner_address_like; launch20.py row 16 | OWN-01 |
+| M284 | Never show the code repository link publicly | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | auto: scorecard owner_repo_link; gate grep | OWN-02 |
+| M285 | Client pages carry only what a client needs (no agents, models, build status) | web-page, web-app, browser-extension, mobile-app, digital-product | auto: scorecard internal_words | OWN-03 |
+| M289 | Shown to the owner before going live or demoed | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app | manual: owner | OWN-07 |
 
 ## performance
 

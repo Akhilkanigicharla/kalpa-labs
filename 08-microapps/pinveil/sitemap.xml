@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pinveil.netlify.app/</loc><lastmod>2026-12-19</lastmod></url>
-  <url><loc>https://pinveil.netlify.app/privacy</loc><lastmod>2026-12-19</lastmod></url>
+  <url><loc>https://pinveil.netlify.app/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pinveil.netlify.app/docs/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pinveil.netlify.app/docs/concepts</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pinveil.netlify.app/docs/api</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pinveil.netlify.app/docs/security</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pinveil.netlify.app/docs/accessibility</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pinveil.netlify.app/docs/ai</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pinveil.netlify.app/docs/changelog</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pinveil.netlify.app/status/</loc><lastmod>2026-12-22</lastmod></url>
+  <url><loc>https://pinveil.netlify.app/privacy</loc><lastmod>2026-12-22</lastmod></url>
 </urlset>

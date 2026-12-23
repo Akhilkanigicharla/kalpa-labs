@@ -1,0 +1,4 @@
+{
+  "compilerOptions": { "strict": true, "noEmit": true, "lib": ["es2020", "dom"], "module": "esnext", "moduleResolution": "bundler", "skipLibCheck": false, "types": [] },
+  "files": ["index.d.ts", "phone.d.ts", "react.d.ts", "vue.d.ts", "svelte.d.ts", "check.ts"]
+}

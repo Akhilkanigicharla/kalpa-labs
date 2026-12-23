@@ -2,7 +2,7 @@
 
 | Stage | Items |
 |---|---|
-| G0 idea | IDEA0033, IDEA0034 |
+| G0 idea | IDEA0033, IDEA0034, IDEA0047 |
 | G1 research | - |
 | G2 spec | - |
 | G3 build | - |

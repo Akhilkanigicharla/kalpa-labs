@@ -2331,6 +2331,51 @@
     ]
    },
    "started": "2026-12-23T16:03:56Z"
+  },
+  {
+   "id": "AR029",
+   "agent": "Kalpa",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.42857142857142855,
+    "n": 7,
+    "passes": 3
+   },
+   "snapshot": {
+    "K005": [
+     1,
+     false
+    ],
+    "K016": [
+     1,
+     false
+    ],
+    "K017": [
+     1,
+     false
+    ],
+    "K018": [
+     0,
+     true
+    ],
+    "K024": [
+     0,
+     true
+    ],
+    "K047": [
+     1,
+     true
+    ],
+    "R-hq-chief-20261208": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-23T16:10:44Z"
   }
  ],
  "log": [
@@ -2617,6 +2662,15 @@
    "line": "Deliver every part the task title lists, complete and ready to use; no plans, placeholders or TODOs.",
    "baseline_rate": 0.4,
    "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T16:10:44Z",
+   "event": "started",
+   "id": "AR029",
+   "agent": "Kalpa",
+   "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED.",
+   "baseline_rate": 0.429,
+   "baseline_n": 7
   }
  ],
  "floor_since": {}

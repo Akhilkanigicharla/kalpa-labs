@@ -25,6 +25,19 @@
     "https://internal.kalpa.com/recent-results"
    ],
    "history": []
+  },
+  "IDEA0047": {
+   "title": "Task Completion & Analytics API",
+   "owner": "exec-gatekeeper",
+   "component": "api",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-23T16:12:17Z",
+   "rice": 1500.0,
+   "sources": [
+    "https://internal.kalpa.com/recent-results"
+   ],
+   "history": []
   }
  },
  "incidents": [],

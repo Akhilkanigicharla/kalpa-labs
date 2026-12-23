@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Telugu deals channel poster (b5, roadmap A58). Python standard library only.
 
-Reads deals.json (filled by the team by hand, never scraped) and tips.json,
-picks 3-5 deals a day into fixed IST slots, writes the Telugu post from a
-template and posts it to the Telegram channel. Reuses post.py's Disclosure
-Gate (ASCI #ad in the first 2 lines, price "as of" + "may change", no loan /
-insurance / MF / broker words or links).
+Reads deals.json (filled by the team by hand, never scraped) and tips.json, picks 3-5 deals a day into fixed IST
+slots, writes the Telugu post from a template and posts it to the Telegram channel. Reuses post.py's Disclosure
+Gate (ASCI #ad in the first 2 lines, price "as of" + "may change", no loan / insurance / MF / broker words or
+links).
 
 Added here:
-  * RBI credit-card rules (PLAN.md §3b): EarnKaro/BankKaro links only, joining
-    fee + annual fee + eligibility + issuer terms link + disclaimer on every
-    card post, "free" only for lifetime-free cards, max 1 card post a day.
+  * RBI credit-card rules (PLAN.md §3b): EarnKaro/BankKaro links only, joining fee + annual fee + eligibility +
+    issuer terms link + disclaimer on every card post, "free" only for lifetime-free cards, max 1 card post a day.
   * "No-cost EMI" wording is refused everywhere.
   * UTM tags on links (short links are left alone so redirects keep working).
   * Duplicate guard: state.json keeps posted ids/URLs; an id never repeats, a
@@ -43,6 +41,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 import affiliate
+import amazon_direct
 import picker
 import post
 import verdict
@@ -261,34 +260,11 @@ def build(d: dict, now: datetime) -> str:
     return message
 
 
-AMAZON_PAGE_NOTE = ("ధరలు, స్టాక్ అమెజాన్ పేజీలో చూడండి; మేము ఒక్కో వస్తువు ధర చెక్ చేయలేదు. / "
-                    "Prices and stock are on Amazon's page; we did not check item prices.")
-
-
-def _amazon_page_lines(d: dict) -> list[str]:
-    """One of Amazon's own deal pages, straight through Akhil's Associates account (picker.amazon_direct, 23 Dec 2026).
-    No price, percent or end date is stated, because nothing was read from Amazon."""
-    did = d["id"]
-    link = str(d.get("link", ""))
-    u = urllib.parse.urlsplit(link)
-    tags = [v for k, v in urllib.parse.parse_qsl(u.query) if k == "tag"]
-    if u.hostname != "www.amazon.in" or len(tags) != 1:
-        raise post.GateError(f"{did}: an Amazon page post needs a www.amazon.in link with exactly one Associates tag")
-    why = picker.amazon_page_problem({"id": "ok",
-                                      "url": urllib.parse.urlunsplit((u.scheme, u.netloc, u.path, "", "")),
-                                      "title_en": d.get("title_en"), "title_te": d.get("title_te")})
-    if why:
-        raise post.GateError(f"{did}: {why}")
-    return [f"నేటి ఆఫర్ (Amazon): {str(d['title_te']).strip()}", f"Amazon page: {str(d['title_en']).strip()}",
-            AMAZON_PAGE_NOTE]
-
-
 def _offer_lines(d: dict, now: datetime) -> list[str]:
-    """A store's own sale or coupon (picker.py). No item price is stated, so no 'as of' line; the end date and an
-    honest note take the verdict's place."""
+    """A store's own sale or coupon (picker.py; Amazon's own pages: amazon_direct.py). No item price, no 'as of' line."""
+    if d.get("source") == amazon_direct.KIND_SOURCE:  # Akhil's own Associates tag, 23 Dec 2026
+        return amazon_direct.post_lines(d, post.GateError)
     did = d["id"]
-    if d.get("source") == "amazon-direct":
-        return _amazon_page_lines(d)
     if d.get("source") != "cuelinks-offers":
         raise post.GateError(f"{did}: offers come only from the Cuelinks offers feed (source 'cuelinks-offers')")
     if not _on(_host(str(d.get("link", ""))), list(picker.CUELINKS_HOSTS)):
@@ -522,7 +498,7 @@ def main(argv: list[str] | None = None) -> int:
         validate_deals(deals)
         deals = affiliate.fill_links(deals, os.environ)  # product_page -> affiliate link (needs CUELINKS_API_KEY)
         pick_day = date.fromisoformat(a.day) if a.day else (post.parse_ist(a.now) if a.now else datetime.now(IST)).date()
-        auto = picker.auto_deals(pick_day, os.environ)  # store offers from the Cuelinks feed; [] without the key
+        auto = picker.auto_deals(pick_day, os.environ) + amazon_direct.pick(pick_day, os.environ)  # Cuelinks offers + Amazon
         deals += auto
         auto_ids = {d["id"] for d in auto}
         state = load_state(a.state)

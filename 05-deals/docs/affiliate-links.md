@@ -85,7 +85,7 @@ Akhil: the long tracking links "look fishy", shorten them and show them with the
 ## Amazon straight through Associates (23 Dec 2026)
 - Akhil: "Yes, use my tag". Amazon is no longer waited for on Cuelinks (campaign 817 has been pending since 13 Dec, and
   `picker.py` skipped it anyway because Amazon links may not be shortened). Up to 23 Dec no Amazon link had been posted.
-- `picker.amazon_direct` adds one Amazon post a day: one of Amazon's own deal pages from `picker.json` `amazon_pages`
+- `amazon_direct.py` adds one Amazon post a day: one of Amazon's own deal pages from `picker.json` `amazon_pages`
   (today only Today's Deals, `https://www.amazon.in/deals`), with `?tag=kalpalabs21-21`, full link, never shortened,
   redirected or UTM-tagged, and the s.10 statement next to it. A page repeats at most every `amazon_repost_after_days` (3).
 - Nothing is read from Amazon: no scraping, no price, no percent, no end date. The post says prices are on Amazon's page

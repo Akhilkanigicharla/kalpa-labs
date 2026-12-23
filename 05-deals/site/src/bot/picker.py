@@ -10,7 +10,7 @@ prices (boat-lifestyle.com/pages/terms-of-use 6.2(b), 10.3). So an offer post st
 date, and says plainly that we did not check item prices.
 
 Rules kept here:
-  * only stores whose Cuelinks access is open/approved (Amazon turns on by itself once approved);
+  * only stores whose Cuelinks access is open/approved (Amazon goes direct since 23 Dec 2026: amazon_direct.py);
   * only Cuelinks tracking links that redirect to that store's own domain (checked hop by hop, no page is read);
   * no titles with a rupee price (a price needs an 'as of' time we can't give), no urgency words, no luxury
     offers starting above max_price, nothing ending today;
@@ -255,18 +255,13 @@ def auto_deals(day: date, env: dict, out=print, get=campaigns.get, chat=_chat, h
     rates = rates if rates is not None else verdict.load_rates()
     key = (env.get("CUELINKS_API_KEY") or "").strip()
     channel_id = (env.get("CUELINKS_CHANNEL_ID") or "").strip() or affiliate.TELEGRAM_CHANNEL_ID
-    if (env.get("DEALS_AUTO") or "").strip().lower() == "off":
+    if not key or (env.get("DEALS_AUTO") or "").strip().lower() == "off":
         return []
     picked = []
     for name, s in cfg["stores"].items():
         domain = s["domain"]
-        if s.get("direct") == "amazon-associates":  # Akhil, 23 Dec 2026: "Yes, use my tag" (no Cuelinks for Amazon)
-            picked += amazon_direct(day, s, cfg, env, out)
-            continue
-        if not key:
-            continue
-        if not affiliate.STORES.get(domain, {}).get("telegram") or not affiliate.STORES[domain].get("shorten", True):
-            out(f"PICKER {name}: skipped (Telegram or short tracking links not allowed for this store)")
+        if s.get("direct") or not affiliate.STORES.get(domain, {}).get("telegram") or not affiliate.STORES[domain].get("shorten", True):
+            out(f"PICKER {name}: skipped (not through Cuelinks: direct, or Telegram/short links not allowed)")
             continue
         status = offers.access(int(s["campaign_id"]), key, get)
         if status not in ("open", "approved"):
@@ -320,60 +315,7 @@ def auto_deals(day: date, env: dict, out=print, get=campaigns.get, chat=_chat, h
                 "category": "other", "priority": 0, "repost_after_days": int(cfg.get("repost_after_days", 7)),
                 "_score": score(o, s["store"], day, rates)})
             took += 1
-    picked.sort(key=lambda d: -d.pop("_score", 0))
+    picked.sort(key=lambda d: -d.pop("_score"))
     if save:
         save_cache(cache)
     return picked
-
-
-# ---------- Amazon, straight through Akhil's own Associates account ----------
-# 23 Dec 2026: Amazon stays "pending" on Cuelinks (since 13 Dec), so no Amazon link was ever posted and the Associates
-# account (3 qualified sales within 180 days of 17 Dec 2026) earned nothing. Akhil: "Yes, use my tag".
-# Nothing is read from Amazon (its pages are not scraped and no price is stated): the post opens one of Amazon's own
-# deal pages listed in picker.json "amazon_pages", tagged with the Associates tracking ID by affiliate.tag_amazon,
-# never shortened or redirected, with the s.10 statement added by channel.build. Titles are our own plain words with
-# no numbers, so the post makes no claim we could not check. One page a day, rotated by date; a page repeats only
-# after "amazon_repost_after_days".
-AMAZON_PAGE_PATH = re.compile(r"/[A-Za-z0-9/_-]{0,80}")
-
-
-def amazon_page_problem(page: dict) -> str:
-    """Why an amazon_pages entry must not be used, or ''."""
-    url = str(page.get("url") or "").strip()
-    u = offers.campaigns.urllib.parse.urlsplit(url)
-    if u.scheme != "https" or u.hostname != "www.amazon.in" or u.query or u.fragment or not AMAZON_PAGE_PATH.fullmatch(u.path or "/"):
-        return "url must be a plain https://www.amazon.in/<path> address (no query, no other host)"
-    en, te = str(page.get("title_en") or "").strip(), str(page.get("title_te") or "").strip()
-    if not re.fullmatch(r"[a-z0-9-]{2,40}", str(page.get("id") or "")):
-        return "id must be short lowercase letters, digits or -"
-    if not en or re.search(r"\d", en) or has_price(en) or URGENCY.search(en) or FREE.search(en):
-        return "title_en must be plain words with no numbers, price, urgency or 'free'"
-    why = title_ok(te, en)
-    return f"title_te refused ({why})" if why else ""
-
-
-def amazon_direct(day: date, s: dict, cfg: dict, env: dict, out=print) -> list[dict]:
-    """Today's Amazon post: one of Amazon's own deal pages with our Associates tag, or [] (never raises)."""
-    pages = [p for p in cfg.get("amazon_pages") or [] if isinstance(p, dict)]
-    good = []
-    for p in pages:
-        why = amazon_page_problem(p)
-        if why:
-            out(f"PICKER Amazon page {p.get('id')}: skipped ({why})")
-        else:
-            good.append(p)
-    if not good:
-        out("PICKER Amazon: no usable amazon_pages in picker.json")
-        return []
-    page = good[day.toordinal() % len(good)]
-    try:
-        link = affiliate.tag_amazon(str(page["url"]).strip(), env)
-    except affiliate.LinkError as e:
-        out(f"PICKER Amazon: skipped ({e})")
-        return []
-    return [{
-        "id": f"amz-{page['id']}-{day:%Y%m%d}", "kind": "offer", "auto": True, "date": day.isoformat(),
-        "store": s["store"], "title_te": str(page["title_te"]).strip(), "title_en": str(page["title_en"]).strip(),
-        "writer": "picker.json", "link": link, "source": "amazon-direct", "category": "other",
-        "priority": int(cfg.get("amazon_priority", 1)),
-        "repost_after_days": int(cfg.get("amazon_repost_after_days", 3)), "_score": 100.0}]

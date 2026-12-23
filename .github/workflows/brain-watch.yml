@@ -57,7 +57,7 @@ jobs:
       - name: Worker answers (a new workers.dev name can take a few minutes to resolve)
         if: steps.cf.outputs.url != ''
         run: |
-          for i in $(seq 1 12); do curl -fsS --max-time 20 "${{ steps.cf.outputs.url }}/health" && exit 0; sleep 20; done; exit 1
+          for _ in $(seq 1 12); do curl -fsS --max-time 20 "${{ steps.cf.outputs.url }}/health" && exit 0; sleep 20; done; exit 1
       - name: No brain server named
         if: inputs.action != 'check' && steps.cf.outputs.url != '' && env.HOST == ''
         run: 'echo "::warning::No brain server set (BRAIN_HOST and N8N_ORACLE_HOST are empty). Run this workflow with the host input to install the heartbeat."'
@@ -98,7 +98,7 @@ jobs:
           KEY: ${{ secrets.ORACLE_SSH_KEY }}
         run: |
           set -euo pipefail
-          [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] && [ "$HOST" != "$GOLD" ] || { echo "::error::bad host"; exit 1; }
+          if ! [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || [ "$HOST" = "$GOLD" ]; then echo "::error::bad host"; exit 1; fi
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/oracle; chmod 600 ~/.ssh/oracle
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
           env_txt=$(ssh -i ~/.ssh/oracle -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'sudo cat /etc/kalpa/brain-watch.env')
@@ -111,7 +111,7 @@ jobs:
       - name: One beat arrived
         if: env.WATCH_URL != '' && env.HOST != ''
         run: |
-          for i in $(seq 1 6); do
+          for _ in $(seq 1 6); do
             curl -sS --max-time 20 -H "Authorization: Bearer $BEAT_KEY" "$WATCH_URL/status" > s.json || true
             python3 -c "import json,sys,time; d=json.load(open('s.json')); h=d['hosts']; print([(x['host'], x['service'], d['now']-x['ts']) for x in h]); sys.exit(0 if h and d['now']-h[0]['ts']<600 else 1)" && exit 0
             sleep 20

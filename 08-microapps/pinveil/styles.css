@@ -132,6 +132,15 @@ body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 900px,#000 1300px,#000 calc(100% - 200px),transparent);mask-image:linear-gradient(to bottom,transparent 0,transparent 900px,#000 1300px,#000 calc(100% - 200px),transparent)}
 @media (min-width:980px){.stage::before{-webkit-mask-image:radial-gradient(70% 90% at 100% 50%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 90% at 100% 50%,#000 30%,transparent 80%)}}
 @media (max-width:979px){.stage{border-radius:0 0 28px 28px}}
+/* 23 Dec 2026, Akhil: no black bands ("other than this black theme do that for all"). The top band is light like every
+   Kalpa page; only the keypad itself keeps its dark body, as the drawing of a real kiosk. */
+.stage{--night:var(--tint);--night-2:var(--panel);--night-3:var(--tint-2);--night-line:var(--line);--night-fg:var(--fg);
+  --night-mute:var(--muted);--night-shadow:color-mix(in oklab,var(--l7) 14%,transparent);background:var(--bg);color:var(--fg);border-bottom:1px solid var(--line)}
+.stage .btn.night{background:var(--fg);border-color:var(--fg);color:var(--panel)}
+.stage .btn.night.quiet{background:transparent;border-color:color-mix(in oklab,var(--fg) 30%,transparent);color:var(--fg)}
+.stage .device{--night:color-mix(in oklab,var(--l7) 30%,black);--night-2:color-mix(in oklab,var(--l7) 40%,black);
+  --night-3:color-mix(in oklab,var(--l7) 52%,black);--night-line:color-mix(in oklab,var(--l7) 62%,black);--night-fg:var(--hero-fg);
+  --night-mute:color-mix(in oklab,var(--hero-fg) 74%,var(--l7));--night-shadow:color-mix(in oklab,var(--l7) 22%,black)}
 .stage a{color:var(--night-fg)}
 .stage .lead{color:var(--night-mute)}
 .stage-in{max-width:var(--wrap);margin:0 auto;padding:40px 20px 56px;display:grid;gap:40px}

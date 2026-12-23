@@ -82,7 +82,7 @@ try {
       }
       await pg.screenshot({ path: path.join(out, `${name}-${scheme}.png`), fullPage: true });
     }
-    if (scheme === "dark") check(bgs.every((b) => b !== "rgb(250, 250, 248)"), "dark theme really switches the background");
+    if (scheme === "dark") check(bgs.every((b) => b === "rgb(250, 250, 248)"), "stays light on a dark-mode computer (Akhil, 23 Dec 2026: no black theme)");
   }
   // popup button opens the options page
   await pg.emulateMedia({ colorScheme: "light" }); await pg.goto(`chrome-extension://${id}/popup.html`);

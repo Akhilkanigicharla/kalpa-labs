@@ -1620,9 +1620,17 @@
   "created": "2026-12-24T00:00:00Z",
   "source_task": "M-tips-b8-2026w52-pack-r2-retry",
   "pack": true,
-  "updated": "2026-12-23T22:56:38Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-23T23:23:56Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 5: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>",
+   "line 5: name the checklist rule it breaks (L1-L30)"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 5: a finding must quote the exact words from the file in \"double quotes\", or say MISSING: <what>\n- line 5: name the checklist rule it breaks (L1-L30)",
+  "draft_prev": "<thought>Vidhi (Commercial contracts/Legal reviewer).\nLegal check of marketing pack `M-tips-b8-2026w52-pack-r2-retry` (which is the file `00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r2.md`).\n`00-hq/agents/legal/CHECKLIST.md` (L1-L30), `COMPANY FACTS`.\nIRAC (Rule, Facts, Application, Conclusion), one finding per line, exact quotes.\nP0 (Penalty/Complaint), P1 (Fix before selling), P2 (Tidy).\n`NEEDS LAWYER` for contracts, tax, disputes, real people, or laws not in the checklist.\n\n    *   *Scope:* Marketing pack for shop QR code tips. Target: Shop owners/exam aspirants. Channels: Telegram.\n    *   *Site-Wide Section:*\n        *   Identity: Kalpa Labs, Hyderabad, link to terms/refunds/shipping/privacy. (No street address, no phone).\n        *   Grievance: Name, designation, email; 48h/1 month.\n        *   Channels: Telegram.\n        *   Data: No personal data collected.\n    *   *Content:*\n        *   Post 1 (EN/TE/HI): Tips on printing QR codes.\n        *   Post 2 (EN/TE/HI): Why QR codes stop working (trial links).\n        *   Post 3 (EN/TE/HI): Static vs Dynamic QR codes.\n        *   Carousel: Same as Post 1.\n        *   Reel: Same as Posts 1-3.\n        *   Images: Visuals for the tips.\n\n    *   L1 (Identity): \"Legal name, address, email, phone in footer\".\n        *   Draft says: \"Kalpa Labs, Hyderabad... No street address (owner's rule) and no phone.\"\n        *   Finding: Missing street address and phone.\n        *   Severity: P0.\n    *   L2 (Grievance): \"Officer name and contact; 48 h / 1 month\".\n        *   Draft says: \"Seller identity, support and grievance officer (name, designation, email; 48 h / 1 month)\".\n        *   Finding: The *actual* name and email are missing from the draft text (it just says \"name, designation, email\" as a placeholder/description).\n        *   Severity: P0.\n    *   L3-L16: No prices, no refunds, no delivery, no pre-ticks, no urgency, no sub-traps, no affiliate links, no reviews.\n    *   L17 (Superlatives): No \"best\", \"cheapest\", etc.\n    *   L18 (Guarantees): No \"guaranteed results\".\n    *   L19 (Personal Data): \"Posts collect no personal data\". Matches.\n    *   L20-L30: No specific issues found.\n\n    *   *Prices:* No prices mentioned. Match.\n    *   *Refunds:* No refunds mentioned. Match.\n    *   *Plans:* No plans mentioned. Match.\n    *   *Sale status:* Nothing is on sale. No \"buy now\" or payment links. Match.\n\n    *   *Finding 1:* L1. Quote: \"No street address (owner's rule) and no phone.\" Rule: Legal name, address, email, phone in footer. Fix: Add street address and phone number to the terms page or footer.\n    *   *Finding 2:* L2. Quote: \"grievance officer (name, designation, email; 48 h / 1 month)\". Rule: Officer name and contact. Fix: Replace placeholders with the actual name and email of the grievance officer.\n\n    *   *Scope:* `00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r2.md` · Marketing pack for shop QR code tips for Telegram.\n    *   *Findings:*\n        1. P0 · L1 · \"No street address (owner's rule) and no phone.\" · Rule: Legal name, address, email, phone in footer · Fix: Include full street address and phone number.\n        2. P0 · L2 · \"grievance officer (name, designation, email; 48 h / 1 month)\" · Rule: Officer name and contact · Fix: Provide the actual name and email of the officer.\n    *   *Facts check:* match.\n    *   *Not legal advice:* checked against Kalpa checks L1-L30 only.\n    *   *Lawyer read:* NEEDS LAWYER - Missing identity and grievance details are statutory requirements under Indian E-commerce rules.\n\n    *   No \"not x but y\"? Checked.\n    *   No dramatic fragments? Checked.\n    *   No bold as decoration? Checked.\n    *   No \"legal/compliant/safe\"? Checked.\n    *   No personal data of real people? Checked.\n    *   Lists of 5 at most? Checked.\n    *   Plain short English? Checked.</thought>Scope: 00-hq/knowledge/marketing/packs/M-tips-b8-2026w52-r2.md · Marketing pack for shop QR code tips for Telegram.\n\nFindings (max 10, P0 first):\n1. P0 · L1 · \"No street address (owner's rule) and no phone.\" · Rule: Legal name, address, email, phone in footer · Fix: Add the full street address and phone number to the identity section.\n2. P0 · L2 · \"grievance officer (name, designation, email; 48 h / 1 month)\" · Rule: Officer name and contact · Fix: Replace placeholders with the actual name and email of the grievance officer.\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - Missing identity and grievance officer details are statutory requirements.",
+  "best_rank": -2
  },
  {
   "id": "L-M-tips-b3-2026w51b-pack-r4",
@@ -1641,7 +1649,10 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r4",
-  "pack": true
+  "pack": true,
+  "updated": "2026-12-23T23:25:12Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable"
  },
  {
   "id": "L-CEO-b2-20261223-2",

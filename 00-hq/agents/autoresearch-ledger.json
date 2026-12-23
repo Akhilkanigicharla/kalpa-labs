@@ -1594,6 +1594,47 @@
     ]
    },
    "started": "2026-12-23T13:53:07Z"
+  },
+  {
+   "id": "AR024",
+   "agent": "FinOps",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always output all four numbered items required by the method before finishing your response."
+   },
+   "baseline": {
+    "rate": 0.4,
+    "n": 10,
+    "passes": 4
+   },
+   "snapshot": {
+    "K108": [
+     4,
+     false
+    ],
+    "K110": [
+     0,
+     true
+    ],
+    "K151": [
+     2,
+     true
+    ],
+    "K152": [
+     2,
+     true
+    ],
+    "K207": [
+     0,
+     true
+    ],
+    "K208": [
+     1,
+     false
+    ]
+   },
+   "started": "2026-12-23T14:21:13Z"
   }
  ],
  "log": [
@@ -1835,6 +1876,15 @@
    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
    "baseline_rate": 0.333,
    "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T14:21:13Z",
+   "event": "started",
+   "id": "AR024",
+   "agent": "FinOps",
+   "line": "Always output all four numbered items required by the method before finishing your response.",
+   "baseline_rate": 0.4,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

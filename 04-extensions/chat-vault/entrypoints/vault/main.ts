@@ -5,6 +5,7 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "../../assets/ui.css";
+import "../../assets/look.css";
 import { needsCheck, PAYMENTS_ON, recheck } from "../../lib/pro";
 import { readChange } from "../../lib/changes";
 import { DEFAULTS, getSettings } from "../../lib/settings";

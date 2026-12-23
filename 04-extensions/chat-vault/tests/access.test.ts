@@ -18,15 +18,18 @@ describe("what the extension can see (built from the manifest)", () => {
   });
   it("lists optional access with whether it is allowed right now", () => {
     const off = describeAccess(manifest, {});
-    expect(off.optional.map((o) => [o.key, o.granted])).toEqual([["history", false], ["kalpalabs.dpdns.org", false], ["huggingface.co", false], ["*.hf.co", false]]);
-    const on = describeAccess(manifest, { permissions: ["history"], origins: ["https://huggingface.co/*"] });
-    expect(on.optional.find((o) => o.key === "history")?.granted).toBe(true);
+    expect(off.optional.map((o) => [o.key, o.granted])).toEqual([["history", false], ["kalpalabs.dpdns.org", false], ["huggingface.co", false]]);
+    const half = describeAccess(manifest, { permissions: ["history"], origins: ["https://huggingface.co/*"] });
+    expect(half.optional.find((o) => o.key === "history")?.granted).toBe(true);
+    expect(half.optional.find((o) => o.key === "huggingface.co")?.granted).toBe(false);   // the model needs both of its hosts
+    const on = describeAccess(manifest, { origins: ["https://huggingface.co/*", "https://*.hf.co/*"] });
     expect(on.optional.find((o) => o.key === "huggingface.co")?.granted).toBe(true);
   });
   it("says meaning search downloads a data file, not code", () => {
     const hf = describeAccess(manifest).optional.find((o) => o.key === "huggingface.co")!;
     expect(hf.text).toMatch(/data file/);
     expect(hf.text).toMatch(/not code/);
+    expect(hf.text).toMatch(/huggingface\.co and \*\.hf\.co/);
   });
   it("only claims 'no history' while history is not allowed", () => {
     expect(describeAccess(manifest).cannot.join(" ")).toMatch(/can't see your browsing history/);

@@ -22,6 +22,7 @@ describe("side-bar places", () => {
     expect(showPlace("cards", countVault([], 0, 2))).toBe(true);
     expect(showPlace("sync", n)).toBe(true);
     expect(showPlace("organise", n)).toBe(false);
+    expect(showPlace("organise", { ...n, groups: 2 })).toBe(true);
   });
   it("links found only in history (no messages) don't count as chats", () => {
     expect(countVault([chat("h", [])], 0, 0).chats).toBe(0);

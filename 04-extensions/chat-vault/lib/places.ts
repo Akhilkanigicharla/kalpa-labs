@@ -2,7 +2,7 @@
 // Settings); the rest appear once they have something in them, so nobody lands on a screen of empty promises.
 import type { Chat } from "./model";
 
-export interface VaultCounts { chats: number; starred: number; code: number; prompts: number; cards: number }
+export interface VaultCounts { chats: number; starred: number; code: number; prompts: number; cards: number; /** topic groups auto-organise would offer */ groups?: number }
 /** Always in the side bar. */
 export const ALWAYS = new Set(["search", "chats", "import", "settings", "trust", "pro"]);
 
@@ -20,7 +20,7 @@ export function showPlace(id: string, n: VaultCounts, current = ""): boolean {
     case "snippets": return n.code > 0;
     case "cards": return n.cards > 0;
     case "prompts": return n.prompts > 0 || n.chats >= 3;   // with a few chats, repeated questions can be found and kept
-    case "organise": return n.chats >= 6;                   // a group needs at least 3 chats, so fewer than 6 can't make two
+    case "organise": return (n.groups ?? 0) > 0;             // only when there is a real group to offer
     default: return n.chats > 0;                            // tools that work on saved chats (Obsidian sync, ...)
   }
 }

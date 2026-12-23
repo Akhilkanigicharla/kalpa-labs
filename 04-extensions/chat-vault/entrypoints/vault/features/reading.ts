@@ -35,7 +35,7 @@ chatBottom.push((c) => {
     h("p", { class: "small muted" }, `Matched by topic on this computer, across ${Object.keys(SITE_NAMES).length} AI sites.`));
 });
 
-// ---------- feature 10: meaning search (Pro, opt-in)
+// ---------- feature 10: meaning search (opt-in)
 import { learn, turnOff, turnOn, isOn } from "../meaning";
 import { onBoot, settingsSections } from "../hooks";
 import { onReload } from "../state";
@@ -61,7 +61,7 @@ settingsSections.push(async () => {
   } else {
     sec.append(h("div", { class: "row" },
       h("button", { class: "btn small", type: "button", onclick: async () => { msg.textContent = "Checking for new chats…"; await learn((d, t) => { msg.textContent = `Learning: ${d} of ${t}`; }).catch(() => { msg.textContent = "Couldn't run the model on this computer."; }); if (!msg.textContent?.startsWith("Couldn't")) msg.textContent = "Up to date."; } }, "Learn new chats now"),
-      h("button", { class: "btn small danger", type: "button", onclick: async () => { await turnOff(); toast("Meaning search is off and its data removed."); } }, "Turn off and remove")));
+      h("button", { class: "btn small danger", type: "button", onclick: async () => { if (!confirm("Turn off meaning search and remove what it learned? Your chats stay. You can turn it on again later.")) return; await turnOff(); toast("Meaning search is off and its data removed."); } }, "Turn off and remove")));
   }
   return sec;
 });

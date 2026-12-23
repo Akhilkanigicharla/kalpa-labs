@@ -65,6 +65,6 @@ Traffic signal: alternativeto.net Similarweb global rank #20,522 (November 2026)
 
 ## What Akhil does (about 10 minutes, laptop)
 
-1. After the name decision: sign in to AlternativeTo (his account) and verify the email.
+1. sign in to AlternativeTo (his account) and verify the email.
 2. Add application → paste the fields above → submit (free queue; skip the paid priority option).
 3. Once approved, request developer access to the page.

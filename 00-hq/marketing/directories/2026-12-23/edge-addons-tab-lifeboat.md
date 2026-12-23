@@ -74,6 +74,6 @@ The description matches the live 2.6.0 features only. Use `04-extensions/store/l
 
 ## What Akhil does (about 30 minutes, laptop, plus up to 7 business days of review)
 
-1. After the name decision: open Partner Center with his personal Microsoft account → enrol as **Individual** (free).
+1. open Partner Center with his personal Microsoft account → enrol as **Individual** (free).
 2. Upload the zip an agent prepares from the same build as the Chrome store → paste the fields above → submit.
 3. When it is live, add "Microsoft Edge" to the AlternativeTo and SaaSHub entries.

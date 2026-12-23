@@ -56,6 +56,6 @@ Logo `04-extensions/src/public/icon/128.png` (128×128) · screenshots `04-exten
 
 ## What Akhil does (about 10 minutes, laptop)
 
-1. After the name decision: make a free SaaSHub account (his) and confirm the email.
+1. make a free SaaSHub account (his) and confirm the email.
 2. Submit Product → paste the fields → submit the free listing (skip paid featuring).
 3. Use "Verify" on the page once it's live so edits are his.

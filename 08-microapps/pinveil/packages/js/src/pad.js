@@ -3,9 +3,10 @@
 // transparent buttons named by position, and a count of taps. Digits never enter the DOM, aria or events.
 // The browser never learns the result: onDone only says "finished"; the business server calls /verify.
 import { createApi, PinVeilError } from "./api.js";
-import { mergeLabels, spell, word } from "./strings.js";
+import { mergeLabels, word } from "./strings.js";
 import { CSS } from "./styles.js";
 import { qrSvg } from "./qr.js";
+import { drawSas } from "./sas.js";
 
 // 3 x 4 grid, read left to right, top to bottom: slots 0-8, then [fn] [slot 9] [fn]
 const CELLS = [0, 1, 2, 3, 4, 5, 6, 7, 8, "L", 9, "R"];
@@ -64,6 +65,11 @@ export function mount(target, options) {
   const stage = h("div", { class: "pv-stage" + (o.largeKeys ? " large" : "") }, [img, skel, grid]);
   const panel = h("div", { class: "pv-panel", hidden: true });
   const wrap = h("div", { class: "pv" + (o.leftHand ? " left" : ""), part: "pad" }, [title, dots, stage, panel, msg, live]);
+  if (typeof o.onAlternative === "function") {
+    const alt = h("button", { type: "button", class: "pv-btn ghost pv-alt", text: L.alternative });
+    alt.addEventListener("click", () => emit("Alternative", { phase }));
+    wrap.appendChild(alt);
+  }
   root.appendChild(wrap);
 
   const slotOf = new WeakMap(); // which slot a button is, kept out of the DOM
@@ -87,6 +93,13 @@ export function mount(target, options) {
   let phase = "loading", busy = false, dead = false, earphones = false, stepToken = 0;
   let pollT = null, remindT = null, clearT = null, pairUrl = o.pairUrl || o.pair_url || null;
 
+  // onState: every phase change and every Phone Veil pairing change, live (no digits, no layout, no result)
+  let lastState = "";
+  function setPhase(p) {
+    phase = p;
+    const key = p + "|" + (st.pairing || "") + "|" + st.i;
+    if (key !== lastState) { lastState = key; emit("State", { phase: p, mode: st.mode, pairing: st.pairing, count: st.i, length: st.length }); }
+  }
   const say = (text, bad) => { msg.textContent = text || ""; msg.classList.toggle("bad", !!bad); };
   const announce = (text) => { live.textContent = ""; setTimeout(() => { if (!dead) live.textContent = text; }, 30); };
   function drawDots() {
@@ -163,7 +176,7 @@ export function mount(target, options) {
     if (dead) return;
     if (err && err.status === 410) return restart("expired");
     stopTimers();
-    phase = "error";
+    setPhase("error");
     busy = false;
     say(err && err.code === "network" ? L.offline : L.failed, true);
     setPanel(o.refresh ? [restartBtn()] : []);
@@ -174,12 +187,12 @@ export function mount(target, options) {
     if (dead) return;
     stopTimers();
     if (typeof window !== "undefined" && window.speechSynthesis) window.speechSynthesis.cancel();
-    phase = "restarting"; busy = false; st.i = 0; drawDots();
+    setPhase("restarting"); busy = false; st.i = 0; drawDots();
     emit("Restart", { reason });
     if (typeof o.refresh !== "function") {
       // nothing can mint a new session in the browser: tell the page, which asks its server for one
       showStage(false); setPanel(null);
-      phase = "expired";
+      setPhase("expired");
       say(reason === "timeout" ? L.timedOut : L.expired, true);
       emit("Error", new PinVeilError(reason === "timeout" ? "timeout" : "expired", reason === "timeout" ? L.timedOut : L.expired, 410));
       return;
@@ -203,7 +216,7 @@ export function mount(target, options) {
   }
 
   function ready() {
-    phase = "ready"; busy = false;
+    setPhase("ready"); busy = false;
     setPanel(null);
     if (st.mode === "shift") addSayAgain();
     showStage(true, st.mode === "veil");
@@ -215,7 +228,7 @@ export function mount(target, options) {
   }
 
   function earphoneGate() {
-    phase = "earphones";
+    setPhase("earphones");
     showStage(false);
     say("");
     const ok = h("button", { type: "button", class: "pv-btn", text: L.earphonesConfirm });
@@ -232,25 +245,10 @@ export function mount(target, options) {
   }
 
   // ---- Phone Veil pairing ----
-  function drawSas(code) {
-    const c = h("canvas", { class: "pv-sas", role: "img", "aria-label": L.sasName(spell(code)), width: "220", height: "64" });
-    try {
-      const ctx = c.getContext && c.getContext("2d");
-      if (ctx) {
-        const dpr = (typeof devicePixelRatio === "number" && devicePixelRatio) || 1;
-        c.width = 220 * dpr; c.height = 64 * dpr; ctx.scale(dpr, dpr);
-        ctx.fillStyle = getComputedStyle(host).color || "#1E2A1F";
-        ctx.font = "600 40px ui-monospace, Menlo, monospace";
-        ctx.textAlign = "center"; ctx.textBaseline = "middle";
-        ctx.fillText(String(code).split("").join(" "), 110, 34);
-      }
-    } catch (e) { /* no canvas: the aria-label still carries it */ }
-    return c;
-  }
 
   let shownSas = null;
   function pairingView() {
-    phase = "pairing";
+    setPhase("pairing");
     showStage(false);
     if (st.pairing === "claimed" && st.sas && /^[0-9]{4}$/.test(st.sas)) {
       if (shownSas === st.sas) return;
@@ -261,13 +259,13 @@ export function mount(target, options) {
         yes.disabled = no.disabled = true;
         try {
           await api.confirm(m);
-          if (!m) { stopTimers(); phase = "rejected"; setPanel([]); say(L.rejected, true); emit("Error", new PinVeilError("pairing_rejected", L.rejected, 0)); if (o.refresh) setPanel([restartBtn()]); return; }
+          if (!m) { stopTimers(); setPhase("rejected"); setPanel([]); say(L.rejected, true); emit("Error", new PinVeilError("pairing_rejected", L.rejected, 0)); if (o.refresh) setPanel([restartBtn()]); return; }
           poll();
         } catch (e) { fail(e); }
       };
       yes.addEventListener("click", () => answer(true));
       no.addEventListener("click", () => answer(false));
-      setPanel([h("p", { text: L.matchPrompt }), drawSas(st.sas), h("div", { class: "pv-row" }, [yes, no])]);
+      setPanel([h("p", { text: L.matchPrompt }), drawSas(h, L, host, st.sas), h("div", { class: "pv-row" }, [yes, no])]);
       say("");
       announce(L.matchPrompt);
       return;
@@ -302,7 +300,7 @@ export function mount(target, options) {
 
   async function start() {
     stepToken++;
-    phase = "loading"; shownSas = null;
+    setPhase("loading"); shownSas = null;
     showStage(true, false); skel.hidden = false;
     say(L.loading);
     try {
@@ -336,7 +334,7 @@ export function mount(target, options) {
     wrap.classList.remove("pv-busy");
     st.i = Math.max(0, Math.min(st.length, r.i | 0));
     if (r.done) {
-      phase = "finished"; busy = false; stopTimers();
+      setPhase("finished"); busy = false; stopTimers();
       drawDots(); announce(L.finished); say(L.finished);
       setPanel(null);
       emit("Change", { count: st.i, length: st.length });

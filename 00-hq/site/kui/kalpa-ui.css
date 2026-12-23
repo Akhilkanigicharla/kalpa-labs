@@ -1,0 +1,119 @@
+/* Kalpa UI: one type and spacing system for every Kalpa Labs page (v3, 23 Dec 2026).
+   Akhil, 23 Dec 2026: "you made shitty job with ui and fonts". Before this file the live pages used four looks and six
+   font families (Geist, Rozha One, Anek Latin at weight 600 for body text, Anek Telugu, JetBrains Mono, system).
+   Source of truth: 00-hq/design/kui/ (this folder). Copies: 00-hq/site/kui/, 08-microapps/pinveil/kui/ and the
+   Tab Lifeboat build (04-extensions/site/build.mjs). `node 00-hq/design/kui/sync.mjs` copies, `--check` fails CI on drift.
+   Load it LAST in <head>, after the world's own CSS: it wins on type, so every world reads as one company.
+
+   Research behind the numbers (read 23 Dec 2026, notes in 00-hq/design/kui/README.md):
+   - One family. Geist (Vercel, OFL 1.1) for headings and text; Geist Mono for codes. Inter is the most used SaaS face
+     (saasframe.io type survey) but Kalpa's own vibecheck bans it as an "AI-made site" tell, so Geist stays.
+   - Telugu and Hindi: Noto Sans Telugu / Noto Sans Devanagari (OFL), the neutral sans partners of Geist, loaded only
+     when a page has those letters (unicode-range).
+   - Fluid sizes with clamp() between 400 px and 1240 px screens (Utopia method), ratio about 1.2 on phones, 1.33 on desktop.
+   - Body 16-17 px (43% of SaaS sites use 16 px), line height 1.6 (WCAG 1.4.12 needs pages to survive 1.5),
+     lines about 65 characters (50-75 is the readable range).
+   - Weights: 400 text, 500 labels, 600 small headings and buttons, 650 for page and section titles and prices. 4 px spacing grid. */
+
+@font-face{font-family:"Geist";src:url(Geist-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url(GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Noto Sans Telugu";src:url(NotoSansTelugu-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;
+  unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
+@font-face{font-family:"Noto Sans Devanagari";src:url(NotoSansDevanagari-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;
+  unicode-range:U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+A830-A839,U+A8E0-A8FF}
+
+/* Retired faces: any rule that still names them by hand gets the new family (declared later, so these win) */
+@font-face{font-family:"Rozha One";src:url(Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Anek Telugu";src:url(NotoSansTelugu-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+
+:root:root{
+  --kui-font:"Geist","Noto Sans Telugu","Noto Sans Devanagari",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --kui-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  /* every world's own font variables now point at the one family */
+  --f-display:var(--kui-font);--f-body:var(--kui-font);--f-mono:var(--kui-mono);--f:var(--kui-font);
+
+  /* type scale: exact 13/14/16/18/20/24/30/36 px on phones up to 400 px wide, growing to the desktop sizes at 1240 px */
+  --t-xs:.8125rem;
+  --t-sm:clamp(.875rem,.8452rem + .119vw,.9375rem);
+  --t-base:clamp(1rem,.9702rem + .119vw,1.0625rem);
+  --t-lg:clamp(1.125rem,1.065rem + .2381vw,1.25rem);
+  --t-xl:clamp(1.25rem,1.131rem + .4762vw,1.5rem);
+  --t-2xl:clamp(1.5rem,1.262rem + .9524vw,2rem);
+  --t-3xl:clamp(1.875rem,1.458rem + 1.667vw,2.75rem);
+  --t-4xl:clamp(2.25rem,1.536rem + 2.857vw,3.75rem);
+  --lh-tight:1.08;--lh-snug:1.2;--lh-ui:1.35;--lh-body:1.6;
+  --w-text:400;--w-label:500;--w-head:600;--w-display:650;
+  --ls-text:-.006em; /* Geist sets loose at text sizes; Vercel and the v2 skin tighten it a touch */
+  --measure:65ch;
+
+  /* 4 px spacing grid */
+  --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-10:40px;--s-12:48px;--s-16:64px;--s-24:96px;
+  --gutter:clamp(1.25rem,.8929rem + 1.429vw,2rem);
+  --section:clamp(3.5rem,2.31rem + 4.762vw,6rem);
+  --tap:48px;
+}
+
+/* One neutral ground for every world (the v2 values): near-white page, white cards, hairline rules. Each world keeps
+   its own one accent (--accent or --world), so Tab Lifeboat stays plum and PinVeil indigo. */
+:root:root{--bg:#FAFAF8;--panel:#FFFFFF;--fg:#0D130F;--muted:#59615B;--rule:#E6E7E2;--soft:#F3F4F0;
+  --shadow:0 1px 2px rgb(13 19 15/.05),0 12px 32px -16px rgb(13 19 15/.16);--r-s:8px;--r-m:12px;--r-l:16px;--vine:none}
+@media (prefers-color-scheme:dark){:root:root:not([data-theme=light]){
+  --bg:#0A0D0B;--panel:#121714;--fg:#EEF1EC;--muted:#9DA69F;--rule:#242B26;--soft:#171D19;
+  --shadow:0 1px 0 rgb(255 255 255/.04),0 16px 40px -20px rgb(0 0 0/.7)}}
+:root:root[data-theme=dark]{--bg:#0A0D0B;--panel:#121714;--fg:#EEF1EC;--muted:#9DA69F;--rule:#242B26;--soft:#171D19;
+  --shadow:0 1px 0 rgb(255 255 255/.04),0 16px 40px -20px rgb(0 0 0/.7)}
+
+/* Text */
+:root body{font-family:var(--kui-font);font-size:var(--t-base);font-weight:var(--w-text);line-height:var(--lh-body);letter-spacing:var(--ls-text);
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-synthesis:none;
+  font-feature-settings:"kern" 1,"calt" 1;font-kerning:normal}
+body main :is(p,li):not([class]){max-width:var(--measure)}
+/* Element defaults stay at low weight (body h2 = 0,0,2): a component heading such as `.docnav h2` keeps its own small label style */
+body :is(h1,h2,h3,h4,h5,h6){font-family:var(--kui-font);font-weight:var(--w-head);font-style:normal;text-wrap:balance}
+/* the weight is the one heading rule every component follows: display fonts at 400 read weak in Geist */
+:root body :is(h1,h2,h3,h4,h5,h6){font-weight:var(--w-head)}
+:root body :is(h1,h2),:root body :is(.price,.big){font-weight:var(--w-display)}
+body h1{font-size:var(--t-3xl);line-height:var(--lh-tight);letter-spacing:-.025em}
+body h2{font-size:var(--t-2xl);line-height:var(--lh-snug);letter-spacing:-.02em}
+body h3{font-size:var(--t-lg);line-height:1.3;letter-spacing:-.01em}
+body :is(h4,h5,h6){font-size:var(--t-base);line-height:var(--lh-ui);letter-spacing:-.005em}
+/* the first heading of a landing page */
+:root body :is(.hero,.hero-copy,.kui-hero) h1{font-size:var(--t-4xl);line-height:1.04;letter-spacing:-.035em}
+body :is(h1,h2,h3) :is(em,i){font-style:normal}
+body :is(.lead,.lede,p.lead,p.lede,.sub,.intro,.hero p:not([class])){font-size:var(--t-lg);line-height:1.5;letter-spacing:-.005em}
+body :is(small,.small,figcaption,.note,.fine,.foot,.meta,.hint){font-size:var(--t-sm);line-height:1.5}
+body table{font-size:var(--t-sm);line-height:1.45}
+body th{font-weight:var(--w-head)}
+body :is(strong,b){font-weight:var(--w-head)}
+body :is(label,legend){font-weight:var(--w-label)}
+:root body :is(code,kbd,samp,pre,.mono,.code){font-family:var(--kui-mono);font-variant-numeric:slashed-zero tabular-nums;font-variant-ligatures:none;letter-spacing:0} /* no => or === ligatures in code people copy */
+:root body :is(.price,.num,.stat b,.big){font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+/* Telugu and Hindi need taller lines and no negative tracking */
+:root body :is(:lang(te),:lang(hi),:lang(mr)){letter-spacing:0;line-height:1.75}
+:root body :is(:lang(te),:lang(hi)) :is(h1,h2,h3){line-height:1.35;letter-spacing:0}
+:root body :is(h1,h2,h3):is(:lang(te),:lang(hi)){line-height:1.35;letter-spacing:0}
+
+/* Brand word in every top bar */
+:root body .brand{font-family:var(--kui-font);font-weight:var(--w-head);letter-spacing:-.02em}
+
+/* Buttons: one height, one weight, one shape everywhere (pill, as most Kalpa pages already use) */
+:root body :is(.btn,.button,a.btn,button.btn,.btn-acc,.cta-btn){font-family:var(--kui-font);font-size:var(--t-base);font-weight:var(--w-head);
+  line-height:1.2;letter-spacing:-.01em;min-height:var(--tap);border-radius:999px;white-space:nowrap}
+:root body :is(.btn.small,.btn.sm,.btn-sm){min-height:44px;font-size:var(--t-sm)}
+:root body :is(button,input,select,textarea){font-family:inherit}
+:root body :is(input,select,textarea){font-size:max(16px,1em)} /* 16 px stops iPhone zooming into a field */
+
+/* Footers: one quiet style for every footer link row (was bold green, bold black or underlined by world) */
+:root body footer a:not(.btn,.brand){color:inherit;font-weight:var(--w-label);text-decoration:underline;text-decoration-thickness:1px;
+  text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-underline-offset:3px}
+:root body footer a:not(.btn,.brand):hover{text-decoration-color:currentColor}
+
+/* Focus stays visible (DESIGN-POLISH 11) */
+:root body :is(a,button,summary,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--accent,#16653A);outline-offset:2px}
+
+/* A link scrolled into view stays clear of a host corner badge (tap sweep "light+badge"; was only on v2 pages) */
+:root:root{scroll-padding-bottom:96px}
+
+@media (prefers-reduced-motion:reduce){:root body *{scroll-behavior:auto}}

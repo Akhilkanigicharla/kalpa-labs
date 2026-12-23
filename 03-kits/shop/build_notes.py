@@ -42,19 +42,19 @@ _h = lambda s: html.escape(str(s), quote=True)
 # not as 117 boxes; the Telegram follow is the one filled button.
 EXTRA_CSS = """
 .nt{padding:20px 0;border-top:1px solid var(--rule);max-width:65ch}
-.nt h3{margin:0 0 8px;font-size:18px}.nt p{margin:8px 0 0;line-height:1.6}.nt .te{font-size:16px;line-height:1.6}
+.nt h3{margin:0 0 8px;font-size:var(--t-sm,14px);line-height:1.45;font-weight:600;color:var(--muted)}.nt.more-of{border-top-style:dashed;padding-top:16px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nt p{margin:8px 0 0;line-height:1.6}.nt .te{font-size:var(--t-base,16px);line-height:1.7;color:var(--fg)}
 .sec h2{margin-bottom:4px}
 .sec .cnt{margin:0 0 8px;font:600 13px/1.4 var(--f-mono);color:var(--muted)}
 .jump{list-style:none;margin:12px 0 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m)}
 .jump li+li{border-top:1px solid var(--rule)}
-.jump a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 16px;color:var(--fg);font-size:15px;font-weight:600;text-decoration:none}
-.jump a span{font:600 13px/1 var(--f-mono);color:var(--muted)}
+.jump a{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 16px;color:var(--fg);font-size:var(--t-sm,14px);font-weight:600;text-decoration:none}
+.jump a span{flex:none;white-space:nowrap;font:600 13px/1 var(--f-mono);color:var(--muted)}
 @media (hover:hover){.jump a:hover{background:var(--soft)}}
 .jump a:focus-visible{outline-offset:-3px}
-#jump-h{font-size:24px;margin-top:40px}
+#jump-h{font-size:var(--t-2xl,24px);margin-top:40px}
 .join .btn{margin-top:16px}
 @media (max-width:420px){.jump,.list{margin-right:24px}}  /* row centres stay left of the 201 px Netlify badge */
-.top{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:none}
+.top{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-sm,14px);font-weight:600;text-decoration:none}
 """
 CHANNEL = "https://t.me/kalpalabs"  # Kalpa Labs' own Telegram channel: two checked notes a day (marketing autopilot)
 JOIN = (f'<section class="card join" aria-label="Telegram"><p><b>Two new notes a day, free:</b> join the Kalpa Labs Telegram channel. No spam, leave any time.</p>'
@@ -85,9 +85,14 @@ def exam_page(kit, base):
     te = any(n.get("te") for n in ns)
     pre = S._pre(base)
     # a syllabus line may carry " — " (TG TET Science); the house style has no em dashes in prose (vibecheck)
-    card = lambda n: (f'<article class="nt"><h3>{_h(str(n.get("topic") or n.get("line")).replace(" — ", ": "))}</h3>'
-                      + (f'<p class="te" lang="te">{_h(n["te"])}</p>' if n.get("te") else "")
-                      + f'<p>{_h(n["en"])}</p></article>')
+    # UI pass 23 Dec 2026: a syllabus line with several notes shows its title once; the next notes on the same line
+    # keep the title for screen readers only, so the page reads as one heading and its notes, not the heading again and again
+    def card(n, prev=None):
+        title = _h(str(n.get("topic") or n.get("line")).replace(" — ", ": "))
+        same = prev is not None and (prev.get("topic") or prev.get("line")) == (n.get("topic") or n.get("line"))
+        return (f'<article class="nt{" more-of" if same else ""}"><h3{" class=\"sr\"" if same else ""}>{title}</h3>'
+                + (f'<p class="te" lang="te">{_h(n["te"])}</p>' if n.get("te") else "")
+                + f'<p>{_h(n["en"])}</p></article>')
     # Audit 17 Dec 2026 (Laws of UX L8): up to 117 notes on one page with no way to jump. Notes are now grouped under the
     # syllabus subject they belong to (from the exam's own syllabus file), with a jump list at the top.
     by_sub = {}
@@ -102,7 +107,7 @@ def exam_page(kit, base):
             + "".join(f'<li><a href="#s{i + 1}">{_h(en)}<span>{len(g)}</span></a></li>' for i, ((en, _t), g) in enumerate(groups)) + "</ul></nav>")
     cards = "".join(f'<section class="sec" aria-labelledby="s{i + 1}"><h2 id="s{i + 1}">{_h(en)}</h2>'
                     + (f'<span class="te" lang="te">{_h(te_s)}</span>' if te_s else "") + f'<p class="cnt">{len(g)} notes</p>'
-                    + "".join(card(n) for n in g) + f'<a class="top" href="#subjects">Back to subjects</a></section>'
+                    + "".join(card(n, g[k - 1] if k else None) for k, n in enumerate(g)) + f'<a class="top" href="#subjects">Back to subjects</a></section>'
                     for i, ((en, te_s), g) in enumerate(groups))
     kit_link = (f'<a class="more" href="{pre}/{_h(kit)}/">See the {_h(short)} exam kit{S.CHEV}</a>'
                 if kit in S.CFG.get("official_checked", []) else "")

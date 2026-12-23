@@ -37,9 +37,12 @@ jobs:
       - name: Every product-page claim, checked in real Chrome (5,000-chat history, all 7 sites)
         if: always()
         run: node tests/e2e/claims.e2e.mjs
-      - name: Meaning-search model check (downloads the model on GitHub's machine)
+      - name: Search quality, words vs words plus meaning (downloads the pinned model on GitHub's machine)
         if: always()
-        run: node tests/model-check.mjs
+        run: |
+          mkdir -p design
+          MODEL=1 npx jiti scripts/eval-search.ts | tee design/search-eval.md
+          cat design/search-eval.md >> "$GITHUB_STEP_SUMMARY"
       - name: The ways in that copy no AI page (history links, every site's export file), in real Chrome
         if: always()
         run: E2E_HISTORY=1 npm run build && node tests/e2e/routes.e2e.mjs
@@ -56,6 +59,7 @@ jobs:
           cp "$SRC"/*.png . 2>/dev/null || true
           cp "$SRC"/../claims-report.json . 2>/dev/null || true
           cp "$SRC"/../routes-report.json . 2>/dev/null || true
+          cp "$SRC"/../search-eval.md . 2>/dev/null || true
           printf '# SearchMyAIChats screenshots\n\nBuilt from commit %s.\n' "$REF" > README.md
           git init -q -b shots/chat-vault
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A

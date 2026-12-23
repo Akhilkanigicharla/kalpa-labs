@@ -4,7 +4,8 @@ Runs on a free GitHub runner (gold-quant-daily.yml), never on Claude and never o
 pass of the agent team, one job per role:
   data       latest gold hours (OANDA history + COMEX GC=F hours from Yahoo, shifted onto the spot price by the median
              gap where both exist)
-  research   gold's macro drivers (US dollar index, 10-year real yield from FRED) and the next CPI / jobs / FOMC times
+  research   gold's macro drivers (US dollar index, 10-year real yield from FRED), the next CPI / jobs / FOMC times,
+             what hedge funds hold (CFTC COT) and new arXiv papers, each turned into a rule to test (quant_research.py)
   regime     trend, range or wild (the same D1 volatility measure v1.9's wild-gold skip uses)
   model      the forecast model the benchmark picked (research/forecast_bench.py); if none passed, the walk-forward
              LightGBM, labelled "no proven edge"
@@ -31,6 +32,7 @@ import pandas as pd
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import forecast_bench as FB  # noqa: E402
+import quant_research as QR  # noqa: E402
 
 from quant_plan import N_SETUPS, WILD, WILD_SETUPS, atr, ohlc, plan, regime  # noqa: E402,F401  (planner and regime agents)
 
@@ -171,7 +173,9 @@ def run(args) -> dict:
     for y in scored:
         card["days"].append(dict(plan_made=y["plan_made"], reached=y["reached"], predicted=y["predicted_reached"], n=y["n"]))
         card["reached"] += y["reached"]; card["predicted"] = round(card["predicted"] + y["predicted_reached"], 2); card["n"] += y["n"]
+    pp = QR.papers(args.papers); QR.queue(pp, out_dir / "research-queue.csv")
     rep = dict(made_at_utc=str(now), data=info, price=round(float(h.close.iloc[-1]), 2), regime=reg, macro=mac,
+               big_players=QR.cot_now(args.cot), papers=pp,
                events_next_48h=events_ahead(now, args.events), forecast=fc, setups=plan(h, reg, fc, mac),
                yesterday=scored[-1] if scored else None, judge=judge(brain, bench),
                scorecard=dict(plans_scored=len(card["days"]), setups_scored=card["n"], reached=card["reached"], predicted_reached=card["predicted"]))
@@ -192,6 +196,7 @@ def markdown(r: dict) -> str:
     if r["macro"].get("available"):
         m = r["macro"]; L_.append(f"Macro ({m['as_of']}): dollar index {m['dollar_index']} ({m['dollar_5d_pct']:+}% in 5 days), 10-year real yield "
                                  f"{m['real_yield_10y']}% ({m['real_yield_5d_change']:+} in 5 days): {m['gold_reading']} for gold.")
+    L_ += QR.lines(r.get("big_players") or {}, r.get("papers") or [])
     if r["events_next_48h"]:
         L_.append("News in the next 48 h: " + "; ".join(f"{e['name']} {e['time_utc']}" for e in r["events_next_48h"]) + " (the bot pauses around these).")
     L_ += ["", "| # | Setup | Side | Trigger | Cancel if | Chance to reach in 24 h | Forecast agrees | Confirmations |", "|---|---|---|---|---|---|---|---|"]
@@ -210,7 +215,7 @@ def markdown(r: dict) -> str:
 
 def main(argv=None):
     ap = argparse.ArgumentParser()
-    for a in ("hist", "recent", "macro", "events", "bench", "brain"):
+    for a in ("hist", "recent", "macro", "events", "bench", "brain", "cot", "papers"):
         ap.add_argument(f"--{a}")
     ap.add_argument("--out", default=str(HERE.parent / "reports" / "quant-daily"))
     rep = run(ap.parse_args(argv)); print(json.dumps({k: rep[k] for k in ("made_at_utc", "price", "regime", "forecast", "judge")}, default=str))

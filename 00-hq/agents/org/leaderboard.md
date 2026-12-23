@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-23T18:56:24Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-23T19:27:54Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -35,13 +35,13 @@ _Updated 2026-12-23T18:56:24Z. Stars from reviewer scores, real outcomes and Sir
 | 29 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 12 (2) | keep |
 | 30 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 5 (1) | keep |
 | 31 | Fact checker (`content-fact-checker`) | Content | ★★★ 3.0 provisional | 5 (1) | keep |
-| 32 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 5 (1) | keep |
-| 33 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 17 (2) | keep |
-| 34 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 21 (2) | keep |
-| 35 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 36 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 37 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 38 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 32 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 17 (2) | keep |
+| 33 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 21 (2) | keep |
+| 34 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 35 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 36 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 37 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 97 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 5 (0) | keep |
 | 98 | Security compliance (`sec-compliance`) | Security | ★★★ 3.0 provisional | 2 (0) | keep |
 | 99 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 2 (0) | keep |
 | 100 | Pricing analyst (`product-pricing`) | Product | ★★★ 3.0 provisional | 1 (0) | keep |

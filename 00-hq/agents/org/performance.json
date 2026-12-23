@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T18:56:24Z",
+ "at": "2026-12-23T19:27:54Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -695,7 +695,7 @@
    "dept": "customer",
    "stars": 3.0,
    "n": 5,
-   "rejected": 4
+   "rejected": 5
   },
   {
    "agent": "Help docs writer",
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-23T18:56:24Z",
+ "updated": "2026-12-23T19:27:54Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -915,7 +915,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.34,
+   "score": 3.33,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -1047,7 +1047,7 @@
    "tasks": 12,
    "good": 2,
    "stars": 3.0,
-   "score": 3.21,
+   "score": 3.2,
    "rank_score": 0.047,
    "provisional": false,
    "action": "keep",
@@ -1239,7 +1239,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.37,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1347,7 +1347,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.08,
+   "score": 3.07,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1491,7 +1491,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.37,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1515,7 +1515,7 @@
    "tasks": 16,
    "good": 16,
    "stars": 4.5,
-   "score": 4.31,
+   "score": 4.3,
    "rank_score": 0.8064,
    "provisional": false,
    "action": "keep",
@@ -1563,7 +1563,7 @@
    "tasks": 5,
    "good": 1,
    "stars": 3.0,
-   "score": 2.99,
+   "score": 2.98,
    "rank_score": 0.0362,
    "provisional": true,
    "action": "keep",
@@ -1849,10 +1849,10 @@
    "name": "Support agent",
    "dept": "customer",
    "tasks": 5,
-   "good": 1,
+   "good": 0,
    "stars": 3.0,
-   "score": 3.19,
-   "rank_score": 0.0362,
+   "score": 3.05,
+   "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1935,7 +1935,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.37,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2129,7 +2129,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.601,
+ "company_mean": 0.6,
  "dept_mean": {
   "exec": 0.468,
   "product": 0.423,
@@ -2141,7 +2141,7 @@
   "content": 0.663,
   "marketing": 0.601,
   "sales": 0.717,
-  "customer": 0.365,
+  "customer": 0.281,
   "finance": 0.562,
   "legal": 0.656
  }

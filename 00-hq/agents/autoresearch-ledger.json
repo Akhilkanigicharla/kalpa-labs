@@ -3310,6 +3310,63 @@
     ]
    },
    "started": "2026-12-23T18:55:53Z"
+  },
+  {
+   "id": "AR036",
+   "agent": "Ledger",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.6666666666666666,
+    "n": 9,
+    "passes": 6
+   },
+   "snapshot": {
+    "K014": [
+     0,
+     true
+    ],
+    "K030": [
+     0,
+     true
+    ],
+    "K034": [
+     0,
+     false
+    ],
+    "K035": [
+     0,
+     true
+    ],
+    "K066": [
+     1,
+     true
+    ],
+    "R-b6-insight-20261208": [
+     0,
+     false
+    ],
+    "K321": [
+     1,
+     true
+    ],
+    "R-b6-insight-20261211": [
+     1,
+     false
+    ],
+    "R-b6-insight-20261218": [
+     0,
+     false
+    ],
+    "R-b6-insight-20261222": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T19:27:54Z"
   }
  ],
  "log": [
@@ -3659,6 +3716,15 @@
    "line": "Only include facts from the repo; if no source, tag as UNVERIFIED; do not add placeholders or price language; all statements must cite a repo file.",
    "baseline_rate": 0.6,
    "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T19:27:54Z",
+   "event": "started",
+   "id": "AR036",
+   "agent": "Ledger",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.667,
+   "baseline_n": 9
   }
  ],
  "floor_since": {}

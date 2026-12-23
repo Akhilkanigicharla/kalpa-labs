@@ -633,8 +633,8 @@
   "playbook": "unit-economics",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-23T20:23:04Z",
-  "last_error": "vigil unavailable",
+  "updated": "2026-12-23T20:55:02Z",
+  "last_error": "no model answered",
   "judge_misses": 0
  },
  {

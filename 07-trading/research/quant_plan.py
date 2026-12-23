@@ -88,6 +88,8 @@ def plan(h: pd.DataFrame, reg: dict, fc: dict, macro: dict) -> list:
     for o in candidates(h):
         if (o["side"] > 0 and px <= o["cancel"]) or (o["side"] < 0 and px >= o["cancel"]):
             continue                                                            # already cancelled before it starts
+        if not o["setup"].startswith("Pullback") and (o["trigger"] - px) * o["side"] <= 0:
+            continue                                                            # a breakout level price is already past
         if o["setup"].startswith("Pullback") and (px - o["trigger"]) * o["side"] < 0:
             continue                                                            # price is past the pull-back level: no pull-back to wait for
         pt = p_touch(tab, o["distance_atr"], o["direction_to_reach"])

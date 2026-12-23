@@ -54,3 +54,13 @@ def test_wild_gold_blocks_two_setups():
 def test_events_include_payrolls():
     ev = Q.events_ahead(pd.Timestamp("2026-02-05 12:00"), None, hours=48)     # first Friday: 6 Feb 2026 08:30 New York = 13:30 UTC
     assert any(e["name"].startswith("US jobs") and e["time_utc"].startswith("2026-02-06 13:30") for e in ev)
+
+
+def test_no_breakout_level_already_passed():
+    idx = pd.date_range("2025-01-01", periods=24 * 200, freq="1h"); c = 2000 + np.cumsum(np.random.default_rng(5).normal(0, 2, len(idx)))
+    h = pd.DataFrame(dict(open=c, high=c + 1, low=c - 1, close=c), index=idx); px = h.close.iloc[-1]
+    reg = dict(kind="range", d1_volatility_vs_100d=1.0, h4_trend_strength=0.0, h4_ema50_side=1, wild_gold_skip_on=False)
+    for r in Q.plan(h, reg, dict(p_up=0.5), {"available": False}):
+        if not r["setup"].startswith("Pullback"):
+            assert (r["trigger"] - px) * r["side"] > 0
+

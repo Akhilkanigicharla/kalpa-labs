@@ -401,6 +401,43 @@
     ]
    },
    "started": "2026-12-23T08:53:51Z"
+  },
+  {
+   "id": "AR007",
+   "agent": "Chitti",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Count output lines before finalizing to guarantee exact line counts, complete all sentences, and strictly verify all facts against provided files without truncation."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "K003": [
+     3,
+     false
+    ],
+    "K025": [
+     0,
+     true
+    ],
+    "K077": [
+     3,
+     false
+    ],
+    "K086": [
+     4,
+     false
+    ],
+    "K088": [
+     3,
+     true
+    ]
+   },
+   "started": "2026-12-23T09:11:00Z"
   }
  ],
  "log": [
@@ -489,6 +526,15 @@
    "line": "Label all claims not directly found in the provided repository as UNVERIFIED, and format the entire response strictly in plain text using only simple sentences without markdown tables, headings, or bullet points.",
    "baseline_rate": 0.0,
    "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T09:11:00Z",
+   "event": "started",
+   "id": "AR007",
+   "agent": "Chitti",
+   "line": "Count output lines before finalizing to guarantee exact line counts, complete all sentences, and strictly verify all facts against provided files without truncation.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

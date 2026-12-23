@@ -29,6 +29,7 @@
 #include "CBrainModel.mqh"          // A394: generated model arrays + BrainScore()
 #include "CMlGate.mqh"              // A443: ML gate (ensemble trees + 23 inputs)
 #include "CBrainAll.mqh"            // A491: ML brain check in front of every other entry (research/brain_all.py)
+#include "CForecastGate.mqh"        // A562 (v2.0): advisory desk rule, 24-hour forecast skip / half size
 
 input group    "=== A327 STRATEGY MIX ==="
 input bool     inp_MixEnabled        = true;   // Trade the 12 extra mix strategies
@@ -72,6 +73,10 @@ input bool     inp_MixMLNews         = false;  // A471: with inp_MixMLGate, also
 input bool     inp_MixLowerOneAtATime = false;  // A438: an H1/M30/M15/M5 trend entry is skipped while another of them is open (any side)    // A434: Larry Williams volatility breakout (A433: +0.099R, 51% wins, 2.4 a week); bailout exit
 input int      inp_MixMaxPerSetup = 1;        // A497: Donchian H1/M30 and pullback M15/M5 may hold up to this many trades of the same setup at once (1 = one at a time, as before)
 input double   inp_WildGoldCut    = 0.0;      // A517-A519 (v1.9): skip Donchian H1 and pullback M15 when D1 ATR14 / its 100-day median is above this (0 = off, as v1.8)
+input bool     inp_FcGate         = false;    // A562 (v2.0): advisory desk rule: skip when the 24-hour forecast gives the trade's side < inp_FcSkip, half size < inp_FcHalf (off = v1.9)
+input double   inp_FcSkip         = 0.40;     // A561 T0106: tested cut
+input double   inp_FcHalf         = 0.45;     // A561 T0106: tested cut
+input int      inp_FcMaxAgeMin    = 150;      // older forecast = trade at full size as v1.9 (hourly feed + GitHub's schedule delay)
 input double   inp_MixMinLotRiskX = 1.5;      // A499: when 0.01 lot is more than the risk budget, take it only if it risks at most this many times the budget (1.0-3.0)
 input double   inp_W_VolumeProfile   = 0.0;    // A450: volume-profile accumulation breakout, H1 (A451: +0.039R, 1.5 a week; off for E8)
 input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, M5 (A460 failed: -0.077R; on by Akhil's decision 9 Dec 2026)
@@ -150,6 +155,7 @@ private:
    ulong    m_thr_tk[32];
    datetime m_thr_t[32];
    int      m_thr_i;
+   double   m_fcMult;           // A562: size multiplier from FcPass(), used once by the next Lot()
 
    long Magic(int i) const { return Config.MagicNumber + MIX_MAGIC_OFFSET + i; }
 
@@ -385,6 +391,17 @@ private:
    }
 
    //--- A491: true = trade allowed (check off, not a brain-checked setup, or p >= the setup's cut). No inputs = no trade.
+   //--- A562 (v2.0): advisory desk rule. false = skip; sets m_fcMult (1 or 0.5) for the next Lot()
+   bool FcPass(int i, int side)
+   {
+      m_fcMult = 1.0;
+      if(!inp_FcGate) return true;
+      string why; double mu = CForecastGate::Mult(side, inp_FcSkip, inp_FcHalf, inp_FcMaxAgeMin, why);
+      Logger.Info("MIX", m_s[i].name + " desk rule: " + why);
+      if(mu <= 0.0) return false;
+      m_fcMult = mu; return true;
+   }
+
    bool BrainAllPass(int i, int side, double dist)
    {
       if(!inp_MixBrainAll || CBrainAll::Slot(i) < 0) return true;
@@ -400,6 +417,7 @@ private:
    {
       string why;
       if(!BrainAllPass(i, side, dist)) return;                                 // A491
+      if(!FcPass(i, side)) return;                                             // A562 (v2.0)
       MqlTick tk; if(!SymbolInfoTick(EA_SYMBOL, tk)) return;
       double en = (side == 1) ? tk.ask : tk.bid;
       double st = en - side * dist;
@@ -619,6 +637,7 @@ private:
       if(dist < min_dist) return;                                              // as tested: stop under $1.50 is skipped (A468: $0.05)
       if(side * (tp_px - en) <= 0) return;                                     // target must be beyond the entry
       if(!BrainAllPass(i, side, dist)) return;                                 // A491
+      if(!FcPass(i, side)) return;                                             // A562 (v2.0)
       double r_usd; double lot = Lot(i, dist, r_usd);
       if(lot <= 0 || !RoomFor(r_usd)) return;
       if(!OrderAllowed(side, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
@@ -1062,6 +1081,7 @@ private:
       double eq = AccountInfoDouble(ACCOUNT_EQUITY);
       double mult = !inp_MixStreakSizing ? 1.0 : ((m_s[i].last_r > 0.05) ? 1.5 : ((m_s[i].last_r < -0.05) ? 0.75 : 1.0));
       risk_usd = eq * inp_MixRiskPct / 100.0 * m_s[i].weight * mult * StageRiskMult() * CushionMult();   // A335 + A336 weight, A421 cushion
+      risk_usd *= m_fcMult; m_fcMult = 1.0;                                    // A562 (v2.0): desk rule half size, used once
       if(risk_usd <= 0) return 0.0;
       double target = risk_usd;
       double vpp = ValuePerPriceLot();
@@ -1280,6 +1300,7 @@ private:
          if(!WildPass(i)) return;                                              // A519 (v1.9)
          if(!MlPass(i, dside, ddist, bar)) return;                             // A443: ML gate (H1/M30 only; H4 is never gated)
          if(!BrainAllPass(i, dside, ddist)) return;                            // A491: Donchian H4 is checked by the brain instead
+         if(!FcPass(i, dside)) return;                                         // A562 (v2.0)
          MqlTick dtk; if(!SymbolInfoTick(EA_SYMBOL, dtk)) return;
          double den = (dside == 1) ? dtk.ask : dtk.bid;
          double dst = den - dside * ddist;
@@ -1397,6 +1418,7 @@ private:
          if(MathAbs(nmove) < 1.0) { Logger.Info("MIX", StringFormat("%s: news move %.2f ATR, under 1.00: no trade", m_s[i].name, nmove)); return; }
          int nside = (nmove > 0) ? 1 : -1; double ndist = 2.0 * natr;
          if(!BrainAllPass(i, nside, ndist)) return;                            // A491
+         if(!FcPass(i, nside)) return;                                         // A562 (v2.0)
          MqlTick ntk; if(!SymbolInfoTick(EA_SYMBOL, ntk)) return;
          double nen = (nside == 1) ? ntk.ask : ntk.bid;
          double nst = nen - nside * ndist;
@@ -1425,6 +1447,7 @@ private:
          double risk = (en - st) * side;
          if(risk <= 0.05 * b.a[b.n - 1]) return;               // python: gapped through the stop -> skip
          double tp = en + side * 2.0 * risk;
+         if(!FcPass(i, side)) return;                                          // A562 (v2.0)
          double r_usd; double lot = Lot(i, risk, r_usd);
          if(lot <= 0 || !RoomFor(r_usd)) return;
          if(!OrderAllowed(side, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }   // A336 (#11/#15)
@@ -1463,6 +1486,7 @@ private:
       double dist = MathAbs(en - sl);
       int lside = (!mirror) ? 1 : -1;
       if(!BrainAllPass(i, lside, dist)) return;                                // A491: limit orders are checked when placed
+      if(!FcPass(i, lside)) return;                                            // A562 (v2.0)
       double r_usd; double lot = Lot(i, dist, r_usd);
       if(lot <= 0 || !RoomFor(r_usd)) return;
       if(!OrderAllowed(lside, lot, en, why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }   // A336 (#11/#15)
@@ -1658,6 +1682,11 @@ public:
 
    bool Init()
    {
+      m_fcMult = 1.0;                                                          // A562
+      //--- A562: the broker's own costs for the real-money check (swap per lot per night, spread, contract size)
+      Logger.Info("MIX", StringFormat("broker costs: swap long %.2f short %.2f (mode %d), spread %d points, contract %.0f, desk rule %s",
+                  SymbolInfoDouble(EA_SYMBOL, SYMBOL_SWAP_LONG), SymbolInfoDouble(EA_SYMBOL, SYMBOL_SWAP_SHORT), (int)SymbolInfoInteger(EA_SYMBOL, SYMBOL_SWAP_MODE),
+                  (int)SymbolInfoInteger(EA_SYMBOL, SYMBOL_SPREAD), SymbolInfoDouble(EA_SYMBOL, SYMBOL_TRADE_CONTRACT_SIZE), inp_FcGate ? "on" : "off"));
       // name, timeframe, kind, side, wait bars, hold bars  (best_combo_gold.py msnr_trades / ema9_trades)
       Def(0,  "MSNR fresh_v long H1",  PERIOD_H1, MIX_FRESH,  1, 20, 48, inp_W_FreshLongH1);
       Def(1,  "MSNR qm long H1",       PERIOD_H1, MIX_QM,     1, 20, 48, inp_W_QmLongH1);

@@ -812,6 +812,31 @@
     ]
    },
    "started": "2026-12-23T10:57:15Z"
+  },
+  {
+   "id": "AR014",
+   "agent": "Translator",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always generate a complete response containing all six required numbered items before finishing."
+   },
+   "baseline": {
+    "rate": 0.2,
+    "n": 5,
+    "passes": 1
+   },
+   "snapshot": {
+    "K285": [
+     1,
+     true
+    ],
+    "K291": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T11:15:18Z"
   }
  ],
  "log": [
@@ -963,6 +988,15 @@
    "line": "Always count the exact number of required items and explicitly write out every single one in a numbered list before finishing.",
    "baseline_rate": 0.2,
    "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T11:15:18Z",
+   "event": "started",
+   "id": "AR014",
+   "agent": "Translator",
+   "line": "Always generate a complete response containing all six required numbered items before finishing.",
+   "baseline_rate": 0.2,
+   "baseline_n": 5
   }
  ],
  "floor_since": {}

@@ -981,8 +981,8 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "recurring": "desk-fundamentals",
-  "updated": "2026-12-23T21:52:06Z",
-  "last_error": "no model answered",
+  "updated": "2026-12-23T22:21:29Z",
+  "last_error": "vigil unavailable",
   "judge_misses": 0
  },
  {
@@ -1025,6 +1025,9 @@
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-24T00:00:00Z",
-  "recurring": "desk-technicals"
+  "recurring": "desk-technicals",
+  "updated": "2026-12-23T22:22:57Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable"
  }
 ]

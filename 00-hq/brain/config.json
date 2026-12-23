@@ -9,7 +9,8 @@
   },
   "every_min": {
     "heal": 15,
-    "watch": 60
+    "watch": 60,
+    "kb": 180
   },
   "heal": {
     "rerun_allow": [
@@ -70,70 +71,133 @@
   ],
   "limits": {
     "writes_per_day": 30,
-    "llm_calls_per_day": 40,
-    "asks_per_day": 12,
+    "llm_calls_per_day": 160,
+    "asks_per_day": 60,
     "plans_per_day": 3,
     "approval_hours": 48
   },
   "llm": {
-    "_why": "Best-first free chain for the planner (sources in 00-hq/research/company-brain-2026-12-22.md). Each provider is a different company, so one quota or outage never stops the brain; after the hosted pool, the local model on the Oracle ARM box (no quota), then plain rules. Google's free API is used three ways (Gemini 3.8 Flash, Gemma 4 31B, Gemini 3.5 Flash-Lite), each with its own free quota.",
-    "chain": [
-      {
-        "key": "GROQ_API_KEY",
-        "url": "https://api.groq.com/openai/v1/chat/completions",
-        "model": "openai/gpt-oss-120b",
-        "day_cap": 15
-      },
-      {
-        "key": "GEMINI_API_KEY",
-        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-        "model": "gemini-3.8-flash",
-        "day_cap": 5
-      },
-      {
-        "key": "GEMINI_API_KEY",
-        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-        "model": "gemma-4-31b-it",
-        "day_cap": 8
-      },
-      {
-        "key": "GEMINI_API_KEY",
-        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-        "model": "gemini-3.5-flash-lite",
-        "day_cap": 8
-      },
-      {
+    "_why": "23 Dec 2026, Akhil: 'Use multi model company brain'. One best-first route per job, built on the agents' evidence (00-hq/agents/runner.py ROUTES and the 23 Dec bake-off; 00-hq/research/agent-quality-2026-12-22.md; 00-hq/research/company-brain-2026-12-22.md). plan = reasoning: Qwen3.8-27B first (GPQA-Diamond 89.2, vendor card), gpt-oss-120b second (planned well on the live server 23 Dec). check = a second opinion from another model family than the planner (judges favour their own family), Nemotron 3 Ultra first (the agents' review route). ask = long reading with sources: Gemini 3.8 Flash first (largest free context), then Gemma 4 31B (best in the 23 Dec bake-off, biggest free daily allowance), Nemotron 3 Ultra (1M context). Groq's free 8K tokens a minute is too small for long questions, so Groq comes last there. Every route ends on the local model, then plain rules. day_cap keeps each model under its free daily quota (the Gemini and Groq keys are shared with the agents); a 429 cools a model for an hour, a daily 429 for a day.",
+    "models": {
+      "qwen-groq": {
         "key": "GROQ_API_KEY",
         "url": "https://api.groq.com/openai/v1/chat/completions",
         "model": "qwen/qwen3.8-27b",
-        "day_cap": 10
+        "family": "alibaba",
+        "day_cap": 25,
+        "max_chars": 14000
       },
-      {
-        "key": "SAMBANOVA_API_KEY",
-        "url": "https://api.sambanova.ai/v1/chat/completions",
-        "model": "gpt-oss-120b",
-        "day_cap": 5
+      "gptoss-groq": {
+        "key": "GROQ_API_KEY",
+        "url": "https://api.groq.com/openai/v1/chat/completions",
+        "model": "openai/gpt-oss-120b",
+        "family": "openai",
+        "day_cap": 25,
+        "max_chars": 14000
       },
-      {
-        "key": "CLOUDFLARE_API_TOKEN",
-        "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions",
-        "model": "@cf/openai/gpt-oss-120b",
-        "day_cap": 5
+      "gemini-flash": {
+        "key": "GEMINI_API_KEY",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "model": "gemini-3.8-flash",
+        "family": "google",
+        "day_cap": 30,
+        "max_chars": 300000
       },
-      {
+      "gemma31": {
+        "key": "GEMINI_API_KEY",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "model": "gemma-4-31b-it",
+        "family": "google",
+        "day_cap": 60,
+        "max_chars": 90000
+      },
+      "flash-lite": {
+        "key": "GEMINI_API_KEY",
+        "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+        "model": "gemini-3.5-flash-lite",
+        "family": "google",
+        "day_cap": 30,
+        "max_chars": 300000
+      },
+      "nemotron-ultra": {
         "key": "OPENROUTER_API_KEY",
         "url": "https://openrouter.ai/api/v1/chat/completions",
         "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "day_cap": 3
+        "family": "nvidia",
+        "day_cap": 4,
+        "max_chars": 300000
       },
-      {
+      "gptoss-sambanova": {
+        "key": "SAMBANOVA_API_KEY",
+        "url": "https://api.sambanova.ai/v1/chat/completions",
+        "model": "gpt-oss-120b",
+        "family": "openai",
+        "day_cap": 6,
+        "max_chars": 60000
+      },
+      "gptoss-cf": {
+        "key": "CLOUDFLARE_API_TOKEN",
+        "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions",
+        "model": "@cf/openai/gpt-oss-120b",
+        "family": "openai",
+        "day_cap": 8,
+        "max_chars": 60000
+      },
+      "glm-cf": {
+        "key": "CLOUDFLARE_API_TOKEN",
+        "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions",
+        "model": "@cf/zai-org/glm-4.7-flash",
+        "family": "zhipu",
+        "day_cap": 8,
+        "max_chars": 60000
+      },
+      "local": {
         "key": "KL_LOCAL_URL",
         "url": "{KL_LOCAL_URL}/v1/chat/completions",
         "model": "local",
-        "day_cap": 200,
+        "family": "alibaba",
+        "day_cap": 300,
+        "max_chars": 24000,
         "local": true
       }
-    ]
+    },
+    "routes": {
+      "plan": [
+        "qwen-groq",
+        "gptoss-groq",
+        "gemma31",
+        "gemini-flash",
+        "nemotron-ultra",
+        "gptoss-sambanova",
+        "gptoss-cf",
+        "glm-cf",
+        "flash-lite",
+        "local"
+      ],
+      "check": [
+        "nemotron-ultra",
+        "gemma31",
+        "gptoss-groq",
+        "gemini-flash",
+        "glm-cf",
+        "qwen-groq",
+        "gptoss-sambanova",
+        "gptoss-cf",
+        "local"
+      ],
+      "ask": [
+        "gemini-flash",
+        "gemma31",
+        "nemotron-ultra",
+        "flash-lite",
+        "gptoss-sambanova",
+        "gptoss-cf",
+        "glm-cf",
+        "gptoss-groq",
+        "qwen-groq",
+        "local"
+      ]
+    }
   },
   "dispatch_inputs": {
     "agents.yml": {
@@ -172,5 +236,11 @@
       "marketing": 2,
       "b7": 0
     }
+  },
+  "knowledge": {
+    "_why": "23 Dec 2026, Akhil: 'teach the brain everything we build so far'. kb_build.py makes one SQLite full-text file (docs, standards, decisions, open tasks, prices, merged PRs, each with source and date); brain-kb.yml rebuilds it every night and after each merge and puts it on this branch; the brain checks every 3 hours and downloads only a changed file.",
+    "branch": "brain-kb",
+    "file": "kb.sqlite.gz",
+    "max_bytes": 60000000
   }
 }

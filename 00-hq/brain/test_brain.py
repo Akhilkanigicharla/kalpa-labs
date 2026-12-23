@@ -320,13 +320,180 @@ class ConfigTests(unittest.TestCase):
         self.assertFalse(auto & set(self.cfg["never_touch"]))
         self.assertFalse(set(self.cfg["gated_dispatch"]) & set(self.cfg["never_touch"]))
 
-    def test_model_chain(self):
-        keys = {m["key"] for m in self.cfg["llm"]["chain"]}
-        self.assertTrue({"GROQ_API_KEY", "GEMINI_API_KEY", "KL_LOCAL_URL"} <= keys)
-        self.assertTrue(self.cfg["llm"]["chain"][-1].get("local"))
-        for m in self.cfg["llm"]["chain"]:
+    def test_model_routes(self):
+        llm = self.cfg["llm"]
+        self.assertEqual(set(llm["routes"]), {"plan", "check", "ask"})
+        for job, ids in llm["routes"].items():
+            self.assertTrue(set(ids) <= set(llm["models"]), job)
+            self.assertEqual(ids[-1], "local", f"{job} must end on the local model (no quota)")
+            keys = {llm["models"][i]["key"] for i in ids}
+            self.assertGreaterEqual(len(keys), 4, f"{job} must spread over 4+ providers")
+        self.assertEqual(llm["routes"]["ask"][0], "gemini-flash")  # longest free context reads the sources
+        for m in llm["models"].values():
             self.assertTrue(m["url"].startswith("https://") or m.get("local"))
             self.assertNotRegex(m["model"].lower(), r"claude|anthropic")
+            self.assertTrue(m.get("family"))
+
+
+class MultiModelTests(unittest.TestCase):
+    """23 Dec 2026, Akhil: 'Use multi model company brain'."""
+    def ok(self, text):
+        return lambda body: (200, {"choices": [{"message": {"content": text(body) if callable(text) else text}, "finish_reason": "stop"}]})
+
+    def test_each_job_uses_its_own_route(self):
+        seen = []
+        def answer(body):
+            seen.append(body["model"])
+            return 200, {"choices": [{"message": {"content": "hi"}, "finish_reason": "stop"}]}
+        call = Fake([("POST", r".", answer)])
+        b, _, _ = make(env={"GROQ_API_KEY": "g", "GEMINI_API_KEY": "m", "OPENROUTER_API_KEY": "o"}, models_call=call)
+        b.models.ask([{"role": "user", "content": "x"}], job="plan")
+        b.models.ask([{"role": "user", "content": "x"}], job="ask")
+        b.models.ask([{"role": "user", "content": "x"}], job="check")
+        self.assertEqual(seen, ["qwen/qwen3.8-27b", "gemini-3.8-flash", "nvidia/nemotron-3-ultra-550b-a55b:free"])
+
+    def test_checker_is_another_family(self):
+        seen = []
+        def answer(body):
+            seen.append(body["model"])
+            return 200, {"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}]}
+        b, _, _ = make(env={"GROQ_API_KEY": "g", "GEMINI_API_KEY": "m"}, models_call=Fake([("POST", r".", answer)]))
+        b.models.ask([{"role": "user", "content": "x"}], job="check", avoid=b.models.family("gemma-4-31b-it"))
+        self.assertEqual(seen, ["openai/gpt-oss-120b"])  # Nemotron has no key here; Gemma is Google like the planner
+
+    def test_small_context_models_skipped_or_trimmed(self):
+        seen = []
+        def answer(body):
+            seen.append((body["model"], sum(len(m["content"]) for m in body["messages"])))
+            return 200, {"choices": [{"message": {"content": "ok"}, "finish_reason": "stop"}]}
+        b, _, _ = make(env={"GROQ_API_KEY": "g"}, models_call=Fake([("POST", r".", answer)]))
+        big = [{"role": "user", "content": "q" + "x" * 30000}]
+        self.assertEqual(b.models.ask(big, job="ask"), (None, None))  # Groq's free 8K tokens a minute: too big
+        self.assertEqual(b.models.ask(big, job="ask", trim=True)[0], "ok")
+        self.assertLessEqual(seen[-1][1], 14000 + 10)
+
+    def test_plan_check_may_only_remove(self):
+        def answer(body):
+            sysmsg = body["messages"][0]["content"]
+            if "check another model" in sysmsg:
+                return 200, {"choices": [{"message": {"content": json.dumps(
+                    {"drop_top": ["stream:kits", "pr:999"], "drop_run": ["kit-links.yml"], "why": "kits page is live already",
+                     "add": ["deals-poster.yml"]})}, "finish_reason": "stop"}]}
+            return 200, {"choices": [{"message": {"content": json.dumps(
+                {"top": [{"id": "pr:1"}, {"id": "stream:kits"}], "run": [{"workflow": "smoke.yml"}, {"workflow": "kit-links.yml"}]})},
+                "finish_reason": "stop"}]}
+        t = [("POST", r"/dispatches$", (204, {}))]
+        b, call, _ = make(t, env={"GROQ_API_KEY": "g", "OPENROUTER_API_KEY": "o"}, models_call=Fake([("POST", r".", answer)]))
+        b.watch = lambda: ({}, [], {}, [{"id": "pr:1", "text": "PR 1 waits", "score": 9},
+                                        {"id": "stream:kits", "text": "kits closed", "score": 5}])
+        b.st.d["money_now"] = {}
+        p = b.plan(force=True)
+        self.assertEqual([x["id"] for x in p["top"]], ["pr:1"])
+        self.assertEqual([r["workflow"] for r in p["run"]], ["smoke.yml"])
+        self.assertEqual(p["checked_by"], "nvidia/nemotron-3-ultra-550b-a55b:free")
+        started = [c[1] for c in call.calls if c[0] == "POST"]
+        self.assertTrue(all("kit-links" not in u and "deals-poster" not in u for u in started))
+
+    def test_checker_cannot_empty_the_plan(self):
+        b, _, _ = make()
+        b.models.ask = lambda *a, **k: ('{"drop_top": ["pr:1"], "drop_run": []}', "x")
+        plan = {"model": "qwen/qwen3.8-27b", "top": [{"id": "pr:1", "why": "w"}], "run": []}
+        b.check_plan(plan, [{"id": "pr:1", "text": "t"}])
+        self.assertEqual([x["id"] for x in plan["top"]], ["pr:1"])
+
+
+class KnowledgeTests(unittest.TestCase):
+    """23 Dec 2026, Akhil: 'teach the brain everything we build so far ... I will talk to company brain'."""
+    @classmethod
+    def setUpClass(cls):
+        import tempfile, kb_build
+        cls.tmp = tempfile.mkdtemp()
+        repo = os.path.join(cls.tmp, "repo")
+        for path, text in {
+            "00-hq/ROADMAP.md": "# Roadmap\n## Agent queue\n- [ ] **A1** build\n## CEO queue (Akhil)\n"
+                                "- [ ] **C146** b3 · (2 min, phone) Open the SSC site and tell Claude if it loads.\n"
+                                "- [x] **C130** done item\n- [ ] **C139** hq · (5 min, laptop) GitHub token for Instagram posting.\n",
+            "00-hq/DECISIONS.md": "# Decisions\n## Prices\nLedger Peaks costs 4999 rupees; Akhil said yes on 22 Dec 2026.\n",
+            "00-hq/knowledge/K1.md": "# K1 draft\nLedger Peaks maybe 999 (agent draft, never approved).\n",
+            "vendor/x/README.md": "# vendor\nLedger Peaks vendor noise\n",
+            "00-hq/brain/knowledge/owner-rules.md": "# Rules\nRazorpay takes payments; PayPal abroad. key ghp_" + "a" * 36 + "\n",
+            "00-hq/tasks/hq.json": json.dumps([{"id": "K1", "title": "Write the kit page", "status": "todo"},
+                                               {"id": "K2", "title": "old", "status": "done"}]),
+        }.items():
+            full = os.path.join(repo, path)
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            open(full, "w").write(text)
+        cls.db = os.path.join(cls.tmp, "kb.sqlite")
+        cls.meta = kb_build.build(cls.db, repo, prs=False)
+        cls.kb = B.Knowledge(cls.db)
+        B.Knowledge.MIN_PIECES = 3  # the toy base here has 7 pieces
+
+    def test_build_counts_and_skips(self):
+        self.assertEqual(self.meta["owner_queue"], "2")  # done items and the agent queue stay out
+        self.assertEqual(self.meta["tasks"], "1")
+        srcs = {h["src"] for h in self.kb.search("Ledger Peaks price", k=10)}
+        self.assertNotIn("vendor/x/README.md", srcs)
+
+    def test_secrets_never_stored(self):
+        import sqlite3
+        with sqlite3.connect(self.db) as db:
+            text = " ".join(r[0] for r in db.execute("SELECT body FROM kb"))
+        self.assertNotIn("ghp_", text)
+        self.assertIn("[redacted]", text)
+
+    def test_decision_outranks_agent_draft(self):
+        hits = self.kb.search("What is the price of Ledger Peaks?", k=3)
+        self.assertEqual(hits[0]["src"], "00-hq/DECISIONS.md")
+        self.assertTrue(hits[0]["date"])
+
+    def test_pending_question_brings_owner_queue(self):
+        hits = self.kb.search("what's pending for me?", k=5, kinds=("owner-queue",))
+        self.assertEqual(hits[0]["kind"], "owner-queue")
+        self.assertIn("C146", hits[0]["body"])
+
+    def test_answer_cites_sources_and_live_facts(self):
+        seen = {}
+        def answer(body):
+            seen["prompt"] = body["messages"][1]["content"]
+            seen["model"] = body["model"]
+            return 200, {"choices": [{"message": {"content": "Two things wait for you: C146 [1] and C139 (laptop) [1]. "
+                                                                 "See https://evil.example"}, "finish_reason": "stop"}]}
+        b, _, tg = make(env={"GEMINI_API_KEY": "m", "BRAIN_KB": self.db}, models_call=Fake([("POST", r".", answer)]))
+        b.st.d["needs_akhil"]["kit-links.yml"] = {"why": "red on its last two runs"}
+        out = b.answer("What's pending for me?")
+        self.assertEqual(seen["model"], "gemini-3.8-flash")
+        self.assertIn("kit-links.yml", seen["prompt"])       # live facts go in
+        self.assertIn("C146", seen["prompt"])                # the owner queue goes in
+        self.assertIn("Sources: [1] 00-hq/ROADMAP.md", out)  # cited with source and date
+        self.assertNotIn("evil.example", out)
+        self.assertIn("Sources:", tg.calls[-1][2]["text"])   # sent to Akhil's private chat only
+        self.assertEqual(str(tg.calls[-1][2]["chat_id"]), OWNER)
+
+    def test_kb_refresh_downloads_only_changes(self):
+        import gzip as gz
+        data = gz.compress(open(self.db, "rb").read())
+        t = [("GET", r"/contents/kb\.sqlite\.gz\?ref=brain-kb$", (200, {"sha": "s1", "size": len(data)}))]
+        b, call, _ = make(t)
+        b.kb = B.Knowledge(os.path.join(self.tmp, "live.sqlite"))
+        b.gh.call = lambda m, u, h=None, body=None, timeout=30, tries=3, raw=False: (
+            (200, data) if raw == "bytes" else call(m, u, h, body, timeout, tries, raw))
+        self.assertTrue(b.kb_refresh().endswith("pieces"))
+        self.assertEqual(b.kb_refresh(), "unchanged")
+        self.assertIn("pieces", b.kb_text())
+
+    def test_bad_download_never_replaces_good(self):
+        import gzip as gz
+        kb = B.Knowledge(os.path.join(self.tmp, "keep.sqlite"))
+        kb.install(gz.compress(open(self.db, "rb").read()))
+        with self.assertRaises(Exception):
+            kb.install(gz.compress(b"not a database"))
+        with self.assertRaises(RuntimeError):  # a too-small build is refused too
+            B.Knowledge.MIN_PIECES, old = 10_000, B.Knowledge.MIN_PIECES
+            try:
+                kb.install(gz.compress(open(self.db, "rb").read()))
+            finally:
+                B.Knowledge.MIN_PIECES = old
+        self.assertTrue(kb.search("Ledger Peaks"))
 
 
 class MiscTests(unittest.TestCase):

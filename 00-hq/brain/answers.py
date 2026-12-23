@@ -66,7 +66,7 @@ class Answers:
         for key, path, pick in (("sales_and_shop", "00-hq/status/money.json", self._money),
                                 ("marketing_scorecard", "00-hq/status/scorecard.json", lambda d: (d.get("days") or [None])[-1]),
                                 ("live_in_each_world", "00-hq/status/worlds.json",
-                                 lambda d: {w.get("name"): str(w.get("live"))[:220] for w in d.get("worlds", [])})):
+                                 lambda d: {w.get("name"): str(w.get("live"))[:150] for w in d.get("worlds", [])})):
             try:
                 now[key] = pick(json.loads(self.gh.file(path)))
             except Exception as e:
@@ -105,9 +105,9 @@ class Answers:
         self.notion  # noqa: B018  (first use sets the private Notion index as a second search file)
         pending = bool(Knowledge.PENDING.search(q))
         extra, prefer = self.rewrite(q)
-        hits = self.kb.search(q, k=14 if pending else 12, kinds=("owner-queue",) if pending else None, extra=extra, prefer=prefer)
+        hits = self.kb.search(q, k=14 if pending else 10, kinds=("owner-queue",) if pending else None, extra=extra, prefer=prefer)
         host = lambda t: URLISH.sub("[link]", t)  # no links in or out: a link in a doc or an answer is never vouched for
-        sources = "\n\n".join(f"[{i}] {h['src']} ({h['date']}) · {h['title']}\n{host(h['body'][:1400])}" for i, h in enumerate(hits, 1))
+        sources = "\n\n".join(f"[{i}] {h['src']} ({h['date']}) · {h['title']}\n{host(h['body'][:1100])}" for i, h in enumerate(hits, 1))
         km = self.kb.meta()
         system = (
             "You are Kalpa Labs' company brain. Its only goal is to make money. You answer Akhil, the owner, in his private "
@@ -144,7 +144,7 @@ class Answers:
         self.st.bump("asks")
         system, user, hits = self.context(question)
         text, model = self.models.ask([{"role": "system", "content": system}, {"role": "user", "content": user}],
-                                      max_tokens=900, job="ask", trim=True)
+                                      max_tokens=1600, job="ask", trim=True)
         if not text:
             self.say("No free model answered just now; try again in an hour. /queue shows what waits for you.")
             return None

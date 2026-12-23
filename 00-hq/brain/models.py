@@ -1,5 +1,5 @@
 """Free models for the company brain, one route per kind of job (23 Dec 2026, Akhil: "Use multi model company brain")."""
-import re, sys
+import json, re, sys
 from datetime import timedelta
 
 from util import http, iso, now_utc, parse_ts
@@ -25,6 +25,21 @@ class Models:
         if self.state.d["llm"].get("date") != day:
             self.state.d["llm"] = {"date": day, "calls": {}, "cool": {}}
         return self.state.d["llm"]
+
+    @staticmethod
+    def cool_minutes(status, body):
+        """How long to leave a model alone after an error. A per-minute limit is short (Gemini says "quota" for both kinds,
+        so only a per-day limit named as one cools for the day); a bad or unpaid key cools for the day; overload is brief."""
+        err = json.dumps(body)[:1500].lower() if isinstance(body, (dict, list)) else str(body)[:1500].lower()
+        if status == 429:
+            if re.search(r"per ?day|perday|daily|\btpd\b|\brpd\b", err):
+                return 24 * 60
+            wait = re.search(r'retry(?:delay)?"?:\s*"?(\d+)(?:\.\d+)?s|try again in (?:(\d+)m)?(\d+)(?:\.\d+)?s', err)
+            secs = int(wait.group(1)) if wait and wait.group(1) else (int(wait.group(2) or 0) * 60 + int(wait.group(3))) if wait else 60
+            return max(1, min(60, -(-secs // 60)))
+        if status in (401, 402, 403):
+            return 24 * 60
+        return 5 if status >= 500 or status in (0, 408) else 60
 
     def family(self, model_name):
         for m in self.models.values():
@@ -73,14 +88,14 @@ class Models:
             st, body = self.call("POST", url, {"Authorization": f"Bearer {key}"}, body=pay,
                                  timeout=240 if m.get("local") else 90, tries=1)
             if st != 200:
-                err = str(body.get("error", ""))[:300].lower() if isinstance(body, dict) else ""
-                hours = 24 if (st == 429 and re.search(r"per[- ]?day|daily|tokens per day|tpd|quota", err)) else 1
-                day["cool"][name] = iso(now_utc() + timedelta(hours=hours))
-                print(f"model {name}: HTTP {st}, cooling {hours} h", file=sys.stderr)
+                mins = self.cool_minutes(st, body)
+                day["cool"][name] = iso(now_utc() + timedelta(minutes=mins))
+                print(f"model {name}: HTTP {st}, cooling {mins} min", file=sys.stderr)
                 continue
             choice = (body.get("choices") or [{}])[0]
             text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()
             if choice.get("finish_reason") == "length" or not text or "<think>" in text:
+                print(f"model {name}: {'cut off at max_tokens' if choice.get('finish_reason') == 'length' else 'empty reply'}", file=sys.stderr)
                 continue
             return text, name
         return None, None

@@ -5,13 +5,13 @@ questions it says I don't know and or zero".
   python3 eval_brain.py context [--code DIR] [--kb FILE] [--notion FILE] [--out FILE]
       Do the facts a right answer needs reach the model? Builds the brain's real prompt (live facts read from GitHub +
       the knowledge base search) for every question and checks each expected fact is in it. No model is called.
-  python3 eval_brain.py answer  [same options]
+  python3 eval_brain.py answer  [same options] [--part I/N] [--pause SECONDS]
       The full answer from the free models, checked the same way, plus: a bare "I don't know" always fails.
 
 --code DIR runs another copy of the brain (for example main's, to measure "before"). Reads GitHub with GH_TOKEN or
 GITHUB_TOKEN and the models with their usual keys; it never sends, posts or writes (dry run, own state folder).
 Prints scores per kind of question and writes the per-question results to --out (JSON) for comparison."""
-import importlib, json, os, re, sys, tempfile
+import importlib, json, os, re, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DONT_KNOW = re.compile(r"\b(i don'?t know|i do not know|not sure|no information|don'?t have (that|this|any) (info|data))\b", re.I)
@@ -82,14 +82,17 @@ def check(text, gs):
     return not missing, missing
 
 
-def run(mode, code, kb, notion, out):
-    qs = json.load(open(os.path.join(HERE, "eval_questions.json")))["questions"]
+def run(mode, code, kb, notion, out, part="1/1", pause=0.0):
+    with open(os.path.join(HERE, "eval_questions.json")) as f:
+        qs = json.load(f)["questions"]
+    i, n = (int(x) for x in part.split("/"))
+    qs = qs[(i - 1) * len(qs) // n:i * len(qs) // n]  # parts let two runs take turns on the same free quotas
     b = load_brain(code, kb, notion)
     try:
         b.watch()  # the live facts the server keeps: money, blockers, open PRs, scorecard
     except Exception as e:
         print(f"watch: {type(e).__name__} {e}"[:200], file=sys.stderr)
-    if notion and getattr(b, "notion", None):
+    if notion and getattr(b, "notion", None) and not os.path.exists(notion):  # one Notion read per file, shared by parts
         for _ in range(8):
             if not b.notion.index_step(notion, pause=0.2):
                 break
@@ -104,6 +107,7 @@ def run(mode, code, kb, notion, out):
             ok, missing = check(text, gs)
             why = "" if ok else f"missing {missing}"
         else:
+            time.sleep(pause)  # free models limit requests per minute; Akhil does not ask 56 questions a minute
             text = b.answer(item["q"]) or ""
             ok, missing = check(text, gs)
             bare = bool(DONT_KNOW.search(text)) and not SHOWED_WORK.search(text)
@@ -117,8 +121,16 @@ def run(mode, code, kb, notion, out):
         print(f"{'PASS' if ok else 'FAIL'} {item['id']} {item['q']}" + (f"  ({why})"[:160] if why else ""), flush=True)
     total = sum(r["ok"] for r in rows)
     print(f"\n{mode} score: {total}/{len(rows)}  " + "  ".join(f"{k} {v[0]}/{v[1]}" for k, v in sorted(per.items())))
-    if out:
-        json.dump({"mode": mode, "score": total, "of": len(rows), "per": per, "rows": rows}, open(out, "w"), indent=1)
+    if out:  # parts add up in one file
+        old = json.load(open(out)) if os.path.exists(out) else {"rows": []}
+        rows = [r for r in old["rows"] if r["id"] not in {x["id"] for x in rows}] + rows
+        per = {}
+        for r in rows:
+            p = per.setdefault(r["cat"], [0, 0])
+            p[0] += r["ok"]
+            p[1] += 1
+        with open(out, "w") as f:
+            json.dump({"mode": mode, "score": sum(r["ok"] for r in rows), "of": len(rows), "per": per, "rows": rows}, f, indent=1)
     return total, len(rows)
 
 
@@ -132,4 +144,4 @@ if __name__ == "__main__":
         print(__doc__)
         sys.exit(2)
     run(a[0], os.path.abspath(arg(a, "--code", HERE)), arg(a, "--kb", os.environ.get("BRAIN_KB", "")),
-        arg(a, "--notion"), arg(a, "--out"))
+        arg(a, "--notion"), arg(a, "--out"), arg(a, "--part", "1/1"), float(arg(a, "--pause", "0")))

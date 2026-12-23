@@ -85,9 +85,11 @@ jobs:
           git worktree add -q "$T/main" origin/main
           python3 "$T/main/00-hq/brain/kb_build.py" "$T/kb-old.sqlite" > /dev/null
           python3 00-hq/brain/kb_build.py "$T/kb-new.sqlite" --vectors > /dev/null
-          for mode in context answer; do
-            python3 "$E" $mode --code "$T/main/00-hq/brain" --kb "$T/kb-old.sqlite" --notion "$T/notion-old.sqlite" --out "$T/before-$mode.json"
-            python3 "$E" $mode --kb "$T/kb-new.sqlite" --notion "$T/notion-new.sqlite" --out "$T/after-$mode.json"
+          python3 "$E" context --code "$T/main/00-hq/brain" --kb "$T/kb-old.sqlite" --notion "$T/notion-old.sqlite" --out "$T/before-context.json"
+          python3 "$E" context --kb "$T/kb-new.sqlite" --notion "$T/notion-new.sqlite" --out "$T/after-context.json"
+          for part in 1 2 3 4; do  # before and after take turns, so neither gets the free quotas first
+            python3 "$E" answer --part $part/4 --pause 4 --code "$T/main/00-hq/brain" --kb "$T/kb-old.sqlite" --notion "$T/notion-old.sqlite" --out "$T/before-answer.json"
+            python3 "$E" answer --part $part/4 --pause 4 --kb "$T/kb-new.sqlite" --notion "$T/notion-new.sqlite" --out "$T/after-answer.json"
           done
           python3 - "$T" <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
           import json, sys

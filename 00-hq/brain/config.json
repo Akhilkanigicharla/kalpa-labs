@@ -189,13 +189,13 @@
       "ask": [
         "gemini-flash",
         "gemma31",
-        "nemotron-ultra",
         "flash-lite",
+        "gptoss-groq",
+        "qwen-groq",
+        "nemotron-ultra",
         "gptoss-sambanova",
         "gptoss-cf",
         "glm-cf",
-        "gptoss-groq",
-        "qwen-groq",
         "local"
       ],
       "rewrite": [

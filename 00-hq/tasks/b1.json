@@ -2158,7 +2158,7 @@
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-23T18:21:38Z",
+  "updated": "2026-12-23T18:51:14Z",
   "kind": "copy",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
@@ -2185,7 +2185,7 @@
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-23T18:23:24Z",
+  "updated": "2026-12-23T18:52:37Z",
   "kind": "copy",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
@@ -2199,5 +2199,50 @@
   "best_rank": -2,
   "judge_misses": 0,
   "last_error": "vigil unavailable"
+ },
+ {
+  "id": "R-b1-post-20261224",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-24T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator"
+ },
+ {
+  "id": "R-b1-goldfish-20261224",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of BotBhai PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/PLAN.md"
+  ],
+  "created": "2026-12-24T00:00:00Z",
+  "recurring": "goldfish"
+ },
+ {
+  "id": "R-b1-enhance-20261224",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Pixel",
+  "title": "Weekly: 3 customer-visible improvements for 01-botbhai",
+  "details": "From the UX check and README, pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, where, and how to test it on a phone. No new colours or fonts (Kalpa design system).",
+  "status": "todo",
+  "read": [
+   "01-botbhai/design/ux-check.md",
+   "01-botbhai/README.md"
+  ],
+  "created": "2026-12-24T00:00:00Z",
+  "recurring": "enhance"
  }
 ]

@@ -1,5 +1,19 @@
 {
- "items": {},
+ "items": {
+  "IDEA0033": {
+   "title": "Kalpa Reliability Dashboard API",
+   "owner": "exec-gatekeeper",
+   "component": "reliability",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-23T12:53:42Z",
+   "rice": 1250.0,
+   "sources": [
+    "https://internal.kalpa.com/recent-results"
+   ],
+   "history": []
+  }
+ },
  "incidents": [],
  "releases": {}
 }

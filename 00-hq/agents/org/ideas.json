@@ -511,6 +511,42 @@
    "rice": 0.0,
    "id": "IDEA0032",
    "at": "2026-12-23T12:31:11Z"
+  },
+  {
+   "title": "Kalpa Reliability Dashboard API",
+   "kind": "reliability",
+   "why": "Current task completion rates (e.g., Gatekeeper board: 2 tasks, 1 good) indicate inconsistent performance. An API that aggregates task metrics across all teams and exposes a real‑time reliability dashboard will professionalise reporting, enable quick issue detection, and improve client trust.",
+   "by": "exec-gatekeeper",
+   "reach": 5000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [
+    "https://internal.kalpa.com/recent-results"
+   ],
+   "revenue_month_inr": null,
+   "status": "in pipeline",
+   "rice": 1250.0,
+   "id": "IDEA0033",
+   "at": "2026-12-23T12:53:42Z"
+  },
+  {
+   "title": "Premium Exam‑Kit Subscription",
+   "kind": "kit",
+   "why": "Monetise the existing exam‑kit portfolio by adding a paid tier with advanced analytics, priority support, and exclusive content. This leverages the current product line while creating a recurring revenue stream.",
+   "by": "exec-gatekeeper",
+   "reach": 2000.0,
+   "impact": 1.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [
+    "https://internal.kalpa.com/recent-results"
+   ],
+   "revenue_month_inr": 100000,
+   "status": "scored",
+   "rice": 166.67,
+   "id": "IDEA0034",
+   "at": "2026-12-23T12:53:42Z"
   }
  ]
 }

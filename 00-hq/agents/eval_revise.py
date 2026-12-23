@@ -183,6 +183,10 @@ def main(argv):
         gold["ids"] = [i for i in gold["ids"] if i in only]
     if "--assigned" in argv:  # A529: run tasks Claude assigned, the live way (new runner, full routes, up to 3 rounds), keep the drafts for review
         rows, tmp = [], tempfile.mkdtemp()
+        try:  # A529: tasks assigned for the eval live here, not on a live queue (no merge clashes with the agents' own runs)
+            idx.update({t["id"]: t for t in json.load(open(os.path.join(HERE, "evals/assigned-tasks.json"), encoding="utf-8"))})
+        except (OSError, ValueError):
+            pass
         for tid in argv[argv.index("--assigned") + 1].split(","):
             task = idx.get(tid)
             if not task:

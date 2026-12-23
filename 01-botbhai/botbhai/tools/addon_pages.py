@@ -80,12 +80,15 @@ p{margin:0 0 8px}
 @media (hover:hover){.more:hover,.back:hover{text-decoration:underline;text-underline-offset:4px}}
 /* hub: each add-on is one tappable row (the whole card is the link), not a card with a button inside */
 .list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-.item{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 16px;padding:20px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);color:var(--fg);text-decoration:none;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
+.item{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 16px;padding:20px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);color:var(--fg);text-decoration:none;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.item:hover{border-color:var(--accent)}.item:hover h3{color:var(--accent)}}
-.item p{grid-column:1;margin:0;color:var(--muted);font-size:var(--t-base,16px);line-height:1.5}
+.item h3{grid-column:1/-1}
+.item p{grid-column:1/-1;margin:0;color:var(--muted);font-size:var(--t-base,16px);line-height:1.5}
 .item .amt{grid-column:1;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px;line-height:1.4}
 .item .amt small{font-weight:400;color:var(--muted);font-size:var(--t-sm,14px)}
-.item .chev{grid-column:2;grid-row:1/span 3;width:20px;height:20px;color:var(--muted)}
+/* UI pass 23 Dec 2026: the row says what a tap does ("Details") next to the price, instead of a lone chevron */
+.item .go{grid-column:2;display:inline-flex;align-items:center;gap:2px;font-weight:600;font-size:var(--t-sm,14px);color:var(--accent);line-height:1.4}
+.item .chev{width:18px;height:18px}
 ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 ul.ticks li{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}
 ul.ticks svg{width:20px;height:20px;margin-top:2px;color:var(--accent)}
@@ -105,11 +108,15 @@ summary::after{content:"+";font:400 var(--t-2xl,24px)/1 var(--f-display);color:v
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0;padding:0 0 16px;color:var(--muted)}
 .end{margin-top:40px}
+.end h3{margin:0 0 8px}
+.end .btn{margin-top:16px}
 .after{margin-top:16px}
 footer{border-top:1px solid var(--rule);background:var(--panel);padding:24px 0 calc(80px + env(safe-area-inset-bottom))}
 footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
 footer ul a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--fg);text-decoration:none}
-footer .note{margin:4px 0}
+footer .note{margin:8px 0 0;max-width:65ch}
+.nw{white-space:nowrap}
+.head .te{margin-top:12px;padding-left:12px;border-left:2px solid var(--rule);line-height:1.6}
 footer .note a{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.btn,.item,summary::after{transition:none}}
 """
@@ -253,7 +260,8 @@ def page(path, title, desc, h1, te, lead, body, ld):
 </main>
 <footer><div class="wrap"><ul aria-label="Footer"><li><a href="/">Kalpa Labs home</a></li><li><a href="{HUB}">All add-ons</a></li><li><a href="/privacy">Privacy notice</a></li><li><a href="/terms">Terms</a></li><li><a href="/refunds">Refunds</a></li><li><a href="/cookies">Cookies</a></li></ul>
 <p class="note">Questions or help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>. We use your number only to reply to your request.</p>
-<p class="note">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. BotBhai is for salons, gyms and real estate agents.</p></div></footer>
+<p class="note">BotBhai is for salons, gyms and real estate agents.</p>
+<p class="note">© 2026 Kalpa Labs, Hyderabad · <span class="nw">Udyam UDYAM-TS-02-0382711</span></p></div></footer>
 </body></html>
 """
 
@@ -318,9 +326,9 @@ def offer_page(slug, o):
 
 def hub_page(os_):
     # pro pass 18 Dec 2026: each add-on is one tappable row (the whole row is the link, with a chevron)
-    rows = "".join(f'<li><a class="item" href="{HUB}{s}/"><h3>{esc(o["name"])}</h3><p>{esc(o["card"])}</p>{price_line(o)}{CHEV}</a></li>'
+    rows = "".join(f'<li><a class="item" href="{HUB}{s}/"><h3>{esc(o["name"])}</h3><p>{esc(o["card"])}</p>{price_line(o)}<span class="go">Details{CHEV}</span></a></li>'
                    for s, o in os_.items())
-    body = (f'<h2>Add-ons</h2><ul class="list">{rows}</ul>'
+    body = (f'<h2>Pick an add-on</h2><ul class="list">{rows}</ul>'
             '<p class="note after">These help on their own or next to a BotBhai plan. Every BotBhai plan starts with a free '
             '14-day pilot, and nothing is billed before you say yes. The price shown is the full price: no extra charges.</p>'
             '<div class="card end"><h3>Not sure which one?</h3><p class="note">Tell us about your business. Akhil replies personally on WhatsApp.</p>'

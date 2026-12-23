@@ -159,6 +159,38 @@
    "rice": 0.0,
    "id": "IDEA0010",
    "at": "2026-12-23T08:43:48Z"
+  },
+  {
+   "title": "Automated Task Triage & Quality Gate API",
+   "kind": "api",
+   "why": "The results show a significant gap between task volume and 'good' outcomes (e.g., CEO orchestrator: 3/7 good, Chief of staff: 2/7 good). A sellable API that ingests task logs and applies a quality gate based on historical success rates (like the 3.5 stars for TPM) can help clients filter low-quality outputs before they reach end-users, directly addressing the reliability issue.",
+   "by": "exec-gatekeeper",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0011",
+   "at": "2026-12-23T08:53:53Z"
+  },
+  {
+   "title": "Internal Reliability Dashboard for Task Owners",
+   "kind": "app",
+   "why": "The 'Owner registry keeper' has 0 tasks but a 3.5 star rating, suggesting a lack of active engagement or tracking. An internal app that visualizes task success rates per role (e.g., highlighting the 57% failure rate for CEO tasks) allows the Gatekeeper board to identify and fix process bottlenecks, improving overall professional reliability.",
+   "by": "exec-gatekeeper",
+   "reach": 50.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0012",
+   "at": "2026-12-23T08:53:53Z"
   }
  ]
 }

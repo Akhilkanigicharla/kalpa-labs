@@ -2409,6 +2409,91 @@
     ]
    },
    "started": "2026-12-23T16:25:06Z"
+  },
+  {
+   "id": "AR031",
+   "agent": "Research",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always generate every required numbered item in full without leaving any blank or missing, strictly matching the specified total count before finishing."
+   },
+   "baseline": {
+    "rate": 0.5,
+    "n": 10,
+    "passes": 5
+   },
+   "snapshot": {
+    "K237": [
+     2,
+     true
+    ],
+    "K272": [
+     3,
+     false
+    ],
+    "K273": [
+     0,
+     true
+    ],
+    "K275": [
+     2,
+     false
+    ],
+    "K283": [
+     2,
+     true
+    ],
+    "K274": [
+     0,
+     true
+    ],
+    "K280": [
+     0,
+     true
+    ],
+    "K292": [
+     0,
+     true
+    ],
+    "K293": [
+     1,
+     true
+    ],
+    "K266": [
+     1,
+     false
+    ],
+    "K282": [
+     3,
+     false
+    ],
+    "K284": [
+     1,
+     true
+    ],
+    "K286": [
+     0,
+     true
+    ],
+    "K265": [
+     0,
+     false
+    ],
+    "K270": [
+     3,
+     false
+    ],
+    "K271": [
+     1,
+     true
+    ],
+    "K276": [
+     2,
+     true
+    ]
+   },
+   "started": "2026-12-23T16:54:35Z"
   }
  ],
  "log": [
@@ -2713,6 +2798,15 @@
    "line": "Mark any claim of success or performance as UNVERIFIED unless explicitly supported by the repository files.",
    "baseline_rate": 0.429,
    "baseline_n": 7
+  },
+  {
+   "at": "2026-12-23T16:54:35Z",
+   "event": "started",
+   "id": "AR031",
+   "agent": "Research",
+   "line": "Always generate every required numbered item in full without leaving any blank or missing, strictly matching the specified total count before finishing.",
+   "baseline_rate": 0.5,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

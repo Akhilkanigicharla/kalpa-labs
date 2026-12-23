@@ -999,6 +999,38 @@
    "rice": 0.0,
    "id": "IDEA0062",
    "at": "2026-12-23T20:30:28Z"
+  },
+  {
+   "title": "Task Reliability API",
+   "kind": "api",
+   "why": "Current internal roles show low ratios of good tasks (CEO 3/7, Chief of staff 2/7, Technical program manager 1/3) despite moderate star ratings. An API that records task assignments, status, and quality metrics will surface bottlenecks, enable automated reminders, and raise the proportion of good tasks across the board, making Kalpa more reliable and professional.",
+   "by": "exec-gatekeeper",
+   "reach": 50.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0063",
+   "at": "2026-12-23T20:59:03Z"
+  },
+  {
+   "title": "Owner Registry Enablement Kit",
+   "kind": "kit",
+   "why": "The Owner registry keeper currently has 0 tasks despite a 3.5‑star rating, indicating untapped capacity. Providing a ready‑to‑use kit (templates, UI components, and onboarding guide) will generate actionable tasks for this role, increase internal productivity and open a sellable product for customers needing registry management tools.",
+   "by": "exec-gatekeeper",
+   "reach": 200.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0064",
+   "at": "2026-12-23T20:59:03Z"
   }
  ]
 }

@@ -3617,6 +3617,51 @@
     ]
    },
    "started": "2026-12-23T20:29:23Z"
+  },
+  {
+   "id": "AR039",
+   "agent": "Sutradhar",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.7,
+    "n": 10,
+    "passes": 7
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51-brief": [
+     2,
+     true
+    ],
+    "M-tips-b3-2026w51b-brief": [
+     1,
+     true
+    ],
+    "M-b3-tracker-2026w51-brief": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-brief": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-brief": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-brief": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-brief": [
+     1,
+     true
+    ]
+   },
+   "started": "2026-12-23T20:57:31Z"
   }
  ],
  "log": [
@@ -3991,6 +4036,15 @@
    "id": "AR038",
    "agent": "Scout",
    "line": "Always verify each listed item against the provided repo files; if not found, mark as UNVERIFIED or omit. Ensure all required items are numbered and listed, never exceeding the specified maximum.",
+   "baseline_rate": 0.7,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T20:57:31Z",
+   "event": "started",
+   "id": "AR039",
+   "agent": "Sutradhar",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
    "baseline_rate": 0.7,
    "baseline_n": 10
   }

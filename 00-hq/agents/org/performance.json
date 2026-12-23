@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T20:29:56Z",
+ "at": "2026-12-23T20:57:31Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -446,7 +446,7 @@
    "role": "design-critic",
    "dept": "design",
    "stars": 4.5,
-   "n": 18,
+   "n": 19,
    "rejected": 0
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-23T20:29:56Z",
+ "updated": "2026-12-23T20:57:31Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1047,7 +1047,7 @@
    "tasks": 13,
    "good": 2,
    "stars": 3.0,
-   "score": 3.19,
+   "score": 3.2,
    "rank_score": 0.0433,
    "provisional": false,
    "action": "keep",
@@ -1476,11 +1476,11 @@
   "design-critic": {
    "name": "Design critic",
    "dept": "design",
-   "tasks": 18,
-   "good": 18,
+   "tasks": 19,
+   "good": 19,
    "stars": 4.5,
-   "score": 4.43,
-   "rank_score": 0.8241,
+   "score": 4.45,
+   "rank_score": 0.8318,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2129,7 +2129,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.599,
+ "company_mean": 0.6,
  "dept_mean": {
   "exec": 0.468,
   "product": 0.395,
@@ -2137,7 +2137,7 @@
   "eng": 0.437,
   "quality": 0.444,
   "security": 0.333,
-  "design": 0.891,
+  "design": 0.893,
   "content": 0.663,
   "marketing": 0.6,
   "sales": 0.717,

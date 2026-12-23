@@ -1,6 +1,6 @@
 # Kalpa release checklist (built by `build_master.py`; do not edit by hand)
 
-152 items need a person before a product goes live or ships an update. Copy the rows for your product's types
+154 items need a person before a product goes live or ships an update. Copy the rows for your product's types
 into its release note and mark each one done, not relevant (with why), or missing (with a task id).
 
 ## ops-reliability
@@ -33,23 +33,23 @@ into its release note and mark each one done, not relevant (with why), or missin
 - [ ] M020 Idempotency (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 - [ ] M022 Reverse Proxies (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 - [ ] M023 API Gateways (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M157 Optimistic UI updates (web-page, web-app, browser-extension, mobile-app)
-- [ ] M158 Skeleton loaders (web-page, web-app, browser-extension, mobile-app)
-- [ ] M159 Loading and empty states (web-page, web-app, browser-extension, mobile-app)
-- [ ] M160 Autosave (web-page, web-app, browser-extension, mobile-app)
-- [ ] M161 Debouncing (web-page, web-app, browser-extension, mobile-app)
-- [ ] M162 Throttling (web-page, web-app, browser-extension, mobile-app)
-- [ ] M163 Command palette (web-page, web-app, browser-extension, mobile-app)
-- [ ] M164 Persistent navigation (web-page, web-app, browser-extension, mobile-app)
-- [ ] M165 Keyboard shortcuts (web-page, web-app, browser-extension, mobile-app)
-- [ ] M167 Reusable data table (web-page, web-app, browser-extension, mobile-app)
-- [ ] M169 Bulk actions (web-page, web-app, browser-extension, mobile-app)
-- [ ] M170 Smart form validation (web-page, web-app, browser-extension, mobile-app)
-- [ ] M171 Onboarding data capture (web-page, web-app, browser-extension, mobile-app)
-- [ ] M172 Tier-based UI indicators (web-page, web-app, browser-extension, mobile-app)
-- [ ] M173 Referral and affiliate pages (web-page, web-app, browser-extension, mobile-app)
-- [ ] M175 Destructive action protection (web-page, web-app, browser-extension, mobile-app)
-- [ ] M176 Graceful error recovery (web-page, web-app, browser-extension, mobile-app)
+- [ ] M159 Optimistic UI updates (web-page, web-app, browser-extension, mobile-app)
+- [ ] M160 Skeleton loaders (web-page, web-app, browser-extension, mobile-app)
+- [ ] M161 Loading and empty states (web-page, web-app, browser-extension, mobile-app)
+- [ ] M162 Autosave (web-page, web-app, browser-extension, mobile-app)
+- [ ] M163 Debouncing (web-page, web-app, browser-extension, mobile-app)
+- [ ] M164 Throttling (web-page, web-app, browser-extension, mobile-app)
+- [ ] M165 Command palette (web-page, web-app, browser-extension, mobile-app)
+- [ ] M166 Persistent navigation (web-page, web-app, browser-extension, mobile-app)
+- [ ] M167 Keyboard shortcuts (web-page, web-app, browser-extension, mobile-app)
+- [ ] M169 Reusable data table (web-page, web-app, browser-extension, mobile-app)
+- [ ] M171 Bulk actions (web-page, web-app, browser-extension, mobile-app)
+- [ ] M172 Smart form validation (web-page, web-app, browser-extension, mobile-app)
+- [ ] M173 Onboarding data capture (web-page, web-app, browser-extension, mobile-app)
+- [ ] M174 Tier-based UI indicators (web-page, web-app, browser-extension, mobile-app)
+- [ ] M175 Referral and affiliate pages (web-page, web-app, browser-extension, mobile-app)
+- [ ] M177 Destructive action protection (web-page, web-app, browser-extension, mobile-app)
+- [ ] M178 Graceful error recovery (web-page, web-app, browser-extension, mobile-app)
 
 ## backend
 
@@ -82,14 +82,14 @@ into its release note and mark each one done, not relevant (with why), or missin
 - [ ] M106 Salting (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 - [ ] M110 Sharding (serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app)
 - [ ] M129 2FA / one-time code replay (RFC 6238 §5.2) (serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app)
-- [ ] M147 Sso (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M150 Cap theorem (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M151 Sql vs nosql (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M152 Db sharding (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M153 Db replication (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M154 Consistent hashing (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M155 Bloom filters (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M156 Distributed locking (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
+- [ ] M149 Sso (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
+- [ ] M152 Cap theorem (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
+- [ ] M153 Sql vs nosql (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
+- [ ] M154 Db sharding (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
+- [ ] M155 Db replication (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
+- [ ] M156 Consistent hashing (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
+- [ ] M157 Bloom filters (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
+- [ ] M158 Distributed locking (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 
 ## privacy-data
 
@@ -100,7 +100,7 @@ into its release note and mark each one done, not relevant (with why), or missin
 - [ ] M039 Data Validation on the Server (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 - [ ] M074 Data Privacy (GDPR) (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 - [ ] M118 Delete Account and Data (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M149 Data privacy gdpr india dpdp act 2023 (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
+- [ ] M151 Data privacy gdpr india dpdp act 2023 (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 
 ## fonts
 
@@ -122,12 +122,12 @@ into its release note and mark each one done, not relevant (with why), or missin
 - [ ] M080 Reading Error Messages (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 - [ ] M122 Bot Check on Public Forms (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 - [ ] M123 Private Storage Buckets (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M198 Fewer alignment lines (web-page, web-app, browser-extension, mobile-app)
-- [ ] M201 All shades the same hue (web-page, web-app, browser-extension, mobile-app)
-- [ ] M272 Dated commits on GitHub as proof of creation (web-page, web-app, browser-extension, mobile-app, digital-product)
-- [ ] M273 Trademark decision (owner's call) (web-page, web-app, browser-extension, mobile-app, digital-product)
-- [ ] M288 Free tools and free models only; agents use the best free model per task (agent-system, chat-bot)
-- [ ] M290 Every claim and number on a page has a source (web-page, web-app, browser-extension, mobile-app, digital-product)
+- [ ] M200 Fewer alignment lines (web-page, web-app, browser-extension, mobile-app)
+- [ ] M203 All shades the same hue (web-page, web-app, browser-extension, mobile-app)
+- [ ] M274 Dated commits on GitHub as proof of creation (web-page, web-app, browser-extension, mobile-app, digital-product)
+- [ ] M275 Trademark decision (owner's call) (web-page, web-app, browser-extension, mobile-app, digital-product)
+- [ ] M290 Free tools and free models only; agents use the best free model per task (agent-system, chat-bot)
+- [ ] M292 Every claim and number on a page has a source (web-page, web-app, browser-extension, mobile-app, digital-product)
 
 ## security
 
@@ -163,10 +163,10 @@ into its release note and mark each one done, not relevant (with why), or missin
 ## motion
 
 - [ ] M071 Memory Leaks (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M275 No animation on actions done 100+ times a day (web-page, web-app, browser-extension, mobile-app)
-- [ ] M276 Ease-out for entering, ease-in for leaving; no linear UI motion (web-page, web-app, browser-extension, mobile-app)
-- [ ] M277 UI motion 150-300 ms; nothing over 500 ms blocks the user (web-page, web-app, browser-extension, mobile-app)
-- [ ] M279 Animations are interruptible (no locked UI while animating) (web-page, web-app, browser-extension, mobile-app)
+- [ ] M277 No animation on actions done 100+ times a day (web-page, web-app, browser-extension, mobile-app)
+- [ ] M278 Ease-out for entering, ease-in for leaving; no linear UI motion (web-page, web-app, browser-extension, mobile-app)
+- [ ] M279 UI motion 150-300 ms; nothing over 500 ms blocks the user (web-page, web-app, browser-extension, mobile-app)
+- [ ] M281 Animations are interruptible (no locked UI while animating) (web-page, web-app, browser-extension, mobile-app)
 
 ## payments
 
@@ -174,25 +174,27 @@ into its release note and mark each one done, not relevant (with why), or missin
 - [ ] M137 Timing attack on secret comparison (serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app)
 - [ ] M141 XXE file read (serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app)
 - [ ] M145 Clone Test (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M211 Urgency in words (web-page, web-app, browser-extension, mobile-app)
-- [ ] M284 Built for the whole world: global prices/currencies, not India-only (web-page, web-app, browser-extension, mobile-app, digital-product)
-- [ ] M285 Payments: Razorpay (India) + PayPal (abroad), live keys only in env (web-page, web-app, browser-extension, digital-product)
+- [ ] M146 Owner Admin Page (serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app)
+- [ ] M147 Feature Off Switch Without a Deploy (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
+- [ ] M213 Urgency in words (web-page, web-app, browser-extension, mobile-app)
+- [ ] M286 Built for the whole world: global prices/currencies, not India-only (web-page, web-app, browser-extension, mobile-app, digital-product)
+- [ ] M287 Payments: Razorpay (India) + PayPal (abroad), live keys only in env (web-page, web-app, browser-extension, digital-product)
 
 ## seo
 
 - [ ] M143 Unicode username takeover (Spotify, 2013) (serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app)
-- [ ] M190 Core Web Vitals (web-page, web-app)
-- [ ] M193 Clean URL slugs (web-page, web-app)
-- [ ] M195 Search Console (web-page, web-app)
+- [ ] M192 Core Web Vitals (web-page, web-app)
+- [ ] M195 Clean URL slugs (web-page, web-app)
+- [ ] M197 Search Console (web-page, web-app)
 
 ## design
 
-- [ ] M202 Buttons on one line (web-page, web-app, browser-extension, mobile-app)
-- [ ] M203 Eased gradients (web-page, web-app, browser-extension, mobile-app)
-- [ ] M205 Fade overlaps as a group (web-page, web-app, browser-extension, mobile-app)
-- [ ] M206 Highlights stick out (web-page, web-app, browser-extension, mobile-app)
-- [ ] M213 Tint shadows on colour (web-page, web-app, browser-extension, mobile-app)
+- [ ] M204 Buttons on one line (web-page, web-app, browser-extension, mobile-app)
+- [ ] M205 Eased gradients (web-page, web-app, browser-extension, mobile-app)
+- [ ] M207 Fade overlaps as a group (web-page, web-app, browser-extension, mobile-app)
+- [ ] M208 Highlights stick out (web-page, web-app, browser-extension, mobile-app)
+- [ ] M215 Tint shadows on colour (web-page, web-app, browser-extension, mobile-app)
 
 ## content-brand
 
-- [ ] M287 Shown to the owner before going live or demoed (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app)
+- [ ] M289 Shown to the owner before going live or demoed (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app)

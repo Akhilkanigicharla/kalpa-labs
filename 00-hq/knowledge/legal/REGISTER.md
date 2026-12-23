@@ -2,6 +2,16 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### R-legal-claims-botbhai-20261224 · Claims and dark-patterns check: BotBhai add-on pages (Thursday)
+_2026-12-23T22:26:03Z · `00-hq/knowledge/R-legal-claims-botbhai-20261224.md`_
+- 1. **P0 · L1** · `"Questions or help: <a href="mailto:hustlerlobo29@gmail.com"hustlerlobo29@gmail.com. We use your number only to reply to your request"` · **Rule:** Legal name, address, email & phone must appear in the site footer. · **Fix:** Add the company’s legal name, registered address and a c
+- 2. **P0 · L2** · **MISSING:** grievance‑officer name and contact details in the footer. · **Rule:** Officer name and contact (48 h/1 month response) must be displayed. · **Fix:** Insert “Grievance Officer: [Name], email …, phone …” in the footer.
+- 3. **P0 · L29** · `"Tell us about your business. Akhil replies personally on WhatsApp."` · **Rule:** WhatsApp claims need an opt‑in log, STOP honoured; the number is parked, so the claim is misleading. · **Fix:** Remove the WhatsApp claim or add a clear opt‑in statement with STOP instructions and no
+- 4. **P0 · L3** · `"Pay for 10 months, use BotBhai for 12. For Lite, Standard and Pro."` · **Rule:** One final price; billing interval must be clear. · **Fix:** Show the total yearly price (e.g., “₹ X per year”) and state the billing cycle explicitly.
+- 5. **P0 · L8** · `"Pay for 10 months, use BotBhai for 12. For Lite, Standard and Pro."` · **Rule:** Auto‑renewal must be displayed at the price with an easy‑cancel option. · **Fix:** Add “Auto‑renews yearly at ₹ X; cancel anytime in your account.”
+- 6. **P0 · L26** · `"We use your number only to reply to your request."` · **Rule:** Must disclose data purpose, retention, delete route and contact. · **Fix:** Add a link to the privacy notice and a brief statement such as “We keep your data for X days; you may request deletion at [contact].”
+- 7. **P0 · L18** · `"One friendly offer message to past customers who agreed to hear from you, with a result count after 7 days."` · **Rule:** No guaranteed outcomes; an outcome disclaimer is required. · **Fix:** Append “Results may vary; we do not guarantee a specific count.”
+
 ### L-R-b5-post-20261222 · Legal check of R-b5-post-20261222 (b5): Telugu Deals: one channel post template for today'
 _2026-12-23T02:21:09Z · `00-hq/knowledge/L-R-b5-post-20261222.md`_
 - 1. P0 · L7 · "🔗 **లింక్:** {calc_link} ( *opens soon* — **early‑access list** కి చేరండి 👉 {early_access_link} )" · Rule: Urgency claim must be true and include a specific date or timeframe · Fix: Replace with “🔗 **లింక్:** {calc_link} (*opens on 30 Dec 2026* — **early‑access list** కి చేరండి 👉 {earl
@@ -162,14 +172,3 @@ _2026-12-17T16:50:45Z · `00-hq/knowledge/L-R-b1-post-20261213.md`_
 - 1. P0 · L1 · MISSING: legal name, address, email, phone in foot · Rule: Display legal name, address, email, and phone in the footer · Fix: Add Kalpa Labs' legal name, registered address, contact email, and phone.
 - 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Display grievance officer name, email, and phone · Fix: Include grievance officer details in the footer or contact section.
 - 3. P0 · L29 · "BotBhai handles bookings on WhatsApp, Website, and Telegram." · Rule: Ensure messaging complies with opt-in and consent rules; note that the WhatsApp Business API is unverified/parked as per COMPANY FACTS. · Fix: Clarify that WhatsApp messaging is subject to opt-in rules and the numbe
-
-### L-R-b5-post-20261213 · Legal check of R-b5-post-20261213 (b5): Telugu Deals: one channel post template for today'
-_2026-12-17T14:48:25Z · `00-hq/knowledge/L-R-b5-post-20261213.md`_
-- 1. P0 · L1 · MISSING: legal name, address, email, phone in footer · Rule: E-Commerce Rules require identity details in footer · Fix: Add footer line "Kalpa Labs, [registered address], [contact email], [phone]"
-- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer details with 48 h / 1 month timeline required · Fix: Add "Grievance Officer: [name], [email], [phone]"
-- 3. P0 · L12 · "Some links in this post may be affiliate links. #ad" · Rule: Affiliate links must be clearly labelled "Affiliate/Ad" upfront and include Amazon Associates sentence · Fix: Replace with "Affiliate link #ad. As an Amazon Associate we earn from qualifying purchases."
-- 4. P0 · L26 · MISSING: privacy notice with data, purpose, retention, delete route, contact · Rule: DPDP/SPDI requires privacy disclosure at collection point · Fix: Add "Privacy: [link] — we collect only what you share; delete on request"
-- 5. P1 · L21 · MISSING: disclosure that SIP calculator uses price data ≥3 months old · Rule: SEBI education content must use data ≥3 months old · Fix: Add note "Calculator uses historical data ≥3 months old per SEBI guidelines"
-- 6. P1 · L27 · "Join this list to hear about new tools and deals first." · Rule: Marketing and WhatsApp opt-in must be separate · Fix: Change to "Join for email updates on new tools. WhatsApp opt-in separate."
-- 7. P0 · L7 · "deals" in early-access context implies future paid offerings with undated launch · Rule: Urgency or "opens soon" claims must be true and dated · Fix: Replace "deals" with "tools" or add specific launch date
-- Lawyer read: NEEDS LAWYER - SIP Goal Calculator as financial education tool may require SEBI compliance review beyond L19-L21 scope | none needed for these findings

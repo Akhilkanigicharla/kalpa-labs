@@ -1,76 +1,97 @@
-// search screen of the vault.
+// search screen of the vault: keyword results at once, meaning results merged in when ready (lib/hybrid.ts), one card per
+// chat with the best matching passage, and a link that opens the saved chat at that exact message.
+import "../../../assets/f-search.css";
 import * as db from "../../../lib/db";
-import { firstLine, } from "../../../lib/model";
-import { chats, index, reload, render, } from "../state";
-import { day, h, icon, markTerms, plural, put, qInput, safely, siteBadge, } from "../ui";
-import { demoChats } from "../../../lib/demo";
-import { around, type ChatGroup, dropChip, groupHits, parseQuery, snippet } from "../../../lib/search";
 import { kvGet, kvSet } from "../../../lib/db";
+import { demoChats } from "../../../lib/demo";
+import { fuse, type ResultGroup, type ResultHit, type Results } from "../../../lib/hybrid";
+import { firstLine, SITE_NAMES } from "../../../lib/model";
+import { around, dropChip, parseQuery, snippet } from "../../../lib/search";
 import { getSeen } from "../../../lib/seen";
-import { isOn, meaningHits } from "../meaning";
+import { chats, index, reload, render } from "../state";
+import { day, h, icon, markTerms, plural, put, qInput, safely, siteBadge } from "../ui";
+import { currentStatus, isOn, meaningQuery, passageText, refresh } from "../meaning";
+import { meaningCard } from "./search-meaning";
 
-// ---------- search (home): one card per chat, the exact matching messages inside it (ReFind, arXiv 2608.12888)
+/** The address of one message in a saved chat: the chat screen opens there, scrolls to it and highlights it. */
+export const messageHref = (chatId: string, i: number) => `#chat/${encodeURIComponent(chatId)}/${i}`;
+
+let drawn = 0;   // the newest search drawn; an older meaning answer arriving late is ignored
+const HIDE_KEY = "reading.hideSeen";
+
 export async function viewSearch() {
   const q = qInput.value;
   const p = parseQuery(q);
-  if (!chats.length) {
-    put(emptyVault());
-    return;
-  }
+  if (!chats.length) { put(emptyVault()); return; }
+  const me = ++drawn;
   const chips = h("div", { class: "chips", "aria-label": "Filters found in your search" }, ...p.chips.map((c) =>
     h("button", { class: "chip", type: "button", "aria-label": `Remove filter ${c.label}`, onclick: () => { qInput.value = dropChip(qInput.value, c); render(); } }, c.label, h("span", { class: "x", "aria-hidden": "true" }, "×"))));
   const t0 = performance.now();
   const hideSeen = (await kvGet<boolean>(HIDE_KEY)) === true;
   const seen = hideSeen ? await getSeen() : {};
-  const meaning = (await isOn()) && (await kvGet<boolean>("semantic.match")) !== false;
-  let hits = index.search(p.text, p.filters, 200);
-  if (meaning && p.text.trim()) {
-    const allowed = new Set(hits.map((x) => x.chat.id));
-    const filtered = p.chips.length ? (c: { id: string }) => allowed.has(c.id) : () => true;   // keep chip filters exact
-    hits = await meaningHits(p.text, hits, filtered).catch(() => hits);
-  }
-  let groups = groupHits(hits, 3);
-  const hidden = hideSeen ? groups.filter((g) => seen[g.chat.id]).length : 0;
-  if (hideSeen) groups = groups.filter((g) => !seen[g.chat.id]);
-  groups = groups.slice(0, 40);
+  const on = await isOn();
+  const kw = index.find(p.text, p.filters, 200);
   const ms = Math.max(1, Math.round(performance.now() - t0));
   if (!q.trim()) {
     put(h("div", {}, h("h1", {}, "Your vault"), h("p", { class: "muted" }, `${plural(chats.length, "chat")} from ${new Set(chats.map((c) => c.site)).size} AI sites. Search by words, a site ("from claude") or a time ("last week").`)));
   }
   const seenBox = h("input", { type: "checkbox", checked: hideSeen }) as HTMLInputElement;
   seenBox.addEventListener("change", async () => { await kvSet(HIDE_KEY, seenBox.checked); render(); });
-  const head = q.trim() ? h("div", { class: "res-head" },
-    h("p", { class: "muted small", "aria-live": "polite" }, groups.length
-      ? `${plural(groups.length, "chat")} · ${plural(groups.reduce((n, g) => n + g.total, 0), "matching message")} · ${ms} ms${hidden ? ` · ${hidden} opened before, hidden` : ""}`
-      : hidden ? `Only chats you've opened before match. Untick "Hide chats I've opened" to see them.` : "No matches. Try fewer words, or remove a filter."),
-    h("div", { class: "row" }, (await isOn()) ? meaningBox(meaning) : null, h("label", { class: "row small" }, seenBox, h("span", {}, "Hide chats I've opened")))) : null;
-  const list = h("ul", { class: "results" }, ...groups.map((g) => h("li", {}, groupCard(g))));
-  put(chips, head, q.trim() || groups.length ? list : null);
+  const status = h("p", { class: "muted small", "aria-live": "polite" });
+  const head = q.trim() ? h("div", { class: "res-head" }, status, h("div", { class: "row" }, h("label", { class: "row small" }, seenBox, h("span", {}, "Hide chats I've opened")))) : null;
+  const box = h("div", { class: "res-box" });
+  const draw = (r: Results, waiting: boolean) => {
+    let groups = r.groups;
+    const hidden = hideSeen ? groups.filter((g) => seen[g.chat.id]).length : 0;
+    if (hideSeen) groups = groups.filter((g) => !seen[g.chat.id]);
+    groups = groups.slice(0, 40);
+    const msgs = groups.reduce((n, g) => n + g.total, 0);
+    status.textContent = !q.trim() ? "" : groups.length
+      ? `${plural(groups.length, "chat")} · ${plural(msgs, r.mode === "closest" ? "close message" : "matching message")} · ${ms} ms${waiting ? " · checking meaning…" : ""}${hidden ? ` · ${hidden} opened before, hidden` : ""}`
+      : hidden ? `Only chats you've opened before match. Untick "Hide chats I've opened" to see them.` : waiting ? "No chat has these words · checking meaning…" : "No matches. Try fewer words, or remove a filter.";
+    const note = q.trim() && r.mode === "closest" && groups.length ? h("div", { class: "closest-note" },
+      h("h2", {}, "Closest matches"),
+      h("p", { class: "small muted" }, r.meaning ? "No chat has all of these words. These come closest: they share some of your words or mean something similar." : "No chat has all of these words. These have some of them.")) : null;
+    box.replaceChildren(...[note, q.trim() || groups.length ? h("ul", { class: "results" }, ...groups.map((g) => h("li", {}, groupCard(g)))) : null].filter((x) => x !== null) as HTMLElement[]);
+  };
+  draw(fuse(index, kw, null, p.filters), on && !!p.text.trim());
+  put(chips, head, box, await meaningCard(!q.trim() || !kw.exact || kw.hits.length === 0));
+  if (on && p.text.trim()) {
+    // meaning results merge in when the model answers (it may still be learning: what it has learned is searched)
+    try {
+      if (currentStatus().phase === "off") await refresh();
+      const m = await meaningQuery(p.text);
+      if (me !== drawn) return;
+      draw(fuse(index, kw, m, p.filters, { passage: (id) => passageText((x) => index.chat(x), id) }), false);
+    } catch { if (me === drawn) draw(fuse(index, kw, null, p.filters), false); }
+  }
 }
 
-const HIDE_KEY = "reading.hideSeen";
-function meaningBox(on: boolean) {
-  const b = h("input", { type: "checkbox", checked: on }) as HTMLInputElement;
-  b.addEventListener("change", async () => { await kvSet("semantic.match", b.checked); render(); });
-  return h("label", { class: "row small", title: "Also finds chats that mean the same thing in other words" }, b, h("span", {}, "Match meaning"));
-}
-function groupCard(g: ChatGroup) {
-  const id = encodeURIComponent(g.chat.id);
+const TAG: Record<string, string> = { meaning: "Similar meaning", both: "Words and meaning" };
+function groupCard(g: ResultGroup) {
+  const c = g.chat;
   return h("article", { class: "card group" },
-    h("div", { class: "meta" }, siteBadge(g.chat.site), h("span", {}, day(g.chat.updatedAt)), g.chat.pinned ? h("span", {}, "Pinned") : null,
-      g.total > g.hits.length ? h("span", {}, `${g.total} matches`) : null),
-    h("h3", {}, h("a", { href: `#chat/${id}` }, g.chat.title)),
-    ...g.hits.map((hit) => {
-      const ctx = h("ol", { class: "ctx", hidden: true }, ...around(hit.chat, hit.i, 2).map((m) =>
-        h("li", { class: m.hit ? "on" : "" }, h("a", { href: `#chat/${id}/${m.i}` }, h("span", { class: "who" }, m.role === "user" ? "You" : "AI"), markTerms(h("span", {}, snippet(m.text, hit.terms, 160)), hit.terms)))));
-      const more = h("button", { class: "linkish small", type: "button", "aria-expanded": "false" }, "Show the messages around it");
-      more.addEventListener("click", () => { const open = ctx.hidden; ctx.hidden = !open; more.setAttribute("aria-expanded", String(open)); more.textContent = open ? "Hide the messages around it" : "Show the messages around it"; });
-      return h("div", { class: "hit-row" },
-        h("a", { class: "hit", href: `#chat/${id}/${hit.i}` },
-          hit.prompt ? h("p", { class: "q" }, `You: ${firstLine(hit.prompt, 140)}`) : null,
-          markTerms(h("p", { class: "a" }, snippet(hit.answer || hit.prompt, hit.terms)), hit.terms)),
-        more, ctx);
-    }));
+    h("div", { class: "meta" }, siteBadge(c.site), h("span", {}, day(c.updatedAt)), c.pinned ? h("span", {}, "Pinned") : null,
+      g.total > g.hits.length ? h("span", {}, `${g.total} places`) : null, g.why !== "words" ? h("span", { class: "why", title: "Found by what it means, not only by the exact words" }, TAG[g.why]) : null),
+    h("h3", {}, h("a", { href: c.messages.length ? messageHref(c.id, g.hits[0]?.i ?? 0) : `#chat/${encodeURIComponent(c.id)}` }, c.title)),
+    ...g.hits.map((hit) => hitRow(hit)),
+    c.url ? h("p", { class: "small orig" }, h("a", { href: c.url, target: "_blank", rel: "noopener noreferrer" }, `Open original chat in ${SITE_NAMES[c.site]}`)) : null);
+}
+
+function hitRow(hit: ResultHit) {
+  const c = hit.chat;
+  const m = c.messages[hit.i];
+  const mine = m?.role === "user";
+  const text = hit.why === "meaning" && hit.passage ? hit.passage : (m?.text ?? hit.answer);
+  const line = markTerms(h("p", { class: "a" }, `${mine ? "You: " : ""}${snippet(text, hit.terms, 180, c.title)}`), hit.terms);
+  const ctx = h("ol", { class: "ctx", hidden: true }, ...around(c, hit.i, 2).map((x) =>
+    h("li", { class: x.hit ? "on" : "" }, h("a", { href: messageHref(c.id, x.i) }, h("span", { class: "who" }, x.role === "user" ? "You" : "AI"), markTerms(h("span", {}, snippet(x.text, hit.terms, 160)), hit.terms)))));
+  const more = h("button", { class: "linkish small", type: "button", "aria-expanded": "false" }, "Show the messages around it");
+  more.addEventListener("click", () => { const open = ctx.hidden; ctx.hidden = !open; more.setAttribute("aria-expanded", String(open)); more.textContent = open ? "Hide the messages around it" : "Show the messages around it"; });
+  return h("div", { class: "hit-row" },
+    h("a", { class: "hit", href: messageHref(c.id, hit.i), title: "Open the saved chat at this message" },
+      !mine && hit.prompt ? h("p", { class: "q" }, `You asked: ${firstLine(hit.prompt, 140)}`) : null, line),
+    more, ctx);
 }
 
 export function emptyVault() {
@@ -83,4 +104,3 @@ export function emptyVault() {
       h("button", { class: "btn", type: "button", onclick: async () => { await safely("add the sample chats", async () => { for (const c of demoChats()) await db.saveChat(c, "demo"); await reload(); }); render(); } }, "Add 6 sample chats")),
   );
 }
-

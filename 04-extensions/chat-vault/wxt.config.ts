@@ -8,28 +8,33 @@ import { HOSTS } from "./lib/hosts";
 //  - storage + unlimitedStorage: the vault lives in this browser (IndexedDB); unlimitedStorage stops Chrome evicting it.
 //  - sidePanel: quick save and search beside the chat (no install warning).
 //  - history is OPTIONAL: asked only when the person presses "Find chats I've opened" (Chrome warns "Read and change your browsing history").
+//  - offscreen: one hidden page runs the meaning-search model in a web worker for every vault tab (no install warning).
+//    Its one-time model download goes to huggingface.co and the Hugging Face file servers it redirects to (*.hf.co, e.g.
+//    us.aws.cdn.hf.co); those answer with open CORS headers, so no host permission is needed, only the connect-src below.
 //  - kalpalabs.dpdns.org is OPTIONAL and asked only when the person restores a Pro payment (it gets a payment id, never a chat).
 export default defineConfig({
-  // Meaning search: use ONNX's plain WebAssembly build (no WebGPU), loading its runtime from public/ort, so only one
-  // copy of the runtime ships and nothing is fetched from a CDN.
-  vite: () => ({ resolve: { alias: { "onnxruntime-web/webgpu": fileURLToPath(new URL("./node_modules/onnxruntime-web/dist/ort.min.mjs", import.meta.url)) } } }),
+  // Meaning search: transformers.js asks for ONNX's WebGPU build; give it the plain CPU (WebAssembly SIMD) build instead,
+  // whose runtime is copied to public/ort (scripts/copy-ort.mjs), so one small runtime ships and nothing comes from a CDN.
+  // (A WebGPU-capable runtime adds 2.5-14 MB and only pays off with a 154-195 MB half-precision model; not shipped.)
+  vite: () => ({ resolve: { alias: { "onnxruntime-web/webgpu": fileURLToPath(new URL("./node_modules/onnxruntime-web/dist/ort.wasm.min.mjs", import.meta.url)) } } }),
   manifest: {
     name: BRAND.name,
     description: "Save, search and export your AI chats from ChatGPT, Claude, Gemini and more, privately on your own computer.",
     // E2E_HISTORY=1 only for the end-to-end test build: a test cannot press Chrome's "Allow" box for an optional permission.
-    permissions: ["storage", "unlimitedStorage", "sidePanel", ...(process.env.E2E_HISTORY ? (["history"] as const) : [])],
+    permissions: ["storage", "unlimitedStorage", "sidePanel", "offscreen", ...(process.env.E2E_HISTORY ? (["history"] as const) : [])],
     host_permissions: HOSTS.map((h) => `https://${h}/*`),
     // history: only for "Find chats I've opened" (titles and links of AI chat pages in this browser's own history; no page
-    // is read), asked when the person presses the button for it. The Google Drive backup (identity + googleapis) is hidden
-    // until it has a Google client ID, so it asks for nothing: the Privacy screen lists exactly what is declared here.
+    // is read), asked when the person presses the button for it. The Google Drive backup is hidden until it has a Google
+    // client ID, so it asks for nothing. The meaning-search model file is fetched from Hugging Face (allowed in connect-src
+    // only, it sends open CORS headers). The Privacy screen lists exactly what is declared here.
     optional_permissions: [...(process.env.E2E_HISTORY ? [] : (["history"] as const))],
-    optional_host_permissions: ["https://kalpalabs.dpdns.org/*", "https://huggingface.co/*", "https://*.hf.co/*"],
+    optional_host_permissions: ["https://kalpalabs.dpdns.org/*"],
     side_panel: { default_path: "sidepanel.html" },
     action: { default_title: BRAND.name },
     commands: {
       "save-chat": { suggested_key: { default: "Alt+Shift+S" }, description: "Save the chat on this page" },
     },
-    // Only our own scripts; network only to our licence check (used only after the person allows it).
+    // Only our own scripts; network only to our licence check (after the person allows it) and the meaning-search model file.
     content_security_policy: {
       extension_pages: "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://kalpalabs.dpdns.org https://huggingface.co https://*.hf.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
     },

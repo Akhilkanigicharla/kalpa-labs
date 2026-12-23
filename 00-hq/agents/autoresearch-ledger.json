@@ -633,6 +633,31 @@
     ]
    },
    "started": "2026-12-23T09:56:34Z"
+  },
+  {
+   "id": "AR011",
+   "agent": "Niti",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never use placeholders like XXXXXXXXXX, and always copy quoted text word for word directly from the provided files without altering or hallucinating any content."
+   },
+   "baseline": {
+    "rate": 0.16666666666666666,
+    "n": 6,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-legal-pages-terms-20261217": [
+     2,
+     true
+    ],
+    "R-legal-pages-privacy-20261221": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T10:29:37Z"
   }
  ],
  "log": [
@@ -757,6 +782,15 @@
    "line": "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING.",
    "baseline_rate": 0.1,
    "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T10:29:37Z",
+   "event": "started",
+   "id": "AR011",
+   "agent": "Niti",
+   "line": "Never use placeholders like XXXXXXXXXX, and always copy quoted text word for word directly from the provided files without altering or hallucinating any content.",
+   "baseline_rate": 0.167,
+   "baseline_n": 6
   }
  ],
  "floor_since": {}

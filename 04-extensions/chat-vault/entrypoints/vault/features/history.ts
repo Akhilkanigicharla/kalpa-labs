@@ -3,11 +3,16 @@
 import * as db from "../../../lib/db";
 import { findInHistory } from "../../../lib/history";
 import { SITE_NAMES } from "../../../lib/model";
-import { chatTop, onBoot } from "../hooks";
+import { chatTop, nav, onBoot, routes } from "../hooks";
 import { reload } from "../state";
 import { h } from "../ui";
+import { viewRecent } from "../views/recent";
 
 const LAST = "history.scannedAt";
+
+// "Continue where I left off" lives at #recent, first among the feature links in the side bar.
+routes.recent = viewRecent;
+nav.unshift({ id: "recent", label: "Recent", icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>' });
 export const hasHistory = () => browser.permissions.contains({ permissions: ["history"] }).catch(() => false);
 
 /** Reads the browser's history for AI chat pages and keeps them as links. Needs the history permission already granted. */
@@ -48,7 +53,7 @@ chatTop.push((c) => {
   if (c.messages.length || c.source !== "history") return null;
   const name = SITE_NAMES[c.site];
   return h("section", { class: "card stack", "data-link-only": "" },
-    h("p", {}, `Only this chat's title and link are in your vault. They came from your browser's history, so its words aren't searchable yet.`),
+    h("p", {}, `Only this chat's title and link are in your vault (found in this browser's history, not the words), so its words aren't searchable yet.`),
     h("div", { class: "row" },
       h("a", { class: "btn primary", href: c.url, target: "_blank", rel: "noopener noreferrer" }, `Open it on ${name}`),
       h("a", { class: "btn", href: "#import" }, `Bring in your ${name} export`)),

@@ -1,13 +1,11 @@
 // Brings in the official "export my data" files each AI site gives its users (the lowest-risk way to get a full history:
 // the person downloads their own data from the site, then hands the file to the vault). Formats read 19 Dec 2026 from
 // MIT-licensed readers of those files (research/site-selectors-2026-12-19.md). Nothing here contacts any site.
-import { unzipSync, strFromU8 } from "fflate";
 import { done, type Imported, isObj, type J, str, toMs } from "./import-base";
-import { copilot, csvRows, gemini, geminiHtml } from "./import-takeout";
+import { csvRows, gemini, isGeminiRecord } from "./import-takeout";
 import { makeMsg, type Msg, type Role } from "./model";
 
 export { csvRows, toMs, type Imported };
-export interface ImportReport { chats: Imported[]; format: string; skipped: number; hints: string[] }
 
 /** ChatGPT conversations.json: a tree (mapping); the active branch is current_node walked back through parent. */
 function chatgpt(list: J[]): Imported[] {
@@ -124,6 +122,9 @@ function perplexity(list: J[]): Imported[] {
   }).filter((x): x is Imported => !!x);
 }
 
+/** Google activity that is not Gemini's (Search, YouTube...): recognised so it can be named, never imported. */
+export const OTHER_GOOGLE = "Google activity (not Gemini)";
+
 /** Works out which site a parsed JSON file came from. */
 export function detect(data: unknown): { format: string; chats: Imported[] } | null {
   if (Array.isArray(data)) {
@@ -135,7 +136,10 @@ export function detect(data: unknown): { format: string; chats: Imported[] } | n
       return deep ? { format: "DeepSeek", chats: deepseek(data.filter(isObj)) } : { format: "ChatGPT", chats: chatgpt(data.filter(isObj)) };
     }
     if ("chat_messages" in first && "uuid" in first) return { format: "Claude", chats: claude(data.filter(isObj)) };
-    if ("header" in first && /Gemini|Bard/i.test(str(first.header))) return { format: "Gemini (Google Takeout)", chats: gemini(data.filter(isObj)) };
+    if ("header" in first && ("time" in first || "products" in first)) {   // Google My Activity: keep only Gemini's records (other products share the shape)
+      const mine = data.filter(isObj).filter(isGeminiRecord);
+      return mine.length ? { format: "Gemini (Google Takeout)", chats: gemini(mine) } : { format: OTHER_GOOGLE, chats: [] };
+    }
     return null;
   }
   if (isObj(data) && Array.isArray(data.conversations)) {
@@ -144,48 +148,4 @@ export function detect(data: unknown): { format: string; chats: Imported[] } | n
     if (first && "entries" in first && "context_uuid" in first) return { format: "Perplexity", chats: perplexity(data.conversations.filter(isObj)) };
   }
   return null;
-}
-
-/** Files that come in the export zips but hold no chats: passed over without counting them as skipped. */
-const NOT_CHATS = /(?:^|\/)(?:user|users|message_feedback|shared_conversations|projects|memories|model_comparisons|export_manifest)\.json$|prod-mc-[^/]*\.json$|user-data[^/]*\.xlsx$/i;
-
-export const MAX_FILE = 300 * 1024 * 1024;   // 300 MB: big ChatGPT exports with images are zips; we read only the json inside
-
-/** One file the person chose (json, csv, html or zip). Zips: every json, csv and Gemini activity page inside is tried;
- *  images and other files are ignored. */
-export function importFile(name: string, bytes: Uint8Array): ImportReport {
-  if (bytes.byteLength > MAX_FILE) throw new Error("too-big");
-  const files: { name: string; text: string }[] = [];
-  const wanted = (n: string) => !/__MACOSX/.test(n) && !NOT_CHATS.test(n) && (/\.(json|csv)$/i.test(n) || /MyActivity\.html$|Gemini[^/]*\/[^/]*\.html$/i.test(n));
-  if (bytes[0] === 0x50 && bytes[1] === 0x4b) {
-    const got = unzipSync(bytes, { filter: (f) => wanted(f.name) && f.originalSize < 512 * 1024 * 1024 });
-    for (const [n, b] of Object.entries(got)) files.push({ name: n, text: strFromU8(b) });
-  } else files.push({ name, text: new TextDecoder().decode(bytes) });
-  const chats: Imported[] = [];
-  const formats = new Set<string>();
-  const hints = new Set<string>();
-  let skipped = 0;
-  for (const f of files) {
-    const text = f.text.replace(/^\uFEFF/, "");
-    if (/^\s*</.test(text)) {
-      const got = /Gemini Apps|Bard/.test(text) ? geminiHtml(text) : [];
-      if (got.length) { formats.add("Gemini (Google Takeout)"); chats.push(...got); } else skipped++;
-      continue;
-    }
-    if (/\.csv$/i.test(f.name) || /^(?:Conversation,Time,Author,Message|Author,ChatName,)/i.test(text)) {
-      const rows = csvRows(text);
-      const got = rows.length > 1 && rows[0]!.some((c) => /^(conversation|chatname)$/i.test(c.trim())) ? copilot(rows) : [];
-      if (got.length) { formats.add("Copilot"); chats.push(...got); } else skipped++;
-      continue;
-    }
-    let data: unknown;
-    try { data = JSON.parse(text); } catch { skipped++; continue; }
-    if (isObj(data) && Array.isArray(data.data_files)) { hints.add("claude-manifest"); continue; }   // Claude's list of download links, not the chats
-    if (isObj(data) && isObj(data.logical_files)) continue;                                          // ChatGPT's list of its own files
-    const d = detect(data);
-    if (!d) { skipped++; continue; }
-    formats.add(d.format);
-    chats.push(...d.chats);
-  }
-  return { chats, format: [...formats].join(", ") || "unknown", skipped, hints: [...hints] };
 }

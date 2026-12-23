@@ -239,7 +239,7 @@ try {
 		(await pg.locator("[data-link-only]").count()) === 0 &&
 			(await pg.locator("article.msg").count()) > 1,
 	);
-
+	await (await import("./routes-import.mjs")).checkImportGuide(pg, V, check); // import guide + "Continue where I left off"
 	// ---- saving on visit stays off unless the person turns it on, with the terms named first
 	await pg.goto(V("#settings"));
 	await pg.waitForSelector("label.check");

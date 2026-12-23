@@ -70,7 +70,8 @@ def test_keyboard_reaches_skip_link_and_tabs(site, browser):
     _, url = site
     ctx, pg = phone(browser, url)
     onboard(pg, url, lang="en")
-    pg.evaluate("document.activeElement && document.activeElement.blur()")
+    pg.reload()                                              # a fresh open: focus starts at the top of the page
+    expect(pg.locator(".hero")).to_be_visible()
     pg.keyboard.press("Tab")
     assert pg.evaluate("document.activeElement.id") == "skip"
     expect(pg.locator("#skip")).to_have_text("Skip to content")

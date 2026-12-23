@@ -78,7 +78,8 @@ async function render() {
     nav(['study', 'review'].includes(route) ? 'today' : (views[route] ? route : 'today'));
     mount(main, await view(api, decodeURIComponent(arg || '')));
     document.title = ctx.t('title', { exam: ctx.exam.short });
-    if (document.activeElement === document.body) main.focus({ preventScroll: true });
+    if (ctx.shown && document.activeElement === document.body) main.focus({ preventScroll: true });   // not on first open: Tab starts at the skip link
+    ctx.shown = true;
   } catch (e) {
     console.error(e);
     mount(main, h('section', { class: 'card error', role: 'alert' }, h('h2', null, ctx.t('err_title')), h('p', null, ctx.t('err_body')),

@@ -1,0 +1,10 @@
+/* Kalpa tap feedback (Akhil, 12 Dec 2026: "wherever anyone touch the page we need to provide some animation").
+   Source of truth: 00-hq/design/tap.css + tap.js. Every site folder gets an exact copy from 00-hq/tools/tap_sync.py;
+   00-hq/design/test_tap.py fails if a copy drifts or a public page forgets the two tags.
+   tap.js adds .kl-tap-on to <html> once it runs, so the grey tap flash is only removed when our animation replaces it. */
+html.kl-tap-on{-webkit-tap-highlight-color:transparent}
+:where(a[href],button,[role=button],[role=tab],[role=link],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],summary,label,input[type=button],input[type=submit],input[type=reset],input[type=checkbox],input[type=radio],[data-tap]){touch-action:manipulation}
+/* the ripple lives in its own fixed layer over the tapped control: it never changes layout, scroll or focus, and taps pass through it */
+.kl-tap{position:fixed;overflow:hidden;pointer-events:none;z-index:2147483646;contain:strict;margin:0;padding:0;border:0}
+.kl-tap>i{position:absolute;display:block;border-radius:50%;background:currentColor;pointer-events:none}
+@media (forced-colors:active){.kl-tap{display:none}}

@@ -3784,6 +3784,95 @@
     ]
    },
    "started": "2026-12-23T21:57:36Z"
+  },
+  {
+   "id": "AR042",
+   "agent": "Bhasha",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.9,
+    "n": 10,
+    "passes": 9
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51-telugu-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-telugu": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-telugu": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-telugu-r2": [
+     1,
+     true
+    ],
+    "M-b8-map-story-launch-telugu-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-telugu-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-telugu-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-telugu-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-telugu": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-telugu-r2": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-telugu-r3": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T22:26:39Z"
   }
  ],
  "log": [
@@ -4186,6 +4275,15 @@
    "agent": "Chitra",
    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
    "baseline_rate": 0.8,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T22:26:39Z",
+   "event": "started",
+   "id": "AR042",
+   "agent": "Bhasha",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.9,
    "baseline_n": 10
   }
  ],

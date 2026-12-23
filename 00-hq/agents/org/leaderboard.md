@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-23T21:57:36Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-23T22:26:40Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ _Updated 2026-12-23T21:57:36Z. Stars from reviewer scores, real outcomes and Sir
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 55 (31) | keep |
 | 13 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 19 (12) | keep |
 | 14 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 66 (33) | keep |
-| 15 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 69 (33) | keep |
+| 15 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 70 (34) | keep |
 | 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★½ 3.5 | 54 (26) | keep |
 | 17 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 10 (6) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
@@ -28,13 +28,13 @@ _Updated 2026-12-23T21:57:36Z. Stars from reviewer scores, real outcomes and Sir
 | 22 | FP&A analyst (`fin-fpa`) | Finance | ★★★½ 3.5 provisional | 7 (3) | keep |
 | 23 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★ 3.0 provisional | 7 (3) | keep |
 | 24 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 11 (4) | keep |
-| 25 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 26 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 2 (1) | keep |
-| 27 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 7 (2) | keep |
-| 28 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 29 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 13 (2) | keep |
-| 30 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 5 (1) | keep |
-| 31 | Fact checker (`content-fact-checker`) | Content | ★★★ 3.0 provisional | 5 (1) | keep |
+| 25 | Fact checker (`content-fact-checker`) | Content | ★★★ 3.0 provisional | 6 (2) | keep |
+| 26 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
+| 27 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 2 (1) | keep |
+| 28 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 7 (2) | keep |
+| 29 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
+| 30 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 13 (2) | keep |
+| 31 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 5 (1) | keep |
 | 32 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 17 (2) | keep |
 | 33 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 21 (2) | keep |
 | 34 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |

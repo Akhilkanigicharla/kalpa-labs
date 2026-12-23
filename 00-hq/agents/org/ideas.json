@@ -1079,6 +1079,22 @@
    "rice": 0.0,
    "id": "IDEA0067",
    "at": "2026-12-23T21:57:37Z"
+  },
+  {
+   "title": "Standardize 'Good Task' Definition and Quality Gate for Orchestrator",
+   "kind": "reliability",
+   "why": "The CEO orchestrator has a 3.0 star rating with only 3 out of 7 tasks rated 'good' (43% success rate). The Technical program manager has a higher success rate (1/3) but higher stars (3.5). Defining a strict, measurable checklist for what constitutes a 'good' task (e.g., complete documentation, tested code, clear next steps) and requiring the TPM to sign off on Orchestrator outputs will raise the quality bar and reduce rework, making the output more reliable for external clients.",
+   "by": "exec-gatekeeper",
+   "reach": 50.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0068",
+   "at": "2026-12-23T22:26:41Z"
   }
  ]
 }

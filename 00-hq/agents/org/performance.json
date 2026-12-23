@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T21:57:36Z",
+ "at": "2026-12-23T22:26:40Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -502,7 +502,7 @@
    "role": "content-fact-checker",
    "dept": "content",
    "stars": 3.0,
-   "n": 5,
+   "n": 6,
    "rejected": 4
   },
   {
@@ -542,7 +542,7 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.0,
-   "n": 69,
+   "n": 70,
    "rejected": 33
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-23T21:57:36Z",
+ "updated": "2026-12-23T22:26:40Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1239,7 +1239,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.37,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1491,7 +1491,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.37,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1560,11 +1560,11 @@
   "content-fact-checker": {
    "name": "Fact checker",
    "dept": "content",
-   "tasks": 5,
-   "good": 1,
+   "tasks": 6,
+   "good": 2,
    "stars": 3.0,
-   "score": 2.98,
-   "rank_score": 0.0362,
+   "score": 3.07,
+   "rank_score": 0.0968,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1620,11 +1620,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 69,
-   "good": 33,
+   "tasks": 70,
+   "good": 34,
    "stars": 3.0,
-   "score": 3.14,
-   "rank_score": 0.3647,
+   "score": 3.16,
+   "rank_score": 0.3725,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1707,7 +1707,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.29,
+   "score": 3.3,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1755,7 +1755,7 @@
    "tasks": 16,
    "good": 16,
    "stars": 4.5,
-   "score": 4.38,
+   "score": 4.39,
    "rank_score": 0.8064,
    "provisional": false,
    "action": "keep",
@@ -1935,7 +1935,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.37,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2138,8 +2138,8 @@
   "quality": 0.444,
   "security": 0.333,
   "design": 0.893,
-  "content": 0.663,
-  "marketing": 0.6,
+  "content": 0.664,
+  "marketing": 0.602,
   "sales": 0.717,
   "customer": 0.281,
   "finance": 0.562,

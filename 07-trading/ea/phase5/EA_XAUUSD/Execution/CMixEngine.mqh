@@ -15,7 +15,7 @@
 #include "CBrainModel.mqh"          // A394: generated model arrays + BrainScore()
 #include "CMlGate.mqh"              // A443: ML gate (ensemble trees + 23 inputs)
 #include "CBrainAll.mqh"            // A491: ML brain check in front of every other entry (research/brain_all.py)
-#include "CForecastGate.mqh"        // A562 (v2.0): advisory desk rule, 24-hour forecast skip / half size
+#include "CForecastGate.mqh"        // A562 (v2.0): advisory desk rule, 24-hour forecast skip / half size (also brings A565 CSetupDayStop)
 
 input group    "=== A327 STRATEGY MIX ==="
 input bool     inp_MixEnabled        = true;   // Trade the 12 extra mix strategies
@@ -1254,7 +1254,7 @@ private:
    void Act(int i, datetime bar)
    {
       if(Positions(i) >= MaxPerSetup(i) || Pendings(i) > 0) return;   // A336 (#7): one trade OR one pending per strategy; A497: the four lower trend setups may stack
-      if(PendingForBar(i, bar)) return;                       // A336 (#7): never twice for the same bar
+      if(PendingForBar(i, bar) || CSetupDayStop::Off(i, m_s[i].name)) return;   // A336 (#7): never twice for the same bar; A565: setup day stop
       string why;
       if(!GateOk(why)) { Logger.Info("MIX", m_s[i].name + " skipped: " + why); return; }
       MixBars b;
@@ -1780,7 +1780,7 @@ public:
          }
       }
       m_s[i].last_r = (risk > 0) ? pnl / risk : (pnl > 0 ? 1.0 : -1.0);
-      HistPush((datetime)HistoryDealGetInteger(trans.deal, DEAL_TIME), i, m_s[i].last_r);   // A443: track-record inputs
+      HistPush((datetime)HistoryDealGetInteger(trans.deal, DEAL_TIME), i, m_s[i].last_r); CSetupDayStop::OnClose(i, pnl);   // A443 track record; A565 setup day stop
       Logger.Info("MIX", StringFormat("%s closed pnl=%.2f R=%.2f", m_s[i].name, pnl, m_s[i].last_r));
       CForecastGate::TradeAlert(StringFormat("trade closed: %s pnl %.2f (%.2f R)", m_s[i].name, pnl, m_s[i].last_r), true);   // A562
    }

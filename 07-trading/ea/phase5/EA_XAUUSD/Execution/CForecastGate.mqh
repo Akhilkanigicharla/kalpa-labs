@@ -13,6 +13,7 @@
 #define KALPA_FCGATE_MQH
 
 #define FCG_FILE "kalpa_forecast.csv"
+#include "CSetupDayStop.mqh"         // A565 (v2.1): included here so CMixEngine.mqh does not grow (file size rule)
 
 input bool     inp_FcGate         = false;    // A562 (v2.0): advisory desk rule: skip when the 24-hour forecast gives the trade's side < inp_FcSkip, half size < inp_FcHalf (off = v1.9)
 input double   inp_FcSkip         = 0.40;     // A561 T0106: tested cut

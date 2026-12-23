@@ -167,8 +167,10 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
         if (t.groupKey && t.groupKey !== lastGroup) {
           const gr = w.groups.find((x) => x.key === t.groupKey);
           if (gr) {
-            const h = el("li", "grp"); const dot = el("span", "dot"); dot.style.background = GROUP_COLOR[gr.color] ?? GROUP_COLOR.grey!; h.append(dot, gr.title ? el("span", "grp-title", gr.title) : document.createTextNode("Unnamed group"));
-            const sg = button("Share group", "link grp-share", `Share the group ${gr.title || "Unnamed group"}`);
+            const h = el("li", "grp"); const dot = el("span", "dot"); dot.style.background = GROUP_COLOR[gr.color] ?? GROUP_COLOR.grey!; const gt = gr.title ? el("span", "grp-title", gr.title) : el("span", "", "Unnamed group"); h.append(dot, gt);
+            // spoken name = visible text ("Share group"), group name read after it (axe label-content-name-mismatch)
+            gt.id = `grp-${String(r.id)}-${wi}-${String(gr.key)}`.replace(/[^\w-]/g, "");
+            const sg = button("Share group", "link grp-share"); sg.setAttribute("aria-describedby", gt.id);
             const only = { wi, key: gr.key };
             sg.onclick = () => {
               if (h.nextElementSibling?.classList.contains("share-li")) return;

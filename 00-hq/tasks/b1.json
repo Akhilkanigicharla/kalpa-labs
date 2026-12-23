@@ -1396,7 +1396,7 @@
   ],
   "output": "00-hq/knowledge/K313.md",
   "min_items": 25,
-  "updated": "2026-12-23T04:21:34Z",
+  "updated": "2026-12-23T04:51:48Z",
   "tries": 2,
   "editor_fix": 1,
   "last_error": "no model answered"
@@ -2152,8 +2152,15 @@
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-23T04:23:50Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-23T04:53:11Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "sale claim: \"available now\" next to a price, but nothing is on sale yet (company-facts.md): write 'opens soon'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- sale claim: \"available now\" next to a price, but nothing is on sale yet (company-facts.md): write 'opens soon'"
  },
  {
   "id": "CEO-b1-20261223-3",

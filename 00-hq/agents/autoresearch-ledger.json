@@ -359,6 +359,27 @@
     ]
    },
    "started": "2026-12-23T08:28:04Z"
+  },
+  {
+   "id": "AR005",
+   "agent": "Prachar",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Ensure every generated list, including channels and rule flags, contains a maximum of five items to strictly obey the Kalpa list length rule."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "R-advisory-promotion-20261219": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T08:43:43Z"
   }
  ],
  "log": [
@@ -427,6 +448,15 @@
    "id": "AR004",
    "agent": "Mudra",
    "line": "Never state a price unless it is explicitly found in the provided repo files; otherwise, mark it as UNVERIFIED.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T08:43:43Z",
+   "event": "started",
+   "id": "AR005",
+   "agent": "Prachar",
+   "line": "Ensure every generated list, including channels and rule flags, contains a maximum of five items to strictly obey the Kalpa list length rule.",
    "baseline_rate": 0.0,
    "baseline_n": 3
   }

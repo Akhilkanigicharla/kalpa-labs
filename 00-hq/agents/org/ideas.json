@@ -127,6 +127,38 @@
    "rice": 0.0,
    "id": "IDEA0008",
    "at": "2026-12-23T08:28:07Z"
+  },
+  {
+   "title": "Implement Automated Task Quality Gate & Retry Logic",
+   "kind": "reliability",
+   "why": "Recent results show a 57% failure rate (4 out of 7 tasks for CEO and 5 out of 7 for Chief of Staff were not 'good'). This unreliability directly undermines the 'professional and reliable' goal. Implementing a strict quality gate that automatically retries or escalates failed tasks before they are marked complete will reduce error rates and improve customer trust.",
+   "by": "exec-gatekeeper",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0009",
+   "at": "2026-12-23T08:43:48Z"
+  },
+  {
+   "title": "Launch 'Reliability-as-a-Service' API Tier",
+   "kind": "api",
+   "why": "The current low success rate (approx 50-60%) is a liability. By fixing the core reliability issues identified in the results, Kalpa can package this stability as a premium API feature. Customers pay more for guaranteed uptime and success rates. This turns a weakness into a sellable product differentiator.",
+   "by": "exec-gatekeeper",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0010",
+   "at": "2026-12-23T08:43:48Z"
   }
  ]
 }

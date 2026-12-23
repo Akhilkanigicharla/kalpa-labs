@@ -1493,20 +1493,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-23T00:00:00Z",
   "source_task": "R-b1-post-20261222",
-  "updated": "2026-12-23T00:33:43Z",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "updated": "2026-12-23T00:52:44Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "gemini-3.5-flash-lite",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 2,
-   "rules": 2
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- The fix invents a date \"15 Jan 2027\" not found in any repo file (violates \"never invent dates\").\n- Claim \"No-shows reduced\" is an outcome claim; check L18 (result claims need substantiation/disclaimer) and L17 (comparative claims need dated source) – not flagged.\n- \"Facts check: match\" is incorrect because the fix contains an invented date.\n- The legal check should not propose a specific date; instead say \"add a verified pilot start date\" or mark UNVERIFIED.\n- Ensure all 5-language variants are checked for the same urgency claim (all say \"Pilot opens soon\" without date)."
+  "output": "00-hq/knowledge/L-R-b1-post-20261222.md"
  },
  {
   "id": "L-R-b5-post-20261222",
@@ -1524,6 +1524,14 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-23T00:00:00Z",
-  "source_task": "R-b5-post-20261222"
+  "source_task": "R-b5-post-20261222",
+  "updated": "2026-12-23T00:54:37Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "line 5: the quoted words \"ASCI Disclosure: This post contains affiliate link\" are not in the file reviewed; copy them exactly or drop the finding"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- line 5: the quoted words \"ASCI Disclosure: This post contains affiliate link\" are not in the file reviewed; copy them exactly or drop the finding"
  }
 ]

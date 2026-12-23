@@ -2,6 +2,13 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b1-post-20261222 · Legal check of R-b1-post-20261222 (b1): One social post draft for BotBhai (gyms, salons or
+_2026-12-23T00:52:44Z · `00-hq/knowledge/L-R-b1-post-20261222.md`_
+- 1. P0 · L7 · "Pilot opens soon" · Rule: Urgency claims must be true and dated · Fix: Replace with "Pilot opens [add verified date]" or mark UNVERIFIED
+- 2. P0 · L17 · "No-shows reduced" · Rule: Comparative claims need a dated source · Fix: Add dated pilot data source or remove the claim
+- 3. P0 · L18 · "No-shows reduced" · Rule: Outcome claims need substantiation or disclaimer · Fix: Add disclaimer "Based on pilot data; results may vary" or remove claim
+- 4. P0 · L18 · "BotBhai handles bookings on WhatsApp" · Rule: Claims must not be misleading (ASCI/CCPA §4) · Fix: Remove WhatsApp or clarify "WhatsApp coming soon; website and Telegram today"
+
 ### L-M-b8-pinveil-launch-pack-r2 · Legal check of M-b8-pinveil-launch-pack-r2 (marketing): Marketing pack for legal review: p
 _2026-12-23T00:15:55Z · `00-hq/knowledge/L-M-b8-pinveil-launch-pack-r2.md`_
 - 1. P0 · L1 · "No street address (owner's rule) and no phone." · Rule: Seller identity must include physical address and contact details · Fix: Add registered office address and phone/email to site-wide block and outreach footer

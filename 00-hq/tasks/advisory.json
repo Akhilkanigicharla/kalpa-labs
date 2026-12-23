@@ -633,7 +633,7 @@
   "playbook": "unit-economics",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-23T20:55:02Z",
+  "updated": "2026-12-23T21:23:37Z",
   "last_error": "no model answered",
   "judge_misses": 0
  },

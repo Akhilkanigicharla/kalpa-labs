@@ -1,6 +1,7 @@
 // Small shared helpers for the vault screens. Text is always set as text, never parsed as HTML.
 import { SITE_NAMES, type SiteId } from "../../lib/model";
 import { BRAND } from "../../lib/brand";
+import { markParts } from "../../lib/highlight";
 
 export type Kid = Node | string | null | undefined | false;
 export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Record<string, unknown> = {}, ...kids: Kid[]): HTMLElementTagNameMap[K] {
@@ -57,11 +58,10 @@ export function download(name: string, data: BlobPart, type: string) {
 }
 
 
+/** Marks every search word in an element's text (all of them, longest first: lib/highlight.ts). Text stays text. */
 export function markTerms(el: HTMLElement, terms: string[]): HTMLElement {
   if (!terms.length) return el;
-  const text = el.textContent ?? "";
-  const re = new RegExp(`(${terms.map((t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})`, "gi");
-  el.replaceChildren(...text.split(re).map((part, i) => (i % 2 ? h("mark", {}, part) : part)));
+  el.replaceChildren(...markParts(el.textContent ?? "", terms).map((p) => (p.mark ? h("mark", {}, p.text) : p.text)));
   return el;
 }
 

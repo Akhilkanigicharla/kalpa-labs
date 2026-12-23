@@ -8,3 +8,30 @@
 .meaning-card h2{font:600 17px var(--f-body);margin:0}
 .meaning-card p{margin:0}
 .meaning-card progress{width:100%;height:10px;accent-color:var(--accent)}
+
+/* live search: filter bar, results list as a listbox with one picked row, steady layout while typing */
+.search-view{display:grid;gap:12px}
+.search-view>*{margin:0}
+.search-view .chips:empty,.closest-host:empty,.meaning-host:empty{display:none}
+.site-bar{display:flex;flex-wrap:wrap;gap:8px}
+.site-tog{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 10px 0 12px;border-radius:999px;border:1.5px solid var(--rule);background:var(--panel);color:var(--fg);font:600 14px var(--f-body);cursor:pointer;transition:border-color .15s,background-color .15s,transform .08s}
+.site-tog:hover{border-color:var(--accent)}
+.site-tog[aria-pressed="true"]{background:color-mix(in srgb,var(--accent) 10%,var(--panel));border-color:var(--accent);color:var(--accent)}
+.site-tog .dot{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.site-tog[data-s="chatgpt"] .dot{background:#10a37f}.site-tog[data-s="claude"] .dot{background:#c96442}.site-tog[data-s="gemini"] .dot{background:#4285f4}.site-tog[data-s="deepseek"] .dot{background:#4d6bfe}.site-tog[data-s="grok"] .dot{background:#111827}.site-tog[data-s="perplexity"] .dot{background:#20808d}.site-tog[data-s="copilot"] .dot{background:#7a5af8}
+.site-tog .k{font-size:11px;padding:0 5px;margin-left:-2px;border-bottom-width:1px;opacity:.8}
+.res-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;min-height:28px}
+.res-status{margin:0;font-variant-numeric:tabular-nums}
+.res-box{min-height:120px}
+.results>li{border-radius:var(--r-m);scroll-margin:84px 0 24px}
+.results>li>.group{transition:border-color .12s,box-shadow .12s,background-color .12s}
+.results>li.sel>.group{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent);background:color-mix(in srgb,var(--accent) 3%,var(--panel))}
+.group h3{font:600 17px var(--f-body);margin:6px 0}
+.group h3 a{color:var(--fg);text-decoration:none}
+.group h3 a:hover{color:var(--accent);text-decoration:underline}
+.group mark{background:color-mix(in srgb,var(--gold) 38%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+.keyset{white-space:nowrap}
+dialog#help{width:min(560px,92vw)}
+dialog#help .keys dt{white-space:nowrap}
+@media (max-width:760px){.site-tog .k{display:none}.site-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.site-tog{flex:none}}
+@media (prefers-reduced-motion:reduce){.site-tog,.results>li>.group{transition:none}}

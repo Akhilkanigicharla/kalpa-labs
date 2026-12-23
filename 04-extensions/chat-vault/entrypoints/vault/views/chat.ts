@@ -5,7 +5,7 @@ import { chats, folders, index, isPro, reload, render, } from "../state";
 import { day, download, h, icon, main, plural, put, qInput, safely, siteBadge, STAR, toast, } from "../ui";
 import { chatToHtml, chatToJson, chatToMarkdown, mdToHtml, safeName } from "../../../lib/export";
 import { suggestTags } from "../../../lib/tags";
-import { markIn, queryWords } from "../../../lib/highlight";
+import { highlightTerms, markIn } from "../../../lib/highlight";
 import { parseQuery } from "../../../lib/search";
 import { markSeen } from "../../../lib/seen";
 import { folderOptions } from "./chats";
@@ -88,7 +88,7 @@ export async function viewChat(arg: string) {
   // Exact-message jump: open at the message, mark the searched words, and step through every match in this chat.
   const q = parseQuery(qInput.value).text;
   const matches = q ? index.matchesIn(c.id, q) : [];
-  for (const m of matches) { const el = document.getElementById(`m${m.i}`); if (el) markIn(el.querySelector(".md") ?? el, m.terms.length ? m.terms : queryWords(q)); }
+  for (const m of matches) { const el = document.getElementById(`m${m.i}`); if (el) markIn(el.querySelector(".md") ?? el, highlightTerms(m.terms, q)); }
   if (matches.length) put(matchBar(matches.map((m) => m.i), at ? Number(at) : matches[0]!.i));
   if (at) requestAnimationFrame(() => focusMsg(Number(at)));
 }
@@ -99,20 +99,24 @@ function focusMsg(i: number) {
   el.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
 }
-/** "Match 2 of 7" bar; n / N or the arrows move between matches. */
+/** "Match 2 of 7" bar; n / N, Enter / Shift+Enter or the arrows move between matches. */
 function matchBar(list: number[], start: number) {
   let k = Math.max(0, list.indexOf(start));
   const label = h("span", { "aria-live": "polite" });
   const show = () => { label.textContent = `Match ${k + 1} of ${list.length}`; focusMsg(list[k]!); };
   const step = (d: number) => { k = (k + d + list.length) % list.length; show(); };
   const bar = h("div", { class: "match-bar", role: "toolbar", "aria-label": "Matches in this chat" }, label,
+    h("span", { class: "small muted mb-keys", "aria-hidden": "true" }, h("kbd", {}, "n"), " ", h("kbd", {}, "N")),
     h("button", { class: "icon-btn", type: "button", "aria-label": "Previous match", onclick: () => step(-1) }, "↑"),
     h("button", { class: "icon-btn", type: "button", "aria-label": "Next match", onclick: () => step(1) }, "↓"),
     h("button", { class: "icon-btn", type: "button", "aria-label": "Close", onclick: () => { bar.remove(); document.removeEventListener("keydown", keys); } }, "×"));
   const keys = (e: KeyboardEvent) => {
     if (!bar.isConnected) { document.removeEventListener("keydown", keys); return; }
     if (/^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName) || (e.target as HTMLElement).isContentEditable) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || document.querySelector("dialog[open]")) return;
     if (e.key === "n") step(1); else if (e.key === "N") step(-1);
+    // Enter steps too, unless it is meant for a link, a button or a menu that has the focus
+    else if (e.key === "Enter" && !(e.target as HTMLElement).closest("a,button,summary,[role=menuitem],[tabindex]:not(main)")) { e.preventDefault(); step(e.shiftKey ? -1 : 1); }
   };
   document.addEventListener("keydown", keys);
   label.textContent = `Match ${k + 1} of ${list.length}`;

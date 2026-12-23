@@ -1,0 +1,566 @@
+{
+ "00-hq/agents/autoresearch.py": {
+  "lines": 325,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/agents/runner.py": {
+  "lines": 603,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/autoship/autoship.py": {
+  "lines": 933,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/brain/brain.py": {
+  "lines": 1136,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/brain/test_brain.py": {
+  "lines": 478,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/launch/check.py": {
+  "lines": 315,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/leads/kalpa_leads.py": {
+  "lines": 308,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/marketing/autopilot/autopilot.py": {
+  "lines": 1132,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/marketing/autopilot/test_autopilot.py": {
+  "lines": 634,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/marketing/swarm/swarm.py": {
+  "lines": 842,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/marketing/swarm/test_swarm.py": {
+  "lines": 630,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/app.js": {
+  "lines": 638,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/netlify/functions/_apps/pay-core.mjs": {
+  "lines": 660,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/netlify/functions/_kits/pay-core.mjs": {
+  "lines": 345,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/netlify/functions/_pinveil/dash.mjs": {
+  "lines": 320,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/netlify/functions/_tlb/core.mjs": {
+  "lines": 308,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/site.js": {
+  "lines": 381,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/tab-lifeboat/i18n-langs.js": {
+  "lines": 423,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/test_headers.py": {
+  "lines": 349,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/tests/kit-delivery.test.mjs": {
+  "lines": 325,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/tests/kit-pay.test.mjs": {
+  "lines": 532,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/tests/pinveil-v2-api.test.mjs": {
+  "lines": 404,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/tests/pinveil-v2-dash.test.mjs": {
+  "lines": 301,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/site/tests/tlb.test.mjs": {
+  "lines": 369,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/tools/ceo_autopilot.py": {
+  "lines": 466,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/tools/eng_check.py": {
+  "lines": 679,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/tools/test_eng_check.py": {
+  "lines": 361,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/tools/worlds_health.py": {
+  "lines": 446,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "01-botbhai/botbhai/core/engine.js": {
+  "lines": 943,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "01-botbhai/botbhai/core/functions/hardening.test.js": {
+  "lines": 394,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "01-botbhai/botbhai/setups/realestate/bot.config.js": {
+  "lines": 314,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "01-botbhai/botbhai/social/captions.py": {
+  "lines": 309,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "01-botbhai/botbhai/social/sfx.py": {
+  "lines": 330,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "01-botbhai/botbhai/tools/addon_pages.py": {
+  "lines": 362,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "01-botbhai/botbhai/web/page.js": {
+  "lines": 303,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "02-jobcard/apps/bhasha-kids/app.js": {
+  "lines": 455,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "02-jobcard/apps/photo-studio/app.js": {
+  "lines": 370,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "02-jobcard/bot/functions/jobcard.js": {
+  "lines": 321,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/engine/kit_engine.py": {
+  "lines": 596,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/engine/tests/test_tgtet_guide.py": {
+  "lines": 499,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/engine/tests/test_tsdscsgt_memory.py": {
+  "lines": 606,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/exam-kits/build.py": {
+  "lines": 447,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/job-alerts/alerts.py": {
+  "lines": 479,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/job-ready/jobready.py": {
+  "lines": 308,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/manual/build.py": {
+  "lines": 499,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/shop/build_shop.py": {
+  "lines": 591,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/shop/test_shop.py": {
+  "lines": 344,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/tracker-app/build.py": {
+  "lines": 449,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/tracker-app/tests/core.test.js": {
+  "lines": 727,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/tracker-app/tests/test_app.py": {
+  "lines": 1344,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/tracker-app/web/app.js": {
+  "lines": 1109,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "03-kits/tracker-app/web/core.js": {
+  "lines": 561,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/design/directions/render.mjs": {
+  "lines": 317,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/entrypoints/background.ts": {
+  "lines": 1230,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/entrypoints/options/main.ts": {
+  "lines": 729,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/entrypoints/popup/main.ts": {
+  "lines": 314,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/lib/locales/de.ts": {
+  "lines": 431,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/lib/locales/es.ts": {
+  "lines": 431,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/lib/locales/fr.ts": {
+  "lines": 431,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/lib/locales/hi.ts": {
+  "lines": 431,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/lib/locales/id.ts": {
+  "lines": 849,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/lib/locales/pt.ts": {
+  "lines": 431,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/lib/locales/ro.ts": {
+  "lines": 705,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/lib/locales/ru.ts": {
+  "lines": 315,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "04-extensions/src/lib/locales/tr.ts": {
+  "lines": 321,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "05-deals/site/src/bot/channel.py": {
+  "lines": 541,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "05-deals/site/src/bot/picker.py": {
+  "lines": 321,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "05-deals/site/src/bot/post.py": {
+  "lines": 338,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "05-deals/site/src/bot/test_channel.py": {
+  "lines": 437,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "05-deals/site/src/bot/test_picker.py": {
+  "lines": 312,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "05-deals/site/src/lib/calcs.ts": {
+  "lines": 348,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "06-finops/consulting/p1_cost_audit/audit.py": {
+  "lines": 381,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "06-finops/consulting/p1_cost_audit/savings_share.py": {
+  "lines": 327,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/cloud/kalpa_mlfeed.py": {
+  "lines": 332,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/cloud/setup_mt5_free_cloud.sh": {
+  "lines": 386,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/kalpa_gr_style/KalpaGRStyle.mq5": {
+  "lines": 311,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/mql5/Guards/CCircuitBreaker.mqh": {
+  "lines": 319,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/mql5/Guards/CGuardCoordinator.mqh": {
+  "lines": 794,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/mql5/Guards/CNewsGuard.mqh": {
+  "lines": 357,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/mql5/Guards/CPropFirmGuard.mqh": {
+  "lines": 346,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/mql5/Guards/CSpreadGuard.mqh": {
+  "lines": 478,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/mql5/Guards/CSystemHealthCheck.mqh": {
+  "lines": 453,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/mql5/Guards/GuardTypes.mqh": {
+  "lines": 645,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Core/CConfig.mqh": {
+  "lines": 504,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Core/CDailyStats.mqh": {
+  "lines": 534,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Core/CLogger.mqh": {
+  "lines": 345,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Core/CPersistence.mqh": {
+  "lines": 359,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/EA_XAUUSD.mq5": {
+  "lines": 1032,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Execution/CEntryEngine.mqh": {
+  "lines": 328,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Execution/CMixEngine.mqh": {
+  "lines": 1792,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Guards/CCircuitBreaker.mqh": {
+  "lines": 319,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Guards/CGuardCoordinator.mqh": {
+  "lines": 958,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Guards/CNewsGuard.mqh": {
+  "lines": 358,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Guards/CPropFirmGuard.mqh": {
+  "lines": 350,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Guards/CSpreadGuard.mqh": {
+  "lines": 477,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Guards/CSystemHealthCheck.mqh": {
+  "lines": 467,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Guards/GuardTypes.mqh": {
+  "lines": 646,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Include/Defines.mqh": {
+  "lines": 672,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Intelligence/CIntelligenceCoordinator.mqh": {
+  "lines": 1020,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Intelligence/CLiquidityEngine.mqh": {
+  "lines": 1281,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Intelligence/CMSNREngine.mqh": {
+  "lines": 520,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Intelligence/CRegimeEngine.mqh": {
+  "lines": 770,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Intelligence/CRegimePersistenceModel.mqh": {
+  "lines": 689,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Intelligence/CStructureEngine.mqh": {
+  "lines": 1083,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Intelligence/CTrendEngine.mqh": {
+  "lines": 540,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Intelligence/CVolatilityEngine.mqh": {
+  "lines": 729,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Intelligence/IntelligenceTypes.mqh": {
+  "lines": 608,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/EA_XAUUSD/Scoring/CTradeScorer.mqh": {
+  "lines": 371,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/ea/phase5/ICT_RR_HYBRID_5ERS.mq5": {
+  "lines": 407,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/a249_playlist.py": {
+  "lines": 381,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/a273_multi_strategy.py": {
+  "lines": 329,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/best_bots_ideas.py": {
+  "lines": 424,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/book_ideas.py": {
+  "lines": 598,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/drive_bots_standalone.py": {
+  "lines": 960,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/ea_design_gold.py": {
+  "lines": 457,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/ea_mix_backtest.py": {
+  "lines": 352,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/gold_ema9_msnr.py": {
+  "lines": 381,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/reel_patterns_ob.py": {
+  "lines": 342,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/scalp14.py": {
+  "lines": 302,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/scalp15.py": {
+  "lines": 322,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/tf_ladder.py": {
+  "lines": 337,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/validation/quant_validate.py": {
+  "lines": 383,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/research/winner_anatomy.py": {
+  "lines": 637,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/src/index_membership.py": {
+  "lines": 386,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/src/intraday.py": {
+  "lines": 311,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/src/livetrade/broker.py": {
+  "lines": 605,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/src/livetrade/runner.py": {
+  "lines": 526,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/src/msnr.py": {
+  "lines": 412,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/src/quant_brain.py": {
+  "lines": 419,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/src/tournament.py": {
+  "lines": 438,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/tests/test_ea_the5ers_rules.py": {
+  "lines": 363,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "07-trading/tests/test_livetrade.py": {
+  "lines": 445,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "08-microapps/chart-story/skill/chart-story/scripts/chartstory/scenes.py": {
+  "lines": 482,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "08-microapps/map-story/service/worker.py": {
+  "lines": 512,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "08-microapps/map-story/skill/map-story/scripts/mapstory/scene.py": {
+  "lines": 709,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "08-microapps/map-story/tests/test_service.py": {
+  "lines": 361,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "08-microapps/pinveil/packages/js/src/pad.js": {
+  "lines": 396,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "08-microapps/pinveil/security/attacks/api-attacks.mjs": {
+  "lines": 328,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "08-microapps/pinveil/src/dash.js": {
+  "lines": 611,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "08-microapps/pinveil/test/e2e.browser.js": {
+  "lines": 347,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "08-microapps/pinveil/test/site.test.js": {
+  "lines": 338,
+  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ }
+}

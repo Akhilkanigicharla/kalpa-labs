@@ -338,6 +338,27 @@
     ]
    },
    "started": "2026-12-23T08:14:42Z"
+  },
+  {
+   "id": "AR004",
+   "agent": "Mudra",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never state a price unless it is explicitly found in the provided repo files; otherwise, mark it as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "R-advisory-pricing-20261221": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T08:28:04Z"
   }
  ],
  "log": [
@@ -399,6 +420,15 @@
    "line": "You must generate all requested items completely, verifying the exact count before finishing; never truncate or provide partial lists.",
    "baseline_rate": 0.0,
    "baseline_n": 4
+  },
+  {
+   "at": "2026-12-23T08:28:04Z",
+   "event": "started",
+   "id": "AR004",
+   "agent": "Mudra",
+   "line": "Never state a price unless it is explicitly found in the provided repo files; otherwise, mark it as UNVERIFIED.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
   }
  ],
  "floor_since": {}

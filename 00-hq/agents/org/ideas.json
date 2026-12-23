@@ -95,6 +95,38 @@
    "rice": 0.0,
    "id": "IDEA0006",
    "at": "2026-12-23T08:14:47Z"
+  },
+  {
+   "title": "Implement Mandatory Owner Registry for All Assets",
+   "kind": "process",
+   "why": "The 'Owner registry keeper' role has 0 tasks and 0 good outcomes, indicating a critical gap in asset ownership. Without clear ownership, support is slow and reliability suffers. Establishing this registry ensures every API, app, and extension has a designated maintainer, directly improving professional standards and reducing lost sales due to unaddressed bugs.",
+   "by": "exec-gatekeeper",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0007",
+   "at": "2026-12-23T08:28:07Z"
+  },
+  {
+   "title": "Standardize Technical Program Management for API Releases",
+   "kind": "process",
+   "why": "The Technical Program Manager role shows low throughput (1 good out of 3 tasks). Standardizing the release process for APIs and apps will improve the 'reliability' metric. A consistent, documented release pipeline reduces the risk of broken updates, which is a primary cause of churn for small apps and extensions sold worldwide.",
+   "by": "exec-gatekeeper",
+   "reach": 0.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0008",
+   "at": "2026-12-23T08:28:07Z"
   }
  ]
 }

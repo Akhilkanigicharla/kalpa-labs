@@ -633,9 +633,18 @@
   "playbook": "unit-economics",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-23T21:57:05Z",
-  "last_error": "no model answered",
-  "judge_misses": 0
+  "updated": "2026-12-23T22:23:15Z",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
+   "add 'Sources:' with the repo files (in `backticks`) your numbers came from",
+   "maths: \" 970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- add 'Sources:' with the repo files (in `backticks`) your numbers came from\n- maths: \" 970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4",
+  "draft_prev": "**Per product**\n\n| Product | Price (₹) | Primary channel fee* | Net per sale (₹) |\n|---|---|---|---|\n| Exam‑kit – single | 199 | Razorpay 2 % + GST (effective 2.36 %) | 194.30 |\n| Exam‑kit – bundle (6 kits) | 499 | Razorpay 2 % + GST (effective 2.36 %) | 487.22 |\n| Exam‑kit – institute (30 copies) | 2 970 | Razorpay 2 % + GST (effective 2.36 %) | 2 899.91 (≈ 96.66 per copy) |\n\n\\*Fee taken from **03‑kits/docs/go-to-market-2026-12-04.md** – “Standard domestic **2 % + GST** (2.36 % effective)”.\n\n**Maths**\n\n*Single kit*  \n- 199 × 2 % = 3.98 → fee‑base  \n- 3.98 × 18 % = 0.7164 → GST on fee  \n- 3.98 + 0.7164 = 4.6964 → total fee  \n- 199 − 4.6964 = **194.30** (net)\n\n*Bundle*  \n- 499 × 2 % = 9.98  \n- 9.98 × 18 % = 1.7964  \n- 9.98 + 1.7964 = 11.7764  \n- 499 − 11.7764 = **487.22** (net)\n\n*Institute (30 copies)*  \n- 2 970 × 2 % = 59.40  \n- 59.40 × 18 % = 10.692  \n- 59.40 + 10.692 = 70.092  \n- 2 970 − 70.092 = **2 899.91** (net)  \n- 2 899.91 ÷ 30 = **96.66** (net per copy)\n\n**Monthly costs**\n\n| Cost item | Amount (₹) | Source / note |\n|---|---|---|\n| Domain & hosting | UNVERIFIED | No cost file found |\n| Paid tools (e.g., design, analytics) | UNVERIFIED | No cost file found |\n| Payment‑gateway KYC fee (Razorpay) | UNVERIFIED (₹199 + GST) | Mentioned in go‑to‑market file as “one‑time ₹199 KYC fee (PLAN.md) – unverified today” |\n| Other overhead (staff, office) | UNVERIFIED | Not in provided repo |\n\n**Break‑even (sales / month)**  \n\n*Formula: monthly cost ÷ net per sale*  \n\n- Single‑kit break‑even = (monthly cost) ÷ 194.30  \n- Bundle break‑even = (monthly cost) ÷ 487.22  \n- Institute‑copy break‑even = (monthly cost) ÷ 96.66  \n\nBecause **monthly cost** is UNVERIFIED, the exact break‑even numbers cannot be computed.\n\n**Money received so far**\n\n- Sum of `00‑hq/revenue/received.csv` = **UNVERIFIED** (file not examined).\n\n**Verdict**\n\n**INSUFFICIENT DATA –** monthly operating costs and actual revenue received are not available in the supplied files, so a reliable break‑even analysis cannot be completed.  \n\n*Recommendation (subject to data):* once the missing cost figures and real sales totals are supplied, compute the break‑even sales using the net‑per‑sale values above and confirm Razorpay as the primary checkout (its 2 % + GST fee yields the highest net margin).\n\n**Missing data**\n\n- Detailed monthly cost breakdown (domain, hosting, paid tools, any KYC fee).  \n- Verified total revenue to date from `received.csv`.  \n\n**Sources**\n\n- `03‑kits/docs/go-to-market-2026-12-04.md` (payment‑gateway fee details).  \n- `00‑hq/revenue/received.csv` (revenue records – not inspected).",
+  "best_rank": -3
  },
  {
   "id": "D-C87",
@@ -652,12 +661,19 @@
    "01-botbhai/research/deep-scan-v2-growth.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "C87",
-  "updated": "2026-12-23T20:26:03Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-23T22:25:59Z",
+  "model": "@cf/zai-org/glm-4.7-flash",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C87.md"
  },
  {
   "id": "D-C85",

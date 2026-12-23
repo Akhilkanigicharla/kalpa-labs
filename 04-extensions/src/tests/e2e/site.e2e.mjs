@@ -36,7 +36,8 @@ try {
       const tag = `${page} ${width}px ${scheme}`;
       check(r.sw <= r.vw, `${tag}: no sideways scroll (${r.sw}/${r.vw})`);
       check(!r.small, `${tag}: tap targets ≥ 44 px`);
-      check(scheme === "light" ? r.bg === "rgb(242, 238, 227)" : r.bg !== "rgb(242, 238, 227)", `${tag}: ${scheme} background`);
+      // the shared Kalpa UI palette (00-hq/design/kui, 23 Dec 2026): #FAFAF8 in light, a near-black in dark (was the old parchment #F2EEE3)
+      check(scheme === "light" ? r.bg === "rgb(250, 250, 248)" : r.bg !== "rgb(250, 250, 248)", `${tag}: ${scheme} background`);
       for (const h of r.links) check(fs.existsSync(path.join(dist, h)), `${tag}: link ${h} exists`);
       if (width === 390 || page === "index") await pg.screenshot({ path: path.join(out, `${page}-${width}-${scheme}.png`), fullPage: true });
     }

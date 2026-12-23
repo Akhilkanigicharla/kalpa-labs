@@ -99,6 +99,7 @@
     row.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       x0 = e.clientX; y0 = e.clientY; dx = 0; horiz = false;
+      try { row.setPointerCapture(e.pointerId); } catch { /* older browsers: the row still gets its own moves */ }
     }, { passive: true });
     row.addEventListener('pointermove', (e) => {
       if (x0 === null) return;

@@ -62,6 +62,7 @@
 .kl-i-list{margin:0;padding:0}
 .kl-i-swipe{position:relative;display:grid;overflow:hidden;border-radius:var(--r-m);background:var(--bad);list-style:none}
 .kl-i-swipe+.kl-i-swipe{margin-top:8px}
+.kl-i-swipe[hidden]{display:none}
 .kl-i-swipe>.kl-i-row{grid-area:1/1;position:relative;z-index:1;min-height:56px;display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);transform:translateX(var(--kl-i-x,0px));transition:transform var(--kl-i-mid) var(--kl-i-ease);touch-action:pan-y}
 .kl-i-swipe.is-dragging>.kl-i-row{transition:none}
 .kl-i-swipe>.kl-i-del{grid-area:1/1;justify-self:end;min-width:88px;min-height:44px;border:0;background:transparent;color:var(--accent-fg);font:600 16px var(--f-body);cursor:pointer}

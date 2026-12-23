@@ -24,7 +24,7 @@ shows a first-published date). This is a legal and naming decision, so it is Akh
 2. Rename before more listings (store name change needs a new package upload), or
 3. Ask the legal thread to check prior use and trademarks first, then pick 1 or 2.
 
-All four Tab Lifeboat packs are complete and stay **on hold until he picks**. No pack picks for him.
+**Decided 23 Dec: Akhil keeps the name** (option 1). All four Tab Lifeboat packs are ready for his tap; list as "Tab Lifeboat by Kalpa Labs" where a directory allows it.
 
 ## Ranking (fit + data)
 
@@ -42,10 +42,10 @@ Only ranks were readable; no visit counts are claimed.
 
 | Directory | Product | Cost | Account needed (whose) | Minutes to submit | Status | File |
 |---|---|---|---|---|---|---|
-| Microsoft Edge Add-ons | Tab Lifeboat | Free ("no registration fee") | Yes: Partner Center with Akhil's personal Microsoft account, Individual type | ~30 + up to 7 business days review | ready, waiting for Akhil's tap (on hold: name decision) | `edge-addons-tab-lifeboat.md` |
-| AlternativeTo | Tab Lifeboat | Free (paid priority optional, not used) | Yes: Akhil's AlternativeTo account, verified email | ~10 | ready, waiting for Akhil's tap (on hold: name decision) | `alternativeto-tab-lifeboat.md` |
-| Product Hunt | Tab Lifeboat | Free ("Launching costs nothing") | Yes: Akhil's personal account; new accounts wait 7 days or subscribe to the newsletter | ~30 + launch day replies | ready, waiting for Akhil's tap (on hold: name decision; launch day needs him) | `producthunt-tab-lifeboat.md` |
-| SaaSHub | Tab Lifeboat | Free (own footer + 2 secondary sources) | Yes: Akhil's SaaSHub account | ~10 | ready, waiting for Akhil's tap (on hold: name decision) | `saashub-tab-lifeboat.md` |
+| Microsoft Edge Add-ons | Tab Lifeboat | Free ("no registration fee") | Yes: Partner Center with Akhil's personal Microsoft account, Individual type | ~30 + up to 7 business days review | ready, waiting for Akhil's tap | `edge-addons-tab-lifeboat.md` |
+| AlternativeTo | Tab Lifeboat | Free (paid priority optional, not used) | Yes: Akhil's AlternativeTo account, verified email | ~10 | ready, waiting for Akhil's tap | `alternativeto-tab-lifeboat.md` |
+| Product Hunt | Tab Lifeboat | Free ("Launching costs nothing") | Yes: Akhil's personal account; new accounts wait 7 days or subscribe to the newsletter | ~30 + launch day replies | ready, waiting for Akhil's tap (launch day needs him) | `producthunt-tab-lifeboat.md` |
+| SaaSHub | Tab Lifeboat | Free (own footer + 2 secondary sources) | Yes: Akhil's SaaSHub account | ~10 | ready, waiting for Akhil's tap | `saashub-tab-lifeboat.md` |
 
 ## Checked and not fitting (no pack made)
 
@@ -55,7 +55,7 @@ Only ranks were readable; no visit counts are claimed.
 | AlternativeTo | Exam notes, study tracker | FAQ: "Apps must not be limited to a single country or city"; they cover Telangana and Indian exams. |
 | Product Hunt / SaaSHub | Exam notes, study tracker | Audience is global tech buyers, not Indian exam aspirants; no data that aspirants look there. |
 | Exam-prep lists | Exam notes, study tracker | No exam-prep directory with a public submission route was found today. The biggest GATE CS list on GitHub (baquer/GATE-and-CSE-Resources-for-Students, 2,174 stars) has no contribution guidelines and was last updated Feb 2024; a newer one (manishtiwari2/GATE-CSE-2027-Resource-Hub, 16 stars) could not be read (fetch limit). GATE Overflow and Reddit need a public post from Akhil's account, which he declined. Exam reach stays with Google/Bing search, Telegram and the outreach drafts in `../../outreach/2026-12-23/`. |
-| Firefox Add-ons | Tab Lifeboat | Free, but nexware's "Tab Lifeboat" is already listed there; same name decision first. |
+| Firefox Add-ons | Tab Lifeboat | Free, but nexware's "Tab Lifeboat" is already listed there, so ours could be merged or rejected as a duplicate; name kept (23 Dec), try only after the Chrome and Edge listings. |
 | Badge-for-link launch sites (TinyLaunch, Fazier, DailyPings, ScrollLaunch, Better Launch) | Tab Lifeboat | Open CEO decision C111 (default: skip badge sites), from `04-extensions/store/launch-sites.md`. |
 
 ## Other finding (not a directory, but it breaks a standing rule)

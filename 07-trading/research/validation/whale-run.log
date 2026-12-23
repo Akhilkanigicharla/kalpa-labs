@@ -1,5 +1,4 @@
 event file missing: payrolls by rule only
-GLD: no header line found; first lines: ['%PDF-1.5', '%', '2 0 obj']
 COT 1072 2006-06-17 23:00:00 2026-12-20 23:00:00 GLD False
 ACCOUNT v1.9 | 2017 to Dec 2026 (out of sample) {'trades': 11712, 'trades_per_day': 4.52, 'win': 0.249, 'usd': 13923.0, 'pf': 1.18, 'pf_stress': 1.12, 'usd_stress': 9498.0, 'max_dd': 2987.0, 'max_dd_pct': 25.1}
 ACCOUNT v1.9 | 2017-2020 {'trades': 4841, 'trades_per_day': 4.64, 'win': 0.259, 'usd': 4333.0, 'pf': 1.14, 'pf_stress': 1.06, 'usd_stress': 1918.0, 'max_dd': 2987.0, 'max_dd_pct': 25.1}

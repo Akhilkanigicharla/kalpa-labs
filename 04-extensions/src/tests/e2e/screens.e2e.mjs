@@ -127,6 +127,7 @@ try {
   await ctx.route("https://eu.i.posthog.com/**", async (route) => { posted.push(route.request().postData() || ""); await route.fulfill({ status: 200, body: '{"status":"Ok"}', contentType: "application/json" }); });
   const st5 = await msg({ type: "status" });
   check(st5.planKind === "trial" && st5.trialEnds - Date.now() > 13 * 864e5, `Pro trial is on after install (${st5.planKind}, ${Math.round((st5.trialEnds - Date.now()) / 864e5)} days)`);
+  await sw.evaluate(() => chrome.storage.local.set({ installedAt: Date.now() - 5 * 864e5 }));   // v2.7: asks wait 3 days
   await pg.goto(`chrome-extension://${id}/popup.html`); await pg.waitForSelector("#list:not([aria-busy]) li"); await pg.waitForTimeout(400);
   check(await pg.locator("#insights").isVisible() && /Pro trial · 1[34] days left/.test((await pg.textContent("#trial")) || ""), "popup asks about insights once and shows the trial");
   for (const scheme of ["light", "dark"]) { await pg.emulateMedia({ colorScheme: scheme }); await pg.waitForTimeout(150); await pg.screenshot({ path: path.join(out, `popup-ask-${scheme}.png`), fullPage: true }); }
@@ -159,8 +160,8 @@ try {
   // settings: trial text, prices, insights box ticked
   await pg.setViewportSize({ width: 390, height: 900 }); await pg.goto(`chrome-extension://${id}/options.html#pro`); await pg.waitForTimeout(700);
   check(/trial is on: 1[34] days left/.test((await pg.textContent("#trial-state")) || "") && (await pg.locator(".amt").count()) === 3 && await pg.isChecked("#insights-on"), "settings show the trial, three prices and the insights box ticked");
-  await pg.click("button.buy[data-bill=week]"); await pg.waitForTimeout(800);
-  check(/Checkout opens/.test((await pg.textContent("#buy-msg")) || ""), "Choose weekly explains checkout opens next update");
+  await pg.click("button.buy[data-bill=year]"); await pg.waitForTimeout(800);
+  check(/Checkout opens/.test((await pg.textContent("#buy-msg")) || ""), "Choose yearly explains checkout opens next update");
   await pg.locator("#pro").screenshot({ path: path.join(out, "options-pro-light.png") });
   await pg.uncheck("#insights-on"); await pg.waitForTimeout(400);
   const off = await pg.evaluate(() => chrome.storage.local.get(["insights", "tq"]));

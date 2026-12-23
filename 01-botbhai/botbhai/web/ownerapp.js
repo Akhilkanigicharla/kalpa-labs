@@ -102,7 +102,7 @@
       });
   }
 
-  var CSS = ".oa-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}" +
+  var CSS = ".oa-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0 0}.oa-bar:empty{display:none}" +
     ".oa-btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--fg);font:inherit;font-size:15px;cursor:pointer}" +
     ".oa-btn.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent)}.oa-btn:disabled{opacity:.6}" +
     ".oa-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.oa-hint{margin:0;font-size:14px;color:var(--muted);flex-basis:100%}" +
@@ -112,8 +112,9 @@
     "html:lang(te) :is(h2,h3,.eyebrow,.kpi span,.pill,.chip,.tab,.count,[data-te]){font-family:\"Anek Telugu\",\"Anek Latin\",ui-sans-serif,system-ui,sans-serif}"; // tracked caps split Telugu letters
   function mount() {
     var st = document.createElement("style"); st.textContent = CSS; document.head.appendChild(st);
-    var head = document.querySelector("header.hero");
+    var head = document.querySelector("header.topbar, header.hero");
     if (head) head.insertAdjacentElement("afterend", bar); else document.body.prepend(bar);
+    var slot = document.getElementById("oa-slot"); if (slot) slot.appendChild(langBtn); // 18 Dec 2026: language is a small control in the top bar
     document.body.prepend(offline);
     apply(); probe();
     if (ready) ready.then(pushUi).catch(function () {});

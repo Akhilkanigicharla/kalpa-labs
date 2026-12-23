@@ -98,14 +98,20 @@ The other ADOPT items (public-apis, emilkowalski/skills, PostHog MCP once PostHo
 | 56 | emilkowalski/skills | see #33 | 46,992 | MIT | 2026-10-11 | Design/animation skills (Markdown) | **ADOPT** | (a) | ₹0 | Pixel, Plug | `npx skills add emilkowalski/skills -g` |
 | 57 | Leonxlnx/taste-skill | see #33 | 98,405 | MIT | 2026-10-14 | Art-direction skill (runs Node + Chrome, fetches images) | **TRY LATER** | (a) | ₹0 | Lens. May fight Kalpavruksha rules | — |
 | 58 | openshorts-plugin | https://github.com/mutonby/openshorts-plugin | 0 | MIT | 2026-10-17 | Claude plugin for hosted OpenShorts MCP | **SKIP (for now)** | (a) hosted | Hosted service pricing unknown | Created today; wait | — |
+| 59 | Firecrawl (reel 23 Dec 2026) | https://github.com/firecrawl/firecrawl (engine) · MCP https://github.com/firecrawl/firecrawl-mcp-server | 223,202 (MCP 8,129) | **AGPL-3.0** engine · MIT MCP | 2026-12-22 | Web scrape/search/branding API + MCP | **ADOPT (hosted, in use)** | (a) Claude connector | ₹0: 1,000 credits a month, no card (firecrawl.dev/pricing, 22 Dec 2026) | Research for every world, competitor teardowns (`branding` output) · Scout, Pixel, Lens | Already connected; when credits run out use Scrapling (#1). Never copy the AGPL engine into a sold product |
+| 60 | Composio (reel 23 Dec 2026) | https://github.com/ComposioHQ/composio | 31,722 | MIT | 2026-12-23 | Hosted tool/app-connection hub + MCP | **SKIP** | (a)/(b) hosted | Free Hobby plan, 100k tool calls a month (composio.dev/pricing) | None: n8n on Oracle + Claude connectors do this | Holds every linked app's tokens; May 2026 breach (5,001 GitHub connections leaked, per Composio's own write-up). See `00-hq/research/reel-claude-connectors-5-2026-12-23.md` |
 
-Rows 1–54 are the names you sent. Rows 55–58 are related entries found while resolving them. Playwright is also used in CI through `@playwright/test`, which is the same project as #40.
+Rows 1–54 are the names you sent. Rows 55–58 are related entries found while resolving them. Rows 59–60 came from the 23 Dec 2026 reel. Playwright is also used in CI through `@playwright/test`, which is the same project as #40.
 
 Count over rows 1–54: ADOPT 13 (Scrapling, Presenton, HyperFrames, PostHog, Rea, Find Skills, Cloudflare audit, Grill Me, Playwright MCP, PostHog MCP, public-apis, claude-code-setup, Expo), plus the split #33 (emilkowalski/skills ADOPT); TRY LATER 17; SKIP 19; unresolved 4.
 
 ---
 
 ## 3. Vetting notes and red flags (per tool)
+
+**Rechecked 23 Dec 2026 (reel "5 Claude connectors"):** Playwright MCP (#40) now 0.0.88 on npm (we pin 0.0.83; fine). Perplexity MCP (#41) still paid only (Search API $5 per 1,000 requests, no free tier on Perplexity's pricing page). PostHog (#16/#42) free plan 1M events a month, MCP free. New rows 59 (Firecrawl, ADOPT, already connected) and 60 (Composio, SKIP). Details: `00-hq/research/reel-claude-connectors-5-2026-12-23.md`.
+
+**Rechecked 19 Dec 2026 (reel A510):** Impeccable (#34) now asks before telemetry and `DO_NOT_TRACK=1` turns it off; its detector is proposed for ui-audit.yml (waits on Akhil). taste-skill (#33/#57) stays TRY LATER. Playwright MCP (#40) unchanged. New: Vercel Web Interface Guidelines (adopted as a skill) and the DESIGN.md format (our own file). See `00-hq/research/reel-design-plugins-2026-12-19.md`.
 
 These are the findings behind each verdict. Each claim is the project's own README unless said otherwise.
 

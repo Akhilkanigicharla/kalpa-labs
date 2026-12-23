@@ -59,7 +59,9 @@
    "channels": [
     "instagram",
     "facebook",
-    "threads"
+    "threads",
+    "mastodon",
+    "discord"
    ],
    "rotate": [
     "b1",
@@ -115,7 +117,8 @@
    "time": "19:00",
    "channels": [
     "bluesky",
-    "threads"
+    "threads",
+    "mastodon"
    ],
    "rotate": [
     "b4",
@@ -143,6 +146,20 @@
      "Test a QR code from 1 metre before printing"
     ]
    }
+  },
+  {
+   "id": "campaign",
+   "days": "daily",
+   "time": "19:30",
+   "channels": [
+    "telegram",
+    "instagram",
+    "facebook",
+    "threads",
+    "bluesky"
+   ],
+   "source": "outbox",
+   "_note": "one legal-cleared post a day from the marketing swarm (00-hq/knowledge/marketing/outbox.json)"
   }
  ]
 }

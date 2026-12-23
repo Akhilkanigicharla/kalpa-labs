@@ -27,19 +27,22 @@ let leads = (store.get("bf_leads", null) || SAMPLE.slice()).filter((l) => B.NICH
 let convos = store.get("bf_convos", {});
 let niche = store.get("bf_niche", "salon"); if (!B.NICHES[niche]) niche = Object.keys(B.NICHES)[0];
 let state = B.newState();
-let visitor = "v" + Math.random().toString(36).slice(2, 10);
+// Row 136 (18 Dec 2026 pen-test reel): the visitor id keys this chat's session and bookings on the server, so it comes
+// from the browser's crypto, not Math.random (whose next values can be worked out from earlier ones).
+const newVisitor = () => "v" + (crypto.randomUUID ? crypto.randomUUID() : Array.from(crypto.getRandomValues(new Uint8Array(16)), (b) => b.toString(16).padStart(2, "0")).join(""));
+let visitor = newVisitor();
 let speak = false;
 let lang = store.get("bf_lang", "en-IN");
 
 // ---- niche switcher
 const nicheBox = $("#niches"), fN = $("#f-niche");
 Object.values(B.NICHES).forEach((n) => {
-  const b = document.createElement("button"); b.className = "niche"; b.dataset.id = n.id; b.textContent = `${n.emoji} ${n.label}`;
+  const b = document.createElement("button"); b.className = "niche"; b.dataset.id = n.id; b.textContent = n.label;  // 18 Dec 2026 pro pass: no emoji as icons
   b.onclick = () => setNiche(n.id); nicheBox.appendChild(b);
   const o = document.createElement("option"); o.value = n.id; o.textContent = n.label; fN.appendChild(o);
 });
 function setNiche(id) {
-  niche = id; store.set("bf_niche", id); state = B.newState(); visitor = "v" + Math.random().toString(36).slice(2, 10);
+  niche = id; store.set("bf_niche", id); state = B.newState(); visitor = newVisitor();
   const n = B.NICHES[id];
   nicheBox.querySelectorAll(".niche").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
   $("#avatar").textContent = n.business.split(/\s+/).filter((w) => /^\p{L}/u.test(w)).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -54,7 +57,11 @@ const CARD_SETS = { salon: ["booking_confirmed", "day_before", "two_hours", "aft
 const CARD_WHEN = { booking_confirmed: "Right after booking", day_before: "Day before", two_hours: "2 hours before", after_visit: "Day after the visit", winback: "Lapsed customer", festival: "Festival week", renew_7: "7 days before renewal / fee", daily_question: "Daily 7 AM question" };
 function renderCards() {
   const g = document.getElementById("cardgrid"); if (!g) return;
-  g.innerHTML = (CARD_SETS[niche] || []).map((k) => `<figure><img loading="lazy" src="cards/demo/${niche}-${k}.png" alt="${esc(CARD_WHEN[k])} card"><figcaption>${esc(CARD_WHEN[k])}</figcaption></figure>`).join("");
+  g.innerHTML = (CARD_SETS[niche] || []).map((k) => `<figure><img loading="lazy" src="cards/demo/${niche}-${k}.png" alt="${esc(CARD_WHEN[k])} card" class="kl-m-skel kl-m-organic"><figcaption>${esc(CARD_WHEN[k])}</figcaption></figure>`).join("");
+  g.querySelectorAll("img").forEach((i) => { // loading shapes until each card picture arrives (MOTION-20 #15)
+    const ok = () => i.classList.remove("kl-m-skel", "kl-m-organic");
+    if (i.complete && i.naturalWidth) ok(); else { i.addEventListener("load", ok, { once: true, passive: true }); i.addEventListener("error", ok, { once: true, passive: true }); }
+  });
 }
 
 // ---- chat rendering
@@ -82,7 +89,7 @@ function bubble(dir, text, options) {
 }
 function typing(on) {
   const m = $("#msgs"); m.querySelectorAll(".typing").forEach((t) => t.remove());
-  if (on) { const t = document.createElement("div"); t.className = "typing"; t.setAttribute("aria-label", "typing"); t.innerHTML = "<i></i><i></i><i></i>"; m.appendChild(t); m.scrollTop = m.scrollHeight; }
+  if (on) { const t = document.createElement("div"); t.className = "typing"; t.setAttribute("aria-label", "Thinking"); t.innerHTML = "<i></i><i></i><i></i><span class=\"kl-m-shimmer-text\" aria-hidden=\"true\">Thinking…</span>"; m.appendChild(t); m.scrollTop = m.scrollHeight; }
 }
 // ---- Cloudflare Turnstile (A50): the script loads only when the server asks for a check before saving a booking
 let tsLoad = null;

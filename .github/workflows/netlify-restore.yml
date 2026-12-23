@@ -1,0 +1,91 @@
+# Put an earlier, already-built deploy of the Kalpa site back live (Netlify "restore": no build, no deploy credit).
+# For when autoship-deploy rolled back a good deploy (23 Dec 2026: its smoke step had a wrong argument, so deploy
+# 6b2b1a3f of main fba74bc was rolled back although its draft pen test and 390 px tap sweep had passed).
+# Runs the live smoke from outside after the restore; if smoke fails, the deploy that was live before is restored again.
+# Only by hand (workflow_dispatch), on Akhil's go. Records the restore in 00-hq/autoship/state.json (no deploys.csv row:
+# a restore uses no credit).
+name: netlify-restore
+on:
+  workflow_dispatch:
+    inputs:
+      deploy_id:
+        description: "Netlify deploy id to put live (24 hex characters)"
+        required: true
+      sha:
+        description: "main commit that deploy was built from (40 hex characters)"
+        required: true
+      why:
+        description: "Akhil's go, in a few words"
+        required: true
+permissions: { contents: read }
+concurrency: { group: autoship-deploy, cancel-in-progress: false }
+jobs:
+  restore:
+    runs-on: ubuntu-24.04   # Playwright 1.56 has Chromium for 24.04
+    timeout-minutes: 30
+    permissions: { contents: write }
+    env:
+      SITE_ID: "187b4397-f16b-4642-ab64-87d15bd43b47"
+      DEPLOY_ID: ${{ inputs.deploy_id }}
+      SHA: ${{ inputs.sha }}
+      WHY: ${{ inputs.why }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tools for the live tap check (pinned, as in autoship-deploy)
+        run: pip install -q playwright==1.56.0 pyyaml==6.0.3 pillow==13.0.0 openpyxl==3.1.5 && python -m playwright install --with-deps chromium >/dev/null
+      - name: Check the inputs
+        run: |
+          [[ "$DEPLOY_ID" =~ ^[0-9a-f]{24}$ ]] || { echo "deploy_id must be 24 hex characters"; exit 1; }
+          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "sha must be 40 hex characters"; exit 1; }
+          [ -n "$NETLIFY_AUTH_TOKEN" ] || { echo "Missing secret NETLIFY_AUTH_TOKEN"; exit 1; }
+        env: { NETLIFY_AUTH_TOKEN: "${{ secrets.NETLIFY_AUTH_TOKEN }}" }
+      - name: Restore the deploy (no credit)
+        id: restore
+        env: { NETLIFY_AUTH_TOKEN: "${{ secrets.NETLIFY_AUTH_TOKEN }}" }
+        run: |
+          api="https://api.netlify.com/api/v1/sites/$SITE_ID"
+          prev=$(curl -sf -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "$api" \
+                 | python3 -c "import json,sys; print((json.load(sys.stdin).get('published_deploy') or {}).get('id',''))")
+          echo "prev=$prev" >> "$GITHUB_OUTPUT"
+          state=$(curl -sf -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "$api/deploys/$DEPLOY_ID" \
+                  | python3 -c "import json,sys; print(json.load(sys.stdin).get('state',''))")
+          [ "$state" = ready ] || { echo "deploy $DEPLOY_ID is not ready (state: $state)"; exit 1; }
+          curl -sf -X POST -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "$api/deploys/$DEPLOY_ID/restore" >/dev/null
+          echo "restored $DEPLOY_ID (was $prev)"
+          sleep 20
+      - name: Live smoke from outside
+        id: smoke
+        run: python3 00-hq/launch/smoke.py --only hq-site --only kits-shop --only kits-tracker
+      - name: Smoke failed - put the previous deploy back
+        if: failure() && steps.restore.outputs.prev != ''
+        env: { NETLIFY_AUTH_TOKEN: "${{ secrets.NETLIFY_AUTH_TOKEN }}", PREV: "${{ steps.restore.outputs.prev }}" }
+        run: |
+          curl -sf -X POST -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" \
+               "https://api.netlify.com/api/v1/sites/$SITE_ID/deploys/$PREV/restore" >/dev/null
+          echo "smoke failed: $PREV is live again"
+          exit 1
+      - name: Record the live commit (state.json)
+        run: |
+          git config user.name "Akhilkanigicharla"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git pull -q --rebase --autostash origin main
+          python3 - <<'PY'
+          import datetime, json, os
+          p, c = "00-hq/autoship/state.json", "00-hq/autoship/control.json"
+          st = json.load(open(p))
+          now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          st.update(last_deployed_commit=os.environ["SHA"], last_deploy_id=os.environ["DEPLOY_ID"], last_deploy_at=now)
+          st.setdefault("history", []).append({"at": now, "sha": os.environ["SHA"], "deploy": os.environ["DEPLOY_ID"],
+                                               "restored": True, "why": os.environ["WHY"][:200]})
+          st["history"] = st["history"][-50:]
+          open(p, "w").write(json.dumps(st, indent=1, ensure_ascii=False) + "\n")
+          ctl = json.load(open(c))
+          if ctl.pop("go_at", None):
+              open(c, "w").write(json.dumps(ctl, indent=1, ensure_ascii=False) + "\n")
+          PY
+          git add 00-hq/autoship/state.json 00-hq/autoship/control.json 00-hq/launch/smoke-results.json 2>/dev/null || true
+          git commit -q -m "netlify-restore: deploy $(echo "$DEPLOY_ID" | cut -c1-8) of main $(echo "$SHA" | cut -c1-7) live" || true
+          git push -q origin HEAD:main

@@ -62,6 +62,10 @@ class Fake:
             return {"accessJwt": "jwt", "did": "did:plc:x"}
         if "createRecord" in url:
             return {"uri": "at://did:plc:x/app.bsky.feed.post/abc"}
+        if url.endswith("/api/v1/statuses"):
+            return {"id": "m1", "url": "https://mastodon.social/@kalpalabs/m1"}
+        if "/api/webhooks/" in url:
+            return {"id": "d1"}
         if "api.netlify.com" in url and url.endswith("/submissions"):
             return self.subs
         if "api.netlify.com/api/v1/submissions/" in url:
@@ -76,24 +80,30 @@ class Fake:
 class Base(unittest.TestCase):
     def setUp(self):
         self.tmp = pathlib.Path(tempfile.mkdtemp())
-        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "PRODUCTS", "FACTS", "HTTP", "CALENDAR")}
+        self.saved = {k: getattr(ap, k) for k in ("QUEUE", "MEDIA", "STATE", "SHIP_CONTROL", "PRODUCTS", "FACTS", "HTTP", "CALENDAR", "LEGAL",
+                                                  "OUTBOX", "BOARD")}
+        ap.LEGAL = lambda text, cfg: ("clear", "", "test-model")  # the real legal review needs a model; tests stub it
         # These tests cover the model-written path; the kit-notes slots have their own test (KitNotesSlot).
         cal = json.loads((HERE / "calendar.json").read_text())
-        cal["slots"] = [{k: v for k, v in s.items() if k not in ("source", "exams")} for s in cal["slots"] if s["id"] != "tg-evening"]
+        cal["slots"] = [{k: v for k, v in s.items() if k not in ("source", "exams")} for s in cal["slots"]
+                        if s["id"] != "tg-evening" and s.get("source") != "outbox"]  # the outbox slot has its own test
         ap.CALENDAR = self.tmp / "calendar.json"
         ap.CALENDAR.write_text(json.dumps(cal))
         ap.QUEUE, ap.MEDIA, ap.STATE = self.tmp / "queue", self.tmp / "media", self.tmp / "state.json"
         ap.FACTS = self.tmp / "facts.json"
         db = json.loads((HERE / "products.json").read_text())
+        for prod in db["products"].values():  # tests start from "nothing passed"; the real gate file changes with each check
+            prod.update(grade="unchecked", checked_at=None, evidence="")
         ap.PRODUCTS = self.tmp / "products.json"
         ap.PRODUCTS.write_text(json.dumps(db))
         self.env_keep = dict(os.environ)
         for k in list(os.environ):
-            if k.startswith(("IG_", "FB_", "THREADS_", "BSKY_", "YT_", "TELEGRAM_", "MARKETING_", "NETLIFY_", "WA_", "GH_SECRETS")):
+            if k.startswith(("IG_", "FB_", "THREADS_", "BSKY_", "YT_", "TELEGRAM_", "MARKETING_", "NETLIFY_", "WA_", "GH_SECRETS", "MASTODON_", "DISCORD_")):
                 del os.environ[k]
         os.environ.update(CEO_CHAT_ID=BOSS, TELEGRAM_BOT_TOKEN="123:abc", KL_NOW="2026-12-13T01:00:00+00:00")
         self.fake = Fake()
         ap.HTTP = self.fake
+        ap.OUTBOX, ap.BOARD = self.tmp / "outbox.json", self.tmp / "board" / "autopilot.jsonl"
         ap._TAPS.clear()
 
     def tearDown(self):
@@ -116,6 +126,35 @@ class Base(unittest.TestCase):
         st = ap.state()
         st["telegram_channel"] = {"id": "-100777", "title": "Kalpa Labs", "link": "https://t.me/kalpalabs"}
         ap.save(ap.STATE, st)
+
+
+class Bio(Base):
+    def run_bio(self, desc):
+        self.pick_channel()
+        calls = []
+        def fake(method, tok, **kw):
+            calls.append((method, kw))
+            if method == "getChat":
+                return {"description": calls[-2][1]["description"] if len(calls) > 1 and calls[-2][0] == "setChatDescription" else desc}
+            return True
+        keep = ap.tg
+        ap.tg = fake
+        try:
+            return ap.bio({"TELEGRAM_BOT_TOKEN": "t"}), calls
+        finally:
+            ap.tg = keep
+
+    def test_adds_only_the_terms_link_and_keeps_the_rest(self):
+        out, calls = self.run_bio("Study tips in Telugu and English.")
+        sets = [kw for m, kw in calls if m == "setChatDescription"]
+        self.assertEqual(sets[0]["description"], "Study tips in Telugu and English.\n" + ap.BIO_LINE)
+        self.assertEqual(out, "added the terms page link")
+
+    def test_no_change_when_already_linked_or_too_long(self):
+        self.assertEqual(self.run_bio("x " + ap.TERMS_URL)[0], "already links to the terms page")
+        out, calls = self.run_bio("y" * 240)
+        self.assertIn("255", out)
+        self.assertFalse([m for m, _ in calls if m == "setChatDescription"])
 
 
 class Gate(Base):
@@ -278,6 +317,11 @@ class Approvals(Base):
         self.assertEqual([v for k, v in st.items() if k.startswith(day)], ["approved"])
         self.assertEqual([v for k, v in st.items() if not k.startswith(day)], ["waiting"])
 
+    def test_brain_cards_on_the_same_bot_are_left_alone(self):
+        rep = self.tap("bk:y:m184-1")  # the company brain (00-hq/brain) reads the same bot and answers its own cards
+        self.assertEqual(rep["ignored"], 1)
+        self.assertFalse([u for m, u, kw in self.fake.calls if u.endswith(("answerCallbackQuery", "editMessageReplyMarkup"))])
+
     def test_nothing_posts_without_a_tap(self):
         ap.ask_cards()
         os.environ["KL_NOW"] = "2026-12-14T03:05:00+00:00"
@@ -303,6 +347,22 @@ class Approvals(Base):
         ap.poll()
         os.environ["KL_NOW"] = "2026-12-14T03:05:00+00:00"
         self.assertTrue(ap.publish()["paused"])
+
+    def test_ship_commands_flip_autoship_switch(self):
+        ap.SHIP_CONTROL = self.tmp / "ship-control.json"
+        for i, text in enumerate(("/shipoff", "/ship_on", "/shipgo")):
+            self.fake.updates.append({"update_id": 1000 + i, "message": {"from": {"id": int(BOSS)}, "chat": {"type": "private"}, "text": text}})
+            ap.poll()
+            c = json.loads(ap.SHIP_CONTROL.read_text())
+            if text == "/shipoff":
+                self.assertTrue(c["paused"])
+        self.assertFalse(c["paused"])
+        self.assertIn("go_at", c)
+        self.fake.updates.append({"update_id": 1010, "message": {"from": {"id": 42}, "chat": {"type": "private"}, "text": "/shipoff"}})
+        ap.poll()
+        self.assertFalse(json.loads(ap.SHIP_CONTROL.read_text())["paused"], "only Akhil's own id counts")
+        replies = [kw["body"]["text"] for m, u, kw in self.fake.calls if u.endswith("sendMessage") and kw.get("body")]
+        self.assertTrue(any("Autoship paused" in r for r in replies))
 
     def test_late_approval_expires_instead_of_posting_stale(self):
         ap.ask_cards()
@@ -493,6 +553,151 @@ class KitNotesSlot(Base):
         self.assertTrue(all(m["status"] == "draft" and m["text"] for m in made), [m["problems"] for m in made])
         self.assertNotEqual(made[0]["text"], made[1]["text"])
 
+
+class LegalGate(Base):
+    def setUp(self):
+        super().setUp()
+        self.pick_channel()
+
+    def test_blocked_post_never_reaches_akhil(self):
+        ap.LEGAL = lambda text, cfg: ("blocked", '1. P0 · L12 · "beats re-reading" · Fix: say it helps', "m")
+        made = ap.plan(1, ask=lambda m: TIP)
+        self.assertTrue(made and all(m["status"] == "legal_hold" for m in made))
+        self.assertEqual(ap.ask_cards(), 0)
+        self.assertIn("legal review blocked", ap.BOARD.read_text())
+
+    def test_no_legal_model_means_wait_and_retry(self):
+        ap.LEGAL = lambda text, cfg: ("unavailable", "no free model answered", "")
+        self.assertTrue(all(m["status"] == "legal_wait" for m in ap.plan(1, ask=lambda m: TIP)))
+        ap.LEGAL = lambda text, cfg: ("clear", "", "m2")
+        self.assertTrue(all(m["status"] == "draft" for m in ap.plan(1, ask=lambda m: TIP)))
+
+    def test_card_says_legal_cleared(self):
+        ap.plan(1, ask=lambda m: TIP)
+        ap.ask_cards()
+        card = [kw["body"]["text"] for m, u, kw in self.fake.calls if u.endswith("sendMessage")][0]
+        self.assertIn("Legal check: clear (Vidhi, test-model)", card)
+
+
+class Outbox(Base):
+    def setUp(self):
+        super().setUp()
+        self.pick_channel()
+        ap.CALENDAR = self.tmp / "calendar.json"
+        ap.CALENDAR.write_text(json.dumps({"slots": [
+            {"id": "campaign", "days": "daily", "time": "19:30", "channels": ["telegram"], "source": "outbox"}]}))
+        ap.OUTBOX.write_text(json.dumps({"posts": [
+            {"id": "M-tips-b3-2026w51-en1", "campaign": "M-tips-b3-2026w51", "product": None, "world": "b3", "kind": "audience",
+             "lang": "en", "channels": ["telegram", "instagram"], "text": TIP, "legal": "L-M-tips-b3-2026w51-pack-r1"},
+            {"id": "M-b4-tab-lifeboat-2026w51-en1", "campaign": "x", "product": "b4-tab-lifeboat", "world": "b4", "kind": "product",
+             "lang": "en", "channels": ["telegram"], "text": TIP, "legal": "L-x"}]}))
+
+    def test_cleared_swarm_post_is_used_once_without_a_second_review(self):
+        ap.LEGAL = lambda text, cfg: self.fail("swarm posts were already reviewed by the legal team")
+        made = ap.plan(2, ask=lambda m: TIP)
+        self.assertEqual(len(made), 1, "the product post is skipped: the product has not passed the check")
+        self.assertEqual(made[0]["source"], "M-tips-b3-2026w51-en1")
+        self.assertEqual(made[0]["channels"], ["telegram"])
+        self.assertEqual(made[0]["status"], "draft")
+        self.assertEqual(ap.plan(3, ask=lambda m: TIP), [], "never imported twice")
+
+    def test_launch_post_waits_for_the_check_then_gets_the_live_link(self):
+        launch = ("Lost your tabs after a browser crash?\n1. Add Tab Lifeboat to Chrome.\n2. It saves your tabs and groups.\n"
+                  "3. Restore them in one tap after a crash.\nLINK_HERE")
+        ap.OUTBOX.write_text(json.dumps({"posts": [
+            {"id": "M-b4-tab-lifeboat-launch-en1", "campaign": "M-b4-tab-lifeboat-launch", "product": "b4-tab-lifeboat",
+             "world": "b4", "kind": "product", "lang": "en", "channels": ["telegram"], "text": launch, "legal": "L-x"}]}))
+        self.assertEqual(ap.plan(2, ask=lambda m: TIP), [], "not live yet: the launch post waits")
+        self.pass_product("b4-tab-lifeboat")
+        made = ap.plan(2, ask=lambda m: TIP)
+        self.assertEqual(len(made), 1)
+        self.assertIn("https://kalpalabs.dpdns.org/x/", made[0]["text"])
+        self.assertNotIn("LINK_HERE", made[0]["text"])
+        self.assertEqual(made[0]["problems"], [], "the filled-in link passes the product-link lint")
+
+
+LONG_TIP = ("Re-reading feels like work but fades fast.\n"
+            "1. Close the book and write three things you remember from today's topic.\n"
+            "2. Open the book and tick what you got right. Circle what you missed.\n"
+            "3. Tomorrow, start with the circled points before anything new.\n"
+            "This recall habit beats re-reading. Your brain has to work to bring the idea back.\n"
+            "That small effort is what makes it stay. Do it for one week and see how much you keep.\n"
+            "Keep the notebook next to your bed so the habit is easy to start.\n"
+            "If you miss a night, do not restart from zero. Pick up the circled points the next morning.")
+
+
+class OneTapEverywhere(Base):
+    """A544: one approved post, each channel gets the text its limits allow, new free channels Mastodon and Discord."""
+
+    def slot(self, chans):
+        ap.save(ap.CALENDAR, {"slots": [{"id": "social-main", "days": "daily", "time": "12:30", "channels": chans,
+                                          "rotate": ["b3"], "product_every": 3, "products": {"b3": "b3-tracker"},
+                                          "topics": {"b3": ["Recall practice"]}}]})
+
+    def test_new_channels_wait_for_their_own_secrets(self):
+        self.assertEqual(ap.ready("mastodon")[1], "waiting for setup: MASTODON_BASE_URL, MASTODON_TOKEN")
+        self.assertEqual(ap.ready("discord")[1], "waiting for setup: DISCORD_WEBHOOK_URL")
+
+    def test_long_post_goes_whole_to_long_channels_and_cut_to_short_ones(self):
+        os.environ.update(FB_PAGE_TOKEN="f" * 20, FB_PAGE_ID="9", MASTODON_BASE_URL="https://mastodon.social",
+                          MASTODON_TOKEN="m" * 20, DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/1/abc")
+        self.slot(["facebook", "mastodon", "discord"])
+        made = ap.plan(1, ask=lambda m: LONG_TIP)
+        self.assertEqual(len(made), 1, made)
+        it = made[0]
+        self.assertEqual(it["status"], "draft", it.get("problems"))
+        self.assertEqual(it["channels"], ["facebook", "mastodon", "discord"])
+        self.assertEqual(set(it["variants"]), {"mastodon"}, "only Mastodon (500) needs a cut")
+        self.assertLessEqual(len(it["variants"]["mastodon"]), 500)
+        self.assertTrue(it["variants"]["mastodon"].startswith("Re-reading feels like work"))
+        self.assertIn("shorter cut", ap.card_text(it), "Akhil sees the short version before he taps")
+
+    def test_publish_sends_each_channel_its_own_text(self):
+        os.environ.update(FB_PAGE_TOKEN="f" * 20, FB_PAGE_ID="9", MASTODON_BASE_URL="https://mastodon.social",
+                          MASTODON_TOKEN="m" * 20, DISCORD_WEBHOOK_URL="https://discord.com/api/webhooks/1/abc")
+        ap.QUEUE.mkdir(parents=True, exist_ok=True)
+        it = {"id": "20261214-social-main", "kind": "audience", "product": None, "channels": ["facebook", "mastodon", "discord"],
+              "due": "2026-12-13T00:00:00+00:00", "text": LONG_TIP, "variants": {"mastodon": "Short cut."}, "image": None,
+              "status": "approved", "results": {}}
+        ap.save(ap.QUEUE / "2026-12-14.json", {"items": [it]})
+        rep = ap.publish()
+        self.assertEqual(len(rep["posted"]), 3, rep)
+        sent = {u: kw for m, u, kw in self.fake.calls if m == "POST"}
+        self.assertEqual(sent["https://mastodon.social/api/v1/statuses"]["form"]["status"], "Short cut.")
+        self.assertEqual(sent["https://graph.facebook.com/v23.0/9/feed"]["form"]["message"], LONG_TIP)
+        disc = [kw for u, kw in sent.items() if "/api/webhooks/" in u][0]["body"]
+        self.assertEqual(disc["content"], LONG_TIP)
+        self.assertEqual(disc["allowed_mentions"], {"parse": []}, "a post can never ping @everyone")
+        self.assertEqual(ap.load(ap.QUEUE / "2026-12-14.json")["items"][0]["status"], "posted")
+
+    def test_mastodon_sends_an_idempotency_key_so_a_retry_never_doubles(self):
+        env = {"MASTODON_BASE_URL": "https://mastodon.social/", "MASTODON_TOKEN": "m" * 20}
+        r = ap.post_mastodon({"id": "x1", "text": "Hi."}, {}, env)
+        self.assertEqual(r["url"], "https://mastodon.social/@kalpalabs/m1")
+        kw = self.fake.calls[-1][2]
+        self.assertEqual(kw["headers"]["Idempotency-Key"], "kalpa-x1")
+        self.assertEqual(kw["form"]["visibility"], "public")
+
+    def test_bad_addresses_are_refused_before_any_call(self):
+        with self.assertRaises(RuntimeError):
+            ap.post_mastodon({"id": "x", "text": "Hi."}, {}, {"MASTODON_BASE_URL": "http://169.254.169.254", "MASTODON_TOKEN": "t"})
+        with self.assertRaises(RuntimeError):
+            ap.post_discord({"id": "x", "text": "Hi."}, {}, {"DISCORD_WEBHOOK_URL": "https://evil.example/api/webhooks/1/a"})
+        self.assertEqual(self.fake.calls, [])
+
+    def test_webhook_address_is_redacted_from_errors(self):
+        os.environ["DISCORD_WEBHOOK_URL"] = "https://discord.com/api/webhooks/123/secretpart"
+        self.assertNotIn("secretpart", ap.redact("failed at https://discord.com/api/webhooks/123/secretpart"))
+
+    def test_channel_with_no_clean_cut_is_left_out_not_broken(self):
+        one_long_sentence = "Re-reading " + "feels like work and " * 20 + "fades fast."
+        item = {"id": "x", "kind": "audience", "channels": ["facebook", "bluesky"], "text": one_long_sentence, "status": "draft"}
+        ap.shape(item, ap.brand_cfg("b3"), None)
+        self.assertEqual(item["channels"], ["facebook"])
+        self.assertIn("bluesky", item["left_out"])
+        item = {"id": "y", "kind": "audience", "channels": ["bluesky"], "text": one_long_sentence, "status": "draft"}
+        ap.shape(item, ap.brand_cfg("b3"), None)
+        self.assertEqual(item["status"], "rejected_by_lint", "no channel left means the post is held, never sent broken")
 
 class Files(unittest.TestCase):
     def test_config_files_are_consistent(self):

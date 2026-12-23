@@ -1,0 +1,26 @@
+{
+ "title": "पाँच देशों की आबादी, 1960-2024",
+ "aspect": "9:16",
+ "style": "paper",
+ "credit": "स्रोत: World Bank, SP.POP.TOTL (16 Dec 2026)",
+ "unit": {
+  "scale": 10000000.0,
+  "suffix": " करोड़",
+  "style": "indian"
+ },
+ "scenes": [
+  {
+   "type": "race",
+   "duration": 14,
+   "csv": "population-5.csv",
+   "top": 5,
+   "highlight": [
+    "भारत"
+   ],
+   "colors": {
+    "भारत": "accent3"
+   },
+   "subtitle": "1960 से 2024 तक: वर्ल्ड बैंक के आँकड़ों में भारत 2022 में सबसे आगे निकला।"
+  }
+ ]
+}

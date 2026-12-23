@@ -60,7 +60,7 @@ jobs:
         with: { python-version: "3.11" }
       - name: Unit tests (model mocked, no download)
         run: |
-          pip install pillow==11.0.0
+          pip install pillow==13.0.0
           python social/test_voiceover.py
       - name: HF_TOKEN secret present
         run: |

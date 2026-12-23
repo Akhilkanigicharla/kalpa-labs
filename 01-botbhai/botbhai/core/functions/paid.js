@@ -50,7 +50,7 @@ function priceFor(cfg, service) {
 exports.handler = async (event) => {
   const method = event.httpMethod || "GET";
   if (method !== "GET" && method !== "POST") return L.json(405, { error: "method" }, false);
-  const ip = (event.headers && (event.headers["x-nf-client-connection-ip"] || String(event.headers["x-forwarded-for"] || "").split(",")[0].trim())) || "unknown";
+  const ip = L.clientIp(event, "unknown");
   if (!(await L.rateHit(`paid:ip:${ip}`, 600, 300))) return L.json(429, { error: "slow down" }, false);
   const auth = (event.headers && (event.headers.authorization || event.headers.Authorization)) || "";
   const token = (auth.match(/^Bearer\s+([a-f0-9-]{36})$/i) || [])[1] || "";

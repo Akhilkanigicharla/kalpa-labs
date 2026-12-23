@@ -1,0 +1,2 @@
+kaankiziltug/logo-design-skill 9e92d677c1c4b971c13f492d62d81a3de7d27442 (v1.4.5, 7 Dec 2026). skills/logo-design copied unmodified on 2026-12-19, plus LICENSE and TRADEMARKS.md, WITHOUT assets/library/svg/ (1,432 real company logos: trademarks of their owners, not under the MIT licence, so they never go in this public repo). Fetch them only into the git-ignored folder with 00-hq/tools/logo_library.sh when a look-alike check needs them.
+Skill text, scripts, templates and catalog data: MIT, (c) 2026 kaankiziltug (see LICENSE).

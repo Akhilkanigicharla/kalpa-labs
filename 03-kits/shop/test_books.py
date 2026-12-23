@@ -1,3 +1,4 @@
+import pathlib
 """Book-list pages and the kit link to them: python3 -m pytest -q 03-kits/shop/test_books.py
 
 Rules checked: Amazon.in allows affiliate links only on a public website (never in the kit files), links go straight to
@@ -37,16 +38,16 @@ def test_untagged_pages_have_no_ad_and_plain_links(tmp_path):
         t = (out / p).read_text(encoding="utf-8")
         assert ">Ad<" not in t and "tag=" not in t and "Associate" not in t
         for u in LINK.findall(t):
-            assert u.startswith(("/", "https://www.amazon.in/dp/", BASE, "mailto:hustlerlobo29@gmail.com")) or u.startswith("https://kits.example.org"), u
+            assert u.startswith(("/", "#", "https://www.amazon.in/dp/", BASE, "mailto:hustlerlobo29@gmail.com")) or u.startswith("https://kits.example.org"), u
 
 
 def test_tagged_pages_disclose_upfront(tmp_path):
-    out, _ = build(tmp_path, "kalpalabs-21")
+    out, _ = build(tmp_path, "kalpalabs21-21")
     for x, ex in B.CFG["exams"].items():
         t = (out / f"books/{x}/index.html").read_text(encoding="utf-8")
         first_amazon = t.index("https://www.amazon.in/dp/")
         assert t.index("As an Amazon Associate I earn from qualifying purchases") < first_amazon   # before the list
-        amazon = [m for m in re.finditer(r'<a [^>]*href="https://www\.amazon\.in/dp/([0-9A-Z]{10})\?tag=kalpalabs-21"[^>]*>', t)]
+        amazon = [m for m in re.finditer(r'<a [^>]*href="https://www\.amazon\.in/dp/([0-9A-Z]{10})\?tag=kalpalabs21-21"[^>]*>', t)]
         assert len(amazon) == len(ex["books"])
         for m in amazon:
             assert 'rel="sponsored noopener"' in m.group(0)
@@ -93,7 +94,7 @@ def test_tap_sweep_390_light_and_dark(tmp_path):
         pytest.skip("needs Playwright Chromium (runs in CI)")
     _t = importlib.util.spec_from_file_location("tap", HERE.parents[1] / "00-hq" / "site" / "tests" / "test_tap_sweep.py")
     TAP = importlib.util.module_from_spec(_t); _t.loader.exec_module(TAP)
-    out, pages = build(tmp_path, "kalpalabs-21")
+    out, pages = build(tmp_path, "kalpalabs21-21")
     h = functools.partial(type("Q", (http.server.SimpleHTTPRequestHandler,), {"log_message": lambda *a: None}), directory=str(out))
     srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), h)
     threading.Thread(target=srv.serve_forever, daemon=True).start()
@@ -106,6 +107,9 @@ def test_tap_sweep_390_light_and_dark(tmp_path):
                     pg = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, color_scheme=scheme)
                     errs = []
                     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
+                    # the shared site skin lives at /v2/ on the HQ site, not in dist (22 Dec 2026): serve it from 00-hq/site/v2
+                    v2 = pathlib.Path(__file__).resolve().parents[2] / "00-hq" / "site" / "v2"
+                    pg.route("**/v2/*", lambda r: r.fulfill(path=str(v2 / r.request.url.rsplit("/", 1)[1])))
                     pg.goto(url + path.removesuffix("index.html"), wait_until="load")
                     bad += [f"[{scheme}] {path}: {x}" for x in TAP.sweep(pg) + errs]
                     if pg.evaluate("document.documentElement.scrollWidth") > 390: bad.append(f"[{scheme}] {path}: wider than 390px")

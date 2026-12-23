@@ -35,7 +35,7 @@ jobs:
           node-version: "22"
       - name: Install
         run: |
-          pip install pillow==12.3.0 phone-harness==0.3.3
+          pip install pillow==13.0.0 phone-harness==0.3.3
           npm ci --prefix 02-jobcard --no-audit --no-fund   # zap_preview.py serve builds JobCard too
           echo "$ANDROID_HOME/platform-tools" >> "$GITHUB_PATH"
           echo "$ANDROID_HOME/emulator" >> "$GITHUB_PATH"

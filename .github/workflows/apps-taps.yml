@@ -62,18 +62,25 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
-      - name: Write the two pay pages
+      - name: Write the pay pages
+        # 18 Dec 2026 (PR 109): APP_UNLOCK_SECRET added (without it the "on" page showed "payments open soon"), plus the PayPal
+        # page for buyers abroad and the printed QR stand order page, switched on in memory only for this check. Made-up values.
         run: |
-          mkdir -p /tmp/pay/on /tmp/pay/off
+          mkdir -p /tmp/pay/on /tmp/pay/off /tmp/pay/paypal /tmp/pay/stand
           node --input-type=module -e "
           import { payPage } from './00-hq/site/netlify/functions/_apps/pay-core.mjs';
+          import { standPage } from './00-hq/site/netlify/functions/_apps/stand.mjs';
+          import CATALOG from './00-hq/site/netlify/functions/_apps/catalog.json' with { type: 'json' };
           import { writeFileSync } from 'node:fs';
-          const env = { RAZORPAY_KEY_ID: 'rzp_test_ci0000', RAZORPAY_KEY_SECRET: 'ci' };
+          const env = { RAZORPAY_KEY_ID: 'rzp_test_ci0000', RAZORPAY_KEY_SECRET: 'ci', APP_UNLOCK_SECRET: 'c'.repeat(32),
+            PAYPAL_CLIENT_ID: 'c'.repeat(24), PAYPAL_CLIENT_SECRET: 'c'.repeat(24) };
           writeFileSync('/tmp/pay/on/index.html', await payPage('photo-in', { env, nonce: 'ci' }).text());
-          writeFileSync('/tmp/pay/off/index.html', await payPage('naming-kit', { env, nonce: 'ci' }).text());"
-      - name: Tap sweep, on sale and off sale
+          writeFileSync('/tmp/pay/off/index.html', await payPage('naming-kit', { env, nonce: 'ci' }).text());
+          writeFileSync('/tmp/pay/paypal/index.html', await payPage('photo-intl', { env, nonce: 'ci' }).text());
+          CATALOG.items['qr-stand'].on_sale = true;
+          writeFileSync('/tmp/pay/stand/index.html', await standPage({ env, nonce: 'ci' }).text());"
+      - name: Tap sweep, on sale, off sale, PayPal and the stand order page
         run: |
           python -m http.server 8766 --directory /tmp/pay >/dev/null 2>&1 &
           sleep 1
-          python 00-hq/site/tests/test_tap_sweep.py http://127.0.0.1:8766/on/
-          python 00-hq/site/tests/test_tap_sweep.py http://127.0.0.1:8766/off/
+          for p in on off paypal stand; do python 00-hq/site/tests/test_tap_sweep.py http://127.0.0.1:8766/$p/; done

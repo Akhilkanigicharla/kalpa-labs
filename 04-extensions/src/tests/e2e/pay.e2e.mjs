@@ -61,7 +61,8 @@ try {
   { // v2.6: Drive lines only when this build can turn Drive on (no OAuth client in CI builds)
     const drive = await thanks.evaluate(() => chrome.runtime.sendMessage({ type: "drive-status" }));
     const items = await thanks.locator("#unlocked li").allTextContents();
-    check(drive.ready ? items.length === 9 : items.length === 5 && !items.some((t) => /Drive/.test(t)), `the page lists what Pro unlocks here (${items.length}, Drive ${drive.ready ? "ready" : "not set up, so not promised"})`);
+    // v2.7: 3 more Pro lines (sharing up to 100 tabs, schedules, focus timer)
+    check(drive.ready ? items.length === 12 : items.length === 8 && !items.some((t) => /Drive/.test(t)), `the page lists what Pro unlocks here (${items.length}, Drive ${drive.ready ? "ready" : "not set up, so not promised"})`);
   }
   check(/receipt/.test(await thanks.textContent("main")) && /14 days/.test(await thanks.textContent("main")), "the page says where the receipt is and the 14-day refund");
   check(await sw.evaluate(() => chrome.action.getBadgeText({})) === "✓", "the toolbar icon shows a tick");

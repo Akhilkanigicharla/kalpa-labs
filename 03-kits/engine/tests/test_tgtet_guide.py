@@ -320,7 +320,7 @@ def test_memory_notes_for_paper2_social_studies_content_lines_17_to_34():
         nums = re.findall(r"\d+", n["en"])
         assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
     text = " ".join(n["en"] for n in doc["notes"][174:192])
-    for fact in ("73rd Amendment (1992", "PESA Act 1996", "Saka era from 78 CE", "Tughlaqs 1323", "founded 1336",
+    for fact in ("73rd Amendment (1992", "PESA Act 1996", "78 CE Saka era", "Tughlaqs 1323", "founded 1336",
                  "Charminar (1591)", "from 1724", "1946-1951", "Muslim League 1906", "Operation Polo (13-17 September 1948)",
                  "Assembly 119, Council 40", "WALTA Act 2002", "in force 26 Jan 1950", "42nd Amendment", "95 Theses (1517)",
                  "14 July 1789", "Communist Manifesto (1848)", "Berlin Conference (1884-85)", "Treaty of Versailles (1919)",
@@ -407,9 +407,9 @@ def test_memory_notes_for_paper2_cdp_lines_not_in_paper1():
         nums = re.findall(r"\d+", n["en"])
         assert all(x in n["te"] for x in nums), (n["topic"][:50], [x for x in nums if x not in n["te"]])
     text = " ".join(n["en"] for n in doc["notes"][218:224])
-    for fact in ("Cephalocaudal", "Proximodistal", "Leipzig lab, 1879", "Likert, 1932", "Animal Intelligence, 1898",
+    for fact in ("Cephalocaudal", "Proximodistal", "Leipzig lab, 1879", "Likert, 1932", "puzzle-box studies from 1898",
                  "Kilpatrick, 1918", "6 steps", "Lewin, Lippitt, White, 1939", "Section 17", "POCSO 2012", "1098",
-                 "UNCRC 1989", "Yash Pal", "5 principles", "in force 1 April 2010", "25% seats", "30:1", "35:1"):
+                 "UNCRC 1989", "Yash Pal", "5 principles", "in force 1 April 2010", "25% of entry-class seats", "30:1", "35:1"):
         assert fact in text, fact
     assert "Paper II 'Child Development and Pedagogy' lines not in Paper I" in doc["review"]["source"]
     assert "6 Paper II CDP lines not in Paper I done 11 Dec 2026" in doc["review"]["open"]

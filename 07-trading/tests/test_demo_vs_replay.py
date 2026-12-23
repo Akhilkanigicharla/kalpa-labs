@@ -68,3 +68,42 @@ def test_silence_line_shouts_after_three_hours():
     import importlib; D = importlib.import_module("demo_vs_replay"); T = pd.Timestamp
     assert D.silence_line(T("2026-12-17 23:53"), T("2026-12-17 23:58")).startswith("Bot alive: last log line 17 Dec 23:53")
     s = D.silence_line(T("2026-12-11 23:59"), T("2026-12-15 18:00")); assert s.startswith("**BOT SILENT") and "90 hours ago" in s
+
+
+def test_v17_yardstick_counts_only_v17_trades(tmp_path):
+    """A506: the daily check compares the demo with the version that runs; v1.4 lines before 18 Dec are left out."""
+    log = tmp_path / "log.txt"
+    log.write_text("2026.12.15 10:00:00 [MIX         ] Williams breakout closed pnl=-30.00 R=-1.00\n"
+                   "2026.12.18 12:00:00 [MIX         ] Donchian H1 BUY market lot=0.02 sl=1 ok=1\n"
+                   "2026.12.18 15:00:00 [MIX         ] Donchian H1 closed pnl=45.00 R=1.50\n")
+    rp = tmp_path / "v17.csv"
+    pd.DataFrame(dict(t_in=["2026-09-01 10:00", "2026-12-17 10:00"], t_out=["2026-09-01 12:00", "2026-12-17 12:00"], strategy=["Donchian H1", "Williams"],
+                      entry=[100.0, 100.0], stop=[99.0, 99.0], r=[1.0, -1.0], lot=[0.01, 0.01], usd=[1.0, -1.0])).to_csv(rp, index=False)
+    out = tmp_path / "r.md"
+    assert D.main(str(log), str(out), str(rp), "v1.7") == 0
+    md = out.read_text()
+    assert "# Gold bot v1.7 demo vs replay" in md and "1 opened, 1 closed, 1 won, +1.50R, $+45.00" in md.replace("trades ", "")
+    assert "2 of 2 replay trades" in md                                   # $1 stops fit 0.01 lot at the v1.7 weights
+    big = pd.DataFrame(dict(strategy=["Pullback M5", "Pullback M5"], entry=[100.0, 100.0], stop=[94.0, 91.0], r=[1.0, 1.0]))
+    assert len(D.fits_10k(big, equity=10_000, weights=D.V17_WEIGHTS, max_x=2.0)) == 1   # $3.75 budget: $6.25 at 0.01 lot fits 2x, $9.25 does not
+
+
+def test_v18_yardstick_leaves_emt_out(tmp_path):
+    """A500: v1.8 runs v1.7 without EMT M5, so its daily yardstick drops the EMT M5 replay trades."""
+    import importlib; D = importlib.import_module("demo_vs_replay")
+    assert D.VERSIONS["v1.8"]["exclude"] == ("EMT M5",) and D.VERSIONS["v1.8"]["weights"] == D.V17_WEIGHTS and D.VERSIONS["v1.8"]["max_x"] == 2.0
+    assert "exclude" not in D.VERSIONS["v1.7"]
+    rp = pd.DataFrame(dict(t_in=["2026-09-01 10:00", "2026-09-02 10:00"], t_out=["2026-09-01 12:00", "2026-09-02 12:00"], strategy=["Donchian H1", "EMT M5"],
+                           entry=[100.0, 100.0], stop=[99.0, 99.0], r=[1.0, -1.0], lot=[0.01, 0.01], usd=[1.0, -1.0]))
+    ev = D.parse("", D.VERSIONS["v1.8"]["start"])
+    assert "1 of 1 replay trades" in D.report(ev, rp, pd.Timestamp("2026-12-21 10:00"), "v1.8")
+    assert "2 of 2 replay trades" in D.report(ev, rp, pd.Timestamp("2026-12-21 10:00"), "v1.7")
+
+
+def test_daily_check_runs_v19_since_22_dec():
+    """A500/A519: v1.8 went on the demo on 22 Dec 10:20 server, v1.9 at 11:52; the 10 PM check uses v1.9 from then, without EMT M5."""
+    import importlib; D = importlib.import_module("demo_vs_replay")
+    assert D.VERSIONS["v1.8"]["start"] == pd.Timestamp("2026-12-22 10:20:00")
+    assert D.VERSIONS["v1.9"]["start"] == pd.Timestamp("2026-12-22 11:52:00") and D.VERSIONS["v1.9"]["exclude"] == ("EMT M5",)
+    wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "gold-demo-daily.yml").read_text()
+    assert "v17-replay-trades-2026-09-01.csv v1.9" in wf

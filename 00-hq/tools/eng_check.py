@@ -43,6 +43,8 @@ WORLDS = {
     "bhasha-kids": ("02-jobcard/apps/bhasha-kids", ["02-jobcard/apps/bhasha-kids/netlify.toml"], [], "02-jobcard/apps/bhasha-kids/design"),
     # b8 micro-apps (A448): Kalpa QR v1, static PWA, no server functions
     "qr": ("08-microapps/qr", ["08-microapps/qr/netlify.toml"], [], "08-microapps/qr/design"),
+    # b8 micro-apps: PinVeil v0.1, static keypad demo, no server functions
+    "pinveil": ("08-microapps/pinveil", ["08-microapps/pinveil/netlify.toml"], [], "08-microapps/pinveil/design"),
     "extension-site": ("04-extensions/site", [], [], "04-extensions/design"),
     "extension": ("04-extensions/src/entrypoints", [], [], "04-extensions/design"),
     # Python worlds (no public pages): secrets, timeouts, shell and eval checks only
@@ -52,18 +54,28 @@ WORLDS = {
     "finops": ("06-finops/src", [], [], "06-finops/design"),
     "trading": ("07-trading/src", [], [], "07-trading/design"),
     "finops-site": ("06-finops/site/_dist", ["06-finops/site/_dist/_headers"], ["06-finops/src/api"], "06-finops/design"),  # built output: run 06-finops/site/build.py first
+    # 22 Dec 2026 standard gate (00-hq/quality/standard): every product gets the checks that fit it. Python/Node worlds with
+    # no public pages get secrets, timeouts, shell and eval checks, like "kits".
+    "agents": ("00-hq/agents", [], [], "00-hq/agents"),
+    "marketing": ("00-hq/marketing", [], [], "00-hq/marketing"),
+    "llm-router": ("00-hq/llm-router", [], [], "00-hq/llm-router"),
+    "map-story": ("08-microapps/map-story", [], [], "08-microapps/map-story"),
+    "chart-story": ("08-microapps/chart-story", [], [], "08-microapps/chart-story"),
     "deals": ("05-deals/site/dist", ["05-deals/site/public/_headers"], ["05-deals/site/functions"], "05-deals/design"),  # built output: run `npm run build` first
 }
 # World ids b1–b7 (as ROADMAP.md uses them) expand to every checker world in that folder (A328)
 GROUPS = {"hq": ["hq-site"], "b1": ["botbhai"], "b2": ["jobcard", "jyotish", "photo-studio", "bhasha-kids"], "b3": ["kits", "kit-tracker-site"],
-          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr"]}
+          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr", "pinveil", "map-story", "chart-story"],
+          "hq-agents": ["agents", "marketing", "llm-router"]}
 SKIP = re.compile(r"(node_modules|/dist/|/_dist/|/vendor/|\.test\.|/tests?/|/fixtures/)")
 # innerHTML uses read line by line by a person; re-review when these files change a lot (12 Nov 2026)
 REVIEWED = {"app.js": "i18n text from our own dictionary + constant markup",
             "app.mjs": "every value goes through esc()",
             "page.js": "BotBhai demo page script (moved verbatim from index.src.html, A220): fmt() escapes first; tables use esc()",
             "widget.js": "constant SVG markup"}
-KEY = re.compile(r"(sk-[A-Za-z0-9]{20,}|gsk_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,}|xox[bp]-[A-Za-z0-9-]{20,}|-----BEGIN (RSA )?PRIVATE KEY)")
+# sk- keys (22 Dec 2026 reel "search DevTools for sk-"): OpenRouter sk-or-v1-, OpenAI sk-proj-, Anthropic sk-ant- have hyphens
+# after the prefix that the old [A-Za-z0-9]{20,} missed; \b keeps words like "task-..." out.
+KEY = re.compile(r"(\bsk-(?:or-v1-|proj-|ant-api03-|ant-)?[A-Za-z0-9_]{20,}|gsk_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,}|xox[bp]-[A-Za-z0-9-]{20,}|-----BEGIN (RSA )?PRIVATE KEY)")
 
 
 SELECT = re.compile(r"""\b(?:L\.)?(db|rest|sb|fetchFn|fetch|call)\(\s*(?:http,\s*)?f?[`"']([^`"'\n]*\?[^`"'\n]*select=[^`"'\n]*)[`"']""")
@@ -369,7 +381,7 @@ USERS = [
      re.compile(r"(?i)privaterelay|\\\.\[a-z\]\{2,[34]\}\$|\\\.\[A-Za-z\]\{2,[34]\}\$"), "any"),
     ("CORS Lockdown (no wildcard origin on routes that read a login)", "WARN", None, "server"),
     ("Debug Mode Off in Production", "FAIL",
-     re.compile(r"(?i)\bapp\.run\([^)]*debug\s*=\s*True|^\s*DEBUG\s*=\s*True\b|[\"']debug[\"']\s*:\s*true\b|\bsourcemap\s*:\s*true\b"), "any"),
+     re.compile(r"(?i)\bapp\.run\([^)]*debug\s*=\s*True|^\s*DEBUG\s*=\s*True\b|[\"']debug[\"']\s*:\s*true\b|\bsourcemap\s*:\s*(?:true\b|[\"']inline[\"'])|\bproductionBrowserSourceMaps\s*:\s*true\b"), "any"),   # row 144: public or inline source maps hand a cloner the source
 ]
 
 
@@ -397,6 +409,76 @@ def users_rows(browser, server, pages=()):
     return out
 
 
+# Rows 124-143 (18 Dec 2026, Akhil's reel "20 (pen-test level) ways a stranger hacks your vibecoded app"): the attacks a
+# line or a file can show. (rule, severity, where, pattern); HIGH fails, MEDIUM warns; `eng-check: ok <why>` waives a line.
+PENTEST = [
+    ("IP-SPOOF", "HIGH", "server", r"(?i)x-forwarded-for"),   # 134: the caller writes its first value; key limits on context.ip / x-nf-client-connection-ip
+    ("CACHE-POISON", "HIGH", "server", r"(?i)x-forwarded-host|x-original-url|x-rewrite-url"),   # 133: unkeyed headers
+    ("WEAK-RANDOM-JS", "HIGH", "any", r"(?i)\b\w*(token|secret|otp|nonce|password|passcode|reset|verif\w*|api_?key|session_?id|csrf|invite|coupon)\w*\b[^;\n]{0,40}Math\.random\(|Math\.random\([^;\n]{0,60}\b(token|secret|otp|nonce|password|csrf)\b"),   # 136
+    ("REGEX-FROM-INPUT", "HIGH", "server", r"new RegExp\([^)]*\b(body|query|params|searchParams|input|event\.|req\.|request\.)"),   # 130
+    ("TEMPLATE-INJECTION", "HIGH", "any", r"\bnew Function\(|\bvm\.(runIn\w+|Script)\(|\b(ejs|pug|nunjucks|handlebars|Handlebars)\.(render|compile)\(\s*(req|body|event|input|text|msg)\b"),   # 140
+    ("BCRYPT-CONCAT", "HIGH", "any", r"\bbcrypt\w*\.(hash|hashSync|compare|compareSync)\(\s*(`[^`]*\$\{[^`]*\$\{|[^,()]+\+)"),   # 125: Okta 52-character username (bcrypt reads 72 bytes)
+    ("CBC-MODE", "HIGH", "any", r"(?i)aes-\d{3}-cbc|AES-CBC|createDecipher\("),   # 138: padding oracle; use AES-GCM
+    ("XXE-ENTITIES", "HIGH", "any", r"\bnoent\s*:\s*true|resolve_entities\s*=\s*True|feature_external_ges\s*,\s*True"),   # 141
+    ("SECRET-EQ", "MEDIUM", "server", r"\b\w*(signature|hmac|digest|secret)\w*\s*(===|!==)\s*(?!undefined|null|[\"'`]{2})\w"),   # 137: timingSafeEqual
+]
+PENTEST_PY = [
+    ("IP-SPOOF", "HIGH", "server", r"(?i)x-forwarded-for|HTTP_X_FORWARDED_FOR"),
+    ("CACHE-POISON", "HIGH", "server", r"(?i)x-forwarded-host|HTTP_X_FORWARDED_HOST"),
+    ("TEMPLATE-INJECTION", "HIGH", "server", r"\brender_template_string\(|\b(jinja2\.)?Template\(\s*(request|req|body|text|msg|payload)\b|\.from_string\(\s*(request|req|body|text|msg|payload)\b"),
+    ("BCRYPT-CONCAT", "HIGH", "server", r"\bbcrypt\.(hashpw|checkpw)\(\s*\(?\s*(f[\"']|[^,()]+\+)"),
+    ("CBC-MODE", "HIGH", "server", r"AES\.MODE_CBC|modes\.CBC\("),
+    ("XXE-ENTITIES", "HIGH", "server", r"resolve_entities\s*=\s*True|feature_external_ges\s*,\s*True"),
+    ("SECRET-EQ", "MEDIUM", "server", r"\b\w*(signature|hmac|digest|secret)\w*\s*(==|!=)\s*(?!None\b|[\"']{2})\w"),
+]
+
+
+def pentest_file_hits(path):
+    """(rule, line) for the file-level pen-test rules: WebSocket servers without an Origin check (142), jwt.verify/decode
+    without a pinned algorithm list (131), GraphQL servers without alias/depth caps (128), lxml without
+    resolve_entities=False (141), hand-written deep merges that let __proto__ through (139)."""
+    src = path.read_text(encoding="utf-8", errors="ignore")
+    if WAIVE.search(src) and re.search(r"eng-check:\s*ok\s+pentest", src, re.I):
+        return []
+    lines, out, py = src.splitlines(), [], path.suffix == ".py"
+    ln = lambda m: src.count("\n", 0, m.start()) + 1
+    for m in re.finditer(r"new\s+WebSocketServer\(|new\s+(?:ws\.|WebSocket\.)Server\(|websockets\.(?:serve|asyncio\.server\.serve)\(|\bupgradeWebSocket\(|\bWebSocketPair\(", src):
+        if not re.search(r"verifyClient|origins\s*=|[\"']origin[\"']|headers\.get\(\s*[\"']origin|\.origin\b", src, re.I):
+            out.append(("WS-ORIGIN", ln(m)))
+    for m in re.finditer(r"\bjwt\.(verify|decode)\(", src):
+        stmt = src[m.start(): m.start() + 400].split(";")[0]
+        if py and m.group(1) == "decode" and "algorithms" not in stmt and "verify_signature" not in stmt:
+            out.append(("JWT-ALG", ln(m)))
+        elif not py and m.group(1) == "verify" and "algorithms" not in stmt:
+            out.append(("JWT-ALG", ln(m)))
+    if re.search(r"(?m)^\s*(from|import)\s+lxml|require\([\"']libxmljs", src):
+        for m in re.finditer(r"\b(etree\.(?:parse|fromstring|XML|iterparse)|XMLParser)\(", src):
+            if "resolve_entities=False" not in src and "defusedxml" not in src:
+                out.append(("XXE-ENTITIES", ln(m)))
+                break
+    if re.search(r"graphql-yoga|apollo-server|@apollo/server|mercurius|graphql-http|express-graphql|strawberry|graphene|ariadne", src) and \
+            not re.search(r"depthLimit|maxAliases|max_aliases|costLimit|QueryDepthLimiter|MaxAliasesLimiter|maxTokens", src):
+        out.append(("GRAPHQL-ALIASES", 1))
+    for m in re.finditer(r"(?:function\s+\w*(?:[mM]erge|[eE]xtend|[aA]ssignDeep)\w*\s*\(|const\s+\w*(?:[mM]erge|[eE]xtend)\w*\s*=\s*\()", src):
+        body = src[m.start(): m.start() + 1500]
+        if re.search(r"for\s*\(\s*(const|let|var)\s+\w+\s+(in|of)\b", body) and "__proto__" not in body and "Object.create(null)" not in body:
+            out.append(("PROTO-POLLUTION", ln(m)))
+    return [(r, n) for r, n in out if n > len(lines) or not WAIVE.search(lines[n - 1])]
+
+
+def pentest_row(browser, server, py=False):
+    """Rows 124-143 for one world: FAIL on a HIGH hit, WARN on SECRET-EQ, GRAPHQL-ALIASES or PROTO-POLLUTION only."""
+    rules = PENTEST_PY if py else PENTEST
+    sev = {r: s for r, s, _, _ in rules} | {"WS-ORIGIN": "HIGH", "JWT-ALG": "HIGH", "XXE-ENTITIES": "HIGH", "GRAPHQL-ALIASES": "MEDIUM", "PROTO-POLLUTION": "MEDIUM"}
+    hits = [(p, r, n) for files_, srv in ((browser, False), (server, True)) for p in files_ for r, n in web_hits(p, srv, rules)]
+    hits += [(p, r, n) for p in server for r, n in pentest_file_hits(p)]
+    hard = [h for h in hits if sev[h[1]] == "HIGH"]
+    note = "; ".join(f"{p.name}:{n} {r}" for p, r, n in (hard or hits)[:4]) or \
+        "no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned"
+    return ("Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing)",
+            "FAIL" if hard else ("WARN" if hits else "PASS"), note)
+
+
 def files(folder, exts):
     base = ROOT / folder
     if not base.exists():
@@ -404,7 +486,7 @@ def files(folder, exts):
     return [p for p in base.rglob("*") if p.suffix in exts and p.is_file() and not SKIP.search("/" + str(p.relative_to(base)))]
 
 
-PY = {"kits", "finops", "trading"}
+PY = {"kits", "finops", "trading", "agents", "marketing", "llm-router", "map-story", "chart-story"}
 
 
 def run_py(name):
@@ -435,6 +517,7 @@ def run_py(name):
     res += [r for r in users_rows([], [p for p in py if p.suffix in (".py", ".js")]) if not r[0].startswith("Phone Photo")]
     res.append(login_row([], [p for p in py if p.suffix in (".py", ".js")]))
     res.append(inj_row([], [p for p in py if p.suffix == ".py"], INJ_PY))
+    res.append(pentest_row([], [p for p in py if p.suffix == ".py"], py=True))
     res.append(py_safety_row([p for p in py if p.suffix == ".py"]))
     res += [r for r in [sql_row(files(SQL[name], {".sql"})) if name in SQL else None] if r]
     return res
@@ -525,6 +608,7 @@ def run(name):
     res.append(login_row([p for p in js if p.suffix != ".html"], srv))
     res.append(web_row([p for p in js if p.suffix != ".html"], srv))
     res.append(inj_row([p for p in js if p.suffix != ".html"], srv))
+    res.append(pentest_row([p for p in js if p.suffix != ".html"], srv))
     res += [r for r in [sql_row(files(SQL[name], {".sql"})) if name in SQL else None] if r]
     if name == "hq-site":   # A428: the repo's GitHub workflows belong to HQ
         res.append(ci_row(files(".github/workflows", {".yml", ".yaml"})))

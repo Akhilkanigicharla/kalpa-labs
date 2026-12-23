@@ -71,6 +71,7 @@ input bool     inp_MixMLGate         = false;  // A443: skip a lower-timeframe s
 input bool     inp_MixMLNews         = false;  // A471: with inp_MixMLGate, also feed the gate 3 gold-news tone inputs (GDELT file from the server); no fresh file = the 23-input model
 input bool     inp_MixLowerOneAtATime = false;  // A438: an H1/M30/M15/M5 trend entry is skipped while another of them is open (any side)    // A434: Larry Williams volatility breakout (A433: +0.099R, 51% wins, 2.4 a week); bailout exit
 input int      inp_MixMaxPerSetup = 1;        // A497: Donchian H1/M30 and pullback M15/M5 may hold up to this many trades of the same setup at once (1 = one at a time, as before)
+input double   inp_WildGoldCut    = 0.0;      // A517-A519 (v1.9): skip Donchian H1 and pullback M15 when D1 ATR14 / its 100-day median is above this (0 = off, as v1.8)
 input double   inp_MixMinLotRiskX = 1.5;      // A499: when 0.01 lot is more than the risk budget, take it only if it risks at most this many times the budget (1.0-3.0)
 input double   inp_W_VolumeProfile   = 0.0;    // A450: volume-profile accumulation breakout, H1 (A451: +0.039R, 1.5 a week; off for E8)
 input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, M5 (A460 failed: -0.077R; on by Akhil's decision 9 Dec 2026)
@@ -559,6 +560,29 @@ private:
       x[19] = since; x[20] = until;
       x[21] = PastMean(ti, i); x[22] = PastMean(ti, -1);
       return true;
+   }
+
+   //--- A517-A519 (v1.9): wild-gold skip. Donchian H1 (member 2) and pullback M15 (member 4) lost money on days when
+   //    gold's daily range runs far above normal. Ratio = ATR14 of the last completed day / median of that ATR over the
+   //    last 100 completed days (research/brain_findings.py vol_ratio). Not enough history = trade as v1.8.
+   bool WildPass(int i)
+   {
+      if(inp_WildGoldCut <= 0.0) return true;
+      int mc = MlMember(i); if(mc != 2 && mc != 4) return true;
+      datetime day0 = iTime(EA_SYMBOL, PERIOD_D1, 0);
+      MqlRates d[]; int nd = CopyRates(EA_SYMBOL, PERIOD_D1, day0 - 1, 130, d);   // completed days only, oldest first
+      if(nd < 13 + 60) return true;
+      double a[]; int na = 0; ArrayResize(a, nd);
+      for(int k = 13; k < nd; k++) a[na++] = CMlGate::DayAtr(d, k);
+      if(na < 60) return true;
+      double now = a[na - 1]; int m = MathMin(100, na); double w[]; ArrayResize(w, m);
+      for(int k = 0; k < m; k++) w[k] = a[na - m + k];
+      ArraySort(w);
+      double med = (m % 2 == 1) ? w[m / 2] : 0.5 * (w[m / 2 - 1] + w[m / 2]);
+      if(med <= 0.0) return true;
+      double ratio = now / med; bool ok = (ratio <= inp_WildGoldCut);
+      if(!ok) Logger.Info("MIX", StringFormat("%s wild-gold skip: day ATR %.2f / 100-day median %.2f = %.2f > %.2f", m_s[i].name, now, med, ratio, inp_WildGoldCut));
+      return ok;
    }
 
    //--- A443: true = trade allowed (gate off, not a gated member, or p >= base)
@@ -1253,6 +1277,7 @@ private:
          int dside = 0; double ddist = 0;
          if(!DonchSignal(b, dside, ddist)) return;
          if(m_s[i].tf != PERIOD_H4 && H4State() != dside) return;             // A420: H1 and M30 breakouts only with the H4 trend
+         if(!WildPass(i)) return;                                              // A519 (v1.9)
          if(!MlPass(i, dside, ddist, bar)) return;                             // A443: ML gate (H1/M30 only; H4 is never gated)
          if(!BrainAllPass(i, dside, ddist)) return;                            // A491: Donchian H4 is checked by the brain instead
          MqlTick dtk; if(!SymbolInfoTick(EA_SYMBOL, dtk)) return;
@@ -1282,6 +1307,7 @@ private:
          if(!Load(m_s[i].tf, false, b)) return;
          int pside = 0; double pdist = 0;
          if(!PullSignal(b, H4State(), pside, pdist)) return;
+         if(!WildPass(i)) return;                                              // A519 (v1.9)
          if(!MlPass(i, pside, pdist, bar)) return;                             // A443: ML gate
          SendMarket(i, bar, pside, pdist);
          return;

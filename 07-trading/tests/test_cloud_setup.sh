@@ -10,4 +10,7 @@ grep -q "/portable" "$S"
 grep -q "Restart=always" "$S"
 grep -q "chmod 600" "$S"
 ! grep -qiE "lookbusy|neverIdle|waste" "$S"
+# A499c: the update check must not end the script when no MT5 update is waiting (set -e + pipefail)
+grep -q 'liveupdate/terminal64.exe 2>/dev/null | head -1 || true)"' "$S"
+grep -q 'pgrep -fi "metaeditor64"' "$S"
 echo "cloud setup checks passed"

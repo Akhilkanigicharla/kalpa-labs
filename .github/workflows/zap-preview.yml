@@ -28,7 +28,7 @@ jobs:
           node-version: "22"
       - name: Install build deps
         run: |
-          pip install pillow==12.3.0   # BotBhai build.py draws the demo cards with PIL
+          pip install pillow==13.0.0   # BotBhai build.py draws the demo cards with PIL
           npm ci --prefix 02-jobcard --no-audit --no-fund
       - name: Build + serve previews (8601 BotBhai, 8602 JobCard)
         run: |

@@ -39,6 +39,15 @@ Dates that matter: E-Commerce Rules 2026 amendment in force 1 Jan 2027 (30-day p
 
 § = 1 E-Commerce Rules 2020 (+2026) · 2 CCPA Dark Patterns Guidelines 2023 · 3 DPDP Act 2023 + Rules 2025 / SPDI Rules 2011 · 4 ASCI Code + Influencer Guidelines, CCPA Misleading Ads Guidelines 2022 · 5 SEBI (unregistered advice, finfluencer, past returns) · 6 CGST Act s.22/s.32 · 7 Razorpay website + prohibited list · 8 TRAI TCCCPR 2018 (2025 amendment) + WhatsApp opt-in policy · 9 IT Rules 2021 (2026 amendment) · 11 DPDP s.9 children
 
+## Marketing packs: posts on Kalpa's own social channels (19 Dec 2026, `00-hq/research/legal-social-posts-2026-12-19.md`)
+- Check each post for what is in it: claims (L16-L18, L25), prices (L3, L13, L23), urgency (L7), disguised ads (L11),
+  SEBI (L19-L22), kids (L28), AI people (L30).
+- L1, L2, L24, L26 are site-wide: E-Commerce Rules r.4(2)/(4) put identity and the grievance officer "on its platform"
+  (the website/app). Check them once against the pack's SITE-WIDE block; a post that lacks them is not a finding.
+- L29 (TRAI TCCCPR) covers telecom SMS and voice, not Telegram or other internet apps: no finding on these posts.
+- L18: a finding only when a post claims or implies a result; no disclaimer is needed when it makes no outcome claim.
+- L27: a finding only when a post itself asks for a phone number, WhatsApp opt-in or other personal data.
+
 ## Main sources (checked 13 Dec 2026)
 - E-Commerce Rules: PIB release on the 2026 amendment (livelaw.in copy); Khaitan & Co note 18 Sep 2026
 - Dark patterns: pib.gov.in PRID 1983994 (2023 guidelines), PRID 2134765 (2025 self-audit advisory); Business Standard Aug 2026 (fines)

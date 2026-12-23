@@ -17,7 +17,7 @@ const { BotBhai, SETUPS } = require("../../setups/index.js");
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const send = (status, body) => { const r = L.json(status, body, false); r.headers["Cache-Control"] = "no-store"; return r; };
-const ipOf = (e) => (e.headers && (e.headers["x-nf-client-connection-ip"] || String(e.headers["x-forwarded-for"] || "").split(",")[0].trim())) || "unknown";
+const ipOf = (e) => L.clientIp(e, "unknown");
 const bearer = (e) => ((((e.headers && (e.headers.authorization || e.headers.Authorization)) || "").match(/^Bearer\s+(\S{8,7000})$/)) || [])[1] || "";
 const hashOf = (cfg) => crypto.createHash("sha256").update(JSON.stringify(cfg || {})).digest("hex").slice(0, 16);
 const audit = (client_id, action, detail) => L.db("audit_log", { method: "POST", prefer: "return=minimal", body: { client_id, action, detail } });

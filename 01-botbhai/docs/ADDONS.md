@@ -110,6 +110,15 @@ Lead with "more bookings", not "AI" (money-ways tweak).
 - [ ] Before/after at 360/768/1280 px (`glowup/compare.py`); owner reviews.
 - [ ] `test_tap_sweep.py` and `test_seo.py` pass on the new page.
 - [ ] Hand over files; help put them on the owner's own domain. Withdrawal: stop and delete within 30 days.
+- [ ] Handover checks (added 19 Dec 2026 from the "10 things before you hand over the site" reel; Kalpa's own wording):
+  - [ ] The page opens on the owner's own address, and `http://` goes to `https://` (no "Not secure" on a phone).
+  - [ ] Tab icon shows (`test_seo.py` row 21) and every photo stays under 200 KB (row 13).
+  - [ ] Paste the link into WhatsApp once: the share picture and title show (row 18 checks the tags only).
+  - [ ] Every button that reaches the owner (WhatsApp, call, map, any form) tested once from a phone; the test message reached the owner.
+  - [ ] Show the owner how to add the site to their own Google Search Console and submit the sitemap (their Google account, not ours).
+  - [ ] Visitor counts: none by default. If the owner asks for them, that is a new decision for Akhil (a free, cookie-free counter and a privacy line).
+  - [ ] Short handover note plus a 2 to 3 minute screen recording in the owner's language: where the files are, how to change a photo or a line of text, and how to reach us.
+- [ ] Monthly care plan after handover: an idea from the same reel, **not offered**. No price until Akhil says yes and the price is checked against market data.
 
 ## 5. Waiting on Akhil
 1. Done 12 Dec 2026: Akhil said yes to ₹999 a win-back campaign and ₹4,999 a glow-up.

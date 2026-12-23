@@ -26,7 +26,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import memory  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "legal", "advisory"]  # A491
+WORLDS = ["b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "legal", "advisory", "marketing"]  # A491
 REPO = "Akhilkanigicharla/kalpa-labs"
 STATES = ["todo", "doing", "review", "done", "rejected"]
 

@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test the feed
         run: |
-          python3 -m pip install -q pytest==8.3.3
+          python3 -m pip install -q pytest==9.1.1
           cd 07-trading && python3 -m pytest -q -p no:cacheprovider tests/test_mlfeed.py
       - name: SSH key
         env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}" }

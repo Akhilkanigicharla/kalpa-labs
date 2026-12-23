@@ -1,7 +1,8 @@
 // Kalpa admin console (A132): every salon's health on one phone screen, pause/resume a bot, read-only support view.
 //
 //   GET  /.netlify/functions/admin                         → { clients: [{ id, name, niche, active, health, last_message_at,
-//                                                              reminders_week, errors_today }] }
+//                                                              reminders_week, errors_today, joined_at, last_bill }] }
+//        last_bill = { period, rupees, status: "due" | "paid" } of the newest non-void invoice, or null (admin page reel, 23 Dec 2026)
 //   POST { action: "pause" | "resume", client_id }         flips clients.active (every bot function skips paused salons)
 //   POST { action: "view", client_id }                     last 40 messages, numbers masked; written to audit_log FIRST
 //   POST { action: "erase", client_id, contact?, confirm: "ERASE" }   the privacy promise (audit 17 Dec 2026, row 118):
@@ -20,7 +21,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const JWT = /^[\w-]{1,2000}\.[\w-]{1,4000}\.[\w-]{1,1000}$/;
 const DAY = 864e5;
 const send = (status, body) => { const r = L.json(status, body, false); r.headers["Cache-Control"] = "no-store"; return r; };
-const ipOf = (e) => (e.headers && (e.headers["x-nf-client-connection-ip"] || String(e.headers["x-forwarded-for"] || "").split(",")[0].trim())) || "unknown";
+const ipOf = (e) => L.clientIp(e, "unknown");
 
 // → { by } for an admin, "owner" for a signed-in non-admin, null otherwise.
 async function whoIs(event) {
@@ -57,18 +58,22 @@ async function health() {
   const weekAgo = Date.now() - 7 * DAY, today = istMidnightIso();
   const rows = await Promise.all(clients.map(async (c) => {
     const id = L.enc(c.id);
-    const [[last], leads, members, errors] = await Promise.all([
+    const [[last], leads, members, errors, [bill]] = await Promise.all([
       L.db(`messages?client_id=eq.${id}&select=created_at&order=created_at.desc&limit=1`),
       L.dbAll(`leads?client_id=eq.${id}&select=details`),
       L.dbAll(`members?client_id=eq.${id}&select=reminders`),
       L.db(`bot_errors?client_id=eq.${id}&at=gte.${L.enc(today)}&select=at&limit=1000`),
+      // Admin page reel (23 Dec 2026, items 2 + 4): the newest bill stands in for "what plan they're on" (BotBhai bills by hand).
+      L.db(`invoices?client_id=eq.${id}&status=in.(due,paid)&select=period,total_paise,status,issued_on&order=issued_on.desc&limit=1`),
     ]);
     const reminders = leads.reduce((n, l) => n + stamps((l.details || {}).reminders, weekAgo), 0) + members.reduce((n, m) => n + stamps(m.reminders, weekAgo), 0);
     const lastAt = last ? last.created_at : null;
     const active = c.active !== false, errs = (errors || []).length;
     const quiet = !lastAt || Date.now() - Date.parse(lastAt) > 3 * DAY;
     return { id: c.id, name: String((c.config && c.config.business) || c.name || "").slice(0, 120), niche: c.niche, active,
-      health: !active ? "paused" : errs ? "errors" : quiet ? "quiet" : "ok", last_message_at: lastAt, reminders_week: reminders, errors_today: errs };
+      health: !active ? "paused" : errs ? "errors" : quiet ? "quiet" : "ok", last_message_at: lastAt, reminders_week: reminders, errors_today: errs,
+      joined_at: c.created_at || null,
+      last_bill: bill ? { period: bill.period ? String(bill.period).slice(0, 40) : null, rupees: Math.round(Number(bill.total_paise) || 0) / 100, status: bill.status === "paid" ? "paid" : "due" } : null };
   }));
   const rank = { errors: 0, quiet: 1, ok: 2, paused: 3 };
   return rows.sort((a, b) => rank[a.health] - rank[b.health] || a.name.localeCompare(b.name));

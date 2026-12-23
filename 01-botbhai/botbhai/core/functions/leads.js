@@ -1,14 +1,14 @@
 // Owner dashboard API: GET /.netlify/functions/leads  with header  Authorization: Bearer <dashboard_token>
 // Returns that client's leads (newest first) and recent messages. The token is the only key, so it never goes in the
 // URL (URLs end up in browser history and server logs), and the reply has no CORS header (dashboard is same-site).
-const { db, json: json0, istTodayIso, keyHash, rateHit } = require("./_lib.js");
+const { db, json: json0, istTodayIso, keyHash, rateHit, clientIp } = require("./_lib.js");
 // The reply holds customers' names and numbers: never kept by a browser or proxy cache (audit 17 Dec 2026, row 90).
 const json = (status, body) => { const r = json0(status, body, false); r.headers["Cache-Control"] = "no-store"; return r; };
 
 // Brute force protection: tokens are random UUIDs, and each IP gets at most 30 tries a minute. The count lives in the
 // database (rate_hit), so it holds across function instances (world rule; audit 17 Dec 2026 row 90: it was an in-memory map).
 exports.handler = async (event) => {
-  const ip = (event.headers && (event.headers["x-nf-client-connection-ip"] || String(event.headers["x-forwarded-for"] || "").split(",")[0].trim())) || "anon";
+  const ip = clientIp(event, "anon");
   if (!(await rateHit(`leads:ip:${ip}`, 60, 30))) return json(429, { error: "too many requests, wait a minute" });
   const auth = (event.headers && (event.headers.authorization || event.headers.Authorization)) || "";
   if (auth.length > 200) return json(401, { error: "invalid token" }); // a real header is "Bearer " + 36 characters

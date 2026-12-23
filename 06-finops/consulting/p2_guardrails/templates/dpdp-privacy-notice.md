@@ -36,7 +36,7 @@ You can withdraw consent at any time, as easily as you gave it: {{notice.withdra
 You can ask us for a summary of the personal data we hold about you and how we use it; to correct, complete, update or erase it; and to name another person to act for you if you die or cannot act yourself. Ask here: {{notice.rights_how}}. We reply within {{notice.response_days}} days. [LAWYER CHECK]
 
 ## 9. Questions and complaints
-Our contact for data questions and complaints: {{company.grievance_name}}, {{company.grievance_email}}, {{company.grievance_phone}}. Please write to us first. If you are not satisfied with our answer, you can complain to the Data Protection Board of India. [LAWYER CHECK]
+Our contact for data questions and complaints: {{company.grievance_name}}, {{company.grievance_email}}, {{company.grievance_phone}}. Please write to us first. If you are not satisfied with our answer, you can use any remedy the law gives you; from 13 May 2027 you can also complain to the Data Protection Board of India. [LAWYER CHECK]
 
 ## 10. Children
 {{notice.children_text}} [LAWYER CHECK]

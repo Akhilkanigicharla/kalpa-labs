@@ -1,0 +1,658 @@
+{
+ "trades": 14828,
+ "usd": 26365.0,
+ "D1_stacking": {
+  "add to loser": {
+   "trades": 2231,
+   "mean_r": 0.217,
+   "win": 0.118,
+   "usd": 2583.0
+  },
+  "add to winner": {
+   "trades": 3170,
+   "mean_r": 0.147,
+   "win": 0.215,
+   "usd": 4843.0
+  },
+  "single": {
+   "trades": 5568,
+   "mean_r": 0.091,
+   "win": 0.2,
+   "usd": 6579.0
+  }
+ },
+ "D2_after_last": {
+  "after 2+ losses": {
+   "trades": 9179,
+   "mean_r": 0.178,
+   "win": 0.243,
+   "usd": 20409.0
+  },
+  "after loss": {
+   "trades": 1720,
+   "mean_r": -0.128,
+   "win": 0.277,
+   "usd": -1281.0
+  },
+  "after win": {
+   "trades": 3926,
+   "mean_r": 0.087,
+   "win": 0.349,
+   "usd": 7264.0
+  },
+  "first": {
+   "trades": 3,
+   "mean_r": -1.0,
+   "win": 0.0,
+   "usd": -27.0
+  }
+ },
+ "D3_D4_per_setup": {
+  "Donchian H1": {
+   "trades": 1550,
+   "mean_r": 0.045,
+   "usd": 2209.0,
+   "sample": "ok",
+   "vol": {
+    "calm": {
+     "trades": 567,
+     "mean_r": 0.317,
+     "win": 0.347,
+     "usd": 3018.0
+    },
+    "normal": {
+     "trades": 460,
+     "mean_r": -0.007,
+     "win": 0.293,
+     "usd": 67.0
+    },
+    "wild": {
+     "trades": 523,
+     "mean_r": -0.205,
+     "win": 0.254,
+     "usd": -876.0
+    }
+   },
+   "trend": {
+    "down": {
+     "trades": 451,
+     "mean_r": 0.015,
+     "win": 0.299,
+     "usd": 487.0
+    },
+    "up": {
+     "trades": 1099,
+     "mean_r": 0.057,
+     "win": 0.3,
+     "usd": 1722.0
+    }
+   },
+   "last_12m": {
+    "trades": 123,
+    "mean_r": 0.429
+   }
+  },
+  "Donchian H4": {
+   "trades": 210,
+   "mean_r": 0.319,
+   "usd": 2767.0,
+   "sample": "ok",
+   "vol": {
+    "calm": {
+     "trades": 75,
+     "mean_r": 0.556,
+     "win": 0.373,
+     "usd": 1279.0
+    },
+    "normal": {
+     "trades": 54,
+     "mean_r": 0.493,
+     "win": 0.407,
+     "usd": 981.0
+    },
+    "wild": {
+     "trades": 81,
+     "mean_r": -0.018,
+     "win": 0.346,
+     "usd": 507.0
+    }
+   },
+   "trend": {
+    "down": {
+     "trades": 68,
+     "mean_r": 0.241,
+     "win": 0.309,
+     "usd": 371.0
+    },
+    "up": {
+     "trades": 142,
+     "mean_r": 0.356,
+     "win": 0.401,
+     "usd": 2396.0
+    }
+   },
+   "last_12m": {
+    "trades": 15,
+    "mean_r": 0.414
+   }
+  },
+  "Donchian M30": {
+   "trades": 2675,
+   "mean_r": 0.07,
+   "usd": 3407.0,
+   "sample": "ok",
+   "vol": {
+    "calm": {
+     "trades": 962,
+     "mean_r": 0.174,
+     "win": 0.323,
+     "usd": 1693.0
+    },
+    "normal": {
+     "trades": 800,
+     "mean_r": -0.041,
+     "win": 0.287,
+     "usd": -108.0
+    },
+    "wild": {
+     "trades": 913,
+     "mean_r": 0.057,
+     "win": 0.287,
+     "usd": 1821.0
+    }
+   },
+   "trend": {
+    "down": {
+     "trades": 790,
+     "mean_r": 0.059,
+     "win": 0.297,
+     "usd": 1588.0
+    },
+    "up": {
+     "trades": 1885,
+     "mean_r": 0.074,
+     "win": 0.301,
+     "usd": 1818.0
+    }
+   },
+   "last_12m": {
+    "trades": 200,
+    "mean_r": 0.617
+   }
+  },
+  "EMT M5": {
+   "trades": 727,
+   "mean_r": -0.069,
+   "usd": -1420.0,
+   "sample": "ok",
+   "vol": {
+    "calm": {
+     "trades": 143,
+     "mean_r": -0.126,
+     "win": 0.762,
+     "usd": -407.0
+    },
+    "normal": {
+     "trades": 226,
+     "mean_r": -0.123,
+     "win": 0.743,
+     "usd": -991.0
+    },
+    "wild": {
+     "trades": 358,
+     "mean_r": -0.012,
+     "win": 0.821,
+     "usd": -22.0
+    }
+   },
+   "trend": {
+    "down": {
+     "trades": 168,
+     "mean_r": -0.094,
+     "win": 0.78,
+     "usd": -469.0
+    },
+    "up": {
+     "trades": 559,
+     "mean_r": -0.061,
+     "win": 0.787,
+     "usd": -951.0
+    }
+   },
+   "last_12m": {
+    "trades": 106,
+    "mean_r": -0.043
+   }
+  },
+  "MSNR fresh_v long H12": {
+   "trades": 384,
+   "mean_r": 0.17,
+   "usd": 2233.0,
+   "sample": "ok",
+   "vol": {
+    "calm": {
+     "trades": 149,
+     "mean_r": 0.157,
+     "win": 0.403,
+     "usd": 673.0
+    },
+    "normal": {
+     "trades": 93,
+     "mean_r": 0.163,
+     "win": 0.398,
+     "usd": 277.0
+    },
+    "wild": {
+     "trades": 142,
+     "mean_r": 0.188,
+     "win": 0.423,
+     "usd": 1284.0
+    }
+   },
+   "trend": {
+    "down": {
+     "trades": 95,
+     "mean_r": 0.167,
+     "win": 0.421,
+     "usd": 179.0
+    },
+    "up": {
+     "trades": 289,
+     "mean_r": 0.171,
+     "win": 0.405,
+     "usd": 2054.0
+    }
+   },
+   "last_12m": {
+    "trades": 24,
+    "mean_r": -0.06
+   }
+  },
+  "News drift": {
+   "trades": 105,
+   "mean_r": 0.202,
+   "usd": 907.0,
+   "sample": "ok",
+   "vol": {
+    "calm": {
+     "trades": 40,
+     "mean_r": 0.361,
+     "win": 0.425,
+     "usd": 617.0
+    },
+    "normal": {
+     "trades": 31,
+     "mean_r": 0.255,
+     "win": 0.516,
+     "usd": 443.0
+    },
+    "wild": {
+     "trades": 34,
+     "mean_r": -0.032,
+     "win": 0.324,
+     "usd": -154.0
+    }
+   },
+   "trend": {
+    "down": {
+     "trades": 24,
+     "mean_r": 0.096,
+     "win": 0.458,
+     "usd": 22.0
+    },
+    "up": {
+     "trades": 81,
+     "mean_r": 0.234,
+     "win": 0.407,
+     "usd": 885.0
+    }
+   },
+   "last_12m": {
+    "trades": 11,
+    "mean_r": -0.587
+   }
+  },
+  "Order block strong": {
+   "trades": 183,
+   "mean_r": 0.153,
+   "usd": 890.0,
+   "sample": "ok",
+   "vol": {
+    "calm": {
+     "trades": 59,
+     "mean_r": 0.071,
+     "win": 0.407,
+     "usd": 190.0
+    },
+    "normal": {
+     "trades": 48,
+     "mean_r": 0.246,
+     "win": 0.438,
+     "usd": 150.0
+    },
+    "wild": {
+     "trades": 76,
+     "mean_r": 0.159,
+     "win": 0.395,
+     "usd": 550.0
+    }
+   },
+   "trend": {
+    "down": {
+     "trades": 43,
+     "mean_r": 0.08,
+     "win": 0.419,
+     "usd": 87.0
+    },
+    "up": {
+     "trades": 140,
+     "mean_r": 0.176,
+     "win": 0.407,
+     "usd": 802.0
+    }
+   },
+   "last_12m": {
+    "trades": 15,
+    "mean_r": -0.149
+   }
+  },
+  "Pullback M15": {
+   "trades": 2695,
+   "mean_r": 0.185,
+   "usd": 4699.0,
+   "sample": "ok",
+   "vol": {
+    "calm": {
+     "trades": 886,
+     "mean_r": 0.467,
+     "win": 0.147,
+     "usd": 3066.0
+    },
+    "normal": {
+     "trades": 808,
+     "mean_r": 0.175,
+     "win": 0.14,
+     "usd": 520.0
+    },
+    "wild": {
+     "trades": 1001,
+     "mean_r": -0.057,
+     "win": 0.149,
+     "usd": 1113.0
+    }
+   },
+   "trend": {
+    "down": {
+     "trades": 721,
+     "mean_r": 0.409,
+     "win": 0.147,
+     "usd": 1977.0
+    },
+    "up": {
+     "trades": 1974,
+     "mean_r": 0.103,
+     "win": 0.145,
+     "usd": 2722.0
+    }
+   },
+   "last_12m": {
+    "trades": 169,
+    "mean_r": 0.747
+   }
+  },
+  "Pullback M5": {
+   "trades": 4049,
+   "mean_r": 0.174,
+   "usd": 3690.0,
+   "sample": "ok",
+   "vol": {
+    "calm": {
+     "trades": 1223,
+     "mean_r": 0.47,
+     "win": 0.114,
+     "usd": 2347.0
+    },
+    "normal": {
+     "trades": 1151,
+     "mean_r": 0.086,
+     "win": 0.088,
+     "usd": 242.0
+    },
+    "wild": {
+     "trades": 1675,
+     "mean_r": 0.018,
+     "win": 0.094,
+     "usd": 1101.0
+    }
+   },
+   "trend": {
+    "down": {
+     "trades": 1076,
+     "mean_r": 0.307,
+     "win": 0.102,
+     "usd": 666.0
+    },
+    "up": {
+     "trades": 2973,
+     "mean_r": 0.125,
+     "win": 0.097,
+     "usd": 3023.0
+    }
+   },
+   "last_12m": {
+    "trades": 352,
+    "mean_r": 0.703
+   }
+  },
+  "Volume profile H1": {
+   "trades": 812,
+   "mean_r": 0.046,
+   "usd": 1225.0,
+   "sample": "ok",
+   "vol": {
+    "calm": {
+     "trades": 292,
+     "mean_r": 0.075,
+     "win": 0.445,
+     "usd": 705.0
+    },
+    "normal": {
+     "trades": 220,
+     "mean_r": 0.051,
+     "win": 0.455,
+     "usd": 424.0
+    },
+    "wild": {
+     "trades": 300,
+     "mean_r": 0.015,
+     "win": 0.43,
+     "usd": 96.0
+    }
+   },
+   "trend": {
+    "down": {
+     "trades": 227,
+     "mean_r": 0.038,
+     "win": 0.427,
+     "usd": 324.0
+    },
+    "up": {
+     "trades": 585,
+     "mean_r": 0.049,
+     "win": 0.448,
+     "usd": 901.0
+    }
+   },
+   "last_12m": {
+    "trades": 65,
+    "mean_r": 0.081
+   }
+  },
+  "Williams breakout": {
+   "trades": 1438,
+   "mean_r": 0.088,
+   "usd": 5759.0,
+   "sample": "ok",
+   "vol": {
+    "calm": {
+     "trades": 506,
+     "mean_r": 0.138,
+     "win": 0.534,
+     "usd": 2238.0
+    },
+    "normal": {
+     "trades": 397,
+     "mean_r": 0.051,
+     "win": 0.494,
+     "usd": 1450.0
+    },
+    "wild": {
+     "trades": 535,
+     "mean_r": 0.068,
+     "win": 0.501,
+     "usd": 2071.0
+    }
+   },
+   "trend": {
+    "down": {
+     "trades": 406,
+     "mean_r": 0.041,
+     "win": 0.495,
+     "usd": 1358.0
+    },
+    "up": {
+     "trades": 1032,
+     "mean_r": 0.106,
+     "win": 0.516,
+     "usd": 4401.0
+    }
+   },
+   "last_12m": {
+    "trades": 128,
+    "mean_r": 0.164
+   }
+  }
+ },
+ "D5_tail": {
+  "worst_day": -376.0,
+  "worst_5d": -851.0,
+  "cvar95": -183.0,
+  "cvar99": -250.0,
+  "days_below_minus_250": 12,
+  "longest_losing_run": 49,
+  "p_fall_800_in_a_year": 0.9818,
+  "p_day_minus_250_in_a_year": 0.6567,
+  "median_year_usd": 2104.0,
+  "p5_year_usd": -2098.0
+ },
+ "D5b_tail_per_10k": {
+  "worst_day": -188.0,
+  "worst_5d": -412.0,
+  "cvar95": -106.0,
+  "cvar99": -137.0,
+  "days_below_minus_250": 0,
+  "longest_losing_run": 49,
+  "p_fall_800_in_a_year": 0.7926,
+  "p_day_minus_250_in_a_year": 0.0,
+  "median_year_usd": 1239.0,
+  "p5_year_usd": -1268.0
+ },
+ "D6_costs": {
+  "extra_spread_usd": 7979.0,
+  "swap_usd": 4554.0,
+  "per_setup_r_drop": {
+   "Donchian H1": 0.049,
+   "Donchian H4": 0.056,
+   "Donchian M30": 0.057,
+   "EMT M5": 0.073,
+   "MSNR fresh_v long H12": 0.045,
+   "News drift": 0.06,
+   "Order block strong": 0.064,
+   "Pullback M15": 0.109,
+   "Pullback M5": 0.128,
+   "Volume profile H1": 0.035,
+   "Williams breakout": 0.039
+  },
+  "base_usd": 26365.0,
+  "extra_cost_usd": 12532.0,
+  "after_usd": 13833.0,
+  "mean_r_drop": 0.0829,
+  "mean_nights": 1.14
+ },
+ "D7_concentration": {
+  "top_setup": "Williams breakout",
+  "top_share_of_profit": 0.207,
+  "share_by_setup": {
+   "Williams breakout": 0.207,
+   "Pullback M15": 0.169,
+   "Pullback M5": 0.133,
+   "Donchian M30": 0.123,
+   "Donchian H4": 0.1,
+   "MSNR fresh_v long H12": 0.08,
+   "Donchian H1": 0.08,
+   "Volume profile H1": 0.044,
+   "News drift": 0.033,
+   "Order block strong": 0.032,
+   "EMT M5": -0.051
+  },
+  "multi_trade_days": 2230,
+  "same_side_share": 0.572
+ },
+ "flags": [
+  "Donchian H1: loses in vol 'normal' (460 trades, -0.007R)",
+  "Donchian H1: loses in vol 'wild' (523 trades, -0.205R)",
+  "Donchian H4: loses in vol 'wild' (81 trades, -0.018R)",
+  "Donchian M30: loses in vol 'normal' (800 trades, -0.041R)",
+  "EMT M5: loses in vol 'calm' (143 trades, -0.126R)",
+  "EMT M5: loses in vol 'normal' (226 trades, -0.123R)",
+  "EMT M5: loses in vol 'wild' (358 trades, -0.012R)",
+  "EMT M5: loses in trend 'down' (168 trades, -0.094R)",
+  "EMT M5: loses in trend 'up' (559 trades, -0.061R)",
+  "EMT M5: negative over the last 12 months (106 trades, -0.043R)",
+  "News drift: loses in vol 'wild' (34 trades, -0.032R)",
+  "Pullback M15: loses in vol 'wild' (1001 trades, -0.057R)"
+ ],
+ "check_vs_min_lot_v17": 26365.0,
+ "D9_without_emt_m5": {
+  "v1.7": {
+   "trades": 14828,
+   "usd": 26365.0,
+   "max_dd": 4492.0,
+   "worst_day": -376.0,
+   "last_12m": 10443.0,
+   "years": {
+    "2016": 596.0,
+    "2017": 1481.0,
+    "2018": -2694.0,
+    "2019": 1137.0,
+    "2020": 4399.0,
+    "2021": -1583.0,
+    "2022": 2072.0,
+    "2023": 2600.0,
+    "2024": 2127.0,
+    "2025": 5753.0,
+    "2026": 10477.0
+   }
+  },
+  "v1.7 without EMT M5": {
+   "trades": 14091,
+   "usd": 27998.0,
+   "max_dd": 4813.0,
+   "worst_day": -429.0,
+   "last_12m": 10437.0,
+   "years": {
+    "2016": 680.0,
+    "2017": 1576.0,
+    "2018": -2692.0,
+    "2019": 1063.0,
+    "2020": 4409.0,
+    "2021": -1334.0,
+    "2022": 2132.0,
+    "2023": 2809.0,
+    "2024": 2531.0,
+    "2025": 6283.0,
+    "2026": 10541.0
+   }
+  }
+ }
+}

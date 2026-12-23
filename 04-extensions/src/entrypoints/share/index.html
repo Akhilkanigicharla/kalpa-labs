@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tab Lifeboat · tabs shared with you</title>
+    <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="/tap.css">
+<script src="/tap.js" defer></script>
+</head>
+  <body class="page">
+    <main class="wrap narrow">
+      <header class="top">
+        <span class="mark" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></svg></span>
+        <div><h1 id="title" tabindex="-1">Tabs shared with you</h1><span id="sub" class="eyebrow">Checking the link…</span></div>
+      </header>
+      <div class="rule-dots" aria-hidden="true"></div>
+      <section class="card" aria-labelledby="h-act">
+        <h2 id="h-act">Open them</h2>
+        <p id="msg" role="status" aria-live="polite">Nothing opens until you choose.</p>
+        <div class="row">
+          <button id="open" type="button" class="primary" disabled>Open all</button>
+          <button id="save" type="button" class="secondary" disabled>Save for later</button>
+        </div>
+        <p id="invite" class="hint" hidden></p>
+      </section>
+      <section class="card" aria-labelledby="h-list">
+        <h2 id="h-list">What's in the link</h2>
+        <ul id="list" class="tabs share-list" aria-busy="true"><li class="empty">Loading…</li></ul>
+      </section>
+      <p class="hint privacy">These tabs came inside the link your friend sent. Tab Lifeboat opened nothing and sent nothing anywhere. Only web pages (http and https) are listed.</p>
+    </main>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

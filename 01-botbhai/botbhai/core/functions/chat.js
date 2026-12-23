@@ -17,7 +17,7 @@ async function handle(event) {
   if (!/^[0-9a-f-]{36}$/.test(clientId || "") || !/^[\w-]{6,64}$/.test(visitor || "") || typeof text !== "string" || !text.trim() || text.length > 500) return L.json(400, { error: "bad input" });
 
   // Anyone on the internet can call this, so cap traffic per visitor and per IP before touching the calendar.
-  const ip = (event.headers && (event.headers["x-nf-client-connection-ip"] || String(event.headers["x-forwarded-for"] || "").split(",")[0].trim())) || "unknown";
+  const ip = L.clientIp(event, "unknown");
   const [okVisitor, okIp] = await Promise.all([
     L.rateHit(`chat:v:${clientId}:${visitor}`, 600, 30),   // 30 messages per visitor per 10 minutes
     L.rateHit(`chat:ip:${clientId}:${ip}`, 600, 120),       // 120 per IP per 10 minutes (shared Wi-Fi friendly)

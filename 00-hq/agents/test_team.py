@@ -100,6 +100,8 @@ q = [{"id": f"K{i}", "world": "b1", "status": "review", "output": f"00-hq/knowle
       "updated": f"2026-12-1{i}T00:00:00Z"} for i in range(6)]
 q.append({"id": "C1", "world": "b1", "status": "review", "output": "00-hq/knowledge/K0.md", "kind": "code", "title": "Fix the post parser", "updated": "2026-12-19"})
 q.append({"id": "T1", "world": "b1", "status": "todo", "kind": "copy", "title": "Post later"})
+q.append({"id": "M-x-copy", "world": "b1", "status": "review", "output": "00-hq/knowledge/K0.md", "kind": "mkt_copy", "campaign": "M-x",
+          "title": "Post copy for a campaign", "updated": "2026-12-19T00:00:00Z"})  # a swarm stage: legal reads it in the pack
 json.dump(q, open(os.path.join(root, "00-hq/tasks/b1.json"), "w"))
 open(os.path.join(root, "00-hq/ROADMAP.md"), "w").write(
     "## CEO queue\n- [ ] **C7** b4 · (2 min, decide) price for `x/a.md` pick one\n- [x] **C8** b4 · (decide) done already\n"
@@ -107,11 +109,23 @@ open(os.path.join(root, "00-hq/ROADMAP.md"), "w").write(
 os.makedirs(os.path.join(root, "x")); open(os.path.join(root, "x/a.md"), "w").write("a")
 day = datetime.date(2026, 12, 13)
 queue, added, _ = W.watch("legal", day, root)
-t("legal watch takes newest public drafts first, up to 4 a day, never code or unfinished tasks",
+t("legal watch takes newest public drafts first, up to 4 a day, never code, unfinished tasks or swarm stages",
   added == ["L-K5", "L-K4", "L-K3", "L-K2"] and all(x["kind"] == "legal" and x["read"][1] == W.CHECKLIST for x in queue))
 json.dump(queue, open(os.path.join(root, "00-hq/tasks/legal.json"), "w"))
 _, again, _ = W.watch("legal", day, root)
 t("legal watch respects the daily cap", again == [])
+# A marketing pack that arrives after the 4 daily slots are used still goes to legal the same day, in its own lane (19 Dec 2026)
+open(os.path.join(root, "00-hq/knowledge/P1.md"), "w").write("pack")
+mq = [{"id": f"M-x-pack{i}", "world": "marketing", "status": "review", "output": "00-hq/knowledge/P1.md", "kind": "pack", "legal_gate": True,
+       "title": "Marketing pack for legal review", "updated": "2026-12-13"} for i in range(3)]
+json.dump(mq, open(os.path.join(root, "00-hq/tasks/marketing.json"), "w"))
+lq, packs, _ = W.watch("legal", day, root)
+t("a marketing pack skips the used-up daily slots, at most PACK_CAP a day", packs == ["L-M-x-pack0", "L-M-x-pack1"][:W.PACK_CAP]
+  and all(x.get("pack") for x in lq if x["id"] in packs))
+json.dump(lq, open(os.path.join(root, "00-hq/tasks/legal.json"), "w"))
+t("packs do not use up the other drafts' slots either", W.watch("legal", day, root)[1] == [])
+os.remove(os.path.join(root, "00-hq/tasks/marketing.json"))
+json.dump(queue, open(os.path.join(root, "00-hq/tasks/legal.json"), "w"))
 _, nextday, _ = W.watch("legal", day + datetime.timedelta(days=1), root)
 t("next day it continues with the rest, never twice", nextday == ["L-K1", "L-K0"])
 queue, added, _ = W.watch("advisory", day, root)

@@ -8,7 +8,7 @@ export const PAY = { in: '/apps/pay/photo-in/', intl: '/apps/pay/photo-intl/' };
 export const CHECK = '/apps/api/unlock';
 export const RESTORE = '/apps/api/restore';
 const KEY = (item) => 'kalpa-unlock:' + item;
-export const PID = /^pay_[A-Za-z0-9]{6,40}$/;
+export const PID = /^(pay_|pp_)[A-Za-z0-9]{6,40}$/;   // Razorpay (India) or PayPal (outside India, pp_ + capture ID)
 
 // The stored unlock, if it has the right shape. Shape alone never means paid.
 export function readStored(storage, item = ITEM) {
@@ -42,13 +42,14 @@ export async function checkUnlock(storage, { fetchImpl = globalThis.fetch, now =
   if (r.status !== 200) return { paid: false, until: u.exp, why: r.status === 400 ? 'refused' : 'offline', pid: u.pid };
   if (r.j.ok === true && r.j.item === item && r.j.exp === u.exp) return { paid: true, until: u.exp, pid: u.pid };
   if (r.j.expired) return { paid: false, until: u.exp, why: 'expired', expired: true };
+  if (r.j.refunded) return { paid: false, until: 0, why: 'refunded' };
   return { paid: false, until: 0, why: 'refused' };
 }
 
 // Restore with a payment ID: {ok:true, unlock} (saved in this browser) or {ok:false, message} in plain words.
 export async function restoreUnlock(storage, paymentId, { fetchImpl = globalThis.fetch, item = ITEM } = {}) {
   const pid = String(paymentId || '').trim();
-  if (!PID.test(pid)) return { ok: false, message: 'A payment ID starts with pay_ (for example pay_N1a2B3c4D5e6F7). Copy it from the email Razorpay sent you.' };
+  if (!PID.test(pid)) return { ok: false, message: 'A payment ID starts with pay_ (in the email Razorpay sent you) or pp_ (shown after a PayPal payment).' };
   let r;
   try { r = await postJson(fetchImpl, RESTORE, { payment_id: pid, unlocks: item }); } catch {
     return { ok: false, message: 'Could not reach Kalpa. Check your internet and tap Restore again.' };

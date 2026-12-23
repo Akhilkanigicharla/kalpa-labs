@@ -4,7 +4,7 @@ Akhil, 9 Nov 2026: "add them to whole Kalpa Labs". Source: the list in Josh Hoeg
 website". Checks below are ours. Applies to every **public** page (our site, product landing pages, store/listing pages);
 app screens behind a login use `noindex` instead and skip the rest.
 
-**How to use it.** Run `python3 00-hq/site/tests/test_seo.py <site folder> <https://live-url>` (it checks 16 of the 20
+**How to use it.** Run `python3 00-hq/site/tests/test_seo.py <site folder> <https://live-url>` (it checks 17 of the 21
 automatically; works for any static site folder). Fill the 4 manual rows in that world's `design/seo-check.md`.
 Before ticking a public page: the checker passes and the manual rows are filled.
 
@@ -30,6 +30,7 @@ Before ticking a public page: the checker passes and the manual rows are filled.
 | 18 | og:image | og:title, og:description, og:url, og:image (1200×630, < 300 KB) + twitter:card, so WhatsApp/LinkedIn previews look right. | ✅ |
 | 19 | Search Console | Site verified in Google Search Console and the sitemap submitted (Akhil's Google account, laptop). | manual |
 | 20 | llms.txt | `/llms.txt` says in plain words what Kalpa offers, for whom, prices only if live, and links to key pages. | ✅ |
+| 21 | Favicon | Every public page has `<link rel="icon">` (Kalpa trio: `/favicon.ico` 32×32, `/favicon.svg`, `/apple-touch-icon.png` 180×180) and the file exists, so the tab, bookmarks and phone home screen show our mark. Added 19 Dec 2026 from the "10 things before you hand over the site" reel. | ✅ |
 
 Manual rows for `design/seo-check.md`: 14 (PageSpeed mobile score once live), 17 (slugs), 19 (Search Console), and a
 one-line note on the target search words (e.g. "WhatsApp bot for salons Hyderabad", "Telugu WhatsApp assistant").

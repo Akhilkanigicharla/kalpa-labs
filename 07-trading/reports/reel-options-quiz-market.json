@@ -1,0 +1,74 @@
+{
+ "^GVZ": {
+  "date": "2026-12-18",
+  "iv": 27.45,
+  "lo_52w": 20.72,
+  "hi_52w": 46.02,
+  "iv_rank": 0.266,
+  "iv_percentile": 0.594
+ },
+ "^VIX": {
+  "date": "2026-12-18",
+  "iv": 17.88,
+  "lo_52w": 13.47,
+  "hi_52w": 35.89,
+  "iv_rank": 0.197,
+  "iv_percentile": 0.538
+ },
+ "corr calm 2019": {
+  "days": 252,
+  "stock_sectors": 0.36,
+  "sectors_vs_tlt": -0.325,
+  "gold_vs_spy": -0.267,
+  "total_return_pct": {
+   "XLK": 49.9,
+   "XLE": 11.7,
+   "XLF": 31.9,
+   "XLU": 25.9,
+   "TLT": 14.1,
+   "GLD": 17.9
+  }
+ },
+ "corr crash 2008-10/11": {
+  "days": 54,
+  "stock_sectors": 0.822,
+  "sectors_vs_tlt": -0.501,
+  "gold_vs_spy": 0.007,
+  "total_return_pct": {
+   "XLK": -29.6,
+   "XLE": -26.8,
+   "XLF": -39.6,
+   "XLU": -16.7,
+   "TLT": 12.1,
+   "GLD": 6.3
+  }
+ },
+ "corr crash covid 2020": {
+  "days": 30,
+  "stock_sectors": 0.845,
+  "sectors_vs_tlt": -0.454,
+  "gold_vs_spy": 0.176,
+  "total_return_pct": {
+   "XLK": -25.1,
+   "XLE": -48.5,
+   "XLF": -36.7,
+   "XLU": -25.1,
+   "TLT": 15.1,
+   "GLD": -1.5
+  }
+ },
+ "corr bear 2022": {
+  "days": 198,
+  "stock_sectors": 0.469,
+  "sectors_vs_tlt": 0.03,
+  "gold_vs_spy": 0.091,
+  "total_return_pct": {
+   "XLK": -32.4,
+   "XLE": 49.3,
+   "XLF": -19.4,
+   "XLU": -11.3,
+   "TLT": -32.4,
+   "GLD": -10.5
+  }
+ }
+}

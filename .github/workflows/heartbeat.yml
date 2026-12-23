@@ -6,8 +6,7 @@
 # agents run (workflow_run), and the Cloudflare timer (cf-timer, once C65 is done) starts it every 2 h on time.
 name: heartbeat
 on:
-  schedule:
-    - cron: "13 */2 * * *"   # every 2 hours, odd minute (best effort: GitHub drops most slots)
+  # GitHub cron removed 18 Dec 2026: the Oracle timer starts this; oracle-backup.yml starts it if Oracle misses a slot
   workflow_run:
     workflows: [agents]
     types: [completed]

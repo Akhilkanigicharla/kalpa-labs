@@ -159,7 +159,7 @@ export function cardText(card, lang = "en") {
 const partsTotal = (card) => card.parts.reduce((s, p) => s + (p.rate || 0) * (p.qty || 1), 0);
 
 /** An edit note changes only what it mentions: new parts are added, a part said again gets its new amount. */
-export function mergeCard(prev, next) {
+export function mergeCard(prev, next) { // eng-check: ok proto: keys land on this one copy (a __proto__ key swaps only its prototype), never on Object.prototype
   const out = { ...prev, customer: { ...prev.customer } };
   for (const [k, v] of Object.entries(next.customer || {})) if (v) out.customer[k] = v;
   for (const k of ["appliance", "brand", "capacity_tons", "next_service"]) if (next[k] != null) out[k] = next[k];

@@ -36,7 +36,7 @@ function isAdmin(event) {
   const h = (s) => crypto.createHash("sha256").update(s).digest();
   return !!got && crypto.timingSafeEqual(h(got), h(want));
 }
-const ipOf = (event) => (event.headers && (event.headers["x-nf-client-connection-ip"] || String(event.headers["x-forwarded-for"] || "").split(",")[0].trim())) || "unknown";
+const ipOf = (event) => L.clientIp(event, "unknown");
 const istToday = (plusDays = 0) => new Date(Date.now() + 330 * 60000 + plusDays * 864e5).toISOString().slice(0, 10);
 const linkFor = (inv) => `${process.env.SITE_URL || ""}/.netlify/functions/billing?v=${inv.view_key}`;
 const view = (inv, now = new Date()) => Object.assign({}, inv, { link: linkFor(inv), overdue_days: B.overdueDays(inv, now) });

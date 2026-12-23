@@ -1,0 +1,68 @@
+{
+ "_note": "Marketing swarm crew v3 (Akhil, 18 Dec 2026: 'I want best AI marketing team in the world ... if needed build 60 agents ... use open source best model'). 26 agents in 7 groups: 16 write or think with free models (each on its own best-first free model list, runner.py ROUTES[kind]), 10 are code or small ML models with zero model calls. Why 26 and not 60: research/team-v3-2026-12-18.md. Handoffs follow 'hands_to' only (MAST, arXiv 2503.13657). Every public post still passes Vigil, Kavach, the legal team and Akhil's Post tap.",
+ "version": 3,
+ "_version_note": "Bump when a playbook changes how a stage passes its checks: campaigns stopped under an older version get one fresh start (swarm.restart_stale). Campaigns started under an older version finish on the stages of that version (legacy_stages).",
+ "pods": {
+  "intelligence": "What people need and what is trending, before anyone writes",
+  "strategy": "What to say, to whom, and the proof for it",
+  "creative": "The words, scripts and picture ideas",
+  "language": "Telugu and Hindi versions, and a meaning check on them",
+  "quality": "Checks in code, a judge from another model family, and the legal team",
+  "distribution": "When to post and which version wins",
+  "learning": "Reads results from Kalpa's own accounts and retrains the small models"
+ },
+ "agents": {
+  "Nadi": {"pod": "intelligence", "role": "Trend radar (Wikimedia pageviews en/te/hi + Kalpa's exam calendar, ML ranking)", "sop": null, "kind": null, "code": "ml/trends.py", "hands_to": ["Sutradhar"]},
+  "Janata": {"pod": "intelligence", "role": "Audience researcher", "sop": "mkt-audience", "kind": "mkt_research", "hands_to": ["Pratidwandi", "Sutradhar"]},
+  "Pratidwandi": {"pod": "intelligence", "role": "Competitor watcher (from research files in the repo only)", "sop": "mkt-competitor", "kind": "mkt_research", "hands_to": ["Sutradhar"]},
+  "Stambha": {"pod": "strategy", "role": "Pillar and topic picker (code: trend ideas and exams coming up go into the brief)", "sop": null, "kind": null, "code": "swarm.py stambha_context", "hands_to": ["Sutradhar"]},
+  "Sutradhar": {"pod": "strategy", "role": "Campaign strategist", "sop": "mkt-strategist", "kind": "mkt_plan", "hands_to": ["Scout"], "asks": ["advisory"]},
+  "Scout": {"pod": "strategy", "role": "Proof researcher", "sop": "mkt-researcher", "kind": "mkt_research", "hands_to": ["Ankush"]},
+  "Ankush": {"pod": "creative", "role": "Hook writer (10 opening lines)", "sop": "mkt-hooks", "kind": "mkt_hooks", "hands_to": ["Tula", "Kavi"]},
+  "Tula": {"pod": "creative", "role": "ML scorer: ranks hooks and posts (Upworthy-trained hook model, later our own results)", "sop": null, "kind": null, "code": "ml/scorer.py", "hands_to": ["Kavi", "Autopilot"]},
+  "Kavi": {"pod": "creative", "role": "English copywriter", "sop": "mkt-copywriter", "kind": "mkt_copy", "hands_to": ["Chitra", "Natya", "Rekha", "Bhasha", "Vani", "Sutra", "Doot"]},
+  "Chitra": {"pod": "creative", "role": "Carousel writer", "sop": "mkt-carousel", "kind": "mkt_script", "hands_to": ["Vidhi"]},
+  "Natya": {"pod": "creative", "role": "Reel and short-video script writer", "sop": "mkt-reel", "kind": "mkt_reel", "hands_to": ["Vidhi"]},
+  "Rekha": {"pod": "creative", "role": "Image prompt writer (for the free image maker)", "sop": "mkt-image", "kind": "mkt_image", "hands_to": ["Vidhi"]},
+  "Sutra": {"pod": "creative", "role": "SEO page writer", "sop": "mkt-seo", "kind": "mkt_copy", "hands_to": ["Vidhi"]},
+  "Doot": {"pod": "creative", "role": "Outreach drafter", "sop": "mkt-outreach", "kind": "mkt_outreach", "hands_to": ["Vidhi"]},
+  "Bhasha": {"pod": "language", "role": "Telugu writer", "sop": "mkt-bhasha", "kind": "telugu", "hands_to": ["Setu"]},
+  "Vani": {"pod": "language", "role": "Hindi writer", "sop": "mkt-hindi", "kind": "hindi", "hands_to": ["Setu"]},
+  "Setu": {"pod": "language", "role": "Back-translation checker (a non-Google model reads the Telugu and Hindi back)", "sop": "mkt-backcheck", "kind": "mkt_check", "hands_to": ["Vidhi"]},
+  "Lens": {"pod": "quality", "role": "Brand-voice critic (code rubric, no model); packs the work for legal", "sop": null, "kind": null, "hands_to": ["Kavi", "Vidhi"]},
+  "Kavach": {"pod": "quality", "role": "Code safety screen: no promises, no prices in tips, only Kalpa's links, length limits", "sop": null, "kind": null, "code": "ml/safety.py", "hands_to": ["Vidhi", "Autopilot"]},
+  "Vigil": {"pod": "quality", "role": "Judge of every stage, always from another model family than the writer", "sop": null, "kind": null, "code": "agents/runner.py", "hands_to": []},
+  "Vidhi": {"pod": "quality", "role": "Legal reviewer (legal team)", "sop": "legal-reviewer", "kind": "legal", "team": "legal", "hands_to": ["Kavi", "Autopilot"]},
+  "Kaal": {"pod": "distribution", "role": "Timing bandit (Thompson sampling per platform)", "sop": null, "kind": null, "code": "ml/timing.py", "hands_to": ["Autopilot"]},
+  "Prayog": {"pod": "distribution", "role": "A/B judge (Bayesian, small samples)", "sop": null, "kind": null, "code": "ml/abtest.py", "hands_to": ["Abhyas"]},
+  "Autopilot": {"pod": "distribution", "role": "Approve-or-skip cards to Akhil, then posting to brand accounts", "sop": null, "kind": null, "hands_to": []},
+  "Mapak": {"pod": "learning", "role": "Results reader (official APIs of Kalpa's own accounts only)", "sop": null, "kind": null, "code": "ml/learner.py", "hands_to": ["Abhyas"]},
+  "Abhyas": {"pod": "learning", "role": "Learner: updates the timing bandit, retrains the post scorer, writes the ML report", "sop": null, "kind": null, "code": "ml/learner.py", "hands_to": ["Tula", "Kaal"]}
+ },
+ "stages": [
+  {"stage": "audience", "owner": "Janata", "title": "Audience notes", "after": null},
+  {"stage": "competitor", "owner": "Pratidwandi", "title": "Competitor notes", "after": "audience", "product_only": true},
+  {"stage": "brief", "owner": "Sutradhar", "title": "Campaign brief", "after": ["audience", "competitor"]},
+  {"stage": "proof", "owner": "Scout", "title": "Proof points from the files", "after": "brief"},
+  {"stage": "hooks", "owner": "Ankush", "title": "10 opening hooks", "after": "proof"},
+  {"stage": "copy", "owner": "Kavi", "title": "3 English posts", "after": "hooks"},
+  {"stage": "carousel", "owner": "Chitra", "title": "Carousel script", "after": "copy", "asset": true},
+  {"stage": "reel", "owner": "Natya", "title": "Reel script", "after": "copy", "asset": true},
+  {"stage": "image", "owner": "Rekha", "title": "Image prompts", "after": "copy", "asset": true},
+  {"stage": "telugu", "owner": "Bhasha", "title": "Telugu versions of the 3 posts", "after": "copy"},
+  {"stage": "hindi", "owner": "Vani", "title": "Hindi versions of the 3 posts", "after": "copy"},
+  {"stage": "backcheck", "owner": "Setu", "title": "Meaning check of the Telugu and Hindi posts", "after": ["telugu", "hindi"]},
+  {"stage": "seo", "owner": "Sutra", "title": "SEO help page draft", "after": "copy", "product_only": true},
+  {"stage": "outreach", "owner": "Doot", "title": "Outreach message draft", "after": "copy", "product_only": true}
+ ],
+ "legacy_stages": {
+  "2": [
+   {"stage": "brief", "owner": "Sutradhar", "title": "Campaign brief", "after": null},
+   {"stage": "proof", "owner": "Scout", "title": "Proof points from the files", "after": "brief"},
+   {"stage": "copy", "owner": "Kavi", "title": "3 English posts", "after": "proof"},
+   {"stage": "telugu", "owner": "Bhasha", "title": "Telugu versions of the 3 posts", "after": "copy"},
+   {"stage": "seo", "owner": "Sutra", "title": "SEO help page draft", "after": "copy", "product_only": true},
+   {"stage": "outreach", "owner": "Doot", "title": "Outreach message draft", "after": "copy", "product_only": true}
+  ]
+ }
+}

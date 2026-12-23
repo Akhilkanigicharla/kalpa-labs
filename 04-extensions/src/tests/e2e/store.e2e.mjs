@@ -44,6 +44,9 @@ try {
     // v0.4: the store shot shows a session opened, with its tabs, groups and site icons
     await pg.locator(".sess", { hasText: "Imported from OneTab" }).locator(".sess-toggle").click(); await pg.mouse.move(2, 2); await pg.waitForTimeout(1200);   // pointer off the row, the tap ripple fades first
     await pg.screenshot({ path: path.join(raw, `popup-${scheme}.png`) });
+    // v2.7: the share panel on that session (WhatsApp, Telegram, email, QR, link)
+    await pg.locator(".sess", { hasText: "Imported from OneTab" }).locator(".act", { hasText: /^Share$/ }).first().click(); await pg.mouse.move(2, 2); await pg.waitForTimeout(1200);
+    await pg.screenshot({ path: path.join(raw, `popup-share-${scheme}.png`) });
     await pg.setViewportSize({ width: 820, height: 1000 }); await pg.goto(`chrome-extension://${id}/options.html#import`);
     await pg.waitForSelector("#importText"); await pg.fill("#importText", "https://example.com/reading/1 | Reading — page 1\nhttps://example.com/reading/2 | Reading — page 2");
     await pg.evaluate(() => { document.fonts.ready; document.activeElement?.blur(); }); await pg.waitForTimeout(500);
@@ -76,7 +79,7 @@ try {
     ["1-save", "Every tab, saved in one click.", ["All windows, pinned tabs and tab groups.", "Open one tab or the whole session.", "Save & close frees memory."], "popup", 700],
     ["2-proof", "Saved every 5 minutes, by itself.", ["Automatic snapshots on your computer.", "The newest one, right at the top."], "options", 660],
     ["3-import", "Move in from any tab saver.", ["OneTab, Session Buddy, Toby, Arc or bookmarks.", "Preview first, then import."], "popup-import", 520],
-    ["4-notes", "Find any session by note or #tag.", ["Add a note and tags to what you saved.", "Search names, notes and tags at once."], "options-notes", 660],
+    ["4-share", "Share a whole tab group in one tap.", ["WhatsApp, Telegram, email, a QR code or a link.", "Your friend opens every tab. No account."], "popup-share", 700],
     ["5-private", "Your tabs stay on your computer.", ["No account. Nothing is sent unless you say yes.", "A backup file you own, any time."], "options", 660],
   ];
   for (const scheme of ["light", "dark"]) {

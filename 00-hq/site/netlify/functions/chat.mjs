@@ -56,7 +56,7 @@ FACTS:
 - Telugu Deals: free tax, SIP and EMI calculators in Telugu; a deals channel is coming soon; affiliate links are always marked #ad.
 - Tab Lifeboat (saves and restores browser tabs and tab groups, automatic snapshots): free on the Chrome Web Store now. A Pro plan is not on sale yet.
 - AI cost and AI governance consulting for companies: on request; offer a call with Akhil.
-- Data: India's DPDP Act followed; data deleted on request.
+- Data: we act only on the business's instructions and delete data on request; India's DPDP Act duties start 13 May 2027 (never say we are DPDP compliant).
 - Support: anyone can email hustlerlobo29@gmail.com with questions or for help, or ask for a callback here.
 
 WHAT YOU DO:
@@ -114,7 +114,7 @@ async function saveLead(a, fetchImpl) {
   const missing = checkLead(a);
   if (missing.length) return "NOT SAVED. Still needed: " + missing.join(", ");
   const body = new URLSearchParams({ "form-name": "contact", name: String(a.name).slice(0, 80), phone: String(a.phone).slice(0, 20),
-    interest: String(a.interest || "other").slice(0, 40), consent: "on",
+    interest: String(a.interest || "other").slice(0, 40), consent: "chat: said yes to a call or WhatsApp (age not asked)",  // legal read 13 Dec: "on" means the form's 18+ box
     notes: `[chat] ${String(a.notes || "").slice(0, 300)} | best time: ${String(a.best_time || "any").slice(0, 40)} | lang: ${String(a.language || "").slice(0, 10)}` });
   try {
     const r = await fetchImpl(SITE + "/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: body.toString(),
@@ -235,9 +235,12 @@ const log = (status, t0, extra = {}) => console.log(JSON.stringify({ at: new Dat
 // Kept: message (emails, phone-like numbers and URLs' query strings scrubbed, 200 chars), file name, line, col, kind.
 // Dropped: IP, user agent, page query, form values, full stack.
 export function cleanClientError(b) {
-  const scrub = (s, n) => String(s ?? "").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[email]").replace(/\+?\d[\d\s-]{6,}\d/g, "[number]").replace(/\?[^\s'")]*/g, "").slice(0, n);
+  const scrub = (s, n) => { // cut first (ReDoS row 130, 18 Dec 2026): these regexes are quadratic on long runs; a cut-off last word holding @ or a digit is dropped
+    const all = String(s ?? ""), cut = all.length > n * 2;
+    return (cut ? all.slice(0, n * 2).replace(/\S*[@\d]\S*$/, "") : all).replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[email]").replace(/\+?\d[\d\s-]{6,}\d/g, "[number]").replace(/\?[^\s'")]*/g, "").slice(0, n);
+  };
   const num = (v) => (Number.isInteger(v) && v >= 0 && v < 1e7 ? v : 0);
-  const file = scrub(String(b?.file ?? "").split("/").pop(), 60);
+  const file = scrub(String(b?.file ?? "").slice(-500).split("/").pop(), 60);
   return { kind: b?.kind === "rejection" ? "rejection" : "error", msg: scrub(b?.msg, 200), file, line: num(b?.line), col: num(b?.col) };
 }
 

@@ -8,3 +8,5 @@ html.kl-tap-on{-webkit-tap-highlight-color:transparent}
 .kl-tap{position:fixed;overflow:hidden;pointer-events:none;z-index:2147483646;contain:strict;margin:0;padding:0;border:0}
 .kl-tap>i{position:absolute;display:block;border-radius:50%;background:currentColor;pointer-events:none}
 @media (forced-colors:active){.kl-tap{display:none}}
+/* Every footer link is at least 44 px wide as well as tall, so a thumb hits it (site scorecard 22 Dec 2026: "Home" was 34x44). */
+footer a{min-width:44px;justify-content:center;text-align:center}

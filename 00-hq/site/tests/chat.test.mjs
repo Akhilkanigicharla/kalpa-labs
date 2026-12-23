@@ -30,7 +30,7 @@ const call = (args) => ({ content: "", tool_calls: [{ id: "t1", function: { name
 f = fake([call({ name: "Ravi", phone: "+91 98480 12345", consent_said_yes: true, interest: "salon_pilot" }), { content: "Saved! Akhil will call you." }]);
 assert.strictEqual(await reply({ chatInput: "yes call me" }, { fetchImpl: f, env }), "Saved! Akhil will call you.");
 const form = f.calls.find((c) => c.url.endsWith("/"));
-assert.ok(form && form.body.includes("form-name=contact") && form.body.includes("consent=on"));
+assert.ok(form && form.body.includes("form-name=contact") && form.body.includes("consent=chat%3A+said+yes"));
 assert.match(JSON.parse(f.calls[2].body).messages.at(-1).content, /^SAVED/);
 // 5. no consent / fake details -> NOT SAVED, nothing posted
 f = fake([call({ name: "test", phone: "1111111111", consent_said_yes: false }), { content: "Need your yes." }]);
@@ -164,4 +164,16 @@ console.log("site chat tests passed (9 groups)");
   await reply({ chatInput: "call me" }, { fetchImpl: f, env, allowSave: async () => { asked++; return true; } });
   assert.strictEqual(asked, 1, "incomplete details did not use up the cap");
   console.log("callback cap per visitor per day: PASS");
+}
+
+// Row 130 (ReDoS, Akhil's 18 Dec 2026 pen-test reel): a huge client_error report is cut before the scrub regexes run.
+// Before the fix, 55,000 letters in msg took ~2.5 s per request (the email pattern rescans the run from every letter); a 1 MB body would run past the function's time limit.
+{
+  const { cleanClientError } = await import("../netlify/functions/chat.mjs");
+  const t0 = performance.now();
+  const c = cleanClientError({ msg: "a".repeat(1_000_000), file: "b".repeat(1_000_000) + "/a.js" });
+  assert.ok(performance.now() - t0 < 200, `client_error scrub took ${Math.round(performance.now() - t0)} ms`);
+  assert.ok(c.msg.length <= 200 && c.file === "a.js");
+  const ok = cleanClientError({ msg: "a@b.co " + "y".repeat(10) });
+  assert.strictEqual(ok.msg, "[email] yyyyyyyyyy");
 }

@@ -19,7 +19,16 @@ check(K.due(U(18, 50)) == ["agents.yml", "heartbeat.yml"], ":50 of an even hour 
 check(K.due(U(19, 50)) == ["agents.yml"], "odd hour: no heartbeat")
 check(K.due(U(15, 30)) == ["daily-brief.yml"], "21:00 IST daily brief")
 check(K.due(U(15, 35)) == [], "nothing at :35")
-check(sum(len(K.due(U(h, m))) for h in range(24) for m in range(0, 60, 5)) == 48 + 12 + 1, "61 starts a day")
+check(K.due(U(3, 5)) == ["worlds-health.yml"], "worlds health hourly (03:05 = 08:35 IST note)")
+check(K.due(U(3, 10)) == ["live-rooms.yml"] and K.due(U(4, 10)) == [] and K.due(U(19, 10)) == [], "live rooms odd hours 03-17")
+check("gold-demo-daily.yml" in K.due(U(16, 30)), "gold demo check 22:00 IST on a weekday")
+check(sum(len(K.due(U(h, m))) for h in range(24) for m in range(0, 60, 5)) == 48 + 12 + 1 + 24 + 8 + 1 + 1 + 3 + 8, "106 starts on an odd weekday (daily CEO job, autoship and job alerts included)")
+check(K.due(datetime(2026, 12, 18, 6, 35, tzinfo=timezone.utc)) == ["facts-audit.yml"] and K.due(U(6, 35)) == [], "free audit on even days 12:05 IST")
+check(K.due(U(3, 40)) == ["ceo-autopilot.yml"] and "ceo-autopilot.yml" not in K.due(U(3, 45)), "daily CEO money job at 09:10 IST")
+check(K.due(U(4, 25)) == ["autoship.yml"] and K.due(U(10, 25)) == ["autoship.yml"] and K.due(U(14, 55)) == ["autoship-deploy.yml"],
+      "autoship 09:55 + 15:55 IST, deploy check 20:25 IST")
+check(K.due(U(1, 45)) == ["job-alerts.yml"] and K.due(U(15, 45)) == ["job-alerts.yml"] and K.due(U(2, 45)) == [] and K.due(U(17, 45)) == [],
+      "job alerts 07:15-21:15 IST every 2 h")
 check(K.tick(U(7, 50, 3)) == U(7, 50) and K.tick(U(7, 52, 0)) == U(7, 50), "late start rounds down to the tick")
 
 calls = []
@@ -29,7 +38,7 @@ def fake(method, url, headers=None, body=None):
 check(K.run(U(18, 50), {}, "tok", fake) == ["n8n 200", "agents.yml 204", "heartbeat.yml 204"], "ping + 2 starts")
 check(calls[1][1].endswith("/actions/workflows/agents.yml/dispatches") and calls[1][0] == "POST" and calls[1][2] == "Bearer tok", "dispatch call")
 check(K.run(U(20, 20), {}, "", fake) == ["skip agents.yml (no GitHub token)"], "no token: no start, no ping at night")
-check(K.run(U(10, 5), {"N8N_PING_URL": "https://x.example/healthz"}, "", fake) == ["n8n 200"] and calls[-1][1] == "https://x.example/healthz", "ping url from timer.env")
-check(K.run(U(10, 5), {}, "", lambda *a, **k: "error URLError") == ["n8n error URLError"], "network error is reported, not raised")
+check(K.run(U(10, 15), {"N8N_PING_URL": "https://x.example/healthz"}, "", fake) == ["n8n 200"] and calls[-1][1] == "https://x.example/healthz", "ping url from timer.env")
+check(K.run(U(10, 15), {}, "", lambda *a, **k: "error URLError") == ["n8n error URLError"], "network error is reported, not raised")
 check(K.main(["--now", "2026-12-11T15:30:00Z", "--dry-run"]) == 0, "dry run")
 print(f"PASS kalpa timer: {n} checks")

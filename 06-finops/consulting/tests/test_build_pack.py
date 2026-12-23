@@ -49,7 +49,8 @@ def test_checks_catch_legal_limits_and_missing_items(tmp_path):
     a["policy"]["review_date"] = "2029-01-15"
     problems = build_pack.checks(a)
     joined = " | ".join(problems)
-    for s in ("at most 90", "at least 365", "includes English", "'Location' has no purpose", "named owner",
+    cap = build_pack.MAX_RESPONSE_DAYS_NOW if build_pack.date.today() < build_pack.SPDI_UNTIL else build_pack.MAX_RESPONSE_DAYS  # 30 days while SPDI applies (legal read 13 Dec)
+    for s in (f"at most {cap}", "at least 365", "includes English", "'Location' has no purpose", "named owner",
               "unknown column(s) colour", "at most 12 months later"):
         assert s in joined, s
     blanks, probs, _ = build_pack.build(a, tmp_path)

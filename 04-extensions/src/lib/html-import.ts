@@ -4,7 +4,20 @@
 import { CAPS } from "./model";
 import { LISTS_FORMAT, type ListIn } from "./importers";
 
-export const looksHtml = (t: string) => /^\s*(<!--[\s\S]*?-->\s*)*<(!doctype|html|head|meta|title|dl|h1)\b/i.test(t.replace(/^﻿/, ""));
+/** True when the file starts (after a BOM, spaces and HTML comments) with an HTML/bookmarks tag. Comments are skipped in a
+ *  loop, not with `(<!--[\s\S]*?-->\s*)*`: that regex backtracks exponentially and froze the page for 156 s on a 516-byte
+ *  file (ReDoS, row 130, 18 Dec 2026). */
+export function looksHtml(t: string): boolean {
+  let s = t.slice(0, 1 << 20).replace(/^﻿/, "");
+  for (let i = 0; i < 1000; i++) {
+    s = s.trimStart();
+    if (!s.startsWith("<!--")) return /^<(!doctype|html|head|meta|title|dl|h1)\b/i.test(s);
+    const end = s.indexOf("-->", 4);
+    if (end < 0) return false;
+    s = s.slice(end + 3);
+  }
+  return false;
+}
 
 /** How many lists (DL/UL) hold this element: its folder depth. */
 function depthOf(e: Element): number {

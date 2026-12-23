@@ -1,4 +1,5 @@
 pipecat-ai[sarvam,groq,google,silero,websocket]==1.13.0
-fastapi==0.115.6
+fastapi==0.168.3   # A504: 0.115.6 pulled starlette 0.41.3 (7 known holes: Host header, Range DoS, multipart DoS)
+starlette==1.10.0  # A504: pinned so the Docker build is repeatable; 0 known holes on PyPI 19 Dec 2026
 uvicorn[standard]==0.32.1
 aiohttp>=3.14,<4

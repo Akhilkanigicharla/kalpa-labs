@@ -94,7 +94,7 @@ function receiptHtml(r) {
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(r.title)} ${esc(r.serial)}</title><style>
 :root{--bg:#F6F1E4;--ink:#2B2A22;--muted:#66655A;--leaf:#2F6B3A;--line:#D9D1BC}
-@media (prefers-color-scheme:dark){:root{--bg:#1B1A15;--ink:#F1ECDD;--muted:#B4B3A4;--leaf:#8FCB8C;--line:#3A382E}}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root{--bg:#1B1A15;--ink:#F1ECDD;--muted:#B4B3A4;--leaf:#8FCB8C;--line:#3A382E}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
 main{max-width:560px;margin:0 auto;padding:24px 16px}h1{margin:0;font-size:1.5rem;color:var(--leaf)}
 .meta{color:var(--muted);font-size:.9rem}table{width:100%;border-collapse:collapse;margin:16px 0}

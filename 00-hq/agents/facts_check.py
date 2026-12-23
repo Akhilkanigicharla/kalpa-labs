@@ -13,6 +13,9 @@ Standard library only.
 """
 import json, os, re, sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import draft_checks  # noqa: E402
+
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 PRICE_FILES = ["00-hq/agents/company-facts.md", "01-botbhai/docs/sales/prices.json", "03-kits/shop/shop.json", "06-finops/README.md"]
 
@@ -73,6 +76,7 @@ def check(draft, context="", root=ROOT, allowed=None, kind=""):
         m = re.search(PLACEHOLDER, line, re.I)
         if m:
             issues.append(f"unfinished placeholder \"{m.group(0)[:30]}\"")
+    issues += draft_checks.check(draft, context, kind)  # 23 Dec 2026: leaked working + trust claims (DeepSeek Harness skills)
     seen, out = set(), []
     for i in issues:  # one line per distinct issue, at most 8
         if i not in seen:

@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Two code checks on agent drafts, ported from DeepSeek Harness's own review skills (github.com/deepseek-ai/deepseek-harness,
+MIT, read 23 Dec 2026; notes in 00-hq/research/deepseek-harness-2026-12-23.md). They run inside facts_check.check, before any
+LLM judge, at 0 tokens.
+
+1. Leaked working (dsh skill `dsh-trim-cot-leakage`): "could a reader with no access to the session verify every
+   reference?" A deliverable must not carry the model's thinking, chat filler or our own prompt's section names
+   ("COMPANY FACTS", "Vigil", "LAST DRAFT"). Those lines reach customers as nonsense and show how the agents are built.
+2. Unproven trust claims (dsh skill `dsh-public-content-check`): words such as private, anonymous, secure, encrypted,
+   "never stores", official, verified, partner need proof. In a draft they pass only when the same words are in the repo
+   files the agent was given, or the line says UNVERIFIED. (facts_check.BANNED already covers guarantees, #1, 100%, savings %.)
+
+    python3 00-hq/agents/draft_checks.py            # scan every draft in 00-hq/knowledge (counts, for before/after)
+Standard library only.
+"""
+import os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+# (label, pattern) for leaked working. Matched per line, case-insensitive. Each was tried on a known-bad and a clean draft.
+LEAKS = [
+    ("thinking tags", r"</?think>|</?reasoning>"),
+    ("talks as an AI", r"\bas an ai\b|\bas a (?:large )?language model\b|\bi(?:'m| am) an ai\b"),
+    ("talks about the prompt", r"\bthe (?:prompt|task|brief) (?:asked|asks|wants|requested|says|said)\b|\bper (?:the|your) instructions\b|\bthe user (?:asked|requested) (?:me|for)\b"),
+    ("thinking out loud", r"^\s*(?:okay|ok|alright|hmm+|wait)[,.!]\s+(?:so|let|i|the|now|first|looking|actually|no)\b|^\s*let me (?:think|check|start|draft|write|re-?read|look)\b|^\s*first,? i (?:need|will|'ll) "),
+    ("chat filler", r"^\s*(?:sure|certainly|of course)[,!.]\s+here(?:'s| is)\b|^\s*here(?:'s| is) (?:the|your|my) (?:revised|corrected|updated|final|full) (?:draft|version|deliverable)\b|\bi hope (?:this|that) helps\b"),
+    ("our prompt's labels", r"\bCOMPANY FACTS\b|\bREPO FILES\b|\bLAST DRAFT\b|<<<|>>>|\bVigil\b|\bKALPA RULES\b"),
+]
+CLAIM = re.compile(r"\b(?:100\s?%\s*(?:private|secure|anonymous)|fully (?:private|secure|anonymous|encrypted)|completely (?:private|secure|anonymous)"
+                   r"|end[- ]to[- ]end encrypted|bank[- ]grade (?:security|encryption)|military[- ]grade"
+                   r"|(?:we|it|botbhai|kalpa) (?:never|don['’]t|do not) (?:store|save|keep|share|sell|see|read)s?\b[^.\n]{0,40}"
+                   r"|(?:official|authori[sz]ed|certified|verified|approved) (?:partner|reseller|app|vendor)\b"
+                   r"|(?:partnered|partners?) with (?:google|meta|whatsapp|razorpay|amazon|openai|microsoft)\b"
+                   r"|(?:recommended|endorsed|approved) by (?:google|meta|whatsapp|razorpay|amazon|tgpsc|upsc|sebi|rbi)\b)", re.I)
+# Lines that quote a bad example on purpose ("don't write ...", "banned: ...") are not claims.
+QUOTED = re.compile(r"\b(?:don['’]?t|do not|avoid|never (?:say|write|claim|use)|banned|wrong:|bad:|instead of)\b|unverified", re.I)
+KIND_SKIP_LEAKS = {"code"}  # code may print '>>>' or name Vigil in its own sources
+# Customer-facing kinds (runner ROUTES). Only these get the prompt-label and trust-claim checks: internal notes may cite
+# "COMPANY FACTS" as their source, but a post, page or message must not.
+PUBLIC_KINDS = {"copy", "mkt_copy", "mkt_script", "mkt_reel", "mkt_hooks", "mkt_outreach", "telugu", "hindi", "indic"}
+PUBLIC_ONLY = {"our prompt's labels", "talks about the prompt"}
+
+
+def leaks(draft, kind=""):
+    if kind in KIND_SKIP_LEAKS:
+        return []
+    out, fence = [], False
+    for line in (draft or "").splitlines():
+        if line.lstrip().startswith("```"):
+            fence = not fence
+            continue
+        if fence or QUOTED.search(line):
+            continue
+        for label, pat in LEAKS:
+            if label in PUBLIC_ONLY and kind not in PUBLIC_KINDS:
+                continue
+            m = re.search(pat, line, 0 if label == "our prompt's labels" else re.I)
+            if m:
+                out.append(f"leaked working ({label}): \"{m.group(0).strip()[:50]}\": a reader can't use this; cut it")
+    return out
+
+
+def claims(draft, context=""):
+    out, ctx = [], (context or "").lower()
+    for line in (draft or "").splitlines():
+        if QUOTED.search(line):
+            continue
+        m = CLAIM.search(line)
+        if m and m.group(0).strip().lower() not in ctx:
+            out.append(f"trust claim \"{m.group(0).strip()[:60]}\" needs proof in the repo files (cut it or mark it UNVERIFIED)")
+    return out
+
+
+def check(draft, context="", kind=""):
+    seen, out = set(), []
+    for issue in leaks(draft, kind) + (claims(draft, context) if kind in PUBLIC_KINDS else []):
+        key = issue.split(":")[0]
+        if key not in seen:
+            seen.add(key); out.append(issue)
+    return out[:4]
+
+
+def kinds(root=ROOT):
+    """{draft file name: task kind} from the task queues (runner.task_kind decides when a task has no kind field)."""
+    import glob, json
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import runner
+    out = {}
+    for f in glob.glob(os.path.join(root, "00-hq/tasks/*.json")):
+        data = json.load(open(f, encoding="utf-8"))
+        for t in data if isinstance(data, list) else data.get("tasks", []):
+            if isinstance(t, dict) and t.get("output"):
+                out[os.path.basename(t["output"])] = runner.task_kind(t)
+    return out
+
+
+def scan(root=ROOT):
+    """Counts over the drafts already in 00-hq/knowledge (all passed the current gates and the judge)."""
+    folder, hits, files, kind_of = os.path.join(root, "00-hq/knowledge"), {}, 0, kinds(root)
+    for name in sorted(os.listdir(folder)):
+        if not name.endswith(".md") or not os.path.isfile(os.path.join(folder, name)):
+            continue
+        body = open(os.path.join(folder, name), encoding="utf-8").read().split("\n", 3)[-1]
+        files += 1
+        for issue in check(body, kind=kind_of.get(name, "")):
+            label = issue.split(":")[0]
+            hits.setdefault(label, []).append(name)
+    return files, hits
+
+
+if __name__ == "__main__":
+    n, hits = scan()
+    flagged = {f for v in hits.values() for f in v}
+    public = sum(1 for k in kinds().values() if k in PUBLIC_KINDS)
+    print(f"{n} drafts in 00-hq/knowledge ({public} customer-facing by task kind); {len(flagged)} would now be sent back")
+    for label, names in sorted(hits.items(), key=lambda x: -len(x[1])):
+        print(f"  {len(names):4}  {label}  e.g. {', '.join(names[:3])}")
+    sys.exit(0)

@@ -1,7 +1,8 @@
 """Free models for the company brain, one route per kind of job (23 Dec 2026, Akhil: "Use multi model company brain")."""
-import json, re, sys
+import json, re, sys, time
 from datetime import timedelta
 
+import llm_errors
 from util import http, iso, now_utc, parse_ts
 
 
@@ -19,6 +20,7 @@ class Models:
         self.models, self.routes = llm["models"], llm["routes"]
         self.env, self.state, self.call = env, state, call
         self.cap = cfg["limits"]["llm_calls_per_day"]
+        self.sleep = time.sleep
 
     def _day(self):
         day = now_utc().strftime("%Y-%m-%d")
@@ -86,20 +88,33 @@ class Models:
             pay = {"model": name, "messages": msgs, "temperature": 0.2, "max_tokens": max_tokens}
             if "generativelanguage" in url and name.startswith("gemini"):
                 pay["reasoning_effort"] = "low"
-            day["calls"][name] = day["calls"].get(name, 0) + 1
-            st, body = self.call("POST", url, {"Authorization": f"Bearer {key}"}, body=pay,
-                                 timeout=240 if m.get("local") else 90, tries=1)
-            if st != 200:
-                mins = self.cool_minutes(st, body)
-                day["cool"][name] = iso(now_utc() + timedelta(minutes=mins))
-                print(f"model {name}: HTTP {st}, cooling {mins} min", file=sys.stderr)
-                continue
-            choice = (body.get("choices") or [{}])[0]
-            text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()
-            if partial_ok and choice.get("finish_reason") == "length" and "<think>" not in text and text.count("\n") >= 2:
-                return text.rsplit("\n", 1)[0].strip() + "\n(cut short)", name
-            if choice.get("finish_reason") == "length" or not text or "<think>" in text:
-                print(f"model {name}: {'cut off at max_tokens' if choice.get('finish_reason') == 'length' else 'empty reply'}", file=sys.stderr)
-                continue
-            return text, name
+            for attempt in (1, 2):  # a second try only for a failure worth retrying (llm_errors.py, DeepSeek Harness)
+                day["calls"][name] = day["calls"].get(name, 0) + 1
+                st, body = self.call("POST", url, {"Authorization": f"Bearer {key}"}, body=pay,
+                                     timeout=240 if m.get("local") else 90, tries=1)
+                more = attempt == 1 and day["calls"][name] < m.get("day_cap", 10) and sum(day["calls"].values()) < self.cap
+                if st == 200:
+                    choice = (body.get("choices") or [{}])[0]
+                    text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()
+                    if text and choice.get("finish_reason") != "length" and "<think>" not in text:
+                        return text, name
+                    if partial_ok and choice.get("finish_reason") == "length" and "<think>" not in text and text.count("\n") >= 2:
+                        return text.rsplit("\n", 1)[0].strip() + "\n(cut short)", name
+                    print(f"model {name}: {'cut off at max_tokens' if choice.get('finish_reason') == 'length' else 'empty reply'}",
+                          file=sys.stderr)
+                    if more and llm_errors.empty_answer(choice, text):
+                        self.sleep(llm_errors.wait(attempt, st))
+                        continue
+                    break
+                err = json.dumps(body)[:1500] if isinstance(body, (dict, list)) else str(body)[:1500]
+                act = llm_errors.classify(st, err)
+                if act == "retry" and more:
+                    self.sleep(llm_errors.wait(attempt, st))
+                    continue
+                if act != "skip":
+                    mins = 24 * 60 if act in ("day", "key") else self.cool_minutes(st, body)
+                    day["cool"][name] = iso(now_utc() + timedelta(minutes=mins))
+                print(f"model {name}: HTTP {st} ({act}), " + ("next model" if act == "skip" else f"cooling {mins} min")
+                      + (" - the key or model id was refused" if act == "key" else ""), file=sys.stderr)
+                break
         return None, None

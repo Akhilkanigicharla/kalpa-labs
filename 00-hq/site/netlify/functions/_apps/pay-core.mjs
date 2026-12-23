@@ -465,7 +465,7 @@ const TOKENS_DARK = "--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;-
 // Inline tokens come first and /apps/tokens.css (the same values) after, so either one alone gives the designed page.
 export const CHECKOUT_TOKENS = `<style>
 :root{${TOKENS_LIGHT};--f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin","Anek Telugu",ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--r-s:8px;--r-m:12px;--r-l:18px;--shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 10px 24px -18px color-mix(in srgb,var(--accent) 55%,transparent);color-scheme:light}
-@media (prefers-color-scheme: dark){:root{${TOKENS_DARK};color-scheme:dark}}
+@media (prefers-color-scheme: dark) and (max-width: 0px){:root{${TOKENS_DARK};color-scheme:dark}}
 </style>
 <link rel="preload" href="/fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>`;
 export const CHECKOUT_CSS = `@font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}

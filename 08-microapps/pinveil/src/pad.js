@@ -25,7 +25,7 @@
     var keysBox = h("div", { class: "keys", role: "group", "aria-label": "PIN keys. The numbers are shown as a picture, so a screen reader can't read them." });
     var face = h("div", { class: "face loading" + (mode === "veil" ? " veiled" : "") }, keysBox, mode === "veil" ? null : img);
     var body = h("div", { class: "device-body" });
-    var left = h("span", { class: "mono" }, "ses …" + String(s).slice(-6));
+    var left = h("span", { class: "mono" }, "Session …" + String(s).slice(-6));
     var right = h("span", { class: "mono", "aria-label": "Time left" }, mmss(o.expiresIn || 180));
     var device = h("div", { class: "device", "data-mode": mode },
       h("div", { class: "device-head" }, led, h("span", null, "PinVeil · " + MODES[mode])),

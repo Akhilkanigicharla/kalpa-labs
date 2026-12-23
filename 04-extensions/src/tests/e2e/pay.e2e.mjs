@@ -104,8 +104,11 @@ try {
   await pg.click("#key-off"); await pg.locator("#ask-box").waitFor({ state: "visible" });
   check((await pg.evaluate(() => document.activeElement?.id)) === "ask-no", "the confirm box opens with Cancel focused, in the page itself");
   await pg.screenshot({ path: path.join(out, "pay-confirm-box.png") });
-  await pg.click("#ask-yes"); await pg.waitForTimeout(800);
-  check(/Key removed/.test(await pg.textContent("#key-msg")) && (await status()).phase === "none", "removing the key turns Pro off here and says so");
+  await pg.click("#ask-yes");
+  // wait for the message instead of a fixed 800 ms, and say what was there if it never came
+  await pg.waitForFunction(() => /Key removed/.test(document.querySelector("#key-msg")?.textContent || ""), null, { timeout: 5000 }).catch(() => {});
+  { const said = (await pg.textContent("#key-msg")).trim(), ph = (await status()).phase;
+    check(/Key removed/.test(said) && ph === "none", `removing the key turns Pro off here and says so (message: "${said}", phase: ${ph}, box open: ${await pg.evaluate(() => document.querySelector("#ask-box").open)})`); }
   await pg.screenshot({ path: path.join(out, "pay-settings-removed.png") });
   // 5. a key handed over by a page that is not ours is ignored (our own site is the only one allowed, manifest)
   const mf = await sw.evaluate(() => chrome.runtime.getManifest());

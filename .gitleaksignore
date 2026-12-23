@@ -27,6 +27,10 @@ a7d5fee1403f2399804b93cc70512ef090617d1f:04-extensions/src/tests/v2.test.ts:gene
 8b308366abb7700e9c597ad442480b5120923b13:08-microapps/pinveil/packages/mcp/test/mcp.test.mjs:stripe-access-token:136
 a2acb55c2f56091b89497ac9eabe3d05a59388a0:08-microapps/pinveil/packages/mcp/test/mcp.test.mjs:generic-api-key:128
 # 22 Dec 2026 (A530): an actions/cache key name ("brain-qwen3-4b-q4km") in brain.yml, not a secret.
+# 22 Dec 2026 (PinVeil 2.0, PR 185): made-up test keys in PinVeil's kit tests, read at these commits. The earlier ones
+# started like Stripe keys (sk_live_/sk_test_); PinVeil now has its own prefixes (pv_secret_/pv_pub_/pv_hook_) and the
+# tests use low-entropy placeholders like "pv_secret_live_FAKEFAKEFAKEFAKE", so new commits don't trip the scanner.
+# 22 Dec 2026: the actions/cache key name "brain-qwen3-4b-q4km" in brain.yml (A540), not a secret; read at this commit.
 be01078c5b3a7d383d13e6da2191167edc8425f8:.github/workflows/brain.yml:generic-api-key:56
 # 22 Dec 2026: same cache key after the #184 squash merge (new commit, line 59), not a secret.
 a539c48bac8199d57fc1211b059a2ee25320b3ba:.github/workflows/brain.yml:generic-api-key:59

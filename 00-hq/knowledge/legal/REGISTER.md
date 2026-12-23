@@ -2,6 +2,16 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-b8-pinveil-launch-pack-r2 · Legal check of M-b8-pinveil-launch-pack-r2 (marketing): Marketing pack for legal review: p
+_2026-12-23T00:15:55Z · `00-hq/knowledge/L-M-b8-pinveil-launch-pack-r2.md`_
+- 1. P0 · L1 · "No street address (owner's rule) and no phone." · Rule: Seller identity must include physical address and contact details · Fix: Add registered office address and phone/email to site-wide block and outreach footer
+- 2. P0 · L2 · "seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms" · Rule: Grievance officer name and contact must be disclosed in marketing materials · Fix: Include grievance officer name, designation
+- 3. P0 · L7 · "Try PinVeil for your shared screens today." · Rule: Urgency claims require specific launch date or removal when product not on sale · Fix: Replace with "Try PinVeil for your shared screens when it opens" or add launch date
+- 4. P0 · L27 · "Reply STOP to opt out." · Rule: Marketing outreach requires explicit prior consent (opt-in), not opt-out · Fix: Change to opt-in mechanism or ensure recipients have consented
+- 5. P1 · L1 · MISSING: full legal identity (address, phone) in outreach message · Rule: Outreach must include seller's physical address and contact · Fix: Add registered address and phone in outreach footer
+- 6. P1 · L2 · MISSING: grievance officer name and contact in outreach message · Rule: Outreach must include grievance officer details · Fix: Add grievance officer name, designation, email in outreach footer
+- Lawyer read: NEEDS LAWYER - outreach message compliance with TRAI (unsolicited commercial communications) and IT Act (grievance officer); site-wide identity and grievance officer disclosure requirements.
+
 ### L-CEO-b5-20261222-3 · Legal check of CEO-b5-20261222-3 (b5): Telugu Deals channel post for today's calculator
 _2026-12-22T21:59:51Z · `00-hq/knowledge/L-CEO-b5-20261222-3.md`_
 - 1. P0 · L12 · "[CUELINKS_SHORT_URL] #ad" · Rule: Affiliate link must be disclosed upfront with the #ad tag · Fix: match = "match"

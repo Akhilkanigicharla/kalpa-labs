@@ -36,7 +36,7 @@ function geminiChats(turns: Turn[]): Imported[] {
     prev = key;
     const g = groups.get(key) ?? { title: "", msgs: [], ts: [], linked: !!t.id };
     if (!t.follow) g.title ||= t.prompt.split("\n")[0]!.slice(0, 80);
-    if (t.follow) g.msgs.push(makeMsg("assistant", `**Canvas: ${t.prompt}**\n\n${t.answer}`.trim(), t.ts));
+    if (t.follow) g.msgs.push(makeMsg("assistant", `**Canvas: ${t.prompt}**\n\n${t.answer.replace(/^#+\s*(.*)\n/, (m, head: string) => (head.trim() === t.prompt.trim() ? "" : m))}`.trim(), t.ts));
     else {
       g.msgs.push(turnMsg(t));
       if (t.answer) g.msgs.push(makeMsg("assistant", t.answer, t.ts));

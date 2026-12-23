@@ -1,16 +1,18 @@
-// import screen of the vault.
+// The import screen: a guide to each AI's official export (views/import-wizard.ts), one drop zone for every file
+// (views/import-drop.ts), the browser-history link list, and backups.
+import "../../../assets/import.css";
 import { BRAND } from "../../../lib/brand";
 import * as db from "../../../lib/db";
 import { kvGet } from "../../../lib/db";
 import { maskChat } from "../../../lib/pii";
-import type { Chat, } from "../../../lib/model";
-import { chats, folders, isPro, reload, } from "../state";
+import type { Chat } from "../../../lib/model";
+import { chats, folders, isPro, reload } from "../state";
 import { download, h, plural, put, safely, toast, today } from "../ui";
 import { lock, passOk, unlock as unlockFile } from "../../../lib/crypto";
 import { vaultZip } from "../../../lib/export";
-import { importFile } from "../../../lib/import-files";
-const MAX_FILE = 300 * 1024 * 1024;
 import { allowAndScan, hasHistory, scanHistory, stopHistory } from "../features/history";
+import { dropZone } from "./import-drop";
+import { wizard } from "./import-wizard";
 
 // ---------- import and backup
 export async function exportZip(all: Chat[]) {
@@ -19,24 +21,12 @@ export async function exportZip(all: Chat[]) {
   const mask = (await kvGet<{ mask?: boolean }>("trust.settings"))?.mask === true;
   download(`${BRAND.name} ${today()}.zip`, vaultZip(mask ? list.map((c) => maskChat(c).chat) : list, folders) as BlobPart, "application/zip");
 }
-/** Where each site lets its users download their own chats (checked 23 Dec 2026, CLAIMS-AUDIT.md). */
-const EXPORTS: { site: string; href: string; how: string }[] = [
-  { site: "ChatGPT", href: "https://chatgpt.com/#settings/DataControls", how: "Data controls › Export data. The link comes by email; open it while signed in, within 24 hours." },
-  { site: "Claude", href: "https://claude.ai/settings/data-privacy-controls", how: "Privacy › Export data, on a computer. The emailed link lasts 24 hours and may work only once." },
-  { site: "Gemini", href: "https://takeout.google.com/", how: "Google Takeout: Deselect all, tick My Activity, keep only Gemini Apps. HTML or JSON both work." },
-  { site: "DeepSeek", href: "https://chat.deepseek.com/", how: "Settings › Data › Export data." },
-  { site: "Grok", href: "https://accounts.x.ai/data", how: "Download account data." },
-  { site: "Perplexity", href: "https://www.perplexity.ai/account/details", how: "Export my data. The link comes by email." },
-  { site: "Copilot", href: "https://account.microsoft.com/privacy/copilot", how: "Export all activity history. A CSV file downloads straight away." },
-];
-const ACCEPT = ".json,.zip,.csv,.html,application/json,application/zip,text/csv,text/html";
-
 function historyCard(): HTMLElement {
   const out = h("div", { class: "stack", "aria-live": "polite", id: "historyOut" });
   const card = h("section", { class: "card stack", id: "historyCard" },
-    h("h2", {}, "Find every chat you've opened"),
-    h("p", {}, "Lists the AI chats you've opened in this browser, each with its title and a link back to it. It reads only your browser's own history (addresses and tab titles), never the chats themselves, and nothing leaves this computer."),
-    h("p", { class: "small muted" }, "Chrome keeps about 90 days of history; chats found here stay in your vault after that. Gemini and Copilot don't show a chat's name in the tab, so theirs are named by date until you bring in their export. Chrome will ask you to allow reading your history."),
+    h("h2", {}, "Find chats you've opened in this browser"),
+    h("p", {}, h("strong", {}, "Titles and links only, not the words. "), "While your exports are on their way, this lists the AI chats you've opened in this browser, each with a link straight back to it. It reads only your browser's history (addresses and tab titles), never the chats, and nothing leaves this computer."),
+    h("p", { class: "small muted" }, "Chrome keeps about 90 days of history; links found here stay in your vault after that. Gemini and Copilot don't show a chat's name in the tab, so theirs are named by date until their export arrives. To keep a chat's words now, open it and press Save. Chrome will ask you to allow reading your history."),
     out,
   );
   const draw = async () => {
@@ -63,43 +53,8 @@ function historyCard(): HTMLElement {
   return card;
 }
 
-export function viewImport() {
-  const input = h("input", { type: "file", accept: ACCEPT, multiple: true, id: "files" }) as HTMLInputElement;
-  const out = h("div", { class: "stack", "aria-live": "polite", id: "importOut" });
-  const take = async (files: File[]) => {
-    if (!files.length) return;
-    out.replaceChildren(h("div", { class: "skel" }));
-    let saved = 0, newOnes = 0, skipped = 0;
-    const formats = new Set<string>();
-    const errors: string[] = [];
-    const hints = new Set<string>();
-    for (const f of files) {
-      if (f.size > MAX_FILE) { errors.push(`${f.name}: bigger than 300 MB. Unzip it and choose the conversations file inside.`); continue; }
-      try {
-        const r = importFile(f.name, new Uint8Array(await f.arrayBuffer()));
-        if (r.format !== "unknown") formats.add(r.format);
-        skipped += r.skipped;
-        for (const x of r.hints) hints.add(x);
-        for (const c of r.chats) { const s = await db.saveChat(c, "import"); saved++; if (s.created) newOnes++; }
-        if (!r.chats.length && !r.hints.length) errors.push(`${f.name}: no chats found. Choose the export file from ChatGPT, Claude, Gemini (Takeout), DeepSeek, Grok, Perplexity or Copilot.`);
-      } catch { errors.push(`${f.name}: couldn't be read. Is it the export file, not damaged?`); }
-    }
-    await reload();
-    out.replaceChildren(
-      saved ? h("p", { class: "notice" }, `Imported ${plural(saved, "chat")} (${newOnes} new, ${saved - newOnes} updated) from ${[...formats].join(", ")}. Each one links back to the chat on its site.`, skipped ? ` ${plural(skipped, "file")} inside were skipped.` : "") : "",
-      hints.has("claude-manifest") ? h("p", { class: "notice" }, "That file is Claude's list of download links, not your chats. Open the email from Claude, download each file it lists while signed in to Claude, then choose those files here.") : "",
-      ...errors.map((e) => h("p", { class: "field-error" }, e)),
-      saved ? h("a", { class: "btn primary", href: "#search" }, "Search them now") : "",
-    );
-  };
-  input.addEventListener("change", async () => { await take([...(input.files ?? [])]); input.value = ""; });
-  // Opens the file chooser in the Downloads folder, where the export usually lands; older browsers get the plain chooser.
-  const choose = async () => {
-    const pick = (window as unknown as { showOpenFilePicker?: (o: unknown) => Promise<{ getFile(): Promise<File> }[]> }).showOpenFilePicker;
-    if (!pick) { input.click(); return; }
-    try { await take(await Promise.all((await pick({ multiple: true, startIn: "downloads", excludeAcceptAllOption: false })).map((x) => x.getFile()))); }
-    catch (e) { if ((e as Error)?.name !== "AbortError") input.click(); }
-  };
+export async function viewImport() {
+  const steps = await wizard();
   const pass = h("input", { type: "password", autocomplete: "new-password", placeholder: "Passphrase, 10+ characters", "aria-label": "Backup passphrase" }) as HTMLInputElement;
   const passErr = h("p", { class: "field-error", hidden: true });
   pass.addEventListener("blur", () => { passErr.hidden = !pass.value || passOk(pass.value); passErr.textContent = "Use at least 10 characters: a short sentence is easy to remember and hard to guess."; });   // validate on blur (UX pattern 9)
@@ -120,16 +75,11 @@ export function viewImport() {
     restoreIn.value = "";
   });
   put(
-    h("h1", {}, "Import and backup"),
+    h("h1", {}, "Bring in your chat history"),
+    h("p", { class: "muted imp-lead" }, "Every AI lets you download your own chats. Ask each one for its file, then drop the files here: every chat comes in with its words and a link back to where it lives. Everything stays on this computer."),
+    h("div", { class: "imp-flow stack" }, steps, dropZone()),
     historyCard(),
-    h("section", { class: "card stack", style: "margin-top:16px" },
-      h("h2", {}, "Bring in every chat, with its words"),
-      h("p", {}, "Each AI site lets you download your own chats. Download yours, then choose the file here (zip, json, csv or html; several at once is fine). Every chat links back to where it lives. Nothing is uploaded anywhere."),
-      h("ul", { class: "small exports" }, ...EXPORTS.map((x) => h("li", {}, h("a", { href: x.href, target: "_blank", rel: "noopener noreferrer" }, x.site), `: ${x.how}`))),
-      h("button", { class: "btn primary", type: "button", onclick: choose }, "Choose export files"), input,
-      out,
-    ),
-    h("section", { class: "card stack", style: "margin-top:16px" },
+    h("section", { class: "card stack imp-backup" },
       h("h2", {}, "Backup"),
       h("p", {}, "A backup file of your whole vault: chats, folders, stars and prompts. Keep it somewhere safe; restoring never removes what you already have."),
       h("div", { class: "row" },
@@ -147,6 +97,6 @@ export function viewImport() {
       h("label", { class: "btn", for: "restoreFile" }, "Restore from a backup file"), restoreIn,
     ),
   );
-  input.hidden = true; restoreIn.hidden = true;
+  restoreIn.hidden = true;
 }
 

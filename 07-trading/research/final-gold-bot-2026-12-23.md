@@ -24,6 +24,40 @@ forecast gives its direction under 40%, half size from 40% to 45%. Everything el
 v2.0 is the final candidate only if it beats v1.9 at double AND triple costs with no bigger worst drop. A daily idea joins
 only if it passes all A249 gates. A live bot is rebuilt only if its screen is clean.
 
-## 3. Results
+## 3. Results (run 51310637708; 2017 to Dec 2026, fixed $10K)
 
-(filled in when the run finishes)
+Correction to earlier notes: the worst drop quoted since A516 ($2,987 for v1.9) was measured at single costs while the
+profit was at double costs. At double costs the worst drop is $3,947 for v1.9 and $3,864 for v2.0 (39% of $10K).
+
+| | v1.9 | v2.0 (v1.9 + desk rule) |
+|---|---|---|
+| Profit, costs twice | $9,498 | **$10,775** |
+| Per year | $957 (9.6%) | **$1,085 (10.9%)** |
+| Win rate (trades) | 24.4% | 24.6% |
+| Worst drop | $3,947 | **$3,864** |
+| Green days / green months | 38.5% / 47.5% | 38.5% / **51.7%** |
+| Worst day | -$188 | -$188 |
+| Trades a day | 4.52 | 4.12 |
+| Costs three times | $5,073 | **$6,885** |
+| Costs four times | $649 | **$2,995** |
+| Spread $0.35 | $6,180 | **$7,857** |
+| Swap $50 a lot a night (assumed) | -$1,714 | **$797** |
+| Costs three times + spread $0.35 + swap | -$9,458 | -$6,010 |
+| Last 12 months | **$3,366** (drop $1,698) | $2,973 (drop $1,627) |
+| Losing years | 2018, 2021 | 2018, 2021 |
+| Monte Carlo, one year, costs twice: middle / bad 5% / good 5% | $759 / -$2,058 / $4,149 | **$885 / -$1,705 / $3,969** |
+| Chance of a losing year | 33.6% | **29.8%** |
+| Worst drop in a year, bad 5% | $2,811 | **$2,455** |
+
+v2.0 beats v1.9 on every cost level and on the Monte Carlo, with a smaller worst drop; it is the final candidate.
+It trails v1.9 in the last 12 months (-$393). Its edge is thin: at three times the costs it keeps $694 a year, and swap
+decides the rest: trades are held 1.13 nights on average, so a broker charging $50 a lot a night on every trade would
+take almost all of it. The broker's real spread, commission and swap must be measured before any real money
+(v2.0 logs them when it starts).
+
+The 13 Critical Trading daily rules and the Turtle breakout on XAUUSD: none passes the A249 gates (best: month-end
+calendar rule, train Sharpe 0.45, deflated Sharpe 0.91 < 0.95). The 5 live copy-trading bots: all out
+(research/validation/copytrade-screen-2026-12-23.md): records of 9 to 21 months, size-up after losses, up to 12 trades
+open at once, or most trades without a stop-loss.
+
+Daily profit cannot be promised: v2.0 has green days 38.5% of the time and green months about half the time.

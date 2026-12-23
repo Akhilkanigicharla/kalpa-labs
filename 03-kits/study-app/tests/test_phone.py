@@ -119,6 +119,7 @@ def test_backup_out_and_in_with_hostile_files(site, browser, tmp_path):
     pg.locator(".tasks [data-topic]").first.click()
     pg.locator("#testMe").click()
     pg.locator('[data-grade="easy"]').click()
+    expect(pg.locator(".tasks .task.done")).to_have_count(1)            # the grade is saved and Today is back
     pg.goto(url + "#/settings")
     with pg.expect_download() as dl:
         pg.locator("#exportBtn").click()

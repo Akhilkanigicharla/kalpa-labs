@@ -72,7 +72,7 @@ def test_keyboard_reaches_skip_link_and_tabs(site, browser):
     onboard(pg, url, lang="en")
     pg.evaluate("document.activeElement && document.activeElement.blur()")
     pg.keyboard.press("Tab")
-    expect(pg.locator("#skip")).to_be_focused()
+    assert pg.evaluate("document.activeElement.id") == "skip"
     expect(pg.locator("#skip")).to_have_text("Skip to content")
     pg.keyboard.press("Enter")
     expect(pg.locator(".hero")).to_be_visible()               # the skip link does not leave the screen

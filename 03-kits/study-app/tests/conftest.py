@@ -107,7 +107,7 @@ def reviews(pg):
 
 
 def hide_toast(pg):
-    pg.evaluate("document.getElementById('toast').hidden = true")
+    pg.evaluate("const el = document.getElementById('toast'); if (el) el.hidden = true")
 
 
 class InDialog:

@@ -240,7 +240,7 @@ def page(slug, title, desc, body):
 <link rel="preload" href="/fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/anek-latin-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script>
-<style>{css()}table{{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:16px}}
+<style>{css()}table{{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:var(--t-base,16px)}}
 th,td{{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--rule)}}
 th{{font-weight:600}}
 .todo{{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;padding:0 4px;border-radius:4px}}

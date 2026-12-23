@@ -1562,8 +1562,9 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 34000,
-  "updated": "2026-12-23T18:53:47Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-23T19:21:38Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0
  },
  {
   "id": "R-legal-claims-botbhai-20261224",
@@ -1582,7 +1583,9 @@
   "recurring": "claims-botbhai",
   "playbook": "claims-checker",
   "kind": "legal",
-  "context_chars": 20000
+  "context_chars": 20000,
+  "updated": "2026-12-23T19:26:19Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-M-tips-b8-2026w52-pack-r2-retry",

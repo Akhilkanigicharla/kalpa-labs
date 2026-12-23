@@ -41,4 +41,4 @@ jobs:
           git add 00-hq/agents/distill/results 00-hq/agents/distill/out 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "agents: A571 distill results (workflow run ${GITHUB_RUN_ID})"
-          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1
+          for _ in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1

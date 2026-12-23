@@ -1562,8 +1562,8 @@
   "playbook": "legal-pages-keeper",
   "kind": "legal",
   "context_chars": 34000,
-  "updated": "2026-12-23T19:21:38Z",
-  "last_error": "vigil unavailable",
+  "updated": "2026-12-23T19:55:39Z",
+  "last_error": "no model answered",
   "judge_misses": 0
  },
  {

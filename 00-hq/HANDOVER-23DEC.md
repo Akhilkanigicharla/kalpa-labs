@@ -11,6 +11,15 @@ merge or deploy only after Akhil taps Yes on that exact card in the Kalpa bot); 
 
 Older handovers: `00-hq/HANDOVER-19DEC.md` (19 Dec), `00-hq/HANDOFF.md` (6 Nov). This page wins where they differ.
 
+## 0. Late changes, 23 Dec 8:30 PM IST (these win over anything older below)
+
+- **Gold bot:** the demo lost about $240 on v2.0 since 5:08 PM. An investigation is going through every trade since then (strategy, settings or bug); if v2.0 is the cause, the demo goes back to the version with the best real demo record. Akhil (8:14 PM): "I will use real money on Dec 31", so 31 Dec stays his call on the day. Before then: hard limits for the real account (small fixed risk per trade, a daily loss limit that stops trading for the day, a total loss limit that pauses the bot and alerts him), a daily demo report until 31 Dec, and the real worst day plus lot sizes per account size so he picks with real numbers. Advice given: start with money he could lose without hurt; account at least 10 times the worst loss, or a smaller account at minimum lot.
+- **Brain answers fix (PR 236 line of work):** 55 of 56 real company questions right, up from 35. Akhil said "Merge and install" (8:22 PM). Owner: the brain thread.
+- **Kaggle:** Akhil's Kaggle key is in GitHub and unused; it is being set up as the brain's free heavy-work engine (weekly free GPU time; not always on).
+- **Tab Lifeboat privacy page:** rewritten and merged (his yes), live with the midnight deploy. Then paste the link in the Chrome Web Store when the review clears.
+- **Sales desk (Sellbird-style):** built, stays switched off until his yes; up to 5 lawful company emails a morning as cards he sends himself from Gmail; no cold email to the EU, UK or personal addresses. Akhil clarified Sellbird was an example: the agents should keep finding money ideas on their own (a scored, learning money-finding loop).
+- **Research before every build:** papers and white papers are a fixed step for every world, live or being built; rebuilds run side by side.
+
 ## 1. Open workstreams (state on 23 Dec, next step, owner)
 
 ### Kit email and the midnight deploy

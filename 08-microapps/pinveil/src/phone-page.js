@@ -19,7 +19,7 @@
   function end(title, text) { $("endTitle").textContent = title; $("endText").textContent = text; show("vEnd"); state(""); stop = true; }
   var stop = false, lastI = -1, fails = 0;
 
-  if (!m) { end("Scan the code on the keypad", "This page opens from the code on a PinVeil keypad. Scan it with your phone's camera to start."); return; }
+  if (!m) { $("scanArt").classList.remove("hidden"); end("Scan the code on the keypad", "This page opens from the code on a PinVeil keypad. Scan it with your phone's camera to start."); return; }
   var s = m[1], p = m[2], q = null, len = 4;
 
   show("vPair"); state("Connecting to the keypad…");

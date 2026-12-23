@@ -32,13 +32,13 @@
   --night:color-mix(in oklab,var(--l7) 16%,black); --night-2:color-mix(in oklab,var(--l7) 22%,black);
   --night-3:color-mix(in oklab,var(--l7) 30%,black); --night-line:color-mix(in oklab,var(--l7) 38%,black);
   --night-mute:color-mix(in oklab,var(--hero-fg) 78%,var(--l7)); --night-shadow:black;
-  --cap-edge:color-mix(in oklab,var(--hero-fg) 70%,var(--l7));
+  --cap-edge:color-mix(in oklab,var(--hero-fg) 70%,var(--l7)); --shadow:none;
 }}
 :root[data-theme="dark"]{
   --night:color-mix(in oklab,var(--l7) 16%,black); --night-2:color-mix(in oklab,var(--l7) 22%,black);
   --night-3:color-mix(in oklab,var(--l7) 30%,black); --night-line:color-mix(in oklab,var(--l7) 38%,black);
   --night-mute:color-mix(in oklab,var(--hero-fg) 78%,var(--l7)); --night-shadow:black;
-  --cap-edge:color-mix(in oklab,var(--hero-fg) 70%,var(--l7));
+  --cap-edge:color-mix(in oklab,var(--hero-fg) 70%,var(--l7)); --shadow:none;
 }
 
 *{box-sizing:border-box}
@@ -116,6 +116,9 @@ textarea{min-height:120px;resize:vertical}
 /* ---------- sections ---------- */
 section{padding:56px 0}
 .sec-head{max-width:720px;margin:0 0 32px}
+/* round 7: section headings one clear step above the mode and card titles (30 px on phones, 44 px wide), labels in the world colour */
+body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.025em}
+.sec-head .label{color:var(--world)}
 .sec-head p:not(.label){font-size:var(--t-lg,18px);color:var(--muted)}
 .rule-top{border-top:1px solid var(--line)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;box-shadow:var(--shadow)}
@@ -127,7 +130,8 @@ section{padding:56px 0}
    towards the text (top left) and the bottom edge */
 .stage::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
   background-image:radial-gradient(circle at 1px 1px,color-mix(in oklab,var(--l7) 50%,transparent) 1px,transparent 1.4px);background-size:18px 18px;
-  -webkit-mask-image:radial-gradient(120% 70% at 100% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(120% 70% at 100% 40%,#000 20%,transparent 75%)}
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent 900px,#000 1300px,#000 calc(100% - 200px),transparent);mask-image:linear-gradient(to bottom,transparent 0,transparent 900px,#000 1300px,#000 calc(100% - 200px),transparent)}
+@media (min-width:980px){.stage::before{-webkit-mask-image:radial-gradient(70% 90% at 100% 50%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 90% at 100% 50%,#000 30%,transparent 80%)}}
 @media (max-width:979px){.stage{border-radius:0 0 28px 28px}}
 .stage a{color:var(--night-fg)}
 .stage .lead{color:var(--night-mute)}
@@ -642,3 +646,29 @@ body.dash>.app-foot{margin-top:auto}
 .match h2{font:600 12px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--night-mute);margin:0}
 .links404 a{display:inline-flex;align-items:center;min-height:44px}
 .src a,.fine a{white-space:nowrap} /* a link that broke across two lines had its middle between the lines, so a tap there missed it (tap sweep, 23 Dec 2026) */
+
+/* round 7, phones: the six language tabs wrap onto two rows instead of hiding "Python" off the edge, and code lines wrap
+   with their indent kept, so nothing is cut off at 390 px */
+@media (max-width:640px){
+  .tabs{flex-wrap:wrap;overflow:visible}
+  .code pre{white-space:pre-wrap;overflow-wrap:anywhere;background:none;font-size:var(--t-xs,13px)}
+  .code pre code{overflow-wrap:anywhere}
+}
+
+/* round 7: dashboard sign-in. In dark mode cards keep their border and drop the shadow (it showed as a blocky grey box);
+   the page says what the dashboard is for in three short lines; the footer links sit in even rows of three */
+.auth-points{list-style:none;padding:0;margin:0 0 24px;display:grid;gap:8px;color:var(--muted)}
+.auth-points li{display:flex;gap:12px;align-items:flex-start;margin:0}
+.auth-points .ic{color:var(--world);margin-top:2px}
+@media (max-width:879px){.app-foot .foot-links{column-gap:24px}.app-foot .foot-links a{flex:0 0 calc((100% - 48px)/3)}}
+
+/* round 7, phone page: a display-size heading, a small drawing of the scan, and even 24 px gaps */
+.phone-main{gap:24px}
+.phone-main>section{padding:0}
+.phone-page #vEnd h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px}
+.scan-art{width:min(240px,70%);height:auto;margin:0 auto;display:block}
+.sa-ln{fill:none;stroke:var(--night-line);stroke-width:2}
+.sa-qr{fill:none;stroke:var(--night-mute);stroke-width:4}
+.sa-dot{fill:var(--night-mute)}
+.sa-phone{fill:var(--night-2);stroke:var(--night-fg);stroke-width:2}
+.sa-scan{stroke:var(--gold);stroke-width:3;stroke-linecap:round}

@@ -170,7 +170,14 @@ def fine(base, sub=True):
     rows = [("Delivery", BY_MAIL[0].lower() + BY_MAIL[1:]),
             ("Price", "the full price: no extra charges at checkout" + (", no subscription." if sub else ".")),
             ("Works or refund", "if a link fails or a formula is wrong, tell us within 7 days; we fix it within 48 hours or refund in full.")]
-    return '<ul class="fine">' + "".join(f"<li><b>{k}:</b> {v}</li>" for k, v in rows) + "</ul>"
+    return '<ul class="fine" id="terms">' + "".join(f"<li><b>{k}:</b> {v}</li>" for k, v in rows) + "</ul>"
+
+
+def short_terms():
+    """One line under a price card (round 7: the full terms in every card made the kit page 1.3 screens per card);
+    the labelled lines of fine() sit once further down the page, under #terms."""
+    return ('<p class="note">By email within 24 hours · the full price, no extra charges · works or refund within 7 days. '
+            '<a class="nw" href="#terms">Buying terms</a></p>')
 
 
 def BUNDLE_LINE():
@@ -432,7 +439,7 @@ def kit_page(d, base):
 <section class="card offer" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This kit</h2><p class="m">One payment, no expiry</p>{t('once')}</div>
 <p class="price">{rupees(p['kit'])}</p></div>
 {ticks(["Daily study planner in your phone calendar", "Tracker: tick topics, see % done", "Exam-date alerts"], "ticks sm")}
-{buy}{fine(base)}</section>
+{buy}{short_terms()}</section>
 {nlink}
 {reviews(f"kits/{d['id']}", base)}
 <h2>What you get</h2>{ticks([
@@ -440,7 +447,7 @@ def kit_page(d, base):
     f"<b>Tracker:</b> a Google Sheet copy plus a phone page; tick topics and see % done per subject.{t('track')}",
     f"<b>Exam-date alerts:</b> {alerts} ({CFG.get('dates_note', {}).get(d['id']) or (f'{conf} official dates so far; {_h(d['body'])} can still change them' if conf else 'no official date is out yet')}). We add or update a date when {_h(d['body'])} publishes it.{t('alert')}"])}
 <section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">{BUNDLE_LINE()}</p></div>
-<p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}{fine(base)}</section>
+<p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}{short_terms()}</section>
 <h2>Mock tests: use the free ones</h2><p class="prose">Mock-test passes stop working when they expire. We do not sell mock tests. Take free mocks wherever you like and log your scores in the kit's mock sheet.{t('mock')}</p>
 <ul class="links">{mock_html}<li><a href="{_h(d['official_site'])}" rel="noopener" target="_blank"><span>Official site</span>{OUT}</a></li></ul>
 <p class="note">The syllabus PDF comes from {_h(d['body'])}. {_h(CFG.get('papers_note', {}).get(d['id'], ''))} Kalpa is not linked to any mock-test company.</p>
@@ -448,6 +455,7 @@ def kit_page(d, base):
 <h2>Official dates in the kit</h2><ul class="dates">{dates}</ul>
 <p class="note">Dates checked {_h(d['checked_on'])}. Official dates come from the official site and can still be changed by it; the rest are shown as not announced until they are.</p>
 <h2>For coaching institutes</h2><p>{rupees(p['institute'])} a copy, at least {p['institute_min']} copies, each with the student's name.</p>{pay_more('institute', 'Order for an institute')}
+<h2>Buying terms</h2>{fine(base)}
 </main>"""
     title = f"{d['short']} exam kit: one payment, no expiry"
     if len(title) > 60:
@@ -513,7 +521,7 @@ def tax_page(base):
 <section class="card offer" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This planner</h2><p class="m">One payment, no expiry</p></div>
 <p class="price">{rupees(p['kit'])}</p></div>
 {ticks(["Old vs new regime, side by side", "HRA, SIP goal and home-loan tabs", "A self-check tab with 3 worked salaries"], "ticks sm")}
-{pay('kit', 'Buy the tax planner', TAX_ID, base)}{fine(base)}</section>
+{pay('kit', 'Buy the tax planner', TAX_ID, base)}{short_terms()}</section>
 {reviews(f"kits/{TAX_ID}", base)}
 <h2>What you get</h2><p class="prose">A Google Sheet you copy to your own Drive. Type your salary and the deductions you really have, and it shows both regimes side by side for tax year 2026-27.</p>
 {ticks(["<b>Old vs new regime:</b> slabs, the rebate up to ₹12 lakh with marginal relief, standard deduction and 4% cess, with the caps applied for you.",
@@ -522,10 +530,11 @@ def tax_page(base):
         "<b>Home loan:</b> EMI, and how much an extra monthly payment saves.",
         "<b>Self-check tab:</b> 3 worked salaries run through the same formulas; all must say PASS."])}
 <section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">{BUNDLE_LINE()}</p></div>
-<p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}{fine(base)}</section>
+<p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}{short_terms()}</section>
 <h2>Rules it follows</h2><p class="prose">Income-tax Act 2025 and Income-tax Rules 2026, re-checked on 10 Dec 2026 against incometaxindia.gov.in. For salaried residents.
 Above ₹50 lakh the sheet warns you, because it does not add surcharge.</p>
 <p class="note">A calculator, not tax, investment or legal advice. Check big decisions with a chartered accountant.</p>
+<h2>Buying terms</h2>{fine(base)}
 </main>"""
     title = "Salary tax planner 2026-27: old vs new regime"
     desc = f"Old vs new tax regime for 2026-27 on your phone, with HRA, SIP goal and home-loan tabs. {rupees(p['kit'])} once, no expiry."

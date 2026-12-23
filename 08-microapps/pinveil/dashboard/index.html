@@ -43,6 +43,7 @@
   <div id="auth" class="auth hidden">
     <h2 class="auth-title">Sign in to PinVeil</h2>
     <p class="lead">Keys, allowed websites, webhooks and usage for your PinVeil projects.</p>
+    <ul class="auth-points"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Make a project and get its test and live keys</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Choose which websites may show your keypad</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>See usage, webhooks and the events log</span></li></ul>
     <div class="note warn hidden" id="noPasskey" role="alert"><p><strong>This browser can't use passkeys.</strong> Open the dashboard in an up-to-date Chrome, Safari, Edge or Firefox, on https. Nothing else is needed: no password, no email.</p></div>
     <div class="card">
       <h2>Sign in</h2>
@@ -58,7 +59,7 @@
         <p class="hint" id="bizHint">Shown to your customers on their phone in Phone Veil, so they know whose keypad it is.</p>
         <p class="err" id="bizErr" role="alert"></p>
       </div>
-      <button type="submit" class="btn" id="signupBtn">Create account with a passkey</button>
+      <button type="submit" class="btn quiet" id="signupBtn">Create account with a passkey</button>
       <p class="fine">We keep your business name and your passkey's public key, nothing else. No email, no password, no card. <a href="../privacy">Privacy</a> · <a href="https://kalpalabs.dpdns.org/terms">Terms</a></p>
     </form>
     <p class="msg" id="authMsg" role="status" aria-live="polite"></p>

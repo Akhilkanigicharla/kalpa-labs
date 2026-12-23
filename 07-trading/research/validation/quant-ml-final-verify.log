@@ -1,0 +1,226 @@
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) trades report 12058 recomputed 12058
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) usd report 13618.0 recomputed 13618.0
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) pf report 1.17 recomputed 1.17
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) win report 0.247 recomputed 0.247
+CHECK OK  v1.8 | 2017 to Dec 2026 (out of sample) max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 | 2017-2020 trades report 5002 recomputed 5002
+CHECK OK  v1.8 | 2017-2020 usd report 4729.0 recomputed 4729.0
+CHECK OK  v1.8 | 2017-2020 pf report 1.15 recomputed 1.15
+CHECK OK  v1.8 | 2017-2020 win report 0.257 recomputed 0.257
+CHECK OK  v1.8 | 2017-2020 max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 | 2021-2024 trades report 5442 recomputed 5442
+CHECK OK  v1.8 | 2021-2024 usd report 4489.0 recomputed 4489.0
+CHECK OK  v1.8 | 2021-2024 pf report 1.14 recomputed 1.14
+CHECK OK  v1.8 | 2021-2024 win report 0.233 recomputed 0.233
+CHECK OK  v1.8 | 2021-2024 max_dd report 2090.0 recomputed 2090.0
+CHECK OK  v1.8 | 2025 to Dec 2026 trades report 1614 recomputed 1614
+CHECK OK  v1.8 | 2025 to Dec 2026 usd report 4400.0 recomputed 4400.0
+CHECK OK  v1.8 | 2025 to Dec 2026 pf report 1.29 recomputed 1.29
+CHECK OK  v1.8 | 2025 to Dec 2026 win report 0.261 recomputed 0.261
+CHECK OK  v1.8 | 2025 to Dec 2026 max_dd report 2770.0 recomputed 2770.0
+CHECK OK  v1.8 | last 12 months trades report 459 recomputed 459
+CHECK OK  v1.8 | last 12 months usd report 3470.0 recomputed 3470.0
+CHECK OK  v1.8 | last 12 months pf report 1.59 recomputed 1.59
+CHECK OK  v1.8 | last 12 months win report 0.279 recomputed 0.279
+CHECK OK  v1.8 | last 12 months max_dd report 1633.0 recomputed 1633.0
+CHECK OK  Q1 wild-gold skip | 2017 to Dec 2026 (out of sample) trades report 11712 recomputed 11712
+CHECK OK  Q1 wild-gold skip | 2017 to Dec 2026 (out of sample) usd report 13923.0 recomputed 13923.0
+CHECK OK  Q1 wild-gold skip | 2017 to Dec 2026 (out of sample) pf report 1.18 recomputed 1.18
+CHECK OK  Q1 wild-gold skip | 2017 to Dec 2026 (out of sample) win report 0.249 recomputed 0.249
+CHECK OK  Q1 wild-gold skip | 2017 to Dec 2026 (out of sample) max_dd report 2987.0 recomputed 2987.0
+CHECK OK  Q1 wild-gold skip | 2017-2020 trades report 4841 recomputed 4841
+CHECK OK  Q1 wild-gold skip | 2017-2020 usd report 4333.0 recomputed 4333.0
+CHECK OK  Q1 wild-gold skip | 2017-2020 pf report 1.14 recomputed 1.14
+CHECK OK  Q1 wild-gold skip | 2017-2020 win report 0.259 recomputed 0.259
+CHECK OK  Q1 wild-gold skip | 2017-2020 max_dd report 2987.0 recomputed 2987.0
+CHECK OK  Q1 wild-gold skip | 2021-2024 trades report 5328 recomputed 5328
+CHECK OK  Q1 wild-gold skip | 2021-2024 usd report 5030.0 recomputed 5030.0
+CHECK OK  Q1 wild-gold skip | 2021-2024 pf report 1.16 recomputed 1.16
+CHECK OK  Q1 wild-gold skip | 2021-2024 win report 0.236 recomputed 0.236
+CHECK OK  Q1 wild-gold skip | 2021-2024 max_dd report 2090.0 recomputed 2090.0
+CHECK OK  Q1 wild-gold skip | 2025 to Dec 2026 trades report 1543 recomputed 1543
+CHECK OK  Q1 wild-gold skip | 2025 to Dec 2026 usd report 4560.0 recomputed 4560.0
+CHECK OK  Q1 wild-gold skip | 2025 to Dec 2026 pf report 1.32 recomputed 1.32
+CHECK OK  Q1 wild-gold skip | 2025 to Dec 2026 win report 0.264 recomputed 0.264
+CHECK OK  Q1 wild-gold skip | 2025 to Dec 2026 max_dd report 2468.0 recomputed 2468.0
+CHECK OK  Q1 wild-gold skip | last 12 months trades report 458 recomputed 458
+CHECK OK  Q1 wild-gold skip | last 12 months usd report 3483.0 recomputed 3483.0
+CHECK OK  Q1 wild-gold skip | last 12 months pf report 1.59 recomputed 1.59
+CHECK OK  Q1 wild-gold skip | last 12 months win report 0.279 recomputed 0.279
+CHECK OK  Q1 wild-gold skip | last 12 months max_dd report 1633.0 recomputed 1633.0
+CHECK OK  Q2 regime gate | 2017 to Dec 2026 (out of sample) trades report 5616 recomputed 5616
+CHECK OK  Q2 regime gate | 2017 to Dec 2026 (out of sample) usd report 7145.0 recomputed 7145.0
+CHECK OK  Q2 regime gate | 2017 to Dec 2026 (out of sample) pf report 1.16 recomputed 1.16
+CHECK OK  Q2 regime gate | 2017 to Dec 2026 (out of sample) win report 0.28 recomputed 0.28
+CHECK OK  Q2 regime gate | 2017 to Dec 2026 (out of sample) max_dd report 2287.0 recomputed 2287.0
+CHECK OK  Q2 regime gate | 2017-2020 trades report 2288 recomputed 2288
+CHECK OK  Q2 regime gate | 2017-2020 usd report 1541.0 recomputed 1541.0
+CHECK OK  Q2 regime gate | 2017-2020 pf report 1.09 recomputed 1.09
+CHECK OK  Q2 regime gate | 2017-2020 win report 0.288 recomputed 0.288
+CHECK OK  Q2 regime gate | 2017-2020 max_dd report 2287.0 recomputed 2287.0
+CHECK OK  Q2 regime gate | 2021-2024 trades report 2457 recomputed 2457
+CHECK OK  Q2 regime gate | 2021-2024 usd report 3126.0 recomputed 3126.0
+CHECK OK  Q2 regime gate | 2021-2024 pf report 1.18 recomputed 1.18
+CHECK OK  Q2 regime gate | 2021-2024 win report 0.274 recomputed 0.274
+CHECK OK  Q2 regime gate | 2021-2024 max_dd report 2054.0 recomputed 2054.0
+CHECK OK  Q2 regime gate | 2025 to Dec 2026 trades report 871 recomputed 871
+CHECK OK  Q2 regime gate | 2025 to Dec 2026 usd report 2478.0 recomputed 2478.0
+CHECK OK  Q2 regime gate | 2025 to Dec 2026 pf report 1.29 recomputed 1.29
+CHECK OK  Q2 regime gate | 2025 to Dec 2026 win report 0.276 recomputed 0.276
+CHECK OK  Q2 regime gate | 2025 to Dec 2026 max_dd report 1510.0 recomputed 1510.0
+CHECK OK  Q2 regime gate | last 12 months trades report 298 recomputed 298
+CHECK OK  Q2 regime gate | last 12 months usd report 520.0 recomputed 520.0
+CHECK OK  Q2 regime gate | last 12 months pf report 1.13 recomputed 1.13
+CHECK OK  Q2 regime gate | last 12 months win report 0.268 recomputed 0.268
+CHECK OK  Q2 regime gate | last 12 months max_dd report 1082.0 recomputed 1082.0
+CHECK OK  Q3 setup retirement (half size) | 2017 to Dec 2026 (out of sample) trades report 11602 recomputed 11602
+CHECK OK  Q3 setup retirement (half size) | 2017 to Dec 2026 (out of sample) usd report 10604.0 recomputed 10604.0
+CHECK OK  Q3 setup retirement (half size) | 2017 to Dec 2026 (out of sample) pf report 1.16 recomputed 1.16
+CHECK OK  Q3 setup retirement (half size) | 2017 to Dec 2026 (out of sample) win report 0.247 recomputed 0.247
+CHECK OK  Q3 setup retirement (half size) | 2017 to Dec 2026 (out of sample) max_dd report 2749.0 recomputed 2749.0
+CHECK OK  Q3 setup retirement (half size) | 2017-2020 trades report 4748 recomputed 4748
+CHECK OK  Q3 setup retirement (half size) | 2017-2020 usd report 2915.0 recomputed 2915.0
+CHECK OK  Q3 setup retirement (half size) | 2017-2020 pf report 1.13 recomputed 1.13
+CHECK OK  Q3 setup retirement (half size) | 2017-2020 win report 0.262 recomputed 0.262
+CHECK OK  Q3 setup retirement (half size) | 2017-2020 max_dd report 1915.0 recomputed 1915.0
+CHECK OK  Q3 setup retirement (half size) | 2021-2024 trades report 5282 recomputed 5282
+CHECK OK  Q3 setup retirement (half size) | 2021-2024 usd report 3534.0 recomputed 3534.0
+CHECK OK  Q3 setup retirement (half size) | 2021-2024 pf report 1.13 recomputed 1.13
+CHECK OK  Q3 setup retirement (half size) | 2021-2024 win report 0.231 recomputed 0.231
+CHECK OK  Q3 setup retirement (half size) | 2021-2024 max_dd report 2042.0 recomputed 2042.0
+CHECK OK  Q3 setup retirement (half size) | 2025 to Dec 2026 trades report 1572 recomputed 1572
+CHECK OK  Q3 setup retirement (half size) | 2025 to Dec 2026 usd report 4156.0 recomputed 4156.0
+CHECK OK  Q3 setup retirement (half size) | 2025 to Dec 2026 pf report 1.28 recomputed 1.28
+CHECK OK  Q3 setup retirement (half size) | 2025 to Dec 2026 win report 0.257 recomputed 0.257
+CHECK OK  Q3 setup retirement (half size) | 2025 to Dec 2026 max_dd report 2749.0 recomputed 2749.0
+CHECK OK  Q3 setup retirement (half size) | last 12 months trades report 450 recomputed 450
+CHECK OK  Q3 setup retirement (half size) | last 12 months usd report 3299.0 recomputed 3299.0
+CHECK OK  Q3 setup retirement (half size) | last 12 months pf report 1.57 recomputed 1.57
+CHECK OK  Q3 setup retirement (half size) | last 12 months win report 0.278 recomputed 0.278
+CHECK OK  Q3 setup retirement (half size) | last 12 months max_dd report 1633.0 recomputed 1633.0
+CHECK OK  Q4 pause after 3 losses | 2017 to Dec 2026 (out of sample) trades report 4269 recomputed 4269
+CHECK OK  Q4 pause after 3 losses | 2017 to Dec 2026 (out of sample) usd report 5079.0 recomputed 5079.0
+CHECK OK  Q4 pause after 3 losses | 2017 to Dec 2026 (out of sample) pf report 1.15 recomputed 1.15
+CHECK OK  Q4 pause after 3 losses | 2017 to Dec 2026 (out of sample) win report 0.3 recomputed 0.3
+CHECK OK  Q4 pause after 3 losses | 2017 to Dec 2026 (out of sample) max_dd report 1402.0 recomputed 1402.0
+CHECK OK  Q4 pause after 3 losses | 2017-2020 trades report 1904 recomputed 1904
+CHECK OK  Q4 pause after 3 losses | 2017-2020 usd report 3718.0 recomputed 3718.0
+CHECK OK  Q4 pause after 3 losses | 2017-2020 pf report 1.27 recomputed 1.27
+CHECK OK  Q4 pause after 3 losses | 2017-2020 win report 0.308 recomputed 0.308
+CHECK OK  Q4 pause after 3 losses | 2017-2020 max_dd report 1379.0 recomputed 1379.0
+CHECK OK  Q4 pause after 3 losses | 2021-2024 trades report 1795 recomputed 1795
+CHECK OK  Q4 pause after 3 losses | 2021-2024 usd report 1509.0 recomputed 1509.0
+CHECK OK  Q4 pause after 3 losses | 2021-2024 pf report 1.12 recomputed 1.12
+CHECK OK  Q4 pause after 3 losses | 2021-2024 win report 0.295 recomputed 0.295
+CHECK OK  Q4 pause after 3 losses | 2021-2024 max_dd report 1402.0 recomputed 1402.0
+CHECK OK  Q4 pause after 3 losses | 2025 to Dec 2026 trades report 570 recomputed 570
+CHECK OK  Q4 pause after 3 losses | 2025 to Dec 2026 usd report -148.0 recomputed -148.0
+CHECK OK  Q4 pause after 3 losses | 2025 to Dec 2026 pf report 0.98 recomputed 0.98
+CHECK OK  Q4 pause after 3 losses | 2025 to Dec 2026 win report 0.289 recomputed 0.289
+CHECK OK  Q4 pause after 3 losses | 2025 to Dec 2026 max_dd report 941.0 recomputed 941.0
+CHECK OK  Q4 pause after 3 losses | last 12 months trades report 163 recomputed 163
+CHECK OK  Q4 pause after 3 losses | last 12 months usd report 132.0 recomputed 132.0
+CHECK OK  Q4 pause after 3 losses | last 12 months pf report 1.05 recomputed 1.05
+CHECK OK  Q4 pause after 3 losses | last 12 months win report 0.313 recomputed 0.313
+CHECK OK  Q4 pause after 3 losses | last 12 months max_dd report 648.0 recomputed 648.0
+CHECK OK  Q5 max 3 trades a day | 2017 to Dec 2026 (out of sample) trades report 5452 recomputed 5452
+CHECK OK  Q5 max 3 trades a day | 2017 to Dec 2026 (out of sample) usd report 7191.0 recomputed 7191.0
+CHECK OK  Q5 max 3 trades a day | 2017 to Dec 2026 (out of sample) pf report 1.17 recomputed 1.17
+CHECK OK  Q5 max 3 trades a day | 2017 to Dec 2026 (out of sample) win report 0.281 recomputed 0.281
+CHECK OK  Q5 max 3 trades a day | 2017 to Dec 2026 (out of sample) max_dd report 1402.0 recomputed 1402.0
+CHECK OK  Q5 max 3 trades a day | 2017-2020 trades report 2376 recomputed 2376
+CHECK OK  Q5 max 3 trades a day | 2017-2020 usd report 4726.0 recomputed 4726.0
+CHECK OK  Q5 max 3 trades a day | 2017-2020 pf report 1.27 recomputed 1.27
+CHECK OK  Q5 max 3 trades a day | 2017-2020 win report 0.298 recomputed 0.298
+CHECK OK  Q5 max 3 trades a day | 2017-2020 max_dd report 975.0 recomputed 975.0
+CHECK OK  Q5 max 3 trades a day | 2021-2024 trades report 2313 recomputed 2313
+CHECK OK  Q5 max 3 trades a day | 2021-2024 usd report 932.0 recomputed 932.0
+CHECK OK  Q5 max 3 trades a day | 2021-2024 pf report 1.06 recomputed 1.06
+CHECK OK  Q5 max 3 trades a day | 2021-2024 win report 0.256 recomputed 0.256
+CHECK OK  Q5 max 3 trades a day | 2021-2024 max_dd report 1402.0 recomputed 1402.0
+CHECK OK  Q5 max 3 trades a day | 2025 to Dec 2026 trades report 763 recomputed 763
+CHECK OK  Q5 max 3 trades a day | 2025 to Dec 2026 usd report 1533.0 recomputed 1533.0
+CHECK OK  Q5 max 3 trades a day | 2025 to Dec 2026 pf report 1.19 recomputed 1.19
+CHECK OK  Q5 max 3 trades a day | 2025 to Dec 2026 win report 0.301 recomputed 0.301
+CHECK OK  Q5 max 3 trades a day | 2025 to Dec 2026 max_dd report 794.0 recomputed 794.0
+CHECK OK  Q5 max 3 trades a day | last 12 months trades report 250 recomputed 250
+CHECK OK  Q5 max 3 trades a day | last 12 months usd report 515.0 recomputed 515.0
+CHECK OK  Q5 max 3 trades a day | last 12 months pf report 1.14 recomputed 1.14
+CHECK OK  Q5 max 3 trades a day | last 12 months win report 0.308 recomputed 0.308
+CHECK OK  Q5 max 3 trades a day | last 12 months max_dd report 632.0 recomputed 632.0
+CHECK OK  M1 multi-timeframe ML | 2017 to Dec 2026 (out of sample) trades report 3832 recomputed 3832
+CHECK OK  M1 multi-timeframe ML | 2017 to Dec 2026 (out of sample) usd report 6198.0 recomputed 6198.0
+CHECK OK  M1 multi-timeframe ML | 2017 to Dec 2026 (out of sample) pf report 1.18 recomputed 1.18
+CHECK OK  M1 multi-timeframe ML | 2017 to Dec 2026 (out of sample) win report 0.352 recomputed 0.352
+CHECK OK  M1 multi-timeframe ML | 2017 to Dec 2026 (out of sample) max_dd report 2129.0 recomputed 2129.0
+CHECK OK  M1 multi-timeframe ML | 2017-2020 trades report 1832 recomputed 1832
+CHECK OK  M1 multi-timeframe ML | 2017-2020 usd report 4058.0 recomputed 4058.0
+CHECK OK  M1 multi-timeframe ML | 2017-2020 pf report 1.29 recomputed 1.29
+CHECK OK  M1 multi-timeframe ML | 2017-2020 win report 0.346 recomputed 0.346
+CHECK OK  M1 multi-timeframe ML | 2017-2020 max_dd report 948.0 recomputed 948.0
+CHECK OK  M1 multi-timeframe ML | 2021-2024 trades report 1495 recomputed 1495
+CHECK OK  M1 multi-timeframe ML | 2021-2024 usd report 83.0 recomputed 83.0
+CHECK OK  M1 multi-timeframe ML | 2021-2024 pf report 1.01 recomputed 1.01
+CHECK OK  M1 multi-timeframe ML | 2021-2024 win report 0.337 recomputed 0.337
+CHECK OK  M1 multi-timeframe ML | 2021-2024 max_dd report 2129.0 recomputed 2129.0
+CHECK OK  M1 multi-timeframe ML | 2025 to Dec 2026 trades report 505 recomputed 505
+CHECK OK  M1 multi-timeframe ML | 2025 to Dec 2026 usd report 2056.0 recomputed 2056.0
+CHECK OK  M1 multi-timeframe ML | 2025 to Dec 2026 pf report 1.31 recomputed 1.31
+CHECK OK  M1 multi-timeframe ML | 2025 to Dec 2026 win report 0.422 recomputed 0.422
+CHECK OK  M1 multi-timeframe ML | 2025 to Dec 2026 max_dd report 575.0 recomputed 575.0
+CHECK OK  M1 multi-timeframe ML | last 12 months trades report 187 recomputed 187
+CHECK OK  M1 multi-timeframe ML | last 12 months usd report 1207.0 recomputed 1207.0
+CHECK OK  M1 multi-timeframe ML | last 12 months pf report 1.39 recomputed 1.39
+CHECK OK  M1 multi-timeframe ML | last 12 months win report 0.471 recomputed 0.471
+CHECK OK  M1 multi-timeframe ML | last 12 months max_dd report 445.0 recomputed 445.0
+CHECK OK  C1 regime gate + retirement + ML | 2017 to Dec 2026 (out of sample) trades report 2157 recomputed 2157
+CHECK OK  C1 regime gate + retirement + ML | 2017 to Dec 2026 (out of sample) usd report 3345.0 recomputed 3345.0
+CHECK OK  C1 regime gate + retirement + ML | 2017 to Dec 2026 (out of sample) pf report 1.18 recomputed 1.18
+CHECK OK  C1 regime gate + retirement + ML | 2017 to Dec 2026 (out of sample) win report 0.376 recomputed 0.376
+CHECK OK  C1 regime gate + retirement + ML | 2017 to Dec 2026 (out of sample) max_dd report 1228.0 recomputed 1228.0
+CHECK OK  C1 regime gate + retirement + ML | 2017-2020 trades report 984 recomputed 984
+CHECK OK  C1 regime gate + retirement + ML | 2017-2020 usd report 1463.0 recomputed 1463.0
+CHECK OK  C1 regime gate + retirement + ML | 2017-2020 pf report 1.2 recomputed 1.2
+CHECK OK  C1 regime gate + retirement + ML | 2017-2020 win report 0.368 recomputed 0.368
+CHECK OK  C1 regime gate + retirement + ML | 2017-2020 max_dd report 774.0 recomputed 774.0
+CHECK OK  C1 regime gate + retirement + ML | 2021-2024 trades report 899 recomputed 899
+CHECK OK  C1 regime gate + retirement + ML | 2021-2024 usd report 734.0 recomputed 734.0
+CHECK OK  C1 regime gate + retirement + ML | 2021-2024 pf report 1.1 recomputed 1.1
+CHECK OK  C1 regime gate + retirement + ML | 2021-2024 win report 0.36 recomputed 0.36
+CHECK OK  C1 regime gate + retirement + ML | 2021-2024 max_dd report 1228.0 recomputed 1228.0
+CHECK OK  C1 regime gate + retirement + ML | 2025 to Dec 2026 trades report 274 recomputed 274
+CHECK OK  C1 regime gate + retirement + ML | 2025 to Dec 2026 usd report 1148.0 recomputed 1148.0
+CHECK OK  C1 regime gate + retirement + ML | 2025 to Dec 2026 pf report 1.3 recomputed 1.3
+CHECK OK  C1 regime gate + retirement + ML | 2025 to Dec 2026 win report 0.456 recomputed 0.456
+CHECK OK  C1 regime gate + retirement + ML | 2025 to Dec 2026 max_dd report 397.0 recomputed 397.0
+CHECK OK  C1 regime gate + retirement + ML | last 12 months trades report 126 recomputed 126
+CHECK OK  C1 regime gate + retirement + ML | last 12 months usd report 288.0 recomputed 288.0
+CHECK OK  C1 regime gate + retirement + ML | last 12 months pf report 1.14 recomputed 1.14
+CHECK OK  C1 regime gate + retirement + ML | last 12 months win report 0.46 recomputed 0.46
+CHECK OK  C1 regime gate + retirement + ML | last 12 months max_dd report 382.0 recomputed 382.0
+CHECK OK  C2 wild-gold + retirement + loss pause | 2017 to Dec 2026 (out of sample) trades report 4066 recomputed 4066
+CHECK OK  C2 wild-gold + retirement + loss pause | 2017 to Dec 2026 (out of sample) usd report 2199.0 recomputed 2199.0
+CHECK OK  C2 wild-gold + retirement + loss pause | 2017 to Dec 2026 (out of sample) pf report 1.08 recomputed 1.08
+CHECK OK  C2 wild-gold + retirement + loss pause | 2017 to Dec 2026 (out of sample) win report 0.297 recomputed 0.297
+CHECK OK  C2 wild-gold + retirement + loss pause | 2017 to Dec 2026 (out of sample) max_dd report 1434.0 recomputed 1434.0
+CHECK OK  C2 wild-gold + retirement + loss pause | 2017-2020 trades report 1824 recomputed 1824
+CHECK OK  C2 wild-gold + retirement + loss pause | 2017-2020 usd report 2375.0 recomputed 2375.0
+CHECK OK  C2 wild-gold + retirement + loss pause | 2017-2020 pf report 1.24 recomputed 1.24
+CHECK OK  C2 wild-gold + retirement + loss pause | 2017-2020 win report 0.309 recomputed 0.309
+CHECK OK  C2 wild-gold + retirement + loss pause | 2017-2020 max_dd report 871.0 recomputed 871.0
+CHECK OK  C2 wild-gold + retirement + loss pause | 2021-2024 trades report 1715 recomputed 1715
+CHECK OK  C2 wild-gold + retirement + loss pause | 2021-2024 usd report 420.0 recomputed 420.0
+CHECK OK  C2 wild-gold + retirement + loss pause | 2021-2024 pf report 1.04 recomputed 1.04
+CHECK OK  C2 wild-gold + retirement + loss pause | 2021-2024 win report 0.29 recomputed 0.29
+CHECK OK  C2 wild-gold + retirement + loss pause | 2021-2024 max_dd report 1254.0 recomputed 1254.0
+CHECK OK  C2 wild-gold + retirement + loss pause | 2025 to Dec 2026 trades report 527 recomputed 527
+CHECK OK  C2 wild-gold + retirement + loss pause | 2025 to Dec 2026 usd report -595.0 recomputed -595.0
+CHECK OK  C2 wild-gold + retirement + loss pause | 2025 to Dec 2026 pf report 0.91 recomputed 0.91
+CHECK OK  C2 wild-gold + retirement + loss pause | 2025 to Dec 2026 win report 0.279 recomputed 0.279
+CHECK OK  C2 wild-gold + retirement + loss pause | 2025 to Dec 2026 max_dd report 1201.0 recomputed 1201.0
+CHECK OK  C2 wild-gold + retirement + loss pause | last 12 months trades report 158 recomputed 158
+CHECK OK  C2 wild-gold + retirement + loss pause | last 12 months usd report -161.0 recomputed -161.0
+CHECK OK  C2 wild-gold + retirement + loss pause | last 12 months pf report 0.94 recomputed 0.94
+CHECK OK  C2 wild-gold + retirement + loss pause | last 12 months win report 0.304 recomputed 0.304
+CHECK OK  C2 wild-gold + retirement + loss pause | last 12 months max_dd report 648.0 recomputed 648.0
+VERIFY PASS

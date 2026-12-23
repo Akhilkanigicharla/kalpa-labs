@@ -1,0 +1,201 @@
+CHECK OK  a  v1.9 (on the demo now) | 2017 to Dec 2026 (out of sample) trades report 11712 recomputed 11712
+CHECK OK  a  v1.9 (on the demo now) | 2017 to Dec 2026 (out of sample) usd report 13923.0 recomputed 13923.0
+CHECK OK  a  v1.9 (on the demo now) | 2017 to Dec 2026 (out of sample) pf report 1.18 recomputed 1.18
+CHECK OK  a  v1.9 (on the demo now) | 2017 to Dec 2026 (out of sample) win report 0.249 recomputed 0.249
+CHECK OK  a  v1.9 (on the demo now) | 2017 to Dec 2026 (out of sample) max_dd report 2987.0 recomputed 2987.0
+CHECK OK  a  v1.9 (on the demo now) | 2017-2020 trades report 4841 recomputed 4841
+CHECK OK  a  v1.9 (on the demo now) | 2017-2020 usd report 4333.0 recomputed 4333.0
+CHECK OK  a  v1.9 (on the demo now) | 2017-2020 pf report 1.14 recomputed 1.14
+CHECK OK  a  v1.9 (on the demo now) | 2017-2020 win report 0.259 recomputed 0.259
+CHECK OK  a  v1.9 (on the demo now) | 2017-2020 max_dd report 2987.0 recomputed 2987.0
+CHECK OK  a  v1.9 (on the demo now) | 2021-2024 trades report 5328 recomputed 5328
+CHECK OK  a  v1.9 (on the demo now) | 2021-2024 usd report 5030.0 recomputed 5030.0
+CHECK OK  a  v1.9 (on the demo now) | 2021-2024 pf report 1.16 recomputed 1.16
+CHECK OK  a  v1.9 (on the demo now) | 2021-2024 win report 0.236 recomputed 0.236
+CHECK OK  a  v1.9 (on the demo now) | 2021-2024 max_dd report 2090.0 recomputed 2090.0
+CHECK OK  a  v1.9 (on the demo now) | 2025 to Dec 2026 trades report 1543 recomputed 1543
+CHECK OK  a  v1.9 (on the demo now) | 2025 to Dec 2026 usd report 4560.0 recomputed 4560.0
+CHECK OK  a  v1.9 (on the demo now) | 2025 to Dec 2026 pf report 1.32 recomputed 1.32
+CHECK OK  a  v1.9 (on the demo now) | 2025 to Dec 2026 win report 0.264 recomputed 0.264
+CHECK OK  a  v1.9 (on the demo now) | 2025 to Dec 2026 max_dd report 2468.0 recomputed 2468.0
+CHECK OK  a  v1.9 (on the demo now) | last 12 months trades report 458 recomputed 458
+CHECK OK  a  v1.9 (on the demo now) | last 12 months usd report 3483.0 recomputed 3483.0
+CHECK OK  a  v1.9 (on the demo now) | last 12 months pf report 1.59 recomputed 1.59
+CHECK OK  a  v1.9 (on the demo now) | last 12 months win report 0.279 recomputed 0.279
+CHECK OK  a  v1.9 (on the demo now) | last 12 months max_dd report 1633.0 recomputed 1633.0
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2017 to Dec 2026 (out of sample) trades report 3756 recomputed 3756
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2017 to Dec 2026 (out of sample) usd report 6637.0 recomputed 6637.0
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2017 to Dec 2026 (out of sample) pf report 1.2 recomputed 1.2
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2017 to Dec 2026 (out of sample) win report 0.355 recomputed 0.355
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2017 to Dec 2026 (out of sample) max_dd report 2102.0 recomputed 2102.0
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2017-2020 trades report 1780 recomputed 1780
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2017-2020 usd report 4305.0 recomputed 4305.0
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2017-2020 pf report 1.32 recomputed 1.32
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2017-2020 win report 0.351 recomputed 0.351
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2017-2020 max_dd report 948.0 recomputed 948.0
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2021-2024 trades report 1483 recomputed 1483
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2021-2024 usd report 206.0 recomputed 206.0
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2021-2024 pf report 1.02 recomputed 1.02
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2021-2024 win report 0.339 recomputed 0.339
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2021-2024 max_dd report 2102.0 recomputed 2102.0
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2025 to Dec 2026 trades report 493 recomputed 493
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2025 to Dec 2026 usd report 2126.0 recomputed 2126.0
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2025 to Dec 2026 pf report 1.33 recomputed 1.33
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2025 to Dec 2026 win report 0.424 recomputed 0.424
+CHECK OK  b1 v1.9 + skip brain, old inputs | 2025 to Dec 2026 max_dd report 519.0 recomputed 519.0
+CHECK OK  b1 v1.9 + skip brain, old inputs | last 12 months trades report 187 recomputed 187
+CHECK OK  b1 v1.9 + skip brain, old inputs | last 12 months usd report 1207.0 recomputed 1207.0
+CHECK OK  b1 v1.9 + skip brain, old inputs | last 12 months pf report 1.39 recomputed 1.39
+CHECK OK  b1 v1.9 + skip brain, old inputs | last 12 months win report 0.471 recomputed 0.471
+CHECK OK  b1 v1.9 + skip brain, old inputs | last 12 months max_dd report 445.0 recomputed 445.0
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2017 to Dec 2026 (out of sample) trades report 3812 recomputed 3812
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2017 to Dec 2026 (out of sample) usd report 6375.0 recomputed 6375.0
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2017 to Dec 2026 (out of sample) pf report 1.19 recomputed 1.19
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2017 to Dec 2026 (out of sample) win report 0.354 recomputed 0.354
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2017 to Dec 2026 (out of sample) max_dd report 2337.0 recomputed 2337.0
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2017-2020 trades report 1791 recomputed 1791
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2017-2020 usd report 3819.0 recomputed 3819.0
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2017-2020 pf report 1.27 recomputed 1.27
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2017-2020 win report 0.347 recomputed 0.347
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2017-2020 max_dd report 1465.0 recomputed 1465.0
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2021-2024 trades report 1521 recomputed 1521
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2021-2024 usd report -48.0 recomputed -48.0
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2021-2024 pf report 1.0 recomputed 1.0
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2021-2024 win report 0.339 recomputed 0.339
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2021-2024 max_dd report 2337.0 recomputed 2337.0
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2025 to Dec 2026 trades report 500 recomputed 500
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2025 to Dec 2026 usd report 2604.0 recomputed 2604.0
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2025 to Dec 2026 pf report 1.4 recomputed 1.4
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2025 to Dec 2026 win report 0.428 recomputed 0.428
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | 2025 to Dec 2026 max_dd report 677.0 recomputed 677.0
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | last 12 months trades report 188 recomputed 188
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | last 12 months usd report 1376.0 recomputed 1376.0
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | last 12 months pf report 1.45 recomputed 1.45
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | last 12 months win report 0.463 recomputed 0.463
+CHECK OK  c1 v1.9 + skip brain + top-down inputs | last 12 months max_dd report 512.0 recomputed 512.0
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2017 to Dec 2026 (out of sample) trades report 11485 recomputed 11485
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2017 to Dec 2026 (out of sample) usd report 14101.0 recomputed 14101.0
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2017 to Dec 2026 (out of sample) pf report 1.16 recomputed 1.16
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2017 to Dec 2026 (out of sample) win report 0.255 recomputed 0.255
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2017 to Dec 2026 (out of sample) max_dd report 3445.0 recomputed 3445.0
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2017-2020 trades report 4781 recomputed 4781
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2017-2020 usd report 5518.0 recomputed 5518.0
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2017-2020 pf report 1.16 recomputed 1.16
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2017-2020 win report 0.258 recomputed 0.258
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2017-2020 max_dd report 3445.0 recomputed 3445.0
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2021-2024 trades report 5241 recomputed 5241
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2021-2024 usd report 3673.0 recomputed 3673.0
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2021-2024 pf report 1.1 recomputed 1.1
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2021-2024 win report 0.235 recomputed 0.235
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2021-2024 max_dd report 2981.0 recomputed 2981.0
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2025 to Dec 2026 trades report 1463 recomputed 1463
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2025 to Dec 2026 usd report 4909.0 recomputed 4909.0
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2025 to Dec 2026 pf report 1.29 recomputed 1.29
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2025 to Dec 2026 win report 0.317 recomputed 0.317
+CHECK OK  b2 v1.9 + sizing brain, old inputs | 2025 to Dec 2026 max_dd report 2695.0 recomputed 2695.0
+CHECK OK  b2 v1.9 + sizing brain, old inputs | last 12 months trades report 477 recomputed 477
+CHECK OK  b2 v1.9 + sizing brain, old inputs | last 12 months usd report 2738.0 recomputed 2738.0
+CHECK OK  b2 v1.9 + sizing brain, old inputs | last 12 months pf report 1.34 recomputed 1.34
+CHECK OK  b2 v1.9 + sizing brain, old inputs | last 12 months win report 0.382 recomputed 0.382
+CHECK OK  b2 v1.9 + sizing brain, old inputs | last 12 months max_dd report 1270.0 recomputed 1270.0
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2017 to Dec 2026 (out of sample) trades report 11483 recomputed 11483
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2017 to Dec 2026 (out of sample) usd report 12972.0 recomputed 12972.0
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2017 to Dec 2026 (out of sample) pf report 1.15 recomputed 1.15
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2017 to Dec 2026 (out of sample) win report 0.255 recomputed 0.255
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2017 to Dec 2026 (out of sample) max_dd report 3433.0 recomputed 3433.0
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2017-2020 trades report 4786 recomputed 4786
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2017-2020 usd report 5039.0 recomputed 5039.0
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2017-2020 pf report 1.15 recomputed 1.15
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2017-2020 win report 0.258 recomputed 0.258
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2017-2020 max_dd report 3433.0 recomputed 3433.0
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2021-2024 trades report 5236 recomputed 5236
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2021-2024 usd report 3458.0 recomputed 3458.0
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2021-2024 pf report 1.1 recomputed 1.1
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2021-2024 win report 0.236 recomputed 0.236
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2021-2024 max_dd report 3150.0 recomputed 3150.0
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2025 to Dec 2026 trades report 1461 recomputed 1461
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2025 to Dec 2026 usd report 4475.0 recomputed 4475.0
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2025 to Dec 2026 pf report 1.26 recomputed 1.26
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2025 to Dec 2026 win report 0.314 recomputed 0.314
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | 2025 to Dec 2026 max_dd report 2650.0 recomputed 2650.0
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | last 12 months trades report 467 recomputed 467
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | last 12 months usd report 2118.0 recomputed 2118.0
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | last 12 months pf report 1.26 recomputed 1.26
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | last 12 months win report 0.377 recomputed 0.377
+CHECK OK  c2 v1.9 + sizing brain + top-down inputs | last 12 months max_dd report 1289.0 recomputed 1289.0
+CHECK OK  d1 v1.9 + 4H direction filter | 2017 to Dec 2026 (out of sample) trades report 10008 recomputed 10008
+CHECK OK  d1 v1.9 + 4H direction filter | 2017 to Dec 2026 (out of sample) usd report 12579.0 recomputed 12579.0
+CHECK OK  d1 v1.9 + 4H direction filter | 2017 to Dec 2026 (out of sample) pf report 1.21 recomputed 1.21
+CHECK OK  d1 v1.9 + 4H direction filter | 2017 to Dec 2026 (out of sample) win report 0.23 recomputed 0.23
+CHECK OK  d1 v1.9 + 4H direction filter | 2017 to Dec 2026 (out of sample) max_dd report 2412.0 recomputed 2412.0
+CHECK OK  d1 v1.9 + 4H direction filter | 2017-2020 trades report 4149 recomputed 4149
+CHECK OK  d1 v1.9 + 4H direction filter | 2017-2020 usd report 4273.0 recomputed 4273.0
+CHECK OK  d1 v1.9 + 4H direction filter | 2017-2020 pf report 1.18 recomputed 1.18
+CHECK OK  d1 v1.9 + 4H direction filter | 2017-2020 win report 0.242 recomputed 0.242
+CHECK OK  d1 v1.9 + 4H direction filter | 2017-2020 max_dd report 2412.0 recomputed 2412.0
+CHECK OK  d1 v1.9 + 4H direction filter | 2021-2024 trades report 4597 recomputed 4597
+CHECK OK  d1 v1.9 + 4H direction filter | 2021-2024 usd report 2781.0 recomputed 2781.0
+CHECK OK  d1 v1.9 + 4H direction filter | 2021-2024 pf report 1.11 recomputed 1.11
+CHECK OK  d1 v1.9 + 4H direction filter | 2021-2024 win report 0.212 recomputed 0.212
+CHECK OK  d1 v1.9 + 4H direction filter | 2021-2024 max_dd report 2334.0 recomputed 2334.0
+CHECK OK  d1 v1.9 + 4H direction filter | 2025 to Dec 2026 trades report 1262 recomputed 1262
+CHECK OK  d1 v1.9 + 4H direction filter | 2025 to Dec 2026 usd report 5525.0 recomputed 5525.0
+CHECK OK  d1 v1.9 + 4H direction filter | 2025 to Dec 2026 pf report 1.53 recomputed 1.53
+CHECK OK  d1 v1.9 + 4H direction filter | 2025 to Dec 2026 win report 0.254 recomputed 0.254
+CHECK OK  d1 v1.9 + 4H direction filter | 2025 to Dec 2026 max_dd report 1891.0 recomputed 1891.0
+CHECK OK  d1 v1.9 + 4H direction filter | last 12 months trades report 356 recomputed 356
+CHECK OK  d1 v1.9 + 4H direction filter | last 12 months usd report 4119.0 recomputed 4119.0
+CHECK OK  d1 v1.9 + 4H direction filter | last 12 months pf report 2.04 recomputed 2.04
+CHECK OK  d1 v1.9 + 4H direction filter | last 12 months win report 0.253 recomputed 0.253
+CHECK OK  d1 v1.9 + 4H direction filter | last 12 months max_dd report 1112.0 recomputed 1112.0
+CHECK OK  d2 v1.9 + full four-step check | 2017 to Dec 2026 (out of sample) trades report 529 recomputed 529
+CHECK OK  d2 v1.9 + full four-step check | 2017 to Dec 2026 (out of sample) usd report 1403.0 recomputed 1403.0
+CHECK OK  d2 v1.9 + full four-step check | 2017 to Dec 2026 (out of sample) pf report 1.48 recomputed 1.48
+CHECK OK  d2 v1.9 + full four-step check | 2017 to Dec 2026 (out of sample) win report 0.242 recomputed 0.242
+CHECK OK  d2 v1.9 + full four-step check | 2017 to Dec 2026 (out of sample) max_dd report 251.0 recomputed 251.0
+CHECK OK  d2 v1.9 + full four-step check | 2017-2020 trades report 238 recomputed 238
+CHECK OK  d2 v1.9 + full four-step check | 2017-2020 usd report 97.0 recomputed 97.0
+CHECK OK  d2 v1.9 + full four-step check | 2017-2020 pf report 1.08 recomputed 1.08
+CHECK OK  d2 v1.9 + full four-step check | 2017-2020 win report 0.252 recomputed 0.252
+CHECK OK  d2 v1.9 + full four-step check | 2017-2020 max_dd report 251.0 recomputed 251.0
+CHECK OK  d2 v1.9 + full four-step check | 2021-2024 trades report 236 recomputed 236
+CHECK OK  d2 v1.9 + full four-step check | 2021-2024 usd report 515.0 recomputed 515.0
+CHECK OK  d2 v1.9 + full four-step check | 2021-2024 pf report 1.45 recomputed 1.45
+CHECK OK  d2 v1.9 + full four-step check | 2021-2024 win report 0.233 recomputed 0.233
+CHECK OK  d2 v1.9 + full four-step check | 2021-2024 max_dd report 142.0 recomputed 142.0
+CHECK OK  d2 v1.9 + full four-step check | 2025 to Dec 2026 trades report 55 recomputed 55
+CHECK OK  d2 v1.9 + full four-step check | 2025 to Dec 2026 usd report 791.0 recomputed 791.0
+CHECK OK  d2 v1.9 + full four-step check | 2025 to Dec 2026 pf report 2.5 recomputed 2.5
+CHECK OK  d2 v1.9 + full four-step check | 2025 to Dec 2026 win report 0.236 recomputed 0.236
+CHECK OK  d2 v1.9 + full four-step check | 2025 to Dec 2026 max_dd report 156.0 recomputed 156.0
+CHECK OK  d2 v1.9 + full four-step check | last 12 months trades report 20 recomputed 20
+CHECK OK  d2 v1.9 + full four-step check | last 12 months usd report 585.0 recomputed 585.0
+CHECK OK  d2 v1.9 + full four-step check | last 12 months pf report 3.43 recomputed 3.43
+CHECK OK  d2 v1.9 + full four-step check | last 12 months win report 0.25 recomputed 0.25
+CHECK OK  d2 v1.9 + full four-step check | last 12 months max_dd report 142.0 recomputed 142.0
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2017 to Dec 2026 (out of sample) trades report 7776 recomputed 7776
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2017 to Dec 2026 (out of sample) usd report 9287.0 recomputed 9287.0
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2017 to Dec 2026 (out of sample) pf report 1.19 recomputed 1.19
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2017 to Dec 2026 (out of sample) win report 0.229 recomputed 0.229
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2017 to Dec 2026 (out of sample) max_dd report 2468.0 recomputed 2468.0
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2017-2020 trades report 2354 recomputed 2354
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2017-2020 usd report 1879.0 recomputed 1879.0
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2017-2020 pf report 1.15 recomputed 1.15
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2017-2020 win report 0.237 recomputed 0.237
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2017-2020 max_dd report 1827.0 recomputed 1827.0
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2021-2024 trades report 3884 recomputed 3884
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2021-2024 usd report 3070.0 recomputed 3070.0
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2021-2024 pf report 1.15 recomputed 1.15
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2021-2024 win report 0.211 recomputed 0.211
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2021-2024 max_dd report 1935.0 recomputed 1935.0
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2025 to Dec 2026 trades report 1538 recomputed 1538
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2025 to Dec 2026 usd report 4338.0 recomputed 4338.0
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2025 to Dec 2026 pf report 1.3 recomputed 1.3
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2025 to Dec 2026 win report 0.263 recomputed 0.263
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | 2025 to Dec 2026 max_dd report 2468.0 recomputed 2468.0
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | last 12 months trades report 455 recomputed 455
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | last 12 months usd report 3304.0 recomputed 3304.0
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | last 12 months pf report 1.56 recomputed 1.56
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | last 12 months win report 0.277 recomputed 0.277
+CHECK OK  d3 v1.9 + top-down score cut (walk-forward) | last 12 months max_dd report 1699.0 recomputed 1699.0
+VERIFY PASS

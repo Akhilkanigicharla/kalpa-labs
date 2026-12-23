@@ -24,6 +24,21 @@
 6. Test with Razorpay **test** keys: buy one kit with your own email. The page should show "Open your … kit", the email should arrive within a minute, and Telegram should say "Kit emailed to the buyer automatically".
 If Telegram stays silent, Netlify → Logs → Functions → kit-webhook shows `ops_alert_failed` with Telegram's reason.
 
+## Verified buyer reviews (22 Dec 2026, OFF until Akhil switches it on)
+
+**What:** each paid kit order can get one review from its buyer. The kit email can carry a private link (`/review/?p=<payment id>&t=<HMAC token>`); the buyer picks 1-5 stars, writes an optional line and an optional name, and ticks "Show my review on the Kalpa Labs site" if they want it shown. Every rating is shown, low ones too; nothing is shown without the tick; the same link changes or deletes it. Rules: `/reviews-policy`. Code: `00-hq/site/netlify/functions/_reviews/`, `review/`, `03-kits/shop/reviews.js`; tests `00-hq/site/tests/reviews.test.mjs`.
+
+**The ask (written by the mailer itself, added under the receipt lines of the same kit email; Apps Script has no delayed send without an extra trigger and a stored list of buyer emails, so the words ask the buyer to rate it after a few days of use):**
+> After you have used the kit for a few days, would you tell other buyers what you think? Any rating is welcome, high or low, and it is completely up to you.
+> Rate the kit: <link>
+> This link is only for your order. You can change or delete your review with it at any time.
+
+### Akhil: switch it on (laptop, about 15 min, only after you approve the words above)
+1. Netlify → Environment variables (Functions scope): `REVIEW_SECRET` = 32+ random characters (a password manager's generator). Without it the review pages answer "not open yet".
+2. Apps Script: paste the new `03-kits/delivery/kit-mailer.gs` into Code.gs, then Deploy → Manage deployments → edit → Version: New version → Deploy (the URL stays the same).
+3. Netlify: `REVIEWS_ASK` = `on`, then redeploy. Any other value, or none, keeps the ask out of the email.
+4. Optional, only if ever needed: `REVIEWS_HIDDEN` = payment IDs, comma-separated, to hide a review for abuse, personal data or illegal content (never for a low rating); `REVIEWS_INSIDERS` = payment IDs of people who work with Kalpa Labs (their review is labelled). Each needs a redeploy.
+
 ## Older design (Cloudflare, not wired)
 
 **Flow:** buyer pays on a Razorpay Payment Page → Razorpay calls `POST /api/razorpay-webhook` → we verify the signature and log the order in Cloudflare KV → the buyer is sent to `/kits/thanks/?razorpay_payment_id=…` → that page shows the "Make a copy" link and a guide PDF stamped with the buyer's email and payment ID.

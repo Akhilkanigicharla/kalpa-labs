@@ -1,17 +1,19 @@
-/* v2.6 "Lantern" (Akhil picked it on 17 Dec 2026 after "Ui is shit … beat in the world class"): warm paper, one plum accent,
-   Fraunces for headings (20 px and up only), Figtree for everything else, Geist Mono for keys and counts.
-   Research and every token's contrast ratio: 04-extensions/research/v26-design-benchmark-2026-12-17.md.
-   Fonts are bundled from @fontsource (OFL), Latin woff2 only, variable weight files (about 67 KB in all). */
-@font-face { font-family: "Figtree"; font-weight: 300 900; font-display: swap; src: url("@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2-variations"); }
-@font-face { font-family: "Fraunces"; font-weight: 100 900; font-display: swap; src: url("@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2") format("woff2-variations"); }
-@font-face { font-family: "Geist Mono"; font-weight: 500; font-display: swap; src: url("@fontsource/geist-mono/files/geist-mono-latin-500-normal.woff2") format("woff2"); }
+/* v2.6 "Lantern" (Akhil picked it on 17 Dec 2026 after "Ui is shit … beat in the world class"): warm paper, one plum accent.
+   Type since 23 Dec 2026: the Kalpa UI family (00-hq/design/kui), IBM Plex Sans for headings and text, IBM Plex Mono for
+   keys and counts. Fraunces, Figtree and Geist Mono were dropped: Impeccable (github.com/pbakaus/impeccable) lists Fraunces
+   and Geist among the overused "AI look" faces. Font files are copied from 00-hq/design/kui by its sync.mjs (OFL).
+   Research and every token's contrast ratio: 04-extensions/research/v26-design-benchmark-2026-12-17.md. */
+@font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url("../../assets/kui/IBMPlexSans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url("../../assets/kui/IBMPlexSans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("../../assets/kui/IBMPlexMono-latin-500.woff2") format("woff2"); }
 :root {
-  /* text on its background: --fg 14.0:1, --text-2 6.6:1, --muted 4.75:1 on --surface-2; --accent 6.9:1; borders of inputs 3.2:1 */
-  --bg:#F6F1E7; --panel:#FFFDF8; --surface-2:#EFE8DA; --rule:#E4DACB; --border-input:#9A8B91;
+  /* text on its background: --fg 13.9:1, --text-2 6.6:1, --muted 5.1:1 on --surface-2; --accent 6.9:1; borders of inputs 3.1:1 on --bg */
+  /* neutral near-white since 23 Dec 2026, like every Kalpa page: the old warm paper (#F6F1E7) is Impeccable's "cream palette" tell */
+  --bg:#FAFAF8; --panel:#FFFFFF; --surface-2:#F1F1EE; --rule:#E5E5E1; --border-input:#9A8B91;
   --fg:#2A2024; --text-2:#5E5258; --muted:#6F6268;
   --accent:#7A3F5E; --accent-hover:#683450; --accent-fg:#FFF8F0; --soft:#F4E6EC; --accent-ink:#5E2E48;
   --gold:#B8892B; --gold-text:#8A6212; --madder:#8A4A28; --bad:#A8321F; --ok:#2E6B47;
-  --f-display:"Fraunces",Georgia,serif; --f-body:"Figtree",system-ui,sans-serif; --f-mono:"Geist Mono",ui-monospace,monospace;
+  --f-display:"IBM Plex Sans",system-ui,sans-serif; --f-body:"IBM Plex Sans",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,monospace;
   --shadow: 0 1px 2px rgb(42 32 36 / .06);
   --shadow-pop: 0 12px 32px rgb(42 32 36 / .16);
   --lift: 0 1px 0 rgb(42 32 36 / .08), inset 0 0 0 1px var(--accent-ink);
@@ -19,7 +21,7 @@
   --ring: var(--accent);
   --dur-1: .1s; --dur-2: .15s; --dur-3: .22s; --ease: cubic-bezier(.2, 0, 0, 1); --ease-in: cubic-bezier(.05, .7, .1, 1);
 }
-@media (prefers-color-scheme: dark) { :root {
+@media (prefers-color-scheme: dark) and (max-width: 0px) { :root {
   --bg:#1A1417; --panel:#231B1F; --surface-2:#2C2328; --rule:#3A2F35; --border-input:#85747B;
   --fg:#F3EBE4; --text-2:#C2B4B9; --muted:#A8999F;
   --accent:#E3A6C4; --accent-hover:#ECBBD3; --accent-fg:#2A1020; --soft:#3A2330; --accent-ink:#F0C9DB;
@@ -32,7 +34,7 @@ body { margin: 0; width: 380px; background: var(--bg); color: var(--fg); font: 4
 /* the gold dot rule under the header: decoration only (gold is never used for text on the light page) */
 .rule-dots { height: 3px; margin: 0 0 4px; border-radius: 2px; background: radial-gradient(circle at 3px 1.5px, var(--gold) 1.2px, transparent 1.6px) 0 0/7px 3px; }
 main { padding: 8px 12px 16px; }
-h1 { font: 560 19px/1.1 var(--f-display); letter-spacing: -.005em; margin: 0; }
+h1 { font: 600 19px/1.15 var(--f-display); letter-spacing: -.01em; margin: 0; }
 h2 { font: 600 11px/16px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 16px 0 8px; }
 .eyebrow { font: 600 11px var(--f-body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
 .ico { width: 16px; height: 16px; flex: none; }
@@ -71,7 +73,7 @@ textarea { width: 100%; margin-top: 8px; border-radius: var(--r-btn); border: 1p
 .chip .pulse { color: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 18%, transparent); }
 .chip.bad { color: var(--bad); background: color-mix(in srgb, var(--bad) 10%, var(--panel)); }
 .chip.bad .pulse { color: var(--bad); }
-@media (prefers-reduced-motion: no-preference) { .chip:not(.bad) .pulse { animation: beat 2.4s ease-in-out infinite; } @keyframes beat { 50% { opacity: .35; } } }
+/* the auto-save dot stays still: a pulsing status dot is an Impeccable "AI look" tell, and the text already says it */
 .icon-btn { width: 44px; padding: 0; display: grid; place-items: center; color: var(--text-2); background: transparent; border-color: transparent; }
 .icon-btn:hover { color: var(--fg); }
 .icon-btn .ico { width: 20px; height: 20px; }
@@ -235,8 +237,62 @@ pre, samp, code { font-variant-numeric: slashed-zero; }
 /* v2.6 Lantern: "Your tabs are safe" card at the top of the popup */
 .safe { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-card); box-shadow: var(--shadow); }
 .safe[hidden] { display: none; }
-.safe-t { display: block; font: 560 17px/1.2 var(--f-display); }
+.safe-t { display: block; font: 600 17px/1.25 var(--f-display); }
 .safe-l { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .seal { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--accent-ink); flex: none; }
 .seal .ico { width: 20px; height: 20px; }
 select.tool { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 12px) 50%; background-size: 4px 4px; background-repeat: no-repeat; }
+
+/* ---- v2.7 sharing, invites, schedules, starter packs (Lantern tokens only; every tap target 44 px) */
+.share-panel { margin: 8px 0; padding: 12px; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--panel); box-shadow: var(--shadow-pop); }
+.share-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.share-head h3 { font: 600 15px/1.3 var(--f-body); margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.share-notes { margin: 8px 0; padding-left: 20px; color: var(--text-2); font-size: 13px; }
+.share-targets { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.share-btn { min-height: 44px; min-width: 44px; padding: 0 16px; border-radius: var(--r-btn); border: 1px solid var(--rule); background: var(--surface-2); color: var(--fg); font: 600 14px var(--f-body); display: inline-flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer; }
+.share-btn:hover { border-color: var(--accent); }
+.share-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.share-whatsapp { background: #1F7A4D; border-color: #1F7A4D; color: #fff; }   /* 5.6:1 white on this green */
+.share-whatsapp:hover { background: #18643F; border-color: #18643F; }
+.share-link { width: 100%; min-height: 44px; margin: 4px 0; padding: 0 10px; border: 1px solid var(--border-input); border-radius: var(--r-btn); background: var(--bg); color: var(--fg); font: 400 13px var(--f-mono); }
+.share-qr:not([hidden]) { display: grid; justify-items: center; gap: 4px; margin: 8px 0; }
+.share-qr svg { width: 200px; height: 200px; border-radius: 8px; }
+.hint.small { font-size: 12px; }
+.share-li { list-style: none; }
+.sess-body .tabs .grp .grp-share { margin: 0 0 0 auto; min-height: 44px; font-size: 13px; }
+.share-tool { font-weight: 700; }
+.focus-line:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.sub-h { font: 600 14px/1.3 var(--f-body); margin: 16px 0 4px; }
+.field-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.field-row input { flex: 1 1 220px; min-height: 44px; padding: 0 12px; border: 1px solid var(--border-input); border-radius: var(--r-btn); background: var(--bg); color: var(--fg); font: 400 14px var(--f-body); min-width: 0; }
+.code-line .code { font: 600 18px var(--f-mono); letter-spacing: .08em; color: var(--accent-ink); }
+.sched-list, .packs { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; }
+.sched { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: var(--r-btn); }
+.sched-text { min-width: 0; overflow-wrap: anywhere; }
+.sched-form { display: grid; gap: 8px; margin-top: 8px; }
+.sched-form select, .sched-form input[type="time"] { min-height: 44px; padding: 0 10px; border: 1px solid var(--border-input); border-radius: var(--r-btn); background: var(--bg); color: var(--fg); font: 400 14px var(--f-body); }
+.days { display: flex; flex-wrap: wrap; gap: 4px 12px; border: 0; padding: 0; margin: 0; }
+.days legend { font-weight: 600; margin-bottom: 4px; }
+.days label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; }
+.days input { width: 20px; height: 20px; accent-color: var(--accent); }
+.pack { display: grid; gap: 4px; padding: 12px; border: 1px solid var(--rule); border-left-width: 4px; border-radius: var(--r-btn); }
+.pack-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.pack-orange { border-left-color: #fa903e; } .pack-blue { border-left-color: #1a73e8; } .pack-green { border-left-color: #188038; }
+.pack-red { border-left-color: #d93025; } .pack-purple { border-left-color: #a142f4; } .pack-cyan { border-left-color: #007b83; }
+.share-list a.tab { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 8px; border-radius: var(--r-btn); color: var(--fg); text-decoration: none; }
+.share-list a.tab:hover { background: var(--surface-2); }
+@media (prefers-color-scheme: dark) and (max-width: 0px) { .share-whatsapp { background: #1F7A4D; color: #fff; } }
+.share-list { list-style: none; margin: 0; padding: 0; }
+.share-list .grp { display: flex; align-items: center; gap: 8px; font: 600 13px var(--f-body); padding: 12px 8px 2px; }
+.share-list .dot { width: 10px; height: 10px; border-radius: 50%; flex: none; }
+.share-list .in-grp { padding-left: 12px; }
+#share-a p a { color: var(--accent-ink); font-weight: 600; }
+.check-row { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; }
+.check-row input { width: 20px; height: 20px; accent-color: var(--accent); }
+/* v2.7 review: tools and spaces fold into one row under the saved list */
+.more-tools { margin: 8px 0 4px; border-top: 1px solid var(--rule); }
+.more-tools > summary { min-height: 44px; display: flex; align-items: center; gap: 8px; cursor: pointer; font: 600 13px var(--f-body); color: var(--fg); list-style: none; }
+.more-tools > summary::-webkit-details-marker { display: none; }
+.more-tools > summary::after { content: "+"; margin-left: auto; font-size: 16px; color: var(--muted, var(--fg)); }
+.more-tools[open] > summary::after { content: "–"; }
+.more-tools > summary:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; border-radius: 4px; }

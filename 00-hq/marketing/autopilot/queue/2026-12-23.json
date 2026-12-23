@@ -1,0 +1,60 @@
+{
+ "items": [
+  {
+   "id": "20261223-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "International relations and events",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-23T03:00:00+00:00",
+   "text": "TGPSC Group 3 · International relations and events: 3 memory tricks from the syllabus\n\n1. International relations and events\n   ప్రతి కూటమికి (G20, BRICS, SAARC, ASEAN, Quad) 3 నిలువు వరుసల కార్డు చేయండి: సభ్యులు, ప్రధాన కార్యాలయం లేదా ఆతిథ్య దేశం, భారత్ పాత్ర. సభ్యుల జాబితా మారుతుంటుంది, కూటమి సొంత వెబ్‌సైట్‌లో చూసుకోండి.\n   For each grouping (G20, BRICS, SAARC, ASEAN, Quad) make a 3-column card: members, headquarters or host, India's role. Member lists change, so check them on the grouping's own website.\n\n2. General science\n   ప్రతి అంశాన్ని ఇంట్లోని వస్తువుతో ముడిపెట్టండి. ప్రెషర్ కుక్కర్: పీడనం పెరిగితే నీటి మరిగే ఉష్ణోగ్రత పెరుగుతుంది. వంట సోడా సోడియం బైకార్బొనేట్, బట్టల సోడా సోడియం కార్బొనేట్, వెనిగర్‌లో ఎసిటిక్ ఆమ్లం ఉంటుంది.\n   Tie each idea to something at home. Pressure cooker: higher pressure raises the boiling point of water. Baking soda is sodium bicarbonate, washing soda is sodium carbonate, vinegar has acetic acid.\n\n3. General science\n   విటమిన్లు, అవి లోపిస్తే వచ్చేవి, A-B-C-D-K వరుసలో: A రేచీకటి, B1 బెరిబెరి, C స్కర్వీ, D రికెట్స్, K రక్తం గడ్డకట్టడం ఆలస్యం. పద్యంలా చెప్పుకోండి.\n   Vitamins and what happens without them, in A-B-C-D-K order: A night blindness, B1 beriberi, C scurvy, D rickets, K slow blood clotting. Say it like a rhyme.\n\nSave this post for revision. #TGPSC #Group3",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 192,
+   "made_at": "2026-12-21T06:05:48.313592+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.5-flash-lite",
+    "state": "clear",
+    "notes": ""
+   },
+   "asked_at": "2026-12-21T06:07:59.375018+00:00"
+  },
+  {
+   "id": "20261223-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "Programming in C",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-23T14:00:00+00:00",
+   "text": "GATE CS · Programming in C: 3 memory tricks from the syllabus\n\n1. Programming in C\n   Trace code with a table of variables. a[i] is *(a + i). sizeof(array) is the whole array, but an array passed to a function is a pointer there. Arguments are passed by value, so pass a pointer to change the caller's variable. i++ gives the old value and ++i the new one. Changing one variable twice with no sequence point between, as in i = i++, is undefined.\n\n2. Recursion\n   Every recursive function needs a base case and a step towards it. Draw the recursion tree: count the calls for time and the depth for stack space. Tail recursion (call is the last action) can become a loop. Naive Fibonacci makes an exponential number of calls; memoised, each value is computed once, so O(n) time (about 2n calls; count them for the code given). Towers of Hanoi: 2^n − 1 moves.\n\n3. Arrays, stacks, queues\n   Row-major 2-D array: address of a[i][j] = base + (i × columns + j) × element size, with indexes from 0. Stack: last in, first out; used for function calls, bracket matching and postfix evaluation. Queue: first in, first out. A circular queue in an array of size n that keeps one slot empty is full when (rear + 1) mod n = front. A queue can be built from two stacks.\n\nSave this post for revision. #GATE #GATECSE",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 193,
+   "made_at": "2026-12-21T06:06:52.989063+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.8-flash",
+    "state": "clear",
+    "notes": ""
+   },
+   "asked_at": "2026-12-21T06:08:00.043932+00:00"
+  }
+ ]
+}

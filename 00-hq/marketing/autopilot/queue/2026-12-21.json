@@ -1,0 +1,61 @@
+{
+ "items": [
+  {
+   "id": "20261221-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-21T03:00:00+00:00",
+   "text": "కల్పా కిట్స్ ఉచిత పరీక్ష అధ్యయన ట్రాకర్. తెలుగు రాష్ట్రం మరియు కేంద్ర పరీక్షల కోసం. తెలుగు, ఇంగ్లీష్ మరియు హిందీలో ఉపయోగించవచ్చు. హైదరాబాదులో ఉన్న విద్యార్థుల కోసం.\n\nఈ రోజు ఈ మూడు పనులు చేయవచ్చు:\n1. లింక్ తెరిచి ఖాతా తెరవండి.\n2. మీ పరీక్ష ఎంచుకోండి.\n3. ప్రతిరోజూ అధ్యయనం నమోదు చేయండి.\n\nలింక్ ద్వారా ప్రయత్నించండి.\n\nKalpa Kits free exam study tracker. For Telugu state and central exams. Available in Telugu, English and Hindi. For students in Hyderabad.\n\nYou can do these three things today:\n1. Open the link and sign up.\n2. Choose your exam.\n3. Log your study each day.\n\nTry it through the link.\n\n#Hyderabad #StudyTracker #Exams\nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "legal: 1. P0 · L3 · \"free exam study tracker\" · Rule: Check every price, plan, refund or \"free\" claim against COMPANY FACTS (nothing is on sale yet). · Fix: \"exam study tracker\"\n2. P0 · L3 · \"ఉచిత పరీక్ష అధ్యయన ట్రాకర్\" · Rule: Check every price, plan, refund or \"free\" claim against COMPANY FACTS (nothing is on sale yet). · Fix: \"పరీక్ష అధ్యయన ట్రాకర్\""
+   ],
+   "status": "dropped",
+   "tries": 4,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-20T17:31:01.123301+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.8-flash",
+    "state": "blocked",
+    "notes": "1. P0 · L3 · \"free exam study tracker\" · Rule: Check every price, plan, refund or \"free\" claim against COMPANY FACTS (nothing is on sale yet). · Fix: \"exam study tracker\"\n2. P0 · L3 · \"ఉచిత పరీక్ష అధ్యయన ట్రాకర్\" · Rule: Check every price, plan, refund or \"free\" claim against COMPANY FACTS (nothing is on sale yet). · Fix: \"పరీక్ష అధ్యయన ట్రాకర్\""
+   }
+  },
+  {
+   "id": "20261221-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-21T14:00:00+00:00",
+   "text": "పరీక్షల కోసం రోజూ చదువు మర్చిపోతున్నారా?\nతెలుగు, ఇంగ్లీష్, హిందీ భాషలలో ఉచిత అధ్యయన ట్రాకర్ అందుబాటులో ఉంది.\n1. కల్ప కిట్స్ ట్రాకర్ డౌన్‌లోడ్ చేయండి.\n2. మీ పరీక్షల కోసం రోజువారీ ప్రణాళిక సెట్ చేయండి.\n3. ప్రతిరోజూ లక్ష్యాన్ని గుర్తు చేసుకోండి.\nమరింత తెలుసుకోవడానికి లింక్ పై క్లిక్ చేయండి.\n\nForgetting to study daily for your exams?\nA free study tracker is available in Telugu, English and Hindi.\n1. Download the Kalpa Kits tracker.\n2. Set a daily plan for your exams.\n3. Remember your goal every day.\nClick the link to learn more.\n\n#Hyderabad #StudyTracker #Education\n\nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [],
+   "status": "expired",
+   "tries": 3,
+   "results": {},
+   "card": 169,
+   "made_at": "2026-12-20T05:36:36.466678+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.8-flash",
+    "state": "clear",
+    "notes": ""
+   },
+   "asked_at": "2026-12-20T05:42:05.093405+00:00"
+  }
+ ]
+}

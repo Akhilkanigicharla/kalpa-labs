@@ -1,0 +1,55 @@
+{
+ "items": [
+  {
+   "id": "20261224-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-24T03:00:00+00:00",
+   "text": "హైదరాబాద్‌లో పోటీ పరీక్షలకు సిద్ధమవుతున్న అభ్యర్థులకు సమయం చాలకపోవడం పెద్ద సమస్య.\n\nకల్పా ల్యాబ్స్ ఉచిత అధ్యయన ట్రాకర్‌తో మీరు ఈ రోజు చేయగల 3 పనులు:\n1. మీ అధ్యయన సమయాన్ని రోజూ నమోదు చేయండి.\n2. తెలుగు, ఇంగ్లీష్ లేదా హిందీలో మీ అధ్యయన పురోగతిని చూడండి.\n3. పరీక్షల ప్రిపరేషన్ రిమైండర్‌లను ఉచితంగా పొందండి.\n\nఈ సాధనం కేంద్ర మరియు రాష్ట్ర పోటీ పరీక్షల కోసం రూపొందించబడింది.\n\nమీరు ఉచితంగా ఉపయోగించడానికి ఈ లింక్‌ను చూడండి:\nhttps://kalpalabs.dpdns.org/kits/app/\n\n#Hyderabad #StudyTracker #Telugu\n\n---\n\nPreparing for competitive exams in Hyderabad often leaves very little time.\n\nHere are 3 things you can do today with the free study tracker by Kalpa Labs:\n1. Log your study time every day.\n2. Check your study progress in Telugu, English, or Hindi.\n3. Get study reminders for your prep.\n\nThis tool is built for central and state exams.\n\nTry it here:\nhttps://kalpalabs.dpdns.org/kits/app/\n\n#Hyderabad #StudyTracker #Telugu",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem"
+   ],
+   "status": "dropped",
+   "tries": 4,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-23T06:31:42.288106+00:00"
+  },
+  {
+   "id": "20261224-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-24T14:00:00+00:00",
+   "text": "పరీక్షల కోసం చదువుతున్నారా? కల్ప కిట్స్ ఉచిత అధ్యయన ట్రాకర్ ఉపయోగించవచ్చు. ఇది తెలుగు, ఇంగ్లీష్ మరియు హిందీలో ఉంది. రాష్ట్రం మరియు కేంద్ర పరీక్షల కోసం ఇది ఉపయోగపడుతుంది.\n\n1. ట్రాకర్ తెరవండి.\n2. మీ పరీక్ష పేరు ఎంచుకోండి.\n3. ఈరోజు చదివిన అంశాన్ని నమోదు చేయండి.\n\nహైదరాబాద్‌లో ఉన్నవారికి ఇది ఉపయోగకరంగా ఉంటుంది.\n\nAre you preparing for exams? You can use the free exam study tracker from Kalpa Kits. It is available in Telugu, English and Hindi. It helps for state and central exams.\n\n1. Open the tracker.\n2. Choose your exam name.\n3. Mark what you studied today.\n\nIt is useful for people in Hyderabad.\n\n#Hyderabad #StudyTracker #Exams\nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 2,
+   "results": {},
+   "card": 207,
+   "made_at": "2026-12-22T07:05:04.513255+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.8-flash",
+    "state": "clear",
+    "notes": ""
+   },
+   "asked_at": "2026-12-22T07:05:45.777675+00:00"
+  }
+ ]
+}

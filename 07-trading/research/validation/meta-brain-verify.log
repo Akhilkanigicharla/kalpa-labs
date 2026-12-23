@@ -1,0 +1,151 @@
+CHECK OK  v1.8 | 2017 to 21 Oct 2024 (out of sample) trades report 10213 recomputed 10213
+CHECK OK  v1.8 | 2017 to 21 Oct 2024 (out of sample) usd report 8162.0 recomputed 8162.0
+CHECK OK  v1.8 | 2017 to 21 Oct 2024 (out of sample) pf report 1.13 recomputed 1.13
+CHECK OK  v1.8 | 2017 to 21 Oct 2024 (out of sample) win report 0.243 recomputed 0.243
+CHECK OK  v1.8 | 2017 to 21 Oct 2024 (out of sample) max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 | 2017-2020 trades report 5002 recomputed 5002
+CHECK OK  v1.8 | 2017-2020 usd report 4729.0 recomputed 4729.0
+CHECK OK  v1.8 | 2017-2020 pf report 1.15 recomputed 1.15
+CHECK OK  v1.8 | 2017-2020 win report 0.257 recomputed 0.257
+CHECK OK  v1.8 | 2017-2020 max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 trades report 5211 recomputed 5211
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 usd report 3433.0 recomputed 3433.0
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 pf report 1.11 recomputed 1.11
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 win report 0.229 recomputed 0.229
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 max_dd report 2090.0 recomputed 2090.0
+CHECK OK  v1.8 | Gold Reaper's live weeks trades report 1845 recomputed 1845
+CHECK OK  v1.8 | Gold Reaper's live weeks usd report 5456.0 recomputed 5456.0
+CHECK OK  v1.8 | Gold Reaper's live weeks pf report 1.33 recomputed 1.33
+CHECK OK  v1.8 | Gold Reaper's live weeks win report 0.272 recomputed 0.272
+CHECK OK  v1.8 | Gold Reaper's live weeks max_dd report 2770.0 recomputed 2770.0
+CHECK OK  v1.8 | 2017 on trades report 12058 recomputed 12058
+CHECK OK  v1.8 | 2017 on usd report 13618.0 recomputed 13618.0
+CHECK OK  v1.8 | 2017 on pf report 1.17 recomputed 1.17
+CHECK OK  v1.8 | 2017 on win report 0.247 recomputed 0.247
+CHECK OK  v1.8 | 2017 on max_dd report 2987.0 recomputed 2987.0
+CHECK OK  All strategies, no brain | 2017 to 21 Oct 2024 (out of sample) trades report 11575 recomputed 11575
+CHECK OK  All strategies, no brain | 2017 to 21 Oct 2024 (out of sample) usd report 3308.0 recomputed 3308.0
+CHECK OK  All strategies, no brain | 2017 to 21 Oct 2024 (out of sample) pf report 1.07 recomputed 1.07
+CHECK OK  All strategies, no brain | 2017 to 21 Oct 2024 (out of sample) win report 0.351 recomputed 0.351
+CHECK OK  All strategies, no brain | 2017 to 21 Oct 2024 (out of sample) max_dd report 1303.0 recomputed 1303.0
+CHECK OK  All strategies, no brain | 2017-2020 trades report 5880 recomputed 5880
+CHECK OK  All strategies, no brain | 2017-2020 usd report 1746.0 recomputed 1746.0
+CHECK OK  All strategies, no brain | 2017-2020 pf report 1.08 recomputed 1.08
+CHECK OK  All strategies, no brain | 2017-2020 win report 0.359 recomputed 0.359
+CHECK OK  All strategies, no brain | 2017-2020 max_dd report 1304.0 recomputed 1304.0
+CHECK OK  All strategies, no brain | 2021 to 21 Oct 2024 trades report 5695 recomputed 5695
+CHECK OK  All strategies, no brain | 2021 to 21 Oct 2024 usd report 1562.0 recomputed 1562.0
+CHECK OK  All strategies, no brain | 2021 to 21 Oct 2024 pf report 1.07 recomputed 1.07
+CHECK OK  All strategies, no brain | 2021 to 21 Oct 2024 win report 0.344 recomputed 0.344
+CHECK OK  All strategies, no brain | 2021 to 21 Oct 2024 max_dd report 1014.0 recomputed 1014.0
+CHECK OK  All strategies, no brain | Gold Reaper's live weeks trades report 2178 recomputed 2178
+CHECK OK  All strategies, no brain | Gold Reaper's live weeks usd report 2974.0 recomputed 2974.0
+CHECK OK  All strategies, no brain | Gold Reaper's live weeks pf report 1.25 recomputed 1.25
+CHECK OK  All strategies, no brain | Gold Reaper's live weeks win report 0.404 recomputed 0.404
+CHECK OK  All strategies, no brain | Gold Reaper's live weeks max_dd report 1089.0 recomputed 1089.0
+CHECK OK  All strategies, no brain | 2017 on trades report 13753 recomputed 13753
+CHECK OK  All strategies, no brain | 2017 on usd report 6281.0 recomputed 6281.0
+CHECK OK  All strategies, no brain | 2017 on pf report 1.11 recomputed 1.11
+CHECK OK  All strategies, no brain | 2017 on win report 0.36 recomputed 0.36
+CHECK OK  All strategies, no brain | 2017 on max_dd report 1303.0 recomputed 1303.0
+CHECK OK  All strategies + logistic brain | 2017 to 21 Oct 2024 (out of sample) trades report 10080 recomputed 10080
+CHECK OK  All strategies + logistic brain | 2017 to 21 Oct 2024 (out of sample) usd report 2414.0 recomputed 2414.0
+CHECK OK  All strategies + logistic brain | 2017 to 21 Oct 2024 (out of sample) pf report 1.06 recomputed 1.06
+CHECK OK  All strategies + logistic brain | 2017 to 21 Oct 2024 (out of sample) win report 0.445 recomputed 0.445
+CHECK OK  All strategies + logistic brain | 2017 to 21 Oct 2024 (out of sample) max_dd report 794.0 recomputed 794.0
+CHECK OK  All strategies + logistic brain | 2017-2020 trades report 4904 recomputed 4904
+CHECK OK  All strategies + logistic brain | 2017-2020 usd report 1455.0 recomputed 1455.0
+CHECK OK  All strategies + logistic brain | 2017-2020 pf report 1.07 recomputed 1.07
+CHECK OK  All strategies + logistic brain | 2017-2020 win report 0.438 recomputed 0.438
+CHECK OK  All strategies + logistic brain | 2017-2020 max_dd report 794.0 recomputed 794.0
+CHECK OK  All strategies + logistic brain | 2021 to 21 Oct 2024 trades report 5176 recomputed 5176
+CHECK OK  All strategies + logistic brain | 2021 to 21 Oct 2024 usd report 959.0 recomputed 959.0
+CHECK OK  All strategies + logistic brain | 2021 to 21 Oct 2024 pf report 1.05 recomputed 1.05
+CHECK OK  All strategies + logistic brain | 2021 to 21 Oct 2024 win report 0.452 recomputed 0.452
+CHECK OK  All strategies + logistic brain | 2021 to 21 Oct 2024 max_dd report 767.0 recomputed 767.0
+CHECK OK  All strategies + logistic brain | Gold Reaper's live weeks trades report 2406 recomputed 2406
+CHECK OK  All strategies + logistic brain | Gold Reaper's live weeks usd report 3507.0 recomputed 3507.0
+CHECK OK  All strategies + logistic brain | Gold Reaper's live weeks pf report 1.29 recomputed 1.29
+CHECK OK  All strategies + logistic brain | Gold Reaper's live weeks win report 0.485 recomputed 0.485
+CHECK OK  All strategies + logistic brain | Gold Reaper's live weeks max_dd report 1057.0 recomputed 1057.0
+CHECK OK  All strategies + logistic brain | 2017 on trades report 12486 recomputed 12486
+CHECK OK  All strategies + logistic brain | 2017 on usd report 5921.0 recomputed 5921.0
+CHECK OK  All strategies + logistic brain | 2017 on pf report 1.11 recomputed 1.11
+CHECK OK  All strategies + logistic brain | 2017 on win report 0.453 recomputed 0.453
+CHECK OK  All strategies + logistic brain | 2017 on max_dd report 1057.0 recomputed 1057.0
+CHECK OK  All strategies + LightGBM brain | 2017 to 21 Oct 2024 (out of sample) trades report 9844 recomputed 9844
+CHECK OK  All strategies + LightGBM brain | 2017 to 21 Oct 2024 (out of sample) usd report 1928.0 recomputed 1928.0
+CHECK OK  All strategies + LightGBM brain | 2017 to 21 Oct 2024 (out of sample) pf report 1.05 recomputed 1.05
+CHECK OK  All strategies + LightGBM brain | 2017 to 21 Oct 2024 (out of sample) win report 0.44 recomputed 0.44
+CHECK OK  All strategies + LightGBM brain | 2017 to 21 Oct 2024 (out of sample) max_dd report 1074.0 recomputed 1074.0
+CHECK OK  All strategies + LightGBM brain | 2017-2020 trades report 4792 recomputed 4792
+CHECK OK  All strategies + LightGBM brain | 2017-2020 usd report 1020.0 recomputed 1020.0
+CHECK OK  All strategies + LightGBM brain | 2017-2020 pf report 1.05 recomputed 1.05
+CHECK OK  All strategies + LightGBM brain | 2017-2020 win report 0.422 recomputed 0.422
+CHECK OK  All strategies + LightGBM brain | 2017-2020 max_dd report 1074.0 recomputed 1074.0
+CHECK OK  All strategies + LightGBM brain | 2021 to 21 Oct 2024 trades report 5052 recomputed 5052
+CHECK OK  All strategies + LightGBM brain | 2021 to 21 Oct 2024 usd report 908.0 recomputed 908.0
+CHECK OK  All strategies + LightGBM brain | 2021 to 21 Oct 2024 pf report 1.05 recomputed 1.05
+CHECK OK  All strategies + LightGBM brain | 2021 to 21 Oct 2024 win report 0.456 recomputed 0.456
+CHECK OK  All strategies + LightGBM brain | 2021 to 21 Oct 2024 max_dd report 670.0 recomputed 670.0
+CHECK OK  All strategies + LightGBM brain | Gold Reaper's live weeks trades report 2382 recomputed 2382
+CHECK OK  All strategies + LightGBM brain | Gold Reaper's live weeks usd report 3170.0 recomputed 3170.0
+CHECK OK  All strategies + LightGBM brain | Gold Reaper's live weeks pf report 1.27 recomputed 1.27
+CHECK OK  All strategies + LightGBM brain | Gold Reaper's live weeks win report 0.511 recomputed 0.51
+CHECK OK  All strategies + LightGBM brain | Gold Reaper's live weeks max_dd report 782.0 recomputed 782.0
+CHECK OK  All strategies + LightGBM brain | 2017 on trades report 12226 recomputed 12226
+CHECK OK  All strategies + LightGBM brain | 2017 on usd report 5098.0 recomputed 5098.0
+CHECK OK  All strategies + LightGBM brain | 2017 on pf report 1.1 recomputed 1.1
+CHECK OK  All strategies + LightGBM brain | 2017 on win report 0.454 recomputed 0.454
+CHECK OK  All strategies + LightGBM brain | 2017 on max_dd report 1074.0 recomputed 1074.0
+CHECK OK  All strategies + logistic brain + size | 2017 to 21 Oct 2024 (out of sample) trades report 10053 recomputed 10053
+CHECK OK  All strategies + logistic brain + size | 2017 to 21 Oct 2024 (out of sample) usd report 2634.0 recomputed 2634.0
+CHECK OK  All strategies + logistic brain + size | 2017 to 21 Oct 2024 (out of sample) pf report 1.05 recomputed 1.05
+CHECK OK  All strategies + logistic brain + size | 2017 to 21 Oct 2024 (out of sample) win report 0.446 recomputed 0.446
+CHECK OK  All strategies + logistic brain + size | 2017 to 21 Oct 2024 (out of sample) max_dd report 1041.0 recomputed 1041.0
+CHECK OK  All strategies + logistic brain + size | 2017-2020 trades report 4907 recomputed 4907
+CHECK OK  All strategies + logistic brain + size | 2017-2020 usd report 1963.0 recomputed 1963.0
+CHECK OK  All strategies + logistic brain + size | 2017-2020 pf report 1.08 recomputed 1.08
+CHECK OK  All strategies + logistic brain + size | 2017-2020 win report 0.438 recomputed 0.438
+CHECK OK  All strategies + logistic brain + size | 2017-2020 max_dd report 1041.0 recomputed 1041.0
+CHECK OK  All strategies + logistic brain + size | 2021 to 21 Oct 2024 trades report 5146 recomputed 5146
+CHECK OK  All strategies + logistic brain + size | 2021 to 21 Oct 2024 usd report 670.0 recomputed 670.0
+CHECK OK  All strategies + logistic brain + size | 2021 to 21 Oct 2024 pf report 1.03 recomputed 1.03
+CHECK OK  All strategies + logistic brain + size | 2021 to 21 Oct 2024 win report 0.453 recomputed 0.453
+CHECK OK  All strategies + logistic brain + size | 2021 to 21 Oct 2024 max_dd report 894.0 recomputed 894.0
+CHECK OK  All strategies + logistic brain + size | Gold Reaper's live weeks trades report 2234 recomputed 2234
+CHECK OK  All strategies + logistic brain + size | Gold Reaper's live weeks usd report 2516.0 recomputed 2516.0
+CHECK OK  All strategies + logistic brain + size | Gold Reaper's live weeks pf report 1.17 recomputed 1.17
+CHECK OK  All strategies + logistic brain + size | Gold Reaper's live weeks win report 0.5 recomputed 0.499
+CHECK OK  All strategies + logistic brain + size | Gold Reaper's live weeks max_dd report 803.0 recomputed 803.0
+CHECK OK  All strategies + logistic brain + size | 2017 on trades report 12287 recomputed 12287
+CHECK OK  All strategies + logistic brain + size | 2017 on usd report 5149.0 recomputed 5149.0
+CHECK OK  All strategies + logistic brain + size | 2017 on pf report 1.08 recomputed 1.08
+CHECK OK  All strategies + logistic brain + size | 2017 on win report 0.456 recomputed 0.455
+CHECK OK  All strategies + logistic brain + size | 2017 on max_dd report 1041.0 recomputed 1041.0
+CHECK OK  All strategies + LightGBM brain + size | 2017 to 21 Oct 2024 (out of sample) trades report 9804 recomputed 9804
+CHECK OK  All strategies + LightGBM brain + size | 2017 to 21 Oct 2024 (out of sample) usd report 1790.0 recomputed 1790.0
+CHECK OK  All strategies + LightGBM brain + size | 2017 to 21 Oct 2024 (out of sample) pf report 1.04 recomputed 1.04
+CHECK OK  All strategies + LightGBM brain + size | 2017 to 21 Oct 2024 (out of sample) win report 0.439 recomputed 0.439
+CHECK OK  All strategies + LightGBM brain + size | 2017 to 21 Oct 2024 (out of sample) max_dd report 1181.0 recomputed 1181.0
+CHECK OK  All strategies + LightGBM brain + size | 2017-2020 trades report 4794 recomputed 4794
+CHECK OK  All strategies + LightGBM brain + size | 2017-2020 usd report 1126.0 recomputed 1126.0
+CHECK OK  All strategies + LightGBM brain + size | 2017-2020 pf report 1.05 recomputed 1.05
+CHECK OK  All strategies + LightGBM brain + size | 2017-2020 win report 0.422 recomputed 0.422
+CHECK OK  All strategies + LightGBM brain + size | 2017-2020 max_dd report 1161.0 recomputed 1161.0
+CHECK OK  All strategies + LightGBM brain + size | 2021 to 21 Oct 2024 trades report 5010 recomputed 5010
+CHECK OK  All strategies + LightGBM brain + size | 2021 to 21 Oct 2024 usd report 664.0 recomputed 664.0
+CHECK OK  All strategies + LightGBM brain + size | 2021 to 21 Oct 2024 pf report 1.03 recomputed 1.03
+CHECK OK  All strategies + LightGBM brain + size | 2021 to 21 Oct 2024 win report 0.456 recomputed 0.456
+CHECK OK  All strategies + LightGBM brain + size | 2021 to 21 Oct 2024 max_dd report 981.0 recomputed 981.0
+CHECK OK  All strategies + LightGBM brain + size | Gold Reaper's live weeks trades report 2256 recomputed 2256
+CHECK OK  All strategies + LightGBM brain + size | Gold Reaper's live weeks usd report 2152.0 recomputed 2152.0
+CHECK OK  All strategies + LightGBM brain + size | Gold Reaper's live weeks pf report 1.15 recomputed 1.15
+CHECK OK  All strategies + LightGBM brain + size | Gold Reaper's live weeks win report 0.504 recomputed 0.504
+CHECK OK  All strategies + LightGBM brain + size | Gold Reaper's live weeks max_dd report 978.0 recomputed 978.0
+CHECK OK  All strategies + LightGBM brain + size | 2017 on trades report 12060 recomputed 12060
+CHECK OK  All strategies + LightGBM brain + size | 2017 on usd report 3942.0 recomputed 3942.0
+CHECK OK  All strategies + LightGBM brain + size | 2017 on pf report 1.07 recomputed 1.07
+CHECK OK  All strategies + LightGBM brain + size | 2017 on win report 0.451 recomputed 0.451
+CHECK OK  All strategies + LightGBM brain + size | 2017 on max_dd report 1181.0 recomputed 1181.0
+VERIFY PASS

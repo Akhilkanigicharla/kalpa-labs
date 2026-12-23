@@ -16,6 +16,7 @@ import { kitLinks, mailOn } from "./deliver.mjs";
 
 const API = "https://api.razorpay.com/v1";
 export const SUPPORT = "hustlerlobo29@gmail.com"; // support email Akhil chose for kit buyers (4 Dec 2026)
+export const TERMS_VERSION = "draft-0.3-2026-12-13"; // legal read 13 Dec: the pay box also accepts the Terms, Refund and Delivery pages
 export const BY_MAIL = "Your kit comes to this email within 24 hours";
 // Audit 17 Dec 2026 (eng 119): an apostrophe is valid in an email's local part (o'neil@company.in), so it is allowed; the
 // address only ever travels as JSON and is shown with textContent.
@@ -97,12 +98,12 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   const p = b && product(String(b.kit || ""));
   if (!p) return json(400, { error: "Unknown kit." });
   if (b.website) return json(400, { error: "Please reload the page and try again." });   // honeypot: a hidden field people never see or fill (eng 122)
-  if (b.age !== "yes") return json(400, { error: "Please tick the 18+ / parent or guardian box first." });
+  if (b.age !== "yes") return json(400, { error: "Please tick the box first (18+ or parent/guardian, and the terms)." });
   const email = cleanEmail(b.email);
   if (!email) return json(400, { error: "Please type the email where we should send your kit." });
   const receipt = `kit-${b.kit}-${Date.now().toString(36)}`.slice(0, 40);
   const r = await rzp("/orders", k, { method: "POST", fetchImpl, body: {
-    amount: p.paise, currency: "INR", receipt, notes: { kit: b.kit, kit_name: p.name, age_consent: "yes", delivery: "email", email } } });
+    amount: p.paise, currency: "INR", receipt, notes: { kit: b.kit, kit_name: p.name, age_consent: "yes", terms_accepted: TERMS_VERSION, accepted_at: new Date().toISOString(), delivery: "email", email } } });
   if (!r.ok || !ID.test(r.j.id || "") || r.j.amount !== p.paise) {
     console.error(JSON.stringify({ ev: "kit_order_fail", status: r.status, code: (r.j && r.j.error && r.j.error.code) || null }));   // one JSON line, no PII (eng 52)
     return json(502, { error: "We could not start the payment. Nothing was charged. Please try again in a minute." });
@@ -159,7 +160,7 @@ const FONT_CSS = FONTS.map(([f, w, file, fmt]) => `@font-face{font-family:"${f}"
 const STYLE = `${FONT_CSS}
 :root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--soft:#E9E3D3;--accent:#2F6A3A;--accent-fg:#FFFFFF;--gold:#C38E12;--ok:#2C7A43;--warn:#A06400;--bad:#B13A2D;--leaf:#5E9E4C;--bark:#6B4226;
 --f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--r-s:8px;--r-m:12px;--r-l:18px}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--bad:#F07A6B;--leaf:#8FCB8C;--bark:#C08A5E;color-scheme:dark}}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--bad:#F07A6B;--leaf:#8FCB8C;--bark:#C08A5E;color-scheme:dark}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
@@ -194,6 +195,7 @@ input[type=email]:focus{border-color:var(--accent)}
 input[type=email][aria-invalid=true]{border-color:var(--bad)}
 #emhint{margin:8px 0 0;font-size:14px}.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .chk{padding:12px 16px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--bg);cursor:pointer}
+.links{display:flex;flex-wrap:wrap;gap:0 16px;margin:0 0 4px}.links a{display:inline-flex;align-items:center;min-height:44px;color:var(--accent)}
 .chk:has(#age:checked){border-color:var(--accent)}
 input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--accent);cursor:pointer}
 button,.back,.go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;border:1px solid transparent;border-radius:var(--r-m);font:700 17px/1.2 var(--f-body);margin-top:16px;text-decoration:none;cursor:pointer;padding:12px 20px;text-align:center;transition:background-color .15s cubic-bezier(.2,.8,.2,1),transform .15s cubic-bezier(.2,.8,.2,1)}
@@ -224,11 +226,8 @@ const ic = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusa
 const LOCK = ic("M7 10.5V8a5 5 0 0 1 10 0v2.5M5.5 10.5h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z");
 const TICK = ic("M4.5 12.5l4.5 4.5L19.5 7");
 const BACK = ic("M15 5.5L8.5 12l6.5 6.5");
-const LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
-  + '<path class="k4" d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z"/>'
-  + '<g class="k1"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g>'
-  + '<g class="k2"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g>'
-  + '<g class="k3"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/></g></svg>';
+// Kalpa Labs mark, the same as the home page header (UI pass 23 Dec 2026)
+const LOGO = '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // What the buyer gets, as 2-3 short ticks in the order summary (the same promises the shop pages make)
 const GETS = (kit) => kit === "bundle" ? ["Every exam kit in the shop, in one payment", "Planner, tracker and exam-date alerts for each exam"]
   : String(kit).startsWith("tax-") ? ["Old vs new regime, side by side", "HRA, SIP goal and home-loan tabs", "A Google Sheet you copy to your own Drive"]
@@ -245,7 +244,8 @@ const TE = {
 function head(title, nonce) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>${esc(title)}</title>
-<style>${STYLE}</style><link rel="stylesheet" href="/kits/tap.css"><script nonce="${nonce}" src="/kits/tap.js" defer></script></head><body>
+<style>${STYLE}</style><link rel="stylesheet" href="/kits/tap.css"><script nonce="${nonce}" src="/kits/tap.js" defer></script>
+<link rel="stylesheet" href="/motion.css"><script nonce="${nonce}" src="/motion.js" defer></script></head><body>
 <header class="bar"><div><a class="brand" href="/kits/">${LOGO}<span>Kalpa exam kits</span></a><span class="secure">${LOCK}Secure checkout</span></div></header><main>`;
 }
 
@@ -255,7 +255,7 @@ const csp = (nonce) => ["default-src 'none'", `script-src 'nonce-${nonce}' https
 
 const HEADERS = (nonce) => ({
   "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "content-security-policy": csp(nonce), "x-robots-tag": "noindex",
-  "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY",
+  "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "DENY", "cross-origin-opener-policy": "same-origin-allow-popups",
   "strict-transport-security": "max-age=31536000", "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=(self \"https://api.razorpay.com\" \"https://checkout.razorpay.com\")" });
 
 export function payPage(kit, { env = process.env, nonce = randomBytes(16).toString("base64"), ip } = {}) {
@@ -280,7 +280,8 @@ ${on && k.mode === "test" ? `<p class="testmode" role="note">TEST MODE: Razorpay
 <div class="card" id="buy">
 ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email for your kit${t("email")}</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" aria-describedby="emhint"><p class="mute" id="emhint">Check it carefully: the kit goes only to this address.</p>${t("hint")}</div>
 <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input type="text" id="hp" name="website" tabindex="-1" autocomplete="off"></div>
-<label class="chk"><input type="checkbox" id="age"> <span>I am 18 or older, or I am the parent or guardian buying for a student under 18.${t("age")}</span></label></div>
+<p class="links"><a href="/terms">Terms</a><a href="/refunds">Refund and cancellation policy</a><a href="/shipping">Delivery policy</a><a href="/privacy">Privacy notice</a></p>
+<label class="chk"><span class="kl-m-box"><input type="checkbox" id="age"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> <span>I am 18 or older, or I am the parent or guardian buying for a student under 18, and I agree to the Terms, Refund and cancellation policy and Delivery policy above.${t("age")}</span></label></div>
 <button id="pay" type="button" disabled>Pay ${rupees} with Razorpay</button>
 <p class="why"><span class="w0">Type your email and tick the box above to pay.</span><span class="w1">Tick the box above to pay.</span><span class="w2">Type your full email above to pay.</span></p>
 <button id="another" class="alt" type="button" hidden>Buy another copy for a different email</button>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`}
@@ -295,9 +296,9 @@ ${on ? `<p class="trust">${LOCK}<span>Secured by Razorpay</span></p>
 <p class="mute" id="d-tip" hidden>The button opens your own copy of the kit in Google Sheets. Keep this page or the payment ID: the link works on any device. If it does not open, write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>
 <div class="hand" id="d-hand" hidden role="note"><p><b>Your kit comes by email.</b> Your payment is safe. We send the kit within 24 hours to the email you typed. Not there after 24 hours? Check your spam folder, then write to <a href="mailto:${SUPPORT}">${SUPPORT}</a> with your payment ID.</p></div>
 <p><b>Your receipt:</b> this payment ID. Take a screenshot or note it down; quote it in any message to us.</p>
-<p class="mute">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p>
+<p class="mute">If a kit file fails or a formula is wrong, tell us within 7 days of paying: we fix it within 48 hours, or refund in full if we can't or you prefer.</p>
 <a class="go" href="${esc(first.url)}">${esc(first.label)}</a></div>
-<div class="help"><p class="mute">Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>
+<div class="help"><p class="mute">Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>. If a kit file fails or a formula is wrong, tell us within 7 days of paying: we fix it within 48 hours, or refund in full if we can't or you prefer.</p>
 <a class="back" href="${esc(back)}">${BACK}Back to the kit page</a></div>
 </main>
 ${on ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
@@ -314,14 +315,15 @@ function wait(){msg.className="";msg.innerHTML='<span class="skel" aria-hidden="
 function okEmail(){var v=em.value.trim();return /^[^\\s@<>()",;:]{1,64}@[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+$/.test(v)&&v.length<=254}
 function ready(){pay.disabled=(!pending&&(!age.checked||!okEmail()))||busy}
 function showForm(on){if(form)form.hidden=!on;if(another)another.hidden=on}
-function paid(v){pending=null;busy=false;showForm(false);pay.hidden=true;say("","");$("d-pid").textContent=v.payment_id||"";$("d-next").textContent=v.message||"";if(v.amount)$("d-amt").textContent="₹"+v.amount/100;var box=$("d-links"),hand=$("d-hand"),tip=$("d-tip"),L=(v.links||[]).filter(function(x){return x&&/^https:\\/\\/(docs|drive)\\.google\\.com\\//.test(String(x.url))}).slice(0,8);
+function paid(v,fresh){pending=null;busy=false;showForm(false);pay.hidden=true;say("","");$("d-pid").textContent=v.payment_id||"";$("d-next").textContent=v.message||"";if(v.amount)$("d-amt").textContent="₹"+v.amount/100;var box=$("d-links"),hand=$("d-hand"),tip=$("d-tip"),L=(v.links||[]).filter(function(x){return x&&/^https:\\/\\/(docs|drive)\\.google\\.com\\//.test(String(x.url))}).slice(0,8);
 if(box){box.textContent="";L.forEach(function(x){var a=document.createElement("a");a.className="go";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open your "+x.name;box.appendChild(a)})}
-if(hand)hand.hidden=L.length>0;if(tip)tip.hidden=!L.length;if(done){done.hidden=false;try{done.focus()}catch(e){}}}
+if(hand)hand.hidden=L.length>0;if(tip)tip.hidden=!L.length;if(done){done.hidden=false;try{done.focus()}catch(e){}}
+var M=window.KlMotion;if(fresh&&M&&done){if(v.amount)M.count($("d-amt"),v.amount/100,{prefix:"₹",decimals:v.amount%100?2:0});M.confetti(done.querySelector(".tick")||done)}}
 age.addEventListener("change",ready);em.addEventListener("input",function(){em.removeAttribute("aria-invalid");hint.className="mute";hint.textContent="Check it carefully: the kit goes only to this address.";ready()});
 em.addEventListener("blur",function(){if(em.value.trim()&&!okEmail()){em.setAttribute("aria-invalid","true");hint.className="bad";hint.textContent="That email looks incomplete, for example name@gmail.com."}});
 function post(u,b){return fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}
 function fin(){busy=false;ready()}
-function check(r){pending=null;wait();post("/kits/api/verify",r).then(function(v){busy=false;if(v.paid){var s=load()||{r:r,at:Date.now()};s.paid=true;s.v={payment_id:v.payment_id,message:v.message,amount:v.amount,links:v.links||[]};save(s);paid(s.v)}else if(v.message){pending=r;say(v.message,"");pay.textContent="Check again";ready()}else{var e=v.error||"We could not confirm the payment.",id=r.razorpay_payment_id;pending=r;pay.textContent="Check again";ready();say(e.indexOf(id)<0?e+" Your payment ID is "+id+": keep it and write to ${SUPPORT} if the kit does not arrive.":e,"bad")}}).catch(function(){busy=false;pending=r;pay.textContent="Check again";ready();say("Your connection dropped while we confirmed the payment. Your money is safe with Razorpay and the kit still comes to the email you typed. Tap Check again when you are back online. Payment ID: "+r.razorpay_payment_id+".","bad")})}
+function check(r){pending=null;wait();post("/kits/api/verify",r).then(function(v){busy=false;if(v.paid){var s=load()||{r:r,at:Date.now()};s.paid=true;s.v={payment_id:v.payment_id,message:v.message,amount:v.amount,links:v.links||[]};save(s);paid(s.v,true)}else if(v.message){pending=r;say(v.message,"");pay.textContent="Check again";ready()}else{var e=v.error||"We could not confirm the payment.",id=r.razorpay_payment_id;pending=r;pay.textContent="Check again";ready();say(e.indexOf(id)<0?e+" Your payment ID is "+id+": keep it and write to ${SUPPORT} if the kit does not arrive.":e,"bad")}}).catch(function(){busy=false;pending=r;pay.textContent="Check again";ready();say("Your connection dropped while we confirmed the payment. Your money is safe with Razorpay and the kit still comes to the email you typed. Tap Check again when you are back online. Payment ID: "+r.razorpay_payment_id+".","bad")})}
 function handler(r){save({r:r,at:Date.now(),paid:false});check(r)}
 var old=load();if(old){if(old.paid&&old.v){paid(old.v)}else{pending=old.r;showForm(false);pay.textContent="Check payment status";say("You started a payment for this kit on "+new Date(old.at).toLocaleDateString()+" (payment ID "+old.r.razorpay_payment_id+"). Check its status before you pay again.","");ready()}}
 if(another)another.addEventListener("click",function(){try{LS&&LS.removeItem(KEY)}catch(e){}pending=null;pay.hidden=false;pay.textContent=LABEL;if(done)done.hidden=true;showForm(true);say("","");ready()});

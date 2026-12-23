@@ -1,6 +1,6 @@
 # Engineering checks (from Akhil's reel, 12 Nov 2026)
 
-107 items from the "Who's gonna tell vibe coders about..." reel, plus 6 scale items (108–113, 20 Nov 2026), 10 normal-user and SaaS-security items (114–123, 17 Dec 2026) and 20 pen-test attacks (124–143, 18 Dec 2026) (screenshots in `checklists/engineering-reel-*.png`).
+107 items from the "Who's gonna tell vibe coders about..." reel, plus 6 scale items (108–113, 20 Nov 2026), 10 normal-user and SaaS-security items (114–123, 17 Dec 2026) 20 pen-test attacks (124–143, 18 Dec 2026), 2 anti-clone items (144–145, 22 Dec 2026) and 2 owner-admin items (146–147, 23 Dec 2026) (screenshots in `checklists/engineering-reel-*.png`).
 Every Kalpa page and service is checked against this list, plus `UX-PATTERNS.md` (20) and `SEO-CHECKS.md` (20).
 Status is for the public site (`00-hq/site`). Items that only matter where there are logins or a database name the world they apply to.
 
@@ -179,3 +179,39 @@ Machine rules run in `eng_check.py` (row "Pen-test attacks", every world, every 
 ### Checked 19 Dec 2026: Akhil's reel "10 things to tell Claude before you ship your app" (Braxton Bruzzy, Facebook)
 Each of the ten prompts was matched to the rows above; one gap was found and closed (A504). Note: `00-hq/research/reel-ship-security-2026-12-19.md`.
 1 hide API keys → 4, 98, 101 · 2 protect admin routes → 5, 6 (+ eng_check login row) · 3 proper authentication → 5, 127, 131 · 4 users see only their own data → 6, 89, 97, 135 · 5 lock down the database → 97, 123, 135, 30 · 6 rate limiting → 2 · 7 validate every input → 7, 31, 39 · 8 leaked secrets in git → quality.yml gitleaks (whole history) + TruffleHog (new commits) · 9 update risky dependencies → 33, **was npm only; now Python too (A504)** · 10 full security audit → 124–143 pen-test rows, Nuclei weekly (A179), AgentShield, ZAP (A313).
+
+### Added 22 Dec 2026: Akhil's reel "16-step anti-clone checklist" (Spillin AI, Facebook, shared 20 Dec)
+The reel: an AI agent can rebuild a vibe-coded app from its live site, so ship only the front; "nothing makes an app
+impossible to copy". Each of its 16 items was matched to the rows above; two gaps became rows 144-145. Sources and the
+per-item check: `00-hq/research/reel-anti-clone-2026-12-22.md`.
+
+**Already covered (reel item → row):** business logic on the server → 39 · paid features checked on the server → 117
+(kit and app unlocks are server-signed; Tab Lifeboat Pro needs a licence signed by Kalpa, `04-extensions/src/lib/licence.ts`) ·
+AI prompts and API keys out of the front → 3, 4, 98, 101 (prompts live in Netlify functions) · public source maps off → 121
+(+ 144) · comments and debug logs out → 121 (no `console.log` in site scripts; the few HTML comments are layout notes) ·
+admin and unreleased features out of shipped code → 5, 6, 55 ("opens soon" offers ship a name and price only) · every API
+route behind sign-in → 5, 6 (public routes such as the website chat are public on purpose and rate-limited) · rate-limit
+the API → 2, 134 · cap the data one request returns → 111 · hide internal API docs → 62 (none published) + 144 · decoys
+only slow a cloner → not used · terms that ban copying and scraping → legal pages (A521) · copyright notice → site footer
+"© 2026 Kalpa Labs" · dated commits as proof → GitHub history · trademark the name → Akhil's call (₹4,500 per class
+e-filed for an individual or small enterprise, IP India fee table) · final clone test → 145.
+
+| # | Item | Kalpa rule | Status |
+|---|---|---|---|
+| 144 | Nothing Internal in a Deploy | a published folder carries only what visitors need: no notes (`*.md`), tests, build config, source maps (`.map` or a `sourceMappingURL` line), internal API docs (`openapi.json`, `/api/docs`); Vite `sourcemap` stays `false` (`'hidden'` still writes `.map` files, so delete them before upload) | eng_check FAIL (inline maps, Next.js production maps) + `pentest_live.py` after every deploy + `netlify.toml` 404 rules + `DEPLOY-SITE.md` deletes `*.md` |
+| 145 | Clone Test | before a product's Depth item is ticked, a fresh free-model agent gets only the live URL and is asked to rebuild it; it must get only the front: no prompts, prices logic, unlock keys, admin screens or customer data. Findings become roadmap items | manual, per product |
+| 146 | Owner Admin Page | any world where customers sign in or hold a paid unlock gets one admin page that only Kalpa admins open, checked on the server on every call (a hidden link or a front-end check is not a lock; OWASP A01:2025). It shows the 12 items of `00-hq/research/reel-admin-page-12-2026-12-23.md`: every customer, the day they joined, last seen, plan or last bill, a search bar, a read-only "see what they see" view, sign-in help, refund, block, errors with who hit them, a feature off switch (147) and a log of every admin action written before the action (102). It never shows a password, a full card or bank number, or a full phone number | BotBhai admin (A132): 1, 2, 4, 5, 6, 9, 10, 12 done; 3 last login, 7 sign-in help, 11 off switch missing; 8 refunds stay in the Razorpay dashboard. Site worlds keep no buyer accounts (the payment company keeps buyer data): sales ledger + payment dashboards, see the note |
+| 147 | Feature Off Switch Without a Deploy | each risky feature (AI chat replies, a checkout, uploads, messages the system sends) has an off switch Akhil can flip in one step without a new deploy (Fowler, "Feature Toggles": an ops toggle that needs a release is no use in an incident). A switch that can't be read leaves the feature as it last was, every flip is written to the audit log, and the off state shows customers a plain "paused for now" message, not an error | missing: today's switches (`KIT_SALES`, `APP_DODO_ON`) are Netlify env vars that only change on the next deploy; BotBhai has a per-salon pause only |
+
+### Checked 22 Dec 2026: Akhil's reel "Vibecoders need to run this before deploying your app" (Zach McGriff, Facebook)
+DevTools key search ("sk-") → row 4: the eng_check key pattern now also catches `sk-or-v1-`, `sk-proj-` and `sk-ant-` keys,
+and `pentest_live.py` checks the live page and scripts for keys after every deploy (A523). Strix AI pen test → row 107,
+trial A524. Note: `00-hq/research/reel-strix-four-repos-2026-12-22.md`.
+
+### Checked 23 Dec 2026: Akhil's reel "12 things to build before your first user signs up" (Mindset Affiliates, Facebook)
+List of users → 146 · joined date → 146 · last login → 146 · plan → 146 · search bar → 146 · read-only view as user → 146 +
+102 (logged first) · password reset button → 146 + the normal-user test "a password reset mail" · refund button → 146 +
+Payments cases 10, 11 (a refund ends the unlock) · block button → 146 + 96 · every error and who hit it → 146 + 13, 102 ·
+switch that turns a feature off → 147 (row 55 Feature Flags stays for gradual roll-outs) · log of everything you changed →
+102 · "only my account, checked on the server" → 5, 6, 96 + hacker test 1 · "never show passwords or full card numbers" →
+146 + 99. Note: `00-hq/research/reel-admin-page-12-2026-12-23.md`.

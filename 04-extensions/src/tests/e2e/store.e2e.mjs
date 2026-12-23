@@ -44,6 +44,9 @@ try {
     // v0.4: the store shot shows a session opened, with its tabs, groups and site icons
     await pg.locator(".sess", { hasText: "Imported from OneTab" }).locator(".sess-toggle").click(); await pg.mouse.move(2, 2); await pg.waitForTimeout(1200);   // pointer off the row, the tap ripple fades first
     await pg.screenshot({ path: path.join(raw, `popup-${scheme}.png`) });
+    // v2.7: the share panel on that session (WhatsApp, Telegram, email, QR, link)
+    await pg.locator(".sess", { hasText: "Imported from OneTab" }).locator(".act", { hasText: /^Share$/ }).first().click(); await pg.mouse.move(2, 2); await pg.waitForTimeout(1200);
+    await pg.screenshot({ path: path.join(raw, `popup-share-${scheme}.png`) });
     await pg.setViewportSize({ width: 820, height: 1000 }); await pg.goto(`chrome-extension://${id}/options.html#import`);
     await pg.waitForSelector("#importText"); await pg.fill("#importText", "https://example.com/reading/1 | Reading — page 1\nhttps://example.com/reading/2 | Reading — page 2");
     await pg.evaluate(() => { document.fonts.ready; document.activeElement?.blur(); }); await pg.waitForTimeout(500);
@@ -56,27 +59,26 @@ try {
     await pg.screenshot({ path: path.join(raw, `options-notes-${scheme}.png`) });
   }
 
-  // composed listing images: headline on the left, the real screen on the right (v2.6 Lantern: warm paper, plum, Fraunces + Figtree)
+  // composed listing images: headline on the left, the real screen on the right (v2.6 Lantern: warm paper, plum; IBM Plex Sans since 23 Dec 2026, the Kalpa UI face)
   const comp = await ctx.newPage();
-  const nm = path.resolve(import.meta.dirname, "../../node_modules");
-  const woff2 = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join(nm, f)).toString("base64")}`;
-  const lantern = `@font-face{font-family:"Fraunces";font-weight:100 900;src:url(${woff2("@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2")})}
-    @font-face{font-family:"Figtree";font-weight:300 900;src:url(${woff2("@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2")})}
-    :root{--bg:#F6F1E7;--fg:#2A2024;--muted:#5E5258;--rule:#E4DACB;--accent:#7A3F5E;--accent-fg:#FFF8F0;--gold:#B8892B}
+  const kui = path.resolve(import.meta.dirname, "../../assets/kui");
+  const woff2 = (f) => `data:font/woff2;base64,${fs.readFileSync(path.join(kui, f)).toString("base64")}`;
+  const lantern = `@font-face{font-family:"IBM Plex Sans";font-weight:100 700;src:url(${woff2("IBMPlexSans-latin.woff2")})}
+    :root{--bg:#FAFAF8;--fg:#2A2024;--muted:#5E5258;--rule:#E5E5E1;--accent:#7A3F5E;--accent-fg:#FFF8F0;--gold:#B8892B}
     [data-theme=dark]{--bg:#1A1417;--fg:#F3EBE4;--muted:#C2B4B9;--rule:#3A2F35;--accent:#E3A6C4;--accent-fg:#2A1020;--gold:#E2B95A}`;
   const frame = (w, h, scheme, body) => `<!doctype html><html data-theme="${scheme}"><style>${lantern}
     *{box-sizing:border-box}html,body{margin:0;width:${w}px;height:${h}px;overflow:hidden}
-    body{background:var(--bg);color:var(--fg);font:400 22px/1.45 "Figtree",sans-serif;display:flex;align-items:center;gap:56px;padding:0 64px;position:relative}
+    body{background:var(--bg);color:var(--fg);font:400 22px/1.45 "IBM Plex Sans",sans-serif;display:flex;align-items:center;gap:56px;padding:0 64px;position:relative}
     .dots{position:absolute;left:64px;right:64px;top:32px;height:3px;background:radial-gradient(circle at 3px 1.5px,var(--gold) 1.2px,transparent 1.6px) 0 0/7px 3px}
-    h1{font:560 54px/1.08 "Fraunces",serif;letter-spacing:-.01em;margin:0 0 20px}.t{flex:1}.t p{color:var(--muted);margin:0 0 8px}
+    h1{font:600 54px/1.08 "IBM Plex Sans",sans-serif;letter-spacing:-.02em;margin:0 0 20px}.t{flex:1}.t p{color:var(--muted);margin:0 0 8px}
     .shot{border-radius:16px;border:1px solid var(--rule);box-shadow:0 24px 48px -24px rgb(42 32 36 / .35)}
-    .brand{display:flex;gap:12px;align-items:center;font:600 24px "Figtree",sans-serif;color:var(--accent);margin-bottom:24px}.brand img{width:40px;border-radius:10px}</style><body><div class="dots"></div>${body}</body></html>`;
+    .brand{display:flex;gap:12px;align-items:center;font:600 24px "IBM Plex Sans",sans-serif;color:var(--accent);margin-bottom:24px}.brand img{width:40px;border-radius:10px}</style><body><div class="dots"></div>${body}</body></html>`;
   const icon = png(path.resolve(import.meta.dirname, "../../public/icon/128.png"));
   const slides = [
     ["1-save", "Every tab, saved in one click.", ["All windows, pinned tabs and tab groups.", "Open one tab or the whole session.", "Save & close frees memory."], "popup", 700],
     ["2-proof", "Saved every 5 minutes, by itself.", ["Automatic snapshots on your computer.", "The newest one, right at the top."], "options", 660],
     ["3-import", "Move in from any tab saver.", ["OneTab, Session Buddy, Toby, Arc or bookmarks.", "Preview first, then import."], "popup-import", 520],
-    ["4-notes", "Find any session by note or #tag.", ["Add a note and tags to what you saved.", "Search names, notes and tags at once."], "options-notes", 660],
+    ["4-share", "Share a whole tab group in one tap.", ["WhatsApp, Telegram, email, a QR code or a link.", "Your friend opens every tab. No account."], "popup-share", 700],
     ["5-private", "Your tabs stay on your computer.", ["No account. Nothing is sent unless you say yes.", "A backup file you own, any time."], "options", 660],
   ];
   for (const scheme of ["light", "dark"]) {

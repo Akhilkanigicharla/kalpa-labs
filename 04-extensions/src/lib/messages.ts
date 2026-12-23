@@ -16,6 +16,8 @@ export const TYPES = new Set([
   "sync-set", "sync-now", "restore-mode-set", "space-list", "space-new", "space-switch", "diff", "diff-reopen",
   "export", "preview-backup", "restore-backup", "banner-dismiss",
   "session-get", "edit-remove-tab", "edit-move-tab", "edit-merge", "edit-undo", "export-text", "star", "note-set", "save-close", "track", "insights-set", "feedback-send", "licence-set", "licence-status", "licence-clear",
+  // v2.7 sharing, invites, starter packs, schedules, focus timer
+  "share-open", "share-save", "refer-status", "invite-use", "refer-claim", "pack-add", "schedule-list", "schedule-set", "schedule-delete", "focus-start", "focus-stop", "focus-status", "autogroup-list", "autogroup-set",
 ]);
 
 export interface Msg { type: string; id?: string; to?: string; text?: string; name?: string; wi?: number; ti?: number; url?: string; scope?: string; v?: number }

@@ -27,6 +27,13 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: python3 00-hq/oracle-coder/test_kalpa_coder.py && python3 00-hq/oracle-coder/test_seed_state.py
+      - name: DeepSeek Harness engine, live against a fake local model (no key, no internet model calls)
+        if: github.event_name == 'pull_request'
+        run: |
+          set -euo pipefail
+          V=$(grep -oE '^DSH_VERSION = "[^"]+"' 00-hq/oracle-coder/dsh_engine.py | cut -d'"' -f2)
+          npm install -s --no-fund --no-audit --prefix "$RUNNER_TEMP/dsh" "@deepseek-ai/dsh@$V"
+          KC_DSH_BIN="$RUNNER_TEMP/dsh/node_modules/.bin/dsh" python3 00-hq/oracle-coder/test_dsh_engine.py
       - name: Set up like the Oracle server (user kalpacoder, Claude Code program)
         run: |
           set -euo pipefail

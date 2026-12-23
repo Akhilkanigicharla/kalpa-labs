@@ -14,7 +14,7 @@ Demo data only; no customer data.
 - Netlify → kalpa-botbhai → Deploys → last good deploy → **Publish deploy**.
 - BotBhai for a real client: the admin page's per-client **pause** (A132) stops replies for that client in two taps; staff answer by hand. Then `git revert` and redeploy after `bash 01-botbhai/botbhai/tools/test-all.sh` is green.
 
-## 3. Tab Lifeboat site (GitHub Pages, https://akhilkanigicharla.github.io/kalpa-labs/)
+## 3. Tab Lifeboat site (GitHub Pages, https://kalpalabs.dpdns.org/tab-lifeboat/)
 - `git revert <bad commit>` on main and re-run the **Tab Lifeboat site** workflow (`extension-site.yml`); Pages serves the previous build until the new one finishes.
 - The extension itself: in the Chrome Web Store dashboard (Akhil, laptop) upload the previous zip from that workflow's artifacts. Store review can take days, so fix forward if the bug is small.
 

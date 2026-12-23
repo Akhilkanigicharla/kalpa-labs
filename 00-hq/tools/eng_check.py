@@ -43,6 +43,8 @@ WORLDS = {
     "bhasha-kids": ("02-jobcard/apps/bhasha-kids", ["02-jobcard/apps/bhasha-kids/netlify.toml"], [], "02-jobcard/apps/bhasha-kids/design"),
     # b8 micro-apps (A448): Kalpa QR v1, static PWA, no server functions
     "qr": ("08-microapps/qr", ["08-microapps/qr/netlify.toml"], [], "08-microapps/qr/design"),
+    # b8 micro-apps: PinVeil v0.1, static keypad demo, no server functions
+    "pinveil": ("08-microapps/pinveil", ["08-microapps/pinveil/netlify.toml"], [], "08-microapps/pinveil/design"),
     "extension-site": ("04-extensions/site", [], [], "04-extensions/design"),
     "extension": ("04-extensions/src/entrypoints", [], [], "04-extensions/design"),
     # Python worlds (no public pages): secrets, timeouts, shell and eval checks only
@@ -52,18 +54,28 @@ WORLDS = {
     "finops": ("06-finops/src", [], [], "06-finops/design"),
     "trading": ("07-trading/src", [], [], "07-trading/design"),
     "finops-site": ("06-finops/site/_dist", ["06-finops/site/_dist/_headers"], ["06-finops/src/api"], "06-finops/design"),  # built output: run 06-finops/site/build.py first
+    # 22 Dec 2026 standard gate (00-hq/quality/standard): every product gets the checks that fit it. Python/Node worlds with
+    # no public pages get secrets, timeouts, shell and eval checks, like "kits".
+    "agents": ("00-hq/agents", [], [], "00-hq/agents"),
+    "marketing": ("00-hq/marketing", [], [], "00-hq/marketing"),
+    "llm-router": ("00-hq/llm-router", [], [], "00-hq/llm-router"),
+    "map-story": ("08-microapps/map-story", [], [], "08-microapps/map-story"),
+    "chart-story": ("08-microapps/chart-story", [], [], "08-microapps/chart-story"),
     "deals": ("05-deals/site/dist", ["05-deals/site/public/_headers"], ["05-deals/site/functions"], "05-deals/design"),  # built output: run `npm run build` first
 }
 # World ids b1–b7 (as ROADMAP.md uses them) expand to every checker world in that folder (A328)
 GROUPS = {"hq": ["hq-site"], "b1": ["botbhai"], "b2": ["jobcard", "jyotish", "photo-studio", "bhasha-kids"], "b3": ["kits", "kit-tracker-site"],
-          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr"]}
+          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr", "pinveil", "map-story", "chart-story"],
+          "hq-agents": ["agents", "marketing", "llm-router"]}
 SKIP = re.compile(r"(node_modules|/dist/|/_dist/|/vendor/|\.test\.|/tests?/|/fixtures/)")
 # innerHTML uses read line by line by a person; re-review when these files change a lot (12 Nov 2026)
 REVIEWED = {"app.js": "i18n text from our own dictionary + constant markup",
             "app.mjs": "every value goes through esc()",
             "page.js": "BotBhai demo page script (moved verbatim from index.src.html, A220): fmt() escapes first; tables use esc()",
             "widget.js": "constant SVG markup"}
-KEY = re.compile(r"(sk-[A-Za-z0-9]{20,}|gsk_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,}|xox[bp]-[A-Za-z0-9-]{20,}|-----BEGIN (RSA )?PRIVATE KEY)")
+# sk- keys (22 Dec 2026 reel "search DevTools for sk-"): OpenRouter sk-or-v1-, OpenAI sk-proj-, Anthropic sk-ant- have hyphens
+# after the prefix that the old [A-Za-z0-9]{20,} missed; \b keeps words like "task-..." out.
+KEY = re.compile(r"(\bsk-(?:or-v1-|proj-|ant-api03-|ant-)?[A-Za-z0-9_]{20,}|gsk_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}|ghp_[A-Za-z0-9]{30,}|xox[bp]-[A-Za-z0-9-]{20,}|-----BEGIN (RSA )?PRIVATE KEY)")
 
 
 SELECT = re.compile(r"""\b(?:L\.)?(db|rest|sb|fetchFn|fetch|call)\(\s*(?:http,\s*)?f?[`"']([^`"'\n]*\?[^`"'\n]*select=[^`"'\n]*)[`"']""")
@@ -369,7 +381,7 @@ USERS = [
      re.compile(r"(?i)privaterelay|\\\.\[a-z\]\{2,[34]\}\$|\\\.\[A-Za-z\]\{2,[34]\}\$"), "any"),
     ("CORS Lockdown (no wildcard origin on routes that read a login)", "WARN", None, "server"),
     ("Debug Mode Off in Production", "FAIL",
-     re.compile(r"(?i)\bapp\.run\([^)]*debug\s*=\s*True|^\s*DEBUG\s*=\s*True\b|[\"']debug[\"']\s*:\s*true\b|\bsourcemap\s*:\s*true\b"), "any"),
+     re.compile(r"(?i)\bapp\.run\([^)]*debug\s*=\s*True|^\s*DEBUG\s*=\s*True\b|[\"']debug[\"']\s*:\s*true\b|\bsourcemap\s*:\s*(?:true\b|[\"']inline[\"'])|\bproductionBrowserSourceMaps\s*:\s*true\b"), "any"),   # row 144: public or inline source maps hand a cloner the source
 ]
 
 
@@ -474,7 +486,7 @@ def files(folder, exts):
     return [p for p in base.rglob("*") if p.suffix in exts and p.is_file() and not SKIP.search("/" + str(p.relative_to(base)))]
 
 
-PY = {"kits", "finops", "trading"}
+PY = {"kits", "finops", "trading", "agents", "marketing", "llm-router", "map-story", "chart-story"}
 
 
 def run_py(name):

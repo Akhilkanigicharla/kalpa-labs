@@ -50,6 +50,7 @@ test("order: amount comes from the catalog, never from the browser; key secret n
   assert.equal(m.calls[0].body.currency, "INR");
   assert.equal(m.calls[0].body.notes.kit, "tgpsc-group2");
   assert.equal(m.calls[0].body.notes.age_consent, "yes");
+  assert.match(m.calls[0].body.notes.terms_accepted, /^draft-/); assert.ok(Date.parse(m.calls[0].body.notes.accepted_at));
   assert.equal(m.calls[0].body.notes.email, "buyer@example.com");     // trimmed, lower case, kept in the order
   assert.equal(m.calls[0].init.headers.authorization, "Basic " + Buffer.from(`rzp_test_ABC123xyz:${SECRET}`).toString("base64"));
   assert.deepEqual([j.order_id, j.amount, j.key], ["order_Test123456", 19900, "rzp_test_ABC123xyz"]);
@@ -147,6 +148,7 @@ test("pay page: unknown kit 404; keys missing -> 'opens soon' and no Razorpay sc
 test("pay page: checkout.js only with its nonce, strict CSP, 18+ tick before Pay, no secret, noindex", async () => {
   const r = payPage("tgpsc-group2", { env: ENV, nonce: "TESTNONCE" });
   const h = await r.text(), csp = r.headers.get("content-security-policy");
+  for (const page of ["/terms", "/refunds", "/shipping", "/privacy"]) assert.match(h, new RegExp(`href="${page}"`), "the pay box accepts the policies (legal read 13 Dec)");
   assert.equal(r.status, 200);
   assert.match(h, /<script nonce="TESTNONCE" src="https:\/\/checkout\.razorpay\.com\/v1\/checkout\.js"/);
   assert.equal((h.match(/<script /g) || []).length, (h.match(/<script nonce="TESTNONCE"/g) || []).length);
@@ -333,7 +335,7 @@ test("Payments case 1 + C12 + success moment: tick, 'Payment complete', kit, amo
   const { html, els, rz, ls } = await runPage("ssc-cgl", { replies: [ORDER_OK, PAID] });
   assert.match(html, /<div class="card done" id="done" hidden[^>]*><p class="tick" aria-hidden="true">✓<\/p><h2>Payment complete<\/h2>/);
   assert.match(html, /<b>Your receipt:<\/b> this payment ID/);
-  assert.match(html, /refund in full within 7 days/);
+  assert.match(html, /tell us within 7 days of paying: we fix it within 48 hours, or refund in full/);
   assert.match(html, /<a class="go" href="\/kits\/notes\/ssc-cgl\/">Start today: read the free SSC CGL memory notes<\/a>/);
   els.age.checked = true; els.email.value = "buyer@example.com"; els.email.on.input();
   els.pay.on.click(); await tick();
@@ -394,7 +396,7 @@ test("Pay page on the Kalpa design system: tokens equal tokens.css, Kalpa fonts,
   const [light, dark] = [tokens.split("@media")[0], tokens.split("@media (prefers-color-scheme: dark)")[1].split("}}")[0]];
   const r = payPage("tgpsc-group2", { env: ENV, nonce: "N" }), h = await r.text();
   const style = h.match(/<style>([\s\S]*?)<\/style>/)[1];
-  const [pl, pd] = [style.match(/\n:root\{([^}]*)\}/)[1], style.match(/prefers-color-scheme:dark\)\{:root\{([^}]*)\}/)[1]];
+  const [pl, pd] = [style.match(/\n:root\{([^}]*)\}/)[1], style.match(/prefers-color-scheme:dark\)(?: and \(max-width:0px\))?\{:root\{([^}]*)\}/)[1]];
   for (const [page, src] of [[pl, light], [pd, dark]]) {
     for (const [, name, val] of page.matchAll(/(--[a-z-]+):([^;]+)/g)) {
       const want = src.match(new RegExp(`${name}:([^;]+);`));

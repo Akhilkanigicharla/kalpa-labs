@@ -2,7 +2,7 @@
 
 **What it is:** AI cost per customer in ₹ + DPDP / ISO 42001 / EU AI Act evidence pack for Indian AI startups (flagship).
 **Status (13 Oct 2026):** Planned. Price engine and importers are built by agents first; selling starts 16 Nov with a ₹4,999 audit.
-**Price:** ₹4,999 audit, then ₹1,999 / ₹4,999 / ₹7,999 per month (PLAN.md §2).
+**Price:** India ₹4,999 audit (Akhil confirmed 22 Dec 2026), then ₹1,999 / ₹4,999 / ₹7,999 per month (PLAN.md §2). Abroad (Akhil, 22 Dec 2026): $299 audit, then $49 / $149 / $299 per month.
 
 ## What's in this folder
 

@@ -29,6 +29,7 @@ What add-ons Claude sessions may use on Kalpa Labs, and how. Research and source
 - The real memory of the company is git: ROADMAP ticks, the daily log and commit hashes. They have proof attached.
 
 - Code map: `00-hq/tools/graph/` (Graphify, `--code-only`, local, no hooks) is allowed: it is an index we rebuild, not memory.
+- Docs map: `python3 00-hq/tools/docs_map.py query|item|lint|obsidian` (A550, stdlib) maps the Markdown by links and roadmap ids; ask it before grepping docs. Same rule: an index we rebuild, not memory.
 
 ## 3. Science skills
 Not installed. Ask Akhil first if a world ever needs one.

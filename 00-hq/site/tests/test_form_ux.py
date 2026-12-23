@@ -37,7 +37,8 @@ def main():
                 return r.fulfill(status=500 if mode == "fail" else 200, body="ok")
             return r.continue_()
         pg.route("**/*", route)
-        pg.goto(url, wait_until="load")
+        home = url.rstrip("/") + "/botbhai/"   # 22 Dec 2026: the signup form moved with the BotBhai page; it still posts to /
+        pg.goto(home, wait_until="load")
         f = "form.signup"
         name, phone = pg.locator(f + " [name=name]"), pg.locator(f + " [name=phone]")
         check(not pg.locator("#formretry").is_visible(), "Try again stays hidden until a send fails")
@@ -101,10 +102,10 @@ def main():
 
         # BotBhai add-on pages link to /?addon=<slug>#signup: BotBhai is picked and the add-on noted; unknown slugs ignored
         pg2 = ctx.new_page()
-        pg2.goto(url.rstrip("/") + "/?addon=win-back#signup", wait_until="load")
+        pg2.goto(url.rstrip("/") + "/botbhai/?addon=win-back#signup", wait_until="load")
         check(pg2.locator(f + " input[name=notes]").input_value() == "Add-on: Win-back campaign", "add-on noted from ?addon=")
         check(pg2.locator("#interest").input_value() == "salon", "BotBhai picked from ?addon=")
-        pg2.goto(url.rstrip("/") + "/?addon=__proto__#signup", wait_until="load")
+        pg2.goto(url.rstrip("/") + "/botbhai/?addon=__proto__#signup", wait_until="load")
         check(pg2.locator(f + " input[name=notes]").input_value() == "", "unknown add-on ignored")
         b.close()
     if srv:

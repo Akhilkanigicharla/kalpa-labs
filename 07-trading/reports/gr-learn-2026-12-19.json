@@ -1,0 +1,573 @@
+{
+ "chosen_rebuild": {
+  "inside_bp": 4.0,
+  "tp_pct": 0.3,
+  "sl_pct": 0.5,
+  "fo": "first",
+  "trig_pct": 0.15
+ },
+ "live_trades": 3554,
+ "taken_share": 0.183,
+ "taken_vs_skipped": {
+  "hour": {
+   "taken": 13.636,
+   "skipped": 11.402
+  },
+  "dow": {
+   "taken": 1.978,
+   "skipped": 2.176
+  },
+  "fam_h1": {
+   "taken": 0.391,
+   "skipped": 0.729
+  },
+  "fam_h4": {
+   "taken": 0.163,
+   "skipped": 0.135
+  },
+  "fam_d1": {
+   "taken": 0.445,
+   "skipped": 0.136
+  },
+  "atr_h1_pct": {
+   "taken": 0.332,
+   "skipped": 0.382
+  },
+  "atr_d1_pct": {
+   "taken": 1.939,
+   "skipped": 1.967
+  },
+  "gap_atr": {
+   "taken": 1.561,
+   "skipped": 0.952
+  },
+  "trend_h1": {
+   "taken": 1.0,
+   "skipped": 0.999
+  },
+  "trend_d1": {
+   "taken": 0.47,
+   "skipped": 0.552
+  },
+  "mom4h": {
+   "taken": 1.918,
+   "skipped": 1.55
+  },
+  "mom24h": {
+   "taken": 0.557,
+   "skipped": 0.902
+  },
+  "dayrange_atr": {
+   "taken": 0.691,
+   "skipped": 0.725
+  },
+  "mins_since_last": {
+   "taken": 6323.995,
+   "skipped": 1282.749
+  }
+ },
+ "tree_rules": "|--- mins_since_last <= 1310.50\n|   |--- atr_h1_pct <= 0.22\n|   |   |--- gap_atr <= 0.71\n|   |   |   |--- class: False\n|   |   |--- gap_atr >  0.71\n|   |   |   |--- class: True\n|   |--- atr_h1_pct >  0.22\n|   |   |--- gap_atr <= 1.25\n|   |   |   |--- class: False\n|   |   |--- gap_atr >  1.25\n|   |   |   |--- class: False\n|--- mins_since_last >  1310.50\n|   |--- mom4h <= 1.08\n|   |   |--- mom24h <= 0.72\n|   |   |   |--- class: True\n|   |   |--- mom24h >  0.72\n|   |   |   |--- class: False\n|   |--- mom4h >  1.08\n|   |   |--- gap_atr <= 0.90\n|   |   |   |--- class: True\n|   |   |--- gap_atr >  0.90\n|   |   |   |--- class: True\n",
+ "logistic_coef": {
+  "hour": 0.248,
+  "dow": 0.145,
+  "fam_h1": -0.111,
+  "fam_h4": 0.03,
+  "fam_d1": 0.106,
+  "atr_h1_pct": 0.128,
+  "atr_d1_pct": -0.059,
+  "gap_atr": 0.697,
+  "trend_h1": 0.15,
+  "trend_d1": 0.003,
+  "mom4h": 0.24,
+  "mom24h": -1.071,
+  "dayrange_atr": 0.135,
+  "mins_since_last": 1.198
+ },
+ "filters": {
+  "tree": {
+   "threshold": 0.5057,
+   "holdout_precision": 0.556,
+   "holdout_recall": 0.811,
+   "base_precision_holdout": 0.182,
+   "live_weeks": {
+    "trades": 1111,
+    "per_week": 10.0,
+    "win": 0.564,
+    "long": 0.613,
+    "hold_h_mean": 1.14,
+    "hold_min_median": 10.0,
+    "move_pf": 2.01,
+    "move_pf_double_cost": 1.857,
+    "avg_move_pct": 0.0474,
+    "r": 0.095
+   },
+   "out_of_sample_2009_2024": {
+    "trades": 12586,
+    "per_week": 15.4,
+    "win": 0.434,
+    "long": 0.575,
+    "hold_h_mean": 1.28,
+    "hold_min_median": 10.0,
+    "move_pf": 1.101,
+    "move_pf_double_cost": 0.906,
+    "avg_move_pct": 0.0082,
+    "r": 0.016
+   },
+   "oos_by_year": {
+    "2009": {
+     "trades": 597,
+     "per_week": 11.5,
+     "win": 0.541,
+     "long": 0.6,
+     "hold_h_mean": 0.59,
+     "hold_min_median": 7.0,
+     "move_pf": 1.3,
+     "move_pf_double_cost": 1.052,
+     "avg_move_pct": 0.0249,
+     "r": 0.05
+    },
+    "2010": {
+     "trades": 842,
+     "per_week": 16.2,
+     "win": 0.476,
+     "long": 0.738,
+     "hold_h_mean": 0.87,
+     "hold_min_median": 9.0,
+     "move_pf": 1.412,
+     "move_pf_double_cost": 1.12,
+     "avg_move_pct": 0.0249,
+     "r": 0.05
+    },
+    "2011": {
+     "trades": 882,
+     "per_week": 17.0,
+     "win": 0.431,
+     "long": 0.703,
+     "hold_h_mean": 1.08,
+     "hold_min_median": 9.0,
+     "move_pf": 1.569,
+     "move_pf_double_cost": 1.253,
+     "avg_move_pct": 0.029,
+     "r": 0.058
+    },
+    "2012": {
+     "trades": 818,
+     "per_week": 15.7,
+     "win": 0.468,
+     "long": 0.63,
+     "hold_h_mean": 1.31,
+     "hold_min_median": 10.0,
+     "move_pf": 1.218,
+     "move_pf_double_cost": 1.036,
+     "avg_move_pct": 0.0155,
+     "r": 0.031
+    },
+    "2013": {
+     "trades": 625,
+     "per_week": 12.0,
+     "win": 0.554,
+     "long": 0.442,
+     "hold_h_mean": 0.6,
+     "hold_min_median": 7.0,
+     "move_pf": 1.604,
+     "move_pf_double_cost": 1.357,
+     "avg_move_pct": 0.0418,
+     "r": 0.084
+    },
+    "2014": {
+     "trades": 793,
+     "per_week": 15.2,
+     "win": 0.491,
+     "long": 0.489,
+     "hold_h_mean": 1.02,
+     "hold_min_median": 9.0,
+     "move_pf": 1.339,
+     "move_pf_double_cost": 1.084,
+     "avg_move_pct": 0.0223,
+     "r": 0.045
+    },
+    "2015": {
+     "trades": 759,
+     "per_week": 14.6,
+     "win": 0.462,
+     "long": 0.383,
+     "hold_h_mean": 0.5,
+     "hold_min_median": 10.0,
+     "move_pf": 1.172,
+     "move_pf_double_cost": 0.895,
+     "avg_move_pct": 0.0096,
+     "r": 0.019
+    },
+    "2016": {
+     "trades": 614,
+     "per_week": 11.8,
+     "win": 0.425,
+     "long": 0.559,
+     "hold_h_mean": 0.49,
+     "hold_min_median": 9.0,
+     "move_pf": 1.034,
+     "move_pf_double_cost": 0.811,
+     "avg_move_pct": 0.0025,
+     "r": 0.005
+    },
+    "2017": {
+     "trades": 1095,
+     "per_week": 21.1,
+     "win": 0.383,
+     "long": 0.616,
+     "hold_h_mean": 1.3,
+     "hold_min_median": 11.0,
+     "move_pf": 0.939,
+     "move_pf_double_cost": 0.708,
+     "avg_move_pct": -0.0037,
+     "r": -0.007
+    },
+    "2018": {
+     "trades": 1039,
+     "per_week": 20.0,
+     "win": 0.366,
+     "long": 0.482,
+     "hold_h_mean": 2.52,
+     "hold_min_median": 12.0,
+     "move_pf": 0.958,
+     "move_pf_double_cost": 0.746,
+     "avg_move_pct": -0.0027,
+     "r": -0.005
+    },
+    "2019": {
+     "trades": 896,
+     "per_week": 17.2,
+     "win": 0.408,
+     "long": 0.603,
+     "hold_h_mean": 2.43,
+     "hold_min_median": 13.0,
+     "move_pf": 1.166,
+     "move_pf_double_cost": 0.933,
+     "avg_move_pct": 0.0103,
+     "r": 0.021
+    },
+    "2020": {
+     "trades": 635,
+     "per_week": 12.2,
+     "win": 0.398,
+     "long": 0.701,
+     "hold_h_mean": 0.74,
+     "hold_min_median": 9.0,
+     "move_pf": 1.028,
+     "move_pf_double_cost": 0.876,
+     "avg_move_pct": -0.0,
+     "r": -0.0
+    },
+    "2021": {
+     "trades": 737,
+     "per_week": 14.2,
+     "win": 0.398,
+     "long": 0.566,
+     "hold_h_mean": 1.61,
+     "hold_min_median": 10.0,
+     "move_pf": 0.756,
+     "move_pf_double_cost": 0.646,
+     "avg_move_pct": -0.0194,
+     "r": -0.039
+    },
+    "2022": {
+     "trades": 741,
+     "per_week": 14.2,
+     "win": 0.439,
+     "long": 0.475,
+     "hold_h_mean": 1.24,
+     "hold_min_median": 12.0,
+     "move_pf": 0.926,
+     "move_pf_double_cost": 0.792,
+     "avg_move_pct": -0.0061,
+     "r": -0.012
+    },
+    "2023": {
+     "trades": 920,
+     "per_week": 17.7,
+     "win": 0.365,
+     "long": 0.514,
+     "hold_h_mean": 1.6,
+     "hold_min_median": 12.0,
+     "move_pf": 0.779,
+     "move_pf_double_cost": 0.667,
+     "avg_move_pct": -0.0164,
+     "r": -0.033
+    },
+    "2024": {
+     "trades": 593,
+     "per_week": 11.4,
+     "win": 0.425,
+     "long": 0.718,
+     "hold_h_mean": 1.43,
+     "hold_min_median": 11.0,
+     "move_pf": 1.166,
+     "move_pf_double_cost": 1.031,
+     "avg_move_pct": 0.0132,
+     "r": 0.026
+    }
+   }
+  },
+  "logistic": {
+   "threshold": 0.5129,
+   "holdout_precision": 0.479,
+   "holdout_recall": 0.846,
+   "base_precision_holdout": 0.182,
+   "live_weeks": {
+    "trades": 1037,
+    "per_week": 9.3,
+    "win": 0.592,
+    "long": 0.547,
+    "hold_h_mean": 0.98,
+    "hold_min_median": 9.0,
+    "move_pf": 1.992,
+    "move_pf_double_cost": 1.855,
+    "avg_move_pct": 0.0497,
+    "r": 0.099
+   },
+   "out_of_sample_2009_2024": {
+    "trades": 9505,
+    "per_week": 11.6,
+    "win": 0.468,
+    "long": 0.544,
+    "hold_h_mean": 1.02,
+    "hold_min_median": 9.0,
+    "move_pf": 1.215,
+    "move_pf_double_cost": 1.009,
+    "avg_move_pct": 0.015,
+    "r": 0.03
+   },
+   "oos_by_year": {
+    "2009": {
+     "trades": 534,
+     "per_week": 10.3,
+     "win": 0.56,
+     "long": 0.537,
+     "hold_h_mean": 0.53,
+     "hold_min_median": 6.0,
+     "move_pf": 1.368,
+     "move_pf_double_cost": 1.103,
+     "avg_move_pct": 0.0293,
+     "r": 0.059
+    },
+    "2010": {
+     "trades": 677,
+     "per_week": 13.0,
+     "win": 0.505,
+     "long": 0.672,
+     "hold_h_mean": 0.74,
+     "hold_min_median": 8.0,
+     "move_pf": 1.498,
+     "move_pf_double_cost": 1.196,
+     "avg_move_pct": 0.0307,
+     "r": 0.061
+    },
+    "2011": {
+     "trades": 594,
+     "per_week": 11.4,
+     "win": 0.492,
+     "long": 0.65,
+     "hold_h_mean": 0.8,
+     "hold_min_median": 8.0,
+     "move_pf": 2.082,
+     "move_pf_double_cost": 1.671,
+     "avg_move_pct": 0.0478,
+     "r": 0.096
+    },
+    "2012": {
+     "trades": 607,
+     "per_week": 11.7,
+     "win": 0.527,
+     "long": 0.557,
+     "hold_h_mean": 0.88,
+     "hold_min_median": 9.0,
+     "move_pf": 1.658,
+     "move_pf_double_cost": 1.413,
+     "avg_move_pct": 0.0386,
+     "r": 0.077
+    },
+    "2013": {
+     "trades": 560,
+     "per_week": 10.8,
+     "win": 0.577,
+     "long": 0.443,
+     "hold_h_mean": 0.43,
+     "hold_min_median": 5.0,
+     "move_pf": 1.648,
+     "move_pf_double_cost": 1.4,
+     "avg_move_pct": 0.0458,
+     "r": 0.092
+    },
+    "2014": {
+     "trades": 653,
+     "per_week": 12.6,
+     "win": 0.484,
+     "long": 0.469,
+     "hold_h_mean": 1.13,
+     "hold_min_median": 9.0,
+     "move_pf": 1.285,
+     "move_pf_double_cost": 1.044,
+     "avg_move_pct": 0.0197,
+     "r": 0.039
+    },
+    "2015": {
+     "trades": 634,
+     "per_week": 12.2,
+     "win": 0.489,
+     "long": 0.388,
+     "hold_h_mean": 0.4,
+     "hold_min_median": 8.5,
+     "move_pf": 1.117,
+     "move_pf_double_cost": 0.872,
+     "avg_move_pct": 0.007,
+     "r": 0.014
+    },
+    "2016": {
+     "trades": 547,
+     "per_week": 10.5,
+     "win": 0.45,
+     "long": 0.505,
+     "hold_h_mean": 0.4,
+     "hold_min_median": 8.0,
+     "move_pf": 1.017,
+     "move_pf_double_cost": 0.811,
+     "avg_move_pct": 0.0013,
+     "r": 0.003
+    },
+    "2017": {
+     "trades": 631,
+     "per_week": 12.1,
+     "win": 0.39,
+     "long": 0.629,
+     "hold_h_mean": 1.13,
+     "hold_min_median": 10.0,
+     "move_pf": 0.902,
+     "move_pf_double_cost": 0.698,
+     "avg_move_pct": -0.0069,
+     "r": -0.014
+    },
+    "2018": {
+     "trades": 598,
+     "per_week": 11.5,
+     "win": 0.381,
+     "long": 0.497,
+     "hold_h_mean": 2.29,
+     "hold_min_median": 11.0,
+     "move_pf": 1.03,
+     "move_pf_double_cost": 0.803,
+     "avg_move_pct": 0.0016,
+     "r": 0.003
+    },
+    "2019": {
+     "trades": 592,
+     "per_week": 11.4,
+     "win": 0.449,
+     "long": 0.554,
+     "hold_h_mean": 1.83,
+     "hold_min_median": 12.0,
+     "move_pf": 1.379,
+     "move_pf_double_cost": 1.116,
+     "avg_move_pct": 0.0233,
+     "r": 0.047
+    },
+    "2020": {
+     "trades": 524,
+     "per_week": 10.1,
+     "win": 0.464,
+     "long": 0.615,
+     "hold_h_mean": 0.86,
+     "hold_min_median": 9.0,
+     "move_pf": 1.191,
+     "move_pf_double_cost": 1.025,
+     "avg_move_pct": 0.0108,
+     "r": 0.022
+    },
+    "2021": {
+     "trades": 593,
+     "per_week": 11.4,
+     "win": 0.427,
+     "long": 0.536,
+     "hold_h_mean": 1.67,
+     "hold_min_median": 10.0,
+     "move_pf": 0.833,
+     "move_pf_double_cost": 0.718,
+     "avg_move_pct": -0.0136,
+     "r": -0.027
+    },
+    "2022": {
+     "trades": 599,
+     "per_week": 11.5,
+     "win": 0.432,
+     "long": 0.492,
+     "hold_h_mean": 0.84,
+     "hold_min_median": 10.0,
+     "move_pf": 0.792,
+     "move_pf_double_cost": 0.674,
+     "avg_move_pct": -0.0165,
+     "r": -0.033
+    },
+    "2023": {
+     "trades": 655,
+     "per_week": 12.6,
+     "win": 0.402,
+     "long": 0.521,
+     "hold_h_mean": 1.09,
+     "hold_min_median": 11.0,
+     "move_pf": 1.007,
+     "move_pf_double_cost": 0.86,
+     "avg_move_pct": 0.0003,
+     "r": 0.001
+    },
+    "2024": {
+     "trades": 507,
+     "per_week": 9.8,
+     "win": 0.471,
+     "long": 0.649,
+     "hold_h_mean": 1.3,
+     "hold_min_median": 12.0,
+     "move_pf": 1.348,
+     "move_pf_double_cost": 1.2,
+     "avg_move_pct": 0.0242,
+     "r": 0.048
+    }
+   }
+  }
+ },
+ "unfiltered": {
+  "live": {
+   "trades": 3554,
+   "per_week": 31.9,
+   "win": 0.518,
+   "long": 0.61,
+   "hold_h_mean": 1.06,
+   "hold_min_median": 11.0,
+   "move_pf": 1.482,
+   "move_pf_double_cost": 1.37,
+   "avg_move_pct": 0.0268,
+   "r": 0.054
+  },
+  "oos": {
+   "trades": 23651,
+   "per_week": 28.9,
+   "win": 0.428,
+   "long": 0.577,
+   "hold_h_mean": 1.33,
+   "hold_min_median": 11.0,
+   "move_pf": 1.048,
+   "move_pf_double_cost": 0.864,
+   "avg_move_pct": 0.0044,
+   "r": 0.009
+  }
+ },
+ "exit_check": {
+  "pairs": 649,
+  "our_win": 0.663,
+  "gr_win": 0.789,
+  "both_win": 0.593,
+  "gr_win_we_lose": 0.196,
+  "we_win_gr_loses": 0.069,
+  "our_avg_move": 3.191,
+  "gr_avg_move": 3.524,
+  "our_median_hold_min": 8.0
+ }
+}

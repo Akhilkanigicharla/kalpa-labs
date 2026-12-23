@@ -25,6 +25,17 @@ V17_WEIGHTS = {"Donchian H1": 0.5, "Donchian M30": 0.35, "Pullback M15": 0.25, "
 VERSIONS = {"v1.4": dict(start=START, days=REPLAY_DAYS, window="1 Nov - 10 Dec", since="11 Dec 03:21 IST", weights=None, max_x=1.5),
             "v1.7": dict(start=pd.Timestamp("2026-12-18 08:50:00"), days=None, window="1 Sep - 11 Dec", since="18 Dec 12:20 IST",
                          weights=V17_WEIGHTS, max_x=2.0)}
+#--- A500: v1.8 = v1.7 with EMT M5 off (Demo_v18_noemt_10K.set), so its yardstick is the v1.7 list without EMT M5.
+#    start: set to the server time of the v1.8 deploy when it goes on the demo (Akhil's yes); until then the daily check stays on v1.7.
+VERSIONS["v1.8"] = dict(VERSIONS["v1.7"], start=pd.Timestamp("2026-12-22 10:20:00"), since="22 Dec 1:50 PM IST",   # deploy run 51003474076, EA init 10:20:58 server
+                        exclude=("EMT M5",))
+#--- A519: v1.9 = v1.8 + the wild-gold skip (Donchian H1 and Pullback M15 skipped when D1 ATR14 / its 100-day median > 1.5),
+#    on the demo since 22 Dec 11:52 server (3:22 PM IST, deploy run 51021677093). The replay list has no ATR column, so the
+#    yardstick is v1.8's list; the skip removes few trades (v1.9 replay 4.52 vs 4.65 trades a day).
+VERSIONS["v1.9"] = dict(VERSIONS["v1.8"], start=pd.Timestamp("2026-12-22 11:52:00"), since="22 Dec 3:22 PM IST")
+#--- A562: v2.0 = v1.9 + the advisory desk rule (forecast skip / half size), on the demo since 23 Dec 13:38 server (5:08 PM IST,
+#    deploy run 51318347688). The replay list has no forecast column, so the yardstick stays v1.9's list.
+VERSIONS["v2.0"] = dict(VERSIONS["v1.9"], start=pd.Timestamp("2026-12-23 13:38:00"), since="23 Dec 5:08 PM IST")
 TS = r"(?P<t>\d{4}\.\d{2}\.\d{2} \d{2}:\d{2}:\d{2})"
 PAT = {
     "open": re.compile(TS + r".*\[MIX\s*\] (?P<s>.+?) (?P<side>BUY|SELL) (?:market|limit [\d.]+) lot=(?P<lot>[\d.]+).* ok=1"),
@@ -73,6 +84,8 @@ def report(ev: dict, replay: pd.DataFrame, now: pd.Timestamp, version: str = "v1
     closes = pd.DataFrame(ev["close"]); n = len(closes)
     r = closes.r.astype(float) if n else pd.Series(dtype=float); pnl = closes.pnl.astype(float).sum() if n else 0.0
     ml = pd.DataFrame(ev["ml"]); take = int((ml.d == "take").sum()) if len(ml) else 0; skip = int((ml.d == "skip").sum()) if len(ml) else 0
+    if v.get("exclude") and "strategy" in replay.columns:
+        replay = replay[~replay.strategy.isin(v["exclude"])]
     rp = fits_10k(replay, weights=v["weights"], max_x=v["max_x"]) if {"entry", "stop", "strategy"} <= set(replay.columns) else replay
     if not len(rp): rp = replay
     rp_n = len(rp); rp_r = float(rp.r.mean()); rp_win = float((rp.r > 0).mean())

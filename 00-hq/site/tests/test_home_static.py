@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parents[1]
-HTML = (SITE / "index.html").read_text(encoding="utf-8")
+HTML = (SITE / "botbhai" / "index.html").read_text(encoding="utf-8")
 JS = (SITE / "app.js").read_text(encoding="utf-8")
 NO_MOTION = "@media (prefers-reduced-motion:no-preference){"
 
@@ -27,7 +27,7 @@ def inside(css, i, opener):
 class Home(unittest.TestCase):
     def test_app_js_cache_bust_is_current(self):  # row 44: app.js is cached for a year, so ?v= must follow its contents
         want = hashlib.sha256((SITE / "app.js").read_bytes()).hexdigest()[:8]
-        self.assertIn(f'src="app.js?v={want}"', HTML, "stale app.js?v=: run python3 00-hq/site/tests/test_assets.py --fix")
+        self.assertIn(f'src="/app.js?v={want}"', HTML, "stale app.js?v=: run python3 00-hq/site/tests/test_assets.py --fix")
 
     def test_products_panel_is_in_the_html(self):  # UX 2 skeleton / no empty section before app.js
         panel = re.search(r'<div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-botbhai"[^>]*>(.*?)</div></div>', HTML, re.S)
@@ -113,6 +113,11 @@ class CreamPages(unittest.TestCase):
     def test_404_and_privacy_match_the_cream_home(self):  # polish 10 design system
         for name in ("404.html", "privacy.html"):
             page = (SITE / name).read_text(encoding="utf-8")
+            if name == "404.html":  # its styles live in /404.css (23 Dec 2026), so the /pinveil/* CSP can't strip them
+                self.assertIn('<link rel="stylesheet" href="/404.css">', page)
+                self.assertNotIn("<style", page)
+                self.assertNotIn("style=", page)
+                page += (SITE / "404.css").read_text(encoding="utf-8")
             self.assertRegex(page, r'<html lang="en" data-theme="light">', name)
             self.assertIn('<meta name="color-scheme" content="light">', page, name)
             self.assertIn('<meta name="theme-color" content="#FCFAF4">', page, name)

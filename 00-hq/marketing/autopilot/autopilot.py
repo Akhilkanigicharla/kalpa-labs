@@ -59,6 +59,8 @@ META = re.compile(r"brand profile|\bcta\b|please provide|\bi (?:cannot|can't|can
                   re.IGNORECASE)
 FILLER = [r"shares this tip", r"hope this helps", r"follow (?:us )?for more", r"stay tuned", r"like and share"]
 STEP_LINE = re.compile(r"^\s*(?:\d{1,2}[.)]|[-•▪✅👉])\s*\S", re.MULTILINE)
+SHIP_CONTROL = ROOT / "00-hq" / "autoship" / "control.json"  # autoship's pause switch: his /shipoff /shipon /shipgo arrive here
+SHIP_CMDS = ("/shipoff", "/shipon", "/shipgo", "/shipstatus")
 LONG_FORM = 700  # channels with room for a hook + 3 steps (Telegram, Facebook, Instagram); Bluesky/Threads stay short
 
 
@@ -109,7 +111,7 @@ HTTP = http
 
 def redact(text: str) -> str:
     for k, v in os.environ.items():
-        if v and len(v) > 12 and any(w in k for w in ("TOKEN", "SECRET", "PASSWORD", "KEY", "OAUTH")):
+        if v and len(v) > 12 and any(w in k for w in ("TOKEN", "SECRET", "PASSWORD", "KEY", "OAUTH", "WEBHOOK")):
             text = text.replace(v, "[secret]")
     return text
 
@@ -442,6 +444,43 @@ def picture(item: dict, cfg: dict) -> str | None:
         return None
 
 
+def limit_for(chans: list[str]) -> int:
+    """The length the writer aims at. Long-form channels (Telegram, Facebook, Instagram, Discord) set it; short channels
+    (Bluesky, Threads, Mastodon) get a cut version of the same approved text from formats.fit() (A544, 22 Dec 2026)."""
+    maxes = [channels()[c]["max"] for c in chans]
+    long = [m for m in maxes if m >= LONG_FORM]
+    return min(long) if long else min(maxes)
+
+
+def shape(item: dict, cfg: dict, link: str | None) -> None:
+    """Per-channel text for a draft: a channel whose limits the main text breaks gets formats.fit()'s cut version,
+    checked by the same lint at that channel's own limit; a channel no clean cut fits is left out of this post."""
+    import formats  # noqa: PLC0415  standard library only, lives next to this file
+    keep, variants, left_out = [], {}, {}
+    for c in item["channels"]:
+        lim = channels()[c]["max"]
+        v = formats.fit(c, item["text"], lim, link)
+        if v is None:
+            left_out[c] = f"no clean cut fits {c}"
+            continue
+        if v != item["text"]:
+            probs = lint(v, item["kind"], lim, link, cfg)
+            if probs:
+                left_out[c] = f"short version for {c}: {probs[0]}"
+                continue
+            variants[c] = v
+        keep.append(c)
+    item["channels"], item["variants"] = keep, variants
+    if left_out:
+        item["left_out"] = left_out
+    if not keep:
+        item["status"], item["problems"] = "rejected_by_lint", list(left_out.values())
+
+
+def text_for(item: dict, ch: str) -> str:
+    return (item.get("variants") or {}).get(ch, item["text"])
+
+
 def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
     st = state()
     verify_channel(st)
@@ -474,18 +513,21 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
                 if not post:
                     continue
                 cfg = brand_cfg(post.get("world") or "hq")
-                limit = min(channels()[c]["max"] for c in fit)
+                limit = limit_for(fit)
                 link = products()["products"][post["product"]]["link"] if post.get("kind") == "product" else None
-                probs = lint(post["text"], post.get("kind", "audience"), limit, link, cfg)
+                text = post["text"].replace("LINK_HERE", link) if link else post["text"]  # launch posts written before go-live
+                probs = lint(text, post.get("kind", "audience"), limit, link, cfg)
                 item = {"id": iid, "slot": slot["id"], "world": post.get("world"), "kind": post.get("kind", "audience"),
                         "product": post.get("product"), "gate": "legal-cleared swarm post", "topic": post["campaign"],
-                        "channels": fit, "due": due.isoformat(), "text": post["text"], "image": None, "problems": probs,
+                        "channels": fit, "due": due.isoformat(), "text": text, "image": None, "problems": probs,
                         "status": "rejected_by_lint" if probs else "draft", "tries": 1, "results": {}, "card": None,
                         "made_at": now_utc().isoformat(), "source": post["id"],
                         "legal": {"by": "legal team", "ref": post.get("legal"), "state": "clear"}}
                 st["imported"].append(post["id"])  # used once, even if lint holds it (Lens checks again, nothing reposts)
                 save(STATE, st)
-                if not probs and any(channels()[c]["image"] == "required" for c in fit):
+                if not probs:
+                    shape(item, cfg, link)
+                if item["status"] == "draft" and any(channels()[c]["image"] == "required" for c in item["channels"]):
                     item["image"] = picture(item, cfg)
                 have[iid] = item
                 made.append(item)
@@ -497,7 +539,7 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
             kind = "product" if ok and nth % slot.get("product_every", 3) == 0 else "audience"
             topics = slot["topics"] if isinstance(slot["topics"], list) else slot["topics"][world]
             topic = topics[nth % len(topics)]
-            limit = min(channels()[c]["max"] for c in chans)
+            limit = limit_for(chans)
             if kind == "product":
                 link = products()["products"][pid]["link"]
             else:
@@ -524,9 +566,11 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
                     item["problems"] = [f"legal: {notes or lstate}"]
                     board("blocked" if lstate == "blocked" else "waiting", iid,
                           f"legal review {lstate}: {notes[:200]}", to="marketing")
+            if item["status"] == "draft":
+                shape(item, cfg, link)
             if item["tries"] > 3 and item["status"] != "draft":
                 item["status"] = "dropped"
-            if item["status"] == "draft" and any(channels()[c]["image"] == "required" for c in chans):
+            if item["status"] == "draft" and any(channels()[c]["image"] == "required" for c in item["channels"]):
                 item["image"] = picture(item, cfg)
             have[iid] = item
             made.append(item)
@@ -592,8 +636,9 @@ def card_text(item: dict) -> str:
     lg = item.get("legal") or {}
     pic += ("\nLegal check: cleared by the legal team" if lg.get("ref") else
             f"\nLegal check: clear (Vidhi{', ' + lg['model'] if lg.get('model') else ''})") if lg.get("state") == "clear" else ""
+    short = "".join(f"\n{channels()[c]['name']} gets this shorter cut:\n{v}\n────────" for c, v in (item.get("variants") or {}).items())
     return (f"📣 Post for approval\nWhen: {ist(datetime.fromisoformat(item['due']))}\nWhere: {names}\n{what}{pic}\n"
-            f"────────\n{item['text']}\n────────\nNothing goes out unless you tap Post.")[:4000]
+            f"────────\n{item['text']}\n────────{short}\nNothing goes out unless you tap Post.")[:4000]
 
 
 def waiting_items() -> list[tuple[pathlib.Path, dict, dict]]:
@@ -679,6 +724,9 @@ def poll(st: dict | None = None) -> dict:
                 done["ignored"] += 1
                 continue
             parts = (cq.get("data") or "").split(":", 2)
+            if parts[0] not in ("ap", "ch", "ld"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
+                done["ignored"] += 1
+                continue
             note = "Done"
             if len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
                 ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
@@ -726,8 +774,20 @@ def poll(st: dict | None = None) -> dict:
                     st["paused"] = cmd == "/pause"
                 tg("sendMessage", chat_id=boss, text=status_text(st))
                 done["commands"].append(cmd)
+            elif cmd.split("@")[0].replace("_", "") in SHIP_CMDS:  # one bot, one reader: autoship's commands come through here
+                ship = cmd.split("@")[0].replace("_", "")
+                tg("sendMessage", chat_id=boss, text=ship_command(ship))
+                done["commands"].append(ship)
     save(STATE, st)
     return done
+
+
+def ship_command(cmd: str) -> str:
+    """Autoship (00-hq/autoship, 19 Dec 2026): /shipoff pauses automatic changes and deploys, /shipon resumes, /shipgo lets
+    the site changes waiting on main go live at the next deploy check, /shipstatus answers. Writes autoship's control.json."""
+    sys.path.insert(0, str(ROOT / "00-hq" / "autoship"))
+    import autoship  # noqa: E402  (standard library only)
+    return autoship.set_control(cmd, by="telegram", path=str(SHIP_CONTROL)) or "Unknown autoship command"
 
 
 # ---------------------------------------------------------------- publish: official APIs, brand accounts only
@@ -811,8 +871,29 @@ def post_youtube(item, st, env):
     return youtube.upload(ROOT / item["video"], body, live=True)
 
 
+def post_mastodon(item, st, env):
+    """Mastodon (A544): free, no app review; a token with write:statuses from the brand account's own server."""
+    base = env["MASTODON_BASE_URL"].rstrip("/")
+    if not re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}", base):
+        raise RuntimeError("MASTODON_BASE_URL must be the server's https address, e.g. https://mastodon.social")
+    r = HTTP("POST", f"{base}/api/v1/statuses", form={"status": item["text"], "visibility": "public", "language": "en"},
+             headers={"Authorization": f"Bearer {env['MASTODON_TOKEN']}", "Idempotency-Key": f"kalpa-{item['id']}"})
+    return {"id": r.get("id"), "url": r.get("url")}
+
+
+def post_discord(item, st, env):
+    """Discord (A544): the Kalpa Labs server's announcement channel webhook. Mentions are switched off so a post can never
+    ping @everyone or anyone else."""
+    url = env["DISCORD_WEBHOOK_URL"]
+    if not re.fullmatch(r"https://(?:discord|discordapp)\.com/api/webhooks/\d+/[\w-]+", url):
+        raise RuntimeError("DISCORD_WEBHOOK_URL is not a Discord webhook address")
+    r = HTTP("POST", url, params={"wait": "true"}, body={"content": item["text"], "allowed_mentions": {"parse": []}})
+    return {"id": r.get("id"), "url": None}
+
+
 POSTERS = {"telegram": post_telegram, "instagram": post_instagram, "facebook": post_facebook,
-           "threads": post_threads, "bluesky": post_bluesky, "youtube": post_youtube}
+           "threads": post_threads, "bluesky": post_bluesky, "youtube": post_youtube,
+           "mastodon": post_mastodon, "discord": post_discord}
 
 
 def publish(env=None) -> dict:
@@ -851,7 +932,7 @@ def publish(env=None) -> dict:
                     it["results"][ch] = {"ok": False, "error": why}
                     continue
                 try:
-                    res = POSTERS[ch](it, st, env)
+                    res = POSTERS[ch]({**it, "text": text_for(it, ch)}, st, env)
                     it["results"][ch] = {"ok": True, "at": now.isoformat(), **res}
                     report["posted"].append(f"{it['id']} -> {ch}")
                 except Exception as e:  # noqa: BLE001  one channel failing never blocks the others
@@ -1024,6 +1105,29 @@ def check_telegram(env=None) -> str:
     return "\n".join(lines)
 
 
+TERMS_URL = "https://kalpalabs.dpdns.org/terms"
+BIO_LINE = f"Terms, refunds, privacy and grievance contact: {TERMS_URL}"
+
+
+def bio(env=None) -> str:
+    """Akhil, 19 Dec 2026 ("Yes to both"): the channel description links to the terms page, where the seller details and
+    grievance officer are (E-Commerce Rules r.4: "on its platform"). Adds only that line, keeps the rest, changes nothing
+    if the link is already there or the description would pass Telegram's 255-character limit."""
+    env = os.environ if env is None else env
+    tok, chat = env.get("TELEGRAM_BOT_TOKEN"), (state().get("telegram_channel") or {}).get("id")
+    if not tok or not chat:
+        return "not changed: posting bot token or channel missing"
+    now = (tg("getChat", tok, chat_id=chat) or {}).get("description", "") or ""
+    if TERMS_URL in now:
+        return "already links to the terms page"
+    new = f"{now.rstrip()}\n{BIO_LINE}" if now.strip() else BIO_LINE
+    if len(new) > 255:
+        return f"not changed: the description would be {len(new)} characters (Telegram allows 255)"
+    tg("setChatDescription", tok, chat_id=chat, description=new)
+    after = (tg("getChat", tok, chat_id=chat) or {}).get("description", "") or ""
+    return "added the terms page link" if TERMS_URL in after else "change did not stick"
+
+
 DEAD_HOOKS = {"kalpalabs.app.n8n.cloud"}  # n8n Cloud trial ended 31 Oct 2026; nothing receives these updates
 
 
@@ -1047,7 +1151,7 @@ def unhook(env=None) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle", "check", "unhook"])
+    ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle", "check", "unhook", "bio"])
     ap.add_argument("--days", type=int, default=2)
     ap.add_argument("--offline", action="store_true", help="plan with a fixed sample text (no model calls)")
     a = ap.parse_args(argv)
@@ -1060,6 +1164,8 @@ def main(argv=None) -> int:
     elif a.cmd == "unhook":
         print(unhook())
         print(check_telegram())
+    elif a.cmd == "bio":  # one-off: link the terms page in the channel description (keeps the rest)
+        print(bio())
     elif a.cmd == "check":  # read-only: is the bot admin of the channel, and can taps be read?
         print(check_telegram())
     elif a.cmd == "ask":

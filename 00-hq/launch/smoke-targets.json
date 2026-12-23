@@ -11,7 +11,7 @@
     ]
   },
   "tab-lifeboat-site": {
-    "url": "https://akhilkanigicharla.github.io/kalpa-labs/",
+    "url": "https://kalpalabs.dpdns.org/tab-lifeboat/",
     "checks": [
       "page",
       "tap"

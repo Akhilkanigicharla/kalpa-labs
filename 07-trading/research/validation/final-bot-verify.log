@@ -1,0 +1,81 @@
+CHECK OK  v1.8 | 2016-2020 trades report 6292 recomputed 6292
+CHECK OK  v1.8 | 2016-2020 usd report 5614.0 recomputed 5614.0
+CHECK OK  v1.8 | 2016-2020 pf report 1.14 recomputed 1.14
+CHECK OK  v1.8 | 2016-2020 win report 0.254 recomputed 0.254
+CHECK OK  v1.8 | 2016-2020 max_dd report 2987.0 recomputed 2987.0
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 trades report 5211 recomputed 5211
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 usd report 3433.0 recomputed 3433.0
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 pf report 1.11 recomputed 1.11
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 win report 0.229 recomputed 0.229
+CHECK OK  v1.8 | 2021 to 21 Oct 2024 max_dd report 2090.0 recomputed 2090.0
+CHECK OK  v1.8 | Gold Reaper's live weeks trades report 1845 recomputed 1845
+CHECK OK  v1.8 | Gold Reaper's live weeks usd report 5456.0 recomputed 5456.0
+CHECK OK  v1.8 | Gold Reaper's live weeks pf report 1.33 recomputed 1.33
+CHECK OK  v1.8 | Gold Reaper's live weeks win report 0.272 recomputed 0.272
+CHECK OK  v1.8 | Gold Reaper's live weeks max_dd report 2770.0 recomputed 2770.0
+CHECK OK  v1.8 | 2016 on trades report 13348 recomputed 13348
+CHECK OK  v1.8 | 2016 on usd report 14504.0 recomputed 14504.0
+CHECK OK  v1.8 | 2016 on pf report 1.17 recomputed 1.17
+CHECK OK  v1.8 | 2016 on win report 0.247 recomputed 0.247
+CHECK OK  v1.8 | 2016 on max_dd report 2987.0 recomputed 2987.0
+CHECK OK  Gold Reaper rebuild | 2016-2020 trades report 2937 recomputed 2937
+CHECK OK  Gold Reaper rebuild | 2016-2020 usd report 659.0 recomputed 659.0
+CHECK OK  Gold Reaper rebuild | 2016-2020 pf report 1.07 recomputed 1.07
+CHECK OK  Gold Reaper rebuild | 2016-2020 win report 0.418 recomputed 0.418
+CHECK OK  Gold Reaper rebuild | 2016-2020 max_dd report 654.0 recomputed 654.0
+CHECK OK  Gold Reaper rebuild | 2021 to 21 Oct 2024 trades report 2337 recomputed 2337
+CHECK OK  Gold Reaper rebuild | 2021 to 21 Oct 2024 usd report -208.0 recomputed -208.0
+CHECK OK  Gold Reaper rebuild | 2021 to 21 Oct 2024 pf report 0.98 recomputed 0.98
+CHECK OK  Gold Reaper rebuild | 2021 to 21 Oct 2024 win report 0.429 recomputed 0.429
+CHECK OK  Gold Reaper rebuild | 2021 to 21 Oct 2024 max_dd report 1292.0 recomputed 1292.0
+CHECK OK  Gold Reaper rebuild | Gold Reaper's live weeks trades report 963 recomputed 963
+CHECK OK  Gold Reaper rebuild | Gold Reaper's live weeks usd report 2139.0 recomputed 2139.0
+CHECK OK  Gold Reaper rebuild | Gold Reaper's live weeks pf report 2.03 recomputed 2.03
+CHECK OK  Gold Reaper rebuild | Gold Reaper's live weeks win report 0.589 recomputed 0.589
+CHECK OK  Gold Reaper rebuild | Gold Reaper's live weeks max_dd report 275.0 recomputed 275.0
+CHECK OK  Gold Reaper rebuild | 2016 on trades report 6237 recomputed 6237
+CHECK OK  Gold Reaper rebuild | 2016 on usd report 2590.0 recomputed 2590.0
+CHECK OK  Gold Reaper rebuild | 2016 on pf report 1.13 recomputed 1.13
+CHECK OK  Gold Reaper rebuild | 2016 on win report 0.449 recomputed 0.449
+CHECK OK  Gold Reaper rebuild | 2016 on max_dd report 1292.0 recomputed 1292.0
+CHECK OK  v1.8 + rebuild (0.5) | 2016-2020 trades report 9215 recomputed 9215
+CHECK OK  v1.8 + rebuild (0.5) | 2016-2020 usd report 5940.0 recomputed 5940.0
+CHECK OK  v1.8 + rebuild (0.5) | 2016-2020 pf report 1.14 recomputed 1.14
+CHECK OK  v1.8 + rebuild (0.5) | 2016-2020 win report 0.306 recomputed 0.306
+CHECK OK  v1.8 + rebuild (0.5) | 2016-2020 max_dd report 3006.0 recomputed 3006.0
+CHECK OK  v1.8 + rebuild (0.5) | 2021 to 21 Oct 2024 trades report 7567 recomputed 7567
+CHECK OK  v1.8 + rebuild (0.5) | 2021 to 21 Oct 2024 usd report 3331.0 recomputed 3331.0
+CHECK OK  v1.8 + rebuild (0.5) | 2021 to 21 Oct 2024 pf report 1.1 recomputed 1.1
+CHECK OK  v1.8 + rebuild (0.5) | 2021 to 21 Oct 2024 win report 0.291 recomputed 0.291
+CHECK OK  v1.8 + rebuild (0.5) | 2021 to 21 Oct 2024 max_dd report 2193.0 recomputed 2193.0
+CHECK OK  v1.8 + rebuild (0.5) | Gold Reaper's live weeks trades report 2753 recomputed 2753
+CHECK OK  v1.8 + rebuild (0.5) | Gold Reaper's live weeks usd report 7408.0 recomputed 7408.0
+CHECK OK  v1.8 + rebuild (0.5) | Gold Reaper's live weeks pf report 1.41 recomputed 1.41
+CHECK OK  v1.8 + rebuild (0.5) | Gold Reaper's live weeks win report 0.378 recomputed 0.378
+CHECK OK  v1.8 + rebuild (0.5) | Gold Reaper's live weeks max_dd report 2606.0 recomputed 2606.0
+CHECK OK  v1.8 + rebuild (0.5) | 2016 on trades report 19535 recomputed 19535
+CHECK OK  v1.8 + rebuild (0.5) | 2016 on usd report 16679.0 recomputed 16679.0
+CHECK OK  v1.8 + rebuild (0.5) | 2016 on pf report 1.18 recomputed 1.18
+CHECK OK  v1.8 + rebuild (0.5) | 2016 on win report 0.31 recomputed 0.31
+CHECK OK  v1.8 + rebuild (0.5) | 2016 on max_dd report 3006.0 recomputed 3006.0
+CHECK OK  v1.8 + rebuild (1.0) | 2016-2020 trades report 8981 recomputed 8981
+CHECK OK  v1.8 + rebuild (1.0) | 2016-2020 usd report 6503.0 recomputed 6503.0
+CHECK OK  v1.8 + rebuild (1.0) | 2016-2020 pf report 1.14 recomputed 1.14
+CHECK OK  v1.8 + rebuild (1.0) | 2016-2020 win report 0.304 recomputed 0.304
+CHECK OK  v1.8 + rebuild (1.0) | 2016-2020 max_dd report 2879.0 recomputed 2879.0
+CHECK OK  v1.8 + rebuild (1.0) | 2021 to 21 Oct 2024 trades report 7332 recomputed 7332
+CHECK OK  v1.8 + rebuild (1.0) | 2021 to 21 Oct 2024 usd report 3116.0 recomputed 3116.0
+CHECK OK  v1.8 + rebuild (1.0) | 2021 to 21 Oct 2024 pf report 1.08 recomputed 1.08
+CHECK OK  v1.8 + rebuild (1.0) | 2021 to 21 Oct 2024 win report 0.287 recomputed 0.287
+CHECK OK  v1.8 + rebuild (1.0) | 2021 to 21 Oct 2024 max_dd report 2387.0 recomputed 2387.0
+CHECK OK  v1.8 + rebuild (1.0) | Gold Reaper's live weeks trades report 2720 recomputed 2720
+CHECK OK  v1.8 + rebuild (1.0) | Gold Reaper's live weeks usd report 7568.0 recomputed 7568.0
+CHECK OK  v1.8 + rebuild (1.0) | Gold Reaper's live weeks pf report 1.42 recomputed 1.42
+CHECK OK  v1.8 + rebuild (1.0) | Gold Reaper's live weeks win report 0.376 recomputed 0.376
+CHECK OK  v1.8 + rebuild (1.0) | Gold Reaper's live weeks max_dd report 2606.0 recomputed 2606.0
+CHECK OK  v1.8 + rebuild (1.0) | 2016 on trades report 19033 recomputed 19033
+CHECK OK  v1.8 + rebuild (1.0) | 2016 on usd report 17187.0 recomputed 17187.0
+CHECK OK  v1.8 + rebuild (1.0) | 2016 on pf report 1.17 recomputed 1.17
+CHECK OK  v1.8 + rebuild (1.0) | 2016 on win report 0.308 recomputed 0.308
+CHECK OK  v1.8 + rebuild (1.0) | 2016 on max_dd report 2879.0 recomputed 2879.0
+VERIFY PASS

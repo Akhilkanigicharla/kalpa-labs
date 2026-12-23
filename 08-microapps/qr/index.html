@@ -27,6 +27,7 @@
 <script src="tap.js" defer></script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="bar">
   <div class="bar-in">
     <a class="brand" href="./"><img src="icon.svg" alt="" width="32" height="32"><span>Kalpa QR</span></a>
@@ -41,13 +42,13 @@
   </div>
 </header>
 
-<main>
+<main id="main">
   <section class="intro">
     <h1 data-t="tagline">Free QR codes that never expire</h1>
     <p class="lead" data-t="lead">Made on your phone. No account, no trial, nothing sent to us.</p>
   </section>
 
-  <form class="card maker" id="form" novalidate>
+  <form class="card maker" id="form" novalidate data-local-only>
     <h2 class="label" data-t="ask"></h2>
     <div class="kinds" role="group" aria-label="QR type">
       <button type="button" class="kind" data-kind="url"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><span data-t="kUrl"></span></button>
@@ -133,9 +134,12 @@
 <footer class="foot">
   <nav class="foot-links" aria-label="Footer">
     <a href="privacy" data-t="privacy"></a>
+    <a href="https://kalpalabs.dpdns.org/terms">Terms</a>
+    <a href="https://kalpalabs.dpdns.org/refunds">Refunds</a>
+    <a href="https://kalpalabs.dpdns.org/cookies">Cookies</a>
     <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>
   </nav>
-  <p>Kalpa Labs, Hyderabad</p>
+  <p>© 2026 Kalpa Labs, Hyderabad</p>
 </footer>
 <script src="vendor/qrcode.js"></script>
 <script src="src/payload.js"></script>

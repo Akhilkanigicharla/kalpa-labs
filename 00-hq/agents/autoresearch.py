@@ -225,6 +225,58 @@ def propose_line(tasks: list[dict], agent: str, existing: list[str]) -> str:
     return GENERIC if GENERIC not in existing else ""
 
 
+REFLECT = ("You improve one AI agent's working rules. Below are the checker's fix notes on its recent drafts and the agent's "
+           "role skill. Write ONE new rule, at most 30 words, that would have prevented most of these fixes next time. It must "
+           "add care, never remove or soften a rule, approval or check; no links, no scores, no words like PASS or skip. "
+           "Answer with the rule only.")
+
+
+def propose_reflect(tasks: list[dict], agent: str, existing: list[str], env: dict | None = None, post=None) -> str:
+    """A529 reflection (Akhil 22 Dec 2026: agents that "auto update themselves based on tasks", atlas-gic reel of 11 Nov):
+    a free model reads the agent's own recent fix notes and writes the one line to try. The line still passes check_line()
+    (no weakening, no links, no gaming the checker) and the 5-attempt keep/revert test. No key or no good line = the
+    fixed THEMES below."""
+    notes = [t.get("vigil_notes", "") for t in tasks if t.get("owner") == agent and t.get("vigil_notes")][-6:]
+    fallback = propose_line(tasks, agent, existing)
+    if not notes or env is None:
+        return fallback
+    try:
+        import runner as R  # lazy: runner imports this module
+        kind = next((R.task_kind(t) for t in reversed(tasks) if t.get("owner") == agent), "review")
+        msg = [{"role": "system", "content": REFLECT},
+               {"role": "user", "content": "FIX NOTES:\n" + "\n---\n".join(n[:600] for n in notes)
+                + f"\n\nROLE SKILL:\n{R.skill_core(kind)}\n\nRULES ALREADY ADDED:\n" + "\n".join(existing or ["none"])}]
+        text, _ = R.call(R.ROUTES["extract"], msg, env, post or R.http_post)
+    except Exception as e:  # never stop the cycle on a model problem
+        print(f"reflect skipped: {type(e).__name__}", file=sys.stderr)
+        return fallback
+    line = re.sub(r"\s+", " ", (text or "").strip().strip('"').splitlines()[0] if text else "").strip()
+    return line if line and not check_line(line, existing) else fallback
+
+
+def gaps_and_retirees(led: dict, tasks: list[dict], at: datetime) -> list[str]:
+    """atlas-gic's two other moves, report-only here (a new agent or a retired one is Akhil's call):
+    - knowledge gap: one world asked "the same fix twice" (brief or repo facts missing) 3+ times in 5 days → propose a specialist;
+    - extinction: an agent held at the floor weight (0.3) for 20+ days → propose retiring or re-briefing it."""
+    out, since = [], at - timedelta(days=5)
+    by_world: dict[str, list[str]] = {}
+    for t in tasks:
+        if "same fix asked twice" in (t.get("last_error") or "") and t.get("updated") and parse(t["updated"]) >= since:
+            by_world.setdefault(t.get("world", "hq"), []).append(t["id"])
+    for w, ids in sorted(by_world.items()):
+        if len(ids) >= 3:
+            out.append(log(led, at, "gap", world=w, tasks=ids[:6], proposal="a specialist or a fuller brief for this kind of task"))
+    floor = led.setdefault("floor_since", {})
+    for a, wt in led.get("weights", {}).items():
+        if wt <= W_MIN + 1e-9:
+            floor.setdefault(a, iso(at))
+            if at - parse(floor[a]) >= timedelta(days=20):
+                out.append(log(led, at, "retire_candidate", agent=a, since=floor[a]))
+        else:
+            floor.pop(a, None)
+    return out
+
+
 def choose_worst(scores: dict, led: dict, at: datetime, min_attempts: int, cooldown_days: int):
     busy, recent = set(), set()
     for e in led["experiments"]:
@@ -272,7 +324,7 @@ def evaluate(led: dict, tasks: list[dict], at: datetime, eval_runs: int, stale_d
     return msgs
 
 
-def run_cycle(led: dict, tasks: list[dict], at: datetime, *, propose: str | None = None, **cfg) -> list[str]:
+def run_cycle(led: dict, tasks: list[dict], at: datetime, *, propose: str | None = None, env: dict | None = None, **cfg) -> list[str]:
     c = {**DEFAULTS, **cfg}
     scores = score_agents(tasks, c["last_n"])
     msgs = [f"scores (last {c['last_n']} attempts): " + (", ".join(
@@ -287,11 +339,12 @@ def run_cycle(led: dict, tasks: list[dict], at: datetime, *, propose: str | None
     else:
         msgs.append(f"weights: already updated today ({day})")
     msgs += evaluate(led, tasks, at, c["eval_runs"], c["stale_days"])
+    msgs += gaps_and_retirees(led, tasks, at)
     worst = choose_worst(scores, led, at, c["min_attempts"], c["cooldown_days"])
     if not worst:
         msgs.append(f"no new experiment: no agent with >= {c['min_attempts']} attempts, below 100%, free and out of cooldown")
         return msgs
-    line = propose if propose is not None else propose_line(tasks, worst, overlay(led, worst))
+    line = propose if propose is not None else propose_reflect(tasks, worst, overlay(led, worst), env)
     if not line:
         msgs.append(log(led, at, "refused", agent=worst, why="no new line to propose"))
         return msgs
@@ -305,13 +358,14 @@ def main(argv=None) -> int:
     g.add_argument("--dry-run", action="store_true", help="print what would happen, save nothing (default)")
     g.add_argument("--write", action="store_true", help="run the cycle and save the ledger")
     ap.add_argument("--propose", help="the one line to try on the worst agent (else picked from Vigil notes)")
+    ap.add_argument("--reflect", action="store_true", help="A529: a free model proposes the line from the agent's own fix notes")
     ap.add_argument("--root", default=ROOT)
     ap.add_argument("--ledger", default=LEDGER)
     for k, v in DEFAULTS.items():
         ap.add_argument("--" + k.replace("_", "-"), type=int, default=v)
     a = ap.parse_args(argv)
     led = load_ledger(a.ledger)
-    msgs = run_cycle(led, load_tasks(a.root), now_utc(), propose=a.propose,
+    msgs = run_cycle(led, load_tasks(a.root), now_utc(), propose=a.propose, env=dict(os.environ) if a.reflect else None,
                      **{k: getattr(a, k) for k in DEFAULTS})
     print(("DRY RUN (nothing saved)" if not a.write else f"WRITE -> {os.path.relpath(a.ledger, a.root)}"))
     for m in msgs:

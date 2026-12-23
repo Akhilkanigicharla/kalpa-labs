@@ -98,3 +98,11 @@ section[id] { scroll-margin-top: 64px; }
 @media (prefers-reduced-motion: no-preference) { .ask-box[open] { animation: rise var(--dur-2) var(--ease-in); } }
 .row .danger { color: var(--bad); }
 #key-in { font: 500 13px var(--f-mono); font-variant-numeric: slashed-zero; letter-spacing: .02em; }   /* a pasted key is easy to check (0 vs O, l vs 1) */
+/* 23 Dec 2026, slop check (Impeccable nested-cards): no boxes inside the settings cards. Rows inside a card sit on a
+   hairline instead; the starter pack colour moves from a coloured side bar to a dot before the name. */
+.card li.empty, .card #sessions li, #sessions li { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+.card .pack { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0; }
+.card .pack > b::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--pack, var(--muted)); }
+.pack-orange { --pack: #fa903e; } .pack-blue { --pack: #1a73e8; } .pack-green { --pack: #188038; } .pack-red { --pack: #d93025; } .pack-purple { --pack: #a142f4; } .pack-cyan { --pack: #007b83; }
+.card .price { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 16px 0 0; }
+.card .price.best { background: none; box-shadow: none; border-top: 2px solid var(--accent); }

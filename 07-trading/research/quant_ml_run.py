@@ -33,6 +33,7 @@ import meta_brain as MB  # noqa: E402
 import new_families as N  # noqa: E402
 import quant_brain_v2 as QB  # noqa: E402
 import quant_ml_final as QF  # noqa: E402
+import quant_ml_mistakes as QM  # noqa: E402
 import quant_ml_parts as P  # noqa: E402
 import stack_hours_v17 as S  # noqa: E402
 import topdown_features as TDF  # noqa: E402
@@ -41,7 +42,7 @@ from of_features import of_features  # noqa: E402
 
 REAL = dict(extra=0.15, swap_long=12.60, swap_short=4.60)          # demo broker's logged figures + $0.20 slippage
 NOT_X = set(MB.COLS) | {"y", "r_stress", "usd", "lot", "skip", "mult"}
-N_TRIALS = 128                                                       # every trial in research/trials.csv up to this run
+N_TRIALS = 134                                                       # every trial in research/trials.csv up to this run
 
 
 def build_v20(m):
@@ -72,7 +73,7 @@ def inputs(m, v, macro_csv, cot_csv):
         cf = WP.cot_frame(cot_csv) if cot_csv else None
     except Exception as x:  # noqa: BLE001
         print("COT not used:", x, flush=True); cf = None
-    t = P.cot(t, cf); t = P.calendar(t, events(m))
+    t = P.cot(t, cf); t = P.calendar(t, events(m)); t = P.levels(m, t); t = QM.memory(t)
     X = [c for c in t.columns if c not in NOT_X and pd.api.types.is_numeric_dtype(t[c])]
     return t, X
 
@@ -111,6 +112,7 @@ def walk_forward(t, X):
             if k == "lgbm":
                 g = pd.Series(md.booster_.feature_importance("gain"), index=X); imp.append(g / g.sum())
         print("FOLD", qs.date(), len(fit), len(te), flush=True)
+    er, erq = expected_r(t, X)
     p["ensemble"] = np.nanmean(np.vstack([p[k] for k in mk]), axis=0)
     th["ensemble"] = np.nanmean(np.stack([th[k] for k in mk]), axis=0)
     vm = P.vol_mult(atr, vref)
@@ -122,7 +124,32 @@ def walk_forward(t, X):
         if k in ("lgbm", "ensemble"):
             mult[f"{k} kelly x vol"] = km * vm
     mult["vol target (no ML)"] = vm
+    for k in er:
+        ok = ~np.isnan(er[k]); q20, med = erq[k][:, 0], erq[k][:, 1]
+        mult[f"{k} filter"] = np.where(ok & (er[k] < q20), 0.0, 1.0)
+        mult[f"{k} size"] = np.where(ok, np.where(er[k] > 0, np.clip(er[k] / np.where(med > 0, med, np.nan), 0.0, 1.5), 0.0), 1.0)
+        mult[f"{k} size"] = np.nan_to_num(mult[f"{k} size"], nan=1.0)
     return p, mult, imp
+
+
+def expected_r(t, X):
+    """Wave 2: learn the trade's R itself (a 3-to-1 winner is worth three 1R losers), not just win or lose.
+    lgbm_er: LightGBM regression on R after stress costs (Huber loss, winners clipped at 8R);
+    lgbm_wt: LightGBM win/lose classifier weighted by |R|, turned into an expected R with the training payoff."""
+    import lightgbm as lgb
+    y = np.clip(t.r_stress.values, -1.5, 8.0); A = t[X].values.astype(float); out = {k: np.full(len(t), np.nan) for k in ("lgbm_er", "lgbm_wt")}
+    q = {k: np.full((len(t), 2), np.nan) for k in out}
+    kw = dict(n_estimators=300, learning_rate=0.03, num_leaves=15, min_child_samples=120, subsample=0.8, subsample_freq=1,
+              colsample_bytree=0.6, reg_lambda=5.0, random_state=0, deterministic=True, force_row_wise=True, verbose=-1)
+    for qs, tr, te in P.folds(t.t_in.values, t.t_out.values):
+        cut = int(len(tr) * 0.8); fit, cal = tr[:cut], tr[cut:]
+        rg = lgb.LGBMRegressor(objective="huber", alpha=1.5, **kw).fit(A[fit], y[fit])
+        pc = rg.predict(A[cal]); out["lgbm_er"][te] = rg.predict(A[te]); q["lgbm_er"][te] = [np.quantile(pc, 0.2), np.median(pc)]
+        yb = (y[fit] > 0).astype(int); cl = lgb.LGBMClassifier(**kw).fit(A[fit], yb, sample_weight=np.abs(y[fit]) + 0.05)
+        aw = y[fit][y[fit] > 0].mean(); al = -y[fit][y[fit] <= 0].mean()
+        f = lambda Z: cl.predict_proba(Z)[:, 1] * aw - (1 - cl.predict_proba(Z)[:, 1]) * al  # noqa: E731
+        pc = f(A[cal]); out["lgbm_wt"][te] = f(A[te]); q["lgbm_wt"][te] = [np.quantile(pc, 0.2), np.median(pc)]
+    return out, q
 
 
 def run_money(t, mult=None):
@@ -170,6 +197,8 @@ def main(path, out_dir, macro_csv=None, cot_csv=None):
         I = pd.concat(imp, axis=1); res["importance_top20"] = I.mean(axis=1).sort_values(ascending=False).head(20).round(4).to_dict()
         rk = I.rank(); res["importance_stability_spearman"] = round(float(np.nanmean([rk.iloc[:, i].corr(rk.iloc[:, i + 1], method="spearman")
                                                                                        for i in range(rk.shape[1] - 1)])), 3)
+    mk = QM.mistakes(t)
+    res["mistakes"] = mk.to_dict("records"); (out / "mistakes-journal.md").write_text(QM.journal(mk, str(pd.Timestamp.now(tz="UTC").date())))
     (out / "quant-ml-2026-12-23.json").write_text(json.dumps(res, indent=1, default=str))
     print("PASSED", [k for k, b in res["bots"].items() if b.get("pass")], flush=True)
     return 0

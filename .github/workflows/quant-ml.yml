@@ -4,12 +4,15 @@
 name: Gold quant ML round
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 6"   # weekly retrain + mistakes journal (Saturday 8:30 AM IST); promotion to the bot only on Akhil's yes
   push:
     branches: [research/topdown-brain]
     paths:
       - 07-trading/research/quant_ml_run.py
       - 07-trading/research/quant_ml_parts.py
       - 07-trading/research/of_features.py
+      - 07-trading/research/quant_ml_mistakes.py
       - .github/workflows/quant-ml.yml
 permissions:
   contents: write
@@ -72,6 +75,7 @@ jobs:
         if: always()
         run: |
           if [ -f /tmp/out/quant-ml-2026-12-23.json ]; then cp /tmp/out/quant-ml-2026-12-23.json reports/; git add -f reports/quant-ml-2026-12-23.json; fi
+          if [ -f /tmp/out/mistakes-journal.md ]; then cp /tmp/out/mistakes-journal.md research/; git add -f research/mistakes-journal.md; fi
           if [ -f /tmp/out/quant-ml-run.log ]; then cp /tmp/out/quant-ml-run.log research/validation/; git add -f research/validation/quant-ml-run.log; fi
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git diff --cached --quiet || git commit -m "b7: A564 quant ML results (workflow run ${GITHUB_RUN_ID})"

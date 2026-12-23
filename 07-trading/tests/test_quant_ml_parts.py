@@ -46,3 +46,22 @@ def test_hmm_filter_uses_past_only():
     x = np.r_[np.zeros(50), np.ones(50) * 3]; st = np.array([0.5, 0.5]); tr = np.array([[0.95, 0.05], [0.05, 0.95]])
     a = P.hmm_filter(x, st, tr, np.array([0.0, 0.0]), np.array([0.5, 3.0])); b = P.hmm_filter(x[:50], st, tr, np.array([0.0, 0.0]), np.array([0.5, 3.0]))
     assert np.allclose(a[:50], b)
+
+
+def test_levels_no_lookahead():
+    m = _minutes(); t = _trades(m); a = P.levels(m, t)
+    cut = t.t_in.iloc[20]; m2 = m.copy(); m2.loc[m2.index >= cut, ["open", "high", "low", "close"]] *= 1.5
+    b = P.levels(m2, t); early = t.t_in < cut
+    cols = ["asia_pos", "asia_break", "lon_orb", "round10_ahead", "round50_ahead"]
+    pd.testing.assert_frame_equal(a.loc[early, cols].reset_index(drop=True), b.loc[early, cols].reset_index(drop=True))
+
+
+def test_memory_uses_closed_trades_only():
+    import quant_ml_mistakes as QM
+    ti = pd.date_range("2020-01-01", periods=40, freq="1D"); t = pd.DataFrame(dict(t_in=ti, t_out=ti + pd.Timedelta(hours=36), name="A",
+                                                                                    side=1, r_stress=np.r_[np.ones(20), -np.ones(20)]))
+    a = QM.memory(t); t2 = t.copy(); t2.loc[30:, "r_stress"] = 50.0; b = QM.memory(t2)
+    assert np.allclose(a.mem_setup_r20.values[:31], b.mem_setup_r20.values[:31], equal_nan=True)   # trade 30 can't see itself or later
+    assert np.isnan(a.mem_setup_r20.values[0]) and a.mem_setup_r20.values[10] == 1.0
+    mk = QM.mistakes(t.assign(t_in=t.t_in + pd.DateOffset(years=0)).assign(t_in=pd.date_range("2018-01-01", periods=40, freq="1D")))
+    assert {"lens", "value", "r_sum"} <= set(mk.columns)

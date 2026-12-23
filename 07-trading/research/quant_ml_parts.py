@@ -135,3 +135,32 @@ def vol_mult(atr_pct: np.ndarray, ref: float, lo: float = 0.5, hi: float = 1.5) 
     x = np.where(np.isfinite(atr_pct) & (atr_pct > 0), ref / np.where(atr_pct > 0, atr_pct, 1.0), 1.0)
     x = np.clip(x, lo, hi)
     return np.where(np.isfinite(x), x, 1.0)
+
+
+def levels(m: pd.DataFrame, t: pd.DataFrame) -> pd.DataFrame:
+    """What seasoned gold traders watch (A564 wave 2): the Asian range (server 01:00-09:00) and whether price has broken
+    it with or against the trade, the London opening range (first 30 minutes from 09:00 server) break, the week's and
+    month's opening price, the nearest $10 and $50 round number, hours to the London PM fix (15:00 London ~ 17:00 server),
+    the month of the year, and the 60-day gold/dollar-proxy correlation is left to the macro block. Signed for the trade,
+    in M15 ATRs, from data before the entry minute only."""
+    t = t.copy(); ti = pd.DatetimeIndex(t.t_in); s = np.where(t.side.values.astype(float) > 0, 1.0, -1.0); e = t.entry.values.astype(float)
+    b15 = bars(m, "15min"); a15 = atr(b15); k = last_closed(b15, ti); a = np.where(k >= 0, a15[np.maximum(k, 0)], np.nan); a = np.where(a > 0, a, np.nan)
+    day = m.index.normalize(); hr = m.index.hour + m.index.minute / 60.0
+    asia = m[(hr >= 1) & (hr < 9)]; ah = asia.high.groupby(asia.index.normalize()).max(); al = asia.low.groupby(asia.index.normalize()).min()
+    lo_ = m[(hr >= 9) & (hr < 9.5)]; oh = lo_.high.groupby(lo_.index.normalize()).max(); ol = lo_.low.groupby(lo_.index.normalize()).min()
+    d0 = ti.normalize(); h_in = ti.hour + ti.minute / 60.0
+    AH, AL = ah.reindex(d0).values, al.reindex(d0).values; ok_a = h_in >= 9
+    t["asia_pos"] = np.where(ok_a, s * (e - (AH + AL) / 2) / a, np.nan)
+    t["asia_break"] = np.where(ok_a, np.where(e > AH, 1.0, np.where(e < AL, -1.0, 0.0)) * s, 0.0)
+    OH, OL = oh.reindex(d0).values, ol.reindex(d0).values; ok_o = h_in >= 9.5
+    t["lon_orb"] = np.where(ok_o, np.where(e > OH, 1.0, np.where(e < OL, -1.0, 0.0)) * s, 0.0)
+    wk = m.open.groupby(m.index.to_period("W")).first(); mo = m.open.groupby(m.index.to_period("M")).first()
+    t["week_open_dist"] = s * (e - wk.reindex(ti.to_period("W")).values) / a
+    t["month_open_dist"] = s * (e - mo.reindex(ti.to_period("M")).values) / a
+    for st in (10, 50):
+        nxt = np.where(s > 0, np.ceil(e / st) * st - e, e - np.floor(e / st) * st)          # room to the next round level ahead
+        t[f"round{st}_ahead"] = nxt / a
+    t["h_to_pm_fix"] = (17.0 - h_in) % 24
+    t["moy_sin"] = np.sin(2 * np.pi * ti.month / 12); t["moy_cos"] = np.cos(2 * np.pi * ti.month / 12)
+    del day
+    return t

@@ -119,6 +119,21 @@
      "file": "deals-poster.yml",
      "max_hours": 30,
      "level": "warn"
+    },
+    {
+     "type": "output",
+     "label": "deals channel posts",
+     "file": "05-deals/site/src/bot/state.json",
+     "list": "posted",
+     "field": "at",
+     "max_hours": 30,
+     "level": "warn",
+     "active_ist": "09:30-23:30",
+     "backup": {
+      "workflow": "deals-poster.yml",
+      "replaces": "a deals pass GitHub's late clock missed",
+      "cooldown_hours": 3
+     }
     }
    ]
   },

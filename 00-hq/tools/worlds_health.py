@@ -10,6 +10,8 @@ Checks come from 00-hq/status/health-checks.json, one block per world:
   timer     the Oracle timer started `file` (event workflow_dispatch) within max_hours
   provider  a free model provider still accepts our key (lists models / reads key info: no tokens spent)
   extra     a result handed in by the workflow (WORLDS_EXTRA, JSON), e.g. the gold bot over read-only SSH
+  output    the job really produced something: the newest `field` time in the `list` of a repo JSON `file` is within
+            max_hours (23 Dec 2026: the deals poster ran green for 5 days while posting nothing; a green run is not output)
 A world is DOWN if a `down` check fails, WARN if a `warn` check fails, else OK; `info` checks never alert.
 A check with "active_ist": "HH:MM-HH:MM" only counts inside that IST window (no night alarms for daytime jobs).
 
@@ -96,6 +98,23 @@ def check_timer(c, runs, now):
         return "has not started any run (GitHub cron is the only clock now)"
     h = (now - parse_ts(started[0]["created_at"])).total_seconds() / 3600
     return f"last start {ago(h)}" if h > c["max_hours"] else None
+
+
+def check_output(c, now, root=ROOT):
+    """The newest c["field"] timestamp in the list c["list"] of the JSON file c["file"] (repo path) is within max_hours."""
+    path = os.path.normpath(os.path.join(root, c["file"]))
+    if not path.startswith(os.path.normpath(root) + os.sep):
+        return "file is outside the repo"
+    try:
+        rows = json.load(open(path, encoding="utf-8")).get(c["list"]) or []
+    except (OSError, ValueError):
+        return "could not read its record"
+    times = [t for t in (parse_ts(str(r.get(c["field"], ""))) for r in rows if isinstance(r, dict)) if t]
+    if not times:
+        return "nothing recorded yet"
+    newest = max(t if t.tzinfo else t.replace(tzinfo=IST) for t in times)
+    h = (now - newest).total_seconds() / 3600
+    return f"last one {ago(h)} (job runs green but produced nothing)" if h > c["max_hours"] else None
 
 
 PROVIDERS = {  # url, env key, header builder. Listing models or reading key info costs no tokens.
@@ -216,6 +235,8 @@ def run_checks(cfg, now, env, extra, runs_for, get=http):
                     p = check_provider(c, env, get)
                 elif t == "extra":
                     p = check_extra(c, extra)
+                elif t == "output":
+                    p = check_output(c, now)
                 else:
                     p = f"unknown check type {t}"
             except Exception as e:  # one broken check never hides the others

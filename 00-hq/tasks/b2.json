@@ -586,6 +586,18 @@
    "08-microapps/README.md"
   ],
   "created": "2026-12-23T00:00:00Z",
-  "from": "ceo-autopilot"
+  "from": "ceo-autopilot",
+  "updated": "2026-12-23T03:52:17Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n* Remove invented technical specs (JPEG/PNG, 5 MB, 1080x720) not in repo files; mark as UNVERIFIED or remove.\n* Do not claim \"meets official submission standards\" without verification; this is an unverified fact.\n* Add \"opens soon\" and early list offer since payment is not live (per COMPANY FACTS).\n* Include the decided price (₹99, 30-day unlock) as \"opens soon\" info, not as a live purchase option.\n* Ensure language is plain short English; current draft is acceptable but lacks required \"opens soon\" framing."
  }
 ]

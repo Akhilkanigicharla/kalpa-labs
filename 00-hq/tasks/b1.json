@@ -2158,7 +2158,7 @@
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-23T08:13:09Z",
+  "updated": "2026-12-23T08:23:37Z",
   "kind": "copy",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
@@ -2183,6 +2183,8 @@
    "01-botbhai/docs/OFFER.md"
   ],
   "created": "2026-12-23T00:00:00Z",
-  "from": "ceo-autopilot"
+  "from": "ceo-autopilot",
+  "updated": "2026-12-23T08:24:56Z",
+  "last_error": "vigil unavailable"
  }
 ]

@@ -380,6 +380,463 @@
     ]
    },
    "started": "2026-12-23T08:43:43Z"
+  },
+  {
+   "id": "AR006",
+   "agent": "Probe",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Label all claims not directly found in the provided repository as UNVERIFIED, and format the entire response strictly in plain text using only simple sentences without markdown tables, headings, or bullet points."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "R-hq-security-20261217": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T08:53:51Z"
+  },
+  {
+   "id": "AR007",
+   "agent": "Chitti",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Count output lines before finalizing to guarantee exact line counts, complete all sentences, and strictly verify all facts against provided files without truncation."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "K003": [
+     3,
+     false
+    ],
+    "K025": [
+     0,
+     true
+    ],
+    "K077": [
+     3,
+     false
+    ],
+    "K086": [
+     4,
+     false
+    ],
+    "K088": [
+     3,
+     true
+    ]
+   },
+   "started": "2026-12-23T09:11:00Z"
+  },
+  {
+   "id": "AR008",
+   "agent": "Guard",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly verify every claim against the provided source files before writing, never inventing missing headers, tests, or risks not explicitly present in the text."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-b1-security-20261221": [
+     1,
+     false
+    ],
+    "R-b2-security-20261208": [
+     0,
+     false
+    ],
+    "R-b2-security-20261222": [
+     0,
+     false
+    ],
+    "R-b2-rules-watch-20261223": [
+     2,
+     true
+    ],
+    "R-b3-security-20261209": [
+     2,
+     false
+    ],
+    "R-b3-security-20261223": [
+     1,
+     false
+    ],
+    "R-b4-security-20261210": [
+     2,
+     true
+    ],
+    "R-b4-security-20261217": [
+     3,
+     false
+    ],
+    "R-b5-security-20261211": [
+     1,
+     false
+    ],
+    "R-b5-security-20261218": [
+     0,
+     false
+    ],
+    "R-b6-security-20261212": [
+     0,
+     false
+    ],
+    "R-b6-security-20261219": [
+     0,
+     false
+    ],
+    "R-b7-security-20261213": [
+     2,
+     false
+    ],
+    "R-b7-security-20261220": [
+     1,
+     false
+    ],
+    "R-b8-security-20261221": [
+     0,
+     false
+    ],
+    "K402": [
+     1,
+     true
+    ]
+   },
+   "started": "2026-12-23T09:25:53Z"
+  },
+  {
+   "id": "AR009",
+   "agent": "Lifeboat",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly cross-verify every price, tier, feature gating, and detail against the repo facts, marking anything absent as UNVERIFIED, and always match the exact required output item count."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "K009": [
+     0,
+     true
+    ],
+    "K010": [
+     3,
+     false
+    ],
+    "K011": [
+     0,
+     true
+    ],
+    "K028": [
+     0,
+     true
+    ],
+    "K064": [
+     1,
+     true
+    ],
+    "K100": [
+     3,
+     false
+    ],
+    "K139": [
+     3,
+     false
+    ],
+    "K190": [
+     0,
+     false
+    ],
+    "K191": [
+     1,
+     true
+    ],
+    "K194": [
+     3,
+     false
+    ],
+    "K195": [
+     0,
+     true
+    ],
+    "K197": [
+     3,
+     false
+    ],
+    "R-b4-listing-20261210": [
+     3,
+     false
+    ],
+    "R-b4-listing-20261217": [
+     1,
+     false
+    ],
+    "R-b4-listing-20261221": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T09:44:24Z"
+  },
+  {
+   "id": "AR010",
+   "agent": "Satya",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-legal-claims-deals-20261213": [
+     3,
+     false
+    ],
+    "R-legal-claims-botbhai-20261217": [
+     3,
+     false
+    ],
+    "R-legal-claims-lifeboat-20261218": [
+     3,
+     false
+    ],
+    "R-legal-claims-deals-20261220": [
+     0,
+     true
+    ],
+    "R-legal-claims-kits-20261222": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T09:56:34Z"
+  },
+  {
+   "id": "AR011",
+   "agent": "Niti",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never use placeholders like XXXXXXXXXX, and always copy quoted text word for word directly from the provided files without altering or hallucinating any content."
+   },
+   "baseline": {
+    "rate": 0.16666666666666666,
+    "n": 6,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-legal-pages-terms-20261217": [
+     2,
+     true
+    ],
+    "R-legal-pages-privacy-20261221": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T10:29:37Z"
+  },
+  {
+   "id": "AR012",
+   "agent": "Deals",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Ensure all requested items are fully generated up to the exact count specified without stopping early, while strictly keeping any list length to a maximum of 5 items by splitting them."
+   },
+   "baseline": {
+    "rate": 0.2,
+    "n": 10,
+    "passes": 2
+   },
+   "snapshot": {
+    "K006": [
+     1,
+     false
+    ],
+    "K007": [
+     0,
+     false
+    ],
+    "K008": [
+     2,
+     false
+    ],
+    "K029": [
+     0,
+     false
+    ],
+    "K065": [
+     3,
+     false
+    ],
+    "K107": [
+     4,
+     false
+    ],
+    "K109": [
+     0,
+     true
+    ],
+    "R-b5-post-20261208": [
+     0,
+     false
+    ],
+    "R-b5-post-20261209": [
+     0,
+     false
+    ],
+    "R-b5-post-20261210": [
+     0,
+     false
+    ],
+    "R-b5-post-20261211": [
+     0,
+     false
+    ],
+    "R-b5-post-20261212": [
+     0,
+     false
+    ],
+    "R-b5-post-20261213": [
+     1,
+     false
+    ],
+    "R-b5-post-20261217": [
+     0,
+     false
+    ],
+    "R-b5-post-20261218": [
+     0,
+     false
+    ],
+    "R-b5-post-20261219": [
+     0,
+     false
+    ],
+    "R-b5-post-20261220": [
+     0,
+     false
+    ],
+    "R-b5-post-20261221": [
+     1,
+     false
+    ],
+    "R-b5-post-20261222": [
+     0,
+     false
+    ],
+    "CEO-b5-20261222-3": [
+     0,
+     false
+    ],
+    "R-b5-post-20261223": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T10:38:02Z"
+  },
+  {
+   "id": "AR013",
+   "agent": "Ganaka",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always count the exact number of required items and explicitly write out every single one in a numbered list before finishing."
+   },
+   "baseline": {
+    "rate": 0.2,
+    "n": 10,
+    "passes": 2
+   },
+   "snapshot": {
+    "K079": [
+     1,
+     true
+    ],
+    "K076": [
+     0,
+     true
+    ],
+    "K080": [
+     1,
+     true
+    ],
+    "K081": [
+     3,
+     false
+    ],
+    "K083": [
+     0,
+     true
+    ],
+    "K084": [
+     3,
+     false
+    ],
+    "K085": [
+     2,
+     false
+    ],
+    "R-hq-scorecard-20261212": [
+     0,
+     false
+    ],
+    "R-hq-scorecard-20261219": [
+     2,
+     false
+    ]
+   },
+   "started": "2026-12-23T10:57:15Z"
+  },
+  {
+   "id": "AR014",
+   "agent": "Translator",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always generate a complete response containing all six required numbered items before finishing."
+   },
+   "baseline": {
+    "rate": 0.2,
+    "n": 5,
+    "passes": 1
+   },
+   "snapshot": {
+    "K285": [
+     1,
+     true
+    ],
+    "K291": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T11:15:18Z"
   }
  ],
  "log": [
@@ -459,6 +916,87 @@
    "line": "Ensure every generated list, including channels and rule flags, contains a maximum of five items to strictly obey the Kalpa list length rule.",
    "baseline_rate": 0.0,
    "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T08:53:51Z",
+   "event": "started",
+   "id": "AR006",
+   "agent": "Probe",
+   "line": "Label all claims not directly found in the provided repository as UNVERIFIED, and format the entire response strictly in plain text using only simple sentences without markdown tables, headings, or bullet points.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T09:11:00Z",
+   "event": "started",
+   "id": "AR007",
+   "agent": "Chitti",
+   "line": "Count output lines before finalizing to guarantee exact line counts, complete all sentences, and strictly verify all facts against provided files without truncation.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T09:25:53Z",
+   "event": "started",
+   "id": "AR008",
+   "agent": "Guard",
+   "line": "Strictly verify every claim against the provided source files before writing, never inventing missing headers, tests, or risks not explicitly present in the text.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T09:44:24Z",
+   "event": "started",
+   "id": "AR009",
+   "agent": "Lifeboat",
+   "line": "Strictly cross-verify every price, tier, feature gating, and detail against the repo facts, marking anything absent as UNVERIFIED, and always match the exact required output item count.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T09:56:34Z",
+   "event": "started",
+   "id": "AR010",
+   "agent": "Satya",
+   "line": "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T10:29:37Z",
+   "event": "started",
+   "id": "AR011",
+   "agent": "Niti",
+   "line": "Never use placeholders like XXXXXXXXXX, and always copy quoted text word for word directly from the provided files without altering or hallucinating any content.",
+   "baseline_rate": 0.167,
+   "baseline_n": 6
+  },
+  {
+   "at": "2026-12-23T10:38:02Z",
+   "event": "started",
+   "id": "AR012",
+   "agent": "Deals",
+   "line": "Ensure all requested items are fully generated up to the exact count specified without stopping early, while strictly keeping any list length to a maximum of 5 items by splitting them.",
+   "baseline_rate": 0.2,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T10:57:15Z",
+   "event": "started",
+   "id": "AR013",
+   "agent": "Ganaka",
+   "line": "Always count the exact number of required items and explicitly write out every single one in a numbered list before finishing.",
+   "baseline_rate": 0.2,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T11:15:18Z",
+   "event": "started",
+   "id": "AR014",
+   "agent": "Translator",
+   "line": "Always generate a complete response containing all six required numbered items before finishing.",
+   "baseline_rate": 0.2,
+   "baseline_n": 5
   }
  ],
  "floor_since": {}

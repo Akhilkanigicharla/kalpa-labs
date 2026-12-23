@@ -142,7 +142,7 @@ describe("restore points in the browser (fake browser + real IndexedDB)", () => 
     await putSession(sess("before", ["https://before.test/1", "https://before.test/2"], { createdAt: boot - 60_000 }));
     await putSession(sess("after", ["https://after.test"], { createdAt: boot + 60_000 }));
     const p = await startPoint(d, boot);
-    expect(p?.point).toBe("start"); expect(p?.windows[0]!.tabs.map((t) => t.url)).toEqual(["https://before.test/1", "https://before.test/2"]);
+    expect(p?.point).toBe("start"); expect(p?.windows[0]?.tabs.map((t) => t.url)).toEqual(["https://before.test/1", "https://before.test/2"]);
     expect(p?.name).toMatch(/^Before the browser closed · /);
     f.store.points = { start: false };
     expect(await startPoint(d, boot)).toBeNull();   // turned off

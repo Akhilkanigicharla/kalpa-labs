@@ -23,6 +23,6 @@ export function viewWelcome() {
     h("h1", { id: "welcomeTitle" }, "Find any answer from any AI chat you've had."),
     h("p", { class: "lead" }, `${BRAND.name} keeps your chats from ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Copilot in one place you can search, on this computer.`),
     h("label", { class: "check consent", for: "agree" }, box,
-      h("span", {}, "Save the chats I choose in this browser. They're never sent to us or anyone else. ", h("a", { href: "#trust" }, "What it can see"))),
+      h("span", {}, "Save the chats I choose in this browser. They stay here; we never receive them. ", h("a", { href: "#trust" }, "What it can see"))),
     go, why, demo));
 }

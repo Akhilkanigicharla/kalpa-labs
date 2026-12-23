@@ -91,9 +91,9 @@ try {
   check((await pg.evaluate(async () => (await chrome.storage.local.get("consent")).consent)) !== true, "nothing saved without consent");
 
   // 3. consent, then save (same path as the button, shortcut and side panel)
-  await pg.getByLabel(/I understand/).check();
+  await pg.getByLabel(/Save the chats I choose/).check();
   await start.click();
-  await pg.waitForURL(/#search/);
+  await pg.waitForURL(/#import/);   // the yes lands on the import wizard
   await chat.waitForSelector("ai-chat-vault-button", { state: "attached", timeout: 10000 });
   check(true, "Save button appears on the ChatGPT page once the person said yes");
   await saveHere();
@@ -112,12 +112,14 @@ try {
   await pg.waitForSelector("h1[contenteditable]");
   check((await pg.locator("pre code, pre").count()) > 0, "code block shown in the chat");
   await pg.screenshot({ path: `${out}/04-chat-1280.png`, fullPage: true });
-  const [dl] = await Promise.all([pg.waitForEvent("download"), pg.getByRole("button", { name: "Markdown" }).click()]);
+  await pg.getByRole("button", { name: "More", exact: true }).click();
+  const [dl] = await Promise.all([pg.waitForEvent("download"), pg.getByRole("menuitem", { name: "Download as Markdown" }).click()]);
   const md = fs.readFileSync(await dl.path(), "utf8");
   check(dl.suggestedFilename().endsWith(".md") && md.includes("sorted(names, key=len, reverse=True)") && md.includes("```python"), `Markdown export ${dl.suggestedFilename()} has the code`);
 
   // 6. delete, then Undo
-  await pg.getByRole("button", { name: "Delete", exact: true }).click();
+  await pg.getByRole("button", { name: "More", exact: true }).click();
+  await pg.getByRole("menuitem", { name: "Delete chat" }).click();
   await pg.waitForURL(/#chats/);
   check((await pg.locator("#main").innerText()).includes("Sorting lists") === false, "deleted chat leaves the list");
   await pg.getByRole("button", { name: "Undo" }).click();
@@ -158,12 +160,13 @@ try {
     }
   }
 
-  // phone More sheet: four places in the bar, the rest one tap away
+  // phone More sheet: three places in the bar, the rest one tap away
   await pg.setViewportSize({ width: 390, height: 844 }); await pg.emulateMedia({ colorScheme: "light" });
   await pg.goto(V("#search")); await pg.waitForTimeout(300);
-  check((await pg.locator(".side a:visible").count()) === 4, "phone bar shows four places");
+  check((await pg.locator(".side a:visible").count()) === 3, "phone bar shows three places and More");
+  const shown = await pg.locator(".side > a:not([hidden])").count();
   await pg.click(".more-btn"); await pg.waitForTimeout(250);
-  check((await pg.locator(".side a:visible").count()) >= 12, "More opens every place");
+  check((await pg.locator(".side a:visible").count()) === shown, "More opens every place that has something in it");
   await pg.screenshot({ path: `${out}/more-390-light.png` });
   await pg.click('.side a[data-nav="trust"]'); await pg.waitForURL(/#trust/); await pg.waitForTimeout(200);
   check(!(await pg.locator(".side.open").count()), "picking a place closes the sheet");
@@ -172,7 +175,7 @@ try {
   const sp = await ctx.newPage(); watch(sp);
   await sp.setViewportSize({ width: 380, height: 760 });
   await sp.goto(`chrome-extension://${id}/sidepanel.html`); await sp.waitForSelector("h1");
-  await sp.fill("input[type=search]", "hyderabad"); await sp.waitForTimeout(400);
+  await sp.fill("input[type=search]", "refund"); await sp.waitForTimeout(400);
   check((await sp.locator("a.hit").count()) >= 1, "side panel quick search finds a chat");
   await sp.screenshot({ path: `${out}/sidepanel-380.png` });
 

@@ -69,9 +69,9 @@ try {
 	const errors = [];
 	pg.on("pageerror", (e) => errors.push(String(e?.message ?? e)));
 	await pg.goto(V("#welcome"));
-	await pg.getByLabel(/I understand/).check();
+	await pg.getByLabel(/Save the chats I choose/).check();
 	await pg.getByRole("button", { name: "Start my vault" }).click();
-	await pg.waitForURL(/#search/);
+	await pg.waitForURL(/#import/);
 
 	// ---- route 1: browser history
 	await pg.goto(V("#import"));

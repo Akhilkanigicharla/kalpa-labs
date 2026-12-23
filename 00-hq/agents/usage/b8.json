@@ -1,8 +1,8 @@
 {
  "calls": {
   "GEMINI_API_KEY|gemini-3.8-flash": 4,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 8,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 8,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 10,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 10,
   "OPENROUTER_API_KEY|google/gemma-4-26b-a4b-it:free": 4,
   "OPENROUTER_API_KEY|google/gemma-4-31b-it:free": 4
  },

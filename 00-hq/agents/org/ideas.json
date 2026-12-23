@@ -1127,6 +1127,22 @@
    "rice": 0.0,
    "id": "IDEA0070",
    "at": "2026-12-23T22:58:10Z"
+  },
+  {
+   "title": "Implement Mandatory Owner Registry for All Active Projects",
+   "kind": "process",
+   "why": "The 'Owner registry keeper' role has 0 tasks and 0 good outcomes, indicating a critical gap in accountability and asset management. Establishing a strict registry ensures every API, app, or kit has a clear owner, preventing orphaned projects and improving reliability.",
+   "by": "exec-gatekeeper",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0071",
+   "at": "2026-12-23T23:29:29Z"
   }
  ]
 }

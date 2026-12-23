@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|
 | 1 | [R-b3-faq-20261223](R-b3-faq-20261223.md) Weekly: 5 buyer FAQs for the exam kits with answers from our docs | b3 | Kavi | 5/5/5/5 |  | 1 d |
 | 2 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 2 d |
-| 3 | [R-b3-tip-20261223](R-b3-tip-20261223.md) Daily study tip post for exam-kit students (English + Telugu) | b3 | Echo | 5/5/4/5 |  | 0 d |
+| 3 | [R-b3-tip-20261223](R-b3-tip-20261223.md) Daily study tip post for exam-kit students (English + Telugu) | b3 | Echo | 5/5/4/5 |  | 1 d |
 | 4 | [R-b1-objections-20261222](R-b1-objections-20261222.md) Weekly: 5 owner objections + short honest replies for BotBhai | b1 | Kavi | 4/5/5/5 |  | 2 d |
 | 5 | [R-b3-outreach-20261222](R-b3-outreach-20261222.md) Outreach drafts for Exam kits (first-10-customers plan) | b3 | Doot | 5/4/4/5 |  | 2 d |
 | 6 | [CEO-b1-20261221-1](CEO-b1-20261221-1.md) Outreach drafts for BotBhai (first‑10‑customers plan) | b1 | Doot | 4/5/4/4 |  | 2 d |

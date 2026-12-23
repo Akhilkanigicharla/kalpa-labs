@@ -3898,6 +3898,91 @@
     ]
    },
    "started": "2026-12-23T22:57:07Z"
+  },
+  {
+   "id": "AR044",
+   "agent": "Vani",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.9,
+    "n": 10,
+    "passes": 9
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-hindi": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-hindi-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-hindi": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-hindi": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-hindi-r2": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-hindi-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-hindi-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hindi-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-hindi-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-hindi": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-hindi-r2": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-hindi-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-hindi": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-23T23:28:57Z"
   }
  ],
  "log": [
@@ -4319,6 +4404,15 @@
    "line": "Always include a verdict line: “Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <reason>” and verify all calculations with explicit intermediate steps.",
    "baseline_rate": 0.333,
    "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T23:28:57Z",
+   "event": "started",
+   "id": "AR044",
+   "agent": "Vani",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.9,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

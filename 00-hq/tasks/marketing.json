@@ -6557,7 +6557,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-23T01:56:05Z",
+  "updated": "2026-12-23T02:22:29Z",
   "last_error": "vigil unavailable"
  },
  {
@@ -6569,7 +6569,7 @@
   "kind": "mkt_outreach",
   "title": "Outreach message draft: M-b8-pinveil-launch",
   "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-23T00:00:00Z",
   "campaign": "M-b8-pinveil-launch",
   "stage": "outreach",
@@ -6584,7 +6584,17 @@
    "00-hq/marketing/launch/pinveil-facts.md",
    "00-hq/knowledge/M-b8-pinveil-launch-brief.md",
    "00-hq/knowledge/M-b8-pinveil-launch-proof.md"
-  ]
+  ],
+  "updated": "2026-12-23T02:25:25Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b8-pinveil-launch-outreach-r3.md"
  },
  {
   "id": "M-b3-tracker-2026w52-copy",
@@ -6611,6 +6621,31 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
+  ]
+ },
+ {
+  "id": "M-b8-pinveil-launch-backcheck-r3",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Setu",
+  "playbook": "mkt-backcheck",
+  "kind": "mkt_check",
+  "title": "Meaning check of the Telugu and Hindi posts: M-b8-pinveil-launch",
+  "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-23T00:00:00Z",
+  "campaign": "M-b8-pinveil-launch",
+  "stage": "backcheck",
+  "round": 3,
+  "product": "b8-pinveil",
+  "camp_world": "b8",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/M-b8-pinveil-launch-copy-r3.md",
+   "00-hq/knowledge/M-b8-pinveil-launch-telugu-r3.md",
+   "00-hq/knowledge/M-b8-pinveil-launch-hindi-r3.md"
   ]
  }
 ]

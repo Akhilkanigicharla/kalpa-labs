@@ -71,7 +71,7 @@ jobs:
         run: |
           git config user.name "Akhilkanigicharla"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
-          git pull -q --rebase origin main
+          git pull -q --rebase --autostash origin main
           python3 - <<'PY'
           import datetime, json, os
           p, c = "00-hq/autoship/state.json", "00-hq/autoship/control.json"

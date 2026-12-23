@@ -1,6 +1,13 @@
 {
- "days": [],
+ "days": [
+  {
+   "plan_made": "2026-12-23 08:00:00",
+   "reached": 0,
+   "predicted": 3.1,
+   "n": 7
+  }
+ ],
  "reached": 0,
- "predicted": 0.0,
- "n": 0
+ "predicted": 3.1,
+ "n": 7
 }

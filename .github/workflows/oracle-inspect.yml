@@ -1,4 +1,4 @@
-# A480: READ-ONLY look at an Oracle server (what runs there, is the gold bot alive). Changes nothing on the server.
+# A480 (A565 23 Dec: full trade history): READ-ONLY look at an Oracle server (what runs there, is the gold bot alive). Changes nothing on the server.
 # Uses secret ORACLE_SSH_KEY. Prints no password; the MT5 login number is masked to its last 4 digits.
 name: oracle-inspect
 on:
@@ -29,58 +29,18 @@ jobs:
           [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
-          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' <<'REMOTE' || echo "::error::SSH login failed (key not accepted for this server?)"
-          echo "== host"; hostname; uname -m; uptime; free -m | head -2; df -h / | tail -1
-          echo "== deploy log"; tail -n 25 ~/kalpa-deploy.log 2>/dev/null | cut -c1-200; pgrep -fa "setup_mt5|metaeditor|unzip|wine" | cut -c1-140 | head -8
-          echo "== mt5 build"; sudo -n bash -c 'M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; ls -la "$M/terminal64.exe"; J=$(ls -t "$M"/logs/*.log | head -1); echo "$J"; iconv -f UTF-16LE -t UTF-8 "$J" | grep -aiE "build|version|live ?update|MCP" | sed -E "s/[0-9]{6,}/(n)/g" | head -8 | cut -c1-200; grep -aiE "^\[|MCP|Server" "$M/config/common.ini" 2>/dev/null | head -20; ls "$M/config" 2>/dev/null' 2>&1 | head -40
-          echo "== mcp config (names only, values hidden)"; sudo -n bash -c 'M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; ls "$M" | head -40; ls -la "$M/Config" 2>/dev/null | head -30; for f in "$M"/Config/*.ini; do iconv -f UTF-16LE -t UTF-8 "$f" 2>/dev/null | grep -aiE "^\[|mcp|key|token" | sed -E "s/=.*/=(hidden)/" | head -40 | sed "s#^#$(basename "$f"): #"; done' 2>&1 | head -90
-          echo "== mcp probe (no token, read-only initialize)"; curl -s -m 8 -o /dev/null -w "%{http_code}\n" -X POST -H "Content-Type: application/json" -H "Accept: application/json, text/event-stream" --data '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"kalpa-probe","version":"0"}}}' http://127.0.0.1:22346/mcp; ss -ltnp 2>/dev/null | grep -E "2234[0-9]" | cut -c1-120
-          echo "== services"; systemctl list-units 'kalpa-*' --all --no-pager --no-legend 2>/dev/null; systemctl list-timers 'kalpa-*' --all --no-pager --no-legend 2>/dev/null
-          echo "== docker"; (sudo -n docker ps --format '{{.Names}} {{.Image}} {{.Status}}' 2>/dev/null || echo "no docker")
-          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; echo "== compile diagnostics"; sudo -n ls -la "$M/MetaEditor64.exe" "$M/terminal64.exe" 2>&1 | cut -c1-160; for D in "$M/MQL5/Logs" "$M/logs"; do K=$(sudo -n ls -t "$D" 2>/dev/null | head -1); echo "-- $D/$K"; sudo -n iconv -f UTF-16LE -t UTF-8 "$D/$K" 2>/dev/null | grep -aiE "compil|error|EA_XAUUSD|update|metaeditor|expert" | tail -n 25 | sed -E "s/[0-9]{7,}/(n)/g" | cut -c1-220; done; sudo -n find "$M" -maxdepth 3 -name "*.log" -newer "$M/MQL5/Experts/EA_XAUUSD/EA_XAUUSD.mq5" 2>/dev/null | head; sudo -n find /home/mt5 -maxdepth 6 -name "compile*.log" 2>/dev/null | head
-          echo "== processes"; pgrep -fa 'terminal64|metaeditor|n8n|python|node' | cut -c1-140 | head -15
-          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"
-          echo "== mt5 start config"; sudo -n sed -n 's/^\(Server\|ExpertParameters\|Symbol\|Period\)=/&/p' /home/mt5/.wine/drive_c/kalpa_start.ini 2>/dev/null; sudo -n sed -n 's/^Login=.*\(....\)$/Login=...\1/p' /home/mt5/.wine/drive_c/kalpa_start.ini 2>/dev/null
-          echo "== ea files"; sudo -n ls -la "$M/MQL5/Experts/EA_XAUUSD/" 2>/dev/null | head -8; sudo -n ls "$M/MQL5/Presets/" 2>/dev/null | head -40
-          F="$M/MQL5/Files"
-          echo "== heartbeat"; sudo -n date -u -r "$F/EA_XAUUSD_heartbeat.txt" 2>/dev/null || echo missing
-          echo "== latest"; sudo -n grep -a "Heartbeat OK\|dry_run=\|MIX ready\|init ok\|INITIALIZATION" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 5 | cut -c1-200
-          echo "== trades"; sudo -n grep -aiE "OnMixTradeClose|market lot=|limit lot=|DEAL|closed" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 30 | cut -c1-200
-          echo "== warnings"; sudo -n grep -aiE "FATAL|SUSPEND|daily stop|floor|ERROR" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 10 | cut -c1-200
-          echo "== start lines"; sudo -n grep -a "dry_run=\|size_ok\|news\|ML gate\|MIX ready\|KALPA_ALERT\|kill switch" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 15 | cut -c1-220
-          echo "== news file"; sudo -n ls -la "$F/kalpa_news_tone.csv" 2>/dev/null; sudo -n tail -n 3 "$F/kalpa_news_tone.csv" 2>/dev/null
-          echo "== news service"; systemctl is-active kalpa-news.timer kalpa-telegram.timer kalpa-watchdog.timer kalpa-mt5; sudo -n journalctl -u kalpa-news.service -n 8 --no-pager 2>/dev/null | cut -c1-200
-          echo "== kill switch"; sudo -n /usr/local/bin/kalpa-kill status 2>/dev/null
-                    echo "== mt5 journal (auto trading, account)"; J=$(sudo -n ls -t "$M/logs/"*.log 2>/dev/null | head -1); sudo -n iconv -f UTF-16LE -t UTF-8 "$J" 2>/dev/null | grep -aiE "automated trading|autotrading|authoriz|expert .*(loaded|removed)|EA_XAUUSD" | tail -n 8 | cut -c1-200
-          echo "== ea journal today"; K=$(sudo -n ls -t "$M/MQL5/Logs/"*.log 2>/dev/null | head -1); sudo -n iconv -f UTF-16LE -t UTF-8 "$K" 2>/dev/null | tail -n 12 | cut -c1-200
-          echo "== last ea lines"; sudo -n tail -n 12 "$F/EA_XAUUSD_log.txt" 2>/dev/null | cut -c1-200
-          echo "== orders and fills since v1.4 started (read-only)"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aiE "limit|stop |pending|order|placed|filled|cancel|deal|lot=" | grep -v "gate closed" | tail -n 40 | cut -c1-220
-          echo "== pending orders the old bot logged before 23:51 (last 15)"; sudo -n awk '/2026.12.10 23:51:21/{exit} 1' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aiE "limit lot=|pending|bracket|cancel" | tail -n 15 | cut -c1-220
-                    echo "== ML gate decisions since v1.4 started"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -a " ML p=" | tail -n 10 | cut -c1-200
-                    echo "== skip and gate reasons since v1.4 started (counts)"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aoE "skip: [a-z _]+|gate closed[^|]{0,40}|BLOCK[^|]{0,40}|blocked[^|]{0,40}|signal[^|]{0,30}" | sed 's/[0-9.]\+//g' | sort | uniq -c | sort -rn | head -25
-                    echo "== since 11 Dec 12:00 server: entries, exits and closes (read-only)"; sudo -n awk '/2026.12.11 1[2-9]:/{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aiE "market lot=|limit .* lot=|exit|OnMixTradeClose|closed|close " | grep -v "gate closed" | tail -n 30 | cut -c1-200
-          echo "== heartbeat lines (open positions)"; sudo -n grep -a "Heartbeat" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 3 | cut -c1-220
-          echo "== since 14 Dec: entries, exits, closes, brain (read-only)"; sudo -n awk '/2026.12.1[4-9] /{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aiE "market lot=|limit .* lot=|exit|closed pnl|Trade closed|ML brain|ML p=|skipped: min lot|daily profit|profit cap|SUSPEND" | grep -v "gate closed" | tail -n 60 | cut -c1-220
-          echo "== files dir (newest)"; sudo -n ls -lt "$F" 2>/dev/null | head -15
-          echo "== mql5 logs (newest)"; sudo -n ls -lt "$M/MQL5/Logs" 2>/dev/null | head -8; sudo -n ls -lt "$M/logs" 2>/dev/null | head -5
-          echo "== mql5 journal 14-17 Dec: deals and mix lines"; for K in $(sudo -n ls -t "$M/MQL5/Logs/" 2>/dev/null | head -4); do sudo -n iconv -f UTF-16LE -t UTF-8 "$M/MQL5/Logs/$K" 2>/dev/null | grep -aiE "market lot=|closed pnl|Trade closed|ML brain|exit|deal|sl=|tp=" | tail -n 25 | cut -c1-230 | sed "s#^#$K: #"; done
-          echo "== terminal journal 14-17 Dec: deals and orders"; for K in $(sudo -n ls -t "$M/logs/" 2>/dev/null | head -4); do sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$K" 2>/dev/null | grep -aiE "deal|order|position|modify|sl|tp" | sed -E "s/[0-9]{7,}/(n)/g" | tail -n 25 | cut -c1-230 | sed "s#^#$K: #"; done
-          echo "== experts journal raw 16-17 Dec"; for K in 20261216.log 20261217.log; do sudo -n file "$M/MQL5/Logs/$K"; (sudo -n iconv -f UTF-16LE -t UTF-8 "$M/MQL5/Logs/$K" 2>/dev/null || sudo -n cat "$M/MQL5/Logs/$K") | tr -d '\000' | sed -E "s/[0-9]{7,}/(n)/g" | tail -n 30 | cut -c1-230; done
-          echo "== daily and days files"; sudo -n cat "$F/EA_XAUUSD_daily.txt" "$F/EA_XAUUSD_days.txt" 2>/dev/null | sed -E "s/[0-9]{7,}/(n)/g" | tail -n 25
-          echo "== open positions now (terminal sync lines and today's deals)"; for K in $(sudo -n ls -t "$M/logs/" 2>/dev/null | head -1); do sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$K" 2>/dev/null | grep -aiE "synchronized|deal #|market (buy|sell)" | sed -E "s/[0-9]{7,}/(n)/g" | tail -n 12 | cut -c1-200; done
-          echo "== log size and last write"; sudo -n ls -la "$F/EA_XAUUSD_log.txt" 2>/dev/null; sudo -n wc -l "$F/EA_XAUUSD_log.txt" 2>/dev/null
-                    echo "== lines per hour since v1.4 started"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aoE "^2026\.12\.1[01] [0-9]{2}" | uniq -c | tail -n 16
-                    echo "== account line"; sudo -n grep -aiE "balance|equity" "$F/EA_XAUUSD_log.txt" 2>/dev/null | tail -n 3 | cut -c1-200
-                    echo "== cpu"; top -bn1 | head -12
-          echo "== compile check (A499)"; sudo -n ls -la "$M/MQL5/Experts/EA_XAUUSD/" 2>/dev/null | grep -iE "ex5|mq5"; sudo -n ls -la /home/mt5/compile.log /home/mt5/.wine/drive_c/users/mt5/compile.log 2>/dev/null; (sudo -n iconv -f UTF-16 -t UTF-8 /home/mt5/.wine/drive_c/users/mt5/compile.log 2>/dev/null || sudo -n cat /home/mt5/compile.log 2>/dev/null) | grep -aiE "error|warning|result" | tail -n 25 | cut -c1-220
-          echo "== processes"; systemctl is-active kalpa-xvfb kalpa-mt5 kalpa-watchdog.timer; systemctl status kalpa-xvfb --no-pager 2>&1 | tail -n 6 | cut -c1-160; ls -la /tmp/.X11-unix/ 2>/dev/null; ps -eo pid,etime,rss,cmd | grep -iE "terminal64|metaeditor|wineserver|Xvfb" | grep -v grep | cut -c1-160; free -m; systemctl is-active kalpa-mt5
-          echo "== deploy log tail"; tail -n 20 ~/kalpa-deploy.log 2>/dev/null | cut -c1-200
-          echo "== update diagnostics (A499b)"; sudo -n bash -c 'M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; A=/home/mt5/.wine/drive_c/users/mt5/AppData/Roaming/MetaQuotes; ls -la --time-style=+%F_%T "$M" | grep -iE "\.exe|liveupdate"; echo "-- appdata"; ls -la --time-style=+%F_%T "$A" "$A"/Terminal 2>&1 | head -20; for d in "$A"/Terminal/*/; do echo "-- $d"; ls -la --time-style=+%F_%T "$d" | head -20; ls -la --time-style=+%F_%T "$d"liveupdate 2>/dev/null | head -20; L=$(ls -t "$d"logs/*.log 2>/dev/null | head -1); [ -n "$L" ] && { echo "log $L"; iconv -f UTF-16LE -t UTF-8 "$L" 2>/dev/null | tr -d "\r" | sed -E "s/[0-9]{7,}/(n)/g" | tail -n 25 | cut -c1-220; }; done; echo "-- portable logs"; ls -la --time-style=+%F_%T "$M"/logs | tail -6; for L in $(ls -t "$M"/logs/* | head -2); do echo "log $L"; iconv -f UTF-16LE -t UTF-8 "$L" 2>/dev/null | tr -d "\r" | sed -E "s/[0-9]{7,}/(n)/g" | tail -n 30 | cut -c1-220; done; echo "-- ea dir"; ls -la --time-style=+%F_%T "$M"/MQL5/Experts/EA_XAUUSD/ | head; ls -la /root/kalpa_prev_* 2>&1' 2>&1 | head -200
-          echo "== TRADES A500b all closes"; sudo -n grep -aE "market lot=|limit [0-9.]+ lot=|closed pnl=|Mix engine init|init ok|INITIALIZATION COMPLETE" "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -v DRY-RUN | cut -c1-200
-          echo "== TRADES A500b all deals"; for K in $(sudo -n ls "$M/logs/" | grep -E "^2026[0-9]{4}\.log$"); do sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$K" 2>/dev/null | tr -d "\r" | grep -aE "deal #" | sed -E "s/'[0-9]{5,}'/'(n)'/g" | awk '{$1="";$2="";print}' | cut -c1-200 | sed "s#^#$K #"; done
-          echo "== TRADES A500b account lines"; sudo -n grep -aE "Account state at startup|balance=" "$F/EA_XAUUSD_log.txt" | cut -c1-200 | tail -n 20
-          echo "== LOWER A500c (Donchian, Pullback, tree gate since 12 Dec)"; sudo -n awk '/^\[[A-Z]+\] +2026\.12\.1[2-9] /{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aE "Donchian|Pullback|tree|ML gate|lower" | sed -E "s/^\[[A-Z]+\] +//" | cut -c1-200 | tail -n 40; echo "-- counts"; sudo -n awk '/^\[[A-Z]+\] +2026\.12\.1[2-9] /{f=1} f' "$F/EA_XAUUSD_log.txt" 2>/dev/null | grep -aoE "\] (Donchian [A-Z0-9]+|Pullback [A-Z0-9]+|EMT M5|Williams breakout|Volume profile H1|News drift|Order block strong|MSNR fresh_v long H12) [a-zA-Z ]{0,24}" | sort | uniq -c | sort -rn | head -40
-                    echo "== server time"; date -u
-                    echo "== cron"; crontab -l 2>/dev/null | grep -v '^#' | head; sudo -n ls /etc/cron.d 2>/dev/null
+          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' <<'REMOTE' || echo "::error::SSH login failed"
+          M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; F="$M/MQL5/Files"
+          echo "== A565 server time"; date -u; systemctl is-active kalpa-mt5; sudo -n date -u -r "$F/EA_XAUUSD_heartbeat.txt"
+          echo "== A565 start config"; sudo -n sed -n 's/^\(ExpertParameters\|Symbol\|Period\)=/&/p' /home/mt5/.wine/drive_c/kalpa_start.ini
+          echo "== A565 EA init and account lines (all)"; sudo -n grep -aE "Mix engine init|INITIALIZATION COMPLETE|Account state at startup|ExpertParameters|desk|Forecast gate|FcGate" "$F/EA_XAUUSD_log.txt" | grep -v DRY-RUN | cut -c1-230 | tail -n 60
+          echo "== A565 EA opens and closes (all)"; sudo -n grep -aE "market lot=|limit [0-9.]+ lot=|closed pnl=|NEWS_DERISK|timer close|exit " "$F/EA_XAUUSD_log.txt" | grep -v DRY-RUN | cut -c1-230
+          echo "== A565 terminal deals (all days)"; for K in $(sudo -n ls "$M/logs/" | grep -E "^2026[0-9]{4}\.log$"); do sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$K" 2>/dev/null | tr -d "\r" | grep -aE "deal #|order #.*(sl|tp|stop|limit)|position .* (sl|tp)" | sed -E "s/'[0-9]{5,}'/'(n)'/g" | awk '{$1="";$2="";print}' | cut -c1-220 | sed "s#^#$K #"; done
+          echo "== A565 daily files"; sudo -n cat "$F/EA_XAUUSD_daily.txt" "$F/EA_XAUUSD_days.txt" 2>/dev/null | sed -E "s/[0-9]{7,}/(n)/g" | tail -n 40
+          echo "== A565 v2.0 log since 23 Dec 13:30 server (entries, ML, desk, skips)"; sudo -n awk '/2026\.12\.23 13:3/{f=1} f' "$F/EA_XAUUSD_log.txt" | grep -avE "gate closed|Heartbeat OK" | cut -c1-230 | tail -n 120
+          echo "== A565 heartbeat lines"; sudo -n grep -a "Heartbeat" "$F/EA_XAUUSD_log.txt" | tail -n 4 | cut -c1-230
+          echo "== A565 balance lines"; sudo -n grep -aiE "balance=|equity=" "$F/EA_XAUUSD_log.txt" | tail -n 12 | cut -c1-230
+          echo "== A565 forecast feed file"; sudo -n ls -la "$F" | grep -iE "forecast|desk|fc_" ; sudo -n tail -n 5 "$F"/kalpa_forecast*.csv 2>/dev/null
+          echo "== A565 alerts"; sudo -n tail -n 40 "$F/kalpa_alerts.log" 2>/dev/null | cut -c1-230
           REMOTE
           rm -f ~/.ssh/k

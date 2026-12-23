@@ -2494,6 +2494,103 @@
     ]
    },
    "started": "2026-12-23T16:54:35Z"
+  },
+  {
+   "id": "AR032",
+   "agent": "Doot",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Verify exact output counts, use only live channels (website chat and Telegram) and verified languages from company facts, and never claim items are on sale or available now unless explicitly stated."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "R-b1-outreach-20261221": [
+     0,
+     false
+    ],
+    "CEO-b1-20261221-1": [
+     0,
+     true
+    ],
+    "CEO-b1-20261222-1": [
+     3,
+     false
+    ],
+    "CEO-b1-20261223-1": [
+     1,
+     false
+    ],
+    "R-b3-outreach-20261222": [
+     0,
+     true
+    ],
+    "R-b4-outreach-20261213": [
+     2,
+     false
+    ],
+    "R-b4-outreach-20261220": [
+     1,
+     false
+    ],
+    "R-b6-outreach-20261217": [
+     1,
+     false
+    ],
+    "R-b8-outreach-20261211": [
+     0,
+     false
+    ],
+    "R-b8-outreach-20261218": [
+     0,
+     false
+    ],
+    "M-b3-tracker-2026w51-outreach": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-outreach-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-outreach-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-outreach": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-outreach": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-outreach-r2": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-outreach-r2": [
+     1,
+     true
+    ],
+    "M-b3-tracker-2026w51-outreach-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-outreach-r3": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-outreach-r3": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T17:26:20Z"
   }
  ],
  "log": [
@@ -2806,6 +2903,15 @@
    "agent": "Research",
    "line": "Always generate every required numbered item in full without leaving any blank or missing, strictly matching the specified total count before finishing.",
    "baseline_rate": 0.5,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T17:26:20Z",
+   "event": "started",
+   "id": "AR032",
+   "agent": "Doot",
+   "line": "Verify exact output counts, use only live channels (website chat and Telegram) and verified languages from company facts, and never claim items are on sale or available now unless explicitly stated.",
+   "baseline_rate": 0.6,
    "baseline_n": 10
   }
  ],

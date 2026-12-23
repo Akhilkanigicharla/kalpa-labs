@@ -839,6 +839,22 @@
    "rice": 0.0,
    "id": "IDEA0052",
    "at": "2026-12-23T16:54:37Z"
+  },
+  {
+   "title": "Implement Automated Task Quality Gating",
+   "kind": "process",
+   "why": "The recent results show a significant gap between task volume and quality (e.g., CEO orchestrator had 7 tasks but only 3 good; Chief of staff had 7 tasks but only 2 good). This indicates a reliability issue where low-quality outputs are being generated or accepted, potentially leading to lost sales or reputational damage. Implementing a strict quality gate that blocks or flags tasks below a certain confidence/quality threshold before they reach the user would improve reliability and professional",
+   "by": "exec-gatekeeper",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0053",
+   "at": "2026-12-23T17:26:53Z"
   }
  ]
 }

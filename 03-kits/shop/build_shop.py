@@ -361,7 +361,7 @@ def page(path, title, desc, body, ld, base):
 <meta http-equiv="Content-Security-Policy" content="{csp}"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="{url}">
 <link rel="icon" href="{rel}favicon.ico" sizes="32x32"><link rel="icon" href="{rel}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{rel}apple-touch-icon.png">
-<meta property="og:title" content="{_h(title)}"><meta property="og:description" content="{_h(desc)}">
+<meta property="og:title" content="{_h(title)}"><meta property="og:site_name" content="Kalpa Labs"><meta property="og:description" content="{_h(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{base}/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ldj}</script>

@@ -4,7 +4,7 @@ Akhil, 9 Nov 2026: "add them to whole Kalpa Labs". Source: the list in Josh Hoeg
 website". Checks below are ours. Applies to every **public** page (our site, product landing pages, store/listing pages);
 app screens behind a login use `noindex` instead and skip the rest.
 
-**How to use it.** Run `python3 00-hq/site/tests/test_seo.py <site folder> <https://live-url>` (it checks 17 of the 21
+**How to use it.** Run `python3 00-hq/site/tests/test_seo.py <site folder> <https://live-url>` (it checks 21 of the 25
 automatically; works for any static site folder). Fill the 4 manual rows in that world's `design/seo-check.md`.
 Before ticking a public page: the checker passes and the manual rows are filled.
 
@@ -32,5 +32,10 @@ Before ticking a public page: the checker passes and the manual rows are filled.
 | 20 | llms.txt | `/llms.txt` says in plain words what Kalpa offers, for whom, prices only if live, and links to key pages. | ✅ |
 | 21 | Favicon | Every public page has `<link rel="icon">` (Kalpa trio: `/favicon.ico` 32×32, `/favicon.svg`, `/apple-touch-icon.png` 180×180) and the file exists, so the tab, bookmarks and phone home screen show our mark. Added 19 Dec 2026 from the "10 things before you hand over the site" reel. | ✅ |
 
-Manual rows for `design/seo-check.md`: 14 (PageSpeed mobile score once live), 17 (slugs), 19 (Search Console), and a
+| 22 | Unique titles and descriptions | No two public pages on a site share a meta title or a meta description, so search shows each page on its own. Added 23 Dec 2026 from the "Fresh Website SEO Process" reel. | ✅ |
+| 23 | Site (brand) name | Every public page has `og:site_name`; on the home page it equals the `name` in the WebSite JSON-LD, so search shows "Kalpa Labs" above our links. A product's own pages may use the product name (Tab Lifeboat). Same reel. | ✅ |
+| 24 | Search and AI-search crawlers allowed | robots.txt never shuts out Googlebot, Bingbot, DuckDuckBot, Applebot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot or Claude-User. Blocking training-only bots (GPTBot, ClaudeBot, Google-Extended, CCBot) stays each site's choice. Same reel ("Allow AI search bots"). | ✅ |
+| 25 | Old URLs redirect | Every internal 301/302/308 rule in `netlify.toml` or `_redirects` lands on a page that exists, so a moved page never becomes a dead link. When a page moves, add a 301 from the old path. Same reel. | ✅ |
+
+Manual rows for `design/seo-check.md`: 14 (PageSpeed mobile score once live), 17 (slugs), 19 (Search Console), Bing Webmaster Tools (import the site from Search Console once row 19 is done; IndexNow already sends new pages, `00-hq/tools/indexnow.py`), and a
 one-line note on the target search words (e.g. "WhatsApp bot for salons Hyderabad", "Telugu WhatsApp assistant").

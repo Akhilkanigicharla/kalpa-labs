@@ -1,0 +1,80 @@
+/* Kalpa micro-interactions kit: the rows marked "kit" in MICRO-20.md (Akhil's "20 Micro-interactions" reel, 23 Dec 2026).
+   Written fresh for Kalpa: no library, no code from the reel, tokens.css colours only, opt-in classes (kl-i-*), works
+   with tap.css/tap.js and motion.css/motion.js. Rules: transform + opacity only, 140-380 ms (motion.css timing tokens),
+   every control 44 px+, every gesture also has a button or key, prefers-reduced-motion turns movement into an instant
+   change (block at the end), forced colours keep every state visible. */
+:root{--kl-i-fast:var(--kl-m-fast,140ms);--kl-i-mid:var(--kl-m-mid,240ms);--kl-i-slow:var(--kl-m-slow,380ms);--kl-i-ease:var(--kl-m-ease,cubic-bezier(.2,0,0,1));--kl-i-spring:var(--kl-m-spring,cubic-bezier(.34,1.56,.64,1))}
+
+/* 1 Accordion: native <details class="kl-i-acc">; give several the same name="" to keep one open at a time */
+.kl-i-acc{border:1px solid var(--rule);border-radius:var(--r-m);background:var(--panel)}
+.kl-i-acc+.kl-i-acc{margin-top:8px}
+.kl-i-acc>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px;padding:8px 16px;cursor:pointer;list-style:none;font-weight:600}
+.kl-i-acc>summary::-webkit-details-marker{display:none}
+.kl-i-acc>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform var(--kl-i-mid) var(--kl-i-ease);flex:none}
+.kl-i-acc[open]>summary::after{transform:rotate(-135deg)}
+.kl-i-acc>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-m)}
+.kl-i-acc>:not(summary){padding:0 16px 16px}
+.kl-i-acc[open]>:not(summary){animation:kl-i-drop var(--kl-i-mid) var(--kl-i-ease) both}
+@keyframes kl-i-drop{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* 2 Bell ring: KlMicro.ring(el) on a new notification; the count badge pops */
+.kl-i-bell{display:inline-grid;place-items:center;position:relative;min-width:44px;min-height:44px}
+.kl-i-bell.is-ringing>svg{transform-origin:50% 8%;animation:kl-i-ring var(--kl-i-slow) var(--kl-i-ease) 2}
+.kl-i-bell>.kl-i-count{position:absolute;top:4px;right:4px;min-width:16px;padding:0 4px;border-radius:8px;background:var(--bad);color:var(--accent-fg);font:600 12px/16px var(--f-body);text-align:center}
+.kl-i-bell.is-ringing>.kl-i-count{animation:kl-m-pop var(--kl-i-slow) var(--kl-i-spring) both}
+@keyframes kl-i-ring{0%,100%{transform:none}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+
+/* 8 + 12 Toast stack with undo countdown: KlMicro.undo('Deleted "Report.pdf"', {commit, undo, ms}) */
+.kl-i-stack{position:fixed;left:50%;bottom:16px;z-index:2147483600;display:grid;gap:8px;width:min(400px,calc(100vw - 32px));transform:translateX(-50%);pointer-events:none}
+.kl-i-toast{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:var(--r-m);background:var(--fg);color:var(--bg);box-shadow:var(--shadow);pointer-events:auto;position:relative;overflow:hidden;animation:kl-i-in var(--kl-i-mid) var(--kl-i-spring) both}
+.kl-i-toast>button{min-height:44px;min-width:44px;padding:0 16px;border:0;border-radius:var(--r-s);background:transparent;color:inherit;font:600 16px var(--f-body);text-decoration:underline;cursor:pointer}
+.kl-i-toast>button:focus-visible{outline:2px solid var(--bg);outline-offset:-4px}
+.kl-i-toast>i{position:absolute;left:0;right:0;bottom:0;height:4px;background:var(--accent);transform-origin:left;animation:kl-i-bar var(--kl-i-ms,5000ms) linear both}
+.kl-i-toast.is-out{opacity:0;transform:translateY(8px);transition:opacity var(--kl-i-fast),transform var(--kl-i-fast)}
+.kl-i-stack>.kl-i-toast:not(:last-child){opacity:.92}
+@keyframes kl-i-in{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes kl-i-bar{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+
+/* 13 Slide to confirm: a real <input type=range> inside .kl-i-slide (keyboard: arrow keys or End) */
+.kl-i-slide{position:relative;display:grid;align-items:center;height:56px;border-radius:28px;background:var(--soft);border:1px solid var(--rule);overflow:hidden;isolation:isolate}
+.kl-i-slide>span{grid-area:1/1;text-align:center;font-weight:600;color:var(--muted);pointer-events:none;opacity:calc(1 - var(--kl-i-p,0));transition:opacity var(--kl-i-fast)}
+.kl-i-slide>input{grid-area:1/1;-webkit-appearance:none;appearance:none;width:100%;height:56px;margin:0;background:transparent;cursor:grab;touch-action:pan-y}
+.kl-i-slide>input:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:28px}
+.kl-i-slide>input::-webkit-slider-thumb{-webkit-appearance:none;width:48px;height:48px;border-radius:50%;background:var(--accent);box-shadow:var(--shadow);border:0}
+.kl-i-slide>input::-moz-range-thumb{width:48px;height:48px;border-radius:50%;background:var(--accent);box-shadow:var(--shadow);border:0}
+.kl-i-slide.is-back>input{transition:none}
+.kl-i-slide.is-done{background:var(--ok);border-color:var(--ok)}
+.kl-i-slide.is-done>span{color:var(--accent-fg);opacity:1}
+.kl-i-slide.is-done>input{cursor:default}
+
+/* 18 Streak flame: <div class="kl-i-streak"><span class="kl-i-flame" aria-hidden="true"></span><b>5</b> day streak</div> */
+.kl-i-streak{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.kl-i-streak>b{font-size:24px;line-height:1;font-variant-numeric:tabular-nums}
+.kl-i-flame{width:20px;height:28px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 75%,var(--gold) 0 30%,var(--flame) 31% 70%,var(--madder) 71%);transform-origin:50% 100%;animation:kl-i-flicker 1.6s ease-in-out infinite alternate}
+.kl-i-streak.is-cold>.kl-i-flame{background:var(--rule);animation:none}
+.kl-i-streak.is-up>b{animation:kl-m-pop var(--kl-i-slow) var(--kl-i-spring) both}
+.kl-i-days{display:flex;gap:4px;margin:0;padding:0;list-style:none}
+.kl-i-days>li{width:12px;height:12px;border-radius:50%;background:var(--rule)}
+.kl-i-days>li[data-on]{background:var(--flame)}
+@keyframes kl-i-flicker{from{transform:scale(1,1)}to{transform:scale(.94,1.06)}}
+
+/* 20 Swipe to delete: <li class="kl-i-swipe"><div class="kl-i-row">...</div><button class="kl-i-del">Delete</button></li> */
+.kl-i-list{margin:0;padding:0}
+.kl-i-swipe{position:relative;display:grid;overflow:hidden;border-radius:var(--r-m);background:var(--bad);list-style:none}
+.kl-i-swipe+.kl-i-swipe{margin-top:8px}
+.kl-i-swipe>.kl-i-row{grid-area:1/1;position:relative;z-index:1;min-height:56px;display:flex;align-items:center;gap:12px;padding:8px 16px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);transform:translateX(var(--kl-i-x,0px));transition:transform var(--kl-i-mid) var(--kl-i-ease);touch-action:pan-y}
+.kl-i-swipe.is-dragging>.kl-i-row{transition:none}
+.kl-i-swipe>.kl-i-del{grid-area:1/1;justify-self:end;min-width:88px;min-height:44px;border:0;background:transparent;color:var(--accent-fg);font:600 16px var(--f-body);cursor:pointer}
+.kl-i-swipe:focus-within>.kl-i-row,.kl-i-swipe.is-open>.kl-i-row{transform:translateX(-96px)}
+.kl-i-swipe>.kl-i-del:focus-visible{outline:2px solid var(--accent-fg);outline-offset:-4px}
+.kl-i-swipe.is-gone{opacity:0;transform:translateX(-24px);transition:opacity var(--kl-i-mid),transform var(--kl-i-mid)}
+
+@media (prefers-reduced-motion:reduce){
+  .kl-i-acc>summary::after,.kl-i-toast.is-out,.kl-i-swipe>.kl-i-row,.kl-i-swipe.is-gone,.kl-i-slide>span{transition:none}
+  .kl-i-acc[open]>:not(summary),.kl-i-bell.is-ringing>svg,.kl-i-bell.is-ringing>.kl-i-count,.kl-i-toast,.kl-i-flame,.kl-i-streak.is-up>b{animation:none}
+  .kl-i-toast>i{display:none}
+}
+@media (forced-colors:active){
+  .kl-i-toast,.kl-i-slide,.kl-i-swipe>.kl-i-row{border:1px solid CanvasText}
+  .kl-i-flame,.kl-i-days>li[data-on]{background:Highlight;forced-color-adjust:none}
+}

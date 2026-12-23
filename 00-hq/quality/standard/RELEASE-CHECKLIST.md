@@ -122,12 +122,12 @@ into its release note and mark each one done, not relevant (with why), or missin
 - [ ] M080 Reading Error Messages (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 - [ ] M122 Bot Check on Public Forms (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 - [ ] M123 Private Storage Buckets (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M200 Fewer alignment lines (web-page, web-app, browser-extension, mobile-app)
-- [ ] M203 All shades the same hue (web-page, web-app, browser-extension, mobile-app)
-- [ ] M274 Dated commits on GitHub as proof of creation (web-page, web-app, browser-extension, mobile-app, digital-product)
-- [ ] M275 Trademark decision (owner's call) (web-page, web-app, browser-extension, mobile-app, digital-product)
-- [ ] M290 Free tools and free models only; agents use the best free model per task (agent-system, chat-bot)
-- [ ] M292 Every claim and number on a page has a source (web-page, web-app, browser-extension, mobile-app, digital-product)
+- [ ] M204 Fewer alignment lines (web-page, web-app, browser-extension, mobile-app)
+- [ ] M207 All shades the same hue (web-page, web-app, browser-extension, mobile-app)
+- [ ] M278 Dated commits on GitHub as proof of creation (web-page, web-app, browser-extension, mobile-app, digital-product)
+- [ ] M279 Trademark decision (owner's call) (web-page, web-app, browser-extension, mobile-app, digital-product)
+- [ ] M294 Free tools and free models only; agents use the best free model per task (agent-system, chat-bot)
+- [ ] M296 Every claim and number on a page has a source (web-page, web-app, browser-extension, mobile-app, digital-product)
 
 ## security
 
@@ -163,10 +163,10 @@ into its release note and mark each one done, not relevant (with why), or missin
 ## motion
 
 - [ ] M071 Memory Leaks (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M277 No animation on actions done 100+ times a day (web-page, web-app, browser-extension, mobile-app)
-- [ ] M278 Ease-out for entering, ease-in for leaving; no linear UI motion (web-page, web-app, browser-extension, mobile-app)
-- [ ] M279 UI motion 150-300 ms; nothing over 500 ms blocks the user (web-page, web-app, browser-extension, mobile-app)
-- [ ] M281 Animations are interruptible (no locked UI while animating) (web-page, web-app, browser-extension, mobile-app)
+- [ ] M281 No animation on actions done 100+ times a day (web-page, web-app, browser-extension, mobile-app)
+- [ ] M282 Ease-out for entering, ease-in for leaving; no linear UI motion (web-page, web-app, browser-extension, mobile-app)
+- [ ] M283 UI motion 150-300 ms; nothing over 500 ms blocks the user (web-page, web-app, browser-extension, mobile-app)
+- [ ] M285 Animations are interruptible (no locked UI while animating) (web-page, web-app, browser-extension, mobile-app)
 
 ## payments
 
@@ -176,9 +176,9 @@ into its release note and mark each one done, not relevant (with why), or missin
 - [ ] M145 Clone Test (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
 - [ ] M146 Owner Admin Page (serverless-function, chat-bot, agent-system, web-app, trading-bot, web-app)
 - [ ] M147 Feature Off Switch Without a Deploy (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system)
-- [ ] M213 Urgency in words (web-page, web-app, browser-extension, mobile-app)
-- [ ] M286 Built for the whole world: global prices/currencies, not India-only (web-page, web-app, browser-extension, mobile-app, digital-product)
-- [ ] M287 Payments: Razorpay (India) + PayPal (abroad), live keys only in env (web-page, web-app, browser-extension, digital-product)
+- [ ] M217 Urgency in words (web-page, web-app, browser-extension, mobile-app)
+- [ ] M290 Built for the whole world: global prices/currencies, not India-only (web-page, web-app, browser-extension, mobile-app, digital-product)
+- [ ] M291 Payments: Razorpay (India) + PayPal (abroad), live keys only in env (web-page, web-app, browser-extension, digital-product)
 
 ## seo
 
@@ -189,12 +189,12 @@ into its release note and mark each one done, not relevant (with why), or missin
 
 ## design
 
-- [ ] M204 Buttons on one line (web-page, web-app, browser-extension, mobile-app)
-- [ ] M205 Eased gradients (web-page, web-app, browser-extension, mobile-app)
-- [ ] M207 Fade overlaps as a group (web-page, web-app, browser-extension, mobile-app)
-- [ ] M208 Highlights stick out (web-page, web-app, browser-extension, mobile-app)
-- [ ] M215 Tint shadows on colour (web-page, web-app, browser-extension, mobile-app)
+- [ ] M208 Buttons on one line (web-page, web-app, browser-extension, mobile-app)
+- [ ] M209 Eased gradients (web-page, web-app, browser-extension, mobile-app)
+- [ ] M211 Fade overlaps as a group (web-page, web-app, browser-extension, mobile-app)
+- [ ] M212 Highlights stick out (web-page, web-app, browser-extension, mobile-app)
+- [ ] M219 Tint shadows on colour (web-page, web-app, browser-extension, mobile-app)
 
 ## content-brand
 
-- [ ] M289 Shown to the owner before going live or demoed (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app)
+- [ ] M293 Shown to the owner before going live or demoed (web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system, digital-product, mobile-app)

@@ -4445,6 +4445,78 @@
   "id": "M199"
  },
  {
+  "title": "Unique titles and descriptions",
+  "detail": "No two public pages on a site share a meta title or a meta description, so search shows each page on its own. Added 23 Dec 2026 from the \"Fresh Website SEO Process\" reel.",
+  "sources": [
+   "SEO-22"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M200"
+ },
+ {
+  "title": "Site (brand) name",
+  "detail": "Every public page has `og:site_name`; on the home page it equals the `name` in the WebSite JSON-LD, so search shows \"Kalpa Labs\" above our links. A product's own pages may use the product name (Tab Lifeboat). Same reel.",
+  "sources": [
+   "SEO-23"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M201"
+ },
+ {
+  "title": "Search and AI-search crawlers allowed",
+  "detail": "robots.txt never shuts out Googlebot, Bingbot, DuckDuckBot, Applebot, OAI-SearchBot, ChatGPT-User, PerplexityBot, Claude-SearchBot or Claude-User. Blocking training-only bots (GPTBot, ClaudeBot, Google-Extended, CCBot) stays each site's cho",
+  "sources": [
+   "SEO-24"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M202"
+ },
+ {
+  "title": "Old URLs redirect",
+  "detail": "Every internal 301/302/308 rule in `netlify.toml` or `_redirects` lands on a page that exists, so a moved page never becomes a dead link. When a page moves, add a 301 from the old path. Same reel.",
+  "sources": [
+   "SEO-25"
+  ],
+  "category": "seo",
+  "applies_to": [
+   "web-page",
+   "web-app"
+  ],
+  "check": "auto",
+  "how": [
+   "00-hq/site/tests/test_seo.py",
+   "lighthouse seo"
+  ],
+  "id": "M203"
+ },
+ {
   "title": "Fewer alignment lines",
   "detail": "every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
   "sources": [
@@ -4461,7 +4533,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M200"
+  "id": "M204"
  },
  {
   "title": "Meta tags + preview image",
@@ -4480,7 +4552,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs WARN `preview-image` + `test_seo.py` (SEO-CHECKS 4-6)"
   ],
-  "id": "M201"
+  "id": "M205"
  },
  {
   "title": "24 fps or more",
@@ -4499,7 +4571,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs WARN `low-fps`"
   ],
-  "id": "M202"
+  "id": "M206"
  },
  {
   "title": "All shades the same hue",
@@ -4518,7 +4590,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M203"
+  "id": "M207"
  },
  {
   "title": "Buttons on one line",
@@ -4537,7 +4609,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M204"
+  "id": "M208"
  },
  {
   "title": "Eased gradients",
@@ -4556,7 +4628,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M205"
+  "id": "M209"
  },
  {
   "title": "Slashed zeros in code",
@@ -4575,7 +4647,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs WARN `slashed-zero`"
   ],
-  "id": "M206"
+  "id": "M210"
  },
  {
   "title": "Fade overlaps as a group",
@@ -4594,7 +4666,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M207"
+  "id": "M211"
  },
  {
   "title": "Highlights stick out",
@@ -4613,7 +4685,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M208"
+  "id": "M212"
  },
  {
   "title": "Use the design system",
@@ -4632,7 +4704,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs `vibecheck.mjs` + review"
   ],
-  "id": "M209"
+  "id": "M213"
  },
  {
   "title": "Keep the focus ring",
@@ -4651,7 +4723,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs FAIL `focus-ring`"
   ],
-  "id": "M210"
+  "id": "M214"
  },
  {
   "title": "Nothing scrolls sideways",
@@ -4670,7 +4742,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs FAIL `sideways` + tap sweep"
   ],
-  "id": "M211"
+  "id": "M215"
  },
  {
   "title": "No thin small text",
@@ -4689,7 +4761,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs FAIL `thin-small-text`"
   ],
-  "id": "M212"
+  "id": "M216"
  },
  {
   "title": "Urgency in words",
@@ -4708,7 +4780,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M213"
+  "id": "M217"
  },
  {
   "title": "Full screens in svh",
@@ -4727,7 +4799,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs FAIL `vh-not-svh`"
   ],
-  "id": "M214"
+  "id": "M218"
  },
  {
   "title": "Tint shadows on colour",
@@ -4746,7 +4818,7 @@
   "how": [
    "screenshot review 390 px light+dark"
   ],
-  "id": "M215"
+  "id": "M219"
  },
  {
   "title": "Hang the quote marks",
@@ -4765,7 +4837,7 @@
   "how": [
    "00-hq/design/polishcheck.mjs WARN `hang-quotes`"
   ],
-  "id": "M216"
+  "id": "M220"
  },
  {
   "title": "Privacy policy",
@@ -4786,7 +4858,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M217"
+  "id": "M221"
  },
  {
   "title": "Terms of service",
@@ -4807,7 +4879,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M218"
+  "id": "M222"
  },
  {
   "title": "Refund policy",
@@ -4828,7 +4900,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M219"
+  "id": "M223"
  },
  {
   "title": "Cookie policy",
@@ -4849,7 +4921,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M220"
+  "id": "M224"
  },
  {
   "title": "Cookie consent banner (only if non-essential cookies/analytics are used; otherwise state \"essential cookies only\")",
@@ -4870,7 +4942,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M221"
+  "id": "M225"
  },
  {
   "title": "Check form consents (no pre-ticked boxes; consent text next to every form that collects data)",
@@ -4891,7 +4963,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M222"
+  "id": "M226"
  },
  {
   "title": "Collect only needed data (DPDP Act 2023 data minimisation)",
@@ -4912,7 +4984,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M223"
+  "id": "M227"
  },
  {
   "title": "Audit third-party SDKs/scripts (list each, what data it gets, remove unused)",
@@ -4933,7 +5005,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M224"
+  "id": "M228"
  },
  {
   "title": "Remove dark patterns (CCPA India Guidelines for Prevention and Regulation of Dark Patterns, 2023: no fake urgency, baske",
@@ -4954,7 +5026,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M225"
+  "id": "M229"
  },
  {
   "title": "No hidden fees (final price incl. GST/fees shown before pay)",
@@ -4975,7 +5047,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M226"
+  "id": "M230"
  },
  {
   "title": "No fake reviews (only real reviews; CCPA/BIS online review standard IS 19000:2022)",
@@ -4996,7 +5068,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M227"
+  "id": "M231"
  },
  {
   "title": "No unsupported claims (every claim/number has a source or is removed)",
@@ -5017,7 +5089,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M228"
+  "id": "M232"
  },
  {
   "title": "Alt text on every meaningful image",
@@ -5038,7 +5110,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M229"
+  "id": "M233"
  },
  {
   "title": "Colour contrast WCAG 2.2 AA (4.5:1 text, 3:1 large text/UI)",
@@ -5059,7 +5131,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M230"
+  "id": "M234"
  },
  {
   "title": "Keyboard navigation (tab order, visible focus, no traps, skip link)",
@@ -5080,7 +5152,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M231"
+  "id": "M235"
  },
  {
   "title": "Business details (name, contact email, grievance officer contact per Consumer Protection (E-Commerce) Rules 2020; NO str",
@@ -5101,7 +5173,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M232"
+  "id": "M236"
  },
  {
   "title": "Age consent for kids (DPDP: verifiable parental consent for under-18 data; no tracking/targeted ads at children)",
@@ -5122,7 +5194,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M233"
+  "id": "M237"
  },
  {
   "title": "Unsubscribe link in every marketing email/message",
@@ -5143,7 +5215,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M234"
+  "id": "M238"
  },
  {
   "title": "License stock images/fonts/icons (record source + licence for each asset)",
@@ -5164,7 +5236,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M235"
+  "id": "M239"
  },
  {
   "title": "Data deletion option (user can request deletion; documented process + response time)",
@@ -5185,7 +5257,7 @@
   "how": [
    "00-hq/tools/launch20.py"
   ],
-  "id": "M236"
+  "id": "M240"
  },
  {
   "title": "Project doc: CONSTRAINTS.md",
@@ -5209,7 +5281,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M237"
+  "id": "M241"
  },
  {
   "title": "Project doc: ARCHITECTURE.md",
@@ -5233,7 +5305,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M238"
+  "id": "M242"
  },
  {
   "title": "Project doc: DECISIONS.md",
@@ -5257,7 +5329,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M239"
+  "id": "M243"
  },
  {
   "title": "Project doc: FLOW.md",
@@ -5281,7 +5353,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M240"
+  "id": "M244"
  },
  {
   "title": "Project doc: CLAUDE.md / AGENTS.md",
@@ -5305,7 +5377,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M241"
+  "id": "M245"
  },
  {
   "title": "Project doc: HANDOVER.md",
@@ -5329,7 +5401,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M242"
+  "id": "M246"
  },
  {
   "title": "Project doc: CHECKLIST.md",
@@ -5353,7 +5425,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M243"
+  "id": "M247"
  },
  {
   "title": "Project doc: BUGS.md",
@@ -5377,7 +5449,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M244"
+  "id": "M248"
  },
  {
   "title": "Project doc: ROADMAP.md",
@@ -5401,7 +5473,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M245"
+  "id": "M249"
  },
  {
   "title": "Project doc: ROLLBACK.md",
@@ -5425,7 +5497,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M246"
+  "id": "M250"
  },
  {
   "title": "Project doc: DEPENDENCIES.md",
@@ -5449,7 +5521,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M247"
+  "id": "M251"
  },
  {
   "title": "Project doc: DIFFS.md",
@@ -5473,7 +5545,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M248"
+  "id": "M252"
  },
  {
   "title": "Project doc: ENV.template.md",
@@ -5497,7 +5569,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M249"
+  "id": "M253"
  },
  {
   "title": "Project doc: MODELS.md",
@@ -5521,7 +5593,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M250"
+  "id": "M254"
  },
  {
   "title": "Project doc: MENTAL-MODEL.md",
@@ -5545,7 +5617,7 @@
   "how": [
    "00-hq/tools/test_project_docs.py"
   ],
-  "id": "M251"
+  "id": "M255"
  },
  {
   "title": "Overfitting",
@@ -5562,7 +5634,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M252"
+  "id": "M256"
  },
  {
   "title": "Revenge trading",
@@ -5579,7 +5651,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M253"
+  "id": "M257"
  },
  {
   "title": "Look-ahead bias",
@@ -5596,7 +5668,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M254"
+  "id": "M258"
  },
  {
   "title": "FOMO entries",
@@ -5613,7 +5685,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M255"
+  "id": "M259"
  },
  {
   "title": "Averaging down",
@@ -5630,7 +5702,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M256"
+  "id": "M260"
  },
  {
   "title": "Over-leverage",
@@ -5647,7 +5719,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M257"
+  "id": "M261"
  },
  {
   "title": "Gambler's fallacy",
@@ -5664,7 +5736,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M258"
+  "id": "M262"
  },
  {
   "title": "Ignoring costs",
@@ -5681,7 +5753,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M259"
+  "id": "M263"
  },
  {
   "title": "Survivorship bias",
@@ -5698,7 +5770,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M260"
+  "id": "M264"
  },
  {
   "title": "No stop-loss",
@@ -5715,7 +5787,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M261"
+  "id": "M265"
  },
  {
   "title": "Small samples",
@@ -5732,7 +5804,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M262"
+  "id": "M266"
  },
  {
   "title": "Confirmation bias",
@@ -5749,7 +5821,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M263"
+  "id": "M267"
  },
  {
   "title": "Recency bias",
@@ -5766,7 +5838,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M264"
+  "id": "M268"
  },
  {
   "title": "Anchoring",
@@ -5783,7 +5855,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M265"
+  "id": "M269"
  },
  {
   "title": "Sunk cost",
@@ -5800,7 +5872,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M266"
+  "id": "M270"
  },
  {
   "title": "Correlation is not causation",
@@ -5817,7 +5889,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M267"
+  "id": "M271"
  },
  {
   "title": "Regime blindness",
@@ -5834,7 +5906,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M268"
+  "id": "M272"
  },
  {
   "title": "Data snooping",
@@ -5851,7 +5923,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M269"
+  "id": "M273"
  },
  {
   "title": "All-in on one",
@@ -5868,7 +5940,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M270"
+  "id": "M274"
  },
  {
   "title": "Ignoring tail risk",
@@ -5885,7 +5957,7 @@
    "07-trading/tests/test_metrics_reel_checklist.py",
    "07-trading/tests/test_a247_gate_checklist.py"
   ],
-  "id": "M271"
+  "id": "M275"
  },
  {
   "title": "Terms forbid copying and scraping",
@@ -5906,7 +5978,7 @@
    "00-hq/tools/launch20.py (copyright)",
    "grep terms page"
   ],
-  "id": "M272"
+  "id": "M276"
  },
  {
   "title": "Copyright line in the footer of every customer page",
@@ -5927,7 +5999,7 @@
    "00-hq/tools/launch20.py (copyright)",
    "grep terms page"
   ],
-  "id": "M273"
+  "id": "M277"
  },
  {
   "title": "Dated commits on GitHub as proof of creation",
@@ -5947,7 +6019,7 @@
   "how": [
    "owner"
   ],
-  "id": "M274"
+  "id": "M278"
  },
  {
   "title": "Trademark decision (owner's call)",
@@ -5967,7 +6039,7 @@
   "how": [
    "owner"
   ],
-  "id": "M275"
+  "id": "M279"
  },
  {
   "title": "Tap/touch feedback wherever the page is touched",
@@ -5987,7 +6059,7 @@
    "scorecard tap_feedback",
    "00-hq/design/test_tap.py"
   ],
-  "id": "M276"
+  "id": "M280"
  },
  {
   "title": "No animation on actions done 100+ times a day",
@@ -6006,7 +6078,7 @@
   "how": [
    "review-animations skill"
   ],
-  "id": "M277"
+  "id": "M281"
  },
  {
   "title": "Ease-out for entering, ease-in for leaving; no linear UI motion",
@@ -6025,7 +6097,7 @@
   "how": [
    "review-animations skill"
   ],
-  "id": "M278"
+  "id": "M282"
  },
  {
   "title": "UI motion 150-300 ms; nothing over 500 ms blocks the user",
@@ -6044,7 +6116,7 @@
   "how": [
    "review-animations skill"
   ],
-  "id": "M279"
+  "id": "M283"
  },
  {
   "title": "Respect prefers-reduced-motion everywhere",
@@ -6063,7 +6135,7 @@
   "how": [
    "grep @media (prefers-reduced-motion) per CSS"
   ],
-  "id": "M280"
+  "id": "M284"
  },
  {
   "title": "Animations are interruptible (no locked UI while animating)",
@@ -6082,7 +6154,7 @@
   "how": [
    "review-animations skill"
   ],
-  "id": "M281"
+  "id": "M285"
  },
  {
   "title": "Animate only transform/opacity (no layout jank, CLS under 0.1)",
@@ -6101,7 +6173,7 @@
   "how": [
    "lighthouse cls"
   ],
-  "id": "M282"
+  "id": "M286"
  },
  {
   "title": "Never show the owner's street address anywhere",
@@ -6126,7 +6198,7 @@
    "scorecard owner_address_like",
    "launch20.py row 16"
   ],
-  "id": "M283"
+  "id": "M287"
  },
  {
   "title": "Never show the code repository link publicly",
@@ -6151,7 +6223,7 @@
    "scorecard owner_repo_link",
    "gate grep"
   ],
-  "id": "M284"
+  "id": "M288"
  },
  {
   "title": "Client pages carry only what a client needs (no agents, models, build status)",
@@ -6171,7 +6243,7 @@
   "how": [
    "scorecard internal_words"
   ],
-  "id": "M285"
+  "id": "M289"
  },
  {
   "title": "Built for the whole world: global prices/currencies, not India-only",
@@ -6191,7 +6263,7 @@
   "how": [
    "region.js / pricing review"
   ],
-  "id": "M286"
+  "id": "M290"
  },
  {
   "title": "Payments: Razorpay (India) + PayPal (abroad), live keys only in env",
@@ -6210,7 +6282,7 @@
   "how": [
    "PAYMENTS.md review"
   ],
-  "id": "M287"
+  "id": "M291"
  },
  {
   "title": "Tested like a real customer on a phone, 390 px light and dark",
@@ -6230,7 +6302,7 @@
    "ui-audit.yml",
    "site-scorecard.yml"
   ],
-  "id": "M288"
+  "id": "M292"
  },
  {
   "title": "Shown to the owner before going live or demoed",
@@ -6254,7 +6326,7 @@
   "how": [
    "owner"
   ],
-  "id": "M289"
+  "id": "M293"
  },
  {
   "title": "Free tools and free models only; agents use the best free model per task",
@@ -6271,7 +6343,7 @@
   "how": [
    "MODELS.md review"
   ],
-  "id": "M290"
+  "id": "M294"
  },
  {
   "title": "Kalpa design system: tokens.css, approved fonts and palette only",
@@ -6291,7 +6363,7 @@
    "vibecheck.test.mjs",
    "scorecard font families"
   ],
-  "id": "M291"
+  "id": "M295"
  },
  {
   "title": "Every claim and number on a page has a source",
@@ -6311,7 +6383,7 @@
   "how": [
    "facts-audit.yml"
   ],
-  "id": "M292"
+  "id": "M296"
  },
  {
   "title": "Exam syllabus checked against the latest official notice + expert sources",
@@ -6327,6 +6399,6 @@
   "how": [
    "kit-factcheck.yml"
   ],
-  "id": "M293"
+  "id": "M297"
  }
 ]

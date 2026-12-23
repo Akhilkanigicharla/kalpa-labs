@@ -38,6 +38,19 @@
     "https://internal.kalpa.com/recent-results"
    ],
    "history": []
+  },
+  "IDEA0048": {
+   "title": "Performance Dashboard Browser Extension",
+   "owner": "exec-gatekeeper",
+   "component": "extension",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-23T16:25:09Z",
+   "rice": 666.67,
+   "sources": [
+    "https://internal.kalpa.com/recent-results"
+   ],
+   "history": []
   }
  },
  "incidents": [],

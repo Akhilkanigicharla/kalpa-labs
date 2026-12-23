@@ -771,10 +771,42 @@
     "https://internal.kalpa.com/recent-results"
    ],
    "revenue_month_inr": 10000,
-   "status": "scored",
+   "status": "in pipeline",
    "rice": 666.67,
    "id": "IDEA0048",
    "at": "2026-12-23T16:12:17Z"
+  },
+  {
+   "title": "Automated Task Quality & Ownership Audit",
+   "kind": "process",
+   "why": "The results show a significant gap between task volume and 'good' outcomes (e.g., CEO orchestrator: 3/7 good; Chief of staff: 2/7 good). Implementing a strict pre-completion quality gate and mandatory owner assignment (currently 0 tasks for Owner registry keeper) would reduce rework and improve reliability scores.",
+   "by": "exec-gatekeeper",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0049",
+   "at": "2026-12-23T16:25:09Z"
+  },
+  {
+   "title": "Reliability Scorecard Dashboard",
+   "kind": "app",
+   "why": "Current metrics (3.0-3.5 stars) are inconsistent. A simple internal dashboard that visualizes 'good task' rates per role would allow the Gatekeeper board to identify underperforming roles (like Chief of staff) and enforce corrective actions, directly improving the 'reliability' aspect of the business.",
+   "by": "exec-gatekeeper",
+   "reach": 50.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0050",
+   "at": "2026-12-23T16:25:09Z"
   }
  ]
 }

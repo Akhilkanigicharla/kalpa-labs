@@ -2376,6 +2376,39 @@
     ]
    },
    "started": "2026-12-23T16:10:44Z"
+  },
+  {
+   "id": "AR030",
+   "agent": "Pratidwandi",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mark any claim of success or performance as UNVERIFIED unless explicitly supported by the repository files."
+   },
+   "baseline": {
+    "rate": 0.42857142857142855,
+    "n": 7,
+    "passes": 3
+   },
+   "snapshot": {
+    "M-b3-tracker-2026w51-competitor": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-competitor": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-competitor": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-competitor": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T16:25:06Z"
   }
  ],
  "log": [
@@ -2669,6 +2702,15 @@
    "id": "AR029",
    "agent": "Kalpa",
    "line": "Before you finish, mark every number, price, date or claim that is not in the REPO FILES as UNVERIFIED.",
+   "baseline_rate": 0.429,
+   "baseline_n": 7
+  },
+  {
+   "at": "2026-12-23T16:25:06Z",
+   "event": "started",
+   "id": "AR030",
+   "agent": "Pratidwandi",
+   "line": "Mark any claim of success or performance as UNVERIFIED unless explicitly supported by the repository files.",
    "baseline_rate": 0.429,
    "baseline_n": 7
   }

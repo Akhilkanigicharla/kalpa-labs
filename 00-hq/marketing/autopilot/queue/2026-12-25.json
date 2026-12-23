@@ -14,20 +14,19 @@
    "due": "2026-12-25T03:00:00+00:00",
    "text": "TGPSC Group 3 · India's achievements in science: 3 memory tricks from the syllabus\n\n1. India's achievements in science\n   ఇస్రోను సంవత్సరాల తాడుపై పెట్టండి: ఆర్యభట్ట, భారత తొలి ఉపగ్రహం, 1975; చంద్రయాన్-1, 2008; మంగళయాన్ ప్రయోగం 2013, అంగారక కక్ష్యలోకి 2014; చంద్రయాన్-3 చంద్రుని దక్షిణ ధ్రువం దగ్గర 2023 ఆగస్టు 23న దిగింది.\n   ISRO on a rope of years: Aryabhata, India's first satellite, 1975; Chandrayaan-1, 2008; Mangalyaan launched 2013, in Mars orbit 2014; Chandrayaan-3 landed near the Moon's south pole on 23 August 2023.\n\n2. Environmental issues\n   మూడు సమావేశాలు గొలుసుగా: స్టాక్‌హోమ్ 1972, రియో ధరిత్రీ సదస్సు 1992, పారిస్ ఒప్పందం 2015. రెండు ప్రోటోకాల్‌లు: మాంట్రియల్ 1987 ఓజోన్ పొర కోసం, క్యోటో 1997 హరితగృహ వాయువుల కోసం.\n   Three meetings as a chain: Stockholm 1972, Rio Earth Summit 1992, Paris Agreement 2015. Two protocols: Montreal 1987 is for the ozone layer, Kyoto 1997 is for greenhouse gases.\n\n3. Disaster management\n   విపత్తు నిర్వహణ చట్టం, 2005. మూడు స్థాయులు, మూడు అధిపతులు: జాతీయ సంస్థ (NDMA) ప్రధానమంత్రి, రాష్ట్ర సంస్థ ముఖ్యమంత్రి, జిల్లా సంస్థ కలెక్టర్. ప్రధాని, ముఖ్యమంత్రి, కలెక్టర్ అని గుర్తుంచుకోండి.\n   Disaster Management Act, 2005. Three levels, three heads: national authority (NDMA) with the Prime Minister, state authority with the Chief Minister, district authority with the Collector. Remember PM, CM, Collector.\n\nSave this post for revision. #TGPSC #Group3",
    "image": null,
-   "problems": [
-    "legal: 1. P0 · L1 · MISSING: Website footer with identity details (site-wide check) · Rule: E-commerce rules require identity, address, email, and phone on platform footer · Fix: Ensure the website/platform hosting this brand account features full contact and legal identity details."
-   ],
-   "status": "legal_hold",
-   "tries": 1,
+   "problems": [],
+   "status": "waiting",
+   "tries": 2,
    "results": {},
-   "card": null,
-   "made_at": "2026-12-22T19:38:33.081047+00:00",
+   "card": 252,
+   "made_at": "2026-12-23T06:31:42.292528+00:00",
    "legal": {
     "by": "Vidhi",
-    "model": "gemini-3.5-flash-lite",
-    "state": "blocked",
-    "notes": "1. P0 · L1 · MISSING: Website footer with identity details (site-wide check) · Rule: E-commerce rules require identity, address, email, and phone on platform footer · Fix: Ensure the website/platform hosting this brand account features full contact and legal identity details."
-   }
+    "model": "qwen/qwen3.8-27b",
+    "state": "clear",
+    "notes": ""
+   },
+   "asked_at": "2026-12-23T06:36:17.800675+00:00"
   },
   {
    "id": "20261225-tg-evening",
@@ -47,10 +46,10 @@
     "legal: no free model answered"
    ],
    "status": "legal_wait",
-   "tries": 1,
+   "tries": 2,
    "results": {},
    "card": null,
-   "made_at": "2026-12-22T19:40:05.406013+00:00",
+   "made_at": "2026-12-23T06:33:13.868725+00:00",
    "legal": {
     "by": "Vidhi",
     "model": "",

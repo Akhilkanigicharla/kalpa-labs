@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "pinveil/pad",
+  "title": "PinVeil PIN pad",
+  "category": "widgets",
+  "icon": "lock",
+  "description": "A PIN pad whose digits never enter the page. The PIN is checked on your server.",
+  "textdomain": "pinveil",
+  "attributes": {
+    "user": { "type": "string", "default": "current" },
+    "mode": { "type": "string", "enum": ["shuffle", "shift", "veil"], "default": "shuffle" },
+    "redirect": { "type": "string", "default": "" }
+  },
+  "supports": { "html": false, "multiple": false },
+  "editorScript": "pinveil-block-editor"
+}

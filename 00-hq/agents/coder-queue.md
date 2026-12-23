@@ -7,3 +7,4 @@ Add a task as `- [ ] what to do, which files`. A delivered task stays here; the 
 
 - [ ] In 00-hq/oracle-coder/README.md, add a short "How to add a task" section that matches this queue file's rules.
 - [ ] In 00-hq/oracle-coder/README.md, add a "How to add a task" section (3-5 lines) that repeats the rules at the top of 00-hq/agents/coder-queue.md.
+- [ ] A521 (assigned by Claude, 22 Dec): in 00-hq/tools/legal_pages.py add one Terms clause: the site's text, design, code, prompts and data may not be copied, scraped or used to train or build a competing product; keep the existing "for your own use" line. Add a test for the clause in 00-hq/site/tests/test_legal_pages.py. Draft only; the legal team reads it before anything goes live.

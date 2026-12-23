@@ -59,7 +59,9 @@
    "channels": [
     "instagram",
     "facebook",
-    "threads"
+    "threads",
+    "mastodon",
+    "discord"
    ],
    "rotate": [
     "b1",
@@ -115,7 +117,8 @@
    "time": "19:00",
    "channels": [
     "bluesky",
-    "threads"
+    "threads",
+    "mastodon"
    ],
    "rotate": [
     "b4",

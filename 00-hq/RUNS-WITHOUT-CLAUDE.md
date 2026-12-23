@@ -16,7 +16,7 @@ Claude is only used for *building and fixing* (threads, build sprint) and for 5 
 | b1 BotBhai | demo bot, add-ons page | Netlify | No | worlds-health |
 | b3 Exam kits | shop, tracker, pay page, Razorpay functions, exam alerts | Netlify functions, `exam-alerts.yml` | No | worlds-health, smoke |
 | b4 Tab Lifeboat | extension (runs in the buyer's browser), site, store listing, licence functions | Chrome Web Store, GitHub Pages, Netlify functions | No | worlds-health |
-| b5 Telugu deals | pick + post deals | `deals-picker.yml`, `deals-poster.yml` (Cuelinks, tag kalpalabs-21) | No | worlds-health |
+| b5 Telugu deals | pick + post deals | `deals-picker.yml`, `deals-poster.yml` (Cuelinks, tag kalpalabs21-21) | No | worlds-health |
 | b6 FinOps | site page, demo | static | No | (nothing live to watch) |
 | b7 Trading Lab | gold bot on Oracle 1; Nifty paper bot; demo-vs-replay check | MT5 on Oracle; `b7-bot.yml`, `paper-trade.yml`, `gold-demo-daily.yml` | No | worlds-health (read-only SSH every hour) |
 | b8 Micro-apps | QR + apps pages and checkout | Netlify (when deployed) | No | add a check once live |

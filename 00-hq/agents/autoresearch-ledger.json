@@ -837,6 +837,71 @@
     ]
    },
    "started": "2026-12-23T11:15:18Z"
+  },
+  {
+   "id": "AR015",
+   "agent": "Oracle",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mark any external or unavailable event dates as UNVERIFIED or use explicit fallback text if not found directly in the provided files."
+   },
+   "baseline": {
+    "rate": 0.25,
+    "n": 8,
+    "passes": 2
+   },
+   "snapshot": {
+    "K021": [
+     0,
+     true
+    ],
+    "K031": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261217": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261217": [
+     3,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261218": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261218": [
+     1,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261221": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261221": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261222": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261222": [
+     1,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261223": [
+     1,
+     false
+    ],
+    "R-b7-desk-news-20261223": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T11:27:13Z"
   }
  ],
  "log": [
@@ -997,6 +1062,15 @@
    "line": "Always generate a complete response containing all six required numbered items before finishing.",
    "baseline_rate": 0.2,
    "baseline_n": 5
+  },
+  {
+   "at": "2026-12-23T11:27:13Z",
+   "event": "started",
+   "id": "AR015",
+   "agent": "Oracle",
+   "line": "Mark any external or unavailable event dates as UNVERIFIED or use explicit fallback text if not found directly in the provided files.",
+   "baseline_rate": 0.25,
+   "baseline_n": 8
   }
  ],
  "floor_since": {}

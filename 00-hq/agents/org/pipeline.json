@@ -12,6 +12,19 @@
     "https://internal.kalpa.com/recent-results"
    ],
    "history": []
+  },
+  "IDEA0034": {
+   "title": "Premium Exam‑Kit Subscription",
+   "owner": "exec-gatekeeper",
+   "component": "kit",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-23T13:13:45Z",
+   "rice": 166.67,
+   "sources": [
+    "https://internal.kalpa.com/recent-results"
+   ],
+   "history": []
   }
  },
  "incidents": [],

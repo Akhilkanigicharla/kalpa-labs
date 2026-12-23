@@ -543,10 +543,42 @@
     "https://internal.kalpa.com/recent-results"
    ],
    "revenue_month_inr": 100000,
-   "status": "scored",
+   "status": "in pipeline",
    "rice": 166.67,
    "id": "IDEA0034",
    "at": "2026-12-23T12:53:42Z"
+  },
+  {
+   "title": "Task Performance Dashboard API",
+   "kind": "api",
+   "why": "Recent internal metrics show low ratios of good tasks (e.g., CEO orchestrator 3/7 good, Chief of staff 2/7 good). An API that aggregates task outcomes, star ratings, and completion rates will give teams real‑time visibility, enable data‑driven process tweaks, and increase overall reliability.",
+   "by": "exec-gatekeeper",
+   "reach": 250.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0035",
+   "at": "2026-12-23T13:13:45Z"
+  },
+  {
+   "title": "Professional Reporting Kit",
+   "kind": "kit",
+   "why": "Clients perceive Kalpa as a collection of small tools; offering a ready‑made, brandable reporting kit (templates, export to PDF/HTML, automated summary of exam‑kit results) will raise the professional image and open a premium upsell channel.",
+   "by": "exec-gatekeeper",
+   "reach": 600.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0036",
+   "at": "2026-12-23T13:13:45Z"
   }
  ]
 }

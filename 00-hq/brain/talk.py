@@ -24,7 +24,10 @@ class Talk:
         """Reads changed wiki pages into the private search file (a few per step, so the bot never waits)."""
         if not self.notion:
             return "off"
-        return f"{self.notion.index_step(self.notion_db())} pages read"
+        n = self.notion.index_step(self.notion_db())
+        if n:  # one log line per step that read pages, so a status check can show the brain is reading Notion
+            self.st.log("notion", read=n)
+        return f"{n} pages read"
 
     def say_logged(self, text, heading):
         """Sends to Akhil's chat and writes the same note on the brain's own Notion page."""

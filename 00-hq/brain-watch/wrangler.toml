@@ -8,6 +8,9 @@ crons = ["*/15 * * * *"]
 binding = "DB"
 database_name = "kalpa-brain"
 database_id = "c1717b85-df7d-47e3-ae18-bf90967aa313"
+[ai]
+binding = "AI"   # Workers AI, account's own free 10,000 neurons a day; the brain's last model
 [vars]
 ENABLED = "1"     # "0" = kill switch (beats still kept, no Telegram)
 QUIET_MIN = "45"  # minutes without a beat before Akhil hears about it
+SUBDOMAIN = "kalpalabs"  # workers.dev name made if the account has none (Cloudflare needs one for cron triggers)

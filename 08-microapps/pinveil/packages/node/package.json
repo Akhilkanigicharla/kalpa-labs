@@ -1,0 +1,16 @@
+{
+  "name": "@kalpalabs/pinveil-node",
+  "version": "0.2.0",
+  "private": true,
+  "description": "PinVeil server library for Node.js: set PINs, create sessions, verify results, read events, check webhook signatures. Zero dependencies.",
+  "license": "UNLICENSED",
+  "main": "./src/index.cjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": { "types": "./src/index.d.ts", "import": "./src/index.mjs", "require": "./src/index.cjs" },
+    "./package.json": "./package.json"
+  },
+  "files": ["src", "README.md"],
+  "engines": { "node": ">=18.17" },
+  "scripts": { "test": "node --test test/*.test.mjs" }
+}

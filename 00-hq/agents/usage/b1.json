@@ -1,9 +1,9 @@
 {
  "calls": {
-  "GEMINI_API_KEY|gemini-3.8-flash": 4,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 4,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 4,
-  "OPENROUTER_API_KEY|google/gemma-4-31b-it:free": 2
+  "GEMINI_API_KEY|gemini-3.8-flash": 8,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 8,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 8,
+  "OPENROUTER_API_KEY|google/gemma-4-31b-it:free": 4
  },
  "date": "2026-12-23",
  "spent": []

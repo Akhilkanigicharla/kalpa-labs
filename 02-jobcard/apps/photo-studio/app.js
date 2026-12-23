@@ -1,10 +1,17 @@
 // Kalpa Photo Studio UI. Everything runs on the device: no uploads, no outside requests (see the CSP in index.html).
-import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, faceToHead, mmToPx, SHEETS, fileProblem, imageProblem, isHeic } from './core.mjs';
+import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, mmToPx, SHEETS, fileProblem, imageProblem, isHeic } from './core.mjs';
+import { photoChecks, summary } from './quality.mjs';
+import { levelAngle } from './adjust.mjs';
+import { analyse } from './vision.mjs';
+import { rotated, drawRotated, measure, workHeadBox, compose } from './studio.mjs';
 import { checkUnlock, restoreUnlock, markLayout } from './unlock.mjs';
 
 const $ = id => document.getElementById(id);
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-const state = { specs: [], spec: null, src: null, img: { w: 0, h: 0 }, box: null, drag: null, scale: 1 };
+// orig = the photo as chosen; src = the working copy (straightened when the rule allows edits); m = what the face finder measured.
+const state = { specs: [], spec: null, src: null, img: { w: 0, h: 0 }, box: null, drag: null, scale: 1,
+  orig: null, origDim: { w: 0, h: 0 }, k: 1, m: null, angle: 0, workDeg: 0, workMask: null, workFace: null };
+const canEdit = () => !!state.spec && state.spec.edits !== 'none';
 
 // ---------- photo rules ----------
 // A failed first load (offline before the app was cached, a bad deploy) shows a plain message and a Retry button, never a blank picker.
@@ -13,9 +20,11 @@ async function loadSpecs() {
   try {
     const res = await fetch('specs.json');
     if (!res.ok) throw new Error(String(res.status));
-    const { specs } = await res.json();
+    const data = await res.json(), { specs } = data;
     if (!Array.isArray(specs) || !specs.length) throw new Error('empty');
     state.specs = specs;
+    const no = Array.isArray(data.not_offered) ? data.not_offered : [];
+    $('notOffered').textContent = no.length ? `Not offered: ${no.map(n => `${n.country} ${n.document.toLowerCase()} (${n.why})`).join(' ')}` : '';
     $('spec').innerHTML = specs.map(s => `<option value="${esc(s.id)}">${esc(s.country)} · ${esc(s.document)}</option>`).join('');
     pickSpec(specs[0].id);
   } catch {
@@ -55,7 +64,37 @@ function pickSpec(id) {
       </dl>
       ${s.notes ? `<p class="hint">${esc(s.notes)}</p>` : ''}
     </details>`;
+  syncEditControls();
+  if (state.orig && wantDeg() !== state.workDeg) rebuild();
   if (state.src) refresh();
+}
+
+// ---------- edit tools: only where the official rule does not forbid edits (specs.json "edits") ----------
+function syncEditControls() {
+  const ok = canEdit();
+  $('editTools').hidden = !ok;
+  $('noEdits').hidden = ok;
+  const hasMask = !!state.workMask;
+  $('bgTune').hidden = $('bgNote').hidden = !(ok && $('bgOn').checked && !hasMask);
+  $('levelRow').hidden = !(ok && state.m && state.m.face && Math.abs(state.autoAngle || 0) >= 0.5);
+  $('toneRow').hidden = !(ok && state.m && state.m.tone);
+}
+const wantDeg = () => (canEdit() && $('levelOn').checked ? state.angle : 0);
+// Rebuild the working copy for the current rotation; returns the auto head box when the face is known.
+function buildWork() {
+  const { w, h } = state.origDim, deg = wantDeg();
+  const r = rotated(state.orig, w, h, deg);
+  state.src = r.canvas; state.k = r.scale; state.workDeg = deg;
+  state.img = { w: r.canvas.width, h: r.canvas.height };
+  state.workMask = state.m && state.m.mask ? drawRotated(state.m.mask, w * r.scale, h * r.scale, deg) : null;
+  state.workFace = null;
+  if (state.m && state.m.face) { const hb = workHeadBox(state.m, w, h, deg, r.scale); state.workFace = hb.face; return hb.box; }
+  return null;
+}
+function rebuild() {
+  const box = buildWork();
+  if (box) state.box = box;
+  sizeEditor(); syncEditControls();
 }
 
 // ---------- choosing a photo ----------
@@ -73,17 +112,21 @@ async function loadFile(file) {
   }
   const big = imageProblem({ w: bmp.width, h: bmp.height });
   if (big) { if (bmp.close) bmp.close(); return showErr(big.msg); }
-  state.src = bmp;
-  state.img = { w: bmp.width, h: bmp.height };
+  if (state.orig && state.orig.close) state.orig.close();
+  state.orig = bmp; state.origDim = { w: bmp.width, h: bmp.height };
+  state.m = null; state.angle = 0; state.autoAngle = 0;
+  buildWork();
   $('saveMsg').textContent = '';
   const w = state.img.w * 0.35;
   state.box = { x: (state.img.w - w) / 2, y: state.img.h * 0.18, w, h: w * 1.3 };
   $('adjustCard').hidden = false;
   $('resultCard').hidden = false;
-  $('detect').hidden = !('FaceDetector' in window);
+  $('detect').hidden = true;
+  syncEditControls();
   sizeEditor();
   refresh();
   $('adjustCard').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  findFace();
 }
 function showErr(msg) { $('fileErr').textContent = msg; $('fileErr').hidden = false; }
 
@@ -163,38 +206,42 @@ function resizeBy(f) {
   refresh();
 }
 
-async function detectFace() {
-  const msg = $('detectMsg');
-  try {
-    const fd = new window.FaceDetector({ fastMode: false, maxDetectedFaces: 3 });
-    const faces = await fd.detect(state.src);
-    if (!faces.length) { msg.textContent = 'No face found. Fit the box by hand.'; return; }
-    const f = faces.map(x => x.boundingBox).sort((a, b) => b.width * b.height - a.width * a.height)[0];
-    state.box = faceToHead({ x: f.x, y: f.y, w: f.width, h: f.height });
-    msg.textContent = 'Face found. Check the box reaches the top of your hair and your chin.';
-    refresh();
-  } catch {
-    msg.textContent = 'Face finder is not available on this browser. Fit the box by hand.';
+// On-device face finder (vision.mjs). The box is placed for the person, who can still move it; with no face found,
+// or an old browser, the hand-fitted box stays and the checks say so. Never blocks saving.
+async function findFace() {
+  const msg = $('detectMsg'), token = state.orig;
+  $('finding').hidden = false;
+  msg.textContent = 'Looking for your face… The first time, the phone downloads the face finder (about 15 MB); after that it works offline.';
+  const { w, h } = state.origDim;
+  const res = await analyse(state.orig, w, h);
+  if (state.orig !== token) return; // a newer photo was chosen meanwhile
+  $('finding').hidden = true;
+  const m = measure(res, w, h);
+  state.m = m;
+  if (!m) msg.textContent = 'The face finder cannot run on this browser. Fit the box by hand.';
+  else if (!m.faces) msg.textContent = 'No face found. Fit the box by hand. Facing a window in even light helps the finder.';
+  else {
+    state.autoAngle = Math.round(levelAngle(m.face.eyeL, m.face.eyeR) * 10) / 10;
+    state.angle = state.autoAngle;
+    $('levelOn').checked = Math.abs(state.angle) >= 0.5;
+    msg.textContent = `Face found in ${((m.ms.face + m.ms.seg) / 1000).toFixed(1)} s. Check that the box runs from the top of your hair to your chin.`;
+    $('detect').hidden = false;
   }
+  rebuild();
+  refresh();
 }
+function resetToFace() { if (state.m && state.m.face) { rebuild(); refresh(); } }
 
 // ---------- rendering the photo ----------
-// Draw the crop into a w x h canvas, padding anything past the photo edge with the rule's background colour.
-function renderPhoto(cr, w, h, withBg) {
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  const ctx = c.getContext('2d', { willReadFrequently: withBg });
-  ctx.fillStyle = state.spec.fill_hex;
-  ctx.fillRect(0, 0, w, h);
-  const sx = Math.max(0, cr.x), sy = Math.max(0, cr.y);
-  const ex = Math.min(state.img.w, cr.x + cr.w), ey = Math.min(state.img.h, cr.y + cr.h);
-  if (ex > sx && ey > sy) {
-    const k = w / cr.w;
-    ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(state.src, sx, sy, ex - sx, ey - sy, (sx - cr.x) * k, (sy - cr.y) * k, (ex - sx) * k, (ey - sy) * k);
-  }
-  if (withBg) {
-    const data = ctx.getImageData(0, 0, w, h);
+// Draw the crop into a w x h canvas: flat rule colour past the photo edge, then (only where the rule allows edits)
+// whole-photo light/colour and the background. Face pixels are never moved or reshaped (studio.compose).
+function renderPhoto(cr, w, h) {
+  const edit = canEdit(), bg = edit && $('bgOn').checked;
+  const tone = edit && $('toneOn').checked && state.m && state.m.tone ? state.m.tone : null;
+  const useMask = bg && !!state.workMask;
+  const c = compose({ work: state.src, workMask: state.workMask, cr, w, h, fill: state.spec.fill_hex, tone, useMask });
+  if (bg && !useMask) { // no mask on this browser: the simple flood fill (beta), tuned by the slider
+    const ctx = c.getContext('2d', { willReadFrequently: true }), data = ctx.getImageData(0, 0, w, h);
     replaceBackground(data.data, w, h, { fill: state.spec.fill_hex, threshold: Number($('bgThr').value) });
     ctx.putImageData(data, 0, 0);
   }
@@ -203,10 +250,23 @@ function renderPhoto(cr, w, h, withBg) {
 
 function outMode() { const v = $('outMode').value; return v === 'digital' ? 'digital' : Number(v); }
 
-function drawChecks(result) {
-  const ic = { pass: '✓', warn: '!', fail: '✗' };
-  $('checks').innerHTML = result.reasons.map(r =>
-    `<li class="${esc(r.level)}"><span class="ic" aria-label="${esc(r.level)}">${esc(ic[r.level])}</span><span>${esc(r.msg)}</span></li>`).join('');
+// Size rules (core.validate) + photo rules (quality.photoChecks), worst first, each with a plain fix.
+function allReasons(cr, out, fileBytes) {
+  const m = state.m;
+  const metrics = !m ? { faces: null } : { faces: m.faces, face: state.workFace, blend: m.blend, light: m.light, clip: m.clip, bg: m.bg, sharp: m.sharp,
+    bgReplaced: canEdit() && $('bgOn').checked, levelled: state.workDeg };
+  const order = { fail: 0, warn: 1, pass: 2, info: 3 };
+  return [...validate(state.spec, { image: state.img, crop: cr, out, fileBytes }).reasons, ...photoChecks(state.spec, metrics)]
+    .sort((a, b) => order[a.level] - order[b.level]);
+}
+function drawChecks(reasons) {
+  const ic = { pass: '✓', warn: '!', fail: '✗', info: 'i' }, word = { pass: 'passed', warn: 'look at', fail: 'fix', info: 'note' };
+  $('checks').innerHTML = reasons.map(r =>
+    `<li class="${esc(r.level)}"><span class="ic" aria-label="${esc(word[r.level])}">${esc(ic[r.level])}</span><span>${esc(r.msg)}${r.fix ? `<span class="fix">${esc(r.fix)}</span>` : ''}</span></li>`).join('');
+  const sum = summary(reasons);
+  $('checkSum').textContent = sum.text;
+  $('checkSum').className = sum.ok ? 'sum ok' : 'sum';
+  $('savePhoto').textContent = sum.ok ? 'Save photo (JPG)' : 'Save anyway (JPG)';
 }
 
 function refresh() {
@@ -214,11 +274,11 @@ function refresh() {
   const cr = crop();
   drawEditor(cr);
   const pw = 300, ph = Math.round(pw * cr.h / cr.w);
-  const prev = renderPhoto(cr, pw, ph, $('bgOn').checked);
+  const prev = renderPhoto(cr, pw, ph);
   const pc = $('preview');
   pc.width = pw; pc.height = ph;
   pc.getContext('2d').drawImage(prev, 0, 0);
-  drawChecks(validate(state.spec, { image: state.img, crop: cr, out: outputSize(state.spec, outMode()) }));
+  drawChecks(allReasons(cr, outputSize(state.spec, outMode())));
   const L = sheetLayout(state.spec.print_mm, $('sheet').value);
   $('sheetInfo').textContent = `${L.count} photos fit on ${SHEETS[$('sheet').value].label} (${L.cols} x ${L.rows}, ${L.orient}).`;
 }
@@ -320,13 +380,13 @@ const jpg = async (c, q) => { const b = await toBlob(c, q); if (!b) throw new Er
 async function savePhoto() {
   const cr = crop(), mode = outMode();
   const out = outputSize(state.spec, mode);
-  const c = mark(renderPhoto(cr, out.w, out.h, $('bgOn').checked));
+  const c = mark(renderPhoto(cr, out.w, out.h));
   const kb = mode === 'digital' ? state.spec.digital?.file_kb : null;
   let q = 0.92, blob = await jpg(c, q);
   // Fit the upload file-size rule: lower quality if too big, raise it if too small.
   while (kb?.max && blob.size > kb.max * 1024 && q > 0.4) { q -= 0.08; blob = await jpg(c, q); }
   if (kb?.min && blob.size < kb.min * 1024) blob = await jpg(c, 1);
-  drawChecks(validate(state.spec, { image: state.img, crop: cr, out, fileBytes: blob.size }));
+  drawChecks(allReasons(cr, out, blob.size));
   const name = `kalpa-${state.spec.id}-${out.w}x${out.h}.jpg`;
   download(blob, name);
   return name;
@@ -341,7 +401,7 @@ async function saveSheet() {
   const ctx = c.getContext('2d');
   ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, c.width, c.height);
   const pw = mmToPx(state.spec.print_mm.w, dpi), ph = mmToPx(state.spec.print_mm.h, dpi);
-  const photo = renderPhoto(cr, pw, ph, $('bgOn').checked);
+  const photo = renderPhoto(cr, pw, ph);
   const px = mm => Math.round(mm / 25.4 * dpi);
   ctx.strokeStyle = '#BBBBBB'; ctx.lineWidth = 1;
   for (const p of L.positions) {
@@ -356,6 +416,7 @@ async function saveSheet() {
 // ---------- wire up ----------
 $('spec').addEventListener('change', e => pickSpec(e.target.value));
 $('file').addEventListener('change', e => loadFile(e.target.files[0]));
+$('camera').addEventListener('change', e => loadFile(e.target.files[0]));
 const ed = $('editor');
 ed.addEventListener('pointerdown', onDown);
 ed.addEventListener('pointermove', onMove);
@@ -363,8 +424,10 @@ ed.addEventListener('pointerup', onUp);
 ed.addEventListener('pointercancel', onUp);
 $('smaller').addEventListener('click', () => resizeBy(0.95));
 $('bigger').addEventListener('click', () => resizeBy(1.05));
-$('detect').addEventListener('click', detectFace);
-$('bgOn').addEventListener('change', () => { $('bgTune').hidden = $('bgNote').hidden = !$('bgOn').checked; refresh(); });
+$('detect').addEventListener('click', resetToFace);
+$('bgOn').addEventListener('change', () => { syncEditControls(); refresh(); });
+$('toneOn').addEventListener('change', refresh);
+$('levelOn').addEventListener('change', () => { rebuild(); refresh(); });
 $('bgThr').addEventListener('input', scheduleRefresh);
 $('outMode').addEventListener('change', refresh);
 $('sheet').addEventListener('change', refresh);

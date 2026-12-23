@@ -11,7 +11,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | Security Headers: X-Content-Type-Options | PASS | in 02-jobcard/apps/photo-studio/netlify.toml |
 | Security Headers: Referrer-Policy | PASS | in 02-jobcard/apps/photo-studio/netlify.toml |
 | Security Headers: Permissions-Policy | PASS | in 02-jobcard/apps/photo-studio/netlify.toml |
-| Content Security Policy | PASS | default-src 'self'; script-src 'self'; style-src 'self'; img |
+| Content Security Policy | PASS | default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; st |
 | Clickjacking | PASS | frame-ancestors / X-Frame-Options |
 | Inline JS vs CSP | PASS | none |
 | Inline on*= handlers | PASS |  |
@@ -23,7 +23,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 3 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 55 KB |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 86 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 0 server file(s) checked per call |
 | Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
 | Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
@@ -48,12 +48,12 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | 6 | Authorization | done (17 Dec 2026): clean photos only when the Kalpa server confirms the stored unlock (HMAC with APP_UNLOCK_SECRET, `POST /apps/api/unlock`); a hand-typed unlock is refused (`test/unlock.test.mjs`). |
 | 7 | Input Validation | done (22 Dec 2026): `fileProblem` / `imageProblem` in core.mjs give a plain message for no file, a non-photo, an empty file, over 40 MB or over 100 megapixels (`test/core.test.mjs`, wiring in `test/ui.test.mjs`); nothing reaches a server |
 | 8 | HTTP Status Codes | done: static host returns 200/404; custom 404.html (A328) |
-| 9 | Error Handling | done: try/catch around storage, parsing, photo decoding and device APIs; a failed save shows a plain line under the buttons instead of an uncaught error (22 Dec 2026, `test/ui.test.mjs`). The app uses no camera API (file picker only) |
+| 9 | Error Handling | done: try/catch around storage, parsing, photo decoding and device APIs; a failed save shows a plain line under the buttons instead of an uncaught error (22 Dec 2026, `test/ui.test.mjs`). The app uses no camera API (file picker only; "Take a photo" is a file input with `capture`). 23 Dec 2026: the face finder is optional: any load or run failure (no WebAssembly SIMD, no WebGL, low memory) returns null and the box is fitted by hand; a newer photo cancels an older search (`test/ui.test.mjs`). |
 | 10 | Automated Testing | done: `npm test` (node --test), in CI quality.yml since A328 |
 | 11 | Database Indexing | not relevant: static PWA, no server, database or accounts |
 | 12 | Database Migrations | not relevant: static PWA, no server, database or accounts |
 | 13 | Backups | done: code in git; user data never leaves the device (nothing of ours to back up) |
-| 14 | Caching | done: service worker / browser cache of our own files |
+| 14 | Caching | done: service worker / browser cache of our own files; the 15 MB face finder is cached on first use in its own cache, not at install (23 Dec 2026) |
 | 15 | CDNs | done: Netlify's CDN when deployed (netlify.toml); not live yet |
 | 16 | Logging | done (17 Dec 2026): one JSON line per order / verify / unlock / restore in the Netlify function log (`log()` in pay-core.mjs: event, item, payment ID, status). Test since 22 Dec 2026: even when Razorpay returns an email and phone, the log lines hold only those four fields (`test/unlock.test.mjs`). |
 | 17 | Monitoring | missing: no uptime check covers /apps/photo/ yet (worlds-health.yml does not list it) → A331 |
@@ -72,7 +72,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | 30 | SQL Injection | not relevant: static PWA, no server, database or accounts |
 | 31 | XSS (Cross-Site Scripting) | done: strict CSP (no inline script) + eng_check XSS-sink scan PASS |
 | 32 | CSRF | not relevant: static PWA, no server, database or accounts (no state-changing requests) |
-| 33 | Dependency Vulnerabilities | done: no runtime dependencies; A311 audit covers any package-lock.json |
+| 33 | Dependency Vulnerabilities | done: no npm dependencies. 23 Dec 2026: MediaPipe Tasks Vision 0.10.35 (Apache-2.0) is vendored unmodified in `vendor/mediapipe/` with SHA-256 per file in NOTICE.md, checked by `test/ui.test.mjs`; upgrade by replacing the whole set |
 | 34 | Principle of Least Privilege | done: Permissions-Policy turns off unused device APIs; CSP blocks outside requests |
 | 35 | Race Conditions | done: single-user, single-tab, synchronous state |
 | 36 | Connection Pooling | not relevant: static PWA, no server, database or accounts |
@@ -113,10 +113,10 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | 71 | Memory Leaks | done: object URLs revoked after save |
 | 72 | Cost Monitoring | done: static hosting on free tier; Netlify credit budget tool (A222) |
 | 73 | Disaster Recovery | done: redeploy from git; no server state |
-| 74 | Data Privacy (GDPR) | done: photos never leave the phone (no upload code; CSP connect-src 'self') |
+| 74 | Data Privacy (GDPR) | done: photos never leave the phone (no upload code; CSP connect-src 'self'). The face finder runs on the phone from files served by this site; it sends nothing (23 Dec 2026) |
 | 75 | Accessibility | done 21 Nov (A331): `00-hq/site/tests/test_axe.py` (axe-core 4.10.3) at 390 px light + dark on the app, its main screens and 404 → 0 serious/critical |
 | 76 | Mobile Responsiveness | done: tap sweep PASS at 390 px light + dark (21 Nov) |
-| 77 | Performance Budgets | auto: PASS |
+| 77 | Performance Budgets | auto: PASS for the page. Honest note (23 Dec 2026): the face finder adds 15.2 MB (wasm 11.2 MB, face model 3.8 MB, mask model 0.25 MB) on the first photo only, loaded after the photo shows and cached; load and run times in CI Chromium are in the apps-taps "finder" job summary; phone timings still to measure (README) |
 | 78 | Technical Debt | done: open work tracked in ROADMAP.md (A331) and each app README |
 | 79 | Reading Documentation | done: browser API docs followed (MDN) |
 | 80 | Reading Error Messages | done: errors shown in plain words |

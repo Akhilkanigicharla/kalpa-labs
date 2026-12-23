@@ -12,12 +12,15 @@ const { specs } = JSON.parse(fs.readFileSync(path.join(dir, '../specs.json'), 'u
 const byId = Object.fromEntries(specs.map(s => [s.id, s]));
 const close = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) <= eps, `${a} != ${b}`);
 
-test('specs.json: 8 entries, required fields; checked ones carry a date and sources, the rest stay unchecked', () => {
-  const ids = ['in-passport', 'in-visa', 'us-passport-visa', 'uk-passport', 'schengen-visa', 'ca-passport', 'au-passport', 'ae-visa'];
+test('specs.json: 9 entries, all checked against official pages (unverifiable countries are not listed), required fields', () => {
+  const ids = ['in-passport', 'in-visa', 'us-passport-visa', 'uk-passport', 'schengen-visa', 'ca-passport', 'ca-visa', 'au-passport', 'jp-visa'];
   assert.deepEqual(specs.map(s => s.id).sort(), [...ids].sort());
-  const checked = ['in-passport', 'in-visa', 'us-passport-visa', 'uk-passport', 'schengen-visa', 'ca-passport', 'au-passport'];
   for (const s of specs) {
-    assert.equal(s.verified, checked.includes(s.id), `${s.id}: verified flag`);
+    assert.equal(s.verified, true, `${s.id}: only verified rules are listed (23 Dec 2026)`);
+    assert.ok(['off', 'clear-ok', 'unstated'].includes(s.glasses), `${s.id}: glasses rule`);
+    assert.equal(typeof s.smile_ok, 'boolean', s.id);
+    assert.ok(['none', 'light'].includes(s.edits), `${s.id}: edits rule`);
+    assert.match(s.rules_checked_on, /^\d{4}-\d{2}-\d{2}$/, s.id);
     if (s.verified) {
       assert.match(s.verified_on, /^\d{4}-\d{2}-\d{2}$/, s.id);
       assert.ok(Array.isArray(s.sources) && s.sources.length >= 1, `${s.id} needs the pages it was checked on`);
@@ -49,7 +52,7 @@ test('headRangeMm: mm rule, percent rule, fallback', () => {
   assert.deepEqual(headRangeMm(byId['uk-passport']), { min: 29, max: 34, target: 31.5, source: 'rule' });
   const ind = headRangeMm(byId['in-passport']); // ICAO rule from 1 Sep 2025: 80-85% of a 35 x 45 frame
   close(ind.min, 36); close(ind.max, 38.25); assert.equal(ind.source, 'rule');
-  assert.equal(headRangeMm(byId['ae-visa']).source, 'fallback');
+  assert.equal(headRangeMm(byId['in-visa']).source, 'fallback');
 });
 
 test('computeCrop UK: head scaled to 31.5 mm, centred, 35:45 shape, inside image', () => {
@@ -65,8 +68,7 @@ test('computeCrop UK: head scaled to 31.5 mm, centred, 35:45 shape, inside image
   const v = validate(spec, { image: { w: 2400, h: 3200 }, crop: c, out: outputSize(spec, 300) });
   assert.equal(v.pass, true, JSON.stringify(v.reasons));
   assert.ok(!v.reasons.some(r => r.code === 'spec-unchecked'), 'UK rule is checked');
-  const uae = validate(byId['ae-visa'], {});
-  assert.ok(uae.reasons.some(r => r.code === 'spec-unchecked' && r.level === 'warn'), 'UAE size is not on a government page yet');
+  assert.ok(validate({ ...spec, verified: false }, {}).reasons.some(r => r.code === 'spec-unchecked' && r.level === 'warn'), 'an unchecked rule still warns');
   assert.ok(!validate(byId['schengen-visa'], {}).reasons.some(r => r.code === 'spec-unchecked'), 'Schengen checked 22 Dec 2026');
 });
 
@@ -226,12 +228,37 @@ test('Schengen (checked 22 Dec 2026): 35 x 45 mm, face 32-36 mm, light grey fill
   close(c.head.h / c.pxPerMm, 34); // middle of 32-36 mm
 });
 
-test('UAE stays unchecked: white background from ICP/GDRFA, size not on a government page, sources say so', () => {
-  const s = byId['ae-visa'];
-  assert.equal(s.verified, false);
-  assert.equal(s.fill_hex.toUpperCase(), '#FFFFFF');
-  assert.match(s.notes, /No government page states a visa photo size/);
-  assert.ok(s.sources.length >= 2);
+test('not offered: Germany (certified photo only), UAE and Saudi Arabia (no official size), each with a reason and a page', () => {
+  const { not_offered: no } = JSON.parse(fs.readFileSync(path.join(dir, '../specs.json'), 'utf8'));
+  assert.deepEqual(no.map(n => n.country), ['Germany', 'United Arab Emirates', 'Saudi Arabia']);
+  for (const n of no) { assert.match(n.source, /^https:\/\//); assert.ok(n.why.length > 30); assert.match(n.checked_on, /^2026-12-2\d$/); }
+  assert.match(no[0].why, /certified/);
+  assert.ok(!specs.some(s => /Germany|Emirates|Saudi/.test(s.country)), 'none of them can be picked');
+});
+
+test('edit rules from official pages: passports that forbid editing get crop only; glasses and smile rules match the pages', () => {
+  for (const id of ['in-passport', 'us-passport-visa', 'uk-passport', 'ca-passport', 'ca-visa', 'au-passport']) assert.equal(byId[id].edits, 'none', id);
+  for (const id of ['in-visa', 'schengen-visa', 'jp-visa']) assert.equal(byId[id].edits, 'light', id);
+  assert.equal(byId['us-passport-visa'].glasses, 'off');
+  assert.equal(byId['schengen-visa'].glasses, 'clear-ok');
+  assert.ok(specs.every(s => s.smile_ok === false), 'no listed rule allows a smile for every use');
+});
+
+test('Canada online renewal file: 1200 x 1800 to 3000 x 4500 px, 200 KB-5 MB, head 45-50% (fixed 23 Dec 2026)', () => {
+  const s = byId['ca-passport'];
+  assert.deepEqual(s.digital.min_px, { w: 1200, h: 1800 });
+  assert.deepEqual(s.digital.max_px, { w: 3000, h: 4500 });
+  const out = outputSize(s, 'digital');
+  assert.equal(out.w, 1200); assert.equal(out.h, 1800);
+  assert.equal(s.self_print, false);
+});
+
+test('Japan visa: 35 x 45 mm, head 34 +/- 2 mm, white fill; Mumbai 45 x 45 difference is in the notes', () => {
+  const s = byId['jp-visa'];
+  assert.deepEqual(s.print_mm, { w: 35, h: 45 });
+  assert.deepEqual(s.head_mm, { min: 32, max: 36 });
+  assert.match(s.notes, /Mumbai/);
+  assert.ok(s.sources.length >= 3);
 });
 
 test('fileProblem: empty pick, wrong type, empty file and a huge file get plain messages; photos and type-less HEIC pass', () => {

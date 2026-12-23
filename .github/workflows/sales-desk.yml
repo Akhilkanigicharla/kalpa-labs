@@ -40,7 +40,7 @@ jobs:
           id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow kalpa-leads.yml --status success -L 1 --json databaseId -q '.[0].databaseId')
           mkdir -p 00-hq/sales/desk/leads
           if [ -n "$id" ]; then gh run download "$id" -R "$GITHUB_REPOSITORY" -n kalpa-leads -D 00-hq/sales/desk/leads || echo "no list kept (older than 7 days)"; fi
-          ls 00-hq/sales/desk/leads | head
+          find 00-hq/sales/desk/leads -name "*.csv" | head
       - name: Drafts to Akhil's cards
         env:
           MAP_COUNTRY: ${{ inputs.map_country || 'IN' }}

@@ -108,7 +108,7 @@ class TestMessages(Base):
         self.assertIn("ఇయర్‌బడ్స్ మోడల్ 1", msg)
         self.assertIn("40% తగ్గింపు", msg)
         self.assertIn("₹1,299 as of 25 Oct, 8:30 am; may change", msg)
-        self.assertEqual(lines[-1], "https://www.amazon.in/dp/X1?tag=kalpalabs-21")  # Amazon: our tag, no UTM
+        self.assertEqual(lines[-1], "https://www.amazon.in/dp/X1?tag=kalpalabs21-21")  # Amazon: our tag, no UTM
 
     def test_card_post_carries_fees_eligibility_terms_and_rbi_disclaimer(self):
         self.go([card()], f"{DAY} 09:05")
@@ -380,15 +380,15 @@ class AmazonPosts(unittest.TestCase):
                             {"date": "2026-12-17", "price": 1099}]}
 
     def test_disclosure_and_untouched_link(self):
-        msg = channel.build(self.deal("https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs-21"), self.NOW)
+        msg = channel.build(self.deal("https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs21-21"), self.NOW)
         self.assertIn("As an Amazon Associate I earn from qualifying purchases.", msg)
-        self.assertTrue(msg.rstrip().endswith("https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs-21"))
+        self.assertTrue(msg.rstrip().endswith("https://www.amazon.in/dp/B09N3ZNHTY/?tag=kalpalabs21-21"))
         self.assertNotIn("utm_", msg)
 
     def test_untagged_or_other_tag_gets_ours(self):
         for link in ("https://www.amazon.in/dp/B09N3ZNHTY/", "https://www.amazon.in/dp/B09N3ZNHTY/?tag=someone-21&th=1"):
             last = channel.build(self.deal(link), self.NOW).rstrip().splitlines()[-1]
-            self.assertIn("tag=kalpalabs-21", last)
+            self.assertIn("tag=kalpalabs21-21", last)
             self.assertNotIn("someone", last)
 
 

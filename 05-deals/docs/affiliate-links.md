@@ -74,8 +74,8 @@ Akhil: the long tracking links "look fishy", shorten them and show them with the
   `affiliate.short_link` refuses anything that is not clnk.in.
 
 ## Amazon Associates India (17 Dec 2026)
-- Akhil's own Associates account; tracking/store ID `kalpalabs-21` (not a secret: it shows in every Amazon link).
-- `affiliate.py` makes `https://www.amazon.in/dp/<ASIN>/?tag=kalpalabs-21` from a deal's `product_page`, with no network
+- Akhil's own Associates account; tracking/store ID `kalpalabs21-21` (not a secret: it shows in every Amazon link).
+- `affiliate.py` makes `https://www.amazon.in/dp/<ASIN>/?tag=kalpalabs21-21` from a deal's `product_page`, with no network
   call and no Cuelinks; any typed amazon.in link gets our tag (another tag is replaced). No UTM, no short or redirecting link.
 - Every Amazon post carries the Operating Agreement s.10 statement "As an Amazon Associate I earn from qualifying purchases."
   next to the link (affiliate-program.amazon.in/gp/associates/agreement, read 17 Dec 2026). Prices keep their "as of" time

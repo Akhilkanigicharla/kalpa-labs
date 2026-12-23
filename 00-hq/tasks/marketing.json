@@ -6283,8 +6283,17 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-audience.md"
   ],
-  "updated": "2026-12-22T23:55:08Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-23T00:04:43Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 3,
+   "usefulness": 2,
+   "complete": 5,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Split the 10 hooks into two lists of 5 (Kalpa rule: lists of 5 at most).\n- Hook 3: \"best way\" is an unverified superlative; mark UNVERIFIED or rephrase (banned claim \"best study app\").\n- Hook 5: \"many aspirants\" is not in repo files; mark UNVERIFIED or rephrase.\n- Remove any implication of \"best\" or \"guaranteed\" to comply with banned claims.\n- Keep all hooks under 16 words and problem-focused (already satisfied)."
  },
  {
   "world": "marketing",

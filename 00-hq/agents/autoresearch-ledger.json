@@ -317,6 +317,27 @@
     ]
    },
    "started": "2026-12-23T08:01:54Z"
+  },
+  {
+   "id": "AR003",
+   "agent": "Kits",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "You must generate all requested items completely, verifying the exact count before finishing; never truncate or provide partial lists."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 4,
+    "passes": 0
+   },
+   "snapshot": {
+    "K106": [
+     4,
+     false
+    ]
+   },
+   "started": "2026-12-23T08:14:42Z"
   }
  ],
  "log": [
@@ -369,6 +390,15 @@
    "line": "Always copy quotes verbatim from the source file without truncation, and replace all placeholders with final content before finishing.",
    "baseline_rate": 0.0,
    "baseline_n": 6
+  },
+  {
+   "at": "2026-12-23T08:14:42Z",
+   "event": "started",
+   "id": "AR003",
+   "agent": "Kits",
+   "line": "You must generate all requested items completely, verifying the exact count before finishing; never truncate or provide partial lists.",
+   "baseline_rate": 0.0,
+   "baseline_n": 4
   }
  ],
  "floor_since": {}

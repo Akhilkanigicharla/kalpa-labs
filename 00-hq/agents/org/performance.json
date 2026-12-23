@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T08:02:00Z",
+ "at": "2026-12-23T08:14:46Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -542,8 +542,8 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.0,
-   "n": 68,
-   "rejected": 32
+   "n": 69,
+   "rejected": 33
   },
   {
    "agent": "YouTube manager",
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-23T08:02:00Z",
+ "updated": "2026-12-23T08:14:46Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -867,7 +867,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.47,
+   "score": 3.46,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -1263,7 +1263,7 @@
    "tasks": 5,
    "good": 1,
    "stars": 3.0,
-   "score": 3.01,
+   "score": 3.0,
    "rank_score": 0.0362,
    "provisional": true,
    "action": "keep",
@@ -1299,7 +1299,7 @@
    "tasks": 11,
    "good": 4,
    "stars": 3.0,
-   "score": 3.22,
+   "score": 3.21,
    "rank_score": 0.1517,
    "provisional": false,
    "action": "keep",
@@ -1311,7 +1311,7 @@
    "tasks": 17,
    "good": 2,
    "stars": 3.0,
-   "score": 2.8,
+   "score": 2.79,
    "rank_score": 0.0329,
    "provisional": false,
    "action": "keep",
@@ -1455,7 +1455,7 @@
    "tasks": 9,
    "good": 4,
    "stars": 3.0,
-   "score": 3.08,
+   "score": 3.07,
    "rank_score": 0.1888,
    "provisional": true,
    "action": "keep",
@@ -1527,7 +1527,7 @@
    "tasks": 16,
    "good": 16,
    "stars": 4.5,
-   "score": 4.36,
+   "score": 4.35,
    "rank_score": 0.8064,
    "provisional": false,
    "action": "keep",
@@ -1620,11 +1620,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 68,
+   "tasks": 69,
    "good": 33,
    "stars": 3.0,
-   "score": 3.17,
-   "rank_score": 0.3705,
+   "score": 3.15,
+   "rank_score": 0.3647,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1995,7 +1995,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.24,
+   "score": 3.23,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2139,7 +2139,7 @@
   "security": 0.333,
   "design": 0.891,
   "content": 0.663,
-  "marketing": 0.608,
+  "marketing": 0.604,
   "sales": 0.717,
   "customer": 0.365,
   "finance": 0.562,

@@ -1,16 +1,14 @@
 #!/usr/bin/env python3
 """Telugu deals channel poster (b5, roadmap A58). Python standard library only.
 
-Reads deals.json (filled by the team by hand, never scraped) and tips.json,
-picks 3-5 deals a day into fixed IST slots, writes the Telugu post from a
-template and posts it to the Telegram channel. Reuses post.py's Disclosure
-Gate (ASCI #ad in the first 2 lines, price "as of" + "may change", no loan /
-insurance / MF / broker words or links).
+Reads deals.json (filled by the team by hand, never scraped) and tips.json, picks 3-5 deals a day into fixed IST
+slots, writes the Telugu post from a template and posts it to the Telegram channel. Reuses post.py's Disclosure
+Gate (ASCI #ad in the first 2 lines, price "as of" + "may change", no loan / insurance / MF / broker words or
+links).
 
 Added here:
-  * RBI credit-card rules (PLAN.md §3b): EarnKaro/BankKaro links only, joining
-    fee + annual fee + eligibility + issuer terms link + disclaimer on every
-    card post, "free" only for lifetime-free cards, max 1 card post a day.
+  * RBI credit-card rules (PLAN.md §3b): EarnKaro/BankKaro links only, joining fee + annual fee + eligibility +
+    issuer terms link + disclaimer on every card post, "free" only for lifetime-free cards, max 1 card post a day.
   * "No-cost EMI" wording is refused everywhere.
   * UTM tags on links (short links are left alone so redirects keep working).
   * Duplicate guard: state.json keeps posted ids/URLs; an id never repeats, a
@@ -43,6 +41,7 @@ from datetime import date, datetime, time, timedelta
 from pathlib import Path
 
 import affiliate
+import amazon_direct
 import picker
 import post
 import verdict
@@ -262,8 +261,9 @@ def build(d: dict, now: datetime) -> str:
 
 
 def _offer_lines(d: dict, now: datetime) -> list[str]:
-    """A store's own sale or coupon (picker.py). No item price is stated, so no 'as of' line; the end date and an
-    honest note take the verdict's place."""
+    """A store's own sale or coupon (picker.py; Amazon's own pages: amazon_direct.py). No item price, no 'as of' line."""
+    if d.get("source") == amazon_direct.KIND_SOURCE:  # Akhil's own Associates tag, 23 Dec 2026
+        return amazon_direct.post_lines(d, post.GateError)
     did = d["id"]
     if d.get("source") != "cuelinks-offers":
         raise post.GateError(f"{did}: offers come only from the Cuelinks offers feed (source 'cuelinks-offers')")
@@ -498,7 +498,7 @@ def main(argv: list[str] | None = None) -> int:
         validate_deals(deals)
         deals = affiliate.fill_links(deals, os.environ)  # product_page -> affiliate link (needs CUELINKS_API_KEY)
         pick_day = date.fromisoformat(a.day) if a.day else (post.parse_ist(a.now) if a.now else datetime.now(IST)).date()
-        auto = picker.auto_deals(pick_day, os.environ)  # store offers from the Cuelinks feed; [] without the key
+        auto = picker.auto_deals(pick_day, os.environ) + amazon_direct.pick(pick_day, os.environ)  # Cuelinks offers + Amazon
         deals += auto
         auto_ids = {d["id"] for d in auto}
         state = load_state(a.state)

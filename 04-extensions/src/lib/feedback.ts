@@ -6,7 +6,7 @@ export const FEEDBACK_FORM_URL = "";   // "Tell us what you need" form, e.g. htt
 export const UNINSTALL_FORM_URL = "";  // "Why did you remove Tab Lifeboat?" form
 export const STORE_REVIEW_URL = "https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc/reviews";
 
-export const RATE_AFTER_RESTORES = 3;      // ask only after Tab Lifeboat has really helped someone
+export const RATE_AFTER_RESTORES = 1;      // v2.7 (reach plan 3): ask once it has really helped, i.e. after the first restore
 export const RATE_SNOOZE_DAYS = 30;        // "Not now" hides it for a month
 export const RATE_MAX_ASKS = 2;            // never more than twice in total
 
@@ -41,18 +41,29 @@ export const trialActive = (ends: number | null, now = Date.now()) => ends !== n
 /** Whole days left (rounded up), 0 when over or never started. */
 export const daysLeft = (ends: number | null, now = Date.now()) => (ends !== null && ends > now ? Math.ceil((ends - now) / 864e5) : 0);
 /** "Why did you leave?" page, shown by the browser after an uninstall. Sends only if the person presses Send there. */
-export const UNINSTALL_PAGE = "https://akhilkanigicharla.github.io/kalpa-labs/uninstall.html";
+export const UNINSTALL_PAGE = "https://kalpalabs.dpdns.org/tab-lifeboat/uninstall.html";
 /** v2.0 prices (Akhil 12 Dec 2026: weekly "like 2 or 1", monthly and lifetime). Approved by Akhil 12 Dec 2026 19:28 IST; month and lifetime
  *  lowered on his pick 12 Dec 2026 23:24 IST ("Keep week at $1.99": $2.99 a month, $12 lifetime, after the wide rival search); research
  *  in /mnt/project-files/tab-lifeboat-2/research/. INR for India, EUR across Europe, USD elsewhere. Order = the cards. */
+// Prices of 22 Dec 2026: Akhil's words, "swap to $19 a year and $36 lifetime change accordingly" (so a year always costs
+// less than lifetime). Weekly plan dropped. Euro prices use the same numbers. Rupees: ₹149 a month stays; yearly and
+// lifetime swapped the same way (₹599 a year, ₹1,299 lifetime).
 export const PRICES = {
-  week: { usd: "$1.99", eur: "€1.99", inr: "₹99", per: "/week" },
-  month: { usd: "$2.99", eur: "€2.99", inr: "₹149", per: "/month" },
-  lifetime: { usd: "$12", eur: "€12", inr: "₹599", per: " once" },
+  month: { usd: "$4", eur: "€4", inr: "₹149", per: "/month" },
+  year: { usd: "$19", eur: "€19", inr: "₹599", per: "/year" },
+  lifetime: { usd: "$36", eur: "€36", inr: "₹1,299", per: " once" },
 } as const;
-/** "Save N%" for the monthly card: a month of weekly payments (52/12 weeks) against one monthly payment. */
-export function monthlySaving(week: string, month: string): number {
+/** "Save N%" for the yearly card: one yearly payment against twelve monthly ones, from the shown currency's numbers. */
+export function yearlySaving(month: string, year: string): number {
   const n = (t: string) => Number(t.replace(/[^0-9.]/g, ""));
-  const w = n(week), m = n(month);
-  return w > 0 && m > 0 ? Math.max(0, Math.round((1 - m / ((w * 52) / 12)) * 100)) : 0;
+  const m = n(month), y = n(year);
+  return m > 0 && y > 0 ? Math.max(0, Math.round((1 - y / (m * 12)) * 100)) : 0;
+}
+
+/** v2.7 review: nobody had told us why they stopped (no uninstall answers, no feedback). So once, after the first 3 quiet
+ *  days, the popup asks one question: "Is Tab Lifeboat doing what you need?" "Not really" opens the feedback form.
+ *  Never while another question is on screen, never twice. */
+export const CHECKIN_AFTER_DAYS = 3;
+export function shouldCheckIn(s: { installedAt: number | null; done: boolean; otherAsk: boolean }, now = Date.now()): boolean {
+  return !s.done && !s.otherAsk && s.installedAt !== null && now - s.installedAt >= CHECKIN_AFTER_DAYS * 864e5;
 }

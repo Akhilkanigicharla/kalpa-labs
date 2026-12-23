@@ -25,9 +25,11 @@ For the next session on the marketing team. Read this, then `00-hq/marketing/swa
 - Tab Lifeboat facts file = `04-extensions/store/listing.md`.
 
 ## Open
-1. PR 167 (Tab Lifeboat site shows the support email): merge when CI is green, then run the `extension-site`
-   workflow (it publishes the OneTab-guide fix too). Akhil said yes ("Merge and fix the site"). PR 147 (Tab Lifeboat
-   2.7 share pages) is separate and was still open at 12:40 UTC.
+1. Tab Lifeboat site (Akhil said yes, 22 Dec: "Merge and fix the site"): PR 167 (support email) is merged. The
+   publish run 51062457430 failed its phone tap sweep: the 404 page loads CSS from /kalpa-labs/, which the local test
+   server did not serve, so nothing was published. PR 171 serves the sweep under /kalpa-labs/. Merge PR 171 when CI is
+   green, then run the `extension-site` workflow from main (the github-pages environment refuses other branches).
+   PR 147 (Tab Lifeboat 2.7 share pages) is separate and was still open at 13:00 UTC.
 2. After the site is live: rerun Tab Lifeboat's production-grade check (products.json `b4-tab-lifeboat` needs
    grade pass, evidence, checked_at, link = the store URL). Then the swarm starts its campaign on its own.
 3. Free-reach plan with sources: `04-extensions/research/reach-plan-2026-12-22.md`. Agents can do the store listing,

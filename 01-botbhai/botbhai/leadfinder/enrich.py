@@ -18,7 +18,7 @@ import argparse, csv, json, os, re, sys, time, urllib.parse, urllib.request, url
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from phones import business_phone, scrub_mobiles, has_mobile
 
-UA = "KalpaLabs-BotBhai-Enricher/1.0 (+https://github.com/Akhilkanigicharla)"
+UA = "KalpaLabs-BotBhai-Enricher/1.0 (+https://kalpalabs.dpdns.org/)"
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
 BOOKING = re.compile(r"fresha|booksy|setmore|calendly|zenoti|book (now|online|an appointment)|schedule (a|your) (visit|appointment)", re.I)
 SKIP_EMAIL = re.compile(r"\.(png|jpg|jpeg|gif|webp|svg)$|example\.|sentry|wixpress|domain\.com", re.I)

@@ -2,6 +2,31 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b5-post-20261222 · Legal check of R-b5-post-20261222 (b5): Telugu Deals: one channel post template for today'
+_2026-12-23T02:21:09Z · `00-hq/knowledge/L-R-b5-post-20261222.md`_
+- 1. P0 · L7 · "🔗 **లింక్:** {calc_link} ( *opens soon* — **early‑access list** కి చేరండి 👉 {early_access_link} )" · Rule: Urgency claim must be true and include a specific date or timeframe · Fix: Replace with “🔗 **లింక్:** {calc_link} (*opens on 30 Dec 2026* — **early‑access list** కి చేరండి 👉 {earl
+
+### L-R-b1-post-20261222 · Legal check of R-b1-post-20261222 (b1): One social post draft for BotBhai (gyms, salons or
+_2026-12-23T00:52:44Z · `00-hq/knowledge/L-R-b1-post-20261222.md`_
+- 1. P0 · L7 · "Pilot opens soon" · Rule: Urgency claims must be true and dated · Fix: Replace with "Pilot opens [add verified date]" or mark UNVERIFIED
+- 2. P0 · L17 · "No-shows reduced" · Rule: Comparative claims need a dated source · Fix: Add dated pilot data source or remove the claim
+- 3. P0 · L18 · "No-shows reduced" · Rule: Outcome claims need substantiation or disclaimer · Fix: Add disclaimer "Based on pilot data; results may vary" or remove claim
+- 4. P0 · L18 · "BotBhai handles bookings on WhatsApp" · Rule: Claims must not be misleading (ASCI/CCPA §4) · Fix: Remove WhatsApp or clarify "WhatsApp coming soon; website and Telegram today"
+
+### L-M-b8-pinveil-launch-pack-r2 · Legal check of M-b8-pinveil-launch-pack-r2 (marketing): Marketing pack for legal review: p
+_2026-12-23T00:15:55Z · `00-hq/knowledge/L-M-b8-pinveil-launch-pack-r2.md`_
+- 1. P0 · L1 · "No street address (owner's rule) and no phone." · Rule: Seller identity must include physical address and contact details · Fix: Add registered office address and phone/email to site-wide block and outreach footer
+- 2. P0 · L2 · "seller identity, support and grievance officer (name, designation, email; 48 h / 1 month): Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms" · Rule: Grievance officer name and contact must be disclosed in marketing materials · Fix: Include grievance officer name, designation
+- 3. P0 · L7 · "Try PinVeil for your shared screens today." · Rule: Urgency claims require specific launch date or removal when product not on sale · Fix: Replace with "Try PinVeil for your shared screens when it opens" or add launch date
+- 4. P0 · L27 · "Reply STOP to opt out." · Rule: Marketing outreach requires explicit prior consent (opt-in), not opt-out · Fix: Change to opt-in mechanism or ensure recipients have consented
+- 5. P1 · L1 · MISSING: full legal identity (address, phone) in outreach message · Rule: Outreach must include seller's physical address and contact · Fix: Add registered address and phone in outreach footer
+- 6. P1 · L2 · MISSING: grievance officer name and contact in outreach message · Rule: Outreach must include grievance officer details · Fix: Add grievance officer name, designation, email in outreach footer
+- Lawyer read: NEEDS LAWYER - outreach message compliance with TRAI (unsolicited commercial communications) and IT Act (grievance officer); site-wide identity and grievance officer disclosure requirements.
+
+### L-CEO-b5-20261222-3 · Legal check of CEO-b5-20261222-3 (b5): Telugu Deals channel post for today's calculator
+_2026-12-22T21:59:51Z · `00-hq/knowledge/L-CEO-b5-20261222-3.md`_
+- 1. P0 · L12 · "[CUELINKS_SHORT_URL] #ad" · Rule: Affiliate link must be disclosed upfront with the #ad tag · Fix: match = "match"
+
 ### L-R-b1-outreach-20261221 · Legal check of R-b1-outreach-20261221 (b1): Outreach drafts for BotBhai (first-10-customer
 _2026-12-22T01:51:13Z · `00-hq/knowledge/L-R-b1-outreach-20261221.md`_
 - 1. P0 · L7 · "Pilot ends soon" · Rule: Urgency claims must be true and dated · Fix: Replace with "Your 14-day pilot ends on [specific date]"
@@ -148,8 +173,3 @@ _2026-12-17T14:48:25Z · `00-hq/knowledge/L-R-b5-post-20261213.md`_
 - 6. P1 · L27 · "Join this list to hear about new tools and deals first." · Rule: Marketing and WhatsApp opt-in must be separate · Fix: Change to "Join for email updates on new tools. WhatsApp opt-in separate."
 - 7. P0 · L7 · "deals" in early-access context implies future paid offerings with undated launch · Rule: Urgency or "opens soon" claims must be true and dated · Fix: Replace "deals" with "tools" or add specific launch date
 - Lawyer read: NEEDS LAWYER - SIP Goal Calculator as financial education tool may require SEBI compliance review beyond L19-L21 scope | none needed for these findings
-
-### L-R-b4-outreach-20261213 · Legal check of R-b4-outreach-20261213 (b4): Outreach drafts for Tab Lifeboat (first-10-cus
-_2026-12-13T15:22:22Z · `00-hq/knowledge/L-R-b4-outreach-20261213.md`_
-- 1. P0 · L7 · "First‑10 early‑list" · Rule: Artificial scarcity or urgency claims must be true and dated. · Fix: "Early-list"
-- 2. P0 · L11 · "Tab Lifeboat (Kalpa Labs)" · Rule: Promotional posts on public forums must clearly disclose commercial intent or material connection. · Fix: "#ad Tab Lifeboat (Kalpa Labs)"

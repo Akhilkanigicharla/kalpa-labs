@@ -41,13 +41,14 @@ export function kitLinks(kit, env = process.env) {
 export const mailOn = (env = process.env) => MAIL_URL.test(String(env.KIT_MAIL_URL || "").trim()) && String(env.KIT_MAIL_SECRET || "").trim().length >= 24;
 
 // One email to the buyer through the Apps Script. Never throws. {sent:true} only on the script's own JSON {ok:true}.
-export async function mailKit({ to, kit, links, pid }, { env = process.env, fetchImpl = fetch, timeoutMs = 3000 } = {}) {
+// review: the buyer's own review link (_reviews/core.mjs reviewLink), sent only when REVIEWS_ASK=on; the script writes the ask.
+export async function mailKit({ to, kit, links, pid, review = "" }, { env = process.env, fetchImpl = fetch, timeoutMs = 3000 } = {}) {
   if (!mailOn(env)) return { sent: false, reason: "off" };
   if (!to || !links.length) return { sent: false, reason: !to ? "no_email" : "no_links" };
   try {
     const r = await fetchImpl(String(env.KIT_MAIL_URL).trim(), {
       method: "POST", redirect: "follow", headers: { "content-type": "application/json" }, signal: AbortSignal.timeout(timeoutMs),
-      body: JSON.stringify({ secret: String(env.KIT_MAIL_SECRET).trim(), to, kit, links, pid }),
+      body: JSON.stringify({ secret: String(env.KIT_MAIL_SECRET).trim(), to, kit, links, pid, ...(review ? { review } : {}) }),
     });
     const j = await r.json().catch(() => null);   // Apps Script answers an HTML page on its own errors
     if (r.ok && j && j.ok === true) return { sent: true, left: Number.isInteger(j.left) ? j.left : null };

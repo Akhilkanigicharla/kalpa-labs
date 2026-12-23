@@ -32,6 +32,10 @@ try {
   const saved = await popup.evaluate(() => chrome.runtime.sendMessage({ type: "save", name: "e2e" }));
   check(saved.ok && saved.counts.tabs >= 3 && saved.counts.groups === 1, `saved ${saved.counts?.tabs} tabs, ${saved.counts?.groups} group`);
   check((await popup.locator("#list li").count()) >= 0, "popup renders");
+  // v2.7: no reminders in the first 3 days; check that first, then act as if installed 5 days ago
+  await popup.reload(); await popup.waitForTimeout(400);
+  check(!(await popup.locator("#nudge").isVisible()) && !(await popup.locator("#insights").isVisible()), "a new user's first days: no backup reminder, no usage question");
+  await popup.evaluate(() => chrome.storage.local.set({ installedAt: Date.now() - 5 * 864e5 }));
   await popup.reload(); await popup.waitForTimeout(400);
   const nudge = await popup.locator("#nudge").textContent();
   check(await popup.locator("#nudge").isVisible() && /No backup file yet/.test(nudge ?? ""), `popup reminds to keep a backup file: "${nudge}"`);

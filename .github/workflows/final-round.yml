@@ -1,0 +1,132 @@
+# A562 final gold bot check (Akhil 23 Dec 2026: one final gold bot before real money): v2.0 vs v1.9 robustness
+# (costs x3/x4, spread, swap, Monte Carlo) and the never-run daily ideas (Critical Trading rules, Turtle) on XAUUSD.
+# Research only: no secrets, no server, no orders. One data job (cached minute file), then the studies side by side.
+name: Gold final bot check
+on:
+  workflow_dispatch:
+  push:
+    branches: [research/topdown-brain]
+    paths:
+      - 07-trading/research/final_round.py
+      - 07-trading/research/final_parts.py
+      - .github/workflows/final-round.yml
+permissions:
+  contents: write
+concurrency: { group: final-round, cancel-in-progress: false }
+jobs:
+  data:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults: { run: { working-directory: 07-trading } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: m1
+        with: { path: /tmp/oanda_m1.parquet, key: oanda-m1-2009-2026-12-v1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas pyarrow openpyxl
+      - if: steps.m1.outputs.cache-hit != 'true'
+        name: Download OANDA XAU_USD 1-minute months 2009-01 to 2026-12
+        run: |
+          python - <<'PY'
+          import calendar, io, urllib.request, pandas as pd
+          base = "https://huggingface.co/datasets/bunqi/OANDA_XAUUSD_Gold/resolve/main/1/"
+          parts = []
+          for y in range(2009, 2027):
+              for mth in range(1, 13):
+                  last = calendar.monthrange(y, mth)[1]
+                  f = f"OANDA_XAUUSD_Gold_1_{y}-{mth:02d}-01_to_{y}-{mth:02d}-{last:02d}.parquet"
+                  try:
+                      d = pd.read_parquet(io.BytesIO(urllib.request.urlopen(base + f, timeout=60).read()))
+                      parts.append(d)
+                  except Exception as x:
+                      print("missing", f, x)
+          d = pd.concat(parts)
+          t = pd.to_datetime(d["time"], unit="s", utc=True)
+          out = pd.DataFrame(dict(time_utc=t, open=d.open.astype(float), high=d.high.astype(float), low=d.low.astype(float), close=d.close.astype(float)))
+          out = out.drop_duplicates("time_utc").sort_values("time_utc")
+          out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
+          PY
+      - name: CFTC history and GLD holdings (the sponsor's historical-data page lists the current file)
+        run: |
+          mkdir -p /tmp/cot && cd /tmp/cot
+          for f in fut_disagg_txt_hist_2006_2016 fut_disagg_txt_2017 fut_disagg_txt_2018 fut_disagg_txt_2019 fut_disagg_txt_2020 fut_disagg_txt_2021 fut_disagg_txt_2022 fut_disagg_txt_2023 fut_disagg_txt_2024 fut_disagg_txt_2025 fut_disagg_txt_2026; do
+            if curl -fsSL --retry 3 -o "$f.zip" "https://www.cftc.gov/files/dea/history/$f.zip"; then unzip -o -q "$f.zip" -d "$f"; else echo "missing $f"; fi
+          done
+          python3 - <<'PY'
+          import glob, io, re, urllib.parse, urllib.request, pandas as pd
+          d = pd.concat([pd.read_csv(p, low_memory=False) for p in glob.glob("/tmp/cot/*/*.txt")], ignore_index=True)
+          d.to_csv("/tmp/cot/COT.csv", index=False); print("COT rows", len(d))
+          def get(u):
+              return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=60).read()
+          links = []
+          for page in ("https://www.spdrgoldshares.com/usa/historical-data/", "https://www.spdrgoldshares.com/usa/gld/"):
+              try:
+                  html = get(page).decode("utf-8", "ignore")
+                  links += [urllib.parse.urljoin(page, x) for x in re.findall(r'href="([^"]+\.(?:csv|xlsx|xls)[^"]*)"', html, re.I)]
+              except Exception as x:
+                  print("page", page, x)
+          links = [u for u in dict.fromkeys(links) if "gld" in u.lower() and "gldm" not in u.lower()]
+          print("GLD links", links[:10])
+          for u in links:
+              try:
+                  b = get(u)
+              except Exception as x:
+                  print("get", u, x); continue
+              if b[:4] == b"%PDF":
+                  continue
+              try:
+                  if b[:2] == b"PK":
+                      for name, sh in pd.read_excel(io.BytesIO(b), sheet_name=None, header=None).items():
+                          r = next((i for i in range(min(60, len(sh))) if str(sh.iat[i, 0]).strip().lower().startswith("date")), None)
+                          if r is not None:
+                              sh.iloc[r:].to_csv("/tmp/cot/GLD.csv", index=False, header=False); print("GLD from", u, name, len(sh)); break
+                  else:
+                      open("/tmp/cot/GLD.csv", "wb").write(b); print("GLD from", u, len(b))
+              except Exception as x:
+                  print("parse", u, x); continue
+              break
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: inputs
+          path: |
+            /tmp/oanda_m1.parquet
+            /tmp/cot/COT.csv
+            /tmp/cot/GLD.csv
+          if-no-files-found: warn
+          retention-days: 3
+  study:
+    needs: data
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: final
+            cmd: python3 -u research/final_round.py /tmp/in/oanda_m1.parquet /tmp/out
+            files: final-gold-bot-2026-12-23.json
+    defaults: { run: { working-directory: 07-trading } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - uses: actions/download-artifact@v4
+        with: { name: inputs, path: /tmp/in }
+      - run: set -o pipefail; mkdir -p /tmp/out && ${{ matrix.cmd }} 2>&1 | tee /tmp/out/${{ matrix.name }}-run.log
+      - name: Commit the report and log to this branch
+        if: always()
+        run: |
+          for f in ${{ matrix.files }}; do
+            if [ -f "/tmp/out/$f" ]; then cp "/tmp/out/$f" reports/; git add -f "reports/$f"; fi
+          done
+          if [ -f /tmp/out/${{ matrix.name }}-run.log ]; then cp /tmp/out/${{ matrix.name }}-run.log research/validation/; git add -f research/validation/${{ matrix.name }}-run.log; fi
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "b7: A562 ${{ matrix.name }} results (workflow run ${GITHUB_RUN_ID})"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            sleep $((i * 7))
+          done; exit 1

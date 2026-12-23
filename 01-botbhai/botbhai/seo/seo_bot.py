@@ -89,7 +89,7 @@ FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="
 def _vars(d): return ";".join(f"--{k}:{v}" for k, v in d.items())
 CSS = (":root{" + _vars(LIGHT) + ";--f-display:'Rozha One','Noto Serif',Georgia,serif;--f-body:'Anek Latin','Anek Telugu',system-ui,-apple-system,'Segoe UI',sans-serif;"
        "--temple:radial-gradient(circle at 7px 5px,var(--gold) 2.4px,transparent 2.8px) 0 0/14px 10px,linear-gradient(135deg,transparent 0 50%,var(--madder) 50%) 0 0/7px 10px}"
-       "@media (prefers-color-scheme:dark){:root{" + _vars(DARK) + ";color-scheme:dark}}"
+       "@media (prefers-color-scheme:dark) and (max-width:0px){:root{" + _vars(DARK) + ";color-scheme:dark}}"
        "*{box-sizing:border-box}body{margin:0;font:17px/1.6 var(--f-body);color:var(--fg);background-color:var(--bg);"
        "background-image:radial-gradient(color-mix(in srgb,var(--accent) 12%,transparent) 1px,transparent 1.4px);background-size:18px 18px}"
        "body::before{content:'';display:block;height:10px;background:var(--temple)}"

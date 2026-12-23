@@ -114,7 +114,7 @@ jobs:
         continue-on-error: true
         run: |
           sleep 20
-          python3 00-hq/launch/smoke.py --only hq-site kits-shop kits-tracker
+          python3 00-hq/launch/smoke.py --only hq-site --only kits-shop --only kits-tracker
           python3 00-hq/site/tests/pentest_live.py "$SITE_URL"
       - name: Roll back to the last good deploy (no credit)
         id: rollback
@@ -123,7 +123,7 @@ jobs:
         run: |
           curl -sf -X POST -H "Authorization: Bearer $NETLIFY_AUTH_TOKEN" "https://api.netlify.com/api/v1/sites/$SITE_ID/deploys/$PREV/restore" >/dev/null
           sleep 20
-          python3 00-hq/launch/smoke.py --only hq-site kits-shop kits-tracker || echo "smoke still failing after the rollback"
+          python3 00-hq/launch/smoke.py --only hq-site --only kits-shop --only kits-tracker || echo "smoke still failing after the rollback"
       - name: Record the deploy (deploys.csv, state.json)
         id: record
         if: always() && steps.prod.outputs.id != ''

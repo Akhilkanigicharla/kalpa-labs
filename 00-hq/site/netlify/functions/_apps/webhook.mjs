@@ -11,10 +11,15 @@
 // PayPal (POST /apps/api/paypal-webhook): checked by PayPal's own POST /v1/notifications/verify-webhook-signature with
 //   PAYPAL_WEBHOOK_ID (developer.paypal.com/api/rest/webhooks). PAYMENT.CAPTURE.COMPLETED -> sale;
 //   PAYMENT.CAPTURE.REFUNDED / PAYMENT.CAPTURE.REVERSED -> refunded.
+// Dodo (POST /apps/api/dodo-webhook, EU/EEA/UK buyers): Standard Webhooks signature with APP_DODO_WEBHOOK_SECRET (the secret
+//   Dodo shows for this endpoint). payment.succeeded -> sale (only payments whose metadata.item is an app offer and whose product
+//   is that offer's Dodo product; Tab Lifeboat's own events are left to /tlb/api/webhook); refund.succeeded -> refunded;
+//   dispute.lost -> disputed. Event names from Dodo's webhook docs (also used by Tab Lifeboat, 17 Dec 2026).
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { product } from "./pay-core.mjs";
 import { recordSale, endSale, getSale } from "./sales.mjs";
 import { paypalKeys } from "./paypal.mjs";
+import { dodoKeys, dodoProduct, dodoWebhookOk, toPid, DODO_PAY_ID } from "./dodo.mjs";
 
 export const MAX_BODY = 64_000;
 const json = (status, obj) => new Response(JSON.stringify(obj), {
@@ -126,6 +131,43 @@ export async function paypalAppWebhook(req, { env = process.env, store = null, f
     }
   } catch {
     log("app_webhook_error", { event: ev.event_type });
+    return json(200, { result: "logged" });
+  }
+  return json(200, { result: "ignored" });
+}
+
+export async function dodoAppWebhook(req, { env = process.env, store = null, fetchImpl = fetch, now = Date.now() } = {}) {
+  const k = dodoKeys(env), secret = String(env.APP_DODO_WEBHOOK_SECRET || "").trim();
+  if (req.method === "POST" && (!k || secret.length < 16)) return json(503, { error: "Not switched on." });
+  const { raw, err } = await body(req);
+  if (err) return err;
+  if (!(await dodoWebhookOk(env, req.headers, raw, now))) return json(401, { error: "Bad signature." });
+  let ev;
+  try { ev = JSON.parse(raw); } catch { return json(400, { error: "Not JSON." }); }
+  const d = (ev && ev.data) || {}, type = String((ev && ev.type) || "");
+  const dodoId = String(d.payment_id || "");
+  if (!DODO_PAY_ID.test(dodoId)) return json(200, { result: "ignored" });
+  const pid = toPid(dodoId), id = String((d.metadata && d.metadata.item) || ""), item = product(id);
+  try {
+    if (type === "payment.succeeded") {
+      const cart = Array.isArray(d.product_cart) ? d.product_cart : [];
+      if (!item || !(d.metadata && d.metadata.app === "kalpa-apps")) return json(200, { result: "not_an_app" });
+      if (d.status !== "succeeded" || cart.length !== 1 || !cart[0] || cart[0].product_id !== dodoProduct(env, id)) {
+        log("app_payment_review", { pid, item: id }); return json(200, { result: "review" });
+      }
+      const amount = Number.isSafeInteger(d.total_amount) ? d.total_amount : item.amount;
+      const currency = /^[A-Z]{3}$/.test(String(d.currency || "")) ? d.currency : item.currency;
+      await recordSale({ pid, item: id, provider: "dodo", amount, currency, mode: k.mode }, { store, env, fetchImpl, now });
+      return json(200, { result: "sale" });
+    }
+    if (type === "refund.succeeded" || type === "dispute.lost") {
+      // A refund event carries the refund, not the payment's metadata: only payments we recorded as app sales are ended.
+      if (!(await getSale(pid, store))) return json(200, { result: "ignored" });
+      await endSale({ pid, state: type === "dispute.lost" ? "disputed" : "refunded", provider: "dodo", item: item ? id : null }, { store, env, fetchImpl, now });
+      return json(200, { result: "ended" });
+    }
+  } catch {
+    log("app_webhook_error", { event: type.slice(0, 40) });
     return json(200, { result: "logged" });
   }
   return json(200, { result: "ignored" });

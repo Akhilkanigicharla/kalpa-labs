@@ -2,7 +2,8 @@
 """b8 Map Story: the done-for-you video worker. Runs on GitHub Actions (.github/workflows/map-story-orders.yml), no Claude.
 
 One run:
-  1. Uploads the tested skill zip to Netlify Blobs (skill:zip) when its contents changed, so paid buyers download it.
+  1. Uploads the tested skill zips to Netlify Blobs (skill:zip for Map Story, chart:zip for Chart Story) when their contents
+     changed, so paid buyers download them.
   2. Takes up to MAX_ORDERS paid orders in state "queued" or "revise" (oldest first) and for each:
      - a free model writes a story file from the customer's brief (Groq first, Cloudflare Workers AI as backup;
        never free Gemini or OpenRouter, because a brief is customer data: 00-hq/research/free-model-pii.md),
@@ -437,19 +438,41 @@ def cleanup(blobs, now=None, log=print):
     return gone
 
 
-def skill_upload(blobs, log=print):
-    import package  # tools/package.py
+CHART_TOOLS = os.path.join(os.path.dirname(APP), "chart-story", "tools", "package.py")
+
+
+def _load_package(path, name):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def _upload_zip(blobs, key, build, label, log):
     with tempfile.TemporaryDirectory(prefix="ms-zip-") as d:
-        path = package.build(d)
+        path = build(d)
         with open(path, "rb") as fh:
             sha = hashlib.sha256(fh.read()).hexdigest()
-        have = blobs.meta("skill:zip") or {}
+        have = blobs.meta(key) or {}
         if have.get("sha256") == sha:
-            log("skill zip: unchanged")
+            log(f"{label} zip: unchanged")
             return False
-        blobs.put("skill:zip", path, os.path.basename(path))
-        log(f"skill zip: uploaded {os.path.basename(path)} ({sha[:12]})")
+        blobs.put(key, path, os.path.basename(path))
+        log(f"{label} zip: uploaded {os.path.basename(path)} ({sha[:12]})")
         return True
+
+
+def skill_upload(blobs, log=print):
+    """Map Story to skill:zip; Chart Story (22 Dec 2026, sold alone or with Map Story) to chart:zip. True if either changed."""
+    import package  # tools/package.py
+    changed = _upload_zip(blobs, "skill:zip", package.build, "skill", log)
+    if os.path.exists(CHART_TOOLS):
+        chart = _load_package(CHART_TOOLS, "chart_story_package")
+        changed = _upload_zip(blobs, "chart:zip", chart.build, "chart", log) or changed
+    else:
+        log("chart zip: Chart Story not in this checkout")
+    return changed
 
 
 def main(argv=None, env=None, blobs=None, post=http_post):

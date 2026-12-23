@@ -35,6 +35,20 @@ def main():
             taps_ok(pg)
             print(f"  ✓ [{scheme}] 3 salons, health pills, KPIs; long Telugu+emoji name wraps; taps >= 44 px")
 
+            # Admin page reel (23 Dec 2026): joined date, newest bill, a search bar that finds anyone
+            glow = pg.locator(".salon", has_text="Glow Studio")
+            assert "1 Dec 2026" in glow.inner_text() and "₹1,499 · Nov 2026 · paid" in glow.inner_text()
+            assert "No bill yet" in pg.locator(".salon", has_text="Old Gym").inner_text()
+            assert pg.locator(".salon.errors dd.due").count() == 1, "an unpaid bill stands out"
+            pg.fill("#q", "  GLOW  studio ")
+            assert pg.locator(".salon").count() == 1 and "Glow Studio" in pg.inner_text("#salons")
+            pg.fill("#q", "లక్ష్మి"); assert pg.locator(".salon").count() == 1
+            pg.fill("#q", "<script>zz"); assert pg.locator(".salon").count() == 0 and "No salon with that name" in pg.inner_text("#salons")
+            assert pg.evaluate("document.documentElement.scrollWidth") <= 390
+            taps_ok(pg)
+            pg.fill("#q", ""); assert pg.locator(".salon").count() == 3
+            print(f"  ✓ [{scheme}] joined date + newest bill; search finds by name (case, spaces, Telugu), empty result says so")
+
             glow = pg.locator(".salon", has_text="Glow Studio")
             btn = glow.locator("button.danger")
             btn.click(); assert btn.inner_text() == "Tap again to pause"

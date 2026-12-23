@@ -99,16 +99,24 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: "22" }
       - run: node 00-hq/design/vibecheck.test.mjs
+      - run: python3 00-hq/design/kui/test_kui.py   # one type + spacing system on every public page (UI pass, 23 Dec 2026)
       - run: node 00-hq/design/polishcheck.test.mjs   # 17 design-polish checks (Akhil's reel, 17 Dec 2026); FAIL rows fail
       - run: python3 00-hq/tools/test_project_docs.py   # the 15 project docs map + world CLAUDE.md sections (17 Dec 2026)
       - run: python3 00-hq/tools/test_oracle_backup.py   # GitHub starts what the Oracle timer missed (18 Dec 2026)
       - run: python3 00-hq/tools/test_ceo_autopilot.py   # daily CEO money job (19 Dec 2026)
+      - run: python3 00-hq/tools/test_docs_map.py   # A550: docs map (links + roadmap ids), no model, no install (23 Dec 2026)
       - run: python3 00-hq/tools/test_no_claude_runtime.py   # nothing live runs on Claude: Oracle, n8n or GitHub only (Akhil, 19 Dec 2026)
+      - run: python3 00-hq/brain/test_brain.py   # company brain on the Oracle server: policy, heal, approvals, models (22 Dec 2026)
       - run: python3 00-hq/tools/test_vendored_skills.py   # unslop + logo-design licences, pins, no trademark logos in git (19 Dec 2026)
       - run: python3 00-hq/design/test_design_md.py && python3 00-hq/tools/test_web_guidelines_skill.py   # A510: DESIGN.md in sync with tokens.css + pinned Vercel guidelines skill (19 Dec 2026)
       - run: node 00-hq/design/theme.test.mjs
       - run: python3 00-hq/design/test_tap.py   # tap feedback copies + tags on every public page (Akhil, 12 Dec 2026)
+      - run: python3 00-hq/design/test_motion.py   # proposed 20-transition motion kit, static checks (reel, 22 Dec 2026)
       - run: node 00-hq/agents/tooling.test.mjs
+      - run: python3 00-hq/tools/test_file_size_check.py && python3 00-hq/tools/file_size_check.py --md | tee -a "$GITHUB_STEP_SUMMARY"   # one job per file, new code <= 300 lines (Akhil's reel, 23 Dec 2026)
+      - name: Prompt cruft check (A553, Anthropic prompt-audit signals on CLAUDE.md + our skills, no model; Akhil's reel 23 Dec 2026)
+        shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
+        run: python3 00-hq/tools/test_prompt_cruft_check.py && python3 00-hq/tools/prompt_cruft_check.py --md | tee -a "$GITHUB_STEP_SUMMARY"
       - run: node 00-hq/mods/smoke.test.mjs
       - run: node 00-hq/agent-engine/flows/test_b4_review_replies.js
       - run: node 00-hq/agent-engine/flows/test_b1_frontdesk_watchdog.js
@@ -118,7 +126,24 @@ jobs:
       - run: node 00-hq/agent-engine/flows/test_b5_deal_checker.js
       - run: node 00-hq/agent-engine/flows/test_hq_morning_brief.js
       - run: python3 00-hq/agents/test_council.py && python3 00-hq/agents/test_live_status.py
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py  # A479 routing + quality gates; A491 legal/advisory teams
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_verdict.py && python3 00-hq/agents/test_draft_checks.py && python3 00-hq/agents/test_context_read.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py && python3 00-hq/agents/test_model_scout.py && python3 00-hq/agents/test_org.py && python3 00-hq/agents/org/org.py --check  # A479 routing + quality gates; A491 legal/advisory teams
+
+  slopcheck:
+    # Akhil's Impeccable reel (23 Dec 2026): our port of the 63 rules in github.com/pbakaus/impeccable (Apache-2.0) on every
+    # public page at 390 px light + dark and 1280 px. Any "AI look" rule hit fails; quality findings and scores go to the summary.
+    runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04, not 26.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Slop check, every public page
+        shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
+        run: python3 00-hq/design/kui/slopcheck.py --json slopcheck.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: slopcheck, path: slopcheck.json, retention-days: 14, if-no-files-found: ignore }
 
   dashboards:
     # Akhil's owner dashboards (CEO Room, Kingdom, HQ office, live rooms data): their tests never ran in CI before the
@@ -159,8 +184,11 @@ jobs:
       - run: npm ci --no-audit --no-fund
         working-directory: 00-hq/site
       - run: node --test 00-hq/site/tests/kit-pay.test.mjs  # kit checkout, Razorpay API mocked
+      - run: node --test 00-hq/site/tests/reviews.test.mjs  # verified buyer reviews: signed link, consent, all ratings shown, delete, ask off by default
       - run: node --test 00-hq/site/tests/kit-delivery.test.mjs 03-kits/delivery/kit-mailer.test.mjs  # kit webhook: alert/mail failures, duplicates, bad signatures; Apps Script mailer with fake Google services
       - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs 00-hq/site/tests/app-paypal.test.mjs 00-hq/site/tests/app-stand.test.mjs
+      - run: node --test 00-hq/site/tests/app-dodo.test.mjs  # EU, EEA and UK buyers through Dodo (seller of record): checkout, confirm, restore, webhook, Dodo faked
+      - run: node --test 00-hq/site/tests/region.test.mjs  # worldwide prices: /api/region + /region.js (rupees in India, dollars elsewhere, EU/UK VAT hold)
       - run: node --test 00-hq/site/tests/pinveil-relay.test.mjs  # PinVeil Phone Veil relay: room/seq/ciphertext checks, replay order, expiry, limits
       - run: node --test 00-hq/site/tests/mapstory.test.mjs  # b8 Map Story: brief, claim after payment, status link, one free change, skill download
       - run: node --test 00-hq/site/tests/tlb.test.mjs  # v2.6 Tab Lifeboat licence server: signed test webhooks for every payment case, Dodo faked
@@ -180,6 +208,7 @@ jobs:
       - run: python 00-hq/site/tests/test_tap_sweep.py /kits/notes/ /kits/notes/tg-tet-paper-1/ /kits/notes/tg-tet-paper-2/ /kits/notes/tg-tet-paper-2-social/   # free TG TET notes, 19 Dec 2026
       - run: python 00-hq/site/tests/test_tap_sweep.py /map-story/ /map-story/order/ /map-story/download/   # b8 Map Story sales + after-payment pages
       - run: python 00-hq/site/tests/test_tap_sweep.py /terms.html /refunds.html /shipping.html
+      - run: python 00-hq/site/tests/test_tap_sweep.py /kits/tg-tet-2027/ /kits/tg-tet-2027/te/ /guides/restore-closed-chrome-tabs/   # SEO pages, 23 Dec 2026
       - run: python 00-hq/site/tests/test_seo.py
       - run: python 00-hq/site/tests/test_legal_pages.py
       - run: python 00-hq/site/tests/test_assets.py   # app.js?v= cache-bust matches app.js (17 Dec audit: it was stale)
@@ -188,6 +217,7 @@ jobs:
       - name: Tap feedback at 390 px (light, dark, reduced motion) on the site, apps, tracker, BotBhai, Tab Lifeboat, Ledger Peaks
         run: |
           python 00-hq/design/test_tap_feel.py --shots /tmp/tap-shots
+          python 00-hq/design/test_motion_feel.py --shots /tmp/tap-shots
           (cd 03-kits/tracker-app && python build.py --only ssc-cgl --out /tmp/trk)
           python 00-hq/design/test_tap_feel.py --site /tmp/trk /ssc-cgl/
           python 06-finops/site/build.py
@@ -219,7 +249,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q poppler-utils postgresql-client ffmpeg
-      - run: pip install openpyxl==3.1.5 pillow==13.0.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4 pypdf==6.21.4   # pypdf: test_inbox_pwa reads the PDF export (A392)
+      - run: pip install openpyxl==3.1.5 pillow==13.0.0 playwright==1.56.0 opencv-python-headless==5.0.0.93 numpy==2.5.4 pypdf==7.2.0   # pypdf: test_inbox_pwa reads the PDF export (A392)
       - run: python -m playwright install --with-deps chromium
       - run: bash 01-botbhai/botbhai/tools/test-all.sh
 
@@ -393,11 +423,13 @@ jobs:
       # Triple check before 2.2 (12 Dec 2026): the 2.x features as a customer uses them, every screen in all 6 languages,
       # accessibility, a big library, and updating from the store version (0.7.0) and from 2.1 with real saved data.
       - run: node tests/e2e/v2.e2e.mjs
-      - name: Every screen in all 6 languages
+      - name: Every screen in all 12 languages
         run: |
           bad=""
-          for l in ro es de fr pt hi; do LANG_CODE=$l node tests/e2e/i18n.e2e.mjs || bad="$bad $l"; done
+          for l in ro es de fr pt hi ja ru id it tr pl; do LANG_CODE=$l node tests/e2e/i18n.e2e.mjs || bad="$bad $l"; done
           if [ -n "$bad" ]; then echo "languages with English left:$bad"; exit 1; fi
+      - run: node tests/e2e/newuser.e2e.mjs     # v2.7 review: a new user in real Chrome (first popup, closed window, Save & close, 2-window schedule)
+      - run: node tests/e2e/share-page.e2e.mjs   # 2.7: share + invite pages in 7 languages at 390 px, and the hand-off to Tab Lifeboat
       - run: node tests/e2e/a11y.e2e.mjs
       - run: node tests/e2e/load.e2e.mjs
       - name: Build 0.7.0 (the store version) and 2.1 for the update tests
@@ -409,7 +441,12 @@ jobs:
       - run: OLD_EXT="$RUNNER_TEMP/old-0.7/04-extensions/src/.output/chrome-mv3" node tests/e2e/upgrade.e2e.mjs
       - run: OLD_EXT="$RUNNER_TEMP/old-2.1/04-extensions/src/.output/chrome-mv3" node tests/e2e/upgrade.e2e.mjs
       - run: node tests/e2e/screens.e2e.mjs   # popup + options, light + dark, backup file round trip (A13)
+      - run: node tests/e2e/slop.e2e.mjs      # the 63 Impeccable "AI look" rules in the real popup + settings (Akhil's reel, 23 Dec 2026)
       - run: pip install pillow==13.0.0           # store.e2e reads image sizes with PIL (A55)
       - run: node tests/e2e/store.e2e.mjs     # store images from the real extension, sizes checked (A40)
       - run: node tests/e2e/site.e2e.mjs      # policy/landing site at 390 + 1280 px, light + dark (A40)
       - run: node tests/e2e/pay.e2e.mjs       # payment walkthrough in test mode, every case (Akhil, 17 Dec 2026); last: it rebuilds with a test key
+      # v2.7: the store images and the new-user / share-page screenshots, for the listing and for review before a merge
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: store-images, path: "04-extensions/store/*.png\n04-extensions/design/screens/newuser-*.png\n04-extensions/design/screens/share-*.png\n04-extensions/design/screens/invite-*.png", retention-days: 14, if-no-files-found: ignore }

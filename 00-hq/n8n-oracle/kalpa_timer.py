@@ -9,7 +9,8 @@ Each run, by UTC time:
     :05 every hour (its 03:05 run = the 08:35 IST all-worlds note), live-rooms.yml at :11 of odd hours 03-17 (08:41-22:41
     IST, the job a Claude routine used to do) and gold-demo-daily.yml at 16:30 Monday-Friday (22:00 IST); and facts-audit.yml
     at 06:35 on even days of the month (12:05 IST, the free version of the paused Claude fact-check task); since 19 Dec 2026
-    autoship.yml at 04:25 and 10:25 (09:55 and 15:55 IST) and autoship-deploy.yml at 14:55 (20:25 IST), 00-hq/autoship. Needs a fine-grained GitHub token (Actions: write, kalpa-labs only) in
+    autoship.yml at 04:25 and 10:25 (09:55 and 15:55 IST) and autoship-deploy.yml at 14:55 (20:25 IST), 00-hq/autoship; since 22 Dec 2026
+    job-alerts.yml at :45 of odd hours 01-15 (07:15-21:15 IST, 03-kits/job-alerts). Needs a fine-grained GitHub token (Actions: write, kalpa-labs only) in
     /etc/kalpa/gh_token; without it only the ping runs.
 Settings: /etc/kalpa/timer.env (N8N_PING_URL=...). Standard library only; prints status codes, never the token.
 Run: python3 kalpa_timer.py [--now 2026-12-11T01:50:00Z] [--dry-run]
@@ -51,6 +52,8 @@ def due(t):
         out.append("autoship.yml")
     if (t.hour, t.minute) == (14, 55):  # 20:25 IST: autoship deploy check (batched, budget-aware, rollback on a bad smoke)
         out.append("autoship-deploy.yml")
+    if t.minute == 45 and t.hour % 2 == 1 and 1 <= t.hour <= 15:  # 07:15-21:15 IST every 2 h: TG/AP job alerts (A525)
+        out.append("job-alerts.yml")
     return out
 
 

@@ -35,3 +35,8 @@ before any judge, free models other than Claude (ICM was only tried on Claude), 
 If a controlled comparison is published (tokens, cost or success rate against a baseline), or if we start a long
 sequential workflow that a person must review step by step and that has no board yet. Then try it on that one
 workflow first, measured against the current runner on the same tasks.
+
+## Re-check 22 Dec 2026 (Akhil re-sent the screenshot)
+- Repo page (copy of 19 Dec): 13.5k stars, 1.1k forks, still 13 commits on main, MIT; the README reports no measured results.
+- arXiv 2603.16021 is still v2 (18 Mar 2026). A search on 22 Dec for an evaluation or controlled comparison of ICM / the Model Workspace Protocol found none.
+- Answer unchanged: not adopted; the "look again" trigger above has not fired.

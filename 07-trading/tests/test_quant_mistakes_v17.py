@@ -86,6 +86,28 @@ def test_lower_signals_have_no_look_ahead():
         pd.testing.assert_frame_equal(a, b)
 
 
+def test_v17_v18_lower_signals_with_trend_have_no_look_ahead():
+    """Mistake 3 (22 Dec re-check for v1.8): all four stacking setups as the replay builds them, H4 trend filter
+    included (pullbacks M15/M5 had no such test), give the same entries up to a cut when later bars arrive, and the
+    same exits for trades that closed before the cut. Many cuts, so a look-ahead of even one H4 bar shows up where
+    the trend turns near a cut."""
+    import stack_hours_v17 as SH
+    rng = np.random.default_rng(23); n = 60 * 24 * 40
+    idx = pd.date_range("2025-03-03", periods=n, freq="1min")
+    c = 2000 + np.cumsum(rng.normal(0, 0.15, n)); o = np.r_[c[0], c[:-1]]
+    m = pd.DataFrame(dict(open=o, high=np.maximum(o, c) + 0.1, low=np.minimum(o, c) - 0.1, close=c), index=idx)
+    full = SH.lower_signals(m)
+    assert set(full) == {"Donchian H1", "Donchian M30", "Pullback M15", "Pullback M5"}
+    for cut in np.linspace(n // 3, n - 60, 40).astype(int) + rng.integers(0, 240, 40):
+        part, last = SH.lower_signals(m.iloc[:cut]), cut - 1
+        for name in full:
+            a = full[name][full[name].ei < last].reset_index(drop=True)
+            b = part[name][part[name].ei < last].reset_index(drop=True)
+            assert len(a) > 0, name
+            pd.testing.assert_frame_equal(a[["ei", "side", "stop_dist"]], b[["ei", "side", "stop_dist"]], obj=f"{name} cut {cut}")
+            done = (a.xi < last).values
+            assert list(a.xi[done]) == list(b.xi[done]), f"{name} cut {cut}"
+
 def test_per_10k_scales_by_the_balance_at_entry():
     d = trades([("2026-01-05 10:00", "2026-01-05 11:00", "A", 10, 9, 1.0), ("2026-01-05 12:00", "2026-01-05 13:00", "A", 10, 9, 1.0)])
     d["usd"] = [10_000.0, 400.0]                                         # the first trade doubles the balance

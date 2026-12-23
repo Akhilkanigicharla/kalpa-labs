@@ -8,16 +8,18 @@
 @font-face{font-family:"Noto Serif";src:url(fonts/noto-serif-latin-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Noto Serif Telugu";src:url(fonts/noto-serif-telugu-telugu-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Noto Serif Devanagari";src:url(fonts/noto-serif-devanagari-devanagari-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
-/* Reading set (Akhil, 5 Dec 2026: "people need to read"): Noto Sans for text, Noto Serif for headings, the same family in English,
-   Telugu and Hindi. The heaviest weight is 600; a 700 in a rule below resolves to it. */
+/* Reading set (Akhil, 5 Dec 2026: "people need to read"): Noto Sans, the same family in English, Telugu and Hindi.
+   Headings moved from Noto Serif to Noto Sans 600 in the Kalpa UI pass (23 Dec 2026), so the app matches the sans type on every
+   Kalpa page. The serif faces stay declared for old cached pages but are no longer used, so browsers don't download them.
+   The heaviest weight is 600; a 700 in a rule below resolves to it. */
 :root{--world:var(--l3);--ease:cubic-bezier(.23,1,.32,1);--tap:48px;--nav:64px;
   --f-body:"Noto Sans","Noto Sans Telugu","Noto Sans Devanagari",ui-sans-serif,system-ui,sans-serif;
-  --f-display:"Noto Serif","Noto Serif Telugu","Noto Serif Devanagari",Georgia,serif}
+  --f-display:var(--f-body)}
 *{box-sizing:border-box}
 html{scroll-padding:calc(env(safe-area-inset-top,0px) + 96px) 0 calc(var(--nav) + env(safe-area-inset-bottom,0px) + 16px);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--bg);overscroll-behavior:none}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere;
   padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px) + 16px)}
-h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.25;letter-spacing:-.01em;text-wrap:balance;margin:0}
 :lang(te) .small,:lang(hi) .small{font-size:15px}
 :lang(te) body,:lang(hi) body{line-height:1.65}                 /* Telugu and Hindi carry marks above and below the line */
 :lang(te) h1,:lang(te) h2,:lang(te) h3,:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{line-height:1.45}
@@ -327,3 +329,19 @@ input[type=date],input[type=time]{min-height:52px}
 .trev p{line-height:1.6}
 .mem p{white-space:pre-line}
 .papers-list{margin:0;padding-left:1.2em;display:grid;gap:4px}
+/* Planner upgrades (22 Dec 2026): fresh-start day picker, "Getting started" card, earned subject badge */
+.langs.starts button{min-height:52px;font-size:17px;padding:10px 18px}
+.gs-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gs-head h2{font-size:20px}
+.gs-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
+.gs-bar i{display:block;height:100%;background:var(--world);border-radius:inherit;transition:width .3s var(--ease)}
+.gs ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.gs li{display:flex;align-items:center;gap:12px;min-height:48px}
+.gs .dot{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--world);display:grid;place-items:center;color:var(--accent-fg)}
+.gs .dot svg{width:16px;height:16px}
+.gs li.ok .dot{background:var(--world)}
+.gs li.ok .gs-t{color:var(--muted)}
+.gs .gs-t{flex:1;min-width:0;overflow-wrap:break-word}
+.gs li .btn{flex:none;min-height:44px;padding:8px 14px;font-size:15px}
+.badge{display:inline-flex;align-items:center;gap:4px;align-self:flex-start;margin-top:2px;padding:2px 10px;min-height:24px;border-radius:999px;font-size:13px;font-weight:600;color:var(--world);box-shadow:inset 0 0 0 1.5px var(--world)}
+.badge svg{width:14px;height:14px;flex:none}

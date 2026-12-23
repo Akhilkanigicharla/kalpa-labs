@@ -61,7 +61,8 @@ try {
   { // v2.6: Drive lines only when this build can turn Drive on (no OAuth client in CI builds)
     const drive = await thanks.evaluate(() => chrome.runtime.sendMessage({ type: "drive-status" }));
     const items = await thanks.locator("#unlocked li").allTextContents();
-    check(drive.ready ? items.length === 9 : items.length === 5 && !items.some((t) => /Drive/.test(t)), `the page lists what Pro unlocks here (${items.length}, Drive ${drive.ready ? "ready" : "not set up, so not promised"})`);
+    // v2.7: 3 more Pro lines (sharing up to 100 tabs, schedules, focus timer)
+    check(drive.ready ? items.length === 12 : items.length === 8 && !items.some((t) => /Drive/.test(t)), `the page lists what Pro unlocks here (${items.length}, Drive ${drive.ready ? "ready" : "not set up, so not promised"})`);
   }
   check(/receipt/.test(await thanks.textContent("main")) && /14 days/.test(await thanks.textContent("main")), "the page says where the receipt is and the 14-day refund");
   check(await sw.evaluate(() => chrome.action.getBadgeText({})) === "✓", "the toolbar icon shows a tick");
@@ -103,8 +104,11 @@ try {
   await pg.click("#key-off"); await pg.locator("#ask-box").waitFor({ state: "visible" });
   check((await pg.evaluate(() => document.activeElement?.id)) === "ask-no", "the confirm box opens with Cancel focused, in the page itself");
   await pg.screenshot({ path: path.join(out, "pay-confirm-box.png") });
-  await pg.click("#ask-yes"); await pg.waitForTimeout(800);
-  check(/Key removed/.test(await pg.textContent("#key-msg")) && (await status()).phase === "none", "removing the key turns Pro off here and says so");
+  await pg.click("#ask-yes");
+  // wait for the message instead of a fixed 800 ms, and say what was there if it never came
+  await pg.waitForFunction(() => /Key removed/.test(document.querySelector("#key-msg")?.textContent || ""), null, { timeout: 5000 }).catch(() => {});
+  { const said = (await pg.textContent("#key-msg")).trim(), ph = (await status()).phase;
+    check(/Key removed/.test(said) && ph === "none", `removing the key turns Pro off here and says so (message: "${said}", phase: ${ph}, box open: ${await pg.evaluate(() => document.querySelector("#ask-box").open)})`); }
   await pg.screenshot({ path: path.join(out, "pay-settings-removed.png") });
   // 5. a key handed over by a page that is not ours is ignored (our own site is the only one allowed, manifest)
   const mf = await sw.evaluate(() => chrome.runtime.getManifest());

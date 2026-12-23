@@ -8,7 +8,7 @@ export type Br = typeof browser;
 /** v0.3: `only` limits the capture to one window, and `selected` to its highlighted tabs (Ctrl/Shift-click in the tab strip). */
 /** `stored` (optional) receives the browser id of every tab that went into the session, so "Save & close" closes exactly
  *  those and nothing that opened or finished loading in between. */
-export async function captureAll(br: Br, kind: Session["kind"] = "manual", name?: string, only?: { windowId: number; selected?: boolean }, stored?: { id: number; url: string; pinned: boolean; windowId: number }[]): Promise<Session> {
+export async function captureAll(br: Br, kind: Session["kind"] = "manual", name?: string, only?: { windowId: number; selected?: boolean }, stored?: { id: number; url: string; pinned: boolean; windowId: number }[], winIds?: number[]): Promise<Session> {
   const wins = await br.windows.getAll({ populate: true, windowTypes: ["normal"] });
   const windows: SavedWindow[] = [];
   for (const w of wins) {
@@ -16,13 +16,16 @@ export async function captureAll(br: Br, kind: Session["kind"] = "manual", name?
     if (only && w.id !== only.windowId) continue;
     const wt = (w.tabs ?? []).filter((t) => !only?.selected || t.highlighted);
     const groupIds = [...new Set(wt.map((t) => t.groupId).filter((g): g is number => g !== undefined && g >= 0))];
-    const groups = br.tabGroups ? await Promise.all(groupIds.map((id) => br.tabGroups.get(id))) : [];
+    // v2.7 review: a group that closes while we read must not fail the whole save (allSettled; its tabs stay, ungrouped)
+    const groups = br.tabGroups ? (await Promise.allSettled(groupIds.map((id) => br.tabGroups.get(id)))).flatMap((r) => (r.status === "fulfilled" && r.value ? [r.value] : [])) : [];
+    const known = new Set(groups.map((g: { id: number }) => String(g.id)));
+    if (winIds && w.id !== undefined) winIds.push(w.id);
     windows.push({
       focused: w.focused,
       groups: groups.map((g: { id: number; title?: string; color: string; collapsed?: boolean }) => ({ key: String(g.id), title: g.title ?? "", color: g.color as GroupColor, collapsed: !!g.collapsed })),
       tabs: wt.filter((t) => t.url).map((t) => {
         if (stored && t.id !== undefined && w.id !== undefined) stored.push({ id: t.id, url: t.url!, pinned: !!t.pinned, windowId: w.id });
-        return { url: t.url!, title: t.title ?? t.url!, pinned: !!t.pinned, groupKey: t.groupId !== undefined && t.groupId >= 0 ? String(t.groupId) : null };
+        return { url: t.url!, title: t.title ?? t.url!, pinned: !!t.pinned, groupKey: t.groupId !== undefined && t.groupId >= 0 && known.has(String(t.groupId)) ? String(t.groupId) : null };
       }),
     });
   }
@@ -71,8 +74,14 @@ export async function restore(br: Br, s: Session, wait = 250, canSleep = chromeM
     if (br.tabGroups) for (const g of w.groups) {
       const ids = created.filter((c) => c.groupKey === g.key).map((c) => c.id);
       if (!ids.length) continue;
-      const gid = await br.tabs.group({ tabIds: ids as [number, ...number[]], createProperties: { windowId: win?.id } });
-      await br.tabGroups.update(gid, { title: g.title, color: g.color, collapsed: g.collapsed });
+      // v2.7 review: a tab the person closed during a long restore made tabs.group throw, so that window lost every
+      // group and the windows after it never opened. Now: group only the tabs still there, and one failed group is skipped.
+      try {
+        const alive = (await Promise.all(ids.map((id) => br.tabs.get(id).then(() => id, () => null)))).filter((id): id is number => id !== null);
+        if (!alive.length) continue;
+        const gid = await br.tabs.group({ tabIds: alive as [number, ...number[]], createProperties: { windowId: win?.id } });
+        await br.tabGroups.update(gid, { title: g.title, color: g.color, collapsed: g.collapsed });
+      } catch { /* the tabs stay open, just not grouped */ }
     }
   }
   return { windows: s.windows.length, tabs, skipped, asleep, alreadyOpen };

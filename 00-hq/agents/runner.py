@@ -14,8 +14,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import memory  # noqa: E402  A171 lesson memory
 import facts_check  # noqa: E402  A479 claim check in code before Vigil
 import team_checks  # noqa: E402  A491 legal quotes, advisory sources + maths checked in code before Vigil
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org"))
+import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
+import context_read  # noqa: E402
+from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TASKS = os.path.join(ROOT, "00-hq/tasks")  # one queue file per world: b1.json … b8.json, hq.json
@@ -60,24 +64,41 @@ OR_URL, GQ_URL = "https://openrouter.ai/api/v1/chat/completions", "https://api.g
 GM_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 CF_URL = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
 OR, GQ, GM, CF = "OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN"
+# A529 (22 Dec 2026, Akhil: "use ... all the free open or free options out there"): SambaNova Cloud's free tier (no payment
+# method linked) gives gpt-oss-120b and gemma-4-31B-it at 20 requests/day and 200K tokens/day each (docs.sambanova.ai/docs/en/
+# models/rate-limits, read 22 Dec 2026). A last fallback on every route below; skipped until Akhil adds SAMBANOVA_API_KEY.
+# Checked and left out the same day: GitHub Models (retired 30 Jul 2026, docs.github.com), Mistral (free mode has "no API
+# usage", docs.mistral.ai usage-limits), Cerebras (one-time $5 credit that needs a card, cerebras.ai/pricing).
+SN, SN_URL = "SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1/chat/completions"
+SN_BIG, SN_GEMMA = (SN, SN_URL, "gpt-oss-120b"), (SN, SN_URL, "gemma-4-31B-it")
+# A529 last resort with no quota (Akhil 22 Dec: "if free model hit limits try to find other ways"): Gemma 4 E4B (Apache-2.0,
+# ggml-org/gemma-4-E4B-it-GGUF) served by llama.cpp (MIT) on the GitHub runner itself. Only there when the workflow started it
+# (repo variable LOCAL_LLM=on; 00-hq/agents/local_llm.sh) and set KL_LOCAL_URL. Small, so it drafts only; its family (google)
+# never judges its own drafts.
+LOCAL = ("KL_LOCAL_URL", "{KL_LOCAL_URL}", "local/gemma-4-e4b")
 ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
-    "code": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
-    "reasoning": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GM, GM_URL, "gemini-3.8-flash"),
-                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+    # A529 (22 Dec 2026, Akhil: "assign best open source benchmark model for each agent"): Qwen3.8-27B (Apache-2.0, Groq,
+    # 1,000 calls a day) reports GPQA-Diamond 89.2 vs Nemotron 3 Ultra 87.0 and gpt-oss-120b 80.1, and LiveCodeBench v6 90.3
+    # (Qwen card Aug 2026; qubrid.com independent AA Index 52 on v4.1.1); Nemotron 3 Ultra SWE-bench Verified 71.9 vs
+    # gpt-oss-120b 62.4 (cards). So reasoning starts on Qwen (also keeps OpenRouter's 50 a day for legal and advice), code keeps
+    # Nemotron first and Qwen second. Evidence and limits: 00-hq/research/agent-quality-2026-12-22.md (most scores vendor-reported).
+    "code": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
+             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
+    "reasoning": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GM, GM_URL, "gemini-3.8-flash"),
+                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     # 18 Dec 2026 (marketing swarm research, 00-hq/marketing/swarm/research/free-models-2026-12-18.md): Gemma 4 31B scored
     # Telugu 61.4% / Hindi 66.9% on IndicQuest v2 vs Sarvam 30B 37.6% / 38.6%; no Telugu score was found for Qwen 3.8, so
     # Gemini 3.8 Flash (strongest free writer) and Gemma 4 31B now come first. Telugu still gets a native-speaker read.
     "indic": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-              (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"), (GQ, GQ_URL, "openai/gpt-oss-120b")],
+              (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "copy": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-             (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+             (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "review": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 30), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-               (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+               (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "extract": [(GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "openai/gpt-oss-20b"),
-                (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10), (CF, CF_URL, "@cf/openai/gpt-oss-20b")],
+                (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10), (CF, CF_URL, "@cf/openai/gpt-oss-20b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "long": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
-             (CF, CF_URL, "@cf/openai/gpt-oss-120b")],  # Groq free = 8k tokens/min: too small for 30k+ characters
+             (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],  # Groq free = 8k tokens/min: too small for 30k+ characters
     # A491 (13 Dec 2026, Akhil: legal + advisory teams; "OpenRouter first, including Chinese open models and Google's free
     # models"). Checked 12-13 Dec (00-hq/research/agent-patterns-2026-12-13.md): OpenRouter's free list has no Chinese model
     # today, so Qwen 3.8 (Groq) and GLM 4.7 Flash (Cloudflare) are the Chinese open models in the chain. Legal = careful long
@@ -86,10 +107,10 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # 8k tokens/min), so Gemini comes before Groq here; Groq stays for the shorter jobs.
     "legal": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
               (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 22 Dec: flash-lite wrote 6 of 9 weak legal reviews
-              (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+              (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
                (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     # Marketing team v3 (Akhil, 18 Dec 2026: "best AI marketing team in the world ... use open source best model"): every
     # marketing agent gets its own best-first free list, spread over 4 providers so one quota running out never stops the team.
     # Evidence (00-hq/marketing/swarm/research/team-v3-2026-12-18.md, checked 18 Dec): Gemini 4 Hydrogen on the Gemini free tier
@@ -102,29 +123,36 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # to the next model, so Gemma 4 26B (Gemini API) now backs up Gemma 4 31B, and GLM-5.3 (429 twice) is never first: each
     # failed OpenRouter call still counts toward its 50 a day.
     "mkt_research": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
-                     (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
+                     (CF, CF_URL, "@cf/google/gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "mkt_plan": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GM, GM_URL, "gemini-3.5-flash-lite"),
-                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b")],
+                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "mkt_hooks": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-                  (GM, GM_URL, "gemini-3.5-flash-lite")],
+                  (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "mkt_copy": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20),
-                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite")],
+                 (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "mkt_script": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (OR, OR_URL, "z-ai/glm-5.3:free", 20),
-                   (GM, GM_URL, "gemini-3.5-flash-lite")],
+                   (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "mkt_reel": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"),
-                 (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemini-3.5-flash-lite")],
+                 (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "mkt_image": [(GQ, GQ_URL, "openai/gpt-oss-20b"), (GM, GM_URL, "gemma-4-26b-a4b-it"),
-                  (OR, OR_URL, "nvidia/nemotron-3.5-lightning:free", 10), (GM, GM_URL, "gemini-3.5-flash-lite")],
+                  (OR, OR_URL, "nvidia/nemotron-3.5-lightning:free", 10), (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "mkt_outreach": [(GQ, GQ_URL, "openai/gpt-oss-120b"), (OR, OR_URL, "z-ai/glm-5.3:free", 20), (GM, GM_URL, "gemma-4-31b-it"),
-                     (GM, GM_URL, "gemini-3.5-flash-lite")],
+                     (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "telugu": [(GM, GM_URL, "gemini-4-hydrogen"), (GM, GM_URL, "gemma-4-31b-it"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20),
-               (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
+               (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "hindi": [(GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
-              (GM, GM_URL, "gemini-3.5-flash-lite")],
+              (GM, GM_URL, "gemini-3.5-flash-lite"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     # Setu reads Telugu/Hindi written by Google models, so its list holds no Google model (judges favour their own family).
     "mkt_check": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-                  (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b")],
+                  (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
 }
+# A530 bake-off, 23 Dec 2026 (agent-eval run 51229543144, jury of other model families, 1 real task per kind): Gemma 4 31B on the
+# Gemini key scored 4.0-5.0 and writes first for these kinds; the old first choice scored lower (code 3.0) or was out of its free
+# quota at 8 AM IST (Groq 100 a day per model, OpenRouter 50 a day in total). It has the largest free daily allowance we have.
+GEMMA_FIRST = {"code", "mkt_outreach", "mkt_plan", "mkt_research"}
+for _k in GEMMA_FIRST:
+    _g = next(m for m in ROUTES[_k] if m[0] == GM and m[2] == "gemma-4-31b-it")
+    ROUTES[_k] = [_g] + [m for m in ROUTES[_k] if m is not _g]
 # A491: what the judge must hold each team to (rubric added to Vigil's prompt for that kind).
 JUDGE_NOTES = {
     "legal": ("\nLEGAL REVIEW RUBRIC: every finding quotes words that are in the reviewed file (or says MISSING), names a check "
@@ -154,6 +182,9 @@ def task_kind(task):
     """code | reasoning | indic | copy | review | extract | long: the explicit "kind" field wins, else read from owner/playbook/title."""
     if task.get("kind") in ROUTES:
         return task["kind"]
+    role = org_role(task, by_owner=False)  # A530: a task with an explicit role writes with that role's route
+    if role and role["kind"] in ROUTES:
+        return role["kind"]
     text = f"{task.get('title', '')} {task.get('details', '')}".lower()
     owner, play = task.get("owner", ""), task.get("playbook") or ""
     if int(task.get("context_chars") or 0) > 20000:
@@ -175,6 +206,21 @@ def task_kind(task):
             re.search(r"\b(plan|strategy|pricing|forecast|analysis|compare|decide|decision|risk)\b", text):
         return "reasoning"
     return "copy"
+
+
+def org_role(task, by_owner=True):
+    """A530: the task's specialist role. An explicit "role" field always counts. A role found only from the owner's name
+    (Vidhi, Kavi, ...) counts only when the work is that role's kind, so Kavi fixing a .js bug is not judged as an Instagram post."""
+    try:
+        role = org.role_for(task)
+    except Exception as e:  # a broken roles.json never stops an agent
+        print(f"org roles skipped: {e}", file=sys.stderr)
+        return None
+    if not role or task.get("role") == role["id"]:
+        return role
+    if not by_owner:
+        return None
+    return role if task_kind(task) == role["kind"] else None
 
 
 def models_for(task):
@@ -221,8 +267,12 @@ def now():
 # 1,000 requests/day per model (gpt-oss-120b, gpt-oss-20b, qwen3.8-27b), per organization. OpenRouter
 # openrouter.ai/docs/api/reference/limits: 50 requests/day across all :free models while under $10 credits bought.
 # Gemini and Cloudflare are counted but not capped here (caps unverified).
-CAP_MODEL = {"GROQ_API_KEY": 1000}
-CAP_MODEL_ID = {"gemini-3.8-flash": 20}  # Google publishes no free numbers; 20/day is what developers report (aifreeapi, activepieces, Dec 2026)
+CAP_MODEL = {"GROQ_API_KEY": 100}  # 22 Dec 2026: Groq free is 100 requests a day per model since 14 Dec (console.groq.com rate-limits; 00-hq/MODELS.md A540)
+# A530: Gemma 4 on the Gemini API key has its own free limits per model (30 RPM, 14.4K requests a day each per
+# freeinference.dev, 22 Dec 2026; Google only shows them signed in at aistudio.google.com/rate-limit) and gemini-3.6-flash has its
+# own quota too ("Rate limits are applied per project", per model: ai.google.dev/gemini-api/docs/rate-limits). Both now sit before
+# SambaNova in every route. More keys or projects do not add quota and would go against Google APIs Terms 2d, so we use one.
+CAP_MODEL_ID = {"gemini-3.8-flash": 20, "gpt-oss-120b": 20, "gemma-4-31B-it": 20}  # A529: SambaNova free = 20 a day per model  # Google publishes no free numbers; 20/day is what developers report (aifreeapi, activepieces, Dec 2026)
 CAP_PROVIDER = {"OPENROUTER_API_KEY": 50}
 USAGE = {}  # {"date", "calls": {"KEY|model": n} made by this world today, "base": same for other worlds, "spent": [KEY]}
 USAGE_DIR = os.path.join(ROOT, "00-hq/agents/usage")  # one file per world so parallel jobs never conflict
@@ -249,6 +299,10 @@ def day_totals(folder=USAGE_DIR, skip=None):
             tot[k.split("|")[0]] = tot.get(k.split("|")[0], 0) + n
         for k in d.get("spent", []):
             tot[k] = max(tot.get(k, 0), CAP_PROVIDER.get(k, 0))
+        for k, row in (d.get("tokens") or {}).items():  # A529: tokens a host counts against its daily token cap
+            tot["tok|" + k] = tot.get("tok|" + k, 0) + billable(row)
+        for k in d.get("spent_models", []):
+            tot["out|" + k] = 1
     return tot
 
 
@@ -262,12 +316,15 @@ def load_usage(world, folder=USAGE_DIR):
     if own.get("date") != today():
         own = {}
     USAGE.clear()
-    USAGE.update({"date": today(), "calls": own.get("calls", {}), "spent": own.get("spent", []), "base": day_totals(folder, skip=world)})
+    USAGE.update({"date": today(), "calls": own.get("calls", {}), "spent": own.get("spent", []), "tokens": own.get("tokens", {}),
+                  "spent_models": own.get("spent_models", []),
+                  "base": day_totals(folder, skip=world)})
 
 
 def save_usage(world, folder=USAGE_DIR):
     os.makedirs(folder, exist_ok=True)
-    out = {"date": USAGE.get("date", today()), "calls": USAGE.get("calls", {}), "spent": USAGE.get("spent", [])}
+    out = {"date": USAGE.get("date", today()), "calls": USAGE.get("calls", {}), "spent": USAGE.get("spent", []),
+           "tokens": USAGE.get("tokens", {}), "spent_models": sorted(set(USAGE.get("spent_models", [])))}
     with open(os.path.join(folder, world + ".json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
         fh.write("\n")
@@ -287,12 +344,48 @@ def used(key, model):
     return m, p
 
 
+# A529 (22 Dec 2026): Groq's rate-limit page now lists, per model, 10 requests/min, 8K tokens/min and 200K tokens/day for
+# gpt-oss-120b, gpt-oss-20b and qwen3.8-27b (console.groq.com/docs/rate-limits, read 22 Dec 2026; the same 200K/day as in 2025).
+# Our agent prompts are 7-25K tokens, so the day's tokens, not the 1,000 requests, run out first: on 22 Dec two evals got 188
+# Groq 429s for 39 answers. A model at 95% of its day's tokens is skipped (no 30 s wait + retry on a sure 429), and a 429 whose
+# retry-after is over 2 minutes ends that model for the day. Cached prompt tokens don't count (Groq prompt-caching docs).
+CAP_TOKENS_MODEL = {"GROQ_API_KEY": 200_000}
+LONG_WAIT = 120
+
+
+def billable(row):
+    """[prompt, answer, cached] → tokens the host counts: cached prompt tokens are free on Groq."""
+    p, c, h = (list(row) + [0, 0, 0])[:3]
+    return max(0, p - h) + c
+
+
+def tokens_today(key, model):
+    own = billable(USAGE.get("tokens", {}).get(f"{key}|{model}", [0, 0, 0]))
+    return own + USAGE.get("base", {}).get(f"tok|{key}|{model}", 0)
+
+
+def model_out(key, model):
+    k = f"{key}|{model}"
+    return k in USAGE.get("spent_models", []) or bool(USAGE.get("base", {}).get("out|" + k))
+
+
 def at_cap(key, model):
     m, p = used(key, model)
+    if model_out(key, model) or tokens_today(key, model) >= 0.95 * CAP_TOKENS_MODEL.get(key, 10**12):
+        return True
     return m >= min(CAP_MODEL.get(key, 10**9), CAP_MODEL_ID.get(model, 10**9)) or p >= CAP_PROVIDER.get(key, 10**9)
 
 
 RUN_SKIP = set()  # providers that still answered 429 after the wait, but not for the day: skipped until the next run
+
+
+def retry_after(err):
+    """Seconds from a 429's retry-after header (Groq sends it on 429s), or None."""
+    try:
+        v = (err.headers or {}).get("retry-after")
+        return float(v) if v not in (None, "") else None
+    except (TypeError, ValueError, AttributeError):
+        return None
 
 
 def daily_cap_hit(key, err):
@@ -314,6 +407,17 @@ def count(key, model):
     USAGE["calls"][k] = USAGE["calls"].get(k, 0) + 1
 
 
+def tokens(key, model, usage):
+    """Add one answer's tokens to today's log: [prompt, answer, prompt tokens the host served from its cache]."""
+    if not isinstance(usage, dict):
+        return
+    det = usage.get("prompt_tokens_details") or {}
+    row = USAGE.setdefault("tokens", {}).setdefault(f"{key}|{model}", [0, 0, 0])
+    for i, v in enumerate((usage.get("prompt_tokens"), usage.get("completion_tokens"),
+                           det.get("cached_tokens") if isinstance(det, dict) else 0)):
+        row[i] += int(v or 0)
+
+
 def call(models, messages, env, post):
     for entry in models:
         key, url, model = entry[:3]
@@ -328,20 +432,26 @@ def call(models, messages, env, post):
         if key in RUN_SKIP:
             print(f"  model {model} skipped: provider rate-limited this run", file=sys.stderr)
             continue
+        if url == "{KL_LOCAL_URL}":
+            url = env[key].rstrip("/") + "/v1/chat/completions"
         if "{CLOUDFLARE_ACCOUNT_ID}" in url:  # account id is part of the Cloudflare URL
             if not env.get("CLOUDFLARE_ACCOUNT_ID"):
                 continue
             url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", env["CLOUDFLARE_ACCOUNT_ID"])
         try:
-            hdr = {"Authorization": f"Bearer {env[key]}", "Content-Type": "application/json"}
-            pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": 8000}
-            if "generativelanguage" in url:  # Gemini thinks inside max_tokens: keep thinking short so the answer fits
-                pay["reasoning_effort"] = "low"
+            hdr = {"Authorization": f"Bearer {env.get('KL_LOCAL_KEY', 'local') if key == 'KL_LOCAL_URL' else env[key]}", "Content-Type": "application/json"}
+            pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": 2500 if key == "KL_LOCAL_URL" else 8000}
+            if "generativelanguage" in url and "gemma" not in model:  # Gemini thinks inside max_tokens: keep thinking short so the answer fits
+                pay["reasoning_effort"] = "low"  # 22 Dec 2026 probe: Gemma on the Gemini API answers 400 to reasoning_effort, 503/200 without it
             try:
                 count(key, model)
                 body = post(url, hdr, pay)
             except urllib.error.HTTPError as e:
                 if e.code != 429:
+                    raise
+                wait = retry_after(e)
+                if wait is not None and wait > LONG_WAIT:  # a daily limit, not a per-minute one: no wait, no retry
+                    USAGE.setdefault("spent_models", []).append(f"{key}|{model}")
                     raise
                 time.sleep(float(env.get("KL_RETRY_WAIT", 30)))  # free per-minute limit: wait once, retry
                 try:
@@ -355,6 +465,7 @@ def call(models, messages, env, post):
                         else:
                             RUN_SKIP.add(key)  # per-minute or busy-upstream 429: skip this provider for the rest of this run only
                     raise
+            tokens(key, model, body.get("usage"))
             choice = (body.get("choices") or [{}])[0]
             text = choice.get("message", {}).get("content") or ""
             if choice.get("finish_reason") == "length":  # ran out of room mid-answer: never accept half a draft
@@ -372,9 +483,13 @@ def call(models, messages, env, post):
     return None, None
 
 
+LOCAL_TIMEOUT = 900  # A529: the runner's CPU model reads a 5K-token prompt and writes ~8 tokens a second; hosted models get 120 s
+
+
 def http_post(url, headers, payload):
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={**headers, "User-Agent": "kalpa-runner"})
-    with urllib.request.urlopen(req, timeout=120) as r:
+    local = bool(os.environ.get("KL_LOCAL_URL")) and url.startswith(os.environ["KL_LOCAL_URL"])
+    with urllib.request.urlopen(req, timeout=LOCAL_TIMEOUT if local else 120) as r:
         return json.load(r)
 
 
@@ -382,23 +497,22 @@ def context_limit(task):
     return min(int(task.get("context_chars", MAX_CONTEXT)), MAX_CONTEXT_CAP)
 
 
-def read_context(paths, root=ROOT, limit=MAX_CONTEXT):
-    out, used = [], 0
-    for p in paths or []:
-        rng = re.fullmatch(r"(.+)#L(\d+)-L(\d+)", p)  # "path#L120-L260": only those lines (deep parts of big files)
-        full = os.path.normpath(os.path.join(root, rng.group(1) if rng else p))
-        if not full.startswith(root + os.sep) or not os.path.isfile(full) or (rng and int(rng.group(2)) > int(rng.group(3))):
-            out.append(f"--- {p}: (not found)")
-            continue
-        text = open(full, encoding="utf-8", errors="replace").read()
-        if rng:
-            text = "\n".join(text.splitlines()[int(rng.group(2)) - 1 : int(rng.group(3))])
-        text = text[: max(0, limit - used)]
-        used += len(text)
-        out.append(f"--- {p} ---\n{text}")
-        if used >= limit:
-            break
-    return "\n".join(out)
+def read_context(paths, root=ROOT, limit=MAX_CONTEXT):  # head + tail of long files, overflow named: context_read.py
+    return context_read.read_context(paths, root, limit)
+
+
+SKILLS = os.path.join("00-hq", "agents", "skills")
+
+
+def skill_core(kind, root=ROOT, cap=1500):
+    """A529: the role's SKILL.md Method + Quality bar (00-hq/agents/skills/<kind>/SKILL.md); models, repos and references
+    stay in the file for people and for tasks that read it."""
+    try:
+        text = open(os.path.join(root, SKILLS, kind, "SKILL.md"), encoding="utf-8").read()
+    except OSError:
+        return ""
+    m = re.search(r"^## Method\n[\s\S]*?(?=^## Models)", text, re.M)
+    return m.group(0).strip()[:cap] if m else ""
 
 
 def playbook(name, root=ROOT):
@@ -415,10 +529,19 @@ def playbook(name, root=ROOT):
     return ""
 
 
-def pick(queue, n):
+def work_weights(root=ROOT):
+    """A530: org/performance.json work weights (top-rated roles get their tasks first within the same priority)."""
+    try:
+        return json.load(open(os.path.join(root, "00-hq/agents/org/performance.json"), encoding="utf-8")).get("work_weight", {})
+    except (OSError, ValueError):
+        return {}
+
+
+def pick(queue, n, weights=None):
     order = {"P0": 0, "P1": 1, "P2": 2}
+    weights = work_weights() if weights is None else weights
     todo = [t for t in queue if t.get("status") == "todo"]
-    todo.sort(key=lambda t: (order.get(t.get("priority"), 3), t.get("created", "")))
+    todo.sort(key=lambda t: (order.get(t.get("priority"), 3), -weights.get((org_role(t) or {}).get("id", ""), 1.0), t.get("created", "")))
     return todo[:n]
 
 
@@ -428,32 +551,36 @@ def count_items(text):
     return len({int(n) for n in nums})
 
 
-SCORE_KEYS = ("accuracy", "usefulness", "complete", "rules")
-MIN_SCORE = 3
+# A529 token savers (Akhil's "10 tricks" card, 22 Dec 2026: put the fixed part once, at the start): the rules, the style line and
+# the locked COMPANY FACTS are the same for every agent and every judge, so they now open the system prompt and the agent's own
+# name and playbook follow. Groq caches a repeated opening on gpt-oss-120b/20b and "cached tokens do not count towards your rate
+# limits" (console.groq.com/docs/prompt-caching, read 22 Dec 2026); Gemini 2.5+ caches it too ("put large and common contents
+# at the beginning of your prompt", ai.google.dev/gemini-api/docs/caching). Tokens per call are logged in usage/<world>.json.
+CACHE_ORDER = True
+REVISE_CAP = 8000  # characters of the last draft given back to the writer (longer drafts are rewritten from the notes, as before)
+REVISE_NOTE = ("\n\nYOUR LAST DRAFT is below. Edit THIS draft: keep every part that was right, change only what the fixes ask, "
+               "add whatever is missing, and return the whole corrected deliverable (not a list of changes).\n<<<LAST DRAFT\n{d}\nLAST DRAFT>>>")
 
 
-def parse_verdict(text):
-    """Vigil answers 'SCORES accuracy=4 usefulness=3 complete=5 rules=5' then 'PASS' or 'FIX: ...' (G-Eval style rubric,
-    Liu et al. 2023). Returns (verdict starting at PASS/FIX, {score: n}). Old one-word answers still work (no scores)."""
-    text = text or ""
-    scores = {k: int(v) for k, v in re.findall(r"\b(" + "|".join(SCORE_KEYS) + r")\s*[=:]\s*([1-5])\b", text, re.I)}
-    scores = {k.lower(): v for k, v in scores.items()}
-    m = re.search(r"^\s*\**\s*(PASS\b|FIX\b)", text, re.I | re.M)
-    verdict = text[m.start(1):].strip() if m else text.strip()
-    low = [k for k in SCORE_KEYS if k in scores and scores[k] < MIN_SCORE]
-    if low and re.match(r"PASS\b", verdict, re.I):  # a PASS with a weak score is not a pass
-        verdict = "FIX:\n" + "\n".join(f"- raise {k} (scored {scores[k]} of 5)" for k in low)
-    return verdict, scores
-
-
-def vigil_ok(verdict):
-    return bool(re.match(r"\s*PASS\b", parse_verdict(verdict)[0], re.I))
-
-
-def work(task, env, post=http_post, root=ROOT, models=None):
-    sys_msg = (f"You are {task.get('owner', 'a Kalpa Labs agent')}, an agent of Kalpa Labs (Hyderabad, one founder, Akhil). "
-               f"Write the finished deliverable, ready to use, not a plan to make it.\n{RULES}\n{style_rules(root)}\n"
-               + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
+def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=True, draft=None):
+    """revise/repair (22 Dec 2026, A529): a retry edits the best earlier draft instead of starting from zero (Self-Refine,
+    Madaan et al. 2023, arXiv 2303.17651; CRITIC, Gou et al. 2024, arXiv 2305.11738), and legal quotes that are nearly
+    word for word are put back to the file's exact words in code (team_checks.repair_quotes). Both can be switched off
+    (eval_revise.py compares). draft = (text, model) of a ready first draft (eval only): no writer call."""
+    facts = company_facts(root)
+    kind = task_kind(task)
+    role = org_role(task)
+    skill = skill_core(kind, root)
+    if role:  # A530: the specialist's own skill (job, method, the checklist its reviewer rejects on) comes before the craft skill
+        skill = (org.role_skill_core(role, root) + "\n\n" + skill).strip()
+    who = (f"You are {task.get('owner', 'a Kalpa Labs agent')}, " + (f"the {role['name']} of Kalpa Labs" if role else "an agent of Kalpa Labs")
+           + " (Hyderabad, one founder, Akhil). Write the finished deliverable, ready to use, not a plan to make it.")
+    if CACHE_ORDER:  # the same words first in every agent's prompt, so the free hosts can cache them (see CACHE_ORDER)
+        sys_msg = (f"{RULES}\n{style_rules(root)}\n" + (f"\nCOMPANY FACTS (locked by Akhil; they win over any other file):\n{facts}\n" if facts else "")
+                   + f"\n{who}\n" + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "") + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
+    else:
+        sys_msg = (f"{who}\n{RULES}\n{style_rules(root)}\n"
+                   + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
     try:  # Autoresearch ON (Akhil, 11 Nov 2026): kept + pending playbook lines from autoresearch-ledger.json. Add-only;
         import autoresearch  # compose() refuses output that lost a KALPA RULES line. Lazy import (autoresearch imports runner).
         sys_msg = autoresearch.compose(sys_msg, task.get("owner", ""), autoresearch.load_ledger())
@@ -462,52 +589,60 @@ def work(task, env, post=http_post, root=ROOT, models=None):
     user = f"TASK {task['id']} ({task.get('world', 'hq')}): {task['title']}\n\n{task.get('details', '')}"
     if task.get("vigil_notes"):
         user += f"\n\nYour last draft was sent back by Vigil. Fix exactly this:\n{task['vigil_notes']}"
+        prev = task.get("draft_prev") or ""
+        if revise and prev and len(prev) <= REVISE_CAP:
+            user += REVISE_NOTE.format(d=prev)
     lessons = memory.recall(task.get("world", "hq"), f"{task['title']} {task.get('details', '')}", root=root)
     print(f"{task['id']}: {len(lessons)} lessons recalled")
     if lessons:
         user += "\n\nLESSONS FROM PAST TASKS (Vigil's earlier fixes; follow them):\n" + "\n".join(f"- {l}" for l in lessons)
     web = reach.context_for(f"{task['title']}\n{task.get('details', '')}", MAX_CONTEXT // 2)  # '' when no links
-    facts = company_facts(root)
-    if facts:
+    if facts and not CACHE_ORDER:
         user += f"\n\nCOMPANY FACTS (locked by Akhil; they win over any other file):\n{facts}"
     ctx = read_context(task.get("read"), root, max(2000, context_limit(task) - len(web) - len(facts)))
     if ctx:
         user += f"\n\nREPO FILES (the truth about what is built):\n{ctx}"
     if web:
         user += f"\n\n{web}"
-    kind = task_kind(task)
-    draft, model = call(models or ROUTES[kind], [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
+    if draft is None:
+        draft, model = call(models or ROUTES[kind], [{"role": "system", "content": sys_msg}, {"role": "user", "content": user}], env, post)
+    else:
+        draft, model = draft
     if not draft:
         return None
+    repaired = 0
+    if repair and kind == "legal":  # near-verbatim quotes go back to the file's exact words before any check reads them
+        draft, repaired = team_checks.repair_quotes(draft, f"{ctx}\n{web}")
+        if repaired:
+            print(f"{task['id']}: {repaired} quote(s) put back to the file's exact words")
     need = int(task.get("min_items") or 0)
     if need:  # e.g. a 20-row audit: a short draft goes back as a fix without spending a Vigil call
         got = count_items(draft)
         if got < need:
-            return {"draft": draft, "model": model, "kind": kind, "verdict": f"FIX: incomplete, {got} of {need} required items. Write all {need}, numbered 1 to {need}.", "vmodel": "runner"}
+            return {"draft": draft, "model": model, "kind": kind, "verdict": f"FIX: incomplete, {got} of {need} required items. Write all {need}, numbered 1 to {need}.", "vmodel": "runner", "lint": [f"{got} of {need} items"], "repaired": repaired}
     seen_text = f"{facts}\n{ctx}\n{web}\n{task['title']}\n{task.get('details', '')}"
     allowed = facts_check.allowed_amounts(seen_text, root) | (team_checks.derived(draft) if kind == "advice" else set())
     lint = facts_check.check(draft, seen_text, root, allowed=allowed, kind=kind)
     lint = (lint + [i for i in team_checks.check(kind, draft, seen_text, root, allowed)
                     if i not in lint])[:8]  # A491
+    gate = org.gate_check(role, draft)  # A530: the department gate's checks in code (0 tokens); these never go to a judge
+    if gate:
+        return {"draft": draft, "model": model, "kind": kind, "role": role["id"] if role else "", "lint": gate,
+                "verdict": "FIX:\n" + "\n".join(f"- {g}" for g in gate), "vmodel": "gate", "repaired": repaired}
     if lint and lint != task.get("lint_last"):  # A479: claims checked in code first; the same flags twice go to Vigil to judge
-        return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": facts_check.as_fix(lint), "vmodel": "facts_check"}
+        return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": facts_check.as_fix(lint), "vmodel": "facts_check", "repaired": repaired}
     check = (f"You are Vigil, Kalpa Labs' fact and rules checker. {RULES}\nCheck the DRAFT for: invented facts not marked "
              "UNVERIFIED (facts that appear in the REPO FILES are verified), broken rules, personal data, unfinished parts, wrong language. Minor style issues are NOT a reason to fail. "
              "First line: SCORES accuracy=<1-5> usefulness=<1-5> complete=<1-5> rules=<1-5> (accuracy = every fact is in the REPO "
              "FILES or marked UNVERIFIED; usefulness = Akhil could use it today with no rewrite; complete = every part the task asks for; "
              "rules = KALPA RULES kept). Second line: 'PASS' (only if every score is 3 or more) or 'FIX:' followed by at most 5 short bullet fixes."
+             + (f"\nCOMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n" if CACHE_ORDER else "")
              + JUDGE_NOTES.get(kind, "")
+             + (org.gate_note(role) if role else "")
              + (f"\nA code check flagged these lines; judge whether each is a real problem: {'; '.join(lint)}" if lint else ""))
     verdict, vmodel = call(judges_for(model), [{"role": "system", "content": check},
-                                          {"role": "user", "content": f"TASK: {task['title']}\n\nCOMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\nREPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)
-    return {"draft": draft, "model": model, "kind": kind, "lint": lint, "verdict": verdict, "vmodel": vmodel}
-
-
-def same_fix(old, new):
-    """The first fix bullet, normalised. Same bullet twice = the brief or the repo facts are missing, not the writing (MAST,
-    Cemri et al. 2025: a third retry on an unchanged gap wastes calls)."""
-    first = lambda t: re.sub(r"[^a-z0-9 ]", "", (re.findall(r"^\s*[-*]\s*(.+)$", t or "", re.M) or [""])[0].lower()).strip()
-    return bool(old) and bool(first(old)) and first(old) == first(new)
+                                          {"role": "user", "content": f"TASK: {task['title']}\n\n" + ("" if CACHE_ORDER else f"COMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\n") + f"REPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)
+    return {"draft": draft, "model": model, "kind": kind, "role": role["id"] if role else "", "lint": lint, "verdict": verdict, "vmodel": vmodel, "repaired": repaired}
 
 
 def apply(task, result, root=ROOT):
@@ -515,12 +650,16 @@ def apply(task, result, root=ROOT):
     if result is None:
         task["last_error"] = "no model answered"
         return "skipped"
-    if not result["verdict"]:  # unchecked drafts never reach review; retry next run, no try used
-        task["last_error"] = "vigil unavailable"
-        return task["status"]
-    task.pop("last_error", None)
     verdict, scores = parse_verdict(result["verdict"])
+    if not verdict and (not result["verdict"] or task.get("judge_misses", 0) < JUDGE_MISSES):  # a judge failure is not a
+        task["judge_misses"] = task.get("judge_misses", 0) + bool(result["verdict"])  # rejection (verdict.py); no try used
+        task["last_error"] = "vigil answer unreadable" if result["verdict"] else "vigil unavailable"
+        return task["status"]
+    verdict = verdict or f"FIX:\n- {result['verdict'].strip()[:600]}"
+    task.pop("last_error", None); task.pop("judge_misses", None)
     task.update(kind=result.get("kind", task.get("kind", "")), model=result["model"], vmodel=result.get("vmodel") or "")
+    if result.get("role"):
+        task["role"] = result["role"]
     if scores:
         task["scores"] = scores
     if result.get("lint"):
@@ -534,13 +673,19 @@ def apply(task, result, root=ROOT):
             f.write(f"# {task['id']} · {task['title']}\n\n_Agent: {task.get('owner', '?')} · model {result['model']} · "
                     f"Vigil: PASS ({result['vmodel'] or 'n/a'}{', ' + ' '.join(f'{k} {v}/5' for k, v in scores.items()) if scores else ''}) · {task['updated']} · status: waits for the free editor (closer.py)_\n\n{result['draft']}\n")
         task.update(status="review", output=path)
-        task.pop("vigil_notes", None)
+        for k in ("vigil_notes", "draft_prev", "best_rank"):
+            task.pop(k, None)
         return "review"
     task["tries"] = task.get("tries", 0) + 1
-    repeat = same_fix(task.get("vigil_notes"), verdict) and result.get("vmodel") != "facts_check"
+    repeat = same_fix(task.get("vigil_notes"), verdict) and result.get("vmodel") not in ("facts_check", "gate")
     task["vigil_notes"] = verdict[:1500]
+    rank = draft_rank(result, scores)
+    if rank >= task.get("best_rank", -99):  # Self-Refine keeps the best round, not the last: the next try edits this one
+        task["draft_prev"], task["best_rank"] = result["draft"][:REVISE_CAP + 1], rank
     memory.store(task.get("world", "hq"), task["id"], memory.lesson_from_verdict(verdict), root)
     task["status"] = "rejected" if task["tries"] >= 3 or repeat else "todo"
+    if task["status"] == "rejected":
+        task.pop("draft_prev", None); task.pop("best_rank", None)
     if repeat:
         task["last_error"] = "same fix asked twice: the brief or the repo facts are missing"
     return task["status"]
@@ -590,7 +735,11 @@ def main(argv):
             continue
         if i:
             time.sleep(45)  # stay under the free models' per-minute token limits
-        print(t["id"], "→", apply(t, work(t, os.environ)))
+        res = work(t, os.environ)
+        print(t["id"], "→", apply(t, res))
+        if res is None and "--dry-run" not in argv:  # A529: every free pool is used up: keep the rest for after the daily reset
+            print(f"{world}: no free model answered; {len(picked) - i - 1} task(s) wait for the next run (no tries used)")
+            break
     if "--dry-run" not in argv:
         save_usage(world)
     with open(path, "w", encoding="utf-8") as fh:

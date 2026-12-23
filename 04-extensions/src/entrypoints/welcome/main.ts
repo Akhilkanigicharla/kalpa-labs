@@ -20,3 +20,13 @@ void (async () => {
   const drive = await send<{ ready?: boolean }>({ type: "drive-status" });
   if (drive.ok && drive.ready === false) $("pro-text").textContent = "Every feature is open for 14 days: up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.";
 })();
+
+// v2.7: the grouping and sharing demo (also opened from settings as welcome.html#demo). "Try it" adds a starter pack and
+// opens it as a real coloured tab group, so the person can press Share on it straight away.
+if (location.hash === "#demo") { $("demo").scrollIntoView({ block: "start" }); $("demo").focus(); }
+$("demo-try").addEventListener("click", async () => {
+  const b = $<HTMLButtonElement>("demo-try"); b.disabled = true; $("demo-msg").textContent = "Opening…";
+  const r = await send<{ tabs: number }>({ type: "pack-add", id: "learn-code", scope: "open" }); b.disabled = false;
+  $("demo-msg").textContent = r.ok ? `Opened the "Learn to code" pack as a tab group in a new window (${r.tabs} tabs). It's saved too: press Share on it in Tab Lifeboat to send it to a friend.` : (r.error || "Couldn't open it. Try again.");
+});
+$("demo-share").addEventListener("click", go("#sessions"));

@@ -1,7 +1,8 @@
 // Kalpa Map Story checkout add-on (19 Dec 2026; Akhil picked "Both": the skill download ₹299 / $9 and a made-for-you video
 // ₹499 / $15, and "Run everything on Oracle or n8n or GitHub"). Payment, refunds and restore are the existing app checkout
 // (_apps/pay-core.mjs, catalog items mapstory-*). This file only adds what happens after a verified payment:
-//   POST /map-story/api/file    {unlock}            -> the skill zip (unlock item "mapstory"), read from Netlify Blobs
+//   POST /map-story/api/file    {unlock, skill}     -> a skill zip, read from Netlify Blobs: skill "map" (unlock "mapstory" or
+//                                                     "storypack") or "chart" (unlock "chartstory" or "storypack"; 22 Dec 2026)
 //   POST /map-story/api/brief   {topic, lang, ...}  -> saves an unpaid video brief, returns its id
 //   POST /map-story/api/claim   {brief, unlock}     -> binds one paid video unlock ("mapstory-video") to one brief, once
 //   POST /map-story/api/link    {unlock}            -> the status link again (lost tab or new phone, after /apps/api/restore)
@@ -10,7 +11,7 @@
 //   POST /map-story/api/revise  {p, k, change}      -> one free change after the first video
 // The video itself is made by 08-microapps/map-story/service/worker.py on a GitHub runner (free Groq / Cloudflare models,
 // no Claude), which reads and writes the same Blobs store. Nothing here sends email or stores an email, phone or card.
-// Store "mapstory" (strong consistency): brief:<id>, order:<pid>, video:<pid>, skill:zip. The worker deletes briefs and
+// Store "mapstory" (strong consistency): brief:<id>, order:<pid>, video:<pid>, skill:zip, chart:zip. The worker deletes briefs and
 // videos 30 days after delivery (privacy notice).
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { checkUnlock, unlockKey, limited, PAGE_LIMIT, SUPPORT } from "../_apps/pay-core.mjs";
@@ -65,7 +66,7 @@ export async function unlockOk(unlock, want, { env, store, ip, fetchImpl }) {
   const r = await checkUnlock(new Request("https://local/apps/api/unlock", { method: "POST", headers: { "content-type": "application/json" },
     body: JSON.stringify({ unlock }) }), { env, store, ip, fetchImpl });
   const j = await r.json().catch(() => ({}));
-  return j.ok === true && j.item === want;
+  return j.ok === true && (Array.isArray(want) ? want.includes(j.item) : j.item === want);
 }
 
 async function getJson(store, key) {
@@ -211,20 +212,29 @@ export async function askChange(req, { env = process.env, store, ip, now = Date.
   return json(200, { ok: true });
 }
 
-// POST /map-story/api/file: the skill zip for a paid, unrefunded "mapstory" unlock. The worker uploads the zip to Blobs
-// (skill:zip) from the repo, so the file a buyer gets is always the tested one.
+// POST /map-story/api/file {unlock, skill}: a skill zip for a paid, unrefunded unlock. skill "map" (default) or "chart".
+// "storypack" (both skills, 22 Dec 2026) unlocks either. The worker uploads each zip to Blobs (skill:zip, chart:zip) from
+// the repo, so the file a buyer gets is always the tested one.
+export const SKILLS = {
+  map: { key: "skill:zip", unlocks: ["mapstory", "storypack"], file: /^map-story-v[0-9.]+\.zip$/, fallback: "map-story.zip", name: "Map Story" },
+  chart: { key: "chart:zip", unlocks: ["chartstory", "storypack"], file: /^chart-story-v[0-9.]+\.zip$/, fallback: "chart-story.zip", name: "Chart Story" },
+};
+
 export async function skillFile(req, { env = process.env, store, ip, fetchImpl = fetch, now = Date.now(), salesStore = null } = {}) {
   if (req.method !== "POST") return json(405, { error: "Use POST." });
   if (limited(ip, now, "ms-file", 20)) return json(429, { error: "Too many downloads. Please wait a minute." });
   const b = await readJson(req);
   if (b === BIG) return tooBig();
-  if (!b || !(await unlockOk(b.unlock, "mapstory", { env, store: salesStore, ip, fetchImpl }))) {
-    return json(402, { error: "We could not find a paid Map Story skill on this phone. Use 'Paid already?' with your payment ID." });
+  const which = b && Object.hasOwn(b, "skill") ? b.skill : "map";
+  const sk = typeof which === "string" && Object.hasOwn(SKILLS, which) ? SKILLS[which] : null;
+  if (!sk) return json(400, { error: "Choose which skill to download." });
+  if (!b || !(await unlockOk(b.unlock, sk.unlocks, { env, store: salesStore, ip, fetchImpl }))) {
+    return json(402, { error: `We could not find a paid ${sk.name} skill on this phone. Use 'Paid already?' with your payment ID.` });
   }
   let zip = null, meta = null;
-  try { const r = store && await store.getWithMetadata("skill:zip", { type: "arrayBuffer" }); zip = r && r.data; meta = r && r.metadata; } catch { zip = null; }
+  try { const r = store && await store.getWithMetadata(sk.key, { type: "arrayBuffer" }); zip = r && r.data; meta = r && r.metadata; } catch { zip = null; }
   if (!zip) return json(503, { error: `The download is being prepared. Please try again in an hour or write to ${SUPPORT}.` });
-  const name = meta && /^map-story-v[0-9.]+\.zip$/.test(String(meta.name)) ? meta.name : "map-story.zip";
+  const name = meta && sk.file.test(String(meta.name)) ? meta.name : sk.fallback;
   return new Response(zip, { status: 200, headers: { "content-type": "application/zip", "cache-control": "private, no-store",
     "content-disposition": `attachment; filename="${name}"`, "x-content-type-options": "nosniff" } });
 }

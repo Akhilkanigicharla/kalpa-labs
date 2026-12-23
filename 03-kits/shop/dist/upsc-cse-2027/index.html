@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>UPSC CSE 2027 exam kit: one payment, no expiry</title><meta name="description" content="UPSC CSE 2027 planner, tracker and exam-date alerts. ₹199 once, no expiry. Free mock tests linked as a companion.">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-Aa91ESr2rYrToSfAwB0s1uFKJ1KOY+8SVQqsCiWgNgE=' 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-WmV+NLRLNqdyzmCTtuYMEHTjrpbnE1r7yWxl2CVl8f0=' 'self'; script-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="https://kalpalabs.dpdns.org/kits/upsc-cse-2027/">
 <link rel="icon" href="../favicon.ico" sizes="32x32"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:title" content="UPSC CSE 2027 exam kit: one payment, no expiry"><meta property="og:description" content="UPSC CSE 2027 planner, tracker and exam-date alerts. ₹199 once, no expiry. Free mock tests linked as a companion.">
@@ -25,7 +25,7 @@
   --vine:radial-gradient(circle at 7px 5px,var(--gold) 2.2px,transparent 2.6px) 0 0/14px 10px,radial-gradient(ellipse 3.2px 2px at 3.5px 5px,var(--leaf) 90%,transparent) 0 0/7px 10px;
   --shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 10px 24px -18px color-mix(in srgb,var(--accent) 55%,transparent);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme: dark) and (max-width: 0px){:root:not([data-theme="light"]){
   --bg:#0F1912; --panel:#16231A; --fg:#ECE7D8; --muted:#A8B39B; --rule:#2A3A2D; --soft:#1D2C21;
   --accent:#8FCB8C; --accent-fg:#0F1912; --madder:#D98B5F; --gold:#E8B64A; --flame:#E5925A;
   --ok:#6FD08F; --warn:#E8B64A; --bad:#F07A6B;
@@ -55,38 +55,41 @@ main.wrap{padding-bottom:64px}
 /* quiet top bar: logo + name left, one link right */
 .bar{background:var(--panel);border-bottom:1px solid var(--rule)}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
-.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:none;font-weight:700;font-size:17px}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:none;font-weight:700;font-size:var(--t-base,16px)}
 .logo{width:28px;height:28px;flex:none}.logo .k1{fill:var(--accent)}.logo .k2{fill:var(--leaf)}.logo .k3{fill:var(--gold)}.logo .k4{fill:var(--bark)}
-.barlink{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;font-size:15px;text-decoration:none}
-.crumb{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:8px;font-size:14px;font-weight:600;text-decoration:none}
+.barlink{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;font-size:var(--t-sm,14px);text-decoration:none}
+.crumb{display:inline-flex;align-items:center;gap:4px;min-height:44px;margin-top:8px;font-size:var(--t-sm,14px);font-weight:600;text-decoration:none}
 .crumb .ic{width:16px;height:16px}
 /* type: 36 h1, 28 h2, 18 h3, 18 lead, 16 body, 14 small, 13 meta */
-h1{font:400 36px/1.15 var(--f-display);margin:16px 0 8px;text-wrap:balance}
-h2{font:400 28px/1.2 var(--f-display);margin:56px 0 12px;text-wrap:balance}
+h1{font:400 var(--t-3xl,30px)/1.15 var(--f-display);margin:16px 0 8px;text-wrap:balance}
+h2{font:400 var(--t-2xl,24px)/1.2 var(--f-display);margin:56px 0 12px;text-wrap:balance}
 .first{margin-top:40px}
-h3,.h3{font:700 18px/1.3 var(--f-body);margin:0}
+h3,.h3{font:700 var(--t-lg,18px)/1.3 var(--f-body);margin:0}
 p{margin:12px 0}
 .sub{margin:0;color:var(--muted)}
-.lead{font-size:18px;margin:12px 0 0;max-width:62ch}
+.lead{font-size:var(--t-lg,18px);margin:12px 0 0;max-width:62ch}
 .prose{max-width:65ch}
-.trust{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:15px;font-weight:600;color:var(--ok)}
+.trust{display:flex;align-items:center;gap:8px;margin:16px 0 0;font-size:var(--t-sm,14px);font-weight:600;color:var(--ok)}
 [lang=te]{font-family:"Noto Sans Telugu",var(--f-body)}
-.te{font-family:"Noto Sans Telugu",var(--f-body);color:var(--muted);display:block;font-size:15px}
-.note{font-size:14px;color:var(--muted)}
+.te{font-family:"Noto Sans Telugu",var(--f-body);color:var(--muted);display:block;font-size:var(--t-sm,14px)}
+.note{font-size:var(--t-sm,14px);color:var(--muted)}
 /* cards only for things you can buy or act on */
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:20px;margin:16px 0;box-shadow:var(--shadow)}
 .offer{margin-top:24px}
 .ph{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
-.ph .m{margin:4px 0 0;font-size:14px;color:var(--muted)}
-.price{font:600 32px/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--fg);margin:0;white-space:nowrap}
-.price.sm{font-size:24px}
+.ph .m{margin:4px 0 0;font-size:var(--t-sm,14px);color:var(--muted)}
+.price{font:600 var(--t-3xl,30px)/1 var(--f-mono);font-variant-numeric:tabular-nums;color:var(--fg);margin:0;white-space:nowrap}
+.price.sm{font-size:var(--t-2xl,24px)}
 .offer .note{margin:12px 0 0}
+ul.fine{list-style:none;margin:16px 0 0;padding:16px 0 0;border-top:1px solid var(--rule);font-size:var(--t-sm,14px);line-height:1.5;color:var(--muted)}
+ul.fine li{margin:0 0 8px;max-width:65ch}ul.fine li:last-child{margin:0}ul.fine b{color:var(--fg);font-weight:600}
+.prose+ul.fine{border-top:0;padding-top:0;margin-top:8px}
 ul.ticks{list-style:none;padding:0;margin:16px 0 0}
 ul.ticks li{display:flex;gap:12px;margin:12px 0;max-width:65ch}
 ul.ticks li .ic{color:var(--ok);margin-top:2px}
-ul.ticks.sm li{margin:8px 0;font-size:15px}
+ul.ticks.sm li{margin:8px 0;font-size:var(--t-base,16px)}
 /* buttons: one filled primary per screen; everything else is a quiet link with a chevron */
-.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 20px;border-radius:var(--r-m);border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);font:700 17px/1.2 var(--f-body);text-decoration:none;margin-top:16px;white-space:nowrap;transition:background-color .15s cubic-bezier(.2,.8,.2,1),transform .15s cubic-bezier(.2,.8,.2,1)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 20px;border-radius:var(--r-m);border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);font:700 var(--t-base,16px)/1.2 var(--f-body);text-decoration:none;margin-top:16px;white-space:nowrap;transition:background-color .15s cubic-bezier(.2,.8,.2,1),transform .15s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.btn:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}}
 .btn:active{transform:scale(.98)}
 .btn.alt,.quiet .btn{background:transparent;color:var(--accent)}
@@ -96,12 +99,15 @@ ul.ticks.sm li{margin:8px 0;font-size:15px}
 /* the 18+ tick before a Razorpay Payment Page link (A175) */
 .buy{display:grid;grid-template-columns:24px 1fr;gap:8px 12px;align-items:center;margin-top:16px}
 .agechk{width:24px;height:24px;margin:0;accent-color:var(--accent)}
-.age{min-height:44px;display:flex;align-items:center;font-size:15px}
+.age{min-height:44px;display:flex;align-items:center;font-size:var(--t-sm,14px)}
 .buy .pay,.buy .why{grid-column:1/-1}
 .agechk:not(:checked)~.pay{opacity:.5;pointer-events:none}
-.why{display:none;margin:0;font-size:14px;color:var(--muted)}
+.why{display:none;margin:0;font-size:var(--t-sm,14px);color:var(--muted)}
 .agechk:not(:checked)~.why{display:block}
-.soon{display:block;margin:16px 0 0;padding:12px 16px;border-radius:var(--r-s);background:var(--soft);font-size:15px;color:var(--fg)}
+/* round 8: a not-yet-open notice is a plain line led by a small amber status dot, not a grey box (four grey boxes read as
+   disabled controls) */
+.soon{display:block;margin:16px 0 0;font-size:var(--t-sm,14px);color:var(--fg)}
+.soon::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warn);margin:0 8px 2px 0;vertical-align:middle}
 .soon a{font-weight:600}
 /* whole-row links: exams, notes */
 .list{list-style:none;margin:16px 0 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);box-shadow:var(--shadow)}
@@ -111,9 +117,9 @@ ul.ticks.sm li{margin:8px 0;font-size:15px}
 .list li:first-child .row{border-radius:var(--r-m) var(--r-m) 0 0}.list li:last-child .row{border-radius:0 0 var(--r-m) var(--r-m)}.list li:only-child .row{border-radius:var(--r-m)}
 .row:focus-visible{outline-offset:-3px}
 .row .t{flex:1;min-width:0}
-.row .t b{display:block;font-size:17px;line-height:1.3}
-.row .t span{display:block;margin-top:2px;font-size:14px;color:var(--muted)}
-.row .p{font:600 16px/1 var(--f-mono);font-variant-numeric:tabular-nums}
+.row .t b{display:block;font-size:var(--t-base,16px);line-height:1.3}
+.row .t span{display:block;margin-top:2px;font-size:var(--t-sm,14px);color:var(--muted)}
+.row .p{font:600 var(--t-base,16px)/1 var(--f-mono);font-variant-numeric:tabular-nums}
 .row .chev{color:var(--muted)}
 /* links out (mock tests, official site) */
 .links{list-style:none;margin:8px 0 0;padding:0}
@@ -124,46 +130,66 @@ ul.ticks.sm li{margin:8px 0;font-size:15px}
 .dates li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:12px 0;border-top:1px solid var(--rule)}
 .dates li:last-child{border-bottom:1px solid var(--rule)}
 .dates .ev{flex:1 1 200px}
-.dates .dt{font:600 15px/1.4 var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
-.badge{display:inline-block;font:600 12px/1 var(--f-mono);padding:4px 8px;border-radius:999px;border:1px solid currentColor;white-space:nowrap;margin-left:8px;vertical-align:middle}
-.CONFIRMED{color:var(--ok)}.EXPECTED{color:var(--warn)}.NOT_ANNOUNCED{color:var(--madder)}
+.dates .dt{font:600 var(--t-sm,14px)/1.4 var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.badge{display:inline-block;font:500 var(--t-xs,13px)/1 var(--f-body);padding:6px 10px;border-radius:999px;border:1px solid var(--rule);white-space:nowrap;margin-left:8px;vertical-align:middle}
+/* UI pass 23 Dec 2026: seven loud orange "NOT ANNOUNCED" pills read as alarms; not announced is the normal state, so it is quiet grey
+   and only an official date gets colour */
+.CONFIRMED{color:var(--ok);border-color:currentColor;font-weight:600}.EXPECTED{color:var(--warn);border-color:currentColor}.NOT_ANNOUNCED{color:var(--muted)}
 /* footer: help line, one row of links, the legal lines */
 footer{border-top:1px solid var(--rule);background:var(--panel);margin-top:32px;padding:24px 0 96px}  /* 96px: clear of the 64px Netlify badge (site-taps, 22 Dec 2026) */
-footer .help{margin:0 0 8px;font-size:15px}
+footer .help{margin:0 0 8px;font-size:var(--t-sm,14px)}
 .flinks{display:flex;flex-wrap:wrap;gap:0 20px;margin:0 0 8px}
-.flinks a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:600;text-decoration:none}
-footer .note{max-width:65ch;margin:8px 0 0}
+.flinks a{display:inline-flex;align-items:center;min-height:44px;font-size:var(--t-sm,14px);font-weight:600;text-decoration:none}
+footer .note{max-width:65ch;margin:12px 0 0}
+.nw{white-space:nowrap}
 /* older pages built on the same CSS (book lists) */
 .hero{background:var(--hero);color:var(--hero-fg);padding:24px 0 16px}.hero h1{margin-top:0}.hero p{color:var(--hero-mute)}.hero a{color:var(--hero-fg)}
 .vine{height:10px;background:var(--vine)}
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
 .once{display:inline-block;background:var(--accent);color:var(--accent-fg);font-weight:700;border-radius:var(--r-s);padding:4px 10px;margin:8px 0}
 .hero .once{color:var(--accent-fg)}.hero .te{color:var(--hero-mute)}
-.skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:8px}</style><link rel="stylesheet" href="../tap.css"><script src="../tap.js" defer></script></head><body>
+.skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:8px}
+/* verified buyer reviews (22 Dec 2026): filled by reviews.js, hidden when none are shown */
+.rv{margin:40px 0 0}.rv h2{margin-top:0}
+.rv-sum{margin:0 0 12px;font-weight:600}
+.rv-l{list-style:none;margin:0;padding:0}
+.rv-i{border-top:1px solid var(--rule);padding:16px 0}
+.rv-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin:0}
+.rv-s{color:var(--gold);letter-spacing:2px}
+.rv-v{font-size:13px;font-weight:600;color:var(--ok)}
+.rv-t{margin:8px 0 0;white-space:pre-line;max-width:65ch}
+.rv-d{display:block;margin:4px 0 0;font-size:13px;color:var(--muted)}
+.rv-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.rv-more{display:inline-flex;align-items:center;min-height:44px;margin:8px 0 0;padding:0 16px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--panel);color:var(--accent);font:600 var(--t-sm,14px) var(--f-body);cursor:pointer}
+.rv .note a{display:inline-flex;align-items:center;min-height:44px}
+</style><link rel="stylesheet" href="../tap.css"><script src="../tap.js" defer></script><link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"><script src="../reviews.js" defer></script></head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="bar"><div class="wrap"><a class="brand" href="/kits/"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path class="k4" d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z"/><g class="k1"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g><g class="k2"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g><g class="k3"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/></g></svg><span>Kalpa exam kits</span></a><a class="barlink" href="/kits/notes/">Free notes</a></div></header><main id="main" class="wrap"><a class="crumb" href="/kits/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5.5L8.5 12l6.5 6.5"/></svg>All exam kits</a>
+<header class="bar"><div class="wrap"><a class="brand" href="/kits/"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kalpa exam kits</span></a><a class="barlink" href="/kits/notes/">Free notes</a></div></header><main id="main" class="wrap"><a class="crumb" href="/kits/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5.5L8.5 12l6.5 6.5"/></svg>All exam kits</a>
 <h1>UPSC CSE 2027 exam kit</h1><p class="sub">UPSC Civil Services Examination 2027 (Prelims + Mains General Studies)</p>
 <p class="lead">This kit is yours for good: a plan, a tracker and date alerts for UPSC CSE 2027, built from the official syllabus in the CSE 2026 notice (we re-check it when the CSE 2027 notice comes out) (101 topics).</p>
+
 <section class="card offer" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This kit</h2><p class="m">One payment, no expiry</p></div>
 <p class="price">₹199</p></div>
 <ul class="ticks sm"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></svg><span>Daily study planner in your phone calendar</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></svg><span>Tracker: tick topics, see % done</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></svg><span>Exam-date alerts</span></li></ul>
-<p class="soon">Payment page opens soon. Write to <a href="mailto:hustlerlobo29@gmail.com?subject=Tell%20me%20when%20kits%20open">hustlerlobo29@gmail.com</a> and we tell you the day it opens.</p><p class="note">No subscription. After you pay, the kit comes to the email you give on the payment page within 24 hours. The price shown is the full price: no extra charges at checkout.</p></section>
-
-<h2>What you get</h2><ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></svg><span><b>Study planner:</b> a daily plan of 2 topics, with revisions on days 1, 3, 7, 21, in your phone calendar.</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></svg><span><b>Tracker:</b> a Google Sheet copy plus a phone page; tick topics and see % done per subject.</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></svg><span><b>Exam-date alerts:</b> the phone tracker puts a daily study reminder and the exam day, with a reminder the day before, in your phone calendar, and shows a new official date the next time you open it online (3 dates from UPSC's 2027 calendar so far; UPSC can change them). We add or update a date when Union Public Service Commission (UPSC) publishes it.</span></li></ul>
-<section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">Every kit in the shop, one payment.</p></div>
-<p class="price sm">₹499</p></div><p class="soon">Payment page opens soon.</p><p class="note">After you pay, the kit comes to the email you give on the payment page within 24 hours. The price shown is the full price: no extra charges at checkout.</p></section>
+<p class="soon">Payment page opens soon. Write to <a href="mailto:hustlerlobo29@gmail.com?subject=Tell%20me%20when%20kits%20open">hustlerlobo29@gmail.com</a> and we tell you the day it opens.</p><p class="note">By email within 24 hours · the full price, no extra charges · works or refund within 7 days. <a class="nw" href="#terms">Buying terms</a></p></section>
+<section class="rv" id="reviews" data-reviews="kits/upsc-cse-2027" aria-labelledby="rv-h-kits-upsc-cse-2027" hidden><h2 id="rv-h-kits-upsc-cse-2027">Reviews from verified buyers</h2><p class="rv-sum"></p><ul class="rv-l"></ul><p class="note">Every review comes from a paid order, and every rating is shown, low ones too. <a href="https://kalpalabs.dpdns.org/reviews-policy">How reviews work</a></p></section>
+<h2>What you get</h2><ul class="ticks"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></svg><span><b>Study planner:</b> a daily plan of 2 topics, with revisions on days 1, 3, 7, 21, in your phone calendar.</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></svg><span><b>Tracker:</b> a Google Sheet copy plus a phone page; tick topics and see % done per subject.</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12.5l4.5 4.5L19.5 7"/></svg><span><b>Exam-date alerts:</b> a daily study reminder and the exam day in your phone calendar, and new official dates when you open the tracker online (3 dates from UPSC's 2027 calendar so far; UPSC can change them). We add or update a date when Union Public Service Commission (UPSC) publishes it.</span></li></ul>
+<section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">Every kit in the shop, one payment: 6 kits that cost ₹1,194 one by one.</p></div>
+<p class="price sm">₹499</p></div><p class="soon">Payment page opens soon.</p><p class="note">By email within 24 hours · the full price, no extra charges · works or refund within 7 days. <a class="nw" href="#terms">Buying terms</a></p></section>
 <h2>Mock tests: use the free ones</h2><p class="prose">Mock-test passes stop working when they expire. We do not sell mock tests. Take free mocks wherever you like and log your scores in the kit's mock sheet.</p>
 <ul class="links"><li><a href="https://upsc.gov.in" rel="noopener" target="_blank"><span>Official site</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14 4.5h5.5V10M19.5 4.5L11 13M18 14v4.5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1H10"/></svg></a></li></ul>
 <p class="note">The syllabus PDF comes from Union Public Service Commission (UPSC). UPSC's own site has free previous question papers. Kalpa is not linked to any mock-test company.</p>
 <h2 id="free">Free mini-kit for a Telegram follow</h2><p class="prose">Follow the Kalpa exam channel and get the free mini-kit: the full syllabus checklist and a countdown to the official date. One message a day at most, leave any time.</p><p class="soon">Telegram channel opens soon. The mini-kit is free: no payment, no sign-up form.</p>
-<h2>Official dates in the kit</h2><ul class="dates"><li><span class="ev">Notification: CSE 2027</span><span class="dt">2027-01-13<span class="badge CONFIRMED">OFFICIAL</span></span></li><li><span class="ev">Preliminary exam: CSE 2027</span><span class="dt">2027-05-23<span class="badge CONFIRMED">OFFICIAL</span></span></li><li><span class="ev">Main exam starts: CSE 2027</span><span class="dt">2027-08-20<span class="badge CONFIRMED">OFFICIAL</span></span></li><li><span class="ev">Prelims result</span><span class="dt"><span class="badge NOT_ANNOUNCED">NOT ANNOUNCED</span></span></li></ul>
-<p class="note">Dates checked 2026-12-10. OFFICIAL dates come from the official site and can still be changed by it; the rest are shown as not announced until they are.</p>
+<h2>Official dates in the kit</h2><ul class="dates"><li><span class="ev">Notification: CSE 2027</span><span class="dt">2027-01-13<span class="badge CONFIRMED">Official</span></span></li><li><span class="ev">Preliminary exam: CSE 2027</span><span class="dt">2027-05-23<span class="badge CONFIRMED">Official</span></span></li><li><span class="ev">Main exam starts: CSE 2027</span><span class="dt">2027-08-20<span class="badge CONFIRMED">Official</span></span></li><li><span class="ev">Prelims result</span><span class="dt"><span class="badge NOT_ANNOUNCED">Not announced</span></span></li></ul>
+<p class="note">Dates checked 2026-12-10. Official dates come from the official site and can still be changed by it; the rest are shown as not announced until they are.</p>
 <h2>For coaching institutes</h2><p>₹99 a copy, at least 30 copies, each with the student's name.</p><p class="soon">Payment page opens soon.</p>
+<h2>Buying terms</h2><ul class="fine" id="terms"><li><b>Delivery:</b> after you pay, the kit comes to the email you give on the payment page within 24 hours.</li><li><b>Price:</b> the full price: no extra charges at checkout, no subscription.</li><li><b>Works or refund:</b> if a link fails or a formula is wrong, tell us within 7 days; we fix it within 48 hours or refund in full.</li></ul>
 </main>
 <footer><div class="wrap"><p class="help"><b>Questions, or a problem with your kit or payment?</b> Write to <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>.</p>
 <nav class="flinks" aria-label="More"><a href="/kits/">All exam kits</a><a href="/kits/notes/">Free notes</a><a href="https://kalpalabs.dpdns.org/privacy#kits">Privacy</a><a href="https://kalpalabs.dpdns.org/terms">Terms</a><a href="https://kalpalabs.dpdns.org/refunds">Refunds</a><a href="https://kalpalabs.dpdns.org/cookies">Cookies</a></nav>
-<p class="note">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711. Not an official product of any exam body; dates come only from official sites.
-No pass or rank promises. Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.
-Under 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:
-<a href="https://kalpalabs.dpdns.org/privacy#kits">privacy notice</a>.</p></div></footer>
+<p class="note">Not an official product of any exam body; dates come only from official sites. No pass or rank promises.
+Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.</p>
+<p class="note">Under 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:
+<a href="https://kalpalabs.dpdns.org/privacy#kits">privacy notice</a>.</p>
+<p class="note">© 2026 Kalpa Labs, Hyderabad · <span class="nw">Udyam UDYAM-TS-02-0382711</span></p></div></footer>
 </body></html>

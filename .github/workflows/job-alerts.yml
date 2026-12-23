@@ -1,0 +1,58 @@
+# b3 add-on (A525, Akhil 22 Dec 2026: "Build the bot"): Telangana / AP government job alerts to a Telegram channel.
+# Free on GitHub Actions; Python standard library only; reads only official board sites (03-kits/job-alerts/sources.json).
+# Dry run (prints only) until Akhil's "go": the file 03-kits/job-alerts/LIVE with the word go (or repo variable
+# JOBS_LIVE=go). Posts go to the existing public channel @Kalplabs, where the Kalpa bot (secret TELEGRAM_BOT_TOKEN) is
+# already admin; the optional secret TG_JOBS_CHANNEL_ID moves them to a separate channel later.
+# Started by the Oracle timer at :45 of odd UTC hours 01-15 (07:15-21:15 IST); the cron below is the fallback.
+name: b3 job alerts
+on:
+  schedule:
+    - cron: "50 1-15/2 * * *"
+  workflow_dispatch:
+  push:
+    paths: ["03-kits/job-alerts/**", ".github/workflows/job-alerts.yml"]
+concurrency:
+  group: job-alerts   # one run at a time: no double posts, no state clashes
+  cancel-in-progress: false
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04, not 26.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: python -m pytest -q 03-kits/job-alerts/test_alerts.py
+      - name: Reach the official sites (dry run, posts nothing, saves nothing)
+        run: python 03-kits/job-alerts/alerts.py --state /tmp/probe-state.json --preview /tmp/preview.html --sample 4
+  post:
+    if: github.event_name != 'push'
+    needs: test
+    runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04, not 26.04
+    timeout-minutes: 10
+    permissions:
+      contents: write   # only to commit state.json (duplicate guard) after a live run
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium   # TGPRB's page is built by JavaScript
+      - name: Scheduled pass (dry run until Akhil's go)
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TG_JOBS_CHANNEL_ID: ${{ secrets.TG_JOBS_CHANNEL_ID }}
+          JOBS_LIVE: ${{ vars.JOBS_LIVE }}
+        run: python 03-kits/job-alerts/alerts.py --live
+      - name: Save the duplicate-guard state (live runs only)
+        if: vars.JOBS_LIVE == 'go' || hashFiles('03-kits/job-alerts/LIVE') != ''
+        run: |
+          if [ -n "$(git status --porcelain 03-kits/job-alerts/state.json)" ]; then
+            git config user.name "kalpa-jobs-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add 03-kits/job-alerts/state.json
+            git commit -m "b3 job alerts: state update [skip ci]"
+            for _ in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done; exit 1
+          fi

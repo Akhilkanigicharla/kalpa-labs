@@ -7,6 +7,7 @@
 #   /apps/qr/           Kalpa QR            (08-microapps/qr)
 #   /apps/pay/:item/, /apps/api/order, /apps/api/verify, /apps/api/unlock, /apps/api/restore  (Netlify functions, bundled here like chat.mjs)
 #   /apps/api/webhook (Razorpay), /apps/api/paypal-order, /apps/api/paypal-capture, /apps/api/paypal-webhook (18 Dec 2026, PR 109)
+#   /apps/api/dodo-checkout, /apps/api/dodo-confirm, /apps/api/dodo-webhook (EU, EEA and UK buyers through Dodo, 22 Dec 2026)
 #   kit-webhook is bundled here too: since 18 Dec it hands app payments to _apps/webhook.mjs, and _apps/ is removed below
 #   @netlify/blobs stays external: Netlify installs it from 00-hq/site/package.json, as for chat.mjs
 #   /pinveil/          PinVeil             (08-microapps/pinveil; free early access, no checkout)
@@ -25,26 +26,31 @@ copy 02-jobcard/apps/photo-studio photo
 copy 02-jobcard/apps/jyotish jyotish
 copy 02-jobcard/apps/bhasha-kids bhasha-kids
 copy 08-microapps/qr qr
-for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-stand app-stand-order app-stand-verify kit-webhook; do
+for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video; do
   npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 --external:@netlify/blobs \
     --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
   node --check "$S/netlify/functions/$f.mjs"
 done
-rm -rf "$S/netlify/functions/_apps"
+rm -rf "$S/netlify/functions/_apps" "$S/netlify/functions/_mapstory"   # ms-* import _apps through _mapstory, so they are bundled above (22 Dec 2026)
 cp "$R/00-hq/design/tokens.css" "$S/apps/tokens.css"
 # Kalpa QR was built as its own site; point its canonical at its place here. Only the app on sale goes in the sitemap.
 sed -i 's#https://kalpa-qr.netlify.app/#https://kalpalabs.dpdns.org/apps/qr/#g' "$S/apps/qr/index.html"
 rm -f "$S/apps/qr/sitemap.xml" "$S/apps/qr/robots.txt"
 grep -q '/apps/photo/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/apps/photo/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
-# PinVeil (A511, live from 19 Dec 2026 under the standing go: free early access, no prices) lives at /pinveil/.
-P="$S/pinveil"; rm -rf "$P"; mkdir -p "$P"
-git archive HEAD 08-microapps/pinveil | tar -x -C "$P" --strip-components=2
-rm -rf "$P/test" "$P/design" "$P/netlify.toml" "$P/package.json" "$P/package-lock.json" "$P/README.md" "$P/404.html" "$P/sitemap.xml" "$P/robots.txt"
-sed -i 's#https://pinveil.netlify.app/#https://kalpalabs.dpdns.org/pinveil/#g' "$P"/*.html "$P/llms.txt"
-grep -q '/pinveil/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/pinveil/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
+# PinVeil (A511) is HELD OFF the live site from 22 Dec 2026: Akhil wants the production rebuild (branch pinveil-v2)
+# shown to him before it goes live. Set PINVEIL_LIVE=1 only after his go. Without it, /pinveil/ is removed.
+P="$S/pinveil"; rm -rf "$P"
+sed -i '\#/pinveil/#d' "$S/sitemap.xml"
+if [ "${PINVEIL_LIVE:-0}" = 1 ]; then
+  P="$S/pinveil"; rm -rf "$P"; mkdir -p "$P"
+  git archive HEAD 08-microapps/pinveil | tar -x -C "$P" --strip-components=2
+  rm -rf "$P/test" "$P/design" "$P/netlify.toml" "$P/package.json" "$P/package-lock.json" "$P/README.md" "$P/404.html" "$P/sitemap.xml" "$P/robots.txt"
+  sed -i 's#https://pinveil.netlify.app/#https://kalpalabs.dpdns.org/pinveil/#g' "$P"/*.html "$P/llms.txt"
+  grep -q '/pinveil/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/pinveil/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
+fi
 # Anti-clone row 11 / eng row 144 (Akhil's reel, 22 Dec 2026): nothing internal ships. Vendor READMEs, .gitignore and
 # other notes are dropped (vendored code keeps its licence header in the file itself), then the whole folder is checked.
-find "$S/apps" "$P" -type f \( -name '.*' -o -name '*.md' \) -delete
+find "$S/apps" $([ -d "$P" ] && echo "$P") -type f \( -name '.*' -o -name '*.md' \) -delete
 leak=$(cd "$S" && find . -type f \( -name '*.md' -o -name '*.py' -o -name '*.map' -o -name '*.test.*' -o -name '*.spec.*' -o -name '*.sh' -o -name '*.yml' -o -name '*.yaml' -o -name '.*' -o -name 'tsconfig*.json' -o -name '*.lock' \) | sort)
 if [ -n "$leak" ]; then echo "STOP: internal files in the deploy folder (eng row 144):"; echo "$leak"; exit 1; fi
 if grep -rlq 'sourceMappingURL=' "$S" --include='*.js' --include='*.mjs' --include='*.css'; then

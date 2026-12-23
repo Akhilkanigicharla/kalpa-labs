@@ -988,6 +988,287 @@
     ]
    },
    "started": "2026-12-23T12:03:39Z"
+  },
+  {
+   "id": "AR018",
+   "agent": "Quill",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly output the exact required number of numbered items, verifying every claim directly against repository files and marking any unmentioned details as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "K153": [
+     0,
+     true
+    ],
+    "K158": [
+     2,
+     false
+    ],
+    "K162": [
+     1,
+     true
+    ],
+    "K166": [
+     3,
+     false
+    ],
+    "K169": [
+     0,
+     true
+    ],
+    "K170": [
+     0,
+     true
+    ],
+    "K172": [
+     0,
+     true
+    ],
+    "K173": [
+     0,
+     true
+    ],
+    "K174": [
+     1,
+     true
+    ],
+    "K175": [
+     3,
+     false
+    ],
+    "K176": [
+     1,
+     true
+    ],
+    "K177": [
+     1,
+     true
+    ],
+    "K181": [
+     0,
+     true
+    ],
+    "K214": [
+     1,
+     true
+    ],
+    "K216": [
+     1,
+     true
+    ],
+    "K217": [
+     2,
+     false
+    ],
+    "K219": [
+     3,
+     false
+    ],
+    "K220": [
+     1,
+     false
+    ],
+    "K221": [
+     1,
+     false
+    ],
+    "K223": [
+     1,
+     false
+    ],
+    "K233": [
+     2,
+     true
+    ],
+    "K161": [
+     3,
+     false
+    ],
+    "K212": [
+     0,
+     true
+    ],
+    "K281": [
+     1,
+     false
+    ],
+    "K184": [
+     1,
+     true
+    ],
+    "K186": [
+     1,
+     false
+    ],
+    "K187": [
+     3,
+     false
+    ],
+    "K189": [
+     0,
+     false
+    ],
+    "K210": [
+     0,
+     false
+    ],
+    "K124": [
+     0,
+     true
+    ],
+    "K134": [
+     1,
+     true
+    ],
+    "K140": [
+     3,
+     false
+    ],
+    "K141": [
+     3,
+     false
+    ],
+    "K148": [
+     3,
+     false
+    ],
+    "K209": [
+     3,
+     false
+    ],
+    "K222": [
+     1,
+     true
+    ],
+    "K213": [
+     3,
+     false
+    ],
+    "K123": [
+     1,
+     true
+    ],
+    "K125": [
+     1,
+     true
+    ],
+    "K126": [
+     3,
+     false
+    ],
+    "K127": [
+     1,
+     true
+    ],
+    "K128": [
+     3,
+     true
+    ],
+    "K129": [
+     3,
+     false
+    ],
+    "K130": [
+     0,
+     true
+    ],
+    "K131": [
+     1,
+     true
+    ],
+    "K132": [
+     1,
+     true
+    ],
+    "K133": [
+     1,
+     true
+    ],
+    "K138": [
+     0,
+     false
+    ],
+    "K142": [
+     3,
+     false
+    ],
+    "K143": [
+     0,
+     true
+    ],
+    "K149": [
+     0,
+     false
+    ],
+    "K150": [
+     0,
+     true
+    ],
+    "K156": [
+     0,
+     true
+    ],
+    "K163": [
+     3,
+     false
+    ],
+    "K164": [
+     0,
+     true
+    ],
+    "K165": [
+     3,
+     false
+    ],
+    "K167": [
+     1,
+     true
+    ],
+    "K168": [
+     1,
+     true
+    ],
+    "K171": [
+     1,
+     true
+    ],
+    "K178": [
+     0,
+     true
+    ],
+    "K179": [
+     3,
+     false
+    ],
+    "K180": [
+     0,
+     false
+    ],
+    "K182": [
+     3,
+     false
+    ],
+    "K183": [
+     3,
+     false
+    ],
+    "K185": [
+     2,
+     true
+    ],
+    "K250": [
+     1,
+     true
+    ]
+   },
+   "started": "2026-12-23T12:11:44Z"
   }
  ],
  "log": [
@@ -1173,6 +1454,15 @@
    "id": "AR017",
    "agent": "Pixel",
    "line": "Verify every technical architecture claim and file path strictly against the provided repository files; mark any unsupported detail as UNVERIFIED to prevent factual contradictions.",
+   "baseline_rate": 0.3,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T12:11:44Z",
+   "event": "started",
+   "id": "AR018",
+   "agent": "Quill",
+   "line": "Strictly output the exact required number of numbered items, verifying every claim directly against repository files and marking any unmentioned details as UNVERIFIED.",
    "baseline_rate": 0.3,
    "baseline_n": 10
   }

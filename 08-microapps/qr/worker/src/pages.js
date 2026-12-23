@@ -61,6 +61,7 @@ export function checkPage(l, slug, target) {
 
 export const notFoundPage = (l) => shell(l, T[l].nf, `<h1>${esc(T[l].nf)}</h1><p>${esc(T[l].nfw)}</p>`);
 export const offPage = (l, slug) => shell(l, T[l].off, `<h1>${esc(T[l].off)}</h1><p class="warn">${esc(T[l].offw)}</p>`);
+export const msgPage = (l, msg) => shell(l, msg, `<h1>${esc(msg)}</h1>`);
 export const thanksPage = (l) => shell(l, T[l].thanks, `<h1>${esc(T[l].thanks)}</h1>`);
 
 export function reportPage(l, slug) {

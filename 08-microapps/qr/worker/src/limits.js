@@ -6,6 +6,7 @@ export const RULES = {
   write: { max: 60, ms: 3_600_000 },    // creates + edits per account an hour
   read: { max: 600, ms: 3_600_000 },    // API reads per account an hour
   report: { max: 10, ms: 3_600_000 },   // abuse reports per IP an hour
+  badkey: { max: 30, ms: 3_600_000 },   // wrong account keys per IP an hour (keys can't be guessed, but each try costs a read)
   bulk: { max: 5, ms: 86_400_000 },     // bulk uploads per account a day
 };
 

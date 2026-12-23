@@ -1,0 +1,57 @@
+# Kalpa QR Pro deploy (Worker + D1 schema). Manual only, and only with the word "go" typed: going live waits for Akhil's
+# go (CLAUDE.md rule 9). Rollback: run again from an older commit, or `wrangler rollback` (runbook 00-hq/brain/runbooks/kalpa-qr.md).
+# Needs: secrets CLOUDFLARE_API_TOKEN, CLOUDFLARE_ACCOUNT_ID, QR_ADMIN_TOKEN (40+ random characters); variable QR_D1_ID (the
+# database id from `wrangler d1 create kalpa-qr`). Skips cleanly while any is missing.
+name: Kalpa QR deploy
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type go to deploy Kalpa QR Pro'
+        required: true
+permissions:
+  contents: read
+concurrency:
+  group: qr-deploy
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      QR_ADMIN_TOKEN: ${{ secrets.QR_ADMIN_TOKEN }}
+      QR_D1_ID: ${{ vars.QR_D1_ID }}
+      WRANGLER: wrangler@4.177.0
+    defaults:
+      run:
+        working-directory: 08-microapps/qr/worker
+    steps:
+      - name: Gate
+        id: gate
+        env: { CONFIRM: "${{ inputs.confirm }}" }
+        run: |
+          if [ "$CONFIRM" != "go" ]; then echo "Not deploying: type go."; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID QR_ADMIN_TOKEN QR_D1_ID; do
+            if [ -z "${!v}" ]; then echo "$v not set yet: skipping."; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi; done
+          if [ "${#QR_ADMIN_TOKEN}" -lt 32 ]; then echo "QR_ADMIN_TOKEN must be 32+ characters."; exit 1; fi
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+        working-directory: .
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'yes'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'yes'
+        with: { node-version: "22" }
+      - name: Tests first
+        if: steps.gate.outputs.go == 'yes'
+        run: npm test
+      - name: Schema (idempotent CREATE IF NOT EXISTS), then deploy, then health
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          sed -i "s/REPLACE_AT_DEPLOY/$QR_D1_ID/" wrangler.toml
+          npx -y "$WRANGLER" d1 execute kalpa-qr --remote --file schema.sql
+          printf '%s' "$QR_ADMIN_TOKEN" | npx -y "$WRANGLER" secret put ADMIN_TOKEN
+          npx -y "$WRANGLER" deploy | tee "$RUNNER_TEMP/deploy.txt"
+          url=$(grep -oE 'https://[a-z0-9.-]+\.workers\.dev' "$RUNNER_TEMP/deploy.txt" | head -1)
+          [ -n "$url" ] && curl -fsS --max-time 20 "$url/api/health"

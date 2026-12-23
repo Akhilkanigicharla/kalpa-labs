@@ -41,6 +41,10 @@ export function redirect(to) {
   return new Response(null, { status: 302, headers: { Location: to, "Cache-Control": "private, no-store", ...SEC } });
 }
 
+export function text(body, status = 200) {
+  return new Response(body, { status, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=3600", ...SEC } });
+}
+
 export function csv(name, text, extra = {}) {
   return new Response(text, {
     status: 200,
@@ -56,6 +60,7 @@ export class HttpError extends Error {
 export async function readJson(req, max = 16_384) {
   const type = req.headers.get("Content-Type") || "";
   if (!type.toLowerCase().startsWith("application/json")) throw new HttpError(415, "bad_type", "Send JSON (Content-Type: application/json).");
+  if (Number(req.headers.get("Content-Length") || 0) > max * 4) throw new HttpError(413, "too_big", "That request is too big.");
   const text = await req.text();
   if (text.length > max) throw new HttpError(413, "too_big", "That request is too big.");
   let body;

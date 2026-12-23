@@ -11,9 +11,9 @@ export async function claim(db, env, acct, body, { fetchImpl = fetch, now = Date
   if (u.item !== env.PRO_ITEM || !PID.test(u.pid) || !Number.isSafeInteger(u.exp) || u.exp < 0 || !/^[a-f0-9]{64}$/.test(u.sig)) {
     throw new HttpError(400, "bad_unlock", "That isn't a Kalpa QR Pro unlock. Open the payment page again to restore it.");
   }
-  let res;
+  let res; // the checkout reads {unlock:{item,pid,exp,sig}} (00-hq/site/netlify/functions/_apps/pay-core.mjs checkUnlock)
   try {
-    res = await fetchImpl(env.UNLOCK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(u), signal: AbortSignal.timeout(8000) });
+    res = await fetchImpl(env.UNLOCK_URL, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ unlock: u }), signal: AbortSignal.timeout(8000) });
   } catch {
     throw new HttpError(503, "check_down", "We couldn't check your payment just now. Your payment is safe; try again in a minute.");
   }

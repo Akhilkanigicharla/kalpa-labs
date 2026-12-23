@@ -1,11 +1,12 @@
 // Kalpa QR Pro Worker: dynamic-code redirects at /<slug>, the owner API under /api, abuse reports, daily clean-up.
-import { HttpError, cors, csv, json, log, page, readJson } from "./http.js";
+// Every API route is rate limited (limits.js: per account or per hashed address, 429 + Retry-After); bodies are size-capped (http.js).
+import { HttpError, cors, csv, json, log, page, readJson, text } from "./http.js";
 import { account, createAccount, deleteAccount, isPro } from "./auth.js";
-import { bulk, create, history, list, remove, update } from "./codes.js";
+import { bulk, create, everything, history, list, remove, update } from "./codes.js";
 import { codesCsv, stats, statsCsv } from "./stats.js";
 import { claim } from "./pro.js";
 import { flag, isAdmin, reports, setOff, targets } from "./admin.js";
-import { REASONS, lang, reportPage, thanksPage } from "./pages.js";
+import { REASONS, lang, msgPage, notFoundPage, reportPage, thanksPage } from "./pages.js";
 import { scan } from "./scan.js";
 import { hit, sweep } from "./limits.js";
 import { isSlugish } from "./validate.js";
@@ -25,17 +26,17 @@ async function api(req, env, url) {
   }
   if (a === "report" && m === "POST") return report(req, env, await readJson(req, 2048));
   if (a === "admin") return admin(req, env, url, b, c);
-  const acct = await account(db, req);
+  let acct;
+  try { acct = await account(db, req); } catch (e) {
+    if (e.code === "bad_key") await hit(db, "badkey", await who(req));
+    throw e;
+  }
   const writes = m === "POST" || m === "PATCH" || m === "DELETE";
   await hit(db, writes ? "write" : "read", acct.id);
   if (a === "me" && m === "GET") return json(200, { pro: isPro(acct), pro_until: acct.pro_until, created_at: acct.created_at, free_codes: Number(env.FREE_CODES) || 3 });
   if (a === "me" && m === "DELETE") { await deleteAccount(db, acct.id); return json(200, { deleted: true }); }
   if (a === "pro" && b === "claim" && m === "POST") return json(200, await claim(db, env, acct, await readJson(req)));
-  if (a === "export" && m === "GET") {
-    const all = []; let before = "";
-    for (let i = 0; i < 100; i++) { const p = await list(db, acct, { limit: 100, before }); all.push(...p.items); if (!p.next) break; before = p.next; }
-    return csv("kalpa-qr-codes.csv", codesCsv(all, env.SHORT_ORIGIN));
-  }
+  if (a === "export" && m === "GET") return csv("kalpa-qr-codes.csv", codesCsv(await everything(db, acct), env.SHORT_ORIGIN));
   if (a === "codes" && !b) {
     if (m === "GET") return json(200, await list(db, acct, { limit: url.searchParams.get("limit"), before: url.searchParams.get("before") || "" }));
     if (m === "POST") return json(201, await create(db, env, acct, await readJson(req)));
@@ -88,14 +89,15 @@ export default {
       if (url.pathname === "/report" && req.method === "GET") return page(200, reportPage(l, url.searchParams.get("c") || ""));
       if (url.pathname === "/report" && req.method === "POST") {
         const f = await req.formData().catch(() => null);
-        await report(req, env, { c: f?.get("c"), reason: f?.get("reason") });
+        try { await report(req, env, { c: f?.get("c"), reason: f?.get("reason") }); }
+        catch (e) { if (e instanceof HttpError) return page(e.status, msgPage(l, e.message)); throw e; }
         return page(200, thanksPage(l));
       }
-      if (url.pathname === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n", { headers: { "Content-Type": "text/plain" } });
+      if (url.pathname === "/robots.txt") return text("User-agent: *\nDisallow: /\n");
       const slug = url.pathname.slice(1);
       if ((req.method === "GET" || req.method === "HEAD") && isSlugish(slug)) return await scan(req, env, ctx, slug);
       if (url.pathname === "/") return Response.redirect(env.APP_ORIGIN + "/qr/", 302);
-      return page(404, (await import("./pages.js")).notFoundPage(l));
+      return page(404, notFoundPage(l));
     } catch (e) {
       if (e instanceof HttpError) {
         const h = e.retryAfter ? { "Retry-After": String(e.retryAfter), ...extra } : extra;

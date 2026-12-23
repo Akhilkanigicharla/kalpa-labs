@@ -20,11 +20,15 @@ export async function account(db, req) {
 
 export const isPro = (acct, now = Date.now()) => Number(acct.pro_until) > now;
 
-export async function deleteAccount(db, id) {
-  // ON DELETE CASCADE removes codes, scans, passes; events are removed by code id first.
-  await db.prepare("DELETE FROM events WHERE code_id IN (SELECT id FROM codes WHERE account_id = ?1)").bind(id).run();
-  await db.prepare("DELETE FROM scans WHERE code_id IN (SELECT id FROM codes WHERE account_id = ?1)").bind(id).run();
-  await db.prepare("DELETE FROM codes WHERE account_id = ?1").bind(id).run();
-  await db.prepare("DELETE FROM passes WHERE account_id = ?1").bind(id).run();
-  await db.prepare("DELETE FROM accounts WHERE id = ?1").bind(id).run();
+export async function deleteAccount(db, id, now = Date.now()) {
+  // One D1 batch (one transaction): history, scans, codes, passes, then the account. Short names are retired, not freed.
+  const mine = "SELECT id FROM codes WHERE account_id = ?1";
+  await db.batch([
+    db.prepare("INSERT OR IGNORE INTO retired (slug, at) SELECT slug, ?2 FROM codes WHERE account_id = ?1").bind(id, now),
+    db.prepare(`DELETE FROM events WHERE code_id IN (${mine})`).bind(id),
+    db.prepare(`DELETE FROM scans WHERE code_id IN (${mine})`).bind(id),
+    db.prepare("DELETE FROM codes WHERE account_id = ?1").bind(id),
+    db.prepare("DELETE FROM passes WHERE account_id = ?1").bind(id),
+    db.prepare("DELETE FROM accounts WHERE id = ?1").bind(id),
+  ]);
 }

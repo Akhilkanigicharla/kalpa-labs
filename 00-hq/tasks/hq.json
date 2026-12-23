@@ -2724,8 +2724,8 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-23T22:52:15Z",
-  "last_error": "vigil unavailable",
+  "updated": "2026-12-23T23:22:18Z",
+  "last_error": "no model answered",
   "judge_misses": 0
  }
 ]

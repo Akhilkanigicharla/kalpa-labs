@@ -1,16 +1,15 @@
 /* Kalpa Labs home, v2 preview (22 Dec 2026, draft for Akhil's yes). Phone first (390 px), light + dark.
-   Type: Geist (OFL, /v2/OFL-geist.txt). Pictures are real product screens and real Map Story frames. */
-@font-face{font-family:"Geist";src:url(/v2/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:optional}
+   Type: IBM Plex Sans (OFL, /kui/OFL-ibm-plex.txt, from /kui/kalpa-ui.css; Geist dropped 23 Dec 2026 as an Impeccable "overused font"). Pictures are real product screens and real Map Story frames. */
 :root{--bg:#FAFAF8;--panel:#FFFFFF;--fg:#0D130F;--muted:#59615B;--rule:#E6E7E2;--soft:#F1F2EE;--accent:#16653A;--accent-fg:#FFFFFF;
  --stage:#0B110D;--gold:#A87C0A;--r:20px;--ease:cubic-bezier(.2,.8,.2,1);
  --shadow:0 1px 2px rgb(13 19 15/.05),0 12px 32px -16px rgb(13 19 15/.18);
- --f:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
+ --f:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color-scheme:light}
 @media (prefers-color-scheme:dark){:root{--bg:#0A0D0B;--panel:#121714;--fg:#EEF1EC;--muted:#9DA69F;--rule:#242B26;--soft:#161C18;
  --accent:#7ED49B;--accent-fg:#06110A;--stage:#050806;--gold:#E3B44E;--shadow:0 1px 0 rgb(255 255 255/.04),0 16px 40px -20px rgb(0 0 0/.7);color-scheme:dark}}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t-base,16px)/1.55 var(--f);letter-spacing:-.006em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t-base,16px)/1.55 var(--f);letter-spacing:0;-webkit-font-smoothing:antialiased;overflow-x:clip}
 img{display:block;max-width:100%;height:auto}
 a{color:var(--accent)}
 a:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:8px}

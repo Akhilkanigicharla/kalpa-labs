@@ -1,6 +1,6 @@
 /* PinVeil site, v2 (22 Dec 2026). Kalpavruksha tokens (tokens.css) underneath; this product's world colour is --l7 (dusk).
    The "night" surfaces (keypad body, camera monitor, code) are shades of --l7 mixed toward black, so every tint on the
-   page is one hue (DESIGN-POLISH tip 4). Fonts: Geist, Geist Mono and Noto Sans Telugu/Devanagari from kui/kalpa-ui.css (OFL, self-hosted, 23 Dec 2026).
+   page is one hue (DESIGN-POLISH tip 4). Fonts: IBM Plex Sans, IBM Plex Mono and Noto Sans Telugu/Devanagari from kui/kalpa-ui.css (OFL, self-hosted, 23 Dec 2026).
    Spacing stays on the Kalpa scale: 0 1 2 4 6 8 10 12 16 20 24 28 32 40 48 56 64 72 80 96 112 128. */
 @font-face{font-family:"Rozha One";src:url(fonts/rozha-one-latin-400-normal.woff) format("woff");font-weight:400;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -59,7 +59,7 @@ img,svg{max-width:100%}
 strong{font-weight:600}
 .muted{color:var(--muted)} .hidden{display:none!important}
 .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums slashed-zero}
-.label{font:600 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.label{font:600 var(--t-sm,14px)/1.4 var(--f-body);letter-spacing:0;text-transform:none;color:var(--muted)} /* sentence case: Impeccable flags spaced capitals */
 .ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .skip{position:absolute;left:-999px;top:8px;background:var(--panel);color:var(--fg);padding:12px 16px;border-radius:var(--r-s);z-index:30}
@@ -118,7 +118,6 @@ section{padding:56px 0}
 .sec-head{max-width:720px;margin:0 0 32px}
 /* round 7: section headings one clear step above the mode and card titles (30 px on phones, 44 px wide), labels in the world colour */
 body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.025em}
-.sec-head .label{color:var(--world)}
 .sec-head p:not(.label){font-size:var(--t-lg,18px);color:var(--muted)}
 .rule-top{border-top:1px solid var(--line)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;box-shadow:var(--shadow)}
@@ -139,9 +138,9 @@ body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.
 @media (min-width:980px){.stage-in{grid-template-columns:minmax(0,1fr) minmax(0,460px);align-items:start;padding:64px 20px 80px}}
 .hero-copy h1{color:var(--night-fg);max-width:14ch}
 .hero-copy .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 0}
-.facts{display:grid;gap:12px;margin:32px 0 0;padding:0;list-style:none;max-width:520px}
-.facts li{display:grid;grid-template-columns:28px 1fr;gap:12px;margin:0;color:var(--night-mute);font-size:var(--t-base,16px)}
-.facts .n{font:600 13px/1.9 var(--f-mono);color:var(--night-fg)}
+.facts{display:grid;gap:12px;margin:32px 0 0;padding:0 0 0 20px;list-style:disc;max-width:520px} /* plain points: numbered labels (01, 02, 03) are an Impeccable tell */
+.facts li{margin:0;padding-left:4px;color:var(--night-mute);font-size:var(--t-base,16px)}
+.facts li::marker{color:var(--night-fg)}
 
 /* the sandbox console beside the keypad */
 .console{display:grid;gap:16px}
@@ -236,7 +235,7 @@ body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.
 .modes-list{border-top:1px solid var(--line)}
 .mode-row{display:grid;gap:16px;padding:32px 0;border-bottom:1px solid var(--line)}
 @media (min-width:860px){.mode-row{grid-template-columns:200px minmax(0,1fr) minmax(0,280px);gap:40px}}
-.mode-row h3{font:400 var(--t-2xl,24px)/1.15 var(--f-display);margin:8px 0 0}
+.mode-row h3{font:600 var(--t-2xl,24px)/1.15 var(--f-display);margin:0 0 8px}
 .mode-row figure{margin:0;background:var(--tint);border:1px solid var(--line);border-radius:var(--r-m);padding:16px}
 .mode-row figure svg{display:block;width:100%;height:auto;color:var(--world)}
 .mode-row figcaption{font-size:var(--t-sm,14px);color:var(--muted);margin:8px 0 0}
@@ -247,13 +246,12 @@ body .sec-head h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.
 .stops li::before{position:absolute;left:0;font:600 var(--t-sm,14px)/1.6 var(--f-mono)}
 .stops .yes li::before{content:"+";color:var(--ok)}
 .stops .no li::before{content:"−";color:var(--bad)}
-.tag{display:inline-block;font:600 12px/1.6 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag{display:inline-block;font:500 var(--t-xs,13px)/1.7 var(--f-body);letter-spacing:0;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
 
 /* ---------- who it's for ---------- */
 .uses{list-style:none;padding:0;margin:0;display:grid;border-top:1px solid var(--line)}
-.uses li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:20px 0;margin:0;border-bottom:1px solid var(--line)}
+.uses li{padding:20px 0;margin:0;border-bottom:1px solid var(--line)}
 @media (min-width:860px){.uses{grid-template-columns:1fr 1fr;column-gap:48px}}
-.uses .n{font:600 var(--t-sm,14px)/1.7 var(--f-mono);color:var(--world)}
 .uses h3{margin:0 0 4px}
 .uses p{margin:0;color:var(--muted)}
 
@@ -349,7 +347,7 @@ th[scope=row]{font-weight:600}
 .note{border:1px solid var(--line);background:var(--tint);border-radius:var(--r-m);padding:16px 20px;margin:16px 0}
 .note.warn{border-color:color-mix(in oklab,var(--warn) 45%,var(--line));background:color-mix(in oklab,var(--warn) 8%,var(--panel))}
 .note>*:last-child{margin-bottom:0}
-.page-head{padding:48px 0 24px}
+.page-head{padding-top:48px;padding-bottom:24px} /* top and bottom only: the 20 px side gutter of .wrap stays (the slop check found the 404 text touching the screen edge) */
 .page-head .lead{margin:0}
 .limits{list-style:none;padding:0;margin:0;counter-reset:l;border-top:1px solid var(--line)}
 .limits li{counter-increment:l;display:grid;grid-template-columns:40px 1fr;gap:12px;padding:16px 0;margin:0;border-bottom:1px solid var(--line)}
@@ -373,13 +371,13 @@ th[scope=row]{font-weight:600}
   .docnav summary::after{content:"";margin-left:auto;width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform 150ms ease-out}
   .docnav details[open] summary::after{transform:translateY(2px) rotate(-135deg)}}
 .doc{min-width:0}
-.doc h1{font-size:clamp(32px,5vw,48px)}
+.doc h1{font-size:var(--t-3xl,30px)} /* on the shared scale: 30 px on phones, 44 px wide */
 .doc h2{margin:48px 0 12px;font-size:clamp(24px,3.4vw,32px);scroll-margin-top:80px}
 .doc h3{margin:28px 0 8px;scroll-margin-top:80px}
 .doc .scroll{margin:16px 0}
 .endpoint{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:28px 0 8px}
-.endpoint h3{margin:0;font-family:var(--f-mono);font-size:var(--t-base,16px);font-variant-numeric:slashed-zero}
-.verb{font:600 12px/1.8 var(--f-mono);padding:0 8px;border-radius:6px;background:var(--tint-2);color:var(--fg);letter-spacing:.04em}
+.endpoint h3{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--f-mono);font-size:var(--t-base,16px);font-variant-numeric:slashed-zero}
+.verb{font:600 var(--t-xs,13px)/1.8 var(--f-mono);padding:0 8px;border-radius:6px;background:var(--tint-2);color:var(--fg);letter-spacing:0}
 .pager{display:flex;justify-content:space-between;gap:16px;margin:48px 0 0;padding:24px 0 0;border-top:1px solid var(--line)}
 .pager a{display:grid;gap:2px;min-height:44px;text-decoration:none;font-weight:600}
 .pager a span{font:600 12px/1.4 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -564,10 +562,10 @@ body.dash:has(#app.hidden) .app-foot{padding-bottom:32px}
 /* one PIN entry, as a sequence */
 .two{display:grid;gap:32px}
 @media (min-width:980px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px}}
-.flow{list-style:none;padding:0;margin:0;counter-reset:f;border-left:2px solid var(--world)}
+.flow{list-style:none;padding:0;margin:0;counter-reset:f;border-left:1px solid var(--line)} /* a neutral rule: a coloured side line reads as AI-made (Impeccable side-tab) */
 .flow li{counter-increment:f;position:relative;display:grid;gap:4px;padding:0 0 24px 28px;margin:0}
 .flow li::before{content:counter(f);position:absolute;left:-13px;top:0;width:24px;height:24px;border-radius:50%;background:var(--panel);border:2px solid var(--world);display:grid;place-items:center;font:600 12px/1 var(--f-mono);color:var(--world)}
-.flow .who{font:600 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.flow .who{font:600 var(--t-sm,14px)/1.4 var(--f-body);letter-spacing:0;color:var(--muted)}
 .flow code{justify-self:start;font-size:var(--t-sm,14px)}
 .flow li>span:last-child{color:var(--muted);font-size:var(--t-base,16px)}
 
@@ -582,7 +580,7 @@ body.dash:has(#app.hidden) .app-foot{padding-bottom:32px}
 .threats th[scope=row]{width:22%}
 .release{border-top:1px solid var(--line);padding:24px 0 8px}
 .release h2{display:flex;align-items:center;gap:12px;margin:0 0 4px}
-.doc .tag{font-size:11px}
+.doc .tag{font-size:var(--t-xs,13px)}
 
 /* status */
 .status-big.ok{border-color:color-mix(in oklab,var(--ok) 45%,var(--line))}
@@ -665,7 +663,6 @@ body.dash>.app-foot{margin-top:auto}
 .phone-main{gap:24px}
 .phone-main>section{padding:0}
 .phone-page #vEnd h2{font-size:var(--t-3xl,30px);line-height:1.15;letter-spacing:-.025em;margin:0 0 12px}
-.scan-art{width:min(240px,70%);height:auto;margin:0 auto;display:block}
 .sa-ln{fill:none;stroke:var(--night-line);stroke-width:2}
 .sa-qr{fill:none;stroke:var(--night-mute);stroke-width:4}
 .sa-dot{fill:var(--night-mute)}

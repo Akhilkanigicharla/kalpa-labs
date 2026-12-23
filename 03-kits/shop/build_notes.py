@@ -42,7 +42,7 @@ _h = lambda s: html.escape(str(s), quote=True)
 # not as 117 boxes; the Telegram follow is the one filled button.
 EXTRA_CSS = """
 .nt{padding:20px 0;border-top:1px solid var(--rule);max-width:65ch}
-.nt h3{margin:0 0 8px;font-size:var(--t-sm,14px);line-height:1.45;font-weight:600;color:var(--muted)}.nt.more-of{border-top-style:dashed;padding-top:16px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nt p{margin:8px 0 0;line-height:1.6}.nt .te{font-size:var(--t-base,16px);line-height:1.7;color:var(--fg)}
+.nt h3{margin:0 0 8px;font-size:var(--t-sm,14px);line-height:1.45;font-weight:600;color:var(--muted);text-wrap:pretty}.nt.more-of{border-top-style:dashed;padding-top:16px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nt p{margin:8px 0 0;line-height:1.6}.nt .te{font-size:var(--t-base,16px);line-height:1.7;color:var(--fg)}
 .sec h2{margin-bottom:4px}
 .sec .cnt{margin:0 0 8px;font:600 13px/1.4 var(--f-mono);color:var(--muted)}
 .jump{list-style:none;margin:12px 0 0;padding:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m)}

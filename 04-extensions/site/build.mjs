@@ -16,8 +16,8 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(path.join(dist, "vendor/fonts"), { recursive: true });
 fs.copyFileSync(path.join(root, "00-hq/design/tokens.css"), path.join(dist, "vendor/tokens.css"));
 for (const f of ["tap.css", "tap.js"]) fs.copyFileSync(path.join(root, "00-hq/design", f), path.join(dist, "vendor", f)); // Kalpa tap feedback
-// Kalpa UI type + spacing system (00-hq/design/kui, 23 Dec 2026): Geist for every heading and text, loaded after site.css
-fs.cpSync(path.join(root, "00-hq/design/kui"), path.join(dist, "vendor/kui"), { recursive: true, filter: (s) => !/\.(mjs|md)$/.test(s) });
+// Kalpa UI type + spacing system (00-hq/design/kui, 23 Dec 2026): IBM Plex Sans for every heading and text, loaded after site.css
+fs.cpSync(path.join(root, "00-hq/design/kui"), path.join(dist, "vendor/kui"), { recursive: true, filter: (s) => !/\.(mjs|md|py|js)$/.test(s) });
 for (const f of ["anek-latin-latin-600-normal.woff", "anek-latin-latin-700-normal.woff", "rozha-one-latin-400-normal.woff"]) fs.copyFileSync(path.join(root, "00-hq/design/fonts", f), path.join(dist, "vendor/fonts", f));
 fs.cpSync(path.join(here, "..", "src/public/icon"), path.join(dist, "icon"), { recursive: true });
 // The home page shows the real popup, cut from the store screenshot store/screenshot-1-save-{light,dark}.png (x 866-1224, y 42-734)

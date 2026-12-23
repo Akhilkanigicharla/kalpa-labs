@@ -1,4 +1,4 @@
-/* Tab Lifeboat web pages (2.7 share link + invite), same Lantern look as /tab-lifeboat/thanks/: plum accent, Kalpa UI type (Geist via /kui/kalpa-ui.css, 23 Dec 2026);
+/* Tab Lifeboat web pages (2.7 share link + invite), same Lantern look as /tab-lifeboat/thanks/: plum accent, Kalpa UI type (IBM Plex Sans via /kui/kalpa-ui.css, 23 Dec 2026);
    light + dark from the system. Shared by /tab-lifeboat/s/ and /tab-lifeboat/invite/. */
 @font-face{font-family:"Anek Latin";src:url(/fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:400 600;font-display:swap}
 @font-face{font-family:"Rozha One";src:url(/fonts/rozha-one-latin-400-normal.woff) format("woff");font-display:swap}

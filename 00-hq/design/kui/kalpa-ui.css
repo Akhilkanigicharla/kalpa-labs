@@ -6,30 +6,44 @@
    Load it LAST in <head>, after the world's own CSS: it wins on type, so every world reads as one company.
 
    Research behind the numbers (read 23 Dec 2026, notes in 00-hq/design/kui/README.md):
-   - One family. Geist (Vercel, OFL 1.1) for headings and text; Geist Mono for codes. Inter is the most used SaaS face
-     (saasframe.io type survey) but Kalpa's own vibecheck bans it as an "AI-made site" tell, so Geist stays.
-   - Telugu and Hindi: Noto Sans Telugu / Noto Sans Devanagari (OFL), the neutral sans partners of Geist, loaded only
+   - One family. IBM Plex Sans (OFL 1.1, variable 100-700, Latin + Cyrillic, has the rupee sign) for headings and text;
+     IBM Plex Mono (OFL, 400/500/600) for codes. Onest was tried first but has no rupee sign.
+     Changed from Geist the same day: Impeccable (github.com/pbakaus/impeccable, Akhil's reel, 23 Dec 2026) lists Geist and
+     about fifteen other faces (Inter and Roboto among them) as overused "AI look" faces.
+   - Telugu and Hindi: Noto Sans Telugu / Noto Sans Devanagari (OFL), the neutral sans partners, loaded only
      when a page has those letters (unicode-range).
    - Fluid sizes with clamp() between 400 px and 1240 px screens (Utopia method), ratio about 1.2 on phones, 1.33 on desktop.
    - Body 16-17 px (43% of SaaS sites use 16 px), line height 1.6 (WCAG 1.4.12 needs pages to survive 1.5),
      lines about 65 characters (50-75 is the readable range).
    - Weights: 400 text, 500 labels, 600 small headings and buttons, 650 for page and section titles and prices. 4 px spacing grid. */
 
-@font-face{font-family:"Geist";src:url(Geist-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
-@font-face{font-family:"Geist Mono";src:url(GeistMono-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"IBM Plex Sans";src:url(IBMPlexSans-latin.woff2) format("woff2");font-weight:100 700;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Sans";src:url(IBMPlexSans-latin-ext.woff2) format("woff2");font-weight:100 700;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20B8,U+20BA-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+/* the rupee sign alone (3 KB, cut from the latin-ext file with fontTools) so a price does not pull in all of Latin Extended */
+@font-face{font-family:"IBM Plex Sans";src:url(IBMPlexSans-rupee.woff2) format("woff2");font-weight:100 700;font-style:normal;font-display:swap;unicode-range:U+20B9}
+@font-face{font-family:"IBM Plex Sans";src:url(IBMPlexSans-cyrillic.woff2) format("woff2");font-weight:100 700;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";src:url(IBMPlexMono-latin-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";src:url(IBMPlexMono-latin-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";src:url(IBMPlexMono-latin-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"IBM Plex Mono";src:url(IBMPlexMono-latin-ext-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";src:url(IBMPlexMono-latin-ext-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";src:url(IBMPlexMono-latin-ext-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"IBM Plex Mono";src:url(IBMPlexMono-cyrillic-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";src:url(IBMPlexMono-cyrillic-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
+@font-face{font-family:"IBM Plex Mono";src:url(IBMPlexMono-cyrillic-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:"Noto Sans Telugu";src:url(NotoSansTelugu-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;
   unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 @font-face{font-family:"Noto Sans Devanagari";src:url(NotoSansDevanagari-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap;
   unicode-range:U+0900-097F,U+1CD0-1CF4,U+1CF7-1CF9,U+A830-A839,U+A8E0-A8FF}
 
 /* Retired faces: any rule that still names them by hand gets the new family (declared later, so these win) */
-@font-face{font-family:"Rozha One";src:url(Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Anek Latin";src:url(Geist-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Rozha One";src:url(IBMPlexSans-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Anek Latin";src:url(IBMPlexSans-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Anek Telugu";src:url(NotoSansTelugu-Variable.woff2) format("woff2");font-weight:100 900;font-display:swap}
 
 :root:root{
-  --kui-font:"Geist","Noto Sans Telugu","Noto Sans Devanagari",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --kui-mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --kui-font:"IBM Plex Sans","Noto Sans Telugu","Noto Sans Devanagari",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --kui-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   /* every world's own font variables now point at the one family */
   --f-display:var(--kui-font);--f-body:var(--kui-font);--f-mono:var(--kui-mono);--f:var(--kui-font);
 
@@ -44,8 +58,8 @@
   --t-4xl:clamp(2.25rem,1.536rem + 2.857vw,3.75rem);
   --lh-tight:1.08;--lh-snug:1.2;--lh-ui:1.35;--lh-body:1.6;
   --w-text:400;--w-label:500;--w-head:600;--w-display:650;
-  --ls-text:-.006em; /* Geist sets loose at text sizes; Vercel and the v2 skin tighten it a touch */
-  --measure:65ch;
+  --ls-text:0; /* Plex is spaced for text as drawn */
+  --measure:56ch; /* IBM Plex: the "0" that ch measures is wider than the average letter, so 56ch holds about 70-75 characters */
 
   /* 4 px spacing grid */
   --s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:20px;--s-6:24px;--s-8:32px;--s-10:40px;--s-12:48px;--s-16:64px;--s-24:96px;
@@ -69,9 +83,14 @@
   -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-synthesis:none;
   font-feature-settings:"kern" 1,"calt" 1;font-kerning:normal}
 body main :is(p,li):not([class]){max-width:var(--measure)}
+/* every paragraph, classed or not, keeps the 65-character measure (Impeccable line-length); centred ones stay centred */
+body :is(main,footer) p{max-width:var(--measure)}
+body :is(main,footer) p:is(.state,.window-line,.demo-note,.tree-note),body :is(.empty,.match,.pairing,.mate) p{margin-inline:auto}
+/* no one-word last lines in running text (Impeccable "straggler"); headings already balance */
+body :is(p,li,dd,figcaption,blockquote,td){text-wrap:pretty}
 /* Element defaults stay at low weight (body h2 = 0,0,2): a component heading such as `.docnav h2` keeps its own small label style */
 body :is(h1,h2,h3,h4,h5,h6){font-family:var(--kui-font);font-weight:var(--w-head);font-style:normal;text-wrap:balance}
-/* the weight is the one heading rule every component follows: display fonts at 400 read weak in Geist */
+/* the weight is the one heading rule every component follows: display fonts at 400 read weak on screens */
 :root body :is(h1,h2,h3,h4,h5,h6){font-weight:var(--w-head)}
 :root body :is(h1,h2),:root body :is(.price,.big){font-weight:var(--w-display)}
 body h1{font-size:var(--t-3xl);line-height:var(--lh-tight);letter-spacing:-.025em}
@@ -79,7 +98,9 @@ body h2{font-size:var(--t-2xl);line-height:var(--lh-snug);letter-spacing:-.02em}
 body h3{font-size:var(--t-lg);line-height:1.3;letter-spacing:-.01em}
 body :is(h4,h5,h6){font-size:var(--t-base);line-height:var(--lh-ui);letter-spacing:-.005em}
 /* the first heading of a landing page */
-:root body :is(.hero,.hero-copy,.kui-hero) h1{font-size:var(--t-4xl);line-height:1.04;letter-spacing:-.035em}
+:root body :is(.hero,.hero-copy,.kui-hero) h1{font-size:var(--t-4xl);line-height:1.06;letter-spacing:-.025em}
+/* tracking is inherited in px, so small text inside a tight price or heading would get it doubled (Impeccable: extreme-negative-tracking) */
+body :is(h1,h2,h3,.price,.big,.num,.stat,.brand) :is(small,sub,sup){letter-spacing:0}
 body :is(h1,h2,h3) :is(em,i){font-style:normal}
 body :is(.lead,.lede,p.lead,p.lede,.sub,.intro,.hero p:not([class])){font-size:var(--t-lg);line-height:1.5;letter-spacing:-.005em}
 body :is(small,.small,figcaption,.note,.fine,.foot,.meta,.hint){font-size:var(--t-sm);line-height:1.5}
@@ -91,6 +112,8 @@ body :is(label,legend){font-weight:var(--w-label)}
 :root body :is(.price,.num,.stat b,.big){font-variant-numeric:tabular-nums;letter-spacing:-.02em}
 
 /* Telugu and Hindi need taller lines and no negative tracking */
+/* Telugu and Hindi lines name the one family too (pages still say "Anek Telugu" by hand; the face is the Noto alias above) */
+:root:root:root body :is(.te,.hi,[lang=te],[lang=hi]),:root:root:root body :is(.te,.hi,[lang=te],[lang=hi]) :not(code,kbd,samp,pre,.mono){font-family:var(--kui-font)}
 :root body :is(:lang(te),:lang(hi),:lang(mr)){letter-spacing:0;line-height:1.75}
 :root body :is(:lang(te),:lang(hi)) :is(h1,h2,h3){line-height:1.35;letter-spacing:0}
 :root body :is(h1,h2,h3):is(:lang(te),:lang(hi)){line-height:1.35;letter-spacing:0}

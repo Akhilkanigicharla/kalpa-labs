@@ -396,7 +396,7 @@ test("Pay page on the Kalpa design system: tokens equal tokens.css, Kalpa fonts,
   const [light, dark] = [tokens.split("@media")[0], tokens.split("@media (prefers-color-scheme: dark)")[1].split("}}")[0]];
   const r = payPage("tgpsc-group2", { env: ENV, nonce: "N" }), h = await r.text();
   const style = h.match(/<style>([\s\S]*?)<\/style>/)[1];
-  const [pl, pd] = [style.match(/\n:root\{([^}]*)\}/)[1], style.match(/prefers-color-scheme:dark\)\{:root\{([^}]*)\}/)[1]];
+  const [pl, pd] = [style.match(/\n:root\{([^}]*)\}/)[1], style.match(/prefers-color-scheme:dark\)(?: and \(max-width:0px\))?\{:root\{([^}]*)\}/)[1]];
   for (const [page, src] of [[pl, light], [pd, dark]]) {
     for (const [, name, val] of page.matchAll(/(--[a-z-]+):([^;]+)/g)) {
       const want = src.match(new RegExp(`${name}:([^;]+);`));

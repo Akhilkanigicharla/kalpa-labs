@@ -1,17 +1,16 @@
 /* Kalpa article pages (guides and exam hubs), 23 Dec 2026.
    Akhil, 23 Dec 2026: every Kalpa Labs page is white and professional, with the Kalpavruksha trees and animations,
    never a dark theme. So this sheet is light only (color-scheme: light, no dark overrides) and uses the v2 values from
-   kalpa-v2.css: Geist (OFL, /v2/OFL-geist.txt) for Latin, Noto Sans Telugu (OFL, /kits/fonts/OFL-noto.txt) for Telugu,
+   kalpa-v2.css: IBM Plex Sans (OFL, /kui/OFL-ibm-plex.txt, faces in /kui/kalpa-ui.css) for Latin, Noto Sans Telugu (OFL, /kits/fonts/OFL-noto.txt) for Telugu,
    one deep-green action colour. The tree in the hero is inline SVG; its leaves sway and two leaves fall, with
    transform + opacity only, and prefers-reduced-motion stops all of it. Tap feedback comes from /tap.css + /tap.js. */
-@font-face{font-family:"Geist";src:url(/v2/Geist-Variable.woff2) format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 @font-face{font-family:"Noto Sans Telugu";src:url(/kits/fonts/noto-sans-telugu-telugu-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}
 @font-face{font-family:"Noto Sans Telugu";src:url(/kits/fonts/noto-sans-telugu-telugu-600-normal.woff2) format("woff2");font-weight:500 700;font-display:swap;unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}
 :root{
   --bg:#FFFFFF;--panel:#FFFFFF;--soft:#F5F7F3;--fg:#0D130F;--muted:#4F5751;--rule:#E4E7E1;
   --accent:#16653A;--accent-fg:#FFFFFF;--accent-soft:#EAF4EC;--leaf:#4E9A52;--leaf2:#8CC47A;--bark:#6B4226;--fruit:#C38E12;
   --note:#FFF8E8;--note-rule:#EBD9A8;
-  --f:"Geist","Noto Sans Telugu",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f:"IBM Plex Sans","Noto Sans Telugu",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --r-s:10px;--r-m:14px;--r-l:20px;
   --shadow:0 1px 2px rgb(13 19 15/.05),0 12px 32px -16px rgb(13 19 15/.16);
   --ease:cubic-bezier(.2,0,0,1);

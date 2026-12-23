@@ -167,6 +167,20 @@ def candidates(h: pd.DataFrame) -> list:
     pdh, pdl = float(d1.high.iloc[-2]), float(d1.low.iloc[-2])
     out.append(dict(setup="Prior-day high/low", side=1, trigger=pdh, cancel=pdl, kind="break of yesterday's high"))
     out.append(dict(setup="Prior-day high/low", side=-1, trigger=pdl, cancel=pdh, kind="break of yesterday's low"))
+    w1 = ohlc(h, "W-FRI")
+    if len(w1) >= 2:
+        pwh, pwl = float(w1.high.iloc[-2]), float(w1.low.iloc[-2])
+        out.append(dict(setup="Prior-week high/low", side=1, trigger=pwh, cancel=pwl, kind="break of last week's high"))
+        out.append(dict(setup="Prior-week high/low", side=-1, trigger=pwl, cancel=pwh, kind="break of last week's low"))
+    import topdown_features as TF
+    hv, lv = h1.high.values, h1.low.values; sh, sl = TF.swings(hv, lv); nxh = TF.next_beyond(hv, True); nxl = TF.next_beyond(lv, False)
+    c = len(h1) - 1; ish = np.flatnonzero(sh); isl = np.flatnonzero(sl)
+    ups = sorted(hv[i] for i in ish if i >= c - 300 and i + TF.N_SW <= c and nxh[i] > c and hv[i] > px)[:2]
+    dns = sorted((lv[i] for i in isl if i >= c - 300 and i + TF.N_SW <= c and nxl[i] > c and lv[i] < px), reverse=True)[:2]
+    for lv_ in ups:
+        out.append(dict(setup="H1 liquidity (untaken swing high)", side=1, trigger=float(lv_), cancel=float(px - 2 * a1), kind="run through resting buy stops"))
+    for lv_ in dns:
+        out.append(dict(setup="H1 liquidity (untaken swing low)", side=-1, trigger=float(lv_), cancel=float(px + 2 * a1), kind="run through resting sell stops"))
     e20 = float(h1.close.ewm(span=20, adjust=False).mean().iloc[-1]); e50 = float(h1.close.ewm(span=50, adjust=False).mean().iloc[-1])
     if e20 > e50:
         out.append(dict(setup="Pullback M15", side=1, trigger=e20, cancel=e50 - a1, kind="pull-back to the H1 EMA20 in an up-trend"))
@@ -212,14 +226,9 @@ def plan(h: pd.DataFrame, reg: dict, fc: dict, macro: dict) -> list:
 
 
 # ------------------------------------------------------------------ replan agent (forward test)
-def score_previous(prev: dict | None, h: pd.DataFrame) -> dict | None:
-    if not prev or "setups" not in prev:
-        return None
-    t0 = pd.Timestamp(prev["made_at_utc"]); later = h[(h.index >= t0) & (h.index < t0 + pd.Timedelta("24h"))]
-    if later.empty:
-        return dict(status="no new prices yet")
-    res = []
-    for s in prev["setups"]:
+def score_plan(plan_: dict, h: pd.DataFrame) -> dict:
+    t0 = pd.Timestamp(plan_["made_at_utc"]); later = h[(h.index >= t0) & (h.index < t0 + pd.Timedelta("24h"))]; res = []
+    for s in plan_["setups"]:
         up = s["direction_to_reach"] > 0; status = "not reached"
         for _, b in later.iterrows():
             hit = b.high >= s["trigger"] if up else b.low <= s["trigger"]
@@ -229,8 +238,19 @@ def score_previous(prev: dict | None, h: pd.DataFrame) -> dict | None:
             if hit:
                 status = "reached"; break
         res.append(dict(rank=s["rank"], setup=s["setup"], side=s["side"], predicted=s["p_reach_24h"], status=status))
-    n = len(res); reached = sum(r["status"] == "reached" for r in res)
-    return dict(plan_made=prev["made_at_utc"], setups=res, reached=reached, predicted_reached=round(sum(r["predicted"] for r in res), 2), n=n)
+    return dict(plan_made=plan_["made_at_utc"], setups=res, reached=sum(r["status"] == "reached" for r in res),
+                predicted_reached=round(sum(r["predicted"] for r in res), 2), n=len(res))
+
+
+def score_due(plans_dir: Path, h: pd.DataFrame, done: set) -> list:
+    """Score every saved plan whose 24 hours are fully inside the price data and that was not scored before."""
+    out = []; last = h.index.max() + pd.Timedelta("1h")
+    for f in sorted(plans_dir.glob("*.json")):
+        p_ = json.loads(f.read_text())
+        if p_["made_at_utc"] in done or pd.Timestamp(p_["made_at_utc"]) + pd.Timedelta("24h") > last:
+            continue
+        out.append(score_plan(p_, h))
+    return out
 
 
 # ------------------------------------------------------------------ judge agent
@@ -253,17 +273,17 @@ def run(args) -> dict:
     brain = json.loads(Path(args.brain).read_text()) if args.brain and Path(args.brain).exists() else None
     now = h.index.max() + pd.Timedelta("1h")
     reg = regime(h); mac = macro_now(args.macro); fc = p_up_24h(h, bench, brain)
-    out_dir = Path(args.out); out_dir.mkdir(parents=True, exist_ok=True)
-    prev = json.loads((out_dir / "latest.json").read_text()) if (out_dir / "latest.json").exists() else None
-    rep = dict(made_at_utc=str(now), data=info, price=round(float(h.close.iloc[-1]), 2), regime=reg, macro=mac,
-               events_next_48h=events_ahead(now, args.events), forecast=fc, setups=plan(h, reg, fc, mac),
-               yesterday=score_previous(prev, h), judge=judge(brain, bench))
+    out_dir = Path(args.out); out_dir.mkdir(parents=True, exist_ok=True); plans_dir = out_dir / "plans"; plans_dir.mkdir(exist_ok=True)
     card_path = out_dir / "scorecard.json"; card = json.loads(card_path.read_text()) if card_path.exists() else dict(days=[], reached=0, predicted=0.0, n=0)
-    y = rep["yesterday"]
-    if y and "n" in y and y["plan_made"] not in [d["plan_made"] for d in card["days"]]:
+    scored = score_due(plans_dir, h, {d["plan_made"] for d in card["days"]})
+    for y in scored:
         card["days"].append(dict(plan_made=y["plan_made"], reached=y["reached"], predicted=y["predicted_reached"], n=y["n"]))
         card["reached"] += y["reached"]; card["predicted"] = round(card["predicted"] + y["predicted_reached"], 2); card["n"] += y["n"]
-    rep["scorecard"] = dict(plans_scored=len(card["days"]), setups_scored=card["n"], reached=card["reached"], predicted_reached=card["predicted"])
+    rep = dict(made_at_utc=str(now), data=info, price=round(float(h.close.iloc[-1]), 2), regime=reg, macro=mac,
+               events_next_48h=events_ahead(now, args.events), forecast=fc, setups=plan(h, reg, fc, mac),
+               yesterday=scored[-1] if scored else None, judge=judge(brain, bench),
+               scorecard=dict(plans_scored=len(card["days"]), setups_scored=card["n"], reached=card["reached"], predicted_reached=card["predicted"]))
+    (plans_dir / f"{now.strftime('%Y-%m-%dT%H')}.json").write_text(json.dumps(dict(made_at_utc=rep["made_at_utc"], setups=rep["setups"]), indent=1, default=str))
     day = str(now.date())
     (out_dir / f"{day}.json").write_text(json.dumps(rep, indent=1, default=str)); (out_dir / "latest.json").write_text(json.dumps(rep, indent=1, default=str))
     card_path.write_text(json.dumps(card, indent=1)); (out_dir / f"{day}.md").write_text(markdown(rep))
@@ -288,7 +308,10 @@ def markdown(r: dict) -> str:
                   f"{round(s['p_reach_24h'] * 100)}% | {round(s['p_side_24h'] * 100)}%{' (gate skips)' if s.get('skip_by_forecast_gate') else ''} | {', '.join(s['confirmations']) or 'none'} |")
     y = r.get("yesterday")
     if y and "n" in y:
-        L_ += ["", f"Yesterday's plan: {y['reached']} of {y['n']} setups reached (the plan expected {y['predicted_reached']})."]
+        L_ += ["", f"The plan made {y['plan_made']} UTC: {y['reached']} of {y['n']} setups reached in its 24 hours (it expected {y['predicted_reached']})."]
+    sc = r.get("scorecard") or {}
+    if sc.get("plans_scored"):
+        L_.append(f"Forward test so far: {sc['plans_scored']} plans, {sc['reached']} of {sc['setups_scored']} setups reached (expected {sc['predicted_reached']}).")
     L_ += ["", f"Judge: {r['judge']['proposal']}.", "", "Plan only: it places no order and changes nothing on the demo. Not investment advice."]
     return "\n".join(L_) + "\n"
 

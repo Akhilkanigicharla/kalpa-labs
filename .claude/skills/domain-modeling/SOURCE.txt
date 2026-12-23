@@ -1,0 +1,1 @@
+mattpocock/skills 6634aff3416b6cd9cc6ac825ab68349096ff35eb (skills/engineering/domain-modeling: SKILL.md, ADR-FORMAT.md, GLOSSARY-FORMAT.md copied unmodified on 2026-12-23, A544; agents/openai.yaml left out). MIT, (c) 2026 Matt Pocock. Needed by grill-with-docs (#8 on the skills.sh all-time board, 1.5M installs, 23 Dec 2026).

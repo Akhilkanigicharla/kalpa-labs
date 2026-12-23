@@ -1,0 +1,45 @@
+# A522 part 3 / A544 (23 Dec 2026, AIwithchan's "top five skills" reel, #2 agent-browser): does vercel-labs/agent-browser
+# (Apache-2.0) need at least 30% fewer tokens than Playwright for a 390 px sweep of our own site? Local server only,
+# never logged in, nothing deployed (CLAUDE.md rules 2, 9, 12). Kept apart from quality.yml: a result here never blocks
+# the company-wide check. The numbers land in the run summary and in 00-hq/research/reel-five-skills-deep-2026-12-23.md.
+name: agent-browser-trial
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - "00-hq/tools/agent_browser_trial.py"
+      - ".github/workflows/agent-browser-trial.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-browser-trial-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  trial:
+    runs-on: ubuntu-24.04  # same pin as quality.yml (Playwright 1.56 has no Chromium for 26.04)
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: python3 00-hq/tools/agent_browser_trial.py --self-test
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Install agent-browser 0.45.1 (pinned) and its Chrome for Testing
+        env:
+          DO_NOT_TRACK: "1"  # agent-browser 0.45.1 has no telemetry of its own (source read 23 Dec 2026)
+        run: |
+          npm i -g --no-audit --no-fund agent-browser@0.45.1
+          agent-browser install --with-deps
+          agent-browser --version
+      - name: Compare snapshots at 390 px
+        env:
+          DO_NOT_TRACK: "1"
+        run: python3 00-hq/tools/agent_browser_trial.py --md trial.md
+      - if: always()
+        run: test -f trial.md && cat trial.md >> "$GITHUB_STEP_SUMMARY" || true

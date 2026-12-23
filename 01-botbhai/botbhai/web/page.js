@@ -103,7 +103,7 @@ function loadTurnstile() {
 async function humanCheck(sitekey, text, shown) {
   const m = $("#msgs"); m.querySelectorAll(".ts").forEach((x) => x.remove());
   const box = document.createElement("div"); box.className = "ts"; m.appendChild(box); m.scrollTop = m.scrollHeight;
-  const dark = (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+  const dark = (document.documentElement.dataset.theme || (matchMedia("(prefers-color-scheme: dark) and (max-width: 0px)").matches ? "dark" : "light")) === "dark";
   try {
     (await loadTurnstile()).render(box, { sitekey, action: "booking", theme: dark ? "dark" : "light", size: "flexible",
       callback: (token) => { box.remove(); send(text, shown, token); } }); // resend the same message: the server replays the same booking

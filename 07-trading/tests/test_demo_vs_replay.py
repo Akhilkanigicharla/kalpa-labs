@@ -106,4 +106,5 @@ def test_daily_check_runs_v19_since_22_dec():
     assert D.VERSIONS["v1.8"]["start"] == pd.Timestamp("2026-12-22 10:20:00")
     assert D.VERSIONS["v1.9"]["start"] == pd.Timestamp("2026-12-22 11:52:00") and D.VERSIONS["v1.9"]["exclude"] == ("EMT M5",)
     wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "gold-demo-daily.yml").read_text()
-    assert "v17-replay-trades-2026-09-01.csv v1.9" in wf
+    assert "v17-replay-trades-2026-09-01.csv v2.0" in wf                            # A562: v2.0 on the demo since 23 Dec 13:38 server
+    assert D.VERSIONS["v2.0"]["start"] == pd.Timestamp("2026-12-23 13:38:00") and D.VERSIONS["v2.0"]["exclude"] == ("EMT M5",)

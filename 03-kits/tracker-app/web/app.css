@@ -8,16 +8,18 @@
 @font-face{font-family:"Noto Serif";src:url(fonts/noto-serif-latin-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Noto Serif Telugu";src:url(fonts/noto-serif-telugu-telugu-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Noto Serif Devanagari";src:url(fonts/noto-serif-devanagari-devanagari-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
-/* Reading set (Akhil, 5 Dec 2026: "people need to read"): Noto Sans for text, Noto Serif for headings, the same family in English,
-   Telugu and Hindi. The heaviest weight is 600; a 700 in a rule below resolves to it. */
+/* Reading set (Akhil, 5 Dec 2026: "people need to read"): Noto Sans, the same family in English, Telugu and Hindi.
+   Headings moved from Noto Serif to Noto Sans 600 in the Kalpa UI pass (23 Dec 2026), so the app matches the sans type on every
+   Kalpa page. The serif faces stay declared for old cached pages but are no longer used, so browsers don't download them.
+   The heaviest weight is 600; a 700 in a rule below resolves to it. */
 :root{--world:var(--l3);--ease:cubic-bezier(.23,1,.32,1);--tap:48px;--nav:64px;
   --f-body:"Noto Sans","Noto Sans Telugu","Noto Sans Devanagari",ui-sans-serif,system-ui,sans-serif;
-  --f-display:"Noto Serif","Noto Serif Telugu","Noto Serif Devanagari",Georgia,serif}
+  --f-display:var(--f-body)}
 *{box-sizing:border-box}
 html{scroll-padding:calc(env(safe-area-inset-top,0px) + 96px) 0 calc(var(--nav) + env(safe-area-inset-bottom,0px) + 16px);-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%;background:var(--bg);overscroll-behavior:none}
 body{margin:0;min-height:100dvh;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--f-body);-webkit-font-smoothing:antialiased;overflow-wrap:anywhere;
   padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px) + 16px)}
-h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.25;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.25;letter-spacing:-.01em;text-wrap:balance;margin:0}
 :lang(te) .small,:lang(hi) .small{font-size:15px}
 :lang(te) body,:lang(hi) body{line-height:1.65}                 /* Telugu and Hindi carry marks above and below the line */
 :lang(te) h1,:lang(te) h2,:lang(te) h3,:lang(hi) h1,:lang(hi) h2,:lang(hi) h3{line-height:1.45}

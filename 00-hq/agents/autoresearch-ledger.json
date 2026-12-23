@@ -1370,6 +1370,193 @@
     ]
    },
    "started": "2026-12-23T12:31:10Z"
+  },
+  {
+   "id": "AR020",
+   "agent": "Vigil",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always generate every required numbered item in your response, strictly matching the exact total count specified in the prompt."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "K002": [
+     0,
+     true
+    ],
+    "K239": [
+     1,
+     true
+    ],
+    "K242": [
+     1,
+     true
+    ],
+    "K247": [
+     2,
+     false
+    ],
+    "K317": [
+     3,
+     false
+    ],
+    "K320": [
+     1,
+     false
+    ],
+    "K251": [
+     1,
+     false
+    ],
+    "K252": [
+     1,
+     true
+    ],
+    "K261": [
+     0,
+     true
+    ],
+    "K264": [
+     1,
+     true
+    ],
+    "K267": [
+     1,
+     true
+    ],
+    "K245": [
+     0,
+     true
+    ],
+    "K243": [
+     0,
+     false
+    ],
+    "K244": [
+     1,
+     false
+    ],
+    "K246": [
+     3,
+     false
+    ],
+    "K253": [
+     3,
+     false
+    ],
+    "K254": [
+     1,
+     true
+    ],
+    "K255": [
+     1,
+     true
+    ],
+    "K256": [
+     3,
+     false
+    ],
+    "K257": [
+     0,
+     false
+    ],
+    "K258": [
+     1,
+     false
+    ],
+    "K259": [
+     3,
+     false
+    ],
+    "K260": [
+     3,
+     false
+    ],
+    "K304": [
+     1,
+     false
+    ],
+    "K323": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T12:52:30Z"
+  },
+  {
+   "id": "AR021",
+   "agent": "HQ",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.3333333333333333,
+    "n": 6,
+    "passes": 2
+   },
+   "snapshot": {
+    "K229": [
+     1,
+     false
+    ],
+    "K230": [
+     2,
+     false
+    ],
+    "K232": [
+     0,
+     false
+    ],
+    "K234": [
+     0,
+     true
+    ],
+    "K235": [
+     0,
+     false
+    ],
+    "K240": [
+     1,
+     false
+    ],
+    "K241": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T13:12:13Z"
+  },
+  {
+   "id": "AR022",
+   "agent": "Spardha",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.3333333333333333,
+    "n": 6,
+    "passes": 2
+   },
+   "snapshot": {
+    "R-advisory-rivals-kits-20261218": [
+     2,
+     true
+    ],
+    "R-advisory-rivals-lifeboat-20261222": [
+     2,
+     true
+    ]
+   },
+   "started": "2026-12-23T13:27:50Z"
   }
  ],
  "log": [
@@ -1575,6 +1762,33 @@
    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
    "baseline_rate": 0.3,
    "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T12:52:30Z",
+   "event": "started",
+   "id": "AR020",
+   "agent": "Vigil",
+   "line": "Always generate every required numbered item in your response, strictly matching the exact total count specified in the prompt.",
+   "baseline_rate": 0.3,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T13:12:13Z",
+   "event": "started",
+   "id": "AR021",
+   "agent": "HQ",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.333,
+   "baseline_n": 6
+  },
+  {
+   "at": "2026-12-23T13:27:50Z",
+   "event": "started",
+   "id": "AR022",
+   "agent": "Spardha",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.333,
+   "baseline_n": 6
   }
  ],
  "floor_since": {}

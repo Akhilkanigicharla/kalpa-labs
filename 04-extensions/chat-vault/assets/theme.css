@@ -9,7 +9,7 @@
   --r-s:8px; --r-m:12px; --r-l:16px;
   --shadow:0 1px 2px rgb(16 24 40 / .05),0 1px 3px rgb(16 24 40 / .06);
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme: dark) and (max-width: 0px){:root:not([data-theme="light"]){
   --bg:#0B1020; --panel:#121A2E; --fg:#E8ECF4; --muted:#9AA6BD; --rule:#25304A; --soft:#18223A;
   --accent:#7DA2FF; --accent-fg:#0B1020; --gold:#F2C94C; --ok:#4FC98A; --warn:#F2C94C; --bad:#F07A6B; --leaf:#7DA2FF;
   --shadow:0 1px 2px rgb(0 0 0 / .4)}}

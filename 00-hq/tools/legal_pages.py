@@ -222,7 +222,7 @@ def page(slug, title, desc, body):
 <meta name="description" content="{html.escape(desc)}">
 {robots}<meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark) and (max-width: 0px)">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -240,7 +240,7 @@ def page(slug, title, desc, body):
 <link rel="preload" href="/fonts/anek-latin-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/anek-latin-latin-600-normal.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="/tap.css"><script src="/tap.js" defer></script>
-<style>{css()}table{{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:16px}}
+<style>{css()}table{{width:100%;border-collapse:collapse;margin:8px 0 12px;font-size:var(--t-base,16px)}}
 th,td{{text-align:left;vertical-align:top;padding:8px 6px;border-bottom:1px solid var(--rule)}}
 th{{font-weight:600}}
 .todo{{background:color-mix(in srgb,var(--gold) 28%,transparent);color:inherit;padding:0 4px;border-radius:4px}}
@@ -250,7 +250,7 @@ html{{scroll-padding-bottom:96px}}
 .draft{{border:1px solid var(--gold);border-radius:12px;padding:12px 16px;margin:0 0 20px;background:var(--panel)}}
 @media (max-width:480px){{thead{{display:none}}tr{{display:block;border-bottom:1px solid var(--rule);padding:8px 0}}td{{display:block;border:0;padding:2px 0}}td:first-child{{font-weight:600}}}}
 </style>
-<link rel="stylesheet" href="/v2/kalpa-v2.css">
+<link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>

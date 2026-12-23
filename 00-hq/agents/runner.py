@@ -18,6 +18,8 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org
 import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
+import context_read  # noqa: E402
+from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 TASKS = os.path.join(ROOT, "00-hq/tasks")  # one queue file per world: b1.json … b8.json, hq.json
@@ -495,23 +497,8 @@ def context_limit(task):
     return min(int(task.get("context_chars", MAX_CONTEXT)), MAX_CONTEXT_CAP)
 
 
-def read_context(paths, root=ROOT, limit=MAX_CONTEXT):
-    out, used = [], 0
-    for p in paths or []:
-        rng = re.fullmatch(r"(.+)#L(\d+)-L(\d+)", p)  # "path#L120-L260": only those lines (deep parts of big files)
-        full = os.path.normpath(os.path.join(root, rng.group(1) if rng else p))
-        if not full.startswith(root + os.sep) or not os.path.isfile(full) or (rng and int(rng.group(2)) > int(rng.group(3))):
-            out.append(f"--- {p}: (not found)")
-            continue
-        text = open(full, encoding="utf-8", errors="replace").read()
-        if rng:
-            text = "\n".join(text.splitlines()[int(rng.group(2)) - 1 : int(rng.group(3))])
-        text = text[: max(0, limit - used)]
-        used += len(text)
-        out.append(f"--- {p} ---\n{text}")
-        if used >= limit:
-            break
-    return "\n".join(out)
+def read_context(paths, root=ROOT, limit=MAX_CONTEXT):  # head + tail of long files, overflow named: context_read.py
+    return context_read.read_context(paths, root, limit)
 
 
 SKILLS = os.path.join("00-hq", "agents", "skills")
@@ -562,28 +549,6 @@ def count_items(text):
     """Distinct numbered items: '1.', '2)', '**3.**', '| 4 |' at the start of a line."""
     nums = re.findall(r"^\s*(?:[-*]\s*)?(?:\*\*)?\|?\s*(\d{1,3})\s*(?:[.)|]|\*\*)", text, re.M)
     return len({int(n) for n in nums})
-
-
-SCORE_KEYS = ("accuracy", "usefulness", "complete", "rules")
-MIN_SCORE = 3
-
-
-def parse_verdict(text):
-    """Vigil answers 'SCORES accuracy=4 usefulness=3 complete=5 rules=5' then 'PASS' or 'FIX: ...' (G-Eval style rubric,
-    Liu et al. 2023). Returns (verdict starting at PASS/FIX, {score: n}). Old one-word answers still work (no scores)."""
-    text = text or ""
-    scores = {k: int(v) for k, v in re.findall(r"\b(" + "|".join(SCORE_KEYS) + r")\s*[=:]\s*([1-5])\b", text, re.I)}
-    scores = {k.lower(): v for k, v in scores.items()}
-    m = re.search(r"^\s*\**\s*(PASS\b|FIX\b)", text, re.I | re.M)
-    verdict = text[m.start(1):].strip() if m else text.strip()
-    low = [k for k in SCORE_KEYS if k in scores and scores[k] < MIN_SCORE]
-    if low and re.match(r"PASS\b", verdict, re.I):  # a PASS with a weak score is not a pass
-        verdict = "FIX:\n" + "\n".join(f"- raise {k} (scored {scores[k]} of 5)" for k in low)
-    return verdict, scores
-
-
-def vigil_ok(verdict):
-    return bool(re.match(r"\s*PASS\b", parse_verdict(verdict)[0], re.I))
 
 
 # A529 token savers (Akhil's "10 tricks" card, 22 Dec 2026: put the fixed part once, at the start): the rules, the style line and
@@ -680,31 +645,18 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
     return {"draft": draft, "model": model, "kind": kind, "role": role["id"] if role else "", "lint": lint, "verdict": verdict, "vmodel": vmodel, "repaired": repaired}
 
 
-def draft_rank(result, scores):
-    """A failed draft's rank: code-check failures rank below any judged draft (fewer flags = better); judged drafts by the sum
-    of their four judge scores."""
-    if result.get("vmodel") in ("facts_check", "runner", "gate"):
-        return -len(result.get("lint") or [1])
-    return sum(scores.values()) if scores else 0
-
-
-def same_fix(old, new):
-    """The first fix bullet, normalised. Same bullet twice = the brief or the repo facts are missing, not the writing (MAST,
-    Cemri et al. 2025: a third retry on an unchanged gap wastes calls)."""
-    first = lambda t: re.sub(r"[^a-z0-9 ]", "", (re.findall(r"^\s*[-*]\s*(.+)$", t or "", re.M) or [""])[0].lower()).strip()
-    return bool(old) and bool(first(old)) and first(old) == first(new)
-
-
 def apply(task, result, root=ROOT):
     task["updated"] = now()
     if result is None:
         task["last_error"] = "no model answered"
         return "skipped"
-    if not result["verdict"]:  # unchecked drafts never reach review; retry next run, no try used
-        task["last_error"] = "vigil unavailable"
-        return task["status"]
-    task.pop("last_error", None)
     verdict, scores = parse_verdict(result["verdict"])
+    if not verdict and (not result["verdict"] or task.get("judge_misses", 0) < JUDGE_MISSES):  # a judge failure is not a
+        task["judge_misses"] = task.get("judge_misses", 0) + bool(result["verdict"])  # rejection (verdict.py); no try used
+        task["last_error"] = "vigil answer unreadable" if result["verdict"] else "vigil unavailable"
+        return task["status"]
+    verdict = verdict or f"FIX:\n- {result['verdict'].strip()[:600]}"
+    task.pop("last_error", None); task.pop("judge_misses", None)
     task.update(kind=result.get("kind", task.get("kind", "")), model=result["model"], vmodel=result.get("vmodel") or "")
     if result.get("role"):
         task["role"] = result["role"]

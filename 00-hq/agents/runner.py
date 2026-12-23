@@ -18,6 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org
 import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
+import context_read  # noqa: E402
 from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -496,23 +497,8 @@ def context_limit(task):
     return min(int(task.get("context_chars", MAX_CONTEXT)), MAX_CONTEXT_CAP)
 
 
-def read_context(paths, root=ROOT, limit=MAX_CONTEXT):
-    out, used = [], 0
-    for p in paths or []:
-        rng = re.fullmatch(r"(.+)#L(\d+)-L(\d+)", p)  # "path#L120-L260": only those lines (deep parts of big files)
-        full = os.path.normpath(os.path.join(root, rng.group(1) if rng else p))
-        if not full.startswith(root + os.sep) or not os.path.isfile(full) or (rng and int(rng.group(2)) > int(rng.group(3))):
-            out.append(f"--- {p}: (not found)")
-            continue
-        text = open(full, encoding="utf-8", errors="replace").read()
-        if rng:
-            text = "\n".join(text.splitlines()[int(rng.group(2)) - 1 : int(rng.group(3))])
-        text = text[: max(0, limit - used)]
-        used += len(text)
-        out.append(f"--- {p} ---\n{text}")
-        if used >= limit:
-            break
-    return "\n".join(out)
+def read_context(paths, root=ROOT, limit=MAX_CONTEXT):  # head + tail of long files, overflow named: context_read.py
+    return context_read.read_context(paths, root, limit)
 
 
 SKILLS = os.path.join("00-hq", "agents", "skills")

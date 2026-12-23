@@ -8,7 +8,7 @@
   "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/agents/runner.py": {
-  "lines": 766,
+  "lines": 752,
   "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/agents/test_runner.py": {

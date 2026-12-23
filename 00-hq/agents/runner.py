@@ -144,6 +144,13 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     "mkt_check": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 15), (GQ, GQ_URL, "openai/gpt-oss-120b"),
                   (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
 }
+# A530 bake-off, 23 Dec 2026 (agent-eval run 51229543144, jury of other model families, 1 real task per kind): Gemma 4 31B on the
+# Gemini key scored 4.0-5.0 and writes first for these kinds; the old first choice scored lower (code 3.0) or was out of its free
+# quota at 8 AM IST (Groq 100 a day per model, OpenRouter 50 a day in total). It has the largest free daily allowance we have.
+GEMMA_FIRST = {"code", "mkt_outreach", "mkt_plan", "mkt_research"}
+for _k in GEMMA_FIRST:
+    _g = next(m for m in ROUTES[_k] if m[0] == GM and m[2] == "gemma-4-31b-it")
+    ROUTES[_k] = [_g] + [m for m in ROUTES[_k] if m is not _g]
 # A491: what the judge must hold each team to (rubric added to Vigil's prompt for that kind).
 JUDGE_NOTES = {
     "legal": ("\nLEGAL REVIEW RUBRIC: every finding quotes words that are in the reviewed file (or says MISSING), names a check "

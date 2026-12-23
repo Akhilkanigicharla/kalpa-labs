@@ -29,7 +29,9 @@ class Routing(unittest.TestCase):
                 if m[0] == R.OR:
                     self.assertTrue(m[2].endswith(":free"), m[2])  # OpenRouter only on free ids
         self.assertNotIn(R.GQ, {m[0] for m in R.ROUTES["long"]})  # Groq free 8k tokens/min can't take long context
-        self.assertEqual(R.ROUTES["code"][0][0], R.OR)  # OpenRouter first where it has the best free model
+        # A530 bake-off: Gemma 4 31B (Google, free) writes first where it scored best; OpenRouter's Nemotron stays second for code
+        self.assertEqual(R.ROUTES["code"][0][2], "gemma-4-31b-it")
+        self.assertEqual(R.ROUTES["code"][1][0], R.OR)
 
     def test_judge_from_another_family(self):
         self.assertEqual(R.family("openai/gpt-oss-120b"), "openai")

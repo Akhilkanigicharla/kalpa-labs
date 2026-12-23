@@ -3265,6 +3265,51 @@
     ]
    },
    "started": "2026-12-23T18:23:53Z"
+  },
+  {
+   "id": "AR035",
+   "agent": "Janata",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Only include facts from the repo; if no source, tag as UNVERIFIED; do not add placeholders or price language; all statements must cite a repo file."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-audience": [
+     1,
+     true
+    ],
+    "M-b3-tracker-2026w51-audience-r1-old": [
+     3,
+     false
+    ],
+    "M-b3-tracker-2026w51-audience": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-audience": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-audience": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-audience": [
+     1,
+     true
+    ],
+    "M-tips-b8-2026w52-audience": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T18:55:53Z"
   }
  ],
  "log": [
@@ -3603,6 +3648,15 @@
    "id": "AR034",
    "agent": "Forge",
    "line": "If evidence is incomplete or not present, label status as UNVERIFIED, not Missing, and document the uncertainty.",
+   "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T18:55:53Z",
+   "event": "started",
+   "id": "AR035",
+   "agent": "Janata",
+   "line": "Only include facts from the repo; if no source, tag as UNVERIFIED; do not add placeholders or price language; all statements must cite a repo file.",
    "baseline_rate": 0.6,
    "baseline_n": 10
   }

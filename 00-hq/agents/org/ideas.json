@@ -919,6 +919,22 @@
    "rice": 0.0,
    "id": "IDEA0057",
    "at": "2026-12-23T18:24:24Z"
+  },
+  {
+   "title": "Launch 'Reliability-as-a-Service' API for Task Validation",
+   "kind": "api",
+   "why": "Given the mixed results (3.0-3.5 stars) and the fact that Kalpa sells APIs and small apps, packaging the internal logic that detects and fixes low-quality task outputs into a sellable API allows other developers to validate their own AI agent outputs. This turns a current internal weakness (inconsistent quality) into a monetizable product feature, aligning with the goal of earning more money through a sellable API.",
+   "by": "exec-gatekeeper",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0058",
+   "at": "2026-12-23T18:56:26Z"
   }
  ]
 }

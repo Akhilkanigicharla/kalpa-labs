@@ -691,6 +691,38 @@
    "rice": 0.0,
    "id": "IDEA0043",
    "at": "2026-12-23T15:03:42Z"
+  },
+  {
+   "title": "Task Quality Metrics API",
+   "kind": "api",
+   "why": "Current internal reports show low ratios of good tasks (e.g., CEO orchestrator 3/7 good, Chief of staff 2/7 good). An API that aggregates task completion, quality scores, and star ratings will give teams real‑time visibility, enable data‑driven improvements, and can be offered to clients as a reliability service.",
+   "by": "exec-gatekeeper",
+   "reach": 250.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0044",
+   "at": "2026-12-23T15:42:36Z"
+  },
+  {
+   "title": "Executive Task Dashboard Browser Extension",
+   "kind": "extension",
+   "why": "Executives (CEO, Chief of staff, Technical program manager) have modest star ratings (3.0‑3.5) and few good tasks, indicating a need for a professional, at‑a‑glance view of performance. A lightweight Chrome/Edge extension displaying live task stats, alerts for overdue items, and quality trends will boost perceived professionalism and reduce lost productivity.",
+   "by": "exec-gatekeeper",
+   "reach": 120.0,
+   "impact": 1.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0045",
+   "at": "2026-12-23T15:42:36Z"
   }
  ]
 }

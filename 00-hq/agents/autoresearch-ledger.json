@@ -2049,6 +2049,87 @@
     ]
    },
    "started": "2026-12-23T15:03:40Z"
+  },
+  {
+   "id": "AR027",
+   "agent": "Mantri",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never write division by zero in mathematical expressions; instead, explicitly state that division by zero is undefined or handle it as an error case."
+   },
+   "baseline": {
+    "rate": 0.4,
+    "n": 10,
+    "passes": 4
+   },
+   "snapshot": {
+    "D-C132": [
+     1,
+     true
+    ],
+    "D-C128": [
+     1,
+     true
+    ],
+    "D-C126": [
+     2,
+     true
+    ],
+    "D-C125": [
+     1,
+     true
+    ],
+    "D-C123": [
+     1,
+     true
+    ],
+    "D-C122": [
+     2,
+     true
+    ],
+    "D-C121": [
+     0,
+     true
+    ],
+    "D-C120": [
+     0,
+     true
+    ],
+    "D-C116": [
+     0,
+     true
+    ],
+    "D-C114": [
+     0,
+     true
+    ],
+    "D-C105": [
+     2,
+     true
+    ],
+    "D-C104": [
+     0,
+     true
+    ],
+    "D-C98": [
+     0,
+     true
+    ],
+    "D-C96": [
+     2,
+     true
+    ],
+    "D-C90": [
+     0,
+     true
+    ],
+    "D-C89": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T15:41:31Z"
   }
  ],
  "log": [
@@ -2316,6 +2397,15 @@
    "agent": "Sutra",
    "line": "Mark all unverified claims, dates, and superlatives not explicitly found in the repo files as UNVERIFIED, and never leak internal prompt labels or refuse valid tasks.",
    "baseline_rate": 0.3,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T15:41:31Z",
+   "event": "started",
+   "id": "AR027",
+   "agent": "Mantri",
+   "line": "Never write division by zero in mathematical expressions; instead, explicitly state that division by zero is undefined or handle it as an error case.",
+   "baseline_rate": 0.4,
    "baseline_n": 10
   }
  ],

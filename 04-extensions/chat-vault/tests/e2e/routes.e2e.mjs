@@ -165,6 +165,14 @@ try {
 	await tab.close();
 	await pg.waitForTimeout(800);
 
+	// The person installs the extension and says yes once on its welcome screen.
+	const errors = [];
+	pg.on("pageerror", (e) => errors.push(String(e?.message ?? e)));
+	await pg.goto(V("#welcome"));
+	await pg.getByLabel(/I understand/).check();
+	await pg.getByRole("button", { name: "Start my vault" }).click();
+	await pg.waitForURL(/#search/);
+
 	// ---- route 1: browser history
 	await pg.goto(V("#import"));
 	await pg.waitForSelector("#historyFind");
@@ -394,12 +402,21 @@ try {
 		`${all.length} chats left`,
 	);
 	check(
+		"No page errors in the vault",
+		errors.length === 0,
+		errors.slice(0, 2).join(" | "),
+	);
+	check(
 		"No network requests from the extension during all of the above",
 		outside.length === 0,
 		outside.slice(0, 3).join(" ") || "0 requests",
 	);
 } catch (e) {
-	check("routes run finished", false, String(e?.message ?? e).slice(0, 200));
+	check("routes run finished", false, String(e?.message ?? e).slice(0, 300));
+	for (const [i, p] of ctx.pages().entries())
+		await p
+			.screenshot({ path: path.join(shots, `29-routes-failed-${i}.png`) })
+			.catch(() => {});
 } finally {
 	fs.writeFileSync(
 		path.join(outDir, "routes-report.json"),

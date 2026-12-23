@@ -106,9 +106,25 @@ and make $50 to $611 more over ten years, while shuffled-label twins look just l
 on the seed (seed 0 was the best of four), and in the last 12 months every version of the gate made $345 to $641 less
 than v1.9. Green days do not change (about 38%). So the gate is a modest risk trim, not a money machine.
 
-### 4c. Forecast benchmark (forecast_bench.py)
+### 4c. Forecast benchmark (forecast_bench.py, run 51280320927)
 
-(filled in when its run finishes)
+Hourly gold, 1 Nov 2025 to 11 Dec 2026, 1,634 forecast points (every 4 hours, 512-hour context), $0.40 an ounce round
+trip. A model passes only if its direction hit rate's 95% lower bound is above 50%, its error is below "no change", and
+it makes money after costs.
+
+| Model | 1 h hit (low 95%) | 4 h hit | 24 h hit | Error vs no change (24 h) | Best $/oz after costs |
+|---|---|---|---|---|---|
+| LSTM (small) | 52.7% (50.3%) | 49.6% | 50.1% | 1.001 | -$0.13 |
+| Kronos-small (every 8th hour) | 52.5% (49.1%) | 49.6% | 50.3% | 1.960 | +$0.12 (1 h) |
+| TimesFM 2.5 200M | 49.9% | 50.7% | 49.6% | 1.037 | +$0.40 (4 h) |
+| Chronos-Bolt-small | 50.4% | 50.7% | 49.6% | 1.071 | -$0.63 |
+| Chronos-2 | 49.0% | 48.6% | 45.8% | 1.053 | -$0.71 |
+| LightGBM (monthly walk-forward) | 47.6% | 49.8% | 50.7% | 1.018 | -$0.08 |
+| Momentum / always up | 49.4-50.1% | | | 1.000 | negative |
+
+None passes. The LSTM's 1-hour hit rate is the only one whose lower bound clears 50%, but it loses after costs and its
+error equals "no change". So no free model forecasts gold's direction well enough to trade on its own; the forecast is
+used only as a filter on v1.9's own trades (A557 g, A561 desk rule), where it passed the walk-forward test.
 
 ## 5. Decision and what it means for "profit every day"
 

@@ -20,12 +20,12 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/brain/brain.py": {
-  "lines": 1136,
-  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+  "lines": 1151,
+  "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/brain/test_brain.py": {
-  "lines": 478,
-  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+  "lines": 497,
+  "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/launch/check.py": {
   "lines": 315,

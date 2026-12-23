@@ -3,7 +3,7 @@ import * as db from "../../lib/db";
 import { openChat } from "../../lib/lock";
 import { openKeys } from "./locks";
 import type { Chat, Folder } from "../../lib/model";
-import { proState } from "../../lib/pro";
+import { PAYMENTS_ON, proState } from "../../lib/pro";
 import { VaultIndex } from "../../lib/search";
 import { getSettings, type Settings, setSettings } from "../../lib/settings";
 
@@ -12,7 +12,10 @@ export let index = new VaultIndex();
 export let chats: Chat[] = [];
 export let folders: Folder[] = [];
 export let ready = false;
-export const isPro = () => proState(settings?.pro).pro;
+/** Every feature is unlocked while payments are off (early access). With payments on, a confirmed pass unlocks them. */
+export const isPro = () => !PAYMENTS_ON || proState(settings?.pro).pro;
+/** True while nothing can be bought: no Pro walls, no price page in the side bar. */
+export const allFree = !PAYMENTS_ON;
 
 const after: Array<() => void> = [];
 /** Called after every reload (the side bar redraws its folders). */
@@ -24,6 +27,23 @@ export async function reload() {
   if (openKeys.size) chats = await Promise.all(chats.map((c) => { const k = c.sealed && c.folderId ? openKeys.get(c.folderId) : undefined; return k ? openChat(c, k).catch(() => c) : c; }));
   index = new VaultIndex(chats);
   ready = true;
+  for (const fn of after) fn();
+}
+const order = (a: Chat, b: Chat) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt;   // as db.allChats
+/** Refreshes only the chats that changed (a save in another tab, the side panel or auto-save), and their search entries. */
+export async function refreshChats(ids: string[]) {
+  if (!ready) return reload();
+  const next = [...chats];
+  for (const id of ids) {
+    let c = await db.getChat(id);
+    const k = c?.sealed && c.folderId ? openKeys.get(c.folderId) : undefined;
+    if (c && k) c = await openChat(c, k).catch(() => c);
+    const at = next.findIndex((x) => x.id === id);
+    if (!c) { if (at >= 0) next.splice(at, 1); index.remove(id); continue; }
+    if (at >= 0) next[at] = c; else next.push(c);
+    index.add(c);
+  }
+  chats = next.sort(order);   // a new array, so caches keyed on the list (related chats) refresh
   for (const fn of after) fn();
 }
 export async function loadSettings() { settings = await getSettings(); return settings; }

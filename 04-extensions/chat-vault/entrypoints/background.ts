@@ -2,6 +2,7 @@
 // runs the keyboard shortcut and tidies the trash. It has no network code at all (Pro checks run in the vault page).
 import { cleanParts } from "../lib/parts";
 import { type Access, accessOf, diffAccess, MANIFEST_KEY, UPDATE_KEY, type UpdateNote } from "../lib/trust";
+import { changeNote } from "../lib/changes";
 import { emptyOldTrash, kvSet, saveChat, saveLinks } from "../lib/db";
 import { chatFromVisit, findInHistory } from "../lib/history";
 import { SITE_IDS, type SiteId } from "../lib/model";
@@ -18,8 +19,15 @@ const okChat = (c: unknown): c is Extracted => {
 export default defineBackground(() => {
   // "Find chats I've opened" (lib/history.ts), only once the person has allowed reading history: keep each AI chat page
   // they open as a link, and look through history again when Chrome starts, so nothing is lost when Chrome forgets a visit.
-  const scan = async () => { if (!browser.history) return; await saveLinks(await findInHistory(browser.history as never)); await kvSet("history.scannedAt", Date.now()); };
-  browser.history?.onVisited.addListener((v) => { const f = chatFromVisit(v); if (f) void saveLinks([f]).catch(() => {}); });
+  // after every write, one small note tells open vault pages which chats to refresh (lib/changes.ts)
+  const tell = (ids: string[]) => browser.storage.local.set(changeNote(ids)).catch(() => {});
+  const scan = async () => {
+    if (!browser.history) return;
+    const found = await findInHistory(browser.history as never);
+    const r = await saveLinks(found); await kvSet("history.scannedAt", Date.now());
+    if (r.added) void tell(found.map((f) => `${f.site}:${f.siteChatId}`));
+  };
+  browser.history?.onVisited.addListener((v) => { const f = chatFromVisit(v); if (f) void saveLinks([f]).then(() => tell([`${f.site}:${f.siteChatId}`])).catch(() => {}); });
   browser.runtime.onStartup.addListener(() => { void scan().catch(() => {}); });
   browser.sidePanel?.setPanelBehavior?.({ openPanelOnActionClick: true }).catch(() => {});
 
@@ -46,6 +54,7 @@ export default defineBackground(() => {
     m.chat.messages = m.chat.messages.map((x) => { const parts = cleanParts((x as { parts?: unknown }).parts); const { parts: _drop, ...rest } = x as typeof x & { parts?: unknown }; return parts ? { ...rest, parts } : rest; });
     saveChat(m.chat, "page").then((r) => {
       reply({ ok: true, added: r.added, total: r.chat.messages.length, created: r.created });
+      void tell([r.chat.id]);
       if (sender.tab?.id !== undefined) {
         void browser.action.setBadgeBackgroundColor({ color: "#1E4FD8", tabId: sender.tab.id });
         void browser.action.setBadgeText({ text: "✓", tabId: sender.tab.id });

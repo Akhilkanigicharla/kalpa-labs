@@ -55,9 +55,9 @@ try {
 		"save before consent stored nothing",
 	);
 	await first.close();
-	await pg.getByLabel(/I understand/).check();
+	await pg.getByLabel(/Save the chats I choose/).check();
 	await pg.getByRole("button", { name: "Start my vault" }).click();
-	await pg.waitForURL(/#search/);
+	await pg.waitForURL(/#import/);
 
 	// Claim: "Save chats from ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Copilot" + "in one click" + "doesn't change your chats"
 	for (const s of SITES) {
@@ -226,11 +226,17 @@ try {
 	await pg.waitForSelector("h1[contenteditable]");
 	const [md] = await Promise.all([
 		pg.waitForEvent("download"),
-		pg.getByRole("button", { name: "Markdown" }).click(),
+		pg
+			.getByRole("button", { name: "More", exact: true })
+			.click()
+			.then(() => pg.getByRole("menuitem", { name: "Download as Markdown" }).click()),
 	]);
 	const [js] = await Promise.all([
 		pg.waitForEvent("download"),
-		pg.getByRole("button", { name: "JSON" }).click(),
+		pg
+			.getByRole("button", { name: "More", exact: true })
+			.click()
+			.then(() => pg.getByRole("menuitem", { name: "Download as JSON" }).click()),
 	]);
 	const mdText = fs.readFileSync(await md.path(), "utf8");
 	const jsText = fs.readFileSync(await js.path(), "utf8");
@@ -250,7 +256,10 @@ try {
 	);
 	const [pop] = await Promise.all([
 		ctx.waitForEvent("page"),
-		pg.getByRole("button", { name: "Print or PDF" }).click(),
+		pg
+			.getByRole("button", { name: "More", exact: true })
+			.click()
+			.then(() => pg.getByRole("menuitem", { name: "Print or save as PDF" }).click()),
 	]);
 	await pop.waitForLoadState();
 	check(

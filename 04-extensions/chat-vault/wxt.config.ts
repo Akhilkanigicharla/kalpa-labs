@@ -19,10 +19,11 @@ export default defineConfig({
     // E2E_HISTORY=1 only for the end-to-end test build: a test cannot press Chrome's "Allow" box for an optional permission.
     permissions: ["storage", "unlimitedStorage", "sidePanel", ...(process.env.E2E_HISTORY ? (["history"] as const) : [])],
     host_permissions: HOSTS.map((h) => `https://${h}/*`),
-    // identity: only for the Google Drive backup. history: only for "Find chats I've opened" (titles and links of AI chat
-    // pages in this browser's own history; no page is read). Both are asked when the person presses the button for them.
-    optional_permissions: ["identity", ...(process.env.E2E_HISTORY ? [] : (["history"] as const))],
-    optional_host_permissions: ["https://kalpalabs.dpdns.org/*", "https://www.googleapis.com/*", "https://huggingface.co/*", "https://*.hf.co/*"],
+    // history: only for "Find chats I've opened" (titles and links of AI chat pages in this browser's own history; no page
+    // is read), asked when the person presses the button for it. The Google Drive backup (identity + googleapis) is hidden
+    // until it has a Google client ID, so it asks for nothing: the Privacy screen lists exactly what is declared here.
+    optional_permissions: [...(process.env.E2E_HISTORY ? [] : (["history"] as const))],
+    optional_host_permissions: ["https://kalpalabs.dpdns.org/*", "https://huggingface.co/*", "https://*.hf.co/*"],
     side_panel: { default_path: "sidepanel.html" },
     action: { default_title: BRAND.name },
     commands: {
@@ -30,7 +31,7 @@ export default defineConfig({
     },
     // Only our own scripts; network only to our licence check (used only after the person allows it).
     content_security_policy: {
-      extension_pages: "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://kalpalabs.dpdns.org https://www.googleapis.com https://huggingface.co https://*.hf.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+      extension_pages: "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; img-src 'self' data:; connect-src 'self' https://kalpalabs.dpdns.org https://huggingface.co https://*.hf.co; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
     },
   },
 });

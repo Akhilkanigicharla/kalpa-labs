@@ -1,4 +1,4 @@
-/* SearchMyAIChats screens. Kalpa design system: tokens.css (Kalpavruksha greens, bark, gold), Rozha One + Anek Latin. */
+/* SearchMyAIChats screens: white and calm blue (theme.css), Inter. Polish, menus, toasts and press feedback: look.css. */
 @import "./tokens.css";
 @import "./theme.css";
 *{box-sizing:border-box}
@@ -10,7 +10,7 @@ h1{font-size:28px}h2{font-size:22px}h3{font-size:18px}
 p{margin:0 0 12px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:8px;top:8px;transform:translateY(-200%)}.skip:focus{transform:none;z-index:10;background:var(--panel);padding:8px 12px;border-radius:var(--r-s)}
-:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+:focus-visible{outline:2.5px solid var(--accent);outline-offset:2px;border-radius:6px}
 kbd{font:12px var(--f-mono);border:1px solid var(--rule);border-bottom-width:2px;border-radius:6px;padding:1px 6px;background:var(--panel);color:var(--muted)}
 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
@@ -90,25 +90,24 @@ label.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accen
 .list li:first-child{border-top:0}
 .list li a{color:var(--fg);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
 .list li a:hover{color:var(--accent)}
-.bulk{position:sticky;top:76px;z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;margin:0 0 10px;border-radius:var(--r-m);background:var(--hero);color:var(--hero-fg)}
-.bulk .btn{background:transparent;color:var(--hero-fg);border-color:var(--hero-mute)}
+.bulk{position:sticky;top:76px;z-index:3;display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:8px 12px;margin:0 0 10px;border-radius:var(--r-m);background:color-mix(in srgb,var(--accent) 8%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 30%,var(--rule));color:var(--fg)}
 
 /* chat reader */
 .msg{border-radius:var(--r-m);padding:12px 16px;margin:10px 0;overflow-wrap:anywhere}
 .msg.user{background:var(--soft)}
 .msg.assistant{background:var(--panel);border:1px solid var(--rule)}
 .msg header{display:flex;justify-content:space-between;align-items:center;font:600 13px var(--f-body);color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
-.msg pre{position:relative;background:var(--hero);color:var(--hero-fg);padding:12px;border-radius:var(--r-s);overflow:auto;font:14px/1.5 var(--f-mono)}
+.msg pre{position:relative;background:var(--soft);color:var(--fg);border:1px solid var(--rule);padding:12px;border-radius:var(--r-s);overflow:auto;font:14px/1.5 var(--f-mono)}
 .msg code{font-family:var(--f-mono);font-size:.92em}
 .msg :not(pre)>code{background:var(--soft);padding:1px 5px;border-radius:4px}
 .msg.user :not(pre)>code{background:var(--panel)}
-.copy{position:absolute;top:6px;right:6px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--hero-mute);background:transparent;color:var(--hero-fg);font:600 12px var(--f-body);cursor:pointer}
+.copy{position:absolute;top:6px;right:6px;min-height:32px;padding:0 10px;border-radius:999px;border:1px solid var(--rule);background:var(--panel);color:var(--fg);font:600 12px var(--f-body);cursor:pointer}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tag{font-size:13px;padding:2px 10px;border-radius:999px;border:1px solid var(--rule);background:var(--panel)}
 .tag.suggest{border-style:dashed;cursor:pointer;color:var(--muted)}
 
 /* snippets */
-.snip pre{background:var(--hero);color:var(--hero-fg);padding:12px;border-radius:var(--r-s);overflow:auto;max-height:260px;font:13px/1.5 var(--f-mono);margin:8px 0 0}
+.snip pre{background:var(--soft);color:var(--fg);border:1px solid var(--rule);padding:12px;border-radius:var(--r-s);overflow:auto;max-height:260px;font:13px/1.5 var(--f-mono);margin:8px 0 0}
 
 /* states */
 .empty{text-align:center;padding:40px 16px}
@@ -116,7 +115,7 @@ label.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accen
 .skel{height:92px;border-radius:var(--r-m);background:linear-gradient(90deg,var(--soft),var(--panel),var(--soft));background-size:200% 100%;animation:sh 1.2s linear infinite}
 @keyframes sh{to{background-position:-200% 0}}
 .lock{display:inline-flex;align-items:center;gap:4px;font:600 11px var(--f-body);text-transform:uppercase;letter-spacing:.06em;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--madder)}
-.notice{border:1px solid color-mix(in srgb,var(--gold) 55%,var(--rule));border-radius:var(--r-m);background:color-mix(in srgb,var(--gold) 10%,var(--panel));padding:12px 14px;border-radius:var(--r-s)}
+.notice{border:1px solid color-mix(in srgb,var(--accent) 28%,var(--rule));border-radius:var(--r-m);background:color-mix(in srgb,var(--accent) 6%,var(--panel));padding:12px 14px;border-radius:var(--r-s)}
 .offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .offer .price{font:30px var(--f-display)}
 .hero{background:var(--hero);color:var(--hero-fg);border-radius:var(--r-l);padding:24px}
@@ -126,10 +125,8 @@ label.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accen
 .ticks{list-style:none;padding:0;margin:0 0 12px}.ticks li{padding-left:28px;position:relative;margin:6px 0}.ticks li::before{content:"✓";position:absolute;left:4px;color:var(--leaf);font-weight:700}
 
 /* toasts with Undo */
-.toast-host{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:20;display:grid;gap:8px;width:min(520px,calc(100vw - 24px))}
-.toast{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 14px;border-radius:var(--r-m);background:var(--hero);color:var(--hero-fg);box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
-.toast.bad{background:#7A2E22}
-.toast button{min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--hero-mute);background:transparent;color:var(--hero-fg);font:600 14px var(--f-body);cursor:pointer}
+/* toasts: bottom-right corner, away from the page's own buttons (look.css styles them) */
+.toast-host{position:fixed;right:20px;bottom:20px;z-index:20;display:grid;gap:8px;width:min(380px,calc(100vw - 24px));pointer-events:none}
 dialog{border:1px solid var(--rule);border-radius:var(--r-l);background:var(--panel);color:var(--fg);padding:20px;max-width:min(520px,92vw)}
 dialog::backdrop{background:rgba(0,0,0,.35)}
 .keys{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:12px 0 16px}.keys dd{margin:0}
@@ -145,15 +142,15 @@ dialog::backdrop{background:rgba(0,0,0,.35)}
   .side{position:fixed;inset:auto 0 0 0;top:auto;height:auto;z-index:6;flex-direction:row;justify-content:space-around;gap:0;padding:4px 4px calc(4px + env(safe-area-inset-bottom));background:var(--panel);border-right:0;border-top:1px solid var(--rule);overflow-x:auto}
   .side a{flex-direction:column;gap:2px;min-height:52px;min-width:44px;flex:1;padding:4px 1px;font-size:10.5px}
   .folders,.side-extra{display:none}
-  .side a:not([data-nav=search]):not([data-nav=chats]):not([data-nav=starred]):not([data-nav=prompts]){display:none}
+  .side a:not([data-nav=search]):not([data-nav=chats]):not([data-nav=import]){display:none}
   .more-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;flex:1;min-height:52px;min-width:44px;padding:4px 1px;border:0;border-radius:var(--r-s);background:transparent;color:var(--fg);font:10.5px var(--f-body);cursor:pointer}
-  .more-btn[aria-expanded=true],.side:has(a[aria-current=page]:not([data-nav=search]):not([data-nav=chats]):not([data-nav=starred]):not([data-nav=prompts])) .more-btn{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
+  .more-btn[aria-expanded=true],.side:has(a[aria-current=page]:not([data-nav=search]):not([data-nav=chats]):not([data-nav=import])) .more-btn{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent);font-weight:600}
   .more-btn svg{fill:currentColor;stroke:none}
   .side.open{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:12px 8px calc(8px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.18);max-height:75vh;overflow:auto}
-  .side.open a{display:flex!important}
+  .side.open a:not([hidden]){display:flex!important}
   .side.open .more-btn{order:99}
   main{padding:16px 14px 100px}
-  .toast-host{bottom:84px}
+  .toast-host{right:12px;left:12px;width:auto;bottom:84px}
   .list li{grid-template-columns:auto 1fr;}
   .list li .when{grid-column:2}
 }

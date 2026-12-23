@@ -5,7 +5,8 @@ import { kvGet, kvSet } from "../../../lib/db";
 import { chatToMarkdown, safeName } from "../../../lib/export";
 import { netLog } from "../../../lib/net";
 import { maskChat, maskSummary } from "../../../lib/pii";
-import { accessOf, explain, UPDATE_KEY, type UpdateNote } from "../../../lib/trust";
+import { explain, UPDATE_KEY, type UpdateNote } from "../../../lib/trust";
+import { accessPanel } from "../views/access";
 import { folders } from "../state";
 import { download, h, main, put, toast } from "../ui";
 import { chatActions, msgExtras, nav, onBoot, routes, settingsSections } from "../hooks";
@@ -14,15 +15,14 @@ const SHIELD = '<path d="M12 3 4 6v6c0 4.4 3.4 8.3 8 9 4.6-.7 8-4.6 8-9V6z"/><pa
 const kb = (n: number) => (n < 1024 ? `${n} bytes` : `${(n / 1024).toFixed(1)} KB`);
 const maskOn = async () => (await kvGet<{ mask?: boolean }>("trust.settings"))?.mask === true;
 
-nav.push({ id: "trust", label: "Privacy proof", icon: SHIELD });
+nav.push({ id: "trust", label: "Privacy", icon: SHIELD });
 
 routes.trust = async () => {
   const log = await netLog();
   const out = log.reduce((n, e) => n + e.bytesOut, 0);
-  const a = accessOf(browser.runtime.getManifest() as never);
   const note = (await browser.storage.local.get(UPDATE_KEY))[UPDATE_KEY] as UpdateNote | undefined;
   put(
-    h("h1", {}, "Privacy proof"),
+    h("h1", {}, "Privacy"),
     h("p", { class: "muted" }, `What ${BRAND.name} can see, and everything it has sent anywhere. Checked live, on this computer.`),
     h("section", { class: "card trust-meter", "aria-live": "polite" },
       h("div", { class: "trust-big" }, h("span", { class: "trust-zero" }, "0"), h("span", {}, "bytes of your chats sent anywhere")),
@@ -32,17 +32,14 @@ routes.trust = async () => {
     log.length ? h("section", { class: "card" }, h("h2", {}, "Every request, newest first"),
       h("ul", { class: "trust-log" }, ...log.slice(0, 50).map((e) => h("li", {},
         h("strong", {}, e.purpose), h("span", { class: "muted small" }, ` ${e.host} · ${kb(e.bytesOut)} · ${new Date(e.at).toLocaleString()}${e.ok ? "" : " · failed"}`))))) : null,
-    h("section", { class: "card" }, h("h2", {}, "What it may access"),
-      h("ul", {}, ...a.permissions.map((p) => h("li", {}, explain(p))), ...a.hosts.map((p) => h("li", {}, explain(p)))),
-      a.optional.length ? h("p", { class: "small muted" }, `Only if you switch on a feature that needs it: ${a.optional.map(explain).join("; ")}.`) : null,
-      h("p", { class: "small muted" }, "It can't see your other tabs, your history or any other website.")),
+    await accessPanel("access"),
     note ? h("section", { class: "card" }, h("h2", {}, `Last update: version ${note.version}`), updateText(note)) : null,
     h("section", { class: "card" }, h("h2", {}, "Our promises"),
       h("ul", { class: "trust-promises" },
-        h("li", {}, "Your chats stay on this computer. We never see them."),
+        h("li", {}, "Your chats stay in this browser. Kalpa Labs never receives them."),
         h("li", {}, "No ads, no pop-ups or review requests on the AI sites."),
         h("li", {}, "No selling or sharing data, no analytics, no trackers."),
-        h("li", {}, "No code downloaded from the internet; it works offline."),
+        h("li", {}, "No code is downloaded from the internet. Meaning search, if you turn it on, downloads a language-model file once: data, not code."),
         h("li", {}, "If an update ever needs new access, this page tells you first."))),
     h("p", { class: "small muted" }, "Check it yourself: open chrome://extensions, turn on Developer mode, click \u201cInspect views\u201d under this extension and watch the Network tab."),
   );
@@ -59,7 +56,7 @@ onBoot.push(async () => {
   const n = (await browser.storage.local.get(UPDATE_KEY))[UPDATE_KEY] as UpdateNote | undefined;
   if (!n || n.seen) return;
   const close = h("button", { class: "btn small", type: "button" }, "Got it");
-  const bar = h("aside", { class: "trust-update card", role: "status" }, h("strong", {}, `Updated to version ${n.version}. `), updateText(n), h("div", { class: "row" }, h("a", { class: "btn small", href: "#trust" }, "Privacy proof"), close));
+  const bar = h("aside", { class: "trust-update card", role: "status" }, h("strong", {}, `Updated to version ${n.version}. `), updateText(n), h("div", { class: "row" }, h("a", { class: "btn small", href: "#trust" }, "See what changed"), close));
   close.addEventListener("click", async () => { bar.remove(); await browser.storage.local.set({ [UPDATE_KEY]: { ...n, seen: true } }); });
   main.before(bar);
 });

@@ -30,28 +30,15 @@ function carryDialog(c: Chat) {
 }
 
 // ---------- feature 15: flashcards from saved answers (10 free; unlimited and export on Pro)
-import { allCards, dueCards, FREE_CARDS, makeCard, putCard, removeCard, review, toAnkiCsv, toCsv } from "../../../lib/cards";
+import { allCards, dueCards, FREE_CARDS, putCard, review, toAnkiCsv, toCsv } from "../../../lib/cards";
 import type { Card } from "../../../lib/model";
-import { msgExtras, nav, routes } from "../hooks";
+import { nav, routes } from "../hooks";
 import { render } from "../state";
 import { download, put } from "../ui";
 
 nav.push({ id: "cards", label: "Flashcards", icon: '<rect x="3" y="6" width="14" height="12" rx="2"/><path d="M7 4h12a2 2 0 0 1 2 2v10"/>' });
-msgExtras.push((c, m, i) => {
-  if (m.role !== "assistant" || c.sealed) return null;
-  const b = h("button", { class: "linkish small", type: "button" }, "Make a flashcard");
-  b.addEventListener("click", async () => {
-    const cards = await allCards();
-    if (cards.some((k) => k.chatId === c.id && k.msgKey === m.key)) { toast("Already a flashcard. Review it under Flashcards."); return; }
-    if (!isPro() && cards.length >= FREE_CARDS) { toast(`Free has ${FREE_CARDS} flashcards. Pro has as many as you like.`); location.hash = "#pro"; return; }
-    const k = makeCard(c, i);
-    if (!k) return;
-    await putCard(k); b.textContent = "Flashcard made"; b.disabled = true;
-    toast("Flashcard made. Review it under Flashcards.", { undo: async () => { await removeCard(k.id); b.textContent = "Make a flashcard"; b.disabled = false; } });
-  });
-  return b;
-});
-
+// The "Make a flashcard" link under every answer crowded the chat, so it is gone; cards already made keep working, and the
+// Flashcards place shows in the side bar only while there are cards (places.ts).
 routes.cards = async () => {
   const cards = await allCards();
   const due = dueCards(cards);
@@ -62,7 +49,7 @@ routes.cards = async () => {
       h("button", { class: "btn small", type: "button", disabled: !cards.length, onclick: () => { if (pro) download("flashcards-anki.csv", toAnkiCsv(cards), "text/csv"); else location.hash = "#pro"; } }, "Export for Anki"),
       h("button", { class: "btn small", type: "button", disabled: !cards.length, onclick: () => { if (pro) download("flashcards.csv", toCsv(cards), "text/csv"); else location.hash = "#pro"; } }, "Export CSV"),
       pro ? null : h("span", { class: "small muted" }, `${cards.length} of ${FREE_CARDS} on Free; export is Pro`)));
-  if (!cards.length) { put(h("div", { class: "card empty" }, h("h2", {}, "No flashcards yet"), h("p", {}, "Open any saved chat and press \u201cMake a flashcard\u201d under an answer. Starred answers are a good place to start."), h("a", { class: "btn", href: "#starred" }, "See starred answers"))); return; }
+  if (!cards.length) { put(h("div", { class: "card empty" }, h("h2", {}, "No flashcards yet"), h("p", {}, "Cards you made earlier show here for review."), h("a", { class: "btn", href: "#starred" }, "See starred answers"))); return; }
   if (!due.length) { const next = Math.min(...cards.map((k) => k.due)); put(h("div", { class: "card empty" }, h("h2", {}, "All done for now"), h("p", {}, `Next card is due ${new Date(next).toLocaleString()}.`))); return; }
   const stage = h("section", { class: "card fc", "aria-live": "polite" });
   put(stage);

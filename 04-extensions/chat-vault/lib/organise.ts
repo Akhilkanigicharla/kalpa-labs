@@ -1,8 +1,12 @@
-// Auto-organise (feature 4, Pro): group chats that have no folder by topic, on this computer, and suggest a folder for each
+// Auto-organise (feature 4): group chats that have no folder by topic, on this computer, and suggest a folder for each
 // group (an existing folder when one clearly fits). Method: TF-IDF vectors (title words count 3x, tags 4x), cosine
 // similarity, average-link agglomerative clustering with a threshold; names from the group's most distinctive words.
 import type { Chat, Folder } from "./model";
+import { isFiller } from "./stopwords";
 import { words } from "./tags";
+
+/** A group is shown only with at least this many chats and one word that sets it apart (see `distinctive`). */
+export const MIN_GROUP = 3;
 
 export type Vec = Map<string, number>;
 export interface Group { name: string; folderId: string | null; chatIds: string[]; terms: string[] }
@@ -45,10 +49,24 @@ function centroid(vs: Vec[]): Vec {
 const title = (s: string) => s.replace(/(^|[\s-])\p{L}/gu, (m) => m.toUpperCase());
 
 /** Proposed groups, biggest first. Only chats without a folder unless `all` is set. Chats in locked folders never move. */
-export function proposeGroups(chats: Chat[], folders: Folder[], opts: { all?: boolean; threshold?: number; max?: number } = {}): Group[] {
+/** Words that most of the group's chats use and that are much rarer outside it, best first; never filler words. */
+export function distinctive(idx: number[], vecs: Vec[], centroidTerms: string[]): string[] {
+  const inGroup = new Set(idx);
+  const others = vecs.length - idx.length;
+  return centroidTerms.filter((t) => {
+    if (isFiller(t)) return false;
+    let g = 0, o = 0;
+    vecs.forEach((v, i) => { if (v.has(t)) { if (inGroup.has(i)) g++; else o++; } });
+    const share = g / idx.length;
+    return share >= 0.5 && g >= 2 && (others === 0 || o / others <= share / 2);
+  });
+}
+
+export function proposeGroups(chats: Chat[], folders: Folder[], opts: { all?: boolean; threshold?: number; max?: number; min?: number } = {}): Group[] {
   const locked = new Set(folders.filter((f) => f.lock).map((f) => f.id));
   const pool = chats.filter((c) => !c.sealed && !(c.folderId && locked.has(c.folderId)) && (opts.all || !c.folderId));
-  if (pool.length < 2) return [];
+  const min = opts.min ?? MIN_GROUP;
+  if (pool.length < min) return [];
   const { vecs } = vectors(pool);
   const th = opts.threshold ?? 0.07;
   const clusters = pool.map((_, i) => [i]);
@@ -67,13 +85,14 @@ export function proposeGroups(chats: Chat[], folders: Folder[], opts: { all?: bo
   const all = vectors(chats);
   const byId = new Map(chats.map((c, i) => [c.id, i]));
   const fCent = folders.filter((f) => !f.lock).map((f) => ({ f, v: centroid(chats.filter((c) => c.folderId === f.id).map((c) => all.vecs[byId.get(c.id)!]!)) })).filter((x) => x.v.size);
-  const groups: Group[] = clusters.filter((c) => c.length >= 2).map((idx) => {
+  const groups: Group[] = clusters.filter((c) => c.length >= min).flatMap((idx) => {
     const cv = centroid(idx.map((i) => vecs[i]!));
-    const terms = [...cv].sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k]) => k);
+    const terms = distinctive(idx, vecs, [...cv].sort((a, b) => b[1] - a[1]).slice(0, 10).map(([k]) => k)).slice(0, 3);
+    if (!terms.length) return [];   // nothing sets this group apart: it would be a junk folder
     const gAll = centroid(idx.map((i) => all.vecs[byId.get(pool[i]!.id)!]!));
     const fit = fCent.map((x) => ({ f: x.f, s: cosine(gAll, x.v) })).sort((a, b) => b.s - a.s)[0];
     const useFolder = fit && fit.s >= 0.15 ? fit.f : null;
-    return { name: useFolder?.name ?? title(terms.slice(0, 2).join(" ")), folderId: useFolder?.id ?? null, chatIds: idx.map((i) => pool[i]!.id), terms };
+    return [{ name: useFolder?.name ?? title(terms.slice(0, 2).join(" ")), folderId: useFolder?.id ?? null, chatIds: idx.map((i) => pool[i]!.id), terms }];
   });
   return groups.sort((a, b) => b.chatIds.length - a.chatIds.length).slice(0, opts.max ?? 30);
 }

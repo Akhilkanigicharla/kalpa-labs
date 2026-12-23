@@ -39,4 +39,9 @@ describe("related chats", () => {
     expect(r.map((x) => x.chat.id)).toEqual(["2"]);
     expect(r[0]!.shared).toContain("postgres");
   });
+  it("never gives filler words as the reason", () => {
+    const talk = [ch("a", "the assistant said this works, thanks for the sample"), ch("b", "the user said this works, thanks for the reply"), ...list];
+    expect(relatedChats(talk[0]!, talk)).toEqual([]);
+    for (const x of relatedChats(list[0]!, list)) expect(x.shared.some((w) => ["the", "works", "assistant", "user"].includes(w))).toBe(false);
+  });
 });

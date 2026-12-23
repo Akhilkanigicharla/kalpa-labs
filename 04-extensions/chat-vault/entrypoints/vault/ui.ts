@@ -24,13 +24,22 @@ export const day = (t: number) => new Date(t).toLocaleDateString(undefined, { da
 export const siteBadge = (s: SiteId) => h("span", { class: "site", "data-s": s }, SITE_NAMES[s]);
 export const plural = (n: number, w: string) => `${n.toLocaleString()} ${w}${n === 1 ? "" : "s"}`;
 
-// ---------- toasts with Undo (UX pattern 19: destructive actions get 10 s to take back)
-export function toast(text: string, opts: { undo?: () => void; bad?: boolean; ms?: number } = {}) {
+// ---------- toasts (UX pattern 19: destructive actions get 10 s of Undo). They sit in the bottom corner, away from the
+// page's own buttons, are read out politely (aria-live on #toasts), and leave when the person moves to another place.
+const MAX_TOASTS = 3;
+export function toast(text: string, opts: { undo?: () => void; action?: { label: string; run: () => void }; bad?: boolean; ms?: number } = {}) {
   const host = document.getElementById("toasts") as HTMLElement;
-  const t = h("div", { class: `toast${opts.bad ? " bad" : ""}` }, h("span", {}, text));
-  if (opts.undo) t.append(h("button", { type: "button", onclick: () => { opts.undo?.(); t.remove(); } }, "Undo"));
+  const t = h("div", { class: `toast${opts.bad ? " bad" : ""}`, "data-born": String(Date.now()) }, h("span", {}, text));
+  const act = opts.undo ? { label: "Undo", run: opts.undo } : opts.action;
+  if (act) t.append(h("button", { type: "button", class: "toast-act", onclick: () => { act.run(); t.remove(); } }, act.label));
+  t.append(h("button", { type: "button", class: "toast-x", "aria-label": "Dismiss", onclick: () => t.remove() }, "×"));
   host.append(t);
-  setTimeout(() => t.remove(), opts.ms ?? (opts.undo ? 10000 : 4000));
+  while (host.children.length > MAX_TOASTS) host.firstElementChild?.remove();
+  setTimeout(() => t.remove(), opts.ms ?? (act ? 10000 : 4000));
+}
+/** On a move to another place: drop toasts, except one just made by the action that caused the move (its Undo). */
+export function clearToasts(keepMs = 600) {
+  for (const t of document.querySelectorAll<HTMLElement>("#toasts .toast")) if (Date.now() - Number(t.dataset.born) > keepMs) t.remove();
 }
 /** Every action that can fail says what happened and that nothing was lost (UX pattern 20). */
 export async function safely<T>(what: string, fn: () => Promise<T>): Promise<T | undefined> {

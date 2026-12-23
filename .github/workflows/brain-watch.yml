@@ -13,6 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       host: { description: "Brain server IP (empty = variable BRAIN_HOST, else N8N_ORACLE_HOST)", default: "" }
+      action: { description: "deploy (new key, redeploy, install) | check (no changes: read the box's key, call /status and the backup model)", default: "deploy" }
 permissions: { contents: read }
 concurrency:
   group: brain-watch-${{ github.event_name }}
@@ -41,9 +42,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: New heartbeat key for this deploy (Worker and box get the same one; never printed)
+        if: inputs.action != 'check'
         run: |
           k=$(openssl rand -hex 24); echo "::add-mask::$k"; echo "BEAT_KEY=$k" >> "$GITHUB_ENV"
       - name: Deploy the Worker (Cloudflare API)
+        if: inputs.action != 'check'
         id: cf
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
@@ -51,14 +54,15 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
         run: python3 00-hq/brain-watch/deploy.py
-      - name: Worker answers
+      - name: Worker answers (a new workers.dev name can take a few minutes to resolve)
         if: steps.cf.outputs.url != ''
-        run: curl -fsS --max-time 20 "${{ steps.cf.outputs.url }}/health"
+        run: |
+          for _ in $(seq 1 12); do curl -fsS --max-time 20 "${{ steps.cf.outputs.url }}/health" && exit 0; sleep 20; done; exit 1
       - name: No brain server named
-        if: steps.cf.outputs.url != '' && env.HOST == ''
+        if: inputs.action != 'check' && steps.cf.outputs.url != '' && env.HOST == ''
         run: 'echo "::warning::No brain server set (BRAIN_HOST and N8N_ORACLE_HOST are empty). Run this workflow with the host input to install the heartbeat."'
       - name: Heartbeat timer on the brain's box
-        if: steps.cf.outputs.url != '' && env.HOST != ''
+        if: inputs.action != 'check' && steps.cf.outputs.url != '' && env.HOST != ''
         env:
           KEY: ${{ secrets.ORACLE_SSH_KEY }}
           URL: ${{ steps.cf.outputs.url }}
@@ -78,7 +82,7 @@ jobs:
             sudo install -d -m 755 /opt/kalpa-brain-watch && sudo install -m 755 beat.py /opt/kalpa-brain-watch/
             sudo install -m 644 kalpa-brain-beat.service kalpa-brain-beat.timer /etc/systemd/system/
             sudo systemctl daemon-reload && sudo systemctl enable --now kalpa-brain-beat.timer
-            sudo systemctl start kalpa-brain-beat.service; systemctl is-active kalpa-brain-beat.timer
+            sudo systemctl start kalpa-brain-beat.service || echo "first beat failed (a new address can take minutes to resolve); the timer tries again every 5 min"; systemctl is-active kalpa-brain-beat.timer
             sudo journalctl -u kalpa-brain-beat.service -n 1 --no-pager -o cat'
           # Backup model: the brain's "local" slot points at this Worker (Workers AI), unless a real local model
           # (llama.cpp on 127.0.0.1, the Ampere A1) already holds it. brain.yml keeps KL_LOCAL_* lines on redeploys.
@@ -88,14 +92,36 @@ jobs:
             umask 077; t=\$(mktemp); grep -v -E \"^KL_LOCAL_(URL|KEY)=\" \$f > \$t; cat >> \$t
             if cmp -s \$t \$f; then rm -f \$t; echo backup model slot unchanged; else install -m 600 \$t \$f; rm -f \$t
               systemctl try-restart kalpa-brain.service; echo backup model slot set, brain restarted; fi"'
-      - name: One beat arrived
-        if: steps.cf.outputs.url != '' && env.HOST != ''
+      - name: Check mode, read the address and key from the brain's box (no changes)
+        if: inputs.action == 'check' && env.HOST != ''
+        env:
+          KEY: ${{ secrets.ORACLE_SSH_KEY }}
         run: |
-          curl -fsS --max-time 20 -H "Authorization: Bearer $BEAT_KEY" "${{ steps.cf.outputs.url }}/status" \
-            | python3 -c "import json,sys,time; d=json.load(sys.stdin); h=d['hosts']; print([(x['host'], x['service'], int(time.time())-x['ts']) for x in h]); sys.exit(0 if h and d['now']-h[0]['ts']<600 else 1)"
-      - name: Backup model answers (Workers AI through the Worker)
+          set -euo pipefail
+          if ! [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || [ "$HOST" = "$GOLD" ]; then echo "::error::bad host"; exit 1; fi
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/oracle; chmod 600 ~/.ssh/oracle
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null
+          env_txt=$(ssh -i ~/.ssh/oracle -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'sudo cat /etc/kalpa/brain-watch.env')
+          k=$(printf '%s\n' "$env_txt" | sed -n 's/^BEAT_KEY=//p'); u=$(printf '%s\n' "$env_txt" | sed -n 's/^BRAIN_WATCH_URL=//p')
+          echo "::add-mask::$k"; echo "BEAT_KEY=$k" >> "$GITHUB_ENV"; echo "WATCH_URL=$u" >> "$GITHUB_ENV"
+          ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'systemctl is-active kalpa-brain.service kalpa-brain-beat.timer; sudo grep -c "^KL_LOCAL_URL=https://" /etc/kalpa/brain.env || true'
+      - name: Address for the checks
         if: steps.cf.outputs.url != ''
+        run: echo "WATCH_URL=${{ steps.cf.outputs.url }}" >> "$GITHUB_ENV"
+      - name: One beat arrived
+        if: env.WATCH_URL != '' && env.HOST != ''
         run: |
-          curl -fsS --max-time 90 -H "Authorization: Bearer $BEAT_KEY" -H 'content-type: application/json' \
-            -d '{"model":"local","max_tokens":20,"messages":[{"role":"user","content":"Reply with the word OK"}]}' \
-            "${{ steps.cf.outputs.url }}/v1/chat/completions" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['model'], repr(d['choices'][0]['message']['content'][:40]))"
+          for _ in $(seq 1 6); do
+            curl -sS --max-time 20 -H "Authorization: Bearer $BEAT_KEY" "$WATCH_URL/status" > s.json || true
+            python3 -c "import json,sys,time; d=json.load(open('s.json')); h=d['hosts']; print([(x['host'], x['service'], d['now']-x['ts']) for x in h]); sys.exit(0 if h and d['now']-h[0]['ts']<600 else 1)" && exit 0
+            sleep 20
+          done; exit 1
+      - name: Backup model answers (Workers AI through the Worker)
+        if: env.WATCH_URL != ''
+        run: |
+          for i in $(seq 1 6); do
+            code=$(curl -sS --max-time 90 -o r.json -w '%{http_code}' -H "Authorization: Bearer $BEAT_KEY" -H 'content-type: application/json' \
+              -d '{"model":"local","max_tokens":20,"messages":[{"role":"user","content":"Reply with the word OK"}]}' "$WATCH_URL/v1/chat/completions" || true)
+            if [ "$code" = "200" ]; then python3 -c "import json; d=json.load(open('r.json')); print(d['model'], repr(d['choices'][0]['message']['content'][:40]))"; exit 0; fi
+            echo "try $i: HTTP $code $(head -c 200 r.json 2>/dev/null)"; sleep 20
+          done; exit 1

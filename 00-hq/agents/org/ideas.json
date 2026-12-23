@@ -643,6 +643,38 @@
    "rice": 0.0,
    "id": "IDEA0040",
    "at": "2026-12-23T13:53:07Z"
+  },
+  {
+   "title": "Implement Automated Task Handoff & Ownership Protocol",
+   "kind": "process",
+   "why": "The 'Owner registry keeper' has 0 tasks and 0 good outcomes, while the CEO and Chief of Staff are handling 7 tasks each with only 3.0 stars. This indicates a bottleneck in task distribution and lack of clear ownership, leading to inefficiency. Establishing a strict protocol where tasks are registered and assigned before execution will improve reliability and professional workflow.",
+   "by": "exec-gatekeeper",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0041",
+   "at": "2026-12-23T14:37:15Z"
+  },
+  {
+   "title": "Standardize Quality Control for High-Volume Roles",
+   "kind": "reliability",
+   "why": "The CEO orchestrator and Chief of Staff are processing high volumes (7 tasks each) but achieving only 3.0 stars, whereas the Technical Program Manager achieves 3.5 stars with fewer tasks. Implementing a standardized quality checklist or review step for these high-volume roles can raise their performance to the 3.5+ level, increasing overall reliability and reducing rework.",
+   "by": "exec-gatekeeper",
+   "reach": 50.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0042",
+   "at": "2026-12-23T14:37:15Z"
   }
  ]
 }

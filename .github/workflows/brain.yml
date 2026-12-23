@@ -29,7 +29,7 @@ jobs:
         with: { node-version: "22" }
       - name: Offline tests
         run: |
-          python3 00-hq/brain/test_brain.py
+          python3 00-hq/brain/test_brain.py && python3 00-hq/brain/test_llm_errors.py
           (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
           bash -n 00-hq/brain/install.sh && bash -n 00-hq/brain/local_model.sh
           python3 00-hq/tools/test_no_claude_runtime.py
@@ -124,7 +124,7 @@ jobs:
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-brain'
-          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,knowledge.py,talk.py,notion.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
+          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,llm_errors.py,knowledge.py,talk.py,notion.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
           ssh "${O[@]}" "$U@$HOST" 'rm -rf ~/kalpa-brain/serverless && mkdir -p ~/kalpa-brain/serverless'
           scp -r "${O[@]}" 00-hq/brain/serverless/tgcloud "$U@$HOST:~/kalpa-brain/serverless/"
           if [ -n "$TOK" ]; then  # same token file the on-time timer uses; over SSH stdin, never echoed

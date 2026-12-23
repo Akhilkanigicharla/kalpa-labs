@@ -6,7 +6,7 @@ checked questions, a missed-day re-plan, backup in/out with a hostile file, type
 import json, re
 
 from playwright.sync_api import expect
-from conftest import EXAMS, phone, onboard, reviews, hide_toast
+from conftest import EXAMS, phone, onboard, next_step, reviews, hide_toast
 
 TOPIC_ID = re.compile(r"^t[0-9a-f]{10}$")
 
@@ -79,12 +79,13 @@ def test_placement_uses_checked_questions_with_their_source(site, browser):
     ctx, pg = phone(browser, url)
     pg.goto(url)
     pg.locator('.chip[data-v="en"]').click()
-    pg.locator(".onboard .btn.primary").click()
+    next_step(pg)
     pg.locator('[data-exam="tgpsc-group-4"]').click()
-    pg.locator(".onboard .btn.primary").click()
+    expect(pg.locator('[data-exam="tgpsc-group-4"][aria-checked="true"]')).to_be_visible()
+    next_step(pg)
     pg.locator("#examDate").fill("2027-06-01")
-    pg.locator(".onboard .btn.primary").click()
-    pg.locator(".onboard .btn.primary").click()
+    next_step(pg)
+    next_step(pg)
     expect(pg.locator(".subj.quiz")).to_have_count(1)                  # Paper II has a checked paper; Paper I is self-rated
     expect(pg.locator(".subj.quiz")).to_contain_text("not an official paper")
     expect(pg.locator(".subj .chips")).to_have_count(1)

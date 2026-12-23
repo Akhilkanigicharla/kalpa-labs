@@ -54,6 +54,14 @@ def phone(browser, url, scheme="light", **kw):
     return ctx, pg
 
 
+def next_step(pg):
+    """Tap Next and wait until the step counter moves (each step re-renders the card)."""
+    from playwright.sync_api import expect
+    before = pg.locator(".onboard .step").inner_text()
+    pg.locator(".onboard .btn.primary").click()
+    expect(pg.locator(".onboard .step")).not_to_have_text(before)
+
+
 def onboard(pg, url, exam="tgpsc-group-2", lang="te", date="2027-06-01", shots=None):
     """Walk the first-open steps like a student; `shots` (a callable) runs on every step, e.g. the tap sweep."""
     from playwright.sync_api import expect
@@ -62,26 +70,26 @@ def onboard(pg, url, exam="tgpsc-group-2", lang="te", date="2027-06-01", shots=N
     step = shots or (lambda: None)
     step()
     pg.locator(f'.chip[data-v="{lang}"]').click()
-    pg.locator(".onboard .btn.primary").click()
+    next_step(pg)
     step()
     pg.locator(f'[data-exam="{exam}"]').click()
     expect(pg.locator(f'[data-exam="{exam}"][aria-checked="true"]')).to_be_visible()
-    pg.locator(".onboard .btn.primary").click()
+    next_step(pg)
     if pg.locator(".check input").count():
         step()
         pg.locator(".check input").first.check()
-        pg.locator(".onboard .btn.primary").click()
+        next_step(pg)
     step()
     pg.locator("#examDate").fill(date)
-    pg.locator(".onboard .btn.primary").click()
+    next_step(pg)
     step()
-    pg.locator(".onboard .btn.primary").click()          # hours and days: keep the defaults (3 h, 5 days)
+    next_step(pg)          # hours and days: keep the defaults (3 h, 5 days)
     step()
     while pg.locator(".subj.quiz .btn.opt").count():
         pg.locator(".subj.quiz .btn.opt").first.click()
     for g in pg.locator('.subj .chips[role=radiogroup]').all():
         g.locator('[data-v="1"]').click()
-    pg.locator(".onboard .btn.primary").click()
+    next_step(pg)
     step()
     pg.locator("#startPlan").click()
     expect(pg.locator(".hero")).to_be_visible()

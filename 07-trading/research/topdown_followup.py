@@ -1,4 +1,4 @@
-"""A522b follow-up (23 Dec 2026), chosen AFTER the first A522 run's tables (so it is held to a stricter rule).
+"""A545b follow-up (23 Dec 2026), chosen AFTER the first A545 run's tables (so it is held to a stricter rule).
 
 The first run's split of v1.9's out-of-sample trades showed two top-down pieces with a clear gap:
   - trades against the 4H EMA50 averaged -0.074 R after double costs (2,088 trades) vs +0.108 R with it;

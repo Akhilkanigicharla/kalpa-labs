@@ -1,4 +1,4 @@
-"""A522: add the reel's top-down check (4H direction, 1H liquidity, 15M setup, 5M confirmation) to the gold ML brain
+"""A545: add the reel's top-down check (4H direction, 1H liquidity, 15M setup, 5M confirmation) to the gold ML brain
 and test it against the bot that runs on the demo today (v1.9). 23 Dec 2026, Akhil: "Use this add as additional to ml
 brain". Inputs: research/topdown_features.py. Rules fixed before the run: research/topdown-brain-2026-12-23.md, trials
 T0072-T0079.

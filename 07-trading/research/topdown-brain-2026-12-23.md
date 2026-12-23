@@ -1,4 +1,4 @@
-# A522 Top-down check (4H direction, 1H liquidity, 15M setup, 5M confirmation) added to the gold ML brain (23 Dec 2026)
+# A545 Top-down check (4H direction, 1H liquidity, 15M setup, 5M confirmation) added to the gold ML brain (23 Dec 2026)
 
 Research only, not investment advice. The demo bot, its server, presets and EA are unchanged. A switch waits for
 Akhil's yes after he has seen the numbers.
@@ -46,11 +46,47 @@ research/verify_ml.py recomputes the headline numbers from the saved trade list.
 
 Code: research/topdown_features.py, research/topdown_brain.py; run by .github/workflows/topdown-brain-replay.yml.
 
-## 3. Results
+## 3. Results (run 51272656206, data 1 Jan 2009 to 11 Dec 2026; reports/topdown-brain-2026-12-23.json; verify_ml.py PASS, 200 checks)
 
-(filled in from the run)
+2017 to Dec 2026, all out of sample, fixed $10K, double costs. The v1.9 line reproduces A519 exactly ($9,498, drop $2,987).
 
-## 4. Follow-up A522b, written after section 3's tables and before its own run (trials T0080-T0082)
+| Version | Trades | Win | Profit (2x cost) | PF (2x cost) | Worst drop | 2017-20 | 2021-24 | 2025-Dec 26 | Luck test |
+|---|---|---|---|---|---|---|---|---|---|
+| a v1.9 (demo now) | 11,712 | 24.9% | $9,498 | 1.12 | $2,987 | $1,918 | $3,358 | $4,223 | - |
+| b1 skip brain, old inputs | 3,756 | 35.5% | $4,915 | 1.14 | $2,102 | $3,251 | -$354 | $2,018 | 0/20 random |
+| c1 skip brain + top-down | 3,812 | 35.4% | $4,632 | 1.13 | $2,337 | $2,761 | -$622 | $2,494 | 0/5 shuffles |
+| b2 sizing brain, old inputs | 11,485 | 25.5% | $9,273 | 1.10 | $3,445 | $2,847 | $1,852 | $4,574 | - |
+| c2 sizing brain + top-down | 11,483 | 25.5% | $8,138 | 1.09 | $3,433 | $2,360 | $1,638 | $4,140 | 2/5 shuffles (fails) |
+| d1 4H direction filter | 10,008 | 23.0% | $9,008 | 1.15 | $2,412 | $2,348 | $1,405 | $5,254 | 2/20 random |
+| d2 all four steps | 529 | 24.2% | $1,213 | 1.39 | $251 | -$8 | $443 | $778 | 2/20 random |
+| d3 score cut, walk-forward | 7,776 | 22.9% | $6,745 | 1.13 | $2,468 | $810 | $1,934 | $4,002 | 11/20 random (fails) |
+
+No version passes the win rule. Adding the top-down inputs made both ML brains worse than the same brain without them
+(skip $4,632 vs $4,915; sizing $8,138 vs $9,273): the brain already has H1/H4/D1 RSI, EMA slope, D1 EMA50 side, the
+20-day trend and distance to the 20-day high/low, so the new inputs mostly repeat what it knows and add noise.
+The 4H direction filter (d1) cut the worst drop by $575 and raised PF to 1.15, but gave up $490 and lost $1,953 in
+2021-2024. Taking only trades with all four steps (d2) leaves 0.2 trades a day.
+
+What each step says about v1.9's own trade list (2017 to Dec 2026, before the account's size and risk rails; average R after double costs, trades in brackets):
+
+| Step | Yes | No |
+|---|---|---|
+| 4H break-of-structure direction with the trade | +0.067 (10,993) | +0.147 (1,795) |
+| 4H EMA50 side with the trade | +0.108 (10,700) | -0.074 (2,088) |
+| 1H room to untaken liquidity >= 1 H1 ATR | +0.108 (10,410) | -0.054 (2,378) |
+| opposite-side sweep in the last 4 H1 bars | +0.228 (2,076) | +0.049 (10,712) |
+| inside a 15M fair value gap | +0.179 (915) | +0.070 (11,873) |
+| 15M discount side for a buy / premium for a sell | +0.147 (5,673) | +0.022 (7,115) |
+| 5M break of structure | +0.057 (6,111) | +0.097 (6,677) |
+| 5M engulfing | +0.093 (479) | +0.077 (12,309) |
+| score 0 / 1 / 2 / 3 / 4 | -0.000 / -0.032 / +0.006 / +0.112 / +0.165 | trades 45 / 721 / 3,395 / 8,021 / 606 |
+
+So the checklist's ideas do line up with better trades (higher score, better average), but v1.9 already takes mostly
+score-3 trades, and dropping the weaker ones also drops winners and frees room the account rails then fill with
+average trades. The 4H break-of-structure direction pointed the wrong way (trades against it did better), while the
+4H EMA50 side and the 1H liquidity room pointed the right way; those two were tested next.
+
+## 4. Follow-up A545b, written after section 3's tables and before its own run (trials T0080-T0082)
 
 Two pieces of the check split v1.9's trades clearly in the first run: trades against the 4H EMA50 and trades with less
 than 1 H1 ATR of room to the next untaken liquidity both averaged below 0 R after double costs. Because they were
@@ -60,6 +96,22 @@ and averaged below 0 R. e1 = 4H EMA50 switch, e2 = liquidity-room switch, e3 = b
 than v1.9 at double costs, worst drop not bigger, better in ALL three blocks, and at most 2 of 20 random skips of the
 same size reach its profit.
 
-## 5. Follow-up results
+## 5. Follow-up results (run 51274214710; reports/topdown-followup-2026-12-23.json; verify_ml.py PASS)
 
-(filled in from the run)
+| Version | Trades | Win | Profit (2x cost) | PF (2x cost) | Worst drop | 2017-20 | 2021-24 | 2025-Dec 26 | Last 12 m | Random skips at least as good |
+|---|---|---|---|---|---|---|---|---|---|---|
+| a v1.9 | 11,712 | 24.9% | $9,498 | 1.12 | $2,987 | $1,918 | $3,358 | $4,223 | $3,384 | - |
+| e1 4H EMA50 switch | 10,095 | 24.4% | $9,959 | 1.15 | $3,484 | $815 | $3,461 | $5,684 | $3,921 | 0/20 |
+| e2 liquidity-room switch | 9,603 | 23.0% | $8,025 | 1.13 | $2,304 | $2,290 | $2,424 | $3,310 | $2,861 | 11/20 |
+| e3 both | 8,187 | 22.7% | $8,613 | 1.17 | $2,868 | $1,085 | $3,111 | $4,417 | $3,425 | 2/20 |
+
+None passes the stricter rule. e1 (skip trades against the 4H EMA50 when that has been losing) earned $461 more and no
+random skip of the same size matched it, but it lost $1,103 in 2017-2020, raised the worst drop by $497 and cut green
+days from 38.5% to 35.0%. Its edge is recent: in 2017-2020 the trades it drops did slightly better than the rest
+(-0.048 R vs -0.062 R); in 2021-2024 -0.010 vs +0.123; in 2025-Dec 2026 -0.254 vs +0.401.
+
+## 6. Decision
+
+v1.9 stays on the demo unchanged. Nothing from the top-down check goes into the live brain, because no version beat
+v1.9 on profit and worst drop together across the blocks. Worth re-checking with 2027 data: the 4H EMA50 switch (e1),
+which has worked since 2021 but not before. Research files stay on branch research/topdown-brain for that re-check.

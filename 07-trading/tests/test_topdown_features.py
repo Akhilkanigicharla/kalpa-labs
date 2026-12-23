@@ -1,4 +1,4 @@
-"""A522: the top-down inputs use only closed bars (no lookahead) and match their written definitions."""
+"""A545: the top-down inputs use only closed bars (no lookahead) and match their written definitions."""
 import sys
 from pathlib import Path
 

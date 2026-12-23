@@ -1,4 +1,4 @@
-"""A522 top-down inputs for the gold ML brain (23 Dec 2026, Akhil: "Use this add as additional to ml brain", on a reel
+"""A545 top-down inputs for the gold ML brain (23 Dec 2026, Akhil: "Use this add as additional to ml brain", on a reel
 that says: before a trade, 4H = what's the direction, 1H = where is liquidity, 15M = where is my setup, 5M = what's my
 confirmation).
 

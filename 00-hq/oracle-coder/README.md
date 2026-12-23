@@ -10,7 +10,7 @@ Akhil, 17 Dec 2026: "utilise that free oracle server to run Claude code 24*7 fre
   openrouter.ai/docs/cookbook/coding-agents/claude-code-integration). Claude's own models can't be downloaded or run
   for free; OpenRouter says Claude Code is only *guaranteed* with Anthropic's models, so other models can stumble on
   tool calls. The smoke test picks the first free model that completes a real tool-using task.
-- **kalpa-coder** (systemd timer, 08:00 and 20:00 IST): takes the first open line of `00-hq/agents/coder-queue.md`,
+- **kalpa-coder** (systemd timer, 05:45 and 20:00 IST; 05:45 is just after OpenRouter's free daily limit resets at 00:00 UTC, before the agent team uses it): takes the first open line of `00-hq/agents/coder-queue.md`,
   works on branch `coder/<date>-<task>` and opens a **draft pull request**. It never pushes to main, never changes
   `.github/` or secret-looking files, never deploys, posts, pays or messages anyone. Akhil merges.
 - Safety: Claude Code runs as the unprivileged user `kalpacoder` in a throwaway clone. Only the root wrapper holds the

@@ -47,7 +47,11 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           python3 00-hq/brain/brain.py tick --force --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
-          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); p=d['plan']; print('plan by', p['model'], '| top', [t['id'] for t in p['top']], '| run', [r['workflow'] for r in p['run']])" "$BRAIN_STATE_DIR/state.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); p=d['plan']; print('plan by', p['model'], '| checked by', p.get('checked_by'), '| top', [t['id'] for t in p['top']], '| run', [r['workflow'] for r in p['run']])" "$BRAIN_STATE_DIR/state.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          # the knowledge base from this branch, then a real question to the free "ask" models (prints the answer, sends nothing)
+          python3 00-hq/brain/kb_build.py "$RUNNER_TEMP/kb.sqlite" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "### Sample answer: what's pending for me?" >> "$GITHUB_STEP_SUMMARY"
+          BRAIN_KB="$RUNNER_TEMP/kb.sqlite" python3 00-hq/brain/brain.py ask "What's pending for me?" --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
 
   local-model:
     if: github.event_name == 'pull_request'
@@ -112,6 +116,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_BRAIN_TOKEN }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
           TOK: ${{ secrets.GH_DISPATCH_TOKEN || secrets.CF_GH_TOKEN }}
@@ -119,14 +124,14 @@ jobs:
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-brain'
-          scp "${O[@]}" 00-hq/brain/{brain.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
+          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,knowledge.py,talk.py,notion.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
           ssh "${O[@]}" "$U@$HOST" 'rm -rf ~/kalpa-brain/serverless && mkdir -p ~/kalpa-brain/serverless'
           scp -r "${O[@]}" 00-hq/brain/serverless/tgcloud "$U@$HOST:~/kalpa-brain/serverless/"
           if [ -n "$TOK" ]; then  # same token file the on-time timer uses; over SSH stdin, never echoed
             printf '%s' "$TOK" | ssh "${O[@]}" "$U@$HOST" 'sudo install -d -m 700 /etc/kalpa && sudo sh -c "[ -s /etc/kalpa/gh_token ] || { umask 077; cat > /etc/kalpa/gh_token; }"'
           fi
           # brain.env: model keys + Telegram settings; keeps the local-model lines local_model.sh wrote; values never printed
-          for k in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY SAMBANOVA_API_KEY CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TGCLOUD_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID; do
+          for k in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY SAMBANOVA_API_KEY CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TGCLOUD_TOKEN NOTION_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID; do
             v="${!k:-}"; [ -n "$v" ] && printf '%s=%s\n' "$k" "$v"
           done | ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "umask 077; install -d -m 700 /etc/kalpa; t=\$(mktemp); cat > \$t; grep -E \"^KL_LOCAL_(URL|KEY)=\" /etc/kalpa/brain.env >> \$t 2>/dev/null || true; install -m 600 \$t /etc/kalpa/brain.env; rm -f \$t"'
           ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-brain/install.sh'

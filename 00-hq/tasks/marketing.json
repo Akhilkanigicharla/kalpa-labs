@@ -6539,7 +6539,7 @@
   "kind": "mkt_copy",
   "title": "SEO help page draft: M-b8-pinveil-launch",
   "details": "Follow your SOP. Draft the help page for the product in the brief. A draft for the site, not published.\nPRODUCT CARD (data): PinVeil - A PIN pad that cameras and AI can't read, for kiosks and shared screens. Not live yet: launch posts, LINK_HERE for the link. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-23T00:00:00Z",
   "campaign": "M-b8-pinveil-launch",
   "stage": "seo",
@@ -6557,16 +6557,15 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-23T13:42:01Z",
-  "model": "gemini-4-hydrogen",
+  "updated": "2026-12-23T14:55:08Z",
+  "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
-   "guarantee: \"guaranteed result\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+   "leaked working (our prompt's labels): \"Vigil\": a reader can't use this; cut it",
+   "trust claim \"completely secure\" needs proof in the repo files (cut it or mark it UNVERIFIED)"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- guarantee: \"guaranteed result\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
-  "last_error": "no model answered",
-  "judge_misses": 0
+  "tries": 3,
+  "vigil_notes": "FIX:\n- leaked working (our prompt's labels): \"Vigil\": a reader can't use this; cut it\n- trust claim \"completely secure\" needs proof in the repo files (cut it or mark it UNVERIFIED)"
  },
  {
   "id": "M-b8-pinveil-launch-outreach-r3",
@@ -6630,7 +6629,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-23T13:19:29Z",
+  "updated": "2026-12-23T14:58:07Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0
  },

@@ -1557,6 +1557,385 @@
     ]
    },
    "started": "2026-12-23T13:27:50Z"
+  },
+  {
+   "id": "AR023",
+   "agent": "Sahaya",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.3333333333333333,
+    "n": 3,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-b4-faq-20261212": [
+     0,
+     false
+    ],
+    "R-b4-faq-20261219": [
+     0,
+     false
+    ],
+    "R-b6-faq-20261221": [
+     0,
+     true
+    ],
+    "R-b8-faq-20261213": [
+     1,
+     false
+    ],
+    "R-b8-faq-20261220": [
+     1,
+     false
+    ]
+   },
+   "started": "2026-12-23T13:53:07Z"
+  },
+  {
+   "id": "AR024",
+   "agent": "FinOps",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always output all four numbered items required by the method before finishing your response."
+   },
+   "baseline": {
+    "rate": 0.4,
+    "n": 10,
+    "passes": 4
+   },
+   "snapshot": {
+    "K108": [
+     4,
+     false
+    ],
+    "K110": [
+     0,
+     true
+    ],
+    "K151": [
+     2,
+     true
+    ],
+    "K152": [
+     2,
+     true
+    ],
+    "K207": [
+     0,
+     true
+    ],
+    "K208": [
+     1,
+     false
+    ]
+   },
+   "started": "2026-12-23T14:21:13Z"
+  },
+  {
+   "id": "AR025",
+   "agent": "Kavi",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always write every single required item in numbered lists, matching the exact requested total count without omission."
+   },
+   "baseline": {
+    "rate": 0.4,
+    "n": 10,
+    "passes": 4
+   },
+   "snapshot": {
+    "K001": [
+     2,
+     true
+    ],
+    "K004": [
+     1,
+     true
+    ],
+    "K032": [
+     0,
+     true
+    ],
+    "K033": [
+     0,
+     true
+    ],
+    "K058": [
+     1,
+     true
+    ],
+    "K062": [
+     0,
+     false
+    ],
+    "K226": [
+     0,
+     false
+    ],
+    "K231": [
+     1,
+     true
+    ],
+    "R-b1-post-20261208": [
+     1,
+     false
+    ],
+    "R-b1-objections-20261208": [
+     0,
+     false
+    ],
+    "R-b1-post-20261209": [
+     0,
+     false
+    ],
+    "K307": [
+     1,
+     true
+    ],
+    "K308": [
+     2,
+     true
+    ],
+    "K310": [
+     3,
+     true
+    ],
+    "K312": [
+     0,
+     false
+    ],
+    "K313": [
+     3,
+     false
+    ],
+    "K315": [
+     0,
+     true
+    ],
+    "K316": [
+     1,
+     false
+    ],
+    "K319": [
+     0,
+     true
+    ],
+    "R-b1-post-20261210": [
+     0,
+     false
+    ],
+    "R-b1-post-20261211": [
+     0,
+     false
+    ],
+    "R-b1-post-20261212": [
+     0,
+     false
+    ],
+    "R-b1-post-20261213": [
+     0,
+     false
+    ],
+    "R-b1-post-20261217": [
+     2,
+     false
+    ],
+    "R-b1-post-20261218": [
+     0,
+     false
+    ],
+    "R-b1-post-20261219": [
+     0,
+     false
+    ],
+    "R-b1-post-20261220": [
+     0,
+     false
+    ],
+    "R-b1-post-20261221": [
+     0,
+     false
+    ],
+    "R-b1-post-20261222": [
+     1,
+     false
+    ],
+    "R-b1-objections-20261222": [
+     0,
+     true
+    ],
+    "CEO-b1-20261222-2": [
+     0,
+     false
+    ],
+    "R-b1-post-20261223": [
+     0,
+     false
+    ],
+    "CEO-b1-20261223-3": [
+     0,
+     false
+    ],
+    "R-b2-store-copy-20261212": [
+     0,
+     false
+    ],
+    "R-b2-store-copy-20261219": [
+     0,
+     false
+    ],
+    "K045": [
+     0,
+     false
+    ],
+    "K078": [
+     1,
+     false
+    ],
+    "K082": [
+     0,
+     false
+    ],
+    "K087": [
+     4,
+     false
+    ],
+    "K099": [
+     3,
+     false
+    ],
+    "K211": [
+     0,
+     false
+    ],
+    "K248": [
+     1,
+     false
+    ],
+    "K263": [
+     1,
+     false
+    ],
+    "R-b3-faq-20261209": [
+     0,
+     false
+    ],
+    "R-b3-faq-20261223": [
+     0,
+     true
+    ],
+    "K249": [
+     0,
+     false
+    ],
+    "K056": [
+     3,
+     false
+    ],
+    "K068": [
+     0,
+     true
+    ],
+    "K070": [
+     1,
+     true
+    ],
+    "K188": [
+     1,
+     true
+    ],
+    "K305": [
+     0,
+     true
+    ],
+    "K318": [
+     1,
+     true
+    ],
+    "M-tips-b3-2026w51-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51-copy-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-copy": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy-r2": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-copy-r2": [
+     0,
+     true
+    ],
+    "M-tips-b3-2026w51b-copy-r4": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-copy-r4": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-copy-r3": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-copy": [
+     2,
+     true
+    ],
+    "M-tips-b8-2026w52-copy-r2": [
+     1,
+     true
+    ],
+    "M-b8-pinveil-launch-copy-r3": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w52-copy": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-23T14:37:13Z"
   }
  ],
  "log": [
@@ -1789,6 +2168,33 @@
    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
    "baseline_rate": 0.333,
    "baseline_n": 6
+  },
+  {
+   "at": "2026-12-23T13:53:07Z",
+   "event": "started",
+   "id": "AR023",
+   "agent": "Sahaya",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.333,
+   "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T14:21:13Z",
+   "event": "started",
+   "id": "AR024",
+   "agent": "FinOps",
+   "line": "Always output all four numbered items required by the method before finishing your response.",
+   "baseline_rate": 0.4,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T14:37:13Z",
+   "event": "started",
+   "id": "AR025",
+   "agent": "Kavi",
+   "line": "Always write every single required item in numbered lists, matching the exact requested total count without omission.",
+   "baseline_rate": 0.4,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

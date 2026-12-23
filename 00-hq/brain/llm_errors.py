@@ -1,0 +1,44 @@
+"""What a failed model call means, and what to do next (23 Dec 2026). Ported from DeepSeek Harness's retry policy
+(github.com/deepseek-ai/deepseek-harness, MIT: packages/llm/llm/src/retry-policy.ts and packages/llm/llm-retry): retry only
+what is worth retrying (server errors, timeouts, broken connections, empty answers, a per-minute rate limit), back off with
+jitter, and never retry a refused key. Before this, every failed call cooled the model for an hour, so one passing 503 sent
+the brain's plan to its second-choice model for the rest of the hour.
+
+Actions:
+  retry  - try the same model once more after `wait()` seconds (counts as a call against its daily cap)
+  day    - the model's daily quota or credit is used up: cool it for 24 h
+  key    - the key was refused or the model id is gone: cool it for 24 h and say so (retrying cannot help)
+  skip   - this request was wrong for this model (too long, bad field): try the next model, no cool-down
+  cool   - anything else: cool it for an hour (the old behaviour)
+"""
+import random, re
+
+DAILY = re.compile(r"per[- ]?day|daily|tokens per day|\btpd\b|\brpd\b|quota|credits?|insufficient|billing", re.I)
+
+
+def classify(status, error_text=""):
+    err = (error_text or "").lower()
+    if status == 429:
+        return "day" if DAILY.search(err) else "retry"
+    if status == 402:
+        return "day"
+    if status in (401, 403, 404):
+        return "key"
+    if status in (400, 413, 422):
+        return "skip"
+    if status in (0, 408, 500, 502, 503, 504, 529):
+        return "retry"
+    return "cool"
+
+
+def empty_answer(choice, text):
+    """An empty completion is a failure, not an answer (dsh LLM_EMPTY_RESPONSE). A cut-off answer is not retried: the same
+    prompt would be cut off again."""
+    return not text and choice.get("finish_reason") != "length"
+
+
+def wait(attempt, status, base=0.5, cap=10.0, rate_limit_wait=20.0, jitter=0.1, rand=random.random):
+    """Seconds to wait before retry number `attempt` (1 = first retry): 0.5 s doubling to a 10 s cap, +/-10% jitter. A
+    per-minute rate limit gets `rate_limit_wait` instead, since free per-minute windows reset in under a minute."""
+    delay = rate_limit_wait if status == 429 else min(cap, base * 2 ** (attempt - 1))
+    return round(delay * (1 + jitter * (2 * rand() - 1)), 2)

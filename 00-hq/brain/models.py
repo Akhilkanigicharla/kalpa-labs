@@ -1,7 +1,8 @@
 """Free models for the company brain, one route per kind of job (23 Dec 2026, Akhil: "Use multi model company brain")."""
-import re, sys
+import re, sys, time
 from datetime import timedelta
 
+import llm_errors
 from util import http, iso, now_utc, parse_ts
 
 
@@ -19,6 +20,7 @@ class Models:
         self.models, self.routes = llm["models"], llm["routes"]
         self.env, self.state, self.call = env, state, call
         self.cap = cfg["limits"]["llm_calls_per_day"]
+        self.sleep = time.sleep
 
     def _day(self):
         day = now_utc().strftime("%Y-%m-%d")
@@ -69,18 +71,29 @@ class Models:
             pay = {"model": name, "messages": msgs, "temperature": 0.2, "max_tokens": max_tokens}
             if "generativelanguage" in url and name.startswith("gemini"):
                 pay["reasoning_effort"] = "low"
-            day["calls"][name] = day["calls"].get(name, 0) + 1
-            st, body = self.call("POST", url, {"Authorization": f"Bearer {key}"}, body=pay,
-                                 timeout=240 if m.get("local") else 90, tries=1)
-            if st != 200:
-                err = str(body.get("error", ""))[:300].lower() if isinstance(body, dict) else ""
-                hours = 24 if (st == 429 and re.search(r"per[- ]?day|daily|tokens per day|tpd|quota", err)) else 1
-                day["cool"][name] = iso(now_utc() + timedelta(hours=hours))
-                print(f"model {name}: HTTP {st}, cooling {hours} h", file=sys.stderr)
-                continue
-            choice = (body.get("choices") or [{}])[0]
-            text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()
-            if choice.get("finish_reason") == "length" or not text or "<think>" in text:
-                continue
-            return text, name
+            for attempt in (1, 2):  # a second try only for a failure worth retrying (llm_errors.py, DeepSeek Harness)
+                day["calls"][name] = day["calls"].get(name, 0) + 1
+                st, body = self.call("POST", url, {"Authorization": f"Bearer {key}"}, body=pay,
+                                     timeout=240 if m.get("local") else 90, tries=1)
+                more = attempt == 1 and day["calls"][name] < m.get("day_cap", 10) and sum(day["calls"].values()) < self.cap
+                if st == 200:
+                    choice = (body.get("choices") or [{}])[0]
+                    text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()
+                    if text and choice.get("finish_reason") != "length" and "<think>" not in text:
+                        return text, name
+                    if more and llm_errors.empty_answer(choice, text):
+                        self.sleep(llm_errors.wait(attempt, st))
+                        continue
+                    break
+                err = str(body.get("error", ""))[:300] if isinstance(body, dict) else ""
+                act = llm_errors.classify(st, err)
+                if act == "retry" and more:
+                    self.sleep(llm_errors.wait(attempt, st))
+                    continue
+                if act != "skip":
+                    hours = 24 if act in ("day", "key") else 1
+                    day["cool"][name] = iso(now_utc() + timedelta(hours=hours))
+                print(f"model {name}: HTTP {st} ({act}), " + ("next model" if act == "skip" else f"cooling {hours} h")
+                      + (" - the key or model id was refused" if act == "key" else ""), file=sys.stderr)
+                break
         return None, None

@@ -132,7 +132,7 @@ const bigExport = () =>
 						content: {
 							content_type: "text",
 							parts: [
-								`Answer ${i}: ${i === 4321 ? "the zanzibarquokka plan" : "a long reply about planning, cooking and writing tidy code"} `.repeat(
+								`Answer ${i}: ${i === 4321 ? "the zanzibarquokka plan" : i === 1234 ? "the pomegranatewolf recipe" : "a long reply about planning, cooking and writing tidy code"} `.repeat(
 									6,
 								),
 							],
@@ -365,39 +365,51 @@ try {
 	await pg.goto(V("#search"));
 	await pg.waitForSelector("#q");
 	const timeSearch = async (q, want) => {
+		// start from an empty results list, so an earlier search's results can't count
 		await pg.fill("#q", "");
-		const t0 = Date.now();
-		await pg.fill("#q", q);
 		await pg
 			.waitForFunction(
+				() => !document.querySelector(".results .group h3"),
+				null,
+				{ timeout: 5000 },
+			)
+			.catch(() => {});
+		const t0 = Date.now();
+		await pg.fill("#q", q);
+		const ok = await pg
+			.waitForFunction(
 				(w) =>
-					[...document.querySelectorAll(".results .group h3")].some((h) =>
-						h.textContent.includes(w),
+					[...document.querySelectorAll(".results .group h3")].some(
+						(h) => h.textContent === w,
 					),
 				want,
 				{ timeout: 15000 },
 			)
-			.catch(() => {});
-		return Date.now() - t0;
+			.then(
+				() => true,
+				() => false,
+			);
+		return { ok, ms: Date.now() - t0 };
 	};
-	await timeSearch("warmup", "Bulk"); // first search builds the index
-	const ms1 = await timeSearch("zanzibarquokka", "Bulk chat 4321");
-	const found1 = await pg
-		.locator(".results .group h3", { hasText: "Bulk chat 4321" })
-		.count();
+	await timeSearch("warmup", "none"); // first search builds the index
+	const s1 = await timeSearch("zanzibarquokka", "Bulk chat 4321");
 	check(
 		"Finds one answer among 5,000+ chats in under a second",
-		found1 > 0 && ms1 < 1000,
-		`${ms1} ms`,
+		s1.ok && s1.ms < 1000,
+		`${s1.ms} ms`,
 	);
-	// Claim: "It forgives small typos"
-	const ms2 = await timeSearch("zanzibarqokka", "Bulk chat 4321");
+	// Claim: "It forgives small typos" (a word not searched before, one letter missing)
+	const s2 = await timeSearch("pomegranatwolf", "Bulk chat 1234");
 	check(
 		"Forgives a small typo",
-		(await pg
-			.locator(".results .group h3", { hasText: "Bulk chat 4321" })
-			.count()) > 0,
-		`"zanzibarqokka", ${ms2} ms`,
+		s2.ok,
+		`"pomegranatwolf" found "pomegranatewolf" in ${s2.ms} ms`,
+	);
+	const s3 = await timeSearch("pomegranatewolf", "Bulk chat 1234");
+	check(
+		"Second search of a big history is also under a second",
+		s3.ok && s3.ms < 1000,
+		`${s3.ms} ms`,
 	);
 	// Claim: type "a site or a time, like 'sql from deepseek last month'"
 	await pg.fill("#q", "");

@@ -80,7 +80,10 @@ why nothing is a hard reject. Tuning plan in section 7.
 Speed: MediaPipe's web build needs a WebGL context even on the CPU delegate, so it cannot be timed in Node on this build
 machine (tried 23 Dec: fails at `gl_context_webgl.cc` "Couldn't create webGL context"). The new `finder` job in
 `.github/workflows/apps-taps.yml` loads it in CI Chromium under the page's own CSP and writes load and run times to the
-job summary (desktop CPU, software WebGL). Phone timings must be measured on real phones (README "Still for a person to
+job summary (desktop CPU, software WebGL). First run on this branch (23 Dec 2026, run 51365125642, 1536 x 2048 test
+picture with no face, analysed at 1024 px): runtime + both models ready in 277 ms from a local server, no CSP problems;
+first analysis 112 ms (face) + 53 ms (mask), then 10-13 ms + 15-18 ms. A phone CPU is several times slower and the first
+use also downloads 15.2 MB, so phone timings must be measured on real phones (README "Still for a person to
 do"); the app shows "Face found in N s" on every photo so a tester can read it.
 
 The mask is drawn at the finder's 1024 px analysis size and scaled up with a smooth edge (`maskToAlpha`); the background

@@ -116,7 +116,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | 74 | Data Privacy (GDPR) | done: photos never leave the phone (no upload code; CSP connect-src 'self'). The face finder runs on the phone from files served by this site; it sends nothing (23 Dec 2026) |
 | 75 | Accessibility | done 21 Nov (A331): `00-hq/site/tests/test_axe.py` (axe-core 4.10.3) at 390 px light + dark on the app, its main screens and 404 → 0 serious/critical |
 | 76 | Mobile Responsiveness | done: tap sweep PASS at 390 px light + dark (21 Nov) |
-| 77 | Performance Budgets | auto: PASS for the page. Honest note (23 Dec 2026): the face finder adds 15.2 MB (wasm 11.2 MB, face model 3.8 MB, mask model 0.25 MB) on the first photo only, loaded after the photo shows and cached; load and run times in CI Chromium are in the apps-taps "finder" job summary; phone timings still to measure (README) |
+| 77 | Performance Budgets | auto: PASS for the page. Honest note (23 Dec 2026): the face finder adds 15.2 MB (wasm 11.2 MB, face model 3.8 MB, mask model 0.25 MB) on the first photo only, loaded after the photo shows and cached; CI Chromium (23 Dec): ready in 277 ms from a local server, first analysis 112 ms face + 53 ms mask, then about 13 + 18 ms; phone timings still to measure (README) |
 | 78 | Technical Debt | done: open work tracked in ROADMAP.md (A331) and each app README |
 | 79 | Reading Documentation | done: browser API docs followed (MDN) |
 | 80 | Reading Error Messages | done: errors shown in plain words |

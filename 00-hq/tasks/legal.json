@@ -1400,12 +1400,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-23T00:00:00Z",
   "source_task": "M-b8-pinveil-launch-pack-r2",
   "pack": true,
-  "updated": "2026-12-22T23:45:34Z",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-23T00:15:55Z",
+  "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 4
+  },
+  "output": "00-hq/knowledge/L-M-b8-pinveil-launch-pack-r2.md"
  },
  {
   "id": "L-CEO-b5-20261222-3",
@@ -1455,15 +1463,17 @@
   "status": "todo",
   "created": "2026-12-23T00:00:00Z",
   "source_task": "R-b1-objections-20261222",
-  "updated": "2026-12-22T23:48:51Z",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "line 4: the quoted words \"TRAI-compliant\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"TRAI-compliant\" are not in the file reviewed; copy them exactly or drop the finding",
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-23T00:22:03Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Add finding: row 3 claims \"BotBhai works on WhatsApp\" but COMPANY FACTS says WhatsApp number parked (misleading)\n- Add finding: \"opens soon\" and \"first 3 founding businesses\" lack date (L7 urgency)\n- Add finding: WhatsApp message costs ₹0.115/₹0.86 not in COMPANY FACTS – mark UNVERIFIED or cite source\n- Add finding: row 2 \"fixed monthly price\" ambiguous across Lite/Standard tiers (L3)\n- Ensure every finding quotes exact words from the reviewed file",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  }
  },
  {
   "id": "L-R-b1-post-20261222",

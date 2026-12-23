@@ -111,6 +111,7 @@ jobs:
       - run: python3 00-hq/design/test_tap.py   # tap feedback copies + tags on every public page (Akhil, 12 Dec 2026)
       - run: python3 00-hq/design/test_motion.py   # proposed 20-transition motion kit, static checks (reel, 22 Dec 2026)
       - run: node 00-hq/agents/tooling.test.mjs
+      - run: python3 00-hq/tools/test_file_size_check.py && python3 00-hq/tools/file_size_check.py --md | tee -a "$GITHUB_STEP_SUMMARY"   # one job per file, new code <= 300 lines (Akhil's reel, 23 Dec 2026)
       - run: node 00-hq/mods/smoke.test.mjs
       - run: node 00-hq/agent-engine/flows/test_b4_review_replies.js
       - run: node 00-hq/agent-engine/flows/test_b1_frontdesk_watchdog.js

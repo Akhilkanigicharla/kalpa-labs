@@ -1,0 +1,56 @@
+-- Kalpa QR Pro (D1 / SQLite). Times are Unix ms (UTC). No IP addresses or user agents are stored.
+CREATE TABLE IF NOT EXISTS accounts (
+  id TEXT PRIMARY KEY,
+  key_hash TEXT NOT NULL UNIQUE,          -- SHA-256 of the account key; the key itself is never stored
+  created_at INTEGER NOT NULL,
+  pro_until INTEGER NOT NULL DEFAULT 0,   -- end of the paid Pro pass (0 = free)
+  pro_pid TEXT                            -- payment id of the pass that set pro_until
+);
+CREATE TABLE IF NOT EXISTS codes (
+  id TEXT PRIMARY KEY,
+  slug TEXT NOT NULL UNIQUE,
+  account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  target TEXT NOT NULL,
+  label TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  disabled INTEGER NOT NULL DEFAULT 0,    -- 1 = switched off for abuse by the owner of the service
+  disabled_reason TEXT NOT NULL DEFAULT '',
+  interstitial INTEGER NOT NULL DEFAULT 0,-- 1 = show the final website in large type before opening it
+  check_until INTEGER NOT NULL DEFAULT 0, -- after a re-point, show the check page until this time (7 days)
+  flagged INTEGER NOT NULL DEFAULT 0      -- 1 = the nightly re-scan matched a fraud list (waits for a human look)
+);
+CREATE INDEX IF NOT EXISTS codes_account ON codes(account_id, created_at);
+CREATE TABLE IF NOT EXISTS scans (
+  code_id TEXT NOT NULL REFERENCES codes(id) ON DELETE CASCADE,
+  day TEXT NOT NULL,                      -- YYYY-MM-DD (UTC)
+  country TEXT NOT NULL,                  -- two letters, or XX
+  device TEXT NOT NULL,                   -- mobile | tablet | desktop
+  n INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (code_id, day, country, device)
+);
+CREATE TABLE IF NOT EXISTS passes (
+  pid TEXT PRIMARY KEY,                   -- one payment unlocks one account
+  account_id TEXT NOT NULL REFERENCES accounts(id) ON DELETE CASCADE,
+  item TEXT NOT NULL,
+  exp INTEGER NOT NULL,
+  claimed_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS reports (
+  id TEXT PRIMARY KEY,
+  slug TEXT NOT NULL,
+  reason TEXT NOT NULL,
+  created_at INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS rate (
+  bucket TEXT PRIMARY KEY,                -- kind:who:window
+  n INTEGER NOT NULL,
+  until INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS events (       -- every create, re-point and switch-off, so a hijacked account can be traced
+  code_id TEXT NOT NULL,
+  at INTEGER NOT NULL,
+  kind TEXT NOT NULL,                     -- created | repointed | relabelled | disabled | enabled | deleted
+  detail TEXT NOT NULL DEFAULT ''
+);
+CREATE INDEX IF NOT EXISTS events_code ON events(code_id, at);

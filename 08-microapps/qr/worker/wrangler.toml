@@ -1,0 +1,21 @@
+# Kalpa QR Pro API + redirects. Not deployed: going live waits for Akhil's "go" (CLAUDE.md rule 9).
+name = "kalpa-qr"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "kalpa-qr"
+database_id = "REPLACE_AT_DEPLOY"
+
+[triggers]
+crons = ["17 3 * * *"]   # daily clean-up of old rate-limit rows (03:17 UTC)
+
+[vars]
+APP_ORIGIN = "https://kalpalabs.dpdns.org"   # the dashboard page that may call the API (CORS)
+SHORT_ORIGIN = "https://kalpa-qr.workers.dev" # placeholder until a short domain is picked
+UNLOCK_URL = "https://kalpalabs.dpdns.org/apps/api/unlock"
+PRO_ITEM = "qr-pro"
+FREE_CODES = "3"
+BLOCKED_HOSTS = ""                         # comma list, e.g. known phishing hosts
+# Secret (wrangler secret put): ADMIN_TOKEN (switches abusive codes off)

@@ -33,6 +33,7 @@
 .keyset{white-space:nowrap}
 dialog#help{width:min(560px,92vw)}
 dialog#help .keys dt{white-space:nowrap}
+@media (max-width:760px),(pointer:coarse){.site-tog{min-height:44px}}
 @media (max-width:760px){.site-tog .k{display:none}.site-bar{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.site-tog{flex:none}}
 @media (prefers-reduced-motion:reduce){.site-tog,.results>li>.group{transition:none}}
 

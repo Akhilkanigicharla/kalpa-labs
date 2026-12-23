@@ -15,7 +15,7 @@ jobs:
   test:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     defaults:
       run:
         working-directory: 04-extensions/chat-vault
@@ -37,6 +37,12 @@ jobs:
       - name: Every product-page claim, checked in real Chrome (5,000-chat history, all 7 sites)
         if: always()
         run: node tests/e2e/claims.e2e.mjs
+      - name: Meaning search in real Chrome (downloads the pinned model, learns the test exports, "bread recipe" finds sourdough)
+        if: always()
+        run: node tests/e2e/meaning.e2e.mjs
+      - name: Search from anywhere and keyboard all the way (address-bar keyword, arrows, Enter, Esc, Alt+1..7, 5,000-chat typing speed)
+        if: always()
+        run: node tests/e2e/keys.e2e.mjs
       - name: Search quality, words vs words plus meaning (downloads the pinned model on GitHub's machine)
         if: always()
         run: |
@@ -60,6 +66,8 @@ jobs:
           cp "$SRC"/../claims-report.json . 2>/dev/null || true
           cp "$SRC"/../routes-report.json . 2>/dev/null || true
           cp "$SRC"/../search-eval.md . 2>/dev/null || true
+          cp "$SRC"/../meaning-report.json . 2>/dev/null || true
+          cp "$SRC"/../keys-report.json . 2>/dev/null || true
           printf '# SearchMyAIChats screenshots\n\nBuilt from commit %s.\n' "$REF" > README.md
           git init -q -b shots/chat-vault
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A

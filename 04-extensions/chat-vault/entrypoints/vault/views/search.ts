@@ -132,7 +132,7 @@ export async function viewSearch() {
     lastQ = q;
     const p = parseQuery(q);
     for (const b of bar.querySelectorAll<HTMLElement>(".site-tog")) b.setAttribute("aria-pressed", String(p.filters.sites.includes(b.dataset.s as SiteId)));
-    chipRow.replaceChildren(...p.chips.filter((c) => c.kind !== "site").map((c) =>
+    chipRow.replaceChildren(...p.chips.map((c) =>
       h("button", { class: "chip", type: "button", "aria-label": `Remove filter ${c.label}`, onclick: () => { qInput.value = dropChip(qInput.value, c); scheduleSearch(); } }, c.label, h("span", { class: "x", "aria-hidden": "true" }, "×"))));
     const t0 = performance.now();
     const kw = index.find(p.text, p.filters, 200);

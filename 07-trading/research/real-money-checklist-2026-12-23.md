@@ -53,3 +53,11 @@ Research only, not investment advice. Daily profit cannot be promised.
 v2.0: about $1,085 a year (10.9%), win rate 24.6% (few big winners, many small losers), green days 38.5%, green months
 about half, losing years 2018 and 2021, worst drop $3,864. Monte Carlo of one year: middle $885, bad 1-in-20 -$1,705,
 good 1-in-20 $3,969; a losing year about 3 times in 10. Past results do not promise future ones.
+
+## 4. 31 Dec go-live steps (Akhil, 23 Dec: "ok do it", "Add it on 31 Dec")
+
+1. 30 Dec: one-page go-live plan to Akhil: v2.0 vs v1.9 on the demo since 23 Dec 13:38 server, real costs, half-risk start.
+2. 31 Dec, only on Akhil's yes that day: v2.0 on the real-money account at half risk (0.15% x weight), daily loss limit,
+   kill switch, Telegram alerts on every order and close; the real broker's spread and swap read from v2.0's start log.
+3. Same day, once v2.0 has moved: attach KalpaGRStyle to the demo account (handover 19 Dec, Option 1: InpRiskPct 0.30,
+   InpDayLossPct 0.5, InpOpenRiskCapPct 0.6, InpDemoOnly true, magics 770100-770106), so it never shares a day stop with v2.0.

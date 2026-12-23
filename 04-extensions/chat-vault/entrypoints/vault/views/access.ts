@@ -21,6 +21,6 @@ export async function accessPanel(id = "privacy"): Promise<HTMLElement> {
       h("span", { class: `pill ${o.granted ? "on" : "off"}` }, o.granted ? "Allowed" : "Not allowed"), " ", o.text))) : null,
     h("h3", {}, "What it can't do"),
     h("ul", { class: "nots" }, ...r.cannot.map((t) => h("li", {}, t))),
-    h("p", { class: "small muted" }, "Your chats are stored in this browser for this extension. Clearing browsing data doesn't remove them; uninstalling the extension does, so keep a backup file from Import."),
+    h("p", { class: "small muted" }, "Your chats are stored in this browser for this extension. Clearing browsing data doesn't remove them; uninstalling the extension does, so keep a backup file (Settings, Backup)."),
   );
 }

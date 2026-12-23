@@ -8,7 +8,7 @@ import { obsidianSection, scheduleAutoSync } from "../views/sync-obsidian";
 nav.push({ id: "sync", label: "Obsidian sync", icon: '<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>' });
 export const syncSections: Array<() => Promise<HTMLElement | null>> = [obsidianSection];
 routes.sync = async () => {
-  put(h("h1", {}, "Obsidian sync"), h("p", { class: "muted" }, "Keep your chats as notes in your own Obsidian folder, updated as you save. For a backup file, use Import \u2192 Locked backup."));
+  put(h("h1", {}, "Obsidian sync"), h("p", { class: "muted" }, "Keep your chats as notes in your own Obsidian folder, updated as you save. For a backup file, use Settings \u2192 Backup."));
   for (const s of syncSections) { const el = await s().catch(() => null); if (el) put(el); }
 };
 onBoot.push(() => { onReload(scheduleAutoSync); scheduleAutoSync(); });
@@ -29,7 +29,7 @@ chatTop.push((c) => {
 });
 
 // ---------- feature 11: encrypted backup to your own Google Drive. Hidden until Kalpa Labs adds its Google client ID
-// (lib/drive.ts driveReady); until then the locked backup file on the Import screen is the backup.
+// (lib/drive.ts driveReady); until then the locked backup file in Settings is the backup.
 import { driveReady, listBackups, restore, signIn, upload } from "../../../lib/drive";
 import { passOk } from "../../../lib/crypto";
 syncSections.push(async () => {

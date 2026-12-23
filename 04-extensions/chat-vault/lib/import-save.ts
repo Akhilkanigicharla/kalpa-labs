@@ -54,3 +54,13 @@ export function totalsLine(t: SaveTotals): string {
   const n = (x: number) => x.toLocaleString();
   return [`${n(t.added)} new`, `${n(t.updated)} updated`, t.same ? `${n(t.same)} already up to date` : "", t.locked ? `${n(t.locked)} in locked folders (open them, then import again)` : "", `${n(t.duplicates)} duplicates`].filter(Boolean).join(" · ");
 }
+
+/** The one line on top of an import's summary: "3 files · 1,240 chats · 12 new · 0 duplicates", with updated, up-to-date
+ *  and locked counts only when there are any. */
+export function summaryLine(files: number, t: SaveTotals): string {
+  const n = (x: number) => x.toLocaleString();
+  const chats = t.added + t.updated + t.same;
+  return [`${n(files)} ${files === 1 ? "file" : "files"}`, `${n(chats)} ${chats === 1 ? "chat" : "chats"}`, `${n(t.added)} new`,
+    t.updated ? `${n(t.updated)} updated` : "", t.same ? `${n(t.same)} already up to date` : "", t.locked ? `${n(t.locked)} in locked folders` : "",
+    `${n(t.duplicates)} duplicates`].filter(Boolean).join(" · ");
+}

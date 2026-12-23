@@ -1,9 +1,11 @@
-// "3. Drop your files here": one drop zone for any mix of zip, tgz, json, html and csv from any AI. Each file is read
-// piece by piece (lib/import-files.ts) with a progress bar, then every chat is saved without doubles (lib/import-save.ts),
-// and each file gets its own line: chats found, what was passed over, and a fixable sentence when it's the wrong file.
+// The drop zone, always on top of the import screen: any mix of zip, tgz, json, html and csv from any AI. Each file is read
+// piece by piece (lib/import-files.ts) with a progress bar, then every chat is saved without doubles (lib/import-save.ts).
+// The answer is one compact card ("3 files · 1,240 chats · 12 new · 0 duplicates", the AIs found); each file's own line
+// (chats found, what was passed over, a fixable sentence for a wrong file) is folded under it, and opened by itself when
+// a file needs the person's attention.
 import type { Imported } from "../../../lib/import-base";
 import { type FileReport, type Hint, importSource } from "../../../lib/import-files";
-import { saveBatch, totalsLine } from "../../../lib/import-save";
+import { saveBatch, summaryLine } from "../../../lib/import-save";
 import { markImported } from "../../../lib/import-wizard";
 import { fromBlob } from "../../../lib/zip-stream";
 import { reload } from "../state";
@@ -55,7 +57,8 @@ export function dropZone(): HTMLElement {
     if (!files.length || running) return;
     running = true; zone.setAttribute("aria-disabled", "true"); busy.hidden = false;
     const list = h("ul", { class: "dz-files", "aria-label": "Files read" });
-    out.replaceChildren(list);
+    const details = h("details", { class: "dz-details" }, h("summary", {}, "Each file"), list);
+    out.replaceChildren(details);
     const reports: FileReport[] = [];
     const all: Imported[] = [];
     try {
@@ -73,11 +76,18 @@ export function dropZone(): HTMLElement {
       await reload();
       if (all.length) await wizardChanged(markImported(await wizardState(), all));
       const formats = [...new Set(reports.flatMap((r) => r.formats))];
+      const sites = [...new Set(all.map((c) => c.site))];
       const n = t.added + t.updated + t.same;
+      // a file that needs attention (wrong file, damaged, nothing found) opens the details by itself
+      const attention = reports.some((r) => !r.chats.length || r.hints.some((x) => !GOOD.includes(x)));
+      details.open = attention || !n;
+      details.querySelector("summary")!.textContent = `${attention ? "Notes on " : ""}each file (${files.length})`;
       out.prepend(n
         ? h("div", { class: "notice dz-done", role: "status" },
-          h("p", {}, h("strong", {}, `Imported ${plural(n, "chat")} from ${formats.join(", ")}.`), ` ${totalsLine(t)}.`),
-          h("p", { class: "small" }, "Each chat links back to where it lives. Importing a newer export later updates these chats; it never doubles them."),
+          h("p", { class: "dz-head" }, h("strong", {}, `Imported ${plural(n, "chat")}`), formats.length ? ` from ${formats.join(", ")}` : ""),
+          h("p", { class: "dz-sum" }, summaryLine(files.length, t)),
+          sites.length ? h("div", { class: "row dz-sites" }, ...sites.map(siteBadge)) : null,
+          h("p", { class: "small muted" }, "Each chat links back to where it lives. A newer export later updates these chats; it never doubles them."),
           h("div", { class: "row" }, h("a", { class: "btn primary tap", href: "#search" }, "Search them now"), h("a", { class: "btn tap", href: "#recent" }, "Continue where I left off")))
         : h("p", { class: "field-error", role: "alert" }, files.length === 1 ? "Nothing was imported from that file. See the note under it." : "Nothing was imported. See the notes under each file."));
     } catch (e) {
@@ -108,7 +118,7 @@ export function dropZone(): HTMLElement {
   h("strong", {}, "Drop your export files here"),
   h("span", { class: "small muted", id: "dzHelp" }, "or press to choose. Zip, tgz, json, html or csv, from any AI, several at once. Read on this computer only; nothing is uploaded."));
 
-  return h("section", { class: "stack", "aria-labelledby": "wzDrop" },
-    h("h2", { id: "wzDrop" }, h("span", { class: "wz-num" }, "3"), "Drop your files here"),
+  return h("section", { class: "stack dz-top", "aria-labelledby": "wzDrop" },
+    h("h2", { id: "wzDrop", class: "sr" }, "Drop your export files"),
     zone, input, busy, out);
 }

@@ -3,6 +3,7 @@ import * as db from "../../../lib/db";
 import { SITE_IDS, SITE_NAMES, } from "../../../lib/model";
 import { allFree, chats, reload, render, settings, updateSettings } from "../state";
 import { accessPanel } from "./access";
+import { backupSection } from "./backup";
 import { h, put, safely, toast, } from "../ui";
 import type { Settings } from "../../../lib/settings";
 import { applyTheme } from "../theme";
@@ -38,6 +39,7 @@ export async function viewSettings() {
       h("label", { class: "check" }, pageBtn, h("span", {}, "Show the small Save button on AI chat pages")),
       h("p", { class: "small muted" }, "Auto-save: save the chats you open on these sites by themselves, a few seconds after the reply finishes. Off until you turn a site on."), ...autos),
     h("section", { class: "card stack" }, h("h2", {}, "Look"), h("label", { class: "stack small" }, h("span", {}, "Theme"), theme)),
+    backupSection(),
     await accessPanel(),
   );
   put(...(await each(settingsSections)));

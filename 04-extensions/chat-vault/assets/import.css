@@ -67,3 +67,26 @@
   .dz{min-height:140px}
 }
 @media (prefers-reduced-motion:reduce){.tap,.tap:active,.dz,.dz.over,.dz.tap:active{transition:none;transform:none}}
+
+/* shorter import (Dec 2026): drop zone first, one AI open at a time, a compact answer with each file folded under it */
+.dz-top .dz{min-height:150px}
+.dz-done{display:grid;gap:6px}
+.dz-done>p{margin:0}
+.dz-head{font-size:16px}
+.dz-sum{font:600 15px var(--f-body);font-variant-numeric:tabular-nums;color:var(--fg)}
+.dz-sites{gap:6px}
+.dz-details{border:1px solid var(--rule);border-radius:var(--r-m);background:var(--panel);padding:0 14px}
+.dz-details>summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600;font-size:14px;color:var(--muted)}
+.dz-details[open]>summary{border-bottom:1px solid var(--rule);margin-bottom:10px}
+.dz-details>.dz-files{padding-bottom:12px}
+.wz-card>summary{transition:background-color .15s}
+.wz-card>summary:hover{background:color-mix(in srgb,var(--accent) 4%,var(--panel))}
+.wz-card>summary .wz-hint{margin-left:auto}
+.wz-card>summary .wz-hint:empty{display:none}
+.wz-card>summary:has(.wz-hint:not(:empty))::after{margin-left:8px}
+.wz-card[open]{border-color:color-mix(in srgb,var(--accent) 40%,var(--rule))}
+.wz-card+.wz-card{margin-top:8px!important}
+.imp-more>summary{cursor:pointer;min-height:36px;display:flex;align-items:center}
+.imp-more p{margin:4px 0 8px}
+.imp-backup-note{margin-top:18px}
+@media (prefers-reduced-motion:reduce){.wz-card>summary{transition:none}}

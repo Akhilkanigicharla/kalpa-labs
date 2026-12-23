@@ -1,11 +1,15 @@
-// The import guide: "Which AIs do you use?" chips, then one card per AI with the exact steps for its export today, a
-// button to its own settings page, and where that export stands (kept on this computer, lib/import-wizard.ts).
+// The import guide: "Which AIs do you use?" chips, then one card per chosen AI with the exact steps for its export today, a
+// button to its own settings page, and where that export stands (kept on this computer, lib/import-wizard.ts). The cards
+// are an accordion: only one AI's steps are open at a time (the one just picked, or the first not yet imported), the
+// others show their name and status, so the page stays short.
 import { GUIDES, guideFor } from "../../../lib/export-guides";
 import { loadWizard, pick, reminder, saveWizard, setStatus, type Status, STATUS_LABEL, type WizardState } from "../../../lib/import-wizard";
 import { SITE_IDS, SITE_NAMES, type SiteId } from "../../../lib/model";
 import { h, siteBadge } from "../ui";
 
 let state: WizardState | null = null;
+/** The AI whose steps are open; undefined until the page decides (the first chosen AI not imported yet). */
+let openSite: SiteId | null | undefined;
 const listeners: Array<() => void> = [];
 /** The guide redraws itself after an import marks AIs as imported (views/import-drop.ts). */
 export async function wizardChanged(next: WizardState) { state = next; await saveWizard(next); for (const fn of listeners) fn(); }
@@ -31,8 +35,13 @@ function card(site: SiteId, s: WizardState): HTMLElement {
     g.honest ? h("p", { class: "small muted" }, g.honest) : null,
     h("p", { class: "small muted" }, "Steps checked 23 Dec 2026 · ", ...g.sources.flatMap((u, i) => [i ? " · " : "", h("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, i ? "more" : "source")])),
   );
-  const d = h("details", { class: "card wz-card", "data-site": site, open: st !== "imported" },
-    h("summary", {}, siteBadge(site), h("span", { class: "wz-name" }, name), statusPill(st)), body);
+  const d = h("details", { class: "card wz-card", "data-site": site, name: "wz-ai", open: site === openSite },
+    h("summary", {}, siteBadge(site), h("span", { class: "wz-name" }, name), statusPill(st), h("span", { class: "wz-hint small muted" }, site === openSite ? "" : "Show steps")), body);
+  d.addEventListener("toggle", () => {
+    if (d.open) openSite = site; else if (openSite === site) openSite = null;
+    const hint = d.querySelector(".wz-hint");
+    if (hint) hint.textContent = d.open ? "" : "Show steps";
+  });
   return d;
 }
 
@@ -48,19 +57,20 @@ export async function wizard(): Promise<HTMLElement> {
       ...SITE_IDS.map((site) => {
         const on = s.picked.includes(site);
         return h("button", { type: "button", class: "wz-chip tap", "aria-pressed": String(on), "data-site": site,
-          onclick: () => void wizardChanged(pick(s, site, !on)) }, h("span", { class: "dot", "data-s": site, "aria-hidden": "true" }), SITE_NAMES[site]);
+          onclick: () => { if (!on) openSite = site; else if (openSite === site) openSite = null; void wizardChanged(pick(s, site, !on)); } }, h("span", { class: "dot", "data-s": site, "aria-hidden": "true" }), SITE_NAMES[site]);
       }));
     const picked = GUIDES.filter((g) => s.picked.includes(g.site));
+    if (openSite === undefined) openSite = picked.find((g) => s.sites[g.site]?.status !== "imported")?.site ?? null;
     const done = picked.filter((g) => s.sites[g.site]?.status === "imported").length;
     host.replaceChildren(
       h("section", { class: "card stack" },
         h("h2", {}, h("span", { class: "wz-num" }, "1"), "Which AIs do you use?"),
         h("p", { class: "small muted" }, "Pick each one. We'll show the exact steps to get your history from it."), chips),
       h("section", { class: "stack", "aria-labelledby": "wzAsk" },
-        h("h2", { id: "wzAsk" }, h("span", { class: "wz-num" }, "2"), "Ask each AI for your file",
+        h("h2", { id: "wzAsk" }, h("span", { class: "wz-num" }, "2"), "Get your file from each",
           picked.length ? h("span", { class: "small muted wz-count" }, ` ${done} of ${picked.length} imported`) : ""),
         picked.length
-          ? h("p", { class: "small muted" }, "Most AIs email the file later, so ask them all now. We remember where each one stands, even if you close this page.")
+          ? h("p", { class: "small muted" }, "Most AIs email the file later, so ask them all now. Open one at a time; we remember where each stands.")
           : h("div", { class: "card wz-empty" }, h("p", {}, "Pick the AIs you use above and the steps for each appear here.")),
         ...picked.map((g) => card(g.site, s))),
     );

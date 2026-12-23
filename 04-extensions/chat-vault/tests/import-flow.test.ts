@@ -7,7 +7,7 @@ import * as db from "../lib/db";
 import { GUIDES } from "../lib/export-guides";
 import type { Imported } from "../lib/import-base";
 import { importFile } from "../lib/import-files";
-import { foldBatch, saveBatch, totalsLine } from "../lib/import-save";
+import { foldBatch, saveBatch, summaryLine, totalsLine } from "../lib/import-save";
 import { emptyWizard, loadWizard, markImported, pick, reminder, saveWizard, setStatus, siteOfFormat } from "../lib/import-wizard";
 import { type Chat, makeMsg, SITE_IDS } from "../lib/model";
 import { exactLink, recentChats, when } from "../lib/recent";
@@ -38,6 +38,8 @@ describe("importing again", () => {
     const t = await saveBatch([chat("a", ["hi", "hello", "more?", "sure"], { updatedAt: 9 }), chat("b", ["q", "a"]), chat("c", ["new", "one"])]);
     expect(t).toEqual({ added: 1, updated: 1, same: 1, locked: 0, duplicates: 0 });
     expect(totalsLine(t)).toBe("1 new · 1 updated · 1 already up to date · 0 duplicates");
+    expect(summaryLine(3, t)).toBe("3 files · 3 chats · 1 new · 1 updated · 1 already up to date · 0 duplicates");
+    expect(summaryLine(1, { added: 1240, updated: 0, same: 0, locked: 0, duplicates: 0 })).toBe("1 file · 1,240 chats · 1,240 new · 0 duplicates");
     expect((await db.getChat("chatgpt:a"))!.messages).toHaveLength(4);
   });
   it("the same chat in two dropped files at once is folded into one", () => {

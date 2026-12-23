@@ -723,6 +723,22 @@
    "rice": 0.0,
    "id": "IDEA0045",
    "at": "2026-12-23T15:42:36Z"
+  },
+  {
+   "title": "Standardize Technical Program Management for API Launches",
+   "kind": "reliability",
+   "why": "The Technical Program Manager has the highest rating (3.5 stars) but only 1 good outcome out of 3 tasks. Scaling this proven process to all new API and app launches will reduce the 3.0-star average of the CEO/CoS orchestrators by ensuring technical deliverables are reliable before release, directly supporting the goal of being 'more reliable' and preventing lost sales due to buggy launches.",
+   "by": "exec-gatekeeper",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0046",
+   "at": "2026-12-23T16:04:08Z"
   }
  ]
 }

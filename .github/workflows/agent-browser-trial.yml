@@ -42,4 +42,4 @@ jobs:
           DO_NOT_TRACK: "1"
         run: python3 00-hq/tools/agent_browser_trial.py --md trial.md
       - if: always()
-        run: test -f trial.md && cat trial.md >> "$GITHUB_STEP_SUMMARY" || true
+        run: if [ -f trial.md ]; then cat trial.md >> "$GITHUB_STEP_SUMMARY"; fi

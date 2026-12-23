@@ -902,6 +902,31 @@
     ]
    },
    "started": "2026-12-23T11:27:13Z"
+  },
+  {
+   "id": "AR016",
+   "agent": "BotBhai",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never exceed 5 items in any list, and strictly mark any external or unprovided facts as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.25,
+    "n": 4,
+    "passes": 1
+   },
+   "snapshot": {
+    "K154": [
+     3,
+     false
+    ],
+    "K157": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T11:39:07Z"
   }
  ],
  "log": [
@@ -1071,6 +1096,15 @@
    "line": "Mark any external or unavailable event dates as UNVERIFIED or use explicit fallback text if not found directly in the provided files.",
    "baseline_rate": 0.25,
    "baseline_n": 8
+  },
+  {
+   "at": "2026-12-23T11:39:07Z",
+   "event": "started",
+   "id": "AR016",
+   "agent": "BotBhai",
+   "line": "Never exceed 5 items in any list, and strictly mark any external or unprovided facts as UNVERIFIED.",
+   "baseline_rate": 0.25,
+   "baseline_n": 4
   }
  ],
  "floor_since": {}

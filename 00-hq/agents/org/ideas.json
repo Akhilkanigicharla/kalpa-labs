@@ -415,6 +415,38 @@
    "rice": 0.0,
    "id": "IDEA0026",
    "at": "2026-12-23T11:39:09Z"
+  },
+  {
+   "title": "Implement Mandatory Task Completion & Quality Gates for Low-Performing Roles",
+   "kind": "process",
+   "why": "The Chief of Staff (2/7 good) and Technical Program Manager (1/3 good) show significant gaps in task completion and quality. Implementing a strict 'Gatekeeper' process where tasks are not marked complete until they meet a defined quality threshold (e.g., 4+ stars or peer review) will reduce rework and improve reliability, directly addressing the 'more reliable' goal.",
+   "by": "exec-gatekeeper",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0027",
+   "at": "2026-12-23T12:03:42Z"
+  },
+  {
+   "title": "Automated Owner Registry Sync for Task Accountability",
+   "kind": "reliability",
+   "why": "The Owner Registry Keeper has 0 tasks logged, indicating a lack of active usage or integration. Automating the registry to log every task assignment and completion ensures full traceability and accountability, preventing 'lost' work and improving the professional image of the internal operations.",
+   "by": "exec-gatekeeper",
+   "reach": 50.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0028",
+   "at": "2026-12-23T12:03:42Z"
   }
  ]
 }

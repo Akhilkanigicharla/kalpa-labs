@@ -927,6 +927,67 @@
     ]
    },
    "started": "2026-12-23T11:39:07Z"
+  },
+  {
+   "id": "AR017",
+   "agent": "Pixel",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Verify every technical architecture claim and file path strictly against the provided repository files; mark any unsupported detail as UNVERIFIED to prevent factual contradictions."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "R-b1-enhance-20261210": [
+     2,
+     false
+    ],
+    "R-b1-enhance-20261217": [
+     0,
+     true
+    ],
+    "R-b2-enhance-20261211": [
+     2,
+     false
+    ],
+    "R-b2-enhance-20261218": [
+     0,
+     true
+    ],
+    "R-b3-enhance-20261212": [
+     1,
+     true
+    ],
+    "R-b3-enhance-20261219": [
+     0,
+     false
+    ],
+    "K322": [
+     0,
+     true
+    ],
+    "R-b4-enhance-20261213": [
+     1,
+     false
+    ],
+    "R-b4-enhance-20261220": [
+     0,
+     false
+    ],
+    "R-b6-enhance-20261208": [
+     3,
+     false
+    ],
+    "R-b6-enhance-20261222": [
+     2,
+     false
+    ]
+   },
+   "started": "2026-12-23T12:03:39Z"
   }
  ],
  "log": [
@@ -1105,6 +1166,15 @@
    "line": "Never exceed 5 items in any list, and strictly mark any external or unprovided facts as UNVERIFIED.",
    "baseline_rate": 0.25,
    "baseline_n": 4
+  },
+  {
+   "at": "2026-12-23T12:03:39Z",
+   "event": "started",
+   "id": "AR017",
+   "agent": "Pixel",
+   "line": "Verify every technical architecture claim and file path strictly against the provided repository files; mark any unsupported detail as UNVERIFIED to prevent factual contradictions.",
+   "baseline_rate": 0.3,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

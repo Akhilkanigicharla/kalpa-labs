@@ -2664,7 +2664,7 @@
   "owner": "Nyaya",
   "title": "Weekly compliance check of the live company site and privacy notice (Wednesday)",
   "details": "Follow your SOP. Check the home page and the privacy notice against DPDP, ASCI, TRAI, WhatsApp policy and honest-claims rules. Quote the exact words for every problem.",
-  "status": "review",
+  "status": "done",
   "read": [
    "00-hq/site/index.html",
    "00-hq/site/privacy.html"
@@ -2684,6 +2684,9 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-hq-compliance-20261223.md"
+  "output": "00-hq/knowledge/R-hq-compliance-20261223.md",
+  "reviewed": "2026-12-23T00:34:08Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft correctly identifies specific site text issues, cites exact wording, and aligns with compliance checks without adding unverifiable information.",
+  "closed_by": "closer (free models)"
  }
 ]

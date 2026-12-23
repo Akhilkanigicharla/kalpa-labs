@@ -30,6 +30,8 @@ export default defineConfig({
     optional_permissions: [...(process.env.E2E_HISTORY ? [] : (["history"] as const))],
     optional_host_permissions: ["https://kalpalabs.dpdns.org/*"],
     side_panel: { default_path: "sidepanel.html" },
+    // "ai" + space in Chrome's address bar searches the vault (suggestions come from this computer only; no permission)
+    omnibox: { keyword: "ai" },
     action: { default_title: BRAND.name },
     commands: {
       "save-chat": { suggested_key: { default: "Alt+Shift+S" }, description: "Save the chat on this page" },

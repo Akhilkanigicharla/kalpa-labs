@@ -173,3 +173,7 @@ details.outline li{margin:6px 0}
 .linkish:hover { text-decoration: underline; }
 .sp-prompts { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 @media (pointer:coarse),(max-width:600px){pre .copy{min-height:44px;min-width:56px}}
+/* side panel results: one picked row, the searched words marked */
+.sp-results{display:grid;gap:2px}
+.sp-results li[aria-selected=true] .hit{background:color-mix(in srgb,var(--accent) 10%,var(--panel));box-shadow:inset 3px 0 0 var(--accent)}
+.sp-results mark{background:color-mix(in srgb,var(--gold) 38%,transparent);color:inherit;border-radius:3px;padding:0 1px}

@@ -1,8 +1,11 @@
 // The extension's background: saves what the page reader sends, opens the side panel from the toolbar button,
-// runs the keyboard shortcut and tidies the trash. It has no network code at all (Pro checks run in the vault page).
+// runs the keyboard shortcut, answers searches from the address bar ("ai" + words) and the side panel from its own
+// cached index (lib/bg-index.ts), and tidies the trash. It has no network code at all (Pro checks run in the vault page).
 import { cleanParts } from "../lib/parts";
 import { type Access, accessOf, diffAccess, MANIFEST_KEY, UPDATE_KEY, type UpdateNote } from "../lib/trust";
 import { changeNote } from "../lib/changes";
+import { changed, getIndex, stale, warm } from "../lib/bg-index";
+import { defaultDescription, type QuickHit, quickSearch, suggestions, target } from "../lib/omnibox";
 import { emptyOldTrash, kvSet, saveChat, saveLinks } from "../lib/db";
 import { chatFromVisit, findInHistory } from "../lib/history";
 import { SITE_IDS, type SiteId } from "../lib/model";
@@ -20,7 +23,10 @@ export default defineBackground(() => {
   // "Find chats I've opened" (lib/history.ts), only once the person has allowed reading history: keep each AI chat page
   // they open as a link, and look through history again when Chrome starts, so nothing is lost when Chrome forgets a visit.
   // after every write, one small note tells open vault pages which chats to refresh (lib/changes.ts)
-  const tell = (ids: string[]) => browser.storage.local.set(changeNote(ids)).catch(() => {});
+  const tell = (ids: string[]) => {
+    void changed(ids.length > 200 ? null : ids).catch(() => {});   // the address bar's index too
+    return browser.storage.local.set(changeNote(ids)).catch(() => {});
+  };
   const scan = async () => {
     if (!browser.history) return;
     const found = await findInHistory(browser.history as never);
@@ -61,6 +67,40 @@ export default defineBackground(() => {
         setTimeout(() => void browser.action.setBadgeText({ text: "", tabId: sender.tab?.id }), 3000);
       }
     }).catch(() => reply({ ok: false }));
+    return true;
+  });
+
+  // Address bar: "ai" then a space, then words. Up to 5 chats as you type (120 ms after the last key, from memory);
+  // Enter opens the picked chat at its matching message, or the vault's search for the words.
+  let typed = "", timer: ReturnType<typeof setTimeout> | undefined, targets = new Map<string, QuickHit>();
+  browser.omnibox.setDefaultSuggestion({ description: defaultDescription("") });
+  browser.omnibox.onInputStarted.addListener(() => warm());
+  browser.omnibox.onInputChanged.addListener((text, suggest) => {
+    typed = text;
+    browser.omnibox.setDefaultSuggestion({ description: defaultDescription(text) });
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      void getIndex().then((index) => {
+        if (text !== typed) return;   // a newer key came while the index was being read
+        const s = suggestions(quickSearch(index, text, 5), text);
+        targets = s.targets;
+        suggest(s.list);
+      }).catch(() => {});
+    }, 120);
+  });
+  browser.omnibox.onInputEntered.addListener((text, disposition) => {
+    const url = browser.runtime.getURL(target(text, targets, typed) as "/vault.html");
+    if (disposition === "currentTab") void browser.tabs.update({ url });
+    else void browser.tabs.create({ url, active: disposition === "newForegroundTab" });
+  });
+  // Quick search for the extension's own pages (the side panel); a vault page that changed chats says so.
+  browser.runtime.onMessage.addListener((m: { type?: string; text?: unknown; limit?: unknown }, sender, reply) => {
+    const own = sender.id === browser.runtime.id && !!sender.url?.startsWith(browser.runtime.getURL("/"));
+    if (m?.type === "vault:changed") { if (own) stale(); return false; }
+    if (m?.type !== "quick:search") return false;
+    if (!own) { reply({ hits: [] }); return false; }
+    const limit = Math.min(20, Math.max(1, Number(m.limit) || 8));
+    getIndex().then((index) => reply({ hits: quickSearch(index, String(m.text ?? "").slice(0, 500), limit) }), () => reply({ hits: [] }));
     return true;
   });
 

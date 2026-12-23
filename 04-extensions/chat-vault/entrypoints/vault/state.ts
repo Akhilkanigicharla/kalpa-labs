@@ -22,6 +22,8 @@ const after: Array<() => void> = [];
 export const onReload = (fn: () => void) => { after.push(fn); };
 
 export async function reload() {
+  // after the first load, a reload follows a change made here (import, rename, delete): the address bar's index re-checks
+  if (ready) void browser.runtime.sendMessage({ type: "vault:changed" }).catch(() => {});
   [chats, folders] = await Promise.all([db.allChats(), db.allFolders()]);
   // chats in a locked folder that is open this session are read in memory only (never written back as plain text)
   if (openKeys.size) chats = await Promise.all(chats.map((c) => { const k = c.sealed && c.folderId ? openKeys.get(c.folderId) : undefined; return k ? openChat(c, k).catch(() => c) : c; }));

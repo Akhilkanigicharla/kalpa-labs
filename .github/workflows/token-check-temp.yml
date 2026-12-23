@@ -1,0 +1,32 @@
+# Temporary (23 Dec 2026): does GH_DISPATCH_TOKEN create a pull request today? Opens a draft PR from this branch,
+# closes it and deletes the branch. Prints only HTTP codes, the token's expiry header and GitHub's error text.
+name: token-check-temp
+on:
+  push:
+    branches: ["token-check/**"]
+permissions: { contents: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Open, close and clean up a throwaway draft PR with GH_DISPATCH_TOKEN
+        env:
+          TOK: ${{ secrets.GH_DISPATCH_TOKEN }}
+          REPO: ${{ github.repository }}
+          BR: ${{ github.ref_name }}
+        run: |
+          [ -n "$TOK" ] || { echo "GH_DISPATCH_TOKEN: missing"; exit 1; }
+          api() { curl -sS -o /tmp/out.json -D /tmp/h.txt -w '%{http_code}' -H "Authorization: Bearer $TOK" \
+                  -H "Accept: application/vnd.github+json" -H "X-GitHub-Api-Version: 2022-11-28" "$@"; }
+          echo "token type: $(printf '%s' "$TOK" | cut -c1-11 | sed 's/[A-Za-z0-9]*$//')…"
+          code=$(api "https://api.github.com/repos/$REPO"); echo "read repo: $code"
+          grep -i -E "github-authentication-token-expiration|x-accepted-github-permissions" /tmp/h.txt || true
+          code=$(api -X POST "https://api.github.com/repos/$REPO/pulls" \
+                 -d "{\"title\":\"token check (closing now)\",\"head\":\"$BR\",\"base\":\"main\",\"draft\":true,\"body\":\"Automatic check that GH_DISPATCH_TOKEN can open a pull request. Closed at once.\"}")
+          echo "create draft PR: $code"
+          grep -i -E "x-accepted-github-permissions|github-authentication-token-expiration" /tmp/h.txt || true
+          python3 -c "import json;d=json.load(open('/tmp/out.json'));print('message:', d.get('message'), '| errors:', d.get('errors'), '| number:', d.get('number'))"
+          n=$(python3 -c "import json;print(json.load(open('/tmp/out.json')).get('number') or '')")
+          if [ -n "$n" ]; then code=$(api -X PATCH "https://api.github.com/repos/$REPO/pulls/$n" -d '{"state":"closed"}'); echo "close PR $n: $code"; fi
+          code=$(api -X DELETE "https://api.github.com/repos/$REPO/git/refs/heads/$BR"); echo "delete branch: $code"

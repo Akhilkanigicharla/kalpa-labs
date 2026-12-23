@@ -165,5 +165,16 @@ jobs:
         run: |
           ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" \
             'free -m | head -2; systemctl is-active kalpa-brain.service; systemctl show kalpa-brain.service -p MemoryCurrent; sudo journalctl -u kalpa-brain -n 25 --no-pager -o cat | cut -c1-220'
+          # Notion index: counts only (page titles stay off this public log), plus whether the 23 Dec pages are in it
+          ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'sudo python3 -I -c "
+          import sqlite3, os
+          p = \"/var/lib/kalpa-brain/notion.sqlite\"
+          if not os.path.exists(p): print(\"notion index: none yet\"); raise SystemExit
+          d = sqlite3.connect(p)
+          n, pages = d.execute(\"SELECT count(*), count(DISTINCT src) FROM kb\").fetchone()
+          print(\"notion index:\", pages, \"pages,\", n, \"pieces, built\", d.execute(\"SELECT v FROM meta WHERE k=\x27built\x27\").fetchone())
+          for t in (\"Company status\", \"standing rules\", \"Gold bot\"):
+              print(\" has\", repr(t) + \":\", bool(d.execute(\"SELECT 1 FROM kb WHERE src LIKE ? LIMIT 1\", (\"%\" + t + \"%\",)).fetchone()))
+          "' || true
       - if: always()
         run: rm -f ~/.ssh/oracle

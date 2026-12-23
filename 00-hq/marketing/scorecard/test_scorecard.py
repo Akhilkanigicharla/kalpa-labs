@@ -57,6 +57,12 @@ class Card(unittest.TestCase):
     def test_store_users_with_thousands_separator(self):
         self.assertEqual(sc.installs(NOW), {"ok": True, "users": 1234})
 
+    def test_store_page_without_count_says_what_came_back(self):
+        sc.HTTP = lambda *a, **k: "<html>consent.google.com</html>"
+        self.assertEqual(sc.installs(NOW)["why"], "store page gave a consent page")
+        sc.HTTP = lambda *a, **k: "<html>5\u00a0users</html>"
+        self.assertEqual(sc.installs(NOW), {"ok": True, "users": 5})
+
     def test_sales_only_last_24h_and_paid(self):
         doc = {"ok": True, "sales": [
             {"at": "2026-12-23T10:00:00Z", "amount": 19900, "currency": "INR", "state": "paid"},

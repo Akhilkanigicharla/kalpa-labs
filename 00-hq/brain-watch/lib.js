@@ -3,8 +3,11 @@
 // It does three small jobs, all inside the free plan (100k requests/day, 10 ms CPU each, waiting on D1/fetch is not CPU):
 //  1. takes a heartbeat from the brain's box every 5 min (POST /beat, Bearer BEAT_KEY), with a copy of its state file;
 //  2. every 15 min, if no box has beaten for QUIET_MIN minutes, tells Akhil once on Telegram, and once when it is back;
-//  3. gives the latest state copy back (GET /state) so a new box (the Ampere A1, when Oracle has room) starts where the old one stopped.
-// It never posts publicly, never touches GitHub, never holds a model key. Pure functions here; worker.js only wires them.
+//  3. gives the latest state copy back (GET /state) so a new box (the Ampere A1, when Oracle has room) starts where the old one stopped;
+//  4. answers as the brain's last model (POST /v1/chat/completions, OpenAI shape) from Workers AI through the account's own
+//     AI binding (10,000 free neurons a day), so the box needs no Cloudflare token. Akhil, 23 Dec 2026: "setup zerogpu or use
+//     telegram serverless bots or any chinese or opensource compute ... which best for us". ZeroGPU needs HF PRO; this is free.
+// It never posts publicly, never touches GitHub, never holds a model key (the AI binding is the account's own). Pure functions here; worker.js only wires them.
 
 export const MAX_STATE = 256 * 1024;   // bytes of state.json kept per host
 export const KEEP_BEATS = 2016;        // about 7 days at one beat every 5 min
@@ -64,6 +67,39 @@ export function decide(active, any, alerted, nowSec, quietMin) {
   return { alert: false };
 }
 
+export const AI_MODELS = ["@cf/zai-org/glm-4.7-flash", "@cf/google/gemma-4-26b-a4b-it"];
+const MAX_CHAT = 64 * 1024;
+
+// Pull the answer text out of whichever shape the model returns ({response}, OpenAI choices, or Responses output).
+export function answerText(r) {
+  if (!r) return "";
+  if (typeof r.response === "string") return r.response;
+  const c = r.choices && r.choices[0] && r.choices[0].message;
+  if (c && typeof c.content === "string") return c.content;
+  if (typeof r.output_text === "string") return r.output_text;
+  return "";
+}
+
+export async function chat(env, body) {
+  if (!env.AI) return { status: 503, error: "no AI binding" };
+  let req;
+  try { req = JSON.parse(body); } catch { return { status: 400, error: "bad json" }; }
+  const msgs = Array.isArray(req.messages) ? req.messages.filter((m) => m && typeof m.content === "string" &&
+    ["system", "user", "assistant"].includes(m.role)).map((m) => ({ role: m.role, content: m.content })) : [];
+  if (!msgs.length) return { status: 400, error: "no messages" };
+  const max_tokens = Math.min(Math.max(Number(req.max_tokens) || 1024, 16), 2048);
+  const temperature = Math.min(Math.max(Number(req.temperature ?? 0.2), 0), 1);
+  for (const model of AI_MODELS) {
+    try {
+      const out = await env.AI.run(model, { messages: msgs, max_tokens, temperature });
+      const text = answerText(out).replace(/<think>[\s\S]*?<\/think>/g, "").trim();
+      if (text) return { status: 200, json: { id: "bw-" + Date.now(), object: "chat.completion", model,
+        choices: [{ index: 0, message: { role: "assistant", content: text }, finish_reason: "stop" }] } };
+    } catch (e) { /* next model; quota or capacity errors fall through */ }
+  }
+  return { status: 503, error: "no Workers AI model answered" };
+}
+
 export async function sendTelegram(env, text, fetchFn = fetch) {
   const chat = String(env.CEO_CHAT_ID || "");
   if (!env.TELEGRAM_BOT_TOKEN || !/^\d{3,15}$/.test(chat)) return false;   // private chat ids only, never a channel or group
@@ -97,6 +133,12 @@ export async function handleFetch(req, env, now = Date.now()) {
       : await db.prepare("SELECT host, ts, body FROM state_backup ORDER BY ts DESC LIMIT 1").first();
     if (!row) return new Response("no state yet", { status: 404 });
     return new Response(row.body, { headers: { "content-type": "application/json", "x-brain-host": row.host, "x-brain-ts": String(row.ts) } });
+  }
+  if (url.pathname === "/v1/chat/completions" && req.method === "POST") {
+    const body = await req.text();
+    if (body.length > MAX_CHAT) return new Response("too big", { status: 413 });
+    const r = await chat(env, body);
+    return r.json ? Response.json(r.json) : Response.json({ error: { message: r.error } }, { status: r.status });
   }
   if (url.pathname === "/status" && req.method === "GET") {
     const { results } = await db.prepare("SELECT host, MAX(ts) AS ts, service, mem_free_mb, load1, state_age_s FROM beats GROUP BY host ORDER BY ts DESC").all();

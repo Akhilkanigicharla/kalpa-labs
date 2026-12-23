@@ -27,9 +27,9 @@ Other sources read for this file: `00-hq/handover/gold-bot.md`, the gold-bot cha
 | Scalp brain, +$2/+$3 quick trades (22 Dec, A520) | Many quick wins | PR 180 | All negative after costs: +$2 ML -$1,334, +$3 ML -$1,311 | Out as fixed-$ targets; quick wins re-tested as +1R halves of v1.9's own trades (A546 q) |
 | Quick-trade ML brain (22 Dec, A521) | LightGBM picks M5 quick trades | PR 180 | Fails all 3 rules: -$1,681 at double costs | Out; best shape (+1.5/-1 ATR, +$184) queued for 2027 data |
 | Top-down 4H/1H/15M/5M reel (23 Dec, A545) | Direction, liquidity, setup, confirmation | PR 214 | Nothing beats v1.9; 4H EMA50 switch $9,959 but drop $3,484 | Input: td_score is the "confirmations agree" test for scale-in (A546 s) |
-| Forecast "6-7 setups ahead" (23 Dec, A546) | Best ML model predicts next setups; re-plan when wrong | A546 forecast_bench | (see quant-brain note section 4) | Daily planner lists the next setups with probability and invalidation |
-| Technical + fundamental drivers (23 Dec) | US dollar, real yields, Fed/CPI days | A546 m | (see section 4) | Input to the forecast model (FRED DTWEXBGS, DFII10; event timing already in) |
-| Scale-in + quick win + runner (23 Dec) | More trades when confirmed; quick profit + runners | A546 q, s, qs | (see section 4) | Tested against v1.9 |
+| Forecast "6-7 setups ahead" (23 Dec, A546) | Best ML model predicts next setups; re-plan when wrong | A546 forecast_bench + quant_brain_v2 | Benchmark: quant-brain note 4c. As a filter on v1.9 the 24 h LightGBM forecast passed (+$611, drop -$264) but the gain is small and depends on the seed | Daily planner lists the next setups with probability and invalidation |
+| Technical + fundamental drivers (23 Dec) | US dollar, real yields, Fed/CPI days | A546 m | $11,144 but worst drop $3,054 (fails); best in 2021-2024 | Input to the forecast model (FRED DTWEXBGS, DFII10; event timing already in) |
+| Scale-in + quick win + runner (23 Dec) | More trades when confirmed; quick profit + runners | A546 q, s, qs | Quick win + runner $1,783 (cuts the big winners); scale-in $9,105 with a bigger drop (random adds do as well) | Out |
 | Agent swarm (23 Dec) | One agent per job, best free model each | built | daily workflow | Roles: market research, data, model picker, setup planner, risk, judge, demo watcher |
 
 ## 3. Every resource from the 22 Dec inventory, row by row

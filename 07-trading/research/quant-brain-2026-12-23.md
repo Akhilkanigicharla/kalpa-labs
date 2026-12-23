@@ -61,13 +61,83 @@ cap, $150 day stop, double costs, 2017 to Dec 2026 out of sample. Win rule: more
 2 of 3 blocks, luck test (20 random versions of the same size; at most 4 reach its profit). Reported for each: share
 of green days, worst day, daily Sharpe, because the aim is steady daily profit.
 
-## 4. Results
-
-(filled in from the runs)
-
-## 5. Robustness of the forecast gate (A546b), written after section 4's first result and before its own run
+## 3b. Robustness of the forecast gate (A546b), written after section 4's first result and before its own run
 
 The forecast gate (g) was the one version that passed. research/quant_brain_robust.py checks, without picking anything
 new (the candidate stays g at 0.40): neighbouring cut-offs 0.35 / 0.45 / 0.50, three more model seeds, monthly refits,
 five label-shuffle twins (a real signal should beat a model trained on shuffled outcomes), and year by year, last 12
 months, green days, worst day and daily Sharpe against v1.9.
+
+## 4. Results (brain: run 51280320927 job "brain"; verify_ml.py PASS. Forecast benchmark: see 4c)
+
+### 4a. The brain designs against v1.9 (2017 to Dec 2026, all out of sample, fixed $10K, double costs)
+
+| Version | Trades | Win | Profit (2x cost) | PF (2x cost) | Worst drop | 2017-20 | 2021-24 | 2025-Dec 26 | Random versions at least as good |
+|---|---|---|---|---|---|---|---|---|---|
+| a v1.9 (demo now) | 11,712 | 24.9% | $9,498 | 1.12 | $2,987 | $1,918 | $3,358 | $4,223 | - |
+| q quick win + runner | 19,654 legs | 36.8% | $1,783 | 1.03 | $2,621 | $216 | -$1,188 | $2,755 | - |
+| s scale-in on confirmation | 13,007 | 27.1% | $9,105 | 1.11 | $3,112 | $1,981 | $2,826 | $4,298 | 12/20 |
+| qs both | 20,941 legs | 37.4% | $1,347 | 1.02 | $2,890 | $180 | -$1,639 | $2,806 | 12/20 |
+| **g forecast gate** | 10,989 | 25.0% | **$10,109** | 1.14 | **$2,723** | $2,645 | $3,579 | $3,885 | 2/20 |
+| m forecast gate + macro | 9,843 | 25.1% | $11,144 | 1.17 | $3,054 | $1,082 | $5,214 | $4,848 | 0/20 |
+
+- **Quick win + runner loses most of the money.** v1.9 wins only 1 trade in 4; its profit comes from the few trades
+  that run far. Taking half off at +1R raises the win rate to 37% but cuts exactly those winners, and on a $10K
+  account half-size orders often fall under the minimum lot. Quick wins are the wrong tool for this bot.
+- **Scale-in on confirmation adds risk, not profit:** random extra entries of the same size do as well 12 times in 20.
+- **The forecast gate (g) passes the pre-registered rule:** +$611 and a $264 smaller worst drop, better in 2017-2020
+  and 2021-2024, a little worse in 2025-Dec 2026. The forecast does sort v1.9's trades: trades it gave their own direction
+  under 40% averaged -0.13 R after double costs (869 trades), 40-45% -0.12 R (1,883), 55-60% +0.43 R (1,831).
+- **Adding the dollar and real yields (m)** made more money ($11,144) but a bigger worst drop ($3,054), so it fails.
+
+### 4b. Robustness of g (section 3b's checks; run 51285363458)
+
+| Check | Profit (2x cost) | Worst drop | Last 12 months | Green days | Daily Sharpe |
+|---|---|---|---|---|---|
+| v1.9 | $9,498 | $2,987 | $3,366 | 38.5% | 0.63 |
+| g, seed 0 (the run above) | $10,109 | $2,723 | $2,869 | 38.6% | 0.70 |
+| g, seed 1 / 2 / 3 | $9,678 / $9,833 / $9,548 | $2,899 / $2,827 / $2,831 | $2,725 / $2,831 / $3,021 | 38.5% / 38.1% / 38.0% | 0.67 / 0.68 / 0.66 |
+| g, monthly refits | $9,835 | $2,792 | $2,749 | 38.2% | 0.68 |
+| cut 0.35 / 0.45 / 0.50 | $9,393 / $11,217 / $8,937 | $2,908 / $3,211 / $2,973 | $2,859 / $3,047 / $2,143 | | 0.64 / 0.84 / 0.88 |
+| 5 label-shuffle twins | $9,339 to $9,593 (0 of 5 reach $10,109) | $2,977 to $3,175 | | | |
+
+Reading: the gate's effect is real but small. Every seed and the monthly version keep a smaller worst drop than v1.9
+and make $50 to $611 more over ten years, while shuffled-label twins look just like v1.9. The size of the gain depends
+on the seed (seed 0 was the best of four), and in the last 12 months every version of the gate made $345 to $641 less
+than v1.9. Green days do not change (about 38%). So the gate is a modest risk trim, not a money machine.
+
+### 4c. Forecast benchmark (forecast_bench.py)
+
+(filled in when its run finishes)
+
+## 5. Decision and what it means for "profit every day"
+
+- v1.9 stays on the demo. The forecast gate is the only candidate; its gain is thin and it lagged v1.9 over the last
+  12 months, so it is put on a forward test first: the daily plan marks every setup the gate would skip, and the demo
+  check can compare those against the demo's real trades. It goes to the demo only on Akhil's yes; doing so needs an EA
+  input and a small forecast file written on the server (not built yet).
+- Daily profit: v1.9 and every version tested here close about 38% of trading days in profit (worst day -$188 on $10K).
+  The versions that raised it (the A518 ensemble brain to 40.6%, the A545 skip brain to 42.1%) lost a third to half
+  of the profit.
+  A bot that wins on most days needs a different kind of edge than any found in this gold data; this is stated plainly
+  rather than promised.
+
+## 6. The agent team (daily loop): research/quant_daily.py, .github/workflows/gold-quant-daily.yml
+
+One job per role on free GitHub runners; no Claude, no server, no orders, no secrets. Runs every 6 hours on weekdays
+once merged (scheduled runs start from the default branch); on this branch it ran on each push.
+
+| Role | What it does | Tool / model (free) |
+|---|---|---|
+| Data | OANDA gold minutes (2019 on) + COMEX GC=F hours from Yahoo, moved onto spot by the median gap | pandas, yfinance |
+| Market research | US dollar index and 10-year real yield (FRED), CPI / jobs / FOMC dates (events.json, two sources each) | FRED CSV |
+| Model picker | forecast_bench.py: every candidate on a clean window; the brain uses a model only if it passes | LightGBM, LSTM, Chronos-Bolt, Chronos-2, TimesFM 2.5, Kronos |
+| Regime | trend / range / wild, with v1.9's own wild-gold measure | own code |
+| Setup planner | next 7 setups (v1.9's Donchian H4/H1/M30 and prior-day breakouts, last week's high/low, H1 pull-backs, untaken H1 liquidity): trigger, cancel level, chance to reach in 24 h, forecast side, confirmations, and whether the forecast gate would skip it | own code + LightGBM |
+| Re-plan / forward test | every plan is kept; after its 24 hours each setup is marked reached / cancelled / not reached and added to a running scorecard (does "reached" match the chances the plan gave?) | own code |
+| Risk | account rails unchanged: 0.30% x weight a trade, 2% open risk, $150 day stop, at most 1.5x on one idea | the replay's rails |
+| Judge | a change goes to the demo only if it beat v1.9 out of sample at double costs, worst drop not bigger, 2 of 3 blocks, luck test; every proposal logged in proposals.csv | win rule |
+| Demo watcher | the existing gold-demo-daily.yml (demo vs replay); its yardstick still needs moving from v1.7 to v1.9 | existing workflow |
+
+Forward test plan: after 20 trading days the scorecard shows whether the planned setups were reached about as often as
+the plan said (calibration), and the skipped-by-gate marks can be matched against the demo's own trades.

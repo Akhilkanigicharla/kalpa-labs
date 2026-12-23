@@ -1,26 +1,12 @@
 //+------------------------------------------------------------------+
-//| XAUUSD Institutional EA — A327 strategy mix engine                |
-//| File: Execution/CMixEngine.mqh                                    |
-//|                                                                    |
-//| Runs the 12 extra strategies of the A323 "best gold mix" next to  |
-//| the EA's own EA+MSNR H1 strategy (research/best_combo_gold.py):   |
-//|   MSNR fresh_v long H1/H2/H4, fresh_v short H2/H4,                |
-//|   MSNR QM long H1/H2/H4, QM short H1/H4,                          |
-//|   EMA9 + fresh MSNR rejection (both sides) H2/H4.                  |
-//| Port rules (python file -> here):                                 |
-//|   src/msnr.py levels/track/fresh_v/qm, research/msnr_gold_robust  |
-//|   .filt (9 EMA filter), src/smc.simulate (limit at the level,     |
-//|   wait/hold bars, 2R), research/gold_ema9_msnr.setups/run.        |
-//|   Shorts = the long logic on the mirrored chart (1/price), exactly|
-//|   as in research; prices are converted back with 1/x.             |
-//| Each new closed bar of a strategy's timeframe: recompute setups   |
-//| from the last inp_MixBars closed bars (same batch logic as python)|
-//| and act only on a setup known at the LAST closed bar.             |
-//| Risk: inp_MixRiskPct of equity per trade, x1.5 after that         |
-//| strategy's last trade won, x0.75 after a loss (A325); total open  |
-//| risk cap; no entries during the news blackout (A325); pending     |
-//| orders cancelled when a blackout starts.                          |
-//| Not compiled here (no MetaEditor in the build cloud).             |
+//| XAUUSD Institutional EA - A327 strategy mix engine (Execution/CMixEngine.mqh).
+//| Runs the strategy mix next to the EA's own MSNR H1 strategy, ported from research/best_combo_gold.py: MSNR
+//| fresh_v / QM levels, EMA9 + MSNR rejection, Donchian, pullbacks and the later A4xx-A5xx members (inputs below).
+//| Port rules: src/msnr.py, research/msnr_gold_robust .filt, src/smc.simulate (limit at the level, wait/hold bars,
+//| 2R), research/gold_ema9_msnr; shorts = the long logic on the mirrored chart (1/price), converted back with 1/x.
+//| Each new closed bar recomputes setups from the last inp_MixBars closed bars and acts only on a setup known at the
+//| last closed bar. Risk: inp_MixRiskPct x weight per trade, total open-risk cap, news blackout, pendings cancelled
+//| when a blackout starts. Compiled by .github/workflows/ea-compile.yml (MetaEditor on a Windows runner).
 //+------------------------------------------------------------------+
 #ifndef CMIXENGINE_MQH
 #define CMIXENGINE_MQH
@@ -73,11 +59,6 @@ input bool     inp_MixMLNews         = false;  // A471: with inp_MixMLGate, also
 input bool     inp_MixLowerOneAtATime = false;  // A438: an H1/M30/M15/M5 trend entry is skipped while another of them is open (any side)    // A434: Larry Williams volatility breakout (A433: +0.099R, 51% wins, 2.4 a week); bailout exit
 input int      inp_MixMaxPerSetup = 1;        // A497: Donchian H1/M30 and pullback M15/M5 may hold up to this many trades of the same setup at once (1 = one at a time, as before)
 input double   inp_WildGoldCut    = 0.0;      // A517-A519 (v1.9): skip Donchian H1 and pullback M15 when D1 ATR14 / its 100-day median is above this (0 = off, as v1.8)
-input bool     inp_FcGate         = false;    // A562 (v2.0): advisory desk rule: skip when the 24-hour forecast gives the trade's side < inp_FcSkip, half size < inp_FcHalf (off = v1.9)
-input double   inp_FcSkip         = 0.40;     // A561 T0106: tested cut
-input double   inp_FcHalf         = 0.45;     // A561 T0106: tested cut
-input int      inp_FcMaxAgeMin    = 150;      // older forecast = trade at full size as v1.9 (hourly feed + GitHub's schedule delay)
-input bool     inp_TradeAlerts    = false;    // A562: send every opened and closed trade to the alert file / Telegram
 input double   inp_MixMinLotRiskX = 1.5;      // A499: when 0.01 lot is more than the risk budget, take it only if it risks at most this many times the budget (1.0-3.0)
 input double   inp_W_VolumeProfile   = 0.0;    // A450: volume-profile accumulation breakout, H1 (A451: +0.039R, 1.5 a week; off for E8)
 input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, M5 (A460 failed: -0.077R; on by Akhil's decision 9 Dec 2026)
@@ -392,22 +373,7 @@ private:
    }
 
    //--- A491: true = trade allowed (check off, not a brain-checked setup, or p >= the setup's cut). No inputs = no trade.
-   //--- A562: every order the bot places goes to the alert file (Telegram via kalpa-telegram) when inp_TradeAlerts is on
-   void TradeAlert(const string line)
-   {
-      if(inp_TradeAlerts && StringFind(line, "ok=1") >= 0) Notify("order sent: " + line);
-   }
-
-   //--- A562 (v2.0): advisory desk rule. false = skip; sets m_fcMult (1 or 0.5) for the next Lot()
-   bool FcPass(int i, int side)
-   {
-      m_fcMult = 1.0;
-      if(!inp_FcGate) return true;
-      string why; double mu = CForecastGate::Mult(side, inp_FcSkip, inp_FcHalf, inp_FcMaxAgeMin, why);
-      Logger.Info("MIX", m_s[i].name + " desk rule: " + why);
-      if(mu <= 0.0) return false;
-      m_fcMult = mu; return true;
-   }
+   bool FcPass(int i, int side) { return CForecastGate::Pass(m_s[i].name, side, m_fcMult); }   // A562 (v2.0): desk rule, sets m_fcMult
 
    bool BrainAllPass(int i, int side, double dist)
    {
@@ -440,7 +406,7 @@ private:
       m_trade.SetExpertMagicNumber(Magic(i));
       bool ok = (side == 1) ? m_trade.Buy(lot, EA_SYMBOL, 0, NormalizeDouble(st, _Digits), 0, cm)
                             : m_trade.Sell(lot, EA_SYMBOL, 0, NormalizeDouble(st, _Digits), 0, cm);
-      { string al = StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, st, (int)ok, m_trade.ResultRetcode()); Logger.Info("MIX", al); TradeAlert(al); }
+      { string al = StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, st, (int)ok, m_trade.ResultRetcode()); Logger.Info("MIX", al); CForecastGate::TradeAlert(al); }
    }
 
 
@@ -657,7 +623,7 @@ private:
       m_trade.SetExpertMagicNumber(Magic(i));
       bool ok = (side == 1) ? m_trade.Buy(lot, EA_SYMBOL, 0, NormalizeDouble(stop_px, _Digits), NormalizeDouble(tp_px, _Digits), cm)
                             : m_trade.Sell(lot, EA_SYMBOL, 0, NormalizeDouble(stop_px, _Digits), NormalizeDouble(tp_px, _Digits), cm);
-      { string al = StringFormat("%s %s market lot=%.2f sl=%.2f tp=%.2f ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, stop_px, tp_px, (int)ok, m_trade.ResultRetcode()); Logger.Info("MIX", al); TradeAlert(al); }
+      { string al = StringFormat("%s %s market lot=%.2f sl=%.2f tp=%.2f ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, stop_px, tp_px, (int)ok, m_trade.ResultRetcode()); Logger.Info("MIX", al); CForecastGate::TradeAlert(al); }
    }
 
    //--- Wilder ATR(14) (pandas ewm alpha 1/14, adjust False, from the oldest bar loaded) of rates[] oldest-first, value at index k
@@ -1323,7 +1289,7 @@ private:
          m_trade.SetExpertMagicNumber(Magic(i));
          bool dok = (dside == 1) ? m_trade.Buy(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm)
                                  : m_trade.Sell(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm);
-         { string al = StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, dside == 1 ? "BUY" : "SELL", dlot, dst, (int)dok, m_trade.ResultRetcode()); Logger.Info("MIX", al); TradeAlert(al); }
+         { string al = StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, dside == 1 ? "BUY" : "SELL", dlot, dst, (int)dok, m_trade.ResultRetcode()); Logger.Info("MIX", al); CForecastGate::TradeAlert(al); }
          return;
       }
       if(m_s[i].kind == MIX_PULL)                               // A420: small-chart entry, H4-trend exit
@@ -1441,7 +1407,7 @@ private:
          m_trade.SetExpertMagicNumber(Magic(i));
          bool nok = (nside == 1) ? m_trade.Buy(nlot, EA_SYMBOL, 0, NormalizeDouble(nst, _Digits), 0, ncm)
                                  : m_trade.Sell(nlot, EA_SYMBOL, 0, NormalizeDouble(nst, _Digits), 0, ncm);
-         { string al = StringFormat("%s %s market lot=%.2f sl=%.2f move=%.2f ATR ok=%d rc=%d", m_s[i].name, nside == 1 ? "BUY" : "SELL", nlot, nst, nmove, (int)nok, m_trade.ResultRetcode()); Logger.Info("MIX", al); TradeAlert(al); }
+         { string al = StringFormat("%s %s market lot=%.2f sl=%.2f move=%.2f ATR ok=%d rc=%d", m_s[i].name, nside == 1 ? "BUY" : "SELL", nlot, nst, nmove, (int)nok, m_trade.ResultRetcode()); Logger.Info("MIX", al); CForecastGate::TradeAlert(al); }
          return;
       }
       if(m_s[i].kind == MIX_EMA9)
@@ -1469,7 +1435,7 @@ private:
          bool ok = (side == 1) ? m_trade.Buy(lot, EA_SYMBOL, 0, NormalizeDouble(st, _Digits), NormalizeDouble(tp, _Digits), cm)
                                : m_trade.Sell(lot, EA_SYMBOL, 0, NormalizeDouble(st, _Digits), NormalizeDouble(tp, _Digits), cm);
          { string al = StringFormat("%s %s market lot=%.2f sl=%.2f tp=%.2f ok=%d rc=%d", m_s[i].name,
-                     side == 1 ? "BUY" : "SELL", lot, st, tp, (int)ok, m_trade.ResultRetcode()); Logger.Info("MIX", al); TradeAlert(al); }
+                     side == 1 ? "BUY" : "SELL", lot, st, tp, (int)ok, m_trade.ResultRetcode()); Logger.Info("MIX", al); CForecastGate::TradeAlert(al); }
          return;
       }
       if(!Load(m_s[i].tf, mirror, b)) return;
@@ -1508,7 +1474,7 @@ private:
       m_trade.SetExpertMagicNumber(Magic(i));
       bool ok = SendLimit(!mirror, lot, en, sl, tp, cm);
       { string al = StringFormat("%s %s limit %.2f lot=%.2f sl=%.2f tp=%.2f until %s ok=%d rc=%d", m_s[i].name,
-                  mirror ? "SELL" : "BUY", en, lot, sl, tp, TimeToString(exp), (int)ok, m_trade.ResultRetcode()); Logger.Info("MIX", al); TradeAlert(al); }
+                  mirror ? "SELL" : "BUY", en, lot, sl, tp, TimeToString(exp), (int)ok, m_trade.ResultRetcode()); Logger.Info("MIX", al); CForecastGate::TradeAlert(al); }
    }
 
    //--- expire pendings after `wait` bars, close trades after `hold` bars, first fill cancels other pendings
@@ -1689,11 +1655,7 @@ public:
 
    bool Init()
    {
-      m_fcMult = 1.0;                                                          // A562
-      //--- A562: the broker's own costs for the real-money check (swap per lot per night, spread, contract size)
-      Logger.Info("MIX", StringFormat("broker costs: swap long %.2f short %.2f (mode %d), spread %d points, contract %.0f, desk rule %s",
-                  SymbolInfoDouble(EA_SYMBOL, SYMBOL_SWAP_LONG), SymbolInfoDouble(EA_SYMBOL, SYMBOL_SWAP_SHORT), (int)SymbolInfoInteger(EA_SYMBOL, SYMBOL_SWAP_MODE),
-                  (int)SymbolInfoInteger(EA_SYMBOL, SYMBOL_SPREAD), SymbolInfoDouble(EA_SYMBOL, SYMBOL_TRADE_CONTRACT_SIZE), inp_FcGate ? "on" : "off"));
+      m_fcMult = 1.0; CForecastGate::LogBrokerCosts();                          // A562: broker swap / spread for the real-money check                               // A562: swap, spread, contract for the real-money check
       // name, timeframe, kind, side, wait bars, hold bars  (best_combo_gold.py msnr_trades / ema9_trades)
       Def(0,  "MSNR fresh_v long H1",  PERIOD_H1, MIX_FRESH,  1, 20, 48, inp_W_FreshLongH1);
       Def(1,  "MSNR qm long H1",       PERIOD_H1, MIX_QM,     1, 20, 48, inp_W_QmLongH1);
@@ -1820,7 +1782,7 @@ public:
       m_s[i].last_r = (risk > 0) ? pnl / risk : (pnl > 0 ? 1.0 : -1.0);
       HistPush((datetime)HistoryDealGetInteger(trans.deal, DEAL_TIME), i, m_s[i].last_r);   // A443: track-record inputs
       Logger.Info("MIX", StringFormat("%s closed pnl=%.2f R=%.2f", m_s[i].name, pnl, m_s[i].last_r));
-      if(inp_TradeAlerts) Notify(StringFormat("trade closed: %s pnl %.2f (%.2f R)", m_s[i].name, pnl, m_s[i].last_r));   // A562
+      CForecastGate::TradeAlert(StringFormat("trade closed: %s pnl %.2f (%.2f R)", m_s[i].name, pnl, m_s[i].last_r), true);   // A562
    }
 };
 

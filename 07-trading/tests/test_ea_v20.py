@@ -19,8 +19,9 @@ def test_v20_preset_is_v19_plus_the_desk_rule_only():
 
 
 def test_desk_rule_inputs_default_off_and_tested_cuts():
-    assert re.search(r"input bool\s+inp_FcGate\s*=\s*false;", MIX)
-    assert re.search(r"inp_FcSkip\s*=\s*0\.40;", MIX) and re.search(r"inp_FcHalf\s*=\s*0\.45;", MIX)
+    assert re.search(r"input bool\s+inp_FcGate\s*=\s*false;", GATE)
+    assert re.search(r"inp_FcSkip\s*=\s*0\.40;", GATE) and re.search(r"inp_FcHalf\s*=\s*0\.45;", GATE)
+    assert '#include "CForecastGate.mqh"' in MIX
 
 
 def test_every_lot_call_is_behind_the_desk_rule():
@@ -34,11 +35,11 @@ def test_every_lot_call_is_behind_the_desk_rule():
 
 
 def test_every_order_and_close_can_alert():
-    assert MIX.count("TradeAlert(al)") == 6 and 'Notify(StringFormat("trade closed:' in MIX
-    assert re.search(r"input bool\s+inp_TradeAlerts\s*=\s*false;", MIX)
+    assert MIX.count("CForecastGate::TradeAlert(al)") == 6 and 'TradeAlert(StringFormat("trade closed:' in MIX
+    assert re.search(r"input bool\s+inp_TradeAlerts\s*=\s*false;", GATE)
 
 
 def test_gate_skips_halves_and_fails_open():
     assert "return 0.0;" in GATE and "return 0.5;" in GATE
-    assert GATE.count("full size as v1.9") == 2                                       # missing or stale file = v1.9
+    assert GATE.count("full size as v1.9") >= 2                                      # missing or stale file = v1.9
     assert 'FCG_FILE "kalpa_forecast.csv"' in GATE

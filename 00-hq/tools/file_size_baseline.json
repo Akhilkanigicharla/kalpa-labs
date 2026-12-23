@@ -364,7 +364,7 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "07-trading/ea/phase5/EA_XAUUSD/Execution/CMixEngine.mqh": {
-  "lines": 1792,
+  "lines": 1791,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "07-trading/ea/phase5/EA_XAUUSD/Guards/CCircuitBreaker.mqh": {

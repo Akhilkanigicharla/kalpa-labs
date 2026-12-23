@@ -14,6 +14,12 @@
 
 #define FCG_FILE "kalpa_forecast.csv"
 
+input bool     inp_FcGate         = false;    // A562 (v2.0): advisory desk rule: skip when the 24-hour forecast gives the trade's side < inp_FcSkip, half size < inp_FcHalf (off = v1.9)
+input double   inp_FcSkip         = 0.40;     // A561 T0106: tested cut
+input double   inp_FcHalf         = 0.45;     // A561 T0106: tested cut
+input int      inp_FcMaxAgeMin    = 150;      // older forecast = trade at full size as v1.9 (hourly feed + GitHub's schedule delay)
+input bool     inp_TradeAlerts    = false;    // A562: send every opened and closed trade to the alert file / Telegram
+
 class CForecastGate
 {
 public:
@@ -53,6 +59,33 @@ public:
       if(pd < skip_below) { why = StringFormat("forecast %.3f for this side < %.2f: skip", pd, skip_below); return 0.0; }
       if(pd < half_below) { why = StringFormat("forecast %.3f for this side < %.2f: half size", pd, half_below); return 0.5; }
       why = StringFormat("forecast %.3f for this side: full size", pd); return 1.0;
+   }
+
+   //--- false = skip; mult = 1 or 0.5 for the next Lot() (CMixEngine::FcPass)
+   static bool Pass(const string name, int side, double &mult)
+   {
+      mult = 1.0;
+      if(!inp_FcGate) return true;
+      string why; double mu = Mult(side, inp_FcSkip, inp_FcHalf, inp_FcMaxAgeMin, why);
+      Logger.Info("MIX", name + " desk rule: " + why);
+      if(mu <= 0.0) return false;
+      mult = mu; return true;
+   }
+
+   //--- every order sent and every closed trade to the alert file (Telegram via kalpa-telegram) when inp_TradeAlerts is on
+   static void TradeAlert(const string line, bool closed = false)
+   {
+      if(!inp_TradeAlerts) return;
+      if(closed) Notify(line);
+      else if(StringFind(line, "ok=1") >= 0) Notify("order sent: " + line);
+   }
+
+   //--- the broker's own costs, logged at start for the real-money check
+   static void LogBrokerCosts()
+   {
+      Logger.Info("MIX", StringFormat("broker costs: swap long %.2f short %.2f (mode %d), spread %d points, contract %.0f, desk rule %s",
+                  SymbolInfoDouble(EA_SYMBOL, SYMBOL_SWAP_LONG), SymbolInfoDouble(EA_SYMBOL, SYMBOL_SWAP_SHORT), (int)SymbolInfoInteger(EA_SYMBOL, SYMBOL_SWAP_MODE),
+                  (int)SymbolInfoInteger(EA_SYMBOL, SYMBOL_SPREAD), SymbolInfoDouble(EA_SYMBOL, SYMBOL_TRADE_CONTRACT_SIZE), inp_FcGate ? "on" : "off"));
    }
 };
 

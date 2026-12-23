@@ -72,6 +72,13 @@ class KnowledgeTests(unittest.TestCase):
         self.assertIn("Sources:", tg.calls[-1][2]["text"])   # sent to Akhil's private chat only
         self.assertEqual(str(tg.calls[-1][2]["chat_id"]), OWNER)
 
+    def test_sources_shown_even_without_citations(self):
+        b, _, _ = make(env={"GEMINI_API_KEY": "m", "BRAIN_KB": self.db},
+                       models_call=Fake([("POST", r".", (200, {"choices": [{"message": {"content": "Two items wait."},
+                                                                             "finish_reason": "stop"}]}))]))
+        out = b.answer("what's pending for me")
+        self.assertIn("Sources: 00-hq/ROADMAP.md", out)
+
     def test_kb_refresh_downloads_only_changes(self):
         import gzip as gz
         data = gz.compress(open(self.db, "rb").read())

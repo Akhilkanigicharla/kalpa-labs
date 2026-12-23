@@ -59,6 +59,9 @@ class Talk:
         body = host(redact(text)).strip()[:3000]
         used = sorted({int(n) for n in re.findall(r"\[(\d{1,2})\]", body) if 0 < int(n) <= len(hits)})
         cite = "; ".join(f"[{n}] {hits[n - 1]['src']} ({hits[n - 1]['date']})" for n in used)
+        if not cite and hits:  # the model gave no [n]: still show where the answer came from
+            top = list(dict.fromkeys(f"{h['src']} ({h['date']})" for h in hits))[:3]
+            cite = "; ".join(top)
         out = body + (f"\n\nSources: {cite}" if cite else "") + f"\n({model})"
         self.say(out)
         self.st.log("answer", model=model, sources=len(hits), cited=len(used))

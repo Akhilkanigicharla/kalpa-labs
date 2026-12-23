@@ -96,7 +96,7 @@ const contrastFails = pg => pg.evaluate(() => {
       assert.strictEqual(await pg.locator('#ip-root a[target=_blank]:not([rel~=noopener])').count(), 0, 'new-tab links are noopener');
       assert.match(await pg.locator('.ip-idea[data-id="MS-9002"]').textContent(), /0\.0.*Mystery.*No sources listed/s, 'odd stage, NaN score, bad sources survive');
       // taps and contrast
-      const small = await pg.locator('#ip-root button:visible, #ip-root a:visible').evaluateAll(n => n.map(e => [e.textContent.trim().slice(0, 20), e.getBoundingClientRect()]).filter(([, r]) => r.height < 44 || r.width < 44).map(([t]) => t));
+      const small = await pg.locator('#ip-root button:visible, #ip-root a:visible').evaluateAll(n => n.filter(e => e.offsetHeight < 44 || e.offsetWidth < 44).map(e => e.textContent.trim().slice(0, 20))); // layout size, not the tap press-in
       assert.deepStrictEqual(small, [], 'every button and link is at least 44 px');
       const low = await contrastFails(pg); assert.deepStrictEqual(low, [], 'WCAG AA contrast');
       const anim = await pg.locator('.ip-bar > span').first().evaluate(e => getComputedStyle(e).animationName);
@@ -146,7 +146,7 @@ const contrastFails = pg => pg.evaluate(() => {
 
   await check('CEO Room card: mounts at the top of the Work tab from the money_scout dataset', async () => {
     const js = fs.readFileSync(path.join(__dirname, 'ceo-room-ideas.js'), 'utf8');
-    const stub = st => `window.__refreshed=[];(function(){const L={},F=[];let st=${JSON.stringify(st)};const A=${JSON.stringify(JSON.stringify(HOSTILE))};let memo=null;
+    const stub = st => `window.__refreshed=[];(function(){const L={},F=[];let st=${JSON.stringify(st)};const A=${JSON.stringify(JSON.stringify(HOSTILE)).replace(/</g, '\\u003c')};let memo=null;
      window.dash={loader:(id,o)=>{L[id]=o},data:id=>{if(id!=='money_scout')return{status:'missing',data:[]};if(st!=='ok')return{status:st,data:[]};
       if(!memo)memo={status:'ok',data:L[id].fn({answer:A})};return memo;},onData:f=>{F.push(f);f()},refresh:id=>{__refreshed.push(id);st='ok';F.forEach(f=>f())},calc:()=>{}};})();`;
     for (const [st, scheme] of [['ok', 'light'], ['ok', 'dark'], ['missing', 'light'], ['error', 'light']]) {

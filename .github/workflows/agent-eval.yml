@@ -19,7 +19,7 @@ on:
 # agents runs wait while it works; it also leaves OpenRouter and the 20-a-day Gemini models to the live team. probe is short.
 permissions:
   contents: read
-concurrency: { group: "${{ (inputs.mode == 'probe' || inputs.mode == 'roles' || inputs.mode == 'assigned' || inputs.mode == 'local' || inputs.mode == 'scout' || inputs.mode == 'gates') && format('agent-{0}', inputs.mode) || 'agents' }}", cancel-in-progress: false }  # never shares the free per-minute limits with a live agents run
+concurrency: { group: "${{ (inputs.mode && inputs.mode != 'quality') && format('agent-{0}', inputs.mode) || 'agents' }}", cancel-in-progress: false }  # A530: every eval mode has its own group, so a live agents run queued behind it can't cancel it while it waits (22 Dec: pending runs were cancelled)
 jobs:
   eval:
     runs-on: ubuntu-latest

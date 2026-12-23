@@ -19,11 +19,11 @@ the cloud browser: caption, on-screen text and Facebook's own description. Outsi
 | `AGENTS.md` is the shared file for other agents | agents.md (MIT, agentsmd/agents.md, 26,183 stars, GitHub API 23 Dec): open format, now stewarded by the Agentic AI Foundation under the Linux Foundation; read by Codex, Gemini CLI, Jules, Aider, goose, opencode, Cursor, Copilot coding agent and others; nearest file wins. TechCrunch 9 Dec 2025 and OpenAI's "Agentic AI Foundation" post confirm the foundation. Claude Code docs: with a `CLAUDE.md` present, Claude reads `CLAUDE.md` only, so an `AGENTS.md` adds nothing to Claude's context. | True. We had no `AGENTS.md`: added one. |
 | Codex works on free ChatGPT | OpenAI Help Center "Codex usage limits" (article 11369540): "Codex is included across ChatGPT plans, including Free and Go"; Codex Cloud is not included with Free or Go. openai/codex repo: Apache-2.0, 139,722 stars, pushed 23 Dec. | True for local Codex; cloud tasks need a paid plan. Usage limits vary by plan, so "free" is a limited allowance. |
 | 300 lines per file | A rule of thumb, not a published standard. Our repo already caps functions in b2 (`max-lines-per-function: 110`, eslint). Measured today: 1,596 tracked code files, 141 over 300 lines (largest: the gold EA engines, the tracker app, Tab Lifeboat background). | Adopted as a ratchet: new files <= 300, old big files may only shrink. A one-shot split of 141 files would be risky and is not done. |
-| "Check before writing new" | Already in our Workflow: Ponytail "reuse before adding" + graft grep (A200). Measured duplicates with jscpd 5.4.4 (MIT, kucherenko/jscpd, 6,734 stars, pushed 23 Dec), 15+ line blocks: 162 clones, 10,158 duplicated lines, 4.33% of 234,538. The biggest are intended copies kept in sync by `tap_sync.py` (`tap.js`, `motion.js`) and Tab Lifeboat site files. | Queued as A547: report first, gate only after 7 green days with an allowlist. |
+| "Check before writing new" | Already in our Workflow: Ponytail "reuse before adding" + graft grep (A200). Measured duplicates with jscpd 5.4.4 (MIT, kucherenko/jscpd, 6,734 stars, pushed 23 Dec), 15+ line blocks: 162 clones, 10,158 duplicated lines, 4.33% of 234,538. The biggest are intended copies kept in sync by `tap_sync.py` (`tap.js`, `motion.js`) and Tab Lifeboat site files. | Queued as A549: report first, gate only after 7 green days with an allowlist. |
 | Git save point, one folder at a time, tests after each | Already true: every change is a commit (`MENTAL-MODEL.md` point 8), Kalpa quality runs on every push. | Written into rule 7 for clean-ups. |
 | "Explain your folders like you're ten" | Already there: `README.md` map, `00-hq/MENTAL-MODEL.md`, one short `CLAUDE.md` per world. | Nothing to add. |
 
-## What changed in Kalpa Labs (A546)
+## What changed in Kalpa Labs (A548)
 - Root `CLAUDE.md` rule 7: the tidy-code rule (still 59 lines).
 - `00-hq/tools/file_size_check.py` + `file_size_baseline.json` + `test_file_size_check.py`, in the Kalpa quality `design` job.
   `--tighten` lowers the baseline as files shrink; it never raises or adds. A file added by hand needs a "why".
@@ -39,4 +39,4 @@ the cloud browser: caption, on-screen text and Facebook's own description. Outsi
 | pages / components / data | partly: per-world layouts, not one shared layout (kept on purpose) |
 | One job per file | partly: 141 files over 300 lines, now frozen and shrinking |
 | Under 300 lines | enforced for new code from today |
-| Check before writing new | in the Workflow; measured 4.33% duplication; ratchet queued (A547) |
+| Check before writing new | in the Workflow; measured 4.33% duplication; ratchet queued (A549) |

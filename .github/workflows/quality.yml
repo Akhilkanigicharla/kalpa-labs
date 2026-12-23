@@ -223,7 +223,7 @@ jobs:
           python 06-finops/site/build.py
           python 00-hq/design/test_tap_feel.py --site 06-finops/site/_dist /
           node 04-extensions/site/build.mjs
-          python 00-hq/design/test_tap_feel.py --site 04-extensions/site/_dist /index.html /terms.html
+          python 00-hq/design/test_tap_feel.py --site 04-extensions/site/_dist /index.html /terms.html /privacy.html /privacy-ro.html
           (cd 01-botbhai/botbhai && python build.py salon)
           python 00-hq/design/test_tap_feel.py --site 01-botbhai/botbhai/web/dist / /legal/
       - uses: actions/upload-artifact@v4

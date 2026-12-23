@@ -10,7 +10,7 @@ const dist = path.join(here, "_dist");
 const release = process.argv.includes("--release");
 const email = process.env.CONTACT_EMAIL || "";
 if (release && !/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(email)) throw new Error("Set the CONTACT_EMAIL repository variable before publishing the privacy policy");
-const updated = process.env.POLICY_UPDATED || "18 October 2026";
+const updated = process.env.POLICY_UPDATED || "18 October 2026";   // the terms page; the privacy pages carry their own date (23 Dec 2026 rewrite)
 
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(path.join(dist, "vendor/fonts"), { recursive: true });
@@ -35,8 +35,8 @@ const SITE = (process.env.SITE_URL || "https://kalpalabs.dpdns.org/tab-lifeboat"
 const urlOf = (p) => (p === "index" ? `${SITE}/` : `${SITE}/${p}`);
 const SEO = {
   index: { title: null, desc: "A Chrome extension that saves all your tabs and groups in one click and keeps automatic snapshots, so a crash or update never wipes them." },
-  privacy: { title: "Privacy policy · Tab Lifeboat Chrome extension", desc: "What Tab Lifeboat stores (only on your computer), what it never collects, and how to delete your data. Plain words, India DPDP Act." },
-  "privacy-ro": { title: "Politica de confidențialitate · extensia Chrome Tab Lifeboat", desc: "Ce păstrează Tab Lifeboat (doar pe calculatorul tău), ce nu colectează niciodată și cum îți ștergi datele. Pe înțelesul tuturor, GDPR." },
+  privacy: { title: "Privacy policy · Tab Lifeboat Chrome extension", desc: "Your saved tabs stay in your browser. What can leave your computer and only when you choose, who handles it, your rights, and how to delete it." },
+  "privacy-ro": { title: "Politica de confidențialitate · extensia Chrome Tab Lifeboat", desc: "Filele salvate rămân în browserul tău. Ce poate pleca de pe calculator doar când alegi tu, cine lucrează cu datele, drepturile tale și ștergerea lor." },
   compare: { title: null, desc: "Tab Lifeboat, OneTab, Session Buddy and Tab Session Manager side by side: auto-save, tab groups, sharing, storage and price, with sources." },
   "switch-onetab": { title: null, desc: "Move your saved OneTab lists into Tab Lifeboat in two minutes: export from OneTab, paste or choose the file, import. Nothing is uploaded." },
   "switch-session-buddy": { title: null, desc: "Move your Session Buddy collections into Tab Lifeboat: export as JSON from Session Buddy, choose the file, import. Nothing is uploaded." },

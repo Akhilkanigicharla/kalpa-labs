@@ -24,7 +24,7 @@ assert cfg["d1"]["id"] == "c1717b85-df7d-47e3-ae18-bf90967aa313" and cfg["crons"
 assert cfg["modules"] == ["lib.js", "worker.js"], cfg["modules"]          # test.mjs is not .js, so never uploaded
 md = deploy.metadata(cfg, ENV)
 types = {b["name"]: b["type"] for b in md["bindings"]}
-assert types == {"DB": "d1", "ENABLED": "plain_text", "QUIET_MIN": "plain_text", "SUBDOMAIN": "plain_text", "BEAT_KEY": "secret_text",
+assert types == {"DB": "d1", "AI": "ai", "ENABLED": "plain_text", "QUIET_MIN": "plain_text", "SUBDOMAIN": "plain_text", "BEAT_KEY": "secret_text",
                  "TELEGRAM_BOT_TOKEN": "secret_text", "CEO_CHAT_ID": "secret_text"}, types
 
 call, calls = fake()

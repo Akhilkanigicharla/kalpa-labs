@@ -21,11 +21,13 @@ def config(folder=HERE):
     d1 = t["d1_databases"][0]
     return {"name": t["name"], "main": t["main"], "date": t["compatibility_date"], "crons": t["triggers"]["crons"],
             "vars": t.get("vars", {}), "d1": {"binding": d1["binding"], "id": d1["database_id"]},
+            "ai": (t.get("ai") or {}).get("binding"),
             "modules": sorted(p.name for p in folder.glob("*.js"))}
 
 
 def metadata(cfg, env):
     b = [{"type": "d1", "name": cfg["d1"]["binding"], "id": cfg["d1"]["id"]}]
+    b += [{"type": "ai", "name": cfg["ai"]}] if cfg.get("ai") else []
     b += [{"type": "plain_text", "name": k, "text": str(v)} for k, v in cfg["vars"].items()]
     b += [{"type": "secret_text", "name": k, "text": env[k]} for k in SECRETS if env.get(k)]
     return {"main_module": cfg["main"], "compatibility_date": cfg["date"], "bindings": b}

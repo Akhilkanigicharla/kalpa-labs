@@ -58,6 +58,16 @@ class NotionTests(unittest.TestCase):
         with self.assertRaises(N.NotionError):  # a second create is refused even with the right parent and title
             n.req("POST", "/pages", {"parent": {"page_id": PARENT}, "properties": {"title": {"title": [{"plain_text": N.TITLE}]}}})
 
+    def test_sync_logs_pages_read(self):
+        b, n, call, sent = self.notion()
+        b._notion = type("N", (), {"index_step": lambda self, path: 3})()
+        self.assertEqual(b.notion_sync(), "3 pages read")
+        rows = [json.loads(x) for x in open(os.path.join(b.st.dir, "actions.jsonl"))]
+        self.assertIn({"kind": "notion", "read": 3}, [{k: r[k] for k in ("kind", "read") if k in r} for r in rows])
+        b._notion = type("N", (), {"index_step": lambda self, path: 0})()
+        b.notion_sync()
+        self.assertEqual(sum(1 for x in open(os.path.join(b.st.dir, "actions.jsonl")) if '"notion"' in x), 1)
+
     def test_dry_run_sends_no_write(self):
         b, n, call, sent = self.notion(dry=True)
         n.append("Daily plan", "x")

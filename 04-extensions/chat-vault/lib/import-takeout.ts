@@ -1,26 +1,46 @@
 // Google Takeout (Gemini) and Microsoft Copilot exports. Neither says reliably which chat a message belonged to, so turns
-// are grouped by the chat's link where the file gives one, otherwise by sitting. Formats checked 23 Dec 2026 (CLAIMS-AUDIT.md).
+// are grouped by the chat's link where the file gives one, otherwise by sitting. Formats checked 23 Dec 2026 (CLAIMS-AUDIT.md);
+// Gemini field names re-checked the same day against two open-source Takeout readers (named at gemini() below).
 import { done, htmlToText, type Imported, isObj, type J, str, toMs } from "./import-base";
 import { hash, makeMsg, type Msg } from "./model";
 
-/** One Gemini prompt and answer from Google Takeout, before it is put into a chat. */
-interface Turn { ts: number; prompt: string; answer: string; id: string }
+/** One Gemini prompt and answer from Google Takeout, before it is put into a chat. `follow` = a Canvas made by the turn
+ *  before it (Takeout gives Canvas entries no chat link; they come right after the prompt that made them). */
+interface Turn { ts: number; prompt: string; answer: string; id: string; files: string[]; follow?: boolean }
 const GEMINI_ID = /gemini\.google\.com\/(?:u\/\d+\/)?(?:app\/(?:c\/)?|gem\/[^/]+\/)([A-Za-z0-9_-]{4,})/;
+const IMAGE = /\.(?:png|jpe?g|gif|webp|heic|heif|bmp|svg|avif)$/i;
+/** "1 image: a.jpg" / "2 files: a.pdf, b.txt": what was attached, kept as a short note (the files stay in the zip). */
+export function filesNote(files: string[]): string {
+  if (!files.length) return "";
+  const imgs = files.filter((f) => IMAGE.test(f)), other = files.filter((f) => !IMAGE.test(f));
+  const say = (list: string[], w: string) => list.length ? `${list.length} ${w}${list.length === 1 ? "" : "s"}: ${list.slice(0, 5).join(", ")}${list.length > 5 ? ", …" : ""}` : "";
+  return `(${[say(imgs, "image"), say(other, "file")].filter(Boolean).join("; ")})`;
+}
+function turnMsg(t: Turn): Msg {
+  const note = filesNote(t.files);
+  const m = makeMsg("user", [t.prompt, note].filter(Boolean).join("\n\n"), t.ts);
+  return t.files.length ? { ...m, parts: t.files.slice(0, 20).map((f) => ({ kind: "image" as const, title: f })).filter((p) => IMAGE.test(p.title)) } : m;
+}
 /** Turns into chats: by the chat's own id where the export gives its link; otherwise by sitting (turns less than 30 minutes apart),
  *  and those chats link to the Gemini app, because Google's file does not say which chat a turn belonged to. */
 function geminiChats(turns: Turn[]): Imported[] {
   const groups = new Map<string, { title: string; msgs: Msg[]; ts: number[]; linked: boolean }>();
-  let sitting = "", last = 0;
+  let sitting = "", last = 0, prev = "";
   for (const t of [...turns].sort((a, b) => a.ts - b.ts)) {
     let key = t.id;
+    if (!key && t.follow && prev) key = prev;
     if (!key) {
       if (!sitting || t.ts - last > 30 * 60e3 || !t.ts) sitting = `t${hash(`${t.ts}|${t.prompt}`)}`;
       key = sitting; last = t.ts;
     }
+    prev = key;
     const g = groups.get(key) ?? { title: "", msgs: [], ts: [], linked: !!t.id };
-    g.title ||= t.prompt.split("\n")[0]!.slice(0, 80);
-    g.msgs.push(makeMsg("user", t.prompt, t.ts));
-    if (t.answer) g.msgs.push(makeMsg("assistant", t.answer, t.ts));
+    if (!t.follow) g.title ||= t.prompt.split("\n")[0]!.slice(0, 80);
+    if (t.follow) g.msgs.push(makeMsg("assistant", `**Canvas: ${t.prompt}**\n\n${t.answer}`.trim(), t.ts));
+    else {
+      g.msgs.push(turnMsg(t));
+      if (t.answer) g.msgs.push(makeMsg("assistant", t.answer, t.ts));
+    }
     if (t.ts) g.ts.push(t.ts);
     groups.set(key, g);
   }
@@ -28,21 +48,37 @@ function geminiChats(turns: Turn[]): Imported[] {
     g.ts.length ? Math.min(...g.ts) : 0, g.ts.length ? Math.max(...g.ts) : 0)).filter((x): x is Imported => !!x);
 }
 const PROMPT_VERB = /^(?:Prompted|Asked|Said|Wrote)\s+/;
-const NOT_A_PROMPT = /^(?:Gave feedback|Selected|Deleted|Shared|Used|Created|Canceled|Cancelled|Viewed|Searched|Visited)\b/;
+const CANVAS = /^Created Gemini Canvas titled\s+/;
+const NOT_A_PROMPT = /^(?:Gave feedback|Selected|Deleted|Shared|Used|Created|Canceled|Cancelled|Viewed|Searched|Visited)\b|^(?:Gemini Apps|Used Gemini)$/;
+/** A My Activity record that belongs to Gemini (or its old name, Bard). Google translates the header ("Applications
+ *  Gemini", "Gemini-Apps"...) but keeps the product's name, so the name is what we look for. */
+export const isGeminiRecord = (r: J) => /gemini|bard/i.test(str(r.header)) || (Array.isArray(r.products) && r.products.some((p) => /gemini|bard/i.test(String(p)))) || /gemini\.google\.com/.test(str(r.titleUrl));
+const strs = (v: unknown): string[] => (Array.isArray(v) ? v.flatMap((x) => (typeof x === "string" ? [x] : isObj(x) && typeof x.name === "string" ? [x.name] : [])) : typeof v === "string" && v ? [v] : []);
 
-/** Gemini via Google Takeout, JSON (My Activity › Gemini Apps › MyActivity.json): one record per prompt, newest first. */
+/** Gemini via Google Takeout, JSON (My Activity › Gemini Apps › MyActivity.json): one record per prompt, newest first.
+ *  Fields (checked against matthewmcneill/gemini-takeout-viewer and EfeTunc/memferry, Dec 2026): title "Prompted …",
+ *  time, titleUrl or details[].url with the chat link, safeHtmlItem[].html (the answer), attachedFiles[] and imageFile
+ *  (names of files in the same folder), subtitles[] (older answers, Canvas text); some exports use details Request/Response. */
 export function gemini(list: J[]): Imported[] {
   const turns: Turn[] = [];
-  for (const r of list) {
-    const title = str(r.title);
-    if (!title || NOT_A_PROMPT.test(title)) continue;
+  for (const r of list.filter(isGeminiRecord)) {
+    const title = str(r.title).trim();
     const urls = [str(r.titleUrl), ...[r.details, r.subtitles].flatMap((a) => (Array.isArray(a) ? a.filter(isObj).map((d) => str(d.url)) : []))];
     const id = urls.map((u) => u.match(GEMINI_ID)?.[1]).find(Boolean) ?? "";
+    const pairs = (Array.isArray(r.details) ? r.details : []).filter(isObj);
+    const asked = str(pairs.find((d) => /^(?:request|prompt)$/i.test(str(d.name)))?.value);
+    const said = str(pairs.find((d) => /^(?:response|answer)$/i.test(str(d.name)))?.value);
     const html = (Array.isArray(r.safeHtmlItem) ? r.safeHtmlItem : []).filter(isObj).map((x) => htmlToText(str(x.html))).join("\n\n");
-    const said = (Array.isArray(r.subtitles) ? r.subtitles : []).filter(isObj).map((x) => str(x.name)).filter((t) => /^Gemini said:/i.test(t)).map((t) => t.replace(/^Gemini said:\s*/i, "")).join("\n\n");
-    turns.push({ ts: toMs(r.time), prompt: title.replace(PROMPT_VERB, "").trim(), answer: html || said, id });
+    const subs = (Array.isArray(r.subtitles) ? r.subtitles : []).filter(isObj).map((x) => str(x.name));
+    const answer = said || html || subs.filter((t) => /^Gemini said:/i.test(t)).map((t) => t.replace(/^Gemini said:\s*/i, "")).join("\n\n");
+    const files = [...strs(r.attachedFiles), ...strs(r.imageFile)];
+    const ts = toMs(r.time);
+    if (CANVAS.test(title)) { turns.push({ ts, prompt: title.replace(CANVAS, ""), answer: subs.join("\n\n"), id, files: [], follow: true }); continue; }
+    if (!asked && (!title || NOT_A_PROMPT.test(title))) continue;
+    if (!asked && !PROMPT_VERB.test(title) && !answer && !files.length) continue;   // another language's non-prompt line
+    turns.push({ ts, prompt: asked || title.replace(PROMPT_VERB, "").trim(), answer, id, files });
   }
-  return geminiChats(turns.filter((t) => t.prompt));
+  return geminiChats(turns.filter((t) => t.prompt || t.files.length));
 }
 
 /** Gemini via Google Takeout, HTML (Takeout's default format): the same records as boxes on a web page. */
@@ -54,15 +90,16 @@ export function geminiHtml(html: string): Imported[] {
     const body = box.match(/content-cell mdl-cell mdl-cell--6-col mdl-typography--body-1">([\s\S]*?)<\/div><div class="content-cell/)?.[1] ?? "";
     const cut = body.search(/<(?:p|pre|ul|ol|h\d|blockquote|table|div)[\s>]/i);
     const head = cut >= 0 ? body.slice(0, cut) : body;
+    const files = [...head.matchAll(/<a href="([^"#:?]+\.[A-Za-z0-9]{2,5})"/g)].map((m) => decodeURIComponent(m[1]!).split("/").pop()!);   // the stored file's name, as MyActivity.json gives it
     const lines = head.split(/<br\s*\/?>/i).map((l) => htmlToText(l).replace(/[\u00a0\u202f]/g, " ").trim()).filter(Boolean);
     const at = lines.findIndex((l) => /\b\d{4},? \d{1,2}:\d{2}/.test(l) || /\d{1,2}:\d{2}:\d{2}/.test(l));
     const when = at >= 0 ? lines[at]! : "";
-    const promptLines = (at >= 0 ? lines.slice(0, at) : lines).filter((l) => !/^(?:Attached \d+ files?\.?|\d+ generated images?\.?|-\s.*)$/i.test(l));
+    const promptLines = (at >= 0 ? lines.slice(0, at) : lines).filter((l) => !/^(?:Attached \d+ files?\.?|\d+ generated images?\.?|-\s.*)$/i.test(l) && !files.includes(l));
     const prompt = promptLines.join("\n").replace(PROMPT_VERB, "").trim();
-    if (!prompt || NOT_A_PROMPT.test(promptLines[0] ?? "")) continue;
+    if ((!prompt && !files.length) || NOT_A_PROMPT.test(promptLines[0] ?? "")) continue;
     const rest = (cut >= 0 ? body.slice(cut) : "").replace(/<img[^>]*>/gi, "");
     const id = box.match(GEMINI_ID)?.[1] ?? "";
-    turns.push({ ts: toMs(when.replace(/\s(?:PST|PDT)$/, (z) => (z.trim() === "PST" ? " GMT-0800" : " GMT-0700"))), prompt, answer: htmlToText(rest.replace(/<li[^>]*>/gi, "<li>- ")), id });
+    turns.push({ ts: toMs(when.replace(/\s(?:PST|PDT)$/, (z) => (z.trim() === "PST" ? " GMT-0800" : " GMT-0700"))), prompt, answer: htmlToText(rest.replace(/<li[^>]*>/gi, "<li>- ")), id, files });
   }
   return geminiChats(turns);
 }

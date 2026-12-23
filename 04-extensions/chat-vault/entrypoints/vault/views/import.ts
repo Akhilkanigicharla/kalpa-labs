@@ -8,7 +8,8 @@ import { chats, folders, isPro, reload, } from "../state";
 import { download, h, plural, put, safely, toast, today } from "../ui";
 import { lock, passOk, unlock as unlockFile } from "../../../lib/crypto";
 import { vaultZip } from "../../../lib/export";
-import { importFile, MAX_FILE } from "../../../lib/importers";
+import { importFile } from "../../../lib/import-files";
+const MAX_FILE = 300 * 1024 * 1024;
 import { allowAndScan, hasHistory, scanHistory, stopHistory } from "../features/history";
 
 // ---------- import and backup

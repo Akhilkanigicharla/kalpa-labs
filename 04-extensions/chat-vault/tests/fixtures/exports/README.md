@@ -11,5 +11,6 @@ Files that look like the official "export my data" files from each AI site, used
 | gemini-agentsview.html | kenn-io/agentsview `internal/parser/testdata/gemini-apps/MyActivity.html` | MIT |
 | gemini-imbue.html | imbue-ai/datalib `.../google_takeout/tests/fixtures/Takeout_v2/My Activity/Gemini Apps/MyActivity.html` | MIT |
 | copilot-activity-history.csv, perplexity-conversations-*.json | written for this project, in the shape that siddsachar/row-bot's tests document | ours |
+| gemini-takeout-synthetic.json | written for this project (23 Dec 2026) in the shape of a real Takeout MyActivity.json: field names as read by matthewmcneill/gemini-takeout-viewer and EfeTunc/memferry (titleUrl, safeHtmlItem, attachedFiles, imageFile, Canvas records). Made-up chats, no personal data | ours |
 
 All but chatgpt-real.json are made-up chats built to match the real formats. One real export per site is still the final check.

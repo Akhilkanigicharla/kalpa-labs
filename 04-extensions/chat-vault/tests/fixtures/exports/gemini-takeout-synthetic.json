@@ -1,0 +1,192 @@
+[
+ {
+  "header": "Gemini Apps",
+  "title": "Gave feedback: Good response",
+  "time": "2026-11-21T18:05:10.512Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ]
+ },
+ {
+  "header": "Gemini Apps",
+  "title": "Created Gemini Canvas titled Rainy hike checklist",
+  "time": "2026-11-21T18:03:30.000Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ],
+  "subtitles": [
+   {
+    "name": "# Rainy hike checklist\n- Shell\n- Spare socks"
+   }
+  ]
+ },
+ {
+  "header": "Gemini Apps",
+  "title": "Prompted Make that a checklist I can print",
+  "titleUrl": "https://gemini.google.com/app/8c1e44b2a90f6d37",
+  "time": "2026-11-21T18:03:11.900Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ],
+  "safeHtmlItem": [
+   {
+    "html": "<p>Here is a checklist in a Canvas.</p>"
+   }
+  ]
+ },
+ {
+  "header": "Gemini Apps",
+  "title": "Prompted What should I pack for a 3-day hike in the rain?",
+  "titleUrl": "https://gemini.google.com/app/8c1e44b2a90f6d37",
+  "time": "2026-11-21T18:01:02.118Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ],
+  "safeHtmlItem": [
+   {
+    "html": "<p>Pack a <strong>waterproof shell</strong>, quick-dry layers and spare socks.</p><ul><li>Rain cover for the bag</li><li>Dry bags</li></ul>"
+   }
+  ]
+ },
+ {
+  "header": "Gemini Apps",
+  "title": "Prompted Compare these two photos of the leaves",
+  "titleUrl": "https://gemini.google.com/app/3f2a9c41d7b0e815",
+  "time": "2026-11-20T09:19:40.700Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ],
+  "safeHtmlItem": [
+   {
+    "html": "<p>The second leaf shows early yellowing.</p>"
+   }
+  ],
+  "attachedFiles": [
+   "leaf-a-91c2.png",
+   "leaf-b-44de.png"
+  ]
+ },
+ {
+  "header": "Gemini Apps",
+  "title": "Prompted And how often should I water it?",
+  "titleUrl": "https://gemini.google.com/app/3f2a9c41d7b0e815",
+  "time": "2026-11-20T09:17:02.300Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ],
+  "safeHtmlItem": [
+   {
+    "html": "<p>About once a week; let the top 5 cm of soil dry first.</p>"
+   }
+  ]
+ },
+ {
+  "header": "Gemini Apps",
+  "title": "Prompted What plant is this?",
+  "titleUrl": "https://gemini.google.com/app/3f2a9c41d7b0e815",
+  "time": "2026-11-20T09:15:44.020Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ],
+  "safeHtmlItem": [
+   {
+    "html": "<p>It looks like a <em>Monstera deliciosa</em> (Swiss cheese plant).</p>"
+   }
+  ],
+  "attachedFiles": [
+   "IMG_0142-7f3a.jpg"
+  ]
+ },
+ {
+  "header": "Gemini Apps",
+  "title": "Prompted Now one about evenings",
+  "time": "2026-11-18T07:05:30.000Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ],
+  "safeHtmlItem": [
+   {
+    "html": "<p>Lamps warm the windows<br>soup steam climbs the quiet hall<br>day folds into night</p>"
+   }
+  ]
+ },
+ {
+  "header": "Gemini Apps",
+  "title": "Prompted Write a haiku about winter mornings",
+  "time": "2026-11-18T07:02:00.000Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ],
+  "safeHtmlItem": [
+   {
+    "html": "<p>Frost on the window<br>kettle hums before the sun<br>breath clouds in the hall</p>"
+   }
+  ]
+ },
+ {
+  "header": "Gemini Apps",
+  "title": "Prompted Draw a lighthouse at dusk",
+  "time": "2026-11-15T20:41:12.000Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ],
+  "safeHtmlItem": [
+   {
+    "html": "<p>Here is your image.</p>"
+   }
+  ],
+  "imageFile": "lighthouse-dusk-0c4b.png"
+ },
+ {
+  "header": "Gemini Apps",
+  "title": "Used Gemini Apps",
+  "time": "2026-11-15T20:40:00.000Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ]
+ },
+ {
+  "header": "Gemini Apps",
+  "title": "Selected a Gem",
+  "time": "2026-11-15T20:39:00.000Z",
+  "products": [
+   "Gemini Apps"
+  ],
+  "activityControls": [
+   "Gemini Apps Activity"
+  ]
+ }
+]

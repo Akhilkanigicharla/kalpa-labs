@@ -3,7 +3,8 @@
 import { readFileSync } from "node:fs";
 import { zipSync, strToU8 } from "fflate";
 import { describe, expect, it } from "vitest";
-import { csvRows, importFile } from "../lib/importers";
+import { importFile } from "../lib/import-files";
+import { csvRows } from "../lib/importers";
 
 const fx = (n: string) => new Uint8Array(readFileSync(new URL(`./fixtures/exports/${n}`, import.meta.url)));
 const read = (n: string) => importFile(n, fx(n));
@@ -82,7 +83,7 @@ describe("official exports, 2026 shapes", () => {
     const r = read("gemini-dfir.json");
     expect(r.chats).toHaveLength(1);
     expect(r.chats[0]!.url).toBe("https://gemini.google.com/app");
-    expect(r.chats[0]!.messages[0]!.text).toBe("Draft an email to the vendor about the outage");
+    expect(r.chats[0]!.messages[0]!.text).toBe("Draft an email to the vendor about the outage\n\n(1 file: outage-report.pdf)");
     expect(r.chats[0]!.messages[1]!.text).toMatch(/Outage & next steps/);
   });
   it("Gemini HTML (Takeout's default format) is read too", () => {
@@ -98,7 +99,7 @@ describe("official exports, 2026 shapes", () => {
     expect(a.map((m) => m.text)).toContain("How do I list files sorted by size?");
     expect(a.find((m) => m.text === "How do I list files sorted by size?")!.ts).toBe(Date.parse("2026-11-10T05:15:42Z"));
     const b = read("gemini-imbue.html").chats.flatMap((c) => c.messages);
-    expect(b.map((m) => m.text)).toContain("Tell me about the Prime Directive. Is it ever waived?");
+    expect(b.map((m) => m.text)).toContain("Tell me about the Prime Directive. Is it ever waived?\n\n(1 file: Prime Directive summary-1701236400000001.txt)");
   });
   it("Perplexity: citation markers removed, link to the thread's first entry", () => {
     const r = read("perplexity-conversations-20260901_101500-3fa9c2.json");

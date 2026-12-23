@@ -64,3 +64,10 @@ of green days, worst day, daily Sharpe, because the aim is steady daily profit.
 ## 4. Results
 
 (filled in from the runs)
+
+## 5. Robustness of the forecast gate (A546b), written after section 4's first result and before its own run
+
+The forecast gate (g) was the one version that passed. research/quant_brain_robust.py checks, without picking anything
+new (the candidate stays g at 0.40): neighbouring cut-offs 0.35 / 0.45 / 0.50, three more model seeds, monthly refits,
+five label-shuffle twins (a real signal should beat a model trained on shuffled outcomes), and year by year, last 12
+months, green days, worst day and daily Sharpe against v1.9.

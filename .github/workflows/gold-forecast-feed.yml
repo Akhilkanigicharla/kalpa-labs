@@ -1,7 +1,7 @@
 # A562 (v2.0): hourly 24-hour gold forecast for the EA's desk rule (Execution/CForecastGate.mqh).
-# Computes P(gold higher in 24 h) on a free runner and prints it. It writes kalpa_forecast.csv on the gold bot server
-# ONLY when the repository variable GOLD_FORECAST_FEED is "on" (Akhil's yes to v2.0 on the demo). v1.9 never reads the
-# file, so the feed changes nothing until a v2.0 preset is deployed. Schedules run from the default branch once merged.
+# Computes P(gold higher in 24 h) on a free runner and writes it to kalpa_forecast.csv on the gold bot server (demo,
+# v2.0 since 23 Dec 2026 on Akhil's "you figure out the best way for our bot"). Set the repository variable
+# GOLD_FORECAST_FEED to "off" to stop writing; v1.9 never reads the file. Schedules run from the default branch once merged.
 name: gold-forecast-feed
 on:
   workflow_dispatch:
@@ -45,10 +45,10 @@ jobs:
       - name: Forecast
         working-directory: 07-trading
         run: python3 research/forecast_feed.py --hist /tmp/oanda_m1.parquet --recent /tmp/gc_1h.csv --out /tmp/kalpa_forecast.csv
-      - name: Write it on the server (only when GOLD_FORECAST_FEED is on)
+      - name: Write it on the server (unless GOLD_FORECAST_FEED is off)
         env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}", FEED: "${{ vars.GOLD_FORECAST_FEED }}" }
         run: |
-          if [ "$FEED" != "on" ]; then echo "GOLD_FORECAST_FEED is not on: forecast printed only, server untouched"; exit 0; fi
+          if [ "$FEED" = "off" ]; then echo "GOLD_FORECAST_FEED is off: forecast printed only, server untouched"; exit 0; fi
           set -euo pipefail
           echo "::add-mask::$HOST"
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k

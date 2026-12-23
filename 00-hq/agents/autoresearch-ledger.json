@@ -3873,6 +3873,31 @@
     ]
    },
    "started": "2026-12-23T22:26:39Z"
+  },
+  {
+   "id": "AR043",
+   "agent": "Ganit",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always include a verdict line: “Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <reason>” and verify all calculations with explicit intermediate steps."
+   },
+   "baseline": {
+    "rate": 0.3333333333333333,
+    "n": 3,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-advisory-unit-economics-20261217": [
+     0,
+     true
+    ],
+    "R-advisory-unit-economics-20261224": [
+     2,
+     false
+    ]
+   },
+   "started": "2026-12-23T22:57:07Z"
   }
  ],
  "log": [
@@ -4285,6 +4310,15 @@
    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
    "baseline_rate": 0.9,
    "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T22:57:07Z",
+   "event": "started",
+   "id": "AR043",
+   "agent": "Ganit",
+   "line": "Always include a verdict line: “Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <reason>” and verify all calculations with explicit intermediate steps.",
+   "baseline_rate": 0.333,
+   "baseline_n": 3
   }
  ],
  "floor_since": {}

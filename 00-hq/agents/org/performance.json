@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T22:26:40Z",
+ "at": "2026-12-23T22:57:39Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -413,8 +413,8 @@
    "agent": "Brand designer",
    "role": "design-brand",
    "dept": "design",
-   "stars": 4.0,
-   "n": 16,
+   "stars": 4.5,
+   "n": 17,
    "rejected": 0
   },
   {
@@ -470,7 +470,7 @@
    "role": "content-video",
    "dept": "content",
    "stars": 4.5,
-   "n": 16,
+   "n": 17,
    "rejected": 0
   },
   {
@@ -790,8 +790,8 @@
    "role": "legal-privacy",
    "dept": "legal",
    "stars": 3.0,
-   "n": 2,
-   "rejected": 1
+   "n": 3,
+   "rejected": 2
   },
   {
    "agent": "Product, IP and licensing",
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-23T22:26:40Z",
+ "updated": "2026-12-23T22:57:39Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -915,7 +915,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.33,
+   "score": 3.34,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -1347,7 +1347,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.07,
+   "score": 3.08,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1428,11 +1428,11 @@
   "design-brand": {
    "name": "Brand designer",
    "dept": "design",
-   "tasks": 16,
-   "good": 16,
-   "stars": 4.0,
-   "score": 4.24,
-   "rank_score": 0.8064,
+   "tasks": 17,
+   "good": 17,
+   "stars": 4.5,
+   "score": 4.27,
+   "rank_score": 0.8157,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1512,11 +1512,11 @@
   "content-video": {
    "name": "Video producer and editor",
    "dept": "content",
-   "tasks": 16,
-   "good": 16,
+   "tasks": 17,
+   "good": 17,
    "stars": 4.5,
-   "score": 4.3,
-   "rank_score": 0.8064,
+   "score": 4.33,
+   "rank_score": 0.8157,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1992,10 +1992,10 @@
   "legal-privacy": {
    "name": "Privacy and data protection",
    "dept": "legal",
-   "tasks": 2,
+   "tasks": 3,
    "good": 0,
    "stars": 3.0,
-   "score": 3.23,
+   "score": 3.06,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2129,7 +2129,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.6,
+ "company_mean": 0.601,
  "dept_mean": {
   "exec": 0.468,
   "product": 0.395,
@@ -2137,12 +2137,12 @@
   "eng": 0.437,
   "quality": 0.444,
   "security": 0.333,
-  "design": 0.893,
-  "content": 0.664,
+  "design": 0.895,
+  "content": 0.665,
   "marketing": 0.602,
   "sales": 0.717,
   "customer": 0.281,
   "finance": 0.562,
-  "legal": 0.656
+  "legal": 0.643
  }
 }

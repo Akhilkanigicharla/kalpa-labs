@@ -1095,6 +1095,38 @@
    "rice": 0.0,
    "id": "IDEA0068",
    "at": "2026-12-23T22:26:41Z"
+  },
+  {
+   "title": "Implement Automated Task Quality Gating for Orchestrator Roles",
+   "kind": "process",
+   "why": "CEO and Chief of Staff roles show a 57% and 28% success rate respectively (3/7 and 2/7 good tasks). This inconsistency suggests a lack of reliable output validation. Implementing a strict 'Gatekeeper' check that blocks low-quality outputs from being marked as 'good' or delivered to clients will improve reliability and professional perception.",
+   "by": "exec-gatekeeper",
+   "reach": 100.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0069",
+   "at": "2026-12-23T22:58:10Z"
+  },
+  {
+   "title": "Launch 'Reliability Audit' Service for AI Workflow Clients",
+   "kind": "service",
+   "why": "The data shows significant variance in performance across roles (3.0 to 3.5 stars). Kalpa can monetize this expertise by offering a paid 'Reliability Audit' service to other businesses using AI agents, where Kalpa identifies and fixes similar quality gaps. This leverages the internal process improvements as a sellable professional service.",
+   "by": "exec-gatekeeper",
+   "reach": 50.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0070",
+   "at": "2026-12-23T22:58:10Z"
   }
  ]
 }

@@ -1,15 +1,15 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-23T22:26:40Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-23T22:57:39Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
 | 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 19 (19) | keep |
-| 2 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 16 (16) | keep |
-| 3 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 16 (16) | keep |
-| 4 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 16 (16) | keep |
-| 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 16 (16) | keep |
-| 6 | Brand designer (`design-brand`) | Design | ★★★★ 4.0 | 16 (16) | keep |
+| 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 17 (17) | keep |
+| 3 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 17 (17) | keep |
+| 4 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 16 (16) | keep |
+| 5 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 16 (16) | keep |
+| 6 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 16 (16) | keep |
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 20 (19) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 20 (17) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 6 (6) | keep |
@@ -42,8 +42,8 @@ _Updated 2026-12-23T22:26:40Z. Stars from reviewer scores, real outcomes and Sir
 | 36 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 37 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 97 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 5 (0) | keep |
-| 98 | Security compliance (`sec-compliance`) | Security | ★★★ 3.0 provisional | 2 (0) | keep |
-| 99 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 2 (0) | keep |
+| 98 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 3 (0) | keep |
+| 99 | Security compliance (`sec-compliance`) | Security | ★★★ 3.0 provisional | 2 (0) | keep |
 | 100 | Pricing analyst (`product-pricing`) | Product | ★★★ 3.0 provisional | 1 (0) | keep |
 | 101 | Help docs writer (`cs-kb-writer`) | Customer | ★★★ 3.0 provisional | 1 (0) | keep |
 

@@ -49,7 +49,7 @@ function hitRow(hit: ResultHit, terms: string[]): HTMLElement {
   });
   return h("div", { class: "hit-row" },
     h("a", { class: "hit", href: messageHref(c.id, hit.i), title: "Open the saved chat at this message" },
-      !mine && hit.prompt ? h("p", { class: "q" }, `You asked: ${firstLine(hit.prompt, 140)}`) : null, line),
+      !mine && hit.prompt ? markTerms(h("p", { class: "q" }, `You asked: ${firstLine(hit.prompt, 140)}`), terms) : null, line),
     more, ctx);
 }
 

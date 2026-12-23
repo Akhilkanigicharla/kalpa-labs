@@ -103,7 +103,7 @@ async function onSaved(ids: string[] | null) {
     history.replaceState(null, "", location.pathname + location.hash);
   }
   await render();
-  if (settings.consent) void installLearnBar().catch(() => {});
+  void installLearnBar().catch(() => {});
   // daily Pro check (refunds end Pro); only when payments are on and a payment was restored
   if (settings.pro && needsCheck(settings.pro)) await updateSettings({ pro: await recheck(settings.pro) });
 })();

@@ -38,9 +38,10 @@ dialog#help .keys dt{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.site-tog,.results>li>.group{transition:none}}
 
 /* meaning search learning in the background: a slim bar under the header on every screen */
-.learn-bar{position:sticky;top:67px;z-index:4;display:flex;align-items:center;gap:12px;padding:6px 20px;background:color-mix(in srgb,var(--accent) 6%,var(--panel));border-bottom:1px solid color-mix(in srgb,var(--accent) 22%,var(--rule));font-size:13px;color:var(--fg)}
-.lb-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-.lb-track{flex:1;min-width:80px;max-width:360px;height:4px;border-radius:999px;background:color-mix(in srgb,var(--accent) 16%,transparent);overflow:hidden;margin-left:auto}
-.lb-fill{display:block;height:100%;width:0;border-radius:inherit;background:var(--accent);transition:width .4s ease}
-@media (max-width:760px){.learn-bar{top:auto;position:relative;padding:6px 12px;font-size:12px}.lb-track{max-width:120px}}
+.learn-bar{position:absolute;left:0;right:0;top:100%;height:0;pointer-events:none}
+.lb-text{font-size:12.5px;color:var(--fg);pointer-events:none}
+.lb-track{position:absolute;left:0;right:0;top:-3px;height:3px;background:color-mix(in srgb,var(--accent) 14%,transparent);overflow:hidden}
+.lb-fill{display:block;height:100%;width:0;background:var(--accent);transition:width .4s ease}
+.lb-text{position:fixed;z-index:6;right:20px;top:74px;max-width:calc(100vw - 40px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:4px 10px;border-radius:999px;background:var(--panel);border:1px solid color-mix(in srgb,var(--accent) 25%,var(--rule));box-shadow:0 4px 14px -8px rgb(16 24 40 / .3);font-variant-numeric:tabular-nums}
+@media (max-width:760px){.lb-text{position:fixed;top:auto;bottom:calc(72px + env(safe-area-inset-bottom));left:50%;right:auto;transform:translateX(-50%);font-size:12px}}
 @media (prefers-reduced-motion:reduce){.lb-fill{transition:none}}

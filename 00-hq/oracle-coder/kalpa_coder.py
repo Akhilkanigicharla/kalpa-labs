@@ -124,6 +124,10 @@ def run_claude(env, model, prompt, cwd, turns, timeout):
     return out
 
 
+def run_agent(env, *a):  # CODER_ENGINE=dsh: DeepSeek Harness (dsh_engine.py, off by default), else Claude Code
+    return __import__("dsh_engine").run_dsh(env, *a) if env.get("CODER_ENGINE") == "dsh" else run_claude(env, *a)
+
+
 def models(env):
     return [m.strip() for m in env.get("CODER_MODELS", "").split(",") if m.strip()] or DEFAULT_MODELS
 
@@ -228,7 +232,7 @@ def smoke(env):
     per model tried. Needs no GitHub token."""
     fresh_clone()
     for m in models(env):
-        out = run_claude(env, m, "Use your tools: list the files in 00-hq/oracle-coder, then reply with exactly "
+        out = run_agent(env, m, "Use your tools: list the files in 00-hq/oracle-coder, then reply with exactly "
                          "'SMOKE OK' and the number of files you saw.", WORK, 4, 600)
         ok = not out.get("is_error") and "SMOKE OK" in str(out.get("result", ""))
         print(f"{m}: {'OK' if ok else 'failed'} turns={out.get('num_turns')} exit={out['exit']} "
@@ -260,7 +264,7 @@ def run(env):
     model = state.get("model") or models(env)[0]
     branch = f"coder/{dt.date.today():%Y%m%d}-{slug(task)}"
     git(["checkout", "-q", "-B", branch])  # -B: a retry reuses the branch name (17 Dec run failed "already exists")
-    out = run_claude(env, model, PROMPT.format(task=task), WORK, int(env.get("CODER_MAX_TURNS", "20")), 2400)
+    out = run_agent(env, model, PROMPT.format(task=task), WORK, int(env.get("CODER_MAX_TURNS", "20")), 2400)
     rec["tries"] += 1; save_state(state)  # a try counts only once the model has worked on it
     changed = [l[3:].split(" -> ")[-1] for l in git(["status", "--porcelain"]).stdout.splitlines()]
     bad = blocked_paths(changed)
@@ -280,7 +284,7 @@ def run(env):
     summary = str(out.get("result", ""))[:3000]
     code, pr = github(token, "POST", f"/repos/{REPO}/pulls", {
         "title": f"coder: {task[:70]}", "head": branch, "base": "main", "draft": True,
-        "body": f"Night-shift change by Claude Code on {env.get('KC_WHERE', 'the Oracle server')}, using the free model `{model}`.\n\n"
+        "body": f"Night-shift change by {'DeepSeek Harness' if env.get('CODER_ENGINE') == 'dsh' else 'Claude Code'} on {env.get('KC_WHERE', 'the Oracle server')}, using the free model `{model}`.\n\n"
                 f"Task (from `{QUEUE}`): {task}\n\nWhat it reports:\n\n{summary}\n\nNothing is merged or deployed "
                 f"until Akhil merges. Check the diff and the CI before merging."})
     rec["pr"] = pr.get("html_url") or f"branch {branch} (PR create HTTP {code})"

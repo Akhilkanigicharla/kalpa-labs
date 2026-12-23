@@ -12,7 +12,7 @@ Claude usage and even with every free quota used up.
 ## What it does
 | Job | When (IST) | What |
 |---|---|---|
-| Heal | every 15 min | newest failed run of a safe workflow on `main` (list in `config.json`): re-runs the failed jobs once, at most 2 a day per workflow; a run stuck over 150 min is cancelled and re-run; still red → on Akhil's list |
+| Heal | every 15 min | newest failed run of a safe workflow on `main` (list in `config.json`): re-runs the failed jobs once, at most 2 a day per workflow; a run stuck over 150 min is cancelled and re-run; red on its last two runs (a real fault, not a flaky runner) is not re-run or started by the plan; still red → on Akhil's list |
 | Watch | hourly | reads open PRs (mergeable? checks green?), red workflows, `money.json` / `money-loop.json` (which streams take money and what each waits on), agent queues; a PR that is not a draft, merges cleanly and has no red or running check gets a **Merge / Skip** card |
 | Agents | hourly + 09:30 | checks every agent's work in the task queues (last 14 days): stars 1-5 = the judge's rubric score × the share not rejected (fewer than 3 tasks: not rated yet); flags agents at 2★ or below or with 40%+ rejected, money-world tasks waiting, tasks not started for 2 days, money-world drafts waiting for review; `/agents` shows it |
 | Plan | 09:40 | the planner model ranks today's top 3 money blockers (only ids code found) and picks up to 3 jobs from the menu (`dispatch_allow`); code drops anything else; **a second model from another family checks the plan and may only remove picks** (never add); rules decide if no model answers; when money-world agent tasks are waiting it starts an extra agents run (3 tasks per world) so the agents work on what can earn first |

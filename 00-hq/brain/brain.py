@@ -268,6 +268,12 @@ class GitHub:
         runs = self.get(f"/repos/{self.r}/actions/workflows/{workflow}/runs?branch={self.cfg['branch']}&per_page=1")
         return (runs.get("workflow_runs") or [None])[0]
 
+    def previous(self, workflow, run_id):
+        """The completed main-branch run of this workflow just before run_id (None if there is none)."""
+        runs = self.get(f"/repos/{self.r}/actions/workflows/{workflow}/runs?branch={self.cfg['branch']}&status=completed&per_page=5")
+        older = [r for r in runs.get("workflow_runs", []) if r.get("id") != run_id and r.get("id", 0) < run_id]
+        return older[0] if older else None
+
     def pulls(self):
         return self.get(f"/repos/{self.r}/pulls?state=open&per_page=50")
 
@@ -649,6 +655,13 @@ class Brain:
             if self.st.today(f"rerun:{name}") >= cfg["max_reruns_per_workflow_day"]:
                 self._flag(name, r, "red, and today's re-runs are used")
                 continue
+            try:  # red twice in a row is a real fault, not a flaky runner: a re-run would only fail again
+                prev = self.gh.previous(name, r["id"])
+            except Exception:
+                prev = None
+            if prev and prev.get("conclusion") in ("failure", "timed_out"):
+                self._flag(name, r, "red on its last two runs (a real fault; a re-run will not fix it)")
+                continue
             if self._try(lambda: self.gh.rerun(r), f"re-ran {name}", done):
                 self.st.bump(f"rerun:{name}")
                 self.st.d["healed"][rid] = {"at": iso(now_utc()), "wf": name, "what": "rerun"}
@@ -907,6 +920,8 @@ class Brain:
             if w in self.cfg["dispatch_allow"] and w not in [x["workflow"] for x in plan["run"]]:
                 if w == "ceo-autopilot.yml" and w in green:
                     continue  # once a day is enough
+                if w in self.st.d.get("needs_akhil", {}):
+                    continue  # it is red for a reason a run will not fix; it waits on a person, not a restart
                 plan["run"].append({"workflow": w, "why": clean_line(r.get("why", ""), 100)})
         return plan
 

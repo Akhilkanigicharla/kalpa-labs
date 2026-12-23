@@ -190,6 +190,25 @@ class HealTests(unittest.TestCase):
         b.heal()
         self.assertFalse(any(c[0] == "POST" for c in call.calls))
 
+    def test_red_twice_in_a_row_is_flagged_not_rerun(self):
+        # 23 Dec 2026 on the live server: kit-links was red since 21 Dec (a site that refuses GitHub runners);
+        # a re-run only failed again. Two reds in a row are a real fault: flag it for Akhil, no re-run.
+        prev = {"workflow_runs": [run(20, "kit-links.yml", created=ago(days=2), updated=ago(days=2))]}
+        t = self.table([run(21, "kit-links.yml")]) + [("GET", r"/workflows/kit-links\.yml/runs\?.*status=completed", (200, prev))]
+        b, call, _ = make(t)
+        b.heal()
+        self.assertFalse(any(c[0] == "POST" for c in call.calls))
+        self.assertIn("last two runs", b.st.d["needs_akhil"]["kit-links.yml"]["why"])
+        # the plan will not start it again either
+        p = b.validate_plan({"top": [], "run": [{"workflow": "kit-links.yml"}, {"workflow": "smoke.yml"}]}, [], {})
+        self.assertEqual([r["workflow"] for r in p["run"]], ["smoke.yml"])
+
+    def test_one_red_after_green_is_rerun(self):
+        prev = {"workflow_runs": [run(30, "smoke.yml", conclusion="success")]}
+        t = self.table([run(31, "smoke.yml")]) + [("GET", r"/workflows/smoke\.yml/runs\?", (200, prev))]
+        b, _, _ = make(t)
+        self.assertEqual(b.heal(), ["re-ran smoke.yml"])
+
     def test_green_clears_flag(self):
         b, _, _ = make(self.table([run(6, "smoke.yml", conclusion="success")]))
         b.st.d["needs_akhil"]["smoke.yml"] = {"why": "x"}

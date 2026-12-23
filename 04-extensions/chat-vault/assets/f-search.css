@@ -1,0 +1,10 @@
+/* search screen: closest-matches label, meaning tag, original-chat link, meaning card (views/search.ts) */
+.closest-note{margin:4px 0 12px}
+.closest-note h2{font:600 17px var(--f-body);margin:0 0 4px}
+.closest-note p{margin:0}
+.group .why{font-size:12px;padding:1px 8px;border-radius:999px;border:1px dashed var(--rule);color:var(--muted)}
+.group .orig{margin:8px 0 0}
+.meaning-card{margin-top:16px}
+.meaning-card h2{font:600 17px var(--f-body);margin:0}
+.meaning-card p{margin:0}
+.meaning-card progress{width:100%;height:10px;accent-color:var(--accent)}

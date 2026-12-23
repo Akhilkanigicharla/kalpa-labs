@@ -1,86 +1,114 @@
-// Meaning search in the vault (feature 10): turning it on, learning the chats in the background, and blending
-// meaning matches into search results.
+// Meaning search from the vault's side: starts the meaning-search document (entrypoints/meaning) when the feature is on,
+// asks it to download, learn and answer queries, and passes its progress to the screen. Free for everyone; off until
+// the person turns it on.
+import { browser } from "wxt/browser";
 import * as db from "../../lib/db";
-import { netFetch } from "../../lib/net";
-import type { Hit } from "../../lib/search";
-import { embedAll, MODEL_FILES, modelUrl, nearest, rrf, todo, vecId } from "../../lib/semantic";
-import { chats, isPro } from "./state";
+import { messageChunks, parseChunkId } from "../../lib/chunk";
+import type { Chat } from "../../lib/model";
+import type { MeaningRequest, MeaningStatus, QueryResult } from "../../lib/semantic";
 
-export const isOn = async () => (await db.kvGet<boolean>("semantic.on")) === true && isPro();
-let worker: Worker | null = null;
-let seq = 0;
-const waiting = new Map<number, (r: { vecs?: Float32Array[]; error?: string }) => void>();
-function w() {
-  if (!worker) {
-    worker = new Worker(new URL("../../lib/embed-worker.ts", import.meta.url), { type: "module" });
-    worker.onmessage = (e) => { const r = waiting.get(e.data.id); waiting.delete(e.data.id); r?.(e.data); };
-  }
-  return worker;
+const ON = "meaning.on";
+const DOC = "/meaning.html";
+let status: MeaningStatus = { phase: "off", done: 0, total: 0 };
+const listeners = new Set<(s: MeaningStatus) => void>();
+export const currentStatus = () => status;
+/** Calls `fn` with every progress update; returns a function that stops it. */
+export function onStatus(fn: (s: MeaningStatus) => void) { listeners.add(fn); return () => listeners.delete(fn); }
+const publish = (s: MeaningStatus) => { status = s; for (const fn of listeners) fn(s); };
+browser.runtime.onMessage.addListener((m: { type?: string; status?: MeaningStatus }) => {
+  if (m?.type === "meaning:progress" && m.status) publish(m.status);
+  return undefined;
+});
+
+let creating: Promise<void> | null = null;
+async function ensureDoc() {
+  const url = browser.runtime.getURL(DOC);
+  const open = await browser.runtime.getContexts?.({ contextTypes: ["OFFSCREEN_DOCUMENT" as never], documentUrls: [url] }).catch(() => []);
+  if (open?.length) return;
+  creating ??= browser.offscreen.createDocument({
+    url, reasons: ["WORKERS" as never],
+    justification: "Runs the on-device meaning-search model in a web worker, once for all vault tabs, so it can learn saved chats in the background. Nothing is sent anywhere.",
+  }).catch((e: Error) => { if (!/single offscreen|already/i.test(e.message)) throw e; }).finally(() => { creating = null; });
+  await creating;
 }
-export async function embed(texts: string[]): Promise<Float32Array[]> {
-  const id = ++seq;
-  const r = await new Promise<{ vecs?: Float32Array[]; error?: string }>((res) => { waiting.set(id, res); w().postMessage({ id, texts }); });
-  if (r.error || !r.vecs) throw new Error(r.error ?? "embed-failed");
-  return r.vecs;
+async function send<T>(req: MeaningRequest): Promise<T> {
+  await ensureDoc();
+  for (let tries = 0; ; tries++) {
+    try {
+      const r = (await browser.runtime.sendMessage(req)) as T & { error?: string };
+      if (r && typeof r === "object" && "error" in r && r.error) throw new Error(r.error);
+      return r;
+    } catch (e) {
+      if (tries >= 10 || !/Receiving end|Could not establish/i.test((e as Error).message)) throw e;
+      await new Promise((res) => setTimeout(res, 100));   // the document is still starting
+    }
+  }
 }
 
-/** Downloads the model once (about 23 MB, from Hugging Face), after asking Chrome for that one site. */
-export async function turnOn(progress: (t: string) => void) {
-  const ok = await browser.permissions.request({ origins: ["https://huggingface.co/*", "https://*.hf.co/*"] });
-  if (!ok) throw new Error("not-allowed");
-  for (const [n, f] of MODEL_FILES.entries()) {
-    progress(`Downloading the meaning model (${n + 1} of ${MODEL_FILES.length})…`);
-    const r = await netFetch(modelUrl(f), { purpose: "Download the meaning-search model once (no chats are sent)" });
-    if (!r.ok) throw new Error(`download-${r.status}`);
-    await db.kvSet(`semantic.file.${f}`, await r.blob());
-  }
-  await db.kvSet("semantic.on", true);
-}
-export async function turnOff() {
-  await db.kvSet("semantic.on", false);
+/** Old (Pro-era) meaning data: a smaller English-only model and its vectors in the vault database. Removed once. */
+async function dropOldData() {
+  if ((await db.kvGet<boolean>("semantic.on")) === undefined) return;
   const d = await db.db();
-  await d.clear("vectors");
-  for (const f of MODEL_FILES) await d.delete("kv", `semantic.file.${f}`);
-  vecCache = null;
+  await d.clear("vectors").catch(() => {});
+  for (const f of ["config.json", "tokenizer.json", "tokenizer_config.json", "onnx/model_quantized.onnx"]) await d.delete("kv", `semantic.file.${f}`).catch(() => {});
+  await d.delete("kv", "semantic.on").catch(() => {});
 }
 
-let vecCache: { id: string; v: Float32Array }[] | null = null;
-let learning = false;
-/** Learns the chats not learned yet, in the background. */
-export async function learn(progress?: (done: number, total: number) => void) {
-  if (learning || !(await isOn())) return;
-  learning = true;
+/** True once the person has turned meaning search on (the model may still be downloading). */
+export const isOn = async () => (await db.kvGet<boolean>(ON)) === true;
+
+/** Current state from the meaning-search document (starts it if the feature is on). */
+export async function refresh(): Promise<MeaningStatus> {
+  if (!(await isOn())) { publish({ phase: "off", done: 0, total: 0 }); return status; }
+  publish(await send<MeaningStatus>({ type: "meaning:status" }));
+  return status;
+}
+
+/** Starts the one-time download; resolves when it has finished (or failed, or was cancelled). */
+export async function turnOn(progress?: (text: string) => void): Promise<void> {
+  await dropOldData();
+  await db.kvSet(ON, true);
+  const stop = onStatus((s) => progress?.(s.phase === "downloading" && s.total ? `Downloading the meaning model: ${Math.floor((s.done / s.total) * 100)}%` : s.phase === "learning" ? `Learning your chats: ${s.done} of ${s.total} passages` : ""));
   try {
-    const d = await db.db();
-    const have = new Set((await d.getAllKeys("vectors")) as string[]);
-    const items = todo(chats, have);
-    if (!items.length) return;
-    await embedAll(items, embed, async (rows) => { const tx = d.transaction("vectors", "readwrite"); for (const r of rows) await tx.store.put(r); await tx.done; }, { progress: (n) => progress?.(n, items.length) });
-    vecCache = null;
-  } finally { learning = false; }
+    publish(await send<MeaningStatus>({ type: "meaning:download" }));
+    await new Promise<void>((res, rej) => {
+      const check = (s: MeaningStatus) => { if (s.phase === "ready" || s.phase === "learning") { un(); res(); } else if (s.phase === "off" || s.phase === "error") { un(); rej(new Error(s.error ?? "cancelled")); } };
+      const un = onStatus(check);
+      if (status.phase !== "downloading") check(status);
+    });
+  } catch (e) { if (status.phase !== "ready" && status.phase !== "learning") await db.kvSet(ON, false); throw e; }
+  finally { stop(); }
+}
+export async function cancelDownload() { await send({ type: "meaning:cancel" }).catch(() => {}); await db.kvSet(ON, false); }
+export async function turnOff() {
+  await dropOldData();
+  await db.kvSet(ON, false);
+  await send({ type: "meaning:off" }).catch(() => {});
+  publish({ phase: "off", done: 0, total: 0 });
 }
 
-/** BM25 hits blended with meaning matches (reciprocal rank fusion). */
-export async function meaningHits(query: string, words: Hit[], allowed: (c: (typeof chats)[number]) => boolean): Promise<Hit[]> {
-  if (!query.trim()) return words;
-  vecCache ??= (await (await db.db()).getAll("vectors")).map((r) => ({ id: r.id, v: r.v }));
-  const [q] = await embed([query]);
-  const near = nearest(q!, vecCache, 150);
-  const byId = new Map(words.map((h) => [vecId(h.chat.id, h.chat.messages[h.i]?.key ?? ""), h]));
-  const fused = rrf([words.map((h) => vecId(h.chat.id, h.chat.messages[h.i]?.key ?? "")), near.map((x) => x.id)]);
-  const out: Hit[] = [];
-  for (const { id, score } of fused) {
-    const known = byId.get(id);
-    if (known) { out.push({ ...known, score }); continue; }
-    const [chatId, key] = id.split("|");
-    const c = chats.find((x) => x.id === chatId);
-    if (!c || !allowed(c)) continue;
-    const i = c.messages.findIndex((m) => m.key === key);
-    if (i < 0) continue;
-    const m = c.messages[i]!;
-    const prompt = m.role === "user" ? m.text : (c.messages[i - 1]?.role === "user" ? c.messages[i - 1]!.text : "");
-    const answer = m.role === "assistant" ? m.text : (c.messages[i + 1]?.text ?? "");
-    out.push({ chat: c, i, score, prompt, answer, terms: [] });
-  }
-  return out;
+/** Asks the document to learn new and changed chats; resolves when it is done. */
+export async function learn(progress?: (done: number, total: number) => void): Promise<void> {
+  if (!(await isOn())) return;
+  const stop = onStatus((s) => { if (s.phase === "learning") progress?.(s.done, s.total); });
+  try {
+    publish(await send<MeaningStatus>({ type: "meaning:learn" }));
+    if (status.phase !== "learning") return;
+    await new Promise<void>((res) => { const un = onStatus((s) => { if (s.phase !== "learning") { un(); res(); } }); });
+  } finally { stop(); }
+}
+
+/** The passages closest in meaning to the query, or null when meaning search is off or not ready. */
+export async function meaningQuery(text: string, k = 100): Promise<{ id: string; s: number }[] | null> {
+  if (!text.trim() || !(await isOn()) || (status.phase !== "ready" && status.phase !== "learning")) return null;
+  const r = await send<QueryResult>({ type: "meaning:query", text, k });
+  return r.ids.map((id, n) => ({ id, s: r.scores[n]! }));
+}
+
+/** The text of one passage (for the result line of a meaning match), without the chat title put in front of it. */
+export function passageText(chat: (id: string) => Chat | undefined, id: string): string | undefined {
+  const { chatId, i, k } = parseChunkId(id);
+  const c = chat(chatId);
+  const t = c ? messageChunks(c, i)[k]?.text : undefined;
+  return t?.slice(t.indexOf("\n") + 1);
 }

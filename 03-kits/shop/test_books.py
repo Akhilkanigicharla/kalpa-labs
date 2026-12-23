@@ -110,6 +110,9 @@ def test_tap_sweep_390_light_and_dark(tmp_path):
                     # the shared site skin lives at /v2/ on the HQ site, not in dist (22 Dec 2026): serve it from 00-hq/site/v2
                     v2 = pathlib.Path(__file__).resolve().parents[2] / "00-hq" / "site" / "v2"
                     pg.route("**/v2/*", lambda r: r.fulfill(path=str(v2 / r.request.url.rsplit("/", 1)[1])))
+                    # and the Kalpa UI type system at /kui/ (UI pass 23 Dec 2026)
+                    kui = v2.parent / "kui"
+                    pg.route("**/kui/*", lambda r: r.fulfill(path=str(kui / r.request.url.rsplit("/", 1)[1])))
                     pg.goto(url + path.removesuffix("index.html"), wait_until="load")
                     bad += [f"[{scheme}] {path}: {x}" for x in TAP.sweep(pg) + errs]
                     if pg.evaluate("document.documentElement.scrollWidth") > 390: bad.append(f"[{scheme}] {path}: wider than 390px")

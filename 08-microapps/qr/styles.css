@@ -39,7 +39,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .icon-btn .ic{width:20px;height:20px}
 .i-sun{display:none}
 :root[data-theme="dark"] .i-sun{display:block} :root[data-theme="dark"] .i-moon{display:none}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .i-sun{display:block}:root:not([data-theme="light"]) .i-moon{display:none}}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]) .i-sun{display:block}:root:not([data-theme="light"]) .i-moon{display:none}}
 
 main{max-width:560px;margin:0 auto;padding:0 20px}
 .intro{padding:32px 0 24px}

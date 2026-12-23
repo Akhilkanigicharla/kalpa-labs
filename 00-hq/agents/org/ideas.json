@@ -579,6 +579,38 @@
    "rice": 0.0,
    "id": "IDEA0036",
    "at": "2026-12-23T13:13:45Z"
+  },
+  {
+   "title": "Automated Task Quality & Ownership Audit Pipeline",
+   "kind": "process",
+   "why": "The results show a significant gap in task completion quality (e.g., Chief of Staff 2/7 good, TPM 1/3 good) and a critical failure in ownership tracking (Owner registry keeper 0 tasks). Implementing a strict 'Definition of Done' and automated ownership tagging process will reduce rework, improve reliability scores (currently 3.0-3.5 stars), and ensure that high-value tasks are actually completed and attributed, directly impacting professional reliability.",
+   "by": "exec-gatekeeper",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0037",
+   "at": "2026-12-23T13:27:51Z"
+  },
+  {
+   "title": "Reliability Scorecard API for Internal Ops",
+   "kind": "api",
+   "why": "The data reveals inconsistent performance across roles (CEO 3.0 stars vs TPM 3.5 stars). Creating a lightweight internal API that aggregates task success rates and ownership gaps allows for real-time monitoring of operational health. This fixes the 'lost sales' risk caused by unreliable delivery by providing a data-driven view of which processes are failing, enabling quick pivots to higher-performing workflows.",
+   "by": "exec-gatekeeper",
+   "reach": 50.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0038",
+   "at": "2026-12-23T13:27:51Z"
   }
  ]
 }

@@ -121,7 +121,7 @@ function invoiceHTML(inv, seller, { now = new Date(), sample = false } = {}) {
 <style>
 :root{${TOKENS_LIGHT};--f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin",ui-sans-serif,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
 --temple:radial-gradient(circle at 7px 5px,var(--gold) 2.4px,transparent 2.8px) 0 0/14px 10px,radial-gradient(ellipse 3.2px 2px at 3.5px 5px,var(--leaf,#5E9E4C) 90%,transparent) 0 0/7px 10px}
-@media screen and (prefers-color-scheme:dark){:root:not([data-theme="light"]){${TOKENS_DARK}}}
+@media screen and (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){${TOKENS_DARK}}}
 *{box-sizing:border-box}[hidden]{display:none!important}button{font:inherit}
 body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 var(--f-body);padding:16px;-webkit-font-smoothing:antialiased}
 .sheet{max-width:794px;margin:0 auto;background:var(--panel);border:1px solid var(--rule);border-radius:18px;overflow:hidden}

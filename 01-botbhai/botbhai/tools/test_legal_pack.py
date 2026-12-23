@@ -112,8 +112,8 @@ def browser():
                 if sw > 390:
                     bad.append(f"[{scheme}] {name}: sideways scroll {sw}px")
                 bg = pg.evaluate("getComputedStyle(document.body).backgroundColor")
-                if (scheme == "dark") != (bg == "rgb(20, 26, 21)"):
-                    bad.append(f"[{scheme}] {name}: wrong theme background {bg}")
+                if bg == "rgb(20, 26, 21)":   # light only since 23 Dec 2026 (Akhil: no black theme), also on a dark-mode phone
+                    bad.append(f"[{scheme}] {name}: dark background {bg}")
             # every link on the index opens a real page
             pg.goto(base, wait_until="load")
             for href in pg.eval_on_selector_all(".list a", "els=>els.map(e=>e.href)"):

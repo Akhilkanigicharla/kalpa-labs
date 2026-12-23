@@ -10,6 +10,7 @@ import { needsCheck, PAYMENTS_ON, recheck } from "../../lib/pro";
 import { getSettings } from "../../lib/settings";
 import { chats, loadSettings, onReload, ready, reload, setRender, settings, updateSettings, useSettings } from "./state";
 import { applyTheme } from "./theme";
+import { updatePlaces } from "./places";
 import { h, icon, main, qInput, toast } from "./ui";
 import { viewChat } from "./views/chat";
 import { renderFolders, viewChats } from "./views/chats";
@@ -44,7 +45,7 @@ function setNav(name: string) {
 }
 async function render() {
   const { name, arg } = route();
-  if (!settings.consent && name !== "welcome" && name !== "settings") { location.hash = "#welcome"; return; }
+  if (!settings.consent && !["welcome", "settings", "trust"].includes(name)) { location.hash = "#welcome"; return; }   // privacy is readable before the yes
   setNav(name);
   main.replaceChildren();
   if (!ready && name !== "welcome") { main.append(h("div", { class: "stack", "aria-busy": "true" }, h("div", { class: "skel" }), h("div", { class: "skel" }), h("div", { class: "skel" }))); }
@@ -108,6 +109,9 @@ document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMore(
 const sideExtra = h("div", { class: "side-extra", id: "sideExtra" });
 document.getElementById("folders")?.after(sideExtra);
 onReload(renderFolders);
+onReload(() => void updatePlaces());
+window.addEventListener("hashchange", () => void updatePlaces());
+document.addEventListener("cv:sidebar", () => void updatePlaces());
 const drawSide = () => { void each(sidebar).then((n) => sideExtra.replaceChildren(...n)); };
 onReload(drawSide);
 document.addEventListener("cv:sidebar", drawSide);   // a feature asks for the side bar to be redrawn

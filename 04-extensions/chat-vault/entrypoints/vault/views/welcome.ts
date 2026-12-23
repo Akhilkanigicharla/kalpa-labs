@@ -1,40 +1,28 @@
-// welcome screen of the vault.
+// Welcome: one step. What it does in one sentence, one yes (Chrome Web Store: disclosure and consent inside the extension,
+// before any reading), one button, then straight to the import wizard.
 import { BRAND } from "../../../lib/brand";
 import * as db from "../../../lib/db";
-import { reload, updateSettings } from "../state";
-import { h, put, safely, toast, } from "../ui";
 import { demoChats } from "../../../lib/demo";
+import { reload, updateSettings } from "../state";
+import { h, put, safely } from "../ui";
 
-// ---------- welcome + consent (Chrome Web Store: disclosure and a yes inside the extension, before any reading)
 export function viewWelcome() {
   const box = h("input", { type: "checkbox", id: "agree" }) as HTMLInputElement;
-  const go = h("button", { class: "btn primary", type: "button", disabled: true }, "Start my vault");
-  box.addEventListener("change", () => { go.toggleAttribute("disabled", !box.checked); });
-  go.addEventListener("click", async () => { await updateSettings({ consent: true }); location.hash = "#search"; toast("Your vault is ready. Open any chat on an AI site and press Save."); });
-  const demo = h("button", { class: "btn", type: "button" }, "Try it with 6 sample chats first");
+  const go = h("button", { class: "btn primary big", type: "button", disabled: true }, "Start my vault");
+  const why = h("p", { class: "small muted", id: "agreeWhy", "aria-live": "polite" }, "Tick the box above to start.");
+  box.addEventListener("change", () => { go.toggleAttribute("disabled", !box.checked); why.hidden = box.checked; });
+  go.addEventListener("click", async () => { go.disabled = true; await updateSettings({ consent: true }); location.hash = "#import"; });
+  const demo = h("button", { class: "linkish small", type: "button" }, "Or look around with 6 sample chats first");
   demo.addEventListener("click", async () => {
+    demo.disabled = true;
     await updateSettings({ consent: true });
     await safely("add the sample chats", async () => { for (const c of demoChats()) await db.saveChat(c, "demo"); await reload(); });
     location.hash = "#search";
   });
-  put(
-    h("section", { class: "hero" },
-      h("h1", {}, "Every AI chat you've had, in one place you control"),
-      h("p", {}, "Save chats from ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Copilot. Search all of them at once, star the answers you need, and export them. Your chats stay on this computer."),
-    ),
-    h("div", { class: "vine", "aria-hidden": "true" }),
-    h("section", { class: "card stack" },
-      h("h2", {}, "What this extension reads, in plain words"),
-      h("ul", { class: "ticks" },
-        h("li", {}, "It reads a chat only on those 7 AI sites, and only when you press Save, use the shortcut, or turn on auto-save for a site."),
-        h("li", {}, "What it saves stays in this browser. No Kalpa Labs server, no analytics, no ads, and nothing is sold."),
-        h("li", {}, "It never sends messages for you and never changes your chats on the AI site."),
-        h("li", {}, "You can export or delete everything any time, from Settings."),
-      ),
-      h("label", { class: "check", for: "agree" }, box, h("span", {}, `I understand, and I'm happy for ${BRAND.name} to save the chats I choose on this computer.`)),
-      h("div", { class: "row" }, go, demo),
-      h("p", { class: "small" }, "No ads, no pop-ups on the AI sites, no selling data, ever. ", h("a", { href: "#trust" }, "See the privacy proof")),
-    ),
-  );
+  put(h("section", { class: "welcome card", "aria-labelledby": "welcomeTitle" },
+    h("h1", { id: "welcomeTitle" }, "Find any answer from any AI chat you've had."),
+    h("p", { class: "lead" }, `${BRAND.name} keeps your chats from ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Copilot in one place you can search, on this computer.`),
+    h("label", { class: "check consent", for: "agree" }, box,
+      h("span", {}, "Save the chats I choose in this browser. They're never sent to us or anyone else. ", h("a", { href: "#trust" }, "What it can see"))),
+    go, why, demo));
 }
-

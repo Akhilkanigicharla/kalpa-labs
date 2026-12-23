@@ -6557,7 +6557,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-23T10:55:03Z",
+  "updated": "2026-12-23T11:22:24Z",
   "model": "gemini-4-hydrogen",
   "vmodel": "facts_check",
   "lint_last": [
@@ -6629,7 +6629,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-23T10:56:35Z",
+  "updated": "2026-12-23T11:24:12Z",
   "last_error": "vigil unavailable"
  },
  {

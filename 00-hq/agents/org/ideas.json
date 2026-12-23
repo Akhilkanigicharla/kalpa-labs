@@ -351,6 +351,38 @@
    "rice": 0.0,
    "id": "IDEA0022",
    "at": "2026-12-23T10:57:19Z"
+  },
+  {
+   "title": "Implement Task Ownership & Handoff Protocol",
+   "kind": "process",
+   "why": "The 'Owner registry keeper' has 0 tasks and 0 good outcomes, indicating a critical gap in task accountability. Establishing a mandatory registry for every task ensures no work is orphaned, directly improving reliability and professional standards.",
+   "by": "exec-gatekeeper",
+   "reach": 0.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0023",
+   "at": "2026-12-23T11:15:21Z"
+  },
+  {
+   "title": "Standardize Quality Control for Orchestrator Outputs",
+   "kind": "reliability",
+   "why": "The CEO orchestrator and Chief of staff both have a 3.0 star rating with only 2-3 out of 7 tasks rated 'good'. This inconsistency suggests a lack of standardized quality checks. Implementing a strict QA gate before task completion will increase the 'good' task ratio and overall reliability.",
+   "by": "exec-gatekeeper",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0024",
+   "at": "2026-12-23T11:15:21Z"
   }
  ]
 }

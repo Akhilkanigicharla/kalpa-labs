@@ -808,7 +808,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "listing",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-23T20:24:35Z",
+  "updated": "2026-12-23T22:23:18Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable"
  },
@@ -827,8 +827,8 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-23T21:52:06Z",
-  "last_error": "no model answered",
+  "updated": "2026-12-23T22:21:23Z",
+  "last_error": "vigil unavailable",
   "judge_misses": 0
  }
 ]

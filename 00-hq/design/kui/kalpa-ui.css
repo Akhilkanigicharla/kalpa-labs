@@ -100,7 +100,9 @@ body :is(label,legend){font-weight:var(--w-label)}
 
 /* Buttons: one height, one weight, one shape everywhere (pill, as most Kalpa pages already use) */
 :root body :is(.btn,.button,a.btn,button.btn,.btn-acc,.cta-btn){font-family:var(--kui-font);font-size:var(--t-base);font-weight:var(--w-head);
-  line-height:1.2;letter-spacing:-.01em;min-height:var(--tap);border-radius:999px;white-space:nowrap}
+  line-height:1.2;letter-spacing:-.01em;min-height:var(--tap);border-radius:999px;text-wrap:balance}
+/* no nowrap here: a long label in Russian or German, or one with an invite code, must wrap rather than push the page sideways
+   (Tab Lifeboat share page, 23 Dec 2026) */
 :root body :is(.btn.small,.btn.sm,.btn-sm){min-height:44px;font-size:var(--t-sm)}
 :root body :is(button,input,select,textarea){font-family:inherit}
 :root body :is(input,select,textarea){font-size:max(16px,1em)} /* 16 px stops iPhone zooming into a field */

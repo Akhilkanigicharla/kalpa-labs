@@ -292,6 +292,31 @@
     ]
    },
    "started": "2026-12-23T07:32:45Z"
+  },
+  {
+   "id": "AR002",
+   "agent": "Raksha",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always copy quotes verbatim from the source file without truncation, and replace all placeholders with final content before finishing."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 6,
+    "passes": 0
+   },
+   "snapshot": {
+    "R-legal-sebi-data-20261219": [
+     3,
+     false
+    ],
+    "R-legal-sebi-data-20261223": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T08:01:54Z"
   }
  ],
  "log": [
@@ -335,6 +360,15 @@
    "line": "All statements must be directly supported by repo files, cited with line numbers, labeled VERIFIED; otherwise mark UNVERIFIED; do not include subjective opinions as facts; limit lists to 5 items.",
    "baseline_rate": 0.0,
    "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T08:01:54Z",
+   "event": "started",
+   "id": "AR002",
+   "agent": "Raksha",
+   "line": "Always copy quotes verbatim from the source file without truncation, and replace all placeholders with final content before finishing.",
+   "baseline_rate": 0.0,
+   "baseline_n": 6
   }
  ],
  "floor_since": {}

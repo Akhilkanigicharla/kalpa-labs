@@ -31,6 +31,38 @@
    "rice": 0.0,
    "id": "IDEA0002",
    "at": "2026-12-23T07:33:17Z"
+  },
+  {
+   "title": "Automated Owner Registry Sync & Audit",
+   "kind": "reliability",
+   "why": "The 'Owner registry keeper' role has 0 tasks and 0 good outcomes, indicating a critical gap in asset ownership tracking. Implementing an automated sync/audit process ensures every product (API, App, Kit) has a clear owner, preventing orphaned assets and improving professional governance.",
+   "by": "exec-gatekeeper",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0003",
+   "at": "2026-12-23T08:02:02Z"
+  },
+  {
+   "title": "Standardized Task Intake & Quality Gate for Orchestrator",
+   "kind": "process",
+   "why": "The CEO orchestrator and Chief of staff both show a 3.0 star rating with only 3/7 and 2/7 good tasks respectively. A standardized intake and quality gate process will reduce ambiguity, improve task success rates, and increase the reliability of the core management layer.",
+   "by": "exec-gatekeeper",
+   "reach": 50.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0004",
+   "at": "2026-12-23T08:02:02Z"
   }
  ]
 }

@@ -2,6 +2,8 @@
 Description=Kalpa company brain: heals jobs, ranks money blockers, Telegram approve-or-skip (00-hq/brain/brain.py)
 After=network-online.target
 Wants=network-online.target
+# never give up restarting (this key belongs in [Unit]; in [Service] systemd ignores it)
+StartLimitIntervalSec=0
 
 [Service]
 Type=simple
@@ -15,7 +17,6 @@ Environment=BRAIN_STATE_DIR=/var/lib/kalpa-brain PYTHONUNBUFFERED=1
 LoadCredential=gh_token:/etc/kalpa/gh_token
 Restart=always
 RestartSec=30
-StartLimitIntervalSec=0
 # small box (1 GB shared with n8n): hard cap the brain
 MemoryMax=150M
 CPUQuota=50%

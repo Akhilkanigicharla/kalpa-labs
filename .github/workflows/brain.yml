@@ -30,6 +30,7 @@ jobs:
       - name: Offline tests
         run: |
           python3 00-hq/brain/test_brain.py
+          python3 00-hq/brain/test_answers.py
           (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
           bash -n 00-hq/brain/install.sh && bash -n 00-hq/brain/local_model.sh
           python3 00-hq/tools/test_no_claude_runtime.py
@@ -52,6 +53,53 @@ jobs:
           python3 00-hq/brain/kb_build.py "$RUNNER_TEMP/kb.sqlite" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "### Sample answer: what's pending for me?" >> "$GITHUB_STEP_SUMMARY"
           BRAIN_KB="$RUNNER_TEMP/kb.sqlite" python3 00-hq/brain/brain.py ask "What's pending for me?" --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+
+  answers-eval:
+    # 23 Dec 2026, Akhil: "I am asking questions it says I don't know and or zero". The brain's answers to 56 questions he
+    # asks (00-hq/brain/eval_questions.json), scored for main's brain (before) and this branch's brain (after): first whether
+    # the facts reach the model, then the free models' real answers. Read-only: dry run, nothing sent, posted or written.
+    # Only scores and PASS/FAIL lines are printed; answers stay on the runner (the repository and its logs are public).
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Meaning search package (knowledge base build only)
+        run: pip install -q model2vec==0.13.0
+      - name: Score main's brain and this branch's brain
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CEO_CHAT_ID: "1"
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+        run: |
+          T="$RUNNER_TEMP"; E=00-hq/brain/eval_brain.py
+          git worktree add -q "$T/main" origin/main
+          python3 "$T/main/00-hq/brain/kb_build.py" "$T/kb-old.sqlite" > /dev/null
+          python3 00-hq/brain/kb_build.py "$T/kb-new.sqlite" --vectors > /dev/null
+          for mode in context answer; do
+            python3 "$E" $mode --code "$T/main/00-hq/brain" --kb "$T/kb-old.sqlite" --notion "$T/notion-old.sqlite" --out "$T/before-$mode.json"
+            python3 "$E" $mode --kb "$T/kb-new.sqlite" --notion "$T/notion-new.sqlite" --out "$T/after-$mode.json"
+          done
+          python3 - "$T" <<'EOF' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json, sys
+          t = sys.argv[1]
+          print("### Brain answers: before (main) and after (this branch)\n\n| check | before | after |\n|---|---|---|")
+          for mode in ("context", "answer"):
+              b, a = (json.load(open(f"{t}/{w}-{mode}.json")) for w in ("before", "after"))
+              print(f"| {mode} | {b['score']}/{b['of']} | {a['score']}/{a['of']} |")
+              for cat in sorted(a["per"]):
+                  pb, pa = b["per"].get(cat, [0, 0]), a["per"][cat]
+                  print(f"| {mode}: {cat} | {pb[0]}/{pb[1]} | {pa[0]}/{pa[1]} |")
+          EOF
 
   local-model:
     if: github.event_name == 'pull_request'
@@ -124,7 +172,7 @@ jobs:
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-brain'
-          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,knowledge.py,talk.py,notion.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
+          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,knowledge.py,talk.py,notion.py,answers.py,emb.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
           ssh "${O[@]}" "$U@$HOST" 'rm -rf ~/kalpa-brain/serverless && mkdir -p ~/kalpa-brain/serverless'
           scp -r "${O[@]}" 00-hq/brain/serverless/tgcloud "$U@$HOST:~/kalpa-brain/serverless/"
           if [ -n "$TOK" ]; then  # same token file the on-time timer uses; over SSH stdin, never echoed

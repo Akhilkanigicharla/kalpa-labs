@@ -109,7 +109,7 @@
         "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         "model": "gemma-4-31b-it",
         "family": "google",
-        "day_cap": 60,
+        "day_cap": 200,
         "max_chars": 90000
       },
       "flash-lite": {
@@ -196,6 +196,13 @@
         "glm-cf",
         "gptoss-groq",
         "qwen-groq",
+        "local"
+      ],
+      "rewrite": [
+        "gemma31",
+        "flash-lite",
+        "gptoss-groq",
+        "glm-cf",
         "local"
       ]
     }

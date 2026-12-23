@@ -3,6 +3,7 @@ Built by kb_build.py; searched here with SQLite FTS5 (standard library)."""
 import gzip, math, os, re, sqlite3, sys
 from datetime import datetime
 
+from emb import Embedder
 from util import now_utc
 
 
@@ -15,7 +16,9 @@ class Knowledge:
               "research": 0.9, "log": 0.8, "agent-draft": 0.45}
     STOP = set("a an and are as at be but by can do does for from has have how i if in is it its me my of on or our so "
                "that the their them then there these this to was we what when where which who why will with you your "
-               "about any all also did get got just know more much now please should tell than us want".split())
+               "about any all also did get got just know more much now please should tell than us want many made make today right "
+               "currently current yet still been doing going".split())
+    IDS = re.compile(r"\b(?:pr|pull request|pull)\s*#?\s*(\d{1,4})\b|#(\d{1,4})\b", re.I)
     PENDING = re.compile(r"\b(pending|waiting|wait(s)? on|to ?do|my (tasks?|list|jobs?|part|turn)|for me|need(s)? me|"
                          r"what should i|what do i|left for me|on me)\b", re.I)
 
@@ -56,29 +59,35 @@ class Knowledge:
                     f"SELECT title, body, src, kind, date FROM kb WHERE kind IN ({marks}) LIMIT 40", list(kinds)).fetchall()]
         return rows
 
-    def search(self, question, k=8, kinds=None, follow=3):
-        """Best pieces for a question: BM25 (titles count double), then weighted by kind and freshness; 2 per source.
-        Then it follows the docs map: pages linked to or from the two best pages add their best matching piece
-        (at most `follow`), so an answer can reach the page the best hit points to without reading everything."""
-        terms = self.terms(question)
+    def search(self, question, k=8, kinds=None, follow=3, extra=(), prefer=()):
+        """Best pieces for a question, from three searches fused by rank (reciprocal rank fusion, as in hybrid search):
+        keywords (BM25, titles count double) in the knowledge base and in the private Notion index, and meaning (the
+        piece vectors in emb.py), plus any pull request named by number. Then weighted by kind and freshness, 2 pieces
+        per source, and one hop along the docs map from the two best pages. `extra` are added search words (the
+        question rewritten), `prefer` kinds of piece to lift (rules for a rules question, products for a price one)."""
+        terms = list(dict.fromkeys(self.terms(question) + [t.lower() for t in extra if t and t.lower() not in self.STOP]))[:32]
         if not self.ok() or not (terms or kinds):
             return []
-        today = now_utc().date()
-        rows = []
+        today, lists = now_utc().date(), []
         for path in [self.path] + [p for p in self.extra if os.path.exists(p)]:
             try:
-                rows += self._rows(path, terms, kinds)
+                lists.append(self._order(self._rows(path, terms, kinds), today, kinds))
             except sqlite3.Error as e:
                 print(f"knowledge search {os.path.basename(path)}: {e}", file=sys.stderr)
+        try:
+            lists.append(self._named(question))
+            lists.append(self._meaning(question + " " + " ".join(extra)))
+        except sqlite3.Error as e:
+            print(f"knowledge search: {e}", file=sys.stderr)
+        fused = {}
+        for rows in lists:
+            for rank, row in enumerate(rows[:60]):
+                key = (row[2], row[1][:120])
+                fused.setdefault(key, [0.0, row])[0] += 1.0 / (60 + rank)
         scored = []
-        for title, body, src, kind, date, rank in rows:
-            try:
-                age = max(0, (today - datetime.strptime(date[:10], "%Y-%m-%d").date()).days)
-            except ValueError:
-                age = 365
-            fresh = 0.55 + 0.45 * math.exp(-age / 30)
-            boost = 2.0 if kinds and kind in kinds else 1.0
-            scored.append((-rank * self.WEIGHT.get(kind, 1.0) * fresh * boost, title, body, src, kind, date))
+        for score, (title, body, src, kind, date) in fused.values():
+            lift = (2.0 if kinds and kind in kinds else 1.0) * (1.6 if kind in prefer else 1.0)
+            scored.append((score * math.sqrt(self.WEIGHT.get(kind, 1.0) * self._fresh(date, today)) * lift, title, body, src, kind, date))
         scored.sort(key=lambda x: -x[0])
         out, per = [], {}
         for score, title, body, src, kind, date in scored:
@@ -89,6 +98,44 @@ class Knowledge:
             if len(out) >= k:
                 break
         return out + self.linked(out[:2], terms, set(per), follow) if follow and terms else out
+
+    @staticmethod
+    def _fresh(date, today):
+        try:
+            age = max(0, (today - datetime.strptime(date[:10], "%Y-%m-%d").date()).days)
+        except ValueError:
+            age = 365
+        return 0.55 + 0.45 * math.exp(-age / 30)
+
+    def _order(self, rows, today, kinds):
+        """One file's keyword hits, best first (BM25 x kind weight x freshness), as plain rows."""
+        scored = sorted(rows, key=lambda r: r[5] * self.WEIGHT.get(r[3], 1.0) * self._fresh(r[4], today)
+                        * (2.0 if kinds and r[3] in kinds else 1.0))
+        return [r[:5] for r in scored]
+
+    def _named(self, question):
+        """Pull requests named by number ("PR 204", "#214"): their own pieces come first."""
+        nums = [a or b for a, b in self.IDS.findall(question)][:4]
+        if not nums:
+            return []
+        with sqlite3.connect(f"file:{self.path}?mode=ro", uri=True) as db:
+            return [r for n in nums for r in db.execute(
+                "SELECT title, body, src, kind, date FROM kb WHERE src = ? LIMIT 2", (f"PR {int(n)}",)).fetchall()]
+
+    def _meaning(self, text):
+        """Pieces closest in meaning (emb.py); empty when this knowledge file has no vectors yet."""
+        e = Embedder(self.path)
+        try:
+            near = e.nearest(text, k=40) if e.ok() else []
+        finally:
+            e.close()
+        if not near:
+            return []
+        marks = ",".join("?" * len(near))
+        with sqlite3.connect(f"file:{self.path}?mode=ro", uri=True) as db:
+            got = {r[0]: r[1:] for r in db.execute(f"SELECT rowid, title, body, src, kind, date FROM kb WHERE rowid IN ({marks})",
+                                                    [rid for rid, _ in near])}
+        return [got[rid] for rid, _ in near if rid in got]
 
     def linked(self, best, terms, have, n):
         """Docs map (00-hq/tools/docs_map.py, built into the links table): one hop from the best pages."""

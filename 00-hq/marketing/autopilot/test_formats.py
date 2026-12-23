@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline tests for per-platform formatting (A529). python3 00-hq/marketing/autopilot/test_formats.py"""
+"""Offline tests for per-platform formatting (A544). python3 00-hq/marketing/autopilot/test_formats.py"""
 import pathlib
 import sys
 import unittest

@@ -15,8 +15,8 @@ aakhiil51458@gmail.com** for brand accounts. Never paste a token or password in 
 | 6 | WhatsApp Business number | Laptop + a spare SIM | 60 + Meta review | Agents reply to sign-ups after your tap (paid per message) |
 | 7 | YouTube @KalpaLabs upload key | Laptop | 30–45 | Shorts, once videos are made automatically |
 | 8 | LinkedIn page API request (optional) | Laptop | 20 + weeks of review | LinkedIn page posts, if LinkedIn approves |
-| 9 | Mastodon (A529) | Laptop | 10 | The 12:30 post and the Mon/Wed/Fri tip on Mastodon |
-| 10 | Discord server (A529) | Laptop or phone + laptop for the secret | 10 | The 12:30 post in the Kalpa Labs Discord |
+| 9 | Mastodon (A544) | Laptop | 10 | The 12:30 post and the Mon/Wed/Fri tip on Mastodon |
+| 10 | Discord server (A544) | Laptop or phone + laptop for the secret | 10 | The 12:30 post in the Kalpa Labs Discord |
 
 ## 1. Telegram brand channel (phone, 5 min)
 1. Telegram → pencil icon → **New Channel** → name **Kalpa Labs** → **Public**, link e.g. `t.me/kalpalabs_hq` (any free name).

@@ -17,7 +17,7 @@ on:
       host: { description: "Server IP (empty = variable BRAIN_HOST, else N8N_ORACLE_HOST)", default: "" }
 permissions: { contents: read, actions: read, pull-requests: read, checks: read }
 concurrency:
-  group: brain-${{ github.event_name }}
+  group: brain-quiz-23dec
   cancel-in-progress: false
 jobs:
   test:

@@ -2703,7 +2703,10 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "recurring": "youtube",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-23T20:26:33Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable"
  },
  {
   "id": "R-hq-security-20261224",
@@ -2721,7 +2724,8 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-23T19:52:07Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-23T20:23:44Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0
  }
 ]

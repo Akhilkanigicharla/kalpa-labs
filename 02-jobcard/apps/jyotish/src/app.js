@@ -230,7 +230,7 @@
   function toggleTheme() {
     const dark = document.documentElement.dataset.theme
       ? document.documentElement.dataset.theme === 'dark'
-      : matchMedia('(prefers-color-scheme: dark)').matches;
+      : matchMedia('(prefers-color-scheme: dark) and (max-width: 0px)').matches;
     const next = dark ? 'light' : 'dark';
     applyTheme(next);
     store.set(KEY.theme, next);

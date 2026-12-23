@@ -13,7 +13,7 @@ import argparse, json, pathlib, subprocess, sys, tempfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 W = 390
-KALAMKARI = {"light": "#1d3a25", "dark": "#17301f"}  # --hero in each theme: proves tokens.css is in use
+KALAMKARI = {"light": "#1d3a25", "dark": "#1d3a25"}  # --hero, proves tokens.css is in use; light only since 23 Dec 2026 (Akhil: no black theme)
 
 OVERFLOW_JS = """() => {
   const vw = document.documentElement.clientWidth, bad = [];

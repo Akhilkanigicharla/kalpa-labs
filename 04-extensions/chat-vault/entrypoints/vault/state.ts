@@ -29,6 +29,23 @@ export async function reload() {
   ready = true;
   for (const fn of after) fn();
 }
+const order = (a: Chat, b: Chat) => Number(b.pinned) - Number(a.pinned) || b.updatedAt - a.updatedAt;   // as db.allChats
+/** Refreshes only the chats that changed (a save in another tab, the side panel or auto-save), and their search entries. */
+export async function refreshChats(ids: string[]) {
+  if (!ready) return reload();
+  const next = [...chats];
+  for (const id of ids) {
+    let c = await db.getChat(id);
+    const k = c?.sealed && c.folderId ? openKeys.get(c.folderId) : undefined;
+    if (c && k) c = await openChat(c, k).catch(() => c);
+    const at = next.findIndex((x) => x.id === id);
+    if (!c) { if (at >= 0) next.splice(at, 1); index.remove(id); continue; }
+    if (at >= 0) next[at] = c; else next.push(c);
+    index.add(c);
+  }
+  chats = next.sort(order);   // a new array, so caches keyed on the list (related chats) refresh
+  for (const fn of after) fn();
+}
 export async function loadSettings() { settings = await getSettings(); return settings; }
 export async function updateSettings(patch: Partial<Settings>) { settings = await setSettings(patch); return settings; }
 export const useSettings = (s: Settings) => { settings = s; };

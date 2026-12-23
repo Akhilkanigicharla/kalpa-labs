@@ -5,13 +5,13 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "../../assets/ui.css";
-import * as db from "../../lib/db";
 import { needsCheck, PAYMENTS_ON, recheck } from "../../lib/pro";
-import { getSettings } from "../../lib/settings";
-import { chats, loadSettings, onReload, ready, reload, setRender, settings, updateSettings, useSettings } from "./state";
+import { readChange } from "../../lib/changes";
+import { DEFAULTS, getSettings } from "../../lib/settings";
+import { loadSettings, onReload, ready, refreshChats, reload, setRender, settings, updateSettings, useSettings } from "./state";
 import { applyTheme } from "./theme";
 import { updatePlaces } from "./places";
-import { h, icon, main, qInput, toast } from "./ui";
+import { clearToasts, h, icon, main, qInput, toast } from "./ui";
 import { viewChat } from "./views/chat";
 import { renderFolders, viewChats } from "./views/chats";
 import { viewImport } from "./views/import";
@@ -75,9 +75,24 @@ document.addEventListener("keydown", (e) => {
   else if (e.key === "?" && !typing) (document.getElementById("help") as HTMLDialogElement).showModal();
   else if (e.key === "Escape" && document.activeElement === qInput && qInput.value) { qInput.value = ""; render(); }
 });
-window.addEventListener("hashchange", () => { if (route().name !== "search") clearTimeout(searchTimer); void render(); });   // a result clicked mid-typing stays open
+window.addEventListener("hashchange", () => { clearToasts(); if (route().name !== "search") clearTimeout(searchTimer); void render(); });   // a result clicked mid-typing stays open
 window.addEventListener("unhandledrejection", () => toast("Something went wrong. Your vault is safe. Try again.", { bad: true }));
-browser.storage.onChanged.addListener((_c, area) => { if (area === "local") void getSettings().then(useSettings); });
+// a save elsewhere (another tab, the side panel, auto-save) sends a note; only those chats are refreshed (lib/changes.ts)
+browser.storage.onChanged.addListener((c, area) => {
+  if (area !== "local") return;
+  const note = readChange(c, area);
+  if (note) void onSaved(note.all ? null : note.ids);
+  if (Object.keys(c).some((k) => k in DEFAULTS)) void getSettings().then(useSettings);
+});
+async function onSaved(ids: string[] | null) {
+  if (ids) await refreshChats(ids); else await reload();
+  const { name, arg } = route();
+  if (name === "search" || name === "chats") void render();
+  else if (name === "chat") {
+    const open = decodeURIComponent(arg.split("/")[0] ?? "");
+    if (!ids || ids.includes(open)) toast("This chat was just saved again.", { action: { label: "Show", run: () => void render() } });
+  }
+}
 
 (async () => {
   await loadSettings();
@@ -87,9 +102,6 @@ browser.storage.onChanged.addListener((_c, area) => { if (area === "local") void
   await render();
   // daily Pro check (refunds end Pro); only when payments are on and a payment was restored
   if (settings.pro && needsCheck(settings.pro)) await updateSettings({ pro: await recheck(settings.pro) });
-  // keep the vault fresh when a save happens in another tab
-  browser.runtime.onMessage.addListener(() => undefined);
-  setInterval(async () => { const n = (await db.allChats()).length; if (n !== chats.length) { await reload(); if (route().name === "search") render(); } }, 5000);
 })();
 
 

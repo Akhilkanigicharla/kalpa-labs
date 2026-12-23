@@ -56,7 +56,10 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
           SEND: ${{ github.event_name == 'schedule' || inputs.send }}
-        run: python3 00-hq/marketing/scorecard/scorecard.py --sales "$RUNNER_TEMP/sales.json" --dropoff "$RUNNER_TEMP/dropoff.json" $([ "$SEND" = "true" ] && echo --send)
+        run: |
+          args=(--sales "$RUNNER_TEMP/sales.json" --dropoff "$RUNNER_TEMP/dropoff.json")
+          if [ "$SEND" = "true" ]; then args+=(--send); fi
+          python3 00-hq/marketing/scorecard/scorecard.py "${args[@]}"
       - name: Save today's numbers
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send)
         run: |

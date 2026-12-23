@@ -1396,7 +1396,7 @@
   ],
   "output": "00-hq/knowledge/K313.md",
   "min_items": 25,
-  "updated": "2026-12-23T05:21:35Z",
+  "updated": "2026-12-23T05:51:28Z",
   "tries": 2,
   "editor_fix": 1,
   "last_error": "no model answered"
@@ -2152,7 +2152,7 @@
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-23T05:23:23Z",
+  "updated": "2026-12-23T05:53:17Z",
   "kind": "copy",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",

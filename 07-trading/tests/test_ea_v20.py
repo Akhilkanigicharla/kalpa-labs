@@ -14,7 +14,7 @@ def _keys(name):
 def test_v20_preset_is_v19_plus_the_desk_rule_only():
     v19, v20 = _keys("Demo_v19_wildgold_10K.set"), _keys("Demo_v20_desk_10K.set")
     extra = {k: v for k, v in v20.items() if k not in v19}
-    assert extra == {"inp_FcGate": "true", "inp_FcSkip": "0.40", "inp_FcHalf": "0.45", "inp_FcMaxAgeMin": "150"}
+    assert extra == {"inp_FcGate": "true", "inp_FcSkip": "0.40", "inp_FcHalf": "0.45", "inp_FcMaxAgeMin": "150", "inp_TradeAlerts": "true"}
     assert all(v20[k] == v for k, v in v19.items())
 
 
@@ -31,6 +31,11 @@ def test_every_lot_call_is_behind_the_desk_rule():
         before = MIX[max(0, c - 900):c]
         assert "FcPass(" in before, MIX[c - 200:c]
     assert "risk_usd *= m_fcMult; m_fcMult = 1.0;" in MIX and body
+
+
+def test_every_order_and_close_can_alert():
+    assert MIX.count("TradeAlert(al)") == 6 and 'Notify(StringFormat("trade closed:' in MIX
+    assert re.search(r"input bool\s+inp_TradeAlerts\s*=\s*false;", MIX)
 
 
 def test_gate_skips_halves_and_fails_open():

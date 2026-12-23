@@ -77,6 +77,7 @@ input bool     inp_FcGate         = false;    // A562 (v2.0): advisory desk rule
 input double   inp_FcSkip         = 0.40;     // A561 T0106: tested cut
 input double   inp_FcHalf         = 0.45;     // A561 T0106: tested cut
 input int      inp_FcMaxAgeMin    = 150;      // older forecast = trade at full size as v1.9 (hourly feed + GitHub's schedule delay)
+input bool     inp_TradeAlerts    = false;    // A562: send every opened and closed trade to the alert file / Telegram
 input double   inp_MixMinLotRiskX = 1.5;      // A499: when 0.01 lot is more than the risk budget, take it only if it risks at most this many times the budget (1.0-3.0)
 input double   inp_W_VolumeProfile   = 0.0;    // A450: volume-profile accumulation breakout, H1 (A451: +0.039R, 1.5 a week; off for E8)
 input double   inp_W_EMT             = 0.0;    // A461: Exhaustion Mean Theory, M5 (A460 failed: -0.077R; on by Akhil's decision 9 Dec 2026)
@@ -391,6 +392,12 @@ private:
    }
 
    //--- A491: true = trade allowed (check off, not a brain-checked setup, or p >= the setup's cut). No inputs = no trade.
+   //--- A562: every order the bot places goes to the alert file (Telegram via kalpa-telegram) when inp_TradeAlerts is on
+   void TradeAlert(const string line)
+   {
+      if(inp_TradeAlerts && StringFind(line, "ok=1") >= 0) Notify("order sent: " + line);
+   }
+
    //--- A562 (v2.0): advisory desk rule. false = skip; sets m_fcMult (1 or 0.5) for the next Lot()
    bool FcPass(int i, int side)
    {
@@ -433,7 +440,7 @@ private:
       m_trade.SetExpertMagicNumber(Magic(i));
       bool ok = (side == 1) ? m_trade.Buy(lot, EA_SYMBOL, 0, NormalizeDouble(st, _Digits), 0, cm)
                             : m_trade.Sell(lot, EA_SYMBOL, 0, NormalizeDouble(st, _Digits), 0, cm);
-      Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, st, (int)ok, m_trade.ResultRetcode()));
+      { string al = StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, st, (int)ok, m_trade.ResultRetcode())); Logger.Info("MIX", al); TradeAlert(al); }
    }
 
 
@@ -650,7 +657,7 @@ private:
       m_trade.SetExpertMagicNumber(Magic(i));
       bool ok = (side == 1) ? m_trade.Buy(lot, EA_SYMBOL, 0, NormalizeDouble(stop_px, _Digits), NormalizeDouble(tp_px, _Digits), cm)
                             : m_trade.Sell(lot, EA_SYMBOL, 0, NormalizeDouble(stop_px, _Digits), NormalizeDouble(tp_px, _Digits), cm);
-      Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f tp=%.2f ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, stop_px, tp_px, (int)ok, m_trade.ResultRetcode()));
+      { string al = StringFormat("%s %s market lot=%.2f sl=%.2f tp=%.2f ok=%d rc=%d", m_s[i].name, side == 1 ? "BUY" : "SELL", lot, stop_px, tp_px, (int)ok, m_trade.ResultRetcode())); Logger.Info("MIX", al); TradeAlert(al); }
    }
 
    //--- Wilder ATR(14) (pandas ewm alpha 1/14, adjust False, from the oldest bar loaded) of rates[] oldest-first, value at index k
@@ -1316,7 +1323,7 @@ private:
          m_trade.SetExpertMagicNumber(Magic(i));
          bool dok = (dside == 1) ? m_trade.Buy(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm)
                                  : m_trade.Sell(dlot, EA_SYMBOL, 0, NormalizeDouble(dst, _Digits), 0, dcm);
-         Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, dside == 1 ? "BUY" : "SELL", dlot, dst, (int)dok, m_trade.ResultRetcode()));
+         { string al = StringFormat("%s %s market lot=%.2f sl=%.2f no tp ok=%d rc=%d", m_s[i].name, dside == 1 ? "BUY" : "SELL", dlot, dst, (int)dok, m_trade.ResultRetcode())); Logger.Info("MIX", al); TradeAlert(al); }
          return;
       }
       if(m_s[i].kind == MIX_PULL)                               // A420: small-chart entry, H4-trend exit
@@ -1434,7 +1441,7 @@ private:
          m_trade.SetExpertMagicNumber(Magic(i));
          bool nok = (nside == 1) ? m_trade.Buy(nlot, EA_SYMBOL, 0, NormalizeDouble(nst, _Digits), 0, ncm)
                                  : m_trade.Sell(nlot, EA_SYMBOL, 0, NormalizeDouble(nst, _Digits), 0, ncm);
-         Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f move=%.2f ATR ok=%d rc=%d", m_s[i].name, nside == 1 ? "BUY" : "SELL", nlot, nst, nmove, (int)nok, m_trade.ResultRetcode()));
+         { string al = StringFormat("%s %s market lot=%.2f sl=%.2f move=%.2f ATR ok=%d rc=%d", m_s[i].name, nside == 1 ? "BUY" : "SELL", nlot, nst, nmove, (int)nok, m_trade.ResultRetcode())); Logger.Info("MIX", al); TradeAlert(al); }
          return;
       }
       if(m_s[i].kind == MIX_EMA9)
@@ -1461,8 +1468,8 @@ private:
          m_trade.SetExpertMagicNumber(Magic(i));
          bool ok = (side == 1) ? m_trade.Buy(lot, EA_SYMBOL, 0, NormalizeDouble(st, _Digits), NormalizeDouble(tp, _Digits), cm)
                                : m_trade.Sell(lot, EA_SYMBOL, 0, NormalizeDouble(st, _Digits), NormalizeDouble(tp, _Digits), cm);
-         Logger.Info("MIX", StringFormat("%s %s market lot=%.2f sl=%.2f tp=%.2f ok=%d rc=%d", m_s[i].name,
-                     side == 1 ? "BUY" : "SELL", lot, st, tp, (int)ok, m_trade.ResultRetcode()));
+         { string al = StringFormat("%s %s market lot=%.2f sl=%.2f tp=%.2f ok=%d rc=%d", m_s[i].name,
+                     side == 1 ? "BUY" : "SELL", lot, st, tp, (int)ok, m_trade.ResultRetcode())); Logger.Info("MIX", al); TradeAlert(al); }
          return;
       }
       if(!Load(m_s[i].tf, mirror, b)) return;
@@ -1500,8 +1507,8 @@ private:
       }
       m_trade.SetExpertMagicNumber(Magic(i));
       bool ok = SendLimit(!mirror, lot, en, sl, tp, cm);
-      Logger.Info("MIX", StringFormat("%s %s limit %.2f lot=%.2f sl=%.2f tp=%.2f until %s ok=%d rc=%d", m_s[i].name,
-                  mirror ? "SELL" : "BUY", en, lot, sl, tp, TimeToString(exp), (int)ok, m_trade.ResultRetcode()));
+      { string al = StringFormat("%s %s limit %.2f lot=%.2f sl=%.2f tp=%.2f until %s ok=%d rc=%d", m_s[i].name,
+                  mirror ? "SELL" : "BUY", en, lot, sl, tp, TimeToString(exp), (int)ok, m_trade.ResultRetcode())); Logger.Info("MIX", al); TradeAlert(al); }
    }
 
    //--- expire pendings after `wait` bars, close trades after `hold` bars, first fill cancels other pendings
@@ -1813,6 +1820,7 @@ public:
       m_s[i].last_r = (risk > 0) ? pnl / risk : (pnl > 0 ? 1.0 : -1.0);
       HistPush((datetime)HistoryDealGetInteger(trans.deal, DEAL_TIME), i, m_s[i].last_r);   // A443: track-record inputs
       Logger.Info("MIX", StringFormat("%s closed pnl=%.2f R=%.2f", m_s[i].name, pnl, m_s[i].last_r));
+      if(inp_TradeAlerts) Notify(StringFormat("trade closed: %s pnl %.2f (%.2f R)", m_s[i].name, pnl, m_s[i].last_r));   // A562
    }
 };
 

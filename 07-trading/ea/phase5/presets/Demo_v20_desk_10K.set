@@ -63,3 +63,4 @@ inp_FcGate=true
 inp_FcSkip=0.40
 inp_FcHalf=0.45
 inp_FcMaxAgeMin=150
+inp_TradeAlerts=true

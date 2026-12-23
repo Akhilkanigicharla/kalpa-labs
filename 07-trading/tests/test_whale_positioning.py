@@ -37,6 +37,6 @@ def test_skip_masks_follow_side(tmp_path):
 
 def test_gld_skips_preamble(tmp_path):
     p = tmp_path / "gld.csv"
-    p.write_text("note\nDate, GLD Close, Total Net Asset Value Tonnes in the Trust\n02-Jan-2020,140,900\n03-Jan-2020,141,\"1,005\"\n")
+    p.write_text("\ufeffnote\n\"Date\", GLD Close, Total Net Asset Value Tonnes in the Trust\n02-Jan-2020,140,900\n03-Jan-2020,141,\"1,005\"\n")
     g = W.gld_frame(p)
     assert g.t.tolist() == [900.0, 1005.0] and g.index[0] == pd.Timestamp("2020-01-03 23:00")

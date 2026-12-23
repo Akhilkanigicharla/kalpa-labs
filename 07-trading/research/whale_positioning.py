@@ -48,14 +48,16 @@ def gld_frame(csv_path) -> pd.DataFrame | None:
     if not csv_path or not Path(csv_path).exists():
         return None
     lines = Path(csv_path).read_text(errors="ignore").splitlines()
-    start = next((i for i, x in enumerate(lines) if x.strip().lower().startswith("date")), None)
+    start = next((i for i, x in enumerate(lines) if x.strip().lstrip("\ufeff").strip('"').strip().lower().startswith("date")), None)
     if start is None:
+        print("GLD: no header line found; first lines:", lines[:3], flush=True)
         return None
     import io
     d = pd.read_csv(io.StringIO("\n".join(lines[start:])))
-    d.columns = [str(c).strip() for c in d.columns]
+    d.columns = [str(c).strip().strip('"').strip() for c in d.columns]
     dc = next((c for c in d.columns if "date" in c.lower()), None); tc = next((c for c in d.columns if "tonne" in c.lower()), None)
     if dc is None or tc is None:
+        print("GLD: columns not found:", list(d.columns)[:12], flush=True)
         return None
     g = pd.DataFrame({"t": pd.to_numeric(d[tc].astype(str).str.replace(",", ""), errors="coerce").values},
                      index=pd.to_datetime(d[dc], errors="coerce", dayfirst=True)).dropna().sort_index()

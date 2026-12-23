@@ -36,7 +36,8 @@ Research only, not investment advice. Daily profit cannot be promised.
    the demo, Akhil's pick) with the hourly forecast feed on (repository variable GOLD_FORECAST_FEED = on). Pass: average R
    per trade and the share of skipped / half-size trades within the replay's range, no guard breach, no missed alert.
 2. **Broker costs measured, not assumed:** spread, commission, slippage and swap (v2.0 logs swap long/short and spread at
-   start). Re-run research/final_round.py with those numbers. v2.0 needs to stay positive at those costs plus one extra
+   start). Demo broker, 23 Dec: spread $0.15, swap $12.60 a lot a night on buys and $4.60 on sells; with those and
+   $0.20 slippage v2.0 made $9,779 (2017 to Dec 2026), $5,889 with $0.40 slippage. Re-run research/final_round.py with the real-money broker's numbers. v2.0 needs to stay positive at those costs plus one extra
    $0.20 a trade. Today: profit at double costs $10,775; at three times $6,885; with an assumed $50 a lot a night swap only
    $797, so swap decides whether this bot earns at all.
 3. **Size the account to the worst drop:** the replay's worst drop at double costs is $3,864 on $10K (39%); one year in 20

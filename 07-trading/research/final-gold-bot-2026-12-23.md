@@ -61,3 +61,17 @@ calendar rule, train Sharpe 0.45, deflated Sharpe 0.91 < 0.95). The 5 live copy-
 open at once, or most trades without a stop-loss.
 
 Daily profit cannot be promised: v2.0 has green days 38.5% of the time and green months about half the time.
+
+## 4. Real broker costs (23 Dec, v2.0 on the demo since 13:38 server)
+
+v2.0 logged the demo broker's own figures at start: spread 15 points ($0.15), swap long -12.60 and short -4.60 points
+($12.60 / $4.60 a lot a night). Re-run (run on commit d331773c), 2017 to Dec 2026, fixed $10K:
+
+| | v1.9 | v2.0 |
+|---|---|---|
+| Broker costs + $0.20 slippage a trade | $8,439, drop $4,173 | **$9,779 ($985 a year), drop $4,032** |
+| Broker costs + $0.40 slippage a trade | $4,014, drop $5,883 | **$5,889, drop $5,301** |
+| One year (Monte Carlo): middle / bad 1 in 20 / chance of a losing year | $651 / -$2,130 / 35.6% | **$784 / -$1,769 / 31.9%** |
+
+Swap is far below the $50 assumed, so it no longer decides the edge; slippage does. The real-money broker's figures
+still need the same check on its first day.

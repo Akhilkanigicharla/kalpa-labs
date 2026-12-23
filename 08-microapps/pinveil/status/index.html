@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file:; connect-src 'self'; script-src 'self' file:; style-src 'self' file:; font-src 'self' file:; img-src 'self' file: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#262c4a">
+<meta name="description" content="Live status of the PinVeil API: whether PIN entry, Phone Veil pairing and the dashboard can run, from the API&#x27;s own health check.">
+<title>PinVeil status: is the PIN API working now?</title>
+<link rel="canonical" href="https://pinveil.netlify.app/status/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PinVeil">
+<meta property="og:title" content="PinVeil status: is the PIN API working now?">
+<meta property="og:description" content="Live status of the PinVeil API: whether PIN entry, Phone Veil pairing and the dashboard can run, from the API&#x27;s own health check.">
+<meta property="og:url" content="https://pinveil.netlify.app/status/">
+<meta property="og:image" content="https://pinveil.netlify.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"PinVeil status: is the PIN API working now?","url":"https://pinveil.netlify.app/status/","isPartOf":{"@type":"WebSite","name":"PinVeil","url":"https://pinveil.netlify.app/"},"publisher":{"@type":"Organization","@id":"https://pinveil.netlify.app/#org","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","logo":"https://pinveil.netlify.app/og.png","email":"aakhiil51458@gmail.com"}}</script>
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../tokens.css">
+<link rel="stylesheet" href="../tap.css">
+<link rel="stylesheet" href="../styles.css">
+<script src="../tap.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <div class="bar-in">
+    <a class="brand" href="../"><img src="../icon.svg" alt="" width="32" height="32"><span>PinVeil</span></a>
+    <nav class="nav" aria-label="Main"><a href="../#modes">Modes</a><a href="../#pricing">Pricing</a><a href="../docs/">Docs</a><a href="../docs/security">Security</a><a href="../status/" aria-current="page">Status</a></nav>
+    <a class="btn small quiet bar-cta" href="../dashboard/">Sign in</a>
+    <button type="button" class="icon-btn" id="theme" aria-label="Switch light or dark theme"><svg class="ic i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/></svg><svg class="ic i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4"/></svg></button>
+    <button type="button" class="icon-btn menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <nav class="menu hidden" id="menu" aria-label="Menu"><a href="../#modes">Modes</a><a href="../#pricing">Pricing</a><a href="../docs/">Docs</a><a href="../docs/security">Security</a><a href="../status/" aria-current="page">Status</a><a href="../dashboard/">Sign in to the dashboard</a></nav>
+</header>
+<main id="main">
+  <div class="wrap narrow">
+    <div class="page-head"><p class="label">Status</p><h1>PinVeil status</h1><p class="lead">Live from the API's own health check, every minute while this page is open.</p></div>
+    <div class="status-big unknown" id="statusBig" role="status" aria-live="polite"><span class="led wait" id="statusLed" aria-hidden="true"></span>
+      <div><h2 id="statusTitle">Checking…</h2><p id="statusText" class="muted">Asking the API how it is.</p></div></div>
+    <ul class="checks" id="checks"><li><span>API at /pinveil/api/v1</span><span class="skel skel-pill"></span></li><li><span>Data store</span><span class="skel skel-pill"></span></li><li><span>Server key (PINVEIL_SECRET)</span><span class="skel skel-pill"></span></li></ul>
+    <dl class="dl status-meta"><dt>API version</dt><dd id="version">…</dd><dt>Last checked</dt><dd id="checked">…</dd></dl>
+    <p class="row"><button type="button" class="btn small quiet" id="again">Check again</button></p>
+    <p class="fine">This page shows only what the health check reports, and says “unknown” when it can't reach it. If something looks wrong, write to <a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20status">hustlerlobo29@gmail.com</a>.</p>
+  </div>
+</main>
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <p class="foot-brand"><img src="../icon.svg" alt="" width="24" height="24"> PinVeil</p>
+      <p>A server-checked PIN pad for screens people can watch. Made by <a href="https://kalpalabs.dpdns.org/">Kalpa Labs</a>.</p>
+      <p>© 2026 Kalpa Labs, Hyderabad, India.</p>
+    </div>
+    <div><h2>Product</h2><ul>
+      <li><a href="../#try">Live sandbox</a></li><li><a href="../#pricing">Pricing</a></li>
+      <li><a href="../dashboard/">Dashboard</a></li><li><a href="../status/">Status</a></li></ul></div>
+    <div><h2>Developers</h2><ul>
+      <li><a href="../docs/">Quickstart</a></li><li><a href="../docs/api">API reference</a></li>
+      <li><a href="../docs/security">Security model</a></li><li><a href="../docs/accessibility">Accessibility</a></li>
+      <li><a href="../docs/ai">AI assistants</a></li><li><a href="../docs/changelog">Changelog</a></li></ul></div>
+    <div><h2>Company</h2><ul>
+      <li><a href="../privacy">Privacy</a></li><li><a href="https://kalpalabs.dpdns.org/terms">Terms</a></li>
+      <li><a href="https://kalpalabs.dpdns.org/cookies">Cookies</a></li><li><a href="https://kalpalabs.dpdns.org/refunds">Refunds</a></li>
+      <li><a href="mailto:aakhiil51458@gmail.com?subject=PinVeil">Sales: aakhiil51458@gmail.com</a></li><li><a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20support">Support: hustlerlobo29@gmail.com</a></li></ul></div>
+  </div>
+</footer>
+<script src="../src/site.js"></script>
+<script src="../src/api.js"></script>
+<script src="../src/status.js"></script>
+</body>
+</html>

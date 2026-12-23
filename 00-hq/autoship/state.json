@@ -3,6 +3,13 @@
  "last_deployed_commit": "f05110a362bce35b1a63a5051272285c718dd7cb",
  "last_deploy_id": "6b246b6792d89c9ebfcf54d0",
  "last_deploy_at": "2026-12-17T23:15:00Z",
- "history": [],
+ "history": [
+  {
+   "at": "2026-12-23T00:49:17Z",
+   "sha": "fba74bc6cc88155549e1d2952866a198ccb13d84",
+   "deploy": "6b2b1a3fcd97d5cd12123355",
+   "rolled_back_to": "6b2a48ac738bdbd18735b21a"
+  }
+ ],
  "held_note": "f7763a4865c5"
 }

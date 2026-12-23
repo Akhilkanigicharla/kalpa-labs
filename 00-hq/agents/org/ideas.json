@@ -1031,6 +1031,38 @@
    "rice": 0.0,
    "id": "IDEA0064",
    "at": "2026-12-23T20:59:03Z"
+  },
+  {
+   "title": "Implement Owner Registry Automation",
+   "kind": "process",
+   "why": "The 'Owner registry keeper' role has 0 tasks and 0 good outcomes, indicating a critical gap in asset ownership and accountability. Automating this registry ensures every API, app, or extension has a clear owner, preventing orphaned projects and improving reliability.",
+   "by": "exec-gatekeeper",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0065",
+   "at": "2026-12-23T21:27:34Z"
+  },
+  {
+   "title": "Standardize Gatekeeper Review Protocol",
+   "kind": "reliability",
+   "why": "The Gatekeeper board itself has only 1 good outcome out of 2 tasks. Establishing a strict, automated checklist for product launches (exam kits, extensions) will increase the 'good' task ratio and ensure higher quality releases, directly impacting customer trust and retention.",
+   "by": "exec-gatekeeper",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0066",
+   "at": "2026-12-23T21:27:34Z"
   }
  ]
 }

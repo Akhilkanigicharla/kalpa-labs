@@ -3662,6 +3662,47 @@
     ]
    },
    "started": "2026-12-23T20:57:31Z"
+  },
+  {
+   "id": "AR040",
+   "agent": "Ankush",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.75,
+    "n": 8,
+    "passes": 6
+   },
+   "snapshot": {
+    "M-tips-b3-2026w51b-hooks": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-hooks": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-hooks": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-hooks": [
+     0,
+     true
+    ],
+    "M-tips-b8-2026w52-hooks": [
+     1,
+     true
+    ],
+    "M-b3-tracker-2026w52-hooks": [
+     1,
+     true
+    ]
+   },
+   "started": "2026-12-23T21:27:32Z"
   }
  ],
  "log": [
@@ -4047,6 +4088,15 @@
    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
    "baseline_rate": 0.7,
    "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T21:27:32Z",
+   "event": "started",
+   "id": "AR040",
+   "agent": "Ankush",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.75,
+   "baseline_n": 8
   }
  ],
  "floor_since": {}

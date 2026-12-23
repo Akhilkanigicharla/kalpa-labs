@@ -1,5 +1,6 @@
 {
  "_note": "Akhil's switch. Changed by his Telegram commands /shipoff /shipon /shipgo (00-hq/marketing/autopilot reads them) or by hand. The GitHub variable AUTOSHIP=off also pauses everything.",
  "paused": false,
- "go_by": "Akhil in Claude chat, 23 Dec 00:06 UTC: \"Yes, deploy all\" (everything on main; PinVeil stays off)"
+ "go_by": "Akhil in Claude chat, 23 Dec 11:21 UTC: \"yes go white design\" and 13:06 UTC: \"midnight\" (white design PR 209 + PR 207; deploy after 00:00 IST 24 Dec)",
+ "go_at": "2026-12-23T13:26:10Z"
 }

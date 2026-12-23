@@ -1,0 +1,11 @@
+added,title,link,rule_to_test,status
+2026-12-23,"Same Agent, Different Conclusion: Why Recovery-Method Evaluation Is Underspecified",http://arxiv.org/abs/2612.34839v1,,to read
+2026-12-23,Engineered Price Integration and Locally Formed Trading: Evidence from Onchain Perpetuals,http://arxiv.org/abs/2612.34649v2,,to read
+2026-12-23,Trading Loops for Layers: Distilling Recurrent-Depth Transformers into Feed-Forward Students,http://arxiv.org/abs/2612.26865v1,transformer model in the forecast benchmark,to read
+2026-12-23,"When Does Hindsight Supervision Help Commodity Futures Forecasting? Evidence from Matched Neural Controls, Latent Factor Audits, and Signal-to-Noise Transitions",http://arxiv.org/abs/2612.14486v2,deep sequence model in the forecast benchmark,to read
+2026-12-23,ParetoPush: Expanding the Accuracy-Efficiency Frontier of Search Agents Beyond Their Natural Rollouts,http://arxiv.org/abs/2612.14034v1,,to read
+2026-12-23,"Markovian Shock-Source Tracing and Multidimensional Asset Roles in Exchange Rates, Gold Futures, and Bitcoin",http://arxiv.org/abs/2609.03437v1,dollar index as an input,to read
+2026-12-23,Distribution-Free test for Changepoint Detection in Angular Mean Direction: Application in Finance,http://arxiv.org/abs/2608.08112v1,,to read
+2026-12-23,Testing for Smooth Structural Change in Cointegrated Systems,http://arxiv.org/abs/2608.03773v1,,to read
+2026-12-23,Trend-Adjusted Time Series Models with an Application to Gold Price Forecasting,http://arxiv.org/abs/2601.12706v2,deep sequence model in the forecast benchmark,to read
+2026-12-23,Gold Price Prediction Using Long Short-Term Memory and Multi-Layer Perceptron with Gray Wolf Optimizer,http://arxiv.org/abs/2512.22606v1,deep sequence model in the forecast benchmark,to read

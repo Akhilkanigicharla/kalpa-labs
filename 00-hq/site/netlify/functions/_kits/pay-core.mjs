@@ -160,7 +160,7 @@ const FONT_CSS = FONTS.map(([f, w, file, fmt]) => `@font-face{font-family:"${f}"
 const STYLE = `${FONT_CSS}
 :root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--soft:#E9E3D3;--accent:#2F6A3A;--accent-fg:#FFFFFF;--gold:#C38E12;--ok:#2C7A43;--warn:#A06400;--bad:#B13A2D;--leaf:#5E9E4C;--bark:#6B4226;
 --f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--r-s:8px;--r-m:12px;--r-l:18px}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--bad:#F07A6B;--leaf:#8FCB8C;--bark:#C08A5E;color-scheme:dark}}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--bad:#F07A6B;--leaf:#8FCB8C;--bark:#C08A5E;color-scheme:dark}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
@@ -226,11 +226,8 @@ const ic = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusa
 const LOCK = ic("M7 10.5V8a5 5 0 0 1 10 0v2.5M5.5 10.5h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z");
 const TICK = ic("M4.5 12.5l4.5 4.5L19.5 7");
 const BACK = ic("M15 5.5L8.5 12l6.5 6.5");
-const LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
-  + '<path class="k4" d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z"/>'
-  + '<g class="k1"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g>'
-  + '<g class="k2"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g>'
-  + '<g class="k3"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/></g></svg>';
+// Kalpa Labs mark, the same as the home page header (UI pass 23 Dec 2026)
+const LOGO = '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // What the buyer gets, as 2-3 short ticks in the order summary (the same promises the shop pages make)
 const GETS = (kit) => kit === "bundle" ? ["Every exam kit in the shop, in one payment", "Planner, tracker and exam-date alerts for each exam"]
   : String(kit).startsWith("tax-") ? ["Old vs new regime, side by side", "HRA, SIP goal and home-loan tabs", "A Google Sheet you copy to your own Drive"]

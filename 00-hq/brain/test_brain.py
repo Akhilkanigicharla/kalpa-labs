@@ -1,53 +1,12 @@
 #!/usr/bin/env python3
 """Offline tests for the company brain: no network, fake GitHub / Telegram / model answers. Run: python3 00-hq/brain/test_brain.py"""
-import json, os, re, sys, tempfile, unittest
+import json, os, re, sys, unittest
 from datetime import timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brain as B  # noqa: E402
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-WF = os.path.join(ROOT, ".github", "workflows")
-OWNER = "1905524851"
-
-
-def ago(**kw):
-    return B.iso(B.now_utc() - timedelta(**kw))
-
-
-class Fake:
-    """Records every HTTP call; answers from a table of (method, url regex) -> (status, body)."""
-    def __init__(self, table=None):
-        self.table, self.calls = list(table or []), []
-
-    def __call__(self, method, url, headers=None, body=None, timeout=30, tries=3, raw=False):
-        self.calls.append((method, url, body))
-        for m, rx, ans in self.table:
-            if m == method and re.search(rx, url):
-                return ans(body) if callable(ans) else ans
-        return 404, {"error": "not faked"}
-
-
-def make(table=None, env=None, tg=None, dry=False, models_call=None):
-    cfg = B.load_config()
-    cfg["owner_id"] = OWNER
-    st = B.State(tempfile.mkdtemp())
-    gh_call = Fake(table)
-    pol = B.Policy(cfg, st, dry=dry)
-    gh = B.GitHub(cfg, "t", pol, call=gh_call)
-    env = {"TELEGRAM_BOT_TOKEN": "x", "CEO_CHAT_ID": OWNER, **(env or {})}
-    models = B.Models(cfg, env, st, call=models_call or Fake())
-    tg = tg or Fake([("POST", r"/sendMessage$", (200, {"ok": True, "result": {"message_id": 1}})),
-                     ("POST", r"/(answerCallbackQuery|editMessageText)$", (200, {"ok": True, "result": True}))])
-    return B.Brain(cfg, env, st, gh, models, tg_call=tg), gh_call, tg
-
-
-def run(rid, wf, conclusion="failure", status="completed", attempt=1, created=None, updated=None):
-    return {"id": rid, "path": f".github/workflows/{wf}", "conclusion": conclusion, "status": status, "run_attempt": attempt,
-            "created_at": created or ago(minutes=30), "updated_at": updated or ago(minutes=20)}
-
-
-R = re.escape("Akhilkanigicharla/kalpa-labs")
+from testkit import OWNER, ROOT, WF, Fake, ago, make, run  # noqa: E402,F401
 
 
 class PolicyTests(unittest.TestCase):
@@ -339,13 +298,19 @@ class ConfigTests(unittest.TestCase):
         self.assertFalse(auto & set(self.cfg["never_touch"]))
         self.assertFalse(set(self.cfg["gated_dispatch"]) & set(self.cfg["never_touch"]))
 
-    def test_model_chain(self):
-        keys = {m["key"] for m in self.cfg["llm"]["chain"]}
-        self.assertTrue({"GROQ_API_KEY", "GEMINI_API_KEY", "KL_LOCAL_URL"} <= keys)
-        self.assertTrue(self.cfg["llm"]["chain"][-1].get("local"))
-        for m in self.cfg["llm"]["chain"]:
+    def test_model_routes(self):
+        llm = self.cfg["llm"]
+        self.assertEqual(set(llm["routes"]), {"plan", "check", "ask"})
+        for job, ids in llm["routes"].items():
+            self.assertTrue(set(ids) <= set(llm["models"]), job)
+            self.assertEqual(ids[-1], "local", f"{job} must end on the local model (no quota)")
+            keys = {llm["models"][i]["key"] for i in ids}
+            self.assertGreaterEqual(len(keys), 4, f"{job} must spread over 4+ providers")
+        self.assertEqual(llm["routes"]["ask"][0], "gemini-flash")  # longest free context reads the sources
+        for m in llm["models"].values():
             self.assertTrue(m["url"].startswith("https://") or m.get("local"))
             self.assertNotRegex(m["model"].lower(), r"claude|anthropic")
+            self.assertTrue(m.get("family"))
 
 
 class MiscTests(unittest.TestCase):
@@ -492,6 +457,9 @@ class SharedBotTests(unittest.TestCase):
         self.assertEqual(len(tg.calls), n + 1)
 
 
+
+from test_models import MultiModelTests  # noqa: E402,F401  (brain v2 tests live in their own files; one command runs all)
+from test_knowledge import KnowledgeTests, NotionTests  # noqa: E402,F401
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

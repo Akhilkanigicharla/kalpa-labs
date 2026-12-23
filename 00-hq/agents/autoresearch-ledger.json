@@ -633,6 +633,967 @@
     ]
    },
    "started": "2026-12-23T09:56:34Z"
+  },
+  {
+   "id": "AR011",
+   "agent": "Niti",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never use placeholders like XXXXXXXXXX, and always copy quoted text word for word directly from the provided files without altering or hallucinating any content."
+   },
+   "baseline": {
+    "rate": 0.16666666666666666,
+    "n": 6,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-legal-pages-terms-20261217": [
+     2,
+     true
+    ],
+    "R-legal-pages-privacy-20261221": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T10:29:37Z"
+  },
+  {
+   "id": "AR012",
+   "agent": "Deals",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Ensure all requested items are fully generated up to the exact count specified without stopping early, while strictly keeping any list length to a maximum of 5 items by splitting them."
+   },
+   "baseline": {
+    "rate": 0.2,
+    "n": 10,
+    "passes": 2
+   },
+   "snapshot": {
+    "K006": [
+     1,
+     false
+    ],
+    "K007": [
+     0,
+     false
+    ],
+    "K008": [
+     2,
+     false
+    ],
+    "K029": [
+     0,
+     false
+    ],
+    "K065": [
+     3,
+     false
+    ],
+    "K107": [
+     4,
+     false
+    ],
+    "K109": [
+     0,
+     true
+    ],
+    "R-b5-post-20261208": [
+     0,
+     false
+    ],
+    "R-b5-post-20261209": [
+     0,
+     false
+    ],
+    "R-b5-post-20261210": [
+     0,
+     false
+    ],
+    "R-b5-post-20261211": [
+     0,
+     false
+    ],
+    "R-b5-post-20261212": [
+     0,
+     false
+    ],
+    "R-b5-post-20261213": [
+     1,
+     false
+    ],
+    "R-b5-post-20261217": [
+     0,
+     false
+    ],
+    "R-b5-post-20261218": [
+     0,
+     false
+    ],
+    "R-b5-post-20261219": [
+     0,
+     false
+    ],
+    "R-b5-post-20261220": [
+     0,
+     false
+    ],
+    "R-b5-post-20261221": [
+     1,
+     false
+    ],
+    "R-b5-post-20261222": [
+     0,
+     false
+    ],
+    "CEO-b5-20261222-3": [
+     0,
+     false
+    ],
+    "R-b5-post-20261223": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T10:38:02Z"
+  },
+  {
+   "id": "AR013",
+   "agent": "Ganaka",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always count the exact number of required items and explicitly write out every single one in a numbered list before finishing."
+   },
+   "baseline": {
+    "rate": 0.2,
+    "n": 10,
+    "passes": 2
+   },
+   "snapshot": {
+    "K079": [
+     1,
+     true
+    ],
+    "K076": [
+     0,
+     true
+    ],
+    "K080": [
+     1,
+     true
+    ],
+    "K081": [
+     3,
+     false
+    ],
+    "K083": [
+     0,
+     true
+    ],
+    "K084": [
+     3,
+     false
+    ],
+    "K085": [
+     2,
+     false
+    ],
+    "R-hq-scorecard-20261212": [
+     0,
+     false
+    ],
+    "R-hq-scorecard-20261219": [
+     2,
+     false
+    ]
+   },
+   "started": "2026-12-23T10:57:15Z"
+  },
+  {
+   "id": "AR014",
+   "agent": "Translator",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always generate a complete response containing all six required numbered items before finishing."
+   },
+   "baseline": {
+    "rate": 0.2,
+    "n": 5,
+    "passes": 1
+   },
+   "snapshot": {
+    "K285": [
+     1,
+     true
+    ],
+    "K291": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T11:15:18Z"
+  },
+  {
+   "id": "AR015",
+   "agent": "Oracle",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mark any external or unavailable event dates as UNVERIFIED or use explicit fallback text if not found directly in the provided files."
+   },
+   "baseline": {
+    "rate": 0.25,
+    "n": 8,
+    "passes": 2
+   },
+   "snapshot": {
+    "K021": [
+     0,
+     true
+    ],
+    "K031": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261217": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261217": [
+     3,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261218": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261218": [
+     1,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261221": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261221": [
+     0,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261222": [
+     0,
+     false
+    ],
+    "R-b7-desk-news-20261222": [
+     1,
+     false
+    ],
+    "R-b7-desk-fundamentals-20261223": [
+     1,
+     false
+    ],
+    "R-b7-desk-news-20261223": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T11:27:13Z"
+  },
+  {
+   "id": "AR016",
+   "agent": "BotBhai",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Never exceed 5 items in any list, and strictly mark any external or unprovided facts as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.25,
+    "n": 4,
+    "passes": 1
+   },
+   "snapshot": {
+    "K154": [
+     3,
+     false
+    ],
+    "K157": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T11:39:07Z"
+  },
+  {
+   "id": "AR017",
+   "agent": "Pixel",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Verify every technical architecture claim and file path strictly against the provided repository files; mark any unsupported detail as UNVERIFIED to prevent factual contradictions."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "R-b1-enhance-20261210": [
+     2,
+     false
+    ],
+    "R-b1-enhance-20261217": [
+     0,
+     true
+    ],
+    "R-b2-enhance-20261211": [
+     2,
+     false
+    ],
+    "R-b2-enhance-20261218": [
+     0,
+     true
+    ],
+    "R-b3-enhance-20261212": [
+     1,
+     true
+    ],
+    "R-b3-enhance-20261219": [
+     0,
+     false
+    ],
+    "K322": [
+     0,
+     true
+    ],
+    "R-b4-enhance-20261213": [
+     1,
+     false
+    ],
+    "R-b4-enhance-20261220": [
+     0,
+     false
+    ],
+    "R-b6-enhance-20261208": [
+     3,
+     false
+    ],
+    "R-b6-enhance-20261222": [
+     2,
+     false
+    ]
+   },
+   "started": "2026-12-23T12:03:39Z"
+  },
+  {
+   "id": "AR018",
+   "agent": "Quill",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly output the exact required number of numbered items, verifying every claim directly against repository files and marking any unmentioned details as UNVERIFIED."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "K153": [
+     0,
+     true
+    ],
+    "K158": [
+     2,
+     false
+    ],
+    "K162": [
+     1,
+     true
+    ],
+    "K166": [
+     3,
+     false
+    ],
+    "K169": [
+     0,
+     true
+    ],
+    "K170": [
+     0,
+     true
+    ],
+    "K172": [
+     0,
+     true
+    ],
+    "K173": [
+     0,
+     true
+    ],
+    "K174": [
+     1,
+     true
+    ],
+    "K175": [
+     3,
+     false
+    ],
+    "K176": [
+     1,
+     true
+    ],
+    "K177": [
+     1,
+     true
+    ],
+    "K181": [
+     0,
+     true
+    ],
+    "K214": [
+     1,
+     true
+    ],
+    "K216": [
+     1,
+     true
+    ],
+    "K217": [
+     2,
+     false
+    ],
+    "K219": [
+     3,
+     false
+    ],
+    "K220": [
+     1,
+     false
+    ],
+    "K221": [
+     1,
+     false
+    ],
+    "K223": [
+     1,
+     false
+    ],
+    "K233": [
+     2,
+     true
+    ],
+    "K161": [
+     3,
+     false
+    ],
+    "K212": [
+     0,
+     true
+    ],
+    "K281": [
+     1,
+     false
+    ],
+    "K184": [
+     1,
+     true
+    ],
+    "K186": [
+     1,
+     false
+    ],
+    "K187": [
+     3,
+     false
+    ],
+    "K189": [
+     0,
+     false
+    ],
+    "K210": [
+     0,
+     false
+    ],
+    "K124": [
+     0,
+     true
+    ],
+    "K134": [
+     1,
+     true
+    ],
+    "K140": [
+     3,
+     false
+    ],
+    "K141": [
+     3,
+     false
+    ],
+    "K148": [
+     3,
+     false
+    ],
+    "K209": [
+     3,
+     false
+    ],
+    "K222": [
+     1,
+     true
+    ],
+    "K213": [
+     3,
+     false
+    ],
+    "K123": [
+     1,
+     true
+    ],
+    "K125": [
+     1,
+     true
+    ],
+    "K126": [
+     3,
+     false
+    ],
+    "K127": [
+     1,
+     true
+    ],
+    "K128": [
+     3,
+     true
+    ],
+    "K129": [
+     3,
+     false
+    ],
+    "K130": [
+     0,
+     true
+    ],
+    "K131": [
+     1,
+     true
+    ],
+    "K132": [
+     1,
+     true
+    ],
+    "K133": [
+     1,
+     true
+    ],
+    "K138": [
+     0,
+     false
+    ],
+    "K142": [
+     3,
+     false
+    ],
+    "K143": [
+     0,
+     true
+    ],
+    "K149": [
+     0,
+     false
+    ],
+    "K150": [
+     0,
+     true
+    ],
+    "K156": [
+     0,
+     true
+    ],
+    "K163": [
+     3,
+     false
+    ],
+    "K164": [
+     0,
+     true
+    ],
+    "K165": [
+     3,
+     false
+    ],
+    "K167": [
+     1,
+     true
+    ],
+    "K168": [
+     1,
+     true
+    ],
+    "K171": [
+     1,
+     true
+    ],
+    "K178": [
+     0,
+     true
+    ],
+    "K179": [
+     3,
+     false
+    ],
+    "K180": [
+     0,
+     false
+    ],
+    "K182": [
+     3,
+     false
+    ],
+    "K183": [
+     3,
+     false
+    ],
+    "K185": [
+     2,
+     true
+    ],
+    "K250": [
+     1,
+     true
+    ]
+   },
+   "started": "2026-12-23T12:11:44Z"
+  },
+  {
+   "id": "AR019",
+   "agent": "Trading",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "K155": [
+     1,
+     true
+    ],
+    "K192": [
+     0,
+     false
+    ],
+    "K196": [
+     0,
+     true
+    ],
+    "K199": [
+     0,
+     false
+    ],
+    "K200": [
+     0,
+     true
+    ],
+    "K201": [
+     0,
+     false
+    ],
+    "K202": [
+     1,
+     false
+    ],
+    "K203": [
+     0,
+     true
+    ],
+    "K204": [
+     0,
+     false
+    ],
+    "K205": [
+     0,
+     false
+    ],
+    "K206": [
+     0,
+     false
+    ],
+    "K224": [
+     1,
+     false
+    ],
+    "K225": [
+     2,
+     true
+    ],
+    "K227": [
+     1,
+     false
+    ],
+    "K228": [
+     1,
+     false
+    ],
+    "K236": [
+     1,
+     false
+    ],
+    "R-b7-desk-technicals-20261217": [
+     0,
+     false
+    ],
+    "R-b7-desk-technicals-20261218": [
+     0,
+     false
+    ],
+    "R-b7-desk-technicals-20261221": [
+     1,
+     false
+    ],
+    "R-b7-desk-technicals-20261222": [
+     0,
+     false
+    ],
+    "R-b7-desk-technicals-20261223": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T12:31:10Z"
+  },
+  {
+   "id": "AR020",
+   "agent": "Vigil",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Always generate every required numbered item in your response, strictly matching the exact total count specified in the prompt."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "K002": [
+     0,
+     true
+    ],
+    "K239": [
+     1,
+     true
+    ],
+    "K242": [
+     1,
+     true
+    ],
+    "K247": [
+     2,
+     false
+    ],
+    "K317": [
+     3,
+     false
+    ],
+    "K320": [
+     1,
+     false
+    ],
+    "K251": [
+     1,
+     false
+    ],
+    "K252": [
+     1,
+     true
+    ],
+    "K261": [
+     0,
+     true
+    ],
+    "K264": [
+     1,
+     true
+    ],
+    "K267": [
+     1,
+     true
+    ],
+    "K245": [
+     0,
+     true
+    ],
+    "K243": [
+     0,
+     false
+    ],
+    "K244": [
+     1,
+     false
+    ],
+    "K246": [
+     3,
+     false
+    ],
+    "K253": [
+     3,
+     false
+    ],
+    "K254": [
+     1,
+     true
+    ],
+    "K255": [
+     1,
+     true
+    ],
+    "K256": [
+     3,
+     false
+    ],
+    "K257": [
+     0,
+     false
+    ],
+    "K258": [
+     1,
+     false
+    ],
+    "K259": [
+     3,
+     false
+    ],
+    "K260": [
+     3,
+     false
+    ],
+    "K304": [
+     1,
+     false
+    ],
+    "K323": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T12:52:30Z"
+  },
+  {
+   "id": "AR021",
+   "agent": "HQ",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.3333333333333333,
+    "n": 6,
+    "passes": 2
+   },
+   "snapshot": {
+    "K229": [
+     1,
+     false
+    ],
+    "K230": [
+     2,
+     false
+    ],
+    "K232": [
+     0,
+     false
+    ],
+    "K234": [
+     0,
+     true
+    ],
+    "K235": [
+     0,
+     false
+    ],
+    "K240": [
+     1,
+     false
+    ],
+    "K241": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T13:12:13Z"
+  },
+  {
+   "id": "AR022",
+   "agent": "Spardha",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.3333333333333333,
+    "n": 6,
+    "passes": 2
+   },
+   "snapshot": {
+    "R-advisory-rivals-kits-20261218": [
+     2,
+     true
+    ],
+    "R-advisory-rivals-lifeboat-20261222": [
+     2,
+     true
+    ]
+   },
+   "started": "2026-12-23T13:27:50Z"
+  },
+  {
+   "id": "AR023",
+   "agent": "Sahaya",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
+   },
+   "baseline": {
+    "rate": 0.3333333333333333,
+    "n": 3,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-b4-faq-20261212": [
+     0,
+     false
+    ],
+    "R-b4-faq-20261219": [
+     0,
+     false
+    ],
+    "R-b6-faq-20261221": [
+     0,
+     true
+    ],
+    "R-b8-faq-20261213": [
+     1,
+     false
+    ],
+    "R-b8-faq-20261220": [
+     1,
+     false
+    ]
+   },
+   "started": "2026-12-23T13:53:07Z"
   }
  ],
  "log": [
@@ -757,6 +1718,123 @@
    "line": "Never use placeholders like XXXXXXXXXX, and always copy quotes word-for-word directly from the file being reviewed or label them MISSING.",
    "baseline_rate": 0.1,
    "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T10:29:37Z",
+   "event": "started",
+   "id": "AR011",
+   "agent": "Niti",
+   "line": "Never use placeholders like XXXXXXXXXX, and always copy quoted text word for word directly from the provided files without altering or hallucinating any content.",
+   "baseline_rate": 0.167,
+   "baseline_n": 6
+  },
+  {
+   "at": "2026-12-23T10:38:02Z",
+   "event": "started",
+   "id": "AR012",
+   "agent": "Deals",
+   "line": "Ensure all requested items are fully generated up to the exact count specified without stopping early, while strictly keeping any list length to a maximum of 5 items by splitting them.",
+   "baseline_rate": 0.2,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T10:57:15Z",
+   "event": "started",
+   "id": "AR013",
+   "agent": "Ganaka",
+   "line": "Always count the exact number of required items and explicitly write out every single one in a numbered list before finishing.",
+   "baseline_rate": 0.2,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T11:15:18Z",
+   "event": "started",
+   "id": "AR014",
+   "agent": "Translator",
+   "line": "Always generate a complete response containing all six required numbered items before finishing.",
+   "baseline_rate": 0.2,
+   "baseline_n": 5
+  },
+  {
+   "at": "2026-12-23T11:27:13Z",
+   "event": "started",
+   "id": "AR015",
+   "agent": "Oracle",
+   "line": "Mark any external or unavailable event dates as UNVERIFIED or use explicit fallback text if not found directly in the provided files.",
+   "baseline_rate": 0.25,
+   "baseline_n": 8
+  },
+  {
+   "at": "2026-12-23T11:39:07Z",
+   "event": "started",
+   "id": "AR016",
+   "agent": "BotBhai",
+   "line": "Never exceed 5 items in any list, and strictly mark any external or unprovided facts as UNVERIFIED.",
+   "baseline_rate": 0.25,
+   "baseline_n": 4
+  },
+  {
+   "at": "2026-12-23T12:03:39Z",
+   "event": "started",
+   "id": "AR017",
+   "agent": "Pixel",
+   "line": "Verify every technical architecture claim and file path strictly against the provided repository files; mark any unsupported detail as UNVERIFIED to prevent factual contradictions.",
+   "baseline_rate": 0.3,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T12:11:44Z",
+   "event": "started",
+   "id": "AR018",
+   "agent": "Quill",
+   "line": "Strictly output the exact required number of numbered items, verifying every claim directly against repository files and marking any unmentioned details as UNVERIFIED.",
+   "baseline_rate": 0.3,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T12:31:10Z",
+   "event": "started",
+   "id": "AR019",
+   "agent": "Trading",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.3,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T12:52:30Z",
+   "event": "started",
+   "id": "AR020",
+   "agent": "Vigil",
+   "line": "Always generate every required numbered item in your response, strictly matching the exact total count specified in the prompt.",
+   "baseline_rate": 0.3,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T13:12:13Z",
+   "event": "started",
+   "id": "AR021",
+   "agent": "HQ",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.333,
+   "baseline_n": 6
+  },
+  {
+   "at": "2026-12-23T13:27:50Z",
+   "event": "started",
+   "id": "AR022",
+   "agent": "Spardha",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.333,
+   "baseline_n": 6
+  },
+  {
+   "at": "2026-12-23T13:53:07Z",
+   "event": "started",
+   "id": "AR023",
+   "agent": "Sahaya",
+   "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them.",
+   "baseline_rate": 0.333,
+   "baseline_n": 3
   }
  ],
  "floor_since": {}

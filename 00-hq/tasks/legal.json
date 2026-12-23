@@ -1460,20 +1460,24 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-23T00:00:00Z",
   "source_task": "R-b1-objections-20261222",
-  "updated": "2026-12-23T00:22:03Z",
+  "updated": "2026-12-23T00:27:44Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Add finding: row 3 claims \"BotBhai works on WhatsApp\" but COMPANY FACTS says WhatsApp number parked (misleading)\n- Add finding: \"opens soon\" and \"first 3 founding businesses\" lack date (L7 urgency)\n- Add finding: WhatsApp message costs ₹0.115/₹0.86 not in COMPANY FACTS – mark UNVERIFIED or cite source\n- Add finding: row 2 \"fixed monthly price\" ambiguous across Lite/Standard tiers (L3)\n- Ensure every finding quotes exact words from the reviewed file",
+  "vmodel": "facts_check",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- line 3: the quoted words \"WhatsApp utility messages cost ≈ ₹0.115 each; prom\" are not in the file reviewed; copy them exactly or drop the finding\n- line 5: the quoted words \"BotBhai works on WhatsApp, website chat, and Teleg\" are not in the file reviewed; copy them exactly or drop the finding",
   "scores": {
    "accuracy": 4,
    "usefulness": 3,
    "complete": 2,
    "rules": 5
-  }
+  },
+  "lint_last": [
+   "line 3: the quoted words \"WhatsApp utility messages cost ≈ ₹0.115 each; prom\" are not in the file reviewed; copy them exactly or drop the finding",
+   "line 5: the quoted words \"BotBhai works on WhatsApp, website chat, and Teleg\" are not in the file reviewed; copy them exactly or drop the finding"
+  ]
  },
  {
   "id": "L-R-b1-post-20261222",
@@ -1491,7 +1495,18 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-23T00:00:00Z",
-  "source_task": "R-b1-post-20261222"
+  "source_task": "R-b1-post-20261222",
+  "updated": "2026-12-23T00:33:43Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "nvidia/nemotron-3-ultra-550b-a55b:free",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- The fix invents a date \"15 Jan 2027\" not found in any repo file (violates \"never invent dates\").\n- Claim \"No-shows reduced\" is an outcome claim; check L18 (result claims need substantiation/disclaimer) and L17 (comparative claims need dated source) – not flagged.\n- \"Facts check: match\" is incorrect because the fix contains an invented date.\n- The legal check should not propose a specific date; instead say \"add a verified pilot start date\" or mark UNVERIFIED.\n- Ensure all 5-language variants are checked for the same urgency claim (all say \"Pilot opens soon\" without date)."
  },
  {
   "id": "L-R-b5-post-20261222",

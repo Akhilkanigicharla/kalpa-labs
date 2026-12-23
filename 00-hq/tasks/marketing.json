@@ -6557,14 +6557,15 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-23T03:50:56Z",
+  "updated": "2026-12-23T04:23:10Z",
   "model": "gemini-4-hydrogen",
   "vmodel": "facts_check",
   "lint_last": [
    "guarantee: \"guaranteed result\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
   ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- guarantee: \"guaranteed result\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+  "vigil_notes": "FIX:\n- guarantee: \"guaranteed result\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b8-pinveil-launch-outreach-r3",
@@ -6628,8 +6629,8 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-23T03:54:44Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-23T04:25:34Z",
+  "last_error": "vigil unavailable"
  },
  {
   "id": "M-b8-pinveil-launch-backcheck-r3",

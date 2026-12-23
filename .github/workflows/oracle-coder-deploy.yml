@@ -53,7 +53,8 @@ jobs:
           scp "${O[@]}" 00-hq/oracle-coder/{install.sh,kalpa_coder.py,dsh_engine.py,kalpa-coder.service,kalpa-coder.timer} "$U@$HOST:~/kalpa-coder/"
           # engine choice goes in before install.sh, which installs dsh (and Node.js 24) only for CODER_ENGINE=dsh
           if [ "$ENGINE" != keep ]; then
-            ssh "${O[@]}" "$U@$HOST" "sudo sh -c 'umask 077; mkdir -p /etc/kalpa; touch /etc/kalpa/coder.env; sed -i \"/^CODER_ENGINE=/d\" /etc/kalpa/coder.env; [ $ENGINE = dsh ] && echo CODER_ENGINE=dsh >> /etc/kalpa/coder.env; true'"
+            { [ "$ENGINE" = dsh ] && echo CODER_ENGINE=dsh; true; } |
+              ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "umask 077; mkdir -p /etc/kalpa; touch /etc/kalpa/coder.env; sed -i /^CODER_ENGINE=/d /etc/kalpa/coder.env; cat >> /etc/kalpa/coder.env"'
           fi
           ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-coder/install.sh'
           # keys: one root-only file, rewritten each deploy; CODER_* lines already on the server are kept

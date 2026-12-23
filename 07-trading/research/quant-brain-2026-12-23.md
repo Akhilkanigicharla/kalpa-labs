@@ -1,4 +1,4 @@
-# A553 Gold "human quant brain": forecast setups ahead, confirm on every timeframe, scale in, quick wins + runners, daily research loop (23 Dec 2026)
+# A557 Gold "human quant brain": forecast setups ahead, confirm on every timeframe, scale in, quick wins + runners, daily research loop (23 Dec 2026)
 
 Research only, not investment advice. The demo bot, its server, presets and EA are unchanged by this work. Nothing
 touches a real-money account.
@@ -61,7 +61,7 @@ cap, $150 day stop, double costs, 2017 to Dec 2026 out of sample. Win rule: more
 2 of 3 blocks, luck test (20 random versions of the same size; at most 4 reach its profit). Reported for each: share
 of green days, worst day, daily Sharpe, because the aim is steady daily profit.
 
-## 3b. Robustness of the forecast gate (A553b), written after section 4's first result and before its own run
+## 3b. Robustness of the forecast gate (A557b), written after section 4's first result and before its own run
 
 The forecast gate (g) was the one version that passed. research/quant_brain_robust.py checks, without picking anything
 new (the candidate stays g at 0.40): neighbouring cut-offs 0.35 / 0.45 / 0.50, three more model seeds, monthly refits,

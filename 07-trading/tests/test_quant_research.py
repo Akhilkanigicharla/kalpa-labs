@@ -1,4 +1,4 @@
-"""A555b research agent: COT reading and arXiv papers become testable rules."""
+"""A559b research agent: COT reading and arXiv papers become testable rules."""
 import sys
 from pathlib import Path
 

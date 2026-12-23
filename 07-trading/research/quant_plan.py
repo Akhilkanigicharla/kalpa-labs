@@ -1,4 +1,4 @@
-"""A553 setup planner and regime for the gold quant brain's daily loop (split from quant_daily.py by job).
+"""A557 setup planner and regime for the gold quant brain's daily loop (split from quant_daily.py by job).
 Research only, not investment advice."""
 from __future__ import annotations
 

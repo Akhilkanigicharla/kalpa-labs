@@ -1,11 +1,11 @@
-"""A556: R&D advisory desk in SHADOW mode (23 Dec 2026, Akhil: "the r&d agent team work always enhancing and analyzing how
+"""A560: R&D advisory desk in SHADOW mode (23 Dec 2026, Akhil: "the r&d agent team work always enhancing and analyzing how
 brain taking trades and help them to take best decision as advisory").
 
 For every trade the demo bot (v1.9) opened since 22 Dec 11:52 server time, four advisers give advice from what was known
 at the moment of entry (closed hours only), and the desk scores whether that advice would have helped. Nothing is sent to
 the bot: until an adviser passes the backtest and forward-test gate it only watches.
-  forecast   the A553 LightGBM P(gold higher in 24 h), refitted each day on earlier hours only: skip under 40% for the
-             trade's direction (the rule that passed the A553 walk-forward), size down under 45%, else take
+  forecast   the A557 LightGBM P(gold higher in 24 h), refitted each day on earlier hours only: skip under 40% for the
+             trade's direction (the rule that passed the A557 walk-forward), size down under 45%, else take
   top-down   4-hour EMA50 side (the reel's "4H: what's the direction?"): with the trade take, against it size down
   regime     daily ATR14 / its 100-day median: above 1.5 size down, above 1.2 take quick profit at 1R, else take
   quick      no clear forecast (45-55%): take quick profit at 1R, else let it run

@@ -1,4 +1,4 @@
-"""A555: what the big players hold, as a filter on v1.9 (23 Dec 2026, Akhil: "best algo traders and big whales institution
+"""A559: what the big players hold, as a filter on v1.9 (23 Dec 2026, Akhil: "best algo traders and big whales institution
 everything those need to cover"). Rules fixed before the run (research/quickwin-layer-2026-12-23.md section 3, trials
 T0097-T0099).
 
@@ -11,7 +11,7 @@ Central-bank buying is published quarterly by the World Gold Council as reports,
      and sells when it is in the bottom 10%.
   W2 follow the funds: skip trades against a strong 13-week change in hedge funds' net long (top or bottom third).
   W3 ETF flows: skip buys after a 20-day fall in GLD tonnes larger than 1%, sells after a rise larger than 1%.
-Same account, costs, out-of-sample window and win rule as A553 (profit, worst drop, 2 of 3 blocks, at most 4 of 20
+Same account, costs, out-of-sample window and win rule as A557 (profit, worst drop, 2 of 3 blocks, at most 4 of 20
 random skips of the same size reach its profit).
 Usage (from 07-trading): python3 research/whale_positioning.py /tmp/oanda_m1.parquet COT.csv [GLD.csv] [out_dir]
 Demo only. Research only, not investment advice."""

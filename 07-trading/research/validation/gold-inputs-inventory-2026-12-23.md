@@ -1,7 +1,7 @@
-# Gold bot: every input Akhil has given, what was tested, and how the A553 quant brain uses it (23 Dec 2026)
+# Gold bot: every input Akhil has given, what was tested, and how the A557 quant brain uses it (23 Dec 2026)
 
 This extends `gold-resources-inventory-2026-12-22.md` (66 resources, read in full) with everything from 22-23 Dec, and
-adds one column: what the new quant brain (A553, `research/quant-brain-2026-12-23.md`) does with each. Nothing is
+adds one column: what the new quant brain (A557, `research/quant-brain-2026-12-23.md`) does with each. Nothing is
 dropped silently: every row says Kept, Input, Used, Queued (goes to the daily research loop's backlog,
 `research/quant_brain_queue.json`) or Out (with the test that failed). Research only, not investment advice.
 
@@ -19,22 +19,22 @@ Other sources read for this file: `00-hq/handover/gold-bot.md`, the gold-bot cha
 
 ## 2. New since 22 Dec
 
-| Input (date) | What it offers | Tested | Result | A553 brain |
+| Input (date) | What it offers | Tested | Result | A557 brain |
 |---|---|---|---|---|
 | Competition winners' methods (22 Dec, A518) | Jane Street / Optiver / G-Research habits: purge + embargo, frequent refits, |R| weights, seed averaging, daily-utility score | A518 ensemble brain | 40.6% green days but $6,259 vs $9,498 | Used: monthly/quarterly refits with purge + 5-day embargo, daily-utility and green-day scoring in the judge |
 | "Wild gold" skip (PR 129 finding, A517/A519) | Skip two setups on very volatile days | A517 Q1, A519 | $9,498 vs $9,111; random skips match it 1 in 20 | Kept (v1.9) |
 | Max 3 trades a day, pause after losses, setup retirement (Drive folder / reels) | Overlays | A517 Q3-Q5 | None beat v1.8 | Out (re-checked yearly by the loop) |
-| Scalp brain, +$2/+$3 quick trades (22 Dec, A520) | Many quick wins | PR 180 | All negative after costs: +$2 ML -$1,334, +$3 ML -$1,311 | Out as fixed-$ targets; quick wins re-tested as +1R halves of v1.9's own trades (A553 q) |
+| Scalp brain, +$2/+$3 quick trades (22 Dec, A520) | Many quick wins | PR 180 | All negative after costs: +$2 ML -$1,334, +$3 ML -$1,311 | Out as fixed-$ targets; quick wins re-tested as +1R halves of v1.9's own trades (A557 q) |
 | Quick-trade ML brain (22 Dec, A521) | LightGBM picks M5 quick trades | PR 180 | Fails all 3 rules: -$1,681 at double costs | Out; best shape (+1.5/-1 ATR, +$184) queued for 2027 data |
-| Top-down 4H/1H/15M/5M reel (23 Dec, A552) | Direction, liquidity, setup, confirmation | PR 214 | Nothing beats v1.9; 4H EMA50 switch $9,959 but drop $3,484 | Input: td_score is the "confirmations agree" test for scale-in (A553 s) |
-| Forecast "6-7 setups ahead" (23 Dec, A553) | Best ML model predicts next setups; re-plan when wrong | A553 forecast_bench + quant_brain_v2 | Benchmark: quant-brain note 4c. As a filter on v1.9 the 24 h LightGBM forecast passed (+$611, drop -$264) but the gain is small and depends on the seed | Daily planner lists the next setups with probability and invalidation |
-| Technical + fundamental drivers (23 Dec) | US dollar, real yields, Fed/CPI days | A553 m | $11,144 but worst drop $3,054 (fails); best in 2021-2024 | Input to the forecast model (FRED DTWEXBGS, DFII10; event timing already in) |
-| Scale-in + quick win + runner (23 Dec) | More trades when confirmed; quick profit + runners | A553 q, s, qs | Quick win + runner $1,783 (cuts the big winners); scale-in $9,105 with a bigger drop (random adds do as well) | Out |
+| Top-down 4H/1H/15M/5M reel (23 Dec, A552) | Direction, liquidity, setup, confirmation | PR 214 | Nothing beats v1.9; 4H EMA50 switch $9,959 but drop $3,484 | Input: td_score is the "confirmations agree" test for scale-in (A557 s) |
+| Forecast "6-7 setups ahead" (23 Dec, A557) | Best ML model predicts next setups; re-plan when wrong | A557 forecast_bench + quant_brain_v2 | Benchmark: quant-brain note 4c. As a filter on v1.9 the 24 h LightGBM forecast passed (+$611, drop -$264) but the gain is small and depends on the seed | Daily planner lists the next setups with probability and invalidation |
+| Technical + fundamental drivers (23 Dec) | US dollar, real yields, Fed/CPI days | A557 m | $11,144 but worst drop $3,054 (fails); best in 2021-2024 | Input to the forecast model (FRED DTWEXBGS, DFII10; event timing already in) |
+| Scale-in + quick win + runner (23 Dec) | More trades when confirmed; quick profit + runners | A557 q, s, qs | Quick win + runner $1,783 (cuts the big winners); scale-in $9,105 with a bigger drop (random adds do as well) | Out |
 | Agent swarm (23 Dec) | One agent per job, best free model each | built | daily workflow | Roles: market research, data, model picker, setup planner, risk, judge, demo watcher |
 
 ## 3. Every resource from the 22 Dec inventory, row by row
 
-| Group | Resource | In v1.8/v1.9 | A553 brain |
+| Group | Resource | In v1.8/v1.9 | A557 brain |
 |---|---|---|---|
 | Reels (Instagram / Facebook) | SpikeCharting "GPT-6.3 Astra vs Claude Fable 5.2" (17 Dec) | no (OB and POC already were) | Out: 32 harmonics in 17 years; the bot trades it agrees with average -0.284R (T0045). OB and POC parts already live. |
 | Reels (Instagram / Facebook) | Same reel, the AI's trade reverse-engineered (17 Dec) | no | Out: -0.010R on 5,014 (T0046-48). Its sweep + CHoCH idea lives on as td_sweep / td_m5_bos inputs (A552). |
@@ -67,7 +67,7 @@ Other sources read for this file: `00-hq/handover/gold-bot.md`, the gold-bot cha
 | Videos and playlists | Sujith Surya MSNR playlist, 36 videos (20 Nov) | partly (fresh_v long H12 only) | Kept: MSNR fresh_v long H12 only. Session models queued for the daily loop. |
 | Videos and playlists | Critical Trading playlist, 19 videos (28 Nov; rules 6 Dec) | no | Queued: 13 rules never run on XAUUSD. |
 | Videos and playlists | AI Pathways "Claude tested 100,000 price action strategies" (7 Nov) | no | Used: regime -> core -> sleeves architecture = regime step of the daily loop. |
-| Videos and playlists | David Arias "Kronos" candlestick model (13 Nov) | no | Benchmarked on gold for the first time in A553 (forecast_bench.py). |
+| Videos and playlists | David Arias "Kronos" candlestick model (13 Nov) | no | Benchmarked on gold for the first time in A557 (forecast_bench.py). |
 | Videos and playlists | Revelio "Turtle" (14 Nov) | no | Queued: never run on XAUUSD (Donchian D1 dropped with 93 trades). |
 | Videos and playlists | Five videos of 13 Nov (platforms, no-code, PnL, Grok desk) | no | Out: no testable rule. |
 | Videos and playlists | AI Pathways "MIT AI hedge fund" / TradingAgents (18 Oct; reel 21 Nov) | no | Used: pattern for the agent roles (analyst / risk / judge); never a signal. |
@@ -75,7 +75,7 @@ Other sources read for this file: `00-hq/handover/gold-bot.md`, the gold-bot cha
 | GitHub repos and open source | joshyattridge/smart-money-concepts (17 Dec check) | no | Out: its swings look ahead; own lookahead-tested code (topdown_features.py) replaces it. |
 | GitHub repos and open source | GoldScalperM15, gold-london-breakout, TPSL, GOLD_ORB (19 Dec) | no | Out (A507 ideas A, L fail). |
 | GitHub repos and open source | Bruhmoment2023-real/malaysian-snr (20 Nov) | no | Used as the independent cross-check that MSNR has no broad edge. |
-| GitHub repos and open source | amazon chronos-bolt-small / Chronos-2 (5-6 Dec) | no | Re-benchmarked in A553 with Chronos-2, TimesFM 2.5, Kronos, LSTM, LightGBM on a clean window. |
+| GitHub repos and open source | amazon chronos-bolt-small / Chronos-2 (5-6 Dec) | no | Re-benchmarked in A557 with Chronos-2, TimesFM 2.5, Kronos, LSTM, LightGBM on a clean window. |
 | GitHub repos and open source | LightGBM, XGBoost, ExtraTrees (9 Dec) | **yes** (ML tree gate on 4 lower setups) | Kept: ML tree gate; LightGBM is the brain's forecast model. |
 | GitHub repos and open source | Open TradingView MSNR scripts (20 Nov) | partly | Kept: basis of src/msnr.py. |
 | GitHub repos and open source | awesome-systematic-trading + 8 backtest libraries (5 Dec) | no | Used: tooling only; licence rules (no AGPL / Commons Clause). |
@@ -97,7 +97,7 @@ Other sources read for this file: `00-hq/handover/gold-bot.md`, the gold-bot cha
 | Live gold bots studied (19 Dec; trade lists in `/mnt/project-files/gold-top5/`, 11 CSV files) | Quantum Queen/Emperor, AI Gold Sniper, Mad Turtle, GoldWave, MSC Gold Stable Pro | no | Queued: never run on XAUUSD (Donchian D1 dropped with 93 trades). |
 | Checklists and standards | 20 quant mistakes standard (19 Dec, re-sent 22 Dec) | yes (rails tests on presets) | Kept: standard for every proposal. |
 | Other (Drive folder, own designs, friend's EA) | Drive folder, 9 gold EA files (3 Dec) | no | Out: all 7 bots lose over 21 years. |
-| Other (Drive folder, own designs, friend's EA) | Akhil's "XAUUSD Institutional EA" design (21 Nov) | no | Input: its H4/H1/M15/M5 filter stack is the A552 top-down check; 3-trade ladder tested again as scale-in (A553 s/qs). |
+| Other (Drive folder, own designs, friend's EA) | Akhil's "XAUUSD Institutional EA" design (21 Nov) | no | Input: its H4/H1/M15/M5 filter stack is the A552 top-down check; 3-trade ladder tested again as scale-in (A557 s/qs). |
 | Other (Drive folder, own designs, friend's EA) | Akhil's "sell to $3,100, then buy, 9 EMA + MSNR" (21 Nov) | no | Out (A308). |
 | Other (Drive folder, own designs, friend's EA) | "Combine MSNR + FVG + OB" (21 Nov) | no | Out: +0.01R on unseen data (A314, A323). |
 | Other (Drive folder, own designs, friend's EA) | Akhil's own bot collection (5 Dec) | no | Out: 0 of 13 make money. |

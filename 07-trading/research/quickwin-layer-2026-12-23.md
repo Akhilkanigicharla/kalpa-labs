@@ -1,4 +1,4 @@
-# A554 quick-win layer beside v1.9, and A555 big-player positioning (rules fixed before the runs)
+# A558 quick-win layer beside v1.9, and A559 big-player positioning (rules fixed before the runs)
 
 23 Dec 2026, IST 15:15. Written and committed before either script has run on data. Trials T0089-T0099.
 Demo only. Nothing here changes the demo or the live server. Research only, not investment advice.
@@ -6,11 +6,11 @@ Demo only. Nothing here changes the demo or the live server. Research only, not 
 ## 1. Why
 
 Akhil, 23 Dec: "The main purpose of all the things is to take quick wins", and "our ML brain needs to go from month
-time frame to minute time frame". The A553 quick-win version (q: close half at 1R, let the rest run) cut v1.9's
+time frame to minute time frame". The A557 quick-win version (q: close half at 1R, let the rest run) cut v1.9's
 runners and fell to $1,783. So quick wins are tested here as a separate layer of trades BESIDE v1.9: v1.9's own trades,
 stops and runners stay exactly as they are.
 
-## 2. A554 quick-win layer (research/quickwin_layer.py)
+## 2. A558 quick-win layer (research/quickwin_layer.py)
 
 Each quick trade risks half a v1.9 trade (weight 0.5 = 0.15% of $10K) and sits inside the same account rails (2% open
 risk, $150 day stop, minimum-lot rule). Every idea takes profit fast (1R or a set point) and leaves within 2 hours.
@@ -26,7 +26,7 @@ risk, $150 day stop, minimum-lot rule). Every idea takes profit fast (1R or a se
 | T0095 | v1.9 + each layer | money test per layer |
 | T0096 | v1.9 + all passing layers | every layer that passes A401 together (A1 instead of A0 when both pass) |
 
-The forecast is the A553 LightGBM 24-hour model, quarterly walk-forward, read from the last closed hour.
+The forecast is the A557 LightGBM 24-hour model, quarterly walk-forward, read from the last closed hour.
 
 Costs: the A408 simulator ($0.20 spread, stop checked first inside a minute) plus $0.20 slippage per trade (double
 costs) in every figure. Window: 2017 to Dec 2026 out of sample.
@@ -35,7 +35,7 @@ A layer passes A401 when it has 200+ trades and average R after double costs abo
 the last two years. It then WINS only if v1.9 + layer beats v1.9 on profit at double costs, has no bigger worst drop,
 and has more green days. Reported for every variant: profit, worst drop, green-day share, worst day, last 12 months.
 
-## 3. A555 big-player positioning as a filter on v1.9 (research/whale_positioning.py)
+## 3. A559 big-player positioning as a filter on v1.9 (research/whale_positioning.py)
 
 Free public data only:
 - CFTC Commitments of Traders, disaggregated futures, COMEX gold (code 088691): managed-money (hedge fund) longs and
@@ -51,7 +51,7 @@ Free public data only:
 | T0098 | W2 follow the funds | skip trades against a strong 13-week change in hedge funds' net long (top or bottom third, thresholds from earlier data only) |
 | T0099 | W3 ETF flows | skip buys after a 20-day fall in GLD tonnes larger than 1%; skip sells after a rise larger than 1% |
 
-Win rule, same as A553: more profit, no bigger worst drop, better in 2 of 3 blocks, and at most 4 of 20 random skips
+Win rule, same as A557: more profit, no bigger worst drop, better in 2 of 3 blocks, and at most 4 of 20 random skips
 of the same size reach its profit.
 
 ## 4. Results (runs 51300307231 and 51302201584; 2017 to Dec 2026, double costs)
@@ -76,7 +76,7 @@ Why the quick wins lose: they win about half the time at 1R, so before costs the
 trades risk more per trade, so the same cost is a smaller share. Two things that did help: forecast-agreement and the
 ML picker cut the loss each time (A0 to A1, B and C to E), and recent years are better for B, C and E than 2017-2020.
 
-Big players (A555), filters on v1.9:
+Big players (A559), filters on v1.9:
 
 | Rule | v1.9 with the rule | Worst drop | Blocks better | Random skips as good | Verdict |
 |---|---|---|---|---|---|

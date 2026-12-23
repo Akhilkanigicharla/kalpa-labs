@@ -1,4 +1,4 @@
-"""A555b research agent for the daily quant loop: what the big players hold and what new research says (23 Dec 2026).
+"""A559b research agent for the daily quant loop: what the big players hold and what new research says (23 Dec 2026).
 
 Akhil: "use one agent to check the copy trading setup ... read white papers and competition ... big whales institution
 everything". Free, public sources only, read on a GitHub runner:

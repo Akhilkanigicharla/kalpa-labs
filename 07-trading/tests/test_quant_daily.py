@@ -1,4 +1,4 @@
-"""A553 daily loop: builds a 7-setup plan, scores yesterday's plan and logs the judge's proposal, from local files only."""
+"""A557 daily loop: builds a 7-setup plan, scores yesterday's plan and logs the judge's proposal, from local files only."""
 import json
 import sys
 from pathlib import Path

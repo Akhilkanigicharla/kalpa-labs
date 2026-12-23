@@ -1,4 +1,4 @@
-"""A554: a quick-win strategy layer BESIDE v1.9 (23 Dec 2026, Akhil: "The main purpose of all the things is to take quick
+"""A558: a quick-win strategy layer BESIDE v1.9 (23 Dec 2026, Akhil: "The main purpose of all the things is to take quick
 wins"). v1.9's own trades and runners are left exactly as they are; the quick wins are separate trades with their own
 size (0.5x weight = 0.15% risk each) inside the same account rails. Rules fixed before the run (research/quickwin-
 layer-2026-12-23.md, trials T0089-T0096). Every idea takes profit fast (1R or a set point) and leaves within 2 hours.
@@ -14,7 +14,7 @@ layer-2026-12-23.md, trials T0089-T0096). Every idea takes profit fast (1R or a 
      spike + $0.10; target half the spike back; out after 60 minutes.
   E  ML quick picker: B's and C's signals together, taken only when a LightGBM model (quarterly walk-forward on earlier
      quick trades, purge + 5-day embargo) predicts R after double costs above 0.
-The 24-hour forecast is the A553 LightGBM (quarterly walk-forward). Costs: the A408 simulator's $0.20 spread with the stop
+The 24-hour forecast is the A557 LightGBM (quarterly walk-forward). Costs: the A408 simulator's $0.20 spread with the stop
 checked first inside a minute, plus another $0.20 per trade for slippage (double costs) in every money figure.
 Judged on 2017 to Dec 2026 (out of sample). A layer passes (A401): 200+ trades, average R after double costs above zero
 before and after 2018 and in the last two years. Then the money test: v1.9 + the layer vs v1.9 at double costs, worst

@@ -1,4 +1,4 @@
-# A553 gold quant brain, daily loop: one job per agent role (data, research, planner + model + replan + judge).
+# A557 gold quant brain, daily loop: one job per agent role (data, research, planner + model + replan + judge).
 # Free GitHub runners only: no Claude, no server access, no orders, no secrets. Writes the plan to 07-trading/reports/quant-daily/.
 # Re-plans every 4 hours from Sunday 22:00 UTC (market open) to Friday (schedules run from the default branch once merged).
 # The fixed OANDA history (to 11 Dec 2026) is cached between runs, so each run only fetches the latest Yahoo hours.

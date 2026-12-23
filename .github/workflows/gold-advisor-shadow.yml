@@ -1,4 +1,4 @@
-# A556 R&D advisory desk in SHADOW mode: every hour Sunday night to Friday, it reviews each trade the v1.9 demo bot took
+# A560 R&D advisory desk in SHADOW mode: every hour Sunday night to Friday, it reviews each trade the v1.9 demo bot took
 # (and counts the ones it skipped), gives take / size down / skip / quick-profit advice from what was known at entry,
 # and scores whether the advice would have helped. READ-ONLY on the server: it copies the EA's log lines and never
 # touches MT5 or the account. Nothing is sent to the bot. Output: a run artifact and the job summary (not committed).

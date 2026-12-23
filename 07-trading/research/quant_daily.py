@@ -1,4 +1,4 @@
-"""A553 daily quant brain loop: the agent team's daily research and the "setups ahead" plan (23 Dec 2026).
+"""A557 daily quant brain loop: the agent team's daily research and the "setups ahead" plan (23 Dec 2026).
 
 Runs on a free GitHub runner (gold-quant-daily.yml), never on Claude and never on the trading server. Each run is one
 pass of the agent team, one job per role:

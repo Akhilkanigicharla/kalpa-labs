@@ -1,4 +1,4 @@
-# A554 quick-win layer beside v1.9 and A555 big-player positioning (CFTC COT, GLD) as v1.9 filters.
+# A558 quick-win layer beside v1.9 and A559 big-player positioning (CFTC COT, GLD) as v1.9 filters.
 # Research only: no secrets, no server, no orders. One data job, then the two studies run side by side
 # (matrix) from the same cached minute file. Each commits its report and log to this branch.
 name: Gold quick wins and big-player positioning
@@ -101,7 +101,7 @@ jobs:
           done
           if [ -f /tmp/out/${{ matrix.name }}-run.log ]; then cp /tmp/out/${{ matrix.name }}-run.log research/validation/; git add -f research/validation/${{ matrix.name }}-run.log; fi
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --cached --quiet || git commit -m "b7: A554/A555 ${{ matrix.name }} results (workflow run ${GITHUB_RUN_ID})"
+          git diff --cached --quiet || git commit -m "b7: A558/A559 ${{ matrix.name }} results (workflow run ${GITHUB_RUN_ID})"
           for i in 1 2 3 4 5; do
             if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then break; fi
             sleep $((i * 7))

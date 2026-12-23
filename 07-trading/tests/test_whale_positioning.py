@@ -1,4 +1,4 @@
-"""A555: the COT and GLD inputs are used only once they were public (no lookahead)."""
+"""A559: the COT and GLD inputs are used only once they were public (no lookahead)."""
 import sys
 from pathlib import Path
 

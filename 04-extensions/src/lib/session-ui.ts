@@ -140,7 +140,10 @@ async function fillBody(body: HTMLElement, r: Row, o: ListOpts, status: HTMLElem
   // v2.7: share the whole session as one link (WhatsApp, Telegram, email, QR…); each tab group also has its own Share
   const share = button("Share", "share-open", `Share ${r.name}`);
   share.onclick = () => { if (body.querySelector(".share-panel")) return; void openSharePanel({ name: r.name, groups: groupsOf(s) }, { send: o.send, track: o.track, anchor: bar, onClose: () => share.focus() }); };
-  const noteBtn = button(r.note || r.tags?.length ? "Edit note" : "Add note", "", `Note and tags: ${r.name}`);
+  // the spoken name is the visible text ("Edit note"), and the session name is read after it (axe label-content-name-mismatch)
+  const noteBtn = button(r.note || r.tags?.length ? "Edit note" : "Add note");
+  if (!name.id) name.id = `sess-name-${String(r.id).replace(/[^\w-]/g, "")}`;
+  noteBtn.setAttribute("aria-describedby", name.id);
   noteBtn.onclick = () => noteEditor(r, o, body, bar, status, noteBtn);
   const ren = button("Rename", "", `Rename ${r.name}`);
   ren.onclick = () => rename(r, o, name, status, ren);

@@ -223,6 +223,38 @@
    "rice": 0.0,
    "id": "IDEA0014",
    "at": "2026-12-23T09:11:05Z"
+  },
+  {
+   "title": "Implement Automated Task-Completion Verification & Retry Logic",
+   "kind": "reliability",
+   "why": "The data shows a significant gap between assigned tasks and 'good' outcomes (e.g., CEO: 3/7, Chief of Staff: 2/7, TPM: 1/3). This indicates a reliability issue where tasks are being dropped or completed sub-optimally. Implementing a verification layer that checks output quality against a rubric and triggers automatic retries or escalations for failed tasks will directly improve the 'reliability' metric and reduce the need for manual oversight, making the service more professional and trustworthy",
+   "by": "exec-gatekeeper",
+   "reach": 100.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0015",
+   "at": "2026-12-23T09:25:55Z"
+  },
+  {
+   "title": "Launch 'Kalpa Reliability Score' API for Enterprise Clients",
+   "kind": "api",
+   "why": "Kalpa's current value proposition is undermined by inconsistent task success rates (ranging from 33% to 50% 'good' outcomes). By creating a public API that exposes real-time reliability metrics, success rates, and latency for specific agent roles (e.g., 'CEO Orchestrator'), Kalpa can position itself as a transparent, data-driven partner. Enterprises can integrate this API to monitor SLA compliance, turning a potential weakness (inconsistency) into a professional feature (transparency and monitor",
+   "by": "exec-gatekeeper",
+   "reach": 50.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0016",
+   "at": "2026-12-23T09:25:55Z"
   }
  ]
 }

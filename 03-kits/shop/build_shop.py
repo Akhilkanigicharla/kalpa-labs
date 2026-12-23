@@ -476,7 +476,7 @@ def home_page(ds, base):
     desc = f"Planners, trackers and date alerts for TGPSC, UPSC, SSC and GATE, Telugu first, plus a salary tax planner. {rupees(p['kit'])} a kit, {rupees(p['bundle'])} for all."
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "name": "Kalpa Labs", "url": base + "/", "logo": f"{base}/og.png"},
-        {"@type": "WebSite", "name": "Kalpa exam kits", "url": base + "/"},
+        {"@type": "WebSite", "name": "Kalpa Labs", "alternateName": "Kalpa exam kits", "url": base + "/"},
         {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": u, "name": n} for i, (u, n) in enumerate(
             [(f"{base}/{d['id']}/", d["short"]) for d in ds]
             + ([(f"{base}/{TAX_ID}/", "Salary Tax and SIP Planner 2026-27")] if tax_on_sale() else []))]}]}

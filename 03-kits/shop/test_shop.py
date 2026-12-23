@@ -130,10 +130,8 @@ def test_tap_sweep_390_light_and_dark(site):
                     pg = b.new_page(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, color_scheme=scheme)
                     errs = []
                     pg.on("console", lambda m: errs.append(m.text) if m.type == "error" else None)
-                    # the shared site skin lives at /v2/ on the HQ site, not in dist (22 Dec 2026): serve it from 00-hq/site/v2
-                    pg.route("**/v2/*", lambda r: r.fulfill(path=str(ROOT / "00-hq" / "site" / "v2" / r.request.url.rsplit("/", 1)[1])))
-                    # and the Kalpa UI type system at /kui/ (UI pass 23 Dec 2026)
-                    pg.route("**/kui/*", lambda r: r.fulfill(path=str(ROOT / "00-hq" / "site" / "kui" / r.request.url.rsplit("/", 1)[1])))
+                    # the shared site skin (/v2/, 22 Dec 2026) and the Kalpa UI type system (/kui/, 23 Dec 2026) live on the HQ site
+                    pg.route(re.compile(r".*/(v2|kui)/[^/]+$"), lambda r: r.fulfill(path=str(ROOT / "00-hq" / "site" / r.request.url.rsplit("/", 2)[1] / r.request.url.rsplit("/", 1)[1])))
                     # This static server has no Netlify functions: answer the public reviews call the way reviews.mjs does
                     # before any review exists (200, empty list), so the page is swept as a buyer sees it today.
                     pg.route("**/reviews/api/**", lambda r: r.fulfill(status=200, content_type="application/json",

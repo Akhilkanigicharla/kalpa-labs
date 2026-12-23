@@ -71,8 +71,7 @@ h3{font-size:var(--t-lg,18px);line-height:1.3;margin:0}
 p{margin:0 0 8px}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);padding:20px;margin:20px 0;box-shadow:var(--shadow)}
 .price{font:650 var(--t-4xl,36px)/1.05 var(--f-display);letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:0 0 4px}
-.price.ask{font:600 var(--t-xl,20px)/1.3 var(--f-body)}
-.note{font-size:var(--t-sm,14px);color:var(--muted)}
+.price.ask{font:600 var(--t-xl,20px)/1.3 var(--f-body)}.note{font-size:var(--t-sm,14px);color:var(--muted)}
 .btn{display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font-weight:600;text-decoration:none;margin-top:16px;text-align:center;white-space:nowrap;transition:background-color .15s cubic-bezier(.2,.8,.2,1),transform .15s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.btn:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}}
 .more{display:inline-flex;align-items:center;gap:6px;min-height:44px;margin-top:8px;font-weight:600;text-decoration:none}
@@ -82,13 +81,11 @@ p{margin:0 0 8px}
 .list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .item{display:grid;grid-template-columns:1fr auto;align-items:end;gap:4px 16px;padding:20px;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-m);color:var(--fg);text-decoration:none;transition:border-color .15s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.item:hover{border-color:var(--accent)}.item:hover h3{color:var(--accent)}}
-.item h3{grid-column:1/-1}
-.item p{grid-column:1/-1;margin:0;color:var(--muted);font-size:var(--t-base,16px);line-height:1.5}
+.item h3{grid-column:1/-1}.item p{grid-column:1/-1;margin:0;color:var(--muted);font-size:var(--t-base,16px);line-height:1.5}
 .item .amt{grid-column:1;font-weight:600;font-variant-numeric:tabular-nums;margin-top:4px;line-height:1.4}
 .item .amt small{font-weight:400;color:var(--muted);font-size:var(--t-sm,14px)}
 /* UI pass 23 Dec 2026: the row says what a tap does ("Details") next to the price, instead of a lone chevron */
-.item .go{grid-column:2;display:inline-flex;align-items:center;gap:2px;font-weight:600;font-size:var(--t-sm,14px);color:var(--accent);line-height:1.4}
-.item .chev{width:18px;height:18px}
+.item .chev{width:18px;height:18px}.item .go{grid-column:2;display:inline-flex;align-items:center;gap:2px;font-weight:600;font-size:var(--t-sm,14px);color:var(--accent);line-height:1.4}
 ul.ticks{list-style:none;padding:0;margin:0;display:grid;gap:12px}
 ul.ticks li{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start}
 ul.ticks svg{width:20px;height:20px;margin-top:2px;color:var(--accent)}
@@ -108,14 +105,12 @@ summary::after{content:"+";font:400 var(--t-2xl,24px)/1 var(--f-display);color:v
 details[open] summary::after{transform:rotate(45deg)}
 details p{margin:0;padding:0 0 16px;color:var(--muted)}
 .end{margin-top:40px}
-.end h3{margin:0 0 8px}
-.end .btn{margin-top:16px}
+.end h3{margin:0 0 8px}.end .btn{margin-top:16px}
 .after{margin-top:16px}
 footer{border-top:1px solid var(--rule);background:var(--panel);padding:24px 0 calc(80px + env(safe-area-inset-bottom))}
 footer ul{list-style:none;margin:0 0 8px;padding:0;display:flex;flex-wrap:wrap;gap:0 20px}
 footer ul a{display:inline-flex;align-items:center;min-height:44px;font-weight:600;color:var(--fg);text-decoration:none}
-footer .note{margin:8px 0 0;max-width:65ch}
-.nw{white-space:nowrap}
+footer .note{margin:8px 0 0;max-width:65ch}.nw{white-space:nowrap}
 .head .te{margin-top:12px;padding-left:12px;border-left:2px solid var(--rule);line-height:1.6}
 footer .note a{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.btn,.item,summary::after{transition:none}}

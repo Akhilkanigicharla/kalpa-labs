@@ -52,6 +52,15 @@ jobs:
           python3 00-hq/brain/kb_build.py "$RUNNER_TEMP/kb.sqlite" | tee -a "$GITHUB_STEP_SUMMARY"
           echo "### Sample answer: what's pending for me?" >> "$GITHUB_STEP_SUMMARY"
           BRAIN_KB="$RUNNER_TEMP/kb.sqlite" python3 00-hq/brain/brain.py ask "What's pending for me?" --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+          # one-off quiz on the 23 Dec handover (throwaway PR, not for merge)
+          for q in "When is the midnight deploy and what does it ship?" \
+                   "What happens with the gold bot on 31 Dec, and what needs my yes?" \
+                   "Where do the PayPal and Dodo verifications stand?" \
+                   "What does Keep my tap mean for you?" \
+                   "How do I deploy the brain when the host variables are empty?"; do
+            echo "### Quiz: $q" >> "$GITHUB_STEP_SUMMARY"
+            BRAIN_KB="$RUNNER_TEMP/kb.sqlite" python3 00-hq/brain/brain.py ask "$q" --dry-run | tee -a "$GITHUB_STEP_SUMMARY" || true
+          done
 
   local-model:
     if: github.event_name == 'pull_request'

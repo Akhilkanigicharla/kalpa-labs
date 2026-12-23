@@ -6,98 +6,30 @@
 // Needs a build made with E2E_HISTORY=1 (a test cannot press Chrome's "Allow" box; the real build asks for it).
 // Run: E2E_HISTORY=1 npm run build && node tests/e2e/routes.e2e.mjs. Writes design/routes-report.json and screenshots.
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 import { zipSync } from "fflate";
-import { chromium } from "playwright";
+import {
+	ext,
+	launch,
+	openVault,
+	report,
+	root,
+	shots,
+	timeTitle,
+} from "./harness.mjs";
+import { GPT_REAL, LINK, NOT_CHATS, page, VISITS } from "./routes-data.mjs";
 
-const root = path.resolve(import.meta.dirname, "../..");
-const ext = path.join(root, ".output/chrome-mv3");
 const fx = path.join(root, "tests/fixtures/exports");
-const outDir = path.join(root, "design");
-const shots = path.join(outDir, "screens");
-fs.mkdirSync(shots, { recursive: true });
-let failed = false;
-const results = [];
-const check = (claim, ok, detail = "") => {
-	results.push({ claim, ok, detail });
-	console.log(`  ${ok ? "✓" : "✗"} ${claim}${detail ? ` (${detail})` : ""}`);
-	if (!ok) failed = true;
-};
-const manifest = JSON.parse(
-	fs.readFileSync(path.join(ext, "manifest.json"), "utf8"),
-);
-if (!manifest.permissions?.includes("history")) {
+const { check, finish } = report("routes-report.json", "ROUTES");
+if (
+	!JSON.parse(
+		fs.readFileSync(path.join(ext, "manifest.json"), "utf8"),
+	).permissions?.includes("history")
+) {
 	console.log("Build with E2E_HISTORY=1 first.");
 	process.exit(1);
 }
-
-// Chat pages as each site titles its tab (ChatGPT, Claude, DeepSeek, Grok name the chat; Gemini and Copilot don't).
-const GPT_REAL = "683cda50-6d38-8009-ad96-01bbdadff1c7"; // also a chat in chatgpt-real.json: the import must fill it in
-const VISITS = [
-	{
-		url: `https://chatgpt.com/c/${GPT_REAL}`,
-		title: "Sample Conversation 1 - ChatGPT",
-		want: "Sample Conversation 1",
-	},
-	{
-		url: "https://chatgpt.com/c/6a1b2c3d-1111-4222-8333-444455556666",
-		title: "Plan a quokka safari - ChatGPT",
-		want: "Plan a quokka safari",
-	},
-	{
-		url: "https://claude.ai/chat/0b3f2c1e-aaaa-4bbb-8ccc-0123456789ab",
-		title: "Haiku about monsoon - Claude",
-		want: "Haiku about monsoon",
-	},
-	{
-		url: "https://gemini.google.com/app/45bd2711b4130be8",
-		title: "Gemini",
-		want: /^Gemini chat, /,
-	},
-	{
-		url: "https://chat.deepseek.com/a/chat/s/ab12cd34-ef56",
-		title: "Fix my SQL joins - DeepSeek",
-		want: "Fix my SQL joins",
-	},
-	{
-		url: "https://grok.com/c/0f6e4c3a-1b2c-4d5e-8f90-123456789abc",
-		title: "Mars trip budget - Grok",
-		want: "Mars trip budget",
-	},
-	{
-		url: "https://www.perplexity.ai/search/how-to-boil-an-egg-Ab3dE9xQRz",
-		title: "Perplexity",
-		want: "How to boil an egg",
-	},
-	{
-		url: "https://copilot.microsoft.com/chats/AbCdEf12345",
-		title: "Microsoft Copilot: Your AI companion",
-		want: /^Copilot chat, /,
-	},
-];
-const NOT_CHATS = [
-	"https://chatgpt.com/",
-	"https://claude.ai/new",
-	"https://gemini.google.com/app",
-];
-const page = (title) =>
-	`<!doctype html><html><head><title>${title}</title></head><body><main><p>stand-in page</p></main></body></html>`;
-
-const profile = fs.mkdtempSync(path.join(os.tmpdir(), "smac-routes-"));
-const ctx = await chromium.launchPersistentContext(profile, {
-	headless: true,
-	viewport: { width: 1280, height: 860 },
-	...(process.env.CHROME_PATH
-		? { executablePath: process.env.CHROME_PATH }
-		: { channel: "chromium" }),
-	args: [
-		"--headless=new",
-		`--disable-extensions-except=${ext}`,
-		`--load-extension=${ext}`,
-		"--no-sandbox",
-	],
-});
+const { profile, ctx } = await launch("smac-routes-");
 const titles = new Map([
 	...VISITS.map((v) => [v.url, v.title]),
 	...NOT_CHATS.map((u) => [u, "Home"]),
@@ -123,39 +55,7 @@ ctx.on("request", (req) => {
 });
 
 try {
-	let [sw] = ctx.serviceWorkers();
-	sw ??= await ctx.waitForEvent("serviceworker");
-	const id = new URL(sw.url()).host;
-	const V = (hash = "") => `chrome-extension://${id}/vault.html${hash}`;
-	await new Promise((r) => setTimeout(r, 1200));
-	const pg =
-		ctx.pages().find((p) => p.url().startsWith(V())) ?? (await ctx.newPage());
-	const chats = () =>
-		pg.evaluate(
-			() =>
-				new Promise((res, rej) => {
-					const o = indexedDB.open("chat-vault");
-					o.onerror = () => rej(o.error);
-					o.onsuccess = () => {
-						const q = o.result
-							.transaction("chats")
-							.objectStore("chats")
-							.getAll();
-						q.onsuccess = () =>
-							res(
-								q.result.map((c) => ({
-									id: c.id,
-									site: c.site,
-									title: c.title,
-									url: c.url,
-									source: c.source,
-									n: c.messages.length,
-								})),
-							);
-					};
-				}),
-		);
-
+	const { V, pg, chats } = await openVault(ctx);
 	// The person opens chats on each site in an ordinary tab (no consent given: no page is read).
 	const tab = await ctx.newPage();
 	for (const u of [...VISITS.map((v) => v.url), ...NOT_CHATS]) {
@@ -215,21 +115,7 @@ try {
 	const search = async (q, title) => {
 		await pg.goto(V("#search"));
 		await pg.waitForSelector("#q");
-		await pg.fill("#q", "");
-		await pg.fill("#q", q);
-		return pg
-			.waitForFunction(
-				(t) =>
-					[...document.querySelectorAll(".results .group h3")].some(
-						(h) => h.textContent === t,
-					),
-				title,
-				{ timeout: 15000 },
-			)
-			.then(
-				() => true,
-				() => false,
-			);
+		return (await timeTitle(pg, q, title)).ok;
 	};
 	check(
 		"History: a chat is found by searching its title",
@@ -322,15 +208,6 @@ try {
 		path: path.join(shots, "22-exports-imported-1280.png"),
 	});
 	all = await chats();
-	const LINK = {
-		chatgpt: /^https:\/\/chatgpt\.com\/c\/[\w-]+$/,
-		claude: /^https:\/\/claude\.ai\/chat\/[\w-]+$/,
-		deepseek: /^https:\/\/chat\.deepseek\.com\/a\/chat\/s\/[\w-]+$/,
-		grok: /^https:\/\/grok\.com\/c\/[\w-]+$/,
-		gemini: /^https:\/\/gemini\.google\.com\/app(\/[\w-]+)?$/,
-		perplexity: /^https:\/\/www\.perplexity\.ai\/search\/[\w-]+$/,
-		copilot: /^https:\/\/copilot\.microsoft\.com\/$/,
-	};
 	for (const [site, re] of Object.entries(LINK)) {
 		const got = all.filter((c) => c.site === site && c.source === "import");
 		check(
@@ -418,11 +295,6 @@ try {
 			.screenshot({ path: path.join(shots, `29-routes-failed-${i}.png`) })
 			.catch(() => {});
 } finally {
-	fs.writeFileSync(
-		path.join(outDir, "routes-report.json"),
-		JSON.stringify({ at: new Date().toISOString(), results }, null, 2),
-	);
 	await ctx.close();
 }
-console.log(failed ? "ROUTES: SOME FAILED" : "ROUTES: ALL PASSED");
-process.exit(failed ? 1 : 0);
+process.exit(finish());

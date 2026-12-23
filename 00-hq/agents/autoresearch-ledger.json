@@ -401,6 +401,201 @@
     ]
    },
    "started": "2026-12-23T08:53:51Z"
+  },
+  {
+   "id": "AR007",
+   "agent": "Chitti",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Count output lines before finalizing to guarantee exact line counts, complete all sentences, and strictly verify all facts against provided files without truncation."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "K003": [
+     3,
+     false
+    ],
+    "K025": [
+     0,
+     true
+    ],
+    "K077": [
+     3,
+     false
+    ],
+    "K086": [
+     4,
+     false
+    ],
+    "K088": [
+     3,
+     true
+    ]
+   },
+   "started": "2026-12-23T09:11:00Z"
+  },
+  {
+   "id": "AR008",
+   "agent": "Guard",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly verify every claim against the provided source files before writing, never inventing missing headers, tests, or risks not explicitly present in the text."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "R-b1-security-20261221": [
+     1,
+     false
+    ],
+    "R-b2-security-20261208": [
+     0,
+     false
+    ],
+    "R-b2-security-20261222": [
+     0,
+     false
+    ],
+    "R-b2-rules-watch-20261223": [
+     2,
+     true
+    ],
+    "R-b3-security-20261209": [
+     2,
+     false
+    ],
+    "R-b3-security-20261223": [
+     1,
+     false
+    ],
+    "R-b4-security-20261210": [
+     2,
+     true
+    ],
+    "R-b4-security-20261217": [
+     3,
+     false
+    ],
+    "R-b5-security-20261211": [
+     1,
+     false
+    ],
+    "R-b5-security-20261218": [
+     0,
+     false
+    ],
+    "R-b6-security-20261212": [
+     0,
+     false
+    ],
+    "R-b6-security-20261219": [
+     0,
+     false
+    ],
+    "R-b7-security-20261213": [
+     2,
+     false
+    ],
+    "R-b7-security-20261220": [
+     1,
+     false
+    ],
+    "R-b8-security-20261221": [
+     0,
+     false
+    ],
+    "K402": [
+     1,
+     true
+    ]
+   },
+   "started": "2026-12-23T09:25:53Z"
+  },
+  {
+   "id": "AR009",
+   "agent": "Lifeboat",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Strictly cross-verify every price, tier, feature gating, and detail against the repo facts, marking anything absent as UNVERIFIED, and always match the exact required output item count."
+   },
+   "baseline": {
+    "rate": 0.1,
+    "n": 10,
+    "passes": 1
+   },
+   "snapshot": {
+    "K009": [
+     0,
+     true
+    ],
+    "K010": [
+     3,
+     false
+    ],
+    "K011": [
+     0,
+     true
+    ],
+    "K028": [
+     0,
+     true
+    ],
+    "K064": [
+     1,
+     true
+    ],
+    "K100": [
+     3,
+     false
+    ],
+    "K139": [
+     3,
+     false
+    ],
+    "K190": [
+     0,
+     false
+    ],
+    "K191": [
+     1,
+     true
+    ],
+    "K194": [
+     3,
+     false
+    ],
+    "K195": [
+     0,
+     true
+    ],
+    "K197": [
+     3,
+     false
+    ],
+    "R-b4-listing-20261210": [
+     3,
+     false
+    ],
+    "R-b4-listing-20261217": [
+     1,
+     false
+    ],
+    "R-b4-listing-20261221": [
+     0,
+     true
+    ]
+   },
+   "started": "2026-12-23T09:44:24Z"
   }
  ],
  "log": [
@@ -489,6 +684,33 @@
    "line": "Label all claims not directly found in the provided repository as UNVERIFIED, and format the entire response strictly in plain text using only simple sentences without markdown tables, headings, or bullet points.",
    "baseline_rate": 0.0,
    "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T09:11:00Z",
+   "event": "started",
+   "id": "AR007",
+   "agent": "Chitti",
+   "line": "Count output lines before finalizing to guarantee exact line counts, complete all sentences, and strictly verify all facts against provided files without truncation.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T09:25:53Z",
+   "event": "started",
+   "id": "AR008",
+   "agent": "Guard",
+   "line": "Strictly verify every claim against the provided source files before writing, never inventing missing headers, tests, or risks not explicitly present in the text.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T09:44:24Z",
+   "event": "started",
+   "id": "AR009",
+   "agent": "Lifeboat",
+   "line": "Strictly cross-verify every price, tier, feature gating, and detail against the repo facts, marking anything absent as UNVERIFIED, and always match the exact required output item count.",
+   "baseline_rate": 0.1,
+   "baseline_n": 10
   }
  ],
  "floor_since": {}

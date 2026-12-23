@@ -103,6 +103,7 @@ jobs:
       - run: python3 00-hq/tools/test_project_docs.py   # the 15 project docs map + world CLAUDE.md sections (17 Dec 2026)
       - run: python3 00-hq/tools/test_oracle_backup.py   # GitHub starts what the Oracle timer missed (18 Dec 2026)
       - run: python3 00-hq/tools/test_ceo_autopilot.py   # daily CEO money job (19 Dec 2026)
+      - run: python3 00-hq/tools/test_docs_map.py   # A550: docs map (links + roadmap ids), no model, no install (23 Dec 2026)
       - run: python3 00-hq/tools/test_no_claude_runtime.py   # nothing live runs on Claude: Oracle, n8n or GitHub only (Akhil, 19 Dec 2026)
       - run: python3 00-hq/brain/test_brain.py   # company brain on the Oracle server: policy, heal, approvals, models (22 Dec 2026)
       - run: python3 00-hq/tools/test_vendored_skills.py   # unslop + logo-design licences, pins, no trademark logos in git (19 Dec 2026)
@@ -111,6 +112,7 @@ jobs:
       - run: python3 00-hq/design/test_tap.py   # tap feedback copies + tags on every public page (Akhil, 12 Dec 2026)
       - run: python3 00-hq/design/test_motion.py   # proposed 20-transition motion kit, static checks (reel, 22 Dec 2026)
       - run: node 00-hq/agents/tooling.test.mjs
+      - run: python3 00-hq/tools/test_file_size_check.py && python3 00-hq/tools/file_size_check.py --md | tee -a "$GITHUB_STEP_SUMMARY"   # one job per file, new code <= 300 lines (Akhil's reel, 23 Dec 2026)
       - run: node 00-hq/mods/smoke.test.mjs
       - run: node 00-hq/agent-engine/flows/test_b4_review_replies.js
       - run: node 00-hq/agent-engine/flows/test_b1_frontdesk_watchdog.js

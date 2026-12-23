@@ -8,7 +8,7 @@ on:
         description: "quality = model routes (A479); revise = edit-the-best-draft vs rewrite (A529); probe = a new free model vs the current one; roles = one real task per agent role on its route (A529)"
         default: quality
         type: choice
-        options: [quality, revise, probe, roles, assigned, local, scout, gates]
+        options: [quality, revise, probe, roles, assigned, local, scout, gates, bakeoff]
       tasks:
         description: "assigned mode: task ids, comma-separated"
         default: ""
@@ -53,6 +53,7 @@ jobs:
             local)  KL_ONLY_LOCAL=1 KL_EVAL_KINDS=copy,extract,reasoning,indic python3 00-hq/agents/eval_revise.py --roles ;;
             scout)  python3 00-hq/agents/model_scout.py ;;
             gates)  python3 00-hq/agents/org/eval_gates.py ;;
+            bakeoff) python3 00-hq/agents/eval_revise.py --bakeoff ;;
             assigned) case "$TASKS" in ''|*[!A-Za-z0-9,_-]*) echo "tasks must be ids"; exit 1;; esac
                       python3 00-hq/agents/eval_revise.py --assigned "$TASKS" ;;
             *)      python3 00-hq/agents/eval_quality.py ;;

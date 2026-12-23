@@ -174,6 +174,66 @@ def roles(idx, env):
     return summary, rows
 
 
+BAKE_JURY = [(R.GM, R.GM_URL, "gemma-4-31b-it"), (R.GQ, R.GQ_URL, "openai/gpt-oss-20b"), (R.OR, R.OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free")]
+
+
+def candidates(kind, n=3):
+    """A530 bake-off: the route's first n distinct hosted models (no SambaNova/Cloudflare/runner model), plus Gemma 4 31B on the
+    Gemini key when it is not already among them (it has the most free requests a day)."""
+    out = []
+    for m in R.ROUTES[kind]:
+        if m[0] in (R.SN, R.CF, "KL_LOCAL_URL") or any(o[2] == m[2] for o in out):
+            continue
+        out.append(m[:3])
+        if len(out) == n:
+            break
+    if not any(o[2] == "gemma-4-31b-it" for o in out):
+        out.append((R.GM, R.GM_URL, "gemma-4-31b-it"))
+    return out
+
+
+def bake_judge(task, ctx, draft, writer, env):
+    """Same rubric as the jury, but judges that leave Groq's 100-a-day models to the before/after run."""
+    old = Q.JURY
+    Q.JURY = [j for j in BAKE_JURY if R.family(j[2]) != R.family(writer)][:2]  # two judges, never the writer's family; OpenRouter (50 a day) only when needed
+    try:
+        return Q.judge(task, ctx, draft, writer, env)
+    finally:
+        Q.JURY = old
+
+
+def bakeoff(idx, env):
+    """A530: for every kind, the newest real passed task is written by each candidate model with the live prompt and checks; a jury
+    of other model families scores each draft 1-5. One task per kind: a signal, not proof; routes change only on a clear margin."""
+    pick = {}
+    for t in idx.values():
+        k = R.task_kind(t)
+        reads = t.get("read") or []
+        if t.get("status") in ("review", "done") and reads and all(os.path.isfile(os.path.join(R.ROOT, r.split("#")[0])) for r in reads):
+            if k not in pick or t.get("updated", "") > pick[k].get("updated", ""):
+                pick[k] = t
+    only = [k for k in os.environ.get("KL_EVAL_KINDS", "").split(",") if k]
+    rows = []
+    for k in sorted(pick):
+        if only and k not in only:
+            continue
+        task, ctx, row = pick[k], context(pick[k]), {"kind": k, "id": pick[k]["id"], "current_first": R.ROUTES[k][0][2], "arms": []}
+        for m in candidates(k):
+            post = Counter()
+            res = R.work(clean(task), env, post, models=[m])
+            sc = bake_judge(task, ctx, res["draft"], res["model"], env) if res else None
+            row["arms"].append({"model": m[2], "answered": bool(res), "passed_checks": passed(res), "tokens": post.tok,
+                                "mean": ((sc or {}).get("avg") or {}).get("mean")})
+            time.sleep(WAIT)
+        scored = [a for a in row["arms"] if a["mean"] is not None]
+        row["best"] = max(scored, key=lambda a: (a["mean"], a["passed_checks"]))["model"] if scored else None
+        rows.append(row)
+        print(f"BAKE {k:12s} " + " | ".join(f"{a['model'].split('/')[-1][:26]} {a['mean'] if a['mean'] is not None else '-'}{'*' if a['passed_checks'] else ''}" for a in row["arms"]) + f"  -> best {row['best']}", flush=True)
+    summary = {"kinds": len(rows), "best_is_current_first": sum(1 for r in rows if r["best"] == r["current_first"]),
+               "switch": {r["kind"]: r["best"] for r in rows if r["best"] and r["best"] != r["current_first"]}}
+    return summary, rows
+
+
 def main(argv):
     gold = json.load(open(os.path.join(HERE, "evals/golden-revise.json"), encoding="utf-8"))
     only = set(argv[argv.index("--only") + 1].split(",")) if "--only" in argv else None
@@ -206,6 +266,9 @@ def main(argv):
                          "notes": t.get("vigil_notes", "")[:600], "draft": (res or {}).get("draft", "")})
             print(f"{tid}: {t.get('status')} after {rounds} round(s), writer {(res or {}).get('model')}, judge {(res or {}).get('vmodel')}", flush=True)
         summary, name = {"tasks": len(rows), "review": sum(r["status"] == "review" for r in rows)}, "assigned"
+    elif "--bakeoff" in argv:
+        summary, rows = bakeoff(idx, env)
+        name = "bakeoff"
     elif "--roles" in argv:
         summary, rows = roles(idx, env)
         name = "roles"

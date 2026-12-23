@@ -8,7 +8,6 @@ on:
     branches: [research/topdown-brain]
     paths:
       - 07-trading/research/quickwin_layer.py
-      - 07-trading/research/whale_positioning.py
 permissions:
   contents: write
 concurrency: { group: quickwin-whale, cancel-in-progress: false }

@@ -380,6 +380,27 @@
     ]
    },
    "started": "2026-12-23T08:43:43Z"
+  },
+  {
+   "id": "AR006",
+   "agent": "Probe",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Label all claims not directly found in the provided repository as UNVERIFIED, and format the entire response strictly in plain text using only simple sentences without markdown tables, headings, or bullet points."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "R-hq-security-20261217": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T08:53:51Z"
   }
  ],
  "log": [
@@ -457,6 +478,15 @@
    "id": "AR005",
    "agent": "Prachar",
    "line": "Ensure every generated list, including channels and rule flags, contains a maximum of five items to strictly obey the Kalpa list length rule.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
+  },
+  {
+   "at": "2026-12-23T08:53:51Z",
+   "event": "started",
+   "id": "AR006",
+   "agent": "Probe",
+   "line": "Label all claims not directly found in the provided repository as UNVERIFIED, and format the entire response strictly in plain text using only simple sentences without markdown tables, headings, or bullet points.",
    "baseline_rate": 0.0,
    "baseline_n": 3
   }

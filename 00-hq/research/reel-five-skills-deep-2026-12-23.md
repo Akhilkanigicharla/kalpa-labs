@@ -63,5 +63,25 @@ quality.
 
 ## Checks
 `python3 00-hq/tools/test_vendored_skills.py` (pins, licences, Kalpa rules files, THIRD_PARTY rows, no `agents/`
-folders) and `python3 00-hq/tools/agent_browser_trial.py --self-test`. The agent-browser numbers come from the
-`agent-browser-trial` run on the PR; see the PR for the table.
+folders) and `python3 00-hq/tools/agent_browser_trial.py --self-test`.
+
+## 5. agent-browser trial result (A522 part 3)
+
+`agent-browser-trial` run on PR 211, commit `3b07e22`, 23 Dec 2026 (GitHub Actions, ubuntu-24.04, agent-browser 0.45.1,
+Playwright 1.56.0, our own site on a local server at 390 x 844). Tokens = characters / 4.
+
+| Page | agent-browser `snapshot -i` | agent-browser full | Playwright ARIA |
+|---|---|---|---|
+| / | 669 | 1,547 | 1,371 |
+| /kits/ | 294 | 1,144 | 1,050 |
+| /botbhai/ | 378 | 1,208 | 1,832 |
+| /chat-vault/ | 325 | 1,461 | 1,177 |
+| /privacy.html | 977 | 7,500 | 6,541 |
+| /refunds.html | 934 | 1,928 | 2,454 |
+| **All** | **3,577** | 14,788 | 14,425 |
+
+`snapshot -i` needs 75% fewer tokens than Playwright's snapshot; the keep rule was 30%, so agent-browser is **kept** for
+tap sweeps. Read it fairly: full tree against full tree the two are about equal (14,788 vs 14,425), so the saving comes
+from agent-browser's interactive-only mode, which lists exactly what a tap sweep presses. Playwright MCP has no such
+mode in 0.0.83. Not measured yet: whether a whole sweep (snapshot, tap, snapshot again) keeps the same ratio; the
+Playwright tap sweep stays the gate in CI until a sweep written for agent-browser shows the same findings.

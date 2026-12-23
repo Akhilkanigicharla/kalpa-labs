@@ -303,6 +303,22 @@
    "rice": 0.0,
    "id": "IDEA0019",
    "at": "2026-12-23T10:29:39Z"
+  },
+  {
+   "title": "Launch 'Kalpa Ops' API for External Task Orchestration",
+   "kind": "api",
+   "why": "The CEO orchestrator and Chief of Staff roles show consistent activity (7 tasks each) with moderate satisfaction (3.0 stars). Packaging this orchestration logic as a sellable API allows external clients to use Kalpa's proven task management framework, creating a new revenue stream and increasing professional reach.",
+   "by": "exec-gatekeeper",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0020",
+   "at": "2026-12-23T10:38:06Z"
   }
  ]
 }

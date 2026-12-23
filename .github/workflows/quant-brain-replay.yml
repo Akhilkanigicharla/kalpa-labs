@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [research/topdown-brain]
-    paths: ["07-trading/research/forecast_bench.py", "07-trading/research/quant_brain_v2.py", "07-trading/research/quant_brain_parts.py", ".github/workflows/quant-brain-replay.yml"]
+    paths: ["07-trading/research/forecast_bench.py", "07-trading/research/quant_brain_v2.py", "07-trading/research/quant_brain_parts.py"]
 permissions:
   contents: write
 concurrency: { group: quant-brain-replay, cancel-in-progress: false }
@@ -102,6 +102,7 @@ jobs:
     needs: [bench, brain]
     if: always()
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

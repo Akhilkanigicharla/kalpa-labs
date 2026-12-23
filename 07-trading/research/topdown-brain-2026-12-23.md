@@ -49,3 +49,17 @@ Code: research/topdown_features.py, research/topdown_brain.py; run by .github/wo
 ## 3. Results
 
 (filled in from the run)
+
+## 4. Follow-up A522b, written after section 3's tables and before its own run (trials T0080-T0082)
+
+Two pieces of the check split v1.9's trades clearly in the first run: trades against the 4H EMA50 and trades with less
+than 1 H1 ATR of room to the next untaken liquidity both averaged below 0 R after double costs. Because they were
+picked after looking, they are tested only as walk-forward switches (research/topdown_followup.py): each quarter the
+filter is turned on for the next quarter only if, on earlier v1.9 trades, the trades it would drop numbered at least 100
+and averaged below 0 R. e1 = 4H EMA50 switch, e2 = liquidity-room switch, e3 = both. Stricter win rule: more profit
+than v1.9 at double costs, worst drop not bigger, better in ALL three blocks, and at most 2 of 20 random skips of the
+same size reach its profit.
+
+## 5. Follow-up results
+
+(filled in from the run)

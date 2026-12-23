@@ -73,3 +73,6 @@ T0076,2026-12-23 13:10,H-topdown-4h-1h-15m-5m,c2_size_brain_topdown,"{""as"":""T
 T0077,2026-12-23 13:10,H-topdown-4h-1h-15m-5m,d1_h4_direction_filter,"{""keep"":""td_h4_bos>0 (H4 BOS state with trade)""}","OANDA M1 2009-2026, research/topdown_brain.py",1,,,,,,,,,,,,,
 T0078,2026-12-23 13:10,H-topdown-4h-1h-15m-5m,d2_four_step_filter,"{""keep"":""td_score==4""}","OANDA M1 2009-2026, research/topdown_brain.py",1,,,,,,,,,,,,,
 T0079,2026-12-23 13:10,H-topdown-4h-1h-15m-5m,d3_score_cut_wf,"{""keep"":""td_score>=cut, cut in 0..4 picked quarterly on earlier trades""}","OANDA M1 2009-2026, research/topdown_brain.py",1,,,,,,,,,,,,,
+T0080,2026-12-23 13:35,H-topdown-4h-1h-15m-5m,e1_h4_ema_switch_wf,"{""drop"":""td_h4_ema<0"",""switch"":""on next quarter if earlier kept bad trades>=100 avg R<0"",""posthoc"":true}","OANDA M1 2009-2026, research/topdown_followup.py",1,,,,,,,,,,,,,
+T0081,2026-12-23 13:35,H-topdown-4h-1h-15m-5m,e2_liq_room_switch_wf,"{""drop"":""td_liq_room<1"",""switch"":""as T0080"",""posthoc"":true}","OANDA M1 2009-2026, research/topdown_followup.py",1,,,,,,,,,,,,,
+T0082,2026-12-23 13:35,H-topdown-4h-1h-15m-5m,e3_both_switch_wf,"{""drop"":""td_h4_ema<0 or td_liq_room<1"",""switch"":""as T0080"",""posthoc"":true}","OANDA M1 2009-2026, research/topdown_followup.py",1,,,,,,,,,,,,,

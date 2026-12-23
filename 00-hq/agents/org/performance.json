@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T19:27:54Z",
+ "at": "2026-12-23T19:56:16Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -55,7 +55,7 @@
    "dept": "product",
    "stars": 3.0,
    "n": 15,
-   "rejected": 8
+   "rejected": 9
   },
   {
    "agent": "Product manager, apps and micro-apps",
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-23T19:27:54Z",
+ "updated": "2026-12-23T19:56:16Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -889,10 +889,10 @@
    "name": "Product manager, browser extensions",
    "dept": "product",
    "tasks": 15,
-   "good": 7,
+   "good": 6,
    "stars": 3.0,
-   "score": 3.02,
-   "rank_score": 0.2481,
+   "score": 2.94,
+   "rank_score": 0.1982,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1707,7 +1707,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.3,
+   "score": 3.29,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2132,7 +2132,7 @@
  "company_mean": 0.6,
  "dept_mean": {
   "exec": 0.468,
-  "product": 0.423,
+  "product": 0.395,
   "rnd": 0.515,
   "eng": 0.437,
   "quality": 0.444,

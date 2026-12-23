@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-242 drafts wait for review: advisory 18, b1 11, b2 2, b3 5, b4 8, b5 2, b6 3, b8 2, hq 3, legal 11, marketing 177.
+241 drafts wait for review: advisory 18, b1 11, b2 2, b3 5, b4 7, b5 2, b6 3, b8 2, hq 3, legal 11, marketing 177.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -9,7 +9,7 @@
 | 2 | [R-b3-seo-20261221](R-b3-seo-20261221.md) SEO page draft for Exam kits: next 'todo' row in the content plan | b3 | Sutra | 5/5/5/5 |  | 2 d |
 | 3 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 2 d |
 | 4 | [R-b3-tip-20261223](R-b3-tip-20261223.md) Daily study tip post for exam-kit students (English + Telugu) | b3 | Echo | 5/5/4/5 |  | 0 d |
-| 5 | [R-b1-objections-20261222](R-b1-objections-20261222.md) Weekly: 5 owner objections + short honest replies for BotBhai | b1 | Kavi | 4/5/5/5 |  | 1 d |
+| 5 | [R-b1-objections-20261222](R-b1-objections-20261222.md) Weekly: 5 owner objections + short honest replies for BotBhai | b1 | Kavi | 4/5/5/5 |  | 2 d |
 | 6 | [R-b3-outreach-20261222](R-b3-outreach-20261222.md) Outreach drafts for Exam kits (first-10-customers plan) | b3 | Doot | 5/4/4/5 |  | 2 d |
 | 7 | [CEO-b1-20261221-1](CEO-b1-20261221-1.md) Outreach drafts for BotBhai (first‑10‑customers plan) | b1 | Doot | 4/5/4/4 |  | 2 d |
 | 8 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 47 d |

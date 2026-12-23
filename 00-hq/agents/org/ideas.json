@@ -967,6 +967,22 @@
    "rice": 0.0,
    "id": "IDEA0060",
    "at": "2026-12-23T19:27:56Z"
+  },
+  {
+   "title": "Gatekeeper Decision Log API",
+   "kind": "api",
+   "why": "The Gatekeeper board has a 50% success rate (1 good out of 2 tasks). Creating a sellable API that logs and validates these decisions can turn internal process data into a product, improving transparency and potentially generating revenue from other small teams needing similar oversight.",
+   "by": "exec-gatekeeper",
+   "reach": 500.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0061",
+   "at": "2026-12-23T19:56:17Z"
   }
  ]
 }

@@ -190,6 +190,7 @@ jobs:
       - run: python 00-hq/site/tests/test_tap_sweep.py /kits/notes/ /kits/notes/tg-tet-paper-1/ /kits/notes/tg-tet-paper-2/ /kits/notes/tg-tet-paper-2-social/   # free TG TET notes, 19 Dec 2026
       - run: python 00-hq/site/tests/test_tap_sweep.py /map-story/ /map-story/order/ /map-story/download/   # b8 Map Story sales + after-payment pages
       - run: python 00-hq/site/tests/test_tap_sweep.py /terms.html /refunds.html /shipping.html
+      - run: python 00-hq/site/tests/test_tap_sweep.py /kits/tg-tet-2027/ /kits/tg-tet-2027/te/ /guides/restore-closed-chrome-tabs/   # SEO pages, 23 Dec 2026
       - run: python 00-hq/site/tests/test_seo.py
       - run: python 00-hq/site/tests/test_legal_pages.py
       - run: python 00-hq/site/tests/test_assets.py   # app.js?v= cache-bust matches app.js (17 Dec audit: it was stale)

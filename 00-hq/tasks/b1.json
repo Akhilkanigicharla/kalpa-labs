@@ -1396,7 +1396,7 @@
   ],
   "output": "00-hq/knowledge/K313.md",
   "min_items": 25,
-  "updated": "2026-12-23T00:52:05Z",
+  "updated": "2026-12-23T01:22:13Z",
   "tries": 2,
   "editor_fix": 1,
   "last_error": "no model answered"
@@ -2121,7 +2121,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-23T00:53:50Z",
+  "updated": "2026-12-23T01:23:59Z",
   "last_error": "no model answered"
  }
 ]

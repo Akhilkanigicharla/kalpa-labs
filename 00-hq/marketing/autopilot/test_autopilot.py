@@ -627,7 +627,7 @@ LONG_TIP = ("Re-reading feels like work but fades fast.\n"
 
 
 class OneTapEverywhere(Base):
-    """A529: one approved post, each channel gets the text its limits allow, new free channels Mastodon and Discord."""
+    """A544: one approved post, each channel gets the text its limits allow, new free channels Mastodon and Discord."""
 
     def slot(self, chans):
         ap.save(ap.CALENDAR, {"slots": [{"id": "social-main", "days": "daily", "time": "12:30", "channels": chans,

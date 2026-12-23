@@ -446,7 +446,7 @@ def picture(item: dict, cfg: dict) -> str | None:
 
 def limit_for(chans: list[str]) -> int:
     """The length the writer aims at. Long-form channels (Telegram, Facebook, Instagram, Discord) set it; short channels
-    (Bluesky, Threads, Mastodon) get a cut version of the same approved text from formats.fit() (A529, 22 Dec 2026)."""
+    (Bluesky, Threads, Mastodon) get a cut version of the same approved text from formats.fit() (A544, 22 Dec 2026)."""
     maxes = [channels()[c]["max"] for c in chans]
     long = [m for m in maxes if m >= LONG_FORM]
     return min(long) if long else min(maxes)
@@ -872,7 +872,7 @@ def post_youtube(item, st, env):
 
 
 def post_mastodon(item, st, env):
-    """Mastodon (A529): free, no app review; a token with write:statuses from the brand account's own server."""
+    """Mastodon (A544): free, no app review; a token with write:statuses from the brand account's own server."""
     base = env["MASTODON_BASE_URL"].rstrip("/")
     if not re.fullmatch(r"https://[a-z0-9.-]+\.[a-z]{2,}", base):
         raise RuntimeError("MASTODON_BASE_URL must be the server's https address, e.g. https://mastodon.social")
@@ -882,7 +882,7 @@ def post_mastodon(item, st, env):
 
 
 def post_discord(item, st, env):
-    """Discord (A529): the Kalpa Labs server's announcement channel webhook. Mentions are switched off so a post can never
+    """Discord (A544): the Kalpa Labs server's announcement channel webhook. Mentions are switched off so a post can never
     ping @everyone or anyone else."""
     url = env["DISCORD_WEBHOOK_URL"]
     if not re.fullmatch(r"https://(?:discord|discordapp)\.com/api/webhooks/\d+/[\w-]+", url):

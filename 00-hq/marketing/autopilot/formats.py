@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Per-platform formatting for the one-tap poster (A529, 22 Dec 2026).
+"""Per-platform formatting for the one-tap poster (A544, 22 Dec 2026).
 
 One approved post goes to several brand channels. Each channel has its own limits (checked 22 Dec 2026 on the platforms'
 own docs; sources in research/one-click-poster-2026-12-22.md):

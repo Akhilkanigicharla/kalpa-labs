@@ -7,8 +7,8 @@
   "threads": {"name": "Kalpa Labs Threads", "max": 500, "secrets": ["THREADS_ACCESS_TOKEN", "THREADS_USER_ID"], "image": "optional"},
   "bluesky": {"name": "Kalpa Labs Bluesky", "max": 300, "secrets": ["BSKY_HANDLE", "BSKY_APP_PASSWORD"], "image": "none"},
   "youtube": {"name": "@KalpaLabs YouTube Shorts", "max": 5000, "secrets": ["YT_OAUTH_JSON"], "image": "video"},
-  "mastodon": {"name": "Kalpa Labs Mastodon", "max": 500, "secrets": ["MASTODON_BASE_URL", "MASTODON_TOKEN"], "image": "none", "_note": "Free, no app review: a token with write:statuses made in the brand account's own Settings > Development (A529, docs.joinmastodon.org read 22 Dec 2026). 500 characters on mastodon.social; other servers may allow more."},
-  "discord": {"name": "Kalpa Labs Discord server", "max": 2000, "secrets": ["DISCORD_WEBHOOK_URL"], "image": "none", "_note": "Free: a webhook on the brand server's announcements channel; 2,000 characters; mentions switched off (A529)."}
+  "mastodon": {"name": "Kalpa Labs Mastodon", "max": 500, "secrets": ["MASTODON_BASE_URL", "MASTODON_TOKEN"], "image": "none", "_note": "Free, no app review: a token with write:statuses made in the brand account's own Settings > Development (A544, docs.joinmastodon.org read 22 Dec 2026). 500 characters on mastodon.social; other servers may allow more."},
+  "discord": {"name": "Kalpa Labs Discord server", "max": 2000, "secrets": ["DISCORD_WEBHOOK_URL"], "image": "none", "_note": "Free: a webhook on the brand server's announcements channel; 2,000 characters; mentions switched off (A544)."}
  },
  "not_auto": {
   "linkedin": "Company page posting needs LinkedIn's Community Management API review (registered organisations, screencast). A personal profile works through the self-serve 'Share on LinkedIn' product, but that is Akhil's own account, which the agents never use, and it needs a new login every 60 days. Drafts only.",

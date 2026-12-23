@@ -37,8 +37,8 @@ GitHub Actions cron can run late or skip a slot, so a post can go out later than
 | Facebook Page | ✅ free | Page token does not expire. The Meta app must be switched to Live, or posts are seen only by app testers. |
 | Threads | ✅ free | Tester role on our app, 250 posts a day, 500 characters. Token 60 days, refreshed weekly. |
 | Bluesky | ✅ free | App password. 300 characters. Small Indian audience; cheap to keep. |
-| Mastodon | ✅ free (A529) | Token with write:statuses from the account's own Settings; no review. 500 characters on mastodon.social. |
-| Discord server | ✅ free (A529) | Webhook on the brand server's announcements channel; 2,000 characters; mentions off. |
+| Mastodon | ✅ free (A544) | Token with write:statuses from the account's own Settings; no review. 500 characters on mastodon.social. |
+| Discord server | ✅ free (A544) | Webhook on the brand server's announcements channel; 2,000 characters; mentions off. |
 | YouTube Shorts (@KalpaLabs) | ✅ free, later | 100 uploads a day, public allowed for unverified projects since 2 Nov 2026 (Google's revision history and quota page, both read 13 Dec). Needs a video file: no automatic video slot yet. |
 | LinkedIn company page | ❌ for now | Community Management API approval needed (registered organisations only, weeks of review, may be refused). |
 | X | ❌ | No free tier since Feb 2026: $0.015 per post, $0.20 with a link, prepaid credits and a card (re-checked 22 Dec 2026). |
@@ -49,7 +49,7 @@ GitHub Actions cron can run late or skip a slot, so a post can go out later than
 | Reddit, Quora, ShareChat, Moj | ❌ | No posting API (Quora, ShareChat, Moj); Reddit needs approval and treats promotion bots as spam. |
 | Email newsletter | later | Brevo free (300 a day) rewrites a gmail.com sender to brevosend.com; needs our own domain's email first. |
 
-## One approved post, every channel (A529, 22 Dec 2026)
+## One approved post, every channel (A544, 22 Dec 2026)
 Akhil's one tap (or "Approve all") sends the same post to every brand channel that has its key. Long channels (Telegram,
 Facebook, Instagram, Discord) get the whole post; short ones (Bluesky 300, Threads 500, Mastodon 500) get a cut made by
 `formats.py`: whole lines and whole sentences from the end are dropped, the hook and the link stay, no word is added, and the

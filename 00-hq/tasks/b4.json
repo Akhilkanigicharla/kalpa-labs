@@ -804,7 +804,10 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "recurring": "listing",
-  "playbook": "marketing-growth-hacker"
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-23T19:27:09Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable"
  },
  {
   "id": "R-b4-security-20261224",
@@ -821,7 +824,8 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-23T18:54:07Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-23T19:25:16Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0
  }
 ]

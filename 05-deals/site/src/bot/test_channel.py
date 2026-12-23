@@ -430,7 +430,7 @@ class TestAuditFixes2(Base):
             self.assertIn("Telugu Deals", path.read_text(encoding="utf-8"))
 
     def test_config_has_no_dead_keys_and_short_link_list_matches_the_gate(self):
-        code = (channel.HERE / "picker.py").read_text(encoding="utf-8") + (channel.HERE / "channel.py").read_text(encoding="utf-8")
+        code = "".join((channel.HERE / f).read_text(encoding="utf-8") for f in ("picker.py", "channel.py", "amazon_direct.py"))
         cfg = channel.load_json(channel.HERE / "picker.json")
         self.assertEqual([k for k in cfg if not k.startswith("_") and f'"{k}"' not in code], [])
         for host in channel.SHORTLINK_HOSTS:

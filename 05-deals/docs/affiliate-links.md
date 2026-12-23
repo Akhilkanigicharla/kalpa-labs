@@ -81,3 +81,15 @@ Akhil: the long tracking links "look fishy", shorten them and show them with the
   next to the link (affiliate-program.amazon.in/gp/associates/agreement, read 17 Dec 2026). Prices keep their "as of" time
   and "may change" line (s.11.3.3 item 14).
 - Override for a new ID: env/secret `AMAZON_ASSOCIATE_TAG` (format name-21).
+
+## Amazon straight through Associates (23 Dec 2026)
+- Akhil: "Yes, use my tag". Amazon is no longer waited for on Cuelinks (campaign 817 has been pending since 13 Dec, and
+  `picker.py` skipped it anyway because Amazon links may not be shortened). Up to 23 Dec no Amazon link had been posted.
+- `amazon_direct.py` adds one Amazon post a day: one of Amazon's own deal pages from `picker.json` `amazon_pages`
+  (today only Today's Deals, `https://www.amazon.in/deals`), with `?tag=kalpalabs21-21`, full link, never shortened,
+  redirected or UTM-tagged, and the s.10 statement next to it. A page repeats at most every `amazon_repost_after_days` (3).
+- Nothing is read from Amazon: no scraping, no price, no percent, no end date. The post says prices are on Amazon's page
+  and that we did not check item prices. Titles are our own plain words; the gate refuses numbers in them.
+- Product deals with an amazon.in `product_page` in `deals.json` still get the tagged `/dp/<ASIN>/` link (PR 101).
+- Not checked from here: the Associates account's own list of websites and apps (Associates Central cannot be opened
+  from the agents' browser). Amazon reviews the account after 3 qualified sales; the Telegram channel should be on that list.

@@ -7,6 +7,7 @@ import { HOSTS } from "./lib/hosts";
 //  - host_permissions: only the AI chat sites in lib/hosts.ts, never "all websites" and never "tabs".
 //  - storage + unlimitedStorage: the vault lives in this browser (IndexedDB); unlimitedStorage stops Chrome evicting it.
 //  - sidePanel: quick save and search beside the chat (no install warning).
+//  - history is OPTIONAL: asked only when the person presses "Find chats I've opened" (Chrome warns "Read and change your browsing history").
 //  - kalpalabs.dpdns.org is OPTIONAL and asked only when the person restores a Pro payment (it gets a payment id, never a chat).
 export default defineConfig({
   // Meaning search: use ONNX's plain WebAssembly build (no WebGPU), loading its runtime from public/ort, so only one
@@ -15,9 +16,12 @@ export default defineConfig({
   manifest: {
     name: BRAND.name,
     description: "Save, search and export your AI chats from ChatGPT, Claude, Gemini and more, privately on your own computer.",
-    permissions: ["storage", "unlimitedStorage", "sidePanel"],
+    // E2E_HISTORY=1 only for the end-to-end test build: a test cannot press Chrome's "Allow" box for an optional permission.
+    permissions: ["storage", "unlimitedStorage", "sidePanel", ...(process.env.E2E_HISTORY ? (["history"] as const) : [])],
     host_permissions: HOSTS.map((h) => `https://${h}/*`),
-    optional_permissions: ["identity"],   // only for the Google Drive backup, asked when the person turns it on
+    // identity: only for the Google Drive backup. history: only for "Find chats I've opened" (titles and links of AI chat
+    // pages in this browser's own history; no page is read). Both are asked when the person presses the button for them.
+    optional_permissions: ["identity", ...(process.env.E2E_HISTORY ? [] : (["history"] as const))],
     optional_host_permissions: ["https://kalpalabs.dpdns.org/*", "https://www.googleapis.com/*", "https://huggingface.co/*", "https://*.hf.co/*"],
     side_panel: { default_path: "sidepanel.html" },
     action: { default_title: BRAND.name },

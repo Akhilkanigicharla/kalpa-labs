@@ -6557,16 +6557,16 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-23T13:42:01Z",
-  "model": "gemini-4-hydrogen",
+  "updated": "2026-12-23T14:14:07Z",
+  "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
-   "guarantee: \"guaranteed result\" is not backed by the repo files (cut it or mark it UNVERIFIED)"
+   "trust claim \"completely secure\" needs proof in the repo files (cut it or mark it UNVERIFIED)"
   ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- guarantee: \"guaranteed result\" is not backed by the repo files (cut it or mark it UNVERIFIED)",
-  "last_error": "no model answered",
-  "judge_misses": 0
+  "tries": 2,
+  "vigil_notes": "FIX:\n- trust claim \"completely secure\" needs proof in the repo files (cut it or mark it UNVERIFIED)",
+  "draft_prev": "Title (under 60 characters): Secure Keypad for Kiosks and Shared Screens\nMeta description (under 155 characters): Protect shared screens and kiosks with a PIN pad that reshuffles numbers and hides inputs from cameras. Learn about PinVeil features.\nH1: Secure PIN Pad for Kiosks and Shared Screens\n\nBody:\nShared screens and kiosks face a technical challenge. Research shows that deep-learning models can guess a large percentage of 4-digit PINs from video recordings of a fixed keypad layout, even when the typing hand is partially covered. When multiple users access the same public terminal throughout the day, standard static interfaces leave input patterns exposed to visual capture.\n\nPinVeil is a drop-in web component built for kiosks, gym tablets, door entry systems, point-of-sale terminals, and staff login stations. It is designed to prevent cameras and AI from reading a fixed PIN pad layout. \n\nThe system relies on specific mechanisms to protect user input:\n\n1. **Randomized Shuffle**: Every mode reshuffles the numbers after every single tap using secure random logic, removing the static layout that AI models rely on.\n2. **Earphone Shift**: A secret number between zero and nine is spoken into the user's earphones before each tap. The user adds this secret to their target digit. A camera recording the screen records random movements that reveal nothing.\n3. **Phone Veil**: The public terminal displays blank keys while the user's own phone shows the actual layout privately in a paired browser window.\n\nThese methods add significant privacy to public terminals. Real-world setups have honest boundaries. Anyone who directly views the user's personal phone or overhears their private earphones can still access the entered PIN. Cross-device pairing via QR code is part of future development and is not active in the current version. \n\nBusinesses looking to upgrade shared terminal security can review the project details and implementation notes.\n\nFAQ:\n1. **Can PinVeil be added to existing kiosk web interfaces?**\n   Yes, it operates as a drop-in web component for shared screens and kiosks.\n2. **Does the system rely on a fixed keypad layout?**\n   No, every mode reshuffles the numbers after every tap using secure random generation.\n3. **Is any setup immune to all observation?**\n   No system is completely secure if an observer directly watches the user's private phone or listens to their earphones.\n\nInternal link:\n[PinVeil Details](LINK_HERE)",
+  "best_rank": -1
  },
  {
   "id": "M-b8-pinveil-launch-outreach-r3",
@@ -6630,7 +6630,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-23T13:19:29Z",
+  "updated": "2026-12-23T14:16:50Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0
  },

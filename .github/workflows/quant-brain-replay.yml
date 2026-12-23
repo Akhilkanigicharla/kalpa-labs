@@ -1,11 +1,8 @@
-# A546 quant brain: (1) which free model predicts gold best, (2) quick win + runner, scale-in on confirmation and
+# A553 quant brain: (1) which free model predicts gold best, (2) quick win + runner, scale-in on confirmation and
 # forecast/macro gates against v1.9. Research only: no secrets, no server, no orders. Results are committed to this branch.
 name: Gold quant brain replay
 on:
   workflow_dispatch:
-  push:
-    branches: [research/topdown-brain]
-    paths: ["07-trading/research/forecast_bench.py", "07-trading/research/quant_brain_v2.py", "07-trading/research/quant_brain_parts.py"]
 permissions:
   contents: write
 concurrency: { group: quant-brain-replay, cancel-in-progress: false }
@@ -113,5 +110,5 @@ jobs:
           for f in forecast-bench-2026-12-23.json quant-brain-2026-12-23.json; do if [ -f "/tmp/dl/$f" ]; then cp "/tmp/dl/$f" reports/; git add -f "reports/$f"; fi; done
           for f in forecast-bench-run.log quant-brain-run.log quant-brain-verify.log bench-versions.txt; do if [ -f "/tmp/dl/$f" ]; then cp "/tmp/dl/$f" research/validation/; git add -f "research/validation/$f"; fi; done
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --cached --quiet || git commit -m "b7: A546 quant brain results (workflow run ${GITHUB_RUN_ID})"
+          git diff --cached --quiet || git commit -m "b7: A553 quant brain results (workflow run ${GITHUB_RUN_ID})"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

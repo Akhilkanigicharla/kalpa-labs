@@ -1,4 +1,4 @@
-# A546 Gold "human quant brain": forecast setups ahead, confirm on every timeframe, scale in, quick wins + runners, daily research loop (23 Dec 2026)
+# A553 Gold "human quant brain": forecast setups ahead, confirm on every timeframe, scale in, quick wins + runners, daily research loop (23 Dec 2026)
 
 Research only, not investment advice. The demo bot, its server, presets and EA are unchanged by this work. Nothing
 touches a real-money account.
@@ -53,7 +53,7 @@ that prediction adds no proven edge.
 ## 3. Brain rules (fixed before the run): research/quant_brain_v2.py, trials T0083-T0088
 
 v1.9's 10 setups decide where a trade can start. On top, each pre-declared: q quick win + runner (half takes +1R,
-half keeps the trade's exit); s scale-in on confirmation (td_score >= 3 from A545 and forecast probability > 0.55:
+half keeps the trade's exit); s scale-in on confirmation (td_score >= 3 from A552 and forecast probability > 0.55:
 add 0.5x as a quick-win trade, most risk on one idea 1.5x); qs both; g forecast gate (skip when the trade's direction
 has probability < 0.40); m the same gate with gold's macro drivers (US dollar index, 10-year real yield from FRED,
 used from the day after publication; CPI/jobs/FOMC timing already in the inputs). Fixed $10K, 0.30% risk, 2% open-risk
@@ -61,7 +61,7 @@ cap, $150 day stop, double costs, 2017 to Dec 2026 out of sample. Win rule: more
 2 of 3 blocks, luck test (20 random versions of the same size; at most 4 reach its profit). Reported for each: share
 of green days, worst day, daily Sharpe, because the aim is steady daily profit.
 
-## 3b. Robustness of the forecast gate (A546b), written after section 4's first result and before its own run
+## 3b. Robustness of the forecast gate (A553b), written after section 4's first result and before its own run
 
 The forecast gate (g) was the one version that passed. research/quant_brain_robust.py checks, without picking anything
 new (the candidate stays g at 0.40): neighbouring cut-offs 0.35 / 0.45 / 0.50, three more model seeds, monthly refits,
@@ -117,7 +117,7 @@ than v1.9. Green days do not change (about 38%). So the gate is a modest risk tr
   check can compare those against the demo's real trades. It goes to the demo only on Akhil's yes; doing so needs an EA
   input and a small forecast file written on the server (not built yet).
 - Daily profit: v1.9 and every version tested here close about 38% of trading days in profit (worst day -$188 on $10K).
-  The versions that raised it (the A518 ensemble brain to 40.6%, the A545 skip brain to 42.1%) lost a third to half
+  The versions that raised it (the A518 ensemble brain to 40.6%, the A552 skip brain to 42.1%) lost a third to half
   of the profit.
   A bot that wins on most days needs a different kind of edge than any found in this gold data; this is stated plainly
   rather than promised.

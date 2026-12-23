@@ -1,11 +1,8 @@
-# A546b robustness of the forecast gate (cut-offs, seeds, monthly refits, label shuffles, year by year).
+# A553b robustness of the forecast gate (cut-offs, seeds, monthly refits, label shuffles, year by year).
 # Research only: no secrets, no server, no orders. Commits its report and log to this branch.
 name: Gold quant brain robustness
 on:
   workflow_dispatch:
-  push:
-    branches: [research/topdown-brain]
-    paths: ["07-trading/research/quant_brain_robust.py"]
 permissions:
   contents: write
 concurrency: { group: quant-brain-robust, cancel-in-progress: false }
@@ -47,5 +44,5 @@ jobs:
           if [ -f /tmp/qr/quant-brain-robust-2026-12-23.json ]; then cp /tmp/qr/quant-brain-robust-2026-12-23.json reports/; git add -f reports/quant-brain-robust-2026-12-23.json; fi
           if [ -f /tmp/qr/quant-brain-robust-run.log ]; then cp /tmp/qr/quant-brain-robust-run.log research/validation/; git add -f research/validation/quant-brain-robust-run.log; fi
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git diff --cached --quiet || git commit -m "b7: A546b robustness results (workflow run ${GITHUB_RUN_ID})"
+          git diff --cached --quiet || git commit -m "b7: A553b robustness results (workflow run ${GITHUB_RUN_ID})"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"

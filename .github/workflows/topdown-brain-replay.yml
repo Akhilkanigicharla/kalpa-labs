@@ -1,11 +1,8 @@
-# A545 (topdown_brain.py): the reel's 4H/1H/15M/5M top-down check as extra ML-brain inputs and filters on v1.9.
+# A552 (topdown_brain.py): the reel's 4H/1H/15M/5M top-down check as extra ML-brain inputs and filters on v1.9.
 # Research only: no secrets, no server, no orders. Commits its report and logs back to this branch.
 name: Gold top-down brain replay
 on:
   workflow_dispatch:
-  push:
-    branches: [research/topdown-brain]
-    paths: ["07-trading/research/topdown_brain.py", "07-trading/research/topdown_followup.py", "07-trading/research/topdown_features.py", ".github/workflows/topdown-brain-replay.yml"]
 permissions:
   contents: write
 jobs:
@@ -54,7 +51,7 @@ jobs:
         run: set -o pipefail; mkdir -p /tmp/qw && python3 research/topdown_brain.py /tmp/oanda_m1.parquet /tmp/qw 2>&1 | tee /tmp/qw/topdown-brain-run.log
       - if: hashFiles('07-trading/reports/topdown-brain-2026-12-23.json') == ''
         run: set -o pipefail; python3 research/verify_ml.py /tmp/qw/topdown-brain-2026-12-23.json /tmp/qw/topdown-brain-account-trades.csv 2>&1 | tee /tmp/qw/topdown-brain-verify.log
-      - name: A545b follow-up (4H EMA50 and liquidity-room walk-forward switches)
+      - name: A552b follow-up (4H EMA50 and liquidity-room walk-forward switches)
         if: hashFiles('07-trading/reports/topdown-followup-2026-12-23.json') == ''
         run: |
           set -o pipefail; mkdir -p /tmp/qw
@@ -68,7 +65,7 @@ jobs:
           cp /tmp/qw/topdown-brain-run.log /tmp/qw/topdown-brain-verify.log research/validation/ || true
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in reports/topdown-brain-2026-12-23.json reports/topdown-followup-2026-12-23.json research/validation/topdown-brain-run.log research/validation/topdown-brain-verify.log research/validation/topdown-followup-run.log research/validation/topdown-followup-verify.log; do if [ -f "$f" ]; then git add -f "$f"; fi; done   # reports/ is git-ignored
-          git diff --cached --quiet || git commit -m "b7: A545/A545b top-down brain results (workflow run ${GITHUB_RUN_ID})"
+          git diff --cached --quiet || git commit -m "b7: A552/A552b top-down brain results (workflow run ${GITHUB_RUN_ID})"
           git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"
       - uses: actions/upload-artifact@v4
         with:

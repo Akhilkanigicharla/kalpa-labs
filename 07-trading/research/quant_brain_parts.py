@@ -1,4 +1,4 @@
-"""A546 pieces of the quant brain that need only numpy/pandas (tested in tests/test_quant_brain_parts.py):
+"""A553 pieces of the quant brain that need only numpy/pandas (tested in tests/test_quant_brain_parts.py):
 quick-win exits, the quick/runner split, and gold's macro inputs from FRED. Research only, not investment advice."""
 from __future__ import annotations
 

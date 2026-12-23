@@ -1,5 +1,5 @@
-"""A546b robustness of the one A546 version that passed (g: forecast gate, skip a v1.9 trade when the 24-hour forecast
-gives its direction less than 40%). Written after A546's result, before this run. Nothing here picks a new version:
+"""A553b robustness of the one A553 version that passed (g: forecast gate, skip a v1.9 trade when the 24-hour forecast
+gives its direction less than 40%). Written after A553's result, before this run. Nothing here picks a new version:
 the candidate stays g at 0.40; these checks only say whether that pass is solid.
   1. Neighbouring cut-offs 0.35 / 0.45 / 0.50 (a real effect should not vanish next door).
   2. Three model seeds (LightGBM randomness).

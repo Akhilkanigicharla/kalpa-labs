@@ -1,13 +1,13 @@
-"""A546 step 2: the "human quant brain" design tested against v1.9 (23 Dec 2026, Akhil: forecast setups ahead, confirm
+"""A553 step 2: the "human quant brain" design tested against v1.9 (23 Dec 2026, Akhil: forecast setups ahead, confirm
 on all timeframes, enter more trades, take quick wins and let the others run).
 
 Rules fixed before the run (research/quant-brain-2026-12-23.md section 3). All on v1.9's own trade list (its 10 setups
 decide WHERE a trade can start), the same data, fixed $10K account, 0.30% x weight risk, 2% open-risk cap, $150 day
-stop, double costs, as in A516-A519 and A545:
+stop, double costs, as in A516-A519 and A552:
   a   v1.9 as it runs on the demo.
   q   quick win + runner: each trade is split in two halves; the quick half takes profit at +1R if price gets there
       before the trade's own exit, the runner half keeps the trade's own exit.
-  s   scale-in on confirmation: when the trade has the top-down confirmations (td_score >= 3, A545) AND the forecast
+  s   scale-in on confirmation: when the trade has the top-down confirmations (td_score >= 3, A552) AND the forecast
       model agrees with its direction (walk-forward probability > 0.55), a second entry of 0.5x size is added at the
       same minute as a quick-win trade (+1R target, same stop). Most risk on one idea = 1.5x normal.
   qs  q + s together.

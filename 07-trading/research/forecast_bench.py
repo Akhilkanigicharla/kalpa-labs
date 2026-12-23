@@ -1,4 +1,4 @@
-"""A546 step 1: which free model predicts gold best? (23 Dec 2026, Akhil: "pick best gold prediction model ... setups ahead").
+"""A553 step 1: which free model predicts gold best? (23 Dec 2026, Akhil: "pick best gold prediction model ... setups ahead").
 
 Rules fixed before the run (research/quant-brain-2026-12-23.md section 2):
 - Data: OANDA XAU/USD 1-minute (same file as every gold test), resampled to 1-hour closes on UTC time.

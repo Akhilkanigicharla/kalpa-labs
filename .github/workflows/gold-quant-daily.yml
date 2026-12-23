@@ -1,4 +1,4 @@
-# A546 gold quant brain, daily loop: one job per agent role (data, research, planner + model + replan + judge).
+# A553 gold quant brain, daily loop: one job per agent role (data, research, planner + model + replan + judge).
 # Free GitHub runners only: no Claude, no server access, no orders, no secrets. Writes the plan to 07-trading/reports/quant-daily/.
 # Re-plans every 6 hours on weekdays (schedules run from the default branch once this file is merged).
 name: Gold quant brain daily plan
@@ -8,7 +8,7 @@ on:
     - cron: "30 0,6,12,18 * * 1-5"
   push:
     branches: [research/topdown-brain]
-    paths: ["07-trading/research/quant_daily.py", ".github/workflows/gold-quant-daily.yml"]
+    paths: ["07-trading/research/quant_daily.py", "07-trading/research/quant_plan.py", ".github/workflows/gold-quant-daily.yml"]
 permissions:
   contents: write
 concurrency: { group: gold-quant-daily, cancel-in-progress: false }

@@ -1,4 +1,4 @@
-"""A546: quick-win exits, the quick/runner split, macro timing and the forecast bench's scores and inputs."""
+"""A553: quick-win exits, the quick/runner split, macro timing and the forecast bench's scores and inputs."""
 import sys
 from pathlib import Path
 

@@ -1,4 +1,4 @@
-# A545 Top-down check (4H direction, 1H liquidity, 15M setup, 5M confirmation) added to the gold ML brain (23 Dec 2026)
+# A552 Top-down check (4H direction, 1H liquidity, 15M setup, 5M confirmation) added to the gold ML brain (23 Dec 2026)
 
 Research only, not investment advice. The demo bot, its server, presets and EA are unchanged. A switch waits for
 Akhil's yes after he has seen the numbers.
@@ -86,7 +86,7 @@ score-3 trades, and dropping the weaker ones also drops winners and frees room t
 average trades. The 4H break-of-structure direction pointed the wrong way (trades against it did better), while the
 4H EMA50 side and the 1H liquidity room pointed the right way; those two were tested next.
 
-## 4. Follow-up A545b, written after section 3's tables and before its own run (trials T0080-T0082)
+## 4. Follow-up A552b, written after section 3's tables and before its own run (trials T0080-T0082)
 
 Two pieces of the check split v1.9's trades clearly in the first run: trades against the 4H EMA50 and trades with less
 than 1 H1 ATR of room to the next untaken liquidity both averaged below 0 R after double costs. Because they were

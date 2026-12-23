@@ -255,6 +255,22 @@
    "rice": 0.0,
    "id": "IDEA0016",
    "at": "2026-12-23T09:25:55Z"
+  },
+  {
+   "title": "Launch 'Reliability Score' API for Enterprise Clients",
+   "kind": "api",
+   "why": "The data shows variable performance across roles (3.0 to 3.5 stars). By exposing a real-time 'Reliability Score' API, Kalpa can offer transparency to enterprise clients, allowing them to monitor service levels. This turns a potential weakness (inconsistency) into a sellable feature for SLA-based contracts.",
+   "by": "exec-gatekeeper",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0017",
+   "at": "2026-12-23T09:44:27Z"
   }
  ]
 }

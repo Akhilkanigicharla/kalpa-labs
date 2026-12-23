@@ -887,6 +887,38 @@
    "rice": 0.0,
    "id": "IDEA0055",
    "at": "2026-12-23T17:55:08Z"
+  },
+  {
+   "title": "Implement Owner Registry Keeper Task Injection",
+   "kind": "process",
+   "why": "The Owner Registry Keeper has 0 tasks and 0 good results, indicating a broken workflow or lack of assignment logic. Fixing this ensures accountability and prevents lost sales due to unclear ownership of assets or leads.",
+   "by": "exec-gatekeeper",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0056",
+   "at": "2026-12-23T18:24:24Z"
+  },
+  {
+   "title": "Standardize Task Quality for CEO Orchestrator",
+   "kind": "reliability",
+   "why": "The CEO Orchestrator has a 3.0 star rating with only 3 out of 7 tasks rated 'good'. Improving the quality of high-level orchestration tasks will increase the reliability of the overall system and professional image.",
+   "by": "exec-gatekeeper",
+   "reach": 0.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0057",
+   "at": "2026-12-23T18:24:24Z"
   }
  ]
 }

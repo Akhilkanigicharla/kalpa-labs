@@ -3052,6 +3052,219 @@
     ]
    },
    "started": "2026-12-23T17:55:07Z"
+  },
+  {
+   "id": "AR034",
+   "agent": "Forge",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "If evidence is incomplete or not present, label status as UNVERIFIED, not Missing, and document the uncertainty."
+   },
+   "baseline": {
+    "rate": 0.6,
+    "n": 10,
+    "passes": 6
+   },
+   "snapshot": {
+    "K049": [
+     0,
+     true
+    ],
+    "K057": [
+     3,
+     false
+    ],
+    "K095": [
+     1,
+     true
+    ],
+    "K097": [
+     4,
+     false
+    ],
+    "K103": [
+     3,
+     false
+    ],
+    "K111": [
+     4,
+     false
+    ],
+    "K112": [
+     4,
+     false
+    ],
+    "K117": [
+     1,
+     true
+    ],
+    "K144": [
+     1,
+     false
+    ],
+    "K019": [
+     0,
+     false
+    ],
+    "K020": [
+     0,
+     false
+    ],
+    "K026": [
+     1,
+     false
+    ],
+    "K050": [
+     0,
+     true
+    ],
+    "K159": [
+     0,
+     false
+    ],
+    "K160": [
+     0,
+     true
+    ],
+    "K075": [
+     0,
+     true
+    ],
+    "K090": [
+     0,
+     true
+    ],
+    "K092": [
+     1,
+     true
+    ],
+    "K051": [
+     3,
+     false
+    ],
+    "K053": [
+     0,
+     true
+    ],
+    "K052": [
+     0,
+     true
+    ],
+    "K054": [
+     2,
+     true
+    ],
+    "K059": [
+     3,
+     false
+    ],
+    "K089": [
+     3,
+     false
+    ],
+    "K091": [
+     2,
+     true
+    ],
+    "K048": [
+     3,
+     false
+    ],
+    "K055": [
+     1,
+     true
+    ],
+    "K060": [
+     0,
+     true
+    ],
+    "K071": [
+     0,
+     true
+    ],
+    "K073": [
+     0,
+     true
+    ],
+    "K074": [
+     0,
+     true
+    ],
+    "K093": [
+     1,
+     true
+    ],
+    "K094": [
+     3,
+     false
+    ],
+    "K096": [
+     4,
+     false
+    ],
+    "K098": [
+     3,
+     false
+    ],
+    "K101": [
+     0,
+     true
+    ],
+    "K102": [
+     2,
+     true
+    ],
+    "K113": [
+     4,
+     false
+    ],
+    "K114": [
+     4,
+     true
+    ],
+    "K115": [
+     1,
+     false
+    ],
+    "K116": [
+     0,
+     true
+    ],
+    "K118": [
+     0,
+     true
+    ],
+    "K119": [
+     2,
+     false
+    ],
+    "K120": [
+     0,
+     true
+    ],
+    "K121": [
+     0,
+     false
+    ],
+    "K122": [
+     1,
+     false
+    ],
+    "K145": [
+     0,
+     true
+    ],
+    "K146": [
+     0,
+     false
+    ],
+    "K147": [
+     0,
+     false
+    ]
+   },
+   "started": "2026-12-23T18:23:53Z"
   }
  ],
  "log": [
@@ -3381,6 +3594,15 @@
    "id": "AR033",
    "agent": "Echo",
    "line": "Strictly output the exact number of required items (numbered sequentially) and mark any fact not found directly in the repo files as UNVERIFIED.",
+   "baseline_rate": 0.6,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T18:23:53Z",
+   "event": "started",
+   "id": "AR034",
+   "agent": "Forge",
+   "line": "If evidence is incomplete or not present, label status as UNVERIFIED, not Missing, and document the uncertainty.",
    "baseline_rate": 0.6,
    "baseline_n": 10
   }

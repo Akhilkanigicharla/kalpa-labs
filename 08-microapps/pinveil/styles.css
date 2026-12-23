@@ -116,7 +116,7 @@ textarea{min-height:120px;resize:vertical}
 /* ---------- sections ---------- */
 section{padding:56px 0}
 .sec-head{max-width:720px;margin:0 0 32px}
-.sec-head p{font-size:var(--t-lg,18px);color:var(--muted)}
+.sec-head p:not(.label){font-size:var(--t-lg,18px);color:var(--muted)}
 .rule-top{border-top:1px solid var(--line)}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-l);padding:24px;box-shadow:var(--shadow)}
 .lead{font-size:clamp(18px,2.4vw,21px);color:var(--muted);max-width:56ch}
@@ -375,8 +375,15 @@ th[scope=row]{font-weight:600}
 .foot li{margin:0}
 .foot a{display:inline-flex;align-items:center;min-height:44px;color:var(--muted)}
 .foot a:hover{color:var(--fg)}
+.foot p a{margin-block:-12px;vertical-align:middle} /* keeps its 44 px tap height without stretching the sentence's line */
 /* footer link rows: no dangling dots when the row wraps on a phone (UI pass 23 Dec 2026) */
 .foot-links{display:flex;flex-wrap:wrap;column-gap:20px;margin:0}
+/* Phones: link groups side by side, so the footer is about half as tall; e-mail rows keep the full width (UI pass 23 Dec 2026) */
+@media (max-width:859px){.foot-in{grid-template-columns:1fr 1fr;column-gap:16px}
+  .foot-in>div:first-child,.foot-in>div:last-child{grid-column:1/-1}
+  .foot-in>div:last-child ul{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+  .foot-in>div:last-child li:has(a[href^="mailto:"]){grid-column:1/-1}}
+@media (max-width:480px){.ctas>.btn{flex:1 1 100%}}
 
 /* ---------- status ---------- */
 .status-big{display:flex;align-items:center;gap:16px;padding:24px;border-radius:var(--r-l);border:1px solid var(--line);background:var(--panel)}
@@ -594,7 +601,7 @@ dialog .row{justify-content:flex-end;margin:24px 0 0}
 
 /* phone page */
 .phone-main{flex:1;max-width:480px;width:100%;margin:0 auto;padding:20px 20px 24px;display:flex;flex-direction:column;gap:20px}
-.merchant-top{display:flex;align-items:center;gap:8px;font:600 12px/1 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--night-mute);margin:0}
+.merchant-top{display:flex;align-items:center;gap:10px;min-height:44px;font:600 var(--t-base,16px)/1.2 var(--f-body);letter-spacing:-.01em;color:var(--night-fg);margin:0} /* the same logo + wordmark header as every other page (UI pass 23 Dec 2026) */
 .phone-page h2{color:var(--night-fg)}
 .match h2{font:600 12px/1.4 var(--f-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--night-mute);margin:0}
 .links404 a{display:inline-flex;align-items:center;min-height:44px}

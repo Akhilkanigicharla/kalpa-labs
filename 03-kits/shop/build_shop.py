@@ -70,7 +70,7 @@ p{margin:12px 0}
 ul.ticks{list-style:none;padding:0;margin:16px 0 0}
 ul.ticks li{display:flex;gap:12px;margin:12px 0;max-width:65ch}
 ul.ticks li .ic{color:var(--ok);margin-top:2px}
-ul.ticks.sm li{margin:8px 0;font-size:var(--t-sm,14px)}
+ul.ticks.sm li{margin:8px 0;font-size:var(--t-base,16px)}
 /* buttons: one filled primary per screen; everything else is a quiet link with a chevron */
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;padding:12px 20px;border-radius:var(--r-m);border:1px solid var(--accent);background:var(--accent);color:var(--accent-fg);font:700 var(--t-base,16px)/1.2 var(--f-body);text-decoration:none;margin-top:16px;white-space:nowrap;transition:background-color .15s cubic-bezier(.2,.8,.2,1),transform .15s cubic-bezier(.2,.8,.2,1)}
 @media (hover:hover){.btn:hover{background:color-mix(in srgb,var(--accent) 88%,var(--fg))}}

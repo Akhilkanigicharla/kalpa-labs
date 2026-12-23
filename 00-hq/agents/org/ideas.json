@@ -983,6 +983,22 @@
    "rice": 0.0,
    "id": "IDEA0061",
    "at": "2026-12-23T19:56:17Z"
+  },
+  {
+   "title": "Launch 'Reliability Audit' Service for API Clients",
+   "kind": "other",
+   "why": "The Technical Program Manager and Gatekeeper board show higher consistency (3.5 stars) compared to executive roles. Packaging this stability as a paid 'Reliability Audit' or 'SLA Monitoring' service for API clients can monetize the existing infrastructure. Clients pay for guaranteed uptime and quality checks, turning a process improvement into a revenue stream.",
+   "by": "exec-gatekeeper",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0062",
+   "at": "2026-12-23T20:30:28Z"
   }
  ]
 }

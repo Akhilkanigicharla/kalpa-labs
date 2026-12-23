@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-23T19:56:16Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-23T20:29:56Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -8,8 +8,8 @@ _Updated 2026-12-23T19:56:16Z. Stars from reviewer scores, real outcomes and Sir
 | 2 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 16 (16) | keep |
 | 3 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 16 (16) | keep |
 | 4 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 16 (16) | keep |
-| 5 | Brand designer (`design-brand`) | Design | ★★★★ 4.0 | 16 (16) | keep |
-| 6 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 15 (15) | keep |
+| 5 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 16 (16) | keep |
+| 6 | Brand designer (`design-brand`) | Design | ★★★★ 4.0 | 16 (16) | keep |
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 20 (19) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 20 (17) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 6 (6) | keep |
@@ -22,7 +22,7 @@ _Updated 2026-12-23T19:56:16Z. Stars from reviewer scores, real outcomes and Sir
 | 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★½ 3.5 | 54 (26) | keep |
 | 17 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 10 (6) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
-| 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 24 (11) | keep |
+| 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 24 (10) | keep |
 | 20 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 15 (6) | keep |
 | 21 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
 | 22 | FP&A analyst (`fin-fpa`) | Finance | ★★★½ 3.5 provisional | 7 (3) | keep |
@@ -32,7 +32,7 @@ _Updated 2026-12-23T19:56:16Z. Stars from reviewer scores, real outcomes and Sir
 | 26 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 27 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 7 (2) | keep |
 | 28 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 29 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 12 (2) | keep |
+| 29 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 13 (2) | keep |
 | 30 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 5 (1) | keep |
 | 31 | Fact checker (`content-fact-checker`) | Content | ★★★ 3.0 provisional | 5 (1) | keep |
 | 32 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 17 (2) | keep |

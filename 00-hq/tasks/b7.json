@@ -992,7 +992,7 @@
   "owner": "Oracle",
   "title": "Research desk: bull and bear points for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -1008,7 +1008,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b7-desk-news-20261224.md"
+  "output": "00-hq/knowledge/R-b7-desk-news-20261224.md",
+  "reviewed": "2026-12-23T20:27:58Z",
+  "review_note": "free editor (gemma-4-31b-it): External data from Yahoo Finance and dates are not marked UNVERIFIED as required.</thought>VERDICT: FIX",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-desk-technicals-20261224",

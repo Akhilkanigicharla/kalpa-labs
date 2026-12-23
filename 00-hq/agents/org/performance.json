@@ -1,5 +1,5 @@
 {
- "at": "2026-12-23T19:56:16Z",
+ "at": "2026-12-23T20:29:56Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -158,8 +158,8 @@
    "role": "rnd-gate",
    "dept": "rnd",
    "stars": 3.0,
-   "n": 12,
-   "rejected": 10
+   "n": 13,
+   "rejected": 11
   },
   {
    "agent": "Frontend engineer",
@@ -527,7 +527,7 @@
    "dept": "marketing",
    "stars": 3.5,
    "n": 24,
-   "rejected": 12
+   "rejected": 13
   },
   {
    "agent": "AI search (GEO) specialist",
@@ -630,7 +630,7 @@
    "role": "mkt-gate",
    "dept": "marketing",
    "stars": 4.5,
-   "n": 15,
+   "n": 16,
    "rejected": 0
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-23T19:56:16Z",
+ "updated": "2026-12-23T20:29:56Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1044,11 +1044,11 @@
   "rnd-gate": {
    "name": "R&D reviewer",
    "dept": "rnd",
-   "tasks": 12,
+   "tasks": 13,
    "good": 2,
    "stars": 3.0,
-   "score": 3.2,
-   "rank_score": 0.047,
+   "score": 3.19,
+   "rank_score": 0.0433,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1597,10 +1597,10 @@
    "name": "SEO specialist",
    "dept": "marketing",
    "tasks": 24,
-   "good": 11,
+   "good": 10,
    "stars": 3.5,
-   "score": 3.44,
-   "rank_score": 0.2789,
+   "score": 3.38,
+   "rank_score": 0.2447,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1752,11 +1752,11 @@
   "mkt-gate": {
    "name": "Marketing reviewer",
    "dept": "marketing",
-   "tasks": 15,
-   "good": 15,
+   "tasks": 16,
+   "good": 16,
    "stars": 4.5,
-   "score": 4.36,
-   "rank_score": 0.7961,
+   "score": 4.38,
+   "rank_score": 0.8064,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2129,7 +2129,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.6,
+ "company_mean": 0.599,
  "dept_mean": {
   "exec": 0.468,
   "product": 0.395,
@@ -2139,7 +2139,7 @@
   "security": 0.333,
   "design": 0.891,
   "content": 0.663,
-  "marketing": 0.601,
+  "marketing": 0.6,
   "sales": 0.717,
   "customer": 0.281,
   "finance": 0.562,

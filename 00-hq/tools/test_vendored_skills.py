@@ -1,5 +1,5 @@
 """Vendored design skills stay legal and credited (reel of 19 Dec 2026: unslop, logo-design, pixelfx;
-reel of 23 Dec 2026, A544: frontend-design, domain-modeling, grill-with-docs).
+reel of 23 Dec 2026, A546: frontend-design, domain-modeling, grill-with-docs).
 - logo-design ships without its 1,432 reference logos (other companies' trademarks, not MIT): none tracked by git.
 - every copied skill keeps its licence, a SOURCE.txt pin and a Kalpa rules file, and is listed in THIRD_PARTY.md.
 Run: python3 00-hq/tools/test_vendored_skills.py"""
@@ -52,7 +52,7 @@ def test_listed_in_third_party():
 
 
 def test_reel_skills_keep_kalpa_rules():
-    """A544: the new skills write into Kalpa's own docs and design system, never a second set."""
+    """A546: the new skills write into Kalpa's own docs and design system, never a second set."""
     fd = (SKILLS / "frontend-design/KALPA.md").read_text(encoding="utf-8")
     assert "No new palettes or fonts" in fd and "tokens.css" in fd
     dm = (SKILLS / "domain-modeling/KALPA.md").read_text(encoding="utf-8")

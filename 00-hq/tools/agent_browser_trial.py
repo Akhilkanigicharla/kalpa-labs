@@ -1,4 +1,4 @@
-"""A522 part 3 (from A520 and the 23 Dec reel, A544): is vercel-labs/agent-browser cheaper than Playwright for a
+"""A522 part 3 (from A520 and the 23 Dec reel, A546): is vercel-labs/agent-browser cheaper than Playwright for a
 390 px tap sweep? Serves 00-hq/site locally (nothing deployed, never logged in, CLAUDE.md rule 12), opens each page at
 390 x 844 in both tools and compares what an agent would have to read: agent-browser `snapshot -i` (its recommended
 mode) and `snapshot` (full tree) against Playwright's ARIA snapshot of the same page (what @playwright/mcp shows).

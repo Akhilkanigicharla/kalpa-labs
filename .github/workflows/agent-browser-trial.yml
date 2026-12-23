@@ -1,4 +1,4 @@
-# A522 part 3 / A544 (23 Dec 2026, AIwithchan's "top five skills" reel, #2 agent-browser): does vercel-labs/agent-browser
+# A522 part 3 / A546 (23 Dec 2026, AIwithchan's "top five skills" reel, #2 agent-browser): does vercel-labs/agent-browser
 # (Apache-2.0) need at least 30% fewer tokens than Playwright for a 390 px sweep of our own site? Local server only,
 # never logged in, nothing deployed (CLAUDE.md rules 2, 9, 12). Kept apart from quality.yml: a result here never blocks
 # the company-wide check. The numbers land in the run summary and in 00-hq/research/reel-five-skills-deep-2026-12-23.md.

@@ -1,4 +1,4 @@
-# Deeper pass: AIwithchan "top five Claude skills" reel (A544, 23 Dec 2026)
+# Deeper pass: AIwithchan "top five Claude skills" reel (A546, 23 Dec 2026)
 
 Akhil sent the same Facebook reel twice (08:01 and 11:22 IST) and asked to "go deeper". The first pass is
 `reel-five-skills-2026-12-23.md` (A541, PR 208: find-skills vendored). This pass read the reel again frame by frame,

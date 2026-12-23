@@ -837,7 +837,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-23T23:21:46Z",
+  "updated": "2026-12-23T23:52:07Z",
   "kind": "indic",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",

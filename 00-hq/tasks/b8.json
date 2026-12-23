@@ -51,10 +51,13 @@
   "created": "2026-12-08T08:55:00Z",
   "output": "00-hq/knowledge/K287.md",
   "min_items": 20,
-  "updated": "2026-12-23T04:51:45Z",
-  "tries": 1,
+  "updated": "2026-12-23T05:20:44Z",
+  "tries": 2,
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "kind": "indic",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "runner",
+  "vigil_notes": "FIX: incomplete, 0 of 20 required items. Write all 20, numbered 1 to 20."
  },
  {
   "id": "K288",

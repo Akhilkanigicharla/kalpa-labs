@@ -15,7 +15,7 @@ jobs:
   test:
     if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     defaults:
       run:
         working-directory: 04-extensions/chat-vault
@@ -34,6 +34,9 @@ jobs:
       - run: node tests/e2e/vault.e2e.mjs
       - run: node tests/e2e/page.e2e.mjs
         if: always()
+      - name: Every product-page claim, checked in real Chrome (5,000-chat history, all 7 sites)
+        if: always()
+        run: node tests/e2e/claims.e2e.mjs
       - name: Meaning-search model check (downloads the model on GitHub's machine)
         if: always()
         run: node tests/model-check.mjs
@@ -48,6 +51,7 @@ jobs:
         run: |
           mkdir -p cv && cd cv
           cp "$SRC"/*.png . 2>/dev/null || true
+          cp "$SRC"/../claims-report.json . 2>/dev/null || true
           printf '# SearchMyAIChats screenshots\n\nBuilt from commit %s.\n' "$REF" > README.md
           git init -q -b shots/chat-vault
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A

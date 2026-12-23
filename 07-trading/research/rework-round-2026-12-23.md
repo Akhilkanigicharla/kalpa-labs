@@ -35,6 +35,34 @@ Win rule (as A557): more profit than v1.9 2017 to Dec 2026 at double costs, wors
 blocks; skip/size rules also need at most 4 of 20 random twins (the same size changes on random trades) as good; layers
 must also pass A401. Reported: profit, worst drop, green days, last 12 months.
 
-## 3. Results
+## 3. Results (run 51305034076; 2017 to Dec 2026, double costs, $10K fixed)
 
-(filled in when the run finishes)
+Inside v1.9's trades: 44.6% reach +1R before their exit, and 65.6% of those come back to entry before the exit; 62.2%
+reach +0.5R. Only 39.6% of trades are 0.02 lot or more, so only those can close half.
+
+| Variant | Profit | Worst drop | Blocks better | Random twins as good | Green days | Last 12 months | Verdict |
+|---|---|---|---|---|---|---|---|
+| v1.9 | $9,498 | $2,987 | | | 38.5% | $3,384 (drop $1,633) | |
+| P1 half at +1R | $5,765 | $2,455 | 0 | | 39.7% | $3,431 | fails |
+| P2 half at +0.5R | $4,808 | $2,467 | 0 | | 38.9% | $3,408 | fails |
+| P3 break-even after +1R | $4,024 | $2,248 | 0 | | 35.4% | $1,715 | fails |
+| P4 half at +1R + break-even | $2,040 | $2,089 | 0 | | 40.0% | $1,750 | fails |
+| P5 add 0.5x at +1R | $13,196 | $3,449 | 2 | | 35.2% | $3,352 | fails (bigger drop) |
+| G2 forecast gate + 1.25x when sure | $12,554 | $3,021 | 3 | 0 of 20 | 38.6% | $4,605 (drop $1,268) | fails by $34 of drop |
+| **G3 desk rule** | **$10,775** | **$2,987** | **3** | **0 of 20** | 38.5% | $2,992 (drop $1,574) | **passes** |
+| G4 desk rule + 1.25x when sure | $13,220 | $3,376 | 3 | 0 of 20 | 38.5% | $4,709 (drop $1,186) | fails (bigger drop) |
+| v1.9 + Q15 (layer: 435 trades, -0.22 R) | $8,292 | $2,993 | 0 | | 38.6% | $3,386 | fails |
+| v1.9 + QH1 (layer: 539 trades, -0.15 R) | $8,456 | $3,084 | 0 | | 38.2% | $3,250 | fails |
+| W3 GLD flows | not run | | | | | | no free data file |
+
+What it means:
+- Taking quick profit inside v1.9's trades costs money every way it was tried: v1.9 earns from the minority of trades
+  that run far, and two out of three trades that touch +1R come back to entry, so a closed half or a break-even stop
+  cuts exactly the runners that pay for the losses. It lowers the worst drop but more than halves the profit.
+- The only rule that passes is G3, the advisory desk's first finding: skip trades the 24-hour forecast gives under 40%
+  for their direction and take half size from 40% to 45%. It adds $1,277 over ten years with the same worst drop and
+  is better in all three blocks (no random twin came close), but it made $392 less than v1.9 in the last 12 months.
+- More size when the forecast is sure (G2, G4) and adding on strength (P5) earn the most ($12,554 to $13,220) but each
+  has a bigger worst drop, so by the rule they fail. G2 misses by $34.
+- The GLD sponsor's pages list no data file a robot can download (the old file address now serves a PDF), so W3 stays
+  untested.

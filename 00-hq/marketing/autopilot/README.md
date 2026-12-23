@@ -37,14 +37,24 @@ GitHub Actions cron can run late or skip a slot, so a post can go out later than
 | Facebook Page | ✅ free | Page token does not expire. The Meta app must be switched to Live, or posts are seen only by app testers. |
 | Threads | ✅ free | Tester role on our app, 250 posts a day, 500 characters. Token 60 days, refreshed weekly. |
 | Bluesky | ✅ free | App password. 300 characters. Small Indian audience; cheap to keep. |
+| Mastodon | ✅ free (A529) | Token with write:statuses from the account's own Settings; no review. 500 characters on mastodon.social. |
+| Discord server | ✅ free (A529) | Webhook on the brand server's announcements channel; 2,000 characters; mentions off. |
 | YouTube Shorts (@KalpaLabs) | ✅ free, later | 100 uploads a day, public allowed for unverified projects since 2 Nov 2026 (Google's revision history and quota page, both read 13 Dec). Needs a video file: no automatic video slot yet. |
 | LinkedIn company page | ❌ for now | Community Management API approval needed (registered organisations only, weeks of review, may be refused). |
-| X | ❌ | No free tier: $0.015 per post, $0.20 with a link, card needed. |
+| X | ❌ | No free tier since Feb 2026: $0.015 per post, $0.20 with a link, prepaid credits and a card (re-checked 22 Dec 2026). |
+| TikTok | ❌ | Until TikTok's audit, posts stay private; the audit doesn't accept tools that post only to your own accounts. |
 | WhatsApp Channel | ❌ | No official API to post to a Channel. |
 | Google Business Profile | ❌ | Online-only businesses are not eligible. |
 | Pinterest | later | Pins stay private until a Standard-access review with a recorded demo. |
 | Reddit, Quora, ShareChat, Moj | ❌ | No posting API (Quora, ShareChat, Moj); Reddit needs approval and treats promotion bots as spam. |
 | Email newsletter | later | Brevo free (300 a day) rewrites a gmail.com sender to brevosend.com; needs our own domain's email first. |
+
+## One approved post, every channel (A529, 22 Dec 2026)
+Akhil's one tap (or "Approve all") sends the same post to every brand channel that has its key. Long channels (Telegram,
+Facebook, Instagram, Discord) get the whole post; short ones (Bluesky 300, Threads 500, Mastodon 500) get a cut made by
+`formats.py`: whole lines and whole sentences from the end are dropped, the hook and the link stay, no word is added, and the
+cut is shown on the approval card. A channel no clean cut fits is left out of that post. Why we didn't install Postiz or
+another open-source scheduler instead: `research/one-click-poster-2026-12-22.md`.
 
 ## Sales follow-up (website sign-ups)
 The sign-up form (`00-hq/site/index.html`) asks for a WhatsApp number and a consent tick ("Kalpa Labs may contact me on WhatsApp
@@ -58,7 +68,8 @@ Akhil as a card so nothing is lost, marked "can't send yet". Business-started Wh
 ```bash
 python3 00-hq/marketing/autopilot/autopilot.py status          # channels, product gate, queue counts
 python3 00-hq/marketing/autopilot/autopilot.py plan --offline  # drafts with a sample text, no model calls
-python3 00-hq/marketing/autopilot/test_autopilot.py            # 40 offline tests (also in BotBhai test-all.sh)
+python3 00-hq/marketing/autopilot/test_autopilot.py            # 61 offline tests (also in BotBhai test-all.sh)
+python3 00-hq/marketing/autopilot/test_formats.py              # per-channel cuts, 10 offline tests
 ```
 Workflow: `.github/workflows/promo-autopilot.yml` ("Marketing autopilot"; Run workflow → action `status`, `plan`, `cycle`, `refresh`).
 One-time setup that only Akhil can do: `SETUP.md`.

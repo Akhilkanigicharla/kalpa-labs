@@ -93,8 +93,7 @@ daily cap (`day_cap`, under its free quota, shared with the agents) and cools fo
 daily-limit 429). Every route ends on the local Qwen3-4B (no quota) once the A1 box exists, then plain rules.
 
 ## Files
-`brain.py` (service, standard library only) · `config.json` (allowlists, schedule, limits, model chain) · `kb_build.py` (knowledge base) · `knowledge/owner-rules.md` · `test_brain.py`
-(54 offline tests) · `serverless/` (Telegram Serverless front + 6 node tests) · `kalpa-brain.service` (systemd: own user, 150 MB cap, read-only system, token via `LoadCredential`) ·
+`brain.py` (service, standard library only) · `util.py` (time, redaction, HTTP) · `models.py` (model routes) · `knowledge.py` (knowledge base search) · `talk.py` (answers, knowledge download, plan check) · `config.json` (allowlists, schedule, limits, model chain) · `kb_build.py` (knowledge base) · `knowledge/owner-rules.md` · `test_brain.py` + `test_models.py` + `test_knowledge.py` (54 offline tests; `python3 test_brain.py` runs all) · `testkit.py` (fakes) · `serverless/` (Telegram Serverless front + 6 node tests) · `kalpa-brain.service` (systemd: own user, 150 MB cap, read-only system, token via `LoadCredential`) ·
 `install.sh` · `local_model.sh` · workflows `.github/workflows/brain.yml` and `brain-kb.yml`.
 
 ## Switch it on (Akhil)

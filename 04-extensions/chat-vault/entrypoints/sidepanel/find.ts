@@ -31,7 +31,7 @@ export function findSection(open: (path: string) => void, total: () => string): 
 
   const pick = (n: number) => {
     picked = n;
-    list.querySelectorAll<HTMLElement>("[role=option]").forEach((o, k) => o.setAttribute("aria-selected", String(k === n)));
+    list.querySelectorAll<HTMLElement>("[role=option]").forEach((o, k) => { o.setAttribute("aria-selected", String(k === n)); });
     const o = n >= 0 ? list.querySelectorAll<HTMLElement>("[role=option]")[n] : undefined;
     if (o) { q.setAttribute("aria-activedescendant", o.id); o.scrollIntoView({ block: "nearest" }); } else q.removeAttribute("aria-activedescendant");
   };

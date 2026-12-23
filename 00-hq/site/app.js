@@ -527,7 +527,7 @@ requestAnimationFrame(function windLayer(){
  function size(){W=innerWidth;H=innerHeight;dpr=Math.min(W<700?1.5:2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);ZSTALE=true;} /* perf: 1.5x pixels on phones (leaves look the same, a third less to paint) */
  size(); addEventListener('resize',size);
  let COLS=[]; function cols(){const cs=getComputedStyle(document.documentElement);COLS=['--tl1','--tl2','--tl3','--tl4','--tl5','--gold'].map(v=>cs.getPropertyValue(v).trim()||'#5E9E4C');}
- cols(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',cols);
+ cols(); matchMedia('(prefers-color-scheme: dark) and (max-width: 0px)').addEventListener('change',cols);
  const small=W<700, KEEP=0; /* pro pass 18 Dec 2026: no leaves drifting on their own; they only answer a touch */ const L=[]; /* perf: fewer leaves stay in the air (was 12 on phones, 22 on desktop) */
  function leaf(x,y,vx,vy,keep){L.push({x,y,vx,vy,r:Math.random()*6.28,vr:(Math.random()-.5)*4,f:Math.random()*6.28,fs:2+Math.random()*4,s:(small?.8:1)*(7+Math.random()*7),c:COLS[(Math.random()*(Math.random()<.12?6:5))|0],keep,ph:Math.random()*6.28});}
  // the opening gust: leaves sweep in from the left and the top

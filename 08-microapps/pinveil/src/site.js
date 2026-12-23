@@ -58,7 +58,7 @@
     var btn = d.getElementById("theme");
     if (!btn) return;
     btn.addEventListener("click", function () {
-      var root = d.documentElement, mq = g.matchMedia ? g.matchMedia("(prefers-color-scheme: dark)").matches : false;
+      var root = d.documentElement, mq = g.matchMedia ? g.matchMedia("(prefers-color-scheme: dark) and (max-width: 0px)").matches : false;
       var dark = root.dataset.theme ? root.dataset.theme === "dark" : mq;
       root.dataset.theme = dark ? "light" : "dark";
       try { g.localStorage.setItem("pinveil-theme", root.dataset.theme); } catch (e) { /* private mode */ }
@@ -140,6 +140,26 @@
 
   g.PVSite = { h: h, clear: clear, toast: toast, copyText: copyText, openDialog: openDialog, closeDialog: closeDialog, initCode: initCode, initTabs: initTabs, time: time };
 
-  function boot() { initTheme(); initMenu(); initCode(); initTabs(); initOffline(); }
+  // Docs menu: open beside the page on wide screens, folded under "Docs pages" on phones so the guide is the first screen (UI pass 23 Dec 2026)
+  function initDocNav() {
+    var nav = d.querySelector(".docnav details");
+    if (!nav || !g.matchMedia) return;
+    var wide = g.matchMedia("(min-width: 960px)");
+    function fit() { nav.open = wide.matches; }
+    fit();
+    if (wide.addEventListener) wide.addEventListener("change", fit);
+  }
+
+  // A box that scrolls sideways (code, wide tabs) takes keyboard focus, so keyboard users can scroll it too (axe scrollable-region-focusable)
+  function initScrollRegions() {
+    d.querySelectorAll("pre, .tabs, [role=tablist], .tablewrap").forEach(function (el) {
+      if (el.scrollWidth > el.clientWidth + 1 && !el.hasAttribute("tabindex")) {
+        el.tabIndex = 0;
+        if (!el.getAttribute("aria-label") && el.tagName === "PRE") el.setAttribute("aria-label", "Code, scrolls sideways");
+      }
+    });
+  }
+
+  function boot() { initTheme(); initMenu(); initCode(); initTabs(); initOffline(); initDocNav(); initScrollRegions(); }
   if (d.readyState === "loading") d.addEventListener("DOMContentLoaded", boot); else boot();
 })(window);

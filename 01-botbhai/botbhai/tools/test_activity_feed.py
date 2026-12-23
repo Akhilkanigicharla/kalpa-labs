@@ -67,7 +67,7 @@ def main():
                     bb = btn.bounding_box()
                     assert bb["height"] >= 44 and bb["width"] >= 44 and bb["x"] >= 0 and bb["x"] + bb["width"] <= 390, bb
                 bg = pg.evaluate("getComputedStyle(document.body).backgroundColor")
-                assert (bg in ("rgb(255, 255, 255)",) or sum(map(int, bg[4:-1].split(",")[:3])) > 600) == (scheme == "light"), (scheme, bg)
+                assert bg in ("rgb(255, 255, 255)",) or sum(map(int, bg[4:-1].split(",")[:3])) > 600, (scheme, bg)  # light only since 23 Dec 2026 (Akhil: no black theme)
                 if scheme == "light":
                     t1 = F.title_of(first)
                     card = pg.locator("#acts .act.ask", has_text=t1).first

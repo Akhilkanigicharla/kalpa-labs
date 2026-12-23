@@ -8,7 +8,7 @@
   "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/agents/runner.py": {
-  "lines": 800,
+  "lines": 752,
   "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/agents/test_runner.py": {
@@ -20,11 +20,11 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/brain/brain.py": {
-  "lines": 1151,
+  "lines": 1051,
   "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/brain/test_brain.py": {
-  "lines": 497,
+  "lines": 465,
   "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/launch/check.py": {

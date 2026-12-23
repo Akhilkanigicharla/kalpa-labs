@@ -21,11 +21,13 @@ def config(folder=HERE):
     d1 = t["d1_databases"][0]
     return {"name": t["name"], "main": t["main"], "date": t["compatibility_date"], "crons": t["triggers"]["crons"],
             "vars": t.get("vars", {}), "d1": {"binding": d1["binding"], "id": d1["database_id"]},
+            "ai": (t.get("ai") or {}).get("binding"),
             "modules": sorted(p.name for p in folder.glob("*.js"))}
 
 
 def metadata(cfg, env):
     b = [{"type": "d1", "name": cfg["d1"]["binding"], "id": cfg["d1"]["id"]}]
+    b += [{"type": "ai", "name": cfg["ai"]}] if cfg.get("ai") else []
     b += [{"type": "plain_text", "name": k, "text": str(v)} for k, v in cfg["vars"].items()]
     b += [{"type": "secret_text", "name": k, "text": env[k]} for k in SECRETS if env.get(k)]
     return {"main_module": cfg["main"], "compatibility_date": cfg["date"], "bindings": b}
@@ -61,6 +63,18 @@ def show(step, status, d):
     return bool(d.get("success"))
 
 
+def account_subdomain(acc, tok, call, wanted):
+    """The account's workers.dev subdomain; makes `wanted` when the account has none yet."""
+    st, d = call("GET", f"/accounts/{acc}/workers/subdomain", tok)
+    sub = (d.get("result") or {}).get("subdomain") if d.get("success") else None
+    if sub:
+        return sub
+    if not re.fullmatch(r"[a-z0-9-]{3,40}", wanted):
+        return None
+    st, d = call("PUT", f"/accounts/{acc}/workers/subdomain", tok, json.dumps({"subdomain": wanted}).encode())
+    return wanted if show(f"workers.dev subdomain {wanted} created", st, d) else None
+
+
 def main(argv, env=os.environ, call=call, out=None):
     cfg = config()
     print(f"worker {cfg['name']}: modules {', '.join(cfg['modules'])}; crons {', '.join(cfg['crons'])}; "
@@ -79,18 +93,18 @@ def main(argv, env=os.environ, call=call, out=None):
         if not show("d1 schema", *call("POST", f"/accounts/{acc}/d1/database/{cfg['d1']['id']}/query", tok, json.dumps({"sql": s}).encode())):
             return 1
     base = f"/accounts/{acc}/workers/scripts/{cfg['name']}"
+    # Cloudflare refuses cron triggers until the account has a workers.dev subdomain (error 10063, first deploy 23 Dec
+    # 2026), so make sure one exists first. Free; the name comes from wrangler.toml [vars] SUBDOMAIN (default kalpalabs).
+    sub = account_subdomain(acc, tok, call, cfg["vars"].get("SUBDOMAIN", "kalpalabs"))
+    if not sub:
+        print("No workers.dev subdomain and Cloudflare would not make one: open Workers & Pages once in the Cloudflare "
+              "dashboard, then run this workflow again.")
+        return 1
     body, ctype = multipart(cfg, env)
     if not show("upload", *call("PUT", base, tok, body, ctype)):
         return 1
     if not show("cron triggers", *call("PUT", base + "/schedules", tok, json.dumps([{"cron": c} for c in cfg["crons"]]).encode())):
         return 1
-    st, d = call("GET", f"/accounts/{acc}/workers/subdomain", tok)
-    sub = (d.get("result") or {}).get("subdomain") if d.get("success") else None
-    if not sub:
-        show("account workers.dev subdomain", st, d)
-        print("No workers.dev subdomain on the account: the watch runs, but the box cannot send beats until one exists "
-              "(Cloudflare dashboard, Workers & Pages, the subdomain line).")
-        return 0
     if not show("workers.dev address on", *call("POST", base + "/subdomain", tok, json.dumps({"enabled": True, "previews_enabled": False}).encode())):
         return 1
     url = f"https://{cfg['name']}.{sub}.workers.dev"

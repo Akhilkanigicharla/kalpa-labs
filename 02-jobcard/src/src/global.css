@@ -104,7 +104,7 @@
 }
 
 /* Dark mode colors */
-@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) and (max-width: 0px) {
   @theme {
     --color-background: #0a0a0a;
     --color-foreground: #fafafa;

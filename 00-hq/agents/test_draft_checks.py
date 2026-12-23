@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Checks for draft_checks.py. Every probe is tried on one known-bad line and one clean line (the rule in DeepSeek
+Harness's dsh-trim-cot-leakage skill). Run: python3 00-hq/agents/test_draft_checks.py"""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import draft_checks as d
+import facts_check
+
+fails = 0
+def check(name, cond):
+    global fails
+    print(("ok   " if cond else "FAIL ") + name); fails += 0 if cond else 1
+
+BAD_CLEAN = [  # (label, known-bad line from a real or typical draft, clean line that must pass)
+    ("thinking tags", "<think>the post needs a hook</think>", "Think about your next booking."),
+    ("talks as an AI", "As an AI, I cannot promise results.", "Our AI replies in Telugu and English."),
+    ("talks about the prompt", "Wait, the prompt says the product card is data.", "The salon owner asks for a price list."),
+    ("thinking out loud", "Wait, looking at the Rules section again.", "Wait times drop when bookings are online."),
+    ("thinking out loud", "Let me draft:", "Let me know if you need help setting it up."),
+    ("chat filler", "Sure! Here's the revised draft:", "Here is your booking link for Friday."),
+    ("our prompt's labels", "No prices included as per COMPANY FACTS.", "No prices yet: the pilot is free for 14 days."),
+    ("our prompt's labels", "**Vigil Compliance Check:**", "Vigilant staff keep the gym safe."),
+]
+for label, bad, clean in BAD_CLEAN:
+    hits = d.leaks(bad, "mkt_copy")
+    check(f"{label}: catches {bad[:30]!r}", any(label in h for h in hits))
+    check(f"{label}: passes {clean[:30]!r}", d.leaks(clean, "mkt_copy") == [])
+
+check("internal notes may cite COMPANY FACTS", d.leaks("Source: COMPANY FACTS (nothing on sale).", "reasoning") == [])
+check("internal notes may say what the task asks", d.leaks("The task asks for 8 points; rules cap lists at 5.", "review") == [])
+check("thinking out loud is caught in internal notes too", d.leaks("Okay, so first I will list the risks.", "reasoning") != [])
+check("code is never checked for leaks", d.leaks("print('>>> Vigil')", "code") == [])
+check("fenced blocks are skipped", d.leaks("Post:\n```\nLet me draft: sample\n```\nDone.", "mkt_copy") == [])
+check("a 'don't write' example is not a leak", d.leaks("Don't write 'As an AI' in posts.", "mkt_copy") == [])
+
+claim = "All backups stay in your own Drive, we never see them."
+check("trust claim without proof is flagged", d.claims(claim, "") != [])
+check("trust claim backed by the repo files passes", d.claims(claim, "README: we never see them, backups stay local.") == [])
+check("trust claim marked UNVERIFIED passes", d.claims("UNVERIFIED: end-to-end encrypted", "") == [])
+check("partner claim is flagged", d.claims("Kalpa is an official partner of the store.", "") != [])
+check("plain privacy promise without absolutes passes", d.claims("Your CV goes to your own Drive.", "") == [])
+check("trust claims only for customer-facing kinds", d.check(claim, "", "reasoning") == [] and d.check(claim, "", "mkt_copy") != [])
+check("at most 4 issues, one per kind of problem", len(d.check("Let me draft:\nLet me check:\n" + "COMPANY FACTS\n" * 9, "", "copy")) == 2)
+
+lint = facts_check.check("Sure! Here's the revised draft:\nBook a free 14-day pilot.", "", kind="mkt_copy")
+check("facts_check runs the new checks", any("chat filler" in i for i in lint))
+check("facts_check leaves clean copy alone", facts_check.check("Book a free 14-day pilot.", "", kind="mkt_copy") == [])
+sys.exit(1 if fails else 0)

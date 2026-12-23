@@ -2,7 +2,7 @@
 # The brain's second home on Cloudflare's free Workers plan: heartbeat + off-box state copy + a Telegram note to Akhil when
 # the brain goes quiet. Code and notes: 00-hq/brain-watch/. No Claude, no paid service.
 # Pull requests: offline tests. Merge to main / Run workflow: deploys the Worker, then installs the 5-minute heartbeat timer
-# on the brain's box (BRAIN_HOST, else N8N_ORACLE_HOST; never the gold-bot server) and checks one beat arrives.
+# on the brain's box (host input, else BRAIN_HOST, else N8N_ORACLE_HOST; never the gold-bot server) and checks one beat arrives.
 name: brain-watch
 on:
   pull_request:
@@ -11,6 +11,8 @@ on:
     branches: [main]
     paths: ["00-hq/brain-watch/**", ".github/workflows/brain-watch.yml"]
   workflow_dispatch:
+    inputs:
+      host: { description: "Brain server IP (empty = variable BRAIN_HOST, else N8N_ORACLE_HOST)", default: "" }
 permissions: { contents: read }
 concurrency:
   group: brain-watch-${{ github.event_name }}
@@ -33,7 +35,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      HOST: ${{ vars.BRAIN_HOST || vars.N8N_ORACLE_HOST }}
+      HOST: ${{ inputs.host || vars.BRAIN_HOST || vars.N8N_ORACLE_HOST }}
       GOLD: ${{ vars.ORACLE_HOST }}
       U: ${{ vars.ORACLE_USER || 'ubuntu' }}
     steps:
@@ -52,6 +54,9 @@ jobs:
       - name: Worker answers
         if: steps.cf.outputs.url != ''
         run: curl -fsS --max-time 20 "${{ steps.cf.outputs.url }}/health"
+      - name: No brain server named
+        if: steps.cf.outputs.url != '' && env.HOST == ''
+        run: 'echo "::warning::No brain server set (BRAIN_HOST and N8N_ORACLE_HOST are empty). Run this workflow with the host input to install the heartbeat."'
       - name: Heartbeat timer on the brain's box
         if: steps.cf.outputs.url != '' && env.HOST != ''
         env:
@@ -75,8 +80,22 @@ jobs:
             sudo systemctl daemon-reload && sudo systemctl enable --now kalpa-brain-beat.timer
             sudo systemctl start kalpa-brain-beat.service; systemctl is-active kalpa-brain-beat.timer
             sudo journalctl -u kalpa-brain-beat.service -n 1 --no-pager -o cat'
+          # Backup model: the brain's "local" slot points at this Worker (Workers AI), unless a real local model
+          # (llama.cpp on 127.0.0.1, the Ampere A1) already holds it. brain.yml keeps KL_LOCAL_* lines on redeploys.
+          printf 'KL_LOCAL_URL=%s\nKL_LOCAL_KEY=%s\n' "$URL" "$BEAT_KEY" | ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "
+            f=/etc/kalpa/brain.env; [ -f \$f ] || { echo no brain.env, brain not installed here; exit 0; }
+            if grep -q \"^KL_LOCAL_URL=http://127.0.0.1\" \$f; then echo local model present, slot left alone; cat >/dev/null; exit 0; fi
+            umask 077; t=\$(mktemp); grep -v -E \"^KL_LOCAL_(URL|KEY)=\" \$f > \$t; cat >> \$t
+            if cmp -s \$t \$f; then rm -f \$t; echo backup model slot unchanged; else install -m 600 \$t \$f; rm -f \$t
+              systemctl try-restart kalpa-brain.service; echo backup model slot set, brain restarted; fi"'
       - name: One beat arrived
         if: steps.cf.outputs.url != '' && env.HOST != ''
         run: |
           curl -fsS --max-time 20 -H "Authorization: Bearer $BEAT_KEY" "${{ steps.cf.outputs.url }}/status" \
             | python3 -c "import json,sys,time; d=json.load(sys.stdin); h=d['hosts']; print([(x['host'], x['service'], int(time.time())-x['ts']) for x in h]); sys.exit(0 if h and d['now']-h[0]['ts']<600 else 1)"
+      - name: Backup model answers (Workers AI through the Worker)
+        if: steps.cf.outputs.url != ''
+        run: |
+          curl -fsS --max-time 90 -H "Authorization: Bearer $BEAT_KEY" -H 'content-type: application/json' \
+            -d '{"model":"local","max_tokens":20,"messages":[{"role":"user","content":"Reply with the word OK"}]}' \
+            "${{ steps.cf.outputs.url }}/v1/chat/completions" | python3 -c "import json,sys; d=json.load(sys.stdin); print(d['model'], repr(d['choices'][0]['message']['content'][:40]))"

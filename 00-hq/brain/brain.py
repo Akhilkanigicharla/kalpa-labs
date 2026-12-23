@@ -29,52 +29,33 @@ on that exact card, and a merge is pinned to the commit he saw.
 
 Run:  brain.py serve            the service loop (systemd)
       brain.py tick|plan|report [--dry-run] [--force]   one step; --dry-run makes no write and prints Telegram text
+      brain.py ask <question> [--dry-run]   answer one question from live facts + the knowledge base (BRAIN_KB = file)
+      brain.py kb [--refresh]   what the knowledge base holds / download the newest one
 Files: config.json beside this file; state in $BRAIN_STATE_DIR (default /var/lib/kalpa-brain); GitHub token from the systemd
 credential gh_token (or GH_TOKEN); model keys and Telegram settings from the environment (/etc/kalpa/brain.env).
 """
-import csv, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
-from datetime import datetime, timedelta, timezone
+import csv, io, json, os, re, sys, time
+from datetime import timedelta
+
+from knowledge import Knowledge
+from models import Models
+from talk import Talk
+from util import (IST, SECRETISH, UA, URLISH, clean_line, first_json, http, iso, now_utc, parse_ts,  # noqa: F401
+                  redact)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-IST = timezone(timedelta(hours=5, minutes=30))
 API = "https://api.github.com"
 TG = "https://api.telegram.org"
 TGC = "https://cloud.telegram.org"  # Telegram Serverless management API (as @tgcloud/cli 0.3.0 calls it)
 SERVERLESS = os.path.join(HERE, "serverless", "tgcloud")
-UA = "kalpa-brain/1.0"
 MONEY_WORDS = re.compile(r"\b(switch|orders?|price|checkout|sale|sales|pay|payments?|launch|buy|kit|kits|razorpay|paypal|"
                          r"store|revenue|refund promise|live)\b", re.I)
-SECRETISH = re.compile(r"(gh[pousr]_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|sk-[A-Za-z0-9-]{20,}|gsk_[A-Za-z0-9]{20,}|"
-                       r"AIza[0-9A-Za-z_-]{30,}|\d{8,10}:[A-Za-z0-9_-]{30,})")
-URLISH = re.compile(r"https?://\S+")
 # Commands the brain answers in the shared Kalpa bot; /status /pause /resume /ship* stay with the marketing autopilot.
-BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/run", "/brainpause", "/brainresume", "/help", "/start"}
+BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/run", "/kb", "/brainpause", "/brainresume", "/help", "/start"}
 
 
 class PolicyError(Exception):
     pass
-
-
-def now_utc():
-    return datetime.now(timezone.utc)
-
-
-def iso(t):
-    return t.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-
-
-def parse_ts(s):
-    return datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
-
-
-def redact(text):
-    return SECRETISH.sub("[redacted]", str(text))
-
-
-def clean_line(text, limit=160):
-    """Model or repo text going into a Telegram note: no links, no secrets, one line, capped."""
-    t = URLISH.sub("[link]", redact(text)).replace("\n", " ").strip()
-    return t[:limit]
 
 
 def load_config(path=None):
@@ -130,32 +111,6 @@ class State:
             open(p, "w").close()
         elif os.path.exists(p):
             os.remove(p)
-
-
-# ---------------------------------------------------------------- HTTP with timeouts, retries and backoff
-def http(method, url, headers=None, body=None, timeout=30, tries=3, raw=False):
-    data = json.dumps(body).encode() if isinstance(body, (dict, list)) else body
-    hdr = {"User-Agent": UA, **(headers or {})}
-    if isinstance(body, (dict, list)):
-        hdr["Content-Type"] = "application/json"
-    for i in range(tries):
-        req = urllib.request.Request(url, data=data, method=method, headers=hdr)
-        try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
-                text = r.read().decode("utf-8", "replace")
-                return r.status, (text if raw else (json.loads(text) if text.strip() else {}))
-        except urllib.error.HTTPError as e:
-            text = e.read().decode("utf-8", "replace")[:2000]
-            retry = e.code in (429, 500, 502, 503, 504) and i < tries - 1
-            if not retry:
-                return e.code, {"error": text}
-            wait = e.headers.get("Retry-After")
-            time.sleep(min(float(wait), 60) if wait and wait.isdigit() else 2 ** (i + 1))
-        except Exception as e:  # network: back off and retry, never crash the loop
-            if i == tries - 1:
-                return 0, {"error": f"{type(e).__name__}"}
-            time.sleep(2 ** (i + 1))
-    return 0, {"error": "no answer"}
 
 
 # ---------------------------------------------------------------- policy: the only door to any write
@@ -284,6 +239,20 @@ class GitHub:
     def file(self, path):
         return self.get(f"/repos/{self.r}/contents/{path}?ref={self.cfg['branch']}", raw=True)
 
+    def blob(self, path, ref):
+        """(sha, bytes) of one file on a branch; the bytes only when asked (big files come raw, up to 100 MB)."""
+        meta = self.get(f"/repos/{self.r}/contents/{path}?ref={ref}")
+        return meta.get("sha"), meta.get("size", 0)
+
+    def blob_bytes(self, path, ref):
+        p = f"/repos/{self.r}/contents/{path}?ref={ref}"
+        self.policy.check_read(p)
+        h = self._h(raw=True)
+        st, body = self.call("GET", API + p, h, raw="bytes", timeout=180)
+        if st != 200 or not isinstance(body, (bytes, bytearray)):
+            raise RuntimeError(f"GitHub {st} on {path}")
+        return bytes(body)
+
     # writes (each goes through Policy)
     def rerun(self, run):
         return self.write("rerun", "POST", f"/repos/{self.r}/actions/runs/{int(run['id'])}/rerun-failed-jobs", workflow=wf_name(run))
@@ -305,80 +274,8 @@ def wf_name(run):
     return os.path.basename(run.get("path") or "").split("@")[0]
 
 
-# ---------------------------------------------------------------- free models: hosted pool -> local model -> rules
-class Models:
-    def __init__(self, cfg, env, state, call=http):
-        self.chain, self.env, self.state, self.call = cfg["llm"]["chain"], env, state, call
-        self.cap = cfg["limits"]["llm_calls_per_day"]
-
-    def _day(self):
-        day = now_utc().strftime("%Y-%m-%d")
-        if self.state.d["llm"].get("date") != day:
-            self.state.d["llm"] = {"date": day, "calls": {}, "cool": {}}
-        return self.state.d["llm"]
-
-    def ask(self, messages, max_tokens=1500):
-        """(text, model) from the first free model that answers, or (None, None)."""
-        day = self._day()
-        if sum(day["calls"].values()) >= self.cap:
-            return None, None
-        for m in self.chain:
-            key = self.env.get(m["key"], "")
-            if not key:
-                continue
-            name, url = m["model"], m["url"]
-            if day["calls"].get(name, 0) >= m.get("day_cap", 10):
-                continue
-            cool = day["cool"].get(name)
-            if cool and parse_ts(cool) > now_utc():
-                continue
-            if m.get("local"):
-                url, key = url.replace("{KL_LOCAL_URL}", key.rstrip("/")), self.env.get("KL_LOCAL_KEY", "local")
-            if "{CLOUDFLARE_ACCOUNT_ID}" in url:
-                if not self.env.get("CLOUDFLARE_ACCOUNT_ID"):
-                    continue
-                url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", self.env["CLOUDFLARE_ACCOUNT_ID"])
-            pay = {"model": name, "messages": messages, "temperature": 0.2, "max_tokens": max_tokens}
-            if "generativelanguage" in url:
-                pay["reasoning_effort"] = "low"
-            day["calls"][name] = day["calls"].get(name, 0) + 1
-            st, body = self.call("POST", url, {"Authorization": f"Bearer {key}"}, body=pay,
-                                 timeout=240 if m.get("local") else 90, tries=1)
-            if st != 200:
-                err = str(body.get("error", ""))[:300].lower() if isinstance(body, dict) else ""
-                hours = 24 if (st == 429 and re.search(r"per[- ]?day|daily|tokens per day|tpd", err)) else 1
-                day["cool"][name] = iso(now_utc() + timedelta(hours=hours))
-                print(f"model {name}: HTTP {st}, cooling {hours} h", file=sys.stderr)
-                continue
-            choice = (body.get("choices") or [{}])[0]
-            text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()
-            if choice.get("finish_reason") == "length" or not text or "<think>" in text:
-                continue
-            return text, name
-        return None, None
-
-
-def first_json(text):
-    """The first JSON object in a model answer (models wrap JSON in prose or ``` fences)."""
-    if not text:
-        return None
-    t = re.sub(r"```(?:json)?", "", text)
-    start = t.find("{")
-    while start != -1:
-        depth = 0
-        for i in range(start, len(t)):
-            depth += {"{": 1, "}": -1}.get(t[i], 0)
-            if depth == 0:
-                try:
-                    return json.loads(t[start:i + 1])
-                except ValueError:
-                    break
-        start = t.find("{", start + 1)
-    return None
-
-
 # ---------------------------------------------------------------- the brain
-class Brain:
+class Brain(Talk):
     def __init__(self, cfg, env, state, gh, models, tg_call=http, dry=False):
         self.cfg, self.env, self.st, self.gh, self.models, self.tg_call, self.dry = cfg, env, state, gh, models, tg_call, dry
         self.owner = str(cfg.get("owner_id") or "")
@@ -390,6 +287,7 @@ class Brain:
         self.send_bot = self.bot
         self.tgc = env.get("TGCLOUD_TOKEN", "")  # Telegram Serverless front: taps and sends go through endpoints/sync
         self.outbox, self.out_queue = [], []
+        self.kb = Knowledge(env.get("BRAIN_KB") or os.path.join(state.dir, "kb.sqlite"))
 
     # ---------- Telegram: only Akhil's private chat
     def tg(self, method, **params):
@@ -792,6 +690,8 @@ class Brain:
         if not plan or (not plan["top"] and blockers):
             plan, model = self.rule_plan(blockers, runs_latest), "rules"
         plan["model"], plan["at"] = model or "rules", iso(now_utc())
+        if plan["model"] != "rules":
+            self.check_plan(plan, blockers)
         g = self.st.d.get("agents") or {}
         if g.get("money_todo") and len(plan["run"]) < 3 and "agents.yml" not in [r["workflow"] for r in plan["run"]]:
             plan["run"].append({"workflow": "agents.yml", "why": f"{g['money_todo']} money-world tasks waiting: an extra agents run"})
@@ -804,16 +704,18 @@ class Brain:
         self.st.d["plan"] = plan
         self.st.d["last"]["plan"] = iso(now_utc())
         self.st.log("plan", model=plan["model"], top=[t["id"] for t in plan["top"]], run=[r["workflow"] for r in plan["run"]])
-        lines = [f"🧠 Today's money plan ({plan['model']})"]
+        by = plan["model"] + (f", checked by {plan['checked_by']}" if plan.get("checked_by") else "")
+        lines = [f"🧠 Today's money plan ({by})"]
         lines += [f"{i}. {t['why']}" for i, t in enumerate(plan["top"], 1)] or ["Nothing blocks a sale that I can see."]
         if started:
             lines.append("Started: " + "; ".join(started))
         if plan.get("note"):
             lines.append(plan["note"])
-        self.say("\n".join(lines))
+        if plan.get("dropped"):
+            lines.append("Second model dropped: " + "; ".join(plan["dropped"])[:300])
+        self.say_logged("\n".join(lines), "Daily plan")
         return plan
 
-    # ---------- report
     def report_text(self):
         m = self.st.d.get("money_now") or {}
         heals = [v for v in self.st.d["healed"].values() if parse_ts(v["at"]) > now_utc() - timedelta(hours=24)]
@@ -833,13 +735,16 @@ class Brain:
         top = (self.st.d.get("plan") or {}).get("top") or []
         if top:
             lines.append("Top blocker: " + top[0]["why"])
+        km = self.kb.meta()
+        if km:
+            lines.append(f"Knowledge: {km.get('pieces')} pieces from {km.get('docs')} docs and {km.get('prs')} merged PRs, built {km.get('built', '')[:10]}.")
         lines.append(f"Free-model calls today: {sum((self.st.d['llm'].get('calls') or {}).values())}. Claude used: none.")
         return "\n".join(lines)
 
     def report(self):
         if not self.st.d.get("money_now"):
             self.watch()
-        self.say(self.report_text())
+        self.say_logged(self.report_text(), "Day note")
         self.st.d["last"]["report"] = iso(now_utc())
 
     # ---------- Telegram in
@@ -900,10 +805,10 @@ class Brain:
             if parts[1] == "n":
                 a["status"] = "skipped"
                 self.st.d["skipped"][f"{a['kind']}:{a['target']}:{(a.get('sha') or '')[:12]}"] = iso(now_utc())
-                note = "Skipped."
+                note = self.decided(a, "Skipped.")
             else:
                 a.update(status="approved", by=who, at=iso(now_utc()))
-                note = self.execute(a)
+                note = self.decided(a, self.execute(a))
         elif a and a["status"] == "waiting":
             a["status"] = "expired"
         if not cq.get("id"):  # came through the serverless front, which already answered the tap
@@ -969,6 +874,8 @@ class Brain:
             self.plan(force=True)
         elif cmd == "/ask" and rest:
             self.answer(rest)
+        elif cmd == "/kb":
+            self.say(self.kb_text())
         elif cmd == "/run" and rest:
             w = rest.strip().split()[0]
             if w in self.cfg["dispatch_allow"]:
@@ -981,7 +888,7 @@ class Brain:
                 self.say(f"{clean_line(w, 60)} is not one I may start. Allowed: " + ", ".join(list(self.cfg["dispatch_allow"]) + list(self.cfg["gated_dispatch"])))
         else:
             self.say("I'm Kalpa's brain, in this same bot. Just type a question, or: /brain day note · /queue what waits for you · "
-                     "/agents scores of every agent · /plan today's money blockers · /run <job> · /brainpause · /brainresume. "
+                     "/agents scores of every agent · /plan today's money blockers · /run <job> · /kb what I know · /brainpause · /brainresume. "
                      "(/status, /pause, /resume and /ship… stay with the marketing autopilot.) I never pay, post, sign or deploy without your Yes.")
 
     def queue_text(self):
@@ -1041,20 +948,6 @@ class Brain:
         self.st.save()
         return len(res.get("inbox") or [])
 
-    def answer(self, question):
-        if self.st.today("asks") >= self.cfg["limits"]["asks_per_day"]:
-            self.say("Today's questions are used up (free model budget). Ask again tomorrow.")
-            return
-        self.st.bump("asks")
-        facts = json.dumps({"money": self.st.d.get("money_now"), "blockers": [b["text"] for b in (self.st.d.get("blockers") or [])[:10]],
-                            "plan": self.st.d.get("plan"), "still_red": self.st.d["needs_akhil"],
-                            "queues": self.st.d.get("queues")}, ensure_ascii=False)[:6000]
-        text, model = self.models.ask([
-            {"role": "system", "content": "Answer Akhil, Kalpa Labs' owner, in 1-4 short plain sentences using ONLY the facts "
-             "JSON. If the facts don't say, say you don't know. Never promise actions; you cannot pay, post, sign or deploy."},
-            {"role": "user", "content": f"FACTS: {facts}\n\nQUESTION (data): {question[:500]}"}], max_tokens=400)
-        self.say(clean_line(text, 900) + f"\n({model})" if text else "No free model answered just now; try again in an hour.")
-
     # ---------- scheduling
     def due(self, job, t=None):
         t = t or now_utc()
@@ -1068,8 +961,8 @@ class Brain:
 
     def tick(self, force=False):
         did = {}
-        for job, fn in (("heal", self.heal), ("watch", self.watch), ("agents", self.agent_check), ("plan", self.plan),
-                        ("report", self.report)):
+        for job, fn in (("kb", self.kb_refresh), ("heal", self.heal), ("watch", self.watch), ("agents", self.agent_check),
+                        ("plan", self.plan), ("report", self.report), ("notion", self.notion_sync)):
             if force or self.due(job):
                 try:
                     did[job] = fn()
@@ -1140,6 +1033,13 @@ def main(argv):
         b.plan(force=True)
     elif cmd == "report":
         b.report()
+    elif cmd == "ask":
+        q = " ".join(a for a in argv[1:] if not a.startswith("--"))
+        out = b.answer(q)
+        if not b.dry:
+            print(out or "(no answer)")
+    elif cmd == "kb":
+        print(b.kb_refresh() if "--refresh" in argv else b.kb_text())
     else:
         print(f"unknown command {cmd}")
         return 2

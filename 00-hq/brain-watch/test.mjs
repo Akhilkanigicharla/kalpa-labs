@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { handleFetch, runCheck, decide, authorized, parseBeat, MAX_STATE } from "./lib.js";
+import { handleFetch, runCheck, decide, authorized, parseBeat, MAX_STATE, answerText, AI_MODELS } from "./lib.js";
 
 function fakeD1() {
   const s = new DatabaseSync(":memory:");
@@ -91,6 +91,32 @@ await t("check: old beats pruned to the newest 2016", async () => {
   await runCheck(e, 2030 * 1000, tg);
   assert.equal(e.DB.raw.prepare("SELECT COUNT(*) AS n FROM beats").get().n, 2016);
 });
+const chatBody = JSON.stringify({ model: "local", max_tokens: 99999, messages: [{ role: "system", content: "s" }, { role: "user", content: "plan" }, { role: "tool", content: "x" }] });
+await t("chat: no key = 404", async () => {
+  const r = await handleFetch(req("/v1/chat/completions", { method: "POST", key: "", body: chatBody }), { ...env(), AI: {} }); assert.equal(r.status, 404); });
+await t("chat: first model answers in OpenAI shape, inputs cleaned and capped", async () => {
+  const calls = [];
+  const AI = { run: async (m, inp) => { calls.push([m, inp]); return { response: "<think>hm</think>{\"top\":[1]}" }; } };
+  const r = await handleFetch(req("/v1/chat/completions", { method: "POST", body: chatBody }), { ...env(), AI });
+  const j = await r.json();
+  assert.equal(j.choices[0].message.content, '{"top":[1]}'); assert.equal(j.choices[0].finish_reason, "stop");
+  assert.equal(calls.length, 1); assert.equal(calls[0][0], AI_MODELS[0]);
+  assert.equal(calls[0][1].max_tokens, 2048); assert.deepEqual(calls[0][1].messages.map((m) => m.role), ["system", "user"]); });
+await t("chat: falls to the next model on error or empty", async () => {
+  const seen = []; const AI = { run: async (m) => { seen.push(m); if (seen.length === 1) throw new Error("4006 neurons"); return { choices: [{ message: { content: "ok" } }] }; } };
+  const r = await handleFetch(req("/v1/chat/completions", { method: "POST", body: chatBody }), { ...env(), AI });
+  assert.equal((await r.json()).choices[0].message.content, "ok"); assert.deepEqual(seen, AI_MODELS); });
+await t("chat: every model fails = 503 with an OpenAI error body", async () => {
+  const AI = { run: async () => ({ response: "" }) };
+  const r = await handleFetch(req("/v1/chat/completions", { method: "POST", body: chatBody }), { ...env(), AI });
+  assert.equal(r.status, 503); assert.match((await r.json()).error.message, /no Workers AI/); });
+await t("chat: bad json 400, no binding 503, too big 413", async () => {
+  let r = await handleFetch(req("/v1/chat/completions", { method: "POST", body: "{" }), { ...env(), AI: { run: async () => ({}) } }); assert.equal(r.status, 400);
+  r = await handleFetch(req("/v1/chat/completions", { method: "POST", body: chatBody }), env()); assert.equal(r.status, 503);
+  r = await handleFetch(req("/v1/chat/completions", { method: "POST", body: "x".repeat(70000) }), { ...env(), AI: {} }); assert.equal(r.status, 413); });
+await t("answerText reads the three shapes", () => {
+  assert.equal(answerText({ response: "a" }), "a"); assert.equal(answerText({ choices: [{ message: { content: "b" } }] }), "b");
+  assert.equal(answerText({ output_text: "c" }), "c"); assert.equal(answerText(null), ""); });
 await t("worker.js has only a default export", () => {
   const src = readFileSync(new URL("./worker.js", import.meta.url), "utf8");
   assert.equal((src.match(/^export /gm) || []).length, 1); assert.match(src, /^export default/m); });

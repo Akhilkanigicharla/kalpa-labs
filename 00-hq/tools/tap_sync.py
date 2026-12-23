@@ -39,6 +39,7 @@ COPIES = [
 PAGES = {
     "00-hq/site/index.html": "/", "00-hq/site/404.html": "/", "00-hq/site/privacy.html": "/",
     "00-hq/site/terms.html": "/", "00-hq/site/refunds.html": "/", "00-hq/site/shipping.html": "/", "00-hq/site/cookies.html": "/",
+    "00-hq/site/guides/restore-closed-chrome-tabs/index.html": "/",  # SEO guide, 23 Dec 2026
     "02-jobcard/apps/photo-studio/index.html": None, "02-jobcard/apps/photo-studio/404.html": None,
     "02-jobcard/apps/jyotish/index.html": None, "02-jobcard/apps/jyotish/404.html": None,
     "02-jobcard/apps/bhasha-kids/index.html": None, "02-jobcard/apps/bhasha-kids/404.html": None,

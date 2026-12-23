@@ -1,107 +1,107 @@
 {
- "date": "2026-12-21",
- "ranked_on": "2026-12-22",
+ "date": "2026-12-22",
+ "ranked_on": "2026-12-23",
  "relevance": "char-3gram gate + multilingual-e5-small rank",
  "topics": [
   {
-   "topic": "Staff Selection Commission",
-   "wiki": "en.wikipedia",
-   "views": 6298,
-   "source": "syllabus watch",
-   "growth_z": 2.998,
-   "relevance": 1.0,
-   "pillar": "exam-prep",
-   "score": 0.9293
-  },
-  {
-   "topic": "National Payments Corporation of India",
-   "wiki": "en.wikipedia",
-   "views": 33271,
-   "source": "top list",
-   "growth_z": 2.398,
-   "relevance": 0.89,
-   "pillar": "exam-prep",
-   "score": 0.8053
-  },
-  {
    "topic": "Supreme Court of India",
    "wiki": "en.wikipedia",
-   "views": 568,
+   "views": 714,
    "source": "syllabus watch",
-   "growth_z": 1.981,
+   "growth_z": 3.67,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.934
+  },
+  {
+   "topic": "Union Public Service Commission",
+   "wiki": "en.wikipedia",
+   "views": 2213,
+   "source": "syllabus watch",
+   "growth_z": 4.471,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.934
+  },
+  {
+   "topic": "Staff Selection Commission",
+   "wiki": "en.wikipedia",
+   "views": 4515,
+   "source": "syllabus watch",
+   "growth_z": 1.948,
    "relevance": 1.0,
    "pillar": "exam-prep",
    "score": 0.7937
   },
   {
-   "topic": "Union Public Service Commission",
+   "topic": "Universe of The Legend of Zelda",
    "wiki": "en.wikipedia",
-   "views": 1375,
+   "views": 30263,
+   "source": "top list",
+   "growth_z": 2.409,
+   "relevance": 0.823,
+   "pillar": "exam-prep",
+   "score": 0.7844
+  },
+  {
+   "topic": "National Payments Corporation of India",
+   "wiki": "en.wikipedia",
+   "views": 37903,
+   "source": "top list",
+   "growth_z": 1.771,
+   "relevance": 0.89,
+   "pillar": "exam-prep",
+   "score": 0.7261
+  },
+  {
+   "topic": "Artificial intelligence",
+   "wiki": "en.wikipedia",
+   "views": 19124,
+   "source": "top list",
+   "growth_z": 2.251,
+   "relevance": 1.0,
+   "pillar": "tech-tools",
+   "score": 0.7001
+  },
+  {
+   "topic": "Union budget of India",
+   "wiki": "en.wikipedia",
+   "views": 77,
    "source": "syllabus watch",
-   "growth_z": 1.696,
+   "growth_z": 1.22,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.7557
+   "score": 0.6967
   },
   {
-   "topic": "International Convention on the Elimination of All Forms of Racial Discrimination",
-   "wiki": "en.wikipedia",
-   "views": 19040,
-   "source": "top list",
-   "growth_z": 2.205,
-   "relevance": 0.815,
-   "pillar": "exam-prep",
-   "score": 0.7496
-  },
-  {
-   "topic": "Google",
-   "wiki": "en.wikipedia",
-   "views": 19199,
-   "source": "top list",
-   "growth_z": 2.208,
-   "relevance": 0.925,
-   "pillar": "tech-tools",
-   "score": 0.6644
-  },
-  {
-   "topic": "मनोवैज्ञानिक परीक्षण",
-   "wiki": "hi.wikipedia",
-   "views": 671,
-   "source": "top list",
-   "growth_z": 1.048,
-   "relevance": 0.907,
-   "pillar": "exam-prep",
-   "score": 0.6321
-  },
-  {
-   "topic": "आद्य-इतिहास",
-   "wiki": "hi.wikipedia",
-   "views": 164,
-   "source": "top list",
-   "growth_z": 0.562,
-   "relevance": 0.916,
-   "pillar": "exam-prep",
-   "score": 0.5709
-  },
-  {
-   "topic": "పవిత్ర గౌడ",
+   "topic": "తెలంగాణ పబ్లిక్ సర్వీస్ కమీషన్",
    "wiki": "te.wikipedia",
-   "views": 30,
+   "views": 37,
    "source": "top list",
-   "growth_z": -0.017,
-   "relevance": 0.846,
+   "growth_z": 0.113,
+   "relevance": 0.857,
    "pillar": "exam-prep",
-   "score": 0.4657
+   "score": 0.4919
   },
   {
-   "topic": "ఆంధ్రప్రదేశ్ శాసనసభ నియోజకవర్గాల జాబితా",
-   "wiki": "te.wikipedia",
-   "views": 39,
+   "topic": "भूगोल",
+   "wiki": "hi.wikipedia",
+   "views": 175,
    "source": "top list",
-   "growth_z": -0.246,
-   "relevance": 0.87,
+   "growth_z": -0.804,
+   "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.4448
+   "score": 0.4268
+  },
+  {
+   "topic": "भारत का संविधान",
+   "wiki": "hi.wikipedia",
+   "views": 751,
+   "source": "top list",
+   "growth_z": -0.697,
+   "relevance": 0.945,
+   "pillar": "exam-prep",
+   "score": 0.4191
   }
  ],
  "exams": [
@@ -109,40 +109,40 @@
    "exam": "GATE 2027 CS",
    "event": "City allotment notification",
    "date": "2027-01-04",
-   "days": 13,
-   "nearness": 0.648,
+   "days": 12,
+   "nearness": 0.67,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   },
   {
    "exam": "UPSC CSE 2027",
    "event": "Notification: CSE 2027",
    "date": "2027-01-13",
-   "days": 22,
-   "nearness": 0.48,
+   "days": 21,
+   "nearness": 0.497,
    "source": "https://www.upsc.gov.in/examinations/exam-calendar"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS1 forenoon, CS2 afternoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-06",
-   "days": 46,
-   "nearness": 0.216,
+   "days": 45,
+   "nearness": 0.223,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS3 forenoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-07",
-   "days": 47,
-   "nearness": 0.209,
+   "days": 46,
+   "nearness": 0.216,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Result",
    "date": "2027-03-19",
-   "days": 87,
-   "nearness": 0.055,
+   "days": 86,
+   "nearness": 0.057,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   }
  ],

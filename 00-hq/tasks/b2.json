@@ -570,5 +570,34 @@
   "reviewed": "2026-12-22T22:00:16Z",
   "review_note": "free editor accepted (qwen/qwen3.8-27b): The draft correctly identifies the unverified entries based on the provided data, strictly adheres to the rule against guessing numbers by marking them as UNVERIFIED, and presents the information in the requested table format.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b2-20261223-2",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Sutra",
+  "playbook": "marketing-growth-hacker",
+  "title": "SEO page draft for Kalpa Photo Studio – one checked‑photo rule",
+  "details": "Create a short SEO‑focused page section (≈150 words) that explains a single “checked‑photo rule” for users (e.g., “All uploaded photos must be under 5 MB, in JPEG or PNG format, and have a minimum resolution of 1080 × 720 px”). Include the rule, why it matters for quality, and a bullet‑point benefit. Ensure the copy contains the target keyword “Kalpa Photo Studio photo upload guidelines”. Check against the product specs in the referenced files for consistency. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "02-jobcard/README.md",
+   "02-jobcard/PLAN.md",
+   "08-microapps/README.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-23T04:50:48Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/CEO-b2-20261223-2.md"
  }
 ]

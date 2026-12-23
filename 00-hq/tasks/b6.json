@@ -661,7 +661,7 @@
   "created": "2026-12-23T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-23T01:51:37Z",
+  "updated": "2026-12-23T02:21:35Z",
   "kind": "indic",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",

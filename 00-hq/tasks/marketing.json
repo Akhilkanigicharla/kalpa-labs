@@ -6629,8 +6629,8 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-23T19:25:07Z",
-  "last_error": "no model answered",
+  "updated": "2026-12-23T19:52:41Z",
+  "last_error": "vigil unavailable",
   "judge_misses": 0
  },
  {
@@ -6657,7 +6657,7 @@
    "00-hq/knowledge/M-b8-pinveil-launch-telugu-r3.md",
    "00-hq/knowledge/M-b8-pinveil-launch-hindi-r3.md"
   ],
-  "updated": "2026-12-23T17:25:49Z",
+  "updated": "2026-12-23T19:54:59Z",
   "last_error": "no model answered",
   "judge_misses": 0
  }

@@ -3,7 +3,7 @@ import * as db from "../../lib/db";
 import { openChat } from "../../lib/lock";
 import { openKeys } from "./locks";
 import type { Chat, Folder } from "../../lib/model";
-import { proState } from "../../lib/pro";
+import { PAYMENTS_ON, proState } from "../../lib/pro";
 import { VaultIndex } from "../../lib/search";
 import { getSettings, type Settings, setSettings } from "../../lib/settings";
 
@@ -12,7 +12,10 @@ export let index = new VaultIndex();
 export let chats: Chat[] = [];
 export let folders: Folder[] = [];
 export let ready = false;
-export const isPro = () => proState(settings?.pro).pro;
+/** Every feature is unlocked while payments are off (early access). With payments on, a confirmed pass unlocks them. */
+export const isPro = () => !PAYMENTS_ON || proState(settings?.pro).pro;
+/** True while nothing can be bought: no Pro walls, no price page in the side bar. */
+export const allFree = !PAYMENTS_ON;
 
 const after: Array<() => void> = [];
 /** Called after every reload (the side bar redraws its folders). */

@@ -6,7 +6,7 @@ import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "../../assets/ui.css";
 import * as db from "../../lib/db";
-import { needsCheck, recheck } from "../../lib/pro";
+import { needsCheck, PAYMENTS_ON, recheck } from "../../lib/pro";
 import { getSettings } from "../../lib/settings";
 import { chats, loadSettings, onReload, ready, reload, setRender, settings, updateSettings, useSettings } from "./state";
 import { applyTheme } from "./theme";
@@ -52,8 +52,9 @@ async function render() {
   main.replaceChildren();
   const views: Record<string, () => void | Promise<void>> = {
     welcome: viewWelcome, search: viewSearch, chats: () => viewChats(arg), chat: () => viewChat(arg), starred: viewStarred,
-    snippets: viewSnippets, prompts: viewPrompts, import: viewImport, settings: viewSettings, pro: viewPro,
+    snippets: viewSnippets, prompts: viewPrompts, import: viewImport, settings: viewSettings,
   };
+  if (PAYMENTS_ON) views.pro = viewPro;   // while everything is free there is no price page (an old #pro link lands on Search)
   for (const [k, fn] of Object.entries(routes)) views[k] ??= () => fn(arg);
   await (views[name] ?? viewSearch)();
   if (name !== "search") main.focus({ preventScroll: true });
@@ -93,7 +94,8 @@ browser.storage.onChanged.addListener((_c, area) => { if (area === "local") void
 
 // feature links in the side bar (before Settings) and feature blocks under the folders
 const settingsLink = document.querySelector('[data-nav="settings"]');
-for (const n of nav) settingsLink?.before(h("a", { href: `#${n.id}`, "data-nav": n.id, class: n.pro ? "has-pro" : undefined }, icon(n.icon), h("span", {}, n.label)));
+for (const n of nav) settingsLink?.before(h("a", { href: `#${n.id}`, "data-nav": n.id }, icon(n.icon), h("span", {}, n.label)));
+if (PAYMENTS_ON) settingsLink?.after(h("a", { href: "#pro", "data-nav": "pro", class: "pro-link" }, icon('<path d="m3 8 5 4 4-7 4 7 5-4-2 11H5z"/>'), h("span", {}, "Passes")));
 // phone: the bottom bar keeps four places and a More button that opens the rest as a sheet
 const side = document.querySelector<HTMLElement>(".side");
 const more = h("button", { type: "button", class: "more-btn", "aria-expanded": "false", "aria-label": "More places" }, icon('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'), h("span", {}, "More"));
@@ -102,7 +104,7 @@ more.addEventListener("click", () => { const open = !side?.classList.contains("o
 window.addEventListener("hashchange", closeMore);
 side?.addEventListener("click", (e) => { if ((e.target as Element | null)?.closest("a")) closeMore(); });   // also when the place tapped is the one already open
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMore(); });
-document.querySelector('[data-nav="pro"]')?.after(more);
+(document.querySelector('[data-nav="pro"]') ?? settingsLink)?.after(more);
 const sideExtra = h("div", { class: "side-extra", id: "sideExtra" });
 document.getElementById("folders")?.after(sideExtra);
 onReload(renderFolders);

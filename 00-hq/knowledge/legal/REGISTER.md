@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b5-post-20261222 · Legal check of R-b5-post-20261222 (b5): Telugu Deals: one channel post template for today'
+_2026-12-23T02:21:09Z · `00-hq/knowledge/L-R-b5-post-20261222.md`_
+- 1. P0 · L7 · "🔗 **లింక్:** {calc_link} ( *opens soon* — **early‑access list** కి చేరండి 👉 {early_access_link} )" · Rule: Urgency claim must be true and include a specific date or timeframe · Fix: Replace with “🔗 **లింక్:** {calc_link} (*opens on 30 Dec 2026* — **early‑access list** కి చేరండి 👉 {earl
+
 ### L-R-b1-post-20261222 · Legal check of R-b1-post-20261222 (b1): One social post draft for BotBhai (gyms, salons or
 _2026-12-23T00:52:44Z · `00-hq/knowledge/L-R-b1-post-20261222.md`_
 - 1. P0 · L7 · "Pilot opens soon" · Rule: Urgency claims must be true and dated · Fix: Replace with "Pilot opens [add verified date]" or mark UNVERIFIED
@@ -169,8 +173,3 @@ _2026-12-17T14:48:25Z · `00-hq/knowledge/L-R-b5-post-20261213.md`_
 - 6. P1 · L27 · "Join this list to hear about new tools and deals first." · Rule: Marketing and WhatsApp opt-in must be separate · Fix: Change to "Join for email updates on new tools. WhatsApp opt-in separate."
 - 7. P0 · L7 · "deals" in early-access context implies future paid offerings with undated launch · Rule: Urgency or "opens soon" claims must be true and dated · Fix: Replace "deals" with "tools" or add specific launch date
 - Lawyer read: NEEDS LAWYER - SIP Goal Calculator as financial education tool may require SEBI compliance review beyond L19-L21 scope | none needed for these findings
-
-### L-R-b4-outreach-20261213 · Legal check of R-b4-outreach-20261213 (b4): Outreach drafts for Tab Lifeboat (first-10-cus
-_2026-12-13T15:22:22Z · `00-hq/knowledge/L-R-b4-outreach-20261213.md`_
-- 1. P0 · L7 · "First‑10 early‑list" · Rule: Artificial scarcity or urgency claims must be true and dated. · Fix: "Early-list"
-- 2. P0 · L11 · "Tab Lifeboat (Kalpa Labs)" · Rule: Promotional posts on public forums must clearly disclose commercial intent or material connection. · Fix: "#ad Tab Lifeboat (Kalpa Labs)"

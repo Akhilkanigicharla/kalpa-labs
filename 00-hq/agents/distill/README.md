@@ -27,3 +27,10 @@ The three daily desk jobs (`desk-news`, `desk-fundamentals`, `desk-technicals`) 
 the free editor dropped the figures job for a "tested base rate" section it was not asked for, and the accepted news draft
 called "below a falling 200-day average" a bull point and missed that two sources give different results dates.
 Those are the failures this case teaches away.
+
+## Runs
+- 23 Dec 2026, run 51334210341 (`results/desk-2026-12-23.json`): no before/after. The free daily quotas were already used
+  (Groq gpt-oss-120b and qwen3.8-27b at the runner's daily cap, Gemini 429, Cloudflare 401, SambaNova 402), so 3 of 18 trials
+  got a draft and no judge answered. The code checks still caught one thing: Gemma 4 31B put its private reasoning
+  (`<thought>…`) into 2 trend drafts. A run that gets no judgement now ends with exit 3 and writes no skill to `out/`.
+  Next: run again after the quotas reset (Actions → Agent skill distill, branch of PR 238).

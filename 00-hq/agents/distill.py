@@ -217,6 +217,8 @@ def main(argv):
     hist = [iteration(case, None, env, trials, "baseline (live, no playbook)")]
     best, skill, stale = None, skill0, 0
     for n in range(1, max_iter + 1):
+        if not hist[-1]["judged"]:  # 23 Dec run 1: every free judge was at its daily cap, so nothing could be compared
+            break
         it = iteration(case, skill, env, trials, f"skill v{n}")
         hist.append(it)
         if best is None or (it["score"] or 0) > (best["score"] or 0):
@@ -231,19 +233,22 @@ def main(argv):
         print(f"teacher added {len(added)} line(s), refused {len(refused)}", flush=True)
         if not added:
             break
-    base = hist[0]
+    base, best = hist[0], best or hist[-1]
+    blind = not base["judged"] or not best["judged"]
     summary = {"case": name, "trials_per_job": trials, "iterations": len(hist) - 1,
                **{f"{k}_{p}": it[k] for p, it in (("before", base), ("after", best)) for k in ("score", "match", "close_or_better", "checks_pass", "vigil_pass")},
-               "best": best["label"], "trials": best["trials"]}
+               "best": best["label"], "trials": best["trials"],
+               **({"note": "no free judge answered (daily free quotas used up): no before/after; run again after they reset"} if blind else {})}
     at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     os.makedirs(os.path.join(DIR, "results"), exist_ok=True)
     os.makedirs(os.path.join(DIR, "out"), exist_ok=True)
     with open(os.path.join(DIR, "results", f"{name}-{at[:10]}.json"), "w", encoding="utf-8") as fh:
         json.dump({"at": at, "summary": summary, "iterations": hist}, fh, ensure_ascii=False, indent=1)
-    with open(os.path.join(DIR, "out", case["playbook"] + ".md"), "w", encoding="utf-8") as fh:
-        fh.write(best["skill"])
+    if not blind:
+        with open(os.path.join(DIR, "out", case["playbook"] + ".md"), "w", encoding="utf-8") as fh:
+            fh.write(best["skill"])
     print("SUMMARY " + json.dumps(summary))
-    return 0
+    return 3 if blind else 0
 
 
 if __name__ == "__main__":

@@ -1,16 +1,13 @@
 # A571: skill distillation (00-hq/agents/distill.py; loop from sybil-solutions/skill-distill, MIT, Akhil's reel 23 Dec 2026).
 # A free open model learns a recurring job from a teacher's reference answer: baseline vs skill versions, 3 trials each,
 # judged by free models of other families. Free keys only; nothing is posted, no queue or live skill is changed.
-# Results are written back to the branch the run started on (distill/results + distill/out), never to main.
+# The first run (23 Dec) ran on the PR branch by a push trigger, removed after it. Results are written back to the branch the run started on (distill/results + distill/out), never to main.
 name: Agent skill distill
 on:
   workflow_dispatch:
     inputs:
       case: { description: "case folder under 00-hq/agents/distill/cases", default: desk }
       max_iter: { description: "skill versions to try after the baseline", default: "3" }
-  push:
-    branches: ["research/reel-skill-distill-2026-12-23"]
-    paths: ["00-hq/agents/distill.py", "00-hq/agents/distill/cases/**", "00-hq/agents/sops/desk-analyst.md", ".github/workflows/agent-distill.yml"]
 permissions:
   contents: write
 concurrency: { group: agent-distill, cancel-in-progress: false }
@@ -44,5 +41,4 @@ jobs:
           git add 00-hq/agents/distill/results 00-hq/agents/distill/out 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "agents: A571 distill results (workflow run ${GITHUB_RUN_ID})"
-          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done
-          exit 1
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0; sleep 5; done; exit 1

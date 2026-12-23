@@ -99,6 +99,27 @@ def test_judge_uses_other_families_and_keeps_the_stricter_verdict():
     assert "qwen/qwen3.8-27b" not in calls and j["verdict"] == "MISS" and j["score"] == 7.0
 
 
+def test_a_run_with_no_judge_answer_reports_blind_and_writes_no_skill():
+    import shutil, tempfile
+    tmp = tempfile.mkdtemp()
+    shutil.copytree(os.path.join(D.DIR, "cases"), os.path.join(tmp, "cases"))
+    calls = []
+
+    def blind(case, skill, env, trials, label):
+        calls.append(label)
+        return {"label": label, "skill": skill, "rows": [], "judged": 0, "trials": 9, "score": None, "match": 0,
+                "close_or_better": 0, "checks_pass": 0, "vigil_pass": 0}
+    old_it, old_dir, old_load = D.iteration, D.DIR, R.load_usage
+    D.iteration, D.DIR, R.load_usage = blind, tmp, lambda w: None
+    try:
+        rc = D.main(["--case", "desk"])
+    finally:
+        D.iteration, D.DIR, R.load_usage = old_it, old_dir, old_load
+    assert rc == 3 and calls == ["baseline (live, no playbook)"]
+    assert not os.path.exists(os.path.join(tmp, "out", "desk-analyst.md"))
+    shutil.rmtree(tmp)
+
+
 if __name__ == "__main__":
     tests = [v for k, v in list(globals().items()) if k.startswith("test_")]
     for t in tests:

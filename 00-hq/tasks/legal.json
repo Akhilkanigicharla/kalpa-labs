@@ -1493,7 +1493,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-23T00:00:00Z",
   "source_task": "R-b1-post-20261222",
   "updated": "2026-12-23T00:52:44Z",
@@ -1506,7 +1506,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/L-R-b1-post-20261222.md"
+  "output": "00-hq/knowledge/L-R-b1-post-20261222.md",
+  "reviewed": "2026-12-23T00:56:01Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b5-post-20261222",

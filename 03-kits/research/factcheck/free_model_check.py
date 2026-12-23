@@ -107,10 +107,17 @@ def main():
             if not os.environ.get(key):
                 print(f"{name}: no key, skipped"); continue
             res = []
+            misses = 0  # consecutive batches with no answer: free daily quota is spent, so stop instead of
+            # retrying for two hours until the job times out and uploads nothing (23 Dec run, cancelled at 120 min)
             for i in range(0, len(claims), a.batch):
                 part = [{k: c[k] for k in ("id", "en", "te", "ctx") if c.get(k)} for c in claims[i:i + a.batch]]
+                if misses >= 3:
+                    res += [{"id": c["id"], "verdict": "NO_ANSWER", "model": None} for c in part]
+                    print(f"{name} {f.stem} {i}-{i + len(part)}: skipped, quota spent")
+                    continue
                 model, text, web = fn(PROMPT.format(today=TODAY, claims=json.dumps(part, ensure_ascii=False, indent=1)), os.environ[key])
                 got = parse(text)
+                misses = 0 if got else misses + 1
                 if got is None:
                     res += [{"id": c["id"], "verdict": "NO_ANSWER", "model": model} for c in part]
                 else:

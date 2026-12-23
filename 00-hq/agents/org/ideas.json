@@ -675,6 +675,22 @@
    "rice": 0.0,
    "id": "IDEA0042",
    "at": "2026-12-23T14:37:15Z"
+  },
+  {
+   "title": "Launch 'Reliability Audit' API for Internal Ops",
+   "kind": "api",
+   "why": "Current results show inconsistent performance (3.0-3.5 stars) across key roles. By building a small internal API that logs task outcomes and flags roles with <3.5 stars or 0 good tasks (like the Owner registry keeper), Kalpa can systematically identify and fix bottlenecks. This turns internal data into a reliable feedback loop, making the operation more professional and reliable, which is a prerequisite for scaling external sales.",
+   "by": "exec-gatekeeper",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0043",
+   "at": "2026-12-23T15:03:42Z"
   }
  ]
 }

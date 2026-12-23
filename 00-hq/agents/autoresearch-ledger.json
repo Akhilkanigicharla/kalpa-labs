@@ -1936,6 +1936,119 @@
     ]
    },
    "started": "2026-12-23T14:37:13Z"
+  },
+  {
+   "id": "AR026",
+   "agent": "Sutra",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mark all unverified claims, dates, and superlatives not explicitly found in the repo files as UNVERIFIED, and never leak internal prompt labels or refuse valid tasks."
+   },
+   "baseline": {
+    "rate": 0.3,
+    "n": 10,
+    "passes": 3
+   },
+   "snapshot": {
+    "R-b1-seo-20261222": [
+     0,
+     false
+    ],
+    "R-b2-seo-photo-20261211": [
+     0,
+     false
+    ],
+    "R-b2-seo-photo-20261218": [
+     2,
+     false
+    ],
+    "R-b2-seo-photo-20261222": [
+     0,
+     false
+    ],
+    "CEO-b2-20261223-2": [
+     1,
+     true
+    ],
+    "R-b3-seo-20261217": [
+     3,
+     false
+    ],
+    "R-b3-seo-20261221": [
+     0,
+     true
+    ],
+    "R-b4-seo-20261223": [
+     0,
+     true
+    ],
+    "R-b5-seo-20261211": [
+     0,
+     false
+    ],
+    "R-b5-seo-20261218": [
+     2,
+     false
+    ],
+    "CEO-b5-20261219-1": [
+     0,
+     false
+    ],
+    "CEO-b5-20261220-1": [
+     1,
+     true
+    ],
+    "R-b6-seo-20261223": [
+     3,
+     false
+    ],
+    "R-b8-seo-20261217": [
+     2,
+     false
+    ],
+    "M-b3-tracker-2026w51-seo": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-seo-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-seo-r3": [
+     0,
+     true
+    ],
+    "M-b8-map-story-launch-seo": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-seo": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-seo-r2": [
+     3,
+     false
+    ],
+    "M-b8-map-story-launch-seo-r2": [
+     0,
+     true
+    ],
+    "M-b3-tracker-2026w51-seo-r4": [
+     2,
+     true
+    ],
+    "M-b8-map-story-launch-seo-r3": [
+     0,
+     true
+    ],
+    "M-b8-pinveil-launch-seo-r3": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-23T15:03:40Z"
   }
  ],
  "log": [
@@ -2194,6 +2307,15 @@
    "agent": "Kavi",
    "line": "Always write every single required item in numbered lists, matching the exact requested total count without omission.",
    "baseline_rate": 0.4,
+   "baseline_n": 10
+  },
+  {
+   "at": "2026-12-23T15:03:40Z",
+   "event": "started",
+   "id": "AR026",
+   "agent": "Sutra",
+   "line": "Mark all unverified claims, dates, and superlatives not explicitly found in the repo files as UNVERIFIED, and never leak internal prompt labels or refuse valid tasks.",
+   "baseline_rate": 0.3,
    "baseline_n": 10
   }
  ],

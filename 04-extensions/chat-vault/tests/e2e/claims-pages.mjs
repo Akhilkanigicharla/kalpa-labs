@@ -1,6 +1,6 @@
 // Stand-in pages for claims.e2e.mjs: one chat per AI site, shaped like that site's markup in Dec 2026 (lib/sites.ts),
 // and a 5,000-chat ChatGPT export to time search on a big history.
-const html = (title, body) =>
+export const html = (title, body) =>
 	`<!doctype html><html><head><title>${title}</title></head><body><main>${body}</main></body></html>`;
 
 // One stand-in chat per site, each with a word found nowhere else, so the vault search can prove it was saved.

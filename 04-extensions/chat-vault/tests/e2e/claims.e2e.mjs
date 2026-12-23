@@ -5,7 +5,7 @@
 // Prints one line per claim and writes design/claims-report.json. Run after `npm run build`: node tests/e2e/claims.e2e.mjs
 import fs from "node:fs";
 import path from "node:path";
-import { BIG, bigExport, SITES } from "./claims-pages.mjs";
+import { BIG, bigExport, html, SITES } from "./claims-pages.mjs";
 import { launch, openVault, report, saveIn, timeTitle } from "./harness.mjs";
 
 const { check, finish } = report("claims-report.json", "CLAIMS");

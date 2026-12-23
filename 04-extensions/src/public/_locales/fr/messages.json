@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat – Sauvegarde onglets et groupes"
+  "message": "Tab Lifeboat – Sauvegarde auto des onglets"
  },
  "extDesc": {
-  "message": "Sauvegarde auto des onglets et groupes toutes les 5 min. Restauration en un clic. Partage par lien ou QR. Sans compte."
+  "message": "Onglets perdus après un plantage ? Tab Lifeboat sauvegarde fenêtres et groupes toutes les 5 minutes et les restaure en un clic."
  }
 }

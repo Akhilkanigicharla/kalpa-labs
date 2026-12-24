@@ -2724,7 +2724,7 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-24T05:24:22Z",
+  "updated": "2026-12-24T05:54:32Z",
   "last_error": "no model answered",
   "judge_misses": 0
  }

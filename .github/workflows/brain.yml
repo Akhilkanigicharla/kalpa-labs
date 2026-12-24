@@ -254,7 +254,7 @@ jobs:
         run: ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" "sudo systemctl $ACTION kalpa-brain.service"
       - name: Server readings (read-only, 24 Dec 2026, how well the Oracle box is used)
         if: env.ACTION == 'status'
-        run: ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'bash -s' < 00-hq/brain/server_readings.sh || true
+        run: scp -i ~/.ssh/oracle -o BatchMode=yes 00-hq/brain/time_models.py "$U@$HOST":/tmp/time_models.py && ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'bash -s' < 00-hq/brain/server_readings.sh || true
       - name: Status
         run: |
           ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" \

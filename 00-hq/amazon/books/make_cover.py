@@ -88,9 +88,9 @@ def paperback(L, pages, out, dpi=300):
     spine_in = pages * 0.002252
     W, H = int((2 * 6 + spine_in + 0.25) * dpi), int(9.25 * dpi)
     fw = int(6.125 * dpi)  # front panel incl. outer bleed
-    img = Image.new("RGB", (W, H), tuple(L["cover"]["top"]))
+    img = Image.new("RGB", (W, H))
+    d = gradient(img, tuple(L["cover"]["top"]), tuple(L["cover"]["bottom"]))
     img.paste(front(L, fw, H), (W - fw, 0))
-    d = ImageDraw.Draw(img)
     back_w = int(6.125 * dpi)
     bf = font("Inter-Regular.otf", int(0.15 * dpi))
     y = int(0.9 * dpi)

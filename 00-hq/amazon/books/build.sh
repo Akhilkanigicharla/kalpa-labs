@@ -9,7 +9,7 @@ pandoc "$B/manuscript.md" -o "$B/book.epub" --epub-cover-image="$B/cover.jpg" --
 pandoc "$B/manuscript.md" -o "$B/book.docx"
 pandoc "$B/manuscript.md" -s --toc --toc-depth=1 -o "$B/interior.html" -c "$(realpath "$H/print.css")"
 weasyprint "$B/interior.html" "$B/interior.pdf"
-PAGES=$(python3 -c "import sys,re;d=open(sys.argv[1],'rb').read();print(len(re.findall(rb'/Type\s*/Page[^s]',d)))" "$B/interior.pdf")
+PAGES=$(python3 -c "import sys;from pypdf import PdfReader;print(len(PdfReader(sys.argv[1]).pages))" "$B/interior.pdf")
 PAGES=$(( (PAGES + 1) / 2 * 2 ))
 python3 "$H/make_cover.py" "$B" --pages "$PAGES"
 python3 "$H/kdp_lint.py" "$B" || true

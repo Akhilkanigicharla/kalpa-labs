@@ -3902,5 +3902,23 @@
   ],
   "tries": 3,
   "vigil_notes": "FIX:\n- leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it\n- leaked working (talks about the prompt): \"The task says\": a reader can't use this; cut it"
+ },
+ {
+  "id": "R-b3-tip-20261225",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "status": "todo",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-24T18:53:04Z",
+  "last_error": "no model answered"
  }
 ]

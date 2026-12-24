@@ -18,25 +18,29 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE / "validation"))
 SPREAD = 0.20
 NAN = np.nan
-# name: (move stop after +R, to +R, trail distance R, take profit R, partial at R, partial share, max hours)
+# name: (move stop after +R, to +R, trail distance R, take profit R, partial at R, partial share, max hours, keep share of peak)
 VARIANTS = {
-    "now":               (NAN, 0.0, NAN, NAN, NAN, 0.0, NAN),
-    "breakeven_0.5R":    (0.5, 0.05, NAN, NAN, NAN, 0.0, NAN),
-    "breakeven_1R":      (1.0, 0.05, NAN, NAN, NAN, 0.0, NAN),
-    "lock_0.5R_at_1.5R": (1.5, 0.5, NAN, NAN, NAN, 0.0, NAN),
-    "trail_1R_from_1R":  (1.0, 0.05, 1.0, NAN, NAN, 0.0, NAN),
-    "trail_1.5R_from_2R": (2.0, 0.5, 1.5, NAN, NAN, 0.0, NAN),
-    "half_at_1R_then_be": (1.0, 0.0, NAN, NAN, 1.0, 0.5, NAN),
-    "sir_be_0.25R_trail_0.5R": (0.25, 0.05, 0.5, NAN, NAN, 0.0, NAN),   # Akhil 24 Dec: once in profit, stop to breakeven + costs, then trail
-    "sir_be_0.5R_trail_1R": (0.5, 0.05, 1.0, NAN, NAN, 0.0, NAN),
-    "sir_be_0.1R_trail_0.3R": (0.1, 0.05, 0.3, NAN, NAN, 0.0, NAN),
-    "time_exit_8h":      (NAN, 0.0, NAN, NAN, NAN, 0.0, 8.0),
-    "time_exit_24h":     (NAN, 0.0, NAN, NAN, NAN, 0.0, 24.0),
+    "now":               (NAN, 0.0, NAN, NAN, NAN, 0.0, NAN, 0.0),
+    "breakeven_0.5R":    (0.5, 0.05, NAN, NAN, NAN, 0.0, NAN, 0.0),
+    "breakeven_1R":      (1.0, 0.05, NAN, NAN, NAN, 0.0, NAN, 0.0),
+    "lock_0.5R_at_1.5R": (1.5, 0.5, NAN, NAN, NAN, 0.0, NAN, 0.0),
+    "trail_1R_from_1R":  (1.0, 0.05, 1.0, NAN, NAN, 0.0, NAN, 0.0),
+    "trail_1.5R_from_2R": (2.0, 0.5, 1.5, NAN, NAN, 0.0, NAN, 0.0),
+    "half_at_1R_then_be": (1.0, 0.0, NAN, NAN, 1.0, 0.5, NAN, 0.0),
+    "sir_be_0.25R_trail_0.5R": (0.25, 0.05, 0.5, NAN, NAN, 0.0, NAN, 0.0),   # Akhil 24 Dec: once in profit, stop to breakeven + costs, then trail
+    "sir_be_0.5R_trail_1R": (0.5, 0.05, 1.0, NAN, NAN, 0.0, NAN, 0.0),
+    "sir_be_0.1R_trail_0.3R": (0.1, 0.05, 0.3, NAN, NAN, 0.0, NAN, 0.0),
+    "keep_50pct_of_peak_from_0.5R": (0.5, 0.05, NAN, NAN, NAN, 0.0, NAN, 0.5),   # Akhil 24 Dec: lock a % of open profit
+    "keep_70pct_of_peak_from_1R": (1.0, 0.05, NAN, NAN, NAN, 0.0, NAN, 0.7),
+    "keep_50pct_of_peak_from_1R": (1.0, 0.05, NAN, NAN, NAN, 0.0, NAN, 0.5),
+    "keep_33pct_of_peak_from_1R": (1.0, 0.05, NAN, NAN, NAN, 0.0, NAN, 0.33),
+    "time_exit_8h":      (NAN, 0.0, NAN, NAN, NAN, 0.0, 8.0, 0.0),
+    "time_exit_24h":     (NAN, 0.0, NAN, NAN, NAN, 0.0, 24.0, 0.0),
 }
 
 
 @njit(cache=True)
-def manage(o, h, l, a, x, cut, s, entry, stop, r_orig, be_at, lock, trail, tp, part_at, part_sh, spread):
+def manage(o, h, l, a, x, cut, s, entry, stop, r_orig, be_at, lock, trail, tp, part_at, part_sh, keep, spread):
     """R of one trade and the minute it ended. a = entry minute, x = the list's exit minute, cut = time-exit minute."""
     risk = abs(entry - stop)
     d = o[a] - (entry - spread if s > 0 else entry)      # broker basis removed at the entry minute
@@ -62,7 +66,7 @@ def manage(o, h, l, a, x, cut, s, entry, stop, r_orig, be_at, lock, trail, tp, p
         if part_at == part_at and left == 1.0 and peak >= part_at:
             banked += part_sh * part_at; left = 1.0 - part_sh
         if be_at == be_at and peak >= be_at:
-            lk = entry + s * lock * risk
+            lk = entry + s * max(lock, keep * peak) * risk
             cur = max(cur, lk) if s > 0 else min(cur, lk)
             if trail == trail:
                 tr = entry + s * (peak - trail) * risk
@@ -104,7 +108,7 @@ def main(path, out_dir="/tmp/exits"):
         for j in range(len(t)):
             cut = len(idx) if v[6] != v[6] else int(np.searchsorted(idx, t.t_in.values[j] + np.timedelta64(int(v[6] * 60), "m")))
             r, e = manage(o, h, l, int(a[j]), int(x[j]), min(cut, len(idx) - 1), int(s[j]), float(t.entry.iat[j]), float(t.stop.iat[j]),
-                          float(t.r.iat[j]), *v[:6], SPREAD)
+                          float(t.r.iat[j]), *v[:6], v[7], SPREAD)
             rr[j] = r; ee[j] = idx[e] if e < x[j] else np.datetime64(t.t_out.iat[j])
         res[vn] = score(t, rr, ee)
         print("ROW", vn, json.dumps(res[vn]), flush=True)

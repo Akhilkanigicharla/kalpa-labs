@@ -23,13 +23,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ["qwen2.5vl:7b", "gemma3:4b"]
-        view: [app, screen]
+        include:
+          - { model: "gemma3:4b", job: home-check }
+          - { model: "gemma3:4b", job: kits-check }
+          - { model: "qwen2.5vl:7b", job: home-check }
     env:
-      JOB: ${{ inputs.job || 'home-check' }}
+      JOB: ${{ inputs.job || matrix.job }}
       HAND_MODEL: "ollama:${{ matrix.model }}"
       HAND_WIDTH: "1024"
-      HAND_VIEW: ${{ matrix.view }}
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }

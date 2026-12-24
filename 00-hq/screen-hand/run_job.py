@@ -70,6 +70,7 @@ def browser_args(job: dict, profile: str) -> list[str]:
     rules = "MAP * ~NOTFOUND, " + ", ".join(f"EXCLUDE {h}" for h in job["hosts"])
     return [f"--user-data-dir={profile}", "--no-first-run", "--no-sandbox", "--force-renderer-accessibility",
             "--disable-extensions", "--disable-sync", "--window-size=1280,800", "--window-position=0,0",
+            "--kiosk", "--test-type",  # page only: no address bar or browser warning strips for the model to misread
             f"--host-resolver-rules={rules}", job["url"]]
 
 
@@ -102,8 +103,9 @@ def run(job: dict, out: pathlib.Path, freefall: str, chrome: str) -> dict:
                 break
         note("brain", model=job["model"])
         time.sleep(8)
-        # HAND_VIEW=screen (trial knob): show the whole throwaway screen instead of only the browser's own windows
-        view = [] if os.environ.get("HAND_VIEW") == "screen" else ["--private", "chrome"]
+        # The whole throwaway screen is shown: it holds only this browser. Freefall's "only this app" picture was
+        # unreadable on a cloud screen (run 51674948605: same model, same page, wrong heading). HAND_VIEW=app compares.
+        view = ["--private", "chrome"] if os.environ.get("HAND_VIEW") == "app" else []
         note("view", shows="whole screen" if not view else "browser windows only")
         p = subprocess.run([freefall, "client", "--mode", job["mode"], *view, "--yes", "--seconds", str(job["max_seconds"] - 20),
                             "--max-width", str(job["width"]),

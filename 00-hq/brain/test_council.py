@@ -50,6 +50,21 @@ class CouncilTests(unittest.TestCase):
         self.assertEqual(text, "only me")
         self.assertIn("only glm-zai answered", label)
 
+    def test_a_busy_member_is_replaced(self):
+        def answer(body):
+            if body["model"] == "glm-4.7-flash":
+                return 429, {"error": "busy"}
+            if "chair a council" in body["messages"][0]["content"]:
+                return reply("Final [1].")
+            if "one judge on a council" in body["messages"][0]["content"]:
+                return reply("RANKING:\n1. Answer A\n2. Answer B\n3. Answer C")
+            return reply(f"from {body['model']}")
+        models, cfg = self.models(answer)
+        text, label, notes = council.convene(models, cfg, "records", "q")
+        self.assertEqual(len(notes["answered"]), 3)
+        self.assertNotIn("glm-zai", notes["answered"])
+        self.assertIn("chair", label)
+
     def test_ranking_parser(self):
         self.assertEqual(council.ranking("blah Answer A\nRANKING:\n1. Answer C\n2. Answer A", "ABC"), ["C", "A"])
         self.assertEqual(council.ranking("Answer B beats Answer A", "AB"), ["B", "A"])

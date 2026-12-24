@@ -1708,29 +1708,24 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "R-b4-seo-20261223",
-  "updated": "2026-12-24T20:23:25Z",
+  "updated": "2026-12-24T21:16:18Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 3,
-   "complete": 3,
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n*   L1: Add footer with Kalpa Labs legal name, address, and contact email/phone.\n*   L26: Add specific data retention period and a contact email/phone for privacy queries.\n*   L7: Add a specific date or \"TBA\" for the \"opens soon\" claim in the FAQ.",
-  "draft_prev": "Scope: 00-hq/knowledge/R-b4-seo-20261223.md · Legal check of SEO page draft for Tab Lifeboat\nFindings:\n1. P0 · L7 · \"It will open soon.\" · Rule: Urgency or availability claims like \"opens soon\" must be true and dated · Fix: It will open soon (Date: TBA when payment setup is complete).\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": 14,
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Scope: 00-hq/knowledge/R-b4-seo-20261223.md · Legal check of SEO page draft for Tab Lifeboat\nFindings (max 10, P0 first):\n1. P0 · L7 · \"It will open soon.\" · Rule: Urgency or availability claims like \"opens soon\" must be true and dated · Fix: It will open soon (Date: TBA when payment setup is complete).\n2. P0 · L1 · MISSING: Legal name, address, email, and phone in footer · Rule: Display legal entity details site-wide · Fix: Add footer with Kalpa Labs legal name, address, email, and phone.\n3. P0 · L26 · MISSING: Specific data retention period and privacy contact details · Rule: Privacy policy must specify retention and query contact · Fix: Add retention period and privacy query contact email.\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-   "gemini-3.5-flash-lite"
-  ]
+  "output": "00-hq/knowledge/L-R-b4-seo-20261223.md",
+  "reviewed": "2026-12-24T21:21:29Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b5-post-20261223",
@@ -1746,16 +1741,23 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "R-b5-post-20261223",
-  "updated": "2026-12-24T20:24:13Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Scope: `00-hq/knowledge/R-b5-post-20261223.md` · Telugu Deals: one channel post template for today's calculator\n\nFindings (max 10, P0 first):\n1. P0 · L11 · \"Aaj ka calculator: Salary Tax + SIP Planner.\" · Rule: Disguised ads or reviews must be clearly labelled. · Fix: Add an upfront sponsorship or channel promotion label.\n2. P1 · L13 · \"Free Salary Tax + SIP Planner use karein.\" · Rule: Deal prices and free offers must include timestamps and validity notes. · Fix: Add a validity note for the free tool.\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-   "gemini-3.5-flash-lite"
-  ]
+  "updated": "2026-12-24T21:34:37Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b5-post-20261223.md",
+  "reviewed": "2026-12-24T21:46:00Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b3-tip-20261223",
@@ -1773,7 +1775,22 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
-  "source_task": "R-b3-tip-20261223"
+  "source_task": "R-b3-tip-20261223",
+  "updated": "2026-12-24T22:00:52Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 3,
+   "rules": 2
+  },
+  "tries": 1,
+  "vigil_notes": "FIX: L18 finding is wrong; content makes no outcome claim, so no disclaimer needed.",
+  "draft_prev": "Scope: 00-hq/knowledge/R-b3-tip-20261223.md · Daily study tip post for exam-kit students (English + Telugu)\nFindings (max 10, P0 first):\n1. P1 · L18 · MISSING: outcome disclaimer · Rule: Edtech content with outcome claims requires an outcome disclaimer · Fix: Add disclaimer: \"Study tips aid retention; exam outcomes depend on individual effort.\"\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - marketing material review",
+  "best_rank": 9,
+  "last_error": "no model answered"
  },
  {
   "id": "R-legal-claims-lifeboat-20261225",
@@ -1865,5 +1882,23 @@
   "status": "todo",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "R-b3-faq-20261223"
+ },
+ {
+  "id": "L-R-hq-youtube-20261224",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-hq-youtube-20261224 (hq): YouTube Short script for @KalpaLabs: this week's row in the content pl",
+  "details": "Follow your SOP. The first file is the draft to check (written by Reel); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-hq-youtube-20261224.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-25T00:00:00Z",
+  "source_task": "R-hq-youtube-20261224"
  }
 ]

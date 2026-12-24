@@ -39,6 +39,7 @@
   },
   "dispatch_allow": {
     "agents.yml": "agent teams work their queues now (drafts only)",
+    "autoship.yml": "free builder: take the next waiting build task, build it on free models, test it, merge it when every check passes (never puts anything live)",
     "ceo-autopilot.yml": "daily CEO money job: read sales, give up to 3 money tasks, money note (only if not green today)",
     "worlds-health.yml": "check every world's pages and jobs now",
     "smoke.yml": "open every live page and check it answers",

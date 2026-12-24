@@ -41,7 +41,8 @@ async function run(n) {
     m.saveLabel = (await popup.locator("#save").textContent())?.trim();
     const hint = await popup.locator("#save-msg").textContent();
     t = performance.now(); await popup.locator("#save").click();
-    await popup.waitForFunction((h) => document.getElementById("save-msg")?.textContent !== h, hint, { timeout: 30000 }).catch(() => {}); m.saveMs = ms(t);
+    await popup.waitForFunction((h) => document.getElementById("save-msg")?.textContent !== h || !document.getElementById("toast")?.hidden, hint, { timeout: 10000 }).catch(() => {}); m.saveMs = ms(t);
+    m.toast = (await popup.locator("#toast:not([hidden])").textContent().catch(() => null))?.trim() ?? null;
     m.saveMsg = (await popup.locator("#save-msg").textContent())?.trim();
     await popup.waitForTimeout(400); await popup.screenshot({ path: `${out}/popup-${n}-saved.png` });
     // search a word that is in some titles
@@ -62,7 +63,7 @@ async function run(n) {
     await popup.screenshot({ path: `${out}/popup-${n}-list.png` });
     const restore = popup.locator("#list li").first().getByRole("button", { name: /restore/i });
     t = performance.now(); await restore.click().catch((e) => { m.restoreError = String(e).slice(0, 200); });
-    if (n > 100) { m.restoreAsks = (await restore.textContent())?.trim(); await popup.screenshot({ path: `${out}/popup-${n}-ask.png` }); await restore.click(); }
+    if (n > 100) { const ask = popup.locator("#list li").first().getByRole("button", { name: /^open \d+ tabs\?$/i }); m.restoreAsks = (await ask.textContent())?.trim(); await popup.screenshot({ path: `${out}/popup-${n}-ask.png` }); await ask.click(); }
     let back = 0;
     for (let i = 0; i < 120; i++) { back = await sw.evaluate((base) => chrome.tabs.query({}).then((t) => t.filter((x) => (x.pendingUrl ?? x.url)?.startsWith(base)).length), base); if (back >= n) break; await new Promise((r) => setTimeout(r, 250)); }
     m.restoreMs = ms(t); m.restoredTabs = back;

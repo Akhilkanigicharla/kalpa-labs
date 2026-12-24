@@ -14,15 +14,18 @@
  * Env vars per route (Netlify → Site configuration → Environment variables; never in the repo):
  *   meta:   WA_VERIFY_TOKEN, WA_APP_SECRET, WA_ACCESS_TOKEN                      (as before)
  *   d360:   D360_API_KEY       the key 360dialog gives for the number (or the test line)
- *           D360_WEBHOOK_KEY   a long random word WE choose (24+ characters). 360dialog documents no payload
- *                              signature, so it must send this back to us on every call: as the header
- *                              "Authorization: Bearer <key>" (set through the `headers` field when the webhook
- *                              is registered) or, where headers can't be set, as ?k=<key> on the webhook URL.
+ *           D360_WEBHOOK_KEY   optional. 360dialog documents no payload signature, so it must send a key of ours
+ *                              back on every call: as the header "Authorization: Bearer <key>" or as ?k=<key> on
+ *                              the webhook address. When this is not set, the key is worked out from D360_API_KEY
+ *                              (webhookKey below), so there is one secret to paste, not two. If set: 24+ characters.
  *           D360_BASE          optional. Default https://waba-v2.360dialog.io ; the free test line uses
  *                              https://waba-sandbox.360dialog.io/v1
  *   twilio: TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN (signature check and sending)
  *           TWILIO_WEBHOOK_URL the exact public URL typed into Twilio, query string included. Twilio signs
  *                              that exact string, so it is configured, never guessed from request headers.
+ *           TWILIO_CONTENT_SIDS optional JSON, one Content SID per approved template:
+ *                              {"salon_reminder_24h": "HX…", "salon_reminder_24h:te": "HX…"}. Without an entry that
+ *                              template is refused with a clear error (reminders and out-of-window alerts stay off).
  *
  * Every check fails closed: a missing key or a wrong signature is a refusal, on every route.
  */
@@ -56,9 +59,15 @@ function verifyTwilio(event, env) {
   if (!token || !url || !got) return false;
   return sameSecret(got, twilioSignature(url, formOf(event), token));
 }
+// The key 360dialog must send back. Explicit D360_WEBHOOK_KEY wins; otherwise it is derived from the API key, so it
+// can't be guessed without that key and never has to be typed anywhere. Empty string = not configured.
+function webhookKey(env = process.env) {
+  if (env.D360_WEBHOOK_KEY) return String(env.D360_WEBHOOK_KEY).length >= 24 ? String(env.D360_WEBHOOK_KEY) : ""; // a short key is as good as none
+  return env.D360_API_KEY ? crypto.createHmac("sha256", String(env.D360_API_KEY)).update("botbhai-webhook-v1").digest("hex") : "";
+}
 function verifyD360(event, env) {
-  const want = env.D360_WEBHOOK_KEY;
-  if (!want || String(want).length < 24) return false; // a short key is as good as none
+  const want = webhookKey(env);
+  if (!want) return false;
   const auth = header(event, "authorization"); const bearer = /^Bearer\s+(.+)$/i.test(auth) ? auth.replace(/^Bearer\s+/i, "") : "";
   const q = ((event && event.queryStringParameters) || {}).k || "";
   return sameSecret(bearer, want) || sameSecret(q, want);
@@ -91,7 +100,19 @@ function parseJson(event) { try { const j = JSON.parse(rawBody(event).toString("
 // Returns the Meta-shaped body for any provider. For Twilio the business number (digits only) stands in for
 // phone_number_id, so the client row's phone_number_id holds that number.
 function inbound(event, env = process.env) {
-  return providerName(env) === "twilio" ? twilioToMeta(formOf(event)) : parseJson(event);
+  if (providerName(env) === "twilio") return twilioToMeta(formOf(event));
+  return providerName(env) === "d360" ? d360ToMeta(parseJson(event), env) : parseJson(event);
+}
+// 360dialog sends Meta's shape. Its older accounts send the same fields without the entry/changes wrapper, so that
+// is wrapped here. On the free test line the number's id is not known in advance, so every message is filed under
+// the fixed id TEST_LINE_ID: the shop row for a test carries that as its phone_number_id.
+const TEST_LINE_ID = "d360-test-line";
+function d360ToMeta(j, env = process.env) {
+  if (!Array.isArray(j.entry) && (Array.isArray(j.messages) || Array.isArray(j.statuses))) {
+    j = { object: "whatsapp_business_account", entry: [{ id: "", changes: [{ field: "messages", value: { messaging_product: "whatsapp", metadata: {}, contacts: j.contacts || [], messages: j.messages || [], statuses: j.statuses || [] } }] }] };
+  }
+  if (testLine(env)) for (const e of j.entry || []) for (const c of (e && e.changes) || []) if (c && c.value && typeof c.value === "object") c.value.metadata = Object.assign({}, c.value.metadata, { phone_number_id: TEST_LINE_ID });
+  return j;
 }
 // What the provider wants back after we handled the call.
 function ack(json, env = process.env) {
@@ -121,6 +142,29 @@ function twilioText(m) { // Twilio free text has no tap buttons without its Cont
   if (m.type === "image") return (m.image && m.image.caption) || "";
   return null;
 }
+// Twilio templates: TWILIO_CONTENT_SIDS maps "name:language" (or just "name") to the Content SID Twilio shows for it.
+function contentSid(tpl, env = process.env) {
+  let map = {}; try { map = JSON.parse(env.TWILIO_CONTENT_SIDS || "{}") || {}; } catch (e) { map = {}; }
+  const lang = (tpl.language && tpl.language.code) || "en"; const sid = map[`${tpl.name}:${lang}`] || map[tpl.name];
+  return typeof sid === "string" && /^HX[0-9a-fA-F]{32}$/.test(sid) ? sid : "";
+}
+// Variables are numbered in the order the Cloud API template lists them: body texts first ({{1}}, {{2}}…), then a
+// header picture link, then button payloads. The Twilio template must be built with its variables in that order.
+function contentVariables(tpl) {
+  const comps = tpl.components || []; const vals = [];
+  const of = (type) => comps.filter((c) => c.type === type).flatMap((c) => c.parameters || []);
+  for (const p of of("body")) vals.push(p.text);
+  for (const p of of("header")) vals.push(p.type === "image" ? p.image && p.image.link : p.text);
+  for (const p of of("button")) vals.push(p.payload || p.text);
+  return Object.fromEntries(vals.filter((v) => v !== undefined && v !== null).map((v, i) => [String(i + 1), String(v)]));
+}
+const testLine = (env = process.env) => providerName(env) === "d360" && /sandbox/i.test(String(env.D360_BASE || ""));
+// What works on the chosen route today, for the setup screen and the docs. No secrets in here.
+function capabilities(env = process.env) {
+  const p = providerName(env); let sids = 0; try { sids = Object.keys(JSON.parse(env.TWILIO_CONTENT_SIDS || "{}") || {}).length; } catch (e) { sids = 0; }
+  return { provider: p, testLine: testLine(env), tapButtons: p !== "twilio" && !testLine(env), voiceNotes: p === "meta",
+    templates: p === "twilio" ? (sids ? `on for ${sids} template(s) listed in TWILIO_CONTENT_SIDS` : "off: no Content SIDs set, so reminders and alerts outside 24 hours are not sent") : testLine(env) ? "off on the test line: it only has 360dialog's own sample templates" : "on (needs templates approved on that account)" };
+}
 async function post(url, { headers, body }) {
   const res = await fetch(url, { method: "POST", headers, body, signal: AbortSignal.timeout(10000) });
   const data = await res.json().catch(() => ({}));
@@ -135,22 +179,31 @@ async function send(phoneNumberId, message, opts = {}, env = process.env) {
   if (!cosmetic && m.type !== "template" && opts.lastInboundAt !== undefined && !windowOpen(opts.lastInboundAt, opts.nowMs)) throw new Error("window closed: free text is allowed only within 24 h of the customer's last message");
   if (p === "d360") {
     if (!env.D360_API_KEY) throw new Error("D360_API_KEY is not set");
-    const base = String(env.D360_BASE || "https://waba-v2.360dialog.io").replace(/\/+$/, "");
-    return post(`${base}/messages`, { headers: { "D360-API-KEY": env.D360_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify(m) });
+    const base = String(env.D360_BASE || "https://waba-v2.360dialog.io").replace(/\/+$/, ""); let out = m;
+    if (testLine(env)) { // 360dialog's test line: 25 requests in all, and no tap lists of our own, so nothing cosmetic goes out and choices become lines
+      if (cosmetic) return { skipped: "read receipt" };
+      if (m.type === "interactive") { const text = twilioText(m); if (!text) throw new Error("d360 test line: nothing to send"); out = { messaging_product: "whatsapp", recipient_type: "individual", to: m.to, type: "text", text: { body: text.slice(0, 4096) } }; }
+    }
+    return post(`${base}/messages`, { headers: { "D360-API-KEY": env.D360_API_KEY, "Content-Type": "application/json" }, body: JSON.stringify(out) });
   }
   if (p === "twilio") {
     if (cosmetic) return { skipped: "read receipt" };
     if (!env.TWILIO_ACCOUNT_SID || !env.TWILIO_AUTH_TOKEN) throw new Error("TWILIO_ACCOUNT_SID / TWILIO_AUTH_TOKEN are not set");
-    if (m.type === "template") throw new Error("twilio: templates go by Content SID, which is not wired yet"); // callers already treat a failed template as "not sent"
-    const text = twilioText(m); if (text === null) throw new Error(`twilio: message type ${m.type} is not supported`);
     const form = new URLSearchParams({ From: `whatsapp:+${digits(phoneNumberId)}`, To: `whatsapp:+${digits(m.to)}` });
-    if (text) form.set("Body", text.slice(0, 1600)); // Twilio's WhatsApp body limit
-    if (m.type === "image" && m.image && m.image.link) form.set("MediaUrl", m.image.link);
-    if (!form.get("Body") && !form.get("MediaUrl")) throw new Error("twilio: nothing to send");
+    if (m.type === "template") { // an approved template goes by its Content SID; ContentSid replaces Body and MediaUrl
+      const t = m.template || {}; const sid = contentSid(t, env);
+      if (!sid) throw new Error(`twilio: no Content SID for template ${t.name || "?"} (${(t.language && t.language.code) || "en"}); add it to TWILIO_CONTENT_SIDS`); // callers already treat a failed template as "not sent"
+      form.set("ContentSid", sid); const vars = contentVariables(t); if (Object.keys(vars).length) form.set("ContentVariables", JSON.stringify(vars));
+    } else {
+      const text = twilioText(m); if (text === null) throw new Error(`twilio: message type ${m.type} is not supported`);
+      if (text) form.set("Body", text.slice(0, 1600)); // Twilio's WhatsApp body limit
+      if (m.type === "image" && m.image && m.image.link) form.set("MediaUrl", m.image.link);
+      if (!form.get("Body") && !form.get("MediaUrl")) throw new Error("twilio: nothing to send");
+    }
     const auth = Buffer.from(`${env.TWILIO_ACCOUNT_SID}:${env.TWILIO_AUTH_TOKEN}`).toString("base64");
     return post(`https://api.twilio.com/2010-04-01/Accounts/${encodeURIComponent(env.TWILIO_ACCOUNT_SID)}/Messages.json`, { headers: { Authorization: `Basic ${auth}`, "Content-Type": "application/x-www-form-urlencoded" }, body: form.toString() });
   }
   throw new Error("meta: send through the Graph API"); // the Meta route never comes here (see _lib.js graph)
 }
 
-module.exports = { PROVIDERS, WINDOW_MS, providerName, verify, inbound, ack, windowOpen, send, twilioSignature, _twilioToMeta: twilioToMeta, _twilioText: twilioText, _formOf: formOf };
+module.exports = { PROVIDERS, WINDOW_MS, providerName, verify, inbound, ack, windowOpen, send, twilioSignature, webhookKey, capabilities, testLine, TEST_LINE_ID, _twilioToMeta: twilioToMeta, _twilioText: twilioText, _formOf: formOf };

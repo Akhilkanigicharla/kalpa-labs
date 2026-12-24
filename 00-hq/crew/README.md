@@ -61,13 +61,13 @@ key and no daily or weekly limit. When every hosted one is used up, the job asks
 | Reader | Findings | Real | Time | Limit |
 |---|---|---|---|---|
 | GLM-5.3, OpenRouter free | 12 | 10 | minutes | 50 requests a day, shared with the agents |
-| Qwen4-35B-A3B, 2-bit, short thinking, GitHub machine | 12 | 5, one of them new | 37 min | none; 20 jobs at once, 6 hours each |
+| Qwen4-35B-A3B, 2-bit, capped thinking, GitHub machine, two runs | 12 and 9 | 7 different ones, 2 of them new | 37 and 33 min | none; 20 jobs at once, 6 hours each |
 | Gemma 4 31B, Gemini API free | 11 | 4 | minutes | daily, often busy |
 | GLM-4.7-Flash, Z.ai free, no thinking | 12 | 0 | 1 min after 5 refusals | "overloaded" most of the time |
 | Qwen4 with long thinking, gpt-oss-20b, Gemma 4 26B 3-bit, Gemma 4 E4B, all on a GitHub machine | none | | 53 to 90 min, no answer | none |
 | bandit and ruff (rules, no model) | 1 | 0 | seconds | none |
 
-One run each, scored by the builder. Open-source review tools (alibaba/open-code-review, PR-Agent, Kodus, OpenCode) are wrappers: they bring no
+One run each except Qwen4, scored by the builder. Open-source review tools (alibaba/open-code-review, PR-Agent, Kodus, OpenCode) are wrappers: they bring no
 model, so the model behind them sets the limit. Our loop already does their job.
 
 Best hosted first: GLM-5.3 (found 86 of 250 planted bugs in Kodus's test of 21 Dec 2026; the best

@@ -77,6 +77,7 @@ class Builder(unittest.TestCase):
         self.assertTrue(self.asked[0][1]["content"].endswith("LIBRARY DOCS\nREFERENCE: use ffill()"))
         self.assertIn("TASK: Adder", self.asked[0][1]["content"])
         self.assertIn("REFERENCE: use ffill()", self.asked[1][-1]["content"])
+        self.assertIn("a - b", Docs.asked[-1][0][-1])  # and sees the code that failed, to name its old calls
         self.assertIn("AssertionError", Docs.asked[-1][1])  # the repair asks the docs about the error itself
         self.assertLessEqual(len(B.prompt(self.item, self.root, 900)[1]["content"]), 900)
 

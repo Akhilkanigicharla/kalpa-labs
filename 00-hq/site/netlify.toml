@@ -36,6 +36,20 @@
   [headers.values]
     Permissions-Policy = "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()"
 
+# Map Story Studio under /map-story/ (rebuild 24 Dec 2026). Its pages carry no inline script, style or style="" attribute, so
+# they get a second, stricter CSP on top of /* (both are enforced): scripts and styles from this site only, fetches only to this
+# site (/map-story/api/data proxies the World Bank, /apps/api/* checks Pro), no frames, no plugins. Videos are made in the page
+# and saved through a download link, so no blob: media source is needed.
+[[headers]]
+  for = "/map-story/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; media-src 'self'; worker-src 'none'; frame-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+
+[[headers]]
+  for = "/map-story/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
 # PinVeil under /pinveil/ (pen test 22 Dec 2026, PENTEST-2026-12-22.md F11). Its pages carry no inline script, style or
 # style="" attribute, so they get a second, stricter CSP on top of /*: both policies are enforced, so 'unsafe-inline' for
 # styles and form-action 'self' from /* no longer apply here. The owner dashboard and the phone page are never cached or indexed.

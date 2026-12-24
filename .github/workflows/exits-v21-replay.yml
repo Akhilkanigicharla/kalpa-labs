@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-v21-guards]
-    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", "07-trading/research/exit_brain.py", "07-trading/research/entry_brain.py", ".github/workflows/exits-v21-replay.yml"]
+    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", "07-trading/research/exit_brain.py", "07-trading/research/entry_brain.py", "07-trading/research/exit_brain_export.py", ".github/workflows/exits-v21-replay.yml"]
 permissions:
   contents: read
 jobs:
@@ -55,6 +55,8 @@ jobs:
         run: python3 research/exit_brain.py /tmp/oanda_m1.parquet
       - name: Entry brain (winners-only model and winners+losers model, walk-forward)
         run: python3 research/entry_brain.py /tmp/oanda_m1.parquet
+      - name: Live exit brain (EA features, walk-forward, export trees)
+        run: python3 research/exit_brain_export.py /tmp/oanda_m1.parquet
       - uses: actions/upload-artifact@v4
         with:
           name: exits-v21

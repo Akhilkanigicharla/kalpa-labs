@@ -1651,7 +1651,7 @@
   "created": "2026-12-24T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r4",
   "pack": true,
-  "updated": "2026-12-24T14:06:35Z",
+  "updated": "2026-12-24T15:13:57Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -1683,7 +1683,7 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "CEO-b2-20261223-2",
-  "updated": "2026-12-24T14:07:22Z",
+  "updated": "2026-12-24T15:14:46Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0
  },

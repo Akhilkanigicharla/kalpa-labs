@@ -1,0 +1,241 @@
+{
+ "id": "A621",
+ "title": "Sales desk: turns Kalpa Leads into emails that Akhil sends from his own Gmail",
+ "words": [
+  "use this concpeet Sellbird and enhance our marketing team or sales team"
+ ],
+ "built": "A sales desk on free models, switched off until SALES_DESK=on. Every day at 10:00 IST it takes the newest Kalpa Leads list and keeps only organisations we may lawfully write to. A model writes one personal email each from facts on their own website, code checks it, and Akhil gets a card in his private Telegram chat with the full text and address. The card's Open in Gmail button fills the email in his own Gmail and he presses Send; nothing emails by itself. After 4 working days with no reply, one follow-up card comes, then the deal closes. The builder claims: never EU or UK cold; never webmail or a person's address cold; US only with a business postal address; at most 5 a day, one per domain; anyone who said stop is never written to again; the pipeline is kept private, never in git; taps.json stores hashed ids only, no address. The repository is PUBLIC on GitHub. After round 1 the pipeline and the leads list are stored only encrypted (box.sh, secret SALES_KEY) and the desk stops when they are missing or older than the last count.",
+ "tested": [
+  "test_desk.py: 74 offline checks pass; the new ones failed on the old code",
+  "test_kalpa_leads.py: 34 pass",
+  "test_autopilot.py passes"
+ ],
+ "commit": "75748b0f5644488394ea6a87367c13ff4264b7c9",
+ "files": [
+  "00-hq/sales/desk/rules.py",
+  "00-hq/sales/desk/desk.py",
+  "00-hq/sales/desk/cards.py",
+  "00-hq/sales/desk/taps.py",
+  "00-hq/sales/desk/box.sh",
+  "00-hq/sales/desk/config.json",
+  ".github/workflows/sales-desk.yml",
+  ".github/workflows/kalpa-leads.yml",
+  "00-hq/leads/country.py",
+  "00-hq/marketing/autopilot/autopilot.py:704-745",
+  "00-hq/sales/desk/README.md",
+  "00-hq/sales/desk/test_desk.py"
+ ],
+ "made_up": [
+  "sriacademy.in",
+  "sriacademy.com",
+  "sriacademy@gmail.com",
+  "b.in",
+  "other.in",
+  "acad.de",
+  "acad.com",
+  "acad.co.uk",
+  "ravi.in",
+  "prep.us",
+  "a@gmail.com",
+  "b@gmail.com",
+  "school.in"
+ ],
+ "rounds": [
+  {
+   "reviewer": "GLM-5.3 (open model, stand-in)",
+   "asks": [
+    {
+     "ask": "Use the Sellbird concept (find businesses, read their sites, write personal cold email) for Kalpa",
+     "met": "partly",
+     "why": "desk.py/README rebuild the concept with approval cards and rules, but the tap return path that drives follow-ups and opt-outs is only claimed (taps.py line 1: 'The marketing autopilot reads every tap on the Kalpa cards bot'); no autopilot code routing sd: buttons to taps.record is in the pack, and the sales workflow never commits taps.json, so the loop cannot be verified from this work"
+    },
+    {
+     "ask": "Enhance the marketing or sales team",
+     "met": "partly",
+     "why": "The desk exists and is tested offline (test_desk.py), but it is off until SALES_DESK=on, depends on a fresh Kalpa Leads list and on the unshown autopilot integration; several law-related rules it claims (never EU/UK cold, US postal) are broken by the code paths below"
+    }
+   ],
+   "verdict": "fix first",
+   "findings": [
+    {
+     "id": "R1-1",
+     "severity": "high",
+     "kind": "bug",
+     "quote": "    if tld in r[\"in_tlds\"] or \"india\" in addr:",
+     "problem": "The India test is a bare substring, not word-bounded, so any address containing 'india' classifies the lead as IN before the US check runs; a US organisation is then cold-emailed under India rules with no postal address and no ad disclosure, breaking CAN-SPAM and the claim 'US only with a business postal address'.",
+     "proof": "Input lead {website: 'https://shop.com', email: 'info@shop.com', address: 'Indianapolis, USA', score: '61'} with no country column: line 30 matches 'india' in 'indianapolis, usa' and region() returns 'IN', so may_write(..., postal='') returns True and footer() adds neither postal nor 'This is a marketing email'. The US regex on line 36 is word-bounded (\\b(usa|united states)\\b) and would have caught it, but never runs.",
+     "fix": "Use a word-bounded check (re.search(r'\\bindia\\b', addr)) and test the US/EU/UK address patterns before the India one, or drop address sniffing for region when a country column is absent.",
+     "file": "00-hq/sales/desk/rules.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "\"India\" must now be a whole word, and a US sign beats an India sign",
+     "test": "test_desk.py: Indiana is not India"
+    },
+    {
+     "id": "R1-2",
+     "severity": "high",
+     "kind": "loophole",
+     "quote": "    if (lead.get(\"basis\") or \"\").lower() in (\"optin\", \"partner\"):",
+     "problem": "Opt-in and partner leads return True before the US postal check on line 65, so a US organisation that 'opted in' gets a commercial email with no postal address and no advertisement disclosure whenever SALES_POSTAL is unset — a CAN-SPAM violation the builder explicitly claims cannot happen.",
+     "proof": "may_write({basis: 'optin', country: 'US', website: 'https://prep.us', email: 'hello@prep.us', address: 'Austin, USA'}, postal='', ...) returns (True, 'optin') at line 56; footer(sender_without_postal, 'US') then skips lines 72-73, so the sent email has no postal address. The claim 'US only with a business postal address' is only enforced on the cold path.",
+     "fix": "Move the US postal requirement in may_write above the basis check (apply it to any lead whose region is US), or refuse all US drafts when sender postal is empty.",
+     "file": "00-hq/sales/desk/rules.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "US mail needs the postal address whether or not they opted in",
+     "test": "test_desk.py: US mail needs the postal address even when they opted in"
+    },
+    {
+     "id": "R1-3",
+     "severity": "high",
+     "kind": "loophole",
+     "quote": "          MAP_COUNTRY: ${{ inputs.map_country || 'IN' }}",
+     "problem": "Every scheduled run hardcodes map_country='IN', and rules.py line 28 then classifies ANY OpenStreetMap lead whose site TLD is not EU/UK as Indian — including organisations actually in the UK, US or anywhere else — so they get cold email under India rules, breaking 'never EU or UK cold' whenever Kalpa Leads searches a city outside India or the list mixes searches.",
+     "proof": "Scheduled run, lead {source: 'OpenStreetMap node/1 (ODbL)', website: 'https://londonprep.com', email: 'info@londonprep.com', address: 'London'}: region() skips the country column, map_country='IN' and tld 'com' is not in eu_tlds+uk_tlds, so line 28-29 returns 'IN'; may_write returns True with no postal and a UK org is cold-emailed (PECR/UK GDPR). The per-lead searched city is never recorded, so one flag covers the whole list.",
+     "fix": "Store the searched country per lead in the Kalpa Leads CSV and read it per row; never default the whole run to one country.",
+     "file": ".github/workflows/sales-desk.yml",
+     "proven": true,
+     "answer": "fixed",
+     "note": "The one-country-for-the-whole-list setting is gone. Kalpa Leads now writes a country per organisation, IN only when its map point is surely inside India; no sign means opt-in only",
+     "test": "test_kalpa_leads.py: country of ...; test_desk.py: a .com needs a stated country"
+    },
+    {
+     "id": "R1-4",
+     "severity": "medium",
+     "kind": "loophole",
+     "quote": "    if (lead.get(\"country\") or \"\").upper() in (\"IN\", \"US\", \"UK\", \"EU\"):",
+     "problem": "The CSV 'country' column is trusted absolutely and overrides the website TLD, so a lead row claiming country IN with a German site and address is cold-emailed in the EU, breaking the 'never EU cold' claim; the test at test_desk.py line 37 only covers the case where no country column is set.",
+     "proof": "may_write({country: 'IN', website: 'https://acad.de', email: 'info@acad.de', address: 'Berlin'}, '', set()) → region() returns 'IN' at line 27 without ever looking at the .de site, cold_ok passes, domain matches site, and the German organisation is drafted.",
+     "fix": "When the country column and the site TLD disagree, take the stricter of the two (or refuse the cold path).",
+     "file": "00-hq/sales/desk/rules.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "When signs disagree the strictest wins (EU, UK, unknown, US, India)",
+     "test": "test_desk.py: signs that disagree: the strictest wins"
+    },
+    {
+     "id": "R1-5",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "        elif ok and (email.split(\"@\")[1] in domains or len(out) >= cfg[\"per_day\"]):",
+     "problem": "The 90-day skip cooldown is dead code: a skipped lead that passes the 'already in the pipeline' gate on lines 69-70 is immediately blocked again because its own domain is in the domains set built from every pipeline record on line 64, so skipped deals can never be re-picked — contradicting config skip_cooldown_days=90 and README line 14 'skipped deals rest 90 days'.",
+     "proof": "A lead is tapped Skip → rec {stage: 'skipped', domain: 'sriacademy.in'} sits in pipe. 91 days later pick() runs: line 69 does not block (skipped and older than cooldown), but line 76 sees 'sriacademy.in' in domains (line 64 collected it from pipe) and returns 'per-domain or daily limit'. No code path ever removes a domain from that set.",
+     "fix": "Build the blocked-domain set only from records in active stages (card/sent/follow_card/followed_up), or exclude the skipped record's own domain when its cooldown has expired.",
+     "file": "00-hq/sales/desk/desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "A rested organisation no longer blocks its own domain",
+     "test": "test_desk.py: a skipped organisation comes back after 90 days"
+    },
+    {
+     "id": "R1-6",
+     "severity": "medium",
+     "kind": "false-claim",
+     "quote": "            f\"Hi {name} team,\\n\\nI'm writing from Kalpa Labs. I saw that {name} prepares students for competitive exams. \"",
+     "problem": "The template fallback asserts 'I saw that X prepares students for competitive exams' even when no fact from their site exists, so a cold email can contain a fabricated claim; README line 16 says every email 'Uses one fact from their own site'.",
+     "proof": "A lead with score '61' and ai_summary '' scores 61+2(role)=63 ≥ min_score 51, so it is picked; if the free models fail (draft() catches everything at line 101), the template is used and the email opens with a false 'I saw that …' statement backed by nothing read from the site.",
+     "fix": "Only use the template when ai_summary is non-empty, and build the opening line from that summary; otherwise leave the lead out with a reason.",
+     "file": "00-hq/sales/desk/desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "The template no longer says anything about their site",
+     "test": "test_desk.py: the template claims nothing about their site"
+    },
+    {
+     "id": "R1-7",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "          for _ in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1",
+     "problem": "Opt-out hashes reach the persistent suppress.json only through this git push; the Actions cache stores only state.json (lines 36 and 64), so if the push fails or any earlier step kills the job, Stop taps applied this run are lost and the people who said stop are emailed again.",
+     "proof": "A run applies a Stop tap → suppress.json is written in the workspace (desk.py line 248). The marketing autopilot pushes taps.json under a different concurrency group, so a rebase conflict or a transient push failure makes line 73 exit 1; the next run checks out the old suppress.json from git and the hash is gone, while the cache (state.json only) never held it.",
+     "fix": "Include suppress.json in the cached paths, or write opt-outs to the cache as well before attempting the push.",
+     "file": ".github/workflows/sales-desk.yml",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Stops are kept in the pipeline file as well and merged back on the next run",
+     "test": "test_desk.py: a stop survives a failed push"
+    },
+    {
+     "id": "R1-8",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "        if rec and t[\"a\"] in STAGE_FOR:",
+     "problem": "A Stop (or any) tap whose pipeline record is missing is silently dropped, so the opt-out is never written to suppress.json; after the state cache is evicted (GitHub evicts caches; nothing else holds the pipeline), re-applying the kept taps cannot restore prior opt-outs.",
+     "proof": "pipe = {} and taps = [{id: <valid 16-hex>, a: 'o', at: ...}]: line 146 pipe.get returns None, line 147 skips, so the ohash is never appended at line 152-153 and may_write will return True for that address on the next pick.",
+     "fix": "Handle the a=='o' case even when rec is missing by looking the hash up from the tap history, or keep a hash→address map in the cached state so Stops can always be honoured.",
+     "file": "00-hq/sales/desk/desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "A stop is recorded by its button id even when the deal is gone; and a missing pipeline now stops the desk",
+     "test": "test_desk.py: a stop counts even when the deal is no longer in the pipeline"
+    },
+    {
+     "id": "R1-9",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "            send(\"sendMessage\", env, chat_id=env[\"CEO_CHAT_ID\"], text=text, reply_markup=markup)",
+     "problem": "There is no error handling around the per-card Telegram sends: one failed send (bad token, network, Telegram 4xx) raises out of run(), the cards already delivered stay delivered, but lines 246-252 never run so state.json is not saved and the same leads are re-picked and re-carded next run.",
+     "proof": "CEO_CHAT_ID set, MARKETING_BOT_TOKEN invalid, two picked leads: telegram() (line 197 urlopen) raises on the first sendMessage, run() propagates, state.json is not written; the cache save step (if: always()) then persists the pre-run state, and tomorrow's run drafts and sends both cards again.",
+     "fix": "Wrap each send in try/except, count failures, and still save state for the cards that were delivered (or save state incrementally per card).",
+     "file": "00-hq/sales/desk/desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "A failed Telegram message no longer ends the run; the undelivered card is taken back and comes again",
+     "test": "test_desk.py: a card that never reached Akhil is not in the pipeline"
+    },
+    {
+     "id": "R1-10",
+     "severity": "medium",
+     "kind": "false-claim",
+     "quote": "calls record() here, which saves only the hashed lead id, the action and the time in taps.json (committed with",
+     "problem": "The whole follow-up and opt-out machinery depends on the marketing autopilot routing sd: buttons to record() and committing taps.json, but no autopilot code is in the pack and the sales workflow never commits taps.json, so the claim that taps come back is unverified; if the routing is absent every deal is auto-skipped after 7 days (desk.py line 173) and no opt-out is ever recorded.",
+     "proof": "The pack contains taps.py's record() but no caller: grep the provided files for 'sd:' outside desk.py's button definitions and taps.py's docstring — nothing calls record(). The builder's test list mentions test_autopilot.py but that file is not shown, so the sd: routing cannot be confirmed.",
+     "fix": "Include the autopilot's sd: dispatch code and a test that a simulated card tap reaches taps.json, or have desk.py poll the bot for sd: callbacks itself.",
+     "file": "00-hq/sales/desk/taps.py",
+     "proven": true,
+     "answer": "refused",
+     "note": "The routing exists, only our pack left it out: autopilot.py line 731 hands sd: taps to taps.record() and promo-autopilot.yml line 120 commits taps.json. Lesson: packs now include the callers"
+    },
+    {
+     "id": "R1-11",
+     "severity": "low",
+     "kind": "bug",
+     "quote": "        probs = lint(subject, text, recent)  # their words only: the link and footer are ours and fixed",
+     "problem": "lint runs on the model text before the offer link is appended, so a model-inserted link plus the appended offer link yields two links in the sent email even though max_links is 1.",
+     "proof": "Model returns a body containing 'https://example.com': lint counts 1 occurrence, 1 > cfg['max_links'] (1) is False, so it passes; line 228 then appends offer['link'] and the final body carries two links.",
+     "fix": "Lint the final body (text + link + footer) for the link-count check, or subtract the one known offer link.",
+     "file": "00-hq/sales/desk/desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Any link in the model's own words stops the draft",
+     "test": "test_desk.py: a link the model wrote stops the draft"
+    },
+    {
+     "id": "R1-12",
+     "severity": "low",
+     "kind": "security",
+     "quote": "          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}",
+     "problem": "Akhil's personal Telegram chat id is hardcoded as a fallback in a public repository, and cards with full email addresses default to that chat even when the CEO_CHAT_ID variable was deliberately left unset.",
+     "proof": "With vars.CEO_CHAT_ID undefined the expression evaluates to '1905524851', so any run with a bot token present sends the pipeline (names, addresses, email text) to chat 1905524851; the id is visible to anyone reading the public workflow.",
+     "fix": "Remove the hardcoded fallback and skip card delivery (dry-run style) when CEO_CHAT_ID is not set.",
+     "file": ".github/workflows/sales-desk.yml",
+     "proven": true,
+     "answer": "refused",
+     "note": "A Telegram chat id is not a secret: only our own bot can write to that chat. Falling back to printing cards, as proposed, would put addresses in the public log. Instead the desk now stops when no chat id is set"
+    }
+   ]
+  }
+ ],
+ "asks": [
+  {
+   "ask": "Use the Sellbird concept (find businesses, read their sites, write personal cold email) for Kalpa",
+   "met": "partly",
+   "why": "desk.py/README rebuild the concept with approval cards and rules, but the tap return path that drives follow-ups and opt-outs is only claimed (taps.py line 1: 'The marketing autopilot reads every tap on the Kalpa cards bot'); no autopilot code routing sd: buttons to taps.record is in the pack, and the sales workflow never commits taps.json, so the loop cannot be verified from this work"
+  },
+  {
+   "ask": "Enhance the marketing or sales team",
+   "met": "partly",
+   "why": "The desk exists and is tested offline (test_desk.py), but it is off until SALES_DESK=on, depends on a fresh Kalpa Leads list and on the unshown autopilot integration; several law-related rules it claims (never EU/UK cold, US postal) are broken by the code paths below"
+  }
+ ]
+}

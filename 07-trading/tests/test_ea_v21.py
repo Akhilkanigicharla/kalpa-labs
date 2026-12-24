@@ -76,5 +76,5 @@ def test_rule_on_buys_and_sells():
 
 def test_lock_floor_uses_spread_and_only_tightens():
     pl = (EA / "EA_XAUUSD" / "Execution" / "CProfitLock.mqh").read_text()
-    assert "MathMax(inp_MixLockR * r_px, 2.0 * spr + 0.10)" in pl
+    assert "MathMax(p.r * r_px, 2.0 * spr + 0.10)" in pl and "p.r = inp_MixLockR;" in pl
     assert "want < sl + step) || (s < 0 && want > sl - step))) return;" in pl

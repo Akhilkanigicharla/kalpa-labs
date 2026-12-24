@@ -527,7 +527,7 @@ function redrawPackBody(vals, x) {
     h("div", { class: "tscroll", tabindex: "0", role: "region", "aria-label": "EU AI Act dates" }, h("table", {}, h("thead", {}, h("tr", {}, h("th", { scope: "col", text: "Date" }), h("th", { scope: "col", text: "What applies" }))),
       h("tbody", {}, p.ai_act.map((a) => h("tr", {}, h("td", { class: "nowrap", text: a.date }), h("td", { text: a.what })))))),
     h("h3", { text: "4. 30-day monitoring setup (free, self-hosted)" }),
-    h("ol", {}, p.monitoring.map((t) => h("li", { text: t }))),
+    h("ol", {}, p.monitoring.map((t) => h("li", { text: fill(t, vals) }))),
     h("h4", { text: "Sources" }), h("ul", { class: "small" }, p.sources.map((t) => h("li", { text: t }))),
     h("p", { class: "notice", text: p.notice }));
 }

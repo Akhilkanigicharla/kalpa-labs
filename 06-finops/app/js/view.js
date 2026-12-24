@@ -121,7 +121,7 @@ export function packMarkdown(pack, vals, x) {
   L.push("## 3. EU AI Act dates", "", "| Date | What applies |", "|---|---|");
   for (const a of pack.ai_act) L.push(`| ${a.date} | ${md(a.what)} |`);
   L.push("", "## 4. 30-day monitoring setup (free, self-hosted)", "");
-  for (const s of pack.monitoring) L.push(`- ${s}`);
+  for (const s of pack.monitoring) L.push(`- ${fill(s, vals)}`);
   L.push("", "## Sources", "");
   for (const s of pack.sources) L.push(`- ${s}`);
   L.push("", `> ${pack.notice}`, "");

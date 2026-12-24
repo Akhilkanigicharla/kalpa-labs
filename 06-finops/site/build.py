@@ -1,144 +1,72 @@
-"""A192: build the public Ledger Peaks site into 06-finops/site/_dist (20 SEO checks, 00-hq/design/SEO-CHECKS.md).
+"""Build the Ledger Peaks app into 06-finops/site/_dist exactly as the company site serves it (rebuild, 24 Dec 2026).
 
-  python3 06-finops/site/build.py            # SITE_URL env overrides the host (default: the Netlify free subdomain)
+  python3 06-finops/site/build.py            # SITE_URL env overrides the host (default: the company site)
 
-Sources stay in 06-finops/design (landing.html, xray.html, lp.css, lp.js, intake.js); this script only
-copies them, fixes the asset paths, and adds the SEO head, robots.txt, sitemap.xml, llms.txt and 404.html.
-Not deployed here (rule 9): it goes live only on Akhil's "go".
+The product lives in 06-finops/app and ships at https://kalpalabs.dpdns.org/ledger-peaks/ through
+00-hq/launch/stage_apps.sh (only with LEDGERPEAKS_LIVE=1, after Akhil's go). This script makes a local copy of that layout
+for the tests and checks (SEO 20, tap feel at 390 px, Playwright flows in tests/test_app_ui.py, eng_check "finops-site"):
+  _dist/                   the committed company site (00-hq/site, without tests, notes, node_modules and function code),
+                           so every shared file the app links to ("tap.js", tap.css, motion.*, region.js, v2/, kui/, fonts,
+                           favicons, the legal pages) is there as it is live;
+  _dist/ledger-peaks/      the app (index.html, lp.css, og.png, js/, data/), added to the sitemap and llms.txt;
+  _dist/netlify/functions/ only the route lines of the company's functions (so link checks know /apps/pay/:item exists);
+  _dist/_headers           the extra /ledger-peaks/* policy that 00-hq/site/netlify.toml sends.
+Not deployed here (rule 9).
 """
-import html, json, os, re, shutil
+import os, re, shutil, subprocess
 from datetime import date
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DESIGN = ROOT / "06-finops/design"
+APP = ROOT / "06-finops/app"
+CO = ROOT / "00-hq/site"
 DIST = HERE / "_dist"
-SITE = os.environ.get("SITE_URL", "https://ledger-peaks.netlify.app").rstrip("/")
-FONTS = ["anek-latin-latin-400-normal.woff2", "anek-latin-latin-600-normal.woff", "anek-latin-latin-700-normal.woff", "rozha-one-latin-400-normal.woff"]
+SITE = os.environ.get("SITE_URL", "https://kalpalabs.dpdns.org").rstrip("/")
+SKIP = {"tests", "netlify", "node_modules", "v2-home"}
+SKIP_FILES = {"package.json", "package-lock.json", "lighthouserc.json", "test_headers.py", "netlify.toml"}
 
-# page in _dist -> (source, title 30-60, description 70-160)
-PAGES = {
-    "index.html": ("landing.html", "Ledger Peaks · AI bill in rupees per customer",
-                   "Turn your OpenAI, Anthropic, Gemini or Langfuse usage logs into rupees per customer and feature, plus a DPDP "
-                   "checklist. Free X-ray in 48 hours."),
-    "sample-x-ray.html": ("xray.html", "Sample LLM Bill X-ray report · Ledger Peaks",
-                          "A sample LLM Bill X-ray for a made-up Indian AI startup: cost per customer in rupees, margin, three "
-                          "savings ideas and a DPDP score."),
-}
-ORG = {"@type": "Organization", "@id": f"{SITE}/#org", "name": "Kalpa Labs", "url": "https://kalpalabs.dpdns.org/",
-       "address": {"@type": "PostalAddress", "addressLocality": "Hyderabad", "addressRegion": "Telangana", "addressCountry": "IN"}}
+# The /ledger-peaks/* policy that 00-hq/site/netlify.toml adds on top of the site-wide one: no inline script or style,
+# the worker from this site only, network only to this site (prices and the pack check).
+CSP = ("default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; "
+       "worker-src 'self'; manifest-src 'self'; frame-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; "
+       "object-src 'none'; upgrade-insecure-requests")
 
+LLMS = """
+## Ledger Peaks
 
-def url_of(name):
-    return f"{SITE}/" if name == "index.html" else f"{SITE}/{name[:-5]}"
+Ledger Peaks, by Kalpa Labs, is an AI cost X-ray: drop the usage exports you already have (OpenAI, Anthropic, Azure OpenAI, AWS Bedrock, Google Vertex AI, OpenRouter, LiteLLM, Langfuse or a plain CSV) and the browser shows cost per customer, feature and model, daily spikes, a month-end forecast and savings what-ifs from live public model prices. Files are read on the visitor's device and never uploaded.
 
-
-def seo_head(name, title, desc):
-    url = url_of(name)
-    if name == "index.html":
-        graph = [ORG, {"@type": "WebSite", "@id": f"{SITE}/#site", "name": "Ledger Peaks", "url": f"{SITE}/",
-                       "publisher": {"@id": f"{SITE}/#org"}},
-                 {"@type": "Service", "name": "LLM Bill X-ray", "provider": {"@id": f"{SITE}/#org"}, "areaServed": "IN",
-                  "description": desc, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR",
-                                                  "description": "Free 2-page X-ray of one usage export"}}]
-    else:
-        graph = [ORG, {"@type": "WebPage", "name": title, "url": url, "description": desc,
-                       "isPartOf": {"@type": "WebSite", "url": f"{SITE}/"}}]
-    e = lambda t: html.escape(t, quote=True)
-    return (f'<meta name="description" content="{e(desc)}">\n<link rel="canonical" href="{url}">\n'
-            '<meta property="og:type" content="website"><meta property="og:site_name" content="Ledger Peaks">\n'
-            f'<meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">\n'
-            f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.png">\n'
-            '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">\n'
-            '<meta property="og:image:alt" content="Ledger Peaks: which customer is your AI bill eating?">\n'
-            f'<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="{SITE}/og.png">\n'
-            '<link rel="icon" href="data:,">\n'
-            f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": graph})}</script>\n')
-
-
-def page(src, name, title, desc):
-    t = (DESIGN / src).read_text()
-    for f in ("tokens.css", "tap.css", "tap.js"):  # tap.*: Kalpa tap feedback
-        t = t.replace(f"../../00-hq/design/{f}", f"vendor/{f}")
-    t = t.replace('href="landing.html"', 'href="/"').replace('href="xray.html"', 'href="/sample-x-ray"')
-    t = t.replace('class="logo" href="#"', 'class="logo" href="/"')
-    # the sample company's name is written into the HTML (the sample H1 was empty until JS ran: crawlers saw no heading)
-    data = json.loads(re.search(r'<script id="lp-data" type="application/json">(.*?)</script>', t, flags=re.S).group(1))
-    t = t.replace('data-lp="company" data-lp-fmt="raw"></', f'data-lp="company" data-lp-fmt="raw">{html.escape(data["company"])}</')
-    if name == "sample-x-ray.html":  # the public sample ends with a way forward, not a dead end (the client report keeps its note)
-        t = t.replace(SAMPLE_NEXT_OLD, SAMPLE_NEXT_NEW)
-        assert SAMPLE_NEXT_NEW in t, "xray.html next-step note changed: update SAMPLE_NEXT_OLD in build.py"
-    t = re.sub(r"<title>.*?</title>", f"<title>{html.escape(title)}</title>", t, count=1, flags=re.S)
-    t = re.sub(r'<meta name="description"[^>]*>\n?', "", t)
-    t = t.replace("</title>\n", "</title>\n" + seo_head(name, title, desc), 1)
-    # inline page scripts move to a file so the CSP can stay script-src 'self'
-    js = name.replace(".html", ".page.js")
-    inline = re.findall(r"<script>(.*?)</script>", t, flags=re.S)
-    if 'onclick="print()"' in t:  # inline handlers are blocked by the CSP too
-        t = t.replace('onclick="print()"', "data-print")
-        inline.append("document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));")
-    if inline:
-        (DIST / js).write_text("\n".join(inline))
-        t = re.sub(r"<script>.*?</script>", "", t, flags=re.S)
-        t = t.replace("</body>", f'<script src="{js}"></script>\n</body>', 1)
-    return t
-
-
-SAMPLE_NEXT_OLD = ('<div class="note"><b>Next step:</b> a 15-minute call to walk through your heaviest customer, '
-                   'or the ₹4,999 Audit + Starter Pack.</div>')
-SAMPLE_NEXT_NEW = ('<div class="note"><b>Next step:</b> get this report for your own usage, free, in 48 hours.'
-                   '<p class="ctas" style="display:flex;flex-wrap:wrap;gap:12px;margin:12px 0 0">'
-                   '<a class="btn btn-primary" href="/#xray">Get my free X-ray</a>'
-                   '<a class="btn btn-ghost" href="mailto:hustlerlobo29@gmail.com?subject=Ledger%20Peaks%20call">Ask for a 15-minute call</a></p></div>')
-
-NOT_FOUND = """<!doctype html>
-<html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Page not found · Ledger Peaks</title><meta name="robots" content="noindex">
-<link rel="stylesheet" href="/vendor/tokens.css"><link rel="stylesheet" href="/lp.css"><link rel="stylesheet" href="/vendor/tap.css"><script src="/vendor/tap.js" defer></script></head>
-<body><main class="wrap" style="padding:48px 0"><h1>This page is not here</h1>
-<p>The link may be old. <a href="/" style="display:inline-flex;min-height:44px;align-items:center">Go to Ledger Peaks home</a></p></main></body></html>
-"""
-
-LLMS = """# Ledger Peaks
-
-> Ledger Peaks, by Kalpa Labs (Hyderabad, India), turns an AI company's LLM usage export (OpenAI, Anthropic, Gemini, LiteLLM or Langfuse) into rupees per customer and per feature, with savings ideas and a DPDP checklist. It reads metadata only (model, tokens, customer id, feature), never prompts.
-
-- [Home and free X-ray form]({site}/): send one usage export, get a 2-page X-ray in 48 hours, free.
-- [Sample X-ray]({site}/sample-x-ray): what the report looks like, on synthetic data.
-
-The X-ray is free. The one-off Audit + Starter Pack is ₹4,999. The monthly plans shown on the page (Starter, Growth, Scale) are\ncoming soon and not on sale yet. Uploaded files are deleted 14 days after upload.
+- [Ledger Peaks X-ray]({site}/ledger-peaks/): free, no sign-up.
+- [Audit pack]({site}/ledger-peaks/#pack): one payment (₹4,999 in India, US$299 elsewhere); guardrails policies, evidence mapped to NIST AI RMF and ISO/IEC 42001 controls, EU AI Act dates and a 30-day monitoring setup. Evidence for the buyer's own review, not a certification.
 """
 
 
 def build():
     shutil.rmtree(DIST, ignore_errors=True)
-    (DIST / "vendor/fonts").mkdir(parents=True)
-    for f in ("tokens.css", "tap.css", "tap.js"):
-        shutil.copy(ROOT / "00-hq/design" / f, DIST / "vendor" / f)
-    for f in FONTS:
-        shutil.copy(ROOT / "00-hq/design/fonts" / f, DIST / "vendor/fonts" / f)
-    css = (DESIGN / "lp.css").read_text().replace("../../00-hq/design/fonts/", "vendor/fonts/")
-    (DIST / "lp.css").write_text(css)
-    for f in ("lp.js", "intake.js"):
-        shutil.copy(DESIGN / f, DIST / f)
-    shutil.copy(HERE / "og.png", DIST / "og.png")
-    for name, (src, title, desc) in PAGES.items():
-        (DIST / name).write_text(page(src, name, title, desc))
-    (DIST / "404.html").write_text(NOT_FOUND)
-    today = date.today().isoformat()
-    urls = "".join(f"<url><loc>{url_of(n)}</loc><lastmod>{today}</lastmod></url>" for n in PAGES)
-    (DIST / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
-                                      f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
-    (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n")
-    (DIST / "llms.txt").write_text(LLMS.format(site=SITE))
-    # Netlify: security headers (HSTS, CSP, no framing) + clean URLs; the API is not deployed until Akhil's go.
+    files = subprocess.run(["git", "ls-files", "-z", "--", "."], cwd=CO, capture_output=True, check=True).stdout.decode().split("\0")
+    for f in filter(None, files):
+        parts = Path(f).parts
+        if parts[0] in SKIP or f in SKIP_FILES or f.endswith(".md") or Path(f).name.startswith("."):
+            continue
+        (DIST / f).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(CO / f, DIST / f)
+    shutil.copytree(APP, DIST / "ledger-peaks")
+    # the company's function routes, as comments only (no code), so the link checks know /apps/pay/:item is served
+    routes = [f"// {fn.name}: {m.group(0)}" for fn in sorted((CO / "netlify/functions").glob("*.mjs"))
+              for m in [re.search(r"config\s*=\s*\{[^}]*\}", fn.read_text())] if m]
+    (DIST / "netlify/functions").mkdir(parents=True)
+    (DIST / "netlify/functions/routes.mjs").write_text("// Route lines of 00-hq/site/netlify/functions, for local link checks.\n" + "\n".join(routes) + "\n")
+    sm = DIST / "sitemap.xml"
+    sm.write_text(sm.read_text().replace("</urlset>", f"  <url><loc>{SITE}/ledger-peaks/</loc><lastmod>{date.today().isoformat()}</lastmod></url>\n</urlset>"))
+    llms = DIST / "llms.txt"
+    llms.write_text(llms.read_text().rstrip("\n") + "\n" + LLMS.format(site=SITE))
     (DIST / "_headers").write_text(
-        "/vendor/fonts/*\n  Cache-Control: public, max-age=31536000, immutable\n"
+        "/ledger-peaks/data/*\n  Cache-Control: public, max-age=3600\n"
         "/*\n  Strict-Transport-Security: max-age=31536000; includeSubDomains\n  X-Frame-Options: DENY\n"
-        "  X-Content-Type-Options: nosniff\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()\n  Referrer-Policy: strict-origin-when-cross-origin\n"
-        "  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; "
-        "script-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'\n")
+        "  X-Content-Type-Options: nosniff\n  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()\n"
+        "  Referrer-Policy: strict-origin-when-cross-origin\n  Cross-Origin-Opener-Policy: same-origin\n"
+        f"  Content-Security-Policy: {CSP}\n")
     return DIST
 
 

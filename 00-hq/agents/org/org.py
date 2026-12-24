@@ -1,6 +1,6 @@
 """A530: Kalpa Labs as a full specialist company (Akhil, 22 Dec 2026: "only 20 roles ... that's why output are shit").
 
-roles.json (built by build_roles.py) holds 101 specialist roles in 13 departments. Each role has:
+roles.json (built by build_roles.py) holds 107 specialist roles in 13 departments. Each role has:
   kind      the free-model route it writes with (runner.ROUTES[kind]: the best free model for that kind of work first)
   does      its one-line job;  checks  what its reviewer rejects;  machine  checks run in code before any judge (0 tokens)
   reviewer  who checks it (never itself: maker-checker / four-eyes); every department has one gate role

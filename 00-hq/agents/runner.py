@@ -15,7 +15,7 @@ import memory  # noqa: E402  A171 lesson memory
 import facts_check  # noqa: E402  A479 claim check in code before Vigil
 import team_checks  # noqa: E402  A491 legal quotes, advisory sources + maths checked in code before Vigil
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org"))
-import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
+import org  # noqa: E402  A530 the specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
 import context_read  # noqa: E402

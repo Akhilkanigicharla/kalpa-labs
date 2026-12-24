@@ -53,5 +53,15 @@ for r in recipes:
         hits = [1 for dp, _, fs in os.walk(os.path.join(ROOT, "00-hq/vendor/agency-agents")) if r["playbook"] + ".md" in fs]
         hits += [1] if os.path.isfile(os.path.join(ROOT, "00-hq/agents/sops", r["playbook"] + ".md")) else []  # A479 role SOPs
         assert hits, r["playbook"]
+# A613: a recipe that names a role hands it to the task, and the role is real
+import sys as _s; _s.path.insert(0, os.path.join(ROOT, "00-hq/agents/org"))
+import org  # noqa: E402
+for r in recipes:
+    if r.get("role"):
+        role = org.roles()[r["role"]]
+        assert r["owner"] in role["aliases"] and r["kind"] == role["kind"], r["key"]
+Rrole = [{"key": "k", "world": "b1", "owner": "Atithi", "role": "design-first-visitor", "days": "daily", "title": "t", "details": "d"}]
+q, added, _ = feeder.feed("b1", MON, setup([]), Rrole)
+assert q[-1]["role"] == "design-first-visitor"
 assert {r["world"] for r in recipes} == set(WORLD_DIR), "every world gets recurring work"
 print("feeder: all tests passed")

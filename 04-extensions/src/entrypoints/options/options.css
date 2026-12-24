@@ -72,7 +72,7 @@ h3.sub { margin: 16px 0 4px; font: 560 17px/1.2 var(--f-display); }
   /* the list spans many rows, so row gaps become margins (empty rows then take no space) */
   .wrap { max-width: 1000px; grid-template-columns: 232px minmax(0, 1fr); column-gap: 32px; row-gap: 0; }
   .wrap > * { grid-column: 2; margin-bottom: 16px; } .wrap > .top, .wrap > .rule-dots { grid-column: 1 / -1; }
-  .jump { grid-column: 1; grid-row: 3 / span 60; align-self: start; top: 16px; flex-direction: column; gap: 14px; overflow: visible; box-shadow: none; padding: 0; }
+  .jump { grid-column: 1; grid-row: 3 / span 60; align-self: start; top: 16px; flex-direction: column; gap: 16px; overflow: visible; box-shadow: none; padding: 0; }
   .jump > div { display: flex; flex-direction: column; gap: 2px; }
   .jump b { display: block; padding: 0 12px 4px; font: 700 11px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .jump a { min-height: 36px; }

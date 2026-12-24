@@ -53,7 +53,7 @@ WORLDS = {
     "kit-tracker-site": ("03-kits/tracker-app/web", ["03-kits/tracker-app/web/_headers"], [], "03-kits/design"),
     "finops": ("06-finops/src", [], [], "06-finops/design"),
     "trading": ("07-trading/src", [], [], "07-trading/design"),
-    "finops-site": ("06-finops/site/_dist", ["06-finops/site/_dist/_headers"], ["06-finops/src/api"], "06-finops/design"),  # built output: run 06-finops/site/build.py first
+    "finops-site": ("06-finops/site/_dist/ledger-peaks", ["06-finops/site/_dist/_headers"], ["06-finops/src/api"], "06-finops/design"),  # built output: run 06-finops/site/build.py first
     # 22 Dec 2026 standard gate (00-hq/quality/standard): every product gets the checks that fit it. Python/Node worlds with
     # no public pages get secrets, timeouts, shell and eval checks, like "kits".
     "agents": ("00-hq/agents", [], [], "00-hq/agents"),
@@ -560,7 +560,8 @@ def run(name):
         add("Inline on*= handlers", not handlers, ", ".join(handlers[:4]))
         spa = re.search(r'from = "/\*"\s*\n\s*to = "/index\.html"\s*\n\s*status = 200', conf)
         has404 = bool(spa) or any(p.name.startswith("404") for p in pages) or (ROOT / web / "404.html").exists() or (ROOT / web / "pages/404.astro").exists() \
-            or (ROOT / web).parent.joinpath("src/pages/404.astro").exists()  # Astro source, so an unbuilt dist/ doesn't fail it
+            or (ROOT / web).parent.joinpath("src/pages/404.astro").exists() \
+            or (ROOT / web).parent.joinpath("404.html").exists()  # Astro source, so an unbuilt dist/ doesn't fail it; or an app served in a folder of a site whose 404 covers it (Ledger Peaks)
         add("Custom 404 page", has404, "single-page app: unknown paths open the app" if spa else "" if has404 else "add a 404 page")
     blank = [p.name for p in pages if blank_without_noopener(p.read_text(encoding="utf-8", errors="ignore"))]
     add("target=_blank has rel=noopener", not blank, ", ".join(blank[:4]))

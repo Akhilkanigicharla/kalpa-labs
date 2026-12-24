@@ -16,8 +16,7 @@ BASE = "https://kits.example.org"
 
 @pytest.fixture(scope="module")
 def site(tmp_path_factory):
-    out, pages = S.build(tmp_path_factory.mktemp("shop") / "dist", BASE)
-    return out, pages
+    return S.build(tmp_path_factory.mktemp("shop") / "dist", BASE)   # (out, pages)
 
 
 def html(site, p):

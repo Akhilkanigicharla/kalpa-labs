@@ -1,0 +1,58 @@
+[
+  {
+    "ok": true,
+    "msg": "built package tab-lifeboat-2.8.0-firefox.zip"
+  },
+  {
+    "ok": true,
+    "msg": "Firefox 161.0"
+  },
+  {
+    "ok": true,
+    "msg": "manifest v3, id tab-lifeboat@kalpalabs.dpdns.org"
+  },
+  {
+    "ok": true,
+    "msg": "Firefox tab groups: ok"
+  },
+  {
+    "ok": true,
+    "msg": "saved 8 tabs, 1 group"
+  },
+  {
+    "ok": true,
+    "msg": "restore reopened 5 tabs"
+  },
+  {
+    "ok": true,
+    "msg": "all 5 pages are back"
+  },
+  {
+    "ok": true,
+    "msg": "group back: {\"color\":\"purple\",\"n\":2,\"title\":\"Research\"}"
+  },
+  {
+    "ok": true,
+    "msg": "second restore opens nothing twice (5 already open)"
+  },
+  {
+    "ok": true,
+    "msg": "Google Drive backup says 'not yet' on Firefox instead of failing"
+  },
+  {
+    "ok": true,
+    "msg": "insights stay off without Firefox's own yes: \"Firefox didn't allow it, so insights stay off.\""
+  },
+  {
+    "ok": true,
+    "msg": "feedback is not sent without Firefox's own yes"
+  },
+  {
+    "ok": true,
+    "msg": "permissions: tabs, tabGroups, alarms, storage, unlimitedStorage, contextMenus"
+  },
+  {
+    "ok": true,
+    "msg": "settings page notes: [\"No backup file yet. It keeps a copy of your tabs outside Firefox.\"]"
+  }
+]

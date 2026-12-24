@@ -31,7 +31,7 @@
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Is Map Story free?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every editing feature is free and you can export 720p MP4 videos with a small Made with Kalpa Map Story mark. Pro adds 1080p and 4K, no mark, the night look and a commercial licence."}},
 {"@type":"Question","name":"Are my stories uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Stories are saved in your own browser and videos are made on your own device. Only live data requests (a data set and a country code) reach our server."}}]}]}</script>
-<link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"><link rel="stylesheet" href="/map-story/studio.css"></head>
+<link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/map-story/studio.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
 <body data-page="studio">
 <a class="skip" href="#ms-editor">Skip to the scene editor</a>
 <header class="top"><div class="top-in studio-top">
@@ -84,7 +84,7 @@
         <ol class="timeline" id="ms-timeline" aria-label="Scenes in order"></ol>
         <div class="row tl-actions"><button type="button" class="btn" id="ms-add-scene" disabled>Add scene</button><span class="small muted" id="ms-total"></span></div>
 
-        <form class="scene" id="ms-scene" novalidate autocomplete="off">
+        <form class="scene" id="ms-scene" novalidate autocomplete="off" data-local-only>
           <fieldset id="ms-scene-fields" disabled>
           <legend id="ms-scene-legend">Scene 1</legend>
 
@@ -175,7 +175,7 @@
       </div>
 
       <div role="tabpanel" id="panel-story" aria-labelledby="tab-story" hidden>
-        <form class="scene" id="ms-story" novalidate autocomplete="off">
+        <form class="scene" id="ms-story" novalidate autocomplete="off" data-local-only>
           <fieldset id="ms-story-fields" disabled>
           <legend class="sr">Story settings</legend>
           <label for="g-title">Title</label>

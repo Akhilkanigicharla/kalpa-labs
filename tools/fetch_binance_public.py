@@ -1,6 +1,6 @@
 """Download free public Binance history (data.binance.vision, no account, no key) for the crypto bot backtest.
 Writes compact gzip CSVs into ./out. Read-only public market data."""
-import csv, gzip, io, os, re, sys, zipfile, urllib.parse, urllib.request, xml.etree.ElementTree as ET
+import csv, gzip, io, os, re, sys, time, zipfile, urllib.error, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from collections import defaultdict
@@ -14,8 +14,12 @@ def get(url, tries=4):
     url = urllib.parse.quote(url, safe=":/?&=%")  # a few symbols have non-ASCII names
     for i in range(tries):
         try:
-            with urllib.request.urlopen(url, timeout=60) as r:
+            with urllib.request.urlopen(url, timeout=30) as r:
                 return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (403, 404):  # the file does not exist: do not retry
+                raise
+            err = e
         except Exception as e:  # noqa
             err = e
     raise err
@@ -81,11 +85,15 @@ def daily_tail(sym, market, last_date, end_date):
     """Daily files for the days after the last monthly file."""
     root = "data/spot/daily/klines" if market == "spot" else "data/futures/um/daily/klines"
     rows, d = [], last_date + timedelta(days=1)
+    if (end_date - last_date).days > 45:  # delisted long ago: nothing newer exists
+        return rows
     while d <= end_date:
         try: rows += rows_from_zip(f"{root}/{sym}/1d/{sym}-1d-{d:%Y-%m-%d}.zip")
         except Exception: pass
         d += timedelta(days=1)
     return rows
+
+T0 = time.time()
 
 def main():
     os.makedirs("out", exist_ok=True)
@@ -93,7 +101,7 @@ def main():
     prefixes, _ = s3_list("data/spot/monthly/klines/")
     allsyms = {p.rstrip("/").split("/")[-1] for p in prefixes}
     syms = sorted(s for s in allsyms if keep_symbol(s, allsyms))
-    print("spot USDT symbols ever listed (after filters):", len(syms), "of", len(allsyms))
+    print("spot USDT symbols ever listed (after filters):", len(syms), "of", len(allsyms), flush=True)
     data = {}
     with ThreadPoolExecutor(32) as ex:
         for sym, rows in ex.map(fetch_symbol_daily, syms):
@@ -102,7 +110,7 @@ def main():
                 for r in rows:
                     d[ts_to_dt(r[0]).date()] = (float(r[1]), float(r[2]), float(r[3]), float(r[4]), float(r[7]))
                 data[sym] = d
-    print("symbols with data:", len(data))
+    print("symbols with data:", len(data), "seconds", round(time.time() - T0), flush=True)
     # monthly rank by median 30-day quote volume; keep symbols ever in the top 25 (bias-free on Binance listings)
     first = {s: min(d) for s, d in data.items()}
     keepers, ranks = set(), []
@@ -121,7 +129,7 @@ def main():
             keepers.add(s)
         m = (m.replace(day=28) + timedelta(days=5)).replace(day=1)
     keepers |= {"BTCUSDT", "ETHUSDT"}
-    print("symbols ever in monthly top 25:", len(keepers))
+    print("symbols ever in monthly top 25:", len(keepers), "seconds", round(time.time() - T0), flush=True)
     # add the days after the last monthly file for keepers
     def tail(s):
         return s, daily_tail(s, "spot", max(data[s]), end_date)

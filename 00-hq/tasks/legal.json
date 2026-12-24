@@ -1681,9 +1681,9 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "CEO-b2-20261223-2",
-  "updated": "2026-12-24T18:52:34Z",
+  "updated": "2026-12-24T19:20:37Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "glm-4.7-flash",
+  "vmodel": "facts_check",
   "role": "legal-contracts",
   "scores": {
    "accuracy": 5,
@@ -1691,10 +1691,13 @@
    "complete": 4,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n* L7 (Urgency): Draft says \"opens soon\" (P0). Add a specific launch date.\n* L3/L13 (Deal price): Draft says \"lock in the **₹99, 30‑day unlock price**\" (P1). Add timestamp and \"may change\" disclaimer.\n* L26 (Privacy): Draft says \"keeps file local\" (P0). Add contact info for privacy.\n* L1 (Identity): Draft has no footer with legal name/address (P0). Add Kalpa Labs details.\n* L4 (Refunds): Draft has no refund policy (P0). Add refund terms.",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- line 5: the quoted words \"keeps file local\" are not in the file reviewed; copy them exactly or drop the finding",
   "draft_prev": "Scope: `00-hq/knowledge/CEO-b2-20261223-2.md` · SEO page draft for Kalpa Photo Studio\nFindings:\n1. P2 · L7 · \"opens soon\" · Rule: Urgency claims must be true and dated · Fix: Add launch date or remove urgency phrase · Facts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": 18
+  "best_rank": 18,
+  "lint_last": [
+   "line 5: the quoted words \"keeps file local\" are not in the file reviewed; copy them exactly or drop the finding"
+  ]
  },
  {
   "id": "L-R-b4-seo-20261223",
@@ -1713,7 +1716,7 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "R-b4-seo-20261223",
-  "updated": "2026-12-24T18:54:34Z",
+  "updated": "2026-12-24T19:24:48Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
@@ -1726,7 +1729,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n*   L1: Add footer with Kalpa Labs legal name, address, and contact email/phone.\n*   L26: Add specific data retention period and a contact email/phone for privacy queries.\n*   L7: Add a specific date or \"TBA\" for the \"opens soon\" claim in the FAQ.",
   "draft_prev": "Scope: 00-hq/knowledge/R-b4-seo-20261223.md · Legal check of SEO page draft for Tab Lifeboat\nFindings:\n1. P0 · L7 · \"It will open soon.\" · Rule: Urgency or availability claims like \"opens soon\" must be true and dated · Fix: It will open soon (Date: TBA when payment setup is complete).\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": 14
+  "best_rank": 14,
+  "last_error": "no model answered"
  },
  {
   "id": "L-R-b5-post-20261223",

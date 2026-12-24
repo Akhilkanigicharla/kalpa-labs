@@ -1,7 +1,7 @@
 ; Kalpa gold EA v2.3 brain - DEMO. 24 Dec 2026 (A573). Akhil: the pick between his rule and v2.2 "depends on the ML brain".
 ; For each trade the exit brain (Execution/CExitBrain.mqh) picks A = Akhil's rule (+0.5R -> entry + costs, steps) or B = v2.2 (+1.5R -> +0.5R).
 ; Each pick is logged once per ticket. Way back: Demo_v22b_akhil_10K.set. Simulated result: research/validation/exit-brain-live-2026-12-24.md.
-; A574 (24 Dec): holiday-eve cut at 19:00 server (was 16:00): CME gold's 24 Dec early close is 18:45 UTC = 20:45 server, so the bot can trade until 2h before it.
+; A574 (24 Dec): Akhil: new trades "until market close". Holiday-eve cut at 21:00 server: CME gold closes 24 Dec at 18:45 UTC = 20:45 server, so entries run to the close.
 inp_Stage=3
 inp_Program=8
 inp_AccountSize=10000
@@ -20,7 +20,7 @@ inp_DailyLossLimit=100
 inp_KillSwitchEnabled=true
 inp_PushAlerts=true
 inp_HolidayCutDates=2026.12.24,2026.12.31
-inp_HolidayCutHour=19
+inp_HolidayCutHour=21
 inp_EntryRoomSlipMult=1.25
 inp_DryRun=false
 inp_W_FreshLongH1=0.0

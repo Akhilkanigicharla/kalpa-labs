@@ -59,8 +59,8 @@ def test_ea_scores_match_the_tested_model():
 def test_brain_defaults_off_and_preset_adds_only_the_switch():
     assert re.search(r"input int\s+inp_MixExitBrain\s*=\s*0;", BRAIN)
     a, b = _keys("Demo_v22b_akhil_10K.set"), _keys("Demo_v23_brain_10K.set")
-    # A574: holiday-eve cut moved from 16:00 to 19:00 server: CME gold closes 24 Dec at 18:45 UTC (20:45 server)
-    assert {k: v for k, v in b.items() if a.get(k) != v} == {"inp_MixExitBrain": "1", "inp_HolidayCutHour": "19"}
+    # A574: Akhil "until market close": holiday-eve cut 21:00 server, after the 20:45 server close
+    assert {k: v for k, v in b.items() if a.get(k) != v} == {"inp_MixExitBrain": "1", "inp_HolidayCutHour": "21"}
 
 
 def test_rule_sets_match_the_replay():

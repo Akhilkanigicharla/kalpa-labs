@@ -19,14 +19,16 @@ CHAIN = [
     (runner.GM, runner.GM_URL, "gemma-4-26b-a4b-it", 30000),
     (runner.GQ, runner.GQ_URL, "openai/gpt-oss-120b", 9000),
 ]
-WANTED = 2  # two different models: together they miss less than one
+WANTED = 1  # the second reader is Qwen4 on GitHub's own machine: together they miss less than one
 PATIENCE = 900  # seconds: with one answer in hand after 15 minutes, nobody waits for a second (24 Dec: 24 minutes for nothing)
 
 
-LOCAL = ("KL_LOCAL_URL", "{KL_LOCAL_URL}/v1/chat/completions", "gemma-4-E4B (on this machine)", 9000)  # last resort: small, slow, no quota
+# No daily or weekly limit, so it reads every pack. 24 Dec 2026, the old sales desk: 5 real problems of 12 findings in 37 minutes; one of them
+# was new. On the same machine gpt-oss-20b, Gemma 4 26B and Gemma 4 E4B gave no answer.
+LOCAL = ("KL_LOCAL_URL", "{KL_LOCAL_URL}/v1/chat/completions", "Qwen4-35B-A3B 2-bit (on this machine)", 60000)
 ROOM = {runner.OR_URL: {"max_tokens": 24000, "reasoning": {"effort": "high"}}, runner.GM_URL: {"max_tokens": 32000},
         runner.GQ_URL: {"max_tokens": 3000, "reasoning_effort": "low"},  # Groq counts the room asked for against 8,000 tokens a minute
-        runner.CF_URL: {"max_tokens": 12000}, LOCAL[1]: {"max_tokens": 6000}}
+        runner.CF_URL: {"max_tokens": 12000}, LOCAL[1]: {"max_tokens": 14000, "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.01}}
 
 
 def send(entry, messages, env):
@@ -36,7 +38,7 @@ def send(entry, messages, env):
     token = "local" if key == "KL_LOCAL_URL" else env[key]
     body = json.dumps({"model": model, "messages": messages, "temperature": 0.2, **ROOM[url]}).encode()
     req = urllib.request.Request(where, data=body, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "kalpa-review"})
-    with urllib.request.urlopen(req, timeout=1500 if key == "KL_LOCAL_URL" else 420) as r:
+    with urllib.request.urlopen(req, timeout=5400 if key == "KL_LOCAL_URL" else 420) as r:
         choice = (json.load(r).get("choices") or [{}])[0]
     if choice.get("finish_reason") == "length":
         raise ValueError("ran out of room")

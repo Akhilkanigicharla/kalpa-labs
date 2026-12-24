@@ -53,7 +53,24 @@ git add 00-hq/crew/request && git commit -m "review request" && git push origin 
 `crew-review.yml` runs it. Copy the block between ANSWER-BEGIN and ANSWER-END from the log, then
 `openssl cms -decrypt -inform PEM -inkey key.pem -in answer.pem`. Never merge a `review/` branch.
 
-Two different open models read each pack, best first: GLM-5.3 (found 86 of 250 planted bugs in Kodus's test of 21 Dec 2026; the best
+Two open models read each pack at the same time: the best hosted one that answers, and Qwen4-35B-A3B on GitHub's own machine, which has no
+key and no daily or weekly limit. When every hosted one is used up, the job asks again at 05:37 IST, before the agents.
+
+24 Dec 2026, all on the old sales desk code (18 real problems known):
+
+| Reader | Findings | Real | Time | Limit |
+|---|---|---|---|---|
+| GLM-5.3, OpenRouter free | 12 | 10 | minutes | 50 requests a day, shared with the agents |
+| Qwen4-35B-A3B, 2-bit, short thinking, GitHub machine | 12 | 5, one of them new | 37 min | none; 20 jobs at once, 6 hours each |
+| Gemma 4 31B, Gemini API free | 11 | 4 | minutes | daily, often busy |
+| GLM-4.7-Flash, Z.ai free, no thinking | 12 | 0 | 1 min after 5 refusals | "overloaded" most of the time |
+| Qwen4 with long thinking, gpt-oss-20b, Gemma 4 26B 3-bit, Gemma 4 E4B, all on a GitHub machine | none | | 53 to 90 min, no answer | none |
+| bandit and ruff (rules, no model) | 1 | 0 | seconds | none |
+
+One run each, scored by the builder. Open-source review tools (alibaba/open-code-review, PR-Agent, Kodus, OpenCode) are wrappers: they bring no
+model, so the model behind them sets the limit. Our loop already does their job.
+
+Best hosted first: GLM-5.3 (found 86 of 250 planted bugs in Kodus's test of 21 Dec 2026; the best
 closed model 144, Qwen3.8-27B 46), Gemma 4 31B, Qwen3.8-27B, GLM-4.7-Flash, gpt-oss-120b. So a clean stand-in review
 is a second opinion, not proof. Send packs after 5:30 AM IST: Cloudflare and OpenRouter start their day at 00:00 UTC, and on 24 Dec every free
 model was used up or busy by 6:45 PM.

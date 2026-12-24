@@ -98,7 +98,7 @@ The first job was the sales desk (built 23 December, switched off). Its 53 check
 
 What the first run also taught:
 
-- Free models run out by the evening. Reviews go best after 5:30 AM, when most daily limits start again. The stand-in now waits and tries again, and uses a small local model when nothing answers.
+- Free models run out by the evening. Reviews go best after 5:30 AM, when most daily limits start again. The stand-in tries again at 05:37, and Qwen4-35B-A3B on GitHub's own machine reads every pack with no daily or weekly limit (5 real problems of 12, 37 minutes).
 - One wrong finding came from a file missing in the pack, so packs now include the code that calls the new code.
 
 ## What is on now

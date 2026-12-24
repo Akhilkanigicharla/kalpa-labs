@@ -1,6 +1,7 @@
 # Trial only (Akhil, 25 Dec 2026: "freefall ... we can use that"). Freefall v0.3.1 (walidboulanouar/freefall, MIT),
 # Linux AppImage checked against the release's SHA-256, on a throwaway runner. No secrets, read-only token, no company
 # keys or sign-ins, scripted offline model only. Nothing is installed anywhere else and nothing is published.
+# Run 4: run 3 ran Freefall but the test browser had not opened (my path mistake), fixed here.
 # Run 3: run 2 showed the client needs PipeWire's library and the test browser had not opened; both fixed here,
 # plus one keyless real-model attempt with a small local model (Ollama on the runner; no key, nothing hosted).
 name: Freefall trial
@@ -75,7 +76,7 @@ jobs:
           export DISPLAY=:99; (Xvfb :99 -screen 0 1280x800x24 >/dev/null 2>&1 &); sleep 2
           eval "$(dbus-launch --sh-syntax)"
           (/usr/libexec/at-spi-bus-launcher --launch-immediately >/dev/null 2>&1 &); sleep 1
-          CH=$(cd 04-extensions/src && node -e "console.log(require('playwright').chromium.executablePath())")
+          CH=$(cd 04-extensions/src && HOME=/home/runner node -e "console.log(require('playwright').chromium.executablePath())")
           EXT="$PWD/04-extensions/src/.output/chrome-mv3"
           ("$CH" --user-data-dir="$W/profile" --no-first-run --no-sandbox --force-renderer-accessibility \
              --disable-extensions-except="$EXT" --load-extension="$EXT" --window-size=1280,800 --window-position=0,0 \
@@ -122,6 +123,12 @@ jobs:
           echo "--- must ask first: nobody answers, so the page must not say DELETED ---"
           run 300 --mode background --private chrome --max-width 1280 --text "click the Delete all saved sessions button"
           run 420 --mode background --private chrome --yes --max-width 1280 --text "open Tab Lifeboat and save my open tabs"
+          echo "--- one real company job: read our own live home page like a customer (no account, explain only) ---"
+          CHB=$(pgrep -a -f "user-data-dir=$W/profile" | head -1 | awk '{print $2}')
+          pkill -f "user-data-dir=$W/profile" 2>/dev/null; sleep 2
+          ("$CHB" --user-data-dir="$W/profile2" --no-first-run --no-sandbox --force-renderer-accessibility --window-size=1280,800 --window-position=0,0 "https://kalpalabs.dpdns.org/" >"$W/chrome2.log" 2>&1 &); sleep 12
+          xwininfo -root -tree 2>/dev/null | grep -i -E "chrom|kalpa" | head -3
+          run 420 --mode guide --private chrome --yes --max-width 1280 --text "You are a first-time customer. Does this page show any error? What is its main heading and what does the main button say? Answer in two short lines."
           echo "--- action log ---"; find "$W/runs" -type f 2>/dev/null | head -5; for f in $(find "$W/runs" -type f 2>/dev/null | head -1); do wc -l "$f"; cut -c1-240 "$f" | tail -25; done
           echo "--- memory ---"; ps -eo rss=,comm= --sort=-rss | head -6
           tail -12 "$W/brain2.log"

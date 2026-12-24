@@ -1431,6 +1431,22 @@
    "rice": 0.0,
    "id": "IDEA0089",
    "at": "2026-12-24T04:22:20Z"
+  },
+  {
+   "title": "Launch a 'BotBhai API' for programmatic chatbot deployment",
+   "kind": "api",
+   "why": "The 'Product manager, APIs' role has 0 tasks and 0 good results, indicating a gap in API productization. However, 'Product manager, BotBhai chatbots' has 2 tasks with 1 good result (50% success rate), suggesting the core chatbot technology is viable. Packaging this as a sellable API allows monetization of existing successful work without building new tech, addressing the 'earn more money' goal.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0090",
+   "at": "2026-12-24T04:31:40Z"
   }
  ]
 }

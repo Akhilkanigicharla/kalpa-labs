@@ -36,5 +36,5 @@ be01078c5b3a7d383d13e6da2191167edc8425f8:.github/workflows/brain.yml:generic-api
 a539c48bac8199d57fc1211b059a2ee25320b3ba:.github/workflows/brain.yml:generic-api-key:59
 # 24 Dec 2026: same cache key name in lib-docs.yml on a retired branch (PR 276, replaced by 280), not a secret; read at this commit.
 d1418a264023d3810e7453e2d926bf9779ad3811:.github/workflows/lib-docs.yml:generic-api-key:31
-# 24 Dec 2026: "pay_TEST12345", a made-up payment ID typed by a browser test on the unmerged branch b4/tlb-final, not a secret; read at this commit.
+# 24 Dec 2026: a made-up test payment ID typed into the #key-in box in a browser test (PR 298), not a secret.
 3d16d504bf944a4909cf3479c7aa7c18251100d0:04-extensions/src/tests/e2e/v29.e2e.mjs:generic-api-key:51

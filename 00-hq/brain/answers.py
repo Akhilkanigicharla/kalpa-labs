@@ -6,10 +6,11 @@ the marketing scorecard, what is live in each world), LIVE FACTS (the brain's ow
 tap, today's plan) and SOURCES (the knowledge base and the Notion index, found by keywords + meaning, after the question
 is rewritten into search words). The rules make the model answer first, explain a zero, and never stop at a bare
 "I don't know": it says what it checked and where to look. eval_brain.py scores this on 56 of his kind of question."""
-import json, re
+import json, re, time
 from datetime import timedelta
 
 from knowledge import Knowledge
+from council import convene
 from util import IST, URLISH, first_json, now_utc, parse_ts, redact
 
 # question words -> (extra search words, kinds of piece to lift)
@@ -218,9 +219,11 @@ class Answers:
                 return e["a"] + f"\n(same question at {e['at'][11:16]} UTC: answer reused, no new model call)"
         return None
 
-    def answer(self, question):
-        """Akhil asks anything in the bot: an answer with its sources, from the `ask` route (long-context models first)."""
-        again = self.cached(question)
+    def answer(self, question, council=False):
+        """Akhil asks anything in the bot: an answer with its sources, from the `ask` route (long-context models first).
+        council: /council asks three free models, they rank each other blind and a chairman writes the answer (council.py)."""
+        start = time.time()
+        again = None if council else self.cached(question)
         if again:
             self.say(again)
             self.st.log("answer", model="cache", sources=0, cited=0)
@@ -230,8 +233,15 @@ class Answers:
             return None
         self.st.bump("asks")
         system, user, hits = self.context(question)
-        text, model = self.models.ask([{"role": "system", "content": system}, {"role": "user", "content": user}],
-                                      max_tokens=1600, job="ask", trim=True, partial_ok=True, local=False)
+        text = model = None
+        if council and self.st.today("council") < self.cfg["council"]["per_day"]:
+            self.st.bump("council")
+            self.say("Asking the council: three free models answer, rank each other without names, then one writes the final answer. About a minute.")
+            text, model, notes = convene(self.models, self.cfg["council"], system, user)
+            self.st.log("council", **notes)
+        if not text:  # the usual way, or the council had fewer than two free members
+            text, model = self.models.ask([{"role": "system", "content": system}, {"role": "user", "content": user}],
+                                          max_tokens=900, job="ask", trim=True, partial_ok=True, local=False, quick=True)
         if not text and self.env.get("KL_LOCAL_URL"):  # hosted models at their limits: our own model, short context
             system, user = self.compact(question, system, hits)
             text, model = self.models.ask([{"role": "system", "content": system}, {"role": "user", "content": user}],
@@ -256,6 +266,7 @@ class Answers:
         out = body + (f"\n\nSources: {cite}" if cite else "") + f"\n({model})"
         self.say(out)
         log = self.st.d.setdefault("asks_log", [])  # kept on the server only (never in the journal, which status prints)
+        self.st.log("answer-time", model=model, secs=round(time.time() - start))
         log.append({"at": now_utc().isoformat()[:19], "q": redact(question)[:300], "a": out[:900], "model": model,
                     "key": " ".join(re.findall(r"[a-z0-9]+", question.lower()))})
         del log[:-40]

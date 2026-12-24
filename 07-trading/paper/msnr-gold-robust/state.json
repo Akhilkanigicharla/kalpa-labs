@@ -17,8 +17,8 @@
   },
   "4h_fresh_short_k5": {
    "trades": 11,
-   "sum_r": 1.44,
-   "avg_r": 0.131,
+   "sum_r": -0.03,
+   "avg_r": -0.003,
    "verdict": "watch"
   }
  }

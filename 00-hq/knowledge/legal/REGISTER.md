@@ -2,6 +2,11 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b5-post-20261223 · Legal check of R-b5-post-20261223 (b5): Telugu Deals: one channel post template for today'
+_2026-12-24T21:34:37Z · `00-hq/knowledge/L-R-b5-post-20261223.md`_
+- 1. P0 · L11 · "Aaj ka calculator: Salary Tax + SIP Planner." · Rule: Disguised ads or reviews must be clearly labelled. · Fix: Add an upfront sponsorship or channel promotion label.
+- 2. P1 · L13 · "Free Salary Tax + SIP Planner use karein." · Rule: Deal prices and free offers must include timestamps and validity notes. · Fix: Add a validity note for the free tool.
+
 ### L-R-b4-seo-20261223 · Legal check of R-b4-seo-20261223 (b4): SEO page draft for Tab Lifeboat: next 'todo' row in
 _2026-12-24T21:16:18Z · `00-hq/knowledge/L-R-b4-seo-20261223.md`_
 - 1. P0 · L7 · "It will open soon." · Rule: Urgency or availability claims like "opens soon" must be true and dated · Fix: It will open soon (Date: TBA when payment setup is complete).
@@ -168,10 +173,3 @@ _2026-12-17T22:16:34Z · `00-hq/knowledge/L-R-b4-faq-20261212.md`_
 - 3. P0 · L1 · MISSING: Legal name, address, email, and phone in footer · Rule: Footer must contain entity contact details · Fix: Add Kalpa Labs legal footer.
 - 4. P0 · L2 · MISSING: Grievance officer name and contact details · Rule: FAQ or support pages must list grievance officer · Fix: Add grievance officer details.
 - Lawyer read: NEEDS LAWYER - involves data storage scope, SaaS terms, and unverified third-party payment integration.
-
-### L-R-b5-post-20261212 · Legal check of R-b5-post-20261212 (b5): Telugu Deals: one channel post template for today'
-_2026-12-17T21:33:32Z · `00-hq/knowledge/L-R-b5-post-20261212.md`_
-- 1. P0 · L1 · MISSING: Kalpa Labs legal name, address, email, and phone in the template footer · Rule: Display identity details in footer · Fix: Add footer line with Kalpa Labs contact details
-- 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Display grievance officer info · Fix: Add Grievance Officer contact details to the footer
-- 3. P0 · L26 · MISSING: Privacy notice (data purpose, retention, delete route) · Rule: Provide clear privacy notice · Fix: Add a link to the Privacy Policy or a brief privacy note
-- 4. P1 · L13 · MISSING: Timestamp or "may change" note for the calculator result · Rule: Include timestamp and may change note for deal prices/estimates · Fix: Add a small note that results are estimates and may change

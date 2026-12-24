@@ -30,6 +30,23 @@ again show me final results".
 8. **Report.** `review.py report JOB.json` prints it only when every finding is answered, every fix names its test and every
    critical or high finding has been looked at again. Then the pull request goes to Akhil's yes, as before.
 
+## The open work list (24 Dec 2026)
+Akhil: "I want our brain to run company when Claude is out of token". On 24 Dec every Claude session stopped for an hour with its
+next steps only in its own head. Now each session saves them as it goes, on the branch `open-work`, outside `main` and any one session.
+
+`python3 00-hq/crew/open_work.py save A621 --title "Sales desk" --next "answer finding 4" --pr 290` · `list` · `done A621`
+
+| `--waits` | Who carries on | How |
+|---|---|---|
+| `builder` + `--spec task.json` | the free builder | its next start puts the task on its work list; refused at once, with the reason, when it is out of the builder's limits |
+| `builder` | the free builder | a free reasoning model first turns it into one small task |
+| `team` + `--world b4` | the free teams | joins that team's queue on its next run (twice an hour) |
+| `claude` | the next Claude session | stays marked as waiting |
+| `akhil` | Akhil | money, accounts, terms, secrets, legal, public posts, customer messages |
+
+When Claude's work stops for 40 minutes with its jobs open, `00-hq/tools/carry_on.py` (in every heartbeat) starts the builder at once
+and sends Akhil one Telegram note: what goes on, what waits. The branch is public, so keys, addresses and phone numbers are refused.
+
 ## Which work gets reviewed
 
 `review.py rank` lists the merged pull requests of the last 7 days, riskiest first (payments and trading 9, licences and secrets 8,

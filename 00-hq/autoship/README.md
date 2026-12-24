@@ -7,12 +7,36 @@ tokens out the deployment must be happen" and "Run everything on Oracle or n8n o
 GitHub runners, started by the Oracle timer, with free models (OpenRouter, Groq, Gemini, Cloudflare through
 `00-hq/agents/runner.py`). No Claude session and no Anthropic key anywhere (`00-hq/tools/test_no_claude_runtime.py` checks).
 
+## The builder: company work, no tap (24 Dec 2026)
+
+Akhil, 24 Dec 2026: "Remove that dependency, make them build autonomy, company should run with or without you."
+Autoship now also builds queued company tasks, not only site fixes. One task per start, ten starts a day:
+
+1. **Work list:** `build-tasks.json`. Each task names its files, what "done" means and the command that proves it. When fewer than 3 wait,
+   `plan_tasks.py` turns open ROADMAP items into new small ones with a free model. Akhil or a session can add one by hand.
+2. **Build:** `build_tasks.py` gives a free coding model the task, the files and the rules, runs the task's tests as a user without keys, and
+   sends failures back, up to 5 rounds. If every hosted free model is used up, gpt-oss-20b runs on the GitHub runner itself.
+   **Second try:** when our builder had working models and still failed, DeepSeek Harness (`second_try.py`, Akhil's pick on 24 Dec) gets
+   one go at the same task, at most 16 of OpenRouter's 50 free calls. It has had no security audit, so it runs as the keyless user in a
+   throwaway copy, the model key stays in `model_door.py`, and only the task's own files come back. Off: `policy.json` > `build` >
+   `second_try` = `off`.
+3. **Gates:** the rules in `policy.json` > `build`, Kalpa quality on that exact commit, and a review by a model of another family.
+4. **Merge** onto main (at most 6 builds a day). A refused task gets one more try with the reason, then stays closed and shows in the report.
+
+Never built this way (they stay Akhil's or a person's work): payments, prices, licences, legal pages, trading, posts and messages to
+people, workflows, secrets and these rules. Nothing merged here goes live by itself; the deploy rules below decide that.
+The 08:15 IST report (`00-hq/tools/night_report.py`) says what got finished, what failed and why.
+
+**Hold for a site deploy:** set `site_hold_until` in `policy.json` to an IST date. Until that day starts, anything the site is built from
+waits and other work goes on; the hold ends by itself.
+
 ## What runs when (IST)
 
 | Time | Job | What it does |
 |---|---|---|
 | 09:55 | `autoship.yml` (research + build) | Lighthouse (mobile) on the live pages, engineering / SEO / design-polish checks, open bugs and the top GitHub projects for each product; a free reasoning model proposes at most 2 small changes per product. A proposal is kept only if its evidence is one of those real lines. Then one change is coded. |
-| 15:55 | `autoship.yml` (build) | Codes one more ready proposal. |
+| 05:40, 07:40, 11:55, 13:55, 15:55, 17:55, 23:55, 01:55, 03:55 | `autoship.yml` (build) | Builds the most important waiting task or fix. |
+| 08:15 | `night-report.yml` | What got finished overnight, on Telegram. |
 | 20:25 | `autoship-deploy.yml` | Puts new autoship changes live, if every condition below holds. |
 
 The Oracle timer (`00-hq/n8n-oracle/kalpa_timer.py`) starts them; `oracle-backup.yml` starts any slot Oracle missed;
@@ -30,7 +54,7 @@ The Oracle timer (`00-hq/n8n-oracle/kalpa_timer.py`) starts them; `oracle-backup
    lighthouse. All must pass.
 5. **Gate 3, review**: a free model from another family than the coder reads the diff and must answer APPROVE.
 6. **Merge**: squash onto main with an `Autoship-Id:` line (as a pull request when GitHub lets Actions open one).
-   At most 2 merges a day.
+   At most 2 site fixes a day (and 6 builds).
 7. **Deploy** (20:25): stage the site (`00-hq/launch/stage_site.sh`, the DEPLOY-SITE.md recipe), draft deploy that
    visitors never see, pen test + 390 px tap sweep on the draft, production, live smoke + pen test from outside. If the
    live check fails, the last good deploy is restored (no Netlify credit). A Telegram note says what went live.
@@ -69,8 +93,9 @@ reader). Second switch: GitHub variable `AUTOSHIP` = `off`.
 
 ## Files
 
-`autoship.py` (all steps, standard library), `policy.json` (rules; only Akhil changes it), `queue.json` (proposals),
-`state.json` (live commit, last deploy), `control.json` (pause / go), `lighthouse.sh`, `test_autoship.py`.
+`autoship.py` (all steps, standard library), `findings.py` (what research reads), `build_tasks.py` + `plan_tasks.py` + `build-tasks.json`
+(the builder and its work list), `second_try.py` + `model_door.py` (DeepSeek Harness behind a door that holds the key), `policy.json` (rules; only Akhil changes it), `queue.json` (proposals),
+`state.json` (live commit, last deploy), `control.json` (pause / go), `lighthouse.sh`, `test_autoship.py`, `test_build_tasks.py`, `test_second_try.py`.
 Workflows: `.github/workflows/autoship.yml`, `.github/workflows/autoship-deploy.yml`.
 A pull request that touches these files runs a full rehearsal: real research, real coder, real gates on a throwaway
 branch, real review; it never merges and never deploys.

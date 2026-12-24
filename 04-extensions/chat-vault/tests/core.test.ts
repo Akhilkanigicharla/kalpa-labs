@@ -194,6 +194,13 @@ describe("pro state (no network)", () => {
     expect(proState({ unlock: unlock_, checkedAt: NOW - 8 * 864e5, ok: true }, NOW).reason).toBe("check-due");
     expect(proState({ unlock: unlock_, checkedAt: NOW, ok: true }, unlock_.exp + 1).reason).toBe("ended");
     expect(needsCheck({ unlock: unlock_, checkedAt: NOW - 2 * 864e5, ok: true }, NOW)).toBe(true);
+    // $9.99 once abroad: the server signs exp 0, and Pro never ends (still checked against the server like any unlock)
+    const life = { ...unlock_, exp: 0 };
+    expect(validUnlockShape(life)).toBe(true);
+    const st = proState({ unlock: life, checkedAt: NOW, ok: true }, NOW + 50 * 365 * 864e5 - 1);
+    expect(proState({ unlock: life, checkedAt: NOW, ok: true }, NOW)).toEqual({ pro: true, endsAt: null, reason: "active" });
+    expect(st.reason).toBe("check-due");
+    expect(validUnlockShape({ ...unlock_, exp: -1 })).toBe(false);
   });
 });
 

@@ -25,7 +25,7 @@ export function viewPro() {
     PAYMENTS_ON ? h("a", { class: "btn primary", href: payUrl(o.item), target: "_blank", rel: "noopener" }, `Get Pro ${o.label.toLowerCase()}`) : h("button", { class: "btn", type: "button", disabled: true }, "Opens soon")));
   put(
     h("h1", {}, st.pro ? "You have Pro" : `${BRAND.name} Pro`),
-    st.pro ? h("p", { class: "notice" }, `Pro is on until ${day(st.endsAt!)}. Thank you for supporting a small Indian team.`) : st.reason === "ended" ? h("p", { class: "notice" }, `Your Pro ended on ${day(st.endsAt!)}. Everything you saved is still here.`) : null,
+    st.pro ? h("p", { class: "notice" }, `${st.endsAt === null ? "Pro is on for good" : `Pro is on until ${day(st.endsAt)}`}. Thank you for supporting a small Indian team.`) : st.reason === "ended" ? h("p", { class: "notice" }, `Your Pro ended on ${day(st.endsAt!)}. Everything you saved is still here.`) : null,
     h("ul", { class: "ticks" }, ...PRO_LINES.map((l) => h("li", {}, l))),
     h("p", { class: "small muted" }, "Free keeps working for good: saving, search, stars and single-chat exports are never limited. If Pro ends, nothing is deleted."),
     !PAYMENTS_ON ? h("p", { class: "notice" }, "Pro isn't on sale yet. Everything above that's free works fully now.") : null,

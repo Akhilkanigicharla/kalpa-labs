@@ -12,12 +12,11 @@ export const SITE = "https://kalpalabs.dpdns.org";
 export const UNLOCKS = "chatvault";
 
 export interface Offer { item: string; label: string; price: string; per: string; region: "in" | "intl"; note: string }
-/** Prices proposed 19 Dec 2026 (PLAN.md), waiting on Akhil's yes. Must match 00-hq/site/netlify/functions/_apps/catalog.json. */
+/** Prices: India ₹199 a month or ₹1,499 a year; abroad $9.99 once (Akhil said yes 22 Dec 2026). Must match 00-hq/site/netlify/functions/_apps/catalog.json. */
 export const OFFERS: Offer[] = [
   { item: "chatvault-month-in", label: "Monthly", price: "₹199", per: "a month", region: "in", note: "UPI, cards and netbanking (Razorpay)" },
   { item: "chatvault-year-in", label: "Yearly", price: "₹1,499", per: "a year", region: "in", note: "About 2 months free" },
-  { item: "chatvault-month-intl", label: "Monthly", price: "$4.99", per: "a month", region: "intl", note: "Cards and PayPal (PayPal)" },
-  { item: "chatvault-year-intl", label: "Yearly", price: "$39", per: "a year", region: "intl", note: "About 2 months free" },
+  { item: "chatvault-life-intl", label: "For life", price: "$9.99", per: "once", region: "intl", note: "One payment, Pro never ends. Cards and PayPal (PayPal)" },
 ];
 export const payUrl = (item: string) => `${SITE}/apps/pay/${encodeURIComponent(item)}/`;
 
@@ -43,15 +42,16 @@ export const RECHECK_MS = DAY;
 export function validUnlockShape(u: unknown): u is Unlock {
   const o = u as Record<string, unknown>;
   return !!o && typeof o === "object" && o.item === UNLOCKS && typeof o.pid === "string" && /^(pay|pp)_[A-Za-z0-9_-]{6,64}$/.test(o.pid)
-    && Number.isSafeInteger(o.exp) && (o.exp as number) > 0 && typeof o.sig === "string" && /^[a-f0-9]{64}$/.test(o.sig);
+    && Number.isSafeInteger(o.exp) && (o.exp as number) >= 0 && typeof o.sig === "string" && /^[a-f0-9]{64}$/.test(o.sig);
 }
 
 /** Where Pro stands now, from the stored record alone (no network). */
 export function proState(r: ProRecord | null | undefined, now = Date.now()): ProState {
   if (!r || !validUnlockShape(r.unlock) || !r.ok) return { pro: false, endsAt: null, reason: "none" };
-  if (now >= r.unlock.exp) return { pro: false, endsAt: r.unlock.exp, reason: "ended" };
-  if (now - r.checkedAt > OFFLINE_DAYS * DAY) return { pro: false, endsAt: r.unlock.exp, reason: "check-due" };
-  return { pro: true, endsAt: r.unlock.exp, reason: "active" };
+  const endsAt = r.unlock.exp === 0 ? null : r.unlock.exp;   // exp 0: a one-time payment, Pro never ends
+  if (endsAt !== null && now >= endsAt) return { pro: false, endsAt, reason: "ended" };
+  if (now - r.checkedAt > OFFLINE_DAYS * DAY) return { pro: false, endsAt, reason: "check-due" };
+  return { pro: true, endsAt, reason: "active" };
 }
 export const needsCheck = (r: ProRecord | null | undefined, now = Date.now()) => !!r && validUnlockShape(r.unlock) && now - r.checkedAt > RECHECK_MS;
 

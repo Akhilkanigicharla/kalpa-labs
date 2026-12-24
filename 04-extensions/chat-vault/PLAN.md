@@ -49,13 +49,14 @@ People who use ChatGPT, Claude, Gemini and other AI chats every day and can't fi
 - Hindi and Telugu screens.
 - Firefox and Edge builds.
 
-## Prices (proposal, Akhil approves)
+## Prices (Akhil said yes 22 Dec 2026)
 | Plan | India (Razorpay) | Abroad (PayPal) | Why |
 |---|---|---|---|
-| Monthly | ₹199 | $4.99 | Under Superpower ($15) and AI Toolbox ($9.99 per AI), near Echoes ($3.99) and AI Exporter ($3.88–5.88), and covers 7 sites |
-| Yearly | ₹1,499 | $39 | About 2 months free; Echoes $49.99/yr, Superpower $120/yr |
+| Monthly | ₹199 | — | Under Superpower ($15) and AI Toolbox ($9.99 per AI), near Echoes ($3.99) and AI Exporter ($3.88–5.88), and covers 7 sites |
+| Yearly | ₹1,499 | — | About 2 months free; Echoes $49.99/yr, Superpower $120/yr |
+| For life | — | $9.99 once | Worldwide pass (00-hq/worldwide-readiness.md §3): ChatExports $10 once, ChatGPT Exporter $19.99 lifetime, ChatShelf $20 once |
 
-No lifetime plan at launch (a lifetime promise needs years of upkeep as 7 sites change). The free plan is useful on its own: saving, searching and single exports never stop working, and Pro ending deletes nothing.
+Abroad, Pro is one payment for life ($9.99, Akhil's yes 22 Dec 2026), matching what rivals charge there; India keeps monthly and yearly. The free plan is useful on its own: saving, searching and single exports never stop working, and Pro ending deletes nothing.
 
 ## How each site is read (risk, from the site terms read 19 Dec 2026)
 1. **Import the official export file**: lowest risk; the user owns their chats on every site's terms (OpenAI and Anthropic assign Output to the user).

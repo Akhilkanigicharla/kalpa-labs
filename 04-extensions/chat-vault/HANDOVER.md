@@ -31,7 +31,7 @@ Done and pushed to draft PR 143:
 5. ✅ Unit tests: 30 pass (one 1-in-64 flaky case fixed 22 Dec).
 6. ✅ E2E `tests/e2e/vault.e2e.mjs` runs in real Chrome on GitHub (`.github/workflows/chat-vault.yml`); screenshots go to the branch `shots/chat-vault`. It found and we fixed: a result opened right after typing bounced back to search.
 7. ✅ UX + launch-exposure check: `design/ux-check.md`.
-8. ✅ Payments (off): `chatvault-month-in` ₹199/30 d, `chatvault-year-in` ₹1,499/365 d, `chatvault-month-intl` $4.99, `chatvault-year-intl` $39 in `00-hq/site/netlify/functions/_apps/catalog.json`, `on_sale: false`, `unlocks: chatvault`; a site test fails if any goes on sale by mistake; the site's 122 tests pass.
+8. ✅ Payments (off): `chatvault-month-in` ₹199/30 d, `chatvault-year-in` ₹1,499/365 d, `chatvault-life-intl` $9.99 once (days 0, Pro never ends; was $4.99/mo and $39/yr until 22 Dec) in `00-hq/site/netlify/functions/_apps/catalog.json`, `on_sale: false`, `unlocks: chatvault`; a site test fails if any goes on sale by mistake; the site's 122 tests pass.
 
 Left (need Akhil):
 9. **Name:** final store name (clashes: "Chat Vault – AI Chat Backup & Export", "ChatVault"). OpenAI's brand rules bar "ChatGPT"/"GPT" in the name.

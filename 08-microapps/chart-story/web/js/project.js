@@ -4,7 +4,8 @@ import { emptyModel, cleanLabel, LIMITS } from './data.js';
 import { STYLES } from './fmt.js';
 
 export const VERSION = 1;
-export const CHARTS = ['race', 'line', 'columns'];
+export const CHARTS = ['race', 'line', 'columns', 'cards'];
+export const CHART_NAMES = { race: 'Bar chart race', line: 'Line chart', columns: 'Rising columns', cards: 'Number cards' };
 export const SCENE_TYPES = ['title', 'chart', 'card'];
 export const ASPECTS = { '9:16': [1080, 1920], '1:1': [1080, 1080], '16:9': [1920, 1080] };
 export const LANGS = { en: 'English', te: 'తెలుగు', hi: 'हिन्दी' };
@@ -34,23 +35,29 @@ const num = (v, a, b, d) => (Number.isFinite(Number(v)) ? Math.min(b, Math.max(a
 const HEX = /^#[0-9a-fA-F]{6}$/;
 
 // Anything read back from storage or a file goes through here: unknown keys dropped, text capped, numbers clamped.
-export function sanitize(p) {
+// Only own keys are read: a stored or imported object can't slip values in through its prototype (__proto__).
+const own = (o, k) => (o && typeof o === 'object' && Object.prototype.hasOwnProperty.call(o, k) ? o[k] : undefined);
+const obj = (o, k) => { const v = own(o, k); return v && typeof v === 'object' ? v : {}; };
+
+export function sanitize(pIn) {
   const d = defaultProject();
-  if (!p || typeof p !== 'object') return d;
-  const s = p.style && typeof p.style === 'object' ? p.style : {};
-  const u = s.unit && typeof s.unit === 'object' ? s.unit : {};
+  if (!pIn || typeof pIn !== 'object') return d;
+  const p = { data: own(pIn, 'data'), title: own(pIn, 'title'), subtitle: own(pIn, 'subtitle'), source: own(pIn, 'source'), scenes: own(pIn, 'scenes') };
+  const s0 = obj(pIn, 'style'), u0 = obj(s0, 'unit');
+  const s = Object.fromEntries(['chart', 'aspect', 'theme', 'brand', 'top', 'lang'].map((k) => [k, own(s0, k)]));
+  const u = Object.fromEntries(['style', 'prefix', 'suffix', 'decimals'].map((k) => [k, own(u0, k)]));
   const out = {
     v: VERSION,
     data: sanitizeModel(p.data),
     title: str(p.title, TEXT.title), subtitle: str(p.subtitle, TEXT.subtitle), source: str(p.source, TEXT.source),
     style: {
       chart: CHARTS.includes(s.chart) ? s.chart : 'race',
-      aspect: s.aspect in ASPECTS ? s.aspect : '9:16',
+      aspect: Object.hasOwn(ASPECTS, String(s.aspect)) ? s.aspect : '9:16',
       theme: s.theme === 'dark' ? 'dark' : 'light',
       brand: HEX.test(String(s.brand || '')) ? String(s.brand) : '',
       unit: { style: STYLES.includes(u.style) ? u.style : 'indian', prefix: str(u.prefix, 6), suffix: str(u.suffix, 12), decimals: num(u.decimals, 0, 4, 0) },
       top: num(s.top, 3, 15, 10),
-      lang: s.lang in LANGS ? s.lang : 'en',
+      lang: Object.hasOwn(LANGS, String(s.lang)) ? s.lang : 'en',
     },
     scenes: Array.isArray(p.scenes) ? p.scenes.slice(0, 12).map(sanitizeScene).filter(Boolean) : d.scenes,
   };

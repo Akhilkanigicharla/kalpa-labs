@@ -2,7 +2,7 @@
 // The live preview and the exporter both call drawFrame, so the preview is exactly the video.
 import { timeline, sceneAt, captionWords } from './project.js';
 import { theme, layout, font, wrap, fit, roundRect, lines } from './look.js';
-import { drawRace, drawLine, drawColumns } from './charts.js';
+import { drawRace, drawLine, drawColumns, drawCards } from './charts.js';
 import { summary, easeOut, clamp } from './interp.js';
 import { fmt } from './fmt.js';
 
@@ -22,9 +22,10 @@ export function drawFrame(ctx, W, H, p, t, { watermark = false, tl = timeline(p)
   else {
     header(ctx, L, th, p.title, p.subtitle);
     const chart = scene.chart || p.style.chart;
-    if (!p.data.names.length || p.data.periods.length < (chart === 'columns' ? 1 : 2)) needData(ctx, L, th);
+    if (!p.data.names.length || p.data.periods.length < (chart === 'columns' || chart === 'cards' ? 1 : 2)) needData(ctx, L, th);
     else if (chart === 'line') drawLine(ctx, L, th, p, local, duration);
     else if (chart === 'columns') drawColumns(ctx, L, th, p, local, duration, scene.period);
+    else if (chart === 'cards') drawCards(ctx, L, th, p, local, duration, scene.period);
     else drawRace(ctx, L, th, p, local, duration);
   }
   ctx.globalAlpha = 1;

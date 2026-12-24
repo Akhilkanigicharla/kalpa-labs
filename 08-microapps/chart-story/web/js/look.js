@@ -9,8 +9,8 @@ const KALPA = {
   dark: ['#8FCB8C', '#6FC2CB', '#D98B5F', '#9DA8E6', '#E8B64A', '#D59AB9', '#FF7F9E', '#6FD08F', '#B4B3A4', '#C08A5E', '#F4D37A', '#A8D5A0'],
 };
 const INK = {
-  light: { bg: '#FAFAF8', fg: '#0D130F', muted: '#59615B', rule: '#E6E7E2', panel: '#FFFFFF', soft: '#F3F4F0' },
-  dark: { bg: '#0A0D0B', fg: '#EEF1EC', muted: '#9DA69F', rule: '#242B26', panel: '#121714', soft: '#171D19' },
+  light: { bg: '#FAFAF8', fg: '#0D130F', muted: '#59615B', rule: '#E6E7E2', panel: '#FFFFFF', soft: '#F3F4F0', up: '#1F7A43', down: '#B13A2D' },
+  dark: { bg: '#0A0D0B', fg: '#EEF1EC', muted: '#9DA69F', rule: '#242B26', panel: '#121714', soft: '#171D19', up: '#6FD08F', down: '#F07A6B' },
 };
 
 const hexToRgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));

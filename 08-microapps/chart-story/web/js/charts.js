@@ -1,4 +1,4 @@
-// The three moving charts, drawn on a 2D canvas into the chart box of `look.layout`.
+// The four charts (race, line, rising columns, number cards), drawn on a 2D canvas into the chart box of `look.layout`.
 import { raceFrame, lineFrame, columnsFrame, posAt, clamp } from './interp.js';
 import { fmt, ticks, short } from './fmt.js';
 import { font, fit, wrap, roundRect } from './look.js';
@@ -125,4 +125,46 @@ export function drawColumns(ctx, L, th, p, t, duration, period) {
   });
   ctx.restore();
   periodLabel(ctx, L, th, m.periods[j] || '', x1, y0 + 90 * L.u, 110 * L.u);
+}
+
+// Number cards ("paper cards"): the top names at one period as cards in a grid; each card pops in with a small stagger and
+// its number counts up, with the change since the first period underneath (green up, red down, with an arrow so colour is
+// never the only cue).
+export function drawCards(ctx, L, th, p, t, duration, period) {
+  const m = p.data, unit = p.style.unit, n = m.periods.length;
+  const j = Number.isInteger(period) && period >= 0 && period < n ? period : n - 1;
+  const order = m.values.map((r, i) => [i, r[j] ?? -Infinity]).filter((x) => Number.isFinite(x[1]))
+    .sort((a, b) => b[1] - a[1]).slice(0, Math.min(p.style.top, 6)).map((x) => x[0]);
+  const cols = L.kind === 'wide' ? 3 : 2, rows = Math.max(1, Math.ceil(order.length / cols));
+  const [cy0, cy1] = L.chart, gap = 24 * L.u;
+  const x0 = L.pad, x1 = L.W - L.pad, y0 = cy0 + 20 * L.u, y1 = cy1 - 20 * L.u;
+  const cw = (x1 - x0 - gap * (cols - 1)) / cols, ch = Math.min((y1 - y0 - gap * (rows - 1)) / rows, cw * 0.8);
+  const top0 = y0 + ((y1 - y0) - (rows * ch + (rows - 1) * gap)) / 2;
+  ctx.save();
+  order.forEach((i, k) => {
+    const local = clamp((t - k * 0.18) / Math.max(0.4, duration * 0.45), 0, 1), e = 1 - (1 - local) ** 3;
+    if (local <= 0) return;
+    const cx = x0 + (k % cols) * (cw + gap), cyy = top0 + Math.floor(k / cols) * (ch + gap) + (1 - e) * 30 * L.u;
+    ctx.globalAlpha = e;
+    ctx.fillStyle = th.panel; roundRect(ctx, cx, cyy, cw, ch, 22 * L.u); ctx.fill();
+    ctx.strokeStyle = th.rule; ctx.lineWidth = Math.max(1, 2 * L.u); ctx.stroke();
+    ctx.fillStyle = th.colorOf(i); roundRect(ctx, cx, cyy, 12 * L.u, ch, 6 * L.u); ctx.fill();
+    const tx = cx + 36 * L.u, maxW = cw - 60 * L.u;
+    ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillStyle = th.muted; ctx.font = font(28 * L.u, 600);
+    ctx.fillText(fit(ctx, m.names[i], maxW), tx, cyy + 28 * L.u);
+    const v = (m.values[i][j] ?? 0) * e;
+    ctx.fillStyle = th.fg; ctx.font = font(Math.min(64 * L.u, ch * 0.3), 650);
+    ctx.fillText(fit(ctx, fmt(v, unit), maxW), tx, cyy + 72 * L.u);
+    const first = m.values[i].find((x) => x !== null && Number.isFinite(x));
+    if (first && j > 0 && local >= 1) {
+      const c = ((m.values[i][j] ?? 0) - first) / Math.abs(first);
+      if (Number.isFinite(c) && Math.abs(c) < 1e6) {
+        ctx.font = font(26 * L.u, 600); ctx.fillStyle = c >= 0 ? th.up : th.down;
+        ctx.fillText(fit(ctx, `${c >= 0 ? '▲ +' : '▼ '}${Math.round(c * 100)}% since ${m.periods[0]}`, maxW), tx, cyy + ch - 52 * L.u);
+      }
+    }
+  });
+  ctx.restore();
+  ctx.globalAlpha = 1;
+  periodLabel(ctx, L, th, m.periods[j] || '', x1, cy0 + 10 * L.u, 64 * L.u);
 }

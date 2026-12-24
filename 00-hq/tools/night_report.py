@@ -44,7 +44,7 @@ def builder(items, start, end):
 
 def plain_reason(why):
     low = (why or "").lower()
-    for key, text in (("tests failed", "its tests did not pass"), ("no model answered", "every free model was used up or busy"),
+    for key, text in (("no free machine", "GitHub had no free machine to check it in time, so it goes again"), ("tests failed", "its tests did not pass"), ("no model answered", "every free model was used up or busy"),
                       ("no free reviewer", "no free model was left to review it"), ("review", "the second model refused it"),
                       ("checks failure", "the Kalpa quality checks failed"), ("out of scope", "it touched something only you decide"),
                       ("rules failure", "it broke a safety rule")):

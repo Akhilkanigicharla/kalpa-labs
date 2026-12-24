@@ -111,6 +111,21 @@ class Builder(unittest.TestCase):
         self.assertEqual(A.pick_next(self.q, "2026-12-25", pol)["id"], "T-1")
         self.assertEqual(A.pick_next(self.q, "2026-12-26", pol)["id"], "S1")
 
+    def test_a_busy_queue_does_not_use_up_a_try(self):
+        B.add_specs(self.q, POL, "2026-12-24T01:00:00Z", [spec()], self.root)
+        self.q["items"][0]["tries"] = 2
+        old, A.QUEUE = A.QUEUE, os.path.join(self.root, "q.json")
+        try:
+            A.save(A.QUEUE, self.q)
+            a = type("X", (), {"id": "T-1", "status": "rejected", "why": "gates: checks failure"})()
+            A.note(a, "no free machine ran the checks in time", give_back=True)
+            A.cmd_mark(a, {})
+            it = A.load(A.QUEUE, {})["items"][0]
+        finally:
+            A.QUEUE = old
+        self.assertEqual((it["status"], it["tries"]), ("ready", 1))
+        self.assertTrue(it["why_status"].startswith("no free machine"))
+
     def test_site_rules_stay_as_they_were(self):
         self.assertIs(B.profile(POL, {"id": "S1"}), POL)
         self.assertFalse(A.path_ok(CODE, POL)[0])  # a site fix may not reach into BotBhai, and nothing here deploys by itself

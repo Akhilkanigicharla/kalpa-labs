@@ -34,6 +34,9 @@ class Night(unittest.TestCase):
         run = lambda n, c, t, b="main": {"name": n, "conclusion": c, "created_at": t, "head_branch": b}
         self.assertEqual(N.failed_jobs([run("x", "failure", "1"), run("x", "success", "2"), run("y", "failure", "3"), run("z", "failure", "4", "pr")]), ["y"])
 
+    def test_a_busy_queue_is_not_called_a_failed_check(self):
+        self.assertIn("no free machine", N.plain_reason("no free machine ran the checks in time; gates: checks failure"))
+
     def test_bad_times_are_ignored(self):
         self.assertIsNone(N.when("yesterday"))
         self.assertIsNone(N.when(None))

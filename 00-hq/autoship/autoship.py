@@ -516,6 +516,15 @@ def cmd_mark(a, env):
     return 0
 
 
+def note(a, why, give_back=False):
+    """What a gate saw, kept for the next try and the morning report. give_back: not the code's fault, so the try isn't used up."""
+    q = load(QUEUE, {"items": []})
+    it = next((i for i in q["items"] if i["id"] == getattr(a, "id", None)), None)
+    if it and it.get("kind") == B.KIND:
+        it.update(why_status=why, tries=max(0, it.get("tries", 0) - bool(give_back)))
+        save(QUEUE, q)
+
+
 def cmd_check_diff(a, env):
     pol = policy_for(a.id)
     ns, diff = git_change(a.base, a.head)
@@ -631,11 +640,16 @@ def cmd_wait(a, env, sleep=time.sleep):
             bad = [f"{wf}={r.get('conclusion')}" for wf, r in done.items() if r.get("conclusion") != "success"]
             if bad:
                 print("gates FAILED: " + ", ".join(bad) + " " + " ".join(r["html_url"] for r in done.values()))
+                jobs = [j["name"] for r in done.values() if r.get("conclusion") != "success"
+                        for j in gh_get(f"/repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100", token).get("jobs", [])
+                        if j.get("conclusion") not in ("success", "skipped")]
+                note(a, "these checks failed: " + ", ".join(jobs[:6]))
                 return 1
             if all(wf in done for wf in gates):
                 print("gates passed: " + ", ".join(f"{wf} {done[wf]['html_url']}" for wf in gates))
                 return 0
         print("gates timed out")
+        note(a, "no free machine ran the checks in time", give_back=True)
         return 1
     finally:
         if pin:

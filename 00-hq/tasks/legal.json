@@ -1651,7 +1651,7 @@
   "created": "2026-12-24T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r4",
   "pack": true,
-  "updated": "2026-12-24T10:42:34Z",
+  "updated": "2026-12-24T12:40:02Z",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -1688,7 +1688,7 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "CEO-b2-20261223-2",
-  "updated": "2026-12-24T10:43:52Z",
+  "updated": "2026-12-24T12:41:19Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0
  },

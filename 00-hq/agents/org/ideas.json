@@ -2199,6 +2199,22 @@
    "rice": 0.0,
    "id": "IDEA0137",
    "at": "2026-12-24T23:24:45Z"
+  },
+  {
+   "title": "Pricing Strategy Optimization for Exam Kits",
+   "kind": "process",
+   "why": "Exam kits have a decent rating (3.5 stars) but zero recorded tasks, suggesting a lack of active management or optimization. The Pricing Analyst also has a low rating (3.0 stars) with 0 good tasks out of 1, indicating that current pricing or value proposition analysis is weak. Optimizing pricing for the highest-rated product line can directly increase revenue without new development.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0138",
+   "at": "2026-12-24T23:55:07Z"
   }
  ]
 }

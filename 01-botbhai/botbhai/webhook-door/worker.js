@@ -8,9 +8,15 @@
 // Secrets (Akhil sets them in Cloudflare, never in git): META_APP_SECRET, META_VERIFY_TOKEN,
 // TELEGRAM_SECRET, HF_TOKEN. Vars: FORWARD_URL (https Space URL), DOOR_OPEN, RATE_PER_MIN.
 // Optional binding LIMITER (Workers rate-limit binding) is used when present; else a per-isolate window.
+// Optional binding QUEUE (Cloudflare Queues, free plan: 10,000 operations/day ≈ 3,300 messages, 24 h retention):
+// when bound, a checked event is queued and Meta gets 200 at once; queue() below forwards it with retries and backoff,
+// and after max_retries it lands in the dead-letter queue. Without QUEUE the door forwards inline, as before.
+// Idempotency: Meta retries the same message id; ids seen in this isolate in the last 10 min are acknowledged and not
+// forwarded again. The downstream "processed" table (one row per wamid) is the real guarantee across machines.
 
 export const MAX_BODY = 256 * 1024;        // WhatsApp/Telegram events are a few KB
 export const FORWARD_TIMEOUT_MS = 10000;
+export const SEEN_TTL_MS = 10 * 60000;
 const HEADERS = { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
 const reply = (status, text = "") => new Response(text, { status, headers: HEADERS });
 const enc = new TextEncoder();
@@ -46,6 +52,37 @@ export function makeLimiter(perMin, now = () => Date.now()) {
     h.n += 1;
     return h.n <= perMin;
   };
+}
+
+// Message ids in a Meta event (inbound messages only; delivery statuses always go through). [] if none or unreadable.
+export function messageIds(bytes) {
+  try {
+    const ids = [];
+    for (const e of JSON.parse(new TextDecoder().decode(bytes)).entry || []) for (const c of e.changes || []) {
+      const v = c.value || {}; if ((v.statuses || []).length) return [];
+      for (const m of v.messages || []) { if (typeof m.id !== "string" || !m.id || m.id.length > 200) return []; ids.push(m.id); }
+    }
+    return ids;
+  } catch (e) { return []; }
+}
+export function makeSeen(ttl = SEEN_TTL_MS, now = () => Date.now()) {
+  const seen = new Map();
+  return {
+    all: (ids) => ids.length > 0 && ids.every((id) => (seen.get(id) || 0) > now()),
+    add: (ids) => { for (const id of ids) seen.set(id, now() + ttl); if (seen.size > 5000) for (const [k, t] of seen) if (t <= now() || seen.size > 5000) seen.delete(k); },
+  };
+}
+let isolateSeen;
+
+// One forward to the private backend. The original Meta signature goes along so the backend can check it again.
+export async function forward(env, route, body, headers, fetchFn = fetch) {
+  return fetchFn(`${env.FORWARD_URL.replace(/\/+$/, "")}/${route}`, {
+    method: "POST",
+    headers: Object.assign({ Authorization: `Bearer ${env.HF_TOKEN}`, "Content-Type": headers.ct || "application/json", "X-Kalpa-Source": route },
+      headers.sig ? { "X-Hub-Signature-256": headers.sig } : {}),
+    body,
+    signal: AbortSignal.timeout(FORWARD_TIMEOUT_MS),
+  });
 }
 
 async function readBody(request) {
@@ -95,15 +132,18 @@ export async function handle(request, env, deps = {}) {
     : safeEqual(request.headers.get("x-telegram-bot-api-secret-token") || "", secret);
   if (!ok) { log("bad_signature", { route }); return reply(401, "unauthorized"); }
 
+  const seen = deps.seen || (isolateSeen ||= makeSeen());
+  const ids = route === "meta" ? messageIds(body) : [];
+  if (seen.all(ids)) { log("duplicate", { route }); return reply(200, "ok"); }   // Meta retry of something already taken
+  const hdr = { ct: request.headers.get("content-type") || "application/json", sig: route === "meta" ? request.headers.get("x-hub-signature-256") : null };
+  if (env.QUEUE && typeof env.QUEUE.send === "function") {                         // answer Meta at once; queue() forwards
+    try { await env.QUEUE.send({ route, body: new TextDecoder().decode(body), hdr }); seen.add(ids); log("queued", { route }); return reply(200, "ok"); }
+    catch (e) { log("queue_error", { route, error: e.name }); }                    // queue down: fall back to forwarding now
+  }
   try {
-    const r = await fetchFn(`${env.FORWARD_URL.replace(/\/+$/, "")}/${route}`, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${env.HF_TOKEN}`, "Content-Type": request.headers.get("content-type") || "application/json", "X-Kalpa-Source": route },
-      body,
-      signal: AbortSignal.timeout(FORWARD_TIMEOUT_MS),
-    });
+    const r = await forward(env, route, body, hdr, fetchFn);
     if (!r.ok) { log("forward_failed", { route, status: r.status }); return reply(502, "upstream error"); }
-    log("forwarded", { route });
+    seen.add(ids); log("forwarded", { route });
     return reply(200, "ok");
   } catch (e) {
     log("forward_error", { route, error: e.name });   // 502 makes Meta/Telegram retry later
@@ -118,4 +158,18 @@ function defaultLimit(env) {
   return isolateLimit;
 }
 
-export default { fetch: (request, env) => handle(request, env) };
+// Queue consumer: forward each queued event; on failure retry with exponential backoff (5 s, 10 s, 20 s … 5 min).
+export async function consume(batch, env, fetchFn = fetch) {
+  for (const msg of batch.messages) {
+    const m = msg.body || {};
+    if (!["meta", "telegram"].includes(m.route) || typeof m.body !== "string") { log("queue_bad_message"); msg.ack(); continue; }
+    try {
+      const r = await forward(env, m.route, m.body, m.hdr || {}, fetchFn);
+      if (r.ok) { msg.ack(); log("forwarded", { route: m.route, attempts: msg.attempts }); continue; }
+      log("forward_failed", { route: m.route, status: r.status });
+    } catch (e) { log("forward_error", { route: m.route, error: e.name }); }
+    msg.retry({ delaySeconds: Math.min(300, 5 * 2 ** Math.max(0, (msg.attempts || 1) - 1)) });
+  }
+}
+
+export default { fetch: (request, env) => handle(request, env), queue: (batch, env) => consume(batch, env) };

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeAccess, hostOf } from "../lib/access";
+import { describeAccess, hostOf, syncLine } from "../lib/access";
 
 const manifest = {
   permissions: ["storage", "unlimitedStorage", "sidePanel"],
@@ -50,4 +50,18 @@ describe("what the extension can see (built from the manifest)", () => {
     expect(hostOf("https://*.hf.co/*")).toBe("*.hf.co");
     expect(hostOf("https://claude.ai/*")).toBe("claude.ai");
   });
+});
+
+describe("the account sync line on the Privacy screen", () => {
+  const m = { host_permissions: ["https://chatgpt.com/*", "https://claude.ai/*"] };
+  it("says honestly what sync does, that it sends nothing to us, and where it is on", () => {
+    const off = syncLine(m, [])!;
+    expect(off.granted).toBe(false);
+    expect(off.text).toContain("sends nothing to us");
+    expect(off.text).toContain("Sync now");
+    expect(off.text).toContain("short list from our website");
+    expect(off.text).toContain("Off for every site.");
+    expect(syncLine(m, ["ChatGPT"])!.text).toContain("On now for: ChatGPT.");
+  });
+  it("has no line when the manifest lists no AI site", () => { expect(syncLine({ host_permissions: [] }, [])).toBeNull(); });
 });

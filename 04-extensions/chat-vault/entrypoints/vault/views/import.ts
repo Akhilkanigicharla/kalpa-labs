@@ -1,10 +1,12 @@
 // The import screen, short: the drop zone for every file stays on top (views/import-drop.ts), then the AIs you use as
-// chips with only the chosen AI's steps open (views/import-wizard.ts), then the browser-history link list.
+// chips with only the chosen AI's steps open (views/import-wizard.ts), then the optional account sync, off until the person
+// turns it on per site (views/import-account.ts), then the browser-history link list.
 // Backups live in Settings (views/backup.ts).
 import "../../../assets/import.css";
 import { chats, reload } from "../state";
 import { h, plural, put, toast } from "../ui";
 import { allowAndScan, hasHistory, scanHistory, stopHistory } from "../features/history";
+import { accountCard } from "./import-account";
 import { dropZone } from "./import-drop";
 import { wizard } from "./import-wizard";
 
@@ -47,6 +49,7 @@ export async function viewImport() {
     h("h1", {}, "Bring in your chat history"),
     h("p", { class: "muted imp-lead" }, "Drop the export files from any AI here. Every chat comes in with its words and a link back to where it lives, and nothing leaves this computer."),
     h("div", { class: "imp-flow stack" }, dropZone(), steps),
+    accountCard(),
     historyCard(),
     h("p", { class: "small muted imp-backup-note" }, "Looking for backups? They are in ", h("a", { href: "#settings" }, "Settings"), "."),
   );

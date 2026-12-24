@@ -84,3 +84,14 @@ export function describeAccess(m: ManifestLike, granted: Granted = {}): AccessRe
   cannot.push(net ? "It sends nothing over the internet unless you turn on a feature listed above that needs it." : "It has no access to any server, so it sends nothing over the internet.");
   return { always, sites, optional, cannot };
 }
+
+/** Account sync (lib/sync/) uses no extra permission: it runs on the AI sites the manifest already lists. Still, it is a
+ *  different thing from saving the page you're on, so the Privacy screen says so in its own line, with which sites it is
+ *  switched on for right now. null when the manifest lists no AI site. */
+export function syncLine(m: ManifestLike, onSites: string[]): OptionalLine | null {
+  const sites = (m.host_permissions ?? []).filter((h) => !broad(h));
+  if (!sites.length) return null;
+  const now = onSites.length ? ` On now for: ${onSites.join(", ")}.` : " Off for every site.";
+  return { key: "account-sync", granted: onSites.length > 0,
+    text: `Account sync, only for a site where you turn it on (Import screen): each time you press Sync now, it reads your own chats from that AI site in this browser, with the sign-in you already have there, and keeps them only on this device. It talks only to that site and sends nothing to us. Before a sync it may fetch a short list from our website of which sites sync may run on; that request carries nothing about you or your chats.${now}` };
+}

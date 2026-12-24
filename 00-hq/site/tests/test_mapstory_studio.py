@@ -19,6 +19,9 @@ from test_tap_sweep import sweep  # noqa: E402
 LIVE = {"SP.POP.TOTL|IND": {"ind": "SP.POP.TOTL", "label": "Population", "unit": "", "iso": "IND", "v": 1450935791, "y": "2024",
                             "source": "World Bank, World Development Indicators (CC BY 4.0)"}}
 CSP = None
+# Init scripts run before the parser makes <html>, so document.documentElement is still null there: wait for it.
+DARK = """(()=>{const set=()=>{const d=document.documentElement;if(d){d.dataset.theme='dark';return true}return false};
+if(!set())new MutationObserver((_,o)=>{if(set())o.disconnect()}).observe(document,{childList:true})})()"""
 
 
 def csp_from_toml():
@@ -99,7 +102,8 @@ def run(pg, base, scheme, shots):
     ok(pg.locator("#ms-timeline > li").count() == n + 1, "Add scene did not add a scene")
     pg.click("#ms-undo")
     ok(pg.locator("#ms-timeline > li").count() == n, "Undo did not remove the added scene")
-    pg.wait_for_selector("#ms-save[data-state=saved]", timeout=5000)
+    # The chip is hidden below 720 px by design (it shows on phones only when a save fails), so wait for its state, not its box.
+    pg.wait_for_selector("#ms-save[data-state=saved]", state="attached", timeout=5000)
 
     pg.fill("#f-hl-new", "Telangna")
     pg.click("#f-hl-add")
@@ -152,7 +156,7 @@ def main():
         for scheme in ("light", "dark"):
             ctx = b.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True, color_scheme=scheme)
             if scheme == "dark":
-                ctx.add_init_script("document.documentElement.dataset.theme='dark'")
+                ctx.add_init_script(DARK)
             pg = ctx.new_page()
             errs = []
             pg.on("pageerror", lambda ex: errs.append(str(ex)[:160]))

@@ -13,6 +13,7 @@ def check(name, cond):
 
 BAD_CLEAN = [  # (label, known-bad line from a real or typical draft, clean line that must pass)
     ("thinking tags", "<think>the post needs a hook</think>", "Think about your next booking."),
+    ("thinking tags", "<thought>Slide 1 is the hook</thought>", "A thoughtful plan for revision."),
     ("talks as an AI", "As an AI, I cannot promise results.", "Our AI replies in Telugu and English."),
     ("talks about the prompt", "Wait, the prompt says the product card is data.", "The salon owner asks for a price list."),
     ("thinking out loud", "Wait, looking at the Rules section again.", "Wait times drop when bookings are online."),
@@ -45,4 +46,8 @@ check("at most 4 issues, one per kind of problem", len(d.check("Let me draft:\nL
 lint = facts_check.check("Sure! Here's the revised draft:\nBook a free 14-day pilot.", "", kind="mkt_copy")
 check("facts_check runs the new checks", any("chat filler" in i for i in lint))
 check("facts_check leaves clean copy alone", facts_check.check("Book a free 14-day pilot.", "", kind="mkt_copy") == [])
+cut_in = "Plan your exam days.\nNo prices included as per COMPANY FACTS.\n1. Open the tracker.\nThe prompt says to add a link."
+check("cut_leaks cuts prompt-label and prompt-talk lines from a post", d.cut_leaks(cut_in, "mkt_copy") == ("Plan your exam days.\n1. Open the tracker.", 2))
+check("cut_leaks leaves internal notes alone", d.cut_leaks(cut_in, "advice") == (cut_in, 0))
+check("cut_leaks never cuts a draft to nothing", d.cut_leaks("Vigil says hi", "copy") == ("Vigil says hi", 0))
 sys.exit(1 if fails else 0)

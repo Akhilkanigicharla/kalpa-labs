@@ -48,7 +48,7 @@ FINDING = re.compile(r"^\s*(?:[-*]\s*)?(?:\*\*)?(?:\d{1,2}[.)]\s*)?(?:\*\*)?\s*(
 CHANNELS = {"telegram", "instagram", "facebook", "threads", "bluesky"}
 
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "marketing", "autopilot"))
-import autopilot  # noqa: E402  the product gate lives there (one source of truth)
+import autopilot, focus  # noqa: E401,E402  the product gate lives there (one source of truth); focus.py: focus mode
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "marketing"))
 from ml import safety, scorer  # noqa: E402  Kavach and Tula: code and small ML models, no model calls
 HOOK = re.compile(r"^\s*(?:[-*]\s*)?(?:\*\*)?HOOK\s*\d*\s*[:.)\-]\s*(?:\*\*)?\s*(.+?)\s*$", re.I | re.M)
@@ -232,14 +232,14 @@ def stage_reads(stage, camp, stages):
                   "00-hq/marketing/CONTENT-PLAN.md", "00-hq/knowledge/advisory/BOARD.md"],
         "proof": [prev.get("brief"), f"{wdir}/README.md", f"{wdir}/PLAN.md"],
         "hooks": [prev.get("brief"), prev.get("proof"), prev.get("audience")],
-        "copy": [prev.get("brief"), prev.get("proof"), "00-hq/marketing/skills/brand-voice.md"],
+        "copy": [prev.get("brief"), prev.get("proof"), "00-hq/marketing/skills/brand-voice.md", "00-hq/marketing/skills/human-content.md"],
         "carousel": [prev.get("copy"), prev.get("proof"), prev.get("brief")],
         "reel": [prev.get("copy"), prev.get("proof"), prev.get("brief")],
         "image": [prev.get("copy"), prev.get("brief"), brand],
-        "telugu": [prev.get("copy"), prev.get("brief")],
-        "hindi": [prev.get("copy"), prev.get("brief")],
+        "telugu": [prev.get("copy"), prev.get("brief"), "00-hq/marketing/skills/human-content.md"],
+        "hindi": [prev.get("copy"), prev.get("brief"), "00-hq/marketing/skills/human-content.md"],
         "backcheck": [prev.get("copy"), prev.get("telugu"), prev.get("hindi")],
-        "seo": [prev.get("brief"), prev.get("proof"), "00-hq/marketing/CONTENT-PLAN.md", "00-hq/design/SEO-CHECKS.md"],
+        "seo": [prev.get("brief"), prev.get("proof"), "00-hq/marketing/CONTENT-PLAN.md", "00-hq/design/SEO-CHECKS.md", "00-hq/marketing/skills/human-content.md"],
         "outreach": [prev.get("brief"), prev.get("proof")],
     }[stage]
     return [r for r in reads if r and os.path.exists(os.path.join(ROOT, r.split("#")[0]))]
@@ -437,7 +437,7 @@ def new_task(camp, stage, day, round_=1, extra="", stages=None, version=None):
     suffix = "" if round_ == 1 else f"-r{round_}"
     if stage == "copy":
         extra = tula_hooks(stages or {}) + extra
-    return {"id": f"{camp['cid']}-{stage}{suffix}", "world": "marketing", "priority": "P1", "owner": spec["owner"],
+    return {"id": f"{camp['cid']}-{stage}{suffix}", "world": "marketing", "priority": focus.priority(camp, autopilot), "owner": spec["owner"],
             "playbook": agent["sop"], "kind": agent["kind"], "title": f"{spec['title']}: {camp['cid']}",
             "details": stage_details(stage, camp, extra), "status": "todo", "created": f"{day:%Y-%m-%d}T00:00:00Z",
             "campaign": camp["cid"], "stage": stage, "round": round_, "product": camp.get("product"),
@@ -702,7 +702,7 @@ def advance(day, dry=False):
             ids.add(t["id"])
             log.append(f"+ {t['id']} ({t['owner']})")
 
-    for camp in wanted(day, queue):
+    for camp in focus.wanted(sys.modules[__name__], day, queue):
         for spec in stage_plan():
             if not afters(spec) and not (spec.get("product_only") and not camp.get("product")):
                 add(new_task(camp, spec["stage"], day))

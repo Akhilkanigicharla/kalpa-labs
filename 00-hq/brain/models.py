@@ -52,15 +52,26 @@ class Models:
     def chain(self, job):
         return [dict(self.models[i], id=i) for i in self.routes.get(job, self.routes["plan"]) if i in self.models]
 
-    def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False, local=None):
+    def ready(self, mid):
+        """A model that can take a call now: its key is set, it is under its day cap and not cooling down."""
+        m, day = self.models.get(mid), self._day()
+        cool = day["cool"].get(m["model"]) if m else None
+        return bool(m and self.env.get(m["key"]) and day["calls"].get(m["model"], 0) < m.get("day_cap", 10)
+                    and not (cool and parse_ts(cool) > now_utc()) and sum(day["calls"].values()) < self.cap)
+
+    def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False, local=None, quick=False,
+            only=None):
         """(text, model) from the first free model on the job's route that answers, or (None, None). partial_ok: a
         reply cut off at max_tokens is kept up to its last full line (fine for a chat answer, never for JSON).
-        local: None = the whole route, False = hosted models only, True = only the local model on our own server."""
+        local: None = the whole route, False = hosted models only, True = only the local model on our own server.
+        quick: Akhil is waiting in the chat, so a slow or busy model gets 30 s and no second try: the next model goes
+        (24 Dec 2026, "getting very slow response": a busy Gemma waited, retried, then wrote 1,600 tokens). only: these
+        model ids, in this order (the council asks one named model at a time)."""
         day = self._day()
         if sum(day["calls"].values()) >= self.cap:
             return None, None
         size = sum(len(m.get("content", "")) for m in messages)
-        for m in self.chain(job):
+        for m in ([dict(self.models[i], id=i) for i in only if i in self.models] if only else self.chain(job)):
             key = self.env.get(m["key"], "")
             if not key or (avoid and m.get("family") == avoid) or (local is not None and bool(m.get("local")) != local):
                 continue
@@ -85,14 +96,14 @@ class Models:
                 if not self.env.get("CLOUDFLARE_ACCOUNT_ID"):
                     continue
                 url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", self.env["CLOUDFLARE_ACCOUNT_ID"])
-            pay = {"model": name, "messages": msgs, "temperature": 0.2, "max_tokens": max_tokens}
+            pay = {"model": name, "messages": msgs, "temperature": 0.2, "max_tokens": max_tokens, **m.get("extra", {})}
             if "generativelanguage" in url and name.startswith("gemini"):
                 pay["reasoning_effort"] = "low"
             for attempt in (1, 2):  # a second try only for a failure worth retrying (llm_errors.py, DeepSeek Harness)
                 day["calls"][name] = day["calls"].get(name, 0) + 1
                 st, body = self.call("POST", url, {"Authorization": f"Bearer {key}"}, body=pay,
-                                     timeout=240 if m.get("local") else 90, tries=1)
-                more = attempt == 1 and day["calls"][name] < m.get("day_cap", 10) and sum(day["calls"].values()) < self.cap
+                                     timeout=240 if m.get("local") else 30 if quick else 90, tries=1)
+                more = not quick and attempt == 1 and day["calls"][name] < m.get("day_cap", 10) and sum(day["calls"].values()) < self.cap
                 if st == 200:
                     choice = (body.get("choices") or [{}])[0]
                     text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()

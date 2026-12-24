@@ -28,10 +28,10 @@ import os
 import pathlib
 import re
 import sys
-import urllib.error
-import urllib.parse
+import urllib.error, urllib.parse  # noqa: E401
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from links import tagged  # per-channel source tags on our own links (links.py)
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -217,7 +217,7 @@ def facts_allowed() -> list[str]:
 def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[str]:
     """Problems that stop a draft before Akhil ever sees it. Empty list = OK to show."""
     sys.path.insert(0, str(ROOT / "00-hq" / "marketing"))
-    import pipeline  # noqa: PLC0415  the same 10-point brand rubric as the marketing department
+    import notes_links, pipeline  # noqa: PLC0415, E401  the 10-point brand rubric; our free notes pages
     t = (text or "").strip()
     probs = []
     if not t:
@@ -244,7 +244,7 @@ def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[
             if m and not any(m.group(0) in a for a in allowed):
                 probs.append(f"unchecked fact or claim '{m.group(0)}' (audience posts carry no prices, dates or numbers)")
         for url in re.findall(r"https?://\S+", t):
-            if link is None or url.rstrip(".,)") != link:
+            if not notes_links.ok(url, link):  # the slot link, or a free notes page we checked (notes_links.py)
                 probs.append(f"audience post links somewhere else: {url}")
     probs += quality(t, limit)
     return probs
@@ -514,7 +514,7 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
                     continue
                 cfg = brand_cfg(post.get("world") or "hq")
                 limit = limit_for(fit)
-                link = products()["products"][post["product"]]["link"] if post.get("kind") == "product" else None
+                link = tagged(products()["products"][post["product"]]["link"] if post.get("kind") == "product" else None, (fit or [""])[0], post.get("campaign", ""))
                 text = post["text"].replace("LINK_HERE", link) if link else post["text"]  # launch posts written before go-live
                 probs = lint(text, post.get("kind", "audience"), limit, link, cfg)
                 item = {"id": iid, "slot": slot["id"], "world": post.get("world"), "kind": post.get("kind", "audience"),

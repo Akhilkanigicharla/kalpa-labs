@@ -39,7 +39,7 @@ export function price(p) {
   const v = p.amount / 100;
   return p.currency === "INR" ? `₹${Number.isInteger(v) ? v : v.toFixed(2)}` : p.currency === "USD" ? `$${v.toFixed(2)}` : `${v.toFixed(2)} ${p.currency}`;
 }
-
+export const offLine = (p) => (!p.on_sale && p.paused) || p.off || "This is not on sale yet."; // paused: app not on the site yet (24 Dec 2026)
 export function keys(env) {
   const id = (env.RAZORPAY_KEY_ID || "").trim(), secret = (env.RAZORPAY_KEY_SECRET || "").trim();
   return /^rzp_(test|live)_[A-Za-z0-9]+$/.test(id) && secret ? { id, secret, mode: id.startsWith("rzp_live_") ? "live" : "test" } : null;
@@ -127,7 +127,7 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   const b = await readJson(req);
   const id = b && String(b.item || ""), p = b && product(id);
   if (!p) return json(400, { error: "Unknown item." });
-  if (!p.on_sale) return json(409, { error: p.off || "This is not on sale yet." });
+  if (!p.on_sale) return json(409, { error: offLine(p) });
   if (p.kind === "stand") return json(400, { error: "Order the printed stand on its own page: /apps/stand/" });
   if (viaPaypal(p)) return json(400, { error: "This offer is paid with PayPal." });
   const k = keys(env);
@@ -309,7 +309,7 @@ export async function createPaypal(req, { env = process.env, fetchImpl = fetch, 
   const b = await readJson(req);
   const id = b && String(b.item || ""), p = b && product(id);
   if (!p) return json(400, { error: "Unknown item." });
-  if (!p.on_sale) return json(409, { error: p.off || "This is not on sale yet." });
+  if (!p.on_sale) return json(409, { error: offLine(p) });
   if (!viaPaypal(p)) return json(400, { error: "This offer is paid with Razorpay." });
   // EU, EEA and UK: their VAT is due from the first sale, which only Dodo (seller of record) handles for us.
   if (viaDodoCountry(country)) return json(409, { error: "From the EU, EEA or UK, please pay on this page with Dodo Payments. Reload the page to see it." });
@@ -388,7 +388,7 @@ export async function createDodo(req, { env = process.env, fetchImpl = fetch, ip
   const b = await readJson(req);
   const id = b && String(b.item || ""), p = b && product(id);
   if (!p) return json(400, { error: "Unknown item." });
-  if (!p.on_sale) return json(409, { error: p.off || "This is not on sale yet." });
+  if (!p.on_sale) return json(409, { error: offLine(p) });
   if (!viaPaypal(p)) return json(400, { error: "This offer is paid with Razorpay." });
   const k = dodoKeys(env), prod = dodoProduct(env, id);
   if (!k || !prod || !unlockKey(env)) return json(503, { error: "Paying from the EU, EEA or UK opens soon. Nothing was charged." });
@@ -536,10 +536,10 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
   if (!p) return new Response(`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Not found · Kalpa Labs</title>${CHECKOUT_TOKENS}<style>${CHECKOUT_CSS}</style></head><body><main><h1>Not found</h1><p class="what">This checkout page does not exist.</p><a class="btn primary" href="/">Kalpa Labs home</a></main></body></html>`,
     { status: 404, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
   if (p.kind === "stand") return new Response(null, { status: 302, headers: { location: "/apps/stand/", "cache-control": "no-store" } });
-  // dd: a buyer in the EU, EEA or UK (Netlify geolocation) buying a non-rupee offer pays through Dodo, never PayPal.
+  // dd: an EU, EEA or UK buyer (Netlify geolocation) of a non-rupee offer pays through Dodo, never PayPal. gone: a paused offer (app not on the site yet): no restore box, links go home.
   const dd = viaDodo(p, country), pp = viaPaypal(p) && !dd, live = dd ? dodoReady(env, id) : liveFor(p, env), on = p.on_sale && live, cost = price(p);
-  const anyLive = ready(env) || paypalReady(env) || !!dodoKeys(env);
-  const why = !p.on_sale ? `<p id="off"><b>${esc(p.off)}</b></p>`
+  const gone = !p.on_sale && !!p.paused, anyLive = (ready(env) || paypalReady(env) || !!dodoKeys(env)) && !gone, back = gone ? "/" : p.app;
+  const why = !p.on_sale ? `<p id="off"><b>${esc(offLine(p))}</b></p>`
     : dd ? `<p id="off"><b>Paying from the EU, EEA or UK opens soon.</b> Nothing is charged until then.</p>`
     : pp && p.off ? `<p id="off"><b>${esc(p.off)}</b></p>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`;
   const via = dd ? "Dodo Payments" : pp ? "PayPal" : "Razorpay";
@@ -554,7 +554,7 @@ ${CHECKOUT_TOKENS}
 <style>
 ${CHECKOUT_CSS}
 </style></head><body>
-<header class="top"><div class="top-in"><a class="back" id="back" href="${esc(p.app)}">${ICON.back}${esc(p.app_name)}</a>${on ? `<span class="sec">${ICON.lock}Secure checkout</span>` : ""}</div></header>
+<header class="top"><div class="top-in"><a class="back" id="back" href="${esc(back)}">${ICON.back}${esc(gone ? "Kalpa Labs home" : p.app_name)}</a>${on ? `<span class="sec">${ICON.lock}Secure checkout</span>` : ""}</div></header>
 <main>
 <div id="buy">
 <section class="card sum" aria-labelledby="itemH">${p.name.includes(p.app_name) ? "" : `<p class="for">${esc(p.app_name)}</p>`}<h1 id="itemH">${esc(p.name)}</h1>
@@ -567,7 +567,7 @@ ${dd ? `<label class="tick"><span class="kl-m-box"><input type="checkbox" id="wa
 <button id="pay" class="btn primary" type="button" disabled>Pay ${cost} with ${via}</button>
 <p class="why">Tick ${dd ? "both boxes" : "the box"} above to pay.</p>
 <p class="trust">${ICON.lock}<span><b>Secured by ${via}.</b> ${dd ? "Dodo Payments sells this to buyers in the EU, EEA and UK for us and handles the VAT; its page shows the final price, with any VAT, before you pay. We never see your card." : pp ? "Pay with a PayPal account or a card on PayPal's page. We never see your card." : "Payments are handled by Razorpay; we never see your card or UPI PIN."}</span></p></div>`
-    : `<div class="notice">${ICON.clock}${why}</div><a class="btn" href="${esc(p.app)}">Back to ${esc(p.app_name)}</a>`}
+    : `<div class="notice">${ICON.clock}${why}</div><a class="btn" href="${esc(back)}">${gone ? "Kalpa Labs home" : `Back to ${esc(p.app_name)}`}</a>`}
 <p id="msg" role="status" aria-live="polite"></p></div>
 <section class="card done" id="done" hidden aria-labelledby="doneH">
 <span class="mark" aria-hidden="true">${ICON.check}</span><h2 id="doneH" tabindex="-1">Payment complete</h2>
@@ -576,7 +576,7 @@ ${dd ? `<label class="tick"><span class="kl-m-box"><input type="checkbox" id="wa
 <ul class="ticks"><li>${ICON.mail}<span>Receipt: ${via} emails it to you.</span></li>
 <li>${ICON.restore}<span>Your payment ID: <b id="donePid"></b>. Keep it: it brings the unlock back on another phone or browser.</span></li>
 <li>${ICON.check}<span>Added ${esc(p.app_name)} to your iPhone Home Screen? Open it there and use "Paid already? Restore" with this payment ID.</span></li></ul>
-<a class="btn primary" id="next" href="${esc(p.app)}">${esc(p.next || `Open ${p.app_name}`)}</a></section>
+<a class="btn primary" id="next" href="${esc(back)}">${esc(p.next || `Open ${p.app_name}`)}</a></section>
 ${anyLive ? `<details class="restore" id="rs"><summary>${ICON.restore}Paid already? Restore it here${ICON.down}</summary>
 <p>For a new phone, another browser, cleared data, or a page that closed after paying.</p>
 <label for="rpid">Payment ID (starts with pay_ in the Razorpay email, or pp_ or dd_, shown after a PayPal or Dodo payment)</label>

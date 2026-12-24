@@ -843,7 +843,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-24T07:22:50Z",
+  "updated": "2026-12-24T07:52:42Z",
   "last_error": "no model answered",
   "judge_misses": 0
  }

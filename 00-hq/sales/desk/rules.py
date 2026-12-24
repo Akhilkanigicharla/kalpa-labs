@@ -35,12 +35,13 @@ def region(lead, cfg=CFG):
     the strictest wins (EU, UK, OTHER, US, IN), so a wrong column can never open a door. No sign at all is OTHER: opt-in only."""
     r, tld = cfg["regions"], host(lead.get("website", "")).rsplit(".", 1)[-1]
     addr, c = (lead.get("address") or "").lower(), (lead.get("country") or "").strip().lower()
+    named = lambda names: re.search(r"\b(" + "|".join(names) + r")\b", addr + " | " + c)  # a country written out, in either column
     c = {"india": "in", "united states": "us", "usa": "us", "united kingdom": "uk", "gb": "uk", "great britain": "uk"}.get(c, c)
-    if tld in r["eu_tlds"] or c in r["eu_tlds"]:
+    if tld in r["eu_tlds"] or c in r["eu_tlds"] or named(r["eu_names"]):
         return "EU"
-    if tld in r["uk_tlds"] or c == "uk" or "united kingdom" in addr:
+    if tld in r["uk_tlds"] or c == "uk" or named(r["uk_names"]):
         return "UK"
-    if c not in ("", "in", "us"):
+    if c not in ("", "in", "us") or len(tld) == 2 and tld not in r["in_tlds"] + r["us_tlds"] + r["open_tlds"]:  # another country's ending
         return "OTHER"
     if tld in r["us_tlds"] or c == "us" or re.search(r"\b(usa|united states)\b", addr):
         return "US"

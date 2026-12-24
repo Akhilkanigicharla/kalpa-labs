@@ -70,7 +70,7 @@ def pick(leads, pipe, suppressed, postal, now, cfg=CFG):
         rec = pipe.get(lid(email)) if ok else None
         if ok and rec and not rested(rec):
             ok, reason = False, "already in the pipeline"
-        elif ok and (score(lead, cfg) < cfg["min_score"] or lead.get("status") == "skip"):
+        elif ok and (reason not in ("optin", "partner") and score(lead, cfg) < cfg["min_score"] or lead.get("status") == "skip"):
             ok, reason = False, "score too low (no fit signal on their site)"
         elif ok and not offer_for(lead.get("world", ""), now, cfg):
             ok, reason = False, "nothing for this world has passed the production-grade check"

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline tests for the sales desk (no network, no model). Run: python3 00-hq/sales/desk/test_desk.py"""
-import csv, json, os, shutil, sys, tempfile
+import contextlib, csv, io, json, os, shutil, sys, tempfile
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -198,4 +198,20 @@ def broken(method, e_, **k):
     raise OSError("telegram down")
 D.run(a2, {**env, "SALES_KEY": "k" * 32}, ask=lambda m: None, send=broken)
 check(json.load(open(a2.state))["leads"] == {}, "a card that never reached Akhil is not in the pipeline; it comes again tomorrow")
+# Round 2, 25 Dec 2026: found by Qwen4 35B on GitHub's own machine.
+for want, k in (("EU", {"country": "in", "address": "Torstrasse 1, Berlin, Germany"}), ("EU", {"country": "Germany"}), ("EU", {"country": "US", "website": "https://a.de"}),
+                ("UK", {"country": "US", "website": "https://a.co.uk"}), ("UK", {"country": "US", "address": "1 High St, Leeds, England"}),
+                ("OTHER", {"country": "US", "website": "https://a.co.jp"}), ("US", {"country": "US", "website": "https://a.io", "address": ""}),
+                ("IN", {"country": "", "website": "https://a.com"})):
+    check(R.region(lead(**k)) == want, f"region {want}: {k}")
+check(len(D.pick([lead(basis="optin", score="0", ai_summary="")], {}, set(), "", NOW)[0]) == 1, "someone who opted in needs no fit score")
+check(all(R.lint("x", t, []) for t in ("Hi team, it is cheaper than the rest", "Hi team, it saves you twenty percent")), "a price or result claim in words stops the draft")
+check("Look for a reply" in D.card(rec, True)[0] and "Look for a reply" not in D.card(rec)[0], "a follow-up card says to look for their answer first")
+check("@" not in open(tp).read() and rec["id"] in open(tp).read(), "taps.json holds the hashed id and no address")
+check(not R.may_write({**us, "basis": "partner"}, "", set())[0], "US partners need the postal address too")
+check(D.CFG["per_day"] <= 5, "at most 5 a day")
+log = io.StringIO()
+with contextlib.redirect_stdout(log):
+    D.run(SimpleNamespace(**{**vars(a2), "state": os.path.join(dd, "s3.json"), "leads": os.path.join(dd, "*.csv")}), env, ask=lambda m: None, send=lambda *a, **k: None)
+check("@" not in log.getvalue() and "Sri Academy" not in log.getvalue(), "the public log shows no address and no name")
 print(f"sales desk: {n} checks passed")

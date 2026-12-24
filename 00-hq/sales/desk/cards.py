@@ -12,7 +12,8 @@ def compose_url(to, subject, body, account=""):
 def card(rec, follow=False, account=""):
     what = "Follow-up" if follow else "First email"
     text = (f"✉️ Sales desk · {what} for approval\nTo: {rec['email']}\nWho: {rec['name']} ({rec['world']}, {rec['region']})\n"
-            f"Why we may write: {rec['basis']}\nNothing is sent until you press Send in Gmail.\n────────\n"
+            f"Why we may write: {rec['basis']}\nNothing is sent until you press Send in Gmail.\n"
+            f"{'Look for a reply from them in Gmail first.' + chr(10) if follow else ''}────────\n"
             f"Subject: {rec['subject']}\n\n{rec['body']}")[:4000]
     k = rec["id"]
     row = [{"text": "✅ I sent it", "callback_data": f"sd:{'f' if follow else 's'}:{k}"}]

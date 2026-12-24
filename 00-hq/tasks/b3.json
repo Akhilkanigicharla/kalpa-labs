@@ -3921,7 +3921,12 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-24T18:53:04Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-24T19:21:37Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Stop re-reading your notes. Close the book and try to write down everything you remember. This forces your brain to work harder and makes the memory stronger.\n\nమీ నోట్స్ మళ్ళీ మళ్ళీ చదవడం ఆపండి. పుస్తకాన్ని మూసివేసి మీకు గుర్తున్నవన్నీ రాయడానికి ప్రయత్నించండి. ఇలా చేయడం వల్ల మీ మెదడు చురుకుగా పనిచేసి, విషయాలు బాగా గుర్తుంటాయి.",
+   "gemma-4-31b-it"
+  ]
  }
 ]

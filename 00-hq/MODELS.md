@@ -11,7 +11,7 @@ never drifts from what runs. When a model changes, change the code and add one d
 | Website chat (kalpalabs.dpdns.org) | Groq gpt-oss-20b, then Groq Qwen, then an OpenRouter free model; fixed "leave your number" reply if all fail | header of `00-hq/site/netlify/functions/chat.mjs` |
 | BotBhai replies | the model only picks an intent; prices and slots always come from the business's setup; Groq first, then the Kalpa LLM router | `01-botbhai/botbhai/core/aiask.js`, `core/humanize.js`, `00-hq/llm-router/` |
 | Code, tests and checks | Claude build sessions (the model is named in each session; commits carry a Co-Authored-By line) | root `CLAUDE.md` rule 11 (delegate drafts, Claude keeps code) |
-| Outside review of our own work | Google Antigravity on its free plan (a tool Akhil signs in to, never a model feed); free stand-in: GLM-5.3, Nemotron 3 Ultra, Gemma 4 31B, Qwen3.8-27B, two that answer | `00-hq/crew/README.md`, `CHAIN` in `00-hq/crew/standin.py` |
+| Outside review of our own work | Google Antigravity on its free plan (a tool Akhil signs in to, never a model feed); free stand-in: GLM-5.3, Gemma 4 31B, Qwen3.8-27B, two that answer | `00-hq/crew/README.md`, `CHAIN` in `00-hq/crew/standin.py` |
 | Gold bot | no language model in the trading loop; rules + backtests only | `07-trading/CLAUDE.md` |
 
 Rules: a customer-facing answer never depends on one model (row 112 Failover); a model that sees customer data must be

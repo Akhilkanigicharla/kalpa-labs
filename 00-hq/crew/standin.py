@@ -13,7 +13,6 @@ import runner  # noqa: E402
 # Qwen3.8-27B 46. The number is how many characters of code one call may carry (Groq's free plan takes 8,000 tokens a minute).
 CHAIN = [
     (runner.OR, runner.OR_URL, "z-ai/glm-5.3:free", 0),
-    (runner.OR, runner.OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 0),
     (runner.GM, runner.GM_URL, "gemma-4-31b-it", 30000),
     (runner.GQ, runner.GQ_URL, "qwen/qwen3.8-27b", 9000),
     (runner.CF, runner.CF_URL, "@cf/zai-org/glm-4.7-flash", 30000),

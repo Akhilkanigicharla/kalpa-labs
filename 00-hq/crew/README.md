@@ -54,7 +54,7 @@ git add 00-hq/crew/request && git commit -m "review request" && git push origin 
 `openssl cms -decrypt -inform PEM -inkey key.pem -in answer.pem`. Never merge a `review/` branch.
 
 Two different open models read each pack, best first: GLM-5.3 (found 86 of 250 planted bugs in Kodus's test of 21 Dec 2026; the best
-closed model 144, Qwen3.8-27B 46), Nemotron 3 Ultra, Gemma 4 31B, Qwen3.8-27B, GLM-4.7-Flash, gpt-oss-120b. So a clean stand-in review
+closed model 144, Qwen3.8-27B 46), Gemma 4 31B, Qwen3.8-27B, GLM-4.7-Flash, gpt-oss-120b. So a clean stand-in review
 is a second opinion, not proof. Send packs after 5:30 AM IST: Cloudflare and OpenRouter start their day at 00:00 UTC, and on 24 Dec every free
 model was used up or busy by 6:45 PM.
 

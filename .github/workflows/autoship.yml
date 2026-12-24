@@ -90,6 +90,7 @@ jobs:
       - name: Build the most important ready task (free coding model, its own tests run here)
         id: code
         if: steps.on.outputs.go == 'yes' && contains(steps.on.outputs.mode, 'build')
+        env: { KL_HOST_TIMEOUT: "600" }   # a thinking model needs a few minutes for a whole file
         run: |
           set +e; python3 00-hq/autoship/autoship.py code; rc=$?
           if [ $rc -eq 5 ]; then

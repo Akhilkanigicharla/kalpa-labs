@@ -1,0 +1,443 @@
+{
+  "book": "book3",
+  "checked": "2026-12-23",
+  "facts": [
+    {
+      "id": "S1",
+      "claim": "In 2025, Americans sent the FTC about 3 million fraud reports and said they lost $15.9 billion to fraud (2025 data).",
+      "source": "US Federal Trade Commission, Prepared statement to the Joint Economic Committee 'The Rising Scam Economy', 25 Mar 2026",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/ftc-testimony-jec-hearing-on-the-rising-scam-economy.pdf",
+      "also": [
+        "https://www.ftc.gov/news-events/news/press-releases/2026/03/ftc-testifies-joint-economic-committee-agencys-efforts-combat-fraud"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S2",
+      "claim": "Imposter scams were the most-reported type of fraud to the FTC in 2025: over 1 million reports (nearly one in three fraud reports) and $3.5 billion in reported losses (2025 data).",
+      "source": "US Federal Trade Commission, press release 'FTC Data Show People Reported Losing $3.5 Billion to Imposter Scams in 2025', 15 Jun 2026",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025",
+      "also": [
+        "https://www.ftc.gov/system/files/ftc_gov/pdf/ftc-testimony-jec-hearing-on-the-rising-scam-economy.pdf"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S3",
+      "claim": "A text message was the most common way scammers first reached people in FTC reports in 2025, but social media caused the biggest losses: $2.1 billion reported lost to scams that started on social media in 2025, about eight times the $261 million of 2020, and 28% of people who lost money said it started on social media.",
+      "source": "US Federal Trade Commission, Data Spotlight 'Reported losses to scams on social media eight times higher than in 2020', 27 Apr 2026",
+      "url": "https://www.ftc.gov/news-events/data-visualizations/data-spotlight/2026/04/reported-losses-scams-social-media-eight-times-higher-2020",
+      "also": [
+        "https://www.ftc.gov/system/files/ftc_gov/pdf/ftc-testimony-jec-hearing-on-the-rising-scam-economy.pdf"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S4",
+      "claim": "People aged 60 and over reported losing over $3 billion to fraud in 2025, up from about $2.4 billion in 2024; the FTC estimates the true cost to older adults in 2025 could be as high as $119.5 billion because most fraud is never reported.",
+      "source": "US Federal Trade Commission, 'Protecting Older Consumers 2025-2026' report to Congress, 19 Oct 2026",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf",
+      "also": [
+        "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-annual-report-congress-agencys-actions-protect-older-adults"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S5",
+      "claim": "Among older adults (60+) in 2025, losses of $100,000 or more were only 6% of loss reports but made up 70% of all money they reported lost; such reports rose from 1,136 in 2020 to 6,769 in 2025. People aged 80 and over had a median loss of $2,000 (2025).",
+      "source": "US Federal Trade Commission, 'Protecting Older Consumers 2025-2026', 19 Oct 2026 (p. 22) and accompanying press release",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf",
+      "also": [
+        "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-annual-report-congress-agencys-actions-protect-older-adults"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S6",
+      "claim": "Older adults were 15% more likely than younger people to report losing money to a scammer pretending to be a friend or family member (2025 data), and gift cards were the payment method older adults reported most often for several common scams, including these.",
+      "source": "US Federal Trade Commission, 'Protecting Older Consumers 2025-2026', 19 Oct 2026 (pp. 26, 30)",
+      "url": "https://www.ftc.gov/system/files/ftc_gov/pdf/2026-older-adults-report-10192026.pdf",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S7",
+      "claim": "The FBI's Internet Crime Complaint Center received 1,008,597 complaints in 2025 (up from 859,532 in 2024), with reported losses of $20.877 billion (2025 data).",
+      "source": "FBI Internet Crime Complaint Center, '2025 IC3 Report' (released 6 Apr 2026)",
+      "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+      "also": [
+        "https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S8",
+      "claim": "Americans over 60 filed 201,266 complaints with the FBI in 2025 and reported $7.748 billion in losses, up 37% from 2024.",
+      "source": "FBI Internet Crime Complaint Center, '2025 IC3 Report', Elder Fraud section (p. 44); FBI press release 6 Apr 2026",
+      "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+      "also": [
+        "https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S9",
+      "claim": "For the first time in its nearly 25-year history, the FBI's annual internet crime report counted crimes using artificial intelligence: 22,364 complaints and $893,346,472 in losses in 2025.",
+      "source": "FBI Internet Crime Complaint Center, '2025 IC3 Report', 'AI Used in Cybercrime' (p. 39); FBI press release 6 Apr 2026",
+      "url": "https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf",
+      "also": [
+        "https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S10",
+      "claim": "The FBI warns that criminals use AI-generated audio to impersonate public figures or 'personal relations' (family and friends) to get payments, and advises families to 'create a secret word or phrase with your family to verify their identity'.",
+      "source": "FBI Internet Crime Complaint Center, PSA I-120324-PSA 'Criminals Use Generative Artificial Intelligence to Facilitate Financial Fraud', 3 Dec 2024",
+      "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+      "also": [
+        "https://www.ic3.gov/PSA/2025/PSA250515",
+        "https://www.ic3.gov/Outreach/Brochures/2025-ABA-Foundation-Deep-Fake-Infographic.pdf"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S11",
+      "claim": "The FBI's advice for a suspicious call: verify the caller by hanging up, looking up the real contact details of the bank or organisation yourself, and calling that number directly.",
+      "source": "FBI Internet Crime Complaint Center, PSA I-120324-PSA, 3 Dec 2024",
+      "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+      "also": [
+        "https://consumer.ftc.gov/consumer-alerts/2026/01/how-handle-unexpected-calls-claim-your-money-risk"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S12",
+      "claim": "To make voice and video cloning harder, the FBI advises limiting online content of your image or voice, making social media accounts private and limiting followers to people you know.",
+      "source": "FBI Internet Crime Complaint Center, PSA I-120324-PSA, 3 Dec 2024",
+      "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+      "also": [
+        "https://www.ic3.gov/Outreach/Brochures/2025-ABA-Foundation-Deep-Fake-Infographic.pdf"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S13",
+      "claim": "Signs of a deepfake listed by the FBI include distorted hands or feet, unrealistic teeth or eyes, irregular faces, odd shadows, lag, voice not matching, blinking too much or too little, and audio out of sync with video; it also tells people to listen closely to tone and word choice on calls from 'loved ones'.",
+      "source": "FBI Internet Crime Complaint Center, PSA I-120324-PSA (3 Dec 2024) and IC3 deepfake infographic (2025)",
+      "url": "https://www.ic3.gov/PSA/2024/PSA241203",
+      "also": [
+        "https://www.ic3.gov/Outreach/Brochures/2025-ABA-Foundation-Deep-Fake-Infographic.pdf"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S14",
+      "claim": "In May 2025 the FBI warned that criminals were sending text and voice messages impersonating senior US officials, noting that this 'vishing' may use AI-generated voices; it advised never giving a two-factor code to anyone, turning on multi-factor authentication and never disabling it, and creating a family secret word.",
+      "source": "FBI Internet Crime Complaint Center, PSA I-051525-PSA 'Senior US Officials Impersonated in Malicious Messaging Campaign', 15 May 2025",
+      "url": "https://www.ic3.gov/PSA/2025/PSA250515",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S15",
+      "claim": "If a family member calls in an 'emergency', the FTC says: resist the pressure to send money immediately, hang up and call the person on a phone number you know is theirs, check with someone else in the family even if told to keep it secret, or ask a question only the real person could answer.",
+      "source": "US Federal Trade Commission, consumer advice 'Scammers Use Fake Emergencies To Steal Your Money' (page updated 2026)",
+      "url": "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money",
+      "also": [
+        "https://www.ic3.gov/PSA/2024/PSA241203"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S16",
+      "claim": "Fake-emergency scammers ask for payment by wire transfer (e.g. Western Union, MoneyGram), cryptocurrency, payment apps or gift cards (asking for the numbers on the back); the FBI says never send money, gift cards or cryptocurrency to people you know only online or by phone.",
+      "source": "US Federal Trade Commission, 'Scammers Use Fake Emergencies To Steal Your Money'; FBI PSA I-120324-PSA (3 Dec 2024)",
+      "url": "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money",
+      "also": [
+        "https://www.ic3.gov/PSA/2024/PSA241203"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S17",
+      "claim": "The FTC says: 'Never give your verification code to someone else' and 'Anyone who asks you for your account verification code is a scammer' - with the code, criminals can log in and move money out of your accounts.",
+      "source": "US Federal Trade Commission, consumer alert 'What's a verification code and why would someone ask me for it?', 7 Mar 2024",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2024/03/whats-verification-code-why-would-someone-ask-me-it",
+      "also": [
+        "https://consumer.ftc.gov/consumer-alerts/2024/03/never-move-your-money-protect-it-thats-scam",
+        "https://www.ic3.gov/PSA/2025/PSA250515"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S18",
+      "claim": "The FTC warns never to move or transfer money to 'protect it', to hang up on unexpected calls about your money and contact your bank using the number on your statement or the back of your card (not the caller's number or a top search result, since fake numbers appear in paid ads), never to give anyone remote access to your phone or computer, and that no real fraud department will tell you to keep a call secret.",
+      "source": "US Federal Trade Commission, consumer alerts 'Never move your money to protect it' (5 Mar 2024) and 'How to handle unexpected calls that claim your money is at risk' (30 Jan 2026)",
+      "url": "https://consumer.ftc.gov/consumer-alerts/2024/03/never-move-your-money-protect-it-thats-scam",
+      "also": [
+        "https://consumer.ftc.gov/consumer-alerts/2026/01/how-handle-unexpected-calls-claim-your-money-risk"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S19",
+      "claim": "The FTC states it 'will never demand money, make threats, tell you to transfer money, or promise you a prize' - anyone claiming to be the FTC who does is a scammer.",
+      "source": "US Federal Trade Commission, press releases of 15 Jun 2026 and 19 Oct 2026",
+      "url": "https://www.ftc.gov/news-events/news/press-releases/2026/06/ftc-data-show-people-reported-losing-3-point-5-billion-imposter-scams-2025",
+      "also": [
+        "https://www.ftc.gov/news-events/news/press-releases/2026/10/ftc-issues-annual-report-congress-agencys-actions-protect-older-adults"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S20",
+      "claim": "CISA (the US cyber defence agency) says a strong password is at least 16 characters, random (mixed characters or a passphrase of 5-7 random words) and unique to each account, and recommends a password manager to generate, store and fill passwords.",
+      "source": "US Cybersecurity and Infrastructure Security Agency (CISA), Secure Our World pages 'Take 4 Easy Steps to Stay Safe Online' and 'Require Strong Passwords'",
+      "url": "https://www.cisa.gov/news-events/news/national-internet-safety-month-june-take-4-easy-steps-stay-safe-online",
+      "also": [
+        "https://www.cisa.gov/secure-our-world/require-strong-passwords"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S21",
+      "claim": "CISA's four basic steps for families are: recognise and report phishing, use strong passwords and a password manager, turn on multifactor authentication (especially for email, social media and financial accounts), and update software promptly.",
+      "source": "US Cybersecurity and Infrastructure Security Agency (CISA), Secure Our World 'Secure Yourself & Your Family'",
+      "url": "https://www.cisa.gov/secure-our-world/secure-yourself-your-family",
+      "also": [
+        "https://www.cisa.gov/news-events/news/national-internet-safety-month-june-take-4-easy-steps-stay-safe-online"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S22",
+      "claim": "Under NIST's final password guidance (SP 800-63B-4, published 31 Jul 2025), passwords used on their own must be at least 15 characters (at least 8 when part of multi-factor login), services should allow at least 64 characters, and spaces and all characters should be accepted.",
+      "source": "US National Institute of Standards and Technology, SP 800-63B-4 'Digital Identity Guidelines: Authentication and Authenticator Management', 31 Jul 2025, section 3.1.1.2",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "also": [
+        "https://csrc.nist.gov/pubs/sp/800/63/b/4/final"
+      ],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S23",
+      "claim": "NIST SP 800-63B-4 (2025) says services shall not force composition rules (like 'must include a symbol') or periodic password changes, shall check new passwords against a blocklist of common or breached passwords, shall allow password managers and autofill (and should allow pasting), and shall not use password hints or security questions.",
+      "source": "US National Institute of Standards and Technology, SP 800-63B-4, 31 Jul 2025, section 3.1.1.2",
+      "url": "https://pages.nist.gov/800-63-4/sp800-63b.html",
+      "also": [
+        "https://csrc.nist.gov/pubs/sp/800/63/b/4/final"
+      ],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S24",
+      "claim": "The FTC's two-factor advice: an authenticator app is safer than a text-message code because phone numbers can be stolen in a SIM-swap attack, security keys are the strongest option, and you should start with your bank, credit card, email and social media accounts.",
+      "source": "US Federal Trade Commission, consumer advice 'Use Two-Factor Authentication To Protect Your Accounts' (updated Oct 2024)",
+      "url": "https://consumer.ftc.gov/articles/use-two-factor-authentication-protect-your-accounts",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S25",
+      "claim": "The UK's National Cyber Security Centre recommends making passwords from three random words (examples it gives: 'coffeetrainfish', 'walltinshirt'), avoiding words linked to you such as family or pet names, and using a separate password for important accounts like email.",
+      "source": "UK National Cyber Security Centre (NCSC), 'Three random words or #thinkrandom'",
+      "url": "https://www.ncsc.gov.uk/collection/top-tips-for-staying-secure-online/three-random-words",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S26",
+      "claim": "A passkey is a password-free login stored on your phone or computer that you approve the same way you unlock the device (fingerprint, face, PIN or pattern). On 23 Apr 2026 the UK NCSC said passkeys should be consumers' first choice wherever offered: at least as secure as the strongest password plus two-step verification, highly phishing-resistant, and impossible to intercept, reuse or guess; where passkeys aren't offered, use a password manager and keep two-step verification on.",
+      "source": "UK National Cyber Security Centre, news 'Leave passwords in the past: passkeys are the future' (23 Apr 2026) and 'Passkeys: what you need to know'; FIDO Alliance 'Passkeys'",
+      "url": "https://www.ncsc.gov.uk/news/ncsc-leave-passwords-in-the-past-passkeys-are-the-future?pubDate=20260423",
+      "also": [
+        "https://www.ncsc.gov.uk/information/passkeys-what-you-need-to-know",
+        "https://fidoalliance.org/passkeys/"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S27",
+      "claim": "The FBI advises covering the keypad as fully as possible when entering a PIN so hidden cameras cannot record it, tugging the keypad edges to check for overlays, preferring indoor well-lit ATMs, tapping instead of swiping at fuel pumps, avoiding easy PINs like repeated or consecutive digits, and never giving your PIN to anyone who calls, texts or emails.",
+      "source": "FBI, 'Skimming' (Common Frauds and Scams)",
+      "url": "https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/skimming",
+      "also": [
+        "https://takefive-stopfraud.org.uk/advice/general-advice/cash-machine-fraud/"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S28",
+      "claim": "UK official fraud advice describes 'shoulder surfing' (watching or filming you type a PIN) and says to cover the keypad with your other hand or wallet, shield PINs, passwords and passcodes when logging in, and watch for people standing too close or trying to distract you.",
+      "source": "UK Government 'Stop! Think Fraud' campaign, 'Protecting against fraud in public places'; UK Finance Take Five, 'Cash machine scams'",
+      "url": "https://stopthinkfraud.campaign.gov.uk/protect-yourself/protecting-against-fraud-in-public-places",
+      "also": [
+        "https://takefive-stopfraud.org.uk/advice/general-advice/cash-machine-fraud/",
+        "https://www.fbi.gov/how-we-can-help-you/common-frauds-and-scams/skimming"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S29",
+      "claim": "University of Glasgow researchers showed an AI system reading the heat fingers leave on keys ('ThermoSecure') could reveal 86% of passwords if the thermal photo was taken within 20 seconds of typing, 76% within 30 seconds and 62% after 60 seconds; longer passwords resisted better (average accuracy 92% for 6-character, 80% for 8-, 71% for 12- and 55% for 16-character passwords), and the researchers recommend long passphrases and fingerprint/face login (ACM Transactions on Privacy and Security, 2022).",
+      "source": "Alotaibi, Williamson & Khamis, 'ThermoSecure', ACM Transactions on Privacy and Security (2022), doi 10.1145/3563693; University of Glasgow news release 10 Oct 2022",
+      "url": "https://eprints.gla.ac.uk/279998/1/279998.pdf",
+      "also": [
+        "https://www.gla.ac.uk/news/headline_885914_en.html"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S30",
+      "claim": "In a peer-reviewed study of 529 people listening in English and Mandarin, listeners spotted speech deepfakes only 73% of the time, and showing them examples beforehand improved this only slightly (PLOS ONE, Aug 2023).",
+      "source": "Mai, Bray, Davies & Griffin, 'Warning: Humans cannot reliably detect speech deepfakes', PLOS ONE 18(8), 2 Aug 2023",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0285333",
+      "also": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC10395974/"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S31",
+      "claim": "A 2025 peer-reviewed study found AI voice clones made from about 4 minutes of recordings were judged 'human' about as often as real voices (58% vs 62% in one experiment); the researchers said cloning needed minimal expertise and almost no money.",
+      "source": "Lavan, Irvine, Rosi & McGettigan, 'Voice clones sound realistic but not (yet) hyperrealistic', PLOS ONE 20(9), 24 Sep 2025; Queen Mary University of London news, 21 Oct 2025",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12459763/",
+      "also": [
+        "https://www.qmul.ac.uk/news/latest-news/2025/science-and-engineering/se/ai-generated-voices-now-indistinguishable-from-real-human-voices.html"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S32",
+      "claim": "People could tell AI-generated faces from real ones only 48.2% of the time (about a coin toss), rising to about 59% after training, and rated the AI faces slightly more trustworthy (4.82 vs 4.48 on a 7-point scale) (PNAS, Feb 2022).",
+      "source": "Nightingale & Farid, 'AI-synthesized faces are indistinguishable from real faces and more trustworthy', PNAS 119(8), 14 Feb 2022",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8872790",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S33",
+      "claim": "In the US, report scams to the FTC at ReportFraud.ftc.gov and internet crime to the FBI at ic3.gov as soon as possible, keeping details such as the scammer's name, contact methods, dates, payment methods and where the money went.",
+      "source": "FBI press release 6 Apr 2026; US Federal Trade Commission consumer advice",
+      "url": "https://www.fbi.gov/news/press-releases/cryptocurrency-and-ai-scams-bilk-americans-of-billions",
+      "also": [
+        "https://consumer.ftc.gov/articles/scammers-use-fake-emergencies-steal-your-money",
+        "https://consumer.ftc.gov/consumer-alerts/2026/01/how-handle-unexpected-calls-claim-your-money-risk"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S34",
+      "claim": "Since 4 Dec 2025, the UK's national fraud and cybercrime reporting service is Report Fraud (reportfraud.police.uk, phone 0300 123 2040), replacing Action Fraud for England, Wales and Northern Ireland; in Scotland, report to Police Scotland on 101. If you lost money, tell your bank straight away.",
+      "source": "UK Government news 'Report Fraud: new service from City of London Police', 4 Dec 2025; UK NCSC phishing guidance",
+      "url": "https://www.gov.uk/government/news/report-fraud-new-service-from-city-of-london-police",
+      "also": [
+        "https://www.ncsc.gov.uk/section/respond-recover/phishing",
+        "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S35",
+      "claim": "In the UK you can forward scam texts free to 7726 and scam emails to report@phishing.gov.uk; the NCSC says it had removed 454.8 thousand scam web addresses as of July 2026.",
+      "source": "UK National Cyber Security Centre, 'Report a scam email' and 'Report a scam text message'",
+      "url": "https://www.ncsc.gov.uk/report-scam-email",
+      "also": [
+        "https://www.ncsc.gov.uk/collection/phishing-scams/report-scam-text-message"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S36",
+      "claim": "UK banks' trade body reports criminals stole £1.28 billion through payment fraud in 2025; authorised push payment (tricked-into-paying) scams rose 19% to £576.4 million over 248,070 cases, with 66% of cases starting online and 17% via phone/telecoms (which caused 28% of losses).",
+      "source": "UK Finance, Annual Fraud Report 2026 press release, 15 Jun 2026",
+      "url": "https://www.ukfinance.org.uk/news-and-insight/press-release/fraud-report-2026-press-release",
+      "also": [
+        "https://www.ukfinance.org.uk/system/files/2026-06/UK%20Finance%20Fraud%20Report%202026.pdf"
+      ],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S37",
+      "claim": "In India, call the free national cybercrime helpline 1930 or report at cybercrime.gov.in (the National Cyber Crime Reporting Portal) to get help lodging an online fraud complaint.",
+      "source": "Government of India, Ministry of Home Affairs via PIB, 'Cybercrime Reporting and Investigation', 11 Feb 2026",
+      "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2226441&reg=3&lang=2",
+      "also": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287039&amp=&lang=1&amp=&reg=48",
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2020570"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S38",
+      "claim": "India's cybercrime portal logged 24,02,579 (about 2.4 million) financial fraud complaints in 2025 with ₹22,495 crore reported lost, after 19,18,835 complaints and ₹22,848 crore in 2024 (figures dynamic).",
+      "source": "Government of India, Ministry of Home Affairs via PIB, 'Cybercrime Reporting and Investigation', 11 Feb 2026",
+      "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2226441&reg=3&lang=2",
+      "also": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287039&amp=&lang=1&amp=&reg=48"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S39",
+      "claim": "Fast reporting matters in India: by 30 Jun 2026 the government's Citizen Financial Cyber Fraud Reporting and Management System had saved more than ₹11,158 crore across more than 32.80 lakh complaints.",
+      "source": "Government of India, Ministry of Home Affairs via PIB, 'National Cyber Crime Data', 21 Jul 2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2287039&amp=&lang=1&amp=&reg=48",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S40",
+      "claim": "India's Home Ministry warns of 'digital arrest' scams: callers pose as police, CBI, NCB, RBI or Enforcement Directorate officers, sometimes in uniform in fake police-station studios, and keep victims on video calls until they pay; no investigating agency questions people like this by phone or video call, and the advice is 'Stop - Think - Take Action' and report on 1930 or cybercrime.gov.in.",
+      "source": "Government of India, Ministry of Home Affairs alert via PIB, 14 May 2024; Prime Minister's 'Mann Ki Baat' episode 115, 27 Oct 2024 (PIB)",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2020570",
+      "also": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2068606&reg=48&lang=2"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S41",
+      "claim": "In India, suspicious fraud calls, SMS and WhatsApp messages (fake KYC, impersonated officials, fake investment or job offers) can be reported through 'Chakshu' on the Sanchar Saathi portal (sancharsaathi.gov.in) or app; it had received 12.80 lakh reports by Oct 2026.",
+      "source": "Government of India, Department of Telecommunications via PIB, 5 Oct 2026",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2319087&amp=&lang=1&amp=&reg=3",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S42",
+      "claim": "India's CERT-In deepfake advisory (CIAD-2024-0060, 27 Nov 2024) tells people to check content before acting on it, watch for unnatural blinking, awkward expressions and lip-sync problems, cross-check with reliable sources, share less personal data online, use strict privacy settings and turn on multi-factor authentication.",
+      "source": "Indian Computer Emergency Response Team (CERT-In), advisory CIAD-2024-0060 'Deepfakes - Threats and Countermeasures', 27 Nov 2024",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&VLCODE=CIAD-2024-0060",
+      "also": [
+        "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2119050"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S43",
+      "claim": "CERT-In's April 2026 advisory on AI-driven cyber risks tells citizens to verify the authenticity of voice calls, video messages and urgent requests, use strong unique passwords with multi-factor authentication, install updates quickly and be sceptical of 'too good to be true' offers because AI can generate realistic scams.",
+      "source": "Indian Computer Emergency Response Team (CERT-In), advisory CIAD-2026-0020 'Defending Against Frontier AI Driven Cyber Risks', 26 Apr 2026",
+      "url": "https://www.cert-in.org.in/s2cMainServlet?pageid=PUBVLNOTES02&amp=&VLCODE=CIAD-2026-0020",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S44",
+      "claim": "Europol's 2026 Internet Organised Crime Threat Assessment says generative AI kept accelerating online fraud, letting criminal networks target EU citizens 'at high speed and vast scale', including AI-assisted impersonation of bank helpdesk or police staff and voice chatbots that pre-screen victims at industrial volume.",
+      "source": "Europol, IOCTA 2026 'The evolving threat landscape: How encryption, proxies and AI are expanding cybercrime' (2026)",
+      "url": "https://www.europol.europa.eu/cms/sites/default/files/documents/IOCTA-2026.pdf",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S45",
+      "claim": "In the EU, Europol directs cybercrime victims to their own country's police reporting website (reporting varies by country) and, where there is no online option, to the local police station.",
+      "source": "Europol, 'Report Cybercrime online'",
+      "url": "https://www.europol.europa.eu/report-a-crime/report-cybercrime-online",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    }
+  ]
+}

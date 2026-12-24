@@ -216,6 +216,43 @@
         "Approve each outreach message",
         "A first salon owner to say yes"
       ]
+    },
+    {
+      "id": "amazon-books",
+      "world": "hq",
+      "name": "Amazon KDP books (eBook $4.99, paperback $12.99)",
+      "buy_url": "",
+      "closed_marker": "",
+      "steps": {
+        "find": {
+          "auto": "free",
+          "how": "Amazon search + Kindle+ readers; marketing swarm may mention books (public posts need Akhil's tap)"
+        },
+        "convert": {
+          "auto": "free",
+          "how": "Amazon's own book pages and checkout"
+        },
+        "deliver": {
+          "auto": "free",
+          "how": "Amazon delivers eBooks and prints paperbacks on demand"
+        },
+        "support": {
+          "auto": "free",
+          "how": "Amazon handles buyer support and returns"
+        },
+        "improve": {
+          "auto": "free",
+          "how": "amazon-books.yml writes and checks new books on free models; kdp_lint gates KDP rules"
+        },
+        "report": {
+          "auto": "manual",
+          "how": "KDP has no API: royalty emails and the monthly KDP report are read by hand for now"
+        }
+      },
+      "gates": [
+        "Publish each book in KDP (Akhil)",
+        "KDP tax interview complete (Akhil)"
+      ]
     }
   ],
   "human_gates": [

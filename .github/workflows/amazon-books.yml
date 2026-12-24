@@ -1,0 +1,85 @@
+name: amazon-books
+# Kalpa book factory (23 Dec 2026, Akhil: "make all the possible way to make money using amazon"). Free models write each
+# chapter from a hand-checked fact pack, a second model family checks every citation, code builds EPUB/DOCX/print PDF and
+# covers, kdp_lint gates the KDP rules. Output is an artifact for Akhil's review: publishing on KDP stays his step.
+# Runs when a book's run.txt changes on a books/* branch, or by hand. No Claude anywhere (MONEY-LOOP rule).
+on:
+  workflow_dispatch:
+    inputs:
+      book: { description: "book folder under 00-hq/amazon/books", required: true }
+  push:
+    branches: ["books/*"]
+    paths: ["00-hq/amazon/books/*/run.txt"]
+
+permissions:
+  contents: write  # only to save drafts back to the books/* branch (step guarded below)
+
+concurrency:
+  group: amazon-books-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      books: ${{ steps.books.outputs.list }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 2 }
+      - name: Which books (one parallel job each)
+        id: books
+        env: { BOOK: "${{ github.event.inputs.book }}" }
+        run: |
+          if [ -n "$BOOK" ]; then L="$BOOK"
+          else L=$(git diff --name-only HEAD~1 HEAD -- '00-hq/amazon/books/*/run.txt' | cut -d/ -f4); fi
+          echo "list=$(echo "$L" | tr ' ' '\n' | python3 -c 'import json,sys;print(json.dumps([l.strip() for l in sys.stdin if l.strip()]))')" >> "$GITHUB_OUTPUT"
+
+  write:
+    needs: plan
+    if: needs.plan.outputs.books != '[]'
+    strategy:
+      fail-fast: false
+      matrix:
+        book: ${{ fromJSON(needs.plan.outputs.books) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Tools (pandoc, weasyprint, OFL fonts)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq pandoc fonts-inter fonts-noto-core >/dev/null
+          pip install -q weasyprint==70.0 pillow==13.0.0 pypdf==7.2.0
+      - name: Write, check and build
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+        run: |
+          B="00-hq/amazon/books/${{ matrix.book }}"
+          [ -f "$B/book.json" ] || { echo "no book.json in $B"; exit 1; }
+          python3 00-hq/amazon/books/write_book.py "$B" || echo "::warning::some chapters failed to write"
+          sh 00-hq/amazon/books/build.sh "$B" || echo "::warning::build incomplete"
+      - name: Save drafts to the books branch (so a later run resumes, and the review can read them)
+        if: always() && startsWith(github.ref_name, 'books/')
+        run: |
+          B="00-hq/amazon/books/${{ matrix.book }}"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$B/draft" "$B/manuscript.md" 2>/dev/null || true
+          git commit -q -m "books: ${{ matrix.book }} drafts (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git fetch -q --depth=50 origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD && git push -q origin HEAD:"$GITHUB_REF_NAME" && exit 0; sleep $((i * 7)); done; exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: book-${{ matrix.book }}-${{ github.run_id }}
+          path: |
+            00-hq/amazon/books/${{ matrix.book }}/draft/
+            00-hq/amazon/books/${{ matrix.book }}/manuscript.md
+            00-hq/amazon/books/${{ matrix.book }}/book.epub
+            00-hq/amazon/books/${{ matrix.book }}/book.docx
+            00-hq/amazon/books/${{ matrix.book }}/interior.pdf
+            00-hq/amazon/books/${{ matrix.book }}/cover.jpg
+            00-hq/amazon/books/${{ matrix.book }}/cover-paperback.pdf
+          retention-days: 30

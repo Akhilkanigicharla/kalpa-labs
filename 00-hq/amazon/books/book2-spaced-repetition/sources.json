@@ -1,0 +1,409 @@
+{
+  "book": "book2",
+  "checked": "2026-12-23",
+  "facts": [
+    {
+      "id": "S1",
+      "claim": "A 2021 meta-analysis of ten common study techniques pooled 242 studies, 1,619 effects and 169,179 participants and found an overall average effect size of 0.56.",
+      "source": "Donoghue, G. M. & Hattie, J. A. C., 2021, A Meta-Analysis of Ten Learning Techniques, Frontiers in Education 6:581216",
+      "url": "https://www.frontiersin.org/articles/10.3389/feduc.2021.581216/pdf",
+      "also": [
+        "https://doaj.org/article/3193f29b450640339dea0c3bade391de",
+        "https://www.frontiersin.org/articles/10.3389/feduc.2021.581216/text"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S2",
+      "claim": "In that meta-analysis the two strongest techniques were distributed (spaced) practice, average effect d = 0.85 across 150 effects, and practice testing, d = 0.74 across 374 effects.",
+      "source": "Donoghue, G. M. & Hattie, J. A. C., 2021, A Meta-Analysis of Ten Learning Techniques, Frontiers in Education 6:581216",
+      "url": "https://www.frontiersin.org/articles/10.3389/feduc.2021.581216/pdf",
+      "also": [
+        "https://www.frontiersin.org/articles/10.3389/feduc.2021.581216/text",
+        "https://doaj.org/article/3193f29b450640339dea0c3bade391de"
+      ],
+      "status": "CONFIRMED 3/3",
+      "note": "Per-technique d values come from the full-text table; the abstract (also links) confirms these two were the most effective."
+    },
+    {
+      "id": "S3",
+      "claim": "In the same meta-analysis rereading averaged d = 0.47, and underlining and summarisation were the weakest at d = 0.44 each, although the authors note even these still had relatively high effects.",
+      "source": "Donoghue, G. M. & Hattie, J. A. C., 2021, A Meta-Analysis of Ten Learning Techniques, Frontiers in Education 6:581216",
+      "url": "https://www.frontiersin.org/articles/10.3389/feduc.2021.581216/pdf",
+      "also": [
+        "https://www.frontiersin.org/articles/10.3389/feduc.2021.581216/text",
+        "https://doaj.org/article/3193f29b450640339dea0c3bade391de"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S4",
+      "claim": "The middle of the ranking in that meta-analysis was elaborative interrogation (d = 0.56), imagery (0.56), self-explanation (0.54), mnemonics (0.50) and interleaved practice (0.47).",
+      "source": "Donoghue, G. M. & Hattie, J. A. C., 2021, A Meta-Analysis of Ten Learning Techniques, Frontiers in Education 6:581216",
+      "url": "https://www.frontiersin.org/articles/10.3389/feduc.2021.581216/pdf",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S5",
+      "claim": "The authors of the 2021 meta-analysis report that effects were much greater for lower-ability than for higher-ability students, and that most studies measured surface or factual learning outcomes.",
+      "source": "Donoghue, G. M. & Hattie, J. A. C., 2021, A Meta-Analysis of Ten Learning Techniques, Frontiers in Education 6:581216",
+      "url": "https://www.frontiersin.org/articles/10.3389/feduc.2021.581216/text",
+      "also": [
+        "https://www.frontiersin.org/articles/10.3389/feduc.2021.581216/pdf"
+      ],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S6",
+      "claim": "A 2013 review of 10 easy-to-use learning techniques rated only two as high utility: practice testing and distributed practice, because they helped learners of different ages and abilities across many tasks, including in real classrooms.",
+      "source": "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. & Willingham, D. T., 2013, Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology, Psychological Science in the Public Interest 14(1):4-58",
+      "url": "https://scholars.duke.edu/publication/954654",
+      "also": [
+        "https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html",
+        "https://www.kent.edu/psychology/all-study-strategies-not-created-equal-according-kent-state-researchers"
+      ],
+      "status": "CONFIRMED 3/3",
+      "note": "Abstract read on Duke University's scholar page for co-author Marsh; PubMed and the SAGE page could not be read from this environment."
+    },
+    {
+      "id": "S7",
+      "claim": "The same 2013 review rated elaborative interrogation, self-explanation and interleaved practice as moderate utility: promising, but with less evidence, especially from real classrooms.",
+      "source": "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. & Willingham, D. T., 2013, Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology, Psychological Science in the Public Interest 14(1):4-58",
+      "url": "https://scholars.duke.edu/publication/954654",
+      "also": [
+        "https://www.unb.ca/fredericton/cetl/_assets/documents/teaching-tips/instructional-methods/effectivelearningtechniquescogedpsychology.pdf"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S8",
+      "claim": "The 2013 review rated five techniques as low utility: summarisation, highlighting or underlining, the keyword mnemonic, imagery for learning text, and rereading, and suggested replacing them with better techniques such as practice testing instead of rereading.",
+      "source": "Dunlosky, J., Rawson, K. A., Marsh, E. J., Nathan, M. J. & Willingham, D. T., 2013, Improving Students' Learning With Effective Learning Techniques: Promising Directions From Cognitive and Educational Psychology, Psychological Science in the Public Interest 14(1):4-58",
+      "url": "https://scholars.duke.edu/publication/954654",
+      "also": [
+        "https://www.unb.ca/fredericton/cetl/_assets/documents/teaching-tips/instructional-methods/effectivelearningtechniquescogedpsychology.pdf",
+        "https://www.psychologicalscience.org/news/releases/which-study-strategies-make-the-grade.html"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S9",
+      "claim": "Elaborative interrogation means generating an explanation for why a stated fact or concept is true; self-explanation means explaining how new information relates to what you already know, or explaining the steps you took while solving a problem.",
+      "source": "Dunlosky, J., 2013, Strengthening the Student Toolbox: Study Strategies to Boost Learning, American Educator (American Federation of Teachers), Fall 2013",
+      "url": "https://www.aft.org/ae/fall2013/dunlosky",
+      "also": [
+        "https://www.unb.ca/fredericton/cetl/_assets/documents/teaching-tips/instructional-methods/effectivelearningtechniquescogedpsychology.pdf"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S10",
+      "claim": "Dunlosky reports a logical-reasoning study in which students who explained their steps to themselves during practice did about three times better on the final test (about 90 percent versus less than 30 percent).",
+      "source": "Dunlosky, J., 2013, Strengthening the Student Toolbox: Study Strategies to Boost Learning, American Educator (American Federation of Teachers), Fall 2013",
+      "url": "https://www.aft.org/ae/fall2013/dunlosky",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S11",
+      "claim": "Dunlosky advises students to spread short study blocks for each subject across the week instead of one long session before the exam, and to practise by writing answers from memory (for example with flashcards or by hiding notes) until each idea is recalled correctly.",
+      "source": "Dunlosky, J., 2013, Strengthening the Student Toolbox: Study Strategies to Boost Learning, American Educator (American Federation of Teachers), Fall 2013",
+      "url": "https://www.aft.org/ae/fall2013/dunlosky",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S12",
+      "claim": "In Roediger and Karpicke's first experiment (120 students, short prose passages), restudying beat testing when the final test came 5 minutes later (81% vs 75% recalled), but testing won after 2 days (68% vs 54%) and after 1 week (56% vs 42%).",
+      "source": "Roediger, H. L. & Karpicke, J. D., 2006, Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention, Psychological Science 17(3):249-255",
+      "url": "https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf",
+      "also": [
+        "https://pubmed.ncbi.nlm.nih.gov/16507066/",
+        "https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying/"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S13",
+      "claim": "In their second experiment, students who studied a passage four times (SSSS) recalled 83% after 5 minutes but only 40% after a week, while students who studied once and took three recall tests (STTT) recalled 71% after 5 minutes but 61% after a week; one study plus one test (SSST) gave 78% and 56%.",
+      "source": "Roediger, H. L. & Karpicke, J. D., 2006, Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention, Psychological Science 17(3):249-255",
+      "url": "https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf",
+      "also": [
+        "https://source.washu.edu/2006/03/repeated-testtaking-better-for-retention-than-repeated-studying/",
+        "https://pubmed.ncbi.nlm.nih.gov/16507066/"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S14",
+      "claim": "In that experiment the repeated-study group read the passage about 14 times on average versus about 3 times for the repeated-test group, and rated themselves as more likely to remember it a week later (4.8 vs 4.0 on a 7-point scale), yet they remembered the least.",
+      "source": "Roediger, H. L. & Karpicke, J. D., 2006, Test-Enhanced Learning: Taking Memory Tests Improves Long-Term Retention, Psychological Science 17(3):249-255",
+      "url": "https://psychology.ecu.edu/wp-content/pv-uploads/sites/216/2019/03/Roediger-Karpicke-2006.pdf",
+      "also": [
+        "https://pubmed.ncbi.nlm.nih.gov/16507066/"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S15",
+      "claim": "When students learned 40 Swahili-English word pairs, those who kept being tested on all pairs recalled about 80% a week later, while those who kept restudying but stopped being tested on pairs they knew recalled only about 33-36%.",
+      "source": "Karpicke, J. D. & Roediger, H. L., 2008, The Critical Importance of Retrieval for Learning, Science 319(5865):966-968",
+      "url": "https://www.brucehayes.org/Teaching/papers/2008_Roediger_Karpicke_Science.pdf",
+      "also": [
+        "https://www.apa.org/monitor/2008/06/testing",
+        "https://source.washu.edu/2008/02/practicing-information-retrieval-is-key-to-memory-retention/"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S16",
+      "claim": "In the same study students in every condition predicted they would recall about 50% of the pairs, so their predictions did not track how much retrieval practice actually helped.",
+      "source": "Karpicke, J. D. & Roediger, H. L., 2008, The Critical Importance of Retrieval for Learning, Science 319(5865):966-968",
+      "url": "https://www.brucehayes.org/Teaching/papers/2008_Roediger_Karpicke_Science.pdf",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S17",
+      "claim": "A 2014 meta-analysis of 159 effect sizes from 61 studies found that testing beat restudying with an average effect of g = 0.50; the benefit was larger when feedback was given (g = 0.73) than without it (g = 0.39), and recall-style practice tests helped more than recognition tests.",
+      "source": "Rowland, C. A., 2014, The Effect of Testing Versus Restudy on Retention: A Meta-Analytic Review of the Testing Effect, Psychological Bulletin 140(6)",
+      "url": "https://courseware.epfl.ch/assets/courseware/v1/fdde2f0aa590bf3b1324077a6bf1540c/asset-v1%3AEPFL%2BDEMO%2B2020%2Btype%40asset%2Bblock/Rowland2014-meta-analysis.pdf",
+      "also": [
+        "https://pubmed.ncbi.nlm.nih.gov/25150680/"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S18",
+      "claim": "A 2017 meta-analysis of 272 effect sizes from 118 articles (15,427 participants) found practice tests improved learning with an overall effect of g = 0.61; the effect was g = 0.51 compared with restudying and g = 0.93 compared with doing nothing or a filler task; classroom studies (g = 0.67) showed about as large an effect as laboratory studies (g = 0.62).",
+      "source": "Adesope, O. O., Trevisan, D. A. & Sundararajan, N., 2017, Rethinking the Use of Tests: A Meta-Analysis of Practice Testing, Review of Educational Research 87(3):659-701",
+      "url": "https://education.wsu.edu/documents/2018/01/rethinking-use-tests.pdf/",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S19",
+      "claim": "A 2006 review of spacing research covered 839 assessments from 317 experiments in 184 articles; only 12 of 271 direct comparisons of massed versus spaced study showed no benefit or a negative effect of spacing.",
+      "source": "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T. & Rohrer, D., 2006, Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis, Psychological Bulletin 132(3):354-380",
+      "url": "https://escholarship.org/content/qt3rr6q10c/qt3rr6q10c.pdf?t=lnr1h0",
+      "also": [
+        "https://www.yorku.ca/ncepeda/publications/CPVWR2006.html",
+        "https://escholarship.org/uc/item/3rr6q10c"
+      ],
+      "status": "CONFIRMED 3/3",
+      "note": "Counts confirmed on all three; the 12-of-271 figure is from the full text only."
+    },
+    {
+      "id": "S20",
+      "claim": "The same review found that the best gap between study sessions gets longer as the time until the test gets longer.",
+      "source": "Cepeda, N. J., Pashler, H., Vul, E., Wixted, J. T. & Rohrer, D., 2006, Distributed Practice in Verbal Recall Tasks: A Review and Quantitative Synthesis, Psychological Bulletin 132(3):354-380",
+      "url": "https://escholarship.org/uc/item/3rr6q10c",
+      "also": [
+        "https://www.yorku.ca/ncepeda/publications/CPVWR2006.html",
+        "https://escholarship.org/content/qt3rr6q10c/qt3rr6q10c.pdf?t=lnr1h0"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S21",
+      "claim": "In a 2008 study, 1,354 people learned facts, reviewed them after gaps of up to 3.5 months, and were tested up to a year later; the best gap was about 20% of the time until the test for tests a few weeks away, falling to about 5% when the test was a year away.",
+      "source": "Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T. & Pashler, H., 2008, Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention, Psychological Science 19(11):1095-1102",
+      "url": "https://escholarship.org/uc/item/0kp5q19x",
+      "also": [
+        "https://www.yorku.ca/ncepeda/publications/CVRWP2008.html",
+        "https://escholarship.org/content/qt0kp5q19x/qt0kp5q19x_noSplash_aedacd613d87c6d68878ac7ba09fdf0b.pdf?t=lnry4n"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S22",
+      "claim": "For recall in that 2008 study, the best review gaps were 1, 11, 21 and 21 days for final tests 7, 35, 70 and 350 days after the review session.",
+      "source": "Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T. & Pashler, H., 2008, Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention, Psychological Science 19(11):1095-1102",
+      "url": "https://escholarship.org/content/qt0kp5q19x/qt0kp5q19x_noSplash_aedacd613d87c6d68878ac7ba09fdf0b.pdf?t=lnry4n",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S23",
+      "claim": "Compared with reviewing on the same day (a zero-day gap), the best gap raised final recall by 64% on average (d = 1.1), and the authors say a well-timed review months later could potentially double how much is ultimately remembered.",
+      "source": "Cepeda, N. J., Vul, E., Rohrer, D., Wixted, J. T. & Pashler, H., 2008, Spacing Effects in Learning: A Temporal Ridgeline of Optimal Retention, Psychological Science 19(11):1095-1102",
+      "url": "https://escholarship.org/content/qt0kp5q19x/qt0kp5q19x_noSplash_aedacd613d87c6d68878ac7ba09fdf0b.pdf?t=lnry4n",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S24",
+      "claim": "In flashcard experiments with GRE-type word pairs, spacing beat massing (cramming) for 90% of participants, yet after the first study session 72% of participants believed massing had worked better.",
+      "source": "Kornell, N., 2009, Optimising Learning Using Flashcards: Spacing Is More Effective Than Cramming, Applied Cognitive Psychology 23:1297-1317",
+      "url": "https://sites.williams.edu/nk2/files/2011/08/Kornell.2009b.pdf",
+      "also": [
+        "https://gwern.net/spaced-repetition"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S25",
+      "claim": "Studying one big stack of 20 flashcards (which spaces each card out) worked better than studying four small stacks of 5; in Experiment 1 final recall was 49% for spaced versus 36% for massed.",
+      "source": "Kornell, N., 2009, Optimising Learning Using Flashcards: Spacing Is More Effective Than Cramming, Applied Cognitive Psychology 23:1297-1317",
+      "url": "https://sites.williams.edu/nk2/files/2011/08/Kornell.2009b.pdf",
+      "also": [
+        "https://sites.williams.edu/nk2/research/"
+      ],
+      "status": "CONFIRMED 2/3",
+      "note": "Second source confirms direction (far more words learned with spaced flashcards), not the percentages."
+    },
+    {
+      "id": "S26",
+      "claim": "When students practised finding volumes of four unfamiliar solids, those who mixed problem types scored lower during practice (60% vs 89%) but far higher on a test one week later (63% vs 20%) than those who practised one type at a time.",
+      "source": "Rohrer, D. & Taylor, K., 2007, The Shuffling of Mathematics Problems Improves Learning, Instructional Science 35:481-498",
+      "url": "https://www.gwern.net/doc/psychology/spaced-repetition/2007-rohrer.pdf",
+      "also": [
+        "https://digitalcommons.usf.edu/psy_facpub/1767/"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S27",
+      "claim": "In the same paper, students who spread maths practice across sessions scored 74% on a test one week later versus 49% for those who did all practice in one session.",
+      "source": "Rohrer, D. & Taylor, K., 2007, The Shuffling of Mathematics Problems Improves Learning, Instructional Science 35:481-498",
+      "url": "https://www.gwern.net/doc/psychology/spaced-repetition/2007-rohrer.pdf",
+      "also": [
+        "https://digitalcommons.usf.edu/psy_facpub/1767/"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S28",
+      "claim": "When 120 people learned 12 artists' painting styles, interleaving artists led to 61% correct identification of new paintings versus 35% when each artist's paintings were shown together; 78% of participants did better with interleaving, yet 78% said blocking was as good or better.",
+      "source": "Kornell, N. & Bjork, R. A., 2008, Learning Concepts and Categories: Is Spacing the 'Enemy of Induction'?, Psychological Science 19(6):585-592",
+      "url": "https://bjorklab.psych.ucla.edu/wp-content/uploads/sites/13/2016/07/Kornell_Bjork_2008_PsychScience.pdf",
+      "also": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC3978334"
+      ],
+      "status": "CONFIRMED 2/3",
+      "note": "Independent replication (Verkoeijen & Bouwmeester 2014, 123 participants) found a similar spacing advantage and that 71% of its participants still believed massing helped most."
+    },
+    {
+      "id": "S29",
+      "claim": "A 2019 meta-analysis of 59 studies and 238 effect sizes found a moderate overall benefit of interleaving (g = 0.42): strongest for paintings (g = 0.67), smaller for maths tasks (g = 0.34), and reversed for word lists (g = -0.39, blocking better); interleaving helped most when the categories being mixed were similar to each other.",
+      "source": "Brunmair, M. & Richter, T., 2019, Similarity Matters: A Meta-Analysis of Interleaved Learning and Its Moderators, Psychological Bulletin (doi:10.1037/bul0000209)",
+      "url": "https://www.psychologie.uni-wuerzburg.de/fileadmin/06020400/2019/Brunmair_Richter_in_press__2019_META-ANALYSIS_OF_INTERLEAVED_LEARNING.pdf",
+      "also": [],
+      "status": "CONFIRMED 1/3",
+      "note": "Read from the authors' accepted manuscript on the University of Wuerzburg site."
+    },
+    {
+      "id": "S30",
+      "claim": "Ebbinghaus tested only himself, learning rows of 13 nonsense syllables and measuring forgetting by 'savings', meaning how much less time relearning took; savings fell to 58% after about 20 minutes, about half after 1 hour, 33.7% after 24 hours, about a quarter after 6 days and about a fifth after 31 days.",
+      "source": "Ebbinghaus, H., 1885 (English translation 1913), Memory: A Contribution to Experimental Psychology, Chapter 7 (Classics in the History of Psychology, York University)",
+      "url": "https://psychclassics.yorku.ca/Ebbinghaus/memory7.htm",
+      "also": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928"
+      ],
+      "status": "CONFIRMED 2/3",
+      "note": "Second source confirms the method (single subject, nonsense syllables, savings, 13-syllable rows), not each percentage."
+    },
+    {
+      "id": "S31",
+      "claim": "A 2015 replication, in which one subject spent about 70 hours learning and relearning nonsense-syllable lists after delays from 20 minutes to 31 days, successfully reproduced Ebbinghaus' forgetting curve, with a likely upward jump in savings at the 24-hour point.",
+      "source": "Murre, J. M. J. & Dros, J., 2015, Replication and Analysis of Ebbinghaus' Forgetting Curve, PLOS ONE 10(7):e0120644",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4492928",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S32",
+      "claim": "The Leitner box method sorts flashcards into boxes by how well you know them: a card you answer correctly moves to the next box, a card you miss goes back to the first box, and each later box is reviewed less often than the one before.",
+      "source": "Leitner system as described in a Brown University course lecture (CSCI 1377, 03 Mnemonics II) and Wikipedia",
+      "url": "https://cel.cs.brown.edu/csci-1377-s26/03_Mnemonics_II.pdf",
+      "also": [
+        "https://en.wikipedia.org/wiki/Leitner_system"
+      ],
+      "status": "CONFIRMED 2/3",
+      "note": "Sebastian Leitner's original 1972 book (So lernt man lernen) is not available online, so the method is confirmed only from a university lecture and Wikipedia. Do not cite specific box intervals as Leitner's own; they vary by version."
+    },
+    {
+      "id": "S33",
+      "claim": "In the SM-2 algorithm (Piotr Wozniak, 1990) each answer is graded 0-5; the first review comes after 1 day, the second after 6 days, and each later interval is the previous one multiplied by the card's ease factor, which starts at 2.5 and never drops below 1.3; a grade below 3 restarts the card's repetitions without changing its ease factor.",
+      "source": "Wozniak, P. A., 1990 (web version 1998), Application of a computer to improve the results obtained in working with the SuperMemo method (SM-2 algorithm description, supermemo.com, archived copy)",
+      "url": "https://www.gwern.net/docs/www/www.supermemo.com/89c4aa4e8e1fada3b52b9f6ceccda5a327f56037.html",
+      "also": [
+        "https://cel.cs.brown.edu/csci-1377-s26/03_Mnemonics_II.pdf",
+        "https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm"
+      ],
+      "status": "CONFIRMED 3/3",
+      "note": "Primary text is an archived copy of Wozniak's own supermemo.com page. Anki's manual confirms its default scheduler is SM-2-based (but differs in some respects); the Brown lecture confirms the 1/6/x EF and 1.3 floor."
+    },
+    {
+      "id": "S34",
+      "claim": "FSRS (Free Spaced Repetition Scheduler) is an open-source scheduler that models each memory with three variables: difficulty, stability and retrievability, where retrievability is the predicted probability that a card will be recalled at a given time; Anki has offered it alongside its SM-2-based scheduler since version 23.10.",
+      "source": "Open Spaced Repetition project (py-fsrs documentation) and Anki Manual",
+      "url": "https://open-spaced-repetition.github.io/py-fsrs/fsrs.html",
+      "also": [
+        "https://docs.ankiweb.net/faqs/what-spaced-repetition-algorithm",
+        "https://github.com/open-spaced-repetition"
+      ],
+      "status": "CONFIRMED 3/3"
+    },
+    {
+      "id": "S35",
+      "claim": "FSRS's desired retention defaults to 90% (0.9); the Anki manual says higher retention means shorter intervals and more reviews, the workload rises very quickly above 90%, and above 97% it can be overwhelming.",
+      "source": "Anki Manual, Deck Options (FSRS section); py-fsrs documentation",
+      "url": "https://docs.ankiweb.net/deck-options.html?highlight=FSRS",
+      "also": [
+        "https://open-spaced-repetition.github.io/py-fsrs/fsrs.html"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S36",
+      "claim": "The FSRS code is free and open source: the Python (py-fsrs) and TypeScript (ts-fsrs) implementations are MIT-licensed and the Rust implementation (fsrs-rs) is BSD-3-Clause.",
+      "source": "Open Spaced Repetition GitHub organisation; PyPI listing for fsrs",
+      "url": "https://github.com/open-spaced-repetition",
+      "also": [
+        "https://pypi.org/project/fsrs/3.0.0"
+      ],
+      "status": "CONFIRMED 2/3"
+    },
+    {
+      "id": "S37",
+      "claim": "Trying to answer questions before reading a text helped more than spending the same time reading: in all five experiments the pretest group did better, even on questions they got wrong at pretest (Experiment 1: only 5% right at pretest, then 75% vs 56% on the final test; one week later in Experiment 4: 55% vs 45%).",
+      "source": "Richland, L. E., Kornell, N. & Kao, L. S., 2009, The Pretesting Effect: Do Unsuccessful Retrieval Attempts Enhance Learning?, Journal of Experimental Psychology: Applied 15(3):243-257",
+      "url": "https://learninglab.uchicago.edu/Pre-Testing_files/RichlandKornellKao.pdf",
+      "also": [
+        "https://pubmed.ncbi.nlm.nih.gov/19751074/",
+        "https://learninglab.uchicago.edu/Pre-Testing.html"
+      ],
+      "status": "CONFIRMED 3/3",
+      "note": "Abstract and lab page confirm direction; percentages are from the full text only."
+    },
+    {
+      "id": "S38",
+      "claim": "A meta-analysis of 445 effect sizes from 86 studies found that generating information yourself, rather than just reading it, improves memory by almost half a standard deviation (d = 0.40); on average 55.9% of generated items versus 47.1% of read items were remembered.",
+      "source": "Bertsch, S., Pesta, B. J., Wiscott, R. & McDaniel, M. A., 2007, The Generation Effect: A Meta-Analytic Review, Memory & Cognition 35(2):201-210",
+      "url": "https://mcdaniel97.github.io/Publications/Bertsch et al. 2007.pdf",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S39",
+      "claim": "Dual coding theory holds that the mind has separate verbal and nonverbal (imagery) systems, and the authors report that concrete phrases, sentences and paragraphs are remembered better than abstract text.",
+      "source": "Clark, J. M. & Paivio, A., 1991, Dual Coding Theory and Education, Educational Psychology Review 3(3):149-210",
+      "url": "https://clark.faculty.uwinnipeg.ca/Clark/Publications/1991-Clark&Paivio-DCT&Educ.pdf",
+      "also": [],
+      "status": "CONFIRMED 1/3"
+    },
+    {
+      "id": "S40",
+      "claim": "When 40 adults learned 16 Swahili-French word pairs in two sessions 12 hours apart, those who slept between sessions needed about half as many relearning trials (3.05 vs 5.80) and a week later recalled 15.2 of 16 pairs versus 11.25 for those who stayed awake between sessions; the advantage was still present 6 months later.",
+      "source": "Mazza, S., Gerbier, E., Gustin, M.-P., Kasikci, Z., Koenig, O., Toppino, T. C. & Magnin, M., 2016, Relearn Faster and Retain Longer: Along With Practice, Sleep Makes Perfect, Psychological Science 27(10)",
+      "url": "https://www.gwern.net/doc/psychology/spaced-repetition/2016-mazza.pdf",
+      "also": [
+        "https://www.psychologicalscience.org/news/releases/sleep-makes-relearning-faster-and-longer-lasting.html"
+      ],
+      "status": "CONFIRMED 2/3",
+      "note": "Learning-research finding only; not medical advice. 6-month figures read once from the paper and left out of the claim."
+    }
+  ]
+}

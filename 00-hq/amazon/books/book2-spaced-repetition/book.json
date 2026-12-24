@@ -1,0 +1,88 @@
+{
+ "title": "Remember What You Study",
+ "subtitle": "A Spaced Repetition and Active Recall System for Competitive Exams, with Worked Examples, Checklists and Quizzes",
+ "audience": "adult and late-teen students anywhere in the world preparing for a large competitive or entrance exam, with no psychology background",
+ "words": 1700,
+ "chapters": [
+  {
+   "title": "Why You Forget What You Read",
+   "goals": [
+    "what the forgetting curve measured and what it does not say",
+    "why rereading feels useful but fades",
+    "what this book's system will change"
+   ]
+  },
+  {
+   "title": "What the Research Says Works Best",
+   "goals": [
+    "the techniques rated high, moderate and low utility",
+    "effect sizes explained in plain English",
+    "why highlighting and rereading lose"
+   ]
+  },
+  {
+   "title": "Active Recall: Test Yourself Instead of Rereading",
+   "goals": [
+    "the testing effect and the key experiments",
+    "ways to self-test without special tools",
+    "how to handle wrong answers"
+   ]
+  },
+  {
+   "title": "Spacing: How Far Apart to Review",
+   "goals": [
+    "spaced versus massed study",
+    "choosing gaps from the time left until the exam",
+    "why cramming feels better than it is"
+   ]
+  },
+  {
+   "title": "Making Flashcards That Actually Work",
+   "goals": [
+    "one idea per card",
+    "generating answers and explaining them",
+    "adding simple pictures and diagrams"
+   ]
+  },
+  {
+   "title": "Review Schedules: Boxes, Rules and Modern Schedulers",
+   "goals": [
+    "the box method on paper",
+    "the classic interval rule step by step",
+    "how modern open-source schedulers estimate memory"
+   ]
+  },
+  {
+   "title": "Mix It Up: Interleaving Topics",
+   "goals": [
+    "blocked versus interleaved practice",
+    "when mixing helps most",
+    "building mixed question sets"
+   ]
+  },
+  {
+   "title": "Pretesting and Learning from Mistakes",
+   "goals": [
+    "trying questions before you study a topic",
+    "turning errors into cards",
+    "keeping a mistake log"
+   ]
+  },
+  {
+   "title": "Turning a Syllabus into a 90-Day Plan",
+   "goals": [
+    "splitting a syllabus into units and cards",
+    "a daily routine of new cards plus reviews",
+    "adjusting when you fall behind"
+   ]
+  },
+  {
+   "title": "The Last Month, Mock Tests and Steady Habits",
+   "goals": [
+    "using mock tests as retrieval practice",
+    "weekly review rituals",
+    "what the learning research says about sleep and relearning, without health advice"
+   ]
+  }
+ ]
+}

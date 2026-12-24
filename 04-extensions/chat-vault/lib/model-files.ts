@@ -2,7 +2,7 @@
 // this extension's Cache API. A file already kept is never downloaded again; a file that fails the check is thrown away.
 // Only model files are requested; no chat, query or identifier is sent (the trust log records each request).
 import { netFetch } from "./net";
-import { CACHE_NAME, localUrl, MODEL_BYTES, MODEL_FILES, type ModelFile, fileUrl } from "./semantic";
+import { CACHE_NAME, fileUrl, LOCAL_HOST, localUrl, MODEL_BYTES, MODEL_FILES, MODEL_REVISION, type ModelFile } from "./semantic";
 
 export const hex = (b: ArrayBuffer) => [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, "0")).join("");
 export async function sha256(bytes: Uint8Array): Promise<string> { return hex(await crypto.subtle.digest("SHA-256", bytes as BufferSource)); }
@@ -54,7 +54,10 @@ export async function deleteModel() { await caches.delete(CACHE_NAME); }
 /** For transformers.js (env.customCache): serves only the kept, checked files; anything else is a miss. */
 export const modelCache = {
   async match(req: string | Request) {
-    const url = typeof req === "string" ? req : req.url;
+    let url = typeof req === "string" ? req : req.url;
+    // The library asks some files under "main" (e.g. config.json) even when given a revision; only the pinned,
+    // checked files are kept, so any revision of the made-up host maps to them.
+    if (url.startsWith(LOCAL_HOST)) url = url.replace(/\/resolve\/[^/]+\//, `/resolve/${MODEL_REVISION}/`);
     return (await caches.open(CACHE_NAME)).match(url);
   },
   async put() {},

@@ -26,3 +26,16 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
         run: python cleanup.py
+      - name: Read the public page and confirm the deleted posts are gone
+        run: |
+          python3 - <<'PY'
+          import json, re, urllib.request
+          ids = json.load(open("cleanup.json"))["deleted"]
+          bad = []
+          for i in ids:
+              html = urllib.request.urlopen(f"https://t.me/s/Telugudeals2027?before={int(i) + 1}", timeout=20).read().decode("utf-8", "replace")
+              if re.search(rf'data-post="Telugudeals2027/{int(i)}"', html):
+                  bad.append(i)
+          print("still on the public page:", bad or "none")
+          raise SystemExit(1 if bad else 0)
+          PY

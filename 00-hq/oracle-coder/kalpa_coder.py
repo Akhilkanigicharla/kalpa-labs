@@ -152,7 +152,10 @@ def telegram(env, text):
     tok = env.get("TELEGRAM_BOT_TOKEN")
     if not tok:
         return
-    data = json.dumps({"chat_id": env.get("TELEGRAM_CHAT_ID", "1905524851"), "text": text}).encode()
+    chat = env.get("CEO_CHAT_ID", "1905524851")  # never TELEGRAM_CHAT_ID: that is the public deals channel
+    if chat.startswith(("-", "@")):  # "-..." / "@..." = a group or channel: internal notes never go there
+        return
+    data = json.dumps({"chat_id": chat, "text": text}).encode()
     req = urllib.request.Request(f"https://api.telegram.org/bot{tok}/sendMessage", data,
                                  {"Content-Type": "application/json"})
     try:

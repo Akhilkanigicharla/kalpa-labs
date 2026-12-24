@@ -618,7 +618,8 @@ def tg(method: str, _token: str | None = None, **params):
 
 
 def ceo() -> str:
-    return os.environ.get("CEO_CHAT_ID", "")
+    chat = os.environ.get("CEO_CHAT_ID", "")
+    return "" if chat.startswith(("-", "@")) else chat  # approval cards go to Akhil's private chat, never a channel
 
 
 def buttons(kind: str, key: str, label_yes="✅ Post") -> dict:

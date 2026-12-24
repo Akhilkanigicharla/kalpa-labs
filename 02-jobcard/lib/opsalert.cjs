@@ -25,6 +25,7 @@ async function alertOps({ app, fn, kind, err } = {}, deps = {}) {
     const env = deps.env || process.env, now = deps.now || Date.now(), doFetch = deps.fetch || fetch;
     const token = env.OPS_ALERT_BOT_TOKEN, chat = env.OPS_ALERT_CHAT_ID;
     if (!token || !chat) return { sent: false, reason: "off" };
+    if (/^[-@]/.test(String(chat))) return { sent: false, reason: "not a private chat" }; // never a group or channel
     const k = [scrub(app), scrub(fn), scrub(kind || kindOf(err))];
     const key = k.join("|"), last = seen.get(key);
     if (last && now - last.at < HOUR) { last.held++; return { sent: false, reason: "throttled" }; }

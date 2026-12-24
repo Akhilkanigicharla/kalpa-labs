@@ -235,6 +235,8 @@ def run(a, env, ask=free_models, send=telegram):
                "writer": writer, "stage": "card", "touches": 0, "made_at": now.isoformat(), "at": now.isoformat()}
         st["leads"][rec["id"]], recent = rec, recent + [text]
         cards.append((rec, False))
+    if env.get("CEO_CHAT_ID", "").startswith(("-", "@")):  # a group/channel id: sales cards are private, never public
+        env = {k: v for k, v in env.items() if k != "CEO_CHAT_ID"}
     for rec, follow in cards:
         text, markup = card(rec, follow, env.get("SALES_GMAIL_ACCOUNT", ""))
         if a.dry_run or not env.get("CEO_CHAT_ID"):

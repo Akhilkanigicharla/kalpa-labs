@@ -1655,6 +1655,22 @@
    "rice": 0.0,
    "id": "IDEA0103",
    "at": "2026-12-24T08:56:59Z"
+  },
+  {
+   "title": "Launch a 'BotBhai API' for embedding chatbots in external apps",
+   "kind": "api",
+   "why": "The results show 'Product manager, APIs' has 0 tasks and 0 good, indicating a complete gap in API productization. However, 'Product manager, BotBhai chatbots' has 2 tasks and 1 good, proving there is some traction or interest in chatbots. Converting the existing chatbot capability into a sellable API addresses the API gap and leverages the only area with positive task completion, creating a new revenue stream.",
+   "by": "product-gate",
+   "reach": 100.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0104",
+   "at": "2026-12-24T09:10:30Z"
   }
  ]
 }

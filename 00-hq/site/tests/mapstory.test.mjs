@@ -70,8 +70,8 @@ test("brief: checks fields, strips markup and control characters, refuses bots",
   assert.equal(saved.state, "unpaid"); assert.equal(saved.brief.lang, "te");
   const fast = await saveBrief(post("/map-story/api/brief", { ...BRIEF, elapsed: 400 }), { store: s, ip: ip() });
   assert.equal(fast.status, 400);
-  const pot = await (await saveBrief(post("/map-story/api/brief", { ...BRIEF, website: "x" }), { store: s, ip: ip() })).json();
-  assert.ok(pot.ok); assert.equal(s.m.size, 1, "a honeypot hit stores nothing");
+  const pot = await saveBrief(post("/map-story/api/brief", { ...BRIEF, website: "x" }), { store: s, ip: ip() });
+  assert.equal(pot.status, 400, "a filled trap is refused out loud, never a fake ok a buyer could pay against"); assert.equal(s.m.size, 1, "a honeypot hit stores nothing");
   const bad = await (await saveBrief(post("/map-story/api/brief", { ...BRIEF, topic: "", lang: "fr", aspect: "4:3", agree: "" }), { store: s, ip: ip() })).json();
   assert.equal(bad.errors.length, 4);
   assert.equal(clean("<script>x</script>\u0000 hi", 50), "script x /script  hi".replace("  ", " "));

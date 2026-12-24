@@ -300,7 +300,7 @@ test("eng 122: the hidden honeypot field filled in (a bot) -> 400 and no Razorpa
   assert.equal(r.status, 400);
   assert.equal(m.calls.length, 0);
   const h = await payPage("ssc-cgl", { env: ENV, nonce: "N" }).text();
-  assert.match(h, /<div class="hp" aria-hidden="true">[\s\S]*?id="hp" name="website" tabindex="-1"/);
+  assert.match(h, /<div class="hp" aria-hidden="true">[\s\S]*?id="hp" name="leave-empty" tabindex="-1"/);
 });
 
 test("Payments case 18: a buyer who paid the order's price is paid even if the catalog price changed since", async () => {

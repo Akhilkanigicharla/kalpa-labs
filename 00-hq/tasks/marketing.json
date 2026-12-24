@@ -6866,7 +6866,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
   ],
-  "updated": "2026-12-24T09:06:34Z",
+  "updated": "2026-12-24T09:35:41Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -6906,7 +6906,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-24T09:07:59Z",
+  "updated": "2026-12-24T09:38:53Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [

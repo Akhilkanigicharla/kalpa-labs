@@ -20,8 +20,14 @@ jobs:
   hand:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        model: ["qwen2.5vl:7b", "qwen3-vl:4b", "gemma3:4b"]
     env:
       JOB: ${{ inputs.job || 'home-check' }}
+      HAND_MODEL: "ollama:${{ matrix.model }}"
+      HAND_WIDTH: "1024"
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -32,7 +38,7 @@ jobs:
           set -euo pipefail
           VER=$(python3 -c 'import json;print(json.load(open("00-hq/screen-hand/jobs.json"))["freefall"]["version"])')
           SHA=$(python3 -c 'import json;print(json.load(open("00-hq/screen-hand/jobs.json"))["freefall"]["sha256"])')
-          MODEL=$(python3 -c 'import json;print(json.load(open("00-hq/screen-hand/jobs.json"))["model"].split(":",1)[1])')
+          MODEL="${HAND_MODEL#ollama:}"
           mkdir -p "$RUNNER_TEMP/ff" && cd "$RUNNER_TEMP/ff"
           curl -fsSL --retry 3 --max-time 180 -o freefall "https://github.com/walidboulanouar/freefall/releases/download/${VER}/Freefall-linux-x86_64.AppImage"
           echo "${SHA}  freefall" | sha256sum -c - && chmod +x freefall && echo "$RUNNER_TEMP/ff" >> "$GITHUB_PATH"
@@ -41,7 +47,7 @@ jobs:
           npx --yes playwright@1.57.0 install chromium >/dev/null 2>&1 || npx --yes playwright install chromium >/dev/null 2>&1
           echo "HAND_CHROME=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> "$GITHUB_ENV"
           curl -fsSL --max-time 120 https://ollama.com/install.sh | sudo sh >/dev/null 2>&1
-          (ollama serve >/dev/null 2>&1 &); sleep 4; timeout 600 ollama pull "$MODEL" >/dev/null 2>&1; ollama list | head -3
+          (ollama serve >/dev/null 2>&1 &); sleep 4; timeout 900 ollama pull "$MODEL" >/dev/null 2>&1; ollama list | head -3
       - name: Do the one job
         run: |
           set -uo pipefail
@@ -53,7 +59,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: screen-hand
+          name: screen-hand-${{ strategy.job-index }}
           path: |
             ${{ runner.temp }}/hand/result.json
             ${{ runner.temp }}/hand/screen.png

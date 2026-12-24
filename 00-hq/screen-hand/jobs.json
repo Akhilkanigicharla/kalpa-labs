@@ -8,7 +8,7 @@
       "url": "https://kalpalabs.dpdns.org/",
       "hosts": ["kalpalabs.dpdns.org"],
       "mode": "guide",
-      "max_seconds": 420,
+      "max_seconds": 600,
       "text": "You are a first-time customer. Does this page show any error? What is its main heading and what does the main button say? Answer in two short lines."
     },
     "kits-check": {
@@ -16,7 +16,7 @@
       "url": "https://kalpalabs.dpdns.org/kits/",
       "hosts": ["kalpalabs.dpdns.org"],
       "mode": "guide",
-      "max_seconds": 420,
+      "max_seconds": 600,
       "text": "You are a first-time customer. Does this page show any error? What is being offered and what does the main button say? Answer in two short lines."
     }
   }

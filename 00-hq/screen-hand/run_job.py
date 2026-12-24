@@ -53,10 +53,14 @@ def load_job(job_id: str, path: pathlib.Path = HERE / "jobs.json", off: pathlib.
     ff = cfg.get("freefall", {})
     if not re.fullmatch(r"[0-9a-f]{64}", ff.get("sha256", "")) or not re.fullmatch(r"v\d+\.\d+\.\d+", ff.get("version", "")):
         raise Refused("jobs.json must pin Freefall's version and SHA-256")
-    model = cfg.get("model", "")
-    if not model.startswith("ollama:"):
+    # HAND_MODEL / HAND_WIDTH: trial knobs only, to compare models on the runner. Still on-machine models only.
+    model = os.environ.get("HAND_MODEL") or cfg.get("model", "")
+    if not re.fullmatch(r"ollama:[a-z0-9.\-]+(:[a-z0-9.\-]+)?", model):
         raise Refused("only a model on this machine (ollama:) is allowed: no key, nothing hosted")
-    return {**job, "id": job_id, "model": model, "freefall": ff}
+    width = int(os.environ.get("HAND_WIDTH") or 1280)
+    if not 640 <= width <= 1280:
+        raise Refused("HAND_WIDTH must be 640 to 1280")
+    return {**job, "id": job_id, "model": model, "freefall": ff, "width": width}
 
 
 def browser_args(job: dict, profile: str) -> list[str]:
@@ -88,7 +92,8 @@ def run(job: dict, out: pathlib.Path, freefall: str, chrome: str) -> dict:
         note("browser", url=job["url"], hosts=job["hosts"])
         brain_log = open(out / "brain.log", "w", encoding="utf-8")
         procs.append(subprocess.Popen([freefall, "brain", "--provider", job["model"], "--decider", "local",
-                                       "--runs-dir", str(out / "runs")], env=env, stdout=brain_log, stderr=subprocess.STDOUT))
+                                       "--runs-dir", str(out / "runs")], stdout=brain_log, stderr=subprocess.STDOUT,
+                                      env=env | {"FREEFALL_MAX_SECONDS": str(job["max_seconds"] - 30)}))
         for _ in range(90):
             time.sleep(1)
             if "brain listening" in (out / "brain.log").read_text(encoding="utf-8", errors="replace"):
@@ -96,7 +101,7 @@ def run(job: dict, out: pathlib.Path, freefall: str, chrome: str) -> dict:
         note("brain", model=job["model"])
         time.sleep(8)
         p = subprocess.run([freefall, "client", "--mode", job["mode"], "--private", "chrome", "--yes", "--seconds", str(job["max_seconds"] - 20),
-                            "--max-width", "1280",
+                            "--max-width", str(job["width"]),
                             "--text", job["text"]], env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                            timeout=job["max_seconds"] + 10, check=False)
         said = [l[4:].strip() for l in p.stdout.splitlines() if l.startswith("say:")]
@@ -112,7 +117,7 @@ def run(job: dict, out: pathlib.Path, freefall: str, chrome: str) -> dict:
         for pr in reversed(procs):
             pr.kill()
     res = {"job": job["id"], "what": job["what"], "status": status, "answer": answer, "seconds": round(time.time() - t0),
-           "model": job["model"], "freefall": job["freefall"]["version"], "log": log, "client_tail": tail}
+           "model": job["model"], "width": job["width"], "freefall": job["freefall"]["version"], "log": log, "client_tail": tail}
     (out / "result.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     return res
 

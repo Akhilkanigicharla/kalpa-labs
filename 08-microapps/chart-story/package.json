@@ -9,5 +9,8 @@
     "test": "node --test test/*.test.js",
     "test:browser": "node --test test/app.browser.js",
     "sync": "node tools/sync_web.mjs"
+  },
+  "devDependencies": {
+    "happy-dom": "21.0.4"
   }
 }

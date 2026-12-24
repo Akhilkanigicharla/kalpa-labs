@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chart Story: animated chart videos from your data · Kalpa</title>
+<meta name="description" content="Make bar chart race, line, column and number-card videos for reels and YouTube from a table, CSV, Excel, a Google Sheet or live World Bank data. Free to try.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="canonical" href="https://kalpalabs.dpdns.org/chart-story/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kalpa Labs">
+<meta property="og:title" content="Chart Story: your numbers as animated chart videos">
+<meta property="og:description" content="Bar chart races, self-drawing lines, rising columns and number cards for reels, Shorts and YouTube. Paste a table or pull live data, then download an MP4.">
+<meta property="og:url" content="https://kalpalabs.dpdns.org/chart-story/">
+<meta property="og:image" content="https://kalpalabs.dpdns.org/chart-story/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A bar chart race of the world's biggest economies made with Chart Story">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/kui/IBMPlexSans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/chart-story/tokens.css">
+<link rel="stylesheet" href="/tap.css">
+<link rel="stylesheet" href="/motion.css">
+<link rel="stylesheet" href="/v2/kalpa-v2.css">
+<link rel="stylesheet" href="/chart-story/cs.css">
+<link rel="stylesheet" href="/kui/kalpa-ui.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"WebApplication","name":"Chart Story","url":"https://kalpalabs.dpdns.org/chart-story/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (Chrome, Edge, Safari or Firefox)","browserRequirements":"Requires JavaScript and a recent browser","description":"Turn a table of numbers into an animated chart video (bar chart race, line chart, rising columns, number cards) with word-by-word subtitles in English, Telugu or Hindi, made on your own device.","image":"https://kalpalabs.dpdns.org/chart-story/media/og.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD","description":"Free version: 720p, first 10 seconds, small watermark"},"publisher":{"@type":"Organization","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/","email":"hustlerlobo29@gmail.com"}},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do my numbers leave my device?","acceptedAnswer":{"@type":"Answer","text":"No. Pasted tables and files are read and turned into video inside your browser. Only when you pick live data or a Google Sheet does Kalpa's server fetch that public table for you."}},
+{"@type":"Question","name":"What does the free version include?","acceptedAnswer":{"@type":"Answer","text":"Every chart type, every aspect ratio and the full editor. Free videos are 720p, stop at 10 seconds and carry a small Chart Story mark."}},
+{"@type":"Question","name":"Which browsers work?","acceptedAnswer":{"@type":"Answer","text":"Recent Chrome, Edge and Safari make MP4 files. Browsers without an MP4 encoder make a WebM file in real time."}}]}
+]}</script>
+</head>
+<body>
+<a class="skip" href="#app">Skip to the app</a>
+<header class="top"><div class="top-in">
+  <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kalpa Labs</a>
+  <nav class="top-nav" aria-label="Chart Story">
+    <a class="btn sm ghost" href="#how">How it works</a>
+    <a class="btn sm ghost" href="#pro">Pro</a>
+    <button type="button" class="btn sm ghost" id="theme" aria-pressed="false"><span>Dark page</span></button>
+  </nav>
+</div></header>
+
+<main id="main">
+<section class="intro">
+  <svg class="cs-tree" viewBox="0 0 120 120" aria-hidden="true" focusable="false">
+    <ellipse class="ground" cx="60" cy="112" rx="40" ry="5"/>
+    <path class="trunk" d="M56 111c2-14 3-27 1-40-6-4-14-7-22-7 8-2 16-1 22 3-1-6-3-11-7-15 5 2 9 7 10 12 2-6 5-11 10-14-3 4-6 9-6 14 6-4 13-6 21-5-8 1-15 4-20 8-1 15 0 29 2 44z"/>
+    <g class="sway a"><circle class="leaf" cx="44" cy="40" r="16"/><circle class="leaf l2" cx="62" cy="28" r="18"/><circle class="leaf" cx="80" cy="42" r="15"/><circle class="fruit" cx="52" cy="34" r="3"/><circle class="fruit" cx="74" cy="38" r="3"/></g>
+    <g class="sway b"><rect class="bar b1" x="30" y="60" width="10" height="22" rx="2"/><rect class="bar b2" x="44" y="52" width="10" height="30" rx="2"/><rect class="bar b3" x="66" y="46" width="10" height="36" rx="2"/><rect class="bar b4" x="80" y="58" width="10" height="24" rx="2"/></g>
+  </svg>
+  <div>
+    <h1>Chart Story</h1>
+    <p class="lead">Turn a table of numbers into a short animated chart video for reels, Shorts and YouTube: bar chart races, self-drawing lines, rising columns and number cards, with word-by-word subtitles. Made on your own device.</p>
+  </div>
+</section>
+
+<div id="app" class="app" aria-busy="true">
+  <div class="stage">
+    <div class="toolbar" role="toolbar" aria-label="Edit">
+      <button type="button" class="btn sm" id="undo" disabled aria-keyshortcuts="Control+Z Meta+Z"><span aria-hidden="true">↶</span> Undo</button>
+      <button type="button" class="btn sm" id="redo" disabled aria-keyshortcuts="Control+Shift+Z Meta+Shift+Z"><span aria-hidden="true">↷</span> Redo</button>
+      <button type="button" class="btn sm ghost" id="new">New</button>
+      <span class="save-state" id="save-state" role="status" aria-live="polite">Not saved yet</span>
+    </div>
+    <figure class="screen">
+      <div class="canvas-box skel-box"><canvas id="preview" width="360" height="640" role="img" aria-label="Live preview of your chart video. Use Play, the time slider or the Space key."></canvas></div>
+      <p class="frame-error" id="frame-error" role="alert" hidden></p>
+      <figcaption class="player">
+        <button type="button" class="btn sm primary" id="play" aria-pressed="false"><span>Play</span></button>
+        <label class="sr" for="scrub">Time in the video</label>
+        <input type="range" id="scrub" min="0" max="22" step="0.01" value="0">
+        <span class="time mono" id="time">0:00 / 0:00</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="panel">
+    <div class="tabs" role="tablist" aria-label="Steps">
+      <button type="button" role="tab" id="t-data" aria-controls="p-data" aria-selected="true"><span class="n">1</span> Data</button>
+      <button type="button" role="tab" id="t-design" aria-controls="p-design" aria-selected="false" tabindex="-1"><span class="n">2</span> Design</button>
+      <button type="button" role="tab" id="t-scenes" aria-controls="p-scenes" aria-selected="false" tabindex="-1"><span class="n">3</span> Scenes</button>
+      <button type="button" role="tab" id="t-export" aria-controls="p-export" aria-selected="false" tabindex="-1"><span class="n">4</span> Export</button>
+    </div>
+
+    <!-- 1. DATA -->
+    <section id="p-data" role="tabpanel" aria-labelledby="t-data" tabindex="0" class="pane">
+      <h2 class="ph">Your numbers</h2>
+      <div class="seg" role="group" aria-label="Where your numbers come from">
+        <button type="button" data-src="paste" aria-pressed="true">Paste</button>
+        <button type="button" data-src="file" aria-pressed="false">File</button>
+        <button type="button" data-src="live" aria-pressed="false">Live data</button>
+        <button type="button" data-src="sheet" aria-pressed="false">Google Sheet</button>
+      </div>
+
+      <div class="src-pane" id="src-paste">
+        <label class="f" for="paste">Paste a table from Excel, Sheets or a website</label>
+        <textarea id="paste" rows="5" spellcheck="false" maxlength="2000000" placeholder="Country, 2000, 2010, 2020&#10;India, 468, 1675, 2672&#10;Japan, 4968, 5759, 5040" aria-describedby="paste-note"></textarea>
+        <p class="hint" id="paste-note" aria-live="polite">The preview updates as you paste. Any of three shapes works: one row per name, one row per year, or long data (name, year, value).</p>
+        <button type="button" class="btn sm" id="paste-example">Try a small example</button>
+      </div>
+
+      <div class="src-pane" id="src-file" hidden>
+        <label class="drop" id="drop" for="file">
+          <span class="drop-t">Choose a file or drop it here</span>
+          <span class="hint">CSV, TSV or Excel (.xlsx), up to 2 MB. The file is read on this device and never uploaded.</span>
+          <input type="file" id="file" accept=".csv,.tsv,.txt,.xlsx,text/csv,text/tab-separated-values,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+        </label>
+      </div>
+
+      <div class="src-pane" id="src-live" hidden>
+        <p class="hint">Public data, fetched for you through Kalpa's server and credited in the video (CC BY 4.0).</p>
+        <div class="chips" id="presets" aria-label="Ready-made live data"></div>
+        <details class="more">
+          <summary>Any World Bank indicator</summary>
+          <form id="wb-form" class="form-grid" novalidate>
+            <label class="f">Indicator code <input id="wb-ind" value="SP.POP.TOTL" autocomplete="off" spellcheck="false" maxlength="60"></label>
+            <label class="f">Countries (3-letter codes) <input id="wb-c" value="IND, CHN, USA, IDN, PAK" autocomplete="off" spellcheck="false" maxlength="200"></label>
+            <label class="f">From <input id="wb-from" inputmode="numeric" value="1960" maxlength="4"></label>
+            <label class="f">To <input id="wb-to" inputmode="numeric" value="2023" maxlength="4"></label>
+            <button class="btn primary">Load</button>
+          </form>
+        </details>
+        <details class="more">
+          <summary>Any Our World in Data chart</summary>
+          <form id="owid-form" class="form-grid" novalidate>
+            <label class="f">Chart name or address <input id="owid-slug" value="life-expectancy" autocomplete="off" spellcheck="false" maxlength="200"></label>
+            <label class="f">Countries or regions <input id="owid-c" value="India, China, Japan, Nigeria, Brazil" autocomplete="off" maxlength="400"></label>
+            <label class="f">From <input id="owid-from" inputmode="numeric" value="1950" maxlength="4"></label>
+            <label class="f">To <input id="owid-to" inputmode="numeric" value="2023" maxlength="4"></label>
+            <button class="btn primary">Load</button>
+          </form>
+        </details>
+        <p class="hint" id="live-stamp" aria-live="polite"></p>
+      </div>
+
+      <div class="src-pane" id="src-sheet" hidden>
+        <form id="sheet-form" class="form-grid one" novalidate>
+          <label class="f" for="sheet-url">Google Sheet link</label>
+          <input id="sheet-url" type="url" inputmode="url" placeholder="https://docs.google.com/spreadsheets/d/e/2PACX-…/pub?output=csv" autocomplete="off" spellcheck="false" maxlength="600">
+          <div class="row"><button class="btn primary">Load sheet</button><button type="button" class="btn" id="sheet-refresh">Refresh from sheet</button></div>
+        </form>
+        <p class="hint">In Google Sheets: File › Share › Publish to web › choose the sheet › CSV › Publish, then paste the link. Change the sheet and tap Refresh to read it again.</p>
+      </div>
+
+      <div class="loading" id="loading" hidden role="status">
+        <p><span class="spin" aria-hidden="true"></span> <span id="loading-text">Loading…</span> <button type="button" class="btn sm ghost" id="load-cancel" hidden>Stop</button></p>
+        <div class="skel-rows" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="alert" id="load-error" role="alert" hidden><p id="load-error-text"></p><button type="button" class="btn sm" id="load-retry" hidden>Try again</button></div>
+
+      <h3 class="sub">Checks</h3>
+      <div id="issues" class="issues" aria-live="polite"></div>
+
+      <div class="grid-head">
+        <h3 class="sub">Table <span class="muted small" id="grid-count"></span></h3>
+        <div class="row wrap">
+          <button type="button" class="btn sm" id="add-name">+ Name</button>
+          <button type="button" class="btn sm" id="add-period">+ Period</button>
+          <button type="button" class="btn sm ghost" id="transpose">Swap rows and columns</button>
+          <button type="button" class="btn sm ghost" id="csv-out">Download CSV</button>
+        </div>
+      </div>
+      <div class="pager" id="grid-pager" hidden>
+        <button type="button" class="btn sm" id="grid-prev" aria-label="Earlier periods">‹</button>
+        <span id="grid-range" class="small" aria-live="polite"></span>
+        <button type="button" class="btn sm" id="grid-next" aria-label="Later periods">›</button>
+      </div>
+      <p class="field-err" id="grid-err" role="alert"></p>
+      <div class="grid-wrap"><table id="grid" class="grid"><caption class="sr">Your data: names down the side, periods across the top</caption></table></div>
+      <div class="empty" id="grid-empty" hidden>
+        <p><strong>No data yet.</strong> Paste a table, open a file or pick live data above. Or tap “+ Name” to type one in.</p>
+      </div>
+    </section>
+
+    <!-- 2. DESIGN -->
+    <section id="p-design" role="tabpanel" aria-labelledby="t-design" tabindex="0" class="pane" hidden>
+      <h2 class="ph">Look and words</h2>
+      <fieldset class="types">
+        <legend>Chart type</legend>
+        <label class="type"><input type="radio" name="chart" value="race"><span class="ic race" aria-hidden="true"></span><span><b>Bar chart race</b><small>Bars swap places over time</small></span></label>
+        <label class="type"><input type="radio" name="chart" value="line"><span class="ic line" aria-hidden="true"></span><span><b>Line chart</b><small>Lines draw themselves</small></span></label>
+        <label class="type"><input type="radio" name="chart" value="columns"><span class="ic columns" aria-hidden="true"></span><span><b>Rising columns</b><small>One year, columns rise</small></span></label>
+        <label class="type"><input type="radio" name="chart" value="cards"><span class="ic cards" aria-hidden="true"></span><span><b>Number cards</b><small>Big numbers count up</small></span></label>
+      </fieldset>
+      <label class="f" for="title">Title <span class="count" id="title-count"></span></label>
+      <input id="title" autocomplete="off" placeholder="e.g. The world's biggest economies">
+      <label class="f" for="subtitle">Subtitle <span class="count" id="subtitle-count"></span></label>
+      <input id="subtitle" autocomplete="off" placeholder="e.g. GDP in current US dollars">
+      <label class="f" for="source">Source line (shown at the bottom of the video) <span class="count" id="source-count"></span></label>
+      <input id="source" autocomplete="off" placeholder="e.g. World Bank, CC BY 4.0">
+
+      <fieldset class="form-grid">
+        <legend>Numbers</legend>
+        <label class="f">Format
+          <select id="unit-style">
+            <option value="indian">Indian (12,34,567)</option>
+            <option value="western">Western (1,234,567)</option>
+            <option value="plain">Plain (1234567)</option>
+            <option value="short">Short (1.2M, 3.4B)</option>
+            <option value="short-indian">Short Indian (12.3 L, 4.5 Cr)</option>
+          </select></label>
+        <label class="f">Before <input id="unit-prefix" maxlength="6" placeholder="$ or ₹" autocomplete="off"></label>
+        <label class="f">After <input id="unit-suffix" maxlength="12" placeholder="% or bn" autocomplete="off"></label>
+        <label class="f">Decimals <input id="unit-dec" type="number" min="0" max="4" step="1" inputmode="numeric"></label>
+      </fieldset>
+      <p class="hint" id="unit-demo" aria-live="polite"></p>
+
+      <label class="f" for="top">Bars or columns shown: <output id="top-out" for="top">10</output></label>
+      <input type="range" id="top" min="3" max="15" step="1">
+
+      <fieldset class="seg-f">
+        <legend>Colours</legend>
+        <label class="pill"><input type="radio" name="palette" value="kalpa"> Kalpa palette</label>
+        <label class="pill"><input type="radio" name="palette" value="brand"> My brand colour</label>
+        <label class="pill colour">Brand colour <input type="color" id="brand" value="#16653A"></label>
+      </fieldset>
+      <fieldset class="seg-f">
+        <legend>Shape</legend>
+        <label class="pill"><input type="radio" name="aspect" value="9:16"> 9:16 Reels, Shorts</label>
+        <label class="pill"><input type="radio" name="aspect" value="1:1"> 1:1 Feed</label>
+        <label class="pill"><input type="radio" name="aspect" value="16:9"> 16:9 YouTube</label>
+      </fieldset>
+      <fieldset class="seg-f">
+        <legend>Video background</legend>
+        <label class="pill"><input type="radio" name="vtheme" value="light"> Light</label>
+        <label class="pill"><input type="radio" name="vtheme" value="dark"> Dark</label>
+      </fieldset>
+      <label class="f" for="lang">Subtitle language</label>
+      <select id="lang"><option value="en">English</option><option value="te">తెలుగు (Telugu)</option><option value="hi">हिन्दी (Hindi)</option></select>
+    </section>
+
+    <!-- 3. SCENES -->
+    <section id="p-scenes" role="tabpanel" aria-labelledby="t-scenes" tabindex="0" class="pane" hidden>
+      <h2 class="ph">Scenes</h2>
+      <p class="hint"><span id="total-length">Video length 0:00</span>. Scenes play in this order; subtitles appear word by word.</p>
+      <p class="note" id="free-note" hidden>The free version exports the first 10 seconds. <a href="#pro">Pro</a> exports the whole video.</p>
+      <ol class="scenes" id="scenes"></ol>
+      <div class="row wrap">
+        <button type="button" class="btn sm" id="add-title">+ Title card</button>
+        <button type="button" class="btn sm" id="add-chart">+ Chart</button>
+        <button type="button" class="btn sm" id="add-card">+ Closing card</button>
+      </div>
+    </section>
+
+    <!-- 4. EXPORT -->
+    <section id="p-export" role="tabpanel" aria-labelledby="t-export" tabindex="0" class="pane" hidden>
+      <h2 class="ph">Make your video</h2>
+      <fieldset class="seg-f">
+        <legend>Size</legend>
+        <label class="pill"><input type="radio" name="size" value="720" checked> 720p</label>
+        <label class="pill"><input type="radio" name="size" value="1080"> 1080p <span class="tag">Pro</span></label>
+        <label class="pill"><input type="radio" name="size" value="2160"> 4K <span class="tag">Pro</span></label>
+      </fieldset>
+      <p class="hint mono" id="plan" aria-live="polite"></p>
+      <p class="note" id="webm-note" hidden>This browser has no MP4 encoder, so it records a WebM in real time (keep this tab in front). Chrome, Edge and Safari make MP4.</p>
+      <button type="button" class="btn primary big-btn" id="make">Make video</button>
+      <div class="progress-box" id="progress-box" hidden>
+        <label class="sr" for="progress">Video progress</label>
+        <progress id="progress" max="100" value="0"></progress>
+        <p class="small mono" id="prog-text" aria-live="polite"></p>
+        <button type="button" class="btn sm" id="cancel">Cancel</button>
+      </div>
+      <div class="result card" id="result" hidden>
+        <p><strong>Your video is ready.</strong> <span class="muted small" id="result-meta"></span></p>
+        <div class="row wrap"><a class="btn primary" id="export-dl" href="#" download>Download</a><button type="button" class="btn" id="export-share" hidden>Share</button></div>
+      </div>
+
+      <section class="pro card" id="pro" aria-labelledby="pro-h">
+        <h3 id="pro-h">Chart Story Pro</h3>
+        <div id="pro-on" hidden>
+          <p class="ok-line"><span aria-hidden="true">✓ </span>Pro is on for this browser: full length, no watermark, 1080p and 4K, commercial licence.</p>
+          <button type="button" class="btn sm" id="skill-dl">Download the bonus Claude skill (.zip)</button>
+        </div>
+        <div id="pro-off">
+          <ul class="ticks">
+            <li>Full-length videos, up to 3 minutes (free: first 10 seconds)</li>
+            <li>No watermark</li>
+            <li>1080p and 4K (free: 720p)</li>
+            <li>Commercial licence: client work, ads and monetised channels</li>
+            <li>Bonus: the Chart Story skill for Claude</li>
+          </ul>
+          <p class="note">One payment for this browser. No account, no subscription. Pro opens for sale soon; the free version works now.</p>
+          <div class="row wrap" id="pay-row" hidden>
+            <a class="btn primary" data-pay="in" data-region-only="in" href="/apps/pay/chartstory-pro-in/">Get Pro (India, Razorpay)</a>
+            <a class="btn primary" data-pay="intl" data-region-only="intl" data-hold-hide href="/apps/pay/chartstory-pro-intl/">Get Pro (PayPal)</a>
+          </div>
+          <p class="small muted" id="pro-why" aria-live="polite"></p>
+        </div>
+        <details class="more">
+          <summary>Already paid? Restore Pro</summary>
+          <form id="restore-form" class="form-grid one" novalidate>
+            <label class="f" for="pid">Payment ID (starts with pay_ or pp_)</label>
+            <input id="pid" autocomplete="off" spellcheck="false" maxlength="48" placeholder="pay_…">
+            <button class="btn" id="restore-btn">Restore</button>
+            <p class="small" id="restore-msg" aria-live="polite"></p>
+          </form>
+        </details>
+      </section>
+    </section>
+  </div>
+</div>
+
+<section class="info" id="how" aria-labelledby="how-h">
+  <h2 id="how-h">How it works</h2>
+  <ol class="steps">
+    <li><b>Bring your numbers.</b> Paste a table, open a CSV or Excel file, link a Google Sheet, or pull live World Bank and Our World in Data tables.</li>
+    <li><b>Pick a chart and words.</b> Race, line, columns or cards; your title, subtitles in English, Telugu or Hindi, and Indian or Western number formats.</li>
+    <li><b>Make the video.</b> It is drawn and encoded in your browser and downloads as an MP4. Your work is saved on this device as you go.</li>
+  </ol>
+  <h2>Free and Pro</h2>
+  <div class="grid-wrap"><table class="compare">
+    <caption class="sr">What the free version and Pro include</caption>
+    <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Pro</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Chart types and editor</th><td>All four</td><td>All four</td></tr>
+      <tr><th scope="row">Video length</th><td>First 10 seconds</td><td>Up to 3 minutes</td></tr>
+      <tr><th scope="row">Size</th><td>720p</td><td>1080p and 4K</td></tr>
+      <tr><th scope="row">Watermark</th><td>Small corner mark</td><td>None</td></tr>
+      <tr><th scope="row">Licence</th><td>Personal use</td><td>Commercial use</td></tr>
+    </tbody>
+  </table></div>
+  <h2>Questions</h2>
+  <details class="faq"><summary>Do my numbers leave my device?</summary><p>No. Pasted tables and files are read and turned into video inside your browser. Only when you pick live data or a Google Sheet does Kalpa's server fetch that public table for you; it keeps a short cache of public tables and nothing about you.</p></details>
+  <details class="faq"><summary>Which browsers work?</summary><p>Recent Chrome, Edge and Safari make MP4 files. Browsers without an MP4 encoder record a WebM file in real time instead. A phone can make long or 4K videos, but a laptop is faster.</p></details>
+  <details class="faq"><summary>Can I use the videos on a monetised channel or for a client?</summary><p>Free videos are for personal use. Pro adds a commercial licence for client work, ads and monetised channels. Data from the World Bank and Our World in Data is CC BY 4.0: keep the source line in the video.</p></details>
+  <details class="faq"><summary>What if something goes wrong?</summary><p>Write to <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>. Refunds follow our <a href="/refunds">refund policy</a>.</p></details>
+</section>
+</main>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<dialog id="confirm" aria-labelledby="confirm-title" aria-describedby="confirm-body">
+  <h2 id="confirm-title">Are you sure?</h2>
+  <p id="confirm-body"></p>
+  <div class="row end"><button type="button" class="btn" id="confirm-no">Cancel</button><button type="button" class="btn primary" id="confirm-yes">Yes</button></div>
+</dialog>
+<noscript><p class="note">Chart Story needs JavaScript to draw and export videos.</p></noscript>
+
+<footer><a href="/">Kalpa Labs</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy#chart-story">Privacy notice</a><a href="mailto:hustlerlobo29@gmail.com">Support</a><br>World Bank and Our World in Data tables are CC BY 4.0 and credited in each video.<br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>
+<script src="/region.js" defer></script>
+<script src="/tap.js" defer></script>
+<script src="/motion.js" defer></script>
+<script type="module" src="/chart-story/js/app.js"></script>
+</body>
+</html>

@@ -17,9 +17,42 @@
 input double   inp_MixLockAtR = 0.0;    // A566 (v2.2): move the stop once the trade is this many R in profit (0 = off)
 input double   inp_MixLockR   = 0.05;   // A566: stop goes to entry + this many R (breakeven plus costs)
 input double   inp_MixTrailR  = 0.0;    // A566: after the lock, trail this many R behind price (0 = no trail)
+input double   inp_MixStep2AtR = 0.0;   // A568 (v2.3): second step: once this many R in profit (0 = off) ...
+input double   inp_MixStep2R   = 0.0;   // A568: ... the stop goes to entry + this many R
+input double   inp_MixStep3AtR = 0.0;   // A568: third step (0 = off) ...
+input double   inp_MixStep3R   = 0.0;   // A568: ... to entry + this many R
+input double   inp_MixKeepFromR = 0.0;  // A568: from this many R of best profit (0 = off) ...
+input double   inp_MixKeepShare = 0.0;  // A568: ... keep this share of the best open profit (0.5 = half)
+input double   inp_MixAtrFromR = 0.0;   // A568: from this many R (0 = off) ...
+input double   inp_MixAtrK     = 0.0;   // A568: ... trail k x ATR(14, M15, last closed bar) behind the best price
 
 class CProfitLock
 {
+   //--- A568: steps, share of best profit, ATR trail; 0 = none. The best price is kept per ticket in a global variable.
+   static double Best(ulong ticket, int s, double open, double px, double r_px, double gain_r)
+   {
+      string gv = StringFormat("kpl_%I64u", ticket);
+      double best = GlobalVariableCheck(gv) ? GlobalVariableGet(gv) : open;
+      if((s > 0 && px > best) || (s < 0 && px < best)) { best = px; GlobalVariableSet(gv, best); }
+      double peak = s * (best - open) / r_px, lock_r = -1e9;
+      if(inp_MixStep2AtR > 0.0 && peak >= inp_MixStep2AtR) lock_r = MathMax(lock_r, inp_MixStep2R);
+      if(inp_MixStep3AtR > 0.0 && peak >= inp_MixStep3AtR) lock_r = MathMax(lock_r, inp_MixStep3R);
+      if(inp_MixKeepFromR > 0.0 && peak >= inp_MixKeepFromR) lock_r = MathMax(lock_r, inp_MixKeepShare * peak);
+      double out = (lock_r > -1e9) ? open + s * lock_r * r_px : 0.0;
+      if(inp_MixAtrFromR > 0.0 && peak >= inp_MixAtrFromR)
+      {
+         static int h = INVALID_HANDLE;
+         if(h == INVALID_HANDLE) h = iATR(EA_SYMBOL, PERIOD_M15, 14);
+         double a[1];
+         if(h != INVALID_HANDLE && CopyBuffer(h, 0, 1, 1, a) == 1 && a[0] > 0.0)
+         {
+            double tr = best - s * inp_MixAtrK * a[0];
+            out = (out == 0.0) ? tr : ((s > 0) ? MathMax(out, tr) : MathMin(out, tr));
+         }
+      }
+      return out;
+   }
+
 public:
    //--- call for each open mix position (selected); never loosens a stop
    static void Manage(CTrade &trade, ulong ticket, long magic, const string name)
@@ -40,6 +73,8 @@ public:
       if(gain_r < inp_MixLockAtR) return;
       double want = open + s * inp_MixLockR * r_px;
       if(inp_MixTrailR > 0.0) want = (s > 0) ? MathMax(want, px - inp_MixTrailR * r_px) : MathMin(want, px + inp_MixTrailR * r_px);
+      double lk = Best(ticket, s, open, px, r_px, gain_r);
+      if(lk != 0.0) want = (s > 0) ? MathMax(want, lk) : MathMin(want, lk);
       double gap = MathMax((double)SymbolInfoInteger(EA_SYMBOL, SYMBOL_TRADE_STOPS_LEVEL), 1.0) * _Point;
       want = (s > 0) ? MathMin(want, px - gap) : MathMax(want, px + gap);
       want = NormalizeDouble(want, _Digits);

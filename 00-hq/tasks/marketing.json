@@ -6866,7 +6866,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
   ],
-  "updated": "2026-12-24T05:22:07Z",
+  "updated": "2026-12-24T05:52:07Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [

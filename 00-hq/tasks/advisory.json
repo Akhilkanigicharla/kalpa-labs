@@ -694,7 +694,7 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "C85",
-  "updated": "2026-12-24T12:38:44Z",
+  "updated": "2026-12-24T13:02:49Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [

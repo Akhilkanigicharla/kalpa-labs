@@ -77,12 +77,16 @@ class Company:
             rec = book.setdefault(jid, {"tries": 0})
             waits, title = job.get("waits"), str(job.get("title", ""))[:90]
             proof = None
-            if job.get("pr"):
+            if job.get("pr"):  # a merged PR closes a builder job (the PR is the job); for others it is only a hint
                 try:
-                    pr = self.gh.pull(job["pr"])
-                    proof = f"PR {job['pr']} merged" if pr.get("merged_at") else None
+                    merged = bool(self.gh.pull(job["pr"]).get("merged_at"))
                 except Exception:
-                    pass
+                    merged = False
+                if merged and waits == "builder":
+                    proof = f"PR {job['pr']} merged"
+                elif merged:
+                    claude.append(f"{title} (PR {job['pr']} merged; its next step still says: {(job.get('next') or ['?'])[0][:80]})")
+                    continue
             if waits == "team" and not proof:
                 t = self.team_task(job.get("world", "hq"), "OW-" + jid)
                 if t and t.get("status") in ("review", "done") and t.get("output"):
@@ -138,7 +142,8 @@ class Company:
             prs = self.gh.get(f"/repos/{self.gh.r}/pulls?state=closed&sort=updated&direction=desc&per_page=50")
         except Exception:
             return None
-        return [f"PR {p['number']}: {p['title'][:80]}" for p in prs if p.get("merged_at") and parse_ts(p["merged_at"]) >= since]
+        return [f"PR {p['number']}: {p['title'][:80].rsplit(' ', 1)[0] if len(p['title']) > 80 else p['title']}"
+                for p in prs if p.get("merged_at") and parse_ts(p["merged_at"]) >= since]
 
     # ---------- 2. marketing
     def marketing_week(self):
@@ -219,7 +224,7 @@ class Company:
         if akhil:
             parts.append("Needs you:\n" + "\n".join(f"- {x}" for x in akhil[:5]))
         if claude:
-            parts.append(f"Waiting for Claude: {len(claude)} job(s), first: {claude[0]}")
+            parts.append(f"Waiting for Claude ({len(claude)}):\n" + "\n".join(f"- {x}" for x in claude[:4]))
         text = "\n\n".join(parts)
         self.say(text[:3900])
         self.log_line(f"morning message sent: {len(fin)} done, {len(stuck)} stuck, {len(akhil)} for Akhil")

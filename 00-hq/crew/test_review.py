@@ -1,5 +1,5 @@
 """Tests for the review loop (A620). No network, no model. Run: python3 00-hq/crew/test_review.py"""
-import copy, json, os, subprocess, sys, tempfile, unittest
+import contextlib, copy, io, json, os, subprocess, sys, tempfile, unittest, urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import review, standin  # noqa: E402
@@ -76,17 +76,35 @@ class Loop(unittest.TestCase):
         self.assertEqual(r(["docs/payments.md", "x/test_pay.py"]), 0)
 
     def test_the_stand_in_moves_on_and_never_keeps_half_a_review(self):
-        def call(entries, messages, env, post):
-            model = entries[0][2]
+        def call(entry, messages, env):
+            model = entry[2]
             if model == "dead":
-                return None, None
+                return None
             if model == "half" and "part 2" in messages[1]["content"]:
-                return "sorry", model
-            return json.dumps({"findings": [GOOD], "verdict": "fix first"}), model
+                return "sorry"
+            return json.dumps({"findings": [GOOD], "verdict": "fix first"})
         files = {"a/pay.py": FILES["a/pay.py"] * 60}
         out = standin.run(self.job(), "orders", call, [("K", "u", "dead", 0), ("K", "u", "half", 900), ("K", "u", "one", 0), ("K", "u", "two", 0), ("K", "u", "three", 0)], 2, files)
         self.assertEqual([a["model"] for a in out["answers"]], ["one", "two"])
         self.assertEqual([t["answered"] for t in out["tried"]], [False, False, True, True])
+
+    def test_busy_is_worth_waiting_for_and_a_used_up_day_is_not(self):
+        def answers(*codes):
+            left = list(codes)
+
+            def once(entry, messages, env):
+                code, why = left.pop(0) if left else (200, "")
+                if code != 200:
+                    raise urllib.error.HTTPError("u", code, "x", {}, io.BytesIO(why.encode()))
+                return "ok"
+            waits = []
+            with contextlib.redirect_stderr(io.StringIO()):
+                return standin.call(("K", "u", "m", 0), [], {"K": "1"}, once, waits.append), len(waits)
+        self.assertEqual(answers((503, "busy"), (429, "slow down")), ("ok", 2))
+        self.assertEqual(answers((429, "free-models-per-day")), (None, 0))
+        self.assertEqual(answers(*[(503, "")] * 9), (None, 5))
+        self.assertIsNone(standin.call(("K", "u", "m", 0), [], {}, None))
+        self.assertTrue(all(e[1] in standin.ROOM for e in standin.CHAIN + [standin.LOCAL]))
 
     def test_only_the_asking_session_can_read_the_answer(self):
         with tempfile.TemporaryDirectory() as d:

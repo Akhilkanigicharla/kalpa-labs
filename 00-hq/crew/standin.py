@@ -3,7 +3,7 @@
 up. Runs on GitHub's free machines (.github/workflows/crew-review.yml). Because this repo and its logs are public, the answers
 are printed only encrypted, for the one session that asked (its public key is in the request). Standard library + openssl.
 Run: python3 00-hq/crew/standin.py REQUEST.json CERT.pem"""
-import json, os, subprocess, sys, time, urllib.request
+import json, os, re, subprocess, sys, time, urllib.error, urllib.request
 
 sys.path[:0] = [os.path.dirname(os.path.abspath(__file__)), os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "agents")]
 import review  # noqa: E402
@@ -23,15 +23,44 @@ CHAIN = [
 WANTED = 2  # two different models: together they miss less than one
 
 
-def post(url, headers, payload):
-    """A review needs time and room to think, but Groq's free plan counts the room we ask for against 8,000 tokens a minute."""
-    if url == runner.GQ_URL:
-        payload = {**payload, "max_tokens": 3000, "reasoning_effort": "low"}
-    elif url == runner.OR_URL:
-        payload = {**payload, "max_tokens": 24000, "reasoning": {"effort": "high"}}
-    req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={**headers, "User-Agent": "kalpa-review"})
-    with urllib.request.urlopen(req, timeout=600) as r:
-        return json.load(r)
+LOCAL = ("KL_LOCAL_URL", "{KL_LOCAL_URL}/v1/chat/completions", "gemma-4-E4B (on this machine)", 9000)  # last resort: small, slow, no quota
+ROOM = {runner.OR_URL: {"max_tokens": 24000, "reasoning": {"effort": "high"}}, runner.GM_URL: {"max_tokens": 32000},
+        runner.GQ_URL: {"max_tokens": 3000, "reasoning_effort": "low"},  # Groq counts the room asked for against 8,000 tokens a minute
+        runner.CF_URL: {"max_tokens": 12000}, LOCAL[1]: {"max_tokens": 6000}}
+
+
+def send(entry, messages, env):
+    """One request. -> the model's text; raises on any refusal."""
+    key, url, model = entry[:3]
+    where = re.sub(r"{(\w+)}", lambda m: env[m.group(1)], url)
+    token = "local" if key == "KL_LOCAL_URL" else env[key]
+    body = json.dumps({"model": model, "messages": messages, "temperature": 0.2, **ROOM[url]}).encode()
+    req = urllib.request.Request(where, data=body, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "kalpa-review"})
+    with urllib.request.urlopen(req, timeout=1500 if key == "KL_LOCAL_URL" else 600) as r:
+        choice = (json.load(r).get("choices") or [{}])[0]
+    if choice.get("finish_reason") == "length":
+        raise ValueError("ran out of room")
+    return choice.get("message", {}).get("content") or ""
+
+
+def call(entry, messages, env, ask_once=send, wait=time.sleep):
+    """Free models are often busy: wait and try again, up to 5 times. A used-up day is not worth waiting for. -> text or None"""
+    if not env.get(entry[0]):
+        return None
+    for n in range(5):
+        try:
+            return ask_once(entry, messages, env)
+        except urllib.error.HTTPError as e:
+            why = (e.read() or b"").decode("utf-8", "replace")
+            spent = e.code in (401, 402, 403, 404, 413) or re.search(r"per[- _]?day|daily|neurons", why, re.I)
+            print(f"  {entry[2]}: HTTP {e.code}{', used up for today' if spent else ', busy'}", file=sys.stderr)
+            if spent:
+                return None
+            wait(min(120, float((e.headers or {}).get("retry-after") or 45)))
+        except (OSError, ValueError) as e:
+            print(f"  {entry[2]}: {type(e).__name__}", file=sys.stderr)
+            wait(20)
+    return None
 
 
 def ask(entry, orders, parts, call):
@@ -40,8 +69,7 @@ def ask(entry, orders, parts, call):
     for n, part in enumerate(parts):
         if n:
             time.sleep(float(os.environ.get("KL_PART_WAIT", 0)))  # free per-minute limits
-        text, _ = call([entry[:3]], [{"role": "system", "content": orders}, {"role": "user", "content": part}], os.environ, post)
-        got = review.parse(text)
+        got = review.parse(call(entry, [{"role": "system", "content": orders}, {"role": "user", "content": part}], os.environ))
         if not got:
             return None
         merged["asks"] += got.get("asks") or []
@@ -50,7 +78,7 @@ def ask(entry, orders, parts, call):
     return merged
 
 
-def run(job, orders, call=runner.call, chain=None, wanted=WANTED, files=None):
+def run(job, orders, call=call, chain=None, wanted=WANTED, files=None):
     answers, tried = [], []
     for entry in chain or CHAIN:
         if len(answers) >= wanted:
@@ -77,10 +105,10 @@ def main(path, cert):
     if bad:
         print("Not sent: the pack holds " + " and ".join(bad))
         return 1
-    out = run(job, orders)
+    out = run(job, orders, chain=[LOCAL] if os.environ.get("KL_LOCAL_URL") else None)
     print("Tried:", json.dumps(out["tried"]))  # model names and yes/no only, never a finding
     print("ANSWER-BEGIN\n" + encrypt(json.dumps(out), cert) + "ANSWER-END")
-    return 0 if out["answers"] else 1
+    return 0 if out["answers"] else 3
 
 
 if __name__ == "__main__":

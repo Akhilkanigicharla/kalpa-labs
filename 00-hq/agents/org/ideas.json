@@ -1927,6 +1927,38 @@
    "rice": 0.0,
    "id": "IDEA0120",
    "at": "2026-12-24T18:02:28Z"
+  },
+  {
+   "title": "Browser Extension Reliability Upgrade",
+   "kind": "reliability",
+   "why": "Browser extensions have the highest task volume (16) but the lowest rating (3.0 stars) indicating quality issues that likely cause lost sales and user churn.",
+   "by": "product-gate",
+   "reach": 2500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0121",
+   "at": "2026-12-24T18:25:27Z"
+  },
+  {
+   "title": "Exam‑Kit Data API (sellable)",
+   "kind": "api",
+   "why": "APIs currently show 0 tasks yet a decent rating (3.5 stars). Packaging exam‑kit content as a paid API opens a new revenue stream and leverages existing high‑rated assets.",
+   "by": "product-gate",
+   "reach": 800.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0122",
+   "at": "2026-12-24T18:25:27Z"
   }
  ]
 }

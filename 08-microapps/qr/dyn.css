@@ -84,4 +84,4 @@ dialog p{font-weight:600;margin:0 0 8px}
 @media (hover:hover) and (pointer:fine){.chip:hover,.mini:hover{border-color:var(--accent)}}
 
 /* Headings get focus when a screen changes (screen readers hear the new screen); no ring, since a heading is not a control. */
-[tabindex="-1"]:focus{outline:none}
+[tabindex="-1"]:focus:not(:focus-visible){outline:none}

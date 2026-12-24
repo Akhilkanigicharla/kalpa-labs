@@ -808,7 +808,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "listing",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-24T02:56:36Z",
+  "updated": "2026-12-24T03:55:02Z",
   "kind": "copy",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
@@ -824,7 +824,8 @@
   "best_rank": 11,
   "lint_last": [
    "leaked working (our prompt's labels): \"Vigil\": a reader can't use this; cut it"
-  ]
+  ],
+  "last_error": "no model answered"
  },
  {
   "id": "R-b4-security-20261224",
@@ -841,8 +842,8 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-24T03:22:14Z",
-  "last_error": "no model answered",
+  "updated": "2026-12-24T03:52:45Z",
+  "last_error": "vigil unavailable",
   "judge_misses": 0
  }
 ]

@@ -695,7 +695,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-24T20:57:11Z",
+  "updated": "2026-12-24T21:30:45Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "facts_check",

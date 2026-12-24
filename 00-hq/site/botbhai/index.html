@@ -507,9 +507,9 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
    <h2 style="font-size:clamp(1.8rem,4vw,2.6rem);margin:.5rem 0" data-i="g_h">Tell us what you need. Akhil replies personally.</h2>
    <p style="color:var(--muted)" data-i="g_p">We use your number only to reply about this request. No spam, no sharing, ever.</p>
   </div>
-  <form class="card signup" name="contact" method="POST" data-netlify="true" netlify-honeypot="company" novalidate style="padding:24px">
+  <form class="card signup" name="contact" method="POST" data-netlify="true" netlify-honeypot="leave-empty" novalidate style="padding:24px">
    <input type="hidden" name="form-name" value="contact"><input type="hidden" name="notes" value="">
-   <p class="hp"><label>Company <input name="company" tabindex="-1" autocomplete="off"></label></p>
+   <p class="hp" aria-hidden="true"><label>Leave this empty <input name="leave-empty" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></label></p>
    <label><span data-i="l_interest">I'm interested in</span>
     <select name="interest" id="interest">
      <option value="salon" data-i="o_salon">BotBhai free pilot for my business</option>
@@ -520,7 +520,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
    <label><span data-i="l_phone">WhatsApp number</span><input name="phone" required inputmode="tel" autocomplete="tel" placeholder="+91" aria-describedby="phone-err"><span class="field-err" id="phone-err" hidden></span></label>
    <label class="consent"><input type="checkbox" name="consent" required><span data-i="l_consent">I am 18 or older, and I agree that Kalpa Labs may contact me on WhatsApp about this request. I can ask for my data to be deleted any time.</span></label><span class="field-err" id="consent-err" hidden></span>
    <a class="priv-link" href="/privacy" data-i="priv_form">How we use your details (privacy notice)</a>
-   <button class="btn btn-acc" type="submit" data-i="l_send">Send</button>
+   <button class="btn btn-acc" type="submit" data-i="l_send">Get a reply on WhatsApp</button>
    <div class="form-msg" id="formmsg" role="status"></div><button class="btn btn-ghost" type="button" id="formretry" hidden>Try again</button>
   </form>
  </div>
@@ -557,6 +557,6 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 </footer>
 <div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#founding" data-i="mb2">Free 14-day pilot</a></div>
 
-<script src="/app.js?v=4b539705" defer></script>
+<script src="/app.js?v=2259e5cf" defer></script>
 </body>
 </html>

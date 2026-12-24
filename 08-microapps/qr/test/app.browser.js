@@ -96,10 +96,12 @@ test("390 px phone, light + dark: every type makes a code that scans", async () 
       assert.match(await page.textContent("button[type=submit]"), /QR कोड/);
 
       // Every visible control is at least 44 px tall and inside the screen.
+      // offsetHeight = the laid-out size: tap.js briefly scales a just-tapped button to 97 %, which getBoundingClientRect would see.
+      await page.waitForTimeout(400);
       const small = await page.evaluate(() => Array.from(document.querySelectorAll("a,button,input,select,textarea")).filter((e) => {
         const r = e.getBoundingClientRect(); if (!r.width || getComputedStyle(e).visibility === "hidden") return false;
-        if (e.type === "checkbox") return e.closest("label").getBoundingClientRect().height < 44;
-        return r.height < 44 || r.left < 0 || r.right > 390; }).map((e) => e.outerHTML.slice(0, 60)));
+        if (e.type === "checkbox") return e.closest("label").offsetHeight < 44;
+        return e.offsetHeight < 44 || r.left < 0 || r.right > 390; }).map((e) => e.outerHTML.slice(0, 60)));
       assert.deepStrictEqual(small, [], `${scheme}: small or off-screen controls`);
       assert.deepStrictEqual(problems, [], `${scheme}: console errors`);
       await ctx.close();

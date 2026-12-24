@@ -82,12 +82,3 @@ jobs:
             00-hq/amazon/books/${{ matrix.book }}/cover.jpg
             00-hq/amazon/books/${{ matrix.book }}/cover-paperback.pdf
           retention-days: 30
-      - name: Tell Akhil a draft is ready (private Telegram)
-        if: success()
-        env:
-          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          CHAT: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: |
-          [ -n "$TOKEN" ] && [ -n "$CHAT" ] || exit 0
-          curl -s -o /dev/null "https://api.telegram.org/bot$TOKEN/sendMessage" --data-urlencode "chat_id=$CHAT" \
-            --data-urlencode "text=Book draft built (${{ matrix.book }}). Claude reviews it next; nothing is published." || true

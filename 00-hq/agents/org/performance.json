@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T17:52:53Z",
+ "at": "2026-12-24T18:00:56Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -782,7 +782,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 3.5,
-   "n": 47,
+   "n": 48,
    "rejected": 13
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-24T17:52:53Z",
+ "updated": "2026-12-24T18:00:56Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1980,11 +1980,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 47,
-   "good": 30,
+   "tasks": 48,
+   "good": 31,
    "stars": 3.5,
    "score": 3.64,
-   "rank_score": 0.4954,
+   "rank_score": 0.5044,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2143,6 +2143,6 @@
   "sales": 0.689,
   "customer": 0.281,
   "finance": 0.5,
-  "legal": 0.646
+  "legal": 0.648
  }
 }

@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-24T17:52:53Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-24T18:00:56Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -13,7 +13,7 @@ _Updated 2026-12-24T17:52:53Z. Stars from reviewer scores, real outcomes and Sir
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 21 (20) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 20 (17) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 6 (6) | keep |
-| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★½ 3.5 | 47 (30) | keep |
+| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★½ 3.5 | 48 (31) | keep |
 | 11 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 113 (63) | keep |
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 55 (31) | keep |
 | 13 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 20 (12) | keep |

@@ -3,6 +3,8 @@
    keys and counts. Fraunces, Figtree and Geist Mono were dropped: Impeccable (github.com/pbakaus/impeccable) lists Fraunces
    and Geist among the overused "AI look" faces. Font files are copied from 00-hq/design/kui by its sync.mjs (OFL).
    Research and every token's contrast ratio: 04-extensions/research/v26-design-benchmark-2026-12-17.md. */
+/* v2.9 review: "hidden" always wins. A display rule (e.g. .ticks li, buttons) was showing hidden Drive promises and buttons. */
+[hidden] { display: none !important; }
 @font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url("../../assets/kui/IBMPlexSans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url("../../assets/kui/IBMPlexSans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113,U+A720-A7FF; }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("../../assets/kui/IBMPlexMono-latin-500.woff2") format("woff2"); }

@@ -2,7 +2,7 @@
 {source, url, title, text, signals: {...numbers the source itself shows...}, licence, at}. A reader that fails returns []
 and a note, so one closed door never stops the scout. `get(url, headers)` -> (status, body) is injected so tests stay offline.
 Reddit and arXiv answer slowly or refuse cloud runners at times; that is reported, not retried in a loop."""
-import glob, json, os, re, urllib.error, urllib.parse, urllib.request
+import glob, json, os, re, time, urllib.error, urllib.parse, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import datetime, timedelta, timezone
 
@@ -128,7 +128,9 @@ def devto(cfg, now, get=http, env=None):
     """dev.to's public articles API (no key): builders writing about what they launched and what earns."""
     out, notes = [], []
     per = max(1, cfg["budget"] // len(cfg["tags"]))
-    for tag in cfg["tags"]:
+    for n, tag in enumerate(cfg["tags"]):
+        if n and get is http:
+            time.sleep(1.5)  # dev.to answers 429 to quick bursts
         st, body = get(f"https://dev.to/api/articles?tag={urllib.parse.quote(tag)}&top=14&per_page={per}")
         if st != 200:
             notes.append(f"dev.to #{tag}: HTTP {st}")

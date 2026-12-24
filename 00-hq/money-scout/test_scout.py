@@ -98,6 +98,7 @@ check("idea only" in agpl["licence_note"], "AGPL code: idea only")
 paid = S.score({"finds": [{"source": "hn", "url": "https://a.dev", "title": "x", "text": "requires OpenAI API key", "signals": {}}], "lookalikes": 0}, CFG, CFG["weights"])
 check(paid["features"]["cost"] == 0, "needs a paid API: cost 0")
 check(S.money_quote("We hit $2k MRR this month after launch") .startswith("We hit $2k MRR"), "money quoted word for word")
+check(S.money_quote("I found a dead URL on a $3 shirt and registered it") == "", "a price that is not earnings is not quoted")
 
 # learning: winners pull weight toward what they had; budgets follow yield
 w2 = S.learn(CFG["weights"], [{"won": True, "features": {"demand": 1, "revenue": 1, "competition": 0, "cost": 1, "fit": 0, "proof": 1}}] * 5, 0.1)

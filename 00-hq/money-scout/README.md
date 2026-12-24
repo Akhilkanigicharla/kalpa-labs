@@ -47,6 +47,6 @@ sign-off stay with Akhil.
 | `ms_taps.py`, `taps.json` | Build / Skip taps (saved by the marketing autopilot's Telegram poll) |
 | `board.py` → `board.html` | the white board page from `00-hq/status/money-scout.json` |
 | `report.py` | the ranked list as markdown (job summary) |
-| `test_scout.py` | 43 offline checks |
+| `test_scout.py` | 44 offline checks |
 
 Clock: `n8n-oracle/kalpa_timer.py` starts `money-scout.yml` at :15 and :45; a new reel note starts it at once.

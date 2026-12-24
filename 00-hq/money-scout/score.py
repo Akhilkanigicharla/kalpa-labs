@@ -33,19 +33,24 @@ def demand(finds):
     return round(best, 3)
 
 
+EARN = re.compile(r"\b(mrr|arr|revenue|per month|a month|/mo|/month|monthly|paying|customers|users pay|sales|sold|earn\w*|made|making|"
+                  r"profit|income|subscribers|pricing|plan|charge[sd]?|bootstrapped)\b", re.I)
+
+
 def money_quote(text):
-    m = MONEY.search(text or "")
-    if not m:
-        return ""
-    a, b = max(0, m.start() - 60), min(len(text), m.end() + 60)
-    return " ".join(text[a:b].split())
+    """A money figure quoted word for word, only where the words around it are about earning (not "a $3 shirt")."""
+    for m in MONEY.finditer(text or ""):
+        a, b = max(0, m.start() - 60), min(len(text), m.end() + 60)
+        if EARN.search(text[a:b]):
+            return " ".join(text[a:b].split())
+    return ""
 
 
 def revenue(finds, quote=""):
     texts = " ".join(f.get("text", "") for f in finds)
     if quote and quote in texts and MONEY.search(quote):
         return 1.0
-    if any(MONEY.search(f.get("text", "")) for f in finds):
+    if any(money_quote(f.get("text", "")) for f in finds):
         return 1.0
     return 0.5 if PRICING.search(texts) else 0.0
 

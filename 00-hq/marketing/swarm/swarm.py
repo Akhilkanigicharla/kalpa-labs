@@ -48,7 +48,7 @@ FINDING = re.compile(r"^\s*(?:[-*]\s*)?(?:\*\*)?(?:\d{1,2}[.)]\s*)?(?:\*\*)?\s*(
 CHANNELS = {"telegram", "instagram", "facebook", "threads", "bluesky"}
 
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "marketing", "autopilot"))
-import autopilot  # noqa: E402  the product gate lives there (one source of truth)
+import autopilot, focus  # noqa: E401,E402  the product gate lives there (one source of truth); focus.py: focus mode
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "marketing"))
 from ml import safety, scorer  # noqa: E402  Kavach and Tula: code and small ML models, no model calls
 HOOK = re.compile(r"^\s*(?:[-*]\s*)?(?:\*\*)?HOOK\s*\d*\s*[:.)\-]\s*(?:\*\*)?\s*(.+?)\s*$", re.I | re.M)
@@ -196,17 +196,11 @@ def wanted(day, queue):
               for pid, p in autopilot.products()["products"].items()
               if p.get("prelaunch") and p.get("world") not in NEVER and f"M-{pid}-launch" not in have
               and not autopilot.promotable(pid, when)[0]][:max(0, MAX_ACTIVE - active)]
-    focus = set(autopilot.products().get("focus") or [])
-    week = week_of(day)
-    if focus:  # Akhil, 23 Dec 2026: "i want whole marketing to work on it": only the focus product starts, tips wait
-        launch = [c for c in launch if c["product"] in focus]
-        out = [{"cid": f"M-{pid}-{week}", "product": pid, "world": p["world"]} for pid, p in autopilot.products()["products"].items()
-               if pid in focus and p.get("world") not in NEVER and autopilot.promotable(pid, when)[0] and f"M-{pid}-{week}" not in have]
-        return (launch + out)[:max(0, MAX_ACTIVE - active)]
     room = min(MAX_ACTIVE - active - len(launch), NEW_PER_DAY - started_today)
     out = list(launch)
     if room <= 0:
         return out
+    week = week_of(day)
     for pid, p in autopilot.products()["products"].items():
         if p.get("world") in NEVER or not autopilot.promotable(pid, when)[0]:
             continue
@@ -443,8 +437,7 @@ def new_task(camp, stage, day, round_=1, extra="", stages=None, version=None):
     suffix = "" if round_ == 1 else f"-r{round_}"
     if stage == "copy":
         extra = tula_hooks(stages or {}) + extra
-    first = camp.get("product") in set(autopilot.products().get("focus") or [])  # focus product's stages go first
-    return {"id": f"{camp['cid']}-{stage}{suffix}", "world": "marketing", "priority": "P0" if first else "P1", "owner": spec["owner"],
+    return {"id": f"{camp['cid']}-{stage}{suffix}", "world": "marketing", "priority": focus.priority(camp, autopilot), "owner": spec["owner"],
             "playbook": agent["sop"], "kind": agent["kind"], "title": f"{spec['title']}: {camp['cid']}",
             "details": stage_details(stage, camp, extra), "status": "todo", "created": f"{day:%Y-%m-%d}T00:00:00Z",
             "campaign": camp["cid"], "stage": stage, "round": round_, "product": camp.get("product"),
@@ -709,7 +702,7 @@ def advance(day, dry=False):
             ids.add(t["id"])
             log.append(f"+ {t['id']} ({t['owner']})")
 
-    for camp in wanted(day, queue):
+    for camp in focus.wanted(sys.modules[__name__], day, queue):
         for spec in stage_plan():
             if not afters(spec) and not (spec.get("product_only") and not camp.get("product")):
                 add(new_task(camp, spec["stage"], day))

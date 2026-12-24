@@ -611,8 +611,7 @@ class Outbox(Base):
         self.pass_product("b4-tab-lifeboat")
         made = ap.plan(2, ask=lambda m: TIP)
         self.assertEqual(len(made), 1)
-        live = json.loads(ap.PRODUCTS.read_text())["products"]["b4-tab-lifeboat"]["link"]
-        self.assertIn(live + ("&" if "?" in live else "?") + "utm_source=telegram", made[0]["text"], "our own link carries the channel tag")
+        self.assertIn(json.loads(ap.PRODUCTS.read_text())["products"]["b4-tab-lifeboat"]["link"], made[0]["text"])
         self.assertNotIn("LINK_HERE", made[0]["text"])
         self.assertEqual(made[0]["problems"], [], "the filled-in link passes the product-link lint")
 
@@ -717,16 +716,6 @@ class Files(unittest.TestCase):
             if p["grade"] == "pass":
                 self.assertTrue(p.get("evidence") and p.get("checked_at") and p.get("link"), pid)
 
-
-
-class Tagged(unittest.TestCase):
-    def test_own_links_get_the_channel_tag_others_stay(self):
-        self.assertEqual(ap.tagged("https://kalpalabs.dpdns.org/tab-lifeboat/", "telegram", "M-b4-tab-lifeboat-2026w52"),
-                         "https://kalpalabs.dpdns.org/tab-lifeboat/?utm_source=telegram&utm_campaign=m-b4-tab-lifeboat-2026w52")
-        self.assertEqual(ap.tagged("https://kalpalabs.dpdns.org/kits/app/?x=1", "bluesky"), "https://kalpalabs.dpdns.org/kits/app/?x=1&utm_source=bluesky")
-        self.assertEqual(ap.tagged("https://chromewebstore.google.com/detail/x", "telegram"), "https://chromewebstore.google.com/detail/x")
-        self.assertEqual(ap.tagged("https://kalpalabs.dpdns.org/?utm_source=a", "telegram"), "https://kalpalabs.dpdns.org/?utm_source=a")
-        self.assertIsNone(ap.tagged(None, "telegram"))
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

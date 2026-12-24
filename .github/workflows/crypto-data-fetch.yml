@@ -1,0 +1,21 @@
+# Downloads free public Binance price history (data.binance.vision: no account, no key) for the crypto bot backtest
+# and saves it on the crypto-data branch. Research only: nothing trades, no exchange account is touched.
+name: crypto-data-fetch
+on:
+  push:
+    branches: [crypto-data-fetch]
+permissions: { contents: write }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download public history
+        run: python3 tools/fetch_binance_public.py
+      - name: Save to the crypto-data branch
+        run: |
+          cd out && ls -la && git init -q -b crypto-data
+          git add -A
+          git -c user.name="kalpa-bot" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "crypto-data: public Binance history fetched $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" crypto-data

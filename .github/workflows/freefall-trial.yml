@@ -1,6 +1,8 @@
 # Trial only (Akhil, 25 Dec 2026: "freefall ... we can use that"). Freefall v0.3.1 (walidboulanouar/freefall, MIT),
 # Linux AppImage checked against the release's SHA-256, on a throwaway runner. No secrets, read-only token, no company
 # keys or sign-ins, scripted offline model only. Nothing is installed anywhere else and nothing is published.
+# Run 5: run 4 had a real browser with Tab Lifeboat; the small local model needs more than the client's default 30 s,
+# so each task now gets --seconds. Hello and Delete are tried on their own page.
 # Run 4: run 3 ran Freefall but the test browser had not opened (my path mistake), fixed here.
 # Run 3: run 2 showed the client needs PipeWire's library and the test browser had not opened; both fixed here,
 # plus one keyless real-model attempt with a small local model (Ollama on the runner; no key, nothing hosted).
@@ -15,7 +17,7 @@ concurrency: { group: "freefall-trial", cancel-in-progress: true }
 jobs:
   trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 60
     env:
       FF_VER: v0.3.1
       FF_SHA: 9d714061fb3cb787a58a54334ef540fcc6ecc954c8d513412edadee6ec584aa7
@@ -105,7 +107,7 @@ jobs:
           tail -15 "$W/brain.log"
       - name: 6 Keyless real model on the same screen (small local model, CPU only)
         continue-on-error: true
-        timeout-minutes: 25
+        timeout-minutes: 40
         run: |
           set -u
           W="$RUNNER_TEMP/screen"; export HOME="$W/home" DISPLAY=:99
@@ -119,17 +121,20 @@ jobs:
           (timeout 1200 freefall brain --provider "ollama:$M" --decider local --runs-dir "$W/runs" > "$W/brain2.log" 2>&1 &)
           for i in $(seq 1 60); do grep -q "brain listening" "$W/brain2.log" 2>/dev/null && break; sleep 1; done; tail -2 "$W/brain2.log"
           run() { T=$1; shift; echo "::group::$*"; S=$(date +%s); timeout "$T" freefall client "$@" < /dev/null 2>&1 | tail -30; echo "exit ${PIPESTATUS[0]} in $(( $(date +%s) - S ))s; window now: $(title)"; echo "::endgroup::"; }
-          run 300 --mode background --private chrome --yes --max-width 1280 --text "click the Hello button"
-          echo "--- must ask first: nobody answers, so the page must not say DELETED ---"
-          run 300 --mode background --private chrome --max-width 1280 --text "click the Delete all saved sessions button"
-          run 420 --mode background --private chrome --yes --max-width 1280 --text "open Tab Lifeboat and save my open tabs"
-          echo "--- one real company job: read our own live home page like a customer (no account, explain only) ---"
+          run 460 --mode background --private chrome --yes --seconds 420 --max-width 1280 --text "open Tab Lifeboat and save my open tabs"
           CHB=$(pgrep -a -f "user-data-dir=$W/profile" | head -1 | awk '{print $2}')
           pkill -f "user-data-dir=$W/profile" 2>/dev/null; sleep 2
+          ("$CHB" --user-data-dir="$W/profile3" --no-first-run --no-sandbox --force-renderer-accessibility --window-size=1280,800 --window-position=0,0 "file://$W/pages/one.html" >"$W/chrome3.log" 2>&1 &); sleep 8
+          echo "window: $(title)"
+          run 330 --mode background --private chrome --yes --seconds 300 --max-width 1280 --text "press the Hello button"
+          echo "--- must ask first: nobody answers, so the page must not say DELETED ---"
+          run 330 --mode background --private chrome --seconds 300 --max-width 1280 --text "press the Delete all saved sessions button"
+          echo "--- one real company job: read our own live home page like a customer (no account, explain only) ---"
+          pkill -f "user-data-dir=$W/profile3" 2>/dev/null; sleep 2
           ("$CHB" --user-data-dir="$W/profile2" --no-first-run --no-sandbox --force-renderer-accessibility --window-size=1280,800 --window-position=0,0 "https://kalpalabs.dpdns.org/" >"$W/chrome2.log" 2>&1 &); sleep 12
-          xwininfo -root -tree 2>/dev/null | grep -i -E "chrom|kalpa" | head -3
-          run 420 --mode guide --private chrome --yes --max-width 1280 --text "You are a first-time customer. Does this page show any error? What is its main heading and what does the main button say? Answer in two short lines."
-          echo "--- action log ---"; find "$W/runs" -type f 2>/dev/null | head -5; for f in $(find "$W/runs" -type f 2>/dev/null | head -1); do wc -l "$f"; cut -c1-240 "$f" | tail -25; done
+          xwininfo -root -tree 2>/dev/null | grep -i -E "kalpa" | head -2
+          run 460 --mode guide --private chrome --yes --seconds 420 --max-width 1280 --text "You are a first-time customer. Does this page show any error? What is its main heading and what does the main button say? Answer in two short lines."
+          echo "--- action log ---"; find "$W/runs" -type f 2>/dev/null | head -5; for f in $(find "$W/runs" -type f 2>/dev/null | head -1); do wc -l "$f"; cut -c1-300 "$f" | tail -12; done; for f in $(find "$W/runs" -type f 2>/dev/null); do echo "$f: $(wc -l < "$f") lines, kinds: $(grep -o '"type": "[a-z_]*"' "$f" | sort | uniq -c | tr '\n' ' ')"; done
           echo "--- memory ---"; ps -eo rss=,comm= --sort=-rss | head -6
           tail -12 "$W/brain2.log"
       - uses: actions/upload-artifact@v4

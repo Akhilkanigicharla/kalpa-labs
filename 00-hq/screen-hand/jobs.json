@@ -1,0 +1,23 @@
+{
+  "_about": "The only jobs the screen hand may do. A job is fixed text on fixed sites; nothing typed at run time can change it. Add a job here by pull request only.",
+  "freefall": {"version": "v0.3.1", "sha256": "9d714061fb3cb787a58a54334ef540fcc6ecc954c8d513412edadee6ec584aa7"},
+  "model": "ollama:gemma3:4b",
+  "jobs": {
+    "home-check": {
+      "what": "look at the Kalpa Labs home page like a first-time customer",
+      "url": "https://kalpalabs.dpdns.org/",
+      "hosts": ["kalpalabs.dpdns.org"],
+      "mode": "guide",
+      "max_seconds": 420,
+      "text": "You are a first-time customer. Does this page show any error? What is its main heading and what does the main button say? Answer in two short lines."
+    },
+    "kits-check": {
+      "what": "look at the exam kits page like a first-time customer",
+      "url": "https://kalpalabs.dpdns.org/kits/",
+      "hosts": ["kalpalabs.dpdns.org"],
+      "mode": "guide",
+      "max_seconds": 420,
+      "text": "You are a first-time customer. Does this page show any error? What is being offered and what does the main button say? Answer in two short lines."
+    }
+  }
+}

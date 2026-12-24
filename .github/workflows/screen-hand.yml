@@ -1,0 +1,63 @@
+# DRAFT, trial branch only (Akhil, 25 Dec 2026: "I want free fall to use brain and run the company").
+# The company brain would start this with one job id from 00-hq/screen-hand/jobs.json; Freefall (pinned, MIT) then looks at
+# our own page on a throwaway screen with a small model on the runner itself. No secrets, no sign-ins, read-only token.
+# Not on main and not on the brain's list: switching it on waits for Akhil's yes.
+name: Screen hand (draft)
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "Job id from 00-hq/screen-hand/jobs.json"
+        type: choice
+        options: [home-check, kits-check]
+        default: home-check
+  push:
+    branches: ["trial/freefall-2026-12-25"]
+    paths: ["00-hq/screen-hand/**", ".github/workflows/screen-hand.yml"]
+permissions: { contents: read }
+concurrency: { group: "screen-hand", cancel-in-progress: false }
+jobs:
+  hand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      JOB: ${{ inputs.job || 'home-check' }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Limits first
+        run: python3 00-hq/screen-hand/test_run_job.py
+      - name: Tools (pinned Freefall, a browser, a screen, a small local model)
+        run: |
+          set -euo pipefail
+          VER=$(python3 -c 'import json;print(json.load(open("00-hq/screen-hand/jobs.json"))["freefall"]["version"])')
+          SHA=$(python3 -c 'import json;print(json.load(open("00-hq/screen-hand/jobs.json"))["freefall"]["sha256"])')
+          MODEL=$(python3 -c 'import json;print(json.load(open("00-hq/screen-hand/jobs.json"))["model"].split(":",1)[1])')
+          mkdir -p "$RUNNER_TEMP/ff" && cd "$RUNNER_TEMP/ff"
+          curl -fsSL --retry 3 --max-time 180 -o freefall "https://github.com/walidboulanouar/freefall/releases/download/${VER}/Freefall-linux-x86_64.AppImage"
+          echo "${SHA}  freefall" | sha256sum -c - && chmod +x freefall && echo "$RUNNER_TEMP/ff" >> "$GITHUB_PATH"
+          sudo apt-get update -qq >/dev/null 2>&1
+          sudo apt-get install -y -qq libpipewire-0.3-0t64 xvfb dbus-x11 at-spi2-core x11-utils imagemagick >/dev/null 2>&1
+          npx --yes playwright@1.57.0 install chromium >/dev/null 2>&1 || npx --yes playwright install chromium >/dev/null 2>&1
+          echo "HAND_CHROME=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> "$GITHUB_ENV"
+          curl -fsSL --max-time 120 https://ollama.com/install.sh | sudo sh >/dev/null 2>&1
+          (ollama serve >/dev/null 2>&1 &); sleep 4; timeout 600 ollama pull "$MODEL" >/dev/null 2>&1; ollama list | head -3
+      - name: Do the one job
+        run: |
+          set -uo pipefail
+          export DISPLAY=:99; (Xvfb :99 -screen 0 1280x800x24 >/dev/null 2>&1 &); sleep 2
+          eval "$(dbus-launch --sh-syntax)"; (/usr/libexec/at-spi-bus-launcher --launch-immediately >/dev/null 2>&1 &); sleep 1
+          python3 00-hq/screen-hand/run_job.py "$JOB" --out "$RUNNER_TEMP/hand"; echo "exit $?"
+          python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));print(json.dumps(d,indent=1,ensure_ascii=False)[:3000])' "$RUNNER_TEMP/hand/result.json" | tee -a "$GITHUB_STEP_SUMMARY"
+          find "$RUNNER_TEMP/hand/runs" -type f 2>/dev/null | head -3 | while read -r f; do echo "--- action log $f"; cut -c1-220 "$f" | tail -20; done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: screen-hand
+          path: |
+            ${{ runner.temp }}/hand/result.json
+            ${{ runner.temp }}/hand/screen.png
+            ${{ runner.temp }}/hand/runs
+            ${{ runner.temp }}/hand/brain.log
+          if-no-files-found: ignore
+          retention-days: 7

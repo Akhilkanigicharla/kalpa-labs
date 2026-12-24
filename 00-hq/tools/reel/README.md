@@ -21,3 +21,14 @@ Out: `frames/`, `sheet_01.jpg…` (12 frames each, timestamped), `report.md` (ti
 `/home/claude/venv-reel/bin/python 00-hq/tools/reel/test_reel_frames.py` builds a 3-scene test video and checks frames, cuts, OCR, sheets, report and the link guard (14 checks).
 
 Limits: Whisper "small" is good for English and Hindi, weaker for Telugu; use `--model medium` for Telugu-heavy reels. Very fast cuts under 0.4 s are merged.
+
+## shorts.py — cut a vertical Short (A622)
+
+`reel_frames.py` reads a video (frames, OCR, transcript); the `yt-shorts` skill
+(`00-hq/vendor/youtube-agent/skills/yt-shorts`) picks a 20–55 s span that stands on its own.
+`shorts.py` makes the cut: it trims the span, crops a 16:9 frame to 1080×1920 (pads a portrait one),
+burns the transcript as captions, and lays an on-screen hook over the first 2.5 s — ffmpeg only, free.
+
+    python3 shorts.py in.mp4 --start 12 --end 42 --out short.mp4 --report frames/report.json --hook "Watch this"
+
+Picking the span and writing the new first line stay a human/LLM step (the yt-shorts gate: nothing here publishes).

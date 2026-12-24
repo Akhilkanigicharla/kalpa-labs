@@ -39,9 +39,13 @@ try {
 	const netFails = [];
 	cdp.on("Network.loadingFailed", (e) => netFails.push({ err: e.errorText, blocked: e.blockedReason, cors: e.corsErrorStatus }));
 	const probe = await pg.evaluate(async () => {
-		const u = "https://huggingface.co/onnx-community/granite-embedding-97m-multilingual-r2-ONNX/resolve/536a9f241cb3f02a9c5995a1e708c784bd274859/config.json";
-		try { const r = await fetch(u, { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" }); return { ok: r.ok, status: r.status, url: r.url }; }
-		catch (e) { return { error: String(e) }; }
+		const b = "https://huggingface.co/onnx-community/granite-embedding-97m-multilingual-r2-ONNX/resolve/536a9f241cb3f02a9c5995a1e708c784bd274859/";
+		const out = {};
+		for (const f of ["config.json", "tokenizer_config.json", "tokenizer.json", "onnx/model_int8.onnx"]) {
+			try { const r = await fetch(b + f, { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store", headers: { Range: "bytes=0-15" } }); out[f] = { status: r.status, host: new URL(r.url).host }; await r.arrayBuffer(); }
+			catch (e) { out[f] = { error: String(e) }; }
+		}
+		return out;
 	});
 	console.log("probe fetch:", JSON.stringify(probe), JSON.stringify(netFails));
 	timings.probe = { probe, netFails };

@@ -40,7 +40,8 @@ export async function downloadModel(progress: (done: number, total: number) => v
   for (const f of MODEL_FILES) {
     if (await cache.match(localUrl(f.path))) { done += f.size; progress(done, MODEL_BYTES); continue; }
     if (signal.aborted) throw new Error("cancelled");
-    const r = await fetcher(fileUrl(f.path), { purpose: "Download the meaning-search model once (no chats are sent)", signal, credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" });
+    const r = await fetcher(fileUrl(f.path), { purpose: "Download the meaning-search model once (no chats are sent)", signal, credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" })
+      .catch((e: Error) => { if (e.name === "AbortError") throw e; throw new Error(`${e.message} (${f.path})`); });
     if (!r.ok) throw new Error(`download-${r.status}`);
     const bytes = await readAll(r, f, (n) => { done += n; progress(done, MODEL_BYTES); }, signal);
     if ((await sha256(bytes)) !== f.sha256) throw new Error(`checksum-${f.path}`);

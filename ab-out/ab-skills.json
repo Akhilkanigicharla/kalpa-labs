@@ -1,0 +1,14 @@
+{
+  "task": "Write a launch caption, three sentences at most, for Map Story: a free tool that turns a trip's photos into an animated map of the journey. Audience: travellers worldwide. Tone: warm, human, professional; no hype, no emoji spam.",
+  "with_skills": {
+    "prompt_chars": 2083,
+    "model": "gemini-4-hydrogen",
+    "output": "Map Story turns your trip photos into an animated map of your journey. It is free to use and lets you trace your route without any editing skills. Upload your pictures to see your travels from start to finish and share the path with friends."
+  },
+  "without_skills": {
+    "prompt_chars": 1497,
+    "model": "gemini-4-hydrogen",
+    "output": "Map Story is a free tool that turns your trip photos into an animated map of your journey. Upload your photos, and it traces the route you took so you can revisit the places you visited and share the trip with friends. Try it with your favourite travel album today."
+  },
+  "craft_block_chars": 585
+}

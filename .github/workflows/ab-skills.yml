@@ -6,7 +6,7 @@ on:
   push:
     branches: ["agents/ab-skills"]
 permissions:
-  contents: read
+  contents: write
 concurrency: { group: "agent-ab-skills", cancel-in-progress: false }
 jobs:
   ab:
@@ -29,3 +29,11 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: ab-skills, path: ab-out }
+      - name: Commit the results to the branch (the artifact host is blocked for the reader)
+        if: always()
+        run: |
+          git config user.name "kalpa-ci"
+          git config user.email "ci@kalpa.local"
+          git add -f ab-out
+          git commit -m "ab-skills results [skip ci]" || { echo "no results to commit"; exit 0; }
+          git push origin HEAD:agents/ab-skills

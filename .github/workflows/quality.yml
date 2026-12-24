@@ -14,8 +14,9 @@ concurrency:
 jobs:
   changes:
     # 24 Dec 2026: Actions queued for over an hour because every pull-request push ran all 15 jobs (~142 PR runs a day, about
-    # 2,100 jobs). A world's own jobs now run on a pull request only when that pull request touches its folders (or this file
-    # or a root package file); pushes to main and manual runs still run everything. A skipped job counts as passed.
+    # 2,100 jobs). A world's own jobs now run on a pull request only when that pull request touches its folders; a change to
+    # shared files runs everything, and so do pushes to main and manual runs. hygiene (secret scans, workflow lint),
+    # engineering (security, legal pages, launch-exposure), design and slopcheck run on every pull request. Skipped = passed.
     runs-on: ubuntu-24.04
     timeout-minutes: 3
     permissions: { contents: read, pull-requests: read }
@@ -41,7 +42,11 @@ jobs:
           if [ -z "$PR" ]; then all=1; files=""; else
             files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename') || all=1
             n=$(printf '%s\n' "$files" | grep -c . || true)
-            { [ "${n:-0}" -ge 3000 ] || grep -qE '^(\.github/workflows/quality\.yml|package(-lock)?\.json)$' <<< "$files"; } && all=1
+            # shared files run everything: anything outside the product and HQ-only folders below, the design system,
+            # tools, standards, vendored code, workflows, and any file at the repo root (package.json, CLAUDE.md, ...)
+            shared='^(\.github/|\.claude/|00-hq/(design|tools|standards|vendor|lib)/|[^/]+$)'
+            products='^(0[1-9]-[^/]+/|00-hq/)'
+            { [ "${n:-0}" -ge 3000 ] || grep -qE "$shared" <<< "$files" || grep -vqE "$products" <<< "$files"; } && all=1
           fi
           want() { k=$1; shift; hit=false
             if [ -n "${all:-}" ]; then hit=true; else for p in "$@"; do grep -q "^$p" <<< "$files" && hit=true; done; fi
@@ -114,6 +119,8 @@ jobs:
       - name: Launch-exposure 20 (Akhil's reel, 19 Dec 2026; legal pages, consent, dark patterns, alt text, address, licences)
         shell: bash
         run: python3 00-hq/tools/launch20.py --md | tee -a "$GITHUB_STEP_SUMMARY" && python3 00-hq/tools/test_launch20.py
+      - name: Legal pages (terms, refunds, shipping) - on every pull request, whatever it touches (moved here 24 Dec 2026)
+        run: python3 00-hq/site/tests/test_legal_pages.py
       - name: Security headers of every site (A266; reads the Deals pages built above)
         run: python3 00-hq/site/test_headers.py
       - name: Home, 404 and privacy static checks (17 Dec 2026 site audit; incl. the app.js?v= cache-bust, no browser needed)
@@ -266,7 +273,6 @@ jobs:
       - run: python 00-hq/site/tests/test_tap_sweep.py /terms.html /refunds.html /shipping.html
       - run: python 00-hq/site/tests/test_tap_sweep.py /kits/tg-tet-2027/ /kits/tg-tet-2027/te/ /guides/restore-closed-chrome-tabs/   # SEO pages, 23 Dec 2026
       - run: python 00-hq/site/tests/test_seo.py
-      - run: python 00-hq/site/tests/test_legal_pages.py
       - run: python 00-hq/site/tests/test_assets.py   # app.js?v= cache-bust matches app.js (17 Dec audit: it was stale)
       - run: python 00-hq/site/tests/test_form_ux.py
       - run: python 00-hq/site/tests/test_chat_button.py

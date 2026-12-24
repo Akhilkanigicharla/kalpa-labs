@@ -54,7 +54,7 @@ def test_sizer_defaults_off_and_is_bounded():
 
 def test_lot_scaled_once_per_trade():
     assert "m_szSide = side; return CForecastGate::Pass" in MIX
-    assert "risk_usd *= m_fcMult * CSizeBrain::Mult(m_s[i].name, m_szSide, dist); m_fcMult = 1.0; m_szSide = 0;" in MIX
+    assert "risk_usd *= m_fcMult; m_fcMult = 1.0; risk_usd *= CSizeBrain::Mult(m_s[i].name, m_szSide, dist); m_szSide = 0;" in MIX
 
 
 def test_preset_is_v23_plus_the_sizer_switch():

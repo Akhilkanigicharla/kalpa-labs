@@ -1054,7 +1054,7 @@ private:
       double eq = AccountInfoDouble(ACCOUNT_EQUITY);
       double mult = !inp_MixStreakSizing ? 1.0 : ((m_s[i].last_r > 0.05) ? 1.5 : ((m_s[i].last_r < -0.05) ? 0.75 : 1.0));
       risk_usd = eq * inp_MixRiskPct / 100.0 * m_s[i].weight * mult * StageRiskMult() * CushionMult();   // A335 + A336 weight, A421 cushion
-      risk_usd *= m_fcMult * CSizeBrain::Mult(m_s[i].name, m_szSide, dist); m_fcMult = 1.0; m_szSide = 0;   // A562 desk rule half size; A580 ML lot sizer; used once
+      risk_usd *= m_fcMult; m_fcMult = 1.0; risk_usd *= CSizeBrain::Mult(m_s[i].name, m_szSide, dist); m_szSide = 0;   // A562, A580
       if(risk_usd <= 0) return 0.0;
       double target = risk_usd;
       double vpp = ValuePerPriceLot();

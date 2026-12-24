@@ -1773,24 +1773,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "R-b3-tip-20261223",
-  "updated": "2026-12-24T22:00:52Z",
-  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-24T22:43:54Z",
+  "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 3,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX: L18 finding is wrong; content makes no outcome claim, so no disclaimer needed.",
-  "draft_prev": "Scope: 00-hq/knowledge/R-b3-tip-20261223.md · Daily study tip post for exam-kit students (English + Telugu)\nFindings (max 10, P0 first):\n1. P1 · L18 · MISSING: outcome disclaimer · Rule: Edtech content with outcome claims requires an outcome disclaimer · Fix: Add disclaimer: \"Study tips aid retention; exam outcomes depend on individual effort.\"\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - marketing material review",
-  "best_rank": 9,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/L-R-b3-tip-20261223.md"
  },
  {
   "id": "R-legal-claims-lifeboat-20261225",
@@ -1808,7 +1805,9 @@
   "recurring": "claims-lifeboat",
   "playbook": "claims-checker",
   "kind": "legal",
-  "context_chars": 16000
+  "context_chars": 16000,
+  "updated": "2026-12-24T22:47:27Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-M-b8-pinveil-launch-pack-r3",

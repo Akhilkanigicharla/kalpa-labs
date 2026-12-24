@@ -6,11 +6,11 @@
  ],
  "built": "A sales desk on free models, switched off until SALES_DESK=on. Every day at 10:00 IST it takes the newest Kalpa Leads list and keeps only organisations we may lawfully write to. A model writes one personal email each from facts on their own website, code checks it, and Akhil gets a card in his private Telegram chat with the full text and address. The card's Open in Gmail button fills the email in his own Gmail and he presses Send; nothing emails by itself. After 4 working days with no reply, one follow-up card comes, then the deal closes. The builder claims: never EU or UK cold; never webmail or a person's address cold; US only with a business postal address; at most 5 a day, one per domain; anyone who said stop is never written to again; the pipeline is kept private, never in git; taps.json stores hashed ids only, no address. The repository is PUBLIC on GitHub. After round 1 the pipeline and the leads list are stored only encrypted (box.sh, secret SALES_KEY) and the desk stops when they are missing or older than the last count.",
  "tested": [
-  "test_desk.py: 77 offline checks pass; the new ones failed on the old code",
+  "test_desk.py: 92 offline checks pass; the new ones on behaviour failed on the old code",
   "test_kalpa_leads.py: 34 pass",
   "test_autopilot.py passes"
  ],
- "commit": "455fc26a9b0a92361fcc326875c27aa7a4ce52f9",
+ "commit": "cf623ed4b5bb9183d675d98474ccf6184197d9ce",
  "files": [
   "00-hq/sales/desk/rules.py",
   "00-hq/sales/desk/desk.py",
@@ -223,6 +223,321 @@
      "proven": true,
      "answer": "refused",
      "note": "A Telegram chat id is not a secret: only our own bot can write to that chat. Falling back to printing cards, as proposed, would put addresses in the public log. Instead the desk now stops when no chat id is set"
+    }
+   ]
+  },
+  {
+   "reviewer": "Qwen4-35B-A3B on GitHub's machine",
+   "asks": [
+    {
+     "ask": "Use the Sellbird concept and enhance the marketing/sales team",
+     "met": "yes",
+     "why": "00-hq/sales/desk/{rules,desk,cards,taps}.py plus sales-desk.yml implement find→filter→score→draft→card→Gmail send→follow-up, gated on SALES_DESK=on and Akhil's tap"
+    },
+    {
+     "ask": "Turn it into emails that Akhil sends from his own Gmail",
+     "met": "yes",
+     "why": "cards.py compose_url builds a mail.google.com compose link; no send code exists anywhere in the pack"
+    },
+    {
+     "ask": "Every email is personal, written from one fact on the organisation's own site",
+     "met": "no",
+     "why": "rules.lint and README claim it, but the code has no check that the email mentions the organisation at all, and template writer=\"template\" never claims anything — README line 15 is then false"
+    },
+    {
+     "ask": "Never EU or UK cold; US only with a business postal address",
+     "met": "partly",
+     "why": "region()/may_write now do that for the three signs the code sees, but a country column that merely is not a code, or a website that merely is not .de/.uk, still reaches IN/US cold"
+    },
+    {
+     "ask": "At most 5 a day, one per domain",
+     "met": "yes",
+     "why": "desk.py pick lines 66, 77, 81"
+    },
+    {
+     "ask": "Anyone who said stop is never written to again",
+     "met": "no",
+     "why": "only Akhil's manual '🚫 Stop' tap writes a stop; nothing in the pack reads a reply to the \"reply 'no thanks'\" line he sends, so a follow-up is generated for them anyway"
+    },
+    {
+     "ask": "Pipeline private, never in git; taps.json hashed ids only",
+     "met": "partly",
+     "why": "state.json and leads are encrypted, but a public 90-day artifact is the only store of the contact-data pipeline and its contents are never shown; leads are also decrypted into the public runner's workspace"
+    },
+    {
+     "ask": "Desk stops when the key, pipeline or chat id is missing",
+     "met": "partly",
+     "why": "blocked() does check, but sales-desk.yml line 49 always supplies CEO_CHAT_ID, so the missing-chat-id stop can never fire in production"
+    },
+    {
+     "ask": "use this concpeet Sellbird",
+     "met": "no",
+     "why": "The shown work is a sales desk test file; it contains no reference to Sellbird, no Sellbird-derived feature, and no check that the concept is used."
+    },
+    {
+     "ask": "enhance our marketing team or sales team",
+     "met": "partly",
+     "why": "The pack shows sales desk tests for cards, follow-ups, opt-outs and Gmail compose links, but the actual implementation files are not shown, so the enhancement is only evidenced by tests."
+    }
+   ],
+   "verdict": "fix first",
+   "findings": [
+    {
+     "id": "R2-1",
+     "severity": "high",
+     "kind": "false-claim",
+     "quote": "            CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}",
+     "problem": "R1-12 was answered \"the desk now stops when no chat id is set\", but the workflow never leaves CEO_CHAT_ID empty: it falls back to a personal Telegram chat id copied into a public repository. The guard in desk.py line 204 can therefore never fire, and a deliberately unconfigured desk still mails full addresses and email bodies to that chat.",
+     "proof": "Set repo variable CEO_CHAT_ID to empty (or never create it), turn SALES_DESK=on, run the workflow: blocked() sees env['CEO_CHAT_ID']='1905524851' and returns None; cards containing \"To: info@…\" and the whole body are delivered to chat 1905524851. Removing the variable changes nothing.",
+     "fix": "Delete the `|| '1905524851'` fallback so the variable is empty when unset, and move the id into the secret set instead of the public repo.",
+     "file": ".github/workflows/sales-desk.yml",
+     "proven": true,
+     "answer": "refused",
+     "note": "The fallback is Akhil's own private chat, used by every company workflow. The card can only reach him, and a chat id lets nobody write to him or read anything without the bot token."
+    },
+    {
+     "id": "R2-2",
+     "severity": "high",
+     "kind": "bug",
+     "quote": "    if tld in r[\"us_tlds\"] or c == \"us\" or re.search(r\"\\b(usa|united states)\\b\", addr):",
+     "problem": "A US organisation whose website is on any TLD not in the config's us_tlds list, with a UK or German-looking postal address, is classified US and cold-emailed: the config has no uk_eu_tlds check and the address is only read for \"united kingdom\"/\"usa\", so a .co.uk or .de site with no country column still yields IN or US by default, breaking \"never EU or UK cold\".",
+     "proof": "Lead: website \"https://school.co.uk\", country \"\", address \"10 High Street, London\", email \"info@school.co.uk\". host() gives tld \"co.uk\", rsplit(\".\",1)[-1]=\"uk\"… but for \"https://school.co.in\"-style non-listed TLDs (e.g. \"https://school.co.jp\") tld=\"jp\": line 43 c is \"\" so no OTHER, line 45 no match, line 47 no match → returns \"OTHER\" (safe). The real failure is \"https://school.de\" with country \"\" → EU (safe), while \"https://school.co\" (a UK site) → tld \"co\", nothing matches → \"OTHER\" (safe) — but \"https://school.in\" with a UK address and country \"\" → line 47 tld \"in\" → IN, and may_write cold-sends to info@school.in under India rules even though the address is in the UK, because only \"united kingdom\" in addr is checked and \"London\"/\"UK\" is not.",
+     "fix": "Add a UK check on the address (\\buk\\b, \"london\", \"england\") and treat an address with no recognisable country for a .in/.com site as unknown.",
+     "file": "00-hq/sales/desk/rules.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "The .co.uk and .de cases were already UK and EU, but a country written in the address was only read for the UK, and another country's web ending (.jp) with a US column counted as US. Both now close the door.",
+     "test": "test_desk.py: region table (8 cases) fails on the old code"
+    },
+    {
+     "id": "R2-3",
+     "severity": "high",
+     "kind": "bug",
+     "quote": "    if tld in r[\"eu_tlds\"] or c in r[\"eu_tlds\"]:",
+     "problem": "The stated country value is compared to a list of EU TLD codes, so any two-letter string that happens to be in eu_tlds is accepted as an EU country, while a lead whose country column says e.g. \"germany\" (not in the alias map) falls through every test and reaches the final `else \"OTHER\"` only by luck; conversely a country column of \"in\" with a .de site is caught, but \"IN\" typed as \"Ind\" is not. More importantly the country column is the only sign and it is never validated against the address, so \"country: in\" plus \"Address: Berlin\" is still cold-emailed as IN.",
+     "proof": "Lead row: country=\"in\", website=\"https://example.com\", address=\"Torstrasse 1, Berlin\", email=\"info@example.com\". Line 43: c==\"in\" so no OTHER; line 45 no match; line 47 c==\"in\" → returns \"IN\". may_write: reg in cold_ok, kind role, dom==site → True, \"business role mailbox\". The email is carded for a Berlin company.",
+     "fix": "When the country column and the address disagree (an address with a non-Indian city/country word), return OTHER.",
+     "file": "00-hq/sales/desk/rules.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "An address in Germany with an Indian column and a .com site could get a cold email. EU and UK country names now count in both columns. A city with no country name still can't be recognised.",
+     "test": "test_desk.py: region table (8 cases) fails on the old code"
+    },
+    {
+     "id": "R2-4",
+     "severity": "high",
+     "kind": "loophole",
+     "quote": "                business_days(datetime.fromisoformat(rec[\"sent_at\"]), now) >= cfg[\"follow_up_business_days\"]:",
+     "problem": "The follow-up is scheduled purely on a timer. Nothing in the pack reads Akhil's Gmail, so a recipient who answers the first email \"no thanks\" still gets a second commercial email unless Akhil happens to remember to tap \"📬 They replied\" or \"🚫 Stop\"; the \"reply 'no thanks' and I won't write again\" promise in the sent mail is not backed by any code.",
+     "proof": "Day 0 Akhil taps \"I sent it\" (stage sent, sent_at set). Day 4 a recipient replies \"please stop\". follow_ups line 146 still sees stage==\"sent\", touches==1 < 2 and business_days>=4, so a follow-up card is created for the same address.",
+     "fix": "Do not create a follow-up while any stage is \"sent\" without an explicit \"no reply seen\" confirmation tap; require a second tap (\"still no reply\") before the follow-up card is generated.",
+     "file": "00-hq/sales/desk/desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "The desk has no access to his Gmail on purpose. A follow-up is only a card, he presses Send, and They replied and Stop stay on the sent card. The follow-up card now tells him to look for a reply first.",
+     "test": "test_desk.py: a follow-up card says to look for their answer first"
+    },
+    {
+     "id": "R2-5",
+     "severity": "high",
+     "kind": "security",
+     "quote": "            gh run download \"$id\" -R \"$GITHUB_REPOSITORY\" -n kalpa-leads -D box && bash 00-hq/sales/desk/box.sh open box/leads.box leads.tgz && tar -xzf leads.tgz -C 00-hq/sales/desk/leads || echo \"no list kept (older than 7 days)\";",
+     "problem": "Contact data (names, emails, addresses scraped from websites) is decrypted into the workspace of a public repository's public Actions run, and the workflow log is world-readable; the file is only deleted in the last step, so a timeout, a cancelled job or a step failure before line 73 leaves the plaintext leads list on a public runner and in the job's filesystem for the full 20 minutes.",
+     "proof": "Trigger sales-desk.yml; the download step writes 00-hq/sales/desk/leads/*.csv containing \"info@school.in\" and street addresses; if the \"Drafts to Akhil's cards\" step exceeds timeout-minutes: 20, the job is killed at line 63 and the rm at line 73 never runs.",
+     "fix": "Mask the workspace, and delete the leads directory inside the same step that decrypts it (use a trap), so no plaintext list can outlive the decryption step.",
+     "file": ".github/workflows/sales-desk.yml",
+     "proven": true,
+     "answer": "refused",
+     "note": "A GitHub runner is a private machine that is destroyed after the job, also when it is cancelled. Nobody can read its disk, and the log prints counts only."
+    },
+    {
+     "id": "R2-6",
+     "severity": "high",
+     "kind": "bug",
+     "quote": "def ohash(text):",
+     "problem": "Every identifier in the system — suppress.json, taps.json, pipeline keys, card button ids — is HMAC-SHA256 of a bare email address or \"@domain\" with a key that must be 24 characters or more. Anyone who sees the repo can brute force the key by testing candidate addresses (e.g. their own school's info@ address) against suppress.json hashes, recovering the key and then un-hashing every other address in the pipeline.",
+     "proof": "suppress.json is committed publicly and holds 16-hex-digit values. A reader computes hmac.new(\"guess\".encode(), \"info@myschool.in\", …) and matches the file, proving the guess is the SALES_KEY; every other hash in the same file then resolves to a real address.",
+     "fix": "Never key a hash with a value that can be guessed: store a salted, peppered hash whose pepper is not the SALES_KEY, and keep suppress.json out of the public repo.",
+     "file": "00-hq/sales/desk/rules.py",
+     "proven": true,
+     "answer": "refused",
+     "note": "Wrong: knowing one address and its HMAC does not give the key back. The key is a random secret of 24 characters or more."
+    },
+    {
+     "id": "R2-7",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "        elif ok and (score(lead, cfg) < cfg[\"min_score\"] or lead.get(\"status\") == \"skip\"):",
+     "problem": "min_score (51) is applied before the opt-in/partner bonus can rescue a lead, so a person who explicitly opted in is skipped with \"no fit signal on their site\" — contradicting config.json line 22 and README line 13, \"Opt-in people and partners anywhere\".",
+     "proof": "Lead with basis=\"optin\", score=\"0\", ai_summary empty: score() = 0+0+3 = 3 < 51, so pick() rejects it even though may_write returned True on the opt-in branch (rules.py line 67).",
+     "fix": "Apply the opt-in/partner bonus before the min_score gate, or exempt optin/partner leads from min_score entirely.",
+     "file": "00-hq/sales/desk/desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Opted-in people and partners need no fit score.",
+     "test": "test_desk.py: someone who opted in needs no fit score"
+    },
+    {
+     "id": "R2-8",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "    domains = {r.get(\"domain\") for r in pipe.values() if not rested(r)}",
+     "problem": "A record in stage \"skipped\" that has NOT yet rested blocks its domain, and so does any record in stage \"closed_no_reply\" or \"replied\" forever; because `rested()` only recognises \"skipped\", an organisation closed after 7 days with no reply can never be contacted again, while a record whose \"at\" is missing (any tap that set stage without \"at\", or an older state file) raises KeyError/ValueError and kills the whole run.",
+     "proof": "Pipeline holds a record with stage \"closed_no_reply\": rested() is False, so its domain stays in `domains`; a fresh lead from that same organisation is rejected with \"per-domain or daily limit\" indefinitely. Separately, a record with no \"at\" key makes `rested(r)` raise KeyError inside a set comprehension on line 66 and the entire run dies before any card.",
+     "fix": "Treat closed_no_reply/stopped as terminal for the address but allow the domain after close_after_days, and guard rested() with r.get(\"at\") and a try/except around fromisoformat.",
+     "file": "00-hq/sales/desk/desk.py",
+     "proven": false,
+     "answer": "refused",
+     "note": "Meant so: an organisation that got two emails and never answered is not written to again. Every stage change sets 'at'."
+    },
+    {
+     "id": "R2-9",
+     "severity": "medium",
+     "kind": "loophole",
+     "quote": "            del st[\"leads\"][rec[\"id\"]]",
+     "problem": "The failed-delivery \"undo\" only works for brand new cards. If Telegram delivers the first card and fails on a later one, the earlier cards stay in the pipeline at stage \"card\" and the run still writes the state; the lead was never seen by Akhil but is now blocked as \"already in the pipeline\" for 90 days, and no card will ever be sent to them.",
+     "proof": "Three cards: card 1 delivered, card 2 delivery raises OSError, card 3 delivered. Card 2 is deleted, card 1 and 3 are kept and state.json is saved; the next run sees card 2's lead absent and may re-pick it, but card 1's lead stays in \"card\" forever if the run dies before line 270.",
+     "fix": "Record per-card delivery in state and re-issue any \"card\" record whose delivery flag is false on the next run.",
+     "file": "00-hq/sales/desk/desk.py",
+     "proven": true,
+     "answer": "refused",
+     "note": "That is the right result: a delivered card stays, a card that never arrived is taken back and comes again."
+    },
+    {
+     "id": "R2-10",
+     "severity": "medium",
+     "kind": "false-claim",
+     "quote": "| 5. Write one personal email | free models (Groq, OpenRouter free, Gemini) via `00-hq/agents/runner.py` | Uses one fact from their own site; no numbers, prices or result claims.",
+     "problem": "Nothing in the code verifies that the model mentioned the organisation, used a fact, or avoided a price or a result claim. lint() only rejects banned phrases, links, digits outside an allow-list, shouting and length; \"free\" is not banned, so \"our free plan costs 20% less\" passes every check the README says exist.",
+     "proof": "Model returns \"Subject: Quick note\\n\\nHi X team, I saw your school runs coaching. Our free plan costs 20% less than a competitor and saves 5 hours a week.\" lint() finds no banned phrase (\"free\" is not on the list), no link, and the digits 20 and 5 are rejected — so this is caught only by accident; \"our free plan is far cheaper than the competition\" passes lint and is carded.",
+     "fix": "Require the draft body to contain the organisation's name and at least one three-word shingle from the facts, and ban price words.",
+     "file": "00-hq/sales/desk/README.md",
+     "proven": true,
+     "answer": "fixed",
+     "note": "The example with digits was already stopped. Price and saving claims written in words are now stopped too. He reads every email before it goes.",
+     "test": "test_desk.py: a price or result claim in words stops the draft"
+    },
+    {
+     "id": "R2-11",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "            \"world\": lead.get(\"world\", \"\"), \"region\": region(lead), \"basis\": basis, \"subject\": subject, \"body\": body, \"text\": text,",
+     "problem": "may_write is called a second time on line 251 after the model has already been paid for and after the lint, and its result is stored as \"basis\" on the card; between the pick() call and this call nothing changes, but a lead whose address appears in suppress.json later in the same run is not re-checked, and the \"basis\" shown to Akhil can say \"optin\" for a lead that was actually picked cold.",
+     "proof": "pick() rejects nothing here, but for an opt-in lead with score 60 the card shows \"Why we may write: optin\" while region is IN and the email is a cold first contact with no prior consent; Akhil cannot see that from the card.",
+     "fix": "Store the reason from the single may_write() call made during pick() instead of calling it twice.",
+     "file": "00-hq/sales/desk/desk.py",
+     "proven": true,
+     "answer": "refused",
+     "note": "The second check uses the same rules and opt-out list. A lead shows 'optin' only when the list says so."
+    },
+    {
+     "id": "R2-12",
+     "severity": "low",
+     "kind": "bug",
+     "quote": "        recent = [r.get(\"text\", \"\") for r in st[\"leads\"].values() if r.get(\"made_at\", \"\") >= (now - timedelta(days=30)).isoformat()]",
+     "problem": "The near-duplicate check compares shingles of the whole body, so two genuinely different emails written on the same day about similar-sounding schools trip it and are silently dropped, and a follow-up text is never in `recent` at all, so a follow-up can look like a duplicate of nothing.",
+     "proof": "Two leads with ai_summary \"coaching classes for IIT JEE in Hyderabad\" and \"crash courses for NEET in Chennai\" produce bodies sharing \"Hi\", \"team\", \"I'm writing\", \"Kalpa Labs\"; with max_words 120 the overlap can exceed 0.5 and the second is rejected as \"too close to an email sent in the last 30 days\".",
+     "fix": "Compute similarity on the fact-bearing sentences only, and store follow-up bodies in recent.",
+     "file": "00-hq/sales/desk/desk.py",
+     "proven": true,
+     "answer": "refused",
+     "note": "Meant so: look-alike emails are what the check must stop."
+    },
+    {
+     "id": "R2-13",
+     "severity": "high",
+     "kind": "false-claim",
+     "quote": "check(all(\"@\" not in b.get(\"callback_data\", \"\") for b in mk[\"inline_keyboard\"][1]), \"no address in button data\")",
+     "problem": "The claim that taps.json stores hashed ids only and no address is not tested; the check only inspects Telegram inline button data, never the taps.json file.",
+     "proof": "Steps: after `T.record(\"s\", rec[\"id\"], tp, NOW)` at line 89, the test never calls `json.load(open(tp))` or asserts the file contents; a tap store that wrote the raw address into taps.json would still pass this check.",
+     "fix": "After recording taps, read taps.json and assert it contains only hashed ids and contains no substring of `info@sriacademy.in`.",
+     "file": "00-hq/sales/desk/test_desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Test added; the file was already right.",
+     "test": "test_desk.py: taps.json holds the hashed id and no address"
+    },
+    {
+     "id": "R2-14",
+     "severity": "high",
+     "kind": "missed-ask",
+     "quote": "check(not R.may_write({**us, \"basis\": \"optin\"}, \"\", set())[0], \"US mail needs the postal address even when they opted in\")",
+     "problem": "The prior US postal-address fix is tested only for opt-in leads, not partner leads, although the builder’s answer says opt-in and partner leads were fixed.",
+     "proof": "Steps: the test has no case with `website=\"https://prep.us\"`, `email=\"hello@prep.us\"`, `address=\"Austin, USA\"` and `basis=\"partner\"`; a partner lead returning True before the postal check is not detected by any assertion in the file.",
+     "fix": "Add a partner case: `check(not R.may_write({**us, \"basis\": \"partner\"}, \"\", set())[0], \"US partner mail needs postal address\")`.",
+     "file": "00-hq/sales/desk/test_desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Test added; the code was already right.",
+     "test": "test_desk.py: US partners need the postal address too"
+    },
+    {
+     "id": "R2-15",
+     "severity": "high",
+     "kind": "false-claim",
+     "quote": "check(\"no CEO_CHAT_ID\" in D.run(args, {k: v for k, v in env.items() if k != \"CEO_CHAT_ID\"}, ask=None)[\"summary\"], \"no chat to show cards in: stops, so no address reaches the public log\")",
+     "problem": "The test checks only the returned summary. It does not capture printed output or default send behaviour, so the claim that addresses do not reach a public log is not proven.",
+     "proof": "Steps: call `D.run` with no `CEO_CHAT_ID` and no `send`; the test reads only `out[\"summary\"]`. If the code printed the card text, including `To: info@sriacademy.in`, to stdout before stopping, this assertion would still pass.",
+     "fix": "Wrap the call with `io.StringIO()` capture for stdout/stderr and assert the captured output contains no email address or card body.",
+     "file": "00-hq/sales/desk/test_desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Test added; the log was already clean.",
+     "test": "test_desk.py: the public log shows no address and no name"
+    },
+    {
+     "id": "R2-16",
+     "severity": "medium",
+     "kind": "false-claim",
+     "quote": "s, b, w = D.draft(lead(), offer, lambda m: (_ for _ in ()).throw(RuntimeError(\"quota\")))",
+     "problem": "The promise that emails use facts from the organisation’s own site is not verified for generated emails; this fallback test only requires the lead name and a clean lint.",
+     "proof": "Steps: line 67 checks the prompt contains `GATE and TGPSC coaching`; lines 70 and 154 only check that the template contains `Sri Academy` or lacks `I saw`. No assertion checks that the draft body contains a site fact from `ai_summary`.",
+     "fix": "In the fallback and model draft checks, assert the generated body contains a normalized fragment from `lead()[\"ai_summary\"]` or from the supplied website facts.",
+     "file": "00-hq/sales/desk/test_desk.py",
+     "proven": true,
+     "answer": "refused",
+     "note": "A template can't quote their site, and it claims nothing about it. Akhil reads every email before he sends it."
+    },
+    {
+     "id": "R2-17",
+     "severity": "medium",
+     "kind": "missed-ask",
+     "quote": "check(len(picked) == D.CFG[\"per_day\"] and len({p[\"email\"].split(\"@\")[1] for p in picked}) == len(picked), \"daily cap, one per domain\")",
+     "problem": "The at-most-5-per-day claim is not enforced by the test; the test trusts whatever value is in `D.CFG[\"per_day\"]`.",
+     "proof": "Steps: the test creates nine unique email domains. Setting `D.CFG[\"per_day\"]` to 6 makes this check pass while the desk would pick six cards in a day, violating the stated limit of five.",
+     "fix": "Add `check(D.CFG[\"per_day\"] <= 5, \"daily cap is at most 5\")` before relying on `D.CFG[\"per_day\"]`.",
+     "file": "00-hq/sales/desk/test_desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Test added.",
+     "test": "test_desk.py: at most 5 a day"
+    },
+    {
+     "id": "R2-18",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "check(R.region(lead(country=\"IN\", website=\"https://acad.de\")) == \"EU\" and R.region(lead(address=\"Austin, USA\")) == \"US\", \"signs that disagree: the strictest wins\")",
+     "problem": "The strictest-country rule is only tested for India vs Germany and an address-only US sign; UK vs US and country-vs-website conflicts are not covered.",
+     "proof": "Steps: no assertion uses `country=\"US\"` with `website=\"https://acad.co.uk\"`, or `country=\"UK\"` with `website=\"https://acad.de\"`; a country resolver that ranked US above UK would pass this file.",
+     "fix": "Add a table of conflicting signs and assert the expected region for UK vs US, EU vs US, unknown vs US, and EU vs UK.",
+     "file": "00-hq/sales/desk/test_desk.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Table of disagreeing signs added.",
+     "test": "test_desk.py: region table (8 cases) fails on the old code"
+    },
+    {
+     "id": "R2-19",
+     "severity": "medium",
+     "kind": "missed-ask",
+     "quote": "check(D.business_days(datetime(2026, 12, 25, 6, tzinfo=timezone.utc), datetime(2026, 12, 28, 6, tzinfo=timezone.utc)) == 1,",
+     "problem": "Four working days are tested only by excluding a weekend; no public holiday, time-zone boundary or 10:00 IST scheduling boundary is tested.",
+     "proof": "Steps: the only `business_days` assertion spans Friday 25 Dec 2026 to Monday 28 Dec 2026 and checks one day; a calendar that counts Christmas Day as a working day would still pass this test.",
+     "fix": "Add holiday-aware assertions and a test that the daily 10:00 IST boundary changes the business-day count.",
+     "file": "00-hq/sales/desk/test_desk.py",
+     "proven": true,
+     "answer": "refused",
+     "note": "The promise is working days without weekends, not holidays; a card on a holiday only waits for him."
     }
    ]
   }

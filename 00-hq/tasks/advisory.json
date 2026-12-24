@@ -622,7 +622,7 @@
   "owner": "Ganit",
   "title": "Unit economics and break-even per product (Thursday)",
   "details": "Follow your SOP. Payment fees from the go-to-market file; money received from received.csv; write every step as a × b = c.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "03-kits/docs/go-to-market-2026-12-04.md",
    "00-hq/revenue/received.csv",
@@ -633,18 +633,18 @@
   "playbook": "unit-economics",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-24T02:25:31Z",
-  "model": "@cf/zai-org/glm-4.7-flash",
+  "updated": "2026-12-24T02:54:44Z",
+  "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
   "lint_last": [
-   "add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'",
-   "maths: \" 970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4"
+   "maths: \" 970 − 70.092 = 2\" is wrong; 970 − 70.092 = 899.91",
+   "maths: \"970 × 2% = 59.40\" is wrong; 2% of 970 = 19.4",
+   "maths: \" 970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4",
+   "maths: \" 970 x 2% = 59.40\" is wrong; 2% of 970 = 19.4",
+   "maths: \"970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- maths: \" 970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4",
-  "draft_prev": "**Per product**\n\n| Product | Price (₹) | Primary channel fee* | Net per sale (₹) |\n|---|---|---|---|\n| Exam‑kit – single | 199 | Razorpay 2 % + GST (effective 2.36 %) | 194.30 |\n| Exam‑kit – bundle (6 kits) | 499 | Razorpay 2 % + GST (effective 2.36 %) | 487.22 |\n| Exam‑kit – institute (30 copies) | 2 970 | Razorpay 2 % + GST (effective 2.36 %) | 2 899.91 (≈ 96.66 per copy) |\n\n\\*Fee taken from **03‑kits/docs/go-to-market-2026-12-04.md** – “Standard domestic **2 % + GST** (2.36 % effective)”.\n\n**Monthly costs**\n\n| Cost item | Amount (₹) | Source / note |\n|---|---|---|\n| Domain & hosting | UNVERIFIED | No cost file found |\n| Paid tools (e.g., design, analytics) | UNVERIFIED | No cost file found |\n| Payment‑gateway KYC fee (Razorpay) | UNVERIFIED (₹199 + GST) | Mentioned in go‑to‑market file as “one‑time ₹199 KYC fee (PLAN.md) – unverified today” |\n| Other overhead (staff, office) | UNVERIFIED | Not in provided repo |\n\n**Maths**\n\n*Single kit*  \n- 199 × 2 % = 3.98 → fee‑base  \n- 3.98 × 18 % = 0.7164 → GST on fee  \n- 3.98 + 0.7164 = 4.6964 → total fee  \n- 199 − 4.6964 = **194.30** (net)\n\n*Bundle*  \n- 499 × 2 % = 9.98  \n- 9.98 × 18 % = 1.7964  \n- 9.98 + 1.7964 = 11.7764  \n- 499 − 11.7764 = **487.22** (net)\n\n*Institute (30 copies)*  \n- 2 970 × 2 % = 59.40  \n- 59.40 × 18 % = 10.692  \n- 59.40 + 10.692 = 70.092  \n- 2 970 − 70.092 = **2 899.91** (net)  \n- 2 899.91 ÷ 30 = **96.66** (net per copy)\n\n**Break‑even (sales / month)**  \n\n*Formula: monthly cost ÷ net per sale*  \n\n- Single‑kit break‑even = (monthly cost) ÷ 194.30  \n- Bundle break‑even = (monthly cost) ÷ 487.22  \n- Institute‑copy break‑even = (monthly cost) ÷ 96.66  \n\nBecause **monthly cost** is UNVERIFIED (zero-spend claim in file, but no actual bank records), the exact break‑even numbers cannot be computed.\n\n**Money received so far**\n\n- Sum of `00‑hq/revenue/received.csv` = **UNVERIFIED** (file not examined).\n\n**Verdict**\n\n**INSUFFICIENT DATA –** actual revenue and verified monthly costs are not available in the supplied files, so a reliable break‑even analysis cannot be completed.\n\n**Missing data**\n\n- Detailed monthly cost breakdown (domain, hosting, paid tools, any KYC fee).  \n- Verified total revenue to date from `received.csv`.\n\n**Sources**\n\n- `03-kits/docs/go-to-market-2026-12-04.md` (payment‑gateway fee details).  \n- `00-hq/revenue/received.csv` (revenue records – not inspected).",
-  "best_rank": -2,
-  "last_error": "no model answered"
+  "tries": 3,
+  "vigil_notes": "FIX:\n- maths: \" 970 − 70.092 = 2\" is wrong; 970 − 70.092 = 899.91\n- maths: \"970 × 2% = 59.40\" is wrong; 2% of 970 = 19.4\n- maths: \" 970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4\n- maths: \" 970 x 2% = 59.40\" is wrong; 2% of 970 = 19.4\n- maths: \"970 × 2 % = 59.40\" is wrong; 2% of 970 = 19.4"
  },
  {
   "id": "D-C87",
@@ -694,7 +694,7 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "C85",
-  "updated": "2026-12-23T22:54:51Z",
+  "updated": "2026-12-24T02:57:31Z",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "facts_check",
   "lint_last": [
@@ -704,6 +704,7 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- add 'Sources:' with the repo files (in `backticks`) your numbers came from",
   "draft_prev": "**Question:**  \nCan we proceed with C85 – read the Telugu lines on the kit pages and send fixes – now that the Razorpay payment page (K‑01), Telegram channel (K‑04) and `shop.json` links are presumed ready?\n\n**Data:**  \n- `03‑kits/shop/dist/tgpsc-group2/index.html` – price shown as “₹199 once, no expiry” and a note “Payment page opens soon.” (`00‑hq/ROADMAP.md#L693-L693`, `03‑kits/shop/dist/tgpsc-group2/index.html#L1-L30`)  \n- No file in the repo contains a Razorpay payment‑page URL (K‑01) or a Telegram channel link (K‑04). (`03‑kits/shop/shop.json` not shown, but no evidence of those links).  \n\n**Bull:**  \n1. If Razorpay and Telegram links already exist (data not shown), fixing the Telugu copy will remove “Payment page opens soon” wording, giving a ready‑to‑buy experience → higher conversion.  \n2. Accurate Telugu copy aligns with the product’s “Works‑or‑refund” promise, reducing support tickets.  \n\n**Bear:**  \n1. Without a live Razorpay page, the “₹199” price is misleading; users will hit a dead link.  \n2. Missing Telegram channel means no immediate support channel, so fixing copy adds no value.  \n3. Updating `shop.json` with placeholder links could break the shop’s JSON schema, causing site errors.  \n\n**Pre‑mortem (UNVERIFIED):**  \n- Three months later the kit page still shows “Payment page opens soon,” confusing buyers and leading to abandoned carts.  \n- The `shop.json` was updated with non‑existent URLs, causing a 500 error on the shop landing page.  \n- Telugu translations contained typographical errors that were never corrected, increasing refund requests.  \n\n**Maths:**  \nNo quantitative data available in the provided files to compute impact.  \n\n**Verdict:** **INSUFFICIENT DATA –** we cannot confirm that the Razorpay payment page (K‑01), Telegram channel (K‑04) and correct `shop.json` links are in place.  \n\n**Missing data:**  \n- URL of the Razorpay payment page (K‑01).  \n- URL of the Telegram channel (K‑04).  \n- Current contents of `03‑kits/shop/shop.json` showing the inserted links and the final web address.  \n\n**Cheapest test:** Open `03‑kits/shop/shop.json` and verify that the `paymentPage` and `telegramChannel` fields contain valid, live URLs; also load the Razorpay link to confirm it resolves.  \n\n**Sources:**  \n- `00‑hq/ROADMAP.md#L693-L693`  \n- `03‑kits/shop/dist/tgpsc-group2/index.html` (price line, “Payment page opens soon” note)",
-  "best_rank": -2
+  "best_rank": -2,
+  "last_error": "no model answered"
  }
 ]

@@ -170,6 +170,20 @@ class Builder(unittest.TestCase):
         text = "- [ ] **A1** b1 · x\n- [x] **A2** b1 · y\n- [ ] **A3** b7 · z\n- [~] **A4** b3 · w\n"
         self.assertEqual([a for a, _ in P.open_items(text, POL["build"]["worlds"])], ["A1"])
 
+    def test_work_a_claude_session_left_is_taken_once_and_the_rest_stays(self):
+        good = {k: v for k, v in json.load(open(B.SPECS, encoding="utf-8"))["tasks"][0].items() if k != "id"}
+        jobs = [{"id": "J1", "title": "a", "next": ["b"], "waits": "builder", "world": "b1", "spec": good},
+                {"id": "J2", "title": "a", "next": ["b"], "waits": "builder", "spec": {**good, "new_files": ["00-hq/brain/x.py"]}},
+                {"id": "J3", "title": "Small thing", "next": ["do it"], "waits": "builder", "world": "b4"},
+                {"id": "J4", "title": "Big thing", "next": ["design it"], "waits": "claude"}]
+        data = {"tasks": []}
+        took, ideas = P.from_open_work(jobs, data, POL)
+        self.assertEqual((took, [t["id"] for t in data["tasks"]], [i for i, _ in ideas]), (1, ["T-J1"], ["J3"]))
+        self.assertEqual(P.from_open_work(jobs, data, POL)[0], 0)
+        gone = []
+        P.close_finished(jobs, {"items": [{"id": "T-J1", "status": "merged"}, {"id": "T-J2", "status": "ready"}]}, lambda root, i: gone.append(i))
+        self.assertEqual(gone, ["J1"])
+
 
 if __name__ == "__main__":
     unittest.main()

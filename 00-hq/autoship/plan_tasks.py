@@ -5,6 +5,7 @@ plan costs nothing. No Claude. Run: python3 00-hq/autoship/plan_tasks.py [--dry-
 import datetime as dt, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(1, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "crew"))
 import autoship as A  # noqa: E402
 import build_tasks as B  # noqa: E402
 import runner  # noqa: E402
@@ -28,22 +29,68 @@ def open_items(text, worlds):
     return out
 
 
-def plan(env, dry_run=False, want=3, call=None):
+def from_open_work(jobs, data, pol):
+    """Jobs a Claude session left for the builder (00-hq/crew/open_work.py) go straight onto the work list, once each; one it
+    can't take stays with its owner. A job without a full task yet is planned by the model below, ahead of the roadmap."""
+    have, added, ideas = {t["id"] for t in data["tasks"]} | set(data.get("skipped", [])), 0, []
+    for j in (j for j in jobs if j.get("waits") == "builder"):
+        if f"T-{j['id']}" in have:
+            continue
+        if not j.get("spec"):
+            ideas.append((j["id"], f"- [ ] **{j['id']}** {j.get('world') or 'b8'} {j['title']}. What is left: {'; '.join(j['next'])}"))
+            continue
+        bad = B.spec_problems(j["spec"], pol)
+        print(f"open work {j['id']}: {'taken: ' + j['title'][:90] if not bad else 'left alone: ' + '; '.join(bad)[:200]}")
+        if not bad:
+            data["tasks"].append({"priority": "P1", "world": j.get("world", ""), "source": "open work list", **j["spec"], "id": f"T-{j['id']}"})
+            added += 1
+    return added, ideas
+
+
+def close_finished(jobs, queue, done):
+    """A job whose task is merged comes off the open work list."""
+    merged = {i["id"] for i in queue["items"] if i.get("status") == "merged"}
+    for j in jobs:
+        if f"T-{j['id']}" in merged:
+            done(A.ROOT, j["id"])
+            print(f"open work {j['id']}: finished, off the list")
+
+
+def open_jobs():
+    try:
+        import open_work
+        return open_work.items(A.ROOT)
+    except (Exception, SystemExit) as e:  # the list is a help, never a reason to build nothing
+        print(f"open work list not read: {str(e)[:120]}")
+        return []
+
+
+def plan(env, dry_run=False, want=3, call=None, jobs=None):
     pol, q = A.load(A.POLICY), A.load(A.QUEUE, {"items": []})
     data = B.load(B.SPECS, {"tasks": []})
+    live = jobs is None and not dry_run
+    jobs = open_jobs() if jobs is None else jobs
+    if live and jobs:
+        import open_work
+        close_finished(jobs, q, open_work.done)
+    took, ideas = from_open_work(jobs, data, pol)
+    if took and not dry_run:
+        A.save(B.SPECS, data)
     waiting = [s for s in data["tasks"] if s["id"] not in {i["id"] for i in q["items"]}] + \
               [i for i in q["items"] if i.get("kind") == B.KIND and i["status"] == "ready" and i.get("tries", 0) < 2]
-    if len(waiting) >= want:
+    if len(waiting) >= want and not ideas:
         print(f"plan: {len(waiting)} tasks waiting, nothing to add")
         return 0
     runner.load_usage("autoship")
     folders = pol["build"]["worlds"]
     done = {s.get("item") for s in data["tasks"]} | set(data.get("skipped", []))
-    items = [i for i in open_items(open(os.path.join(A.ROOT, "00-hq/ROADMAP.md"), encoding="utf-8").read(), folders) if i[0] not in done]
+    items = [i for i in ideas if i[0] not in done] + [i for i in open_items(open(os.path.join(A.ROOT, "00-hq/ROADMAP.md"), encoding="utf-8").read(), folders) if i[0] not in done]
     added, call = 0, call or (lambda msg: runner.call(runner.ROUTES["reasoning"], msg, env, runner.http_post))
     for aid, line in items[:want]:
         p = B.profile(pol, {"kind": B.KIND})
-        world = re.match(r"- \[ \] \*\*A\d+\*\* (\w+)", line).group(1)
+        world = re.match(r"- \[ \] \*\*[\w-]+\*\* (\w+)", line).group(1)
+        if world not in folders:
+            continue
         files = [f for f in A.git("ls-files", "--", folders[world]).split("\n") if B.in_scope(f, p) and f.endswith((".py", ".mjs", ".js", ".md"))]
         text, m = call([{"role": "system", "content": PLAN_SYS},
                         {"role": "user", "content": f"ROADMAP ITEM:\n{line[:2500]}\n\nREPO FILES:\n" + "\n".join(files)[:9000]}])

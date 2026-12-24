@@ -1447,6 +1447,38 @@
    "rice": 0.0,
    "id": "IDEA0090",
    "at": "2026-12-24T04:31:40Z"
+  },
+  {
+   "title": "Launch a 'Browser Extension Health Check' API",
+   "kind": "api",
+   "why": "The browser extensions portfolio is the only area with significant activity (15 tasks) and proven quality (6 good outcomes). Packaging the logic or status checks from these successful tasks into a sellable API leverages existing working code to create a new revenue stream, addressing the current 0-task/0-revenue gap in the API category.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0091",
+   "at": "2026-12-24T04:59:57Z"
+  },
+  {
+   "title": "Standardize Extension QA Process to Reduce Churn",
+   "kind": "process",
+   "why": "Browser extensions have the lowest rating (3.0 stars) compared to other active or idle categories (3.5 stars). Implementing a strict QA checklist based on the 6 'good' tasks identified can raise the rating, improving reliability and reducing support costs for the most active product line.",
+   "by": "product-gate",
+   "reach": 1000.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0092",
+   "at": "2026-12-24T04:59:57Z"
   }
  ]
 }

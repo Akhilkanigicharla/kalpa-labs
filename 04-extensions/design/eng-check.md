@@ -1,6 +1,6 @@
 # Engineering checks: extension
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (145) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (147) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -14,7 +14,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 1 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 25 KB |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 30 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 0 server file(s) checked per call |
 | Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
 | Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
@@ -27,7 +27,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 | Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
 
-## All 145 items (fill: done / not relevant + why / missing + roadmap id)
+## All 147 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -176,6 +176,8 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 | 143 | Unicode username takeover (Spotify, 2013) | manual |
 | 144 | Nothing Internal in a Deploy | manual |
 | 145 | Clone Test | manual |
+| 146 | Owner Admin Page | not relevant: the extension has no server or accounts; licences are handled by the shared licence server in 00-hq (its own check) |
+| 147 | Feature Off Switch Without a Deploy | not built on purpose: a remote switch means the extension fetches config, which the no-remote-code rule and the AsiaCCS 2024 finding argue against; each restore point trigger has its own off setting for the person; the Someday card can be hidden per day ("Not now") or per page ("Done with it"), with no full off switch yet |
 
 ## 2.0 to 2.2 additions (triple check, 12 Dec 2026)
 - Input validation: every new message type (rest, archive, snooze, group, sync, spaces, diff, restore mode) is in the allowlist in `lib/messages.ts` and checks its own values (choices lists, name rules); a made-up choice is refused (tested in `v2.e2e.mjs`).
@@ -190,3 +192,12 @@ Machine rows come from `python3 00-hq/tools/eng_check.py extension --md`; the re
 - Output: notes and tags are set with textContent and marked translate="no"; Markdown export escapes them.
 - Concurrency: a note edit carries the session's version like Rename, so an older page can't overwrite a newer edit.
 - No new permission, no network call; the welcome page opens once, on a fresh install, never on an update.
+
+## 2.8 additions (23 Dec 2026, Pro rebuild: `research/tab-lifeboat-pro-research-2026-12-23.md`)
+- Input validation: 6 new message types (`points-*`, `someday-*`) are in the allowlist in `lib/messages.ts`; settings are read from own fields only (a `__proto__` payload can't set them), times must be HH:MM, the tab limit 10–2,000, keep 1–30 (capped by plan); Someday "done" takes only http(s) addresses (unit tests in `tests/v28-points.test.ts`).
+- Data integrity: every restore point is sealed (SHA-256 of its tabs), read back after the write and test-restored through the backup format; a mismatch is reported ("Needs a look"), never dropped. Backup files carry the seals and the restore preview counts sessions that changed. Tested with a copy damaged on disk in real Chrome (`tests/e2e/v28.e2e.mjs`).
+- Limits: restore points Free 3 / Pro 30, "done" Someday list 500, one restore point at a time (serial), tab-limit point fires once and re-arms below 90%.
+- Encryption: the locked backup file uses the existing `lib/vault.ts` (AES-GCM-256, PBKDF2-SHA-256 600,000 rounds, random salt and IV) in the page; the passphrase is never stored or sent; a wrong passphrase gets a plain sentence (GCM tag check). No new library.
+- Security: `tests/v28-security.test.ts` fails CI on any new permission, content script, host access, web-accessible resource, `eval`/remote import, or an unpinned runtime dependency. `SECURITY.md` gives the contact. Scroll restore was not built because it needs access to every site.
+- Tidy code: new code is in new files under 300 lines; `background.ts`, `options/main.ts` and `popup/main.ts` did not grow (usage events and the backup-file card moved out). New strings live in `lib/locales/v28-*.ts` for all 12 languages (the big locale files may only shrink).
+- Not checked here: the real-Chrome tests could not run in this build session (no Chromium download allowed); they run in CI on the PR.

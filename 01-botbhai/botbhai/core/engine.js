@@ -8,7 +8,7 @@
  *   let state = BotBhai.newState();
  *   const out = bot.handle(state, "hi", { now, busy, known });  // { replies, state, lead, events }
  *
- * All calendar maths is in India time (IST, UTC+5:30) whatever the server's clock says.
+ * All calendar maths is in the salon's own time zone (cfg.time_zone, IST when unset) whatever the server's clock says.
  * Deliberately rule-based for bookings and money: predictable, ₹0 per message, and inside WhatsApp's
  * business-messaging policy (task-specific bot, not a general-purpose AI chat).
  */
@@ -30,7 +30,7 @@
   function register(cfg) { if (!cfg || !cfg.id) throw new Error("config needs an id"); NICHES[cfg.id] = cfg; return cfg; }
 
   // ---------------------------------------------------------------- time (IST)
-  const IST_MS = 330 * 60000;
+  let IST_MS = 330 * 60000; // the salon's wall-clock offset: handle() sets it from cfg.time_zone (core/tz.js via slots.js); IST by default
   const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   // A "day" is a Date at UTC midnight of the IST calendar date; read it only with getUTC*.
@@ -790,7 +790,7 @@
     function handle(stateIn, text, meta) {
       meta = meta || {};
       const state = JSON.parse(JSON.stringify(Object.assign(newState(), stateIn))); // a partial saved state (e.g. only the 9 PM list) still gets every field
-      if (meta.now) state.now = meta.now;
+      if (meta.now) state.now = meta.now; IST_MS = Slots && Slots.offsetFor ? Slots.offsetFor(cfg, nowOf(state)) : 330 * 60000;
       state._busy = meta.busy || [];
       state.turns++;
       const events = []; let replies = [];
@@ -932,7 +932,7 @@
           replies = [menuReply(T("sorry"))];
         }
       }
-      delete state._busy;
+      delete state._busy; IST_MS = 330 * 60000; // exported parseDate()/istToday() callers keep IST
       return { replies, state, lead: leadSnapshot(state, meta), events };
     }
 

@@ -37,6 +37,9 @@ export const UNLOCKS = [
   "Share up to 100 tabs in one link (Free shares 20)",
   "Up to 20 tab groups that open on a schedule (Free has 1)",
   "Focus timer: give a tab group 25 minutes, then it's saved and closed",
+  // v2.8 (research/tab-lifeboat-pro-research-2026-12-23.md)
+  "A restore point every day at your time, and up to 30 kept (Free keeps 3)",
+  "Locked backup files: only your passphrase opens them",
 ] as const;
 /** v2.6: Drive lines only where Google Drive backup can actually be turned on (no OAuth client yet = not promised). */
 export const unlocksFor = (driveReady: boolean): string[] => UNLOCKS.filter((u) => driveReady || !/Drive/.test(u));

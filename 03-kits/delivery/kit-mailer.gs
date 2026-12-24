@@ -58,7 +58,7 @@ function doPost(e) {
     });
     text = text.concat(['', 'The link opens your own copy in Google Sheets. Keep this email: the link works on any device.', '',
       'Payment ID (your receipt): ' + pid,
-      'If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.',
+      'If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can\'t, or you prefer, we refund in full.',
       'Questions? Just reply to this email.']);
     if (review) text = text.concat(['', ASK, 'Rate the kit: ' + review, ASK_NOTE]);
     text = text.concat(['', 'Kalpa Labs']);
@@ -66,7 +66,7 @@ function doPost(e) {
       + '<p>Hi,</p><p>Thank you for buying the <b>' + esc_(kit) + '</b> from Kalpa Labs. Here is your kit:</p>' + rows
       + '<p>The link opens your own copy in Google Sheets. Keep this email: the link works on any device.</p>'
       + '<p><b>Payment ID (your receipt):</b> ' + esc_(pid) + '</p>'
-      + '<p style="font-size:13px;color:#5A6152">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days. '
+      + '<p style="font-size:13px;color:#5A6152">If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can\'t, or you prefer, we refund in full. '
       + 'Questions? Just reply to this email.</p>'
       + (review ? '<p>' + esc_(ASK) + '</p><p><a href="' + esc_(review) + '">Rate the kit</a></p>'
         + '<p style="font-size:13px;color:#5A6152">' + esc_(ASK_NOTE) + '</p>' : '')

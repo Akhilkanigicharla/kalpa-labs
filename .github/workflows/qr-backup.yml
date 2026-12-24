@@ -1,0 +1,71 @@
+# Kalpa QR Pro nightly backup: export the D1 database, prove it restores (load it into SQLite and count rows), then keep it.
+# Where it goes: the private R2 bucket kalpa-qr-backups when R2 is switched on, otherwise an age-encrypted file kept 30 days
+# as a workflow artifact that only Akhil's private age key can open (customer links never sit in GitHub in plain text).
+# D1 Time Travel also keeps every minute of the last 7 days (free plan) for in-place restores (runbook 00-hq/brain/runbooks/kalpa-qr.md).
+# Skips cleanly until the Cloudflare secrets exist. Secrets: CLOUDFLARE_API_TOKEN (D1 read + R2 write), CLOUDFLARE_ACCOUNT_ID;
+# optional repo variables: QR_R2_BACKUPS=on (bucket made), QR_BACKUP_AGE_RECIPIENT (age1… public key) for the artifact path.
+name: Kalpa QR backup
+on:
+  schedule:
+    - cron: "23 22 * * *"   # 22:23 UTC = 03:53 IST
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qr-backup
+  cancel-in-progress: false
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      R2_ON: ${{ vars.QR_R2_BACKUPS }}
+      AGE_TO: ${{ vars.QR_BACKUP_AGE_RECIPIENT }}
+      WRANGLER: wrangler@4.177.0
+    steps:
+      - name: Skip until Kalpa QR Pro is deployed
+        id: gate
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then echo "Cloudflare secrets not set: nothing to back up."; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          if [ "$R2_ON" != "on" ] && [ -z "$AGE_TO" ]; then echo "No place to keep a backup yet (QR_R2_BACKUPS or QR_BACKUP_AGE_RECIPIENT): skipping."; echo "go=no" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "go=yes" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'yes'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'yes'
+        with: { node-version: "22" }
+      - name: Export D1
+        if: steps.gate.outputs.go == 'yes'
+        working-directory: 08-microapps/qr/worker
+        run: |
+          mkdir -p "$RUNNER_TEMP/b" && npx -y "$WRANGLER" d1 export kalpa-qr --remote --output "$RUNNER_TEMP/b/kalpa-qr.sql"
+          test -s "$RUNNER_TEMP/b/kalpa-qr.sql"
+      - name: Restore test (a backup only counts once it loads)
+        if: steps.gate.outputs.go == 'yes'
+        run: |
+          sqlite3 "$RUNNER_TEMP/b/restore.db" < "$RUNNER_TEMP/b/kalpa-qr.sql"
+          for t in accounts codes scans passes reports events retired; do printf '%s ' "$t"; sqlite3 "$RUNNER_TEMP/b/restore.db" "SELECT COUNT(*) FROM $t"; done
+          sqlite3 "$RUNNER_TEMP/b/restore.db" "PRAGMA integrity_check" | grep -qx ok
+          rm "$RUNNER_TEMP/b/restore.db"
+      - name: Keep it in R2 (private bucket)
+        if: steps.gate.outputs.go == 'yes' && env.R2_ON == 'on'
+        working-directory: 08-microapps/qr/worker
+        run: |
+          gzip -9 "$RUNNER_TEMP/b/kalpa-qr.sql"
+          npx -y "$WRANGLER" r2 object put "kalpa-qr-backups/d1/$(date -u +%F).sql.gz" --file "$RUNNER_TEMP/b/kalpa-qr.sql.gz" --remote
+      - name: Or keep it encrypted as an artifact (age, Akhil's public key)
+        if: steps.gate.outputs.go == 'yes' && env.R2_ON != 'on'
+        run: |
+          sudo apt-get install -y -qq age >/dev/null
+          gzip -9 "$RUNNER_TEMP/b/kalpa-qr.sql"
+          age -r "$AGE_TO" -o "$RUNNER_TEMP/b/kalpa-qr-$(date -u +%F).sql.gz.age" "$RUNNER_TEMP/b/kalpa-qr.sql.gz"
+          rm "$RUNNER_TEMP/b/kalpa-qr.sql.gz"
+      - uses: actions/upload-artifact@v4
+        if: steps.gate.outputs.go == 'yes' && env.R2_ON != 'on'
+        with:
+          name: kalpa-qr-backup
+          path: ${{ runner.temp }}/b/*.age
+          retention-days: 30
+          if-no-files-found: error

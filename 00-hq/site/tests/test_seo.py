@@ -20,6 +20,12 @@ PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html",   # v2.6: the Tab Lifeb
            "tab-lifeboat/s/index.html", "tab-lifeboat/invite/index.html",   # 2.7: a friend's shared tabs / invite code live in the #; never indexed
            "review/index.html"}   # verified buyer review form: reached only from a buyer's own email link, noindex
 PRIVATE.add("tab-lifeboat/uninstall.html")   # "why did you leave?" page after an uninstall, noindex (moved off GitHub Pages 22 Dec 2026)
+PRIVATE.add("dynamic.html")   # b8 Kalpa QR Pro owner dashboard: behind an account key, noindex (23 Dec 2026)
+
+# Paths the deploy adds at staging time, not in this folder: 00-hq/launch/stage_site.sh builds the free study tracker from
+# 03-kits/tracker-app into /kits/app/ (24 Dec 2026: the shop home links it). --elsewhere=<prefix,...> adds more (the kit shop's
+# own test checks its dist at the domain root, where the tracker is /app/ and the pay pages /pay/<kit>/ are Netlify functions).
+ELSEWHERE = {"/kits/app/"}
 
 
 _ROUTES = {}
@@ -183,7 +189,8 @@ def check_page(name, p, base, folder):
             fail(11, f"anchor {h} has no target")
         elif h.startswith("/") and not h.startswith("//"):
             target = folder / h.lstrip("/").split("#")[0].split("?")[0]
-            if h != "/" and not (target.exists() or target.with_suffix(".html").exists() or function_route(folder, h)):
+            if h != "/" and not (target.exists() or target.with_suffix(".html").exists() or function_route(folder, h)
+                                 or any(h.startswith(x) for x in ELSEWHERE)):
                 fail(11, f"internal link {h} has no file")
     for s in p.srcs + p.hrefs:
         if s.startswith("http://"):
@@ -278,6 +285,7 @@ def main(argv):
     folder = Path(args[0]) if args else ROOT
     base = (args[1] if len(args) > 1 else BASE).rstrip("/")
     private = [x for a in argv if a.startswith("--private=") for x in a.split("=", 1)[1].split(",") if x]
+    ELSEWHERE.update(x for a in argv if a.startswith("--elsewhere=") for x in a.split("=", 1)[1].split(",") if x.startswith("/"))
     problems = check_site(folder, base, "--live" in argv, private)
     for p in problems:
         print(p)

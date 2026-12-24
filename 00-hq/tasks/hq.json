@@ -2704,7 +2704,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "youtube",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-24T09:07:36Z",
+  "updated": "2026-12-24T11:13:09Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable"
  },
@@ -2724,7 +2724,7 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-24T09:45:51Z",
+  "updated": "2026-12-24T14:16:19Z",
   "last_error": "no model answered",
   "judge_misses": 0
  }

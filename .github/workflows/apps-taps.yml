@@ -50,6 +50,18 @@ jobs:
           sleep 1
           python 00-hq/site/tests/test_tap_sweep.py http://127.0.0.1:8765/
 
+  finder:
+    # 23 Dec 2026: Photo Studio's on-device face finder (vendored MediaPipe) loads under the page's CSP in real Chromium,
+    # with its load and run times in the job summary. Local server only.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: python 02-jobcard/apps/photo-studio/test/finder_bench.py
+
   pay-page:
     # The app checkout page (00-hq/site/netlify/functions/_apps/pay-core.mjs) at 390 px, light + dark: on sale (Photo Studio,
     # with test keys so the Pay button and 18+ tick show) and off sale (naming kit). Static copy of the page; no payment is made.
@@ -74,6 +86,7 @@ jobs:
           import { writeFileSync } from 'node:fs';
           const env = { RAZORPAY_KEY_ID: 'rzp_test_ci0000', RAZORPAY_KEY_SECRET: 'ci', APP_UNLOCK_SECRET: 'c'.repeat(32),
             PAYPAL_CLIENT_ID: 'c'.repeat(24), PAYPAL_CLIENT_SECRET: 'c'.repeat(24) };
+          CATALOG.items['photo-in'].on_sale = true; CATALOG.items['photo-intl'].on_sale = true; // shipped paused until /apps/photo/ is live (24 Dec)
           writeFileSync('/tmp/pay/on/index.html', await payPage('photo-in', { env, nonce: 'ci' }).text());
           writeFileSync('/tmp/pay/off/index.html', await payPage('naming-kit', { env, nonce: 'ci' }).text());
           writeFileSync('/tmp/pay/paypal/index.html', await payPage('photo-intl', { env, nonce: 'ci' }).text());

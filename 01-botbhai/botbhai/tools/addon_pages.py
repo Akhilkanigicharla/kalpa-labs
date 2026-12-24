@@ -15,7 +15,7 @@ TOKENS = ROOT / "00-hq/design/tokens.css"
 OUT = ROOT / "00-hq/site/botbhai/add-ons"
 BASE = "https://kalpalabs.dpdns.org"
 HUB = "/botbhai/add-ons/"
-SLUGS = ("starter-pack", "win-back", "annual-plan", "website-glow-up")
+SLUGS = ("starter-pack", "win-back", "annual-plan", "website-glow-up"); OFFERED = ("starter", "lite", "standard")   # OFFERED: plans the BotBhai page sells
 ASK = "Ask us for the price"
 # Kalpa Labs mark (the one on the home page), same on every Kalpa page header (UI pass 23 Dec 2026)
 LOGO = ('<svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
@@ -120,8 +120,7 @@ footer .note a{white-space:nowrap}
 def load():
     p = json.loads(PRICES.read_text())
     tiers = {t["id"]: t for t in p["tiers"]}
-    a = p["addons"]
-    return p, tiers, a
+    return p, tiers, p["addons"]
 
 
 def offers(p, tiers, a):
@@ -129,9 +128,10 @@ def offers(p, tiers, a):
     starter = tiers[a["starter_pack"]["tier"]]
     wb, gl, an = a["win_back"], a["website_glow_up"], a["annual_plan"]
     pay, get = an["pay_months"], an["get_months"]
-    annual_rows = [(tiers[t]["name"], tiers[t]["monthly"] * get, tiers[t]["monthly"] * pay, tiers[t]["monthly"] * (get - pay))
-                   for t in an["tiers"]]
-    included = " and ".join(tiers[t]["name"] for t in wb["included_in"])
+    shown = [t for t in an["tiers"] if t in OFFERED]   # 24 Dec 2026: prices.json also holds Pro, which no public page sells
+    annual_rows = [(tiers[t]["name"], tiers[t]["monthly"] * get, tiers[t]["monthly"] * pay, tiers[t]["monthly"] * (get - pay)) for t in shown]
+    say = lambda ts, w: (lambda n: ", ".join(n[:-1]) + f" {w} " + n[-1] if len(n) > 1 else n[0])([tiers[t]["name"] for t in ts])
+    plans, either, included = say(shown, "and"), say(shown, "or"), say(inc := [t for t in wb["included_in"] if t in OFFERED], "and") + (" plans" if len(inc) > 1 else " plan")
 
     def price(item, amount, unit):
         return (rupees(amount), unit) if item.get("approved") else (None, unit)
@@ -178,23 +178,23 @@ def offers(p, tiers, a):
                    "After 7 days we count replies and bookings and share the result."],
             faq=[("Will customers who never signed up get the message?", "No. We only use customers who gave you their number, and WhatsApp itself only delivers broadcasts to people who saved your number. Every message tells people how to stop getting offers."),
                  ("How many people can it reach?", "WhatsApp allows up to 256 people in each broadcast list, and you can make several lists. WhatsApp may also limit how many broadcasts some accounts send in a month, so we plan the lists around that."),
-                 ("I'm on a BotBhai plan. Do I pay extra?", f"No. Opt-in win-back offers are already part of the {included} plans.")]),
+                 ("I'm on a BotBhai plan. Do I pay extra?", f"No. Opt-in win-back offers are already part of the {included}.")]),
         "annual-plan": dict(
             name="Annual plan", h1="BotBhai annual plan: pay 10 months, get 12",
             title="BotBhai annual plan: pay for 10 months, get 12",
-            desc=f"Pay for a BotBhai plan once a year and get {get - pay} months free. Yearly prices for Lite, Standard and Pro, after your free 14-day pilot.",
+            desc=f"Pay for a BotBhai plan once a year and get {get - pay} months free. Yearly prices for {plans}, after your free 14-day pilot.",
             lead=f"Prefer one payment a year? Pay for {pay} months and get {get}. No reminders, no monthly bills.",
             te=f"{pay} నెలలు చెల్లించండి, {get} నెలలు వాడండి.",
             price=(f"{get - pay} months free", "on any monthly plan, paid yearly") if an.get("approved") else (None, "paid yearly"),
-            card=f"Pay for {pay} months, use BotBhai for {get}. For Lite, Standard and Pro.",
+            card=f"Pay for {pay} months, use BotBhai for {get}. For {plans}.",
             table=annual_rows,
             gets=["The same plan and features as paying monthly.",
                   "One payment a year instead of twelve.",
                   "The one-time setup fee stays the same, split 50% on signing and 50% at go-live."],
             needs=["Your free 14-day pilot first. You choose a yearly plan only after you have seen BotBhai work for your business."],
-            steps=["Try BotBhai free for 14 days.", "Pick Lite, Standard or Pro.", "Choose yearly billing and pay once for the year."],
+            steps=["Try BotBhai free for 14 days.", f"Pick {either}.", "Choose yearly billing and pay once for the year."],
             faq=[("Can I start on monthly and switch to yearly later?", "Yes. Tell us before your next monthly bill and we start the yearly plan from then."),
-                 ("Is there a lock-in on monthly plans?", "No. Monthly plans have no lock-in. The yearly plan is simply a way to pay less if you already know you want BotBhai all year.")]),
+                 ("Is there a lock-in on monthly plans?", "No. Monthly plans have no lock-in. The yearly plan is simply a way to pay less if you already know you want BotBhai all year."), ("Can I get money back if I stop a yearly plan early?", "Yes, in full, if you ask within 7 days of paying. After 7 days there is no refund, and BotBhai keeps working until the end of the year you paid for. If the service doesn't work as agreed, your rights under the law stay the same.")]),
         "website-glow-up": dict(
             name="Website glow-up", h1="Website glow-up for your business",
             title="Website glow-up: your old site, rebuilt fast for phones",
@@ -264,7 +264,7 @@ def page(path, title, desc, h1, te, lead, body, ld):
 def price_block(o):
     amount, unit = o["price"]
     if amount is None:
-        return f'<p class="price ask">{ASK}</p><p class="note">{esc(unit.capitalize())}. Akhil replies on WhatsApp with the price.</p>'
+        return f'<p class="price ask">{ASK}</p><p class="note">{esc(unit.capitalize())}. Ask us in the form and Akhil replies with the price.</p>'
     return f'<p class="price">{esc(amount)}</p><p class="note">{esc(unit.capitalize())}. The price shown is the full price: no extra charges.</p>'
 
 
@@ -326,7 +326,7 @@ def hub_page(os_):
     body = (f'<h2>Pick an add-on</h2><ul class="list">{rows}</ul>'
             '<p class="note after">These help on their own or next to a BotBhai plan. Every BotBhai plan starts with a free '
             '14-day pilot, and nothing is billed before you say yes. The price shown is the full price: no extra charges.</p>'
-            '<div class="card end"><h3>Not sure which one?</h3><p class="note">Tell us about your business. Akhil replies personally on WhatsApp.</p>'
+            '<div class="card end"><h3>Not sure which one?</h3><p class="note">Tell us about your business in the form. Akhil replies personally.</p>'
             '<a class="btn" href="/botbhai/#signup">Ask Akhil</a></div>')
     ld = {"@context": "https://schema.org", "@graph": [org(), {"@type": "ItemList", "itemListElement": [
         {"@type": "ListItem", "position": i, "url": f"{BASE}{HUB}{s}/", "name": o["name"]} for i, (s, o) in enumerate(os_.items(), 1)]}]}

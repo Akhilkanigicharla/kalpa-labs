@@ -36,6 +36,7 @@ jobs:
           echo "== A567 skips since 10 Dec 23:51 (setup + reason counts)"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" | grep -aE "\[MIX +\] .* skipped" | sed -E 's/^.*\[MIX +\] //; s/[0-9]+\.[0-9]+/N/g' | sort | uniq -c | sort -rn | head -40
           echo "== A567 brain and desk decisions since 10 Dec (counts)"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" | grep -aoE "\[MIX +\] [A-Za-z0-9 ]+ (ML brain|desk|forecast)[^|]{0,60}-> [a-z ]+" | sed -E 's/\[MIX +\] //; s/p=[0-9.]+//; s/cut=[0-9.]+//; s/[0-9]+\.[0-9]+//g' | sort | uniq -c | sort -rn | head -30
           echo "== A567 gate closed reasons since 10 Dec (counts)"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" | grep -aoE "skip: [a-z _]+|gate closed: [a-z_:]+|not_calm:[a-z_]+" | sort | uniq -c | sort -rn | head -20
+          echo "== A570 today: opens, closes, locks, heartbeat"; sudo -n grep -aE "2026\.12\.24 .*(market lot=|closed pnl=|profit lock|NEWS_DERISK|bailout|channel exit|Heartbeat OK)" "$F/EA_XAUUSD_log.txt" | tail -n 40 | cut -c1-200; for K in 20261224.log; do sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$K" 2>/dev/null | tr -d "\r" | grep -aE "deal #|modify" | sed -E "s/'[0-9]{5,}'/'(n)'/g" | tail -n 20 | cut -c1-200; done
           echo "== A567 lines since v2.2 start"; sudo -n awk '/2026.12.24 11:3/{f=1} f' "$F/EA_XAUUSD_log.txt" | grep -avE "Heartbeat OK|STRUCTURE|REGIME|TREND|LIQUIDITY|INTEL" | tail -n 25 | cut -c1-200
           REMOTE
           rm -f ~/.ssh/k

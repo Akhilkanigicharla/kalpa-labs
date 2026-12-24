@@ -16,7 +16,7 @@ JOBS = {"fix-buy-button": {"id": "fix-buy-button", "title": "Fix the buy button"
         "kit-faq": {"id": "kit-faq", "title": "Write the kit FAQ", "next": ["draft"], "waits": "team", "world": "b3", "status": "open"},
         "sign-gst": {"id": "sign-gst", "title": "GST form", "next": ["sign it"], "waits": "akhil", "status": "open"}}
 MONEY = {"date": "2026-12-24", "money": {"n30": 0, "refunds30": 1}, "streams": [
-    {"name": "Exam kits", "page": "closed"}, {"name": "Photo Studio", "page": "open"}, {"name": "PinVeil", "page": "none"}]}
+    {"name": "Exam kits", "page": "closed"}, {"id": "ps", "name": "Photo Studio", "page": "open"}, {"name": "PinVeil", "page": "none"}]}
 QUEUE = {"items": [{"status": "posted", "results": {"telegram": {"ok": True, "at": "2026-12-24T06:00"}}},
                    {"status": "dropped", "problems": ["hook: first line too long"]}, {"status": "expired"}]}
 
@@ -30,6 +30,7 @@ def table(team_status=None, merged=True):
               [{"id": "OW-kit-faq", "status": team_status, "output": "00-hq/knowledge/OW-kit-faq.md", "vigil_notes": "FIX: thin"}]
               if team_status else []))),
           ("GET", r"/contents/00-hq/status/money\.json", (200, json.dumps(MONEY))),
+          ("GET", r"/contents/00-hq/status/money-loop\.json", (200, json.dumps({"streams": [{"id": "ps", "gates": ["deploy it"]}]}))),
           ("GET", r"/contents/00-hq/marketing/autopilot/queue/", (200, json.dumps(QUEUE))),
           ("GET", r"/workflows/scorecard\.yml/runs", (200, {"workflow_runs": []})),
           ("POST", r"/dispatches$", (204, {}))]
@@ -49,7 +50,7 @@ class CompanyTests(unittest.TestCase):
         self.assertFalse(any(i.get("cmd") == "done" and i["id"] == "kit-faq" for i in ins))
         text = [c[2]["text"] for c in tg.calls if c[1].endswith("/sendMessage")][-1]
         self.assertIn("Fix the buy button: done (PR 401 merged)", text)
-        self.assertIn("1. Photo Studio: buy page is open", text)  # closest to a first sale on top
+        self.assertIn("1. Photo Studio: buy page is open; no sale yet, so it needs visitors; next: deploy it", text)  # closest to a first sale on top
         self.assertIn("Real payments, last 30 days: 0 (refunds 1)", text)
         self.assertIn("Sent back by the checks: hook", text)
         self.assertIn("GST form: sign it", text)  # what needs Akhil

@@ -216,6 +216,44 @@
         "Approve each outreach message",
         "A first salon owner to say yes"
       ]
+    },
+    {
+      "id": "map-story",
+      "world": "b8",
+      "name": "Map Story and Chart Story (₹299 each, both ₹499; made video ₹499)",
+      "buy_url": "https://kalpalabs.dpdns.org/map-story/",
+      "closed_marker": "Payments open soon",
+      "steps": {
+        "find": {
+          "auto": "free",
+          "how": "marketing swarm (product campaigns)"
+        },
+        "convert": {
+          "auto": "free",
+          "how": "map-story order page + Razorpay (India); abroad opens soon"
+        },
+        "deliver": {
+          "auto": "free",
+          "how": "skill download, or the made video on the order page"
+        },
+        "support": {
+          "auto": "manual",
+          "how": "support Gmail is read by a person"
+        },
+        "improve": {
+          "auto": "free",
+          "how": "site taps and UI checks"
+        },
+        "report": {
+          "auto": "free",
+          "how": "Telegram line per sale + daily money note"
+        }
+      },
+      "gates": [
+        "The Kalpa home page has no link to it (the home page fix waits for Akhil's go to deploy)",
+        "00-hq/agents/company-facts.md tells every agent nothing is on sale (the facts fix is in progress)",
+        "PayPal Business keys in Netlify for buyers abroad"
+      ]
     }
   ],
   "human_gates": [

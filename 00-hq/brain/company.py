@@ -168,8 +168,13 @@ class Company:
         mm = m.get("money") or {}
         lines = [f"Real payments, last 30 days: {mm.get('n30', 'no data')} (refunds {mm.get('refunds30', 'no data')}), "
                  f"from the Razorpay ledger of {m.get('date', '?')}"]
-        streams = sorted(m.get("streams") or [], key=lambda s: RANK.get(s.get("page"), 3))
-        lines += [f"{i}. {s.get('name')}: {BLOCK.get(s.get('page'), 'no data')}" for i, s in enumerate(streams, 1)]
+        try:  # the money map's human gates: what a person still has to do before a stranger can buy
+            gates = {s["id"]: s.get("gates") or [] for s in json.loads(self.gh.file("00-hq/status/money-loop.json"))["streams"]}
+        except Exception:
+            gates = {}
+        streams = sorted(m.get("streams") or [], key=lambda s: (RANK.get(s.get("page"), 3), len(gates.get(s.get("id"), []))))
+        lines += [f"{i}. {s.get('name')}: {BLOCK.get(s.get('page'), 'no data')}"
+                  + (f"; next: {gates[s['id']][0]}" if gates.get(s.get("id")) else "") for i, s in enumerate(streams, 1)]
         return lines
 
     # ---------- 4. the morning message

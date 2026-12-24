@@ -5,8 +5,11 @@
   "extra_on_sale": ["tax-sip-2026-27"],
   "_note_12dec": "UPSC CSE 2027 kit and the Salary Tax + SIP Planner 2026-27 added at the kit price (Akhil, 12 Dec 2026: yes to selling both at Rs 199). UPSC syllabus checked against Notice 05/2026-CSE, dates from the UPSC Annual Calendar 2027; tax rules re-checked 10 Dec 2026.",
   "prices": {"kit": 199, "bundle": 499, "institute": 99, "institute_min": 30},
-  "checkout": false,
-  "pay_url": {"kit:tgpsc-group2": "", "kit:tgpsc-group3": "", "kit:ssc-cgl": "", "kit:gate-2027-cs": "", "bundle": "", "institute": ""},
+  "_note_24dec": "24 Dec 2026: checkout on (Akhil set KIT_SALES=on on 23 Dec and planned a Rs 199 test buy). Kit and bundle buttons open the site's own pay pages /kits/pay/<id>/ (00-hq/site/netlify/functions/kit-pay.mjs, ids from _kits/catalog.json); those pages still take no money until the Razorpay live keys, RAZORPAY_WEBHOOK_SECRET and KIT_SALES=on are all set. pay_url lists the same pages (used only if checkout is turned off again); institute stays empty: there is no institute pay page yet, so that card says 'opens soon'.",
+  "checkout": true,
+  "pay_url": {"kit:tgpsc-group2": "/kits/pay/tgpsc-group2/", "kit:tgpsc-group3": "/kits/pay/tgpsc-group3/", "kit:ssc-cgl": "/kits/pay/ssc-cgl/",
+              "kit:gate-2027-cs": "/kits/pay/gate-2027-cs/", "kit:upsc-cse-2027": "/kits/pay/upsc-cse-2027/",
+              "kit:tax-sip-2026-27": "/kits/pay/tax-sip-2026-27/", "bundle": "/kits/pay/bundle/", "institute": ""},
   "telegram_url": "",
   "mocks": {
     "tgpsc-group2": {"title": "Testbook TSPSC Group 2 free mock tests", "url": "https://testbook.com/tspsc-group-2/test-series"},

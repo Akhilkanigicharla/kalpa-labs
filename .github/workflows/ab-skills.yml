@@ -1,0 +1,31 @@
+name: A/B craft skills
+# A622 proof: run one real marketing task on a free model with the craft/vendored skills ON vs OFF,
+# same task, save both outputs as an artifact so a human can judge if the skills make the copy better.
+# Free models only; writes nothing public. Runs on push to this throwaway branch (keys are repo secrets).
+on:
+  push:
+    branches: ["agents/ab-skills"]
+permissions:
+  contents: read
+concurrency: { group: "agent-ab-skills", cancel-in-progress: false }
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Run A/B (skills on vs off) on the free marketing route
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
+          KL_RETRY_WAIT: "20"
+        run: python3 00-hq/agents/ab_skills.py ab-out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ab-skills, path: ab-out }

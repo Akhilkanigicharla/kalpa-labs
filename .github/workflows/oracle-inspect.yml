@@ -31,16 +31,11 @@ jobs:
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' <<'REMOTE' || echo "::error::SSH login failed"
           M="/home/mt5/.wine/drive_c/Program Files/MetaTrader 5"; F="$M/MQL5/Files"
-          echo "== A565 server time"; date -u; systemctl is-active kalpa-mt5; sudo -n date -u -r "$F/EA_XAUUSD_heartbeat.txt"
-          echo "== A565 start config"; sudo -n sed -n 's/^\(ExpertParameters\|Symbol\|Period\)=/&/p' /home/mt5/.wine/drive_c/kalpa_start.ini
-          echo "== A565 EA init and account lines (all)"; sudo -n grep -aE "Mix engine init|INITIALIZATION COMPLETE|Account state at startup|ExpertParameters|desk|Forecast gate|FcGate" "$F/EA_XAUUSD_log.txt" | grep -v DRY-RUN | cut -c1-230 | tail -n 60
-          echo "== A565 EA opens and closes (all)"; sudo -n grep -aE "market lot=|limit [0-9.]+ lot=|closed pnl=|NEWS_DERISK|timer close|exit " "$F/EA_XAUUSD_log.txt" | grep -v DRY-RUN | cut -c1-230
-          echo "== A565 terminal deals (all days)"; for K in $(sudo -n ls "$M/logs/" | grep -E "^2026[0-9]{4}\.log$"); do sudo -n iconv -f UTF-16LE -t UTF-8 "$M/logs/$K" 2>/dev/null | tr -d "\r" | grep -aE "deal #|order #.*(sl|tp|stop|limit)|position .* (sl|tp)" | sed -E "s/'[0-9]{5,}'/'(n)'/g" | awk '{$1="";$2="";print}' | cut -c1-220 | sed "s#^#$K #"; done
-          echo "== A565 daily files"; sudo -n cat "$F/EA_XAUUSD_daily.txt" "$F/EA_XAUUSD_days.txt" 2>/dev/null | sed -E "s/[0-9]{7,}/(n)/g" | tail -n 40
-          echo "== A565 v2.0 log since 23 Dec 13:30 server (entries, ML, desk, skips)"; sudo -n awk '/2026\.12\.23 13:3/{f=1} f' "$F/EA_XAUUSD_log.txt" | grep -avE "gate closed|Heartbeat OK" | cut -c1-230 | tail -n 120
-          echo "== A565 heartbeat lines"; sudo -n grep -a "Heartbeat" "$F/EA_XAUUSD_log.txt" | tail -n 4 | cut -c1-230
-          echo "== A565 balance lines"; sudo -n grep -aiE "balance=|equity=" "$F/EA_XAUUSD_log.txt" | tail -n 12 | cut -c1-230
-          echo "== A565 forecast feed file"; sudo -n ls -la "$F" | grep -iE "forecast|desk|fc_" ; sudo -n tail -n 5 "$F"/kalpa_forecast*.csv 2>/dev/null
-          echo "== A565 alerts"; sudo -n tail -n 40 "$F/kalpa_alerts.log" 2>/dev/null | cut -c1-230
+          echo "== A567 server time"; date -u; systemctl is-active kalpa-mt5; sudo -n date -u -r "$F/EA_XAUUSD_heartbeat.txt"; sudo -n sed -n 's/^ExpertParameters=/&/p' /home/mt5/.wine/drive_c/kalpa_start.ini
+          echo "== A567 feeds (file, last write UTC, last line)"; for f in kalpa_forecast.csv kalpa_news_tone.csv; do echo "$f $(sudo -n date -u -r "$F/$f" 2>/dev/null)"; sudo -n tail -n 2 "$F/$f" 2>/dev/null | cut -c1-120; done; systemctl is-active kalpa-news.timer; sudo -n journalctl -u kalpa-news.service -n 6 --no-pager 2>/dev/null | cut -c1-160; systemctl list-timers 'kalpa-*' --all --no-pager --no-legend 2>/dev/null | cut -c1-160
+          echo "== A567 skips since 10 Dec 23:51 (setup + reason counts)"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" | grep -aE "\[MIX +\] .* skipped" | sed -E 's/^.*\[MIX +\] //; s/[0-9]+\.[0-9]+/N/g' | sort | uniq -c | sort -rn | head -40
+          echo "== A567 brain and desk decisions since 10 Dec (counts)"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" | grep -aoE "\[MIX +\] [A-Za-z0-9 ]+ (ML brain|desk|forecast)[^|]{0,60}-> [a-z ]+" | sed -E 's/\[MIX +\] //; s/p=[0-9.]+//; s/cut=[0-9.]+//; s/[0-9]+\.[0-9]+//g' | sort | uniq -c | sort -rn | head -30
+          echo "== A567 gate closed reasons since 10 Dec (counts)"; sudo -n awk '/2026.12.10 23:51:21/{f=1} f' "$F/EA_XAUUSD_log.txt" | grep -aoE "skip: [a-z _]+|gate closed: [a-z_:]+|not_calm:[a-z_]+" | sort | uniq -c | sort -rn | head -20
+          echo "== A567 lines since v2.2 start"; sudo -n awk '/2026.12.24 11:3/{f=1} f' "$F/EA_XAUUSD_log.txt" | grep -avE "Heartbeat OK|STRUCTURE|REGIME|TREND|LIQUIDITY|INTEL" | tail -n 25 | cut -c1-200
           REMOTE
           rm -f ~/.ssh/k

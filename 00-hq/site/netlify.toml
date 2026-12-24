@@ -122,6 +122,12 @@
   to = "https://clnk.in/:code"
   status = 302
   force = true
+# Chart Story (24 Dec 2026): an unknown address under /chart-story/ gets the app's own 404 (back to the app; the saved
+# video is on the device). Not forced, so the app's real files are always served first.
+[[redirects]]
+  from = "/chart-story/*"
+  to = "/chart-story/404.html"
+  status = 404
 [[redirects]]
   from = "/tests/*"
   to = "/404.html"

@@ -1,5 +1,5 @@
 {
-  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). 22 Dec 2026 Akhil said yes to the worldwide prices (\"yes and merge all\"): Map Story video $20 abroad, Telugu naming kit $9.99 abroad (naming-kit-intl, off until the kit opens). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/. SearchMyAIChats Pro (19 Dec 2026, b4; Akhil picked the product, prices are the plan's starting prices ₹199/mo ₹1,499/yr, $4.99/mo $39/yr): on_sale false until his go; after paying, the buyer pastes the payment ID in the extension's Pro screen (unlocks chatvault); /chat-vault/ product page still to make before going on sale.",
+  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). 22 Dec 2026 Akhil said yes to the worldwide prices (\"yes and merge all\"): Map Story video $20 abroad, Telugu naming kit $9.99 abroad (naming-kit-intl, off until the kit opens). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/. SearchMyAIChats Pro (19 Dec 2026, b4; Akhil picked the product, prices are the plan's starting prices ₹199/mo ₹1,499/yr, $4.99/mo $39/yr): on_sale false until his go; after paying, the buyer pastes the payment ID in the extension's Pro screen (unlocks chatvault); /chat-vault/ product page still to make before going on sale. Chart Story Pro (23 Dec 2026, web app rebuild): ₹999 / $19 one-time are a PROPOSAL from research (08-microapps/chart-story/SPEC.md), not approved; on_sale false until Akhil says yes to the prices and go.",
   "items": {
     "photo-in": {
       "name": "Kalpa Photo Studio: clean photos for 30 days",
@@ -232,6 +232,32 @@
       "app_name": "Kalpa Map Story",
       "next": "Download the skills",
       "what": "Both Claude skills, Map Story and Chart Story: animated map videos and animated chart videos, with English, Telugu or Hindi subtitles. Upload each once in Claude's settings. Needs a paid Claude plan with code execution on."
+    },
+    "chartstory-pro-in": {
+      "name": "Chart Story Pro",
+      "amount": 99900,
+      "currency": "INR",
+      "on_sale": false,
+      "off": "Chart Story Pro opens for sale soon. Nothing is charged until then. The free version works now.",
+      "unlocks": "chartstory-pro",
+      "days": 0,
+      "app": "/chart-story/",
+      "app_name": "Chart Story",
+      "next": "Make your video",
+      "what": "Chart Story Pro for this browser: full-length chart videos with no watermark, 1080p and 4K, a commercial licence for client work and monetised channels, and the Chart Story skill for Claude as a bonus. One payment, no subscription, no account. Your data and videos stay on your device."
+    },
+    "chartstory-pro-intl": {
+      "name": "Chart Story Pro",
+      "amount": 1900,
+      "currency": "USD",
+      "on_sale": false,
+      "off": "Chart Story Pro opens for sale soon. Nothing is charged until then. The free version works now.",
+      "unlocks": "chartstory-pro",
+      "days": 0,
+      "app": "/chart-story/",
+      "app_name": "Chart Story",
+      "next": "Make your video",
+      "what": "Chart Story Pro for this browser: full-length chart videos with no watermark, 1080p and 4K, a commercial licence for client work and monetised channels, and the Chart Story skill for Claude as a bonus. One payment, no subscription, no account. Your data and videos stay on your device."
     }
   }
 }

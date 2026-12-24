@@ -1,0 +1,6 @@
+billing_account_id,service.description,sku.description,usage_start_time,usage_end_time,project.id,labels,cost,currency,usage.amount,usage.unit
+0000-AAAA,Vertex AI,Gemini 2.5 Flash Input Text Tokens,2026-10-12 00:00:00 UTC,2026-10-12 01:00:00 UTC,prod-ai,"[{""key"":""feature"",""value"":""summary""}]",0.6,USD,2000000,count
+0000-AAAA,Vertex AI,Gemini 2.5 Flash Output Text Tokens,2026-10-12 00:00:00 UTC,2026-10-12 01:00:00 UTC,prod-ai,"[{""key"":""feature"",""value"":""summary""}]",1.25,USD,500000,count
+0000-AAAA,Vertex AI,Gemini 2.5 Flash Cached Input Text Tokens,2026-10-12 00:00:00 UTC,2026-10-12 01:00:00 UTC,prod-ai,[],0.03,USD,1000000,count
+0000-AAAA,Vertex AI,Online prediction Node hours,2026-10-12 00:00:00 UTC,2026-10-12 01:00:00 UTC,prod-ai,[],1.2,USD,1,hour
+0000-AAAA,Cloud Storage,Standard Storage US,2026-10-12 00:00:00 UTC,2026-10-12 01:00:00 UTC,prod-ai,[],0.1,USD,5,gibibyte month

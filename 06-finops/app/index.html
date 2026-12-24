@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ledger Peaks: AI cost X-ray per customer and feature</title>
+<meta name="description" content="See what every customer, feature and model costs in OpenAI, Anthropic, Azure, Bedrock, Vertex or OpenRouter spend. Runs in your browser; your files never leave it.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://kalpalabs.dpdns.org/ledger-peaks/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kalpa Labs">
+<meta property="og:title" content="Ledger Peaks: which customer is your AI bill eating?">
+<meta property="og:description" content="A live AI cost X-ray from your own usage exports, in your browser. Cost per customer, feature and model, spikes, forecast and savings what-ifs.">
+<meta property="og:url" content="https://kalpalabs.dpdns.org/ledger-peaks/">
+<meta property="og:image" content="https://kalpalabs.dpdns.org/ledger-peaks/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Ledger Peaks: AI cost per customer, feature and model">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/ledger-peaks/data/prices.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="/ledger-peaks/lp.css">
+<link rel="stylesheet" href="/tap.css">
+<link rel="stylesheet" href="/motion.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Ledger Peaks","applicationCategory":"BusinessApplication","operatingSystem":"Any (web browser)","url":"https://kalpalabs.dpdns.org/ledger-peaks/","description":"AI cost X-ray: cost per customer, feature and model from OpenAI, Anthropic, Azure OpenAI, AWS Bedrock, Google Vertex AI, OpenRouter, LiteLLM and Langfuse exports, computed in the browser.","publisher":{"@type":"Organization","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/"},
+ "offers":[{"@type":"Offer","name":"Instant X-ray","price":"0","priceCurrency":"USD"},{"@type":"Offer","name":"AI audit pack","price":"4999","priceCurrency":"INR"},{"@type":"Offer","name":"AI audit pack","price":"299","priceCurrency":"USD"}]},
+{"@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"Do you see my usage files?","acceptedAnswer":{"@type":"Answer","text":"No. Files are read by your browser on your device. Nothing from them is uploaded; the page only downloads public model prices."}},
+ {"@type":"Question","name":"Is the audit pack a certification?","acceptedAnswer":{"@type":"Answer","text":"No. It is evidence and templates for your own review, mapped to NIST AI RMF and ISO/IEC 42001 controls. It is not a certification, an audit opinion or legal advice."}}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kalpa Labs</a>
+    <nav class="nav" aria-label="Ledger Peaks"><a href="#xray">X-ray</a><a href="#pack">Audit pack</a><a href="#faq">FAQ</a></nav>
+    <button type="button" class="icon-btn" id="theme" aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></button>
+  </div>
+</header>
+<main id="main">
+<section class="hero" aria-labelledby="h1">
+  <div class="hero-copy">
+    <p class="eyebrow">Ledger Peaks · AI cost X-ray</p>
+    <h1 id="h1">See which customer, feature and model your AI bill is really paying for</h1>
+    <p class="lead">Drop the usage exports you already have from OpenAI, Anthropic, Azure, Bedrock, Vertex AI, OpenRouter, LiteLLM or Langfuse. Your browser reads them on your device: nothing is uploaded, no proxy, no API keys.</p>
+    <div class="row"><a class="btn primary" href="#xray">Run the free X-ray</a><button type="button" class="btn" id="sample">Try it with sample data</button></div>
+    <ul class="trust" aria-label="How it works">
+      <li><span class="dot ok" aria-hidden="true"></span>Runs in your browser</li>
+      <li><span class="dot ok" aria-hidden="true"></span>9 export formats</li>
+      <li><span class="dot ok" aria-hidden="true"></span><span id="asof-hero">Live model prices</span></li>
+    </ul>
+  </div>
+  <svg class="hero-tree" viewBox="0 0 220 180" aria-hidden="true" focusable="false"><path d="M110 170V96m0 20c-20-6-34-22-34-46 20 2 34 16 34 34m0 12c20-6 34-22 34-46-20 2-34 16-34 34m0-34c-12-6-20-18-20-34 12 2 20 12 20 24m0 10c12-6 20-18 20-34-12 2-20 12-20 24" fill="none" stroke="var(--accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M30 170h160" stroke="var(--rule)" stroke-width="4" stroke-linecap="round"/><path class="peak" d="M40 150l28-36 20 18 26-44 24 30 18-14 24 46" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</section>
+
+<section id="xray" class="panel" aria-labelledby="xray-h">
+  <div class="sec-head"><h2 id="xray-h">Your X-ray</h2><p class="small muted" id="asof">Loading model prices…</p></div>
+  <label class="drop" id="drop" for="files">
+    <input type="file" id="files" multiple accept=".csv,.tsv,.txt,.json,.jsonl,.ndjson">
+    <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 32V10m0 0-9 9m9-9 9 9M10 30v6a4 4 0 0 0 4 4h20a4 4 0 0 0 4-4v-6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span class="drop-t">Drop usage files here, or tap to choose</span>
+    <span class="small muted">CSV, JSON or JSON Lines · up to 20 files, 50 MB each · read on this device only</span>
+  </label>
+  <details class="how"><summary>Which file do I export?</summary>
+    <ul>
+      <li><b>OpenAI:</b> Usage API <code>/v1/organization/usage/completions</code> JSON (group by project, model).</li>
+      <li><b>Anthropic:</b> Console → Usage → Export CSV, or the Usage report API JSON.</li>
+      <li><b>Azure OpenAI:</b> Cost Management → Exports → daily cost CSV.</li>
+      <li><b>AWS Bedrock:</b> Data Exports (CUR 2.0) CSV, or model invocation logs (JSON Lines; prompt text is not read).</li>
+      <li><b>Google Vertex AI / Gemini:</b> Cloud Billing export to BigQuery, saved as CSV or JSON.</li>
+      <li><b>OpenRouter:</b> Activity → Export, or <code>/api/v1/generation</code> JSON.</li>
+      <li><b>LiteLLM / Langfuse:</b> spend logs CSV, or observations JSON. <b>Anything else:</b> CSV with timestamp, model, input_tokens, output_tokens and optional customer, feature.</li>
+    </ul>
+  </details>
+  <ul class="files" id="file-list" aria-live="polite"></ul>
+  <p class="alert" id="alert" role="alert" hidden></p>
+  <div id="skeleton" class="skeleton" hidden aria-hidden="true"><div></div><div></div><div></div><div></div><div class="wide"></div></div>
+  <div id="dash" hidden></div>
+</section>
+
+<section id="pack" class="panel" aria-labelledby="pack-h">
+  <h2 id="pack-h">Audit pack</h2>
+  <p class="lead">Your X-ray, turned into the documents a customer's security review or your board asks for, filled with your own numbers.</p>
+  <div class="pack-grid">
+    <ul class="ticks">
+      <li>Guardrails policy set: AI use, model change, spend budget and alerts, prompt and personal-data handling, incident response</li>
+      <li>Evidence pack mapped to 18 NIST AI RMF and ISO/IEC 42001 controls, with what your X-ray shows for each</li>
+      <li>EU AI Act dates after the 2026 AI Omnibus changes</li>
+      <li>30-day monitoring setup with free, self-hosted LiteLLM or Langfuse</li>
+      <li>Optional review call by email with our team</li>
+    </ul>
+    <div class="buy card" id="pack-buy">
+      <p class="price"><span data-price-in="₹4,999" data-price-intl="$299">₹4,999 / $299</span> <small>one payment</small></p>
+      <p class="small muted" id="pack-off">Opens for sale soon. Nothing is charged until then; the free X-ray works fully now.</p>
+      <div class="row"><a class="btn primary" data-region-only="in" href="/apps/pay/ledgerpeaks-in/">Pay ₹4,999 (India)</a><a class="btn" data-region-only="intl" href="/apps/pay/ledgerpeaks-intl/">Pay $299 (outside India)</a></div>
+      <form id="restore" class="restore" novalidate>
+        <label for="pid">Already paid? Payment ID</label>
+        <div class="row"><input id="pid" name="pid" autocomplete="off" spellcheck="false" maxlength="48" placeholder="pay_… or pp_…" aria-describedby="pid-err"><button class="btn" type="submit">Restore</button></div>
+        <p class="err" id="pid-err" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+  <div id="pack-open" hidden></div>
+  <p class="small muted">Evidence and templates for your own review. Not a certification, an audit opinion or legal advice. Refunds: see the <a href="/refunds.html">refund policy</a>.</p>
+</section>
+
+<section id="faq" class="panel" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions</h2>
+  <details><summary>Do you see my usage files?</summary><p>No. The page reads them with your browser on your device and keeps them in memory only. The only network calls are for public model prices and, if you bought the pack, to check your payment. Close the tab and they are gone.</p></details>
+  <details><summary>Where do the prices come from?</summary><p>From LiteLLM's open model price list (MIT licence) and OpenRouter's public model list, refreshed every 12 hours. The date is shown above the X-ray. A billing export's own charged amount always wins over a list price.</p></details>
+  <details><summary>Why is a model "unpriced"?</summary><p>If neither price list knows a model, we never guess. It is listed with its tokens so you can see it, and left out of the totals' what-ifs.</p></details>
+  <details><summary>Are the savings guaranteed?</summary><p>No. Every what-if says what it assumes and is computed only from your rows and public prices. A cheaper model must pass your own quality tests first.</p></details>
+  <details><summary>Is the audit pack a certification?</summary><p>No. It maps your evidence to NIST AI RMF and ISO/IEC 42001 controls to help your own review. Only an accredited body can certify, and only a lawyer can advise on law.</p></details>
+</section>
+</main>
+<footer class="foot">
+  <p>© 2026 Kalpa Labs · Hyderabad, India · <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a></p>
+  <p><a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/refunds.html">Refunds</a> · <button type="button" class="linkish" id="region-switch" data-region-switch></button></p>
+</footer>
+<noscript><p class="alert">The X-ray needs JavaScript, because it runs on your device. Nothing is sent to us.</p></noscript>
+<script src="/tap.js" defer></script>
+<script src="/motion.js" defer></script>
+<script src="/region.js" defer></script>
+<script type="module" src="/ledger-peaks/js/main.js"></script>
+</body>
+</html>

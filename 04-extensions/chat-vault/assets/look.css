@@ -42,6 +42,7 @@ main h1{margin-bottom:12px}
 .chat-actions .btn svg{width:18px;height:18px}
 .chat-org{margin:0 0 14px;align-items:flex-start}
 .chat-org select{min-height:36px;padding:4px 10px;font-size:14px}
+@media (max-width:760px),(pointer:coarse){.chat-org select{min-height:44px}}
 input.tag-input{width:150px;max-width:150px;min-height:32px;padding:4px 12px;border-radius:999px;font-size:14px}
 .title-tip{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px;color:var(--muted)}
 .menu-wrap{position:relative;display:inline-block}

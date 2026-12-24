@@ -37,6 +37,11 @@ jobs:
       - name: Every product-page claim, checked in real Chrome (5,000-chat history, all 7 sites)
         if: always()
         run: node tests/e2e/claims.e2e.mjs
+      - name: Model host answers with open CORS (diagnostic)
+        if: always()
+        run: |
+          U=https://huggingface.co/onnx-community/granite-embedding-97m-multilingual-r2-ONNX/resolve/536a9f241cb3f02a9c5995a1e708c784bd274859
+          for p in config.json onnx/model_int8.onnx; do echo "== $p"; curl -sIL -H "Origin: chrome-extension://abcdefghijklmnop" "$U/$p" | grep -iE "^HTTP|^location|access-control-allow-origin" || true; done
       - name: Meaning search in real Chrome (downloads the pinned model, learns the test exports, "bread recipe" finds sourdough)
         if: always()
         run: node tests/e2e/meaning.e2e.mjs

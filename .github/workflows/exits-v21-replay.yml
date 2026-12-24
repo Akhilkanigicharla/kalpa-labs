@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-v21-guards]
-    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", ".github/workflows/exits-v21-replay.yml"]
+    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", "07-trading/research/exit_brain.py", ".github/workflows/exits-v21-replay.yml"]
 permissions:
   contents: read
 jobs:
@@ -51,6 +51,8 @@ jobs:
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
       - run: python3 research/exits_v23.py /tmp/oanda_m1.parquet
+      - name: Exit brain (ML picks Akhil's rule or v2.2 per trade, walk-forward)
+        run: python3 research/exit_brain.py /tmp/oanda_m1.parquet
       - uses: actions/upload-artifact@v4
         with:
           name: exits-v21

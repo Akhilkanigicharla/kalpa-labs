@@ -43,7 +43,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Rate Limiting: 01-botbhai/botbhai/core/functions/dayclose.js | PASS | scheduled job, no public caller |
 | Input caps: 01-botbhai/botbhai/core/functions/dayclose.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/reminders.js | PASS | scheduled job, no public caller |
-| Input caps: 01-botbhai/botbhai/core/functions/reminders.js | WARN | no input length cap |
+| Input caps: 01-botbhai/botbhai/core/functions/reminders.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/inbox.js | PASS | webhook: platform-signed, rate set by sender |
 | Input caps: 01-botbhai/botbhai/core/functions/inbox.js | PASS | no input length cap |
 | Rate Limiting: 01-botbhai/botbhai/core/functions/metaleads.js | WARN | webhook: platform-signed, rate set by sender |
@@ -62,7 +62,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | 1 file(s) call AI, all with fallback |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 9 file(s) call the server, all catch errors |
 | Performance Budgets (page + JS < 250 KB) | PASS | booking-figure.html: 126 KB |
-| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 22 server file(s) checked per call |
+| Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 23 server file(s) checked per call |
 | Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
 | Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
 | Relay and Alias Emails (Hide My Email, plus-addresses, long domains pass) | PASS | no hit |
@@ -228,7 +228,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py botbhai --md`; the rest
 | 147 | Feature Off Switch Without a Deploy | missing: A542 (per-salon pause only) |
 
 ## Webhook door (A245, `botbhai/webhook-door/`, 14 Nov 2026)
-Test: `node 01-botbhai/botbhai/webhook-door/test.mjs` (37 checks, also in `test-all.sh`).
+Test: `node 01-botbhai/botbhai/webhook-door/test.mjs` (55 checks since 23 Dec 2026, also in `test-all.sh`).
 | Item | Status |
 |---|---|
 | Webhook signature check | done: HMAC-SHA256 `X-Hub-Signature-256` on raw body, Telegram secret token, constant-time compare; forged/tampered/missing → 401 |
@@ -268,3 +268,24 @@ Test: `node 01-botbhai/botbhai/webhook-door/test.mjs` (37 checks, also in `test-
 | Graceful degradation | done: DB error → 503 "try again in a minute"; push failure never blocks the ask |
 | Data retention | done: housekeeping line deletes rows after 13 months |
 | Tests | `core/functions/activity.test.js`, `tools/test_activity_feed.py` (in test-all.sh) |
+
+## Salon booking hardening (23 Dec 2026, branch b1/botbhai-salon-booking)
+Files: `core/{guard,spelling,tz,reminderflow}.js`, `core/functions/salonturn.js`, changes in `core/slots.js`, `core/engine.js` (no new lines), `core/functions/{whatsapp,reminders,leads,_lib,admin}.js`, `webhook-door/worker.js`, `supabase/schema.sql`, `setups/salon/templates.json`, `web/dashboard.{html,js}`.
+Tests: `core/slots.tz.test.js` (12), `core/spelling.test.js` (7, incl. 42 fixture messages), `core/guard.test.js` (14), `core/functions/salon.test.js` (11, through the real webhook), `webhook-door/test.mjs` (+18), `supabase/test.sql` + `test.sh` (book_interval cases, 20-way overlap race on real Postgres 16). All in `test-all.sh`.
+| Item | Status |
+|---|---|
+| Webhook signature | done: HMAC-SHA256 on the raw body, constant time (door + function); the door now passes Meta's signature on so the backend can check it again |
+| Idempotency | done: door acknowledges a repeated message id within 10 min without forwarding; `processed` table stays the cross-machine guarantee; reminder taps carry a booking ref, a stale tap changes nothing |
+| Fast 200 / retries / backoff | done when the QUEUE binding exists: 200 at once, consumer retries 5 s → 5 min, dead-letter queue after 10; without it the inline path is unchanged (10 s timeout, 502 → Meta retries). Queue not created yet (Akhil's Cloudflare account) |
+| Race conditions | done: `book_interval()` takes one advisory lock per salon-day (book_slot now uses the same lock), checks the peak of overlapping minutes and the stylist; proven with 20 parallel overlapping bookings on 3 chairs → exactly 3 |
+| Input validation | done: zone names validated against Intl (bad → IST); buffers clamped 0–240 min; reminder payload regex `R1:(confirm|reschedule|cancel):[0-9a-f]{8}`; status ids regex; customer text capped at 2,000 chars before matching |
+| ReDoS | done: `redos_check.mjs` 0 FAIL; 2 new polynomial WARNs, both on capped inputs (2,000-char message, config URL) |
+| Prompt injection / outside text is data | done: hand-over, upset and STOP words are matched before any model; customer text never reaches a prompt from these files |
+| Consent (WhatsApp policy, DPDP) | done: opt-in notice in the customer's language on every booking + `consents` row with the exact words; STOP (and "messages vaddu", "band karo", ఆపండి, बंद करो) → revoked row, reminders skip that contact |
+| 24-hour window | done: reminders are approved templates (allowed outside the window); free-form text only answers an inbound message; inbox and owner alerts already enforce the window |
+| Time zones | done: any IANA zone with daylight saving, IST default; reminder timing uses the salon's zone |
+| Logging | done: no message bodies or numbers added to logs; errors log 80 chars max |
+| Data retention / erase | partial: erase-on-request now deletes `reminder_log`; `consents` kept as proof (legal read needed); `reminder_log` not yet in the daily clean-up because the privacy page must list it first (legal read) |
+| UI (owner view) | partial: one text line in the dashboard report (reminder results), same styles; 390 px tap test not run locally (no Chromium in this sandbox); CI runs `test_dashboard_ui.py` |
+| Graceful degradation | done: transcript, consent and reminder-log writes never block a reply; a queue failure falls back to forwarding now |
+| Not done | waitlist offers for freed slots (owner is told the slot is free; the bot offers it to new chats); Tenglish/Hinglish templates may be refused by Meta under `en` |

@@ -1,0 +1,110 @@
+# Trial only (Akhil, 25 Dec 2026: "freefall ... we can use that"). Freefall v0.3.1 (walidboulanouar/freefall, MIT),
+# Linux AppImage checked against the release's SHA-256, on a throwaway runner. No secrets, read-only token, no company
+# keys or sign-ins, scripted offline model only. Nothing is installed anywhere else and nothing is published.
+name: Freefall trial
+on:
+  push:
+    branches: ["trial/freefall-2026-12-25"]
+    paths: [".github/workflows/freefall-trial.yml"]
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "freefall-trial", cancel-in-progress: true }
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      FF_VER: v0.3.1
+      FF_SHA: 9d714061fb3cb787a58a54334ef540fcc6ecc954c8d513412edadee6ec584aa7
+      APPIMAGE_EXTRACT_AND_RUN: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: 1 Download the pinned AppImage and check its SHA-256
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/ff" && cd "$RUNNER_TEMP/ff"
+          curl -fsSL --retry 3 --max-time 180 -o freefall "https://github.com/walidboulanouar/freefall/releases/download/${FF_VER}/Freefall-linux-x86_64.AppImage"
+          echo "${FF_SHA}  freefall" | sha256sum -c -
+          chmod +x freefall && ls -la freefall
+          echo "$RUNNER_TEMP/ff" >> "$GITHUB_PATH"
+          free -m | sed -n '1,2p'; nproc
+      - name: 2 Help texts
+        continue-on-error: true
+        run: |
+          for c in "--help" "brain --help" "client --help" "mcp --help" "stop --help"; do
+            echo "::group::freefall $c"; timeout 60 freefall $c 2>&1 | head -60 || echo "EXIT $?"; echo "::endgroup::"
+          done
+      - name: 3 Offline demo with no network at all (scripted model, simulated screen)
+        continue-on-error: true
+        run: |
+          cat > "$RUNNER_TEMP/demo.sh" <<'SH'
+          set -u
+          export HOME="$1/home"; mkdir -p "$HOME"; cd "$1"
+          (timeout 120 "$1/ff/freefall" brain --provider fake:demo --decider local > brain.log 2>&1 &)
+          for i in $(seq 1 40); do grep -q "brain listening" brain.log 2>/dev/null && break; sleep 1; done
+          head -5 brain.log
+          START=$(date +%s.%N)
+          timeout 60 "$1/ff/freefall" client --fake --mode dry-run --text hi --yes; echo "client exit $?"
+          echo "seconds: $(echo "$(date +%s.%N) - $START" | bc)"
+          ps -o rss=,comm= -C python3,freefall,freefall-linux 2>/dev/null | head -5
+          tail -5 brain.log
+          SH
+          sudo apt-get install -y -qq bc >/dev/null 2>&1 || true
+          sudo unshare -n -- bash -c "ip link set lo up; exec sudo -u $(id -un) env APPIMAGE_EXTRACT_AND_RUN=1 bash '$RUNNER_TEMP/demo.sh' '$RUNNER_TEMP'" || echo "EXIT $?"
+      - name: 4 Our current tool, for comparison (Tab Lifeboat save and restore in Chromium with Playwright)
+        continue-on-error: true
+        working-directory: 04-extensions/src
+        run: |
+          npm ci --no-audit --no-fund >/dev/null 2>&1
+          npx playwright install --with-deps chromium >/dev/null 2>&1
+          npm run build >/dev/null 2>&1; ls .output/chrome-mv3 | head -5
+          START=$(date +%s)
+          node tests/e2e/save-restore.e2e.mjs 2>&1 | tail -15; echo "playwright exit ${PIPESTATUS[0]}"
+          echo "playwright seconds: $(( $(date +%s) - START ))"
+      - name: 5 Freefall on a real screen (Xvfb, Chromium with Tab Lifeboat, local test pages, scripted model)
+        continue-on-error: true
+        run: |
+          set -u
+          sudo apt-get install -y -qq xvfb dbus-x11 at-spi2-core xdotool x11-utils imagemagick >/dev/null 2>&1
+          W="$RUNNER_TEMP/screen"; mkdir -p "$W/pages" "$W/profile" "$W/home"; export HOME="$W/home"
+          for n in one two three; do printf '<!doctype html><title>Test page %s</title><h1>Test page %s</h1><button>Hello</button>' "$n" "$n" > "$W/pages/$n.html"; done
+          export DISPLAY=:99; (Xvfb :99 -screen 0 1280x800x24 >/dev/null 2>&1 &); sleep 2
+          eval "$(dbus-launch --sh-syntax)"
+          (/usr/libexec/at-spi-bus-launcher --launch-immediately >/dev/null 2>&1 &); sleep 1
+          CH=$(cd 04-extensions/src && node -e "console.log(require('playwright').chromium.executablePath())")
+          EXT="$PWD/04-extensions/src/.output/chrome-mv3"
+          ("$CH" --user-data-dir="$W/profile" --no-first-run --no-sandbox --force-renderer-accessibility \
+             --disable-extensions-except="$EXT" --load-extension="$EXT" --window-size=1280,800 --window-position=0,0 \
+             "file://$W/pages/one.html" "file://$W/pages/two.html" "file://$W/pages/three.html" >"$W/chrome.log" 2>&1 &)
+          sleep 8
+          title() { xdotool search --onlyvisible --class chrom 2>/dev/null | head -1 | xargs -r xdotool getwindowname 2>/dev/null; }
+          echo "window before: $(title)"
+          (timeout 300 freefall brain --provider fake:demo --decider local > "$W/brain.log" 2>&1 &)
+          for i in $(seq 1 40); do grep -q "brain listening" "$W/brain.log" 2>/dev/null && break; sleep 1; done
+          run() { echo "::group::$*"; S=$(date +%s.%N); timeout 90 freefall client "$@" < /dev/null 2>&1 | tail -25; echo "exit ${PIPESTATUS[0]} in $(echo "$(date +%s.%N) - $S" | bc)s; window now: $(title)"; echo "::endgroup::"; }
+          run --mode dry-run --yes --text "save my open tabs with Tab Lifeboat"
+          run --mode background --private chrome --yes --text "next tab"
+          run --mode background --private chrome --yes --text "click Hello"
+          echo "--- confirmation checks: no --yes, nobody at the keyboard, so these must NOT act ---"
+          run --mode background --private chrome --text "press ctrl+w"
+          run --mode background --private chrome --yes --text "press ctrl+w"
+          run --mode background --private chrome --yes --text "close this tab"
+          echo "window after: $(title)"
+          echo "--- stop switch ---"
+          (timeout 60 freefall client --mode background --private chrome --yes --text "scroll down" < /dev/null > "$W/long.log" 2>&1 &); sleep 1
+          timeout 20 freefall stop 2>&1 | tail -3; echo "stop exit $?"; sleep 2; tail -3 "$W/long.log"
+          echo "--- memory ---"; ps -eo rss=,comm= --sort=-rss | head -8
+          echo "--- log folder ---"; find "$HOME" -maxdepth 4 -type f 2>/dev/null | head -20
+          import -window root "$W/after.png" 2>/dev/null && ls -la "$W/after.png"
+          tail -15 "$W/brain.log"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: freefall-trial
+          path: |
+            ${{ runner.temp }}/screen/after.png
+            ${{ runner.temp }}/screen/brain.log
+            ${{ runner.temp }}/screen/long.log
+          if-no-files-found: ignore
+          retention-days: 3

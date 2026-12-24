@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-v21-guards]
-    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", "07-trading/research/exit_brain.py", "07-trading/research/entry_brain.py", "07-trading/research/exit_brain_export.py", "07-trading/research/topup_v23.py", "07-trading/research/trail_brain.py", "07-trading/research/combo_brain.py", "07-trading/research/size_brain_export.py", ".github/workflows/exits-v21-replay.yml"]
+    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", "07-trading/research/exit_brain.py", "07-trading/research/entry_brain.py", "07-trading/research/exit_brain_export.py", "07-trading/research/topup_v23.py", "07-trading/research/trail_brain.py", "07-trading/research/combo_brain.py", "07-trading/research/size_brain_export.py", "07-trading/research/vwap_rvol.py", ".github/workflows/exits-v21-replay.yml"]
 permissions:
   contents: read
 jobs:
@@ -49,8 +49,14 @@ jobs:
           out = pd.DataFrame(dict(time_utc=t, open=d.open.astype(float), high=d.high.astype(float), low=d.low.astype(float), close=d.close.astype(float)))
           out = out.drop_duplicates("time_utc").sort_values("time_utc")
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
+          vc = [c for c in d.columns if "vol" in c.lower()]; print("columns", list(d.columns))
+          out2 = out.copy(); out2["vol"] = (d.set_index(t)[vc[0]].astype(float).groupby(level=0).first().reindex(out.time_utc).values if vc else 1.0)
+          out2.to_parquet("/tmp/oanda_m1_vol.parquet", index=False)
           PY
+      - name: VWAP + relative volume reel (A581)
+        run: python3 research/vwap_rvol.py /tmp/oanda_m1_vol.parquet
       - name: Lot sizer export (A580, Akhil keeps 5 trades)
+        if: ${{ contains(github.event.head_commit.message, '[all]') }}
         run: python3 research/size_brain_export.py /tmp/oanda_m1.parquet
       - name: Entry brain + exit brain together (A578)
         if: ${{ contains(github.event.head_commit.message, '[all]') }}

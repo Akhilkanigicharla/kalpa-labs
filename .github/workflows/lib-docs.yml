@@ -1,0 +1,39 @@
+# A616: does the docs lookup (00-hq/libdocs) help a real model? A small open model (Qwen3-4B, Apache-2.0, on this runner's CPU)
+# writes three pandas functions with the docs and without. No key, no hosted model, nothing published. The model's code runs
+# in its own process with an empty environment; this job holds no secrets and only reads the repo.
+name: lib-docs
+on:
+  pull_request:
+    paths: ["00-hq/libdocs/**", ".github/workflows/lib-docs.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: lib-docs-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  prove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env: { MODEL_CACHE: brain-qwen3-4b-q4km }   # the same saved model as brain.yml
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pandas==3.0.6
+      - run: python3 00-hq/libdocs/test_lib_docs.py && python3 00-hq/libdocs/prove.py --old
+      - name: Every library's docs can still be read at our version
+        run: |
+          for l in $(python3 -c "import json;print(*[s['id'] for s in json.load(open('00-hq/libdocs/sources.json'))['libs']])"); do
+            python3 00-hq/libdocs/lib_docs.py ask "$l" "install and first example" --chars 600 | head -1 | cut -c1-90
+          done
+      - uses: actions/cache@v4
+        with:
+          key: ${{ env.MODEL_CACHE }}
+          path: ~/.cache/llama.cpp
+      - name: Start the local model
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: bash 00-hq/brain/local_model.sh ci
+      - name: Write each function with and without the docs
+        run: python3 00-hq/libdocs/prove.py --samples 4 --md "$GITHUB_STEP_SUMMARY"

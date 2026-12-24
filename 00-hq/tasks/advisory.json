@@ -705,5 +705,73 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/D-C85.md"
+ },
+ {
+  "id": "R-advisory-rivals-kits-20261225",
+  "world": "advisory",
+  "priority": "P2",
+  "owner": "Spardha",
+  "title": "Competitor read-out: exam kits (Friday)",
+  "details": "Follow your SOP for the exam kits. Date every fact with its file's date; data older than 60 days is a gap.",
+  "status": "todo",
+  "read": [
+   "03-kits/research/a151-exam-market.md",
+   "03-kits/docs/go-to-market-2026-12-04.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "rivals-kits",
+  "playbook": "competitor-analyst",
+  "kind": "advice",
+  "context_chars": 20000
+ },
+ {
+  "id": "D-C66",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C66: HQ · (Laptop, 10 min, after the SEO update A190 is live.) Google Search Console ",
+  "details": "Akhil's open decision C66 is the first file (ROADMAP.md line 566). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L566-L566",
+   "00-hq/research/model-map-2026-12-24.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-25T00:00:00Z",
+  "source_task": "C66",
+  "updated": "2026-12-24T18:51:40Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Question: Should Akhil perform decision C66 to connect Google Search Console for `https://kalpalabs.dpdns.org` after SEO update A190 is live?\nData:\n- Task C66 specifies: Google Search Console (free, Google's own page checked 9 Nov): search.google.com/search-console → Add property → URL prefix `https://kalpalabs.dpdns.org` → choose **HTML tag** → copy the `<meta name=\"google-site-verification\" …>` line and send it to Claude. (`00-hq/ROADMAP.md#L566-L566`)\n- Claude adds it and deploys; then you press **Verify** and, under Sitemaps, submit `sitemap.xml`. (`00-hq/ROADMAP.md#L566-L566`)\nBull:\n- Connecting Google Search Console is entirely free and establishes baseline indexing for `https://kalpalabs.dpdns.org`. (`00-hq/ROADMAP.md#L566-L566`)\n- Submitting `sitemap.xml` accelerates discovery of pages following SEO update A190. (`00-hq/ROADMAP.md#L566-L566`)\nBear:\n- The task explicitly requires waiting until the SEO update A190 is live before execution. (`00-hq/ROADMAP.md#L566-L566`)\n- Manual verification steps require coordination between Akhil and Claude to insert the meta tag. (`00-hq/ROADMAP.md#L566-L566`)\nPre-mortem:\n- Three months later this went badly because: 1. Verification was attempted before update A190 went live, resulting in indexing errors (UNVERIFIED). 2. The URL prefix `https://kalpalabs.dpdns.org` changed or lapsed (UNVERIFIED). 3. The meta tag was misplaced during deployment, failing verification (UNVERIFIED). 4. Sitemap submission was skipped after verification, leaving pages unindexed (UNVERIFIED). 5. Google Search Console account access was lost or misconfigured (UNVERIFIED).\nMaths: No quantitative data or numerical calculations are available in the provided files.\nVerdict: RECOMMEND RECOMMEND - Free setup improves search visibility once A190 is live.\nMissing data: Confirmation that SEO update A190 is fully live.\nCheapest test: Open search.google.com/search-console and verify property readiness after A190 deploys (under 10 minutes).\nSources: `00-hq/ROADMAP.md`",
+   "gemini-3.5-flash-lite"
+  ]
+ },
+ {
+  "id": "D-C05",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Mantri",
+  "playbook": "decision-brief",
+  "kind": "advice",
+  "title": "Decision brief for C05: b1 · b1f: pick 15 salons from the cluster sheet (A08) (15 min) · 29 Oct: on hold",
+  "details": "Akhil's open decision C05 is the first file (ROADMAP.md line 607). Follow your SOP: data from the files only, bull vs bear, pre-mortem, then RECOMMEND / DON'T / INSUFFICIENT DATA. Advice only.",
+  "read": [
+   "00-hq/ROADMAP.md#L607-L607",
+   "01-botbhai/research/salon-booking-research-2026-12-23.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-25T00:00:00Z",
+  "source_task": "C05",
+  "updated": "2026-12-24T18:52:28Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Question: Should Akhil pick 15 salons from the cluster sheet (A08) for C05 (on hold until A87)?\nData:\n- `00-hq/ROADMAP.md#L607-L607`: C05 b1 · b1f: pick 15 salons from the cluster sheet (A08) (15 min) · 29 Oct: on hold until A87; list is for pilot invites later, nobody contacted.\nBull:\n- Selecting 15 salons takes only 15 minutes according to the roadmap task description (`00-hq/ROADMAP.md#L607-L607`).\n- The list prepares pilot invites for later use (`00-hq/ROADMAP.md#L607-L607`).\nBear:\n- The task is explicitly marked \"on hold until A87\" (`00-hq/ROADMAP.md#L607-L607`).\n- Nobody has been contacted yet, meaning execution is paused (`00-hq/ROADMAP.md#L607-L607`).\nPre-mortem:\n- Three months later this went badly because the salon targets in the cluster sheet (A08) became outdated before A87 unblocked outreach (UNVERIFIED).\n- Three months later this went badly because premature selection wasted 15 minutes while upstream prerequisites in A87 remained incomplete (UNVERIFIED).\n- Three months later this went badly because no payment keys or legal reads were ready for live salon onboarding (UNVERIFIED).\nMaths:\n- No quantitative data is available in the provided files.\nVerdict: DON'T - C05 is explicitly on hold until A87.\nMissing data:\n- Status of task A87.\nCheapest test: Check the roadmap status of A87 before touching the cluster sheet.\nSources: `00-hq/ROADMAP.md`",
+   "gemini-3.5-flash-lite"
+  ]
  }
 ]

@@ -168,7 +168,7 @@ test("sandbox, Earphones: asks for earphones first, speaks a number each step, d
   await until(() => t.$("sbVerdict").textContent === "Unlocked", "unlock");
   const ses = [...t.fake.state.sessions.values()].pop();
   assert.deepStrictEqual(t.w.spoken.slice(-4), ses.shifts.map(String), "one spoken number per step");
-  assert.strictEqual(t.$("camScreen").textContent, "6,561", "9 options per digit, said honestly");
+  assert.strictEqual(t.$("camScreen").textContent, "10,000", "offsets 0-9 (pen test F3): the camera learns nothing, said honestly");
   t.close();
 });
 

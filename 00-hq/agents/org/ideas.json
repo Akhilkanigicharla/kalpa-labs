@@ -1975,6 +1975,38 @@
    "rice": 0.0,
    "id": "IDEA0123",
    "at": "2026-12-24T19:25:24Z"
+  },
+  {
+   "title": "Browser Extension Quality & Reliability Overhaul",
+   "kind": "reliability",
+   "why": "The browser extensions category has the highest activity (16 tasks) but the lowest rating (3.0 stars) and lowest success rate (6/16 good), indicating significant quality or reliability issues that likely cause churn or lost sales. Fixing this stops the bleeding in the most active product line.",
+   "by": "product-gate",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0124",
+   "at": "2026-12-24T19:55:38Z"
+  },
+  {
+   "title": "Launch API Product Line",
+   "kind": "api",
+   "why": "The API category currently has 0 tasks and 0 good results, indicating a complete lack of productization or sales activity. Given Kalpa's capability to run on free tools, launching a sellable API (e.g., for exam data or chatbot logic) opens a new B2B revenue stream with high scalability.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0125",
+   "at": "2026-12-24T19:55:38Z"
   }
  ]
 }

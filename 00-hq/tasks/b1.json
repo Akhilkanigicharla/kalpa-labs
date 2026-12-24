@@ -1998,7 +1998,7 @@
   "owner": "Kavi",
   "title": "Weekly: 5 owner objections + short honest replies for BotBhai",
   "details": "List 5 objections a gym/salon/real-estate owner in Hyderabad would raise and a 2-line reply each, grounded only in the offer doc.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "01-botbhai/docs/OFFER.md"
   ],
@@ -2015,7 +2015,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b1-objections-20261222.md"
+  "output": "00-hq/knowledge/R-b1-objections-20261222.md",
+  "reviewed": "2026-12-24T19:55:35Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-seo-20261222",

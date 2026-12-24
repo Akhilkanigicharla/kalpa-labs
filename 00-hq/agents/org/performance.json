@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T19:25:23Z",
+ "at": "2026-12-24T19:55:36Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -543,7 +543,7 @@
    "dept": "marketing",
    "stars": 3.0,
    "n": 72,
-   "rejected": 35
+   "rejected": 36
   },
   {
    "agent": "YouTube manager",
@@ -622,7 +622,7 @@
    "role": "mkt-strategist",
    "dept": "marketing",
    "stars": 4.0,
-   "n": 20,
+   "n": 21,
    "rejected": 2
   },
   {
@@ -782,8 +782,8 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 3.5,
-   "n": 49,
-   "rejected": 13
+   "n": 50,
+   "rejected": 14
   },
   {
    "agent": "Privacy and data protection",
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-24T19:25:23Z",
+ "updated": "2026-12-24T19:55:36Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1047,7 +1047,7 @@
    "tasks": 14,
    "good": 2,
    "stars": 3.0,
-   "score": 3.17,
+   "score": 3.16,
    "rank_score": 0.0401,
    "provisional": false,
    "action": "keep",
@@ -1621,10 +1621,10 @@
    "name": "Instagram manager",
    "dept": "marketing",
    "tasks": 72,
-   "good": 34,
+   "good": 33,
    "stars": 3.0,
-   "score": 3.11,
-   "rank_score": 0.3613,
+   "score": 3.09,
+   "rank_score": 0.3483,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1740,11 +1740,11 @@
   "mkt-strategist": {
    "name": "Campaign strategist",
    "dept": "marketing",
-   "tasks": 20,
-   "good": 17,
+   "tasks": 21,
+   "good": 18,
    "stars": 4.0,
-   "score": 3.88,
-   "rank_score": 0.6396,
+   "score": 3.91,
+   "rank_score": 0.6536,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1980,11 +1980,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 49,
+   "tasks": 50,
    "good": 32,
    "stars": 3.5,
-   "score": 3.66,
-   "rank_score": 0.5131,
+   "score": 3.65,
+   "rank_score": 0.5014,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1995,7 +1995,7 @@
    "tasks": 3,
    "good": 0,
    "stars": 3.0,
-   "score": 3.05,
+   "score": 3.04,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2143,6 +2143,6 @@
   "sales": 0.664,
   "customer": 0.281,
   "finance": 0.5,
-  "legal": 0.654
+  "legal": 0.65
  }
 }

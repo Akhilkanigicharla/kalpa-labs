@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T08:27:34Z",
+ "at": "2026-12-24T08:56:57Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -54,8 +54,8 @@
    "role": "product-pm-extensions",
    "dept": "product",
    "stars": 3.0,
-   "n": 15,
-   "rejected": 9
+   "n": 16,
+   "rejected": 10
   },
   {
    "agent": "Product manager, apps and micro-apps",
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-24T08:27:34Z",
+ "updated": "2026-12-24T08:56:57Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -888,11 +888,11 @@
   "product-pm-extensions": {
    "name": "Product manager, browser extensions",
    "dept": "product",
-   "tasks": 15,
+   "tasks": 16,
    "good": 6,
    "stars": 3.0,
-   "score": 2.93,
-   "rank_score": 0.1982,
+   "score": 2.89,
+   "rank_score": 0.1848,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2129,10 +2129,10 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.597,
+ "company_mean": 0.596,
  "dept_mean": {
   "exec": 0.468,
-  "product": 0.395,
+  "product": 0.386,
   "rnd": 0.514,
   "eng": 0.437,
   "quality": 0.444,

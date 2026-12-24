@@ -173,3 +173,18 @@ test("sandbox timeline: Phone Veil pairing badge goes waiting -> scanned -> pair
   await until(() => /POST \/verify: match/.test(t.$("sbTimeline").textContent), "verdict");
   t.close();
 });
+
+test("delete account: needs the account name typed, then deletes and signs out with a plain message", async () => {
+  const fake = signedInWithProject();
+  const t = load("dashboard/index.html", { passkeys: true, fake, hash: "#settings" });
+  await until(() => !t.$("v-settings").hidden, "settings");
+  t.$("delAcct").click();
+  await until(() => t.$("dlgConfirm").hasAttribute("open"), "confirm");
+  assert.equal(t.$("cfGo").disabled, true);
+  t.$("cfType").value = "Test Shop"; t.$("cfType").dispatchEvent(new t.w.Event("input"));
+  assert.equal(t.$("cfGo").disabled, false);
+  t.$("cfGo").click();
+  await until(() => fake.state.deleted === true, "deleted on the server");
+  await until(() => !t.$("auth").classList.contains("hidden") && /deleted/.test(t.$("authMsg").textContent), "signed out with a message");
+  t.close();
+});

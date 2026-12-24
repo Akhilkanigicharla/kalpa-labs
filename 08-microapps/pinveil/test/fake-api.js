@@ -135,6 +135,11 @@ function createFake(opts = {}) {
     if (r === "plan") return out(200, { plan: st.plan, ...PLANS[st.plan], plan_until: st.planUntil || null, billing: "app-checkout", plans: PLANS,
       offers: { starter: { in: { month: "pinveil-starter-in" }, intl: { month: "pinveil-starter-intl", year: "pinveil-starter-year-intl" } },
                 pro: { in: { month: "pinveil-pro-in" }, intl: { month: "pinveil-pro-intl", year: "pinveil-pro-year-intl" } } } });
+    if (r === "account" && method === "DELETE") {
+      if (b.confirm !== st.owner.name) return err(400, "confirm_name", "Type the account name exactly to delete it.");
+      st.deleted = true; st.signedIn = false; st.projects = [];
+      return out(200, { deleted: true, projects: 0 });
+    }
     if (r === "billing/redeem" && method === "POST") {
       const u = b.unlock || {}, plan = { "pinveil-starter": "starter", "pinveil-pro": "pro" }[u.item];
       if (st.billingOff) return err(503, "billing_off", "Online payments aren't switched on yet. Nothing was charged.");

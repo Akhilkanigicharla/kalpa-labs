@@ -229,6 +229,32 @@ export async function dash(ctx, req, route) {
     return json(200, { data, has_more: ids.length > limit });
   }
 
+  if (R === "DELETE account") {
+    // Right to erasure (ENG 118, DPDP/GDPR): the owner types the account name; everything of theirs goes. Keys, passkeys,
+    // projects and the owner record are gone before the answer; the bulk rows (end-user PIN records, events, deliveries,
+    // usage counts, audit lines) are deleted right after it (waitUntil). The bill/<payment> marker stays so a paid
+    // unlock can't upgrade a second account; it holds no personal data.
+    const b = await readBody(req);
+    if (typeof b.confirm !== "string" || b.confirm.trim() !== owner.name) fail(400, "confirm_name", "Type the account name exactly to delete it.");
+    const pids = owner.projects || [], bulk = [];
+    for (const pid of pids) {
+      const p = await store.get("proj/" + pid, { type: "json" });
+      if (!p || p.owner !== owner.id) continue;
+      for (const m of ["test", "live"]) if (p.keys && p.keys[m]) { await store.delete("key/" + p.keys[m].sk); await store.delete("key/" + p.keys[m].pk); }
+      if ((p.origins || []).length) await setOrigins(store, pid, owner.id, []);
+      await store.delete("proj/" + pid);
+      for (const env of [pid + ".t", pid + ".l"]) bulk.push("acct/" + env + "/", "evt/" + env + "/", "dlv/" + env + "/");
+      bulk.push("use/" + pid + "/");
+    }
+    for (const c of owner.creds || []) await store.delete("cred/" + sha(c.id));
+    bulk.push("aud/" + owner.id + "/");
+    await store.delete("owner/" + owner.id);
+    const s = await signedIn(ctx, req);
+    if (s) await store.delete("dses/" + s.sid);
+    ctx.defer((async () => { for (const prefix of bulk) { const { blobs } = await store.list({ prefix }); for (const x of blobs) await store.delete(x.key); } })());
+    return withCookies(json(200, { deleted: true, projects: pids.length }), [cookieLine(COOKIE, "", 0)]);
+  }
+
   if (R === "GET projects") {
     const ps = await Promise.all((owner.projects || []).map((p) => store.get("proj/" + p, { type: "json" })));
     return json(200, { data: ps.filter((p) => p && p.owner === owner.id).map(publicProject) });

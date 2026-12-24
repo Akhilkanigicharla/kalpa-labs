@@ -126,3 +126,23 @@ test("admin errors: an unexpected server error is listed with the route pattern 
   const errs = await adm(env, "GET", "errors");
   assert.ok(errs.data.data.some((e) => e.route === "dash/projects/:id/usage" && e.owner === owner.id && /blob read failed/.test(e.message)), JSON.stringify(errs.data));
 });
+
+test("delete account (ENG 118): the name must be typed; keys, passkeys, projects, PIN records, events and the owner are gone", async () => {
+  const env = withAdmin();
+  const { j, owner, id } = await signUp(env, "Gone Shop");
+  const pid = await newProject(env, j, "Desk");
+  const k = await dash(env, j, "POST", `projects/${pid}/keys`, { body: { mode: "test" } });
+  const sk = { authorization: "Bearer " + k.data.secret_key };
+  await dash(env, j, "PUT", `projects/${pid}/origins`, { body: { origins: ["https://desk.example"] } });
+  assert.equal((await call(env, "POST", "accounts", { body: { user: "cust_1", pin: "4821" }, headers: sk })).status, 200);
+  assert.equal((await dash(env, j, "DELETE", "account", { body: { confirm: "Wrong" } })).status, 400);
+  const del = await dash(env, j, "DELETE", "account", { body: { confirm: "Gone Shop" } });
+  assert.equal(del.status, 200); assert.equal(del.data.projects, 1);
+  assert.match(del.headers.get("set-cookie"), /Max-Age=0/);
+  const left = (await env.store.list({ prefix: "" })).blobs.map((b) => b.key);
+  for (const bad of ["owner/" + owner.id, "proj/" + pid, "acct/" + pid, "aud/" + owner.id, "evt/" + pid])
+    assert.ok(!left.some((x) => x.startsWith(bad)), bad + " still stored: " + left.filter((x) => x.startsWith(bad)).join());
+  assert.equal((await call(env, "POST", "accounts", { body: { user: "cust_2", pin: "4821" }, headers: sk })).status, 401, "keys no longer work");
+  assert.equal((await dash(env, j, "GET", "me")).status, 401, "signed out");
+  assert.ok(id);
+});

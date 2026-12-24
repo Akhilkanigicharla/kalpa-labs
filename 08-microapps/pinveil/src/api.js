@@ -134,6 +134,7 @@
       loginOptions: function () { return post("/dash/login/options", {}); },
       loginVerify: function (response) { return post("/dash/login/verify", { response: response }); },
       logout: function () { return post("/dash/logout", {}); },
+      deleteAccount: function (name) { return request("DELETE", "/dash/account", { body: { confirm: name } }); },
       projects: function () { return get("/dash/projects"); },
       createProject: function (name) { return post("/dash/projects", { name: name }); },
       renameProject: function (id, name) { return request("PATCH", "/dash/projects/" + enc(id), { body: { name: name } }); },

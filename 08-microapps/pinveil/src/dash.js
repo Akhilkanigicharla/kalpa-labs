@@ -540,6 +540,19 @@
   function signOut() {
     D.logout().catch(function () { /* the cookie is cleared either way */ }).then(function () { signedOut("You're signed out."); });
   }
+  $("delAcct").addEventListener("click", function () {
+    var btn = $("delAcct");
+    confirmAction({ title: "Delete your PinVeil account?", action: "Delete everything", danger: true, typeName: me.name,
+      text: "Every project, key, website, webhook, your customers' PIN records, events, usage and passkeys are deleted. Anything using your keys stops at once. This can't be undone." })
+      .then(function (yes) {
+        if (!yes) return;
+        setBusy(btn, true, "Deleting…");
+        D.deleteAccount(me.name).then(function () {
+          try { g.localStorage.removeItem("pinveil-project"); } catch (e) { /* private mode */ }
+          signedOut("Your account and its data are deleted. Thank you for trying PinVeil.");
+        }).catch(function (err) { if (!guard(err)) S.toast(err.message); }).then(function () { setBusy(btn, false); });
+      });
+  });
   $("signOut").addEventListener("click", signOut);
   $("signOut2").addEventListener("click", signOut);
 

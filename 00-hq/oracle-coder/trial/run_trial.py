@@ -10,7 +10,7 @@ sys.path[:0] = [os.path.join(ROOT, "00-hq", p) for p in ("autoship", "agents", "
 import autoship as A, build_tasks as B, runner  # noqa: E402
 import dsh_engine as D  # noqa: E402
 
-HIDDEN = {"T-b6-spend-jump": "hidden_spend_jump.py"}
+HIDDEN = {"T-b6-spend-jump": "hidden_spend_jump.py", "T-A113-fixlist": "hidden_fixlist.py"}
 USER, MODEL, MINUTES = os.environ["KL_BUILD_USER"], os.environ["MODEL"], int(os.environ.get("MINUTES", "60"))
 
 

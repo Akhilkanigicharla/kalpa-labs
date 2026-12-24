@@ -22,7 +22,7 @@ jobs:
     needs: pick
     runs-on: ubuntu-24.04
     timeout-minutes: 170
-    strategy: { fail-fast: false, max-parallel: 1, matrix: { engine: [builder, dsh] } }
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { include: [ { engine: builder, task: T-b6-spend-jump }, { engine: dsh, task: T-A113-fixlist }, { engine: builder, task: T-A113-fixlist } ] } }
     env: { MODEL: "${{ needs.pick.outputs.model }}", LOG: /tmp/calls.jsonl, KL_BUILD_USER: kalpabuild }
     steps:
       - uses: actions/checkout@v4
@@ -60,10 +60,10 @@ jobs:
           UPSTREAM="$U" UPSTREAM_KEY="$UPSTREAM_KEY" nohup python3 00-hq/oracle-coder/trial/proxy.py 9000 >/tmp/proxy.log 2>&1 &
           sleep 2; curl -sf http://127.0.0.1:9000/v1/models
       - name: Same task, ${{ matrix.engine }}
-        env: { DSH_BIN: /opt/kalpa-coder/npm/bin/dsh, MINUTES: "120", KL_LOCAL_MAX_TOKENS: "8000", KL_LOCAL_TIMEOUT: "2700" }
-        run: KL_LOCAL_NAME="$MODEL" python3 00-hq/oracle-coder/trial/run_trial.py ${{ matrix.engine }} T-b6-spend-jump "$RUNNER_TEMP/out"
+        env: { DSH_BIN: /opt/kalpa-coder/npm/bin/dsh, MINUTES: "120", KL_LOCAL_MAX_TOKENS: "32000", KL_LOCAL_TIMEOUT: "2700" }
+        run: KL_LOCAL_NAME="$MODEL" python3 00-hq/oracle-coder/trial/run_trial.py ${{ matrix.engine }} ${{ matrix.task }} "$RUNNER_TEMP/out"
       - if: always()
         run: cat /tmp/calls.jsonl /tmp/proxy.log 2>/dev/null; cp /tmp/calls.jsonl "$RUNNER_TEMP/out/" 2>/dev/null || true
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "trial-${{ matrix.engine }}", path: "${{ runner.temp }}/out", if-no-files-found: ignore }
+        with: { name: "trial-${{ matrix.engine }}-${{ matrix.task }}", path: "${{ runner.temp }}/out", if-no-files-found: ignore }

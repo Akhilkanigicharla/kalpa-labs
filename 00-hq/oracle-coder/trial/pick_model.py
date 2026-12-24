@@ -4,7 +4,7 @@ Prints model= and upstream= for GITHUB_OUTPUT; model=local when none answers. Th
 import json, os, sys, urllib.error, urllib.request
 
 BASE, KEY = "https://openrouter.ai/api/v1", os.environ.get("OPENROUTER_API_KEY", "")
-WANT = ["qwen3-coder", "qwen/qwen3", "deepseek", "z-ai/glm", "moonshotai", "minimax", "nemotron-3", "gpt-oss-120b", "gemma-4-31b", "gpt-oss-20b"]
+WANT = ["nemotron-3.5-super-vl"]  # round 2 on the same model as round 1; the wider list is in the first commit
 TOOL = [{"type": "function", "function": {"name": "write_file", "description": "write a file", "parameters": {
     "type": "object", "properties": {"path": {"type": "string"}, "text": {"type": "string"}}, "required": ["path", "text"]}}}]
 

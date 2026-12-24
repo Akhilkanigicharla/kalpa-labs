@@ -1,10 +1,10 @@
 {
  "calls": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 14,
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 16,
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 6,
-  "GEMINI_API_KEY|gemini-3.6-flash": 8,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 6,
-  "GEMINI_API_KEY|gemma-4-31b-it": 13
+  "GEMINI_API_KEY|gemini-3.6-flash": 10,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 7,
+  "GEMINI_API_KEY|gemma-4-31b-it": 15
  },
  "date": "2026-12-24",
  "spent": [],

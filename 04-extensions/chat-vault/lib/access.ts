@@ -1,5 +1,6 @@
 // "What this extension can see": built from the extension's real manifest and the optional access the person has granted,
 // so the words on the Privacy screen can never drift from what Chrome actually allows. Pure; the screen is views/access.ts.
+import { MODEL_MB } from "./semantic";
 
 export interface ManifestLike {
   permissions?: string[];
@@ -25,6 +26,7 @@ const ALWAYS: Record<string, string> = {
   storage: "Keep your vault in this browser's own storage for this extension.",
   unlimitedStorage: "Store a large vault without Chrome clearing it to save space.",
   sidePanel: "Show its side panel next to the page you're on.",
+  offscreen: "Run meaning search in a hidden page of its own, on this computer.",
   history: "Read your browsing history. It looks only for AI chat pages and keeps just their titles and links.",
   identity: "Sign in to your own Google account (only for a Google Drive backup).",
   tabs: "See the address and title of every tab you have open.",
@@ -43,7 +45,7 @@ type Kind = "model" | "drive" | "pass" | "other";
 const kindOf = (host: string): Kind => (host === "huggingface.co" || host.endsWith("hf.co") ? "model" : host === "www.googleapis.com" ? "drive" : host.includes("kalpalabs") ? "pass" : "other");
 function originWords(kind: Kind, hosts: string[]): string {
   const where = hosts.join(" and ");
-  if (kind === "model") return `Download the language model for meaning search from ${where}, once, if you turn meaning search on. It's a data file (about 23 MB), not code, and no chat is ever sent.`;
+  if (kind === "model") return `Download the language model for meaning search from ${where}, once, if you turn meaning search on. It's a data file (about ${MODEL_MB} MB), not code, and no chat is ever sent.`;
   if (kind === "drive") return "Talk to your own Google Drive, for a Google Drive backup.";
   if (kind === "pass") return `Ask ${where} to confirm a pass you paid for, sending only its payment ID. Not used while everything is free.`;
   return `Contact ${where}.`;

@@ -1,5 +1,5 @@
 {
-  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). 22 Dec 2026 Akhil said yes to the worldwide prices (\"yes and merge all\"): Map Story video $20 abroad, Telugu naming kit $9.99 abroad (naming-kit-intl, off until the kit opens). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/. SearchMyAIChats Pro (19 Dec 2026, b4; Akhil picked the product, prices are the plan's starting prices ₹199/mo ₹1,499/yr, $4.99/mo $39/yr): on_sale false until his go; after paying, the buyer pastes the payment ID in the extension's Pro screen (unlocks chatvault); /chat-vault/ product page still to make before going on sale.",
+  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). 22 Dec 2026 Akhil said yes to the worldwide prices (\"yes and merge all\"): Map Story video $20 abroad, Telugu naming kit $9.99 abroad (naming-kit-intl, off until the kit opens). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/. SearchMyAIChats Pro (19 Dec 2026, b4; Akhil picked the product, prices are the plan's starting prices ₹199/mo ₹1,499/yr, $4.99/mo $39/yr): on_sale false until his go; after paying, the buyer pastes the payment ID in the extension's Pro screen (unlocks chatvault); 24 Dec 2026: payments off and the extension free (PAYMENTS_ON=false); the customer-facing off/what text says so and names no price or Pro features; amounts stay only for the app-pay guard test.",
   "items": {
     "photo-in": {
       "name": "Kalpa Photo Studio: clean photos for 30 days",
@@ -139,8 +139,8 @@
       "app": "/chat-vault/",
       "app_name": "SearchMyAIChats",
       "next": "Back to SearchMyAIChats",
-      "off": "SearchMyAIChats Pro isn't on sale yet. Everything free in the extension works fully now.",
-      "what": "Pro for SearchMyAIChats: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
+      "off": "SearchMyAIChats is free, and nothing is for sale. Every feature in the extension works without paying.",
+      "what": "SearchMyAIChats is a free Chrome extension that keeps your AI chats in your own browser and searches them by words or meaning. Payments are switched off, so nothing is charged."
     },
     "chatvault-year-in": {
       "name": "SearchMyAIChats Pro, 1 year",
@@ -152,8 +152,8 @@
       "app": "/chat-vault/",
       "app_name": "SearchMyAIChats",
       "next": "Back to SearchMyAIChats",
-      "off": "SearchMyAIChats Pro isn't on sale yet. Everything free in the extension works fully now.",
-      "what": "Pro for SearchMyAIChats: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
+      "off": "SearchMyAIChats is free, and nothing is for sale. Every feature in the extension works without paying.",
+      "what": "SearchMyAIChats is a free Chrome extension that keeps your AI chats in your own browser and searches them by words or meaning. Payments are switched off, so nothing is charged."
     },
     "chatvault-month-intl": {
       "name": "SearchMyAIChats Pro, 1 month",
@@ -165,8 +165,8 @@
       "app": "/chat-vault/",
       "app_name": "SearchMyAIChats",
       "next": "Back to SearchMyAIChats",
-      "off": "SearchMyAIChats Pro isn't on sale yet. Everything free in the extension works fully now.",
-      "what": "Pro for SearchMyAIChats: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
+      "off": "SearchMyAIChats is free, and nothing is for sale. Every feature in the extension works without paying.",
+      "what": "SearchMyAIChats is a free Chrome extension that keeps your AI chats in your own browser and searches them by words or meaning. Payments are switched off, so nothing is charged."
     },
     "chatvault-year-intl": {
       "name": "SearchMyAIChats Pro, 1 year",
@@ -178,8 +178,8 @@
       "app": "/chat-vault/",
       "app_name": "SearchMyAIChats",
       "next": "Back to SearchMyAIChats",
-      "off": "SearchMyAIChats Pro isn't on sale yet. Everything free in the extension works fully now.",
-      "what": "Pro for SearchMyAIChats: unlimited folders and saved prompts, export your whole vault for Obsidian or Notion, passphrase-locked backups, smart tag suggestions and every code snippet. Your chats stay on your computer; we only ever see this payment."
+      "off": "SearchMyAIChats is free, and nothing is for sale. Every feature in the extension works without paying.",
+      "what": "SearchMyAIChats is a free Chrome extension that keeps your AI chats in your own browser and searches them by words or meaning. Payments are switched off, so nothing is charged."
     },
     "chartstory-in": {
       "name": "Chart Story skill for Claude",

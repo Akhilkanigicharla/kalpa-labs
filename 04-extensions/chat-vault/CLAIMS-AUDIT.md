@@ -30,7 +30,7 @@ How:
 | No remote code | Works | The page rules allow only the extension's own scripts |
 | Pro check sends only the payment ID | True in code (payments are off) | `lib/pro.ts` |
 | Delete everything in Settings | Works | The button is there and labelled |
-| (not stated before) "Match meaning" downloads a model | **Added to the page** | Off until turned on; one download of about 23 MB from Hugging Face, after Chrome asks |
+| (not stated before) "Match meaning" downloads a model | **Added to the page** (superseded 24 Dec: the model is now about 123 MB, see below) | Off until turned on; one download from Hugging Face, after Chrome asks |
 
 ## Site terms (read 23 Dec 2026; an AI read, not a lawyer's opinion)
 Six of the seven sites ban automatic copying or extraction of content in their terms: OpenAI, Anthropic, DeepSeek, xAI,
@@ -68,3 +68,22 @@ Decisions, with the research behind them (three sources each where they exist):
 Tests: tests/exports.test.ts (2026-shaped export files from MIT/Apache repos, credited in tests/fixtures/exports/README.md, one a real cleaned ChatGPT export), tests/history.test.ts, and tests/e2e/routes.e2e.mjs in real Chrome (history list from real Chrome history, all 7 exports in one go, merge with a history link, search, auto-save warning, removal, no network).
 
 Still open: one real export per site from a real account (Akhil's or a test account) to confirm Gemini's titleUrl, Perplexity's link rule and Grok's delivery; real signed-in tab titles per site.
+
+## 24 Dec 2026: product page and store listing rebuilt so every claim is proven
+
+The product page (`00-hq/site/chat-vault/`), the store listing (`STORE-LISTING.md`, with a sentence-by-sentence claims
+table), the manifest summary and the privacy notice (`/privacy#chat-vault`, version 1.2) were rewritten from the facts
+measured in CI on 24 Dec 2026. What changed in the claims, and why:
+
+| Claim | Now | Evidence and honest limits |
+|---|---|---|
+| DeepSeek in the import list | **Kept, with a note** | The 23 Dec audit removed it because no official DeepSeek export could be confirmed. DeepSeek offers Settings › Data › Export data (one third-party guide, Sep 2026, in the legal read 2.4), and our reader passes 2026-shaped test files (`tests/exports.test.ts`, `routes.e2e.mjs`). Still not checked against a real DeepSeek export file; the page does not claim more than "import its export file". |
+| Perplexity export file | **Page and listing say "no export file"** (owner's brief) | The legal read found no self-serve export (single source). The code still reads a Perplexity-shaped file (`lib/importers.ts`) and the Import screen still shows Perplexity export steps (`lib/export-guides.ts`) and "Import its export file instead" in the sync card. **Open:** make the app match (hide the Perplexity export steps) or confirm a real export and change the page. |
+| Optional account sync (ChatGPT, Claude, Gemini) | **Added**, worded as "optional, on your click" | Off by default, per site, after the notice; runs only on Sync now; one request at a time, 2.5 s apart (Claude 4 s) plus jitter; at most 300 chats a site a day; stops on sign-in, check page or unexpected answer (`tests/sync*.test.ts`). **Not yet run on a real signed-in account, and `tests/e2e/sync.e2e.mjs` has not run on GitHub yet.** Never described as automatic, as cloud sync or as tested live. DeepSeek and Grok: "not yet"; Perplexity and Copilot: no. |
+| Meaning search | **Proven in real Chrome** | `tests/e2e/meaning.e2e.mjs` downloads the pinned model (IBM Granite Embedding 97M, Apache-2.0, 123,173,845 bytes, SHA-256 checked) on GitHub's runner and finds the sourdough chat for "bread recipe". The size on every page is "about 123 MB". The in-app Privacy line still said "about 23 MB"; fixed to read `MODEL_MB` (`lib/access.ts`). |
+| Meaning search quality | **Stated without a percentage** | CI step "Search quality" (`scripts/eval-search.ts`): top 3 for 11 of 12 questions phrased without the chat's words in most runs, words alone 6 of 12. **The eval is flaky** (the count varies from run to run), so pages say only "finds chats by meaning, even when you don't remember the words". |
+| Search speed | **"Results appear as you type", about 20 ms per key with 5,000 chats** | `keys.e2e.mjs` (median per key, 5,000 chats). The older "273-275 ms per search" row above was a different measure (whole-history search in the claims run). |
+| Import speed | **5,000-chat ChatGPT export in about 5.5 s; re-import skips duplicates** | `claims.e2e.mjs`; `tests/import-flow.test.ts`. The 12 MB Takeout zip (about 11 ms CPU, `tests/import-files.test.ts`) is said only as "a fraction of a second" where used. |
+| Auto-save on visit | **Not advertised** | It exists (off by default, per site, names the site's terms first; `routes.e2e.mjs`). It is disclosed in the privacy notice and the FAQ "Will it slow down the AI sites?", but not sold as a feature. |
+| Prices and Pro | **Removed from the page, listing and catalog text** | `PAYMENTS_ON = false`. The catalog offers keep their amounts (guarded by `app-pay.test.mjs`) with `on_sale: false`; their customer-facing text now says the extension is free. |
+| "Private" | **No absolutes** | Pages list the three network uses (model download, sync to the AI site, the on/off list) instead of "100% private". |

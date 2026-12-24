@@ -19,7 +19,8 @@ export default defineConfig({
   vite: () => ({ resolve: { alias: { "onnxruntime-web/webgpu": fileURLToPath(new URL("./node_modules/onnxruntime-web/dist/ort.wasm.min.mjs", import.meta.url)) } } }),
   manifest: {
     name: BRAND.name,
-    description: "Save, search and export your AI chats from ChatGPT, Claude, Gemini and more, privately on your own computer.",
+    // The Chrome Web Store summary (132 characters at most); same words as STORE-LISTING.md, each claim proven in its claims table.
+    description: "Save and search your AI chats from ChatGPT, Claude, Gemini and 4 more sites, by words or meaning. Kept in your browser. Free.",
     // E2E_HISTORY=1 only for the end-to-end test build: a test cannot press Chrome's "Allow" box for an optional permission.
     permissions: ["storage", "unlimitedStorage", "sidePanel", "offscreen", ...(process.env.E2E_HISTORY ? (["history"] as const) : [])],
     host_permissions: HOSTS.map((h) => `https://${h}/*`),

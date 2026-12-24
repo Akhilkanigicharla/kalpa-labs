@@ -33,6 +33,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install pillow==13.0.0
       - run: python3 00-hq/marketing/autopilot/test_autopilot.py && python3 00-hq/marketing/autopilot/test_formats.py && python3 00-hq/marketing/autopilot/test_links.py
+      - run: python3 00-hq/marketing/autopilot/test_ig_login.py   # Instagram API with Unified Login, fake tokens only
       - run: python3 00-hq/marketing/swarm/test_swarm.py && python3 00-hq/marketing/swarm/test_focus.py
       - run: python3 00-hq/marketing/ml/test_ml.py
       - run: python3 00-hq/marketing/autopilot/autopilot.py status

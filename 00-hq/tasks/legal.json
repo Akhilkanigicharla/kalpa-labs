@@ -1651,7 +1651,7 @@
   "created": "2026-12-24T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r4",
   "pack": true,
-  "updated": "2026-12-24T03:24:58Z",
+  "updated": "2026-12-24T03:51:57Z",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -1688,8 +1688,9 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "CEO-b2-20261223-2",
-  "updated": "2026-12-24T03:28:30Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-24T03:55:09Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0
  },
  {
   "id": "L-R-b4-seo-20261223",

@@ -28,6 +28,7 @@ const Flow = require("../flowform.js"); // A285 WhatsApp Flows booking form
 const Cost = require("../costmeter.js"); // A287 WhatsApp message cost meter
 const { parseDayClose } = require("../automations.js");
 const { humanize, detectLanguage, typingDelayMs, mirrorLanguage } = require("../humanize.js");
+const Turn = require("./salonturn.js"); // spelling, safety net, reminder taps, miss counter, opt-in record (salon booking hardening)
 const sleep = (ms) => new Promise((r) => setTimeout(r, process.env.NO_DELAY ? 0 : ms));
 const IGNORE = new Set(["reaction", "system", "unsupported", "ephemeral", "request_welcome", "order"]);
 
@@ -90,7 +91,7 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
   const [[sess], [prev], busy] = await Promise.all([
     L.db(`sessions?client_id=eq.${client.id}&contact=eq.${L.enc(contact)}&select=state&limit=1`),
     L.db(`leads?client_id=eq.${client.id}&contact=eq.${L.enc(contact)}&select=name,details,status,source,marketing_opt_in&limit=1`),
-    L.busySlots(client.id),
+    L.busySlots(client.id, (client.config || {}).time_zone),
   ]);
   const state0 = sess ? sess.state : BotBhai.newState();
   // A285: a finished booking form arrives as nfm_reply; its answers replay through the same chat steps
@@ -116,9 +117,14 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
   // "known" = a name the customer typed in an earlier booking (not just their WhatsApp profile name)
   const known = prev && prev.details && prev.details.customer_name ? { name: prev.details.customer_name, lastService: prev.details.service || prev.details.goal } : null;
   const bot = BotBhai.createBot(client.niche, client.config);
+  const cfg = client.config || {}; const detected = detectLanguage(text); const meta = { contact, profileName, source: "whatsapp", busy, known };
+  // Before the engine and any model: reminder taps, "insaan se baat" / upset / STOP, then spelling (salonturn.js)
+  const turn = form ? { text } : Turn.prepare(bot, state0, msg, text, { contact, detected });
+  const lang0 = Turn.langFor(text, detected, state0);
   let out = form ? Flow.replay(bot, BotBhai.newState, form.texts, { contact, profileName, source: "whatsapp", busy }, { lang: state0.lang, lead: state0.lead })
-    : bot.handle(state0, text, { contact, profileName, source: "whatsapp", busy, known });
-  if (!form) out = await AI.aiRescue(bot, out, { contact, profileName, source: "whatsapp", busy, known }, client, { ask: exports.ask }); // A87
+    : turn.final ? turn.final : turn.guard ? Turn.handOver(bot, state0, turn.guard, meta, cfg, lang0, Turn.WHY[turn.guard]) : bot.handle(state0, turn.text, meta);
+  if (!form && !turn.final && !turn.guard) out = Turn.afterEngine(bot, await AI.aiRescue(bot, out, meta, client, { ask: exports.ask }), meta, cfg, lang0); // A87
+  const final = !!(turn.final || turn.guard || out.final); // already in the customer's language: no rewording or translation
 
   // Calendar first: if someone grabbed the slot a millisecond ago, offer the rest instead of a false confirmation
   if (!(await L.applyCalendarEvents(client, contact, out.events, "whatsapp"))) {
@@ -128,12 +134,11 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
   }
 
   // Human touch: persona, greeting, variety, empathy, then the customer's language
-  const detected = detectLanguage(text);
   const lang = detected !== "en" ? detected : (state0.lang || "en");
   out.state.lang = lang;
-  const cfg = client.config || {};
-  const h = humanize(out.replies, { setup: client.niche, business: cfg.business || client.name, persona: cfg.persona, firstContact: !sess, userText: text, contact, turn: out.state.turns, nowMs: Date.now() });
-  const replies = await mirrorLanguage(h.replies, lang, { apiKey: process.env.GROQ_API_KEY, router: { url: process.env.LLM_ROUTER_URL, key: process.env.LLM_ROUTER_KEY } }); // A120 fallback
+  const h = final ? { replies: out.replies, handoff: false } : humanize(out.replies, { setup: client.niche, business: cfg.business || client.name, persona: cfg.persona, firstContact: !sess, userText: text, contact, turn: out.state.turns, nowMs: Date.now() });
+  const replies = final ? h.replies : await mirrorLanguage(h.replies, lang, { apiKey: process.env.GROQ_API_KEY, router: { url: process.env.LLM_ROUTER_URL, key: process.env.LLM_ROUTER_KEY } }); // A120 fallback
+  replies.push(...(await Turn.record(client, contact, out, Turn.langFor(text, detected, out.state)))); // opt-in notice + consent, outcomes, freed slots
   if (h.handoff && !out.state.minor) { // complaint: a person takes over this chat for 2 hours
     out.state.humanUntil = new Date(Date.now() + ((cfg.handoff_hours || 2) * 3.6e6)).toISOString();
     out.events.push({ type: "handoff", text: `⚠️ Unhappy customer ${profileName || contact}: "${text.slice(0, 160)}" — bot paused for this chat; please reply personally.` });
@@ -142,7 +147,7 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
   ctx.sent = true;
   if (replies.length) await typing(phoneNumberId, msg.id);
   let budget = 4000; // stay well inside Meta's webhook timeout
-  for (const r of replies) { const d = Math.min(typingDelayMs(r.text), budget); budget -= d; await sleep(d); await L.sendReply(phoneNumberId, contact, r).catch((e) => console.error("send", e.message)); }
+  for (const r of replies) { const d = Math.min(typingDelayMs(r.text), budget); budget -= d; await sleep(d); await L.sendReply(phoneNumberId, contact, Object.assign({ lang: Turn.langFor(text, detected, out.state) }, r)).catch((e) => console.error("send", e.message)); }
   // A285: when a chat booking starts, also offer the one-screen form (chat question stays as the fallback)
   if (!form && cfg.flow_id && process.env.WA_APP_SECRET && state0.step === -1 && out.state.step === 0 && Flow.supports(bot.config))
     await L.graph(`${phoneNumberId}/messages`, { method: "POST", body: Flow.message(contact, { flowId: cfg.flow_id, token: Flow.makeToken(String(client.id), contact, process.env.WA_APP_SECRET, Date.now()), text: cfg.flow_text, cta: cfg.flow_cta }) }).catch((e) => console.error("flow send", e.message));
@@ -151,6 +156,7 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
     fetch(`${process.env.VOICE_SERVER_URL}/voicenote`, { method: "POST", headers: { "Content-Type": "application/json", "X-BotBhai-Key": process.env.VOICE_SERVER_KEY }, body: JSON.stringify({ phone_number_id: phoneNumberId, to: contact, text: replies.map((r) => r.text).join("\n"), lang, setup: client.niche }), signal: AbortSignal.timeout(8000) }).catch(() => {});
 
   for (const e of out.events) {
+    if (e.type === "handoff") e.text += await Turn.transcript(client, contact, text); // the owner reads the chat, not "call them back"
     if (["notify_owner", "handoff", "forward_to_owner"].includes(e.type)) await L.alertOwner(client, e.type === "handoff" ? inboxHint(e.text) : e.text);
     if (e.type === "handoff") await Push.handoff(client, contact, e.text); // A134: owner app on the home screen
     if (e.type === "opt_out") await L.db(`members?client_id=eq.${client.id}&phone=eq.${L.enc(contact)}`, { method: "PATCH", prefer: "return=minimal", body: { opted_out: true } }).catch(() => {});
@@ -159,7 +165,7 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
     // Inbox columns (A04): assigned_to and notes are left out on purpose, so a new message never wipes them.
     L.db("sessions?on_conflict=client_id,contact", { method: "POST", prefer: "resolution=merge-duplicates,return=minimal", body: Object.assign(
       { client_id: client.id, contact, state: out.state, updated_at: new Date().toISOString(), last_inbound_at: new Date().toISOString() }, L.inboxStatus(out.state)) }),
-    out.state.minor ? L.forgetMinor(client, contact) : L.saveLead(client, contact, out.lead, prev), // A351
+    out.state.minor ? L.forgetMinor(client, contact) : out.lead ? L.saveLead(client, contact, Object.assign({}, out.lead, { lang: Turn.langFor(text, detected, out.state) }), prev) : null, // A351; lang picks the reminder template
     !out.state.minor && L.db("messages", { method: "POST", prefer: "return=minimal", body: [{ client_id: client.id, contact, direction: "in", author: "customer", body: text }, ...replies.map((r) => ({ client_id: client.id, contact, direction: "out", author: AI.authorOf(out), body: r.text }))] }),
   ]);
 }
@@ -189,6 +195,7 @@ exports.handler = async (event) => {
       }
     }
     if ((v.statuses || []).length) { // A287 cost meter: Meta's pricing object per delivered message
+      await Turn.reminderStatuses(v.statuses); // reminder results for the owner view (never throws)
       try {
         const [client] = await L.db(`clients?phone_number_id=eq.${L.enc(pnid)}&select=id&limit=1`);
         const rows = client ? v.statuses.slice(0, 100).map((s) => Cost.chargeFromStatus(s, client.id)).filter(Boolean) : [];

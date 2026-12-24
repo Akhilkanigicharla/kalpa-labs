@@ -713,7 +713,7 @@
   "owner": "Spardha",
   "title": "Competitor read-out: exam kits (Friday)",
   "details": "Follow your SOP for the exam kits. Date every fact with its file's date; data older than 60 days is a gap.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/research/a151-exam-market.md",
    "03-kits/docs/go-to-market-2026-12-04.md"
@@ -722,7 +722,17 @@
   "recurring": "rivals-kits",
   "playbook": "competitor-analyst",
   "kind": "advice",
-  "context_chars": 20000
+  "context_chars": 20000,
+  "updated": "2026-12-24T19:53:05Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-rivals-kits-20261225.md"
  },
  {
   "id": "D-C66",
@@ -766,15 +776,18 @@
    "01-botbhai/research/salon-booking-research-2026-12-23.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "C05",
-  "updated": "2026-12-24T19:22:50Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Question: Should Akhil pick 15 salons from the cluster sheet (A08) for C05 (on hold until A87)?\nData:\n- `00-hq/ROADMAP.md#L607-L607`: C05 b1 · b1f: pick 15 salons from the cluster sheet (A08) (15 min) · 29 Oct: on hold until A87; list is for pilot invites later, nobody contacted.\nBull:\n- Selecting 15 salons takes only 15 minutes according to the roadmap task description (`00-hq/ROADMAP.md#L607-L607`).\n- The list prepares pilot invites for later use (`00-hq/ROADMAP.md#L607-L607`).\nBear:\n- The task is explicitly marked \"on hold until A87\" (`00-hq/ROADMAP.md#L607-L607`).\n- Nobody has been contacted yet, meaning execution is paused (`00-hq/ROADMAP.md#L607-L607`).\nPre-mortem:\n- Three months later this went badly because the salon targets in the cluster sheet (A08) became outdated before A87 unblocked outreach (UNVERIFIED).\n- Three months later this went badly because premature selection wasted 15 minutes while upstream prerequisites in A87 remained incomplete (UNVERIFIED).\n- Three months later this went badly because no payment keys or legal reads were ready for live salon onboarding (UNVERIFIED).\nMaths:\n- No quantitative data is available in the provided files.\nVerdict: DON'T - C05 is explicitly on hold until A87.\nMissing data:\n- Status of task A87.\nCheapest test: Check the roadmap status of A87 before touching the cluster sheet.\nSources: `00-hq/ROADMAP.md`",
-   "gemini-3.5-flash-lite"
-  ]
+  "updated": "2026-12-24T19:50:55Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/D-C05.md"
  }
 ]

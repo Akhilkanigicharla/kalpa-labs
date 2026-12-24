@@ -10,7 +10,7 @@ No account, no upload of their data to us: the video is drawn and encoded on the
 
 | | Free | Pro (one payment, this browser) |
 |---|---|---|
-| Chart types | race, line, columns, cards | same |
+| Chart types | race, line, rising columns, number cards | same |
 | Length | first 10 s of the video | full length (up to 3 min) |
 | Size | 720p | 1080p and 4K (2160p) |
 | Watermark | "Made with Chart Story" corner mark | none |
@@ -72,3 +72,12 @@ PayPal dashboards; a refund ends the unlock at the next check.
 ## Delivery and licence check
 Pro is delivered instantly by the pay page's signed unlock; the licence text (personal vs commercial) is on the page
 and in the skill zip's LICENSE.md. Support: hustlerlobo29@gmail.com. No street address, no code repository link.
+
+## Build notes (24 Dec 2026)
+- Number cards: the top names (up to 6) at one period, each card pops in, its number counts up and the change since the
+  first period shows with an arrow (colour is never the only cue).
+- Step tabs stick under the header on phones (a fixed bottom bar would sit under Netlify's free-plan badge, which the
+  site's tap sweep models).
+- A live-data preset replaces only an empty, example or preset title; a title the buyer typed is kept.
+- "Delete my saved project" (FAQ) clears the project and Sheet link from this browser; a Pro unlock is kept.
+- Held off the live site and off sale until Akhil's go (README, "Going live").

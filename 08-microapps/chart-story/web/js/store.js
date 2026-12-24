@@ -58,5 +58,6 @@ export function debounce(fn, ms) {
   let t = null;
   const d = (...a) => { clearTimeout(t); t = setTimeout(() => { t = null; fn(...a); }, ms); };
   d.flush = (...a) => { if (t) { clearTimeout(t); t = null; fn(...a); } };
+  d.cancel = () => { clearTimeout(t); t = null; };
   return d;
 }

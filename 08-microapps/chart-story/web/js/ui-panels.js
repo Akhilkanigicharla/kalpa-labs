@@ -212,7 +212,8 @@ async function make(app, size) {
   try {
     const res = await exportVideo(p, {
       size, pro: app.pro, signal: job.signal,
-      makeCanvas: (w, hh) => (typeof OffscreenCanvas === 'function' ? new OffscreenCanvas(w, hh) : Object.assign(document.createElement('canvas'), { width: w, height: hh })),
+      // A detached <canvas>, not OffscreenCanvas: the WebM fallback needs canvas.captureStream(), which OffscreenCanvas lacks.
+      makeCanvas: (w, hh) => Object.assign(document.createElement('canvas'), { width: w, height: hh }),
       onProgress: (done, total) => {
         bar.max = total; bar.value = done;
         const el = (performance.now() - started) / 1000, left = done > 5 ? (el / done) * (total - done) : null;

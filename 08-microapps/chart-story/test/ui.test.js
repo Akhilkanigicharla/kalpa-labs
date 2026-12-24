@@ -191,6 +191,15 @@ test('a refund ends Pro at the next check', async () => {
   assert.equal($('input[name=size][value="1080"]').disabled, true);
 });
 
+test('removing a row from the grid redraws it and can be undone', () => {
+  const rows = $$('#grid tbody tr').length;
+  const btn = $$('#grid tbody tr')[0].querySelector('button');
+  btn.focus(); click(btn);
+  assert.equal($$('#grid tbody tr').length, rows - 1);
+  click($('#undo'));
+  assert.equal($$('#grid tbody tr').length, rows);
+});
+
 test('names from files stay text (no markup) in the grid and issues', async () => {
   click($('[data-src=paste]'));
   type($('#paste'), 'Name,2020,2021\n<img src=x onerror=alert(1)>,1,2\n<img src=x onerror=alert(1)>,3,4');
@@ -210,6 +219,22 @@ test('new video asks first and can be undone', async () => {
   assert.match($('#issues').textContent, /There is no data yet/);
   click($('#undo'));
   assert.equal($('#grid-count').textContent, '2 names × 2 periods');
+});
+
+test('delete my saved project asks first, then clears this device', async () => {
+  click($('#forget'));
+  await sleep(10);
+  assert.equal($('#confirm').open, true);
+  assert.match($('#confirm-body').textContent, /cannot be undone/);
+  click($('#confirm-yes'));
+  await until(() => $('#save-state').textContent === 'Deleted from this device', 2000, 'deleted');
+  assert.equal($('#grid-count').textContent, 'No data yet');
+  assert.equal($('#undo').disabled, true, 'nothing to undo back into');
+});
+
+test('offline and back online are announced', () => {
+  win.dispatchEvent(new win.Event('offline'));
+  assert.match(toastText(), /You are offline/);
 });
 
 test.after(() => { win.happyDOM.abort(); setTimeout(() => process.exit(0), 50); });

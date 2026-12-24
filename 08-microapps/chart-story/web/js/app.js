@@ -207,6 +207,17 @@ async function boot() {
     else if (e.key === ' ' && !typing && !(e.target && /^(BUTTON|A|SUMMARY)$/.test(e.target.tagName))) { e.preventDefault(); preview.toggle(); }
   });
   window.addEventListener('resize', debounce(() => preview.resize(), 120));
+  window.addEventListener('offline', () => toast('You are offline. Editing and making videos still work; live data and Pro checks wait until you are back.', { kind: 'warn', ms: 8000 }));
+  window.addEventListener('online', () => toast('Back online.', { ms: 2500 }));
+  $('#forget').addEventListener('click', async () => {
+    if (!(await confirmBox('Delete your saved project?', 'This removes the project and the Google Sheet link saved in this browser. It cannot be undone.', 'Delete'))) return;
+    pushLater.cancel && pushLater.cancel(); save.cancel && save.cancel();
+    await saver.clear();
+    try { ['cs-sheet', 'cs-tab', 'cs-theme'].forEach((k) => { localStorage.removeItem(k); sessionStorage.removeItem(k); }); } catch { /* ignore */ }
+    P = defaultProject(); hist.past = []; hist.future = []; hist.now = JSON.stringify(P); syncUndo(); emit(); preview.reset();
+    const s = status(); if (s) { s.textContent = 'Deleted from this device'; s.dataset.state = ''; }
+    toast('Your saved project was deleted from this device.');
+  });
   app.on(() => preview.resize());
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => preview.reset());
   let lang = '';

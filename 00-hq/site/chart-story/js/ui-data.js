@@ -228,8 +228,8 @@ function focusCell(i, j) {
 
 function renderGrid(app) {
   const m = app.p.data, grid = $('#grid');
-  const active = document.activeElement && grid.contains(document.activeElement) ? document.activeElement : null;
-  if (active) return;   // don't redraw under the cursor; the next change outside the grid redraws it
+  const active = document.activeElement;
+  if (active && active.tagName === 'INPUT' && grid.contains(active)) return;   // don't redraw under the cursor while typing
   clear(grid);
   $('#grid-count').textContent = m.names.length ? `${m.names.length} names × ${m.periods.length} periods` : 'No data yet';
   $('#grid-empty').hidden = m.names.length > 0;

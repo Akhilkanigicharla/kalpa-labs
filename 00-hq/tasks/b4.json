@@ -839,7 +839,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-24T19:51:06Z",
+  "updated": "2026-12-24T20:21:26Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [

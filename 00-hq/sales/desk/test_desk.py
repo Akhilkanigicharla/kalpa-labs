@@ -143,6 +143,7 @@ check(R.region(lead(website="https://x.in", country="GB")) == "UK" and R.region(
 check(not R.may_write(lead(email="hello@sriacademy.in"), "", R.stop_marks("info@sriacademy.in"))[0], "a stop covers the whole organisation")
 check(R.may_write(lead(email="b@gmail.com", basis="optin"), "", R.stop_marks("a@gmail.com"))[0], "a webmail stop covers one person only")
 check(R.region(lead(country="IN", website="https://acad.de")) == "EU" and R.region(lead(address="Austin, USA")) == "US", "signs that disagree: the strictest wins")
+check(not R.may_write(lead(website="http://in", email="info@anyone.in"), "", set())[0], "a website that is only an ending matches nobody")
 check(not R.may_write({**us, "basis": "optin"}, "", set())[0], "US mail needs the postal address even when they opted in")
 rested = {rec["id"]: {**rec, "stage": "skipped", "domain": "sriacademy.in", "at": (NOW - timedelta(days=91)).isoformat()}}
 check(len(D.pick([lead()], rested, set(), "", NOW)[0]) == 1, "a skipped organisation comes back after 90 days")

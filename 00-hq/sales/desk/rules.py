@@ -71,7 +71,7 @@ def may_write(lead, postal, suppressed, cfg=CFG):
     if kind != "role":
         return False, f"{kind} address: only opted-in"
     site, dom = host(lead.get("website", "")), email.lower().split("@", 1)[1]
-    if not site or not (dom == site or site.endswith("." + dom) or dom.endswith("." + site)):
+    if "." not in site or not (dom == site or site.endswith("." + dom) or dom.endswith("." + site)):
         return False, "address is not on their own website's domain"
     return True, "business role mailbox"
 

@@ -37,7 +37,7 @@ const n = (x: number) => x.toLocaleString("en-US");
 const plural = (x: number, w: string) => `${n(x)} ${w}${x === 1 ? "" : "s"}`;
 const err = (e?: string) => (e || "Something went wrong.").replace(/^Error:\s*/, "");
 const when = (t: number) => stamp(new Date(t));
-const ago = (t: number | null) => { if (!t) return "not yet"; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : when(t); };
+let firstCopy = false; const ago = (t: number | null) => { if (!t) return "not yet"; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : when(t); };
 
 /** v0.5 opt-in usage insights: the background drops anything not on the allow-list (lib/telemetry.ts). */
 const track = (name: string, props: Record<string, unknown> = {}) => void send({ type: "track", name, text: JSON.stringify(props) });
@@ -165,7 +165,7 @@ async function refresh() {
   rows = list.sessions ?? [];
   $("st-sessions").textContent = n(rows.length);
   $("st-tabs").textContent = n(rows.reduce((a, r) => a + r.tabs, 0));
-  $("st-last").textContent = ago(st.lastSnapshot);
+  $("st-last").textContent = ago(st.lastSnapshot); if (!st.lastSnapshot && !firstCopy) { firstCopy = true; void send({ type: "snapshot" }).then(() => refresh()); }   // v2.9 review: "safe" with "not yet" under it; take the first copy now
   const remind = st.ok ? backupReminder({ lastFileAt: st.lastFileAt, sessions: rows.length }) : null;
   $("backup-age").textContent = remind ?? (st.lastFileAt ? `Last backup file: ${daysAgo(st.lastFileAt)}.` : "");
   $("backup-age").classList.toggle("warn", !!remind);

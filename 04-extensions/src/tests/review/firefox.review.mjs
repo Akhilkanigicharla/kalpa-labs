@@ -73,8 +73,9 @@ try {
   const perms = await api(async () => browser.permissions.getAll());
   check(!(perms.permissions ?? []).includes("identity"), `permissions: ${(perms.permissions ?? []).join(", ")}`);
   // pictures for the listing: popup (shown in a tab, 1280x800) and the settings page
-  await open("popup.html");
+  await open("popup.html"); await driver.manage().window().setRect({ width: 440, height: 720 }); await driver.sleep(600);
   fs.writeFileSync(`${out}/amo-popup.png`, await driver.takeScreenshot(), "base64");
+  await driver.manage().window().setRect({ width: 1280, height: 800 });
   await open("options.html"); await driver.sleep(500);
   fs.writeFileSync(`${out}/amo-options.png`, await driver.takeScreenshot(), "base64");
   const warns = await driver.executeScript("return [...document.querySelectorAll('.warn:not(:empty)')].filter((e) => e.offsetParent).map((e) => e.textContent.trim())");

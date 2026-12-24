@@ -53,6 +53,7 @@ async function run(n) {
     const opt = await ctx.newPage();
     t = performance.now(); await opt.goto(`chrome-extension://${id}/options.html`); await opt.locator("#sessions li").first().waitFor({ timeout: 30000 }).catch(() => {}); m.optionsListMs = ms(t);
     await opt.waitForTimeout(400); await opt.screenshot({ path: `${out}/options-${n}.png` });
+    if (n === 50) { await opt.screenshot({ path: `${out}/options-${n}-full.png`, fullPage: true }); await opt.locator("#pro").screenshot({ path: `${out}/options-${n}-pro.png` }); }
     m.optionsHeightPx = await opt.evaluate(() => document.documentElement.scrollHeight);
     m.optionsSections = await opt.locator("section.card:visible").count();
     m.optionsButtons = await opt.locator("button:visible").count();

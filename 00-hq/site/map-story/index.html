@@ -77,6 +77,10 @@
       </div>
 
       <div role="tabpanel" id="panel-scenes" aria-labelledby="tab-scenes">
+        <div class="first" id="ms-first" hidden>
+          <p><b>This is a sample story.</b> Change anything and it saves itself, or start your own from a ready story or a few typed lines.</p>
+          <div class="row"><button type="button" class="btn primary" id="ms-first-new">Start my own story</button><button type="button" class="btn" id="ms-first-x">Keep the sample</button></div>
+        </div>
         <ol class="timeline" id="ms-timeline" aria-label="Scenes in order"></ol>
         <div class="row tl-actions"><button type="button" class="btn" id="ms-add-scene" disabled>Add scene</button><span class="small muted" id="ms-total"></span></div>
 
@@ -197,7 +201,7 @@
           <h2 class="h3">Story file</h2>
           <div class="row">
             <button type="button" class="btn" id="g-save-file">Save story file</button>
-            <label class="btn file-btn" for="g-open-file">Open story file</label><input type="file" id="g-open-file" accept=".json,application/json" class="sr">
+            <label class="btn file-btn">Open story file<input type="file" id="g-open-file" accept=".json,application/json" class="sr"></label>
             <button type="button" class="btn" id="g-skill">Copy for the Claude skill</button>
             <button type="button" class="btn" id="g-text">Type the whole story</button>
           </div>

@@ -72,10 +72,14 @@ function open({ unlock = null, encoder = false, live = {} } = {}) {
   return { w, $, type, click, ready, calls, scenes: () => $("ms-timeline").children.length };
 }
 
-test("first visit: the map loads, the start sheet opens, a ready story plays in the preview", async () => {
+test("first visit: the map loads with a sample story (no blocking pop-up), then the start sheet offers ready stories", async () => {
   const p = open();
   await p.ready();
-  assert.ok(p.$("d-start").hasAttribute("open"), "start sheet open on first visit");
+  assert.equal(p.$("d-start").hasAttribute("open"), false, "nothing modal on arrival");
+  assert.equal(p.$("ms-first").hidden, false);
+  p.click(p.$("ms-first-new"));
+  assert.ok(p.$("d-start").hasAttribute("open"));
+  assert.equal(p.$("ms-first").hidden, true);
   assert.equal(p.$("d-start-tpl").children.length, 4);
   assert.ok(p.scenes() >= 3, "Salt March scenes in the timeline");
   assert.equal(p.$("ms-export-open").disabled, false);
@@ -202,6 +206,7 @@ test("Pro: a server-approved unlock opens 1080p, removes the mark; a forged one 
 test("type the whole story: lines become scenes with routes and stamps, and it can be undone", async () => {
   const p = open();
   await p.ready();
+  p.click(p.$("ms-first-new"));
   p.$("d-type").value = "India: In 1930 the British taxed salt.\nSabarmati Ashram -> Dandi: 385 km in 24 days.\nDandi (1930): He picked up salt.";
   p.click(p.$("d-type-go"));
   assert.equal(p.scenes(), 3);
@@ -232,6 +237,7 @@ test("story settings: shape changes the preview frame, the night look warns free
 test("my stories: lists what is saved, with copy and delete-with-undo", async () => {
   const p = open();
   await p.ready();
+  p.click(p.$("ms-first-new"));
   p.click([...p.$("d-start-tpl").children][2]);
   await until(() => p.$("ms-save").dataset.state === "saved");
   p.click(p.$("ms-list-open"));

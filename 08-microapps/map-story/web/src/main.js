@@ -64,7 +64,7 @@ async function boot() {
   app.hist = createHistory(fromTemplate("salt-march"), { onChange });
   const last = ls.get(LAST), list = await app.store.list().catch(() => []);
   const pick = list.find((x) => x.id === last) || list[0];
-  if (pick && await openProject(pick.id)) { /* opened */ } else { newProject(fromTemplate("salt-march"), false); openStart(); }
+  if (pick && await openProject(pick.id)) { /* opened */ } else { newProject(fromTemplate("salt-march"), false); show($("ms-first"), true); }
   for (const el of document.querySelectorAll("#ms-scene-fields, #ms-story-fields")) el.disabled = false;
   for (const id of ["ms-play", "ms-scrub", "ms-export-open", "ms-add-scene"]) $(id).disabled = false;
   stage.setAttribute("aria-busy", "false");
@@ -122,7 +122,7 @@ function onChange(st, why) {
   renderTimeline();
   renderIssues();
   if (why !== "edit") { fillEditor(); fillStory(); }
-  else { updateSceneMeta(); }
+  else { updateSceneMeta(); show($("ms-first"), false); }
   if (why !== "load") app.autosave.schedule({ id: app.id, story: st });
   sizeCanvas();
   draw();
@@ -579,6 +579,8 @@ async function openList() {
     ul.appendChild(li);
   }
 }
+on($("ms-first-new"), "click", () => { show($("ms-first"), false); openStart(); });
+on($("ms-first-x"), "click", () => { show($("ms-first"), false); $("f-view").focus(); });
 on($("d-list-new"), "click", () => { $("d-list").close(); openStart(); });
 
 // ---------- Pro ----------

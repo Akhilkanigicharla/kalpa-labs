@@ -5,7 +5,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 HERE = pathlib.Path(__file__).resolve().parents[1]
 F = HERE / "skill/chart-story/assets/fonts"
-ex = json.loads((HERE / "web/examples/gdp.json").read_text())
+ex = json.loads((HERE / "web/examples/gdp.json").read_text(encoding="utf-8"))
 names, values = ex["names"], ex["values"]
 last = [(r[-1] or 0, n) for r, n in zip(values, names)]
 top = sorted(last, reverse=True)[:6]

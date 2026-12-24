@@ -187,6 +187,13 @@ async function describe(app, size) {
   $('#webm-note').hidden = !!canH264;
 }
 
+// The canvas only uses a web font once it has loaded, so the video's first frames would otherwise show a fallback face.
+export async function fontsReady(p) {
+  if (!document.fonts || !document.fonts.load) return;
+  const sample = p.style.lang === 'te' ? 'తెలుగు' : p.style.lang === 'hi' ? 'हिन्दी' : 'Aa1';
+  try { await Promise.race([Promise.all([document.fonts.load('650 40px "IBM Plex Sans"', 'Aa1'), document.fonts.load('600 40px "IBM Plex Sans"', sample + 'Aa')]), new Promise((r) => setTimeout(r, 3000))]); } catch { /* draw with the fallback */ }
+}
+
 let last = null;
 async function make(app, size) {
   if (job) return;
@@ -195,6 +202,7 @@ async function make(app, size) {
   const pl = plan(p, { size, pro: app.pro });
   if (pl.seconds > 60 && !(await confirmBox('Make a long video?', `This video is ${clock(pl.seconds)} long. Keep this tab open while it is made; it can take a few minutes on a phone.`, 'Make it'))) return;
   job = new AbortController();
+  await fontsReady(p);
   const started = performance.now();
   app.preview.pause();
   $('#make').disabled = true; $('#make').setAttribute('aria-busy', 'true');

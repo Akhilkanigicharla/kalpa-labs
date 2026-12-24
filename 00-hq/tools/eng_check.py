@@ -60,12 +60,14 @@ WORLDS = {
     "marketing": ("00-hq/marketing", [], [], "00-hq/marketing"),
     "llm-router": ("00-hq/llm-router", [], [], "00-hq/llm-router"),
     "map-story": ("08-microapps/map-story", [], [], "08-microapps/map-story"),
-    "chart-story": ("08-microapps/chart-story", [], [], "08-microapps/chart-story"),
+    "chart-story": ("08-microapps/chart-story", [], [], "08-microapps/chart-story/design"),
+    # b8 Chart Story web app (24 Dec 2026): served by the company site at /chart-story/ (its headers), API in hq-site's functions
+    "chart-story-site": ("08-microapps/chart-story/web", ["00-hq/site/netlify.toml"], [], "08-microapps/chart-story/design"),
     "deals": ("05-deals/site/dist", ["05-deals/site/public/_headers"], ["05-deals/site/functions"], "05-deals/design"),  # built output: run `npm run build` first
 }
 # World ids b1–b7 (as ROADMAP.md uses them) expand to every checker world in that folder (A328)
 GROUPS = {"hq": ["hq-site"], "b1": ["botbhai"], "b2": ["jobcard", "jyotish", "photo-studio", "bhasha-kids"], "b3": ["kits", "kit-tracker-site"],
-          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr", "pinveil", "map-story", "chart-story"],
+          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr", "pinveil", "map-story", "chart-story", "chart-story-site"],
           "hq-agents": ["agents", "marketing", "llm-router"]}
 SKIP = re.compile(r"(node_modules|/dist/|/_dist/|/vendor/|\.test\.|/tests?/|/fixtures/)")
 # innerHTML uses read line by line by a person; re-review when these files change a lot (12 Nov 2026)

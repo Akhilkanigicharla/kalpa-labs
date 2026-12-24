@@ -6,7 +6,7 @@ import { drawFrame } from './draw.js';
 import { checkUnlock } from './unlock.js';
 import { $, $$, toast, confirmBox, clock, reduced } from './dom.js';
 import { mountData } from './ui-data.js';
-import { mountDesign, mountScenes, mountExport } from './ui-panels.js';
+import { mountDesign, mountScenes, mountExport, fontsReady } from './ui-panels.js';
 
 const hist = new History(100);
 const saver = autosaver();
@@ -208,6 +208,9 @@ async function boot() {
   });
   window.addEventListener('resize', debounce(() => preview.resize(), 120));
   app.on(() => preview.resize());
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', () => preview.reset());
+  let lang = '';
+  app.on((p) => { if (p.style.lang !== lang) { lang = p.style.lang; fontsReady(p).then(() => preview.reset()); } });
 
   // Restore the last project from this device, or start from the example.
   const stored = await saver.load();

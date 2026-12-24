@@ -220,3 +220,6 @@ footer a{margin-right:16px;display:inline-block;min-height:24px}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .btn:active,.type:active{transform:none}
 }
+.lost{text-align:center;padding:48px 16px;max-width:640px}
+.lost .cs-tree{width:120px;height:120px}
+.lost .row{justify-content:center}

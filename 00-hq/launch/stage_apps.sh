@@ -11,6 +11,7 @@
 #   kit-webhook is bundled here too: since 18 Dec it hands app payments to _apps/webhook.mjs, and _apps/ is removed below
 #   @netlify/blobs stays external: Netlify installs it from 00-hq/site/package.json, as for chat.mjs
 #   /pinveil/          PinVeil             (08-microapps/pinveil; free early access, no checkout)
+#   /chart-story/      Chart Story web app (08-microapps/chart-story/web; held until CHARTSTORY_LIVE=1), /chart-story/api/data + /skill
 #   /apps/tokens.css    the Kalpa design tokens for the pay page (copy of 00-hq/design/tokens.css)
 # Only committed files are copied (git archive), never tests, research, design notes, node_modules or per-app netlify.toml.
 set -euo pipefail
@@ -26,12 +27,12 @@ copy 02-jobcard/apps/photo-studio photo
 copy 02-jobcard/apps/jyotish jyotish
 copy 02-jobcard/apps/bhasha-kids bhasha-kids
 copy 08-microapps/qr qr
-for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video; do
+for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video cs-data cs-skill; do
   npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 --external:@netlify/blobs \
     --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
   node --check "$S/netlify/functions/$f.mjs"
 done
-rm -rf "$S/netlify/functions/_apps" "$S/netlify/functions/_mapstory"   # ms-* import _apps through _mapstory, so they are bundled above (22 Dec 2026)
+rm -rf "$S/netlify/functions/_apps" "$S/netlify/functions/_mapstory" "$S/netlify/functions/_chartdata"   # ms-* and cs-* import _apps through _mapstory, so they are bundled above (22 Dec 2026)
 cp "$R/00-hq/design/tokens.css" "$S/apps/tokens.css"
 # Kalpa QR was built as its own site; point its canonical at its place here. Only the app on sale goes in the sitemap.
 sed -i 's#https://kalpa-qr.netlify.app/#https://kalpalabs.dpdns.org/apps/qr/#g' "$S/apps/qr/index.html"
@@ -48,6 +49,10 @@ if [ "${PINVEIL_LIVE:-0}" = 1 ]; then
   sed -i 's#https://pinveil.netlify.app/#https://kalpalabs.dpdns.org/pinveil/#g' "$P"/*.html "$P/llms.txt"
   grep -q '/pinveil/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/pinveil/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
 fi
+# Chart Story web app (b8, 24 Dec 2026) is HELD OFF the live site until Akhil has seen it and says go: without
+# CHARTSTORY_LIVE=1 the /chart-story/ folder and its sitemap line are removed here. Its API functions (cs-data, cs-skill)
+# answer only that app, so they stay. The folder is a copy of 08-microapps/chart-story/web (tools/sync_web.mjs --check in CI).
+if [ "${CHARTSTORY_LIVE:-0}" != 1 ]; then rm -rf "$S/chart-story"; sed -i '\#/chart-story/#d' "$S/sitemap.xml"; fi
 # Anti-clone row 11 / eng row 144 (Akhil's reel, 22 Dec 2026): nothing internal ships. Vendor READMEs, .gitignore and
 # other notes are dropped (vendored code keeps its licence header in the file itself), then the whole folder is checked.
 find "$S/apps" $([ -d "$P" ] && echo "$P") -type f \( -name '.*' -o -name '*.md' \) -delete

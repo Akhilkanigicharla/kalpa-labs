@@ -14,8 +14,9 @@ on:
       mode: { description: "auto (by time), research+build, build or research", default: "auto" }
       second_only: { description: "yes = skip our builder and test its second try, DeepSeek Harness, on the next task", default: "no" }
   pull_request:
-    paths: ["00-hq/autoship/**", "00-hq/launch/stage_site.sh", ".github/workflows/autoship.yml", ".github/workflows/autoship-deploy.yml",
-            "00-hq/marketing/autopilot/autopilot.py", "00-hq/n8n-oracle/kalpa_timer.py"]
+    # only the builder's own files: a full rehearsal takes an hour of machines and the day's free model calls (25 Dec 2026: two
+    # unrelated pull requests were rehearsing at once and left the real builder without either)
+    paths: ["00-hq/autoship/*.py", "00-hq/autoship/policy.json", ".github/workflows/autoship.yml"]
 permissions: { contents: read }
 # a pull request's rehearsal has its own lane, so it never holds up the real builder on main
 concurrency:

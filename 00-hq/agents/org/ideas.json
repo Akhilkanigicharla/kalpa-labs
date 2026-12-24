@@ -1559,6 +1559,38 @@
    "rice": 0.0,
    "id": "IDEA0097",
    "at": "2026-12-24T06:26:42Z"
+  },
+  {
+   "title": "Launch a 'Kit Quality Assurance' API for Exam Kit Metadata",
+   "kind": "api",
+   "why": "The 'Product manager, exam kits' role has 0 tasks and 0 good results, indicating a gap in automated quality checks or metadata validation for the core product. An API that validates exam kit structure, difficulty calibration, and content completeness would professionalize the offering and allow third-party LMS platforms to integrate Kalpa kits reliably.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0098",
+   "at": "2026-12-24T06:57:43Z"
+  },
+  {
+   "title": "Implement Automated Bug Triage for Browser Extensions",
+   "kind": "reliability",
+   "why": "The 'Product manager, browser extensions' role shows 15 tasks but only 6 good results (40% success rate) and a 3.0 star rating, the lowest among active roles. This suggests significant friction in extension development or maintenance. An automated triage process or tool to identify and fix common extension errors would improve reliability and reduce support costs.",
+   "by": "product-gate",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0099",
+   "at": "2026-12-24T06:57:43Z"
   }
  ]
 }

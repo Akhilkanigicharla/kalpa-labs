@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-tips-b3-2026w51b-pack-r4 · Legal check of M-tips-b3-2026w51b-pack-r4 (marketing): Marketing pack for legal review: po
+_2026-12-24T17:57:07Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-pack-r4.md`_
+- 1. P0 · L1 · "Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy" · Rule: Seller identity and contact details must be clearly displayed on the platform · Fix: Ensure the Telegram channel description or pinned post explicitly lists the seller identity a
+- 2. P1 · L18 · "A free study tracker for Telugu state and central exams is available" · Rule: Claims about free items or educational materials must be accurate and non-misleading · Fix: Add a brief disclaimer that study tips do not guarantee exam results.
+- Lawyer read: NEEDS LAWYER - terms and grievance mechanisms require formal legal review before publishing | none needed for these findings
+
 ### L-M-tips-b8-2026w52-pack-r2-retry · Legal check of M-tips-b8-2026w52-pack-r2-retry (marketing): Marketing pack for legal revie
 _2026-12-24T00:25:04Z · `00-hq/knowledge/L-M-tips-b8-2026w52-pack-r2-retry.md`_
 - 1. P0 · L1 · "No street address (owner's rule) and no phone." · Rule: Legal name, address, email, phone in footer · Fix: Include the full street address and phone number.
@@ -168,7 +174,3 @@ _2026-12-17T21:33:32Z · `00-hq/knowledge/L-R-b5-post-20261212.md`_
 _2026-12-17T20:43:51Z · `00-hq/knowledge/L-R-b2-store-copy-20261212.md`_
 - 1. P0 · L26 · MISSING: data retention period and delete route in app description · Rule: Privacy notice must state data purpose, retention and deletion route · Fix: Add a sentence noting that since all processing stays local, users can delete data by clearing app storage.
 - Lawyer read: NEEDS LAWYER for final verification of L1/L2/L26 implementation.
-
-### R-legal-pages-terms-20261217 · Terms, refund and delivery pages vs company facts (Thursday)
-_2026-12-17T18:42:15Z · `00-hq/knowledge/R-legal-pages-terms-20261217.md`_
-- 1. P0 · L24 · MISSING: Terms, Refund and Delivery pages · Rule: 6 pages live and consistent for Razorpay · Fix: Build and link drafts for Terms, Refund and Shipping matching COMPANY FACTS before switching on payments.

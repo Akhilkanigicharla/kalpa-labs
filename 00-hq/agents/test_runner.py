@@ -98,7 +98,7 @@ class Runner(unittest.TestCase):
         post = fake_post([("half a dra", "length"), "<think>still thinking", "full draft", "PASS"])
         res = R.work(self.task, dict(self.env, GEMINI_API_KEY="m"), post, self.root)
         self.assertEqual(res["draft"], "full draft")
-        self.assertEqual(len(post.calls), 4)
+        self.assertEqual(len(post.calls), 6)  # 3 drafting tries + a 3-judge council (copy is high-stakes)
 
     def test_gemini_gets_low_reasoning_and_more_room(self):
         env = {"GEMINI_API_KEY": "x"}

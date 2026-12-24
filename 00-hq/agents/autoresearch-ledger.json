@@ -58,7 +58,11 @@
   "Vigil": 1.0
  },
  "last_weight_day": "2026-12-24",
- "overlays": {},
+ "overlays": {
+  "Mantri": [
+   "Never write division by zero in mathematical expressions; instead, explicitly state that division by zero is undefined or handle it as an error case."
+  ]
+ },
  "experiments": [
   {
    "id": "AR001",
@@ -2063,7 +2067,7 @@
   {
    "id": "AR027",
    "agent": "Mantri",
-   "status": "pending",
+   "status": "kept",
    "change": {
     "op": "add",
     "line": "Never write division by zero in mathematical expressions; instead, explicitly state that division by zero is undefined or handle it as an error case."
@@ -2139,12 +2143,17 @@
      false
     ]
    },
-   "started": "2026-12-23T15:41:31Z"
+   "started": "2026-12-23T15:41:31Z",
+   "decided": "2026-12-24T19:25:23Z",
+   "result": {
+    "rate": 0.6,
+    "n": 5
+   }
   },
   {
    "id": "AR028",
    "agent": "Vidhi",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Deliver every part the task title lists, complete and ready to use; no plans, placeholders or TODOs."
@@ -2340,7 +2349,12 @@
      true
     ]
    },
-   "started": "2026-12-23T16:03:56Z"
+   "started": "2026-12-23T16:03:56Z",
+   "decided": "2026-12-24T18:00:56Z",
+   "result": {
+    "rate": 0.4,
+    "n": 5
+   }
   },
   {
    "id": "AR029",
@@ -4473,6 +4487,24 @@
    "rate": 0.0,
    "n": 5,
    "baseline": 0.3
+  },
+  {
+   "at": "2026-12-24T18:00:56Z",
+   "event": "reverted",
+   "id": "AR028",
+   "agent": "Vidhi",
+   "rate": 0.4,
+   "n": 5,
+   "baseline": 0.4
+  },
+  {
+   "at": "2026-12-24T19:25:23Z",
+   "event": "kept",
+   "id": "AR027",
+   "agent": "Mantri",
+   "rate": 0.6,
+   "n": 5,
+   "baseline": 0.4
   }
  ],
  "floor_since": {}

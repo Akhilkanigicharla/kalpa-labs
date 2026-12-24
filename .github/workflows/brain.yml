@@ -43,8 +43,8 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}  # 24 Dec: the agents' token has Workers AI; the other answered 401
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           python3 00-hq/brain/brain.py tick --force --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
@@ -77,8 +77,8 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}  # 24 Dec: the agents' token has Workers AI; the other answered 401
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
         run: |
@@ -202,8 +202,8 @@ jobs:
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}  # 24 Dec: the agents' token has Workers AI; the other answered 401
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_BRAIN_TOKEN }}
           NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
@@ -221,7 +221,7 @@ jobs:
             printf '%s' "$TOK" | ssh "${O[@]}" "$U@$HOST" 'sudo install -d -m 700 /etc/kalpa && sudo sh -c "[ -s /etc/kalpa/gh_token ] || { umask 077; cat > /etc/kalpa/gh_token; }"'
           fi
           # brain.env: model keys + Telegram settings; keeps the local-model lines local_model.sh wrote; values never printed
-          for k in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY SAMBANOVA_API_KEY CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TGCLOUD_TOKEN NOTION_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID; do
+          for k in GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY ZAI_API_KEY CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TGCLOUD_TOKEN NOTION_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID; do
             v="${!k:-}"; [ -n "$v" ] && printf '%s=%s\n' "$k" "$v"
           done | ssh "${O[@]}" "$U@$HOST" 'sudo sh -c "umask 077; install -d -m 700 /etc/kalpa; t=\$(mktemp); cat > \$t; grep -E \"^KL_LOCAL_(URL|KEY)=\" /etc/kalpa/brain.env >> \$t 2>/dev/null || true; install -m 600 \$t /etc/kalpa/brain.env; rm -f \$t"'
           ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-brain/install.sh'
@@ -251,6 +251,9 @@ jobs:
       - name: Restart or stop
         if: env.ACTION == 'restart' || env.ACTION == 'stop'
         run: ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" "sudo systemctl $ACTION kalpa-brain.service"
+      - name: Server readings (read-only, 24 Dec 2026, how well the Oracle box is used)
+        if: env.ACTION == 'status'
+        run: ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'bash -s' < 00-hq/brain/server_readings.sh || true
       - name: Status
         run: |
           ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" \

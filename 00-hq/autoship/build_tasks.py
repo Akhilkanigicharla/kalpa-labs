@@ -19,6 +19,10 @@ SPECS = os.path.join(HERE, "build-tasks.json")
 KIND = "task"
 CHECK_RX = re.compile(r"^(?:python3|node --test|node) ([\w./-]+\.(?:py|mjs|js))$")  # one test file, no shell
 ROUNDS = 5          # model answers per try (first draft + repairs with the failing output)
+# OpenRouter's free list on 24 Dec 2026 (trial/pick_model.py): GLM 5.3 and Nemotron 3.5 Super answer there, Nemotron 3 Ultra (first in
+# the agents' route) answered 404 all day. These two go first for building; the rest of the agents' route follows.
+FIRST = ("z-ai/glm-5.3:free", "nvidia/nemotron-3.5-super-vl:free")
+THINK_ROOM = "32000"  # a reasoning model spent a whole 8,000-token answer on thinking and never reached the code
 LOCAL_CHARS = 18000  # the model on the runner has a 16,384-token window: prompt, last draft and answer must fit
 
 BUILD_SYS = """You are a careful software engineer in the Kalpa Labs repo. Do exactly the TASK, nothing else, in the house style of the
@@ -237,7 +241,8 @@ def code(item, pol, env, dry_run=False, root=ROOT, call=None, route=None):
     """-> (ok, problems, model). On ok the change is in the work tree (new files marked for git diff). model None = the free models
     ran out before the task had its rounds; the last draft waits in a temp file, so the model on the runner repairs it."""
     import autoship as A, runner
-    call = call or (lambda entry, msg: runner.call([entry], msg, env, runner.http_post))
+    call = call or (lambda entry, msg: runner.call([entry], msg, {"KL_MAX_TOKENS": THINK_ROOM, **env}, runner.http_post))
+    route = route or [(runner.OR, runner.OR_URL, m) for m in FIRST] + runner.ROUTES["code"]
     item["tries"] = item.get("tries", 0) + 1
     problems, model, rounds, quiet = ["no model answered"], None, 0, False
     if dry_run:
@@ -250,7 +255,7 @@ def code(item, pol, env, dry_run=False, root=ROOT, call=None, route=None):
         return False, ["its only test was already failing before any change"], "none"
     keep = env.get("RUNNER_TEMP") and os.path.join(env["RUNNER_TEMP"], f"kl-draft-{item['id']}.json")
     repair = load(keep, []) if keep else []
-    for entry in route or runner.ROUTES["code"]:
+    for entry in route:
         local = entry[0] == "KL_LOCAL_URL"
         cut = (lambda r: [{**m, "content": m["content"][:6000]} for m in r]) if local else (lambda r: r)
         msg = prompt(item, root, LOCAL_CHARS if local else 110000) + cut(repair)

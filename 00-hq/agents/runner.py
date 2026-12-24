@@ -437,7 +437,7 @@ def call(models, messages, env, post):
             url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", env["CLOUDFLARE_ACCOUNT_ID"])
         try:
             hdr = {"Authorization": f"Bearer {env.get('KL_LOCAL_KEY', 'local') if key == 'KL_LOCAL_URL' else env[key]}", "Content-Type": "application/json"}
-            pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": int(env.get("KL_LOCAL_MAX_TOKENS") or 2500) if key == "KL_LOCAL_URL" else 8000}
+            pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": int(env.get("KL_LOCAL_MAX_TOKENS") or 2500) if key == "KL_LOCAL_URL" else int(env.get("KL_MAX_TOKENS") or 8000) if key in (OR, GM) else 8000}
             if "generativelanguage" in url and "gemma" not in model:  # Gemini thinks inside max_tokens: keep thinking short so the answer fits
                 pay["reasoning_effort"] = "low"  # 22 Dec 2026 probe: Gemma on the Gemini API answers 400 to reasoning_effort, 503/200 without it
             try:
@@ -487,7 +487,7 @@ LOCAL_TIMEOUT = int(os.environ.get("KL_LOCAL_TIMEOUT") or 900)  # A529: the runn
 def http_post(url, headers, payload):
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={**headers, "User-Agent": "kalpa-runner"})
     local = bool(os.environ.get("KL_LOCAL_URL")) and url.startswith(os.environ["KL_LOCAL_URL"])
-    with urllib.request.urlopen(req, timeout=LOCAL_TIMEOUT if local else 120) as r:
+    with urllib.request.urlopen(req, timeout=LOCAL_TIMEOUT if local else int(os.environ.get("KL_HOST_TIMEOUT") or 120)) as r:
         return json.load(r)
 
 

@@ -100,6 +100,7 @@ fire($("#drop"), "drop", { dataTransfer: { files: names.map(file) } });
 await until(() => w.document.querySelectorAll("#file-list .file.done").length === names.length + 1, "all formats read");
 await until(() => $("#dq").textContent.includes("Unpriced models"), "result with all formats");
 assert.match($("#pii").textContent, /E-mail/);
+assert.match($("#dq").textContent, /Your bill vs list prices on \d+ rows/, "bill vs list reconciliation from billing exports");
 w.document.querySelector("#file-list .file button").click();
 assert.equal(w.document.querySelectorAll("#file-list .file").length, names.length);
 $("#toast button").click();

@@ -443,6 +443,10 @@ const label = (k) => ({ EMAIL: "E-mail", IN_MOBILE: "Indian mobile", PHONE_INTL:
 function drawQuality(r) {
   const q = r.quality, box = $("#dq");
   const items = [h("li", { text: `${num(q.records)} usage rows: ${num(q.billed)} from your bill's own amounts, ${num(q.list)} at list prices, ${num(q.unpriced.length ? q.records - q.billed - q.list : 0)} unpriced.` })];
+  if (q.recon && q.recon.list > 0) {
+    const d = (q.recon.billed - q.recon.list) / q.recon.list;
+    items.push(h("li", { text: `Your bill vs list prices on ${num(q.recon.rows)} rows: billed ${$m(q.recon.billed)}, list ${$m(q.recon.list)} (${d >= 0 ? "+" : "−"}${pct(Math.abs(d), 1)}). Gaps come from discounts or credits, long-prompt price tiers, reasoning tokens or price changes; the bill is what the X-ray uses.` }));
+  }
   if (q.otherCur) items.push(h("li", { text: `${num(q.otherCur)} billed rows were not in US dollars, so list prices were used for them.` }));
   for (const [id, f] of st.files) {
     if (st.hidden.has(id) || f.status !== "done") continue;

@@ -77,10 +77,13 @@ async function compute() {
     if (f.customer) f.customer.mask = await mask(f.customer.key);
   }
   const unpriced = [...new Set(all.filter((r) => r.costSrc === "unpriced").map((r) => `${r.provider || "?"}|${r.model}`))].slice(0, 30);
+  // Bill vs list: rows that carry both the charged amount and a list price (users report tools never match the bill).
+  const both = all.filter((r) => r.costSrc === "billed" && r.list !== null && r.list !== undefined);
+  const recon = both.length ? { rows: both.length, billed: both.reduce((a, r) => a + r.cost, 0), list: both.reduce((a, r) => a + r.list, 0) } : null;
   const providers = [...new Set(all.map((r) => r.provider || "?"))].sort();
   const days = all.map((r) => r.day).sort();
   lastRecords = recs; lastSummary = s;
-  post({ type: "result", summary: s, quality: { ...quality, unpriced, records: all.length, shown: recs.length }, providers,
+  post({ type: "result", summary: s, quality: { ...quality, unpriced, recon, records: all.length, shown: recs.length }, providers,
     range: days.length ? [days[0], days[days.length - 1]] : null,
     whatif: { topModel: top ? top.key : null, fromChoices: priced.map((g) => g.key), switch: sw, batch: batch(recs, prices, Number(settings.batchShare ?? 0.25)),
       cache: cache(recs, prices, Number(settings.hitRate ?? 0.5)) },

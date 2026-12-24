@@ -16,8 +16,16 @@ repo stars come from `research/deep-scan-v2.md` (read Oct 2026, ±10%) and are n
 | LiteLLM (OSS, MIT outside `enterprise/`) | Gateway with spend logs and a 7,700-entry model price map | Free self-host | 58-61k stars (deep-scan-v2) | A gateway, not a report; its price file is our live price source |
 | CloudZero, OpenMeter | Cloud unit cost / usage metering | not re-checked today | not re-checked | n/a |
 
-Top complaints: not gathered today (review sites not read; Firecrawl out of credits). The pain points below come from the
-FinOps Foundation paper instead, which is a practitioner white paper, not peer-reviewed.
+Top complaints (added 24 Dec 2026, read through Firecrawl's Reddit provider; forum posts, not surveys):
+- "Why the heck is LLM observation and management tools so expensive?" (r/LLMDevs, 14 Mar 2025, 727 upvotes, 89 comments,
+  [link](https://www.reddit.com/r/LLMDevs/comments/1jb1knr/)): the poster only wants to "monitor my token usage" and lists
+  Langfuse ($100/mo for experiments), PromptLayer ($50/mo for 100k requests), HoneyHive (sales call past 10k events). Replies
+  point to self-hosted Langfuse, Phoenix and Opik; one notes observability bills are often an engineering team's #2-#3 cost.
+- "Why is calculating LLM cost not solved yet?" (r/LLMDevs, 16 Feb 2026, [link](https://www.reddit.com/r/LLMDevs/comments/1r6dw99/)):
+  Logfire, Phoenix and Langfuse totals "don't end up matching" the provider dashboard; prices must be kept up to date by hand;
+  replies name cache-write vs cache-read asymmetry, reasoning tokens and long-context price tiers as the causes, and say
+  LiteLLM's price data "isn't perfect, but is directionally consistent". One reply says Portkey open-sourced an MIT price
+  database (github.com/portkey-ai/models; a vendor's own claim, not checked here).
 
 ## 2. Willingness to pay
 
@@ -73,6 +81,11 @@ FinOps Foundation paper instead, which is a practitioner white paper, not peer-r
     ConsumedUnit, ServiceName, ResourceName, Tags) with token columns added, since FOCUS has no AI scope yet.
 12. **Evidence pack wording:** mapped to NIST AI RMF functions and ISO/IEC 42001 clauses with "this is evidence for your own
     review, not a certification or a statement of compliance" on every page; EU AI Act dates from the post-Omnibus timeline.
+14. **Bill vs list reconciliation** (Reddit, Feb 2026: tools never match the bill): when an export carries the charged
+    amount, the bill is the cost and the data-quality card shows billed vs list on the same rows with the usual causes
+    (credits, long-prompt tiers, reasoning tokens, price changes). Test: dom_smoke.mjs.
+15. **No subscription, no sign-up** (Reddit, Mar 2025: subscription fatigue for "just token usage"): the X-ray is free with
+    no account; the paid part is one payment; the monitoring guide uses free self-hosted LiteLLM or Langfuse.
 13. **Price:** keep ₹4,999 (Akhil, 23 Dec). USD: the README records $299 (Akhil, 22 Dec), kept in the catalog. Proposal for
     Akhil, from the table above: $149, because a one-off pack from a new seller has no sales evidence and $149 sits under two
     months of Helicone Pro ($158) and one month of Langfuse Pro ($199). His decision.

@@ -76,10 +76,11 @@
     const checked = form.querySelector("input[name=rating]:checked");
     if (!checked) { say("Please choose a star rating from 1 to 5.", false); $("r1").focus(); return; }
     busy = true; save.disabled = true; done.hidden = true;
-    const label = save.textContent; save.textContent = "Saving…";
+    const label = save.textContent, trap = $("leave-empty"), trapped = trap.value; save.textContent = "Saving…";
+    trap.value = "";   // if an autofill tool filled the hidden bot trap, the next try goes through
     try {
       const { ok: good, j } = await post("/review/api/save", { rating: Number(checked.value), text: text.value, name: $("name").value,
-        consent: $("consent").checked, website: $("website").value });
+        consent: $("consent").checked, website: trapped });
       if (good) { fill(j.review); say(j.message, true); } else { save.textContent = label; say(j.error || "We could not save that. Please try again.", false); }
     } catch {
       save.textContent = label;

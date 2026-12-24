@@ -45,6 +45,10 @@ def opened(browser, url, motion, tag):
     page, errs = ctx.new_page(), []
     page.on("console", lambda m: m.type == "error" and errs.append(m.text + " " + (m.location or {}).get("url", "")))
     page.on("pageerror", lambda e: errs.append(str(e)))
+    # the static test server has no Netlify functions: answer the public reviews call the way reviews.mjs does before any
+    # review exists (200, empty list), as 03-kits/shop/test_shop.py does, so a kit page is swept as a buyer sees it today
+    page.route("**/reviews/api/**", lambda r: r.fulfill(status=200, content_type="application/json",
+                                                         body='{"count":0,"average":null,"reviews":[]}'))
     page.goto(url, wait_until="load")
     until(page, "!!window.KlGrove")
     bad = lambda ok, what: ok or fails.append(f"{tag}/{motion}: {what}")
@@ -139,7 +143,7 @@ def real(browser, base, motion):
     bad(page.locator("#steps [aria-current=step]").inner_text().strip() == "Email and payment", "checkout does not start at the payment step")
     page.evaluate("KlGrove.step(document.getElementById('steps'), 3)"); page.wait_for_timeout(600); shot(page, f"checkout-paid-{motion}")
     bad(page.locator("#steps .is-done").count() == 2, "checkout steps do not move on after a payment")
-    errs = [e for e in errs if "razorpay" not in e.lower()]   # the payment window needs the internet
+    errs = [e for e in errs if "razorpay" not in e.lower() and "local-network-access" not in e.lower()]   # the payment window needs the internet, and the headless test has no local-network grant
     bad(not errs, f"console errors: {errs}"); ctx.close()
 
 

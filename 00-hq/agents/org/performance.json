@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T20:26:17Z",
+ "at": "2026-12-24T21:21:30Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -527,7 +527,7 @@
    "dept": "marketing",
    "stars": 3.0,
    "n": 26,
-   "rejected": 15
+   "rejected": 16
   },
   {
    "agent": "AI search (GEO) specialist",
@@ -782,7 +782,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 3.5,
-   "n": 50,
+   "n": 51,
    "rejected": 14
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-24T20:26:17Z",
+ "updated": "2026-12-24T21:21:30Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -951,7 +951,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.17,
+   "score": 3.16,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1491,7 +1491,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.49,
+   "score": 3.48,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -1527,7 +1527,7 @@
    "tasks": 16,
    "good": 16,
    "stars": 4.5,
-   "score": 4.35,
+   "score": 4.34,
    "rank_score": 0.8064,
    "provisional": false,
    "action": "keep",
@@ -1597,10 +1597,10 @@
    "name": "SEO specialist",
    "dept": "marketing",
    "tasks": 26,
-   "good": 10,
+   "good": 9,
    "stars": 3.0,
-   "score": 3.25,
-   "rank_score": 0.2243,
+   "score": 3.19,
+   "rank_score": 0.1941,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1863,7 +1863,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.17,
+   "score": 3.16,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1980,11 +1980,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 50,
-   "good": 32,
+   "tasks": 51,
+   "good": 33,
    "stars": 3.5,
-   "score": 3.65,
-   "rank_score": 0.5014,
+   "score": 3.66,
+   "rank_score": 0.5099,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2129,7 +2129,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.596,
+ "company_mean": 0.595,
  "dept_mean": {
   "exec": 0.468,
   "product": 0.386,
@@ -2139,10 +2139,10 @@
   "security": 0.333,
   "design": 0.896,
   "content": 0.664,
-  "marketing": 0.586,
+  "marketing": 0.583,
   "sales": 0.664,
   "customer": 0.281,
   "finance": 0.5,
-  "legal": 0.65
+  "legal": 0.654
  }
 }

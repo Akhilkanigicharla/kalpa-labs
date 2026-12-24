@@ -82,7 +82,7 @@ try {
   check(await until(() => pop2.isVisible("#someday"), 5000), "the popup shows one old saved tab");
   check((await pop2.textContent("#someday-title")) === "An article saved a month ago", "…with its title");
   await pop2.screenshot({ path: path.join(out, "v28-popup-someday.png") });
-  await pop2.click("#someday-done"); check(await pop2.isHidden("#someday"), "Done with it hides it");
+  await pop2.click("#someday-done"); check(await until(() => pop2.isHidden("#someday"), 5000), "Done with it hides it");   // it hides once the background has saved it
   await pop2.reload(); await wait(1200); check(await pop2.isHidden("#someday"), "…and it does not come back");
 } catch (e) { console.error(e); failed = true; }
 await ctx.close(); server.close();

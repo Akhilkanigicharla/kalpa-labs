@@ -31,14 +31,11 @@ FORMS = {
     ("04-extensions/src/entrypoints/feedback/index.html", "form"): {"test": "04-extensions/src/tests/feedback.test.ts", "reader": "PostHog feedback inbox"},
     ("00-hq/site/netlify/functions/_apps/stand.mjs", "f"): {"test": "00-hq/site/tests/app-stand.test.mjs", "reader": "Razorpay order + Telegram line", "phone": "the courier needs it", "fields": "a parcel needs a name, address, PIN code, number and email"},
     ("06-finops/design/landing.html", "xray-form"): {"test": "06-finops/tests/test_intake_form.py", "reader": "X-ray intake store"},
-    # Kalpa QR Pro dashboard (24 Dec 2026): account key sign-in, payment-ID restore and new dynamic code; dyn.browser.js fills each one
-    ("08-microapps/qr/dynamic.html", "signForm"): {"test": "08-microapps/qr/test/dyn.browser.js", "reader": "Kalpa QR Worker (D1): checks the account key"},
-    ("08-microapps/qr/dynamic.html", "restoreForm"): {"test": "08-microapps/qr/worker/test/pro.test.js", "reader": "Kalpa QR Worker (D1): finds the Pro payment (server side tested; no browser test fills this box yet)"},
-    ("08-microapps/qr/dynamic.html", "createForm"): {"test": "08-microapps/qr/test/dyn.browser.js", "reader": "Kalpa QR Worker (D1): stores the code for its owner"},
     ("01-botbhai/botbhai/web/onboard.html", "form"): {"test": "01-botbhai/botbhai/tools/test_onboard_ui.py", "reader": "BotBhai onboarding queue", "phone": "owner alerts go to it", "fields": "3 steps after the owner has said yes: the bot is built from these answers"},
 }
 # Forms where nothing is sent to Kalpa: sign-in boxes, chat boxes, calculators, tools that run in the browser.
-NOT_LEADS = {"ask", "compose", "signin-form", "standForm", "sbForm", "signupForm", "emptyForm", "originForm", "newForm", "star-form", "days-form", "who"}
+NOT_LEADS = {"ask", "compose", "signin-form", "standForm", "sbForm", "signupForm", "emptyForm", "originForm", "newForm", "star-form", "days-form", "who",
+             "signForm", "restoreForm", "createForm"}  # Kalpa QR Pro account page: sign in, restore a purchase, make a code (24 Dec)
 PAGES = ["00-hq/site/**/*.html", "00-hq/site/netlify/functions/**/*.mjs", "01-botbhai/botbhai/web/onboard.html", "04-extensions/site/*.html",
          "04-extensions/src/entrypoints/feedback/index.html",
          "06-finops/design/landing.html", "02-jobcard/apps/*/*.html", "08-microapps/qr/*.html", "08-microapps/pinveil/*.html"]

@@ -18,10 +18,11 @@ let failed = false; const results = [];
 const check = (ok, msg) => { console.log(`  ${ok ? "✓" : "✗"} ${msg}`); results.push({ ok: !!ok, msg }); if (!ok) failed = true; };
 
 // Firefox 138+ refuses WebDriver navigation to moz-extension:// pages, so pages are opened from the browser's own
-// (chrome) side, which needs -remote-allow-system-access.
-const opts = new firefox.Options().addArguments("-headless", "-remote-allow-system-access").windowSize({ width: 1280, height: 800 })
+// (chrome) side, which geckodriver allows with --allow-system-access (0.36+).
+const opts = new firefox.Options().addArguments("-headless").windowSize({ width: 1280, height: 800 })
   .setPreference("extensions.webextensions.uuids", JSON.stringify({ "tab-lifeboat@kalpalabs.dpdns.org": UUID }));
-const driver = await new Builder().forBrowser("firefox").setFirefoxOptions(opts).build();
+const driver = await new Builder().forBrowser("firefox").setFirefoxOptions(opts)
+  .setFirefoxService(new firefox.ServiceBuilder().addArguments("--allow-system-access")).build();
 const ext = (p) => `moz-extension://${UUID}/${p}`;
 async function open(p) {
   await driver.setContext(firefox.Context.CHROME);

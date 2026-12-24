@@ -1500,7 +1500,7 @@ private:
          ulong tk = PositionGetTicket(p);
          if(!tk || PositionGetString(POSITION_SYMBOL) != EA_SYMBOL) continue;
          int i = (int)(PositionGetInteger(POSITION_MAGIC) - Config.MagicNumber - MIX_MAGIC_OFFSET);
-         if(i < 0 || i >= MIX_N) continue;
+         if(i < 0 || i >= MIX_N) continue; CProfitLock::Manage(m_trade, tk, Magic(i), m_s[i].name); if(!PositionSelectByTicket(tk)) continue;   // A566 profit lock
          if(m_s[i].kind == MIX_DONCH)                              // A402: channel exit, checked once per new closed bar
          {
             datetime xbar = iTime(EA_SYMBOL, m_s[i].tf, 1);

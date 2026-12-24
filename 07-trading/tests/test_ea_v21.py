@@ -30,3 +30,16 @@ def test_setup_day_stop_defaults_off_and_is_wired():
 def test_only_losses_count_and_days_reset():
     assert "if(pnl < 0.0) s_losses[i]++;" in SDS
     assert "ArrayInitialize(s_losses, 0);" in SDS and "TimeTradeServer()" in SDS
+
+
+def test_v22_preset_is_v21_plus_profit_lock():
+    v21, v22 = _keys("Demo_v21_guard_10K.set"), _keys("Demo_v22_lock_10K.set")
+    changed = {k: v22[k] for k in v22 if v21.get(k) != v22[k]}
+    assert changed == {"inp_MixLockAtR": "1.5", "inp_MixLockR": "0.5", "inp_MixTrailR": "0.0"}
+
+
+def test_profit_lock_defaults_off_and_only_tightens():
+    pl = (EA / "EA_XAUUSD" / "Execution" / "CProfitLock.mqh").read_text()
+    assert re.search(r"input double\s+inp_MixLockAtR\s*=\s*0\.0;", pl)
+    assert "want < sl + step) || (s < 0 && want > sl - step))) return;" in pl
+    assert "CProfitLock::Manage(m_trade, tk, Magic(i), m_s[i].name)" in MIX and '#include "CProfitLock.mqh"' in GATE

@@ -1,0 +1,20 @@
+{"voice": "Jatin", "seed": 7,
+ "lines": [
+  {"say": "Price goes up twenty percent, then down twenty percent.", "text": "Price up 20%, | then down 20%."},
+  {"say": "Same price again? Most of us say yes.", "text": "Same price | again? | Most of us | say yes."},
+  {"say": "Take a hundred. Up twenty percent, it becomes one twenty.", "text": "Take 100. | Up 20%: | 120."},
+  {"say": "Now down twenty percent of one twenty. That's ninety-six.", "text": "Down 20% | of 120: | 96."},
+  {"say": "So it's four percent less. Not zero.", "text": "4% less. | Not zero."},
+  {"say": "Shortcut: a plus b, plus a b by hundred.", "text": "a + b | + ab/100"},
+  {"say": "Save this for your next mock.", "text": "Save this | for your next mock."}],
+ "shots": [
+  {"file": "p1-night-desk-lamp-student.mp4", "start": 0, "dur": 2.2},
+  {"file": "p2-thinking-student-closeup.mp4", "start": 0, "dur": 2.4},
+  {"file": "p3-hand-writing-notebook.mp4", "start": 0, "dur": 3.0},
+  {"file": "p4-calculator-notebook-closeup.mp4", "start": 0, "dur": 3.0},
+  {"file": "p5-student-realises-smiles.mp4", "start": 0, "dur": 2.6},
+  {"file": "p3-hand-writing-notebook.mp4", "start": 4, "dur": 3.0},
+  {"file": "p6-student-closes-book-relaxed.mp4", "start": 0, "dur": 3.0}],
+ "music": "music-lofi.mp3", "music_db": -24,
+ "label": "AI voice",
+ "end_card": ["+20% then -20% = -4%", "Save it for your next mock"], "end_seconds": 2.5}

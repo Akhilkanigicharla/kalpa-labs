@@ -162,7 +162,7 @@ def main(plan_path: str, clip: str, out: str) -> None:
                     "-vf", f"scale={w}:{h},fade=in:0:8", "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30",
                     "-c:a", "aac", "-shortest", str(tail)], check=True)
     lst = tmp / "list.txt"
-    lst.write_text(f"file '{body}'\nfile '{tail}'\n")
+    lst.write_text(f"file '{body.as_posix()}'\nfile '{tail.as_posix()}'\n")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                     "-c", "copy", "-movflags", "+faststart", out], check=True)
     print(json.dumps({"out": out, "seconds": round(dur + es, 2), "lines": len(plan["lines"])}))

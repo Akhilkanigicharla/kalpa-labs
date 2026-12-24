@@ -1,0 +1,18 @@
+{"voice": "Mary", "seed": 7,
+ "lines": [
+  {"say": "Still counting A to Z on your fingers?", "text": "Still counting | A to Z | on your fingers?"},
+  {"say": "Just remember one word. E, J, O, T, Y.", "text": "Remember | one word: | E-J-O-T-Y"},
+  {"say": "Five, ten, fifteen, twenty, twenty-five.", "text": "5, 10, 15, | 20, 25"},
+  {"say": "Need R? Two before T. Eighteen.", "text": "R? | Two before T. | 18."},
+  {"say": "Need L? Two after J. Twelve.", "text": "L? | Two after J. | 12."},
+  {"say": "Seconds, not minutes. Try it in your next mock.", "text": "Seconds, | not minutes. | Try it | in your next mock."}],
+ "shots": [
+  {"file": "e1-counting-on-fingers.mp4", "start": 0, "dur": 2.4},
+  {"file": "e2-library-hands-writing.mp4", "start": 0, "dur": 3.0},
+  {"file": "e3-student-writing-margin.mp4", "start": 0, "dur": 3.0},
+  {"file": "e4-exam-paper-tick.mp4", "start": 0, "dur": 2.6},
+  {"file": "e2-library-hands-writing.mp4", "start": 4, "dur": 2.6},
+  {"file": "e5-student-smiles-closes-pen.mp4", "start": 0, "dur": 3.4}],
+ "music": "music-upbeat.mp3", "music_db": -24,
+ "label": "AI voice",
+ "end_card": ["EJOTY = 5, 10, 15, 20, 25", "Save it for your next mock"], "end_seconds": 2.5}

@@ -1651,7 +1651,7 @@
   "created": "2026-12-24T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r4",
   "pack": true,
-  "updated": "2026-12-24T16:43:00Z",
+  "updated": "2026-12-24T17:51:17Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [
@@ -1664,7 +1664,11 @@
   "draft_prev": "Scope: M-tips-b3-2026w51b-pack-r4 · Marketing pack legal check for Telegram channel posts, carousel, reel, and image prompts\nFindings (max 10, P0 first):\n1. P0 · L1 · \"Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy\" · Rule: Seller identity and contact details must be clearly displayed on the platform · Fix: Ensure the Telegram channel description or pinned post explicitly lists the seller identity and grievance officer details.\n2. P1 · L2 · MISSING: \"Grievance officer details\" · Rule: Grievance officer name, designation, and contact window must be provided · Fix: Add grievance officer name, email, and response timeline (48 hours / 1 month) to the channel bio or linked terms page.\n3. P1 · L18 · \"A free study tracker for Telugu state and central exams is available\" · Rule: Claims about free items or educational materials must be accurate and non-misleading · Fix: Add a brief disclaimer that study tips do not guarantee exam results.\n4. P2 · L26 · MISSING: \"Privacy policy link in early list signup\" · Rule: Channels collecting user data or signups must link to a privacy policy · Fix: Confirm the early list signup flow includes a privacy policy link and data retention notice.\n5. P2 · L27 · MISSING: \"Consent notice\" · Rule: Explicit user consent is required before collecting any personal data · Fix: Ensure any interactive signup or bot flow collects clear opt-in consent.\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - terms and grievance mechanisms require formal legal review before publishing | none needed for these findings",
   "best_rank": -3,
   "judge_misses": 0,
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Scope: M-tips-b3-2026w51b-pack-r4 · Marketing pack legal check for Telegram channel posts, carousel, reel, and image prompts\nFindings (max 10, P0 first):\n1. P0 · L1 · \"Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy\" · Rule: Seller identity and contact details must be clearly displayed on the platform · Fix: Ensure the Telegram channel description or pinned post explicitly lists the seller identity and grievance officer details.\n2. P1 · L18 · \"A free study tracker for Telugu state and central exams is available\" · Rule: Claims about free items or educational materials must be accurate and non-misleading · Fix: Add a brief disclaimer that study tips do not guarantee exam results.\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - terms and grievance mechanisms require formal legal review before publishing | none needed for these findings",
+   "gemini-3.5-flash-lite"
+  ]
  },
  {
   "id": "L-CEO-b2-20261223-2",
@@ -1683,9 +1687,13 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "CEO-b2-20261223-2",
-  "updated": "2026-12-24T15:44:16Z",
+  "updated": "2026-12-24T17:52:07Z",
   "last_error": "vigil unavailable",
-  "judge_misses": 0
+  "judge_misses": 0,
+  "held_draft": [
+   "Scope: `00-hq/knowledge/CEO-b2-20261223-2.md` · SEO page draft for Kalpa Photo Studio\nFindings:\n1. P2 · L7 · \"opens soon\" · Rule: Urgency claims must be true and dated · Fix: Add launch date or remove urgency phrase · Facts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+   "gemini-3.5-flash-lite"
+  ]
  },
  {
   "id": "L-R-b4-seo-20261223",

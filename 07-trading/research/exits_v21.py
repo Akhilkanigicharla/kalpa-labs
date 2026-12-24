@@ -27,6 +27,9 @@ VARIANTS = {
     "trail_1R_from_1R":  (1.0, 0.05, 1.0, NAN, NAN, 0.0, NAN),
     "trail_1.5R_from_2R": (2.0, 0.5, 1.5, NAN, NAN, 0.0, NAN),
     "half_at_1R_then_be": (1.0, 0.0, NAN, NAN, 1.0, 0.5, NAN),
+    "sir_be_0.25R_trail_0.5R": (0.25, 0.05, 0.5, NAN, NAN, 0.0, NAN),   # Akhil 24 Dec: once in profit, stop to breakeven + costs, then trail
+    "sir_be_0.5R_trail_1R": (0.5, 0.05, 1.0, NAN, NAN, 0.0, NAN),
+    "sir_be_0.1R_trail_0.3R": (0.1, 0.05, 0.3, NAN, NAN, 0.0, NAN),
     "time_exit_8h":      (NAN, 0.0, NAN, NAN, NAN, 0.0, 8.0),
     "time_exit_24h":     (NAN, 0.0, NAN, NAN, NAN, 0.0, 24.0),
 }

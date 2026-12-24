@@ -1,0 +1,71 @@
+# Phone pictures of the 24 Dec 2026 rebuilds for Akhil ("show me what you built" before anything goes live).
+# Runs only on the bot-only branch shots-run/rebuilds; builds nothing public, deploys nothing, and pushes the pictures to the
+# bot-only branch shots/rebuilds (force-pushed; nothing else lives there) so they open on GitHub from a phone.
+name: Rebuild screenshots
+on:
+  push:
+    branches: ["shots-run/rebuilds"]
+permissions:
+  contents: write
+concurrency: { group: rebuild-shots, cancel-in-progress: true }
+jobs:
+  shots:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install openpyxl==3.1.5 pyyaml==6.0.3 pytest==9.1.1 playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - name: Study app (its own phone tests write the pictures)
+        run: |
+          python 03-kits/study-app/build.py --out "$RUNNER_TEMP/study-dist"
+          python -m pytest -q -rs 03-kits/study-app/tests || true
+      - name: Photo Studio and Kalpa QR Pro pages at 390 px, light and dark
+        env: { OUT: "${{ runner.temp }}/out" }
+        run: |
+          mkdir -p "$OUT"
+          python - <<'PY'
+          import os, subprocess, time
+          from playwright.sync_api import sync_playwright
+          out = os.environ["OUT"]
+          pages = [("photo", "02-jobcard/apps/photo-studio", "index.html"), ("qr-pro", "08-microapps/qr", "dynamic.html"), ("qr", "08-microapps/qr", "index.html")]
+          with sync_playwright() as p:
+              b = p.chromium.launch()
+              for i, (name, folder, page) in enumerate(pages):
+                  port = 8700 + i
+                  srv = subprocess.Popen(["python", "-m", "http.server", str(port)], cwd=folder, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                  time.sleep(1.5)
+                  for scheme in ("light", "dark"):
+                      ctx = b.new_context(viewport={"width": 390, "height": 844}, device_scale_factor=2, color_scheme=scheme)
+                      pg = ctx.new_page()
+                      pg.goto(f"http://127.0.0.1:{port}/{page}", wait_until="networkidle")
+                      pg.wait_for_timeout(1200)
+                      pg.screenshot(path=f"{out}/{name}-{scheme}.png", full_page=True)
+                      ctx.close()
+                  srv.terminate()
+              b.close()
+          PY
+      - name: Tab Lifeboat 2.8 screens (real Chrome)
+        working-directory: 04-extensions/src
+        run: |
+          npm ci && npx playwright install --with-deps chromium && npm run build
+          node tests/e2e/screens.e2e.mjs || true
+          node tests/e2e/v28.e2e.mjs || true
+      - name: Push the pictures to shots/rebuilds
+        working-directory: ${{ runner.temp }}
+        env:
+          REF: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p out/study out/tab-lifeboat && cp /tmp/study-shots/*.png out/study/ 2>/dev/null || true
+          cp "$GITHUB_WORKSPACE"/04-extensions/design/screens/*.png out/tab-lifeboat/ 2>/dev/null || true
+          cd out
+          printf '# Rebuild screenshots (24 Dec 2026)\n\nBuilt from commit %s. Phone size 390 px, light and dark. Not live.\n' "$REF" > README.md
+          git init -q -b shots/rebuilds
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Rebuild screenshots from $REF"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" shots/rebuilds

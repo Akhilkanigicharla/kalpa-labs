@@ -30,7 +30,8 @@ jobs:
           node tests/review/firefox.review.mjs
       - if: always()
         run: |
-          mkdir -p /tmp/pics/firefox/package && cp -r design/review/firefox/. /tmp/pics/firefox/ || true
+          mkdir -p /tmp/pics/firefox/package
+          if [ -d design/review/firefox ]; then cp -r design/review/firefox/. /tmp/pics/firefox/; fi
           cp .output/*-firefox.zip .output/*-sources.zip /tmp/pics/firefox/package/ 2>/dev/null || true
       - if: always()
         uses: actions/upload-artifact@v4

@@ -3,7 +3,6 @@ sys.path.insert(0, os.path.dirname(__file__))
 import runner as R
 from runner import family; from test_run_skip import RunSkip  # noqa: F401,E702  RunSkip runs with this file
 
-
 def fake_post(script):
     calls = []
     def post(url, headers, payload):
@@ -16,7 +15,6 @@ def fake_post(script):
         return {"choices": [{"message": {"content": item}}]}
     post.calls = calls
     return post
-
 
 class Runner(unittest.TestCase):
     def setUp(self):
@@ -199,7 +197,6 @@ class Runner(unittest.TestCase):
         self.assertIn("LESSONS FROM PAST TASKS", prompt)
         self.assertIn("pilot price UNVERIFIED", prompt)
 
-
 class CloudflareBackupTest(unittest.TestCase):
     def test_cloudflare_url_and_skip(self):
         import runner
@@ -213,7 +210,6 @@ class CloudflareBackupTest(unittest.TestCase):
         text, model = runner.call(cf, [], {"CLOUDFLARE_API_TOKEN": "t", "CLOUDFLARE_ACCOUNT_ID": "abc"}, post)
         self.assertEqual(text, "ok")
         self.assertEqual(seen[0], "https://api.cloudflare.com/client/v4/accounts/abc/ai/v1/chat/completions")
-
 
 class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a provider at its free daily cap
     def setUp(self):
@@ -364,7 +360,6 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
             raise R.urllib.error.HTTPError(url, 429, "limit", {}, None)  # no body at all
         R.call([("OPENROUTER_API_KEY", "u", "a:free")], [], env, post)
         self.assertIn("OPENROUTER_API_KEY", R.USAGE["spent"])
-
 
 if __name__ == "__main__":
     unittest.main()

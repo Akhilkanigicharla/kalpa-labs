@@ -112,6 +112,17 @@ class AnswerTests(unittest.TestCase):
             self.assertIn(fact, user)
         self.assertIn("A zero is a real answer", prompts[-1][0]["content"])
 
+    def test_same_question_within_an_hour_reuses_the_answer(self):  # 24 Dec 2026: "Stay fully free"
+        b, _, _, prompts = self.brain("0 sales so far [live].")
+        first = b.answer("How much money have we made?")
+        n = len(prompts)
+        again = b.answer("how much money  have we made")
+        self.assertEqual(len(prompts), n)  # no new model call
+        self.assertTrue(again.startswith(first) and "answer reused" in again)
+        b.st.d["asks_log"][-1]["at"] = "2000-01-01T00:00:00"
+        b.answer("How much money have we made?")
+        self.assertGreater(len(prompts), n)  # an old answer is not reused
+
     def test_rewrite_words_search_too(self):
         b, _, _, prompts = self.brain("ok")
         _, user, hits = b.context("why is nobody paying us?")  # no topic word: a small model rewrites it

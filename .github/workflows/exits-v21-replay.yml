@@ -5,19 +5,10 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-v21-guards]
-    paths: ["07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", ".github/workflows/exits-v21-replay.yml"]
+    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", ".github/workflows/exits-v21-replay.yml"]
 permissions:
   contents: read
 jobs:
-  demo_mfe:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: { python-version: "3.12" }
-      - run: pip install pandas==3.0.6 yfinance==1.7.0
-      - run: python3 07-trading/research/demo_mfe.py
   replay:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -50,7 +41,7 @@ jobs:
           out = out.drop_duplicates("time_utc").sort_values("time_utc")
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
-      - run: python3 research/exits_v21.py /tmp/oanda_m1.parquet /tmp/qw
+      - run: python3 research/exits_v23.py /tmp/oanda_m1.parquet
       - uses: actions/upload-artifact@v4
         with:
           name: exits-v21

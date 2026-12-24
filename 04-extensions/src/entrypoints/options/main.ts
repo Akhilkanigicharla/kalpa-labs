@@ -165,7 +165,7 @@ async function refresh() {
   rows = list.sessions ?? [];
   $("st-sessions").textContent = n(rows.length);
   $("st-tabs").textContent = n(rows.reduce((a, r) => a + r.tabs, 0));
-  $("st-last").textContent = ago(st.lastSnapshot); if (!st.lastSnapshot && !firstCopy) { firstCopy = true; void send({ type: "snapshot" }).then(() => refresh()); }   // v2.9 review: "safe" with "not yet" under it; take the first copy now
+  $("st-last").textContent = ago(st.lastSnapshot); if (!st.lastSnapshot && !firstCopy) { firstCopy = true; void send({ type: "snapshot" }).then(() => send<{ lastSnapshot: number | null }>({ type: "status" })).then((s2) => { if (s2.ok) $("st-last").textContent = ago(s2.lastSnapshot); }); }   // v2.9 review: "safe" with "not yet" under it; take the first copy now
   const remind = st.ok ? backupReminder({ lastFileAt: st.lastFileAt, sessions: rows.length }) : null;
   $("backup-age").textContent = remind ?? (st.lastFileAt ? `Last backup file: ${daysAgo(st.lastFileAt)}.` : "");
   $("backup-age").classList.toggle("warn", !!remind);

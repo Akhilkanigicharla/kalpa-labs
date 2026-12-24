@@ -17,14 +17,22 @@ CRAFT = {  # dept / kind -> .claude/skills names
     "code": ["domain-modeling"],
 }
 
-VENDOR = {  # dept -> [(pack, skill)] vendored agent packs that fit this department
-    "marketing": [("claude-seo", "seo-geo"), ("claude-seo", "seo-technical"), ("claude-seo", "seo-schema"),
-                  ("youtube-agent", "yt-seo"), ("youtube-agent", "yt-viral"),
-                  ("marketingskills", "marketing-psychology"), ("kalpa-strategy", "growth-strategy")],
-    "content": [("youtube-agent", "yt-script"), ("youtube-agent", "yt-shorts"), ("youtube-agent", "yt-retention"),
-                ("marketingskills", "marketing-psychology")],
-    "exec": [("kalpa-strategy", "growth-strategy")],
-}
+# Free models have small daily limits, so a job loads only the few packs it needs, not its whole department.
+# Picked by (dept, kind): a caption job gets psychology/strategy/hooks, an SEO job gets the SEO packs.
+MKT_SEO_KINDS = {"mkt_seo", "mkt_research", "mkt_plan", "mkt_check"}
+VENDOR_COPY = [("marketingskills", "marketing-psychology"), ("kalpa-strategy", "growth-strategy"), ("youtube-agent", "yt-viral")]
+VENDOR_SEO = [("claude-seo", "seo-geo"), ("claude-seo", "seo-technical"), ("claude-seo", "seo-schema"), ("youtube-agent", "yt-seo")]
+VENDOR_CONTENT = [("youtube-agent", "yt-script"), ("youtube-agent", "yt-shorts"), ("youtube-agent", "yt-retention")]
+
+
+def _vendor_for(dept, kind):
+    if dept == "marketing":
+        return VENDOR_SEO if kind in MKT_SEO_KINDS else VENDOR_COPY
+    if dept == "content":
+        return VENDOR_CONTENT
+    if dept == "exec":
+        return [("kalpa-strategy", "growth-strategy")]
+    return []
 
 
 def _gist(path, cap=260):
@@ -58,6 +66,6 @@ def craft_rules(kind, role, root=ROOT):
     if kind == "code":
         names += CRAFT["code"]
     blocks = [f"- {n}: {g}" for n in dict.fromkeys(names) if (g := skill_gist(n, root))]
-    vblocks = [f"- {sk}: {g}" for (pk, sk) in VENDOR.get(dept or "", []) if (g := vendor_gist(pk, sk, root))]
+    vblocks = [f"- {sk}: {g}" for (pk, sk) in _vendor_for(dept, kind) if (g := vendor_gist(pk, sk, root))]
     out = blocks + vblocks
     return ("CRAFT SKILLS (follow these when you build or check):\n" + "\n".join(out)) if out else ""

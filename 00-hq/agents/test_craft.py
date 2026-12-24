@@ -22,9 +22,15 @@ class CraftSkills(unittest.TestCase):
     def test_missing_skill_file_drops_out(self):
         self.assertEqual(C.skill_gist("no-such-skill-xyz"), "")
 
-    def test_marketing_dept_gets_vendored_seo_and_strategy(self):
+    def test_marketing_copy_job_gets_psychology_strategy_hooks_not_seo(self):
         block = C.craft_rules("mkt_copy", {"dept": "marketing"})
-        for s in ("seo-geo", "yt-seo", "marketing-psychology", "growth-strategy"):
+        for s in ("marketing-psychology", "growth-strategy", "yt-viral"):
+            self.assertIn(s, block)
+        self.assertNotIn("seo-technical", block)  # a caption job does not need SEO packs
+
+    def test_marketing_seo_job_gets_the_seo_packs(self):
+        block = C.craft_rules("mkt_seo", {"dept": "marketing"})
+        for s in ("seo-geo", "seo-technical", "yt-seo"):
             self.assertIn(s, block)
 
     def test_content_dept_gets_youtube_packs(self):

@@ -800,7 +800,7 @@
   "owner": "Lifeboat",
   "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
   "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "04-extensions/BUSINESS.md",
    "04-extensions/README.md"
@@ -808,9 +808,9 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "listing",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-24T08:26:48Z",
+  "updated": "2026-12-24T08:56:22Z",
   "kind": "copy",
-  "model": "gemma-4-31b-it",
+  "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "scores": {
    "accuracy": 2,
@@ -818,15 +818,11 @@
    "complete": 3,
    "rules": 2
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- leaked working (our prompt's labels): \"Vigil\": a reader can't use this; cut it",
-  "draft_prev": "**Tab Lifeboat – 3 store‑listing / feedback‑form tweaks you can A/B‑test today**  \n\n---  \n\n### 1️⃣ Listing‑text headline & sub‑copy (English)  \n| Variant A (current) | Variant B (test) |\n|---|---|\n| *“Save and restore tabs – free forever.”* | **“Your tabs, your data – free forever, no daily limits, privacy‑first.”** |\n| *Sub‑copy:* “Import from OneTab, Session Buddy, JSON, CSV, text.” | **Sub‑copy:** “Import any OneTab/Session Buddy file, keep snapshots locally, and never worry about hidden auto‑renewals.” |\n\n**Why it matters** – BUSINESS.md confirms the free tier has **no daily limit** and runs **entirely on‑device**. Highlighting those facts up‑front reduces friction for privacy‑concerned users (a key worldwide segment).  \n\n**Test** – Swap headline/sub‑copy in the Chrome/Edge/Firefox store listings for 7 days; measure click‑through‑rate (CTR) on the “Add to Chrome” button.\n\n---  \n\n### 2️⃣ Screenshot order (store listing)  \n| Current order (as of repo) | Suggested order (test) |\n|---|---|\n| 1️⃣ Pro pricing badge  <br>2️⃣ Feature list  <br>3️⃣ Privacy notice  <br>4️⃣ Free‑tier UI  <br>5️⃣ Cross‑device restore demo | 1️⃣ Free‑tier UI (show “no daily limit”)  <br>2️⃣ Privacy notice (lock icon, “data stays on device”)  <br>3️⃣ Cross‑device restore demo (Pro feature)  <br>4️⃣ Feature list (bulleted)  <br>5️⃣ Pro pricing badge (small, bottom) |\n\n**Why it matters** – Users first scan the top‑most screenshot; putting the free‑tier UI and privacy badge there aligns with the “free‑forever, privacy‑first” promise in BUSINESS.md.  \n\n**Test** – Publish the new screenshot order in a staged release (Chrome “unlisted” version) and compare impression‑to‑install ratios against the existing order.\n\n---  \n\n### 3️⃣ Feedback‑form question (post‑install)  \nAdd a single‑choice question to the in‑extension feedback dialog:  \n\n> **“Which feature would make Tab Lifeboat indispensable for you?”**  \n> - Unlimited local snapshots (free tier)  \n> - Cross‑device restore (Pro)  \n> - Automatic import from other tab managers  \n> - Custom naming / tagging of snapshots  \n\n**Why it matters** – BUSINESS.md lists the free tier’s core utilities (imports, snapshots) and the Pro upgrade (cross‑device). Knowing which of these users value most lets us prioritize roadmap work without guessing.  \n\n**Test** – Deploy the question to 5 % of new installs for 14 days; track selection percentages and correlate with upgrade conversion (when Pro becomes purchasable).\n\n---  \n\n### 4️⃣ Romanian‑language line (UNVERIFIED)  \n> **„Gestionaţi filele fără limită zilnică – confidenţialitate totală.”**  \n\n*Marked UNVERIFIED – Romanian is not among the five supported languages (English, Telugu, Hindi, Tenglish, Hinglish) listed in the repository, but the line can be used in a localized A/B test if needed.*",
-  "best_rank": 11,
+  "tries": 3,
+  "vigil_notes": "FIX:\n- leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it",
   "lint_last": [
-   "leaked working (our prompt's labels): \"Vigil\": a reader can't use this; cut it"
-  ],
-  "last_error": "no model answered",
-  "judge_misses": 0
+   "leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it"
+  ]
  },
  {
   "id": "R-b4-security-20261224",
@@ -843,7 +839,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-24T08:22:53Z",
+  "updated": "2026-12-24T08:55:34Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0
  }

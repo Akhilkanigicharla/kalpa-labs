@@ -187,8 +187,8 @@ def check(video: pathlib.Path) -> list[str]:
     for a, b in ((one, two), (two, three), (one, three)):
         if diff(a, b) < 2:
             problems.append(f"scenes at {a}s and {b}s look the same")
-    if diff(early, one) < 0.2:
-        problems.append("no motion inside scene 1")
+    if (moved := diff(early, one)) < 0.2:
+        problems.append(f"no motion inside scene 1 ({early}s to {one}s differ by {moved:.3f}, want 0.2)")
     return problems
 
 

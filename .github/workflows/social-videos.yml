@@ -35,6 +35,7 @@ jobs:
         working-directory: 01-botbhai/botbhai
         run: python social/test_hfvideo.py
       - name: Render the 3 sample videos for review
+        if: always()   # when a frame check fails, the video is what shows why
         working-directory: 01-botbhai/botbhai
         run: |
           set -e
@@ -44,9 +45,12 @@ jobs:
           python -m social.hfvideo build --template product --data social/video-samples/product-tracker.json --out "$out/product"
           for v in offer explainer product; do
             python -m social.hfvideo render --project "$out/$v" --out "$out/$v.mp4"
+          done
+          for v in offer explainer product; do
             python -m social.hfvideo check --video "$out/$v.mp4"
           done
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: social-videos
           path: ${{ runner.temp }}/videos/*.mp4

@@ -21,6 +21,7 @@ CHAIN = [
     (runner.GQ, runner.GQ_URL, "openai/gpt-oss-120b", 9000),
 ]
 WANTED = 2  # two different models: together they miss less than one
+PATIENCE = 900  # seconds: with one answer in hand after 15 minutes, nobody waits for a second (24 Dec: 24 minutes for nothing)
 
 
 LOCAL = ("KL_LOCAL_URL", "{KL_LOCAL_URL}/v1/chat/completions", "gemma-4-E4B (on this machine)", 9000)  # last resort: small, slow, no quota
@@ -81,9 +82,9 @@ def ask(entry, orders, parts, call):
 
 
 def run(job, orders, call=call, chain=None, wanted=WANTED, files=None):
-    answers, tried = [], []
+    answers, tried, began = [], [], time.monotonic()
     for entry in sorted(chain or CHAIN, key=lambda e: e[2] != job.get("first")):  # "first" in the job: start with this model
-        if len(answers) >= wanted:
+        if len(answers) >= wanted or answers and time.monotonic() - began > PATIENCE:
             break
         parts = review.pack(job, entry[3], files)
         got = ask(entry, orders, parts, call)

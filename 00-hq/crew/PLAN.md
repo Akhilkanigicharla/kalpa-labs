@@ -52,11 +52,11 @@ The top open models (Kimi, DeepSeek) are too big for any free machine and nobody
 
 | Machine | What runs there | Free limit | State |
 |---|---|---|---|
-| GitHub | Tests, free builder, agent teams, document and speech models, stand-in reviewer | Free for our public code | On, but crowded: LOOPWAIT |
+| GitHub | Tests, free builder, agent teams, document and speech models, stand-in reviewer | Free for our public code | On, but crowded: review jobs waited about 10 minutes on 24 December |
 | Google's own computer | Antigravity's review, from the browser | A weekly allowance; Google prints no number | Waits for the sign-in |
 | Oracle, two small servers | Gold bot; brain and automations | Always free, 1 GB memory each | On, no room for more |
 | Oracle, bigger server | Antigravity without a paste, small local model | Always free, 2 processors, 12 GB | Not made yet |
-| Groq | Quick answers | 100 requests a day for each of 3 models | On |
+| Groq | Quick answers | 100 requests a day for each of 3 models | On; it was used up at 6 PM on 24 December |
 | Cloudflare | Backup answers, note search, pictures | 10,000 units a day: about 122 long answers from the big model or 378 from GLM-4.7 Flash | On |
 | OpenRouter | GLM-5.3 and Nemotron 3 Ultra | 50 requests a day | On |
 | Google's Gemini API | Gemma 4 31B, public work only, because Google may read it | Shown only inside the account | On, often busy |
@@ -66,7 +66,7 @@ The top open models (Kimi, DeepSeek) are too big for any free machine and nobody
 | Need | Each day | Free supply | Covered? |
 |---|---|---|---|
 | Model answers for brain, agents and builder | 2,283 requests tried on 23 December | About 470 to 800 certain, plus the Gemini API | **No.** Most refusals come from here |
-| Reviews of risky changes | About 10 (73 in the last 7 days) | Stand-in: about 3 a day. Antigravity: not known until the first review | **Partly.** Riskiest first |
+| Reviews of risky changes | About 10 (73 in the last 7 days) | Stand-in: about 3 a day at best, 1 on 24 December. Antigravity: not known until the first review | **Partly.** Riskiest first |
 
 - Many of those requests were the same question asked again after a refusal. PR 282 stops that and PR 257 shares the quota between teams; both are still open.
 - Payments, licences, customer messages and trading get a review before merge. The rest is taken from the top of the risk list.
@@ -81,12 +81,26 @@ Nothing in this plan. Two paid options exist, and neither is needed to start:
 
 ## The first run of the loop
 
-LOOPRESULT
+The first job was the sales desk (built 23 December, switched off). Its 53 checks were green, yet it could not have worked: it misread every real lead list and would never have written to anyone.
+
+| Who looked | What came out |
+|---|---|
+| Claude, checking its own work first | 10 real problems |
+| Stand-in 1, GLM-5.3 | 12 findings: 10 real (3 already on Claude's list), 2 refused with a reason |
+| Stand-in 2, Gemma 4 31B | 11 findings: 4 real (3 already fixed), 7 refused with a reason |
+| Together | **18 problems fixed**, each with a test |
+
+**Round 2 is still open.** By 6:45 PM every free model was used up or busy, so nobody has looked at the fixes again yet. By our own rule the sales desk is not finished until that happens.
+
+What the first run also taught:
+
+- Free models run out by the evening. Reviews go best after 5:30 AM, when most daily limits start again. The stand-in now waits and tries again, and uses a small local model when nothing answers.
+- One wrong finding came from a file missing in the pack, so packs now include the code that calls the new code.
 
 ## What is on now
 
 - **On:** brain, agent teams, GitHub checks, Groq, Cloudflare, OpenRouter, Gemini API, the stand-in reviewer.
-- **Waits for a yes to merge:** these review rules (PR 278), the free builder (PR 257), the free-model fixes (PR 282), the sales desk fixes (LOOPPR).
+- **Waits for a yes to merge:** these review rules (PR 278), the free builder (PR 257), the free-model fixes (PR 282). The sales desk fixes (PR 290) wait for round 2 first.
 - **Waits for the laptop:** Antigravity, the bigger Oracle server.
 
 ## Only Akhil can do these, on the laptop

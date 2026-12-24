@@ -44,7 +44,7 @@ import affiliate
 import amazon_direct
 import picker
 import post
-import verdict
+import quality_gate, verdict  # noqa: E401  quality_gate: the deal rule of 24 Dec 2026
 
 HERE = Path(__file__).resolve().parent
 IST = post.IST
@@ -192,7 +192,7 @@ def _common_checks(deal_id: str, message: str) -> None:
 
 def build(d: dict, now: datetime) -> str:
     """Telugu post for one deal, through post.py's Disclosure Gate. Raises GateError."""
-    did, kind = d["id"], d["kind"]
+    did, kind = quality_gate.require(d, now)  # one real product, price checked within the hour, proof, end date
     title = str(d.get("title_te", "")).strip()
     if not title:
         raise post.GateError(f"{did}: title_te (Telugu title) is missing")
@@ -323,7 +323,7 @@ def _fresh_for(d: dict, now: datetime) -> bool:
 
 def _eligible(d: dict, state: dict, now: datetime, live: bool, taken: set) -> bool:
     day = now.date()
-    if d["id"] in taken or (live and d.get("sample")):
+    if d["id"] in taken or (live and d.get("sample")) or quality_gate.repeat(d, state, now):  # 7-day repeat rule
         return False
     if d["id"] in {x["id"] for x in state["dead"]}:
         return False
@@ -391,8 +391,8 @@ def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
                     result["dead"].append(d["id"])
                     out(f"DEAD LINK {d['id']}: skipped, next deal takes the {hhmm} slot")
                     continue
-                if status != "ok":
-                    out(f"NOTE {d['id']}: link could not be checked ({status}); posting anyway")
+                if status != "ok" and quality_gate.ENFORCE:  # the deal rule: post only a link we saw working
+                    refused.add(d["id"]); result["refused"].append(d["id"]); out(f"HELD {d['id']}: link not seen working ({status})"); continue  # noqa: E702
             taken.add(d["id"])
             if send is None:
                 result["dry_run"].append(d["id"])
@@ -405,7 +405,7 @@ def _pass(deals, tips, state, now, send, check_link, out, live) -> dict:
                     out(f"SEND FAILED {d['id']} @ {slot}: {e}")
                     return result
                 state["posted"].append({"id": d["id"], "url": normalise(d["link"]), "kind": d["kind"],
-                                        "slot": slot, "at": now.isoformat(),
+                                        "slot": slot, "at": now.isoformat(), "store": d.get("store"), "title": d.get("title_te"),
                                         **({"offer_id": d["offer_id"]} if d.get("offer_id") is not None else {})})
                 result["posted"].append({"id": d["id"], "kind": d["kind"], "slot": slot, "message": message})
             break

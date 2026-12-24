@@ -23,7 +23,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: python -m unittest test_quality_gate.py
       - run: python -m unittest test_picker.py test_channel.py test_post.py test_verdict.py test_affiliate.py test_amazon_direct.py
+        env: { DEALS_RULE: "off" }   # older layers; the deal rule is tested on in test_quality_gate.py
       - name: Offers feed (read-only; never prints the key)
         run: python offers.py --probe
       - name: Next 3 days of posts (dry run, nothing sent)

@@ -10,6 +10,7 @@ const BAD = {
   'sideways': '.wide{width:100vw}',
   'low-fps': 'setInterval(() => { el.style.transform = `rotate(${a++}deg)` }, 100)',
   'layout-motion': '.bar i{transition:width .3s ease}',
+  'vague-button': '<button type="submit">Submit</button>',
 };
 const GOOD = {
   'focus-ring': 'button:focus{outline:none}button:focus-visible{outline:2px solid var(--accent)}',
@@ -18,6 +19,7 @@ const GOOD = {
   'sideways': '.table{min-width:640px}.box{width:320px}.page{width:1200px;max-width:100%}',
   'low-fps': 'setInterval(refreshClock, 1000); requestAnimationFrame(step)',
   'layout-motion': '.bar i{width:40%;transition:transform .3s,opacity .2s}@keyframes in{from{transform:none}}.a{transition:border-top-color .2s}',
+  'vague-button': '<button>Create project</button><a href="/x" aria-label="Read more about QR codes">Read more</a>',
 };
 assert.equal(CHECKS.length, Object.keys(BAD).length);
 for (const [id] of CHECKS) {

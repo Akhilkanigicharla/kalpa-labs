@@ -36,9 +36,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/v" && cd "$RUNNER_TEMP/v"
           ffmpeg -loglevel error -f lavfi -i testsrc=duration=8:size=1080x1920:rate=30 -f lavfi -i sine=frequency=440:duration=8 \
             -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest clip.mp4
-          python3 -I "$DIR/scripts/probe.py" clip.mp4 --compact
-          python3 -I "$DIR/scripts/cut.py" clip.mp4 --start 1 --end 4 --accurate -o cut.mp4 --json-brief | head -c 1500
-          D=$(python3 -I "$DIR/scripts/probe.py" cut.mp4 --field duration)
+          python3 -E -s "$DIR/scripts/probe.py" clip.mp4 --compact
+          python3 -E -s "$DIR/scripts/cut.py" clip.mp4 --start 1 --end 4 --accurate -o cut.mp4 --json-brief | head -c 1500
+          D=$(python3 -E -s "$DIR/scripts/probe.py" cut.mp4 --field duration)
           echo "cut length: $D s (asked for 3)"
           python3 -c 'import sys; d=float(sys.argv[1]); sys.exit(0 if abs(d-3.0) < 0.2 else 1)' "$D"
-          python3 -I "$DIR/scripts/verify.py" clip.mp4 --quick --duration 3 | tail -n 25
+          python3 -E -s "$DIR/scripts/verify.py" clip.mp4 --quick --duration 3 | tail -n 25

@@ -7,7 +7,7 @@ description: Use when cutting, trimming, joining, captioning, resizing, checking
 
 1. Fetch the tools once: `DIR=$(bash 00-hq/tools/ffmpeg_skill.sh)`. It checks out one pinned commit into the git-ignored `.cache/ffmpeg-skill` and fails if the commit differs.
 2. Read `$DIR/SKILL.md` and follow its workflow: probe first, prefer lossless, one edit is one call, verify the output.
-3. Run every tool as `python3 -I "$DIR/scripts/<name>.py" ... --json-brief` (`--help` lists the flags). `ffmpeg` must be on PATH (`sudo apt-get install -y ffmpeg` on a runner).
+3. Run every tool as `python3 -E -s "$DIR/scripts/<name>.py" ... --json-brief` (`--help` lists the flags). Not `python3 -I`: the tools import their own `_common` folder, which isolated mode hides. `ffmpeg` must be on PATH (`sudo apt-get install -y ffmpeg` on a runner).
 4. Report the numbers the tool returns (length, size, frame rate), never a guess.
 
 Kalpa rules:

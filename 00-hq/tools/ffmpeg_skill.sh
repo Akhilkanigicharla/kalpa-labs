@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Fetch kajisho5/ffmpeg-skill (MIT) at one pinned commit into the git-ignored folder .cache/ffmpeg-skill (A622).
 # It is a local video editor: Python standard library + ffmpeg, no network, no keys. Cloud sessions and Actions only.
-# Prints the folder. Use: DIR=$(bash 00-hq/tools/ffmpeg_skill.sh) && python3 -I "$DIR/scripts/probe.py" clip.mp4 --compact
+# Prints the folder. Use: DIR=$(bash 00-hq/tools/ffmpeg_skill.sh) && python3 -E -s "$DIR/scripts/probe.py" clip.mp4 --compact
 set -euo pipefail
 COMMIT=1613a319640d3c7795ead88772e50317bb980723
 ROOT="$(git rev-parse --show-toplevel)"

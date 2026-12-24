@@ -41,8 +41,7 @@ WORLDS = {
     "jyotish": ("02-jobcard/apps/jyotish", ["02-jobcard/apps/jyotish/netlify.toml"], [], "02-jobcard/apps/jyotish/design"),
     "photo-studio": ("02-jobcard/apps/photo-studio", ["02-jobcard/apps/photo-studio/netlify.toml"], [], "02-jobcard/apps/photo-studio/design"),
     "bhasha-kids": ("02-jobcard/apps/bhasha-kids", ["02-jobcard/apps/bhasha-kids/netlify.toml"], [], "02-jobcard/apps/bhasha-kids/design"),
-    # b2 Kalpa Thali, Indian food calorie tracker (A449): static PWA + one AI helper function
-    "thali": ("02-jobcard/apps/thali", ["02-jobcard/apps/thali/netlify.toml"], ["02-jobcard/apps/thali/netlify/functions"], "02-jobcard/apps/thali/design"),
+    "thali": ("02-jobcard/apps/thali", ["02-jobcard/apps/thali/netlify.toml"], ["02-jobcard/apps/thali/netlify/functions"], "02-jobcard/apps/thali/design"),  # b2 Kalpa Thali calorie tracker (A449)
     # b8 micro-apps (A448): Kalpa QR v1 static PWA + Kalpa QR Pro (dashboard + Cloudflare Worker in worker/src)
     "qr": ("08-microapps/qr", ["08-microapps/qr/netlify.toml"], ["08-microapps/qr/worker/src"], "08-microapps/qr/design"),  # + Kalpa QR Pro Worker (23 Dec 2026)
     # b8 micro-apps: PinVeil v0.1, static keypad demo, no server functions

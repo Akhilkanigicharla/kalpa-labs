@@ -1,7 +1,7 @@
 // Kalpa Thali core tests: food data, targets, diary maths, voice parser, search, pricing, storage, i18n.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { FOODS, BY_ID, gramsFor } from '../src/foods.js';
 import { validateProfile, targets, bmr, bmi, bmiBand } from '../src/nutrition.js';
 import { makeEntry, entryNutrients, totals, series, streak, mealForHour, addDays } from '../src/log.js';
@@ -181,8 +181,9 @@ test('storage: survives broken backends, drops hostile data, never trusts Pro fr
   assert.throws(() => importJson('not json'));
 });
 
-test('i18n: every key used in app.js exists in English; Telugu and Hindi are real script', () => {
-  const src = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+test('i18n: every key used in app.js and ui/ exists in English; Telugu and Hindi are real script', () => {
+  const src = ['../app.js', ...readdirSync(new URL('../ui/', import.meta.url)).map((f) => `../ui/${f}`)]
+    .map((f) => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
   const used = new Set([...src.matchAll(/\bt\('([a-z0-9_]+)'\)/g)].map((m) => m[1]));
   const missing = [...used].filter((k) => !KEYS.includes(k));
   assert.deepEqual(missing, []);

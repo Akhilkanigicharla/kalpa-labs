@@ -60,7 +60,7 @@ def call(entry, messages, env, ask_once=send, wait=time.sleep):
                 return None
             wait(min(120, float((e.headers or {}).get("retry-after") or 45)))
         except (OSError, ValueError) as e:  # a timeout already cost 7 minutes: one more try, then the next model
-            print(f"  {entry[2]}: {type(e).__name__}", file=sys.stderr)
+            print(f"  {entry[2]}: {'ran out of room' if 'out of room' in str(e) else type(e).__name__}", file=sys.stderr)
             if n:
                 return None
             wait(20)

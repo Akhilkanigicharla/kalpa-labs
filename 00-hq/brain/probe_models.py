@@ -2,7 +2,7 @@
 """One tiny call to named brain models, to prove a key works (24 Dec 2026: Z.ai key added; Cloudflare token switched).
 Prints name, HTTP status, the model id the host says it ran, and tokens. Never prints a key or the request.
 
-  python3 00-hq/brain/probe_models.py glm-zai glm-cf qwen30-cf
+  python3 00-hq/brain/probe_models.py glm-zai glm-cf
 """
 import json, os, sys, urllib.error, urllib.request
 
@@ -16,7 +16,7 @@ def probe(name, env=os.environ, post=None):
         return f"{name}: no {m['key']} set, skipped"
     url = m["url"].replace("{CLOUDFLARE_ACCOUNT_ID}", env.get("CLOUDFLARE_ACCOUNT_ID", ""))
     body = json.dumps({"model": m["model"], "max_tokens": 20, "temperature": 0,
-                       "messages": [{"role": "user", "content": "Reply with the single word OK."}]}).encode()
+                       "messages": [{"role": "user", "content": "Reply with the single word OK."}], **m.get("extra", {})}).encode()
     req = urllib.request.Request(url, data=body, headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json",
                                                           "User-Agent": "kalpa-brain-probe"})
     try:

@@ -47,7 +47,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}  # 24 Dec: the agents' token has Workers AI; the other answered 401
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          python3 00-hq/brain/probe_models.py glm-zai glm-cf qwen30-cf gptoss-cf | tee -a "$GITHUB_STEP_SUMMARY"  # one tiny call each: do the keys work?
+          python3 00-hq/brain/probe_models.py glm-zai glm-cf gptoss-cf | tee -a "$GITHUB_STEP_SUMMARY"  # one tiny call each: do the keys work?
           python3 00-hq/brain/brain.py tick --force --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
           python3 -c "import json,sys; d=json.load(open(sys.argv[1])); p=d['plan']; print('plan by', p['model'], '| checked by', p.get('checked_by'), '| top', [t['id'] for t in p['top']], '| run', [r['workflow'] for r in p['run']])" "$BRAIN_STATE_DIR/state.json" | tee -a "$GITHUB_STEP_SUMMARY"
           # the knowledge base from this branch, then a real question to the free "ask" models (prints the answer, sends nothing)

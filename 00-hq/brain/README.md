@@ -98,9 +98,9 @@ plus the merged pull requests.
 Built on the agent team's evidence (`00-hq/agents/runner.py` ROUTES, the 23 Dec bake-off, `00-hq/research/agent-quality-2026-12-22.md`).
 | Job | Best first | Then | Why |
 |---|---|---|---|
-| plan | Groq `qwen/qwen3.8-27b` | gpt-oss-120b (Groq), Gemma 4 31B, Gemini 3.8 Flash, Cloudflare GLM 4.7 / Qwen3-30B / gpt-oss, Flash-Lite, Z.ai GLM-4.7-Flash, local | reasoning: Qwen3.8 GPQA-Diamond 89.2 (vendor card); gpt-oss planned well live on 23 Dec |
+| plan | Groq `qwen/qwen3.8-27b` | gpt-oss-120b (Groq), Gemma 4 31B, Gemini 3.8 Flash, Cloudflare GLM 4.7 / gpt-oss, Flash-Lite, Z.ai GLM-4.7-Flash, local | reasoning: Qwen3.8 GPQA-Diamond 89.2 (vendor card); gpt-oss planned well live on 23 Dec |
 | check | Gemma 4 31B | gpt-oss-120b, Gemini 3.8 Flash, Qwen, Z.ai GLM 4.7, Cloudflare, local (Nemotron 3 Ultra :free left OpenRouter, 24 Dec 2026); **never the planner's family** | a second opinion; judges favour their own family |
-| ask | Google Gemini 3.8 Flash | Gemma 4 31B, Flash-Lite, Groq, Cloudflare (GLM 4.7 and Qwen3-30B before gpt-oss: ~4x the answers per free neuron), Z.ai, local | long reading with sources: largest free context first; Gemma 4 31B won the 23 Dec bake-off and has the biggest free daily allowance; Groq's free 8K tokens a minute is too small for long questions |
+| ask | Google Gemini 3.8 Flash | Gemma 4 31B, Flash-Lite, Groq, Cloudflare (GLM 4.7 before gpt-oss: ~4x the answers per free neuron), Z.ai, local | long reading with sources: largest free context first; Gemma 4 31B won the 23 Dec bake-off and has the biggest free daily allowance; Groq's free 8K tokens a minute is too small for long questions |
 A model whose context is too small is skipped, or its sources are cut from the least relevant end. Each model keeps its own
 daily cap (`day_cap`, under its free quota, shared with the agents) and cools for an hour after an error (a day after a
 daily-limit 429). Every route ends on the local Qwen3-4B (no quota) once the A1 box exists, then plain rules.

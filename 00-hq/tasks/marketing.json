@@ -4606,7 +4606,8 @@
   "product": null,
   "camp_world": "b3",
   "created": "2026-12-20T00:00:00Z",
-  "updated": "2026-12-20T00:00:00Z"
+  "updated": "2026-12-20T00:00:00Z",
+  "legal": "blocked"
  },
  {
   "id": "M-b3-tracker-2026w52-audience",
@@ -6866,7 +6867,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
   ],
-  "updated": "2026-12-24T09:35:41Z",
+  "updated": "2026-12-24T21:43:06Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -6877,7 +6878,11 @@
   "draft_prev": "<thought>*   Task: Hindi versions of 3 English posts (M-b3-tracker-2026w52).\n    *   Product: Free exam study tracker.\n    *   Input: English posts from `00-hq/knowledge/M-b3-tracker-2026w52-copy.md`.\n    *   SOP: Natural Hindi (Devanagari), keep facts/links/hashtags, common English words (app, tracker, etc.) can stay in English, max 5 items in lists, specific output format.\n    *   Fix from Vigil: Remove \"COMPANY FACTS\" (leaked prompt label).\n\n    *   Post 1:\n        *   English: \"Do you need a plan that fits your exam date? 1. Open the Free exam study tracker on your phone without signing up. 2. Enter your exam date to get a plan with daily topics. 3. Use the 14-day buffer at the end for final revision. [Link]\"\n        *   Hindi: क्या आपको अपनी परीक्षा की तारीख के हिसाब से प्लान चाहिए? 1. बिना साइन-अप किए अपने फोन पर Free exam study tracker खोलें। 2. अपनी परीक्षा की तारीख डालें और डेली टॉपिक्स वाला प्लान पाएं। 3. आखिरी रिवीजन के लिए अंत में 14-दिन के बफर का इस्तेमाल करें। [Link]\n\n    *   Post 2:\n        *   English: \"Managing a massive syllabus without enough time before the exam? 1. Use the Free exam study tracker for Telugu state and central exams. 2. Follow the daily topic checklist to stay on track. 3. Tick off completed topics to build your study streak. [Link]\"\n        *   Hindi: परीक्षा से पहले समय कम है और सिलेबस बहुत ज्यादा? 1. तेलुगु राज्य और केंद्र की परीक्षाओं के लिए Free exam study tracker का इस्तेमाल करें। 2. सही दिशा में आगे बढ़ने के लिए डेली टॉपिक चेकलिस्ट को फॉलो करें। 3. पूरे हुए टॉपिक्स को टिक करें और अपनी स्टडी स्ट्रीक बनाएं। [Link]\n\n    *   Post 3:\n        *   English: \"Using a study tracker that works offline? 1. Access the Free exam study tracker in English, Telugu or Hindi. 2. Track your daily progress without needing an internet connection. 3. Manage your syllabus without creating an account. [Link]\"\n        *   Hindi: क्या आप ऐसा स्टडी ट्रैकर चाहते हैं जो ऑफलाइन काम करे? 1. Free exam study tracker को इंग्लिश, तेलुगु या हिंदी में इस्तेमाल करें। 2. बिना इंटरनेट कनेक्शन के अपनी डेली प्रोग्रेस ट्रैक करें। 3. बिना अकाउंट बनाए अपना सिलेबस मैनेज करें। [Link]\n\n    *   No \"COMPANY FACTS\" label? Checked.\n    *   Devanagari script? Yes.\n    *   Common English words kept? Yes (Free exam study tracker, sign-up, buffer, checklist, streak, offline).\n    *   Facts identical to source? Yes.\n    *   Links identical? Yes.\n    *   Format `POST X HI | channels: ...`? Yes.\n    *   No \"buy now\" or \"on sale\"? Yes (it's free).\n    *   Humanizer rules: No passive voice, no dramatic fragments, no forced triads.\n\n    *   Post 1: \"क्या आपको अपनी परीक्षा की तारीख के हिसाब से प्लान चाहिए?\" (Natural).\n    *   Post 2: \"परीक्षा से पहले समय कम है और सिलेबस बहुत ज्यादा?\" (Natural).\n    *   Post 3: \"क्या आप ऐसा स्टडी ट्रैकर चाहते हैं जो ऑफलाइन काम करे?\" (Natural).</thought>POST 1 HI | channels: telegram, facebook, instagram\nक्या आपको अपनी परीक्षा की तारीख के हिसाब से प्लान चाहिए?\n1. बिना साइन-अप किए अपने फोन पर Free exam study tracker खोलें।\n2. अपनी परीक्षा की तारीख डालें और डेली टॉपिक्स वाला प्लान पाएं।\n3. आखिरी रिवीजन के लिए अंत में 14-दिन के बफर का इस्तेमाल करें।\nhttps://kalpalabs.dpdns.org/kits/app/\n\nPOST 2 HI | channels: telegram, facebook, instagram\nपरीक्षा से पहले समय कम है और सिलेबस बहुत ज्यादा?\n1. तेलुगु राज्य और केंद्र की परीक्षाओं के लिए Free exam study tracker का इस्तेमाल करें।\n2. सही दिशा में आगे बढ़ने के लिए डेली टॉपिक चेकलिस्ट को फॉलो करें।\n3. पूरे हुए टॉपिक्स को टिक करें और अपनी स्टडी स्ट्रीक बनाएं।\nhttps://kalpalabs.dpdns.org/kits/app/\n\nPOST 3 HI | channels: telegram, facebook, instagram\nक्या आप ऐसा स्टडी ट्रैकर चाहते हैं जो ऑफलाइन काम करे?\n1. Free exam study tracker को इंग्लिश, तेलुगु या हिंदी में इस्तेमाल करें।\n2. बिना इंटरनेट कनेक्शन के अपनी डेली प्रोग्रेस ट्रैक करें।\n3. बिना अकाउंट बनाए अपना सिलेबस मैनेज करें।\nhttps://kalpalabs.dpdns.org/kits/app/",
   "best_rank": -1,
   "judge_misses": 0,
-  "last_error": "vigil unavailable"
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "POST 1 HI | channels: telegram, facebook, instagram\nपरीक्षा में कुछ ही महीने बाकी हैं और अभी तक कोई प्लान नहीं है?\n1. अपने फोन पर फ्री एग्जाम ट्रैकर खोलें। इसके लिए किसी अकाउंट की जरूरत नहीं है।\n2. अपनी परीक्षा की तारीख दर्ज करें। यह आपके पास मौजूद दिनों के हिसाब से विषयों को बांट देता है।\n3. यह आखिरी 14 दिनों को रिवीजन के लिए सुरक्षित रखता है।\nhttps://kalpalabs.dpdns.org/kits/app/\n\nPOST 2 HI | channels: telegram, facebook, instagram\nसिलेबस बहुत बड़ा है और समय कम है?\n1. फ्री एग्जाम ट्रैकर आपको हर दिन के लिए एक काम देता है, जो आपकी परीक्षा के अनुसार होता है।\n2. काम पूरा होने पर हर विषय पर टिक करें और अपनी स्ट्रीक बनाए रखें।\n3. अगर समय बहुत कम है, तो यह दिखावे के बजाय आपको साफ तौर पर बता देता है।\nhttps://kalpalabs.dpdns.org/kits/app/\n\nPOST 3 HI | channels: telegram, facebook, instagram\nपढ़ाई करते समय नेटवर्क कमजोर रहता है?\n1. एक बार खुलने के बाद फ्री एग्जाम ट्रैकर ऑफलाइन काम करता है।\n2. यह अंग्रेजी, तेलुगु और हिंदी में उपलब्ध है।\n3. साइन-अप करने की कोई जरूरत नहीं है: आपकी प्रगति आपके फोन पर ही रहती है।\nhttps://kalpalabs.dpdns.org/kits/app/",
+   "gemini-3.5-flash-lite"
+  ]
  },
  {
   "id": "M-b3-tracker-2026w52-seo",
@@ -6906,7 +6911,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-24T09:38:53Z",
+  "updated": "2026-12-24T13:48:55Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -6975,5 +6980,52 @@
    "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ]
+ },
+ {
+  "id": "M-b4-tab-lifeboat-2026w52-audience",
+  "world": "marketing",
+  "priority": "P0",
+  "owner": "Janata",
+  "playbook": "mkt-audience",
+  "kind": "mkt_research",
+  "title": "Audience notes: M-b4-tab-lifeboat-2026w52",
+  "details": "Follow your SOP. Write the audience notes for this card from the files only.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Fundamental Rights in India; Reserve Bank of India; Staff Selection Commission; Supreme Court of India; Clint Eastwood's speech at the 2012 Republican National Convention.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-24T00:00:00Z",
+  "campaign": "M-b4-tab-lifeboat-2026w52",
+  "stage": "audience",
+  "round": 1,
+  "product": "b4-tab-lifeboat",
+  "camp_world": "b4",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b4-tab-lifeboat-2026w52.md",
+   "04-extensions/store/listing.md",
+   "00-hq/marketing/brands/b4.json",
+   "04-extensions/README.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ],
+  "updated": "2026-12-24T21:42:21Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Readers:\n1. Chrome browser user managing many open windows and tabs · source: campaign card \"A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them.\"\nPains:\n- A crash, an update or a cleanup can wipe a whole day of work · source: 04-extensions/store/listing.md\n- Browser freezes when reopening big tab sets · source: 04-extensions/store/listing.md\n- Losing track of tab groups, colours, and collapsed state during unexpected shutdowns · source: 04-extensions/store/listing.md\nQuestions they ask:\n- Does it send my tabs anywhere? · source: 04-extensions/store/listing.md\n- Will saving close my tabs? · source: 04-extensions/store/listing.md\n- Can I bring my OneTab or Session Buddy tabs? · source: 04-extensions/store/listing.md\n\nLanguages: English (default), Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe and Polski · source: 04-extensions/store/listing.md\nTrend fit: none fits",
+   "gemini-3.5-flash-lite"
+  ]
+ },
+ {
+  "id": "M-tips-b3-2026w51b-stopped",
+  "world": "marketing",
+  "priority": "P2",
+  "status": "done",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "stopped",
+  "crew_version": 3,
+  "owner": "Vidhi",
+  "title": "Stopped after 4 legal reviews: needs a human (M-tips-b3-2026w51b)",
+  "created": "2026-12-24T00:00:00Z"
  }
 ]

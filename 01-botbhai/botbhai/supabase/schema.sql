@@ -154,7 +154,7 @@ create or replace function book_slot(p_client uuid, p_contact text, p_name text,
 returns boolean language plpgsql security definer set search_path = public as $$
 declare taken int;
 begin
-  perform pg_advisory_xact_lock(hashtext(p_client::text || p_date::text || p_slot));
+  perform pg_advisory_xact_lock(hashtext(p_client::text || p_date::text || ':day')); -- one lock per salon-day: book_interval uses it too
   -- the same customer's answer sent twice: they already hold this slot, so it is booked (no second chair, no "grabbed")
   if exists (select 1 from bookings where client_id = p_client and contact = p_contact and date_iso = p_date and slot = p_slot and status = 'confirmed') then
     return true;
@@ -541,6 +541,83 @@ revoke all on client_activity from anon, authenticated;
 grant select on client_activity to authenticated;
 drop policy if exists team_read on client_activity;
 create policy team_read on client_activity for select to authenticated using (client_role(client_id) is not null);
+-- Salon booking hardening (23 Dec 2026). Bookings with a length: start/end minutes (local wall clock, buffers included)
+-- and the stylist, so a 2-hour keratin and a 30-minute cut can never overlap on one chair or one stylist.
+alter table bookings add column if not exists start_min int check (start_min is null or start_min between 0 and 2880);
+alter table bookings add column if not exists end_min int check (end_min is null or end_min between 1 and 2880);
+alter table bookings add column if not exists staff text check (staff is null or length(staff) <= 60);
+create or replace function book_interval(p_client uuid, p_contact text, p_name text, p_service text, p_date date, p_slot text,
+                                         p_start int, p_end int, p_capacity int, p_staff text default null, p_source text default 'whatsapp',
+                                         p_replaces_date date default null, p_replaces_slot text default null)
+returns boolean language plpgsql security definer set search_path = public as $$
+declare taken int;
+begin
+  if p_start is null or p_end is null or p_start < 0 or p_end <= p_start or p_end > 2880 then return false; end if;
+  perform pg_advisory_xact_lock(hashtext(p_client::text || p_date::text || ':day')); -- same lock as book_slot
+  if exists (select 1 from bookings where client_id = p_client and contact = p_contact and date_iso = p_date and slot = p_slot and status = 'confirmed') then
+    return true; -- the same answer sent twice
+  end if;
+  if p_staff is not null and exists (select 1 from bookings where client_id = p_client and date_iso = p_date and status = 'confirmed' and staff = p_staff
+       and start_min < p_end and p_start < end_min and not (p_replaces_date = p_date and p_replaces_slot = slot and contact = p_contact)) then
+    return false; -- that stylist is busy
+  end if;
+  -- most bookings running at one moment inside [p_start, p_end): the peak, not a plain count (a 10:00 and an 11:00
+  -- booking don't both block a 10:30 start when two chairs are free)
+  with ov as (select coalesce(start_min, p_start) as s, coalesce(end_min, p_end) as e from bookings
+               where client_id = p_client and date_iso = p_date and status = 'confirmed'
+                 and not (p_replaces_date = p_date and p_replaces_slot = slot and contact = p_contact)
+                 and ((start_min is null and slot = p_slot) or (start_min < p_end and p_start < end_min)))
+  select coalesce(max((select count(*) from ov o where o.s <= pt.p and pt.p < o.e)), 0) into taken
+    from (select p_start as p union select greatest(s, p_start) from ov) pt;
+  if taken >= greatest(p_capacity, 1) then return false; end if;
+  if p_replaces_date is not null then
+    update bookings set status = 'rescheduled'
+     where client_id = p_client and contact = p_contact and date_iso = p_replaces_date and slot = p_replaces_slot and status = 'confirmed';
+  end if;
+  insert into bookings (client_id, contact, name, service, date_iso, slot, status, source, start_min, end_min, staff)
+  values (p_client, p_contact, p_name, p_service, p_date, p_slot, 'confirmed', p_source, p_start, p_end, p_staff);
+  return true;
+end $$;
+revoke execute on function book_interval from public, anon, authenticated;
+
+-- Consent record (WhatsApp Business policy: opt-in before business-initiated messages; DPDP s.6): one row per
+-- grant or STOP, with the exact words the customer saw. Server only. The newest row per (client, contact, kind) wins.
+create table if not exists consents (
+  id         bigint generated always as identity primary key,
+  client_id  uuid not null references clients(id) on delete cascade,
+  contact    text not null check (length(contact) <= 64),
+  kind       text not null check (kind in ('reminders','marketing')),
+  status     text not null check (status in ('granted','revoked')),
+  wording    text not null check (length(wording) between 1 and 600),
+  source     text not null check (length(source) <= 40),
+  at         timestamptz not null default now()
+);
+create index if not exists consents_latest on consents (client_id, contact, kind, at desc);
+alter table consents enable row level security;
+revoke all on consents from anon, authenticated;
+
+-- Reminder results for the owner view: one row per reminder sent; Meta's delivery receipts move status forward and
+-- the customer's Confirm / Reschedule / Cancel (tap or typed) sets action. ref = core/reminderflow.js ref().
+create table if not exists reminder_log (
+  id         bigint generated always as identity primary key,
+  client_id  uuid not null references clients(id) on delete cascade,
+  contact    text not null check (length(contact) <= 64),
+  kind       text not null check (kind in ('day_before','two_hours')),
+  date_iso   date not null,
+  slot       text not null check (length(slot) <= 20),
+  ref        text not null check (ref ~ '^[0-9a-f]{8}$'),
+  wamid      text check (wamid is null or length(wamid) <= 200),
+  status     text not null default 'sent' check (status in ('sent','delivered','read','failed')),
+  status_at  timestamptz,
+  action     text check (action in ('confirmed','rescheduled','cancelled')),
+  acted_at   timestamptz,
+  sent_at    timestamptz not null default now()
+);
+create index if not exists reminder_log_client on reminder_log (client_id, sent_at desc);
+create index if not exists reminder_log_wamid on reminder_log (wamid);
+create index if not exists reminder_log_ref on reminder_log (client_id, contact, ref);
+alter table reminder_log enable row level security;
+revoke all on reminder_log from anon, authenticated;
 -- Data retention (DPDP Act 2023: keep only what you need): core/functions/housekeeping.js runs every day (netlify.toml)
 -- and deletes messages > 180 days, bot_errors > 30 days, rate_hits > 1 day, processed > 30 days, wa_charges and
 -- client_activity > 13 months, audit_log > 1 year. Its RETENTION list is the one source; housekeeping.test.js ties it

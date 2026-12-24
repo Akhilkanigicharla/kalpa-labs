@@ -19,10 +19,10 @@ install -d -m 700 /etc/kalpa
 chmod 600 /etc/kalpa/brain.env
 
 echo "2/4 code"
-install -m 644 brain.py util.py models.py llm_errors.py knowledge.py talk.py notion.py answers.py emb.py config.json /opt/kalpa-brain/   # one job per file
+install -m 644 brain.py util.py models.py llm_errors.py knowledge.py talk.py notion.py answers.py emb.py council.py serve.py config.json /opt/kalpa-brain/   # one job per file
 rm -rf /opt/kalpa-brain/serverless && mkdir -p /opt/kalpa-brain/serverless   # Telegram Serverless front sources (sent to Telegram by sync)
 [ -d serverless/tgcloud ] && cp -R serverless/tgcloud /opt/kalpa-brain/serverless/ && chmod -R a+rX /opt/kalpa-brain/serverless
-python3 -m py_compile /opt/kalpa-brain/brain.py /opt/kalpa-brain/util.py /opt/kalpa-brain/models.py /opt/kalpa-brain/llm_errors.py /opt/kalpa-brain/knowledge.py /opt/kalpa-brain/talk.py /opt/kalpa-brain/notion.py /opt/kalpa-brain/answers.py /opt/kalpa-brain/emb.py
+python3 -m py_compile /opt/kalpa-brain/brain.py /opt/kalpa-brain/util.py /opt/kalpa-brain/models.py /opt/kalpa-brain/llm_errors.py /opt/kalpa-brain/knowledge.py /opt/kalpa-brain/talk.py /opt/kalpa-brain/notion.py /opt/kalpa-brain/answers.py /opt/kalpa-brain/emb.py /opt/kalpa-brain/council.py /opt/kalpa-brain/serve.py
 
 echo "3/4 config check"
 (cd /opt/kalpa-brain && python3 -c "import brain, json; c=brain.load_config(); print('config ok:', len(c['dispatch_allow']), 'menu jobs')")
@@ -35,6 +35,6 @@ systemctl restart kalpa-brain.service
 sleep 5
 echo "service: $(systemctl is-active kalpa-brain.service); RAM $(free -m | awk '/Mem:/{print $2}') MB total, $(free -m | awk '/Mem:/{print $7}') MB free"
 [ -s /etc/kalpa/gh_token ] && echo "GitHub token: present" || echo "GitHub token: MISSING (heal/plan cannot read or start jobs)"
-for k in TGCLOUD_TOKEN NOTION_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY SAMBANOVA_API_KEY CLOUDFLARE_API_TOKEN KL_LOCAL_URL; do
+for k in TGCLOUD_TOKEN NOTION_TOKEN TELEGRAM_BOT_TOKEN CEO_CHAT_ID GROQ_API_KEY GEMINI_API_KEY OPENROUTER_API_KEY ZAI_API_KEY CLOUDFLARE_API_TOKEN KL_LOCAL_URL; do
   grep -q "^$k=." /etc/kalpa/brain.env && echo "$k: present" || echo "$k: missing"
 done

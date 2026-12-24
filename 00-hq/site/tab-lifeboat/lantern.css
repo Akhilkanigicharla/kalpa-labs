@@ -56,3 +56,9 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-off
   .card{animation:rise .22s cubic-bezier(.05,.7,.1,1) both}@keyframes rise{from{opacity:0;transform:translateY(6px)}}}
 [hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Skip link and legal links (launch20 rows 1, 2, 4, 15; 24 Dec 2026) */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:8px;background:#0f172a;color:#fff;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.legal{margin-top:16px;text-align:center}
+.legal a{display:inline-block;padding:12px 6px}

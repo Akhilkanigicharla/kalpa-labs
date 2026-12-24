@@ -1,0 +1,40 @@
+# Kalpa QR Pro nightly fraud re-scan: every live code's website is checked against a public phishing list whose terms
+# allow it (see the header of 08-microapps/qr/tools/rescan.mjs); matches are flagged for a human look, never deleted.
+# Skips cleanly until Akhil sets the repo secrets QR_API (the Worker's https URL) and QR_ADMIN_TOKEN (its ADMIN_TOKEN).
+name: Kalpa QR fraud re-scan
+on:
+  schedule:
+    - cron: "41 21 * * *"   # 21:41 UTC = 03:11 IST (cron can run late; never promised to the minute)
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Only report matches, flag nothing"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: qr-rescan
+  cancel-in-progress: false
+jobs:
+  rescan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      QR_API: ${{ secrets.QR_API }}
+      QR_ADMIN_TOKEN: ${{ secrets.QR_ADMIN_TOKEN }}
+    steps:
+      - name: Skip if Kalpa QR Pro isn't deployed yet
+        id: gate
+        run: |
+          if [ -z "$QR_API" ] || [ -z "$QR_ADMIN_TOKEN" ]; then
+            echo "QR_API / QR_ADMIN_TOKEN not set yet (waits on Akhil's deploy go). Nothing to check."; echo "go=no" >> "$GITHUB_OUTPUT"
+          else echo "go=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'yes'
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.go == 'yes'
+        with: { node-version: "22" }
+      - name: Re-scan
+        if: steps.gate.outputs.go == 'yes'
+        run: node 08-microapps/qr/tools/rescan.mjs ${{ inputs.dry_run && '--dry-run' || '' }}

@@ -51,7 +51,7 @@ input[type="search"], input[type="url"] { min-height: 44px; border-radius: var(-
 
 /* session editor */
 .field { display: block; margin-top: 12px; font-weight: 600; color: var(--fg); }
-input[type="text"], input[type="email"], select { min-height: 44px; border-radius: var(--r-btn); border: 1px solid var(--border-input); background: var(--panel); color: var(--fg); padding: 0 12px; font: 16px var(--f-body); flex: 1 1 180px; min-width: 0; max-width: 100%; }
+input[type="text"], input[type="email"], input[type="number"], input[type="time"], .lockbox input[type="password"], select { min-height: 44px; border-radius: var(--r-btn); border: 1px solid var(--border-input); background: var(--panel); color: var(--fg); padding: 0 12px; font: 16px var(--f-body); flex: 1 1 180px; min-width: 0; max-width: 100%; }
 #edit-tabs li { grid-template-columns: minmax(0, 1fr) auto auto; }
 #edit-tabs .meta span { overflow-wrap: anywhere; white-space: normal; }
 @media (max-width: 480px) { #edit-tabs li { grid-template-columns: 1fr auto auto; } }
@@ -64,6 +64,19 @@ h3.sub { margin: 16px 0 4px; font: 560 17px/1.2 var(--f-display); }
 .jump a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-btn); color: var(--text-2); font: 600 13px var(--f-body); text-decoration: none; transition: background-color var(--dur-1) var(--ease), color var(--dur-1) var(--ease); }
 .jump a:hover { background: var(--surface-2); color: var(--fg); }
 .jump a:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+/* v2.9 review: sections run in four groups (Your tabs, Backups, Tools, Plan and settings). Narrow: one scrolling strip of links.
+   Wide (1100px+): a fixed list on the left, like Chrome's own settings, with the section in view marked (nav.ts). */
+.jump > div { display: contents; } .jump b { display: none; }
+.jump a[aria-current="true"] { background: var(--surface-2); color: var(--fg); }
+@media (min-width: 1100px) {
+  /* the list spans many rows, so row gaps become margins (empty rows then take no space) */
+  .wrap { max-width: 1000px; grid-template-columns: 232px minmax(0, 1fr); column-gap: 32px; row-gap: 0; }
+  .wrap > * { grid-column: 2; margin-bottom: 16px; } .wrap > .top, .wrap > .rule-dots { grid-column: 1 / -1; }
+  .jump { grid-column: 1; grid-row: 3 / span 60; align-self: start; top: 16px; flex-direction: column; gap: 16px; overflow: visible; box-shadow: none; padding: 0; }
+  .jump > div { display: flex; flex-direction: column; gap: 2px; }
+  .jump b { display: block; padding: 0 12px 4px; font: 700 11px var(--f-body); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  .jump a { min-height: 36px; }
+}
 section[id] { scroll-margin-top: 64px; }
 #sessions .sess-list { margin-top: 8px; }
 #sessions .sess-body .tabs { max-height: 480px; }
@@ -106,3 +119,12 @@ section[id] { scroll-margin-top: 64px; }
 .pack-orange { --pack: #fa903e; } .pack-blue { --pack: #1a73e8; } .pack-green { --pack: #188038; } .pack-red { --pack: #d93025; } .pack-purple { --pack: #a142f4; } .pack-cyan { --pack: #007b83; }
 .card .price { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 16px 0 0; }
 .card .price.best { background: none; box-shadow: none; border-top: 2px solid var(--accent); }
+
+/* v2.8 restore points and the locked backup file */
+.lockbox { display: flex; flex-direction: column; gap: 6px; max-width: 420px; margin-top: 8px; }
+.lockbox[hidden] { display: none; }
+#pt-limit, #pt-keep, #pt-daily { max-width: 180px; display: block; margin-top: 6px; }
+.pt-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.pt-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--panel); }
+.pt-list .pt-name { flex: 1 1 200px; overflow-wrap: anywhere; }
+.pt-list .pt-bad { color: var(--bad); font-weight: 600; }

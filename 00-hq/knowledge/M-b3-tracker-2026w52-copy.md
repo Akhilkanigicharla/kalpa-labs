@@ -2,23 +2,25 @@
 
 _Agent: Kavi · model gemma-4-31b-it · Vigil: PASS (@cf/openai/gpt-oss-20b, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-23T22:22:46Z · status: waits for the free editor (closer.py)_
 
+_Review (Claude, 24 Dec 2026, human-content.md 11 checks): rewritten. Facts checked against 03-kits/docs/tracker-release-2026-12-05.md (offline, no account, English/Telugu/Hindi, last 14 days kept free). Post 3 hook was a question nobody asks; product name was written as a title_
+
 POST 1 | channels: telegram, facebook, instagram
-Do you need a plan that fits your exam date?
-1. Open the Free exam study tracker on your phone without signing up.
-2. Enter your exam date to get a plan with daily topics.
-3. Use the 14-day buffer at the end for final revision.
+Exam in a few months and no plan yet?
+1. Open the free exam tracker on your phone. No account needed.
+2. Enter your exam date. It spreads the topics over the days you have.
+3. It keeps the last 14 days free for revision.
 https://kalpalabs.dpdns.org/kits/app/
 
 POST 2 | channels: telegram, facebook, instagram
-Managing a massive syllabus without enough time before the exam?
-1. Use the Free exam study tracker for Telugu state and central exams.
-2. Follow the daily topic checklist to stay on track.
-3. Tick off completed topics to build your study streak.
+Big syllabus, not much time?
+1. The free exam tracker gives you one job for each day, worded for your exam.
+2. Tick each topic when it's done and keep your streak going.
+3. If the time is too short, it tells you plainly instead of pretending.
 https://kalpalabs.dpdns.org/kits/app/
 
-POST 3 | channels: telegram, facebook: instagram
-Using a study tracker that works offline?
-1. Access the Free exam study tracker in English, Telugu or Hindi.
-2. Track your daily progress without needing an internet connection.
-3. Manage your syllabus without creating an account.
+POST 3 | channels: telegram, facebook, instagram
+Weak signal where you study?
+1. The free exam tracker works offline once it's opened.
+2. It's in English, Telugu and Hindi.
+3. Nothing to sign up for: your progress stays on your phone.
 https://kalpalabs.dpdns.org/kits/app/

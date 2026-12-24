@@ -21,7 +21,6 @@
         <span class="actions"><button id="banner-restore" type="button" class="solid">Restore</button><button id="banner-dismiss" type="button" class="ghost">Dismiss</button></span></section>
       <p id="stale" class="card-note bad" role="alert" aria-live="assertive" hidden><span id="stale-msg"></span>
         <span class="actions"><button id="stale-save" type="button">Save now</button></span></p>
-      <section id="safe" class="safe" aria-labelledby="safe-h" hidden><span class="seal" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span><div><b id="safe-h" class="safe-t">Your tabs are safe</b><span id="safe-line" class="safe-l"></span></div></section>
       <search class="search">
         <svg class="ico search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
         <input id="find" type="search" placeholder="Search every saved tab" aria-label="Search every saved tab" autocomplete="off"
@@ -41,6 +40,8 @@
           <button id="save-close" type="button" class="secondary" title="Save, then close the saved tabs to free memory. Pinned tabs stay.">Save &amp; close</button>
         </div>
         <p id="save-msg" class="hint" role="status" aria-live="polite">Save keeps your tabs open. Save &amp; close frees memory; reopen them in one tap.</p>
+        <!-- v2.8: the newest restore point, always in sight next to Save & close (entrypoints/popup/extras.ts) -->
+        <p id="point" class="hint point-line" hidden><span>Last restore point</span> <b id="point-when"></b> <span id="point-state" class="point-state"></span> <button id="point-restore" type="button" class="link">Restore it</button></p>
       </section>
       <div class="list-head"><h2>Saved sessions</h2><span id="count" class="count"></span></div>
       <ul id="list" class="sess-list" aria-live="polite" aria-busy="true"><li class="empty">Loading…</li></ul>
@@ -83,6 +84,12 @@
         <p id="space-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
       </details>
+      <!-- v2.8 Someday: one old saved tab, the same all day (lib/someday.ts) -->
+      <section id="someday" class="card-note ask" aria-labelledby="someday-h" hidden>
+        <p><b id="someday-h">From your saves</b> <span id="someday-when" class="hint"></span></p>
+        <p id="someday-title" class="someday-title" translate="no"></p>
+        <span class="actions"><button id="someday-open" type="button">Open</button><button id="someday-done" type="button">Done with it</button><button id="someday-later" type="button" class="ghost">Not now</button></span>
+      </section>
       <p id="nudge" class="hint" role="status" aria-live="polite" hidden></p>
       <p id="rate" class="hint rate" role="status" aria-live="polite" hidden>Has Tab Lifeboat saved your tabs? A quick rating helps other people find it.
         <span class="row"><button id="rate-yes" type="button">Rate Tab Lifeboat</button><button id="rate-bad" type="button">Something's wrong</button><button id="rate-no" type="button" class="ghost">Not now</button></span></p>

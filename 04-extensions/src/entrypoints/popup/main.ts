@@ -7,7 +7,7 @@ import { wireRestore } from "../../lib/restore-ui";
 import { favicon, hostOf, plural, type Row, relTime, renderSessions } from "../../lib/session-ui";
 import { findOpen } from "../../lib/sites";
 import { backupReminder, clock, quietStart } from "../../lib/tools";
-import "./style.css";
+import "./style.css"; import "./extras";   // v2.8 restore point line + Someday card
 import { translate } from "../../lib/i18n";
 import { startI18n } from "../../lib/i18n-dom";
 void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#snooze option, #focus option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
@@ -61,11 +61,11 @@ async function countOpen() {
 function label() {
   const c = counts[scope];
   $("save").textContent = scope === "all" ? (c ? `Save ${plural(c, "tab")}` : "Save all tabs") : scope === "window" ? (c ? `Save window · ${n(c)}` : "Save this window") : (c ? `Save ${n(c)} selected` : "Save selected tabs");
-  if (!$("save-msg").classList.contains("warn")) $("save-msg").textContent = scope === "selected" && c < 2
+  if (!$("save-msg").classList.contains("warn") && !$("save-msg").dataset.done) $("save-msg").textContent = scope === "selected" && c < 2   // v2.9: a fresh "Saved …" line stays
     ? "Tip: Ctrl-click or Shift-click tabs in the tab strip to select several." : SAVE_HINT;
 }
 const SAVE_HINT = $("save-msg").textContent ?? "";
-for (const k of ["all", "window", "selected"] as Scope[]) $(`scope-${k}`).addEventListener("change", () => { scope = k; label(); });
+for (const k of ["all", "window", "selected"] as Scope[]) $(`scope-${k}`).addEventListener("change", () => { scope = k; delete $("save-msg").dataset.done; label(); });
 
 async function doSave(close: boolean) {
   const btns = [$<HTMLButtonElement>("save"), $<HTMLButtonElement>("save-close")]; for (const b of btns) b.disabled = true;
@@ -75,7 +75,7 @@ async function doSave(close: boolean) {
   $("save-msg").classList.toggle("warn", !r.ok);
   if (!r.ok) { $("save-msg").textContent = r.error || "Could not save. Try again."; return; }
   const what = `${plural(r.counts.tabs, "tab")}${r.counts.groups ? ` in ${plural(r.counts.groups, "group")}` : ""}`;
-  $("save-msg").textContent = close ? `Saved ${what} and closed ${n(r.closed ?? 0)}.` : `Saved ${what}. Nothing was closed.`;
+  $("save-msg").textContent = close ? `Saved ${what} and closed ${n(r.closed ?? 0)}.` : `Saved ${what}. Nothing was closed.`; $("save-msg").dataset.done = "1";
   $<HTMLInputElement>("save-name").value = "";
   await refresh(); void countOpen();
   const id = r.id ?? r.session?.id;
@@ -117,10 +117,7 @@ async function status() {
   }
   const nudge = quiet ? null : backupReminder({ lastFileAt: r.lastFileAt, sessions: r.sessions });
   $("nudge").hidden = !nudge; $("nudge").textContent = nudge ? `${nudge} Download one in Backups & settings.` : "";
-  // v2.6: one calm line that says the work is done, only when nothing else needs saying
-  const safe = r.stale == null && !b && !nudge && r.sessions > 0;
-  $("safe").hidden = !safe;
-  if (safe) $("safe-line").textContent = `${plural(r.sessions, "session")} saved · a new copy every 5 minutes`;
+  // v2.9 review: the "Your tabs are safe" card repeated the Protected chip and pushed the restore list down; the chip says it
   $("auto-text").textContent = r.stale != null ? "Auto-save paused" : r.lastSnapshot ? `Protected · ${relTime(r.lastSnapshot)}` : "Auto-save on";
   $("auto").title = "Tab Lifeboat copies every open window, tab and group every 5 minutes.";
 }

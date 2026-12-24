@@ -17,15 +17,23 @@ set -euo pipefail
 S="${1:?usage: stage_apps.sh STAGE_DIR}"
 R="$(git rev-parse --show-toplevel)"
 cd "$R"
-copy() { # $1 repo folder, $2 target under /apps
-  local dst="$S/apps/$2"; rm -rf "$dst"; mkdir -p "$dst"
-  git archive HEAD "$1" | tar -x -C "$dst" --strip-components="$(echo "$1" | tr -cd / | wc -c | awk '{print $1+1}')"
+copy() { # $1 repo folder, $2 target under /apps, $3 commit (default HEAD)
+  local dst="$S/apps/$2" ref="${3:-HEAD}"; rm -rf "$dst"; mkdir -p "$dst"
+  git cat-file -e "$ref^{commit}" 2>/dev/null || git fetch -q --depth=1 origin "$ref"
+  git archive "$ref" "$1" | tar -x -C "$dst" --strip-components="$(echo "$1" | tr -cd / | wc -c | awk '{print $1+1}')"
   rm -rf "$dst/test" "$dst/tests" "$dst/tools" "$dst/research" "$dst/design" "$dst/netlify.toml" "$dst/package.json" "$dst/package-lock.json" "$dst/README.md" "$dst/CLAUDE.md"
 }
-copy 02-jobcard/apps/photo-studio photo
+# Rebuilds stay OFF the live site until Akhil has seen them (his yes of 24 Dec 2026 to merge said they stay off sale until then).
+# Photo Studio is already on sale, so the live copy stays the version from before the rebuild (main at f28c2213, 24 Dec 2026)
+# until PHOTO_STUDIO_V2_LIVE=1 after his go (v2 also needs 'wasm-unsafe-eval' in the /apps/photo/ CSP of 00-hq/site/netlify.toml).
+# Kalpa QR Pro's owner page (dynamic.html) is left out until QR_PRO_LIVE=1.
+PHOTO_REF=f28c2213b1505a0b7d84e5928f633103a08ee5c3
+[ "${PHOTO_STUDIO_V2_LIVE:-0}" = 1 ] && PHOTO_REF=HEAD
+copy 02-jobcard/apps/photo-studio photo "$PHOTO_REF"
 copy 02-jobcard/apps/jyotish jyotish
 copy 02-jobcard/apps/bhasha-kids bhasha-kids
 copy 08-microapps/qr qr
+if [ "${QR_PRO_LIVE:-0}" != 1 ]; then rm -rf "$S/apps/qr/dynamic.html" "$S/apps/qr/dyn.css" "$S/apps/qr/src/dyn"; fi
 for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video; do
   npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 --external:@netlify/blobs \
     --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning

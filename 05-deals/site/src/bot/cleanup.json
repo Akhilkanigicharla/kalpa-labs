@@ -1,5 +1,5 @@
 {
- "_note": "Akhil said yes on 17 Dec 2026 to removing the two VERIFY-CL test posts (t.me/Telugudeals2027/5 and /6). Ids here only with his yes.",
- "delete": [5, 6],
- "deleted": []
+ "_note": "Akhil said yes on 17 Dec 2026 to removing the two VERIFY-CL test posts (t.me/Telugudeals2027/5 and /6). On 24 Dec 2026 he said yes ('Yes, delete both') to removing posts 18 and 19: internal 'Book draft built' notes the amazon-books workflow sent to the channel by mistake. Ids here only with his yes.",
+ "delete": [5, 6, 18, 19],
+ "deleted": [5, 6]
 }

@@ -97,7 +97,7 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   const b = await readJson(req);
   const p = b && product(String(b.kit || ""));
   if (!p) return json(400, { error: "Unknown kit." });
-  if (b.website) return json(400, { error: "Please reload the page and try again." });   // honeypot: a hidden field people never see or fill (eng 122)
+  if (b.website) return json(400, { error: "That did not go through. Nothing was charged. Please press the button once more." });   // honeypot: a hidden field people never see or fill (eng 122)
   if (b.age !== "yes") return json(400, { error: "Please tick the box first (18+ or parent/guardian, and the terms)." });
   const email = cleanEmail(b.email);
   if (!email) return json(400, { error: "Please type the email where we should send your kit." });
@@ -279,7 +279,7 @@ ${on && k.mode === "test" ? `<p class="testmode" role="note">TEST MODE: Razorpay
 <p class="mute">One payment, no expiry. ${on ? "Your kit comes within 24 hours to the email you type below." : "Your kit comes by email within 24 hours of payment."}</p></section>
 <div class="card" id="buy">
 ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email for your kit${t("email")}</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" aria-describedby="emhint"><p class="mute" id="emhint">Check it carefully: the kit goes only to this address.</p>${t("hint")}</div>
-<div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input type="text" id="hp" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input type="text" id="hp" name="leave-empty" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></div>
 <p class="links"><a href="/terms">Terms</a><a href="/refunds">Refund and cancellation policy</a><a href="/shipping">Delivery policy</a><a href="/privacy">Privacy notice</a></p>
 <label class="chk"><span class="kl-m-box"><input type="checkbox" id="age"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> <span>I am 18 or older, or I am the parent or guardian buying for a student under 18, and I agree to the Terms, Refund and cancellation policy and Delivery policy above.${t("age")}</span></label></div>
 <button id="pay" type="button" disabled>Pay ${rupees} with Razorpay</button>
@@ -330,7 +330,7 @@ if(another)another.addEventListener("click",function(){try{LS&&LS.removeItem(KEY
 pay.addEventListener("click",function(){if(busy)return;if(pending){busy=true;pay.disabled=true;check(pending);return}if(!age.checked||!okEmail())return;if(!navigator.onLine){say("You seem to be offline. Connect to the internet and try again.","bad");return}
 if(typeof Razorpay!=="function"){say("The payment window did not load. Check your internet and reload this page.","bad");return}
 busy=true;pay.disabled=true;wait();
-post("/kits/api/order",{kit:kit,age:"yes",email:em.value.trim(),website:hp&&hp.value||undefined}).then(function(o){if(o.error||!o.order_id){say(o.error||"Could not start the payment. Nothing was charged.","bad");fin();return}
+post("/kits/api/order",{kit:kit,age:"yes",email:em.value.trim(),website:hp&&hp.value||undefined}).then(function(o){if(hp)hp.value="";if(o.error||!o.order_id){say(o.error||"Could not start the payment. Nothing was charged.","bad");fin();return}
 var rz=new Razorpay({key:o.key,amount:o.amount,currency:o.currency,name:o.name,description:o.description,order_id:o.order_id,notes:{kit:kit},prefill:{email:o.email||em.value.trim()},theme:{color:"#2F6A3A"},
 modal:{ondismiss:function(){if(busy&&!pending){say("Payment window closed before paying. Nothing was charged. You can try again.","");fin()}}},
 handler:handler});

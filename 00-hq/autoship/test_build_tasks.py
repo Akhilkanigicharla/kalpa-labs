@@ -62,6 +62,25 @@ class Builder(unittest.TestCase):
     def clean(self):
         return subprocess.run(["git", "status", "--porcelain"], cwd=self.root, capture_output=True, text=True).stdout == ""
 
+    def test_library_docs_reach_the_draft_and_the_repair_and_never_push_the_task_out(self):
+        class Docs:  # stands in for 00-hq/libdocs/lib_docs.py: no network here
+            asked = []
+            @classmethod
+            def for_files(cls, texts, question, chars):
+                cls.asked.append((texts, question, chars))
+                return "REFERENCE: use ffill()"
+        sys.modules["lib_docs"] = Docs
+        try:
+            self.build(GOOD.replace("a + b", "a - b"), GOOD)
+        finally:
+            del sys.modules["lib_docs"]
+        self.assertTrue(self.asked[0][1]["content"].endswith("LIBRARY DOCS\nREFERENCE: use ffill()"))
+        self.assertIn("TASK: Adder", self.asked[0][1]["content"])
+        self.assertIn("REFERENCE: use ffill()", self.asked[1][-1]["content"])
+        self.assertIn("a - b", Docs.asked[-1][0][-1])  # and sees the code that failed, to name its old calls
+        self.assertIn("AssertionError", Docs.asked[-1][1])  # the repair asks the docs about the error itself
+        self.assertLessEqual(len(B.prompt(self.item, self.root, 900)[1]["content"]), 900)
+
     def test_good_answer_is_written_tested_without_keys_and_kept(self):
         self.assertEqual(self.build(GOOD), (True, [], "m1"))
         self.assertIn("X = 2", open(os.path.join(self.root, OLD)).read())

@@ -207,6 +207,19 @@ def run_checks(item, root, env):
 
 
 # ------------------------------------------------------------------ write, test, repair
+def library_docs(item, root, question, chars, draft=""):
+    """The official docs, at our version, of the libraries this task's files import (00-hq/libdocs). "" when there are none."""
+    sys.path.insert(0, os.path.join(ROOT, "00-hq", "libdocs"))
+    try:
+        import lib_docs
+    except ImportError:
+        return ""
+    finally:
+        sys.path.pop(0)
+    text = lib_docs.for_files([read(os.path.join(root, f)) or "" for f in item["files"] + item.get("read", [])] + [draft], question, chars)
+    return f"\n\nLIBRARY DOCS\n{text}" if text else ""
+
+
 def prompt(item, root, limit):
     parts = [f"TASK: {item['title']}", f"WHY: {item['why']}", f"WHAT: {item['change']}",
              "FILES YOU MAY EDIT: " + (", ".join(f for f in item["files"] if f not in item["new_files"]) or "none"),
@@ -217,7 +230,8 @@ def prompt(item, root, limit):
         text = read(os.path.join(root, f))
         if text is not None:
             parts.append(f"=== CURRENT {f}\n{text}")
-    return [{"role": "system", "content": BUILD_SYS}, {"role": "user", "content": "\n\n".join(parts)[:limit]}]
+    docs = library_docs(item, root, item["title"] + " " + item["change"], min(6000, limit // 8))
+    return [{"role": "system", "content": BUILD_SYS}, {"role": "user", "content": "\n\n".join(parts)[:limit - len(docs)] + docs}]
 
 
 def code(item, pol, env, dry_run=False, root=ROOT, call=None, route=None):
@@ -265,7 +279,8 @@ def code(item, pol, env, dry_run=False, root=ROOT, call=None, route=None):
             reset(item, root)
             repair = [{"role": "assistant", "content": text[:20000]},
                       {"role": "user", "content": "That did not pass. Fix it and answer again with ALL file blocks, starting "
-                       "from the CURRENT files above (your blocks were not saved).\n" + "\n".join(problems)[:4000]}]
+                       "from the CURRENT files above (your blocks were not saved).\n" + "\n".join(problems)[:4000]
+                       + library_docs(item, root, " ".join(problems)[-1500:], 3000, text)}]
             msg = msg[:2] + cut(repair)
             if keep:
                 with open(keep, "w", encoding="utf-8") as f:

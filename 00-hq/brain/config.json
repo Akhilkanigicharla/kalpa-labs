@@ -72,8 +72,8 @@
   ],
   "limits": {
     "writes_per_day": 30,
-    "llm_calls_per_day": 160,
-    "asks_per_day": 60,
+    "llm_calls_per_day": 400,
+    "asks_per_day": 100,
     "plans_per_day": 3,
     "approval_hours": 48
   },
@@ -150,7 +150,7 @@
         "url": "https://api.z.ai/api/paas/v4/chat/completions",
         "model": "glm-4.7-flash",
         "family": "zhipu",
-        "day_cap": 200,
+        "day_cap": 300,
         "max_chars": 90000,
         "extra": {
           "thinking": {

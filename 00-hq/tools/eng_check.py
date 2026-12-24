@@ -43,8 +43,7 @@ WORLDS = {
     "bhasha-kids": ("02-jobcard/apps/bhasha-kids", ["02-jobcard/apps/bhasha-kids/netlify.toml"], [], "02-jobcard/apps/bhasha-kids/design"),
     # b8 micro-apps (A448): Kalpa QR v1, static PWA, no server functions
     "qr": ("08-microapps/qr", ["08-microapps/qr/netlify.toml"], [], "08-microapps/qr/design"),
-    # b8 micro-apps: PinVeil v0.1, static keypad demo, no server functions
-    "pinveil": ("08-microapps/pinveil", ["08-microapps/pinveil/netlify.toml"], [], "08-microapps/pinveil/design"),
+    "pinveil": ("08-microapps/pinveil", ["08-microapps/pinveil/netlify.toml"], [], "08-microapps/pinveil/design"),  # b8 PinVeil: static, no functions
     "extension-site": ("04-extensions/site", [], [], "04-extensions/design"),
     "extension": ("04-extensions/src/entrypoints", [], [], "04-extensions/design"),
     # Python worlds (no public pages): secrets, timeouts, shell and eval checks only
@@ -60,9 +59,8 @@ WORLDS = {
     "marketing": ("00-hq/marketing", [], [], "00-hq/marketing"),
     "llm-router": ("00-hq/llm-router", [], [], "00-hq/llm-router"),
     "map-story": ("08-microapps/map-story", [], [], "08-microapps/map-story"),
-    "chart-story": ("08-microapps/chart-story", [], [], "08-microapps/chart-story/design"),
-    # b8 Chart Story web app (24 Dec 2026): served by the company site at /chart-story/ (its headers), API in hq-site's functions
-    "chart-story-site": ("08-microapps/chart-story/web", ["00-hq/site/netlify.toml"], [], "08-microapps/chart-story/design"),
+    "chart-story": ("08-microapps/chart-story", [], [], "08-microapps/chart-story/design"),  # b8; its web app below is served at /chart-story/
+    "chart-story-site": ("08-microapps/chart-story/web", ["00-hq/site/netlify.toml"], [], "08-microapps/chart-story/design"),  # site headers, hq-site API
     "deals": ("05-deals/site/dist", ["05-deals/site/public/_headers"], ["05-deals/site/functions"], "05-deals/design"),  # built output: run `npm run build` first
 }
 # World ids b1–b7 (as ROADMAP.md uses them) expand to every checker world in that folder (A328)

@@ -39,13 +39,14 @@ async function run(n) {
     let t = performance.now(); await popup.goto(`chrome-extension://${id}/popup.html`); await popup.locator("#save").waitFor(); m.popupOpenMs = ms(t);
     await popup.waitForTimeout(500); await popup.screenshot({ path: `${out}/popup-${n}-first.png` });
     m.saveLabel = (await popup.locator("#save").textContent())?.trim();
+    const hint = await popup.locator("#save-msg").textContent();
     t = performance.now(); await popup.locator("#save").click();
-    await popup.locator("#save-msg").filter({ hasText: /\S/ }).waitFor({ timeout: 30000 }).catch(() => {}); m.saveMs = ms(t);
+    await popup.waitForFunction((h) => document.getElementById("save-msg")?.textContent !== h, hint, { timeout: 30000 }).catch(() => {}); m.saveMs = ms(t);
     m.saveMsg = (await popup.locator("#save-msg").textContent())?.trim();
     await popup.waitForTimeout(400); await popup.screenshot({ path: `${out}/popup-${n}-saved.png` });
     // search a word that is in some titles
     await popup.locator("#find").fill("budget"); await popup.waitForTimeout(600);
-    m.searchHits = await popup.locator("#hits li").count(); await popup.screenshot({ path: `${out}/popup-${n}-search.png` });
+    m.searchHits = await popup.locator("#hits [role=option]").count(); await popup.screenshot({ path: `${out}/popup-${n}-search.png` });
     await popup.locator("#find").fill("");
     // the saved list on the settings page
     const opt = await ctx.newPage();
@@ -61,6 +62,7 @@ async function run(n) {
     await popup.screenshot({ path: `${out}/popup-${n}-list.png` });
     const restore = popup.locator("#list li").first().getByRole("button", { name: /restore/i });
     t = performance.now(); await restore.click().catch((e) => { m.restoreError = String(e).slice(0, 200); });
+    if (n > 100) { m.restoreAsks = (await restore.textContent())?.trim(); await popup.screenshot({ path: `${out}/popup-${n}-ask.png` }); await restore.click(); }
     let back = 0;
     for (let i = 0; i < 120; i++) { back = await sw.evaluate((base) => chrome.tabs.query({}).then((t) => t.filter((x) => (x.pendingUrl ?? x.url)?.startsWith(base)).length), base); if (back >= n) break; await new Promise((r) => setTimeout(r, 250)); }
     m.restoreMs = ms(t); m.restoredTabs = back;

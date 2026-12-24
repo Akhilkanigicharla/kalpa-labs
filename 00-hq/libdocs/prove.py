@@ -29,6 +29,19 @@ TASKS = [
      "ask": "Apply a function to every cell of the table: turn each number into text with two decimals.",
      "old": "import pandas as pd\ndef as_text(table):\n    return table.applymap(lambda x: f'{x:.2f}')",
      "test": "import pandas as pd\nr = as_text(pd.DataFrame({'a': [1, 2.5], 'b': [3, 4]}))\nassert r.iloc[1, 0] == '2.50' and r.iloc[0, 1] == '3.00', r"},
+    # added after the search was tuned on the three above, to see if the gain is real and not made for them
+    {"id": "spaces-file", "stub": "import io\nimport pandas as pd\ndef read_report(text: str) -> pd.DataFrame: ...",
+     "ask": "Read a report whose columns are split by any number of spaces, using the pandas csv reader.",
+     "old": "import io\nimport pandas as pd\ndef read_report(text):\n    return pd.read_csv(io.StringIO(text), delim_whitespace=True)",
+     "test": "r = read_report('day   price\\nmon  10\\ntue      12\\n')\nassert list(r.columns) == ['day', 'price'] and r['price'].sum() == 22, r"},
+    {"id": "hourly", "stub": "import pandas as pd\ndef hourly_total(sales: pd.Series) -> pd.Series: ...",
+     "ask": "Add up the sales of every hour by resampling the minute data to hourly data.",
+     "old": "import pandas as pd\ndef hourly_total(sales):\n    return sales.resample('H').sum()",
+     "test": "import pandas as pd\nr = hourly_total(pd.Series(1, index=pd.date_range('2026-01-01', periods=120, freq='min')))\nassert list(r) == [60, 60], r"},
+    {"id": "sum-by-group", "stub": "import pandas as pd\ndef by_team(scores: pd.DataFrame, team: dict) -> pd.DataFrame: ...",
+     "ask": "Add up the columns that belong to the same team: group the columns with the team dictionary and sum each group along the rows.",
+     "old": "import pandas as pd\ndef by_team(scores, team):\n    return scores.groupby(team, axis=1).sum()",
+     "test": "import pandas as pd\nr = by_team(pd.DataFrame({'a': [1, 2], 'b': [3, 4], 'c': [5, 6]}), {'a': 'x', 'b': 'x', 'c': 'y'})\nassert list(r['x']) == [4, 6] and list(r['y']) == [5, 6], r"},
 ]
 
 
@@ -47,12 +60,12 @@ def run(code: str, test: str) -> str:
 
 def attempt(task: dict, use_docs: bool, seed: int) -> list[str]:
     """Like the free builder: a first draft, then one repair with its own error in front of it. -> the error after each round."""
-    ref = lambda question: lib_docs.for_files([task["stub"]], question, 6000) + "\n\n" if use_docs else ""
+    ref = lambda question, code="": lib_docs.for_files([task["stub"], code], question, 6000) + "\n\n" if use_docs else ""
     msg = [{"role": "system", "content": SYS}, {"role": "user", "content": f"{ref(task['ask'])}TASK: {task['ask']}\nFinish this function:\n{task['stub']}"}]
     code = write(msg, seed)
     errors = [run(code, task["test"])]
     if errors[0]:
-        msg = [msg[0], {"role": "user", "content": f"{ref(errors[0] + ' ' + task['ask'])}TASK: {task['ask']}\nThis code failed:\n{code}\nERROR: {errors[0]}\nAnswer with the whole corrected function."}]
+        msg = [msg[0], {"role": "user", "content": f"{ref(errors[0] + ' ' + task['ask'], code)}TASK: {task['ask']}\nThis code failed:\n{code}\nERROR: {errors[0]}\nAnswer with the whole corrected function."}]
         errors.append(run(write(msg, seed), task["test"]))
     return errors
 

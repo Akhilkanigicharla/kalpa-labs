@@ -1,5 +1,5 @@
 # A616: does the docs lookup (00-hq/libdocs) help a real model? A small open model (Qwen3-4B, Apache-2.0, on this runner's CPU)
-# writes three pandas functions with the docs and without. No key, no hosted model, nothing published. The model's code runs
+# writes six pandas functions with the docs and without. No key, no hosted model, nothing published. The model's code runs
 # in its own process with an empty environment; this job holds no secrets and only reads the repo.
 name: lib-docs
 on:

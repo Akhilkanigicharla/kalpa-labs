@@ -90,6 +90,18 @@ def test_answer_names_source_and_lifts_removals():
     raises(lambda: L.load("left-pad"), "not in sources.json")
 
 
+def test_the_old_names_in_the_code_come_first():
+    notes = ("# What's new in 3\n\n## Deprecate aliases ``M`` in favour of ``ME``\n\ntext long enough to be kept as its own section\n\n## Removals\n\n"
+             "- Deprecated :meth:`DataFrame.applymap`. Use the new :meth:`DataFrame.map` method instead (:issue:`1`)\n"
+             "- Deprecated ``method`` on :meth:`Series.fillna`,\n  use ``ffill()`` instead\n- Bug in ``applymap`` removed\n- Added a new colour\n")
+    doc = {"chunks": L.chunks("whatsnew/v3.md", notes) + L.chunks("guide.md", "# Guide\n- Removed ``x``, not a release note, long enough to keep")}
+    got = lambda code: L.changed(doc, "tidy the table", code)[0]
+    assert got("t.applymap(str)") == "- Deprecated `DataFrame.applymap`. Use the new `DataFrame.map` method instead"
+    assert got("s.fillna(method='ffill')") == "- Deprecated ``method`` on `Series.fillna`, use ``ffill()`` instead"
+    assert got("p.resample('M').last()").startswith("- Deprecate aliases ``M``")
+    assert not any("Bug in" in x or "Guide" in x or "``x``" in x for x in L.changed(doc, "removed bug", "applymap()"))
+
+
 def test_builder_never_stops():
     assert L.used_by(["import pandas as pd", "from sklearn.linear_model import Ridge", "import os"]) == ["pandas", "scikit-learn"]
     assert L.used_by(["import { z } from 'zod/v4'\nconst x = require(\"idb\")", "- uses: actions/cache@v4"]) == ["zod", "idb", "actions-cache"]

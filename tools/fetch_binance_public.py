@@ -1,6 +1,6 @@
 """Download free public Binance history (data.binance.vision, no account, no key) for the crypto bot backtest.
 Writes compact gzip CSVs into ./out. Read-only public market data."""
-import csv, gzip, io, os, re, sys, zipfile, urllib.request, xml.etree.ElementTree as ET
+import csv, gzip, io, os, re, sys, zipfile, urllib.parse, urllib.request, xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone, timedelta
 from collections import defaultdict
@@ -11,6 +11,7 @@ BASE = "https://data.binance.vision/"
 NS = "{http://s3.amazonaws.com/doc/2006-03-01/}"
 
 def get(url, tries=4):
+    url = urllib.parse.quote(url, safe=":/?&=%")  # a few symbols have non-ASCII names
     for i in range(tries):
         try:
             with urllib.request.urlopen(url, timeout=60) as r:
@@ -60,6 +61,13 @@ def keep_symbol(sym, allsyms):
     return True
 
 def fetch_symbol_daily(sym, market="spot"):
+    try:
+        return _fetch_symbol_daily(sym, market)
+    except Exception as e:
+        print("skip symbol", ascii(sym), e, file=sys.stderr)
+        return sym, []
+
+def _fetch_symbol_daily(sym, market="spot"):
     root = "data/spot/monthly/klines" if market == "spot" else "data/futures/um/monthly/klines"
     _, keys = s3_list(f"{root}/{sym}/1d/")
     keys = sorted(k for k in keys if k.endswith(".zip"))

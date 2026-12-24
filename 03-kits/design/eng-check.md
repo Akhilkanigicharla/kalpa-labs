@@ -201,3 +201,25 @@ Machine rows come from `python3 00-hq/tools/eng_check.py kits --md`; the rest ar
 | Response headers | done: JSON only, `Cache-Control: no-store`, `nosniff`; internal reason never sent to the student |
 | Exam facts | done: prompt sends dates, fees and rules to the official notification; model never invents them |
 | Go gate | waits A241 / C79 (engine up), the OpenRouter key and Akhil's "go" before any student uses it |
+
+## Study app (`03-kits/study-app`, 23 Dec 2026, draft PR, not live)
+
+Static PWA, no server, no account; the rows below are the ones that apply. Tests: `node --test 03-kits/study-app/tests/*.test.js` (54), `python3 -m pytest -q 03-kits/study-app/tests` (CI).
+
+| Area | Status |
+|---|---|
+| Security headers / CSP | done: `web/_headers` (HSTS, nosniff, no-referrer, DENY framing, COOP, Permissions-Policy, CSP `default-src 'self'`, no inline script or style) + the same CSP in a meta tag; no outside requests (test) |
+| Input validation | done: exam date, hours (0.5-10), goal (3-7), retention (0.75-0.97) clamped in the pure modules (tests) |
+| Prototype pollution / hostile files | done: backup import has a 5 MB cap, app tag, known exam ids, topic-id shape, every card and review checked, `__proto__` keys dropped (tests) |
+| XSS | done: all text goes in with `textContent` (`ui/dom.js h()`), never `innerHTML` |
+| Secrets | done: none in the code; sync ships OFF with an empty URL and key (test) |
+| Timeouts / backoff | done: fetch aborts after 15 s; IndexedDB open gives up after 4 s and falls back to memory; sync backoff 1 s to 60 s (test) |
+| Pagination / limits | done: sync reads 500 rows a page and pushes at most 500; review log read capped at 200,000 rows |
+| Offline / failover | done: service worker caches the shell; exam files cached and kept in IndexedDB (test: works offline) |
+| Delete my data | done: Settings > Delete everything (typed confirm) clears plan, progress and review log on the phone |
+| Backups | done: backup file out and in, with Undo; older tracker backups convert |
+| Data minimisation (DPDP) | done: no name, email or phone is asked; nothing leaves the phone |
+| Dependencies | done: one, ts-fsrs 5.4.2 (MIT), vendored unmodified, sha256 pinned in a test, licence beside it |
+| Logging | done: every review is logged on the phone (FSRS fields); no analytics |
+| Rate limiting, auth, CORS, webhooks | not relevant until sync or payments are on (both off; see README) |
+| File size rule | done: every new code file is under 300 lines |

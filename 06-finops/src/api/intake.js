@@ -145,7 +145,7 @@ export async function handleIntake(request, store, { now = Date.now(), limiter =
 
   let f;
   try { f = await request.formData(); } catch { return json(400, { error: 'form' }); }
-  if (f.get('website')) return json(400, { error: 'form' }); // honeypot: people never see this field
+  if (f.get('leave_empty') || f.get('website')) return json(400, { error: 'form' }); // honeypot: people never see this field
   const fields = { company: f.get('company') || '', email: f.get('email') || '', consent: f.get('consent') || '' };
   const file = f.get('file');
   const errors = checkFields(fields, file);

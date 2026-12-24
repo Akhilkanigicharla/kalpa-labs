@@ -41,7 +41,7 @@ NETLIFY = "https://api.netlify.com/api/v1/sites/{site}/observability/query/topk"
 def http(method: str, url: str, body=None, headers=None, timeout=25):
     data = json.dumps(body).encode() if body is not None else None
     hdr = {"User-Agent": "kalpa-scorecard/1.0", **(headers or {})}
-    if data is not None:
+    if data is not None and "Content-Type" not in hdr:
         hdr["Content-Type"] = "application/json"
     req = urllib.request.Request(url, data, method=method, headers=hdr)
     with urllib.request.urlopen(req, timeout=timeout) as r:
@@ -63,10 +63,12 @@ def visits(env, now: datetime) -> dict:
                      {"field": "ContentType", "op": "=", "value": "text/html"}]}
     url = NETLIFY.format(site=SITE_ID) + "?" + urllib.parse.urlencode({"from_ts": to_ts - 86_400_000, "to_ts": to_ts})
     try:
-        raw = HTTP("POST", url, {"data": [{"attributes": {"queries": [q]}}]}, {"Authorization": f"Bearer {tok}"})
+        raw = HTTP("POST", url, {"data": [{"attributes": {"queries": [q]}}]},
+                   {"Authorization": f"Bearer {tok}", "Content-Type": "text/plain;charset=UTF-8"})  # as Netlify's own MCP sends it
         items = json.loads(raw)["data"][0]["attributes"]["items"]
     except urllib.error.HTTPError as e:
-        return {"ok": False, "why": f"Netlify answered HTTP {e.code}"}
+        msg = re.sub(r"\s+", " ", e.read().decode("utf-8", "replace"))[:160] if hasattr(e, "read") else ""
+        return {"ok": False, "why": f"Netlify answered HTTP {e.code}" + (f": {msg}" if msg else "")}
     except (urllib.error.URLError, KeyError, IndexError, ValueError, TimeoutError) as e:
         return {"ok": False, "why": f"Netlify didn't answer ({type(e).__name__})"}
     robots = [i for i in items if is_robot(i)]
@@ -94,6 +96,9 @@ def installs(now: datetime) -> dict:
     m = re.search(r"([\d,.]+)\s*(?:&nbsp;|\u00a0)?\s*users?\b", html, re.I)
     if not m:
         hint = "a consent page" if "consent." in html else f"{len(html)} bytes without a user count"
+        near = [html[max(0, i.start() - 80):i.end() + 20] for i in re.finditer(r"(?<![\w-])[Uu]sers?\b", html)][:6]
+        if near and os.environ.get("SCORECARD_DEBUG"):
+            print("store page near 'users':", [re.sub(r"\s+", " ", n) for n in near])
         return {"ok": False, "why": f"store page gave {hint}"}
     return {"ok": True, "users": int(re.sub(r"[,.]", "", m.group(1)))}
 

@@ -296,3 +296,10 @@ select.tool { appearance: none; background-image: linear-gradient(45deg, transpa
 .more-tools > summary::after { content: "+"; margin-left: auto; font-size: 16px; color: var(--muted, var(--fg)); }
 .more-tools[open] > summary::after { content: "–"; }
 .more-tools > summary:focus-visible { outline: 2px solid var(--accent-ink, currentColor); outline-offset: 2px; border-radius: 4px; }
+
+/* v2.8 restore point line and the Someday card */
+.point-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+.point-line[hidden] { display: none; }
+.point-state.bad { color: var(--bad); font-weight: 600; }
+.someday-title { margin: 6px 0 8px; font-weight: 600; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.point-line .link { display: inline-flex; align-items: center; margin: 0; padding: 0 4px; }

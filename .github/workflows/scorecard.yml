@@ -56,6 +56,7 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
           SEND: ${{ github.event_name == 'schedule' || inputs.send }}
+          SCORECARD_DEBUG: ${{ github.event_name == 'workflow_dispatch' && !inputs.send && '1' || '' }}
         run: |
           args=(--sales "$RUNNER_TEMP/sales.json" --dropoff "$RUNNER_TEMP/dropoff.json")
           if [ "$SEND" = "true" ]; then args+=(--send); fi

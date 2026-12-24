@@ -1,0 +1,73 @@
+# Sales desk (00-hq/sales/desk, 23 Dec 2026; Akhil: "use this concept Sellbird and enhance our marketing team or sales team").
+# Daily at 10:00 IST: reads the newest Kalpa Leads list (private 7-day download), keeps only organisations we may write to,
+# writes ONE personal email each with the free models, checks it in code and sends Akhil a card in his private Telegram chat.
+# Nothing is ever emailed by this job: the card's "Open in Gmail" button fills an email in his own Gmail and he presses Send.
+# OFF until the repo variable SALES_DESK=on (Akhil's yes). Needs secrets SALES_FROM_NAME + SALES_FROM_EMAIL (real sender) that
+# Akhil adds; SALES_POSTAL (a business or PO box address, never his home) only for US organisations.
+# Contact data stays in the Actions cache (private), never in git; the committed files hold counts and hashes only.
+name: sales-desk
+on:
+  pull_request:
+    paths: ["00-hq/sales/**", ".github/workflows/sales-desk.yml"]
+  schedule:
+    - cron: "30 4 * * *"   # 10:00 IST
+  workflow_dispatch:
+    inputs:
+      map_country: { description: "Country of the city Kalpa Leads searched on the map (IN for Hyderabad)", default: "IN" }
+      tell: { description: "Send the pipeline count even with no new cards", type: boolean, default: true }
+permissions: { contents: read }
+concurrency: { group: sales-desk, cancel-in-progress: false }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 00-hq/sales/desk/test_desk.py
+  desk:
+    if: github.event_name != 'pull_request' && vars.SALES_DESK == 'on'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions: { contents: write, actions: read }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with: { path: 00-hq/sales/desk/state.json, key: "sales-desk-state-${{ github.run_id }}", restore-keys: "sales-desk-state-" }
+      - name: Newest Kalpa Leads list (private download, 7 days)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow kalpa-leads.yml --status success -L 1 --json databaseId -q '.[0].databaseId')
+          mkdir -p 00-hq/sales/desk/leads
+          if [ -n "$id" ]; then gh run download "$id" -R "$GITHUB_REPOSITORY" -n kalpa-leads -D 00-hq/sales/desk/leads || echo "no list kept (older than 7 days)"; fi
+          find 00-hq/sales/desk/leads -name "*.csv" | head
+      - name: Drafts to Akhil's cards
+        env:
+          MAP_COUNTRY: ${{ inputs.map_country || 'IN' }}
+          TELL: ${{ inputs.tell && '--tell' || '' }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+          MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SALES_FROM_NAME: ${{ secrets.SALES_FROM_NAME }}
+          SALES_FROM_EMAIL: ${{ secrets.SALES_FROM_EMAIL }}
+          SALES_POSTAL: ${{ secrets.SALES_POSTAL }}
+          SALES_GMAIL_ACCOUNT: ${{ secrets.SALES_GMAIL_ACCOUNT }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          args=(run --leads '00-hq/sales/desk/leads/*.csv' --map-country "$MAP_COUNTRY")
+          [ -n "$TELL" ] && args+=(--tell)
+          python3 00-hq/sales/desk/desk.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/cache/save@v4
+        if: always()
+        with: { path: 00-hq/sales/desk/state.json, key: "sales-desk-state-${{ github.run_id }}" }
+      - name: Save counts and the opt-out list (no contact data)
+        run: |
+          rm -rf 00-hq/sales/desk/leads
+          git config user.name "kalpa-sales"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add 00-hq/status/sales-desk.json 00-hq/sales/desk/suppress.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "sales desk: daily count $(date -u +%F)"
+          for _ in 1 2 3; do git pull --rebase -q && git push -q && exit 0; sleep 5; done; exit 1

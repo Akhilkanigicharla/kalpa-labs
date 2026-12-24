@@ -1,0 +1,85 @@
+# A564 quant ML round (Akhil 23 Dec 2026: "work on them ... today I need it"): meta-labeling of v2.0's own trades with
+# LightGBM / CatBoost / logistic baseline on the full input set, purged quarterly walk-forward, Kelly and volatility
+# sizing, judged at the demo broker's measured costs. Research only: no secrets, no server, no orders.
+name: Gold quant ML round
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 3 * * 6"   # weekly retrain + mistakes journal (Saturday 8:30 AM IST); promotion to the bot only on Akhil's yes
+  push:
+    branches: [research/topdown-brain]
+    paths:
+      - 07-trading/research/quant_ml_run.py
+      - 07-trading/research/quant_ml_parts.py
+      - 07-trading/research/of_features.py
+      - 07-trading/research/quant_ml_mistakes.py
+      - .github/workflows/quant-ml.yml
+permissions:
+  contents: write
+concurrency: { group: quant-ml, cancel-in-progress: true }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    defaults: { run: { working-directory: 07-trading } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        id: m1
+        with: { path: /tmp/oanda_m1.parquet, key: oanda-m1-2009-2026-12-v1 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt hmmlearn catboost openpyxl
+      - if: steps.m1.outputs.cache-hit != 'true'
+        name: Download OANDA XAU_USD 1-minute months 2009-01 to 2026-12
+        run: |
+          python - <<'PY'
+          import calendar, io, urllib.request, pandas as pd
+          base = "https://huggingface.co/datasets/bunqi/OANDA_XAUUSD_Gold/resolve/main/1/"
+          parts = []
+          for y in range(2009, 2027):
+              for mth in range(1, 13):
+                  last = calendar.monthrange(y, mth)[1]
+                  f = f"OANDA_XAUUSD_Gold_1_{y}-{mth:02d}-01_to_{y}-{mth:02d}-{last:02d}.parquet"
+                  try:
+                      parts.append(pd.read_parquet(io.BytesIO(urllib.request.urlopen(base + f, timeout=60).read())))
+                  except Exception as x:
+                      print("missing", f, x)
+          d = pd.concat(parts); t = pd.to_datetime(d["time"], unit="s", utc=True)
+          out = pd.DataFrame(dict(time_utc=t, open=d.open.astype(float), high=d.high.astype(float), low=d.low.astype(float), close=d.close.astype(float)))
+          out.drop_duplicates("time_utc").sort_values("time_utc").to_parquet("/tmp/oanda_m1.parquet", index=False)
+          PY
+      - name: FRED (dollar index, 10-year real and nominal yields, VIX) and CFTC gold positions
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import io, urllib.request, pandas as pd
+          out = None
+          for sid, col in (("DTWEXBGS", "dxy"), ("DFII10", "ry"), ("DGS10", "us10"), ("VIXCLS", "vix")):
+              try:
+                  raw = urllib.request.urlopen(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=60).read()
+              except Exception as x:
+                  print("FRED", sid, x); continue
+              d = pd.read_csv(io.BytesIO(raw)); d.columns = ["date", col]; d[col] = pd.to_numeric(d[col], errors="coerce")
+              out = d if out is None else out.merge(d, on="date", how="outer")
+          if out is not None:
+              out.sort_values("date").to_csv("/tmp/macro.csv", index=False); print(out.tail(3))
+          PY
+          mkdir -p /tmp/cot && cd /tmp/cot
+          for f in fut_disagg_txt_hist_2006_2016 fut_disagg_txt_2017 fut_disagg_txt_2018 fut_disagg_txt_2019 fut_disagg_txt_2020 fut_disagg_txt_2021 fut_disagg_txt_2022 fut_disagg_txt_2023 fut_disagg_txt_2024 fut_disagg_txt_2025 fut_disagg_txt_2026; do
+            if curl -fsSL --retry 3 -o "$f.zip" "https://www.cftc.gov/files/dea/history/$f.zip"; then unzip -o -q "$f.zip" -d "$f"; else echo "missing $f"; fi
+          done
+          python3 -c "import glob,pandas as pd; d=pd.concat([pd.read_csv(p,low_memory=False) for p in glob.glob('/tmp/cot/*/*.txt')]); d.to_csv('/tmp/cot/COT.csv',index=False); print('COT', len(d))"
+      - run: set -o pipefail; mkdir -p /tmp/out && python3 -u research/quant_ml_run.py /tmp/oanda_m1.parquet /tmp/out /tmp/macro.csv /tmp/cot/COT.csv 2>&1 | tee /tmp/out/quant-ml-run.log
+      - name: Commit the report and log to this branch
+        if: always()
+        run: |
+          if [ -f /tmp/out/quant-ml-2026-12-23.json ]; then cp /tmp/out/quant-ml-2026-12-23.json reports/; git add -f reports/quant-ml-2026-12-23.json; fi
+          if [ -f /tmp/out/mistakes-journal.md ]; then cp /tmp/out/mistakes-journal.md research/; git add -f research/mistakes-journal.md; fi
+          if [ -f /tmp/out/quant-ml-run.log ]; then cp /tmp/out/quant-ml-run.log research/validation/; git add -f research/validation/quant-ml-run.log; fi
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git diff --cached --quiet || git commit -m "b7: A564 quant ML results (workflow run ${GITHUB_RUN_ID})"
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi
+            sleep $((i * 7))
+          done; exit 1

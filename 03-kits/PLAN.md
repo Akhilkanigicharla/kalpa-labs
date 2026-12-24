@@ -216,6 +216,9 @@ These sit alongside the existing `b3.pm`, `b3.research`, `b3.builder`, `b3.marke
 - **Refunds above 10% in any month:** freeze sales until the kit is fixed.
 - **Any platform strike for spam:** stop posting in that channel.
 
+## 7a. Study app (23 Dec 2026, draft PR, not live)
+The product audit (`/mnt/project-files/guides/product-audit-2026-12-23.md`) found 0 kit sales and that buyers pay for practice + planning, not a sheet. So b3 now has an offline study app, `03-kits/study-app/`: one PWA for every exam, Telugu + English, a daily plan from exam date + hours + official marks that re-plans after a missed day, a self-test after every topic, FSRS revision scheduling (ts-fsrs, MIT) with every review logged, a weekly goal with a free repair, a syllabus tracker with revision counts, progress, backup files, and sync/Pro placeholders (both off). It reuses the tracker's data pipeline, so syllabus, topic ids and dates stay one source. Research and decisions: `research/study-app-research-2026-12-23.md`. The Sheets kits become content inside it; going live, a price and sync wait for Akhil.
+
 ## 8. What I need from Akhil
 
 - [ ] Approve the brand "Library of Ranks", the prices (₹99 early-bird, then ₹199 / 299 / 499) and the refund policy.

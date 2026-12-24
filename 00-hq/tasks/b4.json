@@ -742,7 +742,7 @@
   "owner": "Lifeboat",
   "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
   "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "04-extensions/BUSINESS.md",
    "04-extensions/README.md"
@@ -760,7 +760,10 @@
    "complete": 4,
    "rules": 4
   },
-  "output": "00-hq/knowledge/R-b4-listing-20261221.md"
+  "output": "00-hq/knowledge/R-b4-listing-20261221.md",
+  "reviewed": "2026-12-23T19:56:15Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b4-seo-20261223",
@@ -789,5 +792,55 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b4-seo-20261223.md"
+ },
+ {
+  "id": "R-b4-listing-20261224",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Lifeboat",
+  "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
+  "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
+  "status": "rejected",
+  "read": [
+   "04-extensions/BUSINESS.md",
+   "04-extensions/README.md"
+  ],
+  "created": "2026-12-24T00:00:00Z",
+  "recurring": "listing",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-24T08:56:22Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 3,
+   "rules": 2
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it",
+  "lint_last": [
+   "leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it"
+  ]
+ },
+ {
+  "id": "R-b4-security-20261224",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 04-extensions (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "todo",
+  "read": [
+   "04-extensions/design/eng-check.md",
+   "04-extensions/README.md"
+  ],
+  "created": "2026-12-24T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-24T11:06:29Z",
+  "last_error": "no model answered",
+  "judge_misses": 0
  }
 ]

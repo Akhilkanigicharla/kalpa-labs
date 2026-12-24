@@ -58,7 +58,7 @@ def profile(pol, item):
     b = pol["build"]
     return {**pol, "allowed": b["allowed"], "forbidden": pol["forbidden"] + b["forbidden"],
             "forbidden_lines": b["forbidden_lines"], "limits": {**pol["limits"], **b["limits"]},
-            "gates": {**pol["gates"], **b["gates"]}}
+            "gates": {**pol["gates"], **b["gates"]}, "second_try": b.get("second_try", "off")}
 
 
 def in_scope(path, pol):

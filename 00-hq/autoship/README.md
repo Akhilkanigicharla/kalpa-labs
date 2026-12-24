@@ -16,6 +16,10 @@ Autoship now also builds queued company tasks, not only site fixes. One task per
    `plan_tasks.py` turns open ROADMAP items into new small ones with a free model. Akhil or a session can add one by hand.
 2. **Build:** `build_tasks.py` gives a free coding model the task, the files and the rules, runs the task's tests as a user without keys, and
    sends failures back, up to 5 rounds. If every hosted free model is used up, gpt-oss-20b runs on the GitHub runner itself.
+   **Second try:** when our builder had working models and still failed, DeepSeek Harness (`second_try.py`, Akhil's pick on 24 Dec) gets
+   one go at the same task, at most 16 of OpenRouter's 50 free calls. It has had no security audit, so it runs as the keyless user in a
+   throwaway copy, the model key stays in `model_door.py`, and only the task's own files come back. Off: `policy.json` > `build` >
+   `second_try` = `off`.
 3. **Gates:** the rules in `policy.json` > `build`, Kalpa quality on that exact commit, and a review by a model of another family.
 4. **Merge** onto main (at most 6 builds a day). A refused task gets one more try with the reason, then stays closed and shows in the report.
 
@@ -90,8 +94,8 @@ reader). Second switch: GitHub variable `AUTOSHIP` = `off`.
 ## Files
 
 `autoship.py` (all steps, standard library), `findings.py` (what research reads), `build_tasks.py` + `plan_tasks.py` + `build-tasks.json`
-(the builder and its work list), `policy.json` (rules; only Akhil changes it), `queue.json` (proposals),
-`state.json` (live commit, last deploy), `control.json` (pause / go), `lighthouse.sh`, `test_autoship.py`, `test_build_tasks.py`.
+(the builder and its work list), `second_try.py` + `model_door.py` (DeepSeek Harness behind a door that holds the key), `policy.json` (rules; only Akhil changes it), `queue.json` (proposals),
+`state.json` (live commit, last deploy), `control.json` (pause / go), `lighthouse.sh`, `test_autoship.py`, `test_build_tasks.py`, `test_second_try.py`.
 Workflows: `.github/workflows/autoship.yml`, `.github/workflows/autoship-deploy.yml`.
 A pull request that touches these files runs a full rehearsal: real research, real coder, real gates on a throwaway
 branch, real review; it never merges and never deploys.

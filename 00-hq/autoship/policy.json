@@ -186,6 +186,7 @@
  "_site_hold": "24 Dec 2026: a combined site deploy is being prepared; site work waits until this IST date starts, then goes on by itself",
  "site_hold_until": "2026-12-26",
  "build": {
+  "second_try": "harness",
   "_note": "The free builder's rules (Akhil, 24 Dec 2026: 'Remove that dependency make them build autonomy company should run with or without you'). Queued company work in these folders is written, tested and merged by free models with no tap. Anything that spends, prices, messages people, posts, trades, signs in, or changes the law pages, the workflows or the checks themselves is refused and stays with Akhil.",
   "worlds": {
    "b1": "01-botbhai",

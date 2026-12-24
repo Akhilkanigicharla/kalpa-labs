@@ -42,7 +42,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "agents"))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "tools"))
 import runner  # noqa: E402  (free-model routes, daily quotas, call())
-import build_tasks as B  # noqa: E402  (the free builder: queued company work, not only site findings)
+import build_tasks as B, second_try  # noqa: E402  (the free builder: queued company work, not only site findings)
 from findings import github_ideas, lighthouse_lines, run_lines  # noqa: E402,F401
 
 POLICY = os.path.join(HERE, "policy.json")
@@ -449,14 +449,17 @@ def cmd_code(a, env):
         save(QUEUE, q)
         return 3
     pol = B.profile(pol, it)
+    runner.load_usage("autoship")
     if it.get("kind") == B.KIND:
-        return finish_code(a, env, q, it, *B.code(it, pol, env, a.dry_run))
+        got = B.code(it, pol, env, a.dry_run)
+        if not got[0] and got[2] and not a.dry_run:  # our builder had its models and still failed: DeepSeek Harness gets one go
+            got = second_try.code(it, pol, env, got)
+        return finish_code(a, env, q, it, *got)
     files = {f: open(os.path.join(ROOT, f), encoding="utf-8").read() for f in it["files"]}
     if any(len(t) > pol["limits"]["max_file_kb"] * 1024 for t in files.values()):
         it.update(status="needs_sir", why_status="file too big for the free coder")
         save(QUEUE, q)
         return 3
-    runner.load_usage("autoship")
     msg = [{"role": "system", "content": CODE_SYS},
            {"role": "user", "content": "\n".join([f"CHANGE: {it['title']}", f"WHY: {it['why']}", f"WHAT: {it['change']}",
                                                   f"CHECK: {it['check']}", ""] + [f"=== {f}\n{t}" for f, t in files.items()])}]

@@ -33,6 +33,11 @@ VARIANTS = {
     "lock 1.5 + ATR x5 from 2R": (1.5, .5, N, 0, N, 0, N, 0, 2, 5),
     "lock 1.5 + ATR x8 from 2R": (1.5, .5, N, 0, N, 0, N, 0, 2, 8),
     "lock 1.5 + ATR x5 from 3R": (1.5, .5, N, 0, N, 0, N, 0, 3, 5),
+    "AKHIL v2.2b: .5->BE, 1.5->.5, 2.5->1.5, keep 60% from 4R": (.5, .05, 1.5, .5, 2.5, 1.5, 4, .6, N, 0),
+    "middle: +.5R stop to -.5R, then v2.2": (.5, -.5, 1.5, .5, N, 0, N, 0, N, 0),
+    "middle: +.75R stop to -.25R, then v2.2": (.75, -.25, 1.5, .5, N, 0, N, 0, N, 0),
+    "middle: +1R stop to BE, then v2.2": (1, .05, 1.5, .5, N, 0, N, 0, N, 0),
+    "middle: +.5R stop to -.25R, +1R BE, then v2.2": (.5, -.25, 1, .05, 1.5, .5, N, 0, N, 0),
 }
 
 
@@ -49,9 +54,9 @@ def manage(o, h, l, atr, a, x, s, entry, stop, r_orig, v, spread):
                 px = cur; oi = o[i] - d
                 if (s > 0 and oi < cur) or (s < 0 and oi + spread > cur):
                     px = oi if s > 0 else oi + spread
-                return s * (px - entry) / risk, i
+                return s * (px - entry) / risk, i, peak
         elif (s > 0 and adv <= stop) or (s < 0 and adv >= stop):
-            return r_orig, x
+            return r_orig, x, peak
         pk = s * (fav - entry) / risk
         if pk > peak:
             peak = pk; best = fav
@@ -67,7 +72,7 @@ def manage(o, h, l, atr, a, x, s, entry, stop, r_orig, v, spread):
         if want > -1e9:
             lk = entry + s * want * risk
             cur = max(cur, lk) if s > 0 else min(cur, lk)
-    return r_orig, x
+    return r_orig, x, peak
 
 
 def atr_m15(m: pd.DataFrame) -> np.ndarray:
@@ -98,12 +103,13 @@ def main(path):
     s = np.where(t.side.astype(str).isin(["1", "buy", "1.0"]), 1, -1)
     R, E = {}, {}
     for vn, v in VARIANTS.items():
-        vv = np.array(v, dtype=np.float64); rr = np.empty(len(t)); ee = np.empty(len(t), dtype="datetime64[ns]")
+        vv = np.array(v, dtype=np.float64); rr = np.empty(len(t)); pp = np.empty(len(t)); ee = np.empty(len(t), dtype="datetime64[ns]")
         for j in range(len(t)):
-            r, e = manage(o, h, l, atr, int(a[j]), int(x[j]), int(s[j]), float(t.entry.iat[j]), float(t.stop.iat[j]), float(t.r.iat[j]), vv, SPREAD)
-            rr[j] = r; ee[j] = idx[e] if e < x[j] else np.datetime64(t.t_out.iat[j])
+            r, e, pk = manage(o, h, l, atr, int(a[j]), int(x[j]), int(s[j]), float(t.entry.iat[j]), float(t.stop.iat[j]), float(t.r.iat[j]), vv, SPREAD)
+            rr[j] = r; ee[j] = idx[e] if e < x[j] else np.datetime64(t.t_out.iat[j]); pp[j] = pk
         R[vn], E[vn] = rr, ee
-        print("ROW", vn, json.dumps(stats(t, rr, ee)), flush=True)
+        st = stats(t, rr, ee); st["profit_to_loss"] = int(((pp >= 0.5) & (rr < 0)).sum()); st["full_loss_after_+0.5R"] = int(((pp >= 0.5) & (rr <= -0.9)).sum())
+        print("ROW", vn, json.dumps(st), flush=True)
     # walk-forward pick by setup x volatility third (thirds cut on the training years only)
     vol = atr[a] / t.entry.values; tr = (t.t_in < SPLIT).values; te = ~tr
     cuts = np.nanquantile(vol[tr], [1 / 3, 2 / 3]); third = np.digitize(vol, cuts)

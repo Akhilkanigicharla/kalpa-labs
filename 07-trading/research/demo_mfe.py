@@ -31,6 +31,7 @@ TRADES = [
     ("2026-12-24 05:05", "2026-12-24 06:00", "Pullback M5", -1, 3645.31, 3650.90, 3649.19, -3.88),
 ]
 
+RULES = {"v2.2 (+1.5R -> +0.5R)": [(1.5, 0.5)], "v2.2b Akhil (+0.5R -> BE+costs, 1.5->0.5, 2.5->1.5)": [(0.5, 0.0001), (1.5, 0.5), (2.5, 1.5)]}
 end = dt.datetime.utcnow() + dt.timedelta(days=1); parts = []
 for k in range(3):
     e = end - dt.timedelta(days=7 * k); s = e - dt.timedelta(days=7)
@@ -47,3 +48,19 @@ for t_in, t_out, name, s, entry, stop, px_out, pnl in TRADES:
     best = (seg.High.max() - gap) if s > 0 else (seg.Low.min() - gap)
     fav = s * (best - entry); when = (seg.High.idxmax() if s > 0 else seg.Low.idxmin())
     print("MFE", t_in, name, f"pnl {pnl:+.2f}", f"best +${fav:.2f}/oz = {fav / risk:+.2f}R at {when}", f"risk ${risk:.2f}", f"gap {gap:+.2f}")
+    lot = abs(pnl / ((px_out - entry) * 100)) if px_out != entry else 0.01
+    for rule, steps in RULES.items():
+        cur = stop; peak = 0.0; out = None
+        for ts, row in seg.iterrows():
+            lo, hi = row.Low - gap, row.High - gap
+            adv, fv = (lo, hi) if s > 0 else (hi + 0.15, lo + 0.15)
+            if cur != stop and ((s > 0 and adv <= cur) or (s < 0 and adv >= cur)):
+                out = s * (cur - entry); break
+            peak = max(peak, s * (fv - entry) / risk); lk = None
+            for at, to in steps:
+                if peak >= at: lk = to if lk is None else max(lk, to)
+            if lk is not None:
+                lvl = entry + s * max(lk * risk, 0.40) if lk > 0 else entry + s * lk * risk
+                cur = max(cur, lvl) if s > 0 else min(cur, lvl)
+        res = round(out * lot * 100, 2) if out is not None else pnl
+        print("RULE", rule, t_in, name, f"actual {pnl:+.2f}", f"with rule {res:+.2f}", "stopped by rule" if out is not None else "same exit")

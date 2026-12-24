@@ -119,7 +119,7 @@ function drawFile(id) {
   if (!f || st.hidden.has(id)) { if (li) li.remove(); syncShell(); return; }
   const info = f.info;
   const meta = f.status === "error" ? h("span", { class: "err", text: f.error })
-    : f.status === "done" ? h("span", { class: "small muted", text: `${info.label} · ${num(info.rows)} rows → ${num(info.records)} usage rows${info.skipped ? ` · ${num(info.skipped)} skipped` : ""}` })
+    : f.status === "done" ? h("span", { class: "small muted", text: `${info.label} · ${num(info.rows)} row${info.rows === 1 ? "" : "s"} → ${num(info.records)} usage row${info.records === 1 ? "" : "s"}${info.skipped ? ` · ${num(info.skipped)} skipped` : ""}` })
     : h("span", { class: "small muted", text: `${f.phase}…` });
   const bar = h("span", { class: "bar", role: "progressbar", "aria-label": `Reading ${f.name}`, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(f.pct) }, h("i"));
   bar.firstChild.style.width = `${f.pct}%`;
@@ -173,7 +173,7 @@ function wireDrop() {
   drop.addEventListener("drop", (ev) => { if (ev.dataTransfer && ev.dataTransfer.files.length) addFiles(ev.dataTransfer.files); });
   // a file dropped anywhere else would make the browser open it and leave the page: catch it
   window.addEventListener("dragover", (e) => e.preventDefault());
-  window.addEventListener("drop", (e) => { e.preventDefault(); if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
+  window.addEventListener("drop", (e) => { e.preventDefault(); if (drop.contains(e.target)) return; if (e.dataTransfer && e.dataTransfer.files.length) addFiles(e.dataTransfer.files); });
   $("#clear").addEventListener("click", clearAll);
   for (const b of document.querySelectorAll("[data-sample]")) b.addEventListener("click", loadSample);
 }
@@ -447,8 +447,8 @@ function drawQuality(r) {
   for (const [id, f] of st.files) {
     if (st.hidden.has(id) || f.status !== "done") continue;
     const i = f.info;
-    const li = h("li", {}, h("b", { text: f.name }), ` · ${i.label}: ${num(i.rows)} rows read`, i.merged ? `, ${num(i.merged)} merged` : "", i.dropped ? `, ${num(i.dropped)} over the row cap` : "");
-    if (i.skipped) li.append(h("details", {}, h("summary", { text: `${num(i.skipped)} rows skipped, with reasons` }),
+    const li = h("li", {}, h("b", { text: f.name }), ` · ${i.label}: ${num(i.rows)} row${i.rows === 1 ? "" : "s"} read`, i.merged ? `, ${num(i.merged)} merged` : "", i.dropped ? `, ${num(i.dropped)} over the row cap` : "");
+    if (i.skipped) li.append(h("details", {}, h("summary", { text: `${num(i.skipped)} row${i.skipped === 1 ? "" : "s"} skipped, with reasons` }),
       h("ul", {}, i.skippedSample.map(([row, why]) => h("li", { class: "small", text: `Row ${row}: ${why}` })))));
     items.push(li);
   }
@@ -498,7 +498,7 @@ function drawPack() {
     h("input", { ...extra, value: st.form[k] || "", maxlength: "80", on: { input: (e) => { st.form[k] = e.target.value; write(KEYS.form, st.form); clearTimeout(drawPack._t); drawPack._t = setTimeout(redrawPackBody, 250); } } }));
   if (!open.querySelector(".pack-form")) {
     const u = getUnlock();
-    open.replaceChildren(
+    open.replaceChildren(...[
       h("div", { class: "pack-ok", role: "status" }, h("b", { text: "Your audit pack is open." }), h("span", { class: "small muted", text: ` Payment ${u ? u.pid : ""} · pack version ${p.version}` })),
       h("div", { class: "pack-form row wrap" }, input("company", "Company name", { autocomplete: "organization" }), input("owner", "Owner (name or role)", { autocomplete: "off" }),
         input("budget", `Monthly AI budget (${st.settings.currency === "INR" && opts().fx ? "₹" : "$"})`, { type: "number", min: "0", inputmode: "decimal" })),
@@ -506,15 +506,16 @@ function drawPack() {
         h("button", { type: "button", class: "btn primary", text: "Download pack (Markdown)", on: { click: () => download(`ledger-peaks-audit-pack-${new Date().toISOString().slice(0, 10)}.md`, packMarkdown(p, packValues(packCtx(), st.form, opts()), packCtx()), "text/markdown;charset=utf-8") } }),
         h("button", { type: "button", class: "btn", text: "Save pack as PDF", on: { click: () => window.print() } }),
         h("a", { class: "btn ghost", href: `mailto:${SUPPORT}?subject=${encodeURIComponent(`Ledger Peaks review call (${u ? u.pid : "audit pack"})`)}`, text: "Book the review call by e-mail" })),
-      x ? null : h("p", { class: "alert", text: "Add your usage files in the X-ray above: the pack fills in with your numbers." }),
-      h("article", { class: "pack-doc", id: "pack-doc" }));
+      x ? null : h("p", { class: "alert", id: "pack-need", text: "Add your usage files in the X-ray above: the pack fills in with your numbers." }),
+      h("article", { class: "pack-doc", id: "pack-doc" })].filter(Boolean));
   }
+  const need = $("#pack-need"); if (need) need.hidden = !!x;
   redrawPackBody(vals, x);
 }
 function redrawPackBody(vals, x) {
   const p = st.pack; x = x || packCtx(); vals = vals || packValues(x, st.form, opts());
   const doc = $("#pack-doc"); if (!doc || !p) return;
-  doc.replaceChildren(
+  doc.replaceChildren(...[
     h("p", { class: "notice", text: p.notice }),
     h("h3", { text: "1. Controls and evidence" }),
     h("div", { class: "tscroll", tabindex: "0", role: "region", "aria-label": "Controls table" }, h("table", {},
@@ -529,7 +530,7 @@ function redrawPackBody(vals, x) {
     h("h3", { text: "4. 30-day monitoring setup (free, self-hosted)" }),
     h("ol", {}, p.monitoring.map((t) => h("li", { text: fill(t, vals) }))),
     h("h4", { text: "Sources" }), h("ul", { class: "small" }, p.sources.map((t) => h("li", { text: t }))),
-    h("p", { class: "notice", text: p.notice }));
+    h("p", { class: "notice", text: p.notice })].flat());
 }
 function wireRestore() {
   const form = $("#restore"), pid = $("#pid"), err = $("#pid-err");
@@ -565,7 +566,7 @@ function announce(t) { const a = $("#live"); if (a) { a.textContent = ""; setTim
 let tToast = null;
 function toast(text, action, fn) {
   const t = $("#toast");
-  t.replaceChildren(h("span", { text }), action ? h("button", { type: "button", class: "linkish", text: action, on: { click: () => { fn(); hideToast(); } } }) : null);
+  t.replaceChildren(...[h("span", { text }), action ? h("button", { type: "button", class: "linkish", text: action, on: { click: () => { fn(); hideToast(); } } }) : null].filter(Boolean));
   t.hidden = false; t.classList.add("show");
   clearTimeout(tToast); tToast = setTimeout(hideToast, action ? UNDO_MS : 2500);
 }

@@ -5,7 +5,7 @@ is our own code for the same three steps, not a copy): 1) several models answer 
 2) each of them ranks the others' answers with the authors hidden ("Answer A", "Answer B"), 3) a chairman model reads the
 answers and the rankings and writes the one final answer. Karpathy's version calls four paid models through OpenRouter;
 ours uses only the brain's free models (Akhil: "Stay fully free"), three members from three different model families
-(judges favour their own family), all steps in parallel, 40 s per call. One council question = 3 + 3 + 1 = 7 calls."""
+(judges favour their own family), all steps in parallel, 30 s per call. One council question = 3 + 3 + 1 = 7 calls."""
 import re
 import time
 from concurrent.futures import ThreadPoolExecutor

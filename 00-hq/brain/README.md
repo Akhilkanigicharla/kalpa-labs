@@ -107,7 +107,7 @@ daily-limit 429). Every route ends on the local Qwen3-4B (no quota) once the A1 
 
 ## Fast answers and the council (24 Dec 2026)
 - Akhil: "getting very slow response". A timed question took 110 s: Gemma answered 503 (a wait and a retry), Z.ai a per-minute
-  429 (20 s wait and a retry), and answers ran to 1,600 tokens. Now a question in the chat is `quick` (40 s per model, no
+  429 (20 s wait and a retry), and answers ran to 1,600 tokens. Now a question in the chat is `quick` (30 s per model, no
   second try, the next model at once), answers stop at 900 tokens, and Telegram is read every 3 s on its own thread while
   the minute jobs (heal, watch, plan, report, Notion) run on another (`serve.py`), so a plan never makes a question wait.
 - Akhil: "setup andrew karpathy to our company brain". `/council <question>` runs Karpathy's llm-council method

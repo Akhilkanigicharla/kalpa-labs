@@ -64,7 +64,7 @@ class Models:
         """(text, model) from the first free model on the job's route that answers, or (None, None). partial_ok: a
         reply cut off at max_tokens is kept up to its last full line (fine for a chat answer, never for JSON).
         local: None = the whole route, False = hosted models only, True = only the local model on our own server.
-        quick: Akhil is waiting in the chat, so a slow or busy model gets 40 s and no second try: the next model goes
+        quick: Akhil is waiting in the chat, so a slow or busy model gets 30 s and no second try: the next model goes
         (24 Dec 2026, "getting very slow response": a busy Gemma waited, retried, then wrote 1,600 tokens). only: these
         model ids, in this order (the council asks one named model at a time)."""
         day = self._day()
@@ -102,7 +102,7 @@ class Models:
             for attempt in (1, 2):  # a second try only for a failure worth retrying (llm_errors.py, DeepSeek Harness)
                 day["calls"][name] = day["calls"].get(name, 0) + 1
                 st, body = self.call("POST", url, {"Authorization": f"Bearer {key}"}, body=pay,
-                                     timeout=240 if m.get("local") else 40 if quick else 90, tries=1)
+                                     timeout=240 if m.get("local") else 30 if quick else 90, tries=1)
                 more = not quick and attempt == 1 and day["calls"][name] < m.get("day_cap", 10) and sum(day["calls"].values()) < self.cap
                 if st == 200:
                     choice = (body.get("choices") or [{}])[0]

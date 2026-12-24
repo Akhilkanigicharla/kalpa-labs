@@ -39,6 +39,7 @@ export function lastMonths(now, n) {
 // Before a session starts: may this project run one more in this mode? Throws 402 when not.
 export async function checkPlan(store, project, owner, keyMode, pinMode, now) {
   if (project.demo) return;
+  if (owner && owner.blocked) fail(403, "account_paused", "This PinVeil account is paused. The business can write to hustlerlobo29@gmail.com.");
   const m = month(now);
   if (keyMode === "test") {
     if ((await monthUsage(store, project.id, m)).test >= TEST_MONTHLY)

@@ -8,6 +8,7 @@ import { LIMITS } from "./pin.mjs";
 import { cleanName, envOf, hint, newKeys, setOrigins, storeKeys, validPid, MODES_KEY } from "./projects.mjs";
 import { PLANS, planOf, planId } from "./usage.mjs";
 import { redeem, OFFERS } from "./billing.mjs";
+import { needOn, recoveryOwner } from "./admin.mjs";
 import { gcKey } from "./webhooks.mjs";
 import { hookRoutes, EVT_ID } from "./dash-hooks.mjs";
 import * as pk from "./passkeys.mjs";
@@ -53,6 +54,11 @@ async function signedIn(ctx, req) {
 async function needOwner(ctx, req) {
   const s = await signedIn(ctx, req);
   if (!s) fail(401, "signed_out", "Please sign in again.");
+  ctx.who = s.owner.id;
+  if (s.owner.blocked) fail(403, "account_paused", "This account is paused. Write to hustlerlobo29@gmail.com and we'll sort it out.");
+  // "last seen" for the admin page, written at most once an hour per owner
+  if (!s.owner.last_seen || ctx.now - Date.parse(s.owner.last_seen) > 3600_000)
+    ctx.defer(cas(ctx.store, "owner/" + s.owner.id, (o) => (o ? { value: { ...o, last_seen: iso(ctx.now) }, out: 1 } : { out: 0 })));
   return s;
 }
 async function startSession(ctx, oid) {
@@ -131,7 +137,12 @@ export async function dash(ctx, req, route) {
       if (now - me.at > FRESH_MS) fail(403, "reauth_required", "For safety, sign in again, then add the new passkey within 10 minutes.");
       if ((me.owner.creds || []).length >= MAX_PASSKEYS) fail(409, "too_many_passkeys", `An account can hold up to ${MAX_PASSKEYS} passkeys.`);
       data = { kind: "reg", oid: me.owner.id, uid: me.owner.uid, name: me.owner.name };
+    } else if (b.recovery !== undefined) {         // sign-in help from the admin page: add a passkey to that account
+      const r = await recoveryOwner(ctx, b.recovery);
+      if ((r.owner.creds || []).length >= MAX_PASSKEYS) fail(409, "too_many_passkeys", `An account can hold up to ${MAX_PASSKEYS} passkeys.`);
+      data = { kind: "reg", oid: r.owner.id, uid: r.owner.uid, name: r.owner.name, rec: r.key };
     } else {
+      await needOn(ctx, "signups");
       const name = cleanName(b.name);
       if (!name) fail(400, "invalid_name", "Give your business a name of 1 to 60 characters.");
       if (await sharedLimited(store, "signup/" + hmac(ctx.k.ip, ctx.ip), LIMITS.SIGNUP_PER_HOUR, 3600_000, now))
@@ -148,6 +159,10 @@ export async function dash(ctx, req, route) {
     try { cred = await pk.checkRegistration(lib, rp, b.response, c.challenge); } catch { cred = null; }
     if (!cred || !CRED_ID.test(cred.id)) fail(400, "passkey_failed", "That passkey couldn't be checked. Try again.");
     cred.created = iso(now);
+    if (c.rec) {                                   // a sign-in help link works once
+      if (!(await store.get(c.rec, { type: "json" }))) fail(410, "recovery_expired", "That sign-in help link has expired or was used. Ask for a new one.");
+      await store.delete(c.rec);
+    }
     const oid = c.oid || "own_" + tok(16);
     const idx = await store.setJSON("cred/" + sha(cred.id), { oid }, { onlyIfNew: true });
     if (idx && idx.modified === false) fail(409, "passkey_exists", "This passkey is already in use.");
@@ -158,10 +173,10 @@ export async function dash(ctx, req, route) {
       return { value: n, out: n };
     });
     else {
-      owner = { id: oid, name: c.name, uid: c.uid, plan: "free", created: iso(now), projects: [], creds: [cred] };
+      owner = { id: oid, name: c.name, uid: c.uid, plan: "free", created: iso(now), last_seen: iso(now), projects: [], creds: [cred] };
       await store.setJSON("owner/" + oid, owner, { onlyIfNew: true });
     }
-    await audit(ctx, oid, c.oid ? "passkey.added" : "account.created");
+    await audit(ctx, oid, c.rec ? "passkey.added_with_help" : c.oid ? "passkey.added" : "account.created");
     return withCookies(json(200, { owner: publicOwner(owner, now) }), [await startSession(ctx, oid), cookieLine(CHAL, "", 0)]);
   }
   if (R === "POST login/options") {
@@ -181,7 +196,7 @@ export async function dash(ctx, req, route) {
     let counter = null;
     try { counter = await pk.checkAuthentication(lib, rp, b.response, c.challenge, cred); } catch { counter = null; }
     if (counter === null) no();
-    await cas(store, "owner/" + owner.id, (o) => ({ value: { ...o, creds: o.creds.map((x) => (x.id === id ? { ...x, counter, last_used: iso(now) } : x)) }, out: 1 }));
+    await cas(store, "owner/" + owner.id, (o) => ({ value: { ...o, last_seen: iso(now), creds: o.creds.map((x) => (x.id === id ? { ...x, counter, last_used: iso(now) } : x)) }, out: 1 }));
     await audit(ctx, owner.id, "signed_in");
     return withCookies(json(200, { owner: publicOwner(owner, now) }), [await startSession(ctx, owner.id), cookieLine(CHAL, "", 0)]);
   }

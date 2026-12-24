@@ -17,6 +17,7 @@ import { checkPlan, countCompleted } from "./usage.mjs";
 import { emit, gcKey, listEvents, maintain } from "./webhooks.mjs";
 import { dash, EVT_ID } from "./dash.mjs";
 import { health } from "./health.mjs";
+import { admin, needOn, recordError } from "./admin.mjs";
 
 export { LIMITS, layout, padSvg, pinHash };
 export const VERSION = "2.1.0";
@@ -79,6 +80,7 @@ async function api(ctx, req, route, q) {
   const { store, now } = ctx, R = req.method + " " + route.replace(/^accounts\/[^/]+/, "accounts/:user");
 
   if (R === "POST demo/enrol") {
+    await needOn(ctx, "demo");
     if (await sharedLimited(store, "enrol/" + hmac(ctx.k.ip, ctx.ip), LIMITS.ENROL_PER_HOUR, 3600_000, now))
       fail(429, "rate_limited", "Too many demo pads from here. Try again in an hour.", { retry_after_s: 3600 });
     const pin = needPin((await readBody(req)).pin), pid = "prj_" + tok(16), exp = now + LIMITS.DEMO_MS, keys = newKeys("test");
@@ -113,6 +115,8 @@ async function api(ctx, req, route, q) {
   }
   if (R === "POST sessions") {
     const a = await authSecret(req, store, now), p = a.project;
+    ctx.who = p.owner || null;
+    await needOn(ctx, "sessions");
     if (await sharedLimited(store, "ses/" + p.id, LIMITS.SESSIONS_PER_MIN, 60_000, now)) fail(429, "rate_limited", "Too many PIN sessions this minute for this project.", { retry_after_s: 60 });
     const b = await readBody(req), user = needUser(b.user), meta = needMeta(b.metadata);
     if (!MODES.has(b.mode)) fail(400, "invalid_mode", "mode must be shuffle, shift or veil.");
@@ -254,9 +258,9 @@ async function rejectPairing(ctx, sid, ses) {
 }
 
 // Entry point for /pinveil/api/v1/*. `waitUntil` (Netlify's context.waitUntil) lets webhooks and cleanup run after the reply.
-export async function handle(req, { ip = "?", store, secret, now = Date.now(), waitUntil, deps = {} } = {}) {
+export async function handle(req, { ip = "?", store, secret, adminToken = "", now = Date.now(), waitUntil, deps = {} } = {}) {
   const later = [];
-  const ctx = { store, now, ip, deps, fetch: deps.fetch, lookup: deps.lookup, cors: null,
+  const ctx = { store, now, ip, deps, fetch: deps.fetch, lookup: deps.lookup, cors: null, adminToken: deps.adminToken || adminToken, who: null,
     defer: (p) => { const c = Promise.resolve(p).catch((e) => console.error("pinveil later", e && e.message)); if (waitUntil) waitUntil(c); else later.push(c); } };
   let res, route = "";
   try {
@@ -275,7 +279,8 @@ export async function handle(req, { ip = "?", store, secret, now = Date.now(), w
         "access-control-allow-headers": "content-type", "access-control-max-age": "600" });
     } else {
       if (waitUntil && now - lastChores > 30_000) { lastChores = now; ctx.defer(maintain(ctx)); }
-      res = route.startsWith("dash/") ? await dash(ctx, req, route) : await api(ctx, req, route, (n) => u.searchParams.get(n) || "");
+      res = route.startsWith("dash/") ? await dash(ctx, req, route) : route.startsWith("admin/") ? await admin(ctx, req, route)
+        : await api(ctx, req, route, (n) => u.searchParams.get(n) || "");
     }
   } catch (e) {
     if (e instanceof Response) res = e;
@@ -283,6 +288,8 @@ export async function handle(req, { ip = "?", store, secret, now = Date.now(), w
       console.error("pinveil v2", route.replace(/^accounts\/[^/]+/, "accounts/:user").replace(/^dash\/projects\/[^/]+/, "dash/projects/:pid").slice(0, 80),
         String((e && e.message) || "").slice(0, 200));
       res = err(500, "server_error", "Something went wrong. Start again.");
+      const pattern = route.replace(/^accounts\/[^/]+/, "accounts/:user").replace(/^(dash|admin)\/(projects|owners)\/[^/]+/, "$1/$2/:id");
+      ctx.defer(recordError(ctx, pattern, (e && e.message) || "error"));   // admin page item 10: which customer hit which error
     }
   }
   if (ctx.cors && req.method !== "OPTIONS") for (const [k, v] of Object.entries(ctx.cors)) res.headers.set(k, v);

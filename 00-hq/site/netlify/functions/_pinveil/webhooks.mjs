@@ -12,6 +12,9 @@ import { request as httpsRequest } from "node:https";
 import { cas, iso, tok } from "./common.mjs";
 import { envOf, unseal } from "./projects.mjs";
 import { planOf } from "./usage.mjs";
+import { switches } from "./admin.mjs";
+
+const PAUSE_MS = 10 * 60_000;   // webhooks switched off on the admin page: events wait in the queue and go out after
 
 export const TYPES = new Set(["pin.verified", "pin.failed", "pin.locked", "pairing.rejected", "account.unlocked"]);
 export const RETRY_S = [60, 600, 3600, 21600, 86400];
@@ -149,7 +152,9 @@ export async function emit(ctx, project, mode, type, data) {
   await ctx.store.setJSON(`evt/${env}/${dayOf(ctx.now)}/${ev.id}`, ev);
   const owner = project.owner ? await ctx.store.get("owner/" + project.owner, { type: "json" }) : null;
   const hook = hookFor(ctx, project, owner, mode);
-  if (hook) {
+  if (hook && !(await switches(ctx)).webhooks) {   // paused: keep it for later, no attempt counted
+    await enqueue(ctx.store, { pid: project.id, mode, raw: JSON.stringify(ev), attempt: 0 }, ctx.now + PAUSE_MS, ev.id);
+  } else if (hook) {
     const raw = JSON.stringify(ev);
     ctx.defer((async () => {
       const t0 = Date.now(), r = await deliver(ctx, hook.url, hook.secret, raw, t0);
@@ -171,9 +176,15 @@ export async function processQueue(ctx, max = 5) {
   const { blobs } = await store.list({ prefix: "whq/" });
   const due = blobs.map((b) => b.key).filter((k) => Number(k.slice(4, 19)) <= now).sort().slice(0, max);
   let sent = 0;
+  const paused = due.length && !(await switches(ctx)).webhooks;
   for (const key of due) {
     const item = await cas(store, key, (cur) => (!cur || (cur.lease && cur.lease > now) ? { out: null } : { value: { ...cur, lease: now + 60_000 }, out: cur }));
     if (!item) continue;
+    if (paused) {                                  // switched off: move it on 10 minutes, same attempt number
+      await store.delete(key);
+      await enqueue(store, { pid: item.pid, mode: item.mode, raw: item.raw, attempt: item.attempt }, now + PAUSE_MS, JSON.parse(item.raw).id);
+      continue;
+    }
     const project = await store.get("proj/" + item.pid, { type: "json" });
     const owner = project && project.owner ? await store.get("owner/" + project.owner, { type: "json" }) : null;
     const hook = project ? hookFor(ctx, project, owner, item.mode) : null;

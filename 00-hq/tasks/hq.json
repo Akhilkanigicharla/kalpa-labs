@@ -2724,8 +2724,23 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-24T18:23:27Z",
+  "updated": "2026-12-24T18:55:36Z",
   "last_error": "no model answered",
   "judge_misses": 0
+ },
+ {
+  "id": "R-hq-goldfish-20261225",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of HQ PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix. Never suggest payments, sign-ups or taking money (build-mode rule).",
+  "status": "todo",
+  "read": [
+   "00-hq/PLAN.md",
+   "00-hq/VISION.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "goldfish"
  }
 ]

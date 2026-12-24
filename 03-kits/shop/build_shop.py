@@ -175,14 +175,14 @@ def fine(base, sub=True):
     works-or-refund row of /refunds, so nothing new is promised."""
     rows = [("Delivery", BY_MAIL[0].lower() + BY_MAIL[1:]),
             ("Price", "the full price: no extra charges at checkout" + (", no subscription." if sub else ".")),
-            ("Works or refund", "if a link fails or a formula is wrong, tell us within 7 days; we fix it within 48 hours or refund in full.")]
+            ("Works or refund", "if the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can't, or you prefer, we refund in full.")]
     return '<ul class="fine" id="terms">' + "".join(f"<li><b>{k}:</b> {v}</li>" for k, v in rows) + "</ul>"
 
 
 def short_terms():
     """One line under a price card (round 7: the full terms in every card made the kit page 1.3 screens per card);
     the labelled lines of fine() sit once further down the page, under #terms."""
-    return ('<p class="note">By email within 24 hours · the full price, no extra charges · works or refund within 7 days. '
+    return ('<p class="note">By email within 24 hours · the full price, no extra charges · a link fails? We fix it or refund you. '
             '<a class="nw" href="#terms">Buying terms</a></p>')
 
 
@@ -371,7 +371,7 @@ def page(path, title, desc, body, ld, base):
 <footer><div class="wrap"><p class="help"><b>Questions, or a problem with your kit or payment?</b> Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 <nav class="flinks" aria-label="More"><a href="{_pre(base)}/">All exam kits</a><a href="{_pre(base)}/notes/">Free notes</a><a href="{_h(_origin(base))}/privacy#kits">Privacy</a><a href="{_h(_origin(base))}/terms">Terms</a><a href="{_h(_origin(base))}/refunds">Refunds</a><a href="{_h(_origin(base))}/cookies">Cookies</a></nav>
 <p class="note">Not an official product of any exam body; dates come only from official sites. No pass or rank promises.
-Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.</p>
+Exam kits: If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can&#39;t, or you prefer, we refund in full.</p>
 <p class="note">Under 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:
 <a href="{_h(_origin(base))}/privacy#kits">privacy notice</a>.</p>
 <p class="note">© 2026 Kalpa Labs, Hyderabad · <span class="nw">Udyam {UDYAM}</span></p></div></footer>

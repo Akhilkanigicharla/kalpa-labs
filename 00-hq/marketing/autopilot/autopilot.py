@@ -724,11 +724,13 @@ def poll(st: dict | None = None) -> dict:
                 done["ignored"] += 1
                 continue
             parts = (cq.get("data") or "").split(":", 2)
-            if parts[0] not in ("ap", "ch", "ld"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
+            if parts[0] not in ("ap", "ch", "ld", "sd"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
                 done["ignored"] += 1
                 continue
             note = "Done"
-            if len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
+            if len(parts) == 3 and parts[0] == "sd":  # sales desk card: taps.py saves a status and a hashed id only
+                sys.path.insert(0, str(ROOT / "00-hq" / "sales" / "desk")); note = __import__("taps").record(parts[1], parts[2])
+            elif len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
                 ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
                 key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]
                 done[key] += ids
@@ -947,11 +949,9 @@ def publish(env=None) -> dict:
 
 
 # ---------------------------------------------------------------- sales follow-up: website sign-ups
-REPLY = {  # WhatsApp template body, as submitted to Meta (utility). {{1}} = first name, {{2}} = what they asked about
-    "template": "kalpa_signup_reply",
-    "body": "Hi {{1}}, thank you for your request to Kalpa Labs about {{2}}. We have noted it and will message you here "
-            "as soon as it is ready for you. Reply STOP if you don't want messages from us.",
-}
+REPLY = {"template": "kalpa_signup_reply",  # WhatsApp template as submitted to Meta: {{1}} first name, {{2}} their topic
+         "body": "Hi {{1}}, thank you for your request to Kalpa Labs about {{2}}. We have noted it and will message you here "
+                 "as soon as it is ready for you. Reply STOP if you don't want messages from us."}
 INTEREST = {"salon": "BotBhai for your business", "kits": "exam and money kits", "other": "your request"}
 
 

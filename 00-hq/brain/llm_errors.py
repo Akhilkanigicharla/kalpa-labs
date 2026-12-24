@@ -13,7 +13,9 @@ Actions:
 """
 import random, re
 
-DAILY = re.compile(r"per[- ]?day|daily|tokens per day|\btpd\b|\brpd\b|quota|credits?|insufficient|billing", re.I)
+# Not "quota" or "billing": Gemini's per-MINUTE 429 says "You exceeded your current quota, please check your plan and
+# billing details" too, and cooling a model for a day on that emptied the brain's whole model list (23 Dec 2026 eval).
+DAILY = re.compile(r"per[- ]?day|daily|tokens per day|\btpd\b|\brpd\b|credits?|insufficient", re.I)
 
 
 def classify(status, error_text=""):

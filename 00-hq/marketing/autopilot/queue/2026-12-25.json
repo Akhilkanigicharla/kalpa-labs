@@ -73,7 +73,7 @@
     "telegram"
    ],
    "due": "2026-12-25T03:00:00+00:00",
-   "text": "TGPSC Group 3: three things to keep straight\n\n1. ISRO in order: Aryabhata 1975, Chandrayaan-1 2008, Mangalyaan launched 2013 and reached Mars orbit 2014, Chandrayaan-3 landed near the Moon's south pole on 23 August 2023.\n   ఇస్రో వరుసగా: ఆర్యభట్ట 1975, చంద్రయాన్-1 2008, మంగళయాన్ 2013లో ప్రయోగం, 2014లో అంగారక కక్ష్యలోకి, చంద్రయాన్-3 2023 ఆగస్టు 23న చంద్రుని దక్షిణ ధ్రువం దగ్గర దిగింది.\n\n2. Environment meetings, 20 years apart and then 23: Stockholm 1972, Rio Earth Summit 1992, Paris Agreement 2015. The protocols: Montreal 1987 for the ozone layer, Kyoto 1997 for greenhouse gases.\n   పర్యావరణ సదస్సులు: స్టాక్‌హోమ్ 1972, రియో ధరిత్రీ సదస్సు 1992, పారిస్ ఒప్పందం 2015. మాంట్రియల్ ప్రోటోకాల్ 1987 ఓజోన్ పొర కోసం, క్యోటో 1997 హరితగృహ వాయువుల కోసం.\n\n3. Disaster Management Act 2005: three levels, three heads. The Prime Minister heads the national authority (NDMA), the Chief Minister the state one, the Collector the district one.\n   విపత్తు నిర్వహణ చట్టం 2005: మూడు స్థాయులు, మూడు అధిపతులు. జాతీయ స్థాయిలో ప్రధానమంత్రి, రాష్ట్రంలో ముఖ్యమంత్రి, జిల్లాలో కలెక్టర్.\n\nSave this for revision. #TGPSC #Group3",
+   "text": "TGPSC Group 3: three things to keep straight\n\n1. ISRO in order: Aryabhata 1975, Chandrayaan-1 2008, Mangalyaan launched 2013 and reached Mars orbit 2014, Chandrayaan-3 landed near the Moon's south pole on 23 August 2023.\n   ఇస్రో వరుసగా: ఆర్యభట్ట 1975, చంద్రయాన్-1 2008, మంగళయాన్ 2013లో ప్రయోగం, 2014లో అంగారక కక్ష్యలోకి, చంద్రయాన్-3 2023 ఆగస్టు 23న చంద్రుని దక్షిణ ధ్రువం దగ్గర దిగింది.\n\n2. Environment meetings, 20 years apart and then 23: Stockholm 1972, Rio Earth Summit 1992, Paris Agreement 2015. The protocols: Montreal 1987 for the ozone layer, Kyoto 1997 for greenhouse gases.\n   పర్యావరణ సదస్సులు: స్టాక్‌హోమ్ 1972, రియో ధరిత్రీ సదస్సు 1992, పారిస్ ఒప్పందం 2015. మాంట్రియల్ ప్రోటోకాల్ 1987 ఓజోన్ పొర కోసం, క్యోటో 1997 హరితగృహ వాయువుల కోసం.\n\n3. Disaster Management Act 2005: three levels, three heads. The Prime Minister heads the national authority (NDMA), the Chief Minister the state one, the Collector the district one.\n   విపత్తు నిర్వహణ చట్టం 2005: మూడు స్థాయులు, మూడు అధిపతులు. జాతీయ స్థాయిలో ప్రధానమంత్రి, రాష్ట్రంలో ముఖ్యమంత్రి, జిల్లాలో కలెక్టర్.\n\nSave this for revision.\nAll 79 TGPSC Group 3 notes, free in Telugu and English: https://kalpalabs.dpdns.org/kits/notes/tgpsc-group3/\n\n#TGPSC #Group3",
    "image": null,
    "problems": [],
    "status": "draft",
@@ -90,7 +90,7 @@
    "review": {
     "by": "Claude",
     "at": "2026-12-24T11:38:19+00:00",
-    "note": "rewritten for plain, human wording and one clear point; facts checked; Telugu not yet read by a native speaker"
+    "note": "rewritten for plain, human wording and one clear point; facts checked; Telugu not yet read by a native speaker; closing link to our free notes page approved 24 Dec"
    }
   },
   {
@@ -105,7 +105,7 @@
     "telegram"
    ],
    "due": "2026-12-25T14:00:00+00:00",
-   "text": "GATE CS: quick revision of linked lists, trees and graphs\n\n1. Linked lists: reaching node k takes O(k). A singly linked list needs the previous node to delete one; a doubly linked list deletes a given node in O(1). To find a loop, move one pointer 1 step and another 2 steps at a time: they meet only if there is a loop.\n\n2. Trees and heaps: a binary tree with n nodes has n − 1 edges. An inorder walk of a binary search tree gives sorted order. In a heap stored from index 1, the children of i are 2i and 2i + 1, and building the heap takes O(n).\n\n3. Graphs: an adjacency list takes V + E space, a matrix takes V². BFS finds shortest paths in an unweighted graph, and BFS and DFS both run in O(V + E) on lists. A directed graph has a topological order only if it has no cycle.\n\nSave this for revision. #GATE #GATECSE",
+   "text": "GATE CS: quick revision of linked lists, trees and graphs\n\n1. Linked lists: reaching node k takes O(k). A singly linked list needs the previous node to delete one; a doubly linked list deletes a given node in O(1). To find a loop, move one pointer 1 step and another 2 steps at a time: they meet only if there is a loop.\n\n2. Trees and heaps: a binary tree with n nodes has n − 1 edges. An inorder walk of a binary search tree gives sorted order. In a heap stored from index 1, the children of i are 2i and 2i + 1, and building the heap takes O(n).\n\n3. Graphs: an adjacency list takes V + E space, a matrix takes V². BFS finds shortest paths in an unweighted graph, and BFS and DFS both run in O(V + E) on lists. A directed graph has a topological order only if it has no cycle.\n\nSave this for revision.\nAll 71 GATE CS notes, free: https://kalpalabs.dpdns.org/kits/notes/gate-2027-cs/\n\n#GATE #GATECSE",
    "image": null,
    "problems": [],
    "status": "draft",
@@ -122,7 +122,7 @@
    "review": {
     "by": "Claude",
     "at": "2026-12-24T11:38:19+00:00",
-    "note": "rewritten for plain, human wording and one clear point; facts checked; Telugu not yet read by a native speaker"
+    "note": "rewritten for plain, human wording and one clear point; facts checked; Telugu not yet read by a native speaker; closing link to our free notes page approved 24 Dec"
    }
   }
  ]

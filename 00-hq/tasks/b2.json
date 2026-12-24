@@ -615,8 +615,8 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-24T05:54:07Z",
+  "updated": "2026-12-24T06:23:12Z",
   "judge_misses": 0,
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable"
  }
 ]

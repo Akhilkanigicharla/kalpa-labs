@@ -1,15 +1,15 @@
 # Kalpa master standard (built by `00-hq/quality/standard/build_master.py`; do not edit by hand)
 
-293 items, every one applies to every product of its type, every time (Akhil, 22 Dec 2026).
-Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in the product): 154.
+308 items, every one applies to every product of its type, every time (Akhil, 22 Dec 2026).
+Checked by a tool: 150. Checked by a person at release (see RELEASE-CHECKLIST in the product): 158.
 
 | Category | Items |
 |---|---|
 | backend | 47 |
+| ux | 40 |
 | security | 39 |
 | ops-reliability | 31 |
 | legal-launch | 27 |
-| ux | 25 |
 | seo | 25 |
 | trading | 20 |
 | docs | 18 |
@@ -73,6 +73,51 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | M156 | Consistent hashing | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-112 |
 | M157 | Bloom filters | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-113 |
 | M158 | Distributed locking | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review | PRA-114 |
+
+## ux
+
+| ID | Item | Applies to | Check | Sources |
+|---|---|---|---|---|
+| M007 | Input Validation | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-007, PRA-005 |
+| M009 | Error Handling | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-009, PRA-059 |
+| M020 | Idempotency | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-020, PRA-057 |
+| M022 | Reverse Proxies | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-022, PRA-101 |
+| M023 | API Gateways | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-023, PRA-102 |
+| M159 | Optimistic UI updates | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-01 |
+| M160 | Skeleton loaders | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-02 |
+| M161 | Loading and empty states | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-05 |
+| M162 | Autosave | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-06 |
+| M163 | Debouncing | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-07 |
+| M164 | Throttling | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-08 |
+| M165 | Command palette | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-03 |
+| M166 | Persistent navigation | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-04 |
+| M167 | Keyboard shortcuts | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-13 |
+| M168 | Mobile-optimised layout | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-18 |
+| M169 | Reusable data table | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-11 |
+| M170 | Advanced filtering | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-12 |
+| M171 | Bulk actions | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-10 |
+| M172 | Smart form validation | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-09 |
+| M173 | Onboarding data capture | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-15 |
+| M174 | Tier-based UI indicators | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-14 |
+| M175 | Referral and affiliate pages | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-16 |
+| M176 | Custom 404 page | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-17 |
+| M177 | Destructive action protection | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-19 |
+| M178 | Graceful error recovery | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-20 |
+| M294 | Form: Too many fields | web-page, web-app, browser-extension, mobile-app | auto: form_check | FRM-01 |
+| M295 | Form: Phone number required | web-page, web-app, browser-extension, mobile-app | auto: form_check | FRM-02 |
+| M296 | Form: No thank-you | web-page, web-app, browser-extension, mobile-app | manual: manual + the form's own test | FRM-03 |
+| M297 | Form: No instant follow-up | web-page, web-app, browser-extension, mobile-app | auto: submission-created.mjs + its test | FRM-04 |
+| M298 | Form: Spam filter eating real people | web-page, web-app, browser-extension, mobile-app | auto: form_check + the form's own test | FRM-05 |
+| M299 | Form: Captcha nobody can solve | web-page, web-app, browser-extension, mobile-app | auto: form_check | FRM-06 |
+| M300 | Form: Tiny fields on mobile | web-page, web-app, browser-extension, mobile-app | auto: test_tap_sweep.py, ui_audit.py | FRM-07 |
+| M301 | Form: Errors that erase what they typed | web-page, web-app, browser-extension, mobile-app | auto: form_check + the form's own test | FRM-08 |
+| M302 | Form: A button that just says Submit | web-page, web-app, browser-extension, mobile-app | auto: form_check | FRM-09 |
+| M303 | Form: No reason to fill it in | web-page, web-app, browser-extension, mobile-app | manual: manual | FRM-10 |
+| M304 | Form: An inbox nobody checks | web-page, web-app, browser-extension, mobile-app | auto: form_check register | FRM-11 |
+| M305 | Form: No text back | web-page, web-app, browser-extension, mobile-app | manual: manual | FRM-12 |
+| M306 | Form: Hidden below the fold | web-page, web-app, browser-extension, mobile-app | manual: manual | FRM-13 |
+| M307 | Form: No privacy note | web-page, web-app, browser-extension, mobile-app | auto: form_check, launch20.py row 6 | FRM-14 |
+| M308 | Form: Nobody has tested it since launch | web-page, web-app, browser-extension, mobile-app | auto: form_check register | FRM-15 |
 
 ## security
 
@@ -185,36 +230,6 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | M275 | Trademark decision (owner's call) | web-page, web-app, browser-extension, mobile-app, digital-product | manual: owner | ACL-15 |
 | M290 | Free tools and free models only; agents use the best free model per task | agent-system, chat-bot | manual: MODELS.md review | OWN-08 |
 | M292 | Every claim and number on a page has a source | web-page, web-app, browser-extension, mobile-app, digital-product | manual: facts-audit.yml | OWN-10 |
-
-## ux
-
-| ID | Item | Applies to | Check | Sources |
-|---|---|---|---|---|
-| M007 | Input Validation | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-007, PRA-005 |
-| M009 | Error Handling | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-009, PRA-059 |
-| M020 | Idempotency | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-020, PRA-057 |
-| M022 | Reverse Proxies | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-022, PRA-101 |
-| M023 | API Gateways | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-023, PRA-102 |
-| M159 | Optimistic UI updates | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-01 |
-| M160 | Skeleton loaders | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-02 |
-| M161 | Loading and empty states | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-05 |
-| M162 | Autosave | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-06 |
-| M163 | Debouncing | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-07 |
-| M164 | Throttling | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-08 |
-| M165 | Command palette | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-03 |
-| M166 | Persistent navigation | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-04 |
-| M167 | Keyboard shortcuts | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-13 |
-| M168 | Mobile-optimised layout | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-18 |
-| M169 | Reusable data table | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-11 |
-| M170 | Advanced filtering | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-12 |
-| M171 | Bulk actions | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-10 |
-| M172 | Smart form validation | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-09 |
-| M173 | Onboarding data capture | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-15 |
-| M174 | Tier-based UI indicators | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-14 |
-| M175 | Referral and affiliate pages | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-16 |
-| M176 | Custom 404 page | web-page, web-app, browser-extension, mobile-app | auto: test_form_ux.py / test_tap_sweep.py / site 404 check | UX-17 |
-| M177 | Destructive action protection | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-19 |
-| M178 | Graceful error recovery | web-page, web-app, browser-extension, mobile-app | manual: world design/ux-check.md row | UX-20 |
 
 ## seo
 

@@ -41,8 +41,8 @@ WORLDS = {
     "jyotish": ("02-jobcard/apps/jyotish", ["02-jobcard/apps/jyotish/netlify.toml"], [], "02-jobcard/apps/jyotish/design"),
     "photo-studio": ("02-jobcard/apps/photo-studio", ["02-jobcard/apps/photo-studio/netlify.toml"], [], "02-jobcard/apps/photo-studio/design"),
     "bhasha-kids": ("02-jobcard/apps/bhasha-kids", ["02-jobcard/apps/bhasha-kids/netlify.toml"], [], "02-jobcard/apps/bhasha-kids/design"),
-    # b8 micro-apps (A448): Kalpa QR v1, static PWA, no server functions
-    "qr": ("08-microapps/qr", ["08-microapps/qr/netlify.toml"], [], "08-microapps/qr/design"),
+    # b8 micro-apps (A448): Kalpa QR v1 static PWA + Kalpa QR Pro (dashboard + Cloudflare Worker in worker/src)
+    "qr": ("08-microapps/qr", ["08-microapps/qr/netlify.toml"], ["08-microapps/qr/worker/src"], "08-microapps/qr/design"),  # + Kalpa QR Pro Worker (23 Dec 2026)
     # b8 micro-apps: PinVeil v0.1, static keypad demo, no server functions
     "pinveil": ("08-microapps/pinveil", ["08-microapps/pinveil/netlify.toml"], [], "08-microapps/pinveil/design"),
     "extension-site": ("04-extensions/site", [], [], "04-extensions/design"),

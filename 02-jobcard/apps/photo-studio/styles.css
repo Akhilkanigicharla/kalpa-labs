@@ -117,3 +117,16 @@ select:focus-visible,input:focus-visible,.btn:focus-visible,a:focus-visible,summ
 .load-err{margin:8px 0}
 /* Skip link for keyboard users (launch-exposure row 15, 22 Dec 2026) */
 .skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:8px}
+/* Rebuild 23 Dec 2026: lighting guide, face-finder status, rule-by-rule checks with fixes */
+.small{font-size:14px}
+.guide{margin:12px 0 4px;padding:0 0 0 20px;display:grid;gap:8px;font-size:15px}
+.guide b{font-weight:700}
+.finding{display:flex;align-items:center;gap:8px;margin:0 0 8px;color:var(--muted);font-size:15px}
+.finding .dot{width:12px;height:12px;border-radius:50%;background:var(--l2);flex:none}
+@media (prefers-reduced-motion:no-preference){.finding .dot{animation:pulse 1s ease-in-out infinite alternate}}
+@keyframes pulse{from{opacity:.3}to{opacity:1}}
+.sum{margin:0 0 8px;font-weight:600;color:var(--warn)}
+.sum.ok{color:var(--ok)}
+.checks .fix{display:block;color:var(--muted);font-size:14px}
+.checks .info .ic{color:var(--muted)}
+#editTools{margin-top:4px}

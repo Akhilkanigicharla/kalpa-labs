@@ -13,10 +13,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { label: qwen4-35b-2bit-whole, hf: "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS", limit: "60000", args: "-c 49152 --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --jinja --no-mmproj", effort: '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0.01}' }
-          - { label: qwen4-35b-2bit-parts, hf: "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS", limit: "20000", args: "-c 32768 --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --jinja --no-mmproj", effort: '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0.01}' }
-          - { label: gpt-oss-20b-whole, hf: "ggml-org/gpt-oss-20b-GGUF", limit: "60000", args: "-c 32768 --jinja --no-mmproj", effort: '{"temperature":0.6,"reasoning_effort":"high"}' }
-          - { label: gemma-4-26b-3bit-whole, hf: "unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q3_K_M", limit: "60000", args: "-c 32768 --jinja --no-mmproj", effort: '{"temperature":1.0,"top_p":0.95,"top_k":64,"chat_template_kwargs":{"enable_thinking":true}}' }
+          - { label: qwen4-low, hf: "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS", limit: "60000", args: "-c 32768 --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --jinja --no-mmproj --reasoning-effort low", effort: '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0.01}' }
+          - { label: qwen4-budget, hf: "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS", limit: "60000", args: "-c 32768 --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU --jinja --no-mmproj --reasoning-budget 7000 --reasoning-budget-message Enough.-Now-I-write-the-JSON-answer.", effort: '{"temperature":1.0,"top_p":0.95,"top_k":20,"min_p":0.01}' }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, persist-credentials: false }
@@ -32,13 +30,3 @@ jobs:
       - name: Read the pack
         env: { B_URL: "http://127.0.0.1:8088/v1/chat/completions", B_KEY: local, B_MODEL: local, B_LABEL: "${{ matrix.label }}", B_LIMIT: "${{ matrix.limit }}", B_ROOM: "14000", B_EFFORT: "${{ matrix.effort }}" }
         run: python3 00-hq/crew/request/bench.py
-  hosted:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0, persist-credentials: false }
-      - name: Z.ai's free model
-        env: { B_URL: "https://api.z.ai/api/paas/v4/chat/completions", B_KEY: "${{ secrets.ZAI_API_KEY }}", B_MODEL: glm-4.7-flash, B_LABEL: zai-glm-4.7-flash, B_LIMIT: "60000", B_ROOM: "24000", B_EFFORT: '{"temperature":0.7,"thinking":{"type":"enabled"}}' }
-        run: |
-          for i in 1 2 3; do python3 00-hq/crew/request/bench.py | tee /tmp/o; grep -q '"findings": [0-9]' /tmp/o && break; sleep 60; done

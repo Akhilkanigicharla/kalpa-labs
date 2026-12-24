@@ -18,6 +18,7 @@ PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html",   # v2.6: the Tab Lifeb
            "tab-lifeboat/s/index.html", "tab-lifeboat/invite/index.html",   # 2.7: a friend's shared tabs / invite code live in the #; never indexed
            "review/index.html"}   # verified buyer review form: reached only from a buyer's own email link, noindex
 PRIVATE.add("tab-lifeboat/uninstall.html")   # "why did you leave?" page after an uninstall, noindex (moved off GitHub Pages 22 Dec 2026)
+PRIVATE.add("dynamic.html")   # b8 Kalpa QR Pro owner dashboard: behind an account key, noindex (23 Dec 2026)
 
 
 _ROUTES = {}

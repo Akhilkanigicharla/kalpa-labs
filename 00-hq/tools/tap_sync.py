@@ -43,7 +43,7 @@ PAGES = {
     "02-jobcard/apps/photo-studio/index.html": None, "02-jobcard/apps/photo-studio/404.html": None,
     "02-jobcard/apps/jyotish/index.html": None, "02-jobcard/apps/jyotish/404.html": None,
     "02-jobcard/apps/bhasha-kids/index.html": None, "02-jobcard/apps/bhasha-kids/404.html": None,
-    "08-microapps/qr/index.html": None, "08-microapps/qr/404.html": None, "08-microapps/qr/privacy.html": None,
+    "08-microapps/qr/index.html": None, "08-microapps/qr/404.html": None, "08-microapps/qr/privacy.html": None, "08-microapps/qr/dynamic.html": None,
     "08-microapps/pinveil/index.html": None, "08-microapps/pinveil/404.html": "/", "08-microapps/pinveil/privacy.html": None, "08-microapps/pinveil/phone.html": None,
     "08-microapps/pinveil/dashboard/index.html": None, "08-microapps/pinveil/status/index.html": None,
     **{f"08-microapps/pinveil/docs/{n}.html": None for n in ("index", "concepts", "api", "security", "accessibility", "ai", "changelog")},

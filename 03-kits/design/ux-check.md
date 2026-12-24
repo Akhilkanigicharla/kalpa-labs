@@ -159,3 +159,30 @@ Other rows: not relevant to this change (no new table, search, tier or page). Mi
 | 12 | Mobile layout | Done in code (48 px stars and fields, 52 px button); 390 px tap sweep runs in CI (not run in the build session: no browser). |
 | other rows | as above for the shop pages | unchanged |
 
+
+# UX check: study app (`03-kits/study-app`) · 23 Dec 2026 (draft PR, not live)
+
+Against `00-hq/design/UX-PATTERNS.md`. One offline PWA for every exam. Tests: `node --test 03-kits/study-app/tests/*.test.js` (54) and `python3 -m pytest -q 03-kits/study-app/tests` (phone flows + 390 px tap sweep light + dark on every screen, the reset dialog and 404; run in CI, `.github/workflows/study-app.yml`).
+
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Optimistic UI | Done: a grade shows its toast and next date at once; the write to IndexedDB happens in the same tap. |
+| 2 | Skeleton loaders | Done: grey cards in `index.html` until the plan loads; reduced motion stops the shimmer. |
+| 3 | Command palette | Not relevant: phone-first, 4 tabs. |
+| 4 | Persistent navigation | Done: same bottom bar on every screen (Today, Syllabus, Progress, Settings), 64 px, safe-area padding; study and review screens keep "Back to today". |
+| 5 | Loading and empty states | Done: "Nothing due today", "No new topics today", "Study and test a few topics first", filter with no rows says so. |
+| 6 | Autosave | Done: every tap (grade, settings, repair, today's list) saves to IndexedDB at once; no Save buttons. |
+| 7 | Debouncing | Not relevant: no search or server calls. |
+| 8 | Throttling | Done: a grade button disables itself on the first tap (no double review); MCQ options take one answer. |
+| 9 | Smart form validation | Done: exam date checked on Next/change (after today, within 3 years), inline message with `aria-invalid`; papers step needs one paper. |
+| 10 | Bulk actions | Not relevant: one topic at a time is the method. |
+| 11 | Reusable data table | Not relevant: lists are cards on a phone. |
+| 12 | Advanced filtering | Done: Syllabus filters All / Not started / Started / Due. |
+| 13 | Keyboard shortcuts | Not relevant: phone-first; skip link + real buttons, so Tab/Enter work (test). |
+| 14 | Tier-based UI indicators | Done as a placeholder: Settings > Pro says "not on sale yet, everything is free"; nothing is locked. |
+| 15 | Onboarding data capture | Done: language, exam, papers (when the exam has alternatives), date (official date filled in with its source), hours + study days, placement; no account. |
+| 16 | Referral and affiliate pages | Not relevant: no affiliate links; the only outside link is the official notice. |
+| 17 | Custom 404 page | Done: `404.html` EN + TE, noindex, "Open my study plan", 44 px (sweep). |
+| 18 | Mobile-optimised layout | Done: 390 px light + dark phone settings (the app stays white), nothing covered, taps ≥ 44 px, no sideways scroll (tests). |
+| 19 | Destructive action protection | Done: Delete everything needs the typed word DELETE in our dialog; a backup import has Undo (tests). |
+| 20 | Graceful error recovery | Done: a screen error shows "Your saved progress is safe" + Try again; blocked storage keeps the app working in memory with a banner (test); offline after first open (test); a bad backup file is refused with a plain reason (test). |

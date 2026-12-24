@@ -701,3 +701,24 @@ tr.fresh td{animation:freshRow 2.4s ease-out 1}
 .billing .row .btn{min-height:44px}
 .billing #billH:focus{outline:none}
 .billing #billH:focus-visible{outline:2px solid var(--focus,currentColor);outline-offset:4px}
+/* landing sandbox: live session timeline + Phone Veil pairing badge */
+.sb-live{border:1px solid var(--line);border-radius:var(--r-m);background:var(--panel);padding:14px 16px;margin:16px 0}
+.sb-live-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sb-live-head h3{margin:0;font-size:1rem}
+.timeline{list-style:none;margin:10px 0 0;padding:0;max-height:260px;overflow:auto;font-size:.92rem}
+.timeline li{display:grid;grid-template-columns:4.2em 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.timeline li:first-child{border-top:0}
+.timeline li.tl-empty{display:block;color:var(--muted)}
+.timeline time{font-family:var(--f-mono,monospace);color:var(--muted)}
+.timeline li.ok span{color:var(--ok)}
+.timeline li.bad span{color:var(--bad)}
+.timeline li.fresh{animation:tlIn .35s ease-out}
+@keyframes tlIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pairbadge{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:.85rem}
+.pairbadge .pdot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.pairbadge[data-pairing=waiting] .pdot{background:var(--warn);animation:pv-blink 1.2s steps(2) infinite}
+.pairbadge[data-pairing=claimed] .pdot{background:var(--warn)}
+.pairbadge[data-pairing=confirmed] .pdot{background:var(--ok)}
+.pairbadge[data-pairing=expired] .pdot,.pairbadge[data-pairing=rejected] .pdot{background:var(--bad)}
+@keyframes pv-blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.timeline li.fresh,.pairbadge .pdot{animation:none}}

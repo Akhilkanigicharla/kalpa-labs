@@ -6,7 +6,7 @@
    this tab's memory. All API calls go through src/api.js. */
 (function (g) {
   "use strict";
-  var d = g.document, A = g.PVApi;
+  var d = g.document, A = g.PVApi, S = g.PVSite, h = S.h;
   var $ = function (id) { return d.getElementById(id); };
   if (!$("sandbox")) return;
 
@@ -96,6 +96,43 @@
   });
   $("sbRetryRest").addEventListener("click", function () { resting(false); say(""); });
 
+  // ---------- live session timeline + Phone Veil pairing badge ----------
+  // Every step the pad and "your server" take, as it happens. Only positions and states: never a digit or the layout.
+  var tl = (function () {
+    var list = $("sbTimeline"), badge = $("sbPair"), t0 = 0;
+    var PAIR = { waiting: "Phone: waiting for a scan", claimed: "Phone: scanned, compare the code", confirmed: "Phone: paired", expired: "Phone: code expired", rejected: "Phone: pairing refused" };
+    function add(text, tone) {
+      var e = $("sbTlEmpty"); if (e) e.remove();
+      var secs = t0 ? ((Date.now() - t0) / 1000).toFixed(1) : "0.0";
+      var li = h("li", { class: "fresh" + (tone ? " " + tone : "") }, h("time", null, "+" + secs + " s"), h("span", null, text));
+      list.appendChild(li);
+      if (list.children.length > 40) list.removeChild(list.firstChild);
+      list.scrollTop = list.scrollHeight;
+    }
+    return {
+      start: function (ses, mode) {
+        S.clear(list); t0 = Date.now();
+        add("Your server made session …" + String(ses.session).slice(-6) + " (POST /sessions, " + { shuffle: "Shuffle", shift: "Earphones", veil: "Phone Veil" }[mode] + "). It closes in 3 minutes.");
+        badge.classList.toggle("hidden", mode !== "veil");
+        if (mode === "veil") this.pair("waiting");
+      },
+      pair: function (p) { if (!p || !PAIR[p]) return; badge.dataset.pairing = p; $("sbPairText").textContent = PAIR[p]; },
+      add: add
+    };
+  })();
+  function onPadState(x) {
+    if (x.mode === "veil" && x.pairing) tl.pair(x.pairing);
+    var n = (x.count || 0) + 1;
+    if (x.phase === "pairing" && x.pairing === "waiting") tl.add("Pairing code shown. Waiting for a phone to scan it (60 seconds, one use).");
+    else if (x.phase === "pairing" && x.pairing === "claimed") tl.add("A phone scanned the code. Both screens show a 4-digit match code to compare.");
+    else if (x.phase === "ready" && x.mode === "veil" && x.count === 0) tl.add("Codes match. Only the phone shows the layout; this screen's keys are blank.", "ok");
+    else if (x.phase === "ready" && x.mode !== "veil") tl.add("New layout drawn by the server for digit " + n + " of " + x.length + (x.mode === "shift" ? ", with a fresh spoken number." : "."));
+    else if (x.phase === "finished") tl.add("All " + x.length + " taps sent as key positions. The pad never knew the digits.");
+    else if (x.phase === "expired") { tl.add("The session closed before the PIN was finished.", "bad"); }
+    else if (x.phase === "rejected") tl.add("Pairing refused: the codes didn't match, so the session ended.", "bad");
+    else if (x.phase === "error") tl.add("Stopped: " + (x.code === "locked" ? "the PIN is locked." : x.code === "network" ? "couldn't reach the server." : "something went wrong."), "bad");
+  }
+
   // ---------- step 2-3: a keypad session ----------
   function speak(n) {
     if (!g.speechSynthesis || !g.SpeechSynthesisUtterance) return;
@@ -114,12 +151,13 @@
     return A.demo.session(st.key, st.mode).then(function (ses) {
       stepTo(3);
       st.length = ses.length || st.length;
+      tl.start(ses, st.mode);
       var left = Math.max(30, Math.round((Date.parse(ses.expires_at) - Date.now()) / 1000)) || 180;
       st.pad = A.mount(device, {
         session: ses.session, token: ses.token, mode: ses.mode, length: ses.length, pairUrl: ses.pair_url, expiresIn: left,
-        onTap: function (slot, i) { cam.tap(slot, i); },
+        onTap: function (slot, i) { cam.tap(slot, i); tl.add("Tap " + i + ": key position " + cam.where(slot) + " sent. No digit leaves the page."); },
         onSpeak: speak,
-        onState: function (x) { if (x.phase === "ready" && st.mode === "shift" && typeof x.k === "number") speak(x.k); },
+        onState: function (x) { if (x.phase === "ready" && st.mode === "shift" && typeof x.k === "number") speak(x.k); onPadState(x); },
         onRestart: function () { openPad(); },
         onDone: function (r) { verify(r.session); },
         onError: function (e) { if (e.code === "expired" || e.code === "network") say(e.message, "warn"); }
@@ -149,6 +187,7 @@
       $("sbVerdictNote").textContent = R[2] + extra;
       $("sbJson").textContent = JSON.stringify(r, null, 2);
       $("sbAnswer").classList.remove("hidden");
+      tl.add("Your server asked POST /verify: " + r.result + (r.result === "no_match" ? ", " + r.attempts_left + " tries left." : "."), R[1]);
       say(R[0] + ".", R[1]);
     }).catch(apiTrouble);
   }
@@ -186,6 +225,7 @@
     }
     return {
       tap: function (slot) { taps.push(slot); render(); },
+      where: where,
       reset: function () { taps = []; render(); }
     };
   })();

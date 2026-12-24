@@ -3,7 +3,7 @@
 "use strict";
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { load, until, tick, createFake } = require("./helpers.js");
+const { load, until, tick, createFake, padReady, tapDigit } = require("./helpers.js");
 
 function signedInWithProject(opts = {}) {
   const fake = createFake(Object.assign({ signedIn: true }, opts));
@@ -131,5 +131,45 @@ test("billing: checkout switched off or a payment used elsewhere says so plainly
   t.$("billActivate").click();
   await until(() => /already upgraded another/.test(t.$("billMsg").textContent), "used elsewhere");
   assert.match(t.$("billState").textContent, /Free plan/);
+  t.close();
+});
+
+test("sandbox timeline: Shuffle logs the session, a fresh layout per digit, each tap as a position, and the verdict; no digits", async () => {
+  const t = load("index.html");
+  assert.match(t.$("sbTimeline").textContent, /Nothing yet/);
+  t.$("sbPin").value = "4071";
+  t.$("sbForm").dispatchEvent(new t.w.Event("submit", { cancelable: true }));
+  await padReady(t.d, 0);
+  for (const dgt of "4071") await tapDigit(t, dgt);
+  await until(() => /POST \/verify: match/.test(t.$("sbTimeline").textContent), "verdict in the timeline");
+  const lines = [...t.$("sbTimeline").querySelectorAll("li")].map((li) => li.textContent);
+  assert.match(lines[0], /^\+0\.\d s.*made session …/);
+  assert.equal(lines.filter((l) => /New layout drawn by the server for digit/.test(l)).length, 4);
+  assert.equal(lines.filter((l) => /key position row \d, col \d sent/.test(l)).length, 4);
+  assert.ok(lines.some((l) => /All 4 taps sent as key positions/.test(l)));
+  assert.ok(!lines.join(" ").match(/\b4071\b/), "the PIN never appears");
+  assert.ok(t.$("sbPair").classList.contains("hidden"), "no pairing badge outside Phone Veil");
+  assert.equal(t.$("sbTimeline").getAttribute("aria-live"), "polite");
+  t.close();
+});
+
+test("sandbox timeline: Phone Veil pairing badge goes waiting -> scanned -> paired live, with matching timeline lines", async () => {
+  const t = load("index.html");
+  t.d.querySelector('#sbModes [data-mode="veil"]').click();
+  t.$("sbPin").value = "3906";
+  t.$("sbForm").dispatchEvent(new t.w.Event("submit", { cancelable: true }));
+  await until(() => t.d.querySelector("#device .qr svg"), "QR code");
+  assert.ok(!t.$("sbPair").classList.contains("hidden"));
+  assert.equal(t.$("sbPair").dataset.pairing, "waiting");
+  assert.match(t.$("sbTimeline").textContent, /Waiting for a phone to scan/);
+  const ses = [...t.fake.state.sessions.values()].pop();
+  t.fake.handle("POST", "/pinveil/api/v1/pair", {}, JSON.stringify({ s: ses.id, p: ses.pair.p }));
+  await until(() => t.$("sbPair").dataset.pairing === "claimed", "badge: scanned", 6000);
+  assert.match(t.$("sbPairText").textContent, /scanned/);
+  [...t.d.querySelectorAll("#device button")].find((b) => b.textContent === "Codes match").click();
+  await until(() => t.$("sbPair").dataset.pairing === "confirmed", "badge: paired");
+  assert.match(t.$("sbTimeline").textContent, /Codes match\. Only the phone shows the layout/);
+  for (const dgt of "3906") await tapDigit(t, dgt);
+  await until(() => /POST \/verify: match/.test(t.$("sbTimeline").textContent), "verdict");
   t.close();
 });

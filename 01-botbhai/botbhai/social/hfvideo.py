@@ -10,6 +10,7 @@ project folder carries its own fonts, so the same data gives the same frames on 
     python3 -m social.hfvideo build  --template offer --data social/video-samples/offer-salon.json --out out/offer
     python3 -m social.hfvideo render --project out/offer --out out/offer.mp4      # needs Node 22 + FFmpeg
     python3 -m social.hfvideo check  --video out/offer.mp4                         # frames checked
+    python3 -m social.hfvideo sheet  --video out/offer.mp4 --out out/offer.png     # 24 stills on one picture
 """
 from __future__ import annotations
 
@@ -192,6 +193,20 @@ def check(video: pathlib.Path) -> list[str]:
     return problems
 
 
+def sheet(video: pathlib.Path, out: pathlib.Path, cols: int = 8, rows: int = 3) -> pathlib.Path:
+    """Stills at even steps on one picture, so a video can be judged from a phone without downloading it."""
+    from PIL import Image  # noqa: PLC0415
+    w, h, gap, n = 270, 480, 12, cols * rows
+    length = probe(video)["duration"]
+    page = Image.new("RGB", (cols * (w + gap) + gap, rows * (h + gap) + gap), "#8A8F86")
+    for i in range(n):
+        still = frame(video, min(length * i / (n - 1), length - .1)).resize((w, h))
+        page.paste(still, (gap + i % cols * (w + gap), gap + i // cols * (h + gap)))
+    out.parent.mkdir(parents=True, exist_ok=True)
+    page.save(out)
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -199,6 +214,7 @@ def main(argv=None) -> int:
     b.add_argument("--out", required=True)
     r = sub.add_parser("render"); r.add_argument("--project", required=True); r.add_argument("--out", required=True)
     c = sub.add_parser("check"); c.add_argument("--video", required=True)
+    h = sub.add_parser("sheet"); h.add_argument("--video", required=True); h.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     try:
         if a.cmd == "build":
@@ -207,6 +223,8 @@ def main(argv=None) -> int:
         elif a.cmd == "render":
             render(pathlib.Path(a.project), pathlib.Path(a.out))
             print(a.out)
+        elif a.cmd == "sheet":
+            print(sheet(pathlib.Path(a.video), pathlib.Path(a.out)))
         else:
             problems = check(pathlib.Path(a.video))
             print("\n".join(problems) or f"OK {a.video}")

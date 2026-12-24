@@ -216,6 +216,7 @@ function createFake(opts = {}) {
     if (parts[2] === "block") { log(b.blocked ? "blocked" : "unblocked", { owner: who.id, reason: b.reason }); who.blocked = !!b.blocked; who.blocked_reason = b.blocked ? b.reason : null; return out(200, who); }
     if (parts[2] === "plan") { log("plan_set", { owner: who.id, plan: b.plan }); who.plan = b.plan; who.plan_until = b.until; return out(200, who); }
     if (parts[2] === "recovery") { log("signin_help", { owner: who.id }); return out(200, { link: "https://pinveil.test/pinveil/dashboard/#recover=pvr_" + "x".repeat(32), expires_at: iso(Date.now() + 18e5), note: "Send this link to the customer yourself." }); }
+    if (r.startsWith("backup")) { log("backup", {}); return out(200, { at: iso(Date.now()), format: "pinveil-backup-1", total: 2, items: { "owner/own_aaaaaaaaaaaaaaaa": { id: "own_aaaaaaaaaaaaaaaa" }, "proj/prj_x": { id: "prj_x" } }, next: null }); }
     if (r.startsWith("errors")) return out(200, { data: st.adminErrors || [{ at: iso(Date.now()), route: "dash/projects/:id/usage", message: "blob read failed", owner: "own_aaaaaaaaaaaaaaaa" }], next: null });
     if (r.startsWith("log")) return out(200, { data: st.adminLog, next: null });
     if (r === "switches" && method === "GET") return out(200, st.switches);

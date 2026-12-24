@@ -20,7 +20,7 @@ Demo data only; no customer data.
 
 ## 4b. PinVeil (served by the company site under `/pinveil/`, API `/pinveil/api/v1`; not live yet)
 - **Stop one feature at once, no deploy:** PinVeil admin page (`/pinveil/admin/`, admin token) → Feature switches → pause PIN sessions, the sandbox, new sign-ups or webhook delivery. Customers see a plain "paused for now" line; webhooks wait in the queue.
-- **Stop everything:** remove `PINVEIL_SECRET` from the site's environment (Akhil): every route but `/health` answers 503 and pads say server checking is off. Business data stays in Netlify Blobs (`pinveil` store).
+- **Stop everything:** remove `PINVEIL_SECRET` from the site's environment (Akhil): every route but `/health` answers 503 and pads say server checking is off. Business data stays in Netlify Blobs (`pinveil-v2` store; admin page "Download backup", restore with `08-microapps/pinveil/dev/restore-backup.mjs`).
 - **Code:** roll the company site back as in section 1, or `git revert <bad commit>`; run the PinVeil job in `quality.yml` before redeploying.
 
 ## 4. Bots and background services

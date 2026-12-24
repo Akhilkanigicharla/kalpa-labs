@@ -11,11 +11,13 @@
 //   GET  admin/errors                         recent server errors and which customer hit them (14 days)
 //   GET  admin/switches  PUT admin/switches {sessions, demo, signups, webhooks}   feature off switches, no deploy needed
 //   GET  admin/log                            every admin action
+//   GET  admin/backup?after=                  a restorable copy of accounts, projects, keys and PIN records (ENG 13)
 import { cas, eq, fail, hmac, iso, json, readBody, sha, tok, sharedLimited } from "./common.mjs";
 import { PLANS, planId, monthUsage } from "./usage.mjs";
 import { gcKey } from "./webhooks.mjs";
 
 export const SWITCHES = ["sessions", "demo", "signups", "webhooks"];
+export const BACKUP = ["owner/", "proj/", "key/", "orig/", "cred/", "acct/", "cfg/", "bill/"];
 export const PAUSED = {
   sessions: "PIN entry is paused for a few minutes. Please try again shortly, or use another way to sign in.",
   demo: "The sandbox is paused for a few minutes. The rest of the page works.",
@@ -133,6 +135,21 @@ export async function admin(ctx, req, route) {
     await store.setJSON(gcKey(exp, key), {});
     return json(200, { link: u.origin + "/pinveil/dashboard/#recover=" + t, expires_at: iso(exp),
       note: "Send this link to the customer yourself. It works once, for 30 minutes, and lets them add a new passkey to this account." });
+  }
+  if (R === "GET backup") {
+    // ENG 13: a full copy of what's needed to rebuild every account (owners, projects, key and origin indexes, passkey
+    // index, end-user PIN records, switches, payment markers). PIN records are salted hashes peppered with a key derived
+    // from PINVEIL_SECRET, so a backup alone can't check or reveal a PIN. Events, deliveries and usage are left out
+    // (they rebuild themselves). 500 records a page; restore with 08-microapps/pinveil/dev/restore-backup.mjs.
+    const after = String(u.searchParams.get("after") || "");
+    if (!after) await adminLog(ctx, "backup");
+    const keys = [];
+    for (const prefix of BACKUP) { const { blobs } = await store.list({ prefix }); for (const b of blobs) keys.push(b.key); }
+    keys.sort();
+    const page = keys.filter((k) => !after || k > after).slice(0, 500);
+    const items = {};
+    for (const k of page) items[k] = await store.get(k, { type: "json" });
+    return json(200, { at: iso(now), format: "pinveil-backup-1", total: keys.length, items, next: page.length === 500 && keys.length > keys.indexOf(page[499]) + 1 ? page[499] : null });
   }
   if (R === "GET errors") return json(200, await newest(store, "err/", limitOf(u), u.searchParams.get("after")));
   if (R === "GET log") return json(200, await newest(store, "adm/", limitOf(u), u.searchParams.get("after")));

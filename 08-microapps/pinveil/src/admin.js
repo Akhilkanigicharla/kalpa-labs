@@ -157,6 +157,24 @@
       .catch(function () { S.toast("Couldn't copy. Select the link and copy it by hand."); });
   });
 
+  // ---------- backup (ENG 13): all pages, saved as one JSON file ----------
+  $("bkBtn").addEventListener("click", function () {
+    var btn = $("bkBtn"), all = { format: "pinveil-backup-1", at: null, items: {} };
+    busy(btn, true, "Collecting…"); msg("bkMsg", "");
+    (function page(after) {
+      return AD.backup(token, after).then(function (r) {
+        all.at = all.at || r.at; Object.assign(all.items, r.items);
+        msg("bkMsg", Object.keys(all.items).length + " of " + r.total + " records…");
+        return r.next ? page(r.next) : null;
+      });
+    })(null).then(function () {
+      var blob = new g.Blob([JSON.stringify(all)], { type: "application/json" }), url = g.URL.createObjectURL(blob);
+      var a = h("a", { href: url, download: "pinveil-backup-" + all.at.slice(0, 10) + ".json", class: "sr" }, "download");
+      d.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { g.URL.revokeObjectURL(url); }, 4000);
+      msg("bkMsg", "Saved " + Object.keys(all.items).length + " records. Keep the file private.", "ok"); loadLog();
+    }).catch(function (e) { trouble(e, $("bkMsg")); }).then(function () { busy(btn, false); });
+  });
+
   // ---------- errors + log ----------
   function list(box, rows, empty, line) {
     S.clear(box);

@@ -72,6 +72,11 @@ test("admin: customers, search, read-only view, pause with reason, plan by hand,
   sw()[0].click();
   await until(() => fake.state.switches.sessions === true, "sessions back on without a confirm");
   await until(() => /switches/.test(t.$("logList").textContent), "log shows switches");
+  // backup: collected and offered as a download
+  t.w.URL.createObjectURL = () => "blob:pinveil-test"; t.w.URL.revokeObjectURL = () => {};
+  t.$("bkBtn").click();
+  await until(() => /Saved 2 records/.test(t.$("bkMsg").textContent), "backup saved");
+  assert.equal(fake.state.adminLog[0].action, "backup");
   assert.equal(t.d.querySelector("script:not([src]):not([type])"), null, "no inline scripts");
   t.close();
 });

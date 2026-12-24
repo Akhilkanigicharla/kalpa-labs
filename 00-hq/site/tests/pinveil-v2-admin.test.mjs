@@ -146,3 +146,35 @@ test("delete account (ENG 118): the name must be typed; keys, passkeys, projects
   assert.equal((await dash(env, j, "GET", "me")).status, 401, "signed out");
   assert.ok(id);
 });
+
+test("admin backup (ENG 13): pages through accounts, projects, keys and PIN records, never events; restoring it brings an account back", async () => {
+  const env = withAdmin();
+  const s = await seedProject(env, { mode: "test" });
+  await call(env, "POST", "accounts", { body: { user: "cust_1", pin: "4821" }, headers: s.auth });
+  const b = await adm(env, "GET", "backup");
+  assert.equal(b.status, 200); assert.equal(b.data.format, "pinveil-backup-1");
+  const keys = Object.keys(b.data.items);
+  for (const want of ["owner/" + s.oid, "proj/" + s.pid]) assert.ok(keys.includes(want), want);
+  assert.ok(keys.some((k) => k.startsWith("acct/")) && keys.some((k) => k.startsWith("key/")));
+  assert.ok(!keys.some((k) => /^(evt|dlv|ses|dses|chal|use)\//.test(k)));
+  assert.ok(!JSON.stringify(b.data).includes('"4821"'), "no PIN in clear");
+  assert.equal((await adm(env, "GET", "log")).data.data[0].action, "backup");
+  // restore into an empty store: the business key and the PIN work again
+  const fresh = withAdmin();
+  for (const [k, v] of Object.entries(b.data.items)) await fresh.store.setJSON(k, v);
+  assert.equal((await call(fresh, "POST", "sessions", { body: { user: "cust_1", mode: "shuffle" }, headers: s.auth })).status, 200);
+});
+
+test("restore script: dry run counts, --write restores without overwriting newer records", async () => {
+  const { restore } = await import("../../../08-microapps/pinveil/dev/restore-backup.mjs");
+  const env = withAdmin();
+  const s = await seedProject(env, { mode: "test" });
+  const b = (await adm(env, "GET", "backup")).data;
+  const fresh = withAdmin();
+  assert.equal((await restore(fresh.store, b)).written, 0, "dry run writes nothing");
+  await fresh.store.setJSON("owner/" + s.oid, { id: s.oid, name: "Newer name" });
+  const r = await restore(fresh.store, b, { write: true });
+  assert.ok(r.written > 0); assert.equal(r.kept, 1);
+  assert.equal((await fresh.store.get("owner/" + s.oid, { type: "json" })).name, "Newer name");
+  await assert.rejects(() => restore(fresh.store, { format: "x" }), /Not a PinVeil backup/);
+});

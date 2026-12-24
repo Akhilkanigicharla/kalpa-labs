@@ -83,6 +83,13 @@
       <p class="msg" id="detMsg" role="status" aria-live="polite"></p>
     </section>
 
+    <section class="card" aria-labelledby="bkH">
+      <h2 id="bkH">Backup</h2>
+      <p class="muted small">A copy of every account, project, key index and PIN record (PINs only as peppered hashes). Keep it somewhere private; restore steps are in <code>dev/restore-backup.mjs</code>. Taking one is logged.</p>
+      <button type="button" class="btn small quiet" id="bkBtn">Download backup</button>
+      <p class="msg" id="bkMsg" role="status" aria-live="polite"></p>
+    </section>
+
     <section class="card" aria-labelledby="errH">
       <h2 id="errH">Errors (14 days)</h2>
       <ul class="plain list" id="errList"></ul>

@@ -165,6 +165,7 @@
       recovery: function (k, id) { return post("/admin/owners/" + enc(id) + "/recovery", {}, { key: k }); },
       errors: function (k) { return request("GET", "/admin/errors?limit=50", { key: k, retry: false }); },
       log: function (k) { return request("GET", "/admin/log?limit=50", { key: k, retry: false }); },
+      backup: function (k, after) { return request("GET", "/admin/backup?" + q({ after: after }), { key: k, retry: false, timeout: 30000 }); },
       switches: function (k) { return request("GET", "/admin/switches", { key: k, retry: false }); },
       setSwitches: function (k, v) { return request("PUT", "/admin/switches", { key: k, body: v }); }
     },

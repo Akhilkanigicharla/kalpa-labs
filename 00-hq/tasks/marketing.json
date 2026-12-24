@@ -6867,7 +6867,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
   ],
-  "updated": "2026-12-24T22:01:49Z",
+  "updated": "2026-12-24T22:41:00Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -7008,7 +7008,7 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ],
-  "updated": "2026-12-24T22:01:04Z",
+  "updated": "2026-12-24T22:40:15Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [
@@ -7027,5 +7027,16 @@
   "owner": "Vidhi",
   "title": "Stopped after 4 legal reviews: needs a human (M-tips-b3-2026w51b)",
   "created": "2026-12-24T00:00:00Z"
+ },
+ {
+  "id": "W-map-story-faq",
+  "world": "marketing",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Map Story FAQ draft: five questions a buyer asks, answered only from the Map Story page",
+  "details": "draft five questions and answers using only 00-hq/site/map-story/index.html",
+  "status": "todo",
+  "read": [],
+  "created": "2026-12-24T22:37:57+00:00"
  }
 ]

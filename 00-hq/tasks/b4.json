@@ -842,8 +842,8 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-24T03:52:45Z",
-  "last_error": "vigil unavailable",
+  "updated": "2026-12-24T04:15:51Z",
+  "last_error": "no model answered",
   "judge_misses": 0
  }
 ]

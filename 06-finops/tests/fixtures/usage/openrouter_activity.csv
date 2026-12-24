@@ -1,0 +1,4 @@
+generation_id,created_at,total_cost,model_permaslug,provider_name,app_name,tokens_prompt,tokens_completion,tokens_reasoning,tokens_cached,user
+gen-1,2026-10-12 10:00:00,0.0042,openai/gpt-4o-2024-11-20,OpenAI,support-bot,1200,120,0,0,cust_a
+gen-2,2026-10-12 10:05:00,0.00009,google/gemini-2.5-flash,Google AI Studio,summariser,250,40,0,0,cust_b
+gen-3,2026-10-13 11:00:00,0.0,meta-llama/llama-3.3-70b-instruct:free,Together,support-bot,800,200,0,0,

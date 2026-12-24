@@ -30,9 +30,10 @@ FORMS = {
     ("04-extensions/site/uninstall.html", "bye"): {"test": "04-extensions/src/tests/e2e/bye.e2e.mjs", "reader": "PostHog feedback inbox", "button": "same page as above"},
     ("04-extensions/src/entrypoints/feedback/index.html", "form"): {"test": "04-extensions/src/tests/feedback.test.ts", "reader": "PostHog feedback inbox"},
     ("00-hq/site/netlify/functions/_apps/stand.mjs", "f"): {"test": "00-hq/site/tests/app-stand.test.mjs", "reader": "Razorpay order + Telegram line", "phone": "the courier needs it", "fields": "a parcel needs a name, address, PIN code, number and email"},
-    ("06-finops/design/landing.html", "xray-form"): {"test": "06-finops/tests/test_intake_form.py", "reader": "X-ray intake store"},
     ("01-botbhai/botbhai/web/onboard.html", "form"): {"test": "01-botbhai/botbhai/tools/test_onboard_ui.py", "reader": "BotBhai onboarding queue", "phone": "owner alerts go to it", "fields": "3 steps after the owner has said yes: the bot is built from these answers"},
 }
+# 06-finops/design/landing.html had the X-ray upload form (xray-form); the Ledger Peaks rebuild (23 Dec 2026) runs the X-ray in
+# the buyer's own browser at /ledger-peaks/ and uploads nothing, so the form and its intake API are gone. The page is still scanned.
 # Forms where nothing is sent to Kalpa: sign-in boxes, chat boxes, calculators, tools that run in the browser.
 NOT_LEADS = {"ask", "compose", "signin-form", "standForm", "sbForm", "signupForm", "emptyForm", "originForm", "newForm", "star-form", "days-form", "who"}
 PAGES = ["00-hq/site/**/*.html", "00-hq/site/netlify/functions/**/*.mjs", "01-botbhai/botbhai/web/onboard.html", "04-extensions/site/*.html",

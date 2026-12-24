@@ -44,6 +44,14 @@
   [headers.values]
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
 
+# Ledger Peaks under /ledger-peaks/ (b6 rebuild, 24 Dec 2026). The X-ray reads the buyer's usage files in a module Web Worker
+# on their device, so the page gets a second, stricter CSP on top of /*: no inline script or style (its pages carry none),
+# the worker only from this site, and network only to this site (the price table and the paid-pack check). Both policies apply.
+[[headers]]
+  for = "/ledger-peaks/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; frame-src 'none'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+
 [[headers]]
   for = "/pinveil/dashboard/*"
   [headers.values]

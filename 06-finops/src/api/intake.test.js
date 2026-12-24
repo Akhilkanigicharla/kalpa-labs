@@ -69,6 +69,7 @@ test('bad export comes back as a file error, nothing stored', async () => {
 test('honeypot, wrong method, wrong type, oversized body', async () => {
   const s = memStore(), o = { now: NOW, limiter: makeLimiter() };
   assert.equal((await handleIntake(req(form({ website: 'spam.biz' })), s, o)).status, 400);
+  assert.equal((await handleIntake(req(form({ leave_empty: 'spam.biz' })), s, o)).status, 400);
   assert.equal((await handleIntake(new Request('https://x.test/', { method: 'GET' }), s, o)).status, 405);
   assert.equal((await handleIntake(req('{}', { headers: { 'content-type': 'application/json' } }), s, o)).status, 415);
   assert.equal((await handleIntake(req(form(), { headers: { 'content-length': String(MAX_BYTES * 2) } }), s, o)).status, 413);

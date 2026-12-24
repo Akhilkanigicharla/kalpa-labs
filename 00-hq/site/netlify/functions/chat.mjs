@@ -146,6 +146,23 @@ async function complete(messages, fetchImpl, env, until = Infinity) {
   return null;
 }
 
+// Rule checks on a finished reply: wrong language or script, a list (plain text only), or "saved" when nothing was saved
+const FALSE_SAVE = /[^.!?]*\b(I'?ve|I have|we'?ve|we have|your details (are|were|have been))\b[^.!?]*\bsaved\b[^.!?]*[.!?]?/gi;
+export function offRules(text, lang, saved) {
+  const t = String(text || "");
+  if (!saved && FALSE_SAVE.test(t)) { FALSE_SAVE.lastIndex = 0; return "save"; }
+  FALSE_SAVE.lastIndex = 0;
+  if ((lang === "te-latn" || lang === "hi-latn") && detectLang(t) !== lang) return "lang";
+  if (lang === "te" && !/[\u0C00-\u0C7F]/.test(t)) return "lang";
+  if (lang === "hi" && !/[\u0900-\u097F]/.test(t)) return "lang";
+  if (/(^|\n|\s)[•▪◦]\s|^\s*[-*]\s|^\s*\d+\.\s/m.test(t)) return "list";
+  return "";
+}
+const FIX = { save: "You have NOT saved any details: nothing was saved. Rewrite without saying anything was saved; ask for name, phone and a yes first.",
+  lang: "Your last reply was in the wrong language or script. Rewrite it now.", list: "Rewrite as 1-4 short plain sentences: no bullets, no lists." };
+// last resort when the rewrite also breaks a rule: list marks become plain sentences, a false "saved" sentence is dropped
+export const tidy = (s, saved) => String(s || "").replace(saved ? /$^/ : FALSE_SAVE, "")
+  .replace(/\s*(?:^|\n|\s)[•▪◦]\s+/g, ". ").replace(/^\s*[-*]\s+/gm, "").replace(/:\s*\.\s/g, ": ").replace(/\.\s*\./g, ".").replace(/^[.\s]+/, "").trim();
 const clean = (s) => String(s || "").replace(/<think>[\s\S]*?<\/think>/g, "").replace(/\*\*(.+?)\*\*/g, "$1").replace(/^#+\s*/gm, "").trim();
 
 // deadlineMs: time for the model calls before we say "busy" (A303: keep p95 under 5 s). After a callback is saved the
@@ -157,11 +174,19 @@ export async function reply({ chatInput, history }, { fetchImpl = fetch, env = p
   const lang = detectLang(chatInput);
   if ([...hist.filter((h) => h.role === "user").map((h) => h.content), String(chatInput)].some((m) => Minor.isMinor(m))) return Minor.reply(lang);
   const messages = [{ role: "system", content: SYSTEM }, ...hist, { role: "system", content: HINT[lang] }, { role: "user", content: String(chatInput).slice(0, MAX_IN) }];
-  let until = Date.now() + deadlineMs, saved = false;
-  for (let step = 0; step < 3; step++) {
+  let until = Date.now() + deadlineMs, saved = false, fixed = false;
+  for (let step = 0; step < 4; step++) {
     const msg = await complete(messages, fetchImpl, env, until);
     if (!msg) return saved ? SAVED_TEXT[lang] : (Date.now() >= until ? BUSY : null);
-    if (!msg.tool_calls?.length) return clean(msg.content) || (saved ? SAVED_TEXT[lang] : null);
+    if (!msg.tool_calls?.length) {
+      const out = clean(msg.content), bad = offRules(out, lang, saved);
+      // 24 Dec 2026 (Akhil: the chat answered Tenglish in English with bullet lists and said "I've saved your details" with
+      // nothing saved): one rewrite with the rule spelled out, then a plain-text fallback, never a false "saved"
+      if (bad && !fixed && until - Date.now() > 1500) {
+        fixed = true; messages.push({ role: "assistant", content: out }, { role: "system", content: `${FIX[bad]} ${HINT[lang]}` }); continue;
+      }
+      return tidy(out, saved) || (saved ? SAVED_TEXT[lang] : null);
+    }
     messages.push({ role: "assistant", content: msg.content || "", tool_calls: msg.tool_calls });
     for (const tc of msg.tool_calls) {
       let args = {}; try { args = JSON.parse(tc.function?.arguments || "{}"); } catch {}

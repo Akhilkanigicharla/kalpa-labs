@@ -37,8 +37,9 @@ test("dashboard deliveries: attempts, results and next retry show; 'Send again' 
   const fake = signedInWithProject({ deliveries: [
     { id: "dlv_00000000aAAAAAAAAAAAA", event: ev(1).id, type: "pin.verified", attempt: 2, ok: false, status: 503, at: "2026-12-23T10:02:00.000Z", ms: 120, next_retry_at: "2026-12-23T11:02:00.000Z", gave_up: false, how: "auto" },
     { id: "dlv_00000000bBBBBBBBBBBBB", event: ev(1).id, type: "pin.verified", attempt: 1, ok: false, status: 410, at: "2026-12-23T10:01:00.000Z", ms: 80, next_retry_at: null, gave_up: true, how: "auto" }] });
-  fake.handle("PUT", "/pinveil/api/v1/dash/projects/" + fake.state.projects[0].id + "/webhook", { "x-pinveil-csrf": "1" }, JSON.stringify({ mode: "live", url: "https://hooks.example.com/pv" }));
-  fake.state.plan = "starter";
+  fake.state.plan = "starter";   // live webhooks need a paid plan (402 on Free)
+  const put = fake.handle("PUT", "/pinveil/api/v1/dash/projects/" + fake.state.projects[0].id + "/webhook", { "x-pinveil-csrf": "1" }, JSON.stringify({ mode: "live", url: "https://hooks.example.com/pv" }));
+  assert.ok(!put || !put.status || put.status < 300, "webhook saved");
   const t = load("dashboard/index.html", { passkeys: true, fake, hash: "#events", before: (w) => { w.PV_POLL_MS = 40; } });
   await until(() => !t.$("v-events").hidden, "events view");
   t.d.querySelector('#evTab [data-tab="deliveries"]').click();

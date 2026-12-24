@@ -300,7 +300,7 @@ class ConfigTests(unittest.TestCase):
 
     def test_model_routes(self):
         llm = self.cfg["llm"]
-        self.assertEqual(set(llm["routes"]), {"plan", "check", "ask"})
+        self.assertEqual(set(llm["routes"]), {"plan", "check", "ask", "rewrite"})
         for job, ids in llm["routes"].items():
             self.assertTrue(set(ids) <= set(llm["models"]), job)
             self.assertEqual(ids[-1], "local", f"{job} must end on the local model (no quota)")

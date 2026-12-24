@@ -7,6 +7,7 @@
 // - dashboard (mocked API): events and webhook deliveries arrive live without a reload, "Send again" and "Send test event"
 //   answer, rolling a live key needs the project name typed, billing offers point at the shared Kalpa checkout and a paid
 //   unlock starts the plan live;
+// - owner admin: token gate, customers, read-only view (mocked API);
 // - status: live checks and the incident history.
 // Every page also passes check(): no sideways scroll, 44 px controls, no console or CSP errors. Screenshots: test-results/flows-*.
 // Runs in CI (.github/workflows/quality.yml and pinveil.yml); Chromium can't be downloaded in the build sandbox.
@@ -188,6 +189,22 @@ test("flows at 390 px, light + dark: landing sandbox live, docs, dashboard live 
       await bill.page.waitForFunction(() => document.getElementById("planName").textContent === "Pro");
       await shot(bill.page, `dash-billing-pro-${scheme}`);
       await bill.ctx.close();
+
+      // ---------------- owner admin (mocked API) ----------------
+      const af = createFake({ adminToken: "a".repeat(40) });
+      const asrv = await serve(af), abase = `http://127.0.0.1:${asrv.address().port}/`;
+      servers.push(asrv);
+      const ad = await newPage(browser, scheme);
+      await ad.page.goto(abase + "admin/");
+      await check(ad.page, `admin locked ${scheme}`, ad.problems);
+      await ad.page.fill("#tokenIn", "a".repeat(40));
+      await ad.page.locator("#tokenBtn").tap();
+      await ad.page.waitForFunction(() => document.querySelectorAll("#custRows tr:not(.skel-row)").length === 2);
+      await ad.page.getByRole("button", { name: "View" }).first().tap();
+      await ad.page.waitForSelector("#detail:not(.hidden)");
+      await shot(ad.page, `admin-${scheme}`, true);
+      await check(ad.page, `admin ${scheme}`, ad.problems);
+      await ad.ctx.close();
 
       // ---------------- status ----------------
       const st = await newPage(browser, scheme);

@@ -20,7 +20,7 @@ void (async () => {
   const drive = await send<{ ready?: boolean }>({ type: "drive-status" });
   if (drive.ok && drive.ready === false) {   // v2.9 review: no Drive promise anywhere on this page until Drive can be turned on
     $("pro-text").textContent = "Every feature is open for 14 days: up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.";
-    $("drive-copy").hidden = true;
+    $("drive-copy").textContent = "Download a backup file now and then.";
     $("privacy").textContent = "Private by design: your tabs never leave this computer unless you share a link yourself.";
   }
 })();

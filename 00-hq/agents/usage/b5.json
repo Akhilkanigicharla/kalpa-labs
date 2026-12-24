@@ -3,7 +3,7 @@
   "GEMINI_API_KEY|gemini-3.6-flash": 12,
   "GEMINI_API_KEY|gemini-3.8-flash": 2,
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 7,
-  "GEMINI_API_KEY|gemma-4-31b-it": 8,
+  "GEMINI_API_KEY|gemma-4-31b-it": 9,
   "GROQ_API_KEY|openai/gpt-oss-120b": 2,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 3,
   "OPENROUTER_API_KEY|google/gemma-4-31b-it:free": 2,
@@ -14,8 +14,8 @@
  "spent_models": [],
  "tokens": {
   "GEMINI_API_KEY|gemma-4-31b-it": [
-   3568,
-   235,
+   8733,
+   470,
    0
   ],
   "GROQ_API_KEY|openai/gpt-oss-120b": [

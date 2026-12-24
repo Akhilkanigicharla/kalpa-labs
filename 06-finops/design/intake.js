@@ -46,7 +46,8 @@
     send.disabled = true; send.textContent = 'Sending…'; say('Uploading your file…', false);
     const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), 30000);
     try {
-      const r = await fetch(form.dataset.endpoint, { method: 'POST', body: new FormData(form), signal: ctl.signal });
+      const data = new FormData(form); form.elements.leave_empty.value = ''; // an autofill tool can fill the hidden bot trap: the next try goes through
+      const r = await fetch(form.dataset.endpoint, { method: 'POST', body: data, signal: ctl.signal });
       const body = await r.json().catch(() => ({}));
       if (r.status === 202) {
         const to = input('email').value.trim();

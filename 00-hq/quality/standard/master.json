@@ -6400,5 +6400,290 @@
    "kit-factcheck.yml"
   ],
   "id": "M297"
+ },
+ {
+  "title": "Form: Too many fields",
+  "detail": "ask only what the reply or the order needs; at most 5 required fields, or a written reason on the register. Fewer is not always better: in one Unbounce test, cutting 9 fields to 6 lost 14% of sign-ups, so cut the ones nobody needs, not the ",
+  "sources": [
+   "FRM-01"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "form_check"
+  ],
+  "id": "M298"
+ },
+ {
+  "title": "Form: Phone number required",
+  "detail": "optional, unless the reply or the delivery needs it, and then the page says what it is for. Numbers from outside India work too",
+  "sources": [
+   "FRM-02"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "form_check"
+  ],
+  "id": "M299"
+ },
+ {
+  "title": "Form: No thank-you",
+  "detail": "after sending, say their name if we have it, that we have it, and what happens next. Give a time only if we keep it",
+  "sources": [
+   "FRM-03"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual + the form's own test"
+  ],
+  "id": "M300"
+ },
+ {
+  "title": "Form: No instant follow-up",
+  "detail": "Akhil gets a line on Telegram the moment a request lands; the aim is a reply within the hour",
+  "sources": [
+   "FRM-04"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "submission-created.mjs + its test"
+  ],
+  "id": "M301"
+ },
+ {
+  "title": "Form: Spam filter eating real people",
+  "detail": "the hidden bot trap has a name and label no browser fills in by itself (never company, website, url, phone), tells password managers to skip it, and a filled trap says \"press once more\". It never fails in silence or pretends it worked. Once",
+  "sources": [
+   "FRM-05"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "form_check + the form's own test"
+  ],
+  "id": "M302"
+ },
+ {
+  "title": "Form: Captcha nobody can solve",
+  "detail": "no puzzles. Hidden trap, rate limit, minimum fill time, or an invisible check",
+  "sources": [
+   "FRM-06"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "form_check"
+  ],
+  "id": "M303"
+ },
+ {
+  "title": "Form: Tiny fields on mobile",
+  "detail": "text in fields 16 px or more (iPhones zoom in below that), fields and buttons 44 px or more tall",
+  "sources": [
+   "FRM-07"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "test_tap_sweep.py, ui_audit.py"
+  ],
+  "id": "M304"
+ },
+ {
+  "title": "Form: Errors that erase what they typed",
+  "detail": "keep every word on any error, show the message beside the field, move to the first problem; every field has a label",
+  "sources": [
+   "FRM-08"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "form_check + the form's own test"
+  ],
+  "id": "M305"
+ },
+ {
+  "title": "Form: A button that just says Submit",
+  "detail": "the button says what they get or what it does: \"Get a reply on WhatsApp\", \"Save brief and go to payment\"",
+  "sources": [
+   "FRM-09"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "form_check"
+  ],
+  "id": "M306"
+ },
+ {
+  "title": "Form: No reason to fill it in",
+  "detail": "one line above the form says what they get and who answers",
+  "sources": [
+   "FRM-10"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual"
+  ],
+  "id": "M307"
+ },
+ {
+  "title": "Form: An inbox nobody checks",
+  "detail": "every form has a named place its entries land and a person or alert that reads it",
+  "sources": [
+   "FRM-11"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "form_check register"
+  ],
+  "id": "M308"
+ },
+ {
+  "title": "Form: No text back",
+  "detail": "a message to the customer only on the channel they agreed to. No automatic SMS in India: TRAI needs a registered sender and template, so we use WhatsApp or email",
+  "sources": [
+   "FRM-12"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual"
+  ],
+  "id": "M309"
+ },
+ {
+  "title": "Form: Hidden below the fold",
+  "detail": "the first screen has a button that jumps to the form; the form itself can sit lower",
+  "sources": [
+   "FRM-13"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "manual",
+  "how": [
+   "manual"
+  ],
+  "id": "M310"
+ },
+ {
+  "title": "Form: No privacy note",
+  "detail": "a privacy link next to the form, and one line on what the details are used for",
+  "sources": [
+   "FRM-14"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "form_check, launch20.py row 6"
+  ],
+  "id": "M311"
+ },
+ {
+  "title": "Form: Nobody has tested it since launch",
+  "detail": "a test fills the form in like a customer on every change, and one real entry is sent after every deploy",
+  "sources": [
+   "FRM-15"
+  ],
+  "category": "ux",
+  "applies_to": [
+   "web-page",
+   "web-app",
+   "browser-extension",
+   "mobile-app"
+  ],
+  "check": "auto",
+  "how": [
+   "form_check register"
+  ],
+  "id": "M312"
  }
 ]

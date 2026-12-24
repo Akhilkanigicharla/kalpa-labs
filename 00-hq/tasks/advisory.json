@@ -633,7 +633,7 @@
   "playbook": "unit-economics",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-24T01:25:26Z",
+  "updated": "2026-12-24T01:53:30Z",
   "model": "@cf/zai-org/glm-4.7-flash",
   "vmodel": "facts_check",
   "lint_last": [

@@ -1,0 +1,62 @@
+{
+ "title": "Scam-Proof Your Family in the AI Age",
+ "subtitle": "A Plain-English Guide to Voice Clones, Deepfakes, Phishing, PIN Theft and Password Safety, with Checklists and Quizzes",
+ "author": "Kalpa Labs",
+ "formats": [
+  "ebook",
+  "paperback"
+ ],
+ "keywords": [
+  "protect your family from online scams",
+  "ai voice cloning scam protection",
+  "deepfake scam awareness guide",
+  "phishing protection for older adults",
+  "password security for beginners",
+  "pin safety and shoulder surfing",
+  "how to spot online fraud"
+ ],
+ "categories": [
+  "Computers & Technology > Internet & Social Media > Online Safety & Privacy",
+  "Computers & Technology > Security & Encryption",
+  "Self-Help > Personal Transformation (fallback: pick a family or aging category if offered)"
+ ],
+ "description": "A phone rings. It sounds exactly like your grandson, he is in trouble, and he needs money now. Today a scammer can copy a voice from a few seconds of video, fake a face on a video call, and send a text that looks just like your bank.\n\nScam-Proof Your Family in the AI Age is a calm, plain-English guide for anyone who wants to protect themselves and the people they love, especially parents and grandparents. No technical background needed.\n\nYou will learn:\n\n- What official fraud reports from the US, UK, India and Europe show about who loses money and how\n- The four pressure tricks behind almost every scam, and the simple pause that beats them\n- How fake family emergency calls work, and how a family safe word stops them\n- What research says about how well people can spot deepfake voices and faces, and what to do instead\n- Phishing texts and emails, and why you must never share a one-time code\n- Fake police, bank and government callers, and what real officials never ask\n- Passwords and passkeys made simple, using official guidance\n- Protecting your PIN from prying eyes, heat traces and card skimmers\n- A one-page family safety plan, and exactly how to report a scam fast in your country\n\nEvery chapter has real-life style scenarios, a checklist, a summary and a short quiz. Every statistic and piece of official advice carries a source number, and the full list is at the back.\n\nFor education only; it is not legal or financial advice. If you have lost money, contact your bank and the official reporting service in your country straight away.",
+ "prices": {
+  "USD": 4.99,
+  "GBP": 3.99,
+  "EUR": 4.49,
+  "CAD": 6.49,
+  "AUD": 7.49
+ },
+ "paperback_price": {
+  "USD": 12.99,
+  "GBP": 10.99,
+  "EUR": 12.49
+ },
+ "ai_disclosure": {
+  "text": "Yes: AI-generated text (free open models), fact-checked by a second model and by hand against the listed sources",
+  "images": "Yes: the cover was drawn by code an AI wrote (no image model)",
+  "translations": "No"
+ },
+ "cover": {
+  "label": "A plain-English family guide",
+  "top": [
+   10,
+   46,
+   60
+  ],
+  "bottom": [
+   18,
+   98,
+   110
+  ],
+  "accent": [
+   120,
+   230,
+   200
+  ],
+  "motif": "shield",
+  "short_subtitle": "Voice clones, deepfakes, phishing, PIN theft and password safety, made simple"
+ },
+ "back_cover": "A scammer can now copy a loved one's voice from a few seconds of video.\n\nThis calm, plain-English guide shows your whole family how today's scams work and the simple habits that stop them: a family safe word, hanging up and calling back, never sharing one-time codes, strong passwords and passkeys, and keeping your PIN private.\n\nEvery chapter ends with a checklist and a short quiz, and the back of the book lists every official source and how to report a scam fast in the US, UK, India and Europe."
+}

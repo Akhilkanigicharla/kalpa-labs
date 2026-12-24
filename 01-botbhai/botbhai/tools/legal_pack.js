@@ -144,7 +144,7 @@ ${sec("who", "service", "fees", "golive", "stopping", "yourpart", "confidentiali
 <li><b>Go-live promise:</b> if we are not live within ${P.terms.live_in_days} days of your price list and WhatsApp access, we return your setup advance in full.</li>
 <li><b>After go-live</b> the setup fee isn't refundable.</li>
 <li><b>Monthly fee:</b> paid in advance by UPI. Stop with one WhatsApp; the fee stops from the next month. There is no lock-in on monthly plans.</li>
-<li><b>Annual prepay:</b> ${esc(P.terms.annual_prepay)}. The draft doesn't yet say what happens to unused months if you stop early; we agree that in writing before taking an annual payment.</li>
+<li><b>Annual prepay:</b> ${esc(P.terms.annual_prepay)}. Full refund if you ask within 7 days of paying; no refund after that, and BotBhai keeps working until the end of the year you paid for. If the service doesn't work as agreed, your rights under the law stay the same.</li>
 <li><b>Starter pack</b> is one-time, with nothing monthly.</li>
 <li><b>WhatsApp fees</b> are paid by you directly to Meta, so we can't refund them; we never add a markup.</li></ul>
 <h2>Prices</h2>${tiersTable()}`],

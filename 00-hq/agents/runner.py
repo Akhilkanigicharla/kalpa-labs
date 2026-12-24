@@ -64,9 +64,7 @@ OR_URL, GQ_URL = "https://openrouter.ai/api/v1/chat/completions", "https://api.g
 GM_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 CF_URL = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
 OR, GQ, GM, CF = "OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN"
-# A529 (22 Dec 2026, Akhil: "use ... all the free open or free options out there"): SambaNova Cloud's free tier (no payment
-# method linked) gives gpt-oss-120b and gemma-4-31B-it at 20 requests/day and 200K tokens/day each (docs.sambanova.ai/docs/en/
-# models/rate-limits, read 22 Dec 2026). A last fallback on every route below; skipped until Akhil adds SAMBANOVA_API_KEY.
+# A529: SambaNova, the last fallback on every route below, needs a card and bought credit since 14 Aug 2026 (our key: HTTP 402).
 # Checked and left out the same day: GitHub Models (retired 30 Jul 2026, docs.github.com), Mistral (free mode has "no API
 # usage", docs.mistral.ai usage-limits), Cerebras (one-time $5 credit that needs a card, cerebras.ai/pricing).
 SN, SN_URL = "SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1/chat/completions"
@@ -377,7 +375,7 @@ def at_cap(key, model):
             or p >= quota_share.allowed(CAP_PROVIDER.get(key, 10**9), w) or quota_share.team_full(key, model, m, p, w))
 
 
-RUN_SKIP = set()  # providers that still answered 429 after the wait, but not for the day: skipped until the next run
+RUN_SKIP = set()  # providers (key) or models (key|model) that are busy or still rate-limited: skipped until the next run
 
 
 def retry_after(err):
@@ -426,8 +424,8 @@ def call(models, messages, env, post):
         if at_cap(key, model):  # free daily cap reached: don't waste a request (and a 30 s wait) on a sure 429
             print(f"  model {model} skipped: free daily cap reached", file=sys.stderr)
             continue
-        if key in RUN_SKIP:
-            print(f"  model {model} skipped: provider rate-limited this run", file=sys.stderr)
+        if key in RUN_SKIP or f"{key}|{model}" in RUN_SKIP:
+            print(f"  model {model} skipped: provider rate-limited or busy this run", file=sys.stderr)
             continue
         if url == "{KL_LOCAL_URL}":
             url = env[key].rstrip("/") + "/v1/chat/completions"
@@ -476,7 +474,9 @@ def call(models, messages, env, post):
             text = text.strip()
             if text:
                 return text, model
-        except Exception as e:  # next model; never print keys
+        except Exception as e:  # next model; never print keys. Busy (5xx), slow or still-429 models sit out the rest of the run:
+            if getattr(e, "code", 0) in (429, 500, 502, 503, 504) or isinstance(e, TimeoutError):  # 24 Dec: 568x 503, 175 timeouts a day
+                RUN_SKIP.add(f"{key}|{model}")
             print(f"  model {model} failed: {type(e).__name__} {str(e)[:80]}", file=sys.stderr)
     return None, None
 

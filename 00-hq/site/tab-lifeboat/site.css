@@ -221,3 +221,7 @@ code,kbd,pre,samp{font-variant-numeric:slashed-zero}
 .sources li{margin-bottom:8px;line-height:1.5}
 .sources a{overflow-wrap:anywhere} /* plain inline links: the tap sweep counts links inside list text as inline (UI pass 23 Dec 2026) */
 .compare p.links{display:flex;flex-wrap:wrap;gap:0 20px}
+/* Skip link (launch20 row 15, 24 Dec 2026): hidden until a keyboard user tabs to it */
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:8px;background:var(--ink,#0f172a);color:#fff;text-decoration:none;font-weight:600}
+.skip:focus{top:12px}
+.legal a{display:inline-block;padding:12px 6px}

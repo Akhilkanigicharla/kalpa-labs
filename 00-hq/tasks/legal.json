@@ -1678,26 +1678,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "CEO-b2-20261223-2",
-  "updated": "2026-12-24T19:20:37Z",
+  "updated": "2026-12-24T19:51:52Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
+  "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 4,
+   "usefulness": 5,
+   "complete": 3,
    "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- line 5: the quoted words \"keeps file local\" are not in the file reviewed; copy them exactly or drop the finding",
-  "draft_prev": "Scope: `00-hq/knowledge/CEO-b2-20261223-2.md` · SEO page draft for Kalpa Photo Studio\nFindings:\n1. P2 · L7 · \"opens soon\" · Rule: Urgency claims must be true and dated · Fix: Add launch date or remove urgency phrase · Facts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": 18,
-  "lint_last": [
-   "line 5: the quoted words \"keeps file local\" are not in the file reviewed; copy them exactly or drop the finding"
-  ]
+  "tries": 3,
+  "vigil_notes": "FIX:\n- L7: \"opens soon\" lacks date -> Add launch date.\n- L4: Missing refund policy -> Add \"Full refund if asked within 7 days\".\n- L26: Privacy details incomplete -> Add delete route and contact info.\n- L13: Deal price lacks timestamp -> Add \"Price may change\" and timestamp."
  },
  {
   "id": "L-R-b4-seo-20261223",
@@ -1716,7 +1711,7 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "R-b4-seo-20261223",
-  "updated": "2026-12-24T19:24:48Z",
+  "updated": "2026-12-24T19:53:42Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
@@ -1730,7 +1725,12 @@
   "vigil_notes": "FIX:\n*   L1: Add footer with Kalpa Labs legal name, address, and contact email/phone.\n*   L26: Add specific data retention period and a contact email/phone for privacy queries.\n*   L7: Add a specific date or \"TBA\" for the \"opens soon\" claim in the FAQ.",
   "draft_prev": "Scope: 00-hq/knowledge/R-b4-seo-20261223.md · Legal check of SEO page draft for Tab Lifeboat\nFindings:\n1. P0 · L7 · \"It will open soon.\" · Rule: Urgency or availability claims like \"opens soon\" must be true and dated · Fix: It will open soon (Date: TBA when payment setup is complete).\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
   "best_rank": 14,
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Scope: 00-hq/knowledge/R-b4-seo-20261223.md · Legal check of SEO page draft for Tab Lifeboat\nFindings (max 10, P0 first):\n1. P0 · L7 · \"It will open soon.\" · Rule: Urgency or availability claims like \"opens soon\" must be true and dated · Fix: It will open soon (Date: TBA when payment setup is complete).\n2. P0 · L1 · MISSING: Legal name, address, email, and phone in footer · Rule: Display legal entity details site-wide · Fix: Add footer with Kalpa Labs legal name, address, email, and phone.\n3. P0 · L26 · MISSING: Specific data retention period and privacy contact details · Rule: Privacy policy must specify retention and query contact · Fix: Add retention period and privacy query contact email.\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+   "gemini-3.5-flash-lite"
+  ]
  },
  {
   "id": "L-R-b5-post-20261223",

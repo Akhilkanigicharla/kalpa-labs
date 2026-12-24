@@ -19,7 +19,7 @@ SPECS = os.path.join(HERE, "build-tasks.json")
 KIND = "task"
 CHECK_RX = re.compile(r"^(?:python3|node --test|node) ([\w./-]+\.(?:py|mjs|js))$")  # one test file, no shell
 ROUNDS = 5          # model answers per try (first draft + repairs with the failing output)
-LOCAL_CHARS = 24000  # the model on the runner's own CPU reads slowly and has a small window
+LOCAL_CHARS = 18000  # the model on the runner has a 16,384-token window: prompt, last draft and answer must fit
 
 BUILD_SYS = """You are a careful software engineer in the Kalpa Labs repo. Do exactly the TASK, nothing else, in the house style of the
 files shown. Small, readable code; standard library only (no new packages); validate input; no network calls in tests.
@@ -172,6 +172,13 @@ def reset(item, root):
         subprocess.run(["git", "reset", "-q", "HEAD", "--", *item["new_files"]], cwd=root, capture_output=True)
 
 
+def already_broken(item, root, env):
+    """Old tests of this task that fail before anything is written (a package missing here, say): they can't judge the new code,
+    and Kalpa quality runs them with the right setup anyway."""
+    old = [c for c in item["check"] if c.split()[-1] not in item["files"]]
+    return [c for c in old if run_checks({"files": [], "check": [c]}, root, env)]
+
+
 def run_checks(item, root, env):
     """The task's own tests, in a copy without .git, as the keyless user. -> '' when green, else the failing output."""
     user, box = env.get("KL_BUILD_USER"), tempfile.mkdtemp(prefix="kl-build-")
@@ -214,20 +221,32 @@ def prompt(item, root, limit):
 
 
 def code(item, pol, env, dry_run=False, root=ROOT, call=None, route=None):
-    """-> (ok, problems, model). On ok the change is in the work tree (new files marked for git diff)."""
+    """-> (ok, problems, model). On ok the change is in the work tree (new files marked for git diff). model None = the free models
+    ran out before the task had its rounds; the last draft waits in a temp file, so the model on the runner repairs it."""
     import autoship as A, runner
     call = call or (lambda entry, msg: runner.call([entry], msg, env, runner.http_post))
     item["tries"] = item.get("tries", 0) + 1
-    problems, model, rounds = ["no model answered"], None, 0
+    problems, model, rounds, quiet = ["no model answered"], None, 0, False
     if dry_run:
         return False, problems, None
+    broken = already_broken(item, root, env)
+    if broken:
+        print(f"  not used as proof, red before any change: {broken}", file=sys.stderr)
+        item["check"] = [c for c in item["check"] if c not in broken]
+    if not item["check"]:
+        return False, ["its only test was already failing before any change"], "none"
+    keep = env.get("RUNNER_TEMP") and os.path.join(env["RUNNER_TEMP"], f"kl-draft-{item['id']}.json")
+    repair = load(keep, []) if keep else []
     for entry in route or runner.ROUTES["code"]:
-        msg = prompt(item, root, LOCAL_CHARS if entry[0] == "KL_LOCAL_URL" else 110000)
+        local = entry[0] == "KL_LOCAL_URL"
+        cut = (lambda r: [{**m, "content": m["content"][:6000]} for m in r]) if local else (lambda r: r)
+        msg = prompt(item, root, LOCAL_CHARS if local else 110000) + cut(repair)
         for _ in range(3):  # this model's draft, then up to 2 repairs with its own failing output in front of it
             if rounds >= ROUNDS:
                 return False, problems, model
             text, m = call(entry, msg)
             if not text:
+                quiet = True
                 break
             model, rounds = m, rounds + 1
             problems = apply_answer(text, item, root)
@@ -244,7 +263,11 @@ def code(item, pol, env, dry_run=False, root=ROOT, call=None, route=None):
                 problems = ["tests failed: " + failing]
             print(f"  {m} round {rounds}: {problems[0][:400]}", file=sys.stderr)
             reset(item, root)
-            msg = msg[:2] + [{"role": "assistant", "content": text[:20000]},
-                             {"role": "user", "content": "That did not pass. Fix it and answer again with ALL file blocks, starting "
-                              "from the CURRENT files above (your blocks were not saved).\n" + "\n".join(problems)[:4000]}]
-    return False, problems, model
+            repair = [{"role": "assistant", "content": text[:20000]},
+                      {"role": "user", "content": "That did not pass. Fix it and answer again with ALL file blocks, starting "
+                       "from the CURRENT files above (your blocks were not saved).\n" + "\n".join(problems)[:4000]}]
+            msg = msg[:2] + cut(repair)
+            if keep:
+                with open(keep, "w", encoding="utf-8") as f:
+                    json.dump(repair, f)
+    return False, problems, None if quiet and not env.get("KL_LOCAL_URL") else model

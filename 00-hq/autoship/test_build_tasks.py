@@ -71,6 +71,23 @@ class Builder(unittest.TestCase):
         self.assertTrue(ok, problems)
         self.assertIn("AssertionError", self.asked[1][-1]["content"])
 
+    def test_the_next_model_repairs_the_last_draft_and_running_out_costs_no_try(self):
+        bad = GOOD.replace("a + b", "a - b")
+        ok, _, model = self.build(bad)  # one answer, then every model is used up
+        self.assertEqual((ok, model), (False, None))
+        self.assertIn("a - b", self.asked[2][2]["content"])  # m2 saw m1's draft
+        self.assertIn("AssertionError", self.asked[2][-1]["content"])
+
+    def test_an_old_test_that_was_red_already_does_not_judge_the_new_code(self):
+        red = "01-botbhai/botbhai/leadfinder/test_red.py"
+        with open(os.path.join(self.root, red), "w") as f:
+            f.write("raise SystemExit(1)\n")
+        subprocess.run(["git", "add", red], cwd=self.root, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "red"], cwd=self.root, check=True)
+        self.item["check"].append(f"python3 {red}")
+        self.assertTrue(self.build(GOOD)[0])
+        self.assertEqual(len(self.item["check"]), 1)
+
     def test_never_green_leaves_the_tree_clean(self):
         ok, problems, _ = self.build(*[GOOD.replace("a + b", "a - b")] * 6)
         self.assertFalse(ok)

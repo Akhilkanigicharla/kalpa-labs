@@ -81,6 +81,7 @@ jobs:
       - name: A user without keys for running the new code's tests
         if: steps.on.outputs.go == 'yes'
         run: |
+          python3 -m pip install -q openpyxl==3.1.5 pyyaml==6.0.3   # same versions as Kalpa quality: some old tests need them
           sudo useradd -m kalpabuild && echo "KL_BUILD_USER=kalpabuild" >> "$GITHUB_ENV"
           sudo chmod 750 "$HOME"; ! sudo -u kalpabuild ls "$GITHUB_WORKSPACE" 2>/dev/null   # it can't look into our checkout
       - name: Fill the work list from the roadmap when it runs short (free reasoning model)

@@ -2268,7 +2268,7 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-24T13:58:33Z",
+  "updated": "2026-12-24T14:18:20Z",
   "kind": "indic",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",

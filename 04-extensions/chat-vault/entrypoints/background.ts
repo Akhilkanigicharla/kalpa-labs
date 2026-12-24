@@ -85,7 +85,8 @@ export default defineBackground(() => {
       return false;
     }
     const list = Array.isArray(m.chats) ? m.chats : [];
-    const good = list.length > 0 && list.length <= 50 && list.every((c) => okChat(c) && c.site === tabSite
+    const onSite = (u: string) => { try { const x = new URL(u); return x.protocol === "https:" && siteFor(x.hostname)?.id === tabSite; } catch { return false; } };
+    const good = list.length > 0 && list.length <= 50 && list.every((c) => okChat(c) && c.site === tabSite && onSite(c.url)
       && typeof (c as { createdAt?: unknown }).createdAt === "number" && typeof (c as { updatedAt?: unknown }).updatedAt === "number");
     if (!good) { reply({ ok: false }); return false; }
     (async () => {

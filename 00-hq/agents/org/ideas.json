@@ -1783,6 +1783,22 @@
    "rice": 0.0,
    "id": "IDEA0111",
    "at": "2026-12-24T13:26:41Z"
+  },
+  {
+   "title": "Launch a Sellable API for Exam Kit Data",
+   "kind": "api",
+   "why": "The 'Product manager, APIs' role has 0 tasks and 0 good results, indicating a complete lack of API product development despite the company's stated capability to sell APIs worldwide. Creating a standardized API for exam kit content or metadata would open a B2B revenue stream and professionalize the offering.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0112",
+   "at": "2026-12-24T14:02:04Z"
   }
  ]
 }

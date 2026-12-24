@@ -29,8 +29,9 @@ own short names, bulk CSV and 2 years of scan numbers.
   the calm 500 page. If scans pass ~40,000 a day, plan the Workers Paid plan with Akhil before it happens.
 
 ## Deploy (waits for Akhil's go)
-1. Akhil once: `wrangler d1 create kalpa-qr` (or the dashboard) → put the id in repo variable `QR_D1_ID`; secrets
-   `CLOUDFLARE_API_TOKEN` (Workers + D1 edit), `CLOUDFLARE_ACCOUNT_ID`, `QR_ADMIN_TOKEN` (40+ random characters).
+1. Done 24 Dec 2026: D1 database `kalpa-qr` created (APAC), id in `worker/wrangler.toml` (variable `QR_D1_ID` overrides it).
+   The deploy uses the existing `CLOUDFLARE_D1_TOKEN` (falls back to `CLOUDFLARE_API_TOKEN`) and `CLOUDFLARE_ACCOUNT_ID`.
+   Akhil once: secret `QR_ADMIN_TOKEN` (40+ random characters).
 2. Pick the short domain, then set it in `worker/wrangler.toml` (`SHORT_ORIGIN`), `src/dyn/config.js` (`API`) and the CSP
    `connect-src` in `dynamic.html` + `netlify.toml` (the page test fails if they differ).
 3. Actions → "Kalpa QR deploy" → type `go`. It runs the tests, applies `schema.sql` (only `CREATE ... IF NOT EXISTS`, safe to

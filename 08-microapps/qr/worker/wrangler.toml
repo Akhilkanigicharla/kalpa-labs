@@ -6,7 +6,7 @@ compatibility_date = "2026-12-01"
 [[d1_databases]]
 binding = "DB"
 database_name = "kalpa-qr"
-database_id = "REPLACE_AT_DEPLOY"
+database_id = "ca995fcf-3960-42f4-a43f-c846f01da8c2"  # created 24 Dec 2026 (APAC), empty until the first deploy
 
 [triggers]
 crons = ["17 3 * * *"]   # daily clean-up of old rate-limit rows (03:17 UTC)

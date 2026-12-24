@@ -1,15 +1,17 @@
 // The extension's background: saves what the page reader sends, opens the side panel from the toolbar button,
 // runs the keyboard shortcut, answers searches from the address bar ("ai" + words) and the side panel from its own
-// cached index (lib/bg-index.ts), and tidies the trash. It has no network code at all (Pro checks run in the vault page).
+// cached index (lib/bg-index.ts), saves chats an account sync read (lib/sync/), and tidies the trash. It has no network
+// code at all (Pro checks run in the vault page; account sync runs in the content script on the AI site itself).
 import { cleanParts } from "../lib/parts";
 import { type Access, accessOf, diffAccess, MANIFEST_KEY, UPDATE_KEY, type UpdateNote } from "../lib/trust";
 import { changeNote } from "../lib/changes";
 import { changed, getIndex, stale, warm } from "../lib/bg-index";
 import { defaultDescription, type QuickHit, quickSearch, suggestions, target } from "../lib/omnibox";
-import { emptyOldTrash, kvSet, saveChat, saveLinks } from "../lib/db";
+import { emptyOldTrash, type Incoming, kvSet, saveChat, saveLinks } from "../lib/db";
 import { chatFromVisit, findInHistory } from "../lib/history";
 import { SITE_IDS, type SiteId } from "../lib/model";
-import type { Extracted } from "../lib/sites";
+import { type Extracted, siteFor } from "../lib/sites";
+import { record } from "../lib/net";
 
 const okChat = (c: unknown): c is Extracted => {
   const o = c as Extracted;
@@ -67,6 +69,34 @@ export default defineBackground(() => {
         setTimeout(() => void browser.action.setBadgeText({ text: "", tabId: sender.tab?.id }), 3000);
       }
     }).catch(() => reply({ ok: false }));
+    return true;
+  });
+
+  // Account sync (lib/sync/): the content script on an AI site hands over the person's own chats it read from that same
+  // site, a batch at a time. Each chat must belong to the site of the tab that sent it, and be well-formed.
+  browser.runtime.onMessage.addListener((m: { type?: string; chats?: unknown; site?: unknown; requests?: unknown; bytesOut?: unknown; status?: unknown }, sender, reply) => {
+    if (m?.type !== "sync:save" && m?.type !== "sync:done") return false;
+    const tabSite = sender.tab?.url ? siteFor(new URL(sender.tab.url).hostname)?.id : undefined;
+    if (sender.id !== browser.runtime.id || !tabSite) { reply({ ok: false }); return false; }
+    if (m.type === "sync:done") {
+      // the trust log shows that this run talked to the AI site itself (with the person's session), and nothing else
+      void record({ at: Date.now(), host: new URL(sender.tab!.url!).host, purpose: `Account sync you turned on: read your own chats (${Number(m.requests) || 0} requests)`, bytesOut: Number(m.bytesOut) || 0, ok: m.status === "ok" }).catch(() => {});
+      reply({ ok: true });
+      return false;
+    }
+    const list = Array.isArray(m.chats) ? m.chats : [];
+    const good = list.length > 0 && list.length <= 50 && list.every((c) => okChat(c) && c.site === tabSite
+      && typeof (c as { createdAt?: unknown }).createdAt === "number" && typeof (c as { updatedAt?: unknown }).updatedAt === "number");
+    if (!good) { reply({ ok: false }); return false; }
+    (async () => {
+      const ids: string[] = [];
+      for (const c of list as Incoming[]) {
+        try { ids.push((await saveChat(c, "import")).chat.id); }
+        catch (e) { if ((e as Error).message !== "sealed") throw e; }   // a chat in a locked folder waits until it's opened
+      }
+      void tell(ids);
+      reply({ ok: true, saved: ids.length });
+    })().catch(() => reply({ ok: false }));
     return true;
   });
 

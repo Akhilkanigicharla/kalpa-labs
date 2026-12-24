@@ -1,12 +1,15 @@
 // Runs only on the AI chat sites in lib/hosts.ts. It reads the chat the person has open when they ask (button, shortcut,
 // side panel) or, if they turned on auto-save for that site, a few seconds after the page stops changing.
-// It never calls the site's private APIs, never sends requests to the site, and never sends anything off this computer:
-// the chat goes straight to this extension's own storage.
+// Saving a page never sends requests to the site and never sends anything off this computer: the chat goes straight to
+// this extension's own storage. The one exception is account sync (lib/sync/), off for every site until the person turns
+// it on for that site and accepts its notice: then, only when they press "Sync now" in the vault, it reads their own chat
+// list from this same site with their existing session, gently, and still sends nothing anywhere else.
 import { BRAND } from "../lib/brand";
 import { HOSTS } from "../lib/hosts";
 import { findComposer, insertText, PENDING_KEY, type Pending, pendingFor } from "../lib/insert";
 import { extract, type ExtractResult, siteFor } from "../lib/sites";
 import type { Settings } from "../lib/settings";
+import { onSyncMessage, type SyncMsg } from "../lib/sync/content-host";
 
 export default defineContentScript({
   matches: HOSTS.map((h) => `https://${h}/*`),
@@ -58,6 +61,13 @@ export default defineContentScript({
     browser.runtime.onMessage.addListener((m: { type?: string; full?: boolean }, sender, reply) => {
       if (m?.type === "extract") { (m.full ? readFull() : Promise.resolve(extract(document, location.href))).then(reply); return true; }
       if (m?.type === "save-here") { void save(true, false).then(() => reply({ done: true })); return true; }
+      // account sync: only the extension's own pages may start, pause or stop it (never the web page, never another
+      // extension, never this extension's script on another site); the vault may be open in a tab, so check its address
+      if (typeof m?.type === "string" && m.type.startsWith("sync:")) {
+        const fromVault = sender.id === browser.runtime.id && !!sender.url && new URL(sender.url).origin === new URL(browser.runtime.getURL("/")).origin;
+        if (!fromVault) { reply(null); return false; }
+        return onSyncMessage(m as SyncMsg, site.id, reply);
+      }
       if (m?.type === "insert" && typeof (m as { text?: unknown }).text === "string" && sender.id === browser.runtime.id) { void putIn((m as { text: string }).text).then((ok) => reply({ ok })); return true; }
       return false;
     });

@@ -27,13 +27,13 @@ header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1
   transition:transform .12s ease,background-color .15s ease,border-color .15s ease}
 .btn:hover{border-color:color-mix(in srgb,var(--fg) 25%,var(--rule))}
 .btn:active{transform:scale(.97)}
-.btn.sm{min-height:44px;padding:0 12px;font-size:.9375rem}
+.btn.sm{min-height:44px;padding:0 12px;font-size:var(--t-sm)}
 .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
 .btn.ghost{background:transparent;border-color:transparent}
 .btn:disabled,.btn[aria-busy=true]{opacity:.55;cursor:not-allowed;transform:none}
 .btn[aria-busy=true]::after{content:"";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-color:transparent;animation:spin .8s linear infinite}
-.big-btn{width:100%;min-height:52px;font-size:1.0625rem;margin:8px 0}
-.icon{min-width:44px;min-height:44px;border:1px solid transparent;background:transparent;color:var(--fg);border-radius:var(--r-s);font:inherit;font-size:1.05rem;cursor:pointer}
+.big-btn{width:100%;min-height:52px;font-size:var(--t-lg);margin:8px 0}
+.icon{min-width:44px;min-height:44px;border:1px solid transparent;background:transparent;color:var(--fg);border-radius:var(--r-s);font:inherit;font-size:var(--t-base);cursor:pointer}
 .icon:hover{background:var(--soft)} .icon:disabled{opacity:.35;cursor:not-allowed} .icon.danger{color:var(--bad)}
 input,select,textarea{font:inherit;color:var(--fg);background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-s);min-height:44px;padding:8px 12px;width:100%;max-width:100%}
 textarea{resize:vertical;line-height:1.45}
@@ -44,18 +44,18 @@ input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(
 .f{display:block;font-weight:500;margin:14px 0 6px}
 .f input,.f select,.f textarea{margin-top:6px;font-weight:400}
 .count{float:right;color:var(--muted);font-size:.8125rem;font-weight:500}
-.hint{color:var(--muted);font-size:.9375rem;margin:6px 0}
+.hint{color:var(--muted);font-size:var(--t-sm);margin:6px 0}
 .hint[data-state=bad],.field-err{color:var(--bad)} .hint[data-state=ok]{color:var(--ok)}
-.field-err{font-size:.9375rem;margin:4px 0;min-height:0}
+.field-err{font-size:var(--t-sm);margin:4px 0;min-height:0}
 .field-err:empty{display:none}
-.note{background:color-mix(in srgb,var(--gold) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--rule));border-radius:var(--r-s);padding:10px 12px;font-size:.9375rem}
+.note{background:color-mix(in srgb,var(--gold) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--rule));border-radius:var(--r-s);padding:10px 12px;font-size:var(--t-sm)}
 fieldset{border:0;padding:0;margin:16px 0 0;min-width:0}
 legend{font-weight:600;margin-bottom:8px;padding:0}
 
 /* intro + tree (sways gently; still under reduced motion) */
 main{max-width:1240px;margin:0 auto;padding:0 16px 24px}
 .intro{display:flex;gap:16px;align-items:center;padding:20px 0 8px}
-.intro h1{margin:0 0 4px;font-size:clamp(1.9rem,1.4rem + 2.2vw,2.8rem)}
+.intro h1{margin:0 0 4px;font-size:var(--t-3xl)}
 .intro .lead{margin:0;max-width:62ch}
 .cs-tree{width:84px;height:84px;flex:none}
 .cs-tree .ground{fill:var(--soft)} .cs-tree .trunk{fill:var(--bark,#6B4226)}
@@ -93,7 +93,7 @@ html:not(.ready) .skel-box{background:linear-gradient(90deg,var(--soft) 25%,colo
 .tabs [role=tab] .n{font-family:var(--f-mono);font-size:.75rem;font-weight:500}
 .tabs [role=tab][aria-selected=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 @media (min-width:760px){.tabs{grid-template-columns:repeat(4,auto);justify-content:start}
-  .tabs [role=tab]{flex-direction:row;gap:6px;padding:0 14px;font-size:.9375rem}}
+  .tabs [role=tab]{flex-direction:row;gap:6px;padding:0 14px;font-size:var(--t-sm)}}
 .pane{padding-top:4px}
 .pane:focus-visible{outline-offset:4px}
 .ph{font-size:1.25rem;margin:14px 0 10px}
@@ -135,7 +135,7 @@ fieldset.form-grid legend{grid-column:1/-1}
 .type:active{transform:scale(.98)}
 .type input{position:absolute;opacity:0;width:1px;height:1px}
 .type:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
-.type b{display:block;font-size:.9375rem} .type small{display:block;color:var(--muted);font-size:.8125rem;font-weight:400}
+.type b{display:block;font-size:var(--t-sm)} .type small{display:block;color:var(--muted);font-size:.8125rem;font-weight:400}
 .ic{width:36px;height:36px;flex:none;border-radius:8px;background:var(--soft) no-repeat center/24px 24px}
 .ic.race{background-image:linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--gold),var(--gold)),linear-gradient(var(--l2,#2F6F78),var(--l2,#2F6F78));background-size:24px 5px,17px 5px,11px 5px;background-position:6px 9px,6px 16px,6px 23px}
 .ic.line{background-image:linear-gradient(135deg,transparent 46%,var(--accent) 46% 54%,transparent 54%);background-size:24px 24px}
@@ -161,7 +161,7 @@ fieldset.form-grid legend{grid-column:1/-1}
 .cell{border:1px solid transparent;background:transparent;min-height:44px;padding:6px 8px;border-radius:6px;min-width:84px}
 .cell:hover{border-color:var(--rule)}
 .cell:focus-visible{background:var(--panel);border-color:var(--accent);outline:2px solid var(--accent);outline-offset:0}
-.cell.num{text-align:right;font-family:var(--f-mono);font-size:.9375rem}
+.cell.num{text-align:right;font-family:var(--f-mono);font-size:var(--t-sm)}
 .cell.head{font-weight:600}
 .grid .act{width:48px;text-align:center}
 .empty{text-align:center;padding:24px 12px;color:var(--muted)}
@@ -196,7 +196,7 @@ progress{width:100%;height:12px;accent-color:var(--accent)}
 /* toasts + dialog */
 .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,460px)}
 .toast{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:var(--r-m);background:var(--fg);color:var(--bg);box-shadow:var(--shadow);animation:pop .2s ease-out;transition:opacity .2s,transform .2s}
-.toast span{flex:1;font-size:.9375rem}
+.toast span{flex:1;font-size:var(--t-sm)}
 .toast.error{background:var(--bad);color:#fff}
 .toast.out{opacity:0;transform:translateY(6px)}
 .toast .btn{background:transparent;color:inherit;border-color:currentColor}

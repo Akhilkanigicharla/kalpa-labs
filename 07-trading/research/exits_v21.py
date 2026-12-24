@@ -95,7 +95,7 @@ def main(path, out_dir="/tmp/exits"):
     t = t[(t.t_in >= m.index[0]) & (t.t_out <= m.index[-1])].reset_index(drop=True)
     t["risk_px"] = (t.entry - t.stop).abs()
     a = np.searchsorted(idx, t.t_in.values); x = np.minimum(np.searchsorted(idx, t.t_out.values), len(idx) - 1)
-    s = np.where(t.side > 0, 1, -1); res = {}
+    s = np.where(t.side.astype(str).isin(["1", "buy", "1.0"]), 1, -1); res = {}
     off = np.abs(o[a] - np.where(s > 0, t.entry.values - SPREAD, t.entry.values))
     res["basis_check"] = dict(trades=len(t), median_gap=round(float(np.median(off)), 2), over_1usd=round(float((off > 1).mean()), 3))
     print("CHECK", res["basis_check"], flush=True)

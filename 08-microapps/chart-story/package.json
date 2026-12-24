@@ -1,0 +1,13 @@
+{
+  "name": "kalpa-chart-story",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chart Story web app: numbers to animated chart videos in the browser (b8). Static files in web/, synced to 00-hq/site/chart-story/.",
+  "license": "UNLICENSED",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:browser": "node --test test/app.browser.js",
+    "sync": "node tools/sync_web.mjs"
+  }
+}

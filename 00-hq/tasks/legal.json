@@ -1711,7 +1711,7 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "R-b4-seo-20261223",
-  "updated": "2026-12-24T19:53:42Z",
+  "updated": "2026-12-24T20:23:25Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
@@ -1748,7 +1748,14 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
-  "source_task": "R-b5-post-20261223"
+  "source_task": "R-b5-post-20261223",
+  "updated": "2026-12-24T20:24:13Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Scope: `00-hq/knowledge/R-b5-post-20261223.md` · Telugu Deals: one channel post template for today's calculator\n\nFindings (max 10, P0 first):\n1. P0 · L11 · \"Aaj ka calculator: Salary Tax + SIP Planner.\" · Rule: Disguised ads or reviews must be clearly labelled. · Fix: Add an upfront sponsorship or channel promotion label.\n2. P1 · L13 · \"Free Salary Tax + SIP Planner use karein.\" · Rule: Deal prices and free offers must include timestamps and validity notes. · Fix: Add a validity note for the free tool.\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+   "gemini-3.5-flash-lite"
+  ]
  },
  {
   "id": "L-R-b3-tip-20261223",

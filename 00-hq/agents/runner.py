@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org
 import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
-import context_read  # noqa: E402
+import context_read, judge_council  # noqa: E402,E401  24 Dec: high-stakes drafts get a 3-judge council
 from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -640,8 +640,8 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
              + JUDGE_NOTES.get(kind, "")
              + (org.gate_note(role) if role else "")
              + (f"\nA code check flagged these lines; judge whether each is a real problem: {'; '.join(lint)}" if lint else ""))
-    verdict, vmodel = call(judges_for(model), [{"role": "system", "content": check},
-                                          {"role": "user", "content": f"TASK: {task['title']}\n\n" + ("" if CACHE_ORDER else f"COMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\n") + f"REPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)
+    verdict, vmodel = judge_council.judge(call, judges_for(model), [{"role": "system", "content": check},
+                                          {"role": "user", "content": f"TASK: {task['title']}\n\n" + ("" if CACHE_ORDER else f"COMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\n") + f"REPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post, kind, family)
     return {"draft": draft, "model": model, "kind": kind, "role": role["id"] if role else "", "lint": lint, "verdict": verdict, "vmodel": vmodel, "repaired": repaired}
 
 

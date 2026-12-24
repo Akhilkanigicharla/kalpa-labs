@@ -108,7 +108,7 @@ const P=[
  {id:'ledger',soon:1,c:'--l6',name:'Ledger Peaks',st:['Early access','ముందస్తు ప్రవేశం'],stc:'--l0',
   for:['For software teams using AI','AI వాడే సాఫ్ట్‌వేర్ టీమ్‌ల కోసం'],
   pts:[['Which customer is your AI bill eating?','మీ AI బిల్‌ను ఏ కస్టమర్ తింటున్నారు?'],['Rupee costs by feature and model','ఫీచర్, మోడల్ వారీగా రూపాయి ఖర్చు'],['DPDP readiness score','DPDP సంసిద్ధత స్కోర్']],
-  price:['Early access','ముందస్తు ప్రవేశం'],cta:'#signup'}];
+  price:['Early access','ముందస్తు ప్రవేశం'],cta:'#signup'}, {id:'mapstory',c:'--l7',name:'Map Story',st:['From ₹299 in India','భారత్‌లో ₹299 నుంచి'],stc:'--ok',for:['Animated old-atlas map videos for reels and YouTube','రీల్స్, యూట్యూబ్ కోసం పాత అట్లాస్ మ్యాప్ వీడియోలు'],pts:[['Make them yourself with a Claude skill, ₹299','Claude స్కిల్‌తో మీరే చేయండి, ₹299'],['Or we make one for you, ₹499 a video','లేదా మేమే చేస్తాం, వీడియోకు ₹499'],['English, Telugu or Hindi subtitles','ఇంగ్లీష్, తెలుగు లేదా హిందీ సబ్‌టైటిల్స్']],price:['From ₹299 · paying from outside India opens soon','₹299 నుంచి · భారత్ బయట చెల్లింపు త్వరలో'],cta:'/map-story/',ctal:['Watch the samples','శాంపిల్స్ చూడండి']}, {id:'chartstory',c:'--l2',name:'Chart Story',st:['₹299 in India','భారత్‌లో ₹299'],stc:'--ok',for:['Your numbers as chart videos','మీ అంకెలు చార్ట్ వీడియోలుగా'],pts:[['Bar chart races and self-drawing line charts','బార్ చార్ట్ రేసులు, తమంతట తాము గీసుకునే లైన్ చార్ట్‌లు'],['From numbers you type or a CSV file','మీరు టైప్ చేసిన అంకెలు లేదా CSV ఫైల్ నుంచి']],price:['₹299 · both skills ₹499','₹299 · రెండూ ₹499'],cta:'/map-story/#chart',ctal:['See Chart Story','చార్ట్ స్టోరీ చూడండి']}];
 /* pro pass 18 Dec 2026: the grey placeholder pictures (fake chat bars, blank cards) are gone; the live chat above is the real product */
 /* L18 (17 Dec 2026 audit): 4 tabs, not 6: the three not-live products share one "Coming soon" tab (they keep their own fruit on the tree).
    The BotBhai panel is also in index.html, so the section is never empty before this script runs (UX pattern 2). */
@@ -239,8 +239,8 @@ const BR=[ // [path, width, world id, name, world colour]
  ['M312 350C360 320 410 290 460 240',12,'lifeboat','Tab Lifeboat','--l4'],
  ['M292 300C260 260 230 210 200 150',10,'deals','Telugu Deals','--l5'],
  ['M308 295C340 250 370 200 400 145',10,'ledger','Ledger Peaks','--l6'],
- ['M300 265C300 210 300 150 300 92',11,'trading','Trading Lab','--l0']];
-const SHORT={kits:'Kits',deals:'Deals',ledger:'Ledger'};
+ ['M300 265C300 210 300 150 300 92',11,'trading','Trading Lab','--l0'], ['M287 392C230 362 160 335 90 305',9,'mapstory','Map Story','--l7'], ['M313 384C372 356 438 334 510 305',9,'chartstory','Chart Story','--l2']]; /* 24 Dec: Map Story and Chart Story get their own fruit */
+const SHORT={kits:'Kits',deals:'Deals',ledger:'Ledger',mapstory:'Maps',chartstory:'Charts'};
 const LEAF='M0 0C5-8 17-9 26 0C17 9 5 8 0 0Z', VEIN='M2 0H23M8 0l4-3.5M8 0l4 3.5M14 0l4-3M14 0l4 3';
 function leaf(par,attrs){const g=el('g',Object.assign({class:'lf'},attrs),par);el('path',{d:LEAF},g);el('path',{class:'vein',d:VEIN},g);return g;}
 // a leaf with translate/rotate/scale baked into its points: no transform per leaf, so ~700 fewer paint chunks every frame (A302)

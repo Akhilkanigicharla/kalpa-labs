@@ -19,7 +19,8 @@ again show me final results".
 1. **Claim.** `python3 00-hq/crew/crew.py claim A621 --files 00-hq/sales/desk/` before editing. GitHub accepts one claim per job, so two
    builders never edit the same files. It runs out after 24 hours; `release` ends it sooner. The free builder's queue counts as busy.
 2. **Build and test**, as always.
-3. **Pack.** A job file holds Akhil's words exactly as he wrote them, what was built, how it was tested, the commit and the files.
+3. **Pack.** A job file holds Akhil's words exactly as he wrote them, what was built, how it was tested, the commit and the files,
+   with the lines that call the new code (`path.py:700-745`); round one of our first job lost a finding to a missing caller.
    `review.py pack` turns it into one text with `REVIEWER.md` on top. It refuses to pack keys, tokens or real email addresses.
 4. **Review.** Antigravity, or the stand-in (below). The answer is a list of findings; each must quote the line it is about.
 5. **Take.** `review.py take JOB.json answer.txt`. A finding whose quote isn't in the file is marked NO QUOTE and needs no answer.

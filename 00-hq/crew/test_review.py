@@ -1,5 +1,5 @@
 """Tests for the review loop (A620). No network, no model. Run: python3 00-hq/crew/test_review.py"""
-import contextlib, copy, io, json, os, subprocess, sys, tempfile, unittest, urllib.error
+import contextlib, copy, io, json, os, subprocess, sys, tempfile, unittest, unittest.mock, urllib.error
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import review, standin  # noqa: E402
@@ -25,6 +25,14 @@ class Loop(unittest.TestCase):
         for i in range(400):
             self.assertEqual(sum(f"\n{i + 1}| line number {i}\n" in p for p in parts), 1, i)
         self.assertTrue(all("> make it pay twice" in p for p in parts))
+
+    def test_a_few_lines_of_a_big_file_keep_their_numbers(self):
+        job = self.job()
+        with unittest.mock.patch.object(review, "git", lambda *a: "one\ntwo\nthree sheep\nfour"):
+            job["files"] = ["x/big.py:2-3"]
+            self.assertIn("2| two\n3| three sheep\n```", review.pack(job)[0])
+            row = review.accept(job, {"findings": [{**GOOD, "file": "x/big.py", "quote": "three sheep"}]}, "r")[0]
+        self.assertTrue(row["proven"])
 
     def test_answers_are_read_from_messy_text(self):
         body = json.dumps({"findings": [GOOD]})

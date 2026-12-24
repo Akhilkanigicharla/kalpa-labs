@@ -63,8 +63,13 @@ def head(job):
 
 
 def files_text(job):
-    ref = job["commit"]
-    return {f: git("show", f"{ref}:{f}") for f in job["files"]}
+    """{name: text}. A name may end in :700-745 for a few lines of a big file, such as the place that calls the new code."""
+    out = {}
+    for f in job["files"]:
+        path, a, b = (re.fullmatch(r"(.+?)(?::(\d+)-(\d+))?", f)).groups()
+        lines = git("show", f"{job['commit']}:{path}").split("\n")
+        out[f] = "\n".join(lines[int(a) - 1:int(b)] if a else lines)
+    return out
 
 
 def pack(job, limit=0, files=None):
@@ -72,7 +77,8 @@ def pack(job, limit=0, files=None):
     files = files_text(job) if files is None else files
     top, blocks = head(job), []
     for path, text in files.items():
-        lines, start = numbered(text).split("\n"), 0
+        first = re.search(r":(\d+)-\d+$", path)
+        lines, start = numbered(text, int(first.group(1)) if first else 1).split("\n"), 0
         while start < len(lines):
             size, end = 0, start
             while end < len(lines) and (not limit or size + len(lines[end]) < limit or end == start):
@@ -117,7 +123,7 @@ def accept(job, got, reviewer, files=None):
         if not isinstance(f, dict):
             continue
         q, path = squash(f.get("quote", "")), str(f.get("file", ""))
-        path = next((p for p in flat if p == path or p.endswith("/" + path.split(" ")[0])), path)
+        path = next((p for p in flat if p == path or re.sub(r":\d+-\d+$", "", p).endswith("/" + path.split(" ")[0].split(":")[0]) or p.startswith(path + ":")), path)
         row = {"id": f"R{no}-{len(keep) + 1}", **{k: str(f.get(k, ""))[:900] for k in ("severity", "kind", "quote", "problem", "proof", "fix")}, "file": path}
         row["severity"] = row["severity"].lower() if row["severity"].lower() in SEVERITY else "medium"
         row["kind"] = row["kind"].lower() if row["kind"].lower() in KINDS else "bug"

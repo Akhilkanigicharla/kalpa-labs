@@ -868,7 +868,7 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-24T08:23:54Z",
+  "updated": "2026-12-24T08:51:56Z",
   "kind": "indic",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",

@@ -26,6 +26,14 @@ fs.copyFileSync(path.join(here, "site.css"), path.join(dist, "site.css"));
 fs.copyFileSync(path.join(here, "404.html"), path.join(dist, "404.html")); // GitHub Pages serves this for unknown paths
 // v0.5: the page Chrome opens after someone removes the extension (noindex, not in the sitemap)
 for (const f of ["uninstall.html", "uninstall.js", "uninstall-i18n.js"]) fs.copyFileSync(path.join(here, f), path.join(dist, f));
+fs.copyFileSync(path.join(here, "count.js"), path.join(dist, "count.js")); // cookie-free visit counter, Kalpa site only (24 Dec 2026)
+// Keyboard users can jump past the top bar (launch20 row 15); the counter loads on every page but 404.
+const a11y = (html, count = true) => {
+  let out = html.includes('class="skip"') ? html : html.replace(/<body([^>]*)>/, '<body$1>\n<a class="skip" href="#main">Skip to content</a>');
+  out = /<main[^>]*\bid=/.test(out) ? out : out.replace(/<main(?=[\s>])/, '<main id="main"');
+  return count && !out.includes('src="count.js"') ? out.replace("</head>", '<script src="count.js" defer></script>\n</head>') : out;
+};
+for (const [f, count] of [["uninstall.html", true], ["404.html", false]]) fs.writeFileSync(path.join(dist, f), a11y(fs.readFileSync(path.join(dist, f), "utf8"), count));
 
 const pages = { index: "Home", privacy: "Privacy", terms: "Terms & refunds" };
 // pages built the same way but not in the top bar (linked from the home page and footer)
@@ -66,7 +74,7 @@ function seoHead(p, title) {
 const navLinks = { privacy: "Privacy", terms: "Terms" };
 const nav = (cur) => `<header class="top"><div class="wrap bar"><a class="brand" href="index.html"${cur === "index" ? ' aria-current="page"' : ""}><img src="icon/128.png" alt="" width="32" height="32">Tab Lifeboat</a>
 <nav class="links" aria-label="Site">${Object.entries(navLinks).map(([p, label]) => `<a href="${p}.html"${p === cur ? ' aria-current="page"' : ""}>${label}</a>`).join("")}</nav></div></header>`;
-const footLinks = [["privacy.html", "Privacy"], ["terms.html", "Terms &amp; refunds"], ["switch-onetab.html", "From OneTab"], ["switch-session-buddy.html", "From Session Buddy"], ["compare.html", "Compare"], [`mailto:${email || "{{CONTACT_EMAIL}}"}`, "Contact"]];
+const footLinks = [["privacy.html", "Privacy"], ["terms.html", "Terms &amp; refunds"], ["https://kalpalabs.dpdns.org/cookies", "Cookies"], ["switch-onetab.html", "From OneTab"], ["switch-session-buddy.html", "From Session Buddy"], ["compare.html", "Compare"], [`mailto:${email || "{{CONTACT_EMAIL}}"}`, "Contact"]];
 const footer = `<footer class="foot"><div class="wrap">
 <p class="foot-brand"><img src="icon/128.png" alt="" width="24" height="24"><span><b>Tab Lifeboat</b> is made by Kalpa Labs, Hyderabad, India.</span></p>
 <ul class="foot-links">${footLinks.map(([h, l]) => `<li><a href="${h}">${l}</a></li>`).join("")}</ul>
@@ -80,7 +88,7 @@ for (const p of [...Object.keys(pages), ...Object.keys(extra)]) {
   out = out.replace(/<meta name="description"[^>]*>\s*/, "");
   const title = (out.match(/<title>([^<]*)<\/title>/) || [, "Tab Lifeboat"])[1];
   out = out.replace("</head>", `<meta name="description" content="${esc(SEO[p].desc)}">\n${seoHead(p, title)}</head>`);
-  fs.writeFileSync(path.join(dist, `${p}.html`), out);
+  fs.writeFileSync(path.join(dist, `${p}.html`), a11y(out));
 }
 // No page may ship a raw "{{...}}" placeholder (18 Dec 2026: "{{NAV:switch-onetab}}" showed on the OneTab page because the
 // NAV pattern had no hyphen). A preview build without CONTACT_EMAIL keeps only that one placeholder on purpose.
@@ -92,5 +100,5 @@ fs.copyFileSync(path.join(here, "og.png"), path.join(dist, "og.png"));
 fs.writeFileSync(path.join(dist, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 const day = new Date().toISOString().slice(0, 10);
 fs.writeFileSync(path.join(dist, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...Object.keys(pages), ...Object.keys(extra)].map((p) => `  <url><loc>${urlOf(p)}</loc><lastmod>${day}</lastmod></url>`).join("\n")}\n</urlset>\n`);
-fs.writeFileSync(path.join(dist, "llms.txt"), `# Tab Lifeboat\n\n> A Chrome extension by Kalpa Labs (Hyderabad, India) that saves all your tabs and tab groups in one click and keeps automatic snapshots on your own computer, so a crash, an update or a reinstall never wipes them. No account; your tabs never leave your computer (usage counts are optional and anonymous).\n\n- Status: not yet on the Chrome Web Store.\n\n## Pages\n\n${Object.entries(pages).map(([p, l]) => `- [${l}](${urlOf(p)})`).join("\n")}\n`);
+fs.writeFileSync(path.join(dist, "llms.txt"), `# Tab Lifeboat\n\n> A Chrome extension by Kalpa Labs (Hyderabad, India) that saves all your tabs and tab groups in one click and keeps automatic snapshots on your own computer, so a crash, an update or a reinstall never wipes them. No account; your tabs never leave your computer (usage counts are optional and anonymous).\n\n- Install (free): https://chromewebstore.google.com/detail/tab-lifeboat/kkdmhgljkdoclnifiegbiaklgjmnbfcc\n\n## Pages\n\n${Object.entries(pages).map(([p, l]) => `- [${l}](${urlOf(p)})`).join("\n")}\n`);
 console.log(`site built → ${dist}${email ? "" : " (no CONTACT_EMAIL yet: preview only)"}`);

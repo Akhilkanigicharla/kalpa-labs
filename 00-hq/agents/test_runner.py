@@ -1,7 +1,7 @@
 import io, json, os, re, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(__file__))
 import runner as R
-from runner import family
+from runner import family; from test_run_skip import RunSkip  # noqa: F401,E702  RunSkip runs with this file
 
 
 def fake_post(script):

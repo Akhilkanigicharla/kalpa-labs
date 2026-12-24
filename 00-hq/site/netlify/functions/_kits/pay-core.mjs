@@ -38,14 +38,14 @@ export function product(kit) {
 // Live keys take real money, so live sales stay closed ("Payments open soon", order/verify 503) until BOTH
 // RAZORPAY_WEBHOOK_SECRET is set (without the webhook a buyer who closes the tab before the verify call would
 // pay and get no kit) AND Akhil turns sales on with the Netlify env var KIT_SALES=on after he has tested one
-// real sale himself (his yes, 17 Dec 2026). Any other KIT_SALES value, or none, keeps live sales closed.
-// Test keys work without either.
+// real sale himself (his yes, 17 Dec 2026). Any other KIT_SALES value, or none, keeps live sales closed. 24 Dec 2026: and the shop must be open to the public
+// (catalog public_sales, from shop.json "checkout"), checked here on the server; the webhook passes open=true so a paid order is always delivered. Test keys need none of this.
 export const salesSwitch = (env) => String(env.KIT_SALES || "").trim().toLowerCase();
-export function keys(env) {
+export function keys(env, open = CATALOG.public_sales !== false) {
   const id = (env.RAZORPAY_KEY_ID || "").trim(), secret = (env.RAZORPAY_KEY_SECRET || "").trim();
   if (!/^rzp_(test|live)_[A-Za-z0-9]+$/.test(id) || !secret) return null;
   const mode = id.startsWith("rzp_live_") ? "live" : "test";
-  if (mode === "live" && (!String(env.RAZORPAY_WEBHOOK_SECRET || "").trim() || salesSwitch(env) !== "on")) return null;
+  if (mode === "live" && (!open || !String(env.RAZORPAY_WEBHOOK_SECRET || "").trim() || salesSwitch(env) !== "on")) return null;
   return { id, secret, mode };
 }
 
@@ -239,7 +239,7 @@ const TE = {
   email: "మీ కిట్ పంపాల్సిన ఈమెయిల్",
   hint: "జాగ్రత్తగా చూడండి: కిట్ ఈ చిరునామాకే వస్తుంది.",
   age: "నాకు 18 ఏళ్లు నిండాయి, లేదా 18 ఏళ్లలోపు విద్యార్థి కోసం కొంటున్న తల్లిదండ్రులు / సంరక్షకులం.",
-  done: "చెల్లింపు పూర్తయింది. మీ కిట్ 24 గంటల్లో మీ ఈమెయిల్‌కు వస్తుంది.",
+  done: "చెల్లింపు పూర్తయింది. మీ కిట్ వెంటనే, లేదా 24 గంటల్లోపు, మీ ఈమెయిల్‌కు వస్తుంది.",  // same as /refunds: straight away or within 24 hours
 };
 
 function head(title, nonce) {
@@ -277,7 +277,7 @@ ${on && k.mode === "test" ? `<p class="testmode" role="note">TEST MODE: Razorpay
 <section class="card sum kl-g-light" aria-labelledby="sum-h"><p class="lbl" id="sum-h">Your order</p><p class="item">${esc(p.name)}</p>
 <ul class="ticks">${GETS(kit).map((x) => `<li>${TICK}<span>${esc(x)}</span></li>`).join("")}</ul>
 <div class="total"><span>Total</span><p class="price">${rupees}</p></div>
-<p class="mute">One payment, no expiry. ${on ? "Your kit comes within 24 hours to the email you type below." : "Your kit comes by email within 24 hours of payment."}</p></section>
+<p class="mute">One payment, no expiry. ${on ? "Your kit is sent straight away or within 24 hours to the email you type below." : "Your kit is sent by email, straight away or within 24 hours of payment."}</p></section>
 <div class="card" id="buy">
 ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email for your kit${t("email")}</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" aria-describedby="emhint"><p class="mute" id="emhint">Check it carefully: the kit goes only to this address.</p>${t("hint")}</div>
 <div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input type="text" id="hp" name="leave-empty" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></div>
@@ -289,7 +289,7 @@ ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email fo
 <p id="msg" role="status" aria-live="polite"></p>
 ${on ? `<p class="trust">${LOCK}<span>Secured by Razorpay</span></p>
 <p class="fine">Payments are handled by Razorpay; we never see your card or UPI PIN.</p>` : ""}
-<p class="fine">If a kit file fails or a formula is wrong, we fix it within 48 hours or refund in full within 7 days.</p></div>
+<p class="fine">If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can&#39;t, or you prefer, we refund in full.</p></div>
 <div class="card done" id="done" hidden tabindex="-1"><p class="tick" aria-hidden="true">✓</p><h2>Payment complete</h2>${t("done")}
 <dl><dt>Kit</dt><dd id="d-kit">${esc(p.name)}</dd><dt>Paid</dt><dd id="d-amt">${rupees}</dd><dt>Payment ID</dt><dd id="d-pid"></dd></dl>
 <p id="d-next"></p>
@@ -297,9 +297,9 @@ ${on ? `<p class="trust">${LOCK}<span>Secured by Razorpay</span></p>
 <p class="mute" id="d-tip" hidden>The button opens your own copy of the kit in Google Sheets. Keep this page or the payment ID: the link works on any device. If it does not open, write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>.</p>
 <div class="hand" id="d-hand" hidden role="note"><p><b>Your kit comes by email.</b> Your payment is safe. We send the kit within 24 hours to the email you typed. Not there after 24 hours? Check your spam folder, then write to <a href="mailto:${SUPPORT}">${SUPPORT}</a> with your payment ID.</p></div>
 <p><b>Your receipt:</b> this payment ID. Take a screenshot or note it down; quote it in any message to us.</p>
-<p class="mute">If a kit file fails or a formula is wrong, tell us within 7 days of paying: we fix it within 48 hours, or refund in full if we can't or you prefer.</p>
+<p class="mute">If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can't, or you prefer, we refund in full.</p>
 <a class="go" href="${esc(first.url)}">${esc(first.label)}</a></div>
-<div class="help"><p class="mute">Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>. If a kit file fails or a formula is wrong, tell us within 7 days of paying: we fix it within 48 hours, or refund in full if we can't or you prefer.</p>
+<div class="help"><p class="mute">Something wrong? Write to <a href="mailto:${SUPPORT}">${SUPPORT}</a>. If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can't, or you prefer, we refund in full.</p>
 <a class="back" href="${esc(back)}">${BACK}Back to the kit page</a></div>
 </main>
 ${on ? `<script nonce="${nonce}" src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
@@ -335,7 +335,7 @@ post("/kits/api/order",{kit:kit,age:"yes",email:em.value.trim(),website:hp&&hp.v
 var rz=new Razorpay({key:o.key,amount:o.amount,currency:o.currency,name:o.name,description:o.description,order_id:o.order_id,notes:{kit:kit},prefill:{email:o.email||em.value.trim()},theme:{color:"#2F6A3A"},
 modal:{ondismiss:function(){if(busy&&!pending){say("Payment window closed before paying. Nothing was charged. You can try again.","");fin()}}},
 handler:handler});
-rz.on("payment.failed",function(e){var d=e&&e.error&&e.error.description;say("Payment failed"+(d?": "+d:"")+". If money left your account for this try, your bank returns it on its own; if it has not come back, write to ${SUPPORT} with the time you paid. You can try again with another method.","bad");fin()});
+rz.on("payment.failed",function(e){var d=e&&e.error&&e.error.description;say("Payment failed"+(d?": "+d:"")+". If money left your account for this try, your bank or Razorpay usually returns it on its own; write to ${SUPPORT} with the time you paid if it hasn\u2019t arrived within 7 working days. You can try again with another method.","bad");fin()});
 rz.open()}).catch(function(){say("Network problem. Nothing was charged. Please try again.","bad");fin()})})})();
 </script>` : ""}
 </body></html>`;

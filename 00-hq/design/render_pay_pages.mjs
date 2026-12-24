@@ -9,6 +9,8 @@ import { standPage } from "../site/netlify/functions/_apps/stand.mjs";
 
 const SITE = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const env = { RAZORPAY_KEY_ID: "rzp_test_AUDIT0nly", RAZORPAY_KEY_SECRET: "audit-only", APP_UNLOCK_SECRET: "a".repeat(40) };
+// Photo Studio ships paused until /apps/photo/ is live (24 Dec 2026); switched on in memory here so the on-sale page is pictured.
+apps.product("photo-in").on_sale = true;
 const pages = [
   ["kits/pay/ssc-cgl", () => kits.payPage("ssc-cgl", { env })],
   ["kits/pay/ssc-cgl-closed", () => kits.payPage("ssc-cgl", { env: {} })],

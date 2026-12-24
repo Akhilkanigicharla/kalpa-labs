@@ -117,6 +117,16 @@ def redact(text: str) -> str:
 
 
 # ---------------------------------------------------------------- gate: only production-grade products are promoted
+def tagged(link: str | None, channel: str, campaign: str = "") -> str | None:
+    """Adds utm_source/utm_campaign to links on our own site, so the visit counter shows which channel brought each
+    visit (Akhil, 23 Dec 2026: "show me real traffic"). Other sites' links and links already tagged stay as they are."""
+    if not link or not link.startswith("https://kalpalabs.dpdns.org/") or "utm_source=" in link or not channel:
+        return link
+    camp = re.sub(r"[^a-z0-9_-]+", "-", (campaign or "").lower()).strip("-")[:32]
+    q = f"utm_source={channel}" + (f"&utm_campaign={camp}" if camp else "")
+    return link + ("&" if "?" in link else "?") + q
+
+
 def products() -> dict:
     return load(PRODUCTS, {"products": {}, "max_age_days": 30})
 
@@ -515,6 +525,7 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
                 cfg = brand_cfg(post.get("world") or "hq")
                 limit = limit_for(fit)
                 link = products()["products"][post["product"]]["link"] if post.get("kind") == "product" else None
+                link = tagged(link, fit[0] if fit else "", post.get("campaign", ""))  # per-channel source tag (24 Dec 2026)
                 text = post["text"].replace("LINK_HERE", link) if link else post["text"]  # launch posts written before go-live
                 probs = lint(text, post.get("kind", "audience"), limit, link, cfg)
                 item = {"id": iid, "slot": slot["id"], "world": post.get("world"), "kind": post.get("kind", "audience"),

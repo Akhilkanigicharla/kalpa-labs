@@ -57,6 +57,7 @@ class Base(unittest.TestCase):
         swarm.autopilot.STATE = self.tmp / "state.json"
         swarm.autopilot.STATE.write_text(json.dumps({"telegram_channel": {"id": "-1"}, "live_channels": ["bluesky", "telegram"]}))
         db = json.loads((HERE.parent / "autopilot/products.json").read_text())
+        db.pop("focus", None)  # focus is switched on per test (Focus); the real file's focus changes with Akhil's picks
         for prod in db["products"].values():  # start from "nothing passed"; the real gate file changes with each check
             prod.update(grade="unchecked", checked_at=None, evidence="")
             prod.pop("prelaunch", None)                  # launch campaigns are switched on per test (class Launch)
@@ -130,6 +131,22 @@ class Starts(Base):
         first = self.first()[0]
         self.assertEqual(first["campaign"], "M-b3-tracker-2026w51")
         self.assertIn("passed Kalpa's production-grade check", first["details"])
+
+    def test_focus_product_alone_starts_and_goes_first_in_the_queue(self):
+        # Akhil, 23 Dec 2026: "i want whole marketing to work on it" (Tab Lifeboat)
+        self.pass_product("b3-tracker")
+        self.pass_product("b4-tab-lifeboat")
+        db = json.loads(swarm.autopilot.PRODUCTS.read_text())
+        db["focus"] = ["b4-tab-lifeboat"]
+        swarm.autopilot.PRODUCTS.write_text(json.dumps(db))
+        swarm.advance(self.day)
+        firsts = self.first()
+        self.assertEqual([t["campaign"] for t in firsts], ["M-b4-tab-lifeboat-2026w51"], "no tracker, no tips while in focus")
+        self.assertEqual(firsts[0]["priority"], "P0")
+
+    def test_no_focus_keeps_p1(self):
+        swarm.advance(self.day)
+        self.assertEqual(self.first()[0]["priority"], "P1")
 
     def test_one_new_campaign_a_day_and_idempotent(self):
         swarm.advance(self.day)

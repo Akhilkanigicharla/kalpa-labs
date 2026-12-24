@@ -39,3 +39,16 @@ For the next session on the marketing team. Read this, then `00-hq/marketing/swa
    under the repo name; moving it to the Kalpa domain is worth raising.
 5. Telegram description links to the terms page (done 19 Dec).
 6. Working notes: `/mnt/project-files/.task-notes/cmsg_01RnpDjgRqoxNGUMzd4qz4rQURnf5zbC8ijMApkD6Aq5Kq/working-notes.md`.
+
+## 24 Dec 2026: Tab Lifeboat focus (Akhil, 23 Dec: "first focus on tablife ... show me real traffic", "i want whole marketing to work on it", "make it pass and make it promote")
+- `products.json` has `"focus": ["b4-tab-lifeboat"]`: the swarm starts only Tab Lifeboat campaigns (tips wait) and its stages
+  are P0 in the queue. b4 grade = pass (gate: site 0 FAIL / 0 launch20 warnings; extension 0 FAIL, 26 WARN in popup/options
+  links, to fix after the 2.8.0 PR 248 lands). Link = the Kalpa page; autopilot adds `utm_source=<channel>&utm_campaign=<cid>`.
+- Own visit counter (no cookie, no ID, no IP stored): `POST /tab-lifeboat/api/hit` from `tab-lifeboat/count.js`, totals at
+  `GET /tab-lifeboat/api/stats?days=7`. Store buttons get `utm_source=kalpa-site` so the CWS dashboard shows site installs.
+  Privacy pages (EN + RO) say so. The daily scorecard (21:30 IST) adds a Tab Lifeboat visits line and reads store users
+  after taking tags out (it had failed on "4<!-- -->users").
+- Reach reality on 24 Dec: the only live channel is the Kalpa Labs Telegram channel with 2 members. Real traffic needs brand
+  accounts (Mastodon/Bluesky are free with no review; Product Hunt/Show HN need Akhil's own accounts) or search (IndexNow
+  already pings Bing/Yandex). Name clash found: nexware s.r.o. (Slovakia) sells another "Tab Lifeboat" (tablifeboat.com,
+  Chrome/Edge/Firefox, launched Oct 2026); raised with Akhil.

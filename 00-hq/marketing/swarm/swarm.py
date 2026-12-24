@@ -196,11 +196,17 @@ def wanted(day, queue):
               for pid, p in autopilot.products()["products"].items()
               if p.get("prelaunch") and p.get("world") not in NEVER and f"M-{pid}-launch" not in have
               and not autopilot.promotable(pid, when)[0]][:max(0, MAX_ACTIVE - active)]
+    focus = set(autopilot.products().get("focus") or [])
+    week = week_of(day)
+    if focus:  # Akhil, 23 Dec 2026: "i want whole marketing to work on it": only the focus product starts, tips wait
+        launch = [c for c in launch if c["product"] in focus]
+        out = [{"cid": f"M-{pid}-{week}", "product": pid, "world": p["world"]} for pid, p in autopilot.products()["products"].items()
+               if pid in focus and p.get("world") not in NEVER and autopilot.promotable(pid, when)[0] and f"M-{pid}-{week}" not in have]
+        return (launch + out)[:max(0, MAX_ACTIVE - active)]
     room = min(MAX_ACTIVE - active - len(launch), NEW_PER_DAY - started_today)
     out = list(launch)
     if room <= 0:
         return out
-    week = week_of(day)
     for pid, p in autopilot.products()["products"].items():
         if p.get("world") in NEVER or not autopilot.promotable(pid, when)[0]:
             continue
@@ -437,7 +443,8 @@ def new_task(camp, stage, day, round_=1, extra="", stages=None, version=None):
     suffix = "" if round_ == 1 else f"-r{round_}"
     if stage == "copy":
         extra = tula_hooks(stages or {}) + extra
-    return {"id": f"{camp['cid']}-{stage}{suffix}", "world": "marketing", "priority": "P1", "owner": spec["owner"],
+    first = camp.get("product") in set(autopilot.products().get("focus") or [])  # focus product's stages go first
+    return {"id": f"{camp['cid']}-{stage}{suffix}", "world": "marketing", "priority": "P0" if first else "P1", "owner": spec["owner"],
             "playbook": agent["sop"], "kind": agent["kind"], "title": f"{spec['title']}: {camp['cid']}",
             "details": stage_details(stage, camp, extra), "status": "todo", "created": f"{day:%Y-%m-%d}T00:00:00Z",
             "campaign": camp["cid"], "stage": stage, "round": round_, "product": camp.get("product"),

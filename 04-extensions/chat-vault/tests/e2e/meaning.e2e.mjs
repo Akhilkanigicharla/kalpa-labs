@@ -33,6 +33,18 @@ try {
 	await pg.waitForSelector("#importOut .notice", { timeout: 60000 });
 	check("Test exports imported through the import page", /Imported/.test(await pg.locator("#importOut .notice").innerText()));
 
+	// what a plain fetch of the model's first file does from an extension page (same rules as the meaning document)
+	const cdp = await ctx.newCDPSession(pg);
+	await cdp.send("Network.enable");
+	const netFails = [];
+	cdp.on("Network.loadingFailed", (e) => netFails.push({ err: e.errorText, blocked: e.blockedReason, cors: e.corsErrorStatus }));
+	const probe = await pg.evaluate(async () => {
+		const u = "https://huggingface.co/onnx-community/granite-embedding-97m-multilingual-r2-ONNX/resolve/536a9f241cb3f02a9c5995a1e708c784bd274859/config.json";
+		try { const r = await fetch(u, { credentials: "omit", referrerPolicy: "no-referrer", cache: "no-store" }); return { ok: r.ok, status: r.status, url: r.url }; }
+		catch (e) { return { error: String(e) }; }
+	});
+	console.log("probe fetch:", JSON.stringify(probe), JSON.stringify(netFails));
+	timings.probe = { probe, netFails };
 	await pg.goto(V("#search"));
 	await pg.reload();
 	const turnOn = pg.getByRole("button", { name: /^Turn on/ });

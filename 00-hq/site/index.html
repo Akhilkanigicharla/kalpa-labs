@@ -364,7 +364,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 .skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:8px}</style>
 <link rel="stylesheet" href="/tap.css">
 <script src="/tap.js" defer></script>
-<link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
+<link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/grove.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
 <body class="en">
 <a class="skip" href="#top">Skip to content</a>
 <header class="top">
@@ -373,7 +373,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
   <nav class="links" aria-label="Main">
    <a href="#demo" data-i="nav_live">Live AI</a><a href="#products" data-i="nav_products">Products</a><a href="#how" data-i="nav_how">How it works</a><a href="#founding" data-i="nav_prices">Prices</a><a href="#faq" data-i="nav_faq">FAQ</a>
   </nav>
-  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="te" aria-pressed="false">తెలుగు</button></div>
+  <div class="lang kl-g-pick" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="te" aria-pressed="false">తెలుగు</button></div>
   <button type="button" class="snd" id="snd" aria-pressed="false" aria-label="Nature sounds" title="Breeze and birds"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="x" d="M16.5 9.5l5 5m0-5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
   <a class="btn btn-ghost btn-cta" href="#founding" data-i="cta_salon">Get a free 14-day pilot</a>
  </div>
@@ -466,7 +466,8 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 
 <section class="s" id="how" style="padding-top:0">
  <div class="wrap">
-  <div class="s-head"><h2 data-i="h_h">From "slot undha?" to a confirmed booking</h2></div>
+  <svg class="kl-g-branch" viewBox="0 0 320 40" aria-hidden="true" focusable="false"><path pathLength="1" d="M4 26C60 8 96 34 160 20s104 10 156-6"/><ellipse cx="66" cy="12" rx="11" ry="5" transform="rotate(-24 66 12)"/><ellipse cx="128" cy="31" rx="11" ry="5" transform="rotate(22 128 31)"/><ellipse cx="198" cy="9" rx="11" ry="5" transform="rotate(-20 198 9)"/><ellipse cx="262" cy="29" rx="11" ry="5" transform="rotate(20 262 29)"/></svg>
+  <div class="s-head"><h2 data-i="h_h">From <span data-kl-turn="&quot;slot hai kya?&quot;|&quot;any slot today?&quot;">"slot undha?"</span> to a confirmed booking</h2></div>
   <div class="steps"><div class="vine" aria-hidden="true"><i></i></div>
    <div class="step"><div class="n">1</div><h3 data-i="s1h">Customer messages</h3><p data-i="s1p">On your website chat or Telegram today (WhatsApp next), in Telugu, Hindi, English, or a mix. "Repu" is understood as tomorrow.</p></div>
    <div class="step"><div class="n">2</div><h3 data-i="s2h">BotBhai answers</h3><p data-i="s2p">Prices, timings and free slots from your own business details. It never makes up a price; anything unsure goes to your staff.</p></div>
@@ -479,7 +480,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 <section class="s" id="founding" style="padding-top:0">
  <div class="wrap"><div class="s-head"><h2 data-i="pr_h">Simple prices</h2><p data-i="pr_p">Every plan starts with a free 14-day pilot.</p></div></div>
  <div class="wrap two">
-  <div class="card offer" style="--c:var(--l1)">
+  <div class="card offer kl-g-light" style="--c:var(--l1)">
    <h3 data-i="f_h">Standard plan</h3>
    <div class="big">₹1,499<small data-i="f_per"> / month</small></div>
    <p class="sub" data-i="f1">₹2,999 one-time setup, done for you</p>
@@ -493,7 +494,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
    <p class="fine" data-i="f_stop">Monthly plan. Stop any time with one WhatsApp message.</p>
    <p class="fine" data-i="f4">Optional Social Team add-on: ₹999 / month</p>
   </div>
-  <div class="card offer" id="starter">
+  <div class="card offer kl-g-light" id="starter">
    <h3 data-i="s_h">Not ready for a monthly plan?</h3>
    <div class="plan-row"><b data-i="sp_name">Starter pack</b><span class="amt">₹999<small data-i="s_per"> once</small></span><p data-i="s_p">WhatsApp chat link, a QR poster for your counter, quick replies and a Google Business Profile tidy-up. No monthly fee.</p></div>
    <div class="plan-row"><b data-i="li_name">Lite plan</b><span class="amt">₹999<small data-i="li_per"> / month</small></span><p data-i="s_lite">₹1,999 setup. Chat on your website and Telegram (WhatsApp once Meta approves your number), with bookings, reminders, owner alerts and the dashboard.</p></div>
@@ -559,5 +560,6 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 <div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#founding" data-i="mb2">Free 14-day pilot</a></div>
 
 <script src="/app.js?v=2259e5cf" defer></script>
+<script src="/grove.js" defer></script>
 </body>
 </html>

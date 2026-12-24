@@ -15,7 +15,7 @@ _spec = importlib.util.spec_from_file_location("kit_engine", HERE.parent / "engi
 E = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(E)
 _h = E._h
 sys.path.insert(0, str(HERE))
-from shop_reviews import RV_CSS, reviews  # noqa: E402  (verified buyer reviews block)
+from shop_reviews import RV_CSS, reviews; from shop_moving import GROVE, buybar, gallery  # noqa: E402,E702  (reviews block; moving parts)
 CFG = json.loads((HERE / "shop.json").read_text(encoding="utf-8"))
 UDYAM = "UDYAM-TS-02-0382711"
 SUPPORT = "hustlerlobo29@gmail.com"   # kit buyers' support email (Akhil, 4 Dec 2026); same as SUPPORT in netlify/functions/_kits/pay-core.mjs
@@ -365,9 +365,9 @@ def page(path, title, desc, body, ld, base):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{base}/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ldj}</script>
-<style>{style}</style>{_tap(rel)}{f'<script src="{rel}reviews.js" defer></script>' if 'data-reviews="' in body else ""}</head><body>
+<style>{style}</style>{_tap(rel, "kl-g-" in body)}{f'<script src="{rel}reviews.js" defer></script>' if 'data-reviews="' in body else ""}</head><body>
 <a class="skip" href="#main">Skip to content</a>
-{body.replace('<main class="wrap">', '<main id="main" class="wrap">', 1)}
+{body.replace('<main class="wrap"', '<main id="main" class="wrap"', 1)}
 <footer><div class="wrap"><p class="help"><b>Questions, or a problem with your kit or payment?</b> Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 <nav class="flinks" aria-label="More"><a href="{_pre(base)}/">All exam kits</a><a href="{_pre(base)}/notes/">Free notes</a><a href="{_h(_origin(base))}/privacy#kits">Privacy</a><a href="{_h(_origin(base))}/terms">Terms</a><a href="{_h(_origin(base))}/refunds">Refunds</a><a href="{_h(_origin(base))}/cookies">Cookies</a></nav>
 <p class="note">Not an official product of any exam body; dates come only from official sites. No pass or rank promises.
@@ -413,11 +413,11 @@ def kit_page(d, base):
     # so the free notes are now a "Free first" link just under the lead, above the price
     nlink = (f'<a class="more free1" href="{pre}/notes/{d["id"]}/"><span>Free first: read the {_h(d["short"])} memory notes</span>{CHEV}</a>'
              if notes else "")
-    body = f"""{topbar(base)}<main class="wrap">{crumb(f"{pre}/", "All exam kits")}
+    body = f"""{topbar(base)}<main class="wrap" data-kl-leaves="6">{crumb(f"{pre}/", "All exam kits")}
 <h1>{_h(d['short'])} exam kit</h1><p class="sub">{_h(d['name'])}{(' · <span lang=te>' + _h(d['name_te']) + '</span>') if te and d.get('name_te') else ''}</p>
 <p class="lead">This kit is yours for good: a plan, a tracker and date alerts for {_h(d['short'])}, {syl} ({n} topics).</p>
 {nlink}
-<section class="card offer" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This kit</h2><p class="m">One payment, no expiry</p>{t('once')}</div>
+<section class="card offer kl-g-light" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This kit</h2><p class="m">One payment, no expiry</p>{t('once')}</div>
 <p class="price">{rupees(p['kit'])}</p></div>
 {ticks(["Daily study planner in your phone calendar", "Tracker: tick topics, see % done", "Exam-date alerts"], "ticks sm")}
 {buy}{short_terms()}</section>
@@ -425,7 +425,7 @@ def kit_page(d, base):
 <h2>What you get</h2>{ticks([
     f"<b>Study planner:</b> a daily plan of {d['plan']['topics_per_day']} topics, with revisions on days {', '.join(map(str, d['plan']['revision_days']))}, in your phone calendar.{t('plan')}",
     f"<b>Tracker:</b> a Google Sheet copy plus a phone page; tick topics and see % done per subject.{t('track')}",
-    f"<b>Exam-date alerts:</b> {alerts} ({CFG.get('dates_note', {}).get(d['id']) or (f'{conf} official dates so far; {_h(d['body'])} can still change them' if conf else 'no official date is out yet')}). We add or update a date when {_h(d['body'])} publishes it.{t('alert')}"])}
+    f"<b>Exam-date alerts:</b> {alerts} ({CFG.get('dates_note', {}).get(d['id']) or (f'{conf} official dates so far; {_h(d['body'])} can still change them' if conf else 'no official date is out yet')}). We add or update a date when {_h(d['body'])} publishes it.{t('alert')}"])}{gallery(d['id'], d['short'], pre)}
 <section class="card offer quiet" aria-labelledby="bundle-h"><div class="ph"><div><h2 class="h3" id="bundle-h">All kits bundle</h2><p class="m">{BUNDLE_LINE()}</p></div>
 <p class="price sm">{rupees(p['bundle'])}</p></div>{pay_more('bundle', 'Buy the bundle', base=base)}{short_terms()}</section>
 <h2>Mock tests: use the free ones</h2><p class="prose">Mock-test passes stop working when they expire. We do not sell mock tests. Take free mocks wherever you like and log your scores in the kit's mock sheet.{t('mock')}</p>
@@ -436,7 +436,7 @@ def kit_page(d, base):
 <p class="note">Dates checked {_h(d['checked_on'])}. Official dates come from the official site and can still be changed by it; the rest are shown as not announced until they are.</p>
 <h2>For coaching institutes</h2><p>{rupees(p['institute'])} a copy, at least {p['institute_min']} copies, each with the student's name.</p>{pay_more('institute', 'Order for an institute')}
 <h2>Buying terms</h2>{fine(base)}
-</main>"""
+</main>{buybar(buy, rupees(p['kit']), f"{pre}/notes/{d['id']}/" if notes else "")}"""
     title = f"{d['short']} exam kit: one payment, no expiry"
     if len(title) > 60:
         title = f"{d['short']} kit: one payment, no expiry"
@@ -498,7 +498,7 @@ def tax_page(base):
 <h1>Salary Tax and SIP Planner 2026-27</h1>
 <p class="lead">Old or new tax regime: see which one costs you less, in rupees, on your phone.</p>
 <span class="te" lang="te">పాత లేదా కొత్త పన్ను విధానం: మీకు ఏది తక్కువో రూపాయల్లో చూడండి.</span>
-<section class="card offer" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This planner</h2><p class="m">One payment, no expiry</p></div>
+<section class="card offer kl-g-light" id="buy" aria-labelledby="buy-h"><div class="ph"><div><h2 class="h3" id="buy-h">This planner</h2><p class="m">One payment, no expiry</p></div>
 <p class="price">{rupees(p['kit'])}</p></div>
 {ticks(["Old vs new regime, side by side", "HRA, SIP goal and home-loan tabs", "A self-check tab with 3 worked salaries"], "ticks sm")}
 {pay('kit', 'Buy the tax planner', TAX_ID, base)}{short_terms()}</section>
@@ -537,9 +537,9 @@ def copy_icons(out):
         shutil.copy(ROOT / "00-hq" / "site" / f, pathlib.Path(out) / f)
 
 
-def _tap(pre):
+def _tap(pre, moving=False):
     """Kalpa tap feedback (00-hq/design/tap.css + tap.js, copied into the shop folder by build()); pre ends in "/" or is ""."""
-    return f'<link rel="stylesheet" href="{pre}tap.css"><script src="{pre}tap.js" defer></script><link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css">'
+    return f'<link rel="stylesheet" href="{pre}tap.css"><script src="{pre}tap.js" defer></script><link rel="stylesheet" href="/v2/kalpa-v2.css">{GROVE if moving else ""}<link rel="stylesheet" href="/kui/kalpa-ui.css">'
 
 
 NOT_FOUND = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -569,7 +569,7 @@ def build(out=DIST, base=None):
     for f in ("tap.css", "tap.js"):
         shutil.copy(ROOT / "00-hq" / "design" / f, out / f)
     shutil.copy(HERE / "reviews.js", out / "reviews.js")   # verified buyer reviews on the shop pages (22 Dec 2026)
-    copy_icons(out)
+    copy_icons(out); shutil.copytree(HERE / "img", out / "img", dirs_exist_ok=True)   # icons, and tracker screens for the kit page gallery
     shutil.copy(ROOT / "00-hq" / "site" / "og.png", out / "og.png")
     copy_fonts(out)
     _notes_ids(); _, notes = _NOTES[1].build(out, base)   # kit pages and the footer link to the free notes: build them alongside

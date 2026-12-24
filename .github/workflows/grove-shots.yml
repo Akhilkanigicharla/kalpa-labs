@@ -1,0 +1,33 @@
+name: Page parts on a phone (home, kit page, checkout)
+# The grove kit (00-hq/design/GROVE-10.md) in a real browser at 390 px, with pictures to look at. The pictures go to the
+# bot-only branch shots/grove (force-pushed each run, like shots/tab-lifeboat; nothing else lives there). No secrets.
+on:
+  pull_request:
+    paths: ["00-hq/design/grove*", "00-hq/design/test_grove_feel.py", ".github/workflows/grove-shots.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write   # only for the bot-only branch shots/grove
+concurrency:
+  group: grove-shots-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  phone:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
+      - run: node 00-hq/design/render_pay_pages.mjs
+      - run: python 00-hq/design/test_grove_feel.py --shots /tmp/grove
+      - name: Push the pictures to shots/grove
+        if: always() && github.event.pull_request.head.repo.fork != true
+        env: { TOKEN: "${{ github.token }}", REPO: "${{ github.repository }}" }
+        run: |
+          cd /tmp/grove
+          git init -q -b shots/grove
+          git add -A
+          git -c user.name=kalpa-bot -c user.email=actions@users.noreply.github.com commit -qm "Grove kit phone pictures"
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" shots/grove

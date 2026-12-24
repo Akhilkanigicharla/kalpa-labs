@@ -81,8 +81,8 @@ def test_no_promises_and_no_script(site):
         h = html(site, p).lower()
         text = re.sub(r"<style>.*?</style>|<[^>]+>", " ", h, flags=re.S)
         assert not re.search(r"guarantee|100%|sure success|only today|hurry", text), p
-        # the only scripts are the shared Kalpa tap feedback file (Akhil, 12 Dec 2026) and reviews.js (22 Dec 2026), never inline code
-        rest = re.sub(r'<script src="[^"]*(tap|reviews)\.js" defer></script>', "", h.replace('<script type="application/ld+json">', ""))
+        # the only scripts are the shared Kalpa tap feedback file (Akhil, 12 Dec 2026) reviews.js (22 Dec) and grove.js (24 Dec 2026), never inline code
+        rest = re.sub(r'<script src="[^"]*(tap|reviews|grove)\.js" defer></script>', "", h.replace('<script type="application/ld+json">', ""))
         assert "<script>" not in h and "<script " not in rest, p
         assert "default-src 'none'" in h
 
@@ -100,7 +100,7 @@ def test_dist_is_fresh_and_the_deployed_copy_matches(tmp_path):
     delivery line or the Telugu font. dist must equal a fresh build, and the site copy must equal dist byte for byte."""
     out, pages = S.build(tmp_path / "dist")
     site = ROOT / "00-hq" / "site" / "kits"
-    for p in pages + ["tap.css", "tap.js", "reviews.js", *S.ICONS] + [f"fonts/{f.name}" for f in (out / "fonts").iterdir()]:
+    for p in pages + ["tap.css", "tap.js", "reviews.js", *S.ICONS, *(f"img/{f.name}" for f in (S.HERE / "img").iterdir())] + [f"fonts/{f.name}" for f in (out / "fonts").iterdir()]:
         fresh = (out / p).read_bytes()
         assert (S.DIST / p).read_bytes() == fresh, f"{p}: dist is stale, run python3 03-kits/shop/build_shop.py"
         assert (site / p).read_bytes() == fresh, f"{p}: copy 03-kits/shop/dist/{p} to 00-hq/site/kits/{p}"

@@ -146,3 +146,5 @@
 {"at": "2026-12-24T02:22Z", "task": "R-b1-post-20261224", "lesson": "Vigil asked: leaked working (talks about the prompt): \"The task asks\": a reader can't use this; cut it; leaked working (our prompt's labels): \"Vigil\": a reader can't use this; cut it"}
 {"at": "2026-12-24T03:22Z", "task": "R-b1-post-20261224", "lesson": "Vigil asked: leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it; leaked working (talks about the prompt): \"The task asks\": a reader can't use this; cut it"}
 {"at": "2026-12-24T03:24Z", "task": "R-b1-goldfish-20261224", "lesson": "Vigil asked: needs at least 2 source link(s) (https://...), found 0"}
+{"at": "2026-12-24T04:15Z", "task": "R-b1-post-20261224", "lesson": "Vigil asked: leaked working (talks about the prompt): \"the prompt says\": a reader can't use this; cut it; leaked working (our prompt's labels): \"Vigil\": a reader can't use this; cut it"}
+{"at": "2026-12-24T04:18Z", "task": "R-b1-goldfish-20261224", "lesson": "Vigil asked: leaked working (chat filler): \"I hope this helps\": a reader can't use this; cut it"}

@@ -22,7 +22,7 @@ from __future__ import annotations
 
 import argparse
 import base64
-import hashlib
+import hashlib, ig_login  # noqa: E401  ig_login: Instagram API with Unified Login (24 Dec 2026)
 import json
 import os
 import pathlib
@@ -803,7 +803,7 @@ def post_telegram(item, st, env):
 
 def ig_limit_ok(env) -> bool:
     try:
-        r = HTTP("GET", f"https://graph.instagram.com/v23.0/{env['IG_USER_ID']}/content_publishing_limit",
+        r = HTTP("GET", f"{ig_login.account(env)}/content_publishing_limit",
                  params={"fields": "quota_usage", "access_token": env["IG_ACCESS_TOKEN"]})
         used = (r.get("data") or [{}])[0].get("quota_usage", 0)
     except RuntimeError:
@@ -816,7 +816,7 @@ def post_instagram(item, st, env):
         raise RuntimeError("Instagram needs a picture and this post has none")
     if not ig_limit_ok(env):
         raise RuntimeError("Instagram daily cap reached, try tomorrow")
-    base = f"https://graph.instagram.com/v23.0/{env['IG_USER_ID']}"
+    base = ig_login.account(env)  # graph.facebook.com for new apps (Unified Login)
     c = HTTP("POST", f"{base}/media", form={"image_url": RAW + item["image"], "caption": item["text"],
                                              "access_token": env["IG_ACCESS_TOKEN"]})
     p = HTTP("POST", f"{base}/media_publish", form={"creation_id": c["id"], "access_token": env["IG_ACCESS_TOKEN"]})
@@ -1049,7 +1049,7 @@ def refresh(env=None) -> dict:
     env = os.environ if env is None else env
     st = state()
     out = {}
-    jobs = {"IG_ACCESS_TOKEN": ("https://graph.instagram.com/refresh_access_token", "ig_refresh_token"),
+    jobs = {**ig_login.refresh_job(env),  # the new Instagram token is not refreshed this way
             "THREADS_ACCESS_TOKEN": ("https://graph.threads.net/refresh_access_token", "th_refresh_token")}
     for name, (url, grant) in jobs.items():
         if not env.get(name):

@@ -470,8 +470,8 @@ class Leads(Base):
 
 class Refresh(Base):
     def test_refresh_without_secret_writer_says_so(self):
-        os.environ["IG_ACCESS_TOKEN"] = "i" * 20
-        self.assertIn("NOT saved", ap.refresh()["IG_ACCESS_TOKEN"])
+        os.environ["THREADS_ACCESS_TOKEN"] = "i" * 20  # the new Instagram token is not refreshed (test_ig_login.py)
+        self.assertIn("NOT saved", ap.refresh()["THREADS_ACCESS_TOKEN"])
 
 
 class TelegramChannelPick(Base):

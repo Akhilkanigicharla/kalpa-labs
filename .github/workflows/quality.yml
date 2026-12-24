@@ -114,6 +114,9 @@ jobs:
       - run: python3 00-hq/design/test_motion.py   # proposed 20-transition motion kit, static checks (reel, 22 Dec 2026)
       - run: node 00-hq/agents/tooling.test.mjs
       - run: python3 00-hq/tools/test_file_size_check.py && python3 00-hq/tools/file_size_check.py --md | tee -a "$GITHUB_STEP_SUMMARY"   # one job per file, new code <= 300 lines (Akhil's reel, 23 Dec 2026)
+      - name: Customer forms, 15 checks (Akhil's reel, 24 Dec 2026)
+        shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
+        run: python3 00-hq/tools/test_form_check.py && python3 00-hq/tools/form_check.py --md | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Prompt cruft check (A553, Anthropic prompt-audit signals on CLAUDE.md + our skills, no model; Akhil's reel 23 Dec 2026)
         shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
         run: python3 00-hq/tools/test_prompt_cruft_check.py && python3 00-hq/tools/prompt_cruft_check.py --md | tee -a "$GITHUB_STEP_SUMMARY"
@@ -184,6 +187,7 @@ jobs:
       - run: npm ci --no-audit --no-fund
         working-directory: 00-hq/site
       - run: node --test 00-hq/site/tests/kit-pay.test.mjs  # kit checkout, Razorpay API mocked
+      - run: node --test 00-hq/site/tests/lead-alert.test.mjs  # Telegram line when a contact request lands: no personal details, one a minute, off without env
       - run: node --test 00-hq/site/tests/reviews.test.mjs  # verified buyer reviews: signed link, consent, all ratings shown, delete, ask off by default
       - run: node --test 00-hq/site/tests/kit-delivery.test.mjs 03-kits/delivery/kit-mailer.test.mjs  # kit webhook: alert/mail failures, duplicates, bad signatures; Apps Script mailer with fake Google services
       - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs 00-hq/site/tests/app-paypal.test.mjs 00-hq/site/tests/app-stand.test.mjs
@@ -432,6 +436,7 @@ jobs:
           bad=""
           for l in ro es de fr pt hi ja ru id it tr pl; do LANG_CODE=$l node tests/e2e/i18n.e2e.mjs || bad="$bad $l"; done
           if [ -n "$bad" ]; then echo "languages with English left:$bad"; exit 1; fi
+      - run: node tests/e2e/v28.e2e.mjs         # v2.8 restore points, locked backup file, Someday card in real Chrome
       - run: node tests/e2e/newuser.e2e.mjs     # v2.7 review: a new user in real Chrome (first popup, closed window, Save & close, 2-window schedule)
       - run: node tests/e2e/share-page.e2e.mjs   # 2.7: share + invite pages in 7 languages at 390 px, and the hand-off to Tab Lifeboat
       - run: node tests/e2e/a11y.e2e.mjs

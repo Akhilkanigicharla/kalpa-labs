@@ -94,7 +94,9 @@ export async function saveBrief(req, { store, ip, now = Date.now() } = {}) {
   const b = await readJson(req);
   if (b === BIG) return tooBig();
   if (!b) return json(400, { error: "That form did not come through. Please try again." });
-  if (b.website) return json(200, { ok: true, id: randomBytes(12).toString("hex") });   // honeypot filled: quietly drop
+  // Hidden bot trap filled: say so. It used to answer "ok" with an id that was never saved, so a buyer whose autofill tool filled
+  // the trap could pay for a brief we did not have (24 Dec 2026, FORM-CHECKS 5).
+  if (b.website) return json(400, { error: "That did not go through. Please press the button once more." });
   if (!(Number(b.elapsed) >= MIN_FILL_MS)) return json(400, { error: "Please take a moment to fill the form, then send it." });
   const { brief, errs } = checkBrief(b);
   if (errs.length) return json(400, { error: errs.join(" "), errors: errs });

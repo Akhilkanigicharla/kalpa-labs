@@ -88,8 +88,9 @@
       if (btn.disabled) return;
       if ($("topic").value.trim().length < 5) { say(m, "Please say what the video is about (at least a few words).", "err"); $("topic").focus(); return; }
       if (!$("agree").checked) { say(m, "Please tick the box about private details.", "err"); $("agree").focus(); return; }
-      var body = { website: $("website").value, elapsed: Date.now() - shown, agree: "yes" };
+      var trap = $("leave-empty"), body = { website: trap.value, elapsed: Date.now() - shown, agree: "yes" };
       fields.forEach(function (k) { body[k] = $(k).value; });
+      trap.value = "";   // if an autofill tool filled the hidden bot trap, the next try goes through
       busy(btn, true); say(m, "Saving…", "");
       post("/map-story/api/brief", body).then(function (r) { return r.json(); }).then(function (j) {
         if (!j.ok) { say(m, j.error || "Please try again.", "err"); return; }

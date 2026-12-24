@@ -15,6 +15,7 @@ import type { GroupRule } from "../../lib/autogroup";
 import { describe as describeSchedule, type Schedule } from "../../lib/schedule";
 import { decodeShare, type Target, targetUrl } from "../../lib/share";
 import { LANG, startI18n } from "../../lib/i18n-dom";
+import { wireBackupFile } from "./backup-file"; import "./points-ui";
 /** v2.6: a confirmation box in the page itself, in the person's language. Cancel has the focus, Esc cancels. */
 const ask = (text: string) => new Promise<boolean>((done) => {
   const box = document.getElementById("ask-box") as HTMLDialogElement;
@@ -213,33 +214,7 @@ $("dupes").addEventListener("change", async () => {
   try { await browser.storage.local.set({ openDupes: on }); $("dupes-msg").textContent = dupesText(on); }
   catch { $<HTMLInputElement>("dupes").checked = !on; $("dupes-msg").textContent = "Could not save the setting. Try again."; }
 });
-$("download").addEventListener("click", async () => {
-  const r = await send<{ fileName: string; json: string }>({ type: "export" });
-  if (!r.ok) { $("download-msg").textContent = err(r.error); return; }
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([r.json], { type: "application/json" })); a.download = r.fileName; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-  $("download-msg").textContent = `Saved ${r.fileName} to your Downloads folder.`;
-  $("backup-age").textContent = "Last backup file: today."; $("backup-age").classList.remove("warn");
-});
-
-let pending = "";
-$("restore-file").addEventListener("change", async () => {
-  const f = $<HTMLInputElement>("restore-file").files?.[0]; const go = $<HTMLButtonElement>("restore-go");
-  pending = ""; go.hidden = true;
-  if (!f) { $("restore-preview").textContent = ""; return; }
-  if (f.size > 50 * 1024 * 1024) { $("restore-preview").textContent = "That file is over 50 MB, too big to be a Tab Lifeboat backup."; return; }
-  const text = await f.text();
-  const r = await send<{ sessions: number; tabs: number; groups: number; skipped: number }>({ type: "preview-backup", text });
-  if (!r.ok) { $("restore-preview").textContent = err(r.error); return; }
-  $("restore-preview").textContent = `${plural(r.sessions, "session")}, ${plural(r.tabs, "tab")}, ${plural(r.groups, "group")}${r.skipped ? ` (${n(r.skipped)} unsafe or empty links left out)` : ""}. Restoring adds only sessions that are new or changed.`;
-  pending = text; go.hidden = !r.sessions;
-});
-$("restore-go").addEventListener("click", async () => {
-  const r = await send<{ sessions: number }>({ type: "restore-backup", text: pending });
-  $("restore-preview").textContent = r.ok ? `Added ${plural(r.sessions, "session")}.` : err(r.error);
-  $<HTMLButtonElement>("restore-go").hidden = true; pending = ""; await refresh();
-});
+wireBackupFile(send, refresh);   // download, restore (plain or locked) and the v2.8 locked file: backup-file.ts
 
 let previewT: ReturnType<typeof setTimeout> | undefined;
 $("importText").addEventListener("input", () => {  // wait for a pause before parsing a big paste (UX pattern 7)

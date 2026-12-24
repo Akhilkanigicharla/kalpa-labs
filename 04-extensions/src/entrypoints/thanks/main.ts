@@ -17,6 +17,7 @@ const day = (t: number) => new Date(t).toLocaleDateString(LANG === "en" ? "en-GB
 $("go-pro").addEventListener("click", () => void browser.tabs.update({ url: browser.runtime.getURL("/options.html#pro" as "/options.html") }));
 void (async () => {
   const drive = await send<{ ready?: boolean }>({ type: "drive-status" });
+  const driveLine = document.querySelector<HTMLElement>("#first p"); if (driveLine) driveLine.hidden = drive.ok && drive.ready === false;   // v2.9: no Drive promise while Drive isn't available
   for (const u of unlocksFor(!(drive.ok && drive.ready === false))) { const li = document.createElement("li"); li.textContent = u; $("unlocked").append(li); }
   const st = await send<ProState & { app?: boolean }>({ type: "licence-status" });
   const line = $("plan-line");

@@ -26,6 +26,7 @@ Plugin (not copied, loaded by Claude Code): HyperFrames `hyperframes@hyperframes
 Our own skills (not third-party): `short-answers` (adapted, see its header) and `diagrams` (A77, written 22 Oct 2026). No Anthropic security skill was vendored on 22 Oct 2026: the only one, `claude-security`, is proprietary; see `00-hq/research/agent-tooling-2026-10-22.md`.
 
 humanizer stays on commit `0ef9fe5` on purpose: its 4.0.0 (`b48c832`, 9 Nov 2026) lets the skill add details it "knows to be true", which breaks Kalpa's rule that every claim needs a checked source. Recheck on the next release.
+Rechecked 24 Dec 2026 at 5.0.2 (`772ddef`): it still allows adding "a fact you know to be true even when the draft and supplied sources don't mention it", so the pin stays.
 
 Kalpa rules still win: make-interfaces-feel-better is applied inside the Kalpavruksha system (`00-hq/design/`), never as a second styling system. line-art-animation must use Kalpavruksha paper/ink colours from `00-hq/design/tokens.css` instead of its own palette, and its `references/matching.md` X-video download tip is not used (no scraping). Design skills must use the Kalpavruksha system in `00-hq/design/` (CLAUDE.md rule 6); security-audit runs only on our own code.
 

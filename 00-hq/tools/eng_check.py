@@ -560,8 +560,7 @@ def run(name):
         add("Inline on*= handlers", not handlers, ", ".join(handlers[:4]))
         spa = re.search(r'from = "/\*"\s*\n\s*to = "/index\.html"\s*\n\s*status = 200', conf)
         has404 = bool(spa) or any(p.name.startswith("404") for p in pages) or (ROOT / web / "404.html").exists() or (ROOT / web / "pages/404.astro").exists() \
-            or (ROOT / web).parent.joinpath("src/pages/404.astro").exists() \
-            or (ROOT / web).parent.joinpath("404.html").exists()  # Astro source, so an unbuilt dist/ doesn't fail it; or an app served in a folder of a site whose 404 covers it (Ledger Peaks)
+            or any((ROOT / web).parent.joinpath(f).exists() for f in ("src/pages/404.astro", "404.html"))  # Astro source (unbuilt dist/ passes); or an app in a folder of a site whose 404 covers it (Ledger Peaks)
         add("Custom 404 page", has404, "single-page app: unknown paths open the app" if spa else "" if has404 else "add a 404 page")
     blank = [p.name for p in pages if blank_without_noopener(p.read_text(encoding="utf-8", errors="ignore"))]
     add("target=_blank has rel=noopener", not blank, ", ".join(blank[:4]))

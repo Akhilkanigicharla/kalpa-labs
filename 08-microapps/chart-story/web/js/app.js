@@ -206,7 +206,11 @@ async function boot() {
     else if (mod && e.key.toLowerCase() === 'y' && !typing) { e.preventDefault(); redo(); }
     else if (e.key === ' ' && !typing && !(e.target && /^(BUTTON|A|SUMMARY)$/.test(e.target.tagName))) { e.preventDefault(); preview.toggle(); }
   });
-  window.addEventListener('resize', debounce(() => preview.resize(), 120));
+  // The step tabs stick just under the header; on a phone the header wraps to two rows, so track its real height.
+  const topBar = $('header.top');
+  const topH = () => { if (topBar) document.documentElement.style.setProperty('--top-h', `${topBar.offsetHeight}px`); };
+  topH();
+  window.addEventListener('resize', debounce(() => { topH(); preview.resize(); }, 120));
   window.addEventListener('offline', () => toast('You are offline. Editing and making videos still work; live data and Pro checks wait until you are back.', { kind: 'warn', ms: 8000 }));
   window.addEventListener('online', () => toast('Back online.', { ms: 2500 }));
   $('#forget').addEventListener('click', async () => {

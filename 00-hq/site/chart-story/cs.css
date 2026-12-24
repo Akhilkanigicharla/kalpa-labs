@@ -5,8 +5,10 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--f-body);line-height:1.55;overflow-x:hidden}
-.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--panel);color:var(--fg);padding:10px 14px;border-radius:var(--r-s)}
+.skip{position:absolute;left:-999px;top:8px;z-index:50;background:var(--panel);color:var(--fg);padding:10px 16px;border-radius:var(--r-s)}
 .skip:focus{left:8px}
+/* [hidden] always wins over a component's own display (the grid pager and Pro pay row set display:flex) */
+[hidden]{display:none!important}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .muted{color:var(--muted)} .small{font-size:.875rem} .mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
 .row{display:flex;gap:8px;align-items:center}.row.wrap{flex-wrap:wrap}.row.end{justify-content:flex-end}
@@ -41,7 +43,7 @@ input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--a
 input[type=radio],input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--accent);margin:0}
 input[type=color]{width:52px;padding:4px;cursor:pointer}
 input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 20%,transparent)}
-.f{display:block;font-weight:500;margin:14px 0 6px}
+.f{display:block;font-weight:500;margin:16px 0 6px}
 .f input,.f select,.f textarea{margin-top:6px;font-weight:400}
 .count{float:right;color:var(--muted);font-size:.8125rem;font-weight:500}
 .hint{color:var(--muted);font-size:var(--t-sm);margin:6px 0}
@@ -88,15 +90,15 @@ html:not(.ready) .skel-box{background:linear-gradient(90deg,var(--soft) 25%,colo
 
 /* tabs: stick under the header while the step is scrolled (a fixed bottom bar would sit under Netlify's badge on phones) */
 .panel{min-width:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);box-shadow:var(--shadow);padding:4px 16px 20px}
-.tabs{position:sticky;top:61px;z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--panel);border-bottom:1px solid var(--rule);padding:6px 0}
+.tabs{position:sticky;top:var(--top-h,61px);z-index:5;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--panel);border-bottom:1px solid var(--rule);padding:6px 0}
 .tabs [role=tab]{min-height:48px;border:0;background:transparent;color:var(--muted);font:inherit;font-weight:600;border-radius:var(--r-s);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;font-size:.875rem}
 .tabs [role=tab] .n{font-family:var(--f-mono);font-size:.75rem;font-weight:500}
 .tabs [role=tab][aria-selected=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)}
 @media (min-width:760px){.tabs{grid-template-columns:repeat(4,auto);justify-content:start}
-  .tabs [role=tab]{flex-direction:row;gap:6px;padding:0 14px;font-size:var(--t-sm)}}
+  .tabs [role=tab]{flex-direction:row;gap:6px;padding:0 16px;font-size:var(--t-sm)}}
 .pane{padding-top:4px}
 .pane:focus-visible{outline-offset:4px}
-.ph{font-size:1.25rem;margin:14px 0 10px}
+.ph{font-size:1.25rem;margin:16px 0 10px}
 .sub{font-size:1rem;margin:20px 0 8px}
 
 /* segmented source picker and pills */
@@ -106,15 +108,15 @@ html:not(.ready) .skel-box{background:linear-gradient(90deg,var(--soft) 25%,colo
 .src-pane{margin-top:12px}
 .seg-f{display:flex;flex-wrap:wrap;gap:8px}
 .seg-f legend{width:100%}
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);cursor:pointer;font-weight:500}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);cursor:pointer;font-weight:500}
 .pill:has(input:checked){border-color:var(--accent);background:color-mix(in srgb,var(--accent) 8%,var(--panel))}
 .pill:has(input:disabled){opacity:.55;cursor:not-allowed}
 .pill.colour input{width:40px;min-height:32px;height:32px;padding:2px}
 .tag{font-size:.75rem;font-weight:600;padding:2px 6px;border-radius:999px;background:color-mix(in srgb,var(--gold) 22%,transparent);color:var(--fg)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
-.chip{min-height:44px;padding:0 14px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--fg);font:inherit;font-weight:500;cursor:pointer;text-align:left}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--rule);border-radius:999px;background:var(--panel);color:var(--fg);font:inherit;font-weight:500;cursor:pointer;text-align:left}
 .chip:hover{border-color:var(--accent)}
-.drop{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;min-height:140px;padding:18px;border:2px dashed var(--rule);border-radius:var(--r-m);cursor:pointer;transition:border-color .15s,background-color .15s}
+.drop{display:flex;flex-direction:column;gap:6px;align-items:center;justify-content:center;text-align:center;min-height:140px;padding:16px;border:2px dashed var(--rule);border-radius:var(--r-m);cursor:pointer;transition:border-color .15s,background-color .15s}
 .drop.over,.drop:focus-within{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}
 .drop input{max-width:280px}
 .drop-t{font-weight:600}
@@ -144,15 +146,18 @@ fieldset.form-grid legend{grid-column:1/-1}
 
 /* issues */
 .issues{display:grid;gap:8px}
-.issue{border:1px solid var(--rule);border-left:4px solid var(--warn);border-radius:var(--r-s);padding:8px 12px;background:var(--panel)}
-.issue.error{border-left-color:var(--bad)}
+.issue{border:1px solid color-mix(in srgb,var(--warn) 45%,var(--rule));border-radius:var(--r-s);padding:8px 12px;background:color-mix(in srgb,var(--warn) 7%,var(--panel))}
+.issue.error{border-color:color-mix(in srgb,var(--bad) 45%,var(--rule));background:color-mix(in srgb,var(--bad) 6%,var(--panel))}
 .issue p{margin:0 0 6px}
 .ok-line{color:var(--ok);margin:0;font-weight:500}
 
 /* grid editor */
 .grid-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .pager{display:flex;align-items:center;gap:8px;margin:8px 0}
-.grid-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border:1px solid var(--rule);border-radius:var(--r-s)}
+/* position:relative keeps the screen-reader-only caption and "Remove" header inside the scroller: an absolute box whose
+   containing block is the page escaped the scroll clip at the table's far edge (~520 px), so phones saw a page wider than
+   the screen and zoomed the layout viewport out. scroll-padding keeps a focused cell clear of the sticky name column. */
+.grid-wrap{position:relative;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;border:1px solid var(--rule);border-radius:var(--r-s);scroll-padding-inline-start:128px}
 .grid{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 .grid th,.grid td{border-bottom:1px solid var(--rule);padding:2px;text-align:left;font-weight:500}
 .grid thead th{background:var(--soft);font-size:.8125rem}
@@ -177,7 +182,7 @@ fieldset.form-grid legend{grid-column:1/-1}
 /* export */
 progress{width:100%;height:12px;accent-color:var(--accent)}
 .progress-box{margin:8px 0;padding:12px;border:1px solid var(--rule);border-radius:var(--r-m)}
-.result{padding:14px;margin:8px 0;border:1px solid color-mix(in srgb,var(--ok) 40%,var(--rule));border-radius:var(--r-m);background:color-mix(in srgb,var(--ok) 6%,var(--panel))}
+.result{padding:16px;margin:8px 0;border:1px solid color-mix(in srgb,var(--ok) 40%,var(--rule));border-radius:var(--r-m);background:color-mix(in srgb,var(--ok) 6%,var(--panel))}
 .pro{margin-top:20px;padding:16px;border:1px solid var(--rule);border-radius:var(--r-l)}
 .pro h3{margin:0 0 8px}
 .ticks{padding-left:0;list-style:none;margin:8px 0}
@@ -195,7 +200,7 @@ progress{width:100%;height:12px;accent-color:var(--accent)}
 
 /* toasts + dialog */
 .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,460px)}
-.toast{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:var(--r-m);background:var(--fg);color:var(--bg);box-shadow:var(--shadow);animation:pop .2s ease-out;transition:opacity .2s,transform .2s}
+.toast{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:var(--r-m);background:var(--fg);color:var(--bg);box-shadow:var(--shadow);animation:pop .2s ease-out;transition:opacity .2s,transform .2s}
 .toast span{flex:1;font-size:var(--t-sm)}
 .toast.error{background:var(--bad);color:#fff}
 .toast.out{opacity:0;transform:translateY(6px)}
@@ -213,7 +218,7 @@ dialog h2{margin:0 0 8px;font-size:1.25rem}
 .alert p{margin:0 0 8px;color:var(--fg)}
 
 footer{max-width:1240px;margin:40px auto 0;padding:24px 16px;border-top:1px solid var(--rule);color:var(--muted);font-size:.875rem;line-height:2}
-footer a{margin-right:16px;display:inline-block;min-height:24px}
+footer a{margin-right:16px;display:inline-flex;align-items:center;min-height:44px}
 
 @media (max-width:420px){.types{grid-template-columns:1fr}.seg button{font-size:.8125rem}.intro{align-items:flex-start}.cs-tree{width:64px;height:64px}}
 @media (prefers-reduced-motion:reduce){

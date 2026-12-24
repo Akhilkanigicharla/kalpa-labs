@@ -19,7 +19,7 @@ Anything that looks like a key or token is replaced with [redacted] before it is
   issues    open GitHub issues.
   money     checkout drop-off counts per item from Razorpay (PR 212), when the nightly run has the key: counts only.
   links     the docs map (00-hq/tools/docs_map.py): which page links to which, so the brain can follow links.
-Run:  kb_build.py OUT.sqlite [--repo DIR] [--no-prs] [--dropoff dropoff.json] [--gzip]
+Run:  kb_build.py OUT.sqlite [--repo DIR] [--no-prs] [--dropoff dropoff.json] [--vectors] [--gzip]
 A GitHub workflow (brain-kb.yml) runs it every night and on every merge to main, and puts the gzipped file on the
 `brain-kb` branch; the brain downloads it from there (Knowledge.refresh in brain.py).
 """
@@ -102,12 +102,12 @@ def repo_files(repo):
     return sorted(f.replace(os.sep, "/") for f in files)
 
 
-def merged_prs(repo_name, token, pages=12):
-    """(number, title, merged_at, body) of merged pull requests, newest first."""
+def merged_prs(repo_name, token, pages=12, state="closed"):
+    """(number, title, merged_at, body) of merged pull requests, newest first; state="open": open ones, merged_at ''."""
     out = []
     for page in range(1, pages + 1):
         req = urllib.request.Request(
-            f"https://api.github.com/repos/{repo_name}/pulls?state=closed&sort=updated&direction=desc&per_page=100&page={page}",
+            f"https://api.github.com/repos/{repo_name}/pulls?state={state}&sort=updated&direction=desc&per_page=100&page={page}",
             headers={"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json", "User-Agent": "kalpa-brain-kb"})
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -117,7 +117,8 @@ def merged_prs(repo_name, token, pages=12):
             break
         if not batch:
             break
-        out += [(p["number"], p["title"], p["merged_at"], p.get("body") or "") for p in batch if p.get("merged_at")]
+        out += [(p["number"], p["title"], p["merged_at"] or "", p.get("body") or "") for p in batch
+                if p.get("merged_at") or state == "open"]
     return out
 
 
@@ -229,6 +230,9 @@ def build(out, repo, prs=True, repo_name="Akhilkanigicharla/kalpa-labs", dropoff
             body = re.sub(r"<!--[\s\S]*?-->", "", body)
             rows.append((f"PR {num}: {title}", redact(body[:1200]), f"PR {num}", "pr", (merged or "")[:10]))
             n["prs"] += 1
+        for num, title, _, body in merged_prs(repo_name, token, pages=1, state="open"):  # what each open one is about
+            rows.append((f"PR {num} (open, not merged): {title}", redact(re.sub(r"<!--[\s\S]*?-->", "", body)[:1200]),
+                         f"PR {num}", "pr", today))
         for i in open_issues(repo_name, token):
             rows.append((f"Issue {i['number']}: {i['title']}", redact((i.get("body") or "")[:1200]), f"Issue {i['number']}",
                          "issue", (i.get("updated_at") or "")[:10]))
@@ -274,6 +278,9 @@ def main(argv):
     repo = argv[argv.index("--repo") + 1] if "--repo" in argv else os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
     dropoff = argv[argv.index("--dropoff") + 1] if "--dropoff" in argv else None
     meta = build(out, repo, prs="--no-prs" not in argv, dropoff=dropoff)
+    if "--vectors" in argv:  # meaning search (emb.py); needs the model2vec package, so only in GitHub Actions
+        import emb
+        print(emb.build_vectors(out), file=sys.stderr)
     if "--gzip" in argv:
         with open(out, "rb") as f, gzip.open(out + ".gz", "wb", 9) as g:
             g.write(f.read())

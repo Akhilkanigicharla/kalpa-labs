@@ -101,7 +101,9 @@ await t("chat: first model answers in OpenAI shape, inputs cleaned and capped", 
   const j = await r.json();
   assert.equal(j.choices[0].message.content, '{"top":[1]}'); assert.equal(j.choices[0].finish_reason, "stop");
   assert.equal(calls.length, 1); assert.equal(calls[0][0], AI_MODELS[0]);
-  assert.equal(calls[0][1].max_tokens, 2048); assert.deepEqual(calls[0][1].messages.map((m) => m.role), ["system", "user"]); });
+  assert.equal(calls[0][1].max_tokens, 2048);
+  const small = JSON.stringify({ max_tokens: 20, messages: [{ role: "user", content: "x" }] });
+  await handleFetch(req("/v1/chat/completions", { method: "POST", body: small }), { ...env(), AI }); assert.equal(calls[1][1].max_tokens, 512); assert.deepEqual(calls[0][1].messages.map((m) => m.role), ["system", "user"]); });
 await t("chat: falls to the next model on error or empty", async () => {
   const seen = []; const AI = { run: async (m) => { seen.push(m); if (seen.length === 1) throw new Error("4006 neurons"); return { choices: [{ message: { content: "ok" } }] }; } };
   const r = await handleFetch(req("/v1/chat/completions", { method: "POST", body: chatBody }), { ...env(), AI });
@@ -109,7 +111,12 @@ await t("chat: falls to the next model on error or empty", async () => {
 await t("chat: every model fails = 503 with an OpenAI error body", async () => {
   const AI = { run: async () => ({ response: "" }) };
   const r = await handleFetch(req("/v1/chat/completions", { method: "POST", body: chatBody }), { ...env(), AI });
-  assert.equal(r.status, 503); assert.match((await r.json()).error.message, /no Workers AI/); });
+  assert.equal(r.status, 503); const m = (await r.json()).error.message;
+  assert.match(m, /no Workers AI/); assert.match(m, /empty answer \(response\)/); });
+await t("chat: a thrown model error is named in the 503", async () => {
+  const AI = { run: async () => { throw new Error("5007: model not found"); } };
+  const r = await handleFetch(req("/v1/chat/completions", { method: "POST", body: chatBody }), { ...env(), AI });
+  assert.match((await r.json()).error.message, /glm-4.7-flash: 5007: model not found/); });
 await t("chat: bad json 400, no binding 503, too big 413", async () => {
   let r = await handleFetch(req("/v1/chat/completions", { method: "POST", body: "{" }), { ...env(), AI: { run: async () => ({}) } }); assert.equal(r.status, 400);
   r = await handleFetch(req("/v1/chat/completions", { method: "POST", body: chatBody }), env()); assert.equal(r.status, 503);

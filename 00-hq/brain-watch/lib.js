@@ -69,6 +69,14 @@ export function decide(active, any, alerted, nowSec, quietMin) {
 
 export const AI_MODELS = ["@cf/zai-org/glm-4.7-flash", "@cf/google/gemma-4-26b-a4b-it"];
 const MAX_CHAT = 64 * 1024;
+const MIN_TOKENS = 512;
+
+// A short description of a reply's shape (keys only, never its text), for the error line.
+function shapeOf(r) {
+  if (!r || typeof r !== "object") return typeof r;
+  const c = r.choices && r.choices[0];
+  return Object.keys(r).slice(0, 6).join(",") + (c ? ` | finish ${c.finish_reason}` : "");
+}
 
 // Pull the answer text out of whichever shape the model returns ({response}, OpenAI choices, or Responses output).
 export function answerText(r) {
@@ -87,17 +95,21 @@ export async function chat(env, body) {
   const msgs = Array.isArray(req.messages) ? req.messages.filter((m) => m && typeof m.content === "string" &&
     ["system", "user", "assistant"].includes(m.role)).map((m) => ({ role: m.role, content: m.content })) : [];
   if (!msgs.length) return { status: 400, error: "no messages" };
-  const max_tokens = Math.min(Math.max(Number(req.max_tokens) || 1024, 16), 2048);
+  // GLM-4.7-Flash and Gemma 4 think before they answer, and the thinking counts toward max_tokens (Cloudflare's model
+  // pages, read 23 Dec 2026), so a small cap leaves the answer empty: never ask for fewer than MIN_TOKENS.
+  const max_tokens = Math.min(Math.max(Number(req.max_tokens) || 1024, MIN_TOKENS), 2048);
   const temperature = Math.min(Math.max(Number(req.temperature ?? 0.2), 0), 1);
+  const why = [];
   for (const model of AI_MODELS) {
     try {
       const out = await env.AI.run(model, { messages: msgs, max_tokens, temperature });
       const text = answerText(out).replace(/<think>[\s\S]*?<\/think>/g, "").trim();
       if (text) return { status: 200, json: { id: "bw-" + Date.now(), object: "chat.completion", model,
         choices: [{ index: 0, message: { role: "assistant", content: text }, finish_reason: "stop" }] } };
-    } catch (e) { /* next model; quota or capacity errors fall through */ }
+      why.push(`${model}: empty answer (${shapeOf(out)})`);
+    } catch (e) { why.push(`${model}: ${String((e && e.message) || e).slice(0, 160)}`); }   // next model
   }
-  return { status: 503, error: "no Workers AI model answered" };
+  return { status: 503, error: "no Workers AI model answered: " + why.join("; ") };
 }
 
 export async function sendTelegram(env, text, fetchFn = fetch) {

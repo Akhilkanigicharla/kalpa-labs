@@ -31,7 +31,9 @@ jobs:
       - run: python3 00-hq/brain-watch/deploy.py --dry-run
 
   deploy:
-    if: github.event_name != 'pull_request'
+    # A merge with no brain server named would give the Worker a new key the box never gets (beats would stop), so push
+    # runs deploy only when BRAIN_HOST or N8N_ORACLE_HOST is set; otherwise use Run workflow with the host input.
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && (vars.BRAIN_HOST != '' || vars.N8N_ORACLE_HOST != ''))
     needs: test
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -121,7 +123,7 @@ jobs:
         run: |
           for i in $(seq 1 6); do
             code=$(curl -sS --max-time 90 -o r.json -w '%{http_code}' -H "Authorization: Bearer $BEAT_KEY" -H 'content-type: application/json' \
-              -d '{"model":"local","max_tokens":20,"messages":[{"role":"user","content":"Reply with the word OK"}]}' "$WATCH_URL/v1/chat/completions" || true)
+              -d '{"model":"local","max_tokens":600,"messages":[{"role":"user","content":"Reply with the word OK"}]}' "$WATCH_URL/v1/chat/completions" || true)
             if [ "$code" = "200" ]; then python3 -c "import json; d=json.load(open('r.json')); print(d['model'], repr(d['choices'][0]['message']['content'][:40]))"; exit 0; fi
             echo "try $i: HTTP $code $(head -c 200 r.json 2>/dev/null)"; sleep 20
           done; exit 1

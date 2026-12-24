@@ -191,7 +191,7 @@ jobs:
       - run: node --test 00-hq/site/tests/region.test.mjs  # worldwide prices: /api/region + /region.js (rupees in India, dollars elsewhere, EU/UK VAT hold)
       - run: node --test 00-hq/site/tests/pinveil-relay.test.mjs  # PinVeil Phone Veil relay: room/seq/ciphertext checks, replay order, expiry, limits
       - run: node --test 00-hq/site/tests/mapstory.test.mjs  # b8 Map Story: brief, claim after payment, status link, one free change, skill download
-      - run: node --test 00-hq/site/tests/agentteam.test.mjs 08-microapps/agent-team/tools/upload_zip.test.mjs  # b8 Agent Team Template: paid unlock -> 10-minute signed link -> zip; catalog off sale; upload guard
+      - run: node --test 00-hq/site/tests/agentteam.test.mjs 00-hq/site/tests/agentteam-demo.test.mjs 08-microapps/agent-team/tools/upload_zip.test.mjs  # b8 Agent Team Template: paid unlock -> 10-minute signed link -> zip; catalog off sale; upload guard
       - run: node --test 00-hq/site/tests/tlb.test.mjs  # v2.6 Tab Lifeboat licence server: signed test webhooks for every payment case, Dodo faked
 
   site-taps:

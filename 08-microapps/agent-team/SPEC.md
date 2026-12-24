@@ -41,6 +41,6 @@ Proposal only (research note section 4): keep these for the first 10 buyers, the
 4. Setup calls: answer the support mail within one working day; refund the call part if not held in 14 days.
 
 ## Tests
-`node --test 00-hq/site/tests/agentteam.test.mjs 08-microapps/agent-team/tools/upload_zip.test.mjs` (delivery, catalog, tokens, pages, upload guard),
+`node --test 00-hq/site/tests/agentteam.test.mjs 00-hq/site/tests/agentteam-demo.test.mjs 08-microapps/agent-team/tools/upload_zip.test.mjs` (delivery, catalog, tokens, pages, demo in a fake DOM, upload guard),
 `python3 00-hq/site/tests/test_agentteam_demo.py` and `test_tap_sweep.py /agent-team/ /agent-team/download/` (Playwright, CI),
 `python3 00-hq/site/tests/test_seo.py`, `python3 00-hq/site/test_headers.py`.

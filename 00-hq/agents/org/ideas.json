@@ -1223,6 +1223,38 @@
    "rice": 0.0,
    "id": "IDEA0076",
    "at": "2026-12-24T00:56:28Z"
+  },
+  {
+   "title": "Launch a 'BotBhai API' for chatbot integration",
+   "kind": "api",
+   "why": "BotBhai chatbots have the highest success rate (50% good tasks) and are the only product line with active development (2 tasks). Converting this proven capability into a sellable API allows monetization of existing infrastructure without building new core logic, addressing the 'earn more money' goal.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0077",
+   "at": "2026-12-24T01:28:58Z"
+  },
+  {
+   "title": "Standardize Browser Extension QA Process",
+   "kind": "reliability",
+   "why": "Browser extensions have the highest volume (15 tasks) but the lowest rating (3.0 stars) and lowest success rate (40% good). This indicates a reliability issue causing potential churn or lost sales. Implementing a strict QA checklist based on the 9 failed tasks will improve professionalism and reduce support load.",
+   "by": "product-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0078",
+   "at": "2026-12-24T01:28:58Z"
   }
  ]
 }

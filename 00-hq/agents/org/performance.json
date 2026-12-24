@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T00:55:56Z",
+ "at": "2026-12-24T01:28:57Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -542,8 +542,8 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.0,
-   "n": 70,
-   "rejected": 33
+   "n": 71,
+   "rejected": 34
   },
   {
    "agent": "YouTube manager",
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-24T00:55:56Z",
+ "updated": "2026-12-24T01:28:57Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1620,11 +1620,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 70,
+   "tasks": 71,
    "good": 34,
    "stars": 3.0,
-   "score": 3.16,
-   "rank_score": 0.3725,
+   "score": 3.14,
+   "rank_score": 0.3668,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1707,7 +1707,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.3,
+   "score": 3.29,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2139,7 +2139,7 @@
   "security": 0.333,
   "design": 0.896,
   "content": 0.665,
-  "marketing": 0.6,
+  "marketing": 0.597,
   "sales": 0.689,
   "customer": 0.281,
   "finance": 0.562,

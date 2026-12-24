@@ -109,6 +109,7 @@ def main(path):
             rr[j] = r; ee[j] = idx[e] if e < x[j] else np.datetime64(t.t_out.iat[j]); pp[j] = pk
         R[vn], E[vn] = rr, ee
         st = stats(t, rr, ee); st["profit_to_loss"] = int(((pp >= 0.5) & (rr < 0)).sum()); st["full_loss_after_+0.5R"] = int(((pp >= 0.5) & (rr <= -0.9)).sum())
+        cut = (t.r.values > 0.5) & (rr < 0.25); st["winners_cut_near_zero"] = int(cut.sum()); st["R_given_up_by_cut_winners"] = round(float((t.r.values - rr)[cut].sum()), 1)
         print("ROW", vn, json.dumps(st), flush=True)
     # walk-forward pick by setup x volatility third (thirds cut on the training years only)
     vol = atr[a] / t.entry.values; tr = (t.t_in < SPLIT).values; te = ~tr

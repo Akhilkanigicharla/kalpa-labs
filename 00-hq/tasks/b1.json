@@ -2271,7 +2271,7 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-24T23:02:02Z",
+  "updated": "2026-12-24T23:20:34Z",
   "kind": "indic",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
@@ -2305,7 +2305,7 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-24T23:02:47Z",
+  "updated": "2026-12-24T23:21:19Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [

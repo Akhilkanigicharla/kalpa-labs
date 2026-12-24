@@ -2186,23 +2186,22 @@
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-24T00:33:31Z",
+  "updated": "2026-12-24T00:51:04Z",
   "kind": "copy",
-  "model": "gemma-4-31b-it",
-  "vmodel": "openai/gpt-oss-120b",
-  "lint_last": [
-   "leaked working (our prompt's labels): \"Vigil\": a reader can't use this; cut it",
-   "leaked working (talks about the prompt): \"the prompt asks\": a reader can't use this; cut it"
-  ],
-  "tries": 1,
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 2,
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 4
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 2
   },
   "output": "00-hq/knowledge/CEO-b1-20261223-3.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- Remove \"Watch attendance drop-off disappear and revenue climb\" (invented results not in repo).\n- Change \"DM us for a free demo\" to \"Join the free 14-day pilot\" (no demo service defined in repo).\n- Clarify \"via simple WhatsApp chats\" as \"via your own WhatsApp number\" (BotBhai does not use a central WhatsApp API/number).\n- Add \"opens soon\" or \"early list\" context since payment is not live yet (per COMPANY FACTS).",
+  "draft_prev": "🏋️‍♂️ Gym owners, meet BotBhai – your 24/7 virtual front‑desk. It sends automated class reminders, tracks attendance, and nudges members with personalized upsell offers, all via simple WhatsApp chats. Start with the Lite plan: ₹1,999 one‑time setup plus ₹999 per month, no hidden fees. Free 14‑day pilot lets you see the flow in action. DM us for a free demo and keep your slots full without lifting a finger. Watch attendance drop‑off disappear and revenue climb as members stay engaged.",
+  "best_rank": 10
  },
  {
   "id": "R-b1-post-20261224",
@@ -2218,7 +2217,10 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "recurring": "post",
-  "playbook": "marketing-content-creator"
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-24T00:53:36Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable"
  },
  {
   "id": "R-b1-goldfish-20261224",

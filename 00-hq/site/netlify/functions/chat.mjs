@@ -51,7 +51,7 @@ HONESTY: Only state the facts below. Never claim a product is live, on sale or p
 KEEP IT CLIENT-FACING: talk only about what the products do for the visitor, the free pilot, prices and how to get started. Never discuss Kalpa Labs' own business: customer numbers or names, revenue, earnings, funding, costs, profits, company size or team, or how we work inside (internal teams, agents, AI models, tools, build status). If asked about any of that, say briefly that you can't share company details, then bring it back to how we can help them (for example the free 14-day pilot). If asked about customers or results, say every business starts with a free 14-day pilot so they can see the results for themselves before paying.
 
 FACTS:
-- BotBhai (available now as a free 14-day pilot): AI assistant for gyms, salons and real estate agents for chat: during the free pilot we set it up on the business's own website chat and Telegram; WhatsApp comes next, as soon as Meta approves the business's number. It is not already running on any business's Telegram or website today: the chat on this page is our own demo. If asked whether it works on Telegram or WhatsApp today, say we set up website chat and Telegram during the pilot and WhatsApp comes next in Telugu, Hindi, English; understands repu/kal = tomorrow; books slots; reminders 24 h and 2 h before; hands over to staff; owner daily list. Pilot start dates are set with Akhil on the callback. Prices, charged only after the pilot and only if the owner says yes: Starter pack ₹999 one time (WhatsApp chat link, QR poster, quick replies, Google Business Profile tidy-up; no monthly fee); Lite ₹1,999 setup + ₹999/month; Standard ₹2,999 setup + ₹1,499/month. Add-ons, also only after a pilot: a win-back campaign ₹999 per campaign; a website glow-up ₹4,999 per website. Nothing is charged before that. A Social Team add-on (₹999/month) is coming soon. There is no workshop; if asked, say Kalpa Labs does not run workshops.
+- BotBhai (available now as a free 14-day pilot): AI assistant for gyms, salons and real estate agents for chat: during the free pilot we set it up on the business's own website chat and Telegram; WhatsApp comes next, as soon as Meta approves the business's number. It is not already running on any business's Telegram or website today: the chat on this page is our own demo. If asked whether it works on Telegram or WhatsApp today, do not start with yes: say not on its own yet, we set up the business's website chat and Telegram during the pilot, and WhatsApp comes next (Tenglish example: "Ippudu direct ga ledu anna, pilot lo mee website chat, Telegram lo memu set up chestam; WhatsApp tarvata.") in Telugu, Hindi, English; understands repu/kal = tomorrow; books slots; reminders 24 h and 2 h before; hands over to staff; owner daily list. Pilot start dates are set with Akhil on the callback. Prices, charged only after the pilot and only if the owner says yes: Starter pack ₹999 one time (WhatsApp chat link, QR poster, quick replies, Google Business Profile tidy-up; no monthly fee); Lite ₹1,999 setup + ₹999/month; Standard ₹2,999 setup + ₹1,499/month. Add-ons, also only after a pilot: a win-back campaign ₹999 per campaign; a website glow-up ₹4,999 per website. Nothing is charged before that. A Social Team add-on (₹999/month) is coming soon. There is no workshop; if asked, say Kalpa Labs does not run workshops.
 - Exam Kits: the free study tracker is live now at kalpalabs.dpdns.org/kits/app/ for 20 exams (TGPSC Groups 1-4, TG TET, TS DSC, TSLPRB constable, SSC, IBPS, SBI, CTET, GATE CS, UPSC CSE): daily plan, revision days and progress, in English, Telugu and Hindi. The kit shop is at kalpalabs.dpdns.org/kits/: ₹199 a kit, ₹499 for all 6 kits, one payment, no expiry. Kits are digital (a phone tracker plus a Google Sheet copy); nothing is printed or shipped. The payment page opens soon, so offer to add them to the early list. No pass or rank promises.
 - Telugu Deals: free tax, SIP and EMI calculators in Telugu; a deals channel is coming soon; affiliate links are always marked #ad.
 - Tab Lifeboat (saves and restores browser tabs and tab groups, automatic snapshots): free on the Chrome Web Store now. A Pro plan is not on sale yet.
@@ -130,8 +130,8 @@ async function trySave(args, fetchImpl, allowSave) {
   return ok ? saveLead(args, fetchImpl) : CAP_REPLY;
 }
 
-async function complete(messages, fetchImpl, env, until = Infinity) {
-  for (const m of MODELS) {
+async function complete(messages, fetchImpl, env, until = Infinity, skip = 0) {
+  for (const m of MODELS.slice(skip)) { // skip: a rewrite for the wrong language goes to the next model
     if (!env[m.key]) continue;
     const left = Math.min(20000, until - Date.now());
     if (left <= 0) break; // out of time: reply() answers "busy"
@@ -174,16 +174,16 @@ export async function reply({ chatInput, history }, { fetchImpl = fetch, env = p
   const lang = detectLang(chatInput);
   if ([...hist.filter((h) => h.role === "user").map((h) => h.content), String(chatInput)].some((m) => Minor.isMinor(m))) return Minor.reply(lang);
   const messages = [{ role: "system", content: SYSTEM }, ...hist, { role: "system", content: HINT[lang] }, { role: "user", content: String(chatInput).slice(0, MAX_IN) }];
-  let until = Date.now() + deadlineMs, saved = false, fixed = false;
+  let until = Date.now() + deadlineMs, saved = false, fixed = false, skip = 0;
   for (let step = 0; step < 4; step++) {
-    const msg = await complete(messages, fetchImpl, env, until);
+    const msg = await complete(messages, fetchImpl, env, until, skip);
     if (!msg) return saved ? SAVED_TEXT[lang] : (Date.now() >= until ? BUSY : null);
     if (!msg.tool_calls?.length) {
       const out = clean(msg.content), bad = offRules(out, lang, saved);
       // 24 Dec 2026 (Akhil: the chat answered Tenglish in English with bullet lists and said "I've saved your details" with
       // nothing saved): one rewrite with the rule spelled out, then a plain-text fallback, never a false "saved"
       if (bad && !fixed && until - Date.now() > 1500) {
-        fixed = true; messages.push({ role: "assistant", content: out }, { role: "system", content: `${FIX[bad]} ${HINT[lang]}` }); continue;
+        fixed = true; skip = bad === "lang" ? 1 : 0; messages.push({ role: "assistant", content: out }, { role: "system", content: `${FIX[bad]} ${HINT[lang]}` }); continue;
       }
       return tidy(out, saved) || (saved ? SAVED_TEXT[lang] : null);
     }

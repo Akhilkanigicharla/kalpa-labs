@@ -7,7 +7,7 @@ import { wireRestore } from "../../lib/restore-ui";
 import { favicon, hostOf, plural, type Row, relTime, renderSessions } from "../../lib/session-ui";
 import { findOpen } from "../../lib/sites";
 import { backupReminder, clock, quietStart } from "../../lib/tools";
-import "./style.css";
+import "./style.css"; import "./extras";   // v2.8 restore point line + Someday card
 import { translate } from "../../lib/i18n";
 import { startI18n } from "../../lib/i18n-dom";
 void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#snooze option, #focus option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below

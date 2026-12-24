@@ -15,7 +15,10 @@ import { supported, translate } from "../lib/i18n";
 import { detectAndParse, newImports, sessionsOf } from "../lib/importers";
 import { changedSince, isEmpty, mergeSessions, moveTab, removeTab, tabAt, version } from "../lib/edit";
 import { toBookmarksHtml, exportName, toCsv, toMarkdown, toUrlList } from "../lib/export";
-import { checkMsg, errorText, fromUs, type Msg } from "../lib/messages";
+import { checkMsg, errorText, fromUs } from "../lib/messages";
+import { usageOf } from "../lib/usage";
+import { installPoints, pointsMsg } from "../lib/points-bg";
+import { damagedCount } from "../lib/points";
 import { LICENCE_TEXT, publicJwk, verifyLicence, parseLicence } from "../lib/licence";
 import { DODO_KEY, externalKey, externalShare, LICENCE_API, proState, refreshDue, replaces } from "../lib/pay";
 import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, failWord, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
@@ -50,6 +53,7 @@ async function planInfo(now = Date.now()): Promise<{ kind: "free" | "trial" | "p
   return { kind: (await licenceOk(licence, now)) ? "pro" : trialActive(ends, now) ? "trial" : "free", trialEnds: ends };
 }
 async function plan(): Promise<"free" | "pro"> { return (await planInfo()).kind === "free" ? "free" : "pro"; }
+const pointDeps = { br: browser, plan };
 /** v2.4 payments: where the stored licence stands (lib/pay.ts). An expired key still says when it ended. */
 async function licenceStatus(now = Date.now()) {
   const { licence } = await browser.storage.local.get("licence");
@@ -576,34 +580,6 @@ async function startTrial(now = Date.now()) {
   await browser.storage.local.set({ trialEnds: now + TRIAL_DAYS * 864e5 });
   await track("trial_started", { days: TRIAL_DAYS }, now);
 }
-/** v0.5: what each handled message means as a usage event (only names and buckets, see lib/telemetry.ts). */
-function usageOf(msg: Msg, r: Record<string, unknown>): [string, Record<string, unknown>] | null {
-  if (r.ok !== true) return null;
-  const c = (r.counts ?? {}) as Record<string, unknown>;
-  switch (msg.type) {
-    case "save": return ["saved", { scope: msg.scope ?? "all", ...c }];
-    case "save-close": return ["saved_closed", { scope: msg.scope ?? "all", tabs: c.tabs, closed: r.closed }];
-    case "restore": return ["restored", { scope: msg.scope === "here" ? "here" : "new", tabs: r.tabs, ok: true }];
-    case "star": return ["starred", { ok: r.starred }];
-    case "rename": return ["renamed", {}];
-    case "delete": return ["deleted", {}];
-    case "undelete": return ["undo", {}];
-    case "import": { const f = String(r.format ?? "").toLowerCase().replace(/[^a-z]/g, "");
-      return ["imported", { format: ["onetab", "sessionbuddy", "toby", "pocket", "edge", "bookmarks", "tablifeboat", "csv", "markdown", "url"].find((k) => f.includes(k))?.replace(/^url$/, "urls") ?? "unknown", tabs: r.tabs, sessions: r.sessions }]; }
-    case "export": return ["exported", { kind: "json" }];
-    case "export-text": return ["exported", { kind: msg.name === "csv" ? "csv" : msg.name === "md" ? "md" : msg.name === "html" ? "html" : "txt" }];
-    case "restore-backup": return ["backup_restored", { sessions: r.sessions }];
-    case "edit-remove-tab": case "edit-move-tab": case "edit-merge": return ["edited", {}];
-    case "cleanup": return ["pro_feature", { feature: "cleanup" }];
-    case "timeline": return ["pro_feature", { feature: "timeline" }];
-    case "daily-backup": return msg.name === "on" ? ["pro_feature", { feature: "daily_file" }] : null;
-    case "drive-now": case "drive-connect": return ["pro_feature", { feature: "drive" }];
-    case "drive-lock": return r.ok ? ["pro_feature", { feature: "lock" }] : null;   // never the passphrase: only that the lock went on
-    case "drive-verify": return ["pro_feature", { feature: "verify" }];
-    default: return null;
-  }
-}
-
 /** Uninstall page: version and days used, plus the anonymous id only for people who said yes to insights. */
 async function setUninstall() {
   try {
@@ -788,7 +764,7 @@ export default defineBackground(() => {
     if (c && tab?.id !== undefined) void snoozeTab(tab.id, c.id).catch(() => { /* private tab or 500 already snoozed: nothing closes */ });
   });
   browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window" || cmd === "save-close-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId, "shortcut", cmd === "save-close-window"); });   // checks at most once a minute while the browser is in use
-  void ensureAlarms().catch(() => {}); healthSoon();
+  void ensureAlarms().catch(() => {}); healthSoon(); installPoints(pointDeps);   // v2.8 restore points (lib/points-bg.ts)
   // Feedback (27 Nov 2026): the uninstall form opens once, only when the user removes Tab Lifeboat; off until Akhil sets the link.
   // v0.5: a short "why did you leave?" page on our site (sends only if the person presses Send there)
   void setUninstall();
@@ -1220,9 +1196,9 @@ export default defineBackground(() => {
         }
         case "focus-stop": { if (msg.name === "now") await endFocus(); else { await browser.storage.local.remove("focus"); await browser.alarms.clear("focus"); await browser.alarms.clear("focus-tick"); await focusBadge(); } return { ok: true }; }
         case "focus-status": { const f = await focusNow(); return { ok: true, focus: f, left: focusLeft(f) }; }
-        case "preview-backup": { const p = parseBackup(msg.text ?? ""); return { ok: true, sessions: p.sessions.length, tabs: p.tabs, groups: p.groups, skipped: p.skipped }; }
+        case "preview-backup": { const p = parseBackup(msg.text ?? ""); return { ok: true, sessions: p.sessions.length, tabs: p.tabs, groups: p.groups, skipped: p.skipped, damaged: await damagedCount(p.sessions) }; }
         case "restore-backup": { const p = parseBackup(msg.text ?? ""); return { ok: true, sessions: await restoreAll(p.sessions), tabs: p.tabs }; }
-        default: return { ok: false, error: "unknown message" };
+        default: return (await pointsMsg(pointDeps, msg)) ?? { ok: false, error: "unknown message" };
       }
     })().then((r) => { const u = usageOf(msg, (r ?? {}) as Record<string, unknown>); if (u) void track(u[0], u[1]); reply(r); }, (e) => reply({ ok: false, error: plainError(e) }));
     return true; // async reply

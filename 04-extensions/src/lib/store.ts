@@ -75,7 +75,7 @@ export async function pruneAuto(plan: "free" | "pro", now = Date.now(), keep: st
   // keep = the snapshot the restart banner points at: it must outlive the new snapshots taken after a crash
   const every = await listSessions();
   // v2.7 review: "Closed window" copies have their own limit (lib/closed.ts) and never push out a 5-minute snapshot
-  const autos = every.filter((s) => s.kind === "auto" && !s.closed && !keep.includes(s.id));
+  const autos = every.filter((s) => s.kind === "auto" && !s.closed && !s.point && !keep.includes(s.id));   // v2.8: restore points have their own limit (lib/points.ts)
   // Free: the newest 3. Pro/trial: thinned history (above). v0.5: snapshots taken during the Pro trial
   // (createdAt <= graceUntil) keep the thinned Pro history even after it ends, so the trial ending deletes nothing new.
   const thinned = thinHistory(plan === "pro" ? autos : autos.filter((s) => s.createdAt <= graceUntil), now);

@@ -15,6 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 export const SITES = {
   ...VIBE_SITES,
   'Kit tracker app': ['03-kits/tracker-app/web'],
+  'Kit study app': ['03-kits/study-app/web'],   // b3 study app (23 Dec 2026)
   'Jyotish app': ['02-jobcard/apps/jyotish'],
   'Photo Studio app': ['02-jobcard/apps/photo-studio'],
   'Bhasha Kids app': ['02-jobcard/apps/bhasha-kids'],

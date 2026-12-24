@@ -1,0 +1,32 @@
+# Kalpa QR Pro: Worker tests (D1 on Node's built-in SQLite), page unit tests, then the 390 px Chromium customer tests
+# (free maker + Pro dashboard, light + dark, the dashboard talking to the real Worker in-process). Tests only: never deploys.
+name: Kalpa QR Pro
+on:
+  pull_request:
+    paths: ["08-microapps/qr/**", ".github/workflows/qr-pro.yml", ".github/workflows/qr-rescan.yml", ".github/workflows/qr-backup.yml", ".github/workflows/qr-deploy.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: qr-pro-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: 08-microapps/qr
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Worker + fraud re-scan tests
+        run: cd worker && npm test
+      - name: Page unit tests
+        run: npm test
+      - name: Chromium for the phone tests
+        run: npx playwright install --with-deps chromium
+      - name: 390 px customer tests, light + dark (free maker and Pro dashboard)
+        run: npm run test:browser

@@ -28,3 +28,11 @@ page source, plus `08-microapps/chart-story/README.md`. Only these facts may be 
   than in passing. Never say Anthropic made, endorses or partners with it.
 - No promise that a video goes viral or gets views. State only facts in this sheet; anything else is UNVERIFIED.
 - Public posts still wait for Akhil's approval before they go out.
+
+## Never say (false — the gate and judge fail a draft that contains these)
+- turns photos into a chart
+- free tool
+- free to use
+- it is free
+- no Claude plan needed for the skill
+- reads your spreadsheet automatically from a link

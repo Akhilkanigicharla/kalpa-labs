@@ -46,3 +46,13 @@ plus `08-microapps/map-story/README.md` and `SELLING-PLAN.md`. Only these facts 
   than in passing. Never say Anthropic made, endorses or partners with it.
 - No promise that a video goes viral or gets views. State only facts in this sheet; anything else is UNVERIFIED.
 - Public posts still wait for Akhil's approval before they go out.
+
+## Never say (false — the gate and judge fail a draft that contains these)
+- trip photos into a map
+- turns your photos into a map
+- photos into an animated map
+- traces your route from your photos
+- free tool
+- free to use
+- it is free
+- no Claude plan needed for the skill

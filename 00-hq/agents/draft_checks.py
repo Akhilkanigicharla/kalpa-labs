@@ -118,9 +118,56 @@ def free_claims(draft, context=""):
     return out
 
 
+# A622 (24 Dec 2026, round 2): catch a wrong price, an invented feature, and a missing paid-plan line, not just "free".
+NUM = re.compile(r"(?:₹|\bRs\.?\s?|\bINR\s?|\$|€)\s?\d[\d,]*(?:\.\d+)?"
+                 r"|\b\d[\d,]*(?:\.\d+)?\s?(?:%|x|sec|secs|second|seconds|min|mins|minute|minutes|hour|hours|hrs|day|days|week|weeks|month|months|year|years|spaces?)\b", re.I)
+SKILL_HINT = re.compile(r"\b(?:the )?(?:map story|chart story)\s+skill\b|\bskill for claude\b|\badd (?:it|the skill) to claude\b", re.I)
+PLAN_LINE = re.compile(r"paid claude plan|code execution", re.I)
+MADE_FOR_YOU = re.compile(r"\bmade[- ]for[- ]you\b|\bwe (?:make|create) (?:it|the video)\b|\bno claude plan needed\b", re.I)
+
+
+def _never_say(context):
+    phrases, grab = [], False
+    for line in (context or "").splitlines():
+        if line.lstrip().startswith("##"):
+            grab = "never say" in line.lower()
+            continue
+        if grab and line.lstrip().startswith("- "):
+            phrases.append(line.split("- ", 1)[1].strip().lower())
+    return [p for p in phrases if p]
+
+
+def never_say(draft, context=""):
+    low = re.sub(r"\s+", " ", (draft or "").lower())
+    return [f"false claim \"{p[:50]}\": the fact sheet lists this under 'never say' (it is not true of the product)"
+            for p in _never_say(context) if re.sub(r"\s+", " ", p) in low]
+
+
+def numbers(draft, context=""):
+    ctx_nums = set(re.findall(r"\d+", (context or "").replace(",", "")))
+    out, seen = [], set()
+    for line in (draft or "").splitlines():
+        if QUOTED.search(line):
+            continue
+        for m in NUM.findall(line):
+            digits = re.sub(r"[^\d]", "", m)
+            if digits and digits not in ctx_nums and m.strip() not in seen:
+                seen.add(m.strip())
+                out.append(f"number \"{m.strip()[:30]}\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)")
+    return out[:2]
+
+
+def skill_plan(draft):
+    d = draft or ""
+    if SKILL_HINT.search(d) and not PLAN_LINE.search(d) and not MADE_FOR_YOU.search(d):
+        return ["the skill post must say it needs a paid Claude plan with code execution turned on"]
+    return []
+
+
 def check(draft, context="", kind=""):
     seen, out = set(), []
-    extra = (claims(draft, context) + free_claims(draft, context)) if kind in PUBLIC_KINDS else []
+    extra = (claims(draft, context) + free_claims(draft, context) + never_say(draft, context)
+             + numbers(draft, context) + skill_plan(draft)) if kind in PUBLIC_KINDS else []
     for issue in leaks(draft, kind) + extra:
         key = issue.split(":")[0]
         if key not in seen:

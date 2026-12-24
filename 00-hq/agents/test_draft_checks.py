@@ -62,4 +62,19 @@ check("a real free offer (free 14-day pilot) still passes", d.free_claims("Book 
 check("'one free change' is not flagged", d.free_claims("Includes one free change.", MS) == [])
 check("a free product named in the fact sheet passes", d.free_claims("The exam tracker is free.", "Free today: exam tracker, Tab Lifeboat free plan.") == [])
 check("free check is customer-facing only", d.check(cap_without, MS, "reasoning") == [])
+
+# A622 round 2: wrong price, invented feature, missing paid-plan line; a correct draft passes.
+SHEET = ("## Status & prices\n- Map Story skill: ₹299. Both skills ₹499. Made-for-you ₹499.\n"
+         "- The skill needs a paid Claude plan with code execution turned on.\n"
+         "## Never say (false)\n- trip photos into a map\n- free tool\n")
+good = "The Map Story skill makes animated atlas videos for reels; it needs a paid Claude plan with code execution turned on. ₹299 in India."
+wrong_price = "The Map Story skill is ₹199 in India. It needs a paid Claude plan with code execution turned on."
+invented = "Map Story turns your trip photos into a map, in Telugu or Hindi."
+no_plan = "Add the Map Story skill to Claude and make animated atlas videos. ₹299 in India."
+check("wrong price (₹199) fails", d.numbers(wrong_price, SHEET) != [] and d.check(wrong_price, SHEET, "mkt_copy") != [])
+check("invented feature fails", d.never_say(invented, SHEET) != [] and d.check(invented, SHEET, "mkt_copy") != [])
+check("missing paid-plan line fails", d.skill_plan(no_plan) != [] and d.check(no_plan, SHEET, "mkt_copy") != [])
+check("a correct draft passes all checks", d.check(good, SHEET, "mkt_copy") == [])
+check("made-for-you needs no plan line", d.skill_plan("We make the video for you from your brief; no Claude plan needed. ₹499.") == [])
+check("a right price in the sheet passes", d.numbers("Both skills ₹499 in India.", SHEET) == [])
 sys.exit(1 if fails else 0)

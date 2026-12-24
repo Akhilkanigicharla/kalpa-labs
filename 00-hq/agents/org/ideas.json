@@ -1399,6 +1399,38 @@
    "rice": 0.0,
    "id": "IDEA0087",
    "at": "2026-12-24T03:55:51Z"
+  },
+  {
+   "title": "Launch a paid 'Exam Kit Builder' API",
+   "kind": "api",
+   "why": "The API product line currently has 0 tasks and 0 good results, indicating a lack of active development or visibility, yet the platform has a strong base of exam kits. Creating a sellable API allows third-party developers to integrate Kalpa's exam content, turning a static product into a scalable revenue stream without requiring new content creation.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0088",
+   "at": "2026-12-24T04:22:20Z"
+  },
+  {
+   "title": "Implement automated pricing optimization for Browser Extensions",
+   "kind": "process",
+   "why": "Browser extensions have the highest activity (15 tasks) but the lowest rating (3.0 stars) and the Pricing Analyst has only 1 task with 0 good results. This suggests pricing or value perception issues are causing low satisfaction. An automated process to A/B test pricing tiers can improve conversion and professional perception.",
+   "by": "product-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0089",
+   "at": "2026-12-24T04:22:20Z"
   }
  ]
 }

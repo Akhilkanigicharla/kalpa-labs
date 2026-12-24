@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-24T03:55:50Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-24T04:22:19Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ _Updated 2026-12-24T03:55:50Z. Stars from reviewer scores, real outcomes and Sir
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 55 (31) | keep |
 | 13 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 20 (12) | keep |
 | 14 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 66 (33) | keep |
-| 15 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 71 (34) | keep |
+| 15 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 72 (34) | keep |
 | 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★½ 3.5 | 54 (26) | keep |
 | 17 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 10 (6) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |

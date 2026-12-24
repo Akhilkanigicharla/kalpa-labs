@@ -12,7 +12,7 @@
   "GROQ_API_KEY|qwen/qwen3.8-27b": 7,
   "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": 4,
   "SAMBANOVA_API_KEY|gpt-oss-120b": 5,
-  "ZAI_API_KEY|glm-4.7-flash": 5
+  "ZAI_API_KEY|glm-4.7-flash": 7
  },
  "date": "2026-12-24",
  "spent": [],
@@ -44,9 +44,9 @@
    0
   ],
   "ZAI_API_KEY|glm-4.7-flash": [
-   7005,
-   2482,
-   4
+   19654,
+   8610,
+   10
   ]
  }
 }

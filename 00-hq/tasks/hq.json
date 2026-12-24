@@ -2733,7 +2733,7 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-24T21:10:37Z",
+  "updated": "2026-12-24T21:33:24Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
@@ -2755,7 +2755,17 @@
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-24T21:12:49Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-24T21:37:18Z",
+  "kind": "review",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "gate",
+  "role": "content-syllabus-verifier",
+  "lint_last": [
+   "needs at least 2 source link(s) (https://...), found 0"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
+  "draft_prev": "Weekly goldfish review of HQ PLAN.md\n\n1. Line 10: BotBhai Standard price in Verdict contradicts COMPANY FACTS. Fix: Use ₹2,999 setup + ₹1,499/month.\n2. Line 10: \"Founding\" tier is UNVERIFIED. Fix: Remove or confirm with Akhil.\n3. Line 15: Revenue table projections are UNVERIFIED. Fix: Link to the specific research report.\n4. Line 36: Kit price range (₹199–299) contradicts COMPANY FACTS. Fix: Use ₹199 per kit.\n5. Line 45: DPDP date (12 May 2027) is UNVERIFIED. Fix: Cite the official notification.\n\nBroken numbers. Fix the math.",
+  "best_rank": -1
  }
 ]

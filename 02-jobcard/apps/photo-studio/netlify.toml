@@ -2,6 +2,7 @@
 # Static files only, no build. Security headers (engineering checklist), checked by 00-hq/site/test_headers.py and
 # in Chromium by 00-hq/site/tests/csp_browser.py. The CSP matches the page's own <meta> CSP plus the parts a meta tag
 # cannot carry (frame-ancestors). camera=(): the photo comes from a file picker (input type=file), which needs no camera permission; blob:/data: are the on-device previews.
+# 'wasm-unsafe-eval' (23 Dec 2026): lets the page compile the on-device face finder (vendor/mediapipe, WebAssembly from this site only); it does not allow eval() of JavaScript.
 [build]
   publish = "."
   command = ""
@@ -14,4 +15,4 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Frame-Options = "DENY"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"

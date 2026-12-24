@@ -1655,6 +1655,54 @@
    "rice": 0.0,
    "id": "IDEA0103",
    "at": "2026-12-24T08:56:59Z"
+  },
+  {
+   "title": "Launch a 'BotBhai API' for embedding chatbots in external apps",
+   "kind": "api",
+   "why": "The results show 'Product manager, APIs' has 0 tasks and 0 good, indicating a complete gap in API productization. However, 'Product manager, BotBhai chatbots' has 2 tasks and 1 good, proving there is some traction or interest in chatbots. Converting the existing chatbot capability into a sellable API addresses the API gap and leverages the only area with positive task completion, creating a new revenue stream.",
+   "by": "product-gate",
+   "reach": 100.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0104",
+   "at": "2026-12-24T09:10:30Z"
+  },
+  {
+   "title": "Browser Extension Reliability Overhaul",
+   "kind": "reliability",
+   "why": "The browser extensions line shows the lowest star rating (3.0) despite the highest task volume (16 tasks). Fixing bugs and adding automated testing will make the extensions more professional, reduce churn, and prevent lost sales.",
+   "by": "product-gate",
+   "reach": 2500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0105",
+   "at": "2026-12-24T10:11:58Z"
+  },
+  {
+   "title": "Kalpa Exam‑Kit Public API",
+   "kind": "api",
+   "why": "APIs have a solid 3.5‑star rating but zero tasks, indicating untapped potential. Packaging exam‑kit data as a paid API can open a new revenue stream and position Kalpa as a professional data‑service provider.",
+   "by": "product-gate",
+   "reach": 1200.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0106",
+   "at": "2026-12-24T10:11:58Z"
   }
  ]
 }

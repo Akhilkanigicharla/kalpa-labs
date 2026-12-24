@@ -20,11 +20,13 @@ exports.handler = async (event) => {
   const messages = await db(`messages?client_id=eq.${client.id}&select=contact,direction,body,created_at&order=created_at.desc&limit=500`);
   // A10 owner dashboard: the calendar from 30 days back to 14 days ahead (IST dates) and chats waiting for a person
   const today = istTodayIso(), day = 864e5, from = istTodayIso(Date.now() - 30 * day), to = istTodayIso(Date.now() + 14 * day);
-  const [bookings, waiting] = await Promise.all([
+  const [bookings, waiting, sentRows] = await Promise.all([
     db(`bookings?client_id=eq.${client.id}&date_iso=gte.${from}&date_iso=lte.${to}&select=id,contact,name,service,date_iso,slot,status,confirmed_at,paid_at,amount_paise&order=date_iso.asc&limit=2000`),
     db(`sessions?client_id=eq.${client.id}&status=eq.human&select=contact&limit=200`),
+    db(`reminder_log?client_id=eq.${client.id}&sent_at=gte.${new Date(Date.now() - 14 * day).toISOString()}&select=ref,status,action&limit=2000`), // last 14 days
   ]);
   const keep = ["id", "contact", "name", "service", "date_iso", "slot", "status", "confirmed_at", "paid_at", "amount_paise"]; // id + paid: A122 Paid button
   return json(200, { client: { name: client.name, niche: client.niche }, today, leads, messages,
-    bookings: (bookings || []).map((b) => Object.fromEntries(keep.map((k) => [k, b[k] == null ? null : b[k]]))), waiting: (waiting || []).length });
+    bookings: (bookings || []).map((b) => Object.fromEntries(keep.map((k) => [k, b[k] == null ? null : b[k]]))), waiting: (waiting || []).length,
+    reminders: require("../reminderflow.js").summary(sentRows || []) }); // owner view: sent, delivered, read, confirmed, moved, cancelled, no reply
 };

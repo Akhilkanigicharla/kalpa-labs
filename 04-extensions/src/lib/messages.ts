@@ -18,6 +18,8 @@ export const TYPES = new Set([
   "session-get", "edit-remove-tab", "edit-move-tab", "edit-merge", "edit-undo", "export-text", "star", "note-set", "save-close", "track", "insights-set", "feedback-send", "licence-set", "licence-status", "licence-clear",
   // v2.7 sharing, invites, starter packs, schedules, focus timer
   "share-open", "share-save", "refer-status", "invite-use", "refer-claim", "pack-add", "schedule-list", "schedule-set", "schedule-delete", "focus-start", "focus-stop", "focus-status", "autogroup-list", "autogroup-set",
+  // v2.8 restore points and the Someday card (lib/points-bg.ts)
+  "points-status", "points-set", "points-now", "points-check", "someday-get", "someday-done",
 ]);
 
 export interface Msg { type: string; id?: string; to?: string; text?: string; name?: string; wi?: number; ti?: number; url?: string; scope?: string; v?: number }

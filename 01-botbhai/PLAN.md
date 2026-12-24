@@ -358,3 +358,4 @@ What this means for BotBhai:
 - GST threshold for services: https://cleartax.in/s/gst-registration-limits-increased
 - DPDP Rules 2025 (notified 13 Nov 2025, phased): https://www.hoganlovells.com/en/publications/indias-digital-personal-data-protection-act-2023-brought-into-force-
 - Internal: `01-botbhai/research/a1-whatsapp-booking.md` (wacrm, cal.diy, whatsapp-api-js, Flows), `a2-voice.md` (VAD bug, smart-turn, Bolna), `a3-leads-seo.md` (extruct, Lighthouse CI, email-validator), `01-botbhai/botbhai/docs/requirements/salon.md`.
+- Salon booking hardening (23 Dec 2026): [research/salon-booking-research-2026-12-23.md](research/salon-booking-research-2026-12-23.md): two reminders with Confirm / Reschedule / Cancel, hand-over after 2 misses or on request, Romanised Telugu/Hindi spelling, opt-in record, time zones and buffers; what still needs Akhil is in its section 5.

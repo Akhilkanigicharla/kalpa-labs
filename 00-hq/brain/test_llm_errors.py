@@ -14,7 +14,8 @@ MSG = [{"role": "user", "content": "x"}]
 class ErrorClassTests(unittest.TestCase):
     def test_classes(self):
         table = {(503, ""): "retry", (0, "URLError"): "retry", (504, ""): "retry", (429, "Rate limit: 30 per minute"): "retry",
-                 (429, "tokens per day (TPD): limit 200000"): "day", (429, "You exceeded your current quota"): "day",
+                 (429, "tokens per day (TPD): limit 200000"): "day", (429, "You exceeded your current quota, please check your plan and billing details"): "retry",
+                 (429, "quotaId: GenerateRequestsPerDayPerProjectPerModel-FreeTier"): "day",
                  (402, "Insufficient credits"): "day", (401, "invalid api key"): "key", (403, ""): "key",
                  (404, "model not found"): "key", (400, "context length exceeded"): "skip", (413, ""): "skip", (418, ""): "cool"}
         for (st, err), want in table.items():

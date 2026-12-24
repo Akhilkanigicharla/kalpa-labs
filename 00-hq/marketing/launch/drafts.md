@@ -21,3 +21,12 @@ Turn numbers into an animated chart video, inside Claude. Add the Chart Story sk
 
 ## Chart Story skill, caption [sheet: chart-story-facts.md]
 Have a paid Claude plan? Turn your numbers into a chart video. Add the Chart Story skill once and give it figures or a CSV for bar chart races and line charts, with English, Telugu or Hindi subtitles and Indian number format. It needs a paid Claude plan with code execution turned on. ₹299, one payment. kalpalabs.dpdns.org/map-story
+
+## Made-for-you map video, Telugu, Telegram [sheet: map-story-facts.md]
+మీ రీల్ కోసం చరిత్ర లేదా భౌగోళిక వీడియో కావాలా? టాపిక్ మరియు ముఖ్య వివరాలు మాకు పంపండి, మేము యానిమేటెడ్ మ్యాప్ వీడియో తయారు చేస్తాం. సాధారణంగా కొన్ని గంటల్లో, గరిష్ఠంగా 24 గంటల్లో సిద్ధం; సమయానికి ఇవ్వలేకపోతే పూర్తి రీఫండ్. ఇంగ్లీష్, తెలుగు లేదా హిందీ సబ్‌టైటిల్స్. ఒక్కో వీడియో ₹499 (భారత్‌లో). నమూనాలు చూసి ఆర్డర్ చేయండి: kalpalabs.dpdns.org/map-story
+
+## Map Story skill, Telugu [sheet: map-story-facts.md]
+Claude లోపలే మీరే యానిమేటెడ్ మ్యాప్ వీడియోలు తయారు చేయండి. Map Story skill ను ఒకసారి add చేసి, ఏ టాపిక్ పైనైనా మ్యాప్ అడగండి — ఇంగ్లీష్, తెలుగు లేదా హిందీలో, రీల్స్, YouTube లేదా స్క్వేర్ కోసం. కావలసినన్ని చేసుకోండి. It needs a paid Claude plan with code execution turned on. ₹299, ఒకే చెల్లింపు. kalpalabs.dpdns.org/map-story
+
+## Chart Story skill, Telugu [sheet: chart-story-facts.md]
+Claude లోపలే మీ సంఖ్యలను యానిమేటెడ్ chart వీడియోగా మార్చండి. Chart Story skill ను ఒకసారి add చేసి, మీ గణాంకాలు లేదా CSV ఇవ్వండి — bar chart races, line charts, rising columns; ఇండియన్ లేదా వెస్టర్న్ నంబర్ ఫార్మాట్. ఇంగ్లీష్, తెలుగు లేదా హిందీ సబ్‌టైటిల్స్. It needs a paid Claude plan with code execution turned on. ₹299, ఒకే చెల్లింపు. kalpalabs.dpdns.org/map-story

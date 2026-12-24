@@ -20,7 +20,7 @@ class MultiModelTests(unittest.TestCase):
         b.models.ask([{"role": "user", "content": "x"}], job="plan")
         b.models.ask([{"role": "user", "content": "x"}], job="ask")
         b.models.ask([{"role": "user", "content": "x"}], job="check")
-        self.assertEqual(seen, ["qwen/qwen3.8-27b", "gemini-3.8-flash", "nvidia/nemotron-3-ultra-550b-a55b:free"])
+        self.assertEqual(seen, ["qwen/qwen3.8-27b", "gemini-3.8-flash", "gemma-4-31b-it"])
 
     def test_checker_is_another_family(self):
         seen = []
@@ -29,7 +29,7 @@ class MultiModelTests(unittest.TestCase):
             return 200, {"choices": [{"message": {"content": "{}"}, "finish_reason": "stop"}]}
         b, _, _ = make(env={"GROQ_API_KEY": "g", "GEMINI_API_KEY": "m"}, models_call=Fake([("POST", r".", answer)]))
         b.models.ask([{"role": "user", "content": "x"}], job="check", avoid=b.models.family("gemma-4-31b-it"))
-        self.assertEqual(seen, ["openai/gpt-oss-120b"])  # Nemotron has no key here; Gemma is Google like the planner
+        self.assertEqual(seen, ["openai/gpt-oss-120b"])  # Gemma is Google like the planner, so the check goes to another family
 
     def test_small_context_models_skipped_or_trimmed(self):
         seen = []
@@ -60,7 +60,7 @@ class MultiModelTests(unittest.TestCase):
         p = b.plan(force=True)
         self.assertEqual([x["id"] for x in p["top"]], ["pr:1"])
         self.assertEqual([r["workflow"] for r in p["run"]], ["smoke.yml"])
-        self.assertEqual(p["checked_by"], "nvidia/nemotron-3-ultra-550b-a55b:free")
+        self.assertEqual(p["checked_by"], "openai/gpt-oss-120b")  # 24 Dec: Nemotron 3 Ultra :free left OpenRouter (404)
         started = [c[1] for c in call.calls if c[0] == "POST"]
         self.assertTrue(all("kit-links" not in u and "deals-poster" not in u for u in started))
 

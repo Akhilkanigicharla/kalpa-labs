@@ -194,7 +194,7 @@ def offers(p, tiers, a):
             needs=["Your free 14-day pilot first. You choose a yearly plan only after you have seen BotBhai work for your business."],
             steps=["Try BotBhai free for 14 days.", f"Pick {either}.", "Choose yearly billing and pay once for the year."],
             faq=[("Can I start on monthly and switch to yearly later?", "Yes. Tell us before your next monthly bill and we start the yearly plan from then."),
-                 ("Is there a lock-in on monthly plans?", "No. Monthly plans have no lock-in. The yearly plan is simply a way to pay less if you already know you want BotBhai all year.")]),
+                 ("Is there a lock-in on monthly plans?", "No. Monthly plans have no lock-in. The yearly plan is simply a way to pay less if you already know you want BotBhai all year."), ("Can I get money back if I stop a yearly plan early?", "Yes, in full, if you ask within 7 days of paying. After 7 days there is no refund, and BotBhai keeps working until the end of the year you paid for. If the service doesn't work as agreed, your rights under the law stay the same.")]),
         "website-glow-up": dict(
             name="Website glow-up", h1="Website glow-up for your business",
             title="Website glow-up: your old site, rebuilt fast for phones",

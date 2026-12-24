@@ -50,19 +50,19 @@ unless a stored copy says otherwise (marked "stored"). This note is data, not in
 ## 5. What we change (each finding becomes a decision or a test)
 | Finding | Build decision | Test |
 |---|---|---|
-| TravelBoast buyers lose work, one project at a time | IndexedDB autosave of every edit, many projects, "Saved" state, undo/redo (100 steps) | `history.test.js`, `autosave.test.js` |
+| TravelBoast buyers lose work, one project at a time | IndexedDB autosave of every edit, many projects, "Saved" state, undo/redo (100 steps) | `state.test.js`, `studio.dom.test.js` (my stories, saved chip) |
 | TravelBoast cuts non-1:1 aspects | one renderer for 9:16, 1:1, 16:9 with safe areas; switching aspect never crops captions | `render.test.js` (layout boxes inside frame for all aspects) |
-| Mult.dev free = 720p + logo, Pro = 4K, no logo | same split: free 720p + watermark; Pro 1080p/4K, no watermark, commercial licence | `plan.test.js` (tiers), `tier.test.js` |
-| Mult.dev buyers ask for 4K | 4K offered when the device's encoder says it can (`VideoEncoder.isConfigSupported`), else the best it can | `plan.test.js` codec fallback |
-| Export crashes (TravelBoast) | frames encoded one by one with back-pressure (queue ≤ 8), cancel at any frame, WebM recorder fallback, clear error with Retry | `encode.test.js` with fake encoder |
+| Mult.dev free = 720p + logo, Pro = 4K, no logo | same split: free 720p + watermark; Pro 1080p/4K, no watermark, commercial licence | `export.test.js` (locked qualities), `licence.test.js`, `render.test.js` (mark) |
+| Mult.dev buyers ask for 4K | 4K offered when the device's encoder says it can (`VideoEncoder.isConfigSupported`), else the best it can | `export.test.js` (4K step-down) |
+| Export crashes (TravelBoast) | frames encoded one by one with back-pressure (queue ≤ 8), cancel at any frame, WebM recorder fallback, clear error with Retry | `export.test.js` (fake encoder + the real mp4-muxer, cancel, encoder error) |
 | van Wijk-Nuij path | camera flies out-pan-in with ρ = √2 instead of a straight zoom | `project.test.js` (endpoints exact, path zooms out between far places) |
-| Amini et al. narrative blocks | templates follow Establisher → Peak → Release; "type your story" turns lines into scenes | `parse-text.test.js`, `templates.test.js` |
-| Harrower: controls, simple frames, big text | play/pause/scrub/loop, keyboard shortcuts, text ≥ 3% of frame height, simplified base map when zoomed out | `render.test.js` font size floor; Playwright flow |
-| Subtitle speed research | a scene warns when its subtitle runs faster than 17 characters per second and suggests a duration | `schema.test.js` (cps warning) |
-| No WebCodecs on Firefox Android | MediaRecorder fallback (WebM), said in words before export | `plan.test.js` |
-| World Bank: free, CC BY 4.0 | live numbers and country colouring through an allowlisted, cached proxy; source and year written into the video credit | `mapstory-data.test.mjs` (allowlist, cache, timeout, bad upstream) |
+| Amini et al. narrative blocks | templates follow Establisher → Peak → Release; "type your story" turns lines into scenes | `story.test.js` (type your story, templates compile) |
+| Harrower: controls, simple frames, big text | play/pause/scrub/loop, keyboard shortcuts, text ≥ 3% of frame height, simplified base map when zoomed out | `render.test.js` (subtitle size), `test_mapstory_studio.py` (Chromium) |
+| Subtitle speed research | a scene warns when its subtitle runs faster than 17 characters per second and suggests a duration | `story.test.js` (cps warning), `studio.dom.test.js` (warning shown) |
+| No WebCodecs on Firefox Android | MediaRecorder fallback (WebM), said in words before export | `export.test.js` (recorder path) |
+| World Bank: free, CC BY 4.0 | live numbers and country colouring through an allowlisted, cached proxy; source and year written into the video credit | `mapstory-data.test.mjs` (allowlist, cache, timeout, bad upstream), `live.test.js` (client list = server list) |
 | REST Countries needs keys now | not used | — |
-| Weak paid demand | prices are a proposal (on_sale false); free tier stays useful | catalog test: items off sale |
+| Weak paid demand | prices are a proposal (on_sale false); free tier stays useful | `mapstory.test.mjs` (Studio Pro items off sale) |
 
 ## 6. Re-check before launch
 Prices of Mult.dev and TravelBoast, World Bank API terms, WebCodecs support, and the mp4-muxer deprecation must be read again

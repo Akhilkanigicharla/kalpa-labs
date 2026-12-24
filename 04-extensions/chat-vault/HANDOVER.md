@@ -36,7 +36,7 @@ Done and pushed to draft PR 143:
 Left (need Akhil):
 9. **Name:** final store name (clashes: "Chat Vault – AI Chat Backup & Export", "ChatVault"). OpenAI's brand rules bar "ChatGPT"/"GPT" in the name.
 10. ✅ (22 Dec) Product page `00-hq/site/chat-vault/` (draft banner + noindex, out of the sitemap), privacy notice section `/privacy#chat-vault` (store privacy policy URL), terms/refund/delivery rows (legal pages v1.1), legal read `LEGAL-READ.md`. SEO, legal-page, design and site tap checks pass.
-10a. **At launch (after his go):** remove the draft banner and noindex from `00-hq/site/chat-vault/index.html`, replace the two "opens soon" buttons with the store link and `/apps/pay/chatvault-*/` links, add the page to `sitemap.xml` and `llms.txt`, flip `PAYMENTS_ON` in `lib/pro.ts` and `on_sale` in the catalog (update the guard test), set PayPal keys for buyers abroad.
+10a. **At launch (after his go):** remove the draft banner and noindex from `00-hq/site/chat-vault/index.html`, set the Add to Chrome button's href (marked `STORE-URL-PLACEHOLDER`) to the store listing and remove its "Coming soon" pill (24 Dec rebuild: the page is free-only, no prices; store text in `STORE-LISTING.md`), add the page to `sitemap.xml` and `llms.txt`, flip `PAYMENTS_ON` in `lib/pro.ts` and `on_sale` in the catalog (update the guard test), set PayPal keys for buyers abroad.
 11. **Store upload (laptop):** slot 2 of 2 (Tab Lifeboat has slot 1); only after his "go".
 
 ## 3. What runs without Claude
@@ -52,3 +52,13 @@ Left (need Akhil):
 
 ## Name (22 Dec 2026)
 Akhil picked **SearchMyAIChats** on 22 Dec 2026 (adds up to 6 in Chaldean; US trademark search 0 results; no Chrome Web Store item; .com free on 22 Dec). Internal folder names, storage keys and the backup kind stay as before so old data and backups still work.
+
+## Account sync (24 Dec 2026, opt-in, owner's "do both")
+- Export files stay the default. Import screen, "Sync from your account (optional)": ChatGPT, Claude, Gemini, per-site switch,
+  notice from `/mnt/project-files/searchmyaichats/sync-terms-2026-12-23.md` 6.2 (acceptance + date kept locally), runs only on
+  "Sync now" in the site's open tab. DeepSeek/Grok: "not available yet" (connectors kept, off by policy). Perplexity/Copilot:
+  never, no connector. Code: `lib/sync-policy.ts`, `lib/sync/`, `entrypoints/vault/views/import-account*.ts`.
+- Kill switch: `00-hq/site/chat-vault/sync-policy.json` (CORS open, 5-minute cache; not deployed yet). Can only turn a
+  site off or slow it; a site it doesn't name is off; no good list for 7 days pauses all.
+- Sources and verified/unverified per site: `research/sync-endpoints-2026-12-23.md`. Before release: one live sync per
+  site on a test account, and run `tests/e2e/sync.e2e.mjs` once on GitHub (it can't run in the build sandbox).

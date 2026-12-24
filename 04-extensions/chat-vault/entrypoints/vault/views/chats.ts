@@ -5,7 +5,7 @@ import { chats, folders, isPro, reload, render, } from "../state";
 import { day, h, main, plural, put, safely, siteBadge, toast, } from "../ui";
 import { canCreate, canMove, childrenOf, countWithin, flatten, pathLabel, pathTo, subtreeIds, whyText } from "../../../lib/folders";
 import { kvGet, kvSet } from "../../../lib/db";
-import { exportZip } from "./import";
+import { exportZip } from "./backup";
 import { folderActions } from "../hooks";
 import { moveChat } from "../locks";
 

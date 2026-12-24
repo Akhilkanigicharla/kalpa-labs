@@ -66,31 +66,48 @@ export function parseQuery(q: string, now = Date.now()): Parsed {
 /** Removes one chip's words from the query text (the chip's × button). */
 export const dropChip = (q: string, chip: Chip) => q.replace(new RegExp(`(^|\\s)${chip.raw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?=\\s|$)`, "i"), " ").replace(/\s+/g, " ").trim();
 
-interface Doc { id: string; chatId: string; i: number; role: Role; site: SiteId; ts: number; title: string; text: string; code: boolean }
+interface Doc { id: string; chatId: string; i: number; title: string; user: string; assistant: string; site: string; date: string }
 
 export interface Hit { chat: Chat; i: number; score: number; prompt: string; answer: string; terms: string[] }
+/** exact: every word was found (prefix and small typos allowed). false: no message has them all, so these are the closest
+ *  (some of the words) and must be shown as such, never as matches. */
+export interface Found { hits: Hit[]; exact: boolean }
 
-/** An index over every message of every chat. Built in memory from the vault (a few thousand chats take well under a second). */
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const dateWords = (t: number) => { const d = new Date(t); return `${MONTH_NAMES[d.getMonth()]} ${d.getFullYear()}`; };
+const tokenize = MiniSearch.getDefault("tokenize") as (s: string) => string[];
+const processTerm = MiniSearch.getDefault("processTerm") as (t: string) => string | string[] | null | undefined | false;
+/** The words of a query as the index sees them (lower case, split the same way). */
+const queryTerms = (q: string) => tokenize(q).flatMap((t) => processTerm(t) || []).filter(Boolean);
+const msgText = (m: Chat["messages"][number]) => m.parts?.length ? `${m.text}\n${m.parts.map((p) => `${p.title ?? ""} ${(p.text ?? "").slice(0, 20000)}`).join("\n")}` : m.text;
+
+/** An index over every message of every chat. Built in memory from the vault (a few thousand chats take well under a second).
+ *  Fields: the chat's title (on every message, so "sourdough fridge" finds the fridge question in the sourdough chat),
+ *  your words, the AI's words, the site's name and the month. */
 export class VaultIndex {
   private ms = new MiniSearch<Doc>({
-    fields: ["title", "text"],
+    fields: ["title", "user", "assistant", "site", "date"],
     storeFields: ["chatId", "i"],
-    searchOptions: { boost: { title: 2 }, fuzzy: (term) => (term.length > 4 ? 0.2 : false), prefix: (term) => term.length > 2, combineWith: "AND" },
+    searchOptions: { boost: { title: 2, user: 1.2, assistant: 1, site: 0.5, date: 0.5 }, fuzzy: (term) => (term.length > 4 ? 0.2 : false), prefix: (term) => term.length > 2, combineWith: "AND" },
   });
   private chats = new Map<string, Chat>();
+  private memo = new Map<string, Found>();
 
   constructor(chats: Chat[] = []) { for (const c of chats) this.add(c); }
 
   get size() { return this.chats.size; }
   add(c: Chat) {
     if (this.chats.has(c.id)) this.remove(c.id);
+    this.memo.clear();
     this.chats.set(c.id, c);
-    this.ms.addAll(c.messages.map((m, i) => ({ id: `${c.id}#${i}`, chatId: c.id, i, role: m.role, site: c.site, ts: m.ts ?? c.updatedAt, title: i === 0 ? c.title : "", text: m.parts?.length ? `${m.text}\n${m.parts.map((p) => `${p.title ?? ""} ${(p.text ?? "").slice(0, 20000)}`).join("\n")}` : m.text, code: m.code.length > 0 })));
-    if (!c.messages.length) this.ms.add({ id: `${c.id}#t`, chatId: c.id, i: -1, role: "user", site: c.site, ts: c.updatedAt, title: c.title, text: "", code: false });
+    const site = SITE_NAMES[c.site] ?? c.site;
+    this.ms.addAll(c.messages.map((m, i) => ({ id: `${c.id}#${i}`, chatId: c.id, i, title: c.title, user: m.role === "user" ? msgText(m) : "", assistant: m.role === "assistant" ? msgText(m) : "", site, date: dateWords(m.ts ?? c.updatedAt) })));
+    if (!c.messages.length) this.ms.add({ id: `${c.id}#t`, chatId: c.id, i: -1, title: c.title, user: "", assistant: "", site, date: dateWords(c.updatedAt) });
   }
   remove(id: string) {
     const c = this.chats.get(id);
     if (!c) return;
+    this.memo.clear();
     const ids = c.messages.length ? c.messages.map((_, i) => `${id}#${i}`) : [`${id}#t`];
     for (const d of ids) if (this.ms.has(d)) this.ms.discard(d);
     this.chats.delete(id);
@@ -99,7 +116,8 @@ export class VaultIndex {
   /** Every chat in the index (for related chats and meaning search). */
   all() { return [...this.chats.values()]; }
 
-  /** Every message in one chat that matches the words, in reading order, with the words that matched. */
+  /** Every message in one chat that matches the words, in reading order, with the words that matched. Inside one open
+   *  chat, any of the words is enough (this only marks words on the page). */
   matchesIn(chatId: string, query: string): InChat[] {
     if (!query.trim() || !this.chats.has(chatId)) return [];
     const filter = (r: { [k: string]: unknown }) => r.chatId === chatId;
@@ -108,55 +126,100 @@ export class VaultIndex {
     return res.filter((r) => (r.i as number) >= 0).map((r) => ({ i: r.i as number, terms: r.terms })).sort((a, b) => a.i - b.i);
   }
 
-  /** Best matching messages, at most `limit`, each shown with the prompt before it and the answer after it. */
-  search(query: string, filters: Filters = emptyFilters(), limit = 50): Hit[] {
-    const pass = (c: Chat, i: number) => {
-      const m = c.messages[i];
-      if (filters.sites.length && !filters.sites.includes(c.site)) return false;
-      if (filters.folderId && c.folderId !== filters.folderId) return false;
-      if (filters.tag && !c.tags.includes(filters.tag)) return false;
-      if (!m) return !filters.code && !filters.starred && !filters.role;
-      if (filters.code && !m.code.length && !(c.messages[i + 1]?.code.length)) return false;
-      if (filters.starred && !m.starred && !c.messages[i + 1]?.starred) return false;
-      if (filters.role && m.role !== filters.role) return false;
-      const ts = m.ts ?? c.updatedAt;
-      if (filters.from !== null && ts < filters.from) return false;
-      if (filters.to !== null && ts >= filters.to) return false;
-      return true;
-    };
-    const hits: Hit[] = [];
-    const seen = new Set<string>();
-    const push = (c: Chat, i: number, score: number, terms: string[]) => {
-      // one hit per prompt/answer pair: an answer hit and its prompt hit are the same place
-      const p = i >= 0 && c.messages[i]?.role === "assistant" ? i - 1 : i;
-      const k = `${c.id}#${p}`;
-      if (seen.has(k)) return;
-      seen.add(k);
-      const pi = Math.max(0, p);
-      const prompt = c.messages[pi]?.role === "user" ? c.messages[pi].text : "";
-      const ai = c.messages[pi]?.role === "user" ? pi + 1 : pi;
-      hits.push({ chat: c, i: Math.max(0, i), score, prompt, answer: c.messages[ai]?.text ?? "", terms });
-    };
-    if (!query.trim()) {
-      // no words: newest first, so filters alone ("from claude last week") still list chats
-      for (const c of [...this.chats.values()].sort((a, b) => b.updatedAt - a.updatedAt)) {
-        const i = c.messages.findIndex((_, j) => pass(c, j));
-        if (i >= 0 || (!c.messages.length && pass(c, -1))) push(c, Math.max(0, i), 0, []);
-        if (hits.length >= limit) break;
-      }
-      return hits;
+  /** Whether message `i` of a chat passes the filters read from the query (site, date, code, stars, my prompts). */
+  passes(c: Chat, i: number, filters: Filters): boolean {
+    const m = c.messages[i];
+    if (filters.sites.length && !filters.sites.includes(c.site)) return false;
+    if (filters.folderId && c.folderId !== filters.folderId) return false;
+    if (filters.tag && !c.tags.includes(filters.tag)) return false;
+    if (!m) return !filters.code && !filters.starred && !filters.role;
+    if (filters.code && !m.code.length && !(c.messages[i + 1]?.code.length)) return false;
+    if (filters.starred && !m.starred && !c.messages[i + 1]?.starred) return false;
+    if (filters.role && m.role !== filters.role) return false;
+    const ts = m.ts ?? c.updatedAt;
+    if (filters.from !== null && ts < filters.from) return false;
+    if (filters.to !== null && ts >= filters.to) return false;
+    return true;
+  }
+
+  /** A hit for message `i`: the place is its prompt/answer pair, shown with the prompt and the answer. */
+  hitAt(c: Chat, i: number, score: number, terms: string[]): Hit {
+    const [p] = pairOf(c, i);
+    const prompt = c.messages[p]?.role === "user" ? c.messages[p].text : "";
+    const ai = c.messages[p]?.role === "user" ? p + 1 : p;
+    return { chat: c, i: Math.max(0, i), score, prompt, answer: c.messages[ai]?.text ?? "", terms };
+  }
+
+  /** Places (prompt/answer pairs) that hold every word between them and the chat's title (prefix and small typos
+   *  allowed), best first, at most `limit`, each pointing at its best-matching message. With `loose`, places with any
+   *  of the words instead. Never mixes the two. */
+  search(query: string, filters: Filters = emptyFilters(), limit = 50, opts: { loose?: boolean } = {}): Hit[] {
+    if (!query.trim()) return this.newest(filters, limit);
+    const { pairs, want } = this.pairs(query, filters);
+    return this.top(opts.loose ? pairs : pairs.filter((p) => p.q.size >= want.size && [...want].every((t) => p.q.has(t))), limit);
+  }
+
+  /** The search box: messages with every word; when none has them all, the closest ones, labelled as such. One pass
+   *  over the index serves both, and the last few answers are kept (typing back and forth, a redraw when meaning
+   *  results arrive) until the vault changes. */
+  find(query: string, filters: Filters = emptyFilters(), limit = 100): Found {
+    const key = `${limit}\u0000${query}\u0000${JSON.stringify(filters)}`;
+    const hit = this.memo.get(key);
+    if (hit) { this.memo.delete(key); this.memo.set(key, hit); return hit; }
+    let out: Found;
+    if (!query.trim()) out = { hits: this.newest(filters, limit), exact: true };
+    else {
+      const { pairs, want } = this.pairs(query, filters);
+      const all = pairs.filter((p) => p.q.size >= want.size && [...want].every((t) => p.q.has(t)));
+      out = all.length ? { hits: this.top(all, limit), exact: true } : { hits: this.top(pairs, limit), exact: false };
     }
-    let res = this.ms.search(query);
-    if (!res.length) res = this.ms.search(query, { combineWith: "OR" });   // nothing has every word: show the closest
-    for (const r of res) {
-      const c = this.chats.get(r.chatId as string);
-      if (!c || !pass(c, r.i as number)) continue;
-      push(c, r.i as number, r.score, r.terms);
+    this.memo.set(key, out);
+    if (this.memo.size > 24) this.memo.delete(this.memo.keys().next().value as string);
+    return out;
+  }
+
+  /** No words: newest first, so filters alone ("from claude last week") still list chats. */
+  private newest(filters: Filters, limit: number): Hit[] {
+    const hits: Hit[] = [];
+    for (const c of [...this.chats.values()].sort((a, b) => b.updatedAt - a.updatedAt)) {
+      const i = c.messages.findIndex((_, j) => this.passes(c, j, filters));
+      if (i >= 0 || (!c.messages.length && this.passes(c, -1, filters))) hits.push(this.hitAt(c, Math.max(0, i), 0, []));
       if (hits.length >= limit) break;
     }
     return hits;
   }
+
+  /** Every place with any of the words: one any-word pass over the index, messages folded into their prompt/answer pair. */
+  private pairs(query: string, filters: Filters): { pairs: Pair[]; want: Set<string> } {
+    const want = new Set(queryTerms(query));
+    const pairs = new Map<string, Pair>();
+    for (const r of this.ms.search(query, { combineWith: "OR" })) {
+      const c = this.chats.get(r.chatId as string);
+      const i = r.i as number;
+      if (!c || !this.passes(c, i, filters)) continue;
+      const k = `${c.id}#${i >= 0 ? pairOf(c, i)[0] : -1}`;   // a prompt and its answer are one place
+      let p = pairs.get(k);
+      if (!p) { p = { c, i, best: r.score, score: 0, q: new Set(), terms: new Set() }; pairs.set(k, p); }
+      p.score += r.score;
+      if (r.score > p.best) { p.best = r.score; p.i = i; }
+      for (const t of r.queryTerms) p.q.add(t);
+      for (const t of r.terms) p.terms.add(t);
+    }
+    return { pairs: [...pairs.values()], want };
+  }
+  /** The best `limit` places, best first (a partial selection: only the kept ones are sorted). */
+  private top(pairs: Pair[], limit: number): Hit[] {
+    let keep = pairs;
+    if (pairs.length > limit * 4) {
+      // the limit-th best score by sampling is overkill here; a threshold from a sorted copy of the scores is cheap enough
+      const cut = pairs.map((p) => p.score).sort((a, b) => b - a)[limit - 1] ?? 0;
+      keep = pairs.filter((p) => p.score >= cut);
+    }
+    return keep.sort((a, b) => b.score - a.score).slice(0, limit).map((p) => this.hitAt(p.c, p.i, p.score, [...p.terms]));
+  }
 }
+
+interface Pair { c: Chat; i: number; best: number; score: number; q: Set<string>; terms: Set<string> }
 
 /** In one chat, every message that matches the words, in reading order (the "match 2 of 7" bar). */
 export interface InChat { i: number; terms: string[] }
@@ -199,15 +262,4 @@ export function around(c: Chat, i: number, n = 2): { i: number; role: Role; text
   return out;
 }
 
-/** A short piece of text around the first matching word, for result lists. */
-export function snippet(text: string, terms: string[], len = 180): string {
-  // plain words for a result line: no code fences, bold/italic marks, inline code ticks, headings or list dashes
-  const flat = text.replace(/```[^\n]*\n/g, "").replace(/```/g, "").replace(/(\*\*|__)(?=\S)|(?<=\S)(\*\*|__)/g, "").replace(/`([^`\n]*)`/g, "$1")
-    .replace(/^\s{0,3}(#{1,6}\s+|[-*+]\s+|>\s?)/gm, "").replace(/\s+/g, " ").trim();
-  const lower = flat.toLowerCase();
-  let at = -1;
-  for (const t of terms) { const k = lower.indexOf(t.toLowerCase()); if (k >= 0 && (at < 0 || k < at)) at = k; }
-  if (at < 0 || flat.length <= len) return flat.length > len ? `${flat.slice(0, len - 1)}…` : flat;
-  const start = Math.max(0, Math.min(at - Math.floor(len / 3), flat.length - len));
-  return `${start > 0 ? "…" : ""}${flat.slice(start, start + len).trim()}${start + len < flat.length ? "…" : ""}`;
-}
+export { snippet } from "./snippet";

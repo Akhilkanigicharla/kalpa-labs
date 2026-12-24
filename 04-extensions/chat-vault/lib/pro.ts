@@ -4,8 +4,9 @@ import { netFetch } from "./net";
 // (00-hq/site/netlify/functions/_apps: /apps/pay/<item>/, /apps/api/restore, /apps/api/unlock). The server signs an unlock
 // with a secret only it holds; the extension keeps the unlock and asks the server to confirm it. The server only ever sees
 // a payment id and that unlock: never a chat.
-// SWITCHED OFF: PAYMENTS_ON is false until Akhil says "go" (root CLAUDE.md rule 9). While off, Pro buttons say when it opens
-// and take no money; every free feature works fully.
+// SWITCHED OFF: PAYMENTS_ON is false until Akhil says "go" (root CLAUDE.md rule 9). While off, every feature is unlocked
+// for everyone (state.ts isPro), the price page is not in the side bar and nothing can be bought.
+// Passes, not subscriptions: each is one payment for a fixed number of days and never renews by itself.
 
 export const PAYMENTS_ON = false;
 export const SITE = "https://kalpalabs.dpdns.org";
@@ -14,10 +15,10 @@ export const UNLOCKS = "chatvault";
 export interface Offer { item: string; label: string; price: string; per: string; region: "in" | "intl"; note: string }
 /** Prices proposed 19 Dec 2026 (PLAN.md), waiting on Akhil's yes. Must match 00-hq/site/netlify/functions/_apps/catalog.json. */
 export const OFFERS: Offer[] = [
-  { item: "chatvault-month-in", label: "Monthly", price: "₹199", per: "a month", region: "in", note: "UPI, cards and netbanking (Razorpay)" },
-  { item: "chatvault-year-in", label: "Yearly", price: "₹1,499", per: "a year", region: "in", note: "About 2 months free" },
-  { item: "chatvault-month-intl", label: "Monthly", price: "$4.99", per: "a month", region: "intl", note: "Cards and PayPal (PayPal)" },
-  { item: "chatvault-year-intl", label: "Yearly", price: "$39", per: "a year", region: "intl", note: "About 2 months free" },
+  { item: "chatvault-month-in", label: "30-day pass", price: "₹199", per: "one payment, never renews", region: "in", note: "UPI, cards and netbanking (Razorpay)" },
+  { item: "chatvault-year-in", label: "365-day pass", price: "₹1,499", per: "one payment, never renews", region: "in", note: "Costs less than 8 separate 30-day passes" },
+  { item: "chatvault-month-intl", label: "30-day pass", price: "$4.99", per: "one payment, never renews", region: "intl", note: "Cards and PayPal (PayPal)" },
+  { item: "chatvault-year-intl", label: "365-day pass", price: "$39", per: "one payment, never renews", region: "intl", note: "Costs less than 8 separate 30-day passes" },
 ];
 export const payUrl = (item: string) => `${SITE}/apps/pay/${encodeURIComponent(item)}/`;
 
@@ -64,7 +65,7 @@ const post = (f: Fetch, path: string, body: unknown) => f(`${SITE}${path}`, { me
 export async function restoreFromPayment(paymentId: string, f: Fetch = licenceFetch, now = Date.now()): Promise<{ ok: true; record: ProRecord } | { ok: false; message: string }> {
   const pid = paymentId.trim();
   if (!/^(pay|pp)_[A-Za-z0-9_-]{6,64}$/.test(pid)) return { ok: false, message: "A payment ID starts with pay_ (in your Razorpay email) or pp_ (shown after a PayPal payment)." };
-  if (!PAYMENTS_ON) return { ok: false, message: "Pro isn't on sale yet. Everything free keeps working." };
+  if (!PAYMENTS_ON) return { ok: false, message: "Nothing is on sale: everything is free while we're in early access." };
   let r: Response;
   try { r = await post(f, "/apps/api/restore", { payment_id: pid, unlocks: UNLOCKS }); } catch { return { ok: false, message: "Couldn't reach Kalpa Labs just now. Your vault is safe. Try again in a minute." }; }
   const j = await r.json().catch(() => ({})) as { unlock?: unknown; error?: string; message?: string };

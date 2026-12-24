@@ -9,12 +9,13 @@ export interface Settings {
   autoSave: SiteId[];
   /** The small "Save" button shown on AI chat pages. */
   pageButton: boolean;
+  /** "light" (white) unless the person picks dark; "system" is kept only for settings saved by older versions. */
   theme: "system" | "light" | "dark";
   pro: ProRecord | null;
   /** Shown once: the tip about keyboard shortcuts. */
   tipSeen: boolean;
 }
-export const DEFAULTS: Settings = { consent: false, autoSave: [], pageButton: true, theme: "system", pro: null, tipSeen: false };
+export const DEFAULTS: Settings = { consent: false, autoSave: [], pageButton: true, theme: "light", pro: null, tipSeen: false };
 
 export async function getSettings(): Promise<Settings> {
   const got = await browser.storage.local.get(Object.keys(DEFAULTS));

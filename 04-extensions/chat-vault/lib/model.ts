@@ -2,7 +2,8 @@
 
 export type SiteId = "chatgpt" | "claude" | "gemini" | "deepseek" | "grok" | "perplexity" | "copilot";
 export type Role = "user" | "assistant";
-export type Source = "page" | "import" | "demo";
+/** history = only the title and link, found in this browser's own history (no page was read). */
+export type Source = "page" | "import" | "demo" | "history";
 
 export interface Code { lang: string; code: string }
 /** Things inside an answer that are not plain text: Claude artifacts, ChatGPT canvas, images, cited sources (feature 5). */

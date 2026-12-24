@@ -1,0 +1,54 @@
+/* Account sync card (views/import-account.ts): white, calm blue, 44 px touch targets, a visible focus ring, placeholder
+   rows while it loads (same height as a real row, so nothing jumps), and no motion for prefers-reduced-motion. */
+.as-card{margin-top:22px}
+.as-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.as-row{display:grid;gap:8px;min-height:72px;padding:12px 14px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--panel)}
+.as-row.is-on{border-color:color-mix(in srgb,var(--accent) 40%,var(--rule))}
+.as-row p{margin:0}
+.as-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:44px}
+.as-pill{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.as-pill.s-allowed{background:#E3F4EA;color:var(--ok)}
+.as-pill.s-unverified{background:#FFF4D6;color:#7A5200}
+.as-pill.s-needs-sign-in{background:#FDE8E4;color:var(--bad)}
+.as-pill.s-off-by-us{background:var(--soft);color:var(--muted)}
+.as-off{color:var(--muted)}
+.as-problem{color:var(--bad)}
+/* the switch: the whole label is the 44 px target; the input stays a real checkbox for keyboards and screen readers */
+.as-swl{position:relative;margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:44px;cursor:pointer}
+.as-sw{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.as-track{position:relative;width:46px;height:26px;border-radius:999px;background:var(--rule);transition:background-color .15s}
+.as-track::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(16 24 40 / .3);transition:transform .15s}
+.as-sw:checked+.as-track{background:var(--accent)}
+.as-sw:checked+.as-track::after{transform:translateX(20px)}
+.as-sw:focus-visible+.as-track{outline:2.5px solid var(--accent);outline-offset:3px}
+.as-sw:disabled,.as-sw:disabled+.as-track{cursor:progress;opacity:.6}
+.as-acts{gap:8px;flex-wrap:wrap}
+.as-card .as-acts .btn,.as-card .btn.as-open{min-height:44px}
+.as-prog{display:grid;gap:6px}
+.as-prog p:empty{display:none}
+.as-bar{width:100%;height:8px;appearance:none;border:0;border-radius:999px;background:var(--soft);overflow:hidden}
+.as-bar::-webkit-progress-bar{background:var(--soft);border-radius:999px}
+.as-bar::-webkit-progress-value{background:var(--accent);border-radius:999px}
+.as-bar::-moz-progress-bar{background:var(--accent)}
+.as-note:empty{display:none}
+.as-note{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* sites where sync isn't offered: one quiet line each */
+.as-later h3{margin:6px 0 8px;font-size:15px}
+.as-later-list{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.as-later-list li{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:32px}
+/* loading placeholders */
+.as-skel{align-content:center}
+.sk{display:block;height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft) 25%,color-mix(in srgb,var(--soft) 55%,var(--panel)) 50%,var(--soft) 75%);background-size:200% 100%;animation:asShimmer 1.2s linear infinite}
+.sk-a{width:38%}.sk-b{width:70%}
+@keyframes asShimmer{to{background-position:-200% 0}}
+/* the notice */
+dialog.as-notice{width:min(520px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto}
+.as-notice-list{margin:0;padding-left:20px}
+.as-notice-fine{margin:12px 0 0}
+.as-notice-btns{justify-content:flex-end;gap:8px;margin-top:16px}
+@media (max-width:480px){
+  .as-row{padding:12px}
+  .as-acts .btn{flex:1 1 auto}
+  .as-notice-btns .btn{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){.sk{animation:none}.as-track,.as-track::after{transition:none}}

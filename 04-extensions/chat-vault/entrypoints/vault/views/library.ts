@@ -1,6 +1,5 @@
 // library screen of the vault.
-import * as db from "../../../lib/db";
-import { firstLine, type Prompt, } from "../../../lib/model";
+import { firstLine, } from "../../../lib/model";
 import { chats, isPro, render, } from "../state";
 import { day, download, h, icon, main, plural, put, siteBadge, STAR, toast, } from "../ui";
 import { FREE } from "../../../lib/pro";

@@ -5,9 +5,9 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "../../assets/ui.css";
-import { allChats } from "../../lib/db";
+import { db, getChat } from "../../lib/db";
 import { SITE_NAMES, type SiteId } from "../../lib/model";
-import { parseQuery, snippet, VaultIndex } from "../../lib/search";
+import { findSection } from "./find";
 import { sendToAI, sentWords } from "../../lib/insert";
 import { fill, type KitPrompt, listPrompts, markUsed, parseBlanks, validate, type Values } from "../../lib/promptkit";
 import { getSettings } from "../../lib/settings";
@@ -36,20 +36,30 @@ async function currentTab() {
   return { tab, site };
 }
 
-async function render() {
-  const [settings, chats, { tab, site }] = await Promise.all([getSettings(), allChats(), currentTab()]);
-  const index = new VaultIndex(chats);
-  main.replaceChildren();
-  main.append(h("h1", {}, BRAND.name));
+// The page is built once; switching tabs redraws only the "this tab" card and the prompts, so a search being typed stays.
+let total = 0;
+const thisTab = h("div", { class: "stack" });
+const prompts = h("div", { class: "stack" });
+let find: ReturnType<typeof findSection> | null = null;
 
+async function render() {
+  const [settings, { tab, site }] = await Promise.all([getSettings(), currentTab()]);
   if (!settings.consent) {
-    main.append(h("section", { class: "card stack" },
+    main.replaceChildren(h("h1", {}, BRAND.name), h("section", { class: "card stack" },
       h("p", {}, "Save your AI chats on this computer and find any answer in a second. Nothing leaves your browser."),
       h("button", { class: "btn primary", type: "button", onclick: () => vault("#welcome") }, "Set up (one minute)")));
+    find = null;
     return;
   }
+  total = await (await db()).count("chats");
+  if (!find) {
+    find = findSection((path) => void browser.tabs.create({ url: browser.runtime.getURL(path as "/vault.html") }), () => `${total.toLocaleString()} chats saved on this computer. Press / or Ctrl K to search.`);
+    main.replaceChildren(h("h1", {}, BRAND.name), thisTab, find.section, prompts,
+      h("button", { class: "btn", type: "button", onclick: () => vault("#search") }, "Open the full vault"));
+    find.focus();
+  }
 
-  // this tab
+  // this tab: is the chat here saved? (one lookup by its id, not the whole vault)
   const status = h("p", { class: "small", role: "status" });
   const saveBtn = h("button", { class: "btn primary", type: "button" }, "Save this chat") as HTMLButtonElement;
   saveBtn.addEventListener("click", async () => {
@@ -61,34 +71,14 @@ async function render() {
     void render();
   });
   const openId = site && tab?.url ? site.chatId(new URL(tab.url)) : null;
-  const saved = openId ? chats.find((c) => c.site === site?.id && c.siteChatId === openId) : undefined;
-  main.append(site
+  const saved = site && openId ? await getChat(`${site.id}:${openId}`) : undefined;
+  thisTab.replaceChildren(site
     ? h("section", { class: "card stack" }, h("div", { class: "row" }, h("span", { class: "site", "data-s": site.id }, SITE_NAMES[site.id]),
         h("span", { class: "small muted" }, saved ? `Saved · ${saved.messages.length} messages` : "Not saved yet")), saveBtn, status,
         h("p", { class: "small muted" }, "Shortcut: Alt + Shift + S on the chat page."))
     : h("section", { class: "card stack" }, h("p", { class: "small" }, "Open a chat on ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity or Copilot to save it here."),
         h("p", { class: "small muted" }, "Already have an export file from one of them? Import it in the vault.")));
-
-  // quick search
-  const q = h("input", { type: "search", placeholder: "Search your chats", "aria-label": "Search your saved chats", autocomplete: "off", enterkeyhint: "search" }) as HTMLInputElement;
-  const results = h("ul", { class: "plain stack", "aria-label": "Results" });
-  let t = 0;
-  const run = () => {
-    results.replaceChildren();
-    if (!q.value.trim()) return;
-    const p = parseQuery(q.value);
-    const hits = index.search(p.text, p.filters, 8);
-    if (!hits.length) { results.append(h("li", { class: "small muted" }, "No matches. Try fewer words.")); return; }
-    for (const hit of hits) results.append(h("li", {}, h("a", { href: "#", class: "hit", onclick: (e: Event) => { e.preventDefault(); void vault(`#chat/${hit.chat.id}/${hit.i}`); } },
-      h("strong", {}, hit.chat.title), h("span", { class: "small muted" }, ` · ${SITE_NAMES[hit.chat.site]}`), h("br"),
-      h("span", { class: "small" }, snippet(hit.answer || hit.prompt, hit.terms, 120)))));
-  };
-  q.addEventListener("input", () => { clearTimeout(t); t = window.setTimeout(run, 200); });
-  main.append(h("section", { class: "stack" }, h("h2", {}, "Find"), q, results,
-    h("p", { class: "small muted" }, `${chats.length.toLocaleString()} chats saved on this computer.`)));
-  main.append(await promptsBlock(site?.id ?? null));
-  main.append(h("button", { class: "btn", type: "button", onclick: () => vault("#search") }, "Open the full vault"));
-  q.focus();
+  prompts.replaceChildren(await promptsBlock(site?.id ?? null));
 }
 
 browser.tabs.onActivated.addListener(() => void render());

@@ -45,3 +45,22 @@ export function unmark(root: Element, cls = "hl") {
   for (const m of [...root.querySelectorAll(`mark.${cls}`)]) m.replaceWith(m.ownerDocument.createTextNode(m.textContent ?? ""));
   root.normalize();
 }
+
+/** Filler words that are never worth a highlight on their own ("trip to portugal" marks trip and portugal, not every "to"). */
+const QUIET = new Set("a an the to of in on at for and or is it its my me i how what why when with by from be do does can you your this that".split(" "));
+
+/** Every word worth marking for one result: the words the index matched (whole words found by prefix or by a small typo:
+ *  "recipe" for "receipe") plus each word as typed (so a half-typed "sourd" is marked inside "sourdough"), filler left
+ *  out unless the search is only filler. Longest first is left to termPattern. */
+export function highlightTerms(matched: string[], query: string): string[] {
+  const all = [...new Set([...matched.map((t) => t.toLowerCase()), ...queryWords(query)])].filter((t) => t.length >= 2);
+  const keep = all.filter((t) => !QUIET.has(t));
+  return keep.length ? keep : all;
+}
+
+/** Text split into plain and marked pieces, in order, for drawing with text nodes and <mark> (never as HTML). */
+export function markParts(text: string, terms: string[]): { text: string; mark: boolean }[] {
+  const re = termPattern(terms);
+  if (!re) return text ? [{ text, mark: false }] : [];
+  return text.split(re).map((p, i) => ({ text: p, mark: i % 2 === 1 })).filter((p) => p.text.length > 0);
+}

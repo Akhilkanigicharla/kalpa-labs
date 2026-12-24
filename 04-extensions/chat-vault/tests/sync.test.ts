@@ -14,7 +14,7 @@ describe("Obsidian notes", () => {
   });
   it("keeps the person's own notes and front matter keys", () => {
     const first = buildNote(chat("1", "Hi"), folders);
-    const edited = first.replace("---\n", "---\nmine: keep\n") + "\nMy own notes here\n";
+    const edited = `${first.replace("---\n", "---\nmine: keep\n")}\nMy own notes here\n`;
     const r = mergeNote(edited, chat("1", "Hi", { messages: [makeMsg("user", "hi"), makeMsg("assistant", "new answer")] }), folders);
     expect(r.ok).toBe(true);
     if (r.ok) { expect(r.text).toContain("mine: keep"); expect(r.text).toContain("My own notes here"); expect(r.text).toContain("new answer"); }

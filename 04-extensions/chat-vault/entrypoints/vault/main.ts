@@ -5,18 +5,22 @@ import "@fontsource/inter/400.css";
 import "@fontsource/inter/600.css";
 import "@fontsource/inter/700.css";
 import "../../assets/ui.css";
-import * as db from "../../lib/db";
-import { needsCheck, recheck } from "../../lib/pro";
-import { getSettings } from "../../lib/settings";
-import { chats, loadSettings, onReload, ready, reload, setRender, settings, updateSettings, useSettings } from "./state";
+import "../../assets/look.css";
+import { needsCheck, PAYMENTS_ON, recheck } from "../../lib/pro";
+import { readChange } from "../../lib/changes";
+import { DEFAULTS, getSettings } from "../../lib/settings";
+import { loadSettings, onReload, ready, refreshChats, reload, setRender, settings, updateSettings, useSettings } from "./state";
 import { applyTheme } from "./theme";
-import { h, icon, main, qInput, toast } from "./ui";
+import { updatePlaces } from "./places";
+import { clearToasts, h, icon, main, qInput, toast } from "./ui";
+import { installKeys } from "./keys";
+import { installLearnBar } from "./learnbar";
 import { viewChat } from "./views/chat";
 import { renderFolders, viewChats } from "./views/chats";
 import { viewImport } from "./views/import";
 import { viewPrompts, viewSnippets, viewStarred } from "./views/library";
 import { viewPro } from "./views/pro";
-import { viewSearch } from "./views/search";
+import { scheduleSearch, viewSearch } from "./views/search";
 import { viewSettings } from "./views/settings";
 import { viewWelcome } from "./views/welcome";
 import { each, nav, onBoot, routes, sidebar } from "./hooks";
@@ -25,13 +29,13 @@ import "./features/reading";
 import "./features/organise";
 import "./features/prompts";
 import "./features/sync";
+import "./features/history";
 
 // the name lives in lib/brand.ts (still Akhil's pick); the static page shows it from there
 document.title = BRAND.name;
 for (const el of document.querySelectorAll("[data-brand]")) el.textContent = BRAND.name;
 for (const el of document.querySelectorAll("[data-brand-label]")) el.setAttribute("aria-label", `${BRAND.name} home`);
 
-let searchTimer = 0;
 // ---------- navigation (hash routes) + persistent nav (UX pattern 4)
 function route(): { name: string; arg: string } {
   const [name = "search", ...rest] = location.hash.slice(1).split("/");
@@ -43,7 +47,7 @@ function setNav(name: string) {
 }
 async function render() {
   const { name, arg } = route();
-  if (!settings.consent && name !== "welcome" && name !== "settings") { location.hash = "#welcome"; return; }
+  if (!settings.consent && !["welcome", "settings", "trust"].includes(name)) { location.hash = "#welcome"; return; }   // privacy is readable before the yes
   setNav(name);
   main.replaceChildren();
   if (!ready && name !== "welcome") { main.append(h("div", { class: "stack", "aria-busy": "true" }, h("div", { class: "skel" }), h("div", { class: "skel" }), h("div", { class: "skel" }))); }
@@ -51,8 +55,9 @@ async function render() {
   main.replaceChildren();
   const views: Record<string, () => void | Promise<void>> = {
     welcome: viewWelcome, search: viewSearch, chats: () => viewChats(arg), chat: () => viewChat(arg), starred: viewStarred,
-    snippets: viewSnippets, prompts: viewPrompts, import: viewImport, settings: viewSettings, pro: viewPro,
+    snippets: viewSnippets, prompts: viewPrompts, import: viewImport, settings: viewSettings,
   };
+  if (PAYMENTS_ON) views.pro = viewPro;   // while everything is free there is no price page (an old #pro link lands on Search)
   for (const [k, fn] of Object.entries(routes)) views[k] ??= () => fn(arg);
   await (views[name] ?? viewSearch)();
   if (name !== "search") main.focus({ preventScroll: true });
@@ -61,38 +66,53 @@ async function render() {
 
 
 // ---------- theme, keyboard, boot
-document.getElementById("searchForm")!.addEventListener("submit", (e) => { e.preventDefault(); if (location.hash === "#search") render(); else location.hash = "#search"; });
-qInput.addEventListener("input", () => {   // debounced; only jumps to results while the person is still in the search box
-  clearTimeout(searchTimer);
-  searchTimer = window.setTimeout(() => { if (route().name === "search") render(); else if (document.activeElement === qInput) location.hash = "#search"; }, 250);
+document.getElementById("searchForm")!.addEventListener("submit", (e) => { e.preventDefault(); if (route().name === "search") { if (!scheduleSearch(true)) void render(); } else location.hash = "#search"; });
+// typing updates the open search screen in place (one redraw per frame, views/search.ts); from any other screen the first
+// key typed in the box moves to the search screen, which then reads the box
+qInput.addEventListener("input", () => {
+  if (route().name === "search") scheduleSearch();
+  else if (document.activeElement === qInput) location.hash = "#search";
 });
-document.addEventListener("keydown", (e) => {
-  const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target as HTMLElement).tagName) || (e.target as HTMLElement).isContentEditable;
-  if ((e.key === "k" && (e.ctrlKey || e.metaKey)) || (e.key === "/" && !typing)) { e.preventDefault(); qInput.focus(); qInput.select(); }
-  else if (e.key === "?" && !typing) (document.getElementById("help") as HTMLDialogElement).showModal();
-  else if (e.key === "Escape" && document.activeElement === qInput && qInput.value) { qInput.value = ""; render(); }
-});
-window.addEventListener("hashchange", () => { if (route().name !== "search") clearTimeout(searchTimer); void render(); });   // a result clicked mid-typing stays open
+installKeys(() => route().name === "search");
+window.addEventListener("hashchange", () => { clearToasts(); void render(); });
 window.addEventListener("unhandledrejection", () => toast("Something went wrong. Your vault is safe. Try again.", { bad: true }));
-browser.storage.onChanged.addListener((_c, area) => { if (area === "local") void getSettings().then(useSettings); });
+// a save elsewhere (another tab, the side panel, auto-save) sends a note; only those chats are refreshed (lib/changes.ts)
+browser.storage.onChanged.addListener((c, area) => {
+  if (area !== "local") return;
+  const note = readChange(c, area);
+  if (note) void onSaved(note.all ? null : note.ids);
+  if (Object.keys(c).some((k) => k in DEFAULTS)) void getSettings().then(useSettings);
+});
+async function onSaved(ids: string[] | null) {
+  if (ids) await refreshChats(ids); else await reload();
+  const { name, arg } = route();
+  if (name === "search") { if (!scheduleSearch(true)) void render(); }   // results refresh in place, the box keeps its focus
+  else if (name === "chats") void render();
+  else if (name === "chat") {
+    const open = decodeURIComponent(arg.split("/")[0] ?? "");
+    if (!ids || ids.includes(open)) toast("This chat was just saved again.", { action: { label: "Show", run: () => void render() } });
+  }
+}
 
 (async () => {
   await loadSettings();
   applyTheme();
   const params = new URLSearchParams(location.search);
-  if (params.get("q")) { qInput.value = params.get("q")!; }
+  if (params.get("q")) {   // from the address bar ("ai" + words) or the side panel: the words go in the box, once
+    qInput.value = params.get("q")!;
+    history.replaceState(null, "", location.pathname + location.hash);
+  }
   await render();
+  void installLearnBar().catch(() => {});
   // daily Pro check (refunds end Pro); only when payments are on and a payment was restored
   if (settings.pro && needsCheck(settings.pro)) await updateSettings({ pro: await recheck(settings.pro) });
-  // keep the vault fresh when a save happens in another tab
-  browser.runtime.onMessage.addListener(() => undefined);
-  setInterval(async () => { const n = (await db.allChats()).length; if (n !== chats.length) { await reload(); if (route().name === "search") render(); } }, 5000);
 })();
 
 
 // feature links in the side bar (before Settings) and feature blocks under the folders
 const settingsLink = document.querySelector('[data-nav="settings"]');
-for (const n of nav) settingsLink?.before(h("a", { href: `#${n.id}`, "data-nav": n.id, class: n.pro ? "has-pro" : undefined }, icon(n.icon), h("span", {}, n.label)));
+for (const n of nav) settingsLink?.before(h("a", { href: `#${n.id}`, "data-nav": n.id }, icon(n.icon), h("span", {}, n.label)));
+if (PAYMENTS_ON) settingsLink?.after(h("a", { href: "#pro", "data-nav": "pro", class: "pro-link" }, icon('<path d="m3 8 5 4 4-7 4 7 5-4-2 11H5z"/>'), h("span", {}, "Passes")));
 // phone: the bottom bar keeps four places and a More button that opens the rest as a sheet
 const side = document.querySelector<HTMLElement>(".side");
 const more = h("button", { type: "button", class: "more-btn", "aria-expanded": "false", "aria-label": "More places" }, icon('<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>'), h("span", {}, "More"));
@@ -101,10 +121,13 @@ more.addEventListener("click", () => { const open = !side?.classList.contains("o
 window.addEventListener("hashchange", closeMore);
 side?.addEventListener("click", (e) => { if ((e.target as Element | null)?.closest("a")) closeMore(); });   // also when the place tapped is the one already open
 document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMore(); });
-document.querySelector('[data-nav="pro"]')?.after(more);
+(document.querySelector('[data-nav="pro"]') ?? settingsLink)?.after(more);
 const sideExtra = h("div", { class: "side-extra", id: "sideExtra" });
 document.getElementById("folders")?.after(sideExtra);
 onReload(renderFolders);
+onReload(() => void updatePlaces());
+window.addEventListener("hashchange", () => void updatePlaces());
+document.addEventListener("cv:sidebar", () => void updatePlaces());
 const drawSide = () => { void each(sidebar).then((n) => sideExtra.replaceChildren(...n)); };
 onReload(drawSide);
 document.addEventListener("cv:sidebar", drawSide);   // a feature asks for the side bar to be redrawn

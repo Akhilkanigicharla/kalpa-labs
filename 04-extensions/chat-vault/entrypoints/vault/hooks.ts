@@ -24,7 +24,7 @@ export const folderActions: Array<(f: Folder) => Maybe<Node>> = [];
 /** Runs once after the vault has loaded. */
 export const onBoot: Array<() => void | Promise<void>> = [];
 
-export async function each<T>(list: Array<(...a: never[]) => unknown>, ...args: unknown[]): Promise<Node[]> {
+export async function each(list: Array<(...a: never[]) => unknown>, ...args: unknown[]): Promise<Node[]> {
   const out: Node[] = [];
   for (const fn of list) {
     try { const n = await (fn as (...a: unknown[]) => unknown)(...args); if (n instanceof Node) out.push(n); }

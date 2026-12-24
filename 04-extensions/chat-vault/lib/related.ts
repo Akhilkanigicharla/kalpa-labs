@@ -2,6 +2,7 @@
 // they share as the reason. Vectors are built once per vault load and reused.
 import type { Chat } from "./model";
 import { cosine, type Vec, vectors } from "./organise";
+import { isFiller } from "./stopwords";
 
 export interface Related { chat: Chat; score: number; shared: string[] }
 let cache: { list: Chat[]; byId: Map<string, Vec> } | null = null;
@@ -24,7 +25,9 @@ export function relatedChats(c: Chat, chats: Chat[], n = 5, min = 0.12): Related
     if (!v) continue;
     const s = cosine(me, v);
     if (s < min) continue;
-    const shared = [...me].filter(([k]) => v.has(k)).sort((a, b) => b[1] * v.get(b[0])! - a[1] * v.get(a[0])!).slice(0, 3).map(([k]) => k);
+    // the reason shown is only real topic words; a match that shares nothing but filler is not "related"
+    const shared = [...me].filter(([k]) => v.has(k) && !isFiller(k)).sort((a, b) => b[1] * v.get(b[0])! - a[1] * v.get(a[0])!).slice(0, 3).map(([k]) => k);
+    if (!shared.length) continue;
     out.push({ chat: o, score: s, shared });
   }
   return out.sort((a, b) => b.score - a.score).slice(0, n);

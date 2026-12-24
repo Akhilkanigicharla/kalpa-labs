@@ -3,108 +3,190 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SearchMyAIChats: save and search your AI chats · Kalpa Labs</title>
-<meta name="description" content="A Chrome extension that saves your chats from ChatGPT, Claude, Gemini and more on your own computer, so you can search, star and export any answer. Free, private.">
+<title>SearchMyAIChats: search all your AI chats, free</title>
+<meta name="description" content="A free Chrome extension that keeps your ChatGPT, Claude, Gemini and other AI chats in your own browser, so you can find any answer by its words or its meaning.">
+<!-- Draft until launch (HANDOVER 10a): noindex, the draft note below, and out of the sitemap. Remove all three at launch. -->
 <meta name="robots" content="noindex">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://kalpalabs.dpdns.org/chat-vault/">
-<meta property="og:type" content="product">
-<meta property="og:title" content="SearchMyAIChats: save and search your AI chats">
-<meta property="og:description" content="Save chats from ChatGPT, Claude, Gemini and more on your own computer. Search, star and export any answer.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kalpa Labs">
+<meta property="og:title" content="SearchMyAIChats: search all your AI chats, free">
+<meta property="og:description" content="Keep your chats from ChatGPT, Claude, Gemini and 4 more AI sites in your own browser, and find any answer by its words or its meaning.">
 <meta property="og:url" content="https://kalpalabs.dpdns.org/chat-vault/">
 <meta property="og:image" content="https://kalpalabs.dpdns.org/chat-vault/media/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SearchMyAIChats: search all your AI chats in one place, by words or by what they meant.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="stylesheet" href="/chat-vault/tokens.css">
 <link rel="stylesheet" href="/chat-vault/cv.css">
 <link rel="stylesheet" href="/tap.css">
 <link rel="stylesheet" href="/kui/kalpa-ui.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[
-{"@type":"SoftwareApplication","name":"SearchMyAIChats","applicationCategory":"BrowserApplication","operatingSystem":"Chrome","description":"A Chrome extension that saves chats from ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Copilot on your own computer, to search, star and export.","url":"https://kalpalabs.dpdns.org/chat-vault/","publisher":{"@type":"Organization","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/"},"offers":[{"@type":"Offer","price":"0","priceCurrency":"INR","name":"Free"},{"@type":"Offer","price":"199","priceCurrency":"INR","name":"Pro, 30 days"},{"@type":"Offer","price":"1499","priceCurrency":"INR","name":"Pro, 365 days"}]},
+{"@type":"SoftwareApplication","@id":"https://kalpalabs.dpdns.org/chat-vault/#app","name":"SearchMyAIChats","applicationCategory":"BrowserApplication","applicationSubCategory":"Productivity","operatingSystem":"Chrome on Windows, macOS, Linux or ChromeOS","description":"A Chrome extension that keeps your chats from ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Copilot in your own browser, so you can search them by their words or by their meaning.","url":"https://kalpalabs.dpdns.org/chat-vault/","image":"https://kalpalabs.dpdns.org/chat-vault/media/og.png","screenshot":"https://kalpalabs.dpdns.org/chat-vault/media/search.webp","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Kalpa Labs","url":"https://kalpalabs.dpdns.org/"}},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kalpa Labs","item":"https://kalpalabs.dpdns.org/"},{"@type":"ListItem","position":2,"name":"SearchMyAIChats","item":"https://kalpalabs.dpdns.org/chat-vault/"}]},
 {"@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"Does Kalpa Labs see my chats?","acceptedAnswer":{"@type":"Answer","text":"No. Your chats are saved in your browser on your computer and are never sent to us or anyone else."}},
-{"@type":"Question","name":"Does Pro renew by itself?","acceptedAnswer":{"@type":"Answer","text":"No. Each payment is for 30 or 365 days and never renews by itself. When it ends, nothing you saved is deleted."}}]}
+{"@type":"Question","name":"Does Kalpa Labs see my chats?","acceptedAnswer":{"@type":"Answer","text":"No. Your chats are kept in your browser's own storage on your computer. The extension has no account system and no analytics, and it never sends a chat to Kalpa Labs."}},
+{"@type":"Question","name":"Which AI sites does it work with?","acceptedAnswer":{"@type":"Answer","text":"Seven: ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Microsoft Copilot. You can save the chat you're viewing on all seven, import the export file from six of them (Perplexity has no export file), and, if you choose, sync from ChatGPT, Claude and Gemini. It doesn't work with other AI sites."}},
+{"@type":"Question","name":"Is account sync safe for my account?","acceptedAnswer":{"@type":"Answer","text":"Sync is off until you turn it on for a site, and the extension tells you this first: these sites' terms limit automated access, so syncing may carry some risk to your account there. It runs only when you press Sync now, in that site's own tab, one request at a time and at least 2.5 seconds apart (4 seconds for Claude). It reads at most 300 chats from a site a day and stops at once if it sees a sign-in page, a check page or an answer it doesn't expect. If you'd rather take no risk, use the site's own export file instead."}},
+{"@type":"Question","name":"Does sync copy my chats to the cloud or to my other devices?","acceptedAnswer":{"@type":"Answer","text":"No. Synced chats are saved only in this browser on this computer. There is no cloud copy and no syncing between devices. To move your chats to another computer, make a backup file in Settings and open it there."}},
+{"@type":"Question","name":"How big is the meaning-search download?","acceptedAnswer":{"@type":"Answer","text":"About 123 MB, downloaded once from Hugging Face, and only if you turn meaning search on. The model (IBM Granite Embedding 97M, Apache-2.0 licence) runs on your computer, so your chats and searches stay there. It is made for more than 50 languages, including Hindi and Telugu. You can turn it off and remove it in Settings."}},
+{"@type":"Question","name":"Will it slow down the AI sites?","acceptedAnswer":{"@type":"Answer","text":"It reads a chat page only when you save it, or, if you turn on auto-save for a site, a few seconds after a reply finishes. In our tests a 600-message chat was read in about 60 milliseconds."}},
+{"@type":"Question","name":"What if an AI site changes its page?","acceptedAnswer":{"@type":"Answer","text":"Saving from that site may stop working until we update the extension. Chats you already saved stay in your vault, and importing the site's export file keeps working."}},
+{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. SearchMyAIChats is free to use, with no account and no ads."}},
+{"@type":"Question","name":"How do I delete my data?","acceptedAnswer":{"@type":"Answer","text":"In the extension, open Settings and choose Delete my whole vault, or remove the extension. Removing it deletes the vault, so make a backup file first if you want to keep a copy. We hold none of your chats, so there is nothing to delete on our side."}},
+{"@type":"Question","name":"Is it made by OpenAI, Anthropic or Google?","acceptedAnswer":{"@type":"Answer","text":"No. Kalpa Labs makes SearchMyAIChats on its own. It is not affiliated with or endorsed by OpenAI, Anthropic, Google, DeepSeek, xAI, Perplexity or Microsoft. Their names are used only to say which sites it works with."}}]}
 ]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the page</a>
-<header class="top"><div class="top-in"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kalpa Labs</a><a class="btn" href="#plans">Free and Pro</a></div></header>
+<header class="top"><div class="top-in"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kalpa Labs</a>
+<nav class="links" aria-label="On this page"><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#faq">Questions</a></nav></div></header>
 <main id="main">
-<p class="draft" role="note">Coming soon. SearchMyAIChats isn't on the Chrome Web Store yet, and Pro isn't on sale yet.</p>
-<h1>SearchMyAIChats</h1>
-<p class="lead">Every AI chat you've had, in one place you control. Save chats from ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Copilot, then find any answer in a second. Your chats stay on your computer.</p>
-<div class="row"><span class="btn primary" aria-disabled="true">Add to Chrome (opens soon)</span><a class="btn" href="#privacy">How your privacy is kept</a></div>
-<div class="vine" aria-hidden="true"></div>
+<p class="draft" role="note">Coming soon to the Chrome Web Store. SearchMyAIChats can't be installed yet; this page shows what it will do.</p>
 
-<div class="shots">
-  <figure><img src="/chat-vault/media/vault-search.webp" width="960" height="645" alt="The vault's search page: typing 'refund email' finds a saved Claude chat with the words highlighted." loading="eager"><figcaption>Search every saved chat at once, from any site.</figcaption></figure>
-  <figure><img src="/chat-vault/media/vault-phone-dark.webp" width="390" height="844" alt="The vault in dark mode on a narrow screen, listing chats from ChatGPT, Claude and Gemini." loading="lazy"><figcaption>Light or dark, wide or narrow.</figcaption></figure>
-</div>
+<section class="hero" aria-labelledby="top-h">
+  <div class="hero-copy">
+    <h1 id="top-h">Find any AI chat you've had</h1>
+    <p class="lead">SearchMyAIChats is a free Chrome extension. It keeps your chats from ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Copilot together in your own browser, so you can find any answer by its words, or by what it meant.</p>
+    <div class="row">
+      <!-- STORE-URL-PLACEHOLDER: at launch, set href to the Chrome Web Store listing address and remove the "Coming soon" pill. -->
+      <a class="btn primary" id="install" href="#get" data-store-url="PLACEHOLDER-chrome-web-store-url" aria-describedby="soon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v11"/><path d="M7 10.5l5 5 5-5"/><path d="M5 20h14"/></svg>Add to Chrome</a>
+      <a class="btn" href="#privacy">How your privacy is kept</a>
+    </div>
+    <p class="soon" id="soon"><span class="pill">Coming soon to the Chrome Web Store</span> Free to use, and you don't need an account.</p>
+  </div>
+  <svg class="tree" viewBox="0 0 240 220" aria-hidden="true" focusable="false">
+    <path class="ground" d="M20 206c40-10 160-10 200 0"/>
+    <path class="trunk" d="M118 206c2-30 0-58-6-84m6 84c-1-34 4-62 14-90M112 122c-14-14-34-20-52-22m58 8c8-18 24-30 44-36m-34 6c0-20 4-34 10-44"/>
+    <g class="sway">
+      <path class="leaf" d="M44 76h40a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10H62l-10 9v-9h-8a10 10 0 0 1-10-10V86a10 10 0 0 1 10-10z"/>
+      <path class="leaf soft" d="M146 42h44a10 10 0 0 1 10 10v14a10 10 0 0 1-10 10h-26l-10 9v-9h-8a10 10 0 0 1-10-10V52a10 10 0 0 1 10-10z"/>
+      <path class="leaf" d="M118 8h36a10 10 0 0 1 10 10v12a10 10 0 0 1-10 10h-20l-9 8v-8h-7a10 10 0 0 1-10-10V18a10 10 0 0 1 10-10z"/>
+      <path class="line" d="M54 91h28M54 100h16M156 57h32M156 66h20M128 22h24M128 30h12"/>
+      <path class="lens" d="M160 112a16 16 0 1 0 32 0a16 16 0 1 0-32 0M187 124l13 13"/>
+    </g>
+  </svg>
+</section>
 
-<h2>What it does</h2>
-<ul class="ticks">
-  <li><b>Save a chat in one click:</b> a small Save button on the chat page, the side panel, or Alt + Shift + S. Turn on auto-save for the sites you choose.</li>
-  <li><b>Find anything:</b> type words, a site or a time, like "sql from deepseek last month". It forgives small typos.</li>
-  <li><b>Keep the good answers:</b> star an answer, add folders and tags, pin a chat to the top.</li>
-  <li><b>All your code in one place:</b> every code block you were given, by language, with a Copy button.</li>
-  <li><b>Take it anywhere:</b> export a chat as Markdown, JSON or a printable page.</li>
-  <li><b>Bring your history:</b> import the export files ChatGPT, Claude, Gemini, DeepSeek and Grok let you download.</li>
-</ul>
+<figure class="shot shot-wide">
+  <img src="/chat-vault/media/search.webp" width="1440" height="960" alt="The SearchMyAIChats search page with sample chats: typing refund email finds a saved Claude chat, with both words marked in yellow." fetchpriority="high">
+  <figcaption>The real search page, here with sample chats. Results appear as you type, with your words marked.</figcaption>
+</figure>
 
-<h2 id="privacy">Your privacy, in plain words</h2>
-<ul class="ticks">
-  <li>It reads a chat only on those 7 AI sites, only after you say yes once, and only when you save (or turn on auto-save for a site).</li>
-  <li>What it saves stays in your browser. No Kalpa Labs server, no analytics, no ads, no remote code, and nothing is sold.</li>
-  <li>It never sends messages for you and never changes your chats on the AI site.</li>
-  <li>Export or delete everything any time in its Settings. Removing the extension removes your vault too, so keep a backup.</li>
-</ul>
-<p class="small muted">Full details: <a href="/privacy#chat-vault">privacy notice, SearchMyAIChats section</a>.</p>
+<section id="how" aria-labelledby="how-h">
+  <h2 id="how-h">Three ways to bring your chats in</h2>
+  <ol class="ways">
+    <li class="way">
+      <h3>Save the chat you're looking at</h3>
+      <p>Open a chat on any of the seven sites and save it with one click: the small Save button on the page, the side panel, or Alt+Shift+S. Saving the same chat again updates it instead of making a copy.</p>
+    </li>
+    <li class="way">
+      <h3>Import each AI's own export file</h3>
+      <p>ChatGPT, Claude, Gemini (through Google Takeout), DeepSeek, Grok and Copilot each let you download your own chats as a file. Drop the file in, and every chat becomes searchable, with a link back to where it lives. In our tests a 5,000-chat ChatGPT export came in about 5.5 seconds, and importing the same file again skips the chats you already have. Perplexity has no export file, so save its threads as you view them.</p>
+    </li>
+    <li class="way">
+      <h3>Sync from your account, only if you choose</h3>
+      <p>For ChatGPT, Claude and Gemini, you can turn on account sync, one site at a time, after a short notice. It reads your own chats from that site while you're signed in there, and only when you press Sync now. It goes slowly on purpose and saves the chats on this device only. It stays off until you turn it on, and the export file remains the recommended way.</p>
+      <figure class="shot">
+        <img src="/chat-vault/media/sync.webp" width="944" height="348" alt="The optional account sync card on the Import screen: ChatGPT, Claude and Gemini, each with its own switch, all switched off." loading="lazy">
+        <figcaption>Each site has its own switch, and every switch starts off.</figcaption>
+      </figure>
+    </li>
+  </ol>
+</section>
 
-<h2 id="plans">Free and Pro</h2>
-<div class="plans">
-  <section class="card" aria-labelledby="p1">
-    <h3 id="p1">Free</h3>
-    <p class="price">₹0 <small>for good</small></p>
+<section id="find" aria-labelledby="find-h">
+  <h2 id="find-h">Find it again, in a moment</h2>
+  <div class="split">
     <ul class="ticks">
-      <li>Save, search and star as many chats as you like</li>
-      <li>Export any chat as Markdown, JSON or a printable page</li>
-      <li>Import your official export files</li>
-      <li>5 folders, 10 saved prompts, your 10 newest code snippets</li>
+      <li><b>By words.</b> Exact words, the start of a word, or a word with a small typo. Results follow each key you press: about 20 milliseconds per key with 5,000 chats in our tests.</li>
+      <li><b>By meaning, if you turn it on.</b> Finds chats by what they meant, even when you don't remember the words: search "bread recipe" and find the chat about feeding a sourdough starter. It uses a language model that runs on your computer and is made for more than 50 languages, including Hindi and Telugu.</li>
+      <li><b>Straight to the answer.</b> Open a result at the exact message that matched, or open the original chat on its site.</li>
+      <li><b>From the address bar.</b> Type <kbd>ai</kbd>, a space, then your words.</li>
+      <li><b>With the keyboard.</b> <kbd>Ctrl</kbd>+<kbd>K</kbd> (<kbd>Cmd</kbd>+<kbd>K</kbd> on a Mac) to search, arrows and <kbd>Enter</kbd> to open, <kbd>Esc</kbd> to clear, <kbd>Alt</kbd>+<kbd>1</kbd> to <kbd>7</kbd> to keep one site, and <kbd>?</kbd> for every shortcut.</li>
+      <li><b>Take a chat with you.</b> Export a chat as Markdown, as JSON or as a printable page.</li>
     </ul>
-  </section>
-  <section class="card" aria-labelledby="p2">
-    <h3 id="p2">Pro (opens soon)</h3>
-    <p class="price">₹199 <small>for 30 days, or ₹1,499 for 365 days</small></p>
-    <p class="small muted">Outside India: $4.99 for 30 days, or $39 for 365 days, with PayPal. Full price, no extra charges at checkout.</p>
-    <ul class="ticks">
-      <li>Unlimited folders and saved prompts, and every code snippet</li>
-      <li>Export your whole vault for Obsidian or Notion in one zip</li>
-      <li>Backups locked with your own passphrase</li>
-      <li>Smart tag suggestions</li>
-    </ul>
-    <p class="note">One payment each time; it never renews by itself. When Pro ends, nothing you saved is deleted.</p>
-    <span class="btn primary" aria-disabled="true">Pro opens soon</span>
-  </section>
-</div>
+    <figure class="shot shot-phone">
+      <img src="/chat-vault/media/phone.webp" width="585" height="840" alt="SearchMyAIChats in a narrow window: searching python finds a saved ChatGPT chat about removing duplicates from a list." loading="lazy">
+      <figcaption>The vault works in a narrow window too.</figcaption>
+    </figure>
+  </div>
 
-<h2>After you pay for Pro</h2>
-<ol class="steps">
-  <li><b>Keep the payment ID</b> from your receipt (it starts with pay_ for Razorpay, or pp_ for PayPal).</li>
-  <li><b>Open SearchMyAIChats</b> and go to Pro.</li>
-  <li><b>Paste the payment ID</b> and allow the one-time check with our site. Pro switches on; only the payment ID is sent, never a chat.</li>
-</ol>
+  <div class="demo">
+    <h3 id="demo-h">Try word search on this page</h3>
+    <p class="small muted">A small demo with 8 made-up chats, so you can feel how it searches. The extension itself searches your own chats, on your computer.</p>
+    <label class="demo-label" for="demo-q">Search the sample chats</label>
+    <input id="demo-q" type="search" autocomplete="off" spellcheck="false" placeholder="Try refund, pyton or sourdough" aria-describedby="demo-count">
+    <p class="demo-tries"><span class="small muted">Try:</span> <button type="button" class="chip" data-try="refund email">refund email</button> <button type="button" class="chip" data-try="pyton">pyton (a typo)</button> <button type="button" class="chip" data-try="sour">sour (start of a word)</button></p>
+    <p id="demo-count" class="small muted" role="status">Type to search 8 sample chats.</p>
+    <ul id="demo-out" class="demo-out"></ul>
+  </div>
+</section>
 
-<h2>Questions</h2>
-<details><summary>Does Kalpa Labs see my chats?</summary><p class="muted">No. Your chats are saved in your browser on your computer. They are never sent to us or anyone else, and no person at Kalpa Labs can read them.</p></details>
-<details><summary>Will it slow down the AI sites?</summary><p class="muted">No. It reads the page only when you save, or a few seconds after a reply finishes if you turned on auto-save for that site.</p></details>
-<details><summary>What if a site changes its page?</summary><p class="muted">Saving from that site may stop until we update the extension. Chats you already saved stay safe, and importing the site's own export file keeps working.</p></details>
-<details><summary>Does Pro renew by itself?</summary><p class="muted">No. Each payment is for 30 or 365 days and never renews by itself. When it ends, nothing you saved is deleted.</p></details>
-<details><summary>How do refunds work?</summary><p class="muted">Ask within 14 days of paying for a full refund: write to <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a> with your payment ID. See the <a href="/refunds">refund policy</a>.</p></details>
-<details><summary>How do I delete my data?</summary><p class="muted">In the extension, open Settings and use Delete my whole vault, or remove the extension. We hold none of your chats, so there is nothing to delete on our side.</p></details>
+<section id="sites" aria-labelledby="sites-h">
+  <h2 id="sites-h">Which AI sites it works with</h2>
+  <p>Seven sites, and no others. Here is what you can do with each one.</p>
+  <div class="table-wrap" tabindex="0" role="region" aria-labelledby="sites-h">
+  <table>
+    <thead><tr><th scope="col">Site</th><th scope="col">Save the chat you view</th><th scope="col">Import its export file</th><th scope="col">Account sync (optional)</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">ChatGPT</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Claude</th><td>Yes</td><td>Yes</td><td>Yes</td></tr>
+      <tr><th scope="row">Gemini</th><td>Yes</td><td>Yes, from Google Takeout</td><td>Yes</td></tr>
+      <tr><th scope="row">DeepSeek</th><td>Yes</td><td>Yes</td><td>Not yet</td></tr>
+      <tr><th scope="row">Grok</th><td>Yes</td><td>Yes</td><td>Not yet</td></tr>
+      <tr><th scope="row">Perplexity</th><td>Yes</td><td>No export file</td><td>No</td></tr>
+      <tr><th scope="row">Copilot</th><td>Yes</td><td>Yes (a CSV file)</td><td>No</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="small muted">Saving a chat was tested on pages built like each site's chat page. If a site changes its page, saving from it may stop until we update the extension; chats you saved and export-file imports keep working.</p>
+</section>
+
+<section id="privacy" aria-labelledby="privacy-h">
+  <h2 id="privacy-h">Your privacy, in plain words</h2>
+  <ul class="ticks">
+    <li><b>Your chats stay in your browser.</b> They are kept in the browser's own storage for the extension, on your computer. There is no account, no analytics and no ads, and Kalpa Labs never receives your chats.</li>
+    <li><b>It asks before it reads anything.</b> It reads chat pages only on the seven AI sites, and only after you say yes once in the extension.</li>
+    <li><b>It goes online only for three things you choose.</b> Meaning search downloads its model once from Hugging Face, if you turn it on. Account sync talks to the AI site you're signed in to, when you press Sync now. And before a sync it may fetch a short on/off list of sites from our website, kalpalabs.dpdns.org; that request carries nothing about you or your chats.</li>
+    <li><b>"Find chats I've opened" is off until you press it.</b> Chrome then asks you to allow reading your history, and only the titles and links of chat pages on the seven sites are kept.</li>
+    <li><b>You can check it.</b> The Privacy screen inside the extension lists every permission it has, read from the extension's own settings in Chrome.</li>
+    <li><b>You can delete everything.</b> Use Delete my whole vault in Settings, or remove the extension. Removing it deletes your vault, so keep a backup file if you want one.</li>
+  </ul>
+  <p class="small muted">Full details: the <a href="/privacy#chat-vault">SearchMyAIChats section of our privacy notice</a>.</p>
+</section>
+
+<section id="get" class="get" aria-labelledby="get-h">
+  <h2 id="get-h">Get SearchMyAIChats</h2>
+  <p>It is coming soon to the Chrome Web Store, free. The Add to Chrome button at the top will open the store listing once it is there.</p>
+  <p class="small muted">It runs in Chrome on a computer (Windows, macOS, Linux or ChromeOS). Phones can't run Chrome extensions.</p>
+</section>
+
+<section id="faq" aria-labelledby="faq-h">
+  <h2 id="faq-h">Questions</h2>
+  <details><summary>Does Kalpa Labs see my chats?</summary><p>No. Your chats are kept in your browser's own storage on your computer. The extension has no account system and no analytics, and it never sends a chat to Kalpa Labs.</p></details>
+  <details><summary>Which AI sites does it work with?</summary><p>Seven: ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Microsoft Copilot. You can save the chat you're viewing on all seven, import the export file from six of them (Perplexity has no export file), and, if you choose, sync from ChatGPT, Claude and Gemini. It doesn't work with other AI sites.</p></details>
+  <details><summary>Is account sync safe for my account?</summary><p>Sync is off until you turn it on for a site, and the extension tells you this first: these sites' terms limit automated access, so syncing may carry some risk to your account there. It runs only when you press Sync now, in that site's own tab, one request at a time and at least 2.5 seconds apart (4 seconds for Claude). It reads at most 300 chats from a site a day and stops at once if it sees a sign-in page, a check page or an answer it doesn't expect. If you'd rather take no risk, use the site's own export file instead.</p></details>
+  <details><summary>Does sync copy my chats to the cloud or to my other devices?</summary><p>No. Synced chats are saved only in this browser on this computer. There is no cloud copy and no syncing between devices. To move your chats to another computer, make a backup file in Settings and open it there.</p></details>
+  <details><summary>How big is the meaning-search download?</summary><p>About 123 MB, downloaded once from Hugging Face, and only if you turn meaning search on. The model (IBM Granite Embedding 97M, Apache-2.0 licence) runs on your computer, so your chats and searches stay there. It is made for more than 50 languages, including Hindi and Telugu. You can turn it off and remove it in Settings.</p></details>
+  <details><summary>Will it slow down the AI sites?</summary><p>It reads a chat page only when you save it, or, if you turn on auto-save for a site, a few seconds after a reply finishes. In our tests a 600-message chat was read in about 60 milliseconds.</p></details>
+  <details><summary>What if an AI site changes its page?</summary><p>Saving from that site may stop working until we update the extension. Chats you already saved stay in your vault, and importing the site's export file keeps working.</p></details>
+  <details><summary>Is it free?</summary><p>Yes. SearchMyAIChats is free to use, with no account and no ads.</p></details>
+  <details><summary>How do I delete my data?</summary><p>In the extension, open Settings and choose Delete my whole vault, or remove the extension. Removing it deletes the vault, so make a backup file first if you want to keep a copy. We hold none of your chats, so there is nothing to delete on our side.</p></details>
+  <details><summary>Is it made by OpenAI, Anthropic or Google?</summary><p>No. Kalpa Labs makes SearchMyAIChats on its own. It is not affiliated with or endorsed by OpenAI, Anthropic, Google, DeepSeek, xAI, Perplexity or Microsoft. Their names are used only to say which sites it works with.</p></details>
+</section>
 </main>
-<footer><a href="/">Kalpa Labs</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy#chat-vault">Privacy notice</a><a href="/cookies">Cookies</a><a href="mailto:hustlerlobo29@gmail.com">Support</a><br>© 2026 Kalpa Labs · Hyderabad<br>ChatGPT is a trademark of OpenAI, Claude of Anthropic, Gemini of Google, Copilot of Microsoft, and other names belong to their owners. Kalpa Labs is not linked to or endorsed by them.</footer>
+<footer>
+  <p class="foot-links"><a href="/">Kalpa Labs</a><a href="/privacy#chat-vault">Privacy notice</a><a href="/terms">Terms</a><a href="/cookies">Cookies</a><a href="mailto:hustlerlobo29@gmail.com">Support</a></p>
+  <p>© 2026 Kalpa Labs · Hyderabad, India</p>
+  <p class="small">SearchMyAIChats is made by Kalpa Labs and is not affiliated with or endorsed by OpenAI, Anthropic, Google, DeepSeek, xAI, Perplexity or Microsoft. ChatGPT, Claude, Gemini, DeepSeek, Grok, Perplexity and Copilot are trademarks of their owners.</p>
+</footer>
+<script src="/chat-vault/cv.js" defer></script>
 <script src="/tap.js" defer></script>
 </body>
 </html>

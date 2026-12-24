@@ -1,0 +1,27 @@
+{
+ "conversations": [
+  {
+   "context_uuid": "5e0c0000-aaaa-4bbb-8ccc-000000000001",
+   "context_title": "what is the boiling point of water at 2000 m altitude",
+   "created_at": "2026-08-30T12:00:01Z",
+   "updated_at": "2026-08-30T12:03:40Z",
+   "mode": "CONCISE",
+   "entries": [
+    {
+     "entry_uuid": "b71e0000-1111-4222-8333-000000000001",
+     "query": "what is the boiling point of water at 2000 m altitude",
+     "answer": "About 93 \u00b0C [1][2] at that height.",
+     "created_at": "2026-08-30T12:00:01Z",
+     "query_status": "COMPLETED"
+    },
+    {
+     "entry_uuid": "b71e0000-1111-4222-8333-000000000002",
+     "query": "and at 3000 m?",
+     "answer": "Roughly 90 \u00b0C [3].",
+     "created_at": "2026-08-30T12:03:40Z",
+     "query_status": "COMPLETED"
+    }
+   ]
+  }
+ ]
+}

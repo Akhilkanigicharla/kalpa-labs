@@ -77,4 +77,13 @@ check("missing paid-plan line fails", d.skill_plan(no_plan) != [] and d.check(no
 check("a correct draft passes all checks", d.check(good, SHEET, "mkt_copy") == [])
 check("made-for-you needs no plan line", d.skill_plan("We make the video for you from your brief; no Claude plan needed. ₹499.") == [])
 check("a right price in the sheet passes", d.numbers("Both skills ₹499 in India.", SHEET) == [])
+
+# Chart Story has NO made-for-you offer (map videos only). A draft that invents one must fail.
+CHART_SHEET = ("## Status & prices\n- Chart Story is sold ONLY as the skill: ₹299. Both skills ₹499.\n"
+               "- The skill needs a paid Claude plan with code execution turned on.\n"
+               "## Never say (false)\n- we make the video for you\n- send us a brief and we make\n- made-for-you chart video\n")
+false_chart = "Chart Story: send us a brief and we make the video for you. ₹499."
+good_chart = "Turn numbers into a chart video with the Chart Story skill for Claude; it needs a paid Claude plan with code execution turned on. ₹299 in India."
+check("false made-for-you Chart Story offer fails", d.never_say(false_chart, CHART_SHEET) != [] and d.check(false_chart, CHART_SHEET, "mkt_copy") != [])
+check("a correct Chart Story skill draft passes", d.check(good_chart, CHART_SHEET, "mkt_copy") == [])
 sys.exit(1 if fails else 0)

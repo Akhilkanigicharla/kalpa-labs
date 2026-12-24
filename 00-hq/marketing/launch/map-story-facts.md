@@ -4,10 +4,11 @@ Synced 25 Dec 2026 from the live page kalpalabs.dpdns.org/map-story and its page
 plus `08-microapps/map-story/README.md` and `SELLING-PLAN.md`. Only these facts may be stated. A price change is Akhil's.
 
 ## Status & prices (LIVE in India via Razorpay; outside India "opens soon")
-- Map Story skill: ₹299, one payment. Chart Story skill: ₹299 (see chart-story-facts.md). Both skills together: ₹499 (₹598 bought one by one).
-- Made-for-you video: ₹499 per video, one payment.
-- India: pay by UPI or card through Razorpay. Paying from outside India opens soon, so for buyers outside India write "opens soon".
-- The skill needs a paid Claude plan with code execution turned on (say this in every post). The made-for-you video needs no Claude plan.
+- Map Story skill: ₹299, one payment. Chart Story skill: ₹299 (see chart-story-facts.md). Both skills together: ₹499 (₹598 bought one by one). [src: live page "one payment, no extra charges"; "both skills ₹499 / ₹598 bought one by one"]
+- Made-for-you video (MAP videos only): ₹499 per video, one payment. There is NO made-for-you Chart Story video. [src: live page made-for-you sits under the Map Story heading; no chart-video service]
+- India: pay by UPI or card through Razorpay. Paying from outside India opens soon. [src: live page "Pay with UPI or a card through Razorpay in India"; "paying from outside India opens soon"]
+- The skill needs a paid Claude plan with code execution turned on (say this in every post). The made-for-you video needs no Claude plan. [src: live page "Needs a paid Claude plan with code execution turned on"; "No Claude plan needed"]
+- Made-for-you timing: usually ready in a few hours, at most 24 hours; full refund if not delivered within 24 hours; one change is free. [src: live page "Usually ready in a few hours, at most 24 hours"; refund section]
 
 ## What it is
 - Map Story makes animated map videos for reels and YouTube: the camera glides over an old-style atlas, routes draw

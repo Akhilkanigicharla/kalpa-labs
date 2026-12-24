@@ -36,8 +36,8 @@ saves only a hashed id, the action and the time).
    (which of his Gmail accounts the button opens); `SALES_POSTAL` only for US organisations, never his home address.
 2. Secret `SALES_KEY`: 24 or more random characters. Keep a copy; without it the opt-out list and the pipeline can't be read.
 3. Repo variable `SALES_DESK` = `on`. Then run **Kalpa Leads** for world b3 so the desk has a fresh list.
-4. When someone replies, tap **They replied** or **Stop** on their follow-up card, which comes 4 working days after the
-   first email (well inside the 10 business days the law gives to honour a "no thanks"). Don't send that follow-up.
+4. When someone replies, tap **They replied** or **Stop** on their card. Both buttons stay on it after **I sent it**, so a
+   "no thanks" is honoured the same day and no follow-up card comes.
 
 Tests: `python3 00-hq/sales/desk/test_desk.py` (offline, no model, no network).
 

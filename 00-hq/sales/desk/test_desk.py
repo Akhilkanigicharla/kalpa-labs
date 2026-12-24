@@ -88,6 +88,8 @@ tp = os.path.join(tmp, "taps.json")
 json.dump({"taps": []}, open(tp, "w"))
 check(T.record("s", rec["id"], tp, NOW).startswith("Marked sent") and T.record("x", rec["id"], tp) == "Not a sales desk button"
       and T.record("s", "not-hex", tp) == "Not a sales desk button", "taps: only known actions and hashed ids")
+check([b["callback_data"][:5] for b in T.left("sd:s:" + rec["id"])[0]] == ["sd:r:", "sd:o:"] and T.left("sd:k:" + rec["id"]) == []
+      and T.left("ap:y:1") == [], "a sent card keeps They replied and Stop, so a no-thanks waits for nothing")
 pipe = {rec["id"]: {**rec, "stage": "card", "touches": 0, "at": NOW.isoformat(), "domain": "sriacademy.in"}}
 sup = []
 mark = D.apply_taps(pipe, json.load(open(tp))["taps"], sup, "")

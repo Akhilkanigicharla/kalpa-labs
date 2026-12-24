@@ -727,9 +727,9 @@ def poll(st: dict | None = None) -> dict:
             if parts[0] not in ("ap", "ch", "ld", "sd"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
                 done["ignored"] += 1
                 continue
-            note = "Done"
+            note, stay = "Done", []
             if len(parts) == 3 and parts[0] == "sd":  # sales desk card: taps.py saves a status and a hashed id only
-                sys.path.insert(0, str(ROOT / "00-hq" / "sales" / "desk")); note = __import__("taps").record(parts[1], parts[2])
+                sys.path.insert(0, str(ROOT / "00-hq" / "sales" / "desk")); taps = __import__("taps"); note, stay = taps.record(parts[1], parts[2]), taps.left(cq["data"])
             elif len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
                 ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
                 key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]
@@ -752,7 +752,7 @@ def poll(st: dict | None = None) -> dict:
                 m = cq.get("message") or {}
                 if m.get("message_id"):
                     tg("editMessageReplyMarkup", chat_id=m["chat"]["id"], message_id=m["message_id"],
-                       reply_markup={"inline_keyboard": [[{"text": f"☑ {note}"[:60], "callback_data": "x:x:x"}]]})
+                       reply_markup={"inline_keyboard": [[{"text": f"☑ {note}"[:60], "callback_data": "x:x:x"}]] + stay})
             except RuntimeError as e:  # an old card can't be edited; the decision is already saved
                 print(f"card update skipped: {e}")
         elif "my_chat_member" in u:

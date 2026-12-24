@@ -692,7 +692,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-24T18:21:03Z",
+  "updated": "2026-12-24T18:51:03Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "facts_check",
@@ -708,6 +708,29 @@
   "held_draft": [
    "**Question:** Draft two public outreach replies under 80 words for founders discussing high LLM bills, offering a cost tip and a free pilot for Kalpa Labs' AI FinOps service.\n\n### 1. Repo Data & Citations\n- **₹50k+/mo**: Target monthly LLM spend for b6 AI FinOps buyers (`00-hq/marketing/gtm/README.md`).\n- **890**: Number of GenAI startups in H1 (`00-hq/marketing/gtm/README.md`).\n- **3**: Number of free pilots offered for AI FinOps (`00-hq/marketing/gtm/README.md`).\n- **UNVERIFIED**: Specific savings percentages (e.g., 30–50%) as no sample X-ray logs are provided in the repo files.\n\n### 2. Outreach Strategies (Compared)\n- **Option 1 (Prompt Caching):** Focuses on reducing token waste through technical optimization.\n- **Option 2 (Model Routing):** Focuses on cost-efficiency by matching task complexity to model size.\n- *What changes the answer:* The specific technical bottleneck of the founder's current LLM implementation.\n\n### 3. Step-by-Step Arithmetic\n- Target buyer spend: ₹50,000 per month (`00-hq/marketing/gtm/README.md`).\n- Estimated savings from caching: 40% [UNVERIFIED].\n- Potential reduction: ₹50,000 × 0.40 = ₹20,000 saved per month [UNVERIFIED].\n\n---\n\n### Outreach Drafts (Pending Akhil's Approval)\n\n#### Draft 1: Prompt Caching Focus (66 words)\nHi [name], prompt caching and trimming redundant system messages usually cut repetitive LLM API costs by 30% to 50% [UNVERIFIED]. We built an AI FinOps audit tool at Kalpa Labs that highlights wasted tokens across endpoints. We are offering 3 free pilots (`00-hq/marketing/gtm/README.md`) to run a cost X-ray on your stack. Let me know if you want us to review your prompts.\n\n#### Draft 2: Model Routing Focus (67 words)\nHi [name], routing simple queries to smaller models while keeping primary models for complex tasks often slashes API spend for teams spending ₹50k+/mo (`00-hq/marketing/gtm/README.md`). At Kalpa Labs, we analyze context bloat and model routing. We are running 3 free pilots (`00-hq/marketing/gtm/README.md`) for AI startups this month. Would you like a free pilot cost X-ray of your API usage?\n\n---\n\n**RECOMMENDATION:** Approve Draft 1 and Draft 2.\n**Reason:** Both drafts are under 80 words, disclose Kalpa Labs, and offer the approved free pilots. They correctly identify ₹50k+/mo as the target buyer's spend rather than a service price. All technical savings claims are marked UNVERIFIED as they are not in the repo. No banned sales language or \"certified\" claims are used.",
    "gemma-4-31b-it"
+  ]
+ },
+ {
+  "id": "R-b6-insight-20261225",
+  "world": "b6",
+  "priority": "P2",
+  "owner": "Ledger",
+  "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
+  "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
+  "status": "todo",
+  "read": [
+   "06-finops/README.md",
+   "06-finops/research/a150-consulting-plan.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "insight",
+  "playbook": "research-synthesist",
+  "updated": "2026-12-24T18:52:20Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Most AI bills hide duplicate calls and unneeded tokens. Small teams pay full price while models loop in the background.\n\nAn AI cost audit finds where tokens leak and adds guardrails against bad prompts.\n\nIndia audit: ₹4,999. Overseas: $299.\n\nDM for details.\n\n#ad #AIFinOps #IndiaTech",
+   "gemini-3.5-flash-lite"
   ]
  }
 ]

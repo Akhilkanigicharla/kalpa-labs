@@ -2,6 +2,8 @@
 # even your tokens out the deployment must be happen"; "Run everything on Oracle or n8n or GitHub"). No Claude session, no paid
 # model: free models through 00-hq/agents/runner.py, a free GitHub runner, started by the Oracle timer at 09:55 IST (research +
 # one fix) and 15:55 IST (one more fix); oracle-backup.yml starts it if Oracle misses a slot.
+# Since 24 Dec 2026 (Akhil: "make them build autonomy, company should run with or without you") it also builds queued company work
+# (00-hq/autoship/build-tasks.json) around the clock: write, test, Kalpa quality, second model's review, merge. No tap, no Claude.
 # Research -> one small change -> rules check -> Kalpa quality + sloplint + lighthouse on the branch -> independent free-model
 # review -> squash onto main. Deploying is autoship-deploy.yml (once a day, batched). Rules: 00-hq/autoship/policy.json.
 # Pause: /shipoff in the Kalpa Telegram bot chat, or the GitHub variable AUTOSHIP=off. Map: 00-hq/autoship/README.md.
@@ -10,11 +12,15 @@ on:
   workflow_dispatch:
     inputs:
       mode: { description: "auto (by time), research+build, build or research", default: "auto" }
+      second_only: { description: "yes = skip our builder and test its second try, DeepSeek Harness, on the next task", default: "no" }
   pull_request:
     paths: ["00-hq/autoship/**", "00-hq/launch/stage_site.sh", ".github/workflows/autoship.yml", ".github/workflows/autoship-deploy.yml",
             "00-hq/marketing/autopilot/autopilot.py", "00-hq/n8n-oracle/kalpa_timer.py"]
 permissions: { contents: read }
-concurrency: { group: autoship, cancel-in-progress: false }
+# a pull request's rehearsal has its own lane, so it never holds up the real builder on main
+concurrency:
+  group: autoship-${{ github.head_ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   test:
     runs-on: ubuntu-24.04
@@ -23,7 +29,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python3 00-hq/autoship/test_autoship.py
+      - run: python3 00-hq/autoship/test_autoship.py && python3 00-hq/autoship/test_build_tasks.py && python3 00-hq/autoship/test_second_try.py && python3 00-hq/tools/test_night_report.py
       - run: python3 00-hq/autoship/autoship.py status
 
   # On a pull request the same job runs as a full rehearsal on the pull request's code: real research, real free coder, real
@@ -31,12 +37,13 @@ jobs:
   ship:
     needs: test
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 175
     permissions: { contents: write, actions: write, pull-requests: write }
     env:
       GITHUB_TOKEN: ${{ github.token }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -59,7 +66,7 @@ jobs:
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
           m="${MODE:-auto}"
           [ "$GITHUB_EVENT_NAME" = pull_request ] && m="research+build"
-          if [ "$m" = auto ]; then [ "$(date -u +%H)" -lt 8 ] && m="research+build" || m=build; fi
+          if [ "$m" = auto ]; then [ "$(date -u +%H)" = 04 ] && m="research+build" || m=build; fi
           case "$m" in research+build|build|research) ;; *) echo "unknown mode"; exit 1 ;; esac
           echo "mode=$m" >> "$GITHUB_OUTPUT"
           if python3 -c "import sys; sys.path.insert(0,'00-hq/autoship'); import autoship; sys.exit(0 if autoship.control()['paused'] else 1)"; then
@@ -73,12 +80,31 @@ jobs:
       - name: Research (checks + GitHub + free model -> small proposals)
         if: steps.on.outputs.go == 'yes' && contains(steps.on.outputs.mode, 'research')
         run: python3 00-hq/autoship/autoship.py research --lighthouse-dir "$RUNNER_TEMP/lh"
-      - name: Code the oldest ready proposal (free coding model)
+      - name: A user without keys for running the new code's tests
+        if: steps.on.outputs.go == 'yes'
+        run: |
+          python3 -m pip install -q openpyxl==3.1.5 pyyaml==6.0.3   # same versions as Kalpa quality: some old tests need them
+          sudo useradd -m kalpabuild && echo "KL_BUILD_USER=kalpabuild" >> "$GITHUB_ENV"
+          sudo mkdir -p /opt/kalpa-coder/npm && sudo chown "$USER" /opt/kalpa-coder/npm   # second_try.py puts DeepSeek Harness here if needed
+          sudo cp "$(command -v node)" /usr/local/bin/node
+          sudo chmod 750 "$HOME"; ! sudo -u kalpabuild ls "$GITHUB_WORKSPACE" 2>/dev/null   # it can't look into our checkout
+      - name: Fill the work list from the roadmap when it runs short (free reasoning model)
+        if: steps.on.outputs.go == 'yes' && contains(steps.on.outputs.mode, 'build')
+        run: python3 00-hq/autoship/plan_tasks.py || echo "planning failed; building what is on the list"
+      - name: Build the most important ready task (free coding model, its own tests run here)
         id: code
         if: steps.on.outputs.go == 'yes' && contains(steps.on.outputs.mode, 'build')
+        env: { KL_HOST_TIMEOUT: "600", KL_SECOND_ONLY: "${{ inputs.second_only == 'yes' && '1' || '' }}" }   # a thinking model needs a few minutes for a whole file
         run: |
-          set +e; python3 00-hq/autoship/autoship.py code; rc=$?; set -e
+          set +e; python3 00-hq/autoship/autoship.py code; rc=$?
+          if [ $rc -eq 5 ]; then
+            echo "every hosted free model is used up: starting gpt-oss-20b on this runner (no quota)"
+            export KL_LOCAL_MODEL=ggml-org/gpt-oss-20b-GGUF KL_LOCAL_NAME=local/gpt-oss-20b KL_LOCAL_MAX_TOKENS=7000 KL_LOCAL_TIMEOUT=2400
+            GH_TOKEN="$GITHUB_TOKEN" bash 00-hq/agents/local_llm.sh && KL_LOCAL_URL=http://127.0.0.1:8088 python3 00-hq/autoship/autoship.py code; rc=$?
+            docker rm -f kl-llm >/dev/null 2>&1
+          fi; set -e
           [ $rc -eq 3 ] && { echo "nothing to build"; exit 0; }
+          [ $rc -eq 5 ] && { echo "no free model answered; the task keeps its place"; exit 0; }
           [ $rc -eq 4 ] && { echo "the free model's edit was not usable; recorded in the queue, tried again next run"; exit 0; }
           exit $rc
       - name: Commit it on its own branch
@@ -97,12 +123,12 @@ jobs:
         id: g1
         continue-on-error: true   # a "no" from a gate is a normal result: recorded below, the run stays green
         if: steps.branch.outputs.sha != ''
-        run: python3 00-hq/autoship/autoship.py check-diff --base "${{ steps.on.outputs.base }}" --head "${{ steps.branch.outputs.sha }}"
-      - name: Gate 2 - Kalpa quality, sloplint, lighthouse on this exact commit (secrets scans, 390 px taps, SEO, no-Claude guard)
+        run: python3 00-hq/autoship/autoship.py check-diff --id "${{ steps.code.outputs.id }}" --base "${{ steps.on.outputs.base }}" --head "${{ steps.branch.outputs.sha }}"
+      - name: Gate 2 - Kalpa quality (site fixes also sloplint, lighthouse) on this exact commit (secrets scans, 390 px taps, SEO, no-Claude guard)
         id: g2
         continue-on-error: true
         if: steps.g1.outcome == 'success'
-        run: python3 00-hq/autoship/autoship.py wait --ref "${{ steps.on.outputs.prefix }}/${{ steps.code.outputs.id }}" --sha "${{ steps.branch.outputs.sha }}"
+        run: python3 00-hq/autoship/autoship.py wait --id "${{ steps.code.outputs.id }}" --ref "${{ steps.on.outputs.prefix }}/${{ steps.code.outputs.id }}" --sha "${{ steps.branch.outputs.sha }}"
       - name: Gate 3 - independent review by a free model of another family
         id: g3
         continue-on-error: true
@@ -130,14 +156,15 @@ jobs:
       - name: Save the proposal queue on main
         if: always() && steps.on.outputs.go == 'yes' && github.event_name != 'pull_request'
         run: |
-          cp 00-hq/autoship/queue.json "$RUNNER_TEMP/queue.json"
+          cp 00-hq/autoship/queue.json "$RUNNER_TEMP/queue.json"; cp 00-hq/autoship/build-tasks.json "$RUNNER_TEMP/mine.json"
           cp 00-hq/agents/usage/autoship.json "$RUNNER_TEMP/usage.json" 2>/dev/null || true   # today's free-model calls count for every world
           git checkout -q -f main 2>/dev/null || true
           for i in 1 2 3 4 5; do
             git fetch -q origin main && git reset -q --hard origin/main
             cp "$RUNNER_TEMP/queue.json" 00-hq/autoship/queue.json
+            python3 00-hq/autoship/plan_tasks.py merge "$RUNNER_TEMP/mine.json"   # keeps tasks someone added on main meanwhile
             [ -f "$RUNNER_TEMP/usage.json" ] && cp "$RUNNER_TEMP/usage.json" 00-hq/agents/usage/autoship.json
-            git add 00-hq/autoship/queue.json 00-hq/agents/usage/autoship.json 2>/dev/null || git add 00-hq/autoship/queue.json
+            git add 00-hq/autoship/queue.json 00-hq/autoship/build-tasks.json 00-hq/agents/usage/autoship.json 2>/dev/null || git add 00-hq/autoship/queue.json
             git diff --cached --quiet && { echo "queue unchanged"; exit 0; }
             git commit -q -m "autoship: queue $(TZ=Asia/Kolkata date +%F' '%H:%M) IST"
             git push -q origin HEAD:main && exit 0

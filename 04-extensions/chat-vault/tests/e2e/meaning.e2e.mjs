@@ -13,7 +13,7 @@ const timings = {};
 const fx = path.join(root, "tests/fixtures/exports");
 const files = fs.readdirSync(fx).filter((n) => !n.endsWith(".md")).map((n) => path.join(fx, n));
 const WANT = [
-	["bread recipe", ["Sourdough timing", "Sourdough for the weekend", "Bake plan", "Bulk ferment basics"]],
+	["bread recipe", ["Bread starter", "Sourdough timing", "Sourdough for the weekend", "Bake plan", "Bulk ferment basics"]],
 	["cheap trip to portugal", ["Lisbon on a budget"]],
 ];
 const { ctx } = await launch("smac-meaning-");

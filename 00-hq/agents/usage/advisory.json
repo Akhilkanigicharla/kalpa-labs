@@ -1,9 +1,9 @@
 {
  "calls": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 34,
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 28,
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 30,
   "CLOUDFLARE_API_TOKEN|@cf/zai-org/glm-4.7-flash": 34,
-  "GEMINI_API_KEY|gemini-3.5-flash-lite": 44,
+  "GEMINI_API_KEY|gemini-3.5-flash-lite": 45,
   "GEMINI_API_KEY|gemini-3.6-flash": 24,
   "GEMINI_API_KEY|gemini-3.8-flash": 2,
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 19,
@@ -18,8 +18,8 @@
  "spent_models": [],
  "tokens": {
   "GEMINI_API_KEY|gemini-3.5-flash-lite": [
-   95905,
-   4376,
+   105509,
+   4825,
    0
   ],
   "GEMINI_API_KEY|gemini-3.6-flash": [

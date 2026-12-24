@@ -5,7 +5,7 @@ new exit, as research/exits_v23.py). Only features the EA can compute at entry a
 Exits:  A Akhil's rule (demo rule: +0.5R -> entry + costs, then steps); C stop to entry + costs at +0.5R, then the trade
         runs to its own exit (best rule-keeping stop in research/trail_brain.py); EXIT BRAIN = LightGBM picks A or v2.2
         per trade (the model on the demo since 24 Dec 7:45 PM IST); v2.2 shown as reference (breaks Akhil's rule).
-Entries: all trades; winners-only (IsolationForest fitted on the training winners of that exit, takes a trade if it
+Entries: all trades; sizer (winners+losers model, every trade taken, lot 1.5x if p(win) > 0.5 else 0.5x); winners-only (IsolationForest fitted on the training winners of that exit, takes a trade if it
         scores at least the 20th percentile of those winners); winners+losers (LightGBM, takes if p(win) > 0.5).
 Walk-forward: test year Y uses only trades closed before 1 Jan Y (2018-2026). Usage (from 07-trading):
 python3 research/combo_brain.py /tmp/oanda_m1.parquet. Research only. Demo only."""
@@ -60,29 +60,32 @@ def main(path):
     out["EXIT BRAIN"] = (np.where(pick, rA, rB), np.where(pick, eA, eB), np.where(pick, pA, pB))
     lotk = t.risk_px.values * t.lot.values * 100.0
 
-    def filters(r):
+    def filters(r, SIZE):
         win = r > 0; tw = np.ones(len(t), bool); tb = np.ones(len(t), bool)
         for yr, tr, te in years:
             Z = F.fillna(F[tr].median()); mu, sd = Z[tr].mean(), Z[tr].std().replace(0, 1); Z = (Z - mu) / sd
             iso = IsolationForest(n_estimators=300, random_state=7).fit(Z[tr & win])
             tw[te] = iso.score_samples(Z[te]) >= np.quantile(iso.score_samples(Z[tr & win]), 0.20)
             mdl = lgb.LGBMClassifier(**prm).fit(F[tr], win[tr].astype(int), sample_weight=np.abs(r[tr]) + 1e-3)
-            tb[te] = mdl.predict_proba(F[te])[:, 1] > 0.5
-        return {"all trades": np.ones(len(t), bool), "winners-only entry brain": tw, "winners+losers entry brain": tb}
+            pw = mdl.predict_proba(F[te])[:, 1]; tb[te] = pw > 0.5; SIZE[te] = np.where(pw > 0.5, 1.5, 0.5)
+        return {"all trades": np.ones(len(t), bool), "winners-only entry brain": tw, "winners+losers entry brain": tb, "SIZE": None}
 
     base = None
     for ek, label in (("A", "A Akhil rule"), ("C", "C entry+costs at +0.5R then run"), ("EXIT BRAIN", "exit brain A or v2.2 (demo now)"), ("B", "v2.2 (breaks Akhil's rule)")):
         r, e, p = out[ek]
-        for fk, take in filters(r).items():
-            k = tested & take; st = X.stats(t, r, e, k)
+        SIZE = np.ones(len(t)); fl = filters(r, SIZE)
+        for fk, take in fl.items():
+            sized = take is None; take = np.ones(len(t), bool) if sized else take
+            rs = r * SIZE if sized else r; fk = "all trades, entry brain sizes lots 1.5x / 0.5x" if sized else fk
+            k = tested & take; st = X.stats(t, rs, e, k); st["usd_cost2"] = round(st["usd_cost2"] - (20.0 * t.lot.values * (SIZE - 1))[k].sum()) if sized else st["usd_cost2"]
             st["profit_to_loss"] = int(((p >= 0.5) & (r < 0))[k].sum()); st["skipped"] = int((tested & ~take).sum())
-            yrs = pd.Series((r * lotk)[k], index=t.t_in.dt.year.values[k]).groupby(level=0).sum()
+            yrs = pd.Series((rs * lotk)[k], index=t.t_in.dt.year.values[k]).groupby(level=0).sum()
             st["by_year"] = {int(y): round(float(v)) for y, v in yrs.items()}
             if base is None:
                 base = pd.Series((r * lotk)[tested], index=t.t_in.dt.year.values[tested]).groupby(level=0).sum()
             diff = yrs.reindex(base.index, fill_value=0.0) - base; st["years_beat_demo_rule"] = int((diff > 0).sum())
             print("ROW", label, "|", fk, json.dumps(st), flush=True)
-    print("COMBOS", 12, "(3 entry choices x 4 exits; one fixed setting per model, not tuned on test years)")
+    print("COMBOS", 16, "(3 entry filters + 1 sizer x 4 exits; one fixed setting per model, not tuned on test years)")
     return 0
 
 

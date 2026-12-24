@@ -1,6 +1,6 @@
 // PinVeil v2 business API + browser routes: the three entry modes decode the right PIN, wrong PIN, lockout timings and
 // hard lock, replayed last tap, reused pair code, read-once verify and project isolation, CORS, no clear keys in the
-// store, webhook signatures and retries, plan limits (402), rate limits, demo enrol and /health.
+// store, webhook signatures and retries, plan limits (402), rate limits and demo enrol (/health: pinveil-v2-health.test.mjs).
 // node --test 00-hq/site/tests/pinveil-v2-api.test.mjs   (in-memory store, fake clock, no network)
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
@@ -13,23 +13,6 @@ import { SECRET, HOST, T0, call, makeEnv, seedProject, readPad, setPin, startSes
 
 beforeEach(() => _reset());
 const keysK = deriveKeys(SECRET);
-
-test("health: says ok only with a store and a 32+ character secret, and never shows the secret", async () => {
-  const env = makeEnv();
-  const ok = await call(env, "GET", "health");
-  assert.equal(ok.status, 200);
-  const { store_ms, ...rest } = ok.data; assert.ok(Number.isInteger(store_ms) && store_ms >= 0);
-  assert.deepEqual(rest, { ok: true, status: "operational", version: "2.1.0", checked_at: new Date(T0).toISOString(), checks: { store: "ok", secret: "ok", webhooks: "ok" } });
-  assert.ok(!ok.text.includes(SECRET));
-  const none = await call(env, "GET", "health", { secret: null });
-  assert.equal(none.status, 503); assert.equal(none.data.checks.secret, "missing");
-  const short = await call(env, "GET", "health", { secret: "too-short" });
-  assert.equal(short.data.checks.secret, "missing");
-  const broken = await call({ ...env, store: { get: async () => { throw new Error("blobs down"); } } }, "GET", "health");
-  assert.equal(broken.status, 503); assert.equal(broken.data.checks.store, "error"); assert.ok(!broken.text.includes("blobs down"));
-  assert.equal((await call(env, "GET", "accounts", { secret: null })).status, 503);
-  assert.equal(ok.headers.get("cache-control"), "no-store");
-});
 
 test("accounts: weak PINs refused, bad users refused, set / delete / unlock", async () => {
   const env = makeEnv(), p = await seedProject(env);

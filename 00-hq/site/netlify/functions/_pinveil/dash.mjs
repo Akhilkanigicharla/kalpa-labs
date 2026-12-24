@@ -3,7 +3,7 @@
 // lives 12 h and is also backed by a server record so "sign out" really ends it. Every state-changing route needs the
 // header "X-PinVeil-CSRF: 1" (a cross-site form can't send it) and, when the browser sends Origin, our own origin.
 // Every project route checks that the signed-in owner owns the project; someone else's project answers 404.
-import { cas, eq, fail, hmac, iso, json, readBody, sha, tok, sharedLimited, RX } from "./common.mjs";
+import { cas, fail, hmac, iso, json, readBody, sha, tok, sharedLimited } from "./common.mjs";
 import { LIMITS } from "./pin.mjs";
 import { cleanName, envOf, hint, newKeys, setOrigins, storeKeys, validPid, MODES_KEY } from "./projects.mjs";
 import { PLANS, planOf, planId } from "./usage.mjs";
@@ -12,61 +12,13 @@ import { needOn, recoveryOwner } from "./admin.mjs";
 import { gcKey } from "./webhooks.mjs";
 import { hookRoutes, EVT_ID } from "./dash-hooks.mjs";
 import * as pk from "./passkeys.mjs";
+import { CHAL, COOKIE, cookieLine, needOwner, saveChallenge, signedIn, startSession, takeChallenge, withCookies } from "./dash-session.mjs";
 
-export const SESSION_S = 12 * 3600, CHAL_S = 300, MAX_PASSKEYS = 10, PASSKEY_BODY = 16_384;
+export const MAX_PASSKEYS = 10, PASSKEY_BODY = 16_384;
 // Adding a passkey needs a sign-in from the last 10 minutes, so a stolen or left-open session can't quietly plant the
 // attacker's own passkey (ASVS 5 re-authentication for new authenticators; pen test F8).
 export const FRESH_MS = 10 * 60_000, AUDIT_DAYS = 90;
-const COOKIE = "__Host-pv_dash", CHAL = "__Host-pv_chal";
 const AUD_ID = /^aud_[0-9a-z]{13}[A-Za-z0-9_-]{12}$/, CRED_ID = /^[A-Za-z0-9_-]{16,1366}$/;
-
-const cookieLine = (name, value, maxAge) => `${name}=${value}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=${maxAge}`;
-function readCookie(req, name) {
-  for (const part of (req.headers.get("cookie") || "").split(";")) {
-    const i = part.indexOf("="); if (i < 0) continue;
-    if (part.slice(0, i).trim() === name) return part.slice(i + 1).trim();
-  }
-  return "";
-}
-function withCookies(res, lines) {
-  for (const l of lines) res.headers.append("set-cookie", l);   // eng-check: ok every line comes from cookieLine (HttpOnly; Secure; SameSite=Strict)
-  return res;
-}
-const signed = (ctx, value) => value + "." + hmac(ctx.k.cookie, value);
-function unsign(ctx, raw) {
-  const i = raw.lastIndexOf(".");
-  if (i < 1 || raw.length > 200) return null;
-  const value = raw.slice(0, i);
-  return eq(raw.slice(i + 1), hmac(ctx.k.cookie, value)) ? value : null;
-}
-
-// The signed-in owner, or null. Cookie = sid.exp.mac; the dses/<sid> record must still exist (sign out deletes it).
-async function signedIn(ctx, req) {
-  const v = unsign(ctx, readCookie(req, COOKIE));
-  if (!v) return null;
-  const [sid, exp] = v.split(".");
-  if (!RX.ID.test(sid || "") || !(Number(exp) > ctx.now)) return null;
-  const s = await ctx.store.get("dses/" + sid, { type: "json" });
-  if (!s || s.exp <= ctx.now) return null;
-  const owner = await ctx.store.get("owner/" + s.oid, { type: "json" });
-  return owner ? { owner, sid, at: s.at || 0 } : null;
-}
-async function needOwner(ctx, req) {
-  const s = await signedIn(ctx, req);
-  if (!s) fail(401, "signed_out", "Please sign in again.");
-  ctx.who = s.owner.id;
-  if (s.owner.blocked) fail(403, "account_paused", "This account is paused. Write to hustlerlobo29@gmail.com and we'll sort it out.");
-  // "last seen" for the admin page, written at most once an hour per owner
-  if (!s.owner.last_seen || ctx.now - Date.parse(s.owner.last_seen) > 3600_000)
-    ctx.defer(cas(ctx.store, "owner/" + s.owner.id, (o) => (o ? { value: { ...o, last_seen: iso(ctx.now) }, out: 1 } : { out: 0 })));
-  return s;
-}
-async function startSession(ctx, oid) {
-  const sid = tok(24), exp = ctx.now + SESSION_S * 1000;
-  await ctx.store.setJSON("dses/" + sid, { oid, exp, at: ctx.now });
-  await ctx.store.setJSON(gcKey(exp, "dses/" + sid), {});
-  return cookieLine(COOKIE, signed(ctx, `${sid}.${exp}`), SESSION_S);
-}
 
 // Audit trail of what an owner did in the dashboard (19 holes: "log admin actions"; ASVS 5 V16). One small record per
 // action under aud/<owner>/<id>, kept 90 days, listed by GET /dash/audit. Never holds a key, secret, URL path or IP.
@@ -77,25 +29,6 @@ export async function audit(ctx, oid, action, more = {}) {
   const rec = { id, at: iso(ctx.now), action, ...more };
   await ctx.store.setJSON(`aud/${oid}/${rec.id}`, rec);
   await ctx.store.setJSON(gcKey(exp, `aud/${oid}/${rec.id}`), {});
-}
-
-// One-time WebAuthn challenge: stored server-side, pointed to by a short signed cookie, used at most once.
-async function saveChallenge(ctx, data) {
-  const cid = tok(18), exp = ctx.now + CHAL_S * 1000;
-  await ctx.store.setJSON("chal/" + cid, { ...data, exp });
-  await ctx.store.setJSON(gcKey(exp, "chal/" + cid), {});
-  return cookieLine(CHAL, signed(ctx, cid), CHAL_S);
-}
-async function takeChallenge(ctx, req, kind) {
-  const cid = unsign(ctx, readCookie(req, CHAL));
-  if (!cid || !RX.ID.test(cid)) fail(400, "challenge_missing", "Start the passkey step again.");
-  const c = await cas(ctx.store, "chal/" + cid, (cur) => {
-    if (!cur || cur.used || cur.kind !== kind || cur.exp <= ctx.now) return { out: null };
-    return { value: { ...cur, used: true }, out: cur };
-  });
-  await ctx.store.delete("chal/" + cid);
-  if (!c) fail(400, "challenge_missing", "Start the passkey step again.");
-  return c;
 }
 
 const publicOwner = (o, now = Date.now()) => ({ id: o.id, name: o.name, plan: planId(o, now), plan_until: o.plan_until ? iso(o.plan_until) : null, created: o.created, projects: (o.projects || []).length,

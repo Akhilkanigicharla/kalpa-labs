@@ -26,6 +26,33 @@
     "count": 0,
     "money": {}
    }
+  },
+  {
+   "day": "2026-12-24",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400"
+   },
+   "installs": {
+    "ok": false,
+    "why": "store page gave 702368 bytes without a user count"
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
   }
  ]
 }

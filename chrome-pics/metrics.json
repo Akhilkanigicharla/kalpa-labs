@@ -1,0 +1,72 @@
+{
+  "5": {
+    "tabs": 5,
+    "openedOnInstall": [
+      "chrome-extension://pkiplcpngjpbahhccmdgabfiiikhicgf/welcome.html"
+    ],
+    "openTabsMs": 77,
+    "popupOpenMs": 99,
+    "saveLabel": "Save 8 tabs",
+    "saveMs": 63,
+    "toast": null,
+    "saveMsg": "Saved 8 tabs. Nothing was closed.",
+    "searchHits": 0,
+    "optionsListMs": 137,
+    "optionsHeightPx": 8198,
+    "optionsSections": 17,
+    "optionsButtons": 37,
+    "optionsCheckboxes": 13,
+    "restoreMs": 364,
+    "restoredTabs": 5,
+    "loadedAfterRestore": 5,
+    "workerHeapMB": null,
+    "storageKB": 2
+  },
+  "50": {
+    "tabs": 50,
+    "openedOnInstall": [
+      "chrome-extension://pkiplcpngjpbahhccmdgabfiiikhicgf/welcome.html"
+    ],
+    "openTabsMs": 1086,
+    "popupOpenMs": 117,
+    "saveLabel": "Save 53 tabs",
+    "saveMs": 63,
+    "toast": null,
+    "saveMsg": "Saved 53 tabs. Nothing was closed.",
+    "searchHits": 6,
+    "optionsListMs": 133,
+    "optionsHeightPx": 8198,
+    "optionsSections": 17,
+    "optionsButtons": 37,
+    "optionsCheckboxes": 13,
+    "restoreMs": 2460,
+    "restoredTabs": 50,
+    "loadedAfterRestore": 3,
+    "workerHeapMB": null,
+    "storageKB": 14
+  },
+  "300": {
+    "tabs": 300,
+    "openedOnInstall": [
+      "chrome-extension://pkiplcpngjpbahhccmdgabfiiikhicgf/welcome.html"
+    ],
+    "openTabsMs": 8832,
+    "popupOpenMs": 150,
+    "saveLabel": "Save 303 tabs",
+    "saveMs": 75,
+    "toast": null,
+    "saveMsg": "Saved 303 tabs. Nothing was closed.",
+    "searchHits": 25,
+    "optionsListMs": 141,
+    "optionsHeightPx": 8326,
+    "optionsSections": 17,
+    "optionsButtons": 40,
+    "optionsCheckboxes": 13,
+    "restoreAsks": "Open 303 tabs?",
+    "restoreMs": 14235,
+    "restoredTabs": 300,
+    "loadedAfterRestore": 2,
+    "workerHeapMB": null,
+    "storageKB": 111
+  }
+}

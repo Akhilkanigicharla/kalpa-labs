@@ -1,0 +1,36 @@
+{
+ "_about": "Sales desk (00-hq/sales/desk, 23 Dec 2026; Akhil: 'use this concept Sellbird and enhance our marketing team or sales team'). Sellbird's idea rebuilt on free models with Kalpa's limits: one personal email at a time, written from facts on the organisation's own site, every message waits on Akhil's tap and goes out from his own Gmail. Off until the repo variable SALES_DESK=on (his yes).",
+ "per_day": 5,
+ "per_domain": 1,
+ "min_score": 51,
+ "follow_up_business_days": 4,
+ "close_after_days": 7,
+ "max_touches": 2,
+ "skip_cooldown_days": 90,
+ "max_words": 120,
+ "max_links": 1,
+ "near_duplicate": 0.5,
+ "allowed_numbers": ["2026", "2027"],
+ "sender": {
+  "_how": "Real sender (CAN-SPAM, India IT rules). Name and email come from secrets SALES_FROM_NAME / SALES_FROM_EMAIL that Akhil sets; a postal address (SALES_POSTAL, a business or PO box address, never his home) is required only for email to the United States.",
+  "brand": "Kalpa Labs",
+  "site": "https://kalpalabs.dpdns.org/"
+ },
+ "opt_out_line": "If this isn't useful, reply \"no thanks\" and I won't write again.",
+ "role_mailboxes": ["info", "hello", "contact", "office", "enquiry", "enquiries", "admin", "partnerships", "partner", "team", "mail", "academics", "principal", "director"],
+ "webmail": ["gmail.com", "yahoo.com", "yahoo.co.in", "outlook.com", "hotmail.com", "live.com", "icloud.com", "rediffmail.com", "proton.me", "protonmail.com", "aol.com", "zoho.com"],
+ "regions": {
+  "_how": "Who may get a first email with no opt-in. IN and US: a role mailbox on the organisation's own site (business to business), US only with a postal address. EU, UK and unknown: only people who opted in or partners (GDPR / PECR; some EU countries need consent even for business mail).",
+  "cold_ok": ["IN", "US"],
+  "eu_tlds": ["de", "fr", "it", "es", "nl", "be", "at", "ie", "pt", "pl", "se", "dk", "fi", "gr", "cz", "ro", "hu", "sk", "si", "hr", "bg", "lt", "lv", "ee", "lu", "mt", "cy", "eu"],
+  "uk_tlds": ["uk"],
+  "in_tlds": ["in"],
+  "us_tlds": ["us", "edu", "gov"]
+ },
+ "offers": {
+  "_how": "What may be pitched per world. A product goes in only after it passes the production-grade check (00-hq/marketing/autopilot/products.json grade 'pass'); the code checks the grade again before every draft.",
+  "b3": {"product": "b3-tracker", "who": "Coaching institutes and colleges preparing students for GATE, UPSC, TGPSC, SSC and bank exams, worldwide where Indian exams are taught", "ask": "would your students find a free study tracker useful, and may I send a short note they could share?"}
+ },
+ "banned": ["urgent", "act now", "guarantee", "guaranteed", "risk-free", "risk free", "limited time", "winner", "100%", "free money", "click here", "last chance", "don't miss"],
+ "acronyms": ["GATE", "UPSC", "TGPSC", "TSPSC", "SSC", "CGL", "JEE", "NEET", "TET", "AI", "IBPS", "SBI", "PDF", "FAQ"]
+}

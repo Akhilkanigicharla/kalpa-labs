@@ -5,8 +5,8 @@ import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import autopilot as ap  # noqa: E402
-import notes_links  # noqa: E402
+import autopilot as ap
+import notes_links
 
 CFG = {"areas": []}
 BODY = ("Three things to keep straight for revision today.\n\n1. Read one topic.\n2. Close the book and recall it.\n"

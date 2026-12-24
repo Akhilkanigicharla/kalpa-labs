@@ -1,0 +1,25 @@
+# Crew rules for Antigravity's pull requests (A616): the job is claimed, only its files changed, the hand-over is written.
+# The gate takes crew_gate.py from main, not from the pull request, and only reads file names and the hand-over through
+# GitHub's API: no code from the pull request runs here. Workflow files are outside Antigravity's lane, so the reviewer
+# rejects any pull request that edits this one.
+name: Crew rules
+on:
+  pull_request:
+permissions:
+  contents: read
+  pull-requests: read
+concurrency:
+  group: crew-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gate:
+    if: startsWith(github.head_ref, 'agy/') && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, persist-credentials: false }
+      - run: python3 00-hq/crew/crew_gate.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}

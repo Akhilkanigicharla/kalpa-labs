@@ -1,0 +1,29 @@
+{
+ "_note": "Jobs for Antigravity, first one first. A job is done when 00-hq/crew/handover/<id>.md is on main. Give it jobs that need a whole machine (install packages, build, run a browser); small one-file jobs go to the free builder (00-hq/autoship/build-tasks.json). No secrets, customer details or prices in a job.",
+ "tasks": [
+  {
+   "id": "A505-voice",
+   "who": "antigravity",
+   "item": "A505",
+   "title": "Update the BotBhai voice server to pipecat-ai 1.19.0",
+   "why": "The voice server still pulls in Pillow 12.3.0, which has known security holes. The exception we gave it in 00-hq/tools/py_dep_allow.json ends on 31 January 2027, and after that the quality check goes red.",
+   "do": "In 01-botbhai/botbhai/voice/requirements.txt move pipecat-ai from 1.13.0 to 1.19.0 and keep the same extras. Keep fastapi and starlette pinned at their versions or newer, never older. Install into a fresh virtual environment outside the repo. Read pipecat's own changelog from 1.13 to 1.19 and change agent.py, prompt.py, turns.py or recorded_tts.py only where a renamed or removed function needs it. Do not change what the voice agent says or does. If the update cannot work, change nothing and write why in the hand-over.",
+   "files": [
+    "01-botbhai/botbhai/voice/requirements.txt",
+    "01-botbhai/botbhai/voice/agent.py",
+    "01-botbhai/botbhai/voice/prompt.py",
+    "01-botbhai/botbhai/voice/turns.py",
+    "01-botbhai/botbhai/voice/recorded_tts.py",
+    "01-botbhai/botbhai/voice/test_prompt.py",
+    "01-botbhai/botbhai/voice/test_turns.py"
+   ],
+   "check": [
+    "python -m pip install -r 01-botbhai/botbhai/voice/requirements.txt (in the fresh environment, exit 0)",
+    "python -m pip show pillow (13.0.0 or newer)",
+    "cd 01-botbhai/botbhai/voice && python test_prompt.py && python test_turns.py && python test_recorded_tts.py",
+    "cd 01-botbhai/botbhai/voice && python -c \"import agent\" (no import error; no key needed)"
+   ],
+   "after": "Claude removes the Pillow line for this file from 00-hq/tools/py_dep_allow.json and runs py_dep_audit.py."
+  }
+ ]
+}

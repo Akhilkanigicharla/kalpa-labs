@@ -1,0 +1,26 @@
+{
+ "_note": "Which builder may change what (A616, 24 Dec 2026). Read by crew.py (before a push) and crew_gate.py (on GitHub, from main, so an edit inside a pull request has no effect). Only Akhil or a Claude session he asked changes this file.",
+ "claim_hours": 24,
+ "builders": {
+  "claude": {
+   "label": "Claude",
+   "branch": "",
+   "allowed": ["*"],
+   "forbidden": []
+  },
+  "antigravity": {
+   "label": "Google Antigravity",
+   "branch": "agy/",
+   "allowed": ["01-botbhai/*", "02-jobcard/*", "03-kits/*", "04-extensions/*", "05-deals/*", "06-finops/*", "08-microapps/*"],
+   "forbidden": [
+    "*/pay/*", "*payment*", "*paid*", "*billing*", "*checkout*", "*invoice*", "*receipt*", "*price*", "*pricing*",
+    "*licen[cs]e*", "*webhook*", "*razorpay*", "*paypal*", "*privacy*", "*terms*", "*refund*", "*legal*", "*consent*",
+    "*whatsapp*", "*telegram*", "*/leads/*", "*/social/*", "*/supabase/*", "*/migrations/*", "*.sql", "*.env*",
+    "*secret*", "*/netlify/*", "*netlify.toml", "*_headers", "*/vendor/*", "*CLAUDE.md", "*AGENTS.md", "*.claude/*",
+    "*.yml", "*.yaml", "*test-all.sh"
+   ],
+   "max_files": 10,
+   "max_lines": 800
+  }
+ }
+}

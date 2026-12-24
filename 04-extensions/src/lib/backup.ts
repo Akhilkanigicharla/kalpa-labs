@@ -19,6 +19,7 @@ export function backupFileName(now = Date.now()) {
 
 const str = (v: unknown, d = "") => (typeof v === "string" ? v : d);
 const KINDS: Session["kind"][] = ["manual", "auto", "import"];
+const POINT_WHY = ["start", "daily", "limit", "now"];
 
 /** Read a backup file. Throws a plain-English error for anything that isn't ours. */
 export function parseBackup(text: string): BackupPreview {
@@ -59,6 +60,8 @@ export function parseBackup(text: string): BackupPreview {
       kind: KINDS.includes(r.kind as Session["kind"]) ? (r.kind as Session["kind"]) : "import", windows };
     if (typeof r.source === "string") s.source = r.source;
     if (r.starred === true) s.starred = true;
+    if (POINT_WHY.includes(r.point as never)) s.point = r.point as Session["point"];   // v2.8 restore points keep their seal
+    if (typeof r.sum === "string" && /^[0-9a-f]{64}$/.test(r.sum)) s.sum = r.sum;
     const note = cleanNote(r.note); if (note) s.note = note;
     const tags = cleanTags(r.tags); if (tags.length) s.tags = tags;
     if (Number.isSafeInteger(r.updatedAt) && (r.updatedAt as number) > 0) s.updatedAt = r.updatedAt as number;
@@ -91,7 +94,7 @@ export function restorePlan(stored: Session | undefined, b: Session): Session[] 
 /** v2.7 review: what the daily backup file holds. It is written through a data: URL, which Chrome caps at 2 MB; 90 days
  *  of automatic snapshots went past that and the file failed. Every saved, imported, starred and closed-window session
  *  stays in; of the 5-minute snapshots, only the newest `autos`. */
-export function backupSet<T extends Pick<Session, "kind" | "createdAt" | "closed">>(sessions: T[], autos = 3): T[] {
-  const keep = new Set([...sessions].filter((s) => s.kind === "auto" && !s.closed).sort((a, b) => b.createdAt - a.createdAt).slice(0, autos));
-  return sessions.filter((s) => s.kind !== "auto" || s.closed || keep.has(s));
+export function backupSet<T extends Pick<Session, "kind" | "createdAt" | "closed" | "point">>(sessions: T[], autos = 3): T[] {
+  const keep = new Set([...sessions].filter((s) => s.kind === "auto" && !s.closed && !s.point).sort((a, b) => b.createdAt - a.createdAt).slice(0, autos));
+  return sessions.filter((s) => s.kind !== "auto" || s.closed || s.point || keep.has(s));   // v2.8: restore points always go in
 }

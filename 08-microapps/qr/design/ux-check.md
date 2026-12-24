@@ -25,3 +25,30 @@ Proof run 8 Dec: `npm test` (8 pass, incl. a 390 px Chromium run in light + dark
 | 18 | Mobile-optimised layout | ✅ 390 px light + dark, no sideways scroll, every control ≥ 44 px (browser test + tap sweep). |
 | 19 | Destructive action protection | ➖ Nothing to delete. |
 | 20 | Graceful error recovery | ✅ Too-long text caught (`code length overflow`) and explained; storage errors ignored; bad input never hides the form. |
+
+
+## Kalpa QR Pro dashboard (`dynamic.html`) · 23 Dec 2026
+Proof: `test/dyn.browser.js` (390 px Chromium, light + dark, page talking to the real Worker), `test/dyn.test.js`, `worker` `npm test`.
+
+| # | Pattern | Status |
+|---|---|---|
+| 1 | Optimistic UI | ➖ Writes wait for the server's answer on purpose: a code that looks saved but isn't would be printed. Buttons show busy instead. |
+| 2 | Skeleton loaders | ✅ Code list, scans and history show grey shapes while loading (reduced motion: no shimmer). |
+| 3 | Command palette | ➖ Few actions per code; all visible as buttons. |
+| 4 | Persistent navigation | ✅ Plan line with export and sign out at the top; language + theme in the header. |
+| 5 | Loading and empty states | ✅ "No codes yet", "No scans in this time", "Nothing yet" for history; `aria-busy` while loading. |
+| 6 | Autosave | ➖ Forms are short and saved on Save; the account key is kept only if "Keep me signed in" is ticked. |
+| 7 | Debouncing | ➖ No search-as-you-type. |
+| 8 | Throttling | ✅ Server-side: per-account and per-address rate limits with plain "please wait" words. |
+| 9 | Smart form validation | ✅ Link required before sending; the server's checks (scheme, private hosts, UPI shape) come back as plain words in place. |
+| 10 | Bulk actions | ✅ Bulk CSV upload (Pro, 500 rows, bad rows listed by row number); CSV export of every code. |
+| 11 | Reusable data table | ✅ One code card component for every row (label, short link, target, badges, actions). |
+| 12 | Advanced filtering | ❌ Search/filter of codes: later, once owners have many codes (A448 follow-up). |
+| 13 | Keyboard shortcuts | ➖ Phone-first; native controls, a real `<dialog>` (Esc cancels), skip link. |
+| 14 | Tier-based UI indicators | ✅ Plan line ("Free plan: 2 of 3 codes" / "Pro until <date>"); Pro-only fields disabled with a reason; Get Pro hidden while payments are off. |
+| 15 | Onboarding data capture | ✅ One tap makes an account key; nothing else asked (no email, no name). |
+| 16 | Referral pages | ➖ Not live yet. |
+| 17 | Custom 404 | ✅ Worker: unknown short link page in EN/TE/HI; site 404.html. |
+| 18 | Mobile-optimised layout | ✅ 390 px light + dark, no sideways scroll, every control ≥ 44 px (browser test). |
+| 19 | Destructive action protection | ✅ Delete code: confirm dialog that says printed copies stop working; delete account: type DELETE + dialog; the key file warns it can't be reset. |
+| 20 | Graceful error recovery | ✅ Reads retry twice by themselves; list error box with Try again; offline bar; server 500 page says the codes still work. |

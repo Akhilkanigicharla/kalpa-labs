@@ -39,7 +39,7 @@ Not submitted. Prepared 24 Dec 2026 on branch b4/tlb-review-firefox. Facts and s
 ## Steps on the laptop (Akhil, about 15 minutes; nothing here is done by Claude)
 1. Sign in at https://addons.mozilla.org/developers/ with the account behind profile 20271622 (two-step sign-in is required).
 2. Accept the Firefox Add-on Distribution Agreement when the Developer Hub shows it.
-3. Download the two zips from the package build (branch shots/tlb-review, folder firefox-package) once Akhil says go.
+3. Download the two zips from the review build (branch shots/tlb-review-b4-tlb-final, folder firefox-pics/package), or from a fresh build after the merge.
 4. Developer Hub → Submit a New Add-on → "On this site" → upload `…-firefox.zip` → choose Firefox (desktop only).
 5. Answer "Yes" to "Do you need to submit source code?" and upload `…-sources.zip`.
 6. Fill the listing from the section above, then Submit Version. Mozilla reviews it; nothing is public until it passes.

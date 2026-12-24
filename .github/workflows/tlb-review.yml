@@ -29,7 +29,9 @@ jobs:
           npm i --no-save selenium-webdriver@4
           node tests/review/firefox.review.mjs
       - if: always()
-        run: mkdir -p /tmp/pics/firefox && cp -r design/review/firefox/. /tmp/pics/firefox/ || true
+        run: |
+          mkdir -p /tmp/pics/firefox/package && cp -r design/review/firefox/. /tmp/pics/firefox/ || true
+          cp .output/*-firefox.zip .output/*-sources.zip /tmp/pics/firefox/package/ 2>/dev/null || true
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: firefox-pics, path: /tmp/pics/firefox, retention-days: 7 }

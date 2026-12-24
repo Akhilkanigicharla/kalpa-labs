@@ -34,7 +34,7 @@ sys.path.insert(0, os.path.join(ROOT, "00-hq", "agents", "org"))
 CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
 LEDGER, WEIGHTS, TAPS = (os.path.join(HERE, f) for f in ("ideas.json", "weights.json", "taps.json"))
 DASH = os.path.join(ROOT, "00-hq", "status", "money-scout.json")
-PLAN_SCORE, HOT_SCORE = 55, 70
+PLAN_SCORE, HOT_SCORE, RESEARCH = 55, 70, 6  # RESEARCH: ideas searched for more evidence per run
 PM = {"b3": "product-pm-kits", "b4": "product-pm-extensions", "b1": "product-pm-botbhai", "b2": "product-pm-apps",
       "b8": "product-pm-apps", "b6": "product-pm-api", "hq": "product-pm-api", "b5": "product-pm-apps", "b7": "product-pm-api"}
 HANDOFF = [  # (role, queue, owner name the runner knows, playbook, what to do)
@@ -96,6 +96,19 @@ def merge(ledger, ideas, now):
         it["money_quote"] = it.get("money_quote") or next((q for q in (S.money_quote(f["text"]) for f in it["finds"]) if q), "")
         touched.append(hit)
     return touched
+
+
+def research(ledger, get, env, now, limit=RESEARCH):
+    """Market validator step: ideas that score well but stand on fewer than 3 working sources get a search for more
+    (GitHub + Hacker News sharing their words, links opened in code). Each idea is researched at most once a day."""
+    import existing  # noqa: PLC0415
+    todo = sorted((v for v in ledger["ideas"].values() if v["stage"] == "watch" and v.get("features", {}).get("proof", 0) < 1
+                   and v.get("researched", "") < (now - timedelta(days=1)).isoformat()), key=lambda v: -v.get("score", 0))[:limit]
+    for it in todo:
+        have = {f["url"] for f in it["finds"]}
+        it["finds"] += [f | {"ok": True, "via": "research"} for f in existing.evidence(it["concept"], get, env, now) if f["url"] not in have]
+        it["researched"] = now.isoformat()
+    return [v["id"] for v in todo]
 
 
 def task(world, role, owner, playbook, title, details, now, tid):
@@ -205,6 +218,11 @@ def run(a, env=os.environ, ask=free_models, get=sources.http, send=telegram, pip
         st["finds"] += 1
     ledger["seen"] = (ledger["seen"] + [f["url"] for f in finds])[-6000:]
     touched = merge(ledger, cards.group(cards.make_cards(finds, ask)), now) if finds else []
+    for k in touched + [k for k, v in ledger["ideas"].items() if v["stage"] in ("new", "watch")]:  # score first, then research
+        ledger["ideas"][k].update(S.score(ledger["ideas"][k], CFG, weights))
+        if ledger["ideas"][k]["stage"] == "new" and ledger["ideas"][k]["score"] >= PLAN_SCORE:
+            ledger["ideas"][k]["stage"] = "watch"
+    touched += [] if a.offline else research(ledger, get, env, now)
     hot = []
     for k in set(touched) | {k for k, v in ledger["ideas"].items() if v["stage"] in ("new", "watch")}:
         it = ledger["ideas"][k]

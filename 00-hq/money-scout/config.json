@@ -4,6 +4,7 @@
   "github": {"budget": 25, "queries": ["topic:saas stars:>200 pushed:>{since}", "topic:chrome-extension stars:>100 pushed:>{since}", "topic:ai-agents stars:>300 pushed:>{since}", "topic:automation stars:>300 pushed:>{since}", "topic:micro-saas stars:>50", "topic:indie-hacker stars:>50"]},
   "hn": {"budget": 25, "queries": ["Show HN", "MRR", "paying customers", "launched", "side project revenue"]},
   "reddit": {"budget": 20, "subs": ["SideProject", "SaaS", "microsaas", "EntrepreneurRideAlong", "indiehackers", "chrome_extensions"]},
+  "devto": {"budget": 15, "tags": ["saas", "sideprojects", "indiehackers", "startup", "chromeextension"]},
   "huggingface": {"budget": 10},
   "arxiv": {"budget": 10, "query": "cat:cs.AI AND (abs:agent OR abs:automation) AND (abs:business OR abs:commerce OR abs:marketing OR abs:sales)"},
   "reels": {"budget": 20, "glob": "00-hq/research/reels*.md"}

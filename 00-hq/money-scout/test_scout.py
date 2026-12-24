@@ -21,6 +21,8 @@ GH = {"items": [{"html_url": "https://github.com/acme/tabsaver", "full_name": "a
                  "stargazers_count": 900, "created_at": "2026-10-01T00:00:00Z", "license": {"spdx_id": "AGPL-3.0"}}]}
 HN = {"hits": [{"objectID": "1", "title": "Show HN: Tab saver for Chrome hits $2k MRR", "url": "https://tabsaver.dev", "points": 320, "num_comments": 140,
                 "created_at": "2026-12-20T00:00:00Z", "story_text": ""},
+               {"objectID": "3", "title": "Show HN: Tab saver Chrome extension, 400 paying users", "url": "https://tabkeep.dev", "points": 150,
+                "num_comments": 40, "created_at": "2026-12-21T00:00:00Z", "story_text": ""},
                {"objectID": "2", "title": "Show HN: Forex signal bot", "url": "https://fx.dev", "points": 90, "num_comments": 10, "created_at": "2026-12-20T00:00:00Z"}]}
 RD = {"data": {"children": [{"data": {"permalink": "/r/SaaS/x", "title": "My tab saver Chrome extension makes $900/month", "selftext": "paying customers love it",
                                       "ups": 410, "num_comments": 60, "created_utc": 1766000000}}]}}
@@ -38,6 +40,9 @@ def fake_get(url, headers=None):
         return 200, json.dumps(RD)
     if "reddit" in url:
         return 403, ""
+    if "dev.to/api" in url:
+        return 200, json.dumps([{"url": "https://dev.to/a/how-my-saas-hit-1k-mrr", "title": "How my SaaS hit $1k MRR", "description": "lessons",
+                                 "public_reactions_count": 120, "comments_count": 30, "published_at": "2026-12-20T00:00:00Z"}])
     if "huggingface" in url:
         return 200, json.dumps(HF)
     if "arxiv" in url:
@@ -48,7 +53,7 @@ def fake_get(url, headers=None):
 # sources: every reader, and one closed door never stops the others
 finds, notes = sources.scout(CFG["sources"], {k: v["budget"] for k, v in CFG["sources"].items()}, NOW, fake_get, {})
 srcs = {f["source"] for f in finds}
-check({"github", "hn", "reddit", "huggingface", "arxiv"} <= srcs, f"all readers return finds {srcs}")
+check({"github", "hn", "reddit", "devto", "huggingface", "arxiv"} <= srcs, f"all readers return finds {srcs}")
 check(any("reddit" in x and "403" in x for x in notes), "a refused source is a note, not a crash")
 gh = next(f for f in finds if f["url"].endswith("tabsaver"))
 check(gh["signals"]["stars_per_day"] == round(3000 / 30.375, 2) and gh["licence"] == "MIT", "stars per day from the repo's own numbers")
@@ -73,12 +78,12 @@ def ask(m):  # a stand-in model: tab finds are one idea, every other find keeps 
                     "who_pays": "people with many tabs" if tab else "", "how_earns": "Pro plan" if tab else "", "kalpa_angle": "upgrade Tab Lifeboat" if tab else ""})
     return json.dumps(out)
 got = cards.make_cards([dict(f) for f in finds if f["source"] in ("github", "hn", "reddit")], ask)
-check(sum(f["concept"] == "Tab saver extension" for f in got) == 3, "model concepts applied")
+check(sum(f["concept"] == "Tab saver extension" for f in got) == 4, "model concepts applied")
 bad = cards.make_cards([{"source": "hn", "title": "Show HN: Thing", "text": "x"}], lambda m: json.dumps([{"i": 0, "concept": "Earn $5000 fast", "how_earns": "$99/mo"}]))
 check(bad[0]["concept"] == "Thing" and bad[0]["how_earns"] == "", "numbers and prices from the model are dropped")
 check(cards.make_cards([{"source": "hn", "title": "Show HN: A", "text": ""}], lambda m: 1 / 0)[0]["by"] == "title", "model outage: titles stand in")
 ideas = [i for i in cards.group(got) if i["concept"] == "Tab saver extension"]
-check(len(ideas) == 1 and len(ideas[0]["finds"]) == 3, "same idea from 3 sources is one idea")
+check(len(ideas) == 1 and len(ideas[0]["finds"]) == 4, "same idea from 3 sources is one idea")
 
 # scoring in code: law blocks, copyleft, paid plans, proof
 for f in ideas[0]["finds"]:
@@ -142,6 +147,12 @@ check(json.load(open(scout.LEDGER))["ideas"][pid]["stage"] == "won", "measured a
 check(any(s[0] == "lesson" for s in sent), "the result becomes a lesson for every agent")
 check(json.load(open(scout.WEIGHTS))["history"], "weights learned from the result")
 check(report.report(scout.DASH).startswith("## Money scout"), "report renders")
+
+# research: a good idea standing on one source gets a search for more (once a day)
+led = {"ideas": {"MS0100": {"id": "MS0100", "concept": "Tab saver Chrome extension", "stage": "watch", "score": 60, "features": {"proof": 0.333},
+                            "finds": [{"source": "devto", "url": "https://dev.to/x", "ok": True, "title": "x", "text": "x", "signals": {}}]}}}
+check(scout.research(led, fake_get, {}, NOW) == ["MS0100"] and len(led["ideas"]["MS0100"]["finds"]) >= 3, "research adds working sources")
+check(scout.research(led, fake_get, {}, NOW + timedelta(hours=3)) == [], "researched at most once a day")
 
 # existing ideas: fake links taken out, pipeline item held, money ideas searched for evidence
 ideas_path = os.path.join(tmp, "old.json")

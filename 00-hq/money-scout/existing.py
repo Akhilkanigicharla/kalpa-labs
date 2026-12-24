@@ -30,8 +30,10 @@ def evidence(title, get, env=os.environ, now=None):
     found = []
     gh, _ = sources.github({"budget": 3, "queries": [q + " stars:>50"]}, now, get, env)
     hn, _ = sources.hn({"budget": 3, "queries": [q]}, now, get)
-    for f in gh + hn:
-        if S.link_ok(f["url"])[0]:
+    want = cards.words(title)
+    for f in gh + hn:  # only results about the same thing: most of the idea's words, at least two, in the result's own text
+        same = want & cards.words(f["title"] + " " + f.get("text", "")[:400])
+        if len(same) >= min(2, len(want)) and len(same) >= 0.5 * len(want) and S.link_ok(f["url"])[0]:
             found.append(f)
     return found
 
@@ -57,7 +59,7 @@ def recheck(get=sources.http, pipe=None, path=IDEAS, env=os.environ):
             counts["internal"] += 1
         elif not good and i.get("kind") in MONEY_KINDS:
             found = evidence(i["title"], get, env)
-            if len({(urllib.parse.urlparse(f["url"]).hostname, urllib.parse.urlparse(f["url"]).path) for f in found}) >= 3:
+            if len({urllib.parse.urldefrag(f["url"])[0].rstrip("/") for f in found}) >= 3:  # 3 different pages (HN items differ by ?id=)
                 i["sources"], i["status"], cat = [f["url"] for f in found][:6], "scored", "fixed"
                 r = S.score({"finds": found, "lookalikes": sum(f["source"] == "github" for f in found)}, CFG, CFG["weights"])
                 i["money_scout"] = {"score": r["score"], "features": r["features"], "at": datetime.now(timezone.utc).isoformat()}

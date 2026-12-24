@@ -124,7 +124,24 @@ def reels(cfg, now, get=None, env=None, root=ROOT):
     return out[:cfg["budget"]], []
 
 
-READERS = {"github": github, "hn": hn, "reddit": reddit, "huggingface": huggingface, "arxiv": arxiv, "reels": reels}
+def devto(cfg, now, get=http, env=None):
+    """dev.to's public articles API (no key): builders writing about what they launched and what earns."""
+    out, notes = [], []
+    per = max(1, cfg["budget"] // len(cfg["tags"]))
+    for tag in cfg["tags"]:
+        st, body = get(f"https://dev.to/api/articles?tag={urllib.parse.quote(tag)}&top=14&per_page={per}")
+        if st != 200:
+            notes.append(f"dev.to #{tag}: HTTP {st}")
+            continue
+        for a in json.loads(body):
+            out.append({"source": "devto", "url": a.get("url", ""), "title": a.get("title", ""),
+                        "text": (a.get("title", "") + " " + (a.get("description") or ""))[:2000],
+                        "signals": {"upvotes": a.get("public_reactions_count", 0), "comments": a.get("comments_count", 0)},
+                        "licence": "n/a", "at": a.get("published_at") or now.isoformat()})
+    return out, notes
+
+
+READERS = {"github": github, "hn": hn, "reddit": reddit, "devto": devto, "huggingface": huggingface, "arxiv": arxiv, "reels": reels}
 
 
 def scout(cfg_sources, budgets, now, get=http, env=os.environ):

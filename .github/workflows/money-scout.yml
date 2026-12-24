@@ -40,8 +40,8 @@ jobs:
         run: |
           python3 00-hq/money-scout/scout.py run --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
           python3 00-hq/money-scout/scout.py recheck | tee -a "$GITHUB_STEP_SUMMARY"
-          python3 00-hq/money-scout/scout.py products >> "$GITHUB_STEP_SUMMARY"
-          python3 00-hq/money-scout/report.py >> "$GITHUB_STEP_SUMMARY"
+          python3 00-hq/money-scout/scout.py products | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 00-hq/money-scout/report.py | tee -a "$GITHUB_STEP_SUMMARY"
           python3 00-hq/money-scout/board.py
       - uses: actions/upload-artifact@v4
         if: always()

@@ -126,6 +126,7 @@
       $("acctName").textContent = me.name;
       drawProjectPicker();
       route();
+      if (bill) { bill.draw(); bill.redeem(); if (g.location.hash === "#billing") bill.focus(); }
       if (fresh) S.toast("Account made. Your passkey is your sign-in.");
     }).catch(function (err) {
       if (err.status === 401) return signedOut();
@@ -527,6 +528,9 @@
 
   // ---------- events + webhook deliveries, live: src/dash-events.js ----------
   var evLive = g.PVDashEvents && g.PVDashEvents.attach({ cur: cur, guard: guard, errorBox: errorBox, plural: plural, setBusy: setBusy });
+  // ---------- plan and billing (Kalpa app checkout): src/dash-billing.js ----------
+  var bill = g.PVDashBilling && g.PVDashBilling.attach({ plan: function () { return plan; }, setPlan: function (p) { plan = p; drawPlan(); if (view === "overview" && cur()) drawOverview(); },
+    guard: guard, setBusy: setBusy });
   function drawEvents() { if (evLive) evLive.draw(); }
 
   // ---------- keyboard: 1-4 views, Ctrl/Cmd+K palette, ? help ----------

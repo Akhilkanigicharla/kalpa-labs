@@ -52,6 +52,7 @@ function createFake(opts = {}) {
     st.calls.push({ method, route, headers, body: b });
     const auth = String(headers.authorization || headers.Authorization || "").replace(/^Bearer /, "");
 
+    if (u.pathname === "/api/region") return out(200, { country: st.country || "US", region: st.region || "intl", hold: false });
     if (u.pathname.startsWith("/__test/last")) { const s = [...st.sessions.values()].pop(); return out(200, s ? { session: s.id, p: s.pair && s.pair.p } : null); }
     if (u.pathname.startsWith("/__test/layout")) { const s = st.sessions.get(qp("s")); return out(200, s ? { layout: s.lays[s.taps.length], k: s.shifts && s.shifts[s.taps.length] } : null); }
     if (route === "health") return out(st.health.status, st.health.body);
@@ -130,7 +131,17 @@ function createFake(opts = {}) {
     if (r === "register/verify" || r === "login/verify") { st.signedIn = true; if (b.response && opts.onPasskey) opts.onPasskey(b.response); return out(200, { owner: st.owner }); }
     if (!st.signedIn) return err(401, "signed_out", "Please sign in.");
     if (r === "me") return out(200, { ...st.owner, projects: st.projects.length });
-    if (r === "plan") return out(200, { plan: st.plan, ...PLANS[st.plan], billing: "off", plans: PLANS });
+    if (r === "plan") return out(200, { plan: st.plan, ...PLANS[st.plan], plan_until: st.planUntil || null, billing: "app-checkout", plans: PLANS,
+      offers: { starter: { in: { month: "pinveil-starter-in" }, intl: { month: "pinveil-starter-intl", year: "pinveil-starter-year-intl" } },
+                pro: { in: { month: "pinveil-pro-in" }, intl: { month: "pinveil-pro-intl", year: "pinveil-pro-year-intl" } } } });
+    if (r === "billing/redeem" && method === "POST") {
+      const u = b.unlock || {}, plan = { "pinveil-starter": "starter", "pinveil-pro": "pro" }[u.item];
+      if (st.billingOff) return err(503, "billing_off", "Online payments aren't switched on yet. Nothing was charged.");
+      if (!plan || u.sig !== "good") return err(400, "invalid_unlock", "That payment couldn't be checked.");
+      if (st.usedElsewhere) return err(409, "unlock_used", "This payment already upgraded another PinVeil account.");
+      const changed = st.plan !== plan; st.plan = plan; st.planUntil = new Date(u.exp).toISOString(); st.redeemed = (st.redeemed || 0) + 1;
+      return out(200, { changed, plan, plan_until: st.planUntil, name: PLANS[plan].name });
+    }
     if (r === "projects" && method === "GET") return out(200, { data: st.projects.map(pub) });
     if (r === "projects" && method === "POST") {
       if (!b.name || b.name.length > 60) return err(400, "invalid_name", "Give the project a name of 1 to 60 characters.");
@@ -188,7 +199,7 @@ function createFake(opts = {}) {
     }
     const hdr = {}; Object.entries(init.headers || {}).forEach(([k, v]) => { hdr[k.toLowerCase()] = v; });
     const r = handle(init.method || "GET", String(url), hdr, init.body || "");
-    return Promise.resolve({ status: r.status, ok: r.status >= 200 && r.status < 300, headers: { get: (k) => r.headers[k.toLowerCase()] || null }, text: () => Promise.resolve(r.body) });
+    return Promise.resolve({ status: r.status, ok: r.status >= 200 && r.status < 300, headers: { get: (k) => r.headers[k.toLowerCase()] || null }, text: () => Promise.resolve(r.body), json: () => Promise.resolve(JSON.parse(r.body || "null")) });
   }
   return { state: st, handle, fetch };
 }

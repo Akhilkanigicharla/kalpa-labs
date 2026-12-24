@@ -92,3 +92,44 @@ test("status: degraded webhooks read as delays; incidents render as plain text, 
   assert.match(t.$("incidents").textContent, /Retries are catching up/);
   t.close();
 });
+
+test("billing: offers link to the shared Kalpa checkout by region; a paid unlock left by the checkout starts the plan live", async () => {
+  const fake = signedInWithProject();
+  fake.state.region = "in";
+  const t = load("dashboard/index.html", { passkeys: true, fake, hash: "#billing", before: (w) => {
+    w.localStorage.setItem("kalpa-unlock:pinveil-starter", JSON.stringify({ item: "pinveil-starter", pid: "pay_ABCDEF123456", exp: Date.UTC(2027, 0, 23), sig: "good" }));
+  } });
+  await until(() => /Starter is on/.test(t.$("billMsg").textContent), "auto-activated from the checkout's unlock");
+  assert.equal(fake.state.plan, "starter");
+  await until(() => t.$("planName").textContent === "Starter", "plan card updated without a reload");
+  assert.match(t.$("billState").textContent, /on Starter until/);
+  const links = () => [...t.$("billOffers").querySelectorAll("a")].map((a) => [a.textContent, a.getAttribute("href")]);
+  await until(() => links().some(([, h]) => h === "/apps/pay/pinveil-pro-in/"), "rupee offers from /api/region");
+  assert.ok(links().some(([x, h]) => /Renew Starter · ₹999 a month/.test(x) && h === "/apps/pay/pinveil-starter-in/"), JSON.stringify(links()));
+  assert.ok(t.$("billPeriodWrap").classList.contains("hidden"), "no yearly offer in rupees");
+  // the same unlock is not sent again on the next check
+  const n = fake.state.redeemed;
+  t.$("billActivate").click();
+  await until(() => /No payment found/.test(t.$("billMsg").textContent), "nothing left to apply");
+  assert.equal(fake.state.redeemed, n);
+  // switch to dollars, yearly
+  t.$("billSwitch").click();
+  t.d.querySelector('#billPeriod [data-period="year"]').click();
+  assert.ok(links().some(([x, h]) => /Upgrade to Pro · \$490 a year/.test(x) && h === "/apps/pay/pinveil-pro-year-intl/"), JSON.stringify(links()));
+  t.close();
+});
+
+test("billing: checkout switched off or a payment used elsewhere says so plainly; Free stays", async () => {
+  const fake = signedInWithProject();
+  fake.state.billingOff = true;
+  const t = load("dashboard/index.html", { passkeys: true, fake, before: (w) => {
+    w.localStorage.setItem("kalpa-unlock:pinveil-pro", JSON.stringify({ item: "pinveil-pro", pid: "pay_ZZZZZZ123456", exp: Date.UTC(2027, 0, 23), sig: "good" }));
+  } });
+  await until(() => /aren't switched on yet/.test(t.$("billMsg").textContent), "billing off message");
+  assert.equal(fake.state.plan, "free");
+  fake.state.billingOff = false; fake.state.usedElsewhere = true;
+  t.$("billActivate").click();
+  await until(() => /already upgraded another/.test(t.$("billMsg").textContent), "used elsewhere");
+  assert.match(t.$("billState").textContent, /Free plan/);
+  t.close();
+});

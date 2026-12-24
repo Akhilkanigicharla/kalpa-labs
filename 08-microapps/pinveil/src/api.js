@@ -149,7 +149,16 @@
       eventsPath: function (id, mode) { return "/dash/projects/" + enc(id) + "/events?" + q({ mode: mode || "live", limit: 25 }); },
       deliveriesPath: function (id, mode) { return "/dash/projects/" + enc(id) + "/deliveries?" + q({ mode: mode || "live", limit: 25 }); },
       usagePath: function (id) { return "/dash/projects/" + enc(id) + "/usage"; },
-      resend: function (id, evt, mode) { return post("/dash/projects/" + enc(id) + "/events/" + enc(evt) + "/resend", { mode: mode }); }
+      resend: function (id, evt, mode) { return post("/dash/projects/" + enc(id) + "/events/" + enc(evt) + "/resend", { mode: mode }); },
+      // paid plans: the signed unlock the Kalpa app checkout left in this browser (POST /dash/billing/redeem)
+      redeem: function (unlock) { return post("/dash/billing/redeem", { unlock: unlock }); }
+    },
+
+    // The visitor's region from the company site's GET /api/region ({region:"in"|"intl"}), or null. Same origin, no cookies.
+    region: function () {
+      if (!g.fetch) return Promise.resolve(null);
+      return Promise.resolve().then(function () { return g.fetch("/api/region", { credentials: "omit", headers: { accept: "application/json" } }); })
+        .then(function (r) { return r && r.ok ? r.json() : null; }).catch(function () { return null; });
     },
     // A live list: poller(path, every, onData) GETs `path` now and every `every` ms while the tab is visible, with the last
     // ETag; onData(body) runs only when the answer changed. onTrouble(err) gets failures (401 stops it). Returns

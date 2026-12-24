@@ -13,7 +13,8 @@ const BANNED = ['prompt', 'prompts', 'response', 'completion', 'messages', 'cont
 const EMAIL = /[\w.+-]{1,64}@[\w-]{1,63}(\.[\w-]{1,63})+/;  // bounded: unbounded form was quadratic on long runs (audit 4 Dec 2026)
 // A phone number stands on its own: no letter, digit, _ or decimal point touching it. The old (?<!\d) form matched digit
 // runs inside hex hashes (audit 17 Dec 2026: 148 of 200 clean files with SHA-256 ids were refused).
-const PHONE = /(?<![\w.])(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\w|\.\d)/;
+// A UUID can end in 12 digits that start with 91 (about 1 id in 65,000, so 1 clean file of 1,000 ids in 65 was refused, 24 Dec 2026).
+const PHONE = /(?<![\w.]|-[\da-fA-F]{4}-[\da-fA-F]{4}-)(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?!\w|\.\d)/;
 // Langfuse and similar exports keep the prompt and reply under plain "input"/"output" keys (numbers under
 // usageDetails.input are token counts and stay allowed), and the raw end-user id under "userId".
 const TEXT_KEYS = new Set(['input', 'output']);

@@ -1,5 +1,6 @@
 {
  "_note": "Written by 03-kits/shop/build_shop.py from shop.json prices (approved 11 Nov 2026). Do not edit by hand.",
+ "public_sales": false,
  "items": {
   "tgpsc-group2": {
    "name": "TGPSC Group 2 exam kit",

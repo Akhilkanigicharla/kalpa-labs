@@ -42,10 +42,11 @@ jobs:
           if [ -z "$PR" ]; then all=1; files=""; else
             files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename') || all=1
             n=$(printf '%s\n' "$files" | grep -c . || true)
-            # shared files run everything: anything outside the product and HQ-only folders below, the design system,
-            # tools, standards, vendored code, workflows, and any file at the repo root (package.json, CLAUDE.md, ...)
-            shared='^(\.github/|\.claude/|00-hq/(design|tools|standards|vendor|lib)/|[^/]+$)'
-            products='^(0[1-9]-[^/]+/|00-hq/)'
+            # shared files run everything: this workflow, shared actions, the design system, tools, standards, vendored
+            # code, and root code/config files (package.json, requirements, .gitleaks*). Other workflows (actionlint in
+            # hygiene checks them) and root docs (CLAUDE.md, README) don't; any other file outside the world and HQ folders does.
+            shared='^(\.github/workflows/quality\.yml$|\.github/actions/|\.claude/|00-hq/(design|tools|standards|vendor|lib)/|\.gitleaks[^/]*$|[^/]+\.(py|js|mjs|cjs|json|toml|cfg|ini|txt|ya?ml)$)'
+            products='^(0[1-9]-[^/]+/|00-hq/|\.github/workflows/[^/]+\.ya?ml$|[^/]+\.md$)'
             { [ "${n:-0}" -ge 3000 ] || grep -qE "$shared" <<< "$files" || grep -vqE "$products" <<< "$files"; } && all=1
           fi
           want() { k=$1; shift; hit=false

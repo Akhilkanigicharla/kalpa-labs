@@ -2733,7 +2733,7 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-24T23:20:36Z",
+  "updated": "2026-12-24T23:50:39Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
@@ -2755,7 +2755,7 @@
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-24T23:21:21Z",
+  "updated": "2026-12-24T23:51:24Z",
   "kind": "review",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "gate",

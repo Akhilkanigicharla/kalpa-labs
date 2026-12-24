@@ -23,6 +23,7 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../tap.css">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../kui/kalpa-ui.css">
 <script src="../tap.js" defer></script>
 </head>
 <body>
@@ -39,7 +40,7 @@
 </header>
 <main id="main">
   <div class="wrap narrow">
-    <div class="page-head"><p class="label">Status</p><h1>PinVeil status</h1><p class="lead">Live from the API's own health check, every minute while this page is open.</p></div>
+    <div class="page-head"><h1>PinVeil status</h1><p class="lead">Live from the API's own health check, every minute while this page is open.</p></div>
     <div class="status-big unknown" id="statusBig" role="status" aria-live="polite"><span class="led wait" id="statusLed" aria-hidden="true"></span>
       <div><h2 id="statusTitle">Checking…</h2><p id="statusText" class="muted">Asking the API how it is.</p></div></div>
     <ul class="checks" id="checks"><li><span>API at /pinveil/api/v1</span><span class="skel skel-pill"></span></li><li><span>Data store</span><span class="skel skel-pill"></span></li><li><span>Server key (PINVEIL_SECRET)</span><span class="skel skel-pill"></span></li></ul>

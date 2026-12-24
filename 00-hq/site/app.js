@@ -64,7 +64,7 @@ s2h:'BotBhai జవాబు',s2p:'మీ సెలూన్ వివరాల 
 pr_h:'సులభమైన ధరలు',pr_p:'ప్రతి ప్లాన్ 14 రోజుల ఉచిత పైలట్‌తో మొదలవుతుంది.',f_h:'స్టాండర్డ్ ప్లాన్',f_per:' / నెల',f1:'₹2,999 ఒక్కసారి సెటప్, మేమే చేస్తాం',f2:'మీ వెబ్‌సైట్ చాట్, టెలిగ్రామ్ కోసం చాట్ అసిస్టెంట్ (Meta మీ నంబర్‌ను ఆమోదించగానే WhatsAppలో కూడా)',f5:'బుకింగ్స్, రిమైండర్లు, యజమాని అలర్ట్స్, డాష్‌బోర్డ్',f3:'ఇంగ్లీష్, తెలుగు, హిందీ, టెంగ్లీష్, హింగ్లీష్‌లో జవాబులు',f4:'ఐచ్ఛిక సోషల్ టీమ్ యాడ్-ఆన్: ₹999 / నెల',f_cta:'పైలట్ అడగండి',f_small:'పైలట్ ముగిసి మీరు అవును అనే వరకు చెల్లింపు లేదు.',
 s_h:'నెలవారీ ప్లాన్‌కి ఇంకా సిద్ధంగా లేరా?',s_per:' ఒక్కసారి',sp_name:'స్టార్టర్ ప్యాక్',li_name:'లైట్ ప్లాన్',li_per:' / నెల',s_p:'WhatsApp చాట్ లింక్, మీ కౌంటర్ కోసం QR పోస్టర్, సిద్ధంగా ఉన్న త్వరిత జవాబులు, మీ Google Business ప్రొఫైల్ సరిదిద్దడం. నెలవారీ రుసుము లేదు.',s_lite:'₹1,999 సెటప్. మీ వెబ్‌సైట్ చాట్, టెలిగ్రామ్‌లో చాట్ అసిస్టెంట్ (Meta మీ నంబర్‌ను ఆమోదించగానే WhatsAppలో కూడా), బుకింగ్‌లు, రిమైండర్‌లు, యజమానికి అలర్ట్‌లు, డాష్‌బోర్డ్‌తో.',s_cta:'స్టార్టర్ లేదా లైట్ గురించి అడగండి',
 g_h:'మీకేం కావాలో చెప్పండి. అఖిల్ స్వయంగా జవాబిస్తారు.',g_p:'మీ నంబర్‌ను ఈ విషయంపై జవాబివ్వడానికి మాత్రమే వాడతాం. స్పామ్ లేదు, ఎవరితోనూ పంచుకోం.',
-l_interest:'నాకు ఆసక్తి ఉన్నది',o_salon:'నా బిజినెస్ కోసం BotBhai ఉచిత పైలట్',o_kits:'పరీక్ష / డబ్బు కిట్స్',o_other:'ఇంకేదైనా',l_name:'మీ పేరు',l_phone:'WhatsApp నంబర్',priv_form:'మీ వివరాలు ఎలా వాడతాము (గోప్యతా నోటీసు)',chat_priv:'చాట్ మెసేజ్‌లు జవాబు రాయడానికి మాత్రమే AI ప్రొవైడర్‌కు వెళ్తాయి; మేము వాటిని దాచుకోము.',priv_link:'గోప్యతా నోటీసు',l_consent:'నాకు 18 ఏళ్లు లేదా అంతకంటే ఎక్కువ. ఈ విషయం గురించి Kalpa Labs నన్ను WhatsAppలో సంప్రదించడానికి అంగీకరిస్తున్నాను. నా డేటాను ఎప్పుడైనా తొలగించమని అడగవచ్చు.',l_send:'పంపండి',
+l_interest:'నాకు ఆసక్తి ఉన్నది',o_salon:'నా బిజినెస్ కోసం BotBhai ఉచిత పైలట్',o_kits:'పరీక్ష / డబ్బు కిట్స్',o_other:'ఇంకేదైనా',l_name:'మీ పేరు',l_phone:'WhatsApp నంబర్',priv_form:'మీ వివరాలు ఎలా వాడతాము (గోప్యతా నోటీసు)',chat_priv:'చాట్ మెసేజ్‌లు జవాబు రాయడానికి మాత్రమే AI ప్రొవైడర్‌కు వెళ్తాయి; మేము వాటిని దాచుకోము.',priv_link:'గోప్యతా నోటీసు',l_consent:'నాకు 18 ఏళ్లు లేదా అంతకంటే ఎక్కువ. ఈ విషయం గురించి Kalpa Labs నన్ను WhatsAppలో సంప్రదించడానికి అంగీకరిస్తున్నాను. నా డేటాను ఎప్పుడైనా తొలగించమని అడగవచ్చు.',l_send:'WhatsAppలో జవాబు పొందండి',
 q_h:'సూటిగా జవాబులు',q1:'ఇది బాట్ అని కస్టమర్లకు తెలుస్తుందా?',a1:'అవును. చాట్ మొదట్లోనే ఇది ఆటోమేటెడ్ సహాయకుడు అని చెబుతుంది, అడిగినప్పుడల్లా మీ సిబ్బందికి అప్పగిస్తుంది.',q2:'తప్పు జవాబిస్తే?',a2:'మీరు ఇచ్చిన ధరలు, సమయాలే వాడుతుంది. ఖచ్చితంగా తెలియకపోతే లేదా కస్టమర్ కోపంగా ఉంటే, ఊహించకుండా మీకు అప్పగిస్తుంది.',q3:'కంప్యూటర్ లేదా కొత్త నంబర్ కావాలా?',a3:'కంప్యూటర్, కొత్త నంబర్ అవసరం లేదు. ఇప్పుడు మీ వెబ్‌సైట్ చాట్, టెలిగ్రామ్‌లో పనిచేస్తుంది; Meta మీ నంబర్‌ను ఆమోదించగానే WhatsAppలో కూడా. పైలట్‌లో అంతా మీతో కలిసి సెటప్ చేస్తాం.',q4:'నా కస్టమర్ల డేటా సురక్షితమా?',a4:'మీ సూచనల మేరకే పనిచేస్తాం, డేటా మేము మీ సెలూన్ కోసం నడిపే సురక్షిత డేటాబేస్‌లో, మీరు అడిగితే తొలగిస్తాం. అనుమతి ఇచ్చిన కస్టమర్లకే మెసేజ్‌లు.',q5:'మీరు కొత్తవారు. ఎందుకు నమ్మాలి?',a5:'న్యాయమైన ప్రశ్న. ప్రతి వ్యాపారం ఉచిత 14 రోజుల పైలట్‌తో మొదలవుతుంది, కాబట్టి ఏమైనా చెల్లించే ముందే ఫలితాలు చూస్తారు. ఎప్పుడైనా ఆపవచ్చు, అడిగితే మీ డేటా తొలగిస్తాం.',
 fo_h:'"మా ఇరుగుపొరుగు దుకాణాలకు ఉండాలనుకున్న టూల్స్ నేను తయారు చేస్తాను."',fo_p:'అఖిల్ కనిగిచర్ల, వ్యవస్థాపకుడు. Kalpa Labs పేరు కల్పవృక్షం నుంచి వచ్చింది: ఒక చెట్టు, ఎన్నో కొమ్మలు, ప్రతి కొమ్మ రోజువారీ వ్యాపారానికి ఒక సులభమైన సాధనం. హైదరాబాద్‌లో ఉన్నాం.',
 ft0:'ఒక చెట్టు, అనేక శాఖలు, అందరికీ పండ్లు',ft1:'హైదరాబాద్, తెలంగాణ · ఉద్యమ్ నమోదిత MSME (ప్రొప్రైటర్‌షిప్)',ft2:'స్పష్టమైన ధరలు. దాచిన ఛార్జీలు లేవు.',ft3:'ప్రశ్నలు లేదా సహాయం:',ft4:'గోప్యతా నోటీసు',ft5:'BotBhai యాడ్-ఆన్స్',mb1:'AIతో చాట్ చేయండి',f_stop:'నెలవారీ ప్లాన్. ఒక్క WhatsApp మెసేజ్‌తో ఎప్పుడైనా ఆపవచ్చు.',mb2:'ఉచిత సెలూన్ పైలట్'};
@@ -189,14 +189,14 @@ const form=document.querySelector('form.signup'), msg=document.getElementById('f
  const ad=new URLSearchParams(location.search).get('addon');
  if(Object.hasOwn(ADDON,ad||'')){document.getElementById('interest').value='salon';form.querySelector('input[name=notes]').value='Add-on: '+ADDON[ad];}}
 const fBtn=form.querySelector('button[type=submit]'), DRAFT='kalpa_pilot_draft';
-const FM={en:{name:'Please write your name.',phone:'Please enter a 10-digit Indian mobile number, like 98765 43210.',consent:'Please tick the box so we may reply on WhatsApp.',
-  sending:'Sending…',send:'Send',ok:'Thank you! Akhil will reply on WhatsApp soon.',offline:'You are offline. Your details are saved here; tap Send when you are back online.',
+const FM={en:{name:'Please write your name.',phone:'Please enter a 10-digit Indian mobile number, or + and your country code for a number outside India.',consent:'Please tick the box so we may reply on WhatsApp.',
+  sending:'Sending…',send:'Get a reply on WhatsApp',ok:'Thank you, {name}! We have your request. Akhil will reply to you on WhatsApp.',again:'Please tap the button once more to send.',offline:'You are offline. Your details are saved here; tap the button when you are back online.',
   fail:'That did not send. Your details are safe on this page.',retry:'Try again'},
- te:{name:'దయచేసి మీ పేరు రాయండి.',phone:'దయచేసి 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి, ఉదా. 98765 43210.',consent:'WhatsAppలో జవాబు ఇవ్వడానికి బాక్స్ టిక్ చేయండి.',
-  sending:'పంపుతున్నాం…',send:'పంపండి',ok:'ధన్యవాదాలు! అఖిల్ త్వరలో WhatsAppలో జవాబిస్తారు.',offline:'మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. మీ వివరాలు ఇక్కడే ఉన్నాయి; నెట్ వచ్చాక పంపండి నొక్కండి.',
+ te:{name:'దయచేసి మీ పేరు రాయండి.',phone:'దయచేసి 10 అంకెల మొబైల్ నంబర్ ఇవ్వండి. భారతదేశం బయట నంబర్ అయితే + మరియు దేశ కోడ్‌తో ఇవ్వండి.',consent:'WhatsAppలో జవాబు ఇవ్వడానికి బాక్స్ టిక్ చేయండి.',
+  sending:'పంపుతున్నాం…',send:'WhatsAppలో జవాబు పొందండి',ok:'ధన్యవాదాలు, {name}! మీ అభ్యర్థన మాకు అందింది. అఖిల్ WhatsAppలో మీకు జవాబిస్తారు.',again:'పంపడానికి దయచేసి బటన్‌ను మరోసారి నొక్కండి.',offline:'మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. మీ వివరాలు ఇక్కడే ఉన్నాయి; నెట్ వచ్చాక బటన్ నొక్కండి.',
   fail:'పంపడం కాలేదు. మీ వివరాలు ఈ పేజీలోనే భద్రంగా ఉన్నాయి.',retry:'మళ్లీ ప్రయత్నించండి'}};
 const T=k=>(FM[lang]||FM.en)[k];
-function mobile(v){let d=String(v||'').replace(/\D/g,'');if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?d:'';}
+function mobile(v){const s=String(v||'').trim();let d=s.replace(/\D/g,'');if(/^(\+|00)/.test(s)){d=d.replace(/^00/,'');if(!d.startsWith('91'))return /^[1-9]\d{7,14}$/.test(d)?'+'+d:'';} /* outside India: + and country code (E.164) */ if(d.length===12&&d.startsWith('91'))d=d.slice(2);if(d.length===11&&d.startsWith('0'))d=d.slice(1);return /^[6-9]\d{9}$/.test(d)?d:'';}
 function fieldErr(el,id,bad,key){const e=document.getElementById(id);e.hidden=!bad;e.textContent=bad?T(key):'';if(el)el.setAttribute('aria-invalid',String(bad));return bad;}
 const checks={name:()=>fieldErr(form.name,'name-err',form.name.value.trim().length<2,'name'),
  phone:()=>fieldErr(form.phone,'phone-err',!mobile(form.phone.value),'phone'),
@@ -212,7 +212,7 @@ async function sendForm(){
  if(fBtn.disabled) return;
  const bad=['name','phone','consent'].filter(k=>checks[k]());
  if(bad.length){form[bad[0]].focus();return;}
- const fd=new FormData(form); if(fd.get('company')) return;
+ const trap=form.elements['leave-empty']; if(trap.value){trap.value='';say(T('again'),false);return;} /* an autofill tool can fill the hidden bot trap: ask once more, never drop a real person in silence (FORM-CHECKS 5) */ const fd=new FormData(form), who=form.name.value.trim().split(/\s+/)[0].slice(0,30);
  retry.hidden=true; saveDraft();
  if(navigator.onLine===false){say(T('offline'),false);return;}
  fBtn.disabled=true; fBtn.textContent=T('sending'); msg.textContent='';
@@ -220,7 +220,7 @@ async function sendForm(){
  const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),15000); // UX 20 (17 Dec 2026 audit): a stalled phone network shows Try again after 15 s
  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(fd).toString(),signal:ctl.signal});ok=r.ok;}catch(e){} finally{clearTimeout(to);}
  fBtn.disabled=false; fBtn.textContent=T('send');
- if(ok){say(T('ok'),true);clearTimeout(draftT);form.reset();try{localStorage.removeItem(DRAFT);}catch(e){}} /* a pending autosave must not bring the draft back */
+ if(ok){say(T('ok').replace('{name}',()=>who),true);clearTimeout(draftT);form.reset();try{localStorage.removeItem(DRAFT);}catch(e){}} /* a pending autosave must not bring the draft back */
  else{say(T('fail'),false);retry.textContent=T('retry');retry.hidden=false;retry.focus();}
 }
 form.addEventListener('submit',e=>{e.preventDefault();sendForm();});
@@ -527,7 +527,7 @@ requestAnimationFrame(function windLayer(){
  function size(){W=innerWidth;H=innerHeight;dpr=Math.min(W<700?1.5:2,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0);ZSTALE=true;} /* perf: 1.5x pixels on phones (leaves look the same, a third less to paint) */
  size(); addEventListener('resize',size);
  let COLS=[]; function cols(){const cs=getComputedStyle(document.documentElement);COLS=['--tl1','--tl2','--tl3','--tl4','--tl5','--gold'].map(v=>cs.getPropertyValue(v).trim()||'#5E9E4C');}
- cols(); matchMedia('(prefers-color-scheme: dark)').addEventListener('change',cols);
+ cols(); matchMedia('(prefers-color-scheme: dark) and (max-width: 0px)').addEventListener('change',cols);
  const small=W<700, KEEP=0; /* pro pass 18 Dec 2026: no leaves drifting on their own; they only answer a touch */ const L=[]; /* perf: fewer leaves stay in the air (was 12 on phones, 22 on desktop) */
  function leaf(x,y,vx,vy,keep){L.push({x,y,vx,vy,r:Math.random()*6.28,vr:(Math.random()-.5)*4,f:Math.random()*6.28,fs:2+Math.random()*4,s:(small?.8:1)*(7+Math.random()*7),c:COLS[(Math.random()*(Math.random()<.12?6:5))|0],keep,ph:Math.random()*6.28});}
  // the opening gust: leaves sweep in from the left and the top

@@ -6,13 +6,14 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#1D3A25">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#17301F">
+<meta name="theme-color" media="(prefers-color-scheme: dark) and (max-width: 0px)" content="#17301F">
 <meta name="color-scheme" content="light dark">
 <title>Tab Lifeboat vs OneTab, Session Buddy and others</title>
 <link rel="icon" href="icon/128.png">
 <link rel="stylesheet" href="vendor/tokens.css">
 <link rel="stylesheet" href="vendor/tap.css">
 <link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="vendor/kui/kalpa-ui.css">
 <script src="vendor/tap.js" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Does Tab Lifeboat save my tabs on its own?","acceptedAnswer":{"@type":"Answer","text":"Yes. It saves every open window, tab and tab group every 5 minutes, and saves a window when you close it. Everything stays on your computer and no account is needed."}},
@@ -31,16 +32,16 @@
     <caption id="cmp-cap">Feature comparison, read on 22 December 2026. Numbers in brackets point to the sources below.</caption>
     <thead><tr><th scope="col">Feature</th><th scope="col">Tab Lifeboat</th><th scope="col">OneTab</th><th scope="col">Session Buddy</th><th scope="col">Tab Session Manager</th></tr></thead>
     <tbody>
-      <tr><th scope="row">Automatic saving</th><td>Yes, every 5 minutes</td><td>No, you click the icon to save [1, 2]</td><td>Logs your sessions over time [2]</td><td>Yes, at regular intervals [5]</td></tr>
-      <tr><th scope="row">Saves a window when it closes</th><td>Yes</td><td>Not stated</td><td>Not stated</td><td>Yes [5]</td></tr>
-      <tr><th scope="row">Restores tab group names and colours</th><td>Yes, with collapsed state, window by window</td><td>Not stated for Chrome; a review lists Firefox tab groups [2]</td><td>Not stated on its site [4]; a review says not yet [2]</td><td>Supports tab groups [5]; names and colours not stated</td></tr>
-      <tr><th scope="row">Share a tab group as a link</th><td>Yes, by WhatsApp, Telegram, email or QR code; your friend needs no account</td><td>"Share as a web page", which uploads your list [1]</td><td>Copy tabs as links, Markdown, CSV or JSON [4]</td><td>Not stated</td></tr>
-      <tr><th scope="row">Scheduled tab groups</th><td>Yes, reopen a group at set times (1 schedule free, more in Pro)</td><td>Not stated</td><td>Not stated</td><td>Not stated</td></tr>
-      <tr><th scope="row">Focus timer</th><td>Yes, in Pro: when time is up the group is saved, then closed</td><td>Not stated</td><td>Not stated</td><td>Not stated</td></tr>
-      <tr><th scope="row">Import from the others</th><td>OneTab, Session Buddy, Toby and Arc</td><td>Imports lists of tabs [1]; other extensions not stated</td><td>Imports text, links, JSON, CSV, Markdown and HTML [4]</td><td>Imports Session Buddy [5]</td></tr>
-      <tr><th scope="row">Where tabs are stored</th><td>On your computer</td><td>In your browser's database [3]; paid cloud backup and sync [3]</td><td>On your device, never on a server [4]</td><td>Offers cloud sync [5]; a review says Google Drive [2]</td></tr>
-      <tr><th scope="row">Account needed</th><td>No</td><td>No signup [1]</td><td>No login [4]</td><td>Not stated</td></tr>
-      <tr><th scope="row">Price of the core features</th><td>Free: saving and restoring, no tab limit</td><td>Free; Backup &amp; Sync $39.99 a year [2]</td><td>Free, no paid tier [2]</td><td>Free; asks for optional contributions [5]</td></tr>
+      <tr><th scope="row">Automatic saving</th><td data-label="Tab Lifeboat">Yes, every 5 minutes</td><td data-label="OneTab">No, you click the icon to save [1, 2]</td><td data-label="Session Buddy">Logs your sessions over time [2]</td><td data-label="Tab Session Manager">Yes, at regular intervals [5]</td></tr>
+      <tr><th scope="row">Saves a window when it closes</th><td data-label="Tab Lifeboat">Yes</td><td data-label="OneTab">Not stated</td><td data-label="Session Buddy">Not stated</td><td data-label="Tab Session Manager">Yes [5]</td></tr>
+      <tr><th scope="row">Restores tab group names and colours</th><td data-label="Tab Lifeboat">Yes, with collapsed state, window by window</td><td data-label="OneTab">Not stated for Chrome; a review lists Firefox tab groups [2]</td><td data-label="Session Buddy">Not stated on its site [4]; a review says not yet [2]</td><td data-label="Tab Session Manager">Supports tab groups [5]; names and colours not stated</td></tr>
+      <tr><th scope="row">Share a tab group as a link</th><td data-label="Tab Lifeboat">Yes, by WhatsApp, Telegram, email or QR code; your friend needs no account</td><td data-label="OneTab">"Share as a web page", which uploads your list [1]</td><td data-label="Session Buddy">Copy tabs as links, Markdown, CSV or JSON [4]</td><td data-label="Tab Session Manager">Not stated</td></tr>
+      <tr><th scope="row">Scheduled tab groups</th><td data-label="Tab Lifeboat">Yes, reopen a group at set times (1 schedule free, more in Pro)</td><td data-label="OneTab">Not stated</td><td data-label="Session Buddy">Not stated</td><td data-label="Tab Session Manager">Not stated</td></tr>
+      <tr><th scope="row">Focus timer</th><td data-label="Tab Lifeboat">Yes, in Pro: when time is up the group is saved, then closed</td><td data-label="OneTab">Not stated</td><td data-label="Session Buddy">Not stated</td><td data-label="Tab Session Manager">Not stated</td></tr>
+      <tr><th scope="row">Import from the others</th><td data-label="Tab Lifeboat">OneTab, Session Buddy, Toby and Arc</td><td data-label="OneTab">Imports lists of tabs [1]; other extensions not stated</td><td data-label="Session Buddy">Imports text, links, JSON, CSV, Markdown and HTML [4]</td><td data-label="Tab Session Manager">Imports Session Buddy [5]</td></tr>
+      <tr><th scope="row">Where tabs are stored</th><td data-label="Tab Lifeboat">On your computer</td><td data-label="OneTab">In your browser's database [3]; paid cloud backup and sync [3]</td><td data-label="Session Buddy">On your device, never on a server [4]</td><td data-label="Tab Session Manager">Offers cloud sync [5]; a review says Google Drive [2]</td></tr>
+      <tr><th scope="row">Account needed</th><td data-label="Tab Lifeboat">No</td><td data-label="OneTab">No signup [1]</td><td data-label="Session Buddy">No login [4]</td><td data-label="Tab Session Manager">Not stated</td></tr>
+      <tr><th scope="row">Price of the core features</th><td data-label="Tab Lifeboat">Free: saving and restoring, no tab limit</td><td data-label="OneTab">Free; Backup &amp; Sync $39.99 a year [2]</td><td data-label="Session Buddy">Free, no paid tier [2]</td><td data-label="Tab Session Manager">Free; asks for optional contributions [5]</td></tr>
     </tbody>
   </table>
   </div>
@@ -48,13 +49,13 @@
 
   <h2>Sources</h2>
   <ol class="sources">
-    <li>OneTab home page, read 22 Dec 2026: <a href="https://www.one-tab.com/" target="_blank" rel="noopener">https://www.one-tab.com/</a></li>
-    <li>SupaSidebar, "OneTab alternatives" (a 2026 review by another tab tool's maker), read 22 Dec 2026: <a href="https://supasidebar.com/blog/onetab-alternatives-manage-open-tabs" target="_blank" rel="noopener">https://supasidebar.com/blog/onetab-alternatives-manage-open-tabs</a></li>
-    <li>OneTab troubleshooting page, read 22 Dec 2026: <a href="https://www.one-tab.com/troubleshooting" target="_blank" rel="noopener">https://www.one-tab.com/troubleshooting</a></li>
-    <li>Session Buddy home page, read 22 Dec 2026: <a href="https://sessionbuddy.com/" target="_blank" rel="noopener">https://sessionbuddy.com/</a></li>
-    <li>Tab Session Manager on Firefox Add-ons, read 22 Dec 2026: <a href="https://addons.mozilla.org/firefox/addon/tab-session-manager/" target="_blank" rel="noopener">https://addons.mozilla.org/firefox/addon/tab-session-manager/</a></li>
-    <li>OneTab on the Chrome Web Store, read 22 Dec 2026: <a href="https://chromewebstore.google.com/detail/onetab/chphlpgkkbolifaimnlloiipkdnihall" target="_blank" rel="noopener">https://chromewebstore.google.com/detail/onetab/chphlpgkkbolifaimnlloiipkdnihall</a></li>
-    <li>Session Buddy v3 to v4 converter, read 22 Dec 2026: <a href="https://sessionbuddy.com/v4-migration/" target="_blank" rel="noopener">https://sessionbuddy.com/v4-migration/</a></li>
+    <li>OneTab home page, read 22 Dec 2026: <a href="https://www.one-tab.com/" target="_blank" rel="noopener">one-tab.com</a></li>
+    <li>SupaSidebar, "OneTab alternatives" (a 2026 review by another tab tool's maker), read 22 Dec 2026: <a href="https://supasidebar.com/blog/onetab-alternatives-manage-open-tabs" target="_blank" rel="noopener">supasidebar.com</a></li>
+    <li>OneTab troubleshooting page, read 22 Dec 2026: <a href="https://www.one-tab.com/troubleshooting" target="_blank" rel="noopener">one-tab.com</a></li>
+    <li>Session Buddy home page, read 22 Dec 2026: <a href="https://sessionbuddy.com/" target="_blank" rel="noopener">sessionbuddy.com</a></li>
+    <li>Tab Session Manager on Firefox Add-ons, read 22 Dec 2026: <a href="https://addons.mozilla.org/firefox/addon/tab-session-manager/" target="_blank" rel="noopener">addons.mozilla.org</a></li>
+    <li>OneTab on the Chrome Web Store, read 22 Dec 2026: <a href="https://chromewebstore.google.com/detail/onetab/chphlpgkkbolifaimnlloiipkdnihall" target="_blank" rel="noopener">chromewebstore.google.com</a></li>
+    <li>Session Buddy v3 to v4 converter, read 22 Dec 2026: <a href="https://sessionbuddy.com/v4-migration/" target="_blank" rel="noopener">sessionbuddy.com</a></li>
   </ol>
 
   <h2>Which should you pick?</h2>

@@ -113,6 +113,11 @@ class CreamPages(unittest.TestCase):
     def test_404_and_privacy_match_the_cream_home(self):  # polish 10 design system
         for name in ("404.html", "privacy.html"):
             page = (SITE / name).read_text(encoding="utf-8")
+            if name == "404.html":  # its styles live in /404.css (23 Dec 2026), so the /pinveil/* CSP can't strip them
+                self.assertIn('<link rel="stylesheet" href="/404.css">', page)
+                self.assertNotIn("<style", page)
+                self.assertNotIn("style=", page)
+                page += (SITE / "404.css").read_text(encoding="utf-8")
             self.assertRegex(page, r'<html lang="en" data-theme="light">', name)
             self.assertIn('<meta name="color-scheme" content="light">', page, name)
             self.assertIn('<meta name="theme-color" content="#FCFAF4">', page, name)

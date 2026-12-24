@@ -570,5 +570,63 @@
   "reviewed": "2026-12-22T22:00:16Z",
   "review_note": "free editor accepted (qwen/qwen3.8-27b): The draft correctly identifies the unverified entries based on the provided data, strictly adheres to the rule against guessing numbers by marking them as UNVERIFIED, and presents the information in the requested table format.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b2-20261223-2",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Sutra",
+  "playbook": "marketing-growth-hacker",
+  "title": "SEO page draft for Kalpa Photo Studio – one checked‑photo rule",
+  "details": "Create a short SEO‑focused page section (≈150 words) that explains a single “checked‑photo rule” for users (e.g., “All uploaded photos must be under 5 MB, in JPEG or PNG format, and have a minimum resolution of 1080 × 720 px”). Include the rule, why it matters for quality, and a bullet‑point benefit. Ensure the copy contains the target keyword “Kalpa Photo Studio photo upload guidelines”. Check against the product specs in the referenced files for consistency. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "review",
+  "read": [
+   "02-jobcard/README.md",
+   "02-jobcard/PLAN.md",
+   "08-microapps/README.md"
+  ],
+  "created": "2026-12-23T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-23T04:50:48Z",
+  "kind": "copy",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/CEO-b2-20261223-2.md"
+ },
+ {
+  "id": "CEO-b2-20261224-1",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Sutra",
+  "playbook": "marketing-growth-hacker",
+  "title": "Why no sale yet: Photo Studio app (₹99 / $4.99)",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "todo",
+  "read": [
+   "02-jobcard/README.md",
+   "00-hq/MONEY-LOOP.md"
+  ],
+  "created": "2026-12-24T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-24T09:43:51Z",
+  "kind": "review",
+  "model": "gemini-3.6-flash",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "sale claim: \"buy now\" next to a price, but nothing is on sale yet (company-facts.md): write 'opens soon'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- sale claim: \"buy now\" next to a price, but nothing is on sale yet (company-facts.md): write 'opens soon'",
+  "draft_prev": "Here is the review and breakdown of why a visitor cannot buy the Kalpa Photo Studio app today, based strictly on the repository files and locked company facts.\n\n---\n\n### Audit Findings: 5 Reasons No Sale Occurs\n\n1. **Payment gateway and policy pages are not live**\n   * **Words to change:** Any live checkout callouts such as \"Buy now\", \"Order now\", or \"$4.99\".\n   * **Why:** `COMPANY FACTS` states that no payment key is switched on yet, and the Terms, Refund, and Shipping pages are not live. A visitor clicking a buy option cannot pay.\n   * **Fix:** Change buy buttons to \"Opens soon\" and offer an early access list signup.\n\n2. **Price mismatch in offer text**\n   * **Words to change:** \"$4.99\" (UNVERIFIED pricing tier).\n   * **Why:** `COMPANY FACTS` lists the decided price for Kalpa Photo Studio as ₹99 for a 30-day unlock. The $4.99 price point is unverified in official company records.\n   * **Fix:** Update offer copy to reflect the decided price of ₹99 (30-day unlock) alongside the \"opens soon\" status.\n\n3. **App is currently a private prototype**\n   * **Words to change:** Claims stating the app is ready for instant web or app store download.\n   * **Why:** `02-jobcard/README.md` states that Kalpa Photo Studio is a private prototype and not publicly live.\n   * **Fix:** Frame product copy around upcoming access: \"Passport and visa photos on your phone without uploading. Opens soon.\"\n\n4. **Site traffic analytics are not installed**\n   * **Words to change:** Assumed visitor conversion metrics or funnel drop-off estimates.\n   * **Why:** `00-hq/MONEY-LOOP.md` confirms no free analytics tool is live on the site, so actual visitor count and drop-off rates cannot be seen yet.\n   * **Fix:** Add basic open-source conversion tracking (UNVERIFIED until implemented) to log early list signups once public pages go live.\n\n5. **Refund policy terms are draft-only**\n   * **Words to change:** Missing or incomplete refund guarantee language on early offer previews.\n   * **Why:** `COMPANY FACTS` establishes a 7-day full refund policy if the product fails to work as described, but policy pages remain unpublished drafts.\n   * **Fix:** Explicitly state: \"Full refund within 7 days of payment if it does not work as described\" next to the early list registration.\n\n---\n\n### Quality and Compliance Score\n* **Accuracy:** 5/5 (Grounded in `COMPANY FACTS` and `02-jobcard/README.md`).\n* **Usefulness:** 5/5 (Directly points out blocked payment state and exact copy fixes).\n* **Completeness:** 5/5 (Addresses pricing, deployment status, and analytics limits).\n* **Rules 1–5 Compliance:** 5/5 (No live sales links, max 5 items, unverified items tagged UNVERIFIED, free tools only, plain language).",
+  "best_rank": -1,
+  "last_error": "no model answered",
+  "judge_misses": 0
  }
 ]

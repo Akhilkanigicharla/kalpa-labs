@@ -15,6 +15,7 @@
 <link rel="stylesheet" href="../tokens.css">
 <link rel="stylesheet" href="../tap.css">
 <link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../kui/kalpa-ui.css">
 <script src="../tap.js" defer></script>
 </head>
 <body class="dash">
@@ -42,6 +43,7 @@
   <div id="auth" class="auth hidden">
     <h2 class="auth-title">Sign in to PinVeil</h2>
     <p class="lead">Keys, allowed websites, webhooks and usage for your PinVeil projects.</p>
+    <ul class="auth-points"><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Make a project and get its test and live keys</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Choose which websites may show your keypad</span></li><li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>See usage, webhooks and the events log</span></li></ul>
     <div class="note warn hidden" id="noPasskey" role="alert"><p><strong>This browser can't use passkeys.</strong> Open the dashboard in an up-to-date Chrome, Safari, Edge or Firefox, on https. Nothing else is needed: no password, no email.</p></div>
     <div class="card">
       <h2>Sign in</h2>
@@ -57,14 +59,14 @@
         <p class="hint" id="bizHint">Shown to your customers on their phone in Phone Veil, so they know whose keypad it is.</p>
         <p class="err" id="bizErr" role="alert"></p>
       </div>
-      <button type="submit" class="btn" id="signupBtn">Create account with a passkey</button>
+      <button type="submit" class="btn quiet" id="signupBtn">Create account with a passkey</button>
       <p class="fine">We keep your business name and your passkey's public key, nothing else. No email, no password, no card. <a href="../privacy">Privacy</a> · <a href="https://kalpalabs.dpdns.org/terms">Terms</a></p>
     </form>
     <p class="msg" id="authMsg" role="status" aria-live="polite"></p>
   </div>
 
   <div id="app" class="app-shell hidden">
-    <nav class="sidenav" aria-label="Dashboard"><ul><li><a href="#overview" data-nav="overview"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg>Overview</a></li><li><a href="#keys" data-nav="keys"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>Keys</a></li><li><a href="#settings" data-nav="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a></li><li><a href="#events" data-nav="events"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Events</a></li></ul></nav>
+    <nav class="sidenav" aria-label="Dashboard"><ul><li><a href="#overview" data-nav="overview" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 13h6V4H4zM14 20h6v-9h-6zM4 20h6v-4H4zM14 4v4h6V4z"/></svg>Overview</a></li><li><a href="#keys" data-nav="keys"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l3 3M15 8l2 2"/></svg>Keys</a></li><li><a href="#settings" data-nav="settings"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Settings</a></li><li><a href="#events" data-nav="events"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Events</a></li></ul></nav>
     <div class="views">
       <section id="empty" class="empty hidden" aria-labelledby="emptyH">
         <h2 id="emptyH">Create your first project</h2>
@@ -76,7 +78,7 @@
       </section>
 
       <section id="v-overview" hidden aria-labelledby="ovH">
-        <div class="view-head"><div><p class="label">Overview</p><h2 id="ovH"><span id="ovName"></span></h2></div><a class="btn small quiet" href="../docs/">Quickstart</a></div>
+        <div class="view-head"><div><h2 id="ovH"><span id="ovName"></span></h2></div><a class="btn small quiet" href="../docs/">Quickstart</a></div>
         <div class="grid2">
           <div class="stack">
             <div class="card"><h3>PIN entries per month</h3><div class="chart" id="usageChart"></div>
@@ -84,7 +86,7 @@
             <div class="card"><h3>Getting set up</h3><ol class="checklist-steps" id="checklist"></ol></div>
           </div>
           <div class="stack">
-            <div class="card plan-card"><p class="label">Your plan</p><h3 id="planName">Free</h3>
+            <div class="card plan-card"><h3 id="planName">Free</h3>
               <p class="mono" id="planUsed">…</p>
               <div class="meter" id="planMeterWrap" role="progressbar" aria-label="Share of this month's live PIN entries used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="planMeter"></span></div>
               <p class="muted small" id="planReset"></p>
@@ -96,12 +98,12 @@
       </section>
 
       <section id="v-keys" hidden aria-labelledby="keysH">
-        <div class="view-head"><div><p class="label">Keys</p><h2 id="keysH">API keys</h2></div></div>
+        <div class="view-head"><div><h2 id="keysH">API keys</h2></div></div>
         <div class="stack" id="keysBox"></div>
       </section>
 
       <section id="v-settings" hidden aria-labelledby="setH">
-        <div class="view-head"><div><p class="label">Settings</p><h2 id="setH">Project settings</h2></div></div>
+        <div class="view-head"><div><h2 id="setH">Project settings</h2></div></div>
         <div class="stack">
           <div class="card"><h3>Project name</h3>
             <div class="field"><label for="setName">Name</label><input id="setName" type="text" maxlength="60" aria-describedby="setNameErr setNameSaved" aria-invalid="false">
@@ -123,7 +125,7 @@
       </section>
 
       <section id="v-events" hidden aria-labelledby="evH">
-        <div class="view-head"><div><p class="label">Events</p><h2 id="evH">Events</h2></div>
+        <div class="view-head"><div><h2 id="evH">Events</h2></div>
           <div class="seg" id="evMode" role="group" aria-label="Key mode"><button type="button" data-mode="live" aria-pressed="true">Live</button><button type="button" data-mode="test" aria-pressed="false">Test</button></div></div>
         <div class="chips" id="evType" role="group" aria-label="Event type">
           <button type="button" data-type="all" aria-pressed="true">All</button><button type="button" data-type="pin.verified" aria-pressed="false">PIN right</button><button type="button" data-type="pin.failed" aria-pressed="false">PIN wrong</button><button type="button" data-type="pin.locked" aria-pressed="false">Locked</button><button type="button" data-type="pairing.rejected" aria-pressed="false">Pairing refused</button><button type="button" data-type="account.unlocked" aria-pressed="false">Unlocked</button>
@@ -161,7 +163,7 @@
   <dl class="dl"><dt><kbd>1</kbd> to <kbd>4</kbd></dt><dd>Overview, Keys, Settings, Events</dd><dt><kbd>Ctrl</kbd> + <kbd>K</kbd></dt><dd>Command menu (<kbd>Cmd</kbd> + <kbd>K</kbd> on a Mac)</dd><dt><kbd>?</kbd></dt><dd>This list</dd><dt><kbd>Esc</kbd></dt><dd>Close a window</dd></dl>
   <div class="row"><button type="button" class="btn" id="helpClose">Close</button></div></dialog>
 
-<footer class="foot app-foot"><div class="foot-in"><p>© 2026 Kalpa Labs · <a href="../privacy">Privacy</a> · <a href="https://kalpalabs.dpdns.org/terms">Terms</a> · <a href="https://kalpalabs.dpdns.org/cookies">Cookies</a> · <a href="../docs/">Docs</a> · <a href="../status/">Status</a> · <a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20support">Support</a></p></div></footer>
+<footer class="foot app-foot"><div class="foot-in"><p>© 2026 Kalpa Labs</p><p class="foot-links"><a href="../privacy">Privacy</a><a href="https://kalpalabs.dpdns.org/terms">Terms</a><a href="https://kalpalabs.dpdns.org/cookies">Cookies</a><a href="../docs/">Docs</a><a href="../status/">Status</a><a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20support">Support</a></p></div></footer>
 <script src="../src/site.js"></script>
 <script src="../src/api.js"></script>
 <script src="../src/dash.js"></script>

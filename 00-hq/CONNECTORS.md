@@ -32,3 +32,8 @@ Re-check this list when Akhil adds or reconnects a connector. Secrets are never 
 
 ## Fixes made from this check
 - `/favicon.ico` 404 → added `favicon.ico`, `favicon.svg` (the Kalpavruksha mark) and `apple-touch-icon.png` to `00-hq/site`, linked from `index.html` and `404.html`. Goes live with the next HQ site deploy.
+
+## Recheck 23 Dec 2026 (reel "5 Claude connectors worth installing")
+- Firecrawl, PostHog and Playwright (repo `.mcp.json` + CI) are already in use; free limits rechecked: Firecrawl 1,000 credits a month, PostHog 1M events a month with a free MCP server.
+- Razorpay (connected 11 Dec, read-only tools): 3 orders ever, all owner tests. `00-hq/tools/checkout_dropoff.mjs` turns Razorpay orders into a per-product "opened checkout / tried and failed / paid" count with no buyer data; it runs in ceo-autopilot once a Razorpay key is in GitHub secrets.
+- Not added: Perplexity (paid API only), Composio (holds every app's tokens; breached May 2026). Notes: `00-hq/research/reel-claude-connectors-5-2026-12-23.md`.

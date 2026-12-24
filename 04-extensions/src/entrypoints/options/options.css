@@ -51,7 +51,7 @@ input[type="search"], input[type="url"] { min-height: 44px; border-radius: var(-
 
 /* session editor */
 .field { display: block; margin-top: 12px; font-weight: 600; color: var(--fg); }
-input[type="text"], input[type="email"], select { min-height: 44px; border-radius: var(--r-btn); border: 1px solid var(--border-input); background: var(--panel); color: var(--fg); padding: 0 12px; font: 16px var(--f-body); flex: 1 1 180px; min-width: 0; max-width: 100%; }
+input[type="text"], input[type="email"], input[type="number"], input[type="time"], .lockbox input[type="password"], select { min-height: 44px; border-radius: var(--r-btn); border: 1px solid var(--border-input); background: var(--panel); color: var(--fg); padding: 0 12px; font: 16px var(--f-body); flex: 1 1 180px; min-width: 0; max-width: 100%; }
 #edit-tabs li { grid-template-columns: minmax(0, 1fr) auto auto; }
 #edit-tabs .meta span { overflow-wrap: anywhere; white-space: normal; }
 @media (max-width: 480px) { #edit-tabs li { grid-template-columns: 1fr auto auto; } }
@@ -98,3 +98,20 @@ section[id] { scroll-margin-top: 64px; }
 @media (prefers-reduced-motion: no-preference) { .ask-box[open] { animation: rise var(--dur-2) var(--ease-in); } }
 .row .danger { color: var(--bad); }
 #key-in { font: 500 13px var(--f-mono); font-variant-numeric: slashed-zero; letter-spacing: .02em; }   /* a pasted key is easy to check (0 vs O, l vs 1) */
+/* 23 Dec 2026, slop check (Impeccable nested-cards): no boxes inside the settings cards. Rows inside a card sit on a
+   hairline instead; the starter pack colour moves from a coloured side bar to a dot before the name. */
+.card li.empty, .card #sessions li, #sessions li { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; box-shadow: none; padding-left: 0; padding-right: 0; }
+.card .pack { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 12px 0; }
+.card .pack > b::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; background: var(--pack, var(--muted)); }
+.pack-orange { --pack: #fa903e; } .pack-blue { --pack: #1a73e8; } .pack-green { --pack: #188038; } .pack-red { --pack: #d93025; } .pack-purple { --pack: #a142f4; } .pack-cyan { --pack: #007b83; }
+.card .price { background: none; border: 0; border-top: 1px solid var(--rule); border-radius: 0; padding: 16px 0 0; }
+.card .price.best { background: none; box-shadow: none; border-top: 2px solid var(--accent); }
+
+/* v2.8 restore points and the locked backup file */
+.lockbox { display: flex; flex-direction: column; gap: 6px; max-width: 420px; margin-top: 8px; }
+.lockbox[hidden] { display: none; }
+#pt-limit, #pt-keep, #pt-daily { max-width: 180px; display: block; margin-top: 6px; }
+.pt-list { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; }
+.pt-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--panel); }
+.pt-list .pt-name { flex: 1 1 200px; overflow-wrap: anywhere; }
+.pt-list .pt-bad { color: var(--bad); font-weight: 600; }

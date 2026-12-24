@@ -1,107 +1,107 @@
 {
- "date": "2026-12-21",
- "ranked_on": "2026-12-22",
+ "date": "2026-12-23",
+ "ranked_on": "2026-12-24",
  "relevance": "char-3gram gate + multilingual-e5-small rank",
  "topics": [
   {
-   "topic": "Staff Selection Commission",
+   "topic": "Fundamental Rights in India",
    "wiki": "en.wikipedia",
-   "views": 6298,
+   "views": 8,
    "source": "syllabus watch",
-   "growth_z": 2.998,
+   "growth_z": 2.551,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.9293
+   "score": 0.8787
   },
   {
-   "topic": "National Payments Corporation of India",
+   "topic": "Reserve Bank of India",
    "wiki": "en.wikipedia",
-   "views": 33271,
-   "source": "top list",
-   "growth_z": 2.398,
-   "relevance": 0.89,
+   "views": 1177,
+   "source": "syllabus watch",
+   "growth_z": 1.468,
+   "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.8053
+   "score": 0.7343
+  },
+  {
+   "topic": "Staff Selection Commission",
+   "wiki": "en.wikipedia",
+   "views": 3656,
+   "source": "syllabus watch",
+   "growth_z": 1.453,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.7323
   },
   {
    "topic": "Supreme Court of India",
    "wiki": "en.wikipedia",
-   "views": 568,
+   "views": 600,
    "source": "syllabus watch",
-   "growth_z": 1.981,
+   "growth_z": 1.336,
    "relevance": 1.0,
    "pillar": "exam-prep",
-   "score": 0.7937
+   "score": 0.7167
   },
   {
-   "topic": "Union Public Service Commission",
+   "topic": "Clint Eastwood's speech at the 2012 Republican National Convention",
    "wiki": "en.wikipedia",
-   "views": 1375,
-   "source": "syllabus watch",
-   "growth_z": 1.696,
-   "relevance": 1.0,
+   "views": 29790,
+   "source": "top list",
+   "growth_z": 1.932,
+   "relevance": 0.795,
    "pillar": "exam-prep",
-   "score": 0.7557
+   "score": 0.7142
   },
   {
-   "topic": "International Convention on the Elimination of All Forms of Racial Discrimination",
+   "topic": "National Payments Corporation of India",
    "wiki": "en.wikipedia",
-   "views": 19040,
+   "views": 49764,
    "source": "top list",
-   "growth_z": 2.205,
-   "relevance": 0.815,
+   "growth_z": 1.066,
+   "relevance": 0.89,
    "pillar": "exam-prep",
-   "score": 0.7496
-  },
-  {
-   "topic": "Google",
-   "wiki": "en.wikipedia",
-   "views": 19199,
-   "source": "top list",
-   "growth_z": 2.208,
-   "relevance": 0.925,
-   "pillar": "tech-tools",
-   "score": 0.6644
-  },
-  {
-   "topic": "मनोवैज्ञानिक परीक्षण",
-   "wiki": "hi.wikipedia",
-   "views": 671,
-   "source": "top list",
-   "growth_z": 1.048,
-   "relevance": 0.907,
-   "pillar": "exam-prep",
-   "score": 0.6321
-  },
-  {
-   "topic": "आद्य-इतिहास",
-   "wiki": "hi.wikipedia",
-   "views": 164,
-   "source": "top list",
-   "growth_z": 0.562,
-   "relevance": 0.916,
-   "pillar": "exam-prep",
-   "score": 0.5709
+   "score": 0.6367
   },
   {
    "topic": "పవిత్ర గౌడ",
    "wiki": "te.wikipedia",
-   "views": 30,
+   "views": 192,
    "source": "top list",
-   "growth_z": -0.017,
+   "growth_z": 0.302,
    "relevance": 0.846,
    "pillar": "exam-prep",
-   "score": 0.4657
+   "score": 0.5173
   },
   {
-   "topic": "ఆంధ్రప్రదేశ్ శాసనసభ నియోజకవర్గాల జాబితా",
+   "topic": "ఆకలి రాజ్యం",
    "wiki": "te.wikipedia",
-   "views": 39,
+   "views": 50,
    "source": "top list",
-   "growth_z": -0.246,
-   "relevance": 0.87,
+   "growth_z": 0.081,
+   "relevance": 0.862,
    "pillar": "exam-prep",
-   "score": 0.4448
+   "score": 0.4942
+  },
+  {
+   "topic": "ధరణి పోర్టల్ తెలంగాణా రాష్ట్ర ప్రభుత్వం",
+   "wiki": "te.wikipedia",
+   "views": 31,
+   "source": "top list",
+   "growth_z": -0.054,
+   "relevance": 0.843,
+   "pillar": "exam-prep",
+   "score": 0.4686
+  },
+  {
+   "topic": "भूगोल",
+   "wiki": "hi.wikipedia",
+   "views": 196,
+   "source": "top list",
+   "growth_z": -0.793,
+   "relevance": 1.0,
+   "pillar": "exam-prep",
+   "score": 0.4329
   }
  ],
  "exams": [
@@ -109,40 +109,40 @@
    "exam": "GATE 2027 CS",
    "event": "City allotment notification",
    "date": "2027-01-04",
-   "days": 13,
-   "nearness": 0.648,
+   "days": 11,
+   "nearness": 0.693,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   },
   {
    "exam": "UPSC CSE 2027",
    "event": "Notification: CSE 2027",
    "date": "2027-01-13",
-   "days": 22,
-   "nearness": 0.48,
+   "days": 20,
+   "nearness": 0.513,
    "source": "https://www.upsc.gov.in/examinations/exam-calendar"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS1 forenoon, CS2 afternoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-06",
-   "days": 46,
-   "nearness": 0.216,
+   "days": 44,
+   "nearness": 0.231,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Exam day (CS3 forenoon; tentative CS schedule; your session is on the admit card)",
    "date": "2027-02-07",
-   "days": 47,
-   "nearness": 0.209,
+   "days": 45,
+   "nearness": 0.223,
    "source": "https://gate2027.iitm.ac.in/examination_schedule"
   },
   {
    "exam": "GATE 2027 CS",
    "event": "Result",
    "date": "2027-03-19",
-   "days": 87,
-   "nearness": 0.055,
+   "days": 85,
+   "nearness": 0.059,
    "source": "https://gate2027.iitm.ac.in/important_dates"
   }
  ],

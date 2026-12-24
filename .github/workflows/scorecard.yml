@@ -1,0 +1,78 @@
+name: Marketing scorecard
+# Daily scorecard to Akhil's private Telegram chat (23 Dec 2026, "Yes, start all 5", part 5): site visits, Tab Lifeboat
+# users, Telegram members, checkouts opened and sales in the last 24 h. Read-only; no model, no Claude. GitHub cron can
+# run late, so the card says which 24 h it covers.
+on:
+  schedule:
+    - cron: "0 16 * * *"   # 21:30 IST
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "Send the card to Telegram (false = print and save nothing)"
+        type: boolean
+        default: true
+  pull_request:
+    paths:
+      - "00-hq/marketing/scorecard/**"
+      - ".github/workflows/scorecard.yml"
+permissions:
+  contents: write
+concurrency:
+  group: scorecard
+  cancel-in-progress: false
+jobs:
+  card:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Tests
+        run: python3 00-hq/marketing/scorecard/test_scorecard.py
+      - name: Read real sales (read-only)
+        if: github.event_name != 'pull_request'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ vars.NETLIFY_SITE_ID }}
+        run: |
+          npm install --no-save --no-package-lock --no-audit --no-fund @netlify/blobs@11.1.12
+          node 00-hq/tools/sales_ledger.mjs > "$RUNNER_TEMP/sales.json" || echo '{"ok": false}' > "$RUNNER_TEMP/sales.json"
+      - name: Checkouts opened (read-only; skipped without a Razorpay key in GitHub secrets)
+        if: github.event_name != 'pull_request'
+        env:
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+        run: |
+          [ -n "$RAZORPAY_KEY_ID" ] || { echo "no Razorpay key in GitHub secrets; checkouts skipped"; exit 0; }
+          node 00-hq/tools/checkout_dropoff.mjs --days 1 > "$RUNNER_TEMP/dropoff.json" || rm -f "$RUNNER_TEMP/dropoff.json"
+      - name: Dry run (pull requests; reads nothing outside, sends nothing)
+        if: github.event_name == 'pull_request'
+        run: python3 00-hq/marketing/scorecard/scorecard.py --offline
+      - name: Build and send the scorecard
+        if: github.event_name != 'pull_request'
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+          SEND: ${{ github.event_name == 'schedule' || inputs.send }}
+          SCORECARD_DEBUG: ${{ github.event_name == 'workflow_dispatch' && !inputs.send && '1' || '' }}
+        run: |
+          args=(--sales "$RUNNER_TEMP/sales.json" --dropoff "$RUNNER_TEMP/dropoff.json")
+          if [ "$SEND" = "true" ]; then args+=(--send); fi
+          python3 00-hq/marketing/scorecard/scorecard.py "${args[@]}"
+      - name: Save today's numbers
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send)
+        run: |
+          git config user.name "Akhilkanigicharla"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          cp 00-hq/status/scorecard.json "$RUNNER_TEMP/scorecard.json"
+          for i in 1 2 3; do
+            git fetch -q origin main && git reset -q --hard origin/main
+            cp "$RUNNER_TEMP/scorecard.json" 00-hq/status/scorecard.json
+            git add 00-hq/status/scorecard.json
+            git diff --cached --quiet && { echo "nothing new to save"; exit 0; }
+            git commit -q -m "scorecard: $(TZ=Asia/Kolkata date +%F) [skip ci]"
+            git push -q origin HEAD:main && exit 0
+            sleep $((i * 15))
+          done; exit 1

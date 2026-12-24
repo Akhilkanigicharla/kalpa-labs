@@ -97,7 +97,7 @@ export async function createOrder(req, { env = process.env, fetchImpl = fetch, i
   const b = await readJson(req);
   const p = b && product(String(b.kit || ""));
   if (!p) return json(400, { error: "Unknown kit." });
-  if (b.website) return json(400, { error: "Please reload the page and try again." });   // honeypot: a hidden field people never see or fill (eng 122)
+  if (b.website) return json(400, { error: "That did not go through. Nothing was charged. Please press the button once more." });   // honeypot: a hidden field people never see or fill (eng 122)
   if (b.age !== "yes") return json(400, { error: "Please tick the box first (18+ or parent/guardian, and the terms)." });
   const email = cleanEmail(b.email);
   if (!email) return json(400, { error: "Please type the email where we should send your kit." });
@@ -160,7 +160,7 @@ const FONT_CSS = FONTS.map(([f, w, file, fmt]) => `@font-face{font-family:"${f}"
 const STYLE = `${FONT_CSS}
 :root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--soft:#E9E3D3;--accent:#2F6A3A;--accent-fg:#FFFFFF;--gold:#C38E12;--ok:#2C7A43;--warn:#A06400;--bad:#B13A2D;--leaf:#5E9E4C;--bark:#6B4226;
 --f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;--f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--r-s:8px;--r-m:12px;--r-l:18px}
-@media (prefers-color-scheme:dark){:root{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--bad:#F07A6B;--leaf:#8FCB8C;--bark:#C08A5E;color-scheme:dark}}
+@media (prefers-color-scheme:dark) and (max-width:0px){:root{--bg:#0F1912;--panel:#16231A;--fg:#ECE7D8;--muted:#A8B39B;--rule:#2A3A2D;--soft:#1D2C21;--accent:#8FCB8C;--accent-fg:#0F1912;--gold:#E8B64A;--ok:#6FD08F;--warn:#E8B64A;--bad:#F07A6B;--leaf:#8FCB8C;--bark:#C08A5E;color-scheme:dark}}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 var(--f-body);overflow-wrap:anywhere;-webkit-font-smoothing:antialiased}
 button,input{font:inherit;color:inherit}
@@ -226,11 +226,8 @@ const ic = (d) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusa
 const LOCK = ic("M7 10.5V8a5 5 0 0 1 10 0v2.5M5.5 10.5h13a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-13a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1z");
 const TICK = ic("M4.5 12.5l4.5 4.5L19.5 7");
 const BACK = ic("M15 5.5L8.5 12l6.5 6.5");
-const LOGO = '<svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
-  + '<path class="k4" d="M29 55c1-6 1-12 0-18-3-3-7-4-11-4 4-1 8 0 11 2 0-3-1-6-3-8 3 1 5 4 6 7 1-3 3-6 6-7-2 2-3 5-3 8 3-2 7-3 11-2-4 0-8 1-11 4-1 6-1 12 0 18z"/>'
-  + '<g class="k1"><circle cx="32" cy="18" r="11"/><circle cx="19" cy="25" r="9"/><circle cx="45" cy="25" r="9"/></g>'
-  + '<g class="k2"><circle cx="25" cy="15" r="7"/><circle cx="40" cy="15" r="7"/><circle cx="32" cy="27" r="7"/></g>'
-  + '<g class="k3"><circle cx="22" cy="21" r="2.6"/><circle cx="33" cy="12" r="2.6"/><circle cx="43" cy="22" r="2.6"/></g></svg>';
+// Kalpa Labs mark, the same as the home page header (UI pass 23 Dec 2026)
+const LOGO = '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // What the buyer gets, as 2-3 short ticks in the order summary (the same promises the shop pages make)
 const GETS = (kit) => kit === "bundle" ? ["Every exam kit in the shop, in one payment", "Planner, tracker and exam-date alerts for each exam"]
   : String(kit).startsWith("tax-") ? ["Old vs new regime, side by side", "HRA, SIP goal and home-loan tabs", "A Google Sheet you copy to your own Drive"]
@@ -282,7 +279,7 @@ ${on && k.mode === "test" ? `<p class="testmode" role="note">TEST MODE: Razorpay
 <p class="mute">One payment, no expiry. ${on ? "Your kit comes within 24 hours to the email you type below." : "Your kit comes by email within 24 hours of payment."}</p></section>
 <div class="card" id="buy">
 ${on ? `<div id="form"><div class="field"><label class="em" for="email">Email for your kit${t("email")}</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" maxlength="254" placeholder="you@example.com" aria-describedby="emhint"><p class="mute" id="emhint">Check it carefully: the kit goes only to this address.</p>${t("hint")}</div>
-<div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input type="text" id="hp" name="website" tabindex="-1" autocomplete="off"></div>
+<div class="hp" aria-hidden="true"><label for="hp">Leave this empty</label><input type="text" id="hp" name="leave-empty" tabindex="-1" autocomplete="off" data-1p-ignore data-lpignore="true" data-bwignore data-form-type="other"></div>
 <p class="links"><a href="/terms">Terms</a><a href="/refunds">Refund and cancellation policy</a><a href="/shipping">Delivery policy</a><a href="/privacy">Privacy notice</a></p>
 <label class="chk"><span class="kl-m-box"><input type="checkbox" id="age"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> <span>I am 18 or older, or I am the parent or guardian buying for a student under 18, and I agree to the Terms, Refund and cancellation policy and Delivery policy above.${t("age")}</span></label></div>
 <button id="pay" type="button" disabled>Pay ${rupees} with Razorpay</button>
@@ -333,7 +330,7 @@ if(another)another.addEventListener("click",function(){try{LS&&LS.removeItem(KEY
 pay.addEventListener("click",function(){if(busy)return;if(pending){busy=true;pay.disabled=true;check(pending);return}if(!age.checked||!okEmail())return;if(!navigator.onLine){say("You seem to be offline. Connect to the internet and try again.","bad");return}
 if(typeof Razorpay!=="function"){say("The payment window did not load. Check your internet and reload this page.","bad");return}
 busy=true;pay.disabled=true;wait();
-post("/kits/api/order",{kit:kit,age:"yes",email:em.value.trim(),website:hp&&hp.value||undefined}).then(function(o){if(o.error||!o.order_id){say(o.error||"Could not start the payment. Nothing was charged.","bad");fin();return}
+post("/kits/api/order",{kit:kit,age:"yes",email:em.value.trim(),website:hp&&hp.value||undefined}).then(function(o){if(hp)hp.value="";if(o.error||!o.order_id){say(o.error||"Could not start the payment. Nothing was charged.","bad");fin();return}
 var rz=new Razorpay({key:o.key,amount:o.amount,currency:o.currency,name:o.name,description:o.description,order_id:o.order_id,notes:{kit:kit},prefill:{email:o.email||em.value.trim()},theme:{color:"#2F6A3A"},
 modal:{ondismiss:function(){if(busy&&!pending){say("Payment window closed before paying. Nothing was charged. You can try again.","");fin()}}},
 handler:handler});

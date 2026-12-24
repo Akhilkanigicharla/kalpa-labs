@@ -94,7 +94,13 @@ try {
     const before = ctx.pages().length; await pv.click("#open");
     for (let i = 0; i < 40 && ctx.pages().length < before + 4; i++) await pv.waitForTimeout(150);
     check(ctx.pages().length >= before + 4, `Open all opened the 4 tabs (${ctx.pages().length - before} new)`);
-    const groups = await sw.evaluate(() => chrome.tabGroups.query({}).then((g) => g.map((x) => `${x.title}:${x.color}`).sort()));
+    // the groups get their names a moment after the tabs open, so wait for them (up to 6 s) rather than read once
+    let groups = [];
+    for (let i = 0; i < 40; i++) {
+      groups = await sw.evaluate(() => chrome.tabGroups.query({}).then((g) => g.map((x) => `${x.title}:${x.color}`).sort()));
+      if (groups.includes("Flights:blue") && groups.includes("Things to do:orange")) break;
+      await pv.waitForTimeout(150);
+    }
     check(groups.includes("Flights:blue") && groups.includes("Things to do:orange"), `groups kept their names and colours: ${groups.join(", ")}`);
   }
 } finally { await ctx.close(); }

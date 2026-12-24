@@ -1,5 +1,5 @@
 {
- "date": "2026-12-22",
+ "date": "2026-12-24",
  "money": {
   "today": {},
   "d7": {},
@@ -10,7 +10,7 @@
   "by_world30": {},
   "unknown_amount": 0
  },
- "sales_ok": false,
+ "sales_ok": true,
  "streams": [
   {
    "id": "kits",
@@ -22,7 +22,7 @@
    "id": "apps",
    "world": "b2",
    "name": "Photo Studio app (₹99 / $4.99)",
-   "page": "closed"
+   "page": "open"
   },
   {
    "id": "pinveil",
@@ -49,11 +49,10 @@
    "page": "none"
   }
  ],
- "deals_posted_7d": 8,
+ "deals_posted_7d": 6,
  "assigned": [
-  "CEO-b1-20261222-1",
-  "CEO-b1-20261222-2",
-  "CEO-b5-20261222-3"
+  "CEO-b2-20261224-1",
+  "CEO-b5-20261224-2"
  ],
- "model": "nvidia/nemotron-3-ultra-550b-a55b:free"
+ "model": null
 }

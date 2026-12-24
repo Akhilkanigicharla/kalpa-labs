@@ -11,7 +11,8 @@ on:
   workflow_dispatch:
   pull_request:
     paths: ["00-hq/tools/ceo_autopilot.py", "00-hq/tools/test_ceo_autopilot.py", "00-hq/tools/sales_ledger.mjs", "00-hq/tools/test_no_claude_runtime.py",
-            "00-hq/tools/test_sales_ledger.mjs", "00-hq/status/money-loop.json", ".github/workflows/ceo-autopilot.yml"]
+            "00-hq/tools/test_sales_ledger.mjs", "00-hq/tools/checkout_dropoff.mjs", "00-hq/tools/test_checkout_dropoff.mjs",
+            "00-hq/status/money-loop.json", ".github/workflows/ceo-autopilot.yml"]
 permissions: { contents: write, actions: read }
 concurrency: { group: ceo-autopilot, cancel-in-progress: false }
 jobs:
@@ -26,7 +27,7 @@ jobs:
         run: |
           python3 00-hq/tools/test_ceo_autopilot.py
           npm install --no-save --no-package-lock --no-audit --no-fund @netlify/blobs@11.1.12
-          node --test 00-hq/tools/test_sales_ledger.mjs
+          node --test 00-hq/tools/test_sales_ledger.mjs 00-hq/tools/test_checkout_dropoff.mjs
       - name: Read real sales (read-only)
         env:
           NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
@@ -34,6 +35,15 @@ jobs:
         run: |
           node 00-hq/tools/sales_ledger.mjs > "$RUNNER_TEMP/sales.json"
           python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('sales read:', d.get('ok'), len(d.get('sales', [])), 'records;', 'errors:', d.get('errors'))" "$RUNNER_TEMP/sales.json"
+      - name: Checkout drop-off (read-only; skipped until Akhil adds a Razorpay key as GitHub secrets)
+        # Counts only (opened checkout / tried and failed / paid per item); never an email, name or ID. Reel 23 Dec 2026.
+        env:
+          RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
+          RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
+        run: |
+          [ -n "$RAZORPAY_KEY_ID" ] || { echo "no Razorpay key in GitHub secrets; drop-off skipped"; exit 0; }
+          node 00-hq/tools/checkout_dropoff.mjs --days 30 > "$RUNNER_TEMP/dropoff.json"
+          python3 -c "import json,sys; d=json.load(open(sys.argv[1])); print('drop-off:', d.get('ok'), d.get('total'), d.get('error') or '')" "$RUNNER_TEMP/dropoff.json"
       - name: Dry run (pull requests; asks the free model once, writes and sends nothing)
         if: github.event_name == 'pull_request'
         env:

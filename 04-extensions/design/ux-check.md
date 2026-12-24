@@ -78,3 +78,15 @@ Left for later: live cross-device sync beyond Drive backup, Firefox store listin
 | 16 | Mobile-optimised layout | ✅ Every new button 44 px; share buttons wrap; the site pages work at 390 px (tap sweep in CI). |
 | 20 | Graceful error recovery | ✅ Copy falls back to showing the link; a link too big for a QR code says so; server unreachable keeps the code and says try again. |
 | — | Other rows | Same as the page they live on (popup / options / welcome); no new patterns needed. |
+
+## 2.8 additions (23 Dec 2026): restore points, locked backup file, Someday card
+| # | Pattern | Status |
+|---|---|---|
+| 5 | Loading and empty states | ✅ "No restore points yet. The first is kept when the browser next starts or when your tabs pass the limit." |
+| 8 | Prevent double submit | ✅ Keep now, Check all, Download locked file and Open disable while working; one restore point is taken at a time. |
+| 10 | Smart form validation | ✅ Number and time inputs with min/max; the background says which setting is wrong; passphrase: length, match and "written down" checks before locking. |
+| 13 | Destructive-action protection | ✅ Nothing is deleted by these features: "Done with it" only hides a page from the card; extra restore points over the limit go, starred ones never. |
+| 16 | Mobile-optimised layout | ✅ New buttons use the 44 px button styles; the restore point line wraps in the 380 px popup (checked in `v28.e2e.mjs`). |
+| 19 | Trust signals | ✅ "Checked" next to the last restore point; a damaged copy says "Needs a look" instead of hiding. |
+| 20 | Graceful error recovery | ✅ Wrong passphrase, busy background, no web pages open: each gets one plain sentence and nothing changes. |
+| — | Other rows | Same as the popup and options page they live on. Light + dark and 12 languages: CI (`screens.e2e.mjs`, `i18n.e2e.mjs`); not run in this session. |

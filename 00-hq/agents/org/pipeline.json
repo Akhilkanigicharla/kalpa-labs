@@ -1,0 +1,58 @@
+{
+ "items": {
+  "IDEA0033": {
+   "title": "Kalpa Reliability Dashboard API",
+   "owner": "exec-gatekeeper",
+   "component": "reliability",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-23T12:53:42Z",
+   "rice": 1250.0,
+   "sources": [
+    "https://internal.kalpa.com/recent-results"
+   ],
+   "history": []
+  },
+  "IDEA0034": {
+   "title": "Premium Exam‑Kit Subscription",
+   "owner": "exec-gatekeeper",
+   "component": "kit",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-23T13:13:45Z",
+   "rice": 166.67,
+   "sources": [
+    "https://internal.kalpa.com/recent-results"
+   ],
+   "history": []
+  },
+  "IDEA0047": {
+   "title": "Task Completion & Analytics API",
+   "owner": "exec-gatekeeper",
+   "component": "api",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-23T16:12:17Z",
+   "rice": 1500.0,
+   "sources": [
+    "https://internal.kalpa.com/recent-results"
+   ],
+   "history": []
+  },
+  "IDEA0048": {
+   "title": "Performance Dashboard Browser Extension",
+   "owner": "exec-gatekeeper",
+   "component": "extension",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-23T16:25:09Z",
+   "rice": 666.67,
+   "sources": [
+    "https://internal.kalpa.com/recent-results"
+   ],
+   "history": []
+  }
+ },
+ "incidents": [],
+ "releases": {}
+}

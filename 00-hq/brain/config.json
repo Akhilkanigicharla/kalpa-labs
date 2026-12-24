@@ -195,11 +195,11 @@
         "local"
       ],
       "rewrite": [
-        "gemma31",
         "flash-lite",
-        "gptoss-groq",
-        "glm-cf",
         "glm-zai",
+        "gptoss-groq",
+        "gemma31",
+        "glm-cf",
         "local"
       ]
     }

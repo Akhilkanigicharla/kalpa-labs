@@ -314,7 +314,7 @@ async function driveRefresh() {
   $<HTMLInputElement>("sync-on").checked = !!r.syncOn;
   $("sync-state").textContent = !r.lastSyncAt ? "Sync is on. It checks your other computers' backups every hour." : `Last synced ${when(r.lastSyncAt)}.${r.syncLocked ? ` Locked backups from ${plural(r.syncLocked, "computer")}: open one of each below once with its passphrase, and sync takes them from then on.` : ""}`;
   $("lock-state").textContent = r.locked ? "On. New backups are locked with your passphrase." : "Off. Backups are private to your Google account but not locked.";
-  $("drive-state").textContent = !r.ready ? "Google Drive backup is being set up. It arrives in the next update."
+  $("drive-state").textContent = !r.ready ? "Google Drive backup isn't available yet. Your tabs are safe on this computer, and you can save a backup file any time."
     : !on ? "Off. Your tabs are only on this computer."
     : r.lastAt ? `On. Last backup ${when(r.lastAt)}. Checks every hour and uploads only when your tabs changed.` : "On. The first backup is on its way.";
   $<HTMLButtonElement>("drive-connect").disabled = !r.ready;
@@ -509,6 +509,8 @@ for (const b of document.querySelectorAll<HTMLButtonElement>(".buy")) b.addEvent
 });
 // v2.4 payments: paste a key, see where Pro stands, remove the key. The "Payment complete" page opens by itself on success.
 const dayLong = (t: number) => new Date(t).toLocaleDateString(LANG === "en" ? "en-GB" : LANG, { day: "numeric", month: "short", year: "numeric" });
+let pricesOpen = false;
+$("prices-open").addEventListener("click", async () => { pricesOpen = true; await drawKey(); $("prices-box").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
 async function drawKey() {
   const st = await send<ProState & { refundedAt?: number | null; app?: boolean }>({ type: "licence-status" }); if (!st.ok) return;
   if (st.phase === "none" && st.refundedAt) $("key-msg").textContent = "This purchase was refunded, so Pro is off on this computer. Everything you saved stays.";
@@ -522,7 +524,9 @@ async function drawKey() {
     ended: `Your Pro ended on ${dayLong(st.endsAt ?? 0)}. Everything you saved is still here.`,
   };
   // v2.6: no price cards for someone who has Pro for life; a subscriber is told what buying lifetime does to their plan
-  $("prices-box").hidden = st.phase === "lifetime";
+  // v2.9: someone with a timed plan sees their plan first; prices are one tap away under "Extend or change your plan"
+  const timed = on && st.phase !== "lifetime";
+  $("prices-box").hidden = st.phase === "lifetime" || (timed && !pricesOpen); $("prices-open").hidden = !timed || pricesOpen;
   $("upgrade-note").hidden = !(on && st.phase !== "lifetime") || !!st.app;
   if (st.phase !== "none") { $("trial-state").textContent = lines[st.phase]; ($("key-box") as HTMLDetailsElement).open = st.phase === "ended"; }
 }

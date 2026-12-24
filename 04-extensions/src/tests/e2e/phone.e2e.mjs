@@ -52,6 +52,16 @@ try {
   for (let i = 0; i < 36; i++) await viaPage({ type: "save", name: `Session ${i + 1}` });
   check((await viaPage({ type: "list" })).sessions.length >= 40, "40 saved sessions in the list");
 
+  {   // v2.9 picture check: the popup draws 12 saved sessions and offers the rest, and no icon box is left empty
+    const pg = await ctx.newPage(); await pg.setViewportSize({ width: 390, height: 844 }); await pg.goto(`chrome-extension://${id}/popup.html`); await pg.waitForTimeout(900);
+    check((await pg.$$eval("#list > li.sess", (l) => l.length)) === 12, "popup: 12 saved sessions drawn");
+    check(/Show all \d+ sessions/.test(await pg.textContent("#list .more-row")), "popup: a Show all button for the rest");
+    const empty = await pg.$$eval("#list .icons", (b) => b.filter((x) => !x.textContent.trim() && !x.querySelector("img")).length);
+    check(empty === 0, `popup: every icon box shows a letter or an icon (${empty} empty)`);
+    await pg.click("#list .more-row button");
+    check((await pg.$$eval("#list > li.sess", (l) => l.length)) >= 40, "popup: Show all draws every session");
+    await pg.close();
+  }
   for (const scheme of ["light", "dark"]) {
     for (const [w, h] of [[360, 640], [390, 844]]) {
       const pages = [["popup", "popup.html"], ["settings", "options.html"], ["welcome", "welcome.html"], ["thanks", "thanks.html"], ["feedback", "feedback.html"]];

@@ -37,7 +37,7 @@ async function refresh() {
   const rows = r.sessions ?? [];
   $("count").textContent = rows.length ? n(rows.length) : "";
   renderSessions($("list"), rows, {
-    send, refresh, where: "popup", track,
+    send, refresh, where: "popup", track, limit: 12,
     deleted: (row) => toast(`Deleted "${short(row.name)}".`, { label: "Undo", run: async () => { const x = await send({ type: "undelete", id: row.id }); await refresh(); return x.ok ? "Put back." : (x.error || "Could not undo."); } }),
   }, "No saved sessions yet. Tab Lifeboat also takes a snapshot every 5 minutes on its own.");
 }

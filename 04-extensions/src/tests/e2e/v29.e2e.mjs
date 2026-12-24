@@ -57,7 +57,13 @@ try {
   const st = await viaPage({ type: "status" }); check(st.planKind === "pro", "the extension's plan is Pro");
   check(await until(() => ctx.pages().some((p) => p.url().includes("/thanks.html"))), "the Payment complete page opened once");
   for (const p of ctx.pages()) if (p.url().includes("/thanks.html")) { await p.screenshot({ path: path.join(out, "v29-thanks.png") }); await p.close(); }
+  check(await until(async () => (await ctl.isHidden("#prices-box")) && (await ctl.isVisible("#prices-open"))), "someone who has Pro sees their plan first, prices folded away");
   await ctl.locator("#pro").screenshot({ path: path.join(out, "v29-pro-paid.png") });
+  await ctl.click("#prices-open");
+  check(await until(() => ctl.isVisible("#prices-box")), "…and one tap on Extend or change your plan shows the prices");
+  const tops = await ctl.$$eval(".price .buy", (bs) => bs.map((b) => Math.round(b.getBoundingClientRect().top)));
+  check(tops.length === 3 && new Set(tops).size === 1, `the three buy buttons sit on one line (${tops.join(", ")})`);
+  await ctl.waitForTimeout(900); await ctl.locator("#pro").screenshot({ path: path.join(out, "v29-pro-extend.png") });
 
   console.log("a refund ends Pro");
   await fakeServer(true);

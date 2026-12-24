@@ -1027,7 +1027,7 @@ export default defineBackground(() => {
         }
         case "drive-connect": {   // the page asked for the "identity" permission first, inside the user's click
           if ((await plan()) !== "pro") return { ok: false, error: "pro" };
-          if (!hasClientId()) return { ok: false, error: "Google Drive backup is being set up. It arrives in the next update." };
+          if (!hasClientId()) return { ok: false, error: "Google Drive backup isn't available yet. Your tabs are safe on this computer, and you can save a backup file any time." };
           try { await driveDeps.token(true); await driveList(driveDeps); } catch (e) { return { ok: false, error: e instanceof DriveError ? e.message : "Google sign-in was cancelled. Press Connect again when you're ready." }; }
           await browser.storage.local.set({ driveOn: true, lastDriveError: null });
           try { return { ok: true, ...(await driveOnce(true)) }; } catch (e) { return { ok: false, error: driveMsg(e) }; }

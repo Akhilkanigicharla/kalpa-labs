@@ -27,6 +27,7 @@ TE = {  # Telugu lines (draft from K090, free-model output; a Telugu speaker rea
     "alert": "పరీక్ష తేదీ హెచ్చరికలు: అధికారిక తేదీ రాగానే మీకు తెలుస్తుంది.",
     "mock": "ఉచిత మాక్ టెస్ట్‌లతో ప్రాక్టీస్ చేయండి; మేము మాక్ టెస్ట్‌లు అమ్మము.",
     "mini": "టెలిగ్రామ్ ఛానెల్‌లో చేరండి, ఉచిత మినీ-కిట్ పొందండి.",
+    "notes_tg": "రోజుకు రెండు కొత్త నోట్స్, ఉచితంగా: Kalpa Labs టెలిగ్రామ్ ఛానెల్‌లో చేరండి.",   # same line as the free notes pages (build_notes.py JOIN)
 }
 
 CSS = """
@@ -289,13 +290,12 @@ def pay_more(*a, **k):
 
 
 def mini(te):
-    url = CFG["telegram_url"]
-    line = f'<span class="te" lang="te">{TE["mini"]}</span>' if te else ""
-    act = (f'<a class="btn alt" href="{_h(url)}" rel="noopener">Join Telegram, get the mini-kit</a>' if url else
-           '<p class="soon">Telegram channel opens soon. The mini-kit is free: no payment, no sign-up form.</p>')
-    return (f'<h2 id="free">Free mini-kit for a Telegram follow</h2><p class="prose">Follow the Kalpa exam channel and get the '
-            f'free mini-kit: the full syllabus checklist and a countdown to the official date. One message a day at most, '
-            f'leave any time.{line}</p>{act}')
+    # 24 Dec 2026: until the mini-kit channel (telegram_url) exists, kit pages offer the live notes channel in the notes pages' words, not "opens soon"
+    url = CFG["telegram_url"] or (_notes_ids() and _NOTES[1].CHANNEL)
+    h, say, btn, tl = (("Free mini-kit for a Telegram follow", "Follow the Kalpa exam channel and get the free mini-kit: the full syllabus checklist and a countdown to the official date. One message a day at most, leave any time.", "Join Telegram, get the mini-kit", TE["mini"])
+                       if CFG["telegram_url"] else ("Free notes on Telegram", "<b>Two new notes a day, free:</b> join the Kalpa Labs Telegram channel. No spam, leave any time.", "Join on Telegram", TE["notes_tg"]))
+    line = f'<span class="te" lang="te">{tl}</span>' if te else ""
+    return f'<h2 id="free">{h}</h2><p class="prose">{say}{line}</p><a class="btn alt" href="{_h(url)}" rel="noopener" target="_blank">{btn}</a>'
 
 
 def _pre(base):
@@ -461,7 +461,7 @@ def home_page(ds, base):
 <h1>Kalpa exam kits</h1>
 <p class="lead">Planner, tracker and exam-date alerts for Telangana and central government exams, Telugu first.</p>
 <p class="trust">{TICK}<span>One payment, no expiry · {rupees(p['kit'])} a kit</span></p><span class="te" lang="te">{TE['once']}</span>
-<figure class="kshow"><picture><source srcset="/v2/kit-tracker-tgpsc-dark.webp" media="(prefers-color-scheme: dark) and (max-width: 0px)"><img src="/v2/kit-tracker-tgpsc.webp" width="336" height="696" alt="The kit's study tracker on a phone for TGPSC Group 2: a place to add your exam date, a 25-minute study timer and today's topics"></picture><figcaption>Every kit comes with a tracker like this: today's topics, revision rounds and a countdown to your exam.</figcaption></figure>
+<figure class="kshow"><picture><source srcset="/v2/kit-tracker-tgpsc-dark.webp" media="(prefers-color-scheme: dark) and (max-width: 0px)"><img src="/v2/kit-tracker-tgpsc.webp" width="336" height="696" alt="The kit's study tracker on a phone for TGPSC Group 2: a place to add your exam date, a 25-minute study timer and today's topics"></picture><figcaption>Every kit comes with a tracker like this: today's topics, revision rounds and a countdown to your exam.</figcaption></figure><a class="more" href="{pre}/app/">Try the free study tracker: no sign-up{CHEV}</a>
 <h2 class="first">Pick your exam</h2><ul class="list">{rows}</ul>
 <p class="prose">Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a reminder when the official date is out. Pair it with any free mock test.</p>
 <a class="more" href="{pre}/notes/">Free memory notes for {len({v[0] for v in _NOTES[1].EXAMS.values()} if _notes_ids() else ())} exams{CHEV}</a>

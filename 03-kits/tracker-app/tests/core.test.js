@@ -707,7 +707,7 @@ test('getting started: only true steps are ticked, each the moment it happens', 
   s.cal = true; KT.study(kit, s, 't1', '2026-12-22');
   g = KT.setupSteps(kit, s); assert.equal(g.done, 4); assert.equal(g.all, true);
   const p = S('2026-12-22'); KT.setStatus(p, 't3', 2, '2026-12-22'); assert.equal(KT.setupSteps(kit, p).steps[3].done, true);   // a tick on Progress counts
-  assert.equal(KT.setupSteps({ ...kit, topics: [] }, S()).steps[1].done, false);
+  assert.equal(KT.setupSteps({ ...kit, topics: [] }, S()).steps[1].done, false); assert.equal(KT.setupSteps({ ...kit, topics: [{ id: 'a1', part: [1, 2] }, { id: 'a2', part: [2, 2] }, { id: 'b' }] }, S()).steps[1].n, 2);   // a split line counts once
   const old = { ...S('2026-12-01'), topics: { t0: { s: 2, d: '2026-12-01', r: 1, rd: '' } }, days: ['2026-12-01'] }; delete old.ticked;
   assert.equal(KT.importState(JSON.stringify(old), kit).state.ticked, true);   // a save from before 22 Dec 2026 that has ticks
   assert.equal(KT.importState(JSON.stringify({ ...old, days: [] }), kit).state.ticked, false);

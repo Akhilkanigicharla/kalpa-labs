@@ -23,9 +23,16 @@ with sync_playwright() as p:
             pg.locator(sel).first.tap(); pg.wait_for_timeout(1200)
             box = pg.locator("#askin").bounding_box()
             bar = pg.locator(".mbar").bounding_box()
+            # 24 Dec 2026: the bar hides while the chat is on screen (it covered the suggestion buttons), so a hidden bar
+            # covers nothing; a shown bar must sit below the typing box and the suggestion buttons
+            off = pg.evaluate("document.querySelector('.mbar').classList.contains('mbar-off')")
+            top = 844 if off or not bar else bar["y"]
             focused = pg.evaluate("document.activeElement && document.activeElement.id")
-            if not box or box["y"] < 0 or box["y"] + box["height"] > bar["y"]:
-                fails.append(f"{scheme} {sel}: typing box not visible above the bar ({box}, bar y={bar['y']})")
+            if not box or box["y"] < 0 or box["y"] + box["height"] > top:
+                fails.append(f"{scheme} {sel}: typing box not visible above the bar ({box}, bar y={top})")
+            chips = pg.locator(".chips").bounding_box()
+            if chips and chips["y"] + chips["height"] > top and chips["y"] < 844:
+                fails.append(f"{scheme} {sel}: the bottom bar covers the chat's suggestion buttons ({chips}, bar y={top})")
             if focused != "askin":
                 fails.append(f"{scheme} {sel}: typing box not focused ({focused})")
         pg.close()

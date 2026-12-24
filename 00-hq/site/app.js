@@ -67,7 +67,7 @@ g_h:'మీకేం కావాలో చెప్పండి. అఖిల�
 l_interest:'నాకు ఆసక్తి ఉన్నది',o_salon:'నా బిజినెస్ కోసం BotBhai ఉచిత పైలట్',o_kits:'పరీక్ష / డబ్బు కిట్స్',o_other:'ఇంకేదైనా',l_name:'మీ పేరు',l_phone:'WhatsApp నంబర్',priv_form:'మీ వివరాలు ఎలా వాడతాము (గోప్యతా నోటీసు)',chat_priv:'చాట్ మెసేజ్‌లు జవాబు రాయడానికి మాత్రమే AI ప్రొవైడర్‌కు వెళ్తాయి; మేము వాటిని దాచుకోము.',priv_link:'గోప్యతా నోటీసు',l_consent:'నాకు 18 ఏళ్లు లేదా అంతకంటే ఎక్కువ. ఈ విషయం గురించి Kalpa Labs నన్ను WhatsAppలో సంప్రదించడానికి అంగీకరిస్తున్నాను. నా డేటాను ఎప్పుడైనా తొలగించమని అడగవచ్చు.',l_send:'WhatsAppలో జవాబు పొందండి',
 q_h:'సూటిగా జవాబులు',q1:'ఇది బాట్ అని కస్టమర్లకు తెలుస్తుందా?',a1:'అవును. చాట్ మొదట్లోనే ఇది ఆటోమేటెడ్ సహాయకుడు అని చెబుతుంది, అడిగినప్పుడల్లా మీ సిబ్బందికి అప్పగిస్తుంది.',q2:'తప్పు జవాబిస్తే?',a2:'మీరు ఇచ్చిన ధరలు, సమయాలే వాడుతుంది. ఖచ్చితంగా తెలియకపోతే లేదా కస్టమర్ కోపంగా ఉంటే, ఊహించకుండా మీకు అప్పగిస్తుంది.',q3:'కంప్యూటర్ లేదా కొత్త నంబర్ కావాలా?',a3:'కంప్యూటర్, కొత్త నంబర్ అవసరం లేదు. ఇప్పుడు మీ వెబ్‌సైట్ చాట్, టెలిగ్రామ్‌లో పనిచేస్తుంది; Meta మీ నంబర్‌ను ఆమోదించగానే WhatsAppలో కూడా. పైలట్‌లో అంతా మీతో కలిసి సెటప్ చేస్తాం.',q4:'నా కస్టమర్ల డేటా సురక్షితమా?',a4:'మీ సూచనల మేరకే పనిచేస్తాం, డేటా మేము మీ సెలూన్ కోసం నడిపే సురక్షిత డేటాబేస్‌లో, మీరు అడిగితే తొలగిస్తాం. అనుమతి ఇచ్చిన కస్టమర్లకే మెసేజ్‌లు.',q5:'మీరు కొత్తవారు. ఎందుకు నమ్మాలి?',a5:'న్యాయమైన ప్రశ్న. ప్రతి వ్యాపారం ఉచిత 14 రోజుల పైలట్‌తో మొదలవుతుంది, కాబట్టి ఏమైనా చెల్లించే ముందే ఫలితాలు చూస్తారు. ఎప్పుడైనా ఆపవచ్చు, అడిగితే మీ డేటా తొలగిస్తాం.',
 fo_h:'"మా ఇరుగుపొరుగు దుకాణాలకు ఉండాలనుకున్న టూల్స్ నేను తయారు చేస్తాను."',fo_p:'అఖిల్ కనిగిచర్ల, వ్యవస్థాపకుడు. Kalpa Labs పేరు కల్పవృక్షం నుంచి వచ్చింది: ఒక చెట్టు, ఎన్నో కొమ్మలు, ప్రతి కొమ్మ రోజువారీ వ్యాపారానికి ఒక సులభమైన సాధనం. హైదరాబాద్‌లో ఉన్నాం.',
-ft0:'ఒక చెట్టు, అనేక శాఖలు, అందరికీ పండ్లు',ft1:'హైదరాబాద్, తెలంగాణ · ఉద్యమ్ నమోదిత MSME (ప్రొప్రైటర్‌షిప్)',ft2:'స్పష్టమైన ధరలు. దాచిన ఛార్జీలు లేవు.',ft3:'ప్రశ్నలు లేదా సహాయం:',ft4:'గోప్యతా నోటీసు',ft5:'BotBhai యాడ్-ఆన్స్',mb1:'AIతో చాట్ చేయండి',f_stop:'నెలవారీ ప్లాన్. ఒక్క WhatsApp మెసేజ్‌తో ఎప్పుడైనా ఆపవచ్చు.',mb2:'ఉచిత సెలూన్ పైలట్'};
+ft0:'ఒక చెట్టు, అనేక శాఖలు, అందరికీ పండ్లు',ft1:'హైదరాబాద్, తెలంగాణ · ఉద్యమ్ నమోదిత MSME (ప్రొప్రైటర్‌షిప్)',ft2:'స్పష్టమైన ధరలు. దాచిన ఛార్జీలు లేవు.',ft3:'ప్రశ్నలు లేదా సహాయం:',ft4:'గోప్యతా నోటీసు',ft5:'BotBhai యాడ్-ఆన్స్',mb1:'AIతో చాట్ చేయండి',f_stop:'నెలవారీ ప్లాన్. ఒక్క ఈమెయిల్‌తో ఎప్పుడైనా ఆపవచ్చు.',mb2:'ఉచిత సెలూన్ పైలట్'};
 const EN={}; document.querySelectorAll('[data-i]').forEach(e=>{EN[e.dataset.i]=e.dataset.html?e.innerHTML:e.textContent;});
 /* L19 (17 Dec 2026 audit): a phone set to Telugu opens in Telugu; a saved choice always wins */
 let lang=(navigator.languages||[navigator.language||'']).some(l=>/^te\b/i.test(l))?'te':'en'; try{lang=localStorage.getItem('kl-lang')||lang;}catch(e){}
@@ -104,7 +104,7 @@ const P=[
  {id:'lifeboat',c:'--l4',name:'Tab Lifeboat',st:['Free on Chrome','Chromeలో ఉచితం'],stc:'--ok',
   for:['For people with 100 browser tabs','100 బ్రౌజర్ ట్యాబ్స్ ఉండేవారి కోసం'],
   pts:[['Save and restore every tab, with groups','గ్రూప్‌లతో సహా ప్రతి ట్యాబ్ సేవ్, రీస్టోర్'],['Auto-saves every 5 minutes','ప్రతి 5 నిమిషాలకు ఆటో-సేవ్'],['Import from OneTab and Session Buddy','OneTab, Session Buddy నుంచి దిగుమతి']],
-  price:['Free','ఉచితం'],cta:'https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc'},
+  price:['Free','ఉచితం'],cta:'https://chromewebstore.google.com/detail/kkdmhgljkdoclnifiegbiaklgjmnbfcc',more:'/tab-lifeboat/',morel:['See how it works','ఇది ఎలా పనిచేస్తుందో చూడండి']},
  {id:'ledger',soon:1,c:'--l6',name:'Ledger Peaks',st:['Early access','ముందస్తు ప్రవేశం'],stc:'--l0',
   for:['For software teams using AI','AI వాడే సాఫ్ట్‌వేర్ టీమ్‌ల కోసం'],
   pts:[['Which customer is your AI bill eating?','మీ AI బిల్‌ను ఏ కస్టమర్ తింటున్నారు?'],['Rupee costs by feature and model','ఫీచర్, మోడల్ వారీగా రూపాయి ఖర్చు'],['DPDP readiness score','DPDP సంసిద్ధత స్కోర్']],
@@ -630,9 +630,9 @@ document.querySelectorAll('a[href="#demo"]').forEach(a=>a.addEventListener('clic
 // Design polish (17 Dec 2026, tips 9 + 12, Akhil's reel): on phones the bottom bar hides while the pricing cards or the
 // signup form are on screen. Those sections carry their own buttons, so the bar would only add a second highlight and
 // cover the form's Send button. It slides back as soon as they leave the screen. Second look the same day: on the
-// first screen it doubled the hero's own two buttons (four buttons, two accents), so it also waits for the hero's.
+// first screen it doubled the hero's own two buttons (four buttons, two accents), so it also waits for the hero's. 24 Dec 2026: and for the live chat (#demo), whose suggestion buttons and typing box it covered on a phone.
 (()=>{const bar=document.querySelector('.mbar');if(!bar||!('IntersectionObserver' in window))return;
  const on=new Set(),io=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?on.add(e.target):on.delete(e.target);
   bar.classList.toggle('mbar-off',on.size>0);},{threshold:0.15});
- for(const id of ['founding','signup']){const el=document.getElementById(id);if(el)io.observe(el);}
+ for(const id of ['founding','signup','demo']){const el=document.getElementById(id);if(el)io.observe(el);}
  const hc=document.querySelector('.hero .ctas');if(hc)io.observe(hc);})();

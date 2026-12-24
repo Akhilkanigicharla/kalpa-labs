@@ -103,7 +103,7 @@ class Home(unittest.TestCase):
         self.assertIn(".founder h2{hanging-punctuation:first}", HTML)
 
     def test_monthly_plan_says_how_to_stop(self):  # payments C2
-        self.assertIn('data-i="f_stop">Monthly plan. Stop any time with one WhatsApp message.</p>', HTML)
+        self.assertIn('data-i="f_stop">Monthly plan. Stop any time with one email.</p>', HTML)
         self.assertIn("f_stop:'", JS)
 
 

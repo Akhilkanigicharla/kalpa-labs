@@ -1,0 +1,52 @@
+# READ-ONLY capacity look at the two Oracle servers (Akhil, 24 Dec 2026: "can it handle" a second bot).
+# Changes nothing on either server: only reads CPU, memory, swap, disk and process lists.
+# Prints no password, no login number and no command-line arguments (process names only).
+name: server-measure
+on:
+  push:
+    branches: [crypto-server-measure]
+permissions: { contents: read }
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { box: gold, host: "${{ vars.ORACLE_HOST }}" }
+          - { box: n8n, host: "${{ vars.N8N_ORACLE_HOST || '129.159.237.246' }}" }
+    steps:
+      - name: Measure ${{ matrix.box }} (read-only)
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ matrix.host }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          set -uo pipefail
+          echo "::add-mask::$HOST"
+          [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::host must be an IPv4 address"; exit 1; }
+          [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::server does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
+          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' <<'REMOTE' || echo "::error::SSH login failed"
+          echo "== os"; . /etc/os-release; echo "$PRETTY_NAME"; uname -m; uname -r
+          echo "== cpu"; nproc; lscpu | grep -E "Model name|Thread|Core|Socket|MHz|Hypervisor" | sed 's/  */ /g'
+          echo "== uptime and load"; uptime; cat /proc/loadavg
+          echo "== memory MB"; free -m
+          echo "== swap"; swapon --show 2>/dev/null; cat /proc/sys/vm/swappiness
+          echo "== meminfo"; grep -E "MemTotal|MemFree|MemAvailable|Buffers|^Cached|SwapTotal|SwapFree|Committed_AS|CommitLimit" /proc/meminfo
+          echo "== pressure"; for f in cpu memory io; do echo "$f: $(tr '\n' ' ' < /proc/pressure/$f 2>/dev/null)"; done
+          echo "== disk"; df -h -x tmpfs -x devtmpfs -x squashfs -x overlay 2>/dev/null; df -i / | tail -1
+          echo "== top by memory (names only)"; ps -eo pid,user,comm,%cpu,%mem,rss,etimes --sort=-rss | head -n 22
+          echo "== top by cpu lifetime (names only)"; ps -eo pid,user,comm,%cpu,%mem,rss,time --sort=-%cpu | head -n 12
+          echo "== memory by user MB"; ps -eo user,rss --no-headers | awk '{a[$1]+=$2} END{for(u in a) printf "%s %.0f\n", u, a[u]/1024}' | sort -k2 -rn
+          echo "== vmstat 12 x 5s (one minute)"; vmstat -w 5 12
+          echo "== top snapshots 4 x 15s (names only)"; top -b -d 15 -n 4 -w 110 | awk '/^top -/{n=0} {n++; if(n<=14) print}'
+          echo "== running services"; systemctl list-units --type=service --state=running --no-pager --no-legend | awk '{print $1}' | tr '\n' ' '; echo
+          echo "== timers"; systemctl list-timers --all --no-pager --no-legend | awk '{print $(NF-1), $NF}' | head -n 30
+          echo "== oom kills (kernel log)"; sudo -n dmesg 2>/dev/null | grep -iE "out of memory|oom-kill|killed process" | tail -n 8 | cut -c1-160; sudo -n journalctl -k --since "-30 days" --no-pager 2>/dev/null | grep -ciE "out of memory|oom-kill" 
+          echo "== sar cpu history if present"; (command -v sar >/dev/null && sar -u 2>/dev/null | tail -n 12) || echo "no sar"
+          echo "== tools present"; for t in python3 pip3 docker podman node git; do printf "%s: " "$t"; (command -v $t >/dev/null && $t --version 2>&1 | head -1) || echo no; done
+          echo "== network month (vnstat) if present"; (command -v vnstat >/dev/null && vnstat -m 2>/dev/null | tail -n 6) || echo "no vnstat"
+          echo "== cpu steal since boot"; head -1 /proc/stat
+          echo "== done"; date -u
+          REMOTE
+          rm -f ~/.ssh/k

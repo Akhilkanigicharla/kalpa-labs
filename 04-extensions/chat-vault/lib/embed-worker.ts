@@ -13,6 +13,12 @@ env.useBrowserCache = false;
 env.useWasmCache = false;
 env.useCustomCache = true;
 env.customCache = modelCache as never;
+// Any file the cache doesn't hold (the library also asks for optional files, e.g. external weights) answers 404 here,
+// so it is skipped as "not in this model" instead of a network call to the made-up host ("Failed to fetch" in real Chrome).
+(env as { fetch?: unknown }).fetch = async (input: RequestInfo | URL) => {
+  const url = typeof input === "string" ? input : input instanceof URL ? input.href : input.url;
+  return (await modelCache.match(url)) ?? new Response(null, { status: 404, statusText: "Not in the checked model files" });
+};
 const onnx = env.backends.onnx as { wasm?: { wasmPaths?: unknown; numThreads?: number } };
 if (onnx.wasm) {
   // the plain CPU (SIMD) build; extension pages aren't cross-origin isolated, so one thread

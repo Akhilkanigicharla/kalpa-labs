@@ -33,3 +33,12 @@ Kalpa Labs is a one-person company in Hyderabad, run by Akhil. We are named afte
 - "Seven" means the seven product worlds b1–b7; HQ is the trunk, not a branch.
 - Telugu: simple spoken words, not heavy Sanskrit. Rejected draft lines: "ఎవరైనా పండ్లు" (ungrammatical) and "కడలి పండ్లు" (కడలి = sea).
 - The tree, never a temple or a deity: Kalpavruksha is the brand story, not a religious claim.
+
+## Words that help people act (24 Dec 2026, adapted from Leonxlnx/taste-skill's taste-copywriting, MIT)
+- **Buttons** name the action and the thing, in 2 to 4 words: "Create project", not "Submit", "Click here" or "Get started". Read each label alone: it must say what happens. `polishcheck.mjs` (`vague-button`) fails the vague ones.
+- **Limits** sit beside the action they limit, and prices sit with their terms where people choose.
+- **Errors** say what changed and the smallest fix. When the cause or the result isn't known, say so, and never assume success.
+- **Demos and samples** are labelled as such. Never invent a result, a timing, a requirement, urgency or proof.
+- **Numbers:** give the main finding, check what the percentage is of, and round once, from the raw count.
+- **First screen:** name the subject and add one fact the picture can't tell. One new fact or decision per section.
+

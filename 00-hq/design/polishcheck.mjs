@@ -93,6 +93,11 @@ export const CHECKS = [
       if (new RegExp(`[{;]\\s*${LAY}\\s*:`).test(m[2]) && !ok(m.index)) out.push(`line ${at(m.index)}: @keyframes ${m[1]}`);
     return out;
   }],
+  // Buttons and links say what happens when read alone (BRAND-WORDS.md, 24 Dec 2026). An aria-label that says it is fine too.
+  ['vague-button', 'Buttons say what they do', 'FAIL', t => [...t.matchAll(/<(button|a)\b([^>]*)>\s*([^<>{}$`]{1,40}?)\s*<\/\1>/gi)]
+    .filter(m => /^(submit|click here|here|get started|learn more|read more|proceed|go|ok|okay)[.!→\s]*$/i.test(m[3]) && !/aria-label/i.test(m[2])
+      && !WAIVE.test(t.split('\n')[t.slice(0, m.index).split('\n').length - 1]))
+    .map(m => `line ${t.slice(0, m.index).split('\n').length}: "${m[3]}"`)],
 ];
 
 // ---------- per-site checks (need the whole site's text) ----------

@@ -86,4 +86,12 @@ false_chart = "Chart Story: send us a brief and we make the video for you. ₹49
 good_chart = "Turn numbers into a chart video with the Chart Story skill for Claude; it needs a paid Claude plan with code execution turned on. ₹299 in India."
 check("false made-for-you Chart Story offer fails", d.never_say(false_chart, CHART_SHEET) != [] and d.check(false_chart, CHART_SHEET, "mkt_copy") != [])
 check("a correct Chart Story skill draft passes", d.check(good_chart, CHART_SHEET, "mkt_copy") == [])
+
+# The paid-plan line may be in Telugu: a Telugu skill post with it passes, without it fails.
+te_with = ("Map Story skill \u0c12\u0c15\u0c38\u0c3e\u0c30\u0c3f add \u0c1a\u0c47\u0c38\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f. "
+           "\u0c26\u0c40\u0c28\u0c4d\u0c28\u0c3f \u0c35\u0c3e\u0c21\u0c3e\u0c32\u0c02\u0c1f\u0c47 code execution \u0c06\u0c28\u0c4d \u0c1a\u0c47\u0c38\u0c3f\u0c28, "
+           "\u0c1a\u0c46\u0c32\u0c4d\u0c32\u0c3f\u0c02\u0c2a\u0c41 Claude \u0c2a\u0c4d\u0c32\u0c3e\u0c28\u0c4d \u0c09\u0c02\u0c21\u0c3e\u0c32\u0c3f.")
+te_without = "Map Story skill \u0c12\u0c15\u0c38\u0c3e\u0c30\u0c3f add \u0c1a\u0c47\u0c38\u0c41\u0c15\u0c4b\u0c02\u0c21\u0c3f, \u20b9299."
+check("Telugu skill post with the Telugu plan line passes", d.skill_plan(te_with) == [])
+check("Telugu skill post without the plan line fails", d.skill_plan(te_without) != [])
 sys.exit(1 if fails else 0)

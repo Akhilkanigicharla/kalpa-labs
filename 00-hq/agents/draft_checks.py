@@ -123,6 +123,9 @@ NUM = re.compile(r"(?:₹|\bRs\.?\s?|\bINR\s?|\$|€)\s?\d[\d,]*(?:\.\d+)?"
                  r"|\b\d[\d,]*(?:\.\d+)?\s?(?:%|x|sec|secs|second|seconds|min|mins|minute|minutes|hour|hours|hrs|day|days|week|weeks|month|months|year|years|spaces?)\b", re.I)
 SKILL_HINT = re.compile(r"\b(?:the )?(?:map story|chart story)\s+skill\b|\bskill for claude\b|\badd (?:it|the skill) to claude\b", re.I)
 PLAN_LINE = re.compile(r"paid claude plan|code execution", re.I)
+# The same condition in Telugu (a Telugu reader needs it in Telugu): "code execution" transliterated, or
+# "చెల్లింపు" (paid) near "ప్లాన్"/plan/Claude. A Telugu skill post that keeps "code execution" in English also passes.
+PLAN_LINE_TE = re.compile(r"\u0c15\u0c4b\u0c21\u0c4d\s*\u0c0e\u0c17\u0c4d\u0c1c\u0c3f\u0c15\u0c4d\u0c2f\u0c42\u0c37\u0c28\u0c4d|\u0c1a\u0c46\u0c32\u0c4d\u0c32\u0c3f\u0c02\u0c2a\u0c41[^.\n]{0,25}(?:\u0c2a\u0c4d\u0c32\u0c3e\u0c28\u0c4d|plan|claude)", re.I)
 MADE_FOR_YOU = re.compile(r"\bmade[- ]for[- ]you\b|\bwe (?:make|create) (?:it|the video)\b|\bno claude plan needed\b", re.I)
 
 
@@ -159,8 +162,8 @@ def numbers(draft, context=""):
 
 def skill_plan(draft):
     d = draft or ""
-    if SKILL_HINT.search(d) and not PLAN_LINE.search(d) and not MADE_FOR_YOU.search(d):
-        return ["the skill post must say it needs a paid Claude plan with code execution turned on"]
+    if SKILL_HINT.search(d) and not (PLAN_LINE.search(d) or PLAN_LINE_TE.search(d)) and not MADE_FOR_YOU.search(d):
+        return ["the skill post must say it needs a paid Claude plan with code execution turned on (in the post's language)"]
     return []
 
 

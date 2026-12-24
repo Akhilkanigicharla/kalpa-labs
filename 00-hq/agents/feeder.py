@@ -42,11 +42,34 @@ def feed(world, day, root=ROOT, recipes=None):
     return queue, added, path
 
 
+def from_open_work(queue, world, jobs):
+    """Jobs a Claude session left for this team (00-hq/crew/open_work.py), once each and ahead of the recurring work."""
+    ids, added = {t.get("id") for t in queue}, []
+    for j in jobs:
+        tid = f"W-{j['id']}"
+        if j.get("waits") == "team" and j.get("world") == world and tid not in ids:
+            queue.append({"id": tid, "world": world, "priority": "P1", "owner": j.get("owner", "Kavi"), "title": j["title"],
+                          "details": " ".join(j["next"]), "status": "todo", "read": j.get("read", []), "created": j["at"]})
+            added.append(tid)
+    return added
+
+
+def open_jobs():
+    sys.path.insert(0, os.path.join(ROOT, "00-hq", "crew"))
+    try:
+        import open_work
+        return open_work.items(ROOT)
+    except (Exception, SystemExit) as e:  # the list is a help, never a reason to stop the team's daily work
+        print("open work list not read:", str(e)[:120])
+        return []
+
+
 def main(argv):
     world = argv[argv.index("--world") + 1] if "--world" in argv else "hq"
     day = (datetime.date.fromisoformat(argv[argv.index("--date") + 1]) if "--date" in argv
            else datetime.datetime.now(IST).date())
     queue, added, path = feed(world, day)
+    added += from_open_work(queue, world, open_jobs())
     print(world, "added", added or "nothing")
     if added and "--dry-run" not in argv:
         with open(path, "w", encoding="utf-8") as fh:

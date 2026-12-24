@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **D-C85** Decision brief for C85: b3 · (10 min, phone) Read the Telugu lines on the kit pages (03-ki → INSUFFICIENT DATA - The repository files do not provide the content of `shop.json` or confirmation that K-01 and K-04 are ready. (`00-hq/knowledge/D-C85.md`)
+
 - **D-C87** Decision brief for C87: b1 · (Akhil, decide, 2 min) New vertical? A commission-free direct → DON'T - Restaurants are not in chosen verticals. (`00-hq/knowledge/D-C87.md`)
 
 - **D-C90** Decision brief for C90: b1 · (Akhil, decide, 2 min) Become a Meta WhatsApp Tech Provider s → DON'T - WhatsApp is parked and payments are not live. (`00-hq/knowledge/D-C90.md`)

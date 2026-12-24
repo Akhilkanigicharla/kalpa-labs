@@ -77,7 +77,7 @@ function render() {
   setStreak();
   const fn = { home: renderHome, lesson: renderLesson, gate: renderGate, parent: renderParent }[view.name] || renderHome;
   app.innerHTML = `<div class="view">${fn()}</div>`;
-  app.querySelectorAll('[data-w]').forEach(el => { el.style.width = `${el.dataset.w}%`; });
+  app.querySelectorAll('[data-w]').forEach(el => { el.style.transform = `translateX(${el.dataset.w - 100}%)`; });
   app.querySelectorAll('[data-h]').forEach(el => { el.style.height = `${el.dataset.h}%`; });
   if (view.focus) { app.querySelector(view.focus)?.focus(); view.focus = null; }
 }

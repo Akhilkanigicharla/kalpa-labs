@@ -9,6 +9,7 @@ const BAD = {
   'vh-not-svh': '.hero{min-height:100vh}',
   'sideways': '.wide{width:100vw}',
   'low-fps': 'setInterval(() => { el.style.transform = `rotate(${a++}deg)` }, 100)',
+  'layout-motion': '.bar i{transition:width .3s ease}',
 };
 const GOOD = {
   'focus-ring': 'button:focus{outline:none}button:focus-visible{outline:2px solid var(--accent)}',
@@ -16,6 +17,7 @@ const GOOD = {
   'vh-not-svh': '.hero{min-height:100vh;min-height:100svh}',
   'sideways': '.table{min-width:640px}.box{width:320px}.page{width:1200px;max-width:100%}',
   'low-fps': 'setInterval(refreshClock, 1000); requestAnimationFrame(step)',
+  'layout-motion': '.bar i{width:40%;transition:transform .3s,opacity .2s}@keyframes in{from{transform:none}}.a{transition:border-top-color .2s}',
 };
 assert.equal(CHECKS.length, Object.keys(BAD).length);
 for (const [id] of CHECKS) {
@@ -24,6 +26,9 @@ for (const [id] of CHECKS) {
 }
 assert.equal(scan('a:focus{outline:0}/* polish: ok custom ring drawn by .ring */')['focus-ring'].length, 0, 'waiver works');
 assert.equal(scan('*{margin:0;outline:none}')['focus-ring'].length, 1, 'a global reset with no ring fails');
+assert.equal(scan('@keyframes bar{50%{height:28px}}')['layout-motion'].length, 1, 'keyframes that change size fail');
+assert.equal(scan('.x{transition:color .2s, margin-left .2s}')['layout-motion'].length, 1, 'second in a list is caught');
+assert.equal(scan('.x{transition:height .2s}/* polish: ok one small panel, opened by hand */')['layout-motion'].length, 0, 'waiver works');
 console.log(`  ✓ ${CHECKS.length} per-file detectors catch the bad example and pass the good one`);
 
 const site = Object.fromEntries(SITE_CHECKS.map(([id, , , fn]) => [id, fn]));

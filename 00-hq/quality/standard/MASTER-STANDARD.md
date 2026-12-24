@@ -338,7 +338,7 @@ Checked by a tool: 139. Checked by a person at release (see RELEASE-CHECKLIST in
 | ID | Item | Applies to | Check | Sources |
 |---|---|---|---|---|
 | M071 | Memory Leaks | web-page, web-app, serverless-function, browser-extension, chat-bot, trading-bot, agent-system | manual: manual review (row text) | ENG-071, PRA-069 |
-| M202 | 24 fps or more | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs WARN `low-fps` | POL-03 |
+| M202 | 24 fps or more | web-page, web-app, browser-extension, mobile-app | auto: 00-hq/design/polishcheck.mjs WARN `low-fps`, FAIL `layout-motion` | POL-03 |
 | M276 | Tap/touch feedback wherever the page is touched | web-page, web-app, browser-extension, mobile-app | auto: scorecard tap_feedback; 00-hq/design/test_tap.py | MOT-01 |
 | M277 | No animation on actions done 100+ times a day | web-page, web-app, browser-extension, mobile-app | manual: review-animations skill | MOT-02 |
 | M278 | Ease-out for entering, ease-in for leaving; no linear UI motion | web-page, web-app, browser-extension, mobile-app | manual: review-animations skill | MOT-03 |

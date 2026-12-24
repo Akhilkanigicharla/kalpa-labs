@@ -64,6 +64,7 @@ export async function zipFile(req, { env = process.env, store, ip, now = Date.no
   if (req.method !== "GET" && req.method !== "HEAD") return text(405, "Use GET.");
   if (limited(ip, now, "at-file", 20)) return text(429, "Too many downloads. Please wait a minute.");
   const t = new URL(req.url).searchParams.get("t");
+  if (t && t.length > 120) return text(403, "This download link is not valid.");   // a real token is 111 characters
   const state = checkToken(t, env, now);
   if (state === "expired") return text(410, "This download link has ended (links work for 10 minutes). Open https://kalpalabs.dpdns.org/agent-team/download/ for a new one.");
   if (state !== "ok") return text(403, "This download link is not valid. Open https://kalpalabs.dpdns.org/agent-team/download/ for a new one.");

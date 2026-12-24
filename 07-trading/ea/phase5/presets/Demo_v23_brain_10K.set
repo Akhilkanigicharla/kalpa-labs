@@ -2,6 +2,7 @@
 ; For each trade the exit brain (Execution/CExitBrain.mqh) picks A = Akhil's rule (+0.5R -> entry + costs, steps) or B = v2.2 (+1.5R -> +0.5R).
 ; Each pick is logged once per ticket. Way back: Demo_v22b_akhil_10K.set. Simulated result: research/validation/exit-brain-live-2026-12-24.md.
 ; A574 (24 Dec): Akhil: new trades "until market close". Holiday-eve cut at 21:00 server: CME gold closes 24 Dec at 18:45 UTC = 20:45 server, so entries run to the close.
+; A575 (24 Dec): Akhil: "10 trades per day". Daily trade limit 10 (was the default 3); each trade still risks 0.25% with its own lot size.
 inp_Stage=3
 inp_Program=8
 inp_AccountSize=10000
@@ -75,3 +76,4 @@ inp_MixStep3R=1.5
 inp_MixKeepFromR=4.0
 inp_MixKeepShare=0.6
 inp_MixExitBrain=1
+inp_MaxDailyTrades=10

@@ -1,5 +1,5 @@
 """Free models for the company brain, one route per kind of job (23 Dec 2026, Akhil: "Use multi model company brain")."""
-import re, sys, time
+import json, re, sys, time
 from datetime import timedelta
 
 import llm_errors
@@ -28,6 +28,21 @@ class Models:
             self.state.d["llm"] = {"date": day, "calls": {}, "cool": {}}
         return self.state.d["llm"]
 
+    @staticmethod
+    def cool_minutes(status, body):
+        """How long to leave a model alone after an error. A per-minute limit is short (Gemini says "quota" for both kinds,
+        so only a per-day limit named as one cools for the day); a bad or unpaid key cools for the day; overload is brief."""
+        err = json.dumps(body)[:1500].lower() if isinstance(body, (dict, list)) else str(body)[:1500].lower()
+        if status == 429:
+            if re.search(r"per ?day|perday|daily|\btpd\b|\brpd\b", err):
+                return 24 * 60
+            wait = re.search(r'retry(?:delay)?"?:\s*"?(\d+)(?:\.\d+)?s|try again in (?:(\d+)m)?(\d+)(?:\.\d+)?s', err)
+            secs = int(wait.group(1)) if wait and wait.group(1) else (int(wait.group(2) or 0) * 60 + int(wait.group(3))) if wait else 60
+            return max(1, min(60, -(-secs // 60)))
+        if status in (401, 402, 403):
+            return 24 * 60
+        return 5 if status >= 500 or status in (0, 408) else 60
+
     def family(self, model_name):
         for m in self.models.values():
             if m["model"] == model_name:
@@ -37,15 +52,17 @@ class Models:
     def chain(self, job):
         return [dict(self.models[i], id=i) for i in self.routes.get(job, self.routes["plan"]) if i in self.models]
 
-    def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False):
-        """(text, model) from the first free model on the job's route that answers, or (None, None)."""
+    def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False, local=None):
+        """(text, model) from the first free model on the job's route that answers, or (None, None). partial_ok: a
+        reply cut off at max_tokens is kept up to its last full line (fine for a chat answer, never for JSON).
+        local: None = the whole route, False = hosted models only, True = only the local model on our own server."""
         day = self._day()
         if sum(day["calls"].values()) >= self.cap:
             return None, None
         size = sum(len(m.get("content", "")) for m in messages)
         for m in self.chain(job):
             key = self.env.get(m["key"], "")
-            if not key or (avoid and m.get("family") == avoid):
+            if not key or (avoid and m.get("family") == avoid) or (local is not None and bool(m.get("local")) != local):
                 continue
             name, url = m["model"], m["url"]
             if day["calls"].get(name, 0) >= m.get("day_cap", 10):
@@ -81,19 +98,23 @@ class Models:
                     text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()
                     if text and choice.get("finish_reason") != "length" and "<think>" not in text:
                         return text, name
+                    if partial_ok and choice.get("finish_reason") == "length" and "<think>" not in text and text.count("\n") >= 2:
+                        return text.rsplit("\n", 1)[0].strip() + "\n(cut short)", name
+                    print(f"model {name}: {'cut off at max_tokens' if choice.get('finish_reason') == 'length' else 'empty reply'}",
+                          file=sys.stderr)
                     if more and llm_errors.empty_answer(choice, text):
                         self.sleep(llm_errors.wait(attempt, st))
                         continue
                     break
-                err = str(body.get("error", ""))[:300] if isinstance(body, dict) else ""
+                err = json.dumps(body)[:1500] if isinstance(body, (dict, list)) else str(body)[:1500]
                 act = llm_errors.classify(st, err)
                 if act == "retry" and more:
                     self.sleep(llm_errors.wait(attempt, st))
                     continue
                 if act != "skip":
-                    hours = 24 if act in ("day", "key") else 1
-                    day["cool"][name] = iso(now_utc() + timedelta(hours=hours))
-                print(f"model {name}: HTTP {st} ({act}), " + ("next model" if act == "skip" else f"cooling {hours} h")
+                    mins = 24 * 60 if act in ("day", "key") else self.cool_minutes(st, body)
+                    day["cool"][name] = iso(now_utc() + timedelta(minutes=mins))
+                print(f"model {name}: HTTP {st} ({act}), " + ("next model" if act == "skip" else f"cooling {mins} min")
                       + (" - the key or model id was refused" if act == "key" else ""), file=sys.stderr)
                 break
         return None, None

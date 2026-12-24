@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **D-C87** Decision brief for C87: b1 · (Akhil, decide, 2 min) New vertical? A commission-free direct → DON'T - Restaurants are not in chosen verticals. (`00-hq/knowledge/D-C87.md`)
+
 - **D-C90** Decision brief for C90: b1 · (Akhil, decide, 2 min) Become a Meta WhatsApp Tech Provider s → DON'T - WhatsApp is parked and payments are not live. (`00-hq/knowledge/D-C90.md`)
 
 - **D-C96** Decision brief for C96: hq · (Akhil, decide, 1 min) Reply yes/no: may the Build sprint wri → DON'T – insufficient evidence that the Build sprint may write to the CEO Room's `or_usage` card; standing rules restrict CEO Room to roadmap and workers data only. (`00-hq/knowledge/D-C96.md`)

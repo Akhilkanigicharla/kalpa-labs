@@ -1,4 +1,4 @@
-# Kalpa Labs handover, 23 Dec 2026 (about 8 PM IST)
+# Kalpa Labs handover, 23 Dec 2026 (8 PM IST, updated 9 PM IST)
 
 Akhil, 23 Dec 2026: "update everything to brain if it's out of token kind of thing in detail line by line".
 This page is for the company brain and for any session that picks the work up with no memory of today. It lists every open
@@ -10,6 +10,83 @@ Owner words used below: **Akhil** = only he can do it (sign-ins, money, legal, p
 merge or deploy only after Akhil taps Yes on that exact card in the Kalpa bot); **agents** = the free-model agent team.
 
 Older handovers: `00-hq/HANDOVER-19DEC.md` (19 Dec), `00-hq/HANDOFF.md` (6 Nov). This page wins where they differ.
+
+## 00. Latest, 23 Dec 9 PM IST (Akhil's Claude usage ran out here; this section wins over everything below)
+
+Akhil, 9:01 PM: "Tokens are about to complete update everything to brain and notion and GitHub". When a Claude session
+comes back, Akhil says "read the 23 Dec handover" and the session starts from this page.
+
+### Decisions Akhil made tonight (8:30 to 9 PM IST)
+- **Gold bot, real money:** Akhil plans to start real money on 31 Dec (his call on the day, his yes needed). He is thinking
+  of ₹10,000 and asked for R&D on a funded (prop firm) account running our bot versus his own small account.
+  - Fact found: at the smallest lot (0.01) the bot's best setups risk about $40 (VP H1) to $56 (Donchian H4) a trade, so on an
+    account below about $9,000 the size check skips them. ₹10,000 (about $115) is too small for the bot as built today.
+  - Investigation result: the $240 demo loss is real but v2.0 placed none of those trades. The old November bot lost $177
+    (74%). Since 10 Dec versions 1.4 to 2.0 are down about $36 over 17 trades. 23 Dec cause: v1.9 Pullback M5 kept selling
+    while gold rose; four sells stopped out within minutes. Demo NOT switched back (nothing to gain).
+  - Being built (v2.1 real-money guards, demo from 24 Dec): a setup switches off for the day after 2 losses, 1% daily stop,
+    pause plus Telegram alert at 5% total down, 0.25% risk per trade. 10-year replay on $10,000: about $18 a week after
+    costs, worst year about $2,200 down. Two weeks of demo cannot prove live profit; Claude's advice: no real money until a
+    version shows forward demo profit over several weeks, and only money he can lose.
+  - R&D running (gold investigation thread): prop firm fees, pass rates, their rules on bots/EAs, what Indian law (RBI,
+    LRS, overseas forex) allows, and MCX gold through an Indian broker as the alternative. Output: one recommendation with
+    real cost and worst case. Owner: Claude thread, then Akhil decides.
+  - Still needed from Akhil: real account size and broker (the preset's size check needs them).
+- **Ledger Peaks:** ₹4,999 approved ("ledger peaks ok"), price kept after its rebuild.
+- **Five products go back for a full rebuild:** Map Story, Chart Story, Ledger Peaks, agent template, PinVeil. Akhil: they
+  were built without the 400 engineering standards, real-time integrations and UI detailing needed to sell. Each is rebuilt
+  to every standard and is not promoted until it passes. Owner: production-grade thread. Open question to Akhil: keep selling
+  them while rebuilt, or make them free for now (audit suggested free).
+- **Product audit order (PR 246, draft):** 0 paid sales so far (only the ₹199 self-test, refunded); Tab Lifeboat has 5 store
+  users. Rebuild order: 1 Kalpa QR Pro (PR 249), 2 Tab Lifeboat Pro 2.8.0 (PR 248), 3 Photo Studio (PR 250),
+  4 exam study app (PR 251), 5 BotBhai salon booking (PR 252). All drafts, none live.
+- **Amazon earning task ("do all of them"):** KDP books from the exam kits and other products (KDP ID verified 23 Dec 6:09 PM),
+  Associates store id kalpalabs21-21 (worldwide, other country stores too), Amazon Influencer storefront, Merch on Demand,
+  audiobooks for Audible, selling Kalpa products on Amazon abroad. Research ranks each route by real earnings data and
+  whether it is open from India. Nothing is published and no new Amazon program is signed up without Akhil's yes.
+  Owner: Amazon task thread.
+- **SearchMyAIChats ("do both"):** official export files stay the default; account sync is an opt-in extra the person
+  switches on. Before sync ships: legal team checks each AI site's terms and Google's store rules, users see a plain
+  warning, and sync can be turned off per site. Search by meaning still being tested in real Chrome; nothing goes to the
+  store yet. PR 247 (rebuild), PR 216, PR 204 ($9.99 lifetime abroad) open. Owner: SearchMyAIChats thread.
+- **Tab Lifeboat privacy page:** merged (PR 242), live with the midnight deploy; then paste its link in the Chrome Web Store.
+- **Sales desk:** Akhil said "Merge both" (with the privacy page). PR 243 was still open as a draft at 9 PM; its thread merges
+  it once green. It stays switched off until his yes; every email waits on his tap.
+- **Brain fix:** PR 236 merged 8:54 PM (55 of 56 company questions right); PR 245 merged. Install dispatched (brain workflow,
+  8:58 PM). Next session: confirm the brain install run finished green.
+- **Money-finding loop:** being built at full scale: scouts all the time (GitHub, Hacker News, Reddit SaaS, Hugging Face,
+  papers, YouTube, every reel Akhil sends), idea cards with sources (a source link must open, made-up sources dropped),
+  scoring on data, weekly top 3 to the 7-model council, 14-day tests, live "Idea pipeline" page in the CEO Room, Telegram alert
+  for high scorers. Existing ideas and existing products also go through the loop. Runs on free models and free GitHub
+  runners. New products, public posts, spending, accounts and legal still wait on Akhil's tap.
+
+### Tonight and tomorrow (automatic unless marked Akhil)
+- **12:05 AM IST, 24 Dec:** midnight deploy routine ships the white design (PRs 209, 207), kit email, privacy page and the
+  Search Console tag (PR 241). It runs every check and restores the previous deploy if a check fails.
+- **24 Dec morning (Akhil):** buy the SSC CGL kit for ₹199 once; Claude checks the kit email and sheet link, then refunds it
+  (Akhil's yes on the refund).
+- **9:30 AM IST, 24 Dec:** reminder for Akhil to press Verify in Google Search Console.
+- **10 PM IST daily:** gold demo results on Telegram (gold-demo-daily).
+- **Free agents keep running without Claude:** marketing swarm and tap queue, night coder (05:45 IST), hourly world health,
+  brain on Oracle, deals poster, notion-sync.
+
+### Waiting on Akhil: decisions (short)
+1. Gold: real account size and broker; funded account or own account after the R&D comes back; real money on 31 Dec (his yes).
+2. The five products under rebuild: keep selling meanwhile, or free for now.
+3. Sales desk switch-on, and each sales email (tap).
+4. EU/UK VAT choice for selling abroad (seller-of-record, own VAT, or closed).
+5. Amazon sign-ups and any KDP publishing (yes per item).
+6. KalpaGRStyle joins the demo account on 31 Dec (planned); chat extension name round 4.
+
+### Waiting on Akhil: laptop steps (short)
+- Oracle: create the free Ampere (A1) server for the company brain.
+- GitHub: set the coder token's Pull requests permission to write.
+- PinVeil: pick the domain and add its secret key.
+- Gumroad: publish the agent template changes.
+- Telegram: make the test bot for the Serverless check and save its token.
+- PayPal: add the PayPal keys to Netlify once PayPal verification clears (PayPal and Dodo both wait on the platforms).
+- Cloudflare Workers AI: check the token (401/402 errors).
+- Replit: decide which projects to keep before 9 Jan.
 
 ## 0. Late changes, 23 Dec 8:30 PM IST (these win over anything older below)
 

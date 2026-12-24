@@ -17,6 +17,13 @@ body.page { width: auto; min-height: 100svh; /* svh: Chrome 108+ */ background: 
 .proof { border-top: 3px solid var(--accent); }
 .stats { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; }
 @media (min-width: 560px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+/* v2.9 phone-width pass (break-ui): the title stays on one line; each tidy setting sits on its own row under its label */
+@media (max-width: 480px) { .top h1 { font-size: 24px; } }
+#h-tidy-a label[for] { display: block; margin-top: 16px; }
+#h-tidy-a select { display: block; width: 100%; margin-top: 8px; }
+#where-label { display: block; margin-top: 16px; font-weight: 600; }
+#list-more { margin-top: 8px; }
+.row:has(> #clean-dupes) { justify-content: flex-start; }
 .stats div { display: grid; gap: 2px; background: var(--surface-2); border-radius: var(--r-btn); padding: 12px; min-width: 0; }
 .stats b { font: 560 24px/1.15 var(--f-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .stats span { color: var(--muted); font-size: 12px; }

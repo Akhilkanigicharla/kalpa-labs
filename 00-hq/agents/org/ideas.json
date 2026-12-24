@@ -1383,6 +1383,22 @@
    "rice": 0.0,
    "id": "IDEA0086",
    "at": "2026-12-24T03:29:00Z"
+  },
+  {
+   "title": "Fix browser extension reliability to stop lost sales",
+   "kind": "reliability",
+   "why": "The 'Product manager, browser extensions' role has the highest activity (15 tasks) but the lowest rating (3.0 stars) and only 6 good results. This suggests significant friction or bugs causing poor user experience. Fixing these issues is the most direct way to improve professional perception and retain the largest active user base.",
+   "by": "product-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0087",
+   "at": "2026-12-24T03:55:51Z"
   }
  ]
 }

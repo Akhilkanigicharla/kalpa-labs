@@ -184,6 +184,7 @@ def run_checks(item, root, env):
                 shutil.copyfile(os.path.join(root, f), os.path.join(box, f))
         clean = ["env", "-i", "PATH=" + env.get("PATH", "/usr/bin:/bin"), "HOME=/tmp", "LANG=C.UTF-8", "PYTHONDONTWRITEBYTECODE=1"]
         if user:
+            os.chmod(box, 0o755)  # we still have to step into the folder after handing it over
             subprocess.run(["sudo", "chown", "-R", user, box], check=True)
             clean = ["sudo", "-u", user] + clean
         for c in item["check"]:

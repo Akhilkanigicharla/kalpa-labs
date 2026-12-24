@@ -35,6 +35,7 @@ try {
 	check("Ctrl+K puts you in the search box", (await pg.evaluate(() => document.activeElement?.id)) === "q");
 	await pg.keyboard.type("python dup");
 	await pg.waitForSelector(".results [role=option]");
+	await pg.waitForFunction(() => [...document.querySelectorAll(".results mark")].some((x) => x.textContent.toLowerCase().startsWith("dup")), null, { timeout: 5000 }).catch(() => {});
 	const marks = await pg.$$eval(".results mark", (m) => [...new Set(m.map((x) => x.textContent.toLowerCase()))]);
 	check("Every searched word is marked", marks.includes("python") && marks.some((m) => m.startsWith("dup")), marks.join(", "));
 	await pg.keyboard.press("ArrowDown");
@@ -44,6 +45,7 @@ try {
 	await pg.keyboard.press("Enter");
 	await pg.waitForURL(/#chat\//);
 	check("Enter opens the saved chat at the matching message", /#chat\/[^/]+\/\d+$/.test(pg.url()));
+	await pg.waitForSelector("mark.hl", { timeout: 5000 }).catch(() => {});
 	check("In the chat, the searched words are marked", (await pg.locator("mark.hl").count()) > 0);
 
 	await pg.goto(V("#search"));
@@ -52,8 +54,9 @@ try {
 	await pg.keyboard.press("/");
 	check("/ puts you in the search box", (await pg.evaluate(() => document.activeElement?.id)) === "q");
 	await pg.keyboard.type("refund");
+	await wait(400);   // let the typed words settle before the filter key
 	await pg.keyboard.press("Alt+2");
-	await wait(200);
+	await pg.waitForFunction(() => /from claude/.test(document.querySelector("#q")?.value ?? ""), null, { timeout: 3000 }).catch(() => {});
 	check("Alt+2 adds the Claude filter", /from claude/.test(await pg.inputValue("#q")) && (await pg.getAttribute('.site-tog[data-s="claude"]', "aria-pressed")) === "true");
 	await pg.keyboard.press("Alt+2");
 	await wait(200);

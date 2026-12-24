@@ -5,6 +5,7 @@ import { browser } from "wxt/browser";
 import * as db from "../../lib/db";
 import { messageChunks, parseChunkId } from "../../lib/chunk";
 import type { Chat } from "../../lib/model";
+import { downloadModel } from "../../lib/model-files";
 import type { MeaningRequest, MeaningStatus, QueryResult } from "../../lib/semantic";
 
 const ON = "meaning.on";
@@ -70,16 +71,24 @@ export async function turnOn(progress?: (text: string) => void): Promise<void> {
   await db.kvSet(ON, true);
   const stop = onStatus((s) => progress?.(s.phase === "downloading" && s.total ? `Downloading the meaning model: ${Math.floor((s.done / s.total) * 100)}%` : s.phase === "learning" ? `Learning your chats: ${s.done} of ${s.total} passages` : ""));
   try {
-    publish(await send<MeaningStatus>({ type: "meaning:download" }));
-    await new Promise<void>((res, rej) => {
-      const check = (s: MeaningStatus) => { if (s.phase === "ready" || s.phase === "learning") { un(); res(); } else if (s.phase === "off" || s.phase === "error") { un(); rej(new Error(s.error ?? "cancelled")); } };
-      const un = onStatus(check);
-      if (status.phase !== "downloading") check(status);
-    });
+    // The download runs here, in the page the person clicked in: in real Chrome the offscreen document's request to
+    // Hugging Face failed ("Failed to fetch") while the same request from this page works. The checked files go to the
+    // extension's shared cache, where the meaning document reads them.
+    pageDl = new AbortController();
+    publish({ phase: "downloading", done: 0, total: 0 });
+    try { await downloadModel((done, total) => publish({ phase: "downloading", done, total }), pageDl.signal); }
+    catch (e) {
+      const cancelled = (e as Error).message === "cancelled" || (e as Error).name === "AbortError";
+      publish(cancelled ? { phase: "off", done: 0, total: 0 } : { phase: "error", done: 0, total: 0, error: (e as Error).message });
+      throw cancelled ? new Error("cancelled") : e;
+    } finally { pageDl = null; }
+    const s = await send<MeaningStatus>({ type: "meaning:learn" });
+    publish(s.phase === "learning" ? s : { ...s, phase: "ready", error: undefined });
   } catch (e) { if (status.phase !== "ready" && status.phase !== "learning") await db.kvSet(ON, false); throw e; }
   finally { stop(); }
 }
-export async function cancelDownload() { await send({ type: "meaning:cancel" }).catch(() => {}); await db.kvSet(ON, false); }
+let pageDl: AbortController | null = null;
+export async function cancelDownload() { pageDl?.abort(); await send({ type: "meaning:cancel" }).catch(() => {}); await db.kvSet(ON, false); }
 export async function turnOff() {
   await dropOldData();
   await db.kvSet(ON, false);

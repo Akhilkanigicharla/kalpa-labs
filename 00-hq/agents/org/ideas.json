@@ -1287,6 +1287,38 @@
    "rice": 0.0,
    "id": "IDEA0080",
    "at": "2026-12-24T01:58:23Z"
+  },
+  {
+   "title": "Launch a 'Exam Kit Builder' API for LMS Integration",
+   "kind": "api",
+   "why": "The 'APIs' product line currently has 0 tasks and 0 good results, indicating a lack of active development or a missed opportunity. Given that Kalpa sells exam kits worldwide, providing an API to allow Learning Management Systems (LMS) or EdTech platforms to programmatically generate or fetch exam kits would create a B2B revenue stream. This leverages the existing 'exam kits' asset but packages it as a sellable service, addressing the 'earn more money' goal.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0081",
+   "at": "2026-12-24T02:26:25Z"
+  },
+  {
+   "title": "Refactor Browser Extension Onboarding to Reduce Churn",
+   "kind": "reliability",
+   "why": "The 'browser extensions' line has the highest activity (15 tasks) but the lowest rating (3.0 stars) and only 6 'good' results. This suggests that while users are engaging, the experience is not meeting expectations, leading to potential lost sales or negative reviews. A focused effort to improve the onboarding flow or fix common bugs (implied by the low rating relative to high task count) would improve reliability and professional perception, directly addressing the 'more professional/reliable' ",
+   "by": "product-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0082",
+   "at": "2026-12-24T02:26:25Z"
   }
  ]
 }

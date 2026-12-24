@@ -2243,7 +2243,7 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-24T04:54:08Z",
+  "updated": "2026-12-24T05:23:13Z",
   "kind": "review",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",

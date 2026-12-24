@@ -117,10 +117,7 @@ async function status() {
   }
   const nudge = quiet ? null : backupReminder({ lastFileAt: r.lastFileAt, sessions: r.sessions });
   $("nudge").hidden = !nudge; $("nudge").textContent = nudge ? `${nudge} Download one in Backups & settings.` : "";
-  // v2.6: one calm line that says the work is done, only when nothing else needs saying
-  const safe = r.stale == null && !b && !nudge && r.sessions > 0;
-  $("safe").hidden = !safe;
-  if (safe) $("safe-line").textContent = `${plural(r.sessions, "session")} saved · a new copy every 5 minutes`;
+  // v2.9 review: the "Your tabs are safe" card repeated the Protected chip and pushed the restore list down; the chip says it
   $("auto-text").textContent = r.stale != null ? "Auto-save paused" : r.lastSnapshot ? `Protected · ${relTime(r.lastSnapshot)}` : "Auto-save on";
   $("auto").title = "Tab Lifeboat copies every open window, tab and group every 5 minutes.";
 }

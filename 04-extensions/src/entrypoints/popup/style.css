@@ -234,13 +234,6 @@ html.panel #panel { display: none; }
 pre, samp, code { font-variant-numeric: slashed-zero; }
 .page kbd { font: 500 12px var(--f-mono); font-variant-numeric: slashed-zero; }
 
-/* v2.6 Lantern: "Your tabs are safe" card at the top of the popup */
-.safe { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-card); box-shadow: var(--shadow); }
-.safe[hidden] { display: none; }
-.safe-t { display: block; font: 600 17px/1.25 var(--f-display); }
-.safe-l { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.seal { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--accent-ink); flex: none; }
-.seal .ico { width: 20px; height: 20px; }
 select.tool { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 12px) 50%; background-size: 4px 4px; background-repeat: no-repeat; }
 
 /* ---- v2.7 sharing, invites, schedules, starter packs (Lantern tokens only; every tap target 44 px) */

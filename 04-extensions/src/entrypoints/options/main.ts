@@ -9,7 +9,7 @@ import { type Phase, planWord, type ProState } from "../../lib/pay";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
-import { INVITE_ERRORS, inviteText, inviteUrl } from "../../lib/refer"; import { askConsent } from "../../lib/consent";
+import { INVITE_ERRORS, inviteText, inviteUrl } from "../../lib/refer"; import { askConsent } from "../../lib/consent"; import "./nav";
 import { PACKS } from "../../lib/packs";
 import type { GroupRule } from "../../lib/autogroup";
 import { describe as describeSchedule, type Schedule } from "../../lib/schedule";

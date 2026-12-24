@@ -46,6 +46,20 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: chrome-pics, path: 04-extensions/src/design/review, retention-days: 7 }
+  e2e:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    defaults: { run: { working-directory: 04-extensions/src } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: 04-extensions/src/package-lock.json }
+      - run: npm ci && npx playwright install --with-deps chromium && npm run build
+      - name: Every existing Chrome test (each one runs even if an earlier one failed)
+        run: |
+          bad=""
+          for t in save-restore a11y load review v2 v28 newuser slop screens; do echo "::group::$t"; node tests/e2e/$t.e2e.mjs || bad="$bad $t"; echo "::endgroup::"; done
+          [ -z "$bad" ] || { echo "failed:$bad"; exit 1; }
   push-pictures:
     if: always() && github.event_name != 'pull_request'
     needs: [firefox, chrome-scale]
@@ -56,7 +70,7 @@ jobs:
       - env: { REF: "${{ github.sha }}", REPO: "${{ github.repository }}", TOKEN: "${{ github.token }}" }
         run: |
           cd out; printf '# Tab Lifeboat review pictures\n\nFrom commit %s. Not live.\n' "$REF" > README.md
-          git init -q -b shots/tlb-review
+          B="shots/tlb-review-${GITHUB_REF_NAME//\//-}"; git init -q -b "$B"
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Tab Lifeboat review pictures from $REF"
-          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" shots/tlb-review
+          git push -q -f "https://x-access-token:${TOKEN}@github.com/${REPO}.git" "$B"

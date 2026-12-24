@@ -1,7 +1,8 @@
 """Social Team videos with HyperFrames (A118): data -> HTML composition in Kalpa tokens -> 9:16 MP4.
 
-Two templates in social/video-templates/: `offer` (business, headline, up to 3 lines, price, WhatsApp) and
-`explainer` (our own SVG stickman: problem -> solution -> result). The property tour already exists as
+Three templates in social/video-templates/: `offer` (business, headline, up to 3 lines, price, WhatsApp),
+`explainer` (our own SVG stickman: problem -> solution -> result) and `product` (a Kalpa product's real screen, data in
+social/product_video.py, shots in social/shots.py). The property tour already exists as
 social/walkthrough.py (A96, photos -> Reel). Rendering uses HyperFrames (heygen-com/hyperframes, Apache-2.0, npm
 `hyperframes`, pinned) with CSS animations only: no GSAP, no web fonts from the internet, no paid API. Each
 project folder carries its own fonts, so the same data gives the same frames on every run.
@@ -22,12 +23,16 @@ import shutil
 import subprocess
 import sys
 
+from . import product_video, shots
 from .design import FONTS, clean
 
 HERE = pathlib.Path(__file__).resolve().parent
 TEMPLATES = HERE / "video-templates"
 HF_VERSION = "0.8.169"  # pinned, docs/toolkit/cloud-sessions.md
-W, H, SECONDS = 1080, 1920, 12
+W, H = 1080, 1920
+SECONDS = {"offer": 12, "explainer": 12, "product": 15}
+# Where check() looks: inside scene 1 (twice, for motion), scene 2, and the still end of the last scene.
+PEEK = {12: (1.0, 3.0, 6.5, 10.5), 15: (.5, 2.6, 8.7, 14.4)}
 FONT_FILES = ("anton-latin-400-normal.woff", "baloo-2-latin-800-normal.woff", "noto-sans-telugu-telugu-700-normal.woff")
 LANGS = {"en", "te", "tg", "hg"}  # our fonts cover Latin + Telugu; Hindi script needs a Devanagari font first
 # Latin, Latin-1 punctuation, general punctuation, Telugu block
@@ -79,14 +84,16 @@ def _size(text: str, big: int, small: int, short: int = 14, long: int = 50) -> i
 
 
 def validate(template: str, data: dict) -> dict:
-    if template not in LIMITS:
-        raise VideoDataError(f"template: one of {sorted(LIMITS)}")
+    if template not in SECONDS:
+        raise VideoDataError(f"template: one of {sorted(SECONDS)}")
     if not isinstance(data, dict):
         raise VideoDataError("data: must be a JSON object")
     lang = data.get("lang", "en")
     if lang not in LANGS:
         raise VideoDataError(f"lang: one of {sorted(LANGS)}")
     out = {"lang": "te" if lang == "te" else "en"}
+    if template == "product":
+        return {**out, **product_video.validate(data, _text, VideoDataError)}
     for key, (req, limit) in LIMITS[template].items():
         out[key] = _text(data, key, req, limit)
     out["whatsapp"] = _whatsapp(out["whatsapp"])
@@ -99,10 +106,16 @@ def validate(template: str, data: dict) -> dict:
 
 
 def fill(template: str, data: dict) -> str:
-    v = validate(template, data)
+    return page_from(template, validate(template, data))
+
+
+def page_from(template: str, v: dict) -> str:
     e = {k: html.escape(x) for k, x in v.items() if isinstance(x, str)}
-    if template == "offer":
-        e["lines_html"] = "\n    ".join(f'<div class="line l{i}">{html.escape(t)}</div>' for i, t in enumerate(v["lines"]))
+    if template == "product":
+        e = product_video.values(v, _size)
+    elif template == "offer":
+        e["shots_css"], e["marker"] = shots.CSS, shots.marker(1.4)
+        e["lines_html"] = shots.stack(v["lines"], 4.2)
         e["price_html"] = f'<div class="price">{e["price"]}</div>' if v["price"] else ""
         e["biz_size"] = str(_size(v["business"], 76, 52))
         e["head_size"] = str(_size(v["headline"], 150, 96))
@@ -117,8 +130,11 @@ def fill(template: str, data: dict) -> str:
 
 
 def build(template: str, data: dict, out: pathlib.Path) -> pathlib.Path:
-    page = fill(template, data)
+    v = validate(template, data)
+    page = page_from(template, v)
     (out / "fonts").mkdir(parents=True, exist_ok=True)
+    if template == "product":
+        product_video.write_screen(v, out / "screen.png")
     for f in FONT_FILES:
         shutil.copyfile(FONTS / f, out / "fonts" / f)
     (out / "index.html").write_text(page, encoding="utf-8")
@@ -152,24 +168,26 @@ def frame(video: pathlib.Path, t: float):
 
 
 def check(video: pathlib.Path) -> list[str]:
-    """Frame checks: 1080x1920, 12 s, every scene drawn (not blank), scenes differ, motion inside a scene."""
+    """Frame checks: 1080x1920, the right length, every scene drawn (not blank), scenes differ, motion inside scene 1."""
     from PIL import ImageChops, ImageStat  # noqa: PLC0415
     problems = []
     p = probe(video)
     if (p["width"], p["height"]) != (W, H):
         problems.append(f"size {p['width']}x{p['height']}, want {W}x{H}")
-    if abs(p["duration"] - SECONDS) > 0.3:
-        problems.append(f"duration {p['duration']:.2f} s, want {SECONDS}")
-    shots = {t: frame(video, t) for t in (1.0, 3.0, 6.5, 10.5)}
-    for t, img in shots.items():
+    peek = next((PEEK[s] for s in set(SECONDS.values()) if abs(p["duration"] - s) <= 0.3), None)
+    if not peek:
+        return problems + [f"duration {p['duration']:.2f} s, want {sorted(set(SECONDS.values()))}"]
+    early, one, two, three = peek
+    seen = {t: frame(video, t) for t in peek}
+    for t, img in seen.items():
         if max(ImageStat.Stat(img.convert("L")).stddev) < 8:
             problems.append(f"frame at {t}s looks blank")
     def diff(a, b):
-        return sum(ImageStat.Stat(ImageChops.difference(shots[a], shots[b]).convert("L")).mean)
-    for a, b in ((3.0, 6.5), (6.5, 10.5), (3.0, 10.5)):
+        return sum(ImageStat.Stat(ImageChops.difference(seen[a], seen[b]).convert("L")).mean)
+    for a, b in ((one, two), (two, three), (one, three)):
         if diff(a, b) < 2:
             problems.append(f"scenes at {a}s and {b}s look the same")
-    if diff(1.0, 3.0) < 0.2:
+    if diff(early, one) < 0.2:
         problems.append("no motion inside scene 1")
     return problems
 

@@ -9,10 +9,11 @@ import sys
 import tempfile
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
-from social import hfvideo  # noqa: E402
+from social import hfvideo, shots  # noqa: E402
 
 SAMPLES = pathlib.Path(__file__).parent / "video-samples"
 OFFER = json.loads((SAMPLES / "offer-salon.json").read_text(encoding="utf-8"))
+PROD = json.loads((SAMPLES / "product-tracker.json").read_text(encoding="utf-8"))
 EXPL = json.loads((SAMPLES / "explainer-te.json").read_text(encoding="utf-8"))
 
 
@@ -31,11 +32,13 @@ def test_samples_fill_every_placeholder():
         assert not re.search(r"\{\{\w+\}\}", page), tpl
         assert 'data-composition-id="main"' in page and 'data-duration="12"' in page
         assert "+91 98765 43210" in page
+    page = hfvideo.fill("product", PROD)
+    assert not re.search(r"\{\{\w+\}\}", page) and 'data-duration="15"' in page
 
 
 def test_no_network_no_paid_api():
     # every asset is local: no http(s) URL, no GSAP/CDN script, no external font
-    for tpl in ("offer", "explainer"):
+    for tpl in ("offer", "explainer", "product"):
         raw = (hfvideo.TEMPLATES / f"{tpl}.html").read_text(encoding="utf-8")
         assert not re.search(r"https?://|//cdn|<script", raw), tpl
 
@@ -99,12 +102,41 @@ def test_cli_reports_bad_data():
         assert hfvideo.main(["build", "--template", "offer", "--data", str(p), "--out", d + "/o"]) == 2
 
 
+def test_product_video_refuses_bad_data():
+    bad("product", {**PROD, "key": "tomorrow"}, "word of the hook")
+    bad("product", {**PROD, "url": "github.com/x/y"}, "url")          # never the code repository
+    bad("product", {**PROD, "url": "evil.example/kits"}, "url")
+    bad("product", {**PROD, "screen": "../../etc/passwd"}, "picture inside")
+    bad("product", {**PROD, "screen": "README.md"}, "picture inside")
+    bad("product", {**PROD, "screen": "04-extensions/site/shots/popup-light.png"}, "sharp")  # 358 px wide
+    bad("product", {**PROD, "targets": PROD["targets"][:1]}, "2 or 3")
+    bad("product", {**PROD, "targets": [{**PROD["targets"][0], "x": 700}] * 2}, "outside")
+    bad("product", {**PROD, "targets": [{**PROD["targets"][0], "y": True}] * 2}, "number")
+    bad("product", {**PROD, "lines": ["one"]}, "2 or 3")
+    page = hfvideo.fill("product", {**PROD, "hook": "<b>Today</b> what?", "key": "today"})
+    assert "<b>Today" not in page and '<span class="key">Today' in page
+
+
+def test_shots():
+    # a bracket snaps on only after the scan line has passed the place, in order, never two at once
+    t = [{"x": 0, "y": 500, "w": 90, "h": 50, "label": "B"}, {"x": 0, "y": 100, "w": 90, "h": 50, "label": "A & a"},
+         {"x": 100, "y": 100, "w": 90, "h": 50, "label": "C"}]
+    out = shots.focus(t, 1, 1000, 4, 4)
+    at = [float(x) for x in re.findall(r"--at:([\d.]+)s", out)]
+    assert at == sorted(at) and all(b - a >= .5 for a, b in zip(at, at[1:]))
+    assert at[0] >= shots.scan_time(150, 1000, 4, 4) - .01 and "A &amp; a" in out
+    # each landing presses the cards already there: 3 cards = 2 + 1 + 0 presses
+    assert shots.stack(["a", "b", "c"], 1).count("press ") == 3
+    assert shots.underline("No key here", "zebra", 1) == "No key here"
+    assert not re.search(r"(?<![-\w])(?:width|height|top|left)\s*:[^;}]*;?[^{}]*\}\s*to", shots.CSS)
+
+
 def test_render_and_frames():
     if os.environ.get("KL_RENDER") != "1":
         print("  (render skipped: set KL_RENDER=1)")
         return
     with tempfile.TemporaryDirectory() as d:
-        for tpl, data in (("offer", OFFER), ("explainer", EXPL)):
+        for tpl, data in (("offer", OFFER), ("explainer", EXPL), ("product", PROD)):
             proj, mp4 = pathlib.Path(d) / tpl, pathlib.Path(d) / f"{tpl}.mp4"
             hfvideo.build(tpl, data, proj)
             hfvideo.render(proj, mp4)

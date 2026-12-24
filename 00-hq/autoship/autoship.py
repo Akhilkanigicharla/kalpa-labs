@@ -603,6 +603,16 @@ def gate_runs(runs, sha, since):
     return best
 
 
+def red_elsewhere(ref, token):
+    """{branch: jobs that failed} for the newest failed Kalpa quality run of up to 6 other branches."""
+    seen = {}
+    for r in gh_get(f"/repos/{REPO}/actions/workflows/quality.yml/runs?status=failure&per_page=30", token).get("workflow_runs", []):
+        if r["head_branch"] != ref and r["head_branch"] not in seen and len(seen) < 6:
+            jobs = gh_get(f"/repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100", token).get("jobs", [])
+            seen[r["head_branch"]] = {j["name"] for j in jobs if j.get("conclusion") == "failure"}
+    return seen
+
+
 def cmd_wait(a, env, sleep=time.sleep):
     """Dispatch each gate workflow on a ref that points at this exact commit and wait until all have passed on it.
     --reuse: a gate that already passed on this commit (e.g. a push run) is not run again. A moving branch (main: the agents
@@ -643,7 +653,7 @@ def cmd_wait(a, env, sleep=time.sleep):
                 jobs = [j["name"] for r in done.values() if r.get("conclusion") != "success"
                         for j in gh_get(f"/repos/{REPO}/actions/runs/{r['id']}/jobs?per_page=100", token).get("jobs", [])
                         if j.get("conclusion") not in ("success", "skipped")]
-                note(a, "these checks failed: " + ", ".join(jobs[:6]))
+                note(a, "these checks failed: " + ", ".join(jobs[:6]), give_back=B.shared_failure(jobs, red_elsewhere(ref, token)))
                 return 1
             if all(wf in done for wf in gates):
                 print("gates passed: " + ", ".join(f"{wf} {done[wf]['html_url']}" for wf in gates))

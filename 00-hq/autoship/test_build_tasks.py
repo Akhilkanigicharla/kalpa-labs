@@ -143,6 +143,17 @@ class Builder(unittest.TestCase):
         self.assertEqual((it["status"], it["tries"]), ("ready", 1))
         self.assertTrue(it["why_status"].startswith("no free machine"))
 
+    def test_checks_that_are_red_everywhere_are_not_the_tasks_fault(self):
+        others = {"a": {"hygiene", "x"}, "b": {"hygiene"}}
+        self.assertTrue(B.shared_failure(["hygiene"], others))
+        self.assertFalse(B.shared_failure(["hygiene", "x"], others))
+        self.assertFalse(B.shared_failure([], others))
+
+    def test_an_extra_file_is_left_out_not_fatal(self):
+        ok, problems, _ = self.build(GOOD + "\n=== NEW 01-botbhai/botbhai/__init__.py\nx = 1\n")
+        self.assertTrue(ok, problems)
+        self.assertFalse(os.path.exists(os.path.join(self.root, "01-botbhai/botbhai/__init__.py")))
+
     def test_site_rules_stay_as_they_were(self):
         self.assertIs(B.profile(POL, {"id": "S1"}), POL)
         self.assertFalse(A.path_ok(CODE, POL)[0])  # a site fix may not reach into BotBhai, and nothing here deploys by itself

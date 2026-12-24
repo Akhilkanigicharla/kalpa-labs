@@ -24,7 +24,10 @@ LOCAL_CHARS = 18000  # the model on the runner has a 16,384-token window: prompt
 BUILD_SYS = """You are a careful software engineer in the Kalpa Labs repo. Do exactly the TASK, nothing else, in the house style of the
 files shown. Small, readable code; standard library only (no new packages); validate input; no network calls in tests.
 Never touch prices, payments, legal text, secrets or outside scripts. Every logic change needs a real test in the test file.
-A code file stays at or under 300 lines. Answer ONLY with file blocks, no explanation:
+A code file stays at or under 300 lines. Write only the files named in the task, no __init__.py. Tests are run from the repo
+root as plain scripts (python3 path/to/test_x.py); our folders are not installed packages, so a Python test starts with
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))) (or the folder of the file it tests), imports that file by its
+bare name (import presend) and ends with unittest.main(). Answer ONLY with file blocks, no explanation:
 
 === EDIT path/of/existing/file
 <<<<<<< SEARCH
@@ -124,9 +127,13 @@ def apply_answer(text, item, root):
     """Writes the blocks into root. All or nothing. -> problems ([] = applied)."""
     text = (text or "") + "\n=== END\n"
     out, bad = {}, []
-    for kind, path, body in BLOCK_RX.findall(text):
-        if path not in item["files"]:
-            bad.append(f"{path} is not one of this task's files")
+    blocks = BLOCK_RX.findall(text)
+    extra = [path for _, path, _ in blocks if path not in item["files"]]
+    if extra and len(extra) == len(blocks):
+        return [f"{extra[0]} is not one of this task's files"]
+    for kind, path, body in blocks:
+        if path in extra:  # never written; the task's own test decides whether the rest stands without it
+            print(f"  left out {path}: not one of this task's files", file=sys.stderr)
             continue
         if kind == "NEW":
             if path not in item["new_files"]:
@@ -204,6 +211,12 @@ def run_checks(item, root, env):
         return ""
     finally:
         subprocess.run((["sudo"] if user else []) + ["rm", "-rf", box], check=False)
+
+
+def shared_failure(jobs, others):
+    """True when every job that failed here also failed on two or more other branches' newest runs: then the checks themselves are
+    red (a scanner, a blocked download), not this task's code. others = {branch: set of failed job names}."""
+    return bool(jobs) and all(sum(j in failed for failed in others.values()) >= 2 for j in jobs)
 
 
 # ------------------------------------------------------------------ write, test, repair

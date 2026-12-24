@@ -51,4 +51,4 @@ For the next session on the marketing team. Read this, then `00-hq/marketing/swa
 - Reach reality on 24 Dec: the only live channel is the Kalpa Labs Telegram channel with 2 members. Real traffic needs brand
   accounts (Mastodon/Bluesky are free with no review; Product Hunt/Show HN need Akhil's own accounts) or search (IndexNow
   already pings Bing/Yandex). Name clash found: nexware s.r.o. (Slovakia) sells another "Tab Lifeboat" (tablifeboat.com,
-  Chrome/Edge/Firefox, launched Oct 2026); raised with Akhil.
+  Chrome/Edge/Firefox, launched Oct 2026); Akhil chose to keep the name on 23 Dec, so posts link straight to our page, never "search for Tab Lifeboat".

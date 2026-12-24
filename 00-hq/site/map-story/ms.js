@@ -17,7 +17,7 @@
   if (page === "download") {
     // Map Story: "mapstory" or the two-skill pack "storypack"; Chart Story: "chartstory" or "storypack" (22 Dec 2026).
     var pack = unlock("storypack"), found = false;
-    [["map", unlock("mapstory") || pack, "map-story.zip"], ["chart", unlock("chartstory") || pack, "chart-story.zip"]].forEach(function (k) {
+    [["map", unlock("mapstory") || pack || unlock("mapstory-pro"), "map-story.zip"], ["chart", unlock("chartstory") || pack, "chart-story.zip"]].forEach(function (k) {
       var skill = k[0], u = k[1], fallback = k[2];
       if (!u) return;
       found = true;

@@ -213,10 +213,10 @@ export async function askChange(req, { env = process.env, store, ip, now = Date.
 }
 
 // POST /map-story/api/file {unlock, skill}: a skill zip for a paid, unrefunded unlock. skill "map" (default) or "chart".
-// "storypack" (both skills, 22 Dec 2026) unlocks either. The worker uploads each zip to Blobs (skill:zip, chart:zip) from
+// "storypack" (both skills, 22 Dec 2026) unlocks either; "mapstory-pro" (Studio Pro lifetime, 23 Dec 2026) adds the map skill. The worker uploads each zip to Blobs (skill:zip, chart:zip) from
 // the repo, so the file a buyer gets is always the tested one.
 export const SKILLS = {
-  map: { key: "skill:zip", unlocks: ["mapstory", "storypack"], file: /^map-story-v[0-9.]+\.zip$/, fallback: "map-story.zip", name: "Map Story" },
+  map: { key: "skill:zip", unlocks: ["mapstory", "storypack", "mapstory-pro"], file: /^map-story-v[0-9.]+\.zip$/, fallback: "map-story.zip", name: "Map Story" },
   chart: { key: "chart:zip", unlocks: ["chartstory", "storypack"], file: /^chart-story-v[0-9.]+\.zip$/, fallback: "chart-story.zip", name: "Chart Story" },
 };
 

@@ -184,3 +184,27 @@ test("skill file: Chart Story for chartstory or storypack; the pack also gets Ma
   const odd = await skillFile(post("/map-story/api/file", { unlock: unlock("chartstory"), skill: "chart" }), { ...opts, ip: ip() });
   assert.match(odd.headers.get("content-disposition"), /filename="chart-story\.zip"/);
 });
+
+test("Studio Pro (23 Dec 2026 proposal): lifetime and 30-day pass in rupees and dollars, all off sale until Akhil's yes", () => {
+  const want = { "mapstory-pro-in": [99900, "INR", 0, "mapstory-pro"], "mapstory-pro-intl": [1900, "USD", 0, "mapstory-pro"],
+    "mapstory-pass-in": [24900, "INR", 30, "mapstory-pass"], "mapstory-pass-intl": [500, "USD", 30, "mapstory-pass"] };
+  for (const [id, [amount, currency, days, unlocks]] of Object.entries(want)) {
+    const it = CATALOG.items[id];
+    assert.deepEqual([it.amount, it.currency, it.days, it.unlocks], [amount, currency, days, unlocks], id);
+    assert.equal(it.on_sale, false, `${id} must stay off sale until Akhil's yes`);
+    assert.equal(it.app, "/map-story/");
+  }
+});
+
+test("skill file: Studio Pro lifetime gets the Map Story skill as a bonus; the 30-day pass does not", async () => {
+  const s = memStore();
+  await s.set("skill:zip", "PK\u0003\u0004zip", { metadata: { name: "map-story-v1.1.0.zip" } });
+  const pro = await skillFile(post("/map-story/api/file", { unlock: unlock("mapstory-pro") }), { env: RZ, store: s, ip: ip(), fetchImpl: rzp() });
+  assert.equal(pro.status, 200);
+  const pass = { item: "mapstory-pass", pid: "pay_MAPS0002", exp: Math.floor(Date.now() / 1000) + 86400 };
+  pass.sig = unlockSig(pass, unlockKey(RZ));
+  const r = await skillFile(post("/map-story/api/file", { unlock: pass }), { env: RZ, store: s, ip: ip(), fetchImpl: rzp() });
+  assert.equal(r.status, 402);
+  const chart = await skillFile(post("/map-story/api/file", { unlock: unlock("mapstory-pro"), skill: "chart" }), { env: RZ, store: s, ip: ip(), fetchImpl: rzp() });
+  assert.equal(chart.status, 402, "Map Story Pro is not Chart Story");
+});

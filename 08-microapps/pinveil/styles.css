@@ -722,3 +722,13 @@ tr.fresh td{animation:freshRow 2.4s ease-out 1}
 .pairbadge[data-pairing=expired] .pdot,.pairbadge[data-pairing=rejected] .pdot{background:var(--bad)}
 @keyframes pv-blink{50%{opacity:.25}}
 @media (prefers-reduced-motion:reduce){.timeline li.fresh,.pairbadge .pdot{animation:none}}
+/* owner admin page */
+.admin .switches{display:grid;gap:8px;margin:12px 0}
+.admin .sw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.admin .sw-row p{margin:2px 0 0}
+.admin .switch{min-height:44px;min-width:96px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--fg);font:600 var(--t-sm,14px)/1 var(--f-body);cursor:pointer}
+.admin .switch.on{background:color-mix(in oklab,var(--ok) 16%,var(--panel));border-color:color-mix(in oklab,var(--ok) 50%,var(--line))}
+.admin .list li{padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.admin #detail:focus{outline:none}
+.admin #searchForm input{flex:1 1 200px;min-height:44px}
+.admin #planForm select,.admin #planForm input{min-height:44px}

@@ -51,7 +51,7 @@
     var headers = { accept: "application/json" };
     if (opts.body !== undefined) headers["content-type"] = "application/json";
     if (method !== "GET") headers["x-pinveil-csrf"] = "1";      // dashboard routes refuse state changes without it
-    if (opts.key) headers.authorization = "Bearer " + opts.key;  // sandbox only: a one-hour demo key, never a real one
+    if (opts.key) headers.authorization = "Bearer " + opts.key;  // the sandbox's one-hour demo key, or the admin token on admin/ (never a business's secret key)
     if (opts.etag) headers["if-none-match"] = opts.etag;
     return g.fetch(BASE + path, {
       method: method, headers: headers, credentials: "same-origin", cache: "no-store",
@@ -129,7 +129,7 @@
     dash: {
       me: function () { return get("/dash/me"); },
       plan: function () { return get("/dash/plan"); },
-      registerOptions: function (name) { return post("/dash/register/options", name ? { name: name } : {}); },
+      registerOptions: function (name, recovery) { return post("/dash/register/options", recovery ? { recovery: recovery } : name ? { name: name } : {}); },
       registerVerify: function (response) { return post("/dash/register/verify", { response: response }); },
       loginOptions: function () { return post("/dash/login/options", {}); },
       loginVerify: function (response) { return post("/dash/login/verify", { response: response }); },
@@ -152,6 +152,20 @@
       resend: function (id, evt, mode) { return post("/dash/projects/" + enc(id) + "/events/" + enc(evt) + "/resend", { mode: mode }); },
       // paid plans: the signed unlock the Kalpa app checkout left in this browser (POST /dash/billing/redeem)
       redeem: function (unlock) { return post("/dash/billing/redeem", { unlock: unlock }); }
+    },
+
+    // Owner admin (/admin/*, Kalpa admins only): every call carries the admin token the operator typed into admin/ for this
+    // tab (sessionStorage, never sent anywhere else). The server checks it on every call.
+    admin: {
+      owners: function (k, qq) { return request("GET", "/admin/owners?" + q({ q: qq, limit: 100 }), { key: k, retry: false }); },
+      owner: function (k, id) { return request("GET", "/admin/owners/" + enc(id), { key: k, retry: false }); },
+      block: function (k, id, blocked, reason) { return post("/admin/owners/" + enc(id) + "/block", { blocked: !!blocked, reason: reason || "" }, { key: k }); },
+      setPlan: function (k, id, plan, until) { return post("/admin/owners/" + enc(id) + "/plan", { plan: plan, until: until || null }, { key: k }); },
+      recovery: function (k, id) { return post("/admin/owners/" + enc(id) + "/recovery", {}, { key: k }); },
+      errors: function (k) { return request("GET", "/admin/errors?limit=50", { key: k, retry: false }); },
+      log: function (k) { return request("GET", "/admin/log?limit=50", { key: k, retry: false }); },
+      switches: function (k) { return request("GET", "/admin/switches", { key: k, retry: false }); },
+      setSwitches: function (k, v) { return request("PUT", "/admin/switches", { key: k, body: v }); }
     },
 
     // The visitor's region from the company site's GET /api/region ({region:"in"|"intl"}), or null. Same origin, no cookies.

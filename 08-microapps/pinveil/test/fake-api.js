@@ -57,6 +57,7 @@ function createFake(opts = {}) {
     if (u.pathname.startsWith("/__test/layout")) { const s = st.sessions.get(qp("s")); return out(200, s ? { layout: s.lays[s.taps.length], k: s.shifts && s.shifts[s.taps.length] } : null); }
     if (route === "health") return out(st.health.status, st.health.body);
     if (route.startsWith("dash/")) return dash(method, route.slice(5), b, headers);
+    if (route.startsWith("admin/")) return admin(method, route.slice(6), b, auth, qp);
     if (st.demoDown) return err(503, "not_configured", "PinVeil server checking isn't switched on yet.");
 
     if (method === "POST" && route === "demo/enrol") {
@@ -189,6 +190,32 @@ function createFake(opts = {}) {
     const body = JSON.stringify(obj), tag = 'W/"' + crypto.createHash("sha256").update(body).digest("base64url").slice(0, 27) + '"';
     if (String(headers["if-none-match"] || "") === tag) return { status: 304, body: "", headers: { etag: tag, "cache-control": "no-store" } };
     return { status, body, headers: { "content-type": "application/json", "cache-control": "no-store", etag: tag } };
+  }
+
+  // owner admin (/admin/*): token-locked, in memory
+  function admin(method, r, b, auth, qp) {
+    if (!opts.adminToken) return err(404, "not_found", "No such route.");
+    if (auth !== opts.adminToken) return err(401, "admin_only", "Admin token needed.");
+    st.adminLog = st.adminLog || []; st.switches = st.switches || { sessions: true, demo: true, signups: true, webhooks: true };
+    st.customers = st.customers || [{ id: "own_aaaaaaaaaaaaaaaa", name: "Corner Gym", created: iso(Date.now() - 864e5), last_seen: iso(Date.now()), plan: "starter", plan_until: null, projects: 1, passkeys: 1, blocked: false, blocked_reason: null },
+      { id: "own_bbbbbbbbbbbbbbbb", name: "Asha's Café", created: iso(Date.now() - 2 * 864e5), last_seen: null, plan: "free", plan_until: null, projects: 0, passkeys: 1, blocked: false, blocked_reason: null }];
+    const log = (action, more) => st.adminLog.unshift({ id: "adm_" + tok(8), at: iso(Date.now()), action, ...more });
+    const parts = r.split("/"), who = st.customers.find((c) => c.id === parts[1]);
+    if (r.startsWith("owners?") || r === "owners") {
+      const q = qp("q").toLowerCase();
+      const data = st.customers.filter((c) => !q || c.name.toLowerCase().includes(q) || c.id.includes(q));
+      return out(200, { data, total: data.length });
+    }
+    if (parts[0] === "owners" && !who) return err(404, "not_found", "No such customer.");
+    if (parts[0] === "owners" && parts.length === 2) { log("viewed_as_customer", { owner: who.id }); return out(200, { owner: who, limits: PLANS[who.plan], projects: who.projects ? [{ id: "prj_x", name: "Front desk", created: iso(Date.now()), origins: ["https://gym.example"], keys: { test: true, live: true }, webhooks: { test: false, live: true }, usage_this_month: { month: "2026-12", live: 12, test: 40 } }] : [] }); }
+    if (parts[2] === "block") { log(b.blocked ? "blocked" : "unblocked", { owner: who.id, reason: b.reason }); who.blocked = !!b.blocked; who.blocked_reason = b.blocked ? b.reason : null; return out(200, who); }
+    if (parts[2] === "plan") { log("plan_set", { owner: who.id, plan: b.plan }); who.plan = b.plan; who.plan_until = b.until; return out(200, who); }
+    if (parts[2] === "recovery") { log("signin_help", { owner: who.id }); return out(200, { link: "https://pinveil.test/pinveil/dashboard/#recover=pvr_" + "x".repeat(32), expires_at: iso(Date.now() + 18e5), note: "Send this link to the customer yourself." }); }
+    if (r.startsWith("errors")) return out(200, { data: st.adminErrors || [{ at: iso(Date.now()), route: "dash/projects/:id/usage", message: "blob read failed", owner: "own_aaaaaaaaaaaaaaaa" }], next: null });
+    if (r.startsWith("log")) return out(200, { data: st.adminLog, next: null });
+    if (r === "switches" && method === "GET") return out(200, st.switches);
+    if (r === "switches" && method === "PUT") { log("switches", b); Object.assign(st.switches, b); return out(200, st.switches); }
+    return err(404, "not_found", "No such admin route.");
   }
 
   // window.fetch for jsdom: same answers, as a minimal Response

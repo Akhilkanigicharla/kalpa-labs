@@ -101,6 +101,23 @@
   function nameProblem(v) { v = v.trim(); return !v ? "Give your business a name." : v.length > 60 ? "Keep it to 60 characters." : ""; }
   bizName.addEventListener("blur", function () { if (bizName.value) { bizErr.textContent = nameProblem(bizName.value); bizName.setAttribute("aria-invalid", String(!!bizErr.textContent)); } });
   bizName.addEventListener("input", function () { if (bizName.getAttribute("aria-invalid") === "true") { bizErr.textContent = nameProblem(bizName.value); bizName.setAttribute("aria-invalid", String(!!bizErr.textContent)); } });
+  // sign-in help: /dashboard/#recover=pvr_… from the admin page adds a passkey to the account (one use, 30 minutes)
+  var recovery = (function () { var m = /^#recover=(pvr_[A-Za-z0-9_-]{32})$/.exec(g.location.hash || ""); return m ? m[1] : null; })();
+  if (recovery) {
+    try { g.history.replaceState(null, "", g.location.pathname + g.location.search); } catch (e) { /* old browser */ }   // keep it out of history
+    $("recoverCard").classList.remove("hidden");
+    $("recoverBtn").addEventListener("click", function () {
+      var btn = $("recoverBtn");
+      if (!canPasskey || btn.disabled) return;
+      setBusy(btn, true, "Waiting for your passkey…"); authMsg("");
+      D.registerOptions(null, recovery).then(function (o) { return g.navigator.credentials.create({ publicKey: creationOptions(o) }); })
+        .then(function (c) { if (!c) throw new Error("No passkey was made."); return D.registerVerify(credJSON(c)); })
+        .then(function () { recovery = null; $("recoverCard").classList.add("hidden"); return start(); })
+        .then(function () { S.toast("New passkey added. Use it to sign in from now on."); })
+        .catch(function (err) { authMsg(err instanceof A.ApiError ? err.message : passkeyError(err, true), "bad"); })
+        .then(function () { setBusy(btn, false); });
+    });
+  }
   $("signupForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var p = nameProblem(bizName.value), btn = $("signupBtn");

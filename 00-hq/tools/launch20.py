@@ -94,7 +94,7 @@ def check_page(p: Path) -> list[tuple[str, int, str, str]]:
     links = set(re.findall(r'href="(/(?:privacy|terms|refunds|cookies|shipping)(?:\.html)?/?)(?:#[^"]*)?"', src))
     norm = {re.sub(r"(\.html)?/?$", "", h) for h in links}
     if not legal_page:
-        own_priv = re.search(r'href="(\./)?privacy(\.html)?/?"', src)  # an app's own privacy page (PinVeil, Kalpa QR)
+        own_priv = re.search(r'href="(\.\.?/)*privacy(\.html)?/?"', src)  # an app's own privacy page (PinVeil, Kalpa QR)
         add("/privacy" in norm or own_priv or "https://kalpalabs.dpdns.org/privacy" in low, 1, "Privacy link", "no link to /privacy", warn=app_screen)
         add("/terms" in norm or "https://kalpalabs.dpdns.org/terms" in low, 2, "Terms link", "no link to /terms", warn=app_screen)
         if sells(src):

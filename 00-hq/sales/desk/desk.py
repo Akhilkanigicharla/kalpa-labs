@@ -15,8 +15,7 @@ mailbox (info@, hello@ ...) on the organisation's own domain in India, or the US
 (CAN-SPAM). Never personal or webmail addresses cold, never EU/UK cold (GDPR, PECR), never anyone on suppress.json.
 Every email names the real sender and carries an opt-out line. No bought lists, no scraping beyond Kalpa Leads' rules,
 no bulk: at most `per_day` new emails, one per domain, and a near-duplicate check against the last 30 days.
-The pipeline is kept only encrypted (box.sh, secret SALES_KEY): this repo is public and so are its downloads. suppress.json and
-taps.json hold keyed hashes only.
+The pipeline is kept only encrypted (box.sh, secret SALES_KEY): this repo and its downloads are public. suppress.json and taps.json hold only keyed hashes.
 Run: python3 desk.py run --leads 'leads/*.csv' --state state.json [--dry-run] [--now ISO] | report --state state.json
 """
 import argparse, csv, glob, json, os, re, sys, urllib.request

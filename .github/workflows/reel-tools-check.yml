@@ -1,0 +1,44 @@
+# A622: cloud test of the 24 Dec 2026 reel tools. No secrets, read-only token, nothing published.
+# 1) ffmpeg-skill at its pinned commit: probe, cut and verify a clip made on the runner.
+# 2) the Instagram draft checker and the vendored-skills check.
+name: Reel tools check
+on:
+  push:
+    paths:
+      - ".github/workflows/reel-tools-check.yml"
+      - "00-hq/tools/ffmpeg_skill.sh"
+      - "00-hq/tools/test_vendored_skills.py"
+      - "00-hq/marketing/ig_lint.py"
+      - "00-hq/marketing/test_ig_lint.py"
+      - "00-hq/vendor/instagram-agent-skill/**"
+      - ".claude/skills/video-edit/**"
+  workflow_dispatch:
+permissions: { contents: read }
+concurrency: { group: "reel-tools-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: ffmpeg
+        run: command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Vendored skills and Instagram checker
+        run: |
+          python3 00-hq/tools/test_vendored_skills.py
+          python3 00-hq/marketing/test_ig_lint.py
+      - name: ffmpeg-skill at the pinned commit
+        run: |
+          set -euo pipefail
+          DIR=$(bash 00-hq/tools/ffmpeg_skill.sh)
+          echo "pinned commit: $(git -C "$DIR" rev-parse HEAD)"
+          mkdir -p "$RUNNER_TEMP/v" && cd "$RUNNER_TEMP/v"
+          ffmpeg -loglevel error -f lavfi -i testsrc=duration=8:size=1080x1920:rate=30 -f lavfi -i sine=frequency=440:duration=8 \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest clip.mp4
+          python3 -I "$DIR/scripts/probe.py" clip.mp4 --compact
+          python3 -I "$DIR/scripts/cut.py" clip.mp4 --start 1 --end 4 --accurate -o cut.mp4 --json-brief | head -c 1500
+          D=$(python3 -I "$DIR/scripts/probe.py" cut.mp4 --field duration)
+          echo "cut length: $D s (asked for 3)"
+          python3 -c 'import sys; d=float(sys.argv[1]); sys.exit(0 if abs(d-3.0) < 0.2 else 1)' "$D"
+          python3 -I "$DIR/scripts/verify.py" clip.mp4 --quick --duration 3 | tail -n 25

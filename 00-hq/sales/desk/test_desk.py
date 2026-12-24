@@ -165,6 +165,9 @@ check(any("link" in p for p in R.lint("x", "Hi team, see https://evil.example/a"
       any("link" in p for p in R.lint("x", "Hi team, see www.evil.example now", [])), "a link the model wrote stops the draft")
 old = {"x": {**rec, "stage": "sent", "touches": 1, "sent_at": NOW.isoformat(), "at": NOW.isoformat()}}
 check("last week" not in D.follow_ups(old, NOW + timedelta(days=6), sender)[0]["body"], "the follow-up makes no false claim about when")
+two = {"x": {**rec, "id": "x", "email": "hello@sriacademy.in", "stage": "sent", "touches": 1, "sent_at": NOW.isoformat(), "at": NOW.isoformat()}}
+check(D.follow_ups(two, NOW + timedelta(days=6), sender, suppressed=R.stop_marks("info@sriacademy.in")) == [] and two["x"]["stage"] == "stopped",
+      "no follow-up to an organisation that said stop through another address")
 a2 = SimpleNamespace(**{**vars(args), "suppress": os.path.join(d, "fresh.json")})
 json.dump({"hashes": []}, open(a2.suppress, "w"))
 json.dump({**json.load(open(a2.state)), "stops": ["f" * 64]}, open(a2.state, "w"))

@@ -138,11 +138,13 @@ def apply_taps(pipe, taps, suppress, mark):
     return mark
 
 
-def follow_ups(pipe, now, sender, cfg=CFG):
+def follow_ups(pipe, now, sender, cfg=CFG, suppressed=()):
     """Deals that need a follow-up card now, and deals to close (no reply after the last touch)."""
     due = []
     for rec in pipe.values():
-        if rec["stage"] == "sent" and rec.get("touches", 0) < cfg["max_touches"] and \
+        if rec["stage"] in ("card", "sent", "follow_card") and stop_marks(rec["email"]) & set(suppressed):  # their organisation said stop elsewhere
+            rec["stage"], rec["at"] = "stopped", now.isoformat()
+        elif rec["stage"] == "sent" and rec.get("touches", 0) < cfg["max_touches"] and \
                 business_days(datetime.fromisoformat(rec["sent_at"]), now) >= cfg["follow_up_business_days"]:
             rec["subject"] = ("Following up: " + rec["subject"])[:80]  # a new email, so never a fake "Re:"
             rec["body"] = (f"Hi {rec['name']} team,\n\nI wrote to you a few days ago and wanted to check "
@@ -236,7 +238,7 @@ def run(a, env, ask=free_models, send=telegram):
     else:
         leads = [r for f in sorted(glob.glob(a.leads)) for r in csv.DictReader(open(f, encoding="utf-8-sig"))]
         picked, why = pick(leads, st["leads"], set(sup_doc["hashes"]), sender["postal"], now, CFG)
-        due = follow_ups(st["leads"], now, sender)
+        due = follow_ups(st["leads"], now, sender, suppressed=sup_doc["hashes"])
     recent = [r.get("text", "") for r in st["leads"].values() if r.get("made_at", "") >= (now - timedelta(days=30)).isoformat()]
     cards = [(rec, True) for rec in due]
     for lead in picked:

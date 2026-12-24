@@ -35,12 +35,12 @@ class Runner(unittest.TestCase):
         self.assertEqual([t["id"] for t in R.pick(q, 3)], ["c", "a"])
 
     def test_pass_writes_knowledge_and_reads_repo_and_playbook(self):
-        post = fake_post(["<think>x</think>Pitch: free 14-day pilot.", "PASS"])
+        post = fake_post(["<thought>x</thought><think>x</think>Pitch: free 14-day pilot.", "PASS"])
         res = R.work(self.task, self.env, post, self.root)
         self.assertEqual(R.apply(self.task, res, self.root), "review")
         out = open(os.path.join(self.root, self.task["output"])).read()
         self.assertIn("free 14-day pilot", out)
-        self.assertNotIn("<think>", out)
+        self.assertFalse("<think>" in out or "<thought>" in out)
         prompt = post.calls[0][1]["messages"]
         self.assertIn("Close deals kindly.", prompt[0]["content"])
         self.assertIn("BotBhai pilot is free.", prompt[1]["content"])

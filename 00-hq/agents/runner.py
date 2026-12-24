@@ -12,7 +12,7 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import memory  # noqa: E402  A171 lesson memory
-import facts_check  # noqa: E402  A479 claim check in code before Vigil
+import facts_check, draft_checks  # noqa: E401,E402  A479 claim check in code before Vigil; leak cuts (24 Dec 2026)
 import team_checks  # noqa: E402  A491 legal quotes, advisory sources + maths checked in code before Vigil
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org"))
 import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
@@ -469,8 +469,8 @@ def call(models, messages, env, post):
             if choice.get("finish_reason") == "length":  # ran out of room mid-answer: never accept half a draft
                 print(f"  model {model} cut off (finish_reason=length), trying the next model", file=sys.stderr)
                 continue
-            text = re.sub(r"<think>[\s\S]*?</think>", "", text)
-            if "<think>" in text:  # opened thinking that never closed: the answer is missing
+            text = re.sub(r"<(think|thought)>[\s\S]*?</\1>", "", text)  # gemma wraps thinking in <thought> (24 Dec 2026)
+            if "<think>" in text or "<thought>" in text:  # opened thinking that never closed: the answer is missing
                 print(f"  model {model} returned unclosed <think>, trying the next model", file=sys.stderr)
                 continue
             text = text.strip()
@@ -610,7 +610,7 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
         draft, model = draft
     if not draft:
         return None
-    repaired = 0
+    draft, repaired = draft_checks.cut_leaks(draft, kind)  # 24 Dec 2026: lines the leak check would only send back are cut here
     if repair and kind == "legal":  # near-verbatim quotes go back to the file's exact words before any check reads them
         draft, repaired = team_checks.repair_quotes(draft, f"{ctx}\n{web}")
         if repaired:
@@ -653,10 +653,10 @@ def apply(task, result, root=ROOT):
     verdict, scores = parse_verdict(result["verdict"])
     if not verdict and (not result["verdict"] or task.get("judge_misses", 0) < JUDGE_MISSES):  # a judge failure is not a
         task["judge_misses"] = task.get("judge_misses", 0) + bool(result["verdict"])  # rejection (verdict.py); no try used
-        task["last_error"] = "vigil answer unreadable" if result["verdict"] else "vigil unavailable"
+        task["last_error"] = "vigil answer unreadable" if result["verdict"] else "vigil unavailable"; task["held_draft"] = [result["draft"][:12000], result["model"]]  # next run only asks a judge
         return task["status"]
     verdict = verdict or f"FIX:\n- {result['verdict'].strip()[:600]}"
-    task.pop("last_error", None); task.pop("judge_misses", None)
+    task.pop("last_error", None); task.pop("judge_misses", None); task.pop("held_draft", None)
     task.update(kind=result.get("kind", task.get("kind", "")), model=result["model"], vmodel=result.get("vmodel") or "")
     if result.get("role"):
         task["role"] = result["role"]
@@ -735,7 +735,7 @@ def main(argv):
             continue
         if i:
             time.sleep(45)  # stay under the free models' per-minute token limits
-        res = work(t, os.environ)
+        res = work(t, os.environ, draft=tuple(t.pop("held_draft")) if t.get("held_draft") else None)  # 24 Dec 2026: no redraft while the judge is down
         print(t["id"], "→", apply(t, res))
         if res is None and "--dry-run" not in argv:  # A529: every free pool is used up: keep the rest for after the daily reset
             print(f"{world}: no free model answered; {len(picked) - i - 1} task(s) wait for the next run (no tries used)")

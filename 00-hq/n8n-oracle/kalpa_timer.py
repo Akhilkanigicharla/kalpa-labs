@@ -9,10 +9,11 @@ Each run, by UTC time:
     :05 every hour (its 03:05 run = the 08:35 IST all-worlds note), live-rooms.yml at :11 of odd hours 03-17 (08:41-22:41
     IST, the job a Claude routine used to do) and gold-demo-daily.yml at 16:30 Monday-Friday (22:00 IST); and facts-audit.yml
     at 06:35 on even days of the month (12:05 IST, the free version of the paused Claude fact-check task); since 19 Dec 2026
-    autoship.yml at 04:25 and 10:25 (09:55 and 15:55 IST) and autoship-deploy.yml at 14:55 (20:25 IST), 00-hq/autoship; since 22 Dec 2026
+    autoship.yml (24 Dec 2026: the free builder, ten times a day, BUILD_TICKS below, so building goes on without anyone) and autoship-deploy.yml at 14:55 (20:25 IST), 00-hq/autoship; since 22 Dec 2026
     job-alerts.yml at :45 of odd hours 01-15 (07:15-21:15 IST, 03-kits/job-alerts); since 23 Dec 2026 deals-poster.yml 5 minutes
     after each deals slot (09:05, 12:35, 17:35, 20:05, 21:35 IST, plus the Sunday 10:35 IST money tip): GitHub's own cron
-    started it 1.5 to 5 hours late and the poster only posts within 2 hours of a slot, so the channel went quiet. Needs a fine-grained GitHub token (Actions: write, kalpa-labs only) in
+    started it 1.5 to 5 hours late and the poster only posts within 2 hours of a slot, so the channel went quiet; since 24 Dec 2026
+    night-report.yml at 02:45 (08:15 IST, what got finished overnight). Needs a fine-grained GitHub token (Actions: write, kalpa-labs only) in
     /etc/kalpa/gh_token; without it only the ping runs.
 Settings: /etc/kalpa/timer.env (N8N_PING_URL=...). Standard library only; prints status codes, never the token.
 Run: python3 kalpa_timer.py [--now 2026-12-11T01:50:00Z] [--dry-run]
@@ -28,6 +29,9 @@ ENV_FILE = "/etc/kalpa/timer.env"
 
 # 09:05, 12:35, 17:35, 20:05, 21:35 IST in UTC: channel.py SLOTS 09:00/12:30/17:30/20:00/21:30 plus 5 minutes
 DEALS_TICKS = {(3, 35), (7, 5), (12, 5), (14, 35), (16, 5)}
+# The free builder takes one task per start (autoship.yml), day and night. The 04:25 start (09:55 IST) also does the research.
+# First start 00:10 UTC, right after the free models' daily quota resets.
+BUILD_TICKS = {(0, 10), (2, 10), (4, 25), (6, 25), (8, 25), (10, 25), (12, 25), (18, 25), (20, 25), (22, 25)}
 
 
 def in_n8n_window(t):
@@ -54,7 +58,9 @@ def due(t):
         out.append("facts-audit.yml")
     if (t.hour, t.minute) == (3, 40):  # 09:10 IST: daily CEO job (money note + tasks), after the 08:35 worlds note
         out.append("ceo-autopilot.yml")
-    if (t.hour, t.minute) in ((4, 25), (10, 25)):  # 09:55 IST research + one fix, 15:55 IST one more fix (00-hq/autoship)
+    if (t.hour, t.minute) == (2, 45):  # 08:15 IST: morning report, what got finished overnight
+        out.append("night-report.yml")
+    if (t.hour, t.minute) in BUILD_TICKS:  # one build each, merged when every check passes (00-hq/autoship)
         out.append("autoship.yml")
     if (t.hour, t.minute) == (14, 55):  # 20:25 IST: autoship deploy check (batched, budget-aware, rollback on a bad smoke)
         out.append("autoship-deploy.yml")

@@ -3741,7 +3741,7 @@
   "owner": "Doot",
   "title": "Outreach drafts for Exam kits (first-10-customers plan)",
   "details": "Follow the first-10 plan for b3 in the go-to-market sheet. Write one note to a Telegram channel admin offering the free study tracker to their members ('I made this', no paid link), and one email to a coaching institute about the ₹99/copy offer (minimum 30). No bulk messages, no buying lists. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "03-kits/README.md"
@@ -3759,7 +3759,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b3-outreach-20261222.md"
+  "output": "00-hq/knowledge/R-b3-outreach-20261222.md",
+  "reviewed": "2026-12-24T18:56:59Z",
+  "review_note": "stale: a daily draft 3 days old that legal never reached; tomorrow's recipe writes a new one",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b3-tip-20261223",
@@ -3902,5 +3905,28 @@
   ],
   "tries": 3,
   "vigil_notes": "FIX:\n- leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it\n- leaked working (talks about the prompt): \"The task says\": a reader can't use this; cut it"
+ },
+ {
+  "id": "R-b3-tip-20261225",
+  "world": "b3",
+  "priority": "P2",
+  "owner": "Echo",
+  "title": "Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
+  "status": "todo",
+  "read": [
+   "03-kits/README.md",
+   "03-kits/PLAN.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "tip",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-24T21:37:12Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Stop re-reading your notes. Close the book and try to write down everything you remember. This forces your brain to work harder and makes the memory stronger.\n\nమీ నోట్స్ మళ్ళీ మళ్ళీ చదవడం ఆపండి. పుస్తకాన్ని మూసివేసి మీకు గుర్తున్నవన్నీ రాయడానికి ప్రయత్నించండి. ఇలా చేయడం వల్ల మీ మెదడు చురుకుగా పనిచేసి, విషయాలు బాగా గుర్తుంటాయి.",
+   "gemma-4-31b-it"
+  ]
  }
 ]

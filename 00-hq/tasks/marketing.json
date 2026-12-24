@@ -4606,7 +4606,8 @@
   "product": null,
   "camp_world": "b3",
   "created": "2026-12-20T00:00:00Z",
-  "updated": "2026-12-20T00:00:00Z"
+  "updated": "2026-12-20T00:00:00Z",
+  "legal": "blocked"
  },
  {
   "id": "M-b3-tracker-2026w52-audience",
@@ -6866,7 +6867,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
   ],
-  "updated": "2026-12-24T16:37:32Z",
+  "updated": "2026-12-24T21:43:06Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -7007,12 +7008,24 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ],
-  "updated": "2026-12-24T16:36:39Z",
+  "updated": "2026-12-24T21:42:21Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [
    "Readers:\n1. Chrome browser user managing many open windows and tabs · source: campaign card \"A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them.\"\nPains:\n- A crash, an update or a cleanup can wipe a whole day of work · source: 04-extensions/store/listing.md\n- Browser freezes when reopening big tab sets · source: 04-extensions/store/listing.md\n- Losing track of tab groups, colours, and collapsed state during unexpected shutdowns · source: 04-extensions/store/listing.md\nQuestions they ask:\n- Does it send my tabs anywhere? · source: 04-extensions/store/listing.md\n- Will saving close my tabs? · source: 04-extensions/store/listing.md\n- Can I bring my OneTab or Session Buddy tabs? · source: 04-extensions/store/listing.md\n\nLanguages: English (default), Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe and Polski · source: 04-extensions/store/listing.md\nTrend fit: none fits",
    "gemini-3.5-flash-lite"
   ]
+ },
+ {
+  "id": "M-tips-b3-2026w51b-stopped",
+  "world": "marketing",
+  "priority": "P2",
+  "status": "done",
+  "campaign": "M-tips-b3-2026w51b",
+  "stage": "stopped",
+  "crew_version": 3,
+  "owner": "Vidhi",
+  "title": "Stopped after 4 legal reviews: needs a human (M-tips-b3-2026w51b)",
+  "created": "2026-12-24T00:00:00Z"
  }
 ]

@@ -2696,7 +2696,7 @@
   "owner": "Reel",
   "title": "YouTube Short script for @KalpaLabs: this week's row in the content plan",
   "details": "Open CONTENT-PLAN.md, section 'Kalpa Labs YouTube'. Take the row for the coming week. Write a 25-45 second faceless Short: a hook in the first 3 seconds, timed lines, on-screen text, and a description with one link to that world's free offer. Write it in the row's language. Claim only what the world README says is built; no prices, no rank or income promises; never trading. Draft only: it waits for Akhil's OK and is never posted by an agent (rule 9).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/marketing/gtm/README.md"
@@ -2704,9 +2704,18 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "youtube",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-24T11:13:09Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-24T19:25:02Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "content-copywriter",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-youtube-20261224.md"
  },
  {
   "id": "R-hq-security-20261224",
@@ -2724,8 +2733,39 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-24T16:40:24Z",
-  "last_error": "no model answered",
-  "judge_misses": 0
+  "updated": "2026-12-24T21:33:24Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Assumptions.\nThe client sends the history array.\nThe model responds to prompt injection.\n\nFindings.\nchat.mjs, handle, Medium, Malicious history might trick the AI (UNVERIFIED), Validate history roles and content.\nchat.mjs, SYSTEM prompt, Medium, Prompt injection could bypass rules (UNVERIFIED), Use stronger delimiters.\nchat.mjs, json, Low, Missing X-Content-Type-Options header, Add nosniff to the json helper.\nchat.mjs, cleanClientError, Low, Regex might cause ReDoS on long strings (UNVERIFIED), Limit input length before regex.\n\nChecked and fine: Secrets, rate limits, and error leaks.",
+   "gemma-4-26b-a4b-it"
+  ]
+ },
+ {
+  "id": "R-hq-goldfish-20261225",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of HQ PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix. Never suggest payments, sign-ups or taking money (build-mode rule).",
+  "status": "todo",
+  "read": [
+   "00-hq/PLAN.md",
+   "00-hq/VISION.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-24T21:37:18Z",
+  "kind": "review",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "gate",
+  "role": "content-syllabus-verifier",
+  "lint_last": [
+   "needs at least 2 source link(s) (https://...), found 0"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
+  "draft_prev": "Weekly goldfish review of HQ PLAN.md\n\n1. Line 10: BotBhai Standard price in Verdict contradicts COMPANY FACTS. Fix: Use ₹2,999 setup + ₹1,499/month.\n2. Line 10: \"Founding\" tier is UNVERIFIED. Fix: Remove or confirm with Akhil.\n3. Line 15: Revenue table projections are UNVERIFIED. Fix: Link to the specific research report.\n4. Line 36: Kit price range (₹199–299) contradicts COMPANY FACTS. Fix: Use ₹199 per kit.\n5. Line 45: DPDP date (12 May 2027) is UNVERIFIED. Fix: Cite the official notification.\n\nBroken numbers. Fix the math.",
+  "best_rank": -1
  }
 ]

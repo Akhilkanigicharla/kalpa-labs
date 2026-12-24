@@ -53,8 +53,10 @@ try {
   check((await viaPage({ type: "list" })).sessions.length >= 40, "40 saved sessions in the list");
 
   {   // v2.9 picture check: the popup draws 12 saved sessions and offers the rest, and no icon box is left empty
-    const pg = await ctx.newPage(); await pg.setViewportSize({ width: 390, height: 844 }); await pg.goto(`chrome-extension://${id}/popup.html`); await pg.waitForTimeout(900);
-    check((await pg.$$eval("#list > li.sess", (l) => l.length)) === 12, "popup: 12 saved sessions drawn");
+    const pg = await ctx.newPage(); await pg.setViewportSize({ width: 390, height: 844 }); await pg.goto(`chrome-extension://${id}/popup.html`);
+    await pg.waitForSelector("#list:not([aria-busy]) .more-row", { timeout: 15000 }).catch(() => {});
+    const kept = await pg.$$eval("#list > li.sess", (l) => l.length - l.filter((x) => /^Auto ·/.test(x.querySelector(".sub")?.textContent ?? "")).length);
+    check(kept === 12, `popup: 12 saved sessions drawn, automatic snapshots folded apart (${kept})`);
     check(/Show all \d+ sessions/.test(await pg.textContent("#list .more-row")), "popup: a Show all button for the rest");
     const empty = await pg.$$eval("#list .icons", (b) => b.filter((x) => !x.textContent.trim() && !x.querySelector("img")).length);
     check(empty === 0, `popup: every icon box shows a letter or an icon (${empty} empty)`);

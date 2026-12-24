@@ -1,12 +1,27 @@
 import { defineConfig } from "wxt";
 
+// v2.9 (24 Dec 2026): what Firefox (addons.mozilla.org) needs that Chrome does not. Sources, read 24 Dec 2026:
+// MDN browser_specific_settings, extensionworkshop.com firefox-builtin-data-consent (mandatory for new add-ons since
+// 3 Nov 2025), MDN externally_connectable (not in Firefox). Research: 04-extensions/research/firefox-amo-2026-12-24.md.
+function firefoxOnly(m: Record<string, unknown>) {
+  m.browser_specific_settings = { gecko: {
+    id: "tab-lifeboat@kalpalabs.dpdns.org",   // permanent once on addons.mozilla.org: never change it
+    strict_min_version: "140.0",              // 140 ESR: first release with built-in data consent and tab groups
+    // Nothing is needed to use it; insights and feedback ask Firefox's own question first (lib/consent.ts).
+    data_collection_permissions: { required: ["none"], optional: ["technicalAndInteraction", "personalCommunications", "personallyIdentifyingInfo"] },
+  } };
+  delete m.externally_connectable;   // Firefox: the buyer pastes the key from the receipt (options page, Pro card)
+  delete m.oauth2;                   // Google Drive backup is Chrome-only for now (needs a Firefox redirect address at Google)
+  m.optional_permissions = (m.optional_permissions as string[] | undefined)?.filter((p) => p !== "identity");
+}
+
 // https://wxt.dev/api/config.html
 export default defineConfig({
   // Firefox has no /_favicon/ (the pages fall back to a letter tile), so the permission is left out there.
   hooks: {
     "build:manifestGenerated": (wxt, manifest) => {
       // v2.1: Firefox has sidebar_action instead of Chrome's side panel, so both the permission and the key go there too
-      if (wxt.config.browser === "firefox") { manifest.permissions = manifest.permissions?.filter((p) => p !== "favicon" && p !== "sidePanel"); delete (manifest as { side_panel?: unknown }).side_panel; }
+      if (wxt.config.browser === "firefox") { manifest.permissions = manifest.permissions?.filter((p) => p !== "favicon" && p !== "sidePanel"); delete (manifest as { side_panel?: unknown }).side_panel; firefoxOnly(manifest as Record<string, unknown>); }
     },
   },
   manifest: {

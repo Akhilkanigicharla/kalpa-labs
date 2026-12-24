@@ -9,7 +9,7 @@ import { type Phase, planWord, type ProState } from "../../lib/pay";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
-import { INVITE_ERRORS, inviteText, inviteUrl } from "../../lib/refer";
+import { INVITE_ERRORS, inviteText, inviteUrl } from "../../lib/refer"; import { askConsent } from "../../lib/consent";
 import { PACKS } from "../../lib/packs";
 import type { GroupRule } from "../../lib/autogroup";
 import { describe as describeSchedule, type Schedule } from "../../lib/schedule";
@@ -540,7 +540,7 @@ $("key-off").addEventListener("click", async () => {
 let proSeen = false;
 new IntersectionObserver((es, ob) => { if (!proSeen && es.some((e) => e.isIntersecting)) { proSeen = true; ob.disconnect(); track("upgrade_viewed", { plan: planNow, trial_left: trialLeft }); } }, { threshold: 0.4 }).observe($("pro"));
 $<HTMLInputElement>("insights-on").addEventListener("change", async (e) => {
-  const on = (e.target as HTMLInputElement).checked;
+  const box = e.target as HTMLInputElement, on = box.checked; if (on && !(await askConsent("insights"))) { box.checked = false; $("insights-msg").textContent = "Off. Firefox asked, and the answer was no, so nothing is shared."; return; }
   const r = await send({ type: "insights-set", name: on ? "yes" : "no" });
   $("insights-msg").textContent = !r.ok ? (r.error || "Could not change that. Try again.") : on ? "Thank you. Sharing anonymous usage counts." : "Off. Nothing is shared, and anything waiting to be sent was deleted.";
 });

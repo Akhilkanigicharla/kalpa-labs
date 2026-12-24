@@ -125,18 +125,31 @@
       </section>
 
       <section id="v-events" hidden aria-labelledby="evH">
-        <div class="view-head"><div><h2 id="evH">Events</h2></div>
+        <div class="view-head"><div><h2 id="evH">Events</h2>
+          <p class="live-bar" id="evLive"><span class="live-dot" aria-hidden="true"></span><strong id="evLiveText">Live</strong> <span class="muted small" id="evUpdated" role="status">Connecting…</span>
+            <button type="button" class="btn small quiet" id="evPause" aria-pressed="false">Pause live updates</button></p></div>
           <div class="seg" id="evMode" role="group" aria-label="Key mode"><button type="button" data-mode="live" aria-pressed="true">Live</button><button type="button" data-mode="test" aria-pressed="false">Test</button></div></div>
+        <div class="seg" id="evTab" role="group" aria-label="Show"><button type="button" data-tab="events" aria-pressed="true">Events</button><button type="button" data-tab="deliveries" aria-pressed="false">Webhook deliveries</button></div>
         <div class="chips" id="evType" role="group" aria-label="Event type">
           <button type="button" data-type="all" aria-pressed="true">All</button><button type="button" data-type="pin.verified" aria-pressed="false">PIN right</button><button type="button" data-type="pin.failed" aria-pressed="false">PIN wrong</button><button type="button" data-type="pin.locked" aria-pressed="false">Locked</button><button type="button" data-type="pairing.rejected" aria-pressed="false">Pairing refused</button><button type="button" data-type="account.unlocked" aria-pressed="false">Unlocked</button>
         </div>
         <p class="muted small" id="evCount" role="status"></p>
+        <p class="sr" id="evNews" aria-live="polite"></p>
         <div id="evErr"></div>
-        <div class="scroll"><table class="events"><caption class="sr">Events, newest first</caption>
-          <thead><tr><th scope="col">When</th><th scope="col">Event</th><th scope="col">User</th><th scope="col">Mode</th><th scope="col">Tries left</th></tr></thead>
-          <tbody id="evRows"></tbody></table></div>
-        <div class="empty small hidden" id="evEmpty"><p id="evEmptyText">No events yet.</p></div>
-        <p><button type="button" class="btn small quiet hidden" id="evMore">Load more</button></p>
+        <div id="evPanel">
+          <div class="scroll"><table class="events"><caption class="sr">Events, newest first</caption>
+            <thead><tr><th scope="col">When</th><th scope="col">Event</th><th scope="col">User</th><th scope="col">Mode</th><th scope="col">Tries left</th></tr></thead>
+            <tbody id="evRows"></tbody></table></div>
+          <div class="empty small hidden" id="evEmpty"><p id="evEmptyText">No events yet.</p></div>
+          <p><button type="button" class="btn small quiet hidden" id="evMore">Load more</button></p>
+        </div>
+        <div id="dlvPanel" hidden>
+          <p class="muted small">Every attempt to reach your webhook, kept 30 days. Failed ones are retried after about 1 minute, 10 minutes, 1 hour, 6 hours and 24 hours; an answer of 410 Gone stops the retries. Each POST carries <code>webhook-id</code> (the event id: use it to ignore repeats) and a signature to check. <a href="../docs/api#webhooks">How to check it</a>.</p>
+          <div class="scroll"><table class="events"><caption class="sr">Webhook delivery attempts, newest first</caption>
+            <thead><tr><th scope="col">When</th><th scope="col">Event</th><th scope="col">Attempt</th><th scope="col">Result</th><th scope="col">Took</th><th scope="col">Next</th><th scope="col"><span class="sr">Action</span></th></tr></thead>
+            <tbody id="dlvRows"></tbody></table></div>
+          <div class="empty small hidden" id="dlvEmpty"><p id="dlvEmptyText">No deliveries yet.</p></div>
+        </div>
       </section>
     </div>
   </div>
@@ -166,6 +179,7 @@
 <footer class="foot app-foot"><div class="foot-in"><p>© 2026 Kalpa Labs</p><p class="foot-links"><a href="../privacy">Privacy</a><a href="https://kalpalabs.dpdns.org/terms">Terms</a><a href="https://kalpalabs.dpdns.org/cookies">Cookies</a><a href="../docs/">Docs</a><a href="../status/">Status</a><a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20support">Support</a></p></div></footer>
 <script src="../src/site.js"></script>
 <script src="../src/api.js"></script>
+<script src="../src/dash-events.js"></script>
 <script src="../src/dash.js"></script>
 </body>
 </html>

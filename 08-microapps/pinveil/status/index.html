@@ -40,12 +40,16 @@
 </header>
 <main id="main">
   <div class="wrap narrow">
-    <div class="page-head"><h1>PinVeil status</h1><p class="lead">Live from the API's own health check, every minute while this page is open.</p></div>
+    <div class="page-head"><h1>PinVeil status</h1><p class="lead">Live from the API's own health check, every 30 seconds while this page is open, plus the incident history.</p></div>
     <div class="status-big unknown" id="statusBig" role="status" aria-live="polite"><span class="led wait" id="statusLed" aria-hidden="true"></span>
       <div><h2 id="statusTitle">Checking…</h2><p id="statusText" class="muted">Asking the API how it is.</p></div></div>
-    <ul class="checks" id="checks"><li><span>API at /pinveil/api/v1</span><span class="skel skel-pill"></span></li><li><span>Data store</span><span class="skel skel-pill"></span></li><li><span>Server key (PINVEIL_SECRET)</span><span class="skel skel-pill"></span></li></ul>
+    <ul class="checks" id="checks"><li><span>API at /pinveil/api/v1</span><span class="skel skel-pill"></span></li><li><span>Data store</span><span class="skel skel-pill"></span></li><li><span>Server key (PINVEIL_SECRET)</span><span class="skel skel-pill"></span></li><li><span>Webhook delivery</span><span class="skel skel-pill"></span></li></ul>
+    <div class="card"><h2 class="h4">Recent checks from this browser</h2><div class="spark" id="spark" aria-hidden="true"></div><p class="muted small" id="sparkText" role="status">No checks yet.</p></div>
     <dl class="dl status-meta"><dt>API version</dt><dd id="version">…</dd><dt>Last checked</dt><dd id="checked">…</dd></dl>
     <p class="row"><button type="button" class="btn small quiet" id="again">Check again</button></p>
+    <h2>Incident history</h2>
+    <p class="muted small" id="incUpdated"></p>
+    <ul class="incidents" id="incidents" aria-live="polite"><li><span class="skel"></span></li></ul>
     <p class="fine">This page shows only what the health check reports, and says “unknown” when it can't reach it. If something looks wrong, write to <a href="mailto:hustlerlobo29@gmail.com?subject=PinVeil%20status">hustlerlobo29@gmail.com</a>.</p>
   </div>
 </main>

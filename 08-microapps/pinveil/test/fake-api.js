@@ -15,7 +15,8 @@ const iso = (t) => new Date(t).toISOString();
 
 function createFake(opts = {}) {
   const st = {
-    health: opts.health || { status: 200, body: { ok: true, version: "2.0.0", checks: { store: "ok", secret: "ok" } } },
+    health: opts.health || { status: 200, body: { ok: true, status: "operational", version: "2.1.0", checked_at: iso(Date.now()), store_ms: 12, checks: { store: "ok", secret: "ok", webhooks: "ok" } } },
+    deliveries: opts.deliveries || [], resendLimited: !!opts.resendLimited,
     demoDown: !!opts.demoDown, signedIn: !!opts.signedIn, plan: opts.plan || "free",
     keys: new Map(), accounts: new Map(), sessions: new Map(), results: new Map(),
     owner: { id: "own_test", name: opts.ownerName || "Test Shop", plan: opts.plan || "free", created: iso(Date.now()), projects: 0,
@@ -160,13 +161,31 @@ function createFake(opts = {}) {
     }
     if (/^webhook\/(test|live)\/test$/.test(rest)) return out(200, { delivered: true, status: 200, event: "evt_test" });
     if (/^webhook\/(test|live)\/roll$/.test(rest)) return out(200, { mode: parts[3], secret: "pv_hook_" + tok(32), note: "The old signing secret no longer works." });
-    if (rest === "usage") return out(200, { months: [{ month: "2026-12", live: 12, test: 40 }, { month: "2026-11", live: 0, test: 3 }], plan: st.plan, limit: PLANS[st.plan].monthly, used_this_month_all_projects: 12 });
-    if (rest === "events") return out(200, { data: st.events, has_more: false });
+    if (rest === "usage") return tagged(headers, 200, { months: [{ month: "2026-12", live: 12, test: 40 }, { month: "2026-11", live: 0, test: 3 }], plan: st.plan, limit: PLANS[st.plan].monthly, used_this_month_all_projects: 12 });
+    if (rest === "events") return tagged(headers, 200, { data: st.events, has_more: false });
+    if (rest === "deliveries") return tagged(headers, 200, { data: st.deliveries, has_more: false });
+    if (/^events\/evt_[A-Za-z0-9_-]+\/resend$/.test(rest) && method === "POST") {
+      if (st.resendLimited) return err(429, "rate_limited", "Too many test or resent webhooks this minute.", { retry_after_s: 60 });
+      const row = { id: "dlv_" + Date.now().toString(36).padStart(9, "0") + tok(9).slice(0, 12), event: parts[3], type: "pin.verified", attempt: 1, ok: true, status: 200, at: iso(Date.now()), ms: 41, next_retry_at: null, gave_up: false, how: "resend" };
+      st.deliveries.unshift(row);
+      return out(200, { delivered: true, status: 200, event: parts[3], delivery: row });
+    }
     return err(404, "not_found", "Unknown dashboard route.");
+  }
+
+  // the polled dashboard routes answer with a weak ETag, and 304 (no body) when If-None-Match matches (spec/API.md)
+  function tagged(headers, status, obj) {
+    const body = JSON.stringify(obj), tag = 'W/"' + crypto.createHash("sha256").update(body).digest("base64url").slice(0, 27) + '"';
+    if (String(headers["if-none-match"] || "") === tag) return { status: 304, body: "", headers: { etag: tag, "cache-control": "no-store" } };
+    return { status, body, headers: { "content-type": "application/json", "cache-control": "no-store", etag: tag } };
   }
 
   // window.fetch for jsdom: same answers, as a minimal Response
   function fetch(url, init = {}) {
+    if (/\/status\/incidents\.json$|^incidents\.json$/.test(String(url))) {   // the status page's static history file
+      const body = opts.incidents !== undefined ? JSON.stringify(opts.incidents) : require("node:fs").readFileSync(require("node:path").join(__dirname, "../status/incidents.json"), "utf8");
+      return Promise.resolve({ status: 200, ok: true, headers: { get: () => null }, json: () => Promise.resolve(JSON.parse(body)), text: () => Promise.resolve(body) });
+    }
     const hdr = {}; Object.entries(init.headers || {}).forEach(([k, v]) => { hdr[k.toLowerCase()] = v; });
     const r = handle(init.method || "GET", String(url), hdr, init.body || "");
     return Promise.resolve({ status: r.status, ok: r.status >= 200 && r.status < 300, headers: { get: (k) => r.headers[k.toLowerCase()] || null }, text: () => Promise.resolve(r.body) });

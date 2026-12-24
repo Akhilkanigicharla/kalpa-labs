@@ -677,3 +677,22 @@ body.dash>.app-foot{margin-top:auto}
 .sa-dot{fill:var(--night-mute)}
 .sa-phone{fill:var(--night-2);stroke:var(--night-fg);stroke-width:2}
 .sa-scan{stroke:var(--gold);stroke-width:3;stroke-linecap:round}
+
+/* Live dashboard lists (src/dash-events.js) and the live status page (src/status.js), 23 Dec 2026 */
+.live-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 0}
+.live-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:livePulse 2s ease-out infinite}
+.live-bar.paused .live-dot{background:var(--muted);animation:none}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 45%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+#evTab{margin:12px 0}
+tr.fresh td{animation:freshRow 2.4s ease-out 1}
+@keyframes freshRow{0%{background:color-mix(in srgb,var(--ok) 16%,transparent)}100%{background:transparent}}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:6px;font:500 var(--t-sm,14px)/1.4 var(--f-body)}
+.timeline li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+.timeline time{font:500 12px/1 var(--f-mono);color:var(--muted)}
+.timeline li.now{color:var(--fg);font-weight:600}
+.spark{display:flex;gap:3px;align-items:flex-end;height:28px}
+.spark i{display:block;width:6px;border-radius:2px;background:var(--ok)}
+.spark i.bad{background:var(--bad)} .spark i.slow{background:var(--warn)}
+.incidents{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+@media (prefers-reduced-motion:reduce){.live-dot,tr.fresh td{animation:none}}
+.status-big.warn{border-color:color-mix(in oklab,var(--warn) 45%,var(--line))}

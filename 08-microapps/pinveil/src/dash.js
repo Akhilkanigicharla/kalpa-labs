@@ -9,7 +9,7 @@
   if (!$("app")) return;
   var VIEWS = ["overview", "keys", "settings", "events"];
   var MODES = ["test", "live"];
-  var me = null, plan = null, projects = [], pid = null, view = "overview";
+  var me = null, plan = null, projects = [], pid = null, view = "overview", usageLive = null;
 
   // ---------- small helpers ----------
   function cur() { return projects.filter(function (p) { return p.id === pid; })[0] || null; }
@@ -80,6 +80,7 @@
   function authMsg(text, kind) { var m = $("authMsg"); m.textContent = text || ""; m.className = "msg" + (kind ? " " + kind : ""); }
   function signedOut(text) {
     me = null; projects = []; pid = null;
+    if (evLive) evLive.stop(); if (usageLive) { usageLive.stop(); usageLive = null; }
     $("boot").classList.add("hidden"); $("app").classList.add("hidden"); $("auth").classList.remove("hidden");
     $("acct").classList.add("hidden");
     d.title = "Sign in · PinVeil dashboard";
@@ -162,6 +163,8 @@
     VIEWS.forEach(function (v) { $("v-" + v).hidden = none || v !== view; });
     var label = { overview: "Overview", keys: "Keys", settings: "Settings", events: "Events" }[view];
     d.title = (none ? "Create a project" : label) + " · PinVeil dashboard";
+    if (evLive && (none || view !== "events")) evLive.stop();
+    if (usageLive && (none || view !== "overview")) { usageLive.stop(); usageLive = null; }
     if (none) { $("projName0").focus(); return; }
     ({ overview: drawOverview, keys: drawKeys, settings: drawSettings, events: drawEvents })[view]();
   }
@@ -248,7 +251,8 @@
     var chart = $("usageChart"), status = $("usageStatus");
     S.clear(chart).appendChild(h("span", { class: "skel", "aria-hidden": "true" })); chart.firstChild.classList.add("chart-skel");
     status.textContent = "";
-    D.usage(p.id).then(function (u) {
+    if (usageLive) usageLive.stop();
+    usageLive = A.poller(D.usagePath(p.id), 30000, function (u) {   // live: every 30 s while open, 304 when nothing changed
       if (p.id !== pid) return;
       drawChart(chart, u.months || []);
       var limit = u.limit || 0, used = u.used_this_month_all_projects || 0, pct = limit ? Math.min(100, Math.round(used / limit * 100)) : 0;
@@ -258,7 +262,7 @@
       var now = new Date(), next = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() + 1, 1));
       $("planReset").textContent = "Live PIN entries across all your projects this month. Counts start again on " + next.toLocaleDateString(undefined, { day: "numeric", month: "long", timeZone: "UTC" }) + " (UTC).";
       if (pct >= 80) status.textContent = pct >= 100 ? "This month's limit is used up: new live sessions answer 402 until the 1st." : "You've used " + pct + "% of this month's live PIN entries.";
-    }).catch(function (err) { if (!guard(err)) errorBox(chart, err, drawOverview); });
+    }, function (err) { if (!guard(err) && !chart.querySelector("svg")) { usageLive.stop(); errorBox(chart, err, drawOverview); } });
   }
   function drawPlan() {
     if (!plan) return;
@@ -336,7 +340,7 @@
         var roll = h("button", { type: "button", class: "btn small quiet" }, "Roll secret key");
         var revoke = h("button", { type: "button", class: "btn small danger" }, "Revoke keys");
         roll.addEventListener("click", function () {
-          confirmAction({ title: "Roll the " + mode + " secret key?", action: "Roll secret key",
+          confirmAction({ title: "Roll the " + mode + " secret key?", action: "Roll secret key", danger: live, typeName: live ? p.name : null,
             text: "The current " + mode + " secret key for “" + p.name + "” stops working at once. Anything still using it fails until you paste the new key." })
             .then(function (yes) {
               if (!yes) return;
@@ -521,53 +525,9 @@
   $("signOut").addEventListener("click", signOut);
   $("signOut2").addEventListener("click", signOut);
 
-  // ---------- events ----------
-  var ev = { mode: "live", type: "all", rows: [], more: false, loading: false };
-  function drawEvents() { ev.rows = []; ev.more = false; loadEvents(); }
-  function loadEvents(after) {
-    var p = cur(), tb = $("evRows"), btn = $("evMore");
-    if (ev.loading) return;
-    ev.loading = true; S.clear($("evErr"));
-    if (!after) { S.clear(tb); for (var i = 0; i < 4; i++) tb.appendChild(h("tr", { class: "skel-row", "aria-hidden": "true" }, h("td", { colspan: "5" }, h("span", { class: "skel" })))); }
-    setBusy(btn, true, "Loading…");
-    D.events(p.id, { mode: ev.mode, limit: 25, starting_after: after }).then(function (r) {
-      if (p.id !== pid) return;
-      ev.rows = ev.rows.concat(r.data || []); ev.more = !!r.has_more; drawEventRows();
-    }).catch(function (e) { if (!guard(e)) { if (!after) S.clear(tb); errorBox($("evErr"), e, function () { loadEvents(after); }); } })
-      .then(function () { ev.loading = false; setBusy(btn, false); btn.classList.toggle("hidden", !ev.more); });
-  }
-  var TYPE = { "pin.verified": "PIN right", "pin.failed": "PIN wrong", "pin.locked": "Locked", "pairing.rejected": "Pairing refused", "account.unlocked": "Unlocked by you", "webhook.test": "Test event" };
-  function drawEventRows() {
-    var tb = $("evRows"); S.clear(tb);
-    var rows = ev.rows.filter(function (e) { return ev.type === "all" || e.type === ev.type; });
-    $("evEmpty").classList.toggle("hidden", rows.length > 0);
-    $("evEmptyText").textContent = ev.rows.length ? "None of the loaded events are of that type." : "No " + ev.mode + " events yet. They appear when a PIN entry finishes, a PIN locks or you unlock one.";
-    $("evCount").textContent = ev.rows.length ? "Showing " + rows.length + " of " + plural(ev.rows.length, "loaded event") + (ev.more ? " (more below)" : "") + "." : "";
-    rows.forEach(function (e) {
-      var x = e.data || {};
-      tb.appendChild(h("tr", null,
-        h("td", { "data-th": "When" }, h("time", { datetime: e.created }, S.time(e.created))),
-        h("td", { "data-th": "Event" }, h("span", { class: "pill " + (e.type === "pin.verified" ? "ok" : /failed|locked|rejected/.test(e.type) ? "bad" : "unknown") }, TYPE[e.type] || e.type)),
-        h("td", { "data-th": "User", class: "mono" }, x.user || "-"),
-        h("td", { "data-th": "Mode" }, x.mode || "-"),
-        h("td", { "data-th": "Tries left", class: "mono" }, x.attempts_left == null ? "-" : String(x.attempts_left))));
-    });
-  }
-  d.querySelectorAll("#evMode button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      ev.mode = b.dataset.mode;
-      d.querySelectorAll("#evMode button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      drawEvents();
-    });
-  });
-  d.querySelectorAll("#evType button").forEach(function (b) {
-    b.addEventListener("click", function () {
-      ev.type = b.dataset.type;
-      d.querySelectorAll("#evType button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      drawEventRows();
-    });
-  });
-  $("evMore").addEventListener("click", function () { var last = ev.rows[ev.rows.length - 1]; if (last) loadEvents(last.id); });
+  // ---------- events + webhook deliveries, live: src/dash-events.js ----------
+  var evLive = g.PVDashEvents && g.PVDashEvents.attach({ cur: cur, guard: guard, errorBox: errorBox, plural: plural, setBusy: setBusy });
+  function drawEvents() { if (evLive) evLive.draw(); }
 
   // ---------- keyboard: 1-4 views, Ctrl/Cmd+K palette, ? help ----------
   var ACTIONS = [

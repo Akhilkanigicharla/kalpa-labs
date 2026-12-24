@@ -3,7 +3,9 @@
    own origin (CSP connect-src 'self'), so it is served from the same host as /pinveil/api/v1 (see netlify.toml).
    - GET requests retry twice on a network error, 502, 503 or 504 (backoff 400 ms, 800 ms + jitter); a POST never
      retries on its own, so a tap or a key is never sent twice.
-   - Every request times out after 10 s (8 s for a tap), and errors come back as PVApi.ApiError with a plain message. */
+   - Every request times out after 10 s (8 s for a tap), and errors come back as PVApi.ApiError with a plain message.
+   - PVApi.poller(): the dashboard's live lists. Each GET sends the last ETag (If-None-Match); a 304 means "nothing new",
+     so a quiet project costs a tiny reply. A 429 is waited out for its retry_after_s. */
 (function (g) {
   "use strict";
   var BASE = "/pinveil/api/v1";
@@ -23,10 +25,12 @@
 
   function ApiError(status, code, message, body) {
     this.name = "ApiError"; this.status = status; this.code = code; this.message = message; this.body = body || null;
-    this.retryAfter = body && typeof body.retry_after_s === "number" ? body.retry_after_s : null;
+    var ra = body && body.error && typeof body.error === "object" ? body.error.retry_after_s : body && body.retry_after_s;
+    this.retryAfter = typeof ra === "number" ? ra : null;
   }
   ApiError.prototype = Object.create(Error.prototype);
 
+  function waitText(s) { return s < 90 ? s + " seconds" : s < 5400 ? Math.round(s / 60) + " minutes" : Math.round(s / 3600) + " hours"; }
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function jitter() { var b = new Uint8Array(1); g.crypto.getRandomValues(b); return b[0]; }  // 0-255 ms from the secure random source
 
@@ -36,6 +40,8 @@
     if (e && typeof e === "object") { code = e.code || code; msg = e.message || msg; }
     else if (typeof e === "string" && e) { msg = e; }
     if (status === 503 && !(e && e.code)) code = "unavailable";
+    var wait = (e && typeof e === "object" && typeof e.retry_after_s === "number" && e.retry_after_s) || (body && typeof body.retry_after_s === "number" && body.retry_after_s) || 0;
+    if (status === 429 && wait) msg = msg.replace(/\s*(Wait a minute\.?|Try again in an hour\.?)\s*$/, "") + " You can try again in " + waitText(wait) + ".";
     return new ApiError(status, code, msg, body);
   }
 
@@ -46,12 +52,15 @@
     if (opts.body !== undefined) headers["content-type"] = "application/json";
     if (method !== "GET") headers["x-pinveil-csrf"] = "1";      // dashboard routes refuse state changes without it
     if (opts.key) headers.authorization = "Bearer " + opts.key;  // sandbox only: a one-hour demo key, never a real one
+    if (opts.etag) headers["if-none-match"] = opts.etag;
     return g.fetch(BASE + path, {
       method: method, headers: headers, credentials: "same-origin", cache: "no-store",
       body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined, signal: ctl ? ctl.signal : undefined
     }).then(function (res) {
       if (timer) clearTimeout(timer);
       if (res.status === 204) return null;
+      if (opts.onTag && res.headers && res.headers.get) opts.onTag(res.headers.get("etag") || null);
+      if (res.status === 304) return { notModified: true };
       return res.text().then(function (txt) {
         var body = null;
         try { body = txt ? JSON.parse(txt) : null; } catch (e) { body = null; }
@@ -90,6 +99,13 @@
 
     // status page: {ok, version, checks:{store, secret}}; answers 503 with the same body when a check fails
     health: function () { return request("GET", "/health", { timeout: 6000, retry: false }); },
+    // the status page's hand-kept incident history: a static file next to the page (status/incidents.json), not the API
+    incidents: function () {
+      return g.fetch("incidents.json", { cache: "no-store", credentials: "same-origin" }).then(function (res) {
+        if (!res.ok) throw new ApiError(res.status, "http_" + res.status, PLAIN[res.status] || "The incident history didn't load.");
+        return res.json();
+      }, function () { throw new ApiError(0, "network", PLAIN[0]); });
+    },
 
     // the public sandbox on the landing page: a throwaway one-hour site with one user called "demo"
     demo: {
@@ -129,7 +145,40 @@
       rollWebhook: function (id, mode) { return post("/dash/projects/" + enc(id) + "/webhook/" + enc(mode) + "/roll", {}); },
       testWebhook: function (id, mode) { return post("/dash/projects/" + enc(id) + "/webhook/" + enc(mode) + "/test", {}); },
       usage: function (id) { return get("/dash/projects/" + enc(id) + "/usage"); },
-      events: function (id, o) { o = o || {}; return get("/dash/projects/" + enc(id) + "/events?" + q({ mode: o.mode || "live", limit: o.limit || 25, starting_after: o.starting_after })); }
+      events: function (id, o) { o = o || {}; return get("/dash/projects/" + enc(id) + "/events?" + q({ mode: o.mode || "live", limit: o.limit || 25, starting_after: o.starting_after })); },
+      eventsPath: function (id, mode) { return "/dash/projects/" + enc(id) + "/events?" + q({ mode: mode || "live", limit: 25 }); },
+      deliveriesPath: function (id, mode) { return "/dash/projects/" + enc(id) + "/deliveries?" + q({ mode: mode || "live", limit: 25 }); },
+      usagePath: function (id) { return "/dash/projects/" + enc(id) + "/usage"; },
+      resend: function (id, evt, mode) { return post("/dash/projects/" + enc(id) + "/events/" + enc(evt) + "/resend", { mode: mode }); }
+    },
+    // A live list: poller(path, every, onData) GETs `path` now and every `every` ms while the tab is visible, with the last
+    // ETag; onData(body) runs only when the answer changed. onTrouble(err) gets failures (401 stops it). Returns
+    // {stop, now, paused}. Pauses while the tab is hidden; a 429 waits its retry_after_s.
+    poller: function (path, every, onData, onTrouble) {
+      var tag = null, timer = null, stopped = false, busy = false;
+      function next(ms) { clearTimeout(timer); if (!stopped) timer = setTimeout(tick, ms); }
+      function tick() {
+        if (stopped || busy) return;
+        if (g.document && g.document.hidden) return next(every);
+        busy = true;
+        request("GET", path, { etag: tag, onTag: function (t) { if (t) tag = t; }, retry: false }).then(function (body) {
+          busy = false;
+          if (!(body && body.notModified)) onData(body);
+          next(every);
+        }, function (err) {
+          busy = false;
+          if (onTrouble) onTrouble(err);
+          if (err.status === 401) return;
+          next(err.status === 429 && err.retryAfter ? err.retryAfter * 1000 : Math.min(every * 3, 60000));
+        });
+      }
+      var vis = function () { if (g.document && !g.document.hidden) { clearTimeout(timer); tick(); } };
+      if (g.document) g.document.addEventListener("visibilitychange", vis);
+      tick();
+      return {
+        now: function () { clearTimeout(timer); tick(); },
+        stop: function () { stopped = true; clearTimeout(timer); if (g.document) g.document.removeEventListener("visibilitychange", vis); }
+      };
     },
 
     // Put a PIN pad in an element. Uses the PinVeil JS SDK (sdk/pinveil.min.js, window.PinVeil.mount) when the page

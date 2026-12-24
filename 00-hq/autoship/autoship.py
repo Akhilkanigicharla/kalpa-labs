@@ -42,6 +42,8 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "agents"))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "tools"))
 import runner  # noqa: E402  (free-model routes, daily quotas, call())
+import build_tasks as B  # noqa: E402  (the free builder: queued company work, not only site findings)
+from findings import github_ideas, lighthouse_lines, run_lines  # noqa: E402,F401
 
 POLICY = os.path.join(HERE, "policy.json")
 CONTROL = os.path.join(HERE, "control.json")
@@ -89,6 +91,11 @@ def git(*args, cwd=None, check=True):
 
 
 # ------------------------------------------------------------------ rules (policy.json)
+def policy_for(item_id):
+    items = load(QUEUE, {"items": []})["items"]
+    return B.profile(load(POLICY), next((i for i in items if i["id"] == item_id), {}))
+
+
 def path_ok(path, pol):
     """(ok, why). Forbidden wins over allowed; anything not allowed is out of scope."""
     p = path.replace("\\", "/")
@@ -227,39 +234,6 @@ def status_text(c=None):
 
 
 # ------------------------------------------------------------------ research
-def run_lines(cmd, cwd=ROOT, timeout=300):
-    try:
-        r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
-        return (r.stdout + "\n" + r.stderr).splitlines()
-    except (OSError, subprocess.TimeoutExpired) as e:
-        return [f"(could not run {cmd[1] if len(cmd) > 1 else cmd[0]}: {type(e).__name__})"]
-
-
-def lighthouse_lines(path, limit=12, skip_categories=()):
-    """Failing audits from one Lighthouse report (lhci collect on the live page, mobile): the strongest evidence we have.
-    skip_categories: e.g. "seo" for a noindex app screen, whose SEO audits are wrong on purpose."""
-    lhr = load(path)
-    if not isinstance(lhr, dict) or "audits" not in lhr:
-        return []
-    skip = {r.get("id") for c in skip_categories for r in ((lhr.get("categories") or {}).get(c) or {}).get("auditRefs", [])}
-    out = []
-    for key, au in lhr["audits"].items():
-        if key in skip:
-            continue
-        sc = au.get("score")
-        if sc is None or sc >= 0.9 or au.get("scoreDisplayMode") not in ("binary", "numeric", "metricSavings"):
-            continue
-        where = []
-        for item in ((au.get("details") or {}).get("items") or [])[:2]:
-            node = item.get("node") if isinstance(item, dict) else None
-            bit = (node or {}).get("snippet") or (item.get("url") if isinstance(item, dict) else "") or ""
-            if bit:
-                where.append(re.sub(r"\s+", " ", str(bit))[:90])
-        line = f"lighthouse: {au.get('title', key)} (score {sc:.2f}) {au.get('displayValue', '')}".strip()
-        out.append((sc, (line + (" at " + " ; ".join(where) if where else ""))[:260]))
-    return [l for _, l in sorted(out)[:limit]]
-
-
 def touches_forbidden(line, pol):
     """A finding about a file autoship may never change is no use to it (e.g. payment functions)."""
     for tok in line.split():
@@ -297,26 +271,6 @@ def signals(product, pol, run=run_lines, root=ROOT, lh_dir=None):
             seen.add(s)
             uniq.append(s)
     return uniq[:30]
-
-
-def github_ideas(queries, token, fetch=None, n=3):
-    """Top starred, recently active GitHub projects for a product (free search API; short queries, 2-3 words, find
-    results). Returns 'owner/name (stars): description <url>' lines."""
-    fetch = fetch or gh_get
-    out = []
-    for query in ([queries] if isinstance(queries, str) else queries):
-        q = urllib.parse.quote(f"{query} stars:>200 pushed:>{(now() - dt.timedelta(days=365)):%Y-%m-%d}")
-        try:
-            data = fetch(f"/search/repositories?q={q}&sort=stars&order=desc&per_page={n}", token)
-        except Exception as e:  # search is a bonus; the checks still give evidence
-            print(f"  github search skipped: {type(e).__name__}", file=sys.stderr)
-            continue
-        for r in (data or {}).get("items", [])[:n]:
-            desc = re.sub(r"\s+", " ", (r.get("description") or "")[:140])
-            line = f"{r['full_name']} ({r.get('stargazers_count', 0)} stars): {desc} {r['html_url']}"
-            if line not in out:
-                out.append(line)
-    return out
 
 
 RESEARCH_SYS = """You improve one live product of Kalpa Labs, a one-person company in Hyderabad. You may only suggest SMALL changes
@@ -396,7 +350,7 @@ def cmd_research(a, env):
     added = []
     for product in pol["products"]:
         sigs = signals(product, pol, lh_dir=a.lighthouse_dir)
-        ideas = github_ideas(product["github_search"], token) if token else []
+        ideas = github_ideas(product["github_search"], token, gh_get) if token else []
         previews = {f: open(os.path.join(ROOT, f), encoding="utf-8", errors="replace").read()[:1500] for f in product["files"]
                     if os.path.isfile(os.path.join(ROOT, f))}
         print(f"{product['id']}: {len(sigs)} findings, {len(ideas)} GitHub projects")
@@ -438,15 +392,16 @@ live); put behaviour in the page's own .js file instead. Answer ONLY JSON:
 "search" must appear exactly once in that file. Use at most 6 edits. If the change is unsafe or unclear, answer {"edits": []}."""
 
 
-def pick_next(queue, day=None):
-    for it in queue["items"]:
-        if it["status"] == "ready" and it.get("tries", 0) < 2:
-            return it
-    return None
+def pick_next(queue, day=None, pol=None):
+    """Highest priority first (P0 before P2), then oldest; each kind of work has its own daily merge cap."""
+    ready = [it for it in queue["items"] if it["status"] == "ready" and it.get("tries", 0) < 2
+             and not (pol and merges_on(queue, day, it.get("kind")) >= B.profile(pol, it)["limits"]["merges_per_day"])]
+    return min(ready, key=lambda it: (it.get("priority", "P2"), it.get("created", "")), default=None)
 
 
-def merges_on(queue, day):
-    return sum(1 for it in queue["items"] if it["status"] == "merged" and str(it.get("merged_at", ""))[:10] == day)
+def merges_on(queue, day, kind=None):
+    return sum(1 for it in queue["items"] if it["status"] == "merged" and it.get("kind") == kind
+               and str(it.get("merged_at", ""))[:10] == day)
 
 
 def apply_edits(edits, files, root=None):
@@ -485,13 +440,15 @@ def cmd_code(a, env):
         print("autoship paused: no code")
         return 3
     day = now().astimezone(IST).strftime("%Y-%m-%d")
-    if merges_on(q, day) >= pol["limits"]["merges_per_day"]:
-        print(f"autoship: {pol['limits']['merges_per_day']} merges today already")
-        return 3
-    it = pick_next(q)
+    B.add_specs(q, pol, iso(now()))
+    it = pick_next(q, day, pol)
     if not it:
-        print("autoship: no ready proposal")
+        print("autoship: nothing ready to build (or today's merge caps are reached)")
+        save(QUEUE, q)
         return 3
+    pol = B.profile(pol, it)
+    if it.get("kind") == B.KIND:
+        return finish_code(a, env, q, it, *B.code(it, pol, env, a.dry_run))
     files = {f: open(os.path.join(ROOT, f), encoding="utf-8").read() for f in it["files"]}
     if any(len(t) > pol["limits"]["max_file_kb"] * 1024 for t in files.values()):
         it.update(status="needs_sir", why_status="file too big for the free coder")
@@ -520,9 +477,14 @@ def cmd_code(a, env):
             if ok:
                 break
             print(f"  {m}: {'; '.join(problems)[:200]}", file=sys.stderr)
+    return finish_code(a, env, q, it, ok, problems, model)
+
+
+def finish_code(a, env, q, it, ok, problems, model):
     it["coder_model"], it["last_try"] = model, iso(now())
     if not ok:
-        it["why_status"] = "; ".join(problems)[:300]
+        it["why_status"] = "; ".join(problems)[:600]
+        it["tries"] -= model is None  # every free model was busy or used up: that is not the task's fault
         if it["tries"] >= 2:
             it["status"] = "failed"
     else:
@@ -533,7 +495,7 @@ def cmd_code(a, env):
     if ok and env.get("GITHUB_OUTPUT"):
         with open(env["GITHUB_OUTPUT"], "a") as f:
             f.write(f"id={it['id']}\nmodel={model}\n")
-    return 0 if ok else 4  # 4 = the free model's edit was not usable this time (recorded in the queue; not a crash)
+    return 0 if ok else 5 if model is None else 4  # 5 = no model answered (the workflow then starts one on the runner); 4 = the free model's edit was not usable this time (recorded in the queue; not a crash)
 
 
 def cmd_mark(a, env):
@@ -541,7 +503,9 @@ def cmd_mark(a, env):
     it = next((i for i in q["items"] if i["id"] == a.id), None)
     if not it:
         return 1
-    if it["status"] in ("rejected", "failed", "merged"):
+    if it.get("kind") == B.KIND and a.status == "rejected" and it.get("tries", 0) < 2:
+        it.update(status="ready", why_status=(str(it.get("why_status") or "") + "; " + a.why)[-300:])  # one more try, told why
+    elif it["status"] in ("rejected", "failed", "merged"):
         it["why_status"] = (str(it.get("why_status") or "") + "; " + a.why)[:300]
     else:
         it.update(status=a.status, why_status=a.why[:300])
@@ -551,7 +515,7 @@ def cmd_mark(a, env):
 
 
 def cmd_check_diff(a, env):
-    pol = load(POLICY)
+    pol = policy_for(a.id)
     ns, diff = git_change(a.base, a.head)
     problems = check_change(ns, diff, pol)
     print("in scope" if not problems else "OUT OF SCOPE:\n  " + "\n  ".join(problems))
@@ -581,10 +545,15 @@ def cmd_review(a, env):
     diff = git("diff", f"{a.base}..{a.head}")[:30000]
     judges = runner.judges_for(a.coder_model or "")
     runner.load_usage("autoship")
-    msg = [{"role": "system", "content": REVIEW_SYS},
+    msg = [{"role": "system", "content": B.REVIEW_SYS if it.get("kind") == B.KIND else REVIEW_SYS},
            {"role": "user", "content": f"PROPOSAL: {it['title']}\nWHY: {it['why']}\nWHAT: {it['change']}\n\nDIFF:\n{diff}"}]
     text, model = runner.call(judges, msg, env, runner.http_post)
     runner.save_usage("autoship")
+    if not text:  # no reviewer today is not a "no": the task keeps its try
+        it.update(status="ready", tries=max(0, it.get("tries", 1) - 1), why_status="no free reviewer answered; built again next run")
+        save(QUEUE, q)
+        print("review: no free model answered")
+        return 1
     ok, reasons = review_verdict(text)
     print(f"review by {model}: {'APPROVE' if ok else 'REJECT'}: {'; '.join(map(str, reasons))[:400]}")
     if not ok:
@@ -627,7 +596,7 @@ def cmd_wait(a, env, sleep=time.sleep):
     """Dispatch each gate workflow on a ref that points at this exact commit and wait until all have passed on it.
     --reuse: a gate that already passed on this commit (e.g. a push run) is not run again. A moving branch (main: the agents
     push every half hour) gets a short-lived pin branch autoship-check/<sha> so the runs test exactly this commit."""
-    pol, token = load(POLICY), env["GITHUB_TOKEN"]
+    pol, token = policy_for(getattr(a, "id", None)), env["GITHUB_TOKEN"]
     gates, ref, pin = list(pol["gates"]["workflows"]), a.ref, None
     if a.reuse:
         for wf in list(gates):
@@ -691,7 +660,7 @@ def cmd_merge(a, env):
         save(QUEUE, q)
         return 1
     title = f"Autoship: {it['title']}"[:120]
-    body = (f"{it['why']}\n\nEvidence: {it['evidence']}\nChange: {it['change']}\n\nGates: Kalpa quality, sloplint, lighthouse on "
+    body = (f"{it['why']}\n\nEvidence: {it['evidence']}\nChange: {it['change']}\n\nGates: {', '.join(policy_for(a.id)['gates']['workflows'])} on "
             f"{a.sha[:12]}; independent free-model review APPROVE; policy check in scope.\n\n{TRAILER} {it['id']}")
     merged = None
     try:  # a pull request keeps the record on GitHub; needs "Allow GitHub Actions to create pull requests"
@@ -900,8 +869,8 @@ def main(argv=None, env=None):
     sub = p.add_subparsers(dest="cmd", required=True)
     s = sub.add_parser("research"); s.add_argument("--dry-run", action="store_true"); s.add_argument("--lighthouse-dir")
     s = sub.add_parser("code"); s.add_argument("--dry-run", action="store_true")
-    s = sub.add_parser("check-diff"); s.add_argument("--base", required=True); s.add_argument("--head", default="HEAD")
-    s = sub.add_parser("wait"); s.add_argument("--ref", required=True); s.add_argument("--sha", required=True)
+    s = sub.add_parser("check-diff"); s.add_argument("--base", required=True); s.add_argument("--head", default="HEAD"); s.add_argument("--id")
+    s = sub.add_parser("wait"); s.add_argument("--id"); s.add_argument("--ref", required=True); s.add_argument("--sha", required=True)
     s.add_argument("--reuse", action="store_true")
     s = sub.add_parser("review"); s.add_argument("--base", required=True); s.add_argument("--head", default="HEAD")
     s.add_argument("--id", required=True); s.add_argument("--coder-model", default="")

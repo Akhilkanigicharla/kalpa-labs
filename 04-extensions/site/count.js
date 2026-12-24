@@ -13,8 +13,8 @@
   const send = (e) => {
     if (off) return;
     const body = JSON.stringify({ e, p, s, c });
-    try { if (!(navigator.sendBeacon && navigator.sendBeacon("/tab-lifeboat/api/hit", new Blob([body], { type: "text/plain" })))) throw 0; }
-    catch { fetch("/tab-lifeboat/api/hit", { method: "POST", body, keepalive: true, credentials: "omit" }).catch(() => {}); }
+    // fetch with keepalive survives the click that opens the store, and stays same-origin (CSP connect-src 'self')
+    fetch("/tab-lifeboat/api/hit", { method: "POST", body, keepalive: true, credentials: "omit", headers: { "content-type": "text/plain" } }).catch(() => {});
   };
   const tagStore = () => document.querySelectorAll('a[href^="https://chromewebstore.google.com/"]').forEach((a) => {
     try { const u = new URL(a.href); u.searchParams.set("utm_source", "kalpa-site"); u.searchParams.set("utm_medium", p); if (s) u.searchParams.set("utm_campaign", s); a.href = u.toString(); } catch { /* keep the link as it was */ }

@@ -27,6 +27,6 @@ test("40 PIN entries at once on one project: all right, usage counted exactly, p
   assert.equal(use.test, N, "every finished entry counted once, none lost to a race");
   times.sort((a, b) => a - b);
   const p95 = times[Math.floor(times.length * 0.95) - 1];
-  console.log(`# ${N} concurrent entries: p50 ${Math.round(times[N >> 1])} ms, p95 ${Math.round(p95)} ms (in process; each last tap waits >= 700 ms by design)`);
+  console.log(`# ${N} concurrent entries: p50 ${Math.round(times[N >> 1])} ms, p95 ${Math.round(p95)} ms (in process, fake clock: server work only, no network)`);
   assert.ok(p95 < 30_000, "p95 " + p95);
 });

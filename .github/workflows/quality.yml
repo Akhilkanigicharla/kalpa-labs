@@ -467,6 +467,9 @@ jobs:
       - name: v2 server (API, dashboard, billing, live, fuzz, security, relay)
         working-directory: 00-hq/site
         run: npm ci --ignore-scripts --no-audit --no-fund && node --test --test-force-exit tests/pinveil-v2-*.test.mjs tests/pinveil-relay.test.mjs
+      - name: Known-vulnerability check of the server's production packages (eng 33)
+        working-directory: 00-hq/site
+        run: npm audit --omit=dev --audit-level=high
       - name: Pen-test attack scripts (security/PENTEST-2026-12-22.md)
         working-directory: 08-microapps/pinveil
         run: node security/attacks/run-all.mjs

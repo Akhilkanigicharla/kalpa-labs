@@ -10,7 +10,7 @@ import html, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 SITE = os.path.join(ROOT, "00-hq", "site")
-VERSION = "Version 1.1 · 22 December 2026"
+VERSION = "Version 1.2 · 24 December 2026"
 EMAIL = "aakhiil51458@gmail.com"  # business and legal contact, grievance officer (Akhil, 13 Dec)
 SUPPORT = "hustlerlobo29@gmail.com"  # refunds, delivery and help (Akhil, 13 Dec)
 SELLER = "Kalpa Labs, a sole proprietorship of Akhil Kanigicharla"
@@ -106,7 +106,7 @@ REFUNDS = f"""
 <tr><td>Telugu naming kit</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Bhasha Kids family pack</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described.</td></tr>
 <tr><td>Kalpa QR shop stand</td><td>If it arrives damaged, with a code that doesn't scan, or with details different from what you approved, send us a photo within 7 days of delivery. We replace it free or refund in full, whichever you choose. If it arrives later than our stated delivery time, you can ask for a full refund instead.</td></tr>
-<tr><td>BotBhai</td><td>Your signed agreement sets the rules. You can ask for a full refund within 7 days of paying. Monthly plans: tell us before your next billing date and no further month is charged; the month already paid runs to its end. Yearly plans: after the first 7 days, you can cancel any time and we refund the full months not yet started, after charging the months already started at the monthly price (for example, Lite paid yearly at ₹9,990 and cancelled in month 4: 4 months at ₹999 are kept and ₹5,994 is refunded).</td></tr>
+<tr><td>BotBhai</td><td>Your signed agreement sets the rules. You can ask for a full refund within 7 days of paying. Monthly plans: tell us before your next billing date and no further month is charged; the month already paid runs to its end. Yearly plans: no refund after the first 7 days. You can tell us to stop at any time, and BotBhai keeps working until the end of the year you paid for. If the service doesn't work as agreed, the note below this table still protects you.</td></tr>
 <tr><td>Agent template</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup guide and can't get a first run working. Setup-call version: book the call within 14 days of buying; if we can't hold it in that time, we refund the call part, or the full price if you ask.</td></tr>
 <tr><td>Map Story skill</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup steps and can't get a first video or GIF.</td></tr>
 <tr><td>Chart Story skill, or both skills</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup steps and can't get a first video or GIF.</td></tr>

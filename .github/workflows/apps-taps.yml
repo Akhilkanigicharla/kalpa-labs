@@ -86,6 +86,7 @@ jobs:
           import { writeFileSync } from 'node:fs';
           const env = { RAZORPAY_KEY_ID: 'rzp_test_ci0000', RAZORPAY_KEY_SECRET: 'ci', APP_UNLOCK_SECRET: 'c'.repeat(32),
             PAYPAL_CLIENT_ID: 'c'.repeat(24), PAYPAL_CLIENT_SECRET: 'c'.repeat(24) };
+          CATALOG.items['photo-in'].on_sale = true; CATALOG.items['photo-intl'].on_sale = true; // shipped paused until /apps/photo/ is live (24 Dec)
           writeFileSync('/tmp/pay/on/index.html', await payPage('photo-in', { env, nonce: 'ci' }).text());
           writeFileSync('/tmp/pay/off/index.html', await payPage('naming-kit', { env, nonce: 'ci' }).text());
           writeFileSync('/tmp/pay/paypal/index.html', await payPage('photo-intl', { env, nonce: 'ci' }).text());

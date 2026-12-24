@@ -692,8 +692,8 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-24T00:52:07Z",
+  "updated": "2026-12-24T01:23:02Z",
   "judge_misses": 0,
-  "last_error": "vigil unavailable"
+  "last_error": "no model answered"
  }
 ]

@@ -611,7 +611,7 @@ class Outbox(Base):
         self.pass_product("b4-tab-lifeboat")
         made = ap.plan(2, ask=lambda m: TIP)
         self.assertEqual(len(made), 1)
-        self.assertIn("https://kalpalabs.dpdns.org/x/", made[0]["text"])
+        self.assertIn(json.loads(ap.PRODUCTS.read_text())["products"]["b4-tab-lifeboat"]["link"], made[0]["text"])
         self.assertNotIn("LINK_HERE", made[0]["text"])
         self.assertEqual(made[0]["problems"], [], "the filled-in link passes the product-link lint")
 

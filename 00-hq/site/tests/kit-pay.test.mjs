@@ -37,7 +37,7 @@ test("keys: only well-formed Razorpay key ids count; mode is read from the id", 
   assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w" }), null, "live stays closed until KIT_SALES=on");
   for (const v of ["", "off", "yes", "true", "1"]) assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w", KIT_SALES: v }), null, v);
   assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", KIT_SALES: "on" }), null, "on alone is not enough without the webhook");
-  assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w", KIT_SALES: " On " }).mode, "live");
+  assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w", KIT_SALES: " On " }, true).mode, "live"); assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w", KIT_SALES: "on" }, false), null, "a shop closed to the public sells nothing live, whatever KIT_SALES says");
   assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_test_A1", RAZORPAY_KEY_SECRET: "s", KIT_SALES: "off" }).mode, "test", "test keys ignore the switch");
 });
 
@@ -335,7 +335,7 @@ test("Payments case 1 + C12 + success moment: tick, 'Payment complete', kit, amo
   const { html, els, rz, ls } = await runPage("ssc-cgl", { replies: [ORDER_OK, PAID] });
   assert.match(html, /<div class="card done" id="done" hidden[^>]*><p class="tick" aria-hidden="true">✓<\/p><h2>Payment complete<\/h2>/);
   assert.match(html, /<b>Your receipt:<\/b> this payment ID/);
-  assert.match(html, /tell us within 7 days of paying: we fix it within 48 hours, or refund in full/);
+  assert.match(html, /tell us within 7 days of paying\. We fix it within 48 hours; if we can't, or you prefer, we refund in full\./);
   assert.match(html, /<a class="go" href="\/kits\/notes\/ssc-cgl\/">Start today: read the free SSC CGL memory notes<\/a>/);
   els.age.checked = true; els.email.value = "buyer@example.com"; els.email.on.input();
   els.pay.on.click(); await tick();
@@ -386,7 +386,7 @@ test("Payments case 4: a failed payment is not told 'nothing was charged'; it sa
   els.age.checked = true; els.email.value = "buyer@example.com"; els.email.on.input();
   els.pay.on.click(); await tick();
   rz["payment.failed"]({ error: { description: "Your bank declined this payment" } });
-  assert.match(els.msg.textContent, /^Payment failed: Your bank declined this payment\. If money left your account for this try, your bank returns it on its own; if it has not come back, write to hustlerlobo29@gmail\.com/);
+  assert.match(els.msg.textContent, /^Payment failed: Your bank declined this payment\. If money left your account for this try, your bank or Razorpay usually returns it on its own; write to hustlerlobo29@gmail\.com with the time you paid if it hasn’t arrived within 7 working days/);
   assert.ok(!/Nothing was charged/.test(els.msg.textContent));
   assert.equal(els.pay.disabled, false);                         // they can try again
 });

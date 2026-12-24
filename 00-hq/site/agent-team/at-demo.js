@@ -160,7 +160,7 @@
     [["groq", Math.min(200, S.calls - 9), 200], ["gemini", 7, 0], ["openrouter", 2, 50]].forEach(function (u) {
       var r = el("div", "use"), bar = el("div", "bar"), fill = el("span");
       r.appendChild(el("span", "small", u[0] + ": " + u[1] + (u[2] ? " of " + u[2] + " free" : " calls")));
-      fill.style.width = (u[2] ? Math.round(100 * u[1] / u[2]) : 5) + "%";
+      fill.style.transform = "translateX(" + ((u[2] ? Math.min(100, Math.round(100 * u[1] / u[2])) : 5) - 100) + "%)";
       bar.setAttribute("role", "meter"); bar.setAttribute("aria-label", u[0] + " calls today"); bar.setAttribute("aria-valuenow", String(u[1]));
       bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", String(u[2] || 100));
       bar.appendChild(fill); r.appendChild(bar); use.appendChild(r);

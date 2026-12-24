@@ -692,7 +692,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-24T12:25:16Z",
+  "updated": "2026-12-24T13:35:45Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "facts_check",
@@ -704,6 +704,6 @@
   "draft_prev": "**Question:** Draft two public outreach replies under 80 words for founders discussing high LLM bills, offering a cost tip and a free pilot for Kalpa Labs' AI FinOps service.\n\n### 1. Repo Data & Citations\n- **₹50k+/mo**: Minimum LLM spend targeted for b6 AI FinOps buyers (`00-hq/marketing/gtm/README.md`).\n- **890**: Number of GenAI startups listed in H1 (`00-hq/marketing/gtm/README.md`).\n- **3**: Number of free pilots offered for AI FinOps (`00-hq/marketing/gtm/README.md`).\n- **UNVERIFIED**: Specific sample X-ray breakdown percentages (e.g., 30–50% savings via caching), as detailed X-ray logs are not present in the provided file context.\n\n### 2. Outreach Strategies (Compared)\n- **Option 1 (Prompt Caching & Payload Optimization):** Focuses on technical token trimming and context reuse.\n- **Option 2 (Model Routing & Triage):** Focuses on offloading simple tasks from top-tier models to smaller endpoints.\n- *What changes the answer:* The founder's specific architecture (e.g., agentic loops vs. single-prompt tasks).\n\n### 3. Step-by-Step Arithmetic\n- Baseline spend target: ₹50,000 per month (`00-hq/marketing/gtm/README.md`).\n- Estimated savings from context caching: 40% [UNVERIFIED].\n- Projected monthly reduction: ₹50,000 × 0.40 = ₹20,000 saved per month [UNVERIFIED].\n\n---\n\n### Outreach Drafts (Pending Akhil's Approval)\n\n#### Draft 1: Prompt Caching Focus (64 words)\nHi [name], prompt caching and trimming redundant system messages usually cut repetitive LLM API costs by 30% to 50% [UNVERIFIED]. We built an AI FinOps audit tool at Kalpa Labs that highlights wasted tokens across endpoints. We are currently offering 3 free pilots (`00-hq/marketing/gtm/README.md`) to run a cost X-ray on your stack. Let me know if you want us to review your prompts.\n\n#### Draft 2: Model Routing Focus (64 words)\nHi [name], routing simple queries to smaller models while keeping primary models for complex tasks often slashes API spend for teams spending over ₹50k/mo (`00-hq/marketing/gtm/README.md`). At Kalpa Labs, we analyze context bloat and model routing. We are running 3 free pilots (`00-hq/marketing/gtm/README.md`) for AI startups this month. Would you like a free pilot cost X-ray of your API usage?\n\n---\n\n**RECOMMENDATION:** Approve Draft 1 and Draft 2 as templates. \n**Reason:** Both messages remain under 80 words, disclose Kalpa Labs, offer the approved free pilot, avoid banned sales claims, use standard `[name]` placeholders, and label unverified technical metrics clearly. Neither draft will be sent until reviewed and authorized by Akhil.",
   "best_rank": -1,
   "judge_misses": 0,
-  "last_error": "vigil unavailable"
+  "last_error": "no model answered"
  }
 ]

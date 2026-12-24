@@ -1,0 +1,69 @@
+# Side-by-side trial, 24 Dec 2026 (Akhil: "What about DeepSeek harness one I given, are you using it"): the same small task, the same
+# free model, once through our builder and once through DeepSeek Harness. Read-only token, no secret but the free model key (and the
+# engines never see even that: 00-hq/oracle-coder/trial/proxy.py holds it). Nothing is pushed, merged or deployed.
+name: engine-trial
+on:
+  push:
+    branches: ["trial/**"]
+permissions: { contents: read }
+concurrency: { group: engine-trial, cancel-in-progress: true }
+jobs:
+  pick:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs: { model: "${{ steps.p.outputs.model }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: p
+        env: { OPENROUTER_API_KEY: "${{ secrets.OPENROUTER_API_KEY }}" }
+        run: python3 00-hq/oracle-coder/trial/pick_model.py | tee -a "$GITHUB_OUTPUT"
+  trial:
+    needs: pick
+    runs-on: ubuntu-24.04
+    timeout-minutes: 170
+    strategy: { fail-fast: false, max-parallel: 1, matrix: { engine: [builder, dsh] } }
+    env: { MODEL: "${{ needs.pick.outputs.model }}", LOG: /tmp/calls.jsonl, KL_BUILD_USER: kalpabuild }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "24" }
+      - name: A user without keys, and DeepSeek Harness at our pinned version
+        run: |
+          set -euo pipefail
+          sudo useradd -m kalpabuild
+          sudo chmod 750 "$HOME"
+          V=$(grep -oE '^DSH_VERSION = "[^"]+"' 00-hq/oracle-coder/dsh_engine.py | cut -d'"' -f2)
+          if [ "${{ matrix.engine }}" = dsh ]; then
+            sudo mkdir -p /opt/kalpa-coder/npm && sudo chown "$USER" /opt/kalpa-coder/npm
+            npm install -g -s --no-fund --no-audit --prefix /opt/kalpa-coder/npm "@deepseek-ai/dsh@$V"
+            sudo cp "$(command -v node)" /usr/local/bin/node
+            printf '#!/bin/sh\nshift 3\nexec sudo -u kalpabuild "$@"\n' | sudo tee /usr/local/bin/as-user >/dev/null   # runuser -u USER -- CMD
+            sudo chmod 755 /usr/local/bin/as-user; sudo -u kalpabuild /opt/kalpa-coder/npm/bin/dsh --version
+          fi
+      - name: The model on this machine (only when no hosted free model answered)
+        if: env.MODEL == 'local'
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/llm"
+          docker run -d --name kl-llm -p 127.0.0.1:8088:8080 -v "$HOME/llm:/cache" -e LLAMA_CACHE=/cache ghcr.io/ggml-org/llama.cpp:server \
+            -hf ggml-org/gpt-oss-20b-GGUF --host 0.0.0.0 --port 8080 -c 32768 -np 1 -t "$(nproc)" --jinja --api-key local >/dev/null
+          for _ in $(seq 1 240); do curl -sf http://127.0.0.1:8088/health >/dev/null && break; sleep 5; done
+          curl -sf http://127.0.0.1:8088/health
+          { echo "MODEL=local/gpt-oss-20b"; echo "UPSTREAM=http://127.0.0.1:8088/v1"; echo "CONTEXT=32768"; } >> "$GITHUB_ENV"
+      - name: The counting door to the model
+        env: { UPSTREAM_KEY: "${{ secrets.OPENROUTER_API_KEY }}" }
+        run: |
+          set -euo pipefail
+          U="${UPSTREAM:-https://openrouter.ai/api/v1}"; case "$U" in http://127*) UPSTREAM_KEY=local ;; esac
+          UPSTREAM="$U" UPSTREAM_KEY="$UPSTREAM_KEY" nohup python3 00-hq/oracle-coder/trial/proxy.py 9000 >/tmp/proxy.log 2>&1 &
+          sleep 2; curl -sf http://127.0.0.1:9000/v1/models
+      - name: Same task, ${{ matrix.engine }}
+        env: { DSH_BIN: /opt/kalpa-coder/npm/bin/dsh, MINUTES: "120", KL_LOCAL_MAX_TOKENS: "8000", KL_LOCAL_TIMEOUT: "2700" }
+        run: KL_LOCAL_NAME="$MODEL" python3 00-hq/oracle-coder/trial/run_trial.py ${{ matrix.engine }} T-b6-spend-jump "$RUNNER_TEMP/out"
+      - if: always()
+        run: cat /tmp/calls.jsonl /tmp/proxy.log 2>/dev/null; cp /tmp/calls.jsonl "$RUNNER_TEMP/out/" 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "trial-${{ matrix.engine }}", path: "${{ runner.temp }}/out", if-no-files-found: ignore }

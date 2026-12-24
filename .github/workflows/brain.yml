@@ -30,7 +30,7 @@ jobs:
       - name: Offline tests
         run: |
           python3 00-hq/brain/test_brain.py && python3 00-hq/brain/test_llm_errors.py
-          python3 00-hq/brain/test_answers.py
+          python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py
           (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
           bash -n 00-hq/brain/install.sh && bash -n 00-hq/brain/local_model.sh
           python3 00-hq/tools/test_no_claude_runtime.py
@@ -254,7 +254,7 @@ jobs:
         run: ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" "sudo systemctl $ACTION kalpa-brain.service"
       - name: Server readings (read-only, 24 Dec 2026, how well the Oracle box is used)
         if: env.ACTION == 'status'
-        run: ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'bash -s' < 00-hq/brain/server_readings.sh || true
+        run: scp -i ~/.ssh/oracle -o BatchMode=yes 00-hq/brain/time_models.py "$U@$HOST":/tmp/time_models.py && ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'bash -s' < 00-hq/brain/server_readings.sh || true
       - name: Status
         run: |
           ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" \

@@ -528,15 +528,15 @@ requestAnimationFrame(function windLayer(){
  size(); addEventListener('resize',size);
  let COLS=[]; function cols(){const cs=getComputedStyle(document.documentElement);COLS=['--tl1','--tl2','--tl3','--tl4','--tl5','--gold'].map(v=>cs.getPropertyValue(v).trim()||'#5E9E4C');}
  cols(); matchMedia('(prefers-color-scheme: dark) and (max-width: 0px)').addEventListener('change',cols);
- const small=W<700, KEEP=0; /* pro pass 18 Dec 2026: no leaves drifting on their own; they only answer a touch */ const L=[]; /* perf: fewer leaves stay in the air (was 12 on phones, 22 on desktop) */
+ const small=W<700, KEEP=small?7:12; /* 24 Dec 2026 (Akhil: more animation, breeze, birds, leaves): leaves drift again, few on phones */ const L=[]; /* perf: fewer leaves stay in the air (was 12 on phones, 22 on desktop) */
  function leaf(x,y,vx,vy,keep){L.push({x,y,vx,vy,r:Math.random()*6.28,vr:(Math.random()-.5)*4,f:Math.random()*6.28,fs:2+Math.random()*4,s:(small?.8:1)*(7+Math.random()*7),c:COLS[(Math.random()*(Math.random()<.12?6:5))|0],keep,ph:Math.random()*6.28});}
  // the opening gust: leaves sweep in from the left and the top
- const N=0; /* pro pass 18 Dec 2026: no opening gust of leaves over the headline (was 32 on phones, 80 on desktop) */ for(let i=0;i<N;i++){const fromTop=Math.random()<.45;
+ const N=small?12:26; /* 24 Dec 2026: a light opening gust (was 32/80 before 18 Dec); leaves fade to 8% over words */ for(let i=0;i<N;i++){const fromTop=Math.random()<.45;
   leaf(fromTop?Math.random()*W*.7:-40-Math.random()*W*.5, fromTop?-30-Math.random()*H*.6:Math.random()*H*.8, 260+Math.random()*260, 20+Math.random()*80, false);}
  for(let i=0;i<KEEP;i++) leaf(Math.random()*W,-20-Math.random()*H,20,40,true);
  // one or two small birds cross the sky now and then; tap one and it sings (when sounds are on) and speeds away
- const B=[]; let nextBird=performance.now()+2500;
- function spawnBirds(){const ltr=Math.random()<.6,n=Math.random()<.45?2:1,y=H*(.08+Math.random()*.3),sp=(small?55:75)+Math.random()*35;
+ const B=[]; let nextBird=performance.now()+1200, nextGust=performance.now()+6000; /* 24 Dec: birds more often, a breeze every 7-13 s */
+ function spawnBirds(){const ltr=Math.random()<.6,n=Math.random()<.3?3:Math.random()<.6?2:1,y=H*(.08+Math.random()*.3),sp=(small?55:75)+Math.random()*35;
   for(let i=0;i<n;i++)B.push({x:ltr?-30-i*46:W+30+i*46,y:y+i*(14+Math.random()*10),vx:ltr?sp:-sp,s:(small?6:8)+Math.random()*3,ph:Math.random()*6.28,glide:0,bob:Math.random()*6.28});
   SND.chirp(ltr?-.7:.7);}
  function drawBird(b,t){const flap=b.glide>0?.25:Math.sin(t*11+b.ph),s=b.s,w=s*(.15+.55*(flap*.5+.5));
@@ -587,7 +587,7 @@ requestAnimationFrame(function windLayer(){
     p.x+=(p.vx+Math.sin(t*1.7+p.ph)*26)*dt; p.y+=(p.vy+Math.cos(t*2.3+p.ph)*14)*dt; p.r+=(p.vr+p.vx*.004)*dt; p.f+=p.fs*dt;
     if(p.y>H+30||p.x>W+60||p.x<-80&&p.vx<0){ if(p.keep){p.x=Math.random()*W*1.1-W*.15;p.y=-20-Math.random()*60;p.vx=WIND.v;} else {L.splice(i,1);continue;} }
     p.a=(p.a??1)+((overText(p.x,p.y)?.08:1)-(p.a??1))*Math.min(1,dt*9); cx.globalAlpha=p.a; draw(p); cx.globalAlpha=1;}
-   if(now>nextBird&&!B.length){spawnBirds();nextBird=now+9000+Math.random()*12000;}
+   if(now>nextBird&&!B.length){spawnBirds();nextBird=now+5000+Math.random()*6000;} if(now>nextGust){nextGust=now+7000+Math.random()*6000;WIND.gust=Math.max(WIND.gust,90+Math.random()*80);WIND.shake=Math.max(WIND.shake,.18);const r=tbox.getBoundingClientRect();if(r.bottom>0&&r.top<H)for(let i=0;i<(small?3:5);i++)leaf(r.left+r.width*(.25+Math.random()*.5),r.top+r.height*(.15+Math.random()*.35),40+Math.random()*80,-20+Math.random()*50,false);}
    for(let i=B.length-1;i>=0;i--){const b=B[i];b.bob+=dt*2;if(b.glide>0)b.glide-=dt;else if(Math.random()<dt*.35)b.glide=.6+Math.random()*1.2;
     if(b.land){const r=b.land.g.getBoundingClientRect(),tx=r.left+r.width/2,ty=r.top+r.height/2,dx=tx-b.x,dy=ty-b.y,d=Math.hypot(dx,dy);
      const sp=Math.min(small?150:190,40+d*1.6); b.vx+=(dx/(d||1)*sp-b.vx)*Math.min(1,dt*3); b.vy+=(dy/(d||1)*sp-b.vy)*Math.min(1,dt*3); b.glide=d<60?1:b.glide;

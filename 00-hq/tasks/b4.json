@@ -808,7 +808,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "listing",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-24T04:31:08Z",
+  "updated": "2026-12-24T05:28:14Z",
   "kind": "copy",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
@@ -842,8 +842,8 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-24T04:52:09Z",
-  "last_error": "no model answered",
+  "updated": "2026-12-24T05:25:56Z",
+  "last_error": "vigil unavailable",
   "judge_misses": 0
  }
 ]

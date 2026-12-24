@@ -215,7 +215,9 @@ with open(os.path.join(repo, "00-hq/site/index.html"), "w") as f:
     f.write("<h1>Kalpa</h1>\n<img src=og.png>\n")
 sh("git", "add", "-A", cwd=repo); sh("git", "commit", "-qm", "start", cwd=repo); sh("git", "push", "-q", "origin", "main", cwd=repo)
 live = sh("git", "rev-parse", "HEAD", cwd=repo).strip()
+tmp_pol = tempfile.mkdtemp()
 saved = (A.ROOT, A.QUEUE, A.STATE, A.CONTROL)
+A.POLICY = os.path.join(tmp_pol, "policy.json"); A.save(A.POLICY, {**POL, "site_hold_until": ""})  # today's hold must not decide the test
 A.B.SPECS = os.path.join(repo, "none.json")  # the builder's own list has its own tests (test_build_tasks.py)
 A.ROOT, A.QUEUE, A.STATE, A.CONTROL = repo, os.path.join(repo, "00-hq/autoship/queue.json"), os.path.join(repo, "00-hq/autoship/state.json"), cpath
 A.save(cpath, {"paused": False})

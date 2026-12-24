@@ -23,6 +23,9 @@ Never built this way (they stay Akhil's or a person's work): payments, prices, l
 people, workflows, secrets and these rules. Nothing merged here goes live by itself; the deploy rules below decide that.
 The 08:15 IST report (`00-hq/tools/night_report.py`) says what got finished, what failed and why.
 
+**Hold for a site deploy:** set `site_hold_until` in `policy.json` to an IST date. Until that day starts, anything the site is built from
+waits and other work goes on; the hold ends by itself.
+
 ## What runs when (IST)
 
 | Time | Job | What it does |

@@ -104,6 +104,13 @@ class Builder(unittest.TestCase):
         self.q["items"] += [{"id": str(n), "kind": "task", "status": "merged", "merged_at": "2026-12-24 10:00 IST"} for n in range(cap)]
         self.assertIsNone(A.pick_next(self.q, "2026-12-24", POL))
 
+    def test_site_work_waits_while_a_site_deploy_is_prepared(self):
+        pol = {**POL, "site_hold_until": "2026-12-26"}
+        B.add_specs(self.q, POL, "2026-12-24T01:00:00Z", [spec()], self.root)
+        self.q["items"].insert(0, {"id": "S1", "status": "ready", "priority": "P0", "files": ["00-hq/site/index.html"]})
+        self.assertEqual(A.pick_next(self.q, "2026-12-25", pol)["id"], "T-1")
+        self.assertEqual(A.pick_next(self.q, "2026-12-26", pol)["id"], "S1")
+
     def test_site_rules_stay_as_they_were(self):
         self.assertIs(B.profile(POL, {"id": "S1"}), POL)
         self.assertFalse(A.path_ok(CODE, POL)[0])  # a site fix may not reach into BotBhai, and nothing here deploys by itself

@@ -1847,6 +1847,38 @@
    "rice": 0.0,
    "id": "IDEA0115",
    "at": "2026-12-24T15:38:38Z"
+  },
+  {
+   "title": "Standardised Quality‑Assurance Process for Browser Extensions",
+   "kind": "process",
+   "why": "Browser extensions have the highest task volume (16) but low good‑task count (6) and the lowest rating (3.0). A formal QA pipeline will raise reliability, improve star rating and reduce lost sales from buggy extensions.",
+   "by": "product-gate",
+   "reach": 2000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0116",
+   "at": "2026-12-24T16:20:16Z"
+  },
+  {
+   "title": "Sellable Exam‑Kit API (question‑bank & scoring)",
+   "kind": "api",
+   "why": "Exam kits show a solid rating (3.5) despite zero tasks, indicating untapped potential. Packaging the question‑bank and auto‑scoring logic as a paid API opens a new revenue stream and positions Kalpa as a professional education‑tech provider.",
+   "by": "product-gate",
+   "reach": 1500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0117",
+   "at": "2026-12-24T16:20:16Z"
   }
  ]
 }

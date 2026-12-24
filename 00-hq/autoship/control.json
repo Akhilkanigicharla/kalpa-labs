@@ -1,6 +1,5 @@
 {
  "_note": "Akhil's switch. Changed by his Telegram commands /shipoff /shipon /shipgo (00-hq/marketing/autopilot reads them) or by hand. The GitHub variable AUTOSHIP=off also pauses everything.",
  "paused": false,
- "go_by": "Akhil in Claude chat, 24 Dec 09:35 UTC: \"Yes, merge and deploy\", 10:59 UTC: \"Yes, add both\", 12:19 UTC: \"Yes, use my refund rule\" (white design, forms, Photo Studio off sale, kits closed to new buyers, Tab Lifeboat counter, BotBhai refund rule; PR 268 + 255)",
- "go_at": "2026-12-24T14:21:32Z"
+ "go_by": "Akhil in Claude chat, 24 Dec 09:35 UTC: \"Yes, merge and deploy\", 10:59 UTC: \"Yes, add both\", 12:19 UTC: \"Yes, use my refund rule\" (white design, forms, Photo Studio off sale, kits closed to new buyers, Tab Lifeboat counter, BotBhai refund rule; PR 268 + 255)"
 }

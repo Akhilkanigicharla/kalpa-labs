@@ -232,14 +232,14 @@ def stage_reads(stage, camp, stages):
                   "00-hq/marketing/CONTENT-PLAN.md", "00-hq/knowledge/advisory/BOARD.md"],
         "proof": [prev.get("brief"), f"{wdir}/README.md", f"{wdir}/PLAN.md"],
         "hooks": [prev.get("brief"), prev.get("proof"), prev.get("audience")],
-        "copy": [prev.get("brief"), prev.get("proof"), "00-hq/marketing/skills/brand-voice.md"],
+        "copy": [prev.get("brief"), prev.get("proof"), "00-hq/marketing/skills/brand-voice.md", "00-hq/marketing/skills/human-content.md"],
         "carousel": [prev.get("copy"), prev.get("proof"), prev.get("brief")],
         "reel": [prev.get("copy"), prev.get("proof"), prev.get("brief")],
         "image": [prev.get("copy"), prev.get("brief"), brand],
-        "telugu": [prev.get("copy"), prev.get("brief")],
-        "hindi": [prev.get("copy"), prev.get("brief")],
+        "telugu": [prev.get("copy"), prev.get("brief"), "00-hq/marketing/skills/human-content.md"],
+        "hindi": [prev.get("copy"), prev.get("brief"), "00-hq/marketing/skills/human-content.md"],
         "backcheck": [prev.get("copy"), prev.get("telugu"), prev.get("hindi")],
-        "seo": [prev.get("brief"), prev.get("proof"), "00-hq/marketing/CONTENT-PLAN.md", "00-hq/design/SEO-CHECKS.md"],
+        "seo": [prev.get("brief"), prev.get("proof"), "00-hq/marketing/CONTENT-PLAN.md", "00-hq/design/SEO-CHECKS.md", "00-hq/marketing/skills/human-content.md"],
         "outreach": [prev.get("brief"), prev.get("proof")],
     }[stage]
     return [r for r in reads if r and os.path.exists(os.path.join(ROOT, r.split("#")[0]))]

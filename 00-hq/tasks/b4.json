@@ -839,8 +839,12 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-24T16:01:47Z",
-  "last_error": "no model answered",
-  "judge_misses": 0
+  "updated": "2026-12-24T16:47:01Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Status: NEEDS WORK\n\n1. Row: Automatic Check (Timeouts). Risk: Hanging Drive calls freeze the background script. Fix: Use `AbortSignal.timeout` in `lib/drive.ts`. Test: Mock slow response in `tests/drive.test.ts`.\n2. Row: 7. Risk: Memory exhaustion if caps are bypassed. Fix: Add unit tests for `lib/model.ts` caps. Test: `tests/validation.test.ts` with oversized inputs.\n3. Row: 5. Risk: Flaws in offline signature verification. Fix: Add a test suite for ECDSA checks. Test: `tests/licence.test.ts` with forged signatures.\n4. Row: Missing (CSP). Risk: XSS execution if a sink is missed. Fix: Define a strict CSP in `manifest.json`. Test: `tests/v28-security.test.ts` checks for CSP presence.\n5. Row: Missing (Security Headers). Risk: Clickjacking on extension pages. Fix: Set X-Frame-Options for popup and options pages. Test: Verify headers in browser dev tools.",
+   "gemma-4-31b-it"
+  ]
  }
 ]

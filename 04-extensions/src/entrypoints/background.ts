@@ -21,7 +21,7 @@ import { installPoints, pointsMsg } from "../lib/points-bg";
 import { damagedCount } from "../lib/points";
 import { LICENCE_TEXT, publicJwk, verifyLicence, parseLicence } from "../lib/licence";
 import { DODO_KEY, externalKey, externalShare, LICENCE_API, proState, refreshDue, replaces } from "../lib/pay";
-import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, failWord, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry";
+import { backoffMs, batchBody, bucket, clean, cleanFeedback, enqueue, failWord, FLUSH_AT, POSTHOG, post, type Queued } from "../lib/telemetry"; import { hasConsent, isFirefox } from "../lib/consent";
 import { CAPS, clip, countTabs, fingerprint, iconUrls, newId, restorable, safeUrl, sameKey, type SavedTab, type SavedWindow, type Session } from "../lib/model";
 import { applyEdit, deleteForever, emptyTrash, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashAll, trashSession, undeleteSession } from "../lib/store";
 import { decodeShare, shareToSession } from "../lib/share";
@@ -396,7 +396,7 @@ const hasChromeClient = () => !!(browser.runtime.getManifest() as { oauth2?: { c
 // v2.0: Edge, Brave, Opera and Vivaldi have no getAuthToken; they sign in through launchWebAuthFlow (lib/oauth.ts) with
 // a "Web application" client whose public id comes from the build setting WXT_GOOGLE_WEB_CLIENT_ID.
 const WEB_CLIENT = (import.meta.env.WXT_GOOGLE_WEB_CLIENT_ID as string | undefined)?.trim() || "";
-const hasClientId = () => hasChromeClient() || !!WEB_CLIENT;
+const hasClientId = () => !isFirefox() && (hasChromeClient() || !!WEB_CLIENT);   // v2.9: Drive is Chrome-only for now
 const useWebFlow = () => !hasChromeClient() || needsWebFlow(globalThis.navigator?.userAgent, !!(globalThis.navigator as { brave?: unknown })?.brave);
 async function webToken(interactive: boolean): Promise<string> {
   const { webTok } = (await browser.storage.session.get("webTok")) as { webTok?: WebToken };
@@ -547,7 +547,7 @@ async function flush(force = false, now = Date.now()): Promise<boolean> {
   if (flushing) return false; flushing = true;
   try {
     const st = (await browser.storage.local.get(["insights", "tid", "tq", "tfails", "tnext"])) as Insights;
-    if (st.insights !== "yes" || !st.tq?.length) return false;
+    if (st.insights !== "yes" || !st.tq?.length || !(await hasConsent("insights"))) return false;   // v2.9: Firefox's own switch too
     if (!force && (st.tnext ?? 0) > now) return false;
     const id = st.tid ?? crypto.randomUUID(); if (!st.tid) await browser.storage.local.set({ tid: id });
     const sent = st.tq.slice(0, 100);
@@ -584,9 +584,9 @@ async function startTrial(now = Date.now()) {
 async function setUninstall() {
   try {
     const { insights, tid, installedAt } = (await browser.storage.local.get(["insights", "tid", "installedAt"])) as Insights & { installedAt?: number };
-    const u = new URL(UNINSTALL_PAGE);
-    u.searchParams.set("v", browser.runtime.getManifest().version);
-    if (num(installedAt) !== null) u.searchParams.set("d", String(Math.floor((Date.now() - (installedAt as number)) / 864e5)));
+    const u = new URL(UNINSTALL_PAGE); const ok = await hasConsent("insights");   // v2.9: on Firefox, version and days only after its own yes
+    if (ok) u.searchParams.set("v", browser.runtime.getManifest().version);
+    if (ok && num(installedAt) !== null) u.searchParams.set("d", String(Math.floor((Date.now() - (installedAt as number)) / 864e5)));
     if (insights === "yes" && tid) u.searchParams.set("i", tid);
     const { lang } = await browser.storage.local.get("lang");   // v0.7: the goodbye page opens in the language chosen in settings
     if (typeof lang === "string" && /^[a-z]{2}$/.test(lang)) u.searchParams.set("l", lang);
@@ -888,7 +888,7 @@ export default defineBackground(() => {
         case "licence-status": { void refreshLicence().catch(() => undefined); const { licenceRevokedAt } = await browser.storage.local.get("licenceRevokedAt"); return { ok: true, ...(await licenceStatus()), refundedAt: num(licenceRevokedAt) }; }
         case "licence-clear": { await browser.storage.local.remove("licence"); licCache = null; return { ok: true }; }
         case "insights-set": {
-          const yes = msg.name === "yes";
+          const yes = msg.name === "yes"; if (yes && !(await hasConsent("insights"))) return { ok: false, error: "Firefox didn't allow it, so insights stay off." };
           await serial(() => browser.storage.local.set(yes ? { insights: "yes" } as Insights : { insights: "no", tq: [] } as Insights));
           if (!yes) await browser.storage.local.remove("tid");   // the anonymous id goes too: later feedback can't be tied to earlier counts
           if (yes) { await track("insights_answered", { ok: true }); await activeDay(); void flush(true); await setUninstall(); } else await setUninstall();
@@ -896,7 +896,7 @@ export default defineBackground(() => {
         }
         case "feedback-send": {   // the feedback page: sent because the person pressed Send (no insights consent needed)
           let raw: Record<string, unknown> = {}; try { raw = JSON.parse(msg.text ?? "{}"); } catch { return { ok: false, error: "Something went wrong. Nothing was sent." }; }
-          const f = cleanFeedback(raw); if (!f.ok) return f;
+          const f = cleanFeedback(raw); if (!f.ok) return f; if (!(await hasConsent(f.value.email ? "feedbackEmail" : "feedback"))) return { ok: false, error: "Firefox didn't allow sending, so nothing was sent." };
           const now = Date.now(); const { fbTimes } = await browser.storage.local.get("fbTimes");
           const recent = (Array.isArray(fbTimes) ? fbTimes : []).filter((t) => typeof t === "number" && now - t < 3600e3);
           if (recent.length >= 5) return { ok: false, error: "Thanks, we've got several messages from you this hour. Please try again later." };

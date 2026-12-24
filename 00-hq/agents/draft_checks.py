@@ -60,6 +60,23 @@ def leaks(draft, kind=""):
     return out
 
 
+def cut_leaks(draft, kind=""):
+    """24 Dec 2026: the leak check's own advice is "cut it", so a customer-facing draft has those lines cut in code instead of
+    going back to a model (Hindi and SEO stages looped on "as per COMPANY FACTS" lines). Returns (draft, lines cut)."""
+    if kind not in PUBLIC_KINDS or not draft:
+        return draft, 0
+    keep, cut, fence = [], 0, False
+    for line in draft.splitlines():
+        if line.lstrip().startswith("```"):
+            fence = not fence
+        if not fence and leaks(line, kind):
+            cut += 1
+            continue
+        keep.append(line)
+    out = "\n".join(keep).strip()
+    return (out, cut) if out else (draft, 0)
+
+
 def claims(draft, context=""):
     out, ctx = [], (context or "").lower()
     for line in (draft or "").splitlines():

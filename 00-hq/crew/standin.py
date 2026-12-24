@@ -36,7 +36,7 @@ def send(entry, messages, env):
     token = "local" if key == "KL_LOCAL_URL" else env[key]
     body = json.dumps({"model": model, "messages": messages, "temperature": 0.2, **ROOM[url]}).encode()
     req = urllib.request.Request(where, data=body, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "kalpa-review"})
-    with urllib.request.urlopen(req, timeout=1500 if key == "KL_LOCAL_URL" else 600) as r:
+    with urllib.request.urlopen(req, timeout=1500 if key == "KL_LOCAL_URL" else 420) as r:
         choice = (json.load(r).get("choices") or [{}])[0]
     if choice.get("finish_reason") == "length":
         raise ValueError("ran out of room")
@@ -57,8 +57,10 @@ def call(entry, messages, env, ask_once=send, wait=time.sleep):
             if spent:
                 return None
             wait(min(120, float((e.headers or {}).get("retry-after") or 45)))
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError) as e:  # a timeout already cost 7 minutes: one more try, then the next model
             print(f"  {entry[2]}: {type(e).__name__}", file=sys.stderr)
+            if n:
+                return None
             wait(20)
     return None
 
@@ -80,7 +82,7 @@ def ask(entry, orders, parts, call):
 
 def run(job, orders, call=call, chain=None, wanted=WANTED, files=None):
     answers, tried = [], []
-    for entry in chain or CHAIN:
+    for entry in sorted(chain or CHAIN, key=lambda e: e[2] != job.get("first")):  # "first" in the job: start with this model
         if len(answers) >= wanted:
             break
         parts = review.pack(job, entry[3], files)

@@ -93,7 +93,7 @@ def pack(job, limit=0, files=None):
 def parse(text):
     """The reviewer's JSON, also when a model wraps it in a fence or adds words around it. -> dict or None"""
     text = re.sub(r"<think>.*?</think>", "", text or "", flags=re.S)
-    for start in [m.start() for m in re.finditer(r"\{", text)][:5]:
+    for start in [m.start() for m in re.finditer(r"\{", text)][:3000]:  # models think aloud first, often with code in it
         try:
             got, _ = json.JSONDecoder().raw_decode(text[start:])
         except ValueError:

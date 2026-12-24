@@ -28,7 +28,7 @@ class Loop(unittest.TestCase):
 
     def test_answers_are_read_from_messy_text(self):
         body = json.dumps({"findings": [GOOD]})
-        for text in (body, f"```json\n{body}\n```", f"Here {{it}} is:\n{body}\nDone", f"<think>{{}}</think>{body}"):
+        for text in (body, f"```json\n{body}\n```", f"Here {{it}} is:\n{body}\nDone", f"<think>{{}}</think>{body}", "if (x) { y } " * 50 + body):
             self.assertEqual(len(review.parse(text)["findings"]), 1)
         for text in ("", None, "no json", '{"findings": "none"}', "{broken"):
             self.assertIsNone(review.parse(text))

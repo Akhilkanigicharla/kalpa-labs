@@ -28,10 +28,10 @@ import os
 import pathlib
 import re
 import sys
-import urllib.error
-import urllib.parse
+import urllib.error, urllib.parse  # noqa: E401
 import urllib.request
 from datetime import datetime, timedelta, timezone
+from links import tagged  # per-channel source tags on our own links (links.py)
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
@@ -217,7 +217,7 @@ def facts_allowed() -> list[str]:
 def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[str]:
     """Problems that stop a draft before Akhil ever sees it. Empty list = OK to show."""
     sys.path.insert(0, str(ROOT / "00-hq" / "marketing"))
-    import pipeline  # noqa: PLC0415  the same 10-point brand rubric as the marketing department
+    import notes_links, pipeline  # noqa: PLC0415, E401  the 10-point brand rubric; our free notes pages
     t = (text or "").strip()
     probs = []
     if not t:
@@ -244,7 +244,7 @@ def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[
             if m and not any(m.group(0) in a for a in allowed):
                 probs.append(f"unchecked fact or claim '{m.group(0)}' (audience posts carry no prices, dates or numbers)")
         for url in re.findall(r"https?://\S+", t):
-            if link is None or url.rstrip(".,)") != link:
+            if not notes_links.ok(url, link):  # the slot link, or a free notes page we checked (notes_links.py)
                 probs.append(f"audience post links somewhere else: {url}")
     probs += quality(t, limit)
     return probs
@@ -514,7 +514,7 @@ def plan(days: int = 2, ask=None, start: datetime | None = None) -> list[dict]:
                     continue
                 cfg = brand_cfg(post.get("world") or "hq")
                 limit = limit_for(fit)
-                link = products()["products"][post["product"]]["link"] if post.get("kind") == "product" else None
+                link = tagged(products()["products"][post["product"]]["link"] if post.get("kind") == "product" else None, (fit or [""])[0], post.get("campaign", ""))
                 text = post["text"].replace("LINK_HERE", link) if link else post["text"]  # launch posts written before go-live
                 probs = lint(text, post.get("kind", "audience"), limit, link, cfg)
                 item = {"id": iid, "slot": slot["id"], "world": post.get("world"), "kind": post.get("kind", "audience"),
@@ -724,11 +724,13 @@ def poll(st: dict | None = None) -> dict:
                 done["ignored"] += 1
                 continue
             parts = (cq.get("data") or "").split(":", 2)
-            if parts[0] not in ("ap", "ch", "ld"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
+            if parts[0] not in ("ap", "ch", "ld", "sd"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
                 done["ignored"] += 1
                 continue
             note = "Done"
-            if len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
+            if len(parts) == 3 and parts[0] == "sd":  # sales desk card: taps.py saves a status and a hashed id only
+                sys.path.insert(0, str(ROOT / "00-hq" / "sales" / "desk")); note = __import__("taps").record(parts[1], parts[2])
+            elif len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
                 ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
                 key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]
                 done[key] += ids
@@ -947,11 +949,9 @@ def publish(env=None) -> dict:
 
 
 # ---------------------------------------------------------------- sales follow-up: website sign-ups
-REPLY = {  # WhatsApp template body, as submitted to Meta (utility). {{1}} = first name, {{2}} = what they asked about
-    "template": "kalpa_signup_reply",
-    "body": "Hi {{1}}, thank you for your request to Kalpa Labs about {{2}}. We have noted it and will message you here "
-            "as soon as it is ready for you. Reply STOP if you don't want messages from us.",
-}
+REPLY = {"template": "kalpa_signup_reply",  # WhatsApp template as submitted to Meta: {{1}} first name, {{2}} their topic
+         "body": "Hi {{1}}, thank you for your request to Kalpa Labs about {{2}}. We have noted it and will message you here "
+                 "as soon as it is ready for you. Reply STOP if you don't want messages from us."}
 INTEREST = {"salon": "BotBhai for your business", "kits": "exam and money kits", "other": "your request"}
 
 

@@ -27,6 +27,7 @@ TE = {  # Telugu lines (draft from K090, free-model output; a Telugu speaker rea
     "alert": "పరీక్ష తేదీ హెచ్చరికలు: అధికారిక తేదీ రాగానే మీకు తెలుస్తుంది.",
     "mock": "ఉచిత మాక్ టెస్ట్‌లతో ప్రాక్టీస్ చేయండి; మేము మాక్ టెస్ట్‌లు అమ్మము.",
     "mini": "టెలిగ్రామ్ ఛానెల్‌లో చేరండి, ఉచిత మినీ-కిట్ పొందండి.",
+    "notes_tg": "రోజుకు రెండు కొత్త నోట్స్, ఉచితంగా: Kalpa Labs టెలిగ్రామ్ ఛానెల్‌లో చేరండి.",   # same line as the free notes pages (build_notes.py JOIN)
 }
 
 CSS = """
@@ -174,14 +175,14 @@ def fine(base, sub=True):
     works-or-refund row of /refunds, so nothing new is promised."""
     rows = [("Delivery", BY_MAIL[0].lower() + BY_MAIL[1:]),
             ("Price", "the full price: no extra charges at checkout" + (", no subscription." if sub else ".")),
-            ("Works or refund", "if a link fails or a formula is wrong, tell us within 7 days; we fix it within 48 hours or refund in full.")]
+            ("Works or refund", "if the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can't, or you prefer, we refund in full.")]
     return '<ul class="fine" id="terms">' + "".join(f"<li><b>{k}:</b> {v}</li>" for k, v in rows) + "</ul>"
 
 
 def short_terms():
     """One line under a price card (round 7: the full terms in every card made the kit page 1.3 screens per card);
     the labelled lines of fine() sit once further down the page, under #terms."""
-    return ('<p class="note">By email within 24 hours · the full price, no extra charges · works or refund within 7 days. '
+    return ('<p class="note">By email within 24 hours · the full price, no extra charges · A link fails? We fix it or refund you. '
             '<a class="nw" href="#terms">Buying terms</a></p>')
 
 
@@ -248,7 +249,7 @@ def catalog(ds, base):
     n = len(items)
     items["bundle"] = {"name": f"Kalpa exam kits bundle (all {n} kits)", "paise": p["bundle"] * 100, "page": f"{pre}/#buy",
                        "te": False, "first": {"url": f"{pre}/notes/", "label": "Start today: read the free memory notes"}}
-    return {"_note": "Written by 03-kits/shop/build_shop.py from shop.json prices (approved 11 Nov 2026). Do not edit by hand.", "items": items}
+    return {"_note": "Written by 03-kits/shop/build_shop.py from shop.json prices (approved 11 Nov 2026). Do not edit by hand.", "public_sales": bool(CFG.get("checkout")), "items": items}
 
 
 _NOTES = []
@@ -279,7 +280,7 @@ def pay(kind, label, kit=None, base=None):
     # Audit 17 Dec 2026 (UX 5): this used to send buyers to a Telegram channel that also said "opens soon" (a dead end).
     hear = ("Join the Telegram channel below to hear first." if CFG["telegram_url"] else
             f'Write to <a href="mailto:{SUPPORT}?subject=Tell%20me%20when%20kits%20open">{SUPPORT}</a> and we tell you the day it opens.')
-    return f'<p class="soon">Payment page opens soon. {hear}</p>'
+    return f'<p class="soon">Payment page opens soon. {hear}</p>' + (f'<a class="more" href="{_pre(base or CFG["base"])}/app/">Start now with the free study tracker: no sign-up{CHEV}</a>' if kind == "kit" and kit and kit != TAX_ID else "")
 
 
 def pay_more(*a, **k):
@@ -289,13 +290,12 @@ def pay_more(*a, **k):
 
 
 def mini(te):
-    url = CFG["telegram_url"]
-    line = f'<span class="te" lang="te">{TE["mini"]}</span>' if te else ""
-    act = (f'<a class="btn alt" href="{_h(url)}" rel="noopener">Join Telegram, get the mini-kit</a>' if url else
-           '<p class="soon">Telegram channel opens soon. The mini-kit is free: no payment, no sign-up form.</p>')
-    return (f'<h2 id="free">Free mini-kit for a Telegram follow</h2><p class="prose">Follow the Kalpa exam channel and get the '
-            f'free mini-kit: the full syllabus checklist and a countdown to the official date. One message a day at most, '
-            f'leave any time.{line}</p>{act}')
+    # 24 Dec 2026: until the mini-kit channel (telegram_url) exists, kit pages offer the live notes channel in the notes pages' words, not "opens soon"
+    url = CFG["telegram_url"] or (_notes_ids() and _NOTES[1].CHANNEL)
+    h, say, btn, tl = (("Free mini-kit for a Telegram follow", "Follow the Kalpa exam channel and get the free mini-kit: the full syllabus checklist and a countdown to the official date. One message a day at most, leave any time.", "Join Telegram, get the mini-kit", TE["mini"])
+                       if CFG["telegram_url"] else ("Free notes on Telegram", "<b>Two new notes a day, free:</b> join the Kalpa Labs Telegram channel. No spam, leave any time.", "Join on Telegram", TE["notes_tg"]))
+    line = f'<span class="te" lang="te">{tl}</span>' if te else ""
+    return f'<h2 id="free">{h}</h2><p class="prose">{say}{line}</p><a class="btn alt" href="{_h(url)}" rel="noopener" target="_blank">{btn}</a>'
 
 
 def _pre(base):
@@ -371,7 +371,7 @@ def page(path, title, desc, body, ld, base):
 <footer><div class="wrap"><p class="help"><b>Questions, or a problem with your kit or payment?</b> Write to <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 <nav class="flinks" aria-label="More"><a href="{_pre(base)}/">All exam kits</a><a href="{_pre(base)}/notes/">Free notes</a><a href="{_h(_origin(base))}/privacy#kits">Privacy</a><a href="{_h(_origin(base))}/terms">Terms</a><a href="{_h(_origin(base))}/refunds">Refunds</a><a href="{_h(_origin(base))}/cookies">Cookies</a></nav>
 <p class="note">Not an official product of any exam body; dates come only from official sites. No pass or rank promises.
-Works-or-refund within 7 days: if the copy fails or a formula is wrong, we fix it within 48 h or refund in full.</p>
+Exam kits: If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can&#39;t, or you prefer, we refund in full.</p>
 <p class="note">Under 18? A parent or guardian buys for you. We keep only the buyer's email and payment ID, use no trackers, and send no marketing to students under 18:
 <a href="{_h(_origin(base))}/privacy#kits">privacy notice</a>.</p>
 <p class="note">© 2026 Kalpa Labs, Hyderabad · <span class="nw">Udyam {UDYAM}</span></p></div></footer>
@@ -461,7 +461,7 @@ def home_page(ds, base):
 <h1>Kalpa exam kits</h1>
 <p class="lead">Planner, tracker and exam-date alerts for Telangana and central government exams, Telugu first.</p>
 <p class="trust">{TICK}<span>One payment, no expiry · {rupees(p['kit'])} a kit</span></p><span class="te" lang="te">{TE['once']}</span>
-<figure class="kshow"><picture><source srcset="/v2/kit-tracker-tgpsc-dark.webp" media="(prefers-color-scheme: dark) and (max-width: 0px)"><img src="/v2/kit-tracker-tgpsc.webp" width="336" height="696" alt="The kit's study tracker on a phone for TGPSC Group 2: a place to add your exam date, a 25-minute study timer and today's topics"></picture><figcaption>Every kit comes with a tracker like this: today's topics, revision rounds and a countdown to your exam.</figcaption></figure>
+<figure class="kshow"><picture><source srcset="/v2/kit-tracker-tgpsc-dark.webp" media="(prefers-color-scheme: dark) and (max-width: 0px)"><img src="/v2/kit-tracker-tgpsc.webp" width="336" height="696" alt="The kit's study tracker on a phone for TGPSC Group 2: a place to add your exam date, a 25-minute study timer and today's topics"></picture><figcaption>Every kit comes with a tracker like this: today's topics, revision rounds and a countdown to your exam.</figcaption></figure><a class="more" href="{pre}/app/">Try the free study tracker: no sign-up{CHEV}</a>
 <h2 class="first">Pick your exam</h2><ul class="list">{rows}</ul>
 <p class="prose">Mock-test apps sell tests by the month. We sell the plan: what to study each day, what to revise, and a reminder when the official date is out. Pair it with any free mock test.</p>
 <a class="more" href="{pre}/notes/">Free memory notes for {len({v[0] for v in _NOTES[1].EXAMS.values()} if _notes_ids() else ())} exams{CHEV}</a>

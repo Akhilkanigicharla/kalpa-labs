@@ -17,7 +17,10 @@
       </header>
       <div class="rule-dots" aria-hidden="true"></div>
       <nav class="jump" aria-label="On this page">
-        <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#share-a">Share &amp; invite</a><a href="#sched-a">Schedules</a><a href="#packs-a">Starter packs</a><a href="#auto-a">Auto groups</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#h-auto-a">Settings</a><a href="#pro">Pro</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a>
+        <div><b>Your tabs</b><a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#h-diff-a">What changed?</a></div>
+        <div><b>Backups</b><a href="#h-auto-a">Automatic snapshots</a><a href="#points-a">Restore points</a><a href="#h-file-a">Backup file</a><a href="#import">Import</a></div>
+        <div><b>Tools</b><a href="#h-tidy-a">Tidy tabs</a><a href="#share-a">Share &amp; invite</a><a href="#sched-a">Schedules</a><a href="#packs-a">Starter packs</a><a href="#auto-a">Auto groups</a></div>
+        <div><b>Plan and settings</b><a href="#pro">Pro &amp; pricing</a><a href="#h-restore">Restoring</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a></div>
       </nav>
 
       <section class="card proof" aria-labelledby="h-proof">
@@ -29,7 +32,6 @@
         </div>
         <p id="st-persist" class="hint"></p>
       </section>
-
       <section id="sessions" class="card" aria-labelledby="h-list">
         <div class="row"><h2 id="h-list">Saved sessions</h2>
           <input id="q" type="search" placeholder="Search names, notes, #tags" aria-label="Search saved sessions by name, note or tag" /></div>
@@ -56,6 +58,23 @@
         <ul id="trash" class="sessions" aria-live="polite"><li class="empty">Loading…</li></ul>
         <div class="row"><button id="trash-empty" type="button" class="ghost" hidden>Empty Recently deleted</button></div>
       </section>
+      <section id="h-find-a" class="card" aria-labelledby="h-find">
+        <h2 id="h-find">Find a tab</h2>
+        <p>Search every tab in every saved session by words in its title or address.</p>
+        <input id="find" type="search" placeholder="e.g. invoice flipkart" aria-label="Search all saved tabs" />
+        <ul id="hits" class="sessions" aria-live="polite"></ul>
+      </section>
+      <section id="h-diff-a" class="card" aria-labelledby="h-diff">
+        <h2 id="h-diff">What changed?</h2>
+        <p>See which pages you had open earlier and have closed since, from Tab Lifeboat's own snapshots. Reopen one or all of them.</p>
+        <label for="diff-since">Compare with</label>
+        <select id="diff-since">
+          <option value="morning">Since this morning</option><option value="hour">In the last hour</option><option value="yesterday">Since this time yesterday</option>
+        </select>
+        <p id="diff-msg" class="hint" role="status" aria-live="polite"></p>
+        <div class="row"><button id="diff-all" type="button" class="primary" hidden>Reopen all</button></div>
+        <ul id="diff-list" class="sessions" aria-live="polite"></ul>
+      </section>
       <section id="h-auto-a" class="card" aria-labelledby="h-auto">
         <h2 id="h-auto">Automatic snapshots</h2>
         <p>Every <b id="every">5</b> minutes Tab Lifeboat quietly copies all open windows, tabs and tab groups. Nothing is closed.</p>
@@ -64,18 +83,22 @@
           <li><b>Pro:</b> keeps <span id="pro-d">90</span> days of history: every snapshot from the last 2 hours, one an hour for 2 days, then one a day, so you can go back to any day. Snapshots are only stored when your tabs changed.</li>
         </ul>
       </section>
-
-      <section class="card" aria-labelledby="h-restore">
-        <h2 id="h-restore">Restoring</h2>
-        <label class="check"><input id="dupes" type="checkbox" /> Open duplicates anyway</label>
-        <p id="dupes-msg" class="hint" role="status" aria-live="polite">Off: Restore skips pages that are already open, so nothing opens twice.</p>
-<label class="field" for="lang">Language</label>
-        <select id="lang" translate="no"><option value="auto">Auto</option><option value="en">English</option><option value="ro">Română</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="it">Italiano</option><option value="id">Bahasa Indonesia</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option></select>
-                <h3 class="sub">Quick save</h3>
-        <p>Right-click the Tab Lifeboat icon to save all tabs, this window, or the tabs you selected. Keyboard shortcut: <b id="shortcut">Alt+Shift+Y</b>.</p>
-        <button id="shortcut-change" type="button" class="ghost">Change the shortcut</button>
+      <!-- v2.8 restore points (lib/points.ts, entrypoints/options/points-ui.ts) -->
+      <section id="points-a" class="card" aria-labelledby="h-points">
+        <h2 id="h-points">Restore points</h2>
+        <p>Copies kept apart from the 5-minute snapshots, so new snapshots never push them out. Each one is sealed and test-restored, so you know it will come back.</p>
+        <label class="check"><input id="pt-start" type="checkbox" /> When the browser starts: the tabs from before it closed or crashed</label>
+        <label class="field" for="pt-limit">When my open tabs pass this many</label>
+        <input id="pt-limit" type="number" min="10" max="2000" step="1" inputmode="numeric" placeholder="Off" />
+        <label class="field" for="pt-daily">Every day at this time (Pro)</label>
+        <input id="pt-daily" type="time" />
+        <label class="field" for="pt-keep">How many to keep</label>
+        <input id="pt-keep" type="number" min="1" max="30" step="1" inputmode="numeric" />
+        <p id="pt-max" class="hint">Free keeps up to 3, Pro up to 30. Starred ones are never removed.</p>
+        <div class="row exp"><button id="pt-save" type="button" class="primary">Save restore point settings</button><button id="pt-now" type="button">Keep a restore point now</button><button id="pt-check" type="button" class="ghost">Check them all now</button></div>
+        <p id="pt-msg" class="hint" role="status" aria-live="polite"></p>
+        <ul id="pt-list" class="pt-list" aria-live="polite"></ul>
       </section>
-
       <section id="h-file-a" class="card" aria-labelledby="h-file">
         <h2 id="h-file">Backup file</h2>
         <p>One file with every saved session. Keep it in Drive, email it to yourself, or copy it to a new computer.</p>
@@ -83,10 +106,27 @@
         <button id="download" type="button" class="primary">Download backup file</button>
         <p id="download-msg" class="hint" role="status" aria-live="polite"></p>
         <label class="file">Restore from a backup file
-          <input id="restore-file" type="file" accept="application/json,.json" />
+          <input id="restore-file" type="file" accept="application/json,.json,.tlbe" />
         </label>
+        <div id="restore-lock" class="lockbox" hidden>
+          <label for="restore-pass">This backup is locked. Type your backup passphrase, then press Open.</label>
+          <input id="restore-pass" type="password" autocomplete="current-password" maxlength="500" />
+          <button id="restore-open" type="button">Open</button>
+        </div>
         <p id="restore-preview" class="hint" role="status" aria-live="polite"></p>
         <button id="restore-go" type="button" hidden>Add these sessions</button>
+        <!-- v2.8 locked backup file (lib/vault.ts, entrypoints/options/backup-file.ts) -->
+        <h3 class="sub">Locked backup file</h3>
+        <p>Only your passphrase opens it, on any computer. It is locked on this computer (AES-256) before it is saved.</p>
+        <div class="lockbox">
+          <label for="lf-pass">New passphrase (at least 10 characters)</label>
+          <input id="lf-pass" type="password" autocomplete="new-password" maxlength="500" />
+          <label for="lf-pass2">Type it again</label>
+          <input id="lf-pass2" type="password" autocomplete="new-password" maxlength="500" />
+          <label class="check"><input id="lf-ack" type="checkbox" /> I have written it down. If it is lost, locked backups can't be opened by anyone.</label>
+          <button id="lf-go" type="button">Download locked file</button>
+        </div>
+        <p id="lf-msg" class="hint" role="status" aria-live="polite"></p>
         <h3 class="sub">Export as text</h3>
         <p>Markdown for notes apps (Obsidian, Notion), a plain list of links (OneTab format), or CSV for Excel and Google Sheets.</p>
         <p class="hint">Bookmarks file: Chrome, Edge, Brave, Firefox and Safari can all import it.</p>
@@ -95,7 +135,6 @@
         <div class="row exp"><button id="exp-md" type="button">Markdown</button><button id="exp-txt" type="button">Link list</button><button id="exp-csv" type="button">CSV</button><button id="exp-html" type="button">Bookmarks file</button></div>
         <p id="exp-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
-
       <section id="import" class="card" aria-labelledby="h-import">
         <h2 id="h-import">Move in from another tab saver</h2>
         <p>OneTab, Session Buddy, Toby (JSON), Pocket (CSV or HTML), Edge Collections (CSV, or Favorites exported as HTML), Arc and any Markdown list of links, and any browser's bookmarks file. Each bookmarks folder or Arc Space becomes a session. You see the count before anything is saved.</p>
@@ -106,14 +145,6 @@
         <p id="preview" class="hint" role="status" aria-live="polite"></p>
         <button id="doImport" type="button" disabled>Import</button>
       </section>
-
-      <section id="h-find-a" class="card" aria-labelledby="h-find">
-        <h2 id="h-find">Find a tab</h2>
-        <p>Search every tab in every saved session by words in its title or address.</p>
-        <input id="find" type="search" placeholder="e.g. invoice flipkart" aria-label="Search all saved tabs" />
-        <ul id="hits" class="sessions" aria-live="polite"></ul>
-      </section>
-
       <section id="h-tidy-a" class="card" aria-labelledby="h-tidy">
         <h2 id="h-tidy">Tidy tabs</h2>
         <p>Too many tabs open? Tab Lifeboat can rest the ones you aren't using and bring back tabs you snoozed. Nothing is ever closed without being saved first.</p>
@@ -138,19 +169,6 @@
         <p class="hint">Right-click any page and pick Snooze this tab, or use the menu in the Tab Lifeboat button. Snoozed tabs come back in the background at the time you picked.</p>
         <ul id="snoozed" class="sessions" aria-live="polite"></ul>
       </section>
-
-      <section id="h-diff-a" class="card" aria-labelledby="h-diff">
-        <h2 id="h-diff">What changed?</h2>
-        <p>See which pages you had open earlier and have closed since, from Tab Lifeboat's own snapshots. Reopen one or all of them.</p>
-        <label for="diff-since">Compare with</label>
-        <select id="diff-since">
-          <option value="morning">Since this morning</option><option value="hour">In the last hour</option><option value="yesterday">Since this time yesterday</option>
-        </select>
-        <p id="diff-msg" class="hint" role="status" aria-live="polite"></p>
-        <div class="row"><button id="diff-all" type="button" class="primary" hidden>Reopen all</button></div>
-        <ul id="diff-list" class="sessions" aria-live="polite"></ul>
-      </section>
-
       <section id="share-a" class="card" aria-labelledby="h-share">
         <h2 id="h-share">Share tabs and invite friends</h2>
         <p>Every saved session and tab group has a <b>Share</b> button: send it on WhatsApp, Telegram, email or as a QR code, and your friend opens all the tabs in one tap. No account needed, and Tab Lifeboat doesn't store them. <a href="welcome.html#demo">See how it works</a></p>
@@ -230,6 +248,8 @@
           <li>Share up to 100 tabs in one link (Free shares 20)</li>
           <li>Up to 20 tab groups that open on a schedule (Free has 1)</li>
           <li>Focus timer: give a tab group 25 minutes, then it's saved and closed</li>
+          <li>A restore point every day at your time, and up to 30 kept (Free keeps 3)</li>
+          <li>Locked backup files: only your passphrase opens them</li>
         </ul>
         <div id="pro-tools" hidden>
           <section class="drive" aria-labelledby="h-drive">
@@ -261,7 +281,7 @@
               <button id="lock-off" type="button" class="ghost" hidden>Stop locking new backups</button>
               <p id="lock-msg" class="hint" role="status" aria-live="polite"></p>
             </details>
-            <p class="hint">Saved in a hidden Tab Lifeboat folder in your own Google Drive. Only Tab Lifeboat can open it. Kalpa Labs never sees your tabs. Works in Chrome, Edge and Brave.</p>
+            <p class="hint" data-firefox="Google Drive backup is not in the Firefox version yet. Your tabs stay on this computer.">Saved in a hidden Tab Lifeboat folder in your own Google Drive. Only Tab Lifeboat can open it. Kalpa Labs never sees your tabs. Works in Chrome, Edge and Brave.</p>
           </section>
           <label class="check"><input id="daily" type="checkbox" /> Save a backup file every day</label>
           <p id="daily-msg" class="hint" role="status" aria-live="polite"></p>
@@ -304,10 +324,19 @@
         <div class="row"><button id="key-off" type="button" class="ghost" hidden>Remove the key from this computer</button></div>
         <p class="hint">Saving, restoring, imports, the last 3 snapshots and the backup file stay free forever, with no tab limit. If Pro ends, nothing you saved is deleted: snapshots made during Pro are kept for their full 90 days.</p>
       </section>
-
+      <section class="card" aria-labelledby="h-restore">
+        <h2 id="h-restore">Restoring</h2>
+        <label class="check"><input id="dupes" type="checkbox" /> Open duplicates anyway</label>
+        <p id="dupes-msg" class="hint" role="status" aria-live="polite">Off: Restore skips pages that are already open, so nothing opens twice.</p>
+<label class="field" for="lang">Language</label>
+        <select id="lang" translate="no"><option value="auto">Auto</option><option value="en">English</option><option value="ro">Română</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="it">Italiano</option><option value="id">Bahasa Indonesia</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option></select>
+                <h3 class="sub">Quick save</h3>
+        <p>Right-click the Tab Lifeboat icon to save all tabs, this window, or the tabs you selected. Keyboard shortcut: <b id="shortcut">Alt+Shift+Y</b>.</p>
+        <button id="shortcut-change" type="button" class="ghost">Change the shortcut</button>
+      </section>
       <section id="h-priv-a" class="card" aria-labelledby="h-priv">
         <h2 id="h-priv">Privacy</h2>
-        <p>Your tabs stay on this computer. No account and no ads. Tab Lifeboat only uses the tabs, tab groups, alarms, storage, right-click menu and site-icon (favicon) permissions; site icons come from Chrome's own cache, so no website is contacted. Pro's daily backup file also asks for Downloads permission, and Google Drive backup asks to use your Google account, each only when you turn it on. Drive backups go to a hidden folder in your own Google Drive; Kalpa Labs never receives them.</p>
+        <p data-firefox="Your tabs stay on this computer. No account and no ads. Tab Lifeboat only uses the tabs, tab groups, alarms, storage and right-click menu permissions. Pro's daily backup file also asks for Downloads permission, only when you turn it on. Usage counts and feedback are sent only after Firefox asks you and you allow it.">Your tabs stay on this computer. No account and no ads. Tab Lifeboat only uses the tabs, tab groups, alarms, storage, right-click menu and site-icon (favicon) permissions; site icons come from Chrome's own cache, so no website is contacted. Pro's daily backup file also asks for Downloads permission, and Google Drive backup asks to use your Google account, each only when you turn it on. Drive backups go to a hidden folder in your own Google Drive; Kalpa Labs never receives them.</p>
         <h3 class="sub">Usage insights</h3>
         <label class="check"><input id="insights-on" type="checkbox" /> Share anonymous usage counts to help us improve Tab Lifeboat</label>
         <details class="what"><summary>Exactly what is shared</summary>

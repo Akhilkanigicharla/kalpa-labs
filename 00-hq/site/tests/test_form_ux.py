@@ -50,7 +50,11 @@ def main():
         err = pg.locator("#phone-err")
         check(err.is_visible() and "10-digit" in err.inner_text(), "phone error shown on blur (English)")
         check(phone.get_attribute("aria-invalid") == "true", "phone aria-invalid")
-        for good in ("98765 43210", "+91 98765 43210", "919876543210"):
+        for bad in ("+91 12345", "+1 23", "0000000000"):
+            phone.fill(bad)
+            phone.blur()
+            check(err.is_visible(), f"bad phone refused: {bad}")
+        for good in ("+1 415 555 0132", "0044 20 7946 0958", "98765 43210", "+91 98765 43210", "919876543210"):
             phone.fill(good)
             phone.blur()
             check(not err.is_visible(), f"valid phone accepted: {good}")
@@ -59,6 +63,14 @@ def main():
         pg.locator(f + " button[type=submit]").click()
         check(pg.locator("#consent-err").is_visible(), "consent error shown")
         check(not posts, "nothing sent while invalid")
+
+        # FORM-CHECKS 9, 5: the button says what they get; a filled hidden trap asks for one more tap, never silence
+        check("WhatsApp" in pg.locator(f + " button[type=submit]").inner_text(), "button says what the customer gets")
+        pg.locator(f + " [name=consent]").check()
+        pg.evaluate("document.querySelector('form.signup').elements['leave-empty'].value = 'Acme'")
+        pg.locator(f + " button[type=submit]").click()
+        check("once more" in pg.locator("#formmsg").inner_text() and not posts, "filled trap: told to tap once more")
+        check(pg.evaluate("document.querySelector('form.signup').elements['leave-empty'].value") == "", "trap cleared, so the next tap sends")
 
         # 6: autosave survives reload
         pg.wait_for_timeout(400)
@@ -90,6 +102,7 @@ def main():
         pg.wait_for_function("document.querySelector('#formmsg').textContent.includes('Thank you')")
         states = pg.evaluate("window.__states")
         check(any(s.startswith("true|Sending") for s in states), f"button showed Sending… while disabled ({states[:3]})")
+        check("Ravi" in pg.locator("#formmsg").inner_text(), "thank-you uses their name")
         check(name.input_value() == "", "form cleared after success")
         check(pg.evaluate("localStorage.getItem('kalpa_pilot_draft')") is None, "draft cleared after success")
         check(len(posts) == 2, f"exactly 2 sends (fail + retry), got {len(posts)}")

@@ -1,0 +1,12 @@
+{
+  "name": "kalpa-qr-worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Kalpa QR Pro Cloudflare Worker (dynamic codes, scans, Pro passes). Tests run on Node's built-in SQLite, no installs.",
+  "license": "UNLICENSED",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "test": "node --no-warnings=ExperimentalWarning --test test/*.test.js"
+  }
+}

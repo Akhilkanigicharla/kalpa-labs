@@ -1,6 +1,6 @@
 // node 01-botbhai/botbhai/webhook-door/test.mjs : forged signatures, floods, closed door, big bodies, forwarding (no network).
 import assert from "node:assert/strict";
-import { handle, hmacHex, makeLimiter, safeEqual, MAX_BODY } from "./worker.js";
+import { handle, hmacHex, makeLimiter, safeEqual, MAX_BODY, makeSeen, messageIds, consume } from "./worker.js";
 
 const env = { DOOR_OPEN: "true", META_APP_SECRET: "app-secret", META_VERIFY_TOKEN: "verify-me", TELEGRAM_SECRET: "tg-secret_1", HF_TOKEN: "hf_x", FORWARD_URL: "https://kalpa-flows.hf.space/" };
 const sent = [];
@@ -62,4 +62,37 @@ await check("upstream timeout", meta({ "x-hub-signature-256": sig }), 502, { fet
 const r = await check("headers", tg({ "x-telegram-bot-api-secret-token": "tg-secret_1" }), 200);
 assert.equal(r.headers.get("x-content-type-options"), "nosniff"); assert.equal(r.headers.get("cache-control"), "no-store"); n++;
 assert.equal(safeEqual("abc", "abd"), false); assert.equal(safeEqual("abc", "abc"), true); assert.equal(safeEqual("a", undefined), false); n++;
+// ---- salon booking hardening: idempotency on message id, queue mode (fast 200), queue consumer retries
+const evBody = (id) => JSON.stringify({ entry: [{ changes: [{ value: { messages: [{ id, from: "9198", type: "text", text: { body: "repu 5 ki haircut" } }] } }] }] });
+const signed = async (b) => meta({ "x-hub-signature-256": "sha256=" + (await hmacHex("app-secret", new TextEncoder().encode(b))) }, b);
+assert.deepEqual(messageIds(new TextEncoder().encode(evBody("wamid.A"))), ["wamid.A"]); n++;
+assert.deepEqual(messageIds(new TextEncoder().encode('{"entry":[{"changes":[{"value":{"statuses":[{"id":"w1","status":"read"}]}}]}]}')), [], "statuses always go through"); n++;
+assert.deepEqual(messageIds(new TextEncoder().encode("not json")), []); n++;
+let clock = 0; const seenT = makeSeen(1000, () => clock);
+const sd = { fetch: fwd, limit: yes, seen: seenT }; const s0 = sent.length;
+await check("first delivery", await signed(evBody("wamid.A")), 200, sd);
+await check("Meta retry, same id", await signed(evBody("wamid.A")), 200, sd);
+assert.equal(sent.length, s0 + 1, "a retried message id is acknowledged but forwarded once"); n++;
+assert.equal(sent.at(-1).opt.headers["X-Hub-Signature-256"].slice(0, 7), "sha256=", "Meta's signature goes along for a second check"); n++;
+clock = 2000; await check("after the window", await signed(evBody("wamid.A")), 200, sd);
+assert.equal(sent.length, s0 + 2); n++;
+const failOnce = { fetch: async () => ({ ok: false, status: 503 }), limit: yes, seen: makeSeen() };
+await check("upstream down", await signed(evBody("wamid.B")), 502, failOnce);
+failOnce.fetch = fwd; await check("Meta's retry after a failure is forwarded", await signed(evBody("wamid.B")), 200, failOnce);
+// queue mode: 200 straight away, nothing forwarded inline; a broken queue falls back to forwarding now
+const q = []; const qenv = { ...env, QUEUE: { send: async (m) => { q.push(m); } } }; const s1 = sent.length;
+await check("queued", await signed(evBody("wamid.Q")), 200, { fetch: fwd, limit: yes, seen: makeSeen() }, qenv);
+assert.equal(q.length, 1); assert.equal(sent.length, s1, "queue mode answers before forwarding"); assert.equal(q[0].route, "meta"); n++;
+await check("queue down → inline", await signed(evBody("wamid.R")), 200, { fetch: fwd, limit: yes, seen: makeSeen() }, { ...env, QUEUE: { send: async () => { throw new Error("q"); } } });
+assert.equal(sent.length, s1 + 1); n++;
+// consumer: ack on success, retry with growing delay on failure, drop malformed messages
+const mk = (body, attempts = 1) => ({ body, attempts, acked: false, retried: null, ack() { this.acked = true; }, retry(o) { this.retried = o; } });
+const good = mk(q[0]), bad = mk({ route: "admin", body: "x" });
+await consume({ messages: [good, bad] }, env, fwd);
+assert.ok(good.acked && bad.acked && !good.retried); assert.equal(sent.at(-1).url, "https://kalpa-flows.hf.space/meta"); n++;
+const down = async () => ({ ok: false, status: 500 }); const m1 = mk(q[0], 1), m4 = mk(q[0], 4), m20 = mk(q[0], 20);
+await consume({ messages: [m1, m4, m20] }, env, down);
+assert.deepEqual([m1.retried.delaySeconds, m4.retried.delaySeconds, m20.retried.delaySeconds], [5, 40, 300]); assert.ok(!m1.acked); n++;
+const thrown = mk(q[0]); await consume({ messages: [thrown] }, env, async () => { throw Object.assign(new Error("t"), { name: "TimeoutError" }); });
+assert.equal(thrown.retried.delaySeconds, 5); n++;
 console.log(`PASS webhook-door: ${n} checks`);

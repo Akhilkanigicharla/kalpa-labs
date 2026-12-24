@@ -17,6 +17,9 @@ date he set each one. The brain follows them when it plans and when it answers h
 - Public posts, payments and anything that moves money, accounts and sign-ins, legal sign-off, and messages to customers.
 - Merging a pull request or starting a deploy: only after he taps Yes on that exact card.
 - Changing the gold bot that is running on the demo account.
+- Real money: the gold bot trades real money only on his yes on that day (plan for 31 Dec 2026); a retrained model reaches the
+  bot only on his yes.
+- Keep my tap (23 Dec 2026): the brain does not start the night coder by itself.
 - Secrets, tokens and keys are set by Akhil in GitHub or Netlify; nobody else handles them.
 
 ## How to work
@@ -40,6 +43,9 @@ date he set each one. The brain follows them when it plans and when it answers h
 - He does not market or promote anything himself; the marketing and sales agents do it (public posts still need his tap).
 - Client-facing pages carry only what a client needs, in a professional tone: no internal details (agents, models, build status).
 - Never show his street address anywhere, and never link the code repository publicly.
+- White, professional design with the trees and animations on every Kalpa page; never a dark or black theme (23 Dec 2026).
+- Products must be fully working applications people pay for, not basic HTML templates; use the best open-source base and
+  every standard (23 Dec 2026). The current workstreams and runbooks: 00-hq/HANDOVER-23DEC.md.
 - Every page: the 20 SaaS UX patterns, the 20-item SEO checklist, a tap animation where it is touched, and the engineering list.
 
 ## Exam kits

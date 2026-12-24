@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 # (label, pattern) for leaked working. Matched per line, case-insensitive. Each was tried on a known-bad and a clean draft.
 LEAKS = [
-    ("thinking tags", r"</?think>|</?reasoning>"),
+    ("thinking tags", r"</?think>|</?thought>|</?reasoning>"),
     ("talks as an AI", r"\bas an ai\b|\bas a (?:large )?language model\b|\bi(?:'m| am) an ai\b"),
     ("talks about the prompt", r"\bthe (?:prompt|task|brief) (?:asked|asks|wants|requested|says|said)\b|\bper (?:the|your) instructions\b|\bthe user (?:asked|requested) (?:me|for)\b"),
     ("thinking out loud", r"^\s*(?:okay|ok|alright|hmm+|wait)[,.!]\s+(?:so|let|i|the|now|first|looking|actually|no)\b|^\s*let me (?:think|check|start|draft|write|re-?read|look)\b|^\s*first,? i (?:need|will|'ll) "),
@@ -58,6 +58,23 @@ def leaks(draft, kind=""):
             if m:
                 out.append(f"leaked working ({label}): \"{m.group(0).strip()[:50]}\": a reader can't use this; cut it")
     return out
+
+
+def cut_leaks(draft, kind=""):
+    """24 Dec 2026: the leak check's own advice is "cut it", so a customer-facing draft has those lines cut in code instead of
+    going back to a model (Hindi and SEO stages looped on "as per COMPANY FACTS" lines). Returns (draft, lines cut)."""
+    if kind not in PUBLIC_KINDS or not draft:
+        return draft, 0
+    keep, cut, fence = [], 0, False
+    for line in draft.splitlines():
+        if line.lstrip().startswith("```"):
+            fence = not fence
+        if not fence and leaks(line, kind):
+            cut += 1
+            continue
+        keep.append(line)
+    out = "\n".join(keep).strip()
+    return (out, cut) if out else (draft, 0)
 
 
 def claims(draft, context=""):

@@ -1,7 +1,7 @@
 import io, json, os, re, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(__file__))
 import runner as R
-from runner import family
+from runner import family; from test_run_skip import RunSkip  # noqa: F401,E702  RunSkip runs with this file
 
 
 def fake_post(script):
@@ -35,12 +35,12 @@ class Runner(unittest.TestCase):
         self.assertEqual([t["id"] for t in R.pick(q, 3)], ["c", "a"])
 
     def test_pass_writes_knowledge_and_reads_repo_and_playbook(self):
-        post = fake_post(["<think>x</think>Pitch: free 14-day pilot.", "PASS"])
+        post = fake_post(["<thought>x</thought><think>x</think>Pitch: free 14-day pilot.", "PASS"])
         res = R.work(self.task, self.env, post, self.root)
         self.assertEqual(R.apply(self.task, res, self.root), "review")
         out = open(os.path.join(self.root, self.task["output"])).read()
         self.assertIn("free 14-day pilot", out)
-        self.assertNotIn("<think>", out)
+        self.assertFalse("<think>" in out or "<thought>" in out)
         prompt = post.calls[0][1]["messages"]
         self.assertIn("Close deals kindly.", prompt[0]["content"])
         self.assertIn("BotBhai pilot is free.", prompt[1]["content"])
@@ -100,7 +100,7 @@ class Runner(unittest.TestCase):
         post = fake_post([("half a dra", "length"), "<think>still thinking", "full draft", "PASS"])
         res = R.work(self.task, dict(self.env, GEMINI_API_KEY="m"), post, self.root)
         self.assertEqual(res["draft"], "full draft")
-        self.assertEqual(len(post.calls), 4)
+        self.assertEqual(len(post.calls), 6)  # 3 drafting tries + a 3-judge council (copy is high-stakes)
 
     def test_gemini_gets_low_reasoning_and_more_room(self):
         env = {"GEMINI_API_KEY": "x"}

@@ -122,5 +122,5 @@ Lead with "more bookings", not "AI" (money-ways tweak).
 
 ## 5. Waiting on Akhil
 1. Done 12 Dec 2026: Akhil said yes to ₹999 a win-back campaign and ₹4,999 a glow-up.
-2. What happens if a yearly customer stops early (proposal: refund the unused full months). Not on any page until decided.
+2. Decided by Akhil, 13 Dec 2026: "No refunds after 7 days". The site had said the opposite from 13 to 24 Dec (audit, 24 Dec); the refund page, yearly-plan page and policy pack now follow his rule.
 3. C74 lawyer check of the glow-up permission form before the first glow-up is sold.

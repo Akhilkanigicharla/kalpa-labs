@@ -1,8 +1,8 @@
 {
  "_note": "Written by autoship jobs. last_deployed_commit = the main commit live on kalpalabs.dpdns.org (from 00-hq/log/deploys.csv, 17 Dec 2026 row 6b246b67).",
- "last_deployed_commit": "fba74bc6cc88155549e1d2952866a198ccb13d84",
- "last_deploy_id": "6b2b1a3fcd97d5cd12123355",
- "last_deploy_at": "2026-12-23T01:14:47Z",
+ "last_deployed_commit": "40bebb4a0dbc2a4ea25d04efb5a72d1b7628e0c2",
+ "last_deploy_id": "6b2d4cabd916a2a8bdcf53c4",
+ "last_deploy_at": "2026-12-24T16:49:15Z",
  "history": [
   {
    "at": "2026-12-23T00:49:17Z",
@@ -16,7 +16,14 @@
    "deploy": "6b2b1a3fcd97d5cd12123355",
    "restored": true,
    "why": "Akhil 23 Dec 00:06 UTC: Yes, deploy all (re-published after the smoke typo rollback; live smoke PASS, run 51215633372)"
+  },
+  {
+   "at": "2026-12-24T16:49:15Z",
+   "sha": "40bebb4a0dbc2a4ea25d04efb5a72d1b7628e0c2",
+   "deploy": "6b2d4cabd916a2a8bdcf53c4",
+   "rolled_back_to": ""
   }
  ],
- "held_note": "f7763a4865c5"
+ "held_note": "8dda02163831",
+ "last_auto_deploy_date": "2026-12-24"
 }

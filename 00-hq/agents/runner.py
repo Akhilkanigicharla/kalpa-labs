@@ -12,13 +12,13 @@ import json, os, re, sys, time, urllib.request, urllib.error
 from datetime import datetime, timezone
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import memory  # noqa: E402  A171 lesson memory
-import facts_check  # noqa: E402  A479 claim check in code before Vigil
+import facts_check, draft_checks  # noqa: E401,E402  A479 claim check in code before Vigil; leak cuts (24 Dec 2026)
 import team_checks  # noqa: E402  A491 legal quotes, advisory sources + maths checked in code before Vigil
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org"))
 import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
-import context_read  # noqa: E402
+import context_read, judge_council  # noqa: E402,E401  24 Dec: high-stakes drafts get a 3-judge council
 from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -64,9 +64,7 @@ OR_URL, GQ_URL = "https://openrouter.ai/api/v1/chat/completions", "https://api.g
 GM_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 CF_URL = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
 OR, GQ, GM, CF = "OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN"
-# A529 (22 Dec 2026, Akhil: "use ... all the free open or free options out there"): SambaNova Cloud's free tier (no payment
-# method linked) gives gpt-oss-120b and gemma-4-31B-it at 20 requests/day and 200K tokens/day each (docs.sambanova.ai/docs/en/
-# models/rate-limits, read 22 Dec 2026). A last fallback on every route below; skipped until Akhil adds SAMBANOVA_API_KEY.
+# A529: SambaNova, the last fallback on every route below, needs a card and bought credit since 14 Aug 2026 (our key: HTTP 402).
 # Checked and left out the same day: GitHub Models (retired 30 Jul 2026, docs.github.com), Mistral (free mode has "no API
 # usage", docs.mistral.ai usage-limits), Cerebras (one-time $5 credit that needs a card, cerebras.ai/pricing).
 SN, SN_URL = "SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1/chat/completions"
@@ -376,7 +374,7 @@ def at_cap(key, model):
     return m >= min(CAP_MODEL.get(key, 10**9), CAP_MODEL_ID.get(model, 10**9)) or p >= CAP_PROVIDER.get(key, 10**9)
 
 
-RUN_SKIP = set()  # providers that still answered 429 after the wait, but not for the day: skipped until the next run
+RUN_SKIP = set()  # providers (key) or models (key|model) that are busy or still rate-limited: skipped until the next run
 
 
 def retry_after(err):
@@ -429,8 +427,8 @@ def call(models, messages, env, post):
         if at_cap(key, model):  # free daily cap reached: don't waste a request (and a 30 s wait) on a sure 429
             print(f"  model {model} skipped: free daily cap reached", file=sys.stderr)
             continue
-        if key in RUN_SKIP:
-            print(f"  model {model} skipped: provider rate-limited this run", file=sys.stderr)
+        if key in RUN_SKIP or f"{key}|{model}" in RUN_SKIP:
+            print(f"  model {model} skipped: provider rate-limited or busy this run", file=sys.stderr)
             continue
         if url == "{KL_LOCAL_URL}":
             url = env[key].rstrip("/") + "/v1/chat/completions"
@@ -471,14 +469,16 @@ def call(models, messages, env, post):
             if choice.get("finish_reason") == "length":  # ran out of room mid-answer: never accept half a draft
                 print(f"  model {model} cut off (finish_reason=length), trying the next model", file=sys.stderr)
                 continue
-            text = re.sub(r"<think>[\s\S]*?</think>", "", text)
-            if "<think>" in text:  # opened thinking that never closed: the answer is missing
+            text = re.sub(r"<(think|thought)>[\s\S]*?</\1>", "", text)  # gemma wraps thinking in <thought> (24 Dec 2026)
+            if "<think>" in text or "<thought>" in text:  # opened thinking that never closed: the answer is missing
                 print(f"  model {model} returned unclosed <think>, trying the next model", file=sys.stderr)
                 continue
             text = text.strip()
             if text:
                 return text, model
-        except Exception as e:  # next model; never print keys
+        except Exception as e:  # next model; never print keys. Busy (5xx), slow or still-429 models sit out the rest of the run:
+            if getattr(e, "code", 0) in (429, 500, 502, 503, 504) or isinstance(e, TimeoutError):  # 24 Dec: 568x 503, 175 timeouts a day
+                RUN_SKIP.add(f"{key}|{model}")
             print(f"  model {model} failed: {type(e).__name__} {str(e)[:80]}", file=sys.stderr)
     return None, None
 
@@ -610,7 +610,7 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
         draft, model = draft
     if not draft:
         return None
-    repaired = 0
+    draft, repaired = draft_checks.cut_leaks(draft, kind)  # 24 Dec 2026: lines the leak check would only send back are cut here
     if repair and kind == "legal":  # near-verbatim quotes go back to the file's exact words before any check reads them
         draft, repaired = team_checks.repair_quotes(draft, f"{ctx}\n{web}")
         if repaired:
@@ -640,8 +640,8 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
              + JUDGE_NOTES.get(kind, "")
              + (org.gate_note(role) if role else "")
              + (f"\nA code check flagged these lines; judge whether each is a real problem: {'; '.join(lint)}" if lint else ""))
-    verdict, vmodel = call(judges_for(model), [{"role": "system", "content": check},
-                                          {"role": "user", "content": f"TASK: {task['title']}\n\n" + ("" if CACHE_ORDER else f"COMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\n") + f"REPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post)
+    verdict, vmodel = judge_council.judge(call, judges_for(model), [{"role": "system", "content": check},
+                                          {"role": "user", "content": f"TASK: {task['title']}\n\n" + ("" if CACHE_ORDER else f"COMPANY FACTS (locked; a draft that contradicts them, or says something with a price is on sale, fails accuracy):\n{facts}\n\n") + f"REPO FILES (facts found here are VERIFIED, do not flag them):\n{ctx[:max(5000, context_limit(task))]}\n\n{web[:2000]}\n\nDRAFT:\n{draft[:9000]}"}], env, post, kind, family)
     return {"draft": draft, "model": model, "kind": kind, "role": role["id"] if role else "", "lint": lint, "verdict": verdict, "vmodel": vmodel, "repaired": repaired}
 
 
@@ -653,10 +653,10 @@ def apply(task, result, root=ROOT):
     verdict, scores = parse_verdict(result["verdict"])
     if not verdict and (not result["verdict"] or task.get("judge_misses", 0) < JUDGE_MISSES):  # a judge failure is not a
         task["judge_misses"] = task.get("judge_misses", 0) + bool(result["verdict"])  # rejection (verdict.py); no try used
-        task["last_error"] = "vigil answer unreadable" if result["verdict"] else "vigil unavailable"
+        task["last_error"] = "vigil answer unreadable" if result["verdict"] else "vigil unavailable"; task["held_draft"] = [result["draft"][:12000], result["model"]]  # next run only asks a judge
         return task["status"]
     verdict = verdict or f"FIX:\n- {result['verdict'].strip()[:600]}"
-    task.pop("last_error", None); task.pop("judge_misses", None)
+    task.pop("last_error", None); task.pop("judge_misses", None); task.pop("held_draft", None)
     task.update(kind=result.get("kind", task.get("kind", "")), model=result["model"], vmodel=result.get("vmodel") or "")
     if result.get("role"):
         task["role"] = result["role"]
@@ -735,7 +735,7 @@ def main(argv):
             continue
         if i:
             time.sleep(45)  # stay under the free models' per-minute token limits
-        res = work(t, os.environ)
+        res = work(t, os.environ, draft=tuple(t.pop("held_draft")) if t.get("held_draft") else None)  # 24 Dec 2026: no redraft while the judge is down
         print(t["id"], "→", apply(t, res))
         if res is None and "--dry-run" not in argv:  # A529: every free pool is used up: keep the rest for after the daily reset
             print(f"{world}: no free model answered; {len(picked) - i - 1} task(s) wait for the next run (no tries used)")

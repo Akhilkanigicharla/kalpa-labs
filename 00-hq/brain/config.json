@@ -72,13 +72,13 @@
   ],
   "limits": {
     "writes_per_day": 30,
-    "llm_calls_per_day": 160,
-    "asks_per_day": 60,
+    "llm_calls_per_day": 400,
+    "asks_per_day": 100,
     "plans_per_day": 3,
     "approval_hours": 48
   },
   "llm": {
-    "_why": "23 Dec 2026, Akhil: 'Use multi model company brain'. One best-first route per job, built on the agents' evidence (00-hq/agents/runner.py ROUTES and the 23 Dec bake-off; 00-hq/research/agent-quality-2026-12-22.md; 00-hq/research/company-brain-2026-12-22.md). plan = reasoning: Qwen3.8-27B first (GPQA-Diamond 89.2, vendor card), gpt-oss-120b second (planned well on the live server 23 Dec). check = a second opinion from another model family than the planner (judges favour their own family), Nemotron 3 Ultra first (the agents' review route). ask = long reading with sources: Gemini 3.8 Flash first (largest free context), then Gemma 4 31B (best in the 23 Dec bake-off, biggest free daily allowance), Nemotron 3 Ultra (1M context). Groq's free 8K tokens a minute is too small for long questions, so Groq comes last there. Every route ends on the local model, then plain rules. day_cap keeps each model under its free daily quota (the Gemini and Groq keys are shared with the agents); a 429 cools a model for an hour, a daily 429 for a day.",
+    "_why": "23 Dec 2026, Akhil: 'Use multi model company brain'. One best-first route per job, built on the agents' evidence (00-hq/agents/runner.py ROUTES and the 23 Dec bake-off; 00-hq/research/agent-quality-2026-12-22.md; 00-hq/research/company-brain-2026-12-22.md). plan = reasoning: Qwen3.8-27B first (GPQA-Diamond 89.2, vendor card), gpt-oss-120b second (planned well on the live server 23 Dec). check = a second opinion from another model family than the planner (judges favour their own family), Nemotron 3 Ultra first (the agents' review route). ask = long reading with sources: Gemini 3.8 Flash first (largest free context), then Gemma 4 31B (best in the 23 Dec bake-off, biggest free daily allowance), Nemotron 3 Ultra (1M context). Groq's free 8K tokens a minute is too small for long questions, so Groq comes last there. Every route ends on the local model, then plain rules. day_cap keeps each model under its free daily quota (the Gemini and Groq keys are shared with the agents); a 429 cools a model for an hour, a daily 429 for a day. 24 Dec 2026: SambaNova dropped (since 14 Aug 2026 it needs a card and bought credit: our key answered 402); Z.ai GLM-4.7-Flash added before local (priced free on docs.z.ai, no published day limit; skipped until ZAI_API_KEY is set). 24 Dec 2026 (Akhil: 'Stay fully free'): Nemotron 3 Ultra :free left OpenRouter (HTTP 404 on the live server), so it is out; on Cloudflare, GLM-4.7-Flash goes before gpt-oss-120b because a 7K-in/1K-out answer costs about 75 neurons against about 290 (Qwen3-30B was retired by Cloudflare on 20 Nov 2026: HTTP 410) (developers.cloudflare.com/workers-ai/platform/pricing, read 24 Dec), so the 10,000 free daily neurons give about 4x the answers. Z.ai GLM-4.7-Flash thinks by default and ran out of room on 24 Dec, so its calls send thinking disabled (docs.z.ai GLM-4.7 page). Z.ai has the largest free allowance we have (about 1,000 a day reported), so it comes right after the first two models of each route. 24 Dec 2026 (Akhil: 'getting very slow response'): a timed question took 110 s on the server because Gemma 4 31B answered 503 (a wait and a retry), Z.ai answered a per-minute 429 (a 20 s wait and a retry) and Gemma wrote up to 1,600 tokens. Questions now go quick (40 s per model, no second try, the next model goes at once), answers are capped at 900 tokens, and Z.ai GLM-4.7-Flash and Gemini Flash-Lite, which answered fast on 24 Dec, come before Gemma. Measured on the server at 16:41 UTC with the real context (time_models.py): Flash-Lite answered in 6.3 s (432 tokens); Gemma 4 31B took 44.8 s to say 503 'high demand'; Groq, Cloudflare and Gemini 3.8 Flash were at their free limits.",
     "models": {
       "qwen-groq": {
         "key": "GROQ_API_KEY",
@@ -109,7 +109,7 @@
         "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         "model": "gemma-4-31b-it",
         "family": "google",
-        "day_cap": 60,
+        "day_cap": 200,
         "max_chars": 90000
       },
       "flash-lite": {
@@ -119,22 +119,6 @@
         "family": "google",
         "day_cap": 30,
         "max_chars": 300000
-      },
-      "nemotron-ultra": {
-        "key": "OPENROUTER_API_KEY",
-        "url": "https://openrouter.ai/api/v1/chat/completions",
-        "model": "nvidia/nemotron-3-ultra-550b-a55b:free",
-        "family": "nvidia",
-        "day_cap": 4,
-        "max_chars": 300000
-      },
-      "gptoss-sambanova": {
-        "key": "SAMBANOVA_API_KEY",
-        "url": "https://api.sambanova.ai/v1/chat/completions",
-        "model": "gpt-oss-120b",
-        "family": "openai",
-        "day_cap": 6,
-        "max_chars": 60000
       },
       "gptoss-cf": {
         "key": "CLOUDFLARE_API_TOKEN",
@@ -149,7 +133,7 @@
         "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions",
         "model": "@cf/zai-org/glm-4.7-flash",
         "family": "zhipu",
-        "day_cap": 8,
+        "day_cap": 40,
         "max_chars": 60000
       },
       "local": {
@@ -160,42 +144,60 @@
         "day_cap": 300,
         "max_chars": 24000,
         "local": true
+      },
+      "glm-zai": {
+        "key": "ZAI_API_KEY",
+        "url": "https://api.z.ai/api/paas/v4/chat/completions",
+        "model": "glm-4.7-flash",
+        "family": "zhipu",
+        "day_cap": 300,
+        "max_chars": 90000,
+        "extra": {
+          "thinking": {
+            "type": "disabled"
+          }
+        }
       }
     },
     "routes": {
       "plan": [
         "qwen-groq",
         "gptoss-groq",
+        "glm-zai",
         "gemma31",
         "gemini-flash",
-        "nemotron-ultra",
-        "gptoss-sambanova",
-        "gptoss-cf",
         "glm-cf",
+        "gptoss-cf",
         "flash-lite",
         "local"
       ],
       "check": [
-        "nemotron-ultra",
         "gemma31",
         "gptoss-groq",
         "gemini-flash",
-        "glm-cf",
         "qwen-groq",
-        "gptoss-sambanova",
+        "glm-zai",
+        "glm-cf",
         "gptoss-cf",
         "local"
       ],
       "ask": [
         "gemini-flash",
-        "gemma31",
-        "nemotron-ultra",
+        "glm-zai",
         "flash-lite",
-        "gptoss-sambanova",
-        "gptoss-cf",
-        "glm-cf",
+        "gemma31",
         "gptoss-groq",
         "qwen-groq",
+        "glm-cf",
+        "gptoss-cf",
+        "local"
+      ],
+      "rewrite": [
+        "gemma31",
+        "flash-lite",
+        "gptoss-groq",
+        "glm-cf",
+        "glm-zai",
         "local"
       ]
     }
@@ -249,5 +251,26 @@
     "tasks_db": "43e13b417b7c81baa852d0fdfac266dd",
     "pages_per_step": 25,
     "search_pages": 3
+  },
+  "council": {
+    "_why": "24 Dec 2026, Akhil: 'setup andrew karpathy to our company brain'. Karpathy's llm-council method (council.py) on free models only: /council <question>. Three members from three model families answer, rank each other blind, a chairman writes the answer: 7 calls a question. per_day keeps it inside the daily call budget and under Groq's free 25-a-day cap per model here (2 calls per council each).",
+    "members": [
+      "glm-zai",
+      "gptoss-groq",
+      "flash-lite",
+      "gemma31",
+      "qwen-groq",
+      "glm-cf",
+      "gptoss-cf"
+    ],
+    "size": 3,
+    "chairman": [
+      "gemini-flash",
+      "glm-zai",
+      "flash-lite",
+      "gptoss-groq",
+      "gemma31"
+    ],
+    "per_day": 15
   }
 }

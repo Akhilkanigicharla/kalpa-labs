@@ -15,7 +15,7 @@
    "text": "TGPSC Group 3 · India's achievements in science: 3 memory tricks from the syllabus\n\n1. India's achievements in science\n   ఇస్రోను సంవత్సరాల తాడుపై పెట్టండి: ఆర్యభట్ట, భారత తొలి ఉపగ్రహం, 1975; చంద్రయాన్-1, 2008; మంగళయాన్ ప్రయోగం 2013, అంగారక కక్ష్యలోకి 2014; చంద్రయాన్-3 చంద్రుని దక్షిణ ధ్రువం దగ్గర 2023 ఆగస్టు 23న దిగింది.\n   ISRO on a rope of years: Aryabhata, India's first satellite, 1975; Chandrayaan-1, 2008; Mangalyaan launched 2013, in Mars orbit 2014; Chandrayaan-3 landed near the Moon's south pole on 23 August 2023.\n\n2. Environmental issues\n   మూడు సమావేశాలు గొలుసుగా: స్టాక్‌హోమ్ 1972, రియో ధరిత్రీ సదస్సు 1992, పారిస్ ఒప్పందం 2015. రెండు ప్రోటోకాల్‌లు: మాంట్రియల్ 1987 ఓజోన్ పొర కోసం, క్యోటో 1997 హరితగృహ వాయువుల కోసం.\n   Three meetings as a chain: Stockholm 1972, Rio Earth Summit 1992, Paris Agreement 2015. Two protocols: Montreal 1987 is for the ozone layer, Kyoto 1997 is for greenhouse gases.\n\n3. Disaster management\n   విపత్తు నిర్వహణ చట్టం, 2005. మూడు స్థాయులు, మూడు అధిపతులు: జాతీయ సంస్థ (NDMA) ప్రధానమంత్రి, రాష్ట్ర సంస్థ ముఖ్యమంత్రి, జిల్లా సంస్థ కలెక్టర్. ప్రధాని, ముఖ్యమంత్రి, కలెక్టర్ అని గుర్తుంచుకోండి.\n   Disaster Management Act, 2005. Three levels, three heads: national authority (NDMA) with the Prime Minister, state authority with the Chief Minister, district authority with the Collector. Remember PM, CM, Collector.\n\nSave this post for revision. #TGPSC #Group3",
    "image": null,
    "problems": [],
-   "status": "waiting",
+   "status": "dropped",
    "tries": 2,
    "results": {},
    "card": 252,
@@ -26,7 +26,9 @@
     "state": "clear",
     "notes": ""
    },
-   "asked_at": "2026-12-23T06:36:17.800675+00:00"
+   "asked_at": "2026-12-23T06:36:17.800675+00:00",
+   "dropped_why": "replaced by a reviewed rewrite 20261225-tg-studyr",
+   "decided_at": "2026-12-24T11:38:19+00:00"
   },
   {
    "id": "20261225-tg-evening",
@@ -42,20 +44,88 @@
    "due": "2026-12-25T14:00:00+00:00",
    "text": "GATE CS · Linked lists: 3 memory tricks from the syllabus\n\n1. Linked lists\n   No random access: reaching node k costs O(k). Inserting or deleting after a known node is O(1); finding the node is the cost. Singly linked: deleting a node needs its predecessor. Doubly linked: two pointers per node, and a node can be deleted in O(1) given only that node. Find a loop with a slow pointer (1 step) and a fast pointer (2 steps): they meet only if there is a loop.\n\n2. Trees, binary search trees, binary heaps\n   A binary tree with n nodes has n − 1 edges and n + 1 null links; height h holds at most 2^(h+1) − 1 nodes (root at height 0). Inorder traversal of a binary search tree gives sorted order; its search, insert and delete cost O(height). Binary heap in an array from index 1: children of i are 2i and 2i + 1, parent is ⌊i/2⌋; insert and delete-min are O(log n); building a heap is O(n).\n\n3. Graphs\n   Adjacency matrix: V² space, edge test in O(1). Adjacency list: V + E space, good for sparse graphs. BFS uses a queue and finds shortest paths in an unweighted graph; DFS uses a stack or recursion; both run in O(V + E) on adjacency lists. A directed graph has a topological order exactly when it has no cycle. In DFS a back edge means a cycle.\n\nSave this post for revision. #GATE #GATECSE",
    "image": null,
-   "problems": [
-    "legal: no free model answered"
-   ],
-   "status": "legal_wait",
-   "tries": 2,
+   "problems": [],
+   "status": "dropped",
+   "tries": 3,
    "results": {},
-   "card": null,
-   "made_at": "2026-12-23T06:33:13.868725+00:00",
+   "card": 297,
+   "made_at": "2026-12-23T19:14:28.170212+00:00",
    "legal": {
     "by": "Vidhi",
-    "model": "",
-    "state": "unavailable",
-    "notes": "no free model answered"
-   }
+    "model": "openai/gpt-oss-120b",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2026-12-23T19:17:41.182251+00:00",
+   "dropped_why": "replaced by a reviewed rewrite 20261225-tg-eveningr",
+   "decided_at": "2026-12-24T11:38:19+00:00"
+  },
+  {
+   "id": "20261225-tg-studyr",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "India's achievements in science",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-25T03:00:00+00:00",
+   "text": "TGPSC Group 3: three things to keep straight\n\n1. ISRO in order: Aryabhata 1975, Chandrayaan-1 2008, Mangalyaan launched 2013 and reached Mars orbit 2014, Chandrayaan-3 landed near the Moon's south pole on 23 August 2023.\n   ఇస్రో వరుసగా: ఆర్యభట్ట 1975, చంద్రయాన్-1 2008, మంగళయాన్ 2013లో ప్రయోగం, 2014లో అంగారక కక్ష్యలోకి, చంద్రయాన్-3 2023 ఆగస్టు 23న చంద్రుని దక్షిణ ధ్రువం దగ్గర దిగింది.\n\n2. Environment meetings, 20 years apart and then 23: Stockholm 1972, Rio Earth Summit 1992, Paris Agreement 2015. The protocols: Montreal 1987 for the ozone layer, Kyoto 1997 for greenhouse gases.\n   పర్యావరణ సదస్సులు: స్టాక్‌హోమ్ 1972, రియో ధరిత్రీ సదస్సు 1992, పారిస్ ఒప్పందం 2015. మాంట్రియల్ ప్రోటోకాల్ 1987 ఓజోన్ పొర కోసం, క్యోటో 1997 హరితగృహ వాయువుల కోసం.\n\n3. Disaster Management Act 2005: three levels, three heads. The Prime Minister heads the national authority (NDMA), the Chief Minister the state one, the Collector the district one.\n   విపత్తు నిర్వహణ చట్టం 2005: మూడు స్థాయులు, మూడు అధిపతులు. జాతీయ స్థాయిలో ప్రధానమంత్రి, రాష్ట్రంలో ముఖ్యమంత్రి, జిల్లాలో కలెక్టర్.\n\nSave this for revision.\nAll 79 TGPSC Group 3 notes, free in Telugu and English: https://kalpalabs.dpdns.org/kits/notes/tgpsc-group3/\n\n#TGPSC #Group3",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-24T11:38:19+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "qwen/qwen3.8-27b",
+    "state": "clear",
+    "notes": ""
+   },
+   "review": {
+    "by": "Claude",
+    "at": "2026-12-24T11:38:19+00:00",
+    "note": "rewritten for plain, human wording and one clear point; facts checked; Telugu not yet read by a native speaker; closing link to our free notes page approved 24 Dec"
+   },
+   "asked_at": "2026-12-24T16:19:47.387657+00:00"
+  },
+  {
+   "id": "20261225-tg-eveningr",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "Linked lists",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-25T14:00:00+00:00",
+   "text": "GATE CS: quick revision of linked lists, trees and graphs\n\n1. Linked lists: reaching node k takes O(k). A singly linked list needs the previous node to delete one; a doubly linked list deletes a given node in O(1). To find a loop, move one pointer 1 step and another 2 steps at a time: they meet only if there is a loop.\n\n2. Trees and heaps: a binary tree with n nodes has n − 1 edges. An inorder walk of a binary search tree gives sorted order. In a heap stored from index 1, the children of i are 2i and 2i + 1, and building the heap takes O(n).\n\n3. Graphs: an adjacency list takes V + E space, a matrix takes V². BFS finds shortest paths in an unweighted graph, and BFS and DFS both run in O(V + E) on lists. A directed graph has a topological order only if it has no cycle.\n\nSave this for revision.\nAll 71 GATE CS notes, free: https://kalpalabs.dpdns.org/kits/notes/gate-2027-cs/\n\n#GATE #GATECSE",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-24T11:38:19+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "openai/gpt-oss-120b",
+    "state": "clear",
+    "notes": ""
+   },
+   "review": {
+    "by": "Claude",
+    "at": "2026-12-24T11:38:19+00:00",
+    "note": "rewritten for plain, human wording and one clear point; facts checked; Telugu not yet read by a native speaker; closing link to our free notes page approved 24 Dec"
+   },
+   "asked_at": "2026-12-24T16:19:47.387657+00:00"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Kalpa release checklist (built by `build_master.py`; do not edit by hand)
 
-154 items need a person before a product goes live or ships an update. Copy the rows for your product's types
+158 items need a person before a product goes live or ships an update. Copy the rows for your product's types
 into its release note and mark each one done, not relevant (with why), or missing (with a task id).
 
 ## ops-reliability
@@ -50,6 +50,10 @@ into its release note and mark each one done, not relevant (with why), or missin
 - [ ] M175 Referral and affiliate pages (web-page, web-app, browser-extension, mobile-app)
 - [ ] M177 Destructive action protection (web-page, web-app, browser-extension, mobile-app)
 - [ ] M178 Graceful error recovery (web-page, web-app, browser-extension, mobile-app)
+- [ ] M296 Form: No thank-you (web-page, web-app, browser-extension, mobile-app)
+- [ ] M303 Form: No reason to fill it in (web-page, web-app, browser-extension, mobile-app)
+- [ ] M305 Form: No text back (web-page, web-app, browser-extension, mobile-app)
+- [ ] M306 Form: Hidden below the fold (web-page, web-app, browser-extension, mobile-app)
 
 ## backend
 

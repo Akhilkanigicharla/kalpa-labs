@@ -9,12 +9,13 @@ import { type Phase, planWord, type ProState } from "../../lib/pay";
 import { type Row, renderSessions } from "../../lib/session-ui";
 import { backupReminder, daysAgo } from "../../lib/tools";
 import { translate } from "../../lib/i18n";
-import { INVITE_ERRORS, inviteText, inviteUrl } from "../../lib/refer";
+import { INVITE_ERRORS, inviteText, inviteUrl } from "../../lib/refer"; import { askConsent } from "../../lib/consent"; import "./nav";
 import { PACKS } from "../../lib/packs";
 import type { GroupRule } from "../../lib/autogroup";
 import { describe as describeSchedule, type Schedule } from "../../lib/schedule";
 import { decodeShare, type Target, targetUrl } from "../../lib/share";
 import { LANG, startI18n } from "../../lib/i18n-dom";
+import { wireBackupFile } from "./backup-file"; import "./points-ui";
 /** v2.6: a confirmation box in the page itself, in the person's language. Cancel has the focus, Esc cancels. */
 const ask = (text: string) => new Promise<boolean>((done) => {
   const box = document.getElementById("ask-box") as HTMLDialogElement;
@@ -36,7 +37,7 @@ const n = (x: number) => x.toLocaleString("en-US");
 const plural = (x: number, w: string) => `${n(x)} ${w}${x === 1 ? "" : "s"}`;
 const err = (e?: string) => (e || "Something went wrong.").replace(/^Error:\s*/, "");
 const when = (t: number) => stamp(new Date(t));
-const ago = (t: number | null) => { if (!t) return "not yet"; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : when(t); };
+let firstCopy = false; const ago = (t: number | null) => { if (!t) return "not yet"; const m = Math.round((Date.now() - t) / 60000); return m < 1 ? "just now" : m < 60 ? `${m} min ago` : when(t); };
 
 /** v0.5 opt-in usage insights: the background drops anything not on the allow-list (lib/telemetry.ts). */
 const track = (name: string, props: Record<string, unknown> = {}) => void send({ type: "track", name, text: JSON.stringify(props) });
@@ -164,7 +165,7 @@ async function refresh() {
   rows = list.sessions ?? [];
   $("st-sessions").textContent = n(rows.length);
   $("st-tabs").textContent = n(rows.reduce((a, r) => a + r.tabs, 0));
-  $("st-last").textContent = ago(st.lastSnapshot);
+  $("st-last").textContent = ago(st.lastSnapshot); if (!st.lastSnapshot && !firstCopy) { firstCopy = true; void send({ type: "snapshot" }).then(() => send<{ lastSnapshot: number | null }>({ type: "status" })).then((s2) => { if (s2.ok) $("st-last").textContent = ago(s2.lastSnapshot); }); }   // v2.9 review: "safe" with "not yet" under it; take the first copy now
   const remind = st.ok ? backupReminder({ lastFileAt: st.lastFileAt, sessions: rows.length }) : null;
   $("backup-age").textContent = remind ?? (st.lastFileAt ? `Last backup file: ${daysAgo(st.lastFileAt)}.` : "");
   $("backup-age").classList.toggle("warn", !!remind);
@@ -213,33 +214,7 @@ $("dupes").addEventListener("change", async () => {
   try { await browser.storage.local.set({ openDupes: on }); $("dupes-msg").textContent = dupesText(on); }
   catch { $<HTMLInputElement>("dupes").checked = !on; $("dupes-msg").textContent = "Could not save the setting. Try again."; }
 });
-$("download").addEventListener("click", async () => {
-  const r = await send<{ fileName: string; json: string }>({ type: "export" });
-  if (!r.ok) { $("download-msg").textContent = err(r.error); return; }
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob([r.json], { type: "application/json" })); a.download = r.fileName; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
-  $("download-msg").textContent = `Saved ${r.fileName} to your Downloads folder.`;
-  $("backup-age").textContent = "Last backup file: today."; $("backup-age").classList.remove("warn");
-});
-
-let pending = "";
-$("restore-file").addEventListener("change", async () => {
-  const f = $<HTMLInputElement>("restore-file").files?.[0]; const go = $<HTMLButtonElement>("restore-go");
-  pending = ""; go.hidden = true;
-  if (!f) { $("restore-preview").textContent = ""; return; }
-  if (f.size > 50 * 1024 * 1024) { $("restore-preview").textContent = "That file is over 50 MB, too big to be a Tab Lifeboat backup."; return; }
-  const text = await f.text();
-  const r = await send<{ sessions: number; tabs: number; groups: number; skipped: number }>({ type: "preview-backup", text });
-  if (!r.ok) { $("restore-preview").textContent = err(r.error); return; }
-  $("restore-preview").textContent = `${plural(r.sessions, "session")}, ${plural(r.tabs, "tab")}, ${plural(r.groups, "group")}${r.skipped ? ` (${n(r.skipped)} unsafe or empty links left out)` : ""}. Restoring adds only sessions that are new or changed.`;
-  pending = text; go.hidden = !r.sessions;
-});
-$("restore-go").addEventListener("click", async () => {
-  const r = await send<{ sessions: number }>({ type: "restore-backup", text: pending });
-  $("restore-preview").textContent = r.ok ? `Added ${plural(r.sessions, "session")}.` : err(r.error);
-  $<HTMLButtonElement>("restore-go").hidden = true; pending = ""; await refresh();
-});
+wireBackupFile(send, refresh);   // download, restore (plain or locked) and the v2.8 locked file: backup-file.ts
 
 let previewT: ReturnType<typeof setTimeout> | undefined;
 $("importText").addEventListener("input", () => {  // wait for a pause before parsing a big paste (UX pattern 7)
@@ -565,7 +540,7 @@ $("key-off").addEventListener("click", async () => {
 let proSeen = false;
 new IntersectionObserver((es, ob) => { if (!proSeen && es.some((e) => e.isIntersecting)) { proSeen = true; ob.disconnect(); track("upgrade_viewed", { plan: planNow, trial_left: trialLeft }); } }, { threshold: 0.4 }).observe($("pro"));
 $<HTMLInputElement>("insights-on").addEventListener("change", async (e) => {
-  const on = (e.target as HTMLInputElement).checked;
+  const box = e.target as HTMLInputElement, on = box.checked; if (on && !(await askConsent("insights"))) { box.checked = false; $("insights-msg").textContent = "Off. Firefox asked, and the answer was no, so nothing is shared."; return; }
   const r = await send({ type: "insights-set", name: on ? "yes" : "no" });
   $("insights-msg").textContent = !r.ok ? (r.error || "Could not change that. Try again.") : on ? "Thank you. Sharing anonymous usage counts." : "Off. Nothing is shared, and anything waiting to be sent was deleted.";
 });

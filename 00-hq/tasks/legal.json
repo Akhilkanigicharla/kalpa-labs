@@ -1681,7 +1681,7 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "CEO-b2-20261223-2",
-  "updated": "2026-12-24T18:00:23Z",
+  "updated": "2026-12-24T18:21:45Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
@@ -1705,7 +1705,14 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
-  "source_task": "R-b4-seo-20261223"
+  "source_task": "R-b4-seo-20261223",
+  "updated": "2026-12-24T18:22:30Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Scope: 00-hq/knowledge/R-b4-seo-20261223.md · Legal check of SEO page draft for Tab Lifeboat\nFindings:\n1. P0 · L7 · \"It will open soon.\" · Rule: Urgency or availability claims like \"opens soon\" must be true and dated · Fix: It will open soon (Date: TBA when payment setup is complete).\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+   "gemini-3.5-flash-lite"
+  ]
  },
  {
   "id": "L-R-b5-post-20261223",

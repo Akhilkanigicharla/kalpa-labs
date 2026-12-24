@@ -138,7 +138,7 @@ export async function deliver(ctx, url, secret, raw, now) {
 function hookFor(ctx, project, owner, mode) {
   const w = project.webhooks && project.webhooks[mode];
   if (!w || !w.url) return null;
-  if (mode === "live" && !planOf(owner).webhooks) return null;
+  if (mode === "live" && !planOf(owner, ctx.now).webhooks) return null;
   return { url: w.url, secret: unseal(ctx.k.whenc, w.sec) };
 }
 

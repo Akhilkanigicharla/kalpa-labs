@@ -6,7 +6,8 @@
 import { cas, eq, fail, hmac, iso, json, readBody, sha, tok, sharedLimited, RX } from "./common.mjs";
 import { LIMITS } from "./pin.mjs";
 import { cleanName, envOf, hint, newKeys, setOrigins, storeKeys, validPid, MODES_KEY } from "./projects.mjs";
-import { PLANS, planOf } from "./usage.mjs";
+import { PLANS, planOf, planId } from "./usage.mjs";
+import { redeem, OFFERS } from "./billing.mjs";
 import { gcKey } from "./webhooks.mjs";
 import { hookRoutes, EVT_ID } from "./dash-hooks.mjs";
 import * as pk from "./passkeys.mjs";
@@ -91,7 +92,7 @@ async function takeChallenge(ctx, req, kind) {
   return c;
 }
 
-const publicOwner = (o) => ({ id: o.id, name: o.name, plan: o.plan || "free", created: o.created, projects: (o.projects || []).length,
+const publicOwner = (o, now = Date.now()) => ({ id: o.id, name: o.name, plan: planId(o, now), plan_until: o.plan_until ? iso(o.plan_until) : null, created: o.created, projects: (o.projects || []).length,
   passkeys: (o.creds || []).map((c) => ({ id: hint(c.id), created: c.created, last_used: c.last_used || null })) });
 const publicProject = (p) => ({
   id: p.id, name: p.name, created: p.created, origins: p.origins || [],
@@ -161,7 +162,7 @@ export async function dash(ctx, req, route) {
       await store.setJSON("owner/" + oid, owner, { onlyIfNew: true });
     }
     await audit(ctx, oid, c.oid ? "passkey.added" : "account.created");
-    return withCookies(json(200, { owner: publicOwner(owner) }), [await startSession(ctx, oid), cookieLine(CHAL, "", 0)]);
+    return withCookies(json(200, { owner: publicOwner(owner, now) }), [await startSession(ctx, oid), cookieLine(CHAL, "", 0)]);
   }
   if (R === "POST login/options") {
     await readBody(req);
@@ -182,7 +183,7 @@ export async function dash(ctx, req, route) {
     if (counter === null) no();
     await cas(store, "owner/" + owner.id, (o) => ({ value: { ...o, creds: o.creds.map((x) => (x.id === id ? { ...x, counter, last_used: iso(now) } : x)) }, out: 1 }));
     await audit(ctx, owner.id, "signed_in");
-    return withCookies(json(200, { owner: publicOwner(owner) }), [await startSession(ctx, owner.id), cookieLine(CHAL, "", 0)]);
+    return withCookies(json(200, { owner: publicOwner(owner, now) }), [await startSession(ctx, owner.id), cookieLine(CHAL, "", 0)]);
   }
   if (R === "POST logout") {
     const s = await signedIn(ctx, req);
@@ -192,8 +193,17 @@ export async function dash(ctx, req, route) {
 
   // Everything below needs a signed-in owner.
   const { owner } = await needOwner(ctx, req);
-  if (R === "GET me") return json(200, publicOwner(owner));
-  if (R === "GET plan") return json(200, { plan: owner.plan || "free", ...planOf(owner), billing: "off", plans: PLANS });
+  if (R === "GET me") return json(200, publicOwner(owner, now));
+  if (R === "GET plan") {
+    const id = planId(owner, now);
+    return json(200, { plan: id, ...planOf(owner, now), plan_until: id !== "free" && owner.plan_until ? iso(owner.plan_until) : null,
+      billing: "app-checkout", offers: OFFERS, plans: PLANS });
+  }
+  if (R === "POST billing/redeem") {
+    const r = await redeem(ctx, req, owner);
+    if (r.changed) await audit(ctx, owner.id, "plan_started", { plan: r.plan, until: r.plan_until });
+    return json(200, r);
+  }
   if (R === "GET audit") {
     const u = new URL(req.url), limit = Number(u.searchParams.get("limit") || 50), after = u.searchParams.get("starting_after");
     if (!Number.isInteger(limit) || limit < 1 || limit > 100) fail(400, "invalid_limit", "limit must be 1 to 100.");
@@ -211,7 +221,7 @@ export async function dash(ctx, req, route) {
   if (R === "POST projects") {
     const b = await readBody(req), name = cleanName(b.name);
     if (!name) fail(400, "invalid_name", "Give the project a name of 1 to 60 characters.");
-    const pid = "prj_" + tok(16), plan = planOf(owner);
+    const pid = "prj_" + tok(16), plan = planOf(owner, now);
     await cas(store, "owner/" + owner.id, (o) => {     // reserve the slot first, so two clicks can't pass the plan's limit
       if ((o.projects || []).length >= plan.projects) fail(402, "plan_limit", `The ${plan.name} plan allows ${plan.projects} project${plan.projects > 1 ? "s" : ""}.`);
       return { value: { ...o, projects: [...(o.projects || []), pid] }, out: 1 };

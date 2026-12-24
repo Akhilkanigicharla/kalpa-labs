@@ -1,6 +1,7 @@
 // PinVeil v2 plans and usage. Completed sessions are counted per project per UTC calendar month, live and test apart.
 // Live counts of all an owner's projects add up against the plan; test mode is never billed but has its own cap per project.
-// Billing is switched off: an owner's plan is changed by the operator only (see 08-microapps/pinveil/spec/SERVER.md).
+// Paid plans come from the Kalpa app checkout (billing.mjs sets plan + plan_until); the operator can still set a plan with
+// no end date by hand (see 08-microapps/pinveil/spec/SERVER.md). A plan whose plan_until has passed reads as Free.
 import { cas, month, fail } from "./common.mjs";
 
 export const PLANS = {
@@ -9,7 +10,9 @@ export const PLANS = {
   pro: { name: "Pro", price_usd: 49, monthly: 250_000, projects: 5, modes: ["shuffle", "shift", "veil"], webhooks: true, badge: false },
 };
 export const TEST_MONTHLY = 10_000;      // test keys: every mode and webhooks, never billed, capped per project
-export const planOf = (owner) => PLANS[owner && owner.plan] || PLANS.free;
+export const planId = (owner, now = Date.now()) =>
+  owner && PLANS[owner.plan] && (!owner.plan_until || owner.plan_until > now) ? owner.plan : "free";
+export const planOf = (owner, now = Date.now()) => PLANS[planId(owner, now)];
 
 const useKey = (pid, m) => `use/${pid}/${m}`;
 
@@ -42,7 +45,7 @@ export async function checkPlan(store, project, owner, keyMode, pinMode, now) {
       fail(402, "plan_limit", `Test keys are capped at ${TEST_MONTHLY.toLocaleString("en-US")} finished sessions a month per project.`);
     return;
   }
-  const plan = planOf(owner);
+  const plan = planOf(owner, now);
   if (!plan.modes.includes(pinMode)) fail(402, "plan_feature", `The ${plan.name} plan doesn't include ${pinMode} mode.`);
   const pids = (owner && owner.projects) || [project.id];
   const used = (await Promise.all(pids.map((p) => monthUsage(store, p, m)))).reduce((s, u) => s + u.live, 0);

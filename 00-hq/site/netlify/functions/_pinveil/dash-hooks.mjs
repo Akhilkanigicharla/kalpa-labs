@@ -3,7 +3,7 @@
 // bodiless 304 (common.mjs `tagged`). `h` brings dash.mjs's owner checks: ownProject, editProject, audit, keyMode.
 import { fail, json, limited, readBody, tagged, tok } from "./common.mjs";
 import { envOf, newWhsec, seal, unseal } from "./projects.mjs";
-import { planOf, lastMonths, monthUsage } from "./usage.mjs";
+import { planOf, planId, lastMonths, monthUsage } from "./usage.mjs";
 import { deliver, getEvent, listDeliveries, listEvents, logDelivery, newEvent, validWebhookUrl } from "./webhooks.mjs";
 
 export const EVT_ID = /^evt_[0-9a-z]{9}[A-Za-z0-9_-]{16}$/, DLV_ID = /^dlv_[0-9a-z]{9}[A-Za-z0-9_-]{16}$/;
@@ -30,7 +30,7 @@ export async function hookRoutes(ctx, req, R, parts, owner, pid, h) {
     await h.ownProject(ctx, owner, pid);
     const b = await readBody(req), mode = h.keyMode(b.mode);
     if (b.url !== null && !validWebhookUrl(b.url)) fail(400, "invalid_url", "The webhook address must be a public https:// URL.");
-    if (b.url !== null && mode === "live" && !planOf(owner).webhooks) fail(402, "plan_feature", `The ${planOf(owner).name} plan doesn't include webhooks.`);
+    if (b.url !== null && mode === "live" && !planOf(owner, now).webhooks) fail(402, "plan_feature", `The ${planOf(owner, now).name} plan doesn't include webhooks.`);
     let secret = null;
     await h.editProject(ctx, owner, pid, (p) => {
       const hooks = { ...(p.webhooks || {}) };
@@ -64,7 +64,7 @@ export async function hookRoutes(ctx, req, R, parts, owner, pid, h) {
     const p = await h.ownProject(ctx, owner, pid), mode = h.keyMode((await readBody(req)).mode), w = p.webhooks && p.webhooks[mode];
     if (!EVT_ID.test(parts[4])) fail(400, "invalid_event", "That isn't an event id.");
     if (!w) fail(404, "not_found", `No ${mode} webhook is set.`);
-    if (mode === "live" && !planOf(owner).webhooks) fail(402, "plan_feature", `The ${planOf(owner).name} plan doesn't include webhooks.`);
+    if (mode === "live" && !planOf(owner, now).webhooks) fail(402, "plan_feature", `The ${planOf(owner, now).name} plan doesn't include webhooks.`);
     if (limited(resends, owner.id, RESEND_PER_MIN, 60_000, now)) fail(429, "rate_limited", "Too many test or resent webhooks this minute.", { retry_after_s: 60 });
     const env = envOf(pid, mode), ev = await getEvent(store, env, parts[4]);
     if (!ev) fail(404, "not_found", "That event is gone (events are kept 30 days).");
@@ -73,9 +73,9 @@ export async function hookRoutes(ctx, req, R, parts, owner, pid, h) {
   if (R === "GET projects/:pid/usage") {
     await h.ownProject(ctx, owner, pid);
     const months = await Promise.all(lastMonths(now, 7).map((m) => monthUsage(store, pid, m)));
-    const plan = planOf(owner);
+    const plan = planOf(owner, now);
     const allLive = (await Promise.all((owner.projects || []).map((x) => monthUsage(store, x, months[0].month)))).reduce((s, u) => s + u.live, 0);
-    return tagged(req, { months, plan: owner.plan || "free", limit: plan.monthly, used_this_month_all_projects: allLive });
+    return tagged(req, { months, plan: planId(owner, now), limit: plan.monthly, used_this_month_all_projects: allLive });
   }
   if (R === "GET projects/:pid/events" || R === "GET projects/:pid/deliveries") {
     await h.ownProject(ctx, owner, pid);

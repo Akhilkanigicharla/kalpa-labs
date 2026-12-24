@@ -118,7 +118,7 @@ test("projects: create, list, rename; the Free plan holds one project", async ()
   assert.equal((await dash(env, j, "PATCH", "projects/" + pid, { body: { name: "x".repeat(61) } })).data.error.code, "invalid_name");
   assert.equal((await dash(env, j, "PATCH", "projects/" + pid, { body: { name: "Shop ✨ ünïcode" } })).data.name, "Shop ✨ ünïcode");
   const plan = await dash(env, j, "GET", "plan");
-  assert.equal(plan.data.billing, "off"); assert.equal(plan.data.plan, "free"); assert.equal(plan.data.monthly, 1000);
+  assert.equal(plan.data.billing, "app-checkout"); assert.equal(plan.data.plan_until, null); assert.equal(plan.data.offers.starter.in.month, "pinveil-starter-in"); assert.equal(plan.data.plan, "free"); assert.equal(plan.data.monthly, 1000);
 });
 
 test("keys: secret shown once, only hints afterwards, roll cuts the old key off, revoke cuts both", async () => {

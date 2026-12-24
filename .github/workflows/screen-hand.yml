@@ -56,6 +56,21 @@ jobs:
           python3 00-hq/screen-hand/run_job.py "$JOB" --out "$RUNNER_TEMP/hand"; echo "exit $?"
           python3 -c 'import json,sys;d=json.load(open(sys.argv[1]));print(json.dumps(d,indent=1,ensure_ascii=False)[:3000])' "$RUNNER_TEMP/hand/result.json" | tee -a "$GITHUB_STEP_SUMMARY"
           find "$RUNNER_TEMP/hand/runs" -type f 2>/dev/null | head -3 | while read -r f; do echo "--- action log $f"; cut -c1-220 "$f" | tail -20; done
+      - name: What the page really says (to mark the model's answer right or wrong)
+        if: always()
+        run: |
+          URL=$(python3 -c 'import json,os;print(json.load(open("00-hq/screen-hand/jobs.json"))["jobs"][os.environ["JOB"]]["url"])')
+          timeout 60 "$HAND_CHROME" --headless=new --no-sandbox --disable-gpu --user-data-dir="$RUNNER_TEMP/truth-profile" --dump-dom "$URL" 2>/dev/null > "$RUNNER_TEMP/dom.html" || true
+          python3 - "$RUNNER_TEMP/dom.html" <<'PY'
+          import re, sys, html
+          d = open(sys.argv[1], encoding="utf-8", errors="replace").read()
+          strip = lambda s: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+          t = re.search(r"<title[^>]*>(.*?)</title>", d, re.S)
+          print("bytes:", len(d)); print("title:", strip(t.group(1))[:200] if t else "")
+          for m in re.findall(r"<h1[^>]*>(.*?)</h1>", d, re.S)[:3]: print("h1:", strip(m)[:200])
+          for m in re.findall(r"<(?:a|button)[^>]*class=\"[^\"]*(?:btn|cta|button)[^\"]*\"[^>]*>(.*?)</(?:a|button)>", d, re.S)[:6]: print("button:", strip(m)[:80])
+          print("sign up count:", len(re.findall(r"sign\s*up", d, re.I)))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:

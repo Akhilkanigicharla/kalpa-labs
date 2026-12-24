@@ -1,5 +1,5 @@
 {
-  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). 22 Dec 2026 Akhil said yes to the worldwide prices (\"yes and merge all\"): Map Story video $20 abroad, Telugu naming kit $9.99 abroad (naming-kit-intl, off until the kit opens). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/. SearchMyAIChats Pro (19 Dec 2026, b4; Akhil picked the product, prices are the plan's starting prices ₹199/mo ₹1,499/yr, $4.99/mo $39/yr): on_sale false until his go; after paying, the buyer pastes the payment ID in the extension's Pro screen (unlocks chatvault); /chat-vault/ product page still to make before going on sale.",
+  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). 22 Dec 2026 Akhil said yes to the worldwide prices (\"yes and merge all\"): Map Story video $20 abroad, Telugu naming kit $9.99 abroad (naming-kit-intl, off until the kit opens). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/. SearchMyAIChats Pro (19 Dec 2026, b4; Akhil picked the product, prices are the plan's starting prices ₹199/mo ₹1,499/yr, $4.99/mo $39/yr): on_sale false until his go; after paying, the buyer pastes the payment ID in the extension's Pro screen (unlocks chatvault); /chat-vault/ product page still to make before going on sale. Agent Team Template (24 Dec 2026, rebuild to v1; prices Akhil approved 12 Dec: ₹299 / $9, and ₹499 / $15 with a 20-minute setup call): on_sale false until his go; the unlock opens /agent-team/download/, which asks /agent-team/api/link for a 10-minute signed download link.",
   "items": {
     "photo-in": {
       "name": "Kalpa Photo Studio: clean photos for 30 days",
@@ -232,6 +232,58 @@
       "app_name": "Kalpa Map Story",
       "next": "Download the skills",
       "what": "Both Claude skills, Map Story and Chart Story: animated map videos and animated chart videos, with English, Telugu or Hindi subtitles. Upload each once in Claude's settings. Needs a paid Claude plan with code execution on."
+    },
+    "agentteam-in": {
+      "name": "Agent Team Template",
+      "amount": 29900,
+      "currency": "INR",
+      "unlocks": "agentteam",
+      "on_sale": false,
+      "off": "The Agent Team Template opens soon. Nothing is charged until it does.",
+      "days": 0,
+      "app": "/agent-team/download/",
+      "app_name": "Agent Team Template",
+      "next": "Download your template",
+      "what": "The Agent Team Template: a GitHub repository template that runs six AI agents (chief of staff, researcher, writer, marketer, engineer and a checker) on free models, with a live dashboard, a guided setup page, Telegram, Slack, Discord and email notices, and GitHub Issues as the task inbox. A download, yours to keep, with updates to version 1."
+    },
+    "agentteam-intl": {
+      "name": "Agent Team Template",
+      "amount": 900,
+      "currency": "USD",
+      "unlocks": "agentteam",
+      "on_sale": false,
+      "off": "The Agent Team Template opens soon. Nothing is charged until it does.",
+      "days": 0,
+      "app": "/agent-team/download/",
+      "app_name": "Agent Team Template",
+      "next": "Download your template",
+      "what": "The Agent Team Template: a GitHub repository template that runs six AI agents (chief of staff, researcher, writer, marketer, engineer and a checker) on free models, with a live dashboard, a guided setup page, Telegram, Slack, Discord and email notices, and GitHub Issues as the task inbox. A download, yours to keep, with updates to version 1."
+    },
+    "agentteam-setup-in": {
+      "name": "Agent Team Template + 20-minute setup call",
+      "amount": 49900,
+      "currency": "INR",
+      "unlocks": "agentteam-setup",
+      "on_sale": false,
+      "off": "The Agent Team Template opens soon. Nothing is charged until it does.",
+      "days": 0,
+      "app": "/agent-team/download/",
+      "app_name": "Agent Team Template",
+      "next": "Download your template",
+      "what": "The Agent Team Template: a GitHub repository template that runs six AI agents (chief of staff, researcher, writer, marketer, engineer and a checker) on free models, with a live dashboard, a guided setup page, Telegram, Slack, Discord and email notices, and GitHub Issues as the task inbox. Plus one 20-minute setup call with us within 14 days, so your team runs before we hang up. A download, yours to keep, with updates to version 1."
+    },
+    "agentteam-setup-intl": {
+      "name": "Agent Team Template + 20-minute setup call",
+      "amount": 1500,
+      "currency": "USD",
+      "unlocks": "agentteam-setup",
+      "on_sale": false,
+      "off": "The Agent Team Template opens soon. Nothing is charged until it does.",
+      "days": 0,
+      "app": "/agent-team/download/",
+      "app_name": "Agent Team Template",
+      "next": "Download your template",
+      "what": "The Agent Team Template: a GitHub repository template that runs six AI agents (chief of staff, researcher, writer, marketer, engineer and a checker) on free models, with a live dashboard, a guided setup page, Telegram, Slack, Discord and email notices, and GitHub Issues as the task inbox. Plus one 20-minute setup call with us within 14 days, so your team runs before we hang up. A download, yours to keep, with updates to version 1."
     }
   }
 }

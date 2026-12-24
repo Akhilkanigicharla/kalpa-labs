@@ -3,8 +3,9 @@
 # writes ONE personal email each with the free models, checks it in code and sends Akhil a card in his private Telegram chat.
 # Nothing is ever emailed by this job: the card's "Open in Gmail" button fills an email in his own Gmail and he presses Send.
 # OFF until the repo variable SALES_DESK=on (Akhil's yes). Needs secrets SALES_FROM_NAME + SALES_FROM_EMAIL (real sender) that
-# Akhil adds; SALES_POSTAL (a business or PO box address, never his home) only for US organisations.
-# Contact data stays in the Actions cache (private), never in git; the committed files hold counts and hashes only.
+# Akhil adds, and SALES_KEY (any 24+ random characters); SALES_POSTAL (a business or PO box address, never his home) only for US organisations.
+# Contact data: this repo is public, so its caches and downloads can be read by others. The pipeline and the leads list are
+# therefore stored only encrypted with the secret SALES_KEY (box.sh); git holds counts and keyed hashes only.
 name: sales-desk
 on:
   pull_request:
@@ -13,7 +14,6 @@ on:
     - cron: "30 4 * * *"   # 10:00 IST
   workflow_dispatch:
     inputs:
-      map_country: { description: "Country of the city Kalpa Leads searched on the map (IN for Hyderabad)", default: "IN" }
       tell: { description: "Send the pipeline count even with no new cards", type: boolean, default: true }
 permissions: { contents: read }
 concurrency: { group: sales-desk, cancel-in-progress: false }
@@ -32,22 +32,24 @@ jobs:
     permissions: { contents: write, actions: read }
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/cache/restore@v4
-        with: { path: 00-hq/sales/desk/state.json, key: "sales-desk-state-${{ github.run_id }}", restore-keys: "sales-desk-state-" }
-      - name: Newest Kalpa Leads list (private download, 7 days)
-        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Last pipeline and newest Kalpa Leads list (both encrypted downloads)
+        env: { GH_TOKEN: "${{ github.token }}", SALES_KEY: "${{ secrets.SALES_KEY }}" }
         run: |
+          # the pipeline of the last run that kept one (90 days); desk.py stops if it is missing while the last count was not empty
+          for old in $(gh run list -R "$GITHUB_REPOSITORY" --workflow sales-desk.yml --branch main -L 20 --json databaseId -q '.[].databaseId'); do
+            gh run download "$old" -R "$GITHUB_REPOSITORY" -n sales-desk-pipeline -D box 2>/dev/null && bash 00-hq/sales/desk/box.sh open box/pipeline.box 00-hq/sales/desk/state.json && break
+          done
           id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow kalpa-leads.yml --status success -L 1 --json databaseId -q '.[0].databaseId')
           mkdir -p 00-hq/sales/desk/leads
-          if [ -n "$id" ]; then gh run download "$id" -R "$GITHUB_REPOSITORY" -n kalpa-leads -D 00-hq/sales/desk/leads || echo "no list kept (older than 7 days)"; fi
-          find 00-hq/sales/desk/leads -name "*.csv" | head
+          if [ -n "$id" ]; then gh run download "$id" -R "$GITHUB_REPOSITORY" -n kalpa-leads -D box && bash 00-hq/sales/desk/box.sh open box/leads.box leads.tgz && tar -xzf leads.tgz -C 00-hq/sales/desk/leads || echo "no list kept (older than 7 days)"; fi
+          echo "lists: $(find 00-hq/sales/desk/leads -name '*.csv' | wc -l)"
       - name: Drafts to Akhil's cards
         env:
-          MAP_COUNTRY: ${{ inputs.map_country || 'IN' }}
           TELL: ${{ inputs.tell && '--tell' || '' }}
           CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
           MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          SALES_KEY: ${{ secrets.SALES_KEY }}
           SALES_FROM_NAME: ${{ secrets.SALES_FROM_NAME }}
           SALES_FROM_EMAIL: ${{ secrets.SALES_FROM_EMAIL }}
           SALES_POSTAL: ${{ secrets.SALES_POSTAL }}
@@ -56,15 +58,19 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
-          args=(run --leads '00-hq/sales/desk/leads/*.csv' --map-country "$MAP_COUNTRY")
+          args=(run --leads '00-hq/sales/desk/leads/*.csv')
           [ -n "$TELL" ] && args+=(--tell)
           python3 00-hq/sales/desk/desk.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/cache/save@v4
-        if: always()
-        with: { path: 00-hq/sales/desk/state.json, key: "sales-desk-state-${{ github.run_id }}" }
+      - name: Lock the pipeline
+        if: always() && hashFiles('00-hq/sales/desk/state.json') != ''
+        env: { SALES_KEY: "${{ secrets.SALES_KEY }}" }
+        run: bash 00-hq/sales/desk/box.sh close 00-hq/sales/desk/state.json pipeline.box
+      - uses: actions/upload-artifact@v4
+        if: always() && hashFiles('pipeline.box') != ''
+        with: { name: sales-desk-pipeline, path: pipeline.box, retention-days: 90 }
       - name: Save counts and the opt-out list (no contact data)
         run: |
-          rm -rf 00-hq/sales/desk/leads
+          rm -rf 00-hq/sales/desk/leads box leads.tgz pipeline.box
           git config user.name "kalpa-sales"
           git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
           git add 00-hq/status/sales-desk.json 00-hq/sales/desk/suppress.json

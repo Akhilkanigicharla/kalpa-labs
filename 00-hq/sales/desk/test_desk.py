@@ -32,9 +32,8 @@ check(not R.may_write(us, "", set())[0] and "CAN-SPAM" in R.may_write(us, "", se
 check(R.may_write(us, "PO Box 1, Austin TX", set())[0], "US with a business postal address: ok")
 check(not R.may_write(lead(website="https://acad.com", email="info@acad.com", address=""), "", set())[0], "unknown country: no")
 osm = lead(website="https://sriacademy.com", email="info@sriacademy.com", address="Ameerpet", source="OpenStreetMap node/1 (ODbL)")
-check(not R.may_write(osm, "", set())[0] and R.may_write(osm, "", set(), R.CFG, "IN")[0], "map lead takes the searched city's country")
-check(not R.may_write({**osm, "source": "seed list (b4.txt)"}, "", set(), R.CFG, "IN")[0], "a seed-list .com stays unknown")
-check(not R.may_write({**osm, "website": "https://acad.de", "email": "info@acad.de"}, "", set(), R.CFG, "IN")[0], "EU site never IN")
+check(not R.may_write(osm, "", set())[0] and R.may_write({**osm, "country": "IN"}, "", set())[0], "a .com needs a stated country")
+check(not R.may_write({**osm, "country": "IN", "website": "https://acad.de", "email": "info@acad.de"}, "", set())[0], "EU site never IN")
 check(not R.may_write(lead(), "", {R.ohash("INFO@sriacademy.in")})[0], "opted out (any case): never again")
 
 # offers only for products that passed the production-grade check
@@ -101,7 +100,7 @@ check(D.follow_ups(pipe, NOW + timedelta(days=10), sender) == [] and pipe[rec["i
 D.follow_ups(pipe, NOW + timedelta(days=14), sender)
 check(pipe[rec["id"]]["stage"] == "closed_no_reply", "closed after the last touch with no reply")
 D.apply_taps(pipe, [{"id": rec["id"], "a": "o", "at": (NOW + timedelta(days=15)).isoformat()}], sup, "")
-check(sup == [R.ohash("info@sriacademy.in")], "stop puts the hash on the opt-out list")
+check(set(sup) == R.stop_marks("info@sriacademy.in"), "stop puts the address and the organisation on the opt-out list, as hashes")
 check(D.business_days(datetime(2026, 12, 25, 6, tzinfo=timezone.utc), datetime(2026, 12, 28, 6, tzinfo=timezone.utc)) == 1,
       "weekend days don't count")
 
@@ -123,19 +122,74 @@ with open(os.path.join(d, "b3.csv"), "w", newline="", encoding="utf-8") as fh:
 shutil.copy(os.path.join(D.HERE, "suppress.json"), os.path.join(d, "suppress.json"))
 json.dump({"taps": []}, open(os.path.join(d, "taps.json"), "w"))
 args = SimpleNamespace(leads=os.path.join(d, "*.csv"), state=os.path.join(d, "state.json"), suppress=os.path.join(d, "suppress.json"),
-                       taps=os.path.join(d, "taps.json"), counts=os.path.join(d, "counts.json"), now=NOW.isoformat(), dry_run=False, tell=False,
-                       map_country="IN")
+                       taps=os.path.join(d, "taps.json"), counts=os.path.join(d, "counts.json"), now=NOW.isoformat(), dry_run=False, tell=False)
 sent = []
-env = {"SALES_FROM_NAME": "Akhil", "SALES_FROM_EMAIL": "sales@example.test"}
+env = {"CEO_CHAT_ID": "1", "SALES_FROM_NAME": "Akhil", "SALES_FROM_EMAIL": "sales@example.test", "SALES_KEY": "k" * 32}
 out = D.run(args, env, ask=lambda m: None, send=lambda *a, **k: sent.append(k))
 st = json.load(open(args.state))
-check(out["cards"] == 1 and len(st["leads"]) == 1 and not sent, "one card (the person's address is left out), nothing sent")
+check(out["cards"] == 1 and len(st["leads"]) == 1 and len(sent) == 2, "one card (the person's address is left out) and the count")
 check(json.load(open(args.counts))["counts"] == {"card": 1} and "@" not in open(args.counts).read(), "counts file has no address")
-out = D.run(args, {}, ask=lambda m: None, send=lambda *a, **k: sent.append(k))
+out = D.run(args, {"SALES_KEY": "k" * 32, "CEO_CHAT_ID": "1"}, ask=lambda m: None, send=lambda *a, **k: sent.append(k))
 check(out["cards"] == 0 and "no sender set" in out["why"], "no real sender: no drafts")
-env["CEO_CHAT_ID"] = "1"
-args.state = os.path.join(d, "state2.json")
+sent.clear()
+args.state, args.counts = os.path.join(d, "state2.json"), os.path.join(d, "counts2.json")
 D.run(args, env, ask=lambda m: None, send=lambda method, e, **k: sent.append(k))
 check(len(sent) == 2 and sent[0]["reply_markup"]["inline_keyboard"][0][0]["url"].startswith("https://mail.google.com/"),
       "with the chat id: one card plus the daily count, to Akhil's chat only")
+# A621, 24 Dec 2026: problems found by the review loop. Every check here failed on the version of 23 Dec.
+check(R.region(lead(website="https://prep.com", address="Bloomington, Indiana, USA")) == "US", "Indiana is not India: US rules apply")
+check(R.region(lead(website="https://x.in", country="GB")) == "UK" and R.region(lead(country="de")) == "EU"
+      and R.region(lead(country="Brazil")) == "OTHER", "a country column is never ignored: GB is UK, DE is EU, unknown is OTHER")
+check(not R.may_write(lead(email="hello@sriacademy.in"), "", R.stop_marks("info@sriacademy.in"))[0], "a stop covers the whole organisation")
+check(R.may_write(lead(email="b@gmail.com", basis="optin"), "", R.stop_marks("a@gmail.com"))[0], "a webmail stop covers one person only")
+check(R.region(lead(country="IN", website="https://acad.de")) == "EU" and R.region(lead(address="Austin, USA")) == "US", "signs that disagree: the strictest wins")
+check(not R.may_write({**us, "basis": "optin"}, "", set())[0], "US mail needs the postal address even when they opted in")
+rested = {rec["id"]: {**rec, "stage": "skipped", "domain": "sriacademy.in", "at": (NOW - timedelta(days=91)).isoformat()}}
+check(len(D.pick([lead()], rested, set(), "", NOW)[0]) == 1, "a skipped organisation comes back after 90 days")
+rested[rec["id"]]["at"] = (NOW - timedelta(days=80)).isoformat()
+check(D.pick([lead()], rested, set(), "", NOW)[0] == [], "and not before")
+check("I saw" not in D.draft(lead(ai_summary=""), offer, lambda m: None)[1], "the template claims nothing about their site")
+lost = []
+D.apply_taps({}, [{"id": D.lid("info@sriacademy.in"), "a": "o", "at": NOW.isoformat()}], lost, "")
+check(not R.may_write(lead(), "", set(lost))[0], "a stop counts even when the deal is no longer in the pipeline")
+os.environ["SALES_KEY"] = "k" * 32
+keyed = R.ohash("info@sriacademy.in")
+check(D.lid("info@sriacademy.in") == keyed[:16], "one id everywhere, made with the secret")
+os.environ["SALES_KEY"] = "z" * 32
+check(R.ohash("info@sriacademy.in") != keyed, "without the secret nobody can guess who is on the list")
+del os.environ["SALES_KEY"]
+check(any("link" in p for p in R.lint("x", "Hi team, see https://evil.example/a", [])) and
+      any("link" in p for p in R.lint("x", "Hi team, see www.evil.example now", [])), "a link the model wrote stops the draft")
+old = {"x": {**rec, "stage": "sent", "touches": 1, "sent_at": NOW.isoformat(), "at": NOW.isoformat()}}
+check("last week" not in D.follow_ups(old, NOW + timedelta(days=6), sender)[0]["body"], "the follow-up makes no false claim about when")
+a2 = SimpleNamespace(**{**vars(args), "suppress": os.path.join(d, "fresh.json")})
+json.dump({"hashes": []}, open(a2.suppress, "w"))
+json.dump({**json.load(open(a2.state)), "stops": ["f" * 64]}, open(a2.state, "w"))
+D.run(a2, env, ask=lambda m: None, send=lambda *a, **k: None)
+check("f" * 64 in json.load(open(a2.suppress))["hashes"], "a stop survives a failed push: the pipeline remembers it too")
+for bad_env, bad_state, word in (({}, None, "SALES_KEY"), ({"SALES_KEY": "k" * 32}, "lost", "pipeline is missing"),
+                               ({"SALES_KEY": "k" * 32}, "old", "older than the last count"), ({"SALES_KEY": "n" * 32}, None, "different SALES_KEY")):
+    e = {"SALES_FROM_NAME": "Akhil", "SALES_FROM_EMAIL": "s@example.test", "CEO_CHAT_ID": "1", **bad_env}
+    dd = tempfile.mkdtemp()
+    a2 = SimpleNamespace(**{**vars(args), "state": os.path.join(dd, "s.json"), "counts": os.path.join(dd, "c.json"), "suppress": os.path.join(dd, "p.json")})
+    json.dump({"hashes": [], "key": R.key_mark("k" * 32)}, open(a2.suppress, "w"))
+    json.dump({"at": NOW.isoformat(), "counts": {"sent": 3} if bad_state else {}}, open(a2.counts, "w"))
+    if bad_state == "old":
+        json.dump({"leads": {}, "at": (NOW - timedelta(days=1)).isoformat()}, open(a2.state, "w"))
+    got, before = [], open(a2.suppress).read()
+    out = D.run(a2, e, ask=lambda m: None, send=lambda m, e_, **k: got.append(k["text"]))
+    check(out["cards"] == 0 and word in out["summary"] and len(got) == 1 and open(a2.suppress).read() == before, "stops and says why: " + word)
+check("no CEO_CHAT_ID" in D.run(args, {k: v for k, v in env.items() if k != "CEO_CHAT_ID"}, ask=None)["summary"], "no chat to show cards in: stops, so no address reaches the public log")
+dd = tempfile.mkdtemp()
+with open(os.path.join(dd, "b3.csv"), "w", newline="", encoding="utf-8-sig") as fh:  # exactly how Kalpa Leads writes its lists
+    w = csv.DictWriter(fh, fieldnames=list(lead().keys()))
+    w.writeheader()
+    w.writerow(lead())
+a2 = SimpleNamespace(**{**vars(args), "leads": os.path.join(dd, "*.csv"), "state": os.path.join(dd, "s.json"), "counts": os.path.join(dd, "c.json")})
+check(D.run(a2, env, ask=lambda m: None, send=lambda *a, **k: None)["cards"] == 1, "a real Kalpa Leads list is understood")
+a2 = SimpleNamespace(**{**vars(args), "state": os.path.join(dd, "s2.json"), "counts": os.path.join(dd, "c2.json")})
+def broken(method, e_, **k):
+    raise OSError("telegram down")
+D.run(a2, {**env, "SALES_KEY": "k" * 32}, ask=lambda m: None, send=broken)
+check(json.load(open(a2.state))["leads"] == {}, "a card that never reached Akhil is not in the pipeline; it comes again tomorrow")
 print(f"sales desk: {n} checks passed")

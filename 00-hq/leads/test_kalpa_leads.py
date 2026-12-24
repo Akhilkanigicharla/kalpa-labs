@@ -96,5 +96,9 @@ for nm, site in [("Home Sree Towers", "https://www.drmsanjayortho.com/"), ("Cult
     check(K.score("b1", r, "book online appointment") == 0 and r["status"] == "skip" and r["why"].startswith("skip:"), f"{nm} dropped")
 r = {"name": "AAKAARAA SALON", "website": "https://aakaaraasalon.com/", "phone": "1", "fetched": "yes"}
 check(K.score("b1", r, "") > 0 and not K.not_a_lead(r), "a real salon is kept")
+# 7. country: only a map point that is surely in India counts as India (A621: there is a Hyderabad in Pakistan)
+for want, at in (("IN", {"lat": 17.44, "lon": 78.45}), ("IN", {"center": {"lat": 28.61, "lon": 77.21}}), ("", {"lat": 25.39, "lon": 68.37}),
+                 ("", {"lat": 51.5, "lon": -0.12}), ("GB", {"lat": 51.5, "lon": -0.12, "tags": {"addr:country": "gb"}}), ("", {})):
+    check(K.country_of(at) == want, f"country of {at}: {want or 'not known'}")
 
 print(f"\nAll {ok} Kalpa Leads checks passed")

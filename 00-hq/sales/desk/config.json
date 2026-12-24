@@ -8,7 +8,6 @@
  "max_touches": 2,
  "skip_cooldown_days": 90,
  "max_words": 120,
- "max_links": 1,
  "near_duplicate": 0.5,
  "allowed_numbers": ["2026", "2027"],
  "sender": {

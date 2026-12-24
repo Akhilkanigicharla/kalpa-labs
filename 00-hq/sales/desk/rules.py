@@ -2,15 +2,27 @@
 Region and mailbox rules follow config.json "regions": opt-in and partners anywhere; cold only to a business role mailbox
 on the organisation's own domain in India, or in the US with a business postal address (CAN-SPAM). Never EU/UK cold
 (GDPR, PECR), never webmail or personal addresses cold, never anyone on the opt-out list."""
-import hashlib, json, os, re, urllib.parse
+import hashlib, hmac, json, os, re, urllib.parse
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
 EMAIL = re.compile(r"^[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,}$")
 
 
-def ohash(email):  # full hash for the opt-out list
-    return hashlib.sha256(email.strip().lower().encode()).hexdigest()
+def ohash(text):
+    """The only form in which an address or a domain may reach git. Made with the secret SALES_KEY: a plain hash of info@school.in
+    can be guessed by anybody, and this repo is public. desk.run() refuses to work without the key."""
+    return hmac.new(os.environ.get("SALES_KEY", "").encode(), text.strip().lower().encode(), hashlib.sha256).hexdigest()
+
+
+def key_mark(key):  # tells whether the opt-out list was made with this key, without giving the key away
+    return hmac.new(key.encode(), b"sales desk key check", hashlib.sha256).hexdigest()[:16]
+
+
+def stop_marks(email, cfg=CFG):
+    """What to remember when somebody says stop: the address (also as the short id on the buttons) and, unless it is webmail, the whole organisation's domain."""
+    dom = email.strip().lower().split("@", 1)[1]
+    return {ohash(email), ohash(email)[:16]} | (set() if dom in cfg["webmail"] else {ohash("@" + dom)})
 
 
 def host(url):
@@ -18,24 +30,21 @@ def host(url):
     return h[4:] if h.startswith("www.") else h
 
 
-def region(lead, cfg=CFG, map_country=""):
-    """IN, US, UK, EU or OTHER: a 'country' column first, then the site's domain, then the address. A map lead (Kalpa
-    Leads' OpenStreetMap search) takes the country of the city it was searched in (map_country, e.g. IN for Hyderabad)."""
+def region(lead, cfg=CFG):
+    """IN, US, UK, EU or OTHER from every sign we have: a stated country, the site's domain, the address. When signs disagree
+    the strictest wins (EU, UK, OTHER, US, IN), so a wrong column can never open a door. No sign at all is OTHER: opt-in only."""
     r, tld = cfg["regions"], host(lead.get("website", "")).rsplit(".", 1)[-1]
-    addr = (lead.get("address") or "").lower()
-    if (lead.get("country") or "").upper() in ("IN", "US", "UK", "EU"):
-        return lead["country"].upper()
-    if map_country and (lead.get("source") or "").startswith("OpenStreetMap") and tld not in r["eu_tlds"] + r["uk_tlds"]:
-        return map_country.upper()
-    if tld in r["in_tlds"] or "india" in addr:
-        return "IN"
-    if tld in r["uk_tlds"] or "united kingdom" in addr:
-        return "UK"
-    if tld in r["eu_tlds"]:
+    addr, c = (lead.get("address") or "").lower(), (lead.get("country") or "").strip().lower()
+    c = {"india": "in", "united states": "us", "usa": "us", "united kingdom": "uk", "gb": "uk", "great britain": "uk"}.get(c, c)
+    if tld in r["eu_tlds"] or c in r["eu_tlds"]:
         return "EU"
-    if tld in r["us_tlds"] or re.search(r"\b(usa|united states)\b", addr):
+    if tld in r["uk_tlds"] or c == "uk" or "united kingdom" in addr:
+        return "UK"
+    if c not in ("", "in", "us"):
+        return "OTHER"
+    if tld in r["us_tlds"] or c == "us" or re.search(r"\b(usa|united states)\b", addr):
         return "US"
-    return "OTHER"
+    return "IN" if tld in r["in_tlds"] or c == "in" or re.search(r"\bindia\b", addr) else "OTHER"
 
 
 def mailbox(email, cfg=CFG):
@@ -45,16 +54,18 @@ def mailbox(email, cfg=CFG):
     return "role" if re.split(r"[._+-]", local)[0] in cfg["role_mailboxes"] else "person"
 
 
-def may_write(lead, postal, suppressed, cfg=CFG, map_country=""):
-    """(ok, why). Opt-in and partners anywhere; cold only to a role mailbox on the org's own domain in a cold_ok region."""
+def may_write(lead, postal, suppressed, cfg=CFG):
+    """(ok, why). US mail always needs a postal address. Opt-in and partners anywhere; cold only to a role mailbox on the org's own domain in a cold_ok region."""
     email = (lead.get("email") or "").strip().split(";")[0].strip()
     if not EMAIL.match(email):
         return False, "no usable email"
-    if ohash(email) in suppressed:
+    if stop_marks(email, cfg) & set(suppressed):
         return False, "opted out"
+    reg, kind = region(lead, cfg), mailbox(email, cfg)
+    if reg == "US" and not postal:  # opted in or not
+        return False, "US needs a business postal address (CAN-SPAM); set SALES_POSTAL, never a home address"
     if (lead.get("basis") or "").lower() in ("optin", "partner"):
         return True, lead["basis"].lower()
-    reg, kind = region(lead, cfg, map_country), mailbox(email, cfg)
     if reg not in cfg["regions"]["cold_ok"]:
         return False, f"{reg}: only opted-in people or partners"
     if kind != "role":
@@ -62,8 +73,6 @@ def may_write(lead, postal, suppressed, cfg=CFG, map_country=""):
     site, dom = host(lead.get("website", "")), email.lower().split("@", 1)[1]
     if not site or not (dom == site or site.endswith("." + dom) or dom.endswith("." + site)):
         return False, "address is not on their own website's domain"
-    if reg == "US" and not postal:
-        return False, "US needs a business postal address (CAN-SPAM); set SALES_POSTAL, never a home address"
     return True, "business role mailbox"
 
 
@@ -94,8 +103,8 @@ def lint(subject, body, recent, cfg=CFG):
         p.append("subject pretends to be a reply")
     if [n for n in re.findall(r"\d+", subject + " " + body) if n not in cfg["allowed_numbers"]]:
         p.append("numbers are not allowed (no checked facts behind them)")
-    if len(re.findall(r"https?://", body)) > cfg["max_links"]:
-        p.append("too many links")
+    if re.search(r"https?:|www\.|\b[\w-]+\.(com|in|org|net|io|co|xyz|app|dev)\b", subject + " " + body, re.I):
+        p.append("a link we did not add (it may come from the other site's text)")
     if len(body.split()) > cfg["max_words"]:
         p.append("too long")
     if "!!" in body or [w for w in re.findall(r"\b[A-Z]{4,}\b", subject + " " + body) if w not in cfg["acronyms"]]:

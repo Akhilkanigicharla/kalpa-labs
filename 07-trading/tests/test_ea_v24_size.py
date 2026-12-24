@@ -16,10 +16,14 @@ MIX = (EX / "CMixEngine.mqh").read_text()
 PARITY = json.loads((Path(__file__).parent / "data" / "size_brain_parity.json").read_text())
 
 
+def _bodies():
+    return re.findall(r'"([^"]*)"', MODEL.split("SZ_TREES[SZ_NTREES] = {", 1)[1].split("};", 1)[0])
+
+
 def _score(x):
     saved = V23.MODEL
     try:
-        V23.MODEL = MODEL
+        V23.MODEL = "\n".join(f'   "{b}",' for b in _bodies())
         return V23._score(x)
     finally:
         V23.MODEL = saved
@@ -27,7 +31,7 @@ def _score(x):
 
 def test_tree_count_matches_define():
     n = int(re.search(r"#define SZ_NTREES (\d+)", MODEL).group(1))
-    assert len(re.findall(r'^\s*"([^"]*)",?\s*$', MODEL, re.M)) == n == 300
+    assert len(_bodies()) == n == 300
 
 
 def test_ea_scores_match_the_tested_model():

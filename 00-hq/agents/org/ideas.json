@@ -1799,6 +1799,38 @@
    "rice": 0.0,
    "id": "IDEA0112",
    "at": "2026-12-24T14:02:04Z"
+  },
+  {
+   "title": "Browser Extension Reliability & Quality Overhaul",
+   "kind": "reliability",
+   "why": "The browser extensions category is the only one with significant activity (16 tasks) but has the lowest rating (3.0 stars) and a low success rate (6/16 good). Fixing the quality issues in this high-traffic area will directly improve user retention and professional perception.",
+   "by": "product-gate",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0113",
+   "at": "2026-12-24T14:29:41Z"
+  },
+  {
+   "title": "Launch BotBhai Chatbot API",
+   "kind": "api",
+   "why": "BotBhai chatbots have a 100% success rate (1/1 good) and a solid 3.5-star rating, indicating a stable core product. Packaging this as a sellable API leverages the existing reliable codebase to create a new revenue stream without starting from scratch.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0114",
+   "at": "2026-12-24T14:29:41Z"
   }
  ]
 }

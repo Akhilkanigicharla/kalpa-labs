@@ -164,11 +164,13 @@ def report(job):
 
 def rank(days):
     import datetime
+    from concurrent.futures import ThreadPoolExecutor
     since = (datetime.datetime.now(datetime.timezone.utc) - datetime.timedelta(days=days)).isoformat()
     api = lambda p: json.loads(subprocess.run(["gh", "api", "repos/{owner}/{repo}/" + p], cwd=ROOT, capture_output=True, text=True, check=True).stdout)
     prs = [p for p in api("pulls?state=closed&sort=updated&direction=desc&per_page=100") if (p["merged_at"] or "") > since]
-    got = [(risk([f["filename"] for f in api(f"pulls/{p['number']}/files?per_page=100")]), p["number"], p["title"]) for p in prs]
-    return sorted(got, reverse=True)
+    with ThreadPoolExecutor(8) as pool:
+        files = pool.map(lambda p: [f["filename"] for f in api(f"pulls/{p['number']}/files?per_page=100")], prs)
+        return sorted(((risk(f), p["number"], p["title"]) for f, p in zip(files, prs)), reverse=True)
 
 
 def main(argv=None):

@@ -13,6 +13,7 @@ def check(name, cond):
 
 BAD_CLEAN = [  # (label, known-bad line from a real or typical draft, clean line that must pass)
     ("thinking tags", "<think>the post needs a hook</think>", "Think about your next booking."),
+    ("thinking tags", "<thought>Slide 1 is the hook</thought>", "A thoughtful plan for revision."),
     ("talks as an AI", "As an AI, I cannot promise results.", "Our AI replies in Telugu and English."),
     ("talks about the prompt", "Wait, the prompt says the product card is data.", "The salon owner asks for a price list."),
     ("thinking out loud", "Wait, looking at the Rules section again.", "Wait times drop when bookings are online."),

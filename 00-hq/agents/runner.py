@@ -471,8 +471,8 @@ def call(models, messages, env, post):
             if choice.get("finish_reason") == "length":  # ran out of room mid-answer: never accept half a draft
                 print(f"  model {model} cut off (finish_reason=length), trying the next model", file=sys.stderr)
                 continue
-            text = re.sub(r"<think>[\s\S]*?</think>", "", text)
-            if "<think>" in text:  # opened thinking that never closed: the answer is missing
+            text = re.sub(r"<(think|thought)>[\s\S]*?</\1>", "", text)  # gemma wraps thinking in <thought> (24 Dec 2026)
+            if "<think>" in text or "<thought>" in text:  # opened thinking that never closed: the answer is missing
                 print(f"  model {model} returned unclosed <think>, trying the next model", file=sys.stderr)
                 continue
             text = text.strip()

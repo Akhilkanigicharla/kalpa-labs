@@ -19,7 +19,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 
 # (label, pattern) for leaked working. Matched per line, case-insensitive. Each was tried on a known-bad and a clean draft.
 LEAKS = [
-    ("thinking tags", r"</?think>|</?reasoning>"),
+    ("thinking tags", r"</?think>|</?thought>|</?reasoning>"),
     ("talks as an AI", r"\bas an ai\b|\bas a (?:large )?language model\b|\bi(?:'m| am) an ai\b"),
     ("talks about the prompt", r"\bthe (?:prompt|task|brief) (?:asked|asks|wants|requested|says|said)\b|\bper (?:the|your) instructions\b|\bthe user (?:asked|requested) (?:me|for)\b"),
     ("thinking out loud", r"^\s*(?:okay|ok|alright|hmm+|wait)[,.!]\s+(?:so|let|i|the|now|first|looking|actually|no)\b|^\s*let me (?:think|check|start|draft|write|re-?read|look)\b|^\s*first,? i (?:need|will|'ll) "),

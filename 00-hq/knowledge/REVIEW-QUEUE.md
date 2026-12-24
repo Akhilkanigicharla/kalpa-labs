@@ -6,7 +6,7 @@
 | # | Draft | World | Agent | Score | Flags | Age |
 |---|---|---|---|---|---|---|
 | 1 | [R-b3-tip-20261224](R-b3-tip-20261224.md) Daily study tip post for exam-kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 0 d |
-| 2 | [R-b3-faq-20261223](R-b3-faq-20261223.md) Weekly: 5 buyer FAQs for the exam kits with answers from our docs | b3 | Kavi | 5/5/5/5 |  | 1 d |
+| 2 | [R-b3-faq-20261223](R-b3-faq-20261223.md) Weekly: 5 buyer FAQs for the exam kits with answers from our docs | b3 | Kavi | 5/5/5/5 |  | 2 d |
 | 3 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 3 d |
 | 4 | [CEO-b1-20261221-1](CEO-b1-20261221-1.md) Outreach drafts for BotBhai (first‑10‑customers plan) | b1 | Doot | 4/5/4/4 |  | 3 d |
 | 5 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 48 d |

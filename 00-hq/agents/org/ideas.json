@@ -2071,6 +2071,38 @@
    "rice": 0.0,
    "id": "IDEA0129",
    "at": "2026-12-24T21:46:02Z"
+  },
+  {
+   "title": "Browser Extension Reliability Fix",
+   "kind": "reliability",
+   "why": "Browser extensions have the highest task volume (16) but the lowest success rate (6/16) and the lowest rating (3.0 stars), indicating a significant reliability issue.",
+   "by": "product-gate",
+   "reach": 0.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0130",
+   "at": "2026-12-24T22:17:49Z"
+  },
+  {
+   "title": "Pricing Strategy Audit",
+   "kind": "process",
+   "why": "The pricing analyst task resulted in 0 good outcomes and a 3.0 star rating, suggesting the current pricing model or process is ineffective.",
+   "by": "product-gate",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0131",
+   "at": "2026-12-24T22:17:49Z"
   }
  ]
 }

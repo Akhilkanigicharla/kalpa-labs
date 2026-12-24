@@ -2268,7 +2268,7 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-24T18:21:05Z",
+  "updated": "2026-12-24T18:51:06Z",
   "kind": "indic",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
@@ -2286,5 +2286,23 @@
    "**Weekly: 3 customer-visible improvements for 01-botbhai**\n\n**1. Local Language Toggles**\n* **Change:** Add explicit labels for Hindi, Telugu, and Hinglish in the chat header.\n* **Where:** Chat interface header.\n* **Test:** 390px mobile view using `?lang=hi` (UNVERIFIED).\n\n**2. Warmer Empty States**\n* **Change:** Replace \"No messages yet\" with \"Your inbox is quiet. The bot is handling everything. 🙌\" for smoother booking creation confidence.\n* **Where:** Inbox screen.\n* **Test:** 390px view with zero messages.\n\n**3. Detail Shimmers**\n* **Change:** Add skeleton loaders to the booking details view—no more layout jumps.\n* **Where:** Booking details view (UNVERIFIED).\n* **Test:** 390px view with network throttling.\n* *Note:* \"New Booking\" button existence is UNVERIFIED. `test_taps.py` case `fab_new_booking` is UNVERIFIED.\n\n**Language Support Labels:**\n* English: Switch Language\n* Telugu: భాష మార్చండి\n* Hindi: भाषा बदलें\n* Tenglish: Language marchandi\n* Hinglish: Language badlo\n\nSmall changes—big impact.",
    "gemma-4-26b-a4b-it"
   ]
+ },
+ {
+  "id": "R-b1-post-20261225",
+  "world": "b1",
+  "priority": "P2",
+  "owner": "Kavi",
+  "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+  "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/README.md",
+   "01-botbhai/docs/OFFER.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator",
+  "updated": "2026-12-24T18:53:32Z",
+  "last_error": "no model answered"
  }
 ]

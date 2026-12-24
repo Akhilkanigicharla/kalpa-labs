@@ -615,7 +615,7 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-24T21:57:05Z",
+  "updated": "2026-12-24T22:44:42Z",
   "kind": "review",
   "model": "gemini-3.6-flash",
   "vmodel": "facts_check",
@@ -663,7 +663,7 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "seo-photo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-24T21:57:50Z",
+  "updated": "2026-12-24T22:45:27Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [

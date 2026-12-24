@@ -20,6 +20,7 @@ from statistics import median
 from urllib.parse import urlsplit
 
 import post
+import verdict
 
 # On everywhere. Only the older unit tests switch it off (DEALS_RULE=off in their CI step); test_quality_gate.py tests it on.
 ENFORCE = os.environ.get("DEALS_RULE", "on") != "off"
@@ -129,3 +130,22 @@ def repeat(d: dict, state: dict, now: datetime) -> bool:
         if same_title or same_offer or (page and _page(p.get("page") or p.get("url")) == page):
             return True
     return False
+
+
+def verdict_lines(d: dict, today: date) -> list[str]:
+    """The verdict block of a product post: verdict.py's own lines, plus the second store's price and the end date,
+    so the shopper sees why the price is good and until when (the rule's points 4 and 5)."""
+    if not ENFORCE:
+        return verdict.lines(d, today)
+    cmp = d.get("compare") or {}
+    try:
+        out = verdict.lines(d, today)
+    except post.GateError:
+        if not cmp:
+            raise
+        out = [verdict.HEAD]
+    if cmp:
+        out.append(f"{cmp['store']}లో అదే వస్తువు ₹{_price(cmp['price']):,} / Same item at {cmp['store']}: ₹{_price(cmp['price']):,}")
+    end = date.fromisoformat(str(d["valid_until"]))
+    out.append(f"డీల్ చివరి తేదీ / Deal ends: {end:%d %b %Y} (స్టోర్ ప్రకారం / as per the store)")
+    return out

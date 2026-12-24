@@ -42,6 +42,11 @@ class RuleOn(unittest.TestCase):
         self.assertEqual(len(self.sent), 1)
         self.assertTrue(self.sent[0].startswith(post.DISCLOSURE))
         self.assertIn("1,499", self.sent[0].replace("₹", ""))
+        self.assertIn("Deal ends: 31 Dec 2026", self.sent[0])
+
+    def test_the_second_store_price_is_shown_in_the_post(self):
+        d = good(history=[], compare={"store": "Flipkart", "price": 1699, "as_of": "2026-12-26 08:50"})
+        self.assertIn("Same item at Flipkart: ₹1,699", channel.build(d, self.now))
 
     def test_a_second_store_price_also_proves_it(self):
         d = good(history=[], compare={"store": "Flipkart", "price": 1699, "as_of": "2026-12-26 08:50"})

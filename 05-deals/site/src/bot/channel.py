@@ -249,7 +249,7 @@ def build(d: dict, now: datetime) -> str:
                      price_as_of=post.parse_ist(d["price_as_of"]) if kind == "product" and d.get("price_as_of") else None)
     message = post.compose(deal)
     if kind == "product":
-        fee_block = verdict.lines(d, now.date())
+        fee_block = quality_gate.verdict_lines(d, now.date())  # + second store's price and the end date
     if affiliate.is_amazon(link):  # Amazon Associates: tagged link + the exact s.10 statement next to it
         fee_block = [*fee_block, affiliate.AMAZON_DISCLOSURE]
     if fee_block:

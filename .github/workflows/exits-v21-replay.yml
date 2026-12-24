@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-v21-guards]
-    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", "07-trading/research/exit_brain.py", "07-trading/research/entry_brain.py", "07-trading/research/exit_brain_export.py", "07-trading/research/topup_v23.py", ".github/workflows/exits-v21-replay.yml"]
+    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", "07-trading/research/exit_brain.py", "07-trading/research/entry_brain.py", "07-trading/research/exit_brain_export.py", "07-trading/research/topup_v23.py", "07-trading/research/trail_brain.py", ".github/workflows/exits-v21-replay.yml"]
 permissions:
   contents: read
 jobs:
@@ -20,7 +20,7 @@ jobs:
       - run: python3 07-trading/research/demo_mfe.py
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     defaults:
       run:
         working-directory: 07-trading
@@ -53,6 +53,9 @@ jobs:
       - name: Top-up to 5 trades a day (A576, Akhil)
         continue-on-error: true
         run: python3 research/topup_v23.py /tmp/oanda_m1.parquet
+      - name: Trailing-stop brain (A577, 28 candidates x 4 ML families, walk-forward)
+        continue-on-error: true
+        run: python3 research/trail_brain.py /tmp/oanda_m1.parquet
       - run: python3 research/exits_v23.py /tmp/oanda_m1.parquet
       - name: Exit brain (ML picks Akhil's rule or v2.2 per trade, walk-forward)
         run: python3 research/exit_brain.py /tmp/oanda_m1.parquet

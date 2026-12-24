@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-250 drafts wait for review: advisory 20, b1 11, b2 2, b3 3, b4 7, b5 2, b6 2, b8 2, hq 3, legal 14, marketing 184.
+253 drafts wait for review: advisory 21, b1 11, b2 2, b3 3, b4 7, b5 2, b6 3, b8 2, hq 4, legal 14, marketing 184.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -17,6 +17,6 @@
 | 10 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 18 d |
 | 11 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 19 d |
 | 12 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 19 d |
-| 13 | [R-b5-post-20261224](R-b5-post-20261224.md) Telugu Deals: one channel post template for today's calculator | b5 | Deals | 5/4/4/5 |  | 0 d |
-| 14 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 27 d |
-| 15 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 50 d |
+| 13 | [R-b6-insight-20261225](R-b6-insight-20261225.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 0 d |
+| 14 | [R-b5-post-20261224](R-b5-post-20261224.md) Telugu Deals: one channel post template for today's calculator | b5 | Deals | 5/4/4/5 |  | 0 d |
+| 15 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 27 d |

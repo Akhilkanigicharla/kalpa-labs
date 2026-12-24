@@ -1,5 +1,5 @@
 {
- "at": "2026-12-24T18:57:01Z",
+ "at": "2026-12-24T19:25:23Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -454,7 +454,7 @@
    "role": "content-copywriter",
    "dept": "content",
    "stars": 3.5,
-   "n": 1,
+   "n": 2,
    "rejected": 1
   },
   {
@@ -566,7 +566,7 @@
    "role": "mkt-social-linkedin",
    "dept": "marketing",
    "stars": 3.5,
-   "n": 10,
+   "n": 11,
    "rejected": 5
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-24T18:57:01Z",
+ "updated": "2026-12-24T19:25:23Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -951,7 +951,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.16,
+   "score": 3.17,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1023,7 +1023,7 @@
    "tasks": 49,
    "good": 21,
    "stars": 3.0,
-   "score": 2.89,
+   "score": 2.9,
    "rank_score": 0.3002,
    "provisional": false,
    "action": "keep",
@@ -1047,7 +1047,7 @@
    "tasks": 14,
    "good": 2,
    "stars": 3.0,
-   "score": 3.16,
+   "score": 3.17,
    "rank_score": 0.0401,
    "provisional": false,
    "action": "keep",
@@ -1488,11 +1488,11 @@
   "content-copywriter": {
    "name": "Copywriter",
    "dept": "content",
-   "tasks": 1,
-   "good": 0,
+   "tasks": 2,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.35,
-   "rank_score": 0.0,
+   "score": 3.49,
+   "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1527,7 +1527,7 @@
    "tasks": 16,
    "good": 16,
    "stars": 4.5,
-   "score": 4.34,
+   "score": 4.35,
    "rank_score": 0.8064,
    "provisional": false,
    "action": "keep",
@@ -1656,11 +1656,11 @@
   "mkt-social-linkedin": {
    "name": "LinkedIn manager",
    "dept": "marketing",
-   "tasks": 10,
-   "good": 5,
+   "tasks": 11,
+   "good": 6,
    "stars": 3.5,
-   "score": 3.33,
-   "rank_score": 0.2366,
+   "score": 3.41,
+   "rank_score": 0.2801,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1779,7 +1779,7 @@
    "tasks": 20,
    "good": 11,
    "stars": 3.5,
-   "score": 3.56,
+   "score": 3.57,
    "rank_score": 0.3421,
    "provisional": false,
    "action": "keep",
@@ -1863,7 +1863,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.16,
+   "score": 3.17,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1995,7 +1995,7 @@
    "tasks": 3,
    "good": 0,
    "stars": 3.0,
-   "score": 3.04,
+   "score": 3.05,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2129,7 +2129,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.595,
+ "company_mean": 0.596,
  "dept_mean": {
   "exec": 0.468,
   "product": 0.386,
@@ -2138,8 +2138,8 @@
   "quality": 0.444,
   "security": 0.333,
   "design": 0.896,
-  "content": 0.662,
-  "marketing": 0.584,
+  "content": 0.664,
+  "marketing": 0.586,
   "sales": 0.664,
   "customer": 0.281,
   "finance": 0.5,

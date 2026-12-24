@@ -182,7 +182,7 @@ def fine(base, sub=True):
 def short_terms():
     """One line under a price card (round 7: the full terms in every card made the kit page 1.3 screens per card);
     the labelled lines of fine() sit once further down the page, under #terms."""
-    return ('<p class="note">By email within 24 hours · the full price, no extra charges · a link fails? We fix it or refund you. '
+    return ('<p class="note">By email within 24 hours · the full price, no extra charges · A link fails? We fix it or refund you. '
             '<a class="nw" href="#terms">Buying terms</a></p>')
 
 

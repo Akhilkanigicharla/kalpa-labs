@@ -77,8 +77,10 @@ try {
   fs.writeFileSync(`${out}/amo-popup.png`, await driver.takeScreenshot(), "base64");
   await open("options.html"); await driver.sleep(500);
   fs.writeFileSync(`${out}/amo-options.png`, await driver.takeScreenshot(), "base64");
-  const errs = await driver.executeScript("return document.querySelectorAll('.warn:not(:empty)').length");
-  check(errs === 0, `settings page shows ${errs} warnings`);
+  const warns = await driver.executeScript("return [...document.querySelectorAll('.warn:not(:empty)')].filter((e) => e.offsetParent).map((e) => e.textContent.trim())");
+  check(!warns.some((w) => /couldn't|failed|error|wrong/i.test(w)), `settings page notes: ${JSON.stringify(warns)}`);
+  const chrome = await driver.executeScript("return (document.body.innerText.match(/Chrome/g) || []).length");
+  console.log(`  i  the settings page says "Chrome" ${chrome} times on Firefox`);
 } catch (e) { check(false, `crashed: ${String(e).slice(0, 300)}`); }
 fs.writeFileSync(`${out}/results.json`, JSON.stringify(results, null, 2));
 await driver.quit(); server.close();

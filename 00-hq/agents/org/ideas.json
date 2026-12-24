@@ -1191,6 +1191,38 @@
    "rice": 0.0,
    "id": "IDEA0074",
    "at": "2026-12-24T00:33:34Z"
+  },
+  {
+   "title": "Automated QA & Release Pipeline for Browser Extensions",
+   "kind": "process",
+   "why": "Browser extensions have the highest task volume (15) and the lowest star rating (3.0) among product lines, indicating reliability issues that likely cause lost sales. An automated testing and staged release pipeline will catch bugs early, improve stability, and raise the rating toward the 3.5‑star baseline of other products.",
+   "by": "product-gate",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0075",
+   "at": "2026-12-24T00:56:28Z"
+  },
+  {
+   "title": "Dynamic Pricing API for Exam Kits & Apps",
+   "kind": "api",
+   "why": "Pricing analyst activity is low (1 task, 0 good) and the current star rating (3.0) suggests sub‑optimal pricing strategy. A sellable API that provides real‑time price recommendations based on demand, region, and competition can professionalize pricing, increase conversion, and open a new revenue stream.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0076",
+   "at": "2026-12-24T00:56:28Z"
   }
  ]
 }

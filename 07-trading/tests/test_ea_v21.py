@@ -43,3 +43,38 @@ def test_profit_lock_defaults_off_and_only_tightens():
     assert re.search(r"input double\s+inp_MixLockAtR\s*=\s*0\.0;", pl)
     assert "want < sl + step) || (s < 0 && want > sl - step))) return;" in pl
     assert "CProfitLock::Manage(m_trade, tk, Magic(i), m_s[i].name)" in MIX and '#include "CProfitLock.mqh"' in GATE
+
+
+def test_v22b_akhil_rule_preset():
+    v22, b = _keys("Demo_v22_lock_10K.set"), _keys("Demo_v22b_akhil_10K.set")
+    changed = {k: b[k] for k in b if v22.get(k) != b[k]}
+    assert changed == {"inp_MixLockAtR": "0.5", "inp_MixLockR": "0.05", "inp_MixStep2AtR": "1.5", "inp_MixStep2R": "0.5",
+                       "inp_MixStep3AtR": "2.5", "inp_MixStep3R": "1.5", "inp_MixKeepFromR": "4.0", "inp_MixKeepShare": "0.6"}
+
+
+def _lock(side, open_px, stop, px, best, lock_at=0.5, lock_r=0.05, steps=((1.5, 0.5), (2.5, 1.5)), keep=(4.0, 0.6), spread=0.15):
+    """Python mirror of CProfitLock for buys (+1) and sells (-1): the stop it would ask for, or None."""
+    r = abs(open_px - stop); gain = side * (px - open_px) / r
+    if gain < lock_at: return None
+    want = open_px + side * max(lock_r * r, 2 * spread + 0.10)
+    peak = side * (best - open_px) / r; lk = -1e9
+    for at, to in steps:
+        if peak >= at: lk = max(lk, to)
+    if peak >= keep[0]: lk = max(lk, keep[1] * peak)
+    if lk > -1e9: want = max(want, open_px + lk * r) if side > 0 else min(want, open_px - lk * r)
+    return round(want, 2)
+
+
+def test_rule_on_buys_and_sells():
+    assert _lock(1, 3634.57, 3607.25, 3640.00, 3640.00) is None                 # +0.2R: stop stays
+    assert _lock(1, 3634.57, 3607.25, 3648.30, 3648.30) == 3635.94              # +0.5R: entry + 0.05R ($1.37 > costs $0.40)
+    assert _lock(-1, 3611.23, 3615.47, 3609.10, 3609.10) == 3610.83             # sell +0.5R: entry - costs $0.40 (0.05R is only $0.21)
+    assert _lock(1, 3634.57, 3607.25, 3675.60, 3675.60) == 3648.23              # +1.5R: +0.5R as v2.2
+    assert _lock(-1, 3627.28, 3638.80, 3598.48, 3598.48) == 3610.0              # sell +2.5R: +1.5R
+    assert _lock(1, 3634.57, 3607.25, 3750.00, 3750.00) == round(3634.57 + 0.6 * (3750.00 - 3634.57), 2)
+
+
+def test_lock_floor_uses_spread_and_only_tightens():
+    pl = (EA / "EA_XAUUSD" / "Execution" / "CProfitLock.mqh").read_text()
+    assert "MathMax(inp_MixLockR * r_px, 2.0 * spr + 0.10)" in pl
+    assert "want < sl + step) || (s < 0 && want > sl - step))) return;" in pl

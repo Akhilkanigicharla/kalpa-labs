@@ -8,6 +8,8 @@
 //| only ever moves toward profit. R = the trade's own risk, read    |
 //| from its order comment ("name|risk_usd"). 0 = off (v2.1).        |
 //| Replay: research/validation/exits-v21-2026-12-24.md.             |
+//| A570 (24 Dec): Akhil's rule preset: +0.5R -> breakeven + costs, |
+//| +1.5R -> +0.5R, +2.5R -> +1.5R, then 60% of best profit from 4R.|
 //+------------------------------------------------------------------+
 #ifndef KALPA_PROFITLOCK_MQH
 #define KALPA_PROFITLOCK_MQH
@@ -71,7 +73,8 @@ public:
       if(px <= 0.0) return;
       double gain_r = s * (px - open) / r_px;
       if(gain_r < inp_MixLockAtR) return;
-      double want = open + s * inp_MixLockR * r_px;
+      double spr = SymbolInfoInteger(EA_SYMBOL, SYMBOL_SPREAD) * _Point;
+      double want = open + s * MathMax(inp_MixLockR * r_px, 2.0 * spr + 0.10);   // A570: never below entry + spread x2 + $0.10 (costs)
       if(inp_MixTrailR > 0.0) want = (s > 0) ? MathMax(want, px - inp_MixTrailR * r_px) : MathMin(want, px + inp_MixTrailR * r_px);
       double lk = Best(ticket, s, open, px, r_px, gain_r);
       if(lk != 0.0) want = (s > 0) ? MathMax(want, lk) : MathMin(want, lk);

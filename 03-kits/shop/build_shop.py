@@ -249,7 +249,7 @@ def catalog(ds, base):
     n = len(items)
     items["bundle"] = {"name": f"Kalpa exam kits bundle (all {n} kits)", "paise": p["bundle"] * 100, "page": f"{pre}/#buy",
                        "te": False, "first": {"url": f"{pre}/notes/", "label": "Start today: read the free memory notes"}}
-    return {"_note": "Written by 03-kits/shop/build_shop.py from shop.json prices (approved 11 Nov 2026). Do not edit by hand.", "items": items}
+    return {"_note": "Written by 03-kits/shop/build_shop.py from shop.json prices (approved 11 Nov 2026). Do not edit by hand.", "public_sales": bool(CFG.get("checkout")), "items": items}
 
 
 _NOTES = []
@@ -280,7 +280,7 @@ def pay(kind, label, kit=None, base=None):
     # Audit 17 Dec 2026 (UX 5): this used to send buyers to a Telegram channel that also said "opens soon" (a dead end).
     hear = ("Join the Telegram channel below to hear first." if CFG["telegram_url"] else
             f'Write to <a href="mailto:{SUPPORT}?subject=Tell%20me%20when%20kits%20open">{SUPPORT}</a> and we tell you the day it opens.')
-    return f'<p class="soon">Payment page opens soon. {hear}</p>'
+    return f'<p class="soon">Payment page opens soon. {hear}</p>' + (f'<a class="more" href="{_pre(base or CFG["base"])}/app/">Start now with the free study tracker: no sign-up{CHEV}</a>' if kind == "kit" and kit and kit != TAX_ID else "")
 
 
 def pay_more(*a, **k):

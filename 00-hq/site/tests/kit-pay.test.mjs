@@ -37,7 +37,7 @@ test("keys: only well-formed Razorpay key ids count; mode is read from the id", 
   assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w" }), null, "live stays closed until KIT_SALES=on");
   for (const v of ["", "off", "yes", "true", "1"]) assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w", KIT_SALES: v }), null, v);
   assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", KIT_SALES: "on" }), null, "on alone is not enough without the webhook");
-  assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w", KIT_SALES: " On " }).mode, "live");
+  assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w", KIT_SALES: " On " }, true).mode, "live"); assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_live_A1", RAZORPAY_KEY_SECRET: "s", RAZORPAY_WEBHOOK_SECRET: "w", KIT_SALES: "on" }, false), null, "a shop closed to the public sells nothing live, whatever KIT_SALES says");
   assert.equal(keys({ RAZORPAY_KEY_ID: "rzp_test_A1", RAZORPAY_KEY_SECRET: "s", KIT_SALES: "off" }).mode, "test", "test keys ignore the switch");
 });
 

@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-tips-b8-2026w52-pack-r2-retry · Legal check of M-tips-b8-2026w52-pack-r2-retry (marketing): Marketing pack for legal revie
+_2026-12-24T00:25:04Z · `00-hq/knowledge/L-M-tips-b8-2026w52-pack-r2-retry.md`_
+- 1. P0 · L1 · "No street address (owner's rule) and no phone." · Rule: Legal name, address, email, phone in footer · Fix: Include the full street address and phone number.
+- 2. P0 · L2 · "grievance officer (name, designation, email; 48 h / 1 month)" · Rule: Officer name and contact · Fix: Replace placeholders with the actual name and email of the grievance officer.
+- Lawyer read: NEEDS LAWYER - Missing identity and grievance officer details are statutory requirements.
+
 ### R-legal-claims-botbhai-20261224 · Claims and dark-patterns check: BotBhai add-on pages (Thursday)
 _2026-12-23T22:26:03Z · `00-hq/knowledge/R-legal-claims-botbhai-20261224.md`_
 - 1. **P0 · L1** · `"Questions or help: <a href="mailto:hustlerlobo29@gmail.com"hustlerlobo29@gmail.com. We use your number only to reply to your request"` · **Rule:** Legal name, address, email & phone must appear in the site footer. · **Fix:** Add the company’s legal name, registered address and a c
@@ -166,9 +172,3 @@ _2026-12-17T20:43:51Z · `00-hq/knowledge/L-R-b2-store-copy-20261212.md`_
 ### R-legal-pages-terms-20261217 · Terms, refund and delivery pages vs company facts (Thursday)
 _2026-12-17T18:42:15Z · `00-hq/knowledge/R-legal-pages-terms-20261217.md`_
 - 1. P0 · L24 · MISSING: Terms, Refund and Delivery pages · Rule: 6 pages live and consistent for Razorpay · Fix: Build and link drafts for Terms, Refund and Shipping matching COMPANY FACTS before switching on payments.
-
-### L-R-b1-post-20261213 · Legal check of R-b1-post-20261213 (b1): One social post draft for BotBhai (gyms, salons or
-_2026-12-17T16:50:45Z · `00-hq/knowledge/L-R-b1-post-20261213.md`_
-- 1. P0 · L1 · MISSING: legal name, address, email, phone in foot · Rule: Display legal name, address, email, and phone in the footer · Fix: Add Kalpa Labs' legal name, registered address, contact email, and phone.
-- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Display grievance officer name, email, and phone · Fix: Include grievance officer details in the footer or contact section.
-- 3. P0 · L29 · "BotBhai handles bookings on WhatsApp, Website, and Telegram." · Rule: Ensure messaging complies with opt-in and consent rules; note that the WhatsApp Business API is unverified/parked as per COMPANY FACTS. · Fix: Clarify that WhatsApp messaging is subject to opt-in rules and the numbe

@@ -21,8 +21,13 @@ jobs:
       - name: Tools
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
-          pip install -q --index-url https://download.pytorch.org/whl/cpu torch
+          pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchaudio
           pip install -q pillow soundfile "git+https://github.com/huggingface/parler-tts.git"
+          # parler-tts may pull a GPU build of torchaudio; put the CPU builds of the same versions back
+          V=$(python3 -c "import importlib.metadata as m; print(m.version('torch').split('+')[0])")
+          A=$(python3 -c "import importlib.metadata as m; print(m.version('torchaudio').split('+')[0])")
+          pip install -q --force-reinstall --no-deps --index-url https://download.pytorch.org/whl/cpu "torch==$V" "torchaudio==$A"
+          python3 -c "import torch, torchaudio; print(torch.__version__, torchaudio.__version__)"
       - name: Stock clips (Mixkit Free License) and their review sheets
         run: |
           mkdir -p out/sheets

@@ -54,9 +54,11 @@ def load_job(job_id: str, path: pathlib.Path = HERE / "jobs.json", off: pathlib.
     if not re.fullmatch(r"[0-9a-f]{64}", ff.get("sha256", "")) or not re.fullmatch(r"v\d+\.\d+\.\d+", ff.get("version", "")):
         raise Refused("jobs.json must pin Freefall's version and SHA-256")
     # HAND_MODEL / HAND_WIDTH: trial knobs only, to compare models on the runner. Still on-machine models only.
-    model = os.environ.get("HAND_MODEL") or cfg.get("model", "")
-    if not re.fullmatch(r"ollama:[a-z0-9.\-]+(:[a-z0-9.\-]+)?", model):
-        raise Refused("only a model on this machine (ollama:) is allowed: no key, nothing hosted")
+    model = cfg.get("model", "")
+    for m in (model, os.environ.get("HAND_MODEL") or model):
+        if not re.fullmatch(r"ollama:[a-z0-9.\-]+(:[a-z0-9.\-]+)?", m):
+            raise Refused("only a model on this machine (ollama:) is allowed: no key, nothing hosted")
+        model = m
     width = int(os.environ.get("HAND_WIDTH") or 1280)
     if not 640 <= width <= 1280:
         raise Refused("HAND_WIDTH must be 640 to 1280")

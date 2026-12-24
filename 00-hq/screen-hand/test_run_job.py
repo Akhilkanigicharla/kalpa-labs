@@ -1,5 +1,5 @@
 # Run: python3 00-hq/screen-hand/test_run_job.py  (offline; the limits of the screen hand draft)
-import json, pathlib, sys, tempfile
+import json, os, pathlib, sys, tempfile
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import run_job as R
 
@@ -48,6 +48,11 @@ assert "host names" in refused(cfg(job={"hosts": []}))
 assert "max_seconds" in refused(cfg(job={"max_seconds": 99999}))
 assert "fixed text" in refused(cfg(job={"text": ""}))
 assert "no key" in refused(cfg(model="openrouter:some/model"))
+os.environ["HAND_MODEL"] = "openrouter:some/model"  # the trial knob cannot bring in a hosted model either
+assert "no key" in refused(cfg())
+os.environ["HAND_MODEL"] = "ollama:gemma3:4b"
+assert "no key" in refused(cfg(model="openrouter:some/model"))
+os.environ.pop("HAND_MODEL")
 assert "pin" in refused(cfg(freefall={"version": "latest", "sha256": "x"}))
 
 # the browser can reach only the job's hosts, from an empty profile, with no extensions or sync

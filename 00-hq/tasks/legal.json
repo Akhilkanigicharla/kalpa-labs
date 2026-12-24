@@ -1773,7 +1773,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "R-b3-tip-20261223",
   "updated": "2026-12-24T22:43:54Z",
@@ -1787,7 +1787,10 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/L-R-b3-tip-20261223.md"
+  "output": "00-hq/knowledge/L-R-b3-tip-20261223.md",
+  "reviewed": "2026-12-24T22:52:04Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-legal-claims-lifeboat-20261225",

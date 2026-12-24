@@ -2103,6 +2103,38 @@
    "rice": 0.0,
    "id": "IDEA0131",
    "at": "2026-12-24T22:17:49Z"
+  },
+  {
+   "title": "Launch a 'BotBhai API' for Enterprise Chatbot Integration",
+   "kind": "api",
+   "why": "The 'Product manager, APIs' role has 0 tasks and 0 good results, indicating a complete gap in API productization. However, 'Product manager, BotBhai chatbots' has 2 tasks and 1 good result, showing existing capability. Packaging the chatbot logic as a sellable API addresses the empty API pipeline and leverages the only active chatbot success to create a new revenue stream.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0132",
+   "at": "2026-12-24T22:52:06Z"
+  },
+  {
+   "title": "Standardize Browser Extension Quality Control Process",
+   "kind": "reliability",
+   "why": "The 'Product manager, browser extensions' role has the highest volume (16 tasks) but the lowest rating (3.0 stars) and only 6 'good' results (37.5% success rate). This indicates a reliability issue in the most active product line. Implementing a strict QA gate or fixing the underlying codebase for extensions will improve professional reputation and reduce support costs.",
+   "by": "product-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0133",
+   "at": "2026-12-24T22:52:06Z"
   }
  ]
 }

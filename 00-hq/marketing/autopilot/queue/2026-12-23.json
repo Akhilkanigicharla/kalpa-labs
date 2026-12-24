@@ -43,7 +43,7 @@
    "text": "GATE CS · Programming in C: 3 memory tricks from the syllabus\n\n1. Programming in C\n   Trace code with a table of variables. a[i] is *(a + i). sizeof(array) is the whole array, but an array passed to a function is a pointer there. Arguments are passed by value, so pass a pointer to change the caller's variable. i++ gives the old value and ++i the new one. Changing one variable twice with no sequence point between, as in i = i++, is undefined.\n\n2. Recursion\n   Every recursive function needs a base case and a step towards it. Draw the recursion tree: count the calls for time and the depth for stack space. Tail recursion (call is the last action) can become a loop. Naive Fibonacci makes an exponential number of calls; memoised, each value is computed once, so O(n) time (about 2n calls; count them for the code given). Towers of Hanoi: 2^n − 1 moves.\n\n3. Arrays, stacks, queues\n   Row-major 2-D array: address of a[i][j] = base + (i × columns + j) × element size, with indexes from 0. Stack: last in, first out; used for function calls, bracket matching and postfix evaluation. Queue: first in, first out. A circular queue in an array of size n that keeps one slot empty is full when (rear + 1) mod n = front. A queue can be built from two stacks.\n\nSave this post for revision. #GATE #GATECSE",
    "image": null,
    "problems": [],
-   "status": "waiting",
+   "status": "expired",
    "tries": 1,
    "results": {},
    "card": 193,

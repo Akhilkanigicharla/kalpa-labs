@@ -20,8 +20,10 @@ KIND = "task"
 CHECK_RX = re.compile(r"^(?:python3|node --test|node) ([\w./-]+\.(?:py|mjs|js))$")  # one test file, no shell
 ROUNDS = 5          # model answers per try (first draft + repairs with the failing output)
 # OpenRouter's free list on 24 Dec 2026 (trial/pick_model.py): GLM 5.3 and Nemotron 3.5 Super answer there, Nemotron 3 Ultra (first in
-# the agents' route) answered 404 all day. These two go first for building; the rest of the agents' route follows.
+# the agents' route) answered 404 all day. These go first for building, then Z.ai's own free GLM-4.7-Flash
+# (large daily allowance, skipped until ZAI_API_KEY is set), then the rest of the agents' route.
 FIRST = ("z-ai/glm-5.3:free", "nvidia/nemotron-3.5-super-vl:free")
+ZAI = ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4/chat/completions", "glm-4.7-flash")
 THINK_ROOM = "32000"  # a reasoning model spent a whole 8,000-token answer on thinking and never reached the code
 LOCAL_CHARS = 18000  # the model on the runner has a 16,384-token window: prompt, last draft and answer must fit
 
@@ -242,7 +244,7 @@ def code(item, pol, env, dry_run=False, root=ROOT, call=None, route=None):
     ran out before the task had its rounds; the last draft waits in a temp file, so the model on the runner repairs it."""
     import autoship as A, runner
     call = call or (lambda entry, msg: runner.call([entry], msg, {"KL_MAX_TOKENS": THINK_ROOM, **env}, runner.http_post))
-    route = route or [(runner.OR, runner.OR_URL, m) for m in FIRST] + runner.ROUTES["code"]
+    route = route or [(runner.OR, runner.OR_URL, m) for m in FIRST] + [ZAI] + runner.ROUTES["code"]
     item["tries"] = item.get("tries", 0) + 1
     problems, model, rounds, quiet = ["no model answered"], None, 0, False
     if dry_run:

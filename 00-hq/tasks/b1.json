@@ -2179,18 +2179,18 @@
   "playbook": "marketing-content-creator",
   "title": "Social post draft for BotBhai (rotating vertical)",
   "details": "Write a single social‑media post (≈80 words) that promotes BotBhai for one of the three verticals (gym, salon, real‑estate). The post should highlight a specific use‑case, include the price tier, a relevant emoji, and a short CTA (“DM us for a free demo”). Verify that the post mentions the vertical explicitly and uses the brand voice from the docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): claim problems: whatsapp api claim: \"whatsapp business api\" is not backed by the repo files (cut it or mark it UNVERIFIED); leaked working (our prompt's labels): \"Vigil\": a reader can't use this; cut it; leaked working (talks about the prompt): \"the prompt asks\": a reader can't use this; cut it",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "01-botbhai/docs/ADDONS.md",
    "01-botbhai/docs/OFFER.md"
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-24T00:51:04Z",
+  "updated": "2026-12-24T01:22:36Z",
   "kind": "copy",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "qwen/qwen3.8-27b",
-  "tries": 2,
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "facts_check",
+  "tries": 3,
   "scores": {
    "accuracy": 2,
    "usefulness": 3,
@@ -2199,9 +2199,10 @@
   },
   "output": "00-hq/knowledge/CEO-b1-20261223-3.md",
   "editor_fix": 1,
-  "vigil_notes": "FIX:\n- Remove \"Watch attendance drop-off disappear and revenue climb\" (invented results not in repo).\n- Change \"DM us for a free demo\" to \"Join the free 14-day pilot\" (no demo service defined in repo).\n- Clarify \"via simple WhatsApp chats\" as \"via your own WhatsApp number\" (BotBhai does not use a central WhatsApp API/number).\n- Add \"opens soon\" or \"early list\" context since payment is not live yet (per COMPANY FACTS).",
-  "draft_prev": "🏋️‍♂️ Gym owners, meet BotBhai – your 24/7 virtual front‑desk. It sends automated class reminders, tracks attendance, and nudges members with personalized upsell offers, all via simple WhatsApp chats. Start with the Lite plan: ₹1,999 one‑time setup plus ₹999 per month, no hidden fees. Free 14‑day pilot lets you see the flow in action. DM us for a free demo and keep your slots full without lifting a finger. Watch attendance drop‑off disappear and revenue climb as members stay engaged.",
-  "best_rank": 10
+  "vigil_notes": "FIX:\n- leaked working (talks about the prompt): \"The prompt says\": a reader can't use this; cut it",
+  "lint_last": [
+   "leaked working (talks about the prompt): \"The prompt says\": a reader can't use this; cut it"
+  ]
  },
  {
   "id": "R-b1-post-20261224",
@@ -2218,9 +2219,9 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-24T00:53:36Z",
+  "updated": "2026-12-24T01:24:23Z",
   "judge_misses": 0,
-  "last_error": "vigil unavailable"
+  "last_error": "no model answered"
  },
  {
   "id": "R-b1-goldfish-20261224",

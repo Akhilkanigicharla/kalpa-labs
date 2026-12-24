@@ -22,8 +22,9 @@ export class Prices {
     const key = `${provider}|${model}`;
     if (this.cache.has(key)) return this.cache.get(key);
     const p = prov(provider), c = canon(model), b = base(model);
-    const tries = [`${p}|${c}`, `${p}|${b}`, c, b];
-    if (/-\d{3,4}$/.test(b)) tries.push(b.replace(/-\d{3,4}$/, ""));   // Azure "gpt-4o-0806" style snapshots
+    const names = [c, b];
+    if (/-\d{3,4}$/.test(b)) names.push(b.replace(/-\d{3,4}$/, ""));   // Azure "gpt-4o-0806" style snapshots
+    const tries = [...names.map((n) => `${p}|${n}`), ...names];
     let hit = null;
     for (const k of tries) if (k && this.m[k]) { hit = [this.m[k], k]; break; }
     this.cache.set(key, hit);

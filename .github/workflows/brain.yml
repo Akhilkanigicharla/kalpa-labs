@@ -30,7 +30,7 @@ jobs:
       - name: Offline tests
         run: |
           python3 00-hq/brain/test_brain.py && python3 00-hq/brain/test_llm_errors.py
-          python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py
+          python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py && python3 00-hq/brain/test_company.py
           (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
           bash -n 00-hq/brain/install.sh && bash -n 00-hq/brain/local_model.sh
           python3 00-hq/tools/test_no_claude_runtime.py

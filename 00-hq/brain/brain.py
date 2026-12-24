@@ -38,7 +38,7 @@ import csv, io, json, os, re, sys, threading, time
 from datetime import timedelta
 
 from knowledge import Knowledge
-from models import Models
+from company import Company; from models import Models  # noqa: E702
 from talk import Talk
 from serve import serve
 from util import (IST, SECRETISH, UA, URLISH, clean_line, first_json, http, iso, now_utc, parse_ts,  # noqa: F401
@@ -53,7 +53,7 @@ MONEY_WORDS = re.compile(r"\b(switch|orders?|price|checkout|sale|sales|pay|payme
                          r"store|revenue|refund promise|live)\b", re.I)
 # Commands the brain answers in the shared Kalpa bot; /status /pause /resume /ship* stay with the marketing autopilot.
 SAVE_LOCK = threading.Lock()
-BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/council", "/run", "/kb", "/brainpause", "/brainresume", "/help", "/start"}
+BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/council", "/task", "/run", "/kb", "/brainpause", "/brainresume", "/help", "/start"}
 
 
 class PolicyError(Exception):
@@ -129,7 +129,8 @@ class Policy:
         self.reads = [re.compile(p) for p in (
             rf"^/repos/{r}/actions/runs(\?.*)?$", rf"^/repos/{r}/actions/runs/\d+(/jobs)?(\?.*)?$",
             rf"^/repos/{r}/actions/workflows/[\w.-]+/runs(\?.*)?$", rf"^/repos/{r}/pulls(\?.*)?$", rf"^/repos/{r}/pulls/\d+$",
-            rf"^/repos/{r}/commits/[0-9a-f]{{40}}/(check-runs|status)(\?.*)?$", rf"^/repos/{r}/contents/[\w./-]+(\?ref=[\w./-]+)?$")]
+            rf"^/repos/{r}/commits/[0-9a-f]{{40}}/(check-runs|status)(\?.*)?$", rf"^/repos/{r}/contents(/[\w./-]+)?(\?ref=[\w./-]+)?$",
+            rf"^/repos/{r}/actions/jobs/\d+/logs$")]
         self.writes = {
             "rerun": ("POST", re.compile(rf"^/repos/{r}/actions/runs/(\d+)/rerun-failed-jobs$")),
             "cancel": ("POST", re.compile(rf"^/repos/{r}/actions/runs/(\d+)/cancel$")),
@@ -158,7 +159,7 @@ class Policy:
         if kind in ("rerun", "cancel") and workflow not in self.cfg["heal"]["rerun_allow"]:
             raise PolicyError(f"{workflow} is not on the re-run list")
         if kind == "dispatch":
-            if workflow in self.cfg["dispatch_allow"]:
+            if workflow in self.cfg["dispatch_allow"] or workflow in self.cfg.get("hands", {}):  # hands: never on the plan menu
                 pass
             elif workflow in self.cfg["gated_dispatch"]:
                 self._approved(approval, "dispatch", workflow)
@@ -167,8 +168,8 @@ class Policy:
             if (body or {}).get("ref") != self.cfg["branch"]:
                 raise PolicyError("dispatch only on the main branch")
             allowed = self.cfg.get("dispatch_inputs", {}).get(workflow, {})
-            for k, v in ((body or {}).get("inputs") or {}).items():
-                if str(v) not in allowed.get(k, []):
+            for k, v in ((body or {}).get("inputs") or {}).items():  # a list of exact values, or one regex for free text
+                if not (str(v) in allowed.get(k, []) if isinstance(allowed.get(k, []), list) else re.fullmatch(allowed[k], str(v))):
                     raise PolicyError(f"{workflow}: input {k}={v} is not allowed")
         if kind == "merge":
             pr = int(rx.match(path).group(1))
@@ -283,7 +284,7 @@ def wf_name(run):
 
 
 # ---------------------------------------------------------------- the brain
-class Brain(Talk):
+class Brain(Talk, Company):
     def __init__(self, cfg, env, state, gh, models, tg_call=http, dry=False):
         self.cfg, self.env, self.st, self.gh, self.models, self.tg_call, self.dry = cfg, env, state, gh, models, tg_call, dry
         self.owner = str(cfg.get("owner_id") or "")
@@ -880,8 +881,8 @@ class Brain(Talk):
             self.say(self.agents_text())
         elif cmd == "/plan":
             self.plan(force=True)
-        elif cmd in ("/ask", "/council") and rest:
-            self.answer(rest, council=cmd == "/council")
+        elif cmd in ("/ask", "/council", "/task") and rest:
+            self.add_task(rest) if cmd == "/task" else self.answer(rest, council=cmd == "/council")
         elif cmd == "/kb":
             self.say(self.kb_text())
         elif cmd == "/run" and rest:
@@ -896,7 +897,7 @@ class Brain(Talk):
                 self.say(f"{clean_line(w, 60)} is not one I may start. Allowed: " + ", ".join(list(self.cfg["dispatch_allow"]) + list(self.cfg["gated_dispatch"])))
         else:
             self.say("I'm Kalpa's brain, in this same bot. Just type a question, or: /brain day note · /queue what waits for you · "
-                     "/agents scores of every agent · /plan today's money blockers · /council <question> three free models debate a hard one · /run <job> · /kb what I know · /brainpause · /brainresume. "
+                     "/agents scores of every agent · /plan today's money blockers · /council <question> three free models debate a hard one · /task <job> add work · /run <job> · /kb what I know · /brainpause · /brainresume. "
                      "(/status, /pause, /resume and /ship… stay with the marketing autopilot.) I never pay, post, sign or deploy without your Yes.")
 
     def queue_text(self):
@@ -970,7 +971,7 @@ class Brain(Talk):
     def tick(self, force=False):
         did = {}
         for job, fn in (("kb", self.kb_refresh), ("heal", self.heal), ("watch", self.watch), ("agents", self.agent_check),
-                        ("plan", self.plan), ("report", self.report), ("notion", self.notion_sync)):
+                        ("plan", self.plan), ("report", self.report), ("notion", self.notion_sync), ("company", self.company)):
             if force or self.due(job):
                 try:
                     did[job] = fn()

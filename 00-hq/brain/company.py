@@ -112,6 +112,26 @@ class Company:
                 claude.append(title)
         return fin, stuck, akhil, claude
 
+    def builder_night(self):
+        """The free builder's night (the 08:15 night report, joined here): merged, tried and why, next. None if unreadable."""
+        since = (now_utc().astimezone(IST) - timedelta(days=1)).replace(hour=21, minute=0, second=0, microsecond=0)
+        try:
+            items = json.loads(self.gh.file("00-hq/autoship/queue.json")).get("items", [])
+        except Exception:
+            return None
+        def inside(k, i):
+            return bool(i.get(k)) and parse_ts(i[k]) >= since
+        merged = [i for i in items if i.get("status") == "merged" and inside("merged_at", i)]
+        tried = [i for i in items if i.get("status") in ("ready", "failed", "rejected") and inside("last_try", i)]
+        nxt = sorted((i for i in items if i.get("status") == "ready"), key=lambda i: i.get("priority", "P2"))[:3]
+        out = [f"Builder merged: {i['title'][:70]}" for i in merged[:6]]
+        out += [f"Builder tried, not finished: {i['title'][:60]} ({str(i.get('why_status') or 'no reason saved')[:60]})" for i in tried[:4]]
+        if not merged and not tried:
+            out.append("The free builder finished nothing overnight" + ("; its list has work waiting" if nxt else "; its list was empty"))
+        if nxt:
+            out.append("Builder next: " + "; ".join(i["title"][:50] for i in nxt))
+        return out
+
     def merged_overnight(self):
         since = (now_utc().astimezone(IST) - timedelta(days=1)).replace(hour=21, minute=0, second=0, microsecond=0)
         try:
@@ -122,7 +142,7 @@ class Company:
 
     # ---------- 2. marketing
     def marketing_week(self):
-        day, count, why, posted = now_utc().astimezone(IST).date(), {}, {}, []
+        day, count, why, posted, expired = now_utc().astimezone(IST).date(), {}, {}, [], []
         for i in range(7):
             d = (day - timedelta(days=i)).isoformat()
             try:
@@ -132,6 +152,8 @@ class Company:
             for it in items:
                 s = it.get("status", "?")
                 count[s] = count.get(s, 0) + 1
+                if s == "expired" and i <= 1 and it.get("topic"):
+                    expired.append(f"{it['topic'][:50]} ({d[5:]}, card {'sent' if it.get('card') else 'never sent'})")
                 if s == "dropped" and it.get("problems"):
                     p = str(it["problems"][0]).split(":", 1)[0][:40]
                     why[p] = why.get(p, 0) + 1
@@ -144,6 +166,8 @@ class Company:
         if not posted:
             lines.append("Nothing was posted on the Kalpa channel this week" + (
                 f": {count.get('expired', 0)} drafts expired waiting for your tap" if count.get("expired") else ""))
+        if expired:
+            lines.append("Expired since yesterday, no tap on the card: " + "; ".join(expired[:4]))
         lines.append(self.marketing_scorecard() or "Visits and leads: no data (scorecard not read)")
         return lines
 
@@ -186,6 +210,8 @@ class Company:
         parts = ["🧠 Company this morning"]
         parts.append("Finished overnight:\n" + "\n".join(f"- {x}" for x in (fin + (merged or [])))
                      if fin or merged else "Finished overnight: nothing landed" + ("" if merged is not None else " (GitHub not readable)"))
+        night = self.builder_night()
+        parts.append("Free builder:\n" + "\n".join(f"- {x}" for x in (night or ["no data (queue not readable)"])))
         if stuck:
             parts.append("Stuck:\n" + "\n".join(f"- {x}" for x in stuck))
         parts.append("Marketing:\n" + "\n".join(f"- {x}" for x in self.marketing_week()))

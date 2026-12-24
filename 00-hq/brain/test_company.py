@@ -33,6 +33,9 @@ def table(team_status=None, merged=True):
           ("GET", r"/contents/00-hq/status/money-loop\.json", (200, json.dumps({"streams": [{"id": "ps", "gates": ["deploy it"]}]}))),
           ("GET", r"/contents/00-hq/marketing/autopilot/queue/", (200, json.dumps(QUEUE))),
           ("GET", r"/workflows/scorecard\.yml/runs", (200, {"workflow_runs": []})),
+          ("GET", r"/contents/00-hq/autoship/queue\.json", (200, json.dumps({"items": [
+              {"status": "failed", "title": "Add a FAQ test", "last_try": "2099-01-01T00:00:00Z", "why_status": "tests failed"},
+              {"status": "ready", "title": "Next small job", "priority": "P1"}]}))),
           ("POST", r"/dispatches$", (204, {}))]
     return t
 
@@ -54,6 +57,8 @@ class CompanyTests(unittest.TestCase):
         self.assertIn("Real payments, last 30 days: 0 (refunds 1)", text)
         self.assertIn("Sent back by the checks: hook", text)
         self.assertIn("GST form: sign it", text)  # what needs Akhil
+        self.assertIn("Builder tried, not finished: Add a FAQ test (tests failed)", text)  # the night report, joined
+        self.assertIn("Builder next: Next small job", text)
         self.assertEqual(out["finished"], 1)
         self.assertTrue(any("handed kit-faq" in a["what"] for a in b.st.d["activity"]))
 

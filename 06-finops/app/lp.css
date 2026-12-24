@@ -151,7 +151,7 @@ thead th{font-size:.8rem;color:var(--muted);font-weight:600}
 tbody th{font-weight:500;max-width:220px}
 .nm{overflow-wrap:anywhere}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.sort{background:none;border:0;padding:0 4px;min-height:44px;font:inherit;font-weight:600;color:inherit;cursor:pointer}
+.sort{background:none;border:0;padding:0 4px;min-height:44px;min-width:44px;text-align:left;font:inherit;font-weight:600;color:inherit;cursor:pointer}
 [aria-sort] .sort::after{content:" ↓"}[aria-sort=ascending] .sort::after{content:" ↑"}
 .share{display:flex;align-items:center;gap:8px;min-width:90px}
 .share i{display:block;height:8px;border-radius:4px;background:var(--accent);max-width:60px}

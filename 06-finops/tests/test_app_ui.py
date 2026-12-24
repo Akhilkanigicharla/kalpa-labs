@@ -17,6 +17,9 @@ FIX = ROOT / "06-finops/tests/fixtures/usage"
 SECRET = "SECRET PROMPT TEXT"   # in litellm_spendlogs.csv: must never leave the page
 
 pw = pytest.importorskip("playwright.sync_api")
+# Waits use expect() and locators, never page.wait_for_function: its polling evaluates a string with eval, which the strict
+# /ledger-peaks/ CSP (script-src 'self', no 'unsafe-eval') rightly refuses, so those waits failed with EvalError in CI.
+expect = pw.expect
 
 
 def _dist():
@@ -72,14 +75,29 @@ def open_page(browser, base, scheme="light", api=None, storage=None):
     if storage:
         ctx.add_init_script(f"for (const [k, v] of Object.entries({json.dumps(storage)})) localStorage.setItem(k, v);")
     page = ctx.new_page()
-    page.errors, page.sent = [], []
-    page.on("console", lambda m: m.type == "error" and page.errors.append(m.text))
+    page.errors, page.sent, page.failed_on_purpose = [], [], set()
+    # Chromium logs every 4xx/5xx response as a console error ("Failed to load resource"). The API answers below that are
+    # errors on purpose (prices down, pack locked, unknown payment ID) are remembered by URL and left out of no_problems;
+    # any other failed resource, script error or CSP violation still fails the test.
+    page.on("console", lambda m: m.type == "error" and not (m.text.startswith("Failed to load resource") and (m.location or {}).get("url") in page.failed_on_purpose)
+            and page.errors.append(m.text))
     page.on("pageerror", lambda e: page.errors.append(str(e)))
     page.on("request", lambda r: page.sent.append((r.method, r.url, r.post_data or "")))
     api = api or {}
-    page.route("**/ledger-peaks/api/prices", lambda r: r.fulfill(**api.get("prices", {"status": 503, "body": '{"error":"down"}', "content_type": "application/json"})))
-    page.route("**/ledger-peaks/api/pack", lambda r: r.fulfill(**api.get("pack", {"status": 403, "body": '{"ok":false}', "content_type": "application/json"})))
-    page.route("**/apps/api/restore", lambda r: r.fulfill(**api.get("restore", {"status": 404, "body": '{"error":"We could not find that payment ID."}', "content_type": "application/json"})))
+
+    def answer(name, default):
+        def handle(route):
+            spec = api.get(name, default)
+            if spec["status"] >= 400:
+                page.failed_on_purpose.add(route.request.url)
+            route.fulfill(**spec)
+        return handle
+
+    page.route("**/ledger-peaks/api/prices", answer("prices", {"status": 503, "body": '{"error":"down"}', "content_type": "application/json"}))
+    page.route("**/ledger-peaks/api/pack", answer("pack", {"status": 403, "body": '{"ok":false}', "content_type": "application/json"}))
+    page.route("**/apps/api/restore", answer("restore", {"status": 404, "body": '{"error":"We could not find that payment ID."}', "content_type": "application/json"}))
+    # region.js (shared site script) asks the company site's /api/region function; the static test server has no functions
+    page.route("**/api/region", answer("region", {"status": 200, "body": '{"region":"intl","country":"GB","hold":false}', "content_type": "application/json"}))
     page.goto(f"{base}/ledger-peaks/")
     page.wait_for_selector("#asof .dot")
     if scheme == "dark":
@@ -130,7 +148,7 @@ def test_every_export_format_at_once(browser, base):
     page = open_page(browser, base)
     files = sorted(p for p in FIX.iterdir() if p.name != "prices_test.json")
     page.set_input_files("#files", [str(p) for p in files])
-    page.wait_for_function(f"document.querySelectorAll('#file-list .file.done').length === {len(files)}", timeout=20000)
+    expect(page.locator("#file-list .file.done")).to_have_count(len(files), timeout=20000)
     labels = page.inner_text("#file-list")
     for label in ("OpenAI usage", "Anthropic Console CSV", "Azure OpenAI", "Bedrock", "Vertex", "OpenRouter", "LiteLLM", "Langfuse", "Generic"):
         assert label in labels, label
@@ -148,7 +166,7 @@ def test_bad_files_say_what_to_do(browser, base, tmp_path):
     (tmp_path / "junk.json").write_text("{not json")
     page = open_page(browser, base)
     page.set_input_files("#files", [str(tmp_path / n) for n in ("empty.csv", "doc.pdf", "junk.json")])
-    page.wait_for_function("document.querySelectorAll('#file-list .file.error').length === 3")
+    expect(page.locator("#file-list .file.error")).to_have_count(3)
     t = page.inner_text("#file-list")
     assert "empty" in t and "CSV, JSON or JSON Lines" in t and "Could not read" in t
     assert page.is_hidden("#dash")
@@ -159,7 +177,7 @@ def test_bad_files_say_what_to_do(browser, base, tmp_path):
 def test_remove_has_undo_and_clear_all(browser, base):
     page = open_page(browser, base)
     page.set_input_files("#files", [str(FIX / "openai_usage.json"), str(FIX / "generic.csv")])
-    page.wait_for_function("document.querySelectorAll('#file-list .file.done').length === 2")
+    expect(page.locator("#file-list .file.done")).to_have_count(2)
     page.click("#file-list .file >> nth=0 >> button")
     assert page.locator("#file-list .file").count() == 1
     page.click("#toast button")
@@ -178,9 +196,9 @@ def test_settings_autosave_and_filters(browser, base):
     page.wait_for_selector("#dash:not([hidden]) .kpi")
     all_total = page.inner_text(".kpi >> nth=0")
     page.select_option("#f-prov", "openai")
-    page.wait_for_function(f"!document.querySelector('.kpi').innerText.includes({json.dumps(all_total.split(chr(10))[1])})")
+    expect(page.locator(".kpi").first).not_to_contain_text(all_total.split("\n")[1])
     page.select_option("#f-cur", "INR")
-    page.wait_for_function("document.querySelector('.kpi').innerText.includes('₹')")
+    expect(page.locator(".kpi").first).to_contain_text("₹")
     assert page.evaluate("JSON.parse(localStorage.getItem('lp-settings')).currency") == "INR"
     page.reload()
     page.wait_for_selector("#asof .dot")
@@ -194,7 +212,7 @@ def test_live_prices_replace_the_dated_copy(browser, base):
     t = json.loads((DIST / "ledger-peaks/data/prices.json").read_text())
     t["as_of"] = "2099-01-01T00:00:00.000Z"
     page = open_page(browser, base, api={"prices": {"status": 200, "body": json.dumps(t), "content_type": "application/json"}})
-    page.wait_for_function("document.querySelector('#asof').innerText.startsWith('Live')")
+    expect(page.locator("#asof")).to_have_text(re.compile(r"^\s*Live"))
     assert page.locator("#asof .dot.ok").count() == 1
     page.context.close()
 
@@ -210,7 +228,7 @@ def test_pack_locked_then_open_with_a_valid_unlock(browser, base):
     page.locator("[data-sample]").first.click()
     page.wait_for_selector("#dash:not([hidden]) .kpi")
     page.fill(".pack-form input >> nth=0", "Acme AI")
-    page.wait_for_function("document.querySelector('#pack-doc').innerText.includes('Acme AI')")
+    expect(page.locator("#pack-doc")).to_contain_text("Acme AI")
     doc = page.inner_text("#pack-doc")
     assert "models across" in doc and "not a certification" in doc and "{{" not in doc
     assert not re.search(r"\bcompliant\b|\bcertified\b", doc, re.I)

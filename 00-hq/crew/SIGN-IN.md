@@ -17,4 +17,15 @@ Read REVIEWER.md. For every file in the folder "in" that has no answer with the 
 
 7. If it finishes without sending the answer, press **Commit**, then **Push**, in the review panel. Tell Claude the weekly figure again. That shows how many reviews a free week holds.
 
+## The desktop app instead (Akhil installed it on 24 December; no GitHub link needed)
+
+1. **Continue with Google**, read **Terms & Data Use** (his choice), untick any box about helping improve Antigravity. Settings (Ctrl + comma) >
+   Account: **Enable Telemetry** off. Settings > Agent > Usage: note the weekly figure.
+2. Claude's session on the laptop clones `kalpa-reviews` to `C:\kalpa\kalpa-reviews` and pulls before each review.
+3. New project > **Add Folder** > that folder only, never all of `C:\kalpa`. Choose **Local**, not **New worktree**, or the answer lands elsewhere.
+4. Paste the line above, ending in "Change nothing else. Don't run commands, commit or push." Allow only the save into `out`.
+5. Claude's session checks that only `out/` changed, commits and pushes it.
+
+Read on Google's getting-started and settings pages, 24 December 2026. The improve-Antigravity box comes from one Windows guide of October.
+
 To stop using it: GitHub > Settings > Applications > Installed GitHub Apps > Antigravity for GitHub > Uninstall.

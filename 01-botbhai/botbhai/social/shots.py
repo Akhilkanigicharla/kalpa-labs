@@ -34,19 +34,22 @@ def scan_time(y: float, height: float, start: float, seconds: float) -> float:
     return start + seconds * min(max(y / height, 0), 1)
 
 
-def focus(targets: list[dict], scale: float, view_h: float, start: float, seconds: float, gap: float = .55) -> str:
-    """Four corner brackets and a label for each target, in the order the scan line meets them."""
-    out, last = [], -1.0
+def focus(targets: list[dict], scale: float, view_h: float, start: float, seconds: float, gap: float = .9) -> tuple[str, str]:
+    """(brackets, captions): four corners snap onto each target in the order the scan line meets them, and one caption at
+    a time says what it is. The captions go under the screen, so they never hide the product (seen in the first render)."""
+    out, says, times, last = [], [], [], -1.0
     for t in sorted(targets, key=lambda t: t["y"] + t["h"]):
         x, y, w, h = (t[k] * scale for k in ("x", "y", "w", "h"))
         at = max(scan_time(y + h, view_h, start, seconds), last + gap)
         last = at
-        below = y + h + 84 <= view_h
+        times.append((at, t["label"]))
         out.append(
             f'<div class="focus" style="left:{x:.0f}px;top:{y:.0f}px;width:{w:.0f}px;height:{h:.0f}px;--at:{at:.2f}s">'
-            '<i></i><i></i><i></i><i></i>'
-            f'<b class="{"under" if below else "over"}">{html.escape(t["label"])}</b></div>')
-    return "\n      ".join(out)
+            '<i></i><i></i><i></i><i></i></div>')
+    for i, (at, label) in enumerate(times):
+        leave = f",gone .2s linear {times[i + 1][0] - .2:.2f}s forwards" if i + 1 < len(times) else ""
+        says.append(f'<div class="say" style="animation:rise .4s {EASE} {at:.2f}s both{leave}">{html.escape(label)}</div>')
+    return "\n      ".join(out), "\n    ".join(says)
 
 
 def stack(lines: list[str], start: float, gap: float = .5) -> str:
@@ -71,9 +74,9 @@ CSS = f"""
 .focus i:nth-child(3){{left:-14px;bottom:-14px;border-width:0 0 8px 8px;--dx:-76px;--dy:76px}}
 .focus i:nth-child(4){{right:-14px;bottom:-14px;border-width:0 8px 8px 0;--dx:76px;--dy:76px}}
 @keyframes snap{{from{{transform:translate(var(--dx),var(--dy));opacity:0}}40%{{opacity:1}}to{{transform:none;opacity:1}}}}
-.focus b{{position:absolute;left:0;background:var(--accent);color:var(--accent-fg);font-size:46px;line-height:1;padding:16px 24px 12px;border-radius:12px;white-space:nowrap;animation:tag .4s {EASE} calc(var(--at) + .17s) both}}
-.focus .under{{top:calc(100% + 26px)}}.focus .over{{bottom:calc(100% + 26px)}}
-@keyframes tag{{from{{clip-path:inset(0 100% 0 0);transform:translateY(8px)}}to{{clip-path:inset(0 0 0 0);transform:none}}}}
+.say{{position:absolute;left:60px;right:60px;bottom:110px;text-align:center;font-size:78px;line-height:1.1}}
+@keyframes rise{{from{{transform:translateY(40px);opacity:0}}to{{transform:none;opacity:1}}}}
+@keyframes gone{{to{{opacity:0}}}}
 @keyframes land{{from{{transform:translateY(900px) rotate(var(--tilt)) scale(1.06);opacity:0}}30%{{opacity:1}}to{{transform:none;opacity:1}}}}
 @keyframes press{{50%{{translate:0 8px}}}}
 """

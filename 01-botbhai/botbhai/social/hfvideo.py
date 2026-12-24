@@ -33,7 +33,7 @@ HF_VERSION = "0.8.169"  # pinned, docs/toolkit/cloud-sessions.md
 W, H = 1080, 1920
 SECONDS = {"offer": 12, "explainer": 12, "product": 15}
 # Where check() looks: inside scene 1 (twice, for motion), scene 2, and the still end of the last scene.
-PEEK = {12: (1.0, 3.0, 6.5, 10.5), 15: (.5, 2.6, 8.7, 14.4)}
+PEEK = {12: (1.0, 3.0, 6.5, 10.5), 15: (.2, 2.6, 8.7, 14.4)}
 FONT_FILES = ("anton-latin-400-normal.woff", "baloo-2-latin-800-normal.woff", "noto-sans-telugu-telugu-700-normal.woff")
 LANGS = {"en", "te", "tg", "hg"}  # our fonts cover Latin + Telugu; Hindi script needs a Devanagari font first
 # Latin, Latin-1 punctuation, general punctuation, Telugu block

@@ -14,7 +14,8 @@ from . import shots
 
 REPO = pathlib.Path(__file__).resolve().parents[3]
 LIMITS = {"product": (True, 40), "hook": (True, 60), "key": (False, 20), "cta": (True, 34), "url": (True, 44)}
-MIN_W, SHOT_W, SHOT_MAX_H = 760, 900, 1560
+MIN_W, SHOT_W, SHOT_MAX_H = 760, 900, 1460
+TOP, CAPTION = 110, 240  # room above the screen, and under it for the caption
 SCAN_AT, SCAN_S = 4.5, 3.4
 # Kalpa's own site or a store listing. Never the code repository (Akhil, 22 Dec 2026).
 URL_OK = re.compile(r"^(kalpalabs\.dpdns\.org|chromewebstore\.google\.com|t\.me)(/[A-Za-z0-9/_\-]*)?$")
@@ -78,12 +79,13 @@ def values(v: dict, size) -> dict:
     """Every placeholder in product.html, already escaped. `size` is hfvideo's shrink-to-fit helper."""
     e = {k: html.escape(v[k]) for k in ("product", "cta", "url")}
     h = v["view_h"]
+    brackets, says = shots.focus(v["targets"], v["scale"], h, SCAN_AT, SCAN_S)
     return {
         **e, "lang": v["lang"], "shots_css": shots.CSS,
         "hook_html": shots.underline(v["hook"], v["key"], 1.3), "hook_size": str(size(v["hook"], 170, 116)),
-        "shot_x": str((1080 - SHOT_W) // 2), "shot_y": str((1920 - h) // 2), "shot_w": str(SHOT_W), "shot_h": str(h),
+        "shot_x": str((1080 - SHOT_W) // 2), "shot_y": str(max(TOP, (1920 - CAPTION - h) // 2)), "shot_w": str(SHOT_W), "shot_h": str(h),
         "edge_w": str(SHOT_W), "edge_h": str(h), "scan_at": str(SCAN_AT), "scan_s": str(SCAN_S),
-        "focus_html": shots.focus(v["targets"], v["scale"], h, SCAN_AT, SCAN_S),
+        "focus_html": brackets, "says_html": says,
         "stack_html": shots.stack(v["lines"], 9.6),
         "line_size": str(size(max(v["lines"], key=len), 72, 58, 20, 40)), "cta_size": str(size(v["cta"], 130, 96, 14, 34)),
         "url_size": str(size(v["url"], 60, 40, 24, 44)),

@@ -114,6 +114,11 @@ def test_product_video_refuses_bad_data():
     bad("product", {**PROD, "targets": [{**PROD["targets"][0], "y": True}] * 2}, "number")
     bad("product", {**PROD, "lines": ["one"]}, "2 or 3")
     page = hfvideo.fill("product", {**PROD, "hook": "<b>Today</b> what?", "key": "today"})
+    # a later scene must not be drawn before its time (24 Dec 2026: scene 2 hid the hook for 3.8 seconds)
+    for tpl, data in (("product", PROD), ("offer", OFFER), ("explainer", EXPL)):
+        for name, delay, fill in re.findall(r"\.s[23]\{animation:(\w+) [\d.]+s linear ([\d.]+)s (\w+)\}", hfvideo.fill(tpl, data)):
+            first = re.search(rf"@keyframes {name}\{{(.*?)\}}", hfvideo.fill(tpl, data)).group(1)
+            assert fill == "forwards" or not first.startswith("0%,") and "0%{opacity:1" not in first, (tpl, name)
     assert "<b>Today" not in page and '<span class="key">Today' in page
 
 
@@ -121,10 +126,11 @@ def test_shots():
     # a bracket snaps on only after the scan line has passed the place, in order, never two at once
     t = [{"x": 0, "y": 500, "w": 90, "h": 50, "label": "B"}, {"x": 0, "y": 100, "w": 90, "h": 50, "label": "A & a"},
          {"x": 100, "y": 100, "w": 90, "h": 50, "label": "C"}]
-    out = shots.focus(t, 1, 1000, 4, 4)
+    out, says = shots.focus(t, 1, 1000, 4, 4)
     at = [float(x) for x in re.findall(r"--at:([\d.]+)s", out)]
     assert at == sorted(at) and all(b - a >= .5 for a, b in zip(at, at[1:]))
-    assert at[0] >= shots.scan_time(150, 1000, 4, 4) - .01 and "A &amp; a" in out
+    assert at[0] >= shots.scan_time(150, 1000, 4, 4) - .01 and "A &amp; a" in says and "A &" not in out
+    assert says.count("gone ") == 2 and says.index("A &amp; a") < says.index("B<")  # one caption at a time, the last stays
     # each landing presses the cards already there: 3 cards = 2 + 1 + 0 presses
     assert shots.stack(["a", "b", "c"], 1).count("press ") == 3
     assert shots.underline("No key here", "zebra", 1) == "No key here"

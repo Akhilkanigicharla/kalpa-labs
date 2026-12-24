@@ -43,7 +43,7 @@ jobs:
         run: |
           python3 build.py
           stage="$RUNNER_TEMP/bb"; mkdir -p "$stage/web"
-          cp -r core setups "$stage/"; cp -r web/dist "$stage/web/dist"
+          cp -R core setups "$stage/"; cp -R web/dist "$stage/web/dist"
           grep -v '^[[:space:]]*base[[:space:]]*=' netlify.toml > "$stage/netlify.toml"   # the staged folder is its own base
           test -f "$stage/core/functions/whatsapp.js" && test -f "$stage/core/functions/wasetup.js" && test -f "$stage/web/dist/index.html"
       - name: Netlify key present?

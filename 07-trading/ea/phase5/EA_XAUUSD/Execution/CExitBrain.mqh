@@ -30,6 +30,7 @@ class CExitBrain
    static double m_thr[], m_leaf[];
    static string m_setups[];
 
+public:
    static bool Load()
    {
       if(m_ready) return true;
@@ -61,7 +62,6 @@ class CExitBrain
       return true;
    }
 
-public:
    //--- LightGBM numerical split, as in its tree.h: NaN goes the default way for "nan", is treated as 0 otherwise
    static double Score(const double &x[], const bool &miss[])
    {

@@ -14,6 +14,7 @@
 
 #define FCG_FILE "kalpa_forecast.csv"
 #include "CProfitLock.mqh"           // A566 (v2.2): profit lock, included here for the same reason
+#include "CSizeBrain.mqh"            // A580 (v2.4): ML lot sizer, included here so CMixEngine.mqh does not grow
 #include "CSetupDayStop.mqh"         // A565 (v2.1): included here so CMixEngine.mqh does not grow (file size rule)
 
 input bool     inp_FcGate         = false;    // A562 (v2.0): advisory desk rule: skip when the 24-hour forecast gives the trade's side < inp_FcSkip, half size < inp_FcHalf (off = v1.9)

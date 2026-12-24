@@ -137,7 +137,7 @@ private:
    ulong    m_thr_tk[32];
    datetime m_thr_t[32];
    int      m_thr_i;
-   double   m_fcMult;           // A562: size multiplier from FcPass(), used once by the next Lot()
+   double   m_fcMult; int m_szSide;   // A562: size multiplier from FcPass(), used once by the next Lot(); A580: side for the lot sizer
 
    long Magic(int i) const { return Config.MagicNumber + MIX_MAGIC_OFFSET + i; }
 
@@ -373,7 +373,7 @@ private:
    }
 
    //--- A491: true = trade allowed (check off, not a brain-checked setup, or p >= the setup's cut). No inputs = no trade.
-   bool FcPass(int i, int side) { return CForecastGate::Pass(m_s[i].name, side, m_fcMult); }   // A562 (v2.0): desk rule, sets m_fcMult
+   bool FcPass(int i, int side) { m_szSide = side; return CForecastGate::Pass(m_s[i].name, side, m_fcMult); }   // A562 (v2.0): desk rule, sets m_fcMult
 
    bool BrainAllPass(int i, int side, double dist)
    {
@@ -1054,7 +1054,7 @@ private:
       double eq = AccountInfoDouble(ACCOUNT_EQUITY);
       double mult = !inp_MixStreakSizing ? 1.0 : ((m_s[i].last_r > 0.05) ? 1.5 : ((m_s[i].last_r < -0.05) ? 0.75 : 1.0));
       risk_usd = eq * inp_MixRiskPct / 100.0 * m_s[i].weight * mult * StageRiskMult() * CushionMult();   // A335 + A336 weight, A421 cushion
-      risk_usd *= m_fcMult; m_fcMult = 1.0;                                    // A562 (v2.0): desk rule half size, used once
+      risk_usd *= m_fcMult * CSizeBrain::Mult(m_s[i].name, m_szSide, dist); m_fcMult = 1.0; m_szSide = 0;   // A562 desk rule half size; A580 ML lot sizer; used once
       if(risk_usd <= 0) return 0.0;
       double target = risk_usd;
       double vpp = ValuePerPriceLot();
@@ -1655,7 +1655,7 @@ public:
 
    bool Init()
    {
-      m_fcMult = 1.0; CForecastGate::LogBrokerCosts();                          // A562: broker swap / spread for the real-money check                               // A562: swap, spread, contract for the real-money check
+      m_fcMult = 1.0; m_szSide = 0; CForecastGate::LogBrokerCosts();                          // A562: broker swap / spread for the real-money check                               // A562: swap, spread, contract for the real-money check
       // name, timeframe, kind, side, wait bars, hold bars  (best_combo_gold.py msnr_trades / ema9_trades)
       Def(0,  "MSNR fresh_v long H1",  PERIOD_H1, MIX_FRESH,  1, 20, 48, inp_W_FreshLongH1);
       Def(1,  "MSNR qm long H1",       PERIOD_H1, MIX_QM,     1, 20, 48, inp_W_QmLongH1);

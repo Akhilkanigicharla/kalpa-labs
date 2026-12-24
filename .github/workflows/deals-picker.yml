@@ -27,7 +27,12 @@ jobs:
       - run: python -m unittest test_picker.py test_channel.py test_post.py test_verdict.py test_affiliate.py test_amazon_direct.py
         env: { DEALS_RULE: "off" }   # older layers; the deal rule is tested on in test_quality_gate.py
       - name: Offers feed (read-only; never prints the key)
-        run: python offers.py --probe
+        # 24 Dec 2026: the counts and priced samples also go out as notices, so the deal rule's live-price check can be read
+        # from the check run without opening the log. The key never appears in this output.
+        run: |
+          set -o pipefail
+          python offers.py --probe | tee probe.txt
+          grep -E "access |with a price|^  - " probe.txt | head -10 | sed 's/^/::notice title=Cuelinks offers feed::/' || true
       - name: Next 3 days of posts (dry run, nothing sent)
         run: |
           for n in 1 2 3; do

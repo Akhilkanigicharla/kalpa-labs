@@ -13,11 +13,24 @@ sys.path.insert(0, __import__("os").path.dirname(__file__))
 from test_tap_sweep import serve  # noqa: E402
 
 
+# /api/region is a Netlify function (netlify/functions/region.mjs), which the local static server cannot run:
+# answer the way it does on the live site, once from India and once from abroad.
+REGIONS = {"light": {"country": "IN", "region": "in", "hold": False}, "dark": {"country": "US", "region": "intl", "hold": False}}
+
+
 def play(page, base, scheme):
     errors = []
     page.on("pageerror", lambda e: errors.append(str(e)))
     page.on("console", lambda m: m.type == "error" and errors.append(m.text))
+    where = REGIONS[scheme]
+    page.route("**/api/region", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(where),
+               headers={"cache-control": "private, no-store"}))
     page.goto(base + "agent-team/", wait_until="networkidle")
+    # the visitor sees only their own region's checkout button
+    rupee, dollar = page.get_by_role("link", name="Get the template (₹299)"), page.get_by_role("link", name="Get the template ($9)")
+    page.wait_for_function("document.documentElement.getAttribute('data-region') === '%s'" % where["region"], timeout=5000)
+    assert (rupee.is_visible(), dollar.is_visible()) == ((True, False) if where["region"] == "in" else (False, True)), \
+        f"{scheme}: wrong checkout button for {where['country']}"
     demo = page.locator("#at-demo")
     demo.scroll_into_view_if_needed()
     assert demo.locator(".task").count() >= 5, "demo board did not render"

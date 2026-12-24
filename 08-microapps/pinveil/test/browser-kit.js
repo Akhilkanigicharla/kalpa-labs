@@ -30,6 +30,15 @@ function serve(fake) {
 }
 
 async function check(page, name, problems) {
+  // Let finite animations settle first: right after a tap the Kalpa press-in (tap.js) still scales the tapped control
+  // to 0.96 for ~110 ms, so a 44 px button measured mid-press reads 42 px. The resting size is what a thumb gets; looping
+  // animations are left alone, and a permanent CSS transform still counts because it is part of the resting size.
+  await page.evaluate(() => Promise.race([
+    Promise.allSettled(document.getAnimations()
+      .filter((a) => a.playState === "running" && a.effect && Number.isFinite(a.effect.getComputedTiming().endTime))
+      .map((a) => a.finished)),
+    new Promise((r) => setTimeout(r, 3000)),
+  ]));
   const bad = await page.evaluate(() => {
     const out = [];
     if (document.documentElement.scrollWidth > innerWidth + 1) out.push("page scrolls sideways: " + document.documentElement.scrollWidth + " px");

@@ -217,7 +217,7 @@ def facts_allowed() -> list[str]:
 def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[str]:
     """Problems that stop a draft before Akhil ever sees it. Empty list = OK to show."""
     sys.path.insert(0, str(ROOT / "00-hq" / "marketing"))
-    import pipeline  # noqa: PLC0415  the same 10-point brand rubric as the marketing department
+    import notes_links, pipeline  # noqa: PLC0415, E401  the 10-point brand rubric; our free notes pages
     t = (text or "").strip()
     probs = []
     if not t:
@@ -244,7 +244,7 @@ def lint(text: str, kind: str, limit: int, link: str | None, cfg: dict) -> list[
             if m and not any(m.group(0) in a for a in allowed):
                 probs.append(f"unchecked fact or claim '{m.group(0)}' (audience posts carry no prices, dates or numbers)")
         for url in re.findall(r"https?://\S+", t):
-            if link is None or url.rstrip(".,)") != link:
+            if not notes_links.ok(url, link):  # the slot link, or a free notes page we checked (notes_links.py)
                 probs.append(f"audience post links somewhere else: {url}")
     probs += quality(t, limit)
     return probs

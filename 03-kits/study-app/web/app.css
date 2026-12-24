@@ -1,6 +1,7 @@
 /* Kalpa study app. Kalpa white skin (00-hq/site/v2/kalpa-v2.css values: near-white ground, white cards, deep-green action),
    Noto Sans + Noto Sans Telugu self-hosted (the Telugu font Akhil approved). Phone first (390 px); light only, so a phone in
    dark mode still shows the white app (Akhil, 23 Dec 2026: no black theme). Taps >= 44 px; no inline styles (CSP). */
+[hidden]{display:none!important} /* a class with display:flex must never show a hidden toast or banner */
 @font-face{font-family:"Noto Sans";src:url(fonts/noto-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Noto Sans";src:url(fonts/noto-sans-latin-600-normal.woff2) format("woff2");font-weight:600 700;font-display:swap}
 @font-face{font-family:"Noto Sans Telugu";src:url(fonts/noto-sans-telugu-telugu-400-normal.woff2) format("woff2");font-weight:400;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+200C-200D,U+25CC}

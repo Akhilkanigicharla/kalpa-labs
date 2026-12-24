@@ -12,16 +12,18 @@
 .kl-g-stage{position:relative;isolation:isolate}
 
 /* 2 A branch that grows between two sections */
-.kl-g-branch{display:block;width:min(320px,72%);height:40px;margin:24px auto;overflow:visible;color:var(--bark)}
-.kl-g-branch path{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
-.kl-g-branch ellipse{fill:var(--leaf);transform-box:fill-box;transform-origin:0 50%}
-.kl-g-branch.is-wait path{stroke-dashoffset:1}
-.kl-g-branch.is-wait ellipse{transform:scale(0)}
-.kl-g-branch.is-in path{transition:stroke-dashoffset .9s var(--kl-g-ease)}
-.kl-g-branch.is-in ellipse{transition:transform .38s var(--kl-g-spring) calc(.35s + var(--i,0)*.1s)}
+.kl-g-branch{display:block;width:min(320px,72%);height:auto;margin:24px auto;overflow:visible;color:var(--bark)}
+.kl-g-branch .st{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.kl-g-branch .lf{fill:var(--leaf)}
+.kl-g-branch.is-wait .st{stroke-dashoffset:1}
+.kl-g-branch.is-wait .lf{opacity:0}
+.kl-g-branch.is-in .st{transition:stroke-dashoffset .9s var(--kl-g-ease)}
+.kl-g-branch.is-in .lf{transition:opacity .3s var(--kl-g-ease) .5s}
+.kl-g-branch.is-in .lf:nth-child(2n+1){transition-delay:.75s}
 
-/* 3 One phrase in a headline takes turns with others, once round, and comes back to the first */
-.kl-g-turn{display:inline-grid;vertical-align:bottom;overflow:hidden;max-width:100%;padding-block:.14em;margin-block:-.14em}
+/* 3 One phrase in a headline, on its own line, takes turns with others, once round, and comes back to the first */
+[data-kl-turn]{display:block}
+.kl-g-turn{display:grid;overflow:hidden;max-width:100%;padding-block:.14em;margin-block:-.14em}
 .kl-g-turn>span{grid-area:1/1;transform:translateY(110%);transition:transform .38s var(--kl-g-ease)}
 .kl-g-turn>.is-on{transform:none}
 .kl-g-turn>.is-off{transform:translateY(-110%)}

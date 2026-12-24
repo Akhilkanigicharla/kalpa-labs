@@ -25,6 +25,15 @@ def serve(root):
     return f"http://127.0.0.1:{srv.server_address[1]}"
 
 
+def until(page, js, arg=None, timeout=5000):
+    """page.wait_for_function runs its text inside the page, which our security rule forbids; ask from outside instead."""
+    for _ in range(timeout // 100):
+        if page.evaluate(js, arg):
+            return
+        page.wait_for_timeout(100)
+    fails.append(f"{page.url.rsplit('/', 2)[-2:]}: never became true: {js[:90]} {arg or ''}")
+
+
 def shot(page, name):
     if SHOTS:
         SHOTS.mkdir(parents=True, exist_ok=True)
@@ -37,7 +46,7 @@ def opened(browser, url, motion, tag):
     page.on("console", lambda m: m.type == "error" and errs.append(m.text + " " + (m.location or {}).get("url", "")))
     page.on("pageerror", lambda e: errs.append(str(e)))
     page.goto(url, wait_until="load")
-    page.wait_for_function("window.KlGrove")
+    until(page, "!!window.KlGrove")
     bad = lambda ok, what: ok or fails.append(f"{tag}/{motion}: {what}")
     bad(page.evaluate("document.documentElement.scrollWidth") <= 390, "wider than the screen")
     small = page.evaluate("""() => [...document.querySelectorAll('[class*=kl-g-] button,.kl-g-buybar a')].map(e => [e.textContent || e.ariaLabel, e.getBoundingClientRect()])
@@ -57,11 +66,11 @@ def gallery(page, bad):
     bad(out.inner_text() == f"1 of {n}", f"gallery starts at {out.inner_text()}")
     for i in range(2, n + 1):
         page.get_by_role("button", name="Next screen").tap()
-        page.wait_for_function("t => document.querySelector('.kl-g-nav output').textContent === t", arg=f"{i} of {n}", timeout=4000)
+        until(page, "t => document.querySelector('.kl-g-nav output').textContent === t", f"{i} of {n}")
     bad(page.get_by_role("button", name="Next screen").get_attribute("aria-disabled") == "true", "Next stays on at the last picture")
     page.get_by_role("button", name="Previous screen").tap()
-    page.wait_for_function("t => document.querySelector('.kl-g-nav output').textContent === t", arg=f"{n - 1} of {n}", timeout=4000)
-    page.wait_for_function("() => [...document.querySelectorAll('.kl-g-track img')].every(i => i.complete && i.naturalWidth)", timeout=5000)
+    until(page, "t => document.querySelector('.kl-g-nav output').textContent === t", f"{n - 1} of {n}")
+    until(page, "() => [...document.querySelectorAll('.kl-g-track img')].every(i => i.complete && i.naturalWidth)")
 
 
 def buybar(page, bad):
@@ -77,12 +86,12 @@ def demo(browser, base, motion):
     leaves = page.locator(".kl-g-leaves svg").count()
     bad(leaves == (0 if still else 6), f"{leaves} leaves")
     into_view(page, ".kl-g-branch"); page.wait_for_timeout(1500)
-    bad(page.evaluate("parseFloat(getComputedStyle(document.querySelector('.kl-g-branch path')).strokeDashoffset)") == 0, "the branch did not finish growing")
+    bad(page.evaluate("parseFloat(getComputedStyle(document.querySelector('.kl-g-branch .st')).strokeDashoffset)") == 0, "the branch did not finish growing")
     shot(page, f"demo-1-{motion}")
     into_view(page, "[data-kl-turn]"); page.wait_for_timeout(400)
     if not still:
-        page.wait_for_function("document.querySelector('.kl-g-turn .is-on')?.textContent.includes('hai')", timeout=4000)
-    page.wait_for_function("document.querySelector('[data-kl-turn]').textContent === '\"slot undha?\"'", timeout=8000)
+        until(page, "!!document.querySelector('.kl-g-turn .is-on')?.textContent.includes('hai')")
+    until(page, "document.querySelector('[data-kl-turn]').textContent === '\"slot undha?\"'", timeout=8000)
     page.locator(".kl-g-light").tap()
     bad(page.locator(".kl-g-light.is-lit").count() == 1, "touching the card does not light its edge")
     page.get_by_role("button", name="हिन्दी").tap(); page.wait_for_timeout(450)

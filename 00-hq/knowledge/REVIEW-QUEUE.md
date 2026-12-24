@@ -11,12 +11,12 @@
 | 4 | [R-b1-objections-20261222](R-b1-objections-20261222.md) Weekly: 5 owner objections + short honest replies for BotBhai | b1 | Kavi | 4/5/5/5 |  | 2 d |
 | 5 | [R-b3-outreach-20261222](R-b3-outreach-20261222.md) Outreach drafts for Exam kits (first-10-customers plan) | b3 | Doot | 5/4/4/5 |  | 2 d |
 | 6 | [CEO-b1-20261221-1](CEO-b1-20261221-1.md) Outreach drafts for BotBhai (first‑10‑customers plan) | b1 | Doot | 4/5/4/4 |  | 3 d |
-| 7 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 47 d |
+| 7 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 48 d |
 | 8 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 47 d |
 | 9 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 47 d |
 | 10 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 16 d |
-| 11 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 18 d |
-| 12 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 18 d |
-| 13 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 19 d |
+| 11 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 18 d |
+| 12 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 19 d |
+| 13 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 19 d |
 | 14 | [R-b5-post-20261224](R-b5-post-20261224.md) Telugu Deals: one channel post template for today's calculator | b5 | Deals | 5/4/4/5 |  | 0 d |
 | 15 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 27 d |

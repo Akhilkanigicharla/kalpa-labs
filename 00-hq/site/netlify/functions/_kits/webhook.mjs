@@ -104,7 +104,7 @@ export async function kitWebhook(req, { env = process.env, fetchImpl = fetch, st
   if (!await claim(key, store, clock())) return json(200, { result: "duplicate" });   // the twin event is handling this payment now
 
   let o = ev.payload && ev.payload.order && ev.payload.order.entity;   // order.paid carries the order; payment.captured does not
-  const k = keys(env);
+  const k = keys(env, true);   // deliver a paid order even while the shop is closed to new buyers
   if (!o && ID.test(String(p.order_id || "")) && k) {
     const r = await rzp(`/orders/${p.order_id}`, k, { fetchImpl, timeoutMs: 2500 });
     if (r.ok) o = r.j;

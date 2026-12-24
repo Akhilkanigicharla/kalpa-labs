@@ -1,11 +1,12 @@
 {
-  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). 22 Dec 2026 Akhil said yes to the worldwide prices (\"yes and merge all\"): Map Story video $20 abroad, Telugu naming kit $9.99 abroad (naming-kit-intl, off until the kit opens). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/. SearchMyAIChats Pro (19 Dec 2026, b4; Akhil picked the product, prices are the plan's starting prices ₹199/mo ₹1,499/yr, $4.99/mo $39/yr): on_sale false until his go; after paying, the buyer pastes the payment ID in the extension's Pro screen (unlocks chatvault); /chat-vault/ product page still to make before going on sale. Kalpa QR Pro (23 Dec 2026, b8): qr-pro-* amounts are PROPOSALS only (₹199/30 days, ₹1,499/yr, $5/30 days, $39/yr), not approved by Akhil; on_sale false until he picks prices and says go. The unlock is claimed by the QR Worker (08-microapps/qr/worker/src/pro.js) for one account key; /qr/dynamic.html must be served from this site so it can read the unlock.",
+  "_note": "Kalpa app offers (Akhil said yes to these prices on 12 Dec 2026: Photo Studio ₹99 / $4.99, Telugu naming kit ₹199, kids family pack $9.99). 22 Dec 2026 Akhil said yes to the worldwide prices (\"yes and merge all\"): Map Story video $20 abroad, Telugu naming kit $9.99 abroad (naming-kit-intl, off until the kit opens). amount is in the currency's smallest unit (paise, cents). on_sale false = the pay page says why and takes no money. Rupee offers are paid with Razorpay, every other currency with PayPal (buyers outside India); PayPal stays off, showing the off line, until Akhil sets the PayPal keys. unlocks = the localStorage key the app checks (kalpa-unlock:<unlocks>); days 0 = no end date. next = the first-step button after paying. kind stand = a printed item ordered at /apps/stand/ (no unlock; delivery details go in the Razorpay order notes). Map Story (19 Dec 2026, Akhil picked 'Both': skill ₹299 / $9 and made-for-you video ₹499 / $15): on_sale false until the legal read and his go; the skill unlock opens /map-story/download/, the video unlock is claimed once for one brief at /map-story/order/. SearchMyAIChats Pro (19 Dec 2026, b4; Akhil picked the product, prices are the plan's starting prices ₹199/mo ₹1,499/yr, $4.99/mo $39/yr): on_sale false until his go; after paying, the buyer pastes the payment ID in the extension's Pro screen (unlocks chatvault); /chat-vault/ product page still to make before going on sale. Kalpa QR Pro (23 Dec 2026, b8): qr-pro-* amounts are PROPOSALS only (₹199/30 days, ₹1,499/yr, $5/30 days, $39/yr), not approved by Akhil; on_sale false until he picks prices and says go. The unlock is claimed by the QR Worker (08-microapps/qr/worker/src/pro.js) for one account key; /qr/dynamic.html must be served from this site so it can read the unlock. 24 Dec 2026: photo-in and photo-intl are off sale (paused) because the Photo Studio app at /apps/photo/ is not on the live site yet (the deploy leaves out /apps/), so a buyer could pay and get nothing; the pay page shows the paused line and links home. They come back on sale (on_sale true, drop paused) when /apps/photo/ is live; photo-intl keeps its PayPal off line for then.",
   "items": {
     "photo-in": {
       "name": "Kalpa Photo Studio: clean photos for 30 days",
       "amount": 9900,
       "currency": "INR",
-      "on_sale": true,
+      "on_sale": false,
+      "paused": "Kalpa Photo Studio opens soon on this site. Nothing is charged until then.",
       "unlocks": "photo",
       "days": 30,
       "app": "/apps/photo/",
@@ -17,7 +18,8 @@
       "name": "Kalpa Photo Studio: clean photos for 30 days",
       "amount": 499,
       "currency": "USD",
-      "on_sale": true,
+      "on_sale": false,
+      "paused": "Kalpa Photo Studio opens soon on this site. Nothing is charged until then.",
       "off": "Payments from outside India open soon. Indian cards and UPI work now.",
       "unlocks": "photo",
       "days": 30,

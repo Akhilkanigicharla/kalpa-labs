@@ -75,6 +75,12 @@ check(f'emails <a href="mailto:{gen.SUPPORT}"' in (SITE / "shipping.html").read_
 for p in PRODUCTS:
     check(f"<td>{p}" in refunds, f"refunds: no refund row for {p}")
 
+# Akhil, 13 Dec 2026: BotBhai "No refunds after 7 days". The page said the opposite until 24 Dec; keep both facts true.
+bot = refunds.split("<td>BotBhai</td>")[1].split("</tr>")[0]
+check("full refund within 7 days of paying" in bot and "no refund after the first 7 days" in bot, "refunds: BotBhai row must follow Akhil's rule (7 days, then none)")
+check("months not yet started" not in bot, "refunds: BotBhai row promises money back after 7 days")
+check("doesn't work as agreed" in bot and "Consumer Protection Act" in refunds, "refunds: faulty-service rights must stay on the page")
+
 # The site footer and the pay pages should be able to reach these pages once live; until then nothing else links them.
 print("\n".join("FAIL " + m for m in fails) or "PASS legal pages")
 sys.exit(1 if fails else 0)

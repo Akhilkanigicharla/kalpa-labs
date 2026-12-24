@@ -29,6 +29,9 @@ class Fake:
                 {"key": "Mozilla/5.0 (iPhone) Safari", "count": 5}]}}]})
         if "chromewebstore.google.com" in url:
             return "<div>Extension</div><div>1,234 users</div>"
+        if "/tab-lifeboat/api/stats" in url:
+            return json.dumps({"days": [{"day": "2026-12-23", "view": 9, "store": 3,
+                                         "sources": {"telegram": {"view": 2, "store": 1}, "direct": {"view": 7, "store": 2}}}]})
         if "getChatMemberCount" in url:
             return json.dumps({"ok": True, "result": 7})
         if "sendMessage" in url:
@@ -56,6 +59,19 @@ class Card(unittest.TestCase):
 
     def test_store_users_with_thousands_separator(self):
         self.assertEqual(sc.installs(NOW), {"ok": True, "users": 1234})
+
+    def test_store_users_split_by_tags_and_comments(self):
+        for html in ("<span>4</span><!-- -->users", "<div>4<!-- --> users</div>", "<b>12\u202fusers</b>", "1&nbsp;user"):
+            self.assertIsNotNone(sc.users_in(html), html)
+        self.assertEqual(sc.users_in("<span>4</span><!-- -->users").group(1), "4")
+        self.assertIsNone(sc.users_in("v2.6.0 for power users"))
+
+    def test_tab_lifeboat_counter_line(self):
+        t = sc.tl_visits()
+        self.assertEqual((t["views"], t["store"]), (9, 3))
+        self.assertEqual(t["sources"][0], ["direct", 7, 2])
+        card = sc.build(ENV, NOW)
+        self.assertIn("Tab Lifeboat page visits: 9, store button clicks: 3 (from: direct 7, telegram 2)", sc.text(card, None))
 
     def test_store_page_without_count_says_what_came_back(self):
         sc.HTTP = lambda *a, **k: "<html>consent.google.com</html>"

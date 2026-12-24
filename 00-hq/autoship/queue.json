@@ -105,8 +105,8 @@
    "kind": "task",
    "product": "b6",
    "priority": "P0",
-   "status": "ready",
-   "why_status": "tests failed: $ python3 06-finops/tests/test_spend_jump.py\nexit 1\n.....F\n======================================================================\nFAIL: test_rise (__main__.TestSpendJump.test_rise)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/tmp/kl-build-fkjc5y69/06-finops/tests/test_spend_jump.py\", line 25, in test_rise\n    self.assertIn(\"Most of the rise is gpt-4o in Support\", res[\"sentence\"])\nAssertionError: 'Most of the rise is gpt-4o in Support' not found in '2026-12-24 cost 30.00, 150% above the usual 12.00. Most of the ",
+   "status": "failed",
+   "why_status": "tests failed: $ python3 06-finops/tests/test_spend_jump.py\nexit 1\nTraceback (most recent call last):\n  File \"/tmp/kl-build-_wxc6dwm/06-finops/tests/test_spend_jump.py\", line 6, in <module>\n    from spend_jump import explain\nModuleNotFoundError: No module named 'spend_jump'\n",
    "title": "Explain a jump in AI spend in one plain sentence",
    "why": "A Ledger Peaks customer sees a higher bill and asks why. One sentence that names the model and the team saves them an hour.",
    "evidence": "06-finops/PLAN.md, daily AI spend",
@@ -124,9 +124,9 @@
     "python3 06-finops/tests/test_spend_jump.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 1,
+   "tries": 2,
    "coder_model": "local/gpt-oss-20b",
-   "last_try": "2026-12-24T22:54:52Z"
+   "last_try": "2026-12-24T23:56:55Z"
   },
   {
    "id": "T-A487-optout",

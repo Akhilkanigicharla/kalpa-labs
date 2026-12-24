@@ -64,9 +64,7 @@ OR_URL, GQ_URL = "https://openrouter.ai/api/v1/chat/completions", "https://api.g
 GM_URL = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
 CF_URL = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
 OR, GQ, GM, CF = "OPENROUTER_API_KEY", "GROQ_API_KEY", "GEMINI_API_KEY", "CLOUDFLARE_API_TOKEN"
-# A529 (22 Dec 2026, Akhil: "use ... all the free open or free options out there"): SambaNova Cloud's free tier (no payment
-# method linked) gives gpt-oss-120b and gemma-4-31B-it at 20 requests/day and 200K tokens/day each (docs.sambanova.ai/docs/en/
-# models/rate-limits, read 22 Dec 2026). A last fallback on every route below; skipped until Akhil adds SAMBANOVA_API_KEY.
+# A529: SambaNova, the last fallback on every route below, needs a card and bought credit since 14 Aug 2026 (our key: HTTP 402).
 # Checked and left out the same day: GitHub Models (retired 30 Jul 2026, docs.github.com), Mistral (free mode has "no API
 # usage", docs.mistral.ai usage-limits), Cerebras (one-time $5 credit that needs a card, cerebras.ai/pricing).
 SN, SN_URL = "SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1/chat/completions"
@@ -377,7 +375,7 @@ def at_cap(key, model):
             or p >= quota_share.allowed(CAP_PROVIDER.get(key, 10**9), w) or quota_share.team_full(key, model, m, p, w))
 
 
-RUN_SKIP = set()  # providers that still answered 429 after the wait, but not for the day: skipped until the next run
+RUN_SKIP = set()  # providers (key) or models (key|model) that are busy or still rate-limited: skipped until the next run
 
 
 def retry_after(err):
@@ -426,8 +424,8 @@ def call(models, messages, env, post):
         if at_cap(key, model):  # free daily cap reached: don't waste a request (and a 30 s wait) on a sure 429
             print(f"  model {model} skipped: free daily cap reached", file=sys.stderr)
             continue
-        if key in RUN_SKIP:
-            print(f"  model {model} skipped: provider rate-limited this run", file=sys.stderr)
+        if key in RUN_SKIP or f"{key}|{model}" in RUN_SKIP:
+            print(f"  model {model} skipped: provider rate-limited or busy this run", file=sys.stderr)
             continue
         if url == "{KL_LOCAL_URL}":
             url = env[key].rstrip("/") + "/v1/chat/completions"
@@ -437,7 +435,9 @@ def call(models, messages, env, post):
             url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", env["CLOUDFLARE_ACCOUNT_ID"])
         try:
             hdr = {"Authorization": f"Bearer {env.get('KL_LOCAL_KEY', 'local') if key == 'KL_LOCAL_URL' else env[key]}", "Content-Type": "application/json"}
-            pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": int(env.get("KL_LOCAL_MAX_TOKENS") or 2500) if key == "KL_LOCAL_URL" else int(env.get("KL_MAX_TOKENS") or 8000) if key in (OR, GM) else 8000}
+            pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": int(env.get("KL_LOCAL_MAX_TOKENS") or 2500) if key == "KL_LOCAL_URL" else int(env.get("KL_MAX_TOKENS") or 8000) if key in (OR, GM, "ZAI_API_KEY") else 8000}
+            if key == "KL_LOCAL_URL" and "gpt-oss" in model:  # it thinks past its window otherwise (24 Dec 2026)
+                pay["chat_template_kwargs"] = {"reasoning_effort": "low"}
             if "generativelanguage" in url and "gemma" not in model:  # Gemini thinks inside max_tokens: keep thinking short so the answer fits
                 pay["reasoning_effort"] = "low"  # 22 Dec 2026 probe: Gemma on the Gemini API answers 400 to reasoning_effort, 503/200 without it
             try:
@@ -461,7 +461,7 @@ def call(models, messages, env, post):
                             if key not in USAGE["spent"]:
                                 USAGE["spent"].append(key)  # today's free requests are used up (all worlds skip it until UTC midnight)
                         else:
-                            RUN_SKIP.add(key)  # per-minute or busy-upstream 429: skip this provider for the rest of this run only
+                            RUN_SKIP.add(quota_share.skip_name(key, model, e2))  # per-minute 429: this provider, busy model: only that model, this run
                     raise
             tokens(key, model, body.get("usage"))
             choice = (body.get("choices") or [{}])[0]
@@ -476,7 +476,9 @@ def call(models, messages, env, post):
             text = text.strip()
             if text:
                 return text, model
-        except Exception as e:  # next model; never print keys
+        except Exception as e:  # next model; never print keys. Busy (5xx), slow or still-429 models sit out the rest of the run:
+            if getattr(e, "code", 0) in (429, 500, 502, 503, 504) or isinstance(e, TimeoutError):  # 24 Dec: 568x 503, 175 timeouts a day
+                RUN_SKIP.add(f"{key}|{model}")
             print(f"  model {model} failed: {type(e).__name__} {str(e)[:80]}", file=sys.stderr)
     return None, None
 

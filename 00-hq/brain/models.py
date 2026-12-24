@@ -85,7 +85,7 @@ class Models:
                 if not self.env.get("CLOUDFLARE_ACCOUNT_ID"):
                     continue
                 url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", self.env["CLOUDFLARE_ACCOUNT_ID"])
-            pay = {"model": name, "messages": msgs, "temperature": 0.2, "max_tokens": max_tokens}
+            pay = {"model": name, "messages": msgs, "temperature": 0.2, "max_tokens": max_tokens, **m.get("extra", {})}
             if "generativelanguage" in url and name.startswith("gemini"):
                 pay["reasoning_effort"] = "low"
             for attempt in (1, 2):  # a second try only for a failure worth retrying (llm_errors.py, DeepSeek Harness)

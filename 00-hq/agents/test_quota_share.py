@@ -53,6 +53,19 @@ class Share(unittest.TestCase):
         R.load_usage("b1", self.d)
         self.assertEqual(R.call([(GQ, "https://x", "m")], [], {GQ: "k", "KL_RETRY_WAIT": "0"}, post), ("ok", "m"))
 
+    def test_one_busy_model_does_not_close_the_whole_provider(self):
+        seen = []
+        def post(url, hdr, pay):
+            seen.append(pay["model"])
+            if pay["model"] == "busy:free":
+                raise urllib.error.HTTPError(url, 429, "slow", {}, io.BytesIO(b"busy:free is temporarily rate-limited upstream"))
+            return {"choices": [{"message": {"content": "ok"}}]}
+        R.load_usage("autoship", self.d)
+        R.RUN_SKIP.clear()
+        env = {R.OR: "k", "KL_RETRY_WAIT": "0"}
+        self.assertEqual(R.call([(R.OR, "https://x", "busy:free"), (R.OR, "https://x", "other:free")], [], env, post), ("ok", "other:free"))
+        R.RUN_SKIP.clear()
+
     def test_gone_today(self):
         self.assertTrue(Q.gone_today(402, "") and Q.gone_today(404, "") and Q.gone_today(429, "GenerateRequestsPerDayPerProject"))
         self.assertFalse(Q.gone_today(429, "per minute") or Q.gone_today(503, "daily"))

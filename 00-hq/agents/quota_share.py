@@ -34,8 +34,16 @@ def gone_today(code, body):
 
 
 def err_text(err):
-    """The body of an HTTP error, or "" (it can be read once only)."""
-    try:
-        return (err.read() or b"").decode("utf-8", "replace")
-    except Exception:
-        return ""
+    """The body of an HTTP error, or "". It can be read once only, so it is kept on the error."""
+    if not hasattr(err, "kl_text"):
+        try:
+            err.kl_text = (err.read() or b"").decode("utf-8", "replace")
+        except Exception:
+            err.kl_text = ""
+    return err.kl_text
+
+
+def skip_name(key, model, err):
+    """What to leave alone for the rest of this run. 24 Dec 2026: one busy free model ("rate-limited upstream") made us skip all
+    of OpenRouter for the run, while its other free models still answered."""
+    return f"{key}|{model}" if "upstream" in err_text(err) else key

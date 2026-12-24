@@ -24,5 +24,4 @@ jobs:
           CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
           SEND: ${{ inputs.send }}
         run: |
-          [ "$SEND" = no ] && a=--dry-run || a=
-          python3 00-hq/tools/night_report.py $a
+          if [ "$SEND" = no ]; then python3 00-hq/tools/night_report.py --dry-run; else python3 00-hq/tools/night_report.py; fi

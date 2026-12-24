@@ -1,7 +1,7 @@
 import io, json, os, re, sys, tempfile, unittest
 sys.path.insert(0, os.path.dirname(__file__))
 import runner as R
-from runner import family
+from runner import family; from test_run_skip import RunSkip  # noqa: F401,E702  RunSkip runs with this file
 
 
 def fake_post(script):
@@ -256,14 +256,14 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         self.assertEqual(R.used("GROQ_API_KEY", "g"), (7, 7))  # other worlds' calls count toward shared caps
 
     def test_busy_429_skips_provider_this_run_only(self):
-        """A per-minute / busy-upstream 429 must not burn the whole day (10 Dec 2026: spent after 3 of 50 calls)."""
+        """A per-minute 429 must not burn the whole day (10 Dec 2026: spent after 3 of 50 calls)."""
         env = {"KL_RETRY_WAIT": "0", "OPENROUTER_API_KEY": "k", "GEMINI_API_KEY": "m"}
         models = [("OPENROUTER_API_KEY", "u", "a:free"), ("OPENROUTER_API_KEY", "u", "b:free"), ("GEMINI_API_KEY", "u", "g")]
         seen = []
         def post(url, hdr, pay):
             seen.append(pay["model"])
             if pay["model"].endswith(":free"):
-                raise R.urllib.error.HTTPError(url, 429, "busy", {}, io.BytesIO(b'{"error":{"message":"temporarily rate-limited upstream"}}'))
+                raise R.urllib.error.HTTPError(url, 429, "busy", {}, io.BytesIO(b'{"error":{"message":"limit: 20 requests per minute"}}'))
             return {"choices": [{"message": {"content": "ok"}}]}
         self.assertEqual(R.call(models, [], env, post), ("ok", "g"))
         self.assertEqual(seen, ["a:free", "a:free", "g"])  # b:free skipped for this run, Gemini answered

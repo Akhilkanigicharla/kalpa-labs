@@ -615,7 +615,7 @@
   ],
   "created": "2026-12-24T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-24T12:19:03Z",
+  "updated": "2026-12-24T13:07:35Z",
   "kind": "review",
   "model": "gemini-3.6-flash",
   "vmodel": "facts_check",

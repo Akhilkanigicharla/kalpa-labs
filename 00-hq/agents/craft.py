@@ -1,21 +1,37 @@
-"""A622: developer-session skills (.claude/skills) surfaced into an agent's prompt so they load on their own, the way
-runner.style_rules() surfaces humanizer. The UI guidelines go to design-dept roles, security-audit to the security dept,
-domain-modeling to the coder. A missing skill file just drops out, so a build without .claude/skills still works."""
+"""A622: skills surfaced into an agent's prompt so they load on their own, the way runner.style_rules() surfaces humanizer.
+
+Two sources:
+- CRAFT: developer-session skills in .claude/skills (UI guidelines to design-dept roles, security-audit to the security
+  dept, domain-modeling to the coder).
+- VENDOR: packs already sitting in 00-hq/vendor that the agents did not load before (youtube-agent, claude-seo incl. the
+  AI-answer/GEO skill, marketingskills, and our own kalpa-strategy). Surfaced by department so marketing and content
+  agents actually use what was only vendored.
+A missing skill file just drops out, so a build without a given pack still works."""
 import os, re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-CRAFT = {
+
+CRAFT = {  # dept / kind -> .claude/skills names
     "design": ["frontend-design", "web-interface-guidelines", "make-interfaces-feel-better", "mobile-native"],
     "security": ["security-audit"],
     "code": ["domain-modeling"],
 }
 
+VENDOR = {  # dept -> [(pack, skill)] vendored agent packs that fit this department
+    "marketing": [("claude-seo", "seo-geo"), ("claude-seo", "seo-technical"), ("claude-seo", "seo-schema"),
+                  ("youtube-agent", "yt-seo"), ("youtube-agent", "yt-viral"),
+                  ("marketingskills", "marketing-psychology"), ("kalpa-strategy", "growth-strategy")],
+    "content": [("youtube-agent", "yt-script"), ("youtube-agent", "yt-shorts"), ("youtube-agent", "yt-retention"),
+                ("marketingskills", "marketing-psychology")],
+    "exec": [("kalpa-strategy", "growth-strategy")],
+}
 
-def skill_gist(name, root=ROOT, cap=260):
-    p = os.path.join(root, ".claude/skills", name, "SKILL.md")
-    if not os.path.exists(p):
+
+def _gist(path, cap=260):
+    """The skill's section headings (or first body lines) as one compact line; '' if the file is missing."""
+    if not os.path.exists(path):
         return ""
-    text = open(p, encoding="utf-8").read()
+    text = open(path, encoding="utf-8").read()
     heads = re.findall(r"^#{2,3}\s+(.+)$", text, re.M)
     if heads:
         return "; ".join(h.strip() for h in heads[:8])[:cap]
@@ -23,14 +39,25 @@ def skill_gist(name, root=ROOT, cap=260):
     return body[:cap]
 
 
+def skill_gist(name, root=ROOT, cap=260):
+    return _gist(os.path.join(root, ".claude/skills", name, "SKILL.md"), cap)
+
+
+def vendor_gist(pack, skill, root=ROOT, cap=260):
+    return _gist(os.path.join(root, "00-hq/vendor", pack, "skills", skill, "SKILL.md"), cap)
+
+
 def craft_rules(kind, role, root=ROOT):
-    """One compact block of the craft skills that fit this agent's work, or '' when none fit."""
+    """One compact block of the craft + vendored skills that fit this agent's work, or '' when none fit."""
+    dept = role.get("dept") if role else None
     names = []
-    if role and role.get("dept") == "design":
+    if dept == "design":
         names += CRAFT["design"]
-    if role and role.get("dept") == "security":
+    if dept == "security":
         names += CRAFT["security"]
     if kind == "code":
         names += CRAFT["code"]
     blocks = [f"- {n}: {g}" for n in dict.fromkeys(names) if (g := skill_gist(n, root))]
-    return ("CRAFT SKILLS (follow these when you build or check):\n" + "\n".join(blocks)) if blocks else ""
+    vblocks = [f"- {sk}: {g}" for (pk, sk) in VENDOR.get(dept or "", []) if (g := vendor_gist(pk, sk, root))]
+    out = blocks + vblocks
+    return ("CRAFT SKILLS (follow these when you build or check):\n" + "\n".join(out)) if out else ""

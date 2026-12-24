@@ -22,6 +22,22 @@ class CraftSkills(unittest.TestCase):
     def test_missing_skill_file_drops_out(self):
         self.assertEqual(C.skill_gist("no-such-skill-xyz"), "")
 
+    def test_marketing_dept_gets_vendored_seo_and_strategy(self):
+        block = C.craft_rules("mkt_copy", {"dept": "marketing"})
+        for s in ("seo-geo", "yt-seo", "marketing-psychology", "growth-strategy"):
+            self.assertIn(s, block)
+
+    def test_content_dept_gets_youtube_packs(self):
+        block = C.craft_rules("mkt_script", {"dept": "content"})
+        for s in ("yt-script", "yt-shorts", "yt-retention"):
+            self.assertIn(s, block)
+
+    def test_exec_dept_gets_the_strategy_skill(self):
+        self.assertIn("growth-strategy", C.craft_rules("reasoning", {"dept": "exec"}))
+
+    def test_missing_vendor_file_drops_out(self):
+        self.assertEqual(C.vendor_gist("no-pack", "no-skill"), "")
+
 
 if __name__ == "__main__":
     unittest.main()

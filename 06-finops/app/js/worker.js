@@ -62,16 +62,27 @@ async function compute() {
   const quality = costRecords(all, prices);
   const recs = filtered();
   const s = analyze(recs, { harnessMonthly: Number(settings.harness) || 0 });
-  const top = s.byModel.find((g) => recs.some((r) => `${r.provider || "?"}|${r.model}` === g.key && r.list !== null && r.list !== undefined));
-  const sw = top ? switchTable(recs, prices, top.key, settings.switchTo ? [settings.switchTo] : []) : [];
+  const priced = s.byModel.filter((g) => recs.some((r) => `${r.provider || "?"}|${r.model}` === g.key && r.list !== null && r.list !== undefined));
+  const top = priced.find((g) => g.key === settings.switchFrom) || priced[0];
+  const sw = top ? switchTable(recs, prices, top.key, settings.switchTo ? [String(settings.switchTo).slice(0, 120)] : []) : [];
   for (const c of s.byCustomer) c.mask = await mask(c.key);
+  // What drove each flagged day: the top model, feature and customer by cost on that day.
+  for (const f of s.anomalies.flags.slice(0, 10)) {
+    const rows = recs.filter((r) => r.day === f.day);
+    const top = (fn) => { const m = new Map(); for (const r of rows) { const k = fn(r); if (k) m.set(k, (m.get(k) || 0) + r.cost); }
+      const best = [...m].sort((a, b) => b[1] - a[1])[0]; return best ? { key: best[0], cost: best[1] } : null; };
+    f.model = top((r) => `${r.provider || "?"}|${r.model}`);
+    f.feature = top((r) => r.feature);
+    f.customer = top((r) => r.customer);
+    if (f.customer) f.customer.mask = await mask(f.customer.key);
+  }
   const unpriced = [...new Set(all.filter((r) => r.costSrc === "unpriced").map((r) => `${r.provider || "?"}|${r.model}`))].slice(0, 30);
   const providers = [...new Set(all.map((r) => r.provider || "?"))].sort();
   const days = all.map((r) => r.day).sort();
   lastRecords = recs; lastSummary = s;
   post({ type: "result", summary: s, quality: { ...quality, unpriced, records: all.length, shown: recs.length }, providers,
     range: days.length ? [days[0], days[days.length - 1]] : null,
-    whatif: { topModel: top ? top.key : null, switch: sw, batch: batch(recs, prices, Number(settings.batchShare ?? 0.25)),
+    whatif: { topModel: top ? top.key : null, fromChoices: priced.map((g) => g.key), switch: sw, batch: batch(recs, prices, Number(settings.batchShare ?? 0.25)),
       cache: cache(recs, prices, Number(settings.hitRate ?? 0.5)) },
     prices: { asOf: prices.asOf, sources: prices.t.sources, fx: prices.fx, models: Object.keys(prices.m).filter((k) => !k.includes("|")).length } });
 }

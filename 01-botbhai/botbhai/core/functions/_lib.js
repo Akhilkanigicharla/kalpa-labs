@@ -86,11 +86,21 @@ async function forgetProcessed(key) {
 }
 
 // ---------- calendar (shared by WhatsApp, website chat and the voice agent)
-async function busySlots(clientId) {
-  return db(`bookings?client_id=eq.${clientId}&status=eq.confirmed&date_iso=gte.${istTodayIso()}&select=date_iso,slot&limit=5000`);
+async function busySlots(clientId, tz) { // service too, so long services and their buffers block the right minutes
+  const today = tz ? require("../tz.js").wall(tz, Date.now()).iso : istTodayIso();
+  return db(`bookings?client_id=eq.${clientId}&status=eq.confirmed&date_iso=gte.${today}&select=date_iso,slot,service&limit=5000`);
 }
 // Atomic: the database checks capacity under a lock, so two customers can never take the last chair.
 async function bookSlot(client, contact, b, replaces, source) {
+  const cfg = client.config || {}; const S = require("../slots.js");
+  const at = cfg.schedule && cfg.schedule.hours ? S.toMin(b.slot) : null;
+  if (at !== null) { // timed salon: lock the real minutes (service length + prep/clean-up buffers), per stylist when named
+    const sch = S.schedule(cfg); const [pre, post] = S.bufferOf(sch, b.service);
+    return db("rpc/book_interval", { method: "POST", body: { p_client: client.id, p_contact: contact, p_name: b.name || null, p_service: b.service || null,
+      p_date: b.date_iso, p_slot: b.slot, p_start: Math.max(0, at - pre), p_end: Math.min(2880, at + S.durationOf(sch, b.service, b.minutes) + post),
+      p_capacity: sch.staff ? sch.staff.length : cfg.capacity || 1, p_staff: b.staff || null, p_source: source || "whatsapp",
+      p_replaces_date: replaces ? replaces.date_iso : null, p_replaces_slot: replaces ? replaces.slot : null } });
+  }
   return db("rpc/book_slot", { method: "POST", body: {
     p_client: client.id, p_contact: contact, p_name: b.name || null, p_service: b.service || null, p_date: b.date_iso, p_slot: b.slot,
     p_capacity: (client.config && client.config.capacity) || 1, p_source: source || "whatsapp",
@@ -153,10 +163,11 @@ function tplParam(v) {
   if (m && m[1].length < 150) return t.slice(0, 200 - m[1].length - 2).trimEnd() + "… " + m[1];
   return t.slice(0, 200);
 }
-function sendTemplate(phoneNumberId, to, tpl, values) {
+function sendTemplate(phoneNumberId, to, tpl, values, extra) { // extra: more components (quick-reply payloads)
   const params = (tpl.params || []).map((k) => ({ type: "text", text: tplParam(values[k]) }));
   const components = params.length ? [{ type: "body", parameters: params }] : [];
   if (tpl.card && values.card_url) components.unshift({ type: "header", parameters: [{ type: "image", image: { link: values.card_url } }] });
+  for (const c of extra || []) components.push(c);
   return graph(`${phoneNumberId}/messages`, { method: "POST", body: { messaging_product: "whatsapp", to, type: "template",
     template: { name: tpl.name, language: { code: tpl.language || "en" }, components } } });
 }
@@ -171,7 +182,10 @@ function sendText(phoneNumberId, to, text) {
   return graph(`${phoneNumberId}/messages`, { method: "POST", body: { messaging_product: "whatsapp", to, type: "text", text: { body: text.slice(0, 4096) } } });
 }
 // Interactive message. Option ids carry the option TEXT, so a tap always means exactly what the customer saw.
+// reply.lang (en / te / hi / tg / hg) labels the list button in the customer's language.
+const LIST_UI = { te: ["ఎంచుకోండి", "ఆప్షన్లు"], hi: ["चुनें", "विकल्प"], tg: ["Choose cheyyandi", "Options"], hg: ["Chuniye", "Options"] };
 function sendReply(phoneNumberId, to, reply) {
+  const [listBtn, listTitle] = LIST_UI[reply.lang] || ["Choose", "Options"];
   const opts = reply.options || [];
   let payload;
   if (opts.length >= 1 && opts.length <= 3 && opts.every((o) => o.length <= 20)) {
@@ -179,7 +193,7 @@ function sendReply(phoneNumberId, to, reply) {
       action: { buttons: opts.map((o) => ({ type: "reply", reply: { id: "t:" + o.slice(0, 250), title: o } })) } } };
   } else if (opts.length >= 1 && opts.length <= 10) {
     payload = { type: "interactive", interactive: { type: "list", body: { text: reply.text.slice(0, 1024) },
-      action: { button: "Choose", sections: [{ title: "Options", rows: opts.map((o) => ({ id: "t:" + o.slice(0, 198), title: o.slice(0, 24), description: o.length > 24 ? o.slice(0, 72) : undefined })) }] } } };
+      action: { button: listBtn, sections: [{ title: listTitle, rows: opts.map((o) => ({ id: "t:" + o.slice(0, 198), title: o.slice(0, 24), description: o.length > 24 ? o.slice(0, 72) : undefined })) }] } } };
   } else payload = { type: "text", text: { body: reply.text.slice(0, 4096), preview_url: true } };
   return graph(`${phoneNumberId}/messages`, { method: "POST", body: Object.assign({ messaging_product: "whatsapp", to }, payload) });
 }

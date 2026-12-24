@@ -119,7 +119,7 @@ exports.handler = async (event) => {
 };
 // Customer data per salon. One contact: rows keyed by that contact (members by phone). Whole salon: also the work queue
 // and the agent feed, which can carry names and numbers. Never invoices, receipts counters or the clients row.
-const BY_CONTACT = ["messages", "leads", "sessions", "bookings"];
+const BY_CONTACT = ["messages", "leads", "sessions", "bookings", "reminder_log"]; // consents stay: proof of opt-in/STOP (DPDP s.6(10))
 const WHOLE = BY_CONTACT.concat(["members", "jobs", "client_activity"]);
 async function erase(client, b, who) {
   if (b.confirm !== "ERASE") return send(400, { error: 'Type ERASE to confirm. This deletes customer data for good.' });

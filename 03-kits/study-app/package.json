@@ -1,0 +1,7 @@
+{
+  "name": "kalpa-study-app",
+  "private": true,
+  "type": "module",
+  "description": "Kalpa study app (b3): no npm dependencies; ts-fsrs 5.4.2 (MIT) is vendored unmodified in web/vendor.",
+  "scripts": { "test": "node --test tests/" }
+}

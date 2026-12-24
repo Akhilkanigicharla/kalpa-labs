@@ -55,6 +55,16 @@ test("catalog: SearchMyAIChats Pro stays off sale until Akhil says go (₹199/mo
   }
 });
 
+test("catalog: Kalpa QR Pro stays off sale with proposal prices until Akhil picks prices and says go", () => {
+  const want = { "qr-pro-month-in": [19900, "INR", 30], "qr-pro-year-in": [149900, "INR", 365], "qr-pro-month-intl": [500, "USD", 30], "qr-pro-year-intl": [3900, "USD", 365] };
+  for (const [id, [amount, currency, days]] of Object.entries(want)) {
+    const p = product(id);
+    assert.equal(p.amount, amount); assert.equal(p.currency, currency); assert.equal(p.days, days);
+    assert.equal(p.unlocks, "qr-pro"); assert.equal(p.on_sale, false, `${id} must stay off sale`);
+    assert.ok(p.off && p.off.length > 10, `${id} says why it is off`);
+  }
+});
+
 test("order: amount and currency come from the catalog, never from the browser", async () => {
   const f = fakeRzp();
   const r = await createOrder(post({ item: "photo-in", age: "yes", amount: 1 }), { env, fetchImpl: f, ip: ip() });

@@ -1,5 +1,5 @@
 {
-  "_about": "Kalpa Photo Studio photo rules. First written 7 Nov 2026; checked against official pages on 11 Dec 2026 (IST) for India passport, India e-Visa, US, UK, Canada and Australia (each 'sources' list = the pages read). Schengen and UAE are still verified:false: the app shows 'spec to be checked' for them. null means 'not stated well enough to use'. Re-check every 6 months or when a source changes.",
+  "_about": "Kalpa Photo Studio photo rules. First written 7 Nov 2026; checked against official pages on 11 Dec 2026 (IST) for India passport, India e-Visa, US, UK, Canada and Australia, and on 22 Dec 2026 for Schengen (each 'sources' list = the pages read). On 23 Dec 2026 glasses, expression and editing rules were read for every entry, Canada visa and Japan visa were added, the Canada online-renewal pixel sizes were fixed, and UAE was moved to not_offered (no government page states a size). Re-check every 6 months or when a source changes.",
   "_fields": {
     "print_mm": "Printed photo size, width x height in millimetres.",
     "head_mm": "Head height on the photo, chin to top of head (crown, including hair), in mm.",
@@ -8,7 +8,12 @@
     "background": "What the rule says, in words. fill_hex is only the colour the beta background tool paints.",
     "digital": "Rules for an online upload file: pixel limits, square or not, file size in KB, format.",
     "self_print": "false when the official rule says a home-made or self-printed photo is not accepted for that use (the app then warns).",
-    "sources": "Official pages (and for India, mission notices) read on verified_on, with what each one confirmed."
+    "sources": "Official pages (and for India, mission notices) read on verified_on, with what each one confirmed.",
+    "glasses": "off = take glasses off; clear-ok = allowed if the eyes are clear, no tint, no glare; unstated = the rule says nothing.",
+    "smile_ok": "true only when the official page allows a smile.",
+    "edits": "none = the official page forbids editing (background, light, colour): the app offers crop only; light = no rule found: crop, straighten, light, colour and background are offered with a warning.",
+    "rules_checked_on": "date the glasses/expression/editing rules were read.",
+    "not_offered": "Countries the app does not offer, with the reason and the page read."
   },
   "specs": [
     {
@@ -40,7 +45,7 @@
         "file_kb": null,
         "format": "JPEG"
       },
-      "notes": "New ICAO rule at Indian missions from 1 Sep 2025 (some missions 1 Dec 2025): 630 x 810 px, white background, face 80 to 85% of the photo, full head from top of hair to chin. Older 2 x 2 inch pages are out of date. The notices do not say how the 80-85% is measured; the app uses head height. Inside India the Passport Seva Kendra takes the photo itself.",
+      "notes": "New ICAO rule at Indian missions from 1 Sep 2025 (some missions 1 Dec 2025): 630 x 810 px, white background, face 80 to 85% of the photo, full head from top of hair to chin. Older 2 x 2 inch pages are out of date. The notices do not say whether 80-85% is a height or an area; the app reads it as head height (top of hair to chin) as a share of photo height. Inside India the Passport Seva Kendra takes the photo itself.",
       "confidence": "high",
       "verify_url": "https://www.hcigaborone.gov.in/docs/1764218847Notice%20_%20New%20ICAO-Guidelines.pdf",
       "verify_also": [
@@ -55,8 +60,13 @@
         "HCI Gaborone notice: 630*810 px, white, face 80-85%, from 1 Dec 2025",
         "EOI Manila guidelines: same numbers, ICAO-only from 1 Sep 2025",
         "Embassy Bern guidelines: same numbers",
-        "Gulf News 29 Aug 2025: same numbers, from 1 Sep"
-      ]
+        "Gulf News 29 Aug 2025: same numbers, from 1 Sep",
+        "EOI Manila ICAO guidelines (re-read 23 Dec 2026): glasses taken off, head not tilted, uniform light, white, \"unaltered by computer software\""
+      ],
+      "glasses": "off",
+      "smile_ok": false,
+      "edits": "none",
+      "rules_checked_on": "2026-12-23"
     },
     {
       "id": "in-visa",
@@ -87,16 +97,24 @@
         },
         "format": "JPEG"
       },
-      "notes": "Official page: JPEG, 10 KB to 1 MB, height and width equal, full head from top of hair to chin, no glasses, no border. The page gives no pixel limits; 350 to 1000 px is a safe middle size the app uses. No head-size number, so the app uses a general size and says so.",
+      "notes": "Official e-Visa page: JPEG, 10 KB to 1 MB, height and width equal, plain light-coloured or white background, full head from top of hair to chin, no glasses, no border. The e-Visa page gives no pixel limits; the app uses 350 x 350 px, the minimum in the same site's regular online visa photo rule (350 to 1000 px square). No head-size number, so the app uses a general size and says so.",
       "confidence": "medium",
       "verify_url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
-      "verify_also": [],
+      "verify_also": [
+        "https://indianvisaonline.gov.in/visa/VSS_IMAGE.pdf"
+      ],
       "verified": true,
       "verified_on": "2026-12-11",
       "self_print": true,
       "sources": [
-        "indianvisaonline.gov.in/evisa/tvoa.html: JPEG, 10 KB-1 MB, square, plain light or white"
-      ]
+        "indianvisaonline.gov.in/evisa/tvoa.html (re-read 22 Dec 2026): JPEG, 10 KB-1 MB, square, plain light or white, no pixel limits",
+        "indianvisaonline.gov.in/visa/VSS_IMAGE.pdf (regular online visa, read 22 Dec 2026): 350-1000 px square, JPEG",
+        "e-Visa page (22 Dec 2026): no glasses; no rule on editing found, so only light edits are offered, with a warning"
+      ],
+      "glasses": "off",
+      "smile_ok": false,
+      "edits": "light",
+      "rules_checked_on": "2026-12-23"
     },
     {
       "id": "us-passport-visa",
@@ -141,8 +159,13 @@
       "self_print": true,
       "sources": [
         "travel.state.gov passports/how-apply/photos: 51 x 51 mm, head 25-35 mm, white/off-white",
-        "travel.state.gov us-visas photos: 600 x 600 px, <=240 kB, head 50-69% of image height"
-      ]
+        "travel.state.gov us-visas photos: 600 x 600 px, <=240 kB, head 50-69% of image height",
+        "travel.state.gov passports/how-apply/photos (re-read 23 Dec 2026, page updated 24 Mar 2026): take glasses off; do not change the photo with software, apps or filters; visa photo page: glasses no longer allowed, neutral expression"
+      ],
+      "glasses": "off",
+      "smile_ok": false,
+      "edits": "none",
+      "rules_checked_on": "2026-12-23"
     },
     {
       "id": "uk-passport",
@@ -182,8 +205,13 @@
       "self_print": true,
       "sources": [
         "gov.uk/photos-for-passports: digital 600 x 750 px min, 50 KB-10 MB",
-        "gov.uk/photos-for-passports/photo-requirements: 45 x 35 mm, head 29-34 mm, cream or light grey"
-      ]
+        "gov.uk/photos-for-passports/photo-requirements: 45 x 35 mm, head 29-34 mm, cream or light grey",
+        "gov.uk/photos-for-passports (re-read 23 Dec 2026): no glasses unless you have to; plain expression, mouth closed; unaltered by computer software; online: do not crop, it is done for you"
+      ],
+      "glasses": "off",
+      "smile_ok": false,
+      "edits": "none",
+      "rules_checked_on": "2026-12-23"
     },
     {
       "id": "schengen-visa",
@@ -199,17 +227,33 @@
       },
       "head_pct": null,
       "eye_from_bottom_mm": null,
-      "background": "Plain light background (white or light grey; differs by country)",
-      "fill_hex": "#F2F2F2",
+      "background": "Plain and light. France: light grey or light blue, white not accepted. Germany: light, ideally neutral grey. Spain: white or very light grey. Light grey suits all three.",
+      "fill_hex": "#E0E0E0",
       "digital": null,
-      "notes": "ICAO-style rule. Each member state's consulate or visa centre states its own background colour; check the one the applicant uses.",
-      "confidence": "medium",
-      "verify_url": "https://home-affairs.ec.europa.eu/policies/schengen-borders-and-visa/visa-policy_en",
-      "verify_also": [],
-      "verified": false,
-      "verified_on": null,
+      "notes": "Schengen visa photos follow the ICAO / ISO 19794-5 standard: 35 x 45 mm, face 32 to 36 mm (70 to 80% of the photo height), taken in the last 6 months, colour, print at 600 dpi or more. France measures the 32-36 mm from the chin to the top of the skull without the hair, so with a tall hairstyle keep the box at the top of the head rather than the top of the hair. Background rules differ by country (see Background): check the consulate or visa centre you apply to.",
+      "confidence": "high",
+      "verify_url": "https://france-visas.gouv.fr/documents/d/france-visas/iso_iec_normes_photos_fr",
+      "verify_also": [
+        "https://ramallah.diplo.de/resource/blob/1605176/2d5c72d618dbe6a2d8f787adede0a274/faq-passbildanforderungen-data.pdf",
+        "https://www.exteriores.gob.es/Consulados/chicago/en/ServiciosConsulares/Documents/foto.pdf",
+        "https://mzv.gov.cz/jnp/en/information_for_aliens/supporting_documents_overview/photo.html",
+        "https://wien.diplo.de/resource/blob/2752796/cfef9628c18928be982a9ddd92728764/lichtbildschablone-data.pdf"
+      ],
+      "verified": true,
+      "verified_on": "2026-12-22",
       "self_print": true,
-      "sources": []
+      "sources": [
+        "France-Visas photo standard (ISO/IEC 19794-5): 35 x 45 mm, face 32-36 mm chin to top of skull without hair, light grey or light blue, white not accepted, under 6 months",
+        "German Embassy Ramallah photo FAQ (passports and visas): 35 x 45 mm, face 70-80% = 32-36 mm, plain light, ideally neutral grey, 600 dpi",
+        "Spanish Consulate Chicago photo guide: face 70-80% = 32-36 mm, white or very light grey, under 6 months, 600 dpi",
+        "Czech MFA visa photo page: 35 x 45 mm",
+        "German Embassy Vienna photo template: optimal face height 32-36 mm (ages 10+)",
+        "France-Visas ISO photo standard (re-read 23 Dec 2026): thin frames only, no tinted lenses, no reflections; neutral, mouth closed; no rule on retouching"
+      ],
+      "glasses": "clear-ok",
+      "smile_ok": false,
+      "edits": "light",
+      "rules_checked_on": "2026-12-23"
     },
     {
       "id": "ca-passport",
@@ -230,17 +274,20 @@
       "digital": {
         "square": false,
         "min_px": {
-          "w": 600,
-          "h": 900
+          "w": 1200,
+          "h": 1800
         },
-        "max_px": null,
+        "max_px": {
+          "w": 3000,
+          "h": 4500
+        },
         "file_kb": {
           "min": 200,
           "max": 5120
         },
         "format": "JPEG"
       },
-      "notes": "This rule is the online renewal file: JPEG, 200 KB to 5 MB, 3:2 portrait (the app uses a 50 x 75 frame), chin to crown 45 to 50% of the height. Printed photos (50 x 70 mm, head 31-36 mm) must be taken by a commercial photographer or studio and stamped on the back; home-printed photos are not accepted.",
+      "notes": "This rule is the online renewal file: JPEG, 200 KB to 5 MB, 1200 x 1800 to 3000 x 4500 px, 3:2 portrait (the app uses a 50 x 75 frame), chin to crown 45 to 50% of the height. Printed photos (50 x 70 mm, head 31-36 mm) must be taken by a commercial photographer or studio and stamped on the back; home-printed photos are not accepted. Canada counts any edit as an alteration (background, shadows, colour, brightness, filters, AI) and rejects the application, so the app offers crop only.",
       "confidence": "high",
       "verify_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html",
       "verify_also": [],
@@ -248,7 +295,44 @@
       "verified_on": "2026-12-11",
       "self_print": false,
       "sources": [
-        "canada.ca passports/photos: 50 x 70 mm, head 31-36 mm, studio only; online renewal JPEG 200 KB-5 MB, 3:2 portrait, 45-50%"
+        "canada.ca passports/photos: 50 x 70 mm, head 31-36 mm, studio only; online renewal JPEG 200 KB-5 MB, 3:2 portrait, 45-50%",
+        "canada.ca passports/photos (re-read 23 Dec 2026, modified 25 Nov 2026): online file 1200 x 1800 to 3000 x 4500 px (the 11 Dec entry said 600 x 900: fixed), 200 KB-5 MB; glasses if eyes clear and no glare; no smiling; any alteration (background, colour, brightness, filters, AI) is rejected"
+      ],
+      "glasses": "clear-ok",
+      "smile_ok": false,
+      "edits": "none",
+      "rules_checked_on": "2026-12-23"
+    },
+    {
+      "id": "ca-visa",
+      "country": "Canada",
+      "document": "Visitor visa (paper application photo)",
+      "print_mm": {
+        "w": 35,
+        "h": 45
+      },
+      "head_mm": {
+        "min": 31,
+        "max": 36
+      },
+      "head_pct": null,
+      "eye_from_bottom_mm": null,
+      "background": "Plain white or light-coloured",
+      "fill_hex": "#FFFFFF",
+      "digital": null,
+      "notes": "Frame at least 35 x 45 mm, head 31-36 mm chin to crown, neutral expression, mouth closed, non-tinted glasses only if the eyes are clearly visible. Digital photos must not be altered in any way, so the app offers crop only. Online applications follow the instructions in your IRCC account.",
+      "confidence": "high",
+      "verify_url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/application/application-forms-guides/temporary-resident-visa-application-photograph-specifications.html",
+      "verify_also": [],
+      "verified": true,
+      "verified_on": "2026-12-23",
+      "self_print": true,
+      "glasses": "clear-ok",
+      "smile_ok": false,
+      "edits": "none",
+      "rules_checked_on": "2026-12-23",
+      "sources": [
+        "canada.ca TRV photo specifications (read 23 Dec 2026, page dated 26 Apr 2011): 35 x 45 mm, head 31-36 mm, white or light background, non-tinted glasses with eyes visible, neutral, digital photos not altered in any way"
       ]
     },
     {
@@ -276,33 +360,75 @@
       "verified_on": "2026-12-11",
       "self_print": false,
       "sources": [
-        "passports.gov.au photo-guidelines: 35-40 x 45-50 mm, head 32-36 mm, dye-sublimation prints only"
-      ]
+        "passports.gov.au photo-guidelines: 35-40 x 45-50 mm, head 32-36 mm, dye-sublimation prints only",
+        "passports.gov.au photo-guidelines (re-read 23 Dec 2026): glasses only for medical reasons; neutral, eyes open, not tilted; no retouching of any kind, including removal of background"
+      ],
+      "glasses": "off",
+      "smile_ok": false,
+      "edits": "none",
+      "rules_checked_on": "2026-12-23"
     },
     {
-      "id": "ae-visa",
-      "country": "United Arab Emirates",
-      "document": "Visa",
+      "id": "jp-visa",
+      "country": "Japan",
+      "document": "Visa (application form photo)",
       "print_mm": {
-        "w": 43,
-        "h": 55
+        "w": 35,
+        "h": 45
       },
-      "head_mm": null,
+      "head_mm": {
+        "min": 32,
+        "max": 36
+      },
       "head_pct": null,
       "eye_from_bottom_mm": null,
-      "background": "Plain white",
+      "background": "Plain and light (some missions say white)",
       "fill_hex": "#FFFFFF",
       "digital": null,
-      "notes": "Size seen on several third-party visa sites, not yet on a government page. Rules can differ by emirate and by sponsor (airline, hotel, ICP / GDRFA portal).",
-      "confidence": "low",
-      "verify_url": "https://icp.gov.ae/en/",
+      "notes": "Japanese missions in Nigeria and Vancouver: 45 mm high x 35 mm wide, no border, top of head to chin 34 mm plus or minus 2, plain light background, no hat, taken in the last 6 months. The Consulate in Mumbai asks for 45 x 45 mm with a white background: if you apply in India, check with your mission. No rule on editing was found, so only light edits are offered, with a warning.",
+      "confidence": "medium",
+      "verify_url": "https://www.ng.emb-japan.go.jp/files/100315650.pdf",
       "verify_also": [
-        "https://gdrfad.gov.ae/en"
+        "https://www.vancouver.ca.emb-japan.go.jp/files/100853522.pdf",
+        "https://www.ie.emb-japan.go.jp/files/100582005.pdf",
+        "https://www.mumbai.in.emb-japan.go.jp/en/visa/photo.html"
       ],
-      "verified": false,
-      "verified_on": null,
+      "verified": true,
+      "verified_on": "2026-12-23",
       "self_print": true,
-      "sources": []
+      "glasses": "unstated",
+      "smile_ok": false,
+      "edits": "light",
+      "rules_checked_on": "2026-12-23",
+      "sources": [
+        "Embassy of Japan in Nigeria visa form (read 23 Dec 2026): 45 x 35 mm, head 34 +/- 2 mm, light plain background, under 6 months",
+        "Consulate-General of Japan in Vancouver visa form (read 23 Dec 2026): 45 x 35 mm, head 34 +/- 2 mm, plain background",
+        "Embassy of Japan in Ireland visa form (read 23 Dec 2026): 45 x 35 mm",
+        "Consulate-General of Japan in Mumbai photo page (read 23 Dec 2026): 45 x 45 mm, white (differs; noted)"
+      ]
+    }
+  ],
+  "not_offered": [
+    {
+      "country": "Germany",
+      "document": "Passport and ID card",
+      "why": "Since 1 May 2025 German offices accept only digital photos sent by a certified photo studio or taken at the office. A phone photo cannot be used.",
+      "source": "https://www.wiesbaden.de/en/vv/produkte/34/Information-Lichtbilder",
+      "checked_on": "2026-12-23"
+    },
+    {
+      "country": "United Arab Emirates",
+      "document": "Visa",
+      "why": "Government pages (ICP, GDRFA Dubai) say only 'white background' and give no photo size we could check.",
+      "source": "https://icp.gov.ae/en/",
+      "checked_on": "2026-12-22"
+    },
+    {
+      "country": "Saudi Arabia",
+      "document": "Visa",
+      "why": "The Saudi foreign ministry page says only 'a recent photograph with white background' and gives no size we could check.",
+      "source": "https://embassies.mofa.gov.sa/sites/Bangladesh/EN/AboutDiplomaticMission/Visas/Pages/PersonalVisitVisa.aspx",
+      "checked_on": "2026-12-23"
     }
   ]
 }

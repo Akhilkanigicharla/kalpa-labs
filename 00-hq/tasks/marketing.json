@@ -6780,7 +6780,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-b3-tracker-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-24T00:00:00Z",
   "campaign": "M-b3-tracker-2026w52",
   "stage": "image",
@@ -6797,9 +6797,16 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md",
    "00-hq/marketing/brands/b3.json"
   ],
-  "updated": "2026-12-23T23:51:08Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-24T00:20:37Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-image.md"
  },
  {
   "id": "M-b3-tracker-2026w52-telugu",
@@ -6810,7 +6817,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-b3-tracker-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-24T00:00:00Z",
   "campaign": "M-b3-tracker-2026w52",
   "stage": "telugu",
@@ -6824,8 +6831,16 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
   ],
-  "updated": "2026-12-23T23:52:54Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-24T00:22:01Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-telugu.md"
  },
  {
   "id": "M-b3-tracker-2026w52-hindi",

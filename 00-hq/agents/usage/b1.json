@@ -6,7 +6,7 @@
   "GEMINI_API_KEY|gemini-3.6-flash": 57,
   "GEMINI_API_KEY|gemini-3.8-flash": 4,
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 46,
-  "GEMINI_API_KEY|gemma-4-31b-it": 55,
+  "GEMINI_API_KEY|gemma-4-31b-it": 56,
   "GROQ_API_KEY|openai/gpt-oss-120b": 6,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 4,
   "OPENROUTER_API_KEY|google/gemma-4-26b-a4b-it:free": 4,
@@ -34,8 +34,8 @@
    0
   ],
   "GEMINI_API_KEY|gemma-4-31b-it": [
-   25502,
-   3210,
+   29200,
+   3812,
    0
   ],
   "GROQ_API_KEY|openai/gpt-oss-120b": [

@@ -57,7 +57,7 @@ try {
 
   console.log("locked backup file");
   await ctl.fill("#lf-pass", "short");
-  await ctl.click("#lf-go"); check(/at least 10/.test(await ctl.textContent("#lf-msg")), "a short passphrase is refused with a reason");
+  await ctl.click("#lf-go"); check(await until(async () => /at least 10/.test(await ctl.textContent("#lf-msg")), 5000), "a short passphrase is refused with a reason");   // the page first asks the background for the plan
   const pass = "correct horse battery staple ✓";
   await ctl.fill("#lf-pass", pass); await ctl.fill("#lf-pass2", pass); await ctl.check("#lf-ack");
   const [dl] = await Promise.all([ctl.waitForEvent("download", { timeout: 30000 }), ctl.click("#lf-go")]);

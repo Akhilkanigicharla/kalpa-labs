@@ -195,6 +195,7 @@ jobs:
       - run: node --test 00-hq/site/tests/region.test.mjs  # worldwide prices: /api/region + /region.js (rupees in India, dollars elsewhere, EU/UK VAT hold)
       - run: node --test 00-hq/site/tests/pinveil-relay.test.mjs  # PinVeil Phone Veil relay: room/seq/ciphertext checks, replay order, expiry, limits
       - run: node --test 00-hq/site/tests/mapstory.test.mjs  # b8 Map Story: brief, claim after payment, status link, one free change, skill download
+      - run: node --test 00-hq/site/tests/agentteam.test.mjs 00-hq/site/tests/agentteam-demo.test.mjs 08-microapps/agent-team/tools/upload_zip.test.mjs  # b8 Agent Team Template: paid unlock -> 10-minute signed link -> zip; catalog off sale; upload guard
       - run: node --test 00-hq/site/tests/tlb.test.mjs  # v2.6 Tab Lifeboat licence server: signed test webhooks for every payment case, Dodo faked
 
   site-taps:
@@ -211,6 +212,8 @@ jobs:
       - run: python 00-hq/site/tests/test_tap_sweep.py /botbhai/add-ons/ /botbhai/add-ons/starter-pack/ /botbhai/add-ons/win-back/ /botbhai/add-ons/annual-plan/ /botbhai/add-ons/website-glow-up/
       - run: python 00-hq/site/tests/test_tap_sweep.py /kits/notes/ /kits/notes/tg-tet-paper-1/ /kits/notes/tg-tet-paper-2/ /kits/notes/tg-tet-paper-2-social/   # free TG TET notes, 19 Dec 2026
       - run: python 00-hq/site/tests/test_tap_sweep.py /map-story/ /map-story/order/ /map-story/download/   # b8 Map Story sales + after-payment pages
+      - run: python 00-hq/site/tests/test_tap_sweep.py /agent-team/ /agent-team/download/   # b8 Agent Team Template product page (live demo) + download page
+      - run: python 00-hq/site/tests/test_agentteam_demo.py   # b8 Agent Team Template demo: approve with undo, send back, run, 390 px light + dark
       - run: python 00-hq/site/tests/test_tap_sweep.py /terms.html /refunds.html /shipping.html
       - run: python 00-hq/site/tests/test_tap_sweep.py /kits/tg-tet-2027/ /kits/tg-tet-2027/te/ /guides/restore-closed-chrome-tabs/   # SEO pages, 23 Dec 2026
       - run: python 00-hq/site/tests/test_seo.py

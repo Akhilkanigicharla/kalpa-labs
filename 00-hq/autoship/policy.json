@@ -273,7 +273,7 @@
    "workflows": [
     "quality.yml"
    ],
-   "wait_minutes": 80
+   "wait_minutes": 100
   }
  }
 }

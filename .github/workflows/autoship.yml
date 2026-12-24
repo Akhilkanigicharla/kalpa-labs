@@ -16,7 +16,10 @@ on:
     paths: ["00-hq/autoship/**", "00-hq/launch/stage_site.sh", ".github/workflows/autoship.yml", ".github/workflows/autoship-deploy.yml",
             "00-hq/marketing/autopilot/autopilot.py", "00-hq/n8n-oracle/kalpa_timer.py"]
 permissions: { contents: read }
-concurrency: { group: autoship, cancel-in-progress: false }
+# a pull request's rehearsal has its own lane, so it never holds up the real builder on main
+concurrency:
+  group: autoship-${{ github.head_ref || 'main' }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   test:
     runs-on: ubuntu-24.04

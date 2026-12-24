@@ -1,4 +1,4 @@
-# A480 (A565 23 Dec: full trade history): READ-ONLY look at an Oracle server (what runs there, is the gold bot alive). Changes nothing on the server.
+# A480 (A565 23-24 Dec: full trade history): READ-ONLY look at an Oracle server (what runs there, is the gold bot alive). Changes nothing on the server.
 # Uses secret ORACLE_SSH_KEY. Prints no password; the MT5 login number is masked to its last 4 digits.
 name: oracle-inspect
 on:

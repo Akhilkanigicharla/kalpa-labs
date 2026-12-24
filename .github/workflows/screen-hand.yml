@@ -23,11 +23,13 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        model: ["qwen2.5vl:7b", "qwen3-vl:4b", "gemma3:4b"]
+        model: ["qwen2.5vl:7b", "gemma3:4b"]
+        view: [app, screen]
     env:
       JOB: ${{ inputs.job || 'home-check' }}
       HAND_MODEL: "ollama:${{ matrix.model }}"
       HAND_WIDTH: "1024"
+      HAND_VIEW: ${{ matrix.view }}
     steps:
       - uses: actions/checkout@v4
         with: { persist-credentials: false }
@@ -43,7 +45,7 @@ jobs:
           curl -fsSL --retry 3 --max-time 180 -o freefall "https://github.com/walidboulanouar/freefall/releases/download/${VER}/Freefall-linux-x86_64.AppImage"
           echo "${SHA}  freefall" | sha256sum -c - && chmod +x freefall && echo "$RUNNER_TEMP/ff" >> "$GITHUB_PATH"
           sudo apt-get update -qq >/dev/null 2>&1
-          sudo apt-get install -y -qq libpipewire-0.3-0t64 xvfb dbus-x11 at-spi2-core x11-utils imagemagick >/dev/null 2>&1
+          sudo apt-get install -y -qq libpipewire-0.3-0t64 xvfb dbus-x11 at-spi2-core x11-utils imagemagick tesseract-ocr >/dev/null 2>&1
           npx --yes playwright@1.57.0 install chromium >/dev/null 2>&1 || npx --yes playwright install chromium >/dev/null 2>&1
           echo "HAND_CHROME=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> "$GITHUB_ENV"
           curl -fsSL --max-time 120 https://ollama.com/install.sh | sudo sh >/dev/null 2>&1
@@ -70,6 +72,25 @@ jobs:
           for m in re.findall(r"<h1[^>]*>(.*?)</h1>", d, re.S)[:3]: print("h1:", strip(m)[:200])
           for m in re.findall(r"<(?:a|button)[^>]*class=\"[^\"]*(?:btn|cta|button)[^\"]*\"[^>]*>(.*?)</(?:a|button)>", d, re.S)[:6]: print("button:", strip(m)[:80])
           print("sign up count:", len(re.findall(r"sign\s*up", d, re.I)))
+          PY
+      - name: Same question to the model directly, with the screen picture (is it the model or the picture Freefall sends?)
+        if: always()
+        run: |
+          S="$RUNNER_TEMP/hand/screen.png"; ls -la "$RUNNER_TEMP/hand" | cut -c1-120; find "$RUNNER_TEMP/hand/runs" -type f | head -8
+          identify "$S" || true
+          echo "--- words a plain text reader finds on the screen picture"; tesseract "$S" - 2>/dev/null | grep -v '^\s*$' | head -14 | cut -c1-140
+          convert "$S" -resize 1024x "$RUNNER_TEMP/small.jpg"
+          python3 - "$RUNNER_TEMP/small.jpg" <<'PY'
+          import base64, json, os, sys, time, urllib.request
+          img = base64.b64encode(open(sys.argv[1], "rb").read()).decode()
+          q = "This is a screenshot of a web page. What is its main heading, and what does the main button say? Answer in two short lines."
+          body = json.dumps({"model": os.environ["HAND_MODEL"].split(":", 1)[1], "prompt": q, "images": [img], "stream": False}).encode()
+          t = time.time()
+          try:
+              r = json.load(urllib.request.urlopen(urllib.request.Request("http://127.0.0.1:11434/api/generate", body, {"Content-Type": "application/json"}), timeout=540))
+              print("direct answer after", round(time.time() - t), "s:", r.get("response", "")[:400].replace("\n", " | "))
+          except Exception as e:
+              print("direct call failed after", round(time.time() - t), "s:", repr(e)[:200])
           PY
       - uses: actions/upload-artifact@v4
         if: always()

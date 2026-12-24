@@ -102,7 +102,10 @@ def run(job: dict, out: pathlib.Path, freefall: str, chrome: str) -> dict:
                 break
         note("brain", model=job["model"])
         time.sleep(8)
-        p = subprocess.run([freefall, "client", "--mode", job["mode"], "--private", "chrome", "--yes", "--seconds", str(job["max_seconds"] - 20),
+        # HAND_VIEW=screen (trial knob): show the whole throwaway screen instead of only the browser's own windows
+        view = [] if os.environ.get("HAND_VIEW") == "screen" else ["--private", "chrome"]
+        note("view", shows="whole screen" if not view else "browser windows only")
+        p = subprocess.run([freefall, "client", "--mode", job["mode"], *view, "--yes", "--seconds", str(job["max_seconds"] - 20),
                             "--max-width", str(job["width"]),
                             "--text", job["text"]], env=env, stdin=subprocess.DEVNULL, capture_output=True, text=True,
                            timeout=job["max_seconds"] + 10, check=False)

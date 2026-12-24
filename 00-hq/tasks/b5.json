@@ -877,5 +877,68 @@
   ],
   "tries": 3,
   "vigil_notes": "FIX:\n- leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it"
+ },
+ {
+  "id": "R-b5-post-20261225",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "todo",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator"
+ },
+ {
+  "id": "R-b5-security-20261225",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Guard",
+  "title": "Weekly security + engineering review of 05-deals (from its eng-check)",
+  "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
+  "status": "todo",
+  "read": [
+   "05-deals/design/eng-check.md",
+   "05-deals/README.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "security",
+  "playbook": "testing-reality-checker",
+  "updated": "2026-12-24T21:16:48Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "| Row | Risk | Fix | Test |\n|---|---|---|---|\n| 2 | API or page abuse via request flooding | Add rate limiting at the server or edge level | Send 100 requests/sec and verify 429 status |\n| 7 | Malformed data causing crashes or logic errors | Use a schema validator like Zod for all inputs | Send invalid data types to input fields |\n| 9 | Leaking system paths or secrets in stack traces | Implement a global error handler for generic responses | Trigger a 500 error and check for generic output |\n| 13 | Permanent loss of deal logs or history | Set up automated daily backups of the data source | Restore a backup to a staging environment |\n| 16 | No visibility into production failures or attacks | Implement structured logging for all errors | Trigger a failure and verify the log entry |",
+   "gemma-4-31b-it"
+  ]
+ },
+ {
+  "id": "R-b5-seo-20261225",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Sutra",
+  "title": "SEO page draft for Telugu Deals: next 'todo' row in the content plan",
+  "details": "Open CONTENT-PLAN.md, section b5. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/CONTENT-PLAN.md",
+   "00-hq/design/SEO-CHECKS.md",
+   "05-deals/README.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "seo",
+  "playbook": "marketing-growth-hacker",
+  "updated": "2026-12-24T21:17:33Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Acknowledge that the `b5 Telugu Deals` section is not present in the provided repo files, so exact details are UNVERIFIED.\n\n**SEO Page Draft: [PAGE TITLE] (UNVERIFIED)**\n\n**Meta Title:** [PAGE TITLE] | Telugu Deals (UNVERIFIED)\n**Meta Description:** [META DESCRIPTION] (UNVERIFIED)\n\n# [PAGE TITLE] (UNVERIFIED)\n\n## [SUBHEADING 1] (UNVERIFIED)\n[Content placeholder—waiting for the actual topic to arrive. This section will use **[TARGET WORDS]** to connect with the audience. It will describe how [TOPIC] works. Everything here is **UNVERIFIED**. Services/deals will be listed as: **opens soon (Target: Q1 2027)**. UNVERIFIED.]\n\n## [SUBHEADING 2] (UNVERIFIED)\n[Content placeholder. This section will expand on [TOPIC] using **[TARGET WORDS]**. UNVERIFIED.]\n\n## [SUBHEADING 3] (UNVERIFIED)\n[Content placeholder. UNVERIFIED.]\n\n### FAQ (UNVERIFIED)\n1. **[QUESTION 1]?** [ANSWER 1] (UNVERIFIED)\n2. **[QUESTION 2]?** [ANSWER 2] (UNVERIFIED)\n3. **[QUESTION 3]?** [ANSWER 3] (UNVERIFIED)\n\n### Privacy Notice (UNVERIFIED)\n[Placeholder for privacy notice containing data, purpose, retention, and delete route. UNVERIFIED.]\n\n**Target Words:** [TARGET WORDS] (UNVERIFIED)\n\n---\n\n**Telugu Version (UNVERIFIED)**\n\n# [PAGE TITLE IN TELUGU] (UNVERIFIED)\n\n## [SUBHEADING 1 IN TELUGU] (UNVERIFIED)\n[Telugu content placeholder. UNVERIFIED.]\n\n## [SUBHEADING 2 IN TELUGU] (UNVERIFIED)\n[Telugu content placeholder. UNVERIFIED.]\n\n## [SUBHEADING 3 IN TELUGU] (UNVERIFIED)\n[Telugu content placeholder. UNVERIFIED.]\n\n### FAQ (UNVERIFIED)\n1. **[QUESTION 1 IN TELUGU]?** [ANSWER 1 IN TELUGU] (UNVERIFIED)\n2. **[QUESTION 2 IN TELUGU]?** [ANSWER 2 IN TELUGU] (UNVERIFIED)\n3. **[QUESTION 3 IN TELUGU]?** [ANSWER 3 IN TELUGU] (UNVERIFIED)\n\n**Target Words:** [TARGET WORDS IN TELUGU] (UNVERIFIED)\n\n---\n\n**Sources:**\n- [SOURCE NAME/LINK] (UNVERIFIED)\n\n*Draft only: This waits for Akhil's OK and is never posted or sent by an agent (rule 9).*",
+   "gemma-4-26b-a4b-it"
+  ]
  }
 ]

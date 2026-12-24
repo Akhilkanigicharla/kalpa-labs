@@ -1,4 +1,4 @@
-/* Kalpa QR page logic: language, theme, type picker, build + download. Everything runs on the phone; no network calls. */
+/* Kalpa QR page logic: language, type picker, build + download. Everything runs on the phone; no network calls. */
 (function () {
   "use strict";
   var T = {
@@ -104,10 +104,13 @@
   });
   $$("[data-kind]").forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.kind); }); });
   $$("[data-lang]").forEach(function (b) { b.addEventListener("click", function () { lang = b.dataset.lang; put("kq-lang", lang); paint(); err.textContent = ""; }); });
-  $("#theme").addEventListener("click", function () {
-    var root = document.documentElement, dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark) and (max-width: 0px)").matches;
-    root.dataset.theme = dark ? "light" : "dark"; put("kq-theme", root.dataset.theme);
-  });
-  var th = get("kq-theme"); if (th === "light" || th === "dark") document.documentElement.dataset.theme = th;
+  // 24 Dec 2026: white only (Akhil, 23 Dec: white and professional for every product, no black theme). An old saved
+  // "dark" choice is cleared so nobody stays on a dark page.
+  try { localStorage.removeItem("kq-theme"); } catch (e) { /* private mode */ }
   paint(); pick("url");
+  // From the Pro dashboard: ?design=<short link> makes that code and opens the designer on it.
+  try {
+    var want = new URLSearchParams(location.search).get("design");
+    if (want && /^https:\/\/[^\s]{1,200}$/.test(want)) { form.url.value = want; form.requestSubmit(); var dz = $("#design"); if (dz) { dz.open = true; dz.scrollIntoView({ block: "start" }); } }
+  } catch (e) { /* old browser: the page just opens as usual */ }
 })();

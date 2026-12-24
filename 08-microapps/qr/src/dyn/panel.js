@@ -13,7 +13,9 @@
       el("div", { class: "acts" },
         el("button", { type: "button", class: "btn", "data-dl": "png", text: t.png, on: { click: function () { U.qrPng(url, function (b) { if (b) U.download(name + ".png", b); }); } } }),
         el("button", { type: "button", class: "btn ghost", "data-dl": "svg", text: t.svg, on: { click: function () { U.download(name + ".svg", new Blob([svg], { type: "image/svg+xml" })); } } })),
-      el("p", { class: "note", text: t.scanFirst }));
+      el("p", { class: "note", text: t.scanFirst }),
+      // 24 Dec 2026: colours, dot shape and logo are set on the free maker, on this very short link, and kept on this phone
+      el("a", { class: "linkish", href: "./?design=" + encodeURIComponent(url), text: U.hasDesign() ? t.designEdit : t.designNew }));
   }
 
   function edit(c, done, close) {

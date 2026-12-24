@@ -1,6 +1,6 @@
 // Designer at 390 px (24 Dec 2026): every dot shape x corner style, with and without a logo (a busy photo, the worst case),
-// in brand colours with a caption. Each time: the page's own scan check must say it scans, and jsQR here must read both
-// the picture on screen and the downloaded PNG. Bad colours are refused. Telugu labels. No CSP or console errors.
+// in brand colours with a caption. Each time: the page's own scan check must say it scans, and both the picture on screen
+// and the downloaded PNG must read in every camera view (jsQR), the PNG with ZXing as well. Bad colours are refused. Telugu labels. No CSP or console errors.
 const test = require("node:test");
 const assert = require("node:assert");
 const http = require("node:http");
@@ -20,17 +20,35 @@ function serve() {
     }).listen(0, () => res(s));
   });
 }
-// Decoded inside the page with the same jsQR build the page ships (vendor/jsqr.min.js), near and far: 320, 500 and 760 px wide.
-// Every size must read, not just one lucky one.
-const readAll = (page, src) => page.evaluate(async (s) => {
-  const i = new Image(); i.src = s; await i.decode(); const R = window.jsQR.default || window.jsQR;
-  for (const w of [320, 500, 760]) {
-    const h = Math.round(w * i.height / i.width), c = document.createElement("canvas"); c.width = w; c.height = h;
-    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, w, h); x.drawImage(i, 0, 0, w, h);
-    const got = R(x.getImageData(0, 0, w, h).data, w, h); if (!got) return `nothing at ${w}px`; if (got.data !== WANT_IN_PAGE) return `${got.data} at ${w}px`;
-  }
-  return WANT_IN_PAGE;
+// Two decoders, the way a phone camera sees a printed code: the page's own views (KalpaDesign.VIEWS: big, small print,
+// blur, a 7 degree tilt, faded ink) are read in the page with jsQR, and the same views of the downloaded PNG are
+// read again here with ZXing (@zxing/library, the decoder family behind most Android scanners). Every view must read.
+const { QRCodeReader, RGBLuminanceSource, BinaryBitmap, HybridBinarizer, DecodeHintType } = require("@zxing/library");
+const views = (page, src) => page.evaluate(async (s) => {
+  const mods = window.KalpaDesign.mods;
+  // drawn at least 1,000 px wide first (an SVG is vector, so it stays sharp), then each view is made from that
+  const i = new Image(); i.src = s; await i.decode(); const k = Math.max(1, 1000 / i.naturalWidth), c = document.createElement("canvas");
+  c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k);
+  c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); const R = window.jsQR.default || window.jsQR;
+  return window.KalpaDesign.VIEWS.map((v) => {
+    const im = window.KalpaDesign.view(c, v, mods), got = R(im.data, im.width, im.height), lum = new Uint8Array(im.width * im.height);
+    for (let p = 0; p < lum.length; p++) lum[p] = (im.data[p * 4] * 77 + im.data[p * 4 + 1] * 150 + im.data[p * 4 + 2] * 29) >> 8;
+    let bin = ""; for (let k = 0; k < lum.length; k += 8192) bin += String.fromCharCode.apply(null, lum.subarray(k, k + 8192));
+    return { name: JSON.stringify(v), jsqr: got ? got.data : null, w: im.width, h: im.height, lum: btoa(bin) };
+  });
 }, src);
+function zxing(v) {
+  const lum = new Uint8ClampedArray(Buffer.from(v.lum, "base64"));
+  const hints = new Map([[DecodeHintType.TRY_HARDER, true]]);
+  try { return new QRCodeReader().decode(new BinaryBitmap(new HybridBinarizer(new RGBLuminanceSource(lum, v.w, v.h))), hints).getText(); } catch (e) { return null; }
+}
+const readAll = async (page, src, both) => {
+  for (const v of await views(page, src)) {
+    if (v.jsqr !== WANT) return `jsQR missed ${v.name}`;
+    if (both && zxing(v) !== WANT) return `ZXing missed ${v.name}`;
+  }
+  return WANT;
+};
 const WANT = "https://kalpalabs.dpdns.org/menu?table=12";
 
 test("designer: every style scans, on screen and in the PNG; bad colours refused", async () => {
@@ -40,7 +58,7 @@ test("designer: every style scans, on screen and in the PNG; bad colours refused
     const page = await ctx.newPage(), problems = []; page.setDefaultTimeout(15000);
     page.on("console", (m) => { if (m.type() === "error") problems.push(m.text()); });
     page.on("pageerror", (e) => problems.push(String(e)));
-    await page.goto(base); await page.evaluate((w) => { window.WANT_IN_PAGE = w; }, WANT);
+    await page.goto(base);
     await page.tap("[data-kind=url]"); await page.fill("[name=url]", WANT); await page.tap("button[type=submit]");
     await page.waitForSelector("#out:not(.hidden)");
     await page.tap("#design > summary");
@@ -52,19 +70,20 @@ test("designer: every style scans, on screen and in the PNG; bad colours refused
       for (const dots of ["square", "rounded", "dots"]) for (const eyes of ["square", "rounded"]) {
         await page.tap(`[data-dots=${dots}]`); await page.tap(`[data-eyes=${eyes}]`); await settle();
         const tag = `${dots}/${eyes}/${logo ? path.basename(logo) : "no logo"}`;
-        assert.match(await page.getAttribute("#dOk", "class"), /good/, `${tag}: the page's own check says it scans`);
+        if (tag === "rounded/rounded/icon.svg") { await page.waitForTimeout(300); await page.locator("#out").screenshot({ path: path.join(ROOT, "design", "shot-designed-code.png") }); }
+        assert.match(await page.getAttribute("#dOk", "class"), /good/, `${tag}: the page's own check says it scans (missed ${await page.evaluate(() => JSON.stringify(window.KalpaDesign.miss))})`);
         const scr = await page.getAttribute("#qr", "src"); if (process.env.DUMP) fs.writeFileSync("/tmp/scr.txt", scr);
         assert.strictEqual(await readAll(page, scr), WANT, `${tag}: picture on screen`);
         await page.waitForFunction(() => document.querySelector("#png").href.startsWith("blob:"));
         const [dl] = await Promise.all([page.waitForEvent("download"), page.tap("#png")]);
-        assert.strictEqual(await readAll(page, "data:image/png;base64," + fs.readFileSync(await dl.path()).toString("base64")), WANT, `${tag}: downloaded PNG`);
+        assert.strictEqual(await readAll(page, "data:image/png;base64," + fs.readFileSync(await dl.path()).toString("base64"), true), WANT, `${tag}: downloaded PNG`);
         const [sv] = await Promise.all([page.waitForEvent("download"), page.tap("#svg")]);
         const svg = fs.readFileSync(await sv.path(), "utf8");
         assert.ok(svg.startsWith("<svg") && svg.includes("Scan for our menu"), `${tag}: SVG has the caption`);
         if (logo) assert.ok(/<image href="data:image\/png;base64,/.test(svg) && svg.length < 400000, `${tag}: logo inside the SVG, redrawn small`);
         n++;
       }
-      if (logo && logo.endsWith("og.png")) { await page.locator("#out").screenshot({ path: path.join(ROOT, "design", "shot-designed-code.png") }); }
+
     }
     assert.strictEqual(n, 18);
 
@@ -85,6 +104,13 @@ test("designer: every style scans, on screen and in the PNG; bad colours refused
       const r = e.getBoundingClientRect(); if (!r.width) return false; return e.offsetHeight < 44 || r.left < 0 || r.right > 390; }).map((e) => e.outerHTML.slice(0, 70)));
     assert.deepStrictEqual(small, [], "small or off-screen controls in the designer");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), "page wider than 390 px");
+    // From the Pro dashboard's "Add colours…" link: the free maker opens with that short link made and the designer open.
+    await page.goto(`${base}?design=${encodeURIComponent("https://kalpa-qr.workers.dev/menu12x")}`);
+    await page.waitForSelector("#out:not(.hidden)");
+    assert.strictEqual(await page.textContent("#payload"), "https://kalpa-qr.workers.dev/menu12x");
+    assert.ok(await page.evaluate(() => document.querySelector("#design").open), "designer opens by itself");
+    await page.goto(`${base}?design=${encodeURIComponent("javascript:alert(1)")}`);
+    assert.ok(await page.isHidden("#out"), "a link that isn't https is ignored");
     assert.deepStrictEqual(problems, [], "console or CSP errors");
     await ctx.close();
   } finally { await browser.close(); srv.close(); }

@@ -43,7 +43,8 @@
 .chip[aria-expanded="true"]{background:var(--hero);color:var(--hero-fg);border-color:var(--hero)}
 .chip.danger{color:var(--bad)}
 .panel{margin-top:12px;padding-top:12px;border-top:1px solid var(--rule)}
-.pan-qr .qr{max-width:220px}
+.pan-qr .qr{max-width:220px;height:auto}
+.pan-qr .linkish{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600}
 .empty,.errbox{padding:20px;border:1px dashed var(--rule);border-radius:var(--r-l);color:var(--muted);text-align:center}
 .errbox{border-color:var(--bad);color:var(--fg)}
 .errbox .btn{width:auto;margin-top:8px}

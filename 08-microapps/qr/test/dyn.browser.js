@@ -73,7 +73,7 @@ test("390 px phone, light + dark: the whole Kalpa QR Pro dashboard works like a 
       page.on("console", (m) => { if (m.type() === "error" && !/ERR_INTERNET_DISCONNECTED|Failed to load resource/.test(m.text())) problems.push(m.text()); });
       page.on("pageerror", (e) => problems.push(String(e)));
       await page.goto(`${base}/dynamic.html`);
-      if (scheme === "dark") { await page.tap("#theme"); assert.strictEqual(await page.getAttribute("html", "data-theme"), "dark"); }
+      if (scheme === "dark") assert.strictEqual(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(255, 255, 255)", "a dark-mode phone still gets the white page");
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), `${scheme}: wider than 390 px`);
       assert.deepStrictEqual(await smallTaps(page), [], `${scheme}: small taps on the sign-in screen`);
 
@@ -111,6 +111,31 @@ test("390 px phone, light + dark: the whole Kalpa QR Pro dashboard works like a 
       assert.strictEqual(decode(px.d, px.w), short, `${scheme}: downloaded PNG`);
       const [svg] = await Promise.all([page.waitForEvent("download"), page.tap(".pan-qr [data-dl=svg]")]);
       assert.ok(fs.readFileSync(await svg.path(), "utf8").startsWith("<svg"));
+      assert.match(await page.textContent(".pan-qr .linkish"), /colours/, "the panel offers the designer");
+      assert.strictEqual(await page.getAttribute(".pan-qr .linkish", "href"), `./?design=${encodeURIComponent(short)}`);
+
+      // 2b. A design saved on this phone by the free maker (24 Dec 2026): the dashboard's PNG uses it, logo and all, and still scans.
+      if (scheme === "light") {
+        await page.evaluate(() => {
+          const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
+          x.fillStyle = "#e4572e"; x.fillRect(0, 0, 64, 64); x.fillStyle = "#fff"; x.font = "bold 40px sans-serif"; x.fillText("K", 16, 48);
+          localStorage.setItem("kq-design", JSON.stringify({ fg: "#7A1F3D", bg: "#FFFFFF", eye: "#111111", dots: "dots", eyes: "rounded", caption: "Scan for our menu" }));
+          localStorage.setItem("kq-design-logo", c.toDataURL("image/png"));
+        });
+        const [dp] = await Promise.all([page.waitForEvent("download"), page.tap(".pan-qr [data-dl=png]")]);
+        const got = await page.evaluate(async (b64) => {
+          const i = new Image(); i.src = "data:image/png;base64," + b64; await i.decode(); const out = {};
+          for (const w of [300, 600]) { const h = Math.round(w * i.height / i.width), c = document.createElement("canvas"); c.width = w; c.height = h;
+            const x = c.getContext("2d"); x.drawImage(i, 0, 0, w, h); out[w] = Array.from(x.getImageData(0, 0, w, h).data); out["h" + w] = h; }
+          const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0);
+          const d = x.getImageData(0, 0, i.width, i.height).data; let maroon = 0, orange = 0;
+          for (let p = 0; p < d.length; p += 4) { if (d[p] === 0x7a && d[p + 1] === 0x1f && d[p + 2] === 0x3d) maroon++; if (d[p] === 0xe4 && d[p + 1] === 0x57 && d[p + 2] === 0x2e) orange++; }
+          return { out, maroon, orange, tall: i.height > i.width };
+        }, fs.readFileSync(await dp.path()).toString("base64"));
+        assert.ok(got.maroon > 1000 && got.orange > 100 && got.tall, `designed PNG has the colour, the logo and the caption band (${got.maroon}, ${got.orange})`);
+        for (const w of [300, 600]) { const r = jsQR(new Uint8ClampedArray(got.out[w]), w, got.out["h" + w]); assert.strictEqual(r && r.data, short, `designed PNG reads at ${w} px`); }
+        await page.evaluate(() => { localStorage.removeItem("kq-design"); localStorage.removeItem("kq-design-logo"); });
+      }
 
       // 3. Bad link: a plain message, nothing made.
       await page.fill("#createForm [name=target]", "javascript:alert(1)");
@@ -195,6 +220,27 @@ test("390 px phone, light + dark: the whole Kalpa QR Pro dashboard works like a 
       await page.fill("#keyIn", key);
       await page.tap("#signForm [type=submit]");
       await page.waitForSelector("#inView:not(.hidden)");
+
+      // 11b. Picture for review (light only): a code made with a design saved on this phone is drawn with it on screen.
+      if (scheme === "light") {
+        await page.evaluate(() => {
+          const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
+          x.fillStyle = "#e4572e"; x.fillRect(0, 0, 64, 64); x.fillStyle = "#fff"; x.font = "bold 40px sans-serif"; x.fillText("K", 16, 48);
+          localStorage.setItem("kq-design", JSON.stringify({ fg: "#7A1F3D", bg: "#FFFFFF", eye: "#111111", dots: "rounded", eyes: "rounded", caption: "Scan for our menu" }));
+          localStorage.setItem("kq-design-logo", c.toDataURL("image/png"));
+        });
+        // a code made now is drawn with the design on screen too
+        await page.fill("#createForm [name=target]", "kalpalabs.in/offers"); await page.fill("#createForm [name=label]", "Weekend offers");
+        await page.tap("#createForm [type=submit]");
+        await page.waitForFunction(() => Array.from(document.querySelectorAll(".pan-qr img")).some((i) => decodeURIComponent(i.src).includes("#7A1F3D")));
+        assert.ok(await page.locator(".pan-qr .linkish", { hasText: /Change the design/ }).count() >= 1, "the new code's panel says it uses the saved design");
+        await page.waitForTimeout(500);
+        await page.locator(".pan-qr").filter({ has: page.locator(".linkish", { hasText: /Change the design/ }) }).first().scrollIntoViewIfNeeded();
+        await page.evaluate(() => window.scrollBy(0, -260));
+        await page.waitForFunction(() => !document.querySelector("#toast.show"), null, { timeout: 12000 }).catch(() => {}); await page.waitForTimeout(400);
+        await page.screenshot({ path: path.join(ROOT, "design", "shot-pro-dashboard.png") });
+        await page.evaluate(() => { localStorage.removeItem("kq-design"); localStorage.removeItem("kq-design-logo"); });
+      }
 
       // 12. Delete the account: needs DELETE typed and the dialog; afterwards the key no longer works.
       await page.tap("#delAcct");

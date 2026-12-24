@@ -52,14 +52,26 @@
     setTimeout(function () { URL.revokeObjectURL(u); a.remove(); }, 1000);
   }
 
-  // QR of a short link: the same renderer as the free maker (src/render.js), level M, dark on white.
-  function qrSvg(text) { return root.KalpaRender.svg(root.KalpaRender.matrix(text, "M"), { title: text }); }
+  // QR of a short link: the same renderer as the free maker. 24 Dec 2026: if a design is saved on this phone (the
+  // "Design your code" panel on the free page), the dashboard draws with it; a logo raises protection to Highest.
+  function design() { var S = root.KalpaStyle; return S && S.saved ? S.saved() : null; }
+  function rowsFor(text, d) { return root.KalpaRender.matrix(text, d && d.logo ? "H" : "M"); }
+  function qrSvg(text) {
+    var d = design(); if (!d) return root.KalpaRender.svg(root.KalpaRender.matrix(text, "M"), { title: text });
+    return root.KalpaStyle.svg(rowsFor(text, d), d, text);
+  }
   function qrPng(text, cb) {
-    var rows = root.KalpaRender.matrix(text, "M"), q = 4, s = 16, n = rows.length, w = (n + q * 2) * s;
-    var c = el("canvas", { width: w, height: w }), x = c.getContext("2d");
-    x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, w, w); x.fillStyle = "#111111";
-    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (rows[r][k]) x.fillRect((k + q) * s, (r + q) * s, s, s);
-    c.toBlob(cb, "image/png");
+    var d = design();
+    if (!d) {
+      var rows = root.KalpaRender.matrix(text, "M"), q = 4, s = 16, n = rows.length, w = (n + q * 2) * s;
+      var c = el("canvas", { width: w, height: w }), x = c.getContext("2d");
+      x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, w, w); x.fillStyle = "#111111";
+      for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (rows[r][k]) x.fillRect((k + q) * s, (r + q) * s, s, s);
+      return c.toBlob(cb, "image/png");
+    }
+    var draw = function (img) { root.KalpaStyle.canvas(rowsFor(text, d), d, 24, img).toBlob(cb, "image/png"); };
+    if (!d.logo) return draw(null);
+    var im = new Image(); im.onload = function () { draw(im); }; im.onerror = function () { draw(null); }; im.src = d.logo;
   }
 
   // Horizontal bars: [{name, n}] -> an SVG list readable by screen readers (each bar has its own text).
@@ -100,5 +112,5 @@
     for (var i = 0; i < n; i++) list.appendChild(el("li", { class: "code sk", "aria-hidden": "true" }, el("span", { class: "sk-line w60" }), el("span", { class: "sk-line w90" }), el("span", { class: "sk-line w40" })));
   }
 
-  root.KQUi = { el: el, toast: toast, ask: ask, download: download, qrSvg: qrSvg, qrPng: qrPng, bars: bars, columns: columns, skeleton: skeleton };
+  root.KQUi = { hasDesign: function () { return !!design(); }, el: el, toast: toast, ask: ask, download: download, qrSvg: qrSvg, qrPng: qrPng, bars: bars, columns: columns, skeleton: skeleton };
 })(this);

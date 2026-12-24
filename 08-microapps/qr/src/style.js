@@ -41,7 +41,7 @@
     return out;
   }
   /** The centred square the logo may cover, in modules (odd size, at most 22% of the width). */
-  function logoBox(n) { var s = Math.floor(n * 0.22); if (s % 2 === 0) s -= 1; var a = Math.floor((n - s) / 2); return { a: a, s: Math.max(s, 0) }; }
+  function logoBox(n) { var s = Math.floor(n * 0.2); if (s % 2 === 0) s -= 1; var a = Math.floor((n - s) / 2); return { a: a, s: Math.max(s, 0) }; }
 
   /** Geometry in module units (quiet zone included): rects {x,y,w,h,r,fill} and circles {x,y,r,fill}. */
   function shapes(rows, o) {
@@ -52,7 +52,7 @@
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
       if (!rows[r][c] || inEye(r, c, n) || cleared(r, c)) continue;
       if (inAl(r, c)) { out.push({ t: "r", x: c + q, y: r + q, w: 1, h: 1, rc: [0, 0, 0, 0], fill: o.fg }); continue; }
-      if (o.dots === "dots") { out.push({ t: "c", x: c + q + 0.5, y: r + q + 0.5, r: 0.46, fill: o.fg }); continue; }
+      if (o.dots === "dots") { out.push({ t: "c", x: c + q + 0.5, y: r + q + 0.5, r: 0.5, fill: o.fg }); continue; }
       // rounded: a corner is rounded only where both modules beside it are light, so joined modules stay one solid
       // shape (gaps between dark modules are what made scanners miss on large codes)
       var k = o.dots === "rounded" ? 0.5 : 0, up = on(r - 1, c), dn = on(r + 1, c), lf = on(r, c - 1), rt = on(r, c + 1);
@@ -60,7 +60,7 @@
     }
     // eyes: 7x7 ring, 3x3 centre; rounded keeps the square footprint scanners look for
     [[0, 0], [0, n - 7], [n - 7, 0]].forEach(function (p) {
-      var y = p[0] + q, x = p[1] + q, rr = o.eyes === "rounded" ? 1 : 0;
+      var y = p[0] + q, x = p[1] + q, rr = o.eyes === "rounded" ? 0.7 : 0;   // gentle: a big radius breaks the 1:1:3:1:1 finder ratio once blurred
       out.push({ t: "ring", x: x, y: y, s: 7, r: rr * 2, fill: o.eye });
       out.push({ t: "r", x: x + 2, y: y + 2, w: 3, h: 3, rc: [rr, rr, rr, rr], fill: o.eye });
     });
@@ -94,7 +94,33 @@
       '<rect width="100%" height="100%" fill="' + o.bg + '"/>' + body + "</svg>";
   }
 
-  var api = { PAD: PAD, aligns: aligns, check: check, shapes: shapes, svg: svg, pathOf: pathOf, contrast: contrast, logoBox: logoBox, DOTS: DOTS, EYES: EYES, QUIET: QUIET };
+  /** PNG: draws the design on a canvas at `px` per module, from the same paths as the SVG (browser only).
+      `img` is the logo as an image or canvas, or null. */
+  function canvas(rows, opts, px, img) {
+    var o = check(opts); if (o.error) throw new Error(o.error);
+    var g = shapes(rows, o), capH = o.caption ? 6 : 0, c = document.createElement("canvas");
+    c.width = g.size * px; c.height = (g.size + capH) * px;
+    var x = c.getContext("2d"); x.scale(px, px);
+    x.fillStyle = o.bg; x.fillRect(0, 0, g.size, g.size + capH);
+    g.items.forEach(function (it) { x.fillStyle = it.fill; x.fill(new Path2D(pathOf(it)), "evenodd"); });
+    if (g.logo && img) {
+      x.fillStyle = o.bg; x.fillRect(g.logo.x, g.logo.y, g.logo.s, g.logo.s);
+      var s = g.logo.s - 2 * PAD, k = Math.min(s / img.width, s / img.height), w = img.width * k, h = img.height * k;
+      x.drawImage(img, g.logo.x + PAD + (s - w) / 2, g.logo.y + PAD + (s - h) / 2, w, h);
+    }
+    if (o.caption) { x.fillStyle = o.fg; x.font = "700 3px system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"; x.textAlign = "center"; x.fillText(o.caption, g.size / 2, g.size + 3.6); }
+    return c;
+  }
+
+  /** The design saved on this phone by the designer (shared by the free maker and the Pro dashboard), or null. */
+  function saved() {
+    try {
+      var o = JSON.parse(localStorage.getItem("kq-design") || "null"); if (!o) return null;
+      o.logo = localStorage.getItem("kq-design-logo") || ""; return check(o).error ? null : o;
+    } catch (e) { return null; }
+  }
+
+  var api = { canvas: canvas, saved: saved, PAD: PAD, aligns: aligns, check: check, shapes: shapes, svg: svg, pathOf: pathOf, contrast: contrast, logoBox: logoBox, DOTS: DOTS, EYES: EYES, QUIET: QUIET };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.KalpaStyle = api;
 })(this);

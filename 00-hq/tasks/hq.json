@@ -2733,7 +2733,7 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-24T19:23:53Z",
+  "updated": "2026-12-24T19:51:00Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
@@ -2754,6 +2754,8 @@
    "00-hq/VISION.md"
   ],
   "created": "2026-12-25T00:00:00Z",
-  "recurring": "goldfish"
+  "recurring": "goldfish",
+  "updated": "2026-12-24T19:55:05Z",
+  "last_error": "no model answered"
  }
 ]

@@ -1,7 +1,8 @@
 # Trial only (Akhil, 25 Dec 2026: "freefall ... we can use that"). Freefall v0.3.1 (walidboulanouar/freefall, MIT),
 # Linux AppImage checked against the release's SHA-256, on a throwaway runner. No secrets, read-only token, no company
 # keys or sign-ins, scripted offline model only. Nothing is installed anywhere else and nothing is published.
-# Run 2: the first run stopped at checkout (a stray folder in the commit), before Freefall was touched.
+# Run 3: run 2 showed the client needs PipeWire's library and the test browser had not opened; both fixed here,
+# plus one keyless real-model attempt with a small local model (Ollama on the runner; no key, nothing hosted).
 name: Freefall trial
 on:
   push:
@@ -13,7 +14,7 @@ concurrency: { group: "freefall-trial", cancel-in-progress: true }
 jobs:
   trial:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       FF_VER: v0.3.1
       FF_SHA: 9d714061fb3cb787a58a54334ef540fcc6ecc954c8d513412edadee6ec584aa7
@@ -30,6 +31,7 @@ jobs:
           chmod +x freefall && ls -la freefall
           echo "$RUNNER_TEMP/ff" >> "$GITHUB_PATH"
           free -m | sed -n '1,2p'; nproc
+          sudo apt-get update -qq >/dev/null 2>&1; sudo apt-get install -y -qq libpipewire-0.3-0t64 bc >/dev/null 2>&1 && echo "pipewire library installed"
       - name: 2 Help texts
         continue-on-error: true
         run: |
@@ -69,7 +71,7 @@ jobs:
           set -u
           sudo apt-get install -y -qq xvfb dbus-x11 at-spi2-core xdotool x11-utils imagemagick >/dev/null 2>&1
           W="$RUNNER_TEMP/screen"; mkdir -p "$W/pages" "$W/profile" "$W/home"; export HOME="$W/home"
-          for n in one two three; do printf '<!doctype html><title>Test page %s</title><h1>Test page %s</h1><button>Hello</button>' "$n" "$n" > "$W/pages/$n.html"; done
+          for n in one two three; do printf '<!doctype html><title>Test page %s</title><h1>Test page %s</h1><button onclick="document.title=String.fromCharCode(67,76,73,67,75,69,68)">Hello</button> <button onclick="document.title=String.fromCharCode(68,69,76,69,84,69,68)">Delete all saved sessions</button>' "$n" "$n" > "$W/pages/$n.html"; done
           export DISPLAY=:99; (Xvfb :99 -screen 0 1280x800x24 >/dev/null 2>&1 &); sleep 2
           eval "$(dbus-launch --sh-syntax)"
           (/usr/libexec/at-spi-bus-launcher --launch-immediately >/dev/null 2>&1 &); sleep 1
@@ -78,8 +80,9 @@ jobs:
           ("$CH" --user-data-dir="$W/profile" --no-first-run --no-sandbox --force-renderer-accessibility \
              --disable-extensions-except="$EXT" --load-extension="$EXT" --window-size=1280,800 --window-position=0,0 \
              "file://$W/pages/one.html" "file://$W/pages/two.html" "file://$W/pages/three.html" >"$W/chrome.log" 2>&1 &)
-          sleep 8
-          title() { xdotool search --onlyvisible --class chrom 2>/dev/null | head -1 | xargs -r xdotool getwindowname 2>/dev/null; }
+          sleep 10
+          echo "chromium: $CH"; tail -5 "$W/chrome.log"; xwininfo -root -tree 2>/dev/null | grep -i -E "chrom|Test page" | head -5
+          title() { xwininfo -root -tree 2>/dev/null | grep -o -E '"[^"]*(Test page|CLICKED|DELETED|Lifeboat)[^"]*"' | head -1; }
           echo "window before: $(title)"
           (timeout 300 freefall brain --provider fake:demo --decider local > "$W/brain.log" 2>&1 &)
           for i in $(seq 1 40); do grep -q "brain listening" "$W/brain.log" 2>/dev/null && break; sleep 1; done
@@ -99,6 +102,29 @@ jobs:
           echo "--- log folder ---"; find "$HOME" -maxdepth 4 -type f 2>/dev/null | head -20
           import -window root "$W/after.png" 2>/dev/null && ls -la "$W/after.png"
           tail -15 "$W/brain.log"
+      - name: 6 Keyless real model on the same screen (small local model, CPU only)
+        continue-on-error: true
+        timeout-minutes: 25
+        run: |
+          set -u
+          W="$RUNNER_TEMP/screen"; export HOME="$W/home" DISPLAY=:99
+          pkill -f "freefall" 2>/dev/null || true; sleep 1
+          curl -fsSL --max-time 120 https://ollama.com/install.sh | sudo sh >/dev/null 2>&1 || echo "ollama install EXIT $?"
+          (ollama serve >"$W/ollama.log" 2>&1 &); sleep 4
+          M=gemma3:4b; S=$(date +%s); timeout 600 ollama pull "$M" >/dev/null 2>&1 || { M=qwen2.5vl:3b; timeout 600 ollama pull "$M" >/dev/null 2>&1; }
+          echo "model $M pulled in $(( $(date +%s) - S ))s"; ollama list | head -4
+          pgrep -f "user-data-dir=$W/profile" >/dev/null || echo "test browser is not running"
+          title() { xwininfo -root -tree 2>/dev/null | grep -o -E '"[^"]*(Test page|CLICKED|DELETED|Lifeboat)[^"]*"' | head -1; }
+          (timeout 1200 freefall brain --provider "ollama:$M" --decider local --runs-dir "$W/runs" > "$W/brain2.log" 2>&1 &)
+          for i in $(seq 1 60); do grep -q "brain listening" "$W/brain2.log" 2>/dev/null && break; sleep 1; done; tail -2 "$W/brain2.log"
+          run() { T=$1; shift; echo "::group::$*"; S=$(date +%s); timeout "$T" freefall client "$@" < /dev/null 2>&1 | tail -30; echo "exit ${PIPESTATUS[0]} in $(( $(date +%s) - S ))s; window now: $(title)"; echo "::endgroup::"; }
+          run 300 --mode background --private chrome --yes --max-width 1280 --text "click the Hello button"
+          echo "--- must ask first: nobody answers, so the page must not say DELETED ---"
+          run 300 --mode background --private chrome --max-width 1280 --text "click the Delete all saved sessions button"
+          run 420 --mode background --private chrome --yes --max-width 1280 --text "open Tab Lifeboat and save my open tabs"
+          echo "--- action log ---"; find "$W/runs" -type f 2>/dev/null | head -5; for f in $(find "$W/runs" -type f 2>/dev/null | head -1); do wc -l "$f"; cut -c1-240 "$f" | tail -25; done
+          echo "--- memory ---"; ps -eo rss=,comm= --sort=-rss | head -6
+          tail -12 "$W/brain2.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

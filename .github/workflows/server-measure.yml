@@ -14,11 +14,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { box: gold, host: "${{ vars.ORACLE_HOST }}" }
-          - { box: n8n, host: "${{ vars.N8N_ORACLE_HOST || '129.159.237.246' }}" }
+          - { box: gold }
+          - { box: n8n }
     steps:
       - name: Measure ${{ matrix.box }} (read-only)
-        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ matrix.host }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ matrix.box == 'gold' && vars.ORACLE_HOST || vars.N8N_ORACLE_HOST || '129.159.237.246' }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
         run: |
           set -uo pipefail
           echo "::add-mask::$HOST"
@@ -27,6 +27,10 @@ jobs:
           install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::server does not answer on SSH"; rm -f ~/.ssh/k; exit 1; }
           ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' <<'REMOTE' || echo "::error::SSH login failed"
+          echo "== gold service now"; date -u; systemctl is-active kalpa-mt5 2>/dev/null; systemctl show kalpa-mt5 -p ActiveEnterTimestamp -p MemoryCurrent -p MemoryPeak -p CPUUsageNSec 2>/dev/null
+          echo "== wine and mt5 processes (names only)"; ps -eo pid,user,comm,%cpu,%mem,rss,etimes --sort=-rss | grep -iE "wine|terminal|mt5|metatrader|start.exe|explorer|services.exe|winedevice" | head -n 15
+          echo "== sar memory today (every 10 min)"; (LC_ALL=C sar -r 2>/dev/null | awk 'NR<4 || NR%3==0' | tail -n 60) || true
+          echo "== sar cpu and memory daily averages, last 7 days"; for f in $(ls -t /var/log/sysstat/sa[0-9]* 2>/dev/null | head -n 7); do echo "$f $(LC_ALL=C sar -u -f $f 2>/dev/null | tail -n 1)"; echo "   mem $(LC_ALL=C sar -r -f $f 2>/dev/null | tail -n 1)"; echo "   max %memused $(LC_ALL=C sar -r -f $f 2>/dev/null | awk '$1 ~ /^[0-9]/ && $5+0>m {m=$5+0} END{print m}')  min idle $(LC_ALL=C sar -u -f $f 2>/dev/null | awk '$1 ~ /^[0-9]/ && $2=="all" {if(min==""||$NF+0<min) min=$NF+0} END{print min}')  max swap%used $(LC_ALL=C sar -S -f $f 2>/dev/null | awk '$1 ~ /^[0-9]/ && $4+0>m {m=$4+0} END{print m}')"; done
           echo "== os"; . /etc/os-release; echo "$PRETTY_NAME"; uname -m; uname -r
           echo "== cpu"; nproc; lscpu | grep -E "Model name|Thread|Core|Socket|MHz|Hypervisor" | sed 's/  */ /g'
           echo "== uptime and load"; uptime; cat /proc/loadavg

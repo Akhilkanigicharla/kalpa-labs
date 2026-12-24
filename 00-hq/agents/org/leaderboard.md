@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-24T08:56:57Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-24T09:10:29Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -22,7 +22,7 @@ _Updated 2026-12-24T08:56:57Z. Stars from reviewer scores, real outcomes and Sir
 | 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★½ 3.5 | 55 (26) | keep |
 | 17 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 10 (6) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
-| 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 25 (10) | keep |
+| 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★ 3.0 | 26 (10) | keep |
 | 20 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
 | 21 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 16 (6) | keep |
 | 22 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★ 3.0 provisional | 7 (3) | keep |

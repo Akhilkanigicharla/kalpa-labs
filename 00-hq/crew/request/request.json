@@ -6,11 +6,11 @@
  ],
  "built": "A sales desk on free models, switched off until SALES_DESK=on. Every day at 10:00 IST it takes the newest Kalpa Leads list and keeps only organisations we may lawfully write to. A model writes one personal email each from facts on their own website, code checks it, and Akhil gets a card in his private Telegram chat with the full text and address. The card's Open in Gmail button fills the email in his own Gmail and he presses Send; nothing emails by itself. After 4 working days with no reply, one follow-up card comes, then the deal closes. The builder claims: never EU or UK cold; never webmail or a person's address cold; US only with a business postal address; at most 5 a day, one per domain; anyone who said stop is never written to again; the pipeline is kept private, never in git; taps.json stores hashed ids only, no address. The repository is PUBLIC on GitHub. After round 1 the pipeline and the leads list are stored only encrypted (box.sh, secret SALES_KEY) and the desk stops when they are missing or older than the last count.",
  "tested": [
-  "test_desk.py: 76 offline checks pass; the new ones failed on the old code",
+  "test_desk.py: 77 offline checks pass; the new ones failed on the old code",
   "test_kalpa_leads.py: 34 pass",
   "test_autopilot.py passes"
  ],
- "commit": "940b3af8d37f047e8e0a930ffad4f5d52a29b33a",
+ "commit": "455fc26a9b0a92361fcc326875c27aa7a4ce52f9",
  "files": [
   "00-hq/sales/desk/rules.py",
   "00-hq/sales/desk/desk.py",
@@ -215,9 +215,9 @@
      "id": "R1-12",
      "severity": "low",
      "kind": "security",
-     "quote": "          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '0' }}",
+     "quote": "          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}",
      "problem": "Akhil's personal Telegram chat id is hardcoded as a fallback in a public repository, and cards with full email addresses default to that chat even when the CEO_CHAT_ID variable was deliberately left unset.",
-     "proof": "With vars.CEO_CHAT_ID undefined the expression evaluates to '0', so any run with a bot token present sends the pipeline (names, addresses, email text) to chat 1905524851; the id is visible to anyone reading the public workflow.",
+     "proof": "With vars.CEO_CHAT_ID undefined the expression evaluates to '1905524851', so any run with a bot token present sends the pipeline (names, addresses, email text) to chat 1905524851; the id is visible to anyone reading the public workflow.",
      "fix": "Remove the hardcoded fallback and skip card delivery (dry-run style) when CEO_CHAT_ID is not set.",
      "file": ".github/workflows/sales-desk.yml",
      "proven": true,

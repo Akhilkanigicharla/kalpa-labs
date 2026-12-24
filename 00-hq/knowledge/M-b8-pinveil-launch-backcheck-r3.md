@@ -1,5 +1,7 @@
 # M-b8-pinveil-launch-backcheck-r3 · Meaning check of the Telugu and Hindi posts: M-b8-pinveil-launch
 
+_Review (Claude, 24 Dec 2026): WAIT. Do not post. PinVeil is being rebuilt (Sir called it poor on 23 Dec) and has not passed the production-grade check. "Cameras and AI cannot read" is an absolute claim we cannot prove: say what it does (reshuffles the keys after every tap) instead._
+
 _Agent: Setu · model @cf/zai-org/glm-4.7-flash · Vigil: PASS (@cf/openai/gpt-oss-20b, accuracy 5/5 usefulness 5/5 complete 5/5 rules 5/5) · 2026-12-23T20:24:59Z · status: waits for the free editor (closer.py)_
 
 POST 1 TE: OK | back: Fixed PIN pads on kiosks can expose PIN data. Introducing PinVeil, a drop-in web component for shared screens that cameras and AI cannot read. Every mode reshuffles the numbers after every tap.

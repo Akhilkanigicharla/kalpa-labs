@@ -94,12 +94,12 @@ let n = 0; const ok = (name) => { n++; console.log("  ✓", name); };
   const ref1 = RF.ref("919811100001", dIso, slot);
   assert.deepStrictEqual(rem("919811100001").template.components.filter((x) => x.type === "button").map((x) => x.parameters[0].payload), ["R1:confirm:" + ref1, "R1:reschedule:" + ref1, "R1:cancel:" + ref1]);
   assert.strictEqual(rem("919811100003"), undefined, "said STOP → no reminder");
-  assert.strictEqual(store.reminder_log.filter((r) => r.client_id === "s2").length, 2); assert.strictEqual(store.reminder_log[0].wamid, "wamid.REM");
+  assert.strictEqual(store.reminder_log.filter((r) => r.client_id === "s2").length, 2); assert.strictEqual(store.reminder_log.find((r) => r.client_id === "s2").wamid, "wamid.REM"); // s2 only: other salons' rows depend on the clock
   ok("reminders: Telugu + Hinglish templates, Confirm/Reschedule/Cancel payloads, logged; STOP respected");
 
   // 6. Delivery receipts move the log forward only
   for (const st of ["delivered", "read", "delivered"]) await post({ metadata: { phone_number_id: "PNR" }, statuses: [{ id: "wamid.REM", status: st, recipient_id: "919811100001" }] });
-  assert.ok(store.reminder_log.every((r) => r.status === "read")); ok("delivery receipts: sent → delivered → read, never backwards");
+  assert.ok(store.reminder_log.filter((r) => r.client_id === "s2").every((r) => r.status === "read")); ok("delivery receipts: sent → delivered → read, never backwards");
 
   // 7. Taps: Confirm (Telugu customer), a stale tap, Cancel → slot free again
   await inbound({ type: "button", button: { payload: "R1:confirm:" + ref1, text: "ఖాయం చేయండి" } }, "919811100001", "PNR");

@@ -1,7 +1,7 @@
 {
   "_about": "The only jobs the screen hand may do. A job is fixed text on fixed sites; nothing typed at run time can change it. Add a job here by pull request only.",
   "freefall": {"version": "v0.3.1", "sha256": "9d714061fb3cb787a58a54334ef540fcc6ecc954c8d513412edadee6ec584aa7"},
-  "model": "ollama:gemma3:4b",
+  "model": "ollama:qwen2.5vl:7b",
   "jobs": {
     "home-check": {
       "what": "look at the Kalpa Labs home page like a first-time customer",

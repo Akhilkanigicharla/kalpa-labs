@@ -1,5 +1,8 @@
 # Two build sessions, one roadmap (set up 18 Oct 2026)
 
+> **24 Dec 2026 (A620):** claims now go through `python3 00-hq/crew/crew.py`, which also covers the free builder's queue
+> (`00-hq/crew/README.md`). It needs no push to `main`. The lanes below still say who takes which world; rule 2 is replaced.
+
 Akhil runs two Claude cloud sessions on this repo at the same time. GitHub `main` is the only shared state: there is no other link between them. Split the Agent queue by lane so they never build the same thing.
 
 ## Lanes

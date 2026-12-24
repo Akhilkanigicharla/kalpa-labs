@@ -3,7 +3,7 @@
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { createHmac } from "node:crypto";
-import { createDodo, confirmDodo, restoreUnlock, checkUnlock, createPaypal, payPage, dodoReady } from "../netlify/functions/_apps/pay-core.mjs";
+import { createDodo, confirmDodo, restoreUnlock, checkUnlock, createPaypal, payPage, dodoReady, product } from "../netlify/functions/_apps/pay-core.mjs";
 import { dodoAppWebhook } from "../netlify/functions/_apps/webhook.mjs";
 import { getSale, _reset } from "../netlify/functions/_apps/sales.mjs";
 import { dodoKeys, dodoState, toPid, fromPid, productEnv } from "../netlify/functions/_apps/dodo.mjs";
@@ -24,6 +24,9 @@ const post = (url, body, headers = {}) => new Request(`https://kalpalabs.dpdns.o
 const J = (obj, status = 200) => new Response(JSON.stringify(obj), { status });
 
 beforeEach(() => { _reset(); });
+// 24 Dec 2026: the photo offers ship paused until /apps/photo/ is live (app-pay.test.mjs checks that); the Dodo flow is
+// still tested with them switched on.
+for (const id of ["photo-in", "photo-intl"]) product(id).on_sale = true;
 
 // Dodo, faked: a $4.99 payment for photo-intl (Dodo adds the buyer's VAT, so total_amount is more than the catalog price).
 function fakeDodo({ status = "succeeded", item = "photo-intl", product = "pdt_photo123", refunds = [], disputes = [], checkoutUrl = "https://test.checkout.dodopayments.com/session/cks_1" } = {}) {

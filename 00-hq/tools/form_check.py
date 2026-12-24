@@ -34,7 +34,8 @@ FORMS = {
     ("01-botbhai/botbhai/web/onboard.html", "form"): {"test": "01-botbhai/botbhai/tools/test_onboard_ui.py", "reader": "BotBhai onboarding queue", "phone": "owner alerts go to it", "fields": "3 steps after the owner has said yes: the bot is built from these answers"},
 }
 # Forms where nothing is sent to Kalpa: sign-in boxes, chat boxes, calculators, tools that run in the browser.
-NOT_LEADS = {"ask", "compose", "signin-form", "standForm", "sbForm", "signupForm", "emptyForm", "originForm", "newForm", "star-form", "days-form", "who"}
+NOT_LEADS = {"ask", "compose", "signin-form", "standForm", "sbForm", "signupForm", "emptyForm", "originForm", "newForm", "star-form", "days-form", "who",
+             "signForm", "createForm", "restoreForm"}  # QR Pro owner app (08-microapps/qr/dynamic.html): sign-in + in-browser create/restore tools, not lead capture
 PAGES = ["00-hq/site/**/*.html", "00-hq/site/netlify/functions/**/*.mjs", "01-botbhai/botbhai/web/onboard.html", "04-extensions/site/*.html",
          "04-extensions/src/entrypoints/feedback/index.html",
          "06-finops/design/landing.html", "02-jobcard/apps/*/*.html", "08-microapps/qr/*.html", "08-microapps/pinveil/*.html"]

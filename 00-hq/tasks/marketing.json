@@ -6866,7 +6866,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
   ],
-  "updated": "2026-12-24T11:03:16Z",
+  "updated": "2026-12-24T14:27:54Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -6906,7 +6906,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-24T11:06:34Z",
+  "updated": "2026-12-24T13:48:55Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -6975,5 +6975,36 @@
    "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ]
+ },
+ {
+  "id": "M-b4-tab-lifeboat-2026w52-audience",
+  "world": "marketing",
+  "priority": "P0",
+  "owner": "Janata",
+  "playbook": "mkt-audience",
+  "kind": "mkt_research",
+  "title": "Audience notes: M-b4-tab-lifeboat-2026w52",
+  "details": "Follow your SOP. Write the audience notes for this card from the files only.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Fundamental Rights in India; Reserve Bank of India; Staff Selection Commission; Supreme Court of India; Clint Eastwood's speech at the 2012 Republican National Convention.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
+  "status": "todo",
+  "created": "2026-12-24T00:00:00Z",
+  "campaign": "M-b4-tab-lifeboat-2026w52",
+  "stage": "audience",
+  "round": 1,
+  "product": "b4-tab-lifeboat",
+  "camp_world": "b4",
+  "topics": [],
+  "context_chars": 14000,
+  "crew_version": 3,
+  "read": [
+   "00-hq/knowledge/marketing/cards/M-b4-tab-lifeboat-2026w52.md",
+   "04-extensions/store/listing.md",
+   "00-hq/marketing/brands/b4.json",
+   "04-extensions/README.md",
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ],
+  "updated": "2026-12-24T14:24:29Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable"
  }
 ]

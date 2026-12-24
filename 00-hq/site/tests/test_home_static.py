@@ -60,6 +60,15 @@ class Home(unittest.TestCase):
         self.assertIn('data-i="ft0">6 products', HTML)
         self.assertNotIn("Seven products", HTML)
 
+    def test_home_shows_every_product(self):  # 24 Dec 2026 (Akhil: show every developed product on the main page)
+        home = (SITE / "index.html").read_text(encoding="utf-8")
+        cards = re.findall(r'<article class="pc">.*?<h3>([^<]+)</h3>', home)
+        self.assertEqual(len(cards), 12, cards); self.assertNotIn("Trading Lab", cards)  # Trading Lab is own use, never for sale
+        self.assertIn(f'<b class="gold">{len(cards)}</b>', home); self.assertIn(f'data-i="ft0">{len(cards)} products', home)
+        section = re.findall(r'id="all-products".*?</section>', home, re.S)[0]
+        for k in re.findall(r'data-i="(\w+)"', section):
+            self.assertIn(k + ":", JS, "Telugu missing for " + k)
+
     def test_product_copy_matches_the_shop_and_extension(self):  # audit fix 6
         self.assertNotIn("payment page soon", JS)
         self.assertIn("all 6 for ₹499", JS)

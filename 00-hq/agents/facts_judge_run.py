@@ -55,22 +55,25 @@ def or_call(messages):
 
 
 def main():
-    rows, bad = [], 0
+    rows, ready, fix, unchecked = [], 0, 0, 0
     sheets = {}
     for title, sheet_name, body in drafts(os.path.join(LAUNCH, "drafts.md")):
         sheet = sheets.get(sheet_name) or (open(os.path.join(LAUNCH, sheet_name), encoding="utf-8").read() if sheet_name else "")
         sheets[sheet_name] = sheet
         gate = facts_check.check(body, sheet, kind="mkt_copy")
         label, issues = facts_judge.judge(body, sheet, or_call)
-        fix = bool(gate) or label == "FIX"
-        if fix:
-            bad += 1
-        rows.append((title, "FIX" if gate else "PASS", label, (gate + issues)[:4]))
-    print("| draft | gate | judge | issues |\n|---|---|---|---|")
-    for title, g, j, iss in rows:
-        print(f"| {title} | {g} | {j} | {'; '.join(iss) if iss else '-'} |")
-    print(f"\n{len(rows)} drafts, {bad} need a fix" + ("" if os.environ.get("OPENROUTER_API_KEY") else "  (no judge key: gate only)"))
-    return 1 if bad else 0
+        # Fail closed: a draft is READY only when the gate is clean AND the judge grounded every claim.
+        state = "FIX" if (gate or label == "FIX") else ("UNCHECKED" if label == "UNCHECKED" else "READY")
+        ready += state == "READY"
+        fix += state == "FIX"
+        unchecked += state == "UNCHECKED"
+        rows.append((title, state, (gate + issues)[:4]))
+    print("| draft | state | issues |\n|---|---|---|")
+    for title, state, iss in rows:
+        print(f"| {title} | {state} | {'; '.join(iss) if iss else '-'} |")
+    print(f"\n{len(rows)} drafts: {ready} ready, {fix} need a fix, {unchecked} not checked yet (held out of the approval "
+          f"queue, re-checked next run)" + ("" if os.environ.get("OPENROUTER_API_KEY") else "  [no judge key: gate ran, judge pending]"))
+    return 1 if (fix or unchecked) else 0   # green only when every draft is grounded-checked and clean
 
 
 if __name__ == "__main__":

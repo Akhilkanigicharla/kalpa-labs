@@ -802,7 +802,7 @@
   "owner": "Deals",
   "title": "Telugu Deals: one channel post template for today's calculator",
   "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "05-deals/PLAN.md"
@@ -820,7 +820,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b5-post-20261223.md"
+  "output": "00-hq/knowledge/R-b5-post-20261223.md",
+  "reviewed": "2026-12-24T00:33:31Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b5-post-20261224)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b5-post-20261224",

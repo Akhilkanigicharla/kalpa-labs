@@ -2178,15 +2178,15 @@
   "owner": "Kavi",
   "playbook": "marketing-content-creator",
   "title": "Social post draft for BotBhai (rotating vertical)",
-  "details": "Write a single social‑media post (≈80 words) that promotes BotBhai for one of the three verticals (gym, salon, real‑estate). The post should highlight a specific use‑case, include the price tier, a relevant emoji, and a short CTA (“DM us for a free demo”). Verify that the post mentions the vertical explicitly and uses the brand voice from the docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "details": "Write a single social‑media post (≈80 words) that promotes BotBhai for one of the three verticals (gym, salon, real‑estate). The post should highlight a specific use‑case, include the price tier, a relevant emoji, and a short CTA (“DM us for a free demo”). Verify that the post mentions the vertical explicitly and uses the brand voice from the docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): claim problems: whatsapp api claim: \"whatsapp business api\" is not backed by the repo files (cut it or mark it UNVERIFIED); leaked working (our prompt's labels): \"Vigil\": a reader can't use this; cut it; leaked working (talks about the prompt): \"the prompt asks\": a reader can't use this; cut it",
+  "status": "todo",
   "read": [
    "01-botbhai/docs/ADDONS.md",
    "01-botbhai/docs/OFFER.md"
   ],
   "created": "2026-12-23T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-24T00:25:55Z",
+  "updated": "2026-12-24T00:33:31Z",
   "kind": "copy",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-120b",
@@ -2201,7 +2201,8 @@
    "complete": 5,
    "rules": 4
   },
-  "output": "00-hq/knowledge/CEO-b1-20261223-3.md"
+  "output": "00-hq/knowledge/CEO-b1-20261223-3.md",
+  "editor_fix": 1
  },
  {
   "id": "R-b1-post-20261224",

@@ -1,22 +1,22 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-23T23:58:08Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-24T00:33:33Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
 | 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 19 (19) | keep |
-| 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 17 (17) | keep |
-| 3 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 17 (17) | keep |
-| 4 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 16 (16) | keep |
+| 2 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 17 (17) | keep |
+| 3 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 17 (17) | keep |
+| 4 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 17 (17) | keep |
 | 5 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 16 (16) | keep |
 | 6 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 16 (16) | keep |
-| 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 20 (19) | keep |
+| 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★½ 4.5 | 21 (20) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 20 (17) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 6 (6) | keep |
-| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★½ 3.5 | 46 (29) | keep |
-| 11 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 112 (63) | keep |
+| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★½ 3.5 | 47 (30) | keep |
+| 11 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 113 (63) | keep |
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 55 (31) | keep |
-| 13 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 19 (12) | keep |
+| 13 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 20 (12) | keep |
 | 14 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 66 (33) | keep |
 | 15 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 70 (34) | keep |
 | 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★½ 3.5 | 54 (26) | keep |
@@ -33,10 +33,10 @@ _Updated 2026-12-23T23:58:08Z. Stars from reviewer scores, real outcomes and Sir
 | 27 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 28 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 7 (2) | keep |
 | 29 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 30 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 13 (2) | keep |
+| 30 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 14 (2) | keep |
 | 31 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 5 (1) | keep |
 | 32 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 17 (2) | keep |
-| 33 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 21 (2) | keep |
+| 33 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 22 (2) | keep |
 | 34 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 35 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 36 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |

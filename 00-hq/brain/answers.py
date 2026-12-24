@@ -209,8 +209,22 @@ class Answers:
         return ("Every free AI model is at its limit right now, so this comes straight from the records, without an AI "
                 "summary:\n" + "\n".join(f"- {x}" for x in lines))
 
+    def cached(self, question, minutes=60):
+        """The same question answered by a model in the last hour: reuse it (24 Dec 2026, Akhil: "Stay fully free").
+        Kept short because live facts (open PRs, sales) move; a records-only answer is never reused."""
+        key, cut = " ".join(re.findall(r"[a-z0-9]+", question.lower())), (now_utc() - timedelta(minutes=minutes)).isoformat()[:19]
+        for e in reversed(self.st.d.get("asks_log", [])):
+            if e["at"] >= cut and e.get("key") == key and not str(e.get("model", "")).startswith("no AI"):
+                return e["a"] + f"\n(same question at {e['at'][11:16]} UTC: answer reused, no new model call)"
+        return None
+
     def answer(self, question):
         """Akhil asks anything in the bot: an answer with its sources, from the `ask` route (long-context models first)."""
+        again = self.cached(question)
+        if again:
+            self.say(again)
+            self.st.log("answer", model="cache", sources=0, cited=0)
+            return again
         if self.st.today("asks") >= self.cfg["limits"]["asks_per_day"]:
             self.say("Today's questions are used up (free model budget). Ask again tomorrow.")
             return None
@@ -242,7 +256,8 @@ class Answers:
         out = body + (f"\n\nSources: {cite}" if cite else "") + f"\n({model})"
         self.say(out)
         log = self.st.d.setdefault("asks_log", [])  # kept on the server only (never in the journal, which status prints)
-        log.append({"at": now_utc().isoformat()[:19], "q": redact(question)[:300], "a": out[:900], "model": model})
+        log.append({"at": now_utc().isoformat()[:19], "q": redact(question)[:300], "a": out[:900], "model": model,
+                    "key": " ".join(re.findall(r"[a-z0-9]+", question.lower()))})
         del log[:-40]
         self.st.log("answer", model=model, sources=len(hits), cited=len(used))
         return out

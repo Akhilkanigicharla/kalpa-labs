@@ -6866,7 +6866,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-copy.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md"
   ],
-  "updated": "2026-12-24T15:22:49Z",
+  "updated": "2026-12-24T16:09:40Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -7003,7 +7003,7 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ],
-  "updated": "2026-12-24T15:22:03Z",
+  "updated": "2026-12-24T16:07:47Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable"
  }

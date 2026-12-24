@@ -57,7 +57,7 @@ function tidy(v, max, { lines = false } = {}) {
 // {ok:true, review} or {ok:false, error} from the form's JSON. Rating 1-5 is required; consent must be exactly true.
 export function cleanReview(b) {
   if (!b || typeof b !== "object") return { ok: false, error: "Please fill in the form again." };
-  if (b.website) return { ok: false, error: "Please reload the page and try again." };   // honeypot: a field people never see
+  if (b.website) return { ok: false, error: "That did not go through. Please press the button once more." };   // honeypot: a field people never see
   const rating = Number(b.rating);
   if (!Number.isInteger(rating) || rating < 1 || rating > 5) return { ok: false, error: "Please choose a star rating from 1 to 5." };
   if (String(b.text ?? "").length > MAX_TEXT) return { ok: false, error: `Please keep the review under ${MAX_TEXT} characters.` };

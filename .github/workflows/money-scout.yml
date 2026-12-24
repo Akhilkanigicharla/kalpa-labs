@@ -1,0 +1,87 @@
+# Money scout (A583, 00-hq/money-scout): Kalpa keeps finding ways to earn, worldwide, and learns from results.
+# Every 30 minutes the Oracle timer starts it (kalpa_timer.py :15 and :45); a new reel note on main starts it at once;
+# GitHub's own cron is only a backstop. Free sources (GitHub, Hacker News, Reddit, Hugging Face, arXiv, Akhil's reels) and
+# free models only; no Claude. Hot ideas reach Akhil's private Telegram chat with Build / Skip; nothing is posted, bought or sent.
+# Pull requests: tests, then a live read of the sources with no Telegram and nothing saved, to show the first ranked list.
+name: money-scout
+on:
+  pull_request:
+    paths: ["00-hq/money-scout/**", ".github/workflows/money-scout.yml"]
+  push:
+    branches: [main]
+    paths: ["00-hq/research/reels*.md"]
+  schedule:
+    - cron: "45 */3 * * *"   # backstop only; the Oracle timer is the clock
+  workflow_dispatch:
+    inputs:
+      cmd: { description: "run (default), recheck (old ideas) or products (product scores)", default: "run" }
+permissions: { contents: read }
+concurrency: { group: money-scout, cancel-in-progress: false }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 00-hq/money-scout/test_scout.py
+  preview:
+    if: github.event_name == 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Live read, nothing saved or sent
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python3 00-hq/money-scout/scout.py run --dry-run | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 00-hq/money-scout/scout.py recheck | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 00-hq/money-scout/scout.py products >> "$GITHUB_STEP_SUMMARY"
+          python3 00-hq/money-scout/report.py >> "$GITHUB_STEP_SUMMARY"
+          python3 00-hq/money-scout/board.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: money-scout-preview
+          path: |
+            00-hq/status/money-scout.json
+            00-hq/money-scout/board.html
+            00-hq/money-scout/products.md
+          retention-days: 7
+          if-no-files-found: ignore
+  scout:
+    if: github.event_name != 'pull_request'
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scout, score, hand off, measure, learn
+        env:
+          CMD: ${{ inputs.cmd || 'run' }}
+          GITHUB_TOKEN: ${{ github.token }}
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+        run: |
+          case "$CMD" in run|recheck|products) ;; *) echo "cmd must be run, recheck or products"; exit 2;; esac
+          python3 00-hq/money-scout/scout.py "$CMD" | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 00-hq/money-scout/board.py
+      - name: Save (public facts, scores and agent tasks only)
+        env: { CMD: "${{ inputs.cmd || 'run' }}" }
+        run: |
+          git config user.name "kalpa-money-scout"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add 00-hq/money-scout 00-hq/status/money-scout.json 00-hq/agents/org/pipeline.json 00-hq/agents/org/audit.jsonl \
+                  00-hq/agents/org/ideas.json 00-hq/tasks 00-hq/agents/memory 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "money scout: $CMD $(date -u +%FT%TZ)"
+          for _ in 1 2 3 4; do git pull --rebase -q && git push -q && exit 0; git rebase --abort 2>/dev/null || true; sleep $((RANDOM % 10 + 3)); done; exit 1

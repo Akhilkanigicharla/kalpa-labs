@@ -22,13 +22,15 @@ check(K.due(U(15, 35)) == [], "nothing at :35")
 check(K.due(U(3, 5)) == ["worlds-health.yml"], "worlds health hourly (03:05 = 08:35 IST note)")
 check(K.due(U(3, 10)) == ["live-rooms.yml"] and K.due(U(4, 10)) == [] and K.due(U(19, 10)) == [], "live rooms odd hours 03-17")
 check("gold-demo-daily.yml" in K.due(U(16, 30)), "gold demo check 22:00 IST on a weekday")
-check(sum(len(K.due(U(h, m))) for h in range(24) for m in range(0, 60, 5)) == 48 + 12 + 1 + 24 + 8 + 1 + 1 + 3 + 8 + 5, "111 starts on an odd weekday (daily CEO job, autoship, job alerts and 5 deals slots included)")
+check(sum(len(K.due(U(h, m))) for h in range(24) for m in range(0, 60, 5)) == 48 + 12 + 1 + 24 + 8 + 1 + 1 + 3 + 8 + 5 + 48, "159 starts on an odd weekday (daily CEO job, autoship, job alerts 5 deals slots and the money scout included)")
 check(K.due(datetime(2026, 12, 18, 6, 35, tzinfo=timezone.utc)) == ["facts-audit.yml"] and K.due(U(6, 35)) == [], "free audit on even days 12:05 IST")
 check(K.due(U(3, 40)) == ["ceo-autopilot.yml"] and "ceo-autopilot.yml" not in K.due(U(3, 45)), "daily CEO money job at 09:10 IST")
 check(K.due(U(4, 25)) == ["autoship.yml"] and K.due(U(10, 25)) == ["autoship.yml"] and K.due(U(14, 55)) == ["autoship-deploy.yml"],
       "autoship 09:55 + 15:55 IST, deploy check 20:25 IST")
-check(K.due(U(1, 45)) == ["job-alerts.yml"] and K.due(U(15, 45)) == ["job-alerts.yml"] and K.due(U(2, 45)) == [] and K.due(U(17, 45)) == [],
+check(K.due(U(1, 45)) == ["job-alerts.yml", "money-scout.yml"] and K.due(U(15, 45)) == ["job-alerts.yml", "money-scout.yml"]
+      and K.due(U(2, 45)) == ["money-scout.yml"] and K.due(U(17, 45)) == ["money-scout.yml"],
       "job alerts 07:15-21:15 IST every 2 h")
+check(K.due(U(8, 15)) == ["money-scout.yml"] and K.due(U(8, 45)) == ["money-scout.yml"], "money scout every 30 min")
 check(K.due(U(3, 35)) == ["deals-poster.yml"] and K.due(U(7, 5)) == ["worlds-health.yml", "deals-poster.yml"]
       and "deals-poster.yml" in K.due(U(16, 5)) and "deals-poster.yml" in K.due(U(12, 5)) and "deals-poster.yml" in K.due(U(14, 35)), "deals poster 5 min after each IST slot")
 check("deals-poster.yml" not in K.due(U(5, 5)) and "deals-poster.yml" in K.due(datetime(2026, 12, 13, 5, 5, tzinfo=timezone.utc)),
@@ -47,7 +49,7 @@ def fake(method, url, headers=None, body=None):
 check(K.run(U(18, 50), {}, "tok", fake) == ["n8n 200", "agents.yml 204", "heartbeat.yml 204"], "ping + 2 starts")
 check(calls[1][1].endswith("/actions/workflows/agents.yml/dispatches") and calls[1][0] == "POST" and calls[1][2] == "Bearer tok", "dispatch call")
 check(K.run(U(20, 20), {}, "", fake) == ["skip agents.yml (no GitHub token)"], "no token: no start, no ping at night")
-check(K.run(U(10, 15), {"N8N_PING_URL": "https://x.example/healthz"}, "", fake) == ["n8n 200"] and calls[-1][1] == "https://x.example/healthz", "ping url from timer.env")
-check(K.run(U(10, 15), {}, "", lambda *a, **k: "error URLError") == ["n8n error URLError"], "network error is reported, not raised")
+check(K.run(U(10, 10), {"N8N_PING_URL": "https://x.example/healthz"}, "", fake) == ["n8n 200"] and calls[-1][1] == "https://x.example/healthz", "ping url from timer.env")
+check(K.run(U(10, 10), {}, "", lambda *a, **k: "error URLError") == ["n8n error URLError"], "network error is reported, not raised")
 check(K.main(["--now", "2026-12-11T15:30:00Z", "--dry-run"]) == 0, "dry run")
 print(f"PASS kalpa timer: {n} checks")

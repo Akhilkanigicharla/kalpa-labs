@@ -17,7 +17,7 @@
       </header>
       <div class="rule-dots" aria-hidden="true"></div>
       <nav class="jump" aria-label="On this page">
-        <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#share-a">Share &amp; invite</a><a href="#sched-a">Schedules</a><a href="#packs-a">Starter packs</a><a href="#auto-a">Auto groups</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#h-auto-a">Settings</a><a href="#pro">Pro</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a>
+        <a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#share-a">Share &amp; invite</a><a href="#sched-a">Schedules</a><a href="#packs-a">Starter packs</a><a href="#auto-a">Auto groups</a><a href="#import">Import</a><a href="#h-file-a">Backup file</a><a href="#points-a">Restore points</a><a href="#h-auto-a">Settings</a><a href="#pro">Pro</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a>
       </nav>
 
       <section class="card proof" aria-labelledby="h-proof">
@@ -65,6 +65,23 @@
         </ul>
       </section>
 
+      <!-- v2.8 restore points (lib/points.ts, entrypoints/options/points-ui.ts) -->
+      <section id="points-a" class="card" aria-labelledby="h-points">
+        <h2 id="h-points">Restore points</h2>
+        <p>Copies kept apart from the 5-minute snapshots, so new snapshots never push them out. Each one is sealed and test-restored, so you know it will come back.</p>
+        <label class="check"><input id="pt-start" type="checkbox" /> When the browser starts: the tabs from before it closed or crashed</label>
+        <label class="field" for="pt-limit">When my open tabs pass this many</label>
+        <input id="pt-limit" type="number" min="10" max="2000" step="1" inputmode="numeric" placeholder="Off" />
+        <label class="field" for="pt-daily">Every day at this time (Pro)</label>
+        <input id="pt-daily" type="time" />
+        <label class="field" for="pt-keep">How many to keep</label>
+        <input id="pt-keep" type="number" min="1" max="30" step="1" inputmode="numeric" />
+        <p id="pt-max" class="hint">Free keeps up to 3, Pro up to 30. Starred ones are never removed.</p>
+        <div class="row exp"><button id="pt-save" type="button" class="primary">Save restore point settings</button><button id="pt-now" type="button">Keep a restore point now</button><button id="pt-check" type="button" class="ghost">Check them all now</button></div>
+        <p id="pt-msg" class="hint" role="status" aria-live="polite"></p>
+        <ul id="pt-list" class="pt-list" aria-live="polite"></ul>
+      </section>
+
       <section class="card" aria-labelledby="h-restore">
         <h2 id="h-restore">Restoring</h2>
         <label class="check"><input id="dupes" type="checkbox" /> Open duplicates anyway</label>
@@ -83,10 +100,27 @@
         <button id="download" type="button" class="primary">Download backup file</button>
         <p id="download-msg" class="hint" role="status" aria-live="polite"></p>
         <label class="file">Restore from a backup file
-          <input id="restore-file" type="file" accept="application/json,.json" />
+          <input id="restore-file" type="file" accept="application/json,.json,.tlbe" />
         </label>
+        <div id="restore-lock" class="lockbox" hidden>
+          <label for="restore-pass">This backup is locked. Type your backup passphrase, then press Open.</label>
+          <input id="restore-pass" type="password" autocomplete="current-password" maxlength="500" />
+          <button id="restore-open" type="button">Open</button>
+        </div>
         <p id="restore-preview" class="hint" role="status" aria-live="polite"></p>
         <button id="restore-go" type="button" hidden>Add these sessions</button>
+        <!-- v2.8 locked backup file (lib/vault.ts, entrypoints/options/backup-file.ts) -->
+        <h3 class="sub">Locked backup file</h3>
+        <p>Only your passphrase opens it, on any computer. It is locked on this computer (AES-256) before it is saved.</p>
+        <div class="lockbox">
+          <label for="lf-pass">New passphrase (at least 10 characters)</label>
+          <input id="lf-pass" type="password" autocomplete="new-password" maxlength="500" />
+          <label for="lf-pass2">Type it again</label>
+          <input id="lf-pass2" type="password" autocomplete="new-password" maxlength="500" />
+          <label class="check"><input id="lf-ack" type="checkbox" /> I have written it down. If it is lost, locked backups can't be opened by anyone.</label>
+          <button id="lf-go" type="button">Download locked file</button>
+        </div>
+        <p id="lf-msg" class="hint" role="status" aria-live="polite"></p>
         <h3 class="sub">Export as text</h3>
         <p>Markdown for notes apps (Obsidian, Notion), a plain list of links (OneTab format), or CSV for Excel and Google Sheets.</p>
         <p class="hint">Bookmarks file: Chrome, Edge, Brave, Firefox and Safari can all import it.</p>
@@ -230,6 +264,8 @@
           <li>Share up to 100 tabs in one link (Free shares 20)</li>
           <li>Up to 20 tab groups that open on a schedule (Free has 1)</li>
           <li>Focus timer: give a tab group 25 minutes, then it's saved and closed</li>
+          <li>A restore point every day at your time, and up to 30 kept (Free keeps 3)</li>
+          <li>Locked backup files: only your passphrase opens them</li>
         </ul>
         <div id="pro-tools" hidden>
           <section class="drive" aria-labelledby="h-drive">

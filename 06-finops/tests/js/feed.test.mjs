@@ -92,3 +92,15 @@ test("the bundled app/data/prices.json is a valid, dated table with the main mod
   assert.equal(SOURCES.length, 2);
   assert.ok(readFileSync(new URL("../../app/data/prices.json", import.meta.url)).length < 400_000, "small enough for a phone");
 });
+
+test("price_feed.mjs --if-changed keeps a fresh file whose prices did not move", () => {
+  const d = mkdtempSync(join(tmpdir(), "lp-"));
+  const out = join(d, "prices.json");
+  const lit = fileURLToPath(new URL("../fixtures/feed/litellm_min.json", import.meta.url));
+  const orr = fileURLToPath(new URL("../fixtures/feed/openrouter_min.json", import.meta.url));
+  execFileSync(process.execPath, [TOOL, "--out", out, "--litellm", lit, "--openrouter", orr]);
+  const first = readFileSync(out, "utf8");
+  const msg = execFileSync(process.execPath, [TOOL, "--out", out, "--litellm", lit, "--openrouter", orr, "--if-changed"]).toString();
+  assert.match(msg, /kept/);
+  assert.equal(readFileSync(out, "utf8"), first);
+});

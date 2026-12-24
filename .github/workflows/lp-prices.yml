@@ -1,0 +1,33 @@
+# b6 Ledger Peaks: daily dated model price table (06-finops/app/data/prices.json) from the public price sources:
+# LiteLLM's model price file (MIT) and OpenRouter's public models API, normalised by 06-finops/src/feed/normalise.mjs.
+# The app shows this dated copy at once and then the live table from /ledger-peaks/api/prices (12 h cache), so a page
+# always has prices even if the function or a source is down. The tool never writes a table under half the size of the
+# last one (exit 2), keeps a failed source's rows from the last good table, and commits only when a price moved (or weekly). Stop it: repo variable LP_PRICES = off.
+name: lp-prices
+on:
+  schedule:
+    - cron: "40 2 * * *"   # 08:10 IST daily
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: { group: lp-prices, cancel-in-progress: false }
+jobs:
+  feed:
+    if: vars.LP_PRICES != 'off'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Fetch, normalise, test
+        run: |
+          node 06-finops/tools/price_feed.mjs --if-changed
+          node --test 06-finops/tests/js/feed.test.mjs
+      - name: Commit the dated table
+        run: |
+          git config user.name "Akhilkanigicharla"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add 06-finops/app/data/prices.json
+          git diff --cached --quiet && exit 0
+          git commit -q -m "b6 Ledger Peaks: model prices $(date -u +%F)"
+          for _ in 1 2 3 4 5; do git pull --rebase -q && git push -q && exit 0; sleep $((RANDOM % 10 + 3)); done; exit 1

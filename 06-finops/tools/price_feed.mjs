@@ -1,5 +1,6 @@
 // Writes 06-finops/app/data/prices.json from the live public price sources (run by .github/workflows/lp-prices.yml).
-//   node 06-finops/tools/price_feed.mjs [--out FILE] [--litellm FILE] [--openrouter FILE]   (files: offline runs and tests)
+//   node 06-finops/tools/price_feed.mjs [--out FILE] [--litellm FILE] [--openrouter FILE] [--if-changed]   (files: offline runs and tests)
+// --if-changed: keep the old file when no price moved and it is under 7 days old (the daily Action then commits nothing).
 // Exit 0 with the table written, 1 when no source answered and no earlier table exists. Never writes a smaller-than-half
 // table over a good one (a broken source would otherwise wipe most prices): exit 2 and keep the old file.
 import { readFile, writeFile } from "node:fs/promises";
@@ -31,5 +32,10 @@ let table;
 try { table = build({ litellm, openrouter, fx, prev }); } catch (e) { console.error(String(e.message)); process.exit(1); }
 const n = Object.keys(table.m).length, before = prev && prev.m ? Object.keys(prev.m).length : 0;
 if (before && n < before / 2) { console.error(`refused: ${n} models now vs ${before} before`); process.exit(2); }
+if (process.argv.includes("--if-changed") && prev && JSON.stringify(prev.m) === JSON.stringify(table.m)
+  && Date.now() - Date.parse(prev.as_of) < 7 * 86400_000) {
+  console.log(`prices.json: no price changed since ${prev.as_of}; kept`);
+  process.exit(0);
+}
 await writeFile(out, JSON.stringify(table) + "\n");
 console.log(`prices.json: ${n} models, as of ${table.as_of}; ${table.sources.map((s) => `${s.id} ${s.ok ? "ok" : "kept"} ${s.count}`).join(", ")}`);

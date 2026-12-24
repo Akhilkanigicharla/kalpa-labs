@@ -23,7 +23,7 @@ body.page { width: auto; min-height: 100svh; /* svh: Chrome 108+ */ background: 
 #h-tidy-a select { display: block; width: 100%; margin-top: 8px; }
 #where-label { display: block; margin-top: 16px; font-weight: 600; }
 #list-more { margin-top: 8px; }
-h1[tabindex="-1"]:focus:not(:focus-visible) { outline: none; }   /* the page moves focus to its title for screen readers; no box for mouse users */
+h1[tabindex="-1"]:focus { outline: none; }   /* the page moves focus to its title for screen readers; no box for mouse users */
 .row:has(> #clean-dupes) { justify-content: flex-start; }
 .stats div { display: grid; gap: 2px; background: var(--surface-2); border-radius: var(--r-btn); padding: 12px; min-width: 0; }
 .stats b { font: 560 24px/1.15 var(--f-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }

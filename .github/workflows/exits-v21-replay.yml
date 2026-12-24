@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-v21-guards]
-    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", "07-trading/research/exit_brain.py", "07-trading/research/entry_brain.py", "07-trading/research/exit_brain_export.py", ".github/workflows/exits-v21-replay.yml"]
+    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", "07-trading/research/exit_brain.py", "07-trading/research/entry_brain.py", "07-trading/research/exit_brain_export.py", "07-trading/research/topup_v23.py", ".github/workflows/exits-v21-replay.yml"]
 permissions:
   contents: read
 jobs:
@@ -50,6 +50,9 @@ jobs:
           out = out.drop_duplicates("time_utc").sort_values("time_utc")
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
+      - name: Top-up to 5 trades a day (A576, Akhil)
+        continue-on-error: true
+        run: python3 research/topup_v23.py /tmp/oanda_m1.parquet
       - run: python3 research/exits_v23.py /tmp/oanda_m1.parquet
       - name: Exit brain (ML picks Akhil's rule or v2.2 per trade, walk-forward)
         run: python3 research/exit_brain.py /tmp/oanda_m1.parquet

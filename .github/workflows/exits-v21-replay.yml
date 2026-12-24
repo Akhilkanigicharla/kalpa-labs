@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-v21-guards]
-    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", "07-trading/research/exit_brain.py", "07-trading/research/entry_brain.py", "07-trading/research/exit_brain_export.py", "07-trading/research/topup_v23.py", "07-trading/research/trail_brain.py", "07-trading/research/combo_brain.py", ".github/workflows/exits-v21-replay.yml"]
+    paths: ["07-trading/research/exits_v23.py", "07-trading/research/exits_v21.py", "07-trading/research/demo_mfe.py", "07-trading/research/exit_brain.py", "07-trading/research/entry_brain.py", "07-trading/research/exit_brain_export.py", "07-trading/research/topup_v23.py", "07-trading/research/trail_brain.py", "07-trading/research/combo_brain.py", "07-trading/research/size_brain_export.py", ".github/workflows/exits-v21-replay.yml"]
 permissions:
   contents: read
 jobs:
@@ -50,21 +50,31 @@ jobs:
           out = out.drop_duplicates("time_utc").sort_values("time_utc")
           out.to_parquet("/tmp/oanda_m1.parquet", index=False); print(len(out), out.time_utc.min(), out.time_utc.max())
           PY
+      - name: Lot sizer export (A580, Akhil keeps 5 trades)
+        run: python3 research/size_brain_export.py /tmp/oanda_m1.parquet
       - name: Entry brain + exit brain together (A578)
+        if: ${{ contains(github.event.head_commit.message, '[all]') }}
         continue-on-error: true
         run: python3 research/combo_brain.py /tmp/oanda_m1.parquet
       - name: Top-up to 5 trades a day (A576, Akhil)
+        if: ${{ contains(github.event.head_commit.message, '[all]') }}
         continue-on-error: true
         run: python3 research/topup_v23.py /tmp/oanda_m1.parquet
       - name: Trailing-stop brain (A577, 28 candidates x 4 ML families, walk-forward)
+        if: ${{ contains(github.event.head_commit.message, '[all]') }}
         continue-on-error: true
         run: python3 research/trail_brain.py /tmp/oanda_m1.parquet
-      - run: python3 research/exits_v23.py /tmp/oanda_m1.parquet
+      - name: Exit variants table (A568)
+        if: ${{ contains(github.event.head_commit.message, '[all]') }}
+        run: python3 research/exits_v23.py /tmp/oanda_m1.parquet
       - name: Exit brain (ML picks Akhil's rule or v2.2 per trade, walk-forward)
+        if: ${{ contains(github.event.head_commit.message, '[all]') }}
         run: python3 research/exit_brain.py /tmp/oanda_m1.parquet
       - name: Entry brain (winners-only model and winners+losers model, walk-forward)
+        if: ${{ contains(github.event.head_commit.message, '[all]') }}
         run: python3 research/entry_brain.py /tmp/oanda_m1.parquet
       - name: Live exit brain (EA features, walk-forward, export trees)
+        if: ${{ contains(github.event.head_commit.message, '[all]') }}
         run: python3 research/exit_brain_export.py /tmp/oanda_m1.parquet
       - uses: actions/upload-artifact@v4
         with:

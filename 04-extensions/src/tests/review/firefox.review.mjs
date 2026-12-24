@@ -17,16 +17,27 @@ const base = `http://127.0.0.1:${server.address().port}`;
 let failed = false; const results = [];
 const check = (ok, msg) => { console.log(`  ${ok ? "✓" : "✗"} ${msg}`); results.push({ ok: !!ok, msg }); if (!ok) failed = true; };
 
-const opts = new firefox.Options().addArguments("-headless").windowSize({ width: 1280, height: 800 })
+// Firefox 138+ refuses WebDriver navigation to moz-extension:// pages, so pages are opened from the browser's own
+// (chrome) side, which needs -remote-allow-system-access.
+const opts = new firefox.Options().addArguments("-headless", "-remote-allow-system-access").windowSize({ width: 1280, height: 800 })
   .setPreference("extensions.webextensions.uuids", JSON.stringify({ "tab-lifeboat@kalpalabs.dpdns.org": UUID }));
 const driver = await new Builder().forBrowser("firefox").setFirefoxOptions(opts).build();
 const ext = (p) => `moz-extension://${UUID}/${p}`;
+async function open(p) {
+  await driver.setContext(firefox.Context.CHROME);
+  await driver.executeScript(`const w = Services.wm.getMostRecentWindow("navigator:browser");
+    w.gBrowser.selectedTab = w.gBrowser.addTab(arguments[0], { triggeringPrincipal: Services.scriptSecurityManager.getSystemPrincipal() });`, ext(p));
+  await driver.setContext(firefox.Context.CONTENT);
+  await driver.sleep(1000);
+  for (const h of (await driver.getAllWindowHandles()).reverse()) { await driver.switchTo().window(h); if ((await driver.getCurrentUrl()) === ext(p)) return; }
+  throw new Error(`no tab shows ${p}`);
+}
 const api = (fn, arg) => driver.executeAsyncScript(`const done = arguments[arguments.length - 1]; (${fn})(arguments[0]).then((v) => done({ v }), (e) => done({ e: String(e) }));`, arg ?? null).then((r) => { if (r?.e) throw new Error(r.e); return r?.v; });
 try {
   check(!!zip, `built package ${zip}`);
   await driver.installAddon(path.join(root, ".output", zip), true);
   const caps = await driver.getCapabilities(); check(true, `Firefox ${caps.get("browserVersion")}`);
-  await driver.get(ext("popup.html")); await driver.sleep(800);
+  await open("popup.html");
   const man = await api(async () => browser.runtime.getManifest());
   check(man.manifest_version === 3 && man.browser_specific_settings?.gecko?.id, `manifest v${man.manifest_version}, id ${man.browser_specific_settings?.gecko?.id}`);
   await api(async (base) => { for (const p of ["/a", "/b", "/c", "/d", "/e"]) await browser.tabs.create({ url: base + p, active: false }); await new Promise((r) => setTimeout(r, 1500)); }, base);
@@ -61,9 +72,9 @@ try {
   const perms = await api(async () => browser.permissions.getAll());
   check(!(perms.permissions ?? []).includes("identity"), `permissions: ${(perms.permissions ?? []).join(", ")}`);
   // pictures for the listing: popup (shown in a tab, 1280x800) and the settings page
-  await driver.get(ext("popup.html")); await driver.sleep(1000);
+  await open("popup.html");
   fs.writeFileSync(`${out}/amo-popup.png`, await driver.takeScreenshot(), "base64");
-  await driver.get(ext("options.html")); await driver.sleep(1500);
+  await open("options.html"); await driver.sleep(500);
   fs.writeFileSync(`${out}/amo-options.png`, await driver.takeScreenshot(), "base64");
   const errs = await driver.executeScript("return document.querySelectorAll('.warn:not(:empty)').length");
   check(errs === 0, `settings page shows ${errs} warnings`);

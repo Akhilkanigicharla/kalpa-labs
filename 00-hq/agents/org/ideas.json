@@ -1703,6 +1703,38 @@
    "rice": 0.0,
    "id": "IDEA0106",
    "at": "2026-12-24T10:11:58Z"
+  },
+  {
+   "title": "Launch 'ExamKit Pro' API for Automated Grading & Analytics",
+   "kind": "api",
+   "why": "The 'APIs' product line currently has 0 tasks and 0 good results, indicating a complete lack of development or focus. However, the 'exam kits' category is a core asset. By exposing the grading and analytics logic of existing exam kits as a REST API, Kalpa can monetize this existing IP to B2B clients (schools, edtech platforms) without building new content. This directly addresses the 'earn more money' goal by creating a sellable API from dormant assets.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0107",
+   "at": "2026-12-24T11:32:00Z"
+  },
+  {
+   "title": "Standardize Browser Extension QA Pipeline to Reduce Churn",
+   "kind": "reliability",
+   "why": "The 'browser extensions' line has the highest activity (16 tasks) but the lowest rating (3.0 stars) and only 6 'good' results. This suggests that while development is happening, quality control is failing, leading to poor user experience and potential lost sales. Implementing a strict automated QA and release checklist for extensions will improve reliability, raise the rating, and stop the leakage of revenue from dissatisfied users.",
+   "by": "product-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0108",
+   "at": "2026-12-24T11:32:00Z"
   }
  ]
 }

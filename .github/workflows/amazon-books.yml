@@ -12,7 +12,7 @@ on:
     paths: ["00-hq/amazon/books/*/run.txt"]
 
 permissions:
-  contents: read
+  contents: write  # only to save drafts back to the books/* branch (step guarded below)
 
 concurrency:
   group: amazon-books-${{ github.ref }}
@@ -60,6 +60,14 @@ jobs:
           [ -f "$B/book.json" ] || { echo "no book.json in $B"; exit 1; }
           python3 00-hq/amazon/books/write_book.py "$B" || echo "::warning::some chapters failed to write"
           sh 00-hq/amazon/books/build.sh "$B" || echo "::warning::build incomplete"
+      - name: Save drafts to the books branch (so a later run resumes, and the review can read them)
+        if: always() && startsWith(github.ref_name, 'books/')
+        run: |
+          B="00-hq/amazon/books/${{ matrix.book }}"
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "$B/draft" "$B/manuscript.md" 2>/dev/null || true
+          git commit -q -m "books: ${{ matrix.book }} drafts (run ${{ github.run_id }})" || exit 0
+          for i in 1 2 3; do git fetch -q --depth=50 origin "$GITHUB_REF_NAME" && git rebase -q FETCH_HEAD && git push -q origin HEAD:"$GITHUB_REF_NAME" && break; sleep 7; done
       - uses: actions/upload-artifact@v4
         if: always()
         with:

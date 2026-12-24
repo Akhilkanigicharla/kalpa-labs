@@ -7,19 +7,39 @@ Output: <book>/draft/NN-<slug>.md + <book>/draft/report.json. Stdlib only; reuse
 
 Run: python3 00-hq/amazon/books/write_book.py <book folder> [--only 3] [--dry]
 """
-import argparse, json, os, re, sys
+import argparse, json, os, re, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "..", "..", "03-kits", "research", "factcheck"))
 import free_llm  # noqa: E402
 
-GM, OR, GQ = free_llm.GM, free_llm.OR, free_llm.GQ
-# Writer: strongest free long writers first (00-hq/MODELS.md, runner.py "copy"/"reasoning" chains, 22-23 Dec 2026).
-free_llm.ROUTES["book"] = [(GM, "gemini-3.8-flash"), (GQ, "qwen/qwen3.8-27b"), (OR, "nvidia/nemotron-3-ultra-550b-a55b:free"),
-                           (GM, "gemini-3.6-flash"), (GQ, "openai/gpt-oss-120b"), (GM, "gemma-4-31b-it")]
-# Checker: starts on a different family from the writer (judges favour their own family: runner.py JUDGES).
-free_llm.ROUTES["bookcheck"] = [(OR, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GQ, "openai/gpt-oss-120b"),
-                                (GQ, "qwen/qwen3.8-27b"), (GM, "gemini-3.5-flash-lite")]
+GM, OR = free_llm.GM, free_llm.OR
+# 24 Dec 2026 run: Groq answered 403 from GitHub runners, nemotron-3-ultra:free 404 on OpenRouter, Gemini Flash hit its
+# daily 429 after ~10 chapters. So: Gemini Flash first (best free writer), then Gemma on the Gemini API (separate, larger
+# daily quota), then OpenRouter free (GLM 5.3 is the Chinese open model in runner.py's chains, Gemma, Nemotron 3.5).
+ROUTES = {
+    "book": [(GM, "gemini-3.8-flash"), (GM, "gemini-3.6-flash"), (GM, "gemini-3.5-flash"), (GM, "gemma-4-31b-it"),
+             (OR, "z-ai/glm-5.3:free"), (OR, "google/gemma-4-31b-it:free"), (GM, "gemma-4-26b-a4b-it"),
+             (OR, "nvidia/nemotron-3.5-super-vl:free")],
+    # Checker starts on another family from the writer (judges favour their own family: runner.py JUDGES).
+    "bookcheck": [(OR, "z-ai/glm-5.3:free"), (OR, "nvidia/nemotron-3.5-super-vl:free"), (GM, "gemma-4-26b-a4b-it"),
+                  (GM, "gemini-3.5-flash-lite"), (GM, "gemma-4-31b-it")],
+}
+DEAD = {}  # model -> time it failed; skipped for 15 minutes so a used-up daily quota doesn't cost 90 s per call
+
+
+def chat(prompt, route, max_tokens=12000, temperature=0.3):
+    """Walk the route one model at a time through free_llm (its 429 waits and retries), skipping models that just failed."""
+    for env_url, model in ROUTES[route]:
+        if time.time() - DEAD.get(model, 0) < 900:
+            continue
+        free_llm.ROUTES["_one"] = [(env_url, model)]
+        got_model, text = free_llm.chat(prompt, "_one", max_tokens=max_tokens, temperature=temperature)
+        if text:
+            return got_model, text
+        DEAD[model] = time.time()
+    return "", ""
+
 
 RULES = """Rules (KDP content guidelines and Kalpa standards; break none):
 - Use ONLY the FACTS below for any research finding, statistic, date, name of a study or official advice. Put its id in
@@ -78,7 +98,7 @@ def write_chapter(n, ch, spec, facts, fix=None, old=None):
               + f"\n\nFACTS (the only allowed source):\n{facts_text(facts)}\n")
     if fix:
         prompt += f"\nYour previous draft is below. Fix ONLY these problems and return the whole chapter again:\n{fix}\n\nPREVIOUS DRAFT:\n{old}"
-    return free_llm.chat(prompt, "book", max_tokens=12000, temperature=0.4)
+    return chat(prompt, "book", max_tokens=12000, temperature=0.4)
 
 
 def check_chapter(draft, facts):
@@ -87,7 +107,7 @@ def check_chapter(draft, facts):
               "official advice WITHOUT an id, and anything that reads as medical, legal or financial advice.\n"
               "Reply with 'PASS' alone if there is nothing to fix; otherwise one line per problem: 'FIX: <quote> -> <what is wrong>'.\n\n"
               f"FACTS:\n{facts_text(facts)}\n\nCHAPTER:\n{draft}")
-    model, text = free_llm.chat(prompt, "bookcheck", max_tokens=4000, temperature=0)
+    model, text = chat(prompt, "bookcheck", max_tokens=4000, temperature=0)
     if not text:
         return model, ["checker unavailable: every free checker model failed"]
     fixes = [l.strip() for l in text.splitlines() if l.strip().upper().startswith("FIX")]
@@ -97,6 +117,9 @@ def check_chapter(draft, facts):
 def run(book, only=None, dry=False, rounds=2):
     spec, facts = load(book)
     out = os.path.join(book, "draft"); os.makedirs(out, exist_ok=True)
+    rp = os.path.join(out, "report.json")
+    done = {r["chapter"]: r for r in (json.load(open(rp, encoding="utf-8")) if os.path.exists(rp) else [])
+            if r.get("open_problems") == [] and r.get("file") and os.path.exists(os.path.join(out, r["file"]))}
     report = []
     for n, ch in enumerate(spec["chapters"], 1):
         if only and n != only:
@@ -104,6 +127,8 @@ def run(book, only=None, dry=False, rounds=2):
         slug = re.sub(r"[^a-z0-9]+", "-", ch["title"].lower()).strip("-")[:40]
         if dry:
             report.append({"chapter": n, "title": ch["title"], "dry": True}); continue
+        if n in done:  # finished and clean in an earlier run: keep it (resume after quota stops)
+            report.append(done[n]); continue
         model, draft = write_chapter(n, ch, spec, facts)
         log = {"chapter": n, "title": ch["title"], "writer": model, "rounds": []}
         for _ in range(rounds + 1):
@@ -119,10 +144,11 @@ def run(book, only=None, dry=False, rounds=2):
             draft = fixed or draft
         log["open_problems"] = log["rounds"][-1]["problems"] if log["rounds"] else ["not written"]
         if draft:
-            open(os.path.join(out, f"{n:02d}-{slug}.md"), "w", encoding="utf-8").write(draft.strip() + "\n")
+            log["file"] = f"{n:02d}-{slug}.md"
+            open(os.path.join(out, log["file"]), "w", encoding="utf-8").write(draft.strip() + "\n")
         report.append(log)
         print(f"ch{n}: {model or 'none'} open={len(log['open_problems'])}", file=sys.stderr)
-    json.dump(report, open(os.path.join(out, "report.json"), "w", encoding="utf-8"), indent=1)
+    json.dump(report, open(rp, "w", encoding="utf-8"), indent=1)
     return report
 
 

@@ -1,1 +1,1 @@
-write book2-spaced-repetition 2026-12-24
+write book2-spaced-repetition 2026-12-24 run 2 (resumable)

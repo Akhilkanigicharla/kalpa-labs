@@ -1,0 +1,14 @@
+[
+  {
+    "ok": true,
+    "msg": "built package tab-lifeboat-2.8.0-firefox.zip"
+  },
+  {
+    "ok": true,
+    "msg": "Firefox 161.0"
+  },
+  {
+    "ok": false,
+    "msg": "crashed: UnsupportedOperationError: Navigation to \"moz-extension://6f1c0d7e-2b4a-4c8e-9d3f-5a7b8c9d0e1f/popup.html\" is not allowed in this context"
+  }
+]

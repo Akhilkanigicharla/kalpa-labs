@@ -1,0 +1,13 @@
+{
+ "id": "shorts-autonomy",
+ "title": "Shorts tool: pick spans + hooks without a person",
+ "next": [
+  "A free model proposes 3 spans with a hook each from a reel_frames transcript, using the yt-shorts rules (opens on a complete thought, has a turn, ends on a line)",
+  "Run each hook through facts_check and the cross-family facts_judge; only the public post waits for Akhil",
+  "Test on a real Kalpa video (Salt March sample) with Telugu AND Hindi captions; view the output frames to confirm captions don't cover the map and Telugu/Hindi letters render"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-24T22:28:37+00:00",
+ "at": "2026-12-24T22:28:37+00:00"
+}

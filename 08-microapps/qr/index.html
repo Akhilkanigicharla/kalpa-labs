@@ -96,6 +96,31 @@
       <a class="btn ghost" id="svg" download="kalpa-qr.svg" href="#" data-t="svg"></a>
     </div>
     <p class="note gap" data-t="forever"></p>
+    <details class="design" id="design">
+      <summary data-td="designH"></summary>
+      <div class="d-body">
+        <p class="d-label" data-td="dDots"></p>
+        <div class="d-seg" role="group"><button type="button" class="kind" data-dots="square" data-td="sq"></button><button type="button" class="kind" data-dots="rounded" data-td="rnd"></button><button type="button" class="kind" data-dots="dots" data-td="dot"></button></div>
+        <p class="d-label" data-td="dEyes"></p>
+        <div class="d-seg two" role="group"><button type="button" class="kind" data-eyes="square" data-td="sq"></button><button type="button" class="kind" data-eyes="rounded" data-td="rnd"></button></div>
+        <p class="d-label" data-td="dColors"></p>
+        <div class="swatches" role="group">
+          <button type="button" class="sw" data-swatch="#111111" aria-label="Black"></button><button type="button" class="sw" data-swatch="#1F3A93" aria-label="Navy"></button><button type="button" class="sw" data-swatch="#14532D" aria-label="Forest green"></button><button type="button" class="sw" data-swatch="#7A1F3D" aria-label="Maroon"></button><button type="button" class="sw" data-swatch="#4C1D95" aria-label="Purple"></button><button type="button" class="sw" data-swatch="#7C2D12" aria-label="Brown"></button>
+        </div>
+        <div class="d-colors">
+          <label><span data-td="dFg"></span><input type="color" id="dFg" value="#111111"></label>
+          <label><span data-td="dEye"></span><input type="color" id="dEye" value="#111111"></label>
+          <label><span data-td="dBg"></span><input type="color" id="dBg" value="#ffffff"></label>
+        </div>
+        <label><span data-td="dLogo"></span><input type="file" id="dLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+        <p class="hint hidden" id="dLogoNote" data-td="dLogoNote"></p>
+        <button type="button" class="btn ghost small hidden" id="dLogoOff" data-td="dLogoOff"></button>
+        <label><span data-td="dCap"></span><input id="dCap" maxlength="40" autocomplete="off"></label>
+        <p class="err" id="dMsg" role="alert"></p>
+        <p class="note" id="dOk" role="status" aria-live="polite"></p>
+        <button type="button" class="linkish" id="dReset" data-td="dReset"></button>
+      </div>
+    </details>
   </section>
 
   <form class="card quiet" id="standForm" novalidate>
@@ -144,6 +169,8 @@
 <script src="vendor/qrcode.js"></script>
 <script src="src/payload.js"></script>
 <script src="src/render.js"></script>
+<script src="src/style.js"></script>
+<script src="src/design-ui.js"></script>
 <script src="src/app.js"></script>
 <script src="src/stand.js"></script>
 <script src="src/stand-ui.js"></script>

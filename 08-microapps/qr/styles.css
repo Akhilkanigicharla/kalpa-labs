@@ -138,3 +138,22 @@ fieldset.f{border:0;padding:0;margin:0;min-width:0}
 .nf .btn,.doc .btn{width:auto;margin-top:16px}
 /* Skip link for keyboard users (launch-exposure row 15, 22 Dec 2026) */
 .skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:8px}
+/* Designer (24 Dec 2026): dot shape, corners, colours, logo, caption; the scan check line under it */
+.design{margin-top:20px;border-top:1px solid var(--rule);padding-top:12px}
+.design>summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer;list-style:none}
+.design>summary::after{content:"+";margin-left:auto;font-size:20px;color:var(--muted)}
+.design[open]>summary::after{content:"–"}
+.d-label{font-weight:600;font-size:14px;margin:12px 0 8px}
+.d-seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:14px;background:var(--soft);border:1px solid var(--rule)}
+.d-seg.two{grid-template-columns:1fr 1fr}
+.d-seg .kind{min-height:44px;justify-content:center}
+.swatches{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sw{width:44px;height:44px;border-radius:50%;border:3px solid var(--panel);box-shadow:0 0 0 1px var(--rule);cursor:pointer}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 2px var(--fg)}
+.d-colors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.d-colors input[type=color]{width:100%;min-height:48px;padding:4px;border-radius:12px;border:1px solid var(--rule);background:var(--panel)}
+.note.good{color:var(--ok,#15803d);font-weight:600}.note.warn{color:var(--bad);font-weight:600}
+.linkish{background:none;border:0;color:var(--accent);text-decoration:underline;font:inherit;min-height:44px;padding:0;cursor:pointer}
+.btn.small{min-height:44px;margin:-8px 0 16px}
+
+.sw[data-swatch="#111111"]{background:#111111}.sw[data-swatch="#1F3A93"]{background:#1F3A93}.sw[data-swatch="#14532D"]{background:#14532D}.sw[data-swatch="#7A1F3D"]{background:#7A1F3D}.sw[data-swatch="#4C1D95"]{background:#4C1D95}.sw[data-swatch="#7C2D12"]{background:#7C2D12}

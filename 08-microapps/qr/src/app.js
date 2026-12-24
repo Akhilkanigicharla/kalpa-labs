@@ -66,7 +66,7 @@
 
   // Nothing saved yet: start in the phone's own language when it is Telugu or Hindi (audit 17 Dec 2026, law L19).
   function phoneLang() { try { var l = String(navigator.language || "").slice(0, 2).toLowerCase(); return T[l] ? l : "en"; } catch (e) { return "en"; } }
-  var lang = T[get("kq-lang")] ? get("kq-lang") : phoneLang(), kind = "url", urls = [], gen = 0;
+  var lang = T[get("kq-lang")] ? get("kq-lang") : phoneLang(), kind = "url";
   var form = $("#form"), err = $("#err");
 
   function paint() {
@@ -87,32 +87,18 @@
     $$("fieldset[data-for='" + kind + "'] [name]").forEach(function (el) { o[el.name] = el.type === "checkbox" ? el.checked : el.value; });
     return o;
   }
-  function blobUrl(data, type) { var u = URL.createObjectURL(new Blob([data], { type: type })); urls.push(u); return u; }
-  function png(rows, cb) {
-    var mine = ++gen, q = 4, s = 16, n = rows.length, w = (n + q * 2) * s, c = document.createElement("canvas");
-    c.width = c.height = w;
-    var x = c.getContext("2d");
-    x.fillStyle = "#FFFFFF"; x.fillRect(0, 0, w, w); x.fillStyle = "#111111";
-    for (var r = 0; r < n; r++) for (var k = 0; k < n; k++) if (rows[r][k]) x.fillRect((k + q) * s, (r + q) * s, s, s);
-    c.toBlob(function (b) { if (b && mine === gen) { var u = URL.createObjectURL(b); urls.push(u); cb(u); } }, "image/png");
-  }
-
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var t = T[lang], res = KalpaPayload.build(kind, fields());
     if (!res.ok) { err.textContent = t.e[res.error] || t.e.empty; $("#out").classList.add("hidden"); return; }
-    var rows;
-    try { rows = KalpaRender.matrix(res.text, form.level.value); } catch (e) { err.textContent = t.e.overflow; $("#out").classList.add("hidden"); return; }
+    try { KalpaRender.matrix(res.text, form.level.value); } catch (e) { err.textContent = t.e.overflow; $("#out").classList.add("hidden"); return; }
     err.textContent = "";
-    urls.forEach(URL.revokeObjectURL); urls = [];
-    var svg = KalpaRender.svg(rows, { title: "QR" });
     var img = $("#qr");
-    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     img.alt = t.ready + ": " + (kind === "wifi" ? (fields().ssid || "") : res.text).slice(0, 120);
     // Never show a Wi-Fi password on screen in the summary line.
     $("#payload").textContent = kind === "wifi" ? res.text.replace(/;P:(?:\\.|[^;\\])*;/, ";P:••••••;") : res.text;
-    $("#svg").href = blobUrl(svg, "image/svg+xml");
-    png(rows, function (u) { $("#png").href = u; });
+    // 24 Dec 2026: the picture, both downloads and the scan check come from the designer (src/design-ui.js)
+    KalpaDesign.show(res.text, form.level.value, t.e.overflow);
     var out = $("#out"); out.classList.remove("hidden"); out.classList.add("rise");
     out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   });

@@ -96,7 +96,7 @@ test("390 px phone, light + dark: the whole Kalpa QR Pro dashboard works like a 
       assert.ok(await page.isDisabled("#bulkFile"));
 
       // 2. Make a code; the QR shown and the PNG both scan to the short link.
-      await page.fill("#createForm [name=target]", "kalpalabs.in/menu");
+      await page.fill("#createForm [name=target]", "example.com/menu");
       await page.fill("#createForm [name=label]", "మెనూ 🍛 O'Brien's");
       await page.tap("#createForm [type=submit]");
       await page.waitForSelector(".code .pan-qr img");
@@ -230,7 +230,7 @@ test("390 px phone, light + dark: the whole Kalpa QR Pro dashboard works like a 
           localStorage.setItem("kq-design-logo", c.toDataURL("image/png"));
         });
         // a code made now is drawn with the design on screen too
-        await page.fill("#createForm [name=target]", "kalpalabs.in/offers"); await page.fill("#createForm [name=label]", "Weekend offers");
+        await page.fill("#createForm [name=target]", "example.com/offers"); await page.fill("#createForm [name=label]", "Weekend offers");
         await page.tap("#createForm [type=submit]");
         await page.waitForFunction(() => Array.from(document.querySelectorAll(".pan-qr img")).some((i) => decodeURIComponent(i.src).includes("#7A1F3D")));
         assert.ok(await page.locator(".pan-qr .linkish", { hasText: /Change the design/ }).count() >= 1, "the new code's panel says it uses the saved design");

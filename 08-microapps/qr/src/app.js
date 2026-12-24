@@ -16,7 +16,7 @@
       why1: "Many QR sites make 'dynamic' codes that stop working when a free trial ends, so printed menus and posters break.",
       why2: "Kalpa QR puts the link, UPI ID or Wi-Fi details inside the code itself. It keeps working even if this website is gone.",
       privacy: "Privacy",
-      e: { empty: "Please fill this in.", tooLong: "That is too long for one code. Make it shorter.", badUrl: "That does not look like a web link (example: kalpalabs.in).",
+      e: { empty: "Please fill this in.", tooLong: "That is too long for one code. Make it shorter.", badUrl: "That does not look like a web link (example: example.com).",
         badVpa: "That does not look like a UPI ID (example: name@okaxis).", badAmount: "Amount must be ₹0.01 to ₹1,00,000, up to 2 decimals.",
         badWifi: "Pick a security type.", shortPass: "Wi-Fi password is too short (WPA needs 8+ characters).", badPhone: "Enter a 10-digit mobile number or +country code.",
         badKind: "Pick a type.", overflow: "Too much text for a QR code. Use less text or a lower protection level." }
@@ -35,7 +35,7 @@
       why1: "చాలా QR సైట్‌ల 'డైనమిక్' కోడ్‌లు ఉచిత ట్రయల్ అయిపోగానే పనిచేయడం ఆగిపోతాయి; ప్రింట్ చేసిన మెనూలు, పోస్టర్లు పాడవుతాయి.",
       why2: "Kalpa QR లింక్, UPI ID లేదా Wi-Fi వివరాలను కోడ్‌లోనే పెడుతుంది. ఈ వెబ్‌సైట్ లేకపోయినా కోడ్ పనిచేస్తుంది.",
       privacy: "గోప్యత",
-      e: { empty: "దయచేసి ఇది నింపండి.", tooLong: "ఒక కోడ్‌కు ఇది చాలా పొడవు. తగ్గించండి.", badUrl: "ఇది వెబ్ లింక్‌లా లేదు (ఉదా: kalpalabs.in).",
+      e: { empty: "దయచేసి ఇది నింపండి.", tooLong: "ఒక కోడ్‌కు ఇది చాలా పొడవు. తగ్గించండి.", badUrl: "ఇది వెబ్ లింక్‌లా లేదు (ఉదా: example.com).",
         badVpa: "ఇది UPI IDలా లేదు (ఉదా: name@okaxis).", badAmount: "మొత్తం ₹0.01 నుంచి ₹1,00,000 వరకు, 2 దశాంశాల వరకు.",
         badWifi: "భద్రత రకం ఎంచుకోండి.", shortPass: "Wi-Fi పాస్‌వర్డ్ చిన్నది (WPAకి 8+ అక్షరాలు).", badPhone: "10 అంకెల మొబైల్ నంబర్ లేదా +దేశ కోడ్ ఇవ్వండి.",
         badKind: "ఒక రకం ఎంచుకోండి.", overflow: "QR కోడ్‌కు టెక్స్ట్ ఎక్కువైంది. తగ్గించండి లేదా రక్షణ స్థాయి తగ్గించండి." }
@@ -54,7 +54,7 @@
       why1: "कई QR साइटों के 'डायनामिक' कोड मुफ़्त ट्रायल ख़त्म होते ही बंद हो जाते हैं, और छपे मेन्यू व पोस्टर बेकार हो जाते हैं।",
       why2: "Kalpa QR लिंक, UPI ID या Wi-Fi जानकारी कोड के अंदर ही रखता है। यह वेबसाइट न रहे तब भी कोड चलता रहेगा।",
       privacy: "गोपनीयता",
-      e: { empty: "कृपया यह भरें।", tooLong: "एक कोड के लिए यह बहुत लंबा है। छोटा करें।", badUrl: "यह वेब लिंक जैसा नहीं लगता (उदा: kalpalabs.in)।",
+      e: { empty: "कृपया यह भरें।", tooLong: "एक कोड के लिए यह बहुत लंबा है। छोटा करें।", badUrl: "यह वेब लिंक जैसा नहीं लगता (उदा: example.com)।",
         badVpa: "यह UPI ID जैसा नहीं लगता (उदा: name@okaxis)।", badAmount: "राशि ₹0.01 से ₹1,00,000 तक, 2 दशमलव तक।",
         badWifi: "सुरक्षा प्रकार चुनें।", shortPass: "Wi-Fi पासवर्ड छोटा है (WPA के लिए 8+ अक्षर)।", badPhone: "10 अंकों का मोबाइल नंबर या +देश कोड डालें।",
         badKind: "एक प्रकार चुनें।", overflow: "QR कोड के लिए टेक्स्ट ज़्यादा है। कम करें या सुरक्षा स्तर घटाएँ।" }

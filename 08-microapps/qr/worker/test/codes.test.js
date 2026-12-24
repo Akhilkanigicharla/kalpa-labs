@@ -6,10 +6,10 @@ import { setup } from "./helpers.js";
 test("create a code: random 7-letter short name, cleaned target and label, history noted", async () => {
   const { signup, code, call } = setup();
   const key = await signup();
-  const { status, json } = await code(key, { target: "kalpalabs.in/menu", label: " మెనూ 🍛 " });
+  const { status, json } = await code(key, { target: "example.com/menu", label: " మెనూ 🍛 " });
   assert.equal(status, 201);
   assert.match(json.slug, /^[A-Za-z0-9]{7}$/);
-  assert.equal(json.target, "https://kalpalabs.in/menu");
+  assert.equal(json.target, "https://example.com/menu");
   assert.equal(json.label, "మెనూ 🍛");
   const h = await (await call("GET", `/api/codes/${json.id}/history`, { key })).json();
   assert.deepEqual(h.items.map((e) => e.kind), ["created"]);

@@ -59,7 +59,7 @@
     </div>
 
     <fieldset class="f" data-for="url">
-      <label><span data-t="fUrl"></span><input name="url" type="url" inputmode="url" autocomplete="url" maxlength="1000" placeholder="kalpalabs.in"></label>
+      <label><span data-t="fUrl"></span><input name="url" type="url" inputmode="url" autocomplete="url" maxlength="1000" placeholder="example.com"></label>
     </fieldset>
     <fieldset data-for="upi" class="f hidden">
       <label><span data-t="fVpa"></span><input name="vpa" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="320" placeholder="shopname@okaxis"></label>
@@ -112,7 +112,10 @@
           <label><span data-td="dEye"></span><input type="color" id="dEye" value="#111111"></label>
           <label><span data-td="dBg"></span><input type="color" id="dBg" value="#ffffff"></label>
         </div>
-        <label><span data-td="dLogo"></span><input type="file" id="dLogo" accept="image/png,image/jpeg,image/webp,image/svg+xml"></label>
+        <label class="file-pick"><span data-td="dLogo"></span>
+          <input type="file" id="dLogo" class="vh" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+          <span class="btn ghost file-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8 8.5"/></svg><span data-td="dLogoPick"></span></span>
+          <span class="hint" id="dLogoName"></span></label>
         <p class="hint hidden" id="dLogoNote" data-td="dLogoNote"></p>
         <button type="button" class="btn ghost small hidden" id="dLogoOff" data-td="dLogoOff"></button>
         <label><span data-td="dCap"></span><input id="dCap" maxlength="40" autocomplete="off"></label>

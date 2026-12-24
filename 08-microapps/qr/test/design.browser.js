@@ -42,10 +42,35 @@ function zxing(v) {
   const hints = new Map([[DecodeHintType.TRY_HARDER, true]]);
   try { return new QRCodeReader().decode(new BinaryBitmap(new HybridBinarizer(new RGBLuminanceSource(lum, v.w, v.h))), hints).getText(); } catch (e) { return null; }
 }
+// Third reader: OpenCV (test/opencv_read.py), both its readers (classic and ArUco). OpenCV misses some plain black-and-white
+// codes too (blurred, or at some sizes), so the rule is: OpenCV must read a design wherever it reads the plain code of the
+// same size (with either of its readers; each one alone wobbles on resampled pictures).
+// The count of views each OpenCV reader takes is also kept, so a design can't pass by OpenCV reading nothing.
+const os = require("node:os");
+const { execFileSync } = require("node:child_process");
+const PY = process.env.QR_PYTHON || "python3";
+function opencv(vs) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "kq-cv-")), files = vs.map((v, i) => {
+    const f = path.join(dir, `v${i}.pgm`); fs.writeFileSync(f, Buffer.concat([Buffer.from(`P5 ${v.w} ${v.h} 255\n`), Buffer.from(v.lum, "base64")])); return f; });
+  return JSON.parse(execFileSync(PY, [path.join(__dirname, "opencv_read.py"), WANT, ...files], { encoding: "utf8" }));
+}
+const plainSrc = (page) => page.evaluate(() => {
+  const logo = !document.querySelector("#dLogoOff").classList.contains("hidden");
+  return window.KalpaStyle.canvas(window.KalpaRender.matrix(document.querySelector("#payload").textContent, logo ? "H" : "M"), {}, 24, null).toDataURL("image/png");
+});
+const CV = { design: 0, plain: 0, views: 0 };
 const readAll = async (page, src, both) => {
-  for (const v of await views(page, src)) {
+  const vs = await views(page, src);
+  for (const v of vs) {
     if (v.jsqr !== WANT) return `jsQR missed ${v.name}`;
     if (both && zxing(v) !== WANT) return `ZXing missed ${v.name}`;
+  }
+  if (both) {
+    const got = opencv(vs), base = opencv(await views(page, await plainSrc(page)));
+    CV.design += got.filter((g) => g[0] || g[1]).length; CV.plain += base.filter((g) => g[0] || g[1]).length; CV.views += vs.length;
+    for (const [i, v] of vs.entries()) {
+      if ((base[i][0] || base[i][1]) && !(got[i][0] || got[i][1])) return `OpenCV missed ${v.name}, though it reads the plain code there`;
+    }
   }
   return WANT;
 };
@@ -86,6 +111,8 @@ test("designer: every style scans, on screen and in the PNG; bad colours refused
 
     }
     assert.strictEqual(n, 18);
+    console.log(`OpenCV read ${CV.design} of ${CV.views} design views (the plain code: ${CV.plain})`);
+    assert.ok(CV.design >= CV.views * 0.8, `OpenCV reads at least 80% of the design views (${CV.design}/${CV.views})`);
 
     // Colours that phones can't read are refused with a reason, never drawn.
     await page.fill("#dBg", "#111111"); await page.fill("#dFg", "#ffffff"); await page.waitForTimeout(300);
@@ -101,7 +128,7 @@ test("designer: every style scans, on screen and in the PNG; bad colours refused
 
     await page.waitForTimeout(400);
     const small = await page.evaluate(() => Array.from(document.querySelectorAll("#design a, #design button, #design input")).filter((e) => {
-      const r = e.getBoundingClientRect(); if (!r.width) return false; return e.offsetHeight < 44 || r.left < 0 || r.right > 390; }).map((e) => e.outerHTML.slice(0, 70)));
+      const r = e.getBoundingClientRect(); if (!r.width || e.classList.contains("vh")) return false; return e.offsetHeight < 44 || r.left < 0 || r.right > 390; }).map((e) => e.outerHTML.slice(0, 70)));
     assert.deepStrictEqual(small, [], "small or off-screen controls in the designer");
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), "page wider than 390 px");
     // From the Pro dashboard's "Add colours…" link: the free maker opens with that short link made and the designer open.

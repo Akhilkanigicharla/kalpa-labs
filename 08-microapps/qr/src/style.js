@@ -9,6 +9,10 @@
      22% of the width, so under 5% of the modules, and those modules are cleared, not drawn over. */
 (function (root) {
   "use strict";
+  // "Rounded" corners are gentle on purpose. Measured 24 Dec 2026 on 72 camera views each: a ring radius of 0.7 or more made
+  // OpenCV miss small prints, and a centre radius of 0.5 or more made jsQR miss. 0.25 / 0.35 is the largest pair all
+  // three readers took (OpenCV's classic reader only missing where it also misses the plain code).
+  var RING_R = 0.25, DOT_R = 0.35;
   var QUIET = 4, PAD = 1;   // PAD: a clear ring one module wide between the logo and the dots
   var DOTS = ["square", "rounded", "dots"], EYES = ["square", "rounded"];
 
@@ -60,9 +64,9 @@
     }
     // eyes: 7x7 ring, 3x3 centre; rounded keeps the square footprint scanners look for
     [[0, 0], [0, n - 7], [n - 7, 0]].forEach(function (p) {
-      var y = p[0] + q, x = p[1] + q, rr = o.eyes === "rounded" ? 0.7 : 0;   // gentle: a big radius breaks the 1:1:3:1:1 finder ratio once blurred
-      out.push({ t: "ring", x: x, y: y, s: 7, r: rr * 2, fill: o.eye });
-      out.push({ t: "r", x: x + 2, y: y + 2, w: 3, h: 3, rc: [rr, rr, rr, rr], fill: o.eye });
+      var y = p[0] + q, x = p[1] + q, ro = o.eyes === "rounded" ? RING_R : 0, rc = o.eyes === "rounded" ? DOT_R : 0;
+      out.push({ t: "ring", x: x, y: y, s: 7, r: ro, fill: o.eye });
+      out.push({ t: "r", x: x + 2, y: y + 2, w: 3, h: 3, rc: [rc, rc, rc, rc], fill: o.eye });
     });
     return { size: n + q * 2, items: out, logo: lb ? { x: lb.a + q, y: lb.a + q, s: lb.s } : null };
   }

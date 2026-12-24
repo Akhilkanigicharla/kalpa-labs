@@ -5,17 +5,17 @@
   "use strict";
   var T = {
     en: { designH: "Design your code", dDots: "Dots", dEyes: "Corners", sq: "Square", rnd: "Rounded", dot: "Dots", dColors: "Colours", dFg: "Dots", dEye: "Corners", dBg: "Background",
-      dLogo: "Logo in the middle (optional)", dLogoOff: "Remove logo", dLogoNote: "With a logo the code uses the highest damage protection, so it still scans.",
+      dLogo: "Logo in the middle (optional)", dLogoPick: "Choose a logo", dLogoOn: "Logo added", dLogoOff: "Remove logo", dLogoNote: "With a logo the code uses the highest damage protection, so it still scans.",
       dCap: "Words under the code (optional)", dCapPh: "Scan me", dReset: "Back to plain black and white",
       ok: "Checked on this phone: it reads big and printed small, blurred, tilted and with faded ink.", bad: "This design did not read in every check (small print, blur, tilt or faded ink). Try darker dots, a plainer style or a smaller logo before printing.", checking: "Checking that it scans…",
       e: { inverted: "Dots must be darker than the background, or many phones can't read the code.", lowContrast: "Those colours are too close. Pick darker dots or a lighter background.", logo: "That picture could not be opened. Use a PNG, JPG, WebP or SVG under 2 MB." } },
     te: { designH: "మీ కోడ్‌ను డిజైన్ చేయండి", dDots: "చుక్కలు", dEyes: "మూలలు", sq: "చతురస్రం", rnd: "గుండ్రని అంచులు", dot: "చుక్కలు", dColors: "రంగులు", dFg: "చుక్కలు", dEye: "మూలలు", dBg: "నేపథ్యం",
-      dLogo: "మధ్యలో లోగో (ఐచ్ఛికం)", dLogoOff: "లోగో తీసేయండి", dLogoNote: "లోగో ఉంటే కోడ్ అత్యధిక రక్షణతో తయారవుతుంది, కాబట్టి స్కాన్ అవుతుంది.",
+      dLogo: "మధ్యలో లోగో (ఐచ్ఛికం)", dLogoPick: "లోగో ఎంచుకోండి", dLogoOn: "లోగో జోడించాం", dLogoOff: "లోగో తీసేయండి", dLogoNote: "లోగో ఉంటే కోడ్ అత్యధిక రక్షణతో తయారవుతుంది, కాబట్టి స్కాన్ అవుతుంది.",
       dCap: "కోడ్ కింద పదాలు (ఐచ్ఛికం)", dCapPh: "స్కాన్ చేయండి", dReset: "మళ్ళీ సాదా నలుపు-తెలుపు",
       ok: "ఈ ఫోన్‌లో పరీక్షించాం: పెద్దగా, చిన్న ప్రింట్‌లో, మసకగా, వంకరగా, వెలిసిన రంగుతో కూడా స్కాన్ అవుతుంది.", bad: "అన్ని పరీక్షల్లో (చిన్న ప్రింట్, మసక, వంకర, వెలిసిన రంగు) ఈ డిజైన్ స్కాన్ కాలేదు. ప్రింట్ చేసే ముందు ముదురు చుక్కలు, సాదా స్టైల్ లేదా చిన్న లోగో వాడండి.", checking: "స్కాన్ అవుతుందో చూస్తున్నాం…",
       e: { inverted: "చుక్కలు నేపథ్యం కంటే ముదురుగా ఉండాలి, లేకపోతే చాలా ఫోన్‌లు కోడ్ చదవలేవు.", lowContrast: "ఈ రంగులు చాలా దగ్గరగా ఉన్నాయి. ముదురు చుక్కలు లేదా లేత నేపథ్యం ఎంచుకోండి.", logo: "ఆ చిత్రం తెరవలేకపోయాం. 2 MB లోపు PNG, JPG, WebP లేదా SVG వాడండి." } },
     hi: { designH: "अपना कोड डिज़ाइन करें", dDots: "बिंदु", dEyes: "कोने", sq: "चौकोर", rnd: "गोल किनारे", dot: "बिंदु", dColors: "रंग", dFg: "बिंदु", dEye: "कोने", dBg: "पृष्ठभूमि",
-      dLogo: "बीच में लोगो (वैकल्पिक)", dLogoOff: "लोगो हटाएँ", dLogoNote: "लोगो होने पर कोड सबसे ज़्यादा सुरक्षा के साथ बनता है, ताकि स्कैन होता रहे।",
+      dLogo: "बीच में लोगो (वैकल्पिक)", dLogoPick: "लोगो चुनें", dLogoOn: "लोगो जोड़ा गया", dLogoOff: "लोगो हटाएँ", dLogoNote: "लोगो होने पर कोड सबसे ज़्यादा सुरक्षा के साथ बनता है, ताकि स्कैन होता रहे।",
       dCap: "कोड के नीचे शब्द (वैकल्पिक)", dCapPh: "स्कैन करें", dReset: "फिर से सादा काला-सफ़ेद",
       ok: "इस फ़ोन पर जाँचा: बड़ा, छोटे प्रिंट में, धुंधला, तिरछा और फीकी स्याही के साथ भी स्कैन होता है।", bad: "यह डिज़ाइन हर जाँच (छोटा प्रिंट, धुंधला, तिरछा, फीकी स्याही) में स्कैन नहीं हुआ। प्रिंट से पहले गहरे बिंदु, सादा स्टाइल या छोटा लोगो आज़माएँ।", checking: "जाँच रहे हैं कि स्कैन होता है…",
       e: { inverted: "बिंदु पृष्ठभूमि से गहरे होने चाहिए, वरना कई फ़ोन कोड नहीं पढ़ पाते।", lowContrast: "ये रंग बहुत मिलते-जुलते हैं। गहरे बिंदु या हल्की पृष्ठभूमि चुनें।", logo: "वह तस्वीर नहीं खुली। 2 MB से छोटी PNG, JPG, WebP या SVG इस्तेमाल करें।" } }
@@ -31,7 +31,7 @@
       if (d.logo) localStorage.setItem("kq-design-logo", d.logo); else localStorage.removeItem("kq-design-logo"); } catch (e) { /* private mode or full: the design still works on this page */ }
   }
 
-  var d = load(), cur = null, urls = [], gen = 0, logoImg = null;
+  var d = load(), cur = null, urls = [], gen = 0, logoImg = null, logoName = "";
   if (d.logo) { var li = new Image(); li.onload = function () { logoImg = li; if (cur) draw(); }; li.src = d.logo; }
 
   function paint() {
@@ -42,6 +42,7 @@
     $$("[data-eyes]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.eyes === d.eyes)); });
     $$("[data-swatch]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.swatch === d.fg && d.eye === d.fg)); });
     $("#dFg").value = d.fg; $("#dEye").value = d.eye; $("#dBg").value = d.bg; $("#dCap").value = d.caption;
+    $("#dLogoName").textContent = d.logo ? (logoName || t.dLogoOn) : "";
     $("#dLogoOff").classList.toggle("hidden", !d.logo); $("#dLogoNote").classList.toggle("hidden", !d.logo);
   }
   function blob(data, type) { var u = URL.createObjectURL(data instanceof Blob ? data : new Blob([data], { type: type })); urls.push(u); return u; }
@@ -108,11 +109,12 @@
   [["#dFg", "fg"], ["#dEye", "eye"], ["#dBg", "bg"]].forEach(function (p) { $(p[0]).addEventListener("input", function (e) { d[p[1]] = e.target.value.toUpperCase(); soon(); }); });
   $("#dCap").addEventListener("input", function (e) { d.caption = e.target.value; soon(); });
   $("#dReset").addEventListener("click", function () { d = Object.assign({}, PLAIN); logoImg = null; $("#dLogo").value = ""; save(); paint(); soon(); });
-  $("#dLogoOff").addEventListener("click", function () { d.logo = ""; logoImg = null; $("#dLogo").value = ""; save(); paint(); soon(); });
+  $("#dLogoOff").addEventListener("click", function () { d.logo = ""; logoImg = null; logoName = ""; $("#dLogo").value = ""; save(); paint(); soon(); });
   // The logo is redrawn to a 256 px PNG on the phone, so a huge photo never ends up inside the SVG.
   $("#dLogo").addEventListener("change", function (e) {
     var f = e.target.files && e.target.files[0], t = T[lang()];
     if (!f) return;
+    logoName = String(f.name || "").slice(0, 60);
     if (f.size > 2 * 1024 * 1024 || !/^image\/(png|jpeg|webp|svg\+xml)$/.test(f.type)) { $("#dMsg").textContent = t.e.logo; return; }
     var rd = new FileReader();
     rd.onload = function () {

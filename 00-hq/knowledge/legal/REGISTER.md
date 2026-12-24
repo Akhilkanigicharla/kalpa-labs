@@ -2,6 +2,12 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b4-seo-20261223 · Legal check of R-b4-seo-20261223 (b4): SEO page draft for Tab Lifeboat: next 'todo' row in
+_2026-12-24T21:16:18Z · `00-hq/knowledge/L-R-b4-seo-20261223.md`_
+- 1. P0 · L7 · "It will open soon." · Rule: Urgency or availability claims like "opens soon" must be true and dated · Fix: It will open soon (Date: TBA when payment setup is complete).
+- 2. P0 · L1 · MISSING: Legal name, address, email, and phone in footer · Rule: Display legal entity details site-wide · Fix: Add footer with Kalpa Labs legal name, address, email, and phone.
+- 3. P0 · L26 · MISSING: Specific data retention period and privacy contact details · Rule: Privacy policy must specify retention and query contact · Fix: Add retention period and privacy query contact email.
+
 ### L-M-tips-b3-2026w51b-pack-r4 · Legal check of M-tips-b3-2026w51b-pack-r4 (marketing): Marketing pack for legal review: po
 _2026-12-24T17:57:07Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-pack-r4.md`_
 - 1. P0 · L1 · "Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy" · Rule: Seller identity and contact details must be clearly displayed on the platform · Fix: Ensure the Telegram channel description or pinned post explicitly lists the seller identity a
@@ -169,8 +175,3 @@ _2026-12-17T21:33:32Z · `00-hq/knowledge/L-R-b5-post-20261212.md`_
 - 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Display grievance officer info · Fix: Add Grievance Officer contact details to the footer
 - 3. P0 · L26 · MISSING: Privacy notice (data purpose, retention, delete route) · Rule: Provide clear privacy notice · Fix: Add a link to the Privacy Policy or a brief privacy note
 - 4. P1 · L13 · MISSING: Timestamp or "may change" note for the calculator result · Rule: Include timestamp and may change note for deal prices/estimates · Fix: Add a small note that results are estimates and may change
-
-### L-R-b2-store-copy-20261212 · Legal check of R-b2-store-copy-20261212 (b2): Store listing draft for one b2 app (rotate: 
-_2026-12-17T20:43:51Z · `00-hq/knowledge/L-R-b2-store-copy-20261212.md`_
-- 1. P0 · L26 · MISSING: data retention period and delete route in app description · Rule: Privacy notice must state data purpose, retention and deletion route · Fix: Add a sentence noting that since all processing stays local, users can delete data by clearing app storage.
-- Lawyer read: NEEDS LAWYER for final verification of L1/L2/L26 implementation.

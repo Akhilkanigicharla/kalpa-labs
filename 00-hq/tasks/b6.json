@@ -695,7 +695,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-24T18:51:03Z",
+  "updated": "2026-12-24T19:21:15Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "facts_check",
@@ -720,7 +720,7 @@
   "owner": "Ledger",
   "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
   "details": "One 120-word post for small Indian businesses on cutting AI cost or adding guardrails, using only points in the plan. Consultant tone (Akhil is the consultant). No client names, no invented numbers.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "06-finops/README.md",
    "06-finops/research/a150-consulting-plan.md"
@@ -728,12 +728,16 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "insight",
   "playbook": "research-synthesist",
-  "updated": "2026-12-24T18:52:20Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Most AI bills hide duplicate calls and unneeded tokens. Small teams pay full price while models loop in the background.\n\nAn AI cost audit finds where tokens leak and adds guardrails against bad prompts.\n\nIndia audit: ₹4,999. Overseas: $299.\n\nDM for details.\n\n#ad #AIFinOps #IndiaTech",
-   "gemini-3.5-flash-lite"
-  ]
+  "updated": "2026-12-24T19:22:21Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b6-insight-20261225.md"
  }
 ]

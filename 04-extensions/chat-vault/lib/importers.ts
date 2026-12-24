@@ -6,6 +6,8 @@ import { csvRows, gemini, isGeminiRecord } from "./import-takeout";
 import { makeMsg, type Msg, type Role } from "./model";
 
 export { csvRows, toMs, type Imported };
+/** The same readers serve account sync (lib/sync/*): a site's own web app gets the shapes its export file has. */
+export { chatgpt as mapChatGPT, claude as mapClaude, deepseek as mapDeepSeek, grok as mapGrok };
 
 /** ChatGPT conversations.json: a tree (mapping); the active branch is current_node walked back through parent. */
 function chatgpt(list: J[]): Imported[] {

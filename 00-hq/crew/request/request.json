@@ -1,0 +1,36 @@
+{
+ "id": "A582",
+ "title": "Sales desk: turns Kalpa Leads into emails that Akhil sends from his own Gmail",
+ "words": [
+  "use this concpeet Sellbird and enhance our marketing team or sales team"
+ ],
+ "built": "A sales desk on free models, switched off until SALES_DESK=on. Every day at 10:00 IST it takes the newest Kalpa Leads list and keeps only organisations we may lawfully write to. A model writes one personal email each from facts on their own website, code checks it, and Akhil gets a card in his private Telegram chat with the full text and address. The card's Open in Gmail button fills the email in his own Gmail and he presses Send; nothing emails by itself. After 4 working days with no reply, one follow-up card comes, then the deal closes. The builder claims: never EU or UK cold; never webmail or a person's address cold; US only with a business postal address; at most 5 a day, one per domain; anyone who said stop is never written to again; the pipeline is kept private, never in git; taps.json stores hashed ids only, no address. The repository is PUBLIC on GitHub.",
+ "tested": [
+  "test_desk.py: 53 offline checks pass",
+  "test_autopilot.py still passes"
+ ],
+ "commit": "38e0c7baadc2514c4c41512a8734fd41a6ee9ce8",
+ "files": [
+  "00-hq/sales/desk/rules.py",
+  "00-hq/sales/desk/desk.py",
+  "00-hq/sales/desk/taps.py",
+  "00-hq/sales/desk/config.json",
+  ".github/workflows/sales-desk.yml",
+  "00-hq/sales/desk/README.md",
+  "00-hq/sales/desk/test_desk.py"
+ ],
+ "made_up": [
+  "sriacademy.in",
+  "sriacademy.com",
+  "sriacademy@gmail.com",
+  "b.in",
+  "other.in",
+  "acad.de",
+  "acad.com",
+  "acad.co.uk",
+  "ravi.in",
+  "prep.us"
+ ],
+ "rounds": [],
+ "first": "gemma-4-31b-it"
+}

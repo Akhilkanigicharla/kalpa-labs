@@ -1,6 +1,6 @@
 // Offline shell for Kalpa Photo Studio. Caches only the app's own files; photos are never cached or sent.
-const CACHE = 'kalpa-photo-studio-v12';
-const SHELL = ['./', 'index.html', 'styles.css', 'tokens.css', 'tap.css', 'tap.js', 'errors.js', 'app.js', 'core.mjs', 'unlock.mjs', 'adjust.mjs', 'quality.mjs', 'studio.mjs', 'vision.mjs', 'specs.json', 'manifest.webmanifest', 'icons/icon.svg',
+const CACHE = 'kalpa-photo-studio-v13';
+const SHELL = ['./', 'index.html', 'styles.css', 'tokens.css', 'tap.css', 'tap.js', 'errors.js', 'app.js', 'core.mjs', 'unlock.mjs', 'adjust.mjs', 'quality.mjs', 'studio.mjs', 'vision.mjs', 'pay-ui.mjs', 'ui-util.mjs', 'specs.json', 'manifest.webmanifest', 'icons/icon.svg',
   'fonts/rozha-one-latin-400-normal.woff', 'fonts/anek-latin-latin-400-normal.woff2', 'fonts/anek-latin-latin-600-normal.woff', 'fonts/anek-latin-latin-700-normal.woff'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 // The face finder (vendor/, about 15 MB) is not pre-cached: it is saved the first time a photo is checked, so the app

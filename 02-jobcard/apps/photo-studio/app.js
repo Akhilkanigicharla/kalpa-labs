@@ -1,10 +1,11 @@
 // Kalpa Photo Studio UI. Everything runs on the device: no uploads, no outside requests (see the CSP in index.html).
 import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, mmToPx, SHEETS, fileProblem, imageProblem, isHeic } from './core.mjs';
-import { photoChecks, summary } from './quality.mjs';
+import { photoChecks } from './quality.mjs';
 import { levelAngle } from './adjust.mjs';
 import { analyse } from './vision.mjs';
 import { rotated, drawRotated, measure, workHeadBox, compose } from './studio.mjs';
-import { checkUnlock, restoreUnlock, markLayout } from './unlock.mjs';
+import { refreshPay, restore, mark, isPaid, waitPay } from './pay-ui.mjs';
+import { esc, range, ICON_OK, ICON_WARN, ICON_DOWN, drawChecks, download, jpg } from './ui-util.mjs';
 
 const $ = id => document.getElementById(id);
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -31,12 +32,6 @@ async function loadSpecs() {
     $('specErr').hidden = false;
   }
 }
-const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const range = r => (r ? `${r.min} to ${r.max}` : null);
-const icon = d => `<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-const ICON_OK = icon('<circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>');
-const ICON_WARN = icon('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5v5"/><path d="M12 16h.01"/>');
-const ICON_DOWN = icon('<path d="M6 9l6 6 6-6"/>');
 
 function pickSpec(id) {
   const s = state.specs.find(x => x.id === id);
@@ -259,15 +254,6 @@ function allReasons(cr, out, fileBytes) {
   return [...validate(state.spec, { image: state.img, crop: cr, out, fileBytes }).reasons, ...photoChecks(state.spec, metrics)]
     .sort((a, b) => order[a.level] - order[b.level]);
 }
-function drawChecks(reasons) {
-  const ic = { pass: '✓', warn: '!', fail: '✗', info: 'i' }, word = { pass: 'passed', warn: 'look at', fail: 'fix', info: 'note' };
-  $('checks').innerHTML = reasons.map(r =>
-    `<li class="${esc(r.level)}"><span class="ic" aria-label="${esc(word[r.level])}">${esc(ic[r.level])}</span><span>${esc(r.msg)}${r.fix ? `<span class="fix">${esc(r.fix)}</span>` : ''}</span></li>`).join('');
-  const sum = summary(reasons);
-  $('checkSum').textContent = sum.text;
-  $('checkSum').className = sum.ok ? 'sum ok' : 'sum';
-  $('savePhoto').textContent = sum.ok ? 'Save photo (JPG)' : 'Save anyway (JPG)';
-}
 
 function refresh() {
   if (!state.src) return;
@@ -285,77 +271,8 @@ function refresh() {
 let raf = 0;
 function scheduleRefresh() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; refresh(); }); }
 
-// ---------- paid unlock (Kalpa site checkout saves it in this browser; the Kalpa server confirms it) ----------
-let store = null;
-try { store = window.localStorage; } catch { store = null; }
-let pay = { paid: false, until: 0, why: 'none' };
-let payCheck = Promise.resolve(pay);
-const fmt = ms => new Date(ms).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
-function refreshPay() {
-  payCheck = checkUnlock(store).then(r => { pay = r; showPay(); return r; });
-  return payCheck;
-}
-function showPay() {
-  const u = pay;
-  const unsure = u.why === 'offline' || u.why === 'off';
-  $('payIn').hidden = u.paid || unsure;
-  $('payIntl').hidden = u.paid || unsure;
-  $('payRetry').hidden = !unsure;
-  $('restoreBox').hidden = u.paid;
-  $('payState').textContent = u.paid ? `Clean photos unlocked on this phone until ${fmt(u.until)}.`
-    : u.expired ? `Your 30 days ended on ${fmt(u.until)}. Saved photos carry the preview mark again.`
-    : unsure ? 'Your unlock could not be checked just now (no internet?). Saved photos carry the preview mark until it is. Connect and tap Check again.'
-    : u.why === 'refunded' ? 'This payment was refunded, so saved photos carry the preview mark again.'
-    : u.why === 'refused' ? 'The unlock saved on this phone is not valid. If you paid, restore it below with your payment ID.'
-    : 'Free preview: saved photos carry a light "Kalpa preview" mark so you can check the crop first.';
-  $('payBox').classList.toggle('paid', u.paid);
-  // First time a new paid unlock shows here: a clear "Payment complete" moment with one next step (audit 17 Dec 2026, fix 5).
-  let seen = null;
-  try { seen = store && store.getItem('kalpa-unlock-seen:photo'); } catch { seen = null; }
-  if (u.paid && seen !== u.pid) {
-    $('doneWhat').textContent = `Clean photos and print sheets are unlocked on this phone until ${fmt(u.until)}.`;
-    $('payDone').hidden = false;
-    try { store.setItem('kalpa-unlock-seen:photo', u.pid); } catch { /* private mode */ }
-    $('payDone').focus();
-  } else if (!u.paid) $('payDone').hidden = true;
-}
-async function restore() {
-  const btn = $('restoreBtn');
-  if (btn.disabled) return;
-  btn.disabled = true;
-  $('restoreMsg').className = 'hint';
-  $('restoreMsg').textContent = 'Checking your payment…';
-  const r = await restoreUnlock(store, $('restoreId').value);
-  btn.disabled = false;
-  if (!r.ok) { $('restoreMsg').className = 'err'; $('restoreMsg').textContent = r.message; return; }
-  $('restoreMsg').textContent = '';
-  $('restoreId').value = '';
-  await refreshPay();
-}
-// Draw the preview mark over a finished canvas unless this phone has a paid unlock.
-function mark(c) {
-  if (pay.paid) return c;
-  const ctx = c.getContext('2d'), m = markLayout(c.width, c.height);
-  ctx.save();
-  ctx.translate(c.width / 2, c.height / 2); ctx.rotate(m.angle); ctx.translate(-c.width / 2, -c.height / 2);
-  ctx.font = `700 ${m.size}px sans-serif`; ctx.textAlign = 'center';
-  ctx.fillStyle = 'rgba(120,120,120,0.35)';
-  for (const y of m.rows) for (let x = -c.width; x < c.width * 2; x += m.size * 9) ctx.fillText(m.text, x, y);
-  ctx.restore();
-  return c;
-}
-window.addEventListener('pageshow', e => { if (e.persisted) refreshPay(); });
-window.addEventListener('online', () => { if (pay.why === 'offline') refreshPay(); });
-window.addEventListener('storage', e => { if (e.key === 'kalpa-unlock:photo') refreshPay(); });
 
 // ---------- saving ----------
-const toBlob = (c, q) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
-function download(blob, name) {
-  const url = URL.createObjectURL(blob);
-  const a = Object.assign(document.createElement('a'), { href: url, download: name });
-  document.body.append(a); a.click(); a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 4000);
-}
 
 // One save at a time: a double tap gives one file, and the unlock check finishes before the mark is decided.
 // Every save ends with a line under the buttons: which file was saved, or a plain reason it was not (a phone out of memory
@@ -368,14 +285,13 @@ async function once(fn) {
   $('savePhoto').disabled = $('saveSheet').disabled = true;
   saveNote('Making your file…');
   try {
-    await payCheck;
+    await waitPay();
     const name = await fn();
-    if (name) saveNote(`Saved ${name}. Find it in your Downloads or Files.${pay.paid ? '' : ' It carries the preview mark until you unlock.'}`);
+    if (name) saveNote(`Saved ${name}. Find it in your Downloads or Files.${isPaid() ? '' : ' It carries the preview mark until you unlock.'}`);
   } catch {
     saveNote('The file could not be made on this phone just now. Close other apps or tabs and tap Save again.', true);
   } finally { saving = false; $('savePhoto').disabled = $('saveSheet').disabled = false; }
 }
-const jpg = async (c, q) => { const b = await toBlob(c, q); if (!b) throw new Error('no-jpeg'); return b; };
 
 async function savePhoto() {
   const cr = crop(), mode = outMode();

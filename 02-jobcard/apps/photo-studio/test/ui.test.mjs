@@ -3,7 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
-const app = readFileSync(new URL('../app.js', import.meta.url), 'utf8');
+// app.js plus the modules split out of it (pay-ui.mjs, ui-util.mjs), read as one, so the wiring checks still see every line.
+const app = ['../app.js', '../ui-util.mjs', '../pay-ui.mjs'].map(f => readFileSync(new URL(f, import.meta.url), 'utf8')).join('\n');
 const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
 
@@ -19,7 +20,8 @@ test('paid only on the server\'s word; the app never trusts localStorage alone (
   assert.doesNotMatch(app, /readUnlock/);
   assert.match(app, /checkUnlock\(store\)/);
   assert.match(app, /if \(pay\.paid\) return c;/);
-  assert.match(app, /await payCheck/, 'a save waits for the unlock check');
+  assert.match(app, /await waitPay\(\)/, 'a save waits for the unlock check');
+  assert.match(app, /export const waitPay = \(\) => payCheck;/);
 });
 
 test('payment-complete moment, restore box and one save at a time are wired', () => {

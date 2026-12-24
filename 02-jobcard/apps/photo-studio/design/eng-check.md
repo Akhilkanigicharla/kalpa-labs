@@ -1,6 +1,6 @@
 # Engineering checks: photo-studio
 
-Standard: `00-hq/design/ENGINEERING-CHECKS.md` (145) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
+Standard: `00-hq/design/ENGINEERING-CHECKS.md` (147) + `UX-PATTERNS.md` (20) + `SEO-CHECKS.md` (20) + `DESIGN-POLISH.md` (17).
 Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the rest are filled by hand.
 
 ## Automatic checks
@@ -19,11 +19,11 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | target=_blank has rel=noopener | PASS |  |
 | Encryption in Transit (no http:// links) | PASS |  |
 | Secrets Management (no keys in browser code) | PASS |  |
-| XSS sinks (innerHTML/eval with variables) | PASS | reviewed: app.js: i18n text from our own dictionary + constant markup |
+| XSS sinks (innerHTML/eval with variables) | WARN | review: ui-util.mjs |
 | Pagination + Limits (every list read has limit= or pages) | PASS | no unbounded list reads |
 | Failover (AI calls fall back to another model or a fixed reply) | PASS | no AI calls |
 | Graceful Degradation (browser fetch failures are caught) | PASS | 3 file(s) call the server, all catch errors |
-| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 86 KB |
+| Performance Budgets (page + JS < 250 KB) | PASS | index.html: 87 KB |
 | Timeouts (every server fetch() call has signal: AbortSignal.timeout) | PASS | 0 server file(s) checked per call |
 | Email Normalisation (trim + lowercase before storing or looking up) | PASS | no hit |
 | Real Names (apostrophes, accents, Indian scripts pass) | PASS | no hit |
@@ -36,7 +36,7 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | Injection (PATH-TRAVERSAL, TLS-OFF, SQL-STRING, CMD-INJECTION) | PASS | no request-built file path, TLS check left on, no string-built SQL or shell command |
 | Pen-test attacks (rows 124-143: IP spoof, cache poisoning, weak random, ReDoS input, SSTI, bcrypt 72-byte, CBC, XXE, JWT alg, WebSocket origin, GraphQL aliases, prototype pollution, timing) | PASS | no spoofable IP header, no Math.random secret, no input-built regex, no template eval, no CBC, no XXE, WebSockets check Origin, JWT algorithms pinned |
 
-## All 145 items (fill: done / not relevant + why / missing + roadmap id)
+## All 147 items (fill: done / not relevant + why / missing + roadmap id)
 
 | # | Item | Status |
 |---|---|---|
@@ -185,3 +185,5 @@ Machine rows come from `python3 00-hq/tools/eng_check.py photo-studio --md`; the
 | 143 | Unicode username takeover (Spotify, 2013) | not relevant: no usernames |
 | 144 | Nothing Internal in a Deploy | done: the page shows only customer text; no build notes, keys or internal names (eng_check secrets scan PASS) |
 | 145 | Clone Test | manual: copy the folder to a clean machine and run `npm test` (no installs needed) |
+| 146 | Owner Admin Page | manual |
+| 147 | Feature Off Switch Without a Deploy | manual |

@@ -614,6 +614,9 @@
    "00-hq/MONEY-LOOP.md"
   ],
   "created": "2026-12-24T00:00:00Z",
-  "from": "ceo-autopilot"
+  "from": "ceo-autopilot",
+  "updated": "2026-12-24T03:53:24Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable"
  }
 ]

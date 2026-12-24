@@ -12,6 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       mode: { description: "auto (by time), research+build, build or research", default: "auto" }
+      second_only: { description: "yes = skip our builder and test its second try, DeepSeek Harness, on the next task", default: "no" }
   pull_request:
     paths: ["00-hq/autoship/**", "00-hq/launch/stage_site.sh", ".github/workflows/autoship.yml", ".github/workflows/autoship-deploy.yml",
             "00-hq/marketing/autopilot/autopilot.py", "00-hq/n8n-oracle/kalpa_timer.py"]
@@ -93,7 +94,7 @@ jobs:
       - name: Build the most important ready task (free coding model, its own tests run here)
         id: code
         if: steps.on.outputs.go == 'yes' && contains(steps.on.outputs.mode, 'build')
-        env: { KL_HOST_TIMEOUT: "600" }   # a thinking model needs a few minutes for a whole file
+        env: { KL_HOST_TIMEOUT: "600", KL_SECOND_ONLY: "${{ inputs.second_only == 'yes' && '1' || '' }}" }   # a thinking model needs a few minutes for a whole file
         run: |
           set +e; python3 00-hq/autoship/autoship.py code; rc=$?
           if [ $rc -eq 5 ]; then

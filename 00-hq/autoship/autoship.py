@@ -451,7 +451,7 @@ def cmd_code(a, env):
     pol = B.profile(pol, it)
     runner.load_usage("autoship")
     if it.get("kind") == B.KIND:
-        got = B.code(it, pol, env, a.dry_run)
+        got = (False, ["our builder was skipped for this test"], "none") if env.get("KL_SECOND_ONLY") else B.code(it, pol, env, a.dry_run)
         if not got[0] and got[2] and not a.dry_run:  # our builder had its models and still failed: DeepSeek Harness gets one go
             got = second_try.code(it, pol, env, got)
         return finish_code(a, env, q, it, *got)

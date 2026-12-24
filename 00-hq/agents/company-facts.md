@@ -2,8 +2,12 @@
 
 Updated 12 Dec 2026 from Akhil's own messages that day. Only Akhil changes a price or a rule. If a repo file disagrees, this file wins; say so in your draft.
 
-ON SALE TODAY: NOTHING. No payment is switched on yet (payment keys and the Terms, Refund and Shipping pages are not live).
-Never write "buy now", "order now", "on sale", "available now" or a payment link for anything with a price. Write "opens soon" and offer the early list.
+ON SALE TODAY (India only, via Razorpay UPI/card) — synced 25 Dec 2026 from the live page kalpalabs.dpdns.org/map-story and its page source; a price change is still Akhil's:
+- Map Story skill ₹299; Chart Story skill ₹299; both skills together ₹499 (₹598 bought one by one); a made-for-you video ₹499.
+- The two skills need a paid Claude plan with code execution turned on (custom skills are not on the free plan); the made-for-you video needs no Claude plan. Every post for the skills must say the paid-Claude-plan requirement.
+- Paying from outside India "opens soon" for all of these; for buyers outside India write "opens soon".
+NOTHING ELSE is on sale yet (payment keys and the Terms/Refund/Shipping pages are not live for other products).
+For the live Map Story / Chart Story items in India you may write the price and a "Pay in India" / order link. For everything else, never write "buy now", "order now", "on sale", "available now" or a payment link for anything with a price: write "opens soon" and offer the early list.
 Free today: BotBhai 14-day pilot, exam study tracker, Telugu Deals calculators, Tab Lifeboat free plan.
 
 ## Decided prices (not on sale yet)

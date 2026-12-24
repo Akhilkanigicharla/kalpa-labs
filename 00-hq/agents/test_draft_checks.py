@@ -50,4 +50,16 @@ cut_in = "Plan your exam days.\nNo prices included as per COMPANY FACTS.\n1. Ope
 check("cut_leaks cuts prompt-label and prompt-talk lines from a post", d.cut_leaks(cut_in, "mkt_copy") == ("Plan your exam days.\n1. Open the tracker.", 2))
 check("cut_leaks leaves internal notes alone", d.cut_leaks(cut_in, "advice") == (cut_in, 0))
 check("cut_leaks never cuts a draft to nothing", d.cut_leaks("Vigil says hi", "copy") == ("Vigil says hi", 0))
+
+# A622: false "free" claim about a paid product (the two fabricated Map Story captions must both fail)
+MS = "Map Story skill needs a paid Claude plan. ₹299 in India. One free change on a made-for-you video."
+cap_with = "Map Story turns your photos into a map. It is free to use and lets you trace your route."
+cap_without = "Map Story is a free tool that turns your trip photos into an animated map of your journey."
+check("A/B caption 1 (free to use) fails against the fact sheet", d.free_claims(cap_with, MS) != [])
+check("A/B caption 2 (free tool) fails against the fact sheet", d.free_claims(cap_without, MS) != [])
+check("both captions fail through the public check", d.check(cap_with, MS, "mkt_copy") != [] and d.check(cap_without, MS, "mkt_copy") != [])
+check("a real free offer (free 14-day pilot) still passes", d.free_claims("Book a free 14-day pilot.", "Free today: BotBhai 14-day pilot, exam tracker.") == [])
+check("'one free change' is not flagged", d.free_claims("Includes one free change.", MS) == [])
+check("a free product named in the fact sheet passes", d.free_claims("The exam tracker is free.", "Free today: exam tracker, Tab Lifeboat free plan.") == [])
+check("free check is customer-facing only", d.check(cap_without, MS, "reasoning") == [])
 sys.exit(1 if fails else 0)

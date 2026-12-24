@@ -88,9 +88,40 @@ def claims(draft, context=""):
     return out
 
 
+# A622 (24 Dec 2026): a false "free" claim slipped past the price check (a fabricated caption called a paid skill free).
+# Flag a WHOLE-PRODUCT free claim ("free tool", "free to use", "is free") in a public draft unless the fact sheet backs
+# it. Narrow free offers ("free 14-day pilot", "free plan", "one free change") are not matched, so real free offers pass.
+FREE_CLAIM = re.compile(r"\bfree (?:to use|tool|app|software|version|forever|for life|for everyone)\b"
+                        r"|\b(?:is|it'?s|are|it is)\s+free\b|\bfor free\b"
+                        r"|\b(?:completely|totally|100\s?%|entirely|always)\s+free\b", re.I)
+
+
+def _free_today(context):
+    for line in (context or "").splitlines():
+        if line.lower().lstrip().startswith("free today"):
+            return line.split(":", 1)[-1].lower()
+    return ""
+
+
+def free_claims(draft, context=""):
+    """Whole-product 'free' claims that the fact sheet does not back (it shows a price or a paid plan)."""
+    out, ctx, free_list = [], (context or "").lower(), _free_today(context)
+    for line in (draft or "").splitlines():
+        if QUOTED.search(line):
+            continue
+        m = FREE_CLAIM.search(line)
+        if not m or m.group(0).strip().lower() in ctx:
+            continue
+        if free_list and any(w in free_list for w in re.findall(r"[a-z]{4,}", line.lower())):
+            continue  # a product the fact sheet lists as free today is named on this line
+        out.append(f"free-claim \"{m.group(0).strip()[:40]}\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer")
+    return out
+
+
 def check(draft, context="", kind=""):
     seen, out = set(), []
-    for issue in leaks(draft, kind) + (claims(draft, context) if kind in PUBLIC_KINDS else []):
+    extra = (claims(draft, context) + free_claims(draft, context)) if kind in PUBLIC_KINDS else []
+    for issue in leaks(draft, kind) + extra:
         key = issue.split(":")[0]
         if key not in seen:
             seen.add(key); out.append(issue)

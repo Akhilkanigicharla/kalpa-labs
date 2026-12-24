@@ -29,8 +29,10 @@ python3 social/captions.py --video out/walk.mp4 --lang te --script script.txt --
 #   --srt out/walk.srt also writes an SRT. pip install -r social/requirements-captions.txt
 python3 -m social.hfvideo build --template offer --data social/video-samples/offer-salon.json --out out/offer
 python3 -m social.hfvideo render --project out/offer --out out/offer.mp4 && python3 -m social.hfvideo check --video out/offer.mp4
+#   A612: --template product shows a Kalpa product's real screen (data checked in social/product_video.py, shots in shots.py, 15 s).
+#   Shots adapted from Vincentwei1021/video-shotcraft (Apache-2.0), pacing from iart-ai/motion-skills (MIT).
 #   A118: 12 s 9:16 offer / Telugu stickman explainer videos with HyperFrames (Apache-2.0, pinned); CSS animations,
-#   local fonts, no paid API. Workflow social-videos.yml renders both samples + checks frames (private artifact).
+#   local fonts, no paid API. Workflow social-videos.yml renders the samples + checks frames (private artifact).
 python3 -m social.youtube shorts segments.json price parking   # A102: best 15-58 s Shorts + 9:16 ffmpeg commands
 python3 -m social.youtube retention studio.csv 120             # biggest drops in a Studio retention export
 python3 -m social.youtube upload out/walk.mp4 meta.json        # YouTube upload plan; --live needs YT_OAUTH_JSON

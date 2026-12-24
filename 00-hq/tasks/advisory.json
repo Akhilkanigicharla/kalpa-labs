@@ -694,7 +694,7 @@
   "status": "todo",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "C85",
-  "updated": "2026-12-24T02:57:31Z",
+  "updated": "2026-12-24T03:26:24Z",
   "model": "@cf/openai/gpt-oss-120b",
   "vmodel": "facts_check",
   "lint_last": [
@@ -705,6 +705,7 @@
   "vigil_notes": "FIX:\n- add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'\n- add 'Sources:' with the repo files (in `backticks`) your numbers came from",
   "draft_prev": "**Question:**  \nCan we proceed with C85 – read the Telugu lines on the kit pages and send fixes – now that the Razorpay payment page (K‑01), Telegram channel (K‑04) and `shop.json` links are presumed ready?\n\n**Data:**  \n- `03‑kits/shop/dist/tgpsc-group2/index.html` – price shown as “₹199 once, no expiry” and a note “Payment page opens soon.” (`00‑hq/ROADMAP.md#L693-L693`, `03‑kits/shop/dist/tgpsc-group2/index.html#L1-L30`)  \n- No file in the repo contains a Razorpay payment‑page URL (K‑01) or a Telegram channel link (K‑04). (`03‑kits/shop/shop.json` not shown, but no evidence of those links).  \n\n**Bull:**  \n1. If Razorpay and Telegram links already exist (data not shown), fixing the Telugu copy will remove “Payment page opens soon” wording, giving a ready‑to‑buy experience → higher conversion.  \n2. Accurate Telugu copy aligns with the product’s “Works‑or‑refund” promise, reducing support tickets.  \n\n**Bear:**  \n1. Without a live Razorpay page, the “₹199” price is misleading; users will hit a dead link.  \n2. Missing Telegram channel means no immediate support channel, so fixing copy adds no value.  \n3. Updating `shop.json` with placeholder links could break the shop’s JSON schema, causing site errors.  \n\n**Pre‑mortem (UNVERIFIED):**  \n- Three months later the kit page still shows “Payment page opens soon,” confusing buyers and leading to abandoned carts.  \n- The `shop.json` was updated with non‑existent URLs, causing a 500 error on the shop landing page.  \n- Telugu translations contained typographical errors that were never corrected, increasing refund requests.  \n\n**Maths:**  \nNo quantitative data available in the provided files to compute impact.  \n\n**Verdict:** **INSUFFICIENT DATA –** we cannot confirm that the Razorpay payment page (K‑01), Telegram channel (K‑04) and correct `shop.json` links are in place.  \n\n**Missing data:**  \n- URL of the Razorpay payment page (K‑01).  \n- URL of the Telegram channel (K‑04).  \n- Current contents of `03‑kits/shop/shop.json` showing the inserted links and the final web address.  \n\n**Cheapest test:** Open `03‑kits/shop/shop.json` and verify that the `paymentPage` and `telegramChannel` fields contain valid, live URLs; also load the Razorpay link to confirm it resolves.  \n\n**Sources:**  \n- `00‑hq/ROADMAP.md#L693-L693`  \n- `03‑kits/shop/dist/tgpsc-group2/index.html` (price line, “Payment page opens soon” note)",
   "best_rank": -2,
-  "last_error": "no model answered"
+  "last_error": "vigil unavailable",
+  "judge_misses": 0
  }
 ]

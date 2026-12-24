@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /phone
 Disallow: /dashboard/
+Disallow: /admin/
 
 Sitemap: https://pinveil.netlify.app/sitemap.xml

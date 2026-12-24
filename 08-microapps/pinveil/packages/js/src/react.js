@@ -22,7 +22,8 @@ function useMount(options, setState) {
       ctl.current = mount(node, Object.assign({}, options, {
         labels: latest.current.labels, theme: latest.current.theme,
         refresh: latest.current.refresh ? (x) => latest.current.refresh(x) : undefined,
-        onDone: call("Done"), onChange: call("Change"), onError: call("Error"), onRestart: call("Restart"),
+        onDone: call("Done"), onChange: call("Change"), onError: call("Error"), onRestart: call("Restart"), onState: call("State"),
+        onAlternative: options.onAlternative ? call("Alternative") : undefined,
       }));
     } catch (e) { call("Error")(e); }
     return () => { if (ctl.current) ctl.current.destroy(); ctl.current = null; };
@@ -37,11 +38,12 @@ export function PinVeilPad(props) {
 }
 
 export function usePinVeil(options) {
-  const [state, set] = useState({ count: 0, length: 0, done: false, error: null });
+  const [state, set] = useState({ count: 0, length: 0, done: false, error: null, phase: "loading", pairing: null });
   const onState = useCallback((name, d) => {
     if (name === "Change") set((s) => Object.assign({}, s, { count: d.count, length: d.length }));
     else if (name === "Done") set((s) => Object.assign({}, s, { done: true }));
     else if (name === "Error") set((s) => Object.assign({}, s, { error: d }));
+    else if (name === "State") set((s) => Object.assign({}, s, { phase: d.phase, pairing: d.pairing }));
     else if (name === "Restart") set((s) => Object.assign({}, s, { count: 0, done: false, error: null }));
   }, []);
   const { ref, ctl } = useMount(options || {}, onState);

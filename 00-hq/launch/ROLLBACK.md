@@ -18,6 +18,11 @@ Demo data only; no customer data.
 - `git revert <bad commit>` on main and re-run the **Tab Lifeboat site** workflow (`extension-site.yml`); Pages serves the previous build until the new one finishes.
 - The extension itself: in the Chrome Web Store dashboard (Akhil, laptop) upload the previous zip from that workflow's artifacts. Store review can take days, so fix forward if the bug is small.
 
+## 4b. PinVeil (served by the company site under `/pinveil/`, API `/pinveil/api/v1`; not live yet)
+- **Stop one feature at once, no deploy:** PinVeil admin page (`/pinveil/admin/`, admin token) → Feature switches → pause PIN sessions, the sandbox, new sign-ups or webhook delivery. Customers see a plain "paused for now" line; webhooks wait in the queue.
+- **Stop everything:** remove `PINVEIL_SECRET` from the site's environment (Akhil): every route but `/health` answers 503 and pads say server checking is off. Business data stays in Netlify Blobs (`pinveil-v2` store; admin page "Download backup", restore with `08-microapps/pinveil/dev/restore-backup.mjs`).
+- **Code:** roll the company site back as in section 1, or `git revert <bad commit>`; run the PinVeil job in `quality.yml` before redeploying.
+
 ## 4. Bots and background services
 - **Deals poster (Telegram):** delete the GitHub variable `DEALS_LIVE` (or set it to anything but `go`); the poster goes back to dry runs at once.
 - **Exam alerts / daily brief / agents (GitHub Actions):** disable the workflow in GitHub → Actions → the workflow → ⋯ → Disable. Nothing else depends on it.

@@ -677,3 +677,72 @@ body.dash>.app-foot{margin-top:auto}
 .sa-dot{fill:var(--night-mute)}
 .sa-phone{fill:var(--night-2);stroke:var(--night-fg);stroke-width:2}
 .sa-scan{stroke:var(--gold);stroke-width:3;stroke-linecap:round}
+
+/* Live dashboard lists (src/dash-events.js) and the live status page (src/status.js), 23 Dec 2026 */
+.live-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 0}
+.live-dot{width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 var(--ok);animation:livePulse 2s ease-out infinite}
+.live-bar.paused .live-dot{background:var(--muted);animation:none}
+@keyframes livePulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ok) 45%,transparent)}100%{box-shadow:0 0 0 10px transparent}}
+#evTab{margin:12px 0}
+tr.fresh td{animation:freshRow 2.4s ease-out 1}
+@keyframes freshRow{0%{background:color-mix(in srgb,var(--ok) 16%,transparent)}100%{background:transparent}}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:6px;font:500 var(--t-sm,14px)/1.4 var(--f-body)}
+.timeline li{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline}
+.timeline time{font:500 12px/1 var(--f-mono);color:var(--muted)}
+.timeline li.now{color:var(--fg);font-weight:600}
+.spark{display:flex;gap:2px;align-items:flex-end;height:28px}
+.spark i{display:block;width:6px;border-radius:2px;background:var(--ok)}
+.spark i.bad{background:var(--bad)} .spark i.slow{background:var(--warn)}
+.incidents{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+@media (prefers-reduced-motion:reduce){.live-dot,tr.fresh td{animation:none}}
+.status-big.warn{border-color:color-mix(in oklab,var(--warn) 45%,var(--line))}
+/* plan and billing card (dashboard) */
+.billing .row{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.billing .row .btn{min-height:44px}
+.billing #billH:focus{outline:none}
+.billing #billH:focus-visible{outline:2px solid var(--focus,currentColor);outline-offset:4px}
+/* landing sandbox: live session timeline + Phone Veil pairing badge */
+.sb-live{border:1px solid var(--line);border-radius:var(--r-m);background:var(--panel);padding:12px 16px;margin:16px 0}
+.sb-live-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sb-live-head h3{margin:0;font-size:1rem}
+.timeline{list-style:none;margin:10px 0 0;padding:0;max-height:260px;overflow:auto;font-size:.92rem}
+.timeline li{display:grid;grid-template-columns:4.2em 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)}
+.timeline li:first-child{border-top:0}
+.timeline li.tl-empty{display:block;color:var(--muted)}
+.timeline time{font-family:var(--f-mono,monospace);color:var(--muted)}
+.timeline li.ok span{color:var(--ok)}
+.timeline li.bad span{color:var(--bad)}
+.timeline li.fresh{animation:tlIn .35s ease-out}
+@keyframes tlIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.pairbadge{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:2px 10px;border-radius:999px;border:1px solid var(--line);font-size:.85rem}
+.pairbadge .pdot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.pairbadge[data-pairing=waiting] .pdot{background:var(--warn);animation:pv-blink 1.2s steps(2) infinite}
+.pairbadge[data-pairing=claimed] .pdot{background:var(--warn)}
+.pairbadge[data-pairing=confirmed] .pdot{background:var(--ok)}
+.pairbadge[data-pairing=expired] .pdot,.pairbadge[data-pairing=rejected] .pdot{background:var(--bad)}
+@keyframes pv-blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.timeline li.fresh,.pairbadge .pdot{animation:none}}
+/* owner admin page */
+.admin .switches{display:grid;gap:8px;margin:12px 0}
+.admin .sw-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.admin .sw-row p{margin:2px 0 0}
+.admin .switch{min-height:44px;min-width:96px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--fg);font:600 var(--t-sm,14px)/1 var(--f-body);cursor:pointer}
+.admin .switch.on{background:color-mix(in oklab,var(--ok) 16%,var(--panel));border-color:color-mix(in oklab,var(--ok) 50%,var(--line))}
+.admin .list li{padding:6px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+/* Customers table: it had no layout of its own, so at 390 px its six columns (and the unbreakable own_… id) ran ~570 px
+   wide, out of the card and off the phone screen (CI flows, 24 Dec 2026). Wide screens scroll inside the card; phones get
+   one stacked block per customer, each value under its column name, like the dashboard's events table. */
+.admin .table-wrap{overflow-x:auto;margin:12px 0 0}
+.admin .tbl td:last-child{text-align:right}
+@media (max-width:699px){
+  .admin .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .admin .tbl,.admin .tbl tbody,.admin .tbl tr,.admin .tbl th,.admin .tbl td{display:block;width:100%}
+  .admin .tbl tr{padding:12px 0;border-bottom:1px solid var(--line)}
+  .admin .tbl tbody th,.admin .tbl td{border:0;padding:2px 0;text-align:left;overflow-wrap:anywhere}
+  .admin .tbl [data-th]:not([data-th=""])::before{content:attr(data-th) "  ";font:600 12px/1.6 var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .admin .tbl td:last-child{padding-top:8px}
+  .admin .tbl tr.skel-row td{padding:2px 0}
+}
+.admin #detail:focus{outline:none}
+.admin #searchForm input{flex:1 1 200px;min-height:44px}
+.admin #planForm select,.admin #planForm input{min-height:44px}

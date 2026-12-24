@@ -41,13 +41,25 @@ export function padSvg(lay) {
 // Runs, repeats and repeated blocks are caught by the rules below, so the list only adds what the rules miss.
 const COMMON = new Set(["1004", "2000", "6969", "1122", "1313", "2001", "1010", "4545", "1001", "2580", "0852", "1984", "1999",
   "112233", "789456", "159753", "123321", "696969", "147258", "520520", "11223344", "12344321", "147258369"]);
+// Dates and years: the biggest family of human-chosen PINs after runs and repeats (Bonneau, Preibusch and Anderson, "A
+// birthday present every eleven wallets?", FC 2012). Markert et al. (IEEE S&P 2020) found the 274-entry iOS blocklist gave
+// little protection and that a blocklist of about 10% of the PIN space was the best trade-off; with dates and years added,
+// 7.8% of 4-digit and 8.5% of 6-digit PINs are refused (see test "blocklist covers about a tenth").
+const realDate = (dd, mm) => mm >= 1 && mm <= 12 && dd >= 1 && dd <= [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][mm - 1];
+export function datePin(pin) {
+  const n = (a, b) => Number(pin.slice(a, b));
+  if (pin.length === 4) return realDate(n(0, 2), n(2, 4)) || realDate(n(2, 4), n(0, 2)) || (n(0, 4) >= 1940 && n(0, 4) <= 2039);
+  if (pin.length === 6) return realDate(n(0, 2), n(2, 4)) || realDate(n(2, 4), n(0, 2)) || realDate(n(4, 6), n(2, 4));   // DDMMYY, MMDDYY, YYMMDD
+  if (pin.length === 8) return realDate(n(0, 2), n(2, 4)) || realDate(n(2, 4), n(0, 2)) || realDate(n(6, 8), n(4, 6));   // DDMMYYYY, MMDDYYYY, YYYYMMDD
+  return false;
+}
 export function weakPin(pin) {
   const d = [...pin].map(Number);
   const run = (s) => d.every((x, i) => i === 0 || x === (d[i - 1] + s + 10) % 10);
   if (run(0) || run(1) || run(-1)) return true;                        // 0000, 1234, 4321, 7890 (wraps)
   for (let n = 1; n <= pin.length / 2; n++)                            // 1212, 123123, 12341234
     if (pin.length % n === 0 && pin === pin.slice(0, n).repeat(pin.length / n)) return true;
-  return COMMON.has(pin);
+  return COMMON.has(pin) || datePin(pin);
 }
 
 export function lockState(acct, now) {

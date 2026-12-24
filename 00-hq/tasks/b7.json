@@ -1065,8 +1065,13 @@
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "desk-fundamentals",
-  "updated": "2026-12-24T22:36:17Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-24T23:02:58Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "**BAJAJFINSV**\n- P/E 27.6; revenue growth +17.2%; profit growth +23.2%; margin 6.5%.\n- Next results: 2027-02-04.\n- no new filing.\n\n**HINDALCO**\n- P/E 10.7; revenue growth +38.8%; profit growth +58.8%; margin 6.0%.\n- Next results: 2027-02-11.\n- Filings: Closure of Trading Window (https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1230_WebXMLFile_20261222_173206076.xml), Board Meeting (https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_1230_WebXMLFile_20261222_173126404.xml), Trading Window closure (https://nsearchives.nseindia.in/corporate/xbrl/HINDALCOIND_22122026172943_BM_Intimation_Dec26_final_signed.pdf).\n\n**INDUSINDBK**\n- P/E 25.6; revenue growth +63.1%; margin 15.7%.\n- Next results: 2027-01-21.\n- Filings: Board Meeting (https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_1656_WebXMLFile_20261222_164433236.xml), Financial Results Meeting (https://nsearchives.nseindia.com/corporate/xbrl/INDUSINDBK3_22122026164154_Final.pdf).\n\n**SHRIRAMFIN**\n- P/E 14.5; revenue growth +37.9%; profit growth +27.4%; margin 51.9%.\n- Next results: 2027-01-22.\n- Filings: Record Date Updates (https://nsearchives.nseindia.in/content/debt/WDM/Mathew_24122026103427_NSERecordDateCP.pdf), Action taken/orders passed (https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_1464_WebXMLFile_20261222_133705608.xml), Updates (https://nsearchives.nseindia.in/content/debt/WDM/Mathew_22122026114644_NSEBSEReg30PenaltyDec222026.pdf).\n\n**GOLDBEES**\n- Figures not available.\n- Next results date: not available.\n- no new filing.\n\nPaper research for Akhil's own use, not advice.",
+   "gemma-4-26b-a4b-it"
+  ]
  },
  {
   "id": "R-b7-desk-news-20261225",
@@ -1080,7 +1085,9 @@
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-25T00:00:00Z",
-  "recurring": "desk-news"
+  "recurring": "desk-news",
+  "updated": "2026-12-24T23:05:43Z",
+  "last_error": "no model answered"
  },
  {
   "id": "R-b7-desk-technicals-20261225",

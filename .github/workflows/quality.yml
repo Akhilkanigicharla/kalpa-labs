@@ -12,6 +12,52 @@ concurrency:
   group: quality-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  changes:
+    # 24 Dec 2026: Actions queued for over an hour because every pull-request push ran all 15 jobs (~142 PR runs a day, about
+    # 2,100 jobs). A world's own jobs now run on a pull request only when that pull request touches its folders (or this file
+    # or a root package file); pushes to main and manual runs still run everything. A skipped job counts as passed.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    permissions: { contents: read, pull-requests: read }
+    outputs:
+      dashboards: ${{ steps.f.outputs.dashboards }}
+      site_chat: ${{ steps.f.outputs.site_chat }}
+      site_taps: ${{ steps.f.outputs.site_taps }}
+      botbhai: ${{ steps.f.outputs.botbhai }}
+      python_worlds: ${{ steps.f.outputs.python_worlds }}
+      kits: ${{ steps.f.outputs.kits }}
+      kit_shop: ${{ steps.f.outputs.kit_shop }}
+      kit_tracker: ${{ steps.f.outputs.kit_tracker }}
+      kit_addons: ${{ steps.f.outputs.kit_addons }}
+      jobcard: ${{ steps.f.outputs.jobcard }}
+      tab_lifeboat: ${{ steps.f.outputs.tab_lifeboat }}
+    steps:
+      - id: f
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ -z "$PR" ]; then all=1; files=""; else
+            files=$(gh api "repos/$REPO/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename') || all=1
+            n=$(printf '%s\n' "$files" | grep -c . || true)
+            { [ "${n:-0}" -ge 3000 ] || grep -qE '^(\.github/workflows/quality\.yml|package(-lock)?\.json)$' <<< "$files"; } && all=1
+          fi
+          want() { k=$1; shift; hit=false
+            if [ -n "${all:-}" ]; then hit=true; else for p in "$@"; do grep -q "^$p" <<< "$files" && hit=true; done; fi
+            echo "$k=$hit" >> "$GITHUB_OUTPUT"; echo "$k: $hit"; }
+          want dashboards 00-hq/agents/ 00-hq/design/ 00-hq/tools/
+          want site_chat 00-hq/site/ 03-kits/delivery/ 00-hq/design/
+          want site_taps 00-hq/site/ 00-hq/design/ 01-botbhai/ 03-kits/ 04-extensions/site/ 06-finops/
+          want botbhai 01-botbhai/
+          want python_worlds 05-deals/
+          want kits 03-kits/
+          want kit_shop 03-kits/
+          want kit_tracker 03-kits/
+          want kit_addons 03-kits/
+          want jobcard 00-hq/site/ 02-jobcard/ 06-finops/ 08-microapps/
+          want tab_lifeboat 04-extensions/
+
   hygiene:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 10
@@ -149,6 +195,8 @@ jobs:
         with: { name: slopcheck, path: slopcheck.json, retention-days: 14, if-no-files-found: ignore }
 
   dashboards:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.dashboards != 'false' }}  # runs if the changes job itself broke
     # Akhil's owner dashboards (CEO Room, Kingdom, HQ office, live rooms data): their tests never ran in CI before the
     # 17 Dec 2026 audit. Node Playwright + d3 are installed pinned into /tmp for the CEO Room tests only (no repo manifest).
     runs-on: ubuntu-24.04  # Playwright 1.56 has Chromium for 24.04, not 26.04
@@ -177,6 +225,8 @@ jobs:
         with: { name: dashboard-shots, path: "00-hq/design/unslop/ceoroom/*-ci-*.jpg", retention-days: 7, if-no-files-found: ignore }
 
   site-chat:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.site_chat != 'false' }}  # runs if the changes job itself broke
     # A303: chat function tests (fake model + fake and real local Netlify Blobs store) and the local 50-user load test.
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -198,6 +248,8 @@ jobs:
       - run: node --test 00-hq/site/tests/tlb.test.mjs  # v2.6 Tab Lifeboat licence server: signed test webhooks for every payment case, Dodo faked
 
   site-taps:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.site_taps != 'false' }}  # runs if the changes job itself broke
     # Every customer tap on the Kalpa Labs site at 390 px, light + dark: nothing covered,
     # no field off-screen, tap targets >= 44 px, chat buttons open the typing box.
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
@@ -235,6 +287,8 @@ jobs:
         with: { name: tap-shots, path: /tmp/tap-shots, retention-days: 7, if-no-files-found: ignore }
 
   botbhai:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.botbhai != 'false' }}  # runs if the changes job itself broke
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 15
     # Postgres runs the schema test (supabase/test.sh); Playwright + OpenCV + poppler run the 390 px screens,
@@ -258,6 +312,8 @@ jobs:
       - run: bash 01-botbhai/botbhai/tools/test-all.sh
 
   python-worlds:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.python_worlds != 'false' }}  # runs if the changes job itself broke
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 10
     steps:
@@ -280,6 +336,8 @@ jobs:
         run: python -m unittest -v test_post.py test_channel.py test_verdict.py test_affiliate.py
 
   kits:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.kits != 'false' }}  # runs if the changes job itself broke
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 15
     steps:
@@ -307,6 +365,8 @@ jobs:
         run: python test_clips.py
 
   kit-shop:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.kit_shop != 'false' }}  # runs if the changes job itself broke
     # Exam kits on sale: syllabus/date data vs the official texts, and every shop page at 390 px (light + dark taps,
     # contrast, SEO, the self-hosted Telugu font). Added 10 Dec 2026 so the pages buyers see are tested on every push.
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
@@ -325,6 +385,8 @@ jobs:
         run: python -m pytest -q 03-kits/shop/test_shop.py
 
   kit-tracker:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.kit_tracker != 'false' }}  # runs if the changes job itself broke
     # The buyer's phone tracker (/kits/app/<exam>/): its 57 logic tests and the Playwright phone tests (offline, backup,
     # welcome, 390 px tap sweep light + dark). Audit 17 Dec 2026 (eng 10): they existed but no workflow ran them.
     runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
@@ -350,6 +412,8 @@ jobs:
           --deselect "03-kits/tracker-app/tests/test_app.py::test_topic_guide_then_mistake_comes_back_until_learnt"
 
   kit-addons:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.kit_addons != 'false' }}  # runs if the changes job itself broke
     runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
     timeout-minutes: 10
     steps:
@@ -361,6 +425,8 @@ jobs:
         run: python -m pytest -q -rs 03-kits/institute 03-kits/shop/test_books.py 03-kits/shop/test_notes.py 03-kits/shop/test_shop.py 03-kits/engine/tests/test_upsc_2027.py 03-kits/engine/tests/test_data.py
 
   jobcard:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.jobcard != 'false' }}  # runs if the changes job itself broke
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 10
     services:
@@ -408,6 +474,8 @@ jobs:
         run: node 02-jobcard/web/build.mjs && python3 02-jobcard/web/check.py && python3 02-jobcard/web/ux.py
 
   tab-lifeboat:
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.outputs.tab_lifeboat != 'false' }}  # runs if the changes job itself broke
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 40
     defaults:

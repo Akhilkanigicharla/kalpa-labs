@@ -2,13 +2,11 @@
  "id": "free-builder-live",
  "title": "Switch on the free builder",
  "next": [
-  "merge pull request 257 when Kalpa quality is green",
-  "run n8n-oracle-deploy.yml and brain.yml (action install) on the second Oracle server",
-  "watch one build that the timer starts by itself go through to a merge"
+  "watch run 51677965881, started by the server's clock at 3:55 AM IST, go through to a merge",
+  "open the follow-up pull request from hq/builder-follow-up-2026-12-25"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-24T16:52:17+00:00",
- "pr": 257,
+ "touched": "2026-12-24T22:28:35+00:00",
  "at": "2026-12-24T16:52:17+00:00"
 }

@@ -1255,6 +1255,38 @@
    "rice": 0.0,
    "id": "IDEA0078",
    "at": "2026-12-24T01:28:58Z"
+  },
+  {
+   "title": "Browser Extension Reliability Program",
+   "kind": "process",
+   "why": "The browser extensions line has the highest workload (15 tasks) but a low quality score (3.0 stars) and only 6 good outcomes, indicating reliability gaps that likely cause lost sales and damage professionalism.",
+   "by": "product-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0079",
+   "at": "2026-12-24T01:58:23Z"
+  },
+  {
+   "title": "Exam Kit Assessment API",
+   "kind": "api",
+   "why": "Exam kits show a solid quality rating (3.5 stars) but no active tasks, suggesting untapped potential. Packaging the kits as a sellable API can open a new revenue stream and position Kalpa as a professional provider for schools and tutoring platforms.",
+   "by": "product-gate",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0080",
+   "at": "2026-12-24T01:58:23Z"
   }
  ]
 }

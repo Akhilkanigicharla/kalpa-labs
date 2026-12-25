@@ -30,7 +30,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
-      - run: python3 00-hq/autoship/test_autoship.py && python3 00-hq/autoship/test_build_tasks.py && python3 00-hq/autoship/test_second_try.py && python3 00-hq/tools/test_night_report.py
+      - run: python3 00-hq/autoship/test_autoship.py && python3 00-hq/autoship/test_build_tasks.py && python3 00-hq/autoship/test_second_try.py && python3 00-hq/autoship/test_parked.py && python3 00-hq/tools/test_night_report.py
       - run: python3 00-hq/autoship/autoship.py status
 
   # On a pull request the same job runs as a full rehearsal on the pull request's code: real research, real free coder, real
@@ -97,6 +97,8 @@ jobs:
         if: steps.on.outputs.go == 'yes' && contains(steps.on.outputs.mode, 'build')
         env: { KL_HOST_TIMEOUT: "600", KL_SECOND_ONLY: "${{ inputs.second_only == 'yes' && '1' || '' }}" }   # a thinking model needs a few minutes for a whole file
         run: |
+          # finished work of an earlier run whose checks passed after it had ended goes first: straight to the gates (parked.py)
+          python3 00-hq/autoship/parked.py resume && exit 0
           set +e; python3 00-hq/autoship/autoship.py code; rc=$?
           if [ $rc -eq 5 ]; then
             echo "every hosted free model is used up: starting gpt-oss-20b on this runner (no quota)"
@@ -111,31 +113,34 @@ jobs:
       - name: Commit it on its own branch
         id: branch
         if: steps.code.outputs.id != ''
-        env: { ID: "${{ steps.code.outputs.id }}", B: "${{ steps.on.outputs.prefix }}/${{ steps.code.outputs.id }}" }
+        env: { ID: "${{ steps.code.outputs.id }}", B: "${{ steps.on.outputs.prefix }}/${{ steps.code.outputs.id }}", KEPT: "${{ steps.code.outputs.sha }}", MODEL: "${{ steps.code.outputs.model }}" }
         run: |
+          if [ -n "$KEPT" ]; then   # already on its branch and already checked
+            git fetch -q origin "$B"; echo "sha=$KEPT" >> "$GITHUB_OUTPUT"; echo "base=$(git merge-base origin/main "$KEPT")" >> "$GITHUB_OUTPUT"; exit 0
+          fi
           files=$(python3 -c "import json,sys; q=json.load(open('00-hq/autoship/queue.json')); print('\n'.join(next(i for i in q['items'] if i['id']==sys.argv[1])['files']))" "$ID")
           title=$(python3 -c "import json,sys; q=json.load(open('00-hq/autoship/queue.json')); print(next(i for i in q['items'] if i['id']==sys.argv[1])['title'][:100])" "$ID")
           git checkout -q -b "$B"   # the proposal queue stays an uncommitted change in the work tree until the last step
           echo "$files" | while read -r f; do [ -n "$f" ] && git add -- "$f"; done
-          git commit -q -m "Autoship: $title" -m "Autoship-Id: $ID"
+          git commit -q -m "Autoship: $title" -m "Autoship-Id: $ID" -m "Autoship-Model: $MODEL"
           git push -q -f origin "$B"
-          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"; echo "base=${{ steps.on.outputs.base }}" >> "$GITHUB_OUTPUT"
       - name: Gate 1 - rules (paths, size, no price/payment/legal/secret/script lines, tests for logic)
         id: g1
         continue-on-error: true   # a "no" from a gate is a normal result: recorded below, the run stays green
         if: steps.branch.outputs.sha != ''
-        run: python3 00-hq/autoship/autoship.py check-diff --id "${{ steps.code.outputs.id }}" --base "${{ steps.on.outputs.base }}" --head "${{ steps.branch.outputs.sha }}"
+        run: python3 00-hq/autoship/autoship.py check-diff --id "${{ steps.code.outputs.id }}" --base "${{ steps.branch.outputs.base }}" --head "${{ steps.branch.outputs.sha }}"
       - name: Gate 2 - Kalpa quality (site fixes also sloplint, lighthouse) on this exact commit (secrets scans, 390 px taps, SEO, no-Claude guard)
         id: g2
         continue-on-error: true
         if: steps.g1.outcome == 'success'
-        run: python3 00-hq/autoship/autoship.py wait --id "${{ steps.code.outputs.id }}" --ref "${{ steps.on.outputs.prefix }}/${{ steps.code.outputs.id }}" --sha "${{ steps.branch.outputs.sha }}"
+        run: python3 00-hq/autoship/autoship.py wait ${{ steps.code.outputs.sha != '' && '--reuse' || '' }} --id "${{ steps.code.outputs.id }}" --ref "${{ steps.on.outputs.prefix }}/${{ steps.code.outputs.id }}" --sha "${{ steps.branch.outputs.sha }}"
       - name: Gate 3 - independent review by a free model of another family
         id: g3
         continue-on-error: true
         if: steps.g2.outcome == 'success'
         run: |
-          python3 00-hq/autoship/autoship.py review --base "${{ steps.on.outputs.base }}" --head "${{ steps.branch.outputs.sha }}" \
+          python3 00-hq/autoship/autoship.py review --base "${{ steps.branch.outputs.base }}" --head "${{ steps.branch.outputs.sha }}" \
             --id "${{ steps.code.outputs.id }}" --coder-model "${{ steps.code.outputs.model }}"
       - name: Merge onto main (squash, Autoship-Id line)
         id: merge
@@ -153,7 +158,13 @@ jobs:
             git push -q origin --delete "$B" || true; exit 0
           fi
           python3 00-hq/autoship/autoship.py mark --id "$ID" --status rejected --why "gates: rules ${{ steps.g1.outcome }}, checks ${{ steps.g2.outcome }}, review ${{ steps.g3.outcome }}, merge ${{ steps.merge.outcome }} (run ${{ github.run_id }})"
+          python3 00-hq/autoship/parked.py kept "$ID" && { echo "kept for the next run"; exit 0; }
           git push -q origin --delete "$B" || true
+      - name: A kept task took this run only minutes - start the next build now
+        if: steps.code.outputs.sha != '' && steps.merge.outcome == 'success'
+        run: |
+          curl -fsS -X POST -H "Authorization: Bearer $GITHUB_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/workflows/autoship.yml/dispatches" -d '{"ref":"main","inputs":{"mode":"build"}}' || true
       - name: Save the proposal queue on main
         if: always() && steps.on.outputs.go == 'yes' && github.event_name != 'pull_request'
         run: |

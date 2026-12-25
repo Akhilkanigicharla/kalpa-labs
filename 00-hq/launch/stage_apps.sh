@@ -24,7 +24,8 @@ copy() { # $1 repo folder, $2 target under /apps, $3 commit (default HEAD)
   rm -rf "$dst/test" "$dst/tests" "$dst/tools" "$dst/research" "$dst/design" "$dst/netlify.toml" "$dst/package.json" "$dst/package-lock.json" "$dst/README.md" "$dst/CLAUDE.md"
 }
 # Rebuilds stay OFF the live site until Akhil has seen them (his yes of 24 Dec 2026 to merge said they stay off sale until then).
-# Photo Studio is already on sale, so the live copy stays the version from before the rebuild (main at f28c2213, 24 Dec 2026)
+# Photo Studio's first version was approved for sale on 12 Dec 2026 but is NOT on the live site yet (checked from outside on
+# 25 Dec 2026: /apps/photo/ answers "page not found"). When the apps are staged, its copy stays the version from before the rebuild (main at f28c2213, 24 Dec 2026)
 # until PHOTO_STUDIO_V2_LIVE=1 after his go (v2 also needs 'wasm-unsafe-eval' in the /apps/photo/ CSP of 00-hq/site/netlify.toml).
 # Kalpa QR Pro's owner page (dynamic.html) is left out until QR_PRO_LIVE=1.
 PHOTO_REF=f28c2213b1505a0b7d84e5928f633103a08ee5c3
@@ -42,7 +43,8 @@ done
 rm -rf "$S/netlify/functions/_apps" "$S/netlify/functions/_mapstory"   # ms-* import _apps through _mapstory, so they are bundled above (22 Dec 2026)
 cp "$R/00-hq/design/tokens.css" "$S/apps/tokens.css"
 # Kalpa QR was built as its own site; point its canonical at its place here. Only the app on sale goes in the sitemap.
-sed -i 's#https://kalpa-qr.netlify.app/#https://kalpalabs.dpdns.org/apps/qr/#g' "$S/apps/qr/index.html"
+# Every file, not only index.html: privacy.html and llms.txt carried the placeholder too (found 25 Dec 2026).
+grep -rl 'kalpa-qr\.netlify\.app' "$S/apps/qr" | xargs -r sed -i 's#https://kalpa-qr\.netlify\.app/#https://kalpalabs.dpdns.org/apps/qr/#g'
 rm -f "$S/apps/qr/sitemap.xml" "$S/apps/qr/robots.txt"
 grep -q '/apps/photo/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/apps/photo/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
 # PinVeil (A511) is HELD OFF the live site from 22 Dec 2026: Akhil wants the production rebuild (branch pinveil-v2)
@@ -53,7 +55,8 @@ if [ "${PINVEIL_LIVE:-0}" = 1 ]; then
   P="$S/pinveil"; rm -rf "$P"; mkdir -p "$P"
   git archive HEAD 08-microapps/pinveil | tar -x -C "$P" --strip-components=2
   rm -rf "$P/test" "$P/design" "$P/netlify.toml" "$P/package.json" "$P/package-lock.json" "$P/README.md" "$P/404.html" "$P/sitemap.xml" "$P/robots.txt"
-  sed -i 's#https://pinveil.netlify.app/#https://kalpalabs.dpdns.org/pinveil/#g' "$P"/*.html "$P/llms.txt"
+  # Every file in every folder: docs/, status/ and dashboard/ carried the placeholder too (found 25 Dec 2026).
+  grep -rl 'pinveil\.netlify\.app' "$P" | xargs -r sed -i 's#https://pinveil\.netlify\.app/#https://kalpalabs.dpdns.org/pinveil/#g'
   grep -q '/pinveil/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/pinveil/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
 fi
 # Anti-clone row 11 / eng row 144 (Akhil's reel, 22 Dec 2026): nothing internal ships. Vendor READMEs, .gitignore and
@@ -63,5 +66,10 @@ leak=$(cd "$S" && find . -type f \( -name '*.md' -o -name '*.py' -o -name '*.map
 if [ -n "$leak" ]; then echo "STOP: internal files in the deploy folder (eng row 144):"; echo "$leak"; exit 1; fi
 if grep -rlq 'sourceMappingURL=' "$S" --include='*.js' --include='*.mjs' --include='*.css'; then
   echo "STOP: a source map link is in the deploy folder (eng row 144)"; grep -rl 'sourceMappingURL=' "$S" --include='*.js' --include='*.mjs' --include='*.css'; exit 1
+fi
+# No placeholder address may ship (25 Dec 2026). kalpa-qr / pinveil / ledger-peaks .netlify.app were never ours: nobody holds
+# those names, so anyone could register one and our pages would point customers and search engines at a stranger's site.
+if ph=$(grep -rlE 'kalpa-qr\.netlify\.app|pinveil\.netlify\.app|ledger-peaks\.netlify\.app' "$S" 2>/dev/null) && [ -n "$ph" ]; then
+  echo "STOP: a placeholder address is in the deploy folder:"; echo "$ph"; exit 1
 fi
 echo "apps staged: $(ls "$S/apps" | tr '\n' ' ')"

@@ -684,5 +684,32 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/R-b2-seo-photo-20261225.md"
+ },
+ {
+  "id": "W-photo-help-pages",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Photo Studio: five help answers for ID photos",
+  "details": "Write five help answers of at most 80 words each: taking the photo at home, the background, the right size for a form, a photo that was refused, where the photo goes (it stays on the phone). Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "review",
+  "read": [
+   "02-jobcard/apps/photo-studio/README.md"
+  ],
+  "created": "2026-12-25T07:12:38+00:00",
+  "role": "cs-kb-writer",
+  "checker": "content-fact-checker",
+  "proof": "five answers, each naming its file",
+  "updated": "2026-12-25T08:17:53Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-photo-help-pages.md"
  }
 ]

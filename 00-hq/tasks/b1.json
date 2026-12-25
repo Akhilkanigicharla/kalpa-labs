@@ -2311,5 +2311,50 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/R-b1-post-20261225.md"
+ },
+ {
+  "id": "W-bb-first-day-help",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "BotBhai: five help answers for a shop owner's first day",
+  "details": "Write five help answers of at most 80 words each: how customers reach the bot, how to change opening hours, how to take over a chat yourself, how to stop reminders for one person, what happens when the internet is down. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/botbhai/README.md",
+   "01-botbhai/README.md",
+   "00-hq/agents/company-facts.md"
+  ],
+  "created": "2026-12-25T07:12:07+00:00",
+  "role": "cs-kb-writer",
+  "checker": "content-fact-checker",
+  "proof": "five answers, each naming its file",
+  "updated": "2026-12-25T08:08:00Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "1. How customers reach the bot: Customers reach the bot through the website widget, website chat, or Telegram (`01-botbhai/botbhai/README.md`).\n\n2. How to change opening hours: You can update your opening hours directly inside your setup configuration file (`01-botbhai/botbhai/README.md`).\n\n3. How to take over a chat yourself: Open `web/inbox.html` in your shared inbox to take over a chat, reply from your business number, and hand it back to the bot (`01-botbhai/botbhai/README.md`).\n\n4. How to stop reminders for one person: Reminders run hourly through `reminders.js`, and individual customer reminders can be managed directly via your owner dashboard (`01-botbhai/botbhai/README.md`).\n\n5. What happens when the internet is down: When the internet is down, incoming webhooks and cloud functions (such as Netlify Functions and Supabase) cannot process messages until the connection returns (`01-botbhai/botbhai/README.md`).",
+   "gemini-3.5-flash-lite"
+  ]
+ },
+ {
+  "id": "W-bb-owner-doubts",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "BotBhai: the ten doubts a shop owner has before saying yes",
+  "details": "List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/botbhai/README.md",
+   "01-botbhai/PLAN.md",
+   "00-hq/agents/company-facts.md"
+  ],
+  "created": "2026-12-25T07:12:13+00:00",
+  "role": "sales-solutions",
+  "checker": "content-fact-checker",
+  "proof": "ten rows; the ones with no answer are the next jobs",
+  "updated": "2026-12-25T08:08:46Z",
+  "last_error": "no model answered"
  }
 ]

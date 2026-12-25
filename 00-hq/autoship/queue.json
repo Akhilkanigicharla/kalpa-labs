@@ -305,7 +305,7 @@
    "product": "b4",
    "priority": "P0",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "04-extensions/src/entrypoints/options/options.css: SEARCH text found 0 times, it must appear exactly once: '.search #find { width: 100%; min-height: 44px; border-radius: var(--r-btn); bord'",
    "title": "Tab Lifeboat: the phone or a zoomed screen no longer jumps when you type",
    "why": "Search, save name and snooze use 13 to 14 px text. Under 16 px a phone zooms the whole page the moment you tap the field.",
    "evidence": "open work list",
@@ -323,7 +323,10 @@
     "python3 04-extensions/src/tests/test_field_size.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": "local/gpt-oss-20b",
+   "last_try": "2026-12-25T07:13:24Z",
+   "quota_day": "2026-12-25"
   },
   {
    "id": "T-tlb-line-length",

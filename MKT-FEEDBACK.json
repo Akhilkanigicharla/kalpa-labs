@@ -1,0 +1,11 @@
+{
+ "id": "MKT-FEEDBACK",
+ "title": "Tab Lifeboat feedback to product tasks",
+ "next": [
+  "daily: read uninstall page counts (tl-stats page 'uninstall') and support inbox subjects; each new reason becomes a b4 task in 00-hq/tasks/b4.json with a check that it was fixed"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:32:13+00:00",
+ "at": "2026-12-25T13:32:13+00:00"
+}

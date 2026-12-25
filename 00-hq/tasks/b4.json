@@ -908,7 +908,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "a draft that passes the facts check and a second model",
-  "updated": "2026-12-25T11:47:43Z",
+  "updated": "2026-12-25T12:24:23Z",
   "last_error": "no model answered"
  },
  {

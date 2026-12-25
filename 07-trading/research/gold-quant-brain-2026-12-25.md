@@ -115,3 +115,26 @@ Whoever carries on (Claude, the company brain or a person):
    research/exit_brain_export.py, clock from Core/CClock.mqh), prove Python and the EA pick the same exit and size on 25 or
    more real trades, then hand it to the gold bot task for the demo. A TabICLv2, GRU or ENS winner first needs the LightGBM
    copy of section 5. No other change to the demo, never to a real account, never a loosened check.
+
+## 8. Result (run 51745759453, 25 Dec 2026, finished 3:15 PM IST; all figures simulated)
+**No version passed.** All 32 lost money over 2017-2024 at double costs (rule 1), so nothing is offered for the demo and the
+next step of section 7 (export) does not start. Checks before reading: clock gap smallest at +0h ($0.195), look-ahead test
+none of 102 inputs changed (2,460 trades), 13,033 of 13,239 trades from 2016 on are the same in both list builds.
+
+| $10K, 0.25% a trade | 2017-2024 double | Worst drop | Losing years of 8 | 2017-2024 normal | 2025-2026 double |
+|---|---|---|---|---|---|
+| Best that keeps his rule on every trade (LightGBM, 20 inputs, may skip) | -$1,234 | $2,768 | 6 | +$1,127 | +$898 |
+| Best mixed, breaks his rule on some trades (average of 4 models, may skip) | -$140 | $3,223 | 4 | +$2,361 | +$2,576 |
+| Demo now (v2.6 brain + sizer) | -$3,775 | $4,523 | 6 | -$967 | +$2,014 |
+| His rule alone | -$4,331 | $4,578 | 7 | -$1,652 | +$147 |
+| v2.2 alone | -$2,276 | $3,794 | 5 | +$280 | +$3,027 |
+
+- The new brains lose less than the demo setup, mostly by skipping about a quarter to a third of the trades. They do not turn the entries into a
+  profit: predictions rank trades under his exits barely better than chance (rank correlation 0.02 to 0.04).
+- The entries are better than random ones (beat 99 to 100 of 100 random copies under every exit), but the edge is about as
+  large as the costs: under his rule -0.05R a trade at double costs, under the setups' own exits +0.04R.
+- 2020 and 2026 (strong trends) make the profit; 2018, 2021 and 2023 lose under nearly every version.
+- The untested ideas (day candle, yesterday's candle, London first hour, last trades lost or won) and T0042-T0044
+  (candle, chart-pattern and order-block filters): none helps in both periods; the pattern filters had too few trades or hurt.
+- What would be needed: entries with a clearly larger edge per trade, or lower trading costs; not
+  another model on the same entries. The unseen test is the demo from 28 Dec.

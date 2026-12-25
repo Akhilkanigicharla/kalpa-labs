@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-quant-brain]
-    paths: ["07-trading/research/gq_run.py", ".github/workflows/gold-quant-brain-a585.yml"]
+    paths: ["07-trading/research/gq_run.py"]
 permissions:
   contents: read
 concurrency: { group: gold-quant-brain-a585, cancel-in-progress: true }
@@ -86,7 +86,7 @@ jobs:
         with: { name: "gq-pred-${{ matrix.name }}", path: /tmp/gq }
       - name: Predict, one saved file a year
         run: |
-          for k in ${{ matrix.cmds }}; do ok=0; for i in 1 2 3; do timeout 300m python3 -u research/gq_run.py predict /tmp/gq $k ${{ matrix.y0 }} ${{ matrix.y1 }} && ok=1 && break; sleep 20; done; [ $ok = 1 ] || exit 1; done
+          for k in ${{ matrix.cmds }}; do ok=0; for _ in 1 2 3; do timeout 300m python3 -u research/gq_run.py predict /tmp/gq $k ${{ matrix.y0 }} ${{ matrix.y1 }} && ok=1 && break; sleep 20; done; [ $ok = 1 ] || exit 1; done
       - if: always()
         uses: actions/upload-artifact@v4
         with: { name: "gq-pred-${{ matrix.name }}", path: /tmp/gq/pred_*.npz, retention-days: 14, overwrite: true }
@@ -136,5 +136,5 @@ jobs:
           TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           CHAT: ${{ vars.CEO_CHAT_ID || '1905524851' }}
         run: |
-          [ -n "$TOKEN" ] && [ -n "$CHAT" ] || { echo "no Telegram settings, skipped"; exit 0; }
+          if [ -z "$TOKEN" ] || [ -z "$CHAT" ]; then echo "no Telegram settings, skipped"; exit 0; fi
           curl -sS -o /dev/null -w "telegram %{http_code}\n" --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT}" --data-urlencode "text@/tmp/gq/message.txt"

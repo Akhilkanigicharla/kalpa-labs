@@ -1,0 +1,24 @@
+{
+ "id": "A626",
+ "title": "155 UI rules as a check on every product change, and the free builder working by them",
+ "words": [
+  "Use 155 rule as standard as build every product including kalpalabs and work again",
+  "Check all"
+ ],
+ "commit": "a42e84b10424a8ee14157c263ed5f5308044a270",
+ "rounds": [],
+ "built": "ui155.py opens each product on a 390 px phone screen before and after a change, measures 86 of the 155 rules and fails when a rule that was met is now missed. eye.py sends pictures and code lines to two free vision models of different families for the other rules; only an answer both give counts, and it informs but does not block. ui_rules.py gives the free builder the rules and its role, and adds the same check to its gate for screen changes.",
+ "tested": [
+  "test_ui155.py and test_ui_rules.py",
+  "a full run on GitHub: 12 products scored before and after, no rule got worse",
+  "planted faults on one product (20 px buttons with 9 px text): the check failed and named both rules"
+ ],
+ "files": [
+  "00-hq/design/ui155/ui155.py",
+  "00-hq/design/ui155/eye.py",
+  "00-hq/autoship/ui_rules.py",
+  "00-hq/autoship/autoship.py:619-672",
+  ".github/workflows/ui-155.yml",
+  "00-hq/design/ui155/build.sh"
+ ]
+}

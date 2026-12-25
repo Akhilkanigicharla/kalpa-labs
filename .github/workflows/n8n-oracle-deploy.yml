@@ -20,7 +20,7 @@ jobs:
   deploy:
     if: ${{ inputs.host != '' || vars.N8N_ORACLE_HOST != '' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45   # the free server is slow: an update took 16 minutes on 25 Dec
     env:
       ACTION: ${{ inputs.action || 'update' }}
       VAR_HOST: ${{ vars.N8N_ORACLE_HOST }}

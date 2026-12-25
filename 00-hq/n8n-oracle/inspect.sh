@@ -28,6 +28,12 @@ print("runs by result:", dict(q("SELECT status, count(*) FROM execution_entity G
 u = cols("user")
 print("login made:", bool(q("SELECT count(*) FROM user WHERE password IS NOT NULL")[0][0]) if "password" in u else "?")
 PY
+echo "== can n8n reach what its jobs need (from inside its container)"
+for u in https://raw.githubusercontent.com/Akhilkanigicharla/kalpa-labs/main/00-hq/tasks/b1.json https://api.github.com/zen https://api.telegram.org/ https://generativelanguage.googleapis.com/ https://kalpalabs.dpdns.org/; do
+  h="${u#https://}"; h="${h%%/*}"
+  t0=$(date +%s%N); docker exec "$C" wget -q -T 20 -O /dev/null "$u" 2>/tmp/kalpa-w; r=$?
+  echo "  $h: $([ $r = 0 ] && echo ok || head -1 /tmp/kalpa-w | cut -c1-120) in $(( ($(date +%s%N)-t0)/1000000 )) ms | from the server itself: $(curl -s -o /dev/null -m 20 -w '%{http_code} in %{time_total}s' "$u")"
+done; rm -f /tmp/kalpa-w
 echo "== space"
 free -m | sed -n 2,3p; df -h / | tail -1 | awk '{print "disk used "$3" of "$2", free "$4}'
 ls -la --time-style=long-iso /var/backups/kalpa-n8n 2>/dev/null | tail -5

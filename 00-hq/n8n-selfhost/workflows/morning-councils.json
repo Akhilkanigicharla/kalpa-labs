@@ -56,9 +56,19 @@
       "response": {
        "responseFormat": "json"
       }
+     },
+     "timeout": 30000,
+     "batching": {
+      "batch": {
+       "batchSize": 2,
+       "batchInterval": 1500
+      }
      }
     }
-   }
+   },
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000
   },
   {
    "id": "n4",

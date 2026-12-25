@@ -164,7 +164,7 @@ JUDGE_NOTES = {
 # Judges: Vigil must come from another model family than the writer (Zheng et al. 2023; Panickssery et al. 2024: judges favour
 # their own family's text). First judge whose family differs wins.
 JUDGES = [(GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 25 Dec: Nemotron 3 Ultra
-          (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 40), judge_council.ZAI, (CF, CF_URL, "@cf/openai/gpt-oss-20b")]  # out (404 for 2 days), Z.ai in
+          (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 40), judge_council.ZAI, (GQ, GQ_URL, "openai/gpt-oss-20b"), (CF, CF_URL, "@cf/openai/gpt-oss-20b")]  # out (404 for 2 days), Z.ai in
 FAMILIES = [("gpt-oss", "openai"), ("qwen", "qwen"), ("gemma", "google"), ("gemini", "google"), ("nemotron", "nvidia"),
             ("llama", "meta"), ("muse", "meta"), ("deepseek", "deepseek"), ("kimi", "moonshot"), ("glm", "zhipu")]
 CODE_OWNERS, REVIEW_OWNERS = {"Forge", "Probe"}, {"Goldfish", "Guard", "Vigil", "Nyaya"}

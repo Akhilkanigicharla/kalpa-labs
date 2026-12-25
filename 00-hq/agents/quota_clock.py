@@ -9,8 +9,8 @@ checkers among them, and finished drafts sat in the queue as "vigil unavailable"
   * Groq: the day's allowance refills all the time; its own header example says x-ratelimit-reset-requests: 2m59.56s for the
     per-day limit, and a 429 carries retry-after in seconds (console.groq.com/docs/rate-limits, 25 Dec 2026);
   * OpenRouter and Cloudflare: 00:00 UTC.
-Usage files (00-hq/agents/usage/<world>.json) keep "spent_models" as {"KEY|model": "ask again at, UTC"}; the older list still
-reads. Standard library only; imported by runner.py."""
+Usage files (00-hq/agents/usage/<world>.json) keep "spent_models" as {"KEY|model": "ask again at, UTC"}; the older list
+is dropped (it kept the checkers shut on 25 Dec after this file was already in). Standard library only; imported by runner.py."""
 import re
 from datetime import datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 GEMINI, GROQ = "GEMINI_API_KEY", "GROQ_API_KEY"
 PACIFIC = ZoneInfo("America/Los_Angeles")
 DOWN_HOURS = 3       # a 404 on a free model is often the host being away: look again a few times a day, not 48
+OLD_MARK = "T23:59:59Z"  # a list turned into dates on 25 Dec; no provider resets at that second, so it is never a real time
 GROQ_DEFAULT = 3600  # Groq named a daily limit but no wait
 ORG_RX = re.compile(r"\borg_\w+|\b(?:sk|gsk|AIza|cfut)[-_]?\w{8,}")
 
@@ -53,16 +54,16 @@ def back_at(key, code, wait=None, now=None):
 
 def close(usage, key, model, code, wait=None, now=None):
     if not isinstance(usage.get("spent_models"), dict):
-        usage["spent_models"] = {k: stamp(next_reset(k.split("|")[0], now)) for k in usage.get("spent_models") or []}
+        usage["spent_models"] = {}
     usage["spent_models"][f"{key}|{model}"] = stamp(back_at(key, code, wait, now))
 
 
 def closed(usage, now=None):
     """The models this usage file still keeps shut: {"KEY|model": "ask again at"}."""
     at, got = stamp(now or utcnow()), usage.get("spent_models") or {}
-    if not isinstance(got, dict):  # the list written before 25 Dec: shut for the rest of that UTC day only
-        got = {k: usage.get("date", "") + "T23:59:59Z" for k in got}
-    return {k: v for k, v in got.items() if str(v) > at}
+    if not isinstance(got, dict):  # the list written before 25 Dec says nothing about when: ask again now, one refusal costs one call
+        return {}
+    return {k: v for k, v in got.items() if str(v) > at and not str(v).endswith(OLD_MARK)}
 
 
 def current(usage, now=None):

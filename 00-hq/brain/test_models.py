@@ -22,6 +22,25 @@ class MultiModelTests(unittest.TestCase):
         b.models.ask([{"role": "user", "content": "x"}], job="check")
         self.assertEqual(seen, ["qwen/qwen3.8-27b", "gemini-3.8-flash", "gemma-4-31b-it"])
 
+    def test_a_chat_question_races_two_models_and_jobs_keep_a_reserve(self):
+        import time
+        def answer(body):
+            if body["model"] == "gemini-3.8-flash":
+                time.sleep(1.5)  # the first model is slow today
+                return 503, {"error": "high demand"}
+            return 200, {"choices": [{"message": {"content": "fast answer"}, "finish_reason": "stop"}]}
+        b, _, _ = make(env={"GROQ_API_KEY": "g", "GEMINI_API_KEY": "m", "ZAI_API_KEY": "z"}, models_call=Fake([("POST", r".", answer)]))
+        t = time.time()
+        text, name = b.models.ask([{"role": "user", "content": "x"}], job="ask", quick=True)
+        self.assertEqual((text, name), ("fast answer", "glm-4.7-flash"))
+        self.assertLess(time.time() - t, 1.2)  # it did not wait for the slow model
+        day = b.models._day()
+        day["calls"]["qwen/qwen3.8-27b"] = 18  # 18 of its 25: inside the 30% kept for Akhil
+        seen = []
+        b.models.call = Fake([("POST", r".", lambda body: (seen.append(body["model"]) or 200, {"choices": [{"message": {"content": "p"}, "finish_reason": "stop"}]}))])
+        b.models.ask([{"role": "user", "content": "x"}], job="plan")
+        self.assertNotEqual(seen[0], "qwen/qwen3.8-27b")  # a job that runs on its own leaves that reserve alone
+
     def test_checker_is_another_family(self):
         seen = []
         def answer(body):

@@ -1,0 +1,52 @@
+{
+ "items": [
+  {
+   "id": "20261227-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-27T03:00:00+00:00",
+   "text": "హైదరాబాద్‌లో పరీక్షల కోసం చదువు ట్రాకర్ కావాలా?  \nమీ రోజువారీ చదువు ప్లాన్‌ను ఉచితంగా నమోదు చేయండి.  \nట్రాకర్‌లో మీ పురోగతిని రోజువారీగా చూడండి.  \nతెలుగు, ఇంగ్లీష్ లేదా హిందీ భాషలో ఉపయోగించవచ్చు.  \nఇప్పుడు ప్రయత్నించండి:  \n\nLooking for a free study tracker in Hyderabad?  \nLog your daily study plan at no cost.  \nWatch your progress in the tracker each day.  \nSwitch between Telugu, English and Hindi as needed.  \nTry it now:  \n\n#Hyderabad #StudyTracker #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-25T08:11:38.475417+00:00"
+  },
+  {
+   "id": "20261227-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-27T14:00:00+00:00",
+   "text": "హైదరాబాద్‌లో చదువు ట్రాకింగ్‌లో ఇబ్బంది పడుతున్నారు.  \nమీ subjects జోడించండి.  \nరోజుకు లక్ష్యాలు సెట్ చేయండి.  \nమీ పురోగతిని ఒక చూపులో చూడండి.  \nఏ ఖర్చు లేదు, రిజిస్ట్రేషన్ అవసరం లేదు.  \n\nStruggling to keep track of your study plan in Hyderabad?  \nAdd your subjects.  \nSet daily goals.  \nView your progress at a glance.  \nIt’s free and needs no sign‑up.  \n\n#Hyderabad #StudyTracker #ExamPrep  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 1,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-25T08:12:16.054271+00:00"
+  }
+ ]
+}

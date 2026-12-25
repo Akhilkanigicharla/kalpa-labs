@@ -80,10 +80,10 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # (Qwen card Aug 2026; qubrid.com independent AA Index 52 on v4.1.1); Nemotron 3 Ultra SWE-bench Verified 71.9 vs
     # gpt-oss-120b 62.4 (cards). So reasoning starts on Qwen (also keeps OpenRouter's 50 a day for legal and advice), code keeps
     # Nemotron first and Qwen second. Evidence and limits: 00-hq/research/agent-quality-2026-12-22.md (most scores vendor-reported).
-    "code": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
-    "reasoning": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), (GM, GM_URL, "gemini-3.8-flash"),
-                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
+    "code": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (GQ, GQ_URL, "openai/gpt-oss-120b"),
+             (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), SN_BIG, LOCAL],
+    "reasoning": [(GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.8-flash"),
+                  (GQ, GQ_URL, "openai/gpt-oss-120b"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free"), SN_BIG, LOCAL],
     # 18 Dec 2026 (marketing swarm research, 00-hq/marketing/swarm/research/free-models-2026-12-18.md): Gemma 4 31B scored
     # Telugu 61.4% / Hindi 66.9% on IndicQuest v2 vs Sarvam 30B 37.6% / 38.6%; no Telugu score was found for Qwen 3.8, so
     # Gemini 3.8 Flash (strongest free writer) and Gemma 4 31B now come first. Telugu still gets a native-speaker read.
@@ -91,8 +91,8 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
               (OR, OR_URL, "google/gemma-4-26b-a4b-it:free"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
     "copy": [(GM, GM_URL, "gemini-3.8-flash"), (OR, OR_URL, "google/gemma-4-31b-it:free", 20), (GQ, GQ_URL, "openai/gpt-oss-120b"),
              (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_GEMMA, LOCAL],
-    "review": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 30), (GQ, GQ_URL, "openai/gpt-oss-120b"),
-               (GM, GM_URL, "gemini-3.8-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
+    "review": [(GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.8-flash"),
+               (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 30), SN_BIG, LOCAL],
     "extract": [(GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "openai/gpt-oss-20b"),
                 (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10), (CF, CF_URL, "@cf/openai/gpt-oss-20b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
     "long": [(GM, GM_URL, "gemini-3.5-flash-lite"), (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 10),
@@ -103,12 +103,10 @@ ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # reading (Nemotron 3 Ultra, 1M context; public pages only, as NVIDIA's free endpoint logs prompts); advice = numbers.
     # Team files are long (pages + checklist, 16-36k characters): the 13 Dec sample run got Groq 413/429 on them (free Groq =
     # 8k tokens/min), so Gemini comes before Groq here; Groq stays for the shorter jobs.
-    "legal": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
-              (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 22 Dec: flash-lite wrote 6 of 9 weak legal reviews
-              (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
-    "advice": [(OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), (GM, GM_URL, "gemini-3.8-flash"),
-               (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
-               (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), SN_BIG, LOCAL],
+    "legal": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 35), (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"),
+              (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), SN_BIG, LOCAL],
+    "advice": [(OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 35), (GM, GM_URL, "gemini-3.8-flash"), (GQ, GQ_URL, "openai/gpt-oss-120b"), (GM, GM_URL, "gemini-3.5-flash-lite"),
+               (GQ, GQ_URL, "qwen/qwen3.8-27b"), (CF, CF_URL, "@cf/zai-org/glm-4.7-flash"), (CF, CF_URL, "@cf/openai/gpt-oss-120b"), (GM, GM_URL, "gemma-4-31b-it"), (GM, GM_URL, "gemma-4-26b-a4b-it"), (GM, GM_URL, "gemini-3.6-flash"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 35), SN_BIG, LOCAL],
     # Marketing team v3 (Akhil, 18 Dec 2026: "best AI marketing team in the world ... use open source best model"): every
     # marketing agent gets its own best-first free list, spread over 4 providers so one quota running out never stops the team.
     # Evidence (00-hq/marketing/swarm/research/team-v3-2026-12-18.md, checked 18 Dec): Gemini 4 Hydrogen on the Gemini free tier

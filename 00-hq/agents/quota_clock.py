@@ -12,11 +12,26 @@ checkers among them, and finished drafts sat in the queue as "vigil unavailable"
 Usage files (00-hq/agents/usage/<world>.json) keep "spent_models" as {"KEY|model": "ask again at, UTC"}; the older list
 is dropped (it kept the checkers shut on 25 Dec after this file was already in). Standard library only; imported by runner.py."""
 import re
-from datetime import datetime, timedelta, timezone
-from zoneinfo import ZoneInfo
+from datetime import datetime, timedelta, timezone, tzinfo
 
 GEMINI, GROQ = "GEMINI_API_KEY", "GROQ_API_KEY"
-PACIFIC = ZoneInfo("America/Los_Angeles")
+try:
+    from zoneinfo import ZoneInfo
+    PACIFIC = ZoneInfo("America/Los_Angeles")
+except Exception:
+    class _Pacific(tzinfo):
+        def _dst_on(self, dt):
+            y = dt.year
+            mar1 = datetime(y, 3, 1)
+            nov1 = datetime(y, 11, 1)
+            start = mar1 + timedelta(days=(6 - mar1.weekday()) % 7 + 7, hours=2)
+            end = nov1 + timedelta(days=(6 - nov1.weekday()) % 7, hours=1)
+            naive = dt.replace(tzinfo=None)
+            return start <= naive < end
+        def utcoffset(self, dt): return timedelta(hours=-7 if dt and self._dst_on(dt) else -8)
+        def dst(self, dt): return timedelta(hours=1 if dt and self._dst_on(dt) else 0)
+        def tzname(self, dt): return "PDT" if dt and self._dst_on(dt) else "PST"
+    PACIFIC = _Pacific()
 DOWN_HOURS = 3       # a 404 on a free model is often the host being away: look again a few times a day, not 48
 OLD_MARK = "T23:59:59Z"  # a list turned into dates on 25 Dec; no provider resets at that second, so it is never a real time
 GROQ_DEFAULT = 3600  # Groq named a daily limit but no wait

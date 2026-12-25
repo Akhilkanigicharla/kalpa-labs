@@ -94,19 +94,26 @@ def models():
         out["catboost"] = lambda: CatBoostClassifier(iterations=400, depth=4, learning_rate=0.03, l2_leaf_reg=8, random_seed=0, verbose=False)
     except ImportError:
         print("catboost not installed: skipped", flush=True)
+    try:
+        from xgboost import XGBClassifier
+        out["xgb"] = lambda: XGBClassifier(n_estimators=250, max_depth=3, learning_rate=0.03, subsample=0.8, colsample_bytree=0.6, reg_lambda=5.0, eval_metric="logloss", random_state=0, n_jobs=1)
+    except ImportError:
+        print("xgboost not installed: skipped", flush=True)
     return out
 
 
 def walk_forward(t, X):
     """Out-of-sample P(win) per model, the size multipliers of each policy, and LightGBM importance per fold."""
     y = t.y.values.astype(int); A = t[X].values.astype(float); r = t.r_stress.values; atr = t.atr_d1_pct.values
-    mk = models(); p = {k: np.full(len(t), np.nan) for k in mk}; p["lgbm_top45"] = np.full(len(t), np.nan); mult = {}; imp = []
+    mk = models(); p = {k: np.full(len(t), np.nan) for k in mk}; p["lgbm_top45"] = np.full(len(t), np.nan); p["lgbm_decay"] = np.full(len(t), np.nan); mult = {}; imp = []
     th = {k: np.full((len(t), 5), np.nan) for k in p}                  # q15, q20, q75, b, f_ref per test trade
-    vref = np.full(len(t), np.nan)
+    vref = np.full(len(t), np.nan); ts_ns = t.t_in.values.astype("datetime64[s]").astype(float)
     for qs, tr, te in P.folds(t.t_in.values, t.t_out.values):
         cut = int(len(tr) * 0.8); fit, cal = tr[:cut], tr[cut:]
         win, loss = r[tr][r[tr] > 0], -r[tr][r[tr] <= 0]; b = win.mean() / loss.mean() if len(win) and len(loss) else 1.0
         vref[te] = np.nanmedian(atr[tr])
+        age_y = np.maximum(0.0, (ts_ns[fit].max() - ts_ns[fit]) / (365.25 * 86400.0))
+        w_dec = np.exp(-np.log(2.0) * age_y / 4.0)
         for k, f in mk.items():
             md = f(); md.fit(A[fit], y[fit]); pc = md.predict_proba(A[cal])[:, 1]; p[k][te] = md.predict_proba(A[te])[:, 1]
             fr = np.median(pc - (1 - pc) / b); th[k][te] = [np.quantile(pc, 0.15), np.quantile(pc, 0.20), np.quantile(pc, 0.75), b, fr]
@@ -115,6 +122,8 @@ def walk_forward(t, X):
                 top_idx = np.argsort(md.booster_.feature_importance("gain"))[-min(45, len(X)):]
                 m2 = f(); m2.fit(A[fit][:, top_idx], y[fit]); pc2 = m2.predict_proba(A[cal][:, top_idx])[:, 1]; p["lgbm_top45"][te] = m2.predict_proba(A[te][:, top_idx])[:, 1]
                 th["lgbm_top45"][te] = [np.quantile(pc2, 0.15), np.quantile(pc2, 0.20), np.quantile(pc2, 0.75), b, np.median(pc2 - (1 - pc2) / b)]
+                m3 = f(); m3.fit(A[fit], y[fit], sample_weight=w_dec); pc3 = m3.predict_proba(A[cal])[:, 1]; p["lgbm_decay"][te] = m3.predict_proba(A[te])[:, 1]
+                th["lgbm_decay"][te] = [np.quantile(pc3, 0.15), np.quantile(pc3, 0.20), np.quantile(pc3, 0.75), b, np.median(pc3 - (1 - pc3) / b)]
         print("FOLD", qs.date(), len(fit), len(te), flush=True)
     er, erq = expected_r(t, X)
     p["ensemble"] = np.nanmean(np.vstack([p[k] for k in mk]), axis=0)
@@ -123,8 +132,10 @@ def walk_forward(t, X):
     for k in p:
         ok = ~np.isnan(p[k]); q15, q20, q75, b, fr = th[k][:, 0], th[k][:, 1], th[k][:, 2], th[k][:, 3], th[k][:, 4]
         mult[f"{k} filter"] = np.where(ok & (p[k] < q20), 0.0, 1.0)
-        if k in ("lgbm", "lgbm_top45", "ensemble"):
-            mult[f"{k} tail_boost"] = P.tail_size_mult(p[k], q15, q75)
+        if k in ("lgbm", "lgbm_top45", "lgbm_decay", "xgb", "ensemble"):
+            tb = P.tail_size_mult(p[k], q15, q75)
+            mult[f"{k} tail_boost"] = tb
+            mult[f"{k} tail x vol"] = np.clip(tb * vm, 0.5, 1.5)
         km = np.where(ok, P.kelly_mult(np.nan_to_num(p[k], nan=0.5), np.nan_to_num(b, nan=1.0), np.nan_to_num(fr, nan=0.0)), 1.0)
         mult[f"{k} kelly"] = km
         if k in ("lgbm", "ensemble"):

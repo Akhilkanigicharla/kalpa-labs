@@ -1,0 +1,12 @@
+{
+ "id": "brain-ai-count",
+ "title": "Brain: one shared count of free AI calls (branch hq/free-ai-count)",
+ "next": [
+  "Wire ai_count.note into the agent runner (agents.yml needs id-token: write) and give the brain a usage-only key so shared_quota can read /usage; then a draft PR",
+  "The same branch holds the private company-book store in brain-watch; deploying it is brain-watch.yml and needs Sir's yes"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:31:23+00:00",
+ "at": "2026-12-25T13:31:23+00:00"
+}

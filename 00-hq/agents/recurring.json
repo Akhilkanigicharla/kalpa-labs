@@ -121,6 +121,7 @@
    "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
    "details": "Most installs are from Romania. Suggest 3 concrete, testable improvements (listing text, screenshots order, feedback form question) and one Romanian-language line to test. Ground it in BUSINESS.md.",
    "read": [
+    "00-hq/marketing/launch/tab-lifeboat-facts.md",
     "04-extensions/BUSINESS.md",
     "04-extensions/README.md"
    ]
@@ -442,8 +443,9 @@
    ],
    "priority": "P1",
    "title": "SEO page draft for Tab Lifeboat: next 'todo' row in the content plan",
-   "details": "Open CONTENT-PLAN.md, section b4. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "details": "Open CONTENT-PLAN.md, section b4. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what tab-lifeboat-facts.md says (live and free; no account; Pro not on sale, never give a Pro price); give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
    "read": [
+    "00-hq/marketing/launch/tab-lifeboat-facts.md",
     "00-hq/marketing/CONTENT-PLAN.md",
     "00-hq/design/SEO-CHECKS.md",
     "04-extensions/README.md"
@@ -542,11 +544,13 @@
    ],
    "priority": "P1",
    "title": "Outreach drafts for Tab Lifeboat (first-10-customers plan)",
-   "details": "Follow the first-10 plan for b4 in the go-to-market sheet. Write two helpful answers for public questions about losing Chrome tabs after a crash, each solving the problem fully first and mentioning Tab Lifeboat once with 'I made this'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "details": "Tab Lifeboat is live and free in the Chrome Web Store (link in tab-lifeboat-facts.md); never say it opens soon or ask people to reply JOIN. Write two helpful answers for public questions about losing Chrome tabs after a crash, each solving the problem fully first and mentioning Tab Lifeboat once with 'I made this' and its Chrome Web Store link, stating only facts from tab-lifeboat-facts.md (it keeps tabs on your computer; no cloud, no account). Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
    "read": [
+    "00-hq/marketing/launch/tab-lifeboat-facts.md",
     "00-hq/marketing/gtm/README.md",
     "04-extensions/README.md"
-   ]
+   ],
+   "kind": "mkt_outreach"
   },
   {
    "key": "outreach",
@@ -590,10 +594,12 @@
    ],
    "priority": "P2",
    "title": "Customer FAQ for Tab Lifeboat: 5 questions a first-time user really asks",
-   "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying or paying: what it does, what it costs, what data it keeps, how to get help, how to stop. Answer only from the world README and PLAN. Where the README has no answer, write 'NEEDS AKHIL: <question>' instead of guessing. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+   "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying it: what it does, what it costs, what data it keeps, how to get help, how to remove it safely. Answer every question from tab-lifeboat-facts.md only (it is live and free in the Chrome Web Store; Pro is not on sale and has no price yet). If the sheet has no answer, leave that question out and pick another one it can answer. Never write UNVERIFIED or NEEDS AKHIL in the answers. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
    "read": [
+    "00-hq/marketing/launch/tab-lifeboat-facts.md",
     "04-extensions/README.md"
-   ]
+   ],
+   "kind": "mkt_copy"
   },
   {
    "key": "faq",

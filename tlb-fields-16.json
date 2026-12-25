@@ -1,0 +1,42 @@
+{
+ "id": "tlb-fields-16",
+ "title": "Tab Lifeboat: the phone or a zoomed screen no longer jumps when you type",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "waits": "builder",
+ "world": "b4",
+ "role": "eng-extension",
+ "checker": "eng-code-reviewer",
+ "proof": "the new test plus a before and after picture",
+ "ui_rules": [
+  "ux-18",
+  "form-7"
+ ],
+ "spec": {
+  "title": "Tab Lifeboat: the phone or a zoomed screen no longer jumps when you type",
+  "why": "Search, save name and snooze use 13 to 14 px text. Under 16 px a phone zooms the whole page the moment you tap the field.",
+  "change": "In 04-extensions/src/entrypoints/popup/style.css and 04-extensions/src/entrypoints/options/options.css raise the text size of every text field, select and textarea to 16px: the rules for .search #find, #save-name, select.tool, textarea, .space-form input, .note-form textarea and input, .share-link, .field-row input, .sched-form select and time input, input[type=search], input[type=url], and the combined text/email/number/time/password/select rule. Change only the font size inside those rules (font shorthand or font-size), nothing else. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test finds every CSS rule in both files whose selector ends in input, select or textarea (not checkbox, radio, file, range, ::file-selector-button, :focus or :checked), or is #find, #save-name, .tool or .share-link, reads its px size when it sets one, and fails with the selector when it is under 16; it also checks that #find and #save-name do set 16px or more.",
+  "files": [
+   "04-extensions/src/entrypoints/popup/style.css",
+   "04-extensions/src/entrypoints/options/options.css"
+  ],
+  "new_files": [
+   "04-extensions/src/tests/test_field_size.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 04-extensions/src/tests/test_field_size.py"
+  ],
+  "world": "b4",
+  "priority": "P0",
+  "role": "eng-extension",
+  "ui_rules": [
+   "ux-18",
+   "form-7"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T02:33:59+00:00",
+ "at": "2026-12-25T02:33:59+00:00"
+}

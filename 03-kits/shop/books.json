@@ -2,7 +2,7 @@
  "_note": "Recommended books pages (/kits/books/<exam>/). Amazon.in rules (read 10 Dec 2026, affiliate-program.amazon.in help topic GQ5CMSPVXBXSFDFV + Operating Agreement 11.3.4): affiliate links may NOT go inside the kit files, PDFs or emails, only on a public website. So kits carry a plain link to these pages, and only these pages carry Amazon links. live=false: nothing links here until Akhil says go (CLAUDE.md rule 9). affiliate_tag stays empty until Akhil joins Amazon Associates himself; with it empty the links earn nothing and need no Ad label. Every book needs status VERIFIED (edition and ASIN opened on amazon.in by a person) before live=true.",
  "live": false,
  "base": "https://kalpalabs.dpdns.org/kits",
- "affiliate_tag": "",
+ "affiliate_tag": "kalpalabs21-21",
  "checked": "2026-12-10",
  "exams": {
   "upsc-cse-2027": {

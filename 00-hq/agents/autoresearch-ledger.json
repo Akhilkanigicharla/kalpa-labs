@@ -2,62 +2,62 @@
  "version": 1,
  "credit": "Method: chrisworsey55/atlas-gic (MIT) autoresearch + Darwinian weights; Kalpa re-implementation.",
  "weights": {
-  "Ankush": 1.1025,
-  "Bhasha": 1.1025,
+  "Ankush": 1.1576250000000001,
+  "Bhasha": 1.1576250000000001,
   "BotBhai": 1.0,
-  "Chitra": 1.1025,
-  "Chitti": 0.9025,
+  "Chitra": 1.1576250000000001,
+  "Chitti": 0.8573749999999999,
   "Deals": 1.0,
-  "Disha": 1.1025,
+  "Disha": 1.1576250000000001,
   "Doot": 1.0,
   "Echo": 1.0,
-  "Editor": 0.9025,
+  "Editor": 0.8573749999999999,
   "FinOps": 1.0,
-  "Forge": 1.0,
+  "Forge": 1.05,
   "Ganaka": 1.0,
   "Ganit": 1.05,
-  "Goldfish": 0.9025,
-  "Guard": 0.95,
+  "Goldfish": 0.8573749999999999,
+  "Guard": 0.9025,
   "Guru": 1.0,
   "HQ": 1.0,
   "Janata": 1.05,
   "Kalpa": 1.0,
-  "Kavi": 1.0,
-  "Kits": 0.9025,
-  "Ledger": 1.1025,
-  "Lens": 1.1025,
-  "Lifeboat": 0.9025,
-  "Linguist": 0.9025,
+  "Kavi": 0.95,
+  "Kits": 0.8573749999999999,
+  "Ledger": 1.1576250000000001,
+  "Lens": 1.1576250000000001,
+  "Lifeboat": 0.8573749999999999,
+  "Linguist": 0.8573749999999999,
   "Mantri": 1.0,
-  "Mudra": 0.9025,
-  "Natya": 1.1025,
+  "Mudra": 0.8573749999999999,
+  "Natya": 1.1576250000000001,
   "Niti": 1.0,
   "Nyaya": 1.0,
   "Oracle": 1.0,
   "Pixel": 1.0,
-  "Prachar": 0.9025,
+  "Prachar": 0.8573749999999999,
   "Pratidwandi": 1.0,
   "Probe": 0.9025,
   "Quill": 1.0,
-  "Raksha": 0.9025,
+  "Raksha": 0.8573749999999999,
   "Reel": 0.9025,
-  "Rekha": 1.1025,
+  "Rekha": 1.1576250000000001,
   "Research": 1.0,
-  "Sahaya": 0.95,
+  "Sahaya": 0.9025,
   "Satya": 1.0,
-  "Scout": 1.1025,
-  "Scribe": 0.9025,
-  "Setu": 1.1025,
+  "Scout": 1.1576250000000001,
+  "Scribe": 0.8573749999999999,
+  "Setu": 1.1576250000000001,
   "Spardha": 1.0,
   "Sutra": 1.0,
-  "Sutradhar": 1.1025,
+  "Sutradhar": 1.1576250000000001,
   "Trading": 1.0,
   "Translator": 1.0,
-  "Vani": 1.1025,
+  "Vani": 1.1576250000000001,
   "Vidhi": 1.0,
   "Vigil": 1.0
  },
- "last_weight_day": "2026-12-24",
+ "last_weight_day": "2026-12-25",
  "overlays": {
   "Mantri": [
    "Never write division by zero in mathematical expressions; instead, explicitly state that division by zero is undefined or handle it as an error case."
@@ -67,7 +67,7 @@
   {
    "id": "AR001",
    "agent": "Goldfish",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "All statements must be directly supported by repo files, cited with line numbers, labeled VERIFIED; otherwise mark UNVERIFIED; do not include subjective opinions as facts; limit lists to 5 items."
@@ -295,7 +295,12 @@
      false
     ]
    },
-   "started": "2026-12-23T07:32:45Z"
+   "started": "2026-12-23T07:32:45Z",
+   "decided": "2026-12-25T00:24:18Z",
+   "result": {
+    "rate": 0.0,
+    "n": 5
+   }
   },
   {
    "id": "AR002",
@@ -4007,6 +4012,27 @@
     ]
    },
    "started": "2026-12-23T23:28:57Z"
+  },
+  {
+   "id": "AR045",
+   "agent": "Linguist",
+   "status": "pending",
+   "change": {
+    "op": "add",
+    "line": "Mark all non-repo string changes as **UNVERIFIED**, retain original local-language text unless a verified repo source exists, and add no new terminology or personal data."
+   },
+   "baseline": {
+    "rate": 0.0,
+    "n": 3,
+    "passes": 0
+   },
+   "snapshot": {
+    "K287": [
+     3,
+     false
+    ]
+   },
+   "started": "2026-12-25T00:24:18Z"
   }
  ],
  "log": [
@@ -4505,6 +4531,56 @@
    "rate": 0.6,
    "n": 5,
    "baseline": 0.4
+  },
+  {
+   "at": "2026-12-25T00:24:18Z",
+   "event": "weights",
+   "moved": {
+    "Ankush": 1.1576,
+    "Bhasha": 1.1576,
+    "Chitra": 1.1576,
+    "Chitti": 0.8574,
+    "Disha": 1.1576,
+    "Editor": 0.8574,
+    "Forge": 1.05,
+    "Goldfish": 0.8574,
+    "Guard": 0.9025,
+    "Kavi": 0.95,
+    "Kits": 0.8574,
+    "Ledger": 1.1576,
+    "Lens": 1.1576,
+    "Lifeboat": 0.8574,
+    "Linguist": 0.8574,
+    "Mudra": 0.8574,
+    "Natya": 1.1576,
+    "Prachar": 0.8574,
+    "Raksha": 0.8574,
+    "Rekha": 1.1576,
+    "Sahaya": 0.9025,
+    "Scout": 1.1576,
+    "Scribe": 0.8574,
+    "Setu": 1.1576,
+    "Sutradhar": 1.1576,
+    "Vani": 1.1576
+   }
+  },
+  {
+   "at": "2026-12-25T00:24:18Z",
+   "event": "reverted",
+   "id": "AR001",
+   "agent": "Goldfish",
+   "rate": 0.0,
+   "n": 5,
+   "baseline": 0.0
+  },
+  {
+   "at": "2026-12-25T00:24:18Z",
+   "event": "started",
+   "id": "AR045",
+   "agent": "Linguist",
+   "line": "Mark all non-repo string changes as **UNVERIFIED**, retain original local-language text unless a verified repo source exists, and add no new terminology or personal data.",
+   "baseline_rate": 0.0,
+   "baseline_n": 3
   }
  ],
  "floor_since": {}

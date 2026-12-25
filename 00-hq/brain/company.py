@@ -11,8 +11,8 @@ Every morning at 08:15 IST, with no model call and no Claude session:
 4. One message: finished overnight, stuck, marketing, money, what needs Akhil. Each step is kept as a plain line in an
    activity log (state "activity"), so "who did what, with what proof" can be read back.
 Akhil adds a job in plain words with /task <words>; the brain says who has it. /brainpause stops all of it (Policy)."""
-import base64, json, re
-from datetime import timedelta
+import base64, json, re, urllib.request
+from datetime import datetime, timedelta
 
 from util import IST, now_utc, parse_ts
 
@@ -123,8 +123,13 @@ class Company:
             items = json.loads(self.gh.file("00-hq/autoship/queue.json")).get("items", [])
         except Exception:
             return None
-        def inside(k, i):
-            return bool(i.get(k)) and parse_ts(i[k]) >= since
+        def inside(k, i):  # the builder writes "2026-12-25 06:48 IST" as well as ISO times
+            v = str(i.get(k) or "")
+            try:
+                t = datetime.strptime(v, "%Y-%m-%d %H:%M IST").replace(tzinfo=IST) if v.endswith(" IST") else parse_ts(v)
+            except ValueError:
+                return False
+            return bool(t) and t >= since
         merged = [i for i in items if i.get("status") == "merged" and inside("merged_at", i)]
         tried = [i for i in items if i.get("status") in ("ready", "failed", "rejected") and inside("last_try", i)]
         nxt = sorted((i for i in items if i.get("status") == "ready"), key=lambda i: i.get("priority", "P2"))[:3]
@@ -147,7 +152,8 @@ class Company:
 
     # ---------- 2. marketing
     def marketing_week(self):
-        day, count, why, posted, expired = now_utc().astimezone(IST).date(), {}, {}, [], []
+        """{"count", "why", "expired", "waiting"} from the last 7 days of the autopilot queue."""
+        day, out = now_utc().astimezone(IST).date(), {"count": {}, "why": {}, "expired": [], "waiting": 0, "posted": 0}
         for i in range(7):
             d = (day - timedelta(days=i)).isoformat()
             try:
@@ -156,79 +162,121 @@ class Company:
                 continue
             for it in items:
                 s = it.get("status", "?")
-                count[s] = count.get(s, 0) + 1
-                if s == "expired" and i <= 1 and it.get("topic"):
-                    expired.append(f"{it['topic'][:50]} ({d[5:]}, card {'sent' if it.get('card') else 'never sent'})")
+                out["count"][s] = out["count"].get(s, 0) + 1
                 if s == "dropped" and it.get("problems"):
-                    p = str(it["problems"][0]).split(":", 1)[0][:40]
-                    why[p] = why.get(p, 0) + 1
-                for ch, r in (it.get("results") or {}).items():
-                    if isinstance(r, dict) and r.get("ok"):
-                        posted.append(f"{ch} {str(r.get('at', ''))[:10]}")
-        lines = ["Posts, last 7 days: " + (", ".join(f"{v} {k}" for k, v in sorted(count.items())) or "no data")]
-        if why:
-            lines.append("Sent back by the checks: " + ", ".join(f"{k} ({v})" for k, v in why.items()))
-        if not posted:
-            lines.append("Nothing was posted on the Kalpa channel this week" + (
-                f": {count.get('expired', 0)} drafts expired waiting for your tap" if count.get("expired") else ""))
-        if expired:
-            lines.append("Expired since yesterday, no tap on the card: " + "; ".join(expired[:4]))
-        lines.append(self.marketing_scorecard() or "Visits and leads: no data (scorecard not read)")
-        return lines
+                    k = str(it["problems"][0]).split(":", 1)[0][:30]
+                    out["why"][k] = out["why"].get(k, 0) + 1
+                if s == "expired" and i <= 1 and it.get("topic"):
+                    out["expired"].append(f"{it['topic'][:45]} (card {'sent' if it.get('card') else 'never sent'})")
+                out["posted"] += any(isinstance(r, dict) and r.get("ok") for r in (it.get("results") or {}).values())
+        out["waiting"] = out["count"].get("waiting", 0)
+        return out
 
     def marketing_scorecard(self):
-        """The last scorecard run's own lines (site visits, store users, members, checkouts); None when not readable."""
+        """{label: number} from the last scheduled scorecard run's own report step (never its test step, whose fixture says
+        1,234 users: that number reached the 24 Dec dry run), plus the run's date. A number that jumps more than tenfold
+        since the last one the brain saw is marked as not trusted."""
         try:
-            run = self.gh.latest("scorecard.yml")
+            runs = self.gh.get(f"/repos/{self.gh.r}/actions/workflows/scorecard.yml/runs?branch=main&event=schedule&per_page=1")
+            run = (runs.get("workflow_runs") or [None])[0]
             jobs = self.gh.get(f"/repos/{self.gh.r}/actions/runs/{run['id']}/jobs").get("jobs", [])
-            log = self.gh.get(f"/repos/{self.gh.r}/actions/jobs/{jobs[0]['id']}/logs", raw=True)
+            log = str(self.gh.get(f"/repos/{self.gh.r}/actions/jobs/{jobs[0]['id']}/logs", raw=True))
         except Exception:
             return None
-        keep = [re.sub(r"^\S+Z ", "", ln).strip() for ln in str(log).splitlines()
-                if re.search(r"(visits|users|members|checkouts|clicks)", ln, re.I) and ":" in ln and "##[" not in ln]
-        return ("Scorecard " + str(run.get("created_at", ""))[:10] + ": " + "; ".join(keep[:6])) if keep else None
+        steps = [seg for seg in log.split("##[group]Run ") if "users (Chrome" in seg and "test_scorecard" not in seg.split("\n", 1)[0]]
+        nums = {}
+        for ln in (steps[-1].splitlines() if steps else []):
+            m = re.search(r"(Site visits|Tab Lifeboat users|Tab Lifeboat page visits|channel members|Deals members)[^:]*:\s*(\d+)", ln)
+            if m:
+                nums[m.group(1)] = int(m.group(2))
+        seen = self.st.d.setdefault("company", {}).setdefault("numbers", {})
+        out = {}
+        for k, v in nums.items():
+            old = seen.get(k)
+            out[k] = f"{v} (not trusted, checking: it was {old})" if old and old > 0 and v > 10 * old else str(v)
+            if not (old and old > 0 and v > 10 * old):
+                seen[k] = v
+        return {"date": str(run.get("created_at", ""))[:10], "nums": out}
 
     # ---------- 3. money
-    def money_board(self):
+    def page_now(self, st):
+        """Look at a buy page now: 'open' (takes payments), 'closed' (shows its closed line), 'none', or 'not checked'."""
+        if not st.get("buy_url"):
+            return "none"
         try:
+            req = urllib.request.Request(st["buy_url"], headers={"User-Agent": "kalpa-brain-check"})
+            with urllib.request.urlopen(req, timeout=20) as r:
+                body = r.read(400000).decode("utf-8", "replace")
+        except Exception:
+            return "not checked"
+        return "closed" if st.get("closed_marker") and st["closed_marker"] in body else "open"
+
+    def money_board(self):
+        """(headline, [(name, state)]) closest to a first sale first. Every buy page in money-loop.json is looked at now,
+        so each state is today's; Akhil's own decisions (config company.decisions) say why a page should be shut and
+        flag a page that still takes payments against his word."""
+        try:
+            loop = json.loads(self.gh.file("00-hq/status/money-loop.json")).get("streams") or []
             m = json.loads(self.gh.file("00-hq/status/money.json"))
         except Exception:
-            return ["Money: no data (money.json not readable)"]
-        mm = m.get("money") or {}
-        lines = [f"Real payments, last 30 days: {mm.get('n30', 'no data')} (refunds {mm.get('refunds30', 'no data')}), "
-                 f"from the Razorpay ledger of {m.get('date', '?')}"]
-        try:  # the money map's human gates: what a person still has to do before a stranger can buy
-            gates = {s["id"]: s.get("gates") or [] for s in json.loads(self.gh.file("00-hq/status/money-loop.json"))["streams"]}
-        except Exception:
-            gates = {}
-        streams = sorted(m.get("streams") or [], key=lambda s: (RANK.get(s.get("page"), 3), len(gates.get(s.get("id"), []))))
-        lines += [f"{i}. {s.get('name')}: {BLOCK.get(s.get('page'), 'no data')}"
-                  + (f"; next: {gates[s['id']][0]}" if gates.get(s.get("id")) else "") for i, s in enumerate(streams, 1)]
-        return lines
+            return None, []
+        said, day = self.cfg.get("company", {}).get("decisions", {}), now_utc().astimezone(IST).strftime("%d %b")
+        rows = []
+        for s in loop:
+            name, page, why = re.sub(r"\s*\(.*?\)", "", s.get("name", "")).strip(), self.page_now(s), said.get(s.get("id"), "")
+            if page == "open" and why:
+                rank, state = 1, f"its buy page still takes payments ({day}), though {why}: please check"
+            elif page == "open":
+                rank, state = 0, f"buy page takes payments ({day} check)"
+            elif page == "not checked":
+                rank, state = 2, f"page could not be checked just now{'; ' + why if why else ''}"
+            else:
+                rank, state = 2, "; ".join(x for x in ({"closed": f"buy page closed ({day} check)"}.get(page), why or "no buy page yet") if x)
+            rows.append((rank, name, state))
+        head = f"{(m.get('money') or {}).get('n30', 'no data')} real sales in 30 days (sales ledger, {m.get('date', '?')})"
+        return head, [(n, st) for _, n, st in sorted(rows, key=lambda r: r[0])]
 
     # ---------- 4. the morning message
     def company(self):
         if self.st.paused:
             return {"paused": True}
         fin, stuck, akhil, claude = self.run_work()
-        merged = self.merged_overnight()
-        parts = ["🧠 Company this morning"]
-        parts.append("Finished overnight:\n" + "\n".join(f"- {x}" for x in (fin + (merged or [])))
-                     if fin or merged else "Finished overnight: nothing landed" + ("" if merged is not None else " (GitHub not readable)"))
-        night = self.builder_night()
-        parts.append("Free builder:\n" + "\n".join(f"- {x}" for x in (night or ["no data (queue not readable)"])))
-        if stuck:
-            parts.append("Stuck:\n" + "\n".join(f"- {x}" for x in stuck))
-        parts.append("Marketing:\n" + "\n".join(f"- {x}" for x in self.marketing_week()))
-        parts.append("Money, closest to a first sale on top:\n" + "\n".join(self.money_board()))
-        if akhil:
-            parts.append("Needs you:\n" + "\n".join(f"- {x}" for x in akhil[:5]))
+        merged, night, mk, sc = self.merged_overnight(), self.builder_night() or [], self.marketing_week(), self.marketing_scorecard()
+        head, money = self.money_board()
+        need = stuck[:2] + akhil[:3] + ([f"{mk['waiting']} marketing draft(s) wait for your tap in Telegram"] if mk["waiting"] else [])
+        lines = [f"🧠 Morning, Sir. {len(need) or 'Nothing'} thing{'s' if len(need) != 1 else ''} need{'s' if len(need) == 1 else ''} you."]
+        lines += [f"{i}. {x}" for i, x in enumerate(need, 1)]
+        if money:
+            sell = [n for n, st in money if st.startswith("buy page takes")]
+            lines.append(f"Money: {head}. Taking payments now: {', '.join(sell) or 'nothing'}.")
+            lines += [f"Check: {n}: {st}" for n, st in money if st.endswith("please check")][:2]
+        lines.append(f"Overnight: {len(merged or [])} change(s) saved to the code, {len(fin)} job(s) closed with proof"
+                     + (f", {len(stuck)} stuck" if stuck else "") + ".")
+        lines.append(f"Marketing this week: {mk['posted']} posted, {mk['count'].get('expired', 0)} expired without a tap, "
+                     f"{mk['count'].get('dropped', 0)} sent back by the checks.")
+        if sc:
+            lines.append(f"Visitors ({sc['date']}): {sc['nums'].get('Site visits', 'no data')} on the site, "
+                         f"{sc['nums'].get('Tab Lifeboat page visits', 'no data')} on Tab Lifeboat; "
+                         f"Tab Lifeboat users: {sc['nums'].get('Tab Lifeboat users', 'no data')}.")
+        lines.append("Send /more for the full list.")
+        done = [f"- {x}" for x in fin + [re.sub(r"^PR \d+: ", "", x) for x in (merged or [])]]
+        more = ["Finished overnight:"] + (done or ["- nothing"])
+        more += ["Free builder:"] + [f"- {x}" for x in night]
+        more += ["Stuck:"] + [f"- {x}" for x in stuck] if stuck else []
+        more += ["Money, closest to a first sale first:"] + [f"- {n}: {st}" for n, st in money]
+        if mk["why"]:
+            more.append("Sent back by the checks: " + ", ".join(f"{k} ({v})" for k, v in mk["why"].items()))
+        if mk["expired"]:
+            more.append("Expired since yesterday: " + "; ".join(mk["expired"][:4]))
         if claude:
-            parts.append(f"Waiting for Claude ({len(claude)}):\n" + "\n".join(f"- {x}" for x in claude[:4]))
-        text = "\n\n".join(parts)
-        self.say(text[:3900])
-        self.log_line(f"morning message sent: {len(fin)} done, {len(stuck)} stuck, {len(akhil)} for Akhil")
-        return {"finished": len(fin), "stuck": len(stuck), "needs_akhil": len(akhil)}
+            more += [f"Waiting for Claude ({len(claude)}):"] + [f"- {x}" for x in claude[:4]]
+        self.st.d.setdefault("company", {})["more"] = "\n".join(more)[:3900]
+        self.say("\n".join(lines)[:1500])
+        self.log_line(f"morning message sent: {len(fin)} done, {len(stuck)} stuck, {len(need)} for Akhil")
+        return {"finished": len(fin), "stuck": len(stuck), "needs_akhil": len(need)}
+
+    def more(self):
+        return self.say(self.st.d.get("company", {}).get("more") or "No morning report yet.")
 
     # ---------- /task <words>
     def add_task(self, words):

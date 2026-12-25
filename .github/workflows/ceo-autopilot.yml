@@ -10,7 +10,7 @@ name: ceo-autopilot
 on:
   workflow_dispatch:
   pull_request:
-    paths: ["00-hq/tools/ceo_autopilot.py", "00-hq/tools/test_ceo_autopilot.py", "00-hq/tools/sales_ledger.mjs", "00-hq/tools/test_no_claude_runtime.py",
+    paths: ["00-hq/tools/ceo_autopilot.py", "00-hq/tools/company_map.py", "00-hq/tools/test_company_map.py", "00-hq/tools/test_ceo_autopilot.py", "00-hq/tools/sales_ledger.mjs", "00-hq/tools/test_no_claude_runtime.py",
             "00-hq/tools/test_sales_ledger.mjs", "00-hq/tools/checkout_dropoff.mjs", "00-hq/tools/test_checkout_dropoff.mjs",
             "00-hq/status/money-loop.json", ".github/workflows/ceo-autopilot.yml"]
 permissions: { contents: write, actions: read }
@@ -25,7 +25,7 @@ jobs:
         with: { node-version: "22" }
       - name: Tests
         run: |
-          python3 00-hq/tools/test_ceo_autopilot.py
+          python3 00-hq/tools/test_ceo_autopilot.py && python3 00-hq/tools/test_company_map.py
           npm install --no-save --no-package-lock --no-audit --no-fund @netlify/blobs@11.1.12
           node --test 00-hq/tools/test_sales_ledger.mjs 00-hq/tools/test_checkout_dropoff.mjs
       - name: Read real sales (read-only)
@@ -71,7 +71,8 @@ jobs:
           for i in 1 2 3; do
             git fetch -q origin main && git reset -q --hard origin/main
             python3 00-hq/tools/ceo_autopilot.py --apply "$RUNNER_TEMP/picks.json"
-            git add 00-hq/tasks/*.json 00-hq/log/ceo 00-hq/status/money.json
+            python3 00-hq/tools/company_map.py --print  # role cards for the brain's /agent and the control room's map
+            git add 00-hq/tasks/*.json 00-hq/log/ceo 00-hq/status/money.json 00-hq/status/company-map.json
             git diff --cached --quiet && { echo "nothing new to save"; exit 0; }
             git commit -q -m "ceo-autopilot: money note + tasks $(TZ=Asia/Kolkata date +%F)"
             git push -q origin HEAD:main && exit 0

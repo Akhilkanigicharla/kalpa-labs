@@ -38,7 +38,7 @@ import csv, io, json, os, re, sys, threading, time
 from datetime import timedelta
 
 from knowledge import Knowledge
-from company import Company; from models import Models  # noqa: E702
+from agent_cards import card_text; from company import Company; from models import Models  # noqa: E702
 from talk import Talk
 from serve import serve
 from util import (IST, SECRETISH, UA, URLISH, clean_line, first_json, http, iso, now_utc, parse_ts,  # noqa: F401
@@ -53,7 +53,7 @@ MONEY_WORDS = re.compile(r"\b(switch|orders?|price|checkout|sale|sales|pay|payme
                          r"store|revenue|refund promise|live)\b", re.I)
 # Commands the brain answers in the shared Kalpa bot; /status /pause /resume /ship* stay with the marketing autopilot.
 SAVE_LOCK = threading.Lock()
-BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/council", "/task", "/run", "/kb", "/brainpause", "/brainresume", "/help", "/start"}
+BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/council", "/task", "/more", "/agent", "/run", "/kb", "/brainpause", "/brainresume", "/help", "/start"}
 
 
 class PolicyError(Exception):
@@ -881,6 +881,10 @@ class Brain(Talk, Company):
             self.say(self.agents_text())
         elif cmd == "/plan":
             self.plan(force=True)
+        elif cmd == "/more":
+            self.more()
+        elif cmd == "/agent" and rest:
+            self.say(card_text(self.gh.file("00-hq/status/company-map.json"), rest))
         elif cmd in ("/ask", "/council", "/task") and rest:
             self.add_task(rest) if cmd == "/task" else self.answer(rest, council=cmd == "/council")
         elif cmd == "/kb":
@@ -897,7 +901,7 @@ class Brain(Talk, Company):
                 self.say(f"{clean_line(w, 60)} is not one I may start. Allowed: " + ", ".join(list(self.cfg["dispatch_allow"]) + list(self.cfg["gated_dispatch"])))
         else:
             self.say("I'm Kalpa's brain, in this same bot. Just type a question, or: /brain day note · /queue what waits for you · "
-                     "/agents scores of every agent · /plan today's money blockers · /council <question> three free models debate a hard one · /task <job> add work · /run <job> · /kb what I know · /brainpause · /brainresume. "
+                     "/agents scores of every agent · /plan today's money blockers · /council <question> four free models debate a hard one · /task <job> add work · /agent <job> what one agent does · /more the full morning report · /run <job> · /kb what I know · /brainpause · /brainresume. "
                      "(/status, /pause, /resume and /ship… stay with the marketing autopilot.) I never pay, post, sign or deploy without your Yes.")
 
     def queue_text(self):

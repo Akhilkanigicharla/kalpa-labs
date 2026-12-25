@@ -3,7 +3,13 @@
 No network, no model. Run: python3 test_company.py"""
 import base64, json, unittest
 
-from testkit import R, make
+from testkit import R, make as make_brain
+
+
+def make(t):
+    b, call, tg = make_brain(t)
+    b.page_now = lambda st: PAGES.get(st.get("buy_url"), "none")  # no network in tests
+    return b, call, tg
 import task_intake
 
 
@@ -17,6 +23,9 @@ JOBS = {"fix-buy-button": {"id": "fix-buy-button", "title": "Fix the buy button"
         "sign-gst": {"id": "sign-gst", "title": "GST form", "next": ["sign it"], "waits": "akhil", "status": "open"}}
 MONEY = {"date": "2026-12-24", "money": {"n30": 0, "refunds30": 1}, "streams": [
     {"name": "Exam kits", "page": "closed"}, {"id": "ps", "name": "Photo Studio", "page": "open"}, {"name": "PinVeil", "page": "none"}]}
+LOOP = [{"id": "kits", "name": "Exam kits (₹199)", "buy_url": "https://x/kits"}, {"id": "ps", "name": "Photo Studio", "buy_url": "https://x/ps"},
+        {"id": "ms", "name": "Map Story and Chart Story (₹299)", "buy_url": "https://x/ms"}, {"id": "pinveil", "name": "PinVeil"}]
+PAGES = {"https://x/kits": "closed", "https://x/ps": "open", "https://x/ms": "open"}
 QUEUE = {"items": [{"status": "posted", "results": {"telegram": {"ok": True, "at": "2026-12-24T06:00"}}},
                    {"status": "dropped", "problems": ["hook: first line too long"]}, {"status": "expired"}]}
 
@@ -30,7 +39,7 @@ def table(team_status=None, merged=True):
               [{"id": "OW-kit-faq", "status": team_status, "output": "00-hq/knowledge/OW-kit-faq.md", "vigil_notes": "FIX: thin"}]
               if team_status else []))),
           ("GET", r"/contents/00-hq/status/money\.json", (200, json.dumps(MONEY))),
-          ("GET", r"/contents/00-hq/status/money-loop\.json", (200, json.dumps({"streams": [{"id": "ps", "gates": ["deploy it"]}]}))),
+          ("GET", r"/contents/00-hq/status/money-loop\.json", (200, json.dumps({"streams": LOOP}))),
           ("GET", r"/contents/00-hq/marketing/autopilot/queue/", (200, json.dumps(QUEUE))),
           ("GET", r"/workflows/scorecard\.yml/runs", (200, {"workflow_runs": []})),
           ("GET", r"/contents/00-hq/autoship/queue\.json", (200, json.dumps({"items": [
@@ -52,13 +61,17 @@ class CompanyTests(unittest.TestCase):
         self.assertIn({"cmd": "team", "id": "kit-faq"}, ins)  # handed to its team, not marked done
         self.assertFalse(any(i.get("cmd") == "done" and i["id"] == "kit-faq" for i in ins))
         text = [c[2]["text"] for c in tg.calls if c[1].endswith("/sendMessage")][-1]
-        self.assertIn("Fix the buy button: done (PR 401 merged)", text)
-        self.assertIn("1. Photo Studio: buy page is open; no sale yet, so it needs visitors; next: deploy it", text)  # closest to a first sale on top
-        self.assertIn("Real payments, last 30 days: 0 (refunds 1)", text)
-        self.assertIn("Sent back by the checks: hook", text)
-        self.assertIn("GST form: sign it", text)  # what needs Akhil
-        self.assertIn("Builder tried, not finished: Add a FAQ test (tests failed)", text)  # the night report, joined
-        self.assertIn("Builder next: Next small job", text)
+        self.assertTrue(text.startswith("🧠 Morning, Sir. 1 thing needs you.\n1. GST form: sign it"))  # what needs him first
+        self.assertLessEqual(len(text.splitlines()), 12)
+        self.assertNotIn("PR 401", text)  # PR numbers stay behind /more
+        self.assertIn("Taking payments now: Photo Studio, Map Story and Chart Story.", text)  # each page looked at now
+        self.assertIn("0 real sales in 30 days (sales ledger, 2026-12-24)", text)
+        b.more()
+        more = tg.calls[-1][2]["text"]
+        self.assertIn("Fix the buy button: done (PR 401 merged)", more)
+        self.assertIn("Sent back by the checks: hook", more)
+        self.assertIn("Builder tried, not finished: Add a FAQ test (tests failed)", more)  # the night report, joined
+        self.assertRegex(more, r"- Exam kits: buy page closed \(\d\d \w+ check\)")
         self.assertEqual(out["finished"], 1)
         self.assertTrue(any("handed kit-faq" in a["what"] for a in b.st.d["activity"]))
 
@@ -84,6 +97,18 @@ class CompanyTests(unittest.TestCase):
         self.assertEqual(len(self.dispatched(call)), 1)
         with self.assertRaises(B_PolicyError()):
             b.gh.dispatch("brain-task.yml", inputs={"cmd": "add", "id": "x1", "title": "mail me at a@b.co"})
+
+    def test_his_decisions_and_a_tenfold_jump(self):
+        b, _, tg = make(table())
+        b.cfg["company"] = {"decisions": {"ps": "you took it off sale (your word, 24 Dec)"}}
+        head, rows = b.money_board()
+        self.assertRegex(dict(rows)["Photo Studio"], r"still takes payments \(\d\d \w+\), though you took it off sale .*please check$")
+        self.assertEqual(rows[0][0], "Map Story and Chart Story")  # the one that really sells comes first
+        log = "##[group]Run python3 test_scorecard.py\nTab Lifeboat users (Chrome Web Store): 1234\n##[group]Run python3 scorecard.py --send\nTab Lifeboat users (Chrome Web Store): 4\n"
+        b.gh.get = lambda path, raw=False: log if path.endswith("/logs") else {"workflow_runs": [{"id": 1, "created_at": "2026-12-24T16:00Z"}], "jobs": [{"id": 2}]}
+        self.assertEqual(b.marketing_scorecard()["nums"]["Tab Lifeboat users"], "4")  # the test step's fixture is never read
+        log = log.replace("): 4", "): 400")
+        self.assertIn("not trusted, checking", b.marketing_scorecard()["nums"]["Tab Lifeboat users"])
 
     def test_paused_does_nothing(self):
         b, call, _ = make(table())

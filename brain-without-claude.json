@@ -2,13 +2,13 @@
  "id": "brain-without-claude",
  "title": "Company brain runs the company with no Claude session (25 Dec)",
  "next": [
-  "merge PR 332 and PR 330 when every check is green, then brain.yml install with host, then the 11 readings (Akhil said yes)",
-  "PR 346 Map Story orders on the timer: merge right after PR 340 (Akhil said yes); prove 4 order runs in a row started on time",
-  "PR 348 job check and PR 337 shared free-limit count wait for Akhil's yes",
-  "build the Telegram yes card for green changes (draft PR), then the smallest company record, then the stop drill"
+  "merge PR 332 and PR 330 when every check is green, then brain.yml install with host 129.159.237.246, then the 11 readings (Akhil said yes)",
+  "PR 346 Map Story orders: merge right after PR 340 (Akhil said yes); prove 4 order runs in a row started on time",
+  "waiting for Akhil's yes: PR 348 job check, PR 349 yes-card, PR 337 shared free-limit count",
+  "next: smallest company record (merges, failed jobs, sales, his decisions, open work), then the 24 h stop drill"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T07:09:06+00:00",
+ "touched": "2026-12-25T07:17:43+00:00",
  "at": "2026-12-25T07:09:06+00:00"
 }

@@ -6907,7 +6907,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-25T03:40:15Z",
+  "updated": "2026-12-25T06:25:03Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -7008,7 +7008,7 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ],
-  "updated": "2026-12-25T03:39:30Z",
+  "updated": "2026-12-25T06:24:18Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {

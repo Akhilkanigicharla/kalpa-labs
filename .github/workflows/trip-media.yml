@@ -1,0 +1,18 @@
+# Finds and mixes sound for the trip video demo on GitHub's machine. Runs only on its own branch; results land beside the script.
+name: trip-media
+on: { push: { branches: ["tmp/trip-sound"], paths: ["08-microapps/map-story/tools/trip/media/*.sh", "08-microapps/map-story/tools/trip/media/*.py"] } }
+permissions: { contents: write }
+jobs:
+  go:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { part: [run, sfx, voice] } }
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash 08-microapps/map-story/tools/trip/media/${{ matrix.part }}.sh
+      - name: keep the results on this branch
+        if: always()
+        run: |
+          git config user.name kalpa-bot; git config user.email bot@users.noreply.github.com
+          find 08-microapps/map-story/tools/trip/media/out \( -name "*.html" -o -name "*.json" -size +60k \) -delete; git add 08-microapps/map-story/tools/trip/media/out; git commit -qm "trip media results ${{ matrix.part }}" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done

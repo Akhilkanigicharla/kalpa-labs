@@ -1147,8 +1147,6 @@ def unhook(env=None) -> str:
     tg("deleteWebhook", tok, drop_pending_updates=False)
     after = tg("getWebhookInfo", tok) or {}
     return "removed the old n8n Cloud webhook" if not (after.get("url") if isinstance(after, dict) else "") else "removal did not stick"
-
-
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("cmd", choices=["plan", "ask", "poll", "publish", "leads", "refresh", "status", "cycle", "check", "unhook", "bio"])
@@ -1159,7 +1157,9 @@ def main(argv=None) -> int:
         ask = (lambda msgs: "Close the book and write down three things you remember from today's topic. "
                             "Then check what you missed. This recall habit beats re-reading.") if a.offline else None
         made = plan(a.days, ask)
-        print(json.dumps({"made": len(made), "card_ready": sum(1 for m in made if m["status"] == "draft"),
+        import render_reel  # noqa: PLC0415
+        reels = [] if a.offline else render_reel.render_missing_reels(ROOT, MEDIA)
+        print(json.dumps({"made": len(made), "reels": reels, "card_ready": sum(1 for m in made if m["status"] == "draft"),
                           "held": [f"{m['id']}: {m['problems'][:2]}" for m in made if m["problems"]]}, ensure_ascii=False))
     elif a.cmd == "unhook":
         print(unhook())

@@ -186,6 +186,32 @@ def build_video(script_path: pathlib.Path, out_mp4: pathlib.Path, use_tts: bool 
     return out_mp4
 
 
+REEL_SCRIPTS = (
+    "M-b4-tab-lifeboat-2026w52-reel.md",
+    "M-b3-tracker-2026w52-reel.md",
+    "M-b8-map-story-launch-reel-r3.md",
+    "M-b8-pinveil-launch-reel-r3.md",
+)
+
+
+def render_missing_reels(root: pathlib.Path, media_dir: pathlib.Path) -> list[str]:
+    """Render any missing product Reel MP4s into media_dir/reels/ using ffmpeg + Pillow."""
+    if not shutil.which("ffmpeg"):
+        return []
+    out_dir = media_dir / "reels"
+    made: list[str] = []
+    for name in REEL_SCRIPTS:
+        src = root / "00-hq" / "knowledge" / name
+        dst = out_dir / f"{src.stem}.mp4"
+        if src.exists() and not dst.exists():
+            try:
+                build_video(src, dst, use_tts=True)
+                made.append(dst.name)
+            except Exception as exc:  # noqa: BLE001
+                print(f"reel render skipped {name}: {type(exc).__name__}: {exc}")
+    return made
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Render Natya reel script to 1080x1920 MP4.")
     ap.add_argument("script", type=pathlib.Path)

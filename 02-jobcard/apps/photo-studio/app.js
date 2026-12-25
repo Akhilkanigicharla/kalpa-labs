@@ -3,9 +3,10 @@ import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, mmTo
 import { photoChecks } from './quality.mjs';
 import { levelAngle } from './adjust.mjs';
 import { analyse } from './vision.mjs';
+import { openLive, wireLive } from './camera.mjs'; import { drawCountries } from './countries-ui.mjs'; import { showExample } from './example.mjs';
 import { rotated, drawRotated, measure, workHeadBox, compose } from './studio.mjs';
 import { refreshPay, restore, mark, isPaid, waitPay } from './pay-ui.mjs';
-import { esc, range, ICON_OK, ICON_WARN, ICON_DOWN, drawChecks, download, jpg } from './ui-util.mjs';
+import { esc, range, ICON_OK, ICON_WARN, ICON_DOWN, drawChecks, download, jpg, drawThumb } from './ui-util.mjs';
 
 const $ = id => document.getElementById(id);
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -25,9 +26,10 @@ async function loadSpecs() {
     if (!Array.isArray(specs) || !specs.length) throw new Error('empty');
     state.specs = specs;
     const no = Array.isArray(data.not_offered) ? data.not_offered : [];
-    $('notOffered').textContent = no.length ? `Not offered: ${no.map(n => `${n.country} ${n.document.toLowerCase()} (${n.why})`).join(' ')}` : '';
-    $('spec').innerHTML = specs.map(s => `<option value="${esc(s.id)}">${esc(s.country)} · ${esc(s.document)}</option>`).join('');
-    pickSpec(specs[0].id);
+    $('notOffered').replaceChildren(...no.map(n => Object.assign(document.createElement('li'), { textContent: `${n.country} ${n.document.toLowerCase()}: ${n.why}` }))); $('notOfferedBox').hidden = !no.length;
+    $('spec').innerHTML = specs.map(s => `<option value="${esc(s.id)}">${esc(s.country)} · ${esc(s.document.replace(/\s*\(.*\)$/, ''))}</option>`).join('');
+    const last = (() => { try { return localStorage.getItem('kps-spec'); } catch { return null; } })(); // remembers the last document (UX pattern 6)
+    pickSpec($('spec').value = specs.some(x => x.id === last) ? last : specs[0].id);
   } catch {
     $('specErr').hidden = false;
   }
@@ -35,7 +37,7 @@ async function loadSpecs() {
 
 function pickSpec(id) {
   const s = state.specs.find(x => x.id === id);
-  state.spec = s;
+  state.spec = s; showExample(s); try { localStorage.setItem('kps-spec', id); } catch { /* private mode: nothing kept */ }
   const head = s.head_mm ? `${range(s.head_mm)} mm, chin to top of head`
     : s.head_pct ? `${range(s.head_pct)}% of photo height` : 'No number stored (general size used)';
   const dig = s.digital
@@ -48,7 +50,7 @@ function pickSpec(id) {
       <div><dt class="k">Size</dt><dd>${esc(s.print_mm.w)} x ${esc(s.print_mm.h)} mm</dd></div>
       <div><dt class="k">Background</dt><dd>${esc(s.background)}</dd></div>
     </dl>
-    <p class="verified ${s.verified ? 'yes' : 'no'}">${s.verified ? ICON_OK : ICON_WARN}<span>${s.verified ? `Checked ${esc(s.verified_on)} against` : 'Not yet checked against'} <a href="${esc(s.verify_url)}" rel="noreferrer noopener" target="_blank">the official page</a></span></p>
+    <p class="verified ${s.verified ? 'yes' : 'no'}">${s.verified ? ICON_OK : ICON_WARN}<span>${s.verified ? `Checked ${esc(new Date(s.verified_on + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))} against` : 'Not yet checked against'} <a href="${esc(s.verify_url)}" rel="noreferrer noopener" target="_blank">the official page</a></span></p>
     <details class="more">
       <summary>Full photo rule${ICON_DOWN}</summary>
       <dl>
@@ -94,7 +96,7 @@ function rebuild() {
 
 // ---------- choosing a photo ----------
 async function loadFile(file) {
-  $('fileErr').hidden = true;
+  $('fileErr').hidden = true; window.KlMotion?.check('#savedCheck', false);
   const bad = fileProblem(file);
   if (bad) return showErr(bad.msg);
   const heic = isHeic(file);
@@ -108,7 +110,7 @@ async function loadFile(file) {
   const big = imageProblem({ w: bmp.width, h: bmp.height });
   if (big) { if (bmp.close) bmp.close(); return showErr(big.msg); }
   if (state.orig && state.orig.close) state.orig.close();
-  state.orig = bmp; state.origDim = { w: bmp.width, h: bmp.height };
+  state.orig = bmp; state.origDim = { w: bmp.width, h: bmp.height }; drawThumb(bmp);
   state.m = null; state.angle = 0; state.autoAngle = 0;
   buildWork();
   $('saveMsg').textContent = '';
@@ -205,12 +207,12 @@ function resizeBy(f) {
 // or an old browser, the hand-fitted box stays and the checks say so. Never blocks saving.
 async function findFace() {
   const msg = $('detectMsg'), token = state.orig;
-  $('finding').hidden = false;
+  $('finding').hidden = false; const pw = document.querySelector('.preview-wrap'); pw.classList.add('kl-m-skel', 'kl-m-organic'); pw.setAttribute('aria-busy', 'true');
   msg.textContent = 'Looking for your face… The first time, the phone downloads the face finder (about 15 MB); after that it works offline.';
   const { w, h } = state.origDim;
   const res = await analyse(state.orig, w, h);
   if (state.orig !== token) return; // a newer photo was chosen meanwhile
-  $('finding').hidden = true;
+  $('finding').hidden = true; pw.classList.remove('kl-m-skel', 'kl-m-organic'); if (window.KlMotion) window.KlMotion.reveal(pw); else pw.removeAttribute('aria-busy');
   const m = measure(res, w, h);
   state.m = m;
   if (!m) msg.textContent = 'The face finder cannot run on this browser. Fit the box by hand.';
@@ -246,10 +248,10 @@ function renderPhoto(cr, w, h) {
 function outMode() { const v = $('outMode').value; return v === 'digital' ? 'digital' : Number(v); }
 
 // Size rules (core.validate) + photo rules (quality.photoChecks), worst first, each with a plain fix.
+const metricsNow = (m = state.m) => !m ? { faces: null } : { faces: m.faces, face: state.workFace, blend: m.blend, light: m.light, clip: m.clip, bg: m.bg, sharp: m.sharp,
+  bgReplaced: canEdit() && $('bgOn').checked, levelled: state.workDeg };
 function allReasons(cr, out, fileBytes) {
-  const m = state.m;
-  const metrics = !m ? { faces: null } : { faces: m.faces, face: state.workFace, blend: m.blend, light: m.light, clip: m.clip, bg: m.bg, sharp: m.sharp,
-    bgReplaced: canEdit() && $('bgOn').checked, levelled: state.workDeg };
+  const metrics = metricsNow();
   const order = { fail: 0, warn: 1, pass: 2, info: 3 };
   return [...validate(state.spec, { image: state.img, crop: cr, out, fileBytes }).reasons, ...photoChecks(state.spec, metrics)]
     .sort((a, b) => order[a.level] - order[b.level]);
@@ -264,21 +266,20 @@ function refresh() {
   const pc = $('preview');
   pc.width = pw; pc.height = ph;
   pc.getContext('2d').drawImage(prev, 0, 0);
-  drawChecks(allReasons(cr, outputSize(state.spec, outMode())));
+  drawChecks(allReasons(cr, outputSize(state.spec, outMode()))); drawCountries(state, metricsNow(), id => { pickSpec($('spec').value = id); $('s4').scrollIntoView({ block: 'start' }); });
   const L = sheetLayout(state.spec.print_mm, $('sheet').value);
   $('sheetInfo').textContent = `${L.count} photos fit on ${SHEETS[$('sheet').value].label} (${L.cols} x ${L.rows}, ${L.orient}).`;
 }
 let raf = 0;
 function scheduleRefresh() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; refresh(); }); }
 
-
 // ---------- saving ----------
-
 // One save at a time: a double tap gives one file, and the unlock check finishes before the mark is decided.
-// Every save ends with a line under the buttons: which file was saved, or a plain reason it was not (a phone out of memory
-// returns no JPG), never a silent tap or an uncaught error.
+// Every save ends with a line under the buttons: the file saved, or a plain reason (a phone out of memory makes no JPG).
 let saving = false;
 function saveNote(text, bad = false) { const m = $('saveMsg'); m.className = bad ? 'err' : 'hint'; m.textContent = text; }
+function savedFx(fn) { // motion kit rows 3 + 17: Saved on the button for 2 s and a toast
+  const b = $(fn === saveSheet ? 'saveSheet' : 'savePhoto').querySelector('.kl-m-swap'), M = window.KlMotion; if (!M || !b) return; const was = b.textContent; M.swap(b, 'Saved'); M.toast('Saved to your phone'); M.check('#savedCheck'); setTimeout(() => M.swap(b, was), 2000); }
 async function once(fn) {
   if (saving) return;
   saving = true;
@@ -287,7 +288,7 @@ async function once(fn) {
   try {
     await waitPay();
     const name = await fn();
-    if (name) saveNote(`Saved ${name}. Find it in your Downloads or Files.${isPaid() ? '' : ' It carries the preview mark until you unlock.'}`);
+    if (name) { saveNote(`Saved ${name}. Find it in your Downloads or Files.${isPaid() ? '' : ' It carries the preview mark until you unlock.'}`); savedFx(fn); }
   } catch {
     saveNote('The file could not be made on this phone just now. Close other apps or tabs and tap Save again.', true);
   } finally { saving = false; $('savePhoto').disabled = $('saveSheet').disabled = false; }
@@ -333,6 +334,8 @@ async function saveSheet() {
 $('spec').addEventListener('change', e => pickSpec(e.target.value));
 $('file').addEventListener('change', e => loadFile(e.target.files[0]));
 $('camera').addEventListener('change', e => loadFile(e.target.files[0]));
+$('liveOpen').addEventListener('click', () => openLive(f => loadFile(f), state.spec));
+wireLive();
 const ed = $('editor');
 ed.addEventListener('pointerdown', onDown);
 ed.addEventListener('pointermove', onMove);

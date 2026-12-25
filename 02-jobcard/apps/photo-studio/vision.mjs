@@ -56,3 +56,21 @@ export async function analyse(src, w, h) {
   } catch { mask = null; }
   return { faces, mask, small, ms: { face: Math.round(t1 - t0), seg: Math.round(performance.now() - t1) } };
 }
+
+// The live camera guide (camera.mjs) uses its own finder in VIDEO mode: faster per frame, and it keeps the photo finder
+// above free for the photo itself. Same files, same CSP; null if it can't start (then the guide offers the plain camera).
+let videoLoading = null;
+export function loadVideoFinder() {
+  if (!videoLoading) {
+    videoLoading = (async () => {
+      const mp = await import('./vendor/mediapipe/vision_bundle.mjs');
+      const files = { wasmLoaderPath: `${BASE}wasm/vision_wasm_internal.js`, wasmBinaryPath: `${BASE}wasm/vision_wasm_internal.wasm` };
+      return mp.FaceLandmarker.createFromOptions(files, {
+        baseOptions: { modelAssetPath: `${BASE}face_landmarker.task`, delegate: 'CPU' },
+        runningMode: 'VIDEO', numFaces: 2, outputFaceBlendshapes: true,
+      });
+    })();
+    videoLoading.catch(() => { videoLoading = null; });
+  }
+  return videoLoading;
+}

@@ -5,7 +5,8 @@
   function report(kind, msg, file, line, col) {
     if (sent++ >= 3) return;
     try {
-      fetch('/api/chat', { method: 'POST', keepalive: true, headers: { 'Content-Type': 'application/json' },
+      var ctl = typeof AbortController === 'function' ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 5000);   // a report never hangs
+      fetch('/api/chat', { method: 'POST', keepalive: true, signal: ctl ? ctl.signal : undefined, headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ type: 'client_error', app: 'photo', kind: kind, msg: String(msg || '').slice(0, 300),
           file: String(file || '').split('?')[0].split('#')[0].split('/').pop(), line: line | 0, col: col | 0 }) }).catch(function () {});
     } catch (e) { /* reporting must never break the app */ }

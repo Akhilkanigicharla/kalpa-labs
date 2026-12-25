@@ -21,7 +21,7 @@ NEED = {  # header -> rule it must meet (OWASP Secure Headers Project)
     "content-security-policy": lambda v: "default-src" in v and "'unsafe-eval'" not in v and "frame-ancestors" in v,
     "x-content-type-options": lambda v: v.strip().lower() == "nosniff",
     "referrer-policy": lambda v: v.strip().lower() in ("no-referrer", "strict-origin-when-cross-origin", "same-origin", "strict-origin"),
-    "permissions-policy": lambda v: "camera=()" in v,
+    "permissions-policy": lambda v: "camera=()" in v or "camera=(self)" in v,  # (self): a page that uses its own camera
     "cross-origin-opener-policy": lambda v: "same-origin" in v,
 }
 LEAKY = ["/.git/config", "/.env", "/package.json", "/package-lock.json", "/netlify.toml", "/tests/", "/test_headers.py",

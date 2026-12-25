@@ -12,8 +12,9 @@ const { specs } = JSON.parse(fs.readFileSync(path.join(dir, '../specs.json'), 'u
 const byId = Object.fromEntries(specs.map(s => [s.id, s]));
 const close = (a, b, eps = 1e-6) => assert.ok(Math.abs(a - b) <= eps, `${a} != ${b}`);
 
-test('specs.json: 9 entries, all checked against official pages (unverifiable countries are not listed), required fields', () => {
-  const ids = ['in-passport', 'in-visa', 'us-passport-visa', 'uk-passport', 'schengen-visa', 'ca-passport', 'ca-visa', 'au-passport', 'jp-visa'];
+test('specs.json: 14 entries, all checked against official pages (unverifiable countries are not listed), required fields', () => {
+  const ids = ['in-passport', 'in-visa', 'us-passport-visa', 'uk-passport', 'schengen-visa', 'ca-passport', 'ca-visa', 'au-passport', 'jp-visa',
+    'oci-card', 'us-dv-lottery', 'ie-passport', 'cn-visa', 'sg-passport'];
   assert.deepEqual(specs.map(s => s.id).sort(), [...ids].sort());
   for (const s of specs) {
     assert.equal(s.verified, true, `${s.id}: only verified rules are listed (23 Dec 2026)`);
@@ -228,12 +229,12 @@ test('Schengen (checked 22 Dec 2026): 35 x 45 mm, face 32-36 mm, light grey fill
   close(c.head.h / c.pxPerMm, 34); // middle of 32-36 mm
 });
 
-test('not offered: Germany (certified photo only), UAE and Saudi Arabia (no official size), each with a reason and a page', () => {
+test('not offered: Germany (certified photo only), UAE and Saudi Arabia (no official size), NZ, Philippines, Malaysia, each with a reason and a page', () => {
   const { not_offered: no } = JSON.parse(fs.readFileSync(path.join(dir, '../specs.json'), 'utf8'));
-  assert.deepEqual(no.map(n => n.country), ['Germany', 'United Arab Emirates', 'Saudi Arabia']);
+  assert.deepEqual(no.map(n => n.country), ['Germany', 'United Arab Emirates', 'Saudi Arabia', 'New Zealand', 'Philippines', 'Malaysia']);
   for (const n of no) { assert.match(n.source, /^https:\/\//); assert.ok(n.why.length > 30); assert.match(n.checked_on, /^2026-12-2\d$/); }
   assert.match(no[0].why, /certified/);
-  assert.ok(!specs.some(s => /Germany|Emirates|Saudi/.test(s.country)), 'none of them can be picked');
+  assert.ok(!specs.some(s => /Germany|Emirates|Saudi|New Zealand|Philippines|Malaysia/.test(s.country)), 'none of them can be picked');
 });
 
 test('edit rules from official pages: passports that forbid editing get crop only; glasses and smile rules match the pages', () => {
@@ -283,3 +284,4 @@ test('imageProblem: a 0 x 0 decode or a picture over 100 megapixels is refused w
   assert.equal(imageProblem({ w: 12000, h: 9000 }).code, 'pixels');
   assert.equal(imageProblem({ w: 4000, h: 3000 }), null);
 });
+

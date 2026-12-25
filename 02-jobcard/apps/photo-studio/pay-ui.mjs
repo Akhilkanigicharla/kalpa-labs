@@ -31,7 +31,7 @@ function showPay() {
   try { seen = store && store.getItem('kalpa-unlock-seen:photo'); } catch { seen = null; }
   if (u.paid && seen !== u.pid) {
     $('doneWhat').textContent = `Clean photos and print sheets are unlocked on this phone until ${fmt(u.until)}.`;
-    $('payDone').hidden = false;
+    $('payDone').hidden = false; window.KlMotion?.confetti($('payDone')); // motion kit 4: payment done, once
     try { store.setItem('kalpa-unlock-seen:photo', u.pid); } catch { /* private mode */ }
     $('payDone').focus();
   } else if (!u.paid) $('payDone').hidden = true;
@@ -44,7 +44,8 @@ export async function restore() {
   $('restoreMsg').textContent = 'Checking your payment…';
   const r = await restoreUnlock(store, $('restoreId').value);
   btn.disabled = false;
-  if (!r.ok) { $('restoreMsg').className = 'err'; $('restoreMsg').textContent = r.message; return; }
+  if (!r.ok) { $('restoreMsg').className = 'err'; $('restoreMsg').textContent = r.message; window.KlMotion?.shake('#restoreId'); $('restoreId').focus(); return; } // motion kit 10
+  $('restoreId').removeAttribute('aria-invalid');
   $('restoreMsg').textContent = '';
   $('restoreId').value = '';
   await refreshPay();

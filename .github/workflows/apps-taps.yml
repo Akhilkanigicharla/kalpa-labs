@@ -61,6 +61,10 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
       - run: python 02-jobcard/apps/photo-studio/test/finder_bench.py
+      - name: Live camera guide with a fake camera (25 Dec 2026)
+        # Chrome's fake camera plays a public-domain NASA portrait; the guide must give the right tip, stop the camera on Close,
+        # and hand the frame to the editor where the face finder places the box.
+        run: pip install scikit-image==0.25.2 && python 02-jobcard/apps/photo-studio/test/live_guide.py
 
   pay-page:
     # The app checkout page (00-hq/site/netlify/functions/_apps/pay-core.mjs) at 390 px, light + dark: on sale (Photo Studio,

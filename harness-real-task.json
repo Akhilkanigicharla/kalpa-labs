@@ -1,14 +1,11 @@
 {
  "id": "harness-real-task",
- "title": "See the DeepSeek harness finish a real task",
+ "title": "See one task written by DeepSeek Harness go in",
  "next": [
-  "merge pull request 322 when its Kalpa quality is green: until then every branch the builder makes fails the design check",
-  "run autoship.yml with second_only=yes and watch T-spend-jump-again go in",
-  "queue a fix: spend_jump.py must divide a pair's spend by the number of earlier days, not by its rows"
+  "Its spend explainer is right (all my hidden checks pass) and sits on branch autoship/T-spend-jump-again with a check run. Merge PR 333 when green; the next builder run then takes the branch to the review and the merge. If the branch is gone, the builder writes it again."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T03:08:50+00:00",
- "pr": 322,
+ "touched": "2026-12-25T06:45:51+00:00",
  "at": "2026-12-24T16:52:20+00:00"
 }

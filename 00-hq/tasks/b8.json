@@ -425,7 +425,7 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-25T03:37:39Z",
+  "updated": "2026-12-25T05:22:16Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
@@ -447,6 +447,13 @@
    "00-hq/MONEY-LOOP.md"
   ],
   "created": "2026-12-25T00:00:00Z",
-  "from": "ceo-autopilot"
+  "from": "ceo-autopilot",
+  "updated": "2026-12-25T05:25:47Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Here are the 5 reasons a visitor sees the Map Story and Chart Story offer but does not convert.\n\n1. **The Payment Wall**\n   - **Current:** \"₹299\" / \"₹499\"\n   - **Change:** \"Opens soon — join the early list\"\n   - **Why:** COMPANY FACTS states \"Nothing is on sale today\" and \"payment keys... are not live.\"\n\n2. **The Proof Gap**\n   - **Current:** \"Map Story and Chart Story\"\n   - **Change:** \"Map & Chart Stories (See 3 demos)\"\n   - **Why:** README says Map Story has \"3 demos\" but they are not currently listed.\n\n3. **The Identity Gap**\n   - **Current:** \"Map Story\"\n   - **Change:** \"Claude-powered Map Stories\"\n   - **Why:** README defines these as a \"skill\" made \"inside the Claude app.\"\n\n4. **The Trust Gap**\n   - **Current:** [Any claim of popularity or user success]\n   - **Change:** [Remove]\n   - **Why:** README says \"First signal = free sign-ups and real use.\" Any claim of popularity is **UNVERIFIED**.\n\n5. **The Availability Gap**\n   - **Current:** [Any claim of \"Available Now\"]\n   - **Change:** [Remove]\n   - **Why:** README says \"not listed; price/channel wait on Akhil.\" Any claim of availability is **UNVERIFIED**.\n\nThe gates are still closed.",
+   "gemma-4-26b-a4b-it"
+  ]
  }
 ]

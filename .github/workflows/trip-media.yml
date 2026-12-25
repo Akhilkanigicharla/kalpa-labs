@@ -6,11 +6,13 @@ jobs:
   go:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    strategy: { fail-fast: false, matrix: { part: [run, sfx, voice] } }
     steps:
       - uses: actions/checkout@v4
-      - run: bash 08-microapps/map-story/tools/trip/media/run.sh
+      - run: bash 08-microapps/map-story/tools/trip/media/${{ matrix.part }}.sh
       - name: keep the results on this branch
         if: always()
         run: |
           git config user.name kalpa-bot; git config user.email bot@users.noreply.github.com
-          git add 08-microapps/map-story/tools/trip/media/out; git commit -qm "trip media results" || exit 0; git pull -q --rebase; git push -q
+          git add 08-microapps/map-story/tools/trip/media/out; git commit -qm "trip media results ${{ matrix.part }}" || exit 0
+          for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep 5; done

@@ -759,6 +759,29 @@
     "flat-type-hierarchy"
    ],
    "id": "T-ledger-lp-type"
+  },
+  {
+   "id": "T-A628-voice-health-1225",
+   "item": "A628-voice-health",
+   "world": "b1",
+   "priority": "P2",
+   "source": "ROADMAP A628-voice-health, planned by gemini-3.8-flash",
+   "title": "Voice agent health check endpoint with database probe",
+   "why": "Ensures uptime monitors and telephony gateways do not route callers to an agent instance with an unreachable or slow database, avoiding broken customer voice interactions.",
+   "change": "In 01-botbhai/botbhai/voice/agent.py, implement or update the /health check logic (e.g., check_health(db_ping_fn=..., timeout_sec=3.0) or HTTP handler) that executes a db ping function with a 3.0 second timeout. Return status 200 with {'status': 'ok'} if the db ping succeeds within 3 seconds; return status 503 with {'status': 'unhealthy', 'error': ...} if the probe raises an exception, fails, or exceeds 3.0 seconds. Write test_agent.py with mock database probes covering healthy (200), probe failure/exception (503), and probe timing out over 3 seconds (503).",
+   "files": [
+    "01-botbhai/botbhai/voice/agent.py"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/voice/test_agent.py"
+   ],
+   "read": [
+    "01-botbhai/botbhai/voice/agent.py",
+    "01-botbhai/botbhai/voice/test_turns.py"
+   ],
+   "check": [
+    "python3 01-botbhai/botbhai/voice/test_agent.py"
+   ]
   }
  ],
  "skipped": [

@@ -371,7 +371,7 @@
    "product": "b4",
    "priority": "P0",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "these checks failed: tab-lifeboat; gates: rules success, checks failure, review skipped, merge skipped (run 51770145704)",
    "title": "Tab Lifeboat: grey shapes where saved tabs will appear, instead of the word Loading",
    "why": "The popup and the saved page open with the word \"Loading…\" in an empty box, which looks unfinished.",
    "evidence": "open work list",
@@ -390,7 +390,10 @@
     "python3 04-extensions/src/tests/test_loading_shapes.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "gemini-3.8-flash",
+   "last_try": "2026-12-25T10:27:42Z",
+   "parked": ""
   },
   {
    "id": "T-tlb-tap-44",
@@ -903,6 +906,34 @@
     "python3 06-finops/tests/test_lp_type.py"
    ],
    "created": "2026-12-25T09:33:17Z",
+   "tries": 0
+  },
+  {
+   "id": "T-A628-voice-health-1225",
+   "kind": "task",
+   "product": "b1",
+   "priority": "P2",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Voice agent health check endpoint with database probe",
+   "why": "Ensures uptime monitors and telephony gateways do not route callers to an agent instance with an unreachable or slow database, avoiding broken customer voice interactions.",
+   "evidence": "ROADMAP A628-voice-health, planned by gemini-3.8-flash",
+   "files": [
+    "01-botbhai/botbhai/voice/agent.py",
+    "01-botbhai/botbhai/voice/test_agent.py"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/voice/test_agent.py"
+   ],
+   "read": [
+    "01-botbhai/botbhai/voice/agent.py",
+    "01-botbhai/botbhai/voice/test_turns.py"
+   ],
+   "change": "In 01-botbhai/botbhai/voice/agent.py, implement or update the /health check logic (e.g., check_health(db_ping_fn=..., timeout_sec=3.0) or HTTP handler) that executes a db ping function with a 3.0 second timeout. Return status 200 with {'status': 'ok'} if the db ping succeeds within 3 seconds; return status 503 with {'status': 'unhealthy', 'error': ...} if the probe raises an exception, fails, or exceeds 3.0 seconds. Write test_agent.py with mock database probes covering healthy (200), probe failure/exception (503), and probe timing out over 3 seconds (503).",
+   "check": [
+    "python3 01-botbhai/botbhai/voice/test_agent.py"
+   ],
+   "created": "2026-12-25T10:26:17Z",
    "tries": 0
   }
  ]

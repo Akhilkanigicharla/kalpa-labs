@@ -14,7 +14,7 @@
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.5 var(--f-body);-webkit-font-smoothing:antialiased}
-h1,h2{font-family:var(--f-display);font-weight:400;margin:0}
+h1,h2{font-family:var(--f-display);font-weight:600;margin:0}
 h1{font-size:30px;line-height:1.15}
 h2{font-size:20px;line-height:1.25;display:flex;align-items:center;gap:12px;margin-bottom:12px}
 h3{font:600 13px/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin:20px 0 8px}
@@ -160,3 +160,5 @@ select:focus-visible,input:focus-visible,.btn:focus-visible,a:focus-visible,summ
 p,li,dd{text-wrap:pretty}
 /* toasts in the white look (no black boxes, 23 Dec 2026 rule) */
 .kl-m-toast{background:#FFFFFF;color:var(--fg);border:1px solid var(--rule);box-shadow:0 8px 24px -12px rgba(0,0,0,.25)}.kl-m-toast button{color:var(--fg)}
+.h-tick{display:flex;align-items:center;gap:8px}.h-tick .kl-m-check{margin-left:auto}
+.preview-wrap.kl-m-skel canvas{opacity:.35}

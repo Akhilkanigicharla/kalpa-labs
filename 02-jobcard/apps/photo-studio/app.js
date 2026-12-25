@@ -96,7 +96,7 @@ function rebuild() {
 
 // ---------- choosing a photo ----------
 async function loadFile(file) {
-  $('fileErr').hidden = true;
+  $('fileErr').hidden = true; window.KlMotion?.check('#savedCheck', false);
   const bad = fileProblem(file);
   if (bad) return showErr(bad.msg);
   const heic = isHeic(file);
@@ -207,12 +207,12 @@ function resizeBy(f) {
 // or an old browser, the hand-fitted box stays and the checks say so. Never blocks saving.
 async function findFace() {
   const msg = $('detectMsg'), token = state.orig;
-  $('finding').hidden = false;
+  $('finding').hidden = false; const pw = document.querySelector('.preview-wrap'); pw.classList.add('kl-m-skel', 'kl-m-organic'); pw.setAttribute('aria-busy', 'true');
   msg.textContent = 'Looking for your face… The first time, the phone downloads the face finder (about 15 MB); after that it works offline.';
   const { w, h } = state.origDim;
   const res = await analyse(state.orig, w, h);
   if (state.orig !== token) return; // a newer photo was chosen meanwhile
-  $('finding').hidden = true;
+  $('finding').hidden = true; pw.classList.remove('kl-m-skel', 'kl-m-organic'); if (window.KlMotion) window.KlMotion.reveal(pw); else pw.removeAttribute('aria-busy');
   const m = measure(res, w, h);
   state.m = m;
   if (!m) msg.textContent = 'The face finder cannot run on this browser. Fit the box by hand.';
@@ -280,7 +280,7 @@ function scheduleRefresh() { if (!raf) raf = requestAnimationFrame(() => { raf =
 let saving = false;
 function saveNote(text, bad = false) { const m = $('saveMsg'); m.className = bad ? 'err' : 'hint'; m.textContent = text; }
 function savedFx(fn) { // motion kit rows 3 + 17: Saved on the button for 2 s and a toast
-  const b = $(fn === saveSheet ? 'saveSheet' : 'savePhoto').querySelector('.kl-m-swap'), M = window.KlMotion; if (!M || !b) return; const was = b.textContent; M.swap(b, 'Saved'); M.toast('Saved to your phone'); setTimeout(() => M.swap(b, was), 2000); }
+  const b = $(fn === saveSheet ? 'saveSheet' : 'savePhoto').querySelector('.kl-m-swap'), M = window.KlMotion; if (!M || !b) return; const was = b.textContent; M.swap(b, 'Saved'); M.toast('Saved to your phone'); M.check('#savedCheck'); setTimeout(() => M.swap(b, was), 2000); }
 async function once(fn) {
   if (saving) return;
   saving = true;

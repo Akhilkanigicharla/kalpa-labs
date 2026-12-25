@@ -17,6 +17,19 @@ Impeccable 63 (`00-hq/design/kui/slopcheck.py`), UX patterns 20 (`00-hq/design/U
 | Micro-interactions 20 | row 1 only | rows 1, 8 | Accordion ("Full photo rule", "Countries we don't make photos for yet"); toast |
 | Forms 15 | restore box: button said "Restore" | 15 of 15 (or n/a) | Row 9: the button says what you get, "Restore my 30 days" |
 
+## The shared score sheet's 16 misses (25 Dec 2026)
+
+| Rule (sheet no.) | Now |
+|---|---|
+| 48, 60, 61 one-word last lines, font, sizes | fixed (Impeccable 100) |
+| 65, 112, 115 skeleton and organic shimmer | the finished-photo preview shimmers while the face finder works, then fades in |
+| 104 confetti | once, when a payment completes and the unlock first shows |
+| 107 success check | a tick beside "Check and save" after each save |
+| 110 error shake | a wrong payment ID shakes the box, keeps the text and says what an ID looks like |
+| 117 toast | "Saved to your phone" |
+| 66 command palette | not used: the list says not for phone-first screens |
+| 106 icon swap, 128 toast stack, 132 undo, 133 slide to confirm, 137 progress | not used: no toggle, nothing is deleted, payment happens on the shared pay page, no long task with a known size |
+
 ## Row by row where a person judged it
 
 UX patterns: 1 optimistic (preview redraws at once) pass; 2 skeleton (the "Finding your face" line with a pulse while the

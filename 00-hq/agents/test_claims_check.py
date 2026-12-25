@@ -50,5 +50,21 @@ class Sheets(unittest.TestCase):
         self.assertEqual(product_facts.sheet({"title": "GATE CS notes"}, ROOT), "")
 
 
+class RealOldDrafts(unittest.TestCase):
+    def test_the_three_bad_tab_lifeboat_drafts_of_december_fail(self):
+        """Proof on the real files the coordinator named (25 Dec 2026): each must fail, and for the reasons we know."""
+        import subprocess
+        root = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+        files = [os.path.join(root, "00-hq/knowledge", f) for f in ("R-b4-outreach-20261220.md", "R-b4-faq-20261219.md", "R-b4-seo-20261223.md")]
+        if not all(os.path.exists(f) for f in files):
+            self.skipTest("old drafts not in this checkout")
+        r = subprocess.run([sys.executable, os.path.join(root, "00-hq/agents/claims_check.py"),
+                            os.path.join(root, "00-hq/marketing/launch/tab-lifeboat-facts.md"), *files], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertEqual(r.stdout.count("FAIL"), 3, r.stdout)
+        for must in ("UNVERIFIED", "NEEDS AKHIL", "opens soon", "$1.99", "coming soon"):
+            self.assertIn(must.lower(), r.stdout.lower(), must)
+
+
 if __name__ == "__main__":
     unittest.main()

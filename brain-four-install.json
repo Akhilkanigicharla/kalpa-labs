@@ -1,0 +1,14 @@
+{
+ "id": "brain-four-install",
+ "title": "Merge and install PRs 348, 337, 351, 349 on the brain's server (Akhil's yes 25 Dec 13:43 IST)",
+ "next": [
+  "CONDITION: only after the coordinator has run the second reader's tests on 351 at 940b3928 and 349 at 7e741d5 and they pass",
+  "then, in this order, merge 348, 337, 351, 349, each only with all GitHub checks green on the latest main (rebase onto main where they touch the same files: brain.py, config.json, install.sh, brain.yml)",
+  "then one brain.yml install with host 129.159.237.246 (rollback: branch brain-rollback-2026-12-25)",
+  "then check on the server: the job check runs, /record answers, one read-and-ready card works"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T08:13:43+00:00",
+ "at": "2026-12-25T08:13:43+00:00"
+}

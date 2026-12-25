@@ -9,9 +9,11 @@ tok = os.environ.get("NETLIFY_AUTH_TOKEN", "")
 if not tok:
     sys.exit(print("no Netlify token in this run") or 0)
 now = int(time.time() * 1000)
+print("token kind:", tok[:3] if tok[:3] in ("nfp", "nfu", "nfo", "nfc") else "older style (no nf prefix)")  # a public prefix only
 F = [{"field": "UserAgentCategory", "op": "=", "value": "browser"}, {"field": "ContentType", "op": "=", "value": "text/html"}]
 TRIES = {"as now": (86_400_000, 100, F, {}), "23 h window": (82_800_000, 100, F, {}), "10 per page": (82_800_000, 10, F, {}),
          "no filters": (82_800_000, 10, None, {}), "no User-Agent": (82_800_000, 10, F, {"User-Agent": ""}),
+         "as the Netlify MCP": (82_800_000, 10, F, {"User-Agent": "netlify-mcp"}),
          "site check": None}
 for name, t in TRIES.items():
     if t is None:

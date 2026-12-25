@@ -5,11 +5,12 @@ profit rule (exit A: +0.5R -> entry + costs, then steps) and with v2.2 (exit B):
   now:    the setup's own exit (time, channel, trend, day-end, bailout) closes the trade at market, in profit or loss.
   v2.5:   the own exit closes only if the trade is at entry + $0.10/oz or better; a trade in loss is left to its stop and
           closed the first minute it is back at entry + $0.10/oz (the EA retries the exit every second).
-Stop fills: at the stop, or at the bar's open if price jumped past it, then worse by $0.10/oz, or by $1.00/oz on the
+Stop fills: at the stop, or at the bar's open if price jumped past it, then worse by $0.05/oz, or by $1.00/oz on the
 first minute after a market pause over 30 minutes (weekends, holidays) and in the two minutes after 8:30 AM and
 2:00 PM New York time on every weekday (US data and Fed times; on most days nothing is released, so this is harsh).
 Double costs: another $0.20/oz on every trade. The bar where the own exit fires is checked for a stop first, which
-fixes the leftover cases where the replay let a trade with its stop at entry + costs end below entry.
+fixes the leftover cases where the replay let a trade with its stop at entry + costs end below entry. The first lock is
+at least entry + spread x2 + $0.10, as the EA does (A570, CProfitLock), not only entry + 0.05R.
 The research list has no Friday cut, news de-risk or daily stop, so those are not in either column; the report counts
 how many losing trades v2.5 would hold over a weekend and through 8:30 AM / 2:00 PM, and what the gap cost them.
 Usage (from 07-trading): python3 research/no_loss_close.py /tmp/oanda_m1.parquet. Research only. Demo only."""
@@ -28,7 +29,7 @@ sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE / "validation"))
 import exit_brain as EB  # noqa: E402
 import exits_v23 as X  # noqa: E402
 
-BUF, SLIP, SLIP_BAD = 0.10, 0.10, 1.00
+BUF, SLIP, SLIP_BAD = 0.10, 0.05, 1.00
 
 
 @njit(cache=True)
@@ -37,7 +38,7 @@ def manage2(o, h, l, slip, a, x, s, entry, stop, r_orig, v, spread, nlc, buf):
     4 held then stopped, 5 data ended while held), R lost past the stop."""
     n = len(o); risk = abs(entry - stop)
     d = o[a] - (entry - spread if s > 0 else entry)
-    cur = stop; peak = 0.0; best = entry; held = False
+    cur = stop; peak = 0.0; best = entry; held = False; lmin = (2.0 * spread + 0.10) / risk   # A570 EA floor
     for i in range(a, n):
         adv = (l[i] if s > 0 else h[i] + spread) - d
         fav = (h[i] if s > 0 else l[i] + spread) - d
@@ -74,7 +75,7 @@ def manage2(o, h, l, slip, a, x, s, entry, stop, r_orig, v, spread, nlc, buf):
         for k in range(3):
             at = v[2 * k]; to = v[2 * k + 1]
             if at == at and peak >= at:
-                want = max(want, to)
+                want = max(want, max(to, lmin) if k == 0 else to)
         if v[6] == v[6] and peak >= v[6]:
             want = max(want, v[7] * peak)
         if want > -1e9:
@@ -104,7 +105,7 @@ def stats(t, r, e, lot_mult, beyond, kind, idx):
                 wins=int((r > 0).sum()), losers=int((r < 0).sum()), avg_loss_usd=round(float(usd[r < 0].mean()), 2),
                 worst_trade_usd=round(float(usd.min()), 2), bot_closed_in_loss=own_loss,
                 stop_losses=int(((kind == 1) | (kind == 2) | (kind == 4)).sum()),
-                past_stop_trades=int((beyond > 0.02).sum()), past_stop_usd=round(float((beyond * lotk).sum())),
+                past_stop_trades=int((beyond * t.risk_px.values >= 0.50).sum()), past_stop_usd=round(float((beyond * lotk).sum())),
                 worst_past_stop_usd=round(float((beyond * lotk).max()), 2),
                 held_then_closed_flat=int((kind == 3).sum()), held_then_stopped=int((kind == 4).sum()),
                 held_at_data_end=int((kind == 5).sum()),
@@ -142,7 +143,7 @@ def main(path):
             wk = (pd.DatetimeIndex(idx[e]).isocalendar().week.values != t.t_in.dt.isocalendar().week.values)
             st["held_over_weekend"] = int((held & wk).sum())
             st["held_over_weekend_past_stop_usd"] = round(float((bey * t.risk_px.values * t.lot.values * 100)[held & wk].sum()))
-            st["days_held_median"] = round(float(np.median((idx[e][held] - t.t_in[held]).total_seconds() / 86400)) if held.any() else 0.0, 2)
+            st["days_held_median"] = round(float(np.median((pd.DatetimeIndex(idx[e][held]) - pd.DatetimeIndex(t.t_in[held])).total_seconds() / 86400)) if held.any() else 0.0, 2)
             out[(ex, mode)] = (r, e, kind)
             print("ROW", ex, "|", mode, json.dumps(st), flush=True)
     # days where losses past the stop were largest (the account floor is $9,300 against about $9,748 now)

@@ -117,7 +117,8 @@ def main(path, vol_path=None):
                       t.t_out.values.astype("datetime64[ns]")[[j]], t.r.values[[j]], news, cot)
         cols = [c for c in G.columns if not c.startswith("ps_") and not c.startswith("vw_")]
         a1, b1 = g1[cols].values[0].astype(float), G[cols].values[j].astype(float)
-        bad += int(not np.allclose(np.nan_to_num(a1, nan=-9), np.nan_to_num(b1, nan=-9), atol=1e-6))
+        diff = [c for c, u, w in zip(cols, np.nan_to_num(a1, nan=-9), np.nan_to_num(b1, nan=-9)) if abs(u - w) > 1e-6]
+        bad += int(bool(diff)); print("LOOKAHEAD_DIFF", j, str(t.t_in.iat[j]), diff, flush=True) if diff else None
     print("LOOKAHEAD_CHECK trades", len(chk), "mismatches", bad, flush=True)
     closed = np.max(np.vstack([E[k] for k in EXITS]), axis=0); tin = t.t_in.values
     sel = [(closed < np.datetime64(f"{y}-01-01"), (tin >= np.datetime64(f"{y}-01-01")) & (tin < np.datetime64(f"{y + 1}-01-01")))

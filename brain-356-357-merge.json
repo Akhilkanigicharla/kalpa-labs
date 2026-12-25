@@ -1,0 +1,11 @@
+{
+ "id": "brain-356-357-merge",
+ "title": "Brain PRs 356 and 357: third-read fixes pushed, waiting for the last look and Sir's yes",
+ "next": [
+  "After the yes: merge 356, then 357; start the brain install by hand (brain.yml action install), then the timer install (n8n-oracle-deploy action update) before 05:35 IST"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2026-12-25T13:33:46+00:00",
+ "at": "2026-12-25T13:33:46+00:00"
+}

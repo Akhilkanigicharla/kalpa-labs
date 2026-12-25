@@ -5,7 +5,7 @@
   "Change 331 is merged and the publish (workflow 'Tab Lifeboat site', choice 'redirect', started from main on 25 Dec) is waiting in the job queue. When it has finished green, open the old address from outside and confirm every page forwards to kalpalabs.dpdns.org/tab-lifeboat/ and shows nothing else. If it failed, read its log and fix the cause; do not publish the full site there."
  ],
  "waits": "claude",
- "status": "open",
- "touched": "2026-12-25T07:49:22+00:00",
+ "status": "done",
+ "touched": "2026-12-25T11:44:24+00:00",
  "at": "2026-12-25T07:49:22+00:00"
 }

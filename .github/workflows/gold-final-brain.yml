@@ -36,4 +36,9 @@ jobs:
       - run: pip install -r requirements.txt
       - run: python3 research/oanda_download.py
       - name: One table on the EA's real costs, leftover loss closes, gaps, floor (A586/A588)
-        run: python3 research/final_checks.py /tmp/oanda_m1.parquet
+        run: python3 research/final_checks.py /tmp/oanda_m1.parquet | tee /tmp/final-checks.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gold-final-checks
+          path: /tmp/final-checks.txt
+          retention-days: 30

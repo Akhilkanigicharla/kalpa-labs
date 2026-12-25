@@ -432,5 +432,21 @@
    "**Assumptions**\n- The \"free\" claim refers to the QR generation software, not the physical shop stand (which is ₹399 per COMPANY FACTS).\n- The claim \"nothing stored\" is UNVERIFIED as no technical data architecture is provided in the repo.\n- The claim that static QR codes are free is UNVERIFIED.\n\n***\n\n**Draft 1**\nHi [name], your QR likely stopped working because it was \"dynamic.\" These rely on a service that can expire. Static QRs are permanent but cannot be edited once printed. I made a tool called Kalpa QR to solve this; it is free and nothing is stored. Kalpa Labs built it to keep things simple. Hope this helps!\n\n**Draft 2**\nSorry about that, [name]. This usually happens when a dynamic QR link expires. Static QRs do not expire, but you cannot change the link later. I made Kalpa QR to help with this; it is free and nothing is stored. It is a project by Kalpa Labs. You might find it useful for your next print!",
    "gemma-4-31b-it"
   ]
+ },
+ {
+  "id": "CEO-b8-20261225-2",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "Why no sale yet: Map Story and Chart Story (₹299 each, both ₹499; made video ₹499)",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "todo",
+  "read": [
+   "08-microapps/README.md",
+   "00-hq/MONEY-LOOP.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "from": "ceo-autopilot"
  }
 ]

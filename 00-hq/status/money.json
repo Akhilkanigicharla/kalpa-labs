@@ -1,5 +1,5 @@
 {
- "date": "2026-12-24",
+ "date": "2026-12-25",
  "money": {
   "today": {},
   "d7": {},
@@ -22,7 +22,7 @@
    "id": "apps",
    "world": "b2",
    "name": "Photo Studio app (₹99 / $4.99)",
-   "page": "open"
+   "page": "closed"
   },
   {
    "id": "pinveil",
@@ -33,7 +33,7 @@
   {
    "id": "tab-lifeboat",
    "world": "b4",
-   "name": "Tab Lifeboat Pro ($1.99/wk, $2.99/mo, $12)",
+   "name": "Tab Lifeboat Pro ($4/mo, $19/yr, $36 lifetime)",
    "page": "none"
   },
   {
@@ -47,12 +47,18 @@
    "world": "b1",
    "name": "BotBhai for local shops (₹999 / ₹4,999)",
    "page": "none"
+  },
+  {
+   "id": "map-story",
+   "world": "b8",
+   "name": "Map Story and Chart Story (₹299 each, both ₹499; made video ₹499)",
+   "page": "open"
   }
  ],
- "deals_posted_7d": 6,
+ "deals_posted_7d": 4,
  "assigned": [
-  "CEO-b2-20261224-1",
-  "CEO-b5-20261224-2"
+  "CEO-b5-20261225-1",
+  "CEO-b8-20261225-2"
  ],
  "model": null
 }

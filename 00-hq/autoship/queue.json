@@ -371,7 +371,7 @@
    "product": "b4",
    "priority": "P0",
    "status": "ready",
-   "why_status": "these checks failed: tab-lifeboat; gates: rules success, checks failure, review skipped, merge skipped (run 51770145704)",
+   "why_status": "tests failed: $ python3 04-extensions/src/tests/test_loading_shapes.py\nexit 1\nTraceback (most recent call last):\n  File \"/tmp/kl-build-_qx7ge85/04-extensions/src/tests/test_loading_shapes.py\", line 7, in <module>\n    from popup import index_html\nModuleNotFoundError: No module named 'popup'\n",
    "title": "Tab Lifeboat: grey shapes where saved tabs will appear, instead of the word Loading",
    "why": "The popup and the saved page open with the word \"Loading…\" in an empty box, which looks unfinished.",
    "evidence": "open work list",
@@ -391,9 +391,9 @@
    ],
    "created": "2026-12-25T03:14:23Z",
    "tries": 1,
-   "coder_model": "gemini-3.8-flash",
-   "last_try": "2026-12-25T10:27:42Z",
-   "parked": ""
+   "coder_model": "local/gpt-oss-20b",
+   "last_try": "2026-12-25T14:12:23Z",
+   "quota_day": "2026-12-25"
   },
   {
    "id": "T-tlb-tap-44",

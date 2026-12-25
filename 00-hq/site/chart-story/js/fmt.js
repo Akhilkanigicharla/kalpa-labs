@@ -78,7 +78,16 @@ export function ticks(max, target = 4) {
   return out;
 }
 
-// Read a number a person typed or pasted: "1,23,456", "12%", "$3.4M", "3.4 Cr", "(1,200)", "−5", "1.2e6".
+// Commas and dots as people type them: 1,234.5 and 1,23,456 (groups), 1.234,5 and 2,5 (a comma for the decimals, as in much of
+// Europe). Anything that fits neither, such as 1,2,3, gives '' so the cell is shown as "not a number" instead of a wrong one.
+function plainDigits(s) {
+  if (/^\d{1,3}(,\d{2,3})*,\d{3}(\.\d*)?$/.test(s) && !/^0,/.test(s)) return s.replace(/,/g, '');
+  if (/^\d{1,3}(\.\d{3})+,\d+$/.test(s) || /^\d{1,3}(\.\d{3}){2,}$/.test(s)) return s.replace(/\./g, '').replace(',', '.');
+  if (/^\d+,\d+$/.test(s)) return s.replace(',', '.');
+  return /^(\d+(\.\d*)?|\.\d+)$/.test(s) ? s : '';
+}
+
+// Read a number a person typed or pasted: "1,23,456", "Rs. 500", "12%", "$3.4M", "3.4 Cr", "(1,200)", "−5", "2,5", "1.2e6".
 // Returns null for empty / non-numbers. Never evaluates anything.
 const MULT = { k: 1e3, m: 1e6, mn: 1e6, b: 1e9, bn: 1e9, t: 1e12, l: 1e5, lakh: 1e5, lakhs: 1e5, cr: 1e7, crore: 1e7, crores: 1e7 };
 export function parseNumber(raw) {
@@ -88,11 +97,13 @@ export function parseNumber(raw) {
   if (!s || s === '-' || s === 'na' || s === 'n/a' || s === '..' || s === 'null') return null;
   let neg = false;
   if (/^\(.*\)$/.test(s)) { neg = true; s = s.slice(1, -1); }
-  s = s.replace(/^[^\d.+-]{0,3}/, '').replace(/[\s,_']/g, '').replace(/%$/, '');
-  const m = /^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)([a-z]{0,6})$/.exec(s);
-  if (!m) return null;
-  let v = Number(m[1]);
-  if (m[2]) { if (!(m[2] in MULT)) return null; v *= MULT[m[2]]; }
+  if (/^[+-]/.test(s)) { neg = neg !== (s[0] === '-'); s = s.slice(1); }
+  // the money word in front: a dot after letters ("Rs.") belongs to the word, not to the number
+  s = s.replace(/^\s*(?:[a-z]{1,3}\.\s*(?=\d)|[^\d.\s]{0,3}\s*(?=[\d.]))/, '').replace(/[\s_']/g, '').replace(/%$/, '');
+  const m = /^([\d.,]+)(e[+-]?\d+)?([a-z]{0,6})$/.exec(s), digits = m ? plainDigits(m[1]) : '';
+  if (!digits) return null;
+  let v = Number(digits + (m[2] || ''));
+  if (m[3]) { if (!(m[3] in MULT)) return null; v *= MULT[m[3]]; }
   if (!Number.isFinite(v)) return null;
   return neg ? -v : v;
 }

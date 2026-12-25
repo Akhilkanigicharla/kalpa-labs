@@ -110,10 +110,15 @@ exports.handler = async (event) => {
     catch (e) { return L.json(400, { error: e.message }, false); }
     const dueDays = input.due_days == null ? 7 : Number(input.due_days);
     if (!Number.isInteger(dueDays) || dueDays < 0 || dueDays > 90) return L.json(400, { error: "due in 0–90 days" }, false);
+    // The answer to the first tap got lost and Akhil taps again: the same bill made in the last 10 minutes is shown, not made twice.
+    const period = String(input.period || "").slice(0, 40) || null;
+    const since = new Date(Date.now() - 10 * 60000).toISOString();
+    const [twin] = await L.db(`invoices?client_id=eq.${client.id}&status=eq.due&total_paise=eq.${bill.total}&period=${period ? `eq.${L.enc(period)}` : "is.null"}&created_at=gte.${L.enc(since)}&select=*&limit=1`);
+    if (twin && input.again !== true) return L.json(200, { ok: true, already: true, invoice: view(twin) }, false);
     const cfg = client.config || {};
     const billTo = { name: cfg.business || client.name, address: cfg.address || "", phone: client.owner_whatsapp || "" };
     const inv = await L.db("rpc/create_invoice", { method: "POST", body: {
-      p_client: client.id, p_issued: istToday(), p_due: istToday(dueDays), p_period: String(input.period || "").slice(0, 40) || null,
+      p_client: client.id, p_issued: istToday(), p_due: istToday(dueDays), p_period: period,
       p_bill_to: billTo, p_lines: bill.rows.map((r) => ({ desc: r.desc, qty: r.qty, rate_paise: r.rate })), p_total: bill.total } });
     return L.json(200, { ok: true, invoice: view(Array.isArray(inv) ? inv[0] : inv) }, false);
   }

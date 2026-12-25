@@ -117,7 +117,7 @@ async function send(text, shown, turnstile, silent) {
   if (LIVE_CLIENT) {
     try {
       const r = await fetch("/.netlify/functions/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ client: LIVE_CLIENT, visitor, text, source: speak ? "voice" : "web", turnstile, lang: lang.slice(0, 2) }) });
-      const j = await r.json(); replies = j.replies || []; check = j.check && j.check.sitekey ? j.check : null;
+      const j = await r.json(); replies = j.replies || [{ text: r.status === 429 ? "That's a lot of messages 🙏 Please wait a minute and try again." : "Something went wrong. Please try again in a moment." }]; check = j.check && j.check.sitekey ? j.check : null;
     } catch (e) { replies = [{ text: "Connection problem. Please try again in a moment." }]; }
   } else {
     const out = B.createBot(niche).handle(state, text, { contact: "demo visitor", source: speak ? "voice" : "web", lang: lang.slice(0, 2) });

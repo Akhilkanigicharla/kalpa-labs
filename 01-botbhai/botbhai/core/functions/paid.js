@@ -81,7 +81,7 @@ exports.handler = async (event) => {
   let amount = null;
   if (input.amount != null && input.amount !== "") {
     const a = Number(input.amount);
-    if (!(a > 0 && a <= MAX_RUPEES) || Math.round(a * 100) !== a * 100) return L.json(400, { error: "amount", message: "Type the amount in rupees, e.g. 250." }, false);
+    if (!(a > 0 && a <= MAX_RUPEES) || Math.abs(a * 100 - Math.round(a * 100)) > 1e-6) return L.json(400, { error: "amount", message: "Type the amount in rupees, e.g. 250." }, false);
     amount = Math.round(a * 100);
   } else amount = priceFor(cfg, b.service);
   if (!amount && !b.paid_at) return L.json(400, { error: "amount", message: "No fixed price for this service. Type the amount paid." }, false);

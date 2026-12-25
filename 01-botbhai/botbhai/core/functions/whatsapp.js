@@ -121,9 +121,11 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
   // Before the engine and any model: reminder taps, "insaan se baat" / upset / STOP, then spelling (salonturn.js)
   const turn = form ? { text } : Turn.prepare(bot, state0, msg, text, { contact, detected });
   const lang0 = Turn.langFor(text, detected, state0);
+  // One person can't use up the free AI for every salon: after 60 messages in an hour the rules answer alone, in English.
+  const aiLeft = await L.rateHit(`ai:${client.id}:${contact}`, 3600, 60);
   let out = form ? Flow.replay(bot, BotBhai.newState, form.texts, { contact, profileName, source: "whatsapp", busy }, { lang: state0.lang, lead: state0.lead })
     : turn.final ? turn.final : turn.guard ? Turn.handOver(bot, state0, turn.guard, meta, cfg, lang0, Turn.WHY[turn.guard]) : bot.handle(state0, turn.text, meta);
-  if (!form && !turn.final && !turn.guard) out = Turn.afterEngine(bot, await AI.aiRescue(bot, out, meta, client, { ask: exports.ask }), meta, cfg, lang0); // A87
+  if (!form && !turn.final && !turn.guard) out = Turn.afterEngine(bot, aiLeft ? await AI.aiRescue(bot, out, meta, client, { ask: exports.ask }) : out, meta, cfg, lang0); // A87
   const final = !!(turn.final || turn.guard || out.final); // already in the customer's language: no rewording or translation
 
   // Calendar first: if someone grabbed the slot a millisecond ago, offer the rest instead of a false confirmation
@@ -137,7 +139,7 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
   const lang = detected !== "en" ? detected : (state0.lang || "en");
   out.state.lang = lang;
   const h = final ? { replies: out.replies, handoff: false } : humanize(out.replies, { setup: client.niche, business: cfg.business || client.name, persona: cfg.persona, firstContact: !sess, userText: text, contact, turn: out.state.turns, nowMs: Date.now() });
-  const replies = final ? h.replies : await mirrorLanguage(h.replies, lang, { apiKey: process.env.GROQ_API_KEY, router: { url: process.env.LLM_ROUTER_URL, key: process.env.LLM_ROUTER_KEY } }); // A120 fallback
+  const replies = final ? h.replies : await mirrorLanguage(h.replies, aiLeft ? lang : "en", { apiKey: process.env.GROQ_API_KEY, router: { url: process.env.LLM_ROUTER_URL, key: process.env.LLM_ROUTER_KEY } }); // A120 fallback
   replies.push(...(await Turn.record(client, contact, out, Turn.langFor(text, detected, out.state)))); // opt-in notice + consent, outcomes, freed slots
   if (h.handoff && !out.state.minor) { // complaint: a person takes over this chat for 2 hours
     out.state.humanUntil = new Date(Date.now() + ((cfg.handoff_hours || 2) * 3.6e6)).toISOString();
@@ -147,7 +149,7 @@ async function handleMessage(client, v, msg, ctx = {}) { // ctx.sent: something 
   ctx.sent = true;
   if (replies.length) await typing(phoneNumberId, msg.id);
   let budget = 4000; // stay well inside Meta's webhook timeout
-  for (const r of replies) { const d = Math.min(typingDelayMs(r.text), budget); budget -= d; await sleep(d); await L.sendReply(phoneNumberId, contact, Object.assign({ lang: Turn.langFor(text, detected, out.state) }, r)).catch((e) => console.error("send", e.message)); }
+  for (const r of replies) { const d = Math.min(typingDelayMs(r.text), budget); budget -= d; await sleep(d); await L.sendReply(phoneNumberId, contact, Object.assign({ lang: Turn.langFor(text, detected, out.state) }, r)).catch(async (e) => { console.error("send", e.message); await L.logError(client.id, "whatsapp send", e); await L.opsAlert("whatsapp send", e); }); }
   // A285: when a chat booking starts, also offer the one-screen form (chat question stays as the fallback)
   if (!form && cfg.flow_id && process.env.WA_APP_SECRET && state0.step === -1 && out.state.step === 0 && Flow.supports(bot.config))
     await L.graph(`${phoneNumberId}/messages`, { method: "POST", body: Flow.message(contact, { flowId: cfg.flow_id, token: Flow.makeToken(String(client.id), contact, process.env.WA_APP_SECRET, Date.now()), text: cfg.flow_text, cta: cfg.flow_cta }) }).catch((e) => console.error("flow send", e.message));

@@ -1930,23 +1930,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "R-b3-faq-20261223",
-  "updated": "2026-12-25T09:17:57Z",
-  "model": "gemini-3.8-flash",
-  "vmodel": "council: openai/gpt-oss-120b, glm-4.7-flash (1 of 2 PASS)",
+  "updated": "2026-12-25T09:44:12Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "legal-contracts",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
-   "complete": 4,
-   "rules": 4
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Add refund information: “Full refund available if requested within 7 days and the kit does not work as described” (L4).\n- Include a grievance officer name and contact details as required by check L2 (e.g., “Grievance Officer: [Name], email [grievance@kalpalabs.com]”).",
-  "draft_prev": "Scope: 00-hq/knowledge/R-b3-faq-20261223.md · 5 buyer FAQs for the exam kits with answers for prospective buyers and the public\n\nFindings (max 10, P0 first):\nNone. No issue found against checks L1-L30.\n\nFacts check:\n- \"Each kit costs ₹199\": match with COMPANY FACTS.\n- \"The full bundle of six kits costs ₹499\": match with COMPANY FACTS.\n- \"Institutional copies cost ₹99 each with a minimum order of 30 copies\": match with COMPANY FACTS.\n- \"Not yet. Payment systems are not live yet, so sales open soon. You can join the early list today\": match with COMPANY FACTS (\"opens soon and offer the early list\").\n- \"free exam study tracker today\": match with COMPANY FACTS (\"Free today: BotBhai 14-day pilot, exam study tracker...\").\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": 18
+  "output": "00-hq/knowledge/L-R-b3-faq-20261223.md"
  },
  {
   "id": "L-R-hq-youtube-20261224",

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T14:28:42Z",
+ "at": "2026-12-25T14:59:04Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -414,7 +414,7 @@
    "role": "design-brand",
    "dept": "design",
    "stars": 4.5,
-   "n": 17,
+   "n": 18,
    "rejected": 0
   },
   {
@@ -701,8 +701,8 @@
    "agent": "Help docs writer",
    "role": "cs-kb-writer",
    "dept": "customer",
-   "stars": 3.5,
-   "n": 4,
+   "stars": 3.0,
+   "n": 3,
    "rejected": 2
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T14:28:42Z",
+ "updated": "2026-12-25T14:59:04Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1428,11 +1428,11 @@
   "design-brand": {
    "name": "Brand designer",
    "dept": "design",
-   "tasks": 17,
-   "good": 17,
+   "tasks": 18,
+   "good": 18,
    "stars": 4.5,
-   "score": 4.26,
-   "rank_score": 0.8157,
+   "score": 4.29,
+   "rank_score": 0.8241,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1539,7 +1539,7 @@
    "tasks": 114,
    "good": 63,
    "stars": 3.5,
-   "score": 3.34,
+   "score": 3.35,
    "rank_score": 0.4611,
    "provisional": false,
    "action": "keep",
@@ -1860,11 +1860,11 @@
   "cs-kb-writer": {
    "name": "Help docs writer",
    "dept": "customer",
-   "tasks": 4,
-   "good": 2,
-   "stars": 3.5,
-   "score": 3.32,
-   "rank_score": 0.15,
+   "tasks": 3,
+   "good": 1,
+   "stars": 3.0,
+   "score": 3.24,
+   "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2129,7 +2129,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.599,
+ "company_mean": 0.6,
  "dept_mean": {
   "exec": 0.468,
   "product": 0.392,
@@ -2137,11 +2137,11 @@
   "eng": 0.437,
   "quality": 0.436,
   "security": 0.35,
-  "design": 0.896,
+  "design": 0.897,
   "content": 0.659,
   "marketing": 0.598,
   "sales": 0.624,
-  "customer": 0.457,
+  "customer": 0.413,
   "finance": 0.5,
   "legal": 0.682
  }

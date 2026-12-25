@@ -898,8 +898,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
-  "details": "Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
-  "status": "review",
+  "details": "Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft incorrectly claims Pro features (Drive backup, cross‑device restore) are available, but they are not yet built and should be marked UNKNOWN.",
+  "status": "todo",
   "read": [
    "04-extensions/README.md",
    "04-extensions/BUSINESS.md"
@@ -908,7 +908,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "a draft that passes the facts check and a second model",
-  "updated": "2026-12-25T14:06:06Z",
+  "updated": "2026-12-25T14:59:01Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-20b",
@@ -919,7 +919,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-tlb-help-pages.md"
+  "output": "00-hq/knowledge/W-tlb-help-pages.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-tlb-help-pages",

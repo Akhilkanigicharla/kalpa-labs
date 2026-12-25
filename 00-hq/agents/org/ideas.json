@@ -2819,6 +2819,38 @@
    "rice": 0.0,
    "id": "IDEA0176",
    "at": "2026-12-25T14:10:45Z"
+  },
+  {
+   "title": "Trend Scout API – Real‑time market trend feed for exam‑kit creators and extension developers",
+   "kind": "api",
+   "why": "The Trend scout tool generated 56 tasks with 32 marked good, indicating strong internal capability to surface actionable market trends. Packaging this as a sellable API lets external developers subscribe for up‑to‑date insights, turning an internal strength into recurring revenue.",
+   "by": "rnd-gate",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0177",
+   "at": "2026-12-25T14:59:38Z"
+  },
+  {
+   "title": "Prototype QA Process – Automated reliability pipeline for all Kalpa kits and extensions",
+   "kind": "process",
+   "why": "Prototype engineer logged 49 tasks but only 21 were good, showing a gap in quality assurance. Instituting a standardized automated testing and review pipeline will raise the good‑task ratio, reduce lost sales from buggy releases, and improve professional perception.",
+   "by": "rnd-gate",
+   "reach": 3000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0178",
+   "at": "2026-12-25T14:59:38Z"
   }
  ]
 }

@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org
 import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
-import context_read, judge_council, quota_clock, quota_share  # noqa: E402,E401  24 Dec: high-stakes drafts get a 3-judge council
+import context_read, judge_council, quota_clock, quota_share; from craft import craft_rules  # noqa: E401,E402  council + quota + A622 craft skills
 from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -574,9 +574,9 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
            + " (Hyderabad, one founder, Akhil). Write the finished deliverable, ready to use, not a plan to make it.")
     if CACHE_ORDER:  # the same words first in every agent's prompt, so the free hosts can cache them (see CACHE_ORDER)
         sys_msg = (f"{RULES}\n{style_rules(root)}\n" + (f"\nCOMPANY FACTS (locked by Akhil; they win over any other file):\n{facts}\n" if facts else "")
-                   + f"\n{who}\n" + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "") + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
+                   + f"\n{who}\n" + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "") + (lambda c: f"\n{c}\n" if c else "")(craft_rules(kind, role, root)) + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
     else:
-        sys_msg = (f"{who}\n{RULES}\n{style_rules(root)}\n"
+        sys_msg = (f"{who}\n{RULES}\n{style_rules(root)}\n" + (lambda c: f"\n{c}\n" if c else "")(craft_rules(kind, role, root)) + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "")
                    + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
     try:  # Autoresearch ON (Akhil, 11 Nov 2026): kept + pending playbook lines from autoresearch-ledger.json. Add-only;
         import autoresearch  # compose() refuses output that lost a KALPA RULES line. Lazy import (autoresearch imports runner).

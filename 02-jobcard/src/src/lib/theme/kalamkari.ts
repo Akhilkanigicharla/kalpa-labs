@@ -1,12 +1,12 @@
 // Kalpa design system "Kalpavruksha" for React Native. Values are copied from 00-hq/design/tokens.css;
 // src/lib/theme/kalamkari.test.ts fails if they drift. JobCard's world colour is l2 (indigo-blue).
 export const light = {
-  'bg': '#F2EEE3',
-  'panel': '#FCFAF4',
+  'bg': '#FAFAF8',
+  'panel': '#FFFFFF',
   'fg': '#1E2A1F',
   'muted': '#5A6152',
-  'rule': '#DCD5C3',
-  'soft': '#E9E3D3',
+  'rule': '#E5E5E1',
+  'soft': '#F1F1EE',
   'accent': '#2F6A3A',
   'accent-fg': '#FFFFFF',
   'madder': '#8A4A28',

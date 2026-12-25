@@ -73,8 +73,8 @@ export function chatToHtml(c: Chat): string {
   const msgs = c.messages.map((m) => `<section class="${m.role}"><h2>${m.role === "user" ? "You" : esc(who)}${m.starred ? " ⭐" : ""}</h2>${mdToHtml(m.text)}</section>`).join("\n");
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(c.title)}</title>
 <style>body{font:15px/1.6 system-ui,sans-serif;max-width:760px;margin:32px auto;padding:0 20px;color:#1E2A1F}h1{font-size:26px;margin:0 0 4px}.meta{color:#5A6152;margin:0 0 24px}
-section{border-top:1px solid #DCD5C3;padding:12px 0}section.user{background:#F2EEE3;border-radius:10px;padding:12px 16px;border:0;margin:12px 0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#5A6152;margin:0 0 6px}
-pre{background:#16231A;color:#ECE7D8;padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace}code{font-family:ui-monospace,Menlo,monospace}p code{background:#E9E3D3;padding:1px 4px;border-radius:4px}
+section{border-top:1px solid #E5E5E1;padding:12px 0}section.user{background:#FAFAF8;border-radius:10px;padding:12px 16px;border:0;margin:12px 0}h2{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:#5A6152;margin:0 0 6px}
+pre{background:#16231A;color:#ECE7D8;padding:12px;border-radius:8px;overflow:auto;white-space:pre-wrap;font:13px/1.5 ui-monospace,Menlo,monospace}code{font-family:ui-monospace,Menlo,monospace}p code{background:#F1F1EE;padding:1px 4px;border-radius:4px}
 @media print{body{margin:0}pre{white-space:pre-wrap;break-inside:avoid}}</style></head><body>
 <h1>${esc(c.title)}</h1><p class="meta">${esc(who)} · ${day(c.createdAt)}${c.url ? ` · <a href="${esc(c.url)}">open original</a>` : ""}</p>
 ${msgs}</body></html>`;

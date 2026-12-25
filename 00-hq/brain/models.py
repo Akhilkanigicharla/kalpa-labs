@@ -4,6 +4,7 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import timedelta
 
 import llm_errors
+import shared_quota
 from util import IST, http, iso, now_utc, parse_ts
 
 try:
@@ -21,6 +22,14 @@ def provider_day(m, now=None):
     return (now.astimezone(PACIFIC) if m.get("resets") == "pacific" else now).strftime("%Y-%m-%d")
 
 
+def next_reset(m, now=None):
+    """Minutes until the model's provider starts a new free day (a "used up for today" answer waits for that, not 24 h)."""
+    now = now or now_utc()
+    local = now.astimezone(PACIFIC) if m.get("resets") == "pacific" else now
+    nxt = (local + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    return max(1, int((nxt - local).total_seconds() // 60) + 1)
+
+
 # ---------------------------------------------------------------- free models: hosted pool -> local model -> rules
 class Models:
     """Free models, one route per kind of job (config llm.routes); a route lists model ids from llm.models best first.
@@ -36,21 +45,33 @@ class Models:
         self.env, self.state, self.call = env, state, call
         self.cap = cfg["limits"]["llm_calls_per_day"]
         self.sleep = time.sleep
+        # what the agent teams spent today on the same free keys (off in tests, which pass their own call)
+        self.shared = shared_quota.Shared(env) if call is http and llm.get("shared_count", True) else None
 
     def _day(self):
         """Call counts. Each model's count resets on its provider's day (provider_day); the brain's own total cap and
         "today" are Akhil's day in IST."""
         d, today = self.state.d.setdefault("llm", {}), now_utc().astimezone(IST).strftime("%Y-%m-%d")
-        for k, v in (("calls", {}), ("cool", {}), ("day_of", {})):
+        for k, v in (("calls", {}), ("cool", {}), ("day_of", {}), ("tok", {}), ("neur", {})):
             d.setdefault(k, v)
         if d.get("date") != today:
             d["date"], d["total"] = today, 0
         for m in self.models.values():
             name, pday = m["model"], provider_day(m)
             if d["day_of"].get(name) != pday:
-                d["day_of"][name], d["calls"][name] = pday, 0
+                d["day_of"][name], d["calls"][name], d["tok"][name], d["neur"][name] = pday, 0, [0, 0], 0
         d.setdefault("total", sum(d["calls"].values()))
         return d
+
+    def own(self):
+        """The brain's own day in the shape shared_quota.Shared.room reads."""
+        d = self._day()
+        by = lambda prov: [m["model"] for m in self.models.values() if shared_quota.bills(m) == prov]  # noqa: E731
+        return {"calls": d["calls"], "tok": d["tok"], "cf_neurons": sum(d["neur"].get(n, 0) for n in by(shared_quota.CF)),
+                "or_calls": sum(d["calls"].get(n, 0) for n in by(shared_quota.OR))}
+
+    def room(self, m, quick):
+        return not self.shared or self.shared.room(m, self.own(), quick)
 
     @staticmethod
     def cool_minutes(status, body):
@@ -81,7 +102,7 @@ class Models:
         m, day = self.models.get(mid), self._day()
         cool = day["cool"].get(m["model"]) if m else None
         return bool(m and self.env.get(m["key"]) and day["calls"].get(m["model"], 0) < m.get("day_cap", 10)
-                    and not (cool and parse_ts(cool) > now_utc()) and day["total"] < self.cap)
+                    and not (cool and parse_ts(cool) > now_utc()) and day["total"] < self.cap and self.room(m, True))
 
     def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False, local=None, quick=False,
             only=None):
@@ -127,7 +148,7 @@ class Models:
             if day["calls"].get(name, 0) >= m.get("day_cap", 10) * (1 if quick else 0.7):  # 30% kept for Akhil's questions
                 continue
             cool = day["cool"].get(name)
-            if cool and parse_ts(cool) > now_utc():
+            if cool and parse_ts(cool) > now_utc() or not self.room(m, quick):
                 continue
             msgs, room = messages, m.get("max_chars", 100000)
             if size > room:
@@ -154,6 +175,11 @@ class Models:
                                      timeout=240 if m.get("local") else 20 if quick else 90, tries=1)
                 more = not quick and attempt == 1 and day["calls"][name] < m.get("day_cap", 10) and day["total"] < self.cap
                 if st == 200:
+                    use = body.get("usage") or {}
+                    tin, tout = int(use.get("prompt_tokens") or 0), int(use.get("completion_tokens") or 0)
+                    day["tok"][name] = [a + b for a, b in zip(day["tok"].get(name, [0, 0]), (tin, tout))]
+                    if shared_quota.bills(m) == shared_quota.CF:
+                        day["neur"][name] = day["neur"].get(name, 0) + shared_quota.neurons(name, tin, tout)
                     choice = (body.get("choices") or [{}])[0]
                     text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()
                     if text and choice.get("finish_reason") != "length" and "<think>" not in text:
@@ -172,8 +198,11 @@ class Models:
                     self.sleep(llm_errors.wait(attempt, st))
                     continue
                 if act != "skip":
-                    mins = 24 * 60 if act in ("day", "key") else self.cool_minutes(st, body)
-                    day["cool"][name] = iso(now_utc() + timedelta(minutes=mins))
+                    mins = 24 * 60 if act == "key" else next_reset(m) if act == "day" else self.cool_minutes(st, body)
+                    prov = shared_quota.bills(m)  # Cloudflare and OpenRouter count the day for the whole account
+                    for o in ([x for x in self.models.values() if shared_quota.bills(x) == prov]
+                              if act == "day" and prov in (shared_quota.CF, shared_quota.OR) else [m]):
+                        day["cool"][o["model"]] = iso(now_utc() + timedelta(minutes=mins))
                 print(f"model {name}: HTTP {st} ({act}), " + ("next model" if act == "skip" else f"cooling {mins} min")
                       + (" - the key or model id was refused" if act == "key" else ""), file=sys.stderr)
                 break

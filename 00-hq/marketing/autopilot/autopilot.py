@@ -672,7 +672,7 @@ def ask_cards() -> int:
         it.update(status="waiting", card=msg.get("message_id") if isinstance(msg, dict) else None, asked_at=now_utc().isoformat())
         byday.setdefault(it["id"][:8], 0)
         byday[it["id"][:8]] += 1
-        touched[qf] = q
+        save(qf, q)  # save at once, so a later network error can't leave a sent card marked draft
         sent += 1
     for day, n in byday.items():
         when = datetime.strptime(day, "%Y%m%d").strftime("%a %d %b")

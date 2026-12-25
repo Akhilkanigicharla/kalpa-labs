@@ -124,7 +124,7 @@ class Home(unittest.TestCase):
 class CreamPages(unittest.TestCase):
     TOKENS_DARK = {"#0F1912", "#16231A", "#ECE7D8", "#A8B39B", "#2A3A2D", "#8FCB8C", "#E8B64A", "#E2CFA6"}
 
-    def test_404_and_privacy_match_the_cream_home(self):  # polish 10 design system
+    def test_404_and_privacy_match_the_white_home(self):  # polish 10 design system (white since 25 Dec 2026)
         for name in ("404.html", "privacy.html"):
             page = (SITE / name).read_text(encoding="utf-8")
             if name == "404.html":  # its styles live in /404.css (23 Dec 2026), so the /pinveil/* CSP can't strip them
@@ -134,7 +134,7 @@ class CreamPages(unittest.TestCase):
                 page += (SITE / "404.css").read_text(encoding="utf-8")
             self.assertRegex(page, r'<html lang="en" data-theme="light">', name)
             self.assertIn('<meta name="color-scheme" content="light">', page, name)
-            self.assertIn('<meta name="theme-color" content="#FCFAF4">', page, name)
+            self.assertIn('<meta name="theme-color" content="#FFFFFF">', page, name)
             self.assertNotIn("(prefers-color-scheme: dark)", page, name)
             for m in re.finditer(r"@media \(prefers-color-scheme:dark\)\{([^{]*)\{([^}]*)\}", page):
                 self.assertIn(":not([data-theme=light])", m.group(1), f"{name}: a dark block must not override data-theme=light")

@@ -138,3 +138,7 @@ section[id] { scroll-margin-top: 64px; }
 .pt-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--panel); }
 .pt-list .pt-name { flex: 1 1 200px; overflow-wrap: anywhere; }
 .pt-list .pt-bad { color: var(--bad); font-weight: 600; }
+
+main p, main li, main .hint { max-width: 68ch; text-wrap: pretty; }
+h1, h2, h3 { text-wrap: balance; }
+.sess-list li, .sessions li, .pt-list li { max-width: none; }

@@ -1,0 +1,19 @@
+{
+ "id": "book-06-meal-prep",
+ "title": "Book 6 of 22: Meal prep planner. Publish 17 Jan 2027, only after Akhil's yes",
+ "status": "open",
+ "touched": "2026-12-25T06:47:17+00:00",
+ "due": "2027-01-10",
+ "next": [
+  "Meal prep planner, raw material: 1) 12 four-week cook-once themes, each with 5 base items and 3 meals made from them; 2) a pantry checklist of 60 items by shelf; 3) 10 mistakes first-time preppers make and the fix, one line each. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line.",
+  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.",
+  "Dates: draft 10 Jan, buyer check 13 Jan, shown to Akhil 15 Jan."
+ ],
+ "waits": "team",
+ "world": "b5",
+ "role": "content-editor",
+ "checker": "content-fact-checker",
+ "proof": "every numbered part is there, no invented fact",
+ "start": "2026-12-25",
+ "at": "2026-12-25T06:47:17+00:00"
+}

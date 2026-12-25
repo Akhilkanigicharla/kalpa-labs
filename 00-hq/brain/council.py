@@ -1,7 +1,7 @@
 """A council of free models for hard questions (24 Dec 2026, Akhil: "setup andrew karpathy to our company brain").
 
 The method is Andrej Karpathy's llm-council (github.com/karpathy/llm-council, read 24 Dec 2026; no licence file, so this
-is our own code for the same three steps, not a copy): 1) several models answer the same question on their own,
+is our own code for the same three steps, not a copy): 1) four models (config size) answer the same question on their own,
 2) each of them ranks the others' answers with the authors hidden ("Answer A", "Answer B"), 3) a chairman model reads the
 answers and the rankings and writes the one final answer. Karpathy's version calls four paid models through OpenRouter;
 ours uses only the brain's free models (Akhil: "Stay fully free"), three members from three different model families
@@ -86,6 +86,8 @@ def convene(models, cfg, system, user, max_tokens=700):
     for vote in votes:
         for pos, lab in enumerate(vote, 1):
             score[lab] += pos
+        for lab in labels:  # an answer a judge left off its ranking counts as last, never as best
+            score[lab] += len(labels) if lab not in vote else 0
     counted = max(1, len(votes))
     order = sorted(labels, key=lambda lab: score[lab] / counted if votes else labels.index(lab))
     notes["ranks"] = {answers[labels.index(lab)][0]: round(score[lab] / counted, 2) for lab in labels}
@@ -97,7 +99,7 @@ def convene(models, cfg, system, user, max_tokens=700):
         text, _ = models.ask(chair_msgs, max_tokens=900, job="council", trim=True, partial_ok=True, quick=True, only=[mid])
         if text:
             notes.update(chair=mid, secs=round(time.time() - start))
-            return text, f"council of {', '.join(notes['answered'])}; chair {mid}", notes
+            return text, f"council: {len(notes['answered'])} of {want} answered ({', '.join(notes['answered'])}); chair {mid}", notes
     best = answers[labels.index(order[0])]  # no chairman free: the best-ranked member's answer stands
     notes["secs"] = round(time.time() - start)
     return best[1], f"council of {', '.join(notes['answered'])}; no chair free, best-ranked {best[0]}", notes

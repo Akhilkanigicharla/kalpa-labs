@@ -695,7 +695,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-25T01:52:17Z",
+  "updated": "2026-12-25T02:28:08Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "@cf/openai/gpt-oss-20b",

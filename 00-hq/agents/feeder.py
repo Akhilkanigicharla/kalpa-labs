@@ -49,7 +49,8 @@ def from_open_work(queue, world, jobs):
         tid = f"W-{j['id']}"
         if j.get("waits") == "team" and j.get("world") == world and tid not in ids:
             queue.append({"id": tid, "world": world, "priority": "P1", "owner": j.get("owner", "Kavi"), "title": j["title"],
-                          "details": " ".join(j["next"]), "status": "todo", "read": j.get("read", []), "created": j["at"]})
+                          "details": " ".join(j["next"]), "status": "todo", "read": j.get("read", []), "created": j["at"],
+                          **{k: j[k] for k in ("role", "checker", "proof") if j.get(k)}})  # 25 Dec: the named specialist does it
             added.append(tid)
     return added
 

@@ -1,7 +1,16 @@
 {
- "calls": {},
+ "calls": {
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 3,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 8
+ },
  "date": "2026-12-25",
  "spent": [],
  "spent_models": [],
- "tokens": {}
+ "tokens": {
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": [
+   4608,
+   3414,
+   0
+  ]
+ }
 }

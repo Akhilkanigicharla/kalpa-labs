@@ -14,6 +14,7 @@
  *   BOTBHAI_DEMO=1      private demo/preview deploys only: with no Turnstile secret, website bookings are allowed
  *                       and logged "turnstile: off (no secret)". Never set it on a client's live site.
  *   VOICE_SERVER_URL, VOICE_SERVER_KEY   optional: voice-note replies
+ *   WA_PROVIDER         optional: meta (default) | d360 | twilio. The other routes' variables are listed in core/waprovider.js.
  *
  * Per message: dedupe (Meta retries) → understand (text, button, list, voice note) → engine (with calendar
  * + memory) → atomic booking in the database (capacity lock) → human touch → reply with human pacing →
@@ -28,6 +29,7 @@ const Flow = require("../flowform.js"); // A285 WhatsApp Flows booking form
 const Cost = require("../costmeter.js"); // A287 WhatsApp message cost meter
 const { parseDayClose } = require("../automations.js");
 const { humanize, detectLanguage, typingDelayMs, mirrorLanguage } = require("../humanize.js");
+const WA = require("../waprovider.js"); // provider layer: Meta direct (default), 360dialog or Twilio behind one interface
 const Turn = require("./salonturn.js"); // spelling, safety net, reminder taps, miss counter, opt-in record (salon booking hardening)
 const sleep = (ms) => new Promise((r) => setTimeout(r, process.env.NO_DELAY ? 0 : ms));
 const IGNORE = new Set(["reaction", "system", "unsupported", "ephemeral", "request_welcome", "order"]);
@@ -175,8 +177,8 @@ exports.handler = async (event) => {
     return L.metaHandshake(event.queryStringParameters || {});
   }
   if (event.httpMethod !== "POST") return L.json(405, { error: "method" });
-  if (!validSignature(event)) return L.json(401, { error: "bad signature" });
-  const body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, "base64").toString() : event.body || "{}");
+  if (!WA.verify(event, validSignature)) return L.json(401, { error: "bad signature" }); // each provider's own check; all fail closed
+  const body = WA.inbound(event); // always the Meta shape, whichever provider delivered it
   let retry = false;
   for (const entry of body.entry || []) for (const change of entry.changes || []) {
     const v = change.value || {}; const pnid = v.metadata && v.metadata.phone_number_id;
@@ -204,7 +206,7 @@ exports.handler = async (event) => {
     }
   }
   if (retry) return L.json(500, { error: "retry" }); // a message failed before any reply: Meta retries it (handled ones are skipped)
-  return L.json(200, { ok: true }); // 200 fast, or Meta retries
+  return WA.ack(L.json(200, { ok: true })); // 200 fast, or Meta retries (Twilio gets an empty TwiML reply)
 };
 exports._textOf = textOf;
 exports.ask = null; // tests inject a fake model here

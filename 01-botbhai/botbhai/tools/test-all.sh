@@ -32,6 +32,7 @@ node core/humanize.test.js
 node core/fallback.test.js
 node core/billing.test.js
 NO_DELAY=1 node core/functions/webhook.test.js
+NO_DELAY=1 node core/functions/waprovider.test.js   # provider layer: Meta direct, 360dialog, Twilio (signatures, repeats, 24 h window)
 NO_DELAY=1 node core/functions/flow.test.js
 NO_DELAY=1 node core/functions/agents.test.js
 NO_DELAY=1 node core/functions/hardening.test.js

@@ -3,7 +3,8 @@
  "active": true,
  "settings": {
   "executionOrder": "v1",
-  "timezone": "Asia/Kolkata"
+  "timezone": "Asia/Kolkata",
+  "saveDataSuccessExecution": "all"
  },
  "nodes": [
   {
@@ -69,7 +70,7 @@
     0
    ],
    "parameters": {
-    "jsCode": "const out=[];\nfor (const it of $input.all()) {\n  const w=$('Worlds').all()[out.length]?.json || {};\n  let q=[]; try { q = Array.isArray(it.json) ? it.json : JSON.parse(it.json.data || '[]'); } catch(e) {}\n  const by=s=>q.filter(t=>t.status===s).map(t=>t.id+' '+String(t.title).slice(0,70));\n  const brief=`World: ${w.name}\\nTodo: ${by('todo').join('; ')||'none'}\\nIn review: ${by('review').join('; ')||'none'}\\nRejected: ${by('rejected').join('; ')||'none'}`;\n  out.push({json:{world:w.name, body:{model:'gemini-3.5-flash-lite',temperature:0.3,max_tokens:400,messages:[\n    {role:'system',content:'You are the morning council of one Kalpa Labs world. Soft launch is Sun 13 Dec 2026, Pilot Day Mon 16 Nov. Using ONLY the queue below, give the 2 most important next actions in plain short English, each under 20 words, and say who does it: agents, Claude (code) or Akhil. No invented facts.'},\n    {role:'user',content:brief}]}}});\n}\nreturn out;"
+    "jsCode": "const out=[];\nfor (const it of $input.all()) {\n  const w=$('Worlds').all()[out.length]?.json || {};\n  let q=[]; try { q = Array.isArray(it.json) ? it.json : JSON.parse(it.json.data || '[]'); } catch(e) {}\n  const by=s=>q.filter(t=>t.status===s).map(t=>t.id+' '+String(t.title).slice(0,70));\n  const brief=`World: ${w.name}\\nTodo: ${by('todo').join('; ')||'none'}\\nIn review: ${by('review').join('; ')||'none'}\\nRejected: ${by('rejected').join('; ')||'none'}`;\n  out.push({json:{world:w.name, body:{model:'gemini-3.5-flash-lite',temperature:0.3,max_tokens:400,messages:[\n    {role:'system',content:'You are the morning council of one Kalpa Labs world. Using ONLY the queue below, give the 2 most important next actions in plain short English, each under 20 words, and say who does it: agents, Claude (code) or Akhil. No invented facts.'},\n    {role:'user',content:brief}]}}});\n}\nreturn out;"
    }
   },
   {
@@ -104,7 +105,10 @@
      "name": "Kalpa Gemini header"
     }
    },
-   "onError": "continueRegularOutput"
+   "onError": "continueRegularOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000
   },
   {
    "id": "n6",
@@ -116,7 +120,7 @@
     0
    ],
    "parameters": {
-    "jsCode": "const items=$input.all(); const ws=$('Make council asks').all();\nconst parts=items.map((it,i)=>'\u2022 '+ws[i].json.world+'\\n'+String(it.json.choices?.[0]?.message?.content||'(no answer)').replace(/[*#]/g,'').trim());\nreturn [{json:{text:('\ud83c\udf05 Kalpa morning councils\\n\\n'+parts.join('\\n\\n')).slice(0,3900)}}];"
+    "jsCode": "const items=$input.all(); const ws=$('Make council asks').all();\nif(items.length&&items.every(it=>!it.json.choices?.[0]?.message?.content)) throw new Error('No council got an answer from the free model: '+JSON.stringify(items[0].json.error||items[0].json).slice(0,200));\nconst parts=items.map((it,i)=>'• '+ws[i].json.world+'\\n'+String(it.json.choices?.[0]?.message?.content||'(no answer)').replace(/[*#]/g,'').trim());\nreturn [{json:{text:('🌅 Kalpa morning councils\\n\\n'+parts.join('\\n\\n')).slice(0,3900)}}];"
    }
   },
   {

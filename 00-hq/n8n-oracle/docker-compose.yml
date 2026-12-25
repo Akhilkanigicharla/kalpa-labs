@@ -1,11 +1,11 @@
 # A445 v2 (11 Dec 2026): n8n on the second free Oracle server (NOT the gold-bot server).
 # No public port: n8n listens on 127.0.0.1 only; the editor is reached through an SSH tunnel.
-# Phase 1 (proof day): own SQLite data on the server; Render n8n keeps running untouched.
-# Switch (later, after a green day): .env gets Render's DB_* lines + N8N_ENCRYPTION_KEY (N8N_ENV secret),
-# so the same Supabase workflows, credentials and login carry over; then Render is paused.
+# 25 Dec 2026 (A626): this copy is the MAIN one. It has its own SQLite data here; load_jobs.py puts the jobs from
+# ../n8n-selfhost/workflows and their keys (GitHub secrets) in. The Render copy runs the same jobs 12 minutes later,
+# and only when this server looks down (sync.py, standby()).
 services:
   n8n:
-    image: docker.io/n8nio/n8n:2.46.4   # same pin as Render; upgrade later in one place
+    image: docker.io/n8nio/n8n:${N8N_TAG:-2.50.20}   # last 2.x (security fixes until about Dec 2027); N8N_TAG is only for update.sh going back
     restart: unless-stopped
     env_file: [.env]                    # made on the server by bootstrap.sh (chmod 600); never committed
     environment:

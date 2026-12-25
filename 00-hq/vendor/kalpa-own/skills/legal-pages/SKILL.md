@@ -1,26 +1,29 @@
 ---
 name: legal-pages
-description: Kalpa Labs legal checklist for the legal agents (contracts, privacy, IP, compliance). Our own, from Akhil's standards. An AI review, never a registered advocate's opinion.
+description: Kalpa Labs legal checklist pointer for the legal agents (contracts, privacy, IP, compliance). Our own. An AI review, never a registered advocate's opinion.
 ---
 
-# Legal pages & review (Kalpa Labs own skill)
+# Legal review (Kalpa Labs own skill)
 
-This is an AI review to prepare and flag, **not** a registered advocate's sign-off; a human lawyer signs anything binding,
-and Akhil holds every legal decision, secret and signature. Keep output short, cite the source, and flag what a human must check.
+This is an AI review to prepare and flag, **not** a registered advocate's sign-off; a human lawyer decides, and Akhil holds
+every legal decision, secret and signature (CEO queue). Keep output short and cite the check by its id.
 
-## Checklist (with the source to check against)
-- **Every public product needs:** Terms, Refund/Cancellation, Shipping/Delivery (or "digital, no shipping"), Privacy, and
-  Contact. Source: Consumer Protection (E-Commerce) Rules, 2020 (India) — mandatory seller/return/grievance disclosures.
-- **Privacy:** say what data is collected, why, who it is shared with (Razorpay/PayPal, Supabase, email), and how to ask for
-  deletion; name a grievance officer where required. Sources: DPDP Act 2023 (India); the launch-exposure-20 standard
-  (consent, minimal data, no dark patterns, data-deletion, unsubscribe) in 00-hq standards.
-- **Never show Akhil's home/street address** anywhere (his standing rule); use the business contact only.
-- **No unsupported claims** in any public copy (no fake reviews, fake urgency, unverified "guaranteed"/results). Sources:
-  Consumer Protection Act 2019 (misleading ads); ASCI code. Trading Lab never gives tips (SEBI).
-- **Refund terms** must match the finance rule actually honoured (full refund within 7 days, not working as described).
-- **IP:** use only assets whose licence allows commercial use, and keep the licence link with each asset; do not ship a
-  competitor's trademark/logo. Source: each asset's own licence page.
-- **Contracts:** flag auto-renewal, liability caps, indemnity, governing law and anything that commits money or signs —
+## Read the real checklist first
+The legal team's source of truth is **`00-hq/agents/legal/CHECKLIST.md`** (checks L1–L30, each with a law and research
+source, severities P0–P2). Use it; cite a point by its id (e.g. "L4 refunds"). Do not cite a law it does not cite, so the two
+never conflict. It already records the dates that matter (E-Commerce Rules amendment in force 1 Jan 2027; most DPDP duties
+from 13 May 2027, IT Act s.43A + SPDI Rules 2011 until then).
+
+## Cross-cutting reminders (all grounded in that checklist)
+- **Not GST registered:** no GSTIN, no tax line, no "incl. GST" (terms page; CHECKLIST L-note).
+- **Address:** Akhil's decision (L1) is no street address or phone anywhere; on a legal page note it once as NEEDS LAWYER —
+  the E-Commerce Rules 2020 rule 4(2) "principal address" gap is recorded there as his call. Keep his decision and the note.
+- **Refunds:** follow the live refund page (`00-hq/site/refunds.html`) per product (L4); the rule differs by product.
+- **No unsupported claims** — no fake or AI reviews (L16), no "best/No.1/100%" without a dated source (L17); Trading Lab
+  never gives tips (SEBI).
+- **Worldwide:** we sell globally, so flag any policy that is written India-only and needs a second jurisdiction checked.
+- **IP:** commercial-use licence only, licence link kept with each asset; no competitor trademark/logo.
+- **Contracts:** flag auto-renewal, liability caps, indemnity, governing law, and anything that commits money or signs —
   these go to Akhil, never decided here.
 
-If a point cannot be grounded in a cited source or our own standard, say so and route it to Akhil.
+If a point is not in CHECKLIST.md or a cited source, say so and route it to Akhil rather than invent a rule.

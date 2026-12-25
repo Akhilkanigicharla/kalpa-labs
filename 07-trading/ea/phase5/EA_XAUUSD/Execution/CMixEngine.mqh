@@ -1056,7 +1056,7 @@ private:
       risk_usd = eq * inp_MixRiskPct / 100.0 * m_s[i].weight * mult * StageRiskMult() * CushionMult();   // A335 + A336 weight, A421 cushion
       risk_usd *= m_fcMult; m_fcMult = 1.0; risk_usd *= CSizeBrain::Mult(m_s[i].name, m_szSide, dist); m_szSide = 0;   // A562, A580
       if(risk_usd <= 0) return 0.0;
-      double target = risk_usd;
+      double target = risk_usd * CFinalBrain::KeepMin();           // A593: 1.0 unless the final brain made the trade smaller
       double vpp = ValuePerPriceLot();
       if(dist <= 0 || vpp <= 0) return 0.0;
       MqlTick tk;
@@ -1655,7 +1655,7 @@ public:
 
    bool Init()
    {
-      m_fcMult = 1.0; m_szSide = 0; CForecastGate::LogBrokerCosts();                          // A562: broker swap / spread for the real-money check                               // A562: swap, spread, contract for the real-money check
+      m_fcMult = 1.0; m_szSide = 0; CForecastGate::LogBrokerCosts(); CFinalBrain::Start();                         // A562: broker swap / spread for the real-money check                               // A562: swap, spread, contract for the real-money check
       // name, timeframe, kind, side, wait bars, hold bars  (best_combo_gold.py msnr_trades / ema9_trades)
       Def(0,  "MSNR fresh_v long H1",  PERIOD_H1, MIX_FRESH,  1, 20, 48, inp_W_FreshLongH1);
       Def(1,  "MSNR qm long H1",       PERIOD_H1, MIX_QM,     1, 20, 48, inp_W_QmLongH1);

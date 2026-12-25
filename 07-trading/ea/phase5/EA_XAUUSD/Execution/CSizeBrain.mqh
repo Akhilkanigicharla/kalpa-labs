@@ -13,6 +13,7 @@
 
 #include "CExitBrain.mqh"
 #include "CSizeBrainModel.mqh"
+#include "CFinalBrain.mqh"            // A593 (v2.7)
 
 input int    inp_MixSizeBrain = 0;     // A580 (v2.4): 1 = the ML lot sizer scales each mix trade's risk (0 = off)
 input double inp_MixSizeUp    = 1.5;   // A580: risk multiplier when the sizer expects a winner (1.0-2.0)
@@ -86,6 +87,7 @@ public:
    //--- risk multiplier for a new mix trade (side +1 buy, -1 sell; dist = stop distance in price). 1.0 when off.
    static double Mult(const string name, int side, double dist)
    {
+      if(inp_FinalBrain == 1) return CFinalBrain::Mult(name, side, dist);        // A593: the final brain sets the lot
       if(inp_MixSizeBrain != 1 || side == 0 || dist <= 0.0) return 1.0;
       double up = MathMax(1.0, MathMin(2.0, inp_MixSizeUp)), dn = MathMax(0.25, MathMin(1.0, inp_MixSizeDown));
       double x[]; bool miss[]; string why; double m = 1.0, sc = 0.0;

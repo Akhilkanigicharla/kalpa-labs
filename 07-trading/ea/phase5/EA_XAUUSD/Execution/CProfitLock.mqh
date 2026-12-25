@@ -17,6 +17,7 @@
 
 #include <Trade/Trade.mqh>
 #include "CExitBrain.mqh"
+#include "CFinalBrain.mqh"          // A593 (v2.7)
 
 input double   inp_MixLockAtR = 0.0;    // A566 (v2.2): move the stop once the trade is this many R in profit (0 = off)
 input double   inp_MixLockR   = 0.05;   // A566: stop goes to entry + this many R (breakeven plus costs)
@@ -35,8 +36,9 @@ struct SLockSet { double at, r, trail, s2at, s2r, s3at, s3r, keep_from, keep_sha
 
 class CProfitLock
 {
-   static void Set(SLockSet &p, int which)   // which: -1 inputs, 1 = A, 0 = B
+   static void Set(SLockSet &p, int which)   // which: -1 inputs, 1 = A, 0 = B, 2 = A593 wider steps (same first step as A: breakeven + costs at +0.5R)
    {
+      if(which == 2) { p.at = 0.5; p.r = 0.05; p.trail = 0.0; p.s2at = 1.5; p.s2r = 0.5; p.s3at = 3.0; p.s3r = 1.5; p.keep_from = 5.0; p.keep_share = 0.5; p.atr_from = 0.0; p.atr_k = 0.0; return; }
       if(which == 1) { p.at = 0.5; p.r = 0.05; p.trail = 0.0; p.s2at = 1.5; p.s2r = 0.5; p.s3at = 2.5; p.s3r = 1.5; p.keep_from = 4.0; p.keep_share = 0.6; p.atr_from = 0.0; p.atr_k = 0.0; return; }
       if(which == 0) { p.at = 1.5; p.r = 0.5; p.trail = 0.0; p.s2at = 0.0; p.s2r = 0.0; p.s3at = 0.0; p.s3r = 0.0; p.keep_from = 0.0; p.keep_share = 0.0; p.atr_from = 0.0; p.atr_k = 0.0; return; }
       p.at = inp_MixLockAtR; p.r = inp_MixLockR; p.trail = inp_MixTrailR; p.s2at = inp_MixStep2AtR; p.s2r = inp_MixStep2R;
@@ -73,7 +75,7 @@ public:
    //--- call for each open mix position (selected); never loosens a stop
    static void Manage(CTrade &trade, ulong ticket, long magic, const string name)
    {
-      if(inp_MixLockAtR <= 0.0 && inp_MixExitBrain == 0) return;
+      if(inp_MixLockAtR <= 0.0 && inp_MixExitBrain == 0 && inp_FinalBrain == 0) return;
       string parts[];
       if(StringSplit(PositionGetString(POSITION_COMMENT), StringGetCharacter("|", 0), parts) < 2) return;
       double risk_usd = StringToDouble(parts[1]);
@@ -86,7 +88,7 @@ public:
       double px = (s > 0) ? SymbolInfoDouble(EA_SYMBOL, SYMBOL_BID) : SymbolInfoDouble(EA_SYMBOL, SYMBOL_ASK);
       if(px <= 0.0) return;
       double gain_r = s * (px - open) / r_px;
-      SLockSet p; Set(p, inp_MixExitBrain == 1 ? CExitBrain::Pick(ticket, name, s, (datetime)PositionGetInteger(POSITION_TIME), open, r_px) : -1);
+      SLockSet p; if(inp_FinalBrain == 1) Set(p, CFinalBrain::Style(ticket, name, s, (datetime)PositionGetInteger(POSITION_TIME), open, r_px)); else Set(p, inp_MixExitBrain == 1 ? CExitBrain::Pick(ticket, name, s, (datetime)PositionGetInteger(POSITION_TIME), open, r_px) : -1);
       if(p.at <= 0.0 || gain_r < p.at) return;
       double spr = SymbolInfoInteger(EA_SYMBOL, SYMBOL_SPREAD) * _Point;
       double want = open + s * MathMax(p.r * r_px, 2.0 * spr + 0.10);   // A570: never below entry + spread x2 + $0.10 (costs)

@@ -323,6 +323,12 @@ EOF
 systemctl daemon-reload; systemctl enable --now kalpa-news.timer; systemctl start kalpa-news.service || true
 ok "news tone timer on (file: MQL5/Files/kalpa_news_tone.csv)"
 fi
+# A593: slow market numbers for the final brain (file: MQL5/Files/kalpa_market.csv)
+MKT_SH="$(dirname "$0")/install_marketfeed.sh"
+[ -f "$MKT_SH" ] || MKT_SH="$(dirname "${SRC_DIR:-./x}")/cloud/install_marketfeed.sh"
+if [ -f "$MKT_SH" ]; then
+  if bash "$MKT_SH" "${MT5_DIR}/MQL5/Files" "${MT5_USER}"; then ok "market feed timer on"; else echo "    market feed not installed (the brain then works without the slow numbers)"; fi
+fi
 # A481: read-only ML check feed for the private "Is the ML brain working?" page (no login or account data leaves)
 FEED_SH="$(dirname "$0")/install_mlfeed.sh"
 [ -f "$FEED_SH" ] || FEED_SH="$(dirname "${SRC_DIR:-./x}")/cloud/install_mlfeed.sh"

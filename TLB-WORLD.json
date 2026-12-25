@@ -1,0 +1,14 @@
+{
+ "id": "TLB-WORLD",
+ "title": "Tab Lifeboat: examples and packs for buyers anywhere",
+ "next": [
+  "Settings search example 'e.g. invoice flipkart' becomes a neutral one ('e.g. invoice, recipe, flights') in all 12 languages (new keys in a lib/locales/v32.ts like v31.ts)",
+  "Add one or two starter packs for anyone in lib/packs.ts (for example exams worldwide: the official SAT, IELTS and TOEFL pages plus Khan Academy), keep the India exam pack, with translations and a unit test that every pack link is https and every title is translated"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:19:17+00:00",
+ "world": "b4",
+ "pr": 345,
+ "at": "2026-12-25T07:19:17+00:00"
+}

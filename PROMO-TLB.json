@@ -1,0 +1,11 @@
+{
+ "id": "PROMO-TLB",
+ "title": "Tab Lifeboat promo pack: tour video, short, posts, pictures",
+ "next": [
+  "Cut the tour video with the voice on shots/promo-voice and the locked music on shots/promo-sound; branch promo/tab-lifeboat-2026-12-25"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:16:54+00:00",
+ "at": "2026-12-25T13:16:54+00:00"
+}

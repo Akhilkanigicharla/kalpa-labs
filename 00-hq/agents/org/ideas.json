@@ -2583,6 +2583,42 @@
    "rice": 0.0,
    "id": "IDEA0161",
    "at": "2026-12-25T10:01:26Z"
+  },
+  {
+   "title": "Automated code review & test gating for Prototype Engineer",
+   "kind": "reliability",
+   "why": "Prototype engineer has a high failure rate with only 21 good outcomes out of 49 tasks (42.8% success rate, 3.0 stars). Implementing an automated linting and unit test gate using GitHub Actions will prevent broken prototypes from passing, lifting reliability across small apps and APIs.",
+   "by": "rnd-gate",
+   "reach": 50.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [
+    "https://docs.github.com/en/actions/automating-builds-and-tests/about-continuous-integration"
+   ],
+   "revenue_month_inr": null,
+   "status": "in pipeline",
+   "rice": 50.0,
+   "id": "IDEA0162",
+   "at": "2026-12-25T10:32:16Z"
+  },
+  {
+   "title": "R&D review criteria checklist & schema validation process",
+   "kind": "process",
+   "why": "R&D reviewer currently scores only 3 good out of 16 tasks (18.7% success rate, 3.0 stars). Establishing a standardized evaluation checklist and JSON schema validation standard operating procedure will make reviews objective, professional, and reliable.",
+   "by": "rnd-gate",
+   "reach": 20.0,
+   "impact": 1.0,
+   "confidence": 0.8,
+   "effort_weeks": 0.5,
+   "sources": [
+    "https://json-schema.org/understanding-json-schema/"
+   ],
+   "revenue_month_inr": null,
+   "status": "scored",
+   "rice": 20.0,
+   "id": "IDEA0163",
+   "at": "2026-12-25T10:32:16Z"
   }
  ]
 }

@@ -51,6 +51,19 @@
     "https://internal.kalpa.com/recent-results"
    ],
    "history": []
+  },
+  "IDEA0162": {
+   "title": "Automated code review & test gating for Prototype Engineer",
+   "owner": "rnd-gate",
+   "component": "reliability",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-25T10:32:16Z",
+   "rice": 50.0,
+   "sources": [
+    "https://docs.github.com/en/actions/automating-builds-and-tests/about-continuous-integration"
+   ],
+   "history": []
   }
  },
  "incidents": [],

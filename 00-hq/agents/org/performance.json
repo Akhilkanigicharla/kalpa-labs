@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T10:00:53Z",
+ "at": "2026-12-25T10:30:16Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -125,9 +125,9 @@
    "agent": "Market validation analyst",
    "role": "rnd-market-validator",
    "dept": "rnd",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.5,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Revenue modeller",
@@ -622,7 +622,7 @@
    "role": "mkt-strategist",
    "dept": "marketing",
    "stars": 4.0,
-   "n": 23,
+   "n": 24,
    "rejected": 2
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T10:00:53Z",
+ "updated": "2026-12-25T10:30:16Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -996,10 +996,10 @@
   "rnd-market-validator": {
    "name": "Market validation analyst",
    "dept": "rnd",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.39,
+   "score": 3.32,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1740,11 +1740,11 @@
   "mkt-strategist": {
    "name": "Campaign strategist",
    "dept": "marketing",
-   "tasks": 23,
-   "good": 20,
+   "tasks": 24,
+   "good": 21,
    "stars": 4.0,
-   "score": 3.96,
-   "rank_score": 0.6787,
+   "score": 4.0,
+   "rank_score": 0.69,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2133,13 +2133,13 @@
  "dept_mean": {
   "exec": 0.468,
   "product": 0.386,
-  "rnd": 0.518,
+  "rnd": 0.517,
   "eng": 0.437,
   "quality": 0.436,
   "security": 0.35,
   "design": 0.896,
   "content": 0.662,
-  "marketing": 0.59,
+  "marketing": 0.592,
   "sales": 0.625,
   "customer": 0.384,
   "finance": 0.5,

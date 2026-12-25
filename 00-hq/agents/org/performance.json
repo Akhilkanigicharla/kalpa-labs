@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T11:28:31Z",
+ "at": "2026-12-25T12:15:30Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -493,9 +493,9 @@
    "agent": "Syllabus verifier",
    "role": "content-syllabus-verifier",
    "dept": "content",
-   "stars": 3.5,
-   "n": 55,
-   "rejected": 27
+   "stars": 3.0,
+   "n": 56,
+   "rejected": 28
   },
   {
    "agent": "Fact checker",
@@ -694,7 +694,7 @@
    "role": "cs-support",
    "dept": "customer",
    "stars": 3.0,
-   "n": 5,
+   "n": 6,
    "rejected": 5
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T11:28:31Z",
+ "updated": "2026-12-25T12:15:30Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -843,7 +843,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.5,
-   "score": 3.46,
+   "score": 3.45,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -891,7 +891,7 @@
    "tasks": 16,
    "good": 6,
    "stars": 3.0,
-   "score": 2.9,
+   "score": 2.89,
    "rank_score": 0.1848,
    "provisional": false,
    "action": "keep",
@@ -951,7 +951,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.18,
+   "score": 3.17,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1263,7 +1263,7 @@
    "tasks": 5,
    "good": 1,
    "stars": 3.0,
-   "score": 3.0,
+   "score": 2.99,
    "rank_score": 0.0362,
    "provisional": true,
    "action": "keep",
@@ -1299,7 +1299,7 @@
    "tasks": 13,
    "good": 4,
    "stars": 3.0,
-   "score": 3.15,
+   "score": 3.14,
    "rank_score": 0.1268,
    "provisional": false,
    "action": "keep",
@@ -1548,11 +1548,11 @@
   "content-syllabus-verifier": {
    "name": "Syllabus verifier",
    "dept": "content",
-   "tasks": 55,
+   "tasks": 56,
    "good": 26,
-   "stars": 3.5,
-   "score": 3.28,
-   "rank_score": 0.3469,
+   "stars": 3.0,
+   "score": 3.25,
+   "rank_score": 0.3402,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1848,11 +1848,11 @@
   "cs-support": {
    "name": "Support agent",
    "dept": "customer",
-   "tasks": 5,
-   "good": 0,
+   "tasks": 6,
+   "good": 1,
    "stars": 3.0,
-   "score": 3.05,
-   "rank_score": 0.0,
+   "score": 3.1,
+   "rank_score": 0.0301,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2138,10 +2138,10 @@
   "quality": 0.436,
   "security": 0.35,
   "design": 0.896,
-  "content": 0.662,
+  "content": 0.659,
   "marketing": 0.592,
   "sales": 0.608,
-  "customer": 0.384,
+  "customer": 0.43,
   "finance": 0.5,
   "legal": 0.682
  }

@@ -1,0 +1,13 @@
+{
+ "id": "brain-local-model-test",
+ "title": "Brain: make the local-model CI check fair",
+ "next": [
+  "feed the local-model check in brain.yml a fixed saved input instead of the day's live GitHub data, so it cannot pass or fail by luck",
+  "log why the brain rejected the local model's plan (bad JSON or the plan check) so a failure shows its reason",
+  "found 25 Dec on PR 349: llama.cpp started and the model answered, but the plan fell back to rules"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T12:23:28+00:00",
+ "at": "2026-12-25T12:23:28+00:00"
+}

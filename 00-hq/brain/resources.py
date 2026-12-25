@@ -12,8 +12,11 @@ PROVIDERS = (("Groq", "GROQ_API_KEY"), ("Google", "GEMINI_API_KEY"), ("Cloudflar
 
 
 def ai_part(brain, now):
-    """Which providers' free day the brain found used up (a model cooled for many hours), and its own calls today."""
+    """Which providers' free day the brain found used up (a model cooled for hours), and its own calls today. With no
+    count kept today it says "not read", never 0."""
     day = brain.st.d.get("llm") or {}
+    if not day.get("calls") and not day.get("cool"):
+        return "Free AI (the brain's own use): not read (no count kept today)"
     cool, calls = day.get("cool") or {}, day.get("calls") or {}
     out = []
     for name, key in PROVIDERS:
@@ -23,24 +26,32 @@ def ai_part(brain, now):
         shut = [m["model"] for m in mine if cool.get(m["model"]) and parse_ts(cool[m["model"]]) > now + timedelta(hours=2)]
         used = sum(calls.get(m["model"], 0) for m in mine)
         out.append(f"{name} {used} calls" + (f", {len(shut)} of {len(mine)} models used up" if shut else ""))
-    return "Free AI (the brain's own use): " + ("; ".join(out) if out else "not read")
+    return "Free AI (the brain's own use): " + "; ".join(out)
 
 
-def jobs_part(brain):
+def jobs_part(brain, now):
     files = sorted(f for f in os.listdir(brain.st.dir) if f.startswith("jobs-") and f.endswith(".json"))
     if not files:
         return "Scheduled jobs: not read (no job check yet)"
     with open(os.path.join(brain.st.dir, files[-1]), encoding="utf-8") as fh:
-        jobs = json.load(fh).get("jobs", {})
+        d = json.load(fh)
+    at = parse_ts(d.get("at") or "2000-01-01T00:00:00Z")
+    if at < now - timedelta(hours=26):
+        return f"Scheduled jobs: not read (the newest job check is from {d.get('at', 'an unknown time')})"
+    jobs = {wf: r for wf, r in d.get("jobs", {}).items() if r.get("state") not in ("not read", "not due", "switched off")}
+    unread = sum(1 for r in d.get("jobs", {}).values() if r.get("state") == "not read")
     planned = sum(r.get("planned") or 0 for r in jobs.values())
     on_time = sum(r.get("on_time") or 0 for r in jobs.values())
     bad = sorted(wf[:-4] for wf, r in jobs.items() if r.get("state") in ("late", "silent", "failing"))
-    return (f"Scheduled jobs: {on_time} of {planned} runs on time" + (f"; late or missed: {', '.join(bad[:5])}"
-            + (f" and {len(bad) - 5} more" if len(bad) > 5 else "") if bad else "; none late"))
+    text = f"Scheduled jobs: {on_time} of {planned} runs on time" if planned else "Scheduled jobs: none were due"
+    text += (f"; late or missed: {', '.join(bad[:5])}" + (f" and {len(bad) - 5} more" if len(bad) > 5 else "")) if bad else "; none late"
+    return text + (f"; {unread} not read" if unread else "")
 
 
 def work_part(brain, now):
-    """Yesterday's finished work from the company record: tests and deploys that passed or failed."""
+    """The last day's finished work from the company record: tests and deploys that ran or failed. A source the record
+    could not read says so, never 0."""
+    srcs = brain.st.d.get("record_sources") or {}
     d = os.path.join(brain.st.dir, "record")
     rows = []
     for back in (0, 1):
@@ -49,18 +60,22 @@ def work_part(brain, now):
             with open(p, encoding="utf-8") as fh:
                 rows += [json.loads(x) for x in fh if x.strip()]
     rows = [r for r in rows if r.get("at") and parse_ts(r["at"] if "T" in r["at"] else r["at"] + "T00:00:00Z") > now - timedelta(hours=24)]
-    if not rows:
-        return "Work: not read (no record lines in 24 h)"
     count = lambda kind, res: sum(1 for r in rows if r.get("kind") == kind and r.get("result") == res)  # noqa: E731
-    return (f"Work in 24 h: tests {count('tests', 'success')} passed, {count('tests', 'failure')} failed; "
-            f"installs and deploys {count('installs and deploys', 'success')} done, {count('installs and deploys', 'failure')} failed; "
-            f"{count('failed runs', 'failure')} failed runs")
+    parts = []
+    for kind, words in (("tests", ("ran", "failed")), ("installs and deploys", ("done", "failed")), ("failed runs", (None, "failed"))):
+        if (srcs.get(kind) or {}).get("state") != "read":
+            parts.append(f"{kind} not read")
+        elif words[0]:
+            parts.append(f"{kind} {count(kind, 'success')} {words[0]}, {count(kind, 'failure')} {words[1]}")
+        else:
+            parts.append(f"{count(kind, 'failure')} failed runs")
+    return "Work in 24 h: " + "; ".join(parts)
 
 
 def line(brain, now=None):
     now = now or now_utc()
     parts = []
-    for fn in (lambda: ai_part(brain, now), lambda: jobs_part(brain), lambda: work_part(brain, now)):
+    for fn in (lambda: ai_part(brain, now), lambda: jobs_part(brain, now), lambda: work_part(brain, now)):
         try:
             parts.append(fn())
         except Exception as e:  # noqa: BLE001  one part unreadable never hides the others

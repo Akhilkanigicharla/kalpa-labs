@@ -67,7 +67,7 @@ alive = {"agents.yml": [U(18, 10, 20)], "worlds-health.yml": [U(18, 10, 5)], "he
          "live-rooms.yml": [U(18, 9, 10)], "facts-audit.yml": [U(18, 6, 35)], "job-alerts.yml": [U(18, 9, 45)],
          "deals-poster.yml": [U(18, 7, 5)], "autoship.yml": [U(18, 8, 25)], "night-report.yml": [U(18, 5, 0)],
          "promo-autopilot.yml": [U(18, 10, 0)], "map-story-orders.yml": [U(18, 10, 20)], "money-scout.yml": [U(18, 10, 15)],
-         "research-desk.yml": [U(18, 7, 45)], "sales-desk.yml": [U(18, 4, 30)], "exam-alerts.yml": [U(18, 1, 35)],
+         "research-desk.yml": [U(18, 7, 45)],
          "notion-sync.yml": [U(18, 8, 20)]}
 rc, out, calls = run(["--now", "2026-12-18T10:37:00Z"], alive)
 check(rc == 0 and not [c for c in calls if c[0] == "POST"], "Oracle alive -> no starts, green")

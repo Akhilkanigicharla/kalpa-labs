@@ -82,16 +82,13 @@ def due(t):
     # real orders (self_test=false); its GitHub cron stays as a second clock (one run at a time, no order drawn twice).
     if t.minute % 15 == 5:
         out.append("map-story-orders.yml?self_test=false")
-    # 25 Dec 2026: GitHub's own cron dropped most slots of these in the brain's job check (research desk 1 of 3, Notion sync
-    # and sales desk late, exam alerts late). Same times as their crons, rounded to this 5-minute tick; their crons stay
-    # as a second clock. Gold and trading jobs stay on GitHub until the gold threads agree; oracle-backup stays on GitHub
-    # because it is the clock that catches this timer's misses.
+    # 25 Dec 2026: GitHub's own cron dropped most slots of these in the brain's job check (research desk 1 of 3 on time,
+    # Notion sync late). Same times as their old crons, rounded to this 5-minute tick; this timer is now their only clock
+    # (oracle-backup.yml starts a slot it missed), so they never run twice. Neither sends a message. Exam alerts and the
+    # sales desk stay on GitHub's clock: a started run of either is a test or sends counts, so moving them needs their
+    # own change first. Gold and trading jobs stay on GitHub until the gold threads agree.
     if t.weekday() < 5 and (t.hour, t.minute) in ((4, 45), (7, 45), (11, 15), (14, 45)):
         out.append("research-desk.yml")
-    if (t.hour, t.minute) == (4, 30):
-        out.append("sales-desk.yml")
-    if (t.hour, t.minute) == (1, 35):
-        out.append("exam-alerts.yml")
     if t.hour % 4 == 0 and t.minute == 20:
         out.append("notion-sync.yml")
     # once, 26 Dec 2026 05:35 IST: the skill-distill before/after run (PR 238's branch), first minutes after the 05:30 IST

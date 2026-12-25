@@ -33,22 +33,26 @@ def ranking(text, labels):
     return out
 
 
-def pick(models, cfg):
-    """Up to `size` ready members, one per model family, in the configured order."""
-    want, members, families = cfg.get("size", 3), [], set()
+def fam(models, mid):
+    return models.models.get(mid, {}).get("family", mid)
+
+
+def pick(models, cfg, tried=(), seated=()):
+    """Ready members, one per model family, in the configured order (the first `size` sit; the rest are reserves).
+    tried: ids already asked; seated: ids that answered, whose families are taken."""
+    members, families = [], {fam(models, m) for m in seated}
     for mid in cfg.get("members", []):
-        fam = models.models.get(mid, {}).get("family", mid)
-        if fam not in families and models.ready(mid):
+        f = fam(models, mid)
+        if f not in families and mid not in tried and models.ready(mid):
             members.append(mid)
-            families.add(fam)
-        if len(members) == want:
-            break
+            families.add(f)
     return members
 
 
 def convene(models, cfg, system, user, max_tokens=700):
     """(final text, label, notes) or (None, None, notes) when fewer than two members could answer."""
-    start, members = time.time(), pick(models, cfg)
+    start, want = time.time(), cfg.get("size", 3)
+    members = pick(models, cfg)[:want]
     notes = {"members": members}
     if len(members) < 2:
         return None, None, notes
@@ -60,6 +64,15 @@ def convene(models, cfg, system, user, max_tokens=700):
     ask = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     with ThreadPoolExecutor(len(members)) as pool:  # step 1: every member answers on its own
         answers = [(mid, t) for mid, t in pool.map(lambda m: one(m, ask, max_tokens), members) if t]
+    tried = set(members)
+    while len(answers) < want:  # a busy member (24 Dec: per-minute 429s) is replaced by a ready one from another family
+        spare = pick(models, cfg, tried=tried, seated=[m for m, _ in answers])
+        if not spare:
+            break
+        tried.add(spare[0])
+        mid, text = one(spare[0], ask, max_tokens)
+        if text:
+            answers.append((mid, text))
     notes["answered"] = [m for m, _ in answers]
     if len(answers) < 2:
         return (answers[0][1], f"council: only {answers[0][0]} answered", notes) if answers else (None, None, notes)

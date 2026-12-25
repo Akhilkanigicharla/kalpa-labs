@@ -17,6 +17,235 @@
    "model": "gemma-4-26b-a4b-it",
    "created": "2026-12-24T04:33:57Z",
    "tries": 0
+  },
+  {
+   "id": "T-A487-presend",
+   "kind": "task",
+   "product": "b1",
+   "priority": "P1",
+   "status": "merged",
+   "why_status": "review qwen/qwen3.8-27b: no clear APPROVE; gates: rules success, checks success, review failure, merge skipped (run 51691708289)",
+   "title": "Outreach pre-send gate for BotBhai leads",
+   "why": "Before any agent-drafted intro reaches a business owner, a plain check must stop the embarrassing and unlawful ones: unfilled placeholders, no way to opt out, too long, or a second intro to the same lead.",
+   "evidence": "ROADMAP A487",
+   "files": [
+    "01-botbhai/botbhai/leadfinder/presend.py",
+    "01-botbhai/botbhai/leadfinder/test_presend.py"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/leadfinder/presend.py",
+    "01-botbhai/botbhai/leadfinder/test_presend.py"
+   ],
+   "read": [
+    "01-botbhai/botbhai/leadfinder/phones.py"
+   ],
+   "change": "Write presend.py with check_intro(text, lead) -> list of plain-English reasons (empty list = fine to show Akhil). lead is a dict with optional keys: website_text (str), opted_out (bool), intros_sent (int). Reasons, each its own string starting with the short code in brackets: (placeholder) any {name} style or [NAME] style placeholder left in the text; (links) more than one http:// or https:// link; (optout) no opt-out line: the text must contain one of the words stop, unsubscribe, opt out, వద్దు, नहीं चाहिए, vaddu, nahi chahiye (case-insensitive); (long) more than 60 words, counted with text.split(); (phone) a run of 10 or more digits (spaces and hyphens allowed between digits) in the text whose digits do not appear in lead['website_text']; (opted-out) lead['opted_out'] is true; (twice) lead['intros_sent'] is 1 or more. Raise TypeError if text is not a str. Nothing is sent by this file. The test file uses unittest, adds its own folder to sys.path like test_leadfinder.py does, and covers every reason and a clean intro that passes.",
+   "check": [
+    "python3 01-botbhai/botbhai/leadfinder/test_presend.py"
+   ],
+   "created": "2026-12-24T22:34:32Z",
+   "tries": 2,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2026-12-25T00:53:06Z",
+   "pr": 314,
+   "merged_at": "2026-12-25 06:48 IST",
+   "merged_sha": "5fe2797d36287df7f63d3bafe707521a086d3e88",
+   "tested_sha": "d377a1e9e7ced3d6e486250ce7720306e5bf9994"
+  },
+  {
+   "id": "T-A113-fixlist",
+   "kind": "task",
+   "product": "b4",
+   "priority": "P1",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Turn store reviews and goodbye answers into a weekly fix list",
+   "why": "Tab Lifeboat gets feedback from three places and nobody turns it into work. A ranked list tells the builder what users actually want fixed first.",
+   "evidence": "ROADMAP A113",
+   "files": [
+    "04-extensions/feedback-loop/fixlist.py",
+    "04-extensions/feedback-loop/test_fixlist.py"
+   ],
+   "new_files": [
+    "04-extensions/feedback-loop/fixlist.py",
+    "04-extensions/feedback-loop/test_fixlist.py"
+   ],
+   "read": [
+    "04-extensions/docs/feedback-forms.md"
+   ],
+   "change": "Write fixlist.py with group(items) and to_markdown(groups, week). items is a list of dicts: {source: 'review'|'uninstall'|'support', text: str, stars: int or None, at: 'YYYY-MM-DD'}. group() sorts each item into one topic by keywords, first match wins, in this order: 'lost tabs' (lost, gone, disappeared, missing, not restored, crash), 'sync or backup' (sync, backup, drive, export, import), 'slow' (slow, lag, freeze, memory), 'confusing' (confusing, how do i, can't find, where is, difficult), 'wish' (wish, please add, would love, feature), else 'other'. It returns a list of dicts {topic, count, avg_stars (rounded to 1 decimal, None when no stars), examples (up to 3 texts, each cut to 140 characters, newlines turned to spaces, e-mail addresses and runs of 7 or more digits replaced by '[hidden]')}, sorted by count, then by lowest avg_stars (None last), then topic name. Skip items whose text is empty or not a str. to_markdown() returns a heading '# Fix list, week ' + week, one line per group, and for an empty list the line 'No feedback this week.' A command line `python3 fixlist.py reviews.json 2026-W52` reads a JSON list and prints the markdown; a missing file prints a clear message and exits 1. The test uses unittest and covers ranking, hidden personal details, the empty list and bad items.",
+   "check": [
+    "python3 04-extensions/feedback-loop/test_fixlist.py"
+   ],
+   "created": "2026-12-24T22:34:32Z",
+   "tries": 0
+  },
+  {
+   "id": "T-A111-policy-lint",
+   "kind": "task",
+   "product": "b4",
+   "priority": "P1",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Chrome store rule check for a built extension folder",
+   "why": "A rejected upload costs days. A check that reads the built extension catches the usual refusal reasons before anyone uploads.",
+   "evidence": "ROADMAP A111",
+   "files": [
+    "04-extensions/store-check/store_rules.py",
+    "04-extensions/store-check/test_store_rules.py"
+   ],
+   "new_files": [
+    "04-extensions/store-check/store_rules.py",
+    "04-extensions/store-check/test_store_rules.py"
+   ],
+   "read": [],
+   "change": "Write store_rules.py with check(folder) -> list of (level, message), level 'FAIL' or 'WARN'. It reads manifest.json in folder. FAIL: file missing or not valid JSON; manifest_version is not 3; name or version missing; version is not 1 to 4 whole numbers separated by dots; a permission '<all_urls>' or 'http://*/*' or 'https://*/*' in permissions or host_permissions; 'unsafe-eval' or an http(s) address in the script-src part of content_security_policy.extension_pages; any .js file under folder that contains 'eval(' or 'new Function(' or loads a remote script (importScripts('http or a <script src=\"http in an .html file). WARN: description missing or longer than 132 characters; no 128 icon; permissions 'history', 'cookies', 'webRequest', 'debugger' present (say each needs a written reason in the store form); a .map file in the folder. Values starting with '__MSG_' are fine. Never follow links outside the folder; skip files over 5 MB. Command line: `python3 store_rules.py <folder>` prints one line per finding and exits 1 when there is any FAIL, else 0 with 'Store rules: OK'. The test uses unittest and temporary folders: one clean manifest that gives no FAIL, and one bad case for each rule.",
+   "check": [
+    "python3 04-extensions/store-check/test_store_rules.py"
+   ],
+   "created": "2026-12-24T22:34:32Z",
+   "tries": 0
+  },
+  {
+   "id": "T-b6-spend-jump",
+   "kind": "task",
+   "product": "b6",
+   "priority": "P0",
+   "status": "failed",
+   "why_status": "tests failed: $ python3 06-finops/tests/test_spend_jump.py\nexit 1\nTraceback (most recent call last):\n  File \"/tmp/kl-build-_wxc6dwm/06-finops/tests/test_spend_jump.py\", line 6, in <module>\n    from spend_jump import explain\nModuleNotFoundError: No module named 'spend_jump'\n",
+   "title": "Explain a jump in AI spend in one plain sentence",
+   "why": "A Ledger Peaks customer sees a higher bill and asks why. One sentence that names the model and the team saves them an hour.",
+   "evidence": "06-finops/PLAN.md, daily AI spend",
+   "files": [
+    "06-finops/src/insight/spend_jump.py",
+    "06-finops/tests/test_spend_jump.py"
+   ],
+   "new_files": [
+    "06-finops/src/insight/spend_jump.py",
+    "06-finops/tests/test_spend_jump.py"
+   ],
+   "read": [],
+   "change": "Write spend_jump.py with explain(rows, day). rows is a list of dicts {day: 'YYYY-MM-DD', model: str, team: str, usd: number}. Compare the total of `day` with the average total of the up to 7 earlier days that have data. Return a dict {total, usual, change_pct (rounded whole number, None when usual is 0), driver: {model, team, extra} for the model+team pair with the biggest rise over its own average of the same earlier days, sentence}. sentence examples: '2026-12-24 cost 42.00, 40% above the usual 30.00. Most of the rise is gpt-4o in Support (+9.50).' and, when the change is within 10% either way, '2026-12-24 cost 30.50, about the usual 30.00.' and, with no earlier days, 'Not enough history yet to say if 2026-12-24 is unusual.' Ignore rows with a negative, missing or non-number usd (bool counts as non-number) and count them in 'skipped'. Raise ValueError when day is not a real YYYY-MM-DD date. The test uses unittest and covers the rise, the drop, the flat day, no history, bad rows and a bad date.",
+   "check": [
+    "python3 06-finops/tests/test_spend_jump.py"
+   ],
+   "created": "2026-12-24T22:34:32Z",
+   "tries": 2,
+   "coder_model": "local/gpt-oss-20b",
+   "last_try": "2026-12-24T23:56:55Z"
+  },
+  {
+   "id": "T-A487-optout",
+   "kind": "task",
+   "product": "b1",
+   "priority": "P1",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Know when a lead asks us to stop, in five languages",
+   "why": "A lead who says stop must never hear from us again, also when they say it in Telugu, Hindi, Tenglish or Hinglish.",
+   "evidence": "ROADMAP A487",
+   "files": [
+    "01-botbhai/botbhai/leadfinder/opt_out.py",
+    "01-botbhai/botbhai/leadfinder/test_opt_out.py"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/leadfinder/opt_out.py",
+    "01-botbhai/botbhai/leadfinder/test_opt_out.py"
+   ],
+   "read": [],
+   "change": "Write opt_out.py with is_opt_out(reply) -> bool: true when a lead's reply asks to stop, in English (stop, unsubscribe, not interested, remove me, don't message), Telugu (వద్దు, మెసేజ్ చేయకండి), Hindi (नहीं चाहिए, मत भेजो, बंद करो), Tenglish (vaddu, message cheyyakandi) and Hinglish (nahi chahiye, mat bhejo, band karo); match whole words or phrases, so 'nonstop service' or 'bus stop near you?' alone must be handled: treat the single word stop as opt-out only when the reply is 4 words or fewer and does not contain 'bus'. In Telugu and Hindi do not use \\b in a regular expression (it breaks on vowel signs): split the reply on spaces and punctuation and compare whole words. Raise TypeError if reply is not a str. The test uses unittest and covers each language, the two false alarms and an ordinary question.",
+   "check": [
+    "python3 01-botbhai/botbhai/leadfinder/test_opt_out.py"
+   ],
+   "created": "2026-12-24T22:34:32Z",
+   "tries": 0
+  },
+  {
+   "id": "T-A543-1225",
+   "kind": "task",
+   "product": "b1",
+   "priority": "P2",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Implement rate-limited sign-in help logic and audit logging",
+   "why": "This step isolates the backend logic for the 'send sign-in help' feature (rate limiting and audit logging) which is a prerequisite for the UI button. It avoids Supabase dependencies by using standard library mocks, allowing the coding model to finish the core security and logging logic with an automatic test.",
+   "evidence": "ROADMAP A543, planned by qwen/qwen3.8-27b",
+   "files": [
+    "01-botbhai/botbhai/core/signin_help.js",
+    "01-botbhai/botbhai/core/signin_help.test.js"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/core/signin_help.js",
+    "01-botbhai/botbhai/core/signin_help.test.js"
+   ],
+   "read": [
+    "01-botbhai/botbhai/core/guard.test.js"
+   ],
+   "change": "Create a new module `01-botbhai/botbhai/core/signin_help.js` that exports a function `requestSignInHelp(email, lastAttempt)`. It must enforce a rate limit (e.g., max 3 requests per hour per email) and return an object `{ success: boolean, reason: string, auditEntry: object }`. The `auditEntry` should contain `action: 'signin_help_requested'`, `email`, `timestamp`, and `status`. If rate limited, `success` is false and `reason` is 'rate_limited'. If successful, `success` is true. Create a test file `01-botbhai/botbhai/core/signin_help.test.js` that verifies: 1) First request succeeds and logs audit entry. 2) Fourth request within an hour fails with 'rate_limited'. 3) Audit entry structure is correct.",
+   "check": [
+    "node --test 01-botbhai/botbhai/core/signin_help.test.js"
+   ],
+   "created": "2026-12-25T00:11:50Z",
+   "tries": 0
+  },
+  {
+   "id": "T-A232-1225",
+   "kind": "task",
+   "product": "b4",
+   "priority": "P2",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Add script to generate Netlify security headers file",
+   "why": "Provides the first concrete step toward moving the Tab Lifeboat site to a host that sends required security headers, enabling automated verification that the headers are present before deployment.",
+   "evidence": "ROADMAP A232, planned by @cf/openai/gpt-oss-120b",
+   "files": [
+    "04-extensions/site/build.mjs",
+    "04-extensions/site/generate_security_headers.py",
+    "04-extensions/site/test_generate_security_headers.py"
+   ],
+   "new_files": [
+    "04-extensions/site/generate_security_headers.py",
+    "04-extensions/site/test_generate_security_headers.py"
+   ],
+   "read": [
+    "04-extensions/site/build.mjs"
+   ],
+   "change": "Introduce a Python script that writes a Netlify `_headers` file containing `Content-Security-Policy: frame-ancestors 'self'`, `X-Content-Type-Options: nosniff`, and `Permissions-Policy: geolocation=()`. Add a unit test that runs the script in a temporary directory and asserts the generated file includes all three headers. The script is idempotent and creates missing directories.",
+   "check": [
+    "python3 04-extensions/site/test_generate_security_headers.py"
+   ],
+   "created": "2026-12-25T00:51:38Z",
+   "tries": 0
+  },
+  {
+   "id": "T-A349-1225",
+   "kind": "task",
+   "product": "b1",
+   "priority": "P2",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Implement lead retention filter for 1‑year deletion policy",
+   "why": "Provides the core logic to identify leads that must be deleted after 365 days unless they are customers, moving the DPDP compliance work forward without external dependencies.",
+   "evidence": "ROADMAP A349, planned by @cf/openai/gpt-oss-120b",
+   "files": [
+    "01-botbhai/botbhai/leadfinder/leadfinder.py",
+    "01-botbhai/botbhai/leadfinder/retention.py",
+    "01-botbhai/botbhai/leadfinder/test_retention.py"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/leadfinder/retention.py",
+    "01-botbhai/botbhai/leadfinder/test_retention.py"
+   ],
+   "read": [
+    "01-botbhai/botbhai/leadfinder/leadfinder.py",
+    "01-botbhai/botbhai/leadfinder/test_leadfinder.py"
+   ],
+   "change": "Add a pure‑Python function `filter_old_leads` that takes an iterable of lead dicts (each with an ISO‑8601 `timestamp` and optional `is_customer` flag) and returns only the leads that should be retained according to the 1‑year rule. The function defaults to the current UTC time, uses a configurable retention period, and raises a clear error on malformed timestamps. Include a unit test covering typical, edge‑case, and error scenarios.",
+   "check": [
+    "python3 01-botbhai/botbhai/leadfinder/test_retention.py"
+   ],
+   "created": "2026-12-25T00:51:38Z",
+   "tries": 0
   }
  ]
 }

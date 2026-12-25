@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-25T10:30:16Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-25T10:59:11Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -42,10 +42,11 @@ _Updated 2026-12-25T10:30:16Z. Stars from reviewer scores, real outcomes and Sir
 | 36 | Market validation analyst (`rnd-market-validator`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 37 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 38 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 39 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 39 | Solutions architect (`sales-solutions`) | Sales | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 40 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 98 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 5 (0) | keep |
 | 99 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 3 (0) | keep |
 | 100 | Security compliance (`sec-compliance`) | Security | ★★★ 3.0 provisional | 2 (0) | keep |
 | 101 | Pricing analyst (`product-pricing`) | Product | ★★★ 3.0 provisional | 1 (0) | keep |
 
-58 roles have no finished tasks yet (they start at the company average).
+57 roles have no finished tasks yet (they start at the company average).

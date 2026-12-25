@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T10:30:16Z",
+ "at": "2026-12-25T10:59:11Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -677,9 +677,9 @@
    "agent": "Solutions architect",
    "role": "sales-solutions",
    "dept": "sales",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.5,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Deal desk",
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T10:30:16Z",
+ "updated": "2026-12-25T10:59:11Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -951,7 +951,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.18,
+   "score": 3.17,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1263,7 +1263,7 @@
    "tasks": 5,
    "good": 1,
    "stars": 3.0,
-   "score": 3.0,
+   "score": 2.99,
    "rank_score": 0.0362,
    "provisional": true,
    "action": "keep",
@@ -1743,7 +1743,7 @@
    "tasks": 24,
    "good": 21,
    "stars": 4.0,
-   "score": 4.0,
+   "score": 3.99,
    "rank_score": 0.69,
    "provisional": false,
    "action": "keep",
@@ -1824,10 +1824,10 @@
   "sales-solutions": {
    "name": "Solutions architect",
    "dept": "sales",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.39,
+   "score": 3.25,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1851,7 +1851,7 @@
    "tasks": 5,
    "good": 0,
    "stars": 3.0,
-   "score": 3.05,
+   "score": 3.04,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2140,7 +2140,7 @@
   "design": 0.896,
   "content": 0.662,
   "marketing": 0.592,
-  "sales": 0.625,
+  "sales": 0.608,
   "customer": 0.384,
   "finance": 0.5,
   "legal": 0.682

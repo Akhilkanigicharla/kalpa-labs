@@ -1,0 +1,62 @@
+name: agents-redo
+# One-off proof run (25 Dec 2026) on the claims-check branch: the free agents redo three Tab Lifeboat drafts (FAQ, outreach
+# reply, SEO page) with the new fact sheet and gates. Nothing is posted; results go to the agents-redo-preview branch.
+on:
+  push:
+    branches: [feat/claims-check]
+    paths: [".github/workflows/agents-redo.yml", "00-hq/agents/**", "00-hq/marketing/launch/tab-lifeboat-facts.md"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: agents-redo, cancel-in-progress: true }
+jobs:
+  redo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Queue the three Tab Lifeboat recipes as fresh tasks
+        run: |
+          python3 - <<'PY'
+          import json, datetime
+          d = json.load(open("00-hq/agents/recurring.json"))
+          today = datetime.date.today().strftime("%Y%m%d")
+          want = ("Customer FAQ for Tab Lifeboat", "Outreach drafts for Tab Lifeboat", "SEO page draft for Tab Lifeboat")
+          tasks = []
+          for r in d["recipes"]:
+              if r.get("world") == "b4" and r["title"].startswith(want):
+                  t = {k: v for k, v in r.items() if k not in ("days",)}
+                  t.update(id=f"REDO-b4-{len(tasks)+1}-{today}", world="b4redo", priority="P0", status="todo",
+                           created=datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ"))
+                  tasks.append(t)
+          json.dump(tasks, open("00-hq/tasks/b4redo.json", "w"), indent=1)
+          print(len(tasks), "tasks")
+          PY
+      - name: Free agents write and check them
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+          KL_PREFER: gemini
+        run: |
+          python3 00-hq/agents/runner.py --world b4redo --max 3 || true
+          python3 00-hq/agents/runner.py --world b4redo --max 3 || true   # second pass takes any FIX notes
+      - name: Fact gate on what they wrote
+        run: |
+          mkdir -p /tmp/out
+          ls 00-hq/knowledge/REDO-b4-* 2>/dev/null | tee /tmp/out/files.txt || true
+          if [ -s /tmp/out/files.txt ]; then xargs python3 00-hq/agents/claims_check.py tab-lifeboat-facts.md < /tmp/out/files.txt | tee /tmp/out/claims-check.txt || true; fi
+          cp 00-hq/knowledge/REDO-b4-* /tmp/out/ 2>/dev/null || true
+          cp 00-hq/tasks/b4redo.json /tmp/out/
+      - name: Results to the agents-redo-preview branch (drafts only, nothing published)
+        run: |
+          git config user.name "kalpa-agents"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git checkout --orphan agents-redo-preview
+          git rm -rq --cached . && git clean -fdqx
+          cp -r /tmp/out/. .
+          git add . && git commit -qm "agents redo: Tab Lifeboat drafts ${GITHUB_SHA::8}"
+          git push -f origin agents-redo-preview

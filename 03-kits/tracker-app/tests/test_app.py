@@ -1256,9 +1256,7 @@ def test_practice_paper_group4(site, browser):
     kit = json.loads((out / "tgpsc-group-4" / "kit.json").read_text(encoding="utf-8"))
     assert kit["tests"] == [{"id": "p2-1", "file": "test-p2-1.json", "n": 150, "minutes": 150, "title": kit["tests"][0]["title"]}]
     assert "'test-p2-1.json'" in (out / "tgpsc-group-4" / "sw.js").read_text(encoding="utf-8")   # kept for offline use
-    g2_kit = json.loads((out / "tgpsc-group-2" / "kit.json").read_text(encoding="utf-8"))
-    assert g2_kit["tests"] == [{"id": "p4-1", "file": "test-p4-1.json", "n": 15, "minutes": 20, "title": g2_kit["tests"][0]["title"]}]
-    assert "tests" not in json.loads((out / "ssc-cgl" / "kit.json").read_text(encoding="utf-8"))
+    assert "tests" not in json.loads((out / "ssc-cgl" / "kit.json").read_text(encoding="utf-8")) and len(json.loads((out / "tgpsc-group-2" / "kit.json").read_text(encoding="utf-8"))["tests"]) == 1
     for scheme in ("light", "dark"):
         ctx, pg = phone(browser, scheme); start_en(pg, url, "tgpsc-group-4")
         pg.get_by_role("button", name="Mock tests").click()

@@ -496,6 +496,7 @@
    "standards": [
     "00-hq/design/ENGINEERING-CHECKS.md",
     "00-hq/PROJECT-DOCS.md",
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -570,6 +571,7 @@
    "standards": [
     "00-hq/design/ENGINEERING-CHECKS.md",
     "00-hq/PROJECT-DOCS.md",
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -728,6 +730,7 @@
    "machine": [],
    "aliases": [],
    "standards": [
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -754,6 +757,7 @@
    ],
    "aliases": [],
    "standards": [
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -898,6 +902,7 @@
    "standards": [
     "00-hq/design/LAUNCH-20.md",
     "00-hq/audit/reel-checklists-2026-12-17.md",
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -943,6 +948,7 @@
    "machine": [],
    "aliases": [],
    "standards": [
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -1146,6 +1152,7 @@
     "Rekha"
    ],
    "standards": [
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -1170,6 +1177,7 @@
    ],
    "aliases": [],
    "standards": [
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -1192,6 +1200,7 @@
    "machine": [],
    "aliases": [],
    "standards": [
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -1215,6 +1224,7 @@
     "Chitra"
    ],
    "standards": [
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -1239,6 +1249,7 @@
    "machine": [],
    "aliases": [],
    "standards": [
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -1267,6 +1278,7 @@
    "standards": [
     ".claude/skills/humanizer/SKILL.md",
     "00-hq/design/BRAND-WORDS.md",
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -1289,6 +1301,7 @@
    "machine": [],
    "aliases": [],
    "standards": [
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",
@@ -1312,6 +1325,7 @@
     "Lens"
    ],
    "standards": [
+    "00-hq/design/UI-155.md",
     "00-hq/design/UX-PATTERNS.md",
     "00-hq/design/DESIGN-POLISH.md",
     "00-hq/design/DESIGN-SYSTEM.md",

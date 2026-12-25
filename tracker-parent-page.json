@@ -1,0 +1,19 @@
+{
+ "id": "tracker-parent-page",
+ "title": "Study tracker: one page that tells a student why to open it every day",
+ "waits": "team",
+ "world": "b3",
+ "next": [
+  "Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises."
+ ],
+ "read": [
+  "00-hq/agents/company-facts.md",
+  "00-hq/site/llms.txt"
+ ],
+ "role": "content-copywriter",
+ "checker": "content-fact-checker",
+ "proof": "under 180 words, every fact from the files",
+ "status": "open",
+ "touched": "2026-12-25T07:12:26+00:00",
+ "at": "2026-12-25T07:12:26+00:00"
+}

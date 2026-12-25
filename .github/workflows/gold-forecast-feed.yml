@@ -1,13 +1,11 @@
 # A562 (v2.0): hourly 24-hour gold forecast for the EA's desk rule (Execution/CForecastGate.mqh).
 # Computes P(gold higher in 24 h) on a free runner and writes it to kalpa_forecast.csv on the gold bot server (demo,
 # v2.0 since 23 Dec 2026 on Akhil's "you figure out the best way for our bot"). Set the repository variable
-# GOLD_FORECAST_FEED to "off" to stop writing; v1.9 never reads the file. Schedules run from the default branch once merged.
+# GOLD_FORECAST_FEED to "off" to stop writing; v1.9 never reads the file. Started every hour the gold market is open by the
+# Oracle timer (00-hq/n8n-oracle/kalpa_timer.py), a missed start by oracle-backup.yml: no cron of its own (A593, 25 Dec 2026).
 name: gold-forecast-feed
 on:
   workflow_dispatch:
-  schedule:
-    - cron: "5 * * * 1-5"
-    - cron: "5 22,23 * * 0"
   push:
     branches: [research/topdown-brain]
     paths: ["07-trading/research/forecast_feed.py", ".github/workflows/gold-forecast-feed.yml"]

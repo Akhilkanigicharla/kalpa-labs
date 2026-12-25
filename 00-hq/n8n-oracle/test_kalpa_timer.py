@@ -20,10 +20,13 @@ check(D(U(18, 50)) == ["agents.yml", "heartbeat.yml"], ":50 of an even hour adds
 check(D(U(19, 50)) == ["agents.yml"], "odd hour: no heartbeat")
 check(D(U(15, 30)) == ["daily-brief.yml", "promo-autopilot.yml?action=cycle"], "21:00 IST daily brief (and a marketing cycle)")
 check(D(U(15, 35)) == [], "nothing at :35")
-check(D(U(3, 5)) == ["worlds-health.yml"], "worlds health hourly (03:05 = 08:35 IST note)")
+check(D(U(3, 5)) == ["worlds-health.yml", "gold-forecast-feed.yml"], "worlds health hourly (03:05 = 08:35 IST note), gold forecast hourly")
+_g = lambda day, h: "gold-forecast-feed.yml" in K.due(datetime(2026, 12, day, h, 5, tzinfo=timezone.utc))
+check(all(_g(d, h) for d in (14, 15, 16, 17) for h in range(24)) and _g(18, 21) and not _g(18, 22) and not _g(19, 12) and not _g(20, 21) and _g(20, 22),
+      "gold forecast every hour the gold market is open: Sunday 22:05 to Friday 21:05 UTC")
 check(D(U(3, 10)) == ["live-rooms.yml"] and D(U(4, 10)) == [] and D(U(19, 10)) == [], "live rooms odd hours 03-17")
 check("gold-demo-daily.yml" in D(U(16, 30)), "gold demo check 22:00 IST on a weekday")
-check(sum(len(K.due(U(h, m))) for h in range(24) for m in range(0, 60, 5)) == 48 + 12 + 1 + 24 + 8 + 1 + 1 + 11 + 8 + 5 + 1 + 2 + 33 + 96 + 48 + 4 + 6, "309 starts on an odd weekday (daily CEO job, 10 builds, morning report, job alerts, 5 deals slots, 35 marketing runs, 96 Map Story order runs, 48 money scout runs, 4 research desk and 6 Notion syncs included)")
+check(sum(len(K.due(U(h, m))) for h in range(24) for m in range(0, 60, 5)) == 48 + 12 + 1 + 24 + 8 + 1 + 1 + 11 + 8 + 5 + 1 + 2 + 33 + 96 + 48 + 4 + 6 + 22, "331 starts on an odd weekday (daily CEO job, 10 builds, morning report, job alerts, 5 deals slots, 35 marketing runs, 96 Map Story order runs, 48 money scout runs, 4 research desk, 6 Notion syncs, and 22 gold forecasts included)")
 check(all("map-story-orders.yml?self_test=false" in K.due(U(h, m)) for h in range(24) for m in (5, 20, 35, 50))
       and not any(j.startswith("map-story") for j in K.due(U(3, 10)) + K.due(U(3, 0))), "Map Story orders every 15 minutes, real orders")
 check("promo-autopilot.yml?action=plan" in D(U(0, 30)) and "promo-autopilot.yml?action=plan" in D(U(12, 30))
@@ -43,7 +46,7 @@ check(D(U(1, 45)) == ["job-alerts.yml", "money-scout.yml"] and D(U(15, 45)) == [
       and "job-alerts.yml" not in D(U(2, 45)) and D(U(17, 45)) == ["money-scout.yml"],
       "job alerts 07:15-21:15 IST every 2 h")
 check(D(U(8, 15)) == ["money-scout.yml"] and D(U(8, 45)) == ["money-scout.yml"], "money scout every 30 min")
-check(D(U(3, 35)) == ["deals-poster.yml"] and D(U(7, 5)) == ["worlds-health.yml", "deals-poster.yml"]
+check(D(U(3, 35)) == ["deals-poster.yml"] and D(U(7, 5)) == ["worlds-health.yml", "gold-forecast-feed.yml", "deals-poster.yml"]
       and "deals-poster.yml" in D(U(16, 5)) and "deals-poster.yml" in D(U(12, 5)) and "deals-poster.yml" in D(U(14, 35)), "deals poster 5 min after each IST slot")
 check("deals-poster.yml" not in D(U(5, 5)) and "deals-poster.yml" in D(datetime(2026, 12, 13, 5, 5, tzinfo=timezone.utc)),
       "Sunday money tip 10:35 IST only on Sundays")

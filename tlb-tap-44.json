@@ -1,0 +1,41 @@
+{
+ "id": "tlb-tap-44",
+ "title": "Tab Lifeboat: every link and button on the settings page is big enough to tap",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "waits": "builder",
+ "world": "b4",
+ "role": "eng-accessibility",
+ "checker": "qa-usability",
+ "proof": "the new test plus a before and after picture",
+ "ui_rules": [
+  "ux-18"
+ ],
+ "spec": {
+  "title": "Tab Lifeboat: every link and button on the settings page is big enough to tap",
+  "why": "Fifteen places are smaller than a fingertip, for example the \"Already paid?\" link at 21 px high.",
+  "change": "In 04-extensions/src/entrypoints/options/options.css give summary elements, buttons and links that act as buttons a minimum height of 44px: the general summary rule, .jump a inside the narrow-screen media query (36px today) and any button rule under 44px. Use min-height with inline-flex and align-items center; change no colour, font or margin. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test parses options.css, fails on any min-height or height between 1px and 43px in a rule whose selector contains button, summary, .btn or .jump a, and checks that a rule for plain summary sets min-height 44px or more.",
+  "files": [
+   "04-extensions/src/entrypoints/options/options.css"
+  ],
+  "new_files": [
+   "04-extensions/src/tests/test_tap_size.py"
+  ],
+  "read": [
+   "04-extensions/src/entrypoints/options/index.html"
+  ],
+  "check": [
+   "python3 04-extensions/src/tests/test_tap_size.py"
+  ],
+  "world": "b4",
+  "priority": "P0",
+  "role": "eng-accessibility",
+  "ui_rules": [
+   "ux-18"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T02:33:59+00:00",
+ "at": "2026-12-25T02:33:59+00:00"
+}

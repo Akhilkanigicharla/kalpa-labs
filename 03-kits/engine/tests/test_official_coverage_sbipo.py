@@ -160,4 +160,4 @@ def test_sources_are_official_and_dated():
     assert SHEET["sources"][0] == SHEET["official_url"] == "https://sbi.co.in/web/careers" and len(SHEET["sources"]) >= 3
     assert all(re.match(r"https://sbi\.(co|bank)\.in/", u) for u in SHEET["sources"])
     assert SHEET["sources"][1] in HEADER and SHEET["sources"][2] in HEADER and SHEET["sources"][0] in HEADER
-    assert SHEET["checked"] == "2026-12-05" and SHEET["id"] == "sbi-po"
+    assert SHEET["checked"] == "2026-12-26" and SHEET["id"] == "sbi-po"

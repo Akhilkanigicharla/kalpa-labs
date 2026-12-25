@@ -123,4 +123,4 @@ def test_pattern_claims_only_what_the_notification_states():
 def test_sources_are_official_and_dated():
     assert SHEET["sources"][0] == SHEET["official_url"] == "https://www.ibps.in" and len(SHEET["sources"]) >= 3
     assert all(u.startswith("https://www.ibps.in") for u in SHEET["sources"]) and SHEET["sources"][2] in HEADER and SHEET["sources"][1] in HEADER
-    assert SHEET["checked"] == "2026-12-05" and SHEET["id"] == "ibps-po"
+    assert SHEET["checked"] == "2026-12-26" and SHEET["id"] == "ibps-po"

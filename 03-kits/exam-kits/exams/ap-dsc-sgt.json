@@ -61,7 +61,7 @@
   "https://www.adda247.com/teaching-jobs-exam/ap-dsc-syllabus/",
   "https://www.jagranjosh.com/articles/ap-dsc-syllabus-2025-download-pdf-1732695199-1"
  ],
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "resources": {
   "checked": "2026-12-25",
   "official": [
@@ -71,5 +71,141 @@
    }
   ],
   "official_only": true
+ },
+ "topics_detail": {
+  "AP & India Current Affairs: schemes, governance, awards, sports & environment": [
+   {
+    "en": "Andhra Pradesh & India Current Affairs + State Welfare Schemes",
+    "te": "ఆంధ్రప్రదేశ్, భారత వర్తమాన అంశాలు, రాష్ట్ర సంక్షేమ పథకాలు"
+   },
+   {
+    "en": "Governance, Awards, Sports, Science & Environment Updates",
+    "te": "పరిపాలన, అవార్డులు, క్రీడలు, సైన్స్, పర్యావరణ అంశాలు"
+   }
+  ],
+  "Static GK: Indian & Andhra Pradesh History, Geography, Polity and Economy": [
+   {
+    "en": "Indian History, National Movement, Constitution, Polity & Economy",
+    "te": "భారత చరిత్ర, జాతీయోద్యమం, రాజ్యాంగం, రాజనీతి, ఆర్థిక వ్యవస్థ"
+   },
+   {
+    "en": "India & AP Geography + AP History, Culture & Literature",
+    "te": "భారత-AP భూగోళశాస్త్రం, AP చరిత్ర, సంస్కృతి, సాహిత్యం"
+   }
+  ],
+  "History of Education in India, Teacher Empowerment & Constitutional Provisions": [
+   {
+    "en": "Pre- & Post-Independence Education Committees (Macaulay to Kothari)",
+    "te": "స్వాతంత్ర్య పూర్వ, అనంతర విద్యా కమిటీలు (మెకాలే నుండి కొఠారి వరకు)"
+   },
+   {
+    "en": "Constitutional Provisions for Education, SCERT, NCERT, DIET & Teacher Empowerment",
+    "te": "విద్యకు రాజ్యాంగ రక్షణలు, SCERT, NCERT, DIET, ఉపాధ్యాయ సాధికారత"
+   }
+  ],
+  "RTE Act 2009, NCF 2005, NEP 2020 & Child Rights": [
+   {
+    "en": "RTE Act 2009 (Sections, Pupil-Teacher Ratio, Free Education) & Child Rights",
+    "te": "విద్యా హక్కు చట్టం 2009, బాలల హక్కులు"
+   },
+   {
+    "en": "NCF 2005, NEP 2020 (5+3+3+4 Structure, FLN) & School Curriculum",
+    "te": "NCF 2005, NEP 2020 (5+3+3+4 విధానం, FLN), పాఠ్యప్రణాళిక"
+   }
+  ],
+  "Child Development & Individual Differences (Primary Stage)": [
+   {
+    "en": "Human Growth & Development: Infancy, Childhood & Primary Stage",
+    "te": "మానవ పెరుగుదల, వికాసం: శైశవ, బాల్య దశలు"
+   },
+   {
+    "en": "Individual Differences: Intelligence, Aptitude, Personality & Creativity",
+    "te": "వైయక్తిక భేదాలు: ప్రజ్ఞ, సహజ సామర్థ్యం, మూర్తిమత్వం, సృజనాత్మకత"
+   }
+  ],
+  "Learning Theories, Intelligence, Personality, Motivation & Inclusive Education": [
+   {
+    "en": "Learning Theories (Pavlov, Skinner, Thorndike, Piaget, Vygotsky)",
+    "te": "అభ్యసన సిద్ధాంతాలు (పావ్‌లోవ్, స్కిన్నర్, థార్న్‌డైక్, పియాజె, వైగాట్స్కీ)"
+   },
+   {
+    "en": "Motivation, Memory, Learning Disabilities (Dyslexia) & Inclusive Education",
+    "te": "ప్రేరణ, స్మృతి, అభ్యసన వైకల్యాలు, సమ్మిళిత విద్య"
+   }
+  ],
+  "Language I (Telugu etc.): content + methodology": [
+   {
+    "en": "తెలుగు కంటెంట్ (3–10 తరగతులు): పాఠ్యాంశాలు, కవులు, ప్రక్రియలు",
+    "te": "తెలుగు కంటెంట్ (3–10 తరగతులు): పాఠ్యాంశాలు, కవులు, ప్రక్రియలు"
+   },
+   {
+    "en": "తెలుగు వ్యాకరణం: సంధులు, సమాసాలు, అలంకారాలు, ఛందస్సు, పర్యాయపదాలు",
+    "te": "తెలుగు వ్యాకరణం: సంధులు, సమాసాలు, అలంకారాలు, ఛందస్సు, పర్యాయపదాలు"
+   },
+   {
+    "en": "తెలుగు బోధనా పద్ధతులు: LSRW, బోధనోపకరణాలు, పాఠ్యపథకం, మూల్యాంకనం",
+    "te": "తెలుగు బోధనా పద్ధతులు: LSRW, బోధనోపకరణాలు, పాఠ్యపథకం, మూల్యాంకనం"
+   }
+  ],
+  "English: content + methodology": [
+   {
+    "en": "English Grammar: Parts of Speech, Tenses, Voice, Speech & Clauses",
+    "te": "English Grammar: Parts of Speech, Tenses, Voice, Speech & Clauses"
+   },
+   {
+    "en": "Vocabulary, Comprehension, Synonyms, Antonyms & Phrasal Verbs",
+    "te": "Vocabulary, Comprehension, Synonyms, Antonyms & Phrasal Verbs"
+   },
+   {
+    "en": "English Methodology: Approaches, Methods, Phonetics, LSRW & CCE",
+    "te": "English Methodology: Approaches, Methods, Phonetics, LSRW & CCE"
+   }
+  ],
+  "Mathematics: content + methodology": [
+   {
+    "en": "Number System, Arithmetic, Ratio, Percentage, Profit-Loss & Interest",
+    "te": "సంఖ్యా వ్యవస్థ, అంకగణితం, నిష్పత్తి, శాతం, లాభనష్టాలు, వడ్డీ"
+   },
+   {
+    "en": "Algebra, Linear Equations, Geometry, Mensuration & Data Handling",
+    "te": "బీజగణితం, రేఖాగణితం, క్షేత్రమితి, దత్తాంశ నిర్వహణ"
+   },
+   {
+    "en": "Maths Methodology: Nature, Values, Methods, TLM & Remedial Teaching",
+    "te": "గణిత బోధనా పద్ధతులు: స్వభావం, విలువలు, TLM, లోపనివారణ బోధన"
+   }
+  ],
+  "Science: content + methodology": [
+   {
+    "en": "Physics & Chemistry (3–10): Motion, Light, Sound, Electricity, Acids & Metals",
+    "te": "భౌతిక-రసాయన శాస్త్రం (3–10): చలనం, కాంతి, ధ్వని, విద్యుత్, ఆమ్లాలు, లోహాలు"
+   },
+   {
+    "en": "Biology (3–10): Plants, Animals, Human Body, Nutrition, Diseases & Ecology",
+    "te": "జీవశాస్త్రం (3–10): మొక్కలు, జంతువులు, మానవ శరీరం, పోషణ, వ్యాధులు"
+   },
+   {
+    "en": "Science Methodology: Aims, Lab/Activity Methods, TLM & Evaluation",
+    "te": "విజ్ఞానశాస్త్ర బోధనా పద్ధతులు: లక్ష్యాలు, ప్రయోగ పద్ధతి, TLM, మూల్యాంకనం"
+   }
+  ],
+  "Social studies: content + methodology": [
+   {
+    "en": "Geography (3–10): Earth, Maps, Continents, India & Andhra Pradesh",
+    "te": "భూగోళశాస్త్రం (3–10): భూమి, పటాలు, ఖండాలు, భారతదేశం, ఆంధ్రప్రదేశ్"
+   },
+   {
+    "en": "History (3–10): Ancient, Medieval, Modern India, Freedom Struggle & AP",
+    "te": "చరిత్ర (3–10): ప్రాచీన, మధ్యయుగ, ఆధునిక భారతదేశం, ఆంధ్రప్రదేశ్ చరిత్ర"
+   },
+   {
+    "en": "Civics & Economics: Constitution, Governance, Rights, Production & Markets",
+    "te": "పౌరశాస్త్రం, ఆర్థికశాస్త్రం: రాజ్యాంగం, పరిపాలన, హక్కులు, ఉత్పత్తి, మార్కెట్లు"
+   },
+   {
+    "en": "Social Studies Methodology: Objectives, Approaches, TLM & Assessment",
+    "te": "సాంఘికశాస్త్ర బోధనా పద్ధతులు: ఉద్దేశాలు, విధానాలు, TLM, మూల్యాంకనం"
+   }
+  ]
  }
 }

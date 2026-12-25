@@ -115,7 +115,7 @@
   "https://www.ibps.in/index.php/rural-bank-xv/",
   "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification_Revised.pdf"
  ],
- "checked": "2026-12-05",
+ "checked": "2026-12-26",
  "resources": {
   "checked": "2026-12-25",
   "official": [
@@ -125,5 +125,187 @@
    }
   ],
   "official_only": true
+ },
+ "topics_detail": {
+  "Reasoning (Preliminary Examination test 1): 40 questions, 40 marks, 25 minutes": [
+   {
+    "en": "Linear & Circular Seating Arrangements (1-2 Variables)",
+    "te": "లీనియర్, వృత్తాకార సీటింగ్ అమరికలు"
+   },
+   {
+    "en": "Floor, Flat-Floor, Box & Scheduling (Day/Month/Year) Puzzles",
+    "te": "ఫ్లోర్, బాక్స్, నెల/సంవత్సర పజిల్స్"
+   },
+   {
+    "en": "Syllogism (Standard & Possibility) & Coded Inequalities",
+    "te": "సిలాజిజం, అసమానతలు (Inequalities)"
+   },
+   {
+    "en": "Blood Relations, Direction Sense & Order-Ranking",
+    "te": "రక్త సంబంధాలు, దిశల పరీక్ష, ర్యాంకింగ్"
+   },
+   {
+    "en": "Alphanumeric Series & Chinese/New-Pattern Coding-Decoding",
+    "te": "ఆల్ఫాన్యూమరిక్ శ్రేణులు, కోడింగ్-డీకోడింగ్"
+   }
+  ],
+  "Quantitative Aptitude (Preliminary Examination test 2): 40 questions, 40 marks, 20 minutes": [
+   {
+    "en": "Simplification, Approximation & BODMAS",
+    "te": "సూక్ష్మీకరణ, ఉజ్జాయింపు, BODMAS"
+   },
+   {
+    "en": "Number Series (Missing & Wrong Number)",
+    "te": "సంఖ్యా శ్రేణులు (లోపించిన, తప్పు సంఖ్యలు)"
+   },
+   {
+    "en": "Quadratic Equations (Comparing x and y)",
+    "te": "వర్గ సమీకరణాలు (x, y పోలిక)"
+   },
+   {
+    "en": "Percentages, Ratio & Proportion, Partnership & Ages",
+    "te": "శాతాలు, నిష్పత్తి-అనుపాతం, భాగస్వామ్యం, వయస్సులు"
+   },
+   {
+    "en": "Profit, Loss, Discount & Averages",
+    "te": "లాభం, నష్టం, డిస్కౌంట్, సగటు"
+   },
+   {
+    "en": "Simple Interest, Compound Interest & Mixtures-Alligation",
+    "te": "సాధారణ వడ్డీ, చక్రవడ్డీ, మిశ్రమాలు"
+   },
+   {
+    "en": "Time & Work, Pipes & Cisterns, Time-Speed-Distance, Boats & Trains",
+    "te": "కాలం-పని, పైపులు, కాలం-వేగం-దూరం, పడవలు, రైళ్లు"
+   },
+   {
+    "en": "Mensuration (2D/3D), Permutation-Combination & Probability",
+    "te": "క్షేత్రమితి, ప్రస్తారాలు-సంయోగాలు, సంభావ్యత"
+   }
+  ],
+  "Reasoning (Main Examination test 1): 40 questions, 50 marks, 30 minutes": [
+   {
+    "en": "Multi-Variable Mains Puzzles & Machine Input-Output",
+    "te": "మెయిన్స్ పజిల్స్, మెషీన్ ఇన్‌పుట్-అవుట్‌పుట్"
+   },
+   {
+    "en": "Reverse Syllogism, Coded Blood Relations & Coded Directions",
+    "te": "రివర్స్ సిలాజిజం, కోడెడ్ రక్త సంబంధాలు, దిశలు"
+   },
+   {
+    "en": "Critical Reasoning: Assumptions, Arguments, Conclusions & Course of Action",
+    "te": "క్రిటికల్ రీజనింగ్: ఊహలు, వాదనలు, తీర్మానాలు, చర్యలు"
+   },
+   {
+    "en": "Data Sufficiency (2 & 3 Statements)",
+    "te": "డేటా సఫిషియెన్సీ (2, 3 ప్రకటనలు)"
+   }
+  ],
+  "Computer Knowledge (Main Examination test 2): 40 questions, 20 marks, 15 minutes": [
+   {
+    "en": "Computer Fundamentals: Hardware, Software, Generations & Memory",
+    "te": "కంప్యూటర్ ప్రాథమికాంశాలు: హార్డ్‌వేర్, సాఫ్ట్‌వేర్, మెమరీ"
+   },
+   {
+    "en": "Operating Systems, MS Office (Word, Excel, PowerPoint) & Shortcuts",
+    "te": "ఆపరేటింగ్ సిస్టమ్స్, MS ఆఫీస్, షార్ట్‌కట్ కీలు"
+   },
+   {
+    "en": "Networking, Internet, Protocols (HTTP/TCP-IP) & DBMS Basics",
+    "te": "నెట్‌వర్కింగ్, ఇంటర్నెట్, ప్రోటోకాల్స్, DBMS"
+   },
+   {
+    "en": "Cyber Security (Malware, Firewall, Encryption) & Tech Abbreviations",
+    "te": "సైబర్ భద్రత, కంప్యూటర్ సంక్షిప్త రూపాలు"
+   }
+  ],
+  "General Awareness (Main Examination test 3): 40 questions, 40 marks, 15 minutes": [
+   {
+    "en": "Current Affairs (Last 6 Months): Schemes, Awards, Sports & Summits",
+    "te": "వర్తమాన అంశాలు (గత 6 నెలలు): పథకాలు, అవార్డులు, క్రీడలు"
+   },
+   {
+    "en": "Banking & Financial Awareness: RBI, NABARD, RRBs, UPI & Monetary Policy",
+    "te": "బ్యాంకింగ్ అవగాహన: RBI, NABARD, RRB లు, UPI, ద్రవ్య విధానం"
+   },
+   {
+    "en": "Static GK: National Parks, Dams, Currencies, Capitals & Union Budget",
+    "te": "స్టాటిక్ GK: జాతీయ ఉద్యానవనాలు, డ్యామ్‌లు, కేంద్ర బడ్జెట్"
+   }
+  ],
+  "English Language (Main Examination test 4 a, medium English): 40 questions, 40 marks, 30 minutes": [
+   {
+    "en": "Reading Comprehension (Economy, Social & Inference Questions)",
+    "te": ""
+   },
+   {
+    "en": "Cloze Test & Double/Single Fillers",
+    "te": ""
+   },
+   {
+    "en": "Error Spotting, Phrase Replacement & Sentence Improvement",
+    "te": ""
+   },
+   {
+    "en": "Para Jumbles / Sentence Rearrangement & Connectors",
+    "te": ""
+   },
+   {
+    "en": "Word Swap, Word Usage, Idioms & Vocabulary",
+    "te": ""
+   }
+  ],
+  "Hindi Language (Main Examination test 4 b, medium Hindi): 40 questions, 40 marks, 30 minutes": [
+   {
+    "en": "अपठित गद्यांश (Reading Comprehension) एवं शब्दावली",
+    "te": ""
+   },
+   {
+    "en": "त्रुटि पहचान, वाक्य सुधार एवं रिक्त स्थान (Cloze Test)",
+    "te": ""
+   },
+   {
+    "en": "मुहावरे-लोकोक्तियाँ, पर्यायवाची-विलोम एवं वाक्य पुनर्व्यवस्था",
+    "te": ""
+   }
+  ],
+  "Quantitative Aptitude (Main Examination test 5): 40 questions, 50 marks, 30 minutes": [
+   {
+    "en": "Tabular DI, Bar Graphs, Line Graphs & Pie Charts",
+    "te": "పట్టిక, బార్, లైన్, పై చార్ట్ DI"
+   },
+   {
+    "en": "Caselet DI, Missing DI & Radar/Web Graphs",
+    "te": "కేస్‌లెట్ DI, మిస్సింగ్ DI, రాడార్ గ్రాఫ్‌లు"
+   },
+   {
+    "en": "Arithmetic-Based & Probability-Based Mains DI",
+    "te": "అంకగణిత, సంభావ్యత ఆధారిత మెయిన్స్ DI"
+   },
+   {
+    "en": "Data Sufficiency & Quantity Comparison (Q1 vs Q2)",
+    "te": "డేటా సఫిషియెన్సీ, పరిమాణ పోలిక (Q1 vs Q2)"
+   },
+   {
+    "en": "Percentages, Ratio & Proportion, Partnership & Ages",
+    "te": "శాతాలు, నిష్పత్తి-అనుపాతం, భాగస్వామ్యం, వయస్సులు"
+   },
+   {
+    "en": "Profit, Loss, Discount & Averages",
+    "te": "లాభం, నష్టం, డిస్కౌంట్, సగటు"
+   },
+   {
+    "en": "Simple Interest, Compound Interest & Mixtures-Alligation",
+    "te": "సాధారణ వడ్డీ, చక్రవడ్డీ, మిశ్రమాలు"
+   },
+   {
+    "en": "Time & Work, Pipes & Cisterns, Time-Speed-Distance, Boats & Trains",
+    "te": "కాలం-పని, పైపులు, కాలం-వేగం-దూరం, పడవలు, రైళ్లు"
+   },
+   {
+    "en": "Mensuration (2D/3D), Permutation-Combination & Probability",
+    "te": "క్షేత్రమితి, ప్రస్తారాలు-సంయోగాలు, సంభావ్యత"
+   }
+  ]
  }
 }

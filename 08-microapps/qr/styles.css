@@ -161,3 +161,4 @@ fieldset.f{border:0;padding:0;margin:0;min-width:0}
 .file-pick .file-btn{display:inline-flex;gap:8px;align-items:center;justify-content:center;cursor:pointer;width:100%}
 .file-pick:focus-within .file-btn{outline:3px solid var(--accent);outline-offset:2px}
 .file-pick .hint:empty{display:none}
+.d-for{display:grid;gap:8px;padding:12px;margin:4px 0 8px;border-radius:14px;background:var(--soft);border:1px solid var(--rule)}.d-for.hidden{display:none}

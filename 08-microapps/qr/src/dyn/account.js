@@ -16,9 +16,17 @@
       q.put(C.STORE, keep ? key : null); // eng-check: ok the owner ticked "keep me signed in"; strict CSP, no third-party scripts
       plan();
       q.view("inView");
-      root.KQList.load(true);
-      return claimStored();
+      return saveDesign().then(function () { root.KQList.load(true); return claimStored(); });
     });
+  }
+
+  // Coming back from the free maker's "Save to this code": the design made there is saved with that code on the server.
+  function saveDesign() {
+    var q = KQ(), t = q.t(), job = null;
+    try { job = JSON.parse(sessionStorage.getItem("kq-save") || "null"); sessionStorage.removeItem("kq-save"); } catch (e) { job = null; }
+    if (!job || !/^qr_[A-Za-z0-9_-]{1,40}$/.test(String(job.code))) return Promise.resolve();
+    return q.call("PATCH", "/api/codes/" + encodeURIComponent(job.code) + "/design", { body: { design: job.design || null } })
+      .then(function () { U.toast(q.fmt(t.designSaved, { name: String(job.name || "").slice(0, 80) })); }, function (e) { U.toast(q.says(e), true); });
   }
 
   function plan() {
@@ -122,10 +130,15 @@
     $("#restoreForm").addEventListener("submit", restore);
     $("#delAcct").addEventListener("click", deleteAccount);
     $("#getPro").href = C.PAY_IN; $("#getProIntl").href = C.PAY_INTL;
-    var saved = q.get(C.STORE);
+    // Back from the designer in this same tab: the key rode along in sessionStorage once (never in the address) and is
+    // taken out at once, so a design can be saved without typing the key again when "keep me signed in" was off.
+    var hop = null;
+    try { hop = sessionStorage.getItem("kq-hop"); sessionStorage.removeItem("kq-hop"); } catch (e) { hop = null; }
+    var saved = q.get(C.STORE), keep = !!saved;
+    if (!saved && hop && KEY.test(hop)) saved = hop;
     if (saved && KEY.test(saved)) {
       $("#outView").setAttribute("aria-busy", "true");
-      enter(saved, true).catch(function (e) {
+      enter(saved, keep).catch(function (e) {
         if (e.code === "bad_key") q.put(C.STORE, null);
         q.view("outView");
         $("#signErr").textContent = q.says(e);

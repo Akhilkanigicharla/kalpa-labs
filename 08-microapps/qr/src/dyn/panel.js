@@ -6,16 +6,49 @@
   // form.target is the form's own target attribute, not the input named "target": always look fields up by name.
   var fld = function (f, n) { return f.querySelector("[name=" + n + "]"); };
 
-  function qr(c) {
-    var q = KQ(), t = q.t(), url = q.shortUrl(c.slug), svg = U.qrSvg(url), name = "kalpa-qr-" + c.slug;
-    return el("div", { class: "pan-qr" },
-      el("img", { class: "qr", src: "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg), alt: t.qr + ": " + url, width: 240, height: 240 }),
+  function qr(c, done) {
+    var q = KQ(), t = q.t(), url = q.shortUrl(c.slug), name = "kalpa-qr-" + c.slug, d = c.design, logo = "";
+    var img = el("img", { class: "qr", alt: t.qr + ": " + url, width: 240, height: 240 });
+    var svg = function () { return U.qrSvg(url, d, logo); };
+    var paint = function () { img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg()); };
+    paint();
+    if (d && d.logo) U.logoData(d.logo, q.call).then(function (data) { logo = data; paint(); });
+    var box = el("div", { class: "pan-qr" }, img,
       el("div", { class: "acts" },
-        el("button", { type: "button", class: "btn", "data-dl": "png", text: t.png, on: { click: function () { U.qrPng(url, function (b) { if (b) U.download(name + ".png", b); }); } } }),
-        el("button", { type: "button", class: "btn ghost", "data-dl": "svg", text: t.svg, on: { click: function () { U.download(name + ".svg", new Blob([svg], { type: "image/svg+xml" })); } } })),
+        el("button", { type: "button", class: "btn", "data-dl": "png", text: t.png, on: { click: function () { U.qrPng(url, function (b) { if (b) U.download(name + ".png", b); }, d, logo); } } }),
+        el("button", { type: "button", class: "btn ghost", "data-dl": "svg", text: t.svg, on: { click: function () { U.download(name + ".svg", new Blob([svg()], { type: "image/svg+xml" })); } } })),
       el("p", { class: "note", text: t.scanFirst }),
-      // 24 Dec 2026: colours, dot shape and logo are set on the free maker, on this very short link, and kept on this phone
-      el("a", { class: "linkish", href: "./?design=" + encodeURIComponent(url), text: U.hasDesign() ? t.designEdit : t.designNew }));
+      // 24 Dec 2026: the design is made on the free maker, on this very short link, and saved with this code on the server
+      el("a", { class: "linkish", "data-act-design": "edit", href: "./?design=" + encodeURIComponent(url) + "&code=" + encodeURIComponent(c.id), text: d ? t.designEdit : t.designNew,
+        on: { click: function () { try {
+          sessionStorage.setItem("kq-edit", JSON.stringify({ code: c.id, name: c.label || c.slug, design: d ? Object.assign({}, d, { logo: logo }) : null }));
+          if (q.key) sessionStorage.setItem("kq-hop", q.key);   // read once and removed by the dashboard when you come back
+        } catch (e) { /* the designer starts plain */ } } } }));
+    if (d) {
+      var row = el("div", { class: "design-acts" });
+      row.appendChild(el("button", { type: "button", class: "btn ghost small", "data-act-design": "all", text: t.designAll, on: { click: function (ev) { copyAll(c, ev.currentTarget); } } }));
+      row.appendChild(el("button", { type: "button", class: "btn ghost small", "data-act-design": "default", text: t.designDefault, on: { click: function (ev) { useDefault(c, ev.currentTarget); } } }));
+      box.appendChild(row);
+    }
+    return box;
+  }
+  // The same design on every code (Pro), and the owner's own design for new codes and CSV uploads. The logo goes by its
+  // hash, which the server already keeps.
+  function copyAll(c, b) {
+    var q = KQ(), t = q.t();
+    U.ask(t.designAllQ, t.designAllYes, t.cancel).then(function (yes) {
+      if (!yes) return;
+      b.disabled = true;
+      q.call("POST", "/api/codes/design", { body: { all: true, design: c.design } }).then(function (r) {
+        U.toast(q.fmt(t.designAllDone, { n: r.changed })); root.KQList.load(true);
+      }, function (e) { U.toast(q.says(e), true); }).then(function () { b.disabled = false; });
+    });
+  }
+  function useDefault(c, b) {
+    var q = KQ(), t = q.t();
+    b.disabled = true;
+    q.call("PATCH", "/api/me", { body: { design: c.design } }).then(function () { U.toast(t.designDefaultDone); }, function (e) { U.toast(q.says(e), true); })
+      .then(function () { b.disabled = false; });
   }
 
   function edit(c, done, close) {

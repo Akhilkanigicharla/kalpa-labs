@@ -5,17 +5,17 @@
   "use strict";
   var T = {
     en: { designH: "Design your code", dDots: "Dots", dEyes: "Corners", sq: "Square", rnd: "Rounded", dot: "Dots", dColors: "Colours", dFg: "Dots", dEye: "Corners", dBg: "Background",
-      dLogo: "Logo in the middle (optional)", dLogoPick: "Choose a logo", dLogoOn: "Logo added", dLogoOff: "Remove logo", dLogoNote: "With a logo the code uses the highest damage protection, so it still scans.",
+      dLogo: "Logo in the middle (optional)", dLogoPick: "Choose a logo", dFor: "Designing the code “{name}”", dSave: "Save to this code", dBack: "Back to my codes without saving", dLogoOn: "Logo added", dLogoOff: "Remove logo", dLogoNote: "With a logo the code uses the highest damage protection, so it still scans.",
       dCap: "Words under the code (optional)", dCapPh: "Scan me", dReset: "Back to plain black and white",
       ok: "Checked on this phone: it reads big and printed small, blurred, tilted and with faded ink.", bad: "This design did not read in every check (small print, blur, tilt or faded ink). Try darker dots, a plainer style or a smaller logo before printing.", checking: "Checking that it scans…",
       e: { inverted: "Dots must be darker than the background, or many phones can't read the code.", lowContrast: "Those colours are too close. Pick darker dots or a lighter background.", logo: "That picture could not be opened. Use a PNG, JPG, WebP or SVG under 2 MB." } },
     te: { designH: "మీ కోడ్‌ను డిజైన్ చేయండి", dDots: "చుక్కలు", dEyes: "మూలలు", sq: "చతురస్రం", rnd: "గుండ్రని అంచులు", dot: "చుక్కలు", dColors: "రంగులు", dFg: "చుక్కలు", dEye: "మూలలు", dBg: "నేపథ్యం",
-      dLogo: "మధ్యలో లోగో (ఐచ్ఛికం)", dLogoPick: "లోగో ఎంచుకోండి", dLogoOn: "లోగో జోడించాం", dLogoOff: "లోగో తీసేయండి", dLogoNote: "లోగో ఉంటే కోడ్ అత్యధిక రక్షణతో తయారవుతుంది, కాబట్టి స్కాన్ అవుతుంది.",
+      dLogo: "మధ్యలో లోగో (ఐచ్ఛికం)", dLogoPick: "లోగో ఎంచుకోండి", dFor: "“{name}” కోడ్‌ను డిజైన్ చేస్తున్నారు", dSave: "ఈ కోడ్‌కు సేవ్ చేయండి", dBack: "సేవ్ చేయకుండా నా కోడ్‌లకు వెనక్కి", dLogoOn: "లోగో జోడించాం", dLogoOff: "లోగో తీసేయండి", dLogoNote: "లోగో ఉంటే కోడ్ అత్యధిక రక్షణతో తయారవుతుంది, కాబట్టి స్కాన్ అవుతుంది.",
       dCap: "కోడ్ కింద పదాలు (ఐచ్ఛికం)", dCapPh: "స్కాన్ చేయండి", dReset: "మళ్ళీ సాదా నలుపు-తెలుపు",
       ok: "ఈ ఫోన్‌లో పరీక్షించాం: పెద్దగా, చిన్న ప్రింట్‌లో, మసకగా, వంకరగా, వెలిసిన రంగుతో కూడా స్కాన్ అవుతుంది.", bad: "అన్ని పరీక్షల్లో (చిన్న ప్రింట్, మసక, వంకర, వెలిసిన రంగు) ఈ డిజైన్ స్కాన్ కాలేదు. ప్రింట్ చేసే ముందు ముదురు చుక్కలు, సాదా స్టైల్ లేదా చిన్న లోగో వాడండి.", checking: "స్కాన్ అవుతుందో చూస్తున్నాం…",
       e: { inverted: "చుక్కలు నేపథ్యం కంటే ముదురుగా ఉండాలి, లేకపోతే చాలా ఫోన్‌లు కోడ్ చదవలేవు.", lowContrast: "ఈ రంగులు చాలా దగ్గరగా ఉన్నాయి. ముదురు చుక్కలు లేదా లేత నేపథ్యం ఎంచుకోండి.", logo: "ఆ చిత్రం తెరవలేకపోయాం. 2 MB లోపు PNG, JPG, WebP లేదా SVG వాడండి." } },
     hi: { designH: "अपना कोड डिज़ाइन करें", dDots: "बिंदु", dEyes: "कोने", sq: "चौकोर", rnd: "गोल किनारे", dot: "बिंदु", dColors: "रंग", dFg: "बिंदु", dEye: "कोने", dBg: "पृष्ठभूमि",
-      dLogo: "बीच में लोगो (वैकल्पिक)", dLogoPick: "लोगो चुनें", dLogoOn: "लोगो जोड़ा गया", dLogoOff: "लोगो हटाएँ", dLogoNote: "लोगो होने पर कोड सबसे ज़्यादा सुरक्षा के साथ बनता है, ताकि स्कैन होता रहे।",
+      dLogo: "बीच में लोगो (वैकल्पिक)", dLogoPick: "लोगो चुनें", dFor: "“{name}” कोड डिज़ाइन कर रहे हैं", dSave: "इस कोड पर सेव करें", dBack: "बिना सेव किए मेरे कोड पर वापस", dLogoOn: "लोगो जोड़ा गया", dLogoOff: "लोगो हटाएँ", dLogoNote: "लोगो होने पर कोड सबसे ज़्यादा सुरक्षा के साथ बनता है, ताकि स्कैन होता रहे।",
       dCap: "कोड के नीचे शब्द (वैकल्पिक)", dCapPh: "स्कैन करें", dReset: "फिर से सादा काला-सफ़ेद",
       ok: "इस फ़ोन पर जाँचा: बड़ा, छोटे प्रिंट में, धुंधला, तिरछा और फीकी स्याही के साथ भी स्कैन होता है।", bad: "यह डिज़ाइन हर जाँच (छोटा प्रिंट, धुंधला, तिरछा, फीकी स्याही) में स्कैन नहीं हुआ। प्रिंट से पहले गहरे बिंदु, सादा स्टाइल या छोटा लोगो आज़माएँ।", checking: "जाँच रहे हैं कि स्कैन होता है…",
       e: { inverted: "बिंदु पृष्ठभूमि से गहरे होने चाहिए, वरना कई फ़ोन कोड नहीं पढ़ पाते।", lowContrast: "ये रंग बहुत मिलते-जुलते हैं। गहरे बिंदु या हल्की पृष्ठभूमि चुनें।", logo: "वह तस्वीर नहीं खुली। 2 MB से छोटी PNG, JPG, WebP या SVG इस्तेमाल करें।" } }
@@ -27,15 +27,24 @@
   // Kept on this phone only, so the Pro dashboard draws your dynamic codes the same way (the logo is a 256 px PNG).
   function load() { try { var o = JSON.parse(localStorage.getItem("kq-design") || "{}"); return Object.assign({}, PLAIN, o, { logo: localStorage.getItem("kq-design-logo") || "" }); } catch (e) { return Object.assign({}, PLAIN); } }
   function save() {
+    if (forCode) return;
     try { var o = Object.assign({}, d); delete o.logo; localStorage.setItem("kq-design", JSON.stringify(o));
       if (d.logo) localStorage.setItem("kq-design-logo", d.logo); else localStorage.removeItem("kq-design-logo"); } catch (e) { /* private mode or full: the design still works on this page */ }
   }
 
-  var d = load(), cur = null, urls = [], gen = 0, logoImg = null, logoName = "";
+  // From the Pro dashboard (?code=<id>): the designer edits that code's own design, kept on the server, and saving
+  // goes back to the dashboard (sessionStorage "kq-save"). This phone's own design is left as it was.
+  var forCode = null;
+  try {
+    var qid = new URLSearchParams(location.search).get("code"), ed = JSON.parse(sessionStorage.getItem("kq-edit") || "null");
+    if (qid && /^qr_[A-Za-z0-9_-]{1,40}$/.test(qid) && ed && ed.code === qid) forCode = { code: qid, name: String(ed.name || "").slice(0, 80), design: ed.design };
+  } catch (e) { forCode = null; }
+  var d = forCode ? Object.assign({}, PLAIN, forCode.design || {}) : load(), cur = null, urls = [], gen = 0, logoImg = null, logoName = "";
   if (d.logo) { var li = new Image(); li.onload = function () { logoImg = li; if (cur) draw(); }; li.src = d.logo; }
 
   function paint() {
     var t = T[lang()];
+    if (forCode) { $("#dFor").classList.remove("hidden"); $("#dForName").textContent = t.dFor.replace("{name}", forCode.name); }
     $$("[data-td]").forEach(function (el) { if (t[el.dataset.td] != null) el.textContent = t[el.dataset.td]; });
     $("#dCap").placeholder = t.dCapPh;
     $$("[data-dots]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.dots === d.dots)); });
@@ -129,6 +138,11 @@
       im.src = rd.result;
     };
     rd.readAsDataURL(f);
+  });
+  $("#dSave").addEventListener("click", function () {
+    if (!forCode) return;
+    try { sessionStorage.setItem("kq-save", JSON.stringify({ code: forCode.code, name: forCode.name, design: KalpaStyle.check(d).error ? null : d })); sessionStorage.removeItem("kq-edit"); } catch (e) { /* private mode */ }
+    location.href = "dynamic.html";
   });
   $("#design").addEventListener("toggle", function () { if ($("#design").open) reader(draw); });
   new MutationObserver(function () { paint(); if (cur) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

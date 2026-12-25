@@ -83,3 +83,5 @@ dialog p{font-weight:600;margin:0 0 8px}
 .toast.bad{background:var(--bad);color:#fff}
 @media (prefers-reduced-motion:reduce){.sk-line{animation:none}.toast{transition:none}}
 @media (hover:hover) and (pointer:fine){.chip:hover,.mini:hover{border-color:var(--accent)}}
+.design-acts{display:grid;gap:8px;margin-top:8px}
+.design-acts .btn{width:100%;margin:0}

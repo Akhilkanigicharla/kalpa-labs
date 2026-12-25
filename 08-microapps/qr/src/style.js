@@ -116,15 +116,7 @@
     return c;
   }
 
-  /** The design saved on this phone by the designer (shared by the free maker and the Pro dashboard), or null. */
-  function saved() {
-    try {
-      var o = JSON.parse(localStorage.getItem("kq-design") || "null"); if (!o) return null;
-      o.logo = localStorage.getItem("kq-design-logo") || ""; return check(o).error ? null : o;
-    } catch (e) { return null; }
-  }
-
-  var api = { canvas: canvas, saved: saved, PAD: PAD, aligns: aligns, check: check, shapes: shapes, svg: svg, pathOf: pathOf, contrast: contrast, logoBox: logoBox, DOTS: DOTS, EYES: EYES, QUIET: QUIET };
+  var api = { canvas: canvas, PAD: PAD, aligns: aligns, check: check, shapes: shapes, svg: svg, pathOf: pathOf, contrast: contrast, logoBox: logoBox, DOTS: DOTS, EYES: EYES, QUIET: QUIET };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.KalpaStyle = api;
 })(this);

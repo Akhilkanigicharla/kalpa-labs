@@ -51,7 +51,9 @@
     "kit-factcheck.yml": "free fact check of the exam kit content",
     "research-desk.yml": "daily paper research fact sheet",
     "marketing-ml.yml": "marketing team's small ML agents (drafts only; posts still wait for Akhil's tap)",
-    "kalpa-leads.yml": "lead finder for all worlds (public business data only, no messages sent)"
+    "kalpa-leads.yml": "lead finder for all worlds (public business data only, no messages sent)",
+    "brain-eyes-hands.yml": "A627: open our public product pages at phone width once a day and report any UI or broken-page faults",
+    "oracle-backup.yml": "catch up any missed Oracle timer slots safely"
   },
   "gated_dispatch": {
     "autoship-deploy.yml": "deploy the checked site changes to the live website",

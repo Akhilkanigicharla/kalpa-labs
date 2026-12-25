@@ -30,6 +30,28 @@ again show me final results".
 8. **Report.** `review.py report JOB.json` prints it only when every finding is answered, every fix names its test and every
    critical or high finding has been looked at again. Then the pull request goes to Akhil's yes, as before.
 
+## The open work list (24 Dec 2026)
+Akhil: "I want our brain to run company when Claude is out of token". On 24 Dec every Claude session stopped for an hour with its
+next steps only in its own head. Now each session saves them as it goes, on the branch `open-work`, outside `main` and any one session.
+
+`python3 00-hq/crew/open_work.py save A621 --title "Sales desk" --next "answer finding 4" --pr 290` · `list` · `done A621`
+
+| `--waits` | Who carries on | How |
+|---|---|---|
+| `builder` + `--spec task.json` | the free builder | its next start puts the task on its work list; refused at once, with the reason, when it is out of the builder's limits |
+| `builder` | the free builder | a free reasoning model first turns it into one small task |
+| `team` + `--world b4` | the free teams | joins that team's queue on its next run (twice an hour) |
+| `claude` | the next Claude session | stays marked as waiting |
+| `akhil` | Akhil | money, accounts, terms, secrets, legal, public posts, customer messages |
+
+One file `<id>.json` per job (plus `state.json`, which stop was already handled). Stable: add fields, never rename one. `id` · `title` ·
+`next` (steps left, the first is next) · `waits` · `status` (`open`, `done`) · `at`, `touched` (UTC) · optional `world`, `pr`, `owner`, `read`,
+`spec` (a task as in `build-tasks.json`). Read it with `open_work.items(root)` or `list --json`; write only with `save` and `done`. Job `X` becomes
+the builder's task `T-X` (`00-hq/autoship/queue.json`) or the team's `W-X` (`00-hq/tasks/<world>.json`); when `T-X` is merged, `X` closes itself.
+
+When Claude's work stops for 40 minutes with its jobs open, `00-hq/tools/carry_on.py` (in every heartbeat) starts the builder at once
+and sends Akhil one Telegram note: what goes on, what waits. The branch is public, so keys, addresses and phone numbers are refused.
+
 ## Which work gets reviewed
 
 `review.py rank` lists the merged pull requests of the last 7 days, riskiest first (payments and trading 9, licences and secrets 8,
@@ -53,8 +75,25 @@ git add 00-hq/crew/request && git commit -m "review request" && git push origin 
 `crew-review.yml` runs it. Copy the block between ANSWER-BEGIN and ANSWER-END from the log, then
 `openssl cms -decrypt -inform PEM -inkey key.pem -in answer.pem`. Never merge a `review/` branch.
 
-Two different open models read each pack, best first: GLM-5.3 (found 86 of 250 planted bugs in Kodus's test of 21 Dec 2026; the best
-closed model 144, Qwen3.8-27B 46), Nemotron 3 Ultra, Gemma 4 31B, Qwen3.8-27B, GLM-4.7-Flash, gpt-oss-120b. So a clean stand-in review
+Two open models read each pack at the same time: the best hosted one that answers, and Qwen4-35B-A3B on GitHub's own machine, which has no
+key and no daily or weekly limit. When every hosted one is used up, the job asks again at 05:37 IST, before the agents.
+
+24 Dec 2026, all on the old sales desk code (18 real problems known):
+
+| Reader | Findings | Real | Time | Limit |
+|---|---|---|---|---|
+| GLM-5.3, OpenRouter free | 12 | 10 | minutes | 50 requests a day, shared with the agents |
+| Qwen4-35B-A3B, 2-bit, capped thinking, GitHub machine, two runs | 12 and 9 | 7 different ones, 2 of them new | 37 and 33 min | none; 20 jobs at once, 6 hours each |
+| Gemma 4 31B, Gemini API free | 11 | 4 | minutes | daily, often busy |
+| GLM-4.7-Flash, Z.ai free, no thinking | 12 | 0 | 1 min after 5 refusals | "overloaded" most of the time |
+| Qwen4 with long thinking, gpt-oss-20b, Gemma 4 26B 3-bit, Gemma 4 E4B, all on a GitHub machine | none | | 53 to 90 min, no answer | none |
+| bandit and ruff (rules, no model) | 1 | 0 | seconds | none |
+
+One run each except Qwen4, scored by the builder. Open-source review tools (alibaba/open-code-review, PR-Agent, Kodus, OpenCode) are wrappers: they bring no
+model, so the model behind them sets the limit. Our loop already does their job.
+
+Best hosted first: GLM-5.3 (found 86 of 250 planted bugs in Kodus's test of 21 Dec 2026; the best
+closed model 144, Qwen3.8-27B 46), Gemma 4 31B, Qwen3.8-27B, GLM-4.7-Flash, gpt-oss-120b. So a clean stand-in review
 is a second opinion, not proof. Send packs after 5:30 AM IST: Cloudflare and OpenRouter start their day at 00:00 UTC, and on 24 Dec every free
 model was used up or busy by 6:45 PM.
 

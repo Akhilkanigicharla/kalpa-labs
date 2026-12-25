@@ -1,5 +1,5 @@
 {
- "tg_offset": 492694437,
+ "tg_offset": 492694442,
  "paused": false,
  "telegram_channel": {
   "id": "-1005948662582",
@@ -16,6 +16,11 @@
    "sub": "6b2675e9ca44999856a1a2dc",
    "status": "no_channel",
    "at": "2026-12-22T21:13:15.892389+00:00"
+  },
+  "474e1bdf84e98ece": {
+   "sub": "6b2d4e9b98a5ab5c21fd88bf",
+   "status": "no_channel",
+   "at": "2026-12-24T20:39:56.403109+00:00"
   }
  },
  "tokens": {},

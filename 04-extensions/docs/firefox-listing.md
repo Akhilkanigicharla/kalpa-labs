@@ -18,12 +18,13 @@ Not submitted. Prepared 24 Dec 2026 on branch b4/tlb-review-firefox. Facts and s
   - Share a set of tabs as one link; the tabs travel inside the link, nothing is stored on a server.
 
   Free and Pro
-  Everything above is free. Pro ($4 a month, $19 a year or $36 once) adds 90 days of snapshot history, a backup file
-  saved every day, locked backups, 12 spaces and more. New installs get a 14-day Pro trial with no card.
+  Everything above is free. Pro ($4 for 30 days, $19 for a year or $36 once, never renewed by itself) adds 90 days of
+  snapshot history, a backup file saved every day, locked backups, 12 spaces and more. New installs get a 14-day Pro
+  trial with no card.
 
   Privacy
-  Your tabs stay on your computer. Firefox asks you itself before anything is sent (usage counts and feedback are both
-  off until you allow them). Privacy policy: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
+  Your tabs stay on your computer. Firefox asks you itself before anything is sent (usage counts, feedback and the
+  Pro payment check are all off until you allow them). Privacy policy: https://kalpalabs.dpdns.org/tab-lifeboat/privacy.html
 - **Categories:** Tabs; Privacy & Security
 - **Tags:** tabs, session, backup, restore, tab groups
 - **Support email:** hustlerlobo29@gmail.com · **Homepage:** https://kalpalabs.dpdns.org/tab-lifeboat/
@@ -32,14 +33,15 @@ Not submitted. Prepared 24 Dec 2026 on branch b4/tlb-review-firefox. Facts and s
 - **Privacy policy:** paste the Firefox section of the page above, or link it
 - **Screenshots (1280×800):** amo-popup.png and amo-options.png from the shots/tlb-review branch
 - **Source code:** upload `tab-lifeboat-<version>-sources.zip`; it holds SOURCE-README.md with the build steps
-- **Notes to reviewer:** "Built with WXT (Vite). Build steps in SOURCE-README.md inside the source zip. The licence
-  public key used for this build: <paste>. Data: required none; optional categories are requested with
-  permissions.request only when the person turns on usage insights or presses Send on the feedback page."
+- **Notes to reviewer:** "Built with WXT (Vite). Build steps in SOURCE-README.md inside the source zip. Data: required
+  none; optional categories are requested with permissions.request only when the person turns on usage insights, presses
+  Send on the feedback page, or pastes a payment ID to turn Pro on (financialAndPaymentInfo: the payment ID goes to
+  kalpalabs.dpdns.org, then a daily check of that ID)."
 
 ## Steps on the laptop (Akhil, about 15 minutes; nothing here is done by Claude)
 1. Sign in at https://addons.mozilla.org/developers/ with the account behind profile 20271622 (two-step sign-in is required).
 2. Accept the Firefox Add-on Distribution Agreement when the Developer Hub shows it.
-3. Download the two zips from the review build (branch shots/tlb-review-b4-tlb-final, folder firefox-pics/package), or from a fresh build after the merge.
+3. Download the two zips Claude sends you (tab-lifeboat-<version>-firefox.zip and …-sources.zip), built from main after the merge.
 4. Developer Hub → Submit a New Add-on → "On this site" → upload `…-firefox.zip` → choose Firefox (desktop only).
 5. Answer "Yes" to "Do you need to submit source code?" and upload `…-sources.zip`.
 6. Fill the listing from the section above, then Submit Version. Mozilla reviews it; nothing is public until it passes.

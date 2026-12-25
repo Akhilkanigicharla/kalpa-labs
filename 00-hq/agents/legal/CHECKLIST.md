@@ -6,7 +6,7 @@ Dates that matter: E-Commerce Rules 2026 amendment in force 1 Jan 2027 (30-day p
 
 | Id | Rule | Look for | Sev | Law (research §) |
 |---|---|---|---|---|
-| L1 | Identity | Legal name, address, email, phone in footer | P0 | §1 |
+| L1 | Identity | Website footer only (never posts): legal name, city, email. Akhil's decision 18 Dec 2026: no street address or phone anywhere; on a legal page note that once as NEEDS LAWYER, never send a draft back for it | P0 | §1 |
 | L2 | Grievance | Officer name and contact; 48 h / 1 month | P0 | §1, 3 |
 | L3 | Total price | One final price; billing interval clear | P0 | §1 |
 | L4 | Refunds | Conditions and timeline; no "discretion" | P0 | §7 |

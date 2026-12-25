@@ -1,0 +1,120 @@
+# The company brain's eyes and hands (Akhil, 25 Dec 2026: "brain should take care use eyes and hands").
+# Once a day, and whenever the brain or a person starts it, our own public product pages (00-hq/screen-hand/jobs.json) are
+# opened like a first-time customer:
+#   hands: Playwright taps through each page's main path at phone width and stops BEFORE any buy, sign-up, install or
+#          contact button. Every request that is not a GET is dropped, so nothing can be sent, bought or posted.
+#   eyes:  Freefall (MIT, pinned by checksum) looks at each page with a free model that runs on this machine (no key).
+#   record: each page with something wrong becomes one job on the open work list, with a picture; a clean page closes its job.
+# No company key reaches the hands or the eyes (read-only token, no secrets). Only the record job may write, and it runs
+# nothing but this repo's own scripts. Switch it all off: add the file 00-hq/screen-hand/OFF.
+name: Brain eyes and hands
+on:
+  workflow_dispatch:
+    inputs:
+      eyes:
+        description: "Also look with Freefall and the free model (about 30 more minutes)"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "40 1 * * *"   # 07:10 IST, before the brain's morning round
+  pull_request:
+    paths: ["00-hq/screen-hand/**", ".github/workflows/brain-eyes-hands.yml"]
+permissions: { contents: read }
+concurrency: { group: "brain-eyes-hands-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  hands:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Limits and judge tests first
+        run: python3 00-hq/screen-hand/test_run_job.py && python3 00-hq/screen-hand/test_judge.py
+      - name: Browser
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          # 1.57.0 has no browser build for this runner image (ubuntu 26.04); the newest release does. The version used is printed.
+          npm i --no-audit --no-fund playwright@latest >/dev/null && npx playwright --version
+          npx playwright install chromium 2>&1 | tail -2
+          echo "PW_DIR=$RUNNER_TEMP/pw" >> "$GITHUB_ENV"
+      - name: The hands send nothing (local page test)
+        run: node 00-hq/screen-hand/test_hands.mjs
+      - name: Tap through every product page
+        run: node 00-hq/screen-hand/hands.mjs --out "$RUNNER_TEMP/hands"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: hands, path: "${{ runner.temp }}/hands", if-no-files-found: ignore }
+  eyes:
+    if: github.event_name != 'workflow_dispatch' || inputs.eyes
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - name: Limits first
+        run: python3 00-hq/screen-hand/test_run_job.py
+      - name: Tools (pinned Freefall, a browser, a screen, a free model on this machine)
+        run: |
+          set -euo pipefail
+          J=00-hq/screen-hand/jobs.json
+          VER=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["freefall"]["version"])' "$J")
+          SHA=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["freefall"]["sha256"])' "$J")
+          MODEL=$(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["model"].split(":",1)[1])' "$J")
+          mkdir -p "$RUNNER_TEMP/ff" && cd "$RUNNER_TEMP/ff"
+          curl -fsSL --retry 3 --max-time 180 -o freefall "https://github.com/walidboulanouar/freefall/releases/download/${VER}/Freefall-linux-x86_64.AppImage"
+          echo "${SHA}  freefall" | sha256sum -c - && chmod +x freefall && echo "$RUNNER_TEMP/ff" >> "$GITHUB_PATH"
+          sudo apt-get update -qq >/dev/null 2>&1
+          sudo apt-get install -y -qq libpipewire-0.3-0t64 xvfb dbus-x11 at-spi2-core x11-utils imagemagick >/dev/null 2>&1
+          npx --yes playwright@latest install chromium >/dev/null 2>&1
+          echo "HAND_CHROME=$(find "$HOME/.cache/ms-playwright" -type f -path '*/chromium-*/chrome-linux*/chrome' | head -1)" >> "$GITHUB_ENV"
+          curl -fsSL --max-time 120 https://ollama.com/install.sh | sudo sh >/dev/null 2>&1
+          (ollama serve >/dev/null 2>&1 &); sleep 4; timeout 900 ollama pull "$MODEL" >/dev/null 2>&1; ollama list | head -3
+      - name: Look at every product page
+        run: |
+          set -uo pipefail
+          export DISPLAY=:99; (Xvfb :99 -screen 0 1280x800x24 >/dev/null 2>&1 &); sleep 2
+          eval "$(dbus-launch --sh-syntax)"; (/usr/libexec/at-spi-bus-launcher --launch-immediately >/dev/null 2>&1 &); sleep 1
+          for id in $(python3 -c 'import json;print(" ".join(json.load(open("00-hq/screen-hand/jobs.json"))["jobs"]))'); do
+            python3 00-hq/screen-hand/run_job.py "$id" --out "$RUNNER_TEMP/eyes/$id" || true
+            # scratch folders only; a second try, so a slow browser exit can never cost the remaining pages their look
+            rm -rf "$RUNNER_TEMP/eyes/$id/home" "$RUNNER_TEMP/eyes/$id/profile" 2>/dev/null || { sleep 5; rm -rf "$RUNNER_TEMP/eyes/$id/home" "$RUNNER_TEMP/eyes/$id/profile" || true; }
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: eyes, path: "${{ runner.temp }}/eyes", if-no-files-found: ignore }
+  record:
+    needs: [hands, eyes]
+    if: always() && needs.hands.result != 'cancelled'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write }   # the open work list and the pictures branch; nothing from the web runs in this job
+    env:
+      SHOTS: "https://github.com/${{ github.repository }}/blob/eyes-shots"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: "${{ runner.temp }}/seen" }
+        continue-on-error: true
+      - name: Judge what was seen
+        run: |
+          S="$RUNNER_TEMP/seen"; E=(); if [ -d "$S/eyes" ]; then E=(--eyes "$S/eyes"); fi
+          python3 00-hq/screen-hand/judge.py --hands "$S/hands" "${E[@]}" --out "$RUNNER_TEMP/judged" --shots "$SHOTS" >/dev/null
+          tee -a "$GITHUB_STEP_SUMMARY" < "$RUNNER_TEMP/judged/summary.md"
+      - name: Keep the pictures on branch eyes-shots (one commit, replaced every run, never merged)
+        if: github.event_name != 'pull_request'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -euo pipefail
+          P="$RUNNER_TEMP/shots"; mkdir -p "$P"; cd "$RUNNER_TEMP/seen"
+          find hands eyes -type f \( -name 'step*.png' -o -name 'screen.png' \) -size -3000k 2>/dev/null | head -80 | while read -r f; do
+            m=$(head -c 8 "$f" | od -An -tx1 | tr -d ' \n'); [ "$m" = "89504e470d0a1a0a" ] || continue   # real PNG files only
+            d="$P/$(basename "$(dirname "$f")")"; mkdir -p "$d"; cp "$f" "$d/$(basename "$f")"
+          done
+          cp "$RUNNER_TEMP/judged/summary.md" "$P/README.md"
+          cd "$P" && git init -q -b eyes-shots && git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "what the brain's eyes and hands saw, ${GITHUB_SHA::7}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" eyes-shots:eyes-shots
+      - name: File the faults as open work
+        if: github.event_name != 'pull_request'
+        run: python3 00-hq/screen-hand/judge.py --out "$RUNNER_TEMP/judged" --record --shots "$SHOTS" | tail -15 | tee -a "$GITHUB_STEP_SUMMARY"

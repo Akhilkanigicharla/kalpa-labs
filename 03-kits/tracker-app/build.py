@@ -346,7 +346,7 @@ def kit_json(k):
 def manifest(k):
     return {"name": f"{k['short']} study tracker", "short_name": k["short"][:12], "description": f"{k['short']}: today's topics, revisions, streak, progress and mock tests. Works offline.",
             "lang": "en", "id": "./", "start_url": "./", "scope": "./", "display": "standalone", "orientation": "portrait",
-            "background_color": "#F2EEE3", "theme_color": "#1D3A25", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
+            "background_color": "#FAFAF8", "theme_color": "#1D3A25", "icons": [{"src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable"}]}
 
 
 def build_one(k, out):

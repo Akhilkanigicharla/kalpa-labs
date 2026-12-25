@@ -63,15 +63,18 @@ def visits(env, now: datetime) -> dict:
          "filters": [{"field": "UserAgentCategory", "op": "=", "value": "browser"},
                      {"field": "ContentType", "op": "=", "value": "text/html"}]}
     url = NETLIFY.format(site=SITE_ID) + "?" + urllib.parse.urlencode({"from_ts": to_ts - 86_400_000, "to_ts": to_ts})
-    try:
-        raw = HTTP("POST", url, {"data": [{"attributes": {"queries": [q]}}]},
-                   {"Authorization": f"Bearer {tok}", "Content-Type": "text/plain;charset=UTF-8"})  # as Netlify's own MCP sends it
-        items = json.loads(raw)["data"][0]["attributes"]["items"]
-    except urllib.error.HTTPError as e:
-        msg = re.sub(r"\s+", " ", e.read().decode("utf-8", "replace"))[:160] if hasattr(e, "read") else ""
-        return {"ok": False, "why": f"Netlify answered HTTP {e.code}" + (f": {msg}" if msg else "")}
-    except (urllib.error.URLError, KeyError, IndexError, ValueError, TimeoutError) as e:
-        return {"ok": False, "why": f"Netlify didn't answer ({type(e).__name__})"}
+    body, why, items = {"data": [{"attributes": {"queries": [q]}}]}, [], None
+    for ctype in ("application/json", "text/plain;charset=UTF-8"):  # 23-25 Dec: text/plain alone got HTTP 400 every night
+        try:
+            items = json.loads(HTTP("POST", url, body, {"Authorization": f"Bearer {tok}", "Content-Type": ctype}))["data"][0]["attributes"]["items"]
+            break
+        except urllib.error.HTTPError as e:
+            msg = re.sub(r"\s+", " ", e.read().decode("utf-8", "replace"))[:160] if hasattr(e, "read") else ""
+            why.append(f"HTTP {e.code} as {ctype.split(';')[0]}" + (f": {msg}" if msg else ""))
+        except (urllib.error.URLError, KeyError, IndexError, ValueError, TimeoutError) as e:
+            return {"ok": False, "why": f"Netlify didn't answer ({type(e).__name__})"}
+    if items is None:
+        return {"ok": False, "why": "Netlify answered " + "; ".join(why)}
     robots = [i for i in items if is_robot(i)]
     real = sum(i.get("count", 0) for i in items if i not in robots)
     return {"ok": True, "pages": real, "test_robots": sum(i.get("count", 0) for i in robots)}

@@ -2696,7 +2696,7 @@
   "owner": "Reel",
   "title": "YouTube Short script for @KalpaLabs: this week's row in the content plan",
   "details": "Open CONTENT-PLAN.md, section 'Kalpa Labs YouTube'. Take the row for the coming week. Write a 25-45 second faceless Short: a hook in the first 3 seconds, timed lines, on-screen text, and a description with one link to that world's free offer. Write it in the row's language. Claim only what the world README says is built; no prices, no rank or income promises; never trading. Draft only: it waits for Akhil's OK and is never posted by an agent (rule 9).",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/marketing/gtm/README.md"
@@ -2704,9 +2704,21 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "youtube",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-24T11:13:09Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-24T19:25:02Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "content-copywriter",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-youtube-20261224.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "claim problems: number \"35 seconds\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-hq-security-20261224",
@@ -2715,7 +2727,7 @@
   "owner": "Probe",
   "title": "Weekly code security review of the site chat function (Thursday)",
   "details": "Follow your SOP. Review the website chat function as an attacker would (input limits, prompt injection, secrets, rate limits, errors, headers). Defensive findings and smallest fixes only.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/site/netlify/functions/chat.mjs"
   ],
@@ -2724,8 +2736,123 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-24T16:40:24Z",
-  "last_error": "no model answered",
-  "judge_misses": 0
+  "updated": "2026-12-25T00:21:09Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-security-20261224.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft omits key checks (rate limits, error leaks) and contains unverified claims that need clarification.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-hq-goldfish-20261225",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of HQ PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix. Never suggest payments, sign-ups or taking money (build-mode rule).",
+  "status": "todo",
+  "read": [
+   "00-hq/PLAN.md",
+   "00-hq/VISION.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-25T02:30:49Z",
+  "kind": "review",
+  "model": "gemma-4-31b-it",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "role": "content-syllabus-verifier",
+  "tries": 2,
+  "vigil_notes": "FIX:  \n- **Line 10 – BotBhai Standard price**: The price listed (₹2,999 setup + ₹1,499/month) matches the company facts; no change required.  \n- **Line 10 – Founding tier**: Founding is not mentioned in the company facts, so it is an unverified but valid entry; keep it in the plan rather than removing it.  \n- **Line 15 – Revenue projections**: Add a note that the figures are *estimates* (e.g., “Low (estimates)”, “Likely (estimates)”, “High (estimates)”).  \n- **Line 36 – Kit price range**: Update the range to a single price of ₹199 per kit, removing the ₹299 upper bound.  \n- **Line 45 – DPDP date**: The date 12 May 2027 is already verified in the company facts; no change needed.",
+  "draft_prev": "Weekly goldfish review of HQ PLAN.md\n\n1. Line 10: BotBhai Standard price contradicts COMPANY FACTS. Fix: Use ₹2,999 setup + ₹1,499/month.\n2. Line 10: Founding tier is UNVERIFIED. Fix: Remove.\n3. Line 15: Revenue projections are UNVERIFIED. Fix: Label as estimates.\n4. Line 36: Kit price range contradicts COMPANY FACTS. Fix: Use ₹199 per kit.\n5. Line 45: DPDP date (12 May 2027) is UNVERIFIED. Fix: Verify with official notification.\n\nSources:\n- https://www.meity.gov.in/content/digital-personal-data-protection-act-2023\n- https://supabase.com/pricing",
+  "best_rank": 12,
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Weekly goldfish review of HQ PLAN.md\n\n1. Line 10: Founding tier is UNVERIFIED. Fix: Keep in plan.\n2. Line 15: Revenue projections are UNVERIFIED. Fix: Label as estimates.\n3. Line 36: Kit price range contradicts COMPANY FACTS. Fix: Use ₹199 per kit.\n\nSources:\n- https://www.meity.gov.in/content/digital-personal-data-protection-act-2023\n- https://supabase.com/pricing",
+   "gemma-4-26b-a4b-it"
+  ]
+ },
+ {
+  "id": "W-first-sale-gaps",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Disha",
+  "title": "What stops a stranger paying today, product by product",
+  "details": "For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft references non‑file sources, includes potentially invented prices, and does not list the specific file for each product as required.",
+  "status": "rejected",
+  "read": [
+   "00-hq/status/money-loop.json",
+   "00-hq/agents/company-facts.md",
+   "00-hq/site/llms.txt"
+  ],
+  "created": "2026-12-25T02:33:59+00:00",
+  "role": "product-analyst",
+  "checker": "product-gate",
+  "proof": "a table whose every row names a file",
+  "updated": "2026-12-25T11:22:14Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/W-first-sale-gaps.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-25T11:28:29Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft contains invented dates and does not fully adhere to the file‑only requirement or the ranking format.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "W-first-reply-set",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Ready replies for the eight questions buyers ask most",
+  "details": "Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/company-facts.md",
+   "00-hq/site/llms.txt"
+  ],
+  "created": "2026-12-25T07:12:51+00:00",
+  "role": "cs-support",
+  "checker": "cs-gate",
+  "proof": "eight drafts, each fact from the files",
+  "updated": "2026-12-25T11:23:07Z",
+  "kind": "copy",
+  "model": "gemini-3.6-flash",
+  "vmodel": "facts_check",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 5
+  },
+  "tries": 2,
+  "vigil_notes": "FIX:\n- trust claim \"We never store or share personal details beyond what i\" needs proof in the repo files (cut it or mark it UNVERIFIED)",
+  "draft_prev": "### 1. Is it free?\nSome of our tools are free today. We offer a 14-day BotBhai pilot, an exam study tracker, Telugu Deals calculators, and the Tab Lifeboat free plan (00-hq/agents/company-facts.md). Map Story and Chart Story are paid tools, while other tools open soon (00-hq/agents/company-facts.md).\n\n### 2. Does it work outside India?\nFor buyers outside India, direct checkout opens soon (00-hq/agents/company-facts.md). Our active paid tools on Razorpay are currently open for payment in India only (00-hq/agents/company-facts.md). Tab Lifeboat runs anywhere in Chrome (00-hq/site/llms.txt).\n\n### 3. How do I get a refund?\nOur official refund policy pages are drafts and not live yet (00-hq/agents/company-facts.md). Decided terms allow a full refund for select tools like Photo Studio and the agent template if you ask within 7 days of paying and it fails to work as described (00-hq/agents/company-facts.md).\n\n### 4. Is my data safe?\n\n### 5. Can I use it on my phone?\nYes. BotBhai talks to your customers directly on your website chat and through Telegram today (00-hq/agents/company-facts.md, 00-hq/site/llms.txt). Both run normally in your phone's mobile browser or Telegram app (UNVERIFIED).\n\n### 6. How do I get help?\nYou can reach out to us through our website chat or on Telegram (00-hq/agents/company-facts.md, 00-hq/site/llms.txt). Our WhatsApp line is parked right now, so we handle all support on site chat and Telegram (00-hq/agents/company-facts.md).\n\n### 7. Do you make custom versions?\nYes. We make ready-to-use custom videos through our made-for-you video option (00-hq/agents/company-facts.md). For shops, BotBhai setups are tailored to your shop's own specific prices, timings, and services after a 14-day trial (00-hq/agents/company-facts.md, 00-hq/site/llms.txt).\n\n### 8. Who is behind this?",
+  "best_rank": 16,
+  "lint_last": [
+   "trust claim \"We never store or share personal details beyond what i\" needs proof in the repo files (cut it or mark it UNVERIFIED)"
+  ],
+  "last_error": "no model answered"
  }
 ]

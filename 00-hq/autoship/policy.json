@@ -115,7 +115,7 @@
   "on_sale",
   "api[_-]?key",
   "secret",
-  "token",
+  "token(?!s?\\.css)",
   "password",
   "BEGIN [A-Z ]*PRIVATE KEY",
   "https?://(?!kalpalabs\\.dpdns\\.org)[^\\s\"')>]+\\.js",
@@ -181,5 +181,103 @@
    "kits-tracker"
   ]
  },
- "_csp": "The live site's CSP is script-src 'self' (no inline scripts or onload= handlers), so autoship refuses them: they would be blocked on the live site (rehearsal 22 Dec 2026)."
+ "_csp": "The live site's CSP is script-src 'self' (no inline scripts or onload= handlers), so autoship refuses them: they would be blocked on the live site (rehearsal 22 Dec 2026).",
+ "site_parts": ["00-hq/site/", "00-hq/launch/", "03-kits/", "01-botbhai/botbhai/core/"],
+ "_site_hold": "24 Dec 2026: a combined site deploy is being prepared; site work waits until this IST date starts, then goes on by itself",
+ "site_hold_until": "2026-12-26",
+ "build": {
+  "second_try": "harness",
+  "_note": "The free builder's rules (Akhil, 24 Dec 2026: 'Remove that dependency make them build autonomy company should run with or without you'). Queued company work in these folders is written, tested and merged by free models with no tap. Anything that spends, prices, messages people, posts, trades, signs in, or changes the law pages, the workflows or the checks themselves is refused and stays with Akhil.",
+  "worlds": {
+   "b1": "01-botbhai",
+   "b3": "03-kits",
+   "b4": "04-extensions",
+   "b5": "05-deals",
+   "b6": "06-finops",
+   "b8": "08-microapps"
+  },
+  "allowed": [
+   "01-botbhai/*",
+   "03-kits/*",
+   "04-extensions/*",
+   "05-deals/*",
+   "06-finops/*",
+   "08-microapps/*"
+  ],
+  "forbidden": [
+   "*pay*",
+   "*paid*",
+   "*billing*",
+   "*checkout*",
+   "*invoice*",
+   "*receipt*",
+   "*order*",
+   "*price*",
+   "*pricing*",
+   "*licen[cs]e*",
+   "*webhook*",
+   "*/supabase/*",
+   "*/migrations/*",
+   "*.sql",
+   "*wrangler*",
+   "*manifest*",
+   "*wxt.config*",
+   "*.lock",
+   "*requirements*.txt",
+   "*/vendor/*",
+   "*/social/*",
+   "*/functions/*",
+   "*/bot/*",
+   "*whatsapp*",
+   "*telegram*",
+   "*reminder*",
+   "*consent*",
+   "*/leads/*",
+   "*/exams/*",
+   "*/content/*",
+   "*/explainers/*",
+   "*/_dist/*",
+   "*/dist/*",
+   "*CLAUDE.md",
+   "*AGENTS.md",
+   "*.claude/*",
+   "*test-all.sh"
+  ],
+  "forbidden_lines": [
+   "₹",
+   "\\bRs\\.? ?\\d",
+   "\\$\\d+\\.\\d\\d",
+   "razorpay",
+   "paypal",
+   "\\bdodo\\b",
+   "BEGIN [A-Z ]*PRIVATE KEY",
+   "(api[_-]?key|secret|token|password)[\"']?\\s*[:=]\\s*[\"'][A-Za-z0-9_\\-]{12,}",
+   "<iframe",
+   "\\beval\\(",
+   "\\bexec\\(",
+   "new Function\\(",
+   "document\\.cookie",
+   "https?://(?!kalpalabs\\.dpdns\\.org)[^\\s\"')>]+\\.js",
+   "sendMessage",
+   "smtplib",
+   "\\bguarantee",
+   "anthropic",
+   "claude-(opus|sonnet|haiku|fable)",
+   "os\\.system",
+   "shell\\s*=\\s*True",
+   "child_process"
+  ],
+  "limits": {
+   "max_files": 4,
+   "max_lines": 450,
+   "max_file_kb": 120,
+   "merges_per_day": 6
+  },
+  "gates": {
+   "workflows": [
+    "quality.yml"
+   ],
+   "wait_minutes": 60
+  }
+ }
 }

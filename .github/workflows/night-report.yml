@@ -1,0 +1,27 @@
+# The morning report (24 Dec 2026): what got finished overnight without anyone, on Akhil's private Telegram at 08:15 IST.
+# Started by the Oracle timer (00-hq/n8n-oracle/kalpa_timer.py); oracle-backup.yml starts it if Oracle misses the slot. No model.
+name: night-report
+on:
+  workflow_dispatch:
+    inputs:
+      send: { description: "yes = send to Telegram, no = print only (the brain's 08:15 message carries this report since PR 310)", default: "no" }
+  pull_request:
+    paths: ["00-hq/tools/night_report.py", "00-hq/tools/test_night_report.py", ".github/workflows/night-report.yml"]
+permissions: { contents: read, actions: read }
+concurrency: { group: night-report, cancel-in-progress: false }
+jobs:
+  report:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, filter: "blob:none" }
+      - run: python3 00-hq/tools/test_night_report.py
+      - name: Report
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ github.event_name == 'workflow_dispatch' && secrets.TELEGRAM_BOT_TOKEN || '' }}
+          CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+          SEND: ${{ inputs.send }}
+        run: |
+          if [ "$SEND" = no ]; then python3 00-hq/tools/night_report.py --dry-run; else python3 00-hq/tools/night_report.py; fi

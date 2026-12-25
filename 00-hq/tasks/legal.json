@@ -1647,24 +1647,22 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "M-tips-b3-2026w51b-pack-r4",
   "pack": true,
-  "updated": "2026-12-24T16:43:00Z",
+  "updated": "2026-12-24T17:57:07Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "line 4: the quoted words \"Grievance officer details\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 6: the quoted words \"Privacy policy link in early list signup\" are not in the file reviewed; copy them exactly or drop the finding",
-   "line 7: the quoted words \"Consent notice\" are not in the file reviewed; copy them exactly or drop the finding"
-  ],
+  "vmodel": "glm-4.7-flash",
   "tries": 2,
-  "vigil_notes": "FIX:\n- line 4: the quoted words \"Grievance officer details\" are not in the file reviewed; copy them exactly or drop the finding\n- line 6: the quoted words \"Privacy policy link in early list signup\" are not in the file reviewed; copy them exactly or drop the finding\n- line 7: the quoted words \"Consent notice\" are not in the file reviewed; copy them exactly or drop the finding",
-  "draft_prev": "Scope: M-tips-b3-2026w51b-pack-r4 · Marketing pack legal check for Telegram channel posts, carousel, reel, and image prompts\nFindings (max 10, P0 first):\n1. P0 · L1 · \"Kalpa Labs, Hyderabad, on https://kalpalabs.dpdns.org/terms, with /refunds, /shipping and /privacy\" · Rule: Seller identity and contact details must be clearly displayed on the platform · Fix: Ensure the Telegram channel description or pinned post explicitly lists the seller identity and grievance officer details.\n2. P1 · L2 · MISSING: \"Grievance officer details\" · Rule: Grievance officer name, designation, and contact window must be provided · Fix: Add grievance officer name, email, and response timeline (48 hours / 1 month) to the channel bio or linked terms page.\n3. P1 · L18 · \"A free study tracker for Telugu state and central exams is available\" · Rule: Claims about free items or educational materials must be accurate and non-misleading · Fix: Add a brief disclaimer that study tips do not guarantee exam results.\n4. P2 · L26 · MISSING: \"Privacy policy link in early list signup\" · Rule: Channels collecting user data or signups must link to a privacy policy · Fix: Confirm the early list signup flow includes a privacy policy link and data retention notice.\n5. P2 · L27 · MISSING: \"Consent notice\" · Rule: Explicit user consent is required before collecting any personal data · Fix: Ensure any interactive signup or bot flow collects clear opt-in consent.\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - terms and grievance mechanisms require formal legal review before publishing | none needed for these findings",
-  "best_rank": -3,
-  "judge_misses": 0,
-  "last_error": "no model answered"
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-M-tips-b3-2026w51b-pack-r4.md"
  },
  {
   "id": "L-CEO-b2-20261223-2",
@@ -1680,12 +1678,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "CEO-b2-20261223-2",
-  "updated": "2026-12-24T15:44:16Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0
+  "updated": "2026-12-24T19:51:52Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 3,
+   "rules": 5
+  },
+  "tries": 3,
+  "vigil_notes": "FIX:\n- L7: \"opens soon\" lacks date -> Add launch date.\n- L4: Missing refund policy -> Add \"Full refund if asked within 7 days\".\n- L26: Privacy details incomplete -> Add delete route and contact info.\n- L13: Deal price lacks timestamp -> Add \"Price may change\" and timestamp."
  },
  {
   "id": "L-R-b4-seo-20261223",
@@ -1701,9 +1708,24 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-24T00:00:00Z",
-  "source_task": "R-b4-seo-20261223"
+  "source_task": "R-b4-seo-20261223",
+  "updated": "2026-12-24T21:16:18Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b4-seo-20261223.md",
+  "reviewed": "2026-12-24T21:21:29Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b5-post-20261223",
@@ -1719,9 +1741,23 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-24T00:00:00Z",
-  "source_task": "R-b5-post-20261223"
+  "source_task": "R-b5-post-20261223",
+  "updated": "2026-12-24T21:34:37Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b5-post-20261223.md",
+  "reviewed": "2026-12-24T21:46:00Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b3-tip-20261223",
@@ -1737,8 +1773,212 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-24T00:00:00Z",
-  "source_task": "R-b3-tip-20261223"
+  "source_task": "R-b3-tip-20261223",
+  "updated": "2026-12-24T22:43:54Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b3-tip-20261223.md",
+  "reviewed": "2026-12-24T22:52:04Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-legal-claims-lifeboat-20261225",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Satya",
+  "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
+  "details": "Follow your SOP. Weekly and monthly Pro plans renew: check renewal, cancel and refund wording (L8, L9) and every claim in the listing.",
+  "status": "review",
+  "read": [
+   "00-hq/agents/legal/CHECKLIST.md",
+   "04-extensions/store/listing.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "claims-lifeboat",
+  "playbook": "claims-checker",
+  "kind": "legal",
+  "context_chars": 16000,
+  "updated": "2026-12-25T00:20:59Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-claims-lifeboat-20261225.md"
+ },
+ {
+  "id": "L-M-b8-pinveil-launch-pack-r3",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-b8-pinveil-launch-pack-r3 (marketing): Marketing pack for legal review: posts, page and outreach (M-b8-pinvei",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-b8-pinveil-launch-r3.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "review",
+  "created": "2026-12-25T00:00:00Z",
+  "source_task": "M-b8-pinveil-launch-pack-r3",
+  "pack": true,
+  "updated": "2026-12-25T00:23:48Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-M-b8-pinveil-launch-pack-r3.md"
+ },
+ {
+  "id": "L-R-b3-tip-20261224",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b3-tip-20261224 (b3): Daily study tip post for exam-kit students (English + Telugu)",
+  "details": "Follow your SOP. The first file is the draft to check (written by Echo); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b3-tip-20261224.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2026-12-25T00:00:00Z",
+  "source_task": "R-b3-tip-20261224",
+  "updated": "2026-12-25T03:57:50Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/L-R-b3-tip-20261224.md",
+  "reviewed": "2026-12-25T04:53:21Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-R-b5-post-20261224",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b5-post-20261224 (b5): Telugu Deals: one channel post template for today's calculator",
+  "details": "Follow your SOP. The first file is the draft to check (written by Deals); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b5-post-20261224.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2026-12-25T00:00:00Z",
+  "source_task": "R-b5-post-20261224",
+  "updated": "2026-12-25T03:58:43Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "tries": 1,
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b5-post-20261224.md",
+  "reviewed": "2026-12-25T04:53:21Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-R-b3-faq-20261223",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-b3-faq-20261223 (b3): Weekly: 5 buyer FAQs for the exam kits with answers from our docs",
+  "details": "Follow your SOP. The first file is the draft to check (written by Kavi); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-b3-faq-20261223.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2026-12-25T00:00:00Z",
+  "source_task": "R-b3-faq-20261223",
+  "updated": "2026-12-25T09:44:12Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b3-faq-20261223.md",
+  "reviewed": "2026-12-25T09:49:58Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "L-R-hq-youtube-20261224",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of R-hq-youtube-20261224 (hq): YouTube Short script for @KalpaLabs: this week's row in the content pl",
+  "details": "Follow your SOP. The first file is the draft to check (written by Reel); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/R-hq-youtube-20261224.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "done",
+  "created": "2026-12-25T00:00:00Z",
+  "source_task": "R-hq-youtube-20261224",
+  "updated": "2026-12-25T09:21:10Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-hq-youtube-20261224.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  }
 ]

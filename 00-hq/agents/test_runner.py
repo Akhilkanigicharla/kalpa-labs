@@ -3,7 +3,6 @@ sys.path.insert(0, os.path.dirname(__file__))
 import runner as R
 from runner import family; from test_run_skip import RunSkip  # noqa: F401,E702  RunSkip runs with this file
 
-
 def fake_post(script):
     calls = []
     def post(url, headers, payload):
@@ -16,7 +15,6 @@ def fake_post(script):
         return {"choices": [{"message": {"content": item}}]}
     post.calls = calls
     return post
-
 
 class Runner(unittest.TestCase):
     def setUp(self):
@@ -199,7 +197,6 @@ class Runner(unittest.TestCase):
         self.assertIn("LESSONS FROM PAST TASKS", prompt)
         self.assertIn("pilot price UNVERIFIED", prompt)
 
-
 class CloudflareBackupTest(unittest.TestCase):
     def test_cloudflare_url_and_skip(self):
         import runner
@@ -213,7 +210,6 @@ class CloudflareBackupTest(unittest.TestCase):
         text, model = runner.call(cf, [], {"CLOUDFLARE_API_TOKEN": "t", "CLOUDFLARE_ACCOUNT_ID": "abc"}, post)
         self.assertEqual(text, "ok")
         self.assertEqual(seen[0], "https://api.cloudflare.com/client/v4/accounts/abc/ai/v1/chat/completions")
-
 
 class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a provider at its free daily cap
     def setUp(self):
@@ -256,14 +252,14 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         self.assertEqual(R.used("GROQ_API_KEY", "g"), (7, 7))  # other worlds' calls count toward shared caps
 
     def test_busy_429_skips_provider_this_run_only(self):
-        """A per-minute / busy-upstream 429 must not burn the whole day (10 Dec 2026: spent after 3 of 50 calls)."""
+        """A per-minute 429 must not burn the whole day (10 Dec 2026: spent after 3 of 50 calls)."""
         env = {"KL_RETRY_WAIT": "0", "OPENROUTER_API_KEY": "k", "GEMINI_API_KEY": "m"}
         models = [("OPENROUTER_API_KEY", "u", "a:free"), ("OPENROUTER_API_KEY", "u", "b:free"), ("GEMINI_API_KEY", "u", "g")]
         seen = []
         def post(url, hdr, pay):
             seen.append(pay["model"])
             if pay["model"].endswith(":free"):
-                raise R.urllib.error.HTTPError(url, 429, "busy", {}, io.BytesIO(b'{"error":{"message":"temporarily rate-limited upstream"}}'))
+                raise R.urllib.error.HTTPError(url, 429, "busy", {}, io.BytesIO(b'{"error":{"message":"limit: 20 requests per minute"}}'))
             return {"choices": [{"message": {"content": "ok"}}]}
         self.assertEqual(R.call(models, [], env, post), ("ok", "g"))
         self.assertEqual(seen, ["a:free", "a:free", "g"])  # b:free skipped for this run, Gemini answered
@@ -287,8 +283,8 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         self.assertEqual(R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"], [2400, 600, 2048])
 
     def test_groq_day_tokens_and_long_retry_after(self):  # A529: Groq's 200K tokens/day per model run out before 1,000 calls
-        R.load_usage("b1", self.d)
-        R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"] = [200_000, 0, 20_000]  # cached tokens are free: 180K counted
+        R.load_usage("autoship", self.d)
+        R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"] = [170_000, 0, 20_000]  # cached tokens are free: 150K counted (under 85% x 95%)
         self.assertFalse(R.at_cap("GROQ_API_KEY", "openai/gpt-oss-120b"))
         R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"] = [200_000, 0, 0]
         self.assertTrue(R.at_cap("GROQ_API_KEY", "openai/gpt-oss-120b"))
@@ -364,7 +360,6 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
             raise R.urllib.error.HTTPError(url, 429, "limit", {}, None)  # no body at all
         R.call([("OPENROUTER_API_KEY", "u", "a:free")], [], env, post)
         self.assertIn("OPENROUTER_API_KEY", R.USAGE["spent"])
-
 
 if __name__ == "__main__":
     unittest.main()

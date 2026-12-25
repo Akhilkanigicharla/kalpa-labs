@@ -10,6 +10,7 @@ export const CONSENT = {
   insights: ["technicalAndInteraction"],
   feedback: ["technicalAndInteraction", "personalCommunications"],
   feedbackEmail: ["technicalAndInteraction", "personalCommunications", "personallyIdentifyingInfo"],
+  pay: ["financialAndPaymentInfo"],   // v2.9: the payment ID goes to our server to turn Pro on, then a daily check
 } as const;
 export type ConsentKind = keyof typeof CONSENT;
 

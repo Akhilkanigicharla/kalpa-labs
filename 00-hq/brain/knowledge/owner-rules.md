@@ -15,11 +15,14 @@ date he set each one. The brain follows them when it plans and when it answers h
 
 ## What always waits for Akhil's yes
 - Public posts, payments and anything that moves money, accounts and sign-ins, legal sign-off, and messages to customers.
-- Merging a pull request or starting a deploy: only after he taps Yes on that exact card.
+- Merging a pull request yourself or starting a deploy: only after he taps Yes on that exact card. The free builder (autoship)
+  is the exception he asked for on 24 Dec 2026: it merges its own small builds when every check passes, with no tap.
 - Changing the gold bot that is running on the demo account.
 - Real money: the gold bot trades real money only on his yes on that day (plan for 31 Dec 2026); a retrained model reaches the
   bot only on his yes.
-- Keep my tap (23 Dec 2026): the brain does not start the night coder by itself.
+- No tap for building (24 Dec 2026, replaces "Keep my tap" of 23 Dec): "Remove that dependency, make them build autonomy, company
+  should run with or without you." The brain starts the free builder (autoship.yml) itself whenever build tasks wait. Going live still
+  follows his live rules; money, accounts, terms, secrets, legal, public posts and customer messages still wait for his tap.
 - Secrets, tokens and keys are set by Akhil in GitHub or Netlify; nobody else handles them.
 
 ## How to work
@@ -45,7 +48,8 @@ date he set each one. The brain follows them when it plans and when it answers h
 - Never show his street address anywhere, and never link the code repository publicly.
 - White, professional design with the trees and animations on every Kalpa page; never a dark or black theme (23 Dec 2026).
 - Products must be fully working applications people pay for, not basic HTML templates; use the best open-source base and
-  every standard (23 Dec 2026). The current workstreams and runbooks: 00-hq/HANDOVER-23DEC.md.
+  every standard (23 Dec 2026). The current workstreams: 00-hq/HANDOVER-25DEC.md;
+  runbooks: 00-hq/HANDOVER-23DEC.md.
 - Every page: the 20 SaaS UX patterns, the 20-item SEO checklist, a tap animation where it is touched, and the engineering list.
 
 ## Exam kits

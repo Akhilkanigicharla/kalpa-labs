@@ -30,5 +30,7 @@ node --check "$S/netlify/functions/chat.mjs"
 # server code out of the upload until its launch PR removes this line.
 rm -rf "$S/netlify/functions/_pinveil" "$S/netlify/functions/pv-relay.mjs" "$S/netlify/functions/pv-api.mjs" "$S/pinveil"
 rm -rf "$S/tests" "$S/test_headers.py" "$S/lighthouserc.json" "$S/site.js" "$S/.netlify" "$S"/*.md   # *.md: internal notes such as LEGAL-PAGES.md (eng row 144)
+# The pay pages (/apps/pay/:item, a function) link /apps/tokens.css; keep it on the site even while the app pages are off (25 Dec 2026)
+mkdir -p "$S/apps" && cp "$R/00-hq/design/tokens.css" "$S/apps/tokens.css"
 if [ "$APPS" = "--apps" ]; then bash "$R/00-hq/launch/stage_apps.sh" "$S"; fi
 echo "staged $(find "$S" -type f | wc -l) files in $S (apps: ${APPS:-no})"

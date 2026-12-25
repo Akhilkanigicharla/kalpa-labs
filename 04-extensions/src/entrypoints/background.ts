@@ -18,6 +18,7 @@ import { toBookmarksHtml, exportName, toCsv, toMarkdown, toUrlList } from "../li
 import { checkMsg, errorText, fromUs } from "../lib/messages";
 import { usageOf } from "../lib/usage";
 import { installPoints, pointsMsg } from "../lib/points-bg";
+import { appClear, appDaily, appHandoff, appPro, appRestore, appStatus } from "../lib/apppay-bg"; import { healedNote, syncSpare } from "../lib/spare";
 import { damagedCount } from "../lib/points";
 import { LICENCE_TEXT, publicJwk, verifyLicence, parseLicence } from "../lib/licence";
 import { DODO_KEY, externalKey, externalShare, LICENCE_API, proState, refreshDue, replaces } from "../lib/pay";
@@ -50,14 +51,18 @@ async function licenceOk(key: unknown, now: number): Promise<boolean> {
 async function planInfo(now = Date.now()): Promise<{ kind: "free" | "trial" | "pro"; trialEnds: number | null }> {
   const { licence, trialEnds } = await browser.storage.local.get(["licence", "trialEnds"]);
   const ends = num(trialEnds);
-  return { kind: (await licenceOk(licence, now)) ? "pro" : trialActive(ends, now) ? "trial" : "free", trialEnds: ends };
+  return { kind: (await licenceOk(licence, now)) || (await appPro(appDeps)) ? "pro" : trialActive(ends, now) ? "trial" : "free", trialEnds: ends };
 }
+const appDeps = { get store() { return browser.storage.local as never; }, thanks: () => celebrate(), allowed: () => hasConsent("pay") };   // v2.9 app checkout (lib/apppay-bg.ts)
+// v2.9 spare copy in storage.local, refreshed 3 s after any change, healing the session list if it was emptied (lib/spare.ts)
+const spareNow = () => syncSpare({ get store() { return browser.storage.local as never; }, list: listSessions, trash: () => listTrash(), restoreAll }).catch(() => 0);   // before a forever-delete too
+let spareT: ReturnType<typeof setTimeout> | undefined; const spareSoon = () => { spareT ??= setTimeout(() => { spareT = undefined; void spareNow(); }, 3000); };   // at most one run per 3 s
 async function plan(): Promise<"free" | "pro"> { return (await planInfo()).kind === "free" ? "free" : "pro"; }
 const pointDeps = { br: browser, plan };
 /** v2.4 payments: where the stored licence stands (lib/pay.ts). An expired key still says when it ended. */
 async function licenceStatus(now = Date.now()) {
   const { licence } = await browser.storage.local.get("licence");
-  if (typeof licence !== "string" || !licence) return proState(null, now);
+  if (typeof licence !== "string" || !licence) return (await appStatus(appDeps)) ?? proState(null, now);
   const r = await verifyLicence(licence, LICENCE_PUB, now);
   if (r.ok) return proState(r.licence, now);
   return r.reason === "expired" ? proState(parseLicence(licence)?.payload ?? null, now) : proState(null, now);
@@ -119,7 +124,7 @@ async function snapshot() {
   }
   else await pruneAuto(await plan(), Date.now(), await keepIds(), await proUntil());   // thinning is by age: it runs with nothing to save too
   await browser.storage.local.set({ lastAutoRun: Date.now() });   // ran fine (even with nothing to save): clears the stale warning
-  await setBadge(null);
+  await setBadge(null); spareSoon();
   return empty ? null : s;
 }
 
@@ -614,7 +619,7 @@ async function myCode(): Promise<{ code: string; secret: string }> {
 }
 async function useInvite(code: unknown, now = Date.now()) {
   const { invitedBy, trialEnds, licence } = await browser.storage.local.get(["invitedBy", "trialEnds", "licence"]);
-  const r = applyInvite(code, { own: (await myCode()).code, invitedBy, trialEnds: num(trialEnds), paid: await licenceOk(licence, now) }, now);
+  const r = applyInvite(code, { own: (await myCode()).code, invitedBy, trialEnds: num(trialEnds), paid: (await licenceOk(licence, now)) || (await appPro(appDeps)) }, now);
   if (!r.ok) return r;
   await browser.storage.local.set({ invitedBy: cleanCode(code), trialEnds: r.trialEnds });
   await track("invite_used", { days: r.days }, now);
@@ -764,7 +769,7 @@ export default defineBackground(() => {
     if (c && tab?.id !== undefined) void snoozeTab(tab.id, c.id).catch(() => { /* private tab or 500 already snoozed: nothing closes */ });
   });
   browser.commands.onCommand.addListener((cmd, tab) => { if (cmd === "save-all" || cmd === "save-window" || cmd === "save-close-window") void quickSave(cmd === "save-all" ? "all" : "window", tab?.windowId, "shortcut", cmd === "save-close-window"); });   // checks at most once a minute while the browser is in use
-  void ensureAlarms().catch(() => {}); healthSoon(); installPoints(pointDeps);   // v2.8 restore points (lib/points-bg.ts)
+  void ensureAlarms().catch(() => {}); healthSoon(); spareSoon(); installPoints(pointDeps);   // v2.8 restore points (lib/points-bg.ts)
   // Feedback (27 Nov 2026): the uninstall form opens once, only when the user removes Tab Lifeboat; off until Akhil sets the link.
   // v0.5: a short "why did you leave?" page on our site (sends only if the person presses Send there)
   void setUninstall();
@@ -803,7 +808,7 @@ export default defineBackground(() => {
     if (a.name === "insights") { void activeDay().then(() => flush()); void setUninstall(); }
     if (a.name === "snapshot") void snapshot().catch((e) => { plainError(e); oops("snapshot", e); });   // a failed run leaves lastAutoRun old, so the warning shows; disk full says so
     else healthSoon();
-    if (a.name === "daily-backup") { void dailyBackup().catch(() => undefined); void purgeTrash().catch(() => undefined); void refreshLicence().catch(() => undefined); }
+    if (a.name === "daily-backup") { void dailyBackup().catch(() => undefined); void purgeTrash().catch(() => undefined); void refreshLicence().catch(() => undefined); void appDaily(appDeps).catch(() => undefined); }
     if (a.name === "drive-backup") void driveOnce(false).catch(() => { /* error saved for the settings page */ }).finally(() => { void syncOnce().catch(() => {}); });
     if (a.name === "tab-rest") void restOnce().catch(() => {});
     if (a.name === "snooze") void wakeSnoozed().catch(() => {});
@@ -826,7 +831,9 @@ export default defineBackground(() => {
       })();
       return true;
     }
-    const key = externalKey(sender.origin ?? (sender.url ? new URL(sender.url).origin : undefined), raw);
+    const origin = sender.origin ?? (sender.url ? new URL(sender.url).origin : undefined);   // v2.9: our paid page hands the app unlock over
+    if ((raw as { type?: unknown } | null)?.type === "app-unlock") { void appHandoff(appDeps, origin, sender.url, raw).then((r) => reply(r ?? { ok: false })); return true; }
+    const key = externalKey(origin, raw);
     if (!key) { reply({ ok: false }); return; }
     void (async () => {
       const r = await verifyLicence(key, LICENCE_PUB);
@@ -885,8 +892,9 @@ export default defineBackground(() => {
           licCache = null; await celebrate();
           return { ok: true, kind: r.licence.kind, exp: r.licence.exp };
         }
-        case "licence-status": { void refreshLicence().catch(() => undefined); const { licenceRevokedAt } = await browser.storage.local.get("licenceRevokedAt"); return { ok: true, ...(await licenceStatus()), refundedAt: num(licenceRevokedAt) }; }
-        case "licence-clear": { await browser.storage.local.remove("licence"); licCache = null; return { ok: true }; }
+        case "licence-status": { void refreshLicence().catch(() => undefined); void appDaily(appDeps).catch(() => undefined); const { licenceRevokedAt } = await browser.storage.local.get("licenceRevokedAt"); return { ok: true, ...(await licenceStatus()), refundedAt: num(licenceRevokedAt) }; }
+        case "licence-clear": { await browser.storage.local.remove("licence"); await appClear(appDeps); licCache = null; return { ok: true }; }
+        case "pay-restore": { const r = await appRestore(appDeps, msg.text ?? ""); return r.ok ? { ok: true, ...r.state } : { ok: false, error: "pay", message: r.message }; }
         case "insights-set": {
           const yes = msg.name === "yes"; if (yes && !(await hasConsent("insights"))) return { ok: false, error: "Firefox didn't allow it, so insights stay off." };
           await serial(() => browser.storage.local.set(yes ? { insights: "yes" } as Insights : { insights: "no", tq: [] } as Insights));
@@ -941,7 +949,7 @@ export default defineBackground(() => {
           await undoEdit(e.prev, e.trashed); return { ok: true };
         }
         case "banner-dismiss": await browser.storage.local.set({ banner: null }); return { ok: true };
-        case "status": { const stale = await health(); const { lastSnapshot, lastFileAt, lastBackupAt, installedAt } = await browser.storage.local.get(["lastSnapshot", "lastFileAt", "lastBackupAt", "installedAt"]); const files = [lastFileAt, lastBackupAt].filter((x): x is number => typeof x === "number"); return { ok: true, stale, installedAt: num(installedAt), banner: await bannerInfo(), lastSnapshot: num(lastSnapshot), lastFileAt: files.length ? Math.max(...files) : null, sessions: (await listSessions()).length, persisted: (await globalThis.navigator?.storage?.persisted?.()) ?? false, plan: await plan(), planKind: (await planInfo()).kind, trialEnds: (await planInfo()).trialEnds, insights: ((await browser.storage.local.get("insights")) as Insights).insights ?? null, every: SNAPSHOT_MINUTES, limits: LIMITS }; }
+        case "status": { const stale = await health(); const { lastSnapshot, lastFileAt, lastBackupAt, installedAt } = await browser.storage.local.get(["lastSnapshot", "lastFileAt", "lastBackupAt", "installedAt"]); const files = [lastFileAt, lastBackupAt].filter((x): x is number => typeof x === "number"); return { ok: true, stale, installedAt: num(installedAt), banner: await bannerInfo(), healed: healedNote((await browser.storage.local.get("healed")).healed), lastSnapshot: num(lastSnapshot), lastFileAt: files.length ? Math.max(...files) : null, sessions: (await listSessions()).length, persisted: (await globalThis.navigator?.storage?.persisted?.()) ?? false, plan: await plan(), planKind: (await planInfo()).kind, trialEnds: (await planInfo()).trialEnds, insights: ((await browser.storage.local.get("insights")) as Insights).insights ?? null, every: SNAPSHOT_MINUTES, limits: LIMITS }; }
         case "list": return { ok: true, sessions: (await listSessions()).map(row).sort((a, b) => Number(b.starred) - Number(a.starred)) };
         case "restore": {
           const s = await getSession(msg.id ?? ""); if (!s) return { ok: false, error: "That session is gone." };
@@ -977,8 +985,8 @@ export default defineBackground(() => {
         case "trash-list": return { ok: true, sessions: (await listTrash()).map((s) => ({ id: s.id, name: s.name, kind: s.kind, createdAt: s.createdAt, deletedAt: s.deletedAt, ...countTabs(s) })) };
         case "undelete": await markGone(msg.id ?? "", false).catch(() => {}); return (await undeleteSession(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is no longer in Recently deleted." };
         case "delete-all": { const ids = await trashAll(); await markGone(ids, true).catch(() => {}); return { ok: true, n: ids.length }; }
-        case "trash-empty": return { ok: true, n: await emptyTrash() };
-        case "delete-forever": return (await deleteForever(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is already gone." };
+        case "trash-empty": await spareNow(); return { ok: true, n: await emptyTrash() };
+        case "delete-forever": await spareNow(); return (await deleteForever(msg.id ?? "")) ? { ok: true } : { ok: false, error: "That session is already gone." };
         case "preview-import": { const p = detectAndParse(msg.text ?? ""); return { ok: true, tabs: p.tabs, groups: p.groups, sessions: sessionsOf(p).length, windows: p.session.windows.length, skipped: p.skipped, format: p.format }; }
         case "import": {
           const p = detectAndParse(msg.text ?? ""); const fresh = newImports(sessionsOf(p), await listSessions());   // same export again: nothing new
@@ -1019,7 +1027,7 @@ export default defineBackground(() => {
         }
         case "drive-connect": {   // the page asked for the "identity" permission first, inside the user's click
           if ((await plan()) !== "pro") return { ok: false, error: "pro" };
-          if (!hasClientId()) return { ok: false, error: "Google Drive backup is being set up. It arrives in the next update." };
+          if (!hasClientId()) return { ok: false, error: "Google Drive backup isn't available yet. Your tabs are safe on this computer, and you can save a backup file any time." };
           try { await driveDeps.token(true); await driveList(driveDeps); } catch (e) { return { ok: false, error: e instanceof DriveError ? e.message : "Google sign-in was cancelled. Press Connect again when you're ready." }; }
           await browser.storage.local.set({ driveOn: true, lastDriveError: null });
           try { return { ok: true, ...(await driveOnce(true)) }; } catch (e) { return { ok: false, error: driveMsg(e) }; }
@@ -1200,7 +1208,7 @@ export default defineBackground(() => {
         case "restore-backup": { const p = parseBackup(msg.text ?? ""); return { ok: true, sessions: await restoreAll(p.sessions), tabs: p.tabs }; }
         default: return (await pointsMsg(pointDeps, msg)) ?? { ok: false, error: "unknown message" };
       }
-    })().then((r) => { const u = usageOf(msg, (r ?? {}) as Record<string, unknown>); if (u) void track(u[0], u[1]); reply(r); }, (e) => reply({ ok: false, error: plainError(e) }));
+    })().then((r) => { const u = usageOf(msg, (r ?? {}) as Record<string, unknown>); if (u) void track(u[0], u[1]); reply(r); if (msg.type !== "status") spareSoon(); }, (e) => reply({ ok: false, error: plainError(e) }));
     return true; // async reply
   });
 });

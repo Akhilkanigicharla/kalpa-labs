@@ -1,0 +1,13 @@
+{
+ "id": "kits-telangana-203-210",
+ "title": "Exam kits: Telangana movement chapters 1948 to 1990",
+ "next": [
+  "203 and 210 are green; re-run the fact check after 1:30 PM IST when the free limits reset, fix what it finds, then ask Akhil to merge both",
+  "write the 1991 to 2014 chapter"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:16:04+00:00",
+ "pr": 210,
+ "at": "2026-12-25T07:16:04+00:00"
+}

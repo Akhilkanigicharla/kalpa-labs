@@ -1,0 +1,12 @@
+{
+ "id": "A628-voice-health",
+ "title": "BotBhai voice: health check tells the truth",
+ "next": [
+  "In 01-botbhai/botbhai/voice/agent.py make /health answer 503 when one small database read fails or takes over 3 seconds, and 200 when it works. Add a small test with a fake database"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:10:16+00:00",
+ "world": "b1",
+ "at": "2026-12-25T07:10:16+00:00"
+}

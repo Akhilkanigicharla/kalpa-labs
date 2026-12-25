@@ -93,20 +93,21 @@
     var t = T[lang()], msg = $("#dMsg"), ok = $("#dOk"), mine = ++gen, o = KalpaStyle.check(d);
     if (o.error) { msg.textContent = t.e[o.error]; ok.textContent = ""; return; }
     msg.textContent = "";
-    var rows;
-    try { rows = KalpaRender.matrix(cur.text, d.logo ? "H" : cur.level); } catch (e) { msg.textContent = cur.overflow; return; }
+    var rows, pic = KD.picture && KD.picture.on();   // picture code (src/picture-ui.js): PNG only, no SVG
+    try { rows = pic ? KD.picture.rows(cur.text) : KalpaRender.matrix(cur.text, d.logo ? "H" : cur.level); } catch (e) { msg.textContent = cur.overflow; return; }
     urls.forEach(URL.revokeObjectURL); urls = [];
     KD.mods = rows.length + 2 * KalpaStyle.QUIET;
-    var svg = KalpaStyle.svg(rows, d, "QR");
-    $("#qr").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
-    $("#svg").href = blob(svg, "image/svg+xml");
-    var c = KalpaStyle.canvas(rows, d, 24, logoImg);
+    var svg = pic ? "" : KalpaStyle.svg(rows, d, "QR"), c = pic ? KD.picture.canvas(rows, cur.text) : KalpaStyle.canvas(rows, d, 24, logoImg);
+    $("#qr").src = pic ? c.toDataURL("image/png") : "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+    $("#svg").classList.toggle("hidden", !!pic); if (!pic) $("#svg").href = blob(svg, "image/svg+xml");
     c.toBlob(function (b) { if (b && mine === gen) $("#png").href = blob(b); }, "image/png");
     ok.className = "note"; ok.textContent = t.checking;
     reader(function () {
       if (mine !== gen) return;
       var r = scans(c, cur.text, KD.mods);
+      if (pic && r === false && KD.picture.failed(cur.text)) return draw();   // too busy: clearer version, then plain
       ok.textContent = r === null ? "" : r ? t.ok : t.bad; ok.className = "note " + (r ? "good" : "warn");
+      if (pic && r) KD.picture.second(c, cur.text);
     });
   }
   var timer = 0;
@@ -151,5 +152,5 @@
   $("#design").addEventListener("toggle", function () { if ($("#design").open) reader(draw); });
   new MutationObserver(function () { paint(); if (cur) draw(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
-  KD.show = show; KD.VIEWS = VIEWS; KD.view = view;
+  KD.show = show; KD.VIEWS = VIEWS; KD.view = view; KD.redraw = function () { if (cur) draw(); };
 })();

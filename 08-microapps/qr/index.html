@@ -126,6 +126,15 @@
           <button type="button" class="btn" id="dSave" data-td="dSave"></button>
           <a class="linkish" href="dynamic.html" data-td="dBack"></a>
         </div>
+        <div class="d-pic">
+          <p class="d-label" data-tp="pH"></p>
+          <p class="hint" data-tp="pNote"></p>
+          <label class="file-pick"><input type="file" id="dPic" class="vh" accept="image/png,image/jpeg,image/webp">
+            <span class="btn ghost file-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="4.5" width="17" height="15" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8 8.5"/></svg><span data-tp="pPick"></span></span></label>
+          <div class="d-seg two hidden" id="pMode" role="group"><button type="button" class="kind" data-pmode="picture" data-tp="pPic"></button><button type="button" class="kind" data-pmode="clear" data-tp="pClear"></button></div>
+          <p class="hint" id="pMsg" role="status" aria-live="polite"></p>
+          <button type="button" class="btn ghost small hidden" id="dPicOff" data-tp="pOff"></button>
+        </div>
         <p class="d-label" data-td="dDots"></p>
         <div class="d-seg" role="group"><button type="button" class="kind" data-dots="square" data-td="sq"></button><button type="button" class="kind" data-dots="rounded" data-td="rnd"></button><button type="button" class="kind" data-dots="dots" data-td="dot"></button></div>
         <p class="d-label" data-td="dEyes"></p>
@@ -198,7 +207,9 @@
 <script src="src/payload.js"></script>
 <script src="src/render.js"></script>
 <script src="src/style.js"></script>
+<script src="src/picture.js"></script>
 <script src="src/design-ui.js"></script>
+<script src="src/picture-ui.js"></script>
 <script src="src/app.js"></script>
 <script src="src/stand.js"></script>
 <script src="src/stand-ui.js"></script>

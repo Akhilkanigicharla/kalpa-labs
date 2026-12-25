@@ -2299,7 +2299,7 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-25T01:53:26Z",
+  "updated": "2026-12-25T02:31:15Z",
   "kind": "indic",
   "model": "gemma-4-31b-it",
   "vmodel": "@cf/openai/gpt-oss-20b",

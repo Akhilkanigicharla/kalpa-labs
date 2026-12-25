@@ -909,7 +909,7 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-25T00:20:42Z",
+  "updated": "2026-12-25T00:54:43Z",
   "kind": "review",
   "model": "gemma-4-31b-it",
   "vmodel": "@cf/openai/gpt-oss-20b",
@@ -923,7 +923,8 @@
   "tries": 1,
   "vigil_notes": "FIX:  \n- Expand the table to include all 123 items from the eng‑check, not just the five shown.  \n- For each manual item, list the current status, a concrete fix, and a test plan.  \n- Ensure every risk is linked to its item number and status from the eng‑check file.  \n- Add a brief summary of overall findings and next‑step recommendations.  \n- Keep the language consistent (plain English) and avoid any mention of pricing or sales.",
   "draft_prev": "| Row | Risk | Fix | Test |\n|---|---|---|---|\n| 2 | API or page abuse via request flooding | Add rate limiting at the server or edge level | Send 100 requests/sec and verify 429 status |\n| 7 | Malformed data causing crashes or logic errors | Use a schema validator like Zod for all inputs | Send invalid data types to input fields |\n| 9 | Leaking system paths or secrets in stack traces | Implement a global error handler for generic responses | Trigger a 500 error and check for generic output |\n| 13 | Permanent loss of deal logs or history | Set up automated daily backups of the data source | Restore a backup to a staging environment |\n| 16 | No visibility into production failures or attacks | Implement structured logging for all errors | Trigger a failure and verify the log entry |",
-  "best_rank": 16
+  "best_rank": 16,
+  "last_error": "no model answered"
  },
  {
   "id": "R-b5-seo-20261225",

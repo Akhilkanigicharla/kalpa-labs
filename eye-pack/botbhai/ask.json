@@ -1,0 +1,394 @@
+{
+ "id": "botbhai",
+ "name": "BotBhai",
+ "kind": "page",
+ "pictures": [
+  "dashboard-html-first.jpg",
+  "dashboard-html-full.jpg",
+  "home-first.jpg",
+  "home-full.jpg",
+  "inbox-html-first.jpg",
+  "inbox-html-full.jpg"
+ ],
+ "ask": [
+  {
+   "id": "ux-1",
+   "rule": "Optimistic UI updates: A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+   "needs": "CODE",
+   "code": [
+    "demo) { S.items = demoItems(); S.pending = 1; S.more = false; return Promise.resolve(render()); } var last = S.items[S.items.length - 1]; return api(\"GET\", null, older && last ? \"?before=\" + encodeURIComponent(last.created_at) : \"\").then(function",
+    "[]) : (r.data.items || []); S.more = !!r.data.more; S.pending = r.data.pending || 0; render(); }, function () { toast(T(\"You're offline: team updates will load later.\", \"ఇంటర్నెట్ లేదు: టీమ్ అప్‌డేట్స్ తర్వాత వస్తాయి.\")); }); } function decide(it,"
+   ]
+  },
+  {
+   "id": "ux-2",
+   "rule": "Skeleton loaders: Grey shapes where content will appear, never a blank page or a lone spinner; respect reduced motion.",
+   "needs": "CODE",
+   "code": [
+    "#key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)} .skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--rule),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite linear;m",
+    "eyframes sk{to{background-position:-200% 0}} @media (prefers-reduced-motion:reduce){.skeleton{animation:none}} .salons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px} .salon .name{font-weight:600;overflow-wrap:anywhere} .sa"
+   ]
+  },
+  {
+   "id": "ux-5",
+   "rule": "Loading and empty states: Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+   "needs": "PICTURE",
+   "code": [
+    "--rule);border-radius:8px;padding:4px 10px;margin:4px 0 12px;color:var(--fg)} .tried:empty{display:none} .links{list-style:none;padding:0;margin:20px 0 0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center} .links a{display:inline-flex;align-items:",
+    "display:flex;gap:8px;flex-wrap:wrap;align-items:end} .paybox .field{flex:1 1 160px} .empty{padding:20px 8px;text-align:center;color:var(--muted)} .signin{display:flex;flex-direction:column;gap:12px} .signin p{margin:0;color:var(--muted)} .inline{display:f"
+   ]
+  },
+  {
+   "id": "ux-6",
+   "rule": "Autosave: Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+   "needs": "CODE",
+   "code": [
+    "e tab closes, never left on a phone (audit 17 Dec 2026, row 99). // An old copy in localStorage (before that fix) is moved once and wiped. try { var old = localStorage.getItem(KEY); if (old) { sessionStorage.setItem(KEY, old); localStorage.removeItem(",
+    "removeItem(KEY); } catch (e) {} }, lang: function (v) { try { if (v) localStorage.setItem(\"kalpa.admin.lang\", v); return localStorage.getItem(\"kalpa.admin.lang\") || \"en\"; } catch (e) { return v || \"en\"; } } }; var S = { key: store.get(),"
+   ]
+  },
+  {
+   "id": "ux-7",
+   "rule": "Debouncing: Search and live validation wait ~300 ms after typing stops; no request per keystroke.",
+   "needs": "CODE",
+   "code": [
+    "toast(m) { var t = $(\"toast\"); if (!t) return; t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 3600); } function demoItems() { var now = Date.now(), iso = function (min) { return ne",
+    "(); } function toast(m) { var x = $(\"toast\"); x.textContent = m; x.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { x.hidden = true; }, 4200); } function call(method, body) { if (DEMO) return Demo.call(method, body);"
+   ]
+  },
+  {
+   "id": "ux-8",
+   "rule": "Throttling: Send / submit / refresh buttons can't fire twice; scroll and resize handlers are throttled.",
+   "needs": "CODE",
+   "code": [
+    "ట్ కాలేదు\"] }; var S = { key: \"\", demo: false, items: [], more: false, pending: 0, busy: false }; function el(tag, attrs, kids) { var n = document.createElement(tag); Object.keys(attrs || {}).forEach(function (k) { if (k === \"text\") n.textCon",
+    "ీమ్ అప్‌డేట్స్ తర్వాత వస్తాయి.\")); }); } function decide(it, ok, li) { if (S.busy) return; S.busy = true; li.querySelectorAll(\"button\").forEach(function (b) { b.disabled = true; }); var finish = function (item) { S.busy = false; if (item)"
+   ]
+  },
+  {
+   "id": "ux-9",
+   "rule": "Smart form validation: Check on blur, plain-language messages next to the field, in the user's language; Indian phone, PIN and GST formats.",
+   "needs": "CODE",
+   "code": [
+    "gn:center} @media (max-width:420px){.row2{grid-template-columns:minmax(0,1fr)}} #key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)} .skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--r",
+    "btn\" type=\"submit\" data-t=\"openbtn\">Open</button> </form> <p id=\"signin-err\" role=\"alert\"></p> <p><a href=\"?demo=1\" data-t=\"demo\">See a demo with sample salons</a></p> </section> <section class=\"card\" id=\"main\" hidden aria-labelledby=\"lis"
+   ]
+  },
+  {
+   "id": "ux-10",
+   "rule": "Bulk actions: Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+   "needs": "CODE",
+   "code": [
+    "ion:none;display:inline-flex;align-items:center;gap:8px;position:relative} .tab[aria-selected=\"true\"]{color:var(--hero-fg);background:var(--hero);border-color:var(--hero)} .badge{min-width:20px;height:20px;border-radius:999px;background:var(--bad);color:#",
+    "dding:4px 2px;font-size:12px;min-height:52px} .tab .ico{display:block} .tab[aria-selected=\"true\"]{background:color-mix(in srgb,var(--accent) 14%,transparent);color:var(--accent)} .tab .badge{position:absolute;top:2px;right:calc(50% - 22px)} } @media"
+   ]
+  },
+  {
+   "id": "ux-11",
+   "rule": "Reusable data table: One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+   "needs": "CODE",
+   "code": [
+    "var todays = (d.bookings || []).filter(function (b) { return b.date_iso === today; }).sort(function (a, b) { return mins(a.slot) - mins(b.slot); }); var live = todays.filter(function (b) { return b.status !== \"cancelled\" && b.status !== \"rescheduled\";",
+    "---- A.settle(R, P); const audit = A.auditOrExit(R, P); const body = R.items.slice().sort((a, b) => a.key - b.key).map((it) => it.svg).join(\"\"); const svg = k.figureSvg({ width: W, height: H, label: \"An appointment book on a desk. Each time slot has a sl"
+   ]
+  },
+  {
+   "id": "ux-12",
+   "rule": "Advanced filtering: Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+   "needs": "CODE",
+   "code": [
+    "); var kp = $(\"kpis\"); kp.textContent = \"\"; [[cs.length, t(\"k_salons\")], [cs.filter(function (c) { return c.health === \"errors\"; }).length, t(\"k_err\")], [cs.filter(function (c) { return !c.active; }).length, t(\"k_paused\")]] .forEach(function",
+    "class: \"empty\", text: t(\"none\") })); return; } var q = norm(S.q), shown = q ? cs.filter(function (c) { return norm(c.name).indexOf(q) !== -1; }) : cs; if (!shown.length) { list.appendChild(el(\"li\", { class: \"empty\", text: t(\"nomatch\") })); return;"
+   ]
+  },
+  {
+   "id": "ux-13",
+   "rule": "Keyboard shortcuts: Common actions have shortcuts, listed on \"?\"; never the only way to do something.",
+   "needs": "CODE",
+   "code": [
+    "a.style.height = Math.min(ta.scrollHeight, 140) + \"px\"; }); ta.addEventListener(\"keydown\", function (e) { if (e.key === \"Enter\" && (e.ctrlKey || e.metaKey)) send(); }); var btn = el(\"button\", { class: \"send\", \"aria-label\": \"Send\", text: \"➤\", oncli",
+    "can't hear keys pressed in here). if (window.parent !== window) addEventListener(\"keydown\", (e) => { if (e.key === \"Escape\") window.parent.postMessage({ botbhai: \"close\" }, \"*\"); }); } // DPDP notice at collection (audit 17 Dec 2026, row 74b): a client"
+   ]
+  },
+  {
+   "id": "ux-14",
+   "rule": "Tier-based UI indicators: Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+   "needs": "CODE",
+   "code": [
+    "owner&#39;s phone or browser</td></tr><tr><td>Sarvam AI</td><td>Telugu/Hindi voice (Pro voice receptionist only)</td></tr></tbody></table></div></li> <li><b>Tell you about any breach</b> without delay, and within 24 hours of finding it, with what happene",
+    "text and a device token only</td></tr><tr><td>Sarvam AI</td><td>Telugu/Hindi voice (Pro voice receptionist only)</td><td>Voice only</td></tr></tbody></table></div> <p>We tell you 10 business days before adding a sub-processor, so you can object or stop."
+   ]
+  },
+  {
+   "id": "ux-15",
+   "rule": "Onboarding data capture: Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+   "needs": "CODE",
+   "code": [
+    "d_at: m(3), msgs: [ [\"in\", \"customer\", \"hi\", 42], [\"out\", \"bot\", \"Hi Ravi! 😊 Welcome back to Glow Studio. Same *Hair spa* again?\", 42], [\"in\", \"customer\", \"worst service last time, waited 30 min, no one picked phone\", 6], [\"out\", \"",
+    "right;font-size:11px;color:var(--muted);margin-top:2px} .b a{color:var(--accent)} .b.welcome{max-width:100%;align-self:stretch;border:1px solid var(--line);border-radius:var(--r-l);padding:12px 16px 8px} .b.welcome .biz{display:block;font:400 20px/1.2 var"
+   ]
+  },
+  {
+   "id": "ux-16",
+   "rule": "Referral and affiliate pages: Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+   "needs": "CODE",
+   "code": [
+    "tial-scale=1,viewport-fit=cover\"> <meta name=\"robots\" content=\"noindex\"> <meta name=\"referrer\" content=\"no-referrer\"> <title>Kalpa Admin</title> <link rel=\"stylesheet\" href=\"/fonts/fonts.css\"> <link rel=\"stylesheet\" href=\"/tap.css\"> <style> /* Kalpa admin",
+    "tial-scale=1,viewport-fit=cover\"> <meta name=\"robots\" content=\"noindex\"> <meta name=\"referrer\" content=\"no-referrer\"> <title>Kalpa Billing</title> <link rel=\"stylesheet\" href=\"/fonts/fonts.css\"> <link rel=\"stylesheet\" href=\"/tap.css\"> <style> /* Kalpa Lab"
+   ]
+  },
+  {
+   "id": "ux-19",
+   "rule": "Destructive action protection: Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+   "needs": "CODE",
+   "code": [
+    "t: \"•••• 5678\", direction: \"out\", body: \"Booked ✅ Haircut, tomorrow 5 PM. Reply 1 to confirm.\", at: new Date(Date.now() - 4 * 60000).toISOString() }, { contact: \"•••• 5678\", direction: \"in\", body: \"రేపు సాయంత్రం 5 కి haircut కావాలి\", at: new Dat",
+    "4 Telugu view var T = function (en, te) { return OA.t(en, te); }; var STATUS = { confirmed: [\"booked\", \"Booked\", \"బుక్ అయింది\"], completed: [\"came\", \"Came\", \"వచ్చారు\"], no_show: [\"noshow\", \"Didn't come\", \"రాలేదు\"], cancelled: [\"cancelled\", \"Cancelled\""
+   ]
+  },
+  {
+   "id": "ux-20",
+   "rule": "Graceful error recovery: Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+   "needs": "CODE",
+   "code": [
+    "ecided.\", \"ఇప్పటికే నిర్ణయించారు.\")); return load(); } toast(T(\"Couldn't save. Try again.\", \"సేవ్ కాలేదు. మళ్ళీ ప్రయత్నించండి.\")); render(); }, function () { S.busy = false; toast(T(\"You're offline. Tap again when you're back online.\", \"ఇంటర్నెట",
+    "ignin(r.data.error); if (r.status !== 200) return toast(\"Couldn't load salons. Try again.\"); S.data = r.data; $(\"signin\").hidden = true; $(\"main\").hidden = false; render(); }, function () { toast(\"You're offline.\"); }); } function ren"
+   ]
+  },
+  {
+   "id": "polish-1",
+   "rule": "Fewer alignment lines: every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-4",
+   "rule": "All shades the same hue: a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+   "needs": "PICTURE",
+   "code": [
+    "light dark\"> <style> :root{--bg:#FAFAF8;--panel:#FFFFFF;--fg:#1E2A1F;--muted:#5A6152;--rule:#E5E5E1;--accent:#2F6A3A;--accent-fg:#fff;--gold:#C38E12} @media (prefers-color-scheme:dark) and (max-width:0px){:root{--bg:#141A15;--panel:#1C241D;--fg:#EEE8D8;--",
+    "and (max-width:0px){:root{--bg:#141A15;--panel:#1C241D;--fg:#EEE8D8;--muted:#A9AE9E;--rule:#2E3A2F;--accent:#7DB462;--accent-fg:#10170F}} *{box-sizing:border-box} html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:\"Anek L"
+   ]
+  },
+  {
+   "id": "polish-6",
+   "rule": "Eased gradients: gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+   "needs": "CODE",
+   "code": [
+    "old);outline-offset:2px} .band{height:14px;margin:-32px -24px 24px;background:radial-gradient(circle at 7px 7px,var(--gold) 2.4px,transparent 2.8px) 0 0/14px 14px repeat-x,linear-gradient(#8A4A28,#8A4A28) 0 100%/100% 1.5px no-repeat} @media (prefers-reduc",
+    "7F9E; --l7:#9DA8E6; color-scheme:dark} :root{ --world:var(--l0); --temple:radial-gradient(circle at 7px 5px,var(--gold) 2.4px,transparent 2.8px) 0 0/14px 10px,radial-gradient(ellipse 3.2px 2px at 3.5px 5px,var(--leaf,#5E9E4C) 90%,transparent) 0 0/7px"
+   ]
+  },
+  {
+   "id": "polish-8",
+   "rule": "Fade overlaps as a group: when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+   "needs": "CODE",
+   "code": [
+    "form:rotate(-6deg)}} @keyframes fall{0%{transform:translate(0,-30px) rotate(-30deg);opacity:0}15%{opacity:1}100%{transform:translate(-14px,40px) rotate(25deg);opacity:0}}} </style> <link rel=\"stylesheet\" href=\"/fonts/fonts.css\"> <link rel=\"stylesheet\" hr",
+    "416\" stroke-width=\"1\"/> <ellipse cx=\"150\" cy=\"178\" rx=\"120\" ry=\"8\" fill=\"#5E9E4C\" opacity=\".25\"/> <g class=\"bot\"> <ellipse cx=\"150\" cy=\"176\" rx=\"16\" ry=\"4\" fill=\"#000\" opacity=\".15\"/> <rect x=\"141\" y=\"160\" width=\"7\" height=\"14\" rx=\"3.5\" fill"
+   ]
+  },
+  {
+   "id": "polish-9",
+   "rule": "Highlights stick out: one accent per screen, on the action that matters most; everything else stays quiet",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-10",
+   "rule": "Use the design system: tokens, fonts and components from `00-hq/design/` only (rule 6)",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-14",
+   "rule": "Urgency in words: a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-16",
+   "rule": "Tint shadows on colour: a shadow on a coloured background is a darker shade of that colour, not grey or black",
+   "needs": "CODE",
+   "code": [
+    "nt 63px),var(--hero);color:var(--hero-fg);border-radius:var(--r-l);padding:24px 16px;box-shadow:0 18px 40px -22px #1D3A25} header.hero::before,header.hero::after{content:\"\";position:absolute;left:0;right:0;height:10px;background:var(--temple);opacity:.9}",
+    ".card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);box-shadow:var(--shadow);padding:16px;min-width:0} .card > * + *{margin-top:12px} .banner{margin:0;padding:8px 12px;border-radius:var(--r-m);font-size:14px;border:1px sol"
+   ]
+  },
+  {
+   "id": "motion-2",
+   "rule": "Number pop-in: Use `data-kl-count=\"1250\"` or `KlMotion.count()` for savings, scores, kit counts, dashboard totals. Skip it on: money a customer must read exactly mid-change (show final at once).",
+   "needs": "CODE",
+   "code": [
+    "rc=\"motion.js\" defer></script>. Declarative hooks (no code needed): data-kl-tilt, data-kl-count=\"1234\", data-kl-reveal, data-kl-like, data-kl-plus, data-kl-clear=\"#inputId\", data-kl-open (tap-to-open for .kl-m-stack / .kl-m-avatars on touch screens)",
+    "to-open for .kl-m-stack / .kl-m-avatars on touch screens). Helpers for page code: KlMotion.count, swap, confetti, check, shake, clear, reveal, toast. */ (() => { 'use strict'; if (window.KlMotion) return; const d = document; const still = () =>"
+   ]
+  },
+  {
+   "id": "motion-3",
+   "rule": "Text state swap: Use `.kl-m-swap` + `KlMotion.swap()` for Copy → Copied, Pay → Paid, Save → Saved. Skip it on: the label is the only status (also announce it).",
+   "needs": "CODE",
+   "code": [
+    "t, read-only support view. Kalpa admins only. Kalpa design tokens (Kalpavruksha): copied from 00-hq/design/tokens.css; keep in sync. HQ page, so the world colour is --l0. */ :root{ --bg:#FAFAF8; --panel:#FFFFFF; --fg:#1E2A1F; --muted:#5A6152; --rule:",
+    "n invoice, send it on WhatsApp, mark it paid. Kalpa design tokens (Kalpavruksha): copied from 00-hq/design/tokens.css; keep in sync. HQ page, so the world colour is --l0. */ :root{ --bg:#FAFAF8; --panel:#FFFFFF; --fg:#1E2A1F; --muted:#5A6152; --rule:"
+   ]
+  },
+  {
+   "id": "motion-7",
+   "rule": "Success check: Use `svg.kl-m-check` + `KlMotion.check()` for form sent, order saved, link copied. Skip it on: errors (use 10).",
+   "needs": "CODE",
+   "code": [
+    "ccess check (an SVG path that draws itself) and 20 Checkbox check share the draw */ .kl-m-check path,.kl-m-box svg path{stroke-dasharray:30;stroke-dashoffset:30;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round} .kl-m",
+    "ition:stroke-dashoffset var(--kl-m-slow) var(--kl-m-ease) 80ms;stroke-dashoffset:0} .kl-m-check{color:var(--ok);transition:transform var(--kl-m-mid) var(--kl-m-spring)} .kl-m-check:not(.is-on){transform:scale(.85)} /* 8 Avatar group spreads on hover/focu"
+   ]
+  },
+  {
+   "id": "motion-10",
+   "rule": "Error state shake: Use `KlMotion.shake(field)` for a bad email, an empty required field, a wrong coupon code. Skip it on: as the only error sign.",
+   "needs": "CODE",
+   "code": [
+    "el))} [data-slot][data-booked] .bk-slot>.iso-edge{stroke:var(--ok)} [data-slot][data-shake] .bk-slot>.iso-edge{stroke:var(--bad)} [data-move]{transition:transform .7s var(--anatomy-ease)} [data-move][data-shut] .bk-shutter>.iso-edge,[data-move][data-shut]",
+    "anel))}[data-slot][data-booked] .bk-slot>.iso-edge{stroke:var(--ok)}[data-slot][data-shake] .bk-slot>.iso-edge{stroke:var(--bad)}[data-move]{transition:transform .7s var(--anatomy-ease)}[data-move][data-shut] .bk-shutter>.iso-edge,[data-move][data-shut] ."
+   ]
+  },
+  {
+   "id": "motion-11",
+   "rule": "Input clear with dissolve: Use `data-kl-clear=\"#id\"` or `KlMotion.clear()` for search boxes, chat input, QR text box. Skip it on: password fields.",
+   "needs": "CODE",
+   "code": [
+    "<div class=\"field\"><label for=\"q\" data-t=\"find\">Find a salon</label><input id=\"q\" type=\"search\" autocomplete=\"off\" spellcheck=\"false\" maxlength=\"80\" enterkeyhint=\"search\"></div> <ul class=\"salons\" id=\"salons\" aria-busy=\"true\"><li aria-hidden=\"true\"",
+    "> <label class=\"sr\" for=\"q\">Search leads</label><input class=\"search\" id=\"q\" type=\"search\" placeholder=\"Search name, service or number\"> <ul class=\"leads\" id=\"leads\"></ul> </div> </section> <section id=\"pane-report\" role=\"tab"
+   ]
+  },
+  {
+   "id": "motion-12",
+   "rule": "Skeleton loader and reveal: Use `.kl-m-skel` + `KlMotion.reveal(box)` for any list or card that loads (UX-PATTERNS #2). Skip it on: content already in the HTML.",
+   "needs": "CODE",
+   "code": [
+    "#key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)} .skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--rule),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite linear;m",
+    "eyframes sk{to{background-position:-200% 0}} @media (prefers-reduced-motion:reduce){.skeleton{animation:none}} .salons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px} .salon .name{font-weight:600;overflow-wrap:anywhere} .sa"
+   ]
+  },
+  {
+   "id": "motion-13",
+   "rule": "Text reveal: Use `data-kl-reveal` on one heading for the hero line, once per page. Skip it on: body text, more than one per view.",
+   "needs": "CODE",
+   "code": [
+    "te;width:8px;height:12px;border-radius:2px;will-change:transform,opacity} /* 5 Plus reveal (\"+\" turns to \"x\" and the actions grow out of the button) */ .kl-m-plus{position:relative;display:inline-flex;flex-direction:column;align-items:flex-start;gap:8px}",
+    "(--kl-m-mid) var(--kl-m-ease);opacity:0;filter:blur(4px)} /* 12 Skeleton loader and reveal (15 Organic shimmer is the softer variant) */ .kl-m-skel{background:var(--soft);border-radius:var(--r-s);background-image:linear-gradient(100deg,transparent 30%,co"
+   ]
+  },
+  {
+   "id": "motion-14",
+   "rule": "Shimmer text: Use `.kl-m-shimmer-text` for \"Thinking…\" in BotBhai chat, \"Saving…\". Skip it on: finished text (it must stop).",
+   "needs": "CODE",
+   "code": [
+    "ction () { S.q = e.target.value; renderLeads(); }, 250); }); // wait for a pause in typing function showSignin(err) { $(\"signin\").hidden = false; $(\"main\").hidden = true; $(\"tabs\").hidden = true; $(\"signin-err\").textContent = err || \"\"; if (S.timer) cl",
+    "lcome .facts{display:grid;gap:2px;font-size:13px;color:var(--muted);margin:8px 0 0} .typing{align-self:flex-start;display:flex;gap:4px;padding:12px 16px;border-radius:var(--r-m);border-top-left-radius:4px;background:var(--bubble-in)} .typing i{width:6px;h"
+   ]
+  },
+  {
+   "id": "motion-15",
+   "rule": "Organic shimmer: Use `.kl-m-skel.kl-m-organic` for image and photo placeholders (Photo Studio, Map Story). Skip it on: text rows (use 12).",
+   "needs": "CODE",
+   "code": [
+    "#key[aria-invalid=true]{border-color:var(--warn);box-shadow:0 0 0 2px var(--warn)} .skeleton{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--soft),var(--rule),var(--soft));background-size:200% 100%;animation:sk 1.2s infinite linear;m",
+    "eyframes sk{to{background-position:-200% 0}} @media (prefers-reduced-motion:reduce){.skeleton{animation:none}} .salons{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px} .salon .name{font-weight:600;overflow-wrap:anywhere} .sa"
+   ]
+  },
+  {
+   "id": "motion-16",
+   "rule": "Dropdown menu morph: Use `details.kl-m-menu` for sort/filter menus, language picker. Skip it on: navigation menus with many items.",
+   "needs": "CODE",
+   "code": [
+    "type=\"submit\">Open</button> </form> <p id=\"signin-err\" role=\"alert\"></p> <details> <summary style=\"min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600\">First time? Make a billing key</summary> <p>This mak",
+    "ing)} .kl-m-plus>button[aria-expanded=true]>svg{transform:rotate(45deg)} .kl-m-plus>[role=menu],.kl-m-plus>.kl-m-plus-items{clip-path:circle(0 at 22px 0);opacity:0;visibility:hidden;transition:clip-path var(--kl-m-slow) var(--kl-m-ease),opacity var(--kl-m"
+   ]
+  },
+  {
+   "id": "motion-17",
+   "rule": "Toast open/close: Use `KlMotion.toast('Saved')` for short confirmations that need no action. Skip it on: errors that need a fix (show them next to the field).",
+   "needs": "CODE",
+   "code": [
+    "th.round(s / 86400) + \" d ago\", Math.round(s / 86400) + \" రో. క్రితం\"); } function toast(m) { var t = $(\"toast\"); if (!t) return; t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 3600); }",
+    "ore = !!r.data.more; S.pending = r.data.pending || 0; render(); }, function () { toast(T(\"You're offline: team updates will load later.\", \"ఇంటర్నెట్ లేదు: టీమ్ అప్‌డేట్స్ తర్వాత వస్తాయి.\")); }); } function decide(it, ok, li) { if (S.busy) retu"
+   ]
+  },
+  {
+   "id": "motion-20",
+   "rule": "Checkbox check: Use `.kl-m-box` (native input + SVG tick), `.kl-m-checkbox` row for consent boxes, notify-me, to-do lists. Skip it on: the legal-consent box keeps its full text label next to it.",
+   "needs": "CODE",
+   "code": [
+    "VG path that draws itself) and 20 Checkbox check share the draw */ .kl-m-check path,.kl-m-box svg path{stroke-dasharray:30;stroke-dashoffset:30;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round} .kl-m-check.is-on path",
+    "keyboard, screen readers, forms); an SVG tick draws over it. Markup: <span class=\"kl-m-box\"><input type=\"checkbox\" ...><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><path fill=\"none\" d=\"M3.5 8.5l3 3 6-6.5\"/></svg></span> inside any label (label.kl-m-c"
+   ]
+  },
+  {
+   "id": "micro-1",
+   "rule": "Accordion: Use `details.kl-i-acc` (same `name` = one open at a time) for FAQs on kit, add-on and app sales pages.",
+   "needs": "CODE",
+   "code": [
+    "type=\"submit\">Open</button> </form> <p id=\"signin-err\" role=\"alert\"></p> <details> <summary style=\"min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600\">First time? Make a billing key</summary> <p>This mak",
+    "to{-webkit-mask-position:-20% 0;mask-position:-20% 0}} /* 16 Dropdown menu morph (a <details class=\"kl-m-menu\">: the panel grows from the button) */ .kl-m-menu{position:relative} .kl-m-menu>summary{list-style:none;cursor:pointer} .kl-m-menu>summary::-web"
+   ]
+  },
+  {
+   "id": "micro-3",
+   "rule": "Liquid tabs: Use the home page product tabs (`ptab-*`) already slide; no new code for product switchers.",
+   "needs": "CODE",
+   "code": [
+    "tabs\" id=\"tabs\" role=\"tablist\" aria-label=\"Sections\" hidden> <button class=\"tab\" role=\"tab\" data-tab=\"today\" aria-selected=\"true\"><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-",
+    "4M16 3v4\"/></svg><span data-te=\"ఈరోజు\">Today</span></button> <button class=\"tab\" role=\"tab\" data-tab=\"leads\" aria-selected=\"false\"><svg class=\"ico\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke"
+   ]
+  },
+  {
+   "id": "micro-8",
+   "rule": "Toast stack: Use `KlMicro.undo()` stacks up to 3; plain toasts are motion kit row 17 for confirmations.",
+   "needs": "CODE",
+   "code": [
+    "th.round(s / 86400) + \" d ago\", Math.round(s / 86400) + \" రో. క్రితం\"); } function toast(m) { var t = $(\"toast\"); if (!t) return; t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(function () { t.hidden = true; }, 3600); }",
+    "ore = !!r.data.more; S.pending = r.data.pending || 0; render(); }, function () { toast(T(\"You're offline: team updates will load later.\", \"ఇంటర్నెట్ లేదు: టీమ్ అప్‌డేట్స్ తర్వాత వస్తాయి.\")); }); } function decide(it, ok, li) { if (S.busy) retu"
+   ]
+  },
+  {
+   "id": "micro-14",
+   "rule": "Typing bubble: Use BotBhai chat dots + motion kit row 14 (\"Thinking…\") for chat replies.",
+   "needs": "CODE",
+   "code": [
+    "ction () { S.q = e.target.value; renderLeads(); }, 250); }); // wait for a pause in typing function showSignin(err) { $(\"signin\").hidden = false; $(\"main\").hidden = true; $(\"tabs\").hidden = true; $(\"signin-err\").textContent = err || \"\"; if (S.timer) cl",
+    "lcome .facts{display:grid;gap:2px;font-size:13px;color:var(--muted);margin:8px 0 0} .typing{align-self:flex-start;display:flex;gap:4px;padding:12px 16px;border-radius:var(--r-m);border-top-left-radius:4px;background:var(--bubble-in)} .typing i{width:6px;h"
+   ]
+  },
+  {
+   "id": "form-3",
+   "rule": "No thank-you: after sending, say their name if we have it, that we have it, and what happens next. Give a time only if we keep it",
+   "needs": "CODE",
+   "code": [
+    "turn { serial: sr, total: amt, sent: false, reason: \"demo\", text: \"Payment received, thank you!\\n\\n*Receipt* \" + sr + \"\\nGlow Studio\\nBilled to: \" + (P.b.name || \"Customer\") + \"\\n\\n\" + (P.b.service || \"Visit\") + \": \" + inr(amt) + \"\\n*Total paid: \" + inr(a"
+   ]
+  },
+  {
+   "id": "form-10",
+   "rule": "No reason to fill it in: one line above the form says what they get and who answers",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "form-12",
+   "rule": "No text back: a message to the customer only on the channel they agreed to. No automatic SMS in India: TRAI needs a registered sender and template, so we use WhatsApp or email",
+   "needs": "CODE",
+   "code": [
+    "itle: \"Post Fri 7:30 PM · reel\", body: \"Bridal trial this Sunday 💄 Book your slot on WhatsApp. #JubileeHills\", status: \"pending\", created_at: iso(12) }, { id: 2, agent: \"growth\", kind: \"did\", title: \"Sent 4 follow-ups to last week's enquiries\", body",
+    "tyle> /* Kalpa Labs billing (A05): Akhil's phone page. Create an invoice, send it on WhatsApp, mark it paid. Kalpa design tokens (Kalpavruksha): copied from 00-hq/design/tokens.css; keep in sync. HQ page, so the world colour is --l0. */ :root{ --bg:#"
+   ]
+  },
+  {
+   "id": "form-13",
+   "rule": "Hidden below the fold: the first screen has a button that jumps to the form; the form itself can sit lower",
+   "needs": "PICTURE",
+   "code": [
+    "d=\"M8 9.5h12v7.5h-6.5L10 20v-3H8z\"/></svg><b>BotBhai</b></a> <a class=\"tb-link\" href=\"#offer\">Prices<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 6l6 6-6 6\"/></svg></a> </nav> <header class=\"intro\"> <h1>Your front desk that answers"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "id": "jyotish",
+ "name": "Kalpa Jyotish",
+ "kind": "app",
+ "pictures": [
+  "home-first.jpg",
+  "home-full.jpg"
+ ],
+ "ask": [
+  {
+   "id": "ux-1",
+   "rule": "Optimistic UI updates: A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-5",
+   "rule": "Loading and empty states: Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+   "needs": "PICTURE",
+   "code": [
+    "endor/astronomy.browser.min.js and src/data.js first. Node: require('./core.js'). Nothing here touches the network or storage. */ (function (root, factory) { if (typeof module === 'object' && module.exports) module.exports = factory(require('astronom",
+    ":1px solid var(--accent)} .err{color:var(--bad);margin:8px 0 0;font-weight:600} .err:empty{display:none} .warn{background:color-mix(in srgb,var(--warn) 14%,var(--panel));color:var(--fg);border:1px solid var(--warn);border-radius:var(--r-m);padding:12px} ."
+   ]
+  },
+  {
+   "id": "ux-6",
+   "rule": "Autosave: Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+   "needs": "CODE",
+   "code": [
+    "/* Kalpa Jyotish UI. No network calls; birth data is kept only in this page, and in localStorage only when the user ticks \"Remember on this phone\". */ (function () { 'use strict'; const J = window.Jyotish, D = window.JyotishData, N = window.Jyotis",
+    "', lang: 'kj.lang', theme: 'kj.theme' }; const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch { /* private mode: ignore */ } }, del(k) { try { localS"
+   ]
+  },
+  {
+   "id": "ux-7",
+   "rule": "Debouncing: Search and live validation wait ~300 ms after typing stops; no request per keystroke.",
+   "needs": "CODE",
+   "code": [
+    "t = $('cleared'); store.del(KEY.birth); $('b-remember').checked = false; clearTimeout(undoTimer); if (!old) { out.textContent = t('cleared'); return; } const undo = h('button', { type: 'button', class: 'btn ghost', id: 'undo-clear'",
+    "id: 'undo-clear' }, t('undo')); undo.addEventListener('click', () => { clearTimeout(undoTimer); store.set(KEY.birth, old); $('b-remember').checked = true; out.textContent = t('restored'); }); out.replaceChildren(t('cleared'), ' '"
+   ]
+  },
+  {
+   "id": "ux-8",
+   "rule": "Throttling: Send / submit / refresh buttons can't fire twice; scroll and resize handlers are throttled.",
+   "needs": "CODE",
+   "code": [
+    "el || el.closest('[data-no-tap]')) return null; try { if (el.matches(':disabled,[aria-disabled=\"true\"]')) return null; } catch (x) { return null; } if (el.tagName === 'LABEL' && !el.matches('.btn,[class*=\"btn\"]')) { // a label for a text field get"
+   ]
+  },
+  {
+   "id": "ux-9",
+   "rule": "Smart form validation: Check on blur, plain-language messages next to the field, in the user's language; Indian phone, PIN and GST formats.",
+   "needs": "CODE",
+   "code": [
+    "type=\"submit\" class=\"btn\" data-t=\"find\"></button> <p class=\"err\" id=\"star-err\" role=\"alert\"></p> </form> <div id=\"star-out\" aria-live=\"polite\"></div> </section> <section class=\"view\" id=\"view-names\" role=\"tabpanel\" hidden> <div clas",
+    "type=\"submit\" class=\"btn\" data-t=\"show\"></button> <p class=\"err\" id=\"days-err\" role=\"alert\"></p> </form> <p class=\"muted\" data-t=\"atSunrise\"></p> <ol id=\"d-list\" class=\"days\"></ol> </section> <section class=\"view\" id=\"view-kit\" role"
+   ]
+  },
+  {
+   "id": "ux-10",
+   "rule": "Bulk actions: Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+   "needs": "CODE",
+   "code": [
+    "<label><span data-t=\"days\"></span><select id=\"d-days\"><option>7</option><option selected>30</option><option>60</option><option>90</option></select></label> </div> <label><span data-t=\"place\"></span><select id=\"d-city\"></select></label>",
+    "view; }); document.querySelectorAll('.tab').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.view === view))); const v = $('view-' + view); v.classList.remove('rise'); void v.offsetWidth; v.classList.add('rise'); // The tab"
+   ]
+  },
+  {
+   "id": "ux-11",
+   "rule": "Reusable data table: One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+   "needs": "CODE",
+   "code": [
+    ": chaldean(r.en) })) .filter((r) => !num || r.numerology.single === num) .sort((a, b) => a.en.localeCompare(b.en)); } return { suggestNames, teluguName, ayanamsa, ayanamsaMean, nutationLon, moonTropical, moonSidereal, sunSidereal,"
+   ]
+  },
+  {
+   "id": "ux-12",
+   "rule": "Advanced filtering: Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+   "needs": "CODE",
+   "code": [
+    "adas of the same nakshatra. const nk = D.NAKSHATRAS[ni]; const other = nk.ak.filter((_, p) => p !== pi).flatMap((a) => J.suggestNames(N, a, opts)); list.replaceChildren(h('p', { class: 'card muted' }, J.suggestNames(N, akshara).length ? t('noM",
+    "lat, c.lon, c.tz); const hide = $('d-clear').checked; const shown = days.filter((d) => !hide || !d.flags.length); const items = shown.map((d) => { const flags = d.flags.map((f) => h('span', { class: 'flag' }, t(f === 'amavasya' ?"
+   ]
+  },
+  {
+   "id": "ux-14",
+   "rule": "Tier-based UI indicators: Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+   "needs": "CODE",
+   "code": [
+    "le }); } /* ---------- naming kit (₹199, sold on the Kalpa site's pay page; the unlock is kept in this browser) ---------- */ // The kit is off sale. Before it opens, wire the server check (POST /apps/api/unlock, as Kalpa Photo Studio does) and pas",
+    "api/unlock, as Kalpa Photo Studio does) and pass // its answer here; until then no unlock stored in this browser opens the kit, so one typed by hand gets nothing. function kitPaid() { return K.kitUnlocked(store.get('kalpa-unlock:naming-kit'), false);"
+   ]
+  },
+  {
+   "id": "ux-15",
+   "rule": "Onboarding data capture: Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-16",
+   "rule": "Referral and affiliate pages: Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+   "needs": "CODE",
+   "code": [
+    "ect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'\"> <meta name=\"referrer\" content=\"no-referrer\"> <meta name=\"robots\" content=\"noindex\"> <meta name=\"theme-color\" content=\"#1D3A25\"> <title>Page not found · Kalpa Jyotish</title> <link re",
+    "est-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'\"> <meta name=\"referrer\" content=\"no-referrer\"> <meta name=\"theme-color\" content=\"#1D3A25\"> <meta name=\"description\" content=\"Kalpa Jyotish: birth star, naming syllable, name ideas and"
+   ]
+  },
+  {
+   "id": "ux-19",
+   "rule": "Destructive action protection: Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+   "needs": "CODE",
+   "code": [
+    "ils in memory for 10 seconds with an Undo button (audit 17 Dec 2026, UX 19). let undoTimer = 0; $('clear').addEventListener('click', () => { const old = store.get(KEY.birth), out = $('cleared'); store.del(KEY.birth); $('b-remember').ch",
+    "d'); store.del(KEY.birth); $('b-remember').checked = false; clearTimeout(undoTimer); if (!old) { out.textContent = t('cleared'); return; } const undo = h('button', { type: 'button', class: 'btn ghost', id: 'undo-clear' }, t('undo')"
+   ]
+  },
+  {
+   "id": "ux-20",
+   "rule": "Graceful error recovery: Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+   "needs": "CODE",
+   "code": [
+    "e_other: ['Something in these details could not be worked out. Please check them and try again.', 'ఈ వివరాలతో లెక్క కుదరలేదు. సరిచూసి మళ్ళీ ప్రయత్నించండి.', 'इन विवरणों से गणना नहीं हो पाई। जाँचकर फिर कोशिश करें।'], undo: ['Undo', 'వెనక్కి తెచ్చు', 'व"
+   ]
+  },
+  {
+   "id": "polish-1",
+   "rule": "Fewer alignment lines: every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-4",
+   "rule": "All shades the same hue: a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+   "needs": "PICTURE",
+   "code": [
+    "--fg);background:var(--bg); background-image:radial-gradient(color-mix(in srgb,var(--accent) 14%,transparent) 1px,transparent 1px);background-size:18px 18px; padding-bottom:calc(72px + env(safe-area-inset-bottom))} h1,h2,h3{font-family:var(--f-display",
+    "d-template-columns:repeat(4,1fr); background:var(--panel);border-top:1px solid var(--rule);padding:4px 4px calc(4px + env(safe-area-inset-bottom))} .tab{min-height:56px;border:0;background:transparent;color:var(--muted);font:600 14px var(--f-body);borde"
+   ]
+  },
+  {
+   "id": "polish-6",
+   "rule": "Eased gradients: gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+   "needs": "CODE",
+   "code": [
+    "px/1.5 var(--f-body);color:var(--fg);background:var(--bg); background-image:radial-gradient(color-mix(in srgb,var(--accent) 14%,transparent) 1px,transparent 1px);background-size:18px 18px; padding-bottom:calc(72px + env(safe-area-inset-bottom))} h1,h2",
+    "re{content:\"\";position:absolute;top:0;left:0;right:0;height:8px; background:linear-gradient(135deg,var(--world) 25%,transparent 25%) 0 0/12px 8px,linear-gradient(225deg,var(--world) 25%,transparent 25%) 0 0/12px 8px} label{display:flex;flex-direction:co"
+   ]
+  },
+  {
+   "id": "polish-8",
+   "rule": "Fade overlaps as a group: when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+   "needs": "CODE",
+   "code": [
+    "eight:600} .rise{animation:rise .18s cubic-bezier(.2,.8,.2,1)} @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}} @media (prefers-reduced-motion:reduce){.rise{animation:none}.seg{transition:none}} /* 404 page (A328) *",
+    "idth = s.height = 2 * R + 'px'; s.left = px - R + 'px'; s.top = py - R + 'px'; s.opacity = '0'; box.append(dot); (d.body || root).append(box); if (quiet) dot.animate([{ opacity: 0 }, { opacity: 0.14 }], { duration: 80, fill: 'forwards' });"
+   ]
+  },
+  {
+   "id": "polish-9",
+   "rule": "Highlights stick out: one accent per screen, on the action that matters most; everything else stays quiet",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-10",
+   "rule": "Use the design system: tokens, fonts and components from `00-hq/design/` only (rule 6)",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-14",
+   "rule": "Urgency in words: a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-16",
+   "rule": "Tint shadows on colour: a shadow on a coloured background is a darker shade of that colour, not grey or black",
+   "needs": "CODE",
+   "code": [
+    ");border:1px solid var(--rule);border-radius:var(--r-l);padding:20px;margin:0 0 16px;box-shadow:var(--shadow)} .cap{position:relative;overflow:hidden;padding-top:28px} .cap::before{content:\"\";position:absolute;top:0;left:0;right:0;height:8px; background",
+    "lay: block !important; } body { background: none; } .card { break-inside: avoid; box-shadow: none; } } /* Kalpa tap feedback (Akhil, 12 Dec 2026: \"wherever anyone touch the page we need to provide some animation\"). Source of truth: 00-hq/design/ta"
+   ]
+  },
+  {
+   "id": "motion-3",
+   "rule": "Text state swap: Use `.kl-m-swap` + `KlMotion.swap()` for Copy → Copied, Pay → Paid, Save → Saved. Skip it on: the label is the only status (also announce it).",
+   "needs": "CODE",
+   "code": [
+    "X_DAYS, FROM_DAY }; }); /* Kalpa Jyotish curated names, written for Kalpa Labs (not copied from any list). Each row: English spelling | Hindi (Devanagari) | gender (m, f, u = any) | meaning | optional Telugu override. Telugu spelling is otherwise c"
+   ]
+  },
+  {
+   "id": "motion-16",
+   "rule": "Dropdown menu morph: Use `details.kl-m-menu` for sort/filter menus, language picker. Skip it on: navigation menus with many items.",
+   "needs": "CODE",
+   "code": [
+    "light-color:transparent} :where(a[href],button,[role=button],[role=tab],[role=link],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],summary,label,input[type=button],input[type=submit],input[type=reset],input[type=checkbox],input[t",
+    "ssive: true }); const SEL = 'a[href],button,[role=button],[role=tab],[role=link],[role=menuitem],[role=option],[role=switch],' + '[role=checkbox],[role=radio],summary,label,input[type=button],input[type=submit],input[type=reset],' + 'input[type"
+   ]
+  },
+  {
+   "id": "motion-18",
+   "rule": "Like button: Use `.kl-m-like` + `data-kl-like` for save a deal, favourite a kit note. Skip it on: anything that costs money.",
+   "needs": "CODE",
+   "code": [
+    ".t); }); document.querySelectorAll('[data-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang))); fillCities($('b-city'), true); fillCities($('d-city'), false); fillNameControls(); if (!$('view-kit').hi",
+    "ground-color .15s cubic-bezier(.2,.8,.2,1),color .15s cubic-bezier(.2,.8,.2,1)} .seg[aria-pressed=\"true\"]{background:var(--hero-fg);color:var(--hero)} .seg:lang(te),.seg:lang(hi){font-family:\"Anek Telugu\",\"Anek Devanagari\",var(--f-body)} @media (pointer:c"
+   ]
+  },
+  {
+   "id": "micro-3",
+   "rule": "Liquid tabs: Use the home page product tabs (`ptab-*`) already slide; no new code for product switchers.",
+   "needs": "CODE",
+   "code": [
+    "<nav aria-label=\"Sections\"><div class=\"tabs\" role=\"tablist\"> <button type=\"button\" role=\"tab\" class=\"tab\" data-view=\"star\" data-t=\"tabStar\"></button> <button type=\"button\" role=\"tab\" class=\"tab\" data-view=\"names\" data-t=\"tabNames\"></button> <button",
+    "b\" class=\"tab\" data-view=\"names\" data-t=\"tabNames\"></button> <button type=\"button\" role=\"tab\" class=\"tab\" data-view=\"days\" data-t=\"tabDays\"></button> <button type=\"button\" role=\"tab\" class=\"tab\" data-view=\"about\" data-t=\"tabAbout\"></button> </div></na"
+   ]
+  },
+  {
+   "id": "micro-12",
+   "rule": "Undo countdown: Use `KlMicro.undo(msg, {commit, undo, ms})` for deleting notes, tabs, rows, cancelling a schedule.",
+   "needs": "CODE",
+   "code": [
+    ", toggleTheme); // Delete keeps the old details in memory for 10 seconds with an Undo button (audit 17 Dec 2026, UX 19). let undoTimer = 0; $('clear').addEventListener('click', () => { const old = store.get(KEY.birth), out = $('cleared')",
+    "d'); store.del(KEY.birth); $('b-remember').checked = false; clearTimeout(undoTimer); if (!old) { out.textContent = t('cleared'); return; } const undo = h('button', { type: 'button', class: 'btn ghost', id: 'undo-clear' }, t('undo')"
+   ]
+  }
+ ]
+}

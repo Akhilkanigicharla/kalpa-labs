@@ -1,0 +1,284 @@
+{
+ "id": "tracker",
+ "name": "Study tracker",
+ "kind": "app",
+ "pictures": [
+  "ssc-cgl-first.jpg",
+  "ssc-cgl-full.jpg"
+ ],
+ "ask": [
+  {
+   "id": "ux-1",
+   "rule": "Optimistic UI updates: A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+   "needs": "CODE",
+   "code": [
+    "view = v; clearTimeout(toastTimer); document.getElementById('toast').hidden = true; render(); window.scrollTo(0, 0); } function render() { applyLang(); streakChip(); buildTabs(); app.textContent = ''; app.removeAttribute('aria-busy'); cle",
+    "p(skip, kit); S.skipSub = KT.checkSkip(skipSub, kit, true); S.picked = true; save(); render(); toast(t('pick_saved')); return true; }, pb[0]); } function papersBtn() { var on = kit.papers.length - (S.skip || []).length; return h('button',"
+   ]
+  },
+  {
+   "id": "ux-2",
+   "rule": "Skeleton loaders: Grey shapes where content will appear, never a blank page or a lone spinner; respect reduced motion.",
+   "needs": "CODE",
+   "code": [
+    "0 0 3px var(--world);background:color-mix(in srgb,var(--world) 8%,var(--panel))} /* skeleton */ .skel{display:flex;flex-direction:column;gap:12px} .sk{border-radius:var(--r-l);background:linear-gradient(90deg,var(--soft) 0%,color-mix(in srgb,var(--soft)",
+    "plyLang(); streakChip(); buildTabs(); app.textContent = ''; app.removeAttribute('aria-busy'); clearInterval(tTimer); tTimer = null; var screen = { today: today, progress: progress, mocks: mocks, more: more, help: help, guide: guide, methods: m"
+   ]
+  },
+  {
+   "id": "ux-5",
+   "rule": "Loading and empty states: Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+   "needs": "PICTURE",
+   "code": [
+    "--hero-fg) 12%,transparent);font-size:14px;font-weight:600;white-space:nowrap} .chip:empty{display:none} .chip svg{width:16px;height:16px;flex:none} .chip.cold{color:var(--hero-mute);font-weight:400} main{max-width:640px;margin:0 auto;padding:16px 16px 0",
+    "dy timer */ .timer{display:flex;flex-direction:column;gap:8px;padding:12px} .timer p:empty{display:none} .timer.on{gap:10px;box-shadow:0 0 0 2px var(--world),var(--shadow)} /* stacked: clock, then the topic full width, then the button */ .timer.on .tb{o"
+   ]
+  },
+  {
+   "id": "ux-6",
+   "rule": "Autosave: Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+   "needs": "CODE",
+   "code": [
+    "access in try/catch ---------- function load() { try { var raw = window.localStorage.getItem(KEY); if (raw) { var r = KT.importState(raw, kit); if (r.ok) { r.state.welcomed = JSON.parse(raw).welcomed === true; return r.state; } } }",
+    "} function save() { if (!canSave) return warn(t('nosave')); try { window.localStorage.setItem(KEY, KT.exportState(S)); } catch (e) { canSave = false; warn(t('nosave')); } } function reload() { // another open copy (a second tab or the in"
+   ]
+  },
+  {
+   "id": "ux-7",
+   "rule": "Debouncing: Search and live validation wait ~300 ms after typing stops; no request per keystroke.",
+   "needs": "CODE",
+   "code": [
+    ": { click: function () { undoFn(); el.hidden = true; } } })); el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidden = true; }, undoFn ? 10000 : 3500); } // The screen's name lives in the address (#mocks),",
+    "earch : '#' + v); } catch (e) { /* file: pages: stay without it */ } } view = v; clearTimeout(toastTimer); document.getElementById('toast').hidden = true; render(); window.scrollTo(0, 0); } function render() { applyLang(); streakChip(); buildT"
+   ]
+  },
+  {
+   "id": "ux-8",
+   "rule": "Throttling: Send / submit / refresh buttons can't fire twice; scroll and resize handlers are throttled.",
+   "needs": "CODE",
+   "code": [
+    "ng(); streakChip(); buildTabs(); app.textContent = ''; app.removeAttribute('aria-busy'); clearInterval(tTimer); tTimer = null; var screen = { today: today, progress: progress, mocks: mocks, more: more, help: help, guide: guide, methods: method",
+    "}); cb.addEventListener('change', function () { mine.forEach(function (c) { c.disabled = !cb.checked; c.checked = cb.checked; }); }); }); openDialog(t('pick_title'), [h('p', { class: 'muted', text: t('pick_sub') }), h('div', { class: 'card"
+   ]
+  },
+  {
+   "id": "ux-9",
+   "rule": "Smart form validation: Check on blur, plain-language messages next to the field, in the user's language; Indian phone, PIN and GST formats.",
+   "needs": "CODE",
+   "code": [
+    "size:16px} .field .err{color:var(--bad);font-size:14px;font-weight:600} .field input[aria-invalid=true]{border-color:var(--bad)} .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end} /* more */ .dates{list-style:none;margin:0;padding",
+    "ion (k) { var e = !c.ok && c.errors[k] ? t(c.errors[k]) : ''; f[k].inp.setAttribute('aria-invalid', e ? 'true' : 'false'); document.getElementById('f-' + k + '-e').textContent = e; }); if (!c.ok) { f[c.errors.q ? 'q' : 'a'].inp.focus(); return false"
+   ]
+  },
+  {
+   "id": "ux-10",
+   "rule": "Bulk actions: Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+   "needs": "CODE",
+   "code": [
+    "); [0, 1, 2, 3].forEach(function (n) { sel.appendChild(h('option', { value: n, selected: cur.s === n, text: t('st' + n) })); }); var dots = h('span', { class: 'dots', 'aria-hidden': 'true' }, [0, 1, 2, 3].map(function (n) { return h('i', { cla"
+   ]
+  },
+  {
+   "id": "ux-11",
+   "rule": "Reusable data table: One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+   "needs": "CODE",
+   "code": [
+    "rray(v) ? v.filter(function (x, j) { return v.indexOf(x) === j; }).length : -1) ? out.sort(function (a, b) { return a - b; }) : []; } function scope(kit, skip, skipSub) { // the kit as this student takes it: same kit when nothing is skipped skip",
+    ") >= today); }) .map(function (x) { return x.date >= today ? x.date : x.end; }).sort()[0]; if (!next) return null; var days = daysBetween(today, next), win = !own && (kit.dates || []).some(function (x) { return x.exam && x.end === next && x."
+   ]
+  },
+  {
+   "id": "ux-12",
+   "rule": "Advanced filtering: Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+   "needs": "CODE",
+   "code": [
+    "or .18s var(--ease)} .tick svg{width:18px;height:18px;opacity:0;transform:scale(.25);filter:blur(4px);transition:opacity .2s var(--ease),transform .2s var(--ease),filter .2s var(--ease)} .task.done .tick{background:var(--world)} .task.done .tick svg{opaci",
+    "sk.done .tick{background:var(--world)} .task.done .tick svg{opacity:1;transform:none;filter:none} .task.done{background:color-mix(in srgb,var(--world) 7%,var(--panel))} .task.done .tn{color:var(--muted);text-decoration:line-through;text-decoration-color:c"
+   ]
+  },
+  {
+   "id": "ux-14",
+   "rule": "Tier-based UI indicators: Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+   "needs": "CODE",
+   "code": [
+    ":pre-line} .papers-list{margin:0;padding-left:1.2em;display:grid;gap:4px} /* Planner upgrades (22 Dec 2026): fresh-start day picker, \"Getting started\" card, earned subject badge */ .langs.starts button{min-height:52px;font-size:17px;padding:10px 18px} .gs",
+    "c 2026: 117 there, 126 here). function setupSteps(kit, state) { var s = [{ k: 'unlock', done: true }, { k: 'syllabus', done: kit.topics.length > 0, n: kit.topics.filter(function (t) { return !t.part || t.part[0] === 1; }).length }, { k: 'cal',"
+   ]
+  },
+  {
+   "id": "ux-15",
+   "rule": "Onboarding data capture: Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+   "needs": "CODE",
+   "code": [
+    "ding:0 14px;border-radius:var(--r-s);color:var(--gold);font-weight:700} /* dialog + welcome */ dialog{border:0;padding:0;border-radius:var(--r-l);background:var(--panel);color:var(--fg);width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 32px);b",
+    "lg h2{font-size:22px} .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px} .welcome{outline:none;position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc"
+   ]
+  },
+  {
+   "id": "ux-16",
+   "rule": "Referral and affiliate pages: Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+   "needs": "CODE",
+   "code": [
+    "ont-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'\"> <meta name=\"referrer\" content=\"no-referrer\"> <link rel=\"icon\" href=\"icon.svg\" type=\"image/svg+xml\"> <link rel=\"stylesheet\" href=\"tokens.css\"> <link rel=\"stylesheet\" href=\"tap.css\"> <",
+    "h('a', { class: 'small', href: x.source, target: '_blank', rel: 'noopener noreferrer', text: t('live_source') })]); }); var c = KT.countdown(kit, day(), ''), kids = [h('b', { text: t('live_title') }), rows.length ? h('ul', { class: 'live-"
+   ]
+  },
+  {
+   "id": "ux-19",
+   "rule": "Destructive action protection: Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+   "needs": "CODE",
+   "code": [
+    "}); tabs.appendChild(inner); tabs.hidden = false; } function toast(msg, undoFn) { var el = document.getElementById('toast'); el.textContent = ''; el.appendChild(h('span', { text: msg })); if (undoFn) el.appendChild(h('button', { t",
+    "text: msg })); if (undoFn) el.appendChild(h('button', { type: 'button', text: t('undo'), on: { click: function () { undoFn(); el.hidden = true; } } })); el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidd"
+   ]
+  },
+  {
+   "id": "ux-20",
+   "rule": "Graceful error recovery: Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+   "needs": "CODE",
+   "code": [
+    "ocol === 'file:') return; var m = liveGet(), now = Date.now(); if (navigator.onLine === false) { LIVE.state = 'off'; if (cb) cb(); return; } if (!force && m.at && now - m.at < LIVE_EVERY && now >= m.at) return; LIVE.busy = true; getJSO",
+    "had || view === 'more')) render(); }).catch(function () { LIVE.state = navigator.onLine === false ? 'off' : 'fail'; }).then(function () { LIVE.busy = false; if (cb) cb(); }); } function liveCard() { var n = LIVE.news, m = liveGet(); if (!n"
+   ]
+  },
+  {
+   "id": "polish-1",
+   "rule": "Fewer alignment lines: every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-4",
+   "rule": "All shades the same hue: a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+   "needs": "PICTURE",
+   "code": [
+    ":lang(hi) h2,:lang(hi) h3{line-height:1.45} p{margin:0;text-wrap:pretty} a{color:var(--accent)} button,a,[role=button],summary,select{touch-action:manipulation} button,.btn,.tab,.chip,summary{user-select:none;-webkit-user-select:none} button{font:inherit;",
+    "nherit;font-size:17px;color:var(--fg);background:var(--panel);border:1.5px solid var(--rule);border-radius:var(--r-m);min-height:var(--tap);padding:10px 12px;width:100%} input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible,summary"
+   ]
+  },
+  {
+   "id": "polish-6",
+   "rule": "Eased gradients: gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+   "needs": "CODE",
+   "code": [
+    ":flex;flex-direction:column;gap:12px} .sk{border-radius:var(--r-l);background:linear-gradient(90deg,var(--soft) 0%,color-mix(in srgb,var(--soft) 55%,var(--panel)) 50%,var(--soft) 100%) 0 0/200% 100%;animation:sh 1.3s linear infinite} .sk-hero{height:96px}"
+   ]
+  },
+  {
+   "id": "polish-8",
+   "rule": "Fade overlaps as a group: when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+   "needs": "CODE",
+   "code": [
+    "lex;flex-direction:column;gap:16px;animation:in .22s var(--ease)} @keyframes in{from{opacity:0;transform:translateY(6px)}} .h{display:flex;align-items:baseline;justify-content:space-between;gap:8px} .h h2{font-size:24px} .h span{color:var(--muted);font-si",
+    "t-fg);transition:background-color .18s var(--ease)} .tick svg{width:18px;height:18px;opacity:0;transform:scale(.25);filter:blur(4px);transition:opacity .2s var(--ease),transform .2s var(--ease),filter .2s var(--ease)} .task.done .tick{background:var(--wor"
+   ]
+  },
+  {
+   "id": "polish-9",
+   "rule": "Highlights stick out: one accent per screen, on the action that matters most; everything else stays quiet",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-10",
+   "rule": "Use the design system: tokens, fonts and components from `00-hq/design/` only (rule 6)",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-14",
+   "rule": "Urgency in words: a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-16",
+   "rule": "Tint shadows on colour: a shadow on a coloured background is a darker shade of that colour, not grey or black",
+   "needs": "CODE",
+   "code": [
+    "px} /* cards */ .card{background:var(--panel);border-radius:var(--r-l);padding:16px;box-shadow:0 0 0 1px var(--rule),var(--shadow)} .hero{background:var(--hero);color:var(--hero-fg);border-radius:var(--r-l);padding:18px;display:flex;align-items:center;ga",
+    "--r-l);padding:14px 16px;background:color-mix(in srgb,var(--flame) 14%,var(--panel));box-shadow:0 0 0 1.5px var(--flame);font-weight:600;display:flex;gap:10px;align-items:flex-start} .stretch svg{flex:none;width:22px;height:22px;color:var(--flame);margin-"
+   ]
+  },
+  {
+   "id": "motion-3",
+   "rule": "Text state swap: Use `.kl-m-swap` + `KlMotion.swap()` for Copy → Copied, Pay → Paid, Save → Saved. Skip it on: the label is the only status (also announce it).",
+   "needs": "CODE",
+   "code": [
+    "that was later broken into sub-topics keeps the student's work: its saved record is copied to each sub-topic // that has none of its own (kit.moved = {old id: [new ids]}, written by build.py). function moveOld(t, kit) { var mv = kit.moved && type"
+   ]
+  },
+  {
+   "id": "motion-12",
+   "rule": "Skeleton loader and reveal: Use `.kl-m-skel` + `KlMotion.reveal(box)` for any list or card that loads (UX-PATTERNS #2). Skip it on: content already in the HTML.",
+   "needs": "CODE",
+   "code": [
+    "0 0 3px var(--world);background:color-mix(in srgb,var(--world) 8%,var(--panel))} /* skeleton */ .skel{display:flex;flex-direction:column;gap:12px} .sk{border-radius:var(--r-l);background:linear-gradient(90deg,var(--soft) 0%,color-mix(in srgb,var(--soft)",
+    "r(); } } })])); return out; } out.appendChild(h('div', { class: 'skel', 'aria-hidden': 'true' }, [h('div', { class: 'sk sk-line' }), h('div', { class: 'sk sk-row' }), h('div', { class: 'sk sk-row' })])); getJSON('manual.json').th"
+   ]
+  },
+  {
+   "id": "motion-16",
+   "rule": "Dropdown menu morph: Use `details.kl-m-menu` for sort/filter menus, language picker. Skip it on: navigation menus with many items.",
+   "needs": "CODE",
+   "code": [
+    "light-color:transparent} :where(a[href],button,[role=button],[role=tab],[role=link],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],summary,label,input[type=button],input[type=submit],input[type=reset],input[type=checkbox],input[t",
+    "ssive: true }); const SEL = 'a[href],button,[role=button],[role=tab],[role=link],[role=menuitem],[role=option],[role=switch],' + '[role=checkbox],[role=radio],summary,label,input[type=button],input[type=submit],input[type=reset],' + 'input[type"
+   ]
+  },
+  {
+   "id": "motion-17",
+   "rule": "Toast open/close: Use `KlMotion.toast('Saved')` for short confirmations that need no action. Skip it on: errors that need a fix (show them next to the field).",
+   "needs": "CODE",
+   "code": [
+    "adius:0 0 3px 3px;background:var(--accent)} .tab:active svg{transform:scale(.9)} /* toast */ .toast{position:fixed;left:16px;right:16px;bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px) + 12px);z-index:7;max-width:520px;margin:0 auto;display:flex;",
+    "(--fg);color:var(--bg);font-weight:600;font-size:15px;animation:in .2s var(--ease)} .toast button{min-height:44px;padding:0 14px;border-radius:var(--r-s);color:var(--gold);font-weight:700} /* dialog + welcome */ dialog{border:0;padding:0;border-radius:va"
+   ]
+  },
+  {
+   "id": "micro-3",
+   "rule": "Liquid tabs: Use the home page product tabs (`ptab-*`) already slide; no new code for product switchers.",
+   "needs": "CODE",
+   "code": [
+    "tap-on{-webkit-tap-highlight-color:transparent} :where(a[href],button,[role=button],[role=tab],[role=link],[role=menuitem],[role=option],[role=switch],[role=checkbox],[role=radio],summary,label,input[type=button],input[type=submit],input[type=reset],input",
+    "hstart', () => {}, { passive: true }); const SEL = 'a[href],button,[role=button],[role=tab],[role=link],[role=menuitem],[role=option],[role=switch],' + '[role=checkbox],[role=radio],summary,label,input[type=button],input[type=submit],input[type=res"
+   ]
+  },
+  {
+   "id": "micro-8",
+   "rule": "Toast stack: Use `KlMicro.undo()` stacks up to 3; plain toasts are motion kit row 17 for confirmations.",
+   "needs": "CODE",
+   "code": [
+    "adius:0 0 3px 3px;background:var(--accent)} .tab:active svg{transform:scale(.9)} /* toast */ .toast{position:fixed;left:16px;right:16px;bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px) + 12px);z-index:7;max-width:520px;margin:0 auto;display:flex;",
+    "(--fg);color:var(--bg);font-weight:600;font-size:15px;animation:in .2s var(--ease)} .toast button{min-height:44px;padding:0 14px;border-radius:var(--r-s);color:var(--gold);font-weight:700} /* dialog + welcome */ dialog{border:0;padding:0;border-radius:va"
+   ]
+  },
+  {
+   "id": "micro-12",
+   "rule": "Undo countdown: Use `KlMicro.undo(msg, {commit, undo, ms})` for deleting notes, tabs, rows, cancelling a schedule.",
+   "needs": "CODE",
+   "code": [
+    "}); tabs.appendChild(inner); tabs.hidden = false; } function toast(msg, undoFn) { var el = document.getElementById('toast'); el.textContent = ''; el.appendChild(h('span', { text: msg })); if (undoFn) el.appendChild(h('button', { t",
+    "text: msg })); if (undoFn) el.appendChild(h('button', { type: 'button', text: t('undo'), on: { click: function () { undoFn(); el.hidden = true; } } })); el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { el.hidd"
+   ]
+  },
+  {
+   "id": "micro-17",
+   "rule": "Battery charge: Use progress bars in the kit tracker and CEO Room; a native `<progress>` is enough for syllabus progress.",
+   "needs": "CODE",
+   "code": [
+    "svg\" alt=\"\" width=\"64\" height=\"64\"> <h1>This page is not here</h1> <p>Your study progress is safe on this phone.</p> <p lang=\"te\">ఈ పేజీ లేదు. మీ ప్రగతి ఈ ఫోన్‌లో భద్రంగా ఉంది.</p> <p lang=\"hi\">यह पेज नहीं मिला। आपकी प्रगति इस फ़ोन में सुरक्षित है",
+    ",var(--fg) 30%,transparent)} .stack{display:flex;flex-direction:column;gap:10px} /* progress */ .overall{display:flex;align-items:center;gap:18px} .ring{flex:none} .ring .bg{stroke:var(--soft)} .ring .fg{stroke:var(--world);transition:stroke-dasharray .5"
+   ]
+  },
+  {
+   "id": "micro-18",
+   "rule": "Streak flame: Use `.kl-i-streak` + `.kl-i-days` + `KlMicro.streak(el, n)` for exam kit planner study streak.",
+   "needs": "CODE",
+   "code": [
+    "der: the exam's full name gets the whole first row (two lines if it needs them); the streak sits on the second row. */ .top-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:\"l t t\" \"l s c\";align-items:c",
+    "metas[i].setAttribute('content', dark ? '#17301F' : '#1D3A25'); } } function streakChip() { var c = document.getElementById('streak'), s = KT.streak(S.days, day()); c.textContent = ''; c.className = 'chip' + (s.doneToday ? '' : ' cold');"
+   ]
+  }
+ ]
+}

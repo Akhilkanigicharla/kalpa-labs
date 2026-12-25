@@ -1,0 +1,344 @@
+{
+ "id": "tablifeboat",
+ "name": "Tab Lifeboat",
+ "kind": "extension",
+ "pictures": [
+  "options-html-first.jpg",
+  "options-html-full.jpg",
+  "popup-html-first.jpg",
+  "popup-html-full.jpg"
+ ],
+ "ask": [
+  {
+   "id": "ux-1",
+   "rule": "Optimistic UI updates: A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-2",
+   "rule": "Skeleton loaders: Grey shapes where content will appear, never a blank page or a lone spinner; respect reduced motion.",
+   "needs": "CODE",
+   "code": [
+    "); }); async function driveFiles() { const ul = $(\"drive-files\"); ul.setAttribute(\"aria-busy\", \"true\"); const loading = document.createElement(\"li\"); loading.className = \"empty\"; loading.textContent = \"Loading your backups…\"; ul.replaceChildren(loadin",
+    "t r = await send<{ files: DriveRow[] }>({ type: \"drive-list\" }); ul.removeAttribute(\"aria-busy\"); const files = r.files ?? []; if (!r.ok || !files.length) { const li = document.createElement(\"li\"); li.className = \"empty\"; li.textContent = r.ok ? \"No b"
+   ]
+  },
+  {
+   "id": "ux-3",
+   "rule": "Command palette: Ctrl/⌘+K to jump to any page or action. Not for phone-first screens: mark ➖ there.",
+   "needs": "CODE",
+   "code": [
+    "Dec 2026, like every Kalpa page: the old warm paper (#F6F1E7) is Impeccable's \"cream palette\" tell */ --bg:#FAFAF8; --panel:#FFFFFF; --surface-2:#F1F1EE; --rule:#E5E5E1; --border-input:#9A8B91; --fg:#2A2024; --text-2:#5E5258; --muted:#6F6268; --acce"
+   ]
+  },
+  {
+   "id": "ux-5",
+   "rule": "Loading and empty states: Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+   "needs": "PICTURE",
+   "code": [
+    "SavedWindow, type Session } from \"../lib/model\"; import { applyEdit, deleteForever, emptyTrash, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashAll, trashSession, undeleteSession } from \"../lib/s",
+    "our own pages is nothing to keep (a backup file could not restore it either) const empty = !s.windows.some((w) => w.tabs.some((t) => safeUrl(t.url))); // v0.5.1: nothing changed since the last snapshot (same tabs, pins, groups) → don't store a copy; i"
+   ]
+  },
+  {
+   "id": "ux-6",
+   "rule": "Autosave: Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+   "needs": "CODE",
+   "code": [
+    "\"pro\"; trialEnds: number | null }> { const { licence, trialEnds } = await browser.storage.local.get([\"licence\", \"trialEnds\"]); const ends = num(trialEnds); return { kind: (await licenceOk(licence, now)) || (await appPro(appDeps)) ? \"pro\" : trialAct",
+    "trial\" : \"free\", trialEnds: ends }; } const appDeps = { get store() { return browser.storage.local as never; }, thanks: () => celebrate(), allowed: () => hasConsent(\"pay\") }; // v2.9 app checkout (lib/apppay-bg.ts) // v2.9 spare copy in storage.local, r"
+   ]
+  },
+  {
+   "id": "ux-7",
+   "rule": "Debouncing: Search and live validation wait ~300 ms after typing stops; no request per keystroke.",
+   "needs": "CODE",
+   "code": [
+    "(kept in storage.session: survives the worker sleeping). */ const liveSoon = () => { clearTimeout(liveTimer); liveTimer = setTimeout(() => void withLive(async () => { const ids: number[] = []; const s = await captureAll(browser, \"auto\", undefined, undef",
+    "er) { undoMsg = msg; $(\"undo-msg\").textContent = text; $(\"undo\").hidden = false; clearTimeout(undoT); undoT = setTimeout(() => { $(\"undo\").hidden = true; }, ms); } const offerUndo = (id: string, name: string) => showUndo(`Deleted \"${short(name)}\".`, {"
+   ]
+  },
+  {
+   "id": "ux-8",
+   "rule": "Throttling: Send / submit / refresh buttons can't fire twice; scroll and resize handlers are throttled.",
+   "needs": "CODE",
+   "code": [
+    "{ ok: boolean; error?: string }>).catch(() => ({ ok: false, error: \"Tab Lifeboat is busy. Try again.\" }) as T & { ok: boolean; error?: string }); const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T; const DRAFT = \"tl-feedbac",
+    "e=rating]:checked\")?.value) || undefined; const b = $<HTMLButtonElement>(\"send\"); b.disabled = true; b.textContent = \"Sending…\"; const r = await send({ type: \"feedback-send\", text: JSON.stringify({ rating, topic: document.querySelector<HTMLInputElemen"
+   ]
+  },
+  {
+   "id": "ux-9",
+   "rule": "Smart form validation: Check on blur, plain-language messages next to the field, in the user's language; Indian phone, PIN and GST formats.",
+   "needs": "CODE",
+   "code": [
+    "var(--fg); padding: 0 12px; font: 16px var(--f-body); margin-top: 6px; } .fb #email[aria-invalid] { border-color: var(--bad); } .fb .check { align-items: flex-start; font-size: 13px; color: var(--muted); margin-top: 8px; } .fb .check input { margin-top:",
+    "input\", left); left(); email.addEventListener(\"blur\", () => { email.toggleAttribute(\"aria-invalid\", !!email.value.trim() && !email.checkValidity()); }); $<HTMLFormElement>(\"form\").addEventListener(\"submit\", async (e) => { e.preventDefault(); const ms"
+   ]
+  },
+  {
+   "id": "ux-10",
+   "rule": "Bulk actions: Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+   "needs": "CODE",
+   "code": [
+    "text }).catch(() => {}); } return text; } // ---- v0.3 Group C: save this window / selected tabs, from the popup, the toolbar-icon menu and a keyboard shortcut type Scope = \"all\" | \"window\" | \"selected\"; async function saveScoped(scope: Scope, name?: st",
+    "wId ?? (await browser.windows.getLastFocused({ windowTypes: [\"normal\"] })).id ?? -1, selected: scope === \"selected\" }; const stored: Stored[] = []; const s = await captureAll(browser, \"manual\", name, only, stored); const counts = countTabs(s); if"
+   ]
+  },
+  {
+   "id": "ux-11",
+   "rule": "Reusable data table: One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+   "needs": "CODE",
+   "code": [
+    "aded: false }; const json = JSON.stringify(toBackup(sessions.map((x) => ({ ...x })).sort((a, b) => a.createdAt - b.createdAt), 0)); // exportedAt=0 so the hash only changes when tabs change const hash = await sha256(json); if (!force && hash === s",
+    "; } case \"list\": return { ok: true, sessions: (await listSessions()).map(row).sort((a, b) => Number(b.starred) - Number(a.starred)) }; case \"restore\": { const s = await getSession(msg.id ?? \"\"); if (!s) return { ok: false, error:"
+   ]
+  },
+  {
+   "id": "ux-12",
+   "rule": "Advanced filtering: Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+   "needs": "CODE",
+   "code": [
+    "g): Promise<number> { const own = browser.runtime.getURL(\"/\"); const go = stored.filter((t) => !t.pinned && restorable(t.url) && !t.url.startsWith(own)); if (!go.length) return 0; const closing = new Set(go.map((t) => t.id)); const focus = focus",
+    ".windows.getAll({ populate: true, windowTypes: [\"normal\"] }); const emptied = wins.filter((w) => w.id !== undefined && (w.tabs ?? []).length > 0 && (w.tabs ?? []).every((t) => t.id !== undefined && closing.has(t.id))).map((w) => w.id as number); // Li"
+   ]
+  },
+  {
+   "id": "ux-13",
+   "rule": "Keyboard shortcuts: Common actions have shortcuts, listed on \"?\"; never the only way to do something.",
+   "needs": "CODE",
+   "code": [
+    "iting, name: v }, `Renamed to \"${short(v)}\".`); }); $(\"edit-name\").addEventListener(\"keydown\", (e) => { if ((e as KeyboardEvent).key === \"Enter\") $(\"edit-rename\").click(); }); $(\"edit-merge\").addEventListener(\"click\", () => { const to = $<HTMLSelectElem",
+    "tener(\"click\", () => void go()); $<HTMLInputElement>(\"share-in\").addEventListener(\"keydown\", (e) => { if (e.key === \"Enter\") { e.preventDefault(); void go(); } }); void (async () => { const r = await send<{ code: string; invitedBy: string | null"
+   ]
+  },
+  {
+   "id": "ux-14",
+   "rule": "Tier-based UI indicators: Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+   "needs": "CODE",
+   "code": [
+    "dStale, missingTabs, type OpenTab, searchTabs, skippedPart, staleSince, tabTimeline, upgradeNudge } from \"../lib/tools\"; export const SNAPSHOT_MINUTES = 5; /** v0.5: \"pro\" when a licence is stored OR the 14-day Pro trial is running. planInfo says which.",
+    "ver signed after Dodo * renewed the plan; a refunded or charged-back purchase ends Pro here. Only the key is sent (licence id, plan, dates). * No key, or no public key in this build: no request at all. */ async function refreshLicence(now = Date.now()"
+   ]
+  },
+  {
+   "id": "ux-15",
+   "rule": "Onboarding data capture: Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+   "needs": "CODE",
+   "code": [
+    "cal.set({ installedAt: Date.now() }); await track(\"installed\"); // v2.3: one welcome tab on a fresh install (never on an update): the first copy is taken there and import is one click away void browser.tabs.create({ url: browser.runtime.ge",
+    "t is one click away void browser.tabs.create({ url: browser.runtime.getURL(\"/welcome.html\" as \"/options.html\"), active: true }).catch(() => {}); } else if (d.reason === \"update\") { const { installedAt } = await browser.storage.local.ge"
+   ]
+  },
+  {
+   "id": "ux-16",
+   "rule": "Referral and affiliate pages: Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+   "needs": "CODE",
+   "code": [
+    "} catch { /* not supported or offline: nothing to do */ } } // ---- v2.7 sharing, invites, schedules, focus timer, starter packs /** The page a share link (or \"v1.…\") opens in: our own preview page, where nothing opens until the person taps. */ async f",
+    "bs: out.tabs, groups: sh.groups.filter((g) => g.title || g.color).length }; } /** My invite code (made once, from a secret that never leaves this browser). */ async function myCode(): Promise<{ code: string; secret: string }> { let { refSecret } = await"
+   ]
+  },
+  {
+   "id": "ux-19",
+   "rule": "Destructive action protection: Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+   "needs": "CODE",
+   "code": [
+    "on } from \"../lib/model\"; import { applyEdit, deleteForever, emptyTrash, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashAll, trashSession, undeleteSession } from \"../lib/store\"; import { decodeSh",
+    "old copies stay in memory for the Undo window (the page shows Undo for 8 s). // The undo copy lives in storage.session (survives the worker stopping); memory only if it is too big for that (10 MB). const UNDO_MS = 10_000; type LastEdit = { at: number; pr"
+   ]
+  },
+  {
+   "id": "ux-20",
+   "rule": "Graceful error recovery: Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+   "needs": "CODE",
+   "code": [
+    ".message, kind: e.kind } : { message: \"Google Drive backup failed. Tab Lifeboat will try again in an hour.\", kind: \"server\" }; await browser.storage.local.set({ lastDriveError: { ...err, at: now } }); oops(\"drive_backup\", e); throw e; } } const",
+    ") => (e instanceof DriveError ? e.message : \"Google Drive isn't reachable right now. Try again in a minute.\"); // ---- v0.5 usage insights (opt-in) and the Pro trial. Rules in lib/telemetry.ts; nothing leaves the computer unless // the user said yes. Bef"
+   ]
+  },
+  {
+   "id": "polish-1",
+   "rule": "Fewer alignment lines: every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-4",
+   "rule": "All shades the same hue: a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+   "needs": "PICTURE",
+   "code": [
+    "rder-color var(--dur-2) var(--ease); } .stars input:checked + span { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); } .scale { display: flex; justify-content: space-between; margin-top: 4px; } .chips { display: flex; flex",
+    "3px var(--f-body); color: var(--fg); } .chips input:checked + .c { border-color: var(--accent); background: var(--soft); color: var(--accent-ink); } .fb textarea { font: 15px/1.5 var(--f-body); min-height: 140px; resize: vertical; } .fb .field { margin-to"
+   ]
+  },
+  {
+   "id": "polish-6",
+   "rule": "Eased gradients: gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+   "needs": "CODE",
+   "code": [
+    "*/ .rule-dots { height: 3px; margin: 0 0 4px; border-radius: 2px; background: radial-gradient(circle at 3px 1.5px, var(--gold) 1.2px, transparent 1.6px) 0 0/7px 3px; } main { padding: 8px 12px 16px; } h1 { font: 600 19px/1.15 var(--f-display); letter-spac",
+    "t-numeric: slashed-zero; } select.tool { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 12"
+   ]
+  },
+  {
+   "id": "polish-8",
+   "rule": "Fade overlaps as a group: when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+   "needs": "CODE",
+   "code": [
+    "ition: relative; cursor: pointer; } .stars input, .chips input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; } .stars span { display: grid; place-items: center; min-height: 48px; border-radius: var(--r-btn); border: 1px solid var",
+    ".card { animation: rise var(--dur-3) var(--ease-in) both; } @keyframes rise { from { opacity: 0; transform: translateY(4px); } } } /* Google Drive backup (Pro) */ .drive { display: grid; gap: 4px; padding: 16px; margin: 4px 0 12px; border-radius: var(--r"
+   ]
+  },
+  {
+   "id": "polish-9",
+   "rule": "Highlights stick out: one accent per screen, on the action that matters most; everything else stays quiet",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-10",
+   "rule": "Use the design system: tokens, fonts and components from `00-hq/design/` only (rule 6)",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-14",
+   "rule": "Urgency in words: a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-16",
+   "rule": "Tint shadows on colour: a shadow on a coloured background is a darker shade of that colour, not grey or black",
+   "needs": "CODE",
+   "code": [
+    "r: 1px solid var(--rule); border-radius: var(--r-card); padding: 20px; min-width: 0; box-shadow: var(--shadow); } .card h2 { margin: 0 0 8px; font: 560 20px/1.2 var(--f-display); letter-spacing: -.005em; text-transform: none; color: var(--fg); } .card p {",
+    "scrollbar-width: none; position: sticky; top: 0; z-index: 3; background: var(--bg); box-shadow: 0 1px 0 var(--rule); } .jump a { flex: none; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: var(--r-btn); color:"
+   ]
+  },
+  {
+   "id": "motion-3",
+   "rule": "Text state swap: Use `.kl-m-swap` + `KlMotion.swap()` for Copy → Copied, Pay → Paid, Save → Saved. Skip it on: the label is the only status (also announce it).",
+   "needs": "CODE",
+   "code": [
+    "catch { msg(\"share-in-msg\", \"That isn't a working Tab Lifeboat link. Check that you copied all of it.\", false); } }; $(\"share-go\").addEventListener(\"click\", () => void go()); $<HTMLInputElement>(\"share-in\").addEventListener(\"keydown\", (e) => { if (",
+    "rd.writeText(`${inviteText(r.code)} ${inviteUrl(r.code)}`); msg(\"refer-msg\", \"Invite copied. Paste it in any chat.\"); track(\"invite_sent\", { to: \"copy\" }); } catch { msg(\"refer-msg\", `Couldn't copy. Your code is ${r.code}.`, false); } }; box.append(co"
+   ]
+  },
+  {
+   "id": "motion-6",
+   "rule": "Icon swap: Use `.kl-m-icon-swap` in an `aria-pressed` button for mute, show/hide password, play/pause, theme toggle. Skip it on: icons that change meaning without a label.",
+   "needs": "CODE",
+   "code": [
+    "te(\"translate\", \"no\"); const on = q === `#${tag.toLowerCase()}`; b.setAttribute(\"aria-pressed\", String(on)); b.textContent = `#${tag} · ${count}`; b.onclick = () => { $<HTMLInputElement>(\"q\").value = on ? \"\" : `#${tag}`; draw(); }; return",
+    "eateElement(\"button\"); b.type = \"button\"; b.className = \"space-btn\"; b.setAttribute(\"aria-pressed\", String(sp.id === r.active)); b.textContent = sp.name; b.setAttribute(\"translate\", \"no\"); b.title = plural(sp.tabs, \"tab\"); b.onclick = async () =>"
+   ]
+  },
+  {
+   "id": "motion-7",
+   "rule": "Success check: Use `svg.kl-m-check` + `KlMotion.check()` for form sent, order saved, link copied. Skip it on: errors (use 10).",
+   "needs": "CODE",
+   "code": [
+    "see where Pro stands, remove the key. The \"Payment complete\" page opens by itself on success. const dayLong = (t: number) => new Date(t).toLocaleDateString(LANG === \"en\" ? \"en-GB\" : LANG, { day: \"numeric\", month: \"short\", year: \"numeric\" }); let pricesOpe",
+    "\", 325: \"Qualcosa che mi piace\", 326: \"Altro\", 327: \"Il tuo messaggio\", 328: \"Cosa è successo, o cosa renderebbe Tab Lifeboat migliore per te?\", 329: \"caratteri rimasti · non incollare password o link privati\", 330: \"Email, se vuoi una risposta\", 331: \"(f"
+   ]
+  },
+  {
+   "id": "motion-11",
+   "rule": "Input clear with dissolve: Use `data-kl-clear=\"#id\"` or `KlMotion.clear()` for search boxes, chat input, QR text box. Skip it on: password fields.",
+   "needs": "CODE",
+   "code": [
+    "<div class=\"row\"><h2 id=\"h-list\">Saved sessions</h2> <input id=\"q\" type=\"search\" placeholder=\"Search names, notes, #tags\" aria-label=\"Search saved sessions by name, note or tag\" /></div> <!-- v2.7 review: inside the list card, so",
+    "n every saved session by words in its title or address.</p> <input id=\"find\" type=\"search\" placeholder=\"e.g. invoice flipkart\" aria-label=\"Search all saved tabs\" /> <ul id=\"hits\" class=\"sessions\" aria-live=\"polite\"></ul> </section>"
+   ]
+  },
+  {
+   "id": "motion-16",
+   "rule": "Dropdown menu morph: Use `details.kl-m-menu` for sort/filter menus, language picker. Skip it on: navigation menus with many items.",
+   "needs": "CODE",
+   "code": [
+    "id=\"sync-now\" type=\"button\" class=\"ghost\" hidden>Sync now</button></div> <details id=\"lock-box\" hidden> <summary>Lock backups with a passphrase</summary> <p class=\"hint\">Locked backups are scrambled on this computer",
+    "ring from Drive still works after Pro ends (backups are never held back) --> <details id=\"drive-box\" hidden> <summary>Restore from Google Drive</summary> <p class=\"hint\">Every backup from the last 2 days, then one a day for 30"
+   ]
+  },
+  {
+   "id": "motion-17",
+   "rule": "Toast open/close: Use `KlMotion.toast('Saved')` for short confirmations that need no action. Skip it on: errors that need a fix (show them next to the field).",
+   "needs": "CODE",
+   "code": [
+    "e one tap away. // v2.7 review: the popup closes when its tabs do, so its \"Reopen\" toast was never seen. The page that opens now says // what happened at the top, with one \"Reopen them\" button (options #saved=<id>). if (focus !== undefined) await br",
+    "track\", name: \"feedback_opened\", text: JSON.stringify({ where: [\"popup\", \"options\", \"toast\"].includes(where) ? where : \"popup\" }) }); const text = $<HTMLTextAreaElement>(\"text\"), email = $<HTMLInputElement>(\"email\"); try { const d = sessionStorage.getIte"
+   ]
+  },
+  {
+   "id": "micro-1",
+   "rule": "Accordion: Use `details.kl-i-acc` (same `name` = one open at a time) for FAQs on kit, add-on and app sales pages.",
+   "needs": "CODE",
+   "code": [
+    "id=\"sync-now\" type=\"button\" class=\"ghost\" hidden>Sync now</button></div> <details id=\"lock-box\" hidden> <summary>Lock backups with a passphrase</summary> <p class=\"hint\">Locked backups are scrambled on this computer",
+    "ring from Drive still works after Pro ends (backups are never held back) --> <details id=\"drive-box\" hidden> <summary>Restore from Google Drive</summary> <p class=\"hint\">Every backup from the last 2 days, then one a day for 30"
+   ]
+  },
+  {
+   "id": "micro-8",
+   "rule": "Toast stack: Use `KlMicro.undo()` stacks up to 3; plain toasts are motion kit row 17 for confirmations.",
+   "needs": "CODE",
+   "code": [
+    "e one tap away. // v2.7 review: the popup closes when its tabs do, so its \"Reopen\" toast was never seen. The page that opens now says // what happened at the top, with one \"Reopen them\" button (options #saved=<id>). if (focus !== undefined) await br",
+    "track\", name: \"feedback_opened\", text: JSON.stringify({ where: [\"popup\", \"options\", \"toast\"].includes(where) ? where : \"popup\" }) }); const text = $<HTMLTextAreaElement>(\"text\"), email = $<HTMLInputElement>(\"email\"); try { const d = sessionStorage.getIte"
+   ]
+  },
+  {
+   "id": "micro-12",
+   "rule": "Undo countdown: Use `KlMicro.undo(msg, {commit, undo, ms})` for deleting notes, tabs, rows, cancelling a schedule.",
+   "needs": "CODE",
+   "code": [
+    "on } from \"../lib/model\"; import { applyEdit, deleteForever, emptyTrash, getSession, undoEdit, LIMITS, listSessions, listTrash, pruneAuto, purgeTrash, putSession, restoreAll, trashAll, trashSession, undeleteSession } from \"../lib/store\"; import { decodeSh",
+    "t } : null; // all open again: nothing to offer } // ---- v0.3 Group B: edits with Undo. The old copies stay in memory for the Undo window (the page shows Undo for 8 s). // The undo copy lives in storage.session (survives the worker stopping); memory on"
+   ]
+  },
+  {
+   "id": "micro-19",
+   "rule": "Command palette: To build before it is needed: useful only in owner tools (CEO Room); not on customer pages.",
+   "needs": "CODE",
+   "code": [
+    "Dec 2026, like every Kalpa page: the old warm paper (#F6F1E7) is Impeccable's \"cream palette\" tell */ --bg:#FAFAF8; --panel:#FFFFFF; --surface-2:#F1F1EE; --rule:#E5E5E1; --border-input:#9A8B91; --fg:#2A2024; --text-2:#5E5258; --muted:#6F6268; --acce"
+   ]
+  },
+  {
+   "id": "form-3",
+   "rule": "No thank-you: after sending, say their name if we have it, that we have it, and what happens next. Give a time only if we keep it",
+   "needs": "CODE",
+   "code": [
+    "ends }; } const appDeps = { get store() { return browser.storage.local as never; }, thanks: () => celebrate(), allowed: () => hasConsent(\"pay\") }; // v2.9 app checkout (lib/apppay-bg.ts) // v2.9 spare copy in storage.local, refreshed 3 s after any chan",
+    "tch(() => {}); }, 6000); await browser.tabs.create({ url: browser.runtime.getURL(\"/thanks.html\" as \"/options.html\"), active: true }).catch(() => {}); void track(\"pro_activated\", {}); } /** Storage can hold anything (an old version, a bad write): read"
+   ]
+  },
+  {
+   "id": "form-10",
+   "rule": "No reason to fill it in: one line above the form says what they get and who answers",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "form-12",
+   "rule": "No text back: a message to the customer only on the channel they agreed to. No automatic SMS in India: TRAI needs a registered sender and template, so we use WhatsApp or email",
+   "needs": "CODE",
+   "code": [
+    "> <p>Every saved session and tab group has a <b>Share</b> button: send it on WhatsApp, Telegram, email or as a QR code, and your friend opens all the tabs in one tap. No account needed, and Tab Lifeboat doesn't store them. <a href=\"welcome.html#de",
+    "-code\").textContent = r.code; const NAMES: Record<string, string> = { whatsapp: \"WhatsApp\", telegram: \"Telegram\", email: \"Email\", x: \"X\" }; const box = $(\"invite-targets\"); for (const t of [\"whatsapp\", \"telegram\", \"email\", \"x\"] as Target[]) {"
+   ]
+  },
+  {
+   "id": "form-13",
+   "rule": "Hidden below the fold: the first screen has a button that jumps to the form; the form itself can sit lower",
+   "needs": "PICTURE",
+   "code": [
+    "> <nav class=\"jump\" aria-label=\"On this page\"> <div><b>Your tabs</b><a href=\"#sessions\">Saved</a><a href=\"#h-trash-a\">Deleted</a><a href=\"#h-find-a\">Find a tab</a><a href=\"#h-diff-a\">What changed?</a></div> <div><b>Backups</b><a href",
+    "?</a></div> <div><b>Backups</b><a href=\"#h-auto-a\">Automatic snapshots</a><a href=\"#points-a\">Restore points</a><a href=\"#h-file-a\">Backup file</a><a href=\"#import\">Import</a></div> <div><b>Tools</b><a href=\"#h-tidy-a\">Tidy tabs</a><a href"
+   ]
+  }
+ ]
+}

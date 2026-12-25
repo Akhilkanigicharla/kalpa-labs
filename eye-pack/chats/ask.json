@@ -1,0 +1,283 @@
+{
+ "id": "chats",
+ "name": "SearchMyAIChats",
+ "kind": "extension",
+ "pictures": [
+  "sidepanel-html-first.jpg",
+  "sidepanel-html-full.jpg",
+  "vault-html-first.jpg",
+  "vault-html-full.jpg"
+ ],
+ "ask": [
+  {
+   "id": "ux-1",
+   "rule": "Optimistic UI updates: A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+   "needs": "CODE",
+   "code": [
+    "owser.storage.local.get([\"consent\", \"autoSave\", \"pageButton\"]) as Partial<Settings>; render(); }; browser.storage.onChanged.addListener((ch, area) => { if (area === \"local\" && (ch.consent || ch.autoSave || ch.pageButton)) void load(); }); // Long",
+    "stTimer); toastTimer = window.setTimeout(() => t.remove(), 4000); } function render() { const show = !!settings.consent && settings.pageButton !== false && !!site?.chatId(new URL(location.href)); if (show && !host.isConnected) document"
+   ]
+  },
+  {
+   "id": "ux-2",
+   "rule": "Skeleton loaders: Grey shapes where content will appear, never a blank page or a lone spinner; respect reduced motion.",
+   "needs": "CODE",
+   "code": [
+    "y class=\"panel\"> <main id=\"main\" class=\"stack\" aria-live=\"polite\"> <div class=\"skel\" aria-hidden=\"true\"></div><div class=\"skel\" aria-hidden=\"true\"></div> </main> <script type=\"module\" src=\"./main.ts\"></script> <script src=\"/tap.js\" defer></scr",
+    "ren(); if (!ready && name !== \"welcome\") { main.append(h(\"div\", { class: \"stack\", \"aria-busy\": \"true\" }, h(\"div\", { class: \"skel\" }), h(\"div\", { class: \"skel\" }), h(\"div\", { class: \"skel\" }))); } if (!ready) await reload(); main.replaceChildren();"
+   ]
+  },
+  {
+   "id": "ux-5",
+   "rule": "Loading and empty states: Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+   "needs": "PICTURE",
+   "code": [
+    "n, type QuickHit, quickSearch, suggestions, target } from \"../lib/omnibox\"; import { emptyOldTrash, type Incoming, kvSet, saveChat, saveLinks } from \"../lib/db\"; import { chatFromVisit, findInHistory } from \"../lib/history\"; import { SITE_IDS, type SiteId",
+    "owser.tabs.sendMessage(tab.id, { type: \"save-here\" }).catch(() => {}); }); void emptyOldTrash(); }); // Runs only on the AI chat sites in lib/hosts.ts. It reads the chat the person has open when they ask (button, shortcut, // side panel) or, if they"
+   ]
+  },
+  {
+   "id": "ux-6",
+   "rule": "Autosave: Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+   "needs": "CODE",
+   "code": [
+    "0 ? null : ids).catch(() => {}); // the address bar's index too return browser.storage.local.set(changeNote(ids)).catch(() => {}); }; const scan = async () => { if (!browser.history) return; const found = await findInHistory(browser.hist",
+    "ifest(); const now = accessOf(m as never); const before = (await browser.storage.local.get(MANIFEST_KEY))[MANIFEST_KEY] as Access | undefined; if (d.reason === \"update\") { const diff = diffAccess(before, now); await brows"
+   ]
+  },
+  {
+   "id": "ux-7",
+   "rule": "Debouncing: Search and live validation wait ~300 ms after typing stops; no request per keystroke.",
+   "needs": "CODE",
+   "code": [
+    "browser.omnibox.setDefaultSuggestion({ description: defaultDescription(text) }); clearTimeout(timer); timer = setTimeout(() => { void getIndex().then((index) => { if (text !== typed) return; // a newer key came while the index was",
+    "t.setAttribute(\"role\", \"status\"); t.textContent = text; root.append(t); clearTimeout(toastTimer); toastTimer = window.setTimeout(() => t.remove(), 4000); } function render() { const show = !!settings.consent && settings.pageButt"
+   ]
+  },
+  {
+   "id": "ux-8",
+   "rule": "Throttling: Send / submit / refresh buttons can't fire twice; scroll and resize handlers are throttled.",
+   "needs": "CODE",
+   "code": [
+    "button>`; const btn = root.querySelector(\"button\") as HTMLButtonElement; let busy = false; btn.addEventListener(\"click\", async () => { if (busy) return; // throttled: one save at a time busy = true; btn.disabled = true; btn.lastC",
+    "lastChild!.textContent = \"Saving…\"; try { await save(true, false); } finally { busy = false; btn.disabled = false; btn.lastChild!.textContent = \"Save\"; } }); let toastTimer = 0; function toast(text: string, kind: \"ok\" | \"warn\") { r"
+   ]
+  },
+  {
+   "id": "ux-10",
+   "rule": "Bulk actions: Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+   "needs": "CODE",
+   "code": [
+    "rySelectorAll<HTMLElement>(\"[role=option]\").forEach((o, k) => { o.setAttribute(\"aria-selected\", String(k === n)); }); const o = n >= 0 ? list.querySelectorAll<HTMLElement>(\"[role=option]\")[n] : undefined; if (o) { q.setAttribute(\"aria-activedescen",
+    "t(); open(href(x)); }); return el(\"li\", { role: \"option\", id: `sp-${n}`, \"aria-selected\": \"false\" }, a); })); pick(keepPick(prev, hits.map((x) => x.chatId))); q.setAttribute(\"aria-expanded\", String(hits.length > 0)); status.textConte"
+   ]
+  },
+  {
+   "id": "ux-11",
+   "rule": "Reusable data table: One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+   "needs": "CODE",
+   "code": [
+    "if (at >= 0) next[at] = c; else next.push(c); index.add(c); } chats = next.sort(order); // a new array, so caches keyed on the list (related chats) refresh for (const fn of after) fn(); } export async function loadSettings() { settings = aw",
+    "ages.flatMap((m, i) => m.code.map((k) => ({ c, i, ...k, ts: m.ts ?? c.updatedAt })))).sort((a, b) => b.ts - a.ts); const langs = [...new Set(all.map((s) => s.lang))].sort(); const langSel = h(\"select\", { \"aria-label\": \"Language\" }, h(\"option\", { value"
+   ]
+  },
+  {
+   "id": "ux-12",
+   "rule": "Advanced filtering: Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+   "needs": "CODE",
+   "code": [
+    "front, keeping order and dropping repeats const older = now.chat.messages.filter((m) => !seen.has(m.key)); if (older.length) { best = { ok: true, chat: { ...best.chat, messages: [...older, ...best.chat.messages] } }; keep(now); }",
+    "vedSearch) => { const p = parseQuery(s.query); return new Set(index.search(p.text, p.filters, 500).map((x) => x.chat.id)).size; }; sidebar.push(async () => { const list = await db.allSearches(); const box = h(\"div\", { class: \"smart\" }, h(\"h3\", {}, \"Sm"
+   ]
+  },
+  {
+   "id": "ux-13",
+   "rule": "Keyboard shortcuts: Common actions have shortcuts, listed on \"?\"; never the only way to do something.",
+   "needs": "CODE",
+   "code": [
+    "{ clearTimeout(timer); timer = window.setTimeout(run, 60); }); q.addEventListener(\"keydown\", (e) => { if (e.key === \"ArrowDown\" || e.key === \"ArrowUp\") { if (hits.length) { e.preventDefault(); pick(nextIndex(e.key, picked, hits.length)); } return; }",
+    "\") { q.value = \"\"; void run(); } else q.blur(); } }); document.addEventListener(\"keydown\", (e) => { const t = e.target as HTMLElement; const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable; if (((e.ctrlKey || e."
+   ]
+  },
+  {
+   "id": "ux-14",
+   "rule": "Tier-based UI indicators: Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+   "needs": "CODE",
+   "code": [
+    "count sync read (lib/sync/), and tidies the trash. It has no network // code at all (Pro checks run in the vault page; account sync runs in the content script on the AI site itself). import { cleanParts } from \"../lib/parts\"; import { type Access, accessO",
+    "ex(embed, MODEL_TAG); /** Reads the chats, then lets go of the vault database, so an upgrade of it in a vault tab is never held up by this page. */ async function readChats() { try { return await vault.allChats(); } finally { await vault.db().then((d) ="
+   ]
+  },
+  {
+   "id": "ux-15",
+   "rule": "Onboarding data capture: Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+   "needs": "CODE",
+   "code": [
+    "n === \"install\") void browser.tabs.create({ url: browser.runtime.getURL(\"/vault.html#welcome\") }); // Privacy proof: remember what the extension may access, and after an update say exactly what changed. void (async () => { const m = browser.",
+    "\"), h(\"button\", { class: \"btn primary\", type: \"button\", onclick: () => vault(\"#welcome\") }, \"Set up (one minute)\"))); find = null; return; } total = await (await db()).count(\"chats\"); if (!find) { find = findSection((path) => void"
+   ]
+  },
+  {
+   "id": "ux-16",
+   "rule": "Referral and affiliate pages: Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+   "needs": "CODE",
+   "code": [
+    "h(\"a\", { class: \"btn primary\", href: c.url, target: \"_blank\", rel: \"noopener noreferrer\" }, `Open it on ${name}`), h(\"a\", { class: \"btn\", href: \"#import\" }, `Bring in your ${name} export`)), h(\"p\", { class: \"small muted\" }, `On ${name}, pr",
+    "url: string, text: string) => h(\"a\", { href: url, target: \"_blank\", rel: \"noopener noreferrer\" }, text); return h(\"div\", { class: \"parts\" }, ...docs.map((p) => { const pre = h(\"pre\", {}, h(\"code\", {}, p.text ?? \"\")); const copy = h(\"butt"
+   ]
+  },
+  {
+   "id": "ux-19",
+   "rule": "Destructive action protection: Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+   "needs": "CODE",
+   "code": [
+    ") => { await db.removeSearch(s.id); await refresh(); toast(`Removed \"${s.name}\".`, { undo: async () => { await db.saveSearch(s); await refresh(); } }); }); return h(\"li\", {}, open, del); })); const form = h(\"form\", { class: \"smart-add\", hidden: tr",
+    "ise (Pro): preview, change, apply, and one Undo for all of it const UNDO = \"organise.undo\"; interface UndoSnap { at: number; moves: [string, string | null][]; made: string[] } nav.push({ id: \"organise\", label: \"Auto-organise\", icon: '<path d=\"M4 6h7M4 12h"
+   ]
+  },
+  {
+   "id": "ux-20",
+   "rule": "Graceful error recovery: Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+   "needs": "CODE",
+   "code": [
+    "{res.total === 1 ? \"\" : \"s\"}` : \"Couldn't save. Your chat on this page is untouched. Try again.\", res?.ok ? \"ok\" : \"warn\"); } browser.runtime.onMessage.addListener((m: { type?: string; full?: boolean }, sender, reply) => { if (m?.type === \"",
+    "creen until then if (r === null) { status.textContent = \"Search isn't ready yet. Try again in a moment.\"; return; } draw(r, Math.max(1, Math.round(performance.now() - t0))); }; q.addEventListener(\"input\", () => { clearTimeout(timer); timer = w"
+   ]
+  },
+  {
+   "id": "polish-1",
+   "rule": "Fewer alignment lines: every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-4",
+   "rule": "All shades the same hue: a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+   "needs": "PICTURE",
+   "code": [
+    "32 32\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"26\" height=\"22\" rx=\"5\" fill=\"var(--accent)\"/><path d=\"M10 13h12M10 17h8M10 21h10\" stroke=\"var(--accent-fg)\" stroke-width=\"2.2\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"21\" r=\"3\" fill=\"var(--gold)\"/></"
+   ]
+  },
+  {
+   "id": "polish-6",
+   "rule": "Eased gradients: gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "polish-8",
+   "rule": "Fade overlaps as a group: when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+   "needs": "CODE",
+   "code": [
+    "px/1 system-ui,sans-serif;box-shadow:0 6px 18px -10px rgba(0,0,0,.45);cursor:pointer;opacity:.9;transition:opacity .15s,transform .15s} button:hover{opacity:1}button:active{transform:scale(.97)}button:focus-visible{outline:3px solid #F2B705;outline-"
+   ]
+  },
+  {
+   "id": "polish-9",
+   "rule": "Highlights stick out: one accent per screen, on the action that matters most; everything else stays quiet",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-10",
+   "rule": "Use the design system: tokens, fonts and components from `00-hq/design/` only (rule 6)",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-14",
+   "rule": "Urgency in words: a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-16",
+   "rule": "Tint shadows on colour: a shadow on a coloured background is a darker shade of that colour, not grey or black",
+   "needs": "CODE",
+   "code": [
+    "r-radius:999px;background:#FFFFFF;color:#111827;font:600 13px/1 system-ui,sans-serif;box-shadow:0 6px 18px -10px rgba(0,0,0,.45);cursor:pointer;opacity:.9;transition:opacity .15s,transform .15s} button:hover{opacity:1}button:active{transform:scale(.",
+    "rder-radius:12px;background:#111827;color:#F5F7FB;font:14px/1.4 system-ui,sans-serif;box-shadow:0 10px 24px -12px rgba(0,0,0,.5)} .t.warn{background:#9A3412} @media (prefers-reduced-motion:reduce){button{transition:none}} </style><button t"
+   ]
+  },
+  {
+   "id": "motion-3",
+   "rule": "Text state swap: Use `.kl-m-swap` + `KlMotion.swap()` for Copy → Copied, Pay → Paid, Save → Saved. Skip it on: the label is the only status (also announce it).",
+   "needs": "CODE",
+   "code": [
+    "rom your vault. Check it, then send.\" : \"Couldn't reach the message box. The text is copied: paste it with Ctrl+V.\", ok ? \"ok\" : \"warn\"); if (!ok) await navigator.clipboard.writeText(text).catch(() => {}); return ok; } await new Promise((r) => set",
+    "=== \"copy\" || !here) { await navigator.clipboard.writeText(text); msg.textContent = \"Copied.\"; } else { const r = await sendToAI(here, text); msg.textContent = sentWords(here, r); } await markUsed(p); }; return h(\"div\", { class: \"card stack\" }"
+   ]
+  },
+  {
+   "id": "motion-6",
+   "rule": "Icon swap: Use `.kl-m-icon-swap` in an `aria-pressed` button for mute, show/hide password, play/pause, theme toggle. Skip it on: icons that change meaning without a label.",
+   "needs": "CODE",
+   "code": [
+    "its folder.\"); }); const pin = h(\"button\", { class: \"btn small\", type: \"button\", \"aria-pressed\": String(c.pinned), title: \"Keep this chat at the top of your lists\" }, icon(PIN), c.pinned ? \"Pinned\" : \"Pin\"); pin.addEventListener(\"click\", async () =>",
+    "st star = m.role === \"assistant\" ? h(\"button\", { class: \"icon-btn\", type: \"button\", \"aria-pressed\": String(!!m.starred), \"aria-label\": m.starred ? \"Unstar this answer\" : \"Star this answer\" }, icon(STAR)) : null; star?.addEventListener(\"click\", async ("
+   ]
+  },
+  {
+   "id": "motion-11",
+   "rule": "Input clear with dissolve: Use `data-kl-clear=\"#id\"` or `KlMotion.clear()` for search boxes, chat input, QR text box. Skip it on: password fields.",
+   "needs": "CODE",
+   "code": [
+    "<label class=\"sr\" for=\"q\">Search every saved chat</label> <input id=\"q\" type=\"search\" autocomplete=\"off\" spellcheck=\"false\" placeholder=\"Search all your AI chats… try “sql from deepseek last month”\" enterkeyhint=\"search\"> <kbd class=\"hi"
+   ]
+  },
+  {
+   "id": "motion-12",
+   "rule": "Skeleton loader and reveal: Use `.kl-m-skel` + `KlMotion.reveal(box)` for any list or card that loads (UX-PATTERNS #2). Skip it on: content already in the HTML.",
+   "needs": "CODE",
+   "code": [
+    "y class=\"panel\"> <main id=\"main\" class=\"stack\" aria-live=\"polite\"> <div class=\"skel\" aria-hidden=\"true\"></div><div class=\"skel\" aria-hidden=\"true\"></div> </main> <script type=\"module\" src=\"./main.ts\"></script> <script src=\"/tap.js\" defer></scr",
+    ") { main.append(h(\"div\", { class: \"stack\", \"aria-busy\": \"true\" }, h(\"div\", { class: \"skel\" }), h(\"div\", { class: \"skel\" }), h(\"div\", { class: \"skel\" }))); } if (!ready) await reload(); main.replaceChildren(); const views: Record<string, () => void |"
+   ]
+  },
+  {
+   "id": "motion-16",
+   "rule": "Dropdown menu morph: Use `details.kl-m-menu` for sort/filter menus, language picker. Skip it on: navigation menus with many items.",
+   "needs": "CODE",
+   "code": [
+    "s run) menu.addEventListener(\"click\", (e) => { if ((e.target as Element).closest(\"[role=menuitem]\")) setTimeout(() => close(menu.contains(document.activeElement))); }); return wrap; } // chat screen of the vault. import * as db from \"../../../lib/db\"",
+    "else if (e.key === \"Enter\" && !(e.target as HTMLElement).closest(\"a,button,summary,[role=menuitem],[tabindex]:not(main)\")) { e.preventDefault(); step(e.shiftKey ? -1 : 1); } }; document.addEventListener(\"keydown\", keys); label.textContent = `Match"
+   ]
+  },
+  {
+   "id": "motion-17",
+   "rule": "Toast open/close: Use `KlMotion.toast('Saved')` for short confirmations that need no action. Skip it on: errors that need a fix (show them next to the field).",
+   "needs": "CODE",
+   "code": [
+    "ion save(full: boolean, quiet: boolean) { if (!settings.consent) { if (!quiet) toast(`Open ${BRAND.name} once to say yes, then save.`, \"warn\"); return; } const r = full ? await readFull() : extract(document, location.href); if (!r.ok) {",
+    "eadFull() : extract(document, location.href); if (!r.ok) { if (!quiet) toast(r.reason === \"no-chat\" ? \"Open a chat first: this page isn't a saved chat yet.\" : \"Couldn't read this chat. The site may have changed its page; we'll fix it soon.\","
+   ]
+  },
+  {
+   "id": "micro-8",
+   "rule": "Toast stack: Use `KlMicro.undo()` stacks up to 3; plain toasts are motion kit row 17 for confirmations.",
+   "needs": "CODE",
+   "code": [
+    "ion save(full: boolean, quiet: boolean) { if (!settings.consent) { if (!quiet) toast(`Open ${BRAND.name} once to say yes, then save.`, \"warn\"); return; } const r = full ? await readFull() : extract(document, location.href); if (!r.ok) {",
+    "eadFull() : extract(document, location.href); if (!r.ok) { if (!quiet) toast(r.reason === \"no-chat\" ? \"Open a chat first: this page isn't a saved chat yet.\" : \"Couldn't read this chat. The site may have changed its page; we'll fix it soon.\","
+   ]
+  },
+  {
+   "id": "micro-12",
+   "rule": "Undo countdown: Use `KlMicro.undo(msg, {commit, undo, ms})` for deleting notes, tabs, rows, cancelling a schedule.",
+   "needs": "CODE",
+   "code": [
+    ") => { await db.removeSearch(s.id); await refresh(); toast(`Removed \"${s.name}\".`, { undo: async () => { await db.saveSearch(s); await refresh(); } }); }); return h(\"li\", {}, open, del); })); const form = h(\"form\", { class: \"smart-add\", hidden: tr",
+    "v:sidebar\")); } // ---------- auto-organise (Pro): preview, change, apply, and one Undo for all of it const UNDO = \"organise.undo\"; interface UndoSnap { at: number; moves: [string, string | null][]; made: string[] } nav.push({ id: \"organise\", label: \"Au"
+   ]
+  },
+  {
+   "id": "micro-17",
+   "rule": "Battery charge: Use progress bars in the kit tracker and CEO Room; a native `<progress>` is enough for syllabus progress.",
+   "needs": "CODE",
+   "code": [
+    "...s }; const now = Date.now(); if (!force && now - lastSent < 250) return; // progress at most 4 times a second lastSent = now; void browser.runtime.sendMessage({ type: \"meaning:progress\", status }).catch(() => {}); } const withCounts = async (",
+    "ypeof m?.type !== \"string\" || !m.type.startsWith(\"meaning:\") || m.type === (\"meaning:progress\" as string)) return false; const answer = async (): Promise<unknown> => { switch (m.type) { case \"meaning:status\": return withCounts(); case \"m"
+   ]
+  }
+ ]
+}

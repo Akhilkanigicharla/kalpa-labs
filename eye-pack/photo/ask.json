@@ -1,0 +1,222 @@
+{
+ "id": "photo",
+ "name": "Photo Studio",
+ "kind": "app",
+ "pictures": [
+  "home-first.jpg",
+  "home-full.jpg"
+ ],
+ "ask": [
+  {
+   "id": "ux-1",
+   "rule": "Optimistic UI updates: A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-5",
+   "rule": "Loading and empty states: Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+   "needs": "PICTURE",
+   "code": [
+    ", { specs } = data; if (!Array.isArray(specs) || !specs.length) throw new Error('empty'); state.specs = specs; const no = Array.isArray(data.not_offered) ? data.not_offered : []; $('notOffered').replaceChildren(...no.map(n => Object.assign",
+    "ons }; } // ---------- choosing a photo: plain-words answers for the wrong file, an empty pick, or a file too big ---------- export const MAX_FILE_MB = 40; export const MAX_MEGAPIXELS = 100; // bigger pictures can run a phone out of memory while drawing"
+   ]
+  },
+  {
+   "id": "ux-6",
+   "rule": "Autosave: Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+   "needs": "CODE",
+   "code": [
+    "const $ = id => document.getElementById(id); let store = null; try { store = window.localStorage; } catch { store = null; } let pay = { paid: false, until: 0, why: 'none' }; let payCheck = Promise.resolve(pay); const fmt = ms => new Date(ms).toLocaleDate",
+    "saves a // server-signed unlock in this browser after Razorpay confirms the payment: localStorage \"kalpa-unlock:photo\" = {item, pid, exp, sig}. // The signature is an HMAC made with a secret that only the Kalpa server holds, so this app cannot check it al"
+   ]
+  },
+  {
+   "id": "ux-7",
+   "rule": "Debouncing: Search and live validation wait ~300 ms after typing stops; no request per keystroke.",
+   "needs": "CODE",
+   "code": [
+    ", onPhoto = null, smileOk = false, lastTs = 0; function stop() { running = false; clearTimeout(timer); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; $('liveVideo').srcObject = null; } function close() { stop(); const d = $(",
+    "function end(cancel) { const t = cur; if (!t) return; cur = null; clearTimeout(t.timer); if (!t.on) { if (cancel) return; t.show(); } if (t.rip) t.rip.end(cancel); if (t.rel) t.rel(); } d.addEventListener('pointerdown',"
+   ]
+  },
+  {
+   "id": "ux-8",
+   "rule": "Throttling: Send / submit / refresh buttons can't fire twice; scroll and resize handlers are throttled.",
+   "needs": "CODE",
+   "code": [
+    "; } async function once(fn) { if (saving) return; saving = true; $('savePhoto').disabled = $('saveSheet').disabled = true; saveNote('Making your file…'); try { await waitPay(); const name = await fn(); if (name) saveNote(`Saved ${nam",
+    "pps or tabs and tap Save again.', true); } finally { saving = false; $('savePhoto').disabled = $('saveSheet').disabled = false; } } async function savePhoto() { const cr = crop(), mode = outMode(); const out = outputSize(state.spec, mode); const"
+   ]
+  },
+  {
+   "id": "ux-9",
+   "rule": "Smart form validation: Check on blur, plain-language messages next to the field, in the user's language; Indian phone, PIN and GST formats.",
+   "needs": "CODE",
+   "code": [
+    "<select id=\"spec\"></select> </label> <div id=\"specErr\" class=\"load-err\" role=\"alert\" hidden> <p class=\"err\">Couldn't load the photo rules. Check your internet and try again.</p> <button class=\"btn\" id=\"specRetry\" type=\"button\">Ret",
+    "pt=\"image/*\"> Choose from gallery </label> <p id=\"fileErr\" class=\"err\" role=\"alert\" hidden></p> </section> <dialog id=\"live\" class=\"live\" aria-labelledby=\"liveH\"> <h2 id=\"liveH\" class=\"vh\">Live camera guide</h2> <div class=\"live"
+   ]
+  },
+  {
+   "id": "ux-10",
+   "rule": "Bulk actions: Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-11",
+   "rule": "Reusable data table: One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+   "needs": "CODE",
+   "code": [
+    "e.img, crop: cr, out, fileBytes }).reasons, ...photoChecks(state.spec, metrics)] .sort((a, b) => order[a.level] - order[b.level]); } function refresh() { if (!state.src) return; const cr = crop(); drawEditor(cr); const pw = 300, ph = Math.rou",
+    "ength) { const big = faces.map(f => ({ f, s: faceSummary(f.landmarks, sw, sh) })).sort((a, b) => b.s.faceBox.w * b.s.faceBox.h - a.s.faceBox.w * a.s.faceBox.h)[0]; const s = big.s, fb = s.faceBox; if (conf) conf = orientMask(conf, sw, sh, { x:"
+   ]
+  },
+  {
+   "id": "ux-12",
+   "rule": "Advanced filtering: Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+   "needs": "CODE",
+   "code": [
+    "for the top of the list. export function summary(reasons) { const fails = reasons.filter(r => r.level === 'fail').length, warns = reasons.filter(r => r.level === 'warn').length; if (!fails && !warns) return { ok: true, text: 'All checks passed.' };",
+    "ed.' }; const parts = [fails && `${fails} to fix`, warns && `${warns} to look at`].filter(Boolean).join(', '); return { ok: false, text: `${parts}. You can still save: it is your choice.` }; } // Kalpa Photo Studio: canvas helpers for the face finder"
+   ]
+  },
+  {
+   "id": "ux-13",
+   "rule": "Keyboard shortcuts: Common actions have shortcuts, listed on \"?\"; never the only way to do something.",
+   "needs": "CODE",
+   "code": [
+    "$('restoreBtn').addEventListener('click', restore); $('restoreId').addEventListener('keydown', e => { if (e.key === 'Enter') restore(); }); $('doneGo').addEventListener('click', () => { $('payDone').hidden = true; if (state.src) { $('savePhoto').scrol"
+   ]
+  },
+  {
+   "id": "ux-14",
+   "rule": "Tier-based UI indicators: Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+   "needs": "CODE",
+   "code": [
+    "----- saving ---------- // One save at a time: a double tap gives one file, and the unlock check finishes before the mark is decided. // Every save ends with a line under the buttons: which file was saved, or a plain reason it was not (a phone out of mem",
+    "in your Downloads or Files.${isPaid() ? '' : ' It carries the preview mark until you unlock.'}`); } catch { saveNote('The file could not be made on this phone just now. Close other apps or tabs and tap Save again.', true); } finally { saving = fal"
+   ]
+  },
+  {
+   "id": "ux-15",
+   "rule": "Onboarding data capture: Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-16",
+   "rule": "Referral and affiliate pages: Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+   "needs": "CODE",
+   "code": [
+    "ect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'\"> <meta name=\"referrer\" content=\"no-referrer\"> <meta name=\"robots\" content=\"noindex\"> <meta name=\"theme-color\" content=\"#1D3A25\"> <title>Page not found · Kalpa Photo Studio</title> <li",
+    "ied_on)} against` : 'Not yet checked against'} <a href=\"${esc(s.verify_url)}\" rel=\"noreferrer noopener\" target=\"_blank\">the official page</a></span></p> <details class=\"more\"> <summary>Full photo rule${ICON_DOWN}</summary> <dl> <dt"
+   ]
+  },
+  {
+   "id": "ux-19",
+   "rule": "Destructive action protection: Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+   "needs": "CODE",
+   "code": [
+    "o rule shows the date it was checked against the official page. Rules can change, so confirm with the office that takes your application.</p> <p>Questions or a payment problem? Write to <a class=\"mail\" href=\"mailto:hustlerlobo29@gmail.com\">hustlerlobo29",
+    "on this phone: the Kalpa site checkout saves it in this browser and the Kalpa server confirms it. // Split out of app.js (tidy-code rule: files over 300 lines may only shrink). import { checkUnlock, restoreUnlock, markLayout } from './unlock.mjs'; const"
+   ]
+  },
+  {
+   "id": "ux-20",
+   "rule": "Graceful error recovery: Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+   "needs": "CODE",
+   "code": [
+    "t load (offline before the app was cached, a bad deploy) shows a plain message and a Retry button, never a blank picker. async function loadSpecs() { $('specErr').hidden = true; try { const res = await fetch('specs.json'); if (!res.ok) throw n",
+    "savePhoto)); $('saveSheet').addEventListener('click', () => once(saveSheet)); $('specRetry').addEventListener('click', loadSpecs); $('payRetry').addEventListener('click', refreshPay); $('restoreBtn').addEventListener('click', restore); $('restoreId').addE"
+   ]
+  },
+  {
+   "id": "polish-1",
+   "rule": "Fewer alignment lines: every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-4",
+   "rule": "All shades the same hue: a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+   "needs": "PICTURE",
+   "code": [
+    "turn white; the vine stays as the Kalpa mark. */ :root{--bg:#FFFFFF;--panel:#FFFFFF;--soft:#F3F5F1;--rule:#E2E5DF;--muted:#545B4E} *{box-sizing:border-box} [hidden]{display:none!important} html{-webkit-text-size-adjust:100%} body{margin:0;background:var(",
+    "color:var(--fg);position:relative;padding:20px 20px 28px;border-bottom:1px solid var(--rule)} .hero::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--vine)} .hero-in{max-width:560px;margin:0 auto} .hero h1{color:var("
+   ]
+  },
+  {
+   "id": "polish-6",
+   "rule": "Eased gradients: gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+   "needs": "CODE",
+   "code": [
+    "40px 8px 12px; -webkit-appearance:none;appearance:none; background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%); background-position:calc(100% - 20px) 50%,calc(100% - 15px) 5",
+    "places the old Kalamkari temple teeth): gold fruit between leaves */ --vine:radial-gradient(circle at 7px 5px,var(--gold) 2.2px,transparent 2.6px) 0 0/14px 10px,radial-gradient(ellipse 3.2px 2px at 3.5px 5px,var(--leaf) 90%,transparent) 0 0/7px 10px;"
+   ]
+  },
+  {
+   "id": "polish-8",
+   "rule": "Fade overlaps as a group: when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+   "needs": "CODE",
+   "code": [
+    "16px} .file{position:relative;overflow:hidden} .file input{position:absolute;inset:0;opacity:0;cursor:pointer} .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px} .quiet{display:flex;align-items:center;justify-content:center;gap:4px;min-height:44px;",
+    "nding .dot{animation:pulse 1s ease-in-out infinite alternate}} @keyframes pulse{from{opacity:.3}to{opacity:1}} .sum{margin:0 0 8px;font-weight:600;color:var(--warn)} .sum.ok{color:var(--ok)} .checks .fix{display:block;color:var(--muted);font-size:14px} .c"
+   ]
+  },
+  {
+   "id": "polish-9",
+   "rule": "Highlights stick out: one accent per screen, on the action that matters most; everything else stays quiet",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-10",
+   "rule": "Use the design system: tokens, fonts and components from `00-hq/design/` only (rule 6)",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-14",
+   "rule": "Urgency in words: a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-16",
+   "rule": "Tint shadows on colour: a shadow on a coloured background is a darker shade of that colour, not grey or black",
+   "needs": "CODE",
+   "code": [
+    "ound:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);padding:20px;box-shadow:var(--shadow)} .num{font:700 14px/1 var(--f-mono);background:var(--l2);color:var(--accent-fg);width:28px;height:28px;border-radius:50%;display:inline-grid;plac",
+    "order-radius:var(--r-m);padding:16px} #preview{max-width:200px;width:60%;height:auto;box-shadow:var(--shadow);border:1px solid var(--rule)} .check{display:flex;align-items:center;gap:12px;min-height:44px;margin-top:12px;font-weight:600} .check input{widt"
+   ]
+  },
+  {
+   "id": "motion-3",
+   "rule": "Text state swap: Use `.kl-m-swap` + `KlMotion.swap()` for Copy → Copied, Pay → Paid, Save → Saved. Skip it on: the label is the only status (also announce it).",
+   "needs": "CODE",
+   "code": [
+    "(p, 0, 0); return c; } /* Kalpa Photo Studio. Uses Kalpa tokens only (tokens.css, copied from 00-hq/design). World colour: --l2 (b2 river). Pro design pass, 18 Dec 2026: one light hero band, the photo picker on the first screen, details behind \"Full"
+   ]
+  },
+  {
+   "id": "motion-16",
+   "rule": "Dropdown menu morph: Use `details.kl-m-menu` for sort/filter menus, language picker. Skip it on: navigation menus with many items.",
+   "needs": "CODE",
+   "code": [
+    "rl)}\" rel=\"noreferrer noopener\" target=\"_blank\">the official page</a></span></p> <details class=\"more\"> <summary>Full photo rule${ICON_DOWN}</summary> <dl> <dt class=\"k\">Head</dt><dd>${esc(head)}</dd> ${s.eye_from_bottom_mm",
+    "n> </div> <div id=\"specInfo\" class=\"spec-info\" aria-live=\"polite\"></div> <details id=\"notOfferedBox\" class=\"not-offered hint small\" hidden><summary>Countries we don't make photos for yet, and why</summary><ul id=\"notOffered\"></ul></details>"
+   ]
+  },
+  {
+   "id": "micro-1",
+   "rule": "Accordion: Use `details.kl-i-acc` (same `name` = one open at a time) for FAQs on kit, add-on and app sales pages.",
+   "needs": "CODE",
+   "code": [
+    "rl)}\" rel=\"noreferrer noopener\" target=\"_blank\">the official page</a></span></p> <details class=\"more\"> <summary>Full photo rule${ICON_DOWN}</summary> <dl> <dt class=\"k\">Head</dt><dd>${esc(head)}</dd> ${s.eye_from_bottom_mm",
+    "n> </div> <div id=\"specInfo\" class=\"spec-info\" aria-live=\"polite\"></div> <details id=\"notOfferedBox\" class=\"not-offered hint small\" hidden><summary>Countries we don't make photos for yet, and why</summary><ul id=\"notOffered\"></ul></details>"
+   ]
+  }
+ ]
+}

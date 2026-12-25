@@ -1,0 +1,301 @@
+{
+ "id": "ledger",
+ "name": "Ledger Peaks",
+ "kind": "app",
+ "pictures": [
+  "app-first.jpg",
+  "app-full.jpg",
+  "home-first.jpg",
+  "home-full.jpg",
+  "ledger-peaks-first.jpg",
+  "ledger-peaks-full.jpg"
+ ],
+ "ask": [
+  {
+   "id": "ux-1",
+   "rule": "Optimistic UI updates: A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-2",
+   "rule": "Skeleton loaders: Grey shapes where content will appear, never a blank page or a lone spinner; respect reduced motion.",
+   "needs": "CODE",
+   "code": [
+    "les</button></div> <p class=\"alert\" id=\"alert\" role=\"alert\" hidden></p> <div id=\"skeleton\" class=\"skeleton\" hidden aria-hidden=\"true\"><div></div><div></div><div></div><div></div><div class=\"wide\"></div></div> <div id=\"dash\" hidden></div> </section>",
+    "es.entries()].some(([id, f]) => !st.hidden.has(id) && f.status === \"reading\"); $(\"#skeleton\").hidden = !(busy && !done); $(\"#dash\").hidden = !done || !st.result; $(\"#xray-empty\").hidden = any; $(\"#clear\").hidden = !any; } // ---------- settings ("
+   ]
+  },
+  {
+   "id": "ux-5",
+   "rule": "Loading and empty states: Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+   "needs": "PICTURE",
+   "code": [
+    "okens and optional customer, feature.</li> </ul> </details> <div class=\"xray-empty\" id=\"xray-empty\"> <p><b>No files yet.</b> Add one export to see your X-ray in seconds, or try it first with a made-up SaaS's 45 days of usage.</p> <button t",
+    "es and a month-end // forecast. Everything is computed from the buyer's own records; nothing here assumes a saving. // Anomalies: robust z-score on daily cost, z = 0.6745 (x - median) / MAD, flagged above 3.5 (Iglewicz and Hoaglin, 1993), // so one big sp"
+   ]
+  },
+  {
+   "id": "ux-6",
+   "rule": "Autosave: Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+   "needs": "CODE",
+   "code": [
+    "tring(v)); return el; } export const read = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v && typeof v === \"object\" ? v : d; } catch { return d; } }; export const write = (k, v) => { try { localStorage.setItem(k, JSON.stringif",
+    "false\"); b.setAttribute(\"aria-label\", dark ? \"Light theme\" : \"Dark theme\"); }; set(localStorage.getItem(KEYS.theme) === \"dark\"); b.addEventListener(\"click\", () => { const dark = root.dataset.theme !== \"dark\"; set(dark); try { localStorage.setItem(KEYS"
+   ]
+  },
+  {
+   "id": "ux-7",
+   "rule": "Debouncing: Search and live validation wait ~300 ms after typing stops; no request per keystroke.",
+   "needs": "CODE",
+   "code": [
+    "on this device\" : \"Settings not saved (private browsing)\"; s.classList.add(\"show\"); clearTimeout(s._t); s._t = setTimeout(() => s.classList.remove(\"show\"), 1600); } clearTimeout(tSet); const go = () => send({ type: \"settings\", s: st.settings }); if",
+    "t(); } } }) : null].filter(Boolean)); t.hidden = false; t.classList.add(\"show\"); clearTimeout(tToast); tToast = setTimeout(hideToast, action ? UNDO_MS : 2500); } export function hideToast() { const t = $(\"#toast\"); t.classList.remove(\"show\"); clearTim"
+   ]
+  },
+  {
+   "id": "ux-8",
+   "rule": "Throttling: Send / submit / refresh buttons can't fire twice; scroll and resize handlers are throttled.",
+   "needs": "CODE",
+   "code": [
+    "les.entries()].some(([id, f]) => !st.hidden.has(id) && f.status === \"done\"); const busy = [...st.files.entries()].some(([id, f]) => !st.hidden.has(id) && f.status === \"reading\"); $(\"#skeleton\").hidden = !(busy && !done); $(\"#dash\").hidden = !done ||",
+    ".currency === \"INR\" && fx ? \"INR\" : \"USD\"; cur.querySelector('option[value=\"INR\"]').disabled = !fx; if (!fx && S.currency === \"INR\") st.settings.currency = \"USD\"; const prov = $(\"#f-prov\"); const want = [\"\", ...r.providers]; if (prov.options.len"
+   ]
+  },
+  {
+   "id": "ux-9",
+   "rule": "Smart form validation: Check on blur, plain-language messages next to the field, in the user's language; Indian phone, PIN and GST formats.",
+   "needs": "CODE",
+   "code": [
+    "mall\" id=\"clear\" hidden>Clear all files</button></div> <p class=\"alert\" id=\"alert\" role=\"alert\" hidden></p> <div id=\"skeleton\" class=\"skeleton\" hidden aria-hidden=\"true\"><div></div><div></div><div></div><div></div><div class=\"wide\"></div></div> <div",
+    "v = Number(e.target.value); const bad = !(v >= 0) || v > 1e8; e.target.setAttribute(\"aria-invalid\", bad ? \"true\" : \"false\"); $(\"#f-harness-err\").textContent = bad ? \"Enter a positive number, or leave it empty.\" : \"\"; if (!bad) setSetting({ har"
+   ]
+  },
+  {
+   "id": "ux-10",
+   "rule": "Bulk actions: Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+   "needs": "CODE",
+   "code": [
+    "dius:999px;cursor:pointer;display:grid;place-items:center;gap:2px} .tabs button[aria-selected=\"true\"]{background:var(--hero);color:var(--hero-fg)} .tabs svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.75} @media (min-width:760px){",
+    "omers') show(filter || 'all'); for (const b of tabs.children) b.setAttribute('aria-selected', String(b.dataset.v === id)); for (const v of document.querySelectorAll('.view')) v.classList.toggle('on', v.id === 'v-' + id); window.scrollTo(0, 0); } for"
+   ]
+  },
+  {
+   "id": "ux-11",
+   "rule": "Reusable data table: One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+   "needs": "CODE",
+   "code": [
+    ".unpriced++; if (r.costSrc === \"billed\") g.billed++; } return [...m.values()].sort((a, b) => b.cost - a.cost || b.inTok + b.outTok - (a.inTok + a.outTok)); } export const median = (xs) => { if (!xs.length) return 0; const s = [...xs].sort((a,",
+    "k * (d.cost - med)) / mad, median: med })) .filter((f) => Math.abs(f.z) > Z_FLAG).sort((a, b) => Math.abs(b.z) - Math.abs(a.z)); return { flags, note: \"\" }; } export function daysBetween(a, b) { return Math.round((Date.parse(`${b}T00:00:00Z`) - D"
+   ]
+  },
+  {
+   "id": "ux-12",
+   "rule": "Advanced filtering: Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+   "needs": "CODE",
+   "code": [
+    "=> ({ day: d.day, cost: d.cost, z: (k * (d.cost - med)) / mad, median: med })) .filter((f) => Math.abs(f.z) > Z_FLAG).sort((a, b) => Math.abs(b.z) - Math.abs(a.z)); return { flags, note: \"\" }; } export function daysBetween(a, b) { return Math.ro",
+    "today = Number(last.slice(8, 10)), left = monthDays - today; const soFar = series.filter((d) => d.day.startsWith(last.slice(0, 7))).reduce((s, d) => s + d.cost, 0); let rest = 0; for (let i = 1; i <= left; i++) rest += Math.max(0, icept + slope * ("
+   ]
+  },
+  {
+   "id": "ux-13",
+   "rule": "Keyboard shortcuts: Common actions have shortcuts, listed on \"?\"; never the only way to do something.",
+   "needs": "CODE",
+   "code": [
+    "\"pointermove\", at); svg.addEventListener(\"pointerdown\", at); svg.addEventListener(\"keydown\", (e) => { const k = { ArrowRight: 1, ArrowLeft: -1, Home: -1e9, End: 1e9 }[e.key]; if (k === undefined) return; // Home/End jump to the ends; an arro"
+   ]
+  },
+  {
+   "id": "ux-14",
+   "rule": "Tier-based UI indicators: Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+   "needs": "CODE",
+   "code": [
+    "// Network: GET the dated price file and the live price table; POST the buyer's own unlock to /ledger-peaks/api/pack and // a payment ID to /apps/api/restore. Usage files are never sent anywhere (tests/test_app_ui.py checks every request). import { $, h,",
+    "$(\"#pack\").scrollIntoView(); // Ledger Peaks audit pack: opens with the buyer's own unlock (POST /ledger-peaks/api/pack), restore by payment ID // (POST /apps/api/restore). Usage files are never sent; only the unlock or the payment ID is. import { $, h,"
+   ]
+  },
+  {
+   "id": "ux-15",
+   "rule": "Onboarding data capture: Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-16",
+   "rule": "Referral and affiliate pages: Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-19",
+   "rule": "Destructive action protection: Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+   "needs": "CODE",
+   "code": [
+    "add(id)); ids.forEach(drawFile); const t = setTimeout(commitUndo, UNDO_MS); st.undo = { ids, t }; toast(msg, \"Undo\", () => { clearTimeout(t); ids.forEach((id) => { st.hidden.delete(id); drawFile(id); }); st.undo = null; }); } function commitUndo()",
+    "elete(id); drawFile(id); }); st.undo = null; }); } function commitUndo() { if (!st.undo) return; clearTimeout(st.undo.t); for (const id of st.undo.ids) { st.files.delete(id); st.hidden.delete(id); send({ type: \"remove\", id }); } st.undo = null;"
+   ]
+  },
+  {
+   "id": "ux-20",
+   "rule": "Graceful error recovery: Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+   "needs": "CODE",
+   "code": [
+    "}); } catch { showAlert(\"The sample file could not load. Check your connection and try again.\"); } finally { b.removeAttribute(\"aria-busy\"); b.disabled = false; } } // ---------- page chrome ---------- function wireTheme() { const b = $(\"#theme\"),",
+    "ireNet() { const bar = $(\"#offline\"); const upd = () => { bar.hidden = navigator.onLine; }; window.addEventListener(\"online\", () => { upd(); if (!st.live) loadPrices(); if ([\"offline\", \"busy\"].includes(st.packState)) checkPack(); }); window.addEve"
+   ]
+  },
+  {
+   "id": "polish-1",
+   "rule": "Fewer alignment lines: every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-4",
+   "rule": "All shades the same hue: a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+   "needs": "PICTURE",
+   "code": [
+    "s-reduced-motion. */ :root{--bg:#FAFAF8;--panel:#FFFFFF;--fg:#0D130F;--muted:#59615B;--rule:#E6E7E2;--soft:#F3F4F0;--accent:#16653A;--accent-fg:#FFFFFF; --gold:#A87C0A;--ok:#1F7A40;--warn:#9A6200;--bad:#B3261E;--r-s:8px;--r-m:12px;--r-l:16px; --shadow",
+    "ht} :root[data-theme=dark]{--bg:#0A0D0B;--panel:#121714;--fg:#EEF1EC;--muted:#9DA69F;--rule:#242B26;--soft:#171D19;--accent:#7ED49B; --accent-fg:#06110A;--gold:#E3B44E;--ok:#6FD08F;--warn:#E8B64A;--bad:#F2877A;color-scheme:dark} *,*::before,*::after{box"
+   ]
+  },
+  {
+   "id": "polish-6",
+   "rule": "Eased gradients: gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+   "needs": "CODE",
+   "code": [
+    ";margin:16px 0} .skeleton div{height:88px;border-radius:var(--r-m);background:linear-gradient(90deg,var(--soft) 25%,color-mix(in srgb,var(--soft) 40%,var(--panel)) 50%,var(--soft) 75%);background-size:300% 100%;animation:lp-shim 1.2s ease-in-out infinite}",
+    "before{content:\"\";position:absolute;inset:0 0 auto 0;height:8px;background: linear-gradient(135deg,var(--world) 25%,transparent 25%) 0 0/12px 8px, linear-gradient(225deg,var(--world) 25%,transparent 25%) 0 0/12px 8px} .temple{height:10px;background:"
+   ]
+  },
+  {
+   "id": "polish-8",
+   "rule": "Fade overlaps as a group: when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+   "needs": "CODE",
+   "code": [
+    "ansparent} .btn.small{min-height:44px;padding:0 12px;font-size:.9rem} .btn[disabled]{opacity:.6;cursor:progress} .linkish{background:none;border:0;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 8px} /*",
+    "t)} .drop-t{font-weight:650;font-size:1.05rem} .drop input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer} .drop:focus-within{outline:3px solid var(--accent);outline-offset:3px} .drop.over{background:color-mix(in srgb,var(--acce"
+   ]
+  },
+  {
+   "id": "polish-9",
+   "rule": "Highlights stick out: one accent per screen, on the action that matters most; everything else stays quiet",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-10",
+   "rule": "Use the design system: tokens, fonts and components from `00-hq/design/` only (rule 6)",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-14",
+   "rule": "Urgency in words: a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-16",
+   "rule": "Tint shadows on colour: a shadow on a coloured background is a darker shade of that colour, not grey or black",
+   "needs": "CODE",
+   "code": [
+    "t;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .12s ease,box-shadow .2s ease,background .2s} .btn:hover{box-shadow:var(--shadow)} .btn:active{transform:scale(.98)} .btn.primary{background:var(--accent);border-color:var(--accent",
+    "px;border-radius:50%;background:var(--muted);flex:none} .dot.ok{background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 18%,transparent)} .dot.dated{background:var(--gold)} .hero-tree{width:min(260px,70vw);justify-self:center} .hero-tree .tr"
+   ]
+  },
+  {
+   "id": "motion-3",
+   "rule": "Text state swap: Use `.kl-m-swap` + `KlMotion.swap()` for Copy → Copied, Pay → Paid, Save → Saved. Skip it on: the label is the only status (also announce it).",
+   "needs": "CODE",
+   "code": [
+    ". Only whitelisted metadata fields are // read; prompt and completion text are never copied into a record (the PII scan reads them separately and keeps counts). // Field names follow the providers' public docs (OpenAI GET /v1/organization/usage/completion"
+   ]
+  },
+  {
+   "id": "motion-12",
+   "rule": "Skeleton loader and reveal: Use `.kl-m-skel` + `KlMotion.reveal(box)` for any list or card that loads (UX-PATTERNS #2). Skip it on: content already in the HTML.",
+   "needs": "CODE",
+   "code": [
+    "les</button></div> <p class=\"alert\" id=\"alert\" role=\"alert\" hidden></p> <div id=\"skeleton\" class=\"skeleton\" hidden aria-hidden=\"true\"><div></div><div></div><div></div><div></div><div class=\"wide\"></div></div> <div id=\"dash\" hidden></div> </section>",
+    "es.entries()].some(([id, f]) => !st.hidden.has(id) && f.status === \"reading\"); $(\"#skeleton\").hidden = !(busy && !done); $(\"#dash\").hidden = !done || !st.result; $(\"#xray-empty\").hidden = any; $(\"#clear\").hidden = !any; } // ---------- settings ("
+   ]
+  },
+  {
+   "id": "motion-15",
+   "rule": "Organic shimmer: Use `.kl-m-skel.kl-m-organic` for image and photo placeholders (Photo Studio, Map Story). Skip it on: text rows (use 12).",
+   "needs": "CODE",
+   "code": [
+    "les</button></div> <p class=\"alert\" id=\"alert\" role=\"alert\" hidden></p> <div id=\"skeleton\" class=\"skeleton\" hidden aria-hidden=\"true\"><div></div><div></div><div></div><div></div><div class=\"wide\"></div></div> <div id=\"dash\" hidden></div> </section>",
+    "es.entries()].some(([id, f]) => !st.hidden.has(id) && f.status === \"reading\"); $(\"#skeleton\").hidden = !(busy && !done); $(\"#dash\").hidden = !done || !st.result; $(\"#xray-empty\").hidden = any; $(\"#clear\").hidden = !any; } // ---------- settings ("
+   ]
+  },
+  {
+   "id": "motion-17",
+   "rule": "Toast open/close: Use `KlMotion.toast('Saved')` for short confirmations that need no action. Skip it on: errors that need a fix (show them next to the field).",
+   "needs": "CODE",
+   "code": [
+    "=\"linkish\" id=\"region-switch\" data-region-switch></button></p> </footer> <div class=\"toast\" id=\"toast\" role=\"status\" aria-live=\"polite\" hidden></div> <p class=\"sr-only\" id=\"live\" aria-live=\"polite\"></p> <noscript><p class=\"alert\">The X-ray needs JavaScrip",
+    "edger Peaks page: the text-only DOM builder and the page chrome (alert, live region, toast with Undo, downloads). // Rule: every value from a file reaches the page through textContent or an SVG attribute, never innerHTML. export const UNDO_MS = 6000; expo"
+   ]
+  },
+  {
+   "id": "micro-1",
+   "rule": "Accordion: Use `details.kl-i-acc` (same `name` = one open at a time) for FAQs on kit, add-on and app sales pages.",
+   "needs": "CODE",
+   "code": [
+    "ON Lines · up to 20 files, 50 MB each · read on this device only</span> </label> <details class=\"how\"><summary>Which file do I export?</summary> <ul> <li><b>OpenAI:</b> Usage API <code>/v1/organization/usage/completions</code> JSON (group by",
+    "on id=\"faq\" class=\"panel\" aria-labelledby=\"faq-h\"> <h2 id=\"faq-h\">Questions</h2> <details><summary>Do you see my usage files?</summary><p>No. The page reads them with your browser on your device and keeps them in memory only. The only network calls ar"
+   ]
+  },
+  {
+   "id": "micro-8",
+   "rule": "Toast stack: Use `KlMicro.undo()` stacks up to 3; plain toasts are motion kit row 17 for confirmations.",
+   "needs": "CODE",
+   "code": [
+    "=\"linkish\" id=\"region-switch\" data-region-switch></button></p> </footer> <div class=\"toast\" id=\"toast\" role=\"status\" aria-live=\"polite\" hidden></div> <p class=\"sr-only\" id=\"live\" aria-live=\"polite\"></p> <noscript><p class=\"alert\">The X-ray needs JavaScrip",
+    "edger Peaks page: the text-only DOM builder and the page chrome (alert, live region, toast with Undo, downloads). // Rule: every value from a file reaches the page through textContent or an SVG attribute, never innerHTML. export const UNDO_MS = 6000; expo"
+   ]
+  },
+  {
+   "id": "micro-17",
+   "rule": "Battery charge: Use progress bars in the kit tracker and CEO Room; a native `<progress>` is enough for syllabus progress.",
+   "needs": "CODE",
+   "code": [
+    "eturn; const f = m.id !== undefined ? st.files.get(m.id) : null; if (m.type === \"progress\" && f) { f.pct = m.pct; f.phase = m.phase; drawFile(m.id); } else if (m.type === \"file\" && f) { Object.assign(f, { status: \"done\", pct: 100, info: m }); drawFi",
+    "small muted\", text: `${f.phase}…` }); const bar = h(\"span\", { class: \"bar\", role: \"progressbar\", \"aria-label\": `Reading ${f.name}`, \"aria-valuemin\": \"0\", \"aria-valuemax\": \"100\", \"aria-valuenow\": String(f.pct) }, h(\"i\")); bar.firstChild.style.width = `"
+   ]
+  },
+  {
+   "id": "form-3",
+   "rule": "No thank-you: after sending, say their name if we have it, that we have it, and what happens next. Give a time only if we keep it",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "form-10",
+   "rule": "No reason to fill it in: one line above the form says what they get and who answers",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "form-12",
+   "rule": "No text back: a message to the customer only on the channel they agreed to. No automatic SMS in India: TRAI needs a registered sender and template, so we use WhatsApp or email",
+   "needs": "CODE",
+   "code": [
+    "> </main> <footer class=\"foot\"> <p>© 2026 Kalpa Labs · Hyderabad, India · <a href=\"mailto:hustlerlobo29@gmail.com\">hustlerlobo29@gmail.com</a></p> <p><a href=\"/privacy\">Privacy</a> · <a href=\"/terms\">Terms</a> · <a href=\"/refunds\">Refunds</a> · <a hre",
+    "\"Try again\", on: { click: checkPack } }), h(\"a\", { class: \"btn ghost\", href: `mailto:${SUPPORT}?subject=${encodeURIComponent(\"Ledger Peaks audit pack\")}`, text: \"Write to support\" })))); buy.hidden = st.packState !== \"refunded\"; } function packCt"
+   ]
+  },
+  {
+   "id": "form-13",
+   "rule": "Hidden below the fold: the first screen has a button that jumps to the form; the form itself can sit lower",
+   "needs": "PICTURE",
+   "code": [
+    "on, an audit opinion or legal advice.\"}}]}]}</script> </head> <body> <a class=\"skip\" href=\"#main\">Skip to content</a> <p class=\"offline\" id=\"offline\" role=\"status\" hidden>You are offline. The X-ray still works on this device; prices come from the dated co",
+    "3-5 2.3-5 5\"/></svg>Kalpa Labs</a> <nav class=\"nav\" aria-label=\"Ledger Peaks\"><a href=\"#xray\">X-ray</a><a href=\"#pack\">Audit pack</a><a href=\"#faq\">FAQ</a></nav> <button type=\"button\" class=\"icon-btn\" id=\"theme\" aria-pressed=\"false\" aria-label=\"Da"
+   ]
+  }
+ ]
+}

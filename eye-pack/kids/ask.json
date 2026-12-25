@@ -1,0 +1,198 @@
+{
+ "id": "kids",
+ "name": "Bhasha Kids",
+ "kind": "app",
+ "pictures": [
+  "home-first.jpg",
+  "home-full.jpg"
+ ],
+ "ask": [
+  {
+   "id": "ux-1",
+   "rule": "Optimistic UI updates: A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+   "needs": "CODE",
+   "code": [
+    "<button class=\"btn wide\" data-act=\"retry\">Retry</button></div>`; return; } render(); const voices = await loadVoices(window); for (const l of LANGS) { voice[l] = pickVoice(voices, data[l].speech_lang); rec[l] = startupMode(window); /",
+    "ec[l] = startupMode(window); // A331: the probe waits for the first Say it tap } render(); if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js').catch(() => {}); } function scriptClass(l) { ret"
+   ]
+  },
+  {
+   "id": "ux-5",
+   "rule": "Loading and empty states: Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+   "needs": "PICTURE",
+   "code": [
+    "ackground:var(--gold);border-radius:999px;padding:8px 10px;white-space:nowrap} .chip:empty{display:none} .grown{min-height:44px;border-radius:999px;border:1px solid color-mix(in srgb,var(--hero-fg) 30%,transparent);background:transparent;color:var(--hero-",
+    "const SCRIPT_RANGES = { te: /[ఀ-౿]/, hi: /[ऀ-ॿ]/ }; // Returns a list of problems; empty means the file is usable. export function validateLang(data) { const errs = []; if (!data || typeof data !== 'object') return ['not an object']; if (data.nati"
+   ]
+  },
+  {
+   "id": "ux-6",
+   "rule": "Autosave: Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+   "needs": "CODE",
+   "code": [
+    "lls except loading our own files from this // folder; no accounts; progress lives in localStorage on this device only. import { GRADES, dayKey, dueQueue, isDue } from './src/srs.js'; import { normalizeState, recordReview, recordLesson, lessonStars, liveSt",
+    "uard(win, key = 'bhasha-kids-local-probe') { return { get() { try { return win.localStorage.getItem(key) === '1'; } catch { return false; } }, set(v) { try { v ? win.localStorage.setItem(key, '1') : win.localStorage.removeItem(key); } catch { /*"
+   ]
+  },
+  {
+   "id": "ux-9",
+   "rule": "Smart form validation: Check on blur, plain-language messages next to the field, in the user's language; Indian phone, PIN and GST formats.",
+   "needs": "CODE",
+   "code": [
+    "lessons failed to load', e); app.innerHTML = `<div class=\"stack\"><p class=\"note\" role=\"alert\">Lessons could not load. Check your internet and tap Retry.</p> <button class=\"btn wide\" data-act=\"retry\">Retry</button></div>`; return; } rende",
+    "eric\" pattern=\"[0-9]*\" maxlength=\"4\" required> ${view.wrong ? '<p class=\"warn\" role=\"alert\">Not quite. Here is a new one.</p>' : ''} <div class=\"row\"><button class=\"btn ghost\" type=\"button\" data-act=\"home\">Cancel</button><button class=\"btn\" ty"
+   ]
+  },
+  {
+   "id": "ux-10",
+   "rule": "Bulk actions: Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-11",
+   "rule": "Reusable data table: One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+   "needs": "CODE",
+   "code": [
+    "ctise together</h2>${tricky}</section> <section class=\"panel\"><h2>Lessons</h2> <table><thead><tr><th>Lesson</th><th>Seen</th><th>Known</th><th>Stars</th></tr></thead><tbody>${rows}</tbody></table> </section> ${settingsPanel(l)} <section class=",
+    "Seen, known: lKnown, stars: st, plays: L.lessons[les.id]?.plays || 0 }); } tricky.sort((a, b) => b.lapses - a.lapses || a.ef - b.ef); const week = []; for (let i = 6; i >= 0; i--) { const k = addDays(today, -i); week.push({ day: k, reviews"
+   ]
+  },
+  {
+   "id": "ux-12",
+   "rule": "Advanced filtering: Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+   "needs": "CODE",
+   "code": [
+    "?.cards || {}; const all = lessons[l].flatMap(x => x.items); const due = all.filter(it => cards[it.id]?.seen && isDue(cards[it.id], today())); return { id: 'review', title: 'Practice today', kind: 'words', items: due }; } return lessons[l]",
+    "; view.total++; if (g !== 'again') view.right++; if (g === 'again' && view.queue.filter(x => x === id).length < 2) view.queue.push(id); // one more go later save(); view.i++; view.flipped = false; view.fallback = null; if (view.i >= view.queue.l"
+   ]
+  },
+  {
+   "id": "ux-14",
+   "rule": "Tier-based UI indicators: Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+   "needs": "CODE",
+   "code": [
+    "ollTo(0, 0); app.focus({ preventScroll: true }); } // ---------- home ---------- // Pro design pass (18 Dec 2026): one line on what to do, one main button (review what is due, else the next lesson), // then the lessons as tappable rows with a chevron; st"
+   ]
+  },
+  {
+   "id": "ux-15",
+   "rule": "Onboarding data capture: Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-16",
+   "rule": "Referral and affiliate pages: Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+   "needs": "CODE",
+   "code": [
+    "ect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'\"> <meta name=\"referrer\" content=\"no-referrer\"> <meta name=\"robots\" content=\"noindex\"> <meta name=\"theme-color\" content=\"#1D3A25\"> <title>Page not found · Kalpa Bhasha Kids</title> <lin",
+    "dia-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'\"> <meta name=\"referrer\" content=\"no-referrer\"> <link rel=\"manifest\" href=\"manifest.webmanifest\"> <link rel=\"icon\" href=\"icon.svg\" type=\"image/svg+xml\"> <link rel=\"stylesheet\" href=\"ven"
+   ]
+  },
+  {
+   "id": "ux-19",
+   "rule": "Destructive action protection: Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+   "needs": "CODE",
+   "code": [
+    "tion:none}.btn,.progress i,.seg button{transition:none}.btn:active{transform:none}} .confirm{border:1px solid var(--bad);border-radius:var(--r-m);padding:12px;margin-top:8px} .loading,.note{color:var(--muted)} .note{font-size:15px;background:var(--soft);b",
+    "progress ends when the tab closes)'}. Nothing is sent to Kalpa Labs.</p> ${view.confirmReset ? `<div class=\"confirm\" role=\"alert\"><p class=\"small\"><b>Delete all Telugu and Hindi progress on this device?</b> Stars, streak and known words go. Tap \""
+   ]
+  },
+  {
+   "id": "ux-20",
+   "rule": "Graceful error recovery: Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+   "needs": "CODE",
+   "code": [
+    "ck\"><p class=\"note\" role=\"alert\">Lessons could not load. Check your internet and tap Retry.</p> <button class=\"btn wide\" data-act=\"retry\">Retry</button></div>`; return; } render(); const voices = await loadVoices(window); for (const l of",
+    "leftId)) view.missed.push(leftId); view.miss = side + id; view.pick = null; say('Try again'); } render(); } async function mic() { const l = lang(), item = itemFor(view.queue[view.i]); if (!sayItAllowed(rec[l], state.settings.cloudSpeech)) re"
+   ]
+  },
+  {
+   "id": "polish-1",
+   "rule": "Fewer alignment lines: every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-4",
+   "rule": "All shades the same hue: a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+   "needs": "PICTURE",
+   "code": [
+    "00 17px/1.5 var(--f-body); background:radial-gradient(circle,color-mix(in srgb,var(--accent) 14%,transparent) 1px,transparent 1.5px) 0 0/18px 18px,var(--bg); padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))} button,a{touch-action:manipulati",
+    "rgin-top:8px} .loading,.note{color:var(--muted)} .note{font-size:15px;background:var(--soft);border-radius:var(--r-m);padding:12px 16px} .warn{color:var(--warn)} /* pills */ .pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px} .pill{min-height:48p"
+   ]
+  },
+  {
+   "id": "polish-6",
+   "rule": "Eased gradients: gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+   "needs": "CODE",
+   "code": [
+    "n-height:100dvh;color:var(--fg);font:400 17px/1.5 var(--f-body); background:radial-gradient(circle,color-mix(in srgb,var(--accent) 14%,transparent) 1px,transparent 1.5px) 0 0/18px 18px,var(--bg); padding-bottom:calc(24px + env(safe-area-inset-bottom,0"
+   ]
+  },
+  {
+   "id": "polish-8",
+   "rule": "Fade overlaps as a group: when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+   "needs": "CODE",
+   "code": [
+    "x;outline:none} .view{animation:rise .32s var(--ease-out) both} @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}} @media (prefers-reduced-motion:reduce){.view,.pop,.m.miss{animation:none}.btn,.progress i,.seg button{tr",
+    "ound:var(--accent);border-color:var(--accent);color:var(--accent-fg)} .pill:disabled{opacity:.55;cursor:not-allowed} .pills + .small{margin:-8px 0 12px} .te{font-family:\"Anek Telugu\",var(--f-body)} .hi{font-family:\"Anek Devanagari\",\"Noto Sans Devanagari\","
+   ]
+  },
+  {
+   "id": "polish-9",
+   "rule": "Highlights stick out: one accent per screen, on the action that matters most; everything else stays quiet",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-10",
+   "rule": "Use the design system: tokens, fonts and components from `00-hq/design/` only (rule 6)",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-14",
+   "rule": "Urgency in words: a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-16",
+   "rule": "Tint shadows on colour: a shadow on a coloured background is a darker shade of that colour, not grey or black",
+   "needs": "CODE",
+   "code": [
+    "24px;font-size:19px;font-weight:700;background:var(--accent);color:var(--accent-fg);box-shadow:var(--shadow);transition:transform .12s var(--ease-out)} .btn:active{transform:scale(.97)} .btn.gold{background:var(--gold);color:#1E2A1F} .btn.ghost{backgroun",
+    "A1F} .btn.ghost{background:var(--panel);color:var(--fg);border:2px solid var(--rule);box-shadow:none} .btn.wide{width:100%} .btn:disabled{opacity:.5} .row{display:flex;gap:10px;align-items:center} .row > .btn{flex:1} .stack{display:grid;gap:12px} /* home"
+   ]
+  },
+  {
+   "id": "motion-6",
+   "rule": "Icon swap: Use `.kl-m-icon-swap` in an `aria-pressed` button for mute, show/hide password, play/pause, theme toggle. Skip it on: icons that change meaning without a label.",
+   "needs": "CODE",
+   "code": [
+    ":2px solid var(--rule);background:var(--panel);font-weight:700;font-size:17px} .pill[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)} .pill:disabled{opacity:.55;cursor:not-allowed} .pills + .small{margin:-8px",
+    "sition:background-color .15s var(--ease-out),color .15s var(--ease-out)} .seg button[aria-pressed=true]{background:var(--panel);color:var(--fg);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 45%,transparent),var(--shadow)} .today{background:va"
+   ]
+  },
+  {
+   "id": "micro-17",
+   "rule": "Battery charge: Use progress bars in the kit tracker and CEO Room; a native `<progress>` is enough for syllabus progress.",
+   "needs": "CODE",
+   "code": [
+    "one}} @media (prefers-reduced-motion:reduce){.view,.pop,.m.miss{animation:none}.btn,.progress i,.seg button{transition:none}.btn:active{transform:none}} .confirm{border:1px solid var(--bad);border-radius:var(--r-m);padding:12px;margin-top:8px} .loading,.n",
+    "h1{font-size:24px;flex:1} .count{font:600 13px/1 var(--f-mono);color:var(--muted)} .progress{height:8px;border-radius:999px;background:var(--soft);overflow:hidden;margin-bottom:16px} .progress i{display:block;height:100%;background:var(--leaf);border-rad"
+   ]
+  },
+  {
+   "id": "micro-18",
+   "rule": "Streak flame: Use `.kl-i-streak` + `.kl-i-days` + `KlMicro.streak(el, n)` for exam kit planner study streak.",
+   "needs": "CODE",
+   "code": [
+    "turn l === 'hi' ? 'hi' : 'te'; } function setStreak() { const n = liveStreak(state.streak, today()); const el = document.getElementById('streak'); el.textContent = n ? `Streak ${n}` : ''; el.setAttribute('aria-label', n ? `${n} day streak` : '');",
+    "sc(summaryLine(s, d.name))}</p> <div class=\"kpis\"> <div class=\"kpi\"><b>${s.streak}</b><span>day streak</span></div> <div class=\"kpi\"><b>${s.known}</b><span>known</span></div> <div class=\"kpi\"><b>${s.stars}</b><span>of ${s.maxStars} s"
+   ]
+  }
+ ]
+}

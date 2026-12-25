@@ -1,0 +1,342 @@
+{
+ "id": "mapstory",
+ "name": "Map Story",
+ "kind": "app",
+ "pictures": [
+  "map-story-first.jpg",
+  "map-story-full.jpg",
+  "map-story-order-first.jpg",
+  "map-story-order-full.jpg"
+ ],
+ "ask": [
+  {
+   "id": "ux-1",
+   "rule": "Optimistic UI updates: A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-2",
+   "rule": "Skeleton loaders: Grey shapes where content will appear, never a blank page or a lone spinner; respect reduced motion.",
+   "needs": "CODE",
+   "code": [
+    "<div class=\"pane-preview\"> <div class=\"stage\" id=\"ms-stage\" data-aspect=\"9:16\" aria-busy=\"true\"> <canvas id=\"ms-canvas\" width=\"360\" height=\"640\" role=\"img\" aria-label=\"Video preview, loading\"></canvas> <div class=\"stage-skel\" id=\"ms-",
+    "aria-label=\"Video preview, loading\"></canvas> <div class=\"stage-skel\" id=\"ms-skel\" aria-hidden=\"true\"><span></span><span></span><span></span></div> <div class=\"stage-error\" id=\"ms-error\" role=\"alert\" hidden><p id=\"ms-error-text\">The map co"
+   ]
+  },
+  {
+   "id": "ux-3",
+   "rule": "Command palette: Ctrl/⌘+K to jump to any page or action. Not for phone-first screens: mark ➖ there.",
+   "needs": "CODE",
+   "code": [
+    "), world b8 colour = --accent. 390 px first; light + dark from the tokens. No new palette or font. */ @font-face{font-family:\"Rozha One\";src:url(/fonts/rozha-one-latin-400-normal.woff) format(\"woff\");font-display:swap} @font-face{font-family:\"Anek Lati"
+   ]
+  },
+  {
+   "id": "ux-5",
+   "rule": "Loading and empty states: Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+   "needs": "PICTURE",
+   "code": [
+    "-busy=\"true\"><li class=\"skel-row\"></li><li class=\"skel-row\"></li></ul> <p class=\"empty\" id=\"d-list-empty\" hidden>No stories yet. Start one and it saves itself as you work.</p> <div class=\"row\"><button type=\"button\" class=\"btn primary\" id=\"d-list-n",
+    "t private details.\", \"err\"); $(\"agree\").focus(); return; } var trap = $(\"leave-empty\"), body = { website: trap.value, elapsed: Date.now() - shown, agree: \"yes\" }; fields.forEach(function (k) { body[k] = $(k).value; }); trap.value = \"\";"
+   ]
+  },
+  {
+   "id": "ux-6",
+   "rule": "Autosave: Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+   "needs": "CODE",
+   "code": [
+    "n document.getElementById(id); }; function unlock(name) { try { var v = JSON.parse(localStorage.getItem(\"kalpa-unlock:\" + name) || \"null\"); return v && v.sig ? v : null; } catch (e) { return null; } } function store(k, v) { try { if (v === null) local",
+    "} } function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} } function read(k) { try { return localStorage.getItem(k); } catch (e) { return null; } } function post(url, body) { re"
+   ]
+  },
+  {
+   "id": "ux-7",
+   "rule": "Debouncing: Search and live validation wait ~300 ms after typing stops; no request per keystroke.",
+   "needs": "CODE",
+   "code": [
+    "= j.state === \"ready\" || j.state === \"needs_help\" || j.state === \"refunded\"; clearTimeout(timer); if (!done) timer = setTimeout(tick, 20000); }).catch(function () { say($(\"words\"), \"Can't reach the server. Retrying…\", \"\"); clearTimeout(timer",
+    "Export your story as a file to keep it.\")}}};return{schedule(l){o=l,n(\"saving\"),i&&r.clearTimeout(i),i=r.setTimeout(()=>{s=s.then(a)},t)},flush(){return i&&(r.clearTimeout(i),i=null,s=s.then(a)),s}}}var bn=e=>({id:e.id,title:e.story.title,updated:e.update"
+   ]
+  },
+  {
+   "id": "ux-8",
+   "rule": "Throttling: Send / submit / refresh buttons can't fire twice; scroll and resize handlers are throttled.",
+   "needs": "CODE",
+   "code": [
+    "class=\"pane-preview\"> <div class=\"stage\" id=\"ms-stage\" data-aspect=\"9:16\" aria-busy=\"true\"> <canvas id=\"ms-canvas\" width=\"360\" height=\"640\" role=\"img\" aria-label=\"Video preview, loading\"></canvas> <div class=\"stage-skel\" id=\"ms-skel\"",
+    "d in this browser on this device.</p> <ul class=\"stories\" id=\"d-list-items\" aria-busy=\"true\"><li class=\"skel-row\"></li><li class=\"skel-row\"></li></ul> <p class=\"empty\" id=\"d-list-empty\" hidden>No stories yet. Start one and it saves itself as you w"
+   ]
+  },
+  {
+   "id": "ux-9",
+   "rule": "Smart form validation: Check on blur, plain-language messages next to the field, in the user's language; Indian phone, PIN and GST formats.",
+   "needs": "CODE",
+   "code": [
+    "span><span></span><span></span></div> <div class=\"stage-error\" id=\"ms-error\" role=\"alert\" hidden><p id=\"ms-error-text\">The map could not load.</p><button type=\"button\" class=\"btn primary\" id=\"ms-retry\">Try again</button></div> </div> <",
+    "tton></p> </div> <div id=\"x-fail\" hidden> <p class=\"err\" id=\"x-fail-h\" role=\"alert\"></p> <div class=\"row\"><button type=\"button\" class=\"btn primary\" id=\"x-retry\">Try again</button><button type=\"button\" class=\"btn\" id=\"x-lower\" hidden>Tr"
+   ]
+  },
+  {
+   "id": "ux-10",
+   "rule": "Bulk actions: Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+   "needs": "CODE",
+   "code": [
+    "<button type=\"button\" role=\"tab\" id=\"tab-scenes\" aria-controls=\"panel-scenes\" aria-selected=\"true\">Scenes</button> <button type=\"button\" role=\"tab\" id=\"tab-story\" aria-controls=\"panel-story\" aria-selected=\"false\" tabindex=\"-1\">Story</button>",
+    "--muted);border-bottom:2.5px solid transparent;cursor:pointer} .tabs [role=tab][aria-selected=true]{color:var(--fg);border-bottom-color:var(--accent)} .timeline{list-style:none;padding:0;margin:0;display:grid;gap:6px;max-height:42vh;overflow:auto;overscro"
+   ]
+  },
+  {
+   "id": "ux-11",
+   "rule": "Reusable data table: One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+   "needs": "CODE",
+   "code": [
+    "t||[],\"IND:\"+r.name])this.addRegion(o,r)}this.placeIdx=new Map;let n=[...this.places].sort((r,o)=>o.pop-r.pop);for(let r of n)this.addPlace(r.n,r),this.addPlace(r.n+r.c,r);for(let r of n)for(let o of r.a||[])this.addPlace(o,r),this.addPlace(o+r.c,r)}addRe",
+    "countries.map(r=>r.name),...this.states.map(r=>r.name)]);for(let r of[...this.places].sort((o,i)=>i.pop-o.pop)){if(n.size>=t)break;n.add(r.n)}return[...n]}};var A=Object.freeze({scenes:40,total:180,minDur:.8,maxDur:20,pins:12,routes:6,highlights:20,stops:"
+   ]
+  },
+  {
+   "id": "ux-12",
+   "rule": "Advanced filtering: Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+   "needs": "CODE",
+   "code": [
+    "\"−\":\"\")+s}function Zn(e,t){let n=[...String(e)],r=n.map((a,l)=>/[0-9]/.test(a)?l:-1).filter(a=>a>=0);if(!r.length)return n.map(a=>({ch:a}));let o=r.length,s=Number(r.map(a=>n[a]).join(\"\"))*Math.max(0,Math.min(1,t));return n.map((a,l)=>{let f=r.indexOf(l);",
+    "sFinite(a&&a.v)&&(n[s]=a.v);let r=Object.values(e.values||{}).map(s=>Number(s&&s.y)).filter(Number.isFinite),o=Math.min(...r),i=Math.max(...r);return{ind:e.ind,label:(t?t.label:e.label||\"\").slice(0,40),year:r.length?o===i?String(i):`${o}-${i}`:\"\",values:n"
+   ]
+  },
+  {
+   "id": "ux-13",
+   "rule": "Keyboard shortcuts: Common actions have shortcuts, listed on \"?\"; never the only way to do something.",
+   "needs": "CODE",
+   "code": [
+    "(\"aria-current\",\"true\")),n.has(o)&&i.classList.add(\"bad\"),b(s,\"click\",()=>X(o)),b(s,\"keydown\",f=>{f.altKey&&(f.key===\"ArrowUp\"||f.key===\"ArrowDown\")&&(f.preventDefault(),Wt(o,f.key===\"ArrowUp\"?-1:1,!0))});let a=i.querySelector(\".tl-up\"),l=i.querySelector(",
+    "length}]})),c(\"f-hl-new\").value=\"\",Cn()};b(c(\"f-hl-add\"),\"click\",o),b(c(\"f-hl-new\"),\"keydown\",i=>{i.key===\"Enter\"&&(i.preventDefault(),o())}),b(c(\"f-pin-add\"),\"click\",()=>{if((H().pins||[]).length>=A.pins)return R(`Up to ${A.pins} pins a scene.`);let i=se"
+   ]
+  },
+  {
+   "id": "ux-14",
+   "rule": "Tier-based UI indicators: Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+   "needs": "CODE",
+   "code": [
+    "free and you can export 720p MP4 videos with a small Made with Kalpa Map Story mark. Pro adds 1080p and 4K, no mark, the night look and a commercial licence.\"}}, {\"@type\":\"Question\",\"name\":\"Are my stories uploaded?\",\"acceptedAnswer\":{\"@type\":\"Answer\",\"tex",
+    "label><input type=\"radio\" name=\"style\" value=\"night\"><span>Night <small class=\"lock\">Pro</small></span></label> </div> <div class=\"two\"> <div><label for=\"g-lang\">Language</label><select id=\"g-lang\"><option value=\"en\">Englis"
+   ]
+  },
+  {
+   "id": "ux-15",
+   "rule": "Onboarding data capture: Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-16",
+   "rule": "Referral and affiliate pages: Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+   "needs": "CODE",
+   "code": [
+    "h=device-width, initial-scale=1\"> <meta name=\"robots\" content=\"noindex\"> <meta name=\"referrer\" content=\"no-referrer\"> <title>Order a map video · Map Story · Kalpa Labs</title> <meta name=\"description\" content=\"Tell us your topic and facts, pay, and get yo",
+    "smooth zoom-and-pan path (IEEE InfoVis 2003; rho = sqrt 2, the value // their users preferred) and great-circle points for routes. Pure functions, no DOM, tested in test/project.test.js. const RAD = Math.PI / 180; const MAX_LAT = 85; export const clampL"
+   ]
+  },
+  {
+   "id": "ux-19",
+   "rule": "Destructive action protection: Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+   "needs": "CODE",
+   "code": [
+    "4 6h16M4 12h16M4 18h10\"/></svg></button> <button type=\"button\" class=\"ib\" id=\"ms-undo\" aria-label=\"Undo\" title=\"Undo (Ctrl+Z)\" disabled><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3\"/></svg></button> <",
+    ">Space</kbd> play or pause (outside text boxes)</li><li><kbd>Ctrl</kbd>+<kbd>Z</kbd> undo, <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>Z</kbd> redo</li><li><kbd>Alt</kbd>+<kbd>↑</kbd>/<kbd>↓</kbd> on a scene moves it</li><li><kbd>[</kbd> and <kbd>]</kbd> previo"
+   ]
+  },
+  {
+   "id": "ux-20",
+   "rule": "Graceful error recovery: Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+   "needs": "CODE",
+   "code": [
+    "or-text\">The map could not load.</p><button type=\"button\" class=\"btn primary\" id=\"ms-retry\">Try again</button></div> </div> <div class=\"transport\" role=\"group\" aria-label=\"Playback\"> <button type=\"button\" class=\"ib play\" id=\"ms-play\" a",
+    "=\"alert\"></p> <div class=\"row\"><button type=\"button\" class=\"btn primary\" id=\"x-retry\">Try again</button><button type=\"button\" class=\"btn\" id=\"x-lower\" hidden>Try 720p</button></div> <p class=\"small muted\">Still stuck? Write to <a href=\"mailto:"
+   ]
+  },
+  {
+   "id": "polish-1",
+   "rule": "Fewer alignment lines: every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-4",
+   "rule": "All shades the same hue: a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+   "needs": "PICTURE",
+   "code": [
+    "okens (tokens.css, copied from 00-hq/design), site fonts (OFL), world b8 colour = --accent. 390 px first; light + dark from the tokens. No new palette or font. */ @font-face{font-family:\"Rozha One\";src:url(/fonts/rozha-one-latin-400-normal.woff) format",
+    "400-normal.woff) format(\"woff\");font-weight:400;font-display:swap} :root{--world:var(--accent);--ease:cubic-bezier(.2,.8,.2,1)} *{box-sizing:border-box} html{-webkit-text-size-adjust:100%} body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--"
+   ]
+  },
+  {
+   "id": "polish-6",
+   "rule": "Eased gradients: gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+   "needs": "CODE",
+   "code": [
+    "olute;inset:0;display:grid;align-content:end;gap:10px;padding:16px;background:linear-gradient(100deg,#efe6d0 30%,#f6efde 50%,#efe6d0 70%) 0 0/300% 100%;animation:ms-shimmer 1.4s linear infinite} .stage-skel span{height:14px;border-radius:8px;background:rg",
+    "ng:8px 16px;flex:1} .skel-row{height:84px;border-radius:var(--r-m);background:linear-gradient(100deg,var(--soft) 30%,var(--panel) 50%,var(--soft) 70%) 0 0/300% 100%;animation:ms-shimmer 1.4s linear infinite} .empty{padding:16px;border:1.5px dashed var(--r"
+   ]
+  },
+  {
+   "id": "polish-8",
+   "rule": "Fade overlaps as a group: when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+   "needs": "CODE",
+   "code": [
+    "960px;margin:0 auto;padding:16px 20px 48px} .vine{height:10px;background:var(--vine);opacity:.7;margin:8px 0 20px} h1{font:400 clamp(34px,8vw,54px)/1.08 var(--f-display);margin:8px 0 12px;letter-spacing:.2px} h2{font:400 clamp(26px,5.6vw,34px)/1.15 var(--",
+    "round:var(--world);color:var(--accent-fg)} .btn[disabled],.btn[aria-disabled=\"true\"]{opacity:.55;cursor:not-allowed} .btn:active{transform:scale(.98)} .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center} .demos{display:grid;grid-template-columns:"
+   ]
+  },
+  {
+   "id": "polish-9",
+   "rule": "Highlights stick out: one accent per screen, on the action that matters most; everything else stays quiet",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-10",
+   "rule": "Use the design system: tokens, fonts and components from `00-hq/design/` only (rule 6)",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-14",
+   "rule": "Urgency in words: a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-16",
+   "rule": "Tint shadows on colour: a shadow on a coloured background is a darker shade of that colour, not grey or black",
+   "needs": "CODE",
+   "code": [
+    "ound:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);padding:20px;box-shadow:var(--shadow)} .price{font:600 var(--t-3xl,30px)/1.1 var(--f-display);letter-spacing:-.02em;margin:6px 0 2px} .price small{display:block;margin-top:4px;font:40",
+    "er-radius:var(--r-m);overflow:hidden;background:#efe6d0;border:1px solid var(--rule);box-shadow:var(--shadow);aspect-ratio:9/16;width:min(100%,calc(58vh * 9 / 16))} .stage[data-aspect=\"1:1\"]{aspect-ratio:1/1;width:min(100%,58vh)} .stage[data-aspect=\"4:5\"]"
+   ]
+  },
+  {
+   "id": "motion-3",
+   "rule": "Text state swap: Use `.kl-m-swap` + `KlMotion.swap()` for Copy → Copied, Pay → Paid, Save → Saved. Skip it on: the label is the only status (also announce it).",
+   "needs": "CODE",
+   "code": [
+    "m:72px} /* Kalpa Map Story pages (b8, 19 Dec 2026). Kalpavruksha tokens (tokens.css, copied from 00-hq/design), site fonts (OFL), world b8 colour = --accent. 390 px first; light + dark from the tokens. No new palette or font. */ @font-face{font-family:",
+    "N.parse(JSON.stringify(H())),id:Ee()};d.sel+=1,G(s=>Lt(s,d.sel,i)),X(d.sel),R(\"Scene copied.\")}),b(c(\"f-del\"),\"click\",()=>{let i=d.sel;G(s=>Pr(s,i)),X(Math.min(i,$().scenes.length-1)),R(`Scene ${i+1} deleted.`,{action:\"Undo\",onAction:ge})})}function Cn(){"
+   ]
+  },
+  {
+   "id": "motion-7",
+   "rule": "Success check: Use `svg.kl-m-check` + `KlMotion.check()` for form sent, order saved, link copied. Skip it on: errors (use 10).",
+   "needs": "CODE",
+   "code": [
+    "e,scenes:r}}var ro=\"kalpa-mapstory\",Ut=\"projects\",io=1,dt=e=>new Promise((t,n)=>{e.onsuccess=()=>t(e.result),e.onerror=()=>n(e.error)});async function Nr(e=globalThis.indexedDB){if(!e)return yn();let t;try{let r=e.open(ro,io);r.onupgradeneeded=()=>{r.resu",
+    "y\", OS = \"projects\", VERSION = 1; const req = (r) => new Promise((ok, bad) => { r.onsuccess = () => ok(r.result); r.onerror = () => bad(r.error); }); export async function openStore(idb = globalThis.indexedDB) { if (!idb) return memoryStore(); let d"
+   ]
+  },
+  {
+   "id": "motion-12",
+   "rule": "Skeleton loader and reveal: Use `.kl-m-skel` + `KlMotion.reveal(box)` for any list or card that loads (UX-PATTERNS #2). Skip it on: content already in the HTML.",
+   "needs": "CODE",
+   "code": [
+    "\" role=\"img\" aria-label=\"Video preview, loading\"></canvas> <div class=\"stage-skel\" id=\"ms-skel\" aria-hidden=\"true\"><span></span><span></span><span></span></div> <div class=\"stage-error\" id=\"ms-error\" role=\"alert\" hidden><p id=\"ms-error-tex",
+    "is device.</p> <ul class=\"stories\" id=\"d-list-items\" aria-busy=\"true\"><li class=\"skel-row\"></li><li class=\"skel-row\"></li></ul> <p class=\"empty\" id=\"d-list-empty\" hidden>No stories yet. Start one and it saves itself as you work.</p> <div class"
+   ]
+  },
+  {
+   "id": "motion-13",
+   "rule": "Text reveal: Use `data-kl-reveal` on one heading for the hero line, once per page. Skip it on: body text, more than one per view.",
+   "needs": "CODE",
+   "code": [
+    ", story().scenes.length - 1)); if (seek) seekScene(app.sel); renderTimeline(); revealScene(); fillEditor(); draw(); if (focus) { const b = $(\"ms-timeline\").children[app.sel]; if (b) b.querySelector(\".tl-pick\").focus(); } } // ---------- timel",
+    "the list only (never scrolls the page while someone types below it). export function revealScene() { const ol = $(\"ms-timeline\"), cur = ol.children[app.sel]; if (!cur) return; const top = cur.offsetTop - ol.offsetTop, bottom = top + cur.offsetHeight"
+   ]
+  },
+  {
+   "id": "motion-15",
+   "rule": "Organic shimmer: Use `.kl-m-skel.kl-m-organic` for image and photo placeholders (Photo Studio, Map Story). Skip it on: text rows (use 12).",
+   "needs": "CODE",
+   "code": [
+    "\" role=\"img\" aria-label=\"Video preview, loading\"></canvas> <div class=\"stage-skel\" id=\"ms-skel\" aria-hidden=\"true\"><span></span><span></span><span></span></div> <div class=\"stage-error\" id=\"ms-error\" role=\"alert\" hidden><p id=\"ms-error-tex",
+    "is device.</p> <ul class=\"stories\" id=\"d-list-items\" aria-busy=\"true\"><li class=\"skel-row\"></li><li class=\"skel-row\"></li></ul> <p class=\"empty\" id=\"d-list-empty\" hidden>No stories yet. Start one and it saves itself as you work.</p> <div class"
+   ]
+  },
+  {
+   "id": "motion-16",
+   "rule": "Dropdown menu morph: Use `details.kl-m-menu` for sort/filter menus, language picker. Skip it on: navigation menus with many items.",
+   "needs": "CODE",
+   "code": [
+    "<p class=\"fwarn\" id=\"f-sub-warn\" aria-live=\"polite\"></p> </div> <details class=\"sect\" id=\"s-hl\" open> <summary>Light up places <span class=\"badge\" id=\"b-hl\"></span></summary> <ul class=\"items\" id=\"ms-hl\"></ul>",
+    "p class=\"ferr\" id=\"f-hl-err\" aria-live=\"polite\"></p> </details> <details class=\"sect\" id=\"s-pins\"> <summary>Pins <span class=\"badge\" id=\"b-pins\"></span></summary> <ul class=\"items\" id=\"ms-pins\"></ul>"
+   ]
+  },
+  {
+   "id": "motion-17",
+   "rule": "Toast open/close: Use `KlMotion.toast('Saved')` for short confirmations that need no action. Skip it on: errors that need a fix (show them next to the field).",
+   "needs": "CODE",
+   "code": [
+    "imary\" id=\"d-text-go\">Replace scenes</button></div> </form> </dialog> <div class=\"toasts\" id=\"ms-toasts\" aria-live=\"polite\"></div> <footer><a href=\"/\">Kalpa Labs</a><a href=\"/terms\">Terms</a><a href=\"/refunds\">Refunds</a><a href=\"/privacy#map-story\">Pr",
+    "accent);transform-origin:0 50%;transform:scaleX(0);transition:transform .2s linear} .toasts{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:min(92vw,460px);pointer-ev"
+   ]
+  },
+  {
+   "id": "micro-1",
+   "rule": "Accordion: Use `details.kl-i-acc` (same `name` = one open at a time) for FAQs on kit, add-on and app sales pages.",
+   "needs": "CODE",
+   "code": [
+    "<p class=\"fwarn\" id=\"f-sub-warn\" aria-live=\"polite\"></p> </div> <details class=\"sect\" id=\"s-hl\" open> <summary>Light up places <span class=\"badge\" id=\"b-hl\"></span></summary> <ul class=\"items\" id=\"ms-hl\"></ul>",
+    "p class=\"ferr\" id=\"f-hl-err\" aria-live=\"polite\"></p> </details> <details class=\"sect\" id=\"s-pins\"> <summary>Pins <span class=\"badge\" id=\"b-pins\"></span></summary> <ul class=\"items\" id=\"ms-pins\"></ul>"
+   ]
+  },
+  {
+   "id": "micro-8",
+   "rule": "Toast stack: Use `KlMicro.undo()` stacks up to 3; plain toasts are motion kit row 17 for confirmations.",
+   "needs": "CODE",
+   "code": [
+    "imary\" id=\"d-text-go\">Replace scenes</button></div> </form> </dialog> <div class=\"toasts\" id=\"ms-toasts\" aria-live=\"polite\"></div> <footer><a href=\"/\">Kalpa Labs</a><a href=\"/terms\">Terms</a><a href=\"/refunds\">Refunds</a><a href=\"/privacy#map-story\">Pr",
+    "accent);transform-origin:0 50%;transform:scaleX(0);transition:transform .2s linear} .toasts{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:grid;gap:8px;z-index:50;width:min(92vw,460px);pointer-ev"
+   ]
+  },
+  {
+   "id": "micro-17",
+   "rule": "Battery charge: Use progress bars in the kit tracker and CEO Room; a native `<progress>` is enough for syllabus progress.",
+   "needs": "CODE",
+   "code": [
+    "urn `${base}-${plan.quality}.${plan.ext}`; } // Time left from frames done, for the progress line. Null until there is enough to go on. export function eta(done, total, elapsedMs) { if (done < 3 || elapsedMs < 400) return null; return Math.max(0, Mat",
+    "})); fillEditor(); } // Export: quality choice, encoder plan, the export run with progress and cancel, and the finished file. import { encodeRecorder, encodeWebCodecs, sizeLabel } from \"../export/encode.js\"; import { describePlan, eta, fileName, pickE"
+   ]
+  },
+  {
+   "id": "form-3",
+   "rule": "No thank-you: after sending, say their name if we have it, that we have it, and what happens next. Give a time only if we keep it",
+   "needs": "CODE",
+   "code": [
+    "set.pro=\"\":delete e.dataset.pro,x(c(\"d-pro-state\"),d.pro.pro?`You have ${At(d.pro)}. Thank you.`:At(d.pro)===\"Free\"?\"You're on the free plan.\":`You're on the free plan: ${At(d.pro).replace(/^Free · /,\"\")}.`),_(c(\"d-pro-skill\"),d.pro.pro&&d.pro.item===\"map",
+    ".dataset.pro; text($(\"d-pro-state\"), app.pro.pro ? `You have ${tierText(app.pro)}. Thank you.` : tierText(app.pro) === \"Free\" ? \"You're on the free plan.\" : `You're on the free plan: ${tierText(app.pro).replace(/^Free · /, \"\")}.`); show($(\"d-pro-skill"
+   ]
+  },
+  {
+   "id": "form-10",
+   "rule": "No reason to fill it in: one line above the form says what they get and who answers",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "form-12",
+   "rule": "No text back: a message to the customer only on the channel they agreed to. No automatic SMS in India: TRAI needs a registered sender and template, so we use WhatsApp or email",
+   "needs": "CODE",
+   "code": [
+    "e Map Story and Chart Story</a></p> </section> <p class=\"small muted\">Help: <a href=\"mailto:hustlerlobo29@gmail.com\">hustlerlobo29@gmail.com</a>. Never send us card numbers or passwords.</p> </main> <footer><a href=\"/map-story/\">Map Story</a><a href=\"/ter",
+    "> <details><summary>How do refunds work?</summary><p class=\"muted\">Write to <a href=\"mailto:hustlerlobo29@gmail.com\">hustlerlobo29@gmail.com</a> with your payment ID. We reply within 48 hours, and an approved refund goes back to the way you paid; banks us"
+   ]
+  },
+  {
+   "id": "form-13",
+   "rule": "Hidden below the fold: the first screen has a button that jumps to the form; the form itself can sit lower",
+   "needs": "PICTURE",
+   "code": [
+    "esheet\" href=\"/kui/kalpa-ui.css\"></head> <body data-page=\"download\"> <a class=\"skip\" href=\"#main\">Skip to content</a> <header class=\"top\"><div class=\"top-in\"><a class=\"brand\" href=\"/map-story/\">Map Story</a></div></header> <main id=\"main\"> <h1>Your Claude",
+    "ylesheet\" href=\"/kui/kalpa-ui.css\"></head> <body data-page=\"studio\"> <a class=\"skip\" href=\"#ms-editor\">Skip to the scene editor</a> <header class=\"top\"><div class=\"top-in studio-top\"> <a class=\"brand\" href=\"/\"><svg viewBox=\"0 0 32 32\" aria-hidden=\"true\""
+   ]
+  }
+ ]
+}

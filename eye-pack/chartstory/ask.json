@@ -1,0 +1,299 @@
+{
+ "id": "chartstory",
+ "name": "Chart Story",
+ "kind": "app",
+ "pictures": [
+  "chart-story-first.jpg",
+  "chart-story-full.jpg",
+  "home-first.jpg",
+  "home-full.jpg"
+ ],
+ "ask": [
+  {
+   "id": "ux-1",
+   "rule": "Optimistic UI updates: A tap shows the result at once (message bubble, ticked job); if the save fails, roll back and say so.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-2",
+   "rule": "Skeleton loaders: Grey shapes where content will appear, never a blank page or a lone spinner; respect reduced motion.",
+   "needs": "CODE",
+   "code": [
+    "-fg)} .btn.ghost{background:transparent;border-color:transparent} .btn:disabled,.btn[aria-busy=true]{opacity:.55;cursor:not-allowed;transform:none} .btn[aria-busy=true]::after{content:\"\";width:14px;height:14px;border-radius:50%;border:2px solid currentCol",
+    ")} #preview{display:block;max-width:100%;border-radius:var(--r-s)} html:not(.ready) .skel-box{background:linear-gradient(90deg,var(--soft) 25%,color-mix(in srgb,var(--rule) 60%,var(--soft)) 50%,var(--soft) 75%) 0 0/200% 100%;animation:shimmer 1.2s linear"
+   ]
+  },
+  {
+   "id": "ux-3",
+   "rule": "Command palette: Ctrl/⌘+K to jump to any page or action. Not for phone-first screens: mark ➖ there.",
+   "needs": "CODE",
+   "code": [
+    "<legend>Colours</legend> <label class=\"pill\"><input type=\"radio\" name=\"palette\" value=\"kalpa\"> Kalpa palette</label> <label class=\"pill\"><input type=\"radio\" name=\"palette\" value=\"brand\"> My brand colour</label> <label class=\"",
+    "ch((p) => { p.style.top = Number(e.target.value); }, { coalesce: true })); radios('palette').forEach((r) => r.addEventListener('change', () => patch((p) => { p.style.brand = r.value === 'brand' ? $('#brand').value : ''; }))); $('#brand').addEventListe"
+   ]
+  },
+  {
+   "id": "ux-5",
+   "rule": "Loading and empty states: Every list has a loading view and a helpful empty view with the one next action (\"No jobs yet. Add your first job\").",
+   "needs": "PICTURE",
+   "code": [
+    "or:var(--ok)} .field-err{font-size:var(--t-sm);margin:4px 0;min-height:0} .field-err:empty{display:none} .note{background:color-mix(in srgb,var(--gold) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--gold) 35%,var(--rule));border-radius:var(--r",
+    "e:var(--t-sm)} .cell.head{font-weight:600} .grid .act{width:48px;text-align:center} .empty{text-align:center;padding:24px 12px;color:var(--muted)} /* scenes */ .scenes{list-style:none;margin:12px 0;padding:0;display:grid;gap:10px} .scene{border:1px solid"
+   ]
+  },
+  {
+   "id": "ux-6",
+   "rule": "Autosave: Long forms and drafts save as you type (local first), with \"Saved\" shown; nothing lost if the phone sleeps.",
+   "needs": "CODE",
+   "code": [
+    "ySelector('span').textContent = v === 'dark' ? 'Light page' : 'Dark page'; try { localStorage.setItem('cs-theme', v); } catch { /* ignore */ } }; let v = 'light'; try { v = localStorage.getItem('cs-theme') === 'dark' ? 'dark' : 'light'; } catch",
+    "oad ---------- export async function refreshUnlock() { const r = await checkUnlock(localStorage); app.unlock = r; app.pro = !!r.paid; document.documentElement.classList.toggle('is-pro', app.pro); emit(); preview.reset(); return r; } async funct"
+   ]
+  },
+  {
+   "id": "ux-7",
+   "rule": "Debouncing: Search and live validation wait ~300 ms after typing stops; no request per keystroke.",
+   "needs": "CODE",
+   "code": [
+    "anitize, sanitizeModel, timeline } from './project.js'; import { History, autosaver, debounce } from './store.js'; import { drawFrame } from './draw.js'; import { checkUnlock } from './unlock.js'; import { $, $$, toast, confirmBox, clock, reduced } from '",
+    "N.stringify(P); if (hist.push(json)) save(json); syncUndo(); } const pushLater = debounce(pushNow, 600); const save = debounce(async (json) => { const s = status(); if (s) { s.textContent = 'Saving…'; s.dataset.state = 'saving'; } const r = awai"
+   ]
+  },
+  {
+   "id": "ux-8",
+   "rule": "Throttling: Send / submit / refresh buttons can't fire twice; scroll and resize handlers are throttled.",
+   "needs": "CODE",
+   "code": [
+    ".btn.ghost{background:transparent;border-color:transparent} .btn:disabled,.btn[aria-busy=true]{opacity:.55;cursor:not-allowed;transform:none} .btn[aria-busy=true]::after{content:\"\";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;bo",
+    "es. Made on your own device.</p> </div> </section> <div id=\"app\" class=\"app\" aria-busy=\"true\"> <div class=\"stage\"> <div class=\"toolbar\" role=\"toolbar\" aria-label=\"Edit\"> <button type=\"button\" class=\"btn sm\" id=\"undo\" disabled aria-keyshortc"
+   ]
+  },
+  {
+   "id": "ux-9",
+   "rule": "Smart form validation: Check on blur, plain-language messages next to the field, in the user's language; Indian phone, PIN and GST formats.",
+   "needs": "CODE",
+   "code": [
+    "r(--accent);margin:0} input[type=color]{width:52px;padding:4px;cursor:pointer} input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 20%,transparent)} .f{display:block;font-weight:500;margin:16px 0 6px} .f inpu",
+    "der or the Space key.\"></canvas></div> <p class=\"frame-error\" id=\"frame-error\" role=\"alert\" hidden></p> <figcaption class=\"player\"> <button type=\"button\" class=\"btn sm primary\" id=\"play\" aria-pressed=\"false\"><span>Play</span></button>"
+   ]
+  },
+  {
+   "id": "ux-10",
+   "rule": "Bulk actions: Select many → one action (mark done, export, delete) with a count (\"3 selected\").",
+   "needs": "CODE",
+   "code": [
+    ".n{font-family:var(--f-mono);font-size:.75rem;font-weight:500} .tabs [role=tab][aria-selected=true]{color:var(--accent);background:color-mix(in srgb,var(--accent) 10%,transparent)} @media (min-width:760px){.tabs{grid-template-columns:repeat(4,auto);justif",
+    "eps\"> <button type=\"button\" role=\"tab\" id=\"t-data\" aria-controls=\"p-data\" aria-selected=\"true\"><span class=\"n\">1</span> Data</button> <button type=\"button\" role=\"tab\" id=\"t-design\" aria-controls=\"p-design\" aria-selected=\"false\" tabindex=\"-1\"><"
+   ]
+  },
+  {
+   "id": "ux-11",
+   "rule": "Reusable data table: One table component per product: sort, paginate, sticky header, stacks into cards on a phone.",
+   "needs": "CODE",
+   "code": [
+    "<p class=\"field-err\" id=\"grid-err\" role=\"alert\"></p> <div class=\"grid-wrap\"><table id=\"grid\" class=\"grid\"><caption class=\"sr\">Your data: names down the side, periods across the top</caption></table></div> <div class=\"empty\" id=\"grid-empty\"",
+    "this device as you go.</li> </ol> <h2>Free and Pro</h2> <div class=\"grid-wrap\"><table class=\"compare\"> <caption class=\"sr\">What the free version and Pro include</caption> <thead><tr><th scope=\"col\">Feature</th><th scope=\"col\">Free</th><th sc"
+   ]
+  },
+  {
+   "id": "ux-12",
+   "rule": "Advanced filtering: Filters by the fields people actually use (date, status, customer), shown as removable chips; remembered per user.",
+   "needs": "CODE",
+   "code": [
+    "< n ? period : n - 1; const order = m.values.map((r, i) => [i, r[j] ?? -Infinity]).filter((x) => Number.isFinite(x[1])) .sort((a, b) => b[1] - a[1]).slice(0, Math.min(p.style.top, 6)).map((x) => x[0]); const cols = L.kind === 'wide' ? 3 : 2, rows",
+    "t stop reading go in notes. export function fromRows(rowsIn) { const rows = rowsIn.filter((r) => Array.isArray(r) && r.some((c) => String(c ?? '').trim() !== '')).slice(0, LIMITS.rows + 1) .map((r) => r.slice(0, LIMITS.cols).map((c) => String(c ?? '"
+   ]
+  },
+  {
+   "id": "ux-13",
+   "rule": "Keyboard shortcuts: Common actions have shortcuts, listed on \"?\"; never the only way to do something.",
+   "needs": "CODE",
+   "code": [
+    "((t, i) => { t.addEventListener('click', () => show(t)); t.addEventListener('keydown', (e) => { const k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]; if (k) { e.preventDefault(); show(all[(i + k + all.length) %",
+    "new video.', { action: 'Undo', onAction: undo }); }); document.addEventListener('keydown', (e) => { const mod = e.ctrlKey || e.metaKey; const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '') || (e.target && e.tar"
+   ]
+  },
+  {
+   "id": "ux-14",
+   "rule": "Tier-based UI indicators: Free / paid features are labelled; a locked feature says what unlocks it, no dark patterns. Only once we charge.",
+   "needs": "CODE",
+   "code": [
+    "left:8px} /* [hidden] always wins over a component's own display (the grid pager and Pro pay row set display:flex) */ [hidden]{display:none!important} .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowr",
+    "=\"btn sm ghost\" href=\"#how\">How it works</a> <a class=\"btn sm ghost\" href=\"#pro\">Pro</a> <button type=\"button\" class=\"btn sm ghost\" id=\"theme\" aria-pressed=\"false\"><span>Dark page</span></button> </nav> </div></header> <main id=\"main\"> <section"
+   ]
+  },
+  {
+   "id": "ux-15",
+   "rule": "Onboarding data capture: Ask only what the first value needs (2–3 fields), the rest later; show progress; DPDP consent in plain words.",
+   "needs": "CODE",
+   "code": [
+    "add('ready'); $('#app').setAttribute('aria-busy', 'false'); if (restored) toast('Welcome back. Your last video is restored from this device.', { ms: 4000 }); if (!reduced() && !restored) preview.toggle(); refreshUnlock().then((r) => { if (r.wh"
+   ]
+  },
+  {
+   "id": "ux-16",
+   "rule": "Referral and affiliate pages: Share link + what both sides get; affiliate links marked #ad (ASCI). Only once a product is live.",
+   "needs": "CODE",
+   "code": []
+  },
+  {
+   "id": "ux-19",
+   "rule": "Destructive action protection: Delete / cancel / send-to-all asks to confirm with the item named, or offers Undo for 10 s; never a browser `confirm()`.",
+   "needs": "CODE",
+   "code": [
+    "ar\" role=\"toolbar\" aria-label=\"Edit\"> <button type=\"button\" class=\"btn sm\" id=\"undo\" disabled aria-keyshortcuts=\"Control+Z Meta+Z\"><span aria-hidden=\"true\">↶</span> Undo</button> <button type=\"button\" class=\"btn sm\" id=\"redo\" disabled aria-key",
+    "tion> </main> <div class=\"toasts\" id=\"toasts\" aria-live=\"polite\"></div> <dialog id=\"confirm\" aria-labelledby=\"confirm-title\" aria-describedby=\"confirm-body\"> <h2 id=\"confirm-title\">Are you sure?</h2> <p id=\"confirm-body\"></p> <div class=\"row end\"><"
+   ]
+  },
+  {
+   "id": "ux-20",
+   "rule": "Graceful error recovery: Errors say what happened, that their work is safe, and a Retry button (\"Couldn't save. Your work is safe. Retry\"); offline is detected; nothing crashes to a blank page.",
+   "needs": "CODE",
+   "code": [
+    "rt\" hidden><p id=\"load-error-text\"></p><button type=\"button\" class=\"btn sm\" id=\"load-retry\" hidden>Try again</button></div> <h3 class=\"sub\">Checks</h3> <div id=\"issues\" class=\"issues\" aria-live=\"polite\"></div> <div class=\"grid-head\">",
+    "return { ok: false, message: 'Could not reach Kalpa. Check your internet and tap Try again. Your work is saved.' }; } let j = {}; try { j = await r.json(); } catch { j = {}; } if (r.status === 429) return { ok: false, message: 'Too many reques"
+   ]
+  },
+  {
+   "id": "polish-1",
+   "rule": "Fewer alignment lines: every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-4",
+   "rule": "All shades the same hue: a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues",
+   "needs": "PICTURE",
+   "code": [
+    "row.wrap{flex-wrap:wrap}.row.end{justify-content:flex-end} .grow{flex:1} a{color:var(--accent)} :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px} /* header */ header.top{position:sticky;top:0;z-index:20;background:var(--b",
+    "op{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--rule)} .top-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:8px 16px} .brand{display:inline-flex;align-items:center;gap:8px;color:var"
+   ]
+  },
+  {
+   "id": "polish-6",
+   "rule": "Eased gradients: gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle",
+   "needs": "CODE",
+   "code": [
+    "ax-width:100%;border-radius:var(--r-s)} html:not(.ready) .skel-box{background:linear-gradient(90deg,var(--soft) 25%,color-mix(in srgb,var(--rule) 60%,var(--soft)) 50%,var(--soft) 75%) 0 0/200% 100%;animation:shimmer 1.2s linear infinite} @keyframes shimme",
+    ";background:var(--soft) no-repeat center/24px 24px} .ic.race{background-image:linear-gradient(var(--accent),var(--accent)),linear-gradient(var(--gold),var(--gold)),linear-gradient(var(--l2,#2F6F78),var(--l2,#2F6F78));background-size:24px 5px,17px 5px,11px"
+   ]
+  },
+  {
+   "id": "polish-8",
+   "rule": "Fade overlaps as a group: when stacked things fade in or out, fade their shared parent, not each child, so the overlap never flashes darker",
+   "needs": "CODE",
+   "code": [
+    "ry control is at least 44 px tall (WCAG 2.5.5 / Apple HIG). Motion: transform and opacity only, 120-300 ms, and none under prefers-reduced-motion. */ *{box-sizing:border-box} html{-webkit-text-size-adjust:100%} body{margin:0;background:var(--bg);color:",
+    "{background:transparent;border-color:transparent} .btn:disabled,.btn[aria-busy=true]{opacity:.55;cursor:not-allowed;transform:none} .btn[aria-busy=true]::after{content:\"\";width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-right-"
+   ]
+  },
+  {
+   "id": "polish-9",
+   "rule": "Highlights stick out: one accent per screen, on the action that matters most; everything else stays quiet",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-10",
+   "rule": "Use the design system: tokens, fonts and components from `00-hq/design/` only (rule 6)",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-14",
+   "rule": "Urgency in words: a warning, deadline or error says it in words (\"Pay by Friday 5 PM\", \"Payment not received\"), never by red colour or an icon alone",
+   "needs": "PICTURE",
+   "code": []
+  },
+  {
+   "id": "polish-16",
+   "rule": "Tint shadows on colour: a shadow on a coloured background is a darker shade of that colour, not grey or black",
+   "needs": "CODE",
+   "code": [
+    "th:52px;padding:4px;cursor:pointer} input[aria-invalid=true]{border-color:var(--bad);box-shadow:0 0 0 3px color-mix(in srgb,var(--bad) 20%,transparent)} .f{display:block;font-weight:500;margin:16px 0 6px} .f input,.f select,.f textarea{margin-top:6px;font",
+    "rgin:0;background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);box-shadow:var(--shadow);padding:12px} .canvas-box{display:flex;justify-content:center;align-items:center;min-height:200px;border-radius:var(--r-m);overflow:hidden;backgr"
+   ]
+  },
+  {
+   "id": "motion-3",
+   "rule": "Text state swap: Use `.kl-m-swap` + `KlMotion.swap()` for Copy → Copied, Pay → Paid, Save → Saved. Skip it on: the label is the only status (also announce it).",
+   "needs": "CODE",
+   "code": [
+    "e as Kalpa Photo Studio's unlock.mjs (02-jobcard/apps/photo-studio, // 12 Dec 2026), copied because each app is served from its own folder: the pay page (/apps/pay/chartstory-pro-in/ or -intl/) // saves a server-signed unlock in this browser (\"kalpa-unloc"
+   ]
+  },
+  {
+   "id": "motion-7",
+   "rule": "Success check: Use `svg.kl-m-check` + `KlMotion.check()` for form sent, order saved, link copied. Skip it on: errors (use 10).",
+   "needs": "CODE",
+   "code": [
+    "pen(DB, 1); r.onupgradeneeded = () => r.result.createObjectStore(STORE); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); } function tx(db, mode, fn) { return new Promise((res, rej) => { const t = db.transaction(",
+    "ast(`Your video is ready: ${last.name}`, { kind: 'ok' }); if (window.KlMotion && KlMotion.check) KlMotion.check($('#result')); } catch (e) { if (e && e.name === 'AbortError') toast('Stopped. Nothing was saved; your project is unchanged.'); e"
+   ]
+  },
+  {
+   "id": "motion-12",
+   "rule": "Skeleton loader and reveal: Use `.kl-m-skel` + `KlMotion.reveal(box)` for any list or card that loads (UX-PATTERNS #2). Skip it on: content already in the HTML.",
+   "needs": "CODE",
+   "code": [
+    ")} #preview{display:block;max-width:100%;border-radius:var(--r-s)} html:not(.ready) .skel-box{background:linear-gradient(90deg,var(--soft) 25%,color-mix(in srgb,var(--rule) 60%,var(--soft)) 50%,var(--soft) 75%) 0 0/200% 100%;animation:shimmer 1.2s linear",
+    "id var(--accent);border-right-color:transparent;animation:spin .8s linear infinite} .skel-rows{display:grid;gap:6px} .skel-rows i{display:block;height:20px;border-radius:6px;background:linear-gradient(90deg,var(--soft) 25%,var(--rule) 50%,var(--soft) 75%)"
+   ]
+  },
+  {
+   "id": "motion-15",
+   "rule": "Organic shimmer: Use `.kl-m-skel.kl-m-organic` for image and photo placeholders (Photo Studio, Map Story). Skip it on: text rows (use 12).",
+   "needs": "CODE",
+   "code": [
+    ")} #preview{display:block;max-width:100%;border-radius:var(--r-s)} html:not(.ready) .skel-box{background:linear-gradient(90deg,var(--soft) 25%,color-mix(in srgb,var(--rule) 60%,var(--soft)) 50%,var(--soft) 75%) 0 0/200% 100%;animation:shimmer 1.2s linear",
+    "id var(--accent);border-right-color:transparent;animation:spin .8s linear infinite} .skel-rows{display:grid;gap:6px} .skel-rows i{display:block;height:20px;border-radius:6px;background:linear-gradient(90deg,var(--soft) 25%,var(--rule) 50%,var(--soft) 75%)"
+   ]
+  },
+  {
+   "id": "motion-16",
+   "rule": "Dropdown menu morph: Use `details.kl-m-menu` for sort/filter menus, language picker. Skip it on: navigation menus with many items.",
+   "needs": "CODE",
+   "code": [
+    "<div class=\"chips\" id=\"presets\" aria-label=\"Ready-made live data\"></div> <details class=\"more\"> <summary>Any World Bank indicator</summary> <form id=\"wb-form\" class=\"form-grid\" novalidate> <label class=\"f\">Indic",
+    "utton class=\"btn primary\">Load</button> </form> </details> <details class=\"more\"> <summary>Any Our World in Data chart</summary> <form id=\"owid-form\" class=\"form-grid\" novalidate> <label class=\"f\">"
+   ]
+  },
+  {
+   "id": "motion-17",
+   "rule": "Toast open/close: Use `KlMotion.toast('Saved')` for short confirmations that need no action. Skip it on: errors that need a fix (show them next to the field).",
+   "needs": "CODE",
+   "code": [
+    "{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer} /* toasts + dialog */ .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,460px)} .toast{display:flex;align",
+    "adow:var(--shadow);animation:pop .2s ease-out;transition:opacity .2s,transform .2s} .toast span{flex:1;font-size:var(--t-sm)} .toast.error{background:var(--bad);color:#fff} .toast.out{opacity:0;transform:translateY(6px)} .toast .btn{background:transparent"
+   ]
+  },
+  {
+   "id": "micro-1",
+   "rule": "Accordion: Use `details.kl-i-acc` (same `name` = one open at a time) for FAQs on kit, add-on and app sales pages.",
+   "needs": "CODE",
+   "code": [
+    "<div class=\"chips\" id=\"presets\" aria-label=\"Ready-made live data\"></div> <details class=\"more\"> <summary>Any World Bank indicator</summary> <form id=\"wb-form\" class=\"form-grid\" novalidate> <label class=\"f\">Indic",
+    "utton class=\"btn primary\">Load</button> </form> </details> <details class=\"more\"> <summary>Any Our World in Data chart</summary> <form id=\"owid-form\" class=\"form-grid\" novalidate> <label class=\"f\">"
+   ]
+  },
+  {
+   "id": "micro-8",
+   "rule": "Toast stack: Use `KlMicro.undo()` stacks up to 3; plain toasts are motion kit row 17 for confirmations.",
+   "needs": "CODE",
+   "code": [
+    "{min-height:48px;display:flex;align-items:center;font-weight:600;cursor:pointer} /* toasts + dialog */ .toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:grid;gap:8px;width:min(92vw,460px)} .toast{display:flex;align",
+    "adow:var(--shadow);animation:pop .2s ease-out;transition:opacity .2s,transform .2s} .toast span{flex:1;font-size:var(--t-sm)} .toast.error{background:var(--bad);color:#fff} .toast.out{opacity:0;transform:translateY(6px)} .toast .btn{background:transparent"
+   ]
+  },
+  {
+   "id": "micro-17",
+   "rule": "Battery charge: Use progress bars in the kit tracker and CEO Room; a native `<progress>` is enough for syllabus progress.",
+   "needs": "CODE",
+   "code": [
+    "from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}} /* export */ progress{width:100%;height:12px;accent-color:var(--accent)} .progress-box{margin:8px 0;padding:12px;border:1px solid var(--rule);border-radius:var(--r-m)} .result{padding",
+    "\"button\" class=\"btn primary big-btn\" id=\"make\">Make video</button> <div class=\"progress-box\" id=\"progress-box\" hidden> <label class=\"sr\" for=\"progress\">Video progress</label> <progress id=\"progress\" max=\"100\" value=\"0\"></progress>"
+   ]
+  }
+ ]
+}

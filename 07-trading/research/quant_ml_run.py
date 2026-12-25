@@ -106,7 +106,7 @@ def walk_forward(t, X):
     """Out-of-sample P(win) per model, the size multipliers of each policy, and LightGBM importance per fold."""
     y = t.y.values.astype(int); A = t[X].values.astype(float); r = t.r_stress.values; atr = t.atr_d1_pct.values
     mk = models(); p = {k: np.full(len(t), np.nan) for k in mk}; p["lgbm_top45"] = np.full(len(t), np.nan); p["lgbm_decay"] = np.full(len(t), np.nan); mult = {}; imp = []
-    th = {k: np.full((len(t), 5), np.nan) for k in p}                  # q15, q20, q75, b, f_ref per test trade
+    th = {k: np.full((len(t), 7), np.nan) for k in p}                  # q10, q15, q20, q50, q75, b, f_ref per test trade
     vref = np.full(len(t), np.nan); ts_ns = t.t_in.values.astype("datetime64[s]").astype(float)
     for qs, tr, te in P.folds(t.t_in.values, t.t_out.values):
         cut = int(len(tr) * 0.8); fit, cal = tr[:cut], tr[cut:]
@@ -116,22 +116,27 @@ def walk_forward(t, X):
         w_dec = np.exp(-np.log(2.0) * age_y / 4.0)
         for k, f in mk.items():
             md = f(); md.fit(A[fit], y[fit]); pc = md.predict_proba(A[cal])[:, 1]; p[k][te] = md.predict_proba(A[te])[:, 1]
-            fr = np.median(pc - (1 - pc) / b); th[k][te] = [np.quantile(pc, 0.15), np.quantile(pc, 0.20), np.quantile(pc, 0.75), b, fr]
+            fr = np.median(pc - (1 - pc) / b); th[k][te] = [np.quantile(pc, 0.10), np.quantile(pc, 0.15), np.quantile(pc, 0.20), np.quantile(pc, 0.50), np.quantile(pc, 0.75), b, fr]
             if k == "lgbm":
                 g = pd.Series(md.booster_.feature_importance("gain"), index=X); imp.append(g / g.sum())
                 top_idx = np.argsort(md.booster_.feature_importance("gain"))[-min(45, len(X)):]
                 m2 = f(); m2.fit(A[fit][:, top_idx], y[fit]); pc2 = m2.predict_proba(A[cal][:, top_idx])[:, 1]; p["lgbm_top45"][te] = m2.predict_proba(A[te][:, top_idx])[:, 1]
-                th["lgbm_top45"][te] = [np.quantile(pc2, 0.15), np.quantile(pc2, 0.20), np.quantile(pc2, 0.75), b, np.median(pc2 - (1 - pc2) / b)]
+                th["lgbm_top45"][te] = [np.quantile(pc2, 0.10), np.quantile(pc2, 0.15), np.quantile(pc2, 0.20), np.quantile(pc2, 0.50), np.quantile(pc2, 0.75), b, np.median(pc2 - (1 - pc2) / b)]
                 m3 = f(); m3.fit(A[fit], y[fit], sample_weight=w_dec); pc3 = m3.predict_proba(A[cal])[:, 1]; p["lgbm_decay"][te] = m3.predict_proba(A[te])[:, 1]
-                th["lgbm_decay"][te] = [np.quantile(pc3, 0.15), np.quantile(pc3, 0.20), np.quantile(pc3, 0.75), b, np.median(pc3 - (1 - pc3) / b)]
+                th["lgbm_decay"][te] = [np.quantile(pc3, 0.10), np.quantile(pc3, 0.15), np.quantile(pc3, 0.20), np.quantile(pc3, 0.50), np.quantile(pc3, 0.75), b, np.median(pc3 - (1 - pc3) / b)]
         print("FOLD", qs.date(), len(fit), len(te), flush=True)
     er, erq = expected_r(t, X)
     p["ensemble"] = np.nanmean(np.vstack([p[k] for k in mk]), axis=0)
     th["ensemble"] = np.nanmean(np.stack([th[k] for k in mk]), axis=0)
     vm = P.vol_mult(atr, vref)
     for k in p:
-        ok = ~np.isnan(p[k]); q15, q20, q75, b, fr = th[k][:, 0], th[k][:, 1], th[k][:, 2], th[k][:, 3], th[k][:, 4]
+        ok = ~np.isnan(p[k]); q10, q15, q20, q50, q75, b, fr = th[k][:, 0], th[k][:, 1], th[k][:, 2], th[k][:, 3], th[k][:, 4], th[k][:, 5], th[k][:, 6]
         mult[f"{k} filter"] = np.where(ok & (p[k] < q20), 0.0, 1.0)
+        if k in ("xgb", "ensemble"):
+            mult[f"{k} filter10"] = np.where(ok & (p[k] < q10), 0.0, 1.0)
+            mult[f"{k} soft_cap"] = P.tail_size_mult(p[k], q15, q75, lo=0.75, hi=1.15)
+            mult[f"{k} q50"] = np.where(ok & (p[k] < q50), 0.0, 1.0)
+            mult[f"{k} q75"] = np.where(ok & (p[k] < q75), 0.0, 1.0)
         if k in ("lgbm", "lgbm_top45", "lgbm_decay", "xgb", "ensemble"):
             tb = P.tail_size_mult(p[k], q15, q75)
             mult[f"{k} tail_boost"] = tb

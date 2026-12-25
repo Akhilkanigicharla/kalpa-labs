@@ -93,7 +93,8 @@
       body.setAttribute("aria-busy", "true");
       q.call("GET", "/api/codes/" + encodeURIComponent(c.id) + "/stats?days=" + d).then(function (s) {
         body.textContent = "";
-        body.appendChild(el("p", { class: "total", text: s.total === 1 ? t.total1 : q.fmt(t.total, { n: s.total }) }));
+        var tot = body.appendChild(el("p", { class: "total", text: s.total === 1 ? t.total1 : q.fmt(t.total, { n: s.total }) }));
+        if (window.KlMotion && s.total > 1) { var pp = t.total.split("{n}"); window.KlMotion.count(tot, s.total, { prefix: pp[0], suffix: pp[1] || "" }); } // motion kit 2
         if (!q.me.pro) body.appendChild(el("p", { class: "note", text: t.proStats }));
         if (!s.total) { body.appendChild(el("p", { class: "muted", text: t.noScans })); return; }
         body.appendChild(el("h4", { text: t.byDay }));

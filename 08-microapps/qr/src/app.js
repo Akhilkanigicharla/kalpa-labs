@@ -10,7 +10,7 @@
       fSsid: "Wi-Fi name", fSec: "Security", open: "Open (no password)", fPass: "Wi-Fi password", fHidden: "Hidden network",
       fText: "Text", fPhone: "Phone number", fLevel: "Damage protection",
       lvL: "Low (smallest code)", lvM: "Medium (best for most)", lvQ: "High", lvH: "Highest (for print on rough surfaces)",
-      make: "Make QR code", ready: "Your QR code", png: "Download PNG", svg: "Download SVG",
+      clear: "Clear", make: "Make QR code", ready: "Your QR code", png: "Download PNG", svg: "Download SVG",
       forever: "This code works forever. No account, no trial, nothing kept on our servers. Scan it once with your own phone before printing.",
       whyH: "Why Kalpa QR?",
       why1: "Many QR sites make 'dynamic' codes that stop working when a free trial ends, so printed menus and posters break.",
@@ -29,7 +29,7 @@
       fSsid: "Wi-Fi పేరు", fSec: "భద్రత", open: "ఓపెన్ (పాస్‌వర్డ్ లేదు)", fPass: "Wi-Fi పాస్‌వర్డ్", fHidden: "దాచిన నెట్‌వర్క్",
       fText: "టెక్స్ట్", fPhone: "ఫోన్ నంబర్", fLevel: "నష్టం నుంచి రక్షణ",
       lvL: "తక్కువ (చిన్న కోడ్)", lvM: "మధ్యస్థం (చాలా వాటికి సరిపోతుంది)", lvQ: "ఎక్కువ", lvH: "అత్యధికం (గరుకు ఉపరితలంపై ప్రింట్‌కు)",
-      make: "QR కోడ్ తయారు చేయండి", ready: "మీ QR కోడ్", png: "PNG డౌన్‌లోడ్", svg: "SVG డౌన్‌లోడ్",
+      clear: "తుడిచివేయండి", make: "QR కోడ్ తయారు చేయండి", ready: "మీ QR కోడ్", png: "PNG డౌన్‌లోడ్", svg: "SVG డౌన్‌లోడ్",
       forever: "ఈ కోడ్ ఎప్పటికీ పనిచేస్తుంది. అకౌంట్ లేదు, ట్రయల్ లేదు, మా సర్వర్‌లో ఏదీ ఉంచము. ప్రింట్ చేసే ముందు మీ ఫోన్‌తో ఒకసారి స్కాన్ చేసి చూడండి.",
       whyH: "Kalpa QR ఎందుకు?",
       why1: "చాలా QR సైట్‌ల 'డైనమిక్' కోడ్‌లు ఉచిత ట్రయల్ అయిపోగానే పనిచేయడం ఆగిపోతాయి; ప్రింట్ చేసిన మెనూలు, పోస్టర్లు పాడవుతాయి.",
@@ -48,7 +48,7 @@
       fSsid: "Wi-Fi नाम", fSec: "सुरक्षा", open: "खुला (पासवर्ड नहीं)", fPass: "Wi-Fi पासवर्ड", fHidden: "छिपा नेटवर्क",
       fText: "टेक्स्ट", fPhone: "फ़ोन नंबर", fLevel: "नुकसान से सुरक्षा",
       lvL: "कम (सबसे छोटा कोड)", lvM: "मध्यम (ज़्यादातर के लिए सही)", lvQ: "ज़्यादा", lvH: "सबसे ज़्यादा (खुरदरी सतह पर प्रिंट के लिए)",
-      make: "QR कोड बनाएँ", ready: "आपका QR कोड", png: "PNG डाउनलोड", svg: "SVG डाउनलोड",
+      clear: "मिटाएँ", make: "QR कोड बनाएँ", ready: "आपका QR कोड", png: "PNG डाउनलोड", svg: "SVG डाउनलोड",
       forever: "यह कोड हमेशा चलेगा। न अकाउंट, न ट्रायल, हमारे सर्वर पर कुछ नहीं रखा जाता। प्रिंट से पहले अपने फ़ोन से एक बार स्कैन करके देखें।",
       whyH: "Kalpa QR क्यों?",
       why1: "कई QR साइटों के 'डायनामिक' कोड मुफ़्त ट्रायल ख़त्म होते ही बंद हो जाते हैं, और छपे मेन्यू व पोस्टर बेकार हो जाते हैं।",
@@ -90,16 +90,21 @@
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var t = T[lang], res = KalpaPayload.build(kind, fields());
-    if (!res.ok) { err.textContent = t.e[res.error] || t.e.empty; $("#out").classList.add("hidden"); return; }
+    var M = window.KlMotion, box = form.querySelector('fieldset[data-for="' + kind + '"]');
+    form.querySelectorAll("[aria-invalid]").forEach(function (f) { f.removeAttribute("aria-invalid"); });
+    // Motion kit 10: the field to fix shakes, beside the message in words (155-rule standard, 25 Dec 2026).
+    if (!res.ok) { err.textContent = t.e[res.error] || t.e.empty; $("#out").classList.add("hidden"); var bad = box && box.querySelector("input:not([type=checkbox]),textarea"); if (bad) { if (M) M.shake(bad); bad.focus(); } return; }
     try { KalpaRender.matrix(res.text, form.level.value); } catch (e) { err.textContent = t.e.overflow; $("#out").classList.add("hidden"); return; }
     err.textContent = "";
-    var img = $("#qr");
+    // The picture is made on the first code (no empty <img> in the page: Impeccable "broken picture", 25 Dec 2026).
+    var img = $("#qr") || $("#payload").insertAdjacentElement("beforebegin", Object.assign(document.createElement("img"), { className: "qr", id: "qr", alt: "", width: 320, height: 320 }));
     img.alt = t.ready + ": " + (kind === "wifi" ? (fields().ssid || "") : res.text).slice(0, 120);
     // Never show a Wi-Fi password on screen in the summary line.
     $("#payload").textContent = kind === "wifi" ? res.text.replace(/;P:(?:\\.|[^;\\])*;/, ";P:••••••;") : res.text;
     // 24 Dec 2026: the picture, both downloads and the scan check come from the designer (src/design-ui.js)
     KalpaDesign.show(res.text, form.level.value, t.e.overflow);
     var out = $("#out"); out.classList.remove("hidden"); out.classList.add("rise");
+    if (M) { M.check("#readyCheck", false); requestAnimationFrame(function () { M.check("#readyCheck"); }); } // motion kit 7: success tick
     out.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
   });
   $$("[data-kind]").forEach(function (b) { b.addEventListener("click", function () { pick(b.dataset.kind); }); });

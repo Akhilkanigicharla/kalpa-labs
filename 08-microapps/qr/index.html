@@ -24,8 +24,10 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="tap.css">
+<link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="styles.css">
 <script src="tap.js" defer></script>
+<script src="motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +61,7 @@
     </div>
 
     <fieldset class="f" data-for="url">
-      <label><span data-t="fUrl"></span><input name="url" type="url" inputmode="url" autocomplete="url" maxlength="1000" placeholder="example.com"></label>
+      <label><span data-t="fUrl"></span><span class="clearable"><input id="fUrlIn" name="url" type="url" inputmode="url" autocomplete="url" maxlength="1000" placeholder="example.com"><button type="button" class="clr" data-kl-clear="#fUrlIn" data-ta="clear">×</button></span></label>
     </fieldset>
     <fieldset data-for="upi" class="f hidden">
       <label><span data-t="fVpa"></span><input name="vpa" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="320" placeholder="shopname@okaxis"></label>
@@ -74,7 +76,7 @@
       <label class="check"><input name="hidden" type="checkbox"><span data-t="fHidden"></span></label>
     </fieldset>
     <fieldset data-for="text" class="f hidden">
-      <label><span data-t="fText"></span><textarea name="text" maxlength="900"></textarea></label>
+      <label><span data-t="fText"></span><span class="clearable"><textarea id="fTextIn" name="text" maxlength="900"></textarea><button type="button" class="clr" data-kl-clear="#fTextIn" data-ta="clear">×</button></span></label>
     </fieldset>
     <fieldset data-for="phone" class="f hidden">
       <label><span data-t="fPhone"></span><input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="98480 00000"></label>
@@ -88,8 +90,7 @@
   </form>
 
   <section class="card hidden" id="out" aria-live="polite">
-    <h2 data-t="ready"></h2>
-    <img class="qr" id="qr" alt="" width="320" height="320">
+    <h2 class="ready-h"><span data-t="ready"></span><svg class="kl-m-check" id="readyCheck" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></h2>
     <p class="payload" id="payload"></p>
     <div class="acts">
       <a class="btn" id="png" download="kalpa-qr.png" href="#" data-t="png"></a>
@@ -146,7 +147,6 @@
         <button class="btn ghost" type="submit" data-ts="standMake"></button>
         <p class="err" id="standErr" role="alert"></p>
         <div class="hidden" id="standOut" aria-live="polite">
-          <img class="stand" id="standImg" alt="" width="210" height="296">
           <div class="acts one"><a class="btn" id="standDl" download="kalpa-shop-stand.svg" href="#" data-ts="standDl"></a></div>
           <p class="note" data-ts="standScan"></p>
         </div>

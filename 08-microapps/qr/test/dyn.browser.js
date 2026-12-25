@@ -172,7 +172,7 @@ test("390 px phone, light + dark: the whole Kalpa QR Pro dashboard works like a 
       for (let i = 0; i < 2; i++) await w.call("GET", `/${slug}`, { ua: PHONE, cf: { country: "IN" } });
       await page.tap(".code [data-act=stats]");
       await page.waitForSelector(".pan-stats .total");
-      assert.match(await page.textContent(".pan-stats .total"), /2 scans/);
+      await page.waitForFunction(() => /\b2 scans/.test(document.querySelector(".pan-stats .total").textContent)); // counts up (motion kit 2)
       assert.strictEqual(await page.locator(".pan-stats svg.bars").count(), 2);
       assert.match(await page.textContent(".pan-stats"), /India/);
       await page.tap(".seg2[data-days='7']");

@@ -252,7 +252,7 @@
    "kind": "task",
    "product": "b6",
    "priority": "P0",
-   "status": "ready",
+   "status": "merged",
    "why_status": "tests failed: $ python3 06-finops/tests/test_spend_jump.py\nexit 1\nTraceback (most recent call last):\n  File \"/tmp/kl-build-5lxcqdsw/06-finops/tests/test_spend_jump.py\", line 5, in <module>\n    import presend\nModuleNotFoundError: No module named 'presend'\n",
    "title": "Explain a jump in AI spend in one plain sentence",
    "why": "A Ledger Peaks customer sees a higher bill and asks why. One sentence that names the model and the team saves them an hour.",
@@ -271,10 +271,14 @@
     "python3 06-finops/tests/test_spend_jump.py"
    ],
    "created": "2026-12-25T02:11:01Z",
-   "tries": 0,
-   "coder_model": "local/gpt-oss-20b",
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
    "last_try": "2026-12-25T06:32:23Z",
-   "quota_day": "2026-12-25"
+   "quota_day": "2026-12-25",
+   "pr": 352,
+   "merged_at": "2026-12-25 14:34 IST",
+   "merged_sha": "cf131e06355356fdd637848f28772b77d79cb5d2",
+   "tested_sha": "e110d7de09d694216d61a93c0c754db12e740b92"
   },
   {
    "id": "T-presend-words",

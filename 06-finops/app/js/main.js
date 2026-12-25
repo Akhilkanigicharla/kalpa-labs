@@ -41,12 +41,12 @@ function usePrices(t, live) {
 }
 async function loadPrices() {
   try {
-    const r = await fetch("/ledger-peaks/data/prices.json", { headers: { accept: "application/json" } });
+    const r = await fetch("/ledger-peaks/data/prices.json", { signal: AbortSignal.timeout(12000), headers: { accept: "application/json" } });
     const t = r.ok ? await r.json() : null;
     if (validTable(t)) usePrices(t, false);
   } catch { /* the live table below may still answer */ }
   try {
-    const r = await fetch("/ledger-peaks/api/prices", { headers: { accept: "application/json" } });
+    const r = await fetch("/ledger-peaks/api/prices", { signal: AbortSignal.timeout(12000), headers: { accept: "application/json" } });
     const t = r.ok ? await r.json() : null;
     if (validTable(t) && (!st.table || Date.parse(t.as_of) >= Date.parse(st.table.as_of))) usePrices(t, true);
   } catch { /* keep the dated copy */ }

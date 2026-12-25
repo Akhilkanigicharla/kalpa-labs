@@ -12,7 +12,7 @@ export async function checkPack() {
   if (!u) { st.packState = "locked"; drawPackShell(); return; }
   st.packState = "checking"; drawPackShell();
   try {
-    const r = await fetch("/ledger-peaks/api/pack", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ unlock: u }) });
+    const r = await fetch("/ledger-peaks/api/pack", { method: "POST", signal: AbortSignal.timeout(20000), headers: { "content-type": "application/json" }, body: JSON.stringify({ unlock: u }) });
     const j = await r.json().catch(() => ({}));
     if (r.ok && j.ok && j.pack) { st.pack = j.pack; st.packState = "open"; }
     else { st.packState = j.refunded ? "refunded" : r.status === 503 ? "paused" : r.status === 429 ? "busy" : "failed"; st.packError = typeof j.error === "string" ? j.error.slice(0, 240) : ""; }
@@ -52,7 +52,7 @@ export function drawPack() {
       h("div", { class: "pack-form row wrap" }, input("company", "Company name", { autocomplete: "organization" }), input("owner", "Owner (name or role)", { autocomplete: "off" }),
         input("budget", `Monthly AI budget (${st.settings.currency === "INR" && opts().fx ? "₹" : "$"})`, { type: "number", min: "0", inputmode: "decimal" })),
       h("div", { class: "row" },
-        h("button", { type: "button", class: "btn primary", text: "Download pack (Markdown)", on: { click: () => download(`ledger-peaks-audit-pack-${new Date().toISOString().slice(0, 10)}.md`, packMarkdown(p, packValues(packCtx(), st.form, opts()), packCtx()), "text/markdown;charset=utf-8") } }),
+        h("button", { type: "button", class: "btn primary", text: "Download pack (Markdown)", on: { click: () => download(`ledger-peaks-audit-pack-${new Date().toLocaleDateString("en-CA")}.md`, packMarkdown(p, packValues(packCtx(), st.form, opts()), packCtx()), "text/markdown;charset=utf-8") } }),
         h("button", { type: "button", class: "btn", text: "Save pack as PDF", on: { click: () => window.print() } }),
         h("a", { class: "btn ghost", href: `mailto:${SUPPORT}?subject=${encodeURIComponent(`Ledger Peaks review call (${u ? u.pid : "audit pack"})`)}`, text: "Book the review call by e-mail" })),
       x ? null : h("p", { class: "alert", id: "pack-need", text: "Add your usage files in the X-ray above: the pack fills in with your numbers." }),
@@ -90,11 +90,11 @@ export function wireRestore() {
     pid.setAttribute("aria-invalid", "false"); err.textContent = "Checking…";
     const btn = form.querySelector("button"); btn.disabled = true; btn.setAttribute("aria-busy", "true");
     try {
-      const r = await fetch("/apps/api/restore", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ payment_id: v, unlocks: "ledgerpeaks" }) });
+      const r = await fetch("/apps/api/restore", { method: "POST", signal: AbortSignal.timeout(20000), headers: { "content-type": "application/json" }, body: JSON.stringify({ payment_id: v, unlocks: "ledgerpeaks" }) });
       const j = await r.json().catch(() => ({}));
       if (r.ok && j.unlock) { write(KEYS.unlock, j.unlock); err.textContent = ""; await checkPack(); }
       else err.textContent = (typeof j.error === "string" && j.error.slice(0, 240)) || (typeof j.message === "string" && j.message.slice(0, 240)) || "We could not restore that payment. Please try again.";
-    } catch { err.textContent = "You seem to be offline. Try again when you are back online."; }
+    } catch (e) { err.textContent = e?.name === "TimeoutError" ? "That took too long. Your payment is safe: please try again." : "You seem to be offline. Try again when you are back online."; }
     finally { btn.disabled = false; btn.removeAttribute("aria-busy"); }
   });
   pid.addEventListener("input", () => { if (pid.getAttribute("aria-invalid") === "true" && PID.test(pid.value.trim())) { pid.setAttribute("aria-invalid", "false"); err.textContent = ""; } });

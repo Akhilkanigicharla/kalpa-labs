@@ -16,6 +16,16 @@ assert "page not found" in what({**good, "status": 404})[0]
 gone = what({**good, "status": 404, "bad_requests": ["404 /apps/photo/"]}, {"status": "done", "answer": "It shows a 404 error."})
 assert len(gone) == 1 and "page not found" in gone[0], gone   # an error page is one fault, not three
 assert "page not found" in what({**good, "steps": [{**ok_step, "netlify404": True}]})[0]
+# the model's look is a hint only when it says something IS wrong; "no error" in any wording is not a fault
+look = lambda a: what(good, {"status": "done", "answer": a})
+for fine in ("This page does not show any error or look broken.", "No errors or brokenness. The main heading is 'Kalpa exam kits'.",
+             "No, the page looks fine. The main button says 'Pick your exam'.", "This page isn't broken."):
+    assert look(fine) == [], (fine, look(fine))
+assert any("says something is wrong" in w for w in look("This page isn't broken. It shows a 404 error."))
+assert any("says something is wrong" in w for w in look("Yes, it shows an error: the page is blank."))
+# a product closed on purpose is never opened: it is listed with its reason, not as a job
+cfg = json.loads((pathlib.Path(__file__).resolve().parent / "jobs.json").read_text(encoding="utf-8"))
+assert "Photo Studio" in cfg["no_page"] and not any("/apps/photo" in j["url"] for j in cfg["jobs"].values())
 assert any("no main heading" in w for w in what({**good, "steps": [{**ok_step, "h1": []}]}))
 assert any("almost empty" in w for w in what({**good, "steps": [{**ok_step, "words": 5}]}))
 assert any("sideways" in w for w in what({**good, "steps": [{**ok_step, "overflow": 60}]}))

@@ -7,6 +7,7 @@
  "model": "ollama:qwen2.5vl:7b",
  "look_text": "You are a first-time customer. Does this page show any error or look broken? What is its main heading and what does the main button say? Answer in three short lines.",
  "no_page": {
+  "Photo Studio": "closed on purpose: off sale since 24 Dec 2026 and never put on the live site; /apps/photo/ stays closed until Akhil says go, so 'page not found' there is expected and is nobody's job",
   "Kalpa QR": "never deployed; planned for /apps/qr/ on our site. The netlify.app address in its files is a placeholder nobody holds",
   "PinVeil": "held off the live site until Akhil has seen the rebuild; planned for /pinveil/. Its netlify.app address is a placeholder too",
   "Ledger Peaks": "never deployed; its netlify.app address is a placeholder",
@@ -94,18 +95,6 @@
    "world": "b8",
    "what": "look at Map Story like a first-time customer",
    "url": "https://kalpalabs.dpdns.org/map-story/",
-   "hosts": [
-    "kalpalabs.dpdns.org"
-   ],
-   "mode": "guide",
-   "max_seconds": 420,
-   "sells": true
-  },
-  "photo-studio": {
-   "name": "Photo Studio",
-   "world": "b2",
-   "what": "look at Photo Studio like a first-time customer",
-   "url": "https://kalpalabs.dpdns.org/apps/photo/",
    "hosts": [
     "kalpalabs.dpdns.org"
    ],

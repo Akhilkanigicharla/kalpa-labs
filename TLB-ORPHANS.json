@@ -1,0 +1,14 @@
+{
+ "id": "TLB-ORPHANS",
+ "title": "Tab Lifeboat: no heading or list line ends on one word",
+ "next": [
+  "In 04-extensions/src entrypoints (thanks h1 'Payment complete. Pro is on.', h2 'Two minutes that make Pro worth it', the 'go back to any day' list item) make the last line never one word (text-wrap: balance on h1-h3, pretty on li; a no-break space before the last word where CSS is not enough)",
+  "Extend the lonely-word rule in 00-hq/design/kui/slopcheck.js to h1, h2, h3 and li, with a test page that fails before and passes after"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:18:43+00:00",
+ "world": "b4",
+ "pr": 345,
+ "at": "2026-12-25T07:18:43+00:00"
+}

@@ -1,0 +1,12 @@
+{
+ "id": "A628-lifeboat-news",
+ "title": "Tab Lifeboat: what changed in each version",
+ "next": [
+  "Add 04-extensions/src/CHANGELOG.md with one plain line per version for 2.7, 2.8 and 2.9, taken only from the comments in entrypoints and lib and from git history. No invented features"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:10:25+00:00",
+ "world": "b4",
+ "at": "2026-12-25T07:10:25+00:00"
+}

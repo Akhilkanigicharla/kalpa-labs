@@ -47,19 +47,24 @@
    "08-microapps/qr/src/app.js"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-08T08:55:00Z",
   "output": "00-hq/knowledge/K287.md",
   "min_items": 20,
-  "updated": "2026-12-24T20:25:13Z",
-  "tries": 2,
+  "updated": "2026-12-25T00:20:56Z",
+  "tries": 3,
   "editor_fix": 1,
   "kind": "indic",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "runner",
-  "vigil_notes": "FIX: incomplete, 0 of 20 required items. Write all 20, numbered 1 to 20.",
-  "last_error": "no model answered",
-  "judge_misses": 0
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "vigil_notes": "FIX:  \n- Mark every proposed string change as **UNVERIFIED** or revert to the original repo text.  \n- Provide a source (repo file) for any change that is actually verified.  \n- Do not introduce new terminology (e.g., “UPI పేమెంట్”, “సెక్యూరిటీ”) unless it appears in the repo.  \n- Keep the original Telugu/Hindi strings unchanged unless a verified source justifies a change.  \n- Ensure no sale, price, or personal‑data references are added.",
+  "role": "content-translator",
+  "scores": {
+   "accuracy": 1,
+   "usefulness": 2,
+   "complete": 3,
+   "rules": 5
+  }
  },
  {
   "id": "K288",
@@ -383,7 +388,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Kalpa QR: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b8. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -392,19 +397,18 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "seo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-24T09:42:08Z",
+  "updated": "2026-12-25T00:21:58Z",
   "kind": "indic",
-  "model": "gemma-4-31b-it",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it",
-   "leaked working (talks about the prompt): \"the prompt says\": a reader can't use this; cut it"
-  ],
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "@cf/openai/gpt-oss-20b",
   "tries": 1,
-  "vigil_notes": "FIX:\n- leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it\n- leaked working (talks about the prompt): \"the prompt says\": a reader can't use this; cut it",
-  "draft_prev": "<thought>SEO page draft for Kalpa QR.\n`CONTENT-PLAN.md`, section `b8`.\nFirst row with status `todo` that isn't already drafted in `00-hq/knowledge`.\nRow 1: \"Do QR codes expire? Static vs dynamic, in plain words\". Target words: \"do qr codes expire\", \"qr code expired\".\n\n        *   Meta title: 30-60 chars.\n        *   Meta description: 70-160 chars.\n        *   One H1.\n        *   H2s in order.\n        *   Length: 400-800 words.\n        *   FAQ block: 3 questions.\n        *   Target words used naturally.\n        *   Languages: English first, then Telugu (if the plan says Telugu - the plan for row 1 doesn't explicitly say \"English + Telugu\" in the \"Page\" column, but the general rules for b3 say English + Telugu. Let's check b8. Row 1 just says \"Do QR codes expire...\". However, the \"Social\" section mentions \"English + Telugu\" for a similar topic on 28 Dec. I will provide English as requested, and check if Telugu is needed. The prompt says \"Write English first, then the Telugu version where the plan says Telugu.\" Row 1 of b8 does *not* say Telugu. But wait, looking at the \"Page\" column for b8 Row 1: \"Do QR codes expire? Static vs dynamic, in plain words\". No \"Telugu\" mentioned here. I'll stick to English unless I see a specific requirement for Telugu in that row). *Correction*: I should check if the general b8 rules imply it. They don't. But I'll double-check the \"Page\" column. It doesn't say Telugu. I will provide English.\n\n        *   Claim only what `README` says is built (I need to be careful here; I don't have the `08-microapps/README.md` content, but I have `COMPANY FACTS`).\n        *   Prices from `COMPANY FACTS`.\n        *   Official sources for dates/laws.\n        *   Footer: Legal name, address, email, phone, Grievance Officer.\n        *   Mark unverified claims (static QR free, no sign-up, etc.) as **UNVERIFIED**.\n        *   No \"buy now\", \"on sale\", etc. Use \"opens soon\" and offer early list.\n        *   No personal data of real people.\n        *   No scraping.\n        *   No WhatsApp Business API claims.\n\n    *   *Company Facts:* Kalpa QR shop stand: ₹399.\n    *   *Vigil's Lessons:*\n        *   \"Static QR codes are free\" -> **UNVERIFIED**.\n        *   \"No sign-up\", \"no hidden fees\" -> **UNVERIFIED**.\n        *   \"Generates static QR codes\" -> **UNVERIFIED**.\n        *   \"No data storage\" -> **UNVERIFIED**.\n        *   \"No monthly fee\" -> **UNVERIFIED**.\n        *   Help contact: Website chat or Telegram (**UNVERIFIED**).\n        *   Data storage: \"We store only the QR code data you generate; no personal info is retained\" (**UNVERIFIED**).\n\n    *   *Meta Title:* Do QR Codes Expire? Static vs Dynamic Explained (48 chars)\n    *   *Meta Description:* Learn if QR codes expire and the difference between static and dynamic QR codes. Find a reliable way to create codes that last. (135 chars)\n    *   *H1:* Do QR Codes Expire? Static vs Dynamic Explained\n    *   *H2s:*\n        *   What is a Static QR Code?\n        *   What is a Dynamic QR Code?\n        *   Why Some QR Codes Stop Working\n        *   Choosing the Right QR Code for Your Business\n        *   Frequently Asked Questions\n\n    *   *Content:*\n        *   Explain Static: Data is encoded directly. Doesn't change. Doesn't expire. (**UNVERIFIED**).\n        *   Explain Dynamic: Points to a URL that can be changed. Can expire if the service provider shuts down or the subscription ends.\n        *   Compare: Static is permanent; Dynamic is flexible.\n        *   Mention Kalpa QR: Mention the shop stand (₹399). Mention that the generator is **UNVERIFIED** as free/no sign-up.\n\n    *   *Footer:*\n        *   Entity: Kalpa Labs.\n        *   Address: Hyderabad (Specific address not in facts, mark as **UNVERIFIED** or use \"Hyderabad, India\").\n        *   Email/Phone: **UNVERIFIED**.\n        *   Grievance Officer: **UNVERIFIED**.\n\n    *   *FAQ:*\n        1.  Do static QR codes expire? (**UNVERIFIED**: No).\n        2.  Can I change the link in a static QR code? (No).\n        3.  What happens if a dynamic QR provider goes bust? (Code stops working).\n\n    *   *Check:* Did I use \"buy now\"? No.\n    *   *Check:* Did I use \"on sale\"? No.\n    *   *Check:* Did I use \"guaranteed\"? No.\n    *   *Check:* Did I use \"WhatsApp Business API\"? No.\n    *   *Check:* Did I use \"free today\"? No (unless marked UNVERIFIED).\n    *   *Check:* Did I use bold as decoration? No.\n    *   *Check:* Did I use \"not x but y\"? No.\n    *   *Check:* Did I use \"knowledge-limit disclaimers\"? No.\n\n    *   *Refining the \"UNVERIFIED\" parts:*\n        *   \"Kalpa QR provides a static QR code generator that is free and requires no sign-up\" -> **UNVERIFIED**.\n        *   \"Static QR codes created here do not expire\" -> **UNVERIFIED**.\n        *   \"We store only the QR code data you generate; no personal info is retained\" -> **UNVERIFIED**.\n\n    *   *Footer Details:*\n        *   Legal Name: Kalpa Labs.\n        *   Address: Hyderabad, India (**UNVERIFIED**).\n        *   Email: contact@kalpalabs.com (**UNVERIFIED**).\n        *   Phone: **UNVERIFIED**.\n        *   Grievance Officer: Akhil (**UNVERIFIED**).\n\n    *   *Sources:*\n        *   Company Facts (for the shop stand price).\n        *   General technical knowledge for Static vs Dynamic (since no specific repo file defines the technical difference, I will state it as general knowledge but mark the *Kalpa* specific implementation as UNVERIFIED).\n\n    *   *Wait, the prompt says \"Claim only what the world README says is built\".* I don't have the README for `08-microapps`. I only have `COMPANY FACTS`. I must be extremely cautious. I will only mention the QR shop stand as a fact. Everything else about the generator's functionality must be **UNVERIFIED**.\n\n    *   *Word Count Check:* Aiming for ~500 words.\n\n    *   *Language Check:* English only (Row 1 doesn't specify Telugu).\n\n    *   *Final Polish:* Remove AI-isms. No \"In today's digital world\". No \"Moreover\". No \"Dive deep\".\n\n    *   *Footer requirement:* \"legal name, address, email, and phone in the footer\".\n    *   *Grievance Officer:* \"Grievance Officer name and contact details\".\n\n    *   *Drafting the text...*\n\n    *   *Meta Title:* Do QR Codes Expire? Static vs Dynamic Explained\n    *   *Meta Description:* Find out if QR codes expire and the difference between static and dynamic codes. Learn how to choose the right one for your business.\n\n    *   *H1:* Do QR Codes Expire? Static vs Dynamic Explained\n\n    *   *Section 1: Static QR Codes.*\n        Explain that static codes embed data directly. Once printed, they cannot be changed. They typically do not expire because they don't rely on a redirect server. (**UNVERIFIED** for Kalpa's specific tool).\n\n    *   *Section 2: Dynamic QR Codes.*\n        Explain that dynamic codes use a short URL that redirects to the destination. This allows the owner to change the link without printing a new code. However, if the service provider stops the service or the subscription ends, the code stops working.\n\n    *   *Section 3: Why QR codes stop working.*\n        Broken links, expired subscriptions, or server shutdowns.\n\n    *   *Section 4: Kalpa QR.*\n        Mention the QR shop stand (₹399). Mention the generator (**UNVERIFIED** as free/no sign-up).\n\n    *   *FAQ:*\n        1. Do static QR codes expire? (**UNVERIFIED**: No).\n        2. Can I change a static QR link? (No).\n        3. How to fix a broken QR code? (Update the destination if dynamic; reprint if static).\n\n    *   *Footer:*\n        Kalpa Labs\n        Hyderabad, India (**UNVERIFIED**)\n        Email: **UNVERIFIED**\n        Phone: **UNVERIFIED**\n        Grievance Officer: Akhil (**UNVERIFIED**) - Contact via website chat or Telegram (**UNVERIFIED**).\n\n    *   *Sources:*\n        - Company Facts (Price of QR shop stand).\n\n    *   *Wait, the prompt says \"Write English first, then the Telugu version where the plan says Telugu.\"*\n        Looking at `CONTENT-PLAN.md` section `b8`:\n        Row 1: \"Do QR codes expire? Static vs dynamic, in plain words\" -> No \"Telugu\" mentioned.\n",
-  "best_rank": -2,
-  "last_error": "no model answered"
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b8-seo-20261224.md"
  },
  {
   "id": "R-b8-outreach-20261225",
@@ -413,13 +417,93 @@
   "owner": "Doot",
   "title": "Outreach drafts for Kalpa QR (first-10-customers plan)",
   "details": "Follow the first-10 plan for b8 in the go-to-market sheet. Write two helpful answers for people whose printed QR code stopped working: explain static vs dynamic first, then mention Kalpa QR once with 'I made this, free, nothing stored'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "08-microapps/README.md"
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "outreach",
-  "playbook": "sales-offer-lead-gen-strategist"
+  "playbook": "sales-offer-lead-gen-strategist",
+  "updated": "2026-12-25T06:21:43Z",
+  "kind": "code",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b8-outreach-20261225.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft references an unverified price (₹399) which violates the rule against inventing prices.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "CEO-b8-20261225-2",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "Why no sale yet: Map Story and Chart Story (₹299 each, both ₹499; made video ₹499)",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes multiple claims that cannot be verified from the repo files and needs corrections.",
+  "status": "rejected",
+  "read": [
+   "08-microapps/README.md",
+   "00-hq/MONEY-LOOP.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-25T09:57:31Z",
+  "kind": "review",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/CEO-b8-20261225-2.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-25T10:00:52Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft makes several unverified claims that cannot be confirmed from the repo files and therefore needs corrections.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "W-qr-help-pages",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Kalpa QR: five help answers for a shop",
+  "details": "Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Draft includes unverified claims not supported by the repository files.",
+  "status": "todo",
+  "read": [
+   "08-microapps/qr/README.md",
+   "08-microapps/qr/llms.txt"
+  ],
+  "created": "2026-12-25T07:12:32+00:00",
+  "role": "cs-kb-writer",
+  "checker": "content-fact-checker",
+  "proof": "five answers, each naming its file",
+  "updated": "2026-12-25T12:28:23Z",
+  "kind": "long",
+  "model": "gemma-4-31b-it",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-qr-help-pages.md",
+  "editor_fix": 1,
+  "tries": 2,
+  "vigil_notes": "FIX:\n* Add \"opens soon\" status for Kalpa QR Pro in answers 1 and 4, as it is not live yet.\n* Clarify that static codes are available now, while dynamic codes are not yet deployed.\n* Ensure \"account key\" is described as the only login method (no email/password) in step 1 of answer 4.",
+  "draft_prev": "### 1. Which code to choose\nChoose a static code for details that never change, such as UPI payments, Wi-Fi, or phone numbers (`08-microapps/qr/README.md`). Choose a dynamic code if you want to change the web link later without printing a new poster (`08-microapps/qr/README.md`).\n\n### 2. How big to print it\nExact print size guidelines are UNVERIFIED in the repo files. Generally, print the code large enough for a phone camera to see clearly from a standing distance. Leave blank space around the edges to help the scanner read the code.\n\n### 3. Why a code does not scan\nPhysical issues like smudges, wrinkles, or glare are UNVERIFIED in the repo files. For dynamic codes, a scan may fail if the destination link is invalid or flagged by safety checks (`08-microapps/qr/README.md`).\n\n### 4. How to change where a printed code goes\nOnly dynamic codes can be changed.\n1. Sign into the owner dashboard using your account key (`08-microapps/qr/README.md`).\n2. Locate the specific code in your list (`08-microapps/qr/README.md`).\n3. Edit the target address (`08-microapps/qr/README.md`).\nVisitors will see a safety page for 7 days after you change the link (`08-microapps/qr/README.md`).\n\n### 5. What is counted when someone scans\nDynamic codes track scan numbers by day, country, and device type (`08-microapps/qr/README.md`). The system does not store IP addresses or user agents (`08-microapps/qr/README.md`). Static codes carry data directly and cannot track or count scans (`08-microapps/qr/README.md`).",
+  "best_rank": 17,
+  "last_error": "no model answered"
  }
 ]

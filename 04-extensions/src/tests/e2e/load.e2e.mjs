@@ -10,6 +10,7 @@ const ext = path.resolve(import.meta.dirname, "../../.output/chrome-mv3");
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "lifeboat-load-"));
 const ctx = await chromium.launchPersistentContext(profile, { headless: true, channel: "chromium",
   args: ["--headless=new", `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--no-sandbox"] });
+await ctx.addInitScript(() => { try { localStorage.setItem("tlb-group", "all"); } catch { /* storage off */ } });   // settings groups (25 Dec): tests reach every section at once
 let failed = false;
 const check = (ok, m) => { console.log(`  ${ok ? "✓" : "✗"} ${m}`); if (!ok) failed = true; };
 try {
@@ -40,6 +41,8 @@ try {
   const r2 = await pg.evaluate(() => ({ w: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth }));
   check(r2.w <= r2.vw, `no sideways scroll with 1,000-character names (${r2.w}/${r2.vw})`);
   // opening the 2,000-tab session draws a page, not everything
+  const showAll = pg.locator("#list .more-row button", { hasText: /Show all \d+ sessions/ });   // v2.9: the popup draws 12, then Show all
+  if (await showAll.count()) await showAll.click();
   const huge = pg.locator(".sess", { hasText: "Research for thesis" }).first();
   const t2 = Date.now(); await huge.locator(".sess-toggle").click(); await huge.locator(".tabs .tab").first().waitFor();
   const openMs = Date.now() - t2; const drawn = await huge.locator(".tabs .tab").count();

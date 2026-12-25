@@ -18,6 +18,7 @@ const ctx = await chromium.launchPersistentContext(profile, {
   ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: "chromium" }),
   args: ["--headless=new", `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--no-sandbox"],
 });
+await ctx.addInitScript(() => { try { localStorage.setItem("tlb-group", "all"); } catch { /* storage off */ } });   // settings groups (25 Dec): tests reach every section at once
 let failed = false;
 const check = (ok, msg) => { console.log(`  ${ok ? "✓" : "✗"} ${msg}`); if (!ok) failed = true; };
 const LAYOUT = `() => {
@@ -70,6 +71,8 @@ try {
       await pg.setViewportSize({ width, height: 900 });
       await pg.goto(`chrome-extension://${id}/${page}`);
       await pg.waitForSelector("#list li"); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(350);
+      // let any short entrance animation finish first, so sizes are measured at rest (a slow CI runner caught buttons mid-animation)
+      await pg.evaluate(() => Promise.all(document.getAnimations().filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime)).map((a) => a.finished.catch(() => {}))));
       const r = await pg.evaluate(`(${LAYOUT})()`);
       bgs.push(r.bg);
       const tag = `${name} ${scheme}`;

@@ -6,7 +6,7 @@ from datetime import timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brain as B  # noqa: E402
 
-from testkit import OWNER, ROOT, WF, Fake, ago, make, run  # noqa: E402,F401
+from testkit import OWNER, ROOT, WF, Fake, ago, card, green_pr, make, run  # noqa: E402,F401
 
 
 class PolicyTests(unittest.TestCase):
@@ -186,7 +186,7 @@ class ModelTests(unittest.TestCase):
         text, model = b.models.ask([{"role": "user", "content": "hi"}])
         self.assertEqual((text, model), ('{"top": []}', "local"))
         cool = b.st.d["llm"]["cool"]["openai/gpt-oss-120b"]
-        self.assertGreater(B.parse_ts(cool) - B.now_utc(), timedelta(hours=20))  # a daily 429 cools for the day
+        self.assertLess(abs(B.parse_ts(cool) - (B.now_utc() + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)), timedelta(minutes=3))  # until 00:00 UTC
 
     def test_none_when_no_keys_or_cap(self):
         b, _, _ = make()
@@ -234,16 +234,14 @@ class ApprovalTests(unittest.TestCase):
     SHA = "c" * 40
 
     def table(self, head):
-        return [("GET", r"/pulls/7$", (200, {"state": "open", "head": {"sha": head}, "mergeable": True, "mergeable_state": "clean"})),
-                ("GET", r"/check-runs", (200, {"check_runs": [{"name": "q", "status": "completed", "conclusion": "success"}]})),
-                ("PUT", r"/pulls/7/merge$", (200, {"merged": True}))]
+        return green_pr(7, head)  # one of our own, all-green pull requests (merge_card.py checks whose it is)
 
     def tap(self, b, aid, yes=True, who=OWNER):
         b.on_tap({"id": "q", "from": {"id": int(who)}, "data": f"bk:{'y' if yes else 'n'}:{aid}", "message": {"message_id": 3, "text": "card"}})
 
     def test_yes_merges_pinned_commit(self):
         b, call, _ = make(self.table(self.SHA))
-        aid = b.ask_approval("merge", 7, self.SHA, "Merge PR 7?")
+        aid = b.ask_approval("merge", 7, self.SHA, "Merge PR 7?"); card(b, aid, self.SHA)  # noqa: E702
         self.tap(b, aid)
         put = [c for c in call.calls if c[0] == "PUT"]
         self.assertEqual(put[0][2]["sha"], self.SHA)
@@ -393,14 +391,13 @@ class ServerlessTests(unittest.TestCase):
                 return 502, {"error": "down"}
             return 200, {"ok": True, "result": {"result": {"inbox": inbox, "sent": len(body["args"]["outbox"])}, "log": []}}
         tg = Fake([("POST", r"cloud\.telegram\.org/app12/manage/run", run)])
-        gh = [("GET", r"/pulls/7$", (200, {"state": "open", "head": {"sha": self.SHA}, "mergeable": True})),
-              ("GET", r"/check-runs", (200, {"check_runs": []})), ("PUT", r"/pulls/7/merge$", (200, {}))]
+        gh = green_pr(7, self.SHA)
         b, call, _ = make(gh, env={"TGCLOUD_TOKEN": "app12:secret", "TELEGRAM_BOT_TOKEN": ""}, tg=tg)
         return b, call, seen
 
     def test_tap_through_the_front(self):
         b, call, seen = self.front([])
-        aid = b.ask_approval("merge", 7, self.SHA, "Merge PR 7?")
+        aid = b.ask_approval("merge", 7, self.SHA, "Merge PR 7?"); card(b, aid, self.SHA)  # noqa: E702
         self.assertEqual(b.out_queue[0]["buttons"][0]["callback_data"], f"bk:y:{aid}")  # card goes out with buttons
         b.sync()
         self.assertEqual(seen[0]["args"]["outbox"][0]["text"], "Merge PR 7?")
@@ -408,7 +405,7 @@ class ServerlessTests(unittest.TestCase):
         self.assertIn("handlers/callback_query", seen[0]["sources"])
         b2, call2, seen2 = self.front([{"key": "in:00000000000009", "type": "tap", "data": f"bk:y:{aid}"},
                                        {"key": "in:00000000000010", "type": "cmd", "text": "/brainpause"}])
-        b2.st.d["approvals"] = b.st.d["approvals"]
+        b2.st.d["approvals"] = b.st.d["approvals"]; card(b2, aid, self.SHA)  # noqa: E702
         b2.sync()
         self.assertTrue(any(c[0] == "PUT" for c in call2.calls))  # merged on his Yes
         self.assertTrue(b2.st.paused)

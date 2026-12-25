@@ -7,6 +7,8 @@
     <meta name="manifest.type" content="browser_action" />
   <link rel="stylesheet" href="/tap.css">
 <script src="/tap.js" defer></script>
+<link rel="stylesheet" href="/motion.css">
+<script src="/motion.js" defer></script>
 </head>
   <body>
     <main>
@@ -19,13 +21,14 @@
       <div class="rule-dots" aria-hidden="true"></div>
       <section id="banner" class="card-note" role="status" aria-live="polite" hidden><p id="banner-msg"></p>
         <span class="actions"><button id="banner-restore" type="button" class="solid">Restore</button><button id="banner-dismiss" type="button" class="ghost">Dismiss</button></span></section>
+      <p id="healed" class="card-note" role="status" hidden></p>
       <p id="stale" class="card-note bad" role="alert" aria-live="assertive" hidden><span id="stale-msg"></span>
         <span class="actions"><button id="stale-save" type="button">Save now</button></span></p>
       <search class="search">
         <svg class="ico search-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
         <input id="find" type="search" placeholder="Search every saved tab" aria-label="Search every saved tab" autocomplete="off"
           role="combobox" aria-expanded="false" aria-controls="hits" aria-autocomplete="list" />
-        <kbd aria-hidden="true">/</kbd>
+        <label for="find" class="kbd-hint" aria-hidden="true"><kbd>/</kbd></label>
         <div id="hits" class="hits" role="listbox" aria-label="Saved tabs found" hidden></div>
       </search>
       <section class="save-card" aria-label="Save tabs">
@@ -44,7 +47,7 @@
         <p id="point" class="hint point-line" hidden><span>Last restore point</span> <b id="point-when"></b> <span id="point-state" class="point-state"></span> <button id="point-restore" type="button" class="link">Restore it</button></p>
       </section>
       <div class="list-head"><h2>Saved sessions</h2><span id="count" class="count"></span></div>
-      <ul id="list" class="sess-list" aria-live="polite" aria-busy="true"><li class="empty">Loading…</li></ul>
+      <ul id="list" class="sess-list" aria-live="polite" aria-busy="true"><li class="sk-row kl-m-skel" aria-hidden="true"></li><li class="sk-row kl-m-skel" aria-hidden="true"></li><li class="sk-row kl-m-skel" aria-hidden="true"></li></ul>
       <!-- v2.7 review: the saved list comes first (Chrome caps a popup at 600 px, and the list sat below it). The tools
            and spaces fold into one row; it opens by itself while a focus timer runs, and remembers if you leave it open. -->
       <details id="more-tools" class="more-tools"><summary>More tools</summary>

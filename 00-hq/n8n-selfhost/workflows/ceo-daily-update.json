@@ -3,7 +3,8 @@
  "active": true,
  "settings": {
   "executionOrder": "v1",
-  "timezone": "Asia/Kolkata"
+  "timezone": "Asia/Kolkata",
+  "saveDataSuccessExecution": "all"
  },
  "nodes": [
   {
@@ -56,10 +57,19 @@
        "responseFormat": "json"
       }
      },
-     "timeout": 15000
+     "timeout": 30000,
+     "batching": {
+      "batch": {
+       "batchSize": 2,
+       "batchInterval": 1500
+      }
+     }
     }
    },
-   "onError": "continueRegularOutput"
+   "onError": "continueRegularOutput",
+   "retryOnFail": true,
+   "maxTries": 3,
+   "waitBetweenTries": 5000
   },
   {
    "id": "n4",

@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org
 import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
-import context_read, judge_council  # noqa: E402,E401  24 Dec: high-stakes drafts get a 3-judge council
+import context_read, judge_council, quota_clock, quota_share; from craft import craft_rules  # noqa: E401,E402  council + quota + A622 craft skills
 from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -73,7 +73,7 @@ SN_BIG, SN_GEMMA = (SN, SN_URL, "gpt-oss-120b"), (SN, SN_URL, "gemma-4-31B-it")
 # ggml-org/gemma-4-E4B-it-GGUF) served by llama.cpp (MIT) on the GitHub runner itself. Only there when the workflow started it
 # (repo variable LOCAL_LLM=on; 00-hq/agents/local_llm.sh) and set KL_LOCAL_URL. Small, so it drafts only; its family (google)
 # never judges its own drafts.
-LOCAL = ("KL_LOCAL_URL", "{KL_LOCAL_URL}", "local/gemma-4-e4b")
+LOCAL = ("KL_LOCAL_URL", "{KL_LOCAL_URL}", os.environ.get("KL_LOCAL_NAME") or "local/gemma-4-e4b")  # autoship: local/gpt-oss-20b
 ROUTES = {  # (key, url, model[, OpenRouter soft cap for this kind])
     # A529 (22 Dec 2026, Akhil: "assign best open source benchmark model for each agent"): Qwen3.8-27B (Apache-2.0, Groq,
     # 1,000 calls a day) reports GPQA-Diamond 89.2 vs Nemotron 3 Ultra 87.0 and gpt-oss-120b 80.1, and LiveCodeBench v6 90.3
@@ -163,8 +163,8 @@ JUDGE_NOTES = {
 }
 # Judges: Vigil must come from another model family than the writer (Zheng et al. 2023; Panickssery et al. 2024: judges favour
 # their own family's text). First judge whose family differs wins.
-JUDGES = [(GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (OR, OR_URL, "nvidia/nemotron-3-ultra-550b-a55b:free", 40),
-          (GM, GM_URL, "gemini-3.5-flash-lite"), (CF, CF_URL, "@cf/openai/gpt-oss-20b")]
+JUDGES = [(GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 25 Dec: Nemotron 3 Ultra
+          (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 40), judge_council.ZAI, (GQ, GQ_URL, "openai/gpt-oss-20b"), (CF, CF_URL, "@cf/openai/gpt-oss-20b")]  # out (404 for 2 days), Z.ai in
 FAMILIES = [("gpt-oss", "openai"), ("qwen", "qwen"), ("gemma", "google"), ("gemini", "google"), ("nemotron", "nvidia"),
             ("llama", "meta"), ("muse", "meta"), ("deepseek", "deepseek"), ("kimi", "moonshot"), ("glm", "zhipu")]
 CODE_OWNERS, REVIEW_OWNERS = {"Forge", "Probe"}, {"Goldfish", "Guard", "Vigil", "Nyaya"}
@@ -252,7 +252,10 @@ FACTS_FILE = "00-hq/agents/company-facts.md"
 def company_facts(root=ROOT):
     """12 Dec 2026: the locked company facts (prices, what is on sale, refunds) every agent and every judge reads first."""
     try:
-        return open(os.path.join(root, FACTS_FILE), encoding="utf-8").read()[:3000].strip()
+        raw = open(os.path.join(root, FACTS_FILE), encoding="utf-8").read()
+        if len(raw) > 3300:  # don't truncate silently: the file grew past the cap; the "Always" guardrails sit at the TOP so they still survive, but warn so it gets trimmed (test_quality gates the raw length too)
+            print(f"WARNING: {FACTS_FILE} is {len(raw)} chars, over the 3300 cap; agents saw it cut. Trim it.", file=sys.stderr)
+        return raw[:3300].strip()  # cap keeps the prompt small for free models; guardrails are first in the file, so this cap never cuts them
     except OSError:
         return ""
 
@@ -290,16 +293,15 @@ def day_totals(folder=USAGE_DIR, skip=None):
             d = json.load(open(os.path.join(folder, f), encoding="utf-8"))
         except (OSError, ValueError):
             continue
-        if d.get("date") != today():
-            continue
-        for k, n in d.get("calls", {}).items():
+        d = quota_clock.current(d)
+        for k, n in d["calls"].items():
             tot[k] = tot.get(k, 0) + n
             tot[k.split("|")[0]] = tot.get(k.split("|")[0], 0) + n
-        for k in d.get("spent", []):
+        for k in d["spent"]:
             tot[k] = max(tot.get(k, 0), CAP_PROVIDER.get(k, 0))
-        for k, row in (d.get("tokens") or {}).items():  # A529: tokens a host counts against its daily token cap
+        for k, row in d["tokens"].items():  # A529: tokens a host counts against its daily token cap
             tot["tok|" + k] = tot.get("tok|" + k, 0) + billable(row)
-        for k in d.get("spent_models", []):
+        for k in d["spent_models"]:
             tot["out|" + k] = 1
     return tot
 
@@ -311,18 +313,14 @@ def load_usage(world, folder=USAGE_DIR):
         own = json.load(open(os.path.join(folder, world + ".json"), encoding="utf-8"))
     except (OSError, ValueError):
         pass
-    if own.get("date") != today():
-        own = {}
     USAGE.clear()
-    USAGE.update({"date": today(), "calls": own.get("calls", {}), "spent": own.get("spent", []), "tokens": own.get("tokens", {}),
-                  "spent_models": own.get("spent_models", []),
-                  "base": day_totals(folder, skip=world)})
+    USAGE.update({"world": world, "date": today(), **quota_clock.current(own), "base": day_totals(folder, skip=world)})
 
 
 def save_usage(world, folder=USAGE_DIR):
     os.makedirs(folder, exist_ok=True)
-    out = {"date": USAGE.get("date", today()), "calls": USAGE.get("calls", {}), "spent": USAGE.get("spent", []),
-           "tokens": USAGE.get("tokens", {}), "spent_models": sorted(set(USAGE.get("spent_models", [])))}
+    out = {"date": USAGE.get("date", today()), "google_date": quota_clock.day(quota_clock.GEMINI), "calls": USAGE.get("calls", {}),
+           "spent": USAGE.get("spent", []), "tokens": USAGE.get("tokens", {}), "spent_models": quota_clock.closed(USAGE)}
     with open(os.path.join(folder, world + ".json"), "w", encoding="utf-8") as fh:
         json.dump(out, fh, indent=1, sort_keys=True)
         fh.write("\n")
@@ -331,8 +329,8 @@ def save_usage(world, folder=USAGE_DIR):
 def used(key, model):
     """(calls today on this model, calls today on this provider) across all worlds."""
     if USAGE.get("date") != today():
-        USAGE.clear()
-        USAGE.update({"date": today(), "calls": {}, "spent": [], "base": {}})
+        world = USAGE.get("world"); USAGE.clear()
+        USAGE.update({"world": world, "date": today(), "calls": {}, "spent": [], "base": {}})
     USAGE.setdefault("calls", {}); USAGE.setdefault("spent", []); USAGE.setdefault("base", {})
     calls, base = USAGE["calls"], USAGE["base"]
     m = calls.get(f"{key}|{model}", 0) + base.get(f"{key}|{model}", 0)
@@ -364,14 +362,15 @@ def tokens_today(key, model):
 
 def model_out(key, model):
     k = f"{key}|{model}"
-    return k in USAGE.get("spent_models", []) or bool(USAGE.get("base", {}).get("out|" + k))
+    return k in quota_clock.closed(USAGE) or bool(USAGE.get("base", {}).get("out|" + k))
 
 
 def at_cap(key, model):
-    m, p = used(key, model)
-    if model_out(key, model) or tokens_today(key, model) >= 0.95 * CAP_TOKENS_MODEL.get(key, 10**12):
+    (m, p), w = used(key, model), USAGE.get("world")  # drafting teams stop at 60% of a day (quota_share.py)
+    if model_out(key, model) or tokens_today(key, model) >= 0.95 * quota_share.allowed(CAP_TOKENS_MODEL.get(key, 10**12), w):
         return True
-    return m >= min(CAP_MODEL.get(key, 10**9), CAP_MODEL_ID.get(model, 10**9)) or p >= CAP_PROVIDER.get(key, 10**9)
+    return (m >= quota_share.allowed(min(CAP_MODEL.get(key, 10**9), CAP_MODEL_ID.get(model, 10**9)), w)
+            or p >= quota_share.allowed(CAP_PROVIDER.get(key, 10**9), w) or quota_share.team_full(key, model, m, p, w))
 
 
 RUN_SKIP = set()  # providers (key) or models (key|model) that are busy or still rate-limited: skipped until the next run
@@ -390,11 +389,7 @@ def daily_cap_hit(key, err):
     """10 Dec 2026: one 429 from a busy free model (OpenRouter free = 20 requests/min, and upstream hosts throttle
     popular :free models) used to mark OpenRouter "spent" for the whole UTC day across all worlds, after as few as
     3 calls of the 50 allowed. Now only a 429 that names a daily limit, or one after 80% of the cap was counted, does."""
-    try:
-        body = (err.read() or b"").decode("utf-8", "replace").lower()
-    except Exception:
-        body = ""
-    if re.search(r"per[- ]?day|daily", body):
+    if quota_share.gone_today(429, quota_share.err_text(err)):
         return True
     return used(key, "")[1] >= 0.8 * CAP_PROVIDER.get(key, 10**9)
 
@@ -438,18 +433,23 @@ def call(models, messages, env, post):
             url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", env["CLOUDFLARE_ACCOUNT_ID"])
         try:
             hdr = {"Authorization": f"Bearer {env.get('KL_LOCAL_KEY', 'local') if key == 'KL_LOCAL_URL' else env[key]}", "Content-Type": "application/json"}
-            pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": 2500 if key == "KL_LOCAL_URL" else 8000}
+            pay = {"model": model, "messages": messages, "temperature": 0.3, "max_tokens": int(env.get("KL_LOCAL_MAX_TOKENS") or 2500) if key == "KL_LOCAL_URL" else int(env.get("KL_MAX_TOKENS") or 8000) if key in (OR, GM, "ZAI_API_KEY") else 8000}
+            if key == "KL_LOCAL_URL" and "gpt-oss" in model:  # it thinks past its window otherwise (24 Dec 2026)
+                pay["chat_template_kwargs"] = {"reasoning_effort": "low"}
+            if key == "ZAI_API_KEY":  # with thinking on, GLM-4.7-Flash spends the whole answer on it (24-25 Dec 2026: "cut off")
+                pay["thinking"] = {"type": "disabled"}
             if "generativelanguage" in url and "gemma" not in model:  # Gemini thinks inside max_tokens: keep thinking short so the answer fits
                 pay["reasoning_effort"] = "low"  # 22 Dec 2026 probe: Gemma on the Gemini API answers 400 to reasoning_effort, 503/200 without it
             try:
                 count(key, model)
                 body = post(url, hdr, pay)
             except urllib.error.HTTPError as e:
-                if e.code != 429:
+                if e.code not in (402, 404, 429):
                     raise
                 wait = retry_after(e)
-                if wait is not None and wait > LONG_WAIT:  # a daily limit, not a per-minute one: no wait, no retry
-                    USAGE.setdefault("spent_models", []).append(f"{key}|{model}")
+                gone = key not in CAP_PROVIDER and quota_share.gone_today(e.code, quota_share.err_text(e)) or e.code != 429
+                if gone or (wait is not None and wait > LONG_WAIT):  # used up for today: no wait, no retry
+                    quota_clock.close(USAGE, key, model, e.code, wait)
                     raise
                 time.sleep(float(env.get("KL_RETRY_WAIT", 30)))  # free per-minute limit: wait once, retry
                 try:
@@ -461,7 +461,7 @@ def call(models, messages, env, post):
                             if key not in USAGE["spent"]:
                                 USAGE["spent"].append(key)  # today's free requests are used up (all worlds skip it until UTC midnight)
                         else:
-                            RUN_SKIP.add(key)  # per-minute or busy-upstream 429: skip this provider for the rest of this run only
+                            RUN_SKIP.add(quota_share.skip_name(key, model, e2))  # per-minute 429: this provider, busy model: only that model, this run
                     raise
             tokens(key, model, body.get("usage"))
             choice = (body.get("choices") or [{}])[0]
@@ -479,17 +479,17 @@ def call(models, messages, env, post):
         except Exception as e:  # next model; never print keys. Busy (5xx), slow or still-429 models sit out the rest of the run:
             if getattr(e, "code", 0) in (429, 500, 502, 503, 504) or isinstance(e, TimeoutError):  # 24 Dec: 568x 503, 175 timeouts a day
                 RUN_SKIP.add(f"{key}|{model}")
-            print(f"  model {model} failed: {type(e).__name__} {str(e)[:80]}", file=sys.stderr)
+            print(f"  model {model} failed: {type(e).__name__} {str(e)[:80]} {quota_clock.why(quota_share.err_text(e))}", file=sys.stderr)
     return None, None
 
 
-LOCAL_TIMEOUT = 900  # A529: the runner's CPU model reads a 5K-token prompt and writes ~8 tokens a second; hosted models get 120 s
+LOCAL_TIMEOUT = int(os.environ.get("KL_LOCAL_TIMEOUT") or 900)  # A529: the runner's CPU model reads a 5K-token prompt and writes ~8 tokens a second; hosted models get 120 s
 
 
 def http_post(url, headers, payload):
     req = urllib.request.Request(url, data=json.dumps(payload).encode(), headers={**headers, "User-Agent": "kalpa-runner"})
     local = bool(os.environ.get("KL_LOCAL_URL")) and url.startswith(os.environ["KL_LOCAL_URL"])
-    with urllib.request.urlopen(req, timeout=LOCAL_TIMEOUT if local else 120) as r:
+    with urllib.request.urlopen(req, timeout=LOCAL_TIMEOUT if local else int(os.environ.get("KL_HOST_TIMEOUT") or 120)) as r:
         return json.load(r)
 
 
@@ -577,9 +577,9 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
            + " (Hyderabad, one founder, Akhil). Write the finished deliverable, ready to use, not a plan to make it.")
     if CACHE_ORDER:  # the same words first in every agent's prompt, so the free hosts can cache them (see CACHE_ORDER)
         sys_msg = (f"{RULES}\n{style_rules(root)}\n" + (f"\nCOMPANY FACTS (locked by Akhil; they win over any other file):\n{facts}\n" if facts else "")
-                   + f"\n{who}\n" + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "") + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
+                   + f"\n{who}\n" + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "") + (lambda c: f"\n{c}\n" if c else "")(craft_rules(kind, role, root)) + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
     else:
-        sys_msg = (f"{who}\n{RULES}\n{style_rules(root)}\n"
+        sys_msg = (f"{who}\n{RULES}\n{style_rules(root)}\n" + (lambda c: f"\n{c}\n" if c else "")(craft_rules(kind, role, root)) + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "")
                    + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
     try:  # Autoresearch ON (Akhil, 11 Nov 2026): kept + pending playbook lines from autoresearch-ledger.json. Add-only;
         import autoresearch  # compose() refuses output that lost a KALPA RULES line. Lazy import (autoresearch imports runner).

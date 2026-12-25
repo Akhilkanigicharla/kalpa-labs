@@ -125,7 +125,8 @@ def test(out):
     say("RANK_CORRELATION score vs result, his steps / wider", {f"{a}-{b}": [round(float(pd.Series(P[k, j]).corr(pd.Series(Y[k, j]), method="spearman")), 4) for j in (0, 1)] for a, b in ((2017, 2024), (2025, 2026)) for k in [have & (yr >= a) & (yr <= b)]})
     names = ["setup", "side", "hour", "wday", "vol", "stopw", "mom60", "mom240", "mom1440", "rngpos"]; E = F[names].values; _, ds = MD.demo_copy(E, np.column_stack([Y[:, 0]] * 4), t.t_in.values, end); one, zero = np.ones(n), np.zeros(n, int)
     books = {"Demo setup (v2.6b: his rule + lot sizer)": (core, zero, ds, False), "His rule alone, normal lots": (core, zero, one, True), "Final brain, lots 0.5x to 1.5x": (core, pick, size[False], True),
-             "Final brain, lots up to 3x": (core, pick, size[True], True), "Final brain up to 3x + 3 extra setups": (every, pick, size[True], True), "Final brain 1.5x + 3 extra setups": (every, pick, size[False], True)}
+             "Final brain, lots up to 3x": (core, pick, size[True], True), "Final brain up to 3x + 3 extra setups": (every, pick, size[True], True), "Final brain 1.5x + 3 extra setups": (every, pick, size[False], True),
+             "v2.7 as installed: up to 3x + 3 extra setups, his steps on every trade": (every, zero, size[True], True)}
     res = {}
 
     def run(q, pk, sz, km, double=True):

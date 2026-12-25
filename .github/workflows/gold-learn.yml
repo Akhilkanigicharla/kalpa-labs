@@ -16,7 +16,7 @@ jobs:
   read:
     if: vars.GOLD_LEARN != 'off'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env: { KL_HOST_TIMEOUT: "90" }
     steps:
       - uses: actions/checkout@v4
@@ -35,21 +35,20 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           python3 -m learn.loop build /tmp/learn /tmp/items.json
           python3 -c "import json,os; open(os.environ['GITHUB_ENV'],'a').write('LEFT=%d\n' % len(json.load(open('/tmp/items.json'))))"
-      - uses: actions/cache@v4
-        if: env.LEFT != '0'
-        with: { path: ~/.cache/llama.cpp, key: llama-gemma-4-e4b }
-      - name: What no free model answered, the small open model on this machine reads
+      # The hosted free models share one small daily allowance with the whole company and are often used up, so this one does most of
+      # the reading: gpt-oss-20b (Apache-2.0) on this machine, no key, no limit, about 3 minutes a text (as in autoship.yml).
+      - name: What no free model answered, gpt-oss-20b on this machine reads
         if: env.LEFT != '0'
         working-directory: 07-trading
-        env: { GH_TOKEN: "${{ github.token }}" }
+        env: { GH_TOKEN: "${{ github.token }}", KL_LOCAL_MODEL: ggml-org/gpt-oss-20b-GGUF, KL_LOCAL_NAME: local/gpt-oss-20b, KL_LOCAL_MAX_TOKENS: "3000", KL_LOCAL_TIMEOUT: "900", LEARN_ASK_MINUTES: "40" }
         run: |
-          bash ../00-hq/agents/local_llm.sh || true
-          KL_LOCAL_URL=http://127.0.0.1:8088 LEARN_ASK_MINUTES=10 timeout 1200 python3 -m learn.loop build /tmp/learn /tmp/items.json --last || true
+          bash ../00-hq/agents/local_llm.sh || echo "::warning::the model on this machine did not start"
+          KL_LOCAL_URL=http://127.0.0.1:8088 timeout 3300 python3 -m learn.loop build /tmp/learn /tmp/items.json --last
       - run: rm -rf /tmp/learn/.git
       - uses: actions/upload-artifact@v4
         with: { name: learn-read, path: /tmp/learn, retention-days: 3 }

@@ -65,6 +65,11 @@ def build(st: State, path: str, ask=None, last=False) -> dict:
         fresh = [(s, w) for s, w in a["rules"] if S.key(s) not in known]
         for s, w in fresh:
             known.add(S.key(s)); st.queue.append(dict(key=S.key(s), spec=s, why=w, source=it["title"], url=it["url"], model=a["model"], added=str(now())))
+        if not a["answered"]:                             # not read: it is not marked as read, and a book goes back to this page
+            b = st.state["cursor"].get("books", {}); left.append(it)
+            if it["kind"] == "book" and b.get("url") == it["url"]:
+                b["at"] = min(b["at"], int(it["id"].rsplit("#", 1)[1]))
+            continue
         rows.append(dict(at=str(now()), id=it["id"], kind=it["kind"], title=it["title"], url=it["url"], licence=it["licence"], read=it["read"], answered=a["answered"], model=a["model"] or "", rules=len(a["rules"]), new_rules=len(fresh)))
     Path(path).write_text(json.dumps(left)); st.add("sources.csv", rows); st.save()
     return dict(read=len(rows), left=len(left), rules=sum(r["new_rules"] for r in rows))

@@ -99,13 +99,13 @@ def test_loop_end_to_end(tmp_path, monkeypatch):
     st = loop.State(tmp_path / "s"); f = tmp_path / "items.json"; it = dict(id="u1", kind="paper", title="A paper", url="https://arxiv.org/abs/1", licence="x", read="summary only", text="buy the breakout"); f.write_text(json.dumps([it, dict(it, id="u2")]))
     ask = lambda items, fb: [dict(id=i["id"], model="m", answered=i["id"] == "u1", rules=[(spec.clean(RULE), "why")]) for i in items]  # noqa: E731
     a = loop.build(st, f, ask); assert a == dict(read=1, left=1, rules=1) and json.loads(f.read_text())[0]["id"] == "u2" and "buy the breakout" not in (tmp_path / "s" / "sources.csv").read_text()
-    assert loop.build(st, f, lambda i, b: [dict(id="u2", model=None, answered=False, rules=[])], last=True)["read"] == 1
+    assert loop.build(st, f, lambda i, b: [dict(id="u2", model=None, answered=False, rules=[])], last=True) == dict(read=0, left=1, rules=0)
     mk = Market(prices(days=120)); monkeypatch.setattr(judge, "numbers", lambda t, y, real=judge.numbers: dict(real(t, y), net_r=abs(real(t, y)["net_r"]) + 1))
     b = loop.test(st, mk, mixes=5); assert b["read_rules"] == 1 and b["looks"] == 1 and sum(b["verdicts"].values()) == 1
     tr = pd.read_csv(tmp_path / "s" / "trials.csv"); assert len(tr) == 1 and tr["look"].iloc[0] == 1 and tr.verdict.iloc[0] in ("pass", "watch", "fail")
     assert loop.test(loop.State(tmp_path / "s"), mk, mixes=2)["looks"] == 0                       # never a second look
     st = loop.State(tmp_path / "s"); c = loop.shadow(st, mk); assert c["offered"] == 0 and json.loads((tmp_path / "s" / "demo-candidates.json").read_text())["rules"] == []
-    assert "Read 2 papers" in report.write(st) and "simulated" in (tmp_path / "s" / "latest.md").read_text()
+    assert "Read 1 paper;" in report.write(st) and "simulated" in (tmp_path / "s" / "latest.md").read_text()
 
 
 def test_shadow_counts_only_trades_after_the_start(tmp_path):

@@ -1115,12 +1115,19 @@
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "desk-technicals",
-  "updated": "2026-12-25T06:21:25Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "BAJAJFINSV: Below 200-day average, falling; 1 month -2.9%, 3 months -1.3%, from 1-year high -13.3%.\nHINDALCO: Below 200-day average, falling; 1 month +1.9%, 3 months -6.5%, from 1-year high -19.8%.\nINDUSINDBK: Above 200-day average, rising; 1 month +3.1%, 3 months +3.9%, from 1-year high -7.1%.\nSHRIRAMFIN: Below 200-day average, falling; 1 month -12.2%, 3 months -12.9%, from 1-year high -22.8%.\nGOLDBEES: Below 200-day average, falling; 1 month -4.4%, 3 months -18.3%, from 1-year high -30.6%.\n\n1 name is above a rising average.\n\nTested base rate (A485): stocks above a rising 200-day average earned +3.4% per 3 months after costs, +0.55% over the index. This is past data, not a forecast.\n\nPaper research for Akhil's own use, not advice.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-25T08:52:48Z",
+  "kind": "reasoning",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 3
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Add the source link for each news fact listed for the five papers as required by the repo instructions.",
+  "draft_prev": "BAJAJFINSV: Below 200-day average, falling; 1 month -2.9%, 3 months -1.3%, from 1-year high -13.3%.\nHINDALCO: Below 200-day average, falling; 1 month +1.9%, 3 months -6.5%, from 1-year high -19.8%.\nINDUSINDBK: Above 200-day average, rising; 1 month +3.1%, 3 months +3.9%, from 1-year high -7.1%.\nSHRIRAMFIN: Below 200-day average, falling; 1 month -12.2%, 3 months -12.9%, from 1-year high -22.8%.\nGOLDBEES: Below 200-day average, falling; 1 month -4.4%, 3 months -18.3%, from 1-year high -30.6%.\n\n1 name is above a rising average.\n\nTested base rate (A485): stocks above a rising 200-day average earned +3.4% per 3 months after costs, +0.55% over the index. This is past data, not a forecast.\n\nPaper research for Akhil's own use, not advice.",
+  "best_rank": 13
  }
 ]

@@ -1,0 +1,45 @@
+{
+ "id": "tlb-loading-shapes",
+ "title": "Tab Lifeboat: grey shapes where saved tabs will appear, instead of the word Loading",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "waits": "builder",
+ "world": "b4",
+ "role": "eng-frontend",
+ "checker": "design-critic",
+ "proof": "the new test plus a before and after picture",
+ "ui_rules": [
+  "ux-2",
+  "ux-5",
+  "motion-12"
+ ],
+ "spec": {
+  "title": "Tab Lifeboat: grey shapes where saved tabs will appear, instead of the word Loading",
+  "why": "The popup and the saved page open with the word \"Loading…\" in an empty box, which looks unfinished.",
+  "change": "In 04-extensions/src/entrypoints/popup/index.html and 04-extensions/src/entrypoints/options/index.html replace each <li class=\"empty\">Loading…</li> with three <li class=\"skel\" aria-hidden=\"true\"></li> plus one <li class=\"sr\">Loading your saved tabs</li>, and keep the lists' ids and aria attributes. In 04-extensions/src/entrypoints/popup/style.css (the options page loads it too) add one .skel rule: height 56px, border-radius var(--r-btn), background var(--surface-2), margin 8px 0, a slow opacity change between 1 and .55 over 1.4s, and an @media (prefers-reduced-motion: reduce) rule that stops it. Never touch other rules. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test checks that no Loading… text is left in either page, that each of the three lists has three .skel rows, that .skel is defined once and that reduced motion switches its animation off.",
+  "files": [
+   "04-extensions/src/entrypoints/popup/index.html",
+   "04-extensions/src/entrypoints/options/index.html",
+   "04-extensions/src/entrypoints/popup/style.css"
+  ],
+  "new_files": [
+   "04-extensions/src/tests/test_loading_shapes.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 04-extensions/src/tests/test_loading_shapes.py"
+  ],
+  "world": "b4",
+  "priority": "P0",
+  "role": "eng-frontend",
+  "ui_rules": [
+   "ux-2",
+   "ux-5",
+   "motion-12"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T02:33:59+00:00",
+ "at": "2026-12-25T02:33:59+00:00"
+}

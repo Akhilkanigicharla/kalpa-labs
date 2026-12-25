@@ -1,0 +1,84 @@
+# A585 Quant-grade gold brain: plan and choice rule (written 25 Dec 2026, before any result)
+
+Akhil, 25 Dec 8:46 AM IST: "I am saying quant level ml best version ... use your best resources and fix them according
+to my ask". Research only: no server, no orders, no preset. Nothing goes on the demo without his yes to the numbers.
+
+## 1. Faults found in the earlier brain tests, fixed here
+| Fault | Where | Fix |
+|---|---|---|
+| Order-block zone marked dead up to 1 hour before the H1 bar that kills it has closed (sees later prices) | reel_patterns_ob.ob_zones, used by final_features G2 | gq_inputs.ob_zones: a zone dies at the close of that bar |
+| Dollar index used the day after its date. The Fed publishes H.10 once a week, Mondays 4:15 PM New York | quant_ml_parts.macro | usable from the Wednesday after the week it belongs to |
+| Real and nominal yields, VIX used over the weekend before they are out | quant_ml_parts.macro | usable from midnight after the next business day |
+| CFTC positions usable Friday 3:00 PM New York; they are released at 3:30 PM, and weeks later in the 2018-19 and 2025 government shutdowns | final_features G7 | usable from Saturday 00:00; shutdown weeks only from 9 Mar 2019 / 1 Jan 2026 |
+| Lot sizer tested with fractions of the minimum lot. The bot rounds to 0.01 lot and SKIPS a trade when 0.01 lot risks more than 2x the budget, so a "0.5x" trade is often no trade | size_brain_export, final_brain | gq_sim.account uses the bot's own Lot() rule |
+| No overnight fee (swap) | all exits research | demo broker's logged $12.60 (buy) / $4.60 (sell) per lot per night, three nights on Wednesday |
+| Daily limits not applied after the exits changed | final_brain | 10 trades a day, 2 losses a setup a day, 2 open a setup, 1% day stop, 2% open risk, as the preset |
+
+## 2. What is tested
+- **Entries:** the demo's own entries (v2.0 list: v1.9 setups + forecast gate), OANDA 1-minute, 2010 to 11 Dec 2026.
+- **Exits:** simulated minute by minute with his two rules always on: a losing trade ends only at its stop
+  (research/no_loss_close.py) and the first lock is entry + max(0.05R, 2 spreads + $0.10).
+  A his rule; C +0.5R to breakeven then the setup's own exit; D C plus +0.5R locked at +1.5R; B v2.2 (first lock at +1.5R).
+  Menu R = A, C, D: every trade follows his breakeven rule. Menu F = A, B, C, D, as the demo's exit brain may pick B now.
+- **Costs:** spread $0.20, slippage $0.05 on stops and $1.00 after market pauses and at 8:30 AM / 2:00 PM New York,
+  swap. "Double" adds another $0.20 an ounce to every trade. All choices are made on DOUBLE costs.
+- **Label:** the trade's net R at double costs under each exit (triple barrier: first of stop/lock, own exit, time),
+  clipped to -1.5..8. The brain is a meta-label: the setups say where and which way, the brain picks exit and size.
+- **Inputs:** Q = every idea from Akhil's list that can be read at the entry minute (top-down 4H/1H/15M/5M, order
+  blocks, FVG, candles, VWAP + RVOL, EMA 9/21/50, Turtle range, opening/closing candle, sessions, levels, psychology,
+  news tone) + volatility regime (ATR rank, 2-state HMM, forward-filtered) + official macro (dollar, real and nominal
+  10-year yields, VIX, CFTC gold positions, scheduled US news). E10 = the 10 the EA has now. E20 = the 20 of Q with the
+  most LightGBM gain on trades closed before 2014 only, fixed for all years.
+- **Look-ahead test, on every input:** for 60 random entries, all prices from the entry minute on are replaced by
+  rubbish and the inputs are rebuilt. An input that changes on any of them is dropped from the run and named.
+
+## 3. Models (8), policies (4): 32 versions, all listed, none added later
+base (shrunken average per setup) · ridge on Q · LightGBM on E10 · on E20 · on Q (5 seeds) · TabICLv2 on Q (tabular
+foundation model) · GRU on the last 96 M15 bars + Q (sequence model) · ENS = plain average of ridge, LightGBM Q, TabICLv2, GRU.
+Each predicts net R for every exit; the exit with the highest prediction in the menu (R or F) is used.
+- Size-only: top third of predictions 1.5x, middle 1x, bottom third 0.5x but never under 0.01 lot when 1x would trade
+  (every trade kept, as Akhil chose on 24 Dec).
+- May-skip: the same, and a bottom-third trade with a negative prediction is skipped. Needs Akhil's own yes, because he
+  chose to keep the trades.
+- Thirds come from the previous two years' out-of-sample predictions, never from the test year.
+
+## 4. Testing
+Walk-forward by year, test years 2015-2026. Training uses only trades whose every exit had closed 10 days before the
+year starts (purged + embargo). 2015-2016 only warm up the size thirds. **Choosing uses 2017-2024 only.** 2025 to Dec
+2026 was already looked at twice, so it is a weak check. The real unseen test is the demo from Monday 28 Dec.
+Compared on the same years, costs and account rules: demo now (exit brain A/B + sizer, refitted each year), his rule
+alone, v2.2 alone, C, D, and the setups' own exits (does not follow his rule, for reference).
+
+## 5. Choice rule (fixed now)
+A version is **good enough for the demo** when, on 2017-2024 at double costs, all hold:
+1. profit above zero and above the demo setup's;
+2. worst drop at most 1.10x the demo setup's;
+3. better than the demo setup in at least 5 of the 8 years;
+4. a 20-day block bootstrap of the daily difference is above zero in at least 90% of 5,000 draws;
+5. beats at least 95 of 100 copies whose predictions were shuffled between trades of the same setup and year;
+6. probability of backtest overfitting (CSCV, 16 blocks, all 32 versions) at most 30%.
+Among those, the highest profit / worst drop at double costs is chosen; menu R wins a tie within 5%.
+Then the weak check: on 2025-2026 it must make at least the demo setup's profit at double costs, with a drop at most
+1.25x. If it fails, nothing is offered and the next version down is NOT tried.
+**Good enough to talk about real money** also needs a deflated Sharpe above 0.95 (all versions ever tried counted: 136
+logged trials + about 80 on 24-25 Dec + these 32 = 250) and several weeks of demo profit. That switch is Akhil's own.
+Random entries: the same number of trades at the same minute of day on random days with the same side, stop and exit,
+100 times, to see whether the entries themselves have an edge under his rule.
+If nothing passes, the report says so and says what would be needed.
+If TabICLv2, the GRU or ENS wins, the EA cannot run it directly: LightGBM is trained to copy it and that copy must pass
+rules 1-6 itself before it is offered.
+
+## 6. Research used (checked 25 Dec 2026)
+| Source | Licence | Taken |
+|---|---|---|
+| soda-inria/tabicl, TabICLv2 (arXiv 2602.11139), 1,561 stars | BSD-3 (code and weights) | the tabular foundation model |
+| Prior-Labs TabPFN 2.5 / 3.5; google/tabfm 1.1 | non-commercial weights | not used: trading his money is not research use |
+| nvidia/Kumo-Tabular | OpenMDW 1.1 | allowed, not used: one foundation model was fixed in the plan |
+| BeyondArena (arXiv 2606.30410), 142 datasets | paper | trees still win on time-ordered data, so LightGBM stays the main model |
+| Pretrained time-series models on returns (arXiv 2606.27100); our own A557 benchmark | paper | gains over a random walk are small and rare: no foundation price forecaster is used as a signal |
+| Meta-labelling with experts (arXiv 2612.08107) | paper | small gains, no model best everywhere: average the models, do not pick one by eye |
+| Lopez de Prado, AFML (triple barrier, meta-label, purge + embargo); Bailey & Lopez de Prado (deflated Sharpe, CSCV) | books, papers | labels, testing, choice rule; own code |
+| eslazarev/purged-cross-validation 71 stars, skfolio 2,816 stars | MIT, BSD-3 | read for method, not installed |
+| microsoft/qlib 51,403 stars | MIT | yearly rolling refit idea; its stack is for many stocks |
+| hudson-and-thames/mlfinlab 4,993 stars | not open | not used |
+| Fed H.10 / H.15, CFTC release pages | official | release times in section 1 |

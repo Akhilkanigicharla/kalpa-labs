@@ -5,6 +5,7 @@ profit rule (exit A: +0.5R -> entry + costs, then steps) and with v2.2 (exit B):
   now:    the setup's own exit (time, channel, trend, day-end, bailout) closes the trade at market, in profit or loss.
   v2.5:   the own exit closes only if the trade is at entry + $0.10/oz or better; a trade in loss is left to its stop and
           closed the first minute it is back at entry + $0.10/oz (the EA retries the exit every second).
+Own exits fill at the minute's open less the same slippage as a stop.
 Stop fills: at the stop, or at the bar's open if price jumped past it, then worse by $0.05/oz, or by $1.00/oz on the
 first minute after a market pause over 30 minutes (weekends, holidays) and in the two minutes after 8:30 AM and
 2:00 PM New York time on every weekday (US data and Fed times; on most days nothing is released, so this is harsh).
@@ -57,15 +58,16 @@ def manage2(o, h, l, slip, a, x, s, entry, stop, r_orig, v, spread, nlc, buf):
                 px = tgt
                 if (s > 0 and oi > tgt) or (s < 0 and oi < tgt):
                     px = oi
-                return s * (px - entry) / risk, i, peak, 3, 0.0
+                return s * (px - s * slip[i] - entry) / risk, i, peak, 3, 0.0
             continue
         if i == x:
-            r_own = r_orig if cur == stop else s * (oi - entry) / risk
+            fill = oi - s * slip[i]                                   # a market close slips like a stop (A583 check 5)
+            r_own = s * (fill - entry) / risk
             if nlc and s * (oi - entry) < buf:
                 held = True
                 tgt = entry + s * buf
                 if (s > 0 and fav >= tgt) or (s < 0 and fav <= tgt):
-                    return buf / risk, i, peak, 3, 0.0
+                    return (buf - slip[i]) / risk, i, peak, 3, 0.0
                 continue
             return r_own, i, peak, 0, 0.0
         pk = s * (fav - entry) / risk

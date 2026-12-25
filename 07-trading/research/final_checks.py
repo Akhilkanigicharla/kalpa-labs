@@ -1,0 +1,127 @@
+"""A586 (25 Dec 2026): the checks the coordinator asked for before Monday, on the EA's real cost floor.
+
+  table:     his rule (exit A), v2.2 (exit B), exit brain (A or B per trade, walk-forward) and exit brain + lot sizer, test
+             years 2018-2026 (each year trains only on trades closed before it), normal and double costs, worst drop,
+             losing years; both "now" (the setup's own exit may close in loss) and v2.5 (his rule: never closes in loss).
+             2025-2026 has been looked at twice before, so it is a weak check and is shown on its own line.
+  leftovers: every trade the v2.5 bot still closes below entry, with its time, setup, and the slippage at that minute.
+  gaps:      worst single trade and the worst weekend (all losers held over one weekend, loss past their stops).
+Same trades, prices, lock floor and slippage as research/no_loss_close.py. Usage (from 07-trading):
+python3 research/final_checks.py /tmp/oanda_m1.parquet. Research only. Demo only."""
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE)); sys.path.insert(0, str(HERE / "validation"))
+import exit_brain as EB  # noqa: E402
+import exit_brain_export as EX  # noqa: E402
+import exits_v23 as X  # noqa: E402
+import final_brain as FB  # noqa: E402
+import no_loss_close as NL  # noqa: E402
+
+
+def table_row(t, r, e, size, mask, idx):
+    lotk = t.risk_px.values * t.lot.values * 100.0 * size
+    usd = (r * lotk)[mask]; c2 = usd - (20.0 * t.lot.values * size)[mask]
+    out = {}
+    for tag, v in (("normal", usd), ("double", c2)):
+        s = pd.Series(v, index=pd.DatetimeIndex(idx[e][mask])).sort_index(); eq = s.cumsum().values
+        yrs = pd.Series(v, index=t.t_in.dt.year.values[mask]).groupby(level=0).sum()
+        out[tag] = dict(usd=round(float(v.sum())), max_dd=round(float((np.maximum.accumulate(eq) - eq).max())),
+                        losing_years=int((yrs < 0).sum()), years=len(yrs))
+    out["trades"] = int(mask.sum()); out["losers"] = int((r[mask] < 0).sum())
+    return out
+
+
+def floor_compare(t, r, e, size, mask, idx, start=9748.40, floor=9300.0):
+    """Akhil 25 Dec "Remove the floor": the demo from today's balance, on 2018-2026 trades at double costs, closed-trade
+    equity. With the floor the account stops for good the first time equity is at or below $9,300 (its open trades
+    would be closed there too; that is left out, so the floor case is if anything kinder than real)."""
+    lotk = t.risk_px.values * t.lot.values * 100.0 * size
+    c2 = (r * lotk - 20.0 * t.lot.values * size)[mask]
+    s = pd.Series(c2, index=pd.DatetimeIndex(idx[e][mask])).sort_index(); eq = start + s.cumsum()
+    yrs = s.groupby(s.index.year).sum(); out = {"no floor": dict(end=round(float(eq.iloc[-1])), lowest=round(float(eq.min())),
+          worst_drop=round(float((eq.cummax() - eq).max())), worst_year=round(float(yrs.min())), worst_year_is=int(yrs.idxmin()))}
+    hit = np.flatnonzero(eq.values <= floor)
+    if len(hit):
+        k = hit[0]; q = eq.iloc[:k + 1]; y = s.iloc[:k + 1].groupby(s.index[:k + 1].year).sum()
+        out["with $9,300 floor"] = dict(stopped_on=str(eq.index[k].date()), end=round(float(q.iloc[-1])), worst_drop=round(float((q.cummax() - q).max())),
+                                         worst_year=round(float(y.min())), trades_missed=int(len(s) - k - 1))
+    else:
+        out["with $9,300 floor"] = dict(stopped_on=None, note="never reached $9,300: same as no floor")
+    return out
+
+
+def main(path):
+    import live_gates as L
+    m = L.load(path); o, h, l = m.open.values, m.high.values, m.low.values; idx = m.index.values; atr = X.atr_m15(m)
+    d = pd.read_csv(HERE / "validation" / "final-bot-account-trades.csv", parse_dates=["t_in", "t_out"])
+    t = d[d.variant == "v1.8"].sort_values("t_in").reset_index(drop=True)
+    t = t[(t.t_in >= m.index[0]) & (t.t_out <= m.index[-1])].reset_index(drop=True); t["risk_px"] = (t.entry - t.stop).abs()
+    a = np.searchsorted(idx, t.t_in.values); x = np.minimum(np.searchsorted(idx, t.t_out.values), len(idx) - 1)
+    s = np.where(t.side.astype(str).isin(["1", "buy", "1.0"]), 1, -1); slip = NL.slip_array(m.index)
+    res = {}
+    for mode, nlc in (("now", False), ("v2.5", True)):
+        R, P, E, K, B = {}, {}, {}, {}, {}
+        for k, nm in (("A", EB.A_NAME), ("B", EB.B_NAME)):
+            v = np.array(X.VARIANTS[nm], dtype=np.float64)
+            out = [NL.manage2(o, h, l, slip, int(a[j]), int(x[j]), int(s[j]), float(t.entry.iat[j]), float(t.stop.iat[j]),
+                              float(t.r.iat[j]), v, X.SPREAD, nlc, NL.BUF) for j in range(len(t))]
+            r, ei, pk, kd, bey = (np.array(z) for z in zip(*out))
+            R[k], P[k], K[k], B[k] = r, pk, kd.astype(int), bey; E[k] = idx[ei.astype(int)].astype("datetime64[ns]")
+        res[mode] = (R, P, E, K, B)
+    names = sorted(t.name.unique())
+    R0, _, E0, _, _ = res["now"]
+    base = EB.features(m, atr, t, a, s, R0["A"], R0["B"], E0["A"], E0["B"])[EX.FEATS].copy()
+    base["setup"] = t.name.map({n: i for i, n in enumerate(names)}).astype(float)
+    tin = t.t_in.values
+    for mode in ("now", "v2.5"):
+        R, P, E, K, B = res[mode]
+        closed = np.maximum(E["A"], E["B"])
+        spans = [(closed < np.datetime64(f"{y}-01-01"), (tin >= np.datetime64(f"{y}-01-01")) & (tin < np.datetime64(f"{y + 1}-01-01")))
+                 for y in range(2018, 2027)]
+        test = (tin >= np.datetime64("2018-01-01")); weak = tin >= np.datetime64("2025-01-01"); early = test & ~weak
+        ones = np.ones(len(t))
+        rows = {"his rule (exit A)": (R["A"], np.searchsorted(idx, E["A"]), ones),
+                "v2.2 (exit B)": (R["B"], np.searchsorted(idx, E["B"]), ones)}
+        eb = FB.system(base.values, R, P, E, ["A", "B"], spans, sized=False)
+        ebs = FB.system(base.values, R, P, E, ["A", "B"], spans, sized=True)
+        rows["exit brain (A or B)"] = (eb[0], np.searchsorted(idx, eb[2]), ones)
+        rows["exit brain + lot sizer"] = (ebs[0], np.searchsorted(idx, ebs[2]), ebs[3])
+        for name, (r, e, size) in rows.items():
+            e = np.minimum(e, len(idx) - 1)
+            if mode == "v2.5":
+                print("FLOOR", name, json.dumps(floor_compare(t, r, e, size, test, idx)), flush=True)
+            for span, mk in (("2018-2026", test), ("2018-2024", early), ("2025-2026 weak check, seen twice", weak)):
+                print("TABLE", mode, "|", name, "|", span, json.dumps(table_row(t, r, e, size, mk, idx)), flush=True)
+    # leftovers and gaps, v2.5, his rule and v2.2
+    R, P, E, K, B = res["v2.5"]
+    lotk = t.risk_px.values * t.lot.values * 100.0
+    for k in ("A", "B"):
+        e = np.searchsorted(idx, E[k]); bad = ((K[k] == 0) | (K[k] == 3)) & (R[k] < 0)
+        print("LEFTOVER", k, "count", int(bad.sum()), flush=True)
+        for j in np.flatnonzero(bad)[:40]:
+            print("LEFTOVER_TRADE", k, json.dumps(dict(t_in=str(t.t_in.iat[j]), exit=str(pd.Timestamp(E[k][j])), setup=t.name.iat[j],
+                  kind=["own exit", "", "", "held then flat"][K[k][j]] if K[k][j] in (0, 3) else int(K[k][j]), r=round(float(R[k][j]), 3),
+                  usd=round(float(R[k][j] * lotk[j]), 2), slip_at_minute=float(slip[e[j]]), stop_dist=round(float(t.risk_px.iat[j]), 2))), flush=True)
+        usd = R[k] * lotk; w = int(np.argmin(usd))
+        print("WORST_TRADE", k, json.dumps(dict(t_in=str(t.t_in.iat[w]), exit=str(pd.Timestamp(E[k][w])), setup=t.name.iat[w], usd=round(float(usd[w]), 2),
+              r=round(float(R[k][w]), 2), past_stop_usd=round(float(B[k][w] * lotk[w]), 2))), flush=True)
+        ex = pd.DatetimeIndex(E[k]); gap_bar = np.r_[True, np.diff(idx).astype("timedelta64[m]").astype(int) > 30][e]
+        held_wk = gap_bar & (ex.weekday == 6) | gap_bar & (ex.weekday == 0) & (ex.hour < 2)
+        wk = pd.Series((usd * held_wk), index=ex.to_period("W")).groupby(level=0).sum()
+        pst = pd.Series(B[k] * lotk * held_wk, index=ex.to_period("W")).groupby(level=0).sum()
+        print("WEEKEND_GAPS", k, json.dumps(dict(trades_stopped_at_reopen=int(held_wk.sum()), worst_weekend_loss_usd=round(float(wk.min()), 2),
+              worst_weekend=str(wk.idxmin()), worst_weekend_past_stop_usd=round(float(pst.max()), 2),
+              worst_single_gap_trade_usd=round(float(usd[held_wk].min()) if held_wk.any() else 0.0, 2))), flush=True)
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main(*sys.argv[1:]))

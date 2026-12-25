@@ -61,3 +61,41 @@ def test_presets():
     assert {k: v for k, v in v25b.items() if v25.get(k) != v} == {"inp_MixExitBrain": "0"}
     wf = (Path(__file__).resolve().parents[2] / ".github" / "workflows" / "gold-bot-deploy.yml").read_text()
     assert "Demo_v25_noloss_10K.set" in wf and "Demo_v25b_rule_10K.set" in wf
+
+
+def test_floor_off_switch_v26():
+    """A588: Akhil 25 Dec "Remove the floor" (demo). With inp_FloorOff the floor is $1, every floor close, the lock and
+    the floor checks are skipped; default off, so real-money presets keep their floor."""
+    cfg = (SRC / "Core" / "CConfig.mqh").read_text()
+    assert re.search(r"input bool\s+inp_FloorOff\s*=\s*false", cfg)
+    assert "EquityFloor     = inp_FloorOff ? 1.0 : (inp_EquityFloor != 0) ? inp_EquityFloor" in cfg
+    assert "if(!inp_FloorOff && EquityFloor <= inp_AccountSize" in cfg and "floor_off=%d" in cfg
+    pf = (SRC / "Guards" / "CPropFirmGuard.mqh").read_text()
+    assert "if(m_lock_engaged && !inp_FloorOff)" in pf and "if(!inp_FloorOff && ctx.equity > 0.0 && ctx.equity <= FloorNow())" in pf
+    g = (SRC / "Guards" / "CGuardCoordinator.mqh").read_text()
+    assert "if(!inp_FloorOff && eq <= FloorNow())" in g and "if(!inp_FloorOff && current_equity > 0.0 && current_equity <= FloorNow())" in g
+    # every other floor use compares against FloorNow()/Config.EquityFloor, which is $1 with the switch on
+    eq_guard = (SRC / "Guards" / "CEquityGuard.mqh").read_text()
+    assert "double floor = Config.EquityFloor;" in eq_guard and "if(m_tier3_threshold <= 0.0)" in eq_guard   # tier 3 = $1 > 0: no init error
+    mix = (SRC / "Execution" / "CMixEngine.mqh").read_text(); ps = (SRC / "Execution" / "CPositionSizer.mqh").read_text()
+    assert "if(at_stops < FloorNow())" in mix and "if(equity <= FloorNow())" in ps
+    v25, v26 = _sets("Demo_v25_noloss_10K.set"), _sets("Demo_v26_nofloor_10K.set")
+    assert {k: v for k, v in v26.items() if v25.get(k) != v} == {"inp_FloorOff": "1"} and set(v25) <= set(v26)
+    for real in P.glob("E8_*.set"):
+        assert _sets(real.name).get("inp_FloorOff", "0") in ("0", "false")
+
+
+def test_floor_crossing_both_ways():
+    """$9,300 crossing in both directions, on a line-by-line Python mirror of the floor checks (MetaTrader's own
+    tester cannot run here): with the switch on nothing fires at, below or back above $9,300; with it off the old
+    floor fires below and only below."""
+    def fires(eq, off, floor=9300.0):
+        f = 1.0 if off else floor
+        fast = (not off) and eq <= f                       # CGuardCoordinator FastSafetyCheck + equity fast check
+        lock = (not off) and eq > 0 and eq <= f            # CPropFirmGuard P1
+        tier3 = eq <= f                                    # CEquityGuard tier 3 (threshold = floor)
+        room = eq < f                                      # CMixEngine floor room / CPositionSizer
+        return fast or lock or tier3 or room
+    path = [9748.4, 9400, 9300.01, 9300, 9299.99, 9000, 8000, 9299.99, 9300, 9500, 9748.4]
+    assert not any(fires(e, True) for e in path)
+    assert [fires(e, False) for e in path] == [e <= 9300 for e in path]

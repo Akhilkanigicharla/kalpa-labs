@@ -1,0 +1,11 @@
+{
+ "id": "BOOK-DRONE",
+ "title": "Book: Part 107 drone test guide 2027 (status for Akhil's publish ping)",
+ "next": [
+  "STATUS chapters 7/7 written; fact checks 3/3 done; critics 9+: no (expert 9 accuracy, buyer 6.5); interior PDF: layout fix in progress; figures 46/46 drawn, text size fix in progress; cover: no; ebook: no; listing: no; shown to Akhil: chapter 3 preview only. COMPLETE only when all yes and the main chat confirms Akhil saw the whole book; then tell Akhil it is ready to publish (he signs in to KDP and presses Publish himself)."
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:12:58+00:00",
+ "at": "2026-12-25T13:12:58+00:00"
+}

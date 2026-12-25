@@ -1,0 +1,12 @@
+{
+ "id": "MKT343",
+ "title": "Checker fails wrong product claims",
+ "next": [
+  "remove .github/workflows/agents-redo.yml, then ask Akhil to merge PR 343"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:09:04+00:00",
+ "pr": 343,
+ "at": "2026-12-25T07:09:04+00:00"
+}

@@ -16,8 +16,36 @@ class CraftSkills(unittest.TestCase):
     def test_security_dept_gets_security_audit(self):
         self.assertIn("security-audit", C.craft_rules("review", {"dept": "security"}))
 
-    def test_a_plain_reviewer_gets_no_block(self):
-        self.assertEqual(C.craft_rules("review", {"dept": "quality"}), "")
+    def test_a_dept_with_no_fitting_pack_gets_no_block(self):
+        # finance and legal have no free reel/vendor pack that fits; they are "checked, no change"
+        self.assertEqual(C.craft_rules("review", {"dept": "finance"}), "")
+        self.assertEqual(C.craft_rules("legal", {"dept": "legal"}), "")
+
+    def test_quality_and_eng_reviewers_get_review_craft(self):
+        q = C.craft_rules("review", {"dept": "quality"})
+        self.assertIn("code-review-and-quality", q)
+        self.assertIn("verification-loop", q)
+        e = C.craft_rules("code", {"dept": "eng"})
+        for s in ("test-driven-development", "code-review-and-quality"):
+            self.assertIn(s, e)
+
+    def test_any_writing_job_gets_the_reel_copy_packs(self):
+        for dept in ("sales", "content", "customer", "marketing"):
+            block = C.craft_rules("copy", {"dept": dept})
+            self.assertIn("copywriting", block)
+            self.assertIn("copy-editing", block)
+
+    def test_image_and_reel_jobs_get_prompt_master_and_video_edit(self):
+        self.assertIn("prompt-master", C.craft_rules("mkt_image", {"dept": "design"}))
+        reel = C.craft_rules("mkt_reel", {"dept": "marketing"})
+        self.assertIn("prompt-master", reel)
+        self.assertIn("video-edit", reel)
+
+    def test_block_never_exceeds_the_cap(self):
+        for kind in ("mkt_image", "mkt_copy", "code", "review", "mkt_reel"):
+            for dept in ("design", "marketing", "eng", "quality", "security"):
+                n = C.craft_rules(kind, {"dept": dept}).count("\n- ")
+                self.assertLessEqual(n, C.CAP, f"{dept}/{kind} over cap")
 
     def test_missing_skill_file_drops_out(self):
         self.assertEqual(C.skill_gist("no-such-skill-xyz"), "")

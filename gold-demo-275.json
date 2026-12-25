@@ -1,0 +1,13 @@
+{
+ "id": "gold-demo-275",
+ "title": "Gold demo bot: version 2.6 on practice money",
+ "next": [
+  "Monday 28 Dec after the market opens: check the lot sizes, the clock line and the first lines that leave a losing trade to its stop",
+  "finish the brain plus sizer row and the last 12 months table; the switch to real money is Akhil's own"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:14:39+00:00",
+ "pr": 275,
+ "at": "2026-12-25T07:14:39+00:00"
+}

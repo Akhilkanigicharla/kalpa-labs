@@ -252,7 +252,10 @@ FACTS_FILE = "00-hq/agents/company-facts.md"
 def company_facts(root=ROOT):
     """12 Dec 2026: the locked company facts (prices, what is on sale, refunds) every agent and every judge reads first."""
     try:
-        return open(os.path.join(root, FACTS_FILE), encoding="utf-8").read()[:3300].strip()  # 25 Dec: +QR Pro + SearchMyAIChats lines; 3300 keeps the "Always" guardrails (no fake counts, SEBI) from being cut, still small for free models
+        raw = open(os.path.join(root, FACTS_FILE), encoding="utf-8").read()
+        if len(raw) > 3300:  # don't truncate silently: the file grew past the cap; the "Always" guardrails sit at the TOP so they still survive, but warn so it gets trimmed (test_quality gates the raw length too)
+            print(f"WARNING: {FACTS_FILE} is {len(raw)} chars, over the 3300 cap; agents saw it cut. Trim it.", file=sys.stderr)
+        return raw[:3300].strip()  # cap keeps the prompt small for free models; guardrails are first in the file, so this cap never cuts them
     except OSError:
         return ""
 

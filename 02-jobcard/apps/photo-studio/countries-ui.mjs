@@ -27,7 +27,10 @@ export function drawCountries(state, metrics, use) {
     let results;
     try { results = checkAll(state.specs, { image: state.img, box: state.box, metrics }); } catch { box.hidden = true; return; }
     const n = countLevels(results);
-    $('ctrySum').textContent = `${n.ready} fit with their own crop, ${n.fix} fit after a fix here, ${n.retake} need a new photo. Checked against each rule the app holds; only the office decides.`;
+    const others = results.filter(r => r.spec.id !== state.spec.id && r.level !== 'retake'), other = others.length, fixes = others.filter(r => r.level === 'fix').length;
+    // Lead with what the person can do; the counts follow. Checked against the app's rules; only the office decides.
+    $('ctrySum').textContent = (other ? `This photo also works for ${other} other document${other > 1 ? 's' : ''}` + (!fixes ? '.' : fixes === other ? ' after one fix here.' : `, ${fixes} of them after one fix here.`)
+      : 'This photo does not fit the other documents yet; the reason for each is below.') + ' Checked against each rule the app holds; only the office decides.';
     const list = $('ctryList'); list.textContent = '';
     for (const level of ['ready', 'fix', 'retake']) {
       const group = results.filter(r => r.level === level);

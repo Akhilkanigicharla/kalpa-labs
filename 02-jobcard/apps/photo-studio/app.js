@@ -3,7 +3,7 @@ import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, mmTo
 import { photoChecks } from './quality.mjs';
 import { levelAngle } from './adjust.mjs';
 import { analyse } from './vision.mjs';
-import { openLive, wireLive } from './camera.mjs'; import { drawCountries } from './countries-ui.mjs';
+import { openLive, wireLive } from './camera.mjs'; import { drawCountries } from './countries-ui.mjs'; import { showExample } from './example.mjs';
 import { rotated, drawRotated, measure, workHeadBox, compose } from './studio.mjs';
 import { refreshPay, restore, mark, isPaid, waitPay } from './pay-ui.mjs';
 import { esc, range, ICON_OK, ICON_WARN, ICON_DOWN, drawChecks, download, jpg, drawThumb } from './ui-util.mjs';
@@ -37,7 +37,7 @@ async function loadSpecs() {
 
 function pickSpec(id) {
   const s = state.specs.find(x => x.id === id);
-  state.spec = s; try { localStorage.setItem('kps-spec', id); } catch { /* private mode: nothing kept */ }
+  state.spec = s; showExample(s); try { localStorage.setItem('kps-spec', id); } catch { /* private mode: nothing kept */ }
   const head = s.head_mm ? `${range(s.head_mm)} mm, chin to top of head`
     : s.head_pct ? `${range(s.head_pct)}% of photo height` : 'No number stored (general size used)';
   const dig = s.digital

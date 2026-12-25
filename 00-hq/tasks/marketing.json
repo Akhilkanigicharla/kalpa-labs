@@ -8,7 +8,7 @@
   "kind": "reasoning",
   "title": "Campaign brief: M-tips-b3-2026w51",
   "details": "Follow your SOP. Write the campaign brief for this card.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51",
   "stage": "brief",
@@ -41,7 +41,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/M-tips-b3-2026w51-brief.md"
+  "output": "00-hq/knowledge/M-tips-b3-2026w51-brief.md",
+  "reviewed": "2026-12-25T21:15:56Z",
+  "review_note": "Grounded brief, banned claims listed"
  },
  {
   "id": "M-tips-b3-2026w51-proof",
@@ -52,7 +54,7 @@
   "kind": "reasoning",
   "title": "Proof points from the files: M-tips-b3-2026w51",
   "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51",
   "stage": "proof",
@@ -80,7 +82,9 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/M-tips-b3-2026w51-proof.md"
+  "output": "00-hq/knowledge/M-tips-b3-2026w51-proof.md",
+  "reviewed": "2026-12-25T21:15:57Z",
+  "review_note": "Proof points cite PLAN.md and gtm/README.md accurately"
  },
  {
   "id": "M-tips-b3-2026w51-copy",
@@ -91,7 +95,7 @@
   "kind": "copy",
   "title": "3 English posts: M-tips-b3-2026w51",
   "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): A simple daily study routine for working aspirants; How to keep a study streak when you miss a day; Recall practice: close the book and write what you remember. Call to action: join the Kalpa Labs Telegram channel.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "review",
+  "status": "done",
   "created": "2026-12-18T00:00:00Z",
   "campaign": "M-tips-b3-2026w51",
   "stage": "copy-r1-old",
@@ -118,7 +122,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/M-tips-b3-2026w51-copy.md"
+  "output": "00-hq/knowledge/M-tips-b3-2026w51-copy.md",
+  "reviewed": "2026-12-25T21:15:57Z",
+  "review_note": "3 English posts clean, no banned claims"
  },
  {
   "id": "M-tips-b3-2026w51-telugu",
@@ -161,7 +167,7 @@
   "id": "M-tips-b3-2026w51-pack-r1",
   "world": "marketing",
   "priority": "P1",
-  "status": "review",
+  "status": "done",
   "owner": "Lens",
   "kind": "copy",
   "title": "Marketing pack for legal review: posts, page and outreach (M-tips-b3-2026w51)",
@@ -173,7 +179,9 @@
   "product": null,
   "camp_world": "b3",
   "created": "2026-12-18T00:00:00Z",
-  "updated": "2026-12-18T00:00:00Z"
+  "updated": "2026-12-18T00:00:00Z",
+  "reviewed": "2026-12-25T21:15:55Z",
+  "review_note": "Grounded in b3.json/gtm; English+Telugu clean, no banned claims"
  },
  {
   "id": "M-tips-b3-2026w51b-audience",
@@ -778,7 +786,7 @@
   "id": "M-tips-b3-2026w51b-pack-r1",
   "world": "marketing",
   "priority": "P1",
-  "status": "review",
+  "status": "done",
   "owner": "Lens",
   "kind": "copy",
   "title": "Marketing pack for legal review: posts, page and outreach (M-tips-b3-2026w51b)",
@@ -790,7 +798,9 @@
   "product": null,
   "camp_world": "b3",
   "created": "2026-12-18T00:00:00Z",
-  "updated": "2026-12-18T00:00:00Z"
+  "updated": "2026-12-18T00:00:00Z",
+  "reviewed": "2026-12-25T21:15:55Z",
+  "review_note": "Grounded in products.json; EN+TE+HI backcheck OK, carousel+reel clean"
  },
  {
   "id": "M-b3-tracker-2026w51-proof",

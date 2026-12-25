@@ -1,0 +1,49 @@
+name: Render marketing Reels (MP4)
+on:
+  workflow_dispatch:
+    inputs:
+      use_tts:
+        description: "Generate Indian-English voiceover with edge-tts"
+        required: false
+        default: "true"
+  push:
+    paths:
+      - "00-hq/marketing/autopilot/render_reel.py"
+      - "00-hq/marketing/autopilot/test_render_reel.py"
+      - ".github/workflows/render-reels.yml"
+permissions: { contents: read }
+concurrency: { group: "render-reels-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Install ffmpeg, Pillow, and edge-tts
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          python -m pip install -q pillow==11.1.0 edge-tts==7.0.0
+      - name: Test reel parser
+        run: python -m unittest 00-hq/marketing/autopilot/test_render_reel.py -v
+      - name: Render product Reels to 1080x1920 MP4
+        run: |
+          mkdir -p out/reels
+          TTS_FLAG=""
+          if [ "${{ github.event.inputs.use_tts }}" = "false" ]; then TTS_FLAG="--no-tts"; fi
+          for s in \
+            00-hq/knowledge/M-b4-tab-lifeboat-2026w52-reel.md \
+            00-hq/knowledge/M-b3-tracker-2026w52-reel.md \
+            00-hq/knowledge/M-b8-map-story-launch-reel-r3.md \
+            00-hq/knowledge/M-b8-pinveil-launch-reel-r3.md; do
+            base=$(basename "$s" .md)
+            python 00-hq/marketing/autopilot/render_reel.py "$s" -o "out/reels/${base}.mp4" $TTS_FLAG
+          done
+          ls -lh out/reels
+      - uses: actions/upload-artifact@v4
+        with:
+          name: marketing-reels-mp4
+          path: out/reels/*.mp4
+          retention-days: 14

@@ -1,0 +1,12 @@
+{
+ "id": "cards-299",
+ "title": "Marketing cards: save each tap at once (his yes is given)",
+ "next": [
+  "merge when green together with 340, then check the next autopilot run keeps the taps"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:14:15+00:00",
+ "pr": 299,
+ "at": "2026-12-25T07:14:15+00:00"
+}

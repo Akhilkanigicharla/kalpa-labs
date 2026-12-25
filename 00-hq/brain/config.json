@@ -150,7 +150,8 @@
         "family": "alibaba",
         "day_cap": 300,
         "max_chars": 24000,
-        "local": true
+        "local": true,
+        "bills": "CLOUDFLARE_API_TOKEN"
       },
       "glm-zai": {
         "key": "ZAI_API_KEY",

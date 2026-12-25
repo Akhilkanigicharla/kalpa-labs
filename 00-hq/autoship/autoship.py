@@ -395,7 +395,7 @@ live); put behaviour in the page's own .js file instead. Answer ONLY JSON:
 def pick_next(queue, day=None, pol=None):
     """Highest priority first (P0 before P2), then oldest; each kind of work has its own daily merge cap. While a person's
     site deploy is under way (policy site_hold_until, an IST date), anything the site is built from waits."""
-    ready = [it for it in queue["items"] if it["status"] == "ready" and it.get("tries", 0) < 2
+    ready = [it for it in queue["items"] if it["status"] == "ready" and it.get("tries", 0) < 2 and it.get("quota_day") != iso(now())[:10]
              and not (pol and merges_on(queue, day, it.get("kind")) >= B.profile(pol, it)["limits"]["merges_per_day"])
              and not (pol and str(day) < pol.get("site_hold_until", "") and any(f.startswith(tuple(pol["site_parts"])) for f in it["files"]))]
     return min(ready, key=lambda it: (it.get("priority", "P2"), it.get("created", "")), default=None)
@@ -489,7 +489,9 @@ def finish_code(a, env, q, it, ok, problems, model):
     it["coder_model"], it["last_try"] = model, iso(now())
     if not ok:
         it["why_status"] = "; ".join(problems)[:600]
-        it["tries"] -= model is None  # every free model was busy or used up: that is not the task's fault
+        it["tries"] -= model is None or str(model).startswith("local/")  # every free model was busy or used up: not the task's fault
+        if str(model).startswith("local/"):  # the small model on the runner could not do it either: next task now, this one after the free calls reset
+            it["quota_day"] = it["last_try"][:10]
         if it["tries"] >= 2:
             it["status"] = "failed"
     else:

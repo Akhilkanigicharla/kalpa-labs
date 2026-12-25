@@ -842,12 +842,21 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-24T22:07:43Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Status: NEEDS WORK\n\n1. Row: Automatic Check (Timeouts). Risk: Hanging Drive calls freeze the background script. Fix: Use `AbortSignal.timeout` in `lib/drive.ts`. Test: Mock slow response in `tests/drive.test.ts`.\n2. Row: 7. Risk: Memory exhaustion if caps are bypassed. Fix: Add unit tests for `lib/model.ts` caps. Test: `tests/validation.test.ts` with oversized inputs.\n3. Row: 5. Risk: Flaws in offline signature verification. Fix: Add a test suite for ECDSA checks. Test: `tests/licence.test.ts` with forged signatures.\n4. Row: Missing (CSP). Risk: XSS execution if a sink is missed. Fix: Define a strict CSP in `manifest.json`. Test: `tests/v28-security.test.ts` checks for CSP presence.\n5. Row: Missing (Security Headers). Risk: Clickjacking on extension pages. Fix: Set X-Frame-Options for popup and options pages. Test: Verify headers in browser dev tools.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-25T01:55:30Z",
+  "kind": "review",
+  "model": "gemma-4-31b-it",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "role": "sec-appsec",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 1,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Mark every risk statement in the draft as **UNVERIFIED** (e.g., “Risk: …”) because it is not present in the repo files.  \n- Add a **Severity** level (e.g., High, Medium, Low) for each finding.  \n- Provide a **Verdict** for each finding (go/kill/hold/recycle) and a concise reason citing the relevant gate evidence (e.g., “Gate evidence: eng-check.md shows PASS for Timeout checks”).  \n- Remove any incomplete or ambiguous test suggestions that are not required for the security review.  \n- Ensure the final review follows the required format: each finding lists Severity, Fix, Verdict, and Reason.",
+  "draft_prev": "Status: NEEDS WORK\n\n1. Row: Automatic Check (Timeouts). Risk: Hanging Drive calls freeze the background script. Fix: Use `AbortSignal.timeout` in `lib/drive.ts`. Test: Mock slow response in `tests/drive.test.ts`.\n2. Row: 7. Risk: Memory exhaustion if caps are bypassed. Fix: Add unit tests for `lib/model.ts` caps. Test: `tests/validation.test.ts` with oversized inputs.\n3. Row: 5. Risk: Flaws in offline signature verification. Fix: Add a test suite for ECDSA checks. Test: `tests/licence.test.ts` with forged signatures.\n4. Row: Missing (CSP). Risk: XSS execution if a sink is missed. Fix: Define a strict CSP in `manifest.json`. Test: `tests/v28-security.test.ts` checks for CSP presence.\n5. Row: Missing (Security Headers). Risk: Clickjacking on extension pages. Fix: Set X-Frame-Options for popup and options pages. Test: Verify headers in browser dev tools.",
+  "best_rank": 10,
+  "last_error": "no model answered"
  }
 ]

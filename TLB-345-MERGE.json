@@ -5,7 +5,7 @@
   "Sir said yes to merge 345 on 25 Dec 12:52 PM IST. 184f3a3b passed every check; main then conflicted in options.css (autoship #353), resolved by keeping both in d87bc1ed. When the checks on d87bc1ed pass, squash-merge 345. Then build and test the store zip from main (version above 2.8.0); keep it ready, do NOT upload without his new yes."
  ],
  "waits": "claude",
- "status": "open",
- "touched": "2026-12-25T11:46:43+00:00",
+ "status": "done",
+ "touched": "2026-12-25T13:06:00+00:00",
  "at": "2026-12-25T07:41:23+00:00"
 }

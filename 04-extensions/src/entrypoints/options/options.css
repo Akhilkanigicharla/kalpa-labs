@@ -28,6 +28,7 @@ h1[tabindex="-1"]:focus { outline: none; }   /* the page moves focus to its titl
 .row:has(> #clean-dupes) { justify-content: flex-start; }
 .stats div { display: grid; gap: 2px; background: var(--surface-2); border-radius: var(--r-btn); padding: 12px; min-width: 0; }
 .stats b { font: 560 24px/1.15 var(--f-display); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.stats b.kl-m-pop { animation-timing-function: var(--kl-m-ease, cubic-bezier(.2, 0, 0, 1)); } /* the numbers settle without the springy overshoot (slop rule: no bounce easing) */
 .stats span { color: var(--muted); font-size: 12px; }
 .ticks { list-style: none; padding: 0; margin: 8px 0; display: grid; gap: 6px; max-height: none; overflow: visible; }
 .ticks li { display: block; background: none; border: 0; padding: 0 0 0 24px; position: relative; border-radius: 0; color: var(--fg); }

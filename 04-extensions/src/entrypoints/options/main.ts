@@ -664,7 +664,7 @@ $("trash-empty").addEventListener("click", async () => {
     const li = document.createElement("li"); li.className = `pack pack-${p.color}`;
     const h = document.createElement("b"); h.textContent = p.title; const about = document.createElement("span"); about.className = "hint"; about.textContent = `${p.about} · ${plural(p.tabs.length, "tab")}`;
     const add = document.createElement("button"); add.type = "button"; add.textContent = "Add"; add.setAttribute("aria-label", `Add the starter pack ${p.title}`);
-    const open = document.createElement("button"); open.type = "button"; open.className = "secondary"; open.textContent = "Open here"; open.setAttribute("aria-label", `Add and open the starter pack ${p.title}`);
+    const open = document.createElement("button"); open.type = "button"; open.className = "secondary"; open.textContent = `Open here: ${p.title}`; // the pack name makes each button say which pack (a11y: the name is the visible text)
     const run = async (scope: string, b: HTMLButtonElement) => {
       b.disabled = true; const r = await send({ type: "pack-add", id: p.id, scope }); b.disabled = false;
       msg("packs-msg", r.ok ? `Added “${p.title}” to your saved sessions${scope === "open" ? " and opened it as a tab group" : ""}. Share it from there.` : err(r.error), r.ok);

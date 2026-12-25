@@ -51,7 +51,8 @@
     "kit-factcheck.yml": "free fact check of the exam kit content",
     "research-desk.yml": "daily paper research fact sheet",
     "marketing-ml.yml": "marketing team's small ML agents (drafts only; posts still wait for Akhil's tap)",
-    "kalpa-leads.yml": "lead finder for all worlds (public business data only, no messages sent)"
+    "kalpa-leads.yml": "lead finder for all worlds (public business data only, no messages sent)",
+    "brain-eyes-hands.yml": "open our own public product pages at phone width and log UI faults to open-work"
   },
   "gated_dispatch": {
     "autoship-deploy.yml": "deploy the checked site changes to the live website",

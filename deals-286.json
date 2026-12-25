@@ -1,0 +1,12 @@
+{
+ "id": "deals-286",
+ "title": "Deals channel posts only checked single products (his yes of 24 Dec is given)",
+ "next": [
+  "merge when green, lift the hold in the deals settings (two posts a store at most, a repost only after 3 days), read the public channel after the next run"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:14:23+00:00",
+ "pr": 286,
+ "at": "2026-12-25T07:14:23+00:00"
+}

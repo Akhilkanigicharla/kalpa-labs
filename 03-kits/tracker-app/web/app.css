@@ -8,10 +8,7 @@
 @font-face{font-family:"Noto Serif";src:url(fonts/noto-serif-latin-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Noto Serif Telugu";src:url(fonts/noto-serif-telugu-telugu-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Noto Serif Devanagari";src:url(fonts/noto-serif-devanagari-devanagari-600-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
-/* Reading set (Akhil, 5 Dec 2026: "people need to read"): Noto Sans, the same family in English, Telugu and Hindi.
-   Headings moved from Noto Serif to Noto Sans 600 in the Kalpa UI pass (23 Dec 2026), so the app matches the sans type on every
-   Kalpa page. The serif faces stay declared for old cached pages but are no longer used, so browsers don't download them.
-   The heaviest weight is 600; a 700 in a rule below resolves to it. */
+/* Reading set (Akhil, 5 Dec 2026): Noto Sans across English, Telugu, Hindi; headings Noto Sans 600 (23 Dec 2026). */
 :root{--world:var(--l3);--ease:cubic-bezier(.23,1,.32,1);--tap:48px;--nav:64px;
   --f-body:"Noto Sans","Noto Sans Telugu","Noto Sans Devanagari",ui-sans-serif,system-ui,sans-serif;
   --f-display:var(--f-body)}
@@ -59,7 +56,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 0;outline:none}
 
 /* cards */
 .card{background:var(--panel);border-radius:var(--r-l);padding:16px;box-shadow:0 0 0 1px var(--rule),var(--shadow)}
-.hero{background:var(--hero);color:var(--hero-fg);border-radius:var(--r-l);padding:18px;display:flex;align-items:center;gap:16px}
+.hero{background:linear-gradient(155deg,var(--hero),color-mix(in srgb,var(--hero) 85%,var(--world)));color:var(--hero-fg);border-radius:var(--r-l);padding:18px;display:flex;align-items:center;gap:16px;box-shadow:var(--shadow)}
 .big{font:700 52px/1 var(--f-body);letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--gold);flex:none}
 .hero p{color:var(--hero-mute);font-size:15px}
 .hero b{display:block;color:var(--hero-fg);font-size:18px;font-weight:600}
@@ -118,7 +115,8 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 0;outline:none}
 .ring .fg{stroke:var(--world);transition:stroke-dasharray .5s var(--ease)}
 .ring text{fill:var(--fg);font:700 15px var(--f-body);font-variant-numeric:tabular-nums}
 .subj{border-radius:var(--r-l);background:var(--panel);box-shadow:0 0 0 1px var(--rule),var(--shadow);overflow:hidden}
-.subj summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:72px;cursor:pointer}
+.subj summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 14px;min-height:72px;cursor:pointer;transition:background-color .15s var(--ease)}
+.subj summary:active{background:var(--soft)}
 .subj summary::-webkit-details-marker{display:none}
 .subj summary .tb b{font-size:17px}
 .chev{flex:none;width:22px;height:22px;color:var(--muted);transition:transform .2s var(--ease)}
@@ -312,7 +310,8 @@ input[type=date],input[type=time]{min-height:52px}
 .tpass p{line-height:1.7;margin-top:8px}
 .tlines{list-style:none;padding:12px 16px;display:grid;gap:8px;line-height:1.6}
 .topts{display:grid;gap:10px}
-.topt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;border-radius:var(--r-m);background:var(--panel);box-shadow:0 0 0 1px var(--rule);font-size:17px;line-height:1.5;color:var(--fg)}
+.topt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;padding:12px 14px;text-align:left;border-radius:var(--r-m);background:var(--panel);box-shadow:0 0 0 1px var(--rule);font-size:17px;line-height:1.5;color:var(--fg);transition:transform .12s var(--ease),box-shadow .15s var(--ease)}
+.topt:active{transform:scale(.98)}
 .topt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--soft);font-size:15px}
 .topt[aria-checked=true]{box-shadow:0 0 0 2px var(--world);background:color-mix(in srgb,var(--world) 8%,var(--panel))}
 .topt[aria-checked=true] b{background:var(--world);color:var(--panel)}

@@ -7,7 +7,7 @@ export const PAY = { in: '/apps/pay/chartstory-pro-in/', intl: '/apps/pay/charts
 export const CHECK = '/apps/api/unlock';
 export const RESTORE = '/apps/api/restore';
 const KEY = (item) => 'kalpa-unlock:' + item;
-export const PID = /^(pay_|pp_)[A-Za-z0-9]{6,40}$/;   // Razorpay (India) or PayPal (outside India, pp_ + capture ID)
+export const PID = /^(pay_|pp_|dd_)[A-Za-z0-9]{6,40}$/;   // Razorpay, PayPal (pp_) or Dodo (dd_): the same list as _apps/sales.mjs
 
 // The stored unlock, if it has the right shape. Shape alone never means paid.
 export function readStored(storage, item = ITEM) {

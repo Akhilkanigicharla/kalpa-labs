@@ -59,7 +59,21 @@ export function colIndex(ref) {
   return n - 1;
 }
 
-export function sheetRows(sheetXml, shared) {
+// Which cell styles (cellXfs index) show a date: Excel's own date formats, or a custom one with y, m or d in it.
+export function dateStyles(stylesXml) {
+  const custom = new Map(blocks(stylesXml, 'numFmt').map(([a]) => [attr(a, 'numFmtId'), unescapeXml(attr(a, 'formatCode') || '')]));
+  const isDate = (id) => { const n = Number(id); return (n >= 14 && n <= 17) || n === 22 || /[ymd]/i.test((custom.get(id) || '').replace(/"[^"]*"|\[[^\]]*\]|\\./g, '')); };
+  const xfs = blocks(stylesXml, 'cellXfs')[0];
+  return new Set(blocks(xfs ? xfs[1] : '', 'xf').flatMap(([a], i) => (isDate(attr(a, 'numFmtId') || '0') ? [String(i)] : [])));
+}
+
+// Excel keeps a date as days since 30 Dec 1899 (or 1 Jan 1904 in old Mac files): 45292 -> "2024-01-01".
+export function excelDate(days, from1904) {
+  const d = new Date(Math.round((Number(days) - 25569 + (from1904 ? 1462 : 0)) * 86400000));
+  return isNaN(d) ? String(days) : d.toISOString().slice(0, 10);
+}
+
+export function sheetRows(sheetXml, shared, dates = { styles: new Set(), from1904: false }) {
   const rows = [];
   for (const [, rowInner] of blocks(sheetXml, 'row')) {
     if (rows.length >= XLSX_LIMITS.rows) break;
@@ -73,6 +87,7 @@ export function sheetRows(sheetXml, shared) {
       else if (t === 'inlineStr') val = textOf(inner);
       else if (t === 'b') val = v && v[1] === '1' ? 'TRUE' : 'FALSE';
       else val = v ? unescapeXml(v[1]) : '';
+      if (!t && val && dates.styles.has(attr(a, 's'))) val = excelDate(val, dates.from1904);
       while (row.length < ci) row.push('');
       row[ci] = val;
     }
@@ -85,7 +100,7 @@ export function sheetRows(sheetXml, shared) {
 export function readXlsx(bytes, fflate) {
   if (bytes.length > XLSX_LIMITS.fileBytes) throw new Error('That file is over 2 MB. Save a smaller sheet and try again.');
   let total = 0;
-  const want = (f) => /^xl\/(workbook\.xml|sharedStrings\.xml|_rels\/workbook\.xml\.rels|worksheets\/sheet\d{1,3}\.xml)$/.test(f.name)
+  const want = (f) => /^xl\/(workbook\.xml|styles\.xml|sharedStrings\.xml|_rels\/workbook\.xml\.rels|worksheets\/sheet\d{1,3}\.xml)$/.test(f.name)
     && (total += f.originalSize) <= XLSX_LIMITS.unzipped;
   let files;
   try { files = fflate.unzipSync(bytes, { filter: want }); } catch { throw new Error('That file is not a readable .xlsx. In Excel or Sheets, use "Save as CSV" and open the CSV.'); }
@@ -102,5 +117,5 @@ export function readXlsx(bytes, fflate) {
     if (target && /^\/?(xl\/)?worksheets\/sheet\d{1,3}\.xml$/.test(target)) path = 'xl/' + target.replace(/^\/?(xl\/)?/, '');
   }
   if (!files[path]) throw new Error('No sheet was found in that file.');
-  return sheetRows(str(path), shared);
+  return sheetRows(str(path), shared, { styles: dateStyles(str('xl/styles.xml')), from1904: /date1904="(1|true)"/.test(wb) });
 }

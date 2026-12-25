@@ -5,7 +5,7 @@ import * as fflate from '../vendor/fflate.min.js';
 import { parseText, fromRows, toCsv, cloneModel, cleanLabel, LIMITS } from './data.js';
 import { readXlsx } from './xlsx.js';
 import { check, applyFix } from './validate.js';
-import { fetchLive, sheetFromUrl, PRESETS, RX } from './live.js';
+import { fetchLive, ourCredit, sheetFromUrl, PRESETS, RX } from './live.js';
 import { parseNumber, fmt } from './fmt.js';
 import { $, $$, h, clear, toast, saveBlob } from './dom.js';
 import { debounce } from './store.js';
@@ -32,7 +32,7 @@ export function mountData(app) {
     if (!m.names.length) { pasteNote.textContent = m.notes[0] || 'No table found yet. Separate columns with commas or tabs.'; pasteNote.dataset.state = 'bad'; return; }
     pasteNote.dataset.state = 'ok';
     pasteNote.textContent = `Read ${m.names.length} names × ${m.periods.length} periods.${m.notes.length ? ' ' + m.notes.join(' ') : ''}`;
-    useModel(app, m, { coalesce: true, source: null });
+    useModel(app, m, { coalesce: true });
   }, 300);
   paste.addEventListener('input', fromPaste);
   $('#paste-example').addEventListener('click', () => {
@@ -52,7 +52,7 @@ export function mountData(app) {
       if (/\.xlsx$/i.test(f.name)) m = fromRows(readXlsx(new Uint8Array(await f.arrayBuffer()), fflate));
       else m = parseText(await f.text(), Papa);
       if (!m.names.length) throw new Error(m.notes[0] || 'No table was found in that file.');
-      useModel(app, m, { source: null });
+      useModel(app, m);
       toast(`Opened ${f.name}: ${m.names.length} names × ${m.periods.length} periods.`);
       if (m.notes.length) toast(m.notes.join(' '), { kind: 'warn' });
     } catch (e) {
@@ -169,9 +169,14 @@ async function loadLive(app, q, preset) {
   toast(`Loaded ${m.names.length} names × ${m.periods.length} periods. The source is credited in the video.`);
 }
 
-function useModel(app, m, { coalesce = false, source } = {}) {
+// The customer's own numbers. The credit, "$" and " bn" that came with the example or a live table belong to those numbers, so
+// they go too: a video must never say "Source: World Bank" under a team's scores. What the customer typed stays.
+function useModel(app, m, { coalesce = false } = {}) {
   const next = { ...app.p, data: m };
-  if (source !== undefined && source !== null) next.source = source;
+  if (ourCredit(next.source)) {
+    next.source = '';
+    next.style = { ...next.style, unit: { ...next.style.unit, prefix: '', suffix: '' } };
+  }
   app.commit(next, { coalesce });
 }
 
@@ -185,7 +190,7 @@ function loading(on, text = '') {
 function showError(msg) {
   const box = $('#load-error');
   box.hidden = false;
-  $('#load-error-text').textContent = `${msg} Your work is saved.`;
+  $('#load-error-text').textContent = msg + ($('#save-state').dataset.state === 'ok' ? ' Your work is saved.' : '');
   $('#load-retry').hidden = !lastLoad;
 }
 function fieldError(sel, msg) {

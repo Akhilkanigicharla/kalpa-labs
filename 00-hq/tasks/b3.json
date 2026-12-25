@@ -3946,7 +3946,7 @@
   "owner": "Kavi",
   "title": "Study tracker: one page that tells a student why to open it every day",
   "details": "Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/agents/company-facts.md",
    "00-hq/site/llms.txt"
@@ -3955,19 +3955,17 @@
   "role": "content-copywriter",
   "checker": "content-fact-checker",
   "proof": "under 180 words, every fact from the files",
-  "updated": "2026-12-25T09:39:55Z",
+  "updated": "2026-12-25T09:55:11Z",
   "kind": "copy",
-  "model": "gemini-3.6-flash",
+  "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 3,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Add a clear promise: \"Track your daily prep for TGPSC, GATE, SSC, UPSC and more.\"\n- Mark sources for claims 3, 4, 5.\n- Add a \"Why open it every day?\" section.",
-  "draft_prev": "### Daily Study Tracker\n\nThis tool helps students organize their daily preparation without extra stress.\n\nFacts from the files:\n1. The exam study tracker is free today (Source: `00-hq/agents/company-facts.md`).\n2. It provides daily study tracking for Indian government and GATE exams (Source: `00-hq/site/llms.txt`).\n3. How it picks revision topics for today (Source: UNVERIFIED).\n4. What happens after a missed study day (Source: UNVERIFIED).\n5. Offline browser support and phone-only storage (Source: UNVERIFIED).\n\n*Free to use on your mobile browser. Sign-up requirement: UNVERIFIED.*",
-  "best_rank": 17
+  "output": "00-hq/knowledge/W-tracker-parent-page.md"
  }
 ]

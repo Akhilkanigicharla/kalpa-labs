@@ -1,0 +1,33 @@
+name: brain-undo
+# Undo one merge that broke main (25 Dec 2026, Akhil's yes without Claude: "undoes it if main breaks"). Started only by
+# the company brain (00-hq/brain/merge_card.py) only after Akhil taps Yes on its Undo card: main went red after a merge
+# made on his Yes (a check that passed on the change failed on main); or by hand. It reverts exactly that one squash-merge commit and pushes the revert to main.
+# Refuses when: the commit is not on main, its message does not end with "(#<pr>)", it is not among the last 600 commits,
+# or the revert does not apply cleanly (then nothing is pushed). Inputs arrive as env, never pasted into the shell line.
+on:
+  workflow_dispatch:
+    inputs:
+      pr: { description: "pull request number that was merged", required: true }
+      sha: { description: "its merge commit on main (40 hex)", required: true }
+permissions:
+  contents: write
+concurrency: { group: brain-undo, cancel-in-progress: false }
+jobs:
+  undo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main, fetch-depth: 600 }
+      - name: Revert exactly that merge
+        env: { PR: "${{ inputs.pr }}", SHA: "${{ inputs.sha }}" }
+        run: |
+          set -euo pipefail
+          [[ "$PR" =~ ^[0-9]{1,6}$ && "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "::error::bad input"; exit 1; }
+          git log --format=%H -600 | grep -qx "$SHA" || { echo "::error::$SHA is not among main's last 600 commits"; exit 1; }
+          git log -1 --format=%s "$SHA" | grep -qE "\(#${PR}\)$" || { echo "::error::$SHA is not the merge of PR $PR"; exit 1; }
+          git config user.name "kalpa-brain"; git config user.email "kalpa-brain@users.noreply.github.com"
+          if ! git revert --no-edit "$SHA"; then git revert --abort || true; echo "::error::the revert does not apply cleanly; nothing pushed"; exit 1; fi
+          git commit --amend -q -m "Undo PR #$PR: it broke main after its merge (company brain, merge_card.py)" -m "This reverts commit $SHA."
+          for i in 1 2 3; do git push -q origin HEAD:main && exit 0; git pull -q --rebase origin main || exit 1; sleep 5; done
+          exit 1

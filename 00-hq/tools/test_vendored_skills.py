@@ -65,6 +65,32 @@ def test_reel_skills_keep_kalpa_rules():
         assert not (SKILLS / name / "agents").exists(), f"{name}/agents is another tool's config: leave it out"
 
 
+def test_reel_tools_24_dec():
+    """A622: the 24 Dec reel tools keep their licence, pin and Kalpa rules, and the video tools are fetched, never committed."""
+    for name, commit in (("prompt-master", "b9f82f6"), ("brag-slim", "51a7c5a")):
+        d = SKILLS / name
+        for f in ("SKILL.md", "SOURCE.txt", "KALPA.md", "LICENSE"):
+            assert (d / f).is_file(), f"{name}/{f} missing"
+        assert commit in (d / "SOURCE.txt").read_text(encoding="utf-8")
+    assert "Show Akhil first" in (SKILLS / "brag-slim/KALPA.md").read_text(encoding="utf-8")
+    ig = ROOT / "00-hq/vendor/instagram-agent-skill"
+    assert "d03c56b" in (ig / "COMMIT").read_text(encoding="utf-8") and (ig / "LICENSE").is_file()
+    assert "No browser automation" in (ig / "KALPA.md").read_text(encoding="utf-8")
+    mk = ROOT / "00-hq/vendor/marketingskills"
+    assert "52e78c7" in (mk / "COMMIT").read_text(encoding="utf-8")
+    for s in ("copywriting", "copy-editing", "cro", "launch", "pricing", "social", "offers"):
+        assert (mk / "skills" / s / "SKILL.md").is_file(), s
+        assert not [f for f in tracked(f"00-hq/vendor/marketingskills/skills/{s}") if not f.endswith(".md")], f"{s}: Markdown only"
+    assert "Free only" in (mk / "KALPA.md").read_text(encoding="utf-8")
+    sh = (ROOT / "00-hq/tools/ffmpeg_skill.sh").read_text(encoding="utf-8")
+    assert "COMMIT=1613a319640d3c7795ead88772e50317bb980723" in sh and "wrong commit" in sh
+    assert not tracked(".cache"), ".cache/ must stay out of git"
+    assert "npx ffmpeg-skill setup" in (SKILLS / "video-edit/SKILL.md").read_text(encoding="utf-8")
+    text = (SKILLS / "THIRD_PARTY.md").read_text(encoding="utf-8")
+    for repo in ("nidhinjs/prompt-master", "latent-spaces/brag", "kajisho5/ffmpeg-skill"):
+        assert repo in text, f"{repo} missing from THIRD_PARTY.md"
+
+
 if __name__ == "__main__":
     n = 0
     for k, f in list(globals().items()):

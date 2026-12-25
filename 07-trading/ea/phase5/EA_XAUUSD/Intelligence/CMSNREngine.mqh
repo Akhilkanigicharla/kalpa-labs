@@ -495,7 +495,7 @@ void NewsDerisk()
          if(t == 0 || PositionGetString(POSITION_SYMBOL) != _Symbol) continue;
          if(!IsOurMagic(PositionGetInteger(POSITION_MAGIC))) continue;
          int side = (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY) ? 1 : -1;
-         if(side * net <= 0) continue;
+         if(side * net <= 0 || CNoLossClose::Keep(t, "news de-risk")) continue;   // A583
          double key = (PositionGetDouble(POSITION_PROFIT) < 0 ? 1e6 : 0.0) + PositionGetDouble(POSITION_VOLUME);
          if(key > best_key) { best_key = key; pick = t; }
       }

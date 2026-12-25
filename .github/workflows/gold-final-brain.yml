@@ -1,0 +1,39 @@
+# A582/A583 (25 Dec 2026): Akhil's final gold brain (every idea he sent) and his rule "you can't close a trade in loss",
+# tested on public OANDA gold 1-minute prices. Read-only research: no secrets, no server, no orders, no push.
+name: Gold final brain
+on:
+  workflow_dispatch:
+  push:
+    branches: [gold-v21-guards]
+    paths: ["07-trading/research/final_brain.py", "07-trading/research/final_features.py", "07-trading/research/no_loss_close.py", ".github/workflows/gold-final-brain.yml"]
+permissions:
+  contents: read
+jobs:
+  no_loss_close:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: 07-trading
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python3 research/oanda_download.py
+      - name: No bot close of a trade in loss (A583, Akhil)
+        run: python3 research/no_loss_close.py /tmp/oanda_m1.parquet
+  final_brain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: 07-trading
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python3 research/oanda_download.py
+      - name: Final brain from every idea (A582, walk-forward, untouched 2025-2026)
+        run: python3 research/final_brain.py /tmp/oanda_m1.parquet /tmp/oanda_m1_vol.parquet

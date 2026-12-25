@@ -1509,7 +1509,7 @@ private:
             int want = DonchExit(i, xside);
             if(want == 0) m_s[i].exit_bar = xbar;
             if(want != 1) continue;
-            if(Throttled(tk)) continue;
+            if(Throttled(tk) || CNoLossClose::Keep(tk, m_s[i].name + " channel exit")) continue;
             MarkTry(tk);
             m_trade.SetExpertMagicNumber(Magic(i));
             bool xok = m_trade.PositionClose(tk);
@@ -1529,7 +1529,7 @@ private:
             if(hbar == 0 || hbar == m_s[i].exit_bar) continue;
             int pos_side = (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY) ? 1 : -1;
             if(H4State() == pos_side) { m_s[i].exit_bar = hbar; continue; }
-            if(Throttled(tk)) continue;
+            if(Throttled(tk) || CNoLossClose::Keep(tk, m_s[i].name + " trend exit")) continue;
             MarkTry(tk);
             m_trade.SetExpertMagicNumber(Magic(i));
             bool pok = m_trade.PositionClose(tk);
@@ -1548,7 +1548,7 @@ private:
             datetime eo = (datetime)PositionGetInteger(POSITION_TIME);
             datetime ecut = eo - (eo % 86400) + 23 * 3600 + 45 * 60;
             if(TimeCurrent() < ecut) continue;
-            if(Throttled(tk)) continue;
+            if(Throttled(tk) || CNoLossClose::Keep(tk, m_s[i].name + " day-end exit")) continue;
             MarkTry(tk);
             m_trade.SetExpertMagicNumber(Magic(i));
             bool eok = m_trade.PositionClose(tk);
@@ -1568,7 +1568,7 @@ private:
             MqlTick wtk; if(!SymbolInfoTick(EA_SYMBOL, wtk)) continue;
             bool bail = (wpos == 1) ? (wop > wen) : (wop + (wtk.ask - wtk.bid) < wen);
             if(!bail && wk < 6) { m_s[i].exit_bar = dbar; continue; }
-            if(Throttled(tk)) continue;
+            if(Throttled(tk) || CNoLossClose::Keep(tk, m_s[i].name + " exit")) continue;
             MarkTry(tk);
             m_trade.SetExpertMagicNumber(Magic(i));
             bool wok = m_trade.PositionClose(tk);
@@ -1585,7 +1585,7 @@ private:
          datetime opened = (datetime)PositionGetInteger(POSITION_TIME);
          if(TimeCurrent() - opened >= m_s[i].hold * PeriodSeconds(m_s[i].tf))
          {
-            if(Throttled(tk)) continue;                               // A336 (#25)
+            if(Throttled(tk) || CNoLossClose::Keep(tk, m_s[i].name + " time exit")) continue;                               // A336 (#25)
             MarkTry(tk);
             m_trade.SetExpertMagicNumber(Magic(i));
             bool ok = m_trade.PositionClose(tk);

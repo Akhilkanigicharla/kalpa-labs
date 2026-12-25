@@ -2333,7 +2333,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T09:52:35Z",
+  "updated": "2026-12-25T10:22:34Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-20b",

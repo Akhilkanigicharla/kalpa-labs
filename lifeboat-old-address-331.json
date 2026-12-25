@@ -1,0 +1,12 @@
+{
+ "id": "lifeboat-old-address-331",
+ "title": "Tab Lifeboat: the old address only forwards to our own site (his yes is given)",
+ "next": [
+  "merge when green, run extension-site.yml with what=redirect, open every old page and check it lands on the same page of our site"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:13:35+00:00",
+ "pr": 331,
+ "at": "2026-12-25T07:13:35+00:00"
+}

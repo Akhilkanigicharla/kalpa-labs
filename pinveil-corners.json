@@ -1,0 +1,33 @@
+{
+ "id": "pinveil-corners",
+ "title": "PinVeil: fewer corner styles",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P2",
+  "world": "b8",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "PinVeil: fewer corner styles",
+  "why": "The page mixes many corner styles. One small set makes it look finished.",
+  "change": "In 08-microapps/pinveil/styles.css change only border-radius values: 6px to var(--r-s), 16px to var(--r-m), 32px to var(--r-l), 0 0 28px 28px to 0 0 var(--r-l) var(--r-l). Values with var(), 50%, 999px, 2px and 0 stay. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every border-radius in styles.css and fails when one holds 6px, 16px, 28px or 32px.",
+  "files": [
+   "08-microapps/pinveil/styles.css"
+  ],
+  "new_files": [
+   "08-microapps/pinveil/test/test_corners.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 08-microapps/pinveil/test/test_corners.py"
+  ],
+  "role": "design-ui",
+  "ui_rules": [
+   "design-system-radius"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:11:49+00:00",
+ "at": "2026-12-25T07:11:49+00:00"
+}

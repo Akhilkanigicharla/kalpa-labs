@@ -1,0 +1,2080 @@
+{
+ "built": "2026-12-25T03:57+00:00",
+ "source": "repo files only (roles, task queues, money ledger); no model",
+ "departments": [
+  {
+   "id": "exec",
+   "name": "Executive and PMO",
+   "roles": 5,
+   "working": 0,
+   "active": 3,
+   "idle": 2
+  },
+  {
+   "id": "product",
+   "name": "Product",
+   "roles": 8,
+   "working": 1,
+   "active": 2,
+   "idle": 5
+  },
+  {
+   "id": "rnd",
+   "name": "R&D (money research)",
+   "roles": 7,
+   "working": 0,
+   "active": 3,
+   "idle": 4
+  },
+  {
+   "id": "eng",
+   "name": "Engineering",
+   "roles": 16,
+   "working": 0,
+   "active": 1,
+   "idle": 15
+  },
+  {
+   "id": "quality",
+   "name": "Quality assurance",
+   "roles": 5,
+   "working": 1,
+   "active": 0,
+   "idle": 4
+  },
+  {
+   "id": "security",
+   "name": "Security",
+   "roles": 7,
+   "working": 1,
+   "active": 1,
+   "idle": 5
+  },
+  {
+   "id": "design",
+   "name": "Design",
+   "roles": 8,
+   "working": 0,
+   "active": 4,
+   "idle": 4
+  },
+  {
+   "id": "content",
+   "name": "Content",
+   "roles": 9,
+   "working": 2,
+   "active": 5,
+   "idle": 2
+  },
+  {
+   "id": "marketing",
+   "name": "Marketing",
+   "roles": 14,
+   "working": 4,
+   "active": 4,
+   "idle": 6
+  },
+  {
+   "id": "sales",
+   "name": "Sales",
+   "roles": 7,
+   "working": 1,
+   "active": 0,
+   "idle": 6
+  },
+  {
+   "id": "customer",
+   "name": "Customer",
+   "roles": 6,
+   "working": 0,
+   "active": 1,
+   "idle": 5
+  },
+  {
+   "id": "finance",
+   "name": "Finance",
+   "roles": 5,
+   "working": 0,
+   "active": 2,
+   "idle": 3
+  },
+  {
+   "id": "legal",
+   "name": "Legal and compliance",
+   "roles": 4,
+   "working": 1,
+   "active": 1,
+   "idle": 2
+  }
+ ],
+ "roles": [
+  {
+   "id": "exec-ceo",
+   "name": "CEO orchestrator",
+   "dept": "exec",
+   "aliases": [
+    "Kalpa"
+   ],
+   "responsible_for": "Turns Sir's goals into quarterly OKRs and decides which squad gets which work.",
+   "must_check": [
+    "every OKR has a number and a date",
+    "no goal without an owner role"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 2,
+   "last_job": {
+    "id": "K016",
+    "title": "Soft-launch readiness gap list: for each of the 5 offers, what is missing for 13 Dec, owner (Claude/Akhil/agents) and th",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "id": "exec-chief-of-staff",
+   "name": "Chief of staff",
+   "dept": "exec",
+   "aliases": [
+    "HQ"
+   ],
+   "responsible_for": "Tracks every promise, deadline and open loop across the company and writes the weekly status.",
+   "must_check": [
+    "each item has owner, due date and next step",
+    "nothing marked done without proof"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": {
+    "id": "K241",
+    "title": "A296 prep: phone-harness + free Android emulator in GitHub Actions, how-to notes",
+    "result": "passed its checks (file 00-hq/knowledge/K241.md)",
+    "date": "2026-12-06"
+   }
+  },
+  {
+   "id": "exec-tpm",
+   "name": "Technical program manager",
+   "dept": "exec",
+   "aliases": [
+    "Disha"
+   ],
+   "responsible_for": "Keeps the cross-team schedule, spots clashes and blocked work.",
+   "must_check": [
+    "dependencies named",
+    "critical path stated"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 3,
+   "last_job": {
+    "id": "R-hq-pm-20261220",
+    "title": "Sunday product plan: next week's 5 agent items and Akhil's 3 smallest steps",
+    "result": "passed its checks (file 00-hq/knowledge/R-hq-pm-20261220.md)",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "id": "exec-dri-keeper",
+   "name": "Owner registry keeper",
+   "dept": "exec",
+   "aliases": [],
+   "responsible_for": "Keeps one named owner (DRI) per product, component and open item.",
+   "must_check": [
+    "no item without exactly one owner"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "exec-gatekeeper",
+   "name": "Gatekeeper board",
+   "dept": "exec",
+   "aliases": [
+    "Guru"
+   ],
+   "responsible_for": "Gives go, kill, hold or recycle at each stage gate, from the evidence only.",
+   "must_check": [
+    "verdict is one of go/kill/hold/recycle",
+    "reason cites the gate evidence"
+   ],
+   "checked_by": "Regression gatekeeper",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 2,
+   "last_job": {
+    "id": "R-hq-mentor-20261220",
+    "title": "Weekly mentor review: the one move worth the most money next week",
+    "result": "passed its checks (file 00-hq/knowledge/R-hq-mentor-20261220.md)",
+    "date": "2026-12-19"
+   }
+  },
+  {
+   "id": "product-pm-kits",
+   "name": "Product manager, exam kits",
+   "dept": "product",
+   "aliases": [],
+   "responsible_for": "Owns the exam-kit roadmap, specs and acceptance criteria.",
+   "must_check": [
+    "acceptance criteria are testable",
+    "success metric named"
+   ],
+   "checked_by": "Product reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "product-pm-extensions",
+   "name": "Product manager, browser extensions",
+   "dept": "product",
+   "aliases": [
+    "Lifeboat"
+   ],
+   "responsible_for": "Owns Tab Lifeboat and other extensions: specs, store listing, pricing tests.",
+   "must_check": [
+    "acceptance criteria are testable",
+    "store policy checked"
+   ],
+   "checked_by": "Product reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 3,
+   "last_job": {
+    "id": "R-b4-listing-20261224",
+    "title": "Tab Lifeboat: 3 store-listing or feedback-form improvements for worldwide users",
+    "result": "rejected by the judges: FIX: - leaked working (our prompt's labels): \"COMPANY FACTS\": a reader can't use this; cut it",
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "id": "product-pm-apps",
+   "name": "Product manager, apps and micro-apps",
+   "dept": "product",
+   "aliases": [],
+   "responsible_for": "Owns the app factory and micro-apps backlog.",
+   "must_check": [
+    "one problem per app",
+    "success metric named"
+   ],
+   "checked_by": "Product reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "product-pm-botbhai",
+   "name": "Product manager, BotBhai chatbots",
+   "dept": "product",
+   "aliases": [
+    "BotBhai"
+   ],
+   "responsible_for": "Owns BotBhai setups for salons, gyms, real estate and exam centres.",
+   "must_check": [
+    "acceptance criteria are testable",
+    "client data rules stated"
+   ],
+   "checked_by": "Product reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": {
+    "id": "K154",
+    "title": "A223 prep: WhatsApp per-message prices for India, with sources",
+    "result": "rejected by the judges: FIX: - The draft contains 6 numbered points for rates/sources, but the rules state lists must be at most 5 items. - URLs to facebook.com/doc",
+    "date": "2026-11-21"
+   }
+  },
+  {
+   "id": "product-pm-api",
+   "name": "Product manager, APIs",
+   "dept": "product",
+   "aliases": [],
+   "responsible_for": "Designs sellable APIs: endpoints, limits, pricing, docs.",
+   "must_check": [
+    "rate limits and pricing stated",
+    "error codes listed"
+   ],
+   "checked_by": "Product reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "product-analyst",
+   "name": "Product analyst",
+   "dept": "product",
+   "aliases": [],
+   "responsible_for": "Reads funnels and usage numbers and says what moved and why.",
+   "must_check": [
+    "every number has its source",
+    "no invented figures"
+   ],
+   "checked_by": "Product reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "working",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "W-first-sale-gaps",
+    "title": "What stops a stranger paying today, product by product",
+    "result": "waiting to be worked",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "product-pricing",
+   "name": "Pricing analyst",
+   "dept": "product",
+   "aliases": [
+    "Mudra"
+   ],
+   "responsible_for": "Tests and sets prices for every market (India and abroad).",
+   "must_check": [
+    "prices shown in INR and USD",
+    "competitor prices sourced"
+   ],
+   "checked_by": "Product reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "R-advisory-pricing-20261221",
+    "title": "Weekly pricing review against recorded rival prices (Monday)",
+    "result": "rejected by the judges: FIX: - price ₹2,099 is not in the price files or the repo files given",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "id": "product-gate",
+   "name": "Product reviewer",
+   "dept": "product",
+   "aliases": [],
+   "responsible_for": "Independent check that a spec is complete before build starts.",
+   "must_check": [
+    "rejects specs without acceptance criteria, risks or metric"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "rnd-trend-scout",
+   "name": "Trend scout",
+   "dept": "rnd",
+   "aliases": [
+    "Scout",
+    "Research"
+   ],
+   "responsible_for": "Reads papers, GitHub trending and news for new ways to earn.",
+   "must_check": [
+    "each trend has a dated source",
+    "why it matters to Kalpa in one line"
+   ],
+   "checked_by": "R&D reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 10,
+   "last_job": {
+    "id": "M-b3-tracker-2026w52-proof",
+    "title": "Proof points from the files: M-b3-tracker-2026w52",
+    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-proof.md)",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "id": "rnd-idea-generator",
+   "name": "Idea generator",
+   "dept": "rnd",
+   "aliases": [],
+   "responsible_for": "Turns trends and customer asks into scored ideas (new APIs, apps, offers).",
+   "must_check": [
+    "RICE score with reach, impact, confidence, effort",
+    "evidence link per idea"
+   ],
+   "checked_by": "R&D reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "rnd-market-validator",
+   "name": "Market validation analyst",
+   "dept": "rnd",
+   "aliases": [],
+   "responsible_for": "Finds real demand evidence: search volume, competitor sales, forum asks.",
+   "must_check": [
+    "at least 3 independent sources",
+    "says plainly when demand is unproven"
+   ],
+   "checked_by": "R&D reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "rnd-revenue-modeller",
+   "name": "Revenue modeller",
+   "dept": "rnd",
+   "aliases": [],
+   "responsible_for": "Builds the expected-revenue case for an idea from real data only.",
+   "must_check": [
+    "every input figure has a source",
+    "best, base and worst case shown"
+   ],
+   "checked_by": "R&D reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "rnd-prototype",
+   "name": "Prototype engineer",
+   "dept": "rnd",
+   "aliases": [
+    "Forge"
+   ],
+   "responsible_for": "Builds the smallest working spike to test an idea.",
+   "must_check": [
+    "runs without errors",
+    "no secrets in code"
+   ],
+   "checked_by": "R&D reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "K115",
+    "title": "A239 goldfish review: cf-runner design",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "id": "rnd-experiment",
+   "name": "Experiment designer",
+   "dept": "rnd",
+   "aliases": [],
+   "responsible_for": "Designs A/B or smoke tests with a success threshold set before the test.",
+   "must_check": [
+    "hypothesis, metric and threshold stated first",
+    "sample size reasoned"
+   ],
+   "checked_by": "R&D reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "rnd-gate",
+   "name": "R&D reviewer",
+   "dept": "rnd",
+   "aliases": [
+    "Oracle"
+   ],
+   "responsible_for": "Kills ideas with no evidence; only the best scored ideas go to build.",
+   "must_check": [
+    "rejects ideas without sources or with invented numbers"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 14,
+   "last_job": {
+    "id": "R-b7-desk-news-20261225",
+    "title": "Research desk: bull and bear points for the 5 paper names",
+    "result": "passed its checks (file 00-hq/knowledge/R-b7-desk-news-20261225.md)",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "eng-frontend",
+   "name": "Frontend engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Builds pages and UI in plain HTML/CSS/JS following the design system.",
+   "must_check": [
+    "mobile first",
+    "loading, empty and error states",
+    "no inline secrets"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-backend",
+   "name": "Backend engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Builds functions, webhooks and data jobs.",
+   "must_check": [
+    "input validated",
+    "errors handled and logged",
+    "idempotent webhooks"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-fullstack",
+   "name": "Fullstack engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Ships a feature end to end when one person can own it.",
+   "must_check": [
+    "tests added",
+    "both front and back checked"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-mobile",
+   "name": "Mobile and PWA engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Makes apps work offline and install on phones.",
+   "must_check": [
+    "works on a 360px screen",
+    "offline state handled"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-extension",
+   "name": "Browser extension engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Builds Chrome extensions to Web Store policy (MV3, least permissions).",
+   "must_check": [
+    "permissions justified",
+    "no remote code"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-api",
+   "name": "API engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Builds the sellable APIs: auth, rate limits, usage metering, docs.",
+   "must_check": [
+    "auth on every endpoint",
+    "rate limit and error codes"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-database",
+   "name": "Database engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Designs tables, migrations and backups.",
+   "must_check": [
+    "migration reversible",
+    "indexes for queries used"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-sre",
+   "name": "SRE and DevOps",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Keeps CI/CD, uptime checks and free-tier limits healthy.",
+   "must_check": [
+    "rollback step written",
+    "alert on failure"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-release",
+   "name": "Release manager",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Tags versions, writes the changelog and runs the rollback rehearsal.",
+   "must_check": [
+    "SemVer bump matches the change",
+    "changelog entry present"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-performance",
+   "name": "Performance engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Keeps pages fast: page weight, Core Web Vitals, cold starts.",
+   "must_check": [
+    "before and after numbers",
+    "budget stated"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-accessibility",
+   "name": "Accessibility engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Checks WCAG 2.2 AA: contrast, keyboard, labels, alt text.",
+   "must_check": [
+    "each finding names the WCAG criterion",
+    "fix given"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-design-system",
+   "name": "Design system engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Keeps shared components and tokens consistent.",
+   "must_check": [
+    "uses tokens, no stray colours",
+    "component documented"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-data",
+   "name": "Data engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Builds the data pipes behind reports and leaderboards.",
+   "must_check": [
+    "schema stated",
+    "no personal data copied"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-ml",
+   "name": "LLM and ML engineer",
+   "dept": "eng",
+   "aliases": [
+    "Quill"
+   ],
+   "responsible_for": "Tunes model routes, prompts and evals for the agents.",
+   "must_check": [
+    "eval numbers before and after",
+    "free models only"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": {
+    "id": "K212",
+    "title": "A152 prep: 10 paid mobile app ideas with demand evidence (India + worldwide)",
+    "result": "passed its checks (file 00-hq/knowledge/K212.md)",
+    "date": "2026-12-08"
+   }
+  },
+  {
+   "id": "eng-integration",
+   "name": "Integration engineer",
+   "dept": "eng",
+   "aliases": [],
+   "responsible_for": "Wires payments (Razorpay, PayPal), email and webhooks.",
+   "must_check": [
+    "signature verified",
+    "test mode first"
+   ],
+   "checked_by": "Code reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "eng-code-reviewer",
+   "name": "Code reviewer",
+   "dept": "eng",
+   "aliases": [
+    "Editor"
+   ],
+   "responsible_for": "The checker in maker-checker: reviews every diff before merge.",
+   "must_check": [
+    "rejects code without tests, with secrets, or that breaks the checklist"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "K419",
+    "title": "Find every doc line that still calls a NEW Hugging Face Docker/Gradio Space free",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-13"
+   }
+  },
+  {
+   "id": "qa-sdet",
+   "name": "Test engineer",
+   "dept": "quality",
+   "aliases": [],
+   "responsible_for": "Writes unit and integration tests for each change.",
+   "must_check": [
+    "tests fail before the fix and pass after",
+    "edge cases covered"
+   ],
+   "checked_by": "Regression gatekeeper",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "qa-exploratory",
+   "name": "Phone tester",
+   "dept": "quality",
+   "aliases": [
+    "Chitti"
+   ],
+   "responsible_for": "Uses the product like a real customer on a phone and writes what breaks.",
+   "must_check": [
+    "steps to reproduce",
+    "expected vs actual"
+   ],
+   "checked_by": "Regression gatekeeper",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": {
+    "id": "K088",
+    "title": "Plain checklist: what a secret scanner must catch in our repo (A205 prep)",
+    "result": "passed its checks (file 00-hq/knowledge/K088.md)",
+    "date": "2026-11-12"
+   }
+  },
+  {
+   "id": "qa-e2e",
+   "name": "End-to-end test engineer",
+   "dept": "quality",
+   "aliases": [],
+   "responsible_for": "Automates the money paths: sign up, pay, receive.",
+   "must_check": [
+    "covers pay and refund paths",
+    "runs in CI"
+   ],
+   "checked_by": "Regression gatekeeper",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "qa-usability",
+   "name": "Usability tester",
+   "dept": "quality",
+   "aliases": [],
+   "responsible_for": "Checks a first-time user can finish the main task without help.",
+   "must_check": [
+    "task success and time noted",
+    "top 3 confusions"
+   ],
+   "checked_by": "Regression gatekeeper",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "qa-regression-gate",
+   "name": "Regression gatekeeper",
+   "dept": "quality",
+   "aliases": [
+    "Pixel"
+   ],
+   "responsible_for": "Blocks release if any old test fails or a checklist item regresses.",
+   "must_check": [
+    "rejects on any failing test or missing evidence"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "working",
+   "jobs_14d": 9,
+   "last_job": {
+    "id": "R-b2-enhance-20261225",
+    "title": "Weekly: 3 customer-visible improvements for Kalpa Photo Studio",
+    "result": "waiting to be worked",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "sec-appsec",
+   "name": "Application security reviewer",
+   "dept": "security",
+   "aliases": [
+    "Probe",
+    "Guard"
+   ],
+   "responsible_for": "Reviews code and pages against the 19 SaaS holes and pentest list.",
+   "must_check": [
+    "each finding has severity and fix",
+    "no secrets printed"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "working",
+   "jobs_14d": 16,
+   "last_job": {
+    "id": "R-b5-security-20261225",
+    "title": "Weekly security + engineering review of 05-deals (from its eng-check)",
+    "result": "waiting to be worked",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "sec-vuln-research",
+   "name": "Vulnerability researcher",
+   "dept": "security",
+   "aliases": [],
+   "responsible_for": "Checks dependencies and advisories (OSV) for known holes.",
+   "must_check": [
+    "advisory ID per finding",
+    "fixed version named"
+   ],
+   "checked_by": "Application security reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "sec-red-team",
+   "name": "Red team",
+   "dept": "security",
+   "aliases": [],
+   "responsible_for": "Tries to break the product the way an attacker would (in test only).",
+   "must_check": [
+    "test environment only",
+    "steps and impact written"
+   ],
+   "checked_by": "Application security reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "sec-compliance",
+   "name": "Security compliance",
+   "dept": "security",
+   "aliases": [
+    "Raksha"
+   ],
+   "responsible_for": "Keeps the security controls list and evidence (access, change, logs).",
+   "must_check": [
+    "each control has evidence",
+    "gaps listed with owner"
+   ],
+   "checked_by": "Application security reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 2,
+   "last_job": {
+    "id": "R-legal-sebi-data-20261223",
+    "title": "SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)",
+    "result": "rejected by the judges: FIX: - unfinished placeholder \"XXXXXXXXXX\"",
+    "date": "2026-12-22"
+   }
+  },
+  {
+   "id": "sec-threat-intel",
+   "name": "Threat intel watcher",
+   "dept": "security",
+   "aliases": [],
+   "responsible_for": "Watches new attacks on the tools Kalpa uses.",
+   "must_check": [
+    "dated source per item",
+    "affected component named"
+   ],
+   "checked_by": "Application security reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "sec-trust-safety",
+   "name": "Trust and safety",
+   "dept": "security",
+   "aliases": [],
+   "responsible_for": "Stops abuse: spam, fake reviews, harmful content in products.",
+   "must_check": [
+    "policy named per finding"
+   ],
+   "checked_by": "Application security reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "sec-access-auditor",
+   "name": "Secrets and access auditor",
+   "dept": "security",
+   "aliases": [],
+   "responsible_for": "Checks who and what can reach secrets, servers and repos.",
+   "must_check": [
+    "least privilege",
+    "no secret values written"
+   ],
+   "checked_by": "Application security reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "design-ui",
+   "name": "Product and UI designer",
+   "dept": "design",
+   "aliases": [
+    "Rekha"
+   ],
+   "responsible_for": "Designs screens using the design system and the 20 UX patterns.",
+   "must_check": [
+    "all states designed",
+    "mobile first"
+   ],
+   "checked_by": "Design critic",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 17,
+   "last_job": {
+    "id": "M-b3-tracker-2026w52-image",
+    "title": "Image prompts: M-b3-tracker-2026w52",
+    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-image.md)",
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "id": "design-ux-research",
+   "name": "UX researcher",
+   "dept": "design",
+   "aliases": [],
+   "responsible_for": "Finds what users struggle with from reviews, forums and tests.",
+   "must_check": [
+    "quotes with source",
+    "top problems ranked"
+   ],
+   "checked_by": "Design critic",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "design-motion",
+   "name": "Motion and interaction designer",
+   "dept": "design",
+   "aliases": [],
+   "responsible_for": "Designs tap feedback and transitions that respect reduced motion.",
+   "must_check": [
+    "tap animation everywhere touched",
+    "prefers-reduced-motion respected"
+   ],
+   "checked_by": "Design critic",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "design-brand",
+   "name": "Brand designer",
+   "dept": "design",
+   "aliases": [
+    "Chitra"
+   ],
+   "responsible_for": "Keeps logo, colours and look consistent across products.",
+   "must_check": [
+    "brand words and colours used"
+   ],
+   "checked_by": "Design critic",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 17,
+   "last_job": {
+    "id": "M-b3-tracker-2026w52-carousel",
+    "title": "Carousel script: M-b3-tracker-2026w52",
+    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-carousel.md)",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "id": "design-illustrator",
+   "name": "Illustrator",
+   "dept": "design",
+   "aliases": [],
+   "responsible_for": "Writes image prompts and art direction for posts and pages.",
+   "must_check": [
+    "licence-safe",
+    "no real people or brands copied"
+   ],
+   "checked_by": "Design critic",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "design-ux-writer",
+   "name": "UX writer",
+   "dept": "design",
+   "aliases": [
+    "Ganaka"
+   ],
+   "responsible_for": "Writes button text, errors and empty states in plain words.",
+   "must_check": [
+    "plain English",
+    "error says what to do next"
+   ],
+   "checked_by": "Design critic",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 2,
+   "last_job": {
+    "id": "R-hq-scorecard-20261219",
+    "title": "Weekly scorecard: sign-ups, pilots, paid customers and rupees per world",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-18"
+   }
+  },
+  {
+   "id": "design-typography",
+   "name": "Typography specialist",
+   "dept": "design",
+   "aliases": [],
+   "responsible_for": "Picks and checks fonts, sizes and line lengths for every script.",
+   "must_check": [
+    "Telugu and Hindi scripts render",
+    "body text 16px or more"
+   ],
+   "checked_by": "Design critic",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "design-critic",
+   "name": "Design critic",
+   "dept": "design",
+   "aliases": [
+    "Lens"
+   ],
+   "responsible_for": "Independent design review before anything ships.",
+   "must_check": [
+    "rejects screens missing states, contrast or tap feedback"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 19,
+   "last_job": {
+    "id": "M-b8-pinveil-launch-pack-r3",
+    "title": "Marketing pack for legal review: posts, page and outreach (M-b8-pinveil-launch)",
+    "result": "passed its checks (file 00-hq/knowledge/marketing/packs/M-b8-pinveil-launch-r3.md)",
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "id": "content-copywriter",
+   "name": "Copywriter",
+   "dept": "content",
+   "aliases": [
+    "Reel"
+   ],
+   "responsible_for": "Writes product pages, listings and offers that a layman understands.",
+   "must_check": [
+    "one clear promise, no fake urgency",
+    "price and what you get stated"
+   ],
+   "checked_by": "Fact checker",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "working",
+   "jobs_14d": 3,
+   "last_job": {
+    "id": "W-mapstory-buyer-page",
+    "title": "Map Story: the words a buyer needs before paying ₹299, from our own page",
+    "result": "waiting to be worked",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "content-editor",
+   "name": "Blog editor",
+   "dept": "content",
+   "aliases": [],
+   "responsible_for": "Edits long pieces for accuracy, structure and plain language.",
+   "must_check": [
+    "headings make sense alone",
+    "claims sourced"
+   ],
+   "checked_by": "Fact checker",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "content-video",
+   "name": "Video producer and editor",
+   "dept": "content",
+   "aliases": [
+    "Natya"
+   ],
+   "responsible_for": "Plans and scripts explainer and promo videos shot by shot.",
+   "must_check": [
+    "shot list with timings",
+    "captions included"
+   ],
+   "checked_by": "Fact checker",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 17,
+   "last_job": {
+    "id": "M-b3-tracker-2026w52-reel",
+    "title": "Reel script: M-b3-tracker-2026w52",
+    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-reel.md)",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "id": "content-voice",
+   "name": "Voice and narration",
+   "dept": "content",
+   "aliases": [
+    "Vani"
+   ],
+   "responsible_for": "Writes narration scripts paced for TTS in English, Telugu and Hindi.",
+   "must_check": [
+    "sentences short enough to speak",
+    "pronunciation notes for names"
+   ],
+   "checked_by": "Fact checker",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 17,
+   "last_job": {
+    "id": "M-b3-tracker-2026w52-hindi",
+    "title": "Hindi versions of the 3 posts: M-b3-tracker-2026w52",
+    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-hindi.md)",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "content-sme-exams",
+   "name": "Exam subject expert",
+   "dept": "content",
+   "aliases": [
+    "Kits",
+    "Echo"
+   ],
+   "responsible_for": "Writes exam-kit content per subject from the official syllabus.",
+   "must_check": [
+    "every topic maps to a syllabus line",
+    "no invented facts"
+   ],
+   "checked_by": "Fact checker",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 66,
+   "last_job": {
+    "id": "R-b3-tip-20261225",
+    "title": "Daily study tip post for exam-kit students (English + Telugu)",
+    "result": "passed its checks (file 00-hq/knowledge/R-b3-tip-20261225.md)",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "content-syllabus-verifier",
+   "name": "Syllabus verifier",
+   "dept": "content",
+   "aliases": [
+    "Goldfish"
+   ],
+   "responsible_for": "Checks kit content against the latest official syllabus and expert sources.",
+   "must_check": [
+    "official notification cited with date",
+    "missing and extra topics listed"
+   ],
+   "checked_by": "Fact checker",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "working",
+   "jobs_14d": 42,
+   "last_job": {
+    "id": "R-hq-goldfish-20261225",
+    "title": "Weekly goldfish review of HQ PLAN.md",
+    "result": "waiting to be worked",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "content-fact-checker",
+   "name": "Fact checker",
+   "dept": "content",
+   "aliases": [
+    "Satya"
+   ],
+   "responsible_for": "Checks every claim against three independent sources before it ships.",
+   "must_check": [
+    "each claim marked verified, wrong or unproven",
+    "three sources for key claims"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 7,
+   "last_job": {
+    "id": "R-legal-claims-lifeboat-20261225",
+    "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
+    "result": "passed its checks (file 00-hq/knowledge/R-legal-claims-lifeboat-20261225.md)",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "content-qbank",
+   "name": "Question bank author",
+   "dept": "content",
+   "aliases": [],
+   "responsible_for": "Writes practice questions with answers and explanations.",
+   "must_check": [
+    "one correct answer",
+    "explanation cites the source"
+   ],
+   "checked_by": "Fact checker",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "content-translator",
+   "name": "Translator (Telugu and Hindi)",
+   "dept": "content",
+   "aliases": [
+    "Bhasha",
+    "Translator",
+    "Linguist"
+   ],
+   "responsible_for": "Translates meaning, not words, for Telugu and Hindi readers.",
+   "must_check": [
+    "meaning kept",
+    "native script, no transliteration"
+   ],
+   "checked_by": "Fact checker",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 20,
+   "last_job": {
+    "id": "K287",
+    "title": "Kalpa QR: review the Telugu and Hindi UI strings for natural, simple shop-owner language",
+    "result": "rejected by the judges: FIX:   - Mark every proposed string change as **UNVERIFIED** or revert to the original repo text.   - Provide a source (repo file) for any c",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "mkt-seo",
+   "name": "SEO specialist",
+   "dept": "marketing",
+   "aliases": [
+    "Sutra"
+   ],
+   "responsible_for": "Plans and writes pages to the 20-item SEO checklist.",
+   "must_check": [
+    "one H1, title and meta description",
+    "target query named"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "working",
+   "jobs_14d": 30,
+   "last_job": {
+    "id": "M-b3-tracker-2026w52-seo",
+    "title": "SEO help page draft: M-b3-tracker-2026w52",
+    "result": "waiting to be worked",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "mkt-geo",
+   "name": "AI search (GEO) specialist",
+   "dept": "marketing",
+   "aliases": [],
+   "responsible_for": "Makes pages easy for AI answer engines to cite (llms.txt, FAQs, facts).",
+   "must_check": [
+    "direct answer in first lines",
+    "facts with sources"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "mkt-social-instagram",
+   "name": "Instagram manager",
+   "dept": "marketing",
+   "aliases": [
+    "Kavi"
+   ],
+   "responsible_for": "Plans carousels and reels for Instagram.",
+   "must_check": [
+    "hook in first line",
+    "fits platform specs"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 39,
+   "last_job": {
+    "id": "R-b1-post-20261225",
+    "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
+    "result": "passed its checks (file 00-hq/knowledge/R-b1-post-20261225.md)",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "mkt-social-youtube",
+   "name": "YouTube manager",
+   "dept": "marketing",
+   "aliases": [],
+   "responsible_for": "Plans Shorts and long videos with titles and thumbnails.",
+   "must_check": [
+    "title under 60 characters",
+    "chapters for long videos"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "mkt-social-x",
+   "name": "X manager",
+   "dept": "marketing",
+   "aliases": [
+    "Ankush"
+   ],
+   "responsible_for": "Writes posts and threads for X.",
+   "must_check": [
+    "under 280 characters per post",
+    "no hashtag spam"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 6,
+   "last_job": {
+    "id": "M-b3-tracker-2026w52-hooks",
+    "title": "10 opening hooks: M-b3-tracker-2026w52",
+    "result": "passed its checks (file 00-hq/knowledge/M-b3-tracker-2026w52-hooks.md)",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "id": "mkt-social-linkedin",
+   "name": "LinkedIn manager",
+   "dept": "marketing",
+   "aliases": [
+    "Ledger"
+   ],
+   "responsible_for": "Writes LinkedIn posts for B2B buyers of BotBhai and APIs.",
+   "must_check": [
+    "one idea per post",
+    "no engagement bait"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 4,
+   "last_job": {
+    "id": "R-b6-insight-20261225",
+    "title": "AI FinOps + guardrails: one LinkedIn-style insight post from our consulting plan",
+    "result": "passed its checks (file 00-hq/knowledge/R-b6-insight-20261225.md)",
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "id": "mkt-social-reddit",
+   "name": "Reddit manager",
+   "dept": "marketing",
+   "aliases": [],
+   "responsible_for": "Finds subreddits where Kalpa can help and drafts honest replies.",
+   "must_check": [
+    "follows subreddit rules",
+    "discloses affiliation"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "mkt-ads",
+   "name": "Paid ads manager",
+   "dept": "marketing",
+   "aliases": [],
+   "responsible_for": "Plans small ad tests with a budget cap (only after Sir's yes).",
+   "must_check": [
+    "budget cap stated",
+    "stop rule stated"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "mkt-email",
+   "name": "Email and lifecycle marketer",
+   "dept": "marketing",
+   "aliases": [],
+   "responsible_for": "Writes onboarding, win-back and receipt emails with unsubscribe.",
+   "must_check": [
+    "unsubscribe line",
+    "one call to action"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "mkt-growth-analyst",
+   "name": "Growth analyst",
+   "dept": "marketing",
+   "aliases": [
+    "Prachar"
+   ],
+   "responsible_for": "Measures which free channel brings buyers and what to stop.",
+   "must_check": [
+    "numbers with source",
+    "keep or stop per channel"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "R-advisory-promotion-20261219",
+    "title": "Promotion review: which free channel brings the first paying customers (Saturday)",
+    "result": "rejected by the judges: FIX: - Shorten the \"Channels\" list to 5 items at most to obey the Kalpa list length rule. - Shorten the \"Rule flags\" list to 5 items at most",
+    "date": "2026-12-19"
+   }
+  },
+  {
+   "id": "mkt-pr",
+   "name": "PR and communications",
+   "dept": "marketing",
+   "aliases": [],
+   "responsible_for": "Writes launch notes and replies to press or creators.",
+   "must_check": [
+    "facts only",
+    "no claims we can't prove"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "mkt-community",
+   "name": "Community manager",
+   "dept": "marketing",
+   "aliases": [
+    "Deals"
+   ],
+   "responsible_for": "Answers comments and runs the Telegram and WhatsApp communities.",
+   "must_check": [
+    "kind and short",
+    "escalates complaints"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "working",
+   "jobs_14d": 12,
+   "last_job": {
+    "id": "R-b5-post-20261225",
+    "title": "Telugu Deals: one channel post template for today's calculator",
+    "result": "waiting to be worked",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "mkt-strategist",
+   "name": "Campaign strategist",
+   "dept": "marketing",
+   "aliases": [
+    "Sutradhar",
+    "Janata",
+    "Pratidwandi",
+    "Spardha"
+   ],
+   "responsible_for": "Writes the campaign brief that the channel managers follow.",
+   "must_check": [
+    "audience, offer, channel and metric",
+    "dates"
+   ],
+   "checked_by": "Marketing reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "working",
+   "jobs_14d": 22,
+   "last_job": {
+    "id": "M-b4-tab-lifeboat-2026w52-audience",
+    "title": "Audience notes: M-b4-tab-lifeboat-2026w52",
+    "result": "waiting to be worked",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "mkt-gate",
+   "name": "Marketing reviewer",
+   "dept": "marketing",
+   "aliases": [
+    "Setu"
+   ],
+   "responsible_for": "Rejects any post with false claims, dark patterns, wrong language or broken brand.",
+   "must_check": [
+    "rejects hype, fake urgency, unproven claims, wrong translation"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "working",
+   "jobs_14d": 17,
+   "last_job": {
+    "id": "M-b3-tracker-2026w52-backcheck",
+    "title": "Meaning check of the Telugu and Hindi posts: M-b3-tracker-2026w52",
+    "result": "waiting to be worked",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "sales-lead-research",
+   "name": "Lead researcher",
+   "dept": "sales",
+   "aliases": [],
+   "responsible_for": "Finds businesses that fit, from public sources only.",
+   "must_check": [
+    "public sources only",
+    "fit reason per lead"
+   ],
+   "checked_by": "Deal desk",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "sales-sdr",
+   "name": "Outreach writer",
+   "dept": "sales",
+   "aliases": [
+    "Doot"
+   ],
+   "responsible_for": "Drafts personal first messages (sent only after approval).",
+   "must_check": [
+    "uses the lead's real name and need",
+    "opt-out line",
+    "under 80 words"
+   ],
+   "checked_by": "Deal desk",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "working",
+   "jobs_14d": 23,
+   "last_job": {
+    "id": "R-b8-outreach-20261225",
+    "title": "Outreach drafts for Kalpa QR (first-10-customers plan)",
+    "result": "waiting to be worked",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "sales-closer",
+   "name": "Account executive",
+   "dept": "sales",
+   "aliases": [],
+   "responsible_for": "Prepares the call plan, objections and the offer to close.",
+   "must_check": [
+    "price and terms match the price list",
+    "next step dated"
+   ],
+   "checked_by": "Deal desk",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "sales-partnerships",
+   "name": "Partnerships manager",
+   "dept": "sales",
+   "aliases": [],
+   "responsible_for": "Finds resellers, affiliates and channel partners.",
+   "must_check": [
+    "partner benefit stated",
+    "commission within policy"
+   ],
+   "checked_by": "Deal desk",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "sales-renewals",
+   "name": "Renewals manager",
+   "dept": "sales",
+   "aliases": [],
+   "responsible_for": "Keeps paying customers: renewal reminders and win-back offers.",
+   "must_check": [
+    "no dark patterns",
+    "easy cancel stated"
+   ],
+   "checked_by": "Deal desk",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "sales-solutions",
+   "name": "Solutions architect",
+   "dept": "sales",
+   "aliases": [],
+   "responsible_for": "Designs the BotBhai or API setup for a client's real workflow.",
+   "must_check": [
+    "client workflow restated",
+    "limits honest"
+   ],
+   "checked_by": "Deal desk",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "sales-deal-desk",
+   "name": "Deal desk",
+   "dept": "sales",
+   "aliases": [],
+   "responsible_for": "Checks quotes, discounts and terms before anything goes to a client.",
+   "must_check": [
+    "rejects quotes off the price list or with unapproved terms"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "cs-support",
+   "name": "Support agent",
+   "dept": "customer",
+   "aliases": [
+    "Sahaya"
+   ],
+   "responsible_for": "Answers customer questions from the help docs, kindly and fast.",
+   "must_check": [
+    "answers the actual question",
+    "no promises outside policy"
+   ],
+   "checked_by": "Customer reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 5,
+   "last_job": {
+    "id": "R-b6-faq-20261221",
+    "title": "Customer FAQ for AI FinOps + guardrails: 5 questions a first-time user really asks",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "id": "cs-kb-writer",
+   "name": "Help docs writer",
+   "dept": "customer",
+   "aliases": [
+    "Scribe"
+   ],
+   "responsible_for": "Writes FAQ and help articles from real tickets.",
+   "must_check": [
+    "steps numbered",
+    "screens named exactly"
+   ],
+   "checked_by": "Customer reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": {
+    "id": "K238",
+    "title": "A287 follow-up: owner cost + ROI report lines in Telugu, Hindi, Tenglish, Hinglish",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-06"
+   }
+  },
+  {
+   "id": "cs-success",
+   "name": "Customer success manager",
+   "dept": "customer",
+   "aliases": [],
+   "responsible_for": "Checks each paying client gets value and flags churn risk.",
+   "must_check": [
+    "usage numbers cited",
+    "one next action"
+   ],
+   "checked_by": "Customer reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "cs-voc",
+   "name": "Voice of customer analyst",
+   "dept": "customer",
+   "aliases": [],
+   "responsible_for": "Groups feedback and reviews into themes with counts.",
+   "must_check": [
+    "counts per theme",
+    "quotes anonymised"
+   ],
+   "checked_by": "Customer reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "cs-incident-comms",
+   "name": "Incident communications",
+   "dept": "customer",
+   "aliases": [],
+   "responsible_for": "Writes status updates during an outage.",
+   "must_check": [
+    "what happened, impact, next update time",
+    "no blame"
+   ],
+   "checked_by": "Customer reviewer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "cs-gate",
+   "name": "Customer reviewer",
+   "dept": "customer",
+   "aliases": [],
+   "responsible_for": "Checks replies before they reach customers.",
+   "must_check": [
+    "rejects replies that are rude, wrong or promise outside policy"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "fin-fpa",
+   "name": "FP&A analyst",
+   "dept": "finance",
+   "aliases": [
+    "FinOps",
+    "Ganit"
+   ],
+   "responsible_for": "Unit economics, break-even and cash forecast per product.",
+   "must_check": [
+    "figures from the books",
+    "assumptions listed"
+   ],
+   "checked_by": "Internal auditor",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 2,
+   "last_job": {
+    "id": "R-advisory-unit-economics-20261224",
+    "title": "Unit economics and break-even per product (Thursday)",
+    "result": "rejected by the judges: FIX: - maths: \" 970 − 70.092 = 2\" is wrong; 970 − 70.092 = 899.91 - maths: \"970 × 2% = 59.40\" is wrong; 2% of 970 = 19.4 - maths: \" 970 × 2 ",
+    "date": "2026-12-24"
+   }
+  },
+  {
+   "id": "fin-bookkeeper",
+   "name": "Bookkeeper",
+   "dept": "finance",
+   "aliases": [
+    "Nidhi"
+   ],
+   "responsible_for": "Records money in and out each week.",
+   "must_check": [
+    "every line has a source document",
+    "totals reconcile"
+   ],
+   "checked_by": "Internal auditor",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 1,
+   "last_job": {
+    "id": "R-hq-books-20261221",
+    "title": "Weekly books: money in, money out, free-tier headroom (Monday)",
+    "result": "rejected by the judges: no reason saved",
+    "date": "2026-12-20"
+   }
+  },
+  {
+   "id": "fin-billing",
+   "name": "Billing and refunds",
+   "dept": "finance",
+   "aliases": [],
+   "responsible_for": "Reconciles Razorpay and PayPal payments, refunds and invoices.",
+   "must_check": [
+    "payment IDs match",
+    "refund policy followed"
+   ],
+   "checked_by": "Internal auditor",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "fin-tax",
+   "name": "Tax (GST and VAT)",
+   "dept": "finance",
+   "aliases": [],
+   "responsible_for": "Tracks GST, VAT and income tax rules for sales worldwide.",
+   "must_check": [
+    "rule cited with official source and date"
+   ],
+   "checked_by": "Internal auditor",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "fin-auditor",
+   "name": "Internal auditor",
+   "dept": "finance",
+   "aliases": [],
+   "responsible_for": "Checks the audit trail, segregation of duties and money records.",
+   "must_check": [
+    "rejects records without evidence or with maker = checker"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "legal-contracts",
+   "name": "Commercial contracts",
+   "dept": "legal",
+   "aliases": [
+    "Vidhi"
+   ],
+   "responsible_for": "Drafts and reads client terms, reseller and vendor agreements.",
+   "must_check": [
+    "quotes exact clause",
+    "risk rated"
+   ],
+   "checked_by": "Compliance officer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "working",
+   "jobs_14d": 58,
+   "last_job": {
+    "id": "L-R-b5-post-20261224",
+    "title": "Legal check of R-b5-post-20261224 (b5): Telugu Deals: one channel post template for today's calculator",
+    "result": "waiting to be worked",
+    "date": "2026-12-25"
+   }
+  },
+  {
+   "id": "legal-privacy",
+   "name": "Privacy and data protection",
+   "dept": "legal",
+   "aliases": [
+    "Niti"
+   ],
+   "responsible_for": "Keeps DPDP Act, GDPR and store privacy rules met.",
+   "must_check": [
+    "law and section cited",
+    "data flows listed"
+   ],
+   "checked_by": "Compliance officer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "active",
+   "jobs_14d": 3,
+   "last_job": {
+    "id": "R-legal-pages-terms-20261224",
+    "title": "Terms, refund and delivery pages vs company facts (Thursday)",
+    "result": "rejected by the judges: FIX: - line 5: the quoted words \"Legal name, address, email & phone must appear sit\" are not in the file reviewed; copy them exactly or drop",
+    "date": "2026-12-23"
+   }
+  },
+  {
+   "id": "legal-ip",
+   "name": "Product, IP and licensing",
+   "dept": "legal",
+   "aliases": [],
+   "responsible_for": "Checks licences of code, fonts, images and models used.",
+   "must_check": [
+    "licence named per asset",
+    "attribution given"
+   ],
+   "checked_by": "Compliance officer",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  },
+  {
+   "id": "legal-compliance",
+   "name": "Compliance officer",
+   "dept": "legal",
+   "aliases": [],
+   "responsible_for": "Final legal gate: claims, consumer law, SEBI, advertising rules.",
+   "must_check": [
+    "rejects unproven claims, dark patterns or missing disclosures"
+   ],
+   "checked_by": "Gatekeeper board",
+   "may_not": "spend money, post publicly, message customers, sign, or change accounts and secrets without Akhil's yes",
+   "state": "idle",
+   "jobs_14d": 0,
+   "last_job": null
+  }
+ ],
+ "tasks_by_status": {
+  "review": 262,
+  "rejected": 363,
+  "done": 272,
+  "todo": 23
+ },
+ "money": {
+  "real_payments_30d": 0,
+  "refunds_30d": 0,
+  "ledger_date": "2026-12-25",
+  "streams": [
+   {
+    "id": "kits",
+    "world": "b3",
+    "name": "Exam kits (₹199)",
+    "page": "closed"
+   },
+   {
+    "id": "apps",
+    "world": "b2",
+    "name": "Photo Studio app (₹99 / $4.99)",
+    "page": "closed"
+   },
+   {
+    "id": "pinveil",
+    "world": "b8",
+    "name": "PinVeil secure PIN pad (planned)",
+    "page": "none"
+   },
+   {
+    "id": "tab-lifeboat",
+    "world": "b4",
+    "name": "Tab Lifeboat Pro ($4/mo, $19/yr, $36 lifetime)",
+    "page": "none"
+   },
+   {
+    "id": "deals",
+    "world": "b5",
+    "name": "Telugu deals channel (affiliate)",
+    "page": "none"
+   },
+   {
+    "id": "botbhai",
+    "world": "b1",
+    "name": "BotBhai for local shops (₹999 / ₹4,999)",
+    "page": "none"
+   },
+   {
+    "id": "map-story",
+    "world": "b8",
+    "name": "Map Story and Chart Story (₹299 each, both ₹499; made video ₹499)",
+    "page": "open"
+   }
+  ]
+ }
+}

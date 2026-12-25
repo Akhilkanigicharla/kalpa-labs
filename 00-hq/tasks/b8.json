@@ -417,7 +417,7 @@
   "owner": "Doot",
   "title": "Outreach drafts for Kalpa QR (first-10-customers plan)",
   "details": "Follow the first-10 plan for b8 in the go-to-market sheet. Write two helpful answers for people whose printed QR code stopped working: explain static vs dynamic first, then mention Kalpa QR once with 'I made this, free, nothing stored'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "08-microapps/README.md"
@@ -425,12 +425,39 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-25T01:56:44Z",
-  "last_error": "vigil unavailable",
+  "updated": "2026-12-25T06:21:43Z",
+  "kind": "code",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b8-outreach-20261225.md"
+ },
+ {
+  "id": "CEO-b8-20261225-2",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Doot",
+  "playbook": "sales-offer-lead-gen-strategist",
+  "title": "Why no sale yet: Map Story and Chart Story (₹299 each, both ₹499; made video ₹499)",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
+  "status": "todo",
+  "read": [
+   "08-microapps/README.md",
+   "00-hq/MONEY-LOOP.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "from": "ceo-autopilot",
+  "updated": "2026-12-25T06:23:00Z",
   "judge_misses": 0,
+  "last_error": "vigil unavailable",
   "held_draft": [
-   "**Assumptions**\n- The \"free\" claim refers to the QR generation software, not the physical shop stand (which is ₹399 per COMPANY FACTS).\n- The claim \"nothing stored\" is UNVERIFIED as no technical data architecture is provided in the repo.\n- The claim that static QR codes are free is UNVERIFIED.\n\n***\n\n**Draft 1**\nHi [name], your QR likely stopped working because it was \"dynamic.\" These rely on a service that can expire. Static QRs are permanent but cannot be edited once printed. I made a tool called Kalpa QR to solve this; it is free and nothing is stored. Kalpa Labs built it to keep things simple. Hope this helps!\n\n**Draft 2**\nSorry about that, [name]. This usually happens when a dynamic QR link expires. Static QRs do not expire, but you cannot change the link later. I made Kalpa QR to help with this; it is free and nothing is stored. It is a project by Kalpa Labs. You might find it useful for your next print!",
-   "gemma-4-31b-it"
+   "Here are the 5 reasons a visitor sees the Map Story and Chart Story offer but does not convert.\n\n1. **The Payment Wall**\n   - **Current:** \"₹299\" / \"₹499\"\n   - **Change:** \"Opens soon — join the early list\"\n   - **Why:** COMPANY FACTS states \"Nothing is on sale today\" and \"payment keys... are not live.\"\n\n2. **The Proof Gap**\n   - **Current:** \"Map Story and Chart Story\"\n   - **Change:** \"Map & Chart Stories (See 3 demos)\"\n   - **Why:** README says Map Story has \"3 demos\" but they are not currently listed.\n\n3. **The Identity Gap**\n   - **Current:** \"Map Story\"\n   - **Change:** \"Claude-powered Map Stories\"\n   - **Why:** README defines these as a \"skill\" made \"inside the Claude app.\"\n\n4. **The Trust Gap**\n   - **Current:** [Any claim of popularity or user success]\n   - **Change:** [Remove]\n   - **Why:** README says \"First signal = free sign-ups and real use.\" Any claim of popularity is **UNVERIFIED**.\n\n5. **The Availability Gap**\n   - **Current:** [Any claim of \"Available Now\"]\n   - **Change:** [Remove]\n   - **Why:** README says \"not listed; price/channel wait on Akhil.\" Any claim of availability is **UNVERIFIED**.\n\nThe gates are still closed.",
+   "gemma-4-26b-a4b-it"
   ]
  }
 ]

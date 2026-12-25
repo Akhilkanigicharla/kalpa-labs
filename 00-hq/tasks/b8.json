@@ -488,25 +488,21 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T11:21:58Z",
+  "updated": "2026-12-25T12:06:15Z",
   "kind": "long",
-  "model": "gemini-3.6-flash",
-  "vmodel": "gate",
+  "model": "gemma-4-31b-it",
+  "vmodel": "qwen/qwen3.8-27b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
+   "usefulness": 3,
+   "complete": 4,
    "rules": 5
   },
   "output": "00-hq/knowledge/W-qr-help-pages.md",
   "editor_fix": 1,
-  "lint_last": [
-   "needs numbered steps (1. 2. 3.)"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- needs numbered steps (1. 2. 3.)",
-  "draft_prev": "### 1. Which code to choose\nUse a static code if your details never change, such as a UPI address, Wi-Fi password, or phone number (`08-microapps/qr/README.md`). Use a dynamic code if you want to update the web link later without re-printing your posters (`08-microapps/qr/README.md`).\n\n### 2. How big to print it\nPrint your code large enough for phone cameras to scan easily from a standing distance. Always keep blank space around the outer edges of the code so scanners can read it. (Exact print size guidelines are UNVERIFIED in repo files).\n\n### 3. Why a code does not scan\nA code will fail to scan if it is printed too small, smudged, wrinkled, or placed behind glossy reflection. For dynamic codes, scanning also fails if the destination web link is invalid or flagged by automatic safety checks (`08-microapps/qr/README.md`).\n\n### 4. How to change where a printed code goes\nSign into your owner dashboard using your account key, locate the code, and edit its target address (`08-microapps/qr/README.md`). The printed image stays the same. After editing, visitors see a brief safety page for 7 days before continuing to the new link (`08-microapps/qr/README.md`).\n\n### 5. What is counted when someone scans\nDynamic codes show scan numbers grouped by day, country, and device type (`08-microapps/qr/README.md`). No IP addresses or personal identities are saved (`08-microapps/qr/README.md`). Static codes carry their own data directly and cannot track or count scans (`08-microapps/qr/README.md`).",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "tries": 2,
+  "vigil_notes": "FIX:\n* Add \"opens soon\" status for Kalpa QR Pro in answers 1 and 4, as it is not live yet.\n* Clarify that static codes are available now, while dynamic codes are not yet deployed.\n* Ensure \"account key\" is described as the only login method (no email/password) in step 1 of answer 4.",
+  "draft_prev": "### 1. Which code to choose\nChoose a static code for details that never change, such as UPI payments, Wi-Fi, or phone numbers (`08-microapps/qr/README.md`). Choose a dynamic code if you want to change the web link later without printing a new poster (`08-microapps/qr/README.md`).\n\n### 2. How big to print it\nExact print size guidelines are UNVERIFIED in the repo files. Generally, print the code large enough for a phone camera to see clearly from a standing distance. Leave blank space around the edges to help the scanner read the code.\n\n### 3. Why a code does not scan\nPhysical issues like smudges, wrinkles, or glare are UNVERIFIED in the repo files. For dynamic codes, a scan may fail if the destination link is invalid or flagged by safety checks (`08-microapps/qr/README.md`).\n\n### 4. How to change where a printed code goes\nOnly dynamic codes can be changed.\n1. Sign into the owner dashboard using your account key (`08-microapps/qr/README.md`).\n2. Locate the specific code in your list (`08-microapps/qr/README.md`).\n3. Edit the target address (`08-microapps/qr/README.md`).\nVisitors will see a safety page for 7 days after you change the link (`08-microapps/qr/README.md`).\n\n### 5. What is counted when someone scans\nDynamic codes track scan numbers by day, country, and device type (`08-microapps/qr/README.md`). The system does not store IP addresses or user agents (`08-microapps/qr/README.md`). Static codes carry data directly and cannot track or count scans (`08-microapps/qr/README.md`).",
+  "best_rank": 17
  }
 ]

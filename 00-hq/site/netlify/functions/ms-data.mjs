@@ -3,4 +3,6 @@
 // Rate limit: 60 a minute per visitor (per function copy). No visitor data is stored or logged.
 import { liveData } from "./_mapstory/live-data.mjs";
 export default async (req, context) => liveData(req, { ip: context.ip });
-export const config = { path: "/map-story/api/data", method: "GET" };
+// Netlify itself turns a visitor away after 60 calls a minute, before this function runs, so a flood can't use up the month's free
+// credits. The free plan has room for two such rules: this one and Chart Story's live data.
+export const config = { path: "/map-story/api/data", method: "GET", rateLimit: { windowLimit: 60, windowSize: 60, aggregateBy: ["ip", "domain"] } };

@@ -92,6 +92,55 @@
     "count": 0,
     "money": {}
    }
+  },
+  {
+   "day": "2026-12-26",
+   "visits": {
+    "ok": false,
+    "why": "Netlify answered HTTP 400 as application/json; HTTP 400 as text/plain"
+   },
+   "installs": {
+    "ok": true,
+    "users": 5
+   },
+   "members": {
+    "ok": true,
+    "channels": {
+     "Kalpa Labs channel": 2,
+     "Telugu Deals": 3
+    }
+   },
+   "tl": {
+    "ok": true,
+    "views": 18,
+    "store": 0,
+    "sources": [
+     [
+      "google.com",
+      10,
+      0
+     ],
+     [
+      "direct",
+      7,
+      0
+     ],
+     [
+      "akhilkanigicharla.github.io",
+      1,
+      0
+     ]
+    ]
+   },
+   "checkouts": {
+    "ok": false,
+    "why": "no Razorpay key in GitHub secrets"
+   },
+   "sales": {
+    "ok": true,
+    "count": 0,
+    "money": {}
+   }
   }
  ]
 }

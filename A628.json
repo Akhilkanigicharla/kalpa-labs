@@ -1,15 +1,15 @@
 {
  "id": "A628",
- "title": "155 engineering checks: fixes waiting",
+ "title": "155 engineering checks: fixes written, paused by Akhil until the weekly limit resets",
  "next": [
-  "Merge 335 when green, run map-story-orders by hand once, compare the chart zip line",
-  "Map Story: take studio.js from run 51742604439, open the pull request onto rebuild/map-story-2026-12-23",
-  "After 324 is on main push once: 339 (edge tests), legal links, Ledger Peaks and SearchMyAIChats small fixes",
-  "Ask Akhil once for 341, 342, 344 and Map Story together"
+  "Open the Map Story pull request onto rebuild/map-story-2026-12-23 (written, app built)",
+  "When 324 is on main: push once and re-run the tests of 334, 338, 339, 342, 341, 344",
+  "Make the new score from all 13 readings",
+  "Ask Akhil once for 341, 342, 344 and Map Story"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T07:09:50+00:00",
+ "touched": "2026-12-25T08:35:56+00:00",
  "pr": 341,
  "at": "2026-12-25T07:09:50+00:00"
 }

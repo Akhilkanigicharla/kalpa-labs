@@ -2551,6 +2551,38 @@
    "rice": 0.0,
    "id": "IDEA0159",
    "at": "2026-12-25T09:51:43Z"
+  },
+  {
+   "title": "TrendScout API – Real‑time market trend service",
+   "kind": "api",
+   "why": "Trend scout generated 55 tasks with 31 good outcomes, showing strong internal demand (56% good). Packaging this capability as a sellable API lets external developers embed trend insights in their products, turning an internal tool into revenue.",
+   "by": "rnd-gate",
+   "reach": 55.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0160",
+   "at": "2026-12-25T10:01:26Z"
+  },
+  {
+   "title": "PrototypeEngine SaaS – Quick prototype generator",
+   "kind": "app",
+   "why": "Prototype engineer logged 49 tasks with 21 good results (43% good). A lightweight web app that offers instant UI/flow prototypes can monetize this proven capability and reduce lost sales from customers needing fast mock‑ups.",
+   "by": "rnd-gate",
+   "reach": 49.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0161",
+   "at": "2026-12-25T10:01:26Z"
   }
  ]
 }

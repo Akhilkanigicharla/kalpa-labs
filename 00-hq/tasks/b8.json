@@ -448,7 +448,7 @@
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "Why no sale yet: Map Story and Chart Story (₹299 each, both ₹499; made video ₹499)",
   "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes multiple claims that cannot be verified from the repo files and needs corrections.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "08-microapps/README.md",
    "00-hq/MONEY-LOOP.md"
@@ -467,7 +467,10 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/CEO-b8-20261225-2.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-25T10:00:52Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft makes several unverified claims that cannot be confirmed from the repo files and therefore needs corrections.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-qr-help-pages",

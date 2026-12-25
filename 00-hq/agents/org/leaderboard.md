@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-25T09:50:35Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-25T10:00:53Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -21,7 +21,7 @@ _Updated 2026-12-25T09:50:35Z. Stars from reviewer scores, real outcomes and Sir
 | 15 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 73 (33) | keep |
 | 16 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 17 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
-| 18 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 22 (10) | keep |
+| 18 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 23 (10) | keep |
 | 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 32 (12) | keep |
 | 20 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
 | 21 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 16 (6) | keep |
@@ -35,10 +35,10 @@ _Updated 2026-12-25T09:50:35Z. Stars from reviewer scores, real outcomes and Sir
 | 29 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 7 (2) | keep |
 | 30 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 16 (3) | keep |
 | 31 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 32 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 5 (1) | keep |
-| 33 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 20 (2) | keep |
-| 34 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 22 (2) | keep |
-| 35 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 2 (0) | keep |
+| 32 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 3 (1) | keep |
+| 33 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 5 (1) | keep |
+| 34 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 20 (2) | keep |
+| 35 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 22 (2) | keep |
 | 36 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 37 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 38 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |

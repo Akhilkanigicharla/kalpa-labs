@@ -51,6 +51,32 @@
     "https://internal.kalpa.com/recent-results"
    ],
    "history": []
+  },
+  "IDEA0162": {
+   "title": "Automated code review & test gating for Prototype Engineer",
+   "owner": "rnd-gate",
+   "component": "reliability",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-25T10:32:16Z",
+   "rice": 50.0,
+   "sources": [
+    "https://docs.github.com/en/actions/automating-builds-and-tests/about-continuous-integration"
+   ],
+   "history": []
+  },
+  "IDEA0163": {
+   "title": "R&D review criteria checklist & schema validation process",
+   "owner": "rnd-gate",
+   "component": "process",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-25T11:00:28Z",
+   "rice": 20.0,
+   "sources": [
+    "https://json-schema.org/understanding-json-schema/"
+   ],
+   "history": []
   }
  },
  "incidents": [],

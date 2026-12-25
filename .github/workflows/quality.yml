@@ -12,6 +12,22 @@ concurrency:
   group: quality-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  lanes:
+    # 25 Dec 2026: a pull request leaves out the tests of worlds it can't touch (00-hq/tools/ci_worlds.py); main and every
+    # hand-started run (the free builder's gate too) run everything. If this job breaks, everything runs.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs: { jobs: "${{ steps.pick.outputs.jobs }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, filter: "blob:none" }
+      - run: python3 00-hq/tools/test_ci_worlds.py && python3 00-hq/tools/test_day_record.py
+      - id: pick
+        env: { EVENT: "${{ github.event_name }}", BASE: "${{ github.base_ref }}" }
+        run: |
+          jobs=all
+          if [ "$EVENT" = pull_request ]; then jobs=$(python3 00-hq/tools/ci_worlds.py "origin/$BASE"); fi
+          echo "jobs= $jobs " | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
   hygiene:
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 10
@@ -239,6 +255,8 @@ jobs:
         with: { name: tap-shots, path: /tmp/tap-shots, retention-days: 7, if-no-files-found: ignore }
 
   botbhai:
+    needs: lanes
+    if: ${{ !cancelled() && (needs.lanes.result != 'success' || contains(needs.lanes.outputs.jobs, ' all ') || contains(needs.lanes.outputs.jobs, ' botbhai ')) }}
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 15
     # Postgres runs the schema test (supabase/test.sh); Playwright + OpenCV + poppler run the 390 px screens,
@@ -262,6 +280,8 @@ jobs:
       - run: bash 01-botbhai/botbhai/tools/test-all.sh
 
   python-worlds:
+    needs: lanes
+    if: ${{ !cancelled() && (needs.lanes.result != 'success' || contains(needs.lanes.outputs.jobs, ' all ') || contains(needs.lanes.outputs.jobs, ' python-worlds ')) }}
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 10
     steps:
@@ -284,6 +304,8 @@ jobs:
         run: python -m unittest -v test_post.py test_channel.py test_verdict.py test_affiliate.py
 
   kits:
+    needs: lanes
+    if: ${{ !cancelled() && (needs.lanes.result != 'success' || contains(needs.lanes.outputs.jobs, ' all ') || contains(needs.lanes.outputs.jobs, ' kits ')) }}
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 15
     steps:
@@ -311,6 +333,8 @@ jobs:
         run: python test_clips.py
 
   kit-shop:
+    needs: lanes
+    if: ${{ !cancelled() && (needs.lanes.result != 'success' || contains(needs.lanes.outputs.jobs, ' all ') || contains(needs.lanes.outputs.jobs, ' kit-shop ')) }}
     # Exam kits on sale: syllabus/date data vs the official texts, and every shop page at 390 px (light + dark taps,
     # contrast, SEO, the self-hosted Telugu font). Added 10 Dec 2026 so the pages buyers see are tested on every push.
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
@@ -329,6 +353,8 @@ jobs:
         run: python -m pytest -q 03-kits/shop/test_shop.py
 
   kit-tracker:
+    needs: lanes
+    if: ${{ !cancelled() && (needs.lanes.result != 'success' || contains(needs.lanes.outputs.jobs, ' all ') || contains(needs.lanes.outputs.jobs, ' kit-tracker ')) }}
     # The buyer's phone tracker (/kits/app/<exam>/): its 57 logic tests and the Playwright phone tests (offline, backup,
     # welcome, 390 px tap sweep light + dark). Audit 17 Dec 2026 (eng 10): they existed but no workflow ran them.
     runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
@@ -354,6 +380,8 @@ jobs:
           --deselect "03-kits/tracker-app/tests/test_app.py::test_topic_guide_then_mistake_comes_back_until_learnt"
 
   kit-addons:
+    needs: lanes
+    if: ${{ !cancelled() && (needs.lanes.result != 'success' || contains(needs.lanes.outputs.jobs, ' all ') || contains(needs.lanes.outputs.jobs, ' kit-addons ')) }}
     runs-on: ubuntu-24.04  # pinned like the other jobs: Playwright 1.56 has no Chromium for 26.04
     timeout-minutes: 10
     steps:
@@ -365,6 +393,8 @@ jobs:
         run: python -m pytest -q -rs 03-kits/institute 03-kits/shop/test_books.py 03-kits/shop/test_notes.py 03-kits/shop/test_shop.py 03-kits/engine/tests/test_upsc_2027.py 03-kits/engine/tests/test_data.py
 
   jobcard:
+    needs: lanes
+    if: ${{ !cancelled() && (needs.lanes.result != 'success' || contains(needs.lanes.outputs.jobs, ' all ') || contains(needs.lanes.outputs.jobs, ' jobcard ')) }}
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 10
     services:
@@ -412,6 +442,8 @@ jobs:
         run: node 02-jobcard/web/build.mjs && python3 02-jobcard/web/check.py && python3 02-jobcard/web/ux.py
 
   tab-lifeboat:
+    needs: lanes
+    if: ${{ !cancelled() && (needs.lanes.result != 'success' || contains(needs.lanes.outputs.jobs, ' all ') || contains(needs.lanes.outputs.jobs, ' tab-lifeboat ')) }}
     runs-on: ubuntu-24.04  # pinned 13 Nov 2026: ubuntu-latest is 26.04, Playwright 1.56 has no Chromium for it
     timeout-minutes: 40
     defaults:

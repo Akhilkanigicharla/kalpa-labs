@@ -638,7 +638,7 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for Kalpa Photo Studio",
   "details": "From the UX check and README of Photo Studio (ranked first to earn, 11 Dec), pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, in which file, and how to test it on a phone. Never change a photo rule number in specs.json: those come only from official pages. No new colours or fonts (Kalpa design system).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/design/ux-check.md",
    "02-jobcard/apps/photo-studio/README.md"
@@ -655,7 +655,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b2-enhance-20261225.md"
+  "output": "00-hq/knowledge/R-b2-enhance-20261225.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft references files and strings that may not exist in the repo, requiring verification before implementation.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-seo-photo-20261225",
@@ -664,7 +667,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Kalpa Photo Studio: one checked photo rule per page",
   "details": "Pick the next document in specs.json with verified:true that has no page draft in 00-hq/knowledge yet (search titles first; start with the India passport ICAO 630 x 810 rule). Write one help page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s, 400-700 words, 3 FAQs. Use only the numbers and sources in specs.json for that id, say the date it was checked, and say photos never leave the phone. No price, no promise of acceptance, no 'guaranteed'. Draft only, never posted (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/specs.json",
    "02-jobcard/apps/photo-studio/README.md"
@@ -683,6 +686,39 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b2-seo-photo-20261225.md"
+  "output": "00-hq/knowledge/R-b2-seo-photo-20261225.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor (openai/gpt-oss-20b): Draft is under 400 words, references sources not guaranteed in specs.json, and does not explicitly state that photos never leave the phone.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "W-photo-help-pages",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Photo Studio: five help answers for ID photos",
+  "details": "Write five help answers of at most 80 words each: taking the photo at home, the background, the right size for a form, a photo that was refused, where the photo goes (it stays on the phone). Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "done",
+  "read": [
+   "02-jobcard/apps/photo-studio/README.md"
+  ],
+  "created": "2026-12-25T07:12:38+00:00",
+  "role": "cs-kb-writer",
+  "checker": "content-fact-checker",
+  "proof": "five answers, each naming its file",
+  "updated": "2026-12-25T08:17:53Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-photo-help-pages.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): All answers are concise, cite the same file, contain no invented data, and meet the word limit.",
+  "closed_by": "closer (free models)"
  }
 ]

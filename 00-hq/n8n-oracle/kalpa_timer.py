@@ -18,7 +18,7 @@ Each run, by UTC time:
 Settings: /etc/kalpa/timer.env (N8N_PING_URL=...). Standard library only; prints status codes, never the token.
 Run: python3 kalpa_timer.py [--now 2026-12-11T01:50:00Z] [--dry-run]
 """
-import os, sys, urllib.request, urllib.error
+import json, os, sys, urllib.request, urllib.error
 from datetime import datetime, timezone
 
 REPO = "Akhilkanigicharla/kalpa-labs"
@@ -68,6 +68,12 @@ def due(t):
         out.append("job-alerts.yml")
     if (t.hour, t.minute) in DEALS_TICKS or ((t.hour, t.minute) == (5, 5) and t.weekday() == 6):
         out.append("deals-poster.yml")  # b5 Telugu deals: slots in 05-deals/site/src/bot/channel.py SLOTS + 5 min
+    # marketing autopilot (25 Dec 2026): GitHub's own cron ran 4 of ~36 slots on 24 Dec, so cards went out late and
+    # approved posts expired. plan = write drafts + send cards (06:00, 18:00 IST); cycle = read taps + post approved (every 30 min, 06:30-23:30 IST).
+    if (t.hour, t.minute) in ((0, 30), (12, 30)):
+        out.append("promo-autopilot.yml?action=plan")
+    elif t.minute in (0, 30) and 1 <= t.hour <= 17:
+        out.append("promo-autopilot.yml?action=cycle")
     return out
 
 
@@ -105,13 +111,15 @@ def run(t, env, token, call=http):
     done = []
     if in_n8n_window(t):
         done.append(f"n8n {call('GET', env.get('N8N_PING_URL', PING_URL))}")
-    for wf in due(t):
+    for job in due(t):
         if not token:
-            done.append(f"skip {wf} (no GitHub token)")
+            done.append(f"skip {job} (no GitHub token)")
             continue
+        wf, _, arg = job.partition("?")  # "file.yml?key=value" passes one workflow_dispatch input
+        body = {"ref": "main", **({"inputs": dict([arg.split("=", 1)])} if arg else {})}
         st = call("POST", f"https://api.github.com/repos/{REPO}/actions/workflows/{wf}/dispatches",
-                  {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, b'{"ref":"main"}')
-        done.append(f"{wf} {st}")
+                  {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, json.dumps(body).encode())
+        done.append(f"{job} {st}")
     return done
 
 

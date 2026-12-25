@@ -1930,11 +1930,24 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "R-b3-faq-20261223",
-  "updated": "2026-12-25T06:24:16Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T09:44:12Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b3-faq-20261223.md",
+  "reviewed": "2026-12-25T09:49:58Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-hq-youtube-20261224",
@@ -1950,8 +1963,22 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
-  "source_task": "R-hq-youtube-20261224"
+  "source_task": "R-hq-youtube-20261224",
+  "updated": "2026-12-25T09:21:10Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-hq-youtube-20261224.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  }
 ]

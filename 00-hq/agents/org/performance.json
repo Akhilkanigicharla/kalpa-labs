@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T16:25:25Z",
+ "at": "2026-12-25T16:54:25Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -70,7 +70,7 @@
    "role": "product-pm-botbhai",
    "dept": "product",
    "stars": 3.5,
-   "n": 2,
+   "n": 3,
    "rejected": 1
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T16:25:25Z",
+ "updated": "2026-12-25T16:54:25Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -912,11 +912,11 @@
   "product-pm-botbhai": {
    "name": "Product manager, BotBhai chatbots",
    "dept": "product",
-   "tasks": 2,
-   "good": 1,
+   "tasks": 3,
+   "good": 2,
    "stars": 3.5,
-   "score": 3.33,
-   "rank_score": 0.0945,
+   "score": 3.42,
+   "rank_score": 0.2077,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1491,7 +1491,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.5,
-   "score": 3.38,
+   "score": 3.39,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -2132,7 +2132,7 @@
  "company_mean": 0.6,
  "dept_mean": {
   "exec": 0.468,
-  "product": 0.392,
+  "product": 0.414,
   "rnd": 0.52,
   "eng": 0.437,
   "quality": 0.436,

@@ -1932,7 +1932,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-25T00:00:00Z",
-  "source_task": "R-b3-faq-20261223"
+  "source_task": "R-b3-faq-20261223",
+  "updated": "2026-12-25T05:27:55Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-R-hq-youtube-20261224",

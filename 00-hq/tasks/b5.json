@@ -1050,7 +1050,7 @@
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-25T22:54:10Z",
+  "updated": "2026-12-25T23:23:10Z",
   "last_error": "no model answered"
  },
  {
@@ -1094,5 +1094,21 @@
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact"
+ },
+ {
+  "id": "R-b5-post-20261226",
+  "world": "b5",
+  "priority": "P2",
+  "owner": "Deals",
+  "title": "Telugu Deals: one channel post template for today's calculator",
+  "details": "Write one Telugu + Tenglish post template that points to one of our calculators (rotate daily). Must include the ASCI 'affiliate link' disclosure. No invented prices or deals: leave {price} placeholders.",
+  "status": "todo",
+  "read": [
+   "05-deals/README.md",
+   "05-deals/PLAN.md"
+  ],
+  "created": "2026-12-26T00:00:00Z",
+  "recurring": "post",
+  "playbook": "marketing-content-creator"
  }
 ]

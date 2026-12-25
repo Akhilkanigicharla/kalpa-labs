@@ -164,7 +164,7 @@ def main(path):
     for name, (r, ee, mult) in {"his rule (exit A)": (R["A"], E["A"], one), "v2.2 (exit B)": (R["B"], E["B"], one),
                                 "exit brain (A or B)": (eb[0], eb[2], one), "exit brain + lot sizer": (ebs[0], ebs[2], ebs[3])}.items():
         e = np.minimum(np.searchsorted(idx, ee), len(idx) - 1)
-        lot = capped(t, ea_lots(t, mult), e, idx, 10000.0)
+        lot = capped(t, np.where(test, ea_lots(t, mult), 0.0), e, idx, 10000.0)   # trades outside the test years have no exit
         for span, mk in (("2018-2026", test), ("2018-2024", test & (tin < np.datetime64("2025-01-01"))), ("2025-2026 weak check, seen twice", tin >= np.datetime64("2025-01-01"))):
             print("LOTTABLE", name, "|", span, json.dumps(lot_row(t, r, e, lot, mk, idx)), flush=True)
         bal = 9748.40 + np.cumsum(pd.Series((r * lot * t.risk_px.values * 100.0 - 20.0 * lot)[test], index=pd.DatetimeIndex(idx[e][test])).sort_index())
@@ -172,7 +172,7 @@ def main(path):
               end=round(float(bal.iloc[-1])))), flush=True)
     last12 = tin >= np.datetime64("2025-12-25"); e = np.minimum(np.searchsorted(idx, ebs[2]), len(idx) - 1)
     for tag, fm in (("a) as now", "ea"), ("b) 0.01 when the 1x size would have traded", "b"), ("c) 0.01 on every setup, 2% cap", "c")):
-        lot = capped(t, ea_lots(t, ebs[3], 9748.40, fm), e, idx, 9748.40)
+        lot = capped(t, np.where(last12, ea_lots(t, ebs[3], 9748.40, fm), 0.0), e, idx, 9748.40)
         print("SIZERTABLE", tag, json.dumps(lot_row(t, ebs[0], e, lot, last12, idx)), flush=True)
     # leftovers and gaps, v2.5, his rule and v2.2
     R, P, E, K, B = res["v2.5"]

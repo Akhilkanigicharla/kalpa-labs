@@ -729,8 +729,7 @@ def poll(st: dict | None = None) -> dict:
                 continue
             note, stay = "Done", []
             if len(parts) == 3 and parts[0] in ("sd", "ms"):  # sales desk (sales/desk/taps.py) or money scout (money-scout/ms_taps.py) cards
-                sys.path.insert(0, str(ROOT / "00-hq" / ("sales/desk" if parts[0] == "sd" else "money-scout"))); taps = __import__("taps" if parts[0] == "sd" else "ms_taps")
-                note, stay = taps.record(parts[1], parts[2]), taps.left(cq["data"]) if parts[0] == "sd" else []
+                sys.path.insert(0, str(ROOT / "00-hq" / ("sales/desk" if parts[0] == "sd" else "money-scout"))); taps = __import__("taps" if parts[0] == "sd" else "ms_taps"); note, stay = taps.record(parts[1], parts[2]), taps.left(cq["data"]) if parts[0] == "sd" else []
             elif len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
                 ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
                 key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]

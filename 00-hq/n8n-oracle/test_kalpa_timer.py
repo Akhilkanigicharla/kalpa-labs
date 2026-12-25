@@ -46,7 +46,7 @@ check(D(U(1, 45)) == ["job-alerts.yml", "money-scout.yml"] and D(U(15, 45)) == [
       and "job-alerts.yml" not in D(U(2, 45)) and D(U(17, 45)) == ["money-scout.yml"],
       "job alerts 07:15-21:15 IST every 2 h")
 check(D(U(8, 15)) == ["money-scout.yml"] and D(U(8, 45)) == ["money-scout.yml"], "money scout every 30 min")
-check(D(U(3, 35)) == ["deals-poster.yml"] and D(U(7, 5)) == ["worlds-health.yml", "deals-poster.yml"]
+check(D(U(3, 35)) == ["deals-poster.yml"] and D(U(7, 5)) == ["worlds-health.yml", "gold-forecast-feed.yml", "deals-poster.yml"]
       and "deals-poster.yml" in D(U(16, 5)) and "deals-poster.yml" in D(U(12, 5)) and "deals-poster.yml" in D(U(14, 35)), "deals poster 5 min after each IST slot")
 check("deals-poster.yml" not in D(U(5, 5)) and "deals-poster.yml" in D(datetime(2026, 12, 13, 5, 5, tzinfo=timezone.utc)),
       "Sunday money tip 10:35 IST only on Sundays")

@@ -2363,7 +2363,7 @@
   "role": "sales-solutions",
   "checker": "content-fact-checker",
   "proof": "ten rows; the ones with no answer are the next jobs",
-  "updated": "2026-12-25T15:21:41Z",
+  "updated": "2026-12-25T15:51:19Z",
   "kind": "reasoning",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-120b",
@@ -2400,7 +2400,7 @@
   "role": "product-pm-botbhai",
   "checker": "product-gate",
   "proof": "five features, each one already built",
-  "updated": "2026-12-25T15:25:45Z",
+  "updated": "2026-12-25T15:52:36Z",
   "kind": "reasoning",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",
@@ -2410,6 +2410,12 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- unfinished placeholder \"[x]\"",
   "draft_prev": "Identifying the minimal BotBhai setup for a salon to transition from a 14-day pilot to a paid subscription.\n\nThe Lite plan — ₹1,999 setup + ₹999/month (OFFER.md) — the smallest recurring commitment.\n\n**The pilot features — built and ready**\n1. Multi-channel booking via WhatsApp, Telegram, or website chat (OFFER.md).\n2. Multilingual support — English, Telugu, Hindi, Tenglish, and Hinglish (Rule: Kalpa Chatbot Standards).\n3. Automated 24h and 2h reminders (OFFER.md).\n4. Shared inbox for human takeover of chats (OFFER.md).\n5. Dashboard with Excel export and GST receipts (OFFER.md).\n\n**The wait list — not yet built**\n1. Payments inside chat.\n2. Google reviews.\n3. Instagram posts.\n4. Stock/inventory management.\n5. Commission tracking.\n\n**The number — the reason to pay**\n25% reduction in no-shows (UNVERIFIED) (OFFER.md).\n\n**Acceptance**\n- [x] Five built features listed.\n- [x] Features that can wait listed.\n- [x] One number identified.\n- [x] Client data rules: No real customer data used.\n- [x] Smallest plan identified: Lite.\n\nRECOMMEND: Move pilot salons to the Lite plan using the 25% no-show reduction metric.\n\nNo more empty chairs.",
-  "best_rank": -1
+  "best_rank": -1,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "The smallest BotBhai a salon keeps after 14 days is the Lite plan: ₹1,999 setup + ₹999/month (OFFER.md).\n\n**Five features that matter in the pilot (built)**\n1. Booking via WhatsApp, website chat, or Telegram in Telugu, Hindi, or English (OFFER.md).\n2. Automated 24h and 2h reminders plus after-visit message (OFFER.md).\n3. Shared inbox for human takeover of chats (OFFER.md).\n4. Dashboard with today's bookings, 30-day report, and Excel export (OFFER.md).\n5. GST receipt for each paid booking (OFFER.md).\n\n**Five features that can wait (not built yet)**\n1. Payments inside chat (OFFER.md).\n2. Google reviews (OFFER.md).\n3. Instagram posts (OFFER.md).\n4. Stock/inventory management (OFFER.md).\n5. Commission tracking (OFFER.md).\n\n**The one number that says the salon should pay**\nAutomated reminders cut no-shows by about a quarter (OFFER.md, UNVERIFIED primary check). For a small salon, that is several lost appointments a week turned into paid visits.\n\n**Acceptance**\n- Five built features listed, each sourced to OFFER.md.\n- Five wait-list features listed, each sourced to OFFER.md.\n- One pay-metric identified with UNVERIFIED flag.\n- Client data rules: no real customer names, phone numbers, or addresses used.\n- Smallest recurring plan identified: Lite (₹1,999 + ₹999/month).\n\nRECOMMEND: Move pilot salons to the Lite plan using the no-show reduction metric.\n\nNo more empty chairs.",
+   "qwen/qwen3.8-27b"
+  ]
  }
 ]

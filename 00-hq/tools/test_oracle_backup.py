@@ -64,7 +64,7 @@ def run(argv, lists, post_status=204):
 alive = {"agents.yml": [U(18, 10, 20)], "worlds-health.yml": [U(18, 10, 5)], "heartbeat.yml": [U(18, 8, 50)],
          "live-rooms.yml": [U(18, 9, 10)], "facts-audit.yml": [U(18, 6, 35)], "job-alerts.yml": [U(18, 9, 45)],
          "deals-poster.yml": [U(18, 7, 5)], "autoship.yml": [U(18, 8, 25)], "night-report.yml": [U(18, 5, 0)],
-         "promo-autopilot.yml": [U(18, 10, 0)], "map-story-orders.yml": [U(18, 10, 20)], "money-scout.yml": [U(18, 10, 15)]}
+         "promo-autopilot.yml": [U(18, 10, 0)], "map-story-orders.yml": [U(18, 10, 20)], "money-scout.yml": [U(18, 10, 15)], "gold-forecast-feed.yml": [U(18, 10, 5)]}
 rc, out, calls = run(["--now", "2026-12-18T10:37:00Z"], alive)
 check(rc == 0 and not [c for c in calls if c[0] == "POST"], "Oracle alive -> no starts, green")
 check("0 missed" in out, "log says nothing was missed")
@@ -85,9 +85,9 @@ check(rc == 1, "a refused start turns the run red")
 rc, out, calls = run(["--now", "2026-12-18T10:37:00Z"], {**alive, "agents.yml": None})
 check(rc == 1 and "unreadable" in out and not [c for c in calls if c[0] == "POST"], "unreadable list -> red, no blind start")
 
-# the six workflows Oracle starts no longer have their own GitHub cron (one clock, no double runs)
+# these workflows Oracle starts no longer have their own GitHub cron (one clock, no double runs)
 WF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".github", "workflows")
-for f in ("agents.yml", "heartbeat.yml", "live-rooms.yml", "daily-brief.yml", "gold-demo-daily.yml"):
+for f in ("agents.yml", "heartbeat.yml", "live-rooms.yml", "daily-brief.yml", "gold-demo-daily.yml", "gold-forecast-feed.yml"):
     check("cron:" not in open(os.path.join(WF, f), encoding="utf-8").read(), f"{f} has no GitHub cron")
 wh = open(os.path.join(WF, "worlds-health.yml"), encoding="utf-8").read()
 check(wh.count("cron:") == 1 and '"3 3 * * *"' in wh, "worlds-health keeps only its daily-note backup cron")

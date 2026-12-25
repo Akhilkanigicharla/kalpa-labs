@@ -33,4 +33,5 @@ Clock: New York + 7 h. Signals on closed bars, entry at the next minute, one ope
 - Live prices for the shadow run are COMEX futures moved onto spot by the usual gap: close, not the broker's own.
 - The unseen years were used by earlier hand-made tests of other rules; the shadow run is the only truly new data.
 - `sim.manage` is a copy of `research/gq_sim.py` (branch gold-quant-brain); when that merges, import it instead.
+- `mistakes.csv` (every closed demo trade with its result and the facts at entry) is the file the final brain's weekly retrain can read.
 - To move the loop to an own server: the same five commands from `loop.py`'s header in a timer.

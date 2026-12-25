@@ -5,6 +5,7 @@ matching its prices to 1-minute gold, then trades a follower at 0.01 lot (1 ounc
   mirror    in and out with the leader, 1, 5 or 15 minutes late, our spread, slippage and overnight fee; no stop of our own
   his rule  in with the leader, stop at the leader's own stop or 1.5x ATR(14, 1 hour), then Akhil's rule: +0.5R -> entry plus
             costs, and only the stop closes a losing trade (the leader's exit closes winners only)
+"at most 2 open" and "random days" were added after the first run (same marks) to tell the trader's skill from gold's own rise.
 Marks accounts that raise the size after a loss (martingale) or stack trades (grid). The lists were picked because they
 looked good, so every figure here flatters them; a list that fails even so is out, one that holds goes to a live check.
 Usage (from 07-trading): python3 -m learn.copytrade M1.parquet OUT_DIR"""
@@ -54,19 +55,39 @@ def table(usd: np.ndarray, when) -> dict:
                 worst_drop=round(float((np.maximum.accumulate(eq) - eq).max()), 2), good_months=round(float((mon > 0).mean()), 2))
 
 
+def at_most(a: np.ndarray, e: np.ndarray, most: int) -> np.ndarray:
+    """Which trades a follower takes when only this many may be open at once (the demo's limit for one setup is 2)."""
+    keep, live = np.zeros(len(a), bool), []
+    for j in range(len(a)):
+        live = [x for x in live if x > a[j]]
+        if len(live) < most:
+            keep[j] = True; live.append(e[j])
+    return keep
+
+
+def chance(m: Market, t: pd.DataFrame, copies=100, seed=3) -> dict:
+    """Is it the trader or gold's rise? The same list with every trade moved to a random day within 30 days, same side, minute
+    and holding time, followed 5 minutes late with his rule and at most 2 open: how many of 100 such copies earn less a trade."""
+    rng = np.random.default_rng(seed); mine = follow(m, t, 5)[2]; got = []
+    for _ in range(copies):
+        k = pd.to_timedelta(rng.integers(-30, 31, len(t)), unit="D"); q = t.assign(o=t.o + k, c=t.c + k); q = q[q.o.dt.weekday < 5].sort_values("o"); r = follow(m, q, 5)[2]
+        got.append(r["net_usd"] / r["trades"] if r else 0.0)
+    return dict(beats=int((np.array(got) < mine["net_usd"] / mine["trades"]).sum()), copy_usd_a_trade=round(float(np.mean(got)), 2), usd_a_trade=round(mine["net_usd"] / mine["trades"], 2)) if mine else {}
+
+
 def follow(m: Market, t: pd.DataFrame, delay: int) -> tuple:
-    """-> (mirror, his rule), each {trades, net $ at 0.01 lot, ...}."""
+    """-> (mirror, his rule, his rule with at most 2 trades open), each {trades, net $ at 0.01 lot, ...}."""
     late = np.timedelta64(delay, "m"); a = np.searchsorted(m.idx.values, t.o.values.astype("datetime64[ns]") + late, "left"); x = np.searchsorted(m.idx.values, t.c.values.astype("datetime64[ns]") + late, "left")
     ok = (a < len(m.idx) - 1) & (x < len(m.idx)) & (x > a) & ((m.idx.values[np.minimum(a, len(m.idx) - 1)] - t.o.values.astype("datetime64[ns]")) < np.timedelta64(30 + delay, "m"))
     a, x, u = a[ok], x[ok], t[ok].reset_index(drop=True); s = u.side.values
     if not len(u):
-        return None, None
+        return None, None, None
     swap = sim.nights(m.idx[a], m.idx[x]) * np.where(s > 0, sim.SWAP_LONG, sim.SWAP_SHORT) / 100
     mirror = table(s * (m.o[x] - m.o[a]) - sim.SPREAD - 2 * sim.SLIP - swap, m.idx[x])
     b = m.bars("H1"); j = np.maximum(m.last_closed("H1", m.idx.values[a]), 0); entry = m.o[a] + np.where(s > 0, sim.SPREAD, 0.0); own = s * (u.px.values - u.sl.values)
     risk = np.where(np.isfinite(own) & (own > 1.0) & (own < 60), own, 1.5 * b.atr.values[j]); risk = np.where(np.isfinite(risk), risk, 5.0)
     r, e, _, _ = sim.manage_all(m.o, m.h, m.l, m.slip, a.astype(np.int64), x.astype(np.int64), s.astype(np.int64), entry, entry - s * risk, np.array(sim.EXITS["A"], float), sim.SPREAD, sim.BUF, False)
-    return mirror, table(sim.net_r(r, risk, s, m.idx[a], m.idx[e], False) * risk, m.idx[e])
+    usd = sim.net_r(r, risk, s, m.idx[a], m.idx[e], False) * risk; two = at_most(a, e, 2); return mirror, table(usd, m.idx[e]), table(usd[two], m.idx[e[two]])
 
 
 def verdict(sg: dict, days: int, runs: dict) -> str:
@@ -89,13 +110,13 @@ def main(argv):
             continue
         k, gap = clock(m, t); t = t.assign(o=t.o + pd.Timedelta(hours=k), c=t.c + pd.Timedelta(hours=k)); sg = signs(t); days = int((t.o.max() - t.o.min()).days); runs = {d: follow(m, t, d) for d in DELAYS}
         res[p.stem.replace("-trades", "")] = dict(first=str(t.o.min())[:10], last=str(t.o.max())[:10], days=days, clock_shift_h=k, price_gap=gap, leader_net_usd_per_oz=round(float((t.side * (t.px_out - t.px)).sum()), 2), **sg,
-                                                  follow={d: dict(mirror=a, his_rule=b) for d, (a, b) in runs.items()}, verdict=verdict(sg, days, runs))
+                                                  follow={d: dict(mirror=a, his_rule=b, two_open=c) for d, (a, b, c) in runs.items()}, chance=chance(m, t), verdict=verdict(sg, days, runs))
     (out / "copy-trading.json").write_text(json.dumps(res, indent=1) + "\n")
     rows = ["# Following known gold traders, simulated at 0.01 lot (1 ounce)", "", "All figures simulated, after our spread, slippage and overnight fee. The lists were chosen because they looked good, so they flatter.", "",
-            "| Trader | Days | Usual hold | Own trades, no costs | Follower 1 min late | 5 min late | 15 min late | 5 min late with his rule | Losers | Worst drop | Verdict |", "|---|---|---|---|---|---|---|---|---|---|---|"]
+            "| Trader | Days | Usual hold | Own trades, no costs | Follower 1 min late | 5 min late | 15 min late | 5 min late with his rule | Losers | Worst drop | Same, at most 2 open | Worst drop | Beats random days | Verdict |", "|" + "---|" * 14]
     for n, r in res.items():
         f = r["follow"]; d = lambda q, w: "none" if not f[q][w] else f"${f[q][w]['net_usd']:,.0f}"; h = f[5]["his_rule"] or {}  # noqa: E731
-        rows.append(f"| {n} | {r['days']} | {r['hold_minutes']:g} min | ${r['leader_net_usd_per_oz']:,.0f} | {d(1, 'mirror')} | {d(5, 'mirror')} | {d(15, 'mirror')} | {d(5, 'his_rule')} | {h.get('losers', 0)} of {h.get('trades', 0)} | ${h.get('worst_drop', 0):,.0f} | {r['verdict']} |")
+        rows.append(f"| {n} | {r['days']} | {r['hold_minutes']:g} min | ${r['leader_net_usd_per_oz']:,.0f} | {d(1, 'mirror')} | {d(5, 'mirror')} | {d(15, 'mirror')} | {d(5, 'his_rule')} | {h.get('losers', 0)} of {h.get('trades', 0)} | ${h.get('worst_drop', 0):,.0f} | {d(5, 'two_open')} | ${(f[5]['two_open'] or {}).get('worst_drop', 0):,.0f} | {r['chance'].get('beats', 0)} of 100 | {r['verdict']} |")
     (out / "copy-trading.md").write_text("\n".join(rows) + "\n"); print("\n".join(rows)); return 0
 
 

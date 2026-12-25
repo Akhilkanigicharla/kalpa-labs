@@ -116,9 +116,10 @@ def test_shadow_counts_only_trades_after_the_start(tmp_path):
 def test_copying_late_and_martingale_signs(m):
     a = np.arange(50, 6000, 60); t = pd.DataFrame(dict(o=m.idx[a] - pd.Timedelta("3h"), c=m.idx[a + 20] - pd.Timedelta("3h"), side=1, lots=0.01, px=m.o[a], px_out=m.o[a + 20], sl=np.nan, profit=1.0))
     k, gap = copytrade.clock(m, t); assert k == 3 and gap < 0.5
-    q = t.assign(o=t.o + pd.Timedelta("3h"), c=t.c + pd.Timedelta("3h")); mir, his = copytrade.follow(m, q, 5); assert mir["trades"] == his["trades"] == mir["winners"] + mir["losers"]
+    q = t.assign(o=t.o + pd.Timedelta("3h"), c=t.c + pd.Timedelta("3h")); mir, his, two = copytrade.follow(m, q, 5); assert two["trades"] <= his["trades"] and list(copytrade.at_most(np.array([1, 2, 3, 9]), np.array([8, 5, 9, 12]), 2)) == [True, True, False, True] and copytrade.chance(m, q, 3)["beats"] <= 3
+    assert mir["trades"] == his["trades"] == mir["winners"] + mir["losers"]
     assert copytrade.signs(t.assign(profit=-1.0, lots=1.3 ** np.arange(len(t))))["size_up_after_loss"] > 0.5
-    assert "raises size" in copytrade.verdict(dict(size_up_after_loss=0.5, most_open=1), 900, {5: (mir, his)})
+    assert "raises size" in copytrade.verdict(dict(size_up_after_loss=0.5, most_open=1), 900, {5: (mir, his, two)})
     assert len(copytrade.load(copytrade.LISTS / "dfway-trades.csv")) == 192
 
 

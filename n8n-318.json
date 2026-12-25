@@ -2,13 +2,11 @@
  "id": "n8n-318",
  "title": "n8n: Oracle runs the daily jobs, Render stands by, no false n8n Cloud alarm",
  "next": [
-  "read n8n-oracle-deploy run 51745158522: the by-hand run must say status: success",
-  "then run n8n-sync.yml from branch n8n-fix (runs_only=no) so Render only steps in when Oracle is down",
-  "merge 318 on Akhil's yes once green"
+  "both daily jobs finished a real run on Oracle on 25 Dec and Render stands by; merge 318 on Akhil's yes once green"
  ],
- "waits": "claude",
+ "waits": "akhil",
  "status": "open",
- "touched": "2026-12-25T07:14:31+00:00",
+ "touched": "2026-12-25T12:02:58+00:00",
  "pr": 318,
  "at": "2026-12-25T07:14:31+00:00"
 }

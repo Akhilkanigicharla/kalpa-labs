@@ -3,7 +3,7 @@ import json
 STD = {
  "eng": ["00-hq/design/ENGINEERING-CHECKS.md", "00-hq/PROJECT-DOCS.md"],
  "sec": ["00-hq/research/reel-ship-security-2026-12-19.md", "00-hq/research/reel-anti-clone-2026-12-22.md", ".claude/skills/security-audit/SKILL.md"],
- "ux": ["00-hq/design/UX-PATTERNS.md", "00-hq/design/DESIGN-POLISH.md", "00-hq/design/DESIGN-SYSTEM.md", "00-hq/design/MOTION-20.md"],
+ "ux": ["00-hq/design/UI-155.md", "00-hq/design/UX-PATTERNS.md", "00-hq/design/DESIGN-POLISH.md", "00-hq/design/DESIGN-SYSTEM.md", "00-hq/design/MOTION-20.md"],
  "seo": ["00-hq/design/SEO-CHECKS.md"],
  "launch": ["00-hq/design/LAUNCH-20.md", "00-hq/audit/reel-checklists-2026-12-17.md"],
  "legal": ["00-hq/agents/legal/CHECKLIST.md", "00-hq/research/legal-india-2026-12-13.md"],

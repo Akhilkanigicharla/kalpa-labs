@@ -17,11 +17,13 @@ import quota_clock  # noqa: E402  (says why a provider refused, account ids mask
 import ui155  # noqa: E402
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
+GROQ = "https://api.groq.com/openai/v1/chat/completions"
 OPENROUTER, ZAI = "https://openrouter.ai/api/v1/chat/completions", "https://api.z.ai/api/paas/v4/chat/completions"
 CLOUDFLARE = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
 # (family, key, url, model): the first that answers in a family votes for it; two families are needed
 EYES = [("google", "GEMINI_API_KEY", GEMINI, "gemini-3.5-flash-lite"), ("google", "GEMINI_API_KEY", GEMINI, "gemma-4-31b-it"),
-        ("zhipu", "ZAI_API_KEY", ZAI, "glm-4.6v-flash"), ("nvidia", "OPENROUTER_API_KEY", OPENROUTER, "nvidia/nemotron-3.5-super-vl:free"),
+        ("qwen", "GROQ_API_KEY", GROQ, "qwen/qwen3.8-27b"), ("zhipu", "ZAI_API_KEY", ZAI, "glm-4.6v-flash"),
+        ("nvidia", "OPENROUTER_API_KEY", OPENROUTER, "nvidia/nemotron-3.5-super-vl:free"),
         ("mistral", "CLOUDFLARE_API_TOKEN", CLOUDFLARE, "@cf/mistralai/mistral-small-3.1-24b-instruct")]
 # where to look in the code for rules ui155.SIGNS has no pattern for
 HINTS = {"ux-1": r"optimis|rollback|render\(\)", "ux-5": r"empty|[Nn]othing here|[Nn]o .{3,20} yet", "ux-10": r"select all|[Bb]ulk|\bselected\b",
@@ -52,14 +54,14 @@ def excerpt(code, pattern, n=2, width=170):
 
 
 def pack(p, answers, shots, dest, base=ui155.ROOT):
-    """ask.json + at most 6 small pictures for one product."""
+    """ask.json + at most 5 small pictures for one product."""
     from PIL import Image
     code = ui155.source(p, base)
     ask = [{"id": r["id"], "rule": f"{r['title']}: {r['rule']}", "needs": "PICTURE" if r["id"] in SEEN else "CODE",
             "code": excerpt(code, ui155.SIGNS.get(r["id"]) or HINTS.get(r["id"]) or r"(?!)")} for r in ui155.RULES["rules"] if answers[r["id"]][0] == "look"]
     dest.mkdir(parents=True, exist_ok=True)
     names = []
-    for f in sorted(shots.glob("*.jpg"))[:6]:
+    for f in sorted(shots.glob("*.jpg"))[:5]:
         im = Image.open(f).convert("RGB")
         im = im.resize((390, round(im.height * 390 / im.width))).crop((0, 0, 390, min(2600, round(im.height * 390 / im.width))))
         im.save(dest / f.name, quality=72)
@@ -70,7 +72,7 @@ def pack(p, answers, shots, dest, base=ui155.ROOT):
 
 def messages(job, folder, part):
     parts = [{"type": "text", "text": f"Product: {job['name']} ({job['kind']}). Pictures: {', '.join(job['pictures'])}."}]
-    parts += [{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode((folder / n).read_bytes()).decode()}} for n in job["pictures"]]
+    parts += [{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode((folder / n).read_bytes()).decode()}} for n in job["pictures"][:5]]  # Groq takes five at most
     lines = [f"- {a['id']} [{a['needs']}] {a['rule']}" + "".join(f"\n    code: {c}" for c in a["code"]) + ("" if a["code"] or a["needs"] == "PICTURE" else "\n    code: no sign of it found") for a in part]
     return [{"role": "system", "content": ASK}, {"role": "user", "content": parts + [{"type": "text", "text": "Rules:\n" + "\n".join(lines)}]}]
 

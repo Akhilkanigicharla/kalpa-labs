@@ -77,6 +77,14 @@ let n = 0; const ok = async (name, f) => { await f(); n++; console.log("  ✓", 
     assert.deepStrictEqual((await post(b)).data.results, ["dry_run"]);
     assert.ok(store.leads.find((l) => l.contact === "ig:1789000000000088"));
   });
+  await ok("saving fails before anything went out: 500, and Meta's next try is handled", async () => {
+    const b = fresh(fx("ig_comment.json")); Object.assign(b.entry[0].changes[0].value, { id: "7", from: { id: "1789000000000099", username: "meena" } });
+    const real = global.fetch; let down = true;
+    global.fetch = async (url, o) => (down && /\/leads/.test(url) ? { ok: false, status: 503, text: async () => "down", json: async () => ({}) } : real(url, o));
+    const first = await post(b); assert.strictEqual(first.statusCode, 500); down = false;
+    assert.deepStrictEqual((await post(b)).data.results, ["dry_run"]); global.fetch = real;
+    assert.ok(store.leads.find((l) => l.contact === "ig:1789000000000099"));
+  });
   await ok("rubbish JSON → 400, no crash", async () => {
     const body = "{not json"; assert.strictEqual((await fn.handler({ httpMethod: "POST", headers: { "x-hub-signature-256": sign(body) }, body })).statusCode, 400);
   });

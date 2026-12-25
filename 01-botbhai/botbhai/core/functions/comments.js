@@ -19,9 +19,10 @@ async function handleEvent(e, nowMs) {
   const d = C.decide(e, cfg.comment_dm, nowMs);
   if (d.action !== "reply") return d.reason;
   if (!(await L.firstTime("comment:" + e.comment_id))) return "duplicate"; // Meta retries; one reply per comment
+  let sent = false;
+  try {
   const text = C.replyText(d.rule, e, cfg.business || client.name);
   const live = process.env.COMMENT_DM_LIVE === "1" && cfg.comment_dm_live === true;
-  let sent = false;
   if (live) {
     const token = await L.clientToken(client.id, "meta_page");
     if (!token || !client.meta_page_id) console.warn("comment dm: no page token or page id for client", client.id);
@@ -40,6 +41,10 @@ async function handleEvent(e, nowMs) {
   ]);
   if (sent) await L.alertOwner(client, `💬 ${e.platform} comment from ${e.from_name || "someone"}: "${e.text.slice(0, 120)}" → DM sent (${d.rule.keyword})`);
   return sent ? "sent" : "dry_run";
+  } catch (err) { // nothing went out yet: forget the comment, so Meta's next try is handled instead of skipped
+    if (!sent) { await L.forgetProcessed("comment:" + e.comment_id); err.retry = true; }
+    throw err;
+  }
 }
 
 exports.handler = async (event) => {
@@ -50,9 +55,9 @@ exports.handler = async (event) => {
   if (!L.metaSignatureOk(event)) return L.json(401, { error: "bad signature" });
   let body;
   try { body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, "base64").toString() : event.body || "{}"); } catch { return L.json(400, { error: "json" }); }
-  const results = [];
+  const results = []; let retry = false;
   for (const e of C.parseCommentEvents(body)) {
-    try { results.push(await handleEvent(e, Date.now())); } catch (err) { console.error("comment dm failed", err.message); await L.opsAlert("comments", err); results.push("error"); }
+    try { results.push(await handleEvent(e, Date.now())); } catch (err) { console.error("comment dm failed", err.message); await L.opsAlert("comments", err); results.push("error"); retry = retry || !!err.retry; }
   }
-  return L.json(200, { ok: true, results });
+  return L.json(retry ? 500 : 200, { ok: !retry, results });
 };

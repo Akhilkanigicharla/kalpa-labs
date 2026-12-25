@@ -48,4 +48,16 @@ const ok = (name) => console.log("  ✓ " + name);
   assert.ok(H.translationIsSafe(src, "హెయిర్‌కట్ ₹300, స్పా ₹1,200"));
   assert.ok(!H.translationIsSafe(src, "హెయిర్‌కట్ ₹1,200, స్పా ₹300"), "swapped prices"); assert.ok(!H.translationIsSafe("Thank you!", " "), "empty answer");
   ok("a translation with swapped prices, or an empty one, is thrown away");
+
+  const E = require("../engine.js"), S = require("../../setups/salon/bot.config.js"); const bot = E.createBot(S);
+  let st = E.newState(); const say = (t, now) => { const o = bot.handle(st, t, { now, contact: "x", busy: [] }); st = o.state; return o; };
+  say("book haircut", "2026-12-24T05:00:00Z");
+  for (let i = 0; i < 6 && !st.data.slot; i++) say(st.data.date_iso || !st.data.service ? "1" : "tomorrow", "2026-12-24T05:00:00Z");
+  assert.ok(st.data.date_iso === "2026-12-25" && st.data.slot, JSON.stringify(st.data));
+  const late = say("Ravi", "2027-01-10T05:00:00Z");
+  assert.ok(!late.events.some((e) => e.type === "booking") && !st.data.date_iso && late.replies.length); ok("a name typed two weeks later does not book a day that is over");
+
+  const O = require("../onboard.js"), form = { business: "Glow Studio", owner_name: "Lakshmi", address: "Road 36, Hyderabad", owner_whatsapp: "9849012345", owner_email: "o@example.com", open: "10:00", close: "21:00", weekly_off: [2], services: [{ name: "Haircut", price: 300, minutes: 30 }], consent: true };
+  const cap = (chairs) => { const v = O.validate(Object.assign({}, form, chairs === undefined ? {} : { chairs })); return v.ok ? O.buildConfig(v.clean, S).capacity : v.errors[0].field; };
+  assert.deepStrictEqual([cap("3"), cap(), cap("0"), cap("2.5")], [3, 1, "chairs", "chairs"]); ok("the sign-up form asks how many customers fit at one time, and the calendar uses it");
 })().catch((e) => { console.error(e); process.exit(1); });

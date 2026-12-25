@@ -746,7 +746,7 @@
 
     function nextOrFinish(state, events) {
       const reask = state.rescheduling ? ["date", "slot"] : [];
-      useTime(state);
+      if (state.data.date_iso < isoOf(istToday(nowOf(state))) && dateStep() >= 0) { for (const k of ["date", "date_iso", "slot"]) delete state.data[k]; state.step = dateStep(); } else useTime(state); // answered days later: that day is over, ask again
       while (state.step < cfg.steps.length && state.data[cfg.steps[state.step].field] && !reask.includes(cfg.steps[state.step].field) && cfg.steps[state.step].type !== "quiz") state.step++;
       if (state.step < cfg.steps.length) {
         if (state.missedTime) { const m = state.missedTime, note = state.missedNote; delete state.missedTime; delete state.missedNote; return [{ text: note || T("missedShort", { m }) }, askStep(state)]; }

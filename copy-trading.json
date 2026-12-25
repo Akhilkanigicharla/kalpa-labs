@@ -1,0 +1,893 @@
+{
+ "algo-mind": {
+  "first": "2025-05-01",
+  "last": "2026-12-10",
+  "days": 588,
+  "clock_shift_h": 0,
+  "price_gap": 0.27,
+  "leader_net_usd_per_oz": 1561.97,
+  "size_up_after_loss": 0.0,
+  "most_open": 17,
+  "no_stop": 0.4,
+  "hold_minutes": 13.3,
+  "follow": {
+   "1": {
+    "mirror": {
+     "trades": 683,
+     "net_usd": 296.4,
+     "pf": 1.09,
+     "winners": 384,
+     "losers": 299,
+     "worst_trade": -55.6,
+     "worst_drop": 632.52,
+     "good_months": 0.7
+    },
+    "his_rule": {
+     "trades": 683,
+     "net_usd": 16.69,
+     "pf": 1.01,
+     "winners": 550,
+     "losers": 133,
+     "worst_trade": -54.38,
+     "worst_drop": 708.05,
+     "good_months": 0.55
+    }
+   },
+   "5": {
+    "mirror": {
+     "trades": 683,
+     "net_usd": -266.73,
+     "pf": 0.92,
+     "winners": 339,
+     "losers": 344,
+     "worst_trade": -70.77,
+     "worst_drop": 762.06,
+     "good_months": 0.55
+    },
+    "his_rule": {
+     "trades": 683,
+     "net_usd": -282.07,
+     "pf": 0.91,
+     "winners": 549,
+     "losers": 134,
+     "worst_trade": -54.38,
+     "worst_drop": 741.81,
+     "good_months": 0.5
+    }
+   },
+   "15": {
+    "mirror": {
+     "trades": 681,
+     "net_usd": -230.93,
+     "pf": 0.92,
+     "winners": 320,
+     "losers": 361,
+     "worst_trade": -78.41,
+     "worst_drop": 676.66,
+     "good_months": 0.5
+    },
+    "his_rule": {
+     "trades": 681,
+     "net_usd": -57.33,
+     "pf": 0.98,
+     "winners": 559,
+     "losers": 122,
+     "worst_trade": -53.05,
+     "worst_drop": 780.37,
+     "good_months": 0.6
+    }
+   }
+  },
+  "verdict": "Out: 17 trades open at once; a follower 5 minutes late loses under his rule"
+ },
+ "dfway": {
+  "first": "2025-12-01",
+  "last": "2026-12-10",
+  "days": 373,
+  "clock_shift_h": 0,
+  "price_gap": 0.06,
+  "leader_net_usd_per_oz": 248.77,
+  "size_up_after_loss": 0.0,
+  "most_open": 1,
+  "no_stop": 0.98,
+  "hold_minutes": 3.2,
+  "follow": {
+   "1": {
+    "mirror": {
+     "trades": 167,
+     "net_usd": 149.12,
+     "pf": 1.99,
+     "winners": 105,
+     "losers": 62,
+     "worst_trade": -37.52,
+     "worst_drop": 37.52,
+     "good_months": 0.85
+    },
+    "his_rule": {
+     "trades": 167,
+     "net_usd": -6.13,
+     "pf": 0.98,
+     "winners": 156,
+     "losers": 11,
+     "worst_trade": -45.33,
+     "worst_drop": 100.02,
+     "good_months": 0.46
+    }
+   },
+   "5": {
+    "mirror": {
+     "trades": 167,
+     "net_usd": 170.78,
+     "pf": 1.89,
+     "winners": 95,
+     "losers": 72,
+     "worst_trade": -40.77,
+     "worst_drop": 49.18,
+     "good_months": 0.85
+    },
+    "his_rule": {
+     "trades": 167,
+     "net_usd": 53.43,
+     "pf": 1.16,
+     "winners": 157,
+     "losers": 10,
+     "worst_trade": -67.74,
+     "worst_drop": 166.99,
+     "good_months": 0.62
+    }
+   },
+   "15": {
+    "mirror": {
+     "trades": 167,
+     "net_usd": 125.4,
+     "pf": 1.47,
+     "winners": 92,
+     "losers": 75,
+     "worst_trade": -37.48,
+     "worst_drop": 57.45,
+     "good_months": 0.62
+    },
+    "his_rule": {
+     "trades": 167,
+     "net_usd": 106.39,
+     "pf": 1.34,
+     "winners": 159,
+     "losers": 8,
+     "worst_trade": -83.08,
+     "worst_drop": 129.83,
+     "good_months": 0.69
+    }
+   }
+  },
+  "verdict": "Out: too weak or too bumpy when followed"
+ },
+ "diamondhill": {
+  "first": "2025-05-08",
+  "last": "2026-12-10",
+  "days": 581,
+  "clock_shift_h": 0,
+  "price_gap": 0.24,
+  "leader_net_usd_per_oz": 2902.77,
+  "size_up_after_loss": 0.07,
+  "most_open": 10,
+  "no_stop": 0.01,
+  "hold_minutes": 14.5,
+  "follow": {
+   "1": {
+    "mirror": {
+     "trades": 603,
+     "net_usd": 1145.24,
+     "pf": 1.37,
+     "winners": 335,
+     "losers": 268,
+     "worst_trade": -59.7,
+     "worst_drop": 354.46,
+     "good_months": 0.55
+    },
+    "his_rule": {
+     "trades": 603,
+     "net_usd": 787.57,
+     "pf": 1.27,
+     "winners": 491,
+     "losers": 112,
+     "worst_trade": -59.6,
+     "worst_drop": 494.24,
+     "good_months": 0.6
+    }
+   },
+   "5": {
+    "mirror": {
+     "trades": 603,
+     "net_usd": 628.34,
+     "pf": 1.21,
+     "winners": 301,
+     "losers": 302,
+     "worst_trade": -70.77,
+     "worst_drop": 275.77,
+     "good_months": 0.45
+    },
+    "his_rule": {
+     "trades": 603,
+     "net_usd": 470.82,
+     "pf": 1.17,
+     "winners": 489,
+     "losers": 114,
+     "worst_trade": -58.91,
+     "worst_drop": 459.0,
+     "good_months": 0.45
+    }
+   },
+   "15": {
+    "mirror": {
+     "trades": 606,
+     "net_usd": 380.41,
+     "pf": 1.12,
+     "winners": 260,
+     "losers": 346,
+     "worst_trade": -78.41,
+     "worst_drop": 469.74,
+     "good_months": 0.4
+    },
+    "his_rule": {
+     "trades": 606,
+     "net_usd": 168.64,
+     "pf": 1.06,
+     "winners": 496,
+     "losers": 110,
+     "worst_trade": -58.4,
+     "worst_drop": 544.41,
+     "good_months": 0.45
+    }
+   }
+  },
+  "verdict": "Out: 10 trades open at once; too weak or too bumpy when followed"
+ },
+ "edgetraders": {
+  "first": "2024-08-30",
+  "last": "2026-12-10",
+  "days": 831,
+  "clock_shift_h": 0,
+  "price_gap": 0.15,
+  "leader_net_usd_per_oz": 2211.26,
+  "size_up_after_loss": 0.01,
+  "most_open": 16,
+  "no_stop": 0.0,
+  "hold_minutes": 23.2,
+  "follow": {
+   "1": {
+    "mirror": {
+     "trades": 828,
+     "net_usd": 1314.12,
+     "pf": 1.55,
+     "winners": 518,
+     "losers": 310,
+     "worst_trade": -31.94,
+     "worst_drop": 358.63,
+     "good_months": 0.66
+    },
+    "his_rule": {
+     "trades": 828,
+     "net_usd": 939.32,
+     "pf": 1.38,
+     "winners": 670,
+     "losers": 158,
+     "worst_trade": -54.4,
+     "worst_drop": 406.71,
+     "good_months": 0.59
+    }
+   },
+   "5": {
+    "mirror": {
+     "trades": 828,
+     "net_usd": 708.64,
+     "pf": 1.27,
+     "winners": 459,
+     "losers": 369,
+     "worst_trade": -29.87,
+     "worst_drop": 484.69,
+     "good_months": 0.66
+    },
+    "his_rule": {
+     "trades": 828,
+     "net_usd": 542.29,
+     "pf": 1.22,
+     "winners": 666,
+     "losers": 162,
+     "worst_trade": -54.4,
+     "worst_drop": 360.15,
+     "good_months": 0.59
+    }
+   },
+   "15": {
+    "mirror": {
+     "trades": 825,
+     "net_usd": 858.82,
+     "pf": 1.35,
+     "winners": 442,
+     "losers": 383,
+     "worst_trade": -43.92,
+     "worst_drop": 351.38,
+     "good_months": 0.59
+    },
+    "his_rule": {
+     "trades": 825,
+     "net_usd": 427.96,
+     "pf": 1.17,
+     "winners": 670,
+     "losers": 155,
+     "worst_trade": -102.72,
+     "worst_drop": 612.92,
+     "good_months": 0.61
+    }
+   }
+  },
+  "verdict": "Out: 16 trades open at once; too weak or too bumpy when followed"
+ },
+ "gold-breakout-low-risk": {
+  "first": "2025-03-21",
+  "last": "2026-12-11",
+  "days": 629,
+  "clock_shift_h": 0,
+  "price_gap": 0.17,
+  "leader_net_usd_per_oz": 606.69,
+  "size_up_after_loss": 0.22,
+  "most_open": 2,
+  "no_stop": 0.0,
+  "hold_minutes": 2.8,
+  "follow": {
+   "1": {
+    "mirror": {
+     "trades": 313,
+     "net_usd": 458.34,
+     "pf": 1.38,
+     "winners": 171,
+     "losers": 142,
+     "worst_trade": -99.74,
+     "worst_drop": 240.68,
+     "good_months": 0.68
+    },
+    "his_rule": {
+     "trades": 313,
+     "net_usd": 157.93,
+     "pf": 1.14,
+     "winners": 274,
+     "losers": 39,
+     "worst_trade": -173.86,
+     "worst_drop": 373.88,
+     "good_months": 0.5
+    }
+   },
+   "5": {
+    "mirror": {
+     "trades": 319,
+     "net_usd": 386.47,
+     "pf": 1.28,
+     "winners": 162,
+     "losers": 157,
+     "worst_trade": -99.1,
+     "worst_drop": 254.87,
+     "good_months": 0.68
+    },
+    "his_rule": {
+     "trades": 319,
+     "net_usd": 173.76,
+     "pf": 1.15,
+     "winners": 269,
+     "losers": 50,
+     "worst_trade": -49.29,
+     "worst_drop": 292.22,
+     "good_months": 0.55
+    }
+   },
+   "15": {
+    "mirror": {
+     "trades": 319,
+     "net_usd": 714.86,
+     "pf": 1.63,
+     "winners": 157,
+     "losers": 162,
+     "worst_trade": -94.36,
+     "worst_drop": 198.54,
+     "good_months": 0.68
+    },
+    "his_rule": {
+     "trades": 319,
+     "net_usd": 402.19,
+     "pf": 1.34,
+     "winners": 267,
+     "losers": 52,
+     "worst_trade": -89.46,
+     "worst_drop": 218.82,
+     "good_months": 0.5
+    }
+   }
+  },
+  "verdict": "Out: raises size after losses; too weak or too bumpy when followed"
+ },
+ "gold-reaper-v2": {
+  "first": "2024-10-29",
+  "last": "2026-12-10",
+  "days": 772,
+  "clock_shift_h": 0,
+  "price_gap": 0.11,
+  "leader_net_usd_per_oz": 3947.99,
+  "size_up_after_loss": 0.11,
+  "most_open": 13,
+  "no_stop": 0.5,
+  "hold_minutes": 29.9,
+  "follow": {
+   "1": {
+    "mirror": {
+     "trades": 888,
+     "net_usd": 2885.48,
+     "pf": 1.76,
+     "winners": 549,
+     "losers": 339,
+     "worst_trade": -55.01,
+     "worst_drop": 497.21,
+     "good_months": 0.67
+    },
+    "his_rule": {
+     "trades": 888,
+     "net_usd": 1451.3,
+     "pf": 1.38,
+     "winners": 698,
+     "losers": 190,
+     "worst_trade": -57.93,
+     "worst_drop": 664.26,
+     "good_months": 0.67
+    }
+   },
+   "5": {
+    "mirror": {
+     "trades": 889,
+     "net_usd": 1891.9,
+     "pf": 1.46,
+     "winners": 484,
+     "losers": 405,
+     "worst_trade": -70.77,
+     "worst_drop": 435.81,
+     "good_months": 0.63
+    },
+    "his_rule": {
+     "trades": 889,
+     "net_usd": 736.47,
+     "pf": 1.18,
+     "winners": 681,
+     "losers": 208,
+     "worst_trade": -57.93,
+     "worst_drop": 749.48,
+     "good_months": 0.63
+    }
+   },
+   "15": {
+    "mirror": {
+     "trades": 882,
+     "net_usd": 1439.66,
+     "pf": 1.35,
+     "winners": 444,
+     "losers": 438,
+     "worst_trade": -78.41,
+     "worst_drop": 348.78,
+     "good_months": 0.59
+    },
+    "his_rule": {
+     "trades": 882,
+     "net_usd": 660.62,
+     "pf": 1.18,
+     "winners": 688,
+     "losers": 194,
+     "worst_trade": -55.69,
+     "worst_drop": 522.83,
+     "good_months": 0.56
+    }
+   }
+  },
+  "verdict": "Out: 13 trades open at once; too weak or too bumpy when followed"
+ },
+ "gold-spike": {
+  "first": "2025-11-04",
+  "last": "2026-12-10",
+  "days": 401,
+  "clock_shift_h": 0,
+  "price_gap": 0.35,
+  "leader_net_usd_per_oz": 3108.49,
+  "size_up_after_loss": 0.02,
+  "most_open": 11,
+  "no_stop": 0.0,
+  "hold_minutes": 13.2,
+  "follow": {
+   "1": {
+    "mirror": {
+     "trades": 445,
+     "net_usd": 1610.8,
+     "pf": 1.74,
+     "winners": 257,
+     "losers": 188,
+     "worst_trade": -44.39,
+     "worst_drop": 339.95,
+     "good_months": 0.71
+    },
+    "his_rule": {
+     "trades": 445,
+     "net_usd": 1093.37,
+     "pf": 1.52,
+     "winners": 367,
+     "losers": 78,
+     "worst_trade": -55.69,
+     "worst_drop": 494.24,
+     "good_months": 0.64
+    }
+   },
+   "5": {
+    "mirror": {
+     "trades": 445,
+     "net_usd": 951.94,
+     "pf": 1.43,
+     "winners": 218,
+     "losers": 227,
+     "worst_trade": -70.77,
+     "worst_drop": 281.66,
+     "good_months": 0.43
+    },
+    "his_rule": {
+     "trades": 445,
+     "net_usd": 648.09,
+     "pf": 1.32,
+     "winners": 364,
+     "losers": 81,
+     "worst_trade": -36.43,
+     "worst_drop": 461.58,
+     "good_months": 0.57
+    }
+   },
+   "15": {
+    "mirror": {
+     "trades": 445,
+     "net_usd": 914.9,
+     "pf": 1.41,
+     "winners": 210,
+     "losers": 235,
+     "worst_trade": -78.41,
+     "worst_drop": 296.31,
+     "good_months": 0.43
+    },
+    "his_rule": {
+     "trades": 445,
+     "net_usd": 554.85,
+     "pf": 1.26,
+     "winners": 368,
+     "losers": 77,
+     "worst_trade": -55.69,
+     "worst_drop": 444.51,
+     "good_months": 0.5
+    }
+   }
+  },
+  "verdict": "Out: 11 trades open at once; too weak or too bumpy when followed"
+ },
+ "msc-gold-fund-pro": {
+  "first": "2023-07-06",
+  "last": "2026-12-10",
+  "days": 1253,
+  "clock_shift_h": 0,
+  "price_gap": 0.08,
+  "leader_net_usd_per_oz": 3718.79,
+  "size_up_after_loss": 0.0,
+  "most_open": 12,
+  "no_stop": 0.57,
+  "hold_minutes": 10.0,
+  "follow": {
+   "1": {
+    "mirror": {
+     "trades": 1842,
+     "net_usd": 1607.17,
+     "pf": 1.35,
+     "winners": 1137,
+     "losers": 705,
+     "worst_trade": -58.78,
+     "worst_drop": 632.61,
+     "good_months": 0.74
+    },
+    "his_rule": {
+     "trades": 1842,
+     "net_usd": 1758.34,
+     "pf": 1.41,
+     "winners": 1583,
+     "losers": 259,
+     "worst_trade": -56.65,
+     "worst_drop": 613.54,
+     "good_months": 0.71
+    }
+   },
+   "5": {
+    "mirror": {
+     "trades": 1832,
+     "net_usd": 1331.61,
+     "pf": 1.28,
+     "winners": 1010,
+     "losers": 822,
+     "worst_trade": -70.77,
+     "worst_drop": 735.74,
+     "good_months": 0.71
+    },
+    "his_rule": {
+     "trades": 1832,
+     "net_usd": 1699.22,
+     "pf": 1.41,
+     "winners": 1584,
+     "losers": 248,
+     "worst_trade": -56.65,
+     "worst_drop": 671.11,
+     "good_months": 0.74
+    }
+   },
+   "15": {
+    "mirror": {
+     "trades": 1805,
+     "net_usd": 1512.7,
+     "pf": 1.35,
+     "winners": 955,
+     "losers": 850,
+     "worst_trade": -78.41,
+     "worst_drop": 340.3,
+     "good_months": 0.67
+    },
+    "his_rule": {
+     "trades": 1805,
+     "net_usd": 1390.98,
+     "pf": 1.32,
+     "winners": 1556,
+     "losers": 249,
+     "worst_trade": -55.69,
+     "worst_drop": 395.81,
+     "good_months": 0.67
+    }
+   }
+  },
+  "verdict": "Out: 12 trades open at once"
+ },
+ "pauls-highprofit-lowrisk": {
+  "first": "2026-04-20",
+  "last": "2026-12-07",
+  "days": 230,
+  "clock_shift_h": 0,
+  "price_gap": 0.12,
+  "leader_net_usd_per_oz": 183.26,
+  "size_up_after_loss": 0.27,
+  "most_open": 1,
+  "no_stop": 0.61,
+  "hold_minutes": 40.3,
+  "follow": {
+   "1": {
+    "mirror": {
+     "trades": 56,
+     "net_usd": 298.14,
+     "pf": 2.54,
+     "winners": 39,
+     "losers": 17,
+     "worst_trade": -28.79,
+     "worst_drop": 77.29,
+     "good_months": 0.56
+    },
+    "his_rule": {
+     "trades": 56,
+     "net_usd": 289.12,
+     "pf": 2.5,
+     "winners": 46,
+     "losers": 10,
+     "worst_trade": -41.39,
+     "worst_drop": 64.52,
+     "good_months": 0.78
+    }
+   },
+   "5": {
+    "mirror": {
+     "trades": 56,
+     "net_usd": 289.99,
+     "pf": 2.32,
+     "winners": 36,
+     "losers": 20,
+     "worst_trade": -30.85,
+     "worst_drop": 94.82,
+     "good_months": 0.56
+    },
+    "his_rule": {
+     "trades": 56,
+     "net_usd": 271.87,
+     "pf": 2.4,
+     "winners": 46,
+     "losers": 10,
+     "worst_trade": -42.34,
+     "worst_drop": 63.44,
+     "good_months": 0.89
+    }
+   },
+   "15": {
+    "mirror": {
+     "trades": 56,
+     "net_usd": 189.9,
+     "pf": 1.78,
+     "winners": 29,
+     "losers": 27,
+     "worst_trade": -35.86,
+     "worst_drop": 123.57,
+     "good_months": 0.44
+    },
+    "his_rule": {
+     "trades": 56,
+     "net_usd": 157.22,
+     "pf": 1.61,
+     "winners": 43,
+     "losers": 13,
+     "worst_trade": -36.64,
+     "worst_drop": 156.54,
+     "good_months": 0.67
+    }
+   }
+  },
+  "verdict": "Out: raises size after losses; record only 230 days; too few trades"
+ },
+ "samurai-ai-fbs": {
+  "first": "2025-11-25",
+  "last": "2026-12-10",
+  "days": 380,
+  "clock_shift_h": 0,
+  "price_gap": 0.26,
+  "leader_net_usd_per_oz": 200.25,
+  "size_up_after_loss": 0.0,
+  "most_open": 2,
+  "no_stop": 0.01,
+  "hold_minutes": 0.6,
+  "follow": {
+   "1": {
+    "mirror": {
+     "trades": 91,
+     "net_usd": -25.88,
+     "pf": 0.9,
+     "winners": 46,
+     "losers": 45,
+     "worst_trade": -16.56,
+     "worst_drop": 69.77,
+     "good_months": 0.36
+    },
+    "his_rule": {
+     "trades": 91,
+     "net_usd": 27.53,
+     "pf": 1.14,
+     "winners": 76,
+     "losers": 15,
+     "worst_trade": -32.81,
+     "worst_drop": 43.98,
+     "good_months": 0.57
+    }
+   },
+   "5": {
+    "mirror": {
+     "trades": 91,
+     "net_usd": -36.03,
+     "pf": 0.83,
+     "winners": 46,
+     "losers": 45,
+     "worst_trade": -16.18,
+     "worst_drop": 75.82,
+     "good_months": 0.57
+    },
+    "his_rule": {
+     "trades": 91,
+     "net_usd": 31.76,
+     "pf": 1.2,
+     "winners": 79,
+     "losers": 12,
+     "worst_trade": -27.21,
+     "worst_drop": 63.47,
+     "good_months": 0.64
+    }
+   },
+   "15": {
+    "mirror": {
+     "trades": 91,
+     "net_usd": -3.12,
+     "pf": 0.98,
+     "winners": 44,
+     "losers": 47,
+     "worst_trade": -12.87,
+     "worst_drop": 62.12,
+     "good_months": 0.43
+    },
+    "his_rule": {
+     "trades": 91,
+     "net_usd": 34.22,
+     "pf": 1.25,
+     "winners": 83,
+     "losers": 8,
+     "worst_trade": -24.71,
+     "worst_drop": 52.23,
+     "good_months": 0.64
+    }
+   }
+  },
+  "verdict": "Out: too few trades"
+ },
+ "upperx-gold": {
+  "first": "2025-10-21",
+  "last": "2026-12-10",
+  "days": 415,
+  "clock_shift_h": 0,
+  "price_gap": 0.07,
+  "leader_net_usd_per_oz": 270.19,
+  "size_up_after_loss": 0.4,
+  "most_open": 4,
+  "no_stop": 0.03,
+  "hold_minutes": 1.9,
+  "follow": {
+   "1": {
+    "mirror": {
+     "trades": 336,
+     "net_usd": 154.44,
+     "pf": 1.58,
+     "winners": 190,
+     "losers": 146,
+     "worst_trade": -10.46,
+     "worst_drop": 40.09,
+     "good_months": 0.53
+    },
+    "his_rule": {
+     "trades": 336,
+     "net_usd": 180.26,
+     "pf": 1.83,
+     "winners": 293,
+     "losers": 43,
+     "worst_trade": -38.41,
+     "worst_drop": 83.47,
+     "good_months": 0.87
+    }
+   },
+   "5": {
+    "mirror": {
+     "trades": 332,
+     "net_usd": 155.09,
+     "pf": 1.52,
+     "winners": 162,
+     "losers": 170,
+     "worst_trade": -10.11,
+     "worst_drop": 76.86,
+     "good_months": 0.6
+    },
+    "his_rule": {
+     "trades": 332,
+     "net_usd": 178.45,
+     "pf": 1.84,
+     "winners": 293,
+     "losers": 39,
+     "worst_trade": -38.41,
+     "worst_drop": 83.47,
+     "good_months": 0.8
+    }
+   },
+   "15": {
+    "mirror": {
+     "trades": 311,
+     "net_usd": 114.81,
+     "pf": 1.54,
+     "winners": 142,
+     "losers": 169,
+     "worst_trade": -11.4,
+     "worst_drop": 58.64,
+     "good_months": 0.67
+    },
+    "his_rule": {
+     "trades": 311,
+     "net_usd": 112.95,
+     "pf": 1.87,
+     "winners": 282,
+     "losers": 29,
+     "worst_trade": -19.03,
+     "worst_drop": 38.07,
+     "good_months": 0.73
+    }
+   }
+  },
+  "verdict": "Out: raises size after losses"
+ }
+}

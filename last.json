@@ -1,0 +1,32 @@
+{
+ "fetch": {
+  "found": 13,
+  "problems": [],
+  "at": "2026-12-25 13:06:03"
+ },
+ "build": {
+  "read": 11,
+  "left": 0,
+  "rules": 1,
+  "at": "2026-12-25 13:39:28"
+ },
+ "test": {
+  "read_rules": 5,
+  "mixes": 1500,
+  "passed_learning": 0,
+  "looks": 0,
+  "verdicts": {
+   "pass": 0,
+   "watch": 0,
+   "fail": 0
+  },
+  "at": "2026-12-25 13:45:05"
+ },
+ "shadow": {
+  "in_shadow": 0,
+  "ready": 0,
+  "moves": [],
+  "offered": 0,
+  "at": "2026-12-25 13:45:06"
+ }
+}

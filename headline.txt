@@ -1,0 +1,1 @@
+Read 5 papers, 3 books, 3 GitHub projects, 2 Hugging Face pages; 5 new rules from them, 1504 rules tested in all, 0 reached the unseen years, 0 passed.

@@ -1,0 +1,37 @@
+{
+ "cursor": {
+  "arxiv": {
+   "q": 1,
+   "start": {
+    "0": 0
+   }
+  },
+  "books": {
+   "at": 42000,
+   "file": "https://archive.org/download/studiesintaperea00wyckrich/studiesintaperea00wyckrich_djvu.txt",
+   "i": 0,
+   "title": "Studies in tape reading",
+   "url": "https://archive.org/details/studiesintaperea00wyckrich",
+   "year": "1910"
+  },
+  "github": {
+   "page": {
+    "0": 1
+   },
+   "q": 1
+  },
+  "hugging": {
+   "q": 1
+  }
+ },
+ "day_start": {
+  "2026-12-25": 0
+ },
+ "looks": 0,
+ "looks_day": {
+  "2026-12-25": 0
+ },
+ "mix_seed": 2,
+ "tried": 1504,
+ "tried_seen": 1504
+}

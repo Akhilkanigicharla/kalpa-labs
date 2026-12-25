@@ -1,0 +1,30 @@
+{
+ "format": 1,
+ "made": "2026-12-25 13:45:06",
+ "limits": {
+  "shadow_up_pass": {
+   "trades": 20,
+   "net_r": 0.0
+  },
+  "shadow_up_watch": {
+   "trades": 60,
+   "net_r": 5.0,
+   "t": 2.0
+  },
+  "shadow_drop": {
+   "net_r": -6.0,
+   "days": 120
+  },
+  "demo_lot": 0.01,
+  "demo_max_rules": 3,
+  "demo_open_risk_pct": 0.5,
+  "demo_drop": {
+   "net_r": -5.0,
+   "after": 20,
+   "one_trade_r": -1.5
+  },
+  "real_money": false
+ },
+ "rules": [],
+ "dropped": []
+}

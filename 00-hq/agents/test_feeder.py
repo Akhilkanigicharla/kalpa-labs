@@ -60,4 +60,7 @@ jobs = [{"id": "J1", "title": "Check the listing", "next": ["read it", "list wha
 q = []
 assert feeder.from_open_work(q, "b4", jobs) == ["W-J1"] and feeder.from_open_work(q, "b4", jobs) == [] and feeder.from_open_work(q, "b1", jobs) == []
 assert q[0]["details"] == "read it list what is wrong" and q[0]["status"] == "todo"
+q = []
+feeder.from_open_work(q, "b4", [{**jobs[0], "id": "J3", "role": "cs-kb-writer", "checker": "content-fact-checker", "proof": "a draft that passes"}])
+assert (q[0]["role"], q[0]["checker"], q[0]["proof"]) == ("cs-kb-writer", "content-fact-checker", "a draft that passes")
 print("feeder: all tests passed")

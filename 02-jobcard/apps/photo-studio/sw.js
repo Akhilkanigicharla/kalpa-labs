@@ -1,6 +1,6 @@
 // Offline shell for Kalpa Photo Studio. Caches only the app's own files; photos are never cached or sent.
-const CACHE = 'kalpa-photo-studio-v18';
-const SHELL = ['./', 'index.html', 'styles.css', 'tokens.css', 'tap.css', 'tap.js', 'motion.css', 'motion.js', 'errors.js', 'app.js', 'core.mjs', 'unlock.mjs', 'adjust.mjs', 'quality.mjs', 'studio.mjs', 'vision.mjs', 'camera.mjs', 'guide.mjs', 'pay-ui.mjs', 'ui-util.mjs', 'specs.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/tree.svg', 'examples/before.jpg', 'examples/after.jpg',
+const CACHE = 'kalpa-photo-studio-v19';
+const SHELL = ['./', 'index.html', 'styles.css', 'tokens.css', 'tap.css', 'tap.js', 'motion.css', 'motion.js', 'errors.js', 'app.js', 'core.mjs', 'unlock.mjs', 'adjust.mjs', 'quality.mjs', 'studio.mjs', 'vision.mjs', 'camera.mjs', 'guide.mjs', 'pay-ui.mjs', 'ui-util.mjs', 'specs.json', 'manifest.webmanifest', 'icons/icon.svg', 'icons/tree.svg', 'examples/before.svg', 'examples/after.svg',
   'fonts/IBMPlexSans-latin.woff2', 'fonts/IBMPlexSans-latin-ext.woff2', 'fonts/IBMPlexSans-rupee.woff2', 'fonts/IBMPlexMono-latin-400.woff2', 'fonts/IBMPlexMono-latin-600.woff2'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 // The face finder (vendor/, about 15 MB) is not pre-cached: it is saved the first time a photo is checked, so the app

@@ -24,7 +24,7 @@
    "product": "b1",
    "priority": "P1",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "review qwen/qwen3.8-27b: no clear APPROVE; gates: rules success, checks success, review failure, merge skipped (run 51691708289)",
    "title": "Outreach pre-send gate for BotBhai leads",
    "why": "Before any agent-drafted intro reaches a business owner, a plain check must stop the embarrassing and unlawful ones: unfilled placeholders, no way to opt out, too long, or a second intro to the same lead.",
    "evidence": "ROADMAP A487",
@@ -44,7 +44,9 @@
     "python3 01-botbhai/botbhai/leadfinder/test_presend.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2026-12-25T00:13:07Z"
   },
   {
    "id": "T-A113-fixlist",
@@ -152,6 +154,34 @@
     "python3 01-botbhai/botbhai/leadfinder/test_opt_out.py"
    ],
    "created": "2026-12-24T22:34:32Z",
+   "tries": 0
+  },
+  {
+   "id": "T-A543-1225",
+   "kind": "task",
+   "product": "b1",
+   "priority": "P2",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Implement rate-limited sign-in help logic and audit logging",
+   "why": "This step isolates the backend logic for the 'send sign-in help' feature (rate limiting and audit logging) which is a prerequisite for the UI button. It avoids Supabase dependencies by using standard library mocks, allowing the coding model to finish the core security and logging logic with an automatic test.",
+   "evidence": "ROADMAP A543, planned by qwen/qwen3.8-27b",
+   "files": [
+    "01-botbhai/botbhai/core/signin_help.js",
+    "01-botbhai/botbhai/core/signin_help.test.js"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/core/signin_help.js",
+    "01-botbhai/botbhai/core/signin_help.test.js"
+   ],
+   "read": [
+    "01-botbhai/botbhai/core/guard.test.js"
+   ],
+   "change": "Create a new module `01-botbhai/botbhai/core/signin_help.js` that exports a function `requestSignInHelp(email, lastAttempt)`. It must enforce a rate limit (e.g., max 3 requests per hour per email) and return an object `{ success: boolean, reason: string, auditEntry: object }`. The `auditEntry` should contain `action: 'signin_help_requested'`, `email`, `timestamp`, and `status`. If rate limited, `success` is false and `reason` is 'rate_limited'. If successful, `success` is true. Create a test file `01-botbhai/botbhai/core/signin_help.test.js` that verifies: 1) First request succeeds and logs audit entry. 2) Fourth request within an hour fails with 'rate_limited'. 3) Audit entry structure is correct.",
+   "check": [
+    "node --test 01-botbhai/botbhai/core/signin_help.test.js"
+   ],
+   "created": "2026-12-25T00:11:50Z",
    "tries": 0
   }
  ]

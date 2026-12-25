@@ -13,6 +13,8 @@ assert J.faults_for(job, good, {})[1]["taps"] == 1
 assert "no result" in what({})[0]
 assert "did not open" in what({"error": "net::ERR_NAME_NOT_RESOLVED"})[0]
 assert "page not found" in what({**good, "status": 404})[0]
+gone = what({**good, "status": 404, "bad_requests": ["404 /apps/photo/"]}, {"status": "done", "answer": "It shows a 404 error."})
+assert len(gone) == 1 and "page not found" in gone[0], gone   # an error page is one fault, not three
 assert "page not found" in what({**good, "steps": [{**ok_step, "netlify404": True}]})[0]
 assert any("no main heading" in w for w in what({**good, "steps": [{**ok_step, "h1": []}]}))
 assert any("almost empty" in w for w in what({**good, "steps": [{**ok_step, "words": 5}]}))

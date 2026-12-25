@@ -51,6 +51,7 @@ def faults_for(job: dict, hands: dict, eyes: dict) -> tuple[list, dict]:
         add(f"the page did not open: {hands['error']}")
     elif (isinstance(status, int) and status >= 400) or first.get("netlify404"):
         add(f"the address answers 'page not found' (status {status}): not deployed, or moved")
+        return out, facts   # one fault says it all: nothing else on an error page is worth a line
     else:
         if not facts["heading"]:
             add("no main heading a visitor can see")
@@ -118,7 +119,7 @@ def record(res: dict, shots: str, root: str) -> list:
     did = []
     for p in res["pages"]:
         jid = "EYES-" + p["id"]
-        if not p["faults"]:
+        if not [f for f in p["faults"] if f["sure"]]:   # hints alone stay in the summary; a team gets a job only for a sure fault
             if jid in open_now:
                 open_work.done(root, jid); did.append(f"{jid}: clean again, closed")
             continue

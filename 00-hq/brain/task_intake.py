@@ -12,6 +12,8 @@ a key, an e-mail address or a phone number is refused. Standard library only."""
 import argparse, base64, json, os, re, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
 
+import private
+
 REPO = os.environ.get("GITHUB_REPOSITORY", "Akhilkanigicharla/kalpa-labs")
 API = "https://api.github.com/repos/" + REPO
 BRANCH = "open-work"
@@ -29,8 +31,10 @@ def problems(item):
         bad.append("the id may hold only letters, numbers and hyphens")
     if not str(item.get("title", "")).strip() or not [s for s in item.get("next", []) if str(s).strip()]:
         bad.append("say what the job is and what is left")
-    if BAD.search(json.dumps(item, ensure_ascii=False)):
-        bad.append("a key, an e-mail address or a phone number is in the text, and this repo is public")
+    text = json.dumps(item, ensure_ascii=False)
+    if BAD.search(text) or private.found(text):
+        kinds = private.found(text) or ["a key, an e-mail address or a phone number"]
+        bad.append(f"{', '.join(kinds)} is in the text, and this repo is public: keep it on the brain's server only")
     if item.get("waits") == "team" and item.get("world") not in WORLDS:
         bad.append("a team job needs its team (b1 to b8, hq, marketing, legal or advisory)")
     return bad

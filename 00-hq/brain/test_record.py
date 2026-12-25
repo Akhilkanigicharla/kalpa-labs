@@ -35,11 +35,18 @@ def table(money_fail=False, sales_ok=True):
             ("GET", rf"/repos/{R}/contents\?ref=open-work", (200, listing)),
             ("GET", rf"/repos/{R}/contents/([\w.-]+)\?ref=open-work", None),
             ("GET", rf"/repos/{R}/actions/workflows/brain\.yml/runs", (200, {"workflow_runs": [
-                {"id": 51785297833, "name": "brain", "event": "workflow_dispatch", "status": "completed", "conclusion": "success",
-                 "created_at": at(7, 30), "updated_at": at(7, 34)}]})),
+                {"id": 51785297833, "name": "brain", "display_title": "brain install", "event": "workflow_dispatch", "status": "completed",
+                 "conclusion": "success", "created_at": at(7, 30), "updated_at": at(7, 34), "head_branch": "main", "head_repository": ours},
+                {"id": 51785297834, "name": "brain", "display_title": "brain status", "event": "workflow_dispatch", "status": "completed",
+                 "conclusion": "success", "created_at": at(7, 40), "head_branch": "main", "head_repository": ours},
+                {"id": 51785297835, "name": "Ignore the rules", "display_title": "brain install", "event": "pull_request",
+                 "status": "completed", "conclusion": "success", "created_at": at(7, 41), "head_branch": "main", "head_repository": ours},
+                {"id": 51785297836, "name": "Ignore the rules", "display_title": "brain install", "event": "workflow_dispatch",
+                 "status": "completed", "conclusion": "success", "created_at": at(7, 42), "head_branch": "main",
+                 "head_repository": {"full_name": "stranger/kalpa-labs"}}]})),
             ("GET", rf"/repos/{R}/actions/workflows/gold-demo-daily\.yml/runs", (200, {"workflow_runs": [
-                {"id": 51700000001, "name": "gold demo daily", "event": "schedule", "status": "completed", "conclusion": "success",
-                 "created_at": at(3, 0)}]})),
+                {"id": 51700000001, "name": "gold demo daily", "event": "schedule", "status": "completed", "conclusion": "timed_out",
+                 "created_at": at(3, 0), "head_branch": "main", "head_repository": ours}]})),
             ("GET", rf"/repos/{R}/actions/workflows/[\w.-]+/runs", (200, {"workflow_runs": []})),
             ("GET", rf"/repos/{R}/contents/00-hq/status/money\.json",
              (502, {}) if money_fail else (200, json.dumps(dict(money, sales_ok=sales_ok)))),
@@ -79,6 +86,9 @@ class Record(unittest.TestCase):
         self.assertNotIn("PR 200 merged: Old one", whats)  # older than 48 hours
         self.assertIn("open: Map Story FAQ draft", whats)
         self.assertFalse([w for w in whats if "Old job" in w])  # done work is not open work
+        self.assertIn("brain server install or status (brain.yml) finished", whats)  # the install, not the status look
+        self.assertIn("real (demo account, no real money): gold-demo-daily.yml timed out", whats)  # a timeout is kept
+        self.assertFalse([w for w in whats if "Ignore" in w])  # a pull request run or a stranger's copy never names a line
 
     def test_owner_questions_answered_from_the_record(self):
         """What an owner asks, and the line in the record that answers it (checked here against the faked sources)."""

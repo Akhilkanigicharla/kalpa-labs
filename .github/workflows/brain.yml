@@ -5,6 +5,7 @@
 # Run workflow / merge to main: installs or updates the brain on the SECOND Oracle server (never the gold-bot server) over SSH.
 #   Needs ORACLE_SSH_KEY, host = input or variable N8N_ORACLE_HOST, GH_DISPATCH_TOKEN already on the server (/etc/kalpa/gh_token).
 name: brain
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('brain {0}', inputs.action) || github.workflow }}
 on:
   pull_request:
     paths: ["00-hq/brain/**", ".github/workflows/brain.yml"]

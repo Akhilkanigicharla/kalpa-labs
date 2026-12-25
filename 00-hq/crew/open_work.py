@@ -80,8 +80,8 @@ def problems(item, root):
         bad.append("a key, an e-mail address or a phone number is in the text, and this repo is public")
     sys.path.insert(0, os.path.join(HERE, "..", "brain"))
     import private
-    more = [k for k in private.found(text) if k not in ("a key", "an e-mail address", "a phone number")]
-    if more:
+    more = private.found(text)
+    if more and not bad[-1:] == ["a key, an e-mail address or a phone number is in the text, and this repo is public"]:
         bad.append(f"{', '.join(more)} is in the text, and this list is public: keep it on the brain's server only")
     if item["waits"] == "team" and not item.get("world"):
         bad.append("say which team's work it is (--world b1 to b8, hq, marketing, legal or advisory)")

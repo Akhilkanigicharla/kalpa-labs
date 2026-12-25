@@ -77,7 +77,8 @@ jobs:
           eval "$(dbus-launch --sh-syntax)"; (/usr/libexec/at-spi-bus-launcher --launch-immediately >/dev/null 2>&1 &); sleep 1
           for id in $(python3 -c 'import json;print(" ".join(json.load(open("00-hq/screen-hand/jobs.json"))["jobs"]))'); do
             python3 00-hq/screen-hand/run_job.py "$id" --out "$RUNNER_TEMP/eyes/$id" || true
-            rm -rf "$RUNNER_TEMP/eyes/$id/home" "$RUNNER_TEMP/eyes/$id/profile"
+            # scratch folders only; a second try, so a slow browser exit can never cost the remaining pages their look
+            rm -rf "$RUNNER_TEMP/eyes/$id/home" "$RUNNER_TEMP/eyes/$id/profile" 2>/dev/null || { sleep 5; rm -rf "$RUNNER_TEMP/eyes/$id/home" "$RUNNER_TEMP/eyes/$id/profile" || true; }
           done
       - uses: actions/upload-artifact@v4
         if: always()

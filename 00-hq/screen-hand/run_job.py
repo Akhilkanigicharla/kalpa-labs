@@ -15,6 +15,7 @@ import json
 import os
 import pathlib
 import re
+import signal
 import subprocess
 import sys
 import time
@@ -96,13 +97,13 @@ def run(job: dict, out: pathlib.Path, freefall: str, chrome: str) -> dict:
         log.append({"t": round(time.time() - t0, 1), "kind": kind, **kw})
 
     try:
-        procs.append(subprocess.Popen([chrome, *browser_args(job, str(out / "profile"))], env=env,
+        procs.append(subprocess.Popen([chrome, *browser_args(job, str(out / "profile"))], env=env, start_new_session=True,
                                       stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL))
         note("browser", url=job["url"], hosts=job["hosts"])
         brain_log = open(out / "brain.log", "w", encoding="utf-8")
         procs.append(subprocess.Popen([freefall, "brain", "--provider", job["model"], "--decider", "local",
                                        "--runs-dir", str(out / "runs")], stdout=brain_log, stderr=subprocess.STDOUT,
-                                      env=env | {"FREEFALL_MAX_SECONDS": str(job["max_seconds"] - 30)}))
+                                      start_new_session=True, env=env | {"FREEFALL_MAX_SECONDS": str(job["max_seconds"] - 30)}))
         for _ in range(90):
             time.sleep(1)
             if "brain listening" in (out / "brain.log").read_text(encoding="utf-8", errors="replace"):
@@ -128,11 +129,23 @@ def run(job: dict, out: pathlib.Path, freefall: str, chrome: str) -> dict:
     finally:
         subprocess.run(["import", "-window", "root", str(out / "screen.png")], env=env, timeout=30, check=False)
         for pr in reversed(procs):
-            pr.kill()
+            stop_family(pr)
     res = {"job": job["id"], "what": job["what"], "status": status, "answer": answer, "seconds": round(time.time() - t0),
            "model": job["model"], "width": job["width"], "freefall": job["freefall"]["version"], "log": log, "client_tail": tail}
     (out / "result.json").write_text(json.dumps(res, ensure_ascii=False, indent=1), encoding="utf-8")
     return res
+
+
+def stop_family(pr) -> None:
+    """Kill a program and every helper it started, then wait: a browser's helpers keep writing to its profile otherwise."""
+    try:
+        os.killpg(pr.pid, signal.SIGKILL)
+    except (ProcessLookupError, PermissionError):
+        pr.kill()
+    try:
+        pr.wait(timeout=15)
+    except subprocess.TimeoutExpired:
+        pass
 
 
 def main(argv=None) -> int:

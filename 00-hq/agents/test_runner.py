@@ -288,7 +288,7 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
 
     def test_groq_day_tokens_and_long_retry_after(self):  # A529: Groq's 200K tokens/day per model run out before 1,000 calls
         R.load_usage("autoship", self.d)
-        R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"] = [200_000, 0, 20_000]  # cached tokens are free: 180K counted
+        R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"] = [170_000, 0, 20_000]  # cached tokens are free: 150K counted (under 85% x 95%)
         self.assertFalse(R.at_cap("GROQ_API_KEY", "openai/gpt-oss-120b"))
         R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"] = [200_000, 0, 0]
         self.assertTrue(R.at_cap("GROQ_API_KEY", "openai/gpt-oss-120b"))

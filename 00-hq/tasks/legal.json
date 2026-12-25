@@ -1866,7 +1866,21 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-25T00:00:00Z",
-  "source_task": "R-b3-tip-20261224"
+  "source_task": "R-b3-tip-20261224",
+  "updated": "2026-12-25T00:51:12Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX: remove incorrect L30 finding (L30 is about AI people, not grammar); no other findings apply.",
+  "draft_prev": "Scope: R-b3-tip-20261224.md · Daily study tip post for exam-kit students (English + Telugu)\nFindings (max 10, P0 first):\n1. P2 · L30 · \"మీ నోట్స్‌ను మళ్ళీ చదవడం ఆపుతే\" · Rule: AI content check · Fix: Revise translation to \"మీ నోట్స్‌ను మళ్ళీ చదవడం ఆపండి\" (fix grammatical phrasing).\n\nFacts check: match (no prices, plans, or refunds in this post).\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+  "best_rank": 20
  },
  {
   "id": "L-R-b5-post-20261224",
@@ -1884,7 +1898,17 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-25T00:00:00Z",
-  "source_task": "R-b5-post-20261224"
+  "source_task": "R-b5-post-20261224",
+  "updated": "2026-12-25T00:52:00Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
+  "draft_prev": "Scope: R-b5-post-20261224 · Telugu Deals: one channel post template for today's calculator\nFindings (max 10, P0 first):\nNone found.\nFacts check: match (no price or sale claim in the post template).\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+  "best_rank": -1
  },
  {
   "id": "L-R-b3-faq-20261223",

@@ -33,6 +33,6 @@
   "_how": "What may be pitched per world. A product goes in only after it passes the production-grade check (00-hq/marketing/autopilot/products.json grade 'pass'); the code checks the grade again before every draft.",
   "b3": {"product": "b3-tracker", "who": "Coaching institutes and colleges preparing students for GATE, UPSC, TGPSC, SSC and bank exams, worldwide where Indian exams are taught", "ask": "would your students find a free study tracker useful, and may I send a short note they could share?"}
  },
- "banned": ["urgent", "act now", "guarantee", "guaranteed", "risk-free", "risk free", "limited time", "winner", "100%", "free money", "click here", "last chance", "don't miss", "cheaper", "discount", "percent", "half the price", "lowest price", "best price", "save you", "saves you"],
+ "banned": ["urgent", "act now", "guarantee", "guaranteed", "risk-free", "risk free", "limited time", "winner", "100%", "free money", "click here", "last chance", "don't miss", "cheaper", "pricing", "price", "affordable", "savings", "discount", "percent", "save you", "saves you"],
  "acronyms": ["GATE", "UPSC", "TGPSC", "TSPSC", "SSC", "CGL", "JEE", "NEET", "TET", "AI", "IBPS", "SBI", "PDF", "FAQ"]
 }

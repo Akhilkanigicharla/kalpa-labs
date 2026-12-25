@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Offline tests for the sales desk (no network, no model). Run: python3 00-hq/sales/desk/test_desk.py"""
-import contextlib, csv, io, json, os, shutil, sys, tempfile
+import contextlib, csv, io, json, os, shutil, sys, tempfile, urllib.request
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -214,4 +214,21 @@ log = io.StringIO()
 with contextlib.redirect_stdout(log):
     D.run(SimpleNamespace(**{**vars(a2), "state": os.path.join(dd, "s3.json"), "leads": os.path.join(dd, "*.csv")}), env, ask=lambda m: None, send=lambda *a, **k: None)
 check("@" not in log.getvalue() and "Sri Academy" not in log.getvalue(), "the public log shows no address and no name")
+# Round 3
+a3 = SimpleNamespace(**{**vars(a2), "state": os.path.join(dd, "s4.json"), "counts": os.path.join(dd, "c4.json"), "leads": os.path.join(dd, "*.csv")})
+shout = lambda m: "Subject: Hello\n\nHi team, act now, the price is low"
+check(D.run(a3, env, ask=shout, send=lambda *a, **k: None)["cards"] == 1 and list(json.load(open(a3.state))["leads"].values())[0]["writer"] == "template",
+      "a model's draft that fails the checks is replaced by the template")
+check(set(json.load(open(a3.suppress))["hashes"]) <= set(json.load(open(a3.state))["stops"]), "every stop is kept in the pipeline as well")
+os.remove(a3.state), os.remove(a3.counts)
+with open(os.path.join(dd, "b3.csv"), "w", newline="", encoding="utf-8-sig") as fh:
+    w = csv.DictWriter(fh, fieldnames=list(lead().keys()))
+    w.writeheader()
+    w.writerow(lead(name="WINNER ACADEMY"))
+check(D.run(a3, env, ask=shout, send=lambda *a, **k: None)["cards"] == 0 and D.counts(json.load(open(a3.state))["leads"]) == {"skipped": 1},
+      "a lead no draft can pass for rests 90 days and doesn't block the others")
+check("too close" not in str(R.lint("x", "Hi team, short note", [])), "a first note is never a look-alike")
+real, urllib.request.urlopen = urllib.request.urlopen, lambda *a, **k: contextlib.closing(io.BytesIO(b'{"ok": false}'))
+check(D.deliver(D.telegram, {"CEO_CHAT_ID": "1", "TELEGRAM_BOT_TOKEN": "t"}, text="x") is False, "ok: false from Telegram is not a delivery")
+urllib.request.urlopen = real
 print(f"sales desk: {n} checks passed")

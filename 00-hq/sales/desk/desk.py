@@ -18,7 +18,7 @@ no bulk: at most `per_day` new emails, one per domain, and a near-duplicate chec
 The pipeline is kept only encrypted (box.sh, secret SALES_KEY): this repo and its downloads are public. suppress.json and taps.json hold only keyed hashes.
 Run: python3 desk.py run --leads 'leads/*.csv' --state state.json [--dry-run] [--now ISO] | report --state state.json
 """
-import argparse, csv, glob, json, os, re, sys, urllib.request
+import argparse, csv, glob, json, os, re, sys
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -26,10 +26,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
 PRODUCTS = os.path.join(ROOT, "00-hq", "marketing", "autopilot", "products.json")
 IST = timezone(timedelta(hours=5, minutes=30))
-TG = "https://api.telegram.org/bot{tok}/{method}"
 sys.path.insert(0, HERE)
 from rules import EMAIL, key_mark, ohash, stop_marks, host, region, mailbox, may_write, footer, lint  # noqa: E402,F401  (rules.py: no model)
-from cards import card  # noqa: E402
+from cards import card, deliver, telegram  # noqa: E402
 
 
 def lid(email):  # short id on cards and taps: no address leaves the pipeline
@@ -174,24 +173,6 @@ def report_text(pipe, why=None):
     return f"Sales desk pipeline: {line}" + (f"\nLeft out today: {left}" if left else "")
 
 
-def telegram(method, env, **params):
-    tok = env.get("MARKETING_BOT_TOKEN") or env.get("TELEGRAM_BOT_TOKEN")
-    req = urllib.request.Request(TG.format(tok=tok, method=method), data=json.dumps(params).encode(),
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r).get("result")
-
-
-def deliver(send, env, **params):
-    """Sends to Akhil's private chat. False when Telegram is down: the run goes on, so what it knows is still saved."""
-    try:
-        send("sendMessage", env, chat_id=env["CEO_CHAT_ID"], **params)
-        return True
-    except OSError as e:
-        print(f"Telegram message not delivered: {type(e).__name__}")
-        return False
-
-
 def free_models(msgs):
     sys.path.insert(0, os.path.join(ROOT, "00-hq", "agents"))
     import runner  # noqa: PLC0415  the agents' free model chain and daily caps (Groq, OpenRouter free, Gemini)
@@ -242,16 +223,20 @@ def run(a, env, ask=free_models, send=telegram):
     cards = [(rec, True) for rec in due]
     for lead in picked:
         offer = offer_for(lead["world"], now)
-        subject, text, writer = draft(lead, offer, ask)
-        probs = lint(subject, text, recent)  # their words only: the link and footer are ours and fixed
+        for writer_ask in (ask, lambda m: None):  # a model's draft that fails gets the plain template instead
+            subject, text, writer = draft(lead, offer, writer_ask)
+            probs = lint(subject, text, recent)  # their words only: the link and footer are ours and fixed
+            if not probs:
+                break
         body = f"{text.rstrip()}\n\n{offer['link']}\n\n{footer(sender, region(lead), CFG)}"
-        if probs:
-            why["draft failed checks: " + probs[0]] = why.get("draft failed checks: " + probs[0], 0) + 1
-            continue
         _, basis = may_write(lead, sender["postal"], set(sup_doc["hashes"]))
         rec = {"id": lid(lead["email"]), "email": lead["email"], "domain": lead["email"].split("@")[1], "name": lead.get("name", ""),
                "world": lead.get("world", ""), "region": region(lead), "basis": basis, "subject": subject, "body": body, "text": text,
-               "writer": writer, "stage": "card", "touches": 0, "made_at": now.isoformat(), "at": now.isoformat()}
+               "writer": writer, "stage": "skipped" if probs else "card", "touches": 0, "made_at": now.isoformat(), "at": now.isoformat()}
+        if probs:  # rests 90 days, so it can't take a place every day; a look-alike may come tomorrow
+            why["draft failed checks: " + probs[0]] = why.get("draft failed checks: " + probs[0], 0) + 1
+            st["leads"].update({} if "too close" in probs[0] else {rec["id"]: rec})
+            continue
         st["leads"][rec["id"]], recent = rec, recent + [text]
         cards.append((rec, False))
     for rec, follow in cards:

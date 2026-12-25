@@ -19,7 +19,13 @@ def load_main(tmp_path, monkeypatch, files: dict):
     m = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(m)
     files = {"research/trials.csv": REG, **files}
-    monkeypatch.setattr(m, "fetch", lambda url: files.get(url.split("/07-trading/", 1)[1].removeprefix("paper/")))
+
+    def _fetch_status(url):
+        rel = url.split("/07-trading/", 1)[1].removeprefix("paper/")
+        data = files.get(rel)
+        return (200, data) if data is not None else (404, None)
+    monkeypatch.setattr(m, "fetch_status", _fetch_status)
+    monkeypatch.setattr(m, "fetch", lambda url: _fetch_status(url)[1])
     return m
 
 
@@ -73,6 +79,17 @@ def test_phone_kill_switch_blocks_live(tmp_path, monkeypatch):
     files = {"track-A/state-A.json": paper(90), "track-A-gold/state-A.json": paper(90, "T0002"), "track-A/flags/KILL": b""}
     m = load_main(tmp_path, monkeypatch, files)
     assert m.main(GOOD_ENV) == 2
+
+
+@pytest.mark.parametrize("status", [500, 503, 0])
+def test_phone_kill_switch_error_fails_closed(tmp_path, monkeypatch, status):
+    files = {"track-A/state-A.json": paper(90), "track-A-gold/state-A.json": paper(90, "T0002")}
+    m = load_main(tmp_path, monkeypatch, files)
+    orig = m.fetch_status
+    monkeypatch.setattr(m, "fetch_status", lambda url: (status, None) if url.endswith("/flags/KILL") else orig(url))
+    sent = []
+    monkeypatch.setattr(brk.DhanAdapter, "_urllib", lambda self, *a: sent.append(a) or (500, {}))
+    assert m.main(GOOD_ENV) == 2 and not [s for s in sent if s[0] == "POST"]
 
 
 def test_all_rules_hold_trades_both_legs_through_dhan(tmp_path, monkeypatch):

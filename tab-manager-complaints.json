@@ -1,0 +1,21 @@
+{
+ "id": "tab-manager-complaints",
+ "title": "What people complain about in other tab savers, and which of it we already solve",
+ "next": [
+  "From the research file only: a table of the 8 most repeated complaints, the source line for each, whether Tab Lifeboat solves it today (yes, partly, no) with the README line that proves it. No guesses."
+ ],
+ "waits": "team",
+ "world": "b4",
+ "owner": "Kavi",
+ "role": "rnd-market-validator",
+ "checker": "rnd-gate",
+ "proof": "a table where every row quotes a source in the file",
+ "read": [
+  "04-extensions/research/pain-mining-2026-11-27.md",
+  "04-extensions/BUSINESS.md",
+  "04-extensions/README.md"
+ ],
+ "status": "open",
+ "touched": "2026-12-25T02:33:59+00:00",
+ "at": "2026-12-25T02:33:59+00:00"
+}

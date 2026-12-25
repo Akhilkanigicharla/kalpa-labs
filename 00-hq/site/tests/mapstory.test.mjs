@@ -15,13 +15,17 @@ const post = (url, body) => new Request(`https://kalpalabs.dpdns.org${url}`, { m
 const get = (url) => new Request(`https://kalpalabs.dpdns.org${url}`);
 const rzp = (status = "captured") => async (url) => new Response(JSON.stringify(url.includes("/payments/") ? { id: "pay_X", status, amount_refunded: status === "refunded" ? 49900 : 0 } : {}), { status: 200 });
 
+let writes = 0;
 function memStore() {
   const m = new Map();
   return {
     m,
     async get(k, o = {}) { if (!m.has(k)) return null; const v = m.get(k).v; return o.type === "json" ? JSON.parse(v) : o.type === "stream" ? new Blob([v]).stream() : v; },
-    async getWithMetadata(k) { return m.has(k) ? { data: m.get(k).v, metadata: m.get(k).meta || {} } : null; },
-    async set(k, v, o = {}) { if (o.onlyIfNew && m.has(k)) return { modified: false }; m.set(k, { v, meta: o.metadata }); return { modified: true }; },
+    async getWithMetadata(k, o = {}) { if (!m.has(k)) return null; const r = m.get(k); return { data: o.type === "json" ? JSON.parse(r.v) : r.v, etag: r.etag, metadata: r.meta || {} }; },
+    async set(k, v, o = {}) {
+      if (o.onlyIfNew && m.has(k) || o.onlyIfMatch && (m.get(k) || {}).etag !== o.onlyIfMatch) return { modified: false };
+      m.set(k, { v, meta: o.metadata, etag: `"${++writes}"` }); return { modified: true };
+    },
     async setJSON(k, v, o = {}) { return this.set(k, JSON.stringify(v), o); },
   };
 }

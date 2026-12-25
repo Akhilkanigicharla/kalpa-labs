@@ -48,12 +48,18 @@ test("refunded or forged: Free, and the cache is cleared", async () => {
 });
 
 test("30-day pass: days left in words; past its end date it is Free without asking the server", async () => {
-  const exp = Math.floor(NOW / 1000) + 3 * 86400, s = store({ "kalpa-unlock:mapstory-pass": JSON.stringify(pass(exp)) });
+  const exp = NOW + 3 * 86400e3, s = store({ "kalpa-unlock:mapstory-pass": JSON.stringify(pass(exp)) });
   const r = await checkPro({ storage: s, fetchImpl: reply({ ok: true }), now: NOW });
   assert.equal(describe(r, NOW), "Pro, 3 days left");
   const calls = [];
-  const gone = await checkPro({ storage: s, fetchImpl: reply({ ok: true }, 200, calls), now: (exp + 1) * 1000 });
+  const gone = await checkPro({ storage: s, fetchImpl: reply({ ok: true }, 200, calls), now: exp + 1 });
   assert.deepEqual([gone.pro, gone.why, calls.length], [false, "expired", 0]);
+});
+
+test("a stored check dated in the future is not trusted offline", async () => {
+  const s = store({ "kalpa-unlock:mapstory-pro": JSON.stringify(life), [CACHE_KEY]: JSON.stringify({ pid: life.pid, item: life.item, at: NOW + 1000 * 86400e3 }) });
+  const r = await checkPro({ storage: s, fetchImpl: async () => { throw new Error("offline"); }, now: NOW });
+  assert.equal(r.pro, false);
 });
 
 test("unlocks switched off on the server (503): Free, plainly", async () => {

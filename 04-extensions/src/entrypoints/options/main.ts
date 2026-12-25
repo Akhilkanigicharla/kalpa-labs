@@ -100,7 +100,7 @@ function showUndo(text: string, msg: object, ms: number) {
 const offerUndo = (id: string, name: string) => showUndo(`Deleted "${short(name)}".`, { type: "undelete", id }, 10_000);
 $("undo-btn").addEventListener("click", async () => {
   clearTimeout(undoT); const r = await send(undoMsg);
-  $("undo-msg").textContent = r.ok ? ((undoMsg as { type: string }).type === "undelete" ? "Put back." : "Undone.") : (r.error || "Could not undo."); setTimeout(() => { $("undo").hidden = true; }, 2500);
+  $("undo-msg").textContent = r.ok ? ((undoMsg as { type: string }).type === "undelete" ? "Put back." : "Undone.") : (r.error || "Could not undo."); clearTimeout(undoT); undoT = setTimeout(() => { $("undo").hidden = true; }, 2500); // kept in undoT, so a newer Undo bar is not hidden by this old timer
   await refresh(); if (editing) void openEditor(editing);
 });
 

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T19:27:39Z",
+ "at": "2026-12-25T19:58:59Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -542,7 +542,7 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.0,
-   "n": 76,
+   "n": 77,
    "rejected": 38
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T19:27:39Z",
+ "updated": "2026-12-25T19:58:59Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -951,7 +951,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.18,
+   "score": 3.19,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1347,7 +1347,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.07,
+   "score": 3.08,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1620,11 +1620,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 76,
-   "good": 35,
+   "tasks": 77,
+   "good": 36,
    "stars": 3.0,
-   "score": 3.13,
-   "rank_score": 0.3531,
+   "score": 3.16,
+   "rank_score": 0.3603,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1827,7 +1827,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.32,
+   "score": 3.33,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -2139,7 +2139,7 @@
   "security": 0.35,
   "design": 0.897,
   "content": 0.661,
-  "marketing": 0.599,
+  "marketing": 0.601,
   "sales": 0.629,
   "customer": 0.447,
   "finance": 0.5,

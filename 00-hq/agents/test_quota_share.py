@@ -28,6 +28,11 @@ class Share(unittest.TestCase):
             self.assertFalse(self.full(w, OR, "x:free", 49))
             self.assertTrue(self.full(w, OR, "x:free", 50))
 
+    def test_marketing_keeps_its_own_part_of_the_teams_share(self):
+        self.assertTrue(self.full("b2", OR, "x:free", 22))   # other teams stop at 45% of 50
+        self.assertFalse(self.full("marketing", OR, "x:free", 22))
+        self.assertTrue(self.full("marketing", OR, "x:free", 30))
+
     def test_cloudflare_pool_keeps_a_reserve(self):
         self.assertTrue(self.full("b1", CF, "@cf/openai/gpt-oss-120b", 16))
         self.assertFalse(self.full("autoship", CF, "@cf/openai/gpt-oss-120b", 16))

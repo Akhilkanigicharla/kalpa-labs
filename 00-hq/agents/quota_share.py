@@ -10,6 +10,10 @@ import re
 
 PRIORITY = {"autoship", "ceo", "brain"}  # the free builder (00-hq/autoship), the daily CEO job, the company brain
 TEAM_SHARE = 0.6
+# Marketing's own share (25 Dec 2026, Akhil: marketing must keep working on customers and promotion without Claude): the other
+# drafting teams stop at OTHER_SHARE of a day, so the last part of the teams' share is left for the marketing team alone.
+MARKETING = {"marketing"}
+OTHER_SHARE = 0.45
 # Cloudflare: 10,000 free neurons a day for the whole account; one 7K-in / 2K-out gpt-oss-120b answer is about 360 neurons at
 # its listed price, so about 28 answers a day. Gemini Flash and Flash-Lite: about 20 a day reported (Google publishes none).
 TEAM_CAP = {"CLOUDFLARE_API_TOKEN": 16}
@@ -19,7 +23,9 @@ DAILY_RX = re.compile(r"per[- ]?day|daily", re.I)
 
 def allowed(cap, world):
     """The part of a daily cap this world may use."""
-    return cap if world is None or world in PRIORITY else int(cap * TEAM_SHARE)
+    if world is None or world in PRIORITY:
+        return cap
+    return int(cap * (TEAM_SHARE if world in MARKETING else OTHER_SHARE))
 
 
 def team_full(key, model, model_calls, provider_calls, world):

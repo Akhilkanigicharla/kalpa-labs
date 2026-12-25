@@ -6,11 +6,11 @@
  ],
  "built": "A sales desk on free models, switched off until SALES_DESK=on. Every day at 10:00 IST it takes the newest Kalpa Leads list and keeps only organisations we may lawfully write to. A model writes one personal email each from facts on their own website, code checks it, and Akhil gets a card in his private Telegram chat with the full text and address. The card's Open in Gmail button fills the email in his own Gmail and he presses Send; nothing emails by itself. After 4 working days with no reply, one follow-up card comes, then the deal closes. The builder claims: never EU or UK cold; never webmail or a person's address cold; US only with a business postal address; at most 5 a day, one per domain; anyone who said stop is never written to again; the pipeline is kept private, never in git; taps.json stores hashed ids only, no address. The repository is PUBLIC on GitHub. After round 1 the pipeline and the leads list are stored only encrypted (box.sh, secret SALES_KEY) and the desk stops when they are missing or older than the last count.",
  "tested": [
-  "test_desk.py: 92 offline checks pass; the new ones on behaviour failed on the old code",
+  "test_desk.py: 97 offline checks pass; the new ones on behaviour failed on the old code",
   "test_kalpa_leads.py: 34 pass",
   "test_autopilot.py passes"
  ],
- "commit": "cf623ed4b5bb9183d675d98474ccf6184197d9ce",
+ "commit": "9b36d4771ab5ca75079c9b6aef0274e6db71fec2",
  "files": [
   "00-hq/sales/desk/rules.py",
   "00-hq/sales/desk/desk.py",

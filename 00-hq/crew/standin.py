@@ -26,7 +26,7 @@ PATIENCE = 900  # seconds: with one answer in hand after 15 minutes, nobody wait
 # No daily or weekly limit, so it reads every pack. 24 Dec 2026, the old sales desk, two runs of 33 and 37 minutes: 7 real problems, 2 of them
 # new. On the same machine gpt-oss-20b, Gemma 4 26B and Gemma 4 E4B gave no answer.
 LOCAL = ("KL_LOCAL_URL", "{KL_LOCAL_URL}/v1/chat/completions", "Qwen4-35B-A3B 2-bit (on this machine)", 60000)
-ROOM = {runner.OR_URL: {"max_tokens": 24000, "reasoning": {"effort": "high"}}, runner.GM_URL: {"max_tokens": 32000},
+ROOM = {runner.OR_URL: {"max_tokens": 60000, "reasoning": {"effort": "medium"}}, runner.GM_URL: {"max_tokens": 32000},
         runner.GQ_URL: {"max_tokens": 3000, "reasoning_effort": "low"},  # Groq counts the room asked for against 8,000 tokens a minute
         runner.CF_URL: {"max_tokens": 12000}, LOCAL[1]: {"max_tokens": 14000, "temperature": 1.0, "top_p": 0.95, "top_k": 20, "min_p": 0.01}}
 
@@ -38,7 +38,7 @@ def send(entry, messages, env):
     token = "local" if key == "KL_LOCAL_URL" else env[key]
     body = json.dumps({"model": model, "messages": messages, "temperature": 0.2, **ROOM[url]}).encode()
     req = urllib.request.Request(where, data=body, headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json", "User-Agent": "kalpa-review"})
-    with urllib.request.urlopen(req, timeout=5400 if key == "KL_LOCAL_URL" else 420) as r:
+    with urllib.request.urlopen(req, timeout={"KL_LOCAL_URL": 5400, "OPENROUTER_API_KEY": 1200}.get(key, 420)) as r:
         choice = (json.load(r).get("choices") or [{}])[0]
     if choice.get("finish_reason") == "length":
         raise ValueError("ran out of room")
@@ -49,7 +49,8 @@ def call(entry, messages, env, ask_once=send, wait=time.sleep):
     """Free models are often busy: wait and try again, up to 5 times. A used-up day is not worth waiting for. -> text or None"""
     if not env.get(entry[0]):
         return None
-    for n in range(5):
+    failed = 0
+    for _ in range(5):
         try:
             return ask_once(entry, messages, env)
         except urllib.error.HTTPError as e:
@@ -61,7 +62,8 @@ def call(entry, messages, env, ask_once=send, wait=time.sleep):
             wait(min(120, float((e.headers or {}).get("retry-after") or 45)))
         except (OSError, ValueError) as e:  # a timeout already cost 7 minutes: one more try, then the next model
             print(f"  {entry[2]}: {'ran out of room' if 'out of room' in str(e) else type(e).__name__}", file=sys.stderr)
-            if n:
+            failed += 1
+            if failed > 1:
                 return None
             wait(20)
     return None

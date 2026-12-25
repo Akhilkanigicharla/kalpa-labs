@@ -1,0 +1,1155 @@
+{
+ "note": "Every row of the engineering and security lists Akhil shared (reels, 12 Nov to 23 Dec 2026). same_as = the same point in another list. rules.json says which check covers each row; test_code155.py fails if one is left out.",
+ "rows": [
+  {
+   "id": "ENG-1",
+   "title": "Load Balancing"
+  },
+  {
+   "id": "ENG-2",
+   "title": "Rate Limiting"
+  },
+  {
+   "id": "ENG-3",
+   "title": "Environment Variables"
+  },
+  {
+   "id": "ENG-4",
+   "title": "Secrets Management"
+  },
+  {
+   "id": "ENG-5",
+   "title": "Authentication"
+  },
+  {
+   "id": "ENG-6",
+   "title": "Authorization"
+  },
+  {
+   "id": "ENG-7",
+   "title": "Input Validation"
+  },
+  {
+   "id": "ENG-8",
+   "title": "HTTP Status Codes"
+  },
+  {
+   "id": "ENG-9",
+   "title": "Error Handling"
+  },
+  {
+   "id": "ENG-10",
+   "title": "Automated Testing"
+  },
+  {
+   "id": "ENG-11",
+   "title": "Database Indexing"
+  },
+  {
+   "id": "ENG-12",
+   "title": "Database Migrations"
+  },
+  {
+   "id": "ENG-13",
+   "title": "Backups"
+  },
+  {
+   "id": "ENG-14",
+   "title": "Caching"
+  },
+  {
+   "id": "ENG-15",
+   "title": "CDNs"
+  },
+  {
+   "id": "ENG-16",
+   "title": "Logging"
+  },
+  {
+   "id": "ENG-17",
+   "title": "Monitoring"
+  },
+  {
+   "id": "ENG-18",
+   "title": "Timeouts"
+  },
+  {
+   "id": "ENG-19",
+   "title": "Exponential Backoff"
+  },
+  {
+   "id": "ENG-20",
+   "title": "Idempotency"
+  },
+  {
+   "id": "ENG-21",
+   "title": "Circuit Breakers"
+  },
+  {
+   "id": "ENG-22",
+   "title": "Reverse Proxies"
+  },
+  {
+   "id": "ENG-23",
+   "title": "API Gateways"
+  },
+  {
+   "id": "ENG-24",
+   "title": "Docker"
+  },
+  {
+   "id": "ENG-25",
+   "title": "CI/CD"
+  },
+  {
+   "id": "ENG-26",
+   "title": "Message Queues"
+  },
+  {
+   "id": "ENG-27",
+   "title": "HTTPS / TLS"
+  },
+  {
+   "id": "ENG-28",
+   "title": "Session Management"
+  },
+  {
+   "id": "ENG-29",
+   "title": "Two-Factor Authentication"
+  },
+  {
+   "id": "ENG-30",
+   "title": "SQL Injection"
+  },
+  {
+   "id": "ENG-31",
+   "title": "XSS (Cross-Site Scripting)"
+  },
+  {
+   "id": "ENG-32",
+   "title": "CSRF"
+  },
+  {
+   "id": "ENG-33",
+   "title": "Dependency Vulnerabilities"
+  },
+  {
+   "id": "ENG-34",
+   "title": "Principle of Least Privilege"
+  },
+  {
+   "id": "ENG-35",
+   "title": "Race Conditions"
+  },
+  {
+   "id": "ENG-36",
+   "title": "Connection Pooling"
+  },
+  {
+   "id": "ENG-37",
+   "title": "Database Normalization"
+  },
+  {
+   "id": "ENG-38",
+   "title": "Soft Deletes"
+  },
+  {
+   "id": "ENG-39",
+   "title": "Data Validation on the Server"
+  },
+  {
+   "id": "ENG-40",
+   "title": "File Upload Security"
+  },
+  {
+   "id": "ENG-41",
+   "title": "Webhooks"
+  },
+  {
+   "id": "ENG-42",
+   "title": "Background Jobs"
+  },
+  {
+   "id": "ENG-43",
+   "title": "Cron Jobs"
+  },
+  {
+   "id": "ENG-44",
+   "title": "Cache Invalidation"
+  },
+  {
+   "id": "ENG-45",
+   "title": "Read Replicas"
+  },
+  {
+   "id": "ENG-46",
+   "title": "Horizontal vs Vertical Scaling"
+  },
+  {
+   "id": "ENG-47",
+   "title": "Stateless Services"
+  },
+  {
+   "id": "ENG-48",
+   "title": "Health Checks"
+  },
+  {
+   "id": "ENG-49",
+   "title": "Graceful Shutdown"
+  },
+  {
+   "id": "ENG-50",
+   "title": "Alerting"
+  },
+  {
+   "id": "ENG-51",
+   "title": "Distributed Tracing"
+  },
+  {
+   "id": "ENG-52",
+   "title": "Structured Logging"
+  },
+  {
+   "id": "ENG-53",
+   "title": "Error Tracking"
+  },
+  {
+   "id": "ENG-54",
+   "title": "Uptime Monitoring"
+  },
+  {
+   "id": "ENG-55",
+   "title": "Feature Flags"
+  },
+  {
+   "id": "ENG-56",
+   "title": "Staging Environments"
+  },
+  {
+   "id": "ENG-57",
+   "title": "Infrastructure as Code"
+  },
+  {
+   "id": "ENG-58",
+   "title": "Code Review"
+  },
+  {
+   "id": "ENG-59",
+   "title": "Branching Strategies"
+  },
+  {
+   "id": "ENG-60",
+   "title": "Semantic Versioning"
+  },
+  {
+   "id": "ENG-61",
+   "title": "API Versioning"
+  },
+  {
+   "id": "ENG-62",
+   "title": "API Documentation"
+  },
+  {
+   "id": "ENG-63",
+   "title": "Unit vs Integration vs End-to-End Tests"
+  },
+  {
+   "id": "ENG-64",
+   "title": "Load Testing"
+  },
+  {
+   "id": "ENG-65",
+   "title": "Debugging"
+  },
+  {
+   "id": "ENG-66",
+   "title": "Profiling"
+  },
+  {
+   "id": "ENG-67",
+   "title": "Time Zones"
+  },
+  {
+   "id": "ENG-68",
+   "title": "Character Encoding"
+  },
+  {
+   "id": "ENG-69",
+   "title": "Concurrency"
+  },
+  {
+   "id": "ENG-70",
+   "title": "Async / Await"
+  },
+  {
+   "id": "ENG-71",
+   "title": "Memory Leaks"
+  },
+  {
+   "id": "ENG-72",
+   "title": "Cost Monitoring"
+  },
+  {
+   "id": "ENG-73",
+   "title": "Disaster Recovery"
+  },
+  {
+   "id": "ENG-74",
+   "title": "Data Privacy (GDPR)"
+  },
+  {
+   "id": "ENG-75",
+   "title": "Accessibility"
+  },
+  {
+   "id": "ENG-76",
+   "title": "Mobile Responsiveness"
+  },
+  {
+   "id": "ENG-77",
+   "title": "Performance Budgets"
+  },
+  {
+   "id": "ENG-78",
+   "title": "Technical Debt"
+  },
+  {
+   "id": "ENG-79",
+   "title": "Reading Documentation"
+  },
+  {
+   "id": "ENG-80",
+   "title": "Reading Error Messages"
+  },
+  {
+   "id": "ENG-81",
+   "title": "Content Security Policy"
+  },
+  {
+   "id": "ENG-82",
+   "title": "Security Headers"
+  },
+  {
+   "id": "ENG-83",
+   "title": "Clickjacking"
+  },
+  {
+   "id": "ENG-84",
+   "title": "SSRF"
+  },
+  {
+   "id": "ENG-85",
+   "title": "Open Redirects"
+  },
+  {
+   "id": "ENG-86",
+   "title": "Path Traversal"
+  },
+  {
+   "id": "ENG-87",
+   "title": "Command Injection"
+  },
+  {
+   "id": "ENG-88",
+   "title": "Mass Assignment"
+  },
+  {
+   "id": "ENG-89",
+   "title": "IDOR"
+  },
+  {
+   "id": "ENG-90",
+   "title": "Brute Force Protection"
+  },
+  {
+   "id": "ENG-91",
+   "title": "Account Lockout"
+  },
+  {
+   "id": "ENG-92",
+   "title": "Password Reset Flows"
+  },
+  {
+   "id": "ENG-93",
+   "title": "Magic Links"
+  },
+  {
+   "id": "ENG-94",
+   "title": "Passkeys"
+  },
+  {
+   "id": "ENG-95",
+   "title": "Single Sign-On (SSO)"
+  },
+  {
+   "id": "ENG-96",
+   "title": "Role-Based Access Control"
+  },
+  {
+   "id": "ENG-97",
+   "title": "Row-Level Security"
+  },
+  {
+   "id": "ENG-98",
+   "title": "API Keys"
+  },
+  {
+   "id": "ENG-99",
+   "title": "Token Expiration and Refresh"
+  },
+  {
+   "id": "ENG-100",
+   "title": "Cookie Flags (HttpOnly, Secure, SameSite)"
+  },
+  {
+   "id": "ENG-101",
+   "title": "Secret Rotation"
+  },
+  {
+   "id": "ENG-102",
+   "title": "Audit Logs"
+  },
+  {
+   "id": "ENG-103",
+   "title": "Encryption at Rest"
+  },
+  {
+   "id": "ENG-104",
+   "title": "Encryption in Transit",
+   "same_as": "ENG-27"
+  },
+  {
+   "id": "ENG-105",
+   "title": "Hashing vs Encryption"
+  },
+  {
+   "id": "ENG-106",
+   "title": "Salting"
+  },
+  {
+   "id": "ENG-107",
+   "title": "Penetration Testing"
+  },
+  {
+   "id": "ENG-108",
+   "title": "Multiple Servers / Redundancy"
+  },
+  {
+   "id": "ENG-109",
+   "title": "Auto Scaling"
+  },
+  {
+   "id": "ENG-110",
+   "title": "Sharding"
+  },
+  {
+   "id": "ENG-111",
+   "title": "Pagination + Limits"
+  },
+  {
+   "id": "ENG-112",
+   "title": "Failover"
+  },
+  {
+   "id": "ENG-113",
+   "title": "Graceful Degradation"
+  },
+  {
+   "id": "ENG-114",
+   "title": "Email Normalisation"
+  },
+  {
+   "id": "ENG-115",
+   "title": "Real Names"
+  },
+  {
+   "id": "ENG-116",
+   "title": "Phone Photo Uploads"
+  },
+  {
+   "id": "ENG-117",
+   "title": "Payment After Lost Signal"
+  },
+  {
+   "id": "ENG-118",
+   "title": "Delete Account and Data"
+  },
+  {
+   "id": "ENG-119",
+   "title": "Relay and Alias Emails"
+  },
+  {
+   "id": "ENG-120",
+   "title": "CORS Lockdown"
+  },
+  {
+   "id": "ENG-121",
+   "title": "Debug Mode Off in Production"
+  },
+  {
+   "id": "ENG-122",
+   "title": "Bot Check on Public Forms"
+  },
+  {
+   "id": "ENG-123",
+   "title": "Private Storage Buckets"
+  },
+  {
+   "id": "ENG-124",
+   "title": "HTTP/2 Rapid Reset (CVE-2023-44487)"
+  },
+  {
+   "id": "ENG-125",
+   "title": "Long usernames vs bcrypt's 72 bytes (Okta, Nov 2024, \"52-character username\")"
+  },
+  {
+   "id": "ENG-126",
+   "title": "SAML signature bypass (ruby-saml CVE-2024-45409, CVE-2025-25291/25292)"
+  },
+  {
+   "id": "ENG-127",
+   "title": "nOAuth email spoof (Descope, Jun 2023)"
+  },
+  {
+   "id": "ENG-128",
+   "title": "GraphQL aliases and batching"
+  },
+  {
+   "id": "ENG-129",
+   "title": "2FA / one-time code replay (RFC 6238 §5.2)"
+  },
+  {
+   "id": "ENG-130",
+   "title": "ReDoS (catastrophic backtracking)"
+  },
+  {
+   "id": "ENG-131",
+   "title": "JWT algorithm confusion (alg none, RS256→HS256)"
+  },
+  {
+   "id": "ENG-132",
+   "title": "HTTP request smuggling"
+  },
+  {
+   "id": "ENG-133",
+   "title": "Web cache poisoning"
+  },
+  {
+   "id": "ENG-134",
+   "title": "Spoofed IP header"
+  },
+  {
+   "id": "ENG-135",
+   "title": "Views bypass RLS (Supabase linter 0010)"
+  },
+  {
+   "id": "ENG-136",
+   "title": "Math.random tokens"
+  },
+  {
+   "id": "ENG-137",
+   "title": "Timing attack on secret comparison"
+  },
+  {
+   "id": "ENG-138",
+   "title": "Padding oracle"
+  },
+  {
+   "id": "ENG-139",
+   "title": "Prototype pollution"
+  },
+  {
+   "id": "ENG-140",
+   "title": "Server-side template injection"
+  },
+  {
+   "id": "ENG-141",
+   "title": "XXE file read"
+  },
+  {
+   "id": "ENG-142",
+   "title": "WebSocket hijacking (CWE-1385)"
+  },
+  {
+   "id": "ENG-143",
+   "title": "Unicode username takeover (Spotify, 2013)"
+  },
+  {
+   "id": "ENG-144",
+   "title": "Nothing Internal in a Deploy"
+  },
+  {
+   "id": "ENG-145",
+   "title": "Clone Test"
+  },
+  {
+   "id": "ENG-146",
+   "title": "Owner Admin Page"
+  },
+  {
+   "id": "ENG-147",
+   "title": "Feature Off Switch Without a Deploy"
+  },
+  {
+   "id": "SYS-108",
+   "title": "CAP theorem"
+  },
+  {
+   "id": "SYS-109",
+   "title": "SQL vs NoSQL"
+  },
+  {
+   "id": "SYS-110",
+   "title": "DB sharding",
+   "same_as": "ENG-110"
+  },
+  {
+   "id": "SYS-111",
+   "title": "DB replication",
+   "same_as": "ENG-45"
+  },
+  {
+   "id": "SYS-112",
+   "title": "Consistent hashing"
+  },
+  {
+   "id": "SYS-113",
+   "title": "Bloom filters"
+  },
+  {
+   "id": "SYS-114",
+   "title": "Distributed locking"
+  },
+  {
+   "id": "LOG-1",
+   "title": "OTP with no rate limit",
+   "same_as": "ENG-90"
+  },
+  {
+   "id": "LOG-2",
+   "title": "OTP shown in API response"
+  },
+  {
+   "id": "LOG-3",
+   "title": "OTP never expires",
+   "same_as": "ENG-93"
+  },
+  {
+   "id": "LOG-4",
+   "title": "\"Email not found\" reveals users"
+  },
+  {
+   "id": "LOG-5",
+   "title": "No lockout on wrong passwords",
+   "same_as": "ENG-91"
+  },
+  {
+   "id": "LOG-6",
+   "title": "Login check only in frontend",
+   "same_as": "ENG-6"
+  },
+  {
+   "id": "LOG-7",
+   "title": "JWT secret = \"secret\""
+  },
+  {
+   "id": "LOG-8",
+   "title": "JWT decoded, never verified"
+  },
+  {
+   "id": "LOG-9",
+   "title": "Token in localStorage"
+  },
+  {
+   "id": "LOG-10",
+   "title": "Refresh token never rotated",
+   "same_as": "ENG-99"
+  },
+  {
+   "id": "LOG-11",
+   "title": "Logout doesn't kill session",
+   "same_as": "ENG-28"
+  },
+  {
+   "id": "LOG-12",
+   "title": "isAdmin sent from frontend"
+  },
+  {
+   "id": "LOG-13",
+   "title": "Reset link works twice",
+   "same_as": "ENG-92"
+  },
+  {
+   "id": "LOG-14",
+   "title": "Reset token guessable",
+   "same_as": "ENG-136"
+  },
+  {
+   "id": "LOG-15",
+   "title": "Email change without password"
+  },
+  {
+   "id": "LOG-16",
+   "title": "Old sessions alive after reset"
+  },
+  {
+   "id": "LOG-17",
+   "title": "OAuth \"state\" not checked"
+  },
+  {
+   "id": "LOG-18",
+   "title": "Admin page hidden only in UI",
+   "same_as": "ENG-96"
+  },
+  {
+   "id": "LOG-19",
+   "title": "Default admin / admin123 left"
+  },
+  {
+   "id": "LOG-20",
+   "title": "No 2FA on admin",
+   "same_as": "ENG-29"
+  },
+  {
+   "id": "HACK-1",
+   "title": "Type /admin",
+   "same_as": "ENG-6"
+  },
+  {
+   "id": "HACK-2",
+   "title": "Change the ID in the URL",
+   "same_as": "ENG-89"
+  },
+  {
+   "id": "HACK-3",
+   "title": "API key in the browser",
+   "same_as": "ENG-98"
+  },
+  {
+   "id": "HACK-4",
+   "title": "Edit the price",
+   "same_as": "ENG-39"
+  },
+  {
+   "id": "HACK-5",
+   "title": "Order -1 items"
+  },
+  {
+   "id": "HACK-6",
+   "title": "Fake a payment",
+   "same_as": "ENG-41"
+  },
+  {
+   "id": "HACK-7",
+   "title": "Redeem it 100 times",
+   "same_as": "ENG-20"
+  },
+  {
+   "id": "HACK-8",
+   "title": "Admin at signup",
+   "same_as": "ENG-88"
+  },
+  {
+   "id": "HACK-9",
+   "title": "Guess the login code",
+   "same_as": "ENG-90"
+  },
+  {
+   "id": "HACK-10",
+   "title": "Prompt-inject your AI"
+  },
+  {
+   "id": "HACK-11",
+   "title": "Script in your username",
+   "same_as": "ENG-31"
+  },
+  {
+   "id": "HACK-12",
+   "title": "Upload a non-photo",
+   "same_as": "ENG-40"
+  },
+  {
+   "id": "HACK-13",
+   "title": ".env in Git",
+   "same_as": "ENG-4"
+  },
+  {
+   "id": "HACK-14",
+   "title": "Query your database",
+   "same_as": "ENG-97"
+  },
+  {
+   "id": "SHIP-1",
+   "title": "Hide my API keys",
+   "same_as": "ENG-98"
+  },
+  {
+   "id": "SHIP-2",
+   "title": "Protect my admin routes",
+   "same_as": "ENG-6"
+  },
+  {
+   "id": "SHIP-3",
+   "title": "Add proper authentication",
+   "same_as": "ENG-5"
+  },
+  {
+   "id": "SHIP-4",
+   "title": "Users see only their own data",
+   "same_as": "ENG-89"
+  },
+  {
+   "id": "SHIP-5",
+   "title": "Lock down my database",
+   "same_as": "ENG-97"
+  },
+  {
+   "id": "SHIP-6",
+   "title": "Add rate limiting",
+   "same_as": "ENG-2"
+  },
+  {
+   "id": "SHIP-7",
+   "title": "Validate every input",
+   "same_as": "ENG-7"
+  },
+  {
+   "id": "SHIP-8",
+   "title": "Check git for leaked secrets",
+   "same_as": "ENG-4"
+  },
+  {
+   "id": "SHIP-9",
+   "title": "Update risky dependencies",
+   "same_as": "ENG-33"
+  },
+  {
+   "id": "SHIP-10",
+   "title": "Run a full security audit",
+   "same_as": "ENG-107"
+  },
+  {
+   "id": "ACL-1",
+   "title": "Business logic runs on the server",
+   "same_as": "ENG-39"
+  },
+  {
+   "id": "ACL-2",
+   "title": "Paid features unlocked by a server-signed key",
+   "same_as": "ENG-117"
+  },
+  {
+   "id": "ACL-3",
+   "title": "AI prompts live in server functions",
+   "same_as": "ENG-98"
+  },
+  {
+   "id": "ACL-4",
+   "title": "API keys only in secrets",
+   "same_as": "ENG-4"
+  },
+  {
+   "id": "ACL-5",
+   "title": "No public source maps",
+   "same_as": "ENG-144"
+  },
+  {
+   "id": "ACL-6",
+   "title": "No debug logs or secret comments in shipped files",
+   "same_as": "ENG-121"
+  },
+  {
+   "id": "ACL-7",
+   "title": "Admin and unreleased features not in shipped code",
+   "same_as": "ENG-6"
+  },
+  {
+   "id": "ACL-8",
+   "title": "Every private API route needs sign-in",
+   "same_as": "ENG-5"
+  },
+  {
+   "id": "ACL-9",
+   "title": "Rate limits on every API",
+   "same_as": "ENG-2"
+  },
+  {
+   "id": "ACL-10",
+   "title": "Every list read is capped",
+   "same_as": "ENG-111"
+  },
+  {
+   "id": "ACL-11",
+   "title": "Nothing internal in a deploy",
+   "same_as": "ENG-144"
+  },
+  {
+   "id": "ACL-12",
+   "title": "Terms forbid copying and scraping"
+  },
+  {
+   "id": "ACL-13",
+   "title": "Copyright line in the footer"
+  },
+  {
+   "id": "ACL-14",
+   "title": "Dated commits as proof of creation",
+   "same_as": "DOC-12"
+  },
+  {
+   "id": "ACL-15",
+   "title": "Trademark (owner's call)"
+  },
+  {
+   "id": "ACL-16",
+   "title": "Clone test",
+   "same_as": "ENG-145"
+  },
+  {
+   "id": "ADM-1",
+   "title": "A list of every customer",
+   "same_as": "ENG-146"
+  },
+  {
+   "id": "ADM-2",
+   "title": "The day they joined",
+   "same_as": "ENG-146"
+  },
+  {
+   "id": "ADM-3",
+   "title": "The last time they signed in",
+   "same_as": "ENG-146"
+  },
+  {
+   "id": "ADM-4",
+   "title": "Their plan",
+   "same_as": "ENG-146"
+  },
+  {
+   "id": "ADM-5",
+   "title": "A search bar that finds anyone",
+   "same_as": "ENG-146"
+  },
+  {
+   "id": "ADM-6",
+   "title": "A read-only see-what-they-see view",
+   "same_as": "ENG-146"
+  },
+  {
+   "id": "ADM-7",
+   "title": "Sign-in help",
+   "same_as": "ENG-146"
+  },
+  {
+   "id": "ADM-8",
+   "title": "Refund",
+   "same_as": "ENG-146"
+  },
+  {
+   "id": "ADM-9",
+   "title": "Block or pause",
+   "same_as": "ENG-146"
+  },
+  {
+   "id": "ADM-10",
+   "title": "Every error and which customer hit it",
+   "same_as": "ENG-146"
+  },
+  {
+   "id": "ADM-11",
+   "title": "A feature off switch",
+   "same_as": "ENG-147"
+  },
+  {
+   "id": "ADM-12",
+   "title": "A log of every admin action",
+   "same_as": "ENG-102"
+  },
+  {
+   "id": "L20-1",
+   "title": "Privacy policy"
+  },
+  {
+   "id": "L20-2",
+   "title": "Terms of service"
+  },
+  {
+   "id": "L20-3",
+   "title": "Refund policy"
+  },
+  {
+   "id": "L20-4",
+   "title": "Cookie policy"
+  },
+  {
+   "id": "L20-5",
+   "title": "Cookie consent banner"
+  },
+  {
+   "id": "L20-6",
+   "title": "Check form consents"
+  },
+  {
+   "id": "L20-7",
+   "title": "Collect only needed data",
+   "same_as": "ENG-74"
+  },
+  {
+   "id": "L20-8",
+   "title": "Audit third-party scripts"
+  },
+  {
+   "id": "L20-9",
+   "title": "Remove dark patterns"
+  },
+  {
+   "id": "L20-10",
+   "title": "No hidden fees"
+  },
+  {
+   "id": "L20-11",
+   "title": "No fake reviews"
+  },
+  {
+   "id": "L20-12",
+   "title": "No unsupported claims"
+  },
+  {
+   "id": "L20-13",
+   "title": "Alt text",
+   "same_as": "ENG-75"
+  },
+  {
+   "id": "L20-14",
+   "title": "Colour contrast",
+   "same_as": "ENG-75"
+  },
+  {
+   "id": "L20-15",
+   "title": "Keyboard navigation",
+   "same_as": "ENG-75"
+  },
+  {
+   "id": "L20-16",
+   "title": "Business details"
+  },
+  {
+   "id": "L20-17",
+   "title": "Age consent for kids"
+  },
+  {
+   "id": "L20-18",
+   "title": "Unsubscribe link"
+  },
+  {
+   "id": "L20-19",
+   "title": "License stock images and fonts"
+  },
+  {
+   "id": "L20-20",
+   "title": "Data deletion option",
+   "same_as": "ENG-118"
+  },
+  {
+   "id": "DOC-1",
+   "title": "CONSTRAINTS.md"
+  },
+  {
+   "id": "DOC-2",
+   "title": "ARCHITECTURE.md"
+  },
+  {
+   "id": "DOC-3",
+   "title": "DECISIONS.md"
+  },
+  {
+   "id": "DOC-4",
+   "title": "FLOW.md"
+  },
+  {
+   "id": "DOC-5",
+   "title": "CLAUDE.md / AGENTS.md"
+  },
+  {
+   "id": "DOC-6",
+   "title": "HANDOVER.md"
+  },
+  {
+   "id": "DOC-7",
+   "title": "CHECKLIST.md"
+  },
+  {
+   "id": "DOC-8",
+   "title": "BUGS.md"
+  },
+  {
+   "id": "DOC-9",
+   "title": "ROADMAP.md"
+  },
+  {
+   "id": "DOC-10",
+   "title": "ROLLBACK.md"
+  },
+  {
+   "id": "DOC-11",
+   "title": "DEPENDENCIES.md"
+  },
+  {
+   "id": "DOC-12",
+   "title": "DIFFS.md"
+  },
+  {
+   "id": "DOC-13",
+   "title": "ENV.template.md"
+  },
+  {
+   "id": "DOC-14",
+   "title": "MODELS.md"
+  },
+  {
+   "id": "DOC-15",
+   "title": "MENTAL-MODEL.md"
+  },
+  {
+   "id": "TIDY-1",
+   "title": "Rules saved in CLAUDE.md",
+   "same_as": "DOC-5"
+  },
+  {
+   "id": "TIDY-2",
+   "title": "Readable by a beginner"
+  },
+  {
+   "id": "TIDY-3",
+   "title": "Pages, components and data folders"
+  },
+  {
+   "id": "TIDY-4",
+   "title": "One job per file"
+  },
+  {
+   "id": "TIDY-5",
+   "title": "Every file under 300 lines"
+  },
+  {
+   "id": "TIDY-6",
+   "title": "Check before writing something new"
+  },
+  {
+   "id": "KAR-1",
+   "title": "Think before coding"
+  },
+  {
+   "id": "KAR-2",
+   "title": "Simplicity first"
+  },
+  {
+   "id": "KAR-3",
+   "title": "Surgical changes"
+  },
+  {
+   "id": "KAR-4",
+   "title": "Goal-driven execution"
+  }
+ ]
+}

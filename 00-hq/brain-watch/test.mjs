@@ -167,4 +167,12 @@ await t("usage: a GitHub run of our repo signs with its OIDC token; a pull reque
   const beat = (await handleFetch(new Request("https://w.example/state", { headers: { authorization: "Bearer " + (await sign({})) } }), e, now, jwks)).status;
   assert.equal(beat, 404);  // the token opens only the AI count, never the brain's state
   assert.equal(await githubRun(new Request("https://w.example/usage"), e, now, jwks), null); });
+await t("private: the company book opens only with the server's key, never with a GitHub run's token or none", async () => {
+  const e = env(); e.DB.raw.prepare("INSERT INTO private_doc (name, ts, body) VALUES ('company-book', 1, '{\"version\":\"1.1\"}')").run();
+  const get = (h) => handleFetch(new Request("https://w.example/private/company-book", { headers: h }), e, Date.now(), async () => ({ keys: [] }));
+  const r = await get({ authorization: "Bearer " + KEY });
+  assert.equal(r.status, 200); assert.equal((await r.json()).version, "1.1");
+  assert.equal((await get({})).status, 404);
+  assert.equal((await get({ authorization: "Bearer eyJhbGciOiJSUzI1NiJ9.e30.x" })).status, 404);
+  assert.equal((await handleFetch(new Request("https://w.example/private/other", { headers: { authorization: "Bearer " + KEY } }), e, Date.now())).status, 404); });
 console.log(`brain-watch: ${ok} checks passed`);

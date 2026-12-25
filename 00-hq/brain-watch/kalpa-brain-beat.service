@@ -9,6 +9,7 @@ Environment=BRAIN_STATE_DIR=/var/lib/kalpa-brain
 ExecStart=/usr/bin/python3 /opt/kalpa-brain-watch/beat.py beat
 NoNewPrivileges=true
 ProtectSystem=strict
+ReadWritePaths=/var/lib/kalpa-brain
 ProtectHome=true
 PrivateTmp=true
 TimeoutStartSec=60

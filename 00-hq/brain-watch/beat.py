@@ -3,6 +3,9 @@
 
 beat     send one heartbeat to the brain-watch Worker: box name, whether kalpa-brain.service is active, free memory, load,
          and a copy of the brain's state.json (max 256 KB) so a new box can pick up where this one stopped.
+         Once an hour it also saves the private company book (Worker /private/company-book, read with the same key) as
+         company-book.json in the brain's state folder, owner-only, so the brain can plan by it (25 Dec 2026, Akhil's
+         50,000 rupee goal). The book never goes through GitHub.
 restore  fetch the newest state copy and write state.json, only when this box has none (never overwrites).
 Env (from /etc/kalpa/brain-watch.env, root only): BRAIN_WATCH_URL, BEAT_KEY; optional BRAIN_STATE_DIR.
 Standard library only. Never prints the key. It does not read or change anything else on the box.
@@ -62,6 +65,34 @@ def build_beat(env, now=None, run=subprocess.run):
     return headers, body
 
 
+def save_book(url, key, env, send, now=None):
+    """The company book from the Worker into the brain's state folder: whole and valid only, readable by its owner only."""
+    now = now or time.time()
+    d = env.get("BRAIN_STATE_DIR", "/var/lib/kalpa-brain")
+    p = os.path.join(d, "company-book.json")
+    if os.path.exists(p) and now - os.path.getmtime(p) < 3600:
+        return "book: fresh"
+    st, data = send(url + "/private/company-book", {"Authorization": "Bearer " + key, "User-Agent": "kalpa-brain-beat"}, None, "GET")
+    if st != 200:
+        return f"book: HTTP {st}, nothing written"
+    try:
+        book = json.loads(data)
+        assert book["version"] and book["money_goal"]["amount_inr"] and book["teams"]
+    except (ValueError, KeyError, TypeError, AssertionError):
+        return "book: not a whole company book, nothing written"
+    tmp = p + ".new"
+    fd = os.open(tmp, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "wb") as f:
+        f.write(data)
+    try:
+        own = os.stat(d)
+        os.chown(tmp, own.st_uid, own.st_gid)  # the brain's own user, as the folder
+    except OSError:
+        pass
+    os.replace(tmp, p)
+    return f"book: version {book['version']} saved"
+
+
 def send(url, headers, body, method="POST"):
     req = urllib.request.Request(url, data=body if method == "POST" else None, method=method, headers=headers)
     try:
@@ -83,6 +114,7 @@ def main(argv, env=os.environ, send=send):
         headers, body = build_beat(env)
         st, _ = send(url + "/beat", headers, body)
         print(f"beat: HTTP {st}, state {len(body)} bytes, service {headers['X-Brain-Service']}")
+        print(save_book(url, key, env, send))
         return 0 if st == 204 else 1
     if cmd == "restore":
         p = state_path(env)

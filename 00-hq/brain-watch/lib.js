@@ -182,6 +182,12 @@ export async function handleFetch(req, env, now = Date.now(), fetchJwks) {
     await db.batch(stmts);
     return new Response(null, { status: 204 });
   }
+  const doc = url.pathname.match(/^\/private\/([a-z0-9-]{1,40})$/);
+  if (doc && req.method === "GET") {  // BEAT_KEY only (a GitHub run's token opens /usage and nothing else)
+    const row = await db.prepare("SELECT ts, body FROM private_doc WHERE name = ?").bind(doc[1]).first();
+    return row ? new Response(row.body, { headers: { "content-type": "application/json", "x-doc-ts": String(row.ts) } })
+      : new Response("not found", { status: 404 });
+  }
   if (url.pathname === "/state" && req.method === "GET") {
     const host = url.searchParams.get("host");
     const row = host && HOST_RE.test(host)

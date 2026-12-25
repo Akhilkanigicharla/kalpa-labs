@@ -24,7 +24,7 @@ assert cfg["d1"]["id"] == "c1717b85-df7d-47e3-ae18-bf90967aa313" and cfg["crons"
 assert cfg["modules"] == ["lib.js", "worker.js"], cfg["modules"]          # test.mjs is not .js, so never uploaded
 md = deploy.metadata(cfg, ENV)
 types = {b["name"]: b["type"] for b in md["bindings"]}
-assert types == {"DB": "d1", "AI": "ai", "ENABLED": "plain_text", "QUIET_MIN": "plain_text", "SUBDOMAIN": "plain_text", "BEAT_KEY": "secret_text",
+assert types == {"DB": "d1", "AI": "ai", "ENABLED": "plain_text", "GITHUB_REPO": "plain_text", "QUIET_MIN": "plain_text", "SUBDOMAIN": "plain_text", "BEAT_KEY": "secret_text",
                  "TELEGRAM_BOT_TOKEN": "secret_text", "CEO_CHAT_ID": "secret_text"}, types
 
 call, calls = fake()
@@ -36,7 +36,7 @@ log = buf.getvalue()
 assert "SECRET" not in log and "b" * 40 not in log, "a secret was printed"
 assert open(outf.name).read().strip() == "url=https://kalpa-brain-watch.kalpalabs.workers.dev"
 paths = [c[1] for c in calls]
-assert sum("/d1/database/" in p for p in paths) == 5                      # 4 tables + 1 index
+assert sum("/d1/database/" in p for p in paths) == 6                      # 5 tables + 1 index
 assert paths[-1].endswith("/kalpa-brain-watch/subdomain")
 
 call, calls = fake(sub=None)                                                # no subdomain yet: made before the crons

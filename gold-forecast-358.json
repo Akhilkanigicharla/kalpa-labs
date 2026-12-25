@@ -1,0 +1,15 @@
+{
+ "id": "gold-forecast-358",
+ "title": "Hourly gold forecast: merge PR 358",
+ "next": [
+  "Akhil said merge it on 25 Dec, for this pull request only. The hygiene check is red because the branch tmp/trip-media holds downloaded web pages with page tokens; its owner takes that branch down",
+  "re-run the failed job once, and when it is green mark the pull request ready and squash-merge it",
+  "check that n8n-oracle-deploy.yml succeeded, then note two gold-forecast-feed.yml runs started by the server at 5 minutes past the hour (none between Friday 21:05 and Sunday 22:05 UTC) and tell Akhil the times"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:31:59+00:00",
+ "world": "b7",
+ "pr": 358,
+ "at": "2026-12-25T13:31:59+00:00"
+}

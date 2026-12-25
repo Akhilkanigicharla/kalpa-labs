@@ -130,16 +130,24 @@ def walk(kind, F, Y, S, t_in, last_close, setup, years=YEARS):
     return out
 
 
-def demo_copy(E, Y, t_in, last_close, years=YEARS):
+def live_clock(E: np.ndarray, t_in, names) -> np.ndarray:
+    """The 10 demo inputs as CExitBrain::Features fills them today: hour and weekday in UTC, while the models were trained
+    on the trade list's server time (New York + 7 h)."""
+    E = np.array(E, float); ti = pd.DatetimeIndex(t_in); u = (ti - pd.Timedelta("7h")).tz_localize("America/New_York", ambiguous=False, nonexistent="shift_forward").tz_convert("UTC")
+    E[:, names.index("hour")] = u.hour; E[:, names.index("wday")] = u.weekday; return E
+
+
+def demo_copy(E, Y, t_in, last_close, years=YEARS, live=None):
     """The demo's v2.5 brain, refitted each year the way exit_brain_export / size_brain_export fit it: LightGBM picks A or B,
-    a second one sets 1.5x / 0.5x. -> pick (0 A, 3 B in MENU order), size."""
+    a second one sets 1.5x / 0.5x. -> pick (0 A, 3 B in MENU order), size. live = the inputs as the running EA reads them."""
+    L = E if live is None else live
     import lightgbm as lgb
     import exit_brain_export as EX
     import size_brain_export as SZ
     n = len(Y); pick = np.full(n, -1); size = np.ones(n); ra, rb = Y[:, 0], Y[:, 3]; y = (ra > rb).astype(int); w = np.abs(ra - rb) + 1e-3
     for _, tr, te in folds(t_in, last_close, years):
-        ex = lgb.LGBMClassifier(**EX.PRM, n_jobs=1).fit(E[tr], y[tr], sample_weight=w[tr]); pick[te] = np.where(ex.predict_proba(E[te])[:, 1] > .5, 0, 3)
+        ex = lgb.LGBMClassifier(**EX.PRM, n_jobs=1).fit(E[tr], y[tr], sample_weight=w[tr]); pick[te] = np.where(ex.predict_proba(L[te])[:, 1] > .5, 0, 3)
         r = np.where(ex.predict_proba(E[tr])[:, 1] > .5, ra[tr], rb[tr])
         sz = lgb.LGBMClassifier(**SZ.PRM, n_jobs=1).fit(E[tr], (r > 0).astype(int), sample_weight=np.abs(r) + 1e-3)
-        size[te] = np.where(sz.predict_proba(E[te])[:, 1] > .5, SZ.UP, SZ.DOWN)
+        size[te] = np.where(sz.predict_proba(L[te])[:, 1] > .5, SZ.UP, SZ.DOWN)
     return pick, size

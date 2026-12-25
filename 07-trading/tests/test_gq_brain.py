@@ -119,3 +119,8 @@ def test_book_agrees_with_the_trades_it_replays(data):
     assert (acc.t_out >= acc.t_in).all() and (acc.t_out.values == sims["A"]["end"]).all()
     want = Q.net_r(sims["A"]["r"], t.risk_px.values, t.side.values, t.t_in.values, sims["A"]["end"]) * t.risk_px.values * acc.lot.values * 100
     assert np.allclose(acc.usd.values[k], want[k]) and acc.usd[k].min() > -60 and (acc.usd[k] < 0).any()
+
+
+def test_live_clock_is_two_hours_behind_in_winter_and_three_in_summer():
+    E = np.zeros((3, 10)); x = MD.live_clock(E, ["2026-12-09 15:35", "2026-07-08 15:35", "2026-12-09 01:10"], G.E10); h, w = G.E10.index("hour"), G.E10.index("wday")
+    assert list(x[:, h]) == [13, 12, 23] and list(x[:, w]) == [2, 2, 1]

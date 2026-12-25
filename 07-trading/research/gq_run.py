@@ -146,6 +146,7 @@ def judge(out):
     dp, ds = MD.demo_copy(F[G.E10].values, Y, t.t_in.values, end); books = {"DEMO now (v2.5 brain + sizer)": (dp, ds, False)}
     refs = {"His rule alone (A)": (fx(0), one, True), "v2.2 alone (B)": (fx(3), one, True), "Breakeven then own exit (C)": (fx(1), one, True), "C + lock at 1.5R (D)": (fx(2), one, True),
             "Setups' own exits, no breakeven (reference)": (fx(4), one, True), "DEMO brain, small lots kept at 0.01": (dp, ds, True)}
+    E = F[G.E10].values; lp, ls = MD.demo_copy(E, Y, t.t_in.values, end, live=MD.live_clock(E, t.t_in.values, G.E10)); refs["DEMO as the live code reads the clock (UTC hour)"] = (lp, ls, False)
     vers = {}
     for k, p in preds.items():
         for mn, menu in J.MENUS.items():

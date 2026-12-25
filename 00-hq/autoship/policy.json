@@ -173,7 +173,7 @@
    "00-hq/launch/stage_site.sh"
   ],
   "stage_apps": false,
-  "reserve_deploys": 1,
+  "reserve_deploys": 0,
   "min_days_between": 2,
   "smoke": [
    "hq-site",

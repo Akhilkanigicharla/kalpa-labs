@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-271 drafts wait for review: advisory 23, b1 11, b2 3, b3 4, b4 6, b5 2, b6 3, b8 4, hq 4, legal 16, marketing 195.
+272 drafts wait for review: advisory 23, b1 11, b2 3, b3 4, b4 6, b5 3, b6 3, b8 4, hq 4, legal 16, marketing 195.
 5 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |
@@ -19,4 +19,4 @@
 | 12 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 20 d |
 | 13 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 20 d |
 | 14 | [R-b5-seo-20261225](R-b5-seo-20261225.md) SEO page draft for Telugu Deals: next 'todo' row in the content plan | b5 | Sutra | 5/5/5/5 |  | 0 d |
-| 15 | [R-b6-insight-20261225](R-b6-insight-20261225.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 1 d |
+| 15 | [W-book-08-colouring](W-book-08-colouring.md) Book 8 of 22: Colouring book. Publish 24 Jan 2027, only after Akhil's  | b5 | Kavi | 5/5/5/5 |  | 0 d |

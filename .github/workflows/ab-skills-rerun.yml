@@ -1,0 +1,43 @@
+name: ab-skills-rerun
+# A/B proof for PR 306's craft skills on the HARDER kinds (SEO/AEO audit, launch plan, long post,
+# research brief). Same free model both sides; a blind judge from a different family picks the winner.
+# Runs on this trial branch and commits the result (00-hq/agents/ab-out/) back, so a human can read
+# the numbers. Writes nothing public. Secrets set by Akhil: GROQ_API_KEY, OPENROUTER_API_KEY,
+# GEMINI_API_KEY, ZAI_API_KEY.
+on:
+  push:
+    branches: [trial/skills-rerun-2]
+    paths: ['00-hq/agents/ab_skills.py', '.github/workflows/ab-skills-rerun.yml']
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  ab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Run the A/B (keys are repo secrets)
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          ZAI_API_KEY: ${{ secrets.ZAI_API_KEY }}
+        run: python3 00-hq/agents/ab_skills.py 00-hq/agents/ab-out
+      - name: Commit the result back to the branch
+        run: |
+          git config user.name "Akhilkanigicharla"
+          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
+          git add 00-hq/agents/ab-out
+          if git diff --cached --quiet; then
+            echo "no result files to commit"
+          else
+            git commit -m "ab-skills-rerun: A/B result on harder kinds [skip ci]
+
+Co-Authored-By: Claude Opus 4.8 <noreply@anthropic.com>"
+            git push origin HEAD:trial/skills-rerun-2
+          fi

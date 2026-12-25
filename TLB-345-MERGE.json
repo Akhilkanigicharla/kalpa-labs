@@ -2,10 +2,10 @@
  "id": "TLB-345-MERGE",
  "title": "Tab Lifeboat: merge PR 345 (settings groups + Show button), then pack the next store version",
  "next": [
-  "Sir said yes to merge 345 on 25 Dec 12:52 PM IST. Head is now 184f3a3b (fixed the e2e a11y and slop failures). When all checks on that commit are green, squash-merge 345 into main (no auto-merge here). Then build and test the store zip from main (04-extensions/src, version above 2.8.0; store shows 2.6.0 published). Keep it ready; do NOT upload to any store without his new yes. PR 344 touches other files."
+  "Sir said yes to merge 345 on 25 Dec 12:52 PM IST. 184f3a3b passed every check; main then conflicted in options.css (autoship #353), resolved by keeping both in d87bc1ed. When the checks on d87bc1ed pass, squash-merge 345. Then build and test the store zip from main (version above 2.8.0); keep it ready, do NOT upload without his new yes."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T08:35:11+00:00",
+ "touched": "2026-12-25T11:46:43+00:00",
  "at": "2026-12-25T07:41:23+00:00"
 }

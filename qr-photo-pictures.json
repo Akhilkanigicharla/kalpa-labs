@@ -1,0 +1,12 @@
+{
+ "id": "qr-photo-pictures",
+ "title": "Kalpa QR with a picture inside, and the new Photo Studio look (312 and 316)",
+ "next": [
+  "Akhil looks at the new screens and says keep or change; then merge 312 and 316 when green. Both stay off sale until his go"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2026-12-25T07:15:14+00:00",
+ "pr": 312,
+ "at": "2026-12-25T07:15:14+00:00"
+}

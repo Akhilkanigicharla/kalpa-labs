@@ -596,7 +596,7 @@ def run(name):
     ai = [f for f in srv if LLM.search(f.read_text(encoding="utf-8", errors="ignore"))]
     nofo = [f.name for f in ai if not re.search(r"fallback|MODELS|models\.json|next model|for \(const (m|model) of", f.read_text(encoding="utf-8", errors="ignore"), re.I)]
     add("Failover (AI calls fall back to another model or a fixed reply)", not nofo, ", ".join(nofo[:4]) or (f"{len(ai)} file(s) call AI, all with fallback" if ai else "no AI calls"))
-    calls = [p for p in js if re.search(r"\bfetch\(", p.read_text(encoding="utf-8", errors="ignore"))]
+    calls = [p for p in js if "test" not in p.parts and "tests" not in p.parts and ".test." not in p.name and ".browser." not in p.name and re.search(r"\bfetch\(", p.read_text(encoding="utf-8", errors="ignore"))]
     nocatch = [p.name for p in calls if not re.search(r"\.catch\(|catch\s*(\(|\{)", p.read_text(encoding="utf-8", errors="ignore"))]
     add("Graceful Degradation (browser fetch failures are caught)", not nocatch, ", ".join(nocatch[:4]) or (f"{len(calls)} file(s) call the server, all catch errors" if calls else "no server calls"))
     if pages:

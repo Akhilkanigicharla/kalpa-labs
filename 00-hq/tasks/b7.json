@@ -1115,25 +1115,23 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "desk-technicals",
-  "updated": "2026-12-25T08:52:48Z",
+  "updated": "2026-12-25T09:40:14Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "openai/gpt-oss-120b",
+  "model": "gemini-3.6-flash",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 3,
-   "complete": 2,
-   "rules": 3
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Add the source link for each news fact listed for the five papers as required by the repo instructions.",
-  "draft_prev": "BAJAJFINSV: Below 200-day average, falling; 1 month -2.9%, 3 months -1.3%, from 1-year high -13.3%.\nHINDALCO: Below 200-day average, falling; 1 month +1.9%, 3 months -6.5%, from 1-year high -19.8%.\nINDUSINDBK: Above 200-day average, rising; 1 month +3.1%, 3 months +3.9%, from 1-year high -7.1%.\nSHRIRAMFIN: Below 200-day average, falling; 1 month -12.2%, 3 months -12.9%, from 1-year high -22.8%.\nGOLDBEES: Below 200-day average, falling; 1 month -4.4%, 3 months -18.3%, from 1-year high -30.6%.\n\n1 name is above a rising average.\n\nTested base rate (A485): stocks above a rising 200-day average earned +3.4% per 3 months after costs, +0.55% over the index. This is past data, not a forecast.\n\nPaper research for Akhil's own use, not advice.",
-  "best_rank": 13
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261225.md"
  }
 ]

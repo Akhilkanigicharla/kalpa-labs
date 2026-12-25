@@ -3,6 +3,8 @@
    keys and counts. Fraunces, Figtree and Geist Mono were dropped: Impeccable (github.com/pbakaus/impeccable) lists Fraunces
    and Geist among the overused "AI look" faces. Font files are copied from 00-hq/design/kui by its sync.mjs (OFL).
    Research and every token's contrast ratio: 04-extensions/research/v26-design-benchmark-2026-12-17.md. */
+/* v2.9 review: "hidden" always wins. A display rule (e.g. .ticks li, buttons) was showing hidden Drive promises and buttons. */
+[hidden] { display: none !important; }
 @font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url("../../assets/kui/IBMPlexSans-latin.woff2") format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 @font-face { font-family: "IBM Plex Sans"; font-weight: 100 700; font-display: swap; src: url("../../assets/kui/IBMPlexSans-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C0,U+2113,U+A720-A7FF; }
 @font-face { font-family: "IBM Plex Mono"; font-weight: 500; font-display: swap; src: url("../../assets/kui/IBMPlexMono-latin-500.woff2") format("woff2"); }
@@ -141,11 +143,11 @@ textarea { width: 100%; margin-top: 8px; border-radius: var(--r-btn); border: 1p
 .sess-toggle .meta strong { font-weight: 600; font-size: 14px; }
 .sess-toggle .meta .sub { font: 400 12px var(--f-body); font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .icons { flex: none; width: 32px; height: 32px; border-radius: 8px; background: var(--surface-2); border: 0; display: grid; place-items: center; gap: 2px; padding: 4px; }
-.icons.n2, .icons.n3, .icons.n4 { grid-template-columns: 1fr 1fr; }
-.icons.n1 > * { width: 18px; height: 18px; }
+.icons.n2, .icons.n3, .icons.n4 { grid-template-columns: 1fr 1fr; } .icons.n1 > * { width: 18px; height: 18px; }
 .icons:not(.n1) > * { width: 12px; height: 12px; border-radius: 3px; font-size: 8px; }
 .fav { width: 16px; height: 16px; border-radius: 4px; flex: none; background: var(--panel); }
 .fav-letter { display: inline-grid; place-items: center; font: 700 10px var(--f-body); color: var(--accent-ink); background: var(--soft); }
+.fav-under { position: relative; overflow: hidden; } .fav-under > .fav-img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; background: var(--panel); }
 .star-mark { color: var(--gold-text); flex: none; }
 .sess-head .open { flex: none; padding: 0 12px; background: var(--soft); color: var(--accent-ink); border-color: transparent; }
 .sess-head .open:hover:not(:disabled) { background: color-mix(in srgb, var(--accent) 18%, var(--panel)); }
@@ -234,13 +236,6 @@ html.panel #panel { display: none; }
 pre, samp, code { font-variant-numeric: slashed-zero; }
 .page kbd { font: 500 12px var(--f-mono); font-variant-numeric: slashed-zero; }
 
-/* v2.6 Lantern: "Your tabs are safe" card at the top of the popup */
-.safe { display: flex; gap: 12px; align-items: center; margin-top: 12px; padding: 12px 16px; background: var(--panel); border: 1px solid var(--rule); border-radius: var(--r-card); box-shadow: var(--shadow); }
-.safe[hidden] { display: none; }
-.safe-t { display: block; font: 600 17px/1.25 var(--f-display); }
-.safe-l { display: block; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.seal { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--soft); color: var(--accent-ink); flex: none; }
-.seal .ico { width: 20px; height: 20px; }
 select.tool { appearance: none; background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%); background-position: calc(100% - 16px) 50%, calc(100% - 12px) 50%; background-size: 4px 4px; background-repeat: no-repeat; }
 
 /* ---- v2.7 sharing, invites, schedules, starter packs (Lantern tokens only; every tap target 44 px) */

@@ -87,3 +87,11 @@ Kept 2 of 6 skills, because they caught what Superpowers missed (details: `00-hq
 
 ## Enforcement
 `.claude/settings.json` deny list (browser profile folders, Claude in Chrome), `enableAllProjectMcpServers: false`, and the test `node 00-hq/agents/tooling.test.mjs`. A rule written only in prose is a wish; a deny rule or a test is a lock.
+
+## 11. Reel tools, 24 Dec 2026 (A622, `00-hq/research/reels-2026-12-24-tools.md`)
+Akhil: "Install all the tools and use ai agents full powers" (24 Dec 2026). What each world reaches for:
+- **Any page copy, store listing, price or launch plan (b1 to b8, HQ site):** `00-hq/vendor/marketingskills/skills/` (copywriting, copy-editing, cro, launch, pricing, offers) with its `KALPA.md`; then `humanizer`.
+- **Any Instagram or Facebook reel, caption or carousel:** `00-hq/vendor/instagram-agent-skill/skills/` to draft, then `python3 00-hq/marketing/ig_lint.py draft.txt` before the draft goes to the approve-or-skip queue. Nothing posts by itself.
+- **Any video (shorts, store videos, demos):** `video-edit` (pinned ffmpeg-skill) to cut, caption and check; `brag-slim` for one launch video per product; HyperFrames for templates. Show Akhil before use.
+- **Any prompt for a free agent, the builder or an image/video model:** `prompt-master`.
+- **Not installed:** t3code, archify, planning-with-files, Understand Anything, claude-mem, Obsidian skills, Jason Harness, Magpie, claude-animated-shorts, sherlock, OpenMausBot, Freefall, any Instagram autopilot. Reasons in the research note.

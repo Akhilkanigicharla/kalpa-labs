@@ -2,6 +2,14 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **R-advisory-rivals-kits-20261225** Competitor read-out: exam kits (Friday) → RECOMMEND <move> | DON'T | INSUFFICIENT DATA - RECOMMEND launch via Telegram and Razorpay site checkout because demand for plan-based trackers is high and platform fees are minimized. (`00-hq/knowledge/R-advisory-rivals-kits-20261225.md`)
+
+- **D-C05** Decision brief for C05: b1 · b1f: pick 15 salons from the cluster sheet (A08) (15 min) · 2 → DON'T - C05 is explicitly on hold until A87. (`00-hq/knowledge/D-C05.md`)
+
+- **D-C66** Decision brief for C66: HQ · (Laptop, 10 min, after the SEO update A190 is live.) Google S → RECOMMEND RECOMMEND - Free setup improves search visibility once A190 is live. (`00-hq/knowledge/D-C66.md`)
+
+- **D-C85** Decision brief for C85: b3 · (10 min, phone) Read the Telugu lines on the kit pages (03-ki → INSUFFICIENT DATA - The repository files do not provide the content of `shop.json` or confirmation that K-01 and K-04 are ready. (`00-hq/knowledge/D-C85.md`)
+
 - **D-C87** Decision brief for C87: b1 · (Akhil, decide, 2 min) New vertical? A commission-free direct → DON'T - Restaurants are not in chosen verticals. (`00-hq/knowledge/D-C87.md`)
 
 - **D-C90** Decision brief for C90: b1 · (Akhil, decide, 2 min) Become a Meta WhatsApp Tech Provider s → DON'T - WhatsApp is parked and payments are not live. (`00-hq/knowledge/D-C90.md`)

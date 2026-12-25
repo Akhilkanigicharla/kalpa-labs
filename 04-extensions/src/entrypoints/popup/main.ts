@@ -37,7 +37,7 @@ async function refresh() {
   const rows = r.sessions ?? [];
   $("count").textContent = rows.length ? n(rows.length) : "";
   renderSessions($("list"), rows, {
-    send, refresh, where: "popup", track,
+    send, refresh, where: "popup", track, limit: 12,
     deleted: (row) => toast(`Deleted "${short(row.name)}".`, { label: "Undo", run: async () => { const x = await send({ type: "undelete", id: row.id }); await refresh(); return x.ok ? "Put back." : (x.error || "Could not undo."); } }),
   }, "No saved sessions yet. Tab Lifeboat also takes a snapshot every 5 minutes on its own.");
 }
@@ -61,11 +61,11 @@ async function countOpen() {
 function label() {
   const c = counts[scope];
   $("save").textContent = scope === "all" ? (c ? `Save ${plural(c, "tab")}` : "Save all tabs") : scope === "window" ? (c ? `Save window · ${n(c)}` : "Save this window") : (c ? `Save ${n(c)} selected` : "Save selected tabs");
-  if (!$("save-msg").classList.contains("warn")) $("save-msg").textContent = scope === "selected" && c < 2
+  if (!$("save-msg").classList.contains("warn") && !$("save-msg").dataset.done) $("save-msg").textContent = scope === "selected" && c < 2   // v2.9: a fresh "Saved …" line stays
     ? "Tip: Ctrl-click or Shift-click tabs in the tab strip to select several." : SAVE_HINT;
 }
 const SAVE_HINT = $("save-msg").textContent ?? "";
-for (const k of ["all", "window", "selected"] as Scope[]) $(`scope-${k}`).addEventListener("change", () => { scope = k; label(); });
+for (const k of ["all", "window", "selected"] as Scope[]) $(`scope-${k}`).addEventListener("change", () => { scope = k; delete $("save-msg").dataset.done; label(); });
 
 async function doSave(close: boolean) {
   const btns = [$<HTMLButtonElement>("save"), $<HTMLButtonElement>("save-close")]; for (const b of btns) b.disabled = true;
@@ -75,7 +75,7 @@ async function doSave(close: boolean) {
   $("save-msg").classList.toggle("warn", !r.ok);
   if (!r.ok) { $("save-msg").textContent = r.error || "Could not save. Try again."; return; }
   const what = `${plural(r.counts.tabs, "tab")}${r.counts.groups ? ` in ${plural(r.counts.groups, "group")}` : ""}`;
-  $("save-msg").textContent = close ? `Saved ${what} and closed ${n(r.closed ?? 0)}.` : `Saved ${what}. Nothing was closed.`;
+  $("save-msg").textContent = close ? `Saved ${what} and closed ${n(r.closed ?? 0)}.` : `Saved ${what}. Nothing was closed.`; $("save-msg").dataset.done = "1";
   $<HTMLInputElement>("save-name").value = "";
   await refresh(); void countOpen();
   const id = r.id ?? r.session?.id;
@@ -89,7 +89,7 @@ $("save-name").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key
 type BannerInfo = { kind: "restart" | "update" | "chrome-update"; id: string; tabs: number; missing: number; savedAt: number };
 const BANNER_TEXT = { restart: "Chrome restarted.", update: "Tab Lifeboat was updated.", "chrome-update": "Chrome was updated." };
 async function status() {
-  const r = await send<{ lastSnapshot: number | null; lastFileAt: number | null; sessions: number; stale: number | null; banner: BannerInfo | null; planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; installedAt: number | null }>({ type: "status" }); if (!r.ok) return;
+  const r = await send<{ lastSnapshot: number | null; lastFileAt: number | null; sessions: number; stale: number | null; banner: BannerInfo | null; healed?: number | null; planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; installedAt: number | null }>({ type: "status" }); if (!r.ok) return;
   const quiet = quietStart(r.installedAt);   // v2.7 review: no asks or reminders in the first 3 days
   $("insights").hidden = quiet || r.insights !== null || r.sessions < 1;   // ask once the person has used it, not on first sight
   // v2.7 review: one "is it doing what you need?" after the first 3 days, so we learn why people stop
@@ -105,7 +105,7 @@ async function status() {
     $("trial").hidden = false;
     $("trial").textContent = lic.phase === "soon" ? `Pro renews or ends on ${d(lic.endsAt)} · Details` : lic.phase === "grace" ? `Pro renewal processing · on until ${d(lic.graceUntil)}` : `Pro ended on ${d(lic.endsAt)} · See Pro`;
   }
-  $("stale").hidden = r.stale == null;
+  $("stale").hidden = r.stale == null; $("healed").hidden = !r.healed; if (r.healed) $("healed").textContent = r.healed === 1 ? "Your browser emptied Tab Lifeboat's storage, so 1 saved session was brought back from the spare copy." : `Your browser emptied Tab Lifeboat's storage, so ${r.healed} saved sessions were brought back from the spare copy.`;
   if (r.stale != null) $("stale-msg").textContent = `Auto-save hasn't run since ${clock(r.stale)}. Your saved sessions are fine; save now to be safe.`;
   $("auto").classList.toggle("bad", r.stale != null);
   const b = r.banner; $("banner").hidden = !b;
@@ -117,10 +117,7 @@ async function status() {
   }
   const nudge = quiet ? null : backupReminder({ lastFileAt: r.lastFileAt, sessions: r.sessions });
   $("nudge").hidden = !nudge; $("nudge").textContent = nudge ? `${nudge} Download one in Backups & settings.` : "";
-  // v2.6: one calm line that says the work is done, only when nothing else needs saying
-  const safe = r.stale == null && !b && !nudge && r.sessions > 0;
-  $("safe").hidden = !safe;
-  if (safe) $("safe-line").textContent = `${plural(r.sessions, "session")} saved · a new copy every 5 minutes`;
+  // v2.9 review: the "Your tabs are safe" card repeated the Protected chip and pushed the restore list down; the chip says it
   $("auto-text").textContent = r.stale != null ? "Auto-save paused" : r.lastSnapshot ? `Protected · ${relTime(r.lastSnapshot)}` : "Auto-save on";
   $("auto").title = "Tab Lifeboat copies every open window, tab and group every 5 minutes.";
 }

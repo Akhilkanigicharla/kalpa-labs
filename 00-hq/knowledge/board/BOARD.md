@@ -4,8 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-21T03:50 | marketing | handoff | M-b8-map-story-launch-copy-r3 | Kavi | legal findings back to Kavi |
-| 2026-12-21T04:50 | marketing | blocked | M-b3-tracker-2026w52 | hq | a stage failed its checks 3 times; needs a human look |
 | 2026-12-21T12:50 | marketing | request | M-b3-tracker-2026w51-pack-r4 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-21T13:20 | marketing | request | M-b8-map-story-launch-pack-r3 | legal | legal review of the full pack (posts, page, outreach) |
 | 2026-12-21T18:50 | marketing | start | M-tips-b8-2026w52 |  | campaign started for tips, b8 |
@@ -44,3 +42,5 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-23T22:50 | marketing | handoff | M-b3-tracker-2026w52-outreach | Doot | Kavi -> Doot |
 | 2026-12-24T00:50 | marketing | handoff | M-tips-b8-2026w52-copy-r3 | Kavi | legal findings back to Kavi |
 | 2026-12-24T14:21 | marketing | start | M-b4-tab-lifeboat-2026w52 | advisory | campaign started for b4-tab-lifeboat |
+| 2026-12-24T18:20 | marketing | blocked | M-tips-b3-2026w51b | hq | legal still found P0/P1 after a rewrite; needs a human |
+| 2026-12-25T00:50 | marketing | handoff | M-b3-tracker-2026w52-backcheck | Setu | Bhasha + Vani -> Setu |

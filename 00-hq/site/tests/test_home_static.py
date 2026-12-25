@@ -55,10 +55,24 @@ class Home(unittest.TestCase):
     def test_product_count_is_honest(self):  # audit fix 6: six products, Trading Lab is own use
         products = re.findall(r"^ \{id:'(\w+)'", JS, re.M)
         self.assertEqual(len(products), 6, products)
-        self.assertIn(">Six products, each for one job</h2>", HTML)
-        self.assertIn('<b class="gold">6</b>', HTML)
-        self.assertIn('data-i="ft0">6 products', HTML)
-        self.assertNotIn("Seven products", HTML)
+        n = len(re.findall(r'<article class="pc">', (SITE / "index.html").read_text(encoding="utf-8")))  # 25 Dec: count every product
+        self.assertIn(">Our products, each for one job</h2>", HTML)
+        self.assertIn(f'<b class="gold">{n}</b>', HTML)
+        self.assertIn(f'data-i="ft0">{n} products', HTML)
+        self.assertNotIn("Six products", HTML); self.assertNotIn("Seven products", HTML)
+
+    def test_home_shows_every_product(self):  # 24 Dec 2026 (Akhil: show every developed product on the main page)
+        home = (SITE / "index.html").read_text(encoding="utf-8")
+        cards = re.findall(r'<article class="pc">.*?<h4>([^<]+)</h4>', home)
+        self.assertEqual(len(cards), 22, cards); self.assertNotIn("Trading Lab", cards)  # Trading Lab is own use, never for sale
+        self.assertIn(f'<b class="gold">{len(cards)}</b>', home); self.assertIn(f'data-i="ft0">{len(cards)} products', home)
+        section = re.findall(r'id="all-products".*?</section>', home, re.S)[0]
+        for k in re.findall(r'data-i="(\w+)"', section):
+            self.assertIn(k + ":", JS, "Telugu missing for " + k)
+        # 25 Dec (Akhil: show every product): what is on sale comes first, and nothing opening soon carries a buy button
+        self.assertLess(section.index("<h4>Map Story</h4>"), section.index("<h4>BotBhai</h4>"))
+        for a in re.findall(r'<article class="pc">.*?</article>', section):
+            if 'class="pst soon"' in a: self.assertNotRegex(a, r"(?i)\b(buy|pay now|order now|add to cart)\b|₹|\$")
 
     def test_product_copy_matches_the_shop_and_extension(self):  # audit fix 6
         self.assertNotIn("payment page soon", JS)

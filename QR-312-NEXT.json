@@ -1,0 +1,13 @@
+{
+ "id": "QR-312-NEXT",
+ "title": "Kalpa QR: undo after deleting a code, and the browser tests",
+ "next": [
+  "Rule 132: after a delete on the Pro dashboard (src/dyn/list.js), show an Undo toast with a 5 s countdown and only call DELETE when it runs out; a test in test/dyn.test.js",
+  "Re-run the QR browser tests (QR_PYTHON with opencv) on the head of 312 and fix any failure"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:17:24+00:00",
+ "pr": 312,
+ "at": "2026-12-25T07:17:24+00:00"
+}

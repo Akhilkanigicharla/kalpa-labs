@@ -1,0 +1,12 @@
+{
+ "id": "orders-on-time-346",
+ "title": "Map Story orders start every 15 minutes from the Oracle timer (his yes is given)",
+ "next": [
+  "merge after 340, run n8n-oracle-deploy.yml, then see four starts in a row, 15 minutes apart, in the map-story-orders runs"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:14:07+00:00",
+ "pr": 346,
+ "at": "2026-12-25T07:14:07+00:00"
+}

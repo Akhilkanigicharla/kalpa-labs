@@ -1,0 +1,13 @@
+{
+ "id": "rebuilds-five",
+ "title": "Map Story, Chart Story, Ledger Peaks, agent template and PinVeil rebuilds (259 to 263)",
+ "next": [
+  "merge main into each (all five clash with main now)",
+  "then Akhil opens each one and says go or change; prices for the new versions are his pick; none goes on sale before that"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2026-12-25T07:16:22+00:00",
+ "pr": 259,
+ "at": "2026-12-25T07:16:22+00:00"
+}

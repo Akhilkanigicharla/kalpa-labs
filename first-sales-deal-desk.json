@@ -11,7 +11,7 @@
   "checked by: exec-gatekeeper",
   "target: money; product: All products; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:07+00:00",
+ "touched": "2026-12-25T13:11:28+00:00",
  "role": "sales-deal-desk",
  "read": [
   "00-hq/agents/company-facts.md",
@@ -23,5 +23,5 @@
  "checker": "exec-gatekeeper",
  "rank": 31,
  "product": "All products",
- "at": "2026-12-25T12:56:07+00:00"
+ "at": "2026-12-25T12:56:28+00:00"
 }

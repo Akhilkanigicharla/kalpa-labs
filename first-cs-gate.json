@@ -11,7 +11,7 @@
   "checked by: exec-gatekeeper",
   "target: quality; product: All products; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:07+00:00",
+ "touched": "2026-12-25T13:11:28+00:00",
  "role": "cs-gate",
  "read": [
   "00-hq/agents/company-facts.md",
@@ -21,5 +21,5 @@
  "checker": "exec-gatekeeper",
  "rank": 50,
  "product": "All products",
- "at": "2026-12-25T13:07:07+00:00"
+ "at": "2026-12-25T13:07:28+00:00"
 }

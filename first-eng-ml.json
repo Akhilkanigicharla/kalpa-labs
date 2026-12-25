@@ -11,7 +11,7 @@
   "checked by: eng-code-reviewer",
   "target: tech; product: Agents; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:07+00:00",
+ "touched": "2026-12-25T13:11:28+00:00",
  "role": "eng-ml",
  "read": [
   "00-hq/agents/README.md#L1-L80",
@@ -21,5 +21,5 @@
  "checker": "eng-code-reviewer",
  "rank": 53,
  "product": "Agents",
- "at": "2026-12-25T13:09:07+00:00"
+ "at": "2026-12-25T13:09:28+00:00"
 }

@@ -11,7 +11,7 @@
   "checked by: fin-auditor",
   "target: money; product: Sales abroad; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:07+00:00",
+ "touched": "2026-12-25T13:11:28+00:00",
  "role": "fin-tax",
  "read": [
   "00-hq/worldwide-readiness.md",
@@ -21,5 +21,5 @@
  "checker": "fin-auditor",
  "rank": 33,
  "product": "Sales abroad",
- "at": "2026-12-25T12:58:07+00:00"
+ "at": "2026-12-25T12:58:28+00:00"
 }

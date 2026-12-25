@@ -11,7 +11,7 @@
   "checked by: rnd-gate",
   "target: money; product: All products; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:11:07+00:00",
+ "touched": "2026-12-25T13:11:28+00:00",
  "role": "rnd-revenue-modeller",
  "read": [
   "00-hq/agents/company-facts.md",
@@ -22,5 +22,5 @@
  "checker": "rnd-gate",
  "rank": 32,
  "product": "All products",
- "at": "2026-12-25T12:57:07+00:00"
+ "at": "2026-12-25T12:57:28+00:00"
 }

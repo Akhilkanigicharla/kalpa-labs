@@ -2851,6 +2851,22 @@
    "rice": 0.0,
    "id": "IDEA0178",
    "at": "2026-12-25T14:59:38Z"
+  },
+  {
+   "title": "Prototype Validation Process",
+   "kind": "process",
+   "why": "Prototype Engineer logged 49 tasks with 21 good outcomes, indicating valuable but inconsistent prototype work. Formalising a validation checklist and automated test suite will raise reliability of new kits and extensions, cut down on post‑launch fixes, and prevent lost sales caused by buggy releases.",
+   "by": "rnd-gate",
+   "reach": 1000.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0179",
+   "at": "2026-12-25T15:26:50Z"
   }
  ]
 }

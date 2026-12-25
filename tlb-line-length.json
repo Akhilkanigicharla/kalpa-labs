@@ -1,0 +1,45 @@
+{
+ "id": "tlb-line-length",
+ "title": "Tab Lifeboat: settings text in short, even lines",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "waits": "builder",
+ "world": "b4",
+ "role": "design-ui",
+ "checker": "design-critic",
+ "proof": "the new test plus a before and after picture",
+ "ui_rules": [
+  "line-length",
+  "straggler",
+  "unbalanced-heading"
+ ],
+ "spec": {
+  "title": "Tab Lifeboat: settings text in short, even lines",
+  "why": "On a computer the settings text runs to 95 letters a line and paragraphs end with one lonely word. It reads like a form, not a product.",
+  "change": "In 04-extensions/src/entrypoints/options/options.css add at the end: a rule for main p, main li, main .hint with max-width 68ch and text-wrap pretty, and a rule for h1, h2, h3 with text-wrap balance. Lists of saved sessions (.sess-list, .sessions, .pt-list) must keep their full width, so leave their li out with :not() or a later max-width none rule. Change nothing else. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test checks the two rules and their values, that max-width is 60ch to 75ch, and that .sess-list li, .sessions li and .pt-list li end up with max-width none.",
+  "files": [
+   "04-extensions/src/entrypoints/options/options.css"
+  ],
+  "new_files": [
+   "04-extensions/src/tests/test_line_length.py"
+  ],
+  "read": [
+   "04-extensions/src/entrypoints/options/index.html"
+  ],
+  "check": [
+   "python3 04-extensions/src/tests/test_line_length.py"
+  ],
+  "world": "b4",
+  "priority": "P0",
+  "role": "design-ui",
+  "ui_rules": [
+   "line-length",
+   "straggler",
+   "unbalanced-heading"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T02:33:59+00:00",
+ "at": "2026-12-25T02:33:59+00:00"
+}

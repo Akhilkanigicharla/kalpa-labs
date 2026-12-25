@@ -191,7 +191,7 @@
     "chance_drop_over_2000": 0.07
    },
    "avg_size": 0.019,
-   "dsr": 0.914,
+   "dsr": 0.92,
    "pass": false,
    "blocks_better": 1
   },
@@ -244,7 +244,7 @@
     "chance_drop_over_2000": 0.022
    },
    "avg_size": 0.024,
-   "dsr": 0.701,
+   "dsr": 0.713,
    "pass": false,
    "blocks_better": 1
   },
@@ -297,7 +297,7 @@
     "chance_drop_over_2000": 0.061
    },
    "avg_size": 0.019,
-   "dsr": 0.953,
+   "dsr": 0.957,
    "pass": false,
    "blocks_better": 1
   },
@@ -350,7 +350,7 @@
     "chance_drop_over_2000": 0.153
    },
    "avg_size": 0.019,
-   "dsr": 0.877,
+   "dsr": 0.884,
    "pass": false,
    "blocks_better": 1
   },
@@ -403,7 +403,7 @@
     "chance_drop_over_2000": 0.134
    },
    "avg_size": 0.021,
-   "dsr": 0.938,
+   "dsr": 0.943,
    "pass": false,
    "blocks_better": 2
   },
@@ -456,7 +456,7 @@
     "chance_drop_over_2000": 0.005
    },
    "avg_size": 0.022,
-   "dsr": 0.94,
+   "dsr": 0.945,
    "pass": false,
    "blocks_better": 1
   },
@@ -509,7 +509,7 @@
     "chance_drop_over_2000": 0.006
    },
    "avg_size": 0.026,
-   "dsr": 0.957,
+   "dsr": 0.961,
    "pass": false,
    "blocks_better": 1
   },
@@ -562,7 +562,7 @@
     "chance_drop_over_2000": 0.074
    },
    "avg_size": 0.019,
-   "dsr": 0.888,
+   "dsr": 0.895,
    "pass": false,
    "blocks_better": 1
   },
@@ -615,7 +615,7 @@
     "chance_drop_over_2000": 0.026
    },
    "avg_size": 0.025,
-   "dsr": 0.835,
+   "dsr": 0.844,
    "pass": false,
    "blocks_better": 1
   },
@@ -668,7 +668,7 @@
     "chance_drop_over_2000": 0.07
    },
    "avg_size": 0.019,
-   "dsr": 0.948,
+   "dsr": 0.952,
    "pass": false,
    "blocks_better": 1
   },
@@ -721,7 +721,7 @@
     "chance_drop_over_2000": 0.105
    },
    "avg_size": 0.019,
-   "dsr": 0.925,
+   "dsr": 0.93,
    "pass": false,
    "blocks_better": 2
   },
@@ -774,7 +774,7 @@
     "chance_drop_over_2000": 0.14
    },
    "avg_size": 0.019,
-   "dsr": 0.9,
+   "dsr": 0.906,
    "pass": false,
    "blocks_better": 2
   },
@@ -827,7 +827,7 @@
     "chance_drop_over_2000": 0.131
    },
    "avg_size": 0.018,
-   "dsr": 0.906,
+   "dsr": 0.913,
    "pass": false,
    "blocks_better": 1
   },
@@ -880,7 +880,7 @@
     "chance_drop_over_2000": 0.085
    },
    "avg_size": 0.02,
-   "dsr": 0.938,
+   "dsr": 0.943,
    "pass": false,
    "blocks_better": 1
   },
@@ -933,9 +933,115 @@
     "chance_drop_over_2000": 0.101
    },
    "avg_size": 0.02,
-   "dsr": 0.94,
+   "dsr": 0.945,
    "pass": false,
    "blocks_better": 1
+  },
+  "xgb filter15_boost20": {
+   "real": {
+    "trades": 9124,
+    "profit": 9891.0,
+    "per_year": 996.0,
+    "win": 0.277,
+    "max_dd": 3821.0,
+    "green_days": 0.4,
+    "worst_day": -212.0,
+    "trades_per_day": 3.52,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 9124,
+    "profit": 10832.0,
+    "per_year": 1090.0,
+    "win": 0.278,
+    "max_dd": 3669.0,
+    "green_days": 0.4047,
+    "worst_day": -209.0,
+    "trades_per_day": 3.52,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 378,
+    "profit": 2570.0,
+    "per_year": 2579.0,
+    "win": 0.328,
+    "max_dd": 1330.0,
+    "green_days": 0.4079,
+    "worst_day": -152.0,
+    "trades_per_day": 1.45,
+    "nights_held_avg": 0.95
+   },
+   "blocks_real": {
+    "2017-2019": -765.0,
+    "2020-2022": 3466.0,
+    "2023-2026": 7191.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1620.0,
+    "year_profit_p50": 878.0,
+    "year_profit_p95": 3698.0,
+    "chance_losing_year": 0.293,
+    "worst_drop_p50": 1152.0,
+    "worst_drop_p95": 2369.0,
+    "chance_drop_over_2000": 0.111
+   },
+   "avg_size": 0.02,
+   "dsr": 0.93,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "xgb filter10_boost": {
+   "real": {
+    "trades": 9645,
+    "profit": 10003.0,
+    "per_year": 1007.0,
+    "win": 0.266,
+    "max_dd": 4003.0,
+    "green_days": 0.3939,
+    "worst_day": -191.0,
+    "trades_per_day": 3.72,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 9645,
+    "profit": 10982.0,
+    "per_year": 1106.0,
+    "win": 0.266,
+    "max_dd": 3853.0,
+    "green_days": 0.4,
+    "worst_day": -189.0,
+    "trades_per_day": 3.72,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 378,
+    "profit": 2838.0,
+    "per_year": 2848.0,
+    "win": 0.317,
+    "max_dd": 1309.0,
+    "green_days": 0.4118,
+    "worst_day": -164.0,
+    "trades_per_day": 1.45,
+    "nights_held_avg": 0.94
+   },
+   "blocks_real": {
+    "2017-2019": -986.0,
+    "2020-2022": 3898.0,
+    "2023-2026": 7092.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1685.0,
+    "year_profit_p50": 855.0,
+    "year_profit_p95": 3829.0,
+    "chance_losing_year": 0.304,
+    "worst_drop_p50": 1182.0,
+    "worst_drop_p95": 2439.0,
+    "chance_drop_over_2000": 0.123
+   },
+   "avg_size": 0.02,
+   "dsr": 0.922,
+   "pass": false,
+   "blocks_better": 2
   },
   "xgb q50": {
    "real": {
@@ -986,7 +1092,7 @@
     "chance_drop_over_2000": 0.008
    },
    "avg_size": 0.021,
-   "dsr": 0.94,
+   "dsr": 0.944,
    "pass": false,
    "blocks_better": 1
   },
@@ -1039,7 +1145,7 @@
     "chance_drop_over_2000": 0.0
    },
    "avg_size": 0.023,
-   "dsr": 0.648,
+   "dsr": 0.661,
    "pass": false,
    "blocks_better": 1
   },
@@ -1092,7 +1198,7 @@
     "chance_drop_over_2000": 0.152
    },
    "avg_size": 0.019,
-   "dsr": 0.864,
+   "dsr": 0.872,
    "pass": false,
    "blocks_better": 1
   },
@@ -1145,7 +1251,7 @@
     "chance_drop_over_2000": 0.136
    },
    "avg_size": 0.021,
-   "dsr": 0.939,
+   "dsr": 0.943,
    "pass": false,
    "blocks_better": 2
   },
@@ -1198,7 +1304,7 @@
     "chance_drop_over_2000": 0.024
    },
    "avg_size": 0.024,
-   "dsr": 0.831,
+   "dsr": 0.839,
    "pass": false,
    "blocks_better": 1
   },
@@ -1251,7 +1357,7 @@
     "chance_drop_over_2000": 0.071
    },
    "avg_size": 0.019,
-   "dsr": 0.919,
+   "dsr": 0.924,
    "pass": false,
    "blocks_better": 1
   },
@@ -1304,7 +1410,7 @@
     "chance_drop_over_2000": 0.159
    },
    "avg_size": 0.019,
-   "dsr": 0.832,
+   "dsr": 0.841,
    "pass": false,
    "blocks_better": 1
   },
@@ -1357,7 +1463,7 @@
     "chance_drop_over_2000": 0.139
    },
    "avg_size": 0.021,
-   "dsr": 0.914,
+   "dsr": 0.92,
    "pass": false,
    "blocks_better": 1
   },
@@ -1410,7 +1516,7 @@
     "chance_drop_over_2000": 0.006
    },
    "avg_size": 0.023,
-   "dsr": 0.915,
+   "dsr": 0.92,
    "pass": false,
    "blocks_better": 1
   },
@@ -1463,7 +1569,7 @@
     "chance_drop_over_2000": 0.069
    },
    "avg_size": 0.019,
-   "dsr": 0.919,
+   "dsr": 0.925,
    "pass": false,
    "blocks_better": 1
   },
@@ -1516,7 +1622,7 @@
     "chance_drop_over_2000": 0.161
    },
    "avg_size": 0.019,
-   "dsr": 0.85,
+   "dsr": 0.858,
    "pass": false,
    "blocks_better": 1
   },
@@ -1569,7 +1675,7 @@
     "chance_drop_over_2000": 0.136
    },
    "avg_size": 0.021,
-   "dsr": 0.919,
+   "dsr": 0.924,
    "pass": false,
    "blocks_better": 1
   },
@@ -1622,7 +1728,7 @@
     "chance_drop_over_2000": 0.006
    },
    "avg_size": 0.023,
-   "dsr": 0.873,
+   "dsr": 0.881,
    "pass": false,
    "blocks_better": 1
   },
@@ -1675,7 +1781,7 @@
     "chance_drop_over_2000": 0.076
    },
    "avg_size": 0.019,
-   "dsr": 0.92,
+   "dsr": 0.925,
    "pass": false,
    "blocks_better": 1
   },
@@ -1728,7 +1834,7 @@
     "chance_drop_over_2000": 0.112
    },
    "avg_size": 0.019,
-   "dsr": 0.915,
+   "dsr": 0.921,
    "pass": false,
    "blocks_better": 2
   },
@@ -1781,7 +1887,7 @@
     "chance_drop_over_2000": 0.15
    },
    "avg_size": 0.019,
-   "dsr": 0.88,
+   "dsr": 0.887,
    "pass": false,
    "blocks_better": 1
   },
@@ -1834,7 +1940,7 @@
     "chance_drop_over_2000": 0.137
    },
    "avg_size": 0.018,
-   "dsr": 0.891,
+   "dsr": 0.898,
    "pass": false,
    "blocks_better": 1
   },
@@ -1887,7 +1993,7 @@
     "chance_drop_over_2000": 0.098
    },
    "avg_size": 0.02,
-   "dsr": 0.896,
+   "dsr": 0.903,
    "pass": false,
    "blocks_better": 1
   },
@@ -1940,9 +2046,115 @@
     "chance_drop_over_2000": 0.117
    },
    "avg_size": 0.02,
-   "dsr": 0.902,
+   "dsr": 0.908,
    "pass": false,
    "blocks_better": 1
+  },
+  "ensemble filter15_boost20": {
+   "real": {
+    "trades": 9271,
+    "profit": 8950.0,
+    "per_year": 901.0,
+    "win": 0.273,
+    "max_dd": 3999.0,
+    "green_days": 0.3957,
+    "worst_day": -216.0,
+    "trades_per_day": 3.58,
+    "nights_held_avg": 1.15
+   },
+   "double": {
+    "trades": 9271,
+    "profit": 9927.0,
+    "per_year": 999.0,
+    "win": 0.274,
+    "max_dd": 3840.0,
+    "green_days": 0.4008,
+    "worst_day": -212.0,
+    "trades_per_day": 3.58,
+    "nights_held_avg": 1.15
+   },
+   "last12_real": {
+    "trades": 376,
+    "profit": 2017.0,
+    "per_year": 2024.0,
+    "win": 0.311,
+    "max_dd": 1722.0,
+    "green_days": 0.4013,
+    "worst_day": -190.0,
+    "trades_per_day": 1.44,
+    "nights_held_avg": 0.94
+   },
+   "blocks_real": {
+    "2017-2019": -1210.0,
+    "2020-2022": 3545.0,
+    "2023-2026": 6615.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1750.0,
+    "year_profit_p50": 763.0,
+    "year_profit_p95": 3655.0,
+    "chance_losing_year": 0.325,
+    "worst_drop_p50": 1206.0,
+    "worst_drop_p95": 2489.0,
+    "chance_drop_over_2000": 0.133
+   },
+   "avg_size": 0.02,
+   "dsr": 0.882,
+   "pass": false,
+   "blocks_better": 1
+  },
+  "ensemble filter10_boost": {
+   "real": {
+    "trades": 9770,
+    "profit": 9748.0,
+    "per_year": 981.0,
+    "win": 0.262,
+    "max_dd": 4114.0,
+    "green_days": 0.3898,
+    "worst_day": -194.0,
+    "trades_per_day": 3.77,
+    "nights_held_avg": 1.14
+   },
+   "double": {
+    "trades": 9770,
+    "profit": 10740.0,
+    "per_year": 1081.0,
+    "win": 0.263,
+    "max_dd": 3960.0,
+    "green_days": 0.3963,
+    "worst_day": -194.0,
+    "trades_per_day": 3.77,
+    "nights_held_avg": 1.14
+   },
+   "last12_real": {
+    "trades": 369,
+    "profit": 2487.0,
+    "per_year": 2495.0,
+    "win": 0.312,
+    "max_dd": 1537.0,
+    "green_days": 0.4106,
+    "worst_day": -190.0,
+    "trades_per_day": 1.41,
+    "nights_held_avg": 0.95
+   },
+   "blocks_real": {
+    "2017-2019": -1260.0,
+    "2020-2022": 4397.0,
+    "2023-2026": 6611.0
+   },
+   "mc_real": {
+    "year_profit_p5": -1773.0,
+    "year_profit_p50": 826.0,
+    "year_profit_p95": 3859.0,
+    "chance_losing_year": 0.318,
+    "worst_drop_p50": 1212.0,
+    "worst_drop_p95": 2510.0,
+    "chance_drop_over_2000": 0.135
+   },
+   "avg_size": 0.02,
+   "dsr": 0.903,
+   "pass": false,
+   "blocks_better": 2
   },
   "ensemble q50": {
    "real": {
@@ -1993,7 +2205,7 @@
     "chance_drop_over_2000": 0.012
    },
    "avg_size": 0.021,
-   "dsr": 0.925,
+   "dsr": 0.93,
    "pass": false,
    "blocks_better": 1
   },
@@ -2046,7 +2258,7 @@
     "chance_drop_over_2000": 0.0
    },
    "avg_size": 0.023,
-   "dsr": 0.615,
+   "dsr": 0.628,
    "pass": false,
    "blocks_better": 1
   },
@@ -2099,7 +2311,7 @@
     "chance_drop_over_2000": 0.173
    },
    "avg_size": 0.019,
-   "dsr": 0.821,
+   "dsr": 0.83,
    "pass": false,
    "blocks_better": 1
   },
@@ -2152,7 +2364,7 @@
     "chance_drop_over_2000": 0.145
    },
    "avg_size": 0.022,
-   "dsr": 0.933,
+   "dsr": 0.938,
    "pass": false,
    "blocks_better": 2
   },
@@ -2205,7 +2417,7 @@
     "chance_drop_over_2000": 0.025
    },
    "avg_size": 0.024,
-   "dsr": 0.879,
+   "dsr": 0.886,
    "pass": false,
    "blocks_better": 1
   },
@@ -2258,7 +2470,7 @@
     "chance_drop_over_2000": 0.024
    },
    "avg_size": 0.028,
-   "dsr": 0.885,
+   "dsr": 0.892,
    "pass": false,
    "blocks_better": 1
   },
@@ -2311,7 +2523,7 @@
     "chance_drop_over_2000": 0.132
    },
    "avg_size": 0.021,
-   "dsr": 0.915,
+   "dsr": 0.921,
    "pass": false,
    "blocks_better": 2
   },
@@ -2364,7 +2576,7 @@
     "chance_drop_over_2000": 0.0
    },
    "avg_size": 0.016,
-   "dsr": 0.636,
+   "dsr": 0.652,
    "pass": false,
    "blocks_better": 1
   },
@@ -2417,7 +2629,7 @@
     "chance_drop_over_2000": 0.002
    },
    "avg_size": 0.012,
-   "dsr": 0.835,
+   "dsr": 0.845,
    "pass": false,
    "blocks_better": 1
   },
@@ -2470,7 +2682,7 @@
     "chance_drop_over_2000": 0.068
    },
    "avg_size": 0.019,
-   "dsr": 0.9,
+   "dsr": 0.907,
    "pass": false,
    "blocks_better": 1
   },
@@ -2523,7 +2735,7 @@
     "chance_drop_over_2000": 0.03
    },
    "avg_size": 0.025,
-   "dsr": 0.327,
+   "dsr": 0.34,
    "pass": false,
    "blocks_better": 1
   },
@@ -2576,7 +2788,7 @@
     "chance_drop_over_2000": 0.071
    },
    "avg_size": 0.019,
-   "dsr": 0.89,
+   "dsr": 0.897,
    "pass": false,
    "blocks_better": 1
   },
@@ -2629,7 +2841,7 @@
     "chance_drop_over_2000": 0.033
    },
    "avg_size": 0.024,
-   "dsr": 0.643,
+   "dsr": 0.656,
    "pass": false,
    "blocks_better": 1
   }
@@ -2643,7 +2855,7 @@
   "lgbm_decay": 0.688,
   "ensemble": 0.697
  },
- "dsr_v2.0": 0.899,
+ "dsr_v2.0": 0.906,
  "importance_top20": {
   "stop_atr": 0.124,
   "mac_vix_chg5": 0.0349,

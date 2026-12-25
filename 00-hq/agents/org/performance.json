@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T10:59:11Z",
+ "at": "2026-12-25T11:28:31Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -85,9 +85,9 @@
    "agent": "Product analyst",
    "role": "product-analyst",
    "dept": "product",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.5,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Pricing analyst",
@@ -110,7 +110,7 @@
    "role": "rnd-trend-scout",
    "dept": "rnd",
    "stars": 3.5,
-   "n": 55,
+   "n": 56,
    "rejected": 17
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T10:59:11Z",
+ "updated": "2026-12-25T11:28:31Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -936,10 +936,10 @@
   "product-analyst": {
    "name": "Product analyst",
    "dept": "product",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.39,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -951,7 +951,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.17,
+   "score": 3.18,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -972,11 +972,11 @@
   "rnd-trend-scout": {
    "name": "Trend scout",
    "dept": "rnd",
-   "tasks": 55,
-   "good": 31,
+   "tasks": 56,
+   "good": 32,
    "stars": 3.5,
-   "score": 3.32,
-   "rank_score": 0.4327,
+   "score": 3.33,
+   "rank_score": 0.4414,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1263,7 +1263,7 @@
    "tasks": 5,
    "good": 1,
    "stars": 3.0,
-   "score": 2.99,
+   "score": 3.0,
    "rank_score": 0.0362,
    "provisional": true,
    "action": "keep",
@@ -1851,7 +1851,7 @@
    "tasks": 5,
    "good": 0,
    "stars": 3.0,
-   "score": 3.04,
+   "score": 3.05,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2132,8 +2132,8 @@
  "company_mean": 0.598,
  "dept_mean": {
   "exec": 0.468,
-  "product": 0.386,
-  "rnd": 0.517,
+  "product": 0.392,
+  "rnd": 0.52,
   "eng": 0.437,
   "quality": 0.436,
   "security": 0.35,

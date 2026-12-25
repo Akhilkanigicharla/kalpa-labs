@@ -2651,6 +2651,38 @@
    "rice": 0.0,
    "id": "IDEA0165",
    "at": "2026-12-25T11:00:28Z"
+  },
+  {
+   "title": "Trend Scout Market Insights API",
+   "kind": "api",
+   "why": "Turns the high‑volume internal Trend Scout tool (56 tasks, 32 good outputs, 3.5★) into a sellable subscription service that delivers curated market‑trend data to external clients, increasing professionalism and recurring revenue.",
+   "by": "rnd-gate",
+   "reach": 56.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0166",
+   "at": "2026-12-25T11:29:36Z"
+  },
+  {
+   "title": "Rapid Prototype Generation API",
+   "kind": "api",
+   "why": "Leverages the Prototype Engineer's proven capability (49 tasks, 21 good outputs, 3.0★) to provide an on‑demand low‑code prototype generation service for startups, creating a new monetizable product line and improving perceived reliability of Kalpa's R&D output.",
+   "by": "rnd-gate",
+   "reach": 49.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0167",
+   "at": "2026-12-25T11:29:36Z"
   }
  ]
 }

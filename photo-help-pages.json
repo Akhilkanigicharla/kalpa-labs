@@ -1,0 +1,18 @@
+{
+ "id": "photo-help-pages",
+ "title": "Photo Studio: five help answers for ID photos",
+ "waits": "team",
+ "world": "b2",
+ "next": [
+  "Write five help answers of at most 80 words each: taking the photo at home, the background, the right size for a form, a photo that was refused, where the photo goes (it stays on the phone). Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises."
+ ],
+ "read": [
+  "02-jobcard/apps/photo-studio/README.md"
+ ],
+ "role": "cs-kb-writer",
+ "checker": "content-fact-checker",
+ "proof": "five answers, each naming its file",
+ "status": "open",
+ "touched": "2026-12-25T07:12:38+00:00",
+ "at": "2026-12-25T07:12:38+00:00"
+}

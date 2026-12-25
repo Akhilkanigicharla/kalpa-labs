@@ -3171,6 +3171,38 @@
    "rice": 0.0,
    "id": "IDEA0198",
    "at": "2026-12-25T21:30:35Z"
+  },
+  {
+   "title": "Fix Prototype Engineer reliability to reduce R&D waste",
+   "kind": "reliability",
+   "why": "Prototype engineer has the highest task volume (49) but the lowest success rate (21/49 ~43%) and lowest star rating (3.0). Improving this bottleneck directly increases the throughput of viable products and reduces wasted effort on failed prototypes.",
+   "by": "rnd-gate",
+   "reach": 49.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0199",
+   "at": "2026-12-25T21:57:58Z"
+  },
+  {
+   "title": "Activate Idea Generator to feed the pipeline",
+   "kind": "process",
+   "why": "Idea Generator has 0 tasks and 0 good results, indicating it is currently unused or broken. Activating this stage ensures a steady stream of inputs for the Prototype Engineer, addressing the upstream gap in the R&D workflow.",
+   "by": "rnd-gate",
+   "reach": 0.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0200",
+   "at": "2026-12-25T21:57:58Z"
   }
  ]
 }

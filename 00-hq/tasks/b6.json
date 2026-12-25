@@ -757,7 +757,7 @@
   "role": "sales-solutions",
   "checker": "content-fact-checker",
   "proof": "under 200 words, numbers marked as an example",
-  "updated": "2026-12-25T09:39:40Z",
+  "updated": "2026-12-25T09:55:36Z",
   "kind": "reasoning",
   "model": "gemini-3.8-flash",
   "vmodel": "openai/gpt-oss-120b",
@@ -770,6 +770,7 @@
   "tries": 2,
   "vigil_notes": "FIX:\n- Expand the draft to walk through the entire client workflow: upload usage export → free “LLM Bill X‑ray” (2‑page report) → audit purchase (₹4,999) → monthly subscription options (₹1,999/₹4,999/₹7,999) → delivery of DPDP + ISO 42001 + EU AI Act evidence pack.\n- List sample line‑item breakdowns (e.g., total tokens, model‑type cost, infrastructure overhead, compliance pack fee) with placeholder numbers, clearly marked as illustrative.\n- State the limits of the free X‑ray (e.g., up to 2 reports per month, no private prompt data) and the paid audit scope.\n- Include the pricing tiers exactly as in the repo (₹4,999 audit, then monthly plans) and note the need for a paid Claude plan only for custom skills if relevant, without implying a sale beyond what’s listed.\n- Ensure every added fact is either directly sourced from the repo files or marked UNVERIFIED; avoid any unverified claims, personal data, or promotional language not allowed by the rules.",
   "draft_prev": "*Note: The figures below are a hypothetical example to demonstrate how usage breakdown works.*\n\n### Sample AI Bill Breakdown\n\n* **Biggest Line**: The largest cost chunk typically traces to high-volume model generation across your active user base, as Ledger Peaks analyses LLM spend per customer (`06-finops/PLAN.md`).\n* **Why It Grew**: Token counts climb rapidly when applications send repetitive background prompts and full conversation histories with every turn.\n* **First Cut to Try**: Route standard queries to smaller models and trim redundant prompt context before calling the API.\n* **What the Tool Cannot See**: Ledger Peaks reads log metadata only and never receives actual prompt text or private messages (`06-finops/PLAN.md`). It cannot see the private text your users typed.\n\n*Note: This breakdown is an illustrative example, not a definitive bill.*",
-  "best_rank": 14
+  "best_rank": 14,
+  "last_error": "no model answered"
  }
 ]

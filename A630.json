@@ -1,0 +1,11 @@
+{
+ "id": "A630",
+ "title": "Gold learning loop: reads, builds, judges and shadow-runs gold rules by itself",
+ "next": [
+  "read the first full run of gold-learn.yml on branch gold-learn-loop, fix, open the pull request"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T12:52:46+00:00",
+ "at": "2026-12-25T12:52:46+00:00"
+}

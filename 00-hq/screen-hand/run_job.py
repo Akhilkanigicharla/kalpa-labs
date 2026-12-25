@@ -22,8 +22,9 @@ import time
 HERE = pathlib.Path(__file__).resolve().parent
 ALLOWED_MODES = ("guide", "dry-run")
 MAX_SECONDS_CAP = 600
-# Our own public sites, from the repo's own records (site map, health checks, product READMEs). Nothing else is ever opened.
-OWN_HOSTS = {"kalpalabs.dpdns.org", "kalpa-botbhai.netlify.app", "kalpa-qr.netlify.app", "pinveil.netlify.app", "ledger-peaks.netlify.app"}
+# Our own public sites. Nothing else is ever opened. (25 Dec 2026: kalpa-qr / pinveil / ledger-peaks .netlify.app, named in
+# those apps' own files, were never ours: placeholders nobody holds. They show Netlify's "Site not found" and are not listed.)
+OWN_HOSTS = {"kalpalabs.dpdns.org", "kalpa-botbhai.netlify.app"}
 HOST_RE = re.compile(r"^[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)+$")
 
 

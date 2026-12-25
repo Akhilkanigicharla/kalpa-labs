@@ -7,12 +7,14 @@
  "model": "ollama:qwen2.5vl:7b",
  "look_text": "You are a first-time customer. Does this page show any error or look broken? What is its main heading and what does the main button say? Answer in three short lines.",
  "no_page": {
+  "Kalpa QR": "never deployed; planned for /apps/qr/ on our site. The netlify.app address in its files is a placeholder nobody holds",
+  "PinVeil": "held off the live site until Akhil has seen the rebuild; planned for /pinveil/. Its netlify.app address is a placeholder too",
+  "Ledger Peaks": "never deployed; its netlify.app address is a placeholder",
+  "Jyotish": "staged for /apps/jyotish/, not live",
+  "Bhasha Kids": "staged for /apps/bhasha-kids/, not live",
   "JobCard": "no public page in the repo's records",
-  "Photo Studio": "built, not deployed anywhere",
-  "Jyotish": "built, not deployed anywhere",
-  "Bhasha Kids": "built, not deployed anywhere",
   "Telugu Deals": "runs on Telegram only; no page of our own",
-  "Chart Story": "a skill, no page of its own"
+  "Chart Story": "sold on the Map Story page; no page of its own"
  },
  "jobs": {
   "home": {
@@ -99,37 +101,13 @@
    "max_seconds": 420,
    "sells": true
   },
-  "qr": {
-   "name": "Kalpa QR",
-   "world": "b8",
-   "what": "look at Kalpa QR like a first-time customer",
-   "url": "https://kalpa-qr.netlify.app/",
+  "photo-studio": {
+   "name": "Photo Studio",
+   "world": "b2",
+   "what": "look at Photo Studio like a first-time customer",
+   "url": "https://kalpalabs.dpdns.org/apps/photo/",
    "hosts": [
-    "kalpa-qr.netlify.app"
-   ],
-   "mode": "guide",
-   "max_seconds": 420,
-   "sells": true
-  },
-  "pinveil": {
-   "name": "PinVeil",
-   "world": "b8",
-   "what": "look at PinVeil like a first-time customer",
-   "url": "https://pinveil.netlify.app/",
-   "hosts": [
-    "pinveil.netlify.app"
-   ],
-   "mode": "guide",
-   "max_seconds": 420,
-   "sells": true
-  },
-  "ledger-peaks": {
-   "name": "Ledger Peaks",
-   "world": "b6",
-   "what": "look at Ledger Peaks like a first-time customer",
-   "url": "https://ledger-peaks.netlify.app/",
-   "hosts": [
-    "ledger-peaks.netlify.app"
+    "kalpalabs.dpdns.org"
    ],
    "mode": "guide",
    "max_seconds": 420,

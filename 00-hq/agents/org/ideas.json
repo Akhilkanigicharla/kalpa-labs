@@ -2279,6 +2279,38 @@
    "rice": 0.0,
    "id": "IDEA0142",
    "at": "2026-12-25T00:55:14Z"
+  },
+  {
+   "title": "Fix Prototype Engineer Reliability",
+   "kind": "reliability",
+   "why": "Prototype engineer has the highest task volume (49) but the lowest rating (3.0 stars) and lowest success rate (21/49 ~43%). This indicates a high failure rate in building deliverables, which likely leads to lost sales or rework. Improving this agent's success rate is the most direct way to increase reliability and revenue.",
+   "by": "rnd-gate",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0143",
+   "at": "2026-12-25T01:24:13Z"
+  },
+  {
+   "title": "Activate Idle R&D Agents",
+   "kind": "process",
+   "why": "Idea generator, Market validation analyst, Revenue modeller, and Experiment designer have 0 tasks and 0 good results. These agents are currently unused assets. Activating them to support the active agents (Trend scout, Prototype engineer) would create a more professional and reliable end-to-end R&D pipeline, potentially increasing the quality of the 31 good tasks from Trend scout.",
+   "by": "rnd-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0144",
+   "at": "2026-12-25T01:24:13Z"
   }
  ]
 }

@@ -73,52 +73,64 @@
   "official_only": true
  },
  "topics_detail": {
-  "AP, India & World Current Affairs, Static GK, Awards, Sports & Schemes": [
+  "AP & India Current Affairs: schemes, governance, awards, sports & environment": [
    {
     "en": "Andhra Pradesh & India Current Affairs + State Welfare Schemes",
     "te": "ఆంధ్రప్రదేశ్, భారత వర్తమాన అంశాలు, రాష్ట్ర సంక్షేమ పథకాలు"
    },
    {
-    "en": "Static GK: History, Geography, Polity, Economy, Awards & Sports",
-    "te": "స్టాటిక్ GK: చరిత్ర, భూగోళం, రాజనీతి, ఆర్థిక, అవార్డులు, క్రీడలు"
+    "en": "Governance, Awards, Sports, Science & Environment Updates",
+    "te": "పరిపాలన, అవార్డులు, క్రీడలు, సైన్స్, పర్యావరణ అంశాలు"
    }
   ],
-  "History of Education in India, Committees, NEP 2020, RTE Act 2009 & NCF": [
+  "Static GK: Indian & Andhra Pradesh History, Geography, Polity and Economy": [
+   {
+    "en": "Indian History, National Movement, Constitution, Polity & Economy",
+    "te": "భారత చరిత్ర, జాతీయోద్యమం, రాజ్యాంగం, రాజనీతి, ఆర్థిక వ్యవస్థ"
+   },
+   {
+    "en": "India & AP Geography + AP History, Culture & Literature",
+    "te": "భారత-AP భూగోళశాస్త్రం, AP చరిత్ర, సంస్కృతి, సాహిత్యం"
+   }
+  ],
+  "History of Education in India, Teacher Empowerment & Constitutional Provisions": [
    {
     "en": "Pre- & Post-Independence Education Committees (Macaulay to Kothari)",
     "te": "స్వాతంత్ర్య పూర్వ, అనంతర విద్యా కమిటీలు (మెకాలే నుండి కొఠారి వరకు)"
    },
    {
-    "en": "Constitutional Provisions for Education, RTE Act 2009 & Child Rights",
-    "te": "విద్యకు రాజ్యాంగ రక్షణలు, RTE చట్టం 2009, బాలల హక్కులు"
-   },
-   {
-    "en": "NCF 2005, NEP 2020, SCERT, NCERT, DIET & Teacher Empowerment",
-    "te": "NCF 2005, NEP 2020, SCERT, NCERT, DIET, ఉపాధ్యాయ సాధికారత"
+    "en": "Constitutional Provisions for Education, SCERT, NCERT, DIET & Teacher Empowerment",
+    "te": "విద్యకు రాజ్యాంగ రక్షణలు, SCERT, NCERT, DIET, ఉపాధ్యాయ సాధికారత"
    }
   ],
-  "Growth & Development, Learning Theories, Intelligence, Personality & Guidance": [
+  "RTE Act 2009, NCF 2005, NEP 2020 & Child Rights": [
    {
-    "en": "Human Growth & Development: Infancy, Childhood & Adolescence",
-    "te": "మానవ పెరుగుదల, వికాసం: శైశవ, బాల్య, కౌమార దశలు"
+    "en": "RTE Act 2009 (Sections, Pupil-Teacher Ratio, Free Education) & Child Rights",
+    "te": "విద్యా హక్కు చట్టం 2009, బాలల హక్కులు"
    },
+   {
+    "en": "NCF 2005, NEP 2020 (5+3+3+4 Structure, FLN) & School Curriculum",
+    "te": "NCF 2005, NEP 2020 (5+3+3+4 విధానం, FLN), పాఠ్యప్రణాళిక"
+   }
+  ],
+  "Child Development & Individual Differences (Primary Stage)": [
+   {
+    "en": "Human Growth & Development: Infancy, Childhood & Primary Stage",
+    "te": "మానవ పెరుగుదల, వికాసం: శైశవ, బాల్య దశలు"
+   },
+   {
+    "en": "Individual Differences: Intelligence, Aptitude, Personality & Creativity",
+    "te": "వైయక్తిక భేదాలు: ప్రజ్ఞ, సహజ సామర్థ్యం, మూర్తిమత్వం, సృజనాత్మకత"
+   }
+  ],
+  "Learning Theories, Intelligence, Personality, Motivation & Inclusive Education": [
    {
     "en": "Learning Theories (Pavlov, Skinner, Thorndike, Piaget, Vygotsky)",
     "te": "అభ్యసన సిద్ధాంతాలు (పావ్‌లోవ్, స్కిన్నర్, థార్న్‌డైక్, పియాజె, వైగాట్స్కీ)"
    },
    {
-    "en": "Intelligence, Personality, Motivation, Memory & Mental Health",
-    "te": "ప్రజ్ఞ, మూర్తిమత్వం, ప్రేరణ, స్మృతి, మానసిక ఆరోగ్యం"
-   }
-  ],
-  "Classroom Implications, Learning Disabilities, Adjustment & Inclusive Education": [
-   {
-    "en": "Classroom Implications of Psychology, Adjustment & Defense Mechanisms",
-    "te": "తరగతి గదిలో మనోవిజ్ఞాన అన్వయం, సర్దుబాటు, రక్షక తంత్రాలు"
-   },
-   {
-    "en": "Learning Disabilities (Dyslexia, Dyscalculia) & Inclusive Education",
-    "te": "అభ్యసన వైకల్యాలు (డిస్లెక్సియా, డిస్కాల్కులియా), సమ్మిళిత విద్య"
+    "en": "Motivation, Memory, Learning Disabilities (Dyslexia) & Inclusive Education",
+    "te": "ప్రేరణ, స్మృతి, అభ్యసన వైకల్యాలు, సమ్మిళిత విద్య"
    }
   ],
   "Language I (Telugu etc.): content + methodology": [

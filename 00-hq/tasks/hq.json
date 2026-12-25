@@ -2857,8 +2857,18 @@
   "role": "mkt-ads",
   "checker": "mkt-gate",
   "proof": "one plan, one stop rule, cost shown as a choice",
-  "updated": "2026-12-25T14:08:41Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T14:23:37Z",
+  "kind": "mkt_plan",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "price ₹500 is not in the price files or the repo files given",
+   "price ₹350 is not in the price files or the repo files given"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- price ₹500 is not in the price files or the repo files given\n- price ₹350 is not in the price files or the repo files given",
+  "draft_prev": "Sir—if we spend ₹1,000, we don't test the waters. We dive.\n\n**The Ad Test Plan**\n\n*   **Budget**—₹1,000 (Source: Task)\n*   **Target**—Map Story + Chart Story bundle (₹499) (Source: COMPANY FACTS)\n*   **Platform**—Instagram Reels (India only)\n*   **Why**—Visual impact. A moving map—instant hook. High intent. Low friction.\n*   **Stop rule**—Zero sales after ₹500 spent. Or CPA > ₹350.\n\n**Creative Note**\nMust state: Requires paid Claude plan with code execution.\n\nReady for your yes.",
+  "best_rank": -2
  },
  {
   "id": "W-first-sales-deal-desk",
@@ -2877,7 +2887,9 @@
   "created": "2026-12-25T12:56:28+00:00",
   "role": "sales-deal-desk",
   "checker": "exec-gatekeeper",
-  "proof": "each mismatch quotes both files"
+  "proof": "each mismatch quotes both files",
+  "updated": "2026-12-25T14:24:22Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-rnd-revenue-modeller",

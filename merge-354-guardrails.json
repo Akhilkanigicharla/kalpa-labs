@@ -1,0 +1,13 @@
+{
+ "id": "merge-354-guardrails",
+ "title": "Merge PR 354 (keep company-facts guardrails uncuttable + gate the cap + test_craft in CI) once green",
+ "next": [
+  "354 is a draft off current main; local tests all pass (test_quality 14/14, test_craft 10/10, facts tests green)",
+  "When CI is green and mergeable: mark ready (gh api -X POST repos/Akhilkanigicharla/kalpa-labs/pulls/354/ccr/ready_for_review) then direct REST squash merge",
+  "No new price or rule changed; reorder + test hardening only — safe to merge on CI green without a new yes (it is the robustness follow-up the coordinator scoped after 306)"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T11:48:40+00:00",
+ "at": "2026-12-25T11:48:40+00:00"
+}

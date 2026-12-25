@@ -1,11 +1,14 @@
 {
  "id": "gold-quant-326",
- "title": "Gold v2.7 final brain for the demo",
+ "title": "Final gold brain v2.7 on the demo",
  "next": [
-  "Install preset Demo_v27_final_10K.set on the demo from branch gold-quant-brain (PR 326) before Mon 28 Dec 4:30 AM IST, read the 'final brain on' log line, then build the rest of Install all group by group (Tue 29 Dec to Sat 2 Jan)"
+  "check the demo install, run 51790439751 of gold-bot-deploy.yml: log line 'final brain on: 103 inputs', preset Demo_v27_final_10K.set, fresh market file, before Monday 28 Dec 4:30 AM IST",
+  "if it failed, keep or restore preset Demo_v26b_rule_10K.set",
+  "evenings of 28, 29 and 30 Dec: the demo's real result with every loser"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T13:01:10+00:00",
+ "touched": "2026-12-25T13:32:47+00:00",
+ "world": "b7",
  "at": "2026-12-25T07:14:56+00:00"
 }

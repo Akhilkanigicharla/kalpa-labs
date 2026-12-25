@@ -7,15 +7,15 @@
 (function () {
   "use strict";
   var T = {
-    en: { pH: "Picture code (new)", pPick: "Choose a picture", pNote: "Your picture becomes the whole code. It stays on this phone.",
+    en: { pOk: "Read on this phone in 6 views: big, small print, blur, tilt and faded ink. Some scanner apps read picture codes less well; Clearer reads in more of them.", pOkClear: "Read on this phone in 6 views: big, small print, blur, tilt and faded ink.", pH: "Picture code (new)", pPick: "Choose a picture", pNote: "Your picture becomes the whole code. It stays on this phone.",
       pPic: "More picture", pClear: "Clearer", pOff: "Remove picture", pUpi: "UPI codes use the clearer version, so every phone reads the payee right. Scan it with your UPI app and check the name before you print.",
       pStep: "That picture was too busy to read in every check, so the clearer version is shown.", pBusy: "This picture is too busy to make a code that reads in every check. Try a simpler picture with a plain background; the plain design is back.",
       p2ok: "A second reader on this phone (Android's) read it too.", p2no: "Android's own reader on this phone could not read it. Try the clearer version before printing.", pBad: "That picture could not be opened. Use a PNG, JPG or WebP under 8 MB." },
-    te: { pH: "చిత్రంతో కోడ్ (కొత్తది)", pPick: "చిత్రం ఎంచుకోండి", pNote: "మీ చిత్రమే మొత్తం కోడ్ అవుతుంది. అది ఈ ఫోన్‌లోనే ఉంటుంది.",
+    te: { pOk: "ఈ ఫోన్‌లో 6 రకాలుగా చదివాం: పెద్దగా, చిన్న ప్రింట్, మసక, వంకర, వెలిసిన రంగు. కొన్ని స్కానర్ యాప్‌లు చిత్ర కోడ్‌లను సరిగా చదవవు; మరింత స్పష్టమైన రూపం ఎక్కువ యాప్‌లలో చదవబడుతుంది.", pOkClear: "ఈ ఫోన్‌లో 6 రకాలుగా చదివాం: పెద్దగా, చిన్న ప్రింట్, మసక, వంకర, వెలిసిన రంగు.", pH: "చిత్రంతో కోడ్ (కొత్తది)", pPick: "చిత్రం ఎంచుకోండి", pNote: "మీ చిత్రమే మొత్తం కోడ్ అవుతుంది. అది ఈ ఫోన్‌లోనే ఉంటుంది.",
       pPic: "ఎక్కువ చిత్రం", pClear: "మరింత స్పష్టంగా", pOff: "చిత్రం తీసేయండి", pUpi: "ప్రతి ఫోన్ చెల్లింపు పేరు సరిగ్గా చదవాలని UPI కోడ్‌లు స్పష్టమైన రూపంలోనే వస్తాయి. ప్రింట్ చేసే ముందు మీ UPI యాప్‌తో స్కాన్ చేసి పేరు చూడండి.",
       pStep: "ఆ చిత్రం అన్ని పరీక్షల్లో చదవడానికి చాలా గజిబిజిగా ఉంది, కాబట్టి స్పష్టమైన రూపం చూపిస్తున్నాం.", pBusy: "ఈ చిత్రం చాలా గజిబిజిగా ఉంది, అన్ని పరీక్షల్లో చదివే కోడ్ రాదు. సాదా నేపథ్యం ఉన్న సరళమైన చిత్రం వాడండి; సాదా డిజైన్ తిరిగి వచ్చింది.",
       p2ok: "ఈ ఫోన్‌లోని రెండో రీడర్ (Android) కూడా చదివింది.", p2no: "ఈ ఫోన్‌లోని Android రీడర్ చదవలేకపోయింది. ప్రింట్ చేసే ముందు స్పష్టమైన రూపం వాడండి.", pBad: "ఆ చిత్రం తెరవలేకపోయాం. 8 MB లోపు PNG, JPG లేదా WebP వాడండి." },
-    hi: { pH: "तस्वीर वाला कोड (नया)", pPick: "तस्वीर चुनें", pNote: "आपकी तस्वीर ही पूरा कोड बनती है। वह इसी फ़ोन पर रहती है।",
+    hi: { pOk: "इस फ़ोन पर 6 तरह से पढ़ा: बड़ा, छोटा प्रिंट, धुंधला, तिरछा और फीकी स्याही। कुछ स्कैनर ऐप तस्वीर वाले कोड कम अच्छे से पढ़ते हैं; साफ़ रूप ज़्यादा ऐप में पढ़ा जाता है।", pOkClear: "इस फ़ोन पर 6 तरह से पढ़ा: बड़ा, छोटा प्रिंट, धुंधला, तिरछा और फीकी स्याही।", pH: "तस्वीर वाला कोड (नया)", pPick: "तस्वीर चुनें", pNote: "आपकी तस्वीर ही पूरा कोड बनती है। वह इसी फ़ोन पर रहती है।",
       pPic: "ज़्यादा तस्वीर", pClear: "ज़्यादा साफ़", pOff: "तस्वीर हटाएँ", pUpi: "UPI कोड साफ़ रूप में ही बनते हैं, ताकि हर फ़ोन पाने वाले का नाम सही पढ़े। प्रिंट से पहले अपने UPI ऐप से स्कैन करके नाम देखें।",
       pStep: "वह तस्वीर हर जाँच में पढ़ने के लिए बहुत भरी हुई थी, इसलिए साफ़ रूप दिखाया है।", pBusy: "यह तस्वीर बहुत भरी हुई है, हर जाँच में पढ़ा जाने वाला कोड नहीं बनता। सादी पृष्ठभूमि वाली सरल तस्वीर आज़माएँ; सादा डिज़ाइन वापस आ गया है।",
       p2ok: "इस फ़ोन के दूसरे रीडर (Android) ने भी पढ़ा।", p2no: "इस फ़ोन का Android रीडर नहीं पढ़ पाया। प्रिंट से पहले साफ़ रूप आज़माएँ।", pBad: "वह तस्वीर नहीं खुली। 8 MB से छोटी PNG, JPG या WebP इस्तेमाल करें।" }
@@ -46,6 +46,8 @@
       return c;
     },
     mods: function (rows) { return rows.length + 2 * P.QUIET; },
+    /** The line under a code that read: only what was checked, and which version it is. */
+    okText: function () { return eff === "clear" ? t().pOkClear : t().pOk; },
     /** A camera view missed: picture -> clear -> plain. Returns true when it changed something and redraws. */
     failed: function (text) {
       if (P.modeFor(text, mode) === "picture") { mode = "clear"; note = t().pStep; paint(); return true; }

@@ -181,5 +181,5 @@ p,li,dd{text-wrap:pretty}
 .look{display:grid;justify-items:center;gap:4px;min-height:44px;padding:8px 4px;border:1px solid var(--rule);border-radius:var(--r-m);background:#FFFFFF;color:var(--fg);font:600 14px/1.2 var(--f-body);cursor:pointer}
 .look img{width:44px;height:44px}.look[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)}
 .quick-sw{justify-content:center}#dOk.good{color:var(--ok);font-weight:600}
-.d-pic{padding:12px;margin:0 0 12px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--soft)}.d-pic .d-label{margin-top:0}
+.d-pic #dPicOff{margin-top:16px}.d-pic #pMode{margin-top:12px}.d-pic{padding:12px;margin:0 0 12px;border:1px solid var(--rule);border-radius:var(--r-m);background:var(--soft)}.d-pic .d-label{margin-top:0}
 .pic-on .quick,.pic-on #design .d-body > :not(.d-pic):not(.err):not(.d-for){display:none}

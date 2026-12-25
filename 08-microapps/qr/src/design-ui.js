@@ -106,7 +106,7 @@
       if (mine !== gen) return;
       var r = scans(c, cur.text, KD.mods);
       if (pic && r === false && KD.picture.failed(cur.text)) return draw();   // too busy: clearer version, then plain
-      ok.textContent = r === null ? "" : r ? t.ok : t.bad; ok.className = "note " + (r ? "good" : "warn");
+      ok.textContent = r === null ? "" : r ? (pic ? KD.picture.okText() : t.ok) : t.bad; ok.className = "note " + (r ? "good" : "warn");
       if (pic && r) KD.picture.second(c, cur.text);
     });
   }

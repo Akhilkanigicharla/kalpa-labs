@@ -2,21 +2,22 @@
    Method: halftone QR (Chu et al., "Halftone QR Codes", ACM SIGGRAPH Asia 2013, and the centre-sampling idea in
    J. C. Lucero's browser generator, Hackaday 6 Nov 2026). Written here from the published idea; no code copied.
    - Every module is split into sub x sub cells. Scanners read a module at its centre, so the centre core x core cells
-     always carry the module's true colour; the cells around it show the picture, dithered (4 x 4 Bayer).
+     always carry the module's true colour; the cells around it keep the photo's own colour and light, leaned towards
+     the module's colour (continuous tone, not dots: dots turned photos into grey noise at phone size).
    - Finder, timing, alignment, format and version modules are drawn whole and solid: readers lock onto them.
    - Error correction is always H (30%) and the quiet zone is 4 modules of white.
-   - Dark cells are the picture's colour pulled down to a luminance of 0.18 or less, light cells pulled up to 0.80 or
-     more; core cells go further (0.10 / 0.90), so the code keeps its contrast in colour.
+   - Core cells are the picture's colour pulled down to a luminance of 0.10 or up to 0.90, so the code keeps its
+     contrast in colour.
    Whether a result scans is decided by reading it back (design-ui.js views, and test/picture.test.js with jsQR and
    ZXing), never assumed. Pure JS, no DOM: Node runs the same code in the tests. */
 (function (root) {
   "use strict";
   var QUIET = 4;
-  var BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5].map(function (v) { return (v + 0.5) / 16; });
   // picture: more of the photo shows (core 1 of 3 cells); clear: the core is 3 of 5 cells, for busy pictures and UPI.
-  // lean: the cells around the core lean this far towards the module's own colour, so a blurred camera still averages
-  // most modules the right way (readers like OpenCV average a whole module).
-  var MODES = { picture: { sub: 3, core: 1, minType: 5, lean: 0.2 }, clear: { sub: 5, core: 3, minType: 3, lean: 0.35 } };
+  // lean: the cells around the core lean this far towards the module's own colour. Measured 25 Dec 2026 on 7 free
+  // photos (test/picture.test.js and the contact sheet): picture mode reads in jsQR and ZXing down to 3 px per module
+  // and through blur; clear mode reads in OpenCV too (it averages a whole module), at the cost of a fainter picture.
+  var MODES = { picture: { sub: 3, core: 1, minType: 5, lean: 0.2 }, clear: { sub: 5, core: 3, minType: 3, lean: 0.8 } };
 
   /** Which modules belong to the code's fixed parts (ISO/IEC 18004): those are never touched by the picture. */
   function fixedMask(n, aligns) {
@@ -34,6 +35,9 @@
   // Pull a colour down (dark) or up (light) until its luminance passes the limit, keeping its hue.
   function toDark(rgb, lim) { var l = luma(rgb[0], rgb[1], rgb[2]); if (l <= lim) return rgb; var k = lim / Math.max(l, 1e-6); return [rgb[0] * k, rgb[1] * k, rgb[2] * k]; }
   function toLight(rgb, lim) { var l = luma(rgb[0], rgb[1], rgb[2]); if (l >= lim) return rgb; var a = (lim - l) / (1 - l); return [rgb[0] + (255 - rgb[0]) * a, rgb[1] + (255 - rgb[1]) * a, rgb[2] + (255 - rgb[2]) * a]; }
+
+  // Set a colour's luminance to exactly l (0..1), keeping its hue: darker by scaling, lighter by mixing with white.
+  function toLuma(rgb, l) { var cur = luma(rgb[0], rgb[1], rgb[2]); return l <= cur ? toDark(rgb, l) : toLight(rgb, l); }
 
   /** Picture { w, h, data: RGBA } -> S x S colours, cover-fit and centred (box average over each cell). */
   function sample(img, S) {
@@ -67,8 +71,10 @@
     for (var y = 0; y < S; y++) for (var x = 0; x < S; x++) {
       var r = Math.floor(y / sub), c = Math.floor(x / sub), bit = rows[r][c] ? 0 : 1, k = y * S + x, v;
       var inCore = (y % sub) >= c0 && (y % sub) < c0 + core && (x % sub) >= c0 && (x % sub) < c0 + core;
-      // ordered (Bayer) dither: unlike error diffusion it carries nothing to the next cell, so the lean holds
-      v = fixed[r][c] || inCore ? bit : (T[k] + (bit ? M.lean : -M.lean) > BAYER[(y % 4) * 4 + (x % 4)] ? 1 : 0);
+      // tone: the cells around the core keep the photo's own light, leaned towards the module's colour (no dots, so the
+      // picture stays recognisable at phone size); v (light or dark) is only used for the busy count
+      if (fixed[r][c] || inCore) { T[k] = bit; v = bit; }
+      else { T[k] = T[k] * (1 - M.lean) + bit * M.lean; v = T[k] >= 0.5 ? 1 : 0; }
       out[k] = v;
       modLight[r * n + c] += v;
     }
@@ -83,8 +89,8 @@
     for (y = 0; y < S; y++) for (x = 0; x < S; x++) {
       var kk = y * S + x, rgb = opts.mono ? null : [col[kk * 3], col[kk * 3 + 1], col[kk * 3 + 2]], mr = Math.floor(y / sub), mc = Math.floor(x / sub);
       var strong = fixed[mr][mc] || ((y % sub) >= c0 && (y % sub) < c0 + core && (x % sub) >= c0 && (x % sub) < c0 + core), px;
-      if (out[kk]) px = rgb ? toLight(rgb, strong ? 0.9 : 0.8) : [255, 255, 255];
-      else px = fixed[mr][mc] ? ink : rgb ? toDark(rgb, strong ? 0.1 : 0.18) : ink;
+      if (strong) px = out[kk] ? (rgb && !fixed[mr][mc] ? toLight(rgb, 0.9) : [255, 255, 255]) : (fixed[mr][mc] || !rgb ? ink : toDark(rgb, 0.1));
+      else { var g = Math.round(T[kk] * 255); px = rgb ? toLuma(rgb, T[kk]) : [g, g, g]; }
       var o = ((y + Q) * W + (x + Q)) * 4; data[o] = px[0]; data[o + 1] = px[1]; data[o + 2] = px[2];
     }
     return { size: W, sub: sub, data: data, busy: picMods ? wrong / picMods : 0 };

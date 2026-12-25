@@ -79,3 +79,40 @@ test("the code's fixed parts (corner squares, timing, alignment) are drawn whole
   // quiet zone stays white
   for (let i = 0; i < q * b.size; i++) assert.strictEqual(b.data[i * 4], 255);
 });
+
+// 25 Dec 2026 review: a code that reads but shows nobody's picture is a failure too. Shrink the finished code (quiet
+// zone off) and the photo (centre square, as the code crops it) to 16 x 16 grey and compare them (Pearson r).
+function grey16(px, size, x0, y0, side) {
+  const out = [];
+  for (let gy = 0; gy < 16; gy++) for (let gx = 0; gx < 16; gx++) {
+    let s = 0, k = 0;
+    for (let y = Math.floor(y0 + gy * side / 16); y < Math.floor(y0 + (gy + 1) * side / 16); y++)
+      for (let x = Math.floor(x0 + gx * side / 16); x < Math.floor(x0 + (gx + 1) * side / 16); x++) { const i = (y * size + x) * 4; s += px[i] * 0.2126 + px[i + 1] * 0.7152 + px[i + 2] * 0.0722; k++; }
+    out.push(s / k);
+  }
+  return out;
+}
+function pearson(a, b) {
+  const ma = a.reduce((x, y) => x + y) / a.length, mb = b.reduce((x, y) => x + y) / b.length;
+  let n = 0, da = 0, db = 0;
+  for (let i = 0; i < a.length; i++) { n += (a[i] - ma) * (b[i] - mb); da += (a[i] - ma) ** 2; db += (b[i] - mb) ** 2; }
+  return n / Math.sqrt(da * db);
+}
+function likeness(mode) {
+  const { b } = make(MENU, mode), q = P.QUIET * b.sub, inner = b.size - 2 * q;
+  const side = Math.min(img.w, img.h), src = [];
+  for (let gy = 0; gy < 16; gy++) for (let gx = 0; gx < 16; gx++) {
+    let s = 0, k = 0;
+    for (let y = Math.floor(gy * side / 16); y < Math.floor((gy + 1) * side / 16); y++)
+      for (let x = Math.floor((img.w - side) / 2 + gx * side / 16); x < Math.floor((img.w - side) / 2 + (gx + 1) * side / 16); x++) { const i = (y * img.w + x) * 4; s += img.data[i] * 0.2126 + img.data[i + 1] * 0.7152 + img.data[i + 2] * 0.0722; k++; }
+    src.push(s / k);
+  }
+  return pearson(grey16(b.data, b.size, q, q, inner), src);
+}
+
+test("the finished code still looks like its photo when shrunk (picture mode r >= 0.6; clear mode keeps some of it, r >= 0.1)", () => {
+  const p = likeness("picture"), c = likeness("clear");
+  assert.ok(p >= 0.6, `picture mode looks like the photo only r=${p.toFixed(2)}`);
+  assert.ok(c >= 0.1, `clear mode looks like the photo only r=${c.toFixed(2)}`);
+  assert.ok(p > c, "More picture must show more of the picture than Clearer");
+});

@@ -14,6 +14,7 @@ Akhil adds a job in plain words with /task <words>; the brain says who has it. /
 import base64, json, re, urllib.request
 from datetime import datetime, timedelta
 
+from money_note import ceo_note
 from util import IST, now_utc, parse_ts
 
 TEAM_WORDS = [  # (words, team) for a job Akhil types: first match wins; code-like jobs go to the free builder
@@ -264,12 +265,9 @@ class Company:
         more += ["Free builder:"] + [f"- {x}" for x in night]
         more += ["Stuck:"] + [f"- {x}" for x in stuck] if stuck else []
         more += ["Money, closest to a first sale first:"] + [f"- {n}: {st}" for n, st in money]
-        if mk["why"]:
-            more.append("Sent back by the checks: " + ", ".join(f"{k} ({v})" for k, v in mk["why"].items()))
-        if mk["expired"]:
-            more.append("Expired since yesterday: " + "; ".join(mk["expired"][:4]))
-        if claude:
-            more += [f"Waiting for Claude ({len(claude)}):"] + [f"- {x}" for x in claude[:4]]
+        more += ["Sent back by the checks: " + ", ".join(f"{k} ({v})" for k, v in mk["why"].items())] if mk["why"] else []
+        more += ["Expired since yesterday: " + "; ".join(mk["expired"][:4])] if mk["expired"] else []
+        more += ceo_note(self.gh.file) + ([f"Waiting for Claude ({len(claude)}):"] + [f"- {x}" for x in claude[:4]] if claude else [])
         self.st.d.setdefault("company", {})["more"] = "\n".join(more)[:3900]
         self.say("\n".join(lines)[:1500])
         self.log_line(f"morning message sent: {len(fin)} done, {len(stuck)} stuck, {len(need)} for Akhil")

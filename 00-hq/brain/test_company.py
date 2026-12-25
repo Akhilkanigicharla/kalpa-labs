@@ -110,6 +110,19 @@ class CompanyTests(unittest.TestCase):
         log = log.replace("): 4", "): 400")
         self.assertIn("not trusted, checking", b.marketing_scorecard()["nums"]["Tab Lifeboat users"])
 
+    def test_ceo_money_note_goes_behind_more(self):
+        from money_note import ceo_note
+        log = "# CEO autopilot\n\n```\n💰 Kalpa money · Fri 25 Dec\nSales: today ₹0\n🧭 Today's CEO picks (rules): b8 Sutra: FAQ\nRuns on free tools; no Claude needed.\n```\n"
+        def read(path):
+            if path.endswith(".md") and "2026-12" in path:
+                return log
+            raise RuntimeError("404")
+        out = ceo_note(read)
+        self.assertTrue(out[0].startswith("CEO job's money note (2026-12-") or out[0].startswith("CEO job's money note ("))
+        self.assertIn("🧭 Today's CEO picks (rules): b8 Sutra: FAQ", out)
+        self.assertFalse(any("Runs on free tools" in x for x in out))
+        self.assertEqual(ceo_note(lambda p: (_ for _ in ()).throw(RuntimeError("404"))), [])
+
     def test_paused_does_nothing(self):
         b, call, _ = make(table())
         b.st.set_paused(True)

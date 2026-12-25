@@ -34,7 +34,7 @@
         }
       },
       "gates": [
-        "Turn kit sales on (Netlify KIT_SALES=on) after the kit email works"
+        "Akhil wants to see a finished kit worth more than the free tracker before kits go on sale (24 Dec); the kit email already works"
       ]
     },
     {
@@ -70,7 +70,7 @@
         }
       },
       "gates": [
-        "Merge the micro-apps pull request and deploy",
+        "Off sale at Akhil's word (24 Dec)",
         "PayPal Business keys in Netlify for buyers abroad"
       ]
     },
@@ -107,13 +107,13 @@
         }
       },
       "gates": [
-        "Go-live, domain and payments (built and tested, not live)"
+        "On hold at Akhil's word"
       ]
     },
     {
       "id": "tab-lifeboat",
       "world": "b4",
-      "name": "Tab Lifeboat Pro ($1.99/wk, $2.99/mo, $12)",
+      "name": "Tab Lifeboat Pro ($4/mo, $19/yr, $36 lifetime)",
       "buy_url": "",
       "closed_marker": "",
       "steps": {
@@ -143,7 +143,7 @@
         }
       },
       "gates": [
-        "Google's store review (waiting on Google)"
+        "No buy page yet (payments not switched on); version 2.9 waits for Akhil's look, 2.7.1 is on the Chrome store (live 23 Dec)"
       ]
     },
     {

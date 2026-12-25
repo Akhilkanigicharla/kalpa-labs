@@ -1,0 +1,12 @@
+{
+ "id": "eyes-319",
+ "title": "The brain's daily look at every product page (his yes is given)",
+ "next": [
+  "merge when green, start brain-eyes-hands.yml once on main with eyes=true, read the first EYES jobs, then crew.py release A627"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:13:43+00:00",
+ "pr": 319,
+ "at": "2026-12-25T07:13:43+00:00"
+}

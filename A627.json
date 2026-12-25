@@ -5,8 +5,8 @@
   "Change 319 has the owner's yes: merge it once all its checks are green, then start the workflow 'Brain eyes and hands' on main, read its record job, and tell the owner what it found"
  ],
  "waits": "claude",
- "status": "open",
- "touched": "2026-12-25T07:33:07+00:00",
+ "status": "done",
+ "touched": "2026-12-25T12:02:54+00:00",
  "pr": 319,
  "at": "2026-12-25T07:33:07+00:00"
 }

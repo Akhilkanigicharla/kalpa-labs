@@ -2931,6 +2931,38 @@
    "rice": 0.0,
    "id": "IDEA0183",
    "at": "2026-12-25T16:25:26Z"
+  },
+  {
+   "title": "Trend Insights API for Exam Topics",
+   "kind": "api",
+   "why": "Trend scout completed 56 tasks with 32 good outcomes, indicating a robust, up‑to‑date dataset of exam‑related trends that can be packaged as a sellable API for ed‑tech platforms and content creators.",
+   "by": "rnd-gate",
+   "reach": 3000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 5.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0184",
+   "at": "2026-12-25T17:25:30Z"
+  },
+  {
+   "title": "Standardized Prototype Validation Process",
+   "kind": "reliability",
+   "why": "Prototype engineer logged 49 tasks but only 21 were marked good, suggesting quality gaps; instituting a formal validation checklist and automated tests will raise product reliability, reduce support costs and stop lost sales.",
+   "by": "rnd-gate",
+   "reach": 5000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0185",
+   "at": "2026-12-25T17:25:30Z"
   }
  ]
 }

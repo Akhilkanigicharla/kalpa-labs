@@ -105,11 +105,8 @@
    {
     "title": "APSLPRB official portal (notifications, keys, results)",
     "url": "https://slprb.ap.gov.in"
-   },
-   {
-    "title": "SCERT Andhra Pradesh & NCERT textbooks",
-    "url": "https://ncert.nic.in/textbook.php"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

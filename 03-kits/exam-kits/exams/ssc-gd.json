@@ -133,11 +133,8 @@
    {
     "title": "SSC official portal (Constable GD notices & answer keys)",
     "url": "https://ssc.gov.in"
-   },
-   {
-    "title": "NCERT textbooks (Classes 6–10, free PDFs)",
-    "url": "https://ncert.nic.in/textbook.php"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

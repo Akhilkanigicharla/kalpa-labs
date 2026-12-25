@@ -109,6 +109,7 @@
     "title": "IBPS official portal (CRP CSA notifications & information handouts)",
     "url": "https://www.ibps.in"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

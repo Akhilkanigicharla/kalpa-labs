@@ -120,11 +120,8 @@
    {
     "title": "SSC official portal (MTS & Havaldar notices & answer keys)",
     "url": "https://ssc.gov.in"
-   },
-   {
-    "title": "NCERT textbooks (Classes 6–10, free PDFs)",
-    "url": "https://ncert.nic.in/textbook.php"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

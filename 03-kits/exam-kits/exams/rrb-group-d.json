@@ -72,15 +72,8 @@
    {
     "title": "Indian Railways / RRB official portal (CEN notifications)",
     "url": "https://indianrailways.gov.in"
-   },
-   {
-    "title": "RRB centralised application portal",
-    "url": "https://www.rrbapply.gov.in"
-   },
-   {
-    "title": "NCERT Class 6–10 Science & Maths (free PDFs)",
-    "url": "https://ncert.nic.in/textbook.php"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

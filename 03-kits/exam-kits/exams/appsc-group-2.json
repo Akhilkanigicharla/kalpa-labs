@@ -136,11 +136,8 @@
    {
     "title": "APPSC official portal (notifications, revised Group-II syllabus PDF)",
     "url": "https://psc.ap.gov.in"
-   },
-   {
-    "title": "NCERT textbooks (History, Polity, Economy, Geography)",
-    "url": "https://ncert.nic.in/textbook.php"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

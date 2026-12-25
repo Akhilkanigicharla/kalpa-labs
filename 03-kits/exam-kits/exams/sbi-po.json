@@ -134,6 +134,7 @@
     "title": "SBI Careers official portal (PO notifications & information handouts)",
     "url": "https://sbi.co.in/web/careers"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

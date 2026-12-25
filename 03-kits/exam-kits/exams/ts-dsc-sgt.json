@@ -273,11 +273,8 @@
    {
     "title": "Telangana School Education official portal (DSC/TRT syllabus & keys)",
     "url": "https://schooledu.telangana.gov.in"
-   },
-   {
-    "title": "Telangana SCERT textbooks (free PDFs)",
-    "url": "https://scert.telangana.gov.in"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

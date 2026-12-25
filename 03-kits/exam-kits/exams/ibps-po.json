@@ -136,6 +136,7 @@
     "title": "IBPS official portal (CRP PO/MT notifications & information handouts)",
     "url": "https://www.ibps.in"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

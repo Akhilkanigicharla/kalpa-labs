@@ -212,11 +212,8 @@
    {
     "title": "SSC official portal (CHSL notices, syllabus & answer keys)",
     "url": "https://ssc.gov.in"
-   },
-   {
-    "title": "NCERT textbooks (Classes 6–12, free PDFs)",
-    "url": "https://ncert.nic.in/textbook.php"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

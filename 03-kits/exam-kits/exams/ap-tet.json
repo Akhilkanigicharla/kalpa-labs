@@ -117,11 +117,8 @@
    {
     "title": "AP TET / School Education official portal",
     "url": "https://cse.ap.gov.in"
-   },
-   {
-    "title": "SCERT Andhra Pradesh textbooks (Classes 1–8)",
-    "url": "https://scert.ap.gov.in"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

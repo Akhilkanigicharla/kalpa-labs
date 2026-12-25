@@ -66,11 +66,8 @@
    {
     "title": "TSLPRB official portal (notifications, syllabus, keys, results)",
     "url": "https://www.tgprb.in"
-   },
-   {
-    "title": "Telangana SCERT textbooks (Classes 6–10, free PDFs)",
-    "url": "https://scert.telangana.gov.in"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

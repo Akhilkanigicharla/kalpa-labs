@@ -72,13 +72,10 @@
   "checked": "2026-12-25",
   "official": [
    {
-    "title": "AP School Education / DSC official portal (notifications & syllabus)",
-    "url": "https://cse.ap.gov.in"
-   },
-   {
-    "title": "SCERT Andhra Pradesh textbooks (free PDFs)",
-    "url": "https://scert.ap.gov.in"
+    "title": "AP DSC School Assistant (subject-wise) official portal",
+    "url": "https://tet2dsc.apcfss.in"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

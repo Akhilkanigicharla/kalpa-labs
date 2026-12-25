@@ -426,11 +426,8 @@
    {
     "title": "CTET official portal (information bulletin, syllabus & past papers)",
     "url": "https://ctet.nic.in"
-   },
-   {
-    "title": "NCERT textbooks (Classes 1–8, free PDFs)",
-    "url": "https://ncert.nic.in/textbook.php"
    }
-  ]
+  ],
+  "official_only": true
  }
 }

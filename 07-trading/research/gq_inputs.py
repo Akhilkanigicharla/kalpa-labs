@@ -32,6 +32,12 @@ SETUPS = ["Donchian H1", "Donchian H4", "Donchian M30", "MSNR fresh_v long H12",
 SHUT = [("2018-12-18", "2019-02-26", "2019-03-09"), ("2025-09-30", "2025-12-23", "2026-01-01")]   # CFTC reports published late
 
 
+def brain_clock(t_srv) -> tuple[np.ndarray, np.ndarray]:
+    """The one clock of every brain: hour and weekday (Monday 0) of BROKER SERVER TIME, as the trade list and prices carry
+    it. Live twin: ea/.../Execution/CBrainClock.mqh (tests/test_gq_clock.py runs both on the same moments)."""
+    x = pd.DatetimeIndex(t_srv); return x.hour.values, x.weekday.values
+
+
 def _signed(s, v):
     return np.asarray(s, float) * np.asarray(v, float)
 
@@ -140,7 +146,7 @@ def build(m: pd.DataFrame, vol: pd.Series | None, t: pd.DataFrame, refs: dict, c
     t = t.reset_index(drop=True); s = np.where(t.side.values.astype(float) > 0, 1, -1); ti = pd.DatetimeIndex(t.t_in); core = t[[c for c in t.columns if c in KEEP]]
     a = np.searchsorted(m.index.values, t.t_in.values); z0 = np.zeros(len(t)); big = np.full(len(t), np.datetime64("2262-01-01"), dtype="datetime64[ns]")
     base = EB.features(m, X.atr_m15(m), core, a, s, z0, z0, big, big)[EX.FEATS].copy(); code = {n: i for i, n in enumerate(SETUPS)}
-    base["setup"] = t.name.map(code).astype(float); f = base
+    base["setup"] = t.name.map(code).astype(float); base["hour"], base["wday"] = brain_clock(ti); f = base
     g = FF.build(m, vol, core, s, np.asarray(closed_at).astype("datetime64[ns]"), np.asarray(r_ref, float), None, None)
     f = f.join(g.drop(columns=["ob_same", "ob_opp", "fn_tone", "fn_cot", "fn_cot4"]))
     f["ob_same"], f["ob_opp"] = ob_zone_inputs(m, core, s)

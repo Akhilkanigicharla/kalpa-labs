@@ -113,5 +113,15 @@
   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_mts_2025.pdf"
  ],
  "id": "ssc-mts",
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "SSC official portal (MTS & Havaldar notices & answer keys)",
+    "url": "https://ssc.gov.in"
+   }
+  ],
+  "official_only": true
+ }
 }

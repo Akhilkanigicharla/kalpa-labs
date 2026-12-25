@@ -1,0 +1,100 @@
+{
+ "exam": "ap-tet",
+ "why": "25 Dec 2026: syllabus expanded to full official topics; saved progress moves to the expanded topics.",
+ "moved": {
+  "tc2a07f7eb7": [
+   "t332a01b407",
+   "t34778c77bd",
+   "td452bc280b"
+  ],
+  "t4ed8ff9ede": [
+   "t332a01b407",
+   "t34778c77bd",
+   "td452bc280b"
+  ],
+  "te261aad28a": [
+   "t332a01b407",
+   "t34778c77bd",
+   "td452bc280b"
+  ],
+  "tcc2a07b2a6": [
+   "t6ac297c104",
+   "t91bfa0ef3b"
+  ],
+  "t289256916f": [
+   "t6ac297c104",
+   "t91bfa0ef3b"
+  ],
+  "ta3d44dce9c": [
+   "t0bb142dbb6",
+   "t32e85750be"
+  ],
+  "td04c5d41da": [
+   "t0bb142dbb6",
+   "t32e85750be"
+  ],
+  "t11bbc02172": [
+   "t4df95754b8",
+   "t536c9f39f7"
+  ],
+  "te510add4e5": [
+   "t4df95754b8",
+   "t536c9f39f7"
+  ],
+  "t6077dc5bff": [
+   "ta45dba100e",
+   "t909965977b"
+  ],
+  "tae235ab0cc": [
+   "ta45dba100e",
+   "t909965977b"
+  ],
+  "tbd422db61d": [
+   "tcbdd26cbc1",
+   "t9c25f2cb5b",
+   "t0bf786db85"
+  ],
+  "t5fbfa7dae0": [
+   "tcbdd26cbc1",
+   "t9c25f2cb5b",
+   "t0bf786db85"
+  ],
+  "t996b837fcf": [
+   "tcbdd26cbc1",
+   "t9c25f2cb5b",
+   "t0bf786db85"
+  ],
+  "td904aa418e": [
+   "t2c97eaf2a6",
+   "t64567f7349"
+  ],
+  "t8b8594b0a2": [
+   "t2c97eaf2a6",
+   "t64567f7349"
+  ],
+  "t12423091cb": [
+   "t2839080484",
+   "t872271f38b"
+  ],
+  "t57ed27796a": [
+   "t2839080484",
+   "t872271f38b"
+  ],
+  "t160e7672ae": [
+   "t573aacfbae",
+   "t8c6bdc1dcb"
+  ],
+  "t6f63bd183b": [
+   "t573aacfbae",
+   "t8c6bdc1dcb"
+  ],
+  "t8eb261b2e0": [
+   "t573aacfbae",
+   "t8c6bdc1dcb"
+  ],
+  "t0990d493ec": [
+   "t573aacfbae",
+   "t8c6bdc1dcb"
+  ]
+ }
+}

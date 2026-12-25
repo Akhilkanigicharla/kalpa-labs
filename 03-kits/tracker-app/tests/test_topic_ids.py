@@ -60,7 +60,7 @@ def test_every_kit_is_frozen():
 def test_check_catches_one_part_id_changed_by_hand(monkeypatch):
     """The check must fail when one part of a cut line gets a new id (here: its text edited by hand)."""
     monkeypatch.setattr(build, "memory", lambda kid: {})          # notes are keyed by the line's text; this test is about ids only
-    k = next(k for k in build.exams() if any("part" in t for t in build.kit_json(k)["topics"]))
+    k = next(k for k in build.exams() if not (HERE.parent / "moved" / f"{k['id']}.json").exists() and any("part" in t for t in build.kit_json(k)["topics"]))
     before = {k["id"]: [x["id"] for x in build.kit_json(k)["topics"]]}
     assert missing(before, before) == {}
     t = next(t for t in k["topics"] if not t["te"] and len(build.split_parts(t["en"])) > 1)

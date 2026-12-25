@@ -126,5 +126,15 @@
   "https://sbi.bank.in/documents/77530/57941/18062026_1_Detailed_Adv.2026.pdf/1f1a9532-8a2f-6e59-08a0-616d62a497b1"
  ],
  "id": "sbi-po",
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "SBI Careers official portal (PO notifications & information handouts)",
+    "url": "https://sbi.co.in/web/careers"
+   }
+  ],
+  "official_only": true
+ }
 }

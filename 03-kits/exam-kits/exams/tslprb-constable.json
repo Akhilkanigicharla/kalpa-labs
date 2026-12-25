@@ -59,5 +59,15 @@
   "https://doc.tgprb.in/PC+(Civil+et+al)+2026+Notification+dated+29-07-2026.pdf"
  ],
  "id": "tslprb-constable",
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "TSLPRB official portal (notifications, syllabus, keys, results)",
+    "url": "https://www.tgprb.in"
+   }
+  ],
+  "official_only": true
+ }
 }

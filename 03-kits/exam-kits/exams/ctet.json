@@ -419,5 +419,15 @@
   "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf"
  ],
  "id": "ctet",
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "CTET official portal (information bulletin, syllabus & past papers)",
+    "url": "https://ctet.nic.in"
+   }
+  ],
+  "official_only": true
+ }
 }

@@ -19,8 +19,8 @@
      "questions": null,
      "marks": 8,
      "topics": [
-      "AP and India GK",
-      "Current affairs of the exam year"
+      "AP & India Current Affairs: schemes, governance, awards, sports & environment",
+      "Static GK: Indian & Andhra Pradesh History, Geography, Polity and Economy"
      ]
     },
     {
@@ -28,9 +28,8 @@
      "questions": null,
      "marks": 4,
      "topics": [
-      "Acts and rights (RTE Act), history of education",
-      "Teacher empowerment, educational concerns in India",
-      "NCF 2005 and NEP 2020"
+      "History of Education in India, Teacher Empowerment & Constitutional Provisions",
+      "RTE Act 2009, NCF 2005, NEP 2020 & Child Rights"
      ]
     },
     {
@@ -38,9 +37,8 @@
      "questions": null,
      "marks": 8,
      "topics": [
-      "Development of the child",
-      "Individual differences, learning",
-      "Personality"
+      "Child Development & Individual Differences (Primary Stage)",
+      "Learning Theories, Intelligence, Personality, Motivation & Inclusive Education"
      ]
     },
     {
@@ -63,5 +61,15 @@
   "https://www.adda247.com/teaching-jobs-exam/ap-dsc-syllabus/",
   "https://www.jagranjosh.com/articles/ap-dsc-syllabus-2025-download-pdf-1732695199-1"
  ],
- "checked": "2026-12-03"
+ "checked": "2026-12-25",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "AP DSC Secondary Grade Teacher official portal",
+    "url": "https://tet2dsc.apcfss.in"
+   }
+  ],
+  "official_only": true
+ }
 }

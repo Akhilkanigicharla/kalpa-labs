@@ -18,9 +18,9 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Child development (primary school child)",
-      "Inclusive education and children with special needs",
-      "Learning and pedagogy; learning theories"
+      "Development of Child: growth, maturation, principles of development, Piaget, Kohlberg, Vygotsky, individual differences",
+      "Understanding Learning: concept, factors, theories (Thorndike, Pavlov, Skinner, Bandura, Constructivism), motivation",
+      "Pedagogical Concerns: Teaching-Learning Process, Inclusive Education (CWSN), RTE Act 2009, NCF 2005, NEP 2020, CCE"
      ]
     },
     {
@@ -28,8 +28,8 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Reading comprehension and grammar",
-      "Pedagogy of language development"
+      "Language I (Telugu/Urdu/Hindi) Content (Classes 1–5): Reading Comprehension, Grammar, Vocabulary, Poets & Writers",
+      "Pedagogy of Language I: Principles of Language Teaching, LSRW Skills, TLM & CCE"
      ]
     },
     {
@@ -37,8 +37,8 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Comprehension, grammar and vocabulary",
-      "Pedagogy of English teaching"
+      "Language II (English) Content (Classes 1–5): Parts of Speech, Tenses, Articles, Prepositions, Vocabulary & Comprehension",
+      "Pedagogy of English: Approaches, Methods, Phonetics, LSRW Skills & Remedial Teaching"
      ]
     },
     {
@@ -46,8 +46,8 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Content: numbers, arithmetic, geometry, measurement, data",
-      "Pedagogy of mathematics"
+      "Mathematics Content (Classes 1–5): Numbers, Four Fundamental Operations, Fractions, Decimals, Geometry, Measurements & Data Handling",
+      "Pedagogy of Mathematics: Nature of Maths, Aims, Teaching Methods, TLM & Evaluation"
      ]
     },
     {
@@ -55,8 +55,8 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Content: family, health, plants, animals, water, environment",
-      "Pedagogy of EVS"
+      "Environmental Studies Content (Classes 1–5): Family, Work & Play, Plants & Animals, Food, Shelter, Water, Travel & Our State",
+      "Pedagogy of EVS: Concept & Scope of EVS, Integrated Approach, Activities & Assessment"
      ]
     }
    ]
@@ -69,9 +69,9 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Child development (elementary school child)",
-      "Inclusive education and children with special needs",
-      "Learning and pedagogy; learning theories"
+      "Development of Child (Upper Primary): Physical, Cognitive, Social, Emotional & Moral Development, Individual Differences",
+      "Understanding Learning: Learning Theories (Thorndike, Pavlov, Skinner, Piaget, Vygotsky, Bandura), Motivation & Memory",
+      "Pedagogical Concerns: Inclusive Education (CWSN), RTE Act 2009, NCF 2005, NEP 2020 & Assessment"
      ]
     },
     {
@@ -79,8 +79,8 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Reading comprehension and grammar",
-      "Pedagogy of language development"
+      "Language I Content (Classes 6–8): Comprehension, Grammar, Sandhi, Samasa, Alankaras, Literary Forms & Poets",
+      "Pedagogy of Language I: Teaching Prose, Poetry, Grammar & Assessment"
      ]
     },
     {
@@ -88,8 +88,8 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Comprehension, grammar and vocabulary",
-      "Pedagogy of English teaching"
+      "Language II (English) Content (Classes 6–8): Comprehension, Grammar (Tenses, Voice, Reported Speech, Clauses), Vocabulary",
+      "Pedagogy of English: Approaches, Methods, Lesson Planning & Diagnostic/Remedial Teaching"
      ]
     },
     {
@@ -97,10 +97,8 @@
      "questions": 60,
      "marks": 60,
      "topics": [
-      "Mathematics content and pedagogy",
-      "Science content and pedagogy",
-      "Social studies content and pedagogy",
-      "Language content and pedagogy"
+      "Mathematics & Science (Classes 6–8): Number System, Algebra, Geometry, Mensuration, Data Handling; Matter, Force, Light, Electricity, Living Organisms, Microorganisms & Pedagogy",
+      "OR Social Studies (Classes 6–8): Diversity on Earth, Production & Exchange, Political Systems, Social Organization, Culture & Social Studies Pedagogy"
      ]
     }
    ]
@@ -112,5 +110,15 @@
   "https://www.collegedekho.com/exam/aptet/exam-pattern"
  ],
  "id": "ap-tet",
- "checked": "2026-11-06"
+ "checked": "2026-12-25",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "AP TET / School Education official portal",
+    "url": "https://cse.ap.gov.in"
+   }
+  ],
+  "official_only": true
+ }
 }

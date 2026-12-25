@@ -126,5 +126,15 @@
   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf"
  ],
  "id": "ssc-gd",
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "SSC official portal (Constable GD notices & answer keys)",
+    "url": "https://ssc.gov.in"
+   }
+  ],
+  "official_only": true
+ }
 }

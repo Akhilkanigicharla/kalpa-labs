@@ -20,9 +20,7 @@
      "questions": 40,
      "marks": 40,
      "topics": [
-      "Puzzles & Seating Arrangements: Circular, Linear, Square/Rectangular, Floor & Box-based",
-      "Syllogism, Inequalities (Direct & Coded), Blood Relations, Direction Sense, Order & Ranking",
-      "Coding-Decoding (Substitution/Chinese), Alphanumeric Series"
+      "Reasoning (Preliminary Examination test 1): 40 questions, 40 marks, 25 minutes"
      ]
     },
     {
@@ -30,10 +28,7 @@
      "questions": 40,
      "marks": 40,
      "topics": [
-      "Simplification, Approximation, Number Series (Missing & Wrong) and Quadratic Equations",
-      "Arithmetic: Percentages, Profit-Loss-Discount, Ratio-Proportion, Partnership, Averages, Mixtures & Alligations",
-      "Simple & Compound Interest, Time & Work, Pipes & Cisterns, Time-Speed-Distance, Boats & Streams, Mensuration",
-      "Data Interpretation: Tabular, Bar Graphs, Line Graphs, Pie Charts and Caselets"
+      "Numerical Ability (Preliminary Examination test 2): 40 questions, 40 marks, 20 minutes"
      ]
     }
    ]
@@ -46,9 +41,7 @@
      "questions": 40,
      "marks": 50,
      "topics": [
-      "Complex Multi-variable Puzzles & Seating Arrangements (Parallel rows, Month/Year/Age scheduling)",
-      "Machine Input-Output, Data Sufficiency (2–3 statements), Reverse Syllogism, Coded Blood Relations",
-      "Critical Reasoning: Statement & Assumption, Course of Action, Cause & Effect, Strong/Weak Arguments"
+      "Reasoning (Main Examination test 1): 40 questions, 50 marks, 30 minutes"
      ]
     },
     {
@@ -56,9 +49,7 @@
      "questions": 40,
      "marks": 20,
      "topics": [
-      "Computer Fundamentals: Hardware, Software, Operating Systems, Memory & Storage",
-      "Networking & Internet: LAN/WAN/MAN, OSI Model, Protocols, Cyber Security & Firewalls",
-      "MS Office (Word, Excel, PowerPoint), Keyboard Shortcuts, DBMS & Common Abbreviations"
+      "Computer Knowledge (Main Examination test 2): 40 questions, 20 marks, 15 minutes"
      ]
     },
     {
@@ -66,9 +57,7 @@
      "questions": 40,
      "marks": 40,
      "topics": [
-      "Banking & Financial Awareness: RBI Monetary Policy (Repo, Reverse Repo, CRR, SLR), Basel Norms, NPAs, PSL",
-      "Financial Institutions & Digital Banking: SEBI, NABARD, SIDBI, IMF, World Bank, UPI, NEFT, RTGS, IMPS",
-      "Current Affairs (last 6 months): National/International events, Government Schemes, Appointments, Summits & Static GK"
+      "General Awareness (Main Examination test 3): 40 questions, 40 marks, 15 minutes"
      ]
     },
     {
@@ -76,9 +65,8 @@
      "questions": 40,
      "marks": 40,
      "topics": [
-      "Reading Comprehension: inference, tone, vocabulary (synonyms/antonyms) from banking, economy & social passages",
-      "Grammar & Error Spotting: tenses, subject-verb agreement, prepositions, modifiers, phrase replacement",
-      "Cloze Test, Para Jumbles / Sentence Rearrangement, Fillers (Single & Double) and Word Usage"
+      "English Language (Main Examination test 4 a, medium English): 40 questions, 40 marks, 30 minutes",
+      "Hindi Language (Main Examination test 4 b, medium Hindi): 40 questions, 40 marks, 30 minutes"
      ]
     },
     {
@@ -86,11 +74,7 @@
      "questions": 40,
      "marks": 50,
      "topics": [
-      "Simplification, Approximation, Number Series (Missing & Wrong) and Quadratic Equations",
-      "Arithmetic: Percentages, Profit-Loss-Discount, Ratio-Proportion, Partnership, Averages, Mixtures & Alligations",
-      "Simple & Compound Interest, Time & Work, Pipes & Cisterns, Time-Speed-Distance, Boats & Streams, Mensuration",
-      "Data Interpretation: Tabular, Bar Graphs, Line Graphs, Pie Charts and Caselets",
-      "Data Sufficiency & Mixed DI"
+      "Numerical Ability (Main Examination test 5): 40 questions, 50 marks, 30 minutes"
      ]
     }
    ]
@@ -107,9 +91,7 @@
     {
      "name": "Working knowledge of Computer (desirable)",
      "topics": [
-      "Computer Fundamentals: Hardware, Software, Operating Systems, Memory & Storage",
-      "Networking & Internet: LAN/WAN/MAN, OSI Model, Protocols, Cyber Security & Firewalls",
-      "MS Office (Word, Excel, PowerPoint), Keyboard Shortcuts, DBMS & Common Abbreviations"
+      "Working knowledge of Computer (desirable; this is not a test)"
      ]
     }
    ]
@@ -122,7 +104,7 @@
   "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification_Revised.pdf",
   "https://www.ibps.in/index.php/information-handout-for-online-preliminary-exam-for-crp-rrbs-xv-office-assistant-multipurpose-english-28nov26/"
  ],
- "checked": "2026-12-25",
+ "checked": "2026-12-05",
  "resources": {
   "checked": "2026-12-25",
   "official": [

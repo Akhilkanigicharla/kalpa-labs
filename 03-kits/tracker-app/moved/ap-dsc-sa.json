@@ -1,0 +1,54 @@
+{
+ "exam": "ap-dsc-sa",
+ "why": "25 Dec 2026: syllabus expanded to full official topics; saved progress moves to the expanded topics.",
+ "moved": {
+  "tf8488db6e0": [
+   "t81df948003",
+   "tcc6be0b670"
+  ],
+  "tf98409562f": [
+   "t81df948003",
+   "tcc6be0b670"
+  ],
+  "ta214e76d24": [
+   "t977ad2d0a9",
+   "t4d308c639e"
+  ],
+  "t5ac071e03d": [
+   "t977ad2d0a9",
+   "t4d308c639e"
+  ],
+  "te4fe3d903b": [
+   "t977ad2d0a9",
+   "t4d308c639e"
+  ],
+  "t728512cf9d": [
+   "tc7387fd37f",
+   "tac558b8fff"
+  ],
+  "t2413617801": [
+   "tc7387fd37f",
+   "tac558b8fff"
+  ],
+  "t152a0860e0": [
+   "tc7387fd37f",
+   "tac558b8fff"
+  ],
+  "tb56894e026": [
+   "t3aa99564f9",
+   "t10d39f411f"
+  ],
+  "t6978dd762b": [
+   "t3aa99564f9",
+   "t10d39f411f"
+  ],
+  "t283b6aaca2": [
+   "tcb571263b0",
+   "t46255b5c95"
+  ],
+  "te2669a80fb": [
+   "tcb571263b0",
+   "t46255b5c95"
+  ]
+ }
+}

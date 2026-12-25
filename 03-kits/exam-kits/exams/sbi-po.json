@@ -20,9 +20,7 @@
      "questions": 40,
      "marks": null,
      "topics": [
-      "Reading Comprehension: inference, tone, vocabulary (synonyms/antonyms) from banking, economy & social passages",
-      "Grammar & Error Spotting: tenses, subject-verb agreement, prepositions, modifiers, phrase replacement",
-      "Cloze Test, Para Jumbles / Sentence Rearrangement, Fillers (Single & Double) and Word Usage"
+      "English Language"
      ]
     },
     {
@@ -30,10 +28,7 @@
      "questions": 30,
      "marks": null,
      "topics": [
-      "Simplification, Approximation, Number Series (Missing & Wrong) and Quadratic Equations",
-      "Arithmetic: Percentages, Profit-Loss-Discount, Ratio-Proportion, Partnership, Averages, Mixtures & Alligations",
-      "Simple & Compound Interest, Time & Work, Pipes & Cisterns, Time-Speed-Distance, Boats & Streams, Mensuration",
-      "Data Interpretation: Tabular, Bar Graphs, Line Graphs, Pie Charts and Caselets"
+      "Quantitative Aptitude"
      ]
     },
     {
@@ -41,9 +36,7 @@
      "questions": 30,
      "marks": null,
      "topics": [
-      "Puzzles & Seating Arrangements: Circular, Linear, Square/Rectangular, Floor & Box-based",
-      "Syllogism, Inequalities (Direct & Coded), Blood Relations, Direction Sense, Order & Ranking",
-      "Coding-Decoding (Substitution/Chinese), Alphanumeric Series"
+      "Reasoning Ability"
      ]
     }
    ]
@@ -56,12 +49,7 @@
      "questions": 40,
      "marks": 60,
      "topics": [
-      "Complex Multi-variable Puzzles & Seating Arrangements (Parallel rows, Month/Year/Age scheduling)",
-      "Machine Input-Output, Data Sufficiency (2–3 statements), Reverse Syllogism, Coded Blood Relations",
-      "Critical Reasoning: Statement & Assumption, Course of Action, Cause & Effect, Strong/Weak Arguments",
-      "Computer Fundamentals: Hardware, Software, Operating Systems, Memory & Storage",
-      "Networking & Internet: LAN/WAN/MAN, OSI Model, Protocols, Cyber Security & Firewalls",
-      "MS Office (Word, Excel, PowerPoint), Keyboard Shortcuts, DBMS & Common Abbreviations"
+      "Reasoning & Computer Aptitude"
      ]
     },
     {
@@ -69,9 +57,7 @@
      "questions": 30,
      "marks": 60,
      "topics": [
-      "Data Analysis & Interpretation: Missing DI, Mixed DI, Radar/Caselet DI, Data Sufficiency",
-      "Advanced Arithmetic: Probability, Permutation & Combination, Mensuration (2D/3D), Time-Work, Speed-Distance",
-      "Quantity Comparison (Q1 vs Q2) and Number System / Algebraic Equations"
+      "Data Analysis & Interpretation"
      ]
     },
     {
@@ -79,9 +65,9 @@
      "questions": 60,
      "marks": 60,
      "topics": [
-      "Banking & Financial Awareness: RBI Monetary Policy (Repo, Reverse Repo, CRR, SLR), Basel Norms, NPAs, PSL",
-      "Financial Institutions & Digital Banking: SEBI, NABARD, SIDBI, IMF, World Bank, UPI, NEFT, RTGS, IMPS",
-      "Current Affairs (last 6 months): National/International events, Government Schemes, Appointments, Summits & Static GK"
+      "General Awareness",
+      "Economy",
+      "Banking Knowledge"
      ]
     },
     {
@@ -89,9 +75,7 @@
      "questions": 40,
      "marks": 20,
      "topics": [
-      "Reading Comprehension: inference, tone, vocabulary (synonyms/antonyms) from banking, economy & social passages",
-      "Grammar & Error Spotting: tenses, subject-verb agreement, prepositions, modifiers, phrase replacement",
-      "Cloze Test, Para Jumbles / Sentence Rearrangement, Fillers (Single & Double) and Word Usage"
+      "English Language"
      ]
     },
     {
@@ -114,8 +98,7 @@
      "questions": null,
      "marks": null,
      "topics": [
-      "Banking & Economic Awareness, Current Affairs and Personal Profile",
-      "Group Exercise / Psychometric Assessment & Communication Skills"
+      "Psychometric Test"
      ]
     },
     {
@@ -123,8 +106,7 @@
      "questions": null,
      "marks": 20,
      "topics": [
-      "Banking & Economic Awareness, Current Affairs and Personal Profile",
-      "Group Exercise / Psychometric Assessment & Communication Skills"
+      "Group Exercise"
      ]
     },
     {
@@ -132,8 +114,7 @@
      "questions": null,
      "marks": 30,
      "topics": [
-      "Banking & Economic Awareness, Current Affairs and Personal Profile",
-      "Group Exercise / Psychometric Assessment & Communication Skills"
+      "Personal Interview"
      ]
     }
    ]
@@ -145,7 +126,7 @@
   "https://sbi.bank.in/documents/77530/57941/18062026_1_Detailed_Adv.2026.pdf/1f1a9532-8a2f-6e59-08a0-616d62a497b1"
  ],
  "id": "sbi-po",
- "checked": "2026-12-25",
+ "checked": "2026-12-05",
  "resources": {
   "checked": "2026-12-25",
   "official": [

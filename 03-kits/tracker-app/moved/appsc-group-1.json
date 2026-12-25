@@ -1,0 +1,45 @@
+{
+ "exam": "appsc-group-1",
+ "why": "25 Dec 2026: syllabus expanded to full official topics; saved progress moves to the expanded topics.",
+ "moved": {
+  "t05074fedce": [
+   "tc483142424",
+   "ta75a60e72e",
+   "t4ef38bec14",
+   "t698f24ec51"
+  ],
+  "t2fb4dcc96e": [
+   "tc483142424",
+   "ta75a60e72e",
+   "t4ef38bec14",
+   "t698f24ec51"
+  ],
+  "t4b9a4abd8b": [
+   "tc483142424",
+   "ta75a60e72e",
+   "t4ef38bec14",
+   "t698f24ec51"
+  ],
+  "t9d2e9d0627": [
+   "tc483142424",
+   "ta75a60e72e",
+   "t4ef38bec14",
+   "t698f24ec51"
+  ],
+  "t12e6cf5e6a": [
+   "t605f4c0722",
+   "t1f6ecb9dd0",
+   "t8b3969fe5a"
+  ],
+  "tead4e8c0ba": [
+   "t605f4c0722",
+   "t1f6ecb9dd0",
+   "t8b3969fe5a"
+  ],
+  "t2cf0b7e9be": [
+   "t605f4c0722",
+   "t1f6ecb9dd0",
+   "t8b3969fe5a"
+  ]
+ }
+}

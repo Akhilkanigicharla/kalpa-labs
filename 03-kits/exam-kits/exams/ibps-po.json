@@ -19,9 +19,7 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Reading Comprehension: inference, tone, vocabulary (synonyms/antonyms) from banking, economy & social passages",
-      "Grammar & Error Spotting: tenses, subject-verb agreement, prepositions, modifiers, phrase replacement",
-      "Cloze Test, Para Jumbles / Sentence Rearrangement, Fillers (Single & Double) and Word Usage"
+      "English Language"
      ]
     },
     {
@@ -29,10 +27,7 @@
      "questions": 35,
      "marks": 30,
      "topics": [
-      "Simplification, Approximation, Number Series (Missing & Wrong) and Quadratic Equations",
-      "Arithmetic: Percentages, Profit-Loss-Discount, Ratio-Proportion, Partnership, Averages, Mixtures & Alligations",
-      "Simple & Compound Interest, Time & Work, Pipes & Cisterns, Time-Speed-Distance, Boats & Streams, Mensuration",
-      "Data Interpretation: Tabular, Bar Graphs, Line Graphs, Pie Charts and Caselets"
+      "Quantitative Aptitude"
      ]
     },
     {
@@ -40,9 +35,7 @@
      "questions": 35,
      "marks": 40,
      "topics": [
-      "Puzzles & Seating Arrangements: Circular, Linear, Square/Rectangular, Floor & Box-based",
-      "Syllogism, Inequalities (Direct & Coded), Blood Relations, Direction Sense, Order & Ranking",
-      "Coding-Decoding (Substitution/Chinese), Alphanumeric Series"
+      "Reasoning Ability"
      ]
     }
    ]
@@ -55,8 +48,7 @@
      "questions": 40,
      "marks": 60,
      "topics": [
-      "Essay Writing: economic, financial, social and current national/international topics",
-      "Letter Writing: Formal and Informal letters (banking, civic, official)"
+      "Reasoning"
      ]
     },
     {
@@ -64,8 +56,12 @@
      "questions": 50,
      "marks": 60,
      "topics": [
-      "Essay Writing: economic, financial, social and current national/international topics",
-      "Letter Writing: Formal and Informal letters (banking, civic, official)"
+      "General Awareness",
+      "Economy Awareness",
+      "Banking Awareness",
+      "Digital Awareness",
+      "Financial Awareness",
+      "RBI circulars"
      ]
     },
     {
@@ -73,9 +69,7 @@
      "questions": 40,
      "marks": 20,
      "topics": [
-      "Reading Comprehension: inference, tone, vocabulary (synonyms/antonyms) from banking, economy & social passages",
-      "Grammar & Error Spotting: tenses, subject-verb agreement, prepositions, modifiers, phrase replacement",
-      "Cloze Test, Para Jumbles / Sentence Rearrangement, Fillers (Single & Double) and Word Usage"
+      "English Language"
      ]
     },
     {
@@ -83,8 +77,7 @@
      "questions": 40,
      "marks": 60,
      "topics": [
-      "Essay Writing: economic, financial, social and current national/international topics",
-      "Letter Writing: Formal and Informal letters (banking, civic, official)"
+      "Data Analysis & Interpretation"
      ]
     },
     {
@@ -92,8 +85,12 @@
      "questions": 2,
      "marks": 25,
      "topics": [
-      "Essay Writing: economic, financial, social and current national/international topics",
-      "Letter Writing: Formal and Informal letters (banking, civic, official)"
+      "Essay",
+      "Comprehension",
+      "May be based on: Economic and Social issues",
+      "May be based on: emerging trends in Banking and Technology",
+      "May be based on: Current events",
+      "May be based on: Ethics"
      ]
     }
    ]
@@ -119,8 +116,7 @@
      "questions": null,
      "marks": 100,
      "topics": [
-      "Banking & Economic Awareness, Current Affairs and Personal Profile",
-      "Group Exercise / Psychometric Assessment & Communication Skills"
+      "Interview"
      ]
     }
    ]
@@ -132,7 +128,7 @@
   "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf"
  ],
  "id": "ibps-po",
- "checked": "2026-12-25",
+ "checked": "2026-12-05",
  "resources": {
   "checked": "2026-12-25",
   "official": [

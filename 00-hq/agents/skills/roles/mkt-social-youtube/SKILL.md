@@ -20,6 +20,11 @@ Department: **Marketing** · reviewed by **Marketing reviewer** (`mkt-gate`) · 
 - chapters for long videos
 - never shows Akhil's street address, the code repository link or any secret
 
+## Free Google tools (₹0 stack)
+- **YouTube Studio Analytics & Inspiration tab**: track 3-second Shorts hook retention, search terms driving views, and CTR per thumbnail.
+- **Google Trends (YouTube Search filter)**: pick rising Telugu/English/Hindi exam and AI tool topics before scripting.
+- **NotebookLM** (`notebooklm.google.com`): turn verified exam syllabi and product docs into Audio Overviews and Shorts scripts without inventing facts.
+
 ## Models
 Route `mkt_reel` in `00-hq/agents/runner.py` (best free model for this kind first, then the fallbacks, ending with SambaNova and the no-quota runner model). See `00-hq/agents/skills/mkt_reel/SKILL.md` for the model sources.
 

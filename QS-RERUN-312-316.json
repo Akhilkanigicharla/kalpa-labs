@@ -5,7 +5,7 @@
   "Their queued Kalpa quality runs were cancelled on 25 Dec to free the GitHub queue. Once PR 324 is on main, re-run Kalpa quality on branches qr/designed-codes (PR 312) and photo/studio-pro (PR 316): gh api -X POST repos/Akhilkanigicharla/kalpa-labs/actions/runs/<id>/rerun with the cancelled run ids 51744495064 and 51744385280."
  ],
  "waits": "claude",
- "status": "open",
- "touched": "2026-12-25T07:58:50+00:00",
+ "status": "done",
+ "touched": "2026-12-25T13:08:24+00:00",
  "at": "2026-12-25T07:58:50+00:00"
 }

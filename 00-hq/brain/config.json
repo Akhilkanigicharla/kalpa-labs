@@ -56,7 +56,8 @@
   "gated_dispatch": {
     "autoship-deploy.yml": "deploy the checked site changes to the live website",
     "n8n-oracle-deploy.yml": "update n8n and the on-time timer on the Oracle server",
-    "oracle-coder-deploy.yml": "update the night-shift coder on the Oracle server"
+    "oracle-coder-deploy.yml": "update the night-shift coder on the Oracle server",
+    "brain-undo.yml": "25 Dec 2026 (Akhil's yes without Claude): when main is red after a change merged on his Yes, the brain asks him; on his Yes this puts a revert of exactly that merge commit on main (merge_card.py). Never automatic."
   },
   "never_touch": [
     "deals-poster.yml",
@@ -73,7 +74,8 @@
     "map-story-orders.yml",
     "db-backup.yml",
     "llm-router.yml",
-    "cf-timer-deploy.yml"
+    "cf-timer-deploy.yml",
+    "brain-ready.yml"
   ],
   "limits": {
     "writes_per_day": 30,
@@ -293,6 +295,10 @@
         "advisory"
       ],
       "proof": "(PR \\d+ merged|file [\\w./-]+ \\(judges passed it\\))"
+    },
+    "brain-undo.yml": {
+      "pr": "\\d{1,6}",
+      "sha": "[0-9a-f]{40}"
     }
   },
   "agents": {

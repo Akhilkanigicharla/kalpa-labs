@@ -48,3 +48,26 @@ def run(rid, wf, conclusion="failure", status="completed", attempt=1, created=No
 
 
 R = re.escape("Akhilkanigicharla/kalpa-labs")
+
+
+
+def green_pr(n, head, merged=None):
+    """GitHub answers for one of our own, all-green, open pull request n into main at commit head (merge_card.py)."""
+    pull = {"number": n, "title": "A change", "body": "After: it works.", "state": "open", "draft": False, "mergeable": True,
+            "mergeable_state": "clean", "user": {"login": "Akhilkanigicharla"},
+            "head": {"sha": head, "repo": {"full_name": "Akhilkanigicharla/kalpa-labs"}},
+            "base": {"ref": "main", "repo": {"full_name": "Akhilkanigicharla/kalpa-labs"}}}
+    runs = [{"name": c, "status": "completed", "conclusion": "success"} for c in ("gate", "hygiene", "engineering")]
+    files = [{"filename": "README.md", "status": "modified", "sha": "f1", "additions": 1, "deletions": 0, "patch": "+a line"}]
+    return [("GET", rf"/pulls/{n}/files", (200, files)), ("GET", rf"/pulls/{n}$", (200, pull)),
+            ("GET", r"/check-runs", (200, {"check_runs": runs})), ("PUT", rf"/pulls/{n}/merge$", (200, merged or {"merged": True}))]
+
+
+def card(b, aid, head, n=7):
+    """A test card made with ask_approval: the change is on the read-and-ready list and the card keeps its stamp."""
+    import json, merge_card
+    with open(os.path.join(b.st.dir, "ready.json"), "w", encoding="utf-8") as fh:
+        json.dump({str(n): {"sha": head, "words": "It works, in plain words.", "by": "claude", "at": "2026-12-25T07:00:00Z"}}, fh)
+    b.st.d["approvals"][aid]["card"] = {"title": "A change", "words": "It works, in plain words.", "base": "main",
+                                        "files": ["README.md:f1"], "sha": head}
+    assert merge_card  # the stamp's shape is merge_card.stamp's

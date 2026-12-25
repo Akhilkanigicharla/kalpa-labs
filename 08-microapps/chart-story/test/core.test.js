@@ -35,6 +35,14 @@ test('reading numbers people paste', () => {
   assert.ok(Number.isFinite(parseNumber('9'.repeat(400))), 'read only 64 characters, never Infinity');
 });
 
+test('money words and commas are read the way people mean them', () => {
+  const cases = [['Rs. 500', 500], ['Rs.1,200', 1200], ['rs 75', 75], ['INR 500', 500], ['US$ 3.4M', 3.4e6], ['$.5', 0.5], ['-₹1,200', -1200], ['(Rs. 40)', -40],
+    ['2,5', 2.5], ['12,75 %', 12.75], ['€ 1.234,5', 1234.5], ['1.234.567', 1234567], ['1 234,5', 1234.5],
+    ['1,234', 1234], ['1,234,567.89', 1234567.89], ['12,34,567', 1234567], ['1,00,00,000', 1e7], ['0,125', 0.125], ['1.5', 1.5], ['1.234', 1.234],
+    ['1,2,3', null], ['1,234,56', null], ['1.2.3', null], ['12.34,56.7', null], ['Team 5', null], ['week5', null]];
+  for (const [s, v] of cases) assert.equal(parseNumber(s), v, s);
+});
+
 test('nice axis steps', () => {
   assert.equal(niceStep(100, 4), 25);
   assert.equal(niceStep(1000, 4), 250);

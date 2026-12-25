@@ -1,0 +1,13 @@
+{
+ "id": "skills-all-agents-363",
+ "title": "PR 363: update skills for all 101 agents + audio/video tool tests + weekly auto-update — review, do NOT merge without Akhil's yes",
+ "next": [
+  "Draft PR 363 up; craft.py wires 89/101 agents (test_craft 14/14 local). av-tool-tests.yml running on the branch to produce real caption/voice results; skills-refresh.yml is the weekly updater",
+  "Report the av-tool-results.md numbers when CI commits them back; then launch the 5-job blind A/B (ab_skills.py) on a runner for the skills-help proof",
+  "Needs Akhil's yes to merge (coordinator relays). Nothing public. OpenFilm licence + PersonaPlex commercial licence still to confirm; CodeGraph is a candidate needing its own trial"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:11:51+00:00",
+ "at": "2026-12-25T13:11:51+00:00"
+}

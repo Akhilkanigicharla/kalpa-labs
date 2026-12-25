@@ -1,0 +1,11 @@
+{
+ "id": "TLB-362-UNDO",
+ "title": "Tab Lifeboat: merge PR 362 (Undo bar fix), then re-pack 2.8.0",
+ "next": [
+  "PR 362 fixes a real Undo bar bug on the settings page (found while packing 2.8.0 after #345). When its checks pass, merging needs Sir's yes. Then re-pack 2.8.0 from main and compare with the packed zip in the project files. Store upload needs his new yes."
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:06:02+00:00",
+ "at": "2026-12-25T13:06:02+00:00"
+}

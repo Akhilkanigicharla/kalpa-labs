@@ -1,14 +1,12 @@
 {
  "id": "A626",
- "title": "Merge 324 and 323 (his yes of 25 Dec), then see one agent job end to end",
+ "title": "Merge 323 (his yes of 25 Dec), then close A626",
  "next": [
-  "merge 324 when its tests are green",
-  "then push branch design/ui-155-standard-2026-12-25 with main merged in, and merge 323 when green",
-  "watch W-photo-help-pages: handed out 25 Dec, written by a free model, now waits for its checker"
+  "323 waits only for the builder's rehearsal run; when it is green, merge it and release the claim"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T08:21:02+00:00",
- "pr": 324,
+ "touched": "2026-12-25T12:19:52+00:00",
+ "pr": 323,
  "at": "2026-12-25T07:14:57+00:00"
 }

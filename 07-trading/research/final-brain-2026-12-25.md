@@ -1,0 +1,30 @@
+# A593: the final gold brain for the demo (rules written before any result)
+
+Akhil, 25 Dec 2026: "right trailing sl and trade need to close in profit", "go through all things I asked ... add everything in
+this final brain", "use orderflow and fvp order block and everything a quant can think of", "Install all". Demo account only.
+Research and simulation, not investment advice.
+
+## What it is
+- Every trade keeps his rule: at +0.5R the stop goes to entry plus costs, then it only moves up. The bot never closes a loser.
+- The brain never skips a trade. It chooses the lot size and one of two step sizes for the trailing stop:
+  his steps (0.5R at 1.5R, 1.5R at 2.5R, 60% from 4R) or wider ones (0.5R at 1.5R, 1.5R at 3R, 50% from 5R).
+- 103 inputs, worked out by the EA's own file from closed bars. The training compiles that same file, so there is one formula.
+- Order flow is a stand-in: minute volume times where the minute closed in its range. Spot gold has no public trade tape.
+- Models: LightGBM, 250 trees, one seed, settings fixed here and not tuned. One model per step size, learning net R at double
+  costs. A third model that learns from winners only is logged beside them and never acted on.
+- Lot size from where a trade's score sits among the previous two years' out-of-sample scores: lowest third 0.5x, middle 1x,
+  top third 1.5x. Second version, because he asked for 2x and 3x: best 5% 2x, best 1% 3x, inside the 2% open-risk cap, the 0.10
+  lot cap and the 1% day stop.
+- Three setups that lost in earlier tests (VWAP fail M5, EMT M5, Friend SMC M15) come back at weight 0.125 because he asked.
+
+## Test (trials T0169 to T0172)
+Walk-forward by year 2015-2026 (each year learns only from trades closed 10 days before it began), account replay 2017-2026 on a
+fixed $10,000 with the demo's own rules. T0169 lots 0.5-1.5x; T0170 up to 3x; T0171 T0169 plus the three setups; T0172 T0170 plus
+the three setups. Beside them: the demo's v2.6b, and his rule alone. Shown for each: profit, worst drop, losers, bad years.
+
+**This is not proof.** 2017-2026 has been looked at by more than 170 earlier trials. It can show that a version is bad, not that
+it is good. The demo's own trades from 28 December are the first clean evidence.
+
+**What goes on the demo:** he has ordered the brain on. The version with the higher profit divided by worst drop over 2017-2024
+at double costs is offered for Monday. If every version is worse than the demo's v2.6b on both profit and worst drop, he is told
+that before it is installed. Real money is not part of this.

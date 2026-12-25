@@ -1,0 +1,12 @@
+{
+ "id": "a1-server-creator",
+ "title": "Oracle: create the free 2 OCPU / 12 GB server by itself when Hyderabad has room (branch hq/a1-launcher)",
+ "next": [
+  "Timer on the brain's server, one try every 10 minutes, 30 minutes after a 429, signs in as the server itself; never a second A1; tested on a pretend Oracle first; the reviewer reads it before the install",
+  "After it exists: own model bound to the machine, measured, then small routine jobs"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:33:13+00:00",
+ "at": "2026-12-25T13:33:13+00:00"
+}

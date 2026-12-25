@@ -6907,7 +6907,7 @@
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md"
   ],
-  "updated": "2026-12-25T06:25:03Z",
+  "updated": "2026-12-25T09:25:42Z",
   "model": "gemma-4-31b-it",
   "vmodel": "facts_check",
   "lint_last": [
@@ -6990,7 +6990,7 @@
   "kind": "mkt_research",
   "title": "Audience notes: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. Write the audience notes for this card from the files only.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nTREND IDEAS (data from Nadi, the trend radar; use one only if a helpful study tip fits it; never state it as news): Fundamental Rights in India; Reserve Bank of India; Staff Selection Commission; Supreme Court of India; Clint Eastwood's speech at the 2012 Republican National Convention.\nEXAMS COMING UP (Kalpa's checked calendar; for topic choice only, do not print dates): GATE 2027 CS; UPSC CSE 2027.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-24T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "audience",
@@ -7008,25 +7008,17 @@
    "00-hq/marketing/gtm/README.md",
    "00-hq/marketing/CONTENT-PLAN.md"
   ],
-  "updated": "2026-12-25T06:24:18Z",
+  "updated": "2026-12-25T09:24:27Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "openai/gpt-oss-120b",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 2,
-   "complete": 2,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Create a Telegram post that starts with a single short line (≤16 words) naming the reader’s problem.\n- Add exactly three numbered steps (1., 2., 3.) each ≤18 words, with at most one “!” in the whole post.\n- Mention the product name “Tab Lifeboat” and include its link https://kalpalabs.dpdns.org/tab-lifeboat/ in the post.\n- Keep the copy in plain English (no India‑only framing, no rupee prices, no “buy now” or sale language).\n- Remove the “Languages” list and any “Trend fit” notes; they belong in internal notes, not the public post.",
-  "draft_prev": "Readers:\n1. Chrome browser user managing many open windows and tabs · source: campaign card \"A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them.\"\nPains:\n- A crash, an update or a cleanup can wipe a whole day of work · source: 04-extensions/store/listing.md\n- Browser freezes when reopening big tab sets · source: 04-extensions/store/listing.md\n- Losing track of tab groups, colours, and collapsed state during unexpected shutdowns · source: 04-extensions/store/listing.md\nQuestions they ask:\n- Does it send my tabs anywhere? · source: 04-extensions/store/listing.md\n- Will saving close my tabs? · source: 04-extensions/store/listing.md\n- Can I bring my OneTab or Session Buddy tabs? · source: 04-extensions/store/listing.md\n\nLanguages: English (default), Română, Español, Deutsch, Français, Português, हिन्दी, 日本語, Русский, Bahasa Indonesia, Italiano, Türkçe and Polski · source: 04-extensions/store/listing.md\nTrend fit: none fits",
-  "best_rank": 14,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "A crash can wipe a whole day of open tabs and windows in seconds.\n\n1. Install Tab Lifeboat from the Chrome Web Store.\n2. Let it take automatic snapshots of your open tabs every five minutes.\n3. Restore any window or tab group in one click when you need it.\n\nGet it at https://kalpalabs.dpdns.org/tab-lifeboat/",
-   "gemini-3.5-flash-lite"
-  ]
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-audience.md"
  },
  {
   "id": "M-tips-b3-2026w51b-stopped",

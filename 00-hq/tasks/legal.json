@@ -1864,7 +1864,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "R-b3-tip-20261224",
   "updated": "2026-12-25T03:57:50Z",
@@ -1878,7 +1878,10 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/L-R-b3-tip-20261224.md"
+  "output": "00-hq/knowledge/L-R-b3-tip-20261224.md",
+  "reviewed": "2026-12-25T04:53:21Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b5-post-20261224",
@@ -1894,7 +1897,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "R-b5-post-20261224",
   "updated": "2026-12-25T03:58:43Z",
@@ -1908,7 +1911,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b5-post-20261224.md"
+  "output": "00-hq/knowledge/L-R-b5-post-20261224.md",
+  "reviewed": "2026-12-25T04:53:21Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b3-faq-20261223",

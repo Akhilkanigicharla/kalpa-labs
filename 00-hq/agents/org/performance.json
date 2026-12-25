@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T03:13:05Z",
+ "at": "2026-12-25T04:53:22Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -326,7 +326,7 @@
    "role": "qa-regression-gate",
    "dept": "quality",
    "stars": 3.0,
-   "n": 12,
+   "n": 13,
    "rejected": 8
   },
   {
@@ -526,7 +526,7 @@
    "role": "mkt-seo",
    "dept": "marketing",
    "stars": 3.5,
-   "n": 29,
+   "n": 30,
    "rejected": 16
   },
   {
@@ -542,7 +542,7 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.0,
-   "n": 72,
+   "n": 73,
    "rejected": 36
   },
   {
@@ -782,7 +782,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 3.5,
-   "n": 54,
+   "n": 56,
    "rejected": 14
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T03:13:05Z",
+ "updated": "2026-12-25T04:53:22Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -915,7 +915,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.33,
+   "score": 3.34,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -1239,7 +1239,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.37,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1296,11 +1296,11 @@
   "qa-regression-gate": {
    "name": "Regression gatekeeper",
    "dept": "quality",
-   "tasks": 12,
-   "good": 4,
+   "tasks": 13,
+   "good": 5,
    "stars": 3.0,
-   "score": 3.15,
-   "rank_score": 0.1381,
+   "score": 3.24,
+   "rank_score": 0.1771,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1431,7 +1431,7 @@
    "tasks": 17,
    "good": 17,
    "stars": 4.5,
-   "score": 4.26,
+   "score": 4.27,
    "rank_score": 0.8157,
    "provisional": false,
    "action": "keep",
@@ -1539,7 +1539,7 @@
    "tasks": 114,
    "good": 63,
    "stars": 3.5,
-   "score": 3.34,
+   "score": 3.35,
    "rank_score": 0.4611,
    "provisional": false,
    "action": "keep",
@@ -1563,7 +1563,7 @@
    "tasks": 7,
    "good": 3,
    "stars": 3.0,
-   "score": 3.18,
+   "score": 3.19,
    "rank_score": 0.1582,
    "provisional": true,
    "action": "keep",
@@ -1596,11 +1596,11 @@
   "mkt-seo": {
    "name": "SEO specialist",
    "dept": "marketing",
-   "tasks": 29,
-   "good": 11,
+   "tasks": 30,
+   "good": 12,
    "stars": 3.5,
-   "score": 3.29,
-   "rank_score": 0.2269,
+   "score": 3.32,
+   "rank_score": 0.2459,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1620,11 +1620,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 72,
-   "good": 33,
+   "tasks": 73,
+   "good": 34,
    "stars": 3.0,
-   "score": 3.09,
-   "rank_score": 0.3483,
+   "score": 3.11,
+   "rank_score": 0.3559,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1707,7 +1707,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.29,
+   "score": 3.3,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1755,7 +1755,7 @@
    "tasks": 16,
    "good": 16,
    "stars": 4.5,
-   "score": 4.38,
+   "score": 4.39,
    "rank_score": 0.8064,
    "provisional": false,
    "action": "keep",
@@ -1935,7 +1935,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.37,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1980,11 +1980,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 54,
-   "good": 36,
+   "tasks": 56,
+   "good": 38,
    "stars": 3.5,
-   "score": 3.72,
-   "rank_score": 0.5336,
+   "score": 3.73,
+   "rank_score": 0.5482,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1995,7 +1995,7 @@
    "tasks": 3,
    "good": 0,
    "stars": 3.0,
-   "score": 3.05,
+   "score": 3.06,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2129,20 +2129,20 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.599,
+ "company_mean": 0.601,
  "dept_mean": {
   "exec": 0.468,
   "product": 0.386,
   "rnd": 0.522,
   "eng": 0.437,
-  "quality": 0.433,
+  "quality": 0.464,
   "security": 0.366,
   "design": 0.896,
   "content": 0.664,
-  "marketing": 0.588,
+  "marketing": 0.59,
   "sales": 0.664,
   "customer": 0.281,
   "finance": 0.5,
-  "legal": 0.67
+  "legal": 0.674
  }
 }

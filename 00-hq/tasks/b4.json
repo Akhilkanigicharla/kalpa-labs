@@ -908,7 +908,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "a draft that passes the facts check and a second model",
-  "updated": "2026-12-25T20:21:41Z",
+  "updated": "2026-12-25T20:53:34Z",
   "kind": "long",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "gate",

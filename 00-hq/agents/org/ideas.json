@@ -2691,6 +2691,38 @@
    "rice": 0.0,
    "id": "IDEA0168",
    "at": "2026-12-25T12:16:02Z"
+  },
+  {
+   "title": "Trend Scout API",
+   "kind": "api",
+   "why": "Trend scout has the highest activity (56 tasks) and the highest number of successful outcomes (32 good) among all R&D tools, indicating strong product-market fit.",
+   "by": "rnd-gate",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0169",
+   "at": "2026-12-25T12:52:37Z"
+  },
+  {
+   "title": "Prototype Engineer Reliability Fix",
+   "kind": "reliability",
+   "why": "Prototype engineer has high volume (49 tasks) but a low success rate (21 good) and a low rating (3.0 stars), suggesting a reliability bottleneck that wastes R&D resources.",
+   "by": "rnd-gate",
+   "reach": 0.0,
+   "impact": 1.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0170",
+   "at": "2026-12-25T12:52:37Z"
   }
  ]
 }

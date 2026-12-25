@@ -488,7 +488,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T16:22:47Z",
+  "updated": "2026-12-25T16:52:49Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
   "vmodel": "qwen/qwen3.8-27b",

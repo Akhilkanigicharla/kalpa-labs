@@ -40,6 +40,8 @@ try {
   const r2 = await pg.evaluate(() => ({ w: document.documentElement.scrollWidth, vw: document.documentElement.clientWidth }));
   check(r2.w <= r2.vw, `no sideways scroll with 1,000-character names (${r2.w}/${r2.vw})`);
   // opening the 2,000-tab session draws a page, not everything
+  const showAll = pg.locator("#list .more-row button", { hasText: /Show all \d+ sessions/ });   // v2.9: the popup draws 12, then Show all
+  if (await showAll.count()) await showAll.click();
   const huge = pg.locator(".sess", { hasText: "Research for thesis" }).first();
   const t2 = Date.now(); await huge.locator(".sess-toggle").click(); await huge.locator(".tabs .tab").first().waitFor();
   const openMs = Date.now() - t2; const drawn = await huge.locator(".tabs .tab").count();

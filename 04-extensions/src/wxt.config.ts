@@ -8,7 +8,7 @@ function firefoxOnly(m: Record<string, unknown>) {
     id: "tab-lifeboat@kalpalabs.dpdns.org",   // permanent once on addons.mozilla.org: never change it
     strict_min_version: "140.0",              // 140 ESR: first release with built-in data consent and tab groups
     // Nothing is needed to use it; insights and feedback ask Firefox's own question first (lib/consent.ts).
-    data_collection_permissions: { required: ["none"], optional: ["technicalAndInteraction", "personalCommunications", "personallyIdentifyingInfo"] },
+    data_collection_permissions: { required: ["none"], optional: ["technicalAndInteraction", "personalCommunications", "personallyIdentifyingInfo", "financialAndPaymentInfo"] },
   } };
   delete m.externally_connectable;   // Firefox: the buyer pastes the key from the receipt (options page, Pro card)
   delete m.oauth2;                   // Google Drive backup is Chrome-only for now (needs a Firefox redirect address at Google)

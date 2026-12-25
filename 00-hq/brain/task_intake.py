@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+"""The brain's hands for the shared open-work list (24 Dec 2026, Akhil: "I want company brain to run take tasks and check
+marketing team and do all the make all the jobs"). The brain itself never writes files (brain.py Policy), so it starts
+brain-task.yml, which runs this on a GitHub runner with the workflow's own token.
+
+  add  ID --title T --next STEP --waits builder|team|akhil|claude [--world b1..b8|hq|marketing]   a job on the open-work list
+  team ID     copies an open-work job into its team's queue (00-hq/tasks/<world>.json) as task OW-ID, status todo
+  done ID --proof TEXT   marks the job done on the open-work list, with the proof (a merged PR, a file)
+
+Same list and format as 00-hq/crew/open_work.py (branch open-work, one JSON file per job). The repo is public, so text with
+a key, an e-mail address or a phone number is refused. Standard library only."""
+import argparse, base64, json, os, re, sys, time, urllib.error, urllib.request
+from datetime import datetime, timezone
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "Akhilkanigicharla/kalpa-labs")
+API = "https://api.github.com/repos/" + REPO
+BRANCH = "open-work"
+ID_RX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{1,60}$")
+WORLDS = {"b1", "b2", "b3", "b4", "b5", "b6", "b7", "b8", "hq", "marketing", "legal", "advisory"}
+BAD = re.compile(r"(?i)(gh[pousr]_[A-Za-z0-9]{20,}|sk-[A-Za-z0-9_-]{16,}|AIza[0-9A-Za-z_-]{30,}|xox[bap]-[A-Za-z0-9-]{10,}"
+                 r"|\b(api[_ -]?key|password|secret|token)\b\s*[:=]\s*\S{6,}"
+                 r"|[\w.+-]+@[\w-]+\.[\w.-]+"
+                 r"|\+\d[\d ()-]{8,}\d|(?<!\d)(?:91[ -]?)?[6-9]\d{4}[ -]?\d{5}(?!\d))")
+
+
+def problems(item):
+    bad = []
+    if not ID_RX.match(item.get("id", "")):
+        bad.append("the id may hold only letters, numbers and hyphens")
+    if not str(item.get("title", "")).strip() or not [s for s in item.get("next", []) if str(s).strip()]:
+        bad.append("say what the job is and what is left")
+    if BAD.search(json.dumps(item, ensure_ascii=False)):
+        bad.append("a key, an e-mail address or a phone number is in the text, and this repo is public")
+    if item.get("waits") == "team" and item.get("world") not in WORLDS:
+        bad.append("a team job needs its team (b1 to b8, hq, marketing, legal or advisory)")
+    return bad
+
+
+def call(method, path, body=None, token=None):
+    req = urllib.request.Request(API + path, data=json.dumps(body).encode() if body is not None else None, method=method,
+                                 headers={"Authorization": f"Bearer {token or os.environ['GH_TOKEN']}",
+                                          "Accept": "application/vnd.github+json", "User-Agent": "kalpa-brain-intake"})
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            return r.status, json.load(r)
+    except urllib.error.HTTPError as e:
+        return e.code, {}
+
+
+def read(path, ref):
+    """(parsed JSON or None, sha or None)."""
+    st, meta = call("GET", f"/contents/{path}?ref={ref}")
+    if st != 200:
+        return None, None
+    return json.loads(base64.b64decode(meta["content"]).decode("utf-8")), meta["sha"]
+
+
+def change(path, ref, fn, message):
+    """fn(old JSON or None) -> new JSON. Tried again when somebody else saved in between (HTTP 409/422)."""
+    for wait in (0, 1, 2, 4, 8):
+        time.sleep(wait)
+        old, sha = read(path, ref)
+        new = fn(old)
+        body = {"message": message, "branch": ref, "content": base64.b64encode(
+            (json.dumps(new, ensure_ascii=False, indent=1) + "\n").encode()).decode(),
+            "committer": {"name": "kalpa-brain", "email": "kalpa-brain@localhost"}, **({"sha": sha} if sha else {})}
+        st, _ = call("PUT", f"/contents/{path}", body)
+        if st in (200, 201):
+            return new
+        if st not in (409, 422):
+            raise SystemExit(f"GitHub refused the save (HTTP {st})")
+    raise SystemExit("GitHub did not take the save after 5 tries")
+
+
+def now():
+    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def add(a):
+    item = {"id": a.id, "title": a.title, "next": a.next, "waits": a.waits, "status": "open", "touched": now(),
+            "from": "Akhil on Telegram, through the brain", **({"world": a.world} if a.world else {})}
+    bad = problems(item)
+    if bad:
+        raise SystemExit("not saved: " + "; ".join(bad))
+    return change(f"{a.id}.json", BRANCH, lambda old: {**item, "at": (old or {}).get("at") or item["touched"]}, f"open work: {a.id}")
+
+
+def team(a):
+    job, _ = read(f"{a.id}.json", BRANCH)
+    if not job or job.get("status") != "open" or job.get("waits") != "team" or problems(job):
+        raise SystemExit(f"{a.id} is not an open team job on the list")
+    tid = "OW-" + a.id
+
+    def put(tasks):
+        tasks = tasks or []
+        if any(t.get("id") == tid and t.get("status") in ("todo", "review", "done") for t in tasks):
+            return tasks  # already there: nothing to add
+        tasks = [t for t in tasks if t.get("id") != tid]  # a rejected try is replaced by a fresh one
+        return tasks + [{"id": tid, "world": job["world"], "priority": "P1", "owner": "Kalpa", "title": job["title"],
+                         "details": "From the open-work list (the brain handed it out). Steps: " + "; ".join(job["next"]),
+                         "status": "todo", "created": now()}]
+    change(f"00-hq/tasks/{job['world']}.json", "main", put, f"brain: hand {a.id} to team {job['world']}")
+    return job
+
+
+def done(a):
+    if not a.proof or BAD.search(a.proof):
+        raise SystemExit("done needs proof (a merged PR or a file), with no key, e-mail or phone in it")
+
+    def mark(old):
+        if not old:
+            raise SystemExit(f"{a.id} is not on the list")
+        return {**old, "status": "done", "proof": a.proof, "touched": now()}
+    return change(f"{a.id}.json", BRANCH, mark, f"open work: {a.id} done ({a.proof[:60]})")
+
+
+def main(argv=None):
+    p = argparse.ArgumentParser()
+    p.add_argument("cmd", choices=["add", "team", "done"])
+    p.add_argument("id")
+    p.add_argument("--title", default="")
+    p.add_argument("--next", nargs="+", default=[])
+    p.add_argument("--waits", choices=["builder", "team", "akhil", "claude"], default="team")
+    p.add_argument("--world", default="")
+    p.add_argument("--proof", default="")
+    a = p.parse_args(argv)
+    out = {"add": add, "team": team, "done": done}[a.cmd](a)
+    print(f"{a.cmd} {a.id}: ok ({(out or {}).get('status', '')})")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -842,7 +842,7 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-25T01:55:30Z",
+  "updated": "2026-12-25T02:28:33Z",
   "kind": "review",
   "model": "gemma-4-31b-it",
   "vmodel": "@cf/openai/gpt-oss-20b",

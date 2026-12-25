@@ -36,6 +36,8 @@ t("a page showing the closed line is closed", C.page_state({"buy_url": "u", "clo
                                                            lambda u: (200, "<b>Payments open soon.</b>")) == "closed")
 t("a page without it takes money", C.page_state({"buy_url": "u", "closed_marker": "Payments open soon"}, lambda u: (200, "Pay ₹199")) == "open")
 t("no buy page is 'none'", C.page_state({"buy_url": ""}) == "none")
+t("a pay page's own off notice is closed (Photo Studio, 25 Dec)", C.page_state({"buy_url": "u", "closed_marker": "Payments open soon"},
+  lambda u: (200, '<p id="off"><b>This is not on sale yet.</b></p>')) == "closed")
 
 
 def boom(u):

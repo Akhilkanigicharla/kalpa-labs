@@ -8,20 +8,16 @@
   "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": 1
  },
  "date": "2026-12-25",
+ "google_date": "2026-12-24",
  "spent": [],
- "spent_models": [
-  "GROQ_API_KEY|openai/gpt-oss-120b",
-  "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free"
- ],
+ "spent_models": {
+  "GROQ_API_KEY|openai/gpt-oss-120b": "2026-12-25T23:59:59Z",
+  "OPENROUTER_API_KEY|nvidia/nemotron-3-ultra-550b-a55b:free": "2026-12-25T23:59:59Z"
+ },
  "tokens": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": [
    9010,
    2303,
-   0
-  ],
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
-   3999,
-   115,
    0
   ]
  }

@@ -1,0 +1,34 @@
+{
+ "id": "ledger-lp-type",
+ "title": "Ledger Peaks sales page: one set of text sizes",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P1",
+  "world": "b6",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "Ledger Peaks sales page: one set of text sizes",
+  "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
+  "change": "In 06-finops/design/lp.css change only font sizes: 15px to 16px, 19px to 18px, 22px to 20px or 24px (inside clamp to 24px), 32px to 30px, 44px to 48px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of lp.css and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+  "files": [
+   "06-finops/design/lp.css"
+  ],
+  "new_files": [
+   "06-finops/tests/test_lp_type.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 06-finops/tests/test_lp_type.py"
+  ],
+  "role": "design-typography",
+  "ui_rules": [
+   "design-system-font-size",
+   "flat-type-hierarchy"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:12:01+00:00",
+ "at": "2026-12-25T07:12:01+00:00"
+}

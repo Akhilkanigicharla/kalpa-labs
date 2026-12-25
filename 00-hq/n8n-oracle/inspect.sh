@@ -34,6 +34,24 @@ for u in https://raw.githubusercontent.com/Akhilkanigicharla/kalpa-labs/main/00-
   t0=$(date +%s%N); docker exec "$C" wget -q -T 20 -O /dev/null "$u" 2>/tmp/kalpa-w; r=$?
   echo "  $h: $([ $r = 0 ] && echo ok || head -1 /tmp/kalpa-w | cut -c1-120) in $(( ($(date +%s%N)-t0)/1000000 )) ms | from the server itself: $(curl -s -o /dev/null -m 20 -w '%{http_code} in %{time_total}s' "$u")"
 done; rm -f /tmp/kalpa-w
+echo "== the same, the way n8n itself fetches (Node): the task lists, two at a time"
+top -bn2 -d2 | grep '%Cpu' | tail -1   # st = time the free server gave to others
+docker exec -i "$C" node - <<'JS' 2>&1 | cut -c1-200
+const https = require('https'), net = require('net'), dns = require('dns');
+const B = 'https://raw.githubusercontent.com/Akhilkanigicharla/kalpa-labs/main/00-hq/tasks/';
+const get = f => new Promise(ok => {
+  const t = Date.now(); let conn = 0, first = 0, n = 0;
+  const r = https.get(B + f + '.json', { timeout: 60000 }, s => { first = Date.now() - t; s.on('data', d => n += d.length); s.on('end', () => ok(`  ${f}: ${s.statusCode} ${n} bytes | connected ${conn} ms, first byte ${first} ms, done ${Date.now() - t} ms`)); s.on('error', e => ok(`  ${f}: broke after ${n} bytes, ${Date.now() - t} ms: ${e.code}`)); });
+  r.on('socket', s => s.once('connect', () => conn = Date.now() - t));
+  r.on('timeout', () => r.destroy(new Error('60 s without data'))); r.on('error', e => ok(`  ${f}: ${e.code || e.message} after ${Date.now() - t} ms ${(e.errors || []).map(x => x.code + ' ' + (net.isIPv6(x.address) ? 'v6' : 'v4')).join(', ')}`));
+});
+(async () => {
+  const a = await dns.promises.lookup('raw.githubusercontent.com', { all: true });
+  console.log(`  node ${process.version}, addresses v4 ${a.filter(x => x.family == 4).length} v6 ${a.filter(x => x.family == 6).length}, one connection try gets ${net.getDefaultAutoSelectFamilyAttemptTimeout()} ms, options ${process.env.NODE_OPTIONS}`);
+  const L = ['b1', 'b2', 'b3', 'marketing', 'hq', 'b5'];
+  for (let i = 0; i < L.length; i += 2) (await Promise.all([get(L[i]), get(L[i + 1])])).forEach(x => console.log(x));
+})();
+JS
 echo "== space"
 free -m | sed -n 2,3p; df -h / | tail -1 | awk '{print "disk used "$3" of "$2", free "$4}'
 ls -la --time-style=long-iso /var/backups/kalpa-n8n 2>/dev/null | tail -5

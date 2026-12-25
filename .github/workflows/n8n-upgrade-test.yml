@@ -67,12 +67,12 @@ jobs:
         run: |
           NEW=$(grep -oE 'N8N_TAG:-[0-9.]+' 00-hq/n8n-oracle/docker-compose.yml | cut -d- -f2)
           KEY=$(openssl rand -hex 32)
-          for v in $OLD $NEW; do
+          for v in "$OLD" "$NEW"; do
             docker rm -f n8n >/dev/null 2>&1 || true
             docker run -d --name n8n --network host --memory 512m --memory-swap 512m --cpus 0.5 \
               -e DB_TYPE=postgresdb -e DB_POSTGRESDB_HOST=127.0.0.1 -e DB_POSTGRESDB_DATABASE=postgres -e DB_POSTGRESDB_USER=postgres -e DB_POSTGRESDB_PASSWORD=throwaway -e DB_POSTGRESDB_SCHEMA=public \
-              -e N8N_ENCRYPTION_KEY=$KEY -e NODE_OPTIONS=--max-old-space-size=300 -e N8N_RUNNERS_MAX_OLD_SPACE_SIZE=96 -e N8N_RUNNERS_MAX_CONCURRENCY=2 -e N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT=15 \
-              -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_TEMPLATES_ENABLED=false -e N8N_VERSION_NOTIFICATIONS_ENABLED=false docker.io/n8nio/n8n:$v
+              -e N8N_ENCRYPTION_KEY="$KEY" -e NODE_OPTIONS=--max-old-space-size=300 -e N8N_RUNNERS_MAX_OLD_SPACE_SIZE=96 -e N8N_RUNNERS_MAX_CONCURRENCY=2 -e N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT=15 \
+              -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_TEMPLATES_ENABLED=false -e N8N_VERSION_NOTIFICATIONS_ENABLED=false "docker.io/n8nio/n8n:$v"
             t0=$SECONDS; timeout 400 sh -c 'until curl -fsS -o /dev/null http://127.0.0.1:5678/healthz/readiness; do sleep 3; done' || { docker logs --tail 30 n8n; exit 1; }
             echo "$v ready after $((SECONDS-t0)) s"; sleep 60
             docker stats --no-stream --format "$v uses {{.MemUsage}}" n8n

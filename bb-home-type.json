@@ -1,0 +1,34 @@
+{
+ "id": "bb-home-type",
+ "title": "BotBhai home: one set of text sizes",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P0",
+  "world": "b1",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "BotBhai home: one set of text sizes",
+  "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
+  "change": "In 01-botbhai/botbhai/web/index.src.html change only font sizes inside the style block, in font-size and in the font shorthand: 11px to 12px, 12.5px and 13.5px to 13px, 14.5px to 14px, 15px to 16px, 17px to 18px, 21px and 22px to 20px, 28px to 30px, 34px to 36px, 52px to 48px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of the style block and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+  "files": [
+   "01-botbhai/botbhai/web/index.src.html"
+  ],
+  "new_files": [
+   "01-botbhai/botbhai/web/test_type_home.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 01-botbhai/botbhai/web/test_type_home.py"
+  ],
+  "role": "design-typography",
+  "ui_rules": [
+   "design-system-font-size",
+   "flat-type-hierarchy"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:10:35+00:00",
+ "at": "2026-12-25T07:10:35+00:00"
+}

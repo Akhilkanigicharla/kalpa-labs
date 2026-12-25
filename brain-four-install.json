@@ -1,14 +1,14 @@
 {
  "id": "brain-four-install",
- "title": "Brain: merge 349, then one install of the four changes",
+ "title": "Brain: four changes merged and installed 25 Dec",
  "next": [
-  "348, 337, 351 merged 25 Dec (983f332, 8352b44, 3fdc715); 346 merged (0e7f4df) and the timer deployed: Map Story orders started by the server at 12:20 UTC",
-  "PR 349 head ddd501a: every check green except local-model, which builds the newest llama.cpp release in CI (cache gone) and the plan falls back to rules; the same check passed at 08:16 UTC on the cached older build. Waiting for the coordinator's word on merging",
-  "after 349: brain.yml install with host 129.159.237.246 (rollback branch brain-rollback-2026-12-25), then check /jobs, /record and one read-and-ready card on the server",
-  "Map Story proof: 4 order runs in a row started on time from 12:20 UTC (12:20, 12:35, 12:50, 13:05)"
+  "next: brain record knows everything (merges, installs, deploys, test results simulated or real, decisions waiting on Akhil, failures, each session's finished steps), then 10 test questions",
+  "then resource sharing for the whole company (one job list, one count of free limits from all 39 workflows that use the keys, 30% kept for Akhil, quality check before done, daily line in the 8:15 AM report)",
+  "Map Story proof: 17:50 and 18:05 IST on time; 18:20 and 18:35 IST to check",
+  "time real answers after the 5:30 AM IST reset (before 68 s)"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T12:21:41+00:00",
+ "touched": "2026-12-25T12:44:49+00:00",
  "at": "2026-12-25T08:13:43+00:00"
 }

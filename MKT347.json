@@ -1,0 +1,12 @@
+{
+ "id": "MKT347",
+ "title": "One approval card for all coming posts, posts line in the evening numbers",
+ "next": [
+  "after PR 340 is merged: add scorecard.yml at 16:00 UTC to 00-hq/n8n-oracle/kalpa_timer.py due() (GitHub cron missed it), with a test in test_kalpa_timer.py"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:09:08+00:00",
+ "pr": 347,
+ "at": "2026-12-25T07:09:08+00:00"
+}

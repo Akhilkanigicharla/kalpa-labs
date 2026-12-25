@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-25T01:24:12Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-25T06:26:20Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -13,21 +13,21 @@ _Updated 2026-12-25T01:24:12Z. Stars from reviewer scores, real outcomes and Sir
 | 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★ 4.0 | 22 (20) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 21 (18) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 6 (6) | keep |
-| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★½ 3.5 | 54 (36) | keep |
+| 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★½ 3.5 | 56 (38) | keep |
 | 11 | Exam subject expert (`content-sme-exams`) | Content | ★★★½ 3.5 | 114 (63) | keep |
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 55 (31) | keep |
 | 13 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 66 (33) | keep |
-| 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 72 (33) | keep |
+| 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 73 (34) | keep |
 | 15 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★½ 3.5 | 55 (26) | keep |
-| 16 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 20 (11) | keep |
+| 16 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 22 (12) | keep |
 | 17 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 18 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
-| 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 29 (11) | keep |
+| 19 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 30 (12) | keep |
 | 20 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
 | 21 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 16 (6) | keep |
-| 22 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★ 3.0 provisional | 7 (3) | keep |
-| 23 | Fact checker (`content-fact-checker`) | Content | ★★★ 3.0 provisional | 7 (3) | keep |
-| 24 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 12 (4) | keep |
+| 22 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 13 (5) | keep |
+| 23 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★ 3.0 provisional | 7 (3) | keep |
+| 24 | Fact checker (`content-fact-checker`) | Content | ★★★ 3.0 provisional | 7 (3) | keep |
 | 25 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 8 (3) | keep |
 | 26 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★½ 3.5 | 16 (4) | keep |
 | 27 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |

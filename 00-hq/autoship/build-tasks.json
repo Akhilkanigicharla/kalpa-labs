@@ -166,12 +166,231 @@
    "check": [
     "python3 01-botbhai/botbhai/leadfinder/test_retention.py"
    ]
+  },
+  {
+   "priority": "P0",
+   "world": "b6",
+   "source": "open work list",
+   "title": "Explain a jump in AI spend in one plain sentence",
+   "why": "A Ledger Peaks customer sees a higher bill and asks why. One sentence that names the model and the team saves them an hour.",
+   "change": "Write spend_jump.py with explain(rows, day). rows is a list of dicts {day: 'YYYY-MM-DD', model: str, team: str, usd: number}. Compare the total of `day` with the average total of the up to 7 earlier days that have data. Return a dict {total, usual, change_pct (rounded whole number, None when usual is 0), driver: {model, team, extra} for the model+team pair with the biggest rise over its own average of the same earlier days, sentence}. sentence examples: '2026-12-24 cost 42.00, 40% above the usual 30.00. Most of the rise is gpt-4o in Support (+9.50).' and, when the change is within 10% either way, '2026-12-24 cost 30.50, about the usual 30.00.' and, with no earlier days, 'Not enough history yet to say if 2026-12-24 is unusual.' Ignore rows with a negative, missing or non-number usd (bool counts as non-number) and count them in 'skipped'. Raise ValueError when day is not a real YYYY-MM-DD date. The test uses unittest and covers the rise, the drop, the flat day, no history, bad rows and a bad date.",
+   "files": [],
+   "new_files": [
+    "06-finops/src/insight/spend_jump.py",
+    "06-finops/tests/test_spend_jump.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 06-finops/tests/test_spend_jump.py"
+   ],
+   "id": "T-spend-jump-again"
+  },
+  {
+   "priority": "P1",
+   "world": "b1",
+   "source": "open work list",
+   "title": "Say in words why a BotBhai intro was stopped",
+   "item": "A487",
+   "why": "check_intro returns only a code such as (phone). The person who reads it has to guess what is wrong with the message.",
+   "change": "In presend.py keep every rule exactly as it is, and make each reason start with its code in brackets followed by one short plain sentence that says what to fix, for example '(optout) The message does not say how to stop hearing from us.' The sentences: (placeholder) names the placeholder that is still in the text, cut to 40 characters; (links) says how many links there are and that one is the most; (long) says how many words there are and that 60 is the most; (phone) says a phone number in the message is not on the business's own website, without repeating the number; (opted-out) says this business asked not to be contacted; (twice) says this business already got an intro. Update test_presend.py: it still checks which codes come back and in which order, and also that every reason has a sentence of at least five words after its code and that the phone number itself is never repeated.",
+   "files": [
+    "01-botbhai/botbhai/leadfinder/presend.py",
+    "01-botbhai/botbhai/leadfinder/test_presend.py"
+   ],
+   "new_files": [],
+   "read": [],
+   "check": [
+    "python3 01-botbhai/botbhai/leadfinder/test_presend.py"
+   ],
+   "id": "T-presend-words"
+  },
+  {
+   "priority": "P0",
+   "world": "b4",
+   "source": "open work list",
+   "title": "Tab Lifeboat: the phone or a zoomed screen no longer jumps when you type",
+   "why": "Search, save name and snooze use 13 to 14 px text. Under 16 px a phone zooms the whole page the moment you tap the field.",
+   "change": "In 04-extensions/src/entrypoints/popup/style.css and 04-extensions/src/entrypoints/options/options.css raise the text size of every text field, select and textarea to 16px: the rules for .search #find, #save-name, select.tool, textarea, .space-form input, .note-form textarea and input, .share-link, .field-row input, .sched-form select and time input, input[type=search], input[type=url], and the combined text/email/number/time/password/select rule. Change only the font size inside those rules (font shorthand or font-size), nothing else. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test finds every CSS rule in both files whose selector ends in input, select or textarea (not checkbox, radio, file, range, ::file-selector-button, :focus or :checked), or is #find, #save-name, .tool or .share-link, reads its px size when it sets one, and fails with the selector when it is under 16; it also checks that #find and #save-name do set 16px or more.",
+   "files": [
+    "04-extensions/src/entrypoints/popup/style.css",
+    "04-extensions/src/entrypoints/options/options.css"
+   ],
+   "new_files": [
+    "04-extensions/src/tests/test_field_size.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 04-extensions/src/tests/test_field_size.py"
+   ],
+   "role": "eng-extension",
+   "ui_rules": [
+    "ux-18",
+    "form-7"
+   ],
+   "id": "T-tlb-fields-16"
+  },
+  {
+   "priority": "P0",
+   "world": "b4",
+   "source": "open work list",
+   "title": "Tab Lifeboat: settings text in short, even lines",
+   "why": "On a computer the settings text runs to 95 letters a line and paragraphs end with one lonely word. It reads like a form, not a product.",
+   "change": "In 04-extensions/src/entrypoints/options/options.css add at the end: a rule for main p, main li, main .hint with max-width 68ch and text-wrap pretty, and a rule for h1, h2, h3 with text-wrap balance. Lists of saved sessions (.sess-list, .sessions, .pt-list) must keep their full width, so leave their li out with :not() or a later max-width none rule. Change nothing else. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test checks the two rules and their values, that max-width is 60ch to 75ch, and that .sess-list li, .sessions li and .pt-list li end up with max-width none.",
+   "files": [
+    "04-extensions/src/entrypoints/options/options.css"
+   ],
+   "new_files": [
+    "04-extensions/src/tests/test_line_length.py"
+   ],
+   "read": [
+    "04-extensions/src/entrypoints/options/index.html"
+   ],
+   "check": [
+    "python3 04-extensions/src/tests/test_line_length.py"
+   ],
+   "role": "design-ui",
+   "ui_rules": [
+    "line-length",
+    "straggler",
+    "unbalanced-heading"
+   ],
+   "id": "T-tlb-line-length"
+  },
+  {
+   "priority": "P0",
+   "world": "b4",
+   "source": "open work list",
+   "title": "Tab Lifeboat: grey shapes where saved tabs will appear, instead of the word Loading",
+   "why": "The popup and the saved page open with the word \"Loading…\" in an empty box, which looks unfinished.",
+   "change": "In 04-extensions/src/entrypoints/popup/index.html and 04-extensions/src/entrypoints/options/index.html replace each <li class=\"empty\">Loading…</li> with three <li class=\"skel\" aria-hidden=\"true\"></li> plus one <li class=\"sr\">Loading your saved tabs</li>, and keep the lists' ids and aria attributes. In 04-extensions/src/entrypoints/popup/style.css (the options page loads it too) add one .skel rule: height 56px, border-radius var(--r-btn), background var(--surface-2), margin 8px 0, a slow opacity change between 1 and .55 over 1.4s, and an @media (prefers-reduced-motion: reduce) rule that stops it. Never touch other rules. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test checks that no Loading… text is left in either page, that each of the three lists has three .skel rows, that .skel is defined once and that reduced motion switches its animation off.",
+   "files": [
+    "04-extensions/src/entrypoints/popup/index.html",
+    "04-extensions/src/entrypoints/options/index.html",
+    "04-extensions/src/entrypoints/popup/style.css"
+   ],
+   "new_files": [
+    "04-extensions/src/tests/test_loading_shapes.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 04-extensions/src/tests/test_loading_shapes.py"
+   ],
+   "role": "eng-frontend",
+   "ui_rules": [
+    "ux-2",
+    "ux-5",
+    "motion-12"
+   ],
+   "id": "T-tlb-loading-shapes"
+  },
+  {
+   "priority": "P0",
+   "world": "b4",
+   "source": "open work list",
+   "title": "Tab Lifeboat: every link and button on the settings page is big enough to tap",
+   "why": "Fifteen places are smaller than a fingertip, for example the \"Already paid?\" link at 21 px high.",
+   "change": "In 04-extensions/src/entrypoints/options/options.css give summary elements, buttons and links that act as buttons a minimum height of 44px: the general summary rule, .jump a inside the narrow-screen media query (36px today) and any button rule under 44px. Use min-height with inline-flex and align-items center; change no colour, font or margin. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test parses options.css, fails on any min-height or height between 1px and 43px in a rule whose selector contains button, summary, .btn or .jump a, and checks that a rule for plain summary sets min-height 44px or more.",
+   "files": [
+    "04-extensions/src/entrypoints/options/options.css"
+   ],
+   "new_files": [
+    "04-extensions/src/tests/test_tap_size.py"
+   ],
+   "read": [
+    "04-extensions/src/entrypoints/options/index.html"
+   ],
+   "check": [
+    "python3 04-extensions/src/tests/test_tap_size.py"
+   ],
+   "role": "eng-accessibility",
+   "ui_rules": [
+    "ux-18"
+   ],
+   "id": "T-tlb-tap-44"
+  },
+  {
+   "priority": "P0",
+   "world": "b3",
+   "source": "open work list",
+   "title": "Study tracker: one set of text sizes instead of thirteen",
+   "why": "The tracker uses 13 different text sizes. Other Kalpa products use 13, 14, 16, 18, 20, 24, 30 and 36 px, and that is part of why the products look as if different people made them.",
+   "change": "In 03-kits/tracker-app/web/app.css change only font sizes, in font-size and in the font shorthand: 15px to 16px, 17px to 16px for body text, buttons and labels and to 18px for h1, 19px to 20px, 21px and 22px to 20px or 24px, 32px to 30px. Nothing else changes. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and font shorthand in app.css and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36.",
+   "files": [
+    "03-kits/tracker-app/web/app.css"
+   ],
+   "new_files": [
+    "03-kits/tracker-app/tests/test_type_scale.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 03-kits/tracker-app/tests/test_type_scale.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "design-system-font-size",
+    "flat-type-hierarchy"
+   ],
+   "id": "T-tracker-type-scale"
+  },
+  {
+   "id": "T-A106-1225",
+   "item": "A106",
+   "world": "b4",
+   "priority": "P2",
+   "source": "ROADMAP A106, planned by @cf/openai/gpt-oss-120b",
+   "title": "Add a Scout markdown parser and scorer",
+   "why": "Provides the first automated step for turning raw Scout research into scored ideas, enabling the team to quickly identify the top extensions (#2‑#5) and move toward a marketable product that can attract a paying customer.",
+   "change": "Introduce a small Python module that parses a Scout markdown file (list of ideas with source links), scores each idea based on the number of evidence sources (10 points per source, capped at 30), sorts the ideas by score, and returns the top 4 picks. Includes an automatic test that feeds a sample markdown file, checks that all ideas are parsed, scores are correct, and the top‑4 selection matches expectations.",
+   "files": [
+    "04-extensions/BUSINESS.md"
+   ],
+   "new_files": [
+    "04-extensions/research/scout_parser.py",
+    "04-extensions/research/test_scout_parser.py"
+   ],
+   "read": [
+    "04-extensions/BUSINESS.md"
+   ],
+   "check": [
+    "python3 04-extensions/research/test_scout_parser.py"
+   ]
+  },
+  {
+   "id": "T-A110-1225",
+   "item": "A110",
+   "world": "b4",
+   "priority": "P2",
+   "source": "ROADMAP A110, planned by @cf/openai/gpt-oss-120b",
+   "title": "Add light/dark theme helper for Extension #5",
+   "why": "Extension #5 needs a reliable way to apply the correct CSS class for light and dark UI modes (required for the 390 px screens). Providing a tiny, fully‑tested utility removes ad‑hoc theme handling, keeps the codebase lint‑clean, and speeds up UI work for the new extension, moving the product closer to a paying customer.",
+   "change": "Create a new module `04-extensions/src/public/theme.js` that exports `function getThemeClass(isDark)` – it returns the string `'theme-dark'` when `isDark` is true, `'theme-light'` when false, and throws a `TypeError` for non‑boolean arguments. Add a unit test `04-extensions/src/tests/unit/theme.test.mjs` that verifies the two valid return values and the error case using Node's built‑in `assert` module. No other files are modified; the helper can be imported by any future UI code for the new extension.",
+   "files": [
+    "04-extensions/src/public/tap.js"
+   ],
+   "new_files": [
+    "04-extensions/src/public/theme.js",
+    "04-extensions/src/tests/unit/theme.test.mjs"
+   ],
+   "read": [
+    "04-extensions/src/public/tap.js",
+    "04-extensions/src/tests/e2e/screens.e2e.mjs"
+   ],
+   "check": [
+    "node --test 04-extensions/src/tests/unit/theme.test.mjs"
+   ]
   }
  ],
  "skipped": [
+  "A107",
+  "A108",
+  "A109",
   "A149",
   "A241",
   "A505",
+  "A88",
+  "A89",
+  "A90",
+  "A91",
   "brain-install-files"
  ]
 }

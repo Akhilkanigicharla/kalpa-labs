@@ -5,6 +5,7 @@
 # Optional: secret GH_DISPATCH_TOKEN (fine-grained, kalpa-labs only, Actions: Read and write) so the timer can start
 # agents/heartbeat/daily-brief on time; CF_GH_TOKEN is accepted too. Without it only the n8n ping runs.
 name: n8n-oracle-deploy
+run-name: ${{ github.event_name == 'workflow_dispatch' && format('n8n-oracle-deploy {0}', inputs.action) || github.workflow }}
 on:
   workflow_dispatch:
     inputs:

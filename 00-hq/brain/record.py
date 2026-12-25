@@ -10,6 +10,7 @@ questions (answers.py live facts); it never writes it. Standard library only."""
 import json, os, re
 from datetime import timedelta, timezone
 
+import private
 from util import IST, iso, now_utc, parse_ts, redact
 
 KEEP_DAYS = 30
@@ -35,7 +36,7 @@ def when(s):
 
 def clean(text, n):
     """Outside text as one plain line: keys, e-mail addresses and phone numbers masked, line breaks gone."""
-    return MASK.sub("[hidden]", redact(" ".join(str(text or "").split())))[:n]
+    return private.mask(MASK.sub("[hidden]", redact(" ".join(str(text or "").split()))))[:n]
 
 
 def line(at, what, where, who, result, source, nxt=""):
@@ -63,7 +64,8 @@ def failed_runs(brain, since):
     for r in d.get("workflow_runs", []):
         ours = (r.get("head_repository") or {}).get("full_name") == brain.cfg["repo"] and r.get("event") != "pull_request"
         if ours and parse_ts(r["created_at"]) > since:  # never a fork's branch that is also called main
-            out.append(line(r["created_at"], f"{r.get('name') or r.get('path', '')} failed ({r.get('event')})", "GitHub Actions",
+            label = ((brain.cfg.get("record") or {}).get("tests") or {}).get(os.path.basename(r.get("path") or ""))
+            out.append(line(r["created_at"], (f"{label}: " if label else "") + f"{r.get('name') or r.get('path', '')} failed ({r.get('event')})", "GitHub Actions",
                             r.get("event", ""), "failure", f"run {r['id']}", "the brain's heal step re-runs safe jobs once"))
     return out
 
@@ -117,9 +119,78 @@ def open_work(brain, since):
         if item.get("status", "open") == "open":
             out.append(line(item.get("touched", ""), f"open: {item.get('title', name[:-5])}", "open-work list",
                             f"waits for {item.get('waits', '?')}", "open", f"work {name[:-5]}", "; ".join(item.get("next") or [])))
+        if item.get("touched") and when(item["touched"]) > since:  # each save is a step someone finished
+            out.append({**line(item["touched"], f"step on {item.get('title', name[:-5])}: {(item.get('next') or ['?'])[0]}",
+                               "open-work list", item.get("by", "a Claude session"), item.get("status", "open"),
+                               f"work {name[:-5]} {item['touched']}"), "kind": "steps"})
     if unread:
         raise NotRead(f"{len(unread)} jobs could not be opened ({', '.join(unread[:3])})")
     return out
+
+
+ACTION_TITLED = {"brain.yml", "n8n-oracle-deploy.yml"}  # their run title names the action (run-name)
+ENDS = {"success": "finished", "failure": "failed", "timed_out": "timed out", "cancelled": "was cancelled",
+        "startup_failure": "could not start", "action_required": "waits for a person"}
+
+
+def runs(brain, since, which, kind):
+    """Finished runs of the named workflows from our own repository, on any of its branches (the gold bot installs from
+    its own branch), config "record": installs and deploys, or tests marked simulated or real. Pull request checks and
+    other repositories are never counted, and only our own label is written, never a run's name. A workflow whose run
+    title names its action counts only installs and updates (not a status look), and a run whose every job was skipped
+    (no server set) is written as skipped. "finished" only means the job ran to its end, never that a strategy won."""
+    out = []
+    for wf, label in which.items():
+        for r in brain.gh.get(f"/repos/{brain.gh.r}/actions/workflows/{wf}/runs?per_page=100").get("workflow_runs", []):
+            ours = (r.get("head_repository") or {}).get("full_name") == brain.cfg["repo"]
+            if not ours or r.get("event") == "pull_request" or r.get("status") != "completed" or r.get("conclusion") not in ENDS:
+                continue
+            title = str(r.get("display_title", ""))
+            if wf in ACTION_TITLED and r.get("event") == "workflow_dispatch" and not re.search(r"\b(install|update)\b", title):
+                continue  # a status look or a restart is not an install
+            if parse_ts(r["created_at"]) <= since:
+                continue
+            end = ENDS[r["conclusion"]]
+            if end == "finished" and kind == "deploy":  # the install job is called deploy; tests run first and pass alone
+                jobs = brain.gh.get(f"/repos/{brain.gh.r}/actions/runs/{r['id']}/jobs?per_page=100").get("jobs") or []
+                dep = [j for j in jobs if str(j.get("name", "")).startswith("deploy")] or jobs
+                if dep and all(j.get("conclusion") == "skipped" for j in dep):
+                    if r.get("event") != "workflow_dispatch":
+                        continue  # a push whose install did not run is not an install at all
+                    end = "skipped (no server set)"
+            branch = r.get("head_branch") or ""
+            where = f" from branch {branch}" if branch != "main" and re.fullmatch(r"[\w./-]{1,60}", branch) else ""
+            what = f"{label}: {wf} {'ran to the end' if end == 'finished' else end}" if kind == "test" else f"{label} ({wf}){where} {end}"
+            outcome = "success" if end == "finished" else "failure" if end in ("failed", "timed out", "could not start") else "other"
+            out.append(line(r.get("updated_at") or r["created_at"], what, "GitHub Actions", r.get("event", ""), outcome, f"run {r['id']}"))
+    return out
+
+
+def deploys(brain, since):
+    return runs(brain, since, (brain.cfg.get("record") or {}).get("deploys", {}), "deploy")
+
+
+def tests(brain, since):
+    return runs(brain, since, (brain.cfg.get("record") or {}).get("tests", {}), "test")
+
+
+def waiting_now(brain):
+    """What waits on Akhil right now: cards he has not answered that have not expired, and open jobs that wait for him."""
+    out = [line(a.get("created") or "", f"waits for Akhil's tap: {a['kind']} {a['target']}", "Telegram card", "Akhil", "waiting", f"card {aid}")
+           for aid, a in brain.st.d.get("approvals", {}).items()
+           if a.get("status") == "waiting" and a.get("expires") and parse_ts(a["expires"]) > now_utc()]
+    for name, v in (brain.st.d.get("record_work") or {}).items():
+        item = v.get("item") or {}
+        if item.get("status", "open") == "open" and item.get("waits") == "akhil":
+            out.append(line(item.get("touched", ""), f"waits for Akhil: {item.get('title', name[:-5])}", "open-work list", "Akhil",
+                            "waiting", f"work {name[:-5]}", "; ".join(item.get("next") or [])))
+    return out
+
+
+def waiting(brain, since):
+    if (brain.st.d.get("record_sources") or {}).get("open work", {}).get("state") != "read":
+        raise NotRead("the open-work list was not read")
+    return waiting_now(brain)
 
 
 def sales(brain, since):
@@ -134,7 +205,8 @@ def sales(brain, since):
 
 
 SOURCES = (("merges", merges), ("failed runs", failed_runs), ("missed jobs", missed_jobs), ("decisions", decisions),
-           ("open work", open_work), ("sales", sales))
+           ("open work", open_work), ("installs and deploys", deploys), ("tests", tests), ("waiting on Akhil", waiting),
+           ("sales", sales))
 
 
 def collect(brain, now=None):
@@ -156,7 +228,7 @@ def collect(brain, now=None):
             new = [r for r in rows if f"{name}|{r['source']}|{r['result']}|{r['what']}" not in seen]
             for r in new:
                 seen[f"{name}|{r['source']}|{r['result']}|{r['what']}"] = iso(now)
-                fh.write(json.dumps({**r, "kind": name, "written": iso(now)}, ensure_ascii=False) + "\n")
+                fh.write(json.dumps({"kind": name, **r, "written": iso(now)}, ensure_ascii=False) + "\n")
             last = status.get(name, {}).get("news")
             status[name] = {"state": "read", "at": iso(now), "news": iso(now) if new else last}
             done[name] = len(new)
@@ -177,7 +249,9 @@ def recent(brain, hours=48, now=None, limit=PER_SOURCE):
         if os.path.exists(p):
             with open(p, encoding="utf-8") as fh:
                 out += [json.loads(x) for x in fh if x.strip()]
-    out = [r for r in out if r.get("kind") != "open work" and (not r.get("at") or when(r["at"]) > now - timedelta(hours=hours))]
+    out = [r for r in out if r.get("kind") not in ("open work", "waiting on Akhil")
+           and (not r.get("at") or when(r["at"]) > now - timedelta(hours=hours))]
+    out += [{**r, "kind": "waiting on Akhil"} for r in waiting_now(brain)]  # as it stands now: a tapped card drops out at once
     for item in (v.get("item") or {} for v in (brain.st.d.get("record_work") or {}).values()):
         if item.get("status", "open") == "open":
             out.append({**line(item.get("touched", ""), f"open: {item.get('title', '?')}", "open-work list",

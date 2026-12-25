@@ -1,9 +1,33 @@
 """Free models for the company brain, one route per kind of job (23 Dec 2026, Akhil: "Use multi model company brain")."""
 import json, re, sys, time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import timedelta
 
 import llm_errors
-from util import http, iso, now_utc, parse_ts
+import shared_quota
+from util import IST, http, iso, now_utc, parse_ts
+
+try:
+    from zoneinfo import ZoneInfo
+    PACIFIC = ZoneInfo("America/Los_Angeles")
+except Exception:  # noqa: BLE001  (no tz database: Pacific standard time)
+    from datetime import timezone
+    PACIFIC = timezone(timedelta(hours=-8))
+
+
+def provider_day(m, now=None):
+    """The day a model's free daily limit belongs to, on its provider's own clock (25 Dec 2026, Akhil: "Fix the time in
+    all the brains"): Gemini resets at midnight Pacific; Cloudflare, OpenRouter and the rest at 00:00 UTC."""
+    now = now or now_utc()
+    return (now.astimezone(PACIFIC) if m.get("resets") == "pacific" else now).strftime("%Y-%m-%d")
+
+
+def next_reset(m, now=None):
+    """Minutes until the model's provider starts a new free day (a "used up for today" answer waits for that, not 24 h)."""
+    now = now or now_utc()
+    local = now.astimezone(PACIFIC) if m.get("resets") == "pacific" else now
+    nxt = (local + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+    return max(1, int((nxt - local).total_seconds() // 60) + 1)
 
 
 # ---------------------------------------------------------------- free models: hosted pool -> local model -> rules
@@ -21,12 +45,33 @@ class Models:
         self.env, self.state, self.call = env, state, call
         self.cap = cfg["limits"]["llm_calls_per_day"]
         self.sleep = time.sleep
+        # what the agent teams spent today on the same free keys (off in tests, which pass their own call)
+        self.shared = shared_quota.Shared(env) if call is http and llm.get("shared_count", True) else None
 
     def _day(self):
-        day = now_utc().strftime("%Y-%m-%d")
-        if self.state.d["llm"].get("date") != day:
-            self.state.d["llm"] = {"date": day, "calls": {}, "cool": {}}
-        return self.state.d["llm"]
+        """Call counts. Each model's count resets on its provider's day (provider_day); the brain's own total cap and
+        "today" are Akhil's day in IST."""
+        d, today = self.state.d.setdefault("llm", {}), now_utc().astimezone(IST).strftime("%Y-%m-%d")
+        for k, v in (("calls", {}), ("cool", {}), ("day_of", {}), ("tok", {}), ("neur", {})):
+            d.setdefault(k, v)
+        if d.get("date") != today:
+            d["date"], d["total"] = today, 0
+        for m in self.models.values():
+            name, pday = m["model"], provider_day(m)
+            if d["day_of"].get(name) != pday:
+                d["day_of"][name], d["calls"][name], d["tok"][name], d["neur"][name] = pday, 0, [0, 0], 0
+        d.setdefault("total", sum(d["calls"].values()))
+        return d
+
+    def own(self):
+        """The brain's own day in the shape shared_quota.Shared.room reads."""
+        d = self._day()
+        by = lambda prov: [m["model"] for m in self.models.values() if shared_quota.bills(m) == prov]  # noqa: E731
+        return {"calls": d["calls"], "tok": d["tok"], "cf_neurons": sum(d["neur"].get(n, 0) for n in by(shared_quota.CF)),
+                "or_calls": sum(d["calls"].get(n, 0) for n in by(shared_quota.OR))}
+
+    def room(self, m, quick):
+        return not self.shared or self.shared.room(m, self.own(), quick)
 
     @staticmethod
     def cool_minutes(status, body):
@@ -57,10 +102,34 @@ class Models:
         m, day = self.models.get(mid), self._day()
         cool = day["cool"].get(m["model"]) if m else None
         return bool(m and self.env.get(m["key"]) and day["calls"].get(m["model"], 0) < m.get("day_cap", 10)
-                    and not (cool and parse_ts(cool) > now_utc()) and sum(day["calls"].values()) < self.cap)
+                    and not (cool and parse_ts(cool) > now_utc()) and day["total"] < self.cap and self.room(m, True))
 
     def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False, local=None, quick=False,
             only=None):
+        """A chat question (quick, whole route) asks the two best ready models at once and keeps the first good answer,
+        then the rest of the route one by one (25 Dec 2026: a plain answer took 58 s when the first models were busy)."""
+        kw = dict(max_tokens=max_tokens, job=job, avoid=avoid, trim=trim, partial_ok=partial_ok, local=local, quick=quick)
+        if not quick or only:
+            return self._ask(messages, only=only, **kw)
+        ids = [m["id"] for m in self.chain(job) if self.ready(m["id"]) and not (avoid and m.get("family") == avoid)
+               and (local is None or bool(m.get("local")) == local)]
+        if len(ids) < 2:
+            return self._ask(messages, **kw)
+        pool = ThreadPoolExecutor(2)
+        try:
+            todo = {pool.submit(self._ask, messages, only=[mid], **kw) for mid in ids[:2]}
+            while todo:
+                done, todo = wait(todo, return_when=FIRST_COMPLETED)
+                for f in done:
+                    text, name = f.result()
+                    if text:
+                        return text, name  # the slower call ends on its own in the background; its answer is not used
+        finally:
+            pool.shutdown(wait=False)
+        return self._ask(messages, only=ids[2:], **kw) if ids[2:] else (None, None)
+
+    def _ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False, local=None, quick=False,
+             only=None):
         """(text, model) from the first free model on the job's route that answers, or (None, None). partial_ok: a
         reply cut off at max_tokens is kept up to its last full line (fine for a chat answer, never for JSON).
         local: None = the whole route, False = hosted models only, True = only the local model on our own server.
@@ -68,7 +137,7 @@ class Models:
         (24 Dec 2026, "getting very slow response": a busy Gemma waited, retried, then wrote 1,600 tokens). only: these
         model ids, in this order (the council asks one named model at a time)."""
         day = self._day()
-        if sum(day["calls"].values()) >= self.cap:
+        if day["total"] >= self.cap:
             return None, None
         size = sum(len(m.get("content", "")) for m in messages)
         for m in ([dict(self.models[i], id=i) for i in only if i in self.models] if only else self.chain(job)):
@@ -76,10 +145,10 @@ class Models:
             if not key or (avoid and m.get("family") == avoid) or (local is not None and bool(m.get("local")) != local):
                 continue
             name, url = m["model"], m["url"]
-            if day["calls"].get(name, 0) >= m.get("day_cap", 10):
+            if day["calls"].get(name, 0) >= m.get("day_cap", 10) * (1 if quick else 0.7):  # 30% kept for Akhil's questions
                 continue
             cool = day["cool"].get(name)
-            if cool and parse_ts(cool) > now_utc():
+            if cool and parse_ts(cool) > now_utc() or not self.room(m, quick):
                 continue
             msgs, room = messages, m.get("max_chars", 100000)
             if size > room:
@@ -101,10 +170,16 @@ class Models:
                 pay["reasoning_effort"] = "low"
             for attempt in (1, 2):  # a second try only for a failure worth retrying (llm_errors.py, DeepSeek Harness)
                 day["calls"][name] = day["calls"].get(name, 0) + 1
+                day["total"] = day.get("total", 0) + 1
                 st, body = self.call("POST", url, {"Authorization": f"Bearer {key}"}, body=pay,
-                                     timeout=240 if m.get("local") else 30 if quick else 90, tries=1)
-                more = not quick and attempt == 1 and day["calls"][name] < m.get("day_cap", 10) and sum(day["calls"].values()) < self.cap
+                                     timeout=240 if m.get("local") else 20 if quick else 90, tries=1)
+                more = not quick and attempt == 1 and day["calls"][name] < m.get("day_cap", 10) and day["total"] < self.cap
                 if st == 200:
+                    use = body.get("usage") or {}
+                    tin, tout = int(use.get("prompt_tokens") or 0), int(use.get("completion_tokens") or 0)
+                    day["tok"][name] = [a + b for a, b in zip(day["tok"].get(name, [0, 0]), (tin, tout))]
+                    if shared_quota.bills(m) == shared_quota.CF:
+                        day["neur"][name] = day["neur"].get(name, 0) + shared_quota.neurons(name, tin, tout)
                     choice = (body.get("choices") or [{}])[0]
                     text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()
                     if text and choice.get("finish_reason") != "length" and "<think>" not in text:
@@ -123,8 +198,11 @@ class Models:
                     self.sleep(llm_errors.wait(attempt, st))
                     continue
                 if act != "skip":
-                    mins = 24 * 60 if act in ("day", "key") else self.cool_minutes(st, body)
-                    day["cool"][name] = iso(now_utc() + timedelta(minutes=mins))
+                    mins = 24 * 60 if act == "key" else next_reset(m) if act == "day" else self.cool_minutes(st, body)
+                    prov = shared_quota.bills(m)  # Cloudflare and OpenRouter count the day for the whole account
+                    for o in ([x for x in self.models.values() if shared_quota.bills(x) == prov]
+                              if act == "day" and prov in (shared_quota.CF, shared_quota.OR) else [m]):
+                        day["cool"][o["model"]] = iso(now_utc() + timedelta(minutes=mins))
                 print(f"model {name}: HTTP {st} ({act}), " + ("next model" if act == "skip" else f"cooling {mins} min")
                       + (" - the key or model id was refused" if act == "key" else ""), file=sys.stderr)
                 break

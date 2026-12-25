@@ -1938,8 +1938,8 @@
   "owner": "Doot",
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "Outreach drafts for BotBhai (first‑10‑customers plan)",
-  "details": "Write ten personalized outreach email templates targeting salon owners, gym managers, and small real‑estate agencies. Each template should include a brief problem statement, a clear value proposition from the BotBhai docs, a simple call‑to‑action, and a short FAQ. Verify the tone and content against the Offer and Blueprint docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "details": "Write ten personalized outreach email templates targeting salon owners, gym managers, and small real‑estate agencies. Each template should include a brief problem statement, a clear value proposition from the BotBhai docs, a simple call‑to‑action, and a short FAQ. Verify the tone and content against the Offer and Blueprint docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): claim problems: number \"₹0.115\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
+  "status": "rejected",
   "read": [
    "01-botbhai/README.md",
    "01-botbhai/docs/OFFER.md",
@@ -1948,17 +1948,21 @@
   ],
   "created": "2026-12-21T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-21T04:21:06Z",
+  "updated": "2026-12-25T09:32:04Z",
   "kind": "copy",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "gemini-3.5-flash-lite",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
   "scores": {
-   "accuracy": 4,
+   "accuracy": 5,
    "usefulness": 5,
-   "complete": 4,
-   "rules": 4
+   "complete": 5,
+   "rules": 5
   },
-  "output": "00-hq/knowledge/CEO-b1-20261221-1.md"
+  "output": "00-hq/knowledge/CEO-b1-20261221-1.md",
+  "editor_fix": 1,
+  "reviewed": "2026-12-25T09:49:58Z",
+  "review_note": "claim problems: free-claim \"entirely free\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer; free-claim \"completely free\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-post-20261222",
@@ -2311,5 +2315,58 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/R-b1-post-20261225.md"
+ },
+ {
+  "id": "W-bb-first-day-help",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "BotBhai: five help answers for a shop owner's first day",
+  "details": "Write five help answers of at most 80 words each: how customers reach the bot, how to change opening hours, how to take over a chat yourself, how to stop reminders for one person, what happens when the internet is down. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/botbhai/README.md",
+   "01-botbhai/README.md",
+   "00-hq/agents/company-facts.md"
+  ],
+  "created": "2026-12-25T07:12:07+00:00",
+  "role": "cs-kb-writer",
+  "checker": "content-fact-checker",
+  "proof": "five answers, each naming its file",
+  "updated": "2026-12-25T11:21:02Z",
+  "kind": "long",
+  "model": "gemma-4-31b-it",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 3,
+   "rules": 4
+  },
+  "tries": 2,
+  "vigil_notes": "FIX:\n*   Change \"Telegram\" in Answer 1 to \"WhatsApp\" (Repo says WhatsApp Cloud API; Company Facts says Telegram is for Kalpa Labs, not BotBhai).\n*   Mark Answer 2 as UNVERIFIED or remove specific file reference (Repo confirms \"setup config\" exists but not that owners edit it directly; no steps provided).\n*   Mark Answer 4 as UNVERIFIED (Repo confirms `reminders.js` and dashboard exist, but does not state the dashboard allows stopping reminders for *one* person).\n*   Add numbered steps for Answer 3 (Customer Reviewer rule: steps must be numbered).\n*   Clarify Answer 5: The internet being down at the *customer's* end vs *server* end is ambiguous; if server down, it's a hosting issue, not just \"internet down\". Mark UNVERIFIED as no specific outage protocol is in the repo.",
+  "draft_prev": "1. How customers reach the bot: Customers reach the bot through the website widget, website chat, or Telegram (`01-botbhai/botbhai/README.md`).\n\n2. How to change opening hours: You can update your opening hours directly inside your setup configuration file (`01-botbhai/botbhai/README.md`).\n\n3. How to take over a chat yourself: Open `web/inbox.html` in your shared inbox to take over a chat, reply from your business number, and hand it back to the bot (`01-botbhai/botbhai/README.md`).\n\n4. How to stop reminders for one person: Reminders run hourly through `reminders.js`, and individual customer reminders can be managed directly via your owner dashboard (`01-botbhai/botbhai/README.md`).\n\n5. What happens when the internet is down: When the internet is down, incoming webhooks and cloud functions (such as Netlify Functions and Supabase) cannot process messages until the connection returns (`01-botbhai/botbhai/README.md`).",
+  "best_rank": 15,
+  "last_error": "no model answered"
+ },
+ {
+  "id": "W-bb-owner-doubts",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "BotBhai: the ten doubts a shop owner has before saying yes",
+  "details": "List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "read": [
+   "01-botbhai/botbhai/README.md",
+   "01-botbhai/PLAN.md",
+   "00-hq/agents/company-facts.md"
+  ],
+  "created": "2026-12-25T07:12:13+00:00",
+  "role": "sales-solutions",
+  "checker": "content-fact-checker",
+  "proof": "ten rows; the ones with no answer are the next jobs",
+  "updated": "2026-12-25T10:56:45Z",
+  "last_error": "no model answered"
  }
 ]

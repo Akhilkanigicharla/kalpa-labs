@@ -6,13 +6,16 @@
     "plan": "09:40",
     "report": "20:45",
     "agents": "09:30",
-    "company": "08:15"
+    "company": "08:15",
+    "jobs_am": "08:05",
+    "jobs_pm": "20:05"
   },
   "every_min": {
     "heal": 15,
     "watch": 60,
     "kb": 180,
-    "notion": 15
+    "notion": 15,
+    "record": 30
   },
   "heal": {
     "rerun_allow": [
@@ -104,7 +107,8 @@
         "model": "gemini-3.8-flash",
         "family": "google",
         "day_cap": 30,
-        "max_chars": 300000
+        "max_chars": 300000,
+        "resets": "pacific"
       },
       "gemma31": {
         "key": "GEMINI_API_KEY",
@@ -112,15 +116,17 @@
         "model": "gemma-4-31b-it",
         "family": "google",
         "day_cap": 200,
-        "max_chars": 90000
+        "max_chars": 90000,
+        "resets": "pacific"
       },
       "flash-lite": {
         "key": "GEMINI_API_KEY",
         "url": "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
         "model": "gemini-3.5-flash-lite",
         "family": "google",
-        "day_cap": 30,
-        "max_chars": 300000
+        "day_cap": 120,
+        "max_chars": 300000,
+        "resets": "pacific"
       },
       "gptoss-cf": {
         "key": "CLOUDFLARE_API_TOKEN",
@@ -145,7 +151,8 @@
         "family": "alibaba",
         "day_cap": 300,
         "max_chars": 24000,
-        "local": true
+        "local": true,
+        "bills": "CLOUDFLARE_API_TOKEN"
       },
       "glm-zai": {
         "key": "ZAI_API_KEY",
@@ -159,6 +166,38 @@
             "type": "disabled"
           }
         }
+      },
+      "gemma-cf": {
+        "model": "@cf/google/gemma-4-26b-a4b-it",
+        "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions",
+        "key": "CLOUDFLARE_API_TOKEN",
+        "family": "google",
+        "day_cap": 100,
+        "max_chars": 60000
+      },
+      "llama8-cf": {
+        "model": "@cf/meta/llama-3.1-8b-instruct-fp8-fast",
+        "url": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions",
+        "key": "CLOUDFLARE_API_TOKEN",
+        "family": "meta",
+        "day_cap": 150,
+        "max_chars": 24000
+      },
+      "glm53-or": {
+        "model": "z-ai/glm-5.3:free",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "key": "OPENROUTER_API_KEY",
+        "family": "zhipu",
+        "day_cap": 20,
+        "max_chars": 120000
+      },
+      "nemo-or": {
+        "model": "nvidia/nemotron-3.5-lightning:free",
+        "url": "https://openrouter.ai/api/v1/chat/completions",
+        "key": "OPENROUTER_API_KEY",
+        "family": "nvidia",
+        "day_cap": 20,
+        "max_chars": 120000
       }
     },
     "routes": {
@@ -171,6 +210,9 @@
         "glm-cf",
         "gptoss-cf",
         "flash-lite",
+        "glm53-or",
+        "gemma-cf",
+        "nemo-or",
         "local"
       ],
       "check": [
@@ -181,6 +223,8 @@
         "glm-zai",
         "glm-cf",
         "gptoss-cf",
+        "nemo-or",
+        "gemma-cf",
         "local"
       ],
       "ask": [
@@ -190,19 +234,25 @@
         "gemma31",
         "gptoss-groq",
         "qwen-groq",
+        "glm53-or",
+        "gemma-cf",
+        "nemo-or",
         "glm-cf",
+        "llama8-cf",
         "gptoss-cf",
         "local"
       ],
       "rewrite": [
+        "llama8-cf",
         "flash-lite",
         "glm-zai",
+        "gemma-cf",
         "gptoss-groq",
-        "gemma31",
         "glm-cf",
         "local"
       ]
-    }
+    },
+    "_why_25dec": "25 Dec 2026 (Akhil: 'both brains are in not good shape'; that morning 2 of 8 free models answered, a plain answer took 58 s, the council 72 s). Groq's free tier fell to 100 calls a day per model in December (console.groq.com/docs/rate-limits), so more free providers spread the load: Cloudflare Gemma 4 26B and Llama 3.1 8B fp8-fast (about 20-25 of the 10,000 free daily neurons per short call, developers.cloudflare.com/workers-ai/platform/pricing), OpenRouter GLM-5.3 and Nemotron 3.5 Lightning :free (50 free calls a day for the account, so 20 each; openrouter.ai/api/v1/models read 25 Dec). Nemotron adds a fifth model family to the council. Flash-Lite's cap is raised to 120 (Google showed a 500 a day limit for it in Nov 2026). Chat questions now ask the two best ready models at once and keep the first good answer; jobs that run on their own leave 30% of each model's day for Akhil's questions."
   },
   "dispatch_inputs": {
     "agents.yml": {
@@ -295,7 +345,11 @@
       "gemma31",
       "qwen-groq",
       "glm-cf",
-      "gptoss-cf"
+      "gptoss-cf",
+      "nemo-or",
+      "glm53-or",
+      "gemma-cf",
+      "llama8-cf"
     ],
     "size": 4,
     "chairman": [
@@ -303,12 +357,18 @@
       "glm-zai",
       "flash-lite",
       "gptoss-groq",
-      "gemma31"
+      "gemma31",
+      "glm53-or",
+      "gemma-cf"
     ],
     "per_day": 10
   },
   "hands": {
-    "brain-task.yml": "24 Dec 2026, Akhil: 'I want company brain to run take tasks'. The brain's hands for the open-work list (task_intake.py): add a job he typed (/task), hand a team job to its queue, mark a job done with proof. Not on the planner's menu."
+    "brain-task.yml": "24 Dec 2026, Akhil: 'I want company brain to run take tasks'. The brain's hands for the open-work list (task_intake.py): add a job he typed (/task), hand a team job to its queue, mark a job done with proof. Not on the planner's menu.",
+    "smoke.yml": "25 Dec 2026, Akhil: 'ask brain to do a thorough check'. The job check (jobs_watch.py) starts it once when its newest slot was missed.",
+    "n8n-watchdog.yml": "Same job check: the n8n watchdog, started once when GitHub missed its slot (8 of 94 on time, 23-25 Dec).",
+    "notion-sync.yml": "Same job check: the Notion sync, started once when GitHub missed its slot.",
+    "brain-kb.yml": "Same job check: the brain's knowledge rebuild, started once when GitHub missed its slot."
   },
   "company": {
     "_why": "Akhil's own decisions about selling, by money-map id: the morning message shows them as the reason a page is shut, and flags a page that still takes payments against his word. Update a line the day he changes it.",

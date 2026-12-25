@@ -48,7 +48,8 @@ date he set each one. The brain follows them when it plans and when it answers h
 - Never show his street address anywhere, and never link the code repository publicly.
 - White, professional design with the trees and animations on every Kalpa page; never a dark or black theme (23 Dec 2026).
 - Products must be fully working applications people pay for, not basic HTML templates; use the best open-source base and
-  every standard (23 Dec 2026). The current workstreams and runbooks: 00-hq/HANDOVER-23DEC.md.
+  every standard (23 Dec 2026). The current workstreams: 00-hq/HANDOVER-25DEC.md;
+  runbooks: 00-hq/HANDOVER-23DEC.md.
 - Every page: the 20 SaaS UX patterns, the 20-item SEO checklist, a tap animation where it is touched, and the engineering list.
 
 ## Exam kits

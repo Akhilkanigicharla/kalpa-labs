@@ -789,5 +789,26 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/D-C05.md"
+ },
+ {
+  "id": "R-advisory-promotion-20261226",
+  "world": "advisory",
+  "priority": "P1",
+  "owner": "Prachar",
+  "title": "Promotion review: which free channel brings the first paying customers (Saturday)",
+  "details": "Follow your SOP. Rank channels by the numbers in the files, not by hope; flag any step that breaks Kalpa rules.",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/gtm/README.md",
+   "00-hq/SOFT-LAUNCH.md",
+   "00-hq/marketing/CONTENT-PLAN.md"
+  ],
+  "created": "2026-12-26T00:00:00Z",
+  "recurring": "promotion",
+  "playbook": "growth-analyst",
+  "kind": "advice",
+  "context_chars": 20000,
+  "updated": "2026-12-25T18:58:20Z",
+  "last_error": "no model answered"
  }
 ]

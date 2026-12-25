@@ -1,0 +1,35 @@
+{
+ "id": "chats-corners",
+ "title": "SearchMyAIChats: fewer corner styles",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P2",
+  "world": "b4",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "SearchMyAIChats: fewer corner styles",
+  "why": "The page mixes many corner styles. One small set makes it look finished.",
+  "change": "In the three css files change only border-radius values: 6px and 8px to var(--r-s), 3px to 4px, 18px 18px 0 0 to var(--r-l) var(--r-l) 0 0. Values with var(), 50% and 999px stay. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every border-radius in the three files and fails when one holds 3px, 6px, 8px or 18px.",
+  "files": [
+   "04-extensions/chat-vault/assets/ui.css",
+   "04-extensions/chat-vault/assets/f-organise.css",
+   "04-extensions/chat-vault/assets/f-reading.css"
+  ],
+  "new_files": [
+   "04-extensions/chat-vault/tests/test_corners.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 04-extensions/chat-vault/tests/test_corners.py"
+  ],
+  "role": "design-ui",
+  "ui_rules": [
+   "design-system-radius"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:11:31+00:00",
+ "at": "2026-12-25T07:11:31+00:00"
+}

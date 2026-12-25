@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Kalpa Labs · AI helpers for Indian small businesses</title>
 <meta name="description" content="Kalpa Labs, Hyderabad: an AI helper that answers your customers in Telugu, Hindi and English and books slots. Free 14-day pilot for gyms, salons, real estate.">
-<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: dark) and (max-width: 0px)"><!-- cream on every phone (data-theme=light, 31 Oct), so the address bar matches -->
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: dark) and (max-width: 0px)"><!-- white on every phone (data-theme=light, 31 Oct), so the address bar matches -->
 <meta property="og:title" content="Kalpa Labs · AI helpers for Indian small businesses">
 <meta property="og:description" content="BotBhai answers your customers in 5 languages, books slots and site visits, and reminds them. For gyms, salons and real estate agents.">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -32,7 +32,7 @@
 @font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-400-normal.woff) format("woff");font-weight:400;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 @font-face{font-family:"Anek Telugu";src:url(/fonts/anek-telugu-telugu-700-normal.woff) format("woff");font-weight:700;font-display:swap;unicode-range:U+0951-0952,U+0964-0965,U+0C00-0C7F,U+1CDA,U+1CF2,U+200C-200D,U+25CC}
 /* Kalpavruksha tokens (00-hq/design/tokens.css) */
-:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--soft:#E9E3D3;--accent:#2F6A3A;--accent-fg:#fff;--madder:#8A4A28;--gold:#C38E12;--ok:#2C7A43;--warn:#A06400;--hero:#1D3A25;--hero-fg:#F4EEDC;--hero-mute:#BFCDAE;
+:root{--bg:#FAFAF8;--panel:#FFFFFF;--fg:#1E2A1F;--muted:#5A6152;--rule:#E5E5E1;--soft:#F1F1EE;--accent:#2F6A3A;--accent-fg:#fff;--madder:#8A4A28;--gold:#C38E12;--ok:#2C7A43;--warn:#A06400;--hero:#1D3A25;--hero-fg:#F4EEDC;--hero-mute:#BFCDAE;
  --leaf:#5E9E4C; --bark:#6B4226; --l0:#66655A;--l1:#8A4A28;--l2:#2F6F78;--l3:#3B7A3A;--l4:#7A3F5E;--l5:#9C700E;--l6:#A8324F;--l7:#4A5590;
  --f-display:"Rozha One","Noto Serif",Georgia,serif;--f-body:"Anek Latin","Anek Telugu",ui-sans-serif,system-ui,sans-serif;
  --r-s:8px;--r-m:12px;--r-l:18px;--shadow:0 1px 0 color-mix(in srgb,var(--fg) 6%,transparent),0 14px 30px -18px color-mix(in srgb,var(--accent) 55%,transparent);
@@ -146,10 +146,10 @@ html:not([lang=te]) .lang button[data-lang=te]{font-family:"Anek Telugu Label","
  .grow .root{stroke-dasharray:200;stroke-dashoffset:200;animation:draw .9s ease-out .1s forwards}
  @keyframes rise{from{transform:scaleY(0)}}
  .grow .br{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);animation:draw 1s ease-out .2s forwards}
- .grow .blob{animation:leafin .7s cubic-bezier(.2,.8,.3,1.2) both}
- .leafset{transform-box:fill-box;transform-origin:50% 50%}.grow .leafset{animation:leafin .5s cubic-bezier(.2,.8,.3,1.4) both}.grow .leafset .blos{animation:none}
+ .grow .blob{animation:leafin .7s cubic-bezier(.2,.8,.3,1.05) both}
+ .leafset{transform-box:fill-box;transform-origin:50% 50%}.grow .leafset{animation:leafin .5s cubic-bezier(.2,.8,.3,1.05) both}.grow .leafset .blos{animation:none}
  .grow .limbs{animation:ripen .7s ease-out both}
- .grow .blos{animation:leafin .6s cubic-bezier(.2,.8,.3,1.4) both}.blos{transform-box:fill-box;transform-origin:50% 50%}
+ .grow .blos{animation:leafin .6s cubic-bezier(.2,.8,.3,1.05) both}.blos{transform-box:fill-box;transform-origin:50% 50%}
  .grow .fruit{animation:ripen .5s ease-out both}
  #tree .halo{animation:halo 2.6s ease-in-out infinite}
  @keyframes draw{to{stroke-dashoffset:0}}
@@ -360,7 +360,7 @@ button.mate:hover{transform:translateY(-3px)}button.mate[aria-expanded=true]{bor
    so the tree, robots and birds stop costing anything once you scroll past them (measured: fewer stutters than pausing
    animations with a class, which restyled the whole tree each time). The chat demo is left out so its scroll keeps working. */
 main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:auto 900px}
-.skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:10px;font-weight:600;text-decoration:none}.skip:focus{top:8px}</style>
+.skip{position:absolute;left:8px;top:-80px;z-index:100;padding:12px 16px;min-height:44px;background:var(--panel,#fff);color:var(--ink,#111);border:2px solid var(--gold,#b8860b);border-radius:12px;font-weight:600;text-decoration:none}.skip:focus{top:8px}.form-ok{display:block;margin:8px 0 0}html:root{--kl-m-spring:cubic-bezier(.2,.8,.2,1)}</style>
 <link rel="stylesheet" href="/tap.css">
 <script src="/tap.js" defer></script>
 <link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
@@ -421,7 +421,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 
 <div class="wrap strip">
  <div class="stats">
-  <div class="stat"><b class="gold">6</b><span data-i="st_products">products growing on one tree</span></div>
+  <div class="stat"><b class="gold">22</b><span data-i="st_products">products growing on one tree</span></div>
   <div class="stat"><b>₹0</b><span data-i="st_try">to try BotBhai for 14 days</span></div>
   <div class="stat"><b class="madder">24×7</b><span data-i="st_agents">replies, even after your shop closes</span></div>
   <div class="stat"><b>5</b><span data-i="st_langs">languages: English, Telugu, Hindi, Tenglish, Hinglish</span></div>
@@ -456,7 +456,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 
 <section class="s" id="products" style="padding-top:0">
  <div class="wrap">
-  <div class="s-head"><h2 data-i="p_h">Six products, each for one job</h2><p data-i="p_p">Prices are in rupees. You can stop any time.</p></div>
+  <div class="s-head"><h2 data-i="p_h">Our products, each for one job</h2><p data-i="p_p">Prices are in rupees. You can stop any time.</p></div>
   <!-- UX 2 (17 Dec 2026 audit): the default BotBhai panel is in the HTML, so products show before app.js runs; app.js redraws it -->
   <div class="ptabs" role="tablist" id="ptabs" aria-label="Products"><button type="button" role="tab" id="ptab-botbhai" aria-selected="true" aria-controls="pview" tabindex="0" style="--c:var(--l1)"><i></i>BotBhai</button><button type="button" role="tab" id="ptab-kits" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l3)"><i></i>Exam &amp; Money Kits</button><button type="button" role="tab" id="ptab-lifeboat" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l4)"><i></i>Tab Lifeboat</button><button type="button" role="tab" id="ptab-soon" aria-selected="false" aria-controls="pview" tabindex="-1" style="--c:var(--l0)"><i></i>Coming soon</button></div>
   <div class="card pview" id="pview" role="tabpanel" aria-labelledby="ptab-botbhai" style="--c:var(--l1)"><div class="txt"><span class="pill" style="--pc:var(--ok)"><i></i><span class="st">Free 14-day pilot</span></span><h3>BotBhai</h3><p class="for">For gyms, salons and real estate agents</p><ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>We set up chat on your website and Telegram during the pilot, in 5 languages; WhatsApp next</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Bookings, 24 h and 2 h reminders</span></li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg><span>Owner alerts and a one-tap shared inbox</span></li></ul><div class="price">Free pilot, then ₹1,499/mo</div><a class="btn btn-acc" href="#founding">I'm interested</a><a class="btn btn-ghost more" href="/botbhai/add-ons/">See add-ons</a></div></div>
@@ -521,7 +521,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
    <label class="consent"><input type="checkbox" name="consent" required><span data-i="l_consent">I am 18 or older, and I agree that Kalpa Labs may contact me on WhatsApp about this request. I can ask for my data to be deleted any time.</span></label><span class="field-err" id="consent-err" hidden></span>
    <a class="priv-link" href="/privacy" data-i="priv_form">How we use your details (privacy notice)</a>
    <button class="btn btn-acc" type="submit" data-i="l_send">Get a reply on WhatsApp</button>
-   <div class="form-msg" id="formmsg" role="status"></div><button class="btn btn-ghost" type="button" id="formretry" hidden>Try again</button>
+   <svg class="kl-m-check form-ok" id="formok" viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" hidden><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div class="form-msg" id="formmsg" role="status"></div><button class="btn btn-ghost" type="button" id="formretry" hidden>Try again</button>
   </form>
  </div>
 </section>
@@ -549,7 +549,7 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 
 <footer>
  <div class="wrap">
-  <p class="foot-brand"><b>Kalpa Labs</b><span data-i="ft0">6 products for small Indian businesses.</span></p>
+  <p class="foot-brand"><b>Kalpa Labs</b><span data-i="ft0">22 products for people and small businesses everywhere.</span></p>
   <ul class="foot-links" aria-label="Footer"><li><a href="#products" data-i="nav_products">Products</a></li><li><a href="#founding" data-i="nav_prices">Prices</a></li><li><a href="#faq" data-i="nav_faq">FAQ</a></li><li><a href="/botbhai/add-ons/" data-i="ft5">BotBhai add-ons</a></li><li><a href="/privacy" data-i="ft4">Privacy notice</a></li><li><a href="/terms">Terms</a></li><li><a href="/refunds">Refunds and cancellation</a></li><li><a href="/shipping">Delivery</a></li><li><a href="/cookies">Cookies</a></li></ul>
   <p><span data-i="ft3">Questions or help:</span> <a class="priv-link" href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a></p>
   <p class="foot-legal">Kalpa Labs is a sole proprietorship of Akhil Kanigicharla · Udyam UDYAM-TS-02-0382711 · Grievance officer: Akhil Kanigicharla, Proprietor, aakhiil51458@gmail.com<br><span data-i="ft1">Hyderabad, Telangana · Udyam-registered MSME (proprietorship)</span><br><span data-i="ft2">Clear prices. No hidden fees.</span> © 2026 Kalpa Labs</p>
@@ -557,6 +557,6 @@ main>.s:not(.demo),main>.hero{content-visibility:auto;contain-intrinsic-size:aut
 </footer>
 <div class="mbar"><a class="btn btn-gold" href="#demo" data-i="mb1">Chat with our AI</a><a class="btn btn-ghost" href="#founding" data-i="mb2">Free 14-day pilot</a></div>
 
-<script src="/app.js?v=0c2af504" defer></script>
+<link rel="stylesheet" href="/motion.css"><script src="/motion.js" defer></script><script src="/app.js?v=ee20eead" defer></script>
 </body>
 </html>

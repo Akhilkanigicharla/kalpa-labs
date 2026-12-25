@@ -2,6 +2,8 @@
 
 Each brief's verdict, newest first. Advice from repo data only; Akhil decides. Rebuilt after every run.
 
+- **R-advisory-promotion-20261226** Promotion review: which free channel brings the first paying customers (Saturday) → RECOMMEND TGPSC Telegram channels - Highest verified audience (35,483 members) for a live free offer. (`00-hq/knowledge/R-advisory-promotion-20261226.md`)
+
 - **R-advisory-rivals-kits-20261225** Competitor read-out: exam kits (Friday) → RECOMMEND <move> | DON'T | INSUFFICIENT DATA - RECOMMEND launch via Telegram and Razorpay site checkout because demand for plan-based trackers is high and platform fees are minimized. (`00-hq/knowledge/R-advisory-rivals-kits-20261225.md`)
 
 - **D-C05** Decision brief for C05: b1 · b1f: pick 15 salons from the cluster sheet (A08) (15 min) · 2 → DON'T - C05 is explicitly on hold until A87. (`00-hq/knowledge/D-C05.md`)

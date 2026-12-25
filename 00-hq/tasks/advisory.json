@@ -797,7 +797,7 @@
   "owner": "Prachar",
   "title": "Promotion review: which free channel brings the first paying customers (Saturday)",
   "details": "Follow your SOP. Rank channels by the numbers in the files, not by hope; flag any step that breaks Kalpa rules.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "00-hq/SOFT-LAUNCH.md",
@@ -808,7 +808,16 @@
   "playbook": "growth-analyst",
   "kind": "advice",
   "context_chars": 20000,
-  "updated": "2026-12-25T20:26:53Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T20:56:54Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "mkt-growth-analyst",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-advisory-promotion-20261226.md"
  }
 ]

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T20:27:41Z",
+ "at": "2026-12-25T20:59:05Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -510,7 +510,7 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 3.5,
-   "n": 1,
+   "n": 2,
    "rejected": 0
   },
   {
@@ -598,7 +598,7 @@
    "role": "mkt-growth-analyst",
    "dept": "marketing",
    "stars": 3.5,
-   "n": 1,
+   "n": 2,
    "rejected": 1
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T20:27:41Z",
+ "updated": "2026-12-25T20:59:05Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -867,7 +867,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.46,
+   "score": 3.47,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -999,7 +999,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.33,
+   "score": 3.34,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1263,7 +1263,7 @@
    "tasks": 5,
    "good": 1,
    "stars": 3.0,
-   "score": 3.0,
+   "score": 3.01,
    "rank_score": 0.0362,
    "provisional": true,
    "action": "keep",
@@ -1431,7 +1431,7 @@
    "tasks": 18,
    "good": 18,
    "stars": 4.5,
-   "score": 4.29,
+   "score": 4.3,
    "rank_score": 0.8241,
    "provisional": false,
    "action": "keep",
@@ -1455,7 +1455,7 @@
    "tasks": 9,
    "good": 4,
    "stars": 3.0,
-   "score": 3.07,
+   "score": 3.08,
    "rank_score": 0.1888,
    "provisional": true,
    "action": "keep",
@@ -1515,7 +1515,7 @@
    "tasks": 18,
    "good": 18,
    "stars": 4.5,
-   "score": 4.33,
+   "score": 4.34,
    "rank_score": 0.8241,
    "provisional": false,
    "action": "keep",
@@ -1572,11 +1572,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 1,
-   "good": 1,
+   "tasks": 2,
+   "good": 2,
    "stars": 3.5,
-   "score": 3.5,
-   "rank_score": 0.2065,
+   "score": 3.62,
+   "rank_score": 0.3424,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1659,7 +1659,7 @@
    "tasks": 11,
    "good": 6,
    "stars": 3.5,
-   "score": 3.42,
+   "score": 3.43,
    "rank_score": 0.2801,
    "provisional": false,
    "action": "keep",
@@ -1704,11 +1704,11 @@
   "mkt-growth-analyst": {
    "name": "Growth analyst",
    "dept": "marketing",
-   "tasks": 1,
-   "good": 0,
+   "tasks": 2,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.3,
-   "rank_score": 0.0,
+   "score": 3.44,
+   "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2129,7 +2129,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.601,
+ "company_mean": 0.602,
  "dept_mean": {
   "exec": 0.468,
   "product": 0.408,
@@ -2138,8 +2138,8 @@
   "quality": 0.436,
   "security": 0.35,
   "design": 0.897,
-  "content": 0.662,
-  "marketing": 0.601,
+  "content": 0.663,
+  "marketing": 0.603,
   "sales": 0.629,
   "customer": 0.447,
   "finance": 0.5,

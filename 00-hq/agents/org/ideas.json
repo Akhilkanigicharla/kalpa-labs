@@ -3139,6 +3139,22 @@
    "rice": 0.0,
    "id": "IDEA0196",
    "at": "2026-12-25T19:59:30Z"
+  },
+  {
+   "title": "Standardize R&D Reviewer Feedback Loop",
+   "kind": "process",
+   "why": "The R&D reviewer has a low success rate (3/16 good, 18.75%) and a 3.0 star rating. This suggests the review process is either too strict, poorly defined, or not aligned with the team's output standards. Standardizing the review criteria and providing clearer feedback templates would increase the 'good' task rate and improve overall team efficiency.",
+   "by": "rnd-gate",
+   "reach": 500.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0197",
+   "at": "2026-12-25T20:59:06Z"
   }
  ]
 }

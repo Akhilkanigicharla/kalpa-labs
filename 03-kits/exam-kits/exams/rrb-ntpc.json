@@ -19,10 +19,14 @@
      "questions": 40,
      "marks": 40,
      "topics": [
-      "Current affairs",
-      "Indian history, polity, geography, economy",
-      "General science",
-      "Railways, sports, culture, awards"
+      "Current Events of National and International Importance, Games and Sports",
+      "Art and Culture of India, Indian Literature, Monuments and Places of India",
+      "General Science and Life Science (up to 10th CBSE)",
+      "History of India and Freedom Struggle, Physical, Social and Economic Geography of India and World",
+      "Indian Polity and Governance (Constitution and Political System), Indian Economy",
+      "General Scientific and Technological Developments including Space and Nuclear Program of India",
+      "UN and Other Important World Organizations, Environmental Issues Concerning India and World",
+      "Basics of Computers and Computer Applications, Common Abbreviations, Transport Systems in India, Famous Personalities"
      ]
     },
     {
@@ -30,10 +34,10 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Number system, LCM-HCF, fractions, decimals",
-      "Ratio, percentage, average, profit-loss, interest",
-      "Time-work, speed-distance, mensuration",
-      "Algebra, geometry, trigonometry, statistics"
+      "Number System, Decimals, Fractions, LCM and HCF",
+      "Ratio and Proportions, Percentage, Mensuration",
+      "Time and Work, Time and Distance, Simple and Compound Interest",
+      "Profit and Loss, Elementary Algebra, Geometry and Trigonometry, Elementary Statistics"
      ]
     },
     {
@@ -41,9 +45,10 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Analogy, series, coding-decoding",
-      "Puzzles, syllogism, Venn diagrams",
-      "Statement-conclusion, data sufficiency"
+      "Analogies, Completion of Number and Alphabetical Series, Coding and Decoding",
+      "Mathematical Operations, Similarities and Differences, Relationships, Analytical Reasoning",
+      "Syllogism, Jumbling, Venn Diagrams, Puzzle, Data Sufficiency",
+      "Statement-Conclusion, Statement-Courses of Action, Decision Making, Maps, Interpretation of Graphs"
      ]
     }
    ]
@@ -56,7 +61,14 @@
      "questions": 50,
      "marks": 50,
      "topics": [
-      "Deeper current affairs and static GK"
+      "Current Events of National and International Importance, Games and Sports",
+      "Art and Culture of India, Indian Literature, Monuments and Places of India",
+      "General Science and Life Science (up to 10th CBSE)",
+      "History of India and Freedom Struggle, Physical, Social and Economic Geography of India and World",
+      "Indian Polity and Governance (Constitution and Political System), Indian Economy",
+      "General Scientific and Technological Developments including Space and Nuclear Program of India",
+      "UN and Other Important World Organizations, Environmental Issues Concerning India and World",
+      "Basics of Computers and Computer Applications, Common Abbreviations, Transport Systems in India, Famous Personalities"
      ]
     },
     {
@@ -64,7 +76,10 @@
      "questions": 35,
      "marks": 35,
      "topics": [
-      "Advanced arithmetic and DI"
+      "Number System, Decimals, Fractions, LCM and HCF",
+      "Ratio and Proportions, Percentage, Mensuration",
+      "Time and Work, Time and Distance, Simple and Compound Interest",
+      "Profit and Loss, Elementary Algebra, Geometry and Trigonometry, Elementary Statistics"
      ]
     },
     {
@@ -72,7 +87,10 @@
      "questions": 35,
      "marks": 35,
      "topics": [
-      "Advanced puzzles and analytical reasoning"
+      "Analogies, Completion of Number and Alphabetical Series, Coding and Decoding",
+      "Mathematical Operations, Similarities and Differences, Relationships, Analytical Reasoning",
+      "Syllogism, Jumbling, Venn Diagrams, Puzzle, Data Sufficiency",
+      "Statement-Conclusion, Statement-Courses of Action, Decision Making, Maps, Interpretation of Graphs"
      ]
     }
    ]
@@ -84,5 +102,22 @@
   "https://www.careerpower.in/rrb-ntpc-syllabus.html"
  ],
  "id": "rrb-ntpc",
- "checked": "2026-11-06"
+ "checked": "2026-12-25",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "Indian Railways / RRB official portal (CEN NTPC notifications)",
+    "url": "https://indianrailways.gov.in"
+   },
+   {
+    "title": "RRB centralised application portal",
+    "url": "https://www.rrbapply.gov.in"
+   },
+   {
+    "title": "NCERT Class 6–10 Science, Social & Maths (free PDFs)",
+    "url": "https://ncert.nic.in/textbook.php"
+   }
+  ]
+ }
 }

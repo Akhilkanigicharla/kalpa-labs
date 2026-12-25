@@ -115,5 +115,14 @@
   "https://www.ibps.in/index.php/rural-bank-xv/",
   "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification_Revised.pdf"
  ],
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "IBPS official portal (CRP RRBs notifications & information handouts)",
+    "url": "https://www.ibps.in"
+   }
+  ]
+ }
 }

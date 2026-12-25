@@ -18,9 +18,9 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "Child development (primary school child)",
-      "Inclusive education and children with special needs",
-      "Learning and pedagogy; learning theories"
+      "Development of Child: growth, maturation, principles of development, Piaget, Kohlberg, Vygotsky, individual differences",
+      "Understanding Learning: concept, factors, theories (Thorndike, Pavlov, Skinner, Bandura, Constructivism), motivation",
+      "Pedagogical Concerns: Teaching-Learning Process, Inclusive Education (CWSN), RTE Act 2009, NCF 2005, NEP 2020, CCE"
      ]
     },
     {
@@ -112,5 +112,18 @@
   "https://www.collegedekho.com/exam/aptet/exam-pattern"
  ],
  "id": "ap-tet",
- "checked": "2026-11-06"
+ "checked": "2026-12-25",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "AP TET / School Education official portal",
+    "url": "https://cse.ap.gov.in"
+   },
+   {
+    "title": "SCERT Andhra Pradesh textbooks (Classes 1–8)",
+    "url": "https://scert.ap.gov.in"
+   }
+  ]
+ }
 }

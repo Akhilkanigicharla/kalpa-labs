@@ -136,5 +136,18 @@
   "https://www.oliveboard.in/blog/?p=151419"
  ],
  "id": "appsc-group-2",
- "checked": "2026-11-06"
+ "checked": "2026-12-25",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "APPSC official portal (notifications, revised Group-II syllabus PDF)",
+    "url": "https://psc.ap.gov.in"
+   },
+   {
+    "title": "NCERT textbooks (History, Polity, Economy, Geography)",
+    "url": "https://ncert.nic.in/textbook.php"
+   }
+  ]
+ }
 }

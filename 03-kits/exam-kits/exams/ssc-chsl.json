@@ -205,5 +205,18 @@
   "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsle_2026.pdf"
  ],
  "id": "ssc-chsl",
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "SSC official portal (CHSL notices, syllabus & answer keys)",
+    "url": "https://ssc.gov.in"
+   },
+   {
+    "title": "NCERT textbooks (Classes 6–12, free PDFs)",
+    "url": "https://ncert.nic.in/textbook.php"
+   }
+  ]
+ }
 }

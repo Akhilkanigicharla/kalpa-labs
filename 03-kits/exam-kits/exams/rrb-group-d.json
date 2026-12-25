@@ -15,42 +15,45 @@
    "name": "CBT",
    "sections": [
     {
-     "name": "General intelligence & reasoning",
-     "questions": 30,
-     "marks": 30,
-     "topics": [
-      "Analogy, series, coding-decoding",
-      "Puzzles, syllogism, Venn diagrams",
-      "Statement-conclusion and decision making"
-     ]
-    },
-    {
      "name": "Mathematics",
      "questions": 25,
      "marks": 25,
      "topics": [
-      "Number system, LCM-HCF, fractions",
-      "Percentage, ratio, average, profit-loss, interest",
-      "Time-work, speed-distance, mensuration, geometry"
+      "Number System, BODMAS, Decimals, Fractions, LCM, HCF",
+      "Ratio and Proportion, Percentages, Mensuration",
+      "Time and Work, Time and Distance, Simple and Compound Interest, Profit and Loss",
+      "Algebra, Geometry and Trigonometry, Elementary Statistics",
+      "Square Root, Age Calculations, Calendar & Clock, Pipes & Cistern"
      ]
     },
     {
-     "name": "General science",
+     "name": "General Intelligence and Reasoning",
+     "questions": 30,
+     "marks": 30,
+     "topics": [
+      "Analogies, Alphabetical and Number Series, Coding and Decoding",
+      "Mathematical Operations, Relationships, Syllogism, Jumbling",
+      "Venn Diagram, Data Interpretation and Sufficiency, Conclusions and Decision Making",
+      "Similarities and Differences, Analytical Reasoning, Classification, Directions, Statement-Arguments and Assumptions"
+     ]
+    },
+    {
+     "name": "General Science",
      "questions": 25,
      "marks": 25,
      "topics": [
-      "Physics (10th standard)",
-      "Chemistry (10th standard)",
-      "Life sciences (10th standard)"
+      "Physics (10th standard CBSE): motion, force, work-energy, light, electricity, magnetism",
+      "Chemistry (10th standard CBSE): matter, acids-bases-salts, metals-nonmetals, carbon compounds, periodic classification",
+      "Life Sciences (10th standard CBSE): life processes, control and coordination, heredity, environment"
      ]
     },
     {
-     "name": "General awareness & current affairs",
+     "name": "General Awareness and Current Affairs",
      "questions": 20,
      "marks": 20,
      "topics": [
-      "Current affairs",
-      "Static GK: history, polity, geography, economy, sports, culture"
+      "Science and Technology, Sports, Culture, Personalities",
+      "Economics, Politics and Governance, and Current Affairs of National Importance"
      ]
     }
    ]
@@ -62,5 +65,22 @@
   "https://competitivecracker.com/blog/rrb-group-d-syllabus-2026-and-exam-pattern"
  ],
  "id": "rrb-group-d",
- "checked": "2026-11-06"
+ "checked": "2026-12-25",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "Indian Railways / RRB official portal (CEN notifications)",
+    "url": "https://indianrailways.gov.in"
+   },
+   {
+    "title": "RRB centralised application portal",
+    "url": "https://www.rrbapply.gov.in"
+   },
+   {
+    "title": "NCERT Class 6–10 Science & Maths (free PDFs)",
+    "url": "https://ncert.nic.in/textbook.php"
+   }
+  ]
+ }
 }

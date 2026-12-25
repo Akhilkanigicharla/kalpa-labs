@@ -104,5 +104,14 @@
   "https://www.ibps.in/wp-content/uploads/CRP-RRBs-XV-notification_Revised.pdf",
   "https://www.ibps.in/index.php/information-handout-for-online-preliminary-exam-for-crp-rrbs-xv-office-assistant-multipurpose-english-28nov26/"
  ],
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "IBPS official portal (CRP RRBs notifications & information handouts)",
+    "url": "https://www.ibps.in"
+   }
+  ]
+ }
 }

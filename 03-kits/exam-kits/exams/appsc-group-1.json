@@ -18,10 +18,10 @@
      "questions": 120,
      "marks": 120,
      "topics": [
-      "History and culture",
-      "Constitution, polity, social justice and international relations",
-      "Indian and Andhra Pradesh economy and planning",
-      "Geography"
+      "History and Culture: Indus Valley, Vedic Age, Buddhism & Jainism, Mauryas, Guptas, Pallavas, Chalukyas, Cholas, Delhi Sultanate, Mughals, Bhakti-Sufi, Advent of Europeans, 1857 Revolt, Social Reform Movements, Indian National Movement (1885–1947), History & Culture of Andhra Pradesh (Satavahanas, Ikshvakus, Eastern Chalukyas, Kakatiyas, Vijayanagara, Freedom Struggle in AP)",
+      "Constitution, Polity, Social Justice and International Relations: Indian Constitution, Fundamental Rights, DPSP, Union & State Executive/Legislature/Judiciary, Federalism, 73rd/74th Amendments, Constitutional Bodies, Welfare Mechanisms (SC/ST/BC/Women/Minorities), India's Foreign Policy & International Organizations",
+      "Indian and Andhra Pradesh Economy and Planning: National Income, NITI Aayog, Fiscal & Monetary Policy, RBI, GST, Agriculture, Industry, Services, AP Bifurcation Economic Challenges, AP Industrial & Agricultural Policies, State Budget & Welfare Schemes",
+      "Geography: General & Physical Geography, Economic & Human Geography of India, Geography of Andhra Pradesh (physiography, rivers, climate, soils, forests, minerals, population)"
      ]
     },
     {
@@ -29,9 +29,9 @@
      "questions": 120,
      "marks": 120,
      "topics": [
-      "General mental ability, administrative and psychological abilities",
-      "Science and technology",
-      "Current events of regional, national and international importance"
+      "General Mental Ability, Administrative and Psychological Abilities: Logical Reasoning, Analytical Ability, Data Interpretation, Basic Numeracy (Class X standard), Problem Solving & Decision Making",
+      "Science and Technology: Space Technology (ISRO), Defence, IT & Cyber Security, Biotechnology, Energy Resources, General Science & Environmental Conservation / Disaster Management",
+      "Current Events of Regional (Andhra Pradesh), National and International Importance"
      ]
     }
    ]
@@ -105,5 +105,18 @@
   "https://www.careerpower.in/appsc-group-1-syllabus.html"
  ],
  "id": "appsc-group-1",
- "checked": "2026-11-06"
+ "checked": "2026-12-25",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "APPSC official portal (notifications, syllabus PDFs, keys)",
+    "url": "https://psc.ap.gov.in"
+   },
+   {
+    "title": "NCERT textbooks (History, Polity, Economy, Geography)",
+    "url": "https://ncert.nic.in/textbook.php"
+   }
+  ]
+ }
 }

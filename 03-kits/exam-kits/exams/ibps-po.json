@@ -128,5 +128,14 @@
   "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf"
  ],
  "id": "ibps-po",
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "IBPS official portal (CRP PO/MT notifications & information handouts)",
+    "url": "https://www.ibps.in"
+   }
+  ]
+ }
 }

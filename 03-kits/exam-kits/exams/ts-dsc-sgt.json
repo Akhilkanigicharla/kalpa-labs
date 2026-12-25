@@ -266,5 +266,18 @@
   "https://tgdsc.aptonline.in/tgdsc/Download/TRT%20-%202023%20-%20SGT%20-%20Syllabus",
   "https://tgdsc.aptonline.in/tgdsc/Download/Information%20Bulletin%20of%20TS%20DSC-2024"
  ],
- "checked": "2026-12-05"
+ "checked": "2026-12-05",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "Telangana School Education official portal (DSC/TRT syllabus & keys)",
+    "url": "https://schooledu.telangana.gov.in"
+   },
+   {
+    "title": "Telangana SCERT textbooks (free PDFs)",
+    "url": "https://scert.telangana.gov.in"
+   }
+  ]
+ }
 }

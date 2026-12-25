@@ -78,5 +78,18 @@
   "https://www.careerpower.in/ap-police-constable-syllabus.html",
   "https://prepp.in/ap-police-constable-exam/syllabus"
  ],
- "checked": "2026-12-03"
+ "checked": "2026-12-03",
+ "resources": {
+  "checked": "2026-12-25",
+  "official": [
+   {
+    "title": "APSLPRB official portal (notifications, keys, results)",
+    "url": "https://slprb.ap.gov.in"
+   },
+   {
+    "title": "SCERT Andhra Pradesh & NCERT textbooks",
+    "url": "https://ncert.nic.in/textbook.php"
+   }
+  ]
+ }
 }

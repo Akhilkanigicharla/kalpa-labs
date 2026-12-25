@@ -1108,11 +1108,10 @@
    "playbook": "sales-offer-lead-gen-strategist",
    "days": "daily",
    "priority": "P0",
-   "title": "Help-first reply drafts for map and chart video makers (Map Story, Chart Story)",
-   "details": "Read the Map Story and Chart Story facts sheets and the communities list first. Pick two real kinds of question these makers ask (from the threads listed: how to make smooth map animations, map explainer videos, bar chart race videos). For each, write a reply that solves the problem fully with free tools first (steps a person can follow today), then one line: 'We made Map Story for this (I work on it): an animated old-map video skill for Claude, ₹299 in India; it needs a paid Claude plan with code execution.' Use only prices and facts from the sheets. No links in the reply; no personal names; under 120 words each. Name which place each reply is for. Draft only: it waits for Akhil's OK and is never posted by an agent.",
+   "title": "Help-first reply drafts for map video makers (Map Story)",
+   "details": "Read the Map Story facts sheet and the communities list first. Pick two real kinds of question these makers ask (from the threads listed: how to make smooth map animations and map explainer videos). For each, write a reply that solves the problem fully with free tools first (steps a person can follow today), then one line: 'We made Map Story for this (I work on it): an animated old-map video skill for Claude, ₹299 in India; it needs a paid Claude plan with code execution.' Use only prices and facts from the sheets. No links in the reply; no personal names; under 120 words each. Name which place each reply is for. Draft only: it waits for Akhil's OK and is never posted by an agent.",
    "read": [
     "00-hq/marketing/launch/map-story-facts.md",
-    "00-hq/marketing/launch/chart-story-facts.md",
     "00-hq/marketing/launch/communities-map-chart.md"
    ],
    "kind": "mkt_outreach"

@@ -638,7 +638,7 @@ def card_text(item: dict) -> str:
             f"\nLegal check: clear (Vidhi{', ' + lg['model'] if lg.get('model') else ''})") if lg.get("state") == "clear" else ""
     short = "".join(f"\n{channels()[c]['name']} gets this shorter cut:\n{v}\n────────" for c, v in (item.get("variants") or {}).items())
     return (f"📣 Post for approval\nWhen: {ist(datetime.fromisoformat(item['due']))}\nWhere: {names}\n{what}{pic}\n"
-            f"────────\n{item['text']}\n────────{short}\nNothing goes out unless you tap Post.")[:4000]
+            f"────────\n{item['text']}\n────────{short}\nNothing goes out unless you tap Post.")
 
 
 def waiting_items() -> list[tuple[pathlib.Path, dict, dict]]:
@@ -668,14 +668,15 @@ def ask_cards() -> int:
             else:
                 fresh.append(it)
     sent = 0
-    for text, kb in digest.cards(fresh, lambda it: card_text(it).split("────────")[0].split("\n", 1)[-1]):
-        msg = tg("sendMessage", chat_id=ceo(), text=text, reply_markup=kb, link_preview_options={"is_disabled": True})
+    for text, kb, posts in digest.cards(fresh, lambda it: card_text(it).split("\n", 1)[-1].rsplit("\n", 1)[0]):
+        msg = tg("sendMessage", chat_id=ceo(), text=text, link_preview_options={"is_disabled": True}, **({"reply_markup": kb} if kb else {}))
         sent += 1
-        for it in fresh:  # saved as each card goes out, so a later network error can't leave a sent card marked draft
-            if f"ap:y:{it['id']}" in str(kb):
-                it.update(status="waiting", card=msg.get("message_id") if isinstance(msg, dict) else None, asked_at=now_utc().isoformat())
+        for n, it in posts:  # saved as each card goes out, so a later network error can't leave a sent card marked draft
+            it.update(status="waiting", card=msg.get("message_id") if isinstance(msg, dict) else None, asked_at=now_utc().isoformat(), card_fp=digest.fingerprint(it))
         for qf, q in touched.items():
             save(qf, q)
+        for n, it in (p for p in posts if p[1].get("image")):  # the picture each post goes out with, numbered like the card
+            tg("sendPhoto", chat_id=ceo(), photo=RAW + it["image"], caption=f"Picture for post {n}")
     for qf, q in touched.items():
         save(qf, q)
     return sent
@@ -689,8 +690,8 @@ def set_status(key: str, action: str, by_day: bool = False) -> list[str]:
         hit = False
         for it in q["items"]:
             if (it["id"].startswith(key) if by_day else it["id"] == key) and it["status"] == "waiting":
-                it["status"], it["decided_at"] = new, now_utc().isoformat()
-                changed.append(it["id"])
+                it["status"], it["decided_at"] = digest.decide(it, new), now_utc().isoformat()  # changed words: back to draft
+                changed += [it["id"]] if it["status"] == new else []
                 hit = True
         if hit:
             save(qf, q)
@@ -731,7 +732,7 @@ def poll(st: dict | None = None) -> dict:
                 key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]
                 done[key] += ids
                 note = f"{len(ids)} {key}" if parts[1] in "YN" else ({"approved": "Approved: it goes out at its time",
-                                                                      "skipped": "Skipped", "redo": "A new draft comes next run"}[key])
+                                                                      "skipped": "Skipped", "redo": "A new draft comes next run"}[key] if ids else "Not counted: post changed (new card next run) or already decided")
             elif len(parts) == 3 and parts[0] == "ch" and parts[1] == "y":
                 cand = st.get("channel_candidates", {}).get(parts[2])
                 if cand:

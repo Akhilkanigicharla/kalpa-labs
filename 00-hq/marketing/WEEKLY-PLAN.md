@@ -11,7 +11,7 @@ no fake reviews, never his personal accounts.
 | Product | Buyer | Where they gather | What we say | Link that counts the visit |
 |---|---|---|---|---|
 | Map Story (₹299 skill, ₹499 made-for-you video) | Indian reel and YouTube explainer makers, exam teachers; paid Claude users for the skill | Kalpa Labs Telegram channel; r/claudeskills, r/ClaudeDesign, r/NewTubers (Feedback Friday), map-animation threads (launch/communities-map-chart.md) | Answer the "how do I make map animations" question fully first; mention Map Story once with "we made this"; the skill needs a paid Claude plan with code execution | kalpalabs.dpdns.org/map-story/?utm_source=<channel> (not counted yet: the page has no counter; Netlify visits not read) |
-| Chart Story (₹299 skill; ₹499 with Map Story) | Same makers, for chart and bar-race videos | r/canva bar-chart-race threads, r/claudeskills | Same help-first rule; no made-for-you chart video exists | same page |
+| Chart Story (₹299 skill; ₹499 with Map Story), ON HOLD until the fixed download is uploaded (PR 335) | Same makers, for chart and bar-race videos | r/canva bar-chart-race threads, r/claudeskills | Same help-first rule; no made-for-you chart video exists | same page |
 | Tab Lifeboat (free) | Anyone who loses Chrome tabs | Kalpa Labs Telegram channel; tab-crash questions | Free, no account, snapshots every few minutes, data stays on the computer; never a Pro price | kalpalabs.dpdns.org/tab-lifeboat/?utm_source=<channel> (counted per source) |
 
 ## Daily loop (no Claude)

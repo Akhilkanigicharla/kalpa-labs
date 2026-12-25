@@ -1,41 +1,65 @@
 """One approval card for all of the next days' posts (25 Dec 2026).
 
 Akhil was getting one card per post, cards came late and 8 posts expired untapped. Now each plan run sends one message
-that lists every new draft with its time and channel, and buttons to approve or skip each post, approve or skip a whole
-day, or ask for a new draft. Taps use the same callback data as before (ap:y:<id>, ap:Y:<day>, ...), so poll() needs no
-change; after a tap only the tapped post's row (or day's rows) leaves the keyboard, the rest stay tappable.
+that lists every new draft whole (with its time, channels, legal check and any shorter cut), and buttons to approve or
+skip each post, approve or skip a whole day, or ask for a new draft. Nothing is shortened: posts that don't fit in one
+Telegram message go on more messages. Pictures follow the card, one numbered picture per post that has one.
+
+A tap counts only for the words he saw: the card stores a fingerprint of each post, and a post that changed after its card
+went out is not approved by the tap; it goes back to draft and a new card goes out on the next plan run.
+Taps use the same callback data as before (ap:y:<id>, ap:Y:<day>, ...), so poll() reads them unchanged.
 """
+import hashlib
+import json
 from datetime import datetime
 
 LIMIT = 4000  # Telegram's message limit is 4096 characters
-PER_POST = 700  # longest post text shown in full; the rest is cut with "…"
+HEAD = "📣 Posts for approval. Nothing goes out unless you tap ✅.\n\n"
 
 
-def cards(items, about):
-    """[(text, reply_markup)]: usually one card; more only when the posts don't fit in one message.
-    about(item) -> the lines that say when, where, what kind of post and its legal check (autopilot.card_text's head)."""
+def fingerprint(it):
+    """Everything that would be posted: words, shorter cuts, picture, channels and time."""
+    keep = {k: it.get(k) for k in ("text", "variants", "image", "channels", "due")}
+    return hashlib.sha256(json.dumps(keep, sort_keys=True, ensure_ascii=False).encode()).hexdigest()[:16]
+
+
+def decide(it, new):
+    """The status a tap sets. An approval of words that changed after the card went out doesn't count: back to draft."""
+    if new == "approved" and it.get("card_fp") and it["card_fp"] != fingerprint(it):
+        return "draft"
+    return new
+
+
+def cards(items, block):
+    """[(text, reply_markup or None, [(number, item)])] in sending order. block(item) -> the whole post as it will be shown
+    (autopilot.card_text without its first and last line). Messages without buttons carry the start of a very long post."""
     items = sorted(items, key=lambda it: it["due"])
-    blocks = []
+    out, cur, size = [], [], len(HEAD)
     for n, it in enumerate(items, 1):
-        body = it["text"] if len(it["text"]) <= PER_POST else it["text"][:PER_POST].rstrip() + "…"
-        blocks.append((n, it, f"{n}. {about(it).strip()}\n{body}"))
-    out, cur = [], []
-    head = "📣 Posts for approval. Nothing goes out unless you tap ✅.\n\n"
-    for b in blocks:
-        if cur and len(head + "\n\n".join(x[2] for x in cur + [b])) > LIMIT:
-            out.append(cur)
-            cur = []
-        cur.append(b)
+        b = f"{n}. {block(it).strip()}"
+        if cur and size + 2 + len(b) > LIMIT:
+            out.append(_msg(cur))
+            cur, size = [], len(HEAD)
+        if len(HEAD) + len(b) > LIMIT:  # one post longer than a message: its start goes on messages of its own
+            while len(HEAD) + len(b) > LIMIT:
+                cut = b.rfind("\n", 0, LIMIT - len(HEAD)) if b.rfind("\n", 0, LIMIT - len(HEAD)) > 0 else LIMIT - len(HEAD)
+                out.append((HEAD + b[:cut] + "\n(continued below)", None, []))
+                b = b[cut:].lstrip("\n")
+        cur.append((n, it, b))
+        size += 2 + len(b)
     if cur:
-        out.append(cur)
-    return [(head + "\n\n".join(x[2] for x in part), _keyboard(part)) for part in out]
+        out.append(_msg(cur))
+    return out
+
+
+def _msg(part):
+    return HEAD + "\n\n".join(b for _, _, b in part), _keyboard(part), [(n, it) for n, it, _ in part]
 
 
 def _keyboard(part):
     rows = [[{"text": f"✅ {n}", "callback_data": f"ap:y:{it['id']}"}, {"text": f"⏭ {n}", "callback_data": f"ap:n:{it['id']}"},
              {"text": f"🔁 {n}", "callback_data": f"ap:r:{it['id']}"}] for n, it, _ in part]
-    days = sorted({it["id"][:8] for _, it, _ in part})
-    for d in days:
+    for d in sorted({it["id"][:8] for _, it, _ in part}):
         label = datetime.strptime(d, "%Y%m%d").strftime("%a %d %b")
         rows.append([{"text": f"✅ All {label}", "callback_data": f"ap:Y:{d}"}, {"text": f"⏭ All {label}", "callback_data": f"ap:N:{d}"}])
     return {"inline_keyboard": rows}
@@ -43,7 +67,7 @@ def _keyboard(part):
 
 def after_tap(markup, data, note):
     """The keyboard after one tap: rows that act on the same post (or the same day's posts) leave; a status row is added.
-    With no other rows left (a one-post card), only the status row stays, as before."""
+    A day row leaves too once none of its posts is left on the card."""
     parts = (data or "").split(":", 2)
     key = parts[2] if len(parts) == 3 else ""
     keep = []

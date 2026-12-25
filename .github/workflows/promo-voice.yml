@@ -1,0 +1,43 @@
+# Voice-over for the promo videos on a free runner: Kokoro-82M speaks, whisperX listens back and times each word.
+# Both allow commercial use (Apache-2.0, BSD-2). Audio lands on the branch shots/promo-voice for the video build.
+name: Promo voice
+on:
+  workflow_dispatch:
+  push:
+    branches: ["promo/**"]
+    paths: ["00-hq/marketing/promo/*.script.json", "00-hq/marketing/promo/voice_*.py", ".github/workflows/promo-voice.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: promo-voice
+  cancel-in-progress: true
+jobs:
+  voice:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Tools
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng
+          python -m venv /tmp/say && /tmp/say/bin/pip -q install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/say/bin/pip -q install kokoro==0.9.4 soundfile
+          python -m venv /tmp/hear && /tmp/hear/bin/pip -q install torch==2.8.0 torchaudio==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/hear/bin/pip -q install whisperx==3.8.6
+      - name: Speak, then listen back
+        run: |
+          set -e
+          cd 00-hq/marketing/promo
+          for s in *.script.json; do
+            out="$RUNNER_TEMP/voice/${s%.script.json}"
+            /tmp/say/bin/python voice_kokoro.py "$s" "$out" af_heart af_bella am_michael bf_emma
+            /tmp/hear/bin/python voice_check.py "$s" "$out"
+          done
+      - name: Hand the audio to the video build
+        run: |
+          cd "$RUNNER_TEMP/voice" && git init -q -b shots/promo-voice
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "promo voice $GITHUB_RUN_ID"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" shots/promo-voice

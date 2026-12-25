@@ -1,0 +1,13 @@
+{
+  "product": "Tab Lifeboat",
+  "store_version_checked": "2.7.1, live listing read 25 Dec 2026",
+  "lines": [
+    {"id": "l1", "text": "You had twelve tabs open. Then Chrome closed."},
+    {"id": "l2", "text": "With Tab Lifeboat, you press Restore."},
+    {"id": "l3", "text": "Every tab comes back. Same groups, same names, same colours."},
+    {"id": "l4", "text": "It saves a copy by itself, every five minutes."},
+    {"id": "l5", "text": "Done for the day? Save and close. It all opens again tomorrow."},
+    {"id": "l6", "text": "There's no account to make, and your tabs stay on your computer."},
+    {"id": "l7", "text": "Tab Lifeboat. Free, in the Chrome Web Store."}
+  ]
+}

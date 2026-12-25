@@ -6929,7 +6929,7 @@
   "kind": "mkt_outreach",
   "title": "Outreach message draft: M-b3-tracker-2026w52",
   "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-24T00:00:00Z",
   "campaign": "M-b3-tracker-2026w52",
   "stage": "outreach",
@@ -6945,13 +6945,17 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md"
   ],
-  "updated": "2026-12-25T14:10:11Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Subject: Free study tracker for your students\n\nMessage:\nHi [Name],\n\nI am from Kalpa Labs. We have a free study tracker for Telugu state and central exams that works offline with no sign-up. It helps students track daily topics and streaks in English, Telugu, and Hindi.\n\nWould you be open to sharing this tool with your students?\nhttps://kalpalabs.dpdns.org/kits/app/\n\nReply STOP and we won't write again.\n\nWho it suits: Coaching institutes or educational consultants helping students prepare for Telugu state and central exams.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-25T14:27:49Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "sales-sdr",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-outreach.md"
  },
  {
   "id": "M-tips-b8-2026w52-copy-r3",
@@ -7256,7 +7260,7 @@
   "kind": "mkt_copy",
   "title": "3 English posts: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. Stop relying on your browser to remember every open tab.\n2. Where did all your open tabs go after that update?\n3. Your tabs stay on your computer even when they are saved.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-25T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "copy",
@@ -7274,12 +7278,15 @@
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-25T14:08:23Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "POST 1 | channels: telegram\nStop relying on your browser to remember every open tab.\n1. Install the free Tab Lifeboat Chrome extension.\n2. Let it save automatic snapshots of every tab and group every 5 minutes.\n3. Restore your windows in one click after any crash or update.\nTry Tab Lifeboat free: https://kalpalabs.dpdns.org/tab-lifeboat/\n\nPOST 2 | channels: telegram\nWhere did all your open tabs go after that update?\n1. Open Tab Lifeboat to bring back your last automatic snapshot.\n2. Reopen closed windows with their group names and colours intact.\n3. Keep working without rebuilding your research from scratch.\nGet Tab Lifeboat free: https://kalpalabs.dpdns.org/tab-lifeboat/\n\nPOST 3 | channels: telegram\nYour tabs stay on your computer even when they are saved.\n1. Save all open tabs and groups with one click and no account.\n2. Download a single backup file to keep a copy on your drive.\n3. Import your existing sessions from OneTab or Session Buddy with a preview.\nInstall Tab Lifeboat free: https://kalpalabs.dpdns.org/tab-lifeboat/",
-   "gemini-4-hydrogen"
-  ]
+  "updated": "2026-12-25T14:26:09Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-copy.md"
  }
 ]

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """A pull request may leave out only the tests of worlds it can't break, and quality.yml must agree with the map."""
-import os, re, sys, unittest
+import os, re, subprocess, sys, unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -10,6 +10,8 @@ with open(os.path.join(HERE, "..", "..", ".github", "workflows", "quality.yml"),
     YML = f.read()
 BLOCKS = dict(re.findall(r"^  ([\w-]+):\n(.*?)(?=^  [\w-]+:\n|\Z)", YML.split("\njobs:\n", 1)[1], re.M | re.S))
 
+READS = re.compile(r"""["'`/ (](0\d-(?:hq|botbhai|jobcard|kits|extensions|deals|finops|trading|microapps))["'`]?(?:\s*[/,]\s*|\s*\)?\s*/\s*)["'`]?([\w.-]+)""")
+
 
 class Lanes(unittest.TestCase):
     def test_in_doubt_everything_runs(self):
@@ -18,8 +20,36 @@ class Lanes(unittest.TestCase):
 
     def test_only_the_touched_worlds(self):
         self.assertEqual(C.needed(["04-extensions/src/a.ts"]), ["tab-lifeboat"])
-        self.assertEqual(C.needed(["00-hq/agents/runner.py"]), [])
+        self.assertEqual(C.needed(["00-hq/brain/brain.py", "README.md"]), [])
         self.assertEqual(C.needed(["06-finops/src/a.py", "03-kits/x"]), ["python-worlds", "kits", "kit-shop", "kit-tracker", "kit-addons", "jobcard"])
+
+    def test_a_change_outside_the_folder_still_runs_the_tests_that_read_it(self):
+        self.assertIn("botbhai", C.needed(["02-jobcard/lib/ops-alert.js"]))
+        self.assertIn("kits", C.needed(["05-deals/site/src/lib/tax.ts"]))
+        self.assertIn("botbhai", C.needed(["00-hq/agents/company-facts.md"]))
+        self.assertEqual(C.needed(["package.json"]), ["all"])
+
+    def test_every_folder_a_world_reads_is_on_the_map(self):
+        """The world's code and tests, read as text: a path into another world or into 00-hq must be mapped or shared."""
+        root = os.path.join(HERE, "..", "..")
+        files = subprocess.run(["git", "ls-files", "0[1-8]-*"], cwd=root, capture_output=True, text=True, check=True).stdout.split("\n")
+        jobs = {w: [d for j, d in C.JOBS.items() if any(x.startswith(w) and x.count("/") == 1 for x in d)] for w in ("01", "02", "03", "04", "05", "06", "07", "08")}
+        elsewhere = {"05": ("03-kits/",)}  # its kits.test.ts and delivery.test.ts run in calculators.yml, not here
+        missing = set()
+        for f in files:
+            if not re.search(r"\.(py|m?js|cjs|tsx?|sh)$", f) or re.search(r"node_modules|/dist/|/vendor/|/research/", f):
+                continue
+            with open(os.path.join(root, f), encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    if line.strip().startswith(("#", "//", "*")):
+                        continue
+                    for a, b in READS.findall(line.split(" # ")[0]):
+                        path = f"{a}/{b}/"
+                        if a[:2] == f[:2] or path.startswith(C.SHARED) or b.startswith("design") or path.startswith(elsewhere.get(f[:2], "-")):
+                            continue
+                        if not all(any(path.startswith(d.rstrip("/")) or d.startswith(path) for d in dirs) for dirs in jobs[f[:2]]):
+                            missing.add(f"{f} reads {path}")
+        self.assertEqual(sorted(missing), [], "add the folder to that world's jobs in ci_worlds.py")
 
     def test_the_workflow_skips_exactly_the_mapped_jobs_and_never_on_main(self):
         self.assertEqual({j for j, b in BLOCKS.items() if "needs.lanes.outputs.jobs" in b.split("steps:")[0]}, set(C.JOBS))

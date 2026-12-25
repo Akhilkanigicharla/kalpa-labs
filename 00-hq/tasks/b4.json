@@ -866,7 +866,7 @@
   "owner": "Kavi",
   "title": "What people complain about in other tab savers, and which of it we already solve",
   "details": "From the research file only: a table of the 8 most repeated complaints, the source line for each, whether Tab Lifeboat solves it today (yes, partly, no) with the README line that proves it. No guesses.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "04-extensions/research/pain-mining-2026-11-27.md",
    "04-extensions/BUSINESS.md",
@@ -876,21 +876,21 @@
   "role": "rnd-market-validator",
   "checker": "rnd-gate",
   "proof": "a table where every row quotes a source in the file",
-  "updated": "2026-12-25T09:53:46Z",
+  "updated": "2026-12-25T10:22:23Z",
   "kind": "mkt_research",
-  "model": "gemini-3.6-flash",
-  "vmodel": "openai/gpt-oss-20b",
-  "tries": 2,
-  "vigil_notes": "FIX:  \n- Remove the Telugu, Hindi, Tenglish, and Hinglish sections.  \n- Delete the “Line 23–30” references or mark them UNVERIFIED.  \n- Delete the “Research & Verification Sources” list or mark each source UNVERIFIED.  \n- Keep the English-only content and the verified status table as shown.",
-  "draft_prev": "English: Here is what users complain about in other tab managers and how Tab Lifeboat handles it today, backed by research data.\nTelugu: ఇక్కడ ఇతర ట్యాబ్ మేనేజర్‌ల గురించి ఫిర్యాదులు మరియు ట్యాబ్ లైఫ్‌బోట్ వాటిని ఎలా పరిష్కరిస్తుందో ఉంది.\nHindi: यहाँ अन्य टैब मैनेजरों के बारे में शिकायतें और टैब लाइफबोट उन्हें कैसे हल करता है, दिया गया है।\nTenglish: Ikkada other tab managers gurinchi complaints mariyu Tab Lifeboat daanini ela solve chestundo undi.\nHinglish: Yahan doosre tab managers ki complaints aur Tab Lifeboat unhe kaise solve karta hai, woh hai.\n\n### Top 5 Tab Manager Complaints\n\n| # | Complaint (Research File) | Source Line | Tab Lifeboat Today |\n|---|---|---|---|\n| 1 | \"My saved tabs vanished after an update or crash\" | Line 23 | YES (core) |\n| 2 | \"The browser lost my windows/groups after a restart or OS update\" | Line 24 | YES (core) |\n| 3 | \"Auto-save silently stopped and I only found out when I needed it\" | Line 25 | PART |\n| 4 | \"Tab groups don't come back with their names and colours\" | Line 26 | YES on Chrome; Firefox unverified |\n| 5 | \"Restoring a big session freezes or crashes the browser, or Open does nothing\" | Line 27 | YES |\n\n### Additional Complaints (6 to 8)\n\n| # | Complaint (Research File) | Source Line | Tab Lifeboat Today |\n|---|---|---|---|\n| 6 | \"Let me keep my own backup file; don't lock me in\" | Line 28 | YES (JSON); PART (no plain-text export) |\n| 7 | \"No account, no paywall that holds my tabs hostage\" | Line 29 | YES |\n| 8 | \"Never close or overwrite my open tabs without asking\" | Line 30 | YES |\n\n### Research & Verification Sources\n- [Tab Session Manager GitHub Tracker](https://github.com/sienori/Tab-Session-Manager)\n- [Hacker News Public Search](https://news.ycombinator.com)\n- [Mozilla Add-ons Store](https://addons.mozilla.org)\n- [Kalpa Labs Live Page](https://kalpalabs.dpdns.org)\n\nNote: Tab Lifeboat free plan is free today. Pro is not on sale.",
-  "best_rank": 17,
+  "model": "gemma-4-31b-it",
+  "vmodel": "gate",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- needs at least 3 source link(s) (https://...), found 0",
   "scores": {
    "accuracy": 4,
    "usefulness": 4,
    "complete": 5,
    "rules": 4
   },
-  "last_error": "no model answered"
+  "lint_last": [
+   "needs at least 3 source link(s) (https://...), found 0"
+  ]
  },
  {
   "id": "W-tlb-help-pages",
@@ -908,7 +908,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "a draft that passes the facts check and a second model",
-  "updated": "2026-12-25T09:34:52Z",
+  "updated": "2026-12-25T10:25:09Z",
   "last_error": "no model answered"
  },
  {

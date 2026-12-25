@@ -909,7 +909,7 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-25T02:26:29Z",
+  "updated": "2026-12-25T03:40:37Z",
   "kind": "review",
   "model": "gemma-4-31b-it",
   "vmodel": "@cf/openai/gpt-oss-20b",

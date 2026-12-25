@@ -645,7 +645,7 @@
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-25T00:53:31Z",
+  "updated": "2026-12-25T01:21:19Z",
   "judge_misses": 0,
   "last_error": "vigil unavailable",
   "held_draft": [
@@ -668,7 +668,7 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "seo-photo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-25T00:50:48Z",
+  "updated": "2026-12-25T01:20:34Z",
   "kind": "extract",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "@cf/openai/gpt-oss-20b",

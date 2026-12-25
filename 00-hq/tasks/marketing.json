@@ -6945,7 +6945,7 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md"
   ],
-  "updated": "2026-12-25T10:58:40Z",
+  "updated": "2026-12-25T11:27:47Z",
   "last_error": "no model answered"
  },
  {
@@ -7174,7 +7174,7 @@
   "kind": "mkt_research",
   "title": "Proof points from the files: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. The first file is the campaign brief; find its proof points in the other files.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-25T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "proof",
@@ -7191,16 +7191,17 @@
    "04-extensions/README.md",
    "04-extensions/PLAN.md"
   ],
-  "updated": "2026-12-25T10:55:55Z",
+  "updated": "2026-12-25T11:25:01Z",
   "model": "gemma-4-26b-a4b-it",
-  "vmodel": "gate",
+  "vmodel": "openai/gpt-oss-120b",
   "role": "rnd-trend-scout",
-  "lint_last": [
-   "needs at least 2 source link(s) (https://...), found 0"
-  ],
   "tries": 1,
-  "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
-  "draft_prev": "Proof points:\n1. \"A crash, an update or a cleanup can wipe a whole day of work.\" · 04-extensions/store/listing.md\n2. \"Auto-saves every tab and tab group every 5 minutes.\" · 04-extensions/store/listing.md\n3. \"No account to make, no cap on how many tabs you keep...\" · 04-extensions/store/listing.md\n4. \"your tabs stay on your computer unless you send a link yourself.\" · 04-extensions/store/listing.md\n5. \"AUDIENCE: buyers anywhere in the world\" · 00-hq/knowledge/marketing/cards/M-b4-tab-lifeboat-2026w52.md\n\nDoubts and honest answers:\n- Does it require an account? → \"No account to make\" · 04-extensions/store/listing.md\n- Is my data sent to a server? → \"Everything is stored in your browser on your computer.\" · 04-extensions/store/listing.md\n- Will saving close my tabs? → \"No. Saving only copies them.\" · 04-extensions/store/listing.md\n- Can I use it globally? → \"AUDIENCE: buyers anywhere in the world\" · 00-hq/knowledge/marketing/cards/M-b4-tab-lifeboat-2026w52.md\n\nRivals (from files): OneTab · Supports importing with a preview · 04-extensions/store/listing.md; Session Buddy · Supports importing with a preview · 04-extensions/store/listing.md; Toby · Supports importing with a preview · 04-extensions/store/listing.md\n\nUnverified: Total number of active users; specific percentage of crashes prevented; exact time saved per user.",
-  "best_rank": -1
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-proof.md"
  }
 ]

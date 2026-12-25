@@ -1,0 +1,12 @@
+{
+ "id": "MKT286",
+ "title": "Deals rule (PR 286)",
+ "next": [
+  "read the public deals channel after the next run"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T08:22:06+00:00",
+ "pr": 286,
+ "at": "2026-12-25T08:22:06+00:00"
+}

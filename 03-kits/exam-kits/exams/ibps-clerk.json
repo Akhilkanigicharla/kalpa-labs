@@ -19,7 +19,9 @@
      "questions": 30,
      "marks": 30,
      "topics": [
-      "English Language"
+      "Reading Comprehension: inference, tone, vocabulary (synonyms/antonyms) from banking, economy & social passages",
+      "Grammar & Error Spotting: tenses, subject-verb agreement, prepositions, modifiers, phrase replacement",
+      "Cloze Test, Para Jumbles / Sentence Rearrangement, Fillers (Single & Double) and Word Usage"
      ]
     },
     {
@@ -27,7 +29,10 @@
      "questions": 35,
      "marks": 35,
      "topics": [
-      "Numerical Ability"
+      "Simplification, Approximation, Number Series (Missing & Wrong) and Quadratic Equations",
+      "Arithmetic: Percentages, Profit-Loss-Discount, Ratio-Proportion, Partnership, Averages, Mixtures & Alligations",
+      "Simple & Compound Interest, Time & Work, Pipes & Cisterns, Time-Speed-Distance, Boats & Streams, Mensuration",
+      "Data Interpretation: Tabular, Bar Graphs, Line Graphs, Pie Charts and Caselets"
      ]
     },
     {
@@ -35,7 +40,9 @@
      "questions": 35,
      "marks": 35,
      "topics": [
-      "Reasoning Ability"
+      "Puzzles & Seating Arrangements: Circular, Linear, Square/Rectangular, Floor & Box-based",
+      "Syllogism, Inequalities (Direct & Coded), Blood Relations, Direction Sense, Order & Ranking",
+      "Coding-Decoding (Substitution/Chinese), Alphanumeric Series"
      ]
     }
    ]
@@ -48,8 +55,9 @@
      "questions": 40,
      "marks": 50,
      "topics": [
-      "General Awareness",
-      "Financial Awareness"
+      "Banking & Financial Awareness: RBI Monetary Policy (Repo, Reverse Repo, CRR, SLR), Basel Norms, NPAs, PSL",
+      "Financial Institutions & Digital Banking: SEBI, NABARD, SIDBI, IMF, World Bank, UPI, NEFT, RTGS, IMPS",
+      "Current Affairs (last 6 months): National/International events, Government Schemes, Appointments, Summits & Static GK"
      ]
     },
     {
@@ -57,7 +65,9 @@
      "questions": 40,
      "marks": 40,
      "topics": [
-      "General English"
+      "Reading Comprehension: inference, tone, vocabulary (synonyms/antonyms) from banking, economy & social passages",
+      "Grammar & Error Spotting: tenses, subject-verb agreement, prepositions, modifiers, phrase replacement",
+      "Cloze Test, Para Jumbles / Sentence Rearrangement, Fillers (Single & Double) and Word Usage"
      ]
     },
     {
@@ -65,7 +75,12 @@
      "questions": 40,
      "marks": 60,
      "topics": [
-      "Reasoning Ability"
+      "Complex Multi-variable Puzzles & Seating Arrangements (Parallel rows, Month/Year/Age scheduling)",
+      "Machine Input-Output, Data Sufficiency (2–3 statements), Reverse Syllogism, Coded Blood Relations",
+      "Critical Reasoning: Statement & Assumption, Course of Action, Cause & Effect, Strong/Weak Arguments",
+      "Computer Fundamentals: Hardware, Software, Operating Systems, Memory & Storage",
+      "Networking & Internet: LAN/WAN/MAN, OSI Model, Protocols, Cyber Security & Firewalls",
+      "MS Office (Word, Excel, PowerPoint), Keyboard Shortcuts, DBMS & Common Abbreviations"
      ]
     },
     {
@@ -73,7 +88,11 @@
      "questions": 40,
      "marks": 50,
      "topics": [
-      "Quantitative Aptitude"
+      "Simplification, Approximation, Number Series (Missing & Wrong) and Quadratic Equations",
+      "Arithmetic: Percentages, Profit-Loss-Discount, Ratio-Proportion, Partnership, Averages, Mixtures & Alligations",
+      "Simple & Compound Interest, Time & Work, Pipes & Cisterns, Time-Speed-Distance, Boats & Streams, Mensuration",
+      "Data Interpretation: Tabular, Bar Graphs, Line Graphs, Pie Charts and Caselets",
+      "Data Sufficiency & Mixed DI"
      ]
     }
    ]
@@ -101,7 +120,7 @@
   "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf"
  ],
  "id": "ibps-clerk",
- "checked": "2026-12-05",
+ "checked": "2026-12-25",
  "resources": {
   "checked": "2026-12-25",
   "official": [

@@ -18,10 +18,9 @@
      "questions": null,
      "marks": 30,
      "topics": [
-      "Ancient India: Indus Valley, Vedic age, Buddhism, Jainism",
-      "Mauryas, Guptas, South Indian dynasties",
-      "Medieval India: Sultanate, Mughals, Vijayanagara",
-      "Modern India: British rule, reform movements, freedom struggle"
+      "Ancient India: Indus Valley Civilization, Vedic Age, Buddhism and Jainism, Mauryas, Guptas, Satavahanas, Pallavas, Chalukyas, Cholas",
+      "Medieval India: Delhi Sultanate, Bhakti and Sufi Movements, Mughals, Vijayanagara Empire, Marathas",
+      "Modern India: Advent of Europeans, 1857 Revolt, Socio-Religious Reform Movements, Indian National Movement (1885–1947)"
      ]
     },
     {
@@ -29,9 +28,9 @@
      "questions": null,
      "marks": 30,
      "topics": [
-      "Physical geography of the world",
-      "Physical and economic geography of India",
-      "Geography of Andhra Pradesh"
+      "General and Physical Geography: Solar system, interior of earth, landforms, atmosphere, oceans",
+      "Economic and Human Geography of India: physiography, drainage, climate, soils, agriculture, minerals, industries, transport",
+      "Geography of Andhra Pradesh: physiography, rivers, climate, soils, forests, irrigation, population & urbanization"
      ]
     },
     {
@@ -39,9 +38,9 @@
      "questions": null,
      "marks": 30,
      "topics": [
-      "Structure of Indian society: caste, tribe, family, religion",
-      "Social issues and welfare mechanisms",
-      "Social movements"
+      "Structure of Indian Society: Family, Marriage, Kinship, Caste, Tribe, Ethnicity, Religion and Women",
+      "Social Issues: Casteism, Communalism, Regionalism, Crime against Women, Child Abuse & Labour, Youth Unrest",
+      "Welfare Mechanisms: Public Policies & Constitutional Provisions for SC, ST, BC, Women, Minorities, Disabled & Children"
      ]
     },
     {
@@ -49,9 +48,9 @@
      "questions": null,
      "marks": 30,
      "topics": [
-      "Regional (Andhra Pradesh) events",
-      "National events and schemes",
-      "International events"
+      "International Events: Major global summits, treaties, geopolitics & India's foreign relations",
+      "National Events: Union Budget, Economic Survey, flagship central schemes, science & sports",
+      "Regional (Andhra Pradesh) Events: AP policies, infrastructure, awards, governance & welfare initiatives"
      ]
     },
     {
@@ -59,9 +58,8 @@
      "questions": null,
      "marks": 30,
      "topics": [
-      "Logical reasoning",
-      "Number series, analogies, coding",
-      "Data interpretation and simple arithmetic"
+      "Logical Reasoning: Statement & Assumptions, Arguments, Conclusions, Courses of Action, Syllogism, Coding-Decoding",
+      "Mental Ability & Basic Numeracy: Number & Letter Series, Blood Relations, Directions, Order & Ranking, Percentages, Ratios, Averages, Time & Work, DI"
      ]
     }
    ]
@@ -107,12 +105,9 @@
      "questions": null,
      "marks": 75,
      "topics": [
-      "Structure of the Indian economy; planning and NITI Aayog",
-      "Money, banking, public finance and taxation",
-      "Agriculture and industry in India",
-      "AP economy: agriculture, industry, services",
-      "AP Reorganisation Act 2014: economic issues",
-      "AP budget and welfare schemes"
+      "Structure of Indian Economy, Economic Planning & NITI Aayog, National Income & Growth Trends",
+      "Money, Banking, Public Finance, Fiscal & Monetary Policy, RBI, GST & Finance Commissions",
+      "Agriculture, Industry & Services Sectors in India and Andhra Pradesh: GSDP, MSMEs, Infrastructure & AP Bifurcation Impact"
      ]
     },
     {
@@ -120,11 +115,9 @@
      "questions": null,
      "marks": 75,
      "topics": [
-      "Space and defence technology",
-      "Information and communication technology",
-      "Biotechnology and health",
-      "Energy: conventional and renewable",
-      "Environment, climate change and disaster management"
+      "Technology Missions, Space Technology (ISRO), Defence, IT, AI, Cyber Security & E-Governance",
+      "Energy Resources (Conventional & Renewable), Nuclear Energy & India's Energy Policy",
+      "Ecosystem, Biodiversity, Environmental Pollution, Climate Change, Waste Management & Biotechnology / Public Health"
      ]
     }
    ]

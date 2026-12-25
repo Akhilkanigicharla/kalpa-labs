@@ -76,7 +76,7 @@ class Answers:
                 "blockers": [b["text"] for b in (self.st.d.get("blockers") or [])[:10]],
                 "todays_plan": [t["why"] for t in ((self.st.d.get("plan") or {}).get("top") or [])],
                 "agents": {k: (self.st.d.get("agents") or {}).get(k) for k in ("avg_stars", "rated", "weak", "money_todo")},
-                "company_record_last_48h": record.recent(self, 48, limit=40)}  # dated lines read from each source itself
+                "company_record_last_48h": record.recent(self, 48, limit=8)}  # dated lines read from each source itself
 
     def company_now(self, max_age_min=10):
         """Read from GitHub at most every 10 minutes: pull requests, sales, scorecard, what is live. Each part fails alone."""

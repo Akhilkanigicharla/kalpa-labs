@@ -888,7 +888,7 @@ class Brain(Talk, Company):
         elif cmd in ("/ask", "/council", "/task") and rest:
             self.add_task(rest) if cmd == "/task" else self.answer(rest, council=cmd == "/council")
         elif cmd in ("/kb", "/record"):
-            self.say(self.kb_text() if cmd == "/kb" else "\n".join(["Company record, last 24 h:"] + record.recent(self, 24, limit=25)))
+            self.say(self.kb_text() if cmd == "/kb" else "\n".join(["Company record, last 24 h:"] + record.recent(self, 24, limit=6)))
         elif cmd == "/run" and rest:
             w = rest.strip().split()[0]
             if w in self.cfg["dispatch_allow"]:

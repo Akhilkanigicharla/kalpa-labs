@@ -49,3 +49,25 @@ that before it is installed. Real money is not part of this.
 - The preset follows "Install all": up to 3x and the three setups. T0170 did better than T0172 in both periods.
 - A594 (25 Dec): the wider steps are off on the demo, so every trade trails exactly by his steps. T0173 is that build (run 51789926176).
   It loses more than v2.6b in both periods at double costs.
+
+## Carry on from here (written 25 Dec 2026, before the weekly Claude limit)
+
+Demo only. Trading code is outside the free builder's limits (`00-hq/autoship/README.md`), so each build step below waits for a
+Claude session; the free teams may write rules down, never bot code. Order of work, one group at a time, each with its own tag,
+the smallest size and the last working preset as rollback:
+
+1. **After the v2.7 install** (workflow `gold-bot-deploy.yml`, run 51790439751): the bot's log must show "final brain on: 103 inputs",
+   the preset must be `Demo_v27_final_10K.set`, and `kalpa_market.csv` must be fresh. If not, deploy `Demo_v26b_rule_10K.set`.
+2. **Quick $2 to $3 trades and the grid.** Grid: at most 3 legs that share one trade's risk. No martingale, nothing added to a trade
+   beyond that shared risk. The 2% open-risk cap and the daily loss stop hold for everything together.
+3. **KalpaGRStyle** (`07-trading/ea/kalpa_gr_style/`) and 5 trades a day at the smallest size; check the total trade count and the
+   open risk with everything on.
+4. **Reel setups**: harmonic, chart pattern, Fibonacci, CRT and sniper entries, from written rules that use closed bars only.
+5. **Critical Trading's 13 rules**: tested on gold (T0116, none passed the gates); they go in as small tagged trades because Akhil
+   asked for all of them. Say so when showing results.
+6. **Big AI models' forecast** as one more input, run on GitHub's machines (`gold-forecast-feed.yml`, PR 358 starts it hourly).
+7. **Weekly retrain** on the demo's own closed trades.
+
+For every group: Akhil's trailing rule on every trade (+0.5R to breakeven plus costs, then steps), a stop is the only thing that
+closes a loser, the tests in `tests/test_final_brain.py` pass, and the result is shown with its losers and marked simulated or demo.
+Years already looked at are never used as proof.

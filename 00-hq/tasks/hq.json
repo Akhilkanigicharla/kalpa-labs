@@ -2797,7 +2797,7 @@
   "role": "product-analyst",
   "checker": "product-gate",
   "proof": "a table whose every row names a file",
-  "updated": "2026-12-25T05:39:48Z",
+  "updated": "2026-12-25T05:51:36Z",
   "last_error": "no model answered"
  }
 ]

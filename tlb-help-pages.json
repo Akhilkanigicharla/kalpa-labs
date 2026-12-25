@@ -1,0 +1,20 @@
+{
+ "id": "tlb-help-pages",
+ "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
+ "next": [
+  "Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN."
+ ],
+ "waits": "team",
+ "world": "b4",
+ "owner": "Kavi",
+ "role": "cs-kb-writer",
+ "checker": "content-fact-checker",
+ "proof": "a draft that passes the facts check and a second model",
+ "read": [
+  "04-extensions/README.md",
+  "04-extensions/BUSINESS.md"
+ ],
+ "status": "open",
+ "touched": "2026-12-25T02:33:59+00:00",
+ "at": "2026-12-25T02:33:59+00:00"
+}

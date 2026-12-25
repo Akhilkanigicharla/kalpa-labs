@@ -3235,6 +3235,22 @@
    "rice": 0.0,
    "id": "IDEA0202",
    "at": "2026-12-25T22:27:37Z"
+  },
+  {
+   "title": "R&D Reviewer Quality Gate & Feedback Loop",
+   "kind": "process",
+   "why": "The R&D reviewer has a low success rate (3/16 good) and low star rating (3.0), indicating that the final quality check is failing to ensure reliability or professional output. Implementing a stricter validation process or a feedback loop from the reviewer to the prototype engineer would reduce the release of low-quality assets, directly improving reliability and professional perception.",
+   "by": "rnd-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0203",
+   "at": "2026-12-25T22:54:57Z"
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-25T22:27:00Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-25T22:54:56Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -18,15 +18,15 @@ _Updated 2026-12-25T22:27:00Z. Stars from reviewer scores, real outcomes and Sir
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 56 (32) | keep |
 | 13 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 66 (33) | keep |
 | 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 77 (36) | keep |
-| 15 | Question bank author (`content-qbank`) | Content | ★★★½ 3.5 provisional | 2 (2) | keep |
-| 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 56 (26) | keep |
-| 17 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
-| 18 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
-| 19 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 24 (11) | keep |
-| 20 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 5 (3) | keep |
-| 21 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 32 (12) | keep |
-| 22 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
-| 23 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 15 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 2 (2) | keep |
+| 16 | Question bank author (`content-qbank`) | Content | ★★★½ 3.5 provisional | 2 (2) | keep |
+| 17 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 56 (26) | keep |
+| 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
+| 19 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
+| 20 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 24 (11) | keep |
+| 21 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 5 (3) | keep |
+| 22 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 32 (12) | keep |
+| 23 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
 | 24 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
 | 25 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 16 (6) | keep |
 | 26 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★ 3.0 provisional | 7 (3) | keep |

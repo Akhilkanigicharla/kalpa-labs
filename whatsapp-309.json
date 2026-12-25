@@ -1,0 +1,13 @@
+{
+ "id": "whatsapp-309",
+ "title": "BotBhai: free WhatsApp test through 360dialog",
+ "next": [
+  "on his yes: free Supabase project, schema, test shop, non-secret settings, merge 309, run the test deploy job",
+  "his part: send START from his own WhatsApp and put two keys into Netlify himself"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2026-12-25T07:15:47+00:00",
+ "pr": 309,
+ "at": "2026-12-25T07:15:47+00:00"
+}

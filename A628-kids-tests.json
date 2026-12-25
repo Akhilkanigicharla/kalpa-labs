@@ -1,0 +1,12 @@
+{
+ "id": "A628-kids-tests",
+ "title": "Bhasha Kids: stronger tests for saved progress",
+ "next": [
+  "Add tests for 02-jobcard/apps/bhasha-kids/src/storage.js: storage blocked, storage full, broken saved text, empty profile. Do not change storage.js"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:10:06+00:00",
+ "world": "b2",
+ "at": "2026-12-25T07:10:06+00:00"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "A626",
+ "title": "Merge 324, 327 and 323 (his yes of 25 Dec), then watch the checkers work",
+ "next": [
+  "merge 324 when its tests are green, then 327, then bring main into 323 and merge it when green",
+  "start agents.yml once and read whether the two Groq checkers answer"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:14:57+00:00",
+ "pr": 324,
+ "at": "2026-12-25T07:14:57+00:00"
+}

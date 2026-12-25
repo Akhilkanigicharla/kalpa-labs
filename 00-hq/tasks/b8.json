@@ -448,27 +448,25 @@
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "Why no sale yet: Map Story and Chart Story (₹299 each, both ₹499; made video ₹499)",
   "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "todo",
+  "status": "review",
   "read": [
    "08-microapps/README.md",
    "00-hq/MONEY-LOOP.md"
   ],
   "created": "2026-12-25T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-25T08:53:36Z",
+  "updated": "2026-12-25T09:43:39Z",
   "kind": "review",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "qwen/qwen3.8-27b",
+  "model": "gemini-3.6-flash",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
-   "complete": 3,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n*   Remove Point 1: Map Story and Chart Story ARE on sale in India per COMPANY FACTS (₹299/₹499); claiming they are not is a factual error.\n*   Remove Point 5: The products are live and listed; \"not listed\" is outdated repo data contradicted by the live status in COMPANY FACTS.\n*   Clarify Point 2: The \"Proof Gap\" should address the missing *paid* customer proof (which is UNVERIFIED), not the existence of demos (which are verified in repo).\n*   Add missing requirement: Every post for the skills must mention the \"paid Claude plan\" requirement (COMPANY FACTS); the draft misses this critical conversion blocker.\n*   Correct Point 4: \"Free sign-ups\" is a general micro-app rule, not specific to these paid skills; the real trust gap is the lack of verified customer results (which must be marked UNVERIFIED or omitted).",
-  "draft_prev": "Here are the 5 reasons a visitor sees the Map Story and Chart Story offer but does not convert.\n\n1. **The Payment Wall**\n   - **Current:** \"₹299\" / \"₹499\"\n   - **Change:** \"Opens soon — join the early list\"\n   - **Why:** COMPANY FACTS states \"Nothing is on sale today\" and \"payment keys... are not live.\"\n\n2. **The Proof Gap**\n   - **Current:** \"Map Story and Chart Story\"\n   - **Change:** \"Map & Chart Stories (See 3 demos)\"\n   - **Why:** README says Map Story has \"3 demos\" but they are not currently listed.\n\n3. **The Identity Gap**\n   - **Current:** \"Map Story\"\n   - **Change:** \"Claude-powered Map Stories\"\n   - **Why:** README defines these as a \"skill\" made \"inside the Claude app.\"\n\n4. **The Trust Gap**\n   - **Current:** [Any claim of popularity or user success]\n   - **Change:** [Remove]\n   - **Why:** README says \"First signal = free sign-ups and real use.\" Any claim of popularity is **UNVERIFIED**.\n\n5. **The Availability Gap**\n   - **Current:** [Any claim of \"Available Now\"]\n   - **Change:** [Remove]\n   - **Why:** README says \"not listed; price/channel wait on Akhil.\" Any claim of availability is **UNVERIFIED**.\n\nThe gates are still closed.",
-  "best_rank": 10
+  "output": "00-hq/knowledge/CEO-b8-20261225-2.md"
  },
  {
   "id": "W-qr-help-pages",
@@ -486,10 +484,10 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T09:27:50Z",
+  "updated": "2026-12-25T09:44:53Z",
   "kind": "long",
-  "model": "gemini-3.5-flash-lite",
-  "vmodel": "glm-4.7-flash",
+  "model": "gemini-3.6-flash",
+  "vmodel": "gate",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -497,6 +495,13 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-qr-help-pages.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "lint_last": [
+   "needs numbered steps (1. 2. 3.)"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs numbered steps (1. 2. 3.)",
+  "draft_prev": "### 1. Which code to choose\nUse a static code if your details never change, such as a UPI address, Wi-Fi password, or phone number (`08-microapps/qr/README.md`). Use a dynamic code if you want to update the web link later without re-printing your posters (`08-microapps/qr/README.md`).\n\n### 2. How big to print it\nPrint your code large enough for phone cameras to scan easily from a standing distance. Always keep blank space around the outer edges of the code so scanners can read it. (Exact print size guidelines are UNVERIFIED in repo files).\n\n### 3. Why a code does not scan\nA code will fail to scan if it is printed too small, smudged, wrinkled, or placed behind glossy reflection. For dynamic codes, scanning also fails if the destination web link is invalid or flagged by automatic safety checks (`08-microapps/qr/README.md`).\n\n### 4. How to change where a printed code goes\nSign into your owner dashboard using your account key, locate the code, and edit its target address (`08-microapps/qr/README.md`). The printed image stays the same. After editing, visitors see a brief safety page for 7 days before continuing to the new link (`08-microapps/qr/README.md`).\n\n### 5. What is counted when someone scans\nDynamic codes show scan numbers grouped by day, country, and device type (`08-microapps/qr/README.md`). No IP addresses or personal identities are saved (`08-microapps/qr/README.md`). Static codes carry their own data directly and cannot track or count scans (`08-microapps/qr/README.md`).",
+  "best_rank": -1
  }
 ]

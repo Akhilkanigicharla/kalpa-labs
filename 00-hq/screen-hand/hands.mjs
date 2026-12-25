@@ -12,6 +12,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i > 0 ? process.argv[i + 1] : d; };
 export const STOP = [
   ["pay", /\b(pay|buy|checkout|order now|add to cart|purchase)\b|razorpay|paypal|₹\s?\d|\$\s?\d/i],
+  ["download", /\b(download|export)\b|\.(xlsx|csv|pdf|zip)\b/i],
   ["install", /chromewebstore|chrome\.google\.com|add to (chrome|firefox|edge)|\binstall\b|play\.google|apps\.apple|addons\.mozilla/i],
   ["contact", /whatsapp|telegram|t\.me\/|wa\.me\/|mailto:|tel:|\bchat with\b|\bcontact\b|\bcall us\b/i],
   ["sign-up", /\b(pilot|sign ?up|start free|get started|join|subscribe|register|interested|ask for|book|try it|waitlist)\b/i],
@@ -99,6 +100,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     if (only && id !== only) continue;
     const r = await onePage(browser, id, job, out);
     console.log(id, r.status ?? "-", r.error || `${r.steps.length} step(s), ends at: ${r.end.kind} ${r.end.text || r.end.why || ""}`, `| dropped ${r.dropped.length} | js errors ${r.js_errors.length} | broken links ${r.broken_links.length}`);
+    console.log("   ", JSON.stringify({ h1: r.steps[0]?.h1, buttons: r.steps[0]?.buttons, taps: r.steps.map((x) => x.tap), end: r.end, light: r.steps[0]?.light,
+      overflow: r.steps[0]?.overflow, words: r.steps[0]?.words, dropped: r.dropped, bad: r.bad_requests, broken: r.broken_links, js: r.js_errors }).slice(0, 900));
   }
   await browser.close();
 }

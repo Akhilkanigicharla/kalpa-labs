@@ -14,6 +14,7 @@ assert.equal(kindOf("Get a free 14-day pilot", "#signup"), "sign-up");
 assert.equal(kindOf("Join on Telegram", "https://t.me/x"), "contact");
 assert.equal(kindOf("Add to Chrome", "https://chromewebstore.google.com/detail/x"), "install");
 assert.equal(kindOf("See details", "/details"), "page");
+assert.equal(kindOf("Excel (.xlsx)", ""), "download");
 
 const posts = [];
 const pages = {

@@ -9,7 +9,7 @@ import { findOpen } from "../../lib/sites";
 import { backupReminder, clock, quietStart } from "../../lib/tools";
 import "./style.css"; import "./extras";   // v2.8 restore point line + Someday card
 import { translate } from "../../lib/i18n";
-import { startI18n } from "../../lib/i18n-dom";
+import { startI18n } from "../../lib/i18n-dom"; import { countTo, reveal } from "../../lib/motion";
 void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#snooze option, #focus option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
@@ -35,11 +35,11 @@ async function refresh() {
   const r = await send<{ sessions: Row[] }>({ type: "list" });
   if (!r.ok) { $("list").replaceChildren(Object.assign(document.createElement("li"), { className: "empty", textContent: r.error || "Could not load. Close and open again." })); return; }
   const rows = r.sessions ?? [];
-  $("count").textContent = rows.length ? n(rows.length) : "";
+  countTo($("count"), rows.length, true);
   renderSessions($("list"), rows, {
     send, refresh, where: "popup", track, limit: 12,
     deleted: (row) => toast(`Deleted "${short(row.name)}".`, { label: "Undo", run: async () => { const x = await send({ type: "undelete", id: row.id }); await refresh(); return x.ok ? "Put back." : (x.error || "Could not undo."); } }),
-  }, "No saved sessions yet. Tab Lifeboat also takes a snapshot every 5 minutes on its own.");
+  }, "No saved sessions yet. Tab Lifeboat also takes a snapshot every 5 minutes on its own."); reveal($("list"));
 }
 
 // ---- what to save: all tabs, this window, or the selected tabs. Counts come from the open tabs right now.

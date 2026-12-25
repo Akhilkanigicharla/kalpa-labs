@@ -15,7 +15,7 @@ import type { GroupRule } from "../../lib/autogroup";
 import { describe as describeSchedule, type Schedule } from "../../lib/schedule";
 import { decodeShare, type Target, targetUrl } from "../../lib/share";
 import { LANG, startI18n } from "../../lib/i18n-dom";
-import { wireBackupFile } from "./backup-file"; import "./points-ui";
+import { wireBackupFile } from "./backup-file"; import "./points-ui"; import { countTo, shake } from "../../lib/motion";
 /** v2.6: a confirmation box in the page itself, in the person's language. Cancel has the focus, Esc cancels. */
 const ask = (text: string) => new Promise<boolean>((done) => {
   const box = document.getElementById("ask-box") as HTMLDialogElement;
@@ -165,8 +165,7 @@ async function refresh() {
   const [list, st] = await Promise.all([send<{ sessions: Row[] }>({ type: "list" }), send<Status>({ type: "status" })]);
   if (!list.ok) { const li = document.createElement("li"); li.className = "empty"; li.textContent = err(list.error); $("list").replaceChildren(li); return; }
   rows = list.sessions ?? [];
-  $("st-sessions").textContent = n(rows.length);
-  $("st-tabs").textContent = n(rows.reduce((a, r) => a + r.tabs, 0));
+  countTo($("st-sessions"), rows.length); countTo($("st-tabs"), rows.reduce((a, r) => a + r.tabs, 0));
   $("st-last").textContent = ago(st.lastSnapshot); if (!st.lastSnapshot && !firstCopy) { firstCopy = true; void send({ type: "snapshot" }).then(() => send<{ lastSnapshot: number | null }>({ type: "status" })).then((s2) => { if (s2.ok) $("st-last").textContent = ago(s2.lastSnapshot); }); }   // v2.9 review: "safe" with "not yet" under it; take the first copy now
   const remind = st.ok ? backupReminder({ lastFileAt: st.lastFileAt, sessions: rows.length }) : null;
   $("backup-age").textContent = remind ?? (st.lastFileAt ? `Last backup file: ${daysAgo(st.lastFileAt)}.` : "");
@@ -533,12 +532,12 @@ async function drawKey() {
 $("key-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const key = $<HTMLInputElement>("key-in").value.trim(); const go = $<HTMLButtonElement>("key-go");
-  if (!key) { $("key-msg").textContent = "Paste the payment ID from your receipt (it starts with pay_, pp_ or dd_)."; $("key-in").focus(); return; }
+  if (!key) { $("key-msg").textContent = "Paste the payment ID from your receipt (it starts with pay_, pp_ or dd_)."; $("key-in").focus(); shake($("key-in")); return; }
   const paid = PID_RE.test(key);   // v2.9: a payment ID from our app checkout; anything else is an older licence key
   if (paid && !(await askConsent("pay"))) { $("key-msg").textContent = "Firefox asked, and the answer was no, so nothing was sent. Pro needs one check of your payment with Kalpa Labs."; return; }   // Firefox asks first
   go.disabled = true; $("key-msg").textContent = paid ? "Checking your payment…" : "Checking your key…";
   const r = await send<{ message?: string }>({ type: paid ? "pay-restore" : "licence-set", text: key }); go.disabled = false;
-  if (!r.ok) { $("key-msg").textContent = r.message || err(r.error); $("key-in").focus(); return; }
+  if (!r.ok) { $("key-msg").textContent = r.message || err(r.error); $("key-in").focus(); shake($("key-in")); return; }
   $<HTMLInputElement>("key-in").value = ""; $("key-msg").textContent = "Payment complete. Pro is on."; void refresh();
 });
 $("key-off").addEventListener("click", async () => {
@@ -665,7 +664,7 @@ $("trash-empty").addEventListener("click", async () => {
     const li = document.createElement("li"); li.className = `pack pack-${p.color}`;
     const h = document.createElement("b"); h.textContent = p.title; const about = document.createElement("span"); about.className = "hint"; about.textContent = `${p.about} · ${plural(p.tabs.length, "tab")}`;
     const add = document.createElement("button"); add.type = "button"; add.textContent = "Add"; add.setAttribute("aria-label", `Add the starter pack ${p.title}`);
-    const open = document.createElement("button"); open.type = "button"; open.className = "secondary"; open.textContent = "Add and open"; open.setAttribute("aria-label", `Add and open the starter pack ${p.title}`);
+    const open = document.createElement("button"); open.type = "button"; open.className = "secondary"; open.textContent = "Open here"; open.setAttribute("aria-label", `Add and open the starter pack ${p.title}`);
     const run = async (scope: string, b: HTMLButtonElement) => {
       b.disabled = true; const r = await send({ type: "pack-add", id: p.id, scope }); b.disabled = false;
       msg("packs-msg", r.ok ? `Added “${p.title}” to your saved sessions${scope === "open" ? " and opened it as a tab group" : ""}. Share it from there.` : err(r.error), r.ok);

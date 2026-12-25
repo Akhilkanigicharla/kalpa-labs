@@ -7,6 +7,8 @@
     <meta name="manifest.open_in_tab" content="true" />
   <link rel="stylesheet" href="/tap.css">
 <script src="/tap.js" defer></script>
+<link rel="stylesheet" href="/motion.css">
+<script src="/motion.js" defer></script>
 </head>
   <body class="page">
     <main class="wrap">
@@ -88,7 +90,7 @@
       <section id="points-a" class="card" aria-labelledby="h-points">
         <h2 id="h-points">Restore points</h2>
         <p>Copies kept apart from the 5-minute snapshots, so new snapshots never push them out. Each one is sealed and test-restored, so you know it will come back.</p>
-        <label class="check"><input id="pt-start" type="checkbox" /> When the browser starts: the tabs from before it closed or crashed</label>
+        <label class="check"><span class="kl-m-box"><input id="pt-start" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> When the browser starts: the tabs from before it closed or crashed</label>
         <label class="field" for="pt-limit">When my open tabs pass this many</label>
         <input id="pt-limit" type="number" min="10" max="2000" step="1" inputmode="numeric" placeholder="Off" />
         <label class="field" for="pt-daily">Every day at this time (Pro)</label>
@@ -124,7 +126,7 @@
           <input id="lf-pass" type="password" autocomplete="new-password" maxlength="500" />
           <label for="lf-pass2">Type it again</label>
           <input id="lf-pass2" type="password" autocomplete="new-password" maxlength="500" />
-          <label class="check"><input id="lf-ack" type="checkbox" /> I have written it down. If it is lost, locked backups can't be opened by anyone.</label>
+          <label class="check"><span class="kl-m-box"><input id="lf-ack" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> I have written it down. If it is lost, locked backups can't be opened by anyone.</label>
           <button id="lf-go" type="button">Download locked file</button>
         </div>
         <p id="lf-msg" class="hint" role="status" aria-live="polite"></p>
@@ -220,7 +222,7 @@
       <section id="auto-a" class="card" aria-labelledby="h-auto-g">
         <h2 id="h-auto-g">Group tabs automatically</h2>
         <p>Tell Tab Lifeboat which sites belong together, and new tabs from those sites go straight into their tab group. Nothing is closed or moved out of a group you made.</p>
-        <label class="check-row"><input id="auto-on" type="checkbox" /> Group new tabs by these rules</label>
+        <label class="check-row"><span class="kl-m-box"><input id="auto-on" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> Group new tabs by these rules</label>
         <ul id="auto-list" class="sched-list" aria-live="polite"><li class="empty">No rules yet.</li></ul>
         <form id="auto-form" class="sched-form" novalidate>
           <label for="auto-title">Group name</label>
@@ -266,7 +268,7 @@
             <p id="drive-msg" class="hint" role="status" aria-live="polite"></p>
             <p id="verify-state" class="hint" role="status" aria-live="polite" hidden></p>
             <div class="row"><button id="drive-check" type="button" class="ghost" hidden>Check my backup</button></div>
-            <label class="check" id="sync-row" hidden><input id="sync-on" type="checkbox" /> Sync saved sessions between my computers</label>
+            <label class="check" id="sync-row" hidden><span class="kl-m-box"><input id="sync-on" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> Sync saved sessions between my computers</label>
             <p id="sync-state" class="hint" role="status" aria-live="polite" hidden></p>
             <div class="row"><button id="sync-now" type="button" class="ghost" hidden>Sync now</button></div>
             <details id="lock-box" hidden>
@@ -278,7 +280,7 @@
                 <input id="lock-pass" type="password" autocomplete="new-password" maxlength="500" />
                 <label for="lock-pass2">Type it again</label>
                 <input id="lock-pass2" type="password" autocomplete="new-password" maxlength="500" />
-                <label class="check"><input id="lock-ack" type="checkbox" /> I have written it down. If it is lost, locked backups can't be opened by anyone.</label>
+                <label class="check"><span class="kl-m-box"><input id="lock-ack" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> I have written it down. If it is lost, locked backups can't be opened by anyone.</label>
                 <button id="lock-on" type="button" class="primary">Lock my backups</button>
               </div>
               <button id="lock-off" type="button" class="ghost" hidden>Stop locking new backups</button>
@@ -286,7 +288,7 @@
             </details>
             <p class="hint" data-firefox="Google Drive backup is not in the Firefox version yet. Your tabs stay on this computer.">Saved in a hidden Tab Lifeboat folder in your own Google Drive. Only Tab Lifeboat can open it. Kalpa Labs never sees your tabs. Works in Chrome, Edge and Brave.</p>
           </section>
-          <label class="check"><input id="daily" type="checkbox" /> Save a backup file every day</label>
+          <label class="check"><span class="kl-m-box"><input id="daily" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> Save a backup file every day</label>
           <p id="daily-msg" class="hint" role="status" aria-live="polite"></p>
           <p id="clean-preview" class="hint" role="status" aria-live="polite"></p>
           <div class="row"><button id="clean-dupes" type="button">Close duplicates</button><button id="clean-stale" type="button">Duplicates + unused for a week</button></div>
@@ -330,7 +332,7 @@
       </section>
       <section class="card" aria-labelledby="h-restore">
         <h2 id="h-restore">Restoring</h2>
-        <label class="check"><input id="dupes" type="checkbox" /> Open duplicates anyway</label>
+        <label class="check"><span class="kl-m-box"><input id="dupes" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> Open duplicates anyway</label>
         <p id="dupes-msg" class="hint" role="status" aria-live="polite">Off: Restore skips pages that are already open, so nothing opens twice.</p>
 <label class="field" for="lang">Language</label>
         <select id="lang" translate="no"><option value="auto">Auto</option><option value="en">English</option><option value="ro">Română</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="it">Italiano</option><option value="id">Bahasa Indonesia</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option></select>
@@ -342,7 +344,7 @@
         <h2 id="h-priv">Privacy</h2>
         <p data-firefox="Your tabs stay on this computer. No account and no ads. Tab Lifeboat only uses the tabs, tab groups, alarms, storage and right-click menu permissions. Pro's daily backup file also asks for Downloads permission, only when you turn it on. Usage counts and feedback are sent only after Firefox asks you and you allow it.">Your tabs stay on this computer. No account and no ads. Tab Lifeboat only uses the tabs, tab groups, alarms, storage, right-click menu and site-icon (favicon) permissions; site icons come from Chrome's own cache, so no website is contacted. Pro's daily backup file also asks for Downloads permission, and Google Drive backup asks to use your Google account, each only when you turn it on. Drive backups go to a hidden folder in your own Google Drive; Kalpa Labs never receives them.</p>
         <h3 class="sub">Usage insights</h3>
-        <label class="check"><input id="insights-on" type="checkbox" /> Share anonymous usage counts to help us improve Tab Lifeboat</label>
+        <label class="check"><span class="kl-m-box"><input id="insights-on" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> Share anonymous usage counts to help us improve Tab Lifeboat</label>
         <details class="what"><summary>Exactly what is shared</summary>
           <p class="hint">Only when the box is ticked: which features are used (for example "saved a window", "restored", "opened one tab"), rounded counts (for example "26–50 tabs"), the Tab Lifeboat and browser version, your plan, days since install, and the country your connection comes from. Each event carries a random ID made on this computer. <b>Never</b> your tabs, web addresses, page titles, session names, searches or anything you type. Sent to Kalpa Labs' PostHog project in the EU, with IP addresses discarded. Unticking deletes anything not yet sent.</p>
           <p class="hint">If something fails, it also says which part failed and a short fixed reason, such as "Drive backup: offline". Never the error text.</p>

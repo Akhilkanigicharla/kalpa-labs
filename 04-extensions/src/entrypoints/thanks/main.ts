@@ -2,7 +2,7 @@ import "../popup/style.css";
 import "../options/options.css";
 import "../welcome/welcome.css";
 import { startI18n } from "../../lib/i18n-dom";
-import { planWord, type ProState, unlocksFor } from "../../lib/pay";
+import { planWord, type ProState, unlocksFor } from "../../lib/pay"; import { confetti } from "../../lib/motion";
 void startI18n();
 
 // v2.4 "Payment complete" page: opened by the extension itself the moment a signed licence key is accepted (pasted in
@@ -26,5 +26,5 @@ void (async () => {
     line.textContent = "We couldn't find a working key on this computer. Paste the key from your receipt email in Backups and settings, under Pro.";
   } else if (st.phase === "lifetime") line.textContent = "Tab Lifeboat Pro for life. Nothing more to pay.";
   else line.textContent = st.app ? `You have Pro until ${day(st.endsAt ?? 0)}.` : `Tab Lifeboat Pro, ${planWord(st.kind)}. It renews or ends on ${day(st.endsAt ?? 0)}.`;   // v2.9: a one-time payment never renews
-  $("title").focus();
+  $("title").focus(); if (st.ok && st.phase !== "none" && st.phase !== "ended") confetti($("title"));   // once, for the real win
 })();

@@ -1,0 +1,13 @@
+{
+ "id": "site-update-321",
+ "title": "White pages and the new home page live: this month's last site update (his yes is given)",
+ "next": [
+  "re-run the cancelled checks and merge 321",
+  "deploy once through autoship-deploy.yml, then open the live site on a phone width and on a desktop before saying it is done; roll back if a page is broken"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:13:51+00:00",
+ "pr": 321,
+ "at": "2026-12-25T07:13:51+00:00"
+}

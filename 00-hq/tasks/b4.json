@@ -834,7 +834,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 04-extensions (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "04-extensions/design/eng-check.md",
    "04-extensions/README.md"
@@ -842,22 +842,22 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-25T06:24:33Z",
+  "updated": "2026-12-25T08:16:04Z",
   "kind": "review",
-  "model": "gemma-4-31b-it",
-  "vmodel": "@cf/openai/gpt-oss-20b",
+  "model": "gemini-3.6-flash",
+  "vmodel": "qwen/qwen3.8-27b",
   "role": "sec-appsec",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 1,
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:  \n- Mark every risk statement in the draft as **UNVERIFIED** (e.g., “Risk: …”) because it is not present in the repo files.  \n- Add a **Severity** level (e.g., High, Medium, Low) for each finding.  \n- Provide a **Verdict** for each finding (go/kill/hold/recycle) and a concise reason citing the relevant gate evidence (e.g., “Gate evidence: eng-check.md shows PASS for Timeout checks”).  \n- Remove any incomplete or ambiguous test suggestions that are not required for the security review.  \n- Ensure the final review follows the required format: each finding lists Severity, Fix, Verdict, and Reason.",
-  "draft_prev": "Status: NEEDS WORK\n\n1. Row: Automatic Check (Timeouts). Risk: Hanging Drive calls freeze the background script. Fix: Use `AbortSignal.timeout` in `lib/drive.ts`. Test: Mock slow response in `tests/drive.test.ts`.\n2. Row: 7. Risk: Memory exhaustion if caps are bypassed. Fix: Add unit tests for `lib/model.ts` caps. Test: `tests/validation.test.ts` with oversized inputs.\n3. Row: 5. Risk: Flaws in offline signature verification. Fix: Add a test suite for ECDSA checks. Test: `tests/licence.test.ts` with forged signatures.\n4. Row: Missing (CSP). Risk: XSS execution if a sink is missed. Fix: Define a strict CSP in `manifest.json`. Test: `tests/v28-security.test.ts` checks for CSP presence.\n5. Row: Missing (Security Headers). Risk: Clickjacking on extension pages. Fix: Set X-Frame-Options for popup and options pages. Test: Verify headers in browser dev tools.",
-  "best_rank": 10,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/R-b4-security-20261224.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft contains unverified claims that are not marked UNVERIFIED, violating the rule that any fact not confirmed in the repo must be flagged as UNVERIFIED.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-tab-manager-complaints",
@@ -866,7 +866,7 @@
   "owner": "Kavi",
   "title": "What people complain about in other tab savers, and which of it we already solve",
   "details": "From the research file only: a table of the 8 most repeated complaints, the source line for each, whether Tab Lifeboat solves it today (yes, partly, no) with the README line that proves it. No guesses.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "04-extensions/research/pain-mining-2026-11-27.md",
    "04-extensions/BUSINESS.md",
@@ -875,7 +875,22 @@
   "created": "2026-12-25T02:33:59+00:00",
   "role": "rnd-market-validator",
   "checker": "rnd-gate",
-  "proof": "a table where every row quotes a source in the file"
+  "proof": "a table where every row quotes a source in the file",
+  "updated": "2026-12-25T10:22:23Z",
+  "kind": "mkt_research",
+  "model": "gemma-4-31b-it",
+  "vmodel": "gate",
+  "tries": 3,
+  "vigil_notes": "FIX:\n- needs at least 3 source link(s) (https://...), found 0",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 4,
+   "complete": 5,
+   "rules": 4
+  },
+  "lint_last": [
+   "needs at least 3 source link(s) (https://...), found 0"
+  ]
  },
  {
   "id": "W-tlb-help-pages",
@@ -892,7 +907,9 @@
   "created": "2026-12-25T02:33:59+00:00",
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
-  "proof": "a draft that passes the facts check and a second model"
+  "proof": "a draft that passes the facts check and a second model",
+  "updated": "2026-12-25T12:24:23Z",
+  "last_error": "no model answered"
  },
  {
   "id": "OW-tlb-help-pages",
@@ -903,5 +920,22 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
   "status": "todo",
   "created": "2026-12-25T04:47:49+00:00"
+ },
+ {
+  "id": "W-chats-help-pages",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "SearchMyAIChats: five help answers for new users",
+  "details": "Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "read": [
+   "04-extensions/chat-vault/PLAN.md",
+   "04-extensions/chat-vault/HANDOVER.md"
+  ],
+  "created": "2026-12-25T07:12:19+00:00",
+  "role": "cs-kb-writer",
+  "checker": "content-fact-checker",
+  "proof": "five answers, each naming its file"
  }
 ]

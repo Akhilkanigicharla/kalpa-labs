@@ -2,6 +2,16 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b3-faq-20261223 · Legal check of R-b3-faq-20261223 (b3): Weekly: 5 buyer FAQs for the exam kits with answers
+_2026-12-25T09:44:12Z · `00-hq/knowledge/L-R-b3-faq-20261223.md`_
+- 1. P0 · L4 · MISSING: refund policy · Rule: Conditions and timeline must be clear · Fix: Add "Full refund available if requested within 7 days and the kit does not work as described"
+- 2. P0 · L2 · MISSING: grievance officer details · Rule: Officer name and contact required · Fix: Add "Grievance Officer: [Name], email [grievance@kalpalabs.com]"
+- Lawyer read: NEEDS LAWYER - Grievance officer is a real person
+
+### L-R-hq-youtube-20261224 · Legal check of R-hq-youtube-20261224 (hq): YouTube Short script for @KalpaLabs: this week'
+_2026-12-25T09:21:10Z · `00-hq/knowledge/L-R-hq-youtube-20261224.md`_
+- 1. P1 · L11 · "Try our free static tool: [Link to Kalpa QR World - UNVERIFIED URL placeholder]" · Rule: Disguised ad or self-promotional software tool link in content requires clear brand attribution or ad label · Fix: "Try our free static tool on Kalpa Labs: [Link to Kalpa QR World - UNVERIFIED URL
+
 ### L-M-b8-pinveil-launch-pack-r3 · Legal check of M-b8-pinveil-launch-pack-r3 (marketing): Marketing pack for legal review: p
 _2026-12-25T00:23:48Z · `00-hq/knowledge/L-M-b8-pinveil-launch-pack-r3.md`_
 - 1. P0 · L1 · "Try it here: LINK_HERE. Reply STOP and we won't write again." · Rule: Outreach messages must include full seller identity, support contact, and grievance officer details. · Fix: Add seller identity and grievance officer footer to the outreach message.
@@ -149,12 +159,3 @@ _2026-12-19T08:57:19Z · `00-hq/knowledge/L-M-tips-b3-2026w51-pack-r2.md`_
 - 4. P0 · L26 · MISSING: data, purpose, retention, delete route, contact for Telegram join · Rule: DPDP/SPDI require privacy notice at collection point · Fix: Link privacy policy in Telegram channel description; add "We keep data only to send updates; delete on request" [UNVERIFIED]
 - 5. P1 · L18 · MISSING: outcome disclaimer for study advice · Rule: Edtech ads need "no guaranteed selection" disclaimer · Fix: Add "Results vary. Not a guarantee of exam selection." [UNVERIFIED] to each post
 - 6. P1 · L27 · MISSING: separate marketing and WhatsApp opt-in for Telegram channel · Rule: DPDP + WhatsApp policy require distinct consent · Fix: Ensure Telegram join is marketing-only opt-in; no WhatsApp pre-tick [UNVERIFIED]
-
-### L-M-tips-b3-2026w51b-backcheck · Legal check of M-tips-b3-2026w51b-backcheck (marketing): Meaning check of the Telugu and H
-_2026-12-18T20:33:48Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-backcheck.md`_
-- 1. P0 · L18 · "Build a study routine around a full‑time job" · Rule: Edtech disclaimer required for study advice or outcomes · Fix: Add an outcome disclaimer stating results may vary.
-
-### L-M-tips-b3-2026w51-pack-r1 · Legal check of M-tips-b3-2026w51-pack-r1 (marketing): Marketing pack for legal review: pos
-_2026-12-18T18:54:32Z · `00-hq/knowledge/L-M-tips-b3-2026w51-pack-r1.md`_
-- 1. P1 · L18 · "so your study time brings better returns." · Rule: Educational claims must not promise guaranteed outcomes or exaggerated efficiency without qualification. · Fix: "so you can spend more time on high-weightage topics."
-- 2. P1 · L18 · "అలా చేస్తే మీ అధ్యయన సమయం ఎక్కువ ఫలితాలు ఇస్తుంది." · Rule: Educational claims must not promise guaranteed outcomes or exaggerated efficiency without qualification. · Fix: "అలా చేస్తే ఎక్కువ వెయిటేజ్ ఉన్న అంశాలపై ఎక్కువ సమయం కేటాయించవచ్చు."

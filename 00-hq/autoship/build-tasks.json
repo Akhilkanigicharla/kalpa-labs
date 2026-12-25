@@ -378,6 +378,410 @@
    "check": [
     "node --test 04-extensions/src/tests/unit/theme.test.mjs"
    ]
+  },
+  {
+   "priority": "P0",
+   "world": "b1",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "BotBhai home: one set of text sizes",
+   "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
+   "change": "In 01-botbhai/botbhai/web/index.src.html change only font sizes inside the style block, in font-size and in the font shorthand: 11px to 12px, 12.5px and 13.5px to 13px, 14.5px to 14px, 15px to 16px, 17px to 18px, 21px and 22px to 20px, 28px to 30px, 34px to 36px, 52px to 48px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of the style block and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+   "files": [
+    "01-botbhai/botbhai/web/index.src.html"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/web/test_type_home.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 01-botbhai/botbhai/web/test_type_home.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "design-system-font-size",
+    "flat-type-hierarchy"
+   ],
+   "id": "T-bb-home-type"
+  },
+  {
+   "priority": "P0",
+   "world": "b1",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "BotBhai home: buttons in our own font, not Arial",
+   "why": "The demo's Chat button shows in Arial, a font we never chose.",
+   "change": "In the style block of 01-botbhai/botbhai/web/index.src.html add one line near the first rules: button,input,select,textarea{font-family:inherit}. The Chat button of the demo falls back to Arial today. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test checks that the style block has a rule for button, input, select and textarea with font-family:inherit, and that it stands before the first rule that sets a button's own font.",
+   "files": [
+    "01-botbhai/botbhai/web/index.src.html"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/web/test_button_font.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 01-botbhai/botbhai/web/test_button_font.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "overused-font",
+    "design-system-font"
+   ],
+   "id": "T-bb-buttons-font"
+  },
+  {
+   "priority": "P1",
+   "world": "b1",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "BotBhai owner dashboard: one set of text sizes",
+   "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
+   "change": "In 01-botbhai/botbhai/web/dashboard.html change only font sizes inside the style block: 10px, 10.5px, 11px and 11.5px to 12px, 13.5px to 13px, 15px to 16px, 21px to 20px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of the style block and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+   "files": [
+    "01-botbhai/botbhai/web/dashboard.html"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/web/test_type_dashboard.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 01-botbhai/botbhai/web/test_type_dashboard.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "design-system-font-size",
+    "undersized-ui-text"
+   ],
+   "id": "T-bb-dashboard-type"
+  },
+  {
+   "priority": "P1",
+   "world": "b1",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "BotBhai inbox: one set of text sizes",
+   "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
+   "change": "In 01-botbhai/botbhai/web/inbox.html change only font sizes inside the style block: 10.5px, 11px and 11.5px to 12px, 12.5px and 13.5px to 13px, 14.5px to 14px, 15px to 16px, 19px to 18px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of the style block and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+   "files": [
+    "01-botbhai/botbhai/web/inbox.html"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/web/test_type_inbox.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 01-botbhai/botbhai/web/test_type_inbox.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "design-system-font-size",
+    "undersized-ui-text"
+   ],
+   "id": "T-bb-inbox-type"
+  },
+  {
+   "priority": "P1",
+   "world": "b1",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "BotBhai set-up form: one set of text sizes",
+   "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
+   "change": "In 01-botbhai/botbhai/web/onboard.html change only font sizes inside the style block: 10.5px, 11px and 11.5px to 12px, 12.5px and 13.5px to 13px, 15px to 16px, 21px and 22px to 20px, 26px to 24px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of the style block and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+   "files": [
+    "01-botbhai/botbhai/web/onboard.html"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/web/test_type_onboard.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 01-botbhai/botbhai/web/test_type_onboard.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "design-system-font-size",
+    "form-7"
+   ],
+   "id": "T-bb-onboard-type"
+  },
+  {
+   "priority": "P2",
+   "world": "b1",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "BotBhai wrong-address page: text sizes and corners from our set",
+   "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
+   "change": "In 01-botbhai/botbhai/web/404.html, inside the style block: font sizes 15px to 16px, 17px to 18px, 32px to 30px; border-radius 20px to 18px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of the style block and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline). It also fails when a border-radius is not one of 8px, 12px, 18px or 999px.",
+   "files": [
+    "01-botbhai/botbhai/web/404.html"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/web/test_type_404.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 01-botbhai/botbhai/web/test_type_404.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "design-system-font-size",
+    "design-system-radius"
+   ],
+   "id": "T-bb-404-type"
+  },
+  {
+   "priority": "P0",
+   "world": "b4",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "Tab Lifeboat site: no text under 12 px",
+   "why": "Two labels in the product pictures are 10 and 11 px, too small to read on a phone.",
+   "change": "In 04-extensions/site/site.css change only two font sizes: 11px (.m-app) to 12px and 10px (.m-time) to 12px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of site.css and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+   "files": [
+    "04-extensions/site/site.css"
+   ],
+   "new_files": [
+    "04-extensions/site/test_type_site.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 04-extensions/site/test_type_site.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "undersized-ui-text",
+    "design-system-font-size"
+   ],
+   "id": "T-tlb-site-type"
+  },
+  {
+   "priority": "P2",
+   "world": "b4",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "Tab Lifeboat site: fewer corner styles",
+   "why": "The page mixes many corner styles. One small set makes it look finished.",
+   "change": "In 04-extensions/site/site.css change only border-radius values: 6px and 7px and plain 8px to var(--r-s), 8px 8px 0 0 to var(--r-s) var(--r-s) 0 0, 10px 10px 2px 10px to var(--r-m) var(--r-m) 4px var(--r-m), 3px to 4px. Values that use var(), 50%, 999px and 4px stay. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every border-radius in site.css and fails when one holds 3px, 6px, 7px, 8px or 10px.",
+   "files": [
+    "04-extensions/site/site.css"
+   ],
+   "new_files": [
+    "04-extensions/site/test_corners_site.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 04-extensions/site/test_corners_site.py"
+   ],
+   "role": "design-ui",
+   "ui_rules": [
+    "design-system-radius"
+   ],
+   "id": "T-tlb-site-corners"
+  },
+  {
+   "priority": "P1",
+   "world": "b4",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "SearchMyAIChats: one set of text sizes, nothing under 12 px",
+   "why": "The menu labels are 10.5 px, too small to read, and there are 13 sizes in all.",
+   "change": "In 04-extensions/chat-vault/assets/ui.css change only font sizes: 10.5px and 11px to 12px, 15px to 16px, 17px to 18px, 22px to 20px, 28px to 30px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of ui.css and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+   "files": [
+    "04-extensions/chat-vault/assets/ui.css"
+   ],
+   "new_files": [
+    "04-extensions/chat-vault/tests/test_type.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 04-extensions/chat-vault/tests/test_type.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "undersized-ui-text",
+    "design-system-font-size"
+   ],
+   "id": "T-chats-type"
+  },
+  {
+   "priority": "P2",
+   "world": "b4",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "SearchMyAIChats: the page fits a phone whose address bar moves",
+   "why": "On a phone the bottom of the page hides behind the browser's own bar.",
+   "change": "In 04-extensions/chat-vault/assets/ui.css, wherever a height or min-height uses 100vh, keep that declaration and add the same one after it with 100svh, so older browsers keep the old value. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test finds every declaration with 100vh and fails when the next declaration of the same rule is not the same property with 100svh.",
+   "files": [
+    "04-extensions/chat-vault/assets/ui.css"
+   ],
+   "new_files": [
+    "04-extensions/chat-vault/tests/test_height.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 04-extensions/chat-vault/tests/test_height.py"
+   ],
+   "role": "eng-mobile",
+   "ui_rules": [
+    "polish-15"
+   ],
+   "id": "T-chats-phone-height"
+  },
+  {
+   "priority": "P2",
+   "world": "b4",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "SearchMyAIChats: fewer corner styles",
+   "why": "The page mixes many corner styles. One small set makes it look finished.",
+   "change": "In the three css files change only border-radius values: 6px and 8px to var(--r-s), 3px to 4px, 18px 18px 0 0 to var(--r-l) var(--r-l) 0 0. Values with var(), 50% and 999px stay. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every border-radius in the three files and fails when one holds 3px, 6px, 8px or 18px.",
+   "files": [
+    "04-extensions/chat-vault/assets/ui.css",
+    "04-extensions/chat-vault/assets/f-organise.css",
+    "04-extensions/chat-vault/assets/f-reading.css"
+   ],
+   "new_files": [
+    "04-extensions/chat-vault/tests/test_corners.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 04-extensions/chat-vault/tests/test_corners.py"
+   ],
+   "role": "design-ui",
+   "ui_rules": [
+    "design-system-radius"
+   ],
+   "id": "T-chats-corners"
+  },
+  {
+   "priority": "P1",
+   "world": "b8",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "PinVeil: no text under 12 px and one set of sizes",
+   "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
+   "change": "In 08-microapps/pinveil/styles.css change only font sizes: 9px and 11px to 12px, 21px to 20px, 32px to 30px, 60px to 48px. In line 50 change clamp(28px,4.4vw,40px) to clamp(24px,4.4vw,36px), in .view-head h2 change clamp(30px,4vw,40px) to clamp(30px,4vw,36px), and in .fig .big change 40px to 36px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of styles.css and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+   "files": [
+    "08-microapps/pinveil/styles.css"
+   ],
+   "new_files": [
+    "08-microapps/pinveil/test/test_type.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 08-microapps/pinveil/test/test_type.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "undersized-ui-text",
+    "design-system-font-size"
+   ],
+   "id": "T-pinveil-type"
+  },
+  {
+   "priority": "P1",
+   "world": "b8",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "PinVeil: small print in short, even lines",
+   "why": "The small print under the start button runs to 87 characters a line; 45 to 75 is easy to read.",
+   "change": "In 08-microapps/pinveil/styles.css change the max-width of .fine from 80ch to 62ch and add text-wrap:pretty to the same rule. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test finds the .fine rule and fails when its max-width in ch is over 66 or text-wrap is missing.",
+   "files": [
+    "08-microapps/pinveil/styles.css"
+   ],
+   "new_files": [
+    "08-microapps/pinveil/test/test_lines.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 08-microapps/pinveil/test/test_lines.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "line-length",
+    "polish-5"
+   ],
+   "id": "T-pinveil-lines"
+  },
+  {
+   "priority": "P2",
+   "world": "b8",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "PinVeil: fewer corner styles",
+   "why": "The page mixes many corner styles. One small set makes it look finished.",
+   "change": "In 08-microapps/pinveil/styles.css change only border-radius values: 6px to var(--r-s), 16px to var(--r-m), 32px to var(--r-l), 0 0 28px 28px to 0 0 var(--r-l) var(--r-l). Values with var(), 50%, 999px, 2px and 0 stay. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every border-radius in styles.css and fails when one holds 6px, 16px, 28px or 32px.",
+   "files": [
+    "08-microapps/pinveil/styles.css"
+   ],
+   "new_files": [
+    "08-microapps/pinveil/test/test_corners.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 08-microapps/pinveil/test/test_corners.py"
+   ],
+   "role": "design-ui",
+   "ui_rules": [
+    "design-system-radius"
+   ],
+   "id": "T-pinveil-corners"
+  },
+  {
+   "priority": "P1",
+   "world": "b3",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "Study tracker: fewer corner styles",
+   "why": "The page mixes many corner styles. One small set makes it look finished.",
+   "change": "In 03-kits/tracker-app/web/app.css change only border-radius values: 9px (.logo) and 8px (.sk-line) to var(--r-s), calc(var(--r-m) + 4px) (.seg) to var(--r-m), 3px (.dots i and .steps i) and 2px (.key i) to 999px. Everything else stays. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every border-radius in app.css and fails when one holds 9px, 8px, calc, or is exactly 3px or 2px.",
+   "files": [
+    "03-kits/tracker-app/web/app.css"
+   ],
+   "new_files": [
+    "03-kits/tracker-app/tests/test_corners.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 03-kits/tracker-app/tests/test_corners.py"
+   ],
+   "role": "design-ui",
+   "ui_rules": [
+    "design-system-radius"
+   ],
+   "id": "T-tracker-corners"
+  },
+  {
+   "priority": "P1",
+   "world": "b6",
+   "source": "155 UI rules score, 25 Dec 2026",
+   "title": "Ledger Peaks sales page: one set of text sizes",
+   "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
+   "change": "In 06-finops/design/lp.css change only font sizes: 15px to 16px, 19px to 18px, 22px to 20px or 24px (inside clamp to 24px), 32px to 30px, 44px to 48px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of lp.css and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+   "files": [
+    "06-finops/design/lp.css"
+   ],
+   "new_files": [
+    "06-finops/tests/test_lp_type.py"
+   ],
+   "read": [],
+   "check": [
+    "python3 06-finops/tests/test_lp_type.py"
+   ],
+   "role": "design-typography",
+   "ui_rules": [
+    "design-system-font-size",
+    "flat-type-hierarchy"
+   ],
+   "id": "T-ledger-lp-type"
+  },
+  {
+   "id": "T-A628-voice-health-1225",
+   "item": "A628-voice-health",
+   "world": "b1",
+   "priority": "P2",
+   "source": "ROADMAP A628-voice-health, planned by gemini-3.8-flash",
+   "title": "Voice agent health check endpoint with database probe",
+   "why": "Ensures uptime monitors and telephony gateways do not route callers to an agent instance with an unreachable or slow database, avoiding broken customer voice interactions.",
+   "change": "In 01-botbhai/botbhai/voice/agent.py, implement or update the /health check logic (e.g., check_health(db_ping_fn=..., timeout_sec=3.0) or HTTP handler) that executes a db ping function with a 3.0 second timeout. Return status 200 with {'status': 'ok'} if the db ping succeeds within 3 seconds; return status 503 with {'status': 'unhealthy', 'error': ...} if the probe raises an exception, fails, or exceeds 3.0 seconds. Write test_agent.py with mock database probes covering healthy (200), probe failure/exception (503), and probe timing out over 3 seconds (503).",
+   "files": [
+    "01-botbhai/botbhai/voice/agent.py"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/voice/test_agent.py"
+   ],
+   "read": [
+    "01-botbhai/botbhai/voice/agent.py",
+    "01-botbhai/botbhai/voice/test_turns.py"
+   ],
+   "check": [
+    "python3 01-botbhai/botbhai/voice/test_agent.py"
+   ]
   }
  ],
  "skipped": [
@@ -387,6 +791,8 @@
   "A149",
   "A241",
   "A505",
+  "A628-tracker-tests",
+  "A628-tracker-wait",
   "A88",
   "A89",
   "A90",

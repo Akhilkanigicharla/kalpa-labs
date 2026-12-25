@@ -16,7 +16,7 @@ const PACK_VERSION = "Draft v0.1 · 9 Dec 2026";
 const DRAFT = "Draft. A lawyer or CA reads it before the first salon signs (C23). The signed agreement wins if the two ever differ.";
 
 // Shared web shell: Kalpa tokens (copied from 00-hq/design/tokens.css, like the other owner-app pages), light + dark.
-const CSS = `:root{--bg:#F2EEE3;--panel:#FCFAF4;--fg:#1E2A1F;--muted:#5A6152;--rule:#DCD5C3;--soft:#E9E3D3;--accent:#2F6A3A;--accent-fg:#fff;--gold:#8A6410;--l1:#8A4A28}
+const CSS = `:root{--bg:#FAFAF8;--panel:#FFFFFF;--fg:#1E2A1F;--muted:#5A6152;--rule:#E5E5E1;--soft:#F1F1EE;--accent:#2F6A3A;--accent-fg:#fff;--gold:#8A6410;--l1:#8A4A28}
 @media (prefers-color-scheme:dark) and (max-width:0px){:root:not([data-theme="light"]){--bg:#141A15;--panel:#1C241D;--fg:#EEE8D8;--muted:#A9AE9E;--rule:#2E3A2F;--soft:#243025;--accent:#7DB462;--accent-fg:#10170F;--gold:#D9A93A;--l1:#D08A62}}
 :root[data-theme="dark"]{--bg:#141A15;--panel:#1C241D;--fg:#EEE8D8;--muted:#A9AE9E;--rule:#2E3A2F;--soft:#243025;--accent:#7DB462;--accent-fg:#10170F;--gold:#D9A93A;--l1:#D08A62}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}

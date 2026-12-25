@@ -137,8 +137,10 @@ class CompanyFacts(unittest.TestCase):
         for must in ("NOTHING", "₹999 per campaign", "₹4,999 per website", "$4 a month", "$36 lifetime", "₹299 / $9",
                      "₹499 / $15", "20-minute call", "7 days", "₹99", "₹399", "$9.99", "all 6 kits"):
             self.assertIn(must, f)
-        self.assertLessEqual(len(f), 3300)  # fits the free models' small context next to the task files (25 Dec: 3300 after QR Pro + SearchMyAIChats)
-        self.assertIn("SEBI", f)  # the "Always" guardrails must survive the cap, not be truncated off the end
+        raw = open(os.path.join(R.ROOT, R.FACTS_FILE), encoding="utf-8").read()
+        self.assertLessEqual(len(raw), 3300, "company-facts.md is over the 3300 cap; company_facts() would cut it silently. Trim the file.")  # read the RAW file, not the already-capped company_facts() output, so growth past the cap actually fails this test
+        self.assertIn("SEBI", f)  # the "Always" guardrails must survive the cap
+        self.assertLess(raw.find("## Always"), 400, "the Always guardrails must sit at the top of company-facts.md so the cap can never cut them off")
 
     def test_writer_and_judge_both_see_the_facts(self):
         root = tempfile.mkdtemp()

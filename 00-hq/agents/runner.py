@@ -18,7 +18,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "org
 import org  # noqa: E402  A530 the 101 specialist roles: skill, checklist, department gate (org/roles.json)
 
 import reach  # YouTube/Reddit/GitHub links in a task are read through Agent-Reach (no login), see reach.py
-import context_read, judge_council, quota_clock, quota_share  # noqa: E402,E401  24 Dec: high-stakes drafts get a 3-judge council
+import context_read, judge_council, quota_clock, quota_share; from craft import craft_rules  # noqa: E401,E402  council + quota + A622 craft skills
 from verdict import SCORE_KEYS, MIN_SCORE, JUDGE_MISSES, parse_verdict, vigil_ok, draft_rank, same_fix  # noqa: E402,F401
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -164,7 +164,7 @@ JUDGE_NOTES = {
 # Judges: Vigil must come from another model family than the writer (Zheng et al. 2023; Panickssery et al. 2024: judges favour
 # their own family's text). First judge whose family differs wins.
 JUDGES = [(GQ, GQ_URL, "openai/gpt-oss-120b"), (GQ, GQ_URL, "qwen/qwen3.8-27b"), (GM, GM_URL, "gemini-3.5-flash-lite"),  # 25 Dec: Nemotron 3 Ultra
-          (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 40), judge_council.ZAI, (CF, CF_URL, "@cf/openai/gpt-oss-20b")]  # out (404 for 2 days), Z.ai in
+          (OR, OR_URL, "nvidia/nemotron-3.5-super-vl:free", 40), judge_council.ZAI, (GQ, GQ_URL, "openai/gpt-oss-20b"), (CF, CF_URL, "@cf/openai/gpt-oss-20b")]  # out (404 for 2 days), Z.ai in
 FAMILIES = [("gpt-oss", "openai"), ("qwen", "qwen"), ("gemma", "google"), ("gemini", "google"), ("nemotron", "nvidia"),
             ("llama", "meta"), ("muse", "meta"), ("deepseek", "deepseek"), ("kimi", "moonshot"), ("glm", "zhipu")]
 CODE_OWNERS, REVIEW_OWNERS = {"Forge", "Probe"}, {"Goldfish", "Guard", "Vigil", "Nyaya"}
@@ -252,7 +252,10 @@ FACTS_FILE = "00-hq/agents/company-facts.md"
 def company_facts(root=ROOT):
     """12 Dec 2026: the locked company facts (prices, what is on sale, refunds) every agent and every judge reads first."""
     try:
-        return open(os.path.join(root, FACTS_FILE), encoding="utf-8").read()[:3300].strip()  # 25 Dec: +QR Pro + SearchMyAIChats lines; 3300 keeps the "Always" guardrails (no fake counts, SEBI) from being cut, still small for free models
+        raw = open(os.path.join(root, FACTS_FILE), encoding="utf-8").read()
+        if len(raw) > 3300:  # don't truncate silently: the file grew past the cap; the "Always" guardrails sit at the TOP so they still survive, but warn so it gets trimmed (test_quality gates the raw length too)
+            print(f"WARNING: {FACTS_FILE} is {len(raw)} chars, over the 3300 cap; agents saw it cut. Trim it.", file=sys.stderr)
+        return raw[:3300].strip()  # cap keeps the prompt small for free models; guardrails are first in the file, so this cap never cuts them
     except OSError:
         return ""
 
@@ -574,9 +577,9 @@ def work(task, env, post=http_post, root=ROOT, models=None, revise=True, repair=
            + " (Hyderabad, one founder, Akhil). Write the finished deliverable, ready to use, not a plan to make it.")
     if CACHE_ORDER:  # the same words first in every agent's prompt, so the free hosts can cache them (see CACHE_ORDER)
         sys_msg = (f"{RULES}\n{style_rules(root)}\n" + (f"\nCOMPANY FACTS (locked by Akhil; they win over any other file):\n{facts}\n" if facts else "")
-                   + f"\n{who}\n" + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "") + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
+                   + f"\n{who}\n" + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "") + (lambda c: f"\n{c}\n" if c else "")(craft_rules(kind, role, root)) + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
     else:
-        sys_msg = (f"{who}\n{RULES}\n{style_rules(root)}\n"
+        sys_msg = (f"{who}\n{RULES}\n{style_rules(root)}\n" + (lambda c: f"\n{c}\n" if c else "")(craft_rules(kind, role, root)) + (f"\nYOUR ROLE SKILL ({kind}):\n{skill}\n" if skill else "")
                    + (f"\nYOUR PLAYBOOK:\n{playbook(task.get('playbook'), root)}" if task.get("playbook") else ""))
     try:  # Autoresearch ON (Akhil, 11 Nov 2026): kept + pending playbook lines from autoresearch-ledger.json. Add-only;
         import autoresearch  # compose() refuses output that lost a KALPA RULES line. Lazy import (autoresearch imports runner).

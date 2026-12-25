@@ -42,7 +42,7 @@ ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "agents"))
 sys.path.insert(0, os.path.join(ROOT, "00-hq", "tools"))
 import runner  # noqa: E402  (free-model routes, daily quotas, call())
-import build_tasks as B, second_try  # noqa: E402  (the free builder: queued company work, not only site findings)
+import build_tasks as B, second_try, ui_rules  # noqa: E402  (the free builder: queued company work, not only site findings)
 from findings import github_ideas, lighthouse_lines, run_lines  # noqa: E402,F401
 
 POLICY = os.path.join(HERE, "policy.json")
@@ -395,7 +395,7 @@ live); put behaviour in the page's own .js file instead. Answer ONLY JSON:
 def pick_next(queue, day=None, pol=None):
     """Highest priority first (P0 before P2), then oldest; each kind of work has its own daily merge cap. While a person's
     site deploy is under way (policy site_hold_until, an IST date), anything the site is built from waits."""
-    ready = [it for it in queue["items"] if it["status"] == "ready" and it.get("tries", 0) < 2 and it.get("quota_day") != iso(now())[:10]
+    ready = [it for it in queue["items"] if it["status"] == "ready" and not it.get("parked") and it.get("tries", 0) < 2 and it.get("quota_day") != iso(now())[:10]
              and not (pol and merges_on(queue, day, it.get("kind")) >= B.profile(pol, it)["limits"]["merges_per_day"])
              and not (pol and str(day) < pol.get("site_hold_until", "") and any(f.startswith(tuple(pol["site_parts"])) for f in it["files"]))]
     return min(ready, key=lambda it: (it.get("priority", "P2"), it.get("created", "")), default=None)
@@ -521,12 +521,12 @@ def cmd_mark(a, env):
     return 0
 
 
-def note(a, why, give_back=False):
-    """What a gate saw, kept for the next try and the morning report. give_back: not the code's fault, so the try isn't used up."""
+def note(a, why, give_back=False, parked=""):
+    """What a gate saw, for the next try and the morning report. give_back: not the code's fault. parked: keep the branch (parked.py)."""
     q = load(QUEUE, {"items": []})
     it = next((i for i in q["items"] if i["id"] == getattr(a, "id", None)), None)
     if it and it.get("kind") == B.KIND:
-        it.update(why_status=why, tries=max(0, it.get("tries", 0) - bool(give_back)))
+        it.update(why_status=why, parked=parked, tries=max(0, it.get("tries", 0) - bool(give_back)))
         save(QUEUE, q)
 
 
@@ -562,11 +562,11 @@ def cmd_review(a, env):
     judges = runner.judges_for(a.coder_model or "")
     runner.load_usage("autoship")
     msg = [{"role": "system", "content": B.REVIEW_SYS if it.get("kind") == B.KIND else REVIEW_SYS},
-           {"role": "user", "content": f"PROPOSAL: {it['title']}\nWHY: {it['why']}\nWHAT: {it['change']}\n\nDIFF:\n{diff}"}]
+           {"role": "user", "content": f"PROPOSAL: {it['title']}\nWHY: {it['why']}\nWHAT: {it['change']}\n\n{ui_rules.text(it)}\n\nDIFF:\n{diff}"}]
     text, model = runner.call(judges, msg, env, runner.http_post)
     runner.save_usage("autoship")
     if not text:  # no reviewer today is not a "no": the task keeps its try
-        it.update(status="ready", tries=max(0, it.get("tries", 1) - 1), why_status="no free reviewer answered; built again next run")
+        it.update(status="ready", parked=a.head if it.get("kind") == B.KIND else "", tries=max(0, it.get("tries", 1) - 1), why_status="no free reviewer answered; the next run asks again")
         save(QUEUE, q)
         print("review: no free model answered")
         return 1
@@ -623,7 +623,7 @@ def cmd_wait(a, env, sleep=time.sleep):
     --reuse: a gate that already passed on this commit (e.g. a push run) is not run again. A moving branch (main: the agents
     push every half hour) gets a short-lived pin branch autoship-check/<sha> so the runs test exactly this commit."""
     pol, token = policy_for(getattr(a, "id", None)), env["GITHUB_TOKEN"]
-    gates, ref, pin = list(pol["gates"]["workflows"]), a.ref, None
+    gates, ref, pin = ui_rules.gates(pol["gates"]["workflows"], next((i for i in load(QUEUE, {"items": []})["items"] if i["id"] == getattr(a, "id", None)), None)), a.ref, None
     if a.reuse:
         for wf in list(gates):
             runs = gh_get(f"/repos/{REPO}/actions/workflows/{wf}/runs?head_sha={a.sha}&per_page=20", token).get("workflow_runs", [])
@@ -664,7 +664,7 @@ def cmd_wait(a, env, sleep=time.sleep):
                 print("gates passed: " + ", ".join(f"{wf} {done[wf]['html_url']}" for wf in gates))
                 return 0
         print("gates timed out")
-        note(a, "no free machine ran the checks in time", give_back=True)
+        note(a, "its checks were still running; the next run picks it up", give_back=True, parked=a.sha)
         return 1
     finally:
         if pin:

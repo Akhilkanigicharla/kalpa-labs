@@ -80,7 +80,7 @@ def jsonld(setup, cfg, page_url, service=None, area=None):
 
 # Kalpa "Kalpavruksha" design system (00-hq/design/tokens.css), trimmed to what a client site needs. Light + dark.
 # The WhatsApp button is hero canopy green with a fruit-gold ring: AA contrast in both themes (test_seo.py checks it).
-LIGHT = {"bg": "#f2eee3", "panel": "#fcfaf4", "fg": "#1e2a1f", "muted": "#5a6152", "rule": "#dcd5c3", "accent": "#2f6a3a",
+LIGHT = {"bg": "#fafaf8", "panel": "#ffffff", "fg": "#1e2a1f", "muted": "#5a6152", "rule": "#e5e5e1", "accent": "#2f6a3a",
          "hero": "#1d3a25", "hero-fg": "#f4eedc", "gold": "#c38e12", "madder": "#8a4a28"}
 DARK = {"bg": "#0f1912", "panel": "#16231a", "fg": "#ece7d8", "muted": "#a8b39b", "rule": "#2a3a2d", "accent": "#8fcb8c",
         "hero": "#17301f", "hero-fg": "#f4eedc", "gold": "#e8b64a", "madder": "#d98b5f"}

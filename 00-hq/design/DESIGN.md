@@ -10,12 +10,12 @@ Kalpavruksha, the wish-fulfilling tree: one tree, many branches (the 8 worlds). 
 ## 2. Color Palette & Roles
 | Token | Name | Light | Dark | Role |
 |---|---|---|---|---|
-| `--bg` | Parchment ground | #F2EEE3 | #0F1912 | Page background |
-| `--panel` | Panel | #FCFAF4 | #16231A | Cards, sheets, inputs |
+| `--bg` | Parchment ground | #FAFAF8 | #0F1912 | Page background |
+| `--panel` | Panel | #FFFFFF | #16231A | Cards, sheets, inputs |
 | `--fg` | Ink | #1E2A1F | #ECE7D8 | Body text and headings |
 | `--muted` | Muted ink | #5A6152 | #A8B39B | Secondary text, captions |
-| `--rule` | Rule | #DCD5C3 | #2A3A2D | Borders and dividers |
-| `--soft` | Soft | #E9E3D3 | #1D2C21 | Quiet fills, hovered rows |
+| `--rule` | Rule | #E5E5E1 | #2A3A2D | Borders and dividers |
+| `--soft` | Soft | #F1F1EE | #1D2C21 | Quiet fills, hovered rows |
 | `--hero` | Canopy | #1D3A25 | #17301F | Hero bands, the active tab, avatars |
 | `--hero-fg` | Canopy text | #F4EEDC | #F4EEDC | Text on hero bands |
 | `--accent` | Leaf | #2F6A3A | #8FCB8C | Primary buttons, links, focus |
@@ -77,7 +77,7 @@ Don't (checked by `vibecheck.mjs` on every push): purple-to-blue gradients, grad
 - Never disable pinch zoom. Test at 390 px in light + dark with `00-hq/site/tests/test_tap_sweep.py` before ticking.
 
 ## 9. Agent Prompt Guide
-Quick reference: ground #F2EEE3 / #0F1912, ink #1E2A1F / #ECE7D8, leaf #2F6A3A / #8FCB8C, canopy #1D3A25, fruit gold #C38E12 / #E8B64A; display Rozha One, body Anek Latin, data JetBrains Mono.
+Quick reference: ground #FAFAF8 / #0F1912, ink #1E2A1F / #ECE7D8, leaf #2F6A3A / #8FCB8C, canopy #1D3A25, fruit gold #C38E12 / #E8B64A; display Rozha One, body Anek Latin, data JetBrains Mono.
 
 Ready prompt: "Build this screen with Kalpa's DESIGN.md: link `00-hq/design/tokens.css`, `tap.css` and `tap.js`; use only the tokens above and this world's `--lN` colour; pills for buttons; 44 px targets; light and dark; 390 px first; then run vibecheck, polishcheck and the tap sweep."
 

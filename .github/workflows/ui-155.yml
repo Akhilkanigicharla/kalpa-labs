@@ -35,15 +35,17 @@ jobs:
         if: steps.pick.outputs.ids != ''
         env: { IDS: "${{ steps.pick.outputs.ids }}" }
         run: |
-          bash 00-hq/design/ui155/build.sh ../before $IDS
-          bash 00-hq/design/ui155/build.sh . $IDS
+          read -ra ids <<< "$IDS"
+          bash 00-hq/design/ui155/build.sh ../before "${ids[@]}"
+          bash 00-hq/design/ui155/build.sh . "${ids[@]}"
       - name: Score both on a phone screen
         if: steps.pick.outputs.ids != ''
         shell: bash
         env: { IDS: "${{ steps.pick.outputs.ids }}" }
         run: |
-          python3 00-hq/design/ui155/ui155.py --root ../before --only $IDS --out /tmp/ui155/before
-          python3 00-hq/design/ui155/ui155.py --only $IDS --out /tmp/ui155/after --compare /tmp/ui155/before/score.json | tee /tmp/ui155/result.txt
+          read -ra ids <<< "$IDS"
+          python3 00-hq/design/ui155/ui155.py --root ../before --only "${ids[@]}" --out /tmp/ui155/before
+          python3 00-hq/design/ui155/ui155.py --only "${ids[@]}" --out /tmp/ui155/after --compare /tmp/ui155/before/score.json | tee /tmp/ui155/result.txt
       - if: always() && steps.pick.outputs.ids != ''
         run: cat /tmp/ui155/result.txt /tmp/ui155/after/score.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Two free vision models judge what a test can't

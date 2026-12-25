@@ -21,4 +21,4 @@ jobs:
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           python3 00-hq/design/ui155/eye.py judge --pack eye-pack --save /tmp/eye.json --summary
-          echo EYE-BEGIN; tar czf - -C eye-pack $(cd eye-pack && ls */votes.json) | base64 -w 200; echo EYE-END
+          echo EYE-BEGIN; (cd eye-pack && tar czf - ./*/votes.json) | base64 -w 200; echo EYE-END

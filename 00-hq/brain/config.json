@@ -384,5 +384,28 @@
       "pinveil": "on hold (your word)",
       "tab-lifeboat": "no buy page yet; your prices are $4, $19 and $36; version 2.7.1 is on the store, 2.9 waits for your look"
     }
+  },
+  "record": {
+    "deploys": {
+      "brain.yml": "brain server install or status",
+      "n8n-oracle-deploy.yml": "n8n server and timer",
+      "gold-bot-deploy.yml": "gold bot demo",
+      "autoship-deploy.yml": "free builder",
+      "oracle-coder-deploy.yml": "coder server",
+      "cf-timer-deploy.yml": "Cloudflare timer",
+      "qr-deploy.yml": "QR site"
+    },
+    "tests": {
+      "gold-demo-daily.yml": "real (demo account, no real money)",
+      "paper-trade.yml": "simulated (paper)",
+      "gold-quant-daily.yml": "simulated",
+      "gold-advisor-shadow.yml": "simulated (shadow, no trades)",
+      "backtest.yml": "simulated (backtest)",
+      "quant-brain-replay.yml": "simulated (replay)",
+      "quant-brain-robust.yml": "simulated",
+      "quant-ml.yml": "simulated",
+      "agent-eval.yml": "test (agents)",
+      "smoke.yml": "test (live pages)"
+    }
   }
 }

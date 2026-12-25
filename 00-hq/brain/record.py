@@ -10,6 +10,7 @@ questions (answers.py live facts); it never writes it. Standard library only."""
 import json, os, re
 from datetime import timedelta, timezone
 
+import private
 from util import IST, iso, now_utc, parse_ts, redact
 
 KEEP_DAYS = 30
@@ -35,7 +36,7 @@ def when(s):
 
 def clean(text, n):
     """Outside text as one plain line: keys, e-mail addresses and phone numbers masked, line breaks gone."""
-    return MASK.sub("[hidden]", redact(" ".join(str(text or "").split())))[:n]
+    return private.mask(MASK.sub("[hidden]", redact(" ".join(str(text or "").split()))))[:n]
 
 
 def line(at, what, where, who, result, source, nxt=""):
@@ -117,8 +118,45 @@ def open_work(brain, since):
         if item.get("status", "open") == "open":
             out.append(line(item.get("touched", ""), f"open: {item.get('title', name[:-5])}", "open-work list",
                             f"waits for {item.get('waits', '?')}", "open", f"work {name[:-5]}", "; ".join(item.get("next") or [])))
+        if item.get("touched") and when(item["touched"]) > since:  # each save is a step someone finished
+            out.append({**line(item["touched"], f"step on {item.get('title', name[:-5])}: {(item.get('next') or ['?'])[0]}",
+                               "open-work list", item.get("by", "a Claude session"), item.get("status", "open"),
+                               f"work {name[:-5]} {item['touched']}"), "kind": "steps"})
     if unread:
         raise NotRead(f"{len(unread)} jobs could not be opened ({', '.join(unread[:3])})")
+    return out
+
+
+def runs(brain, since, which, kind):
+    """Finished runs of the named workflows: installs and deploys, or tests marked simulated or real (config "record")."""
+    out = []
+    for wf, label in which.items():
+        for r in brain.gh.get(f"/repos/{brain.gh.r}/actions/workflows/{wf}/runs?per_page=10").get("workflow_runs", []):
+            if r.get("status") == "completed" and r.get("conclusion") in ("success", "failure") and parse_ts(r["created_at"]) > since:
+                what = f"{label}: {r.get('name') or wf} {'passed' if r['conclusion'] == 'success' else 'failed'}" if kind == "test" \
+                    else f"{r.get('name') or wf} ({label}) {'done' if r['conclusion'] == 'success' else 'failed'}"
+                out.append(line(r.get("updated_at") or r["created_at"], what, "GitHub Actions", r.get("event", ""), r["conclusion"], f"run {r['id']}"))
+    return out
+
+
+def deploys(brain, since):
+    return runs(brain, since, (brain.cfg.get("record") or {}).get("deploys", {}), "deploy")
+
+
+def tests(brain, since):
+    return runs(brain, since, (brain.cfg.get("record") or {}).get("tests", {}), "test")
+
+
+def waiting(brain, since):
+    """Decisions waiting on Akhil: cards he has not answered, and open jobs that wait for him."""
+    out = [line(a.get("created") or "", f"waits for Akhil's tap: {a['kind']} {a['target']}", "Telegram card", "Akhil", "waiting", f"card {aid}")
+           for aid, a in brain.st.d.get("approvals", {}).items()
+           if a.get("status") == "waiting" and a.get("expires") and parse_ts(a["expires"]) > now_utc()]
+    for name, v in (brain.st.d.get("record_work") or {}).items():
+        item = v.get("item") or {}
+        if item.get("status", "open") == "open" and item.get("waits") == "akhil":
+            out.append(line(item.get("touched", ""), f"waits for Akhil: {item.get('title', name[:-5])}", "open-work list", "Akhil",
+                            "waiting", f"work {name[:-5]}", "; ".join(item.get("next") or [])))
     return out
 
 
@@ -134,7 +172,8 @@ def sales(brain, since):
 
 
 SOURCES = (("merges", merges), ("failed runs", failed_runs), ("missed jobs", missed_jobs), ("decisions", decisions),
-           ("open work", open_work), ("sales", sales))
+           ("open work", open_work), ("installs and deploys", deploys), ("tests", tests), ("waiting on Akhil", waiting),
+           ("sales", sales))
 
 
 def collect(brain, now=None):
@@ -156,7 +195,7 @@ def collect(brain, now=None):
             new = [r for r in rows if f"{name}|{r['source']}|{r['result']}|{r['what']}" not in seen]
             for r in new:
                 seen[f"{name}|{r['source']}|{r['result']}|{r['what']}"] = iso(now)
-                fh.write(json.dumps({**r, "kind": name, "written": iso(now)}, ensure_ascii=False) + "\n")
+                fh.write(json.dumps({"kind": name, **r, "written": iso(now)}, ensure_ascii=False) + "\n")
             last = status.get(name, {}).get("news")
             status[name] = {"state": "read", "at": iso(now), "news": iso(now) if new else last}
             done[name] = len(new)

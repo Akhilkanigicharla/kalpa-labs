@@ -34,6 +34,13 @@ def table(money_fail=False, sales_ok=True):
             ("GET", rf"/repos/{R}/actions/runs\?branch=main&status=failure", (200, runs)),
             ("GET", rf"/repos/{R}/contents\?ref=open-work", (200, listing)),
             ("GET", rf"/repos/{R}/contents/([\w.-]+)\?ref=open-work", None),
+            ("GET", rf"/repos/{R}/actions/workflows/brain\.yml/runs", (200, {"workflow_runs": [
+                {"id": 51785297833, "name": "brain", "event": "workflow_dispatch", "status": "completed", "conclusion": "success",
+                 "created_at": at(7, 30), "updated_at": at(7, 34)}]})),
+            ("GET", rf"/repos/{R}/actions/workflows/gold-demo-daily\.yml/runs", (200, {"workflow_runs": [
+                {"id": 51700000001, "name": "gold demo daily", "event": "schedule", "status": "completed", "conclusion": "success",
+                 "created_at": at(3, 0)}]})),
+            ("GET", rf"/repos/{R}/actions/workflows/[\w.-]+/runs", (200, {"workflow_runs": []})),
             ("GET", rf"/repos/{R}/contents/00-hq/status/money\.json",
              (502, {}) if money_fail else (200, json.dumps(dict(money, sales_ok=sales_ok)))),
             ], files
@@ -64,7 +71,7 @@ class Record(unittest.TestCase):
             got = record.collect(b, NOW)
             self.assertEqual(record.collect(b, NOW), {k: 0 for k in got})  # nothing is written twice
         self.assertEqual(got, {"merges": 1, "failed runs": 1, "missed jobs": 1, "decisions": 2 + len(b.cfg["company"]["decisions"]),
-                               "open work": 1, "sales": 1})
+                               "open work": 1, "installs and deploys": 1, "tests": 1, "waiting on Akhil": 0, "sales": 1})
         rows = [json.loads(x) for x in open(record.path(b, "2026-12-25"), encoding="utf-8")]
         self.assertTrue(all({"at", "what", "where", "who", "result", "next", "source"} <= set(r) for r in rows))
         whats = [r["what"] for r in rows]

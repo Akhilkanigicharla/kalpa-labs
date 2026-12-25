@@ -30,7 +30,7 @@ jobs:
       - name: Offline tests
         run: |
           python3 00-hq/brain/test_brain.py && python3 00-hq/brain/test_llm_errors.py
-          python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py && python3 00-hq/brain/test_company.py && python3 00-hq/brain/test_install_lists.py && python3 00-hq/brain/test_time.py && python3 00-hq/brain/test_record.py && python3 00-hq/brain/test_job_check.py && python3 00-hq/brain/test_shared_quota.py && python3 00-hq/brain/test_merge_card.py && python3 00-hq/brain/test_merge_undo.py
+          python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py && python3 00-hq/brain/test_company.py && python3 00-hq/brain/test_install_lists.py && python3 00-hq/brain/test_time.py && python3 00-hq/brain/test_record.py && python3 00-hq/brain/test_job_check.py && python3 00-hq/brain/test_shared_quota.py && python3 00-hq/brain/test_merge_card.py && python3 00-hq/brain/test_merge_undo.py && python3 00-hq/brain/test_private.py
           (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
           bash -n 00-hq/brain/install.sh && bash -n 00-hq/brain/local_model.sh
           python3 00-hq/tools/test_no_claude_runtime.py
@@ -215,7 +215,7 @@ jobs:
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-brain'
-          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,llm_errors.py,knowledge.py,talk.py,notion.py,answers.py,emb.py,council.py,serve.py,company.py,agent_cards.py,money_note.py,job_check.py,jobs_watch.py,shared_quota.py,record.py,merge_card.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
+          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,llm_errors.py,knowledge.py,talk.py,notion.py,answers.py,emb.py,council.py,serve.py,company.py,agent_cards.py,money_note.py,job_check.py,jobs_watch.py,shared_quota.py,record.py,merge_card.py,private.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
           ssh "${O[@]}" "$U@$HOST" 'rm -rf ~/kalpa-brain/serverless && mkdir -p ~/kalpa-brain/serverless'
           scp -r "${O[@]}" 00-hq/brain/serverless/tgcloud "$U@$HOST:~/kalpa-brain/serverless/"
           if [ -n "$TOK" ]; then  # same token file the on-time timer uses; over SSH stdin, never echoed
@@ -261,6 +261,16 @@ jobs:
         run: |
           ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" \
             'free -m | head -2; systemctl is-active kalpa-brain.service; systemctl show kalpa-brain.service -p MemoryCurrent; sudo journalctl -u kalpa-brain -n 25 --no-pager -o cat | cut -c1-220'
+          # Company record: lines per kind today, counts only (the text stays on the server)
+          ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'sudo python3 -I -c "
+          import collections, datetime, glob, json, os
+          fs = sorted(glob.glob(\"/var/lib/kalpa-brain/record/*.jsonl\"))
+          if not fs: print(\"company record: no file yet\"); raise SystemExit
+          c = collections.Counter(json.loads(x).get(\"kind\", \"?\") for x in open(fs[-1]) if x.strip())
+          st = json.load(open(\"/var/lib/kalpa-brain/state.json\")).get(\"record_sources\", {})
+          print(\"company record\", os.path.basename(fs[-1]), dict(c))
+          print(\"sources:\", {k: v.get(\"state\", \"?\")[:40] for k, v in st.items()})
+          "' || true
           # Notion index: counts only (page titles stay off this public log), plus whether the 23 Dec pages are in it
           ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'sudo python3 -I -c "
           import sqlite3, os

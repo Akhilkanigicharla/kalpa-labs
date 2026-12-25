@@ -8,6 +8,7 @@ on:
     inputs:
       case: { description: "case folder under 00-hq/agents/distill/cases", default: desk }
       max_iter: { description: "skill versions to try after the baseline", default: "3" }
+      trials: { description: "tries per job and skill version", default: "3" }
 permissions:
   contents: write
 concurrency: { group: agent-distill, cancel-in-progress: false }
@@ -30,10 +31,11 @@ jobs:
           KL_EVAL_WAIT: "15"
           CASE: ${{ inputs.case || 'desk' }}
           MAX_ITER: ${{ inputs.max_iter || '3' }}
+          TRIALS: ${{ inputs.trials || '3' }}
         run: |
           case "$CASE" in ''|*[!a-z0-9_-]*) echo "case must be a folder name"; exit 1;; esac
-          case "$MAX_ITER" in ''|*[!0-9]*) echo "max_iter must be a number"; exit 1;; esac
-          python3 00-hq/agents/distill.py --case "$CASE" --max-iter "$MAX_ITER"
+          case "$MAX_ITER$TRIALS" in ''|*[!0-9]*) echo "max_iter and trials must be numbers"; exit 1;; esac
+          python3 00-hq/agents/distill.py --case "$CASE" --max-iter "$MAX_ITER" --trials "$TRIALS"
       - name: Save results on this branch
         if: always()
         run: |

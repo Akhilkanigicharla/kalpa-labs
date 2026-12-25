@@ -40,3 +40,12 @@ d1418a264023d3810e7453e2d926bf9779ad3811:.github/workflows/lib-docs.yml:generic-
 3d16d504bf944a4909cf3479c7aa7c18251100d0:04-extensions/src/tests/e2e/v29.e2e.mjs:generic-api-key:51
 # 25 Dec 2026: fake keys built in a test of the brain's privacy check (00-hq/brain/test_private.py), on another thread's branch; the whole-history scan reads every branch
 95c75e3dc8d5041d960a11ab93fdac1880c844b6:00-hq/brain/test_private.py:generic-api-key:19
+# 25 Dec 2026: Drupal theme_token in OpenGameArt pages saved by the Map Story trip media tool (another thread's branch), not a secret
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/mixkit_license.html:generic-api-key:50
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/mixkit_travel.html:generic-api-key:50
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_airplane.html:generic-api-key:41
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_car+engine.html:generic-api-key:41
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_motorcycle.html:generic-api-key:41
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_ocean+waves.html:generic-api-key:41
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_train.html:generic-api-key:41
+cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_whoosh.html:generic-api-key:41

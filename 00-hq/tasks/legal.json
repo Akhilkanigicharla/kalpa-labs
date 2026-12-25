@@ -1799,7 +1799,7 @@
   "owner": "Satya",
   "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
   "details": "Follow your SOP. Weekly and monthly Pro plans renew: check renewal, cancel and refund wording (L8, L9) and every claim in the listing.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "04-extensions/store/listing.md"
@@ -1809,8 +1809,16 @@
   "playbook": "claims-checker",
   "kind": "legal",
   "context_chars": 16000,
-  "updated": "2026-12-24T23:54:39Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T00:20:59Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-claims-lifeboat-20261225.md"
  },
  {
   "id": "L-M-b8-pinveil-launch-pack-r3",
@@ -1826,10 +1834,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "M-b8-pinveil-launch-pack-r3",
-  "pack": true
+  "pack": true,
+  "updated": "2026-12-25T00:23:48Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-M-b8-pinveil-launch-pack-r3.md"
  },
  {
   "id": "L-R-b3-tip-20261224",

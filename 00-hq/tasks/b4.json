@@ -908,7 +908,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "a draft that passes the facts check and a second model",
-  "updated": "2026-12-25T17:20:39Z",
+  "updated": "2026-12-25T17:27:07Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
   "vmodel": "openai/gpt-oss-20b",

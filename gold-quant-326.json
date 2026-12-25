@@ -1,14 +1,13 @@
 {
  "id": "gold-quant-326",
- "title": "Gold quant ML brain: honest test, numbers due Sunday 27 Dec evening",
+ "title": "Gold quant ML brain: tested, no version passed",
  "next": [
-  "read workflow Gold quant brain A585 run 51745759453 on branch gold-quant-brain; it finishes by itself and commits 07-trading/research/validation/gq-brain-result.md; if it failed, re-run its failed jobs",
-  "follow section 7 of 07-trading/research/gold-quant-brain-2026-12-25.md on that branch: check three log lines, then show Akhil the simulated numbers, the version that keeps his rule first",
-  "nothing goes on the demo without his yes to the numbers"
+  "Results shown to Akhil 25 Dec: no version passed, demo stays as it is",
+  "merge of PR 326 (research only) needs his yes"
  ],
- "waits": "claude",
+ "waits": "akhil",
  "status": "open",
- "touched": "2026-12-25T07:18:53+00:00",
+ "touched": "2026-12-25T11:46:22+00:00",
  "pr": 326,
  "at": "2026-12-25T07:14:56+00:00"
 }

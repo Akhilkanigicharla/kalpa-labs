@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       host: { description: "Public IP of the second Oracle server (empty = variable N8N_ORACLE_HOST)", default: "" }
+      action: { description: "status = only look, change nothing; update = install or update", type: choice, options: [update, status], default: update }
   push:
     branches: [main]
     paths: ["00-hq/n8n-oracle/**", ".github/workflows/n8n-oracle-deploy.yml"]
@@ -20,11 +21,16 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      HOST: ${{ inputs.host || vars.N8N_ORACLE_HOST }}
+      ACTION: ${{ inputs.action || 'update' }}
+      VAR_HOST: ${{ vars.N8N_ORACLE_HOST }}
       GOLD: ${{ vars.ORACLE_HOST }}
       U: ${{ vars.ORACLE_USER || 'ubuntu' }}
     steps:
       - uses: actions/checkout@v4
+      - name: Server address (kept out of this public log)
+        run: |
+          H=$(jq -r '.inputs.host // empty' "$GITHUB_EVENT_PATH"); H="${H:-$VAR_HOST}"
+          echo "::add-mask::$H"; echo "HOST=$H" >> "$GITHUB_ENV"
       - name: Tests
         run: python3 00-hq/n8n-oracle/test_kalpa_timer.py && bash -n 00-hq/n8n-oracle/bootstrap.sh
       - name: Never the gold-bot server
@@ -38,7 +44,10 @@ jobs:
           install -m 700 -d ~/.ssh
           printf '%s\n' "$KEY" > ~/.ssh/oracle && chmod 600 ~/.ssh/oracle
           ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || { echo "::error::$HOST does not answer on SSH"; exit 1; }
+      - name: Look inside n8n (read-only)
+        run: ssh -i ~/.ssh/oracle -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'sudo bash -s' < 00-hq/n8n-oracle/inspect.sh
       - name: Copy the kit and install
+        if: env.ACTION == 'update'
         env: { TOK: "${{ secrets.GH_DISPATCH_TOKEN || secrets.CF_GH_TOKEN }}" }
         run: |
           set -euo pipefail

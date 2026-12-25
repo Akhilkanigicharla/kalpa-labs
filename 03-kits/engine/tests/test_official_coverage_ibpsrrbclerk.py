@@ -57,7 +57,7 @@ def test_official_text_is_the_crp_rrbs_xv_notification_and_handout():
     assert NOTIFICATION.rstrip().endswith("CRP RRBs - XV")                                 # the handout's own cover line
     assert HFLAT.startswith("ONLINE PRELIMINARY EXAMINATION FOR RECRUITMENT FOR THE POST OF OFFICE ASSISTANTS (MULTIPURPOSE) IN REGIONAL RURAL BANKS")
     assert SHEET["sources"][0] == SHEET["official_url"] and all(u.startswith("https://www.ibps.in") for u in SHEET["sources"])
-    assert SHEET["checked"] == "2026-12-05"
+    assert SHEET["checked"] == "2026-12-26"
 
 
 def test_no_syllabus_in_either_document_so_the_kit_has_only_official_words():

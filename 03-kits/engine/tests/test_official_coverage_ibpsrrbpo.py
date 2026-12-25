@@ -54,7 +54,7 @@ def test_official_text_is_the_crp_rrbs_xv_notification():
     assert "D. ONLINE EXAMINATION STRUCTURE" in FLAT and "E. PENALTY FOR WRONG ANSWERS" in FLAT and "J. INTERVIEW" in FLAT
     assert FLAT.endswith("Mumbai Director Date: 01.09.2026")
     assert SHEET["sources"][0] == SHEET["official_url"] and all(u.startswith("https://www.ibps.in") for u in SHEET["sources"])
-    assert SHEET["checked"] == "2026-12-05"
+    assert SHEET["checked"] == "2026-12-26"
 
 
 def test_notification_has_no_syllabus_so_the_kit_has_only_official_words():

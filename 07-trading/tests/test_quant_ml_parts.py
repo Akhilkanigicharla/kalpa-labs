@@ -75,3 +75,8 @@ def test_mistake_rules_learn_from_past_only():
     sk, hf, used = QM.mistake_rules_wf(t, P.folds(t.t_in.values, t.t_out.values))
     assert "side: sell" in used["2017-01-01"] and sk[(t.t_in >= "2017-01-01").values & (side < 0)].max() == 0.0
     assert sk[(t.t_in < "2017-01-01").values].min() == 1.0 and set(hf) <= {0.5, 1.0}
+
+
+def test_tail_size_mult():
+    m = P.tail_size_mult(np.array([0.1, 0.4, 0.8, np.nan]), 0.2, 0.75)
+    assert list(m) == [0.5, 1.0, 1.25, 1.0]

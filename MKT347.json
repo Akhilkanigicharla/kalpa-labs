@@ -2,11 +2,11 @@
  "id": "MKT347",
  "title": "Marketing without Claude: one card, Map Story first",
  "next": [
-  "ask Akhil to merge PR 347"
+  "27 Dec: run 00-hq/tools/day_log.py 2026-12-26 and send the log"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T07:18:00+00:00",
+ "touched": "2026-12-25T07:18:28+00:00",
  "pr": 347,
  "at": "2026-12-25T07:09:08+00:00"
 }

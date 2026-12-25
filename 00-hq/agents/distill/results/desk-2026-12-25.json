@@ -1,0 +1,81 @@
+{
+ "at": "2026-12-25T03:42:30Z",
+ "summary": {
+  "case": "desk",
+  "trials_per_job": 3,
+  "iterations": 0,
+  "score_before": null,
+  "match_before": 0,
+  "close_or_better_before": 0,
+  "checks_pass_before": 0,
+  "vigil_pass_before": 0,
+  "score_after": null,
+  "match_after": 0,
+  "close_or_better_after": 0,
+  "checks_pass_after": 0,
+  "vigil_pass_after": 0,
+  "best": "baseline (live, no playbook)",
+  "trials": 9,
+  "note": "no free judge answered (daily free quotas used up): no before/after; run again after they reset"
+ },
+ "iterations": [
+  {
+   "label": "baseline (live, no playbook)",
+   "skill": null,
+   "rows": [
+    {
+     "job": "desk-news",
+     "trial": 1,
+     "error": "no model answered"
+    },
+    {
+     "job": "desk-news",
+     "trial": 2,
+     "error": "no model answered"
+    },
+    {
+     "job": "desk-news",
+     "trial": 3,
+     "error": "no model answered"
+    },
+    {
+     "job": "desk-fundamentals",
+     "trial": 1,
+     "error": "no model answered"
+    },
+    {
+     "job": "desk-fundamentals",
+     "trial": 2,
+     "error": "no model answered"
+    },
+    {
+     "job": "desk-fundamentals",
+     "trial": 3,
+     "error": "no model answered"
+    },
+    {
+     "job": "desk-technicals",
+     "trial": 1,
+     "error": "no model answered"
+    },
+    {
+     "job": "desk-technicals",
+     "trial": 2,
+     "error": "no model answered"
+    },
+    {
+     "job": "desk-technicals",
+     "trial": 3,
+     "error": "no model answered"
+    }
+   ],
+   "judged": 0,
+   "trials": 9,
+   "score": null,
+   "match": 0,
+   "close_or_better": 0,
+   "checks_pass": 0,
+   "vigil_pass": 0
+  }
+ ]
+}

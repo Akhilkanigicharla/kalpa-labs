@@ -20,6 +20,7 @@
   "00-hq/tools/ci_worlds.py",
   "00-hq/tools/test_ci_worlds.py",
   "00-hq/tools/day_record.py",
-  ".github/workflows/quality.yml:1-75"
+  ".github/workflows/quality.yml:1-35",
+  ".github/workflows/quality.yml:257-269"
  ]
 }

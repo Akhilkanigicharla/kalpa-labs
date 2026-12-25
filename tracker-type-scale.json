@@ -1,0 +1,41 @@
+{
+ "id": "tracker-type-scale",
+ "title": "Study tracker: one set of text sizes instead of thirteen",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "waits": "builder",
+ "world": "b3",
+ "role": "design-typography",
+ "checker": "design-critic",
+ "proof": "the new test plus a before and after picture",
+ "ui_rules": [
+  "design-system-font-size",
+  "flat-type-hierarchy"
+ ],
+ "spec": {
+  "title": "Study tracker: one set of text sizes instead of thirteen",
+  "why": "The tracker uses 13 different text sizes. Other Kalpa products use 13, 14, 16, 18, 20, 24, 30 and 36 px, and that is part of why the products look as if different people made them.",
+  "change": "In 03-kits/tracker-app/web/app.css change only font sizes, in font-size and in the font shorthand: 15px to 16px, 17px to 16px for body text, buttons and labels and to 18px for h1, 19px to 20px, 21px and 22px to 20px or 24px, 32px to 30px. Nothing else changes. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and font shorthand in app.css and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36.",
+  "files": [
+   "03-kits/tracker-app/web/app.css"
+  ],
+  "new_files": [
+   "03-kits/tracker-app/tests/test_type_scale.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 03-kits/tracker-app/tests/test_type_scale.py"
+  ],
+  "world": "b3",
+  "priority": "P0",
+  "role": "design-typography",
+  "ui_rules": [
+   "design-system-font-size",
+   "flat-type-hierarchy"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T02:33:59+00:00",
+ "at": "2026-12-25T02:33:59+00:00"
+}

@@ -138,6 +138,8 @@ def walk_forward(t, X):
             mult[f"{k} soft_cap_tight"] = P.tail_size_mult(p[k], q15, q75, lo=0.75, hi=1.05)
             mult[f"{k} filter_boost"] = np.where(~ok, 1.0, np.where(p[k] < q20, 0.0, np.where(p[k] >= q75, 1.15, 1.0)))
             mult[f"{k} filter15_boost"] = np.where(~ok, 1.0, np.where(p[k] < q15, 0.0, np.where(p[k] >= q75, 1.15, 1.0)))
+            mult[f"{k} filter15_boost20"] = np.where(~ok, 1.0, np.where(p[k] < q15, 0.0, np.where(p[k] >= q75, 1.20, 1.0)))
+            mult[f"{k} filter10_boost"] = np.where(~ok, 1.0, np.where(p[k] < q10, 0.0, np.where(p[k] >= q75, 1.15, 1.0)))
             mult[f"{k} q50"] = np.where(ok & (p[k] < q50), 0.0, 1.0)
             mult[f"{k} q75"] = np.where(ok & (p[k] < q75), 0.0, 1.0)
         if k in ("lgbm", "lgbm_top45", "lgbm_decay", "xgb", "ensemble"):

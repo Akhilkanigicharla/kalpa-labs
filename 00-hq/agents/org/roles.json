@@ -1864,10 +1864,11 @@
    "name": "Lead researcher",
    "dept": "sales",
    "kind": "mkt_research",
-   "does": "Finds businesses that fit, from public sources only.",
+   "does": "Finds places that let us list our products (listings, directories, groups) and prepares each listing with true facts. Collects no one's contacts to write to them (company book 1.1, 25 Dec 2026).",
    "checks": [
     "public sources only",
-    "fit reason per lead"
+    "each place's own rule quoted",
+    "no person's contact collected"
    ],
    "machine": [],
    "aliases": [],
@@ -1884,10 +1885,10 @@
    "name": "Outreach writer",
    "dept": "sales",
    "kind": "mkt_outreach",
-   "does": "Drafts personal first messages (sent only after approval).",
+   "does": "Drafts answers to people who wrote to us first, and the free trial's welcome, day 7 and day 13 notes. Never writes to a stranger; personal notes only to people Sir names or already knows, and every message waits for Sir (company book 1.1, 25 Dec 2026).",
    "checks": [
-    "uses the lead's real name and need",
-    "opt-out line",
+    "answers only someone who wrote first or whom Sir named",
+    "one-tap stop line",
     "under 80 words"
    ],
    "machine": [

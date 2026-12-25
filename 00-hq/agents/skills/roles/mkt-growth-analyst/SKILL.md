@@ -21,6 +21,11 @@ Department: **Marketing** · reviewed by **Marketing reviewer** (`mkt-gate`) · 
 - real figures, each with its source (checked in code before review)
 - never shows Akhil's street address, the code repository link or any secret
 
+## Free Google tools (₹0 stack)
+- **Google Search Console + GA4 + UTM links**: measure organic clicks, landing-page conversions, and channel attribution without paid analytics.
+- **Google Sheets (`gsheets`) & Google Slides (`gslides`)**: log weekly channel ROI (`keep` vs `stop`) and build 1-page client/pilot decks.
+- **Chrome Web Store Developer Dashboard**: track Tab Lifeboat weekly impressions, installs, and uninstall reasons.
+
 ## Models
 Route `advice` in `00-hq/agents/runner.py` (best free model for this kind first, then the fallbacks, ending with SambaNova and the no-quota runner model). See `00-hq/agents/skills/advice/SKILL.md` for the model sources.
 

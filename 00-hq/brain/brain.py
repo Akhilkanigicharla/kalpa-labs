@@ -39,7 +39,7 @@ from datetime import timedelta
 
 from knowledge import Knowledge
 from agent_cards import card_text; from company import Company; from models import Models  # noqa: E702
-from talk import Talk; import jobs_watch  # noqa: E702
+from talk import Talk; import jobs_watch; import record  # noqa: E702
 from serve import serve
 from util import (IST, SECRETISH, UA, URLISH, clean_line, first_json, http, iso, now_utc, parse_ts,  # noqa: F401
                   redact)
@@ -53,7 +53,7 @@ MONEY_WORDS = re.compile(r"\b(switch|orders?|price|checkout|sale|sales|pay|payme
                          r"store|revenue|refund promise|live)\b", re.I)
 # Commands the brain answers in the shared Kalpa bot; /status /pause /resume /ship* stay with the marketing autopilot.
 SAVE_LOCK = threading.Lock()
-BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/council", "/task", "/more", "/agent", "/run", "/kb", "/jobs", "/brainpause", "/brainresume", "/help", "/start"}
+BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/council", "/task", "/more", "/agent", "/run", "/kb", "/jobs", "/record", "/brainpause", "/brainresume", "/help", "/start"}
 
 
 class PolicyError(Exception):
@@ -887,8 +887,8 @@ class Brain(Talk, Company):
             self.say(card_text(self.gh.file("00-hq/status/company-map.json"), rest))
         elif cmd in ("/ask", "/council", "/task") and rest:
             self.add_task(rest) if cmd == "/task" else self.answer(rest, council=cmd == "/council")
-        elif cmd == "/kb":
-            self.say(self.kb_text())
+        elif cmd in ("/kb", "/record"):
+            self.say(self.kb_text() if cmd == "/kb" else "\n".join(["Company record, last 24 h:"] + record.recent(self, 24, limit=25)))
         elif cmd == "/run" and rest:
             w = rest.strip().split()[0]
             if w in self.cfg["dispatch_allow"]:
@@ -901,7 +901,7 @@ class Brain(Talk, Company):
                 self.say(f"{clean_line(w, 60)} is not one I may start. Allowed: " + ", ".join(list(self.cfg["dispatch_allow"]) + list(self.cfg["gated_dispatch"])))
         else:
             self.say("I'm Kalpa's brain, in this same bot. Just type a question, or: /brain day note · /queue what waits for you · "
-                     "/agents scores of every agent · /plan today's money blockers · /council <question> four free models debate a hard one · /task <job> add work · /agent <job> what one agent does · /more the full morning report · /run <job> · /kb what I know · /jobs every scheduled job, planned against what ran · /brainpause · /brainresume. "
+                     "/agents scores of every agent · /plan today's money blockers · /council <question> four free models debate a hard one · /task <job> add work · /agent <job> what one agent does · /more the full morning report · /run <job> · /kb what I know · /jobs every scheduled job, planned against what ran · /record what happened in the last day · /brainpause · /brainresume. "
                      "(/status, /pause, /resume and /ship… stay with the marketing autopilot.) I never pay, post, sign or deploy without your Yes.")
 
     def queue_text(self):
@@ -976,7 +976,8 @@ class Brain(Talk, Company):
         did = {}
         for job, fn in (("kb", self.kb_refresh), ("heal", self.heal), ("watch", self.watch), ("agents", self.agent_check),
                         ("plan", self.plan), ("report", self.report), ("notion", self.notion_sync), ("company", self.company),
-                        ("jobs_am", lambda: jobs_watch.run(self)), ("jobs_pm", lambda: jobs_watch.run(self))):
+                        ("jobs_am", lambda: jobs_watch.run(self)), ("jobs_pm", lambda: jobs_watch.run(self)),
+                        ("record", lambda: record.collect(self))):
             if force or self.due(job):
                 try:
                     did[job] = fn()

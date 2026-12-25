@@ -11,6 +11,7 @@ from datetime import datetime, timedelta, timezone
 
 from knowledge import Knowledge
 from council import convene
+import record
 from util import IST, URLISH, first_json, now_utc, parse_ts, redact
 
 # question words -> (extra search words, kinds of piece to lift)
@@ -74,7 +75,8 @@ class Answers:
                 "red_jobs_waiting_on_akhil": {k: v.get("why") for k, v in self.st.d["needs_akhil"].items()},
                 "blockers": [b["text"] for b in (self.st.d.get("blockers") or [])[:10]],
                 "todays_plan": [t["why"] for t in ((self.st.d.get("plan") or {}).get("top") or [])],
-                "agents": {k: (self.st.d.get("agents") or {}).get(k) for k in ("avg_stars", "rated", "weak", "money_todo")}}
+                "agents": {k: (self.st.d.get("agents") or {}).get(k) for k in ("avg_stars", "rated", "weak", "money_todo")},
+                "company_record_last_48h": record.recent(self, 48, limit=40)}  # dated lines read from each source itself
 
     def company_now(self, max_age_min=10):
         """Read from GitHub at most every 10 minutes: pull requests, sales, scorecard, what is live. Each part fails alone."""
@@ -147,7 +149,8 @@ class Answers:
         system = (
             "You are Kalpa Labs' company brain. Its only goal is to make money. You answer Akhil, the owner, in his private "
             "chat. Use COMPANY BASICS (checked facts), COMPANY NOW (read from GitHub minutes ago), LIVE FACTS (your own checks) "
-            "and SOURCES (company notes, each with its date). COMPANY NOW and LIVE FACTS win over older sources; say how old a source is when it matters.\n"
+            "and SOURCES (company notes, each with its date). LIVE FACTS hold the company record: dated lines read from each source "
+            "itself. COMPANY NOW and LIVE FACTS win over older sources; say how old a source is when it matters.\n"
             "How to answer:\n1. The first line answers the question itself: the number, the name, yes or no.\n"
             "2. A zero is a real answer. When sales or money are 0, say 0 plainly, then in 2 to 4 lines why, from the "
             "blockers and buy pages (which page is closed, what it waits on), and the next step that would change it.\n"
@@ -167,7 +170,7 @@ class Answers:
         if km.get("owner_queue"):
             facts["open_items_in_akhils_queue_file"] = int(km["owner_queue"])
         user = (f"QUESTION: {q}\n\nCOMPANY BASICS (checked facts, dated):\n{basics[:3000] or '(none)'}\n\nCOMPANY NOW: {json.dumps(self.company_now(), ensure_ascii=False)[:9000]}\n\n"
-                f"LIVE FACTS: {json.dumps(facts, ensure_ascii=False)[:5000]}\n\n"
+                f"LIVE FACTS: {json.dumps(facts, ensure_ascii=False)[:9000]}\n\n"
                 f"KNOWLEDGE BASE: built {km.get('built', 'never')[:10]}\nSOURCES:\n{sources or '(none found)'}")
         return system, user, hits
 

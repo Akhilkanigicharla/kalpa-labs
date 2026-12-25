@@ -1059,19 +1059,23 @@
   "owner": "Oracle",
   "title": "Research desk: company figures and filings for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name write up to 3 short bullets: what the figures say (P/E, growth, margin), the next results date, and any NSE filing listed, with its link. Say 'no new filing' when the sheet has none. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "desk-fundamentals",
-  "updated": "2026-12-24T23:50:51Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "**BAJAJFINSV**\n- P/E 27.6; revenue growth +17.2%; profit growth +23.2%; margin 6.5%.\n- Next results: 2027-02-04.\n- no new filing.\n\n**HINDALCO**\n- P/E 10.7; revenue growth +38.8%; profit growth +58.8%; margin 6.0%.\n- Next results: 2027-02-11.\n- Filings: Closure of Trading Window (https://nsearchives.nseindia.in/corporate/xbrl/CLOSURE_TRADING_WINDOW_1230_WebXMLFile_20261222_173206076.xml), Board Meeting (https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_1230_WebXMLFile_20261222_173126404.xml), Trading Window closure (https://nsearchives.nseindia.in/corporate/xbrl/HINDALCOIND_22122026172943_BM_Intimation_Dec26_final_signed.pdf).\n\n**INDUSINDBK**\n- P/E 25.6; revenue growth +63.1%; margin 15.7%.\n- Next results: 2027-01-21.\n- Filings: Board Meeting (https://nsearchives.nseindia.in/corporate/xbrl/PRIOR_INTIMATION_1656_WebXMLFile_20261222_164433236.xml), Financial Results Meeting (https://nsearchives.nseindia.com/corporate/xbrl/INDUSINDBK3_22122026164154_Final.pdf).\n\n**SHRIRAMFIN**\n- P/E 14.5; revenue growth +37.9%; profit growth +27.4%; margin 51.9%.\n- Next results: 2027-01-22.\n- Filings: Record Date Updates (https://nsearchives.nseindia.in/content/debt/WDM/Mathew_24122026103427_NSERecordDateCP.pdf), Action taken/orders passed (https://nsearchives.nseindia.in/corporate/xbrl/AIATOP_1464_WebXMLFile_20261222_133705608.xml), Updates (https://nsearchives.nseindia.in/content/debt/WDM/Mathew_22122026114644_NSEBSEReg30PenaltyDec222026.pdf).\n\n**GOLDBEES**\n- Figures not available.\n- Next results date: not available.\n- no new filing.\n\nPaper research for Akhil's own use, not advice.",
-   "gemma-4-26b-a4b-it"
-  ]
+  "updated": "2026-12-25T00:20:43Z",
+  "kind": "reasoning",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261225.md"
  },
  {
   "id": "R-b7-desk-news-20261225",
@@ -1080,14 +1084,23 @@
   "owner": "Oracle",
   "title": "Research desk: bull and bear points for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "desk-news",
-  "updated": "2026-12-24T23:53:37Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T00:22:41Z",
+  "kind": "reasoning",
+  "model": "@cf/openai/gpt-oss-120b",
+  "vmodel": "gemini-3.5-flash-lite",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-desk-news-20261225.md"
  },
  {
   "id": "R-b7-desk-technicals-20261225",

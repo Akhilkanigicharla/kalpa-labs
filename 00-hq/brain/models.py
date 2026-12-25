@@ -1,5 +1,6 @@
 """Free models for the company brain, one route per kind of job (23 Dec 2026, Akhil: "Use multi model company brain")."""
 import json, re, sys, time
+from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import timedelta
 
 import llm_errors
@@ -61,6 +62,30 @@ class Models:
 
     def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False, local=None, quick=False,
             only=None):
+        """A chat question (quick, whole route) asks the two best ready models at once and keeps the first good answer,
+        then the rest of the route one by one (25 Dec 2026: a plain answer took 58 s when the first models were busy)."""
+        kw = dict(max_tokens=max_tokens, job=job, avoid=avoid, trim=trim, partial_ok=partial_ok, local=local, quick=quick)
+        if not quick or only:
+            return self._ask(messages, only=only, **kw)
+        ids = [m["id"] for m in self.chain(job) if self.ready(m["id"]) and not (avoid and m.get("family") == avoid)
+               and (local is None or bool(m.get("local")) == local)]
+        if len(ids) < 2:
+            return self._ask(messages, **kw)
+        pool = ThreadPoolExecutor(2)
+        try:
+            todo = {pool.submit(self._ask, messages, only=[mid], **kw) for mid in ids[:2]}
+            while todo:
+                done, todo = wait(todo, return_when=FIRST_COMPLETED)
+                for f in done:
+                    text, name = f.result()
+                    if text:
+                        return text, name  # the slower call ends on its own in the background; its answer is not used
+        finally:
+            pool.shutdown(wait=False)
+        return self._ask(messages, only=ids[2:], **kw) if ids[2:] else (None, None)
+
+    def _ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False, local=None, quick=False,
+             only=None):
         """(text, model) from the first free model on the job's route that answers, or (None, None). partial_ok: a
         reply cut off at max_tokens is kept up to its last full line (fine for a chat answer, never for JSON).
         local: None = the whole route, False = hosted models only, True = only the local model on our own server.
@@ -76,7 +101,7 @@ class Models:
             if not key or (avoid and m.get("family") == avoid) or (local is not None and bool(m.get("local")) != local):
                 continue
             name, url = m["model"], m["url"]
-            if day["calls"].get(name, 0) >= m.get("day_cap", 10):
+            if day["calls"].get(name, 0) >= m.get("day_cap", 10) * (1 if quick else 0.7):  # 30% kept for Akhil's questions
                 continue
             cool = day["cool"].get(name)
             if cool and parse_ts(cool) > now_utc():
@@ -102,7 +127,7 @@ class Models:
             for attempt in (1, 2):  # a second try only for a failure worth retrying (llm_errors.py, DeepSeek Harness)
                 day["calls"][name] = day["calls"].get(name, 0) + 1
                 st, body = self.call("POST", url, {"Authorization": f"Bearer {key}"}, body=pay,
-                                     timeout=240 if m.get("local") else 30 if quick else 90, tries=1)
+                                     timeout=240 if m.get("local") else 20 if quick else 90, tries=1)
                 more = not quick and attempt == 1 and day["calls"][name] < m.get("day_cap", 10) and sum(day["calls"].values()) < self.cap
                 if st == 200:
                     choice = (body.get("choices") or [{}])[0]

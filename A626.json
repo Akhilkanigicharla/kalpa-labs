@@ -5,8 +5,8 @@
   "323 waits only for the builder's rehearsal run; when it is green, merge it and release the claim"
  ],
  "waits": "claude",
- "status": "open",
- "touched": "2026-12-25T12:19:52+00:00",
+ "status": "done",
+ "touched": "2026-12-25T12:34:08+00:00",
  "pr": 323,
  "at": "2026-12-25T07:14:57+00:00"
 }

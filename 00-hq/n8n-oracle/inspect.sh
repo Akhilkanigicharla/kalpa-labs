@@ -52,6 +52,10 @@ const get = f => new Promise(ok => {
   for (let i = 0; i < L.length; i += 2) (await Promise.all([get(L[i]), get(L[i + 1])])).forEach(x => console.log(x));
 })();
 JS
+echo "== each address of the task-list host, 6 connections each (one bad address hangs a download now and then)"
+R='const net=require("net"),dns=require("dns");(async()=>{for(const x of await dns.promises.lookup("raw.githubusercontent.com",{all:true})){const o=[];for(let i=0;i<6;i++)o.push(await new Promise(k=>{const t=Date.now(),s=net.connect({host:x.address,port:443,family:x.family});s.setTimeout(8000,()=>{s.destroy();k("HANGS")});s.on("connect",()=>{s.destroy();k(Date.now()-t)});s.on("error",e=>k(e.code))}));console.log("  "+x.address+": "+o.join(" "))}})()'
+docker exec "$C" node -e "$R" 2>&1 | cut -c1-200
+echo "  packet size: $(ip -o link | awk '{for(i=1;i<=NF;i++)if($i=="mtu")printf "%s%s ", $2, $(i+1)}')| server has v6: $(ip -6 route show default | wc -l) | in the container: $(docker exec "$C" cat /proc/net/if_inet6 2>/dev/null | grep -vc ' lo$')"
 echo "== space"
 free -m | sed -n 2,3p; df -h / | tail -1 | awk '{print "disk used "$3" of "$2", free "$4}'
 ls -la --time-style=long-iso /var/backups/kalpa-n8n 2>/dev/null | tail -5

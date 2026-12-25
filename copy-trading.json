@@ -31,6 +31,16 @@
      "worst_trade": -54.38,
      "worst_drop": 708.05,
      "good_months": 0.55
+    },
+    "two_open": {
+     "trades": 368,
+     "net_usd": 29.53,
+     "pf": 1.02,
+     "winners": 302,
+     "losers": 66,
+     "worst_trade": -54.38,
+     "worst_drop": 376.63,
+     "good_months": 0.5
     }
    },
    "5": {
@@ -53,6 +63,16 @@
      "worst_trade": -54.38,
      "worst_drop": 741.81,
      "good_months": 0.5
+    },
+    "two_open": {
+     "trades": 367,
+     "net_usd": -169.38,
+     "pf": 0.89,
+     "winners": 301,
+     "losers": 66,
+     "worst_trade": -54.38,
+     "worst_drop": 494.17,
+     "good_months": 0.4
     }
    },
    "15": {
@@ -75,8 +95,23 @@
      "worst_trade": -53.05,
      "worst_drop": 780.37,
      "good_months": 0.6
+    },
+    "two_open": {
+     "trades": 366,
+     "net_usd": 2.46,
+     "pf": 1.0,
+     "winners": 309,
+     "losers": 57,
+     "worst_trade": -53.05,
+     "worst_drop": 272.89,
+     "good_months": 0.65
     }
    }
+  },
+  "chance": {
+   "beats": 28,
+   "copy_usd_a_trade": -0.15,
+   "usd_a_trade": -0.46
   },
   "verdict": "Out: 17 trades open at once; a follower 5 minutes late loses under his rule"
  },
@@ -112,6 +147,16 @@
      "worst_trade": -45.33,
      "worst_drop": 100.02,
      "good_months": 0.46
+    },
+    "two_open": {
+     "trades": 166,
+     "net_usd": -6.43,
+     "pf": 0.98,
+     "winners": 155,
+     "losers": 11,
+     "worst_trade": -45.33,
+     "worst_drop": 100.02,
+     "good_months": 0.46
     }
    },
    "5": {
@@ -126,6 +171,16 @@
      "good_months": 0.85
     },
     "his_rule": {
+     "trades": 167,
+     "net_usd": 53.43,
+     "pf": 1.16,
+     "winners": 157,
+     "losers": 10,
+     "worst_trade": -67.74,
+     "worst_drop": 166.99,
+     "good_months": 0.62
+    },
+    "two_open": {
      "trades": 167,
      "net_usd": 53.43,
      "pf": 1.16,
@@ -156,8 +211,23 @@
      "worst_trade": -83.08,
      "worst_drop": 129.83,
      "good_months": 0.69
+    },
+    "two_open": {
+     "trades": 166,
+     "net_usd": 105.18,
+     "pf": 1.34,
+     "winners": 158,
+     "losers": 8,
+     "worst_trade": -83.08,
+     "worst_drop": 129.83,
+     "good_months": 0.69
     }
    }
+  },
+  "chance": {
+   "beats": 64,
+   "copy_usd_a_trade": -0.17,
+   "usd_a_trade": 0.32
   },
   "verdict": "Out: too weak or too bumpy when followed"
  },
@@ -193,6 +263,16 @@
      "worst_trade": -59.6,
      "worst_drop": 494.24,
      "good_months": 0.6
+    },
+    "two_open": {
+     "trades": 344,
+     "net_usd": 296.1,
+     "pf": 1.18,
+     "winners": 280,
+     "losers": 64,
+     "worst_trade": -59.6,
+     "worst_drop": 230.43,
+     "good_months": 0.55
     }
    },
    "5": {
@@ -215,6 +295,16 @@
      "worst_trade": -58.91,
      "worst_drop": 459.0,
      "good_months": 0.45
+    },
+    "two_open": {
+     "trades": 339,
+     "net_usd": 97.11,
+     "pf": 1.06,
+     "winners": 273,
+     "losers": 66,
+     "worst_trade": -58.91,
+     "worst_drop": 296.09,
+     "good_months": 0.55
     }
    },
    "15": {
@@ -237,8 +327,23 @@
      "worst_trade": -58.4,
      "worst_drop": 544.41,
      "good_months": 0.45
+    },
+    "two_open": {
+     "trades": 345,
+     "net_usd": -263.98,
+     "pf": 0.85,
+     "winners": 273,
+     "losers": 72,
+     "worst_trade": -58.4,
+     "worst_drop": 442.33,
+     "good_months": 0.35
     }
    }
+  },
+  "chance": {
+   "beats": 71,
+   "copy_usd_a_trade": -0.05,
+   "usd_a_trade": 0.29
   },
   "verdict": "Out: 10 trades open at once; too weak or too bumpy when followed"
  },
@@ -274,6 +379,16 @@
      "worst_trade": -54.4,
      "worst_drop": 406.71,
      "good_months": 0.59
+    },
+    "two_open": {
+     "trades": 460,
+     "net_usd": 311.47,
+     "pf": 1.2,
+     "winners": 372,
+     "losers": 88,
+     "worst_trade": -54.4,
+     "worst_drop": 361.46,
+     "good_months": 0.61
     }
    },
    "5": {
@@ -296,6 +411,16 @@
      "worst_trade": -54.4,
      "worst_drop": 360.15,
      "good_months": 0.59
+    },
+    "two_open": {
+     "trades": 461,
+     "net_usd": 86.57,
+     "pf": 1.06,
+     "winners": 378,
+     "losers": 83,
+     "worst_trade": -54.4,
+     "worst_drop": 255.23,
+     "good_months": 0.46
     }
    },
    "15": {
@@ -318,8 +443,23 @@
      "worst_trade": -102.72,
      "worst_drop": 612.92,
      "good_months": 0.61
+    },
+    "two_open": {
+     "trades": 458,
+     "net_usd": 79.38,
+     "pf": 1.05,
+     "winners": 370,
+     "losers": 88,
+     "worst_trade": -54.05,
+     "worst_drop": 227.48,
+     "good_months": 0.54
     }
    }
+  },
+  "chance": {
+   "beats": 85,
+   "copy_usd_a_trade": -0.34,
+   "usd_a_trade": 0.19
   },
   "verdict": "Out: 16 trades open at once; too weak or too bumpy when followed"
  },
@@ -355,6 +495,16 @@
      "worst_trade": -173.86,
      "worst_drop": 373.88,
      "good_months": 0.5
+    },
+    "two_open": {
+     "trades": 313,
+     "net_usd": 157.93,
+     "pf": 1.14,
+     "winners": 274,
+     "losers": 39,
+     "worst_trade": -173.86,
+     "worst_drop": 373.88,
+     "good_months": 0.5
     }
    },
    "5": {
@@ -369,6 +519,16 @@
      "good_months": 0.68
     },
     "his_rule": {
+     "trades": 319,
+     "net_usd": 173.76,
+     "pf": 1.15,
+     "winners": 269,
+     "losers": 50,
+     "worst_trade": -49.29,
+     "worst_drop": 292.22,
+     "good_months": 0.55
+    },
+    "two_open": {
      "trades": 319,
      "net_usd": 173.76,
      "pf": 1.15,
@@ -399,8 +559,23 @@
      "worst_trade": -89.46,
      "worst_drop": 218.82,
      "good_months": 0.5
+    },
+    "two_open": {
+     "trades": 319,
+     "net_usd": 402.19,
+     "pf": 1.34,
+     "winners": 267,
+     "losers": 52,
+     "worst_trade": -89.46,
+     "worst_drop": 218.82,
+     "good_months": 0.5
     }
    }
+  },
+  "chance": {
+   "beats": 83,
+   "copy_usd_a_trade": -0.38,
+   "usd_a_trade": 0.54
   },
   "verdict": "Out: raises size after losses; too weak or too bumpy when followed"
  },
@@ -436,6 +611,16 @@
      "worst_trade": -57.93,
      "worst_drop": 664.26,
      "good_months": 0.67
+    },
+    "two_open": {
+     "trades": 463,
+     "net_usd": 576.33,
+     "pf": 1.28,
+     "winners": 360,
+     "losers": 103,
+     "worst_trade": -57.93,
+     "worst_drop": 421.05,
+     "good_months": 0.56
     }
    },
    "5": {
@@ -458,6 +643,16 @@
      "worst_trade": -57.93,
      "worst_drop": 749.48,
      "good_months": 0.63
+    },
+    "two_open": {
+     "trades": 465,
+     "net_usd": 272.76,
+     "pf": 1.13,
+     "winners": 358,
+     "losers": 107,
+     "worst_trade": -57.93,
+     "worst_drop": 493.41,
+     "good_months": 0.56
     }
    },
    "15": {
@@ -480,8 +675,23 @@
      "worst_trade": -55.69,
      "worst_drop": 522.83,
      "good_months": 0.56
+    },
+    "two_open": {
+     "trades": 460,
+     "net_usd": 6.65,
+     "pf": 1.0,
+     "winners": 345,
+     "losers": 115,
+     "worst_trade": -55.69,
+     "worst_drop": 410.73,
+     "good_months": 0.41
     }
    }
+  },
+  "chance": {
+   "beats": 86,
+   "copy_usd_a_trade": -0.02,
+   "usd_a_trade": 0.59
   },
   "verdict": "Out: 13 trades open at once; too weak or too bumpy when followed"
  },
@@ -517,6 +727,16 @@
      "worst_trade": -55.69,
      "worst_drop": 494.24,
      "good_months": 0.64
+    },
+    "two_open": {
+     "trades": 245,
+     "net_usd": 603.51,
+     "pf": 1.56,
+     "winners": 207,
+     "losers": 38,
+     "worst_trade": -55.69,
+     "worst_drop": 161.96,
+     "good_months": 0.71
     }
    },
    "5": {
@@ -539,6 +759,16 @@
      "worst_trade": -36.43,
      "worst_drop": 461.58,
      "good_months": 0.57
+    },
+    "two_open": {
+     "trades": 242,
+     "net_usd": 448.96,
+     "pf": 1.49,
+     "winners": 206,
+     "losers": 36,
+     "worst_trade": -36.43,
+     "worst_drop": 223.43,
+     "good_months": 0.71
     }
    },
    "15": {
@@ -561,8 +791,23 @@
      "worst_trade": -55.69,
      "worst_drop": 444.51,
      "good_months": 0.5
+    },
+    "two_open": {
+     "trades": 244,
+     "net_usd": 153.89,
+     "pf": 1.12,
+     "winners": 199,
+     "losers": 45,
+     "worst_trade": -55.69,
+     "worst_drop": 253.76,
+     "good_months": 0.57
     }
    }
+  },
+  "chance": {
+   "beats": 100,
+   "copy_usd_a_trade": -0.14,
+   "usd_a_trade": 1.86
   },
   "verdict": "Out: 11 trades open at once; too weak or too bumpy when followed"
  },
@@ -598,6 +843,16 @@
      "worst_trade": -56.65,
      "worst_drop": 613.54,
      "good_months": 0.71
+    },
+    "two_open": {
+     "trades": 1338,
+     "net_usd": 887.1,
+     "pf": 1.31,
+     "winners": 1147,
+     "losers": 191,
+     "worst_trade": -55.69,
+     "worst_drop": 289.43,
+     "good_months": 0.69
     }
    },
    "5": {
@@ -620,6 +875,16 @@
      "worst_trade": -56.65,
      "worst_drop": 671.11,
      "good_months": 0.74
+    },
+    "two_open": {
+     "trades": 1305,
+     "net_usd": 893.39,
+     "pf": 1.34,
+     "winners": 1135,
+     "losers": 170,
+     "worst_trade": -45.66,
+     "worst_drop": 289.26,
+     "good_months": 0.64
     }
    },
    "15": {
@@ -642,8 +907,23 @@
      "worst_trade": -55.69,
      "worst_drop": 395.81,
      "good_months": 0.67
+    },
+    "two_open": {
+     "trades": 1278,
+     "net_usd": 494.55,
+     "pf": 1.17,
+     "winners": 1098,
+     "losers": 180,
+     "worst_trade": -55.69,
+     "worst_drop": 381.5,
+     "good_months": 0.64
     }
    }
+  },
+  "chance": {
+   "beats": 99,
+   "copy_usd_a_trade": -0.14,
+   "usd_a_trade": 0.68
   },
   "verdict": "Out: 12 trades open at once"
  },
@@ -679,6 +959,16 @@
      "worst_trade": -41.39,
      "worst_drop": 64.52,
      "good_months": 0.78
+    },
+    "two_open": {
+     "trades": 56,
+     "net_usd": 289.12,
+     "pf": 2.5,
+     "winners": 46,
+     "losers": 10,
+     "worst_trade": -41.39,
+     "worst_drop": 64.52,
+     "good_months": 0.78
     }
    },
    "5": {
@@ -693,6 +983,16 @@
      "good_months": 0.56
     },
     "his_rule": {
+     "trades": 56,
+     "net_usd": 271.87,
+     "pf": 2.4,
+     "winners": 46,
+     "losers": 10,
+     "worst_trade": -42.34,
+     "worst_drop": 63.44,
+     "good_months": 0.89
+    },
+    "two_open": {
      "trades": 56,
      "net_usd": 271.87,
      "pf": 2.4,
@@ -723,8 +1023,23 @@
      "worst_trade": -36.64,
      "worst_drop": 156.54,
      "good_months": 0.67
+    },
+    "two_open": {
+     "trades": 56,
+     "net_usd": 157.22,
+     "pf": 1.61,
+     "winners": 43,
+     "losers": 13,
+     "worst_trade": -36.64,
+     "worst_drop": 156.54,
+     "good_months": 0.67
     }
    }
+  },
+  "chance": {
+   "beats": 99,
+   "copy_usd_a_trade": -0.48,
+   "usd_a_trade": 4.85
   },
   "verdict": "Out: raises size after losses; record only 230 days; too few trades"
  },
@@ -760,6 +1075,16 @@
      "worst_trade": -32.81,
      "worst_drop": 43.98,
      "good_months": 0.57
+    },
+    "two_open": {
+     "trades": 91,
+     "net_usd": 27.53,
+     "pf": 1.14,
+     "winners": 76,
+     "losers": 15,
+     "worst_trade": -32.81,
+     "worst_drop": 43.98,
+     "good_months": 0.57
     }
    },
    "5": {
@@ -774,6 +1099,16 @@
      "good_months": 0.57
     },
     "his_rule": {
+     "trades": 91,
+     "net_usd": 31.76,
+     "pf": 1.2,
+     "winners": 79,
+     "losers": 12,
+     "worst_trade": -27.21,
+     "worst_drop": 63.47,
+     "good_months": 0.64
+    },
+    "two_open": {
      "trades": 91,
      "net_usd": 31.76,
      "pf": 1.2,
@@ -804,8 +1139,23 @@
      "worst_trade": -24.71,
      "worst_drop": 52.23,
      "good_months": 0.64
+    },
+    "two_open": {
+     "trades": 91,
+     "net_usd": 34.22,
+     "pf": 1.25,
+     "winners": 83,
+     "losers": 8,
+     "worst_trade": -24.71,
+     "worst_drop": 52.23,
+     "good_months": 0.64
     }
    }
+  },
+  "chance": {
+   "beats": 74,
+   "copy_usd_a_trade": -0.31,
+   "usd_a_trade": 0.35
   },
   "verdict": "Out: too few trades"
  },
@@ -841,6 +1191,16 @@
      "worst_trade": -38.41,
      "worst_drop": 83.47,
      "good_months": 0.87
+    },
+    "two_open": {
+     "trades": 316,
+     "net_usd": 163.58,
+     "pf": 1.78,
+     "winners": 275,
+     "losers": 41,
+     "worst_trade": -38.41,
+     "worst_drop": 83.47,
+     "good_months": 0.87
     }
    },
    "5": {
@@ -859,6 +1219,16 @@
      "net_usd": 178.45,
      "pf": 1.84,
      "winners": 293,
+     "losers": 39,
+     "worst_trade": -38.41,
+     "worst_drop": 83.47,
+     "good_months": 0.8
+    },
+    "two_open": {
+     "trades": 316,
+     "net_usd": 160.69,
+     "pf": 1.75,
+     "winners": 277,
      "losers": 39,
      "worst_trade": -38.41,
      "worst_drop": 83.47,
@@ -885,8 +1255,23 @@
      "worst_trade": -19.03,
      "worst_drop": 38.07,
      "good_months": 0.73
+    },
+    "two_open": {
+     "trades": 299,
+     "net_usd": 88.96,
+     "pf": 1.69,
+     "winners": 270,
+     "losers": 29,
+     "worst_trade": -19.03,
+     "worst_drop": 38.07,
+     "good_months": 0.73
     }
    }
+  },
+  "chance": {
+   "beats": 93,
+   "copy_usd_a_trade": -0.28,
+   "usd_a_trade": 0.51
   },
   "verdict": "Out: raises size after losses"
  }

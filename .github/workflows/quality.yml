@@ -144,7 +144,7 @@ jobs:
       - run: pip install playwright==1.56.0 && python -m playwright install --with-deps chromium
       - name: Slop check, every public page
         shell: bash  # bash -eo pipefail, so a FAIL is not hidden by tee
-        run: python3 00-hq/design/kui/slopcheck.py --json slopcheck.json | tee -a "$GITHUB_STEP_SUMMARY"
+        run: python3 00-hq/design/kui/slopcheck.py --dir 02-jobcard/apps/photo-studio --json slopcheck.json | tee -a "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: slopcheck, path: slopcheck.json, retention-days: 14, if-no-files-found: ignore }

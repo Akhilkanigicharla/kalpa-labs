@@ -28,7 +28,8 @@ async function loadSpecs() {
     const no = Array.isArray(data.not_offered) ? data.not_offered : [];
     $('notOffered').replaceChildren(...no.map(n => Object.assign(document.createElement('li'), { textContent: `${n.country} ${n.document.toLowerCase()}: ${n.why}` }))); $('notOfferedBox').hidden = !no.length;
     $('spec').innerHTML = specs.map(s => `<option value="${esc(s.id)}">${esc(s.country)} · ${esc(s.document)}</option>`).join('');
-    pickSpec(specs[0].id);
+    const last = (() => { try { return localStorage.getItem('kps-spec'); } catch { return null; } })(); // remembers the last document (UX pattern 6)
+    pickSpec($('spec').value = specs.some(x => x.id === last) ? last : specs[0].id);
   } catch {
     $('specErr').hidden = false;
   }
@@ -36,7 +37,7 @@ async function loadSpecs() {
 
 function pickSpec(id) {
   const s = state.specs.find(x => x.id === id);
-  state.spec = s;
+  state.spec = s; try { localStorage.setItem('kps-spec', id); } catch { /* private mode: nothing kept */ }
   const head = s.head_mm ? `${range(s.head_mm)} mm, chin to top of head`
     : s.head_pct ? `${range(s.head_pct)}% of photo height` : 'No number stored (general size used)';
   const dig = s.digital
@@ -274,12 +275,12 @@ function scheduleRefresh() { if (!raf) raf = requestAnimationFrame(() => { raf =
 
 
 // ---------- saving ----------
-
 // One save at a time: a double tap gives one file, and the unlock check finishes before the mark is decided.
-// Every save ends with a line under the buttons: which file was saved, or a plain reason it was not (a phone out of memory
-// returns no JPG), never a silent tap or an uncaught error.
+// Every save ends with a line under the buttons: the file saved, or a plain reason (a phone out of memory makes no JPG).
 let saving = false;
 function saveNote(text, bad = false) { const m = $('saveMsg'); m.className = bad ? 'err' : 'hint'; m.textContent = text; }
+function savedFx(fn) { // motion kit rows 3 + 17: Saved on the button for 2 s and a toast
+  const b = $(fn === saveSheet ? 'saveSheet' : 'savePhoto').querySelector('.kl-m-swap'), M = window.KlMotion; if (!M || !b) return; const was = b.textContent; M.swap(b, 'Saved'); M.toast('Saved to your phone'); setTimeout(() => M.swap(b, was), 2000); }
 async function once(fn) {
   if (saving) return;
   saving = true;
@@ -288,7 +289,7 @@ async function once(fn) {
   try {
     await waitPay();
     const name = await fn();
-    if (name) saveNote(`Saved ${name}. Find it in your Downloads or Files.${isPaid() ? '' : ' It carries the preview mark until you unlock.'}`);
+    if (name) { saveNote(`Saved ${name}. Find it in your Downloads or Files.${isPaid() ? '' : ' It carries the preview mark until you unlock.'}`); savedFx(fn); }
   } catch {
     saveNote('The file could not be made on this phone just now. Close other apps or tabs and tap Save again.', true);
   } finally { saving = false; $('savePhoto').disabled = $('saveSheet').disabled = false; }

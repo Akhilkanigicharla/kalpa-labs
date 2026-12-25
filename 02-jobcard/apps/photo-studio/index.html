@@ -21,10 +21,12 @@
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="tap.css">
+<link rel="stylesheet" href="motion.css">
 <link rel="stylesheet" href="styles.css">
 <script src="errors.js"></script>
 <script type="module" src="app.js"></script>
 <script src="tap.js" defer></script>
+<script src="motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -95,7 +97,7 @@
     <p id="liveTip" class="live-tip" role="status" aria-live="polite"></p>
     <div class="live-acts">
       <button type="button" id="liveShot" class="btn primary">Take photo</button>
-      <button type="button" id="liveFlip" class="btn">Switch camera</button>
+      <button type="button" id="liveFlip" class="btn">Flip camera</button>
       <button type="button" id="liveClose" class="btn">Close</button>
     </div>
   </dialog>
@@ -148,8 +150,8 @@
     <div class="paybox" id="payBox" aria-live="polite">
       <p id="payState" class="hint">Free preview: saved photos carry a light "Kalpa preview" mark so you can check the crop first.</p>
       <button class="btn wide" id="payRetry" type="button" hidden>Check again</button>
-      <a class="btn primary wide" id="payIn" href="/apps/pay/photo-in/">Remove the mark: ₹99 for 30 days</a>
-      <a class="quiet" id="payIntl" href="/apps/pay/photo-intl/">Paying from outside India: $4.99 with PayPal<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
+      <a class="btn primary wide" id="payIn" href="/apps/pay/photo-in/">Remove the mark for ₹99</a>
+      <a class="quiet" id="payIntl" href="/apps/pay/photo-intl/">Outside India? $4.99 with PayPal<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></a>
       <p class="hint" id="payNote">Unlimited clean photos and print sheets on this phone for 30 days. One payment, no subscription, no extra charges at checkout.</p>
       <details class="restore" id="restoreBox">
         <summary>Paid already? Restore with your payment ID<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
@@ -158,11 +160,11 @@
           <span class="lab">Payment ID (pay_ from the Razorpay email, or pp_ after a PayPal payment)</span>
           <input id="restoreId" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="44" placeholder="pay_">
         </label>
-        <button class="btn wide" id="restoreBtn" type="button">Restore</button>
+        <button class="btn wide" id="restoreBtn" type="button">Restore my 30 days</button>
         <p id="restoreMsg" class="hint" role="status" aria-live="polite"></p>
       </details>
     </div>
-    <button class="btn wide" id="savePhoto" type="button">Save photo (JPG)</button>
+    <button class="btn wide" id="savePhoto" type="button"><span class="kl-m-swap"><span>Save photo (JPG)</span></span></button>
 
     <label class="field">
       <span class="lab">Print sheet</span>
@@ -172,7 +174,7 @@
       </select>
     </label>
     <p id="sheetInfo" class="hint"></p>
-    <button class="btn wide" id="saveSheet" type="button">Save print sheet (JPG, 300 dpi)</button>
+    <button class="btn wide" id="saveSheet" type="button"><span class="kl-m-swap"><span>Save print sheet (JPG, 300 dpi)</span></span></button>
     <p class="hint">Print at 100% size ("actual size"), not "fit to page".</p>
     <p id="saveMsg" class="hint" role="status" aria-live="polite"></p>
   </section>

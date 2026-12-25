@@ -16,7 +16,7 @@ export function drawChecks(reasons) {
   const sum = summary(reasons);
   $('checkSum').textContent = sum.text;
   $('checkSum').className = sum.ok ? 'sum ok' : 'sum';
-  $('savePhoto').textContent = sum.ok ? 'Save photo (JPG)' : 'Save anyway (JPG)';
+  const lab = $('savePhoto').querySelector('.kl-m-swap') || $('savePhoto'); lab.textContent = ''; lab.append(Object.assign(document.createElement('span'), { textContent: sum.ok ? 'Save photo (JPG)' : 'Save anyway (JPG)' }));
 }
 export const toBlob = (c, q) => new Promise(r => c.toBlob(r, 'image/jpeg', q));
 export function download(blob, name) {

@@ -1,0 +1,12 @@
+{
+ "id": "A622",
+ "title": "Reel tools (5 skill packs, Instagram draft checker)",
+ "next": [
+  "change 302 is tested and waits for Akhil's merge; after merge release the crew claim A622. Freefall trial is on branch trial/freefall-2026-12-25, write-up 00-hq/research/freefall-2026-12-25.md, not switched on"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T01:44:28+00:00",
+ "pr": 302,
+ "at": "2026-12-25T01:44:28+00:00"
+}

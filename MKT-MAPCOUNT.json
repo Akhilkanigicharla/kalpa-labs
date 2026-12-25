@@ -1,11 +1,11 @@
 {
  "id": "MKT-MAPCOUNT",
- "title": "Count visits to the Map Story page",
+ "title": "Count visits to the Map Story page (goal: Rs 50,000 by March)",
  "next": [
-  "add the cookie-free counter used by tab-lifeboat (00-hq/site/netlify/functions/_tlb/count.mjs) to 00-hq/site/map-story/index.html and a map-story line in scorecard.py; site deploy needs Akhil's go"
+  "needs a site deploy: Akhil's go"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T07:14:39+00:00",
+ "touched": "2026-12-25T13:31:31+00:00",
  "at": "2026-12-25T07:14:39+00:00"
 }

@@ -13,7 +13,6 @@ Every morning at 08:15 IST, with no model call and no Claude session:
 Akhil adds a job in plain words with /task <words>; the brain says who has it. /brainpause stops all of it (Policy)."""
 import base64, json, re, urllib.request
 from datetime import datetime, timedelta
-
 import resources
 from money_note import ceo_note
 from util import IST, now_utc, parse_ts
@@ -28,8 +27,7 @@ TEAM_WORDS = [  # (words, team) for a job Akhil types: first match wins; code-li
     (r"\b(deal|amazon|affiliate)\b", "team", "b5"),
 ]
 OWNER = {"builder": "the free builder", "team": "the {world} team", "akhil": "you", "claude": "Claude"}
-BLOCK = {"open": "buy page is open; no sale yet, so it needs visitors", "closed": "buy page is closed to buyers",
-         "none": "no buy page yet"}
+BLOCK = {"open": "buy page is open; no sale yet, so it needs visitors", "closed": "buy page is closed to buyers", "none": "no buy page yet"}
 RANK = {"open": 0, "closed": 1, "none": 2}
 
 

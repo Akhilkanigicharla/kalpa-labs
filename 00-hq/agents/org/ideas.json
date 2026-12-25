@@ -2439,6 +2439,22 @@
    "rice": 0.0,
    "id": "IDEA0152",
    "at": "2026-12-25T05:31:15Z"
+  },
+  {
+   "title": "Activate Market Validation Analyst",
+   "kind": "process",
+   "why": "The Market Validation Analyst has 0 tasks and 0 good results, indicating a broken or unused workflow. Validating ideas before building them (using the 'free tools' constraint) prevents wasted effort on low-ROI products and ensures the 'exam kits' and 'BotBhai chatbots' are aligned with actual market demand, increasing professional credibility.",
+   "by": "rnd-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0153",
+   "at": "2026-12-25T05:40:58Z"
   }
  ]
 }

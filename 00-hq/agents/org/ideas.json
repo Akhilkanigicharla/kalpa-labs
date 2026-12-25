@@ -2723,6 +2723,38 @@
    "rice": 0.0,
    "id": "IDEA0170",
    "at": "2026-12-25T12:52:37Z"
+  },
+  {
+   "title": "Kalpa Trend API",
+   "kind": "api",
+   "why": "Trend scout completed 56 tasks with 32 marked good, showing a strong internal capability to collect and curate exam‑related trend data that can be packaged as a sellable API for ed‑tech platforms and schools.",
+   "by": "rnd-gate",
+   "reach": 3000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0171",
+   "at": "2026-12-25T13:29:56Z"
+  },
+  {
+   "title": "ExamKit Pro Browser Extension",
+   "kind": "extension",
+   "why": "Prototype engineer logged 49 tasks (21 good), indicating a proven rapid‑prototyping pipeline that can be turned into a polished browser extension to auto‑fill practice tests, reducing user friction and increasing paid conversions.",
+   "by": "rnd-gate",
+   "reach": 5000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0172",
+   "at": "2026-12-25T13:29:56Z"
   }
  ]
 }

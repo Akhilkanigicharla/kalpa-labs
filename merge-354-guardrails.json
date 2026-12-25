@@ -7,7 +7,7 @@
   "It is reorder + test hardening (no price/rule change), but a merge still needs his yes — do not merge on CI-green alone."
  ],
  "waits": "claude",
- "status": "open",
- "touched": "2026-12-25T11:49:39+00:00",
+ "status": "done",
+ "touched": "2026-12-25T12:17:27+00:00",
  "at": "2026-12-25T11:48:40+00:00"
 }

@@ -1,0 +1,12 @@
+{
+ "id": "A628-tracker-wait",
+ "title": "Study tracker: practice test loads or says why",
+ "next": [
+  "In 03-kits/tracker-app/web/app.js function loadPaper, add a 15 second limit to the fetch with AbortSignal.timeout. The existing catch already handles a failure. The file may not get longer"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:10:11+00:00",
+ "world": "b3",
+ "at": "2026-12-25T07:10:11+00:00"
+}

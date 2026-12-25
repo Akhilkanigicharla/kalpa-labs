@@ -7,6 +7,8 @@
     <meta name="manifest.open_in_tab" content="true" />
   <link rel="stylesheet" href="/tap.css">
 <script src="/tap.js" defer></script>
+<link rel="stylesheet" href="/motion.css">
+<script src="/motion.js" defer></script>
 </head>
   <body class="page">
     <main class="wrap">
@@ -16,14 +18,12 @@
         <span id="plan" class="pill">Free</span>
       </header>
       <div class="rule-dots" aria-hidden="true"></div>
-      <nav class="jump" aria-label="On this page">
-        <div><b>Your tabs</b><a href="#sessions">Saved</a><a href="#h-trash-a">Deleted</a><a href="#h-find-a">Find a tab</a><a href="#h-diff-a">What changed?</a></div>
-        <div><b>Backups</b><a href="#h-auto-a">Automatic snapshots</a><a href="#points-a">Restore points</a><a href="#h-file-a">Backup file</a><a href="#import">Import</a></div>
-        <div><b>Tools</b><a href="#h-tidy-a">Tidy tabs</a><a href="#share-a">Share &amp; invite</a><a href="#sched-a">Schedules</a><a href="#packs-a">Starter packs</a><a href="#auto-a">Auto groups</a></div>
-        <div><b>Plan and settings</b><a href="#pro">Pro &amp; pricing</a><a href="#h-restore">Restoring</a><a href="#h-priv-a">Privacy</a><a href="feedback.html?from=options">Feedback</a></div>
+      <!-- 25 Dec review: every section sits in one of seven groups; one group shows at a time (nav.ts), "Everything" shows all. -->
+      <nav class="jump groups" aria-label="On this page">
+        <button type="button" data-g="saved" aria-pressed="false">Saved</button><button type="button" data-g="protect" aria-pressed="false">Protect</button><button type="button" data-g="move" aria-pressed="false">Bring in and take out</button><button type="button" data-g="share" aria-pressed="false">Share</button><button type="button" data-g="tidy" aria-pressed="false">Tidy</button><button type="button" data-g="pro" aria-pressed="false">Pro</button><button type="button" data-g="settings" aria-pressed="false">Settings</button><button type="button" data-g="all" aria-pressed="false">Everything</button>
       </nav>
 
-      <section class="card proof" aria-labelledby="h-proof">
+      <section class="card proof" aria-labelledby="h-proof" data-group="saved">
         <h2 id="h-proof">Your tabs are safe</h2>
         <div class="stats">
           <div><b id="st-last">–</b><span>last auto-snapshot</span></div>
@@ -32,7 +32,7 @@
         </div>
         <p id="st-persist" class="hint"></p>
       </section>
-      <section id="sessions" class="card" aria-labelledby="h-list">
+      <section id="sessions" class="card" aria-labelledby="h-list" data-group="saved">
         <div class="row"><h2 id="h-list">Saved sessions</h2>
           <input id="q" type="search" placeholder="Search names, notes, #tags" aria-label="Search saved sessions by name, note or tag" /></div>
         <!-- v2.7 review: inside the list card, so it is in view wherever the page lands -->
@@ -42,7 +42,7 @@
         <ul id="list" class="sess-list" aria-live="polite"><li class="empty">Loading…</li></ul>
         <div class="row"><button id="list-more" type="button" class="secondary" hidden></button></div>
       </section>
-      <section id="edit" class="card" aria-labelledby="h-edit" hidden>
+      <section id="edit" class="card" aria-labelledby="h-edit" hidden data-group="saved">
         <div class="row"><h2 id="h-edit">Edit session</h2><button id="edit-done" type="button" class="ghost">Done</button></div>
         <label class="field" for="edit-name">Name</label>
         <div class="row"><input id="edit-name" type="text" maxlength="80" autocomplete="off" /><button id="edit-rename" type="button">Save name</button></div>
@@ -53,19 +53,19 @@
         <ul id="edit-tabs" class="sessions tabs" aria-live="polite"></ul>
         <button id="edit-more" type="button" hidden>Show more tabs</button>
       </section>
-      <section id="h-trash-a" class="card" aria-labelledby="h-trash">
+      <section id="h-trash-a" class="card" aria-labelledby="h-trash" data-group="saved">
         <h2 id="h-trash">Recently deleted</h2>
         <p class="hint">Deleted sessions stay here for 7 days, then they are gone for good.</p>
         <ul id="trash" class="sessions" aria-live="polite"><li class="empty">Loading…</li></ul>
         <div class="row"><button id="trash-empty" type="button" class="ghost" hidden>Empty Recently deleted</button></div>
       </section>
-      <section id="h-find-a" class="card" aria-labelledby="h-find">
+      <section id="h-find-a" class="card" aria-labelledby="h-find" data-group="saved">
         <h2 id="h-find">Find a tab</h2>
         <p>Search every tab in every saved session by words in its title or address.</p>
         <input id="find" type="search" placeholder="e.g. invoice flipkart" aria-label="Search all saved tabs" />
         <ul id="hits" class="sessions" aria-live="polite"></ul>
       </section>
-      <section id="h-diff-a" class="card" aria-labelledby="h-diff">
+      <section id="h-diff-a" class="card" aria-labelledby="h-diff" data-group="saved">
         <h2 id="h-diff">What changed?</h2>
         <p>See which pages you had open earlier and have closed since, from Tab Lifeboat's own snapshots. Reopen one or all of them.</p>
         <label for="diff-since">Compare with</label>
@@ -76,7 +76,7 @@
         <div class="row"><button id="diff-all" type="button" class="primary" hidden>Reopen all</button></div>
         <ul id="diff-list" class="sessions" aria-live="polite"></ul>
       </section>
-      <section id="h-auto-a" class="card" aria-labelledby="h-auto">
+      <section id="h-auto-a" class="card" aria-labelledby="h-auto" data-group="protect">
         <h2 id="h-auto">Automatic snapshots</h2>
         <p>Every <b id="every">5</b> minutes Tab Lifeboat quietly copies all open windows, tabs and tab groups. Nothing is closed.</p>
         <ul class="ticks">
@@ -85,10 +85,10 @@
         </ul>
       </section>
       <!-- v2.8 restore points (lib/points.ts, entrypoints/options/points-ui.ts) -->
-      <section id="points-a" class="card" aria-labelledby="h-points">
+      <section id="points-a" class="card" aria-labelledby="h-points" data-group="protect">
         <h2 id="h-points">Restore points</h2>
         <p>Copies kept apart from the 5-minute snapshots, so new snapshots never push them out. Each one is sealed and test-restored, so you know it will come back.</p>
-        <label class="check"><input id="pt-start" type="checkbox" /> When the browser starts: the tabs from before it closed or crashed</label>
+        <label class="check"><span class="kl-m-box"><input id="pt-start" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> When the browser starts: the tabs from before it closed or crashed</label>
         <label class="field" for="pt-limit">When my open tabs pass this many</label>
         <input id="pt-limit" type="number" min="10" max="2000" step="1" inputmode="numeric" placeholder="Off" />
         <label class="field" for="pt-daily">Every day at this time (Pro)</label>
@@ -100,7 +100,7 @@
         <p id="pt-msg" class="hint" role="status" aria-live="polite"></p>
         <ul id="pt-list" class="pt-list" aria-live="polite"></ul>
       </section>
-      <section id="h-file-a" class="card" aria-labelledby="h-file">
+      <section id="h-file-a" class="card" aria-labelledby="h-file" data-group="move">
         <h2 id="h-file">Backup file</h2>
         <p>One file with every saved session. Keep it in Drive, email it to yourself, or copy it to a new computer.</p>
         <p id="backup-age" class="hint" role="status" aria-live="polite"></p>
@@ -121,10 +121,10 @@
         <p>Only your passphrase opens it, on any computer. It is locked on this computer (AES-256) before it is saved.</p>
         <div class="lockbox">
           <label for="lf-pass">New passphrase (at least 10 characters)</label>
-          <input id="lf-pass" type="password" autocomplete="new-password" maxlength="500" />
+          <span class="pw"><input id="lf-pass" type="password" autocomplete="new-password" maxlength="500" /><button type="button" class="ghost pw-show" data-pw="lf-pass" aria-pressed="false" aria-label="Show passphrase">Show</button></span>
           <label for="lf-pass2">Type it again</label>
-          <input id="lf-pass2" type="password" autocomplete="new-password" maxlength="500" />
-          <label class="check"><input id="lf-ack" type="checkbox" /> I have written it down. If it is lost, locked backups can't be opened by anyone.</label>
+          <span class="pw"><input id="lf-pass2" type="password" autocomplete="new-password" maxlength="500" /><button type="button" class="ghost pw-show" data-pw="lf-pass2" aria-pressed="false" aria-label="Show passphrase">Show</button></span>
+          <label class="check"><span class="kl-m-box"><input id="lf-ack" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> I have written it down. If it is lost, locked backups can't be opened by anyone.</label>
           <button id="lf-go" type="button">Download locked file</button>
         </div>
         <p id="lf-msg" class="hint" role="status" aria-live="polite"></p>
@@ -136,7 +136,7 @@
         <div class="row exp"><button id="exp-md" type="button">Markdown</button><button id="exp-txt" type="button">Link list</button><button id="exp-csv" type="button">CSV</button><button id="exp-html" type="button">Bookmarks file</button></div>
         <p id="exp-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
-      <section id="import" class="card" aria-labelledby="h-import">
+      <section id="import" class="card" aria-labelledby="h-import" data-group="move">
         <h2 id="h-import">Move in from another tab saver</h2>
         <p>OneTab, Session Buddy, Toby (JSON), Pocket (CSV or HTML), Edge Collections (CSV, or Favorites exported as HTML), Arc and any Markdown list of links, and any browser's bookmarks file. Each bookmarks folder or Arc Space becomes a session. You see the count before anything is saved.</p>
         <label class="file">Open an export file (up to 20 MB)
@@ -146,7 +146,7 @@
         <p id="preview" class="hint" role="status" aria-live="polite"></p>
         <button id="doImport" type="button" disabled>Import</button>
       </section>
-      <section id="h-tidy-a" class="card" aria-labelledby="h-tidy">
+      <section id="h-tidy-a" class="card" aria-labelledby="h-tidy" data-group="tidy">
         <h2 id="h-tidy">Tidy tabs</h2>
         <p>Too many tabs open? Tab Lifeboat can rest the ones you aren't using and bring back tabs you snoozed. Nothing is ever closed without being saved first.</p>
         <label for="rest-after">Rest idle tabs (unload them to free memory; they stay in the tab strip)</label>
@@ -170,7 +170,7 @@
         <p class="hint">Right-click any page and pick Snooze this tab, or use the menu in the Tab Lifeboat button. Snoozed tabs come back in the background at the time you picked.</p>
         <ul id="snoozed" class="sessions" aria-live="polite"></ul>
       </section>
-      <section id="share-a" class="card" aria-labelledby="h-share">
+      <section id="share-a" class="card" aria-labelledby="h-share" data-group="share">
         <h2 id="h-share">Share tabs and invite friends</h2>
         <p>Every saved session and tab group has a <b>Share</b> button: send it on WhatsApp, Telegram, email or as a QR code, and your friend opens all the tabs in one tap. No account needed, and Tab Lifeboat doesn't store them. <a href="welcome.html#demo">See how it works</a></p>
         <h3 class="sub-h">Open a link someone sent you</h3>
@@ -193,7 +193,7 @@
         </div>
         <p id="invite-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
-      <section id="sched-a" class="card" aria-labelledby="h-sched">
+      <section id="sched-a" class="card" aria-labelledby="h-sched" data-group="tidy">
         <h2 id="h-sched">Open tabs on a schedule</h2>
         <p>Open a saved session at a set time, like your Work tabs at 9:00 on weekdays, and save and close them when the day ends. Tomorrow they open just as you left them. Free has 1 schedule; Pro has 20.</p>
         <ul id="sched-list" class="sched-list" aria-live="polite"><li class="empty">No schedules yet.</li></ul>
@@ -211,16 +211,16 @@
           <p id="sched-msg" class="hint" role="status" aria-live="polite"></p>
         </form>
       </section>
-      <section id="packs-a" class="card" aria-labelledby="h-packs">
+      <section id="packs-a" class="card" aria-labelledby="h-packs" data-group="share">
         <h2 id="h-packs">Starter packs</h2>
         <p>Ready-made tab groups. Add one to your saved sessions, open it as a coloured group, and share it with a friend.</p>
         <ul id="packs" class="packs"></ul>
         <p id="packs-msg" class="hint" role="status" aria-live="polite"></p>
       </section>
-      <section id="auto-a" class="card" aria-labelledby="h-auto-g">
+      <section id="auto-a" class="card" aria-labelledby="h-auto-g" data-group="tidy">
         <h2 id="h-auto-g">Group tabs automatically</h2>
         <p>Tell Tab Lifeboat which sites belong together, and new tabs from those sites go straight into their tab group. Nothing is closed or moved out of a group you made.</p>
-        <label class="check-row"><input id="auto-on" type="checkbox" /> Group new tabs by these rules</label>
+        <label class="check-row"><span class="kl-m-box"><input id="auto-on" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> Group new tabs by these rules</label>
         <ul id="auto-list" class="sched-list" aria-live="polite"><li class="empty">No rules yet.</li></ul>
         <form id="auto-form" class="sched-form" novalidate>
           <label for="auto-title">Group name</label>
@@ -233,7 +233,7 @@
           <p id="auto-msg" class="hint" role="status" aria-live="polite"></p>
         </form>
       </section>
-      <section id="pro" class="card pro" aria-labelledby="h-pro">
+      <section id="pro" class="card pro" aria-labelledby="h-pro" data-group="pro">
         <h2 id="h-pro">Tab Lifeboat Pro: backups that look after themselves</h2>
         <p id="trial-state" class="trial-state" role="status" aria-live="polite">Pro · opens soon</p>
         <div class="row plan-row"><button id="prices-open" type="button" class="secondary" hidden>Extend or change your plan</button></div>
@@ -266,7 +266,7 @@
             <p id="drive-msg" class="hint" role="status" aria-live="polite"></p>
             <p id="verify-state" class="hint" role="status" aria-live="polite" hidden></p>
             <div class="row"><button id="drive-check" type="button" class="ghost" hidden>Check my backup</button></div>
-            <label class="check" id="sync-row" hidden><input id="sync-on" type="checkbox" /> Sync saved sessions between my computers</label>
+            <label class="check" id="sync-row" hidden><span class="kl-m-box"><input id="sync-on" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> Sync saved sessions between my computers</label>
             <p id="sync-state" class="hint" role="status" aria-live="polite" hidden></p>
             <div class="row"><button id="sync-now" type="button" class="ghost" hidden>Sync now</button></div>
             <details id="lock-box" hidden>
@@ -275,10 +275,10 @@
               <p id="lock-state" class="hint" role="status" aria-live="polite"></p>
               <div id="lock-form" class="stack">
                 <label for="lock-pass">New passphrase (at least 10 characters)</label>
-                <input id="lock-pass" type="password" autocomplete="new-password" maxlength="500" />
+                <span class="pw"><input id="lock-pass" type="password" autocomplete="new-password" maxlength="500" /><button type="button" class="ghost pw-show" data-pw="lock-pass" aria-pressed="false" aria-label="Show passphrase">Show</button></span>
                 <label for="lock-pass2">Type it again</label>
-                <input id="lock-pass2" type="password" autocomplete="new-password" maxlength="500" />
-                <label class="check"><input id="lock-ack" type="checkbox" /> I have written it down. If it is lost, locked backups can't be opened by anyone.</label>
+                <span class="pw"><input id="lock-pass2" type="password" autocomplete="new-password" maxlength="500" /><button type="button" class="ghost pw-show" data-pw="lock-pass2" aria-pressed="false" aria-label="Show passphrase">Show</button></span>
+                <label class="check"><span class="kl-m-box"><input id="lock-ack" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> I have written it down. If it is lost, locked backups can't be opened by anyone.</label>
                 <button id="lock-on" type="button" class="primary">Lock my backups</button>
               </div>
               <button id="lock-off" type="button" class="ghost" hidden>Stop locking new backups</button>
@@ -286,7 +286,7 @@
             </details>
             <p class="hint" data-firefox="Google Drive backup is not in the Firefox version yet. Your tabs stay on this computer.">Saved in a hidden Tab Lifeboat folder in your own Google Drive. Only Tab Lifeboat can open it. Kalpa Labs never sees your tabs. Works in Chrome, Edge and Brave.</p>
           </section>
-          <label class="check"><input id="daily" type="checkbox" /> Save a backup file every day</label>
+          <label class="check"><span class="kl-m-box"><input id="daily" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> Save a backup file every day</label>
           <p id="daily-msg" class="hint" role="status" aria-live="polite"></p>
           <p id="clean-preview" class="hint" role="status" aria-live="polite"></p>
           <div class="row"><button id="clean-dupes" type="button">Close duplicates</button><button id="clean-stale" type="button">Duplicates + unused for a week</button></div>
@@ -328,9 +328,9 @@
         <div class="row"><button id="key-off" type="button" class="ghost" hidden>Remove the key from this computer</button></div>
         <p class="hint">Saving, restoring, imports, the last 3 snapshots and the backup file stay free forever, with no tab limit. If Pro ends, nothing you saved is deleted: snapshots made during Pro are kept for their full 90 days.</p>
       </section>
-      <section class="card" aria-labelledby="h-restore">
+      <section class="card" aria-labelledby="h-restore" data-group="protect">
         <h2 id="h-restore">Restoring</h2>
-        <label class="check"><input id="dupes" type="checkbox" /> Open duplicates anyway</label>
+        <label class="check"><span class="kl-m-box"><input id="dupes" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> Open duplicates anyway</label>
         <p id="dupes-msg" class="hint" role="status" aria-live="polite">Off: Restore skips pages that are already open, so nothing opens twice.</p>
 <label class="field" for="lang">Language</label>
         <select id="lang" translate="no"><option value="auto">Auto</option><option value="en">English</option><option value="ro">Română</option><option value="es">Español</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="pt">Português</option><option value="hi">हिन्दी</option><option value="it">Italiano</option><option value="id">Bahasa Indonesia</option><option value="pl">Polski</option><option value="tr">Türkçe</option><option value="ru">Русский</option><option value="ja">日本語</option></select>
@@ -338,11 +338,11 @@
         <p>Right-click the Tab Lifeboat icon to save all tabs, this window, or the tabs you selected. Keyboard shortcut: <b id="shortcut">Alt+Shift+Y</b>.</p>
         <button id="shortcut-change" type="button" class="ghost">Change the shortcut</button>
       </section>
-      <section id="h-priv-a" class="card" aria-labelledby="h-priv">
+      <section id="h-priv-a" class="card" aria-labelledby="h-priv" data-group="settings">
         <h2 id="h-priv">Privacy</h2>
         <p data-firefox="Your tabs stay on this computer. No account and no ads. Tab Lifeboat only uses the tabs, tab groups, alarms, storage and right-click menu permissions. Pro's daily backup file also asks for Downloads permission, only when you turn it on. Usage counts and feedback are sent only after Firefox asks you and you allow it.">Your tabs stay on this computer. No account and no ads. Tab Lifeboat only uses the tabs, tab groups, alarms, storage, right-click menu and site-icon (favicon) permissions; site icons come from Chrome's own cache, so no website is contacted. Pro's daily backup file also asks for Downloads permission, and Google Drive backup asks to use your Google account, each only when you turn it on. Drive backups go to a hidden folder in your own Google Drive; Kalpa Labs never receives them.</p>
         <h3 class="sub">Usage insights</h3>
-        <label class="check"><input id="insights-on" type="checkbox" /> Share anonymous usage counts to help us improve Tab Lifeboat</label>
+        <label class="check"><span class="kl-m-box"><input id="insights-on" type="checkbox" /><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="none" d="M3.5 8.5l3 3 6-6.5"/></svg></span> Share anonymous usage counts to help us improve Tab Lifeboat</label>
         <details class="what"><summary>Exactly what is shared</summary>
           <p class="hint">Only when the box is ticked: which features are used (for example "saved a window", "restored", "opened one tab"), rounded counts (for example "26–50 tabs"), the Tab Lifeboat and browser version, your plan, days since install, and the country your connection comes from. Each event carries a random ID made on this computer. <b>Never</b> your tabs, web addresses, page titles, session names, searches or anything you type. Sent to Kalpa Labs' PostHog project in the EU, with IP addresses discarded. Unticking deletes anything not yet sent.</p>
           <p class="hint">If something fails, it also says which part failed and a short fixed reason, such as "Drive backup: offline". Never the error text.</p>

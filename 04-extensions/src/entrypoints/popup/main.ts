@@ -9,7 +9,7 @@ import { findOpen } from "../../lib/sites";
 import { backupReminder, clock, quietStart } from "../../lib/tools";
 import "./style.css"; import "./extras";   // v2.8 restore point line + Someday card
 import { translate } from "../../lib/i18n";
-import { startI18n } from "../../lib/i18n-dom";
+import { startI18n } from "../../lib/i18n-dom"; import { countTo, reveal } from "../../lib/motion";
 void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#snooze option, #focus option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
@@ -35,11 +35,11 @@ async function refresh() {
   const r = await send<{ sessions: Row[] }>({ type: "list" });
   if (!r.ok) { $("list").replaceChildren(Object.assign(document.createElement("li"), { className: "empty", textContent: r.error || "Could not load. Close and open again." })); return; }
   const rows = r.sessions ?? [];
-  $("count").textContent = rows.length ? n(rows.length) : "";
+  countTo($("count"), rows.length, true);
   renderSessions($("list"), rows, {
     send, refresh, where: "popup", track, limit: 12,
     deleted: (row) => toast(`Deleted "${short(row.name)}".`, { label: "Undo", run: async () => { const x = await send({ type: "undelete", id: row.id }); await refresh(); return x.ok ? "Put back." : (x.error || "Could not undo."); } }),
-  }, "No saved sessions yet. Tab Lifeboat also takes a snapshot every 5 minutes on its own.");
+  }, "No saved sessions yet. Tab Lifeboat also takes a snapshot every 5 minutes on its own."); reveal($("list"));
 }
 
 // ---- what to save: all tabs, this window, or the selected tabs. Counts come from the open tabs right now.
@@ -103,7 +103,7 @@ async function status() {
   if (lic.ok && (lic.phase === "soon" || lic.phase === "grace" || lic.phase === "ended")) {
     const d = (t: number | null) => new Date(t ?? 0).toLocaleDateString(document.documentElement.lang || "en-GB", { day: "numeric", month: "short" });
     $("trial").hidden = false;
-    $("trial").textContent = lic.phase === "soon" ? `Pro renews or ends on ${d(lic.endsAt)} · Details` : lic.phase === "grace" ? `Pro renewal processing · on until ${d(lic.graceUntil)}` : `Pro ended on ${d(lic.endsAt)} · See Pro`;
+    $("trial").textContent = lic.phase === "soon" ? `Pro ends on ${d(lic.endsAt)} · Details` : lic.phase === "grace" ? `Pro renewal processing · on until ${d(lic.graceUntil)}` : `Pro ended on ${d(lic.endsAt)} · See Pro`;
   }
   $("stale").hidden = r.stale == null; $("healed").hidden = !r.healed; if (r.healed) $("healed").textContent = r.healed === 1 ? "Your browser emptied Tab Lifeboat's storage, so 1 saved session was brought back from the spare copy." : `Your browser emptied Tab Lifeboat's storage, so ${r.healed} saved sessions were brought back from the spare copy.`;
   if (r.stale != null) $("stale-msg").textContent = `Auto-save hasn't run since ${clock(r.stale)}. Your saved sessions are fine; save now to be safe.`;

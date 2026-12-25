@@ -53,3 +53,81 @@ pass (new); 10 reason above it pass; 11-13 n/a; 14 privacy link on the page pass
 - `slopcheck.py --dir 02-jobcard/apps/photo-studio` runs in the quality workflow on every push.
 - `node 00-hq/design/polishcheck.mjs` covers this app (8 machine rows).
 - `npm test` (75 tests) and `test/live_guide.py` (real Chromium, fake camera) in CI.
+
+## The 69 eye rules, judged on phone pictures (25 Dec 2026)
+
+Judged by Claude on 390 px pictures of the first screen, the result screen and the live guide or dashboard. The standard asks for a reviewer from another model family; none was available in this session, so a second look by one is still owed.
+
+69 of 69 judged: 28 pass, 41 do not apply (reason given), 0 miss; 0 not judged this round.
+
+| No. | Rule | Result | Why |
+|---|---|---|---|
+| 64 | Optimistic UI | pass | the preview redraws the moment the box moves |
+| 65 | Skeleton loaders | pass | the finished preview shimmers while the face finder works |
+| 66 | Command palette | n/a | the rule says not for phone-first screens |
+| 68 | Loading and empty states | pass | rules load with Retry; 'Finding your face' status |
+| 69 | Autosave | pass | the chosen document is remembered |
+| 70 | Debouncing | n/a | no search box |
+| 71 | Throttling | pass | one save at a time; a double tap gives one file |
+| 72 | Smart form validation | pass | payment ID: message beside the box, text kept |
+| 73 | Bulk actions | n/a | no lists to act on in bulk |
+| 74 | Data table | n/a | no tables |
+| 75 | Advanced filtering | n/a | nothing to filter |
+| 76 | Keyboard shortcuts | n/a | phone tool; the rule is for desktop apps |
+| 77 | Tier indicators | pass | free preview mark and what unlocks it said in words |
+| 78 | Onboarding capture | n/a | no sign-up |
+| 79 | Referral pages | n/a | not live yet; the rule says only once live |
+| 82 | Destructive action protection | n/a | nothing is deleted |
+| 83 | Graceful error recovery | pass | plain reason + 'tap Save again'; works offline after the first visit |
+| 84 | Fewer alignment lines | pass | one left edge per card on the phone pictures |
+| 87 | Shades of one hue | pass | greens plus the world teal of the step numbers |
+| 89 | Eased gradients | pass | no hard gradient bands |
+| 91 | Fade overlaps as a group | pass | only the toast fades |
+| 92 | Highlights stick out | pass | one green button per screen part |
+| 93 | Use the design system | pass | Kalpa type and tokens |
+| 97 | Urgency in words | pass | every warning says what to do in words |
+| 99 | Tint shadows on colour | pass | shadows are tinted with the accent |
+| 101 | 3D tilt | n/a | rule is for sales-page product cards |
+| 102 | Number pop-in | n/a | no totals |
+| 103 | Text state swap | pass | Save → Saved |
+| 104 | Confetti | pass | once, when a payment completes |
+| 105 | Plus reveal | n/a | rule says skip on public pages |
+| 106 | Icon swap | n/a | no on/off icon button |
+| 107 | Success check | pass | tick beside 'Check and save' |
+| 108 | Avatar group | n/a | no team or people |
+| 109 | Card stack | n/a | no plan tiers or notes to stack |
+| 110 | Error shake | pass | wrong payment ID shakes the box |
+| 111 | Input clear | n/a | no search or long text box |
+| 112 | Skeleton reveal | pass | preview reveal after the finder |
+| 113 | Text reveal | n/a | optional hero effect; skipped to keep the result picture first |
+| 114 | Shimmer text | n/a | no 'Thinking…' wait |
+| 115 | Organic shimmer | pass | organic shimmer on the photo |
+| 116 | Dropdown morph | n/a | 14 documents fit the phone's own picker |
+| 117 | Toast | pass | 'Saved to your phone', at the top |
+| 118 | Like button | n/a | nothing to favourite |
+| 119 | Learn more hover | n/a | no 'Learn more' links |
+| 120 | Checkbox check | n/a | the two tick boxes are edit options, not consent or lists |
+| 121 | Accordion | pass | full rule, countries not offered, tips in full |
+| 122 | Bell ring | n/a | no owner alerts |
+| 123 | Liquid tabs | n/a | no product switcher |
+| 124 | Dynamic island | n/a | the rule itself says keep the plain web way |
+| 125 | Velocity slider | n/a | same |
+| 126 | Voice record | n/a | rule says build later |
+| 127 | Reaction pick | n/a | same as row 118 |
+| 128 | Toast stack | n/a | one confirmation at a time |
+| 129 | Pull to refresh | n/a | rule says never hijack scroll |
+| 130 | Drag to reorder | n/a | rule says build later |
+| 131 | Pattern unlock | n/a | never used |
+| 132 | Undo countdown | n/a | nothing to undo |
+| 133 | Slide to confirm | n/a | payment happens on the shared pay page |
+| 134 | Typing bubble | n/a | no chat |
+| 135 | Tilt card | n/a | same as row 101 |
+| 136 | Long-press menu | n/a | rule says keep a visible menu |
+| 137 | Battery charge | pass | rule-check progress bar on the result |
+| 138 | Streak flame | n/a | no study streak |
+| 139 | Command palette (owner) | n/a | owner tools only |
+| 140 | Swipe to delete | n/a | no lists |
+| 143 | No thank-you | pass | payment complete says what is unlocked and until when |
+| 150 | Reason to fill it in | pass | restore box says what you get back |
+| 152 | No text back | n/a | no messages sent to customers |
+| 153 | Hidden below the fold | pass | the first button is on the first screen |

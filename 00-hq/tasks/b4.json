@@ -898,7 +898,7 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
-  "details": "Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
+  "details": "Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft incorrectly claims Pro features (Drive backup, cross‑device restore) are available, but they are not yet built and should be marked UNKNOWN.",
   "status": "todo",
   "read": [
    "04-extensions/README.md",
@@ -908,7 +908,19 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "a draft that passes the facts check and a second model",
-  "updated": "2026-12-25T12:24:23Z",
+  "updated": "2026-12-25T15:22:52Z",
+  "kind": "long",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "tries": 1,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-tlb-help-pages.md",
+  "editor_fix": 1,
   "last_error": "no model answered"
  },
  {
@@ -919,7 +931,22 @@
   "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
   "status": "todo",
-  "created": "2026-12-25T04:47:49+00:00"
+  "created": "2026-12-25T04:47:49+00:00",
+  "updated": "2026-12-25T14:50:34Z",
+  "kind": "reasoning",
+  "model": "openai/gpt-oss-120b",
+  "vmodel": "qwen/qwen3.8-27b",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 5,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark specific UI paths (e.g., \"Settings → History\", \"Sync across devices\") as UNVERIFIED; they are not in the repo files.\n- Remove \"UNKNOWN\" labels; use \"UNVERIFIED\" as per KALPA RULES.\n- Clarify \"free 14-day pilot\" vs \"free plan\"; repo says \"Tab Lifeboat free plan\" exists, but \"14-day pilot\" is not explicitly defined in the provided text (though BotBhai has a pilot, Tab Lifeboat's \"free plan\" is listed under \"Free today\"). Ensure consistency with \"Free today: ... Tab Lifeboat free plan\".\n- \"First-10 early-list\" is not in the repo; mark as UNVERIFIED or remove if not a decided fact.\n- Ensure \"Pro\" features (12 slots) are clearly marked as decided facts from COMPANY FACTS, but specific UI behaviors (like \"advanced restore options\") are UNVERIFIED.",
+  "draft_prev": "**Tab Lifeboat – Quick‑Help (≤ 80 words each)**  \n\n1. **Tabs vanished after a crash** – Tab Lifeboat auto‑saves sessions every few minutes. After restarting Chrome, open the extension and tap **Recover last session**. If nothing appears, go to **Settings → History** and enable **Show saved sessions**. (If auto‑save is disabled, you must turn it on – UNKNOWN).  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n2. **Restore a single window** – Open Tab Lifeboat, find the **Saved Windows** section, click the window name you need, then press **Restore**. Only windows saved before closing are listed; windows beyond the free‑plan limit may not appear – UNKNOWN.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n3. **Move tabs to another computer** – Install Tab Lifeboat on the new device, sign in with your Kalpa account, and enable **Sync across devices** in Settings. Your saved tabs will populate under **My Tabs**. Free core sync is limited to three slots – UNKNOWN for higher limits.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n4. **Import from OneTab** – In OneTab, choose **Export → Copy URLs**. Open Tab Lifeboat, click **Import from OneTab**, paste the list, and hit **Add**. Imported tabs count against your current plan’s slot limit – UNKNOWN for exact numbers.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n5. **What Free vs. Pro keeps** – **Free core**: up to 3 tab slots, auto‑save, basic restore, local‑device sync. **Pro**: up to 12 slots, cross‑device sync, advanced restore options, priority backup. Detailed feature matrix is in the Business doc – UNKNOWN for any additional items.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*",
+  "best_rank": 14
  },
  {
   "id": "W-chats-help-pages",
@@ -936,6 +963,78 @@
   "created": "2026-12-25T07:12:19+00:00",
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
-  "proof": "five answers, each naming its file"
+  "proof": "five answers, each naming its file",
+  "updated": "2026-12-25T14:53:12Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "W-first-eng-integration",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Integration engineer (Engineering): What is left before Tab Lifeboat Pro can take a payment",
+  "details": "Read the five payment functions: what is built, what a test proves, which setting is missing and who sets it. No code or price changes. read: 00-hq/site/netlify/functions/tlb-buy.mjs, 00-hq/site/netlify/functions/tlb-key.mjs, 00-hq/site/netlify/functions/tlb-webhook.mjs, 04-extensions/BUSINESS.md proof: a checklist with who and which file checked by: eng-code-reviewer target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/netlify/functions/tlb-buy.mjs",
+   "00-hq/site/netlify/functions/tlb-key.mjs",
+   "00-hq/site/netlify/functions/tlb-webhook.mjs",
+   "04-extensions/BUSINESS.md"
+  ],
+  "created": "2026-12-25T12:50:28+00:00",
+  "role": "eng-integration",
+  "checker": "eng-code-reviewer",
+  "proof": "a checklist with who and which file"
+ },
+ {
+  "id": "W-first-sales-renewals",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
+  "details": "Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short. read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md proof: three texts that match the price list checked by: sales-deal-desk target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "04-extensions/BUSINESS.md",
+   "00-hq/worldwide-readiness.md"
+  ],
+  "created": "2026-12-25T12:51:28+00:00",
+  "role": "sales-renewals",
+  "checker": "sales-deal-desk",
+  "proof": "three texts that match the price list"
+ },
+ {
+  "id": "W-first-cs-success",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Customer success manager (Customer): What the first 10 minutes of a new Tab Lifeboat user should feel like",
+  "details": "From the readme and listing: the three moments that make a user stay and what the extension shows at each. read: 04-extensions/README.md, 04-extensions/store/listing.md proof: three moments, each tied to a screen we have checked by: cs-gate target: quality; product: Tab Lifeboat; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "04-extensions/README.md",
+   "04-extensions/store/listing.md"
+  ],
+  "created": "2026-12-25T12:52:28+00:00",
+  "role": "cs-success",
+  "checker": "cs-gate",
+  "proof": "three moments, each tied to a screen we have"
+ },
+ {
+  "id": "W-first-mkt-pr",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "PR and communications (Marketing): A launch note for the next Tab Lifeboat version",
+  "details": "One page a tech writer could use as is: what it does, what is free, who made it. Only facts in the listing. read: 04-extensions/store/listing.md, 04-extensions/README.md proof: every claim has its listing line checked by: mkt-gate target: marketing; product: Tab Lifeboat; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "04-extensions/store/listing.md",
+   "04-extensions/README.md"
+  ],
+  "created": "2026-12-25T12:53:28+00:00",
+  "role": "mkt-pr",
+  "checker": "mkt-gate",
+  "proof": "every claim has its listing line"
  }
 ]

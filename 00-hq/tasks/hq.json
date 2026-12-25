@@ -2840,5 +2840,275 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/W-first-reply-set.md"
+ },
+ {
+  "id": "W-first-mkt-ads",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
+  "details": "A plan with a stop rule, for Sir to say yes or no. Nothing is spent. read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md proof: one plan, one stop rule, cost shown as a choice checked by: mkt-gate target: marketing; product: All open products; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/status/money-loop.json",
+   "00-hq/marketing/REACH-PLAN-2026-12-17.md"
+  ],
+  "created": "2026-12-25T12:55:28+00:00",
+  "role": "mkt-ads",
+  "checker": "mkt-gate",
+  "proof": "one plan, one stop rule, cost shown as a choice",
+  "updated": "2026-12-25T15:23:09Z",
+  "kind": "mkt_plan",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "facts_check",
+  "lint_last": [
+   "price ₹500 is not in the price files or the repo files given",
+   "price ₹350 is not in the price files or the repo files given"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- price ₹500 is not in the price files or the repo files given\n- price ₹350 is not in the price files or the repo files given",
+  "draft_prev": "Sir—if we spend ₹1,000, we don't test the waters. We dive.\n\n**The Ad Test Plan**\n\n*   **Budget**—₹1,000 (Source: Task)\n*   **Target**—Map Story + Chart Story bundle (₹499) (Source: COMPANY FACTS)\n*   **Platform**—Instagram Reels (India only)\n*   **Why**—Visual impact. A moving map—instant hook. High intent. Low friction.\n*   **Stop rule**—Zero sales after ₹500 spent. Or CPA > ₹350.\n\n**Creative Note**\nMust state: Requires paid Claude plan with code execution.\n\nReady for your yes.",
+  "best_rank": -2,
+  "last_error": "no model answered"
+ },
+ {
+  "id": "W-first-sales-deal-desk",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Deal desk (Sales): One price sheet, checked against every file",
+  "details": "Compare the locked price list with the price in each product file and list every mismatch. read: 00-hq/agents/company-facts.md, 04-extensions/BUSINESS.md, 00-hq/site/llms.txt, 08-microapps/qr/README.md proof: each mismatch quotes both files checked by: exec-gatekeeper target: money; product: All products; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/company-facts.md",
+   "04-extensions/BUSINESS.md",
+   "00-hq/site/llms.txt",
+   "08-microapps/qr/README.md"
+  ],
+  "created": "2026-12-25T12:56:28+00:00",
+  "role": "sales-deal-desk",
+  "checker": "exec-gatekeeper",
+  "proof": "each mismatch quotes both files",
+  "updated": "2026-12-25T14:24:22Z",
+  "last_error": "no model answered"
+ },
+ {
+  "id": "W-first-rnd-revenue-modeller",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Revenue modeller (R&D (money research)): How many buyers pay back one hour of work, product by product",
+  "details": "Price minus payment fee for each product, then buyers needed for ₹10,000. No forecast of how many will buy. read: 00-hq/agents/company-facts.md, 00-hq/worldwide-readiness.md, 00-hq/status/money-loop.json proof: every sum shown so it can be checked checked by: rnd-gate target: money; product: All products; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/company-facts.md",
+   "00-hq/worldwide-readiness.md",
+   "00-hq/status/money-loop.json"
+  ],
+  "created": "2026-12-25T12:57:28+00:00",
+  "role": "rnd-revenue-modeller",
+  "checker": "rnd-gate",
+  "proof": "every sum shown so it can be checked"
+ },
+ {
+  "id": "W-first-fin-tax",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Tax (GST and VAT) (Finance): What changes in tax the day PayPal opens",
+  "details": "From our own tax note only: India, EU, UK and US, one line each, and what Sir must decide. AI review, not a tax adviser's opinion. read: 00-hq/worldwide-readiness.md, 00-hq/research/worldwide-2026-12-22/legal-tax.md proof: each line cites the note checked by: fin-auditor target: money; product: Sales abroad; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/worldwide-readiness.md",
+   "00-hq/research/worldwide-2026-12-22/legal-tax.md"
+  ],
+  "created": "2026-12-25T12:58:28+00:00",
+  "role": "fin-tax",
+  "checker": "fin-auditor",
+  "proof": "each line cites the note"
+ },
+ {
+  "id": "W-first-rnd-idea-generator",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Idea generator (R&D (money research)): Three products we could sell worldwide from parts we already have",
+  "details": "Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test. read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json proof: three ideas, each reusing a named part checked by: rnd-gate target: money; product: New products; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/research/money-ways-2026-11-11.md",
+   "08-microapps/README.md",
+   "00-hq/status/money-loop.json"
+  ],
+  "created": "2026-12-25T13:00:28+00:00",
+  "role": "rnd-idea-generator",
+  "checker": "rnd-gate",
+  "proof": "three ideas, each reusing a named part"
+ },
+ {
+  "id": "W-first-design-motion",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Motion and interaction designer (Design): Which taps still give no feedback",
+  "details": "From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state. read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css proof: a list of controls by page checked by: design-critic target: quality; product: Every product page; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/design/tap.css",
+   "00-hq/design/MOTION-20.md",
+   "08-microapps/qr/styles.css"
+  ],
+  "created": "2026-12-25T13:01:28+00:00",
+  "role": "design-motion",
+  "checker": "design-critic",
+  "proof": "a list of controls by page"
+ },
+ {
+  "id": "W-first-eng-database",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Database engineer (Engineering): Which stored data has no backup",
+  "details": "From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose. read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md proof: one row per database checked by: eng-code-reviewer target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   ".github/workflows/db-backup.yml",
+   ".github/workflows/qr-backup.yml",
+   "00-hq/backups/README.md"
+  ],
+  "created": "2026-12-25T13:03:28+00:00",
+  "role": "eng-database",
+  "checker": "eng-code-reviewer",
+  "proof": "one row per database"
+ },
+ {
+  "id": "W-first-exec-chief-of-staff",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Chief of staff (Executive and PMO): One honest page: what we promised Sir and where it stands",
+  "details": "From the open work list and handover: every open promise with owner, next step and proof needed. Oldest first. read: 00-hq/HANDOVER-25DEC.md, 00-hq/READINESS.md proof: every line has an owner and a next step checked by: exec-gatekeeper target: quality; product: Company; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/HANDOVER-25DEC.md",
+   "00-hq/READINESS.md"
+  ],
+  "created": "2026-12-25T13:04:28+00:00",
+  "role": "exec-chief-of-staff",
+  "checker": "exec-gatekeeper",
+  "proof": "every line has an owner and a next step"
+ },
+ {
+  "id": "W-first-exec-dri-keeper",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Owner registry keeper (Executive and PMO): One named owner for each product",
+  "details": "From the role list: who owns each live product, who checks it, and which has nobody. read: 00-hq/agents/org/roles.json#L1-L60, 00-hq/status/money-loop.json proof: no product without an owner or a clear gap checked by: exec-gatekeeper target: quality; product: Company; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/org/roles.json#L1-L60",
+   "00-hq/status/money-loop.json"
+  ],
+  "created": "2026-12-25T13:05:28+00:00",
+  "role": "exec-dri-keeper",
+  "checker": "exec-gatekeeper",
+  "proof": "no product without an owner or a clear gap"
+ },
+ {
+  "id": "W-first-product-gate",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
+  "details": "Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons. read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md proof: pass or send back, with the missing line named checked by: exec-gatekeeper target: quality; product: Company; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "03-kits/gate-2027/README.md",
+   "03-kits/ACCEPTANCE.md"
+  ],
+  "created": "2026-12-25T13:06:28+00:00",
+  "role": "product-gate",
+  "checker": "exec-gatekeeper",
+  "proof": "pass or send back, with the missing line named"
+ },
+ {
+  "id": "W-first-cs-gate",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Customer reviewer (Customer): Five rules every customer reply must pass",
+  "details": "Written from our refund page and facts, with one good and one bad example each. read: 00-hq/agents/company-facts.md, 00-hq/site/refunds.html proof: five rules, ten examples checked by: exec-gatekeeper target: quality; product: All products; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/company-facts.md",
+   "00-hq/site/refunds.html"
+  ],
+  "created": "2026-12-25T13:07:28+00:00",
+  "role": "cs-gate",
+  "checker": "exec-gatekeeper",
+  "proof": "five rules, ten examples"
+ },
+ {
+  "id": "W-first-cs-incident-comms",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Incident communications (Customer): What we tell buyers when payments or downloads break",
+  "details": "Three ready messages: we know, we are fixing it, it is fixed. Drafts only. read: 00-hq/launch/ROLLBACK.md, 00-hq/agents/company-facts.md proof: three messages under 60 words each checked by: cs-gate target: quality; product: All products; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/launch/ROLLBACK.md",
+   "00-hq/agents/company-facts.md"
+  ],
+  "created": "2026-12-25T13:08:28+00:00",
+  "role": "cs-incident-comms",
+  "checker": "cs-gate",
+  "proof": "three messages under 60 words each"
+ },
+ {
+  "id": "W-first-eng-ml",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "LLM and ML engineer (Engineering): Why so many agent drafts are sent back",
+  "details": "Read this week's judge notes and count the reasons. Name the one change to instructions that would save most. read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200 proof: counts by reason that add up checked by: eng-code-reviewer target: tech; product: Agents; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/README.md#L1-L80",
+   "00-hq/tasks/marketing.json#L1-L200"
+  ],
+  "created": "2026-12-25T13:09:28+00:00",
+  "role": "eng-ml",
+  "checker": "eng-code-reviewer",
+  "proof": "counts by reason that add up"
+ },
+ {
+  "id": "W-first-eng-sre",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "SRE and DevOps (Engineering): Which jobs have nobody watching them",
+  "details": "Compare the health checks with the job list and name each unwatched one. read: 00-hq/status/health-checks.json, 00-hq/RUNS-WITHOUT-CLAUDE.md proof: a list of unwatched jobs by name checked by: eng-code-reviewer target: tech; product: Company; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/status/health-checks.json",
+   "00-hq/RUNS-WITHOUT-CLAUDE.md"
+  ],
+  "created": "2026-12-25T13:10:28+00:00",
+  "role": "eng-sre",
+  "checker": "eng-code-reviewer",
+  "proof": "a list of unwatched jobs by name"
+ },
+ {
+  "id": "W-HYGIENE-TMP-TRIP-MEDIA",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Hygiene check red on PRs from a stray branch's history",
+  "details": "gitleaks (quality.yml hygiene, fetch-depth 0) flags commit cd0a387e on branch tmp/trip-media (map-story trip media HTML theme tokens, 00-hq/brain/test_private.py). It turns other PRs red (312, 316). Either clean or delete that temp branch with its owner's OK, or scan only the PR's own commits (gitleaks git --log-opts=base..HEAD). Then re-run hygiene on 312 and 316.",
+  "status": "todo",
+  "read": [],
+  "created": "2026-12-25T13:30:27+00:00"
  }
 ]

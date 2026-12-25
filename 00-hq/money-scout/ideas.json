@@ -249,6 +249,36 @@
      "kalpa_angle": "Build a plugin layer on top of free LLM APIs to provide performance tuning and monitoring",
      "needs_paid": true,
      "by": "model"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/gi-dellav/zerostack",
+     "title": "zerostack",
+     "text": "Lightweight coding agent written in Rust, optimized for memory footprint and performance agent agentic-ai agentic-coding agents ai claude-code coding-agent llm rust rust-lang https://gi-dellav.github.io/zerostack/",
+     "signals": {
+      "stars": 1808,
+      "stars_per_day": 7.97,
+      "forks": 168
+     },
+     "licence": "GPL-3.0",
+     "at": "2026-05-12T19:31:49Z",
+     "ok": true,
+     "via": "research"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
+     "title": "Swift-Concurrency-Agent-Skill",
+     "text": "Add expert Swift Concurrency guidance to your AI coding tool (Agent Skills open format): safe concurrency, performance optimization, and Swift 6 migration. agent-skills async-await swift swift-actor swift-concurrency https://www.swiftconcurrencycourse.com",
+     "signals": {
+      "stars": 1746,
+      "stars_per_day": 4.96,
+      "forks": 101
+     },
+     "licence": "MIT",
+     "at": "2026-01-07T09:19:00Z",
+     "ok": true,
+     "via": "research"
     }
    ],
    "lookalikes": 1,
@@ -267,9 +297,10 @@
     "proof": 0.333
    },
    "score": 57.3,
-   "world": "b4",
+   "world": "b3",
    "blocked_why": "",
-   "licence_note": ""
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "researched": "2026-12-25T13:24:52.026738+00:00"
   },
   "MS0006": {
    "id": "MS0006",
@@ -384,6 +415,21 @@
      "kalpa_angle": "Wrap free scraping libraries into a managed API that feeds agent pipelines",
      "needs_paid": true,
      "by": "model"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/AnkitNayak-dev/CrawlAI-RAG",
+     "title": "CrawlAI-RAG",
+     "text": "CrawlAI RAG is an AI-powered website intelligence platform that allows users to crawl entire websites, index their content, and ask natural-language questions using Retrieval-Augmented Generation (RAG).  It transforms static websites into queryable knowledge bases. agent crawler rag rag-chatbot rag-pipeline",
+     "signals": {
+      "stars": 158,
+      "stars_per_day": 0.42,
+      "forks": 36
+     },
+     "licence": "MIT",
+     "at": "2025-12-18T19:16:51Z",
+     "ok": true,
+     "via": "research"
     }
    ],
    "lookalikes": 1,
@@ -402,9 +448,10 @@
     "proof": 0.333
    },
    "score": 57.3,
-   "world": "b8",
+   "world": "b1",
    "blocked_why": "",
-   "licence_note": "copyleft licence: idea only, never copy its code into a sold product"
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "researched": "2026-12-25T13:56:03.530619+00:00"
   },
   "MS0009": {
    "id": "MS0009",
@@ -842,7 +889,8 @@
    "score": 58.3,
    "world": "b4",
    "blocked_why": "",
-   "licence_note": ""
+   "licence_note": "",
+   "researched": "2026-12-25T13:24:52.026738+00:00"
   },
   "MS0017": {
    "id": "MS0017",
@@ -930,7 +978,8 @@
    "score": 58.3,
    "world": "b6",
    "blocked_why": "",
-   "licence_note": ""
+   "licence_note": "",
+   "researched": "2026-12-25T13:24:52.026738+00:00"
   },
   "MS0019": {
    "id": "MS0019",
@@ -1073,6 +1122,36 @@
      "kalpa_angle": "build a free markdown‑to‑PDF converter using open‑source tools and offer paid add‑ons",
      "needs_paid": true,
      "by": "model"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/xwmx/nb",
+     "title": "nb",
+     "text": "CLI and local web plain text note‑taking, bookmarking, and archiving with linking, tagging, filtering, search, Git versioning & syncing, Pandoc conversion, + more, in a single portable script. archiving bash bookmark-manager bookmarks cli command-line git knowledge-base markdown note-taking notebook notes notes-app pandoc productivity shell sync vim vscode zettelkasten https://xwmx.github.io/nb",
+     "signals": {
+      "stars": 8512,
+      "stars_per_day": 2.13,
+      "forks": 262
+     },
+     "licence": "AGPL-3.0",
+     "at": "2016-01-12T17:27:26Z",
+     "ok": true,
+     "via": "research"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/oipoistar/tinta",
+     "title": "tinta",
+     "text": "Fast, lightweight markdown viewer & reader for Windows. Native C++ with Direct2D — <5MB binary, <100ms startup, no Electron. 10 themes, TOC, search, edit mode. cpp desktop-app direct2d directwrite lightweight markdown markdown-editor markdown-preview markdown-reader markdown-viewer native portable viewer win32 windows windows-app https://tinta.cc",
+     "signals": {
+      "stars": 565,
+      "stars_per_day": 1.47,
+      "forks": 59
+     },
+     "licence": "MIT",
+     "at": "2025-12-05T21:47:49Z",
+     "ok": true,
+     "via": "research"
     }
    ],
    "lookalikes": 0,
@@ -1087,13 +1166,14 @@
     "revenue": 0.0,
     "competition": 1.0,
     "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
+    "fit": 0.667,
+    "proof": 0.667
    },
-   "score": 58.3,
-   "world": "b2",
+   "score": 66.7,
+   "world": "b4",
    "blocked_why": "",
-   "licence_note": ""
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "researched": "2026-12-25T13:24:52.026738+00:00"
   },
   "MS0022": {
    "id": "MS0022",
@@ -2059,7 +2139,8 @@
    "score": 58.3,
    "world": "b1",
    "blocked_why": "",
-   "licence_note": ""
+   "licence_note": "",
+   "researched": "2026-12-25T13:24:52.026738+00:00"
   },
   "MS0044": {
    "id": "MS0044",
@@ -2249,7 +2330,8 @@
    "score": 58.3,
    "world": "hq",
    "blocked_why": "",
-   "licence_note": ""
+   "licence_note": "",
+   "researched": "2026-12-25T13:24:52.026738+00:00"
   },
   "MS0048": {
    "id": "MS0048",

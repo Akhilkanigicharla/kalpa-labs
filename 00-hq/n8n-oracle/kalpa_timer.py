@@ -86,6 +86,19 @@ def due(t):
     # real orders (self_test=false); its GitHub cron stays as a second clock (one run at a time, no order drawn twice).
     if t.minute % 15 == 5:
         out.append("map-story-orders.yml?self_test=false")
+    # 25 Dec 2026: GitHub's own cron dropped most slots of these in the brain's job check (research desk 1 of 3 on time,
+    # Notion sync late). Same times as their old crons, rounded to this 5-minute tick; this timer is now their only clock
+    # (oracle-backup.yml starts a slot it missed), so they never run twice. Neither sends a message. Exam alerts and the
+    # sales desk stay on GitHub's clock: a started run of either is a test or sends counts, so moving them needs their
+    # own change first. Gold and trading jobs stay on GitHub until the gold threads agree.
+    if t.weekday() < 5 and (t.hour, t.minute) in ((4, 45), (7, 45), (11, 15), (14, 45)):
+        out.append("research-desk.yml")
+    if t.hour % 4 == 0 and t.minute == 20:
+        out.append("notion-sync.yml")
+    # once, 26 Dec 2026 05:35 IST: the skill-distill before/after run (PR 238's branch), first minutes after the 05:30 IST
+    # free-model reset, 2 tries per version and 2 skill versions (what PR 328's GitHub timer was for, without a merge)
+    if (t.year, t.month, t.day, t.hour, t.minute) == (2026, 12, 26, 0, 5):
+        out.append("agent-distill.yml@research/reel-skill-distill-2026-12-23?max_iter=2&trials=2")
     return out
 
 
@@ -127,8 +140,9 @@ def run(t, env, token, call=http):
         if not token:
             done.append(f"skip {job} (no GitHub token)")
             continue
-        wf, _, arg = job.partition("?")  # "file.yml?key=value" passes one workflow_dispatch input
-        body = {"ref": "main", **({"inputs": dict([arg.split("=", 1)])} if arg else {})}
+        wf, _, arg = job.partition("?")  # "file.yml@branch?key=value&key2=value2": branch (default main) and inputs
+        wf, _, ref = wf.partition("@")
+        body = {"ref": ref or "main", **({"inputs": dict(kv.split("=", 1) for kv in arg.split("&"))} if arg else {})}
         st = call("POST", f"https://api.github.com/repos/{REPO}/actions/workflows/{wf}/dispatches",
                   {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}, json.dumps(body).encode())
         done.append(f"{job} {st}")

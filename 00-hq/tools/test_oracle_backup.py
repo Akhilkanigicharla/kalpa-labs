@@ -28,6 +28,8 @@ check(ob.latest_slots(U(18, 10, 34))["agents.yml"] == U(18, 9, 50), "a 14-min-ol
 check(ob.latest_slots(U(18, 15, 46))["daily-brief.yml"] == U(18, 15, 30), "21:00 IST brief slot")
 check(ob.latest_slots(U(18, 21, 0))["daily-brief.yml"] == U(18, 15, 30), "still caught 5.5 h later")
 check("daily-brief.yml" not in ob.latest_slots(U(18, 21, 31)), "older than the 6 h look-back: left alone")
+_one = ob.latest_slots(datetime(2026, 12, 26, 2, 0, tzinfo=timezone.utc))
+check(not [w for w in _one if "@" in w] and "notion-sync.yml" in _one, "a one-time run on another branch is never re-started")
 check(ob.latest_slots(U(18, 16, 46)).get("gold-demo-daily.yml") == U(18, 16, 30), "gold check on a Friday")
 check("gold-demo-daily.yml" not in ob.latest_slots(U(19, 16, 46)), "no gold check on Saturday")
 check("live-rooms.yml" not in ob.latest_slots(U(18, 2, 0), lookback=120), "no live-rooms slot at night")
@@ -64,7 +66,8 @@ def run(argv, lists, post_status=204):
 alive = {"agents.yml": [U(18, 10, 20)], "worlds-health.yml": [U(18, 10, 5)], "heartbeat.yml": [U(18, 8, 50)],
          "live-rooms.yml": [U(18, 9, 10)], "facts-audit.yml": [U(18, 6, 35)], "job-alerts.yml": [U(18, 9, 45)],
          "deals-poster.yml": [U(18, 7, 5)], "autoship.yml": [U(18, 8, 25)], "night-report.yml": [U(18, 5, 0)],
-         "promo-autopilot.yml": [U(18, 10, 0)], "map-story-orders.yml": [U(18, 10, 20)], "money-scout.yml": [U(18, 10, 15)], "gold-forecast-feed.yml": [U(18, 10, 5)]}
+         "promo-autopilot.yml": [U(18, 10, 0)], "map-story-orders.yml": [U(18, 10, 20)], "money-scout.yml": [U(18, 10, 15)],
+         "research-desk.yml": [U(18, 7, 45)], "notion-sync.yml": [U(18, 8, 20)], "gold-forecast-feed.yml": [U(18, 10, 5)]}
 rc, out, calls = run(["--now", "2026-12-18T10:37:00Z"], alive)
 check(rc == 0 and not [c for c in calls if c[0] == "POST"], "Oracle alive -> no starts, green")
 check("0 missed" in out, "log says nothing was missed")

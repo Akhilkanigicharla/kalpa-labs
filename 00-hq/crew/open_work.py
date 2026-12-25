@@ -78,6 +78,11 @@ def problems(item, root):
         bad.append("say what the job is (--title) and what is left (--next)")
     if SECRET.search(text) or ADDRESS.search(text) or PHONE.search(text):
         bad.append("a key, an e-mail address or a phone number is in the text, and this repo is public")
+    sys.path.insert(0, os.path.join(HERE, "..", "brain"))
+    import private
+    more = private.found(text)
+    if more and not bad[-1:] == ["a key, an e-mail address or a phone number is in the text, and this repo is public"]:
+        bad.append(f"{', '.join(more)} is in the text, and this list is public: keep it on the brain's server only")
     if item["waits"] == "team" and not item.get("world"):
         bad.append("say which team's work it is (--world b1 to b8, hq, marketing, legal or advisory)")
     if item.get("spec"):

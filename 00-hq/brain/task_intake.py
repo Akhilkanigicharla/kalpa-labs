@@ -3,7 +3,7 @@
 marketing team and do all the make all the jobs"). The brain itself never writes files (brain.py Policy), so it starts
 brain-task.yml, which runs this on a GitHub runner with the workflow's own token.
 
-  add  ID --title T --next STEP --waits builder|team|akhil|claude [--world b1..b8|hq|marketing]   a job on the open-work list
+  add  akhil-MMDD-HHMMSS --waits builder|team|akhil|claude [--world b1..b8|hq|marketing]   a job on the open-work list
   team ID     copies an open-work job into its team's queue (00-hq/tasks/<world>.json) as task OW-ID, status todo
   done ID --proof TEXT   marks the job done on the open-work list, with the proof (a merged PR, a file)
 
@@ -11,6 +11,8 @@ Same list and format as 00-hq/crew/open_work.py (branch open-work, one JSON file
 a key, an e-mail address or a phone number is refused. Standard library only."""
 import argparse, base64, json, os, re, sys, time, urllib.error, urllib.request
 from datetime import datetime, timezone
+
+import private
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "Akhilkanigicharla/kalpa-labs")
 API = "https://api.github.com/repos/" + REPO
@@ -29,8 +31,10 @@ def problems(item):
         bad.append("the id may hold only letters, numbers and hyphens")
     if not str(item.get("title", "")).strip() or not [s for s in item.get("next", []) if str(s).strip()]:
         bad.append("say what the job is and what is left")
-    if BAD.search(json.dumps(item, ensure_ascii=False)):
-        bad.append("a key, an e-mail address or a phone number is in the text, and this repo is public")
+    text = json.dumps(item, ensure_ascii=False)
+    if BAD.search(text) or private.found(text):
+        kinds = private.found(text) or ["a key, an e-mail address or a phone number"]
+        bad.append(f"{', '.join(kinds)} is in the text, and this repo is public: keep it on the brain's server only")
     if item.get("waits") == "team" and item.get("world") not in WORLDS:
         bad.append("a team job needs its team (b1 to b8, hq, marketing, legal or advisory)")
     return bad
@@ -76,8 +80,15 @@ def now():
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
 
 
+FIXED_ID = re.compile(r"^akhil-\d{4}-\d{6}$")
+
+
 def add(a):
-    item = {"id": a.id, "title": a.title, "next": a.next, "waits": a.waits, "status": "open", "touched": now(),
+    """Only fields our code writes: Akhil's own words never reach this public run (kept on the brain's server)."""
+    if not FIXED_ID.match(a.id):
+        raise SystemExit("not saved: a job from the brain has an id like akhil-1225-184500")
+    item = {"id": a.id, "title": f"Job from Akhil ({a.id}); his words stay on the brain's server",
+            "next": ["Read the words on the brain's server (/task list there), then do it"], "waits": a.waits, "status": "open", "touched": now(),
             "from": "Akhil on Telegram, through the brain", **({"world": a.world} if a.world else {})}
     bad = problems(item)
     if bad:
@@ -118,8 +129,6 @@ def main(argv=None):
     p = argparse.ArgumentParser()
     p.add_argument("cmd", choices=["add", "team", "done"])
     p.add_argument("id")
-    p.add_argument("--title", default="")
-    p.add_argument("--next", nargs="+", default=[])
     p.add_argument("--waits", choices=["builder", "team", "akhil", "claude"], default="team")
     p.add_argument("--world", default="")
     p.add_argument("--proof", default="")

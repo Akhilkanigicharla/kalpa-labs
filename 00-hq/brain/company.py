@@ -13,7 +13,7 @@ Every morning at 08:15 IST, with no model call and no Claude session:
 Akhil adds a job in plain words with /task <words>; the brain says who has it. /brainpause stops all of it (Policy)."""
 import base64, json, re, urllib.request
 from datetime import datetime, timedelta
-
+import resources
 from money_note import ceo_note
 from util import IST, now_utc, parse_ts
 
@@ -27,8 +27,7 @@ TEAM_WORDS = [  # (words, team) for a job Akhil types: first match wins; code-li
     (r"\b(deal|amazon|affiliate)\b", "team", "b5"),
 ]
 OWNER = {"builder": "the free builder", "team": "the {world} team", "akhil": "you", "claude": "Claude"}
-BLOCK = {"open": "buy page is open; no sale yet, so it needs visitors", "closed": "buy page is closed to buyers",
-         "none": "no buy page yet"}
+BLOCK = {"open": "buy page is open; no sale yet, so it needs visitors", "closed": "buy page is closed to buyers", "none": "no buy page yet"}
 RANK = {"open": 0, "closed": 1, "none": 2}
 
 
@@ -259,6 +258,7 @@ class Company:
             n = sc["nums"]
             lines.append(f"Visitors ({sc['date']} scorecard): site {n.get('Site visits', 'not read')}, Tab Lifeboat page "
                          f"{n.get('Tab Lifeboat page visits', 'not read')}; Tab Lifeboat users {n.get('Tab Lifeboat users', 'not read')}.")
+        lines.append(resources.line(self))
         lines.append("Send /more for the full list.")
         done = [f"- {x}" for x in fin + [re.sub(r"^PR \d+: ", "", x) for x in (merged or [])]]
         more = ["Finished overnight:"] + (done or ["- nothing"])
@@ -269,7 +269,7 @@ class Company:
         more += ["Expired since yesterday: " + "; ".join(mk["expired"][:4])] if mk["expired"] else []
         more += ceo_note(self.gh.file) + ([f"Waiting for Claude ({len(claude)}):"] + [f"- {x}" for x in claude[:4]] if claude else [])
         self.st.d.setdefault("company", {})["more"] = "\n".join(more)[:3900]
-        self.say("\n".join(lines)[:1500])
+        self.say("\n".join(lines)[:1800])
         self.log_line(f"morning message sent: {len(fin)} done, {len(stuck)} stuck, {len(need)} for Akhil")
         return {"finished": len(fin), "stuck": len(stuck), "needs_akhil": len(need)}
 
@@ -278,21 +278,23 @@ class Company:
 
     # ---------- /task <words>
     def add_task(self, words):
-        words = " ".join(words.split())[:200]
-        waits, world = "team", "hq"
+        """/task: his words stay on the server; the public list and run get only an id from the clock (review 2, 25 Dec)."""
+        words = " ".join(words.split())[:400]
+        if words.lower() == "list":
+            return self.say("\n".join(f"{k}: {v['words']}" for k, v in sorted(self.st.d.get("private_jobs", {}).items())[-10:]) or "No jobs saved.")
+        waits, world = "claude", ""
         for rx, w, team in TEAM_WORDS:
             if re.search(rx, words, re.I):
                 waits, world = w, team
                 break
-        jid = (re.sub(r"[^a-z0-9]+", "-", words.lower()).strip("-")[:40] or "job") + now_utc().astimezone(IST).strftime("-%m%d%H%M")
-        if re.search(r"[\w.+-]+@[\w-]+\.\w|\+?\d[\d -]{9,}", words):
-            return self.say("Not added: it has an e-mail address or a phone number, and the work list is public. Say it without them.")
-        done = []
-        ok = self._try(lambda: self.gh.dispatch("brain-task.yml", inputs={
-            "cmd": "add", "id": jid, "title": words, "next": words, "waits": waits, "world": world if waits == "team" else ""}),
-            f"added {jid}", done)
-        who = OWNER[waits].format(world=world)
-        self.log_line(f"Akhil added {jid}; owner {who}" if ok else f"could not add {jid}")
-        return self.say(f"Added as {jid}. {who.capitalize()} has it; I'll tell you when it's done, with the proof. "
-                        "The work list is public, so keep names and numbers out of tasks." if ok else
-                        f"Could not add it ({done[0] if done else 'GitHub refused'}).")
+        jid = now_utc().astimezone(IST).strftime("akhil-%m%d-%H%M%S")
+        keep = self.st.d.setdefault("private_jobs", {})
+        keep[jid] = {"words": words, "waits": waits, "world": world, "at": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")}
+        for old in sorted(keep)[:-200]:
+            keep.pop(old)
+        done = []  # a team on GitHub could only work it in public, so it waits for Claude or the server's job runner
+        ok = self._try(lambda: self.gh.dispatch("brain-task.yml", inputs={"cmd": "add", "id": jid, "waits": "claude"}),
+                       f"added {jid}", done)
+        self.log_line(f"Akhil added {jid}" if ok else f"could not add {jid}")
+        return self.say(f"Saved as {jid}. Your words stay on the brain's server, so the teams on GitHub can't see them: it waits for the server's job runner (being built) or Claude. Best fit: {OWNER[waits].format(world=world)}." if ok else
+                        f"Saved on the server as {jid}, but the work list did not take it ({done[0] if done else 'GitHub refused'}).")

@@ -4,10 +4,7 @@
 # Cron can run late or be dropped (CLAUDE.md gotchas); the sheet carries its own date and time.
 name: Research desk fact sheet (A486)
 on:
-  schedule:
-    - cron: "47 4,7 * * 1-5"    # 10:17 and 13:17 IST: the NSE feed only holds the latest ~200 filings, so read it a few times a day
-    - cron: "17 11 * * 1-5"     # 16:47 IST, after the NSE close
-    - cron: "47 14 * * 1-5"     # 20:17 IST, evening filings
+  # started by the Oracle timer (00-hq/n8n-oracle/kalpa_timer.py), oracle-backup.yml catches a missed slot (25 Dec 2026)
   workflow_dispatch:
 permissions:
   contents: write

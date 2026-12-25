@@ -1,19 +1,17 @@
 {
  "id": "book-18-project",
- "title": "Book 18 of 22: Project planner. Publish 28 Feb 2027, only after Akhil's yes",
+ "title": "HELD. Book 18 of 22: Project planner",
  "status": "open",
- "touched": "2026-12-25T06:47:17+00:00",
- "due": "2027-02-21",
+ "touched": "2026-12-25T07:55:24+00:00",
  "next": [
-  "Project planner for one person, raw material: the pages one project needs from idea to finish, 15 weekly review questions, 25 common risks with an early warning sign for each, and one invented small project filled in as an example, marked as an example.",
-  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.",
-  "Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb."
+  "Not started until the store's own pages are checked for demand. Free teams: write nothing for it.",
+  "Later: Project planner for one person, raw material: the pages one project needs from idea to finish, 15 weekly review questions, 25 common risks with an early warning sign for each, and one invented small project filled in as an example, marked as an example.",
+  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes."
  ],
- "waits": "team",
+ "waits": "claude",
  "world": "b5",
  "role": "content-editor",
  "checker": "content-fact-checker",
  "proof": "every numbered part is there, no invented fact",
- "start": "2026-12-29",
  "at": "2026-12-25T06:47:17+00:00"
 }

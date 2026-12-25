@@ -2333,7 +2333,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T10:52:00Z",
+  "updated": "2026-12-25T11:21:02Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
   "vmodel": "qwen/qwen3.8-27b",
@@ -2346,7 +2346,8 @@
   "tries": 2,
   "vigil_notes": "FIX:\n*   Change \"Telegram\" in Answer 1 to \"WhatsApp\" (Repo says WhatsApp Cloud API; Company Facts says Telegram is for Kalpa Labs, not BotBhai).\n*   Mark Answer 2 as UNVERIFIED or remove specific file reference (Repo confirms \"setup config\" exists but not that owners edit it directly; no steps provided).\n*   Mark Answer 4 as UNVERIFIED (Repo confirms `reminders.js` and dashboard exist, but does not state the dashboard allows stopping reminders for *one* person).\n*   Add numbered steps for Answer 3 (Customer Reviewer rule: steps must be numbered).\n*   Clarify Answer 5: The internet being down at the *customer's* end vs *server* end is ambiguous; if server down, it's a hosting issue, not just \"internet down\". Mark UNVERIFIED as no specific outage protocol is in the repo.",
   "draft_prev": "1. How customers reach the bot: Customers reach the bot through the website widget, website chat, or Telegram (`01-botbhai/botbhai/README.md`).\n\n2. How to change opening hours: You can update your opening hours directly inside your setup configuration file (`01-botbhai/botbhai/README.md`).\n\n3. How to take over a chat yourself: Open `web/inbox.html` in your shared inbox to take over a chat, reply from your business number, and hand it back to the bot (`01-botbhai/botbhai/README.md`).\n\n4. How to stop reminders for one person: Reminders run hourly through `reminders.js`, and individual customer reminders can be managed directly via your owner dashboard (`01-botbhai/botbhai/README.md`).\n\n5. What happens when the internet is down: When the internet is down, incoming webhooks and cloud functions (such as Netlify Functions and Supabase) cannot process messages until the connection returns (`01-botbhai/botbhai/README.md`).",
-  "best_rank": 15
+  "best_rank": 15,
+  "last_error": "no model answered"
  },
  {
   "id": "W-bb-owner-doubts",

@@ -1773,23 +1773,24 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-24T00:00:00Z",
   "source_task": "R-b3-tip-20261223",
-  "updated": "2026-12-24T21:35:40Z",
-  "model": "gemini-3.5-flash-lite",
+  "updated": "2026-12-24T22:43:54Z",
+  "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 3,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX: L18 finding is wrong; content makes no outcome claim, so no disclaimer needed.",
-  "draft_prev": "Scope: 00-hq/knowledge/R-b3-tip-20261223.md · Daily study tip post for exam-kit students (English + Telugu)\nFindings (max 10, P0 first):\n1. P1 · L18 · MISSING: outcome disclaimer · Rule: Edtech content with outcome claims requires an outcome disclaimer · Fix: Add disclaimer: \"Study tips aid retention; exam outcomes depend on individual effort.\"\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: NEEDS LAWYER - marketing material review",
-  "best_rank": 9
+  "output": "00-hq/knowledge/L-R-b3-tip-20261223.md",
+  "reviewed": "2026-12-24T22:52:04Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-legal-claims-lifeboat-20261225",
@@ -1798,7 +1799,7 @@
   "owner": "Satya",
   "title": "Claims and subscription-trap check: Tab Lifeboat store listing (Friday)",
   "details": "Follow your SOP. Weekly and monthly Pro plans renew: check renewal, cancel and refund wording (L8, L9) and every claim in the listing.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/agents/legal/CHECKLIST.md",
    "04-extensions/store/listing.md"
@@ -1807,7 +1808,17 @@
   "recurring": "claims-lifeboat",
   "playbook": "claims-checker",
   "kind": "legal",
-  "context_chars": 16000
+  "context_chars": 16000,
+  "updated": "2026-12-25T00:20:59Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-legal-claims-lifeboat-20261225.md"
  },
  {
   "id": "L-M-b8-pinveil-launch-pack-r3",
@@ -1823,10 +1834,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "M-b8-pinveil-launch-pack-r3",
-  "pack": true
+  "pack": true,
+  "updated": "2026-12-25T00:23:48Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-M-b8-pinveil-launch-pack-r3.md"
  },
  {
   "id": "L-R-b3-tip-20261224",
@@ -1842,9 +1864,24 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
-  "source_task": "R-b3-tip-20261224"
+  "source_task": "R-b3-tip-20261224",
+  "updated": "2026-12-25T03:57:50Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/L-R-b3-tip-20261224.md",
+  "reviewed": "2026-12-25T04:53:21Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b5-post-20261224",
@@ -1860,9 +1897,24 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
-  "source_task": "R-b5-post-20261224"
+  "source_task": "R-b5-post-20261224",
+  "updated": "2026-12-25T03:58:43Z",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "tries": 1,
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b5-post-20261224.md",
+  "reviewed": "2026-12-25T04:53:21Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b3-faq-20261223",
@@ -1878,9 +1930,24 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
-  "source_task": "R-b3-faq-20261223"
+  "source_task": "R-b3-faq-20261223",
+  "updated": "2026-12-25T09:44:12Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b3-faq-20261223.md",
+  "reviewed": "2026-12-25T09:49:58Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-hq-youtube-20261224",
@@ -1896,8 +1963,22 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
-  "source_task": "R-hq-youtube-20261224"
+  "source_task": "R-hq-youtube-20261224",
+  "updated": "2026-12-25T09:21:10Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-hq-youtube-20261224.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  }
 ]

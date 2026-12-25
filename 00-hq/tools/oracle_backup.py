@@ -46,7 +46,7 @@ def missed(slots, runs_for):
     """(to_start [(workflow, slot)], unreadable [workflow]). runs_for(wf) -> dispatch runs (dicts with created_at) or None."""
     start, unreadable = [], []
     for wf, slot in sorted(slots.items()):
-        runs = runs_for(wf)
+        runs = runs_for(wf.partition("?")[0])  # "file.yml?action=x": the run list is per workflow file
         if runs is None:
             unreadable.append(wf)
         elif not any(parse_ts(r["created_at"]) >= slot - SLACK for r in runs if r.get("created_at")):
@@ -92,7 +92,9 @@ def main(argv, env=os.environ, call=api):
         if dry:
             print(f"  {wf}: Oracle missed {slot:%H:%M} UTC -> would start it (dry run)")
             continue
-        st, _ = call("POST", f"{base}/{wf}/dispatches", token, b'{"ref":"main"}')
+        name, _, arg = wf.partition("?")
+        body = {"ref": "main", **({"inputs": dict([arg.split("=", 1)])} if arg else {})}
+        st, _ = call("POST", f"{base}/{name}/dispatches", token, json.dumps(body).encode())
         print(f"  {wf}: Oracle missed {slot:%H:%M} UTC -> started ({st})")
         failed += st != 204
     return 1 if failed or unreadable else 0  # red run = something to look at (worlds-health watches this workflow)

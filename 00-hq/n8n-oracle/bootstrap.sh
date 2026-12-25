@@ -36,8 +36,7 @@ fi
 chmod 600 .env
 
 echo "5/6 Start n8n on 127.0.0.1:5678"
-docker compose pull -q
-docker compose up -d --remove-orphans
+bash "$DIR/update.sh"   # backup that is proved to restore, new version, jobs, health; goes back by itself when it fails
 
 echo "6/6 Timer every 5 minutes"
 install -d -m 700 /etc/kalpa

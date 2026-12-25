@@ -1,0 +1,41 @@
+name: brain-task
+# The company brain's hands for the shared open-work list (24 Dec 2026, Akhil: "I want company brain to run take tasks").
+# Started only by the brain (dispatch_allow in 00-hq/brain/config.json) or by hand. Inputs arrive as env, never pasted
+# into the shell line. Writes: one JSON file on the open-work branch, or one task in 00-hq/tasks/<world>.json on main.
+on:
+  workflow_dispatch:
+    inputs:
+      cmd: { description: "add | team | done", default: "add" }
+      id: { description: "job id (letters, numbers, hyphens)", required: true }
+      title: { description: "add: what the job is", default: "" }
+      next: { description: "add: the next step", default: "" }
+      waits: { description: "add: builder | team | akhil | claude", default: "team" }
+      world: { description: "add: team (b1..b8, hq, marketing, legal, advisory)", default: "" }
+      proof: { description: "done: the proof (merged PR, file)", default: "" }
+permissions:
+  contents: write
+# No concurrency group: GitHub keeps only one waiting run per group and cancels the rest, so on 25 Dec 2026 three of
+# the brain's five hand-offs were lost. Each job is its own file, and task_intake.py tries again when two saves meet (409).
+jobs:
+  task:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CMD: ${{ inputs.cmd }}
+          ID: ${{ inputs.id }}
+          TITLE: ${{ inputs.title }}
+          NEXT: ${{ inputs.next }}
+          WAITS: ${{ inputs.waits }}
+          WORLD: ${{ inputs.world }}
+          PROOF: ${{ inputs.proof }}
+        run: |
+          case "$CMD" in
+            "add") python3 00-hq/brain/task_intake.py add "$ID" --title "$TITLE" --next "$NEXT" --waits "$WAITS" --world "$WORLD" ;;
+            "team") python3 00-hq/brain/task_intake.py team "$ID" ;;
+            "done") python3 00-hq/brain/task_intake.py "done" "$ID" --proof "$PROOF" ;;
+            *) echo "unknown cmd"; exit 1 ;;
+          esac

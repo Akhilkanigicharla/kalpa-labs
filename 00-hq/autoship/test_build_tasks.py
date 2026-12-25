@@ -143,6 +143,18 @@ class Builder(unittest.TestCase):
         self.assertEqual((it["status"], it["tries"]), ("ready", 1))
         self.assertTrue(it["why_status"].startswith("no free machine"))
 
+    def test_the_small_local_model_failing_costs_no_try_and_the_next_task_goes_first(self):
+        B.add_specs(self.q, POL, "2026-12-24T01:00:00Z", [spec(), {**spec(), "id": "T-2"}], self.root)
+        old, A.QUEUE = A.QUEUE, os.path.join(self.root, "q.json")
+        try:
+            for model, tries, nxt in (("local/gpt-oss-20b", 0, "T-2"), ("x/big:free", 1, "T-1")):
+                q = json.loads(json.dumps(self.q))
+                q["items"][0]["tries"] = 1   # B.code counts the try before it asks
+                A.finish_code(None, {}, q, q["items"][0], False, ["tests failed"], model)
+                self.assertEqual((q["items"][0]["tries"], A.pick_next(q, "2026-12-24", POL)["id"]), (tries, nxt), model)
+        finally:
+            A.QUEUE = old
+
     def test_checks_that_are_red_everywhere_are_not_the_tasks_fault(self):
         others = {"a": {"hygiene", "x"}, "b": {"hygiene"}}
         self.assertTrue(B.shared_failure(["hygiene"], others))
@@ -161,17 +173,18 @@ class Builder(unittest.TestCase):
         self.assertTrue(A.line_hits(["API token"], POL))
 
     def test_every_seed_task_is_buildable(self):
-        done = {i["id"] for i in A.load(A.QUEUE, {"items": []})["items"] if i.get("status") == "merged"}
-        for s in json.load(open(B.SPECS, encoding="utf-8"))["tasks"]:
-            if s["id"] not in done:
-                self.assertEqual(B.spec_problems(s, POL), [], s["id"])
+        """"already exists" is fine: a task's own branch holds its new files before the queue says merged."""
+        with open(B.SPECS, encoding="utf-8") as f:
+            for s in json.load(f)["tasks"]:
+                self.assertEqual([p for p in B.spec_problems(s, POL) if not p.endswith("already exists")], [], s["id"])
 
     def test_plan_reads_open_items_of_builder_worlds_only(self):
         text = "- [ ] **A1** b1 · x\n- [x] **A2** b1 · y\n- [ ] **A3** b7 · z\n- [~] **A4** b3 · w\n"
         self.assertEqual([a for a, _ in P.open_items(text, POL["build"]["worlds"])], ["A1"])
 
     def test_work_a_claude_session_left_is_taken_once_and_the_rest_stays(self):
-        good = {k: v for k, v in json.load(open(B.SPECS, encoding="utf-8"))["tasks"][0].items() if k != "id"}
+        new = ["01-botbhai/botbhai/leadfinder/never_built.py", "01-botbhai/botbhai/leadfinder/test_never_built.py"]   # not a real task: a finished one is no longer buildable
+        good = {"title": "t", "why": "w", "change": "c", "files": [], "new_files": new, "check": [f"python3 {new[1]}"]}
         jobs = [{"id": "J1", "title": "a", "next": ["b"], "waits": "builder", "world": "b1", "spec": good},
                 {"id": "J2", "title": "a", "next": ["b"], "waits": "builder", "spec": {**good, "new_files": ["00-hq/brain/x.py"]}},
                 {"id": "J3", "title": "Small thing", "next": ["do it"], "waits": "builder", "world": "b4"},

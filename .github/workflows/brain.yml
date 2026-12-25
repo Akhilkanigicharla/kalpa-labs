@@ -30,7 +30,7 @@ jobs:
       - name: Offline tests
         run: |
           python3 00-hq/brain/test_brain.py && python3 00-hq/brain/test_llm_errors.py
-          python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py
+          python3 00-hq/brain/test_answers.py && python3 00-hq/brain/test_council.py && python3 00-hq/brain/test_company.py && python3 00-hq/brain/test_install_lists.py && python3 00-hq/brain/test_time.py && python3 00-hq/brain/test_record.py && python3 00-hq/brain/test_job_check.py && python3 00-hq/brain/test_shared_quota.py && python3 00-hq/brain/test_merge_card.py && python3 00-hq/brain/test_merge_undo.py
           (cd 00-hq/brain/serverless && node --import ./test/register.mjs --test ./test/test_front.mjs)
           bash -n 00-hq/brain/install.sh && bash -n 00-hq/brain/local_model.sh
           python3 00-hq/tools/test_no_claude_runtime.py
@@ -215,7 +215,7 @@ jobs:
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
           ssh "${O[@]}" "$U@$HOST" 'mkdir -p ~/kalpa-brain'
-          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,llm_errors.py,knowledge.py,talk.py,notion.py,answers.py,emb.py,council.py,serve.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
+          scp "${O[@]}" 00-hq/brain/{brain.py,util.py,models.py,llm_errors.py,knowledge.py,talk.py,notion.py,answers.py,emb.py,council.py,serve.py,company.py,agent_cards.py,money_note.py,job_check.py,jobs_watch.py,shared_quota.py,record.py,merge_card.py,config.json,install.sh,kalpa-brain.service,local_model.sh} "$U@$HOST:~/kalpa-brain/"
           ssh "${O[@]}" "$U@$HOST" 'rm -rf ~/kalpa-brain/serverless && mkdir -p ~/kalpa-brain/serverless'
           scp -r "${O[@]}" 00-hq/brain/serverless/tgcloud "$U@$HOST:~/kalpa-brain/serverless/"
           if [ -n "$TOK" ]; then  # same token file the on-time timer uses; over SSH stdin, never echoed
@@ -254,10 +254,9 @@ jobs:
         run: ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" "sudo systemctl $ACTION kalpa-brain.service"
       - name: Server readings (read-only, 24 Dec 2026, how well the Oracle box is used)
         if: env.ACTION == 'status'
-        run: |
-          if scp -i ~/.ssh/oracle -o BatchMode=yes 00-hq/brain/time_models.py "$U@$HOST":/tmp/time_models.py; then
-            ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'bash -s' < 00-hq/brain/server_readings.sh || true
-          fi
+        run: |  # read-only: a failure here never fails the status run
+          scp -i ~/.ssh/oracle -o BatchMode=yes 00-hq/brain/time_models.py "$U@$HOST":/tmp/time_models.py || echo "time_models.py not copied"
+          ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" 'bash -s' < 00-hq/brain/server_readings.sh || echo "readings ended early"
       - name: Status
         run: |
           ssh -i ~/.ssh/oracle -o BatchMode=yes "$U@$HOST" \

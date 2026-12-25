@@ -22,3 +22,6 @@ The planner turns a brief into a short plan; the writer follows it with `copywri
 
 ## Limits
 Instagram caption up to 2,200 characters, 3-5 hashtags. Keep posts under 1,300 characters so the hook shows on a phone.
+
+## Instagram and Facebook drafts (A622)
+Before a reel script, caption or carousel goes to the approve-or-skip queue, run `python3 00-hq/marketing/ig_lint.py draft.txt` and fix every line it prints under `fix:`. It checks what shows before "... more", the first line, and whether the text reads machine-written. It gives advice only; `brand-voice.md` still decides if the copy passes.

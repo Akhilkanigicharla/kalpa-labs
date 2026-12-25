@@ -31,16 +31,26 @@ def load(path):
     return story
 
 
+def digits(s):
+    """Commas and dots as people type them: 1,234.5 and 1,23,456, or 1.234,5 and 2,5 (a comma for the decimals). Else ''."""
+    if re.fullmatch(r"\d{1,3}(,\d{2,3})*,\d{3}(\.\d*)?", s) and not s.startswith("0,"):
+        return s.replace(",", "")
+    if re.fullmatch(r"\d{1,3}(\.\d{3})+,\d+|\d{1,3}(\.\d{3}){2,}", s):
+        return s.replace(".", "").replace(",", ".")
+    if re.fullmatch(r"\d+,\d+", s):
+        return s.replace(",", ".")
+    return s if re.fullmatch(r"(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?", s) else ""
+
+
 def num(x):
+    """The number in a cell, None for an empty cell, "bad" when it is not a number."""
     if x is None or x == "":
         return None
     if isinstance(x, (int, float)) and not isinstance(x, bool):
         return float(x)
-    s = str(x).strip().replace(",", "").replace("₹", "").replace("$", "").replace("%", "")
-    try:
-        return float(s)
-    except ValueError:
-        return "bad"
+    m = re.fullmatch(r"([+-]?)\s*(?:Rs\.?|INR|USD|EUR|GBP|[₹$€£])?\s*([+-]?)([\d.,]+(?:[eE][+-]?\d+)?)\s*%?", str(x).strip(), re.IGNORECASE)
+    got = digits(m[3]) if m and not (m[1] and m[2]) else ""
+    return (-float(got) if "-" in (m[1], m[2]) else float(got)) if got else "bad"
 
 
 def read_csv(path):

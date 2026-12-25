@@ -25,12 +25,12 @@ three real-browser suites pass. The slop check scans this app in CI and the moti
 
 Judged by Claude on 390 px pictures of the first screen, the result screen and the live guide or dashboard. The standard asks for a reviewer from another model family; none was available in this session, so a second look by one is still owed.
 
-66 of 69 judged: 25 pass, 39 do not apply (reason given), 2 miss; 3 not judged this round.
+69 of 69 judged (25 Dec, 03:45 UTC): 29 pass, 39 do not apply (reason given), 1 miss (132 undo countdown).
 
 | No. | Rule | Result | Why |
 |---|---|---|---|
 | 64 | Optimistic UI | pass | the code redraws at once when a look or colour is tapped |
-| 65 | Skeleton loaders | miss | the Pro dashboard says 'Loading…' in words, no grey shapes yet |
+| 65 | Skeleton loaders | pass | the Pro dashboard list shows three grey shimmer rows while codes load (src/dyn/ui.js skeleton); re-checked 25 Dec |
 | 66 | Command palette | n/a | the rule says not for phone-first screens |
 | 68 | Loading and empty states | pass | 'No codes yet. Make your first one above.' |
 | 69 | Autosave | pass | your design is kept on this phone |
@@ -44,7 +44,7 @@ Judged by Claude on 390 px pictures of the first screen, the result screen and t
 | 77 | Tier indicators | pass | Pro features labelled on the dashboard |
 | 78 | Onboarding capture | n/a | no sign-up |
 | 79 | Referral pages | n/a | not live yet; the rule says only once live |
-| 82 | Destructive action protection | not judged | delete on the dashboard: not seen on a phone picture this round |
+| 82 | Destructive action protection | pass | deleting a code asks first in a dialog; deleting the account needs DELETE typed |
 | 83 | Graceful error recovery | pass | 'Try again' on dashboard errors |
 | 84 | Fewer alignment lines | pass | one left edge per card |
 | 87 | Shades of one hue | pass | one green with neutral greys |
@@ -56,7 +56,7 @@ Judged by Claude on 390 px pictures of the first screen, the result screen and t
 | 99 | Tint shadows on colour | pass | no shadows on colour |
 | 101 | 3D tilt | n/a | rule is for sales-page product cards |
 | 102 | Number pop-in | pass | scan total counts up |
-| 103 | Text state swap | not judged | Copy → Copied uses a toast on the dashboard; not seen this round |
+| 103 | Text state swap | pass | the short-link Copy button turns into Copied for 1.6 s, then back (25 Dec); its Telugu and Hindi words were wrong before and are fixed |
 | 104 | Confetti | n/a | no payment on this page |
 | 105 | Plus reveal | n/a | rule says skip on public pages |
 | 106 | Icon swap | n/a | no on/off icon button |
@@ -65,7 +65,7 @@ Judged by Claude on 390 px pictures of the first screen, the result screen and t
 | 109 | Card stack | n/a | no plan tiers or notes to stack |
 | 110 | Error shake | pass | empty field shakes |
 | 111 | Input clear | pass | clear button in link and text boxes |
-| 112 | Skeleton reveal | miss | dashboard list has no skeleton yet |
+| 112 | Skeleton reveal | pass | the grey rows give way to the list with a short fade (KlMotion.reveal), still under reduced motion |
 | 113 | Text reveal | n/a | optional hero effect; skipped to keep the result picture first |
 | 114 | Shimmer text | n/a | no 'Thinking…' wait |
 | 115 | Organic shimmer | n/a | no photo placeholders |
@@ -85,7 +85,7 @@ Judged by Claude on 390 px pictures of the first screen, the result screen and t
 | 129 | Pull to refresh | n/a | rule says never hijack scroll |
 | 130 | Drag to reorder | n/a | rule says build later |
 | 131 | Pattern unlock | n/a | never used |
-| 132 | Undo countdown | not judged | dashboard delete: not seen this round |
+| 132 | Undo countdown | miss | a deleted code is gone on the server at once after the confirm; an Undo with a 5 s countdown is next |
 | 133 | Slide to confirm | n/a | Pro pays on the shared pay page |
 | 134 | Typing bubble | n/a | no chat |
 | 135 | Tilt card | n/a | same as row 101 |

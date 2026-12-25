@@ -165,6 +165,8 @@ fieldset.f{border:0;padding:0;margin:0;min-width:0}
 .d-for{display:grid;gap:8px;padding:12px;margin:4px 0 8px;border-radius:var(--r-m);background:var(--soft);border:1px solid var(--rule)}.d-for.hidden{display:none}
 p,li,dd{text-wrap:pretty}
 .clearable{position:relative;display:block}.clearable input,.clearable textarea{padding-right:48px}.clr{position:absolute;top:2px;right:2px;width:44px;height:44px;border:0;background:transparent;color:var(--muted);font:400 24px/1 var(--f-body);line-height:1;border-radius:50%;cursor:pointer}
+/* The clear button shows only when the box has text (placeholder-shown means empty). */
+.clearable :placeholder-shown + .clr{display:none}
 .ready-h{display:flex;align-items:center;gap:8px}
 .show{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:20px 0 4px;max-width:420px}.show figure{margin:0;text-align:center}
 .show img{width:100%;height:auto;border-radius:var(--r-m);border:1px solid var(--rule);background:#FFFFFF;padding:6px}

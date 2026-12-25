@@ -122,7 +122,7 @@ exports.handler = async (event) => {
   if (!NUMBER.test(number)) return L.json(400, { error: "bad invoice number" }, false);
   const [inv] = await L.db(`invoices?number=eq.${L.enc(number)}&select=*&limit=1`);
   if (!inv) return L.json(404, { error: "no such invoice" }, false);
-  const patch = (body) => L.db(`invoices?number=eq.${L.enc(number)}`, { method: "PATCH", prefer: "return=minimal", body });
+  const patch = (body, extra = "", prefer = "return=minimal") => L.db(`invoices?number=eq.${L.enc(number)}${extra}`, { method: "PATCH", prefer, body });
 
   if (action === "send" || action === "remind") {
     if (inv.status !== "due") return L.json(409, { error: `this invoice is ${inv.status}` }, false);
@@ -144,7 +144,8 @@ exports.handler = async (event) => {
     if (ref !== null && !UTR.test(ref)) return L.json(400, { error: "the UPI reference is 6–35 letters or digits (no spaces)" }, false);
     const paidOn = input.paid_on ? String(input.paid_on) : istToday();
     if (!/^\d{4}-\d{2}-\d{2}$/.test(paidOn) || paidOn > istToday()) return L.json(400, { error: "paid date must be today or earlier" }, false);
-    await patch({ status: "paid", paid_on: paidOn, paid_ref: ref });
+    const updated = await patch({ status: "paid", paid_on: paidOn, paid_ref: ref }, "&status=eq.due", "return=representation");
+    if (!Array.isArray(updated) || !updated.length) return L.json(200, { ok: true, already: true }, false);
     // Payments case 1 (audit 17 Dec 2026): the salon hears that its money arrived, with the invoice link as its receipt.
     const text = `✅ Payment received, thank you! Invoice ${number}: ${B.money(inv.total_paise)}${inv.period ? ` for ${inv.period}` : ""}, paid on ${B.nice(paidOn)}${ref ? ` (UPI ref ${ref})` : ""}. Receipt: ${linkFor(inv)}`;
     const client = await clientOf(inv);
@@ -154,6 +155,7 @@ exports.handler = async (event) => {
   }
   // void
   if (inv.status === "paid") return L.json(409, { error: "this invoice is paid; it can't be voided" }, false);
-  await patch({ status: "void" });
+  const voided = await patch({ status: "void" }, "&status=eq.due", "return=representation");
+  if (!Array.isArray(voided) || !voided.length) return L.json(409, { error: "this invoice is no longer due" }, false);
   return L.json(200, { ok: true }, false);
 };

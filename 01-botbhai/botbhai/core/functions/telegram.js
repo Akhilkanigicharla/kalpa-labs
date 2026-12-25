@@ -10,6 +10,11 @@ const L = require("./_lib.js");
 const Push = require("./push.js");
 const { humanize, detectLanguage, mirrorLanguage } = require("../humanize.js");
 
+function sameHash(a, b) {
+  const ba = Buffer.from(String(a || "")), bb = Buffer.from(String(b || ""));
+  return ba.length > 0 && ba.length === bb.length && crypto.timingSafeEqual(ba, bb);
+}
+
 const API = () => `https://api.telegram.org/bot${process.env.TELEGRAM_BOT_TOKEN}`;
 
 function validSecret(event) {
@@ -58,7 +63,7 @@ async function handleUpdate(client, update, ctx = {}) { // ctx.sent: something a
     await tg("sendMessage", { chat_id: chatId, text: "Too many tries. Please wait an hour, or ask Kalpa Labs for help." }).catch(() => {});
     return [];
   }
-  if (own && client.owner_code_hash && L.keyHash(own[1].toLowerCase()) === client.owner_code_hash) {
+  if (own && client.owner_code_hash && sameHash(L.keyHash(own[1].toLowerCase()), client.owner_code_hash)) {
     // Row 129 (2FA code replay, Akhil's 18 Dec 2026 pen-test reel): a code that already linked one chat can't move the
     // alerts to another chat. Anyone who saw "/owner <code>" once could otherwise take the owner's lead alerts later.
     // A new dashboard key (admin revoke + reissue) makes a new code, which links once.
@@ -119,6 +124,7 @@ exports.handler = async (event) => {
   const clientId = (event.queryStringParameters || {}).client || "";
   if (!/^[0-9a-f-]{36}$/.test(clientId)) return L.json(400, { error: "client" });
   let update; try { update = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, "base64").toString() : event.body || "{}"); } catch (e) { return L.json(200, { ok: true }); }
+  if (!update || typeof update !== "object" || update.update_id == null) return L.json(200, { ok: true });
   let marked = false; const ctx = { sent: false };
   try {
     if (!(await L.firstTime("tg:" + update.update_id))) return L.json(200, { ok: true }); // Telegram retry → already handled

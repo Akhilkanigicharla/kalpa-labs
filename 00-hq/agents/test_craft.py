@@ -16,10 +16,14 @@ class CraftSkills(unittest.TestCase):
     def test_security_dept_gets_security_audit(self):
         self.assertIn("security-audit", C.craft_rules("review", {"dept": "security"}))
 
-    def test_a_dept_with_no_fitting_pack_gets_no_block(self):
-        # finance and legal have no free reel/vendor pack that fits; they are "checked, no change"
-        self.assertEqual(C.craft_rules("review", {"dept": "finance"}), "")
-        self.assertEqual(C.craft_rules("legal", {"dept": "legal"}), "")
+    def test_finance_legal_customer_get_our_own_checklist_skill(self):
+        self.assertIn("finance-hygiene", C.craft_rules("review", {"dept": "finance"}))
+        self.assertIn("legal-pages", C.craft_rules("legal", {"dept": "legal"}))
+        self.assertIn("cs-quality", C.craft_rules("advice", {"dept": "customer"}))
+
+    def test_an_unknown_department_still_gets_no_block(self):
+        self.assertEqual(C.craft_rules("reasoning", None), "")
+        self.assertEqual(C.craft_rules("extract", {"dept": "no-such-dept"}), "")
 
     def test_quality_and_eng_reviewers_get_review_craft(self):
         q = C.craft_rules("review", {"dept": "quality"})

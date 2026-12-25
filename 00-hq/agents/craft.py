@@ -63,8 +63,14 @@ def _vendor_for(dept, kind):
         v += [("marketingskills", "offers"), ("marketingskills", "pricing"), ("kalpa-strategy", "growth-strategy")]
         if kind in ("mkt_research", "advice"):
             v += [("ecc", "search-first")]
-    # customer, finance, legal: no new free pack fits their core kinds; writing jobs still get COPY_PACKS below,
-    # otherwise the role file is refreshed and marked "checked, no change".
+    # A625: no free pack fit finance/legal/customer, so these are our own short skills written from Akhil's standards
+    # (legal/finance = checklists with sources). This covers the last 12 agents too, since he asked for all of them.
+    elif dept == "finance":
+        v += [("kalpa-own", "finance-hygiene")]
+    elif dept == "legal":
+        v += [("kalpa-own", "legal-pages")]
+    elif dept == "customer":
+        v += [("kalpa-own", "cs-quality")]
 
     # security gets the audit/scan packs on top of its CRAFT security-audit
     if dept == "security":

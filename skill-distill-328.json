@@ -1,0 +1,12 @@
+{
+ "id": "skill-distill-328",
+ "title": "Teach a small free model from a strong one: the test run (238 and 328)",
+ "next": [
+  "328 is green: merge before 5:32 AM IST on 26 Dec so the test starts when the free limits are fresh, then read the result on 238"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2026-12-25T07:16:39+00:00",
+ "pr": 328,
+ "at": "2026-12-25T07:16:39+00:00"
+}

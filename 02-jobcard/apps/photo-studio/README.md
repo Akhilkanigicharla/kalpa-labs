@@ -5,7 +5,7 @@ Passport and visa photos made on the phone. Idea B in `02-jobcard/research/a152-
 Photos never leave the device: there is no upload code, and the page's Content-Security-Policy blocks every outside request (no CDN, no fonts from Google, no analytics). The face finder runs on the phone from files this site serves.
 
 **Rebuild 23 Dec 2026** (research and sources: [`02-jobcard/research/photo-studio-research-2026-12-23.md`](../../research/photo-studio-research-2026-12-23.md)):
-9 rules, all read on official pages (Canada visa and Japan visa added, Canada online-renewal pixels fixed, UAE moved to "not offered" with Germany and Saudi Arabia); an on-device face finder (MediaPipe, Apache-2.0) places the box, levels the eyes and checks each rule with a plain fix; a lighting guide before the photo; edit tools only where the official rule does not forbid edits (most passports forbid them); never an auto-reject ("Save anyway").
+9 rules (14 from 25 Dec 2026: OCI card, US DV lottery, Ireland, China visa, Singapore added), all read on official pages (Canada visa and Japan visa added, Canada online-renewal pixels fixed, UAE moved to "not offered" with Germany and Saudi Arabia); an on-device face finder (MediaPipe, Apache-2.0) places the box, levels the eyes and checks each rule with a plain fix; a lighting guide before the photo; edit tools only where the official rule does not forbid edits (most passports forbid them); never an auto-reject ("Save anyway").
 
 ## Run it
 ```bash
@@ -18,10 +18,11 @@ The service worker (offline use) only registers on https or localhost. It caches
 ## Files
 | File | What it is |
 |---|---|
-| `specs.json` | Photo rules for 9 documents (India passport, India e-Visa, US, UK, Schengen, Canada passport, Canada visa, Australia, Japan visa), all checked on official pages, with `glasses`, `smile_ok`, `edits` (none = crop only) and `rules_checked_on` (23 Dec 2026); `not_offered` lists Germany, UAE and Saudi Arabia with the reason |
+| `specs.json` | Photo rules for 14 documents (India passport, India e-Visa, India OCI card, US passport/visa, US DV lottery, UK, Ireland, Schengen, Canada passport, Canada visa, Australia, Japan visa, China visa (print), Singapore), all checked on official pages, with `glasses`, `smile_ok`, `edits` (none = crop only) and `rules_checked_on` (23 and 25 Dec 2026); `not_offered` lists Germany, UAE, Saudi Arabia, New Zealand, Philippines and Malaysia with the reason |
 | `quality.mjs` | Pure per-rule checks from face landmarks, blendshapes and pixel stats (`photoChecks`), each with a fix; head box from landmarks (`headBox`) |
 | `adjust.mjs` | The only pixel changes allowed: level rotation, whole-photo gain and white balance, mask to alpha; stats, crown from mask, sharpness |
 | `vision.mjs`, `studio.mjs` | Browser only: load MediaPipe from `vendor/mediapipe/` (15.2 MB, first photo only), measure once per photo, rotate photo and mask together, compose the final pixels |
+| `guide.mjs`, `camera.mjs` | Live camera guide (25 Dec 2026): oval, one tip at a time from the face landmarks, auto-capture after 4 good frames; camera=(self) on this app only; frames never leave the phone |
 | `vendor/mediapipe/` | MediaPipe Tasks Vision 0.10.35 + face and selfie models, unmodified, Apache-2.0, SHA-256 per file in `NOTICE.md` |
 | `test/finder_bench.py` | Loads the finder in real Chromium under the page CSP and prints load/run times (CI job `finder` in apps-taps.yml) |
 | `core.mjs` | Pure functions: `computeCrop`, `faceToHead`, `outputSize` (300/600 dpi or upload size), `sheetLayout` (4x6 inch / A4), `validate` (pass/warn/fail reasons), `replaceBackground` (beta), `fileProblem` / `imageProblem` (plain messages for a wrong, empty or too-big file) |

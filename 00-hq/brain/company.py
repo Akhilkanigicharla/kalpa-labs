@@ -72,11 +72,13 @@ class Company:
         """(finished, stuck, needs_akhil, waiting_claude) lines; hands out team jobs and closes jobs with proof."""
         book = self.st.d.setdefault("company", {}).setdefault("jobs", {})
         fin, stuck, akhil, claude = [], [], [], []
+        today = now_utc().astimezone(IST).date().isoformat()
         for jid, job in self.open_work().items():
-            if job.get("status") != "open":
+            if job.get("status") != "open" or str(job.get("start") or "") > today:
                 continue
             rec = book.setdefault(jid, {"tries": 0})
-            waits, title = job.get("waits"), str(job.get("title", ""))[:90]
+            late = f"LATE (was due {job['due']}): " if job.get("due") and str(job["due"]) < today else ""
+            waits, title = job.get("waits"), late + str(job.get("title", ""))[:90]
             proof = None
             if job.get("pr"):  # a merged PR closes a builder job (the PR is the job); for others it is only a hint
                 try:
@@ -113,7 +115,7 @@ class Company:
                 continue
             if waits == "akhil":
                 akhil.append(f"{title}: {(job.get('next') or ['?'])[0]}")
-            elif waits == "claude":
+            elif waits == "claude" or late:  # a free team or builder that missed its day: Claude picks it up
                 claude.append(title)
         return fin, stuck, akhil, claude
 

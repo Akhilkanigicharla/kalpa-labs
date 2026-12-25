@@ -75,6 +75,20 @@ class CompanyTests(unittest.TestCase):
         self.assertEqual(out["finished"], 1)
         self.assertTrue(any("handed kit-faq" in a["what"] for a in b.st.d["activity"]))
 
+    def test_start_and_due_dates(self):
+        old = JOBS["kit-faq"]
+        try:
+            JOBS["kit-faq"] = {**old, "start": "2099-01-01"}
+            b, call, _ = make(table())
+            b.run_work()
+            self.assertNotIn({"cmd": "team", "id": "kit-faq"}, self.dispatched(call))  # not before its day
+            JOBS["kit-faq"] = {**old, "start": "2026-01-01", "due": "2026-01-02"}
+            b, call, _ = make(table())
+            self.assertIn("LATE (was due 2026-01-02): Write the kit FAQ", b.run_work()[3])
+            self.assertIn({"cmd": "team", "id": "kit-faq"}, self.dispatched(call))
+        finally:
+            JOBS["kit-faq"] = old
+
     def test_team_output_is_the_proof_and_two_failures_stop(self):
         b, call, _ = make(table("review"))
         b.company()

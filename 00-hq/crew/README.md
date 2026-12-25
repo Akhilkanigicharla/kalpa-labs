@@ -45,6 +45,7 @@ next steps only in its own head. Now each session saves them as it goes, on the 
 | `akhil` | Akhil | money, accounts, terms, secrets, legal, public posts, customer messages |
 
 One file `<id>.json` per job (plus `state.json`, which stop was already handled). Stable: add fields, never rename one. `id` · `title` ·
+`start` and `due` (days, IST: no free agent takes it before `start`; the list and the morning message say LATE after `due`) ·
 `next` (steps left, the first is next) · `waits` · `status` (`open`, `done`) · `at`, `touched` (UTC) · optional `world`, `pr`, `owner`, `read`,
 `spec` (a task as in `build-tasks.json`). Read it with `open_work.items(root)` or `list --json`; write only with `save` and `done`. Job `X` becomes
 the builder's task `T-X` (`00-hq/autoship/queue.json`) or the team's `W-X` (`00-hq/tasks/<world>.json`); when `T-X` is merged, `X` closes itself.

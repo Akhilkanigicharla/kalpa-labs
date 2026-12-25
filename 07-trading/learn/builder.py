@@ -9,6 +9,7 @@ import json
 import os
 import re
 import sys
+import time
 from pathlib import Path
 
 from . import spec as S
@@ -51,8 +52,10 @@ def models(runner):
     return out
 
 
-def ask(items: list, feedback: str, call=None) -> list:
-    """-> [{item id, model, rules: [(spec, why)]}]. An item no model answered for keeps answered=False and is tried again next time."""
+def ask(items: list, feedback: str, call=None, minutes=float(os.environ.get("LEARN_ASK_MINUTES") or 12)) -> list:
+    """-> [{item id, model, rules: [(spec, why)]}]. An item no model answered for keeps answered=False and is left for the model on
+    the runner. After the time limit nothing more is asked: slow free models must not hold up the tests."""
+    end = time.monotonic() + 60 * minutes
     if call is None:
         sys.path.insert(0, str(AGENTS)); import runner
         chain = models(runner)
@@ -61,7 +64,7 @@ def ask(items: list, feedback: str, call=None) -> list:
             return runner.call(chain, [{"role": "user", "content": prompt}], os.environ, runner.http_post)
     out = []
     for it in items:
-        text, model = call(ASK.format(title=it["title"], menu=S.menu_text(), feedback=feedback, text=it["text"]))
+        text, model = call(ASK.format(title=it["title"], menu=S.menu_text(), feedback=feedback, text=it["text"])) if time.monotonic() < end else (None, None)
         out.append(dict(id=it["id"], model=model, answered=bool(text), rules=parse(text)))
     return out
 

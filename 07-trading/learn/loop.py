@@ -21,7 +21,7 @@ from . import ladder as L
 from . import spec as S
 
 WANT = {"arxiv": 5, "books": 3, "github": 3, "hugging": 2}
-MIX_A_RUN, MIX_SECONDS = 1500, 900                       # the machine's own rules, and the most time they may take
+MIX_A_RUN, MIX_SECONDS = 1500, 300                       # the machine's own rules, and the most time they may take
 
 
 class State:
@@ -58,7 +58,7 @@ def fetch(st: State, out: str) -> dict:
 def build(st: State, path: str, ask=None, last=False) -> dict:
     """Free models turn the texts into rules. Texts nobody answered for stay in the file for the model on this machine (last=True)."""
     from . import builder as B
-    items = json.loads(Path(path).read_text()); tr = st.frame("trials.csv"); known = {q["key"] for q in st.queue} | (set(tr.key.astype(str)) if len(tr) else set()); rows, left = [], []
+    items = json.loads(Path(path).read_text()); items = [dict(i, text=i["text"][:6000]) for i in items] if last else items; tr = st.frame("trials.csv"); known = {q["key"] for q in st.queue} | (set(tr.key.astype(str)) if len(tr) else set()); rows, left = [], []
     for it, a in zip(items, (ask or B.ask)(items, B.feedback(tr)) if items else []):
         if not a["answered"] and not last:
             left.append(it); continue

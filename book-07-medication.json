@@ -1,19 +1,17 @@
 {
  "id": "book-07-medication",
- "title": "Book 7 of 22: Medication record book. Publish 24 Jan 2027, only after Akhil's yes",
+ "title": "HELD. Book 7 of 22: Medication record book",
  "status": "open",
- "touched": "2026-12-25T06:47:17+00:00",
- "due": "2027-01-17",
+ "touched": "2026-12-25T07:54:25+00:00",
  "next": [
-  "Medication record book for carers, raw material: 1) the 25 things a hospital or pharmacist asks a carer; 2) 20 questions to ask the pharmacist, grouped; 3) the fields a one-page hand-over sheet needs and why. The book only records what a doctor prescribed. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line.",
-  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.",
-  "Dates: draft 17 Jan, buyer check 20 Jan, shown to Akhil 22 Jan."
+  "Not started until the store's own pages are checked for demand. Free teams: write nothing for it.",
+  "Later: Medication record book for carers, raw material: 1) the 25 things a hospital or pharmacist asks a carer; 2) 20 questions to ask the pharmacist, grouped; 3) the fields a one-page hand-over sheet needs and why. The book only records what a doctor prescribed. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line.",
+  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes."
  ],
- "waits": "team",
+ "waits": "claude",
  "world": "b5",
  "role": "content-editor",
  "checker": "content-fact-checker",
  "proof": "every numbered part is there, no invented fact",
- "start": "2026-12-25",
  "at": "2026-12-25T06:47:17+00:00"
 }

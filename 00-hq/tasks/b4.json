@@ -876,7 +876,7 @@
   "role": "rnd-market-validator",
   "checker": "rnd-gate",
   "proof": "a table where every row quotes a source in the file",
-  "updated": "2026-12-25T09:34:05Z",
+  "updated": "2026-12-25T09:53:46Z",
   "kind": "mkt_research",
   "model": "gemini-3.6-flash",
   "vmodel": "openai/gpt-oss-20b",
@@ -889,7 +889,8 @@
    "usefulness": 4,
    "complete": 5,
    "rules": 4
-  }
+  },
+  "last_error": "no model answered"
  },
  {
   "id": "W-tlb-help-pages",

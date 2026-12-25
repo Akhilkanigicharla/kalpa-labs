@@ -899,7 +899,7 @@
   "owner": "Kavi",
   "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
   "details": "Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft incorrectly claims Pro features (Drive backup, cross‑device restore) are available, but they are not yet built and should be marked UNKNOWN.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/README.md",
    "04-extensions/BUSINESS.md"
@@ -908,10 +908,10 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "a draft that passes the facts check and a second model",
-  "updated": "2026-12-25T20:53:34Z",
+  "updated": "2026-12-25T21:19:13Z",
   "kind": "long",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "gate",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "tries": 2,
   "scores": {
    "accuracy": 5,
@@ -920,14 +920,7 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-tlb-help-pages.md",
-  "editor_fix": 1,
-  "lint_last": [
-   "needs numbered steps (1. 2. 3.)"
-  ],
-  "vigil_notes": "FIX:\n- needs numbered steps (1. 2. 3.)",
-  "draft_prev": "### My tabs are gone after a crash\nOpen the Tab Lifeboat extension. Use your saved local snapshots or backup files to restore your session.\n\n### Restore one window\nYou can restore your tabs using saved local snapshots or backup files. Restoring a single specific window is UNVERIFIED.\n\n### Move to another computer\nCross-device restore is UNVERIFIED. To move tabs, manually transfer your backup file to the new computer and use the restore option.\n\n### Import from OneTab\nYes. Use the import feature within the extension to bring in data from OneTab or Session Buddy (JSON, CSV, or text).\n\n### What Free and Pro keep\nFree: 3 spaces, local snapshots, backup files, and imports.\nPro: Up to 12 spaces. Drive backup and cross-device restore are UNVERIFIED.",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "OW-tlb-help-pages",
@@ -938,7 +931,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
   "status": "todo",
   "created": "2026-12-25T04:47:49+00:00",
-  "updated": "2026-12-25T18:26:33Z",
+  "updated": "2026-12-25T21:20:40Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",

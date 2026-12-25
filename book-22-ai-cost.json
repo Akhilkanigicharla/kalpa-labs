@@ -1,0 +1,14 @@
+{
+ "id": "book-22-ai-cost",
+ "title": "Book 22 of 22: AI cost control book, rebuilt. Publish 14 Mar 2027, only after Akhil's yes",
+ "status": "open",
+ "touched": "2026-12-25T06:47:17+00:00",
+ "due": "2027-03-07",
+ "next": [
+  "Measure real costs first; the first version was too basic",
+  "Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.",
+  "Do not publish or list: that waits for Akhil's yes."
+ ],
+ "waits": "claude",
+ "at": "2026-12-25T06:47:17+00:00"
+}

@@ -5,8 +5,8 @@
   "build it with the free models that reset at 5:30 AM IST; on 24 Dec only the small local model was left and it failed"
  ],
  "waits": "builder",
- "status": "open",
- "touched": "2026-12-25T01:41:53+00:00",
+ "status": "done",
+ "touched": "2026-12-25T09:31:33+00:00",
  "world": "b6",
  "spec": {
   "world": "b6",

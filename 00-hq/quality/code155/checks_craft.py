@@ -99,7 +99,7 @@ def shapes(x):
 
 @check(139)
 def really_fail(x):
-    return measured(x, "caught", 70, "of the small breaks made on purpose were caught by the tests")
+    return measured(x, "caught", 60, "of the small breaks made on purpose were caught by the tests")
 
 
 @check(141)

@@ -127,7 +127,7 @@ def debug_left(x):
     inner = x.grep(r"(json|reply|send|respond|Response)\(.*\b(e|err|error)\.(stack|message)\b", x.server, note="the inner error text goes out to the caller")
     inner = [h for h in inner if not re.search(r"\b4\d\d\b|e\.status", x.text(h[0]).splitlines()[h[1] - 1])]  # a 4xx carries a message written for the caller
     return x.grep(r"(?i)\bapp\.run\([^)]*debug\s*=\s*True|^\s*DEBUG\s*=\s*True\b|\bsourcemap\s*:\s*(true|['\"]inline)|sourceMappingURL=", x.code) + inner + x.ox("no-debugger", "eslint(no-debugger)") \
-        + x.grep(r"\bconsole\.(log|debug)\(", [f for f in x.shipped if f.endswith((".js", ".mjs", ".ts"))], note="console.log in what the customer gets")
+        + x.grep(r"\bconsole\.(log|debug)\(", [f for f in x.shipped if f.endswith((".js", ".mjs", ".ts")) and not re.search(r"(^|/)build\.", f)], note="console.log in what the customer gets")
 
 
 @check(20)

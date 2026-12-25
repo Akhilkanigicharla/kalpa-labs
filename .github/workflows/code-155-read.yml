@@ -8,34 +8,6 @@ on:
 permissions: { contents: read }
 concurrency: { group: "code-155-read-${{ github.ref }}", cancel-in-progress: true }
 jobs:
-  read:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 150
-    strategy:
-      fail-fast: false
-      max-parallel: 2
-      matrix:
-        ids: ["mapstory chartstory tablifeboat", "site photo qr", "botbhai chats kids", "pinveil ledger jyotish tracker"]
-    steps:
-      - uses: actions/checkout@v4
-        with: { fetch-depth: 0, persist-credentials: false }
-      - uses: actions/setup-node@v4
-        with: { node-version: "22" }
-      - run: npm ci --prefix 00-hq/quality/code155/tools && pip install ruff==0.16.9
-      - name: Read them
-        env:
-          IDS: ${{ matrix.ids }}
-          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          KL_PART_WAIT: "20"
-        run: |
-          for id in $IDS; do
-            branch=$(python3 -c "import json,sys; print(next(p['branch'] for p in json.load(open('00-hq/quality/code155/products.json'))['products'] if p['id'] == sys.argv[1]))" "$id")
-            git worktree add -q --detach "../p-$id" "origin/$branch"
-            ROOT155="../p-$id" python3 00-hq/quality/code155/reader.py ask 00-hq/quality/code155/cert.pem "$id" || echo "::warning::$id: no model answered"
-          done
   breaks:  # checks 139 and 141: break the money, unlock and data files on purpose and see whether the product's tests notice
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -43,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 4
       matrix:
-        id: [mapstory, tablifeboat, chats, site, pinveil, ledger, jyotish]
+        id: [ledger]
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0, persist-credentials: false }

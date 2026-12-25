@@ -1,0 +1,12 @@
+{
+ "id": "A628-jyotish-tests",
+ "title": "Kalpa Jyotish: stronger tests for the naming kit",
+ "next": [
+  "Add tests for 02-jobcard/apps/jyotish/src/kit.js lines 11 to 33: day and minute limits of 30 and 60, values just below, at and just above each limit, zero and negative numbers. Do not change kit.js"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:10:01+00:00",
+ "world": "b2",
+ "at": "2026-12-25T07:10:01+00:00"
+}

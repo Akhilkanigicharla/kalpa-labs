@@ -2755,6 +2755,38 @@
    "rice": 0.0,
    "id": "IDEA0172",
    "at": "2026-12-25T13:29:56Z"
+  },
+  {
+   "title": "Automated QA & Reliability Pipeline for Prototype Engineering",
+   "kind": "reliability",
+   "why": "Prototype engineering delivered 49 tasks but only 21 were rated good (≈43% success). A systematic QA pipeline using the 56 trend‑scout tasks (32 good) can catch design flaws early, raise professional standards and reduce lost sales caused by buggy prototypes.",
+   "by": "rnd-gate",
+   "reach": 8000.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0173",
+   "at": "2026-12-25T14:03:37Z"
+  },
+  {
+   "title": "Exam‑Kit Content Generation API",
+   "kind": "api",
+   "why": "Prototype engineers have already produced 21 good prototype assets that can be repackaged as a consumable API for third‑party edtech platforms. Packaging this as a paid API opens a new revenue stream and leverages existing work without extra content creation.",
+   "by": "rnd-gate",
+   "reach": 2000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0174",
+   "at": "2026-12-25T14:03:37Z"
   }
  ]
 }

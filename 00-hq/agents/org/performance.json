@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T13:27:24Z",
+ "at": "2026-12-25T14:02:31Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -542,7 +542,7 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.0,
-   "n": 73,
+   "n": 74,
    "rejected": 37
   },
   {
@@ -701,9 +701,9 @@
    "agent": "Help docs writer",
    "role": "cs-kb-writer",
    "dept": "customer",
-   "stars": 3.5,
-   "n": 2,
-   "rejected": 1
+   "stars": 3.0,
+   "n": 3,
+   "rejected": 2
   },
   {
    "agent": "Customer success manager",
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T13:27:24Z",
+ "updated": "2026-12-25T14:02:31Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -951,7 +951,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.17,
+   "score": 3.18,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1263,7 +1263,7 @@
    "tasks": 5,
    "good": 1,
    "stars": 3.0,
-   "score": 2.99,
+   "score": 3.0,
    "rank_score": 0.0362,
    "provisional": true,
    "action": "keep",
@@ -1620,11 +1620,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 73,
-   "good": 33,
+   "tasks": 74,
+   "good": 34,
    "stars": 3.0,
-   "score": 3.08,
-   "rank_score": 0.3431,
+   "score": 3.11,
+   "rank_score": 0.3507,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1860,11 +1860,11 @@
   "cs-kb-writer": {
    "name": "Help docs writer",
    "dept": "customer",
-   "tasks": 2,
+   "tasks": 3,
    "good": 1,
-   "stars": 3.5,
-   "score": 3.33,
-   "rank_score": 0.0945,
+   "stars": 3.0,
+   "score": 3.23,
+   "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2139,9 +2139,9 @@
   "security": 0.35,
   "design": 0.896,
   "content": 0.659,
-  "marketing": 0.594,
+  "marketing": 0.596,
   "sales": 0.608,
-  "customer": 0.43,
+  "customer": 0.413,
   "finance": 0.5,
   "legal": 0.682
  }

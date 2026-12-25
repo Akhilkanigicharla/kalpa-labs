@@ -1,0 +1,19 @@
+{
+ "id": "first-reply-set",
+ "title": "Ready replies for the eight questions buyers ask most",
+ "waits": "team",
+ "world": "hq",
+ "next": [
+  "Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises."
+ ],
+ "read": [
+  "00-hq/agents/company-facts.md",
+  "00-hq/site/llms.txt"
+ ],
+ "role": "cs-support",
+ "checker": "cs-gate",
+ "proof": "eight drafts, each fact from the files",
+ "status": "open",
+ "touched": "2026-12-25T07:12:51+00:00",
+ "at": "2026-12-25T07:12:51+00:00"
+}

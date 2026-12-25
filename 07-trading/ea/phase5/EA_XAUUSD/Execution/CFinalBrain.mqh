@@ -24,6 +24,7 @@
 
 input int    inp_FinalBrain = 0;       // A593 (v2.7): 1 = the final brain sets each mix trade's lot and trailing steps (0 = v2.6b)
 input double inp_FbSizeMax  = 1.5;     // A593: largest lot multiplier the final brain may use (1.0-3.0)
+input bool   inp_FbWiderSteps = false; // A594: false = every trade trails with Akhil's steps (his rule); true lets the brain pick the wider steps
 
 #define FB_FILE "kalpa_market.csv"      // written by ea/cloud/market_feed.py: made_utc,vix,vix_chg,us10_chg,real,real_chg,cot_net,cot_chg,tone
 #define FB_LOG  "kalpa_brain_log.csv"
@@ -161,7 +162,7 @@ public:
       string gv = StringFormat("kfb_%I64u", ticket); if(GlobalVariableCheck(gv)) return (GlobalVariableGet(gv) > 1.5) ? 2 : 1;
       CFbInputs f; string why = ""; int pick = 1; double sc[3] = {0.0, 0.0, 0.0}; bool ok = Read(name, side, t, dist, f, why);
       if(!PositionSelectByTicket(ticket)) return 1;                                 // Read() looked at other positions: select this one again
-      if(ok) { for(int i = 0; i < 3; i++) sc[i] = CFbTrees::Score(i, f.x); pick = (sc[1] > sc[0]) ? 2 : 1; why = StringFormat("his steps %+.3f, wider %+.3f", sc[0], sc[1]); }
+      if(ok) { for(int i = 0; i < 3; i++) sc[i] = CFbTrees::Score(i, f.x); pick = (inp_FbWiderSteps && sc[1] > sc[0]) ? 2 : 1; why = StringFormat("his steps %+.3f, wider %+.3f", sc[0], sc[1]); }
       GlobalVariableSet(gv, pick); Logger.Info("MIX", StringFormat("final brain: ticket %I64u %s trails with %s (%s)", ticket, name, pick == 2 ? "the wider steps" : "Akhil's steps", why));
       if(ok) Log(ticket, name, side, t, open, dist, pick, sc, f);
       return pick;

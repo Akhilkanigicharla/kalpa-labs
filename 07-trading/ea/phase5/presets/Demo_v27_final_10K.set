@@ -1,5 +1,5 @@
 ; v2.7 (A593, 25 Dec 2026): THE FINAL BRAIN, demo only. Akhil: "add everything in this final brain", "use orderflow and fvp order block and everything a quant can think of", "Install all".
-; Every trade keeps his rule: stop to entry + costs at +0.5R, then only up; the bot never closes a loser. The brain (Execution/CFinalBrain.mqh, 103 inputs) sets the lot (0.5x to 1.5x, best 5% 2x, best 1% 3x, inside the 2% open-risk cap and the 1% day stop) and picks his trailing steps or wider ones.
+; Every trade keeps his rule: stop to entry + costs at +0.5R, then only up; the bot never closes a loser. The brain (Execution/CFinalBrain.mqh, 103 inputs) sets the lot (0.5x to 1.5x, best 5% 2x, best 1% 3x, inside the 2% open-risk cap and the 1% day stop); every trade trails with his steps (A594: inp_FbWiderSteps=false, the wider steps are off).
 ; Back on at the smallest weight because he asked: VWAP fail M5, EMT M5, Friend SMC M15. Rollback: Demo_v26b_rule_10K.set. Result and limits: research/final-brain-2026-12-25.md.
 ; v2.6b (A592, 25 Dec 2026): v2.6 with the exit brain pick off, so every trade uses Akhil's rule ("trailing sl and trade need to close in profit"): stop to entry + costs at +0.5R, 0.5R at +1.5R, 1.5R at +2.5R, 60% of the best open profit from +4R. No floor, no bot-made loss closes, lot sizer on. Rollback: Demo_v26_nofloor_10K.set
 ; Kalpa gold EA v2.3 brain - DEMO. 24 Dec 2026 (A573). Akhil: the pick between his rule and v2.2 "depends on the ML brain".
@@ -88,3 +88,4 @@ inp_FloorOff=1
 inp_W_FriendSMC=0.125
 inp_FinalBrain=1
 inp_FbSizeMax=3.0
+inp_FbWiderSteps=false

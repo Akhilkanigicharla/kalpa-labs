@@ -90,3 +90,20 @@ def test_stop_keeps_stepping_and_never_goes_back():
 def test_below_half_r_the_stop_stays_put():
     sl, _ = _manage(3990.0, 4004.9, 4004.9, 4000.0, 10.0)
     assert sl == 3990.0
+
+
+def test_v27_keeps_his_steps_and_safety():
+    """A594: the final brain (v2.7) sets the lot only; every trade trails with his steps, the bot never closes a
+    loser, no floor, the 2% open-risk cap counts the brain's real (2x/3x) risk, the 1% day stop stays."""
+    fb = (SRC / "Execution" / "CFinalBrain.mqh").read_text()
+    assert "input bool   inp_FbWiderSteps = false;" in fb
+    assert "pick = (inp_FbWiderSteps && sc[1] > sc[0]) ? 2 : 1;" in fb
+    assert "PositionClose" not in fb and "OrderSend" not in fb
+    v26b, v27 = _sets("Demo_v26b_rule_10K.set"), _sets("Demo_v27_final_10K.set")
+    assert v27["inp_FbWiderSteps"] == "false" and v27["inp_FinalBrain"] == "1"
+    for k in ("inp_NoLossClose", "inp_FloorOff", "inp_MixExitBrain", "inp_PropDailyStopPct", "inp_MixRiskPct", *RULE):
+        assert v27[k] == v26b[k], k
+    assert "inp_MixMaxOpenRiskPct" not in v27 or float(v27["inp_MixMaxOpenRiskPct"]) <= 2.0
+    lot = MIX[MIX.index("double Lot(int i, double dist, double &risk_usd)"):]
+    lot = lot[:lot.index("return NormalizeDouble(lot, 2);")]
+    assert lot.index("CSizeBrain::Mult(") < lot.index("risk_usd = lot * eff * vpp;")   # cap and stops see the real risk

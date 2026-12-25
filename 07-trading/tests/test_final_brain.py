@@ -85,7 +85,7 @@ def _set(name):
 
 def test_preset_changes_only_the_brain_and_the_three_setups():
     a, b = _set("Demo_v26b_rule_10K.set"), _set("Demo_v27_final_10K.set")
-    assert {k: v for k, v in b.items() if a.get(k) != v} == {"inp_FinalBrain": "1", "inp_FbSizeMax": "3.0", "inp_W_EMT": "0.125", "inp_W_VwapFail": "0.125", "inp_W_FriendSMC": "0.125"} and set(a) <= set(b)
+    assert {k: v for k, v in b.items() if a.get(k) != v} == {"inp_FinalBrain": "1", "inp_FbSizeMax": "3.0", "inp_W_EMT": "0.125", "inp_W_VwapFail": "0.125", "inp_W_FriendSMC": "0.125", "inp_FbWiderSteps": "false"} and set(a) <= set(b)
     assert b["inp_NoLossClose"] == "1" and b["inp_MaxDailyTrades"] == "10" and b["inp_PropDailyStopPct"] == "1.0"
     assert "Demo_v27_final_10K.set" in (ROOT.parent / ".github" / "workflows" / "gold-bot-deploy.yml").read_text()
 

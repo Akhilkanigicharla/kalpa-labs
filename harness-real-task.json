@@ -2,11 +2,13 @@
  "id": "harness-real-task",
  "title": "See the DeepSeek harness finish a real task",
  "next": [
-  "run autoship.yml with second_only=yes after 5:30 AM IST, when the free calls reset"
+  "merge pull request 322 when its Kalpa quality is green: until then every branch the builder makes fails the design check",
+  "run autoship.yml with second_only=yes and watch T-spend-jump-again go in",
+  "queue a fix: spend_jump.py must divide a pair's spend by the number of earlier days, not by its rows"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-24T16:52:20+00:00",
- "pr": 257,
+ "touched": "2026-12-25T03:08:50+00:00",
+ "pr": 322,
  "at": "2026-12-24T16:52:20+00:00"
 }

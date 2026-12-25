@@ -34,3 +34,6 @@ Those are the failures this case teaches away.
   got a draft and no judge answered. The code checks still caught one thing: Gemma 4 31B put its private reasoning
   (`<thought>…`) into 2 trend drafts. A run that gets no judgement now ends with exit 3 and writes no skill to `out/`.
   Next: run again after the quotas reset (Actions → Agent skill distill, branch of PR 238).
+- 25 Dec 2026, 9:01 AM IST, run 51717507232 (`results/desk-2026-12-25.json`): no answers again. By then the drafting teams
+  had used the day's 60% team share (quota_share.py), which an eval run counts against too. Next: 26 Dec 5:32 AM IST,
+  2 tries per version and 2 skill versions, started by the one-time timer `agent-distill-timer.yml`.

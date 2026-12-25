@@ -1136,5 +1136,27 @@
   "reviewed": "2026-12-25T09:49:58Z",
   "review_note": "free editor (openai/gpt-oss-20b): Draft references the momentum reset rule and omits the required phrase “past data, not a forecast.”",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "W-gold-reel-setup-rules",
+  "world": "b7",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Write down exact rules for the gold reel setups",
+  "details": "for harmonic patterns, chart patterns, Fibonacci pullback, CRT (candle range theory) and sniper entries on gold: write each as plain steps a program can follow, using closed candles only: time frame, exact entry, stop, target, and when there is no trade give at least two public sources for each and mark where the sources disagree; no profit claims, no bot code",
+  "status": "review",
+  "read": [],
+  "created": "2026-12-25T13:33:10+00:00",
+  "updated": "2026-12-25T13:52:43Z",
+  "kind": "code",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-gold-reel-setup-rules.md"
  }
 ]

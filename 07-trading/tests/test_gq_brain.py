@@ -110,7 +110,7 @@ def test_judges_tell_luck_from_skill():
     assert J.boot(rng.normal(.3, 1, 1500), n=500) > .99 and J.boot(rng.normal(-.3, 1, 1500), n=500) < .01 and J.dsr(rng.normal(0, 1, 2000), .0005) < .5
     d = dict(profit=100, worst_drop=100, by_year={y: 0 for y in range(2017, 2025)}); v = dict(profit=200, worst_drop=105, by_year={y: 25 for y in range(2017, 2025)})
     assert J.rules(v, d, .95, 97, .1)["passed"] and not J.rules(v, d, .95, 90, .1)["passed"] and not J.rules({**v, "worst_drop": 111}, d, .95, 97, .1)["passed"]
-    assert J.choose({}) is None and J.choose({"a R x": dict(profit=96, worst_drop=100), "a F x": dict(profit=100, worst_drop=100)}) == "a R x" and not J.weak_check(d, v)
+    assert J.choose({}) is None and J.choose({"a R x": dict(profit=96, worst_drop=100), "b R x": dict(profit=90, worst_drop=50)}) == "b R x" and not J.weak_check(d, v)
 
 
 def test_book_agrees_with_the_trades_it_replays(data):

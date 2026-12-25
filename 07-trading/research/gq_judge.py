@@ -88,12 +88,10 @@ def rules(v: dict, demo: dict, boot_p: float, beat: int, pbo_: float) -> dict:
 
 
 def choose(passed: dict) -> str | None:
-    """Highest profit / worst drop on 2017-2024; menu R wins a tie within 5%."""
+    """Highest profit / worst drop on 2017-2024. Called once for menu R and once for menu F; the two are never merged."""
     if not passed:
         return None
-    score = {k: v["profit"] / max(1, v["worst_drop"]) for k, v in passed.items()}; top = max(score.values())
-    near = [k for k, s in score.items() if s >= 0.95 * top]; r = [k for k in near if " R " in f" {k} "]
-    return max(r or near, key=lambda k: score[k])
+    return max(passed, key=lambda k: passed[k]["profit"] / max(1, passed[k]["worst_drop"]))
 
 
 def weak_check(v: dict, demo: dict) -> bool:

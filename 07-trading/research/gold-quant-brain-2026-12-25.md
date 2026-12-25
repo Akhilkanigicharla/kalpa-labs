@@ -57,9 +57,12 @@ A version is **good enough for the demo** when, on 2017-2024 at double costs, al
 4. a 20-day block bootstrap of the daily difference is above zero in at least 90% of 5,000 draws;
 5. beats at least 95 of 100 copies whose predictions were shuffled between trades of the same setup and year;
 6. probability of backtest overfitting (CSCV, 16 blocks, all 32 versions) at most 30%.
-Among those, the highest profit / worst drop at double costs is chosen; menu R wins a tie within 5%.
+The choice is made twice and never merged: once among the 16 menu R versions (his breakeven rule on every trade, always
+reported first) and once among the 16 menu F versions (marked as breaking his rule on some trades). In each, the highest
+profit / worst drop at double costs among the versions that pass is chosen. (Split into two choices on 25 Dec 9:15 AM IST,
+before any run had started, after Akhil's words of 24 Dec about his rule being replaced.)
 Then the weak check: on 2025-2026 it must make at least the demo setup's profit at double costs, with a drop at most
-1.25x. If it fails, nothing is offered and the next version down is NOT tried.
+1.25x. If it fails, nothing is offered from that menu and the next version down is NOT tried.
 **Good enough to talk about real money** also needs a deflated Sharpe above 0.95 (all versions ever tried counted: 136
 logged trials + about 80 on 24-25 Dec + these 32 = 250) and several weeks of demo profit. That switch is Akhil's own.
 Random entries: the same number of trades at the same minute of day on random days with the same side, stop and exit,

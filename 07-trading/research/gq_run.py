@@ -167,12 +167,14 @@ def judge(out):
         r = J.rules(res[nm]["sel"], res[D]["sel"], bp, beat, pv); r["dsr"] = round(J.dsr(M[nm].values, var), 3); res[nm]["rules"] = r; say("RULES " + nm, r)
         if r["passed"]:
             passed[nm] = res[nm]["sel"]
-    res[D]["dsr"] = round(J.dsr(M[D].values, var), 3); pick = J.choose(passed); ok = bool(pick and J.weak_check(res[pick]["weak"], res[D]["weak"])); final = dict(passed=list(passed), chosen=pick, weak_check=ok, pbo=round(pv, 3), dsr_demo=res[D]["dsr"])
-    say("CHOICE", final); close = pick or max(vers, key=lambda k: res[k]["sel"]["profit"] / max(1, res[k]["sel"]["worst_drop"])); say("SHOWN (chosen, or the closest one if none passed)", close)
-    sens = {}
-    for nm in (D, close, "His rule alone (A)", "v2.2 alone (B)"):
+    res[D]["dsr"] = round(J.dsr(M[D].values, var), 3); final = dict(pbo=round(pv, 3), dsr_demo=res[D]["dsr"]); show = {}
+    for mn, lab in (("R", "his breakeven rule on every trade"), ("F", "may use v2.2: breaks his breakeven rule on some trades")):      # two separate choices, never merged
+        mine = [k for k in vers if k.split()[1] == mn]; ps = {k: v for k, v in passed.items() if k in mine}; pick = J.choose(ps); ok = bool(pick and J.weak_check(res[pick]["weak"], res[D]["weak"]))
+        show[mn] = pick or max(mine, key=lambda k: res[k]["sel"]["profit"] / max(1, res[k]["sel"]["worst_drop"])); final[mn] = dict(menu=lab, passed=list(ps), chosen=pick, weak_check=ok, shown=show[mn])
+    say("CHOICE", final); sens = {}
+    for nm in (show["R"], show["F"], D, "His rule alone (A)", "v2.2 alone (B)"):
         a, b, km = {**books, **refs, **vers}[nm]; ac, pk = book(t, fri, a, b, km); sens[nm] = dict(sel=J.row(ac, pk, *J.SEL), weak=J.row(ac, pk, *J.WEAK)); say("FRIDAY_CLOSE_IN_PROFIT " + nm, {q: [sens[nm][q]["profit"], sens[nm][q]["worst_drop"]] for q in ("sel", "weak")})
-    info.update(results=res, choice=final, shown=close, friday=sens); (Path(out) / "result.json").write_text(json.dumps(info, default=str, indent=1)); (Path(out) / "result.md").write_text(RPT.markdown(info)); print("JUDGE_DONE", flush=True)
+    info.update(results=res, choice=final, shown=show, friday=sens); (Path(out) / "result.json").write_text(json.dumps(info, default=str, indent=1)); (Path(out) / "result.md").write_text(RPT.markdown(info)); print("JUDGE_DONE", flush=True)
 
 
 if __name__ == "__main__":

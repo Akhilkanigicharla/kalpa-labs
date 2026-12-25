@@ -71,7 +71,8 @@ git add 00-hq/crew/request && git commit -m "review request" && git push origin 
 `openssl cms -decrypt -inform PEM -inkey key.pem -in answer.pem`. Never merge a `review/` branch.
 
 Two open models read each pack at the same time: the best hosted one that answers, and Qwen4-35B-A3B on GitHub's own machine, which has no
-key and no daily or weekly limit. When every hosted one is used up, the job asks again at 05:37 IST, before the agents.
+key and no daily or weekly limit. When every hosted one is used up, the job asks again at
+05:37 IST, and at 07:13 and 09:43 because GitHub can skip a scheduled run (it did on 25 December).
 
 24 Dec 2026, all on the old sales desk code (18 real problems known):
 
@@ -83,6 +84,10 @@ key and no daily or weekly limit. When every hosted one is used up, the job asks
 | GLM-4.7-Flash, Z.ai free, no thinking | 12 | 0 | 1 min after 5 refusals | "overloaded" most of the time |
 | Qwen4 with long thinking, gpt-oss-20b, Gemma 4 26B 3-bit, Gemma 4 E4B, all on a GitHub machine | none | | 53 to 90 min, no answer | none |
 | bandit and ruff (rules, no model) | 1 | 0 | seconds | none |
+
+On real work, 24 and 25 December (sales desk, rounds 2 and 3): Qwen4 answered 2 of 3 times, in about 53 minutes. The miss was before its thinking was
+capped. GLM-5.3 answered 1 of 6 times: three times it was used up for the day, once it ran out of room and once it was busy. With more room and longer waits it
+answered in minutes, with 8 points, 4 of them real.
 
 One run each except Qwen4, scored by the builder. Open-source review tools (alibaba/open-code-review, PR-Agent, Kodus, OpenCode) are wrappers: they bring no
 model, so the model behind them sets the limit. Our loop already does their job.

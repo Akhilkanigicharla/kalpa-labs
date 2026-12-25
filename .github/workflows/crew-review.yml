@@ -7,6 +7,8 @@ on:
     branches: ["review/**"]
   schedule:
     - cron: "7 0 * * *"  # 05:37 IST, just after the free daily limits start again: reviews go before the agents
+    - cron: "43 1 * * *"  # GitHub skipped 05:37 on 25 Dec, its first day; a run with nothing to repeat costs seconds
+    - cron: "13 4 * * *"
 permissions:
   contents: read
 concurrency:

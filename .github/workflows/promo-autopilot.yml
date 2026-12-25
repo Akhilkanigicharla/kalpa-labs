@@ -21,7 +21,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: promo-autopilot   # one run at a time: no double posts, no state clashes
+  # one real run at a time: no double posts, no state clashes. Pull request test runs get their own group (25 Dec 2026): sharing
+  # one group let a test run's pending slot cancel a pending real run, and test runs cancelled each other's checks.
+  group: ${{ github.event_name == 'pull_request' && format('promo-autopilot-pr-{0}', github.ref) || 'promo-autopilot' }}
   cancel-in-progress: false
 jobs:
   test:

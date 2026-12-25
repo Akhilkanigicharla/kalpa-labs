@@ -40,6 +40,6 @@ def deliver(send, env, **params):
     try:
         send("sendMessage", env, chat_id=env["CEO_CHAT_ID"], **params)
         return True
-    except OSError as e:
+    except (OSError, ValueError) as e:  # also a reply that isn't JSON
         print(f"Telegram message not delivered: {type(e).__name__}")
         return False

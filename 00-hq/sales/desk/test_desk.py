@@ -196,7 +196,7 @@ check(D.run(a2, env, ask=lambda m: None, send=lambda *a, **k: None)["cards"] == 
 a2 = SimpleNamespace(**{**vars(args), "state": os.path.join(dd, "s2.json"), "counts": os.path.join(dd, "c2.json")})
 def broken(method, e_, **k):
     raise OSError("telegram down")
-D.run(a2, {**env, "SALES_KEY": "k" * 32}, ask=lambda m: None, send=broken)
+check(D.run(a2, {**env, "SALES_KEY": "k" * 32}, ask=lambda m: None, send=broken)["lost"] == 1, "a card that never reached Akhil turns the run red")
 check(json.load(open(a2.state))["leads"] == {}, "a card that never reached Akhil is not in the pipeline; it comes again tomorrow")
 # Round 2, 25 Dec 2026: found by Qwen4 35B on GitHub's own machine.
 for want, k in (("EU", {"country": "in", "address": "Torstrasse 1, Berlin, Germany"}), ("EU", {"country": "Germany"}), ("EU", {"country": "US", "website": "https://a.de"}),
@@ -228,7 +228,13 @@ with open(os.path.join(dd, "b3.csv"), "w", newline="", encoding="utf-8-sig") as 
 check(D.run(a3, env, ask=shout, send=lambda *a, **k: None)["cards"] == 0 and D.counts(json.load(open(a3.state))["leads"]) == {"skipped": 1},
       "a lead no draft can pass for rests 90 days and doesn't block the others")
 check("too close" not in str(R.lint("x", "Hi team, short note", [])), "a first note is never a look-alike")
+json.dump({**json.load(open(a3.state)), "at": "2099-01-01T00:00:00+00:00"}, open(a3.state, "w"))
+check(D.blocked(a3, env, json.load(open(a3.suppress))) is None, "a pipeline newer than the last count is fine: only the push of the count failed")
+os.remove(a3.state), os.remove(a3.counts)
+check(D.run(a3, env, ask=lambda m: None, send=broken)["lost"] == 0, "nothing to deliver, nothing lost")
 real, urllib.request.urlopen = urllib.request.urlopen, lambda *a, **k: contextlib.closing(io.BytesIO(b'{"ok": false}'))
 check(D.deliver(D.telegram, {"CEO_CHAT_ID": "1", "TELEGRAM_BOT_TOKEN": "t"}, text="x") is False, "ok: false from Telegram is not a delivery")
+urllib.request.urlopen = lambda *a, **k: contextlib.closing(io.BytesIO(b"<html>Bad Gateway</html>"))
+check(D.deliver(D.telegram, {"CEO_CHAT_ID": "1", "TELEGRAM_BOT_TOKEN": "t"}, text="x") is False, "a reply that isn't JSON doesn't stop the run")
 urllib.request.urlopen = real
 print(f"sales desk: {n} checks passed")

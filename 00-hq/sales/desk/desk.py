@@ -190,7 +190,7 @@ def blocked(a, env, sup_doc):
         return "the opt-out list was made with a different SALES_KEY, so it can't be read"
     last = json.load(open(a.counts, encoding="utf-8")) if os.path.exists(a.counts) else {}
     st = json.load(open(a.state, encoding="utf-8")) if os.path.exists(a.state) else {}
-    if last.get("counts") and st.get("at") != last.get("at"):
+    if last.get("counts") and st.get("at", "") < last.get("at", ""):  # newer is fine: only the push of the count failed
         return "the pipeline is missing or older than the last count, so we can't tell who was already written to"
     return None
 
@@ -239,12 +239,14 @@ def run(a, env, ask=free_models, send=telegram):
             continue
         st["leads"][rec["id"]], recent = rec, recent + [text]
         cards.append((rec, False))
+    lost = 0
     for rec, follow in cards:
         text, markup = card(rec, follow, env.get("SALES_GMAIL_ACCOUNT", ""))
         if a.dry_run:  # only ever on our own machine: the workflow's log is public
             print(text, "\n", markup["inline_keyboard"][1], "\n────────")
         else:
             if not deliver(send, env, text=text, reply_markup=markup):  # Akhil never saw it: undo, so it comes again on the next run
+                lost += 1
                 if follow:
                     rec["stage"], rec["subject"] = "sent", rec["subject"].replace("Following up: ", "", 1)
                 else:
@@ -258,7 +260,7 @@ def run(a, env, ask=free_models, send=telegram):
                   open(a.counts, "w", encoding="utf-8"), indent=1)
         if env.get("CEO_CHAT_ID") and (cards or a.tell):
             deliver(send, env, text=summary)
-    return {"cards": len(cards), "why": why, "summary": summary}
+    return {"cards": len(cards), "why": why, "summary": summary, "lost": lost}
 
 
 def main(argv=None):
@@ -277,8 +279,7 @@ def main(argv=None):
         st = json.load(open(a.state, encoding="utf-8")) if os.path.exists(a.state) else {"leads": {}}
         print(report_text(st["leads"]))
         return 0
-    run(a, os.environ)
-    return 0
+    return 1 if run(a, os.environ).get("lost") else 0  # red when a card never reached him
 
 
 if __name__ == "__main__":

@@ -41,7 +41,10 @@ jobs:
           done
           id=$(gh run list -R "$GITHUB_REPOSITORY" --workflow kalpa-leads.yml --status success -L 1 --json databaseId -q '.[0].databaseId')
           mkdir -p 00-hq/sales/desk/leads
-          if [ -n "$id" ]; then gh run download "$id" -R "$GITHUB_REPOSITORY" -n kalpa-leads -D box && bash 00-hq/sales/desk/box.sh open box/leads.box leads.tgz && tar -xzf leads.tgz -C 00-hq/sales/desk/leads || echo "no list kept (older than 7 days)"; fi
+          if [ -n "$id" ] && gh run download "$id" -R "$GITHUB_REPOSITORY" -n kalpa-leads -D box; then
+            bash 00-hq/sales/desk/box.sh open box/leads.box leads.tgz  # can't be opened: the run stops here and shows red
+            tar -xzf leads.tgz -C 00-hq/sales/desk/leads
+          else echo "no list kept (older than 7 days)"; fi
           echo "lists: $(find 00-hq/sales/desk/leads -name '*.csv' | wc -l)"
       - name: Drafts to Akhil's cards
         env:
@@ -58,6 +61,7 @@ jobs:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: |
+          set -o pipefail
           args=(run --leads '00-hq/sales/desk/leads/*.csv')
           [ -n "$TELL" ] && args+=(--tell)
           python3 00-hq/sales/desk/desk.py "${args[@]}" | tee -a "$GITHUB_STEP_SUMMARY"

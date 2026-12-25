@@ -354,10 +354,36 @@
    "check": [
     "python3 04-extensions/research/test_scout_parser.py"
    ]
+  },
+  {
+   "id": "T-A110-1225",
+   "item": "A110",
+   "world": "b4",
+   "priority": "P2",
+   "source": "ROADMAP A110, planned by @cf/openai/gpt-oss-120b",
+   "title": "Add light/dark theme helper for Extension #5",
+   "why": "Extension #5 needs a reliable way to apply the correct CSS class for light and dark UI modes (required for the 390 px screens). Providing a tiny, fully‑tested utility removes ad‑hoc theme handling, keeps the codebase lint‑clean, and speeds up UI work for the new extension, moving the product closer to a paying customer.",
+   "change": "Create a new module `04-extensions/src/public/theme.js` that exports `function getThemeClass(isDark)` – it returns the string `'theme-dark'` when `isDark` is true, `'theme-light'` when false, and throws a `TypeError` for non‑boolean arguments. Add a unit test `04-extensions/src/tests/unit/theme.test.mjs` that verifies the two valid return values and the error case using Node's built‑in `assert` module. No other files are modified; the helper can be imported by any future UI code for the new extension.",
+   "files": [
+    "04-extensions/src/public/tap.js"
+   ],
+   "new_files": [
+    "04-extensions/src/public/theme.js",
+    "04-extensions/src/tests/unit/theme.test.mjs"
+   ],
+   "read": [
+    "04-extensions/src/public/tap.js",
+    "04-extensions/src/tests/e2e/screens.e2e.mjs"
+   ],
+   "check": [
+    "node --test 04-extensions/src/tests/unit/theme.test.mjs"
+   ]
   }
  ],
  "skipped": [
   "A107",
+  "A108",
+  "A109",
   "A149",
   "A241",
   "A505",

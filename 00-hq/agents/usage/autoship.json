@@ -1,16 +1,17 @@
 {
  "calls": {
-  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 6,
-  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 9,
+  "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 9,
+  "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 18,
   "OPENROUTER_API_KEY|z-ai/glm-5.3:free": 2
  },
  "date": "2026-12-25",
+ "google_date": "2026-12-24",
  "spent": [],
- "spent_models": [],
+ "spent_models": {},
  "tokens": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": [
-   9343,
-   6609,
+   14518,
+   13660,
    0
   ],
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": [

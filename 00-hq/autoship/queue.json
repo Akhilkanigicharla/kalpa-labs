@@ -253,7 +253,7 @@
    "product": "b6",
    "priority": "P0",
    "status": "ready",
-   "why_status": "these checks failed: hygiene, slopcheck, dashboards, site-taps, jobcard, botbhai; gates: rules success, checks failure, review skipped, merge skipped (run 51707159644)",
+   "why_status": "no free machine ran the checks in time; gates: rules success, checks failure, review skipped, merge skipped (run 51718114716)",
    "title": "Explain a jump in AI spend in one plain sentence",
    "why": "A Ledger Peaks customer sees a higher bill and asks why. One sentence that names the model and the team saves them an hour.",
    "evidence": "open work list",
@@ -271,9 +271,9 @@
     "python3 06-finops/tests/test_spend_jump.py"
    ],
    "created": "2026-12-25T02:11:01Z",
-   "tries": 1,
+   "tries": 0,
    "coder_model": "nvidia/nemotron-3.5-super-vl:free",
-   "last_try": "2026-12-25T03:19:18Z"
+   "last_try": "2026-12-25T04:06:53Z"
   },
   {
    "id": "T-presend-words",
@@ -457,6 +457,36 @@
     "python3 04-extensions/research/test_scout_parser.py"
    ],
    "created": "2026-12-25T03:14:23Z",
+   "tries": 0
+  },
+  {
+   "id": "T-A110-1225",
+   "kind": "task",
+   "product": "b4",
+   "priority": "P2",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Add light/dark theme helper for Extension #5",
+   "why": "Extension #5 needs a reliable way to apply the correct CSS class for light and dark UI modes (required for the 390 px screens). Providing a tiny, fully‑tested utility removes ad‑hoc theme handling, keeps the codebase lint‑clean, and speeds up UI work for the new extension, moving the product closer to a paying customer.",
+   "evidence": "ROADMAP A110, planned by @cf/openai/gpt-oss-120b",
+   "files": [
+    "04-extensions/src/public/tap.js",
+    "04-extensions/src/public/theme.js",
+    "04-extensions/src/tests/unit/theme.test.mjs"
+   ],
+   "new_files": [
+    "04-extensions/src/public/theme.js",
+    "04-extensions/src/tests/unit/theme.test.mjs"
+   ],
+   "read": [
+    "04-extensions/src/public/tap.js",
+    "04-extensions/src/tests/e2e/screens.e2e.mjs"
+   ],
+   "change": "Create a new module `04-extensions/src/public/theme.js` that exports `function getThemeClass(isDark)` – it returns the string `'theme-dark'` when `isDark` is true, `'theme-light'` when false, and throws a `TypeError` for non‑boolean arguments. Add a unit test `04-extensions/src/tests/unit/theme.test.mjs` that verifies the two valid return values and the error case using Node's built‑in `assert` module. No other files are modified; the helper can be imported by any future UI code for the new extension.",
+   "check": [
+    "node --test 04-extensions/src/tests/unit/theme.test.mjs"
+   ],
+   "created": "2026-12-25T04:03:01Z",
    "tries": 0
   }
  ]

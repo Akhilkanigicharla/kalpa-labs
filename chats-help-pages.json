@@ -1,0 +1,19 @@
+{
+ "id": "chats-help-pages",
+ "title": "SearchMyAIChats: five help answers for new users",
+ "waits": "team",
+ "world": "b4",
+ "next": [
+  "Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises."
+ ],
+ "read": [
+  "04-extensions/chat-vault/PLAN.md",
+  "04-extensions/chat-vault/HANDOVER.md"
+ ],
+ "role": "cs-kb-writer",
+ "checker": "content-fact-checker",
+ "proof": "five answers, each naming its file",
+ "status": "open",
+ "touched": "2026-12-25T07:12:19+00:00",
+ "at": "2026-12-25T07:12:19+00:00"
+}

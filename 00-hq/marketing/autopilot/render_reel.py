@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Render Natya reel scripts (00-hq/knowledge/*-reel*.md) into 1080x1920 MP4 Reels/Shorts.
 
-Free tools only: Pillow (slide cards) + edge-tts (optional Indian-English voiceover, silent
-fallback offline) + ffmpeg (H.264/AAC MP4). No paid APIs, no manual recording.
+Free tools only: Pillow (gradient studio cards + real product screenshots) + edge-tts
+(Indian-English voiceover) + ffmpeg (Ken Burns motion, fades, H.264/AAC MP4).
 
   python3 00-hq/marketing/autopilot/render_reel.py <script.md> -o <out.mp4> [--no-tts]
 """
@@ -14,7 +14,6 @@ import pathlib
 import re
 import shutil
 import subprocess
-import sys
 import tempfile
 import textwrap
 
@@ -25,12 +24,32 @@ SCENE_RE = re.compile(
 CAPTION_RE = re.compile(r"^CAPTION:\s*(.+)$", re.I)
 ON_SCREEN_RE = re.compile(r'On-screen text:\s*"([^"]+)"|Text\s+"([^"]+)"', re.I)
 
-BG_HEX = (15, 20, 25)
-CARD_HEX = (24, 32, 42)
-ACCENT_HEX = (245, 158, 11)
-FG_HEX = (244, 246, 248)
-MUTED_HEX = (160, 174, 192)
 W, H = 1080, 1920
+ACCENT = (245, 158, 11)
+FG = (248, 250, 252)
+MUTED = (203, 213, 225)
+CARD_BG = (22, 30, 46)
+
+PRODUCT_SHOTS = {
+    "b4-tab-lifeboat": [
+        "04-extensions/store/screenshot-1-save-dark.png",
+        "04-extensions/store/screenshot-2-proof-dark.png",
+        "04-extensions/store/screenshot-3-import-dark.png",
+        "04-extensions/store/screenshot-4-notes-dark.png",
+        "04-extensions/store/screenshot-5-private-dark.png",
+    ],
+    "b3-tracker": [
+        "03-kits/tracker-app/screens/welcome-dark.png",
+        "03-kits/tracker-app/screens/today-dark.png",
+        "03-kits/tracker-app/screens/progress-dark.png",
+        "03-kits/tracker-app/screens/mocks-dark.png",
+        "03-kits/tracker-app/screens/settings-dark.png",
+    ],
+    "b8-": [
+        "00-hq/design/unslop/site/after-dark.jpg",
+        "00-hq/design/unslop/ceoroom/home-after-dark.jpg",
+    ],
+}
 
 
 def parse_reel(text: str) -> tuple[list[dict], str]:
@@ -42,16 +61,12 @@ def parse_reel(text: str) -> tuple[list[dict], str]:
         m = SCENE_RE.match(line)
         if m:
             num, start, end, say, show = m.groups()
-            dur = max(2, int(end) - int(start))
+            dur = max(3, int(end) - int(start))
             om = ON_SCREEN_RE.search(show)
             headline = (om.group(1) or om.group(2)) if om else say
             scenes.append({
-                "num": int(num),
-                "start": int(start),
-                "end": int(end),
-                "dur": dur,
-                "say": say.strip(),
-                "show": show.strip(),
+                "num": int(num), "start": int(start), "end": int(end),
+                "dur": dur, "say": say.strip(), "show": show.strip(),
                 "headline": headline.strip(),
             })
             continue
@@ -59,6 +74,17 @@ def parse_reel(text: str) -> tuple[list[dict], str]:
         if cm:
             caption = cm.group(1).strip()
     return scenes, caption
+
+
+def pick_shot(script_path: pathlib.Path, idx: int, root: pathlib.Path) -> pathlib.Path | None:
+    """Pick a matching product screenshot for this script and scene index."""
+    name = script_path.name.lower()
+    for key, rels in PRODUCT_SHOTS.items():
+        if key in name:
+            cand = [root / r for r in rels if (root / r).exists()]
+            if cand:
+                return cand[(idx - 1) % len(cand)]
+    return None
 
 
 def _load_font(size: int, bold: bool = False):
@@ -73,54 +99,77 @@ def _load_font(size: int, bold: bool = False):
     return ImageFont.load_default()
 
 
-def render_card(scene: dict, idx: int, total: int, out_png: pathlib.Path, brand: str = "Kalpa Labs") -> None:
-    """Draw one 1080x1920 vertical slide card for a scene."""
+def _gradient_bg():
     from PIL import Image, ImageDraw
-    img = Image.new("RGB", (W, H), BG_HEX)
+    img = Image.new("RGB", (W, H), (11, 15, 25))
+    draw = ImageDraw.Draw(img)
+    for y in range(0, H, 4):
+        t = y / H
+        r = int(11 + 14 * t)
+        g = int(15 + 18 * t)
+        b = int(25 + 32 * t)
+        draw.line([(0, y), (W, y)], fill=(r, g, b), width=4)
+    return img
+
+
+def render_card(
+    scene: dict, idx: int, total: int, out_png: pathlib.Path,
+    shot_path: pathlib.Path | None = None, brand: str = "Kalpa Labs",
+) -> None:
+    """Draw one 1080x1920 studio frame with headline, real product screenshot, and subtitle pill."""
+    from PIL import Image, ImageDraw
+    img = _gradient_bg()
     draw = ImageDraw.Draw(img)
 
-    # Top brand pill + scene progress bar
-    f_badge = _load_font(36, bold=True)
-    f_head = _load_font(68, bold=True)
-    f_body = _load_font(42, bold=False)
-    f_foot = _load_font(34, bold=True)
+    f_badge = _load_font(32, bold=True)
+    f_head = _load_font(62, bold=True)
+    f_sub = _load_font(38, bold=False)
+    f_foot = _load_font(30, bold=True)
 
-    draw.rounded_rectangle([(80, 120), (420, 192)], radius=36, fill=ACCENT_HEX)
-    draw.text((112, 134), f"{brand.upper()}  {idx}/{total}", fill=(15, 20, 25), font=f_badge)
+    # Header pill + progress track
+    draw.rounded_rectangle([(72, 90), (430, 154)], radius=32, fill=ACCENT)
+    draw.text((100, 104), f"{brand.upper()}  •  {idx}/{total}", fill=(11, 15, 25), font=f_badge)
+    draw.rounded_rectangle([(72, 182), (W - 72, 194)], radius=6, fill=(38, 48, 68))
+    prog_w = int((W - 144) * (idx / max(1, total)))
+    draw.rounded_rectangle([(72, 182), (72 + prog_w, 194)], radius=6, fill=ACCENT)
 
-    # Progress track
-    draw.rounded_rectangle([(80, 232), (W - 80, 246)], radius=7, fill=CARD_HEX)
-    prog_w = int((W - 160) * (idx / max(1, total)))
-    draw.rounded_rectangle([(80, 232), (80 + prog_w, 246)], radius=7, fill=ACCENT_HEX)
-
-    # Main card
-    draw.rounded_rectangle([(64, 340), (W - 64, 1460)], radius=40, fill=CARD_HEX, outline=ACCENT_HEX, width=3)
-
-    head_lines = textwrap.wrap(scene["headline"], width=20)[:6]
-    y = 430
+    # Hook / Scene headline
+    head_lines = textwrap.wrap(scene["headline"], width=22)[:4]
+    y = 240
     for ln in head_lines:
-        draw.text((120, y), ln, fill=FG_HEX, font=f_head)
-        y += 92
+        draw.text((76, y), ln, fill=FG, font=f_head)
+        y += 80
 
-    say_lines = textwrap.wrap(scene["say"], width=34)[:7]
-    y = max(y + 60, 960)
-    for ln in say_lines:
-        draw.text((120, y), ln, fill=MUTED_HEX, font=f_body)
-        y += 60
+    # Product screenshot showcase frame (or fallback card)
+    frame_top = max(y + 30, 520)
+    frame_bot = 1440
+    draw.rounded_rectangle([(64, frame_top), (W - 64, frame_bot)], radius=36, fill=CARD_BG, outline=ACCENT, width=3)
+    if shot_path and shot_path.exists():
+        shot = Image.open(shot_path).convert("RGB")
+        box_w, box_h = (W - 168), (frame_bot - frame_top - 40)
+        shot.thumbnail((box_w, box_h), Image.Resampling.LANCZOS)
+        sx = (W - shot.width) // 2
+        sy = frame_top + (frame_bot - frame_top - shot.height) // 2
+        img.paste(shot, (sx, sy))
 
-    # Footer CTA
-    draw.rounded_rectangle([(80, 1580), (W - 80, 1710)], radius=28, fill=ACCENT_HEX)
-    draw.text((140, 1622), "kalpalabs.dpdns.org  •  Free Tools", fill=(15, 20, 25), font=f_foot)
+    # Subtitle caption box
+    draw.rounded_rectangle([(64, 1480), (W - 64, 1730)], radius=28, fill=(17, 24, 39), outline=(55, 65, 81), width=2)
+    sub_lines = textwrap.wrap(scene["say"], width=38)[:4]
+    sy = 1510
+    for ln in sub_lines:
+        draw.text((96, sy), ln, fill=MUTED, font=f_sub)
+        sy += 52
+
+    draw.text((76, 1775), "kalpalabs.dpdns.org  •  Free & Built in India", fill=ACCENT, font=f_foot)
     img.save(out_png, format="PNG")
 
 
 async def _tts_async(text: str, out_mp3: pathlib.Path, voice: str) -> None:
     import edge_tts
-    comm = edge_tts.Communicate(text, voice)
-    await comm.save(str(out_mp3))
+    await edge_tts.Communicate(text, voice).save(str(out_mp3))
 
 
-def synth_audio(text: str, out_mp3: pathlib.Path, dur: int, voice: str, use_tts: bool) -> pathlib.Path | None:
+def synth_audio(text: str, out_mp3: pathlib.Path, voice: str, use_tts: bool) -> pathlib.Path | None:
     """Create scene voiceover via edge-tts, returning None on offline/missing edge-tts."""
     if not use_tts:
         return None
@@ -145,14 +194,14 @@ def _probe_duration(media: pathlib.Path) -> float:
 
 
 def build_video(script_path: pathlib.Path, out_mp4: pathlib.Path, use_tts: bool = True, voice: str = "en-IN-NeerjaNeural") -> pathlib.Path:
-    """Render a Natya reel markdown script into a 1080x1920 MP4."""
+    """Render a Natya reel markdown script into a 1080x1920 MP4 with Ken Burns motion."""
     if not shutil.which("ffmpeg"):
         raise RuntimeError("ffmpeg not found on PATH")
-    text = script_path.read_text(encoding="utf-8")
-    scenes, _ = parse_reel(text)
+    scenes, _ = parse_reel(script_path.read_text(encoding="utf-8"))
     if not scenes:
         raise ValueError(f"No SCENE lines found in {script_path}")
 
+    root = script_path.resolve().parents[2] if "00-hq" in script_path.parts else pathlib.Path.cwd()
     out_mp4.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         td = pathlib.Path(tmp)
@@ -161,16 +210,23 @@ def build_video(script_path: pathlib.Path, out_mp4: pathlib.Path, use_tts: bool 
             png = td / f"s{idx:02d}.png"
             mp3 = td / f"s{idx:02d}.mp3"
             clip = td / f"s{idx:02d}.mp4"
-            render_card(sc, idx, len(scenes), png)
-            audio = synth_audio(sc["say"], mp3, sc["dur"], voice, use_tts)
+            render_card(sc, idx, len(scenes), png, shot_path=pick_shot(script_path, idx, root))
+            audio = synth_audio(sc["say"], mp3, voice, use_tts)
             dur = max(float(sc["dur"]), _probe_duration(audio) + 0.4) if audio else float(sc["dur"])
-            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-t", f"{dur:.2f}", "-i", str(png)]
+            frames = max(60, int(dur * 30))
+            fade_out = max(0.2, dur - 0.25)
+            vf = (
+                f"scale=1188:2112,zoompan=z='min(zoom+0.0010,1.08)':x='iw/2-(iw/zoom/2)':"
+                f"y='ih/2-(ih/zoom/2)':d={frames}:s={W}x{H}:fps=30,"
+                f"fade=t=in:st=0:d=0.25,fade=t=out:st={fade_out:.2f}:d=0.25"
+            )
+            cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(png)]
             if audio:
                 cmd += ["-i", str(audio)]
             else:
                 cmd += ["-f", "lavfi", "-t", f"{dur:.2f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
             cmd += [
-                "-c:v", "libx264", "-tune", "stillimage", "-pix_fmt", "yuv420p",
+                "-vf", vf, "-t", f"{dur:.2f}", "-c:v", "libx264", "-pix_fmt", "yuv420p",
                 "-r", "30", "-c:a", "aac", "-b:a", "128k", "-shortest", str(clip),
             ]
             subprocess.run(cmd, check=True)

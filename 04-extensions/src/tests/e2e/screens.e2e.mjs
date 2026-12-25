@@ -71,6 +71,8 @@ try {
       await pg.setViewportSize({ width, height: 900 });
       await pg.goto(`chrome-extension://${id}/${page}`);
       await pg.waitForSelector("#list li"); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(350);
+      // let any short entrance animation finish first, so sizes are measured at rest (a slow CI runner caught buttons mid-animation)
+      await pg.evaluate(() => Promise.all(document.getAnimations().filter((a) => Number.isFinite(a.effect?.getComputedTiming().endTime)).map((a) => a.finished.catch(() => {}))));
       const r = await pg.evaluate(`(${LAYOUT})()`);
       bgs.push(r.bg);
       const tag = `${name} ${scheme}`;

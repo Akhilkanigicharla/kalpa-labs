@@ -1,0 +1,34 @@
+{
+ "id": "pinveil-lines",
+ "title": "PinVeil: small print in short, even lines",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P1",
+  "world": "b8",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "PinVeil: small print in short, even lines",
+  "why": "The small print under the start button runs to 87 characters a line; 45 to 75 is easy to read.",
+  "change": "In 08-microapps/pinveil/styles.css change the max-width of .fine from 80ch to 62ch and add text-wrap:pretty to the same rule. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test finds the .fine rule and fails when its max-width in ch is over 66 or text-wrap is missing.",
+  "files": [
+   "08-microapps/pinveil/styles.css"
+  ],
+  "new_files": [
+   "08-microapps/pinveil/test/test_lines.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 08-microapps/pinveil/test/test_lines.py"
+  ],
+  "role": "design-typography",
+  "ui_rules": [
+   "line-length",
+   "polish-5"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:11:43+00:00",
+ "at": "2026-12-25T07:11:43+00:00"
+}

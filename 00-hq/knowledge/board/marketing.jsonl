@@ -120,3 +120,4 @@
 {"at": "2026-12-25T09:43:57+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-competitor", "to": "Pratidwandi", "note": "Janata -> Pratidwandi"}
 {"at": "2026-12-25T09:56:07+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-brief", "to": "Sutradhar", "note": "Janata + Pratidwandi -> Sutradhar"}
 {"at": "2026-12-25T10:54:01+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
+{"at": "2026-12-25T12:12:28+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-hooks", "to": "Ankush", "note": "Scout -> Ankush"}

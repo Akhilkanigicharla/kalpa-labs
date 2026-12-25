@@ -4,7 +4,6 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 
 | When (UTC) | Team | What | Item | For | Note |
 |---|---|---|---|---|---|
-| 2026-12-21T21:20 | marketing | handoff | M-tips-b8-2026w52-brief | Sutradhar | Janata -> Sutradhar |
 | 2026-12-21T21:50 | marketing | handoff | M-tips-b8-2026w52-proof | Scout | Sutradhar -> Scout |
 | 2026-12-21T22:50 | marketing | blocked | M-b8-map-story-launch | hq | legal still found P0/P1 after a rewrite; needs a human |
 | 2026-12-21T22:50 | marketing | handoff | M-tips-b8-2026w52-hooks | Ankush | Scout -> Ankush |
@@ -44,3 +43,4 @@ Newest last. Written by each team's own job; never edit by hand. Source: 00-hq/k
 | 2026-12-25T09:43 | marketing | handoff | M-b4-tab-lifeboat-2026w52-competitor | Pratidwandi | Janata -> Pratidwandi |
 | 2026-12-25T09:56 | marketing | handoff | M-b4-tab-lifeboat-2026w52-brief | Sutradhar | Janata + Pratidwandi -> Sutradhar |
 | 2026-12-25T10:54 | marketing | handoff | M-b4-tab-lifeboat-2026w52-proof | Scout | Sutradhar -> Scout |
+| 2026-12-25T12:12 | marketing | handoff | M-b4-tab-lifeboat-2026w52-hooks | Ankush | Scout -> Ankush |

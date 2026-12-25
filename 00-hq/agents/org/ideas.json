@@ -2215,6 +2215,38 @@
    "rice": 0.0,
    "id": "IDEA0138",
    "at": "2026-12-24T23:55:07Z"
+  },
+  {
+   "title": "TrendScout API",
+   "kind": "api",
+   "why": "TrendScout handled 55 tasks with 31 marked good and a 3.5‑star rating, showing strong internal demand for trend data. Packaging this as a public API lets external developers and marketers access curated trend insights, positioning Kalpa as a professional data provider and opening a recurring‑revenue stream.",
+   "by": "rnd-gate",
+   "reach": 200.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0139",
+   "at": "2026-12-25T00:24:21Z"
+  },
+  {
+   "title": "Prototype Engineer SaaS Kit",
+   "kind": "kit",
+   "why": "Prototype Engineer completed 49 tasks with 21 good outcomes (3.0‑star rating). Bundling this capability into a self‑service SaaS kit lets startups generate quick UI/UX prototypes on‑demand, improving reliability of deliverables and creating a premium offering.",
+   "by": "rnd-gate",
+   "reach": 150.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0140",
+   "at": "2026-12-25T00:24:21Z"
   }
  ]
 }

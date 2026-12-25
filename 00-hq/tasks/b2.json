@@ -608,7 +608,7 @@
   "playbook": "marketing-growth-hacker",
   "title": "Why no sale yet: Photo Studio app (₹99 / $4.99)",
   "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "status": "done",
   "read": [
    "02-jobcard/README.md",
    "00-hq/MONEY-LOOP.md"
@@ -626,7 +626,10 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/CEO-b2-20261224-1.md"
+  "output": "00-hq/knowledge/CEO-b2-20261224-1.md",
+  "reviewed": "2026-12-25T00:24:15Z",
+  "review_note": "free editor accepted (@cf/openai/gpt-oss-20b): Draft is fully grounded in the provided files, uses UNVERIFIED tags appropriately, and meets all task and compliance requirements.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-enhance-20261225",

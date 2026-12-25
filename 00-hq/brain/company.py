@@ -209,7 +209,7 @@ class Company:
                 body = r.read(400000).decode("utf-8", "replace")
         except Exception:
             return "not checked"
-        return "closed" if st.get("closed_marker") and st["closed_marker"] in body else "open"
+        return "closed" if 'id="off"' in body or (st.get("closed_marker") or "\0") in body else "open"  # the pay page's notice
 
     def money_board(self):
         """(headline, [(name, state)]) closest to a first sale first. Every buy page in money-loop.json is looked at now,

@@ -1,11 +1,11 @@
 {
  "id": "TLB-362-UNDO",
- "title": "Tab Lifeboat: merge PR 362 (Undo bar fix), then re-pack 2.8.0",
+ "title": "Tab Lifeboat: merge PR 362 (Undo bar fix + honest new-user card), then re-pack 2.8.0",
  "next": [
-  "PR 362 fixes a real Undo bar bug on the settings page (found while packing 2.8.0 after #345). When its checks pass, merging needs Sir's yes. Then re-pack 2.8.0 from main and compare with the packed zip in the project files. Store upload needs his new yes."
+  "PR 362 has the Undo bar fix and the settings card that says 'Nothing is saved yet' with a Save now button until the first save (12 languages, unit + empty.e2e tests). Merging needs Sir's yes once its checks pass. 2.8.0 packed from this branch in /mnt/project-files/tab-lifeboat/store-2.8.0/, pictures in /mnt/project-files/screenshots/tab-lifeboat-2.8.0/. Store upload needs his new yes."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T13:06:02+00:00",
+ "touched": "2026-12-25T13:19:23+00:00",
  "at": "2026-12-25T13:06:02+00:00"
 }

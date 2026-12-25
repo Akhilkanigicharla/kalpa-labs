@@ -1,12 +1,12 @@
 {
  "id": "MKT340",
- "title": "Marketing on time: Oracle timer starts plan and cycle",
+ "title": "Marketing on time: Oracle timer starts plan and cycle (PR 340 merged 25 Dec 08:2x UTC)",
  "next": [
-  "after the Oracle deploy, read the first timer-started plan (00:30 or 12:30 UTC) and cycle run times from promo-autopilot runs"
+  "read promo-autopilot runs: first workflow_dispatch cycle at :00 or :30 and plan at 00:30 or 12:30 UTC; report the times"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T07:08:58+00:00",
+ "touched": "2026-12-25T08:21:42+00:00",
  "pr": 340,
  "at": "2026-12-25T07:08:58+00:00"
 }

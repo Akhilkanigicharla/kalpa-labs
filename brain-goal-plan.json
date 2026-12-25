@@ -1,0 +1,12 @@
+{
+ "id": "brain-goal-plan",
+ "title": "Brain: morning plan toward the 50,000 rupee goal (goal.py on branch hq/brain-goal)",
+ "next": [
+  "Add test_goal.py: path value on 31 Jan is 4284, money not read says not read, a missing book says so; wire goal.plan into company.py (head line in the morning, team lines in /more) keeping the file at 300 lines; open a draft PR after 356 and 357 merge",
+  "The book is loaded only from the private store (brain-watch /private/company-book), never from the repo"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:30:32+00:00",
+ "at": "2026-12-25T13:30:32+00:00"
+}

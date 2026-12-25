@@ -43,8 +43,9 @@ jobs:
           [ "$HOST" != "$GOLD" ] || { echo "::error::that is the gold-bot server; refusing"; exit 1; }
           [[ "$PR" =~ ^[0-9]{1,6}$ ]] || { echo "::error::bad PR number"; exit 1; }
           case "$ACTION" in
-            add) [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] && [ ${#WORDS} -ge 20 ] && [ ${#WORDS} -le 400 ] \
-                   || { echo "::error::add needs the 40-hex commit and 20-400 characters of plain words (the card shows them all)"; exit 1; } ;;
+            add) if ! [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || [ ${#WORDS} -lt 20 ] || [ ${#WORDS} -gt 400 ]; then
+                   echo "::error::add needs the 40-hex commit and 20-400 characters of plain words (the card shows them all)"; exit 1
+                 fi ;;
             remove) ;;
             *) echo "::error::action must be add or remove"; exit 1 ;;
           esac

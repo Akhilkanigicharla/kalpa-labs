@@ -1,0 +1,15 @@
+name: Build Map Story Studio once
+on: { push: { branches: ["tmp/build-**"] } }
+permissions: { contents: read }
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: cd 08-microapps/map-story/web && npm ci --no-audit --no-fund && node tools/build.mjs && npm test
+      - run: |
+          sha256sum 00-hq/site/map-story/studio.js
+          echo BUILT-BEGIN; gzip -9c 00-hq/site/map-story/studio.js | base64 -w 200; echo BUILT-END

@@ -14,7 +14,8 @@
     "heal": 15,
     "watch": 60,
     "kb": 180,
-    "notion": 15
+    "notion": 15,
+    "record": 30
   },
   "heal": {
     "rerun_allow": [

@@ -97,3 +97,21 @@ rules 1-6 itself before it is offered.
 | microsoft/qlib 51,403 stars | MIT | yearly rolling refit idea; its stack is for many stocks |
 | hudson-and-thames/mlfinlab 4,993 stars | not open | not used |
 | Fed H.10 / H.15, CFTC release pages | official | release times in section 1 |
+
+## 7. How it finishes without a session, and what comes next
+The workflow "Gold quant brain A585" (branch gold-quant-brain) needs nobody: prep, then the models side by side with each
+year saved as it is done, then a job that finishes whatever stopped, then the judge. The judge applies section 5 by itself and
+commits research/validation/gq-brain-result.md (the table), reports/gq-brain-result.json and the verdicts in
+research/trials.csv, and sends Akhil's own Telegram a short summary. If it did not start or failed before the judge: run it
+again from the Actions page, or push any change to research/gq_run.py on this branch.
+Whoever carries on (Claude, the company brain or a person):
+1. Read the table. If it says "Not complete", restart the failed jobs; choose nothing from a partial table.
+2. Check three lines in the prep log first: CLOCK (smallest gap must be at +0h), LOOKAHEAD_TEST (changed must be empty or
+   the named inputs dropped), LIST_CHECK (almost all trades from 2016 on in both builds).
+3. Tell Akhil the numbers as simulated, in this order: best version that keeps his breakeven rule on every trade, best
+   mixed version (it breaks his rule on some trades), demo setup, his rule alone, v2.2; with losing trades, worst drop and
+   losing years. If nothing passed, say so and suggest no change.
+4. Only if a version passed AND Akhil says yes to its numbers: write it into the EA (trees as in
+   research/exit_brain_export.py, clock from Core/CClock.mqh), prove Python and the EA pick the same exit and size on 25 or
+   more real trades, then hand it to the gold bot task for the demo. A TabICLv2, GRU or ENS winner first needs the LightGBM
+   copy of section 5. No other change to the demo, never to a real account, never a loosened check.

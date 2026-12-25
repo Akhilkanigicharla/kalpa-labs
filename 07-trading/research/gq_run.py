@@ -1,6 +1,8 @@
 """A585 runner for the quant-grade gold brain (rules: research/gold-quant-brain-2026-12-25.md, written before any result).
   prep     PRICES VOL OUT MACRO   entries, exits, inputs, look-ahead test, random entries, idea checks
   predict  OUT KIND [Y0 Y1]       out-of-sample predictions of one model (KIND: base ridge lgbm10 lgbm20 lgbm tabicl gru)
+  finish   OUT                    the model years the predict jobs did not finish
+  verdicts OUT TRIALS.CSV         writes each version's pass or fail into the trial log
   judge    OUT                    all versions against the demo setup, the choice rule, the report file
 From 07-trading. Research only: no server, no orders. Not investment advice."""
 from __future__ import annotations
@@ -132,9 +134,41 @@ def load(out):
 
 
 def predict(out, kind, y0=2015, y1=2026):
+    """One file a year, written as soon as that year is done; years already on disk are skipped, so a stopped job carries on."""
+    todo = [y for y in range(int(y0), int(y1) + 1) if not (Path(out) / f"pred_{kind}_{y}.npz").exists()]
+    if not todo:
+        return
     t, F, Y, S, end, info = load(out); setup = F.setup.values.astype(int); cols = {"lgbm10": G.E10, "lgbm20": info["top20"]}.get(kind, list(F.columns))
-    p = MD.walk("lgbm" if kind.startswith("lgbm") else kind, F[[c for c in cols if c in F]].values, Y[:, :4], S, t.t_in.values, end, setup, range(int(y0), int(y1) + 1))
-    np.savez_compressed(Path(out) / f"pred_{kind}_{y0}_{y1}.npz", p=p)
+    X = F[[c for c in cols if c in F]].values
+    for y in todo:
+        p = MD.walk("lgbm" if kind.startswith("lgbm") else kind, X, Y[:, :4], S, t.t_in.values, end, setup, range(y, y + 1)); f = Path(out) / f"pred_{kind}_{y}.npz"
+        np.savez_compressed(f.with_suffix(".tmp.npz"), p=p); f.with_suffix(".tmp.npz").rename(f)
+
+
+def finish(out):
+    """Whatever model years the parallel jobs left undone."""
+    for k in KINDS:
+        predict(out, k)
+
+
+def write_verdicts(info, path):
+    """The 32 versions' rows in trials.csv: pass or fail and the numbers, whatever they are."""
+    import csv
+    import io
+    R = info["results"]; lines = Path(path).read_bytes().decode().split("\n"); head = next(csv.reader([lines[0].rstrip("\r")]))
+    at = {c: head.index(c) for c in ("strategy", "dsr", "pbo", "oos_trades", "verdict")}
+    for i, x in enumerate(lines):                                        # only this study's lines are rewritten; older rows stay byte for byte
+        if ",H-quant-brain-a585," not in x:
+            continue
+        end = "\r" if x.endswith("\r") else ""; c = next(csv.reader([x.rstrip("\r")])); q = R.get(c[at["strategy"]])
+        if q:
+            s, w, r = q["sel"], q["weak"], q["rules"]; bad = " ".join(k[0] for k, v in r["checks"].items() if not v)
+            c[at["dsr"]], c[at["pbo"]], c[at["oos_trades"]] = str(r["dsr"]), str(info["choice"]["pbo"]), str(s["trades"])
+            c[at["verdict"]] = f"{'pass' if r['passed'] else 'fail (rules ' + bad + ')'}: 2017-2024 ${s['profit']:,} worst drop ${s['worst_drop']:,}; 2025-2026 ${w['profit']:,} at double costs, simulated"
+        else:
+            c[at["verdict"]] = "not finished: model missing from the run"
+        f = io.StringIO(); csv.writer(f, lineterminator="").writerow(c); lines[i] = f.getvalue() + end
+    Path(path).write_bytes("\n".join(lines).encode())
 
 
 def sims_of(out, lab):
@@ -157,7 +191,7 @@ def judge(out):
         if np.isfinite(p[yr >= 2017]).all():
             preds[k] = p
         else:
-            say("MODEL_MISSING", k)
+            say("MODEL_MISSING", k); info.setdefault("missing", []).append(k)
     if all(k in preds for k in ("ridge", "lgbm", "tabicl", "gru")):
         preds["ens"] = np.mean([preds[k] for k in ("ridge", "lgbm", "tabicl", "gru")], axis=0)
     say("RANK_CORRELATION prediction vs net R, exits A C D B, 2017-2024", {k: [round(float(pd.Series(p[(yr >= 2017) & (yr <= 2024), j]).corr(pd.Series(Y[(yr >= 2017) & (yr <= 2024), j]), method="spearman")), 3) for j in range(4)] for k, p in preds.items()})
@@ -194,8 +228,8 @@ def judge(out):
     say("CHOICE", final); sens = {}
     for nm in (show["R"], show["F"], D, "His rule alone (A)", "v2.2 alone (B)"):
         a, b, km = {**books, **refs, **vers}[nm]; ac, pk = book(t, fri, a, b, km); sens[nm] = dict(sel=J.row(ac, pk, *J.SEL), weak=J.row(ac, pk, *J.WEAK)); say("FRIDAY_CLOSE_IN_PROFIT " + nm, {q: [sens[nm][q]["profit"], sens[nm][q]["worst_drop"]] for q in ("sel", "weak")})
-    info.update(results=res, choice=final, shown=show, friday=sens); (Path(out) / "result.json").write_text(json.dumps(info, default=str, indent=1)); (Path(out) / "result.md").write_text(RPT.markdown(info)); print("JUDGE_DONE", flush=True)
+    info.update(results=res, choice=final, shown=show, friday=sens); (Path(out) / "result.json").write_text(json.dumps(info, default=str, indent=1)); (Path(out) / "result.md").write_text(RPT.markdown(info)); (Path(out) / "message.txt").write_text(RPT.message(info)); print("JUDGE_DONE", flush=True)
 
 
 if __name__ == "__main__":
-    {"prep": prep, "predict": predict, "judge": judge}[sys.argv[1]](*sys.argv[2:])
+    {"prep": prep, "predict": predict, "judge": judge, "finish": finish, "verdicts": lambda o, f: write_verdicts(json.loads((Path(o) / "result.json").read_text()), f)}[sys.argv[1]](*sys.argv[2:])

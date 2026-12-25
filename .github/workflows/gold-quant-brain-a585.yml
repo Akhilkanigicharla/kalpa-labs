@@ -1,6 +1,8 @@
 # A585 (Akhil, 25 Dec 2026: "quant level ml best version"): the quant-grade gold brain, tested on public OANDA gold
 # 1-minute prices and official macro data. Plan and choice rule: 07-trading/research/gold-quant-brain-2026-12-25.md.
-# Research only: no secrets, no server, no orders. The judge job commits the result table to this branch.
+# Research only: no server, no orders. It needs no open session: every model year is saved as it is done, a job that stops is
+# finished by the next one, and the judge job commits the table and the trial log to this branch and sends Akhil's own
+# Telegram a short summary. Nothing is installed by it.
 name: Gold quant brain A585
 on:
   workflow_dispatch:
@@ -22,14 +24,21 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt hmmlearn
       - name: OANDA XAU_USD 1-minute 2009-2026 with tick volume (public dataset)
-        run: sed 's/range(2015, 2027)/range(2009, 2027)/' research/oanda_download.py > /tmp/dl.py && python3 /tmp/dl.py
+        run: sed 's/range(2015, 2027)/range(2009, 2027)/' research/oanda_download.py > /tmp/dl.py; for i in 1 2 3 4; do python3 /tmp/dl.py && exit 0; sleep $((i * 60)); done; exit 1
       - name: FRED dollar index, real and nominal 10-year yields, VIX
         run: |
           python3 - <<'PY'
-          import io, urllib.request, pandas as pd
+          import io, time, urllib.request, pandas as pd
+          def get(u):
+              for i in range(5):
+                  try:
+                      return urllib.request.urlopen(u, timeout=90).read()
+                  except Exception as x:
+                      print(x); time.sleep(30 * (i + 1))
+              raise SystemExit("FRED did not answer")
           out = None
           for sid, col in (("DTWEXBGS", "dxy"), ("DFII10", "ry"), ("DGS10", "us10"), ("VIXCLS", "vix")):
-              d = pd.read_csv(io.BytesIO(urllib.request.urlopen(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}", timeout=90).read()))
+              d = pd.read_csv(io.BytesIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={sid}")))
               d.columns = ["date", col]; d[col] = pd.to_numeric(d[col], errors="coerce"); out = d if out is None else out.merge(d, on="date", how="outer")
           out.sort_values("date").to_csv("/tmp/macro.csv", index=False); print(out.tail(3))
           PY
@@ -46,7 +55,7 @@ jobs:
                   print("T4X", k, json.dumps(v)[:1500] if isinstance(v, dict) else v)
           PY
       - uses: actions/upload-artifact@v4
-        with: { name: gq-prep, path: /tmp/gq, retention-days: 7 }
+        with: { name: gq-prep, path: /tmp/gq, retention-days: 14, overwrite: true }
   predict:
     needs: prep
     runs-on: ubuntu-latest
@@ -71,11 +80,37 @@ jobs:
         run: pip install tabicl==2.2.1
       - uses: actions/download-artifact@v4
         with: { name: gq-prep, path: /tmp/gq }
-      - run: for k in ${{ matrix.cmds }}; do python3 -u research/gq_run.py predict /tmp/gq $k ${{ matrix.y0 }} ${{ matrix.y1 }}; done
-      - uses: actions/upload-artifact@v4
-        with: { name: "gq-pred-${{ matrix.name }}", path: /tmp/gq/pred_*.npz, retention-days: 7 }
-  judge:
+      - name: Years a first try of this job already finished
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: { name: "gq-pred-${{ matrix.name }}", path: /tmp/gq }
+      - name: Predict, one saved file a year
+        run: |
+          for k in ${{ matrix.cmds }}; do ok=0; for i in 1 2 3; do timeout 300m python3 -u research/gq_run.py predict /tmp/gq $k ${{ matrix.y0 }} ${{ matrix.y1 }} && ok=1 && break; sleep 20; done; [ $ok = 1 ] || exit 1; done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "gq-pred-${{ matrix.name }}", path: /tmp/gq/pred_*.npz, retention-days: 14, overwrite: true }
+  finish:
     needs: [prep, predict]
+    if: ${{ !cancelled() && needs.prep.result == 'success' && needs.predict.result != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: (pip install torch==2.14.0 --index-url https://download.pytorch.org/whl/cpu || pip install torch --index-url https://download.pytorch.org/whl/cpu) && pip install tabicl==2.2.1
+      - uses: actions/download-artifact@v4
+        with: { name: gq-prep, path: /tmp/gq }
+      - uses: actions/download-artifact@v4
+        with: { pattern: gq-pred-*, path: /tmp/gq, merge-multiple: true }
+      - run: timeout 320m python3 -u research/gq_run.py finish /tmp/gq
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: gq-pred-zz-finish, path: /tmp/gq/pred_*.npz, retention-days: 14, overwrite: true }
+  judge:
+    needs: [prep, predict, finish]
     if: ${{ !cancelled() && needs.prep.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 120
@@ -92,7 +127,14 @@ jobs:
       - run: python3 -u research/gq_run.py judge /tmp/gq
       - name: Commit the result table to this branch
         run: |
-          cp /tmp/gq/result.md research/validation/gq-brain-result.md; cp /tmp/gq/result.json reports/gq-brain-result.json
+          cp /tmp/gq/result.md research/validation/gq-brain-result.md; cp /tmp/gq/result.json reports/gq-brain-result.json; python3 research/gq_run.py verdicts /tmp/gq research/trials.csv
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f research/validation/gq-brain-result.md reports/gq-brain-result.json; git commit -m "b7: A585 quant brain results (workflow run ${GITHUB_RUN_ID})"
+          git add -f research/validation/gq-brain-result.md reports/gq-brain-result.json research/trials.csv; git commit -m "b7: A585 quant brain results (workflow run ${GITHUB_RUN_ID})"
           for i in 1 2 3 4 5; do if git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; then exit 0; fi; sleep $((i * 7)); done; exit 1
+      - name: Short summary to Akhil's own Telegram (as gold-demo-daily does)
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+        run: |
+          [ -n "$TOKEN" ] && [ -n "$CHAT" ] || { echo "no Telegram settings, skipped"; exit 0; }
+          curl -sS -o /dev/null -w "telegram %{http_code}\n" --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT}" --data-urlencode "text@/tmp/gq/message.txt"

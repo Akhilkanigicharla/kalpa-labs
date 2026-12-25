@@ -135,3 +135,17 @@ def test_early_years_are_added_and_later_years_stay_as_they_were(monkeypatch, ca
                              name="x", side=1, entry=1.0, stop=0.5, r=0.1, w=1.0))
     fake = types.SimpleNamespace(build_v20=lambda m: base[base.t_in.dt.year >= QE.FIRST].assign(r=0.1 if QE.FIRST == 2016 else 9.0)); monkeypatch.setitem(sys.modules, "quant_ml_run", fake)
     t = RUN.trade_list(None); assert list(t.r) == [9.0, 9.0, 0.1, 0.1] and QE.FIRST == 2016 and "[2, 0, 0]" in capsys.readouterr().out
+
+
+def test_a_stopped_job_carries_on_and_the_trial_log_keeps_old_rows(tmp_path, monkeypatch):
+    import shutil
+
+    import gq_run as RUN
+    calls = []; monkeypatch.setattr(RUN, "load", lambda o: (pd.DataFrame(dict(t_in=[1])), pd.DataFrame(dict(setup=[0])), np.zeros((1, 5)), None, None, dict(top20=[])))
+    monkeypatch.setattr(RUN.MD, "walk", lambda k, X, Y, S, ti, e, st, ys: calls.append(list(ys)[0]) or np.zeros((1, 4)))
+    np.savez(tmp_path / "pred_ridge_2020.npz", p=np.zeros((1, 4))); RUN.predict(tmp_path, "ridge", 2019, 2021); assert calls == [2019, 2021]
+    RUN.predict(tmp_path, "ridge", 2019, 2021); assert calls == [2019, 2021] and not list(tmp_path.glob("*.tmp.npz"))
+    f = tmp_path / "t.csv"; shutil.copy(R / "trials.csv", f); row = dict(profit=-5, worst_drop=9, trades=7); nm = "ridge R size only"
+    RUN.write_verdicts(dict(choice=dict(pbo=.4), results={nm: dict(sel=row, weak=row, rules=dict(dsr=.1, passed=False, checks={"1 x": False, "2 y": True}))}), f)
+    a, b = (R / "trials.csv").read_text().splitlines(), f.read_text().splitlines(); diff = [y for x, y in zip(a, b) if x != y]
+    assert len(a) == len(b) and all("H-quant-brain-a585" in y for y in diff) and any("fail (rules 1): 2017-2024 $-5" in y for y in diff)

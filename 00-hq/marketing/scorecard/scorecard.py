@@ -146,6 +146,17 @@ def members(env) -> dict:
     return {"ok": any(v is not None for v in out.values()), "channels": out}
 
 
+def posts(day: str) -> dict:
+    """Our own posts for this IST day, from the marketing queue (00-hq/marketing/autopilot/queue): posted, expired, waiting."""
+    q = ROOT / "00-hq" / "marketing" / "autopilot" / "queue" / f"{day.replace('-', '')[:4]}-{day[5:7]}-{day[8:10]}.json"
+    try:
+        items = json.loads(q.read_text()).get("items", [])
+    except (OSError, ValueError):
+        return {"ok": False, "why": "no queue file for the day"}
+    n = {k: sum(1 for i in items if i.get("status") == k) for k in ("posted", "expired", "waiting", "skipped")}
+    return {"ok": True, **n}
+
+
 def checkouts(dropoff: dict | None) -> dict:
     if not dropoff:
         return {"ok": False, "why": "no Razorpay key in GitHub secrets"}
@@ -213,6 +224,10 @@ def text(card: dict, prev: dict | None) -> str:
             lines.append(f"{name} members: {cnt if cnt is not None else 'not read'}{d}")
     else:
         lines.append(f"Telegram members: not read ({m.get('why')})")
+    p = card.get("posts") or {"ok": False, "why": "not read"}
+    lines.append(f"Posts out: {p['posted']} (expired without a tap {p['expired']}, waiting {p['waiting']}, skipped {p['skipped']})"
+                 if p.get("ok") else f"Posts out: not read ({p.get('why')})")
+    lines.append("Replies to our posts: not read (no reply source connected yet)")
     c = card["checkouts"]
     lines.append("Checkouts opened: " + (f"{c['opened']}" if c.get("ok") else f"not read ({c.get('why')})"))
     s = card["sales"]
@@ -234,8 +249,8 @@ def build(env, now: datetime, sales_doc=None, dropoff=None, offline=False) -> di
     if offline:
         skip = {"ok": False, "why": "offline run"}
         return {"day": day, "visits": skip, "installs": skip, "members": skip, "tl": skip,
-                "checkouts": checkouts(dropoff), "sales": sales(sales_doc, now)}
-    return {"day": day, "visits": visits(env, now), "installs": installs(now), "members": members(env), "tl": tl_visits(),
+                "checkouts": checkouts(dropoff), "sales": sales(sales_doc, now), "posts": posts(day)}
+    return {"day": day, "posts": posts(day), "visits": visits(env, now), "installs": installs(now), "members": members(env), "tl": tl_visits(),
             "checkouts": checkouts(dropoff), "sales": sales(sales_doc, now)}
 
 

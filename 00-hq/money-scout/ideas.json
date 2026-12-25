@@ -415,6 +415,21 @@
      "kalpa_angle": "Wrap free scraping libraries into a managed API that feeds agent pipelines",
      "needs_paid": true,
      "by": "model"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/AnkitNayak-dev/CrawlAI-RAG",
+     "title": "CrawlAI-RAG",
+     "text": "CrawlAI RAG is an AI-powered website intelligence platform that allows users to crawl entire websites, index their content, and ask natural-language questions using Retrieval-Augmented Generation (RAG).  It transforms static websites into queryable knowledge bases. agent crawler rag rag-chatbot rag-pipeline",
+     "signals": {
+      "stars": 158,
+      "stars_per_day": 0.42,
+      "forks": 36
+     },
+     "licence": "MIT",
+     "at": "2025-12-18T19:16:51Z",
+     "ok": true,
+     "via": "research"
     }
    ],
    "lookalikes": 1,
@@ -433,9 +448,10 @@
     "proof": 0.333
    },
    "score": 57.3,
-   "world": "b8",
+   "world": "b1",
    "blocked_why": "",
-   "licence_note": "copyleft licence: idea only, never copy its code into a sold product"
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "researched": "2026-12-25T13:56:03.530619+00:00"
   },
   "MS0009": {
    "id": "MS0009",

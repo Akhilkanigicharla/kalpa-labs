@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T13:24:52.026738+00:00",
+ "at": "2026-12-25T13:56:03.530619+00:00",
  "funnel": {
   "found": 77,
   "ideas": 60,
@@ -461,7 +461,7 @@
   {
    "id": "MS0008",
    "concept": "Agent Knowledge Crawler",
-   "world": "b8",
+   "world": "b1",
    "score": 57.3,
    "features": {
     "demand": 1,
@@ -484,6 +484,12 @@
      "source": "github",
      "url": "https://github.com/firecrawl/firecrawl",
      "title": "firecrawl",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/AnkitNayak-dev/CrawlAI-RAG",
+     "title": "CrawlAI-RAG",
      "ok": true
     }
    ]

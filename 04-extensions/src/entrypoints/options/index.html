@@ -30,9 +30,9 @@
           <div><b id="st-sessions">–</b><span>saved sessions</span></div>
           <div><b id="st-tabs">–</b><span>tabs inside them</span></div>
         </div>
+        <!-- 25 Dec review: a new user with nothing saved yet reads this instead of "Your tabs are safe"; the one main button sits on its own line -->
+        <div id="st-empty" class="st-empty" hidden><p id="st-empty-msg" role="status" aria-live="polite">Save your open tabs once, and Tab Lifeboat can bring them back after a crash or a restart.</p><button id="st-save-now" type="button" class="primary">Save my tabs now</button></div>
         <p id="st-persist" class="hint"></p>
-        <!-- 25 Dec review: a new user with nothing saved yet reads this instead of "Your tabs are safe" -->
-        <p id="st-empty" class="hint" hidden><span id="st-empty-msg">Save your open tabs once, and Tab Lifeboat can bring them back after a crash or a restart.</span> <button id="st-save-now" type="button">Save my tabs now</button></p>
       </section>
       <section id="sessions" class="card" aria-labelledby="h-list" data-group="saved">
         <div class="row"><h2 id="h-list">Saved sessions</h2>

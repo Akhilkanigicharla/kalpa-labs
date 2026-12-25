@@ -12,7 +12,8 @@ const langs = Object.keys(LANGS);
 describe("settings: honest safety card before the first save", () => {
   it("has the empty-state line and one Save now button on the card", () => {
     expect(html).toContain('id="st-empty"');
-    expect(html).toMatch(/<button id="st-save-now" type="button">Save my tabs now<\/button>/);
+    expect(html).toMatch(/<button id="st-save-now" type="button" class="primary">Save my tabs now<\/button>/);
+    expect(html.indexOf('id="st-empty"')).toBeLessThan(html.indexOf('id="st-persist"'));   // the sentence and its button come before the backup tip
   });
   it("only says 'Your tabs are safe' once a snapshot or a save exists", () => {
     expect(main).toMatch(/showSafe\(!!st\.lastSnapshot \|\| rows\.length > 0\)/);

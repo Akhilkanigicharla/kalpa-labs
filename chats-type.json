@@ -1,0 +1,34 @@
+{
+ "id": "chats-type",
+ "title": "SearchMyAIChats: one set of text sizes, nothing under 12 px",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P1",
+  "world": "b4",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "SearchMyAIChats: one set of text sizes, nothing under 12 px",
+  "why": "The menu labels are 10.5 px, too small to read, and there are 13 sizes in all.",
+  "change": "In 04-extensions/chat-vault/assets/ui.css change only font sizes: 10.5px and 11px to 12px, 15px to 16px, 17px to 18px, 22px to 20px, 28px to 30px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of ui.css and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+  "files": [
+   "04-extensions/chat-vault/assets/ui.css"
+  ],
+  "new_files": [
+   "04-extensions/chat-vault/tests/test_type.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 04-extensions/chat-vault/tests/test_type.py"
+  ],
+  "role": "design-typography",
+  "ui_rules": [
+   "undersized-ui-text",
+   "design-system-font-size"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:11:20+00:00",
+ "at": "2026-12-25T07:11:20+00:00"
+}

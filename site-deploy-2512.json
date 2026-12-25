@@ -1,11 +1,11 @@
 {
  "id": "site-deploy-2512",
- "title": "Put the new home page (PR 303, merged) and white pages (PR 321) live: Akhil said yes 25 Dec 9:30 AM IST",
+ "title": "Put the new home page (PR 303) and white pages (PR 321) live: Akhil said yes 25 Dec 9:30 AM IST and to using the month's last deploy at 6:25 PM IST",
  "next": [
-  "When PR 321 checks are all green: squash-merge 321; stage with 00-hq/launch/stage_site.sh (no --apps); deploy once to Netlify site 187b4397-f16b-4642-ab64-87d15bd43b47; previous live deploy 6b2d4cabd916a2a8bdcf53c4 (restore it if visitors see breakage); then check kalpalabs.dpdns.org from outside on 390px and desktop: trees at top, 22 product cards, Map Story/Chart Story pay window opens without paying, 404 page, no address or repo link."
+  "1) Leak scan (quality.yml hygiene) fails on every PR since 25 Dec 12:50 UTC because workflow agents-redo.yml on branch tmp/b4-redo force-pushes branch agents-redo-preview as a parentless commit holding the whole tree; fix that job to push with main's history, then re-run checks. 2) Merge PR 361 (one-deploy switch for the kept-back deploy). 3) In 00-hq/autoship/control.json set reserve_release {by: 'Akhil, chat 25 Dec 12:55 UTC: Add switch and go ahead', at, expires +24h}. 4) Run autoship-deploy.yml once. 5) Check kalpalabs.dpdns.org from outside on 390px and desktop. Way back: netlify-restore.yml with deploy 6b2d4cabd916a2a8bdcf53c4, main 40bebb4a0dbc2a4ea25d04efb5a72d1b7628e0c2 (no credit)."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T08:12:17+00:00",
+ "touched": "2026-12-25T13:30:39+00:00",
  "at": "2026-12-25T08:12:17+00:00"
 }

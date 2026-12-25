@@ -1,0 +1,12 @@
+{
+ "id": "eyes-355",
+ "title": "Daily look: skip products closed on purpose (Photo Studio) and no false alarm on a 'no error' answer",
+ "next": [
+  "Change 355 is open as a draft and waits for the owner's yes to merge. The daily look runs at 07:10 IST; until 355 is merged it files Photo Studio's closed page as a job again. If that job (EYES-photo-studio) reappears, take it off the list: the page is closed on purpose and nobody reopens it without the owner's yes."
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T12:05:54+00:00",
+ "pr": 355,
+ "at": "2026-12-25T12:05:54+00:00"
+}

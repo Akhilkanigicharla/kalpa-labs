@@ -3075,6 +3075,38 @@
    "rice": 0.0,
    "id": "IDEA0192",
    "at": "2026-12-25T18:59:01Z"
+  },
+  {
+   "title": "Implement automated quality gates and retry logic for Prototype Engineer",
+   "kind": "reliability",
+   "why": "The Prototype Engineer has the highest volume (49 tasks) but the lowest success rate (21/49 ~ 43%) and lowest rating (3.0 stars). This indicates significant instability or code quality issues that likely lead to failed deployments or lost sales. Implementing automated testing and retry mechanisms will improve reliability.",
+   "by": "rnd-gate",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0193",
+   "at": "2026-12-25T19:27:40Z"
+  },
+  {
+   "title": "Optimize Trend Scout output filtering to increase 'good' task ratio",
+   "kind": "process",
+   "why": "Trend Scout has the highest volume (56 tasks) and a decent success rate (32/56 ~ 57%), but the 3.5-star rating suggests the output quality is average. Improving the filtering criteria to ensure only high-potential trends are passed to downstream agents will reduce waste and improve the final product quality.",
+   "by": "rnd-gate",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0194",
+   "at": "2026-12-25T19:27:40Z"
   }
  ]
 }

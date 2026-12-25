@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T18:59:00Z",
+ "at": "2026-12-25T19:27:39Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -509,8 +509,8 @@
    "agent": "Question bank author",
    "role": "content-qbank",
    "dept": "content",
-   "stars": null,
-   "n": 0,
+   "stars": 3.5,
+   "n": 1,
    "rejected": 0
   },
   {
@@ -542,8 +542,8 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.0,
-   "n": 75,
-   "rejected": 37
+   "n": 76,
+   "rejected": 38
   },
   {
    "agent": "YouTube manager",
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T18:59:00Z",
+ "updated": "2026-12-25T19:27:39Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -879,7 +879,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.28,
+   "score": 3.29,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -939,7 +939,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.37,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1239,7 +1239,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.37,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1572,11 +1572,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 0,
-   "good": 0,
+   "tasks": 1,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.4,
-   "rank_score": 0.0,
+   "score": 3.49,
+   "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1620,11 +1620,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 75,
+   "tasks": 76,
    "good": 35,
    "stars": 3.0,
    "score": 3.13,
-   "rank_score": 0.3582,
+   "rank_score": 0.3531,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1755,7 +1755,7 @@
    "tasks": 16,
    "good": 16,
    "stars": 4.5,
-   "score": 4.38,
+   "score": 4.39,
    "rank_score": 0.8064,
    "provisional": false,
    "action": "keep",
@@ -1935,7 +1935,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.36,
+   "score": 3.37,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2129,7 +2129,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.6,
+ "company_mean": 0.601,
  "dept_mean": {
   "exec": 0.468,
   "product": 0.408,
@@ -2138,8 +2138,8 @@
   "quality": 0.436,
   "security": 0.35,
   "design": 0.897,
-  "content": 0.66,
-  "marketing": 0.598,
+  "content": 0.661,
+  "marketing": 0.599,
   "sales": 0.629,
   "customer": 0.447,
   "finance": 0.5,

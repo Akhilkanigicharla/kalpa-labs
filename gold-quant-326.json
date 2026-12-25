@@ -1,13 +1,11 @@
 {
  "id": "gold-quant-326",
- "title": "Gold quant ML brain: tested, no version passed",
+ "title": "Gold v2.7 final brain for the demo",
  "next": [
-  "Results shown to Akhil 25 Dec: no version passed, demo stays as it is",
-  "merge of PR 326 (research only) needs his yes"
+  "Install preset Demo_v27_final_10K.set on the demo from branch gold-quant-brain (PR 326) before Mon 28 Dec 4:30 AM IST, read the 'final brain on' log line, then build the rest of Install all group by group (Tue 29 Dec to Sat 2 Jan)"
  ],
- "waits": "akhil",
+ "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T11:46:22+00:00",
- "pr": 326,
+ "touched": "2026-12-25T13:01:10+00:00",
  "at": "2026-12-25T07:14:56+00:00"
 }

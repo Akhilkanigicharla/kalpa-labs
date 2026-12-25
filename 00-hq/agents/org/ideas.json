@@ -3043,6 +3043,38 @@
    "rice": 0.0,
    "id": "IDEA0190",
    "at": "2026-12-25T18:27:07Z"
+  },
+  {
+   "title": "Implement Automated Quality Gate for Prototype Engineer",
+   "kind": "reliability",
+   "why": "Prototype Engineer has the highest task volume (49) but the lowest success rate (21/49 ~43%) and lowest rating (3.0 stars). This indicates a high volume of low-quality or failed outputs. Implementing a stricter validation step or automated testing gate before delivery would improve reliability and reduce wasted effort.",
+   "by": "rnd-gate",
+   "reach": 49.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0191",
+   "at": "2026-12-25T18:59:01Z"
+  },
+  {
+   "title": "Optimize Trend Scout Output Filtering",
+   "kind": "process",
+   "why": "Trend Scout has a high success rate (32/56 ~57%) and decent rating (3.5 stars). Improving the filtering logic to prioritize the 'good' tasks could increase the value of the insights generated, potentially leading to better product decisions and higher revenue from successful ideas.",
+   "by": "rnd-gate",
+   "reach": 56.0,
+   "impact": 1.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0192",
+   "at": "2026-12-25T18:59:01Z"
   }
  ]
 }

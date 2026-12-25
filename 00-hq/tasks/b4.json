@@ -893,5 +893,15 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "a draft that passes the facts check and a second model"
+ },
+ {
+  "id": "OW-tlb-help-pages",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
+  "status": "todo",
+  "created": "2026-12-25T04:47:49+00:00"
  }
 ]

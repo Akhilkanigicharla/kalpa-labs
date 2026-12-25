@@ -1,0 +1,11 @@
+{
+ "id": "eyes-judge-hint",
+ "title": "Daily look: the model-hint rule reads 'does not show any error' as a fault",
+ "next": [
+  "In 00-hq/screen-hand/judge.py the hint rule flags a page when the free model's answer contains words like error or broken, even after 'no' or 'does not'. Make it flag only when the answer says something IS wrong, add a test case with the sentence 'This page does not show any error or look broken.' to test_judge.py, and open a small change. Hints never create jobs, so nothing is wrong on the list today."
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T12:03:04+00:00",
+ "at": "2026-12-25T12:03:04+00:00"
+}

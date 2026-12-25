@@ -33,8 +33,10 @@ jobs:
       - name: Browser
         run: |
           set -euo pipefail
-          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null && npm i --no-audit --no-fund playwright@1.57.0 >/dev/null
-          npx playwright install chromium >/dev/null 2>&1
+          mkdir -p "$RUNNER_TEMP/pw" && cd "$RUNNER_TEMP/pw" && npm init -y >/dev/null
+          # 1.57.0 has no browser build for this runner image (ubuntu 26.04); the newest release does. The version used is printed.
+          npm i --no-audit --no-fund playwright@latest >/dev/null && npx playwright --version
+          npx playwright install chromium 2>&1 | tail -2
           echo "PW_DIR=$RUNNER_TEMP/pw" >> "$GITHUB_ENV"
       - name: The hands send nothing (local page test)
         run: node 00-hq/screen-hand/test_hands.mjs
@@ -64,7 +66,7 @@ jobs:
           echo "${SHA}  freefall" | sha256sum -c - && chmod +x freefall && echo "$RUNNER_TEMP/ff" >> "$GITHUB_PATH"
           sudo apt-get update -qq >/dev/null 2>&1
           sudo apt-get install -y -qq libpipewire-0.3-0t64 xvfb dbus-x11 at-spi2-core x11-utils imagemagick >/dev/null 2>&1
-          npx --yes playwright@1.57.0 install chromium >/dev/null 2>&1
+          npx --yes playwright@latest install chromium >/dev/null 2>&1
           echo "HAND_CHROME=$(ls -d "$HOME"/.cache/ms-playwright/chromium-*/chrome-linux*/chrome | head -1)" >> "$GITHUB_ENV"
           curl -fsSL --max-time 120 https://ollama.com/install.sh | sudo sh >/dev/null 2>&1
           (ollama serve >/dev/null 2>&1 &); sleep 4; timeout 900 ollama pull "$MODEL" >/dev/null 2>&1; ollama list | head -3

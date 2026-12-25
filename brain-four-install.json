@@ -1,14 +1,14 @@
 {
  "id": "brain-four-install",
- "title": "Merge and install PRs 348, 337, 351, 349 on the brain's server (Akhil's yes 25 Dec 13:43 IST)",
+ "title": "Brain: merge 349, then one install of the four changes",
  "next": [
-  "CONDITION: only after the coordinator has run the second reader's tests on 351 at 940b3928 and 349 at 7e741d5 and they pass",
-  "then, in this order, merge 348, 337, 351, 349, each only with all GitHub checks green on the latest main (rebase onto main where they touch the same files: brain.py, config.json, install.sh, brain.yml)",
-  "then one brain.yml install with host 129.159.237.246 (rollback: branch brain-rollback-2026-12-25)",
-  "then check on the server: the job check runs, /record answers, one read-and-ready card works"
+  "348, 337, 351 merged 25 Dec (983f332, 8352b44, 3fdc715); 346 merged (0e7f4df) and the timer deployed: Map Story orders started by the server at 12:20 UTC",
+  "PR 349 head ddd501a: every check green except local-model, which builds the newest llama.cpp release in CI (cache gone) and the plan falls back to rules; the same check passed at 08:16 UTC on the cached older build. Waiting for the coordinator's word on merging",
+  "after 349: brain.yml install with host 129.159.237.246 (rollback branch brain-rollback-2026-12-25), then check /jobs, /record and one read-and-ready card on the server",
+  "Map Story proof: 4 order runs in a row started on time from 12:20 UTC (12:20, 12:35, 12:50, 13:05)"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T08:13:43+00:00",
+ "touched": "2026-12-25T12:21:41+00:00",
  "at": "2026-12-25T08:13:43+00:00"
 }

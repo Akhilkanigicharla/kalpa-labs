@@ -2,12 +2,13 @@
  "id": "book-01-drone",
  "title": "Book 1 of 22: Drone test guide. Publish 3 Jan 2027, only after Akhil's yes",
  "status": "open",
- "touched": "2026-12-25T06:47:17+00:00",
+ "touched": "2026-12-25T07:53:48+00:00",
  "due": "2026-12-27",
  "next": [
   "Write the chapters (the study books session owns these files)",
   "Dates: draft 27 Dec, buyer check 30 Dec, shown to Akhil 1 Jan.",
-  "Do not publish or list: that waits for Akhil's yes."
+  "Do not publish or list: that waits for Akhil's yes.",
+  "First book of all, alone on 3 Jan (Akhil, 25 Dec)."
  ],
  "waits": "claude",
  "at": "2026-12-25T06:47:17+00:00"

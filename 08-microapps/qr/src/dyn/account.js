@@ -64,11 +64,12 @@
     var q = KQ(), pid = $("#pidIn").value.trim(), btn = $("#restoreBtn");
     if (!pid) return;
     busy(btn, true);
-    fetch(C.RESTORE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payment_id: pid, unlocks: "qr-pro" }), credentials: "same-origin" })
+    var ctl = new AbortController(), stop = setTimeout(function () { ctl.abort(); }, 15000);   // a restore check never hangs
+    fetch(C.RESTORE, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ payment_id: pid, unlocks: "qr-pro" }), credentials: "same-origin", signal: ctl.signal })
       .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.unlock) throw new root.KQApi.ApiError(r.status, "not_paid", j.error); return j.unlock; }); })
       .then(function (u) { q.put(C.UNLOCK, JSON.stringify(u)); return claim(u); })
       .catch(function (e) { U.toast(e instanceof root.KQApi.ApiError ? q.says(e) : q.t().e.offline, true); })
-      .then(function () { busy(btn, false); });
+      .then(function () { clearTimeout(stop); busy(btn, false); });
   }
 
   function newKey() {

@@ -899,7 +899,7 @@
   "owner": "Kavi",
   "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
   "details": "Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/README.md",
    "04-extensions/BUSINESS.md"
@@ -908,17 +908,18 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "a draft that passes the facts check and a second model",
-  "updated": "2026-12-25T13:43:19Z",
+  "updated": "2026-12-25T14:06:06Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
-  "vmodel": "gate",
-  "lint_last": [
-   "needs numbered steps (1. 2. 3.)"
-  ],
+  "vmodel": "openai/gpt-oss-20b",
   "tries": 1,
-  "vigil_notes": "FIX:\n- needs numbered steps (1. 2. 3.)",
-  "draft_prev": "**My tabs are gone after a crash**\nOpen Tab Lifeboat and use the restore feature to bring back your tabs from a local snapshot. The extension backs up your tabs automatically so you can recover your session.\n\n**Restore one window**\nOpen the Tab Lifeboat menu and select the saved space or snapshot you need. Click restore to open the tabs. The specific steps to isolate and restore only one window from a larger snapshot are UNKNOWN.\n\n**Move to another computer**\nYou can move your tabs by using a backup file in the free version. For automatic syncing, the Pro version provides Drive backup and cross-device restore. Pro opens soon.\n\n**Import from OneTab**\nGo to the import section in Tab Lifeboat. Select OneTab from the supported formats and upload your data to bring your saved tabs into the extension.\n\n**What Free and Pro keep**\nFree:\n- 3 spaces\n- Local snapshots\n- Backup files\n- Imports (OneTab, Session Buddy)\n- Save and restore\n\nPro (opens soon):\n- Up to 12 spaces\n- Drive backup\n- Cross-device restore",
-  "best_rank": -1
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-tlb-help-pages.md"
  },
  {
   "id": "OW-tlb-help-pages",
@@ -929,7 +930,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
   "status": "todo",
   "created": "2026-12-25T04:47:49+00:00",
-  "updated": "2026-12-25T13:46:39Z",
+  "updated": "2026-12-25T14:06:52Z",
   "last_error": "no model answered"
  },
  {

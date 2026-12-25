@@ -1,0 +1,12 @@
+{
+ "id": "HYGIENE-TMP-TRIP-MEDIA",
+ "title": "Hygiene check red on PRs from a stray branch's history",
+ "next": [
+  "gitleaks (quality.yml hygiene, fetch-depth 0) flags commit cd0a387e on branch tmp/trip-media (map-story trip media HTML theme tokens, 00-hq/brain/test_private.py). It turns other PRs red (312, 316). Either clean or delete that temp branch with its owner's OK, or scan only the PR's own commits (gitleaks git --log-opts=base..HEAD). Then re-run hygiene on 312 and 316."
+ ],
+ "waits": "team",
+ "status": "open",
+ "touched": "2026-12-25T13:30:27+00:00",
+ "world": "hq",
+ "at": "2026-12-25T13:30:27+00:00"
+}

@@ -1867,7 +1867,7 @@
   "status": "todo",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "R-b3-tip-20261224",
-  "updated": "2026-12-25T01:22:13Z",
+  "updated": "2026-12-25T01:58:37Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
@@ -1880,7 +1880,13 @@
   "tries": 2,
   "vigil_notes": "FIX:\n* The draft finding incorrectly applies L30 (AI content) to a grammar issue. L30 requires labeling realistic AI people; this post has no people.\n* No legal findings (P0/P1) found against L1-L30.",
   "draft_prev": "Scope: R-b3-tip-20261224.md · Daily study tip post for exam-kit students (English + Telugu)\nFindings (max 10, P0 first):\n1. P2 · L30 · \"మీ నోట్స్‌ను మళ్ళీ చదవడం ఆపుతే\" · Rule: AI content check · Fix: Revise translation to \"మీ నోట్స్‌ను మళ్ళీ చదవడం ఆపండి\" (fix grammatical phrasing).\n\nFacts check: match (no prices, plans, or refunds in this post).\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": 20
+  "best_rank": 20,
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Scope: R-b3-tip-20261224.md · Daily study tip post for exam-kit students (English + Telugu)\nFindings (max 10, P0 first):\n1. P2 · L30 · \"మీ నోట్స్‌ను మళ్ళీ చదవడం ఆపుతే\" · Rule: AI content check · Fix: Revise translation to \"మీ నోట్స్‌ను మళ్ళీ చదవడం ఆపండి\" (fix grammatical phrasing).\n\nFacts check: match (no prices, plans, or refunds in this post).\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+   "gemini-3.5-flash-lite"
+  ]
  },
  {
   "id": "L-R-b5-post-20261224",
@@ -1899,7 +1905,7 @@
   "status": "todo",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "R-b5-post-20261224",
-  "updated": "2026-12-25T01:23:30Z",
+  "updated": "2026-12-25T01:59:22Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "facts_check",
   "lint_last": [

@@ -908,11 +908,11 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "a draft that passes the facts check and a second model",
-  "updated": "2026-12-25T17:50:37Z",
+  "updated": "2026-12-25T18:23:48Z",
   "kind": "long",
-  "model": "gemma-4-31b-it",
-  "vmodel": "openai/gpt-oss-20b",
-  "tries": 1,
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "gate",
+  "tries": 2,
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -921,7 +921,12 @@
   },
   "output": "00-hq/knowledge/W-tlb-help-pages.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "lint_last": [
+   "needs numbered steps (1. 2. 3.)"
+  ],
+  "vigil_notes": "FIX:\n- needs numbered steps (1. 2. 3.)",
+  "draft_prev": "### My tabs are gone after a crash\nOpen the Tab Lifeboat extension. Use your saved local snapshots or backup files to restore your session.\n\n### Restore one window\nYou can restore your tabs using saved local snapshots or backup files. Restoring a single specific window is UNVERIFIED.\n\n### Move to another computer\nCross-device restore is UNVERIFIED. To move tabs, manually transfer your backup file to the new computer and use the restore option.\n\n### Import from OneTab\nYes. Use the import feature within the extension to bring in data from OneTab or Session Buddy (JSON, CSV, or text).\n\n### What Free and Pro keep\nFree: 3 spaces, local snapshots, backup files, and imports.\nPro: Up to 12 spaces. Drive backup and cross-device restore are UNVERIFIED.",
+  "best_rank": -1
  },
  {
   "id": "OW-tlb-help-pages",
@@ -932,7 +937,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
   "status": "todo",
   "created": "2026-12-25T04:47:49+00:00",
-  "updated": "2026-12-25T14:50:34Z",
+  "updated": "2026-12-25T18:26:33Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",
@@ -946,7 +951,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- Mark specific UI paths (e.g., \"Settings → History\", \"Sync across devices\") as UNVERIFIED; they are not in the repo files.\n- Remove \"UNKNOWN\" labels; use \"UNVERIFIED\" as per KALPA RULES.\n- Clarify \"free 14-day pilot\" vs \"free plan\"; repo says \"Tab Lifeboat free plan\" exists, but \"14-day pilot\" is not explicitly defined in the provided text (though BotBhai has a pilot, Tab Lifeboat's \"free plan\" is listed under \"Free today\"). Ensure consistency with \"Free today: ... Tab Lifeboat free plan\".\n- \"First-10 early-list\" is not in the repo; mark as UNVERIFIED or remove if not a decided fact.\n- Ensure \"Pro\" features (12 slots) are clearly marked as decided facts from COMPANY FACTS, but specific UI behaviors (like \"advanced restore options\") are UNVERIFIED.",
   "draft_prev": "**Tab Lifeboat – Quick‑Help (≤ 80 words each)**  \n\n1. **Tabs vanished after a crash** – Tab Lifeboat auto‑saves sessions every few minutes. After restarting Chrome, open the extension and tap **Recover last session**. If nothing appears, go to **Settings → History** and enable **Show saved sessions**. (If auto‑save is disabled, you must turn it on – UNKNOWN).  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n2. **Restore a single window** – Open Tab Lifeboat, find the **Saved Windows** section, click the window name you need, then press **Restore**. Only windows saved before closing are listed; windows beyond the free‑plan limit may not appear – UNKNOWN.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n3. **Move tabs to another computer** – Install Tab Lifeboat on the new device, sign in with your Kalpa account, and enable **Sync across devices** in Settings. Your saved tabs will populate under **My Tabs**. Free core sync is limited to three slots – UNKNOWN for higher limits.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n4. **Import from OneTab** – In OneTab, choose **Export → Copy URLs**. Open Tab Lifeboat, click **Import from OneTab**, paste the list, and hit **Add**. Imported tabs count against your current plan’s slot limit – UNKNOWN for exact numbers.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n5. **What Free vs. Pro keeps** – **Free core**: up to 3 tab slots, auto‑save, basic restore, local‑device sync. **Pro**: up to 12 slots, cross‑device sync, advanced restore options, priority backup. Detailed feature matrix is in the Business doc – UNKNOWN for any additional items.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*",
-  "best_rank": 14
+  "best_rank": 14,
+  "last_error": "no model answered"
  },
  {
   "id": "W-chats-help-pages",

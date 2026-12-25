@@ -5,8 +5,9 @@
   "check that the next brain install copies council.py and serve.py"
  ],
  "waits": "builder",
- "status": "open",
- "touched": "2026-12-24T22:37:55+00:00",
+ "status": "done",
+ "touched": "2026-12-25T04:01:51+00:00",
  "pr": 305,
- "at": "2026-12-24T22:37:55+00:00"
+ "at": "2026-12-24T22:37:55+00:00",
+ "proof": "PR 305 merged"
 }

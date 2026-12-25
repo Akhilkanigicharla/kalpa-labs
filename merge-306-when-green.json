@@ -1,0 +1,14 @@
+{
+ "id": "merge-306-when-green",
+ "title": "Merge PR 306 (use skills + best models) once its CI is green",
+ "next": [
+  "306 head ad094fe9 is on latest main, mergeable, no real failures — CI just queued under GitHub Actions congestion",
+  "When all checks pass: gh api -X PUT repos/Akhilkanigicharla/kalpa-labs/pulls/306/merge -f merge_method=squash (repo auto-merge is off, so direct REST squash)",
+  "If a check is red, fix the cause (not a bypass); if dirty, merge latest main into the branch and resolve",
+  "His yes to merge 306 is already given; after merge, confirm an agent run on main loads the craft skills"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:41:55+00:00",
+ "at": "2026-12-25T07:41:55+00:00"
+}

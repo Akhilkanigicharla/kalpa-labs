@@ -1,0 +1,19 @@
+{
+ "id": "book-10-scams",
+ "title": "Book 10 of 22: Family scam safety book. Publish 31 Jan 2027, only after Akhil's yes",
+ "status": "open",
+ "touched": "2026-12-25T06:47:17+00:00",
+ "due": "2027-01-24",
+ "next": [
+  "Family scam safety book, raw material for the chapters without a draft (how scammers think; voice clones; fake videos and faces; phishing and one-time codes; fake police, bank and government callers; passwords; passkeys; protecting a PIN; a safety plan for older relatives; reporting fast): for each, 5 questions a worried family member asks and the official body that answers each one. Give no figures.",
+  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.",
+  "Dates: draft 24 Jan, buyer check 27 Jan, shown to Akhil 29 Jan."
+ ],
+ "waits": "team",
+ "world": "b5",
+ "role": "content-editor",
+ "checker": "content-fact-checker",
+ "proof": "every numbered part is there, no invented fact",
+ "start": "2026-12-26",
+ "at": "2026-12-25T06:47:17+00:00"
+}

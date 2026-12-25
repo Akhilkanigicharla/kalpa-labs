@@ -1,0 +1,11 @@
+{
+ "id": "TLB-TRIAL-END",
+ "title": "Tab Lifeboat: day 15 of the Pro trial while checkout is closed",
+ "next": [
+  "Today at day 15 (store build has no checkout): Drive backup, Drive sync, auto-archive, daily backup file, schedules after the first, daily restore points, cleanup and 'where did this tab go' stop with no warning before; restore points past the newest 3 are deleted at the next point. Popup then says 'Your Pro trial has ended · See Pro'; Choose buttons say 'Checkout opens in the next update'. Waiting on Sir's choice: keep Pro on while checkout is closed (recommended), or warn from day 11 and end it. Either way keep restore points made during the trial, like snapshots."
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:28:30+00:00",
+ "at": "2026-12-25T13:28:30+00:00"
+}

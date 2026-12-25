@@ -6,7 +6,7 @@ import { analyse } from './vision.mjs';
 import { openLive, wireLive } from './camera.mjs';
 import { rotated, drawRotated, measure, workHeadBox, compose } from './studio.mjs';
 import { refreshPay, restore, mark, isPaid, waitPay } from './pay-ui.mjs';
-import { esc, range, ICON_OK, ICON_WARN, ICON_DOWN, drawChecks, download, jpg } from './ui-util.mjs';
+import { esc, range, ICON_OK, ICON_WARN, ICON_DOWN, drawChecks, download, jpg, drawThumb } from './ui-util.mjs';
 
 const $ = id => document.getElementById(id);
 const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
@@ -27,7 +27,7 @@ async function loadSpecs() {
     state.specs = specs;
     const no = Array.isArray(data.not_offered) ? data.not_offered : [];
     $('notOffered').replaceChildren(...no.map(n => Object.assign(document.createElement('li'), { textContent: `${n.country} ${n.document.toLowerCase()}: ${n.why}` }))); $('notOfferedBox').hidden = !no.length;
-    $('spec').innerHTML = specs.map(s => `<option value="${esc(s.id)}">${esc(s.country)} · ${esc(s.document)}</option>`).join('');
+    $('spec').innerHTML = specs.map(s => `<option value="${esc(s.id)}">${esc(s.country)} · ${esc(s.document.replace(/\s*\(.*\)$/, ''))}</option>`).join('');
     const last = (() => { try { return localStorage.getItem('kps-spec'); } catch { return null; } })(); // remembers the last document (UX pattern 6)
     pickSpec($('spec').value = specs.some(x => x.id === last) ? last : specs[0].id);
   } catch {
@@ -50,7 +50,7 @@ function pickSpec(id) {
       <div><dt class="k">Size</dt><dd>${esc(s.print_mm.w)} x ${esc(s.print_mm.h)} mm</dd></div>
       <div><dt class="k">Background</dt><dd>${esc(s.background)}</dd></div>
     </dl>
-    <p class="verified ${s.verified ? 'yes' : 'no'}">${s.verified ? ICON_OK : ICON_WARN}<span>${s.verified ? `Checked ${esc(s.verified_on)} against` : 'Not yet checked against'} <a href="${esc(s.verify_url)}" rel="noreferrer noopener" target="_blank">the official page</a></span></p>
+    <p class="verified ${s.verified ? 'yes' : 'no'}">${s.verified ? ICON_OK : ICON_WARN}<span>${s.verified ? `Checked ${esc(new Date(s.verified_on + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }))} against` : 'Not yet checked against'} <a href="${esc(s.verify_url)}" rel="noreferrer noopener" target="_blank">the official page</a></span></p>
     <details class="more">
       <summary>Full photo rule${ICON_DOWN}</summary>
       <dl>
@@ -110,7 +110,7 @@ async function loadFile(file) {
   const big = imageProblem({ w: bmp.width, h: bmp.height });
   if (big) { if (bmp.close) bmp.close(); return showErr(big.msg); }
   if (state.orig && state.orig.close) state.orig.close();
-  state.orig = bmp; state.origDim = { w: bmp.width, h: bmp.height };
+  state.orig = bmp; state.origDim = { w: bmp.width, h: bmp.height }; drawThumb(bmp);
   state.m = null; state.angle = 0; state.autoAngle = 0;
   buildWork();
   $('saveMsg').textContent = '';

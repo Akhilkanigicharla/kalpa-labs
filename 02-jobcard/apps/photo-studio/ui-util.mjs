@@ -11,8 +11,12 @@ export const ICON_DOWN = icon('<path d="M6 9l6 6 6-6"/>');
 
 export function drawChecks(reasons) {
   const ic = { pass: '✓', warn: '!', fail: '✗', info: 'i' }, word = { pass: 'passed', warn: 'look at', fail: 'fix', info: 'note' };
-  $('checks').innerHTML = reasons.map(r =>
-    `<li class="${esc(r.level)}"><span class="ic" aria-label="${esc(word[r.level])}">${esc(ic[r.level])}</span><span>${esc(r.msg)}${r.fix ? `<span class="fix">${esc(r.fix)}</span>` : ''}</span></li>`).join('');
+  const li = r => `<li class="${esc(r.level)}"><span class="ic" aria-label="${esc(word[r.level])}">${esc(ic[r.level])}</span><span>${esc(r.msg)}${r.fix ? `<span class="fix">${esc(r.fix)}</span>` : ''}</span></li>`;
+  // 25 Dec 2026: what to fix first, then notes; the passed checks fold into one line that opens (less to read on a phone).
+  const pass = reasons.filter(r => r.level === 'pass'), rest = reasons.filter(r => r.level !== 'pass');
+  $('checks').innerHTML = rest.map(li).join('') + (pass.length ? `<li class="passed"><details><summary><span class="ic" aria-hidden="true">✓</span>${pass.length} ${pass.length === 1 ? 'check' : 'checks'} passed</summary><ul class="checks">${pass.map(li).join('')}</ul></details></li>` : '');
+  const scored = reasons.filter(r => r.level !== 'info').length;
+  Object.assign($('checkBar'), { max: scored || 1, value: pass.length }); $('checkBar').className = `check-bar ${pass.length === scored ? 'ok' : ''}`;
   const sum = summary(reasons);
   $('checkSum').textContent = sum.text;
   $('checkSum').className = sum.ok ? 'sum ok' : 'sum';
@@ -26,3 +30,9 @@ export function download(blob, name) {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 export const jpg = async (c, q) => { const b = await toBlob(c, q); if (!b) throw new Error('no-jpeg'); return b; };
+// The photo as taken, small, beside the finished one (compare before you pay).
+export function drawThumb(bmp) {
+  const c = $('origThumb'); if (!c || !bmp) return;
+  const w = 300, h = Math.round(w * bmp.height / bmp.width); c.width = w; c.height = h;
+  c.getContext('2d').drawImage(bmp, 0, 0, w, h);
+}

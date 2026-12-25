@@ -24,7 +24,7 @@ def build(tmp, tag=""):
 
 def test_data_is_valid_and_not_live():
     assert B.validate() == []
-    assert B.CFG["live"] is False and B.CFG["affiliate_tag"] == ""   # Akhil's go + his own Associates id come first
+    assert B.CFG["live"] is False and B.CFG["affiliate_tag"] == "kalpalabs21-21"   # Akhil's go + ASIN check come first
 
 
 def test_every_shop_kit_has_a_book_list():

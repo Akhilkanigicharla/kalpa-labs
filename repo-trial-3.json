@@ -1,0 +1,14 @@
+{
+ "id": "repo-trial-3",
+ "title": "Trial the 3 best reel repos on a runner (free model, before/after)",
+ "next": [
+  "gstack (garrytan/gstack, MIT): port its review/QA + destructive-command guard idea into our builder's review loop; A/B a real build task with vs without, show the diff caught",
+  "mattpocock/skills (MIT): vendor-select 2-3 engineering skills, wire via craft.py, A/B a real code task with vs without on a free OpenRouter model",
+  "claude-code-router (musistudio, MIT): compare its free-model routing to our ROUTES on a batch of tasks; keep whichever lands more first-try passes",
+  "Rule: adopt only on a visible gain; show before/after; nothing adopted blind"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T01:52:22+00:00",
+ "at": "2026-12-25T01:52:22+00:00"
+}

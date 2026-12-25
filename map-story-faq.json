@@ -2,11 +2,12 @@
  "id": "map-story-faq",
  "title": "Map Story FAQ draft: five questions a buyer asks, answered only from the Map Story page",
  "next": [
+  "hand to the marketing team after PR 311 (true sale facts) is on main",
   "draft five questions and answers using only 00-hq/site/map-story/index.html"
  ],
- "waits": "team",
+ "waits": "claude",
  "status": "open",
- "touched": "2026-12-24T22:37:57+00:00",
+ "touched": "2026-12-25T02:15:50+00:00",
  "world": "marketing",
  "at": "2026-12-24T22:37:57+00:00"
 }

@@ -2857,7 +2857,7 @@
   "role": "mkt-ads",
   "checker": "mkt-gate",
   "proof": "one plan, one stop rule, cost shown as a choice",
-  "updated": "2026-12-25T20:22:24Z",
+  "updated": "2026-12-25T20:54:55Z",
   "kind": "mkt_plan",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",

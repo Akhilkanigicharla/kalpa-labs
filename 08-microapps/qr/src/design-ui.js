@@ -22,6 +22,8 @@
   };
   var KD = window.KalpaDesign = {};   // show() for app.js; VIEWS, view() and miss (the view that last failed) for tests
   var PLAIN = { fg: "#111111", bg: "#FFFFFF", eye: "#111111", dots: "square", eyes: "square", logo: "", caption: "" };
+  // Quick looks under the code (25 Dec 2026): one tap sets the dot and corner style together; colours stay as chosen.
+  var PRESET = { classic: { dots: "square", eyes: "square" }, dots: { dots: "dots", eyes: "rounded" }, rounded: { dots: "rounded", eyes: "rounded" } };
   var $ = function (s) { return document.querySelector(s); }, $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
   function lang() { var l = document.documentElement.lang; return T[l] ? l : "en"; }
   // Kept on this phone only, so the Pro dashboard draws your dynamic codes the same way (the logo is a 256 px PNG).
@@ -50,6 +52,7 @@
     $$("[data-dots]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.dots === d.dots)); });
     $$("[data-eyes]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.eyes === d.eyes)); });
     $$("[data-swatch]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.swatch === d.fg && d.eye === d.fg)); });
+    $$("[data-preset]").forEach(function (b) { var p = PRESET[b.dataset.preset]; b.setAttribute("aria-pressed", String(p.dots === d.dots && p.eyes === d.eyes)); });
     $("#dFg").value = d.fg; $("#dEye").value = d.eye; $("#dBg").value = d.bg; $("#dCap").value = d.caption;
     $("#dLogoName").textContent = d.logo ? (logoName || t.dLogoOn) : "";
     $("#dLogoOff").classList.toggle("hidden", !d.logo); $("#dLogoNote").classList.toggle("hidden", !d.logo);
@@ -113,6 +116,7 @@
   function show(text, level, overflow) { cur = { text: text, level: level, overflow: overflow }; paint(); draw(); }
 
   $$("[data-dots]").forEach(function (b) { b.addEventListener("click", function () { d.dots = b.dataset.dots; paint(); soon(); }); });
+  $$("[data-preset]").forEach(function (b) { b.addEventListener("click", function () { Object.assign(d, PRESET[b.dataset.preset]); paint(); soon(); }); });
   $$("[data-eyes]").forEach(function (b) { b.addEventListener("click", function () { d.eyes = b.dataset.eyes; paint(); soon(); }); });
   $$("[data-swatch]").forEach(function (b) { b.addEventListener("click", function () { d.fg = d.eye = b.dataset.swatch; d.bg = "#FFFFFF"; paint(); soon(); }); });
   [["#dFg", "fg"], ["#dEye", "eye"], ["#dBg", "bg"]].forEach(function (p) { $(p[0]).addEventListener("input", function (e) { d[p[1]] = e.target.value.toUpperCase(); soon(); }); });

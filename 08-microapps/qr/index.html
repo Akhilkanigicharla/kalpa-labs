@@ -46,8 +46,20 @@
 
 <main id="main">
   <section class="intro">
+    <img class="intro-tree" src="examples/tree.svg" alt="" width="72" height="72">
     <h1 data-t="tagline">Free QR codes that never expire</h1>
     <p class="lead" data-t="lead">Made on your phone. No account, no trial, nothing sent to us.</p>
+    <div class="show">
+      <figure><img src="examples/qr-classic.svg" alt="" width="120" height="120"><figcaption data-t="exClassic">Classic</figcaption></figure>
+      <figure><img src="examples/qr-dots.svg" alt="" width="120" height="120"><figcaption data-t="exDots">Dots</figcaption></figure>
+      <figure><img src="examples/qr-rounded.svg" alt="" width="120" height="120"><figcaption data-t="exColour">Your colours</figcaption></figure>
+    </div>
+    <p class="show-note" data-t="exNote">Examples made by this app.</p>
+    <ul class="trust">
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="tr1">No ads and no scan limit</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="tr2">Your logo and colours, checked to scan</span></li>
+      <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-t="tr3">UPI, Wi-Fi, links and a shop counter stand</span></li>
+    </ul>
   </section>
 
   <form class="card maker" id="form" novalidate data-local-only>
@@ -91,6 +103,15 @@
 
   <section class="card hidden" id="out" aria-live="polite">
     <h2 class="ready-h"><span data-t="ready"></span><svg class="kl-m-check" id="readyCheck" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></h2>
+    <p class="note" id="dOk" role="status" aria-live="polite"></p>
+    <div class="quick" role="group" aria-label="Quick style">
+      <div class="quick-looks">
+        <button type="button" class="look" data-preset="classic"><img src="examples/qr-classic.svg" alt="" width="44" height="44"><span data-t="exClassic">Classic</span></button>
+        <button type="button" class="look" data-preset="dots"><img src="examples/qr-dots.svg" alt="" width="44" height="44"><span data-t="exDots">Dots</span></button>
+        <button type="button" class="look" data-preset="rounded"><img src="examples/qr-rounded.svg" alt="" width="44" height="44"><span data-t="exRounded">Rounded</span></button>
+      </div>
+      <div class="swatches quick-sw"><button type="button" class="sw" data-swatch="#111111" aria-label="Black"></button><button type="button" class="sw" data-swatch="#1F3A93" aria-label="Navy"></button><button type="button" class="sw" data-swatch="#14532D" aria-label="Forest green"></button><button type="button" class="sw" data-swatch="#7A1F3D" aria-label="Maroon"></button><button type="button" class="sw" data-swatch="#4C1D95" aria-label="Purple"></button><button type="button" class="sw" data-swatch="#7C2D12" aria-label="Brown"></button></div>
+    </div>
     <p class="payload" id="payload"></p>
     <div class="acts">
       <a class="btn" id="png" download="kalpa-qr.png" href="#" data-t="png"></a>
@@ -126,7 +147,6 @@
         <button type="button" class="btn ghost small hidden" id="dLogoOff" data-td="dLogoOff"></button>
         <label><span data-td="dCap"></span><input id="dCap" maxlength="40" autocomplete="off"></label>
         <p class="err" id="dMsg" role="alert"></p>
-        <p class="note" id="dOk" role="status" aria-live="polite"></p>
         <button type="button" class="linkish" id="dReset" data-td="dReset"></button>
       </div>
     </details>

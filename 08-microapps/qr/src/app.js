@@ -3,6 +3,7 @@
   "use strict";
   var T = {
     en: {
+      exClassic: "Classic", exDots: "Dots", exRounded: "Rounded", exColour: "Your colours", exNote: "Examples made by this app.", tr1: "No ads and no scan limit", tr2: "Your logo and colours, checked to scan", tr3: "UPI, Wi-Fi, links and a shop counter stand",
       tagline: "Free QR codes that never expire", lead: "Made on your phone. No account, no trial, nothing sent to us.", theme: "Light or dark theme", ask: "What should the code open?",
       kUrl: "Link", kUpi: "UPI pay", kWifi: "Wi-Fi", kText: "Text", kPhone: "Phone",
       fUrl: "Website link", fVpa: "UPI ID", fName: "Shop or payee name (optional)", fAmount: "Amount in ₹ (optional)",
@@ -22,6 +23,7 @@
         badKind: "Pick a type.", overflow: "Too much text for a QR code. Use less text or a lower protection level." }
     },
     te: {
+      exClassic: "సాధారణం", exDots: "చుక్కలు", exRounded: "గుండ్రని", exColour: "మీ రంగులు", exNote: "ఈ యాప్ తయారు చేసిన ఉదాహరణలు.", tr1: "ప్రకటనలు లేవు, స్కాన్ పరిమితి లేదు", tr2: "మీ లోగో, రంగులు, స్కాన్ అవుతుందని తనిఖీ చేసి", tr3: "UPI, Wi-Fi, లింక్‌లు, షాప్ కౌంటర్ స్టాండ్",
       tagline: "ఎప్పటికీ పనిచేసే ఉచిత QR కోడ్‌లు", lead: "మీ ఫోన్‌లోనే తయారవుతుంది. అకౌంట్ లేదు, ట్రయల్ లేదు, మాకు ఏదీ పంపబడదు.", theme: "లైట్ లేదా డార్క్ థీమ్", ask: "కోడ్ స్కాన్ చేస్తే ఏం తెరవాలి?",
       kUrl: "లింక్", kUpi: "UPI చెల్లింపు", kWifi: "Wi-Fi", kText: "టెక్స్ట్", kPhone: "ఫోన్",
       fUrl: "వెబ్‌సైట్ లింక్", fVpa: "UPI ID", fName: "షాప్ లేదా పేరు (ఐచ్ఛికం)", fAmount: "మొత్తం ₹ (ఐచ్ఛికం)",
@@ -41,6 +43,7 @@
         badKind: "ఒక రకం ఎంచుకోండి.", overflow: "QR కోడ్‌కు టెక్స్ట్ ఎక్కువైంది. తగ్గించండి లేదా రక్షణ స్థాయి తగ్గించండి." }
     },
     hi: {
+      exClassic: "सादा", exDots: "बिंदु", exRounded: "गोल", exColour: "आपके रंग", exNote: "इस ऐप से बने उदाहरण।", tr1: "न विज्ञापन, न स्कैन की सीमा", tr2: "आपका लोगो और रंग, स्कैन की जाँच के साथ", tr3: "UPI, Wi-Fi, लिंक और दुकान का काउंटर स्टैंड",
       tagline: "मुफ़्त QR कोड जो कभी बंद नहीं होते", lead: "आपके फ़ोन पर ही बनता है। न अकाउंट, न ट्रायल, हमें कुछ नहीं भेजा जाता।", theme: "लाइट या डार्क थीम", ask: "कोड स्कैन करने पर क्या खुले?",
       kUrl: "लिंक", kUpi: "UPI भुगतान", kWifi: "Wi-Fi", kText: "टेक्स्ट", kPhone: "फ़ोन",
       fUrl: "वेबसाइट लिंक", fVpa: "UPI ID", fName: "दुकान या नाम (वैकल्पिक)", fAmount: "राशि ₹ (वैकल्पिक)",
@@ -97,7 +100,7 @@
     try { KalpaRender.matrix(res.text, form.level.value); } catch (e) { err.textContent = t.e.overflow; $("#out").classList.add("hidden"); return; }
     err.textContent = "";
     // The picture is made on the first code (no empty <img> in the page: Impeccable "broken picture", 25 Dec 2026).
-    var img = $("#qr") || $("#payload").insertAdjacentElement("beforebegin", Object.assign(document.createElement("img"), { className: "qr", id: "qr", alt: "", width: 320, height: 320 }));
+    var img = $("#qr") || $("#dOk").insertAdjacentElement("beforebegin", Object.assign(document.createElement("img"), { className: "qr", id: "qr", alt: "", width: 320, height: 320 }));
     img.alt = t.ready + ": " + (kind === "wifi" ? (fields().ssid || "") : res.text).slice(0, 120);
     // Never show a Wi-Fi password on screen in the summary line.
     $("#payload").textContent = kind === "wifi" ? res.text.replace(/;P:(?:\\.|[^;\\])*;/, ";P:••••••;") : res.text;

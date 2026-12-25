@@ -1,0 +1,12 @@
+{
+ "id": "A628-hq-readme",
+ "title": "How to test, for a new developer",
+ "next": [
+  "Add a short section 'Test it' to 00-hq/README.md with the commands that quality.yml runs for the site: node --test 00-hq/site/tests/*.test.mjs and python3 00-hq/tools/file_size_check.py"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:10:20+00:00",
+ "world": "b0",
+ "at": "2026-12-25T07:10:20+00:00"
+}

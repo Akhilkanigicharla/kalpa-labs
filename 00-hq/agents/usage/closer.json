@@ -3,8 +3,9 @@
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 1
  },
  "date": "2026-12-25",
+ "google_date": "2026-12-24",
  "spent": [],
- "spent_models": [],
+ "spent_models": {},
  "tokens": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": [
    948,

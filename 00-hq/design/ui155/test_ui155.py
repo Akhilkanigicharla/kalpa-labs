@@ -73,6 +73,8 @@ class Eyes(unittest.TestCase):
                 return '{"polish-9": {"a": "miss", "proof": "Two green buttons"}}'
             pid, said, info = eye.judge(Path(d), {"GEMINI_API_KEY": "a", "OPENROUTER_API_KEY": "b"}, call, wait=0)
             self.assertEqual((pid, said, info["answered"]), ("x", {}, {"google": 1}))
+            again = eye.judge(Path(d), {"ZAI_API_KEY": "c"}, call, wait=0)  # a later run adds the second family to the kept answers
+            self.assertEqual(again[1], {"polish-9": ["miss", "Two green buttons (seen by google and zhipu)"]})
 
 
 if __name__ == "__main__":

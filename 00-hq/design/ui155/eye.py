@@ -12,14 +12,17 @@ import argparse, base64, json, os, re, sys, time, urllib.error, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE))
+sys.path[:0] = [str(HERE), str(HERE.parents[1] / "agents")]
+import quota_clock  # noqa: E402  (says why a provider refused, account ids masked)
 import ui155  # noqa: E402
 
 GEMINI = "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions"
-OPENROUTER, GROQ = "https://openrouter.ai/api/v1/chat/completions", "https://api.groq.com/openai/v1/chat/completions"
+OPENROUTER, ZAI = "https://openrouter.ai/api/v1/chat/completions", "https://api.z.ai/api/paas/v4/chat/completions"
+CLOUDFLARE = "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1/chat/completions"
 # (family, key, url, model): the first that answers in a family votes for it; two families are needed
 EYES = [("google", "GEMINI_API_KEY", GEMINI, "gemini-3.5-flash-lite"), ("google", "GEMINI_API_KEY", GEMINI, "gemma-4-31b-it"),
-        ("nvidia", "OPENROUTER_API_KEY", OPENROUTER, "nvidia/nemotron-3.5-super-vl:free"), ("qwen", "GROQ_API_KEY", GROQ, "qwen/qwen3.8-27b")]
+        ("zhipu", "ZAI_API_KEY", ZAI, "glm-4.6v-flash"), ("nvidia", "OPENROUTER_API_KEY", OPENROUTER, "nvidia/nemotron-3.5-super-vl:free"),
+        ("mistral", "CLOUDFLARE_API_TOKEN", CLOUDFLARE, "@cf/mistralai/mistral-small-3.1-24b-instruct")]
 # where to look in the code for rules ui155.SIGNS has no pattern for
 HINTS = {"ux-1": r"optimis|rollback|render\(\)", "ux-5": r"empty|[Nn]othing here|[Nn]o .{3,20} yet", "ux-10": r"select all|[Bb]ulk|\bselected\b",
          "ux-11": r"aria-sort|<table|\.sort\(", "ux-12": r"[Ff]ilter", "ux-14": r"\bPro\b|upgrade|unlock", "ux-15": r"onboard|[Ww]elcome|first.?run",
@@ -112,31 +115,43 @@ def vote(by_family):
     return out
 
 
+def enough(votes, ask):
+    """Two families have answered most of the rules, so no third is asked."""
+    return sum(len(v) >= 0.6 * len(ask) for v in votes.values()) >= 2
+
+
 def judge(folder, env, call=post, wait=8, size=16):
+    """Answers of an earlier run (votes.json beside ask.json) are kept; a model that refuses twice in a row is left for this run."""
     job = json.loads((folder / "ask.json").read_text(encoding="utf-8"))
-    votes, notes = {}, []
+    kept, notes = folder / "votes.json", []
+    votes = json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else {}
     for fam, key, url, model in EYES:
-        if not env.get(key) or votes.get(fam):
+        if not env.get(key) or enough(votes, job["ask"]):
             continue
-        got = {}
-        for i in range(0, len(job["ask"]), size):
-            part = job["ask"][i:i + size]
-            for attempt in (1, 2):
-                try:
-                    got.update(answers(call(url, env[key], model, messages(job, folder, part)), part))
-                    break
-                except urllib.error.HTTPError as e:
-                    notes.append(f"{model} {e.code}")
-                    if e.code not in (429, 500, 502, 503) or attempt == 2:
-                        break
-                    time.sleep(min(60, float((e.headers or {}).get("retry-after") or 20)) if wait else 0)
-                except Exception as e:
-                    notes.append(f"{model} {type(e).__name__}")
-                    break
+        got, refused = votes.setdefault(fam, {}), 0
+        todo = [a for a in job["ask"] if a["id"] not in got]
+        if len(todo) < 0.2 * len(job["ask"]):
+            continue
+        url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", env.get("CLOUDFLARE_ACCOUNT_ID", ""))
+        for part in [todo[i:i + size] for i in range(0, len(todo), size)]:
+            if refused > 1:
+                break
+            try:
+                said = answers(call(url, env[key], model, messages(job, folder, part)), part)
+                got.update(said)
+                refused = 0
+                notes.append(f"{model} answered {len(said)} of {len(part)}")
+            except urllib.error.HTTPError as e:
+                refused += 1
+                notes.append(f"{model} {e.code} {quota_clock.why(e.read().decode('utf-8', 'replace') if e.fp else '')[:110]}")
+                time.sleep(wait * 3)
+            except Exception as e:
+                refused += 1
+                notes.append(f"{model} {type(e).__name__}")
             time.sleep(wait)
-        if got:
-            votes[fam] = got
-    return job["id"], vote(votes), {"asked": len(job["ask"]), "answered": {f: len(v) for f, v in votes.items()}, "notes": notes[:6]}
+    votes = {f: v for f, v in votes.items() if v}
+    kept.write_text(json.dumps(votes, ensure_ascii=False), encoding="utf-8")
+    return job["id"], vote(votes), {"asked": len(job["ask"]), "answered": {f: len(v) for f, v in votes.items()}, "notes": notes}
 
 
 def summary(pid, said, info):
@@ -158,10 +173,8 @@ def main(argv=None):
             if p["id"] in score and (not a.only or p["id"] in a.only):
                 print(p["name"], pack(p, score[p["id"]], a.out / "shots" / p["id"], a.pack / p["id"]), "rules to judge")
     elif a.do == "judge":
-        from concurrent.futures import ThreadPoolExecutor
         folders = [f.parent for f in sorted(a.pack.glob("*/ask.json")) if not a.only or f.parent.name in a.only]
-        with ThreadPoolExecutor(3) as ex:
-            rows = list(ex.map(lambda f: judge(f, os.environ), folders))
+        rows = [judge(f, os.environ) for f in folders]  # one at a time: the free limits are counted per minute
         for pid, said, info in rows:
             print(f"{pid}: {len(said)} of {info['asked']} agreed; answered {info['answered']}; {info['notes'] or ''}")
             if a.summary and os.environ.get("GITHUB_STEP_SUMMARY"):

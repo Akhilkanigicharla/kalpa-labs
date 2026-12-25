@@ -1,0 +1,29 @@
+{
+ "id": "presend-words",
+ "title": "Say in words why a BotBhai intro was stopped",
+ "next": [
+  "replace the bare codes with one plain sentence each"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T01:41:55+00:00",
+ "world": "b1",
+ "spec": {
+  "title": "Say in words why a BotBhai intro was stopped",
+  "priority": "P1",
+  "world": "b1",
+  "item": "A487",
+  "why": "check_intro returns only a code such as (phone). The person who reads it has to guess what is wrong with the message.",
+  "change": "In presend.py keep every rule exactly as it is, and make each reason start with its code in brackets followed by one short plain sentence that says what to fix, for example '(optout) The message does not say how to stop hearing from us.' The sentences: (placeholder) names the placeholder that is still in the text, cut to 40 characters; (links) says how many links there are and that one is the most; (long) says how many words there are and that 60 is the most; (phone) says a phone number in the message is not on the business's own website, without repeating the number; (opted-out) says this business asked not to be contacted; (twice) says this business already got an intro. Update test_presend.py: it still checks which codes come back and in which order, and also that every reason has a sentence of at least five words after its code and that the phone number itself is never repeated.",
+  "files": [
+   "01-botbhai/botbhai/leadfinder/presend.py",
+   "01-botbhai/botbhai/leadfinder/test_presend.py"
+  ],
+  "new_files": [],
+  "read": [],
+  "check": [
+   "python3 01-botbhai/botbhai/leadfinder/test_presend.py"
+  ]
+ },
+ "at": "2026-12-25T01:41:55+00:00"
+}

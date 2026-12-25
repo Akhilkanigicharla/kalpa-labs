@@ -1,0 +1,17 @@
+{
+ "id": "company-compute-queue",
+ "title": "Use every free machine for company work, not only the brain (Akhil 25 Dec)",
+ "next": [
+  "Not built yet; after the four brain installs (348, 337, 351, 349)",
+  "One shared job queue for the n8n server, the gold bot's server, GitHub's free machines and, if Akhil creates it, Oracle's free 12 GB machine; each job states memory, secrets and minutes, and the lightest machine that fits takes it; a lock so a job never runs in two places; GitHub is the fallback",
+  "Order: paying customers' orders first, then marketing and sales making things (post pictures, short videos rendered at night, trend and customer-question research, reply drafts), then product checks, then research",
+  "n8n server first: it was 98% idle on 24 Dec with about 446 MB free; one job at a time with a memory limit, same code: marketing plan and cycle, Map Story orders, job check",
+  "Gold bot's server: first read free memory, swap and load during trading hours; jobs only at lowest priority with a hard memory cap, one at a time, stopping when memory runs low, small jobs without secrets (page checks, data collection), never touching the gold bot's files, services or timers; tell the gold thread before installing; if the readings show it could slow a trade, leave it out and show Akhil the figures",
+  "Free AI calls stay scarce: spread them over the day by the shared count (PR 337); fill the rest with jobs that need no AI; useful work only",
+  "Daily Telegram line: hours each machine worked, what it made, what stood idle and why; everything public still waits for his tap"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T08:26:43+00:00",
+ "at": "2026-12-25T08:26:43+00:00"
+}

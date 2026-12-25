@@ -1,4 +1,4 @@
-# Kalpa Labs handover, 25 Dec 2026 (1 PM IST)
+# Kalpa Labs handover, 25 Dec 2026 (1 PM IST, updated 1:45 PM)
 
 Akhil, 25 Dec 12:37 PM: "See we are about to hit weekly limit ... so do all the pending works and enhance the brain to handel
 company without you prepare for that". This page is for the company brain, the free teams and any session that starts with no memory
@@ -10,6 +10,8 @@ it changes by the hour: `python3 00-hq/crew/open_work.py list`. The rules, stand
 
 **Who:** *builder* = the free builder (`autoship.yml`). *teams* = the free agent teams (`agents.yml`). *timer* = the clock on the Oracle
 server. *brain* = the company brain on that server. *Akhil* = only he can. *Claude* = waits until a Claude session is back.
+
+**Akhil, 1:40 PM: nothing new gets built; what is left of the limit finishes pending work.** Merged since 12:50 PM: 332, 330, 333, 335, 331, 327.
 
 ## 1. What runs by itself, with no Claude
 
@@ -39,12 +41,13 @@ In this order, because 324 shortens the line for the rest. Each has its own entr
 
 | # | What it does | Exact next step |
 |---|---|---|
-| 324, 327, 323 | faster tests; checkers open again; the 155 UI rules as a gate | merge 324; merge main into 323 and push once; merge 327, then 323; start `agents.yml` once and count the checked jobs |
-| 332, 330 | the brain's hand-offs aren't cancelled; answers don't wait on spent limits; every clock right | merge both, then `brain.yml` action `install`, then the 11 readings (`status`) |
+| 324, 323 (327 is in) | faster tests; the 155 UI rules as a gate; checkers open again | merge 324; merge main into 323 and push once; merge 323; start `agents.yml` once and count the checked jobs |
+| 332, 330 | the brain's hand-offs aren't cancelled; answers don't wait on spent limits; every clock right | both merged: `brain.yml` action `install`, then the 11 readings (`status`) |
 | 340, 299 | marketing on time from the Oracle timer; taps saved at once | merge, run `n8n-oracle-deploy.yml`, read the first timer-started plan and tap run |
 | 346 | Map Story orders on time | merge after 340, run `n8n-oracle-deploy.yml`, see four starts in a row 15 minutes apart |
-| 333 | the free builder keeps finished work whose checks came late | merge when green; close 285 once 324 is in |
-| 335 | Chart Story skill reads 2,5 as 2.5 | merge, start `map-story-orders.yml` with `self_test=false`, compare the chart zip |
+| 347 | one card for all coming posts, a posts line in the evening numbers | approved 1:42 PM: merge after 340 |
+| 285 | an older try at 324 | close it once 324 is in (his yes) |
+| 335 | Chart Story skill reads 2,5 as 2.5 | merged: start `map-story-orders.yml` with `self_test=false`, compare the chart zip |
 | 319 | the brain looks at every product page daily | merge, start `brain-eyes-hands.yml` on main once, read the first EYES jobs |
 | 321 + one site update | white pages and the new home page (303 is in) | re-run its cancelled checks, merge, deploy once with `autoship-deploy.yml`. It is this month's last update. Look at the live site on a phone and a desktop before saying done |
 | 331 (merged) | the old Tab Lifeboat address only forwards to our site | run `extension-site.yml` with `what=redirect`, open each old page |
@@ -63,8 +66,8 @@ plain-words Telegram card for each finished change, and his tap merges it. He se
 | 339, 341, 342, 344 | small faults: checkout, the 155 code checks, BotBhai, Tab Lifeboat | checks waiting |
 | 345 | Tab Lifeboat to the 155 UI rules | he has the pictures and the question since 12:51 PM |
 | 312, 316 | Kalpa QR with a picture inside; new Photo Studio look | he looks at the new screens first |
-| 349 | his own yes by Telegram card while Claude is away; never on money or keys; undone when main breaks | first of all, so the rest can follow by tap |
-| 336, 337, 347, 348, 320 | start and due dates; shared count of free limits; one card for all posts; job check twice a day; company map | checks waiting |
+| 349 | his own yes by Telegram card while Claude is away; never on money or keys; undone when main breaks | being fixed; ask him first of all once it is green, so the rest can follow by tap. 351 is being fixed too |
+| 336, 337, 348, 320 | start and due dates; shared count of free limits; job check twice a day; company map | checks waiting |
 | 343 | marketing checker fails wrong product claims | remove `agents-redo.yml`, then ask |
 | 328, 238 | a small free model learns from a strong one | green; useful before 5:32 AM on 26 Dec |
 | 307 | crypto practice bot (it already runs; the merge starts its daily line) | nearly green |
@@ -77,7 +80,7 @@ plain-words Telegram card for each finished change, and his tap merges it. He se
 | Job | Done | Exact next step | Carries on without Claude |
 |---|---|---|---|
 | **Company brain** (332, 330, 349, 337, 348, 320) | installed and running; hands out open work each morning; job check and company record being built | section 2, then test it with 20 owner questions and show the score | brain runs; the upgrade waits for the merges |
-| **Free builder** (333) | built and merged a real task alone on 25 Dec (314) | merge 333; the next run picks up the finished AI-spend explainer | yes, builder: 36 small tasks are on its list, about four days at 10 starts a day if every one passes |
+| **Free builder** (333) | built and merged a real task alone on 25 Dec (314) | 333 is in; the next run picks up the finished AI-spend explainer | yes, builder: 36 small tasks are on its list, about four days at 10 starts a day if every one passes |
 | **Teams** (327, 323) | first-sale gaps, Map Story buyer page, tab-saver complaints, help pages and 16 book outlines are on their list | see that a checker reads their drafts after 327 | yes, teams |
 | **n8n** (318) | Oracle updated to 2.50.20 with two proved backups and both daily jobs loaded. Cause of the failed test found: one of the four addresses behind GitHub's file host never answers that server; the jobs now read through GitHub's API | read `n8n-oracle-deploy` run 51745158522. "status: success": run `n8n-sync.yml` from branch `n8n-fix` with `runs_only=no`, then ask to merge 318. Not success: change nothing, Render's copy still does both jobs. n8n Cloud has no free plan, so it is not used | yes. Until the sync has run, both copies start the two daily notes, so a note can come twice |
 | **Marketing** (340, 299, 347, 343) | writers, checker, cards and queue work; posts expired because GitHub's clock starts them late | section 2, then 347 and 343 | teams write; every post waits for his tap |
@@ -87,7 +90,7 @@ plain-words Telegram card for each finished change, and his tap merges it. He se
 | **Kalpa QR, Photo Studio** (312, 316) | new screens and pictures ready, off sale | his look | no |
 | **BotBhai** (342, 309) | booking pages merged; WhatsApp replies ready to test | his yes to the free test | builder has small tasks for it |
 | **Exam kits** (203, 210) | free trackers live, paid kits closed until he sees one worth buying; GATE CS mock 1 checked twice | write GATE mocks 2 and 3 and the ten subject tests; re-run the Telangana fact check after 1:30 PM | exam alerts and link checks only |
-| **Amazon books** (254) | 22 books planned from 3 Jan to 14 Mar 2027; the payday budget planner is finished and waits for his look; drone guide has 4 chapters, facts checked. Nothing is on Amazon yet | drone chapters 6 and 1, then 3 mock exams; wedding planner pages and cover. Files stay in the private folder | teams prepare 16 outlines; he publishes |
+| **Amazon books** (254) | the drone guide goes first and alone, as soon as it is finished (his word, 1:22 PM); 4 chapters written, facts checked. The budget planner is finished but held: he doubts people will buy it. Nothing is on Amazon yet | paused until the limit resets, with the scam safety book. Then drone chapters 6 and 1 and 3 mock exams; the other planners only after a demand check on Amazon's own pages. Files stay in the private folder | teams prepare 16 outlines; he publishes |
 | **SearchMyAIChats** (247) | rebuilt, meaning search works in real Chrome | merge main in, one live sync test per site, store text | no |
 | **Ledger Peaks, agent template, PinVeil** (261, 262, 263) | rebuilt, off sale | merge main in, then his look and prices | no |
 | **155 code checks** (341) | list written, first scores done | merge on his yes, then fix product by product | builder has small tasks for it |

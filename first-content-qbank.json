@@ -1,0 +1,16 @@
+{
+ "id": "first-content-qbank",
+ "title": "Question bank author (Content): Ten original practice questions for one GATE CS topic",
+ "waits": "team",
+ "world": "b3",
+ "status": "open",
+ "next": [
+  "Ten new questions with answers, steps and the syllabus line each one tests. No question copied from any paper.",
+  "read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md",
+  "proof: every answer worked out in steps",
+  "checked by: content-fact-checker",
+  "target: quality; product: GATE CS 2027 kit; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

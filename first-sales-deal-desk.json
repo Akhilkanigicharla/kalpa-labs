@@ -1,0 +1,16 @@
+{
+ "id": "first-sales-deal-desk",
+ "title": "Deal desk (Sales): One price sheet, checked against every file",
+ "waits": "team",
+ "world": "hq",
+ "status": "open",
+ "next": [
+  "Compare the locked price list with the price in each product file and list every mismatch.",
+  "read: 00-hq/agents/company-facts.md, 04-extensions/BUSINESS.md, 00-hq/site/llms.txt, 08-microapps/qr/README.md",
+  "proof: each mismatch quotes both files",
+  "checked by: exec-gatekeeper",
+  "target: money; product: All products; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

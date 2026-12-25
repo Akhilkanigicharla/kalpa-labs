@@ -1,0 +1,16 @@
+{
+ "id": "first-sales-lead-research",
+ "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay.",
+  "read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md",
+  "proof: ten ranked rows, each reason from a file",
+  "checked by: sales-deal-desk",
+  "target: money; product: Map Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

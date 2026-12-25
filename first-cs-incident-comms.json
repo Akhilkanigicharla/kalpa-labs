@@ -1,0 +1,16 @@
+{
+ "id": "first-cs-incident-comms",
+ "title": "Incident communications (Customer): What we tell buyers when payments or downloads break",
+ "waits": "team",
+ "world": "hq",
+ "status": "open",
+ "next": [
+  "Three ready messages: we know, we are fixing it, it is fixed. Drafts only.",
+  "read: 00-hq/launch/ROLLBACK.md, 00-hq/agents/company-facts.md",
+  "proof: three messages under 60 words each",
+  "checked by: cs-gate",
+  "target: quality; product: All products; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

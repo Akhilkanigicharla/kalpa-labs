@@ -1,0 +1,16 @@
+{
+ "id": "first-eng-integration",
+ "title": "Integration engineer (Engineering): What is left before Tab Lifeboat Pro can take a payment",
+ "waits": "team",
+ "world": "b4",
+ "status": "open",
+ "next": [
+  "Read the five payment functions: what is built, what a test proves, which setting is missing and who sets it. No code or price changes.",
+  "read: 00-hq/site/netlify/functions/tlb-buy.mjs, 00-hq/site/netlify/functions/tlb-key.mjs, 00-hq/site/netlify/functions/tlb-webhook.mjs, 04-extensions/BUSINESS.md",
+  "proof: a checklist with who and which file",
+  "checked by: eng-code-reviewer",
+  "target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

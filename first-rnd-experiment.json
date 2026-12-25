@@ -1,0 +1,16 @@
+{
+ "id": "first-rnd-experiment",
+ "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts.",
+  "read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json",
+  "proof: a test card with the pass mark set first",
+  "checked by: rnd-gate",
+  "target: money; product: Map Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

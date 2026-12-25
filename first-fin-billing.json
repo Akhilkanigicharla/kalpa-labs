@@ -1,0 +1,16 @@
+{
+ "id": "first-fin-billing",
+ "title": "Billing and refunds (Finance): What must match when the first real sale arrives",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "List the five records of one sale (Razorpay, order page, sale log, email, money.json), which file writes each, and how to spot a mismatch.",
+  "read: 00-hq/tools/sales_ledger.mjs, 00-hq/revenue/README.md, 00-hq/status/money.json",
+  "proof: five rows, each naming its file",
+  "checked by: fin-auditor",
+  "target: money; product: Map Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

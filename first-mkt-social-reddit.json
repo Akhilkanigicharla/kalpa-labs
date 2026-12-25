@@ -1,0 +1,16 @@
+{
+ "id": "first-mkt-social-reddit",
+ "title": "Reddit manager (Marketing): Which communities allow a maker to show a map video, and how",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "From our places-to-post file: list the places where showing our own work is allowed, the rule in its words, and one helpful, non-selling draft for the best two. Mark anything the file does not say as UNKNOWN.",
+  "read: 00-hq/marketing/launch/places-to-post.md, 00-hq/marketing/launch/map-story-facts.md",
+  "proof: every place carries its rule from the file",
+  "checked by: mkt-gate",
+  "target: reach; product: Map Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

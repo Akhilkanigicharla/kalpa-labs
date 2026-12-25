@@ -1,0 +1,16 @@
+{
+ "id": "first-cs-voc",
+ "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "From our research note only: group the points into themes with counts, and mark which ones we already solve.",
+  "read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md",
+  "proof: themes with counts that add up",
+  "checked by: cs-gate",
+  "target: quality; product: Map Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

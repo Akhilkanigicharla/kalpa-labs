@@ -1,0 +1,16 @@
+{
+ "id": "first-legal-ip",
+ "title": "Product, IP and licensing (Legal and compliance): Licences of every map, font, icon and data set inside the two paid skills",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "List each asset, its licence and whether selling a video or skill made with it is allowed. AI review, not an advocate's opinion.",
+  "read: 08-microapps/map-story/skill/map-story/LICENSE.md, 08-microapps/chart-story/skill/chart-story/LICENSE.md, 00-hq/design/ASSET-LICENCES.md, 08-microapps/map-story/research/legal-read-2026-12-19.md",
+  "proof: a table with a licence file for every asset",
+  "checked by: legal-compliance",
+  "target: quality; product: Map Story and Chart Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

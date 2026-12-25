@@ -1,0 +1,16 @@
+{
+ "id": "first-product-pm-botbhai",
+ "title": "Product manager, BotBhai chatbots (Product): The smallest BotBhai a salon would keep after 14 days",
+ "waits": "team",
+ "world": "b1",
+ "status": "open",
+ "next": [
+  "Which five features matter in the pilot, which can wait, and the one number that says the salon should pay.",
+  "read: 01-botbhai/docs/OFFER.md, 01-botbhai/README.md",
+  "proof: five features, each one already built",
+  "checked by: product-gate",
+  "target: money; product: BotBhai; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

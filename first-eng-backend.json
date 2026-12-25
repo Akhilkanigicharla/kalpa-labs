@@ -1,0 +1,16 @@
+{
+ "id": "first-eng-backend",
+ "title": "Backend engineer (Engineering): What happens to a paid order when the video job fails",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "Trace the order functions: each way an order can stop, who is told, and which case leaves a buyer waiting with no message.",
+  "read: 00-hq/site/netlify/functions/ms-claim.mjs, 00-hq/site/netlify/functions/ms-status.mjs, 08-microapps/map-story/service/worker.py",
+  "proof: every case names the function and line",
+  "checked by: eng-code-reviewer",
+  "target: tech; product: Map Story orders; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

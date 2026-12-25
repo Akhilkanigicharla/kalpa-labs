@@ -1,0 +1,16 @@
+{
+ "id": "first-cs-success",
+ "title": "Customer success manager (Customer): What the first 10 minutes of a new Tab Lifeboat user should feel like",
+ "waits": "team",
+ "world": "b4",
+ "status": "open",
+ "next": [
+  "From the readme and listing: the three moments that make a user stay and what the extension shows at each.",
+  "read: 04-extensions/README.md, 04-extensions/store/listing.md",
+  "proof: three moments, each tied to a screen we have",
+  "checked by: cs-gate",
+  "target: quality; product: Tab Lifeboat; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

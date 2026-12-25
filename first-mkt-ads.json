@@ -1,0 +1,16 @@
+{
+ "id": "first-mkt-ads",
+ "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
+ "waits": "team",
+ "world": "hq",
+ "status": "open",
+ "next": [
+  "A plan with a stop rule, for Sir to say yes or no. Nothing is spent.",
+  "read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md",
+  "proof: one plan, one stop rule, cost shown as a choice",
+  "checked by: mkt-gate",
+  "target: marketing; product: All open products; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

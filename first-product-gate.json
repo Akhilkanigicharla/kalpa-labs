@@ -1,0 +1,16 @@
+{
+ "id": "first-product-gate",
+ "title": "Product reviewer (Product): Check the plan for the next product change before anyone builds it",
+ "waits": "team",
+ "world": "hq",
+ "status": "open",
+ "next": [
+  "Take the GATE kit plan: is the goal, test and stop rule there? Pass or send back with reasons.",
+  "read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md",
+  "proof: pass or send back, with the missing line named",
+  "checked by: exec-gatekeeper",
+  "target: quality; product: Company; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

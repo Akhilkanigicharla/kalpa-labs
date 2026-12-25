@@ -1,0 +1,16 @@
+{
+ "id": "first-qa-e2e",
+ "title": "End-to-end test engineer (Quality assurance): The end-to-end test the buying path is missing",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps.",
+  "read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json",
+  "proof: a list of missing cases, worst first",
+  "checked by: qa-regression-gate",
+  "target: quality; product: Map Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

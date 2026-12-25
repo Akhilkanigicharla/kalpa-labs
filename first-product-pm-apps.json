@@ -1,0 +1,16 @@
+{
+ "id": "first-product-pm-apps",
+ "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "Built, tested, decided, and what only Sir can give, in one table.",
+  "read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md",
+  "proof: one table with an owner on each row",
+  "checked by: product-gate",
+  "target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

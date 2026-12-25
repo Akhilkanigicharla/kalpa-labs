@@ -1,0 +1,16 @@
+{
+ "id": "first-rnd-idea-generator",
+ "title": "Idea generator (R&D (money research)): Three products we could sell worldwide from parts we already have",
+ "waits": "team",
+ "world": "hq",
+ "status": "open",
+ "next": [
+  "Each: buyer, the parts we reuse with file names, price range from our own notes, and the cheapest test.",
+  "read: 00-hq/research/money-ways-2026-11-11.md, 08-microapps/README.md, 00-hq/status/money-loop.json",
+  "proof: three ideas, each reusing a named part",
+  "checked by: rnd-gate",
+  "target: money; product: New products; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

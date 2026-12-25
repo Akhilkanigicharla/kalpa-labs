@@ -1,0 +1,16 @@
+{
+ "id": "first-mkt-email",
+ "title": "Email and lifecycle marketer (Marketing): The three emails a buyer should get after paying",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "Receipt help, setup help on day 1, and \"how did it go\" on day 6 before the 7-day refund window ends. Drafts only; nothing is sent.",
+  "read: 00-hq/site/map-story/download/index.html, 00-hq/agents/company-facts.md",
+  "proof: three drafts that match the refund rule",
+  "checked by: mkt-gate",
+  "target: marketing; product: Map Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "first-eng-performance",
+ "title": "Performance engineer (Engineering): Is the Map Story page fast on a cheap phone?",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "From the page source: total weight of what loads first, the five heaviest files, and the three changes that save most.",
+  "read: 00-hq/site/map-story/index.html, 00-hq/site/lighthouserc.json",
+  "proof: file sizes measured, not guessed",
+  "checked by: eng-code-reviewer",
+  "target: quality; product: Map Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

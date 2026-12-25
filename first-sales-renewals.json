@@ -1,0 +1,16 @@
+{
+ "id": "first-sales-renewals",
+ "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
+ "waits": "team",
+ "world": "b4",
+ "status": "open",
+ "next": [
+  "Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short.",
+  "read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md",
+  "proof: three texts that match the price list",
+  "checked by: sales-deal-desk",
+  "target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "first-sales-closer",
+ "title": "Account executive (Sales): Honest answers to the six reasons someone would not buy",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "Price, needs a paid Claude plan, silent videos, free rivals, facts, refund. Two lines each, only from our files.",
+  "read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/SELLING-PLAN.md",
+  "proof: six answers, each with its file line",
+  "checked by: sales-deal-desk",
+  "target: money; product: Map Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

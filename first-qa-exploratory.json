@@ -1,0 +1,16 @@
+{
+ "id": "first-qa-exploratory",
+ "title": "Phone tester (Quality assurance): Walk the Map Story buy path as a first-time phone buyer",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each.",
+  "read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html",
+  "proof: a numbered list where every stop quotes the page",
+  "checked by: qa-regression-gate",
+  "target: quality; product: Map Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

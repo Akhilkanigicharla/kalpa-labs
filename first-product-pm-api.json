@@ -1,0 +1,16 @@
+{
+ "id": "first-product-pm-api",
+ "title": "Product manager, APIs (Product): Would anyone pay for charts as an API?",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "One page: who, one endpoint, limits and what it costs us on free tiers. End with build or drop.",
+  "read: 08-microapps/chart-story/README.md, 00-hq/CLOUDFLARE.md",
+  "proof: a build or drop line with its reason",
+  "checked by: product-gate",
+  "target: money; product: Chart Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

@@ -1,0 +1,16 @@
+{
+ "id": "first-qa-usability",
+ "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
+ "waits": "team",
+ "world": "b8",
+ "status": "open",
+ "next": [
+  "Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each.",
+  "read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md",
+  "proof: old line and new line side by side",
+  "checked by: qa-regression-gate",
+  "target: quality; product: Map Story; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

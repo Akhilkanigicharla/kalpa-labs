@@ -1,0 +1,16 @@
+{
+ "id": "first-mkt-pr",
+ "title": "PR and communications (Marketing): A launch note for the next Tab Lifeboat version",
+ "waits": "team",
+ "world": "b4",
+ "status": "open",
+ "next": [
+  "One page a tech writer could use as is: what it does, what is free, who made it. Only facts in the listing.",
+  "read: 04-extensions/store/listing.md, 04-extensions/README.md",
+  "proof: every claim has its listing line",
+  "checked by: mkt-gate",
+  "target: marketing; product: Tab Lifeboat; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

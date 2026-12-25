@@ -1,0 +1,16 @@
+{
+ "id": "first-fin-tax",
+ "title": "Tax (GST and VAT) (Finance): What changes in tax the day PayPal opens",
+ "waits": "team",
+ "world": "hq",
+ "status": "open",
+ "next": [
+  "From our own tax note only: India, EU, UK and US, one line each, and what Sir must decide. AI review, not a tax adviser's opinion.",
+  "read: 00-hq/worldwide-readiness.md, 00-hq/research/worldwide-2026-12-22/legal-tax.md",
+  "proof: each line cites the note",
+  "checked by: fin-auditor",
+  "target: money; product: Sales abroad; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

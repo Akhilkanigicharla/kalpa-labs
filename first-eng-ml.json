@@ -1,0 +1,16 @@
+{
+ "id": "first-eng-ml",
+ "title": "LLM and ML engineer (Engineering): Why so many agent drafts are sent back",
+ "waits": "team",
+ "world": "hq",
+ "status": "open",
+ "next": [
+  "Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.",
+  "read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200",
+  "proof: counts by reason that add up",
+  "checked by: eng-code-reviewer",
+  "target: tech; product: Agents; first job from the company room, 25 Dec"
+ ],
+ "touched": "2026-12-25T13:09:29+00:00",
+ "at": "2026-12-25T13:09:29+00:00"
+}

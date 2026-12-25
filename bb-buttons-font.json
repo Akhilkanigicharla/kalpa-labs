@@ -1,0 +1,34 @@
+{
+ "id": "bb-buttons-font",
+ "title": "BotBhai home: buttons in our own font, not Arial",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P0",
+  "world": "b1",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "BotBhai home: buttons in our own font, not Arial",
+  "why": "The demo's Chat button shows in Arial, a font we never chose.",
+  "change": "In the style block of 01-botbhai/botbhai/web/index.src.html add one line near the first rules: button,input,select,textarea{font-family:inherit}. The Chat button of the demo falls back to Arial today. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test checks that the style block has a rule for button, input, select and textarea with font-family:inherit, and that it stands before the first rule that sets a button's own font.",
+  "files": [
+   "01-botbhai/botbhai/web/index.src.html"
+  ],
+  "new_files": [
+   "01-botbhai/botbhai/web/test_button_font.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 01-botbhai/botbhai/web/test_button_font.py"
+  ],
+  "role": "design-typography",
+  "ui_rules": [
+   "overused-font",
+   "design-system-font"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:10:41+00:00",
+ "at": "2026-12-25T07:10:41+00:00"
+}

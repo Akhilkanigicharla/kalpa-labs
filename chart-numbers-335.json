@@ -1,0 +1,12 @@
+{
+ "id": "chart-numbers-335",
+ "title": "Chart Story skill: read 2,5 as 2.5 (his yes is given)",
+ "next": [
+  "merge when its 16 checks are green, start map-story-orders.yml by hand with self_test=false, then compare the uploaded chart zip with the new build"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:13:28+00:00",
+ "pr": 335,
+ "at": "2026-12-25T07:13:28+00:00"
+}

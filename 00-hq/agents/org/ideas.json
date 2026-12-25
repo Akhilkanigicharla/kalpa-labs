@@ -2867,6 +2867,38 @@
    "rice": 0.0,
    "id": "IDEA0179",
    "at": "2026-12-25T15:26:50Z"
+  },
+  {
+   "title": "Trend Scout Commercial API",
+   "kind": "api",
+   "why": "Trend scout has the highest activity (56 tasks) and the highest number of successful outcomes (32 good) among all R&D tools, indicating strong product-market fit.",
+   "by": "rnd-gate",
+   "reach": 0.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0180",
+   "at": "2026-12-25T15:58:08Z"
+  },
+  {
+   "title": "R&D Reviewer Reliability Overhaul",
+   "kind": "reliability",
+   "why": "The R&D reviewer has a critically low success rate (3 good out of 16 tasks), which undermines the reliability of the R&D pipeline.",
+   "by": "rnd-gate",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 1.0,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0181",
+   "at": "2026-12-25T15:58:08Z"
   }
  ]
 }

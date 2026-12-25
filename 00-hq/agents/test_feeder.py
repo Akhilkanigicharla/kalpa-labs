@@ -54,4 +54,10 @@ for r in recipes:
         hits += [1] if os.path.isfile(os.path.join(ROOT, "00-hq/agents/sops", r["playbook"] + ".md")) else []  # A479 role SOPs
         assert hits, r["playbook"]
 assert {r["world"] for r in recipes} == set(WORLD_DIR), "every world gets recurring work"
+# 24 Dec 2026: a job a Claude session left for a team is added once, to that team only
+jobs = [{"id": "J1", "title": "Check the listing", "next": ["read it", "list what is wrong"], "waits": "team", "world": "b4", "at": "2026-12-24T10:00:00+00:00"},
+        {"id": "J2", "title": "Build", "next": ["x"], "waits": "claude", "world": "b4", "at": "2026-12-24T10:00:00+00:00"}]
+q = []
+assert feeder.from_open_work(q, "b4", jobs) == ["W-J1"] and feeder.from_open_work(q, "b4", jobs) == [] and feeder.from_open_work(q, "b1", jobs) == []
+assert q[0]["details"] == "read it list what is wrong" and q[0]["status"] == "todo"
 print("feeder: all tests passed")

@@ -1,0 +1,1142 @@
+{
+ "t01": {
+  "duration": 3.825,
+  "heard": "You had 12 tabs open, then Chrome closed.",
+  "words": [
+   {
+    "word": "You",
+    "start": 0.401,
+    "end": 0.521,
+    "score": 0.94
+   },
+   {
+    "word": "had",
+    "start": 0.561,
+    "end": 0.681,
+    "score": 0.779
+   },
+   {
+    "word": "twelve",
+    "start": 0.741,
+    "end": 1.021,
+    "score": 0.791
+   },
+   {
+    "word": "tabs",
+    "start": 1.061,
+    "end": 1.422,
+    "score": 0.833
+   },
+   {
+    "word": "open.",
+    "start": 1.522,
+    "end": 1.782,
+    "score": 0.911
+   },
+   {
+    "word": "Then",
+    "start": 2.163,
+    "end": 2.323,
+    "score": 0.9
+   },
+   {
+    "word": "Chrome",
+    "start": 2.383,
+    "end": 2.704,
+    "score": 0.792
+   },
+   {
+    "word": "closed.",
+    "start": 2.764,
+    "end": 3.284,
+    "score": 0.95
+   }
+  ]
+ },
+ "t02": {
+  "duration": 3.125,
+  "heard": "With Tab Lifeboat, you press Restore.",
+  "words": [
+   {
+    "word": "With",
+    "start": 0.381,
+    "end": 0.521,
+    "score": 0.86
+   },
+   {
+    "word": "Tab",
+    "start": 0.581,
+    "end": 0.881,
+    "score": 0.936
+   },
+   {
+    "word": "Lifeboat,",
+    "start": 0.942,
+    "end": 1.422,
+    "score": 0.859
+   },
+   {
+    "word": "you",
+    "start": 1.542,
+    "end": 1.683,
+    "score": 0.831
+   },
+   {
+    "word": "press",
+    "start": 1.723,
+    "end": 1.963,
+    "score": 0.853
+   },
+   {
+    "word": "Restore.",
+    "start": 2.003,
+    "end": 2.524,
+    "score": 0.856
+   }
+  ]
+ },
+ "t03": {
+  "duration": 4.875,
+  "heard": "Every tab comes back. Same groups, same names, same colors.",
+  "words": [
+   {
+    "word": "Every",
+    "start": 0.481,
+    "end": 0.662,
+    "score": 0.875
+   },
+   {
+    "word": "tab",
+    "start": 0.722,
+    "end": 1.023,
+    "score": 0.917
+   },
+   {
+    "word": "comes",
+    "start": 1.063,
+    "end": 1.264,
+    "score": 0.78
+   },
+   {
+    "word": "back.",
+    "start": 1.324,
+    "end": 1.605,
+    "score": 1.0
+   },
+   {
+    "word": "Same",
+    "start": 2.086,
+    "end": 2.347,
+    "score": 0.852
+   },
+   {
+    "word": "groups,",
+    "start": 2.387,
+    "end": 2.748,
+    "score": 0.78
+   },
+   {
+    "word": "same",
+    "start": 2.809,
+    "end": 3.069,
+    "score": 0.78
+   },
+   {
+    "word": "names,",
+    "start": 3.13,
+    "end": 3.471,
+    "score": 0.749
+   },
+   {
+    "word": "same",
+    "start": 3.511,
+    "end": 3.772,
+    "score": 0.862
+   },
+   {
+    "word": "colours.",
+    "start": 3.832,
+    "end": 4.233,
+    "score": 0.893
+   }
+  ]
+ },
+ "t04": {
+  "duration": 5.625,
+  "heard": "It saves a copy by itself every five minutes. You don't have to remember.",
+  "words": [
+   {
+    "word": "It",
+    "start": 0.46,
+    "end": 0.52,
+    "score": 1.0
+   },
+   {
+    "word": "saves",
+    "start": 0.601,
+    "end": 0.921,
+    "score": 0.803
+   },
+   {
+    "word": "a",
+    "start": 0.981,
+    "end": 1.001,
+    "score": 1.0
+   },
+   {
+    "word": "copy",
+    "start": 1.061,
+    "end": 1.421,
+    "score": 0.918
+   },
+   {
+    "word": "by",
+    "start": 1.461,
+    "end": 1.601,
+    "score": 0.847
+   },
+   {
+    "word": "itself,",
+    "start": 1.661,
+    "end": 2.102,
+    "score": 0.893
+   },
+   {
+    "word": "every",
+    "start": 2.462,
+    "end": 2.662,
+    "score": 0.808
+   },
+   {
+    "word": "five",
+    "start": 2.742,
+    "end": 3.023,
+    "score": 0.954
+   },
+   {
+    "word": "minutes.",
+    "start": 3.083,
+    "end": 3.423,
+    "score": 0.834
+   },
+   {
+    "word": "You",
+    "start": 3.903,
+    "end": 4.004,
+    "score": 0.884
+   },
+   {
+    "word": "don't",
+    "start": 4.044,
+    "end": 4.184,
+    "score": 0.845
+   },
+   {
+    "word": "have",
+    "start": 4.224,
+    "end": 4.384,
+    "score": 0.887
+   },
+   {
+    "word": "to",
+    "start": 4.424,
+    "end": 4.504,
+    "score": 0.969
+   },
+   {
+    "word": "remember.",
+    "start": 4.564,
+    "end": 5.004,
+    "score": 0.93
+   }
+  ]
+ },
+ "t05": {
+  "duration": 5.025,
+  "heard": "Done for the day. Save and close. One click opens it all again.",
+  "words": [
+   {
+    "word": "Done",
+    "start": 0.42,
+    "end": 0.601,
+    "score": 0.951
+   },
+   {
+    "word": "for",
+    "start": 0.661,
+    "end": 0.761,
+    "score": 0.794
+   },
+   {
+    "word": "the",
+    "start": 0.801,
+    "end": 0.881,
+    "score": 0.833
+   },
+   {
+    "word": "day?",
+    "start": 0.921,
+    "end": 1.201,
+    "score": 0.861
+   },
+   {
+    "word": "Save",
+    "start": 1.562,
+    "end": 1.862,
+    "score": 0.9
+   },
+   {
+    "word": "and",
+    "start": 1.902,
+    "end": 1.982,
+    "score": 0.749
+   },
+   {
+    "word": "close.",
+    "start": 2.042,
+    "end": 2.502,
+    "score": 0.967
+   },
+   {
+    "word": "One",
+    "start": 2.923,
+    "end": 3.043,
+    "score": 0.778
+   },
+   {
+    "word": "click",
+    "start": 3.123,
+    "end": 3.343,
+    "score": 0.838
+   },
+   {
+    "word": "opens",
+    "start": 3.483,
+    "end": 3.744,
+    "score": 0.815
+   },
+   {
+    "word": "it",
+    "start": 3.784,
+    "end": 3.844,
+    "score": 0.75
+   },
+   {
+    "word": "all",
+    "start": 3.924,
+    "end": 4.044,
+    "score": 0.988
+   },
+   {
+    "word": "again.",
+    "start": 4.104,
+    "end": 4.364,
+    "score": 0.986
+   }
+  ]
+ },
+ "t06": {
+  "duration": 5.25,
+  "heard": "Looking for one page? Type a word. It searches every tab you've saved.",
+  "words": [
+   {
+    "word": "Looking",
+    "start": 0.401,
+    "end": 0.661,
+    "score": 0.884
+   },
+   {
+    "word": "for",
+    "start": 0.701,
+    "end": 0.802,
+    "score": 0.851
+   },
+   {
+    "word": "one",
+    "start": 0.902,
+    "end": 1.022,
+    "score": 0.74
+   },
+   {
+    "word": "page?",
+    "start": 1.082,
+    "end": 1.503,
+    "score": 0.84
+   },
+   {
+    "word": "Type",
+    "start": 1.743,
+    "end": 1.944,
+    "score": 0.813
+   },
+   {
+    "word": "a",
+    "start": 1.984,
+    "end": 2.024,
+    "score": 0.584
+   },
+   {
+    "word": "word.",
+    "start": 2.064,
+    "end": 2.405,
+    "score": 0.842
+   },
+   {
+    "word": "It",
+    "start": 2.745,
+    "end": 2.805,
+    "score": 0.994
+   },
+   {
+    "word": "searches",
+    "start": 2.865,
+    "end": 3.226,
+    "score": 0.806
+   },
+   {
+    "word": "every",
+    "start": 3.386,
+    "end": 3.607,
+    "score": 0.854
+   },
+   {
+    "word": "tab",
+    "start": 3.647,
+    "end": 3.968,
+    "score": 0.889
+   },
+   {
+    "word": "you've",
+    "start": 3.988,
+    "end": 4.188,
+    "score": 0.803
+   },
+   {
+    "word": "saved.",
+    "start": 4.228,
+    "end": 4.669,
+    "score": 0.893
+   }
+  ]
+ },
+ "t07": {
+  "duration": 5.3,
+  "heard": "Planning with a friend? Send the whole group as one link or a QR code.",
+  "words": [
+   {
+    "word": "Planning",
+    "start": 0.402,
+    "end": 0.743,
+    "score": 0.936
+   },
+   {
+    "word": "with",
+    "start": 0.763,
+    "end": 0.863,
+    "score": 0.914
+   },
+   {
+    "word": "a",
+    "start": 0.923,
+    "end": 0.944,
+    "score": 0.999
+   },
+   {
+    "word": "friend?",
+    "start": 1.004,
+    "end": 1.345,
+    "score": 0.743
+   },
+   {
+    "word": "Send",
+    "start": 1.887,
+    "end": 2.068,
+    "score": 0.986
+   },
+   {
+    "word": "the",
+    "start": 2.108,
+    "end": 2.188,
+    "score": 0.832
+   },
+   {
+    "word": "whole",
+    "start": 2.208,
+    "end": 2.409,
+    "score": 0.803
+   },
+   {
+    "word": "group",
+    "start": 2.469,
+    "end": 2.73,
+    "score": 0.893
+   },
+   {
+    "word": "as",
+    "start": 2.811,
+    "end": 2.891,
+    "score": 0.547
+   },
+   {
+    "word": "one",
+    "start": 3.052,
+    "end": 3.192,
+    "score": 0.525
+   },
+   {
+    "word": "link,",
+    "start": 3.232,
+    "end": 3.513,
+    "score": 0.914
+   },
+   {
+    "word": "or",
+    "start": 3.654,
+    "end": 3.734,
+    "score": 0.73
+   },
+   {
+    "word": "a",
+    "start": 3.774,
+    "end": 3.814,
+    "score": 0.657
+   },
+   {
+    "word": "QR",
+    "start": 3.875,
+    "end": 4.296,
+    "score": 0.733
+   },
+   {
+    "word": "code.",
+    "start": 4.356,
+    "end": 4.698,
+    "score": 0.899
+   }
+  ]
+ },
+ "t08": {
+  "duration": 5.325,
+  "heard": "Working on two things. Give each one its own space and switch in one click.",
+  "words": [
+   {
+    "word": "Working",
+    "start": 0.42,
+    "end": 0.701,
+    "score": 0.817
+   },
+   {
+    "word": "on",
+    "start": 0.761,
+    "end": 0.861,
+    "score": 0.618
+   },
+   {
+    "word": "two",
+    "start": 0.921,
+    "end": 1.101,
+    "score": 0.746
+   },
+   {
+    "word": "things?",
+    "start": 1.161,
+    "end": 1.521,
+    "score": 0.823
+   },
+   {
+    "word": "Give",
+    "start": 2.042,
+    "end": 2.202,
+    "score": 0.892
+   },
+   {
+    "word": "each",
+    "start": 2.242,
+    "end": 2.382,
+    "score": 0.855
+   },
+   {
+    "word": "one",
+    "start": 2.482,
+    "end": 2.562,
+    "score": 0.841
+   },
+   {
+    "word": "its",
+    "start": 2.582,
+    "end": 2.703,
+    "score": 0.704
+   },
+   {
+    "word": "own",
+    "start": 2.803,
+    "end": 2.943,
+    "score": 0.759
+   },
+   {
+    "word": "space,",
+    "start": 3.023,
+    "end": 3.423,
+    "score": 0.895
+   },
+   {
+    "word": "and",
+    "start": 3.483,
+    "end": 3.583,
+    "score": 0.781
+   },
+   {
+    "word": "switch",
+    "start": 3.663,
+    "end": 3.964,
+    "score": 0.912
+   },
+   {
+    "word": "in",
+    "start": 4.024,
+    "end": 4.104,
+    "score": 0.859
+   },
+   {
+    "word": "one",
+    "start": 4.224,
+    "end": 4.344,
+    "score": 0.642
+   },
+   {
+    "word": "click.",
+    "start": 4.424,
+    "end": 4.744,
+    "score": 0.941
+   }
+  ]
+ },
+ "t09": {
+  "duration": 7.475,
+  "heard": "Moving from one tab or session buddy, bring your lists. You see what it found before anything is added.",
+  "words": [
+   {
+    "word": "Moving",
+    "start": 0.461,
+    "end": 0.802,
+    "score": 0.849
+   },
+   {
+    "word": "from",
+    "start": 0.862,
+    "end": 1.022,
+    "score": 0.9
+   },
+   {
+    "word": "OneTab",
+    "start": 1.162,
+    "end": 1.764,
+    "score": 0.806
+   },
+   {
+    "word": "or",
+    "start": 1.844,
+    "end": 1.944,
+    "score": 0.652
+   },
+   {
+    "word": "Session",
+    "start": 2.024,
+    "end": 2.405,
+    "score": 0.958
+   },
+   {
+    "word": "Buddy?",
+    "start": 2.425,
+    "end": 2.705,
+    "score": 0.808
+   },
+   {
+    "word": "Bring",
+    "start": 3.206,
+    "end": 3.407,
+    "score": 0.743
+   },
+   {
+    "word": "your",
+    "start": 3.427,
+    "end": 3.587,
+    "score": 0.708
+   },
+   {
+    "word": "lists.",
+    "start": 3.667,
+    "end": 4.048,
+    "score": 0.891
+   },
+   {
+    "word": "You",
+    "start": 4.489,
+    "end": 4.629,
+    "score": 0.85
+   },
+   {
+    "word": "see",
+    "start": 4.649,
+    "end": 4.83,
+    "score": 0.684
+   },
+   {
+    "word": "what",
+    "start": 4.85,
+    "end": 4.97,
+    "score": 0.907
+   },
+   {
+    "word": "it",
+    "start": 5.01,
+    "end": 5.09,
+    "score": 0.845
+   },
+   {
+    "word": "found",
+    "start": 5.13,
+    "end": 5.431,
+    "score": 0.902
+   },
+   {
+    "word": "before",
+    "start": 5.471,
+    "end": 5.792,
+    "score": 0.716
+   },
+   {
+    "word": "anything",
+    "start": 5.932,
+    "end": 6.313,
+    "score": 0.796
+   },
+   {
+    "word": "is",
+    "start": 6.393,
+    "end": 6.473,
+    "score": 0.702
+   },
+   {
+    "word": "added.",
+    "start": 6.653,
+    "end": 6.874,
+    "score": 0.959
+   }
+  ]
+ },
+ "t10": {
+  "duration": 3.7,
+  "heard": "and one backup file holds everything you've saved.",
+  "words": [
+   {
+    "word": "And",
+    "start": 0.422,
+    "end": 0.523,
+    "score": 0.671
+   },
+   {
+    "word": "one",
+    "start": 0.643,
+    "end": 0.764,
+    "score": 0.711
+   },
+   {
+    "word": "backup",
+    "start": 0.824,
+    "end": 1.186,
+    "score": 0.94
+   },
+   {
+    "word": "file",
+    "start": 1.267,
+    "end": 1.568,
+    "score": 0.984
+   },
+   {
+    "word": "holds",
+    "start": 1.629,
+    "end": 1.87,
+    "score": 0.609
+   },
+   {
+    "word": "everything",
+    "start": 2.031,
+    "end": 2.413,
+    "score": 0.786
+   },
+   {
+    "word": "you've",
+    "start": 2.453,
+    "end": 2.654,
+    "score": 0.894
+   },
+   {
+    "word": "saved.",
+    "start": 2.695,
+    "end": 3.117,
+    "score": 0.889
+   }
+  ]
+ },
+ "t11": {
+  "duration": 4.375,
+  "heard": "There's no account to make, and your tabs stay on your computer.",
+  "words": [
+   {
+    "word": "There's",
+    "start": 0.381,
+    "end": 0.582,
+    "score": 0.866
+   },
+   {
+    "word": "no",
+    "start": 0.642,
+    "end": 0.783,
+    "score": 0.759
+   },
+   {
+    "word": "account",
+    "start": 0.863,
+    "end": 1.164,
+    "score": 0.825
+   },
+   {
+    "word": "to",
+    "start": 1.204,
+    "end": 1.284,
+    "score": 0.726
+   },
+   {
+    "word": "make,",
+    "start": 1.325,
+    "end": 1.565,
+    "score": 0.956
+   },
+   {
+    "word": "and",
+    "start": 1.947,
+    "end": 2.027,
+    "score": 0.958
+   },
+   {
+    "word": "your",
+    "start": 2.067,
+    "end": 2.228,
+    "score": 0.703
+   },
+   {
+    "word": "tabs",
+    "start": 2.268,
+    "end": 2.669,
+    "score": 0.859
+   },
+   {
+    "word": "stay",
+    "start": 2.709,
+    "end": 2.97,
+    "score": 0.905
+   },
+   {
+    "word": "on",
+    "start": 3.03,
+    "end": 3.091,
+    "score": 0.999
+   },
+   {
+    "word": "your",
+    "start": 3.111,
+    "end": 3.231,
+    "score": 0.756
+   },
+   {
+    "word": "computer.",
+    "start": 3.271,
+    "end": 3.753,
+    "score": 0.946
+   }
+  ]
+ },
+ "t12": {
+  "duration": 6.025,
+  "heard": "Here's how to start. Find Tab Lifeboat in the Chrome Web Store and press Add to Chrome.",
+  "words": [
+   {
+    "word": "Here's",
+    "start": 0.4,
+    "end": 0.6,
+    "score": 0.708
+   },
+   {
+    "word": "how",
+    "start": 0.641,
+    "end": 0.761,
+    "score": 0.897
+   },
+   {
+    "word": "to",
+    "start": 0.781,
+    "end": 0.841,
+    "score": 0.999
+   },
+   {
+    "word": "start.",
+    "start": 0.921,
+    "end": 1.241,
+    "score": 0.917
+   },
+   {
+    "word": "Find",
+    "start": 1.801,
+    "end": 2.042,
+    "score": 0.868
+   },
+   {
+    "word": "Tab",
+    "start": 2.102,
+    "end": 2.382,
+    "score": 0.958
+   },
+   {
+    "word": "Lifeboat",
+    "start": 2.442,
+    "end": 2.882,
+    "score": 0.933
+   },
+   {
+    "word": "in",
+    "start": 2.902,
+    "end": 2.982,
+    "score": 0.79
+   },
+   {
+    "word": "the",
+    "start": 3.002,
+    "end": 3.063,
+    "score": 0.998
+   },
+   {
+    "word": "Chrome",
+    "start": 3.103,
+    "end": 3.443,
+    "score": 0.768
+   },
+   {
+    "word": "Web",
+    "start": 3.503,
+    "end": 3.743,
+    "score": 0.909
+   },
+   {
+    "word": "Store,",
+    "start": 3.783,
+    "end": 4.083,
+    "score": 0.976
+   },
+   {
+    "word": "and",
+    "start": 4.103,
+    "end": 4.203,
+    "score": 0.794
+   },
+   {
+    "word": "press",
+    "start": 4.244,
+    "end": 4.504,
+    "score": 0.893
+   },
+   {
+    "word": "Add",
+    "start": 4.684,
+    "end": 4.844,
+    "score": 0.851
+   },
+   {
+    "word": "to",
+    "start": 4.884,
+    "end": 4.964,
+    "score": 0.786
+   },
+   {
+    "word": "Chrome.",
+    "start": 5.004,
+    "end": 5.384,
+    "score": 0.805
+   }
+  ]
+ },
+ "t13": {
+  "duration": 3.225,
+  "heard": "Click the puzzle piece and pin the lifeboat.",
+  "words": [
+   {
+    "word": "Click",
+    "start": 0.381,
+    "end": 0.601,
+    "score": 0.783
+   },
+   {
+    "word": "the",
+    "start": 0.641,
+    "end": 0.721,
+    "score": 0.838
+   },
+   {
+    "word": "puzzle",
+    "start": 0.761,
+    "end": 1.062,
+    "score": 0.915
+   },
+   {
+    "word": "piece,",
+    "start": 1.082,
+    "end": 1.402,
+    "score": 0.795
+   },
+   {
+    "word": "and",
+    "start": 1.623,
+    "end": 1.723,
+    "score": 0.75
+   },
+   {
+    "word": "pin",
+    "start": 1.783,
+    "end": 2.003,
+    "score": 0.798
+   },
+   {
+    "word": "the",
+    "start": 2.023,
+    "end": 2.103,
+    "score": 0.834
+   },
+   {
+    "word": "lifeboat.",
+    "start": 2.143,
+    "end": 2.644,
+    "score": 0.955
+   }
+  ]
+ },
+ "t14": {
+  "duration": 4.15,
+  "heard": "That's all. Your first copy is saved within five minutes.",
+  "words": [
+   {
+    "word": "That's",
+    "start": 0.421,
+    "end": 0.682,
+    "score": 0.842
+   },
+   {
+    "word": "all.",
+    "start": 0.802,
+    "end": 0.942,
+    "score": 0.957
+   },
+   {
+    "word": "Your",
+    "start": 1.163,
+    "end": 1.303,
+    "score": 0.959
+   },
+   {
+    "word": "first",
+    "start": 1.363,
+    "end": 1.584,
+    "score": 0.719
+   },
+   {
+    "word": "copy",
+    "start": 1.644,
+    "end": 1.965,
+    "score": 0.995
+   },
+   {
+    "word": "is",
+    "start": 2.045,
+    "end": 2.125,
+    "score": 0.832
+   },
+   {
+    "word": "saved",
+    "start": 2.165,
+    "end": 2.486,
+    "score": 0.834
+   },
+   {
+    "word": "within",
+    "start": 2.526,
+    "end": 2.767,
+    "score": 0.919
+   },
+   {
+    "word": "five",
+    "start": 2.867,
+    "end": 3.168,
+    "score": 0.804
+   },
+   {
+    "word": "minutes.",
+    "start": 3.228,
+    "end": 3.529,
+    "score": 0.941
+   }
+  ]
+ },
+ "t15": {
+  "duration": 3.55,
+  "heard": "Tab Lifeboat, free in the Chrome Web Store.",
+  "words": [
+   {
+    "word": "Tab",
+    "start": 0.401,
+    "end": 0.682,
+    "score": 0.982
+   },
+   {
+    "word": "Lifeboat.",
+    "start": 0.742,
+    "end": 1.223,
+    "score": 0.913
+   },
+   {
+    "word": "Free,",
+    "start": 1.544,
+    "end": 1.845,
+    "score": 0.864
+   },
+   {
+    "word": "in",
+    "start": 1.885,
+    "end": 1.945,
+    "score": 0.792
+   },
+   {
+    "word": "the",
+    "start": 1.966,
+    "end": 2.046,
+    "score": 0.834
+   },
+   {
+    "word": "Chrome",
+    "start": 2.086,
+    "end": 2.407,
+    "score": 0.63
+   },
+   {
+    "word": "Web",
+    "start": 2.427,
+    "end": 2.647,
+    "score": 0.968
+   },
+   {
+    "word": "Store.",
+    "start": 2.668,
+    "end": 2.968,
+    "score": 0.853
+   }
+  ]
+ }
+}

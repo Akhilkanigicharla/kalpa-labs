@@ -11,6 +11,15 @@
   "checked by: mkt-gate",
   "target: reach; product: Map Story; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "mkt-social-reddit",
+ "read": [
+  "00-hq/marketing/launch/places-to-post.md",
+  "00-hq/marketing/launch/map-story-facts.md"
+ ],
+ "proof": "every place carries its rule from the file",
+ "checker": "mkt-gate",
+ "rank": 7,
+ "product": "Map Story",
+ "at": "2026-12-25T12:34:07+00:00"
 }

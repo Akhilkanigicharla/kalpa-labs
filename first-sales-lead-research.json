@@ -11,6 +11,16 @@
   "checked by: sales-deal-desk",
   "target: money; product: Map Story; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "sales-lead-research",
+ "read": [
+  "08-microapps/map-story/SELLING-PLAN.md",
+  "00-hq/marketing/launch/map-story-facts.md",
+  "08-microapps/map-story/research/research-2026-12-19.md"
+ ],
+ "proof": "ten ranked rows, each reason from a file",
+ "checker": "sales-deal-desk",
+ "rank": 8,
+ "product": "Map Story",
+ "at": "2026-12-25T12:35:07+00:00"
 }

@@ -11,6 +11,15 @@
   "checked by: mkt-gate",
   "target: marketing; product: Map Story; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "mkt-social-youtube",
+ "read": [
+  "00-hq/site/map-story/index.html",
+  "00-hq/marketing/launch/map-story-facts.md"
+ ],
+ "proof": "three plans that use only existing demos",
+ "checker": "mkt-gate",
+ "rank": 5,
+ "product": "Map Story",
+ "at": "2026-12-25T12:33:07+00:00"
 }

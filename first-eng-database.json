@@ -11,6 +11,16 @@
   "checked by: eng-code-reviewer",
   "target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "eng-database",
+ "read": [
+  ".github/workflows/db-backup.yml",
+  ".github/workflows/qr-backup.yml",
+  "00-hq/backups/README.md"
+ ],
+ "proof": "one row per database",
+ "checker": "eng-code-reviewer",
+ "rank": 45,
+ "product": "Ledger Peaks and Kalpa QR",
+ "at": "2026-12-25T13:03:07+00:00"
 }

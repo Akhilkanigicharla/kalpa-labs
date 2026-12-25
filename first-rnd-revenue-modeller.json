@@ -11,6 +11,16 @@
   "checked by: rnd-gate",
   "target: money; product: All products; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "rnd-revenue-modeller",
+ "read": [
+  "00-hq/agents/company-facts.md",
+  "00-hq/worldwide-readiness.md",
+  "00-hq/status/money-loop.json"
+ ],
+ "proof": "every sum shown so it can be checked",
+ "checker": "rnd-gate",
+ "rank": 32,
+ "product": "All products",
+ "at": "2026-12-25T12:57:07+00:00"
 }

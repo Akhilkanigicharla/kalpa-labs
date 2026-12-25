@@ -11,6 +11,15 @@
   "checked by: sales-deal-desk",
   "target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "sales-renewals",
+ "read": [
+  "04-extensions/BUSINESS.md",
+  "00-hq/worldwide-readiness.md"
+ ],
+ "proof": "three texts that match the price list",
+ "checker": "sales-deal-desk",
+ "rank": 25,
+ "product": "Tab Lifeboat Pro",
+ "at": "2026-12-25T12:51:07+00:00"
 }

@@ -11,6 +11,16 @@
   "checked by: eng-code-reviewer",
   "target: tech; product: Map Story orders; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "eng-backend",
+ "read": [
+  "00-hq/site/netlify/functions/ms-claim.mjs",
+  "00-hq/site/netlify/functions/ms-status.mjs",
+  "08-microapps/map-story/service/worker.py"
+ ],
+ "proof": "every case names the function and line",
+ "checker": "eng-code-reviewer",
+ "rank": 19,
+ "product": "Map Story orders",
+ "at": "2026-12-25T12:47:07+00:00"
 }

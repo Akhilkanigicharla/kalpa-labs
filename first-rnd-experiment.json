@@ -11,6 +11,15 @@
   "checked by: rnd-gate",
   "target: money; product: Map Story; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "rnd-experiment",
+ "read": [
+  "00-hq/site/map-story/index.html",
+  "00-hq/status/scorecard.json"
+ ],
+ "proof": "a test card with the pass mark set first",
+ "checker": "rnd-gate",
+ "rank": 10,
+ "product": "Map Story",
+ "at": "2026-12-25T12:37:07+00:00"
 }

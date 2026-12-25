@@ -11,6 +11,15 @@
   "checked by: content-fact-checker",
   "target: quality; product: GATE CS 2027 kit; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "content-qbank",
+ "read": [
+  "03-kits/gate-2027/README.md",
+  "03-kits/ACCEPTANCE.md"
+ ],
+ "proof": "every answer worked out in steps",
+ "checker": "content-fact-checker",
+ "rank": 22,
+ "product": "GATE CS 2027 kit",
+ "at": "2026-12-25T12:49:07+00:00"
 }

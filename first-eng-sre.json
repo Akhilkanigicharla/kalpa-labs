@@ -11,6 +11,15 @@
   "checked by: eng-code-reviewer",
   "target: tech; product: Company; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "eng-sre",
+ "read": [
+  "00-hq/status/health-checks.json",
+  "00-hq/RUNS-WITHOUT-CLAUDE.md"
+ ],
+ "proof": "a list of unwatched jobs by name",
+ "checker": "eng-code-reviewer",
+ "rank": 54,
+ "product": "Company",
+ "at": "2026-12-25T13:10:07+00:00"
 }

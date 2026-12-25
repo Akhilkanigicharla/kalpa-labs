@@ -11,6 +11,15 @@
   "checked by: exec-gatekeeper",
   "target: quality; product: Company; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "product-gate",
+ "read": [
+  "03-kits/gate-2027/README.md",
+  "03-kits/ACCEPTANCE.md"
+ ],
+ "proof": "pass or send back, with the missing line named",
+ "checker": "exec-gatekeeper",
+ "rank": 49,
+ "product": "Company",
+ "at": "2026-12-25T13:06:07+00:00"
 }

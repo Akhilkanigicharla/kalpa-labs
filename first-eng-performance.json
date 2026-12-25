@@ -11,6 +11,15 @@
   "checked by: eng-code-reviewer",
   "target: quality; product: Map Story; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "eng-performance",
+ "read": [
+  "00-hq/site/map-story/index.html",
+  "00-hq/site/lighthouserc.json"
+ ],
+ "proof": "file sizes measured, not guessed",
+ "checker": "eng-code-reviewer",
+ "rank": 12,
+ "product": "Map Story",
+ "at": "2026-12-25T12:38:07+00:00"
 }

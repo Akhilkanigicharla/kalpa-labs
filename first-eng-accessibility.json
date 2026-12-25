@@ -11,6 +11,15 @@
   "checked by: eng-code-reviewer",
   "target: quality; product: Kalpa QR; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "eng-accessibility",
+ "read": [
+  "08-microapps/qr/index.html",
+  "00-hq/design/FORM-CHECKS.md"
+ ],
+ "proof": "each miss quotes the tag",
+ "checker": "eng-code-reviewer",
+ "rank": 43,
+ "product": "Kalpa QR",
+ "at": "2026-12-25T13:02:07+00:00"
 }

@@ -11,6 +11,17 @@
   "checked by: legal-compliance",
   "target: quality; product: Map Story and Chart Story; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "legal-ip",
+ "read": [
+  "08-microapps/map-story/skill/map-story/LICENSE.md",
+  "08-microapps/chart-story/skill/chart-story/LICENSE.md",
+  "00-hq/design/ASSET-LICENCES.md",
+  "08-microapps/map-story/research/legal-read-2026-12-19.md"
+ ],
+ "proof": "a table with a licence file for every asset",
+ "checker": "legal-compliance",
+ "rank": 16,
+ "product": "Map Story and Chart Story",
+ "at": "2026-12-25T12:46:07+00:00"
 }

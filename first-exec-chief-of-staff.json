@@ -11,6 +11,15 @@
   "checked by: exec-gatekeeper",
   "target: quality; product: Company; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "exec-chief-of-staff",
+ "read": [
+  "00-hq/HANDOVER-25DEC.md",
+  "00-hq/READINESS.md"
+ ],
+ "proof": "every line has an owner and a next step",
+ "checker": "exec-gatekeeper",
+ "rank": 47,
+ "product": "Company",
+ "at": "2026-12-25T13:04:07+00:00"
 }

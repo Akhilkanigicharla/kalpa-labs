@@ -11,6 +11,17 @@
   "checked by: eng-code-reviewer",
   "target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "eng-integration",
+ "read": [
+  "00-hq/site/netlify/functions/tlb-buy.mjs",
+  "00-hq/site/netlify/functions/tlb-key.mjs",
+  "00-hq/site/netlify/functions/tlb-webhook.mjs",
+  "04-extensions/BUSINESS.md"
+ ],
+ "proof": "a checklist with who and which file",
+ "checker": "eng-code-reviewer",
+ "rank": 24,
+ "product": "Tab Lifeboat Pro",
+ "at": "2026-12-25T12:50:07+00:00"
 }

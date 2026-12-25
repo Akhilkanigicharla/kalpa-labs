@@ -11,6 +11,16 @@
   "checked by: design-critic",
   "target: quality; product: Every product page; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "design-motion",
+ "read": [
+  "00-hq/design/tap.css",
+  "00-hq/design/MOTION-20.md",
+  "08-microapps/qr/styles.css"
+ ],
+ "proof": "a list of controls by page",
+ "checker": "design-critic",
+ "rank": 41,
+ "product": "Every product page",
+ "at": "2026-12-25T13:01:07+00:00"
 }

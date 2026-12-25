@@ -11,6 +11,15 @@
   "checked by: qa-regression-gate",
   "target: quality; product: Map Story; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "qa-usability",
+ "read": [
+  "00-hq/site/map-story/download/index.html",
+  "08-microapps/map-story/README.md"
+ ],
+ "proof": "old line and new line side by side",
+ "checker": "qa-regression-gate",
+ "rank": 2,
+ "product": "Map Story",
+ "at": "2026-12-25T12:30:07+00:00"
 }

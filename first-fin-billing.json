@@ -11,6 +11,16 @@
   "checked by: fin-auditor",
   "target: money; product: Map Story; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "fin-billing",
+ "read": [
+  "00-hq/tools/sales_ledger.mjs",
+  "00-hq/revenue/README.md",
+  "00-hq/status/money.json"
+ ],
+ "proof": "five rows, each naming its file",
+ "checker": "fin-auditor",
+ "rank": 14,
+ "product": "Map Story",
+ "at": "2026-12-25T12:40:07+00:00"
 }

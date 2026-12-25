@@ -11,6 +11,15 @@
   "checked by: mkt-gate",
   "target: marketing; product: All open products; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "mkt-ads",
+ "read": [
+  "00-hq/status/money-loop.json",
+  "00-hq/marketing/REACH-PLAN-2026-12-17.md"
+ ],
+ "proof": "one plan, one stop rule, cost shown as a choice",
+ "checker": "mkt-gate",
+ "rank": 30,
+ "product": "All open products",
+ "at": "2026-12-25T12:55:07+00:00"
 }

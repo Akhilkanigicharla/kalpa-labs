@@ -11,6 +11,15 @@
   "checked by: cs-gate",
   "target: quality; product: All products; first job from the company room, 25 Dec"
  ],
- "touched": "2026-12-25T13:09:29+00:00",
- "at": "2026-12-25T13:09:29+00:00"
+ "touched": "2026-12-25T13:11:07+00:00",
+ "role": "cs-incident-comms",
+ "read": [
+  "00-hq/launch/ROLLBACK.md",
+  "00-hq/agents/company-facts.md"
+ ],
+ "proof": "three messages under 60 words each",
+ "checker": "cs-gate",
+ "rank": 51,
+ "product": "All products",
+ "at": "2026-12-25T13:08:07+00:00"
 }

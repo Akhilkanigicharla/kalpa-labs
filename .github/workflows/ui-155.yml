@@ -50,6 +50,7 @@ jobs:
         run: cat /tmp/ui155/result.txt /tmp/ui155/after/score.md >> "$GITHUB_STEP_SUMMARY" || true
       - name: Two free vision models judge what a test can't
         if: always() && steps.pick.outputs.ids != '' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+        timeout-minutes: 15      # busy free models once ate the whole job (25 Dec 2026); what nobody judged stays open for a person
         continue-on-error: true  # a free limit that is used up must not hold a change; the summary then says nobody judged it
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}

@@ -12,17 +12,22 @@
     "telegram"
    ],
    "due": "2026-12-27T03:00:00+00:00",
-   "text": "పరీక్షల కోసం చదువు షెడ్యూల్ చేయడంలో ఇబ్బంది పడుతున్నారు.  \nమీరు చదవాల్సిన విషయాలను ఒకే చోట నమోదు చేయండి.  \nరోజువారీ లక్ష్యాలను సెట్ చేసి, పురోగతిని ట్రాక్ చేయండి.  \nపూర్తి చేసిన విషయాలను గుర్తించి, తదుపరి దశలను ప్లాన్ చేయండి.  \nఇది తెలుగు, ఇంగ్లీష్, హిందీ భాషల్లో అందుబాటులో ఉంది.  \nKalpa Kits మీకు ఈ ట్రాకర్‌ను అందిస్తోంది.  \n\nStruggling to schedule study time for exams?  \nEnter the subjects you need to study in one place.  \nSet daily goals and track your progress.  \nMark completed topics and plan the next steps.  \nIt is available in Telugu, English, and Hindi.  \nKalpa Kits offers you this tracker.  \n\n#Hyderabad #ExamPrep #StudyTracker  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "text": "మీ పరీక్షల కోసం సులభమైన ట్రాకర్ కావాలా?  \n1. యాప్‌ను డౌన్‌లోడ్ చేయండి.  \n2. మీ రోజువారీ చదవడాన్ని నమోదు చేయండి.  \n3. యాప్‌లో మీ పురోగతిని చూడండి.  \nKalpa Kits ఉచితంగా, తెలుగు, ఇంగ్లీష్, హిందీలో అందిస్తుంది.  \n\nNeed a simple tracker for your exams?  \n1. Download the app.  \n2. Log your daily study time.  \n3. View your progress in the app.  \nKalpa Kits offers this free tracker in Telugu, English, and Hindi.  \n\n#Hyderabad #StudyTracker #Free  \nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
-   "problems": [
-    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
-    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
-   ],
-   "status": "rejected_by_lint",
-   "tries": 2,
+   "problems": [],
+   "status": "waiting",
+   "tries": 3,
    "results": {},
-   "card": null,
-   "made_at": "2026-12-25T12:31:14.987065+00:00"
+   "card": 416,
+   "made_at": "2026-12-25T23:22:28.743415+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "gemini-3.8-flash",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2026-12-25T23:24:01.143306+00:00"
   },
   {
    "id": "20261227-tg-evening",
@@ -36,17 +41,17 @@
     "telegram"
    ],
    "due": "2026-12-27T14:00:00+00:00",
-   "text": "మీ పరీక్షల పాఠాలు ఎంతవరకూ పూర్తయ్యాయో తెలుసుకోవడం కష్టంగా ఉందా?  \nకల్పా ల్యాబ్స్ నుండి ఉచిత పరీక్ష అధ్యయన ట్రాకర్ ఉపయోగించండి.  \nఇది తెలుగు, ఇంగ్లీష్ మరియు హిందీ భాషల్లో లభిస్తుంది.  \n\nమీరు మీ సిలబస్ టాపిక్స్‌ను నమోదు చేసుకుని, రోజూ పూర్తి చేసిన అంశాలను మార్క్ చేయవచ్చు.  \n\nStruggling to track your exam syllabus and daily revision progress?  \nUse the free exam study tracker from Kalpa Labs.  \nIt works in Telugu, English, and Hindi for state and central exams.  \n\nAdd your syllabus topics and mark what you finish each day.  \n\nhttps://kalpalabs.dpdns.org/kits/app/  \n\n#Hyderabad #StudyTracker #Telugu",
+   "text": "హైదరాబాద్‌లో పరీక్షా సిద్ధతను ట్రాక్ చేయడంలో ఇబ్బంది ఉందా?  \nమా ఉచిత స్టడీ ట్రాకర్‌ను డౌన్‌లోడ్ చేయండి.  \nఅవసరమైన అంశాలను జోడించండి.  \nరోజుకు లక్ష్యాన్ని సెట్ చేసి, పురోగతిని చూడండి.  \n\nStruggling to track exam prep in Hyderabad?  \nDownload our free study tracker app.  \nAdd the subjects you need to study.  \nSet a daily goal and watch your progress.  \n\n#Hyderabad #StudyTracker #KalpaKits  \nhttps://kalpalabs.dpdns.org/kits/app/",
    "image": null,
    "problems": [
     "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
     "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
    ],
    "status": "rejected_by_lint",
-   "tries": 2,
+   "tries": 3,
    "results": {},
    "card": null,
-   "made_at": "2026-12-25T12:33:41.948710+00:00"
+   "made_at": "2026-12-25T23:23:26.332182+00:00"
   }
  ]
 }

@@ -1,0 +1,62 @@
+{
+ "items": [
+  {
+   "id": "20261228-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "Environment and sustainable development",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-28T03:00:00+00:00",
+   "text": "TGPSC Group 2 · Environment and sustainable development: 3 memory tricks from the syllabus\n\n1. Environment and sustainable development\n   సుస్థిర అభివృద్ధి: రేపటి అవసరాలకు హాని చేయకుండా నేటి అవసరాలు తీర్చుకోవడం (బ్రంట్‌లాండ్ నివేదిక, 1987). 17 సుస్థిర అభివృద్ధి లక్ష్యాలు, గడువు 2030. భారత చట్టాలు వరుసగా: వన్యప్రాణి 1972, జల 1974, వాయు 1981, పర్యావరణ పరిరక్షణ 1986, 1984 భోపాల్ తర్వాత.\n   Sustainable development: meet today's needs without harming tomorrow's (Brundtland Report, 1987). There are 17 SDGs, with 2030 as the target year. Indian laws in order: Wildlife 1972, Water 1974, Air 1981, Environment Protection 1986, after Bhopal 1984.\n\n2. Telangana as a distinct cultural unit\n   హైదరాబాద్ రాజ్యంలో మూడు భాషా ప్రాంతాల్లో 16 జిల్లాలు ఉండేవి: 8 తెలుగు జిల్లాలు (తెలంగాణ), 5 మరాఠీ (మరాఠ్వాడా), 3 కన్నడ. 8 + 5 + 3 అని గుర్తుంచుకోండి. తర్వాత తెలంగాణను ప్రత్యేకం చేసినవి రాయండి: మాండలికం, పండుగలు, జాతరలు, ఆహారం.\n   Hyderabad State had 16 districts in three language regions: 8 Telugu districts (Telangana), 5 Marathi (Marathwada), 3 Kannada. Remember 8 + 5 + 3. Then list what made Telangana its own unit: dialect, festivals, jataras, food.\n\n3. Salar Jung reforms and the Mulki issue\n   ముల్కీ అంటే స్థానికుడు. 1919 ఫర్మానా: రాజ్యంలో పుట్టినవాడు లేదా 15 ఏళ్లు నివసించినవాడు ముల్కీ అని నిజాం ప్రకటించి, ప్రభుత్వ ఉద్యోగాలు ముల్కీలకే అన్నాడు. ముల్కీ లీగ్: 1935. ఈ రెండు సంవత్సరాలనూ అధికారిక సిలబస్సే పేర్కొంటుంది.\n   Mulki means a local. Farman of 1919: the Nizam said a mulki is one born in the state or living there for 15 years, and kept government jobs for mulkis. Mulki League: 1935. The official syllabus itself names these two years.\n\nSave this post for revision. #TGPSC #Group2",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 417,
+   "made_at": "2026-12-25T23:23:26.335877+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "openai/gpt-oss-120b",
+    "state": "clear",
+    "notes": ""
+   },
+   "variants": {},
+   "asked_at": "2026-12-25T23:24:01.727286+00:00"
+  },
+  {
+   "id": "20261228-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "audience",
+   "product": null,
+   "gate": "passed",
+   "topic": "Classification",
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-28T14:00:00+00:00",
+   "text": "SSC CGL · Classification: 3 memory tricks from the syllabus\n\n1. Classification\n   భిన్నమైనది కనుక్కోవడానికి: ఆప్షన్లు మళ్లీ చూసే ముందు ఆ గుంపు పేరు పైకి చెప్పండి. సంఖ్యలకు ప్రధాన, వర్గ, ఘన సంఖ్యలు, అంకెల మొత్తం చూడండి. అక్షరాలకు వాటి స్థానాలు రాయండి (A = 1 నుంచి Z = 26).\n   Odd one out: name the group aloud before you look at the options again. For numbers check prime, square, cube and digit sum. For letters write their positions (A = 1 to Z = 26).\n\n2. Series\n   పక్కపక్క సంఖ్యల తేడాలను రెండో వరుసలో రాయండి. అవి స్థిరంగా లేకపోతే తేడాల తేడాలు తీయండి; తర్వాత ×, వర్గాలు, ఘనాలు, ఒకటి విడిచి ఒకటి పదాలు చూడండి. అక్షర శ్రేణుల్లో ముందు అక్షరాలను సంఖ్యలుగా మార్చండి.\n   Write the differences between neighbours on a second line. If they are not steady, take the differences of the differences, then try ×, squares, cubes and alternate terms. For letter series, change the letters to numbers first.\n\n3. Problem solving, analysis, judgment\n   ముందు ప్రశ్న వాక్యం చదవండి, తర్వాత సమాచారం. ఇచ్చినది, అడిగినది, చెప్పనిది గుర్తించండి. ప్యాసేజీలో లేని విషయాన్ని బయటి నుంచి తేవద్దు.\n   Read the question line first, then the data. Mark what is given, what is asked and what is not said. Never bring in a fact from outside the passage.\n\nSave this post for revision. #SSCCGL",
+   "image": null,
+   "problems": [],
+   "status": "waiting",
+   "tries": 1,
+   "results": {},
+   "card": 418,
+   "made_at": "2026-12-25T23:23:27.571403+00:00",
+   "legal": {
+    "by": "Vidhi",
+    "model": "openai/gpt-oss-120b",
+    "state": "clear",
+    "notes": "Lawyer read: NEEDS LAWYER - none needed for these findings"
+   },
+   "variants": {},
+   "asked_at": "2026-12-25T23:24:02.265839+00:00"
+  }
+ ]
+}

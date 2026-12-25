@@ -55,6 +55,25 @@ def _recent_event(ev: pd.DataFrame, t_in: np.ndarray, side: np.ndarray, hours: f
     return out
 
 
+def _ob_zones(b: pd.DataFrame, alive: int = 48) -> pd.DataFrame:
+    """research/reel_patterns_ob.ob_zones with two look-ahead fixes (A586, found by final_brain's check): a zone dies at
+    the CLOSE of the H1 bar that closes beyond it (not at that bar's start), and a zone killed by its first live bar is
+    still live until that bar closes (it was dropped, which used the close of the bar holding the entry)."""
+    from ob_strength import grade
+    o, h, l, c, atr = (b[x].values for x in ("open", "high", "low", "close", "atr")); idx = b.index.values; rows = []
+    hour = np.timedelta64(1, "h")
+    for k in range(14, len(b) - 4):
+        for s in (1, -1):
+            g = grade(o, h, l, c, atr, k, s)
+            if g is None:
+                continue
+            a, z = k + 4, min(k + 4 + alive, len(b))
+            dead = np.flatnonzero(c[a:z] < l[k]) if s == 1 else np.flatnonzero(c[a:z] > h[k])
+            t1 = idx[a + int(dead[0])] + hour if len(dead) else idx[z - 1] + hour
+            rows.append((idx[a], t1, l[k], h[k], s, g))
+    return pd.DataFrame(rows, columns=["t0", "t1", "lo", "hi", "s", "tier"]).sort_values("t0").reset_index(drop=True)
+
+
 def build(m: pd.DataFrame, vol: pd.Series | None, t: pd.DataFrame, side: np.ndarray, closed_at: np.ndarray, r_ref: np.ndarray,
           news: pd.DataFrame | None, cot: pd.DataFrame | None) -> pd.DataFrame:
     import reel_patterns_ob as RP
@@ -67,7 +86,7 @@ def build(m: pd.DataFrame, vol: pd.Series | None, t: pd.DataFrame, side: np.ndar
     f["c_engulf"] = _recent_event(ev["engulfing"], t_in, side, 4)
     f["c_star"] = _recent_event(ev["morning / evening star"], t_in, side, 4)
     # G2
-    z = RP.ob_zones(h1); tier = {"weak": 1, "normal": 2, "strong": 3}
+    z = _ob_zones(h1); tier = {"weak": 1, "normal": 2, "strong": 3}
     same = np.zeros(len(t)); opp = np.zeros(len(t))
     if len(z):
         t0 = z.t0.values.astype("datetime64[ns]"); t1 = z.t1.values.astype("datetime64[ns]"); life = np.timedelta64(60, "h")

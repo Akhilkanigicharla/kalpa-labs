@@ -489,7 +489,7 @@ public:
       double eq_raw = eq;                                          // the profit cap below banks on equity
       if(bal > 0.0) eq = MathMin(eq, bal);
       bool terminal = StateManager.IsTerminal();
-      if(eq <= FloorNow())
+      if(!inp_FloorOff && eq <= FloorNow())                              // A588
       {
          if(!terminal)
          {
@@ -755,7 +755,7 @@ public:
       double current_equity = AccountInfoDouble(ACCOUNT_EQUITY);
       // audit 27 Nov: equity 0 = account not loaded (reconnect/re-login); same rule as FastSafetyCheck,
       // else a transient 0 latches FATAL for good
-      if(current_equity > 0.0 && current_equity <= FloorNow())
+      if(!inp_FloorOff && current_equity > 0.0 && current_equity <= FloorNow())
       {
          // Don't even wait for throttle — this is CRITICAL
          GuardEvalResult fatal = GuardFatal(GPRIO_PROP_FIRM, "EQUITY_FAST_CHECK", 0,

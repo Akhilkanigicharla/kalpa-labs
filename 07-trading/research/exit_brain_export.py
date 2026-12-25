@@ -1,6 +1,6 @@
 """A573 (24 Dec 2026): the exit brain the EA can run live. Akhil (24 Dec): the pick between his rule and v2.2 "depends
 on the ML brain". Same data and method as research/exit_brain.py, but only features the EA can work out by itself when it
-first sees a position: setup, side, UTC hour and weekday, ATR(14, M15, last closed bar)/entry, stop width in ATRs,
+first sees a position: setup, side, server-clock hour and weekday (A590; the EA fed UTC before 25 Dec), ATR(14, M15, last closed bar)/entry, stop width in ATRs,
 momentum over 60/240/1440 one-minute bars before entry, and place in the previous 1440 bars' range. The per-setup track
 record features of exit_brain.py are left out because the live EA only sees the rule it picked, not both.
 Prints: walk-forward rows (2018-2026, models trained only on trades closed before each test year), the final model's

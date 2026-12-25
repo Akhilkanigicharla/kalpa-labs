@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [gold-v21-guards]
-    paths: ["07-trading/research/final_brain.py", "07-trading/research/final_features.py", "07-trading/research/no_loss_close.py", ".github/workflows/gold-final-brain.yml"]
+    paths: ["07-trading/research/no_loss_close.py", "07-trading/research/final_checks.py", ".github/workflows/gold-final-brain.yml"]
 permissions:
   contents: read
 jobs:
@@ -23,9 +23,9 @@ jobs:
       - run: python3 research/oanda_download.py
       - name: No bot close of a trade in loss (A583, Akhil)
         run: python3 research/no_loss_close.py /tmp/oanda_m1.parquet
-  final_brain:
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 120
     defaults:
       run:
         working-directory: 07-trading
@@ -35,5 +35,5 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -r requirements.txt
       - run: python3 research/oanda_download.py
-      - name: Final brain from every idea (A582, walk-forward, untouched 2025-2026)
-        run: python3 research/final_brain.py /tmp/oanda_m1.parquet /tmp/oanda_m1_vol.parquet
+      - name: One table on the EA's real costs, leftover loss closes, gaps, floor (A586/A588)
+        run: python3 research/final_checks.py /tmp/oanda_m1.parquet

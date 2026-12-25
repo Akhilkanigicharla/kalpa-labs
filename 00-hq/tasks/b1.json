@@ -2383,7 +2383,7 @@
   "owner": "Kavi",
   "title": "Product manager, BotBhai chatbots (Product): The smallest BotBhai a salon would keep after 14 days",
   "details": "Which five features matter in the pilot, which can wait, and the one number that says the salon should pay. read: 01-botbhai/docs/OFFER.md, 01-botbhai/README.md proof: five features, each one already built checked by: product-gate target: money; product: BotBhai; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "done",
   "read": [
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/README.md"
@@ -2403,6 +2403,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-product-pm-botbhai.md"
+  "output": "00-hq/knowledge/W-first-product-pm-botbhai.md",
+  "reviewed": "2026-12-25T17:31:10Z",
+  "review_note": "free editor accepted (gemma-4-26b-a4b-it): The draft follows all constraints, uses the correct number of features, and appropriately marks unverified metrics.",
+  "closed_by": "closer (free models)"
  }
 ]

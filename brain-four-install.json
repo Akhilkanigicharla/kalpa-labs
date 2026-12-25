@@ -1,14 +1,15 @@
 {
  "id": "brain-four-install",
- "title": "Brain: four changes merged and installed 25 Dec; record and resource sharing next",
+ "title": "Brain: four changes installed 25 Dec; record (PR 356) and timer moves plus resources line (PR 357) in review",
  "next": [
-  "PR 356 (draft): record knows installs, deploys, tests marked simulated or real, decisions waiting on Akhil, each step; nothing private on the public list. Waits for the coordinator's read, then Akhil's yes for merge and install",
-  "next PR: one job list across machines, one count of free limits for all workflows that use the AI keys, memory ceiling on the brain's server before adding jobs, quality check, daily line in the 8:15 AM report",
-  "then: money scoreboard and the brain's daily test loop (share parts with the gold brain's learning loop)",
+  "PR 356 and PR 357 are drafts; the reviewer thread reads them, then Akhil's yes for merge and install",
+  "after 357 merges: n8n-oracle-deploy with the host, then brain.yml install",
+  "next PR: one job list across machines that also takes the game's quests with a proof field, one count of free limits for all workflows using the AI keys, quality check before done",
+  "then: money scoreboard and the brain's daily test loop",
   "time real answers after the 5:30 AM IST reset (before 68 s)"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T12:49:10+00:00",
+ "touched": "2026-12-25T12:52:58+00:00",
  "at": "2026-12-25T08:13:43+00:00"
 }

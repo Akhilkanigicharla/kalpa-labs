@@ -12,6 +12,22 @@ import sync  # noqa: E402  the same key list as the Render copy
 
 SKIP = {"Kalpa Keep Awake"}  # only Render falls asleep
 
+# 25 Dec 2026: one of the four addresses behind raw.githubusercontent.com (185.199.109.133) never answers this Oracle server
+# (6 of 6 connections hung, the other three took 3 ms), so a job hung whenever it drew that one. api.github.com always answered,
+# and gives the same file. Without a key it allows 60 reads an hour; both daily jobs together make about 24 a day.
+RAW = "https://raw.githubusercontent.com/Akhilkanigicharla/kalpa-labs/main/"
+API = "https://api.github.com/repos/Akhilkanigicharla/kalpa-labs/contents/"
+
+
+def steady_route(wf):
+    if RAW not in json.dumps(wf):
+        return wf
+    wf = json.loads(json.dumps(wf).replace(RAW, API))
+    for n in wf["nodes"]:
+        if n["type"] == "n8n-nodes-base.httpRequest" and n["parameters"].get("url") == "={{ $json.url }}":
+            n["parameters"].update(sendHeaders=True, headerParameters={"parameters": [{"name": "Accept", "value": "application/vnd.github.raw+json"}]})
+    return wf
+
 
 def fixed_id(name):
     return "k" + hashlib.sha256(name.encode()).hexdigest()[:15]
@@ -22,7 +38,7 @@ def build(env):
     have = {c["name"]: c["id"] for c in creds}
     jobs, waiting = [], []
     for path in sorted(glob.glob(os.path.join(SELF, "workflows", "*.json"))):
-        wf = json.load(open(path, encoding="utf-8"))
+        wf = steady_route(json.load(open(path, encoding="utf-8")))
         if wf["name"] in SKIP or not wf.get("active", True):
             continue
         refs = [r for n in wf["nodes"] for r in (n.get("credentials") or {}).values()]

@@ -32,6 +32,13 @@ class Load(unittest.TestCase):
         self.assertEqual([j["name"] for j in jobs], ["Kalpa CEO Daily Update (Telegram)"])
         self.assertIn("Kalpa Gemini header", waiting[0])
 
+    def test_task_lists_come_by_the_address_that_always_answers_this_server(self):
+        for j in L.build(ENV)[0]:
+            self.assertNotIn("raw.githubusercontent.com", json.dumps(j))
+            read = [n for n in j["nodes"] if n["parameters"].get("url") == "={{ $json.url }}"]
+            self.assertEqual(len(read), 1)
+            self.assertIn({"name": "Accept", "value": "application/vnd.github.raw+json"}, read[0]["parameters"]["headerParameters"]["parameters"])
+        self.assertIn("raw.githubusercontent.com", json.dumps(job("morning-councils.json")))  # Render's copy keeps its own route
 
     def test_by_hand_copy_has_a_button_and_every_step(self):
         src = L.build(ENV)[0][1]; j = L.by_hand(src)

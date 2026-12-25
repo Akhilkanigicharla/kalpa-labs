@@ -1,0 +1,12 @@
+{
+ "id": "MKT-RENEW",
+ "title": "Renew a post card before it expires",
+ "next": [
+  "in autopilot plan: a waiting post whose card is older than 24 h and due in more than 2 h gets status draft again, so ask_cards sends a fresh card; only a tap on the new card counts (digest.fingerprint already stops old taps when words or time change); test in test_cards.py"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:32:02+00:00",
+ "pr": 347,
+ "at": "2026-12-25T13:32:02+00:00"
+}

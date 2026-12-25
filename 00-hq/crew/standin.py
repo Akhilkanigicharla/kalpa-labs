@@ -50,7 +50,7 @@ def call(entry, messages, env, ask_once=send, wait=time.sleep):
     if not env.get(entry[0]):
         return None
     failed = 0
-    for _ in range(5):
+    for n in range(5):
         try:
             return ask_once(entry, messages, env)
         except urllib.error.HTTPError as e:
@@ -59,7 +59,7 @@ def call(entry, messages, env, ask_once=send, wait=time.sleep):
             print(f"  {entry[2]}: HTTP {e.code}{', used up for today' if spent else ', busy'}", file=sys.stderr)
             if spent:
                 return None
-            wait(min(120, float((e.headers or {}).get("retry-after") or 45)))
+            wait(max(30 * 2 ** n, min(120, float((e.headers or {}).get("retry-after") or 45))))  # 25 Dec: five tries in 25 seconds met the same crowd
         except (OSError, ValueError) as e:  # a timeout already cost 7 minutes: one more try, then the next model
             print(f"  {entry[2]}: {'ran out of room' if 'out of room' in str(e) else type(e).__name__}", file=sys.stderr)
             failed += 1

@@ -1,0 +1,12 @@
+{
+ "id": "PS-316-NEXT",
+ "title": "Photo Studio: browser test for the example that follows the document",
+ "next": [
+  "Add a Playwright check (like test/live_guide.py) that picking India Passport shows examples/plain.svg and a 35:45 after picture, and India e-Visa shows examples/before.svg and a square one, with the matching caption"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:17:32+00:00",
+ "pr": 316,
+ "at": "2026-12-25T07:17:32+00:00"
+}

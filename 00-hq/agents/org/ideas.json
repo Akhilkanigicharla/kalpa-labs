@@ -3155,6 +3155,22 @@
    "rice": 0.0,
    "id": "IDEA0197",
    "at": "2026-12-25T20:59:06Z"
+  },
+  {
+   "title": "Launch Trend Scout API",
+   "kind": "api",
+   "why": "The Trend Scout agent has the highest success rate (32/56 = 57%) and high volume. Packaging this reliable data pipeline as a sellable API leverages existing successful infrastructure to generate direct revenue without building new core logic.",
+   "by": "rnd-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0198",
+   "at": "2026-12-25T21:30:35Z"
   }
  ]
 }

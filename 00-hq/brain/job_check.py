@@ -113,7 +113,7 @@ def planned(start, end, crons, timer=due):
                 row["slots"].append(t)
                 row["clocks"].add("github-cron")
         if t.minute % 5 == 0:
-            for wf in (j.partition("?")[0] for j in timer(t)):  # "file.yml?action=x" starts file.yml
+            for wf in (j.partition("?")[0] for j in timer(t) if "@" not in j.partition("?")[0]):  # "file.yml?action=x" starts file.yml; "@branch" jobs run once off main
                 row = out.setdefault(wf, {"slots": [], "clocks": set()})
                 if not row["slots"] or row["slots"][-1] != t:
                     row["slots"].append(t)

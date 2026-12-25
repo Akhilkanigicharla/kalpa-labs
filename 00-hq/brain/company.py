@@ -14,6 +14,7 @@ Akhil adds a job in plain words with /task <words>; the brain says who has it. /
 import base64, json, re, urllib.request
 from datetime import datetime, timedelta
 
+import resources
 from money_note import ceo_note
 from util import IST, now_utc, parse_ts
 
@@ -259,6 +260,7 @@ class Company:
             n = sc["nums"]
             lines.append(f"Visitors ({sc['date']} scorecard): site {n.get('Site visits', 'not read')}, Tab Lifeboat page "
                          f"{n.get('Tab Lifeboat page visits', 'not read')}; Tab Lifeboat users {n.get('Tab Lifeboat users', 'not read')}.")
+        lines.append(resources.line(self))
         lines.append("Send /more for the full list.")
         done = [f"- {x}" for x in fin + [re.sub(r"^PR \d+: ", "", x) for x in (merged or [])]]
         more = ["Finished overnight:"] + (done or ["- nothing"])
@@ -269,7 +271,7 @@ class Company:
         more += ["Expired since yesterday: " + "; ".join(mk["expired"][:4])] if mk["expired"] else []
         more += ceo_note(self.gh.file) + ([f"Waiting for Claude ({len(claude)}):"] + [f"- {x}" for x in claude[:4]] if claude else [])
         self.st.d.setdefault("company", {})["more"] = "\n".join(more)[:3900]
-        self.say("\n".join(lines)[:1500])
+        self.say("\n".join(lines)[:1800])
         self.log_line(f"morning message sent: {len(fin)} done, {len(stuck)} stuck, {len(need)} for Akhil")
         return {"finished": len(fin), "stuck": len(stuck), "needs_akhil": len(need)}
 

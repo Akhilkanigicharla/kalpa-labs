@@ -488,7 +488,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T13:09:26Z",
+  "updated": "2026-12-25T13:56:30Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
   "vmodel": "qwen/qwen3.8-27b",
@@ -505,5 +505,374 @@
   "draft_prev": "### 1. Which code to choose\nChoose a static code for details that never change, such as UPI payments, Wi-Fi, or phone numbers (`08-microapps/qr/README.md`). Choose a dynamic code if you want to change the web link later without printing a new poster (`08-microapps/qr/README.md`).\n\n### 2. How big to print it\nExact print size guidelines are UNVERIFIED in the repo files. Generally, print the code large enough for a phone camera to see clearly from a standing distance. Leave blank space around the edges to help the scanner read the code.\n\n### 3. Why a code does not scan\nPhysical issues like smudges, wrinkles, or glare are UNVERIFIED in the repo files. For dynamic codes, a scan may fail if the destination link is invalid or flagged by safety checks (`08-microapps/qr/README.md`).\n\n### 4. How to change where a printed code goes\nOnly dynamic codes can be changed.\n1. Sign into the owner dashboard using your account key (`08-microapps/qr/README.md`).\n2. Locate the specific code in your list (`08-microapps/qr/README.md`).\n3. Edit the target address (`08-microapps/qr/README.md`).\nVisitors will see a safety page for 7 days after you change the link (`08-microapps/qr/README.md`).\n\n### 5. What is counted when someone scans\nDynamic codes track scan numbers by day, country, and device type (`08-microapps/qr/README.md`). The system does not store IP addresses or user agents (`08-microapps/qr/README.md`). Static codes carry data directly and cannot track or count scans (`08-microapps/qr/README.md`).",
   "best_rank": 17,
   "last_error": "no model answered"
+ },
+ {
+  "id": "W-first-qa-exploratory",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Phone tester (Quality assurance): Walk the Map Story buy path as a first-time phone buyer",
+  "details": "From the page, order page and download page source: list each step from landing to first video, in order, and the first five places a non-technical buyer would stop. Quote the line of page text for each. read: 00-hq/site/map-story/index.html, 00-hq/site/map-story/order/index.html, 00-hq/site/map-story/download/index.html proof: a numbered list where every stop quotes the page checked by: qa-regression-gate target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/site/map-story/order/index.html",
+   "00-hq/site/map-story/download/index.html"
+  ],
+  "created": "2026-12-25T12:29:28+00:00",
+  "role": "qa-exploratory",
+  "checker": "qa-regression-gate",
+  "proof": "a numbered list where every stop quotes the page"
+ },
+ {
+  "id": "W-first-qa-usability",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
+  "details": "Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each. read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md proof: old line and new line side by side checked by: qa-regression-gate target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/map-story/download/index.html",
+   "08-microapps/map-story/README.md"
+  ],
+  "created": "2026-12-25T12:30:28+00:00",
+  "role": "qa-usability",
+  "checker": "qa-regression-gate",
+  "proof": "old line and new line side by side"
+ },
+ {
+  "id": "W-first-design-ux-research",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "UX researcher (Design): What a buyer still doubts before paying ₹299",
+  "details": "From our page and research note: the eight questions a buyer has, which the page answers today (quote it), and which it does not. read: 00-hq/site/map-story/index.html, 08-microapps/map-story/research/research-2026-12-19.md, 00-hq/agents/company-facts.md proof: eight rows, each answered with a quote or marked missing checked by: design-critic target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "08-microapps/map-story/research/research-2026-12-19.md",
+   "00-hq/agents/company-facts.md"
+  ],
+  "created": "2026-12-25T12:31:28+00:00",
+  "role": "design-ux-research",
+  "checker": "design-critic",
+  "proof": "eight rows, each answered with a quote or marked missing"
+ },
+ {
+  "id": "W-first-sales-closer",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Account executive (Sales): Honest answers to the six reasons someone would not buy",
+  "details": "Price, needs a paid Claude plan, silent videos, free rivals, facts, refund. Two lines each, only from our files. read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/SELLING-PLAN.md proof: six answers, each with its file line checked by: sales-deal-desk target: money; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "08-microapps/map-story/SELLING-PLAN.md"
+  ],
+  "created": "2026-12-25T12:32:28+00:00",
+  "role": "sales-closer",
+  "checker": "sales-deal-desk",
+  "proof": "six answers, each with its file line"
+ },
+ {
+  "id": "W-first-mkt-social-youtube",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "YouTube manager (Marketing): Three YouTube Shorts plans from the three demo videos we own",
+  "details": "For each demo already on the page: title, first 2 seconds, on-screen words, description with the order link and the paid-Claude-plan note. Drafts only. read: 00-hq/site/map-story/index.html, 00-hq/marketing/launch/map-story-facts.md proof: three plans that use only existing demos checked by: mkt-gate target: marketing; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/marketing/launch/map-story-facts.md"
+  ],
+  "created": "2026-12-25T12:33:28+00:00",
+  "role": "mkt-social-youtube",
+  "checker": "mkt-gate",
+  "proof": "three plans that use only existing demos"
+ },
+ {
+  "id": "W-first-mkt-social-reddit",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Reddit manager (Marketing): Which communities allow a maker to show a map video, and how",
+  "details": "From our places-to-post file: list the places where showing our own work is allowed, the rule in its words, and one helpful, non-selling draft for the best two. Mark anything the file does not say as UNKNOWN. read: 00-hq/marketing/launch/places-to-post.md, 00-hq/marketing/launch/map-story-facts.md proof: every place carries its rule from the file checked by: mkt-gate target: reach; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/launch/places-to-post.md",
+   "00-hq/marketing/launch/map-story-facts.md"
+  ],
+  "created": "2026-12-25T12:34:28+00:00",
+  "role": "mkt-social-reddit",
+  "checker": "mkt-gate",
+  "proof": "every place carries its rule from the file"
+ },
+ {
+  "id": "W-first-sales-lead-research",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
+  "details": "Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay. read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md proof: ten ranked rows, each reason from a file checked by: sales-deal-desk target: money; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "08-microapps/map-story/SELLING-PLAN.md",
+   "00-hq/marketing/launch/map-story-facts.md",
+   "08-microapps/map-story/research/research-2026-12-19.md"
+  ],
+  "created": "2026-12-25T12:35:28+00:00",
+  "role": "sales-lead-research",
+  "checker": "sales-deal-desk",
+  "proof": "ten ranked rows, each reason from a file"
+ },
+ {
+  "id": "W-first-sales-partnerships",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Partnerships manager (Sales): A partner note for exam teachers and video editors",
+  "details": "One page: what a partner gets, what they may say, what they may not. Commission stays blank for Sir to decide. read: 00-hq/marketing/launch/map-story-facts.md, 03-kits/institute/README.md, 08-microapps/map-story/SELLING-PLAN.md proof: one page with no invented commission checked by: sales-deal-desk target: money; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/launch/map-story-facts.md",
+   "03-kits/institute/README.md",
+   "08-microapps/map-story/SELLING-PLAN.md"
+  ],
+  "created": "2026-12-25T12:36:28+00:00",
+  "role": "sales-partnerships",
+  "checker": "sales-deal-desk",
+  "proof": "one page with no invented commission"
+ },
+ {
+  "id": "W-first-rnd-experiment",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
+  "details": "Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts. read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json proof: a test card with the pass mark set first checked by: rnd-gate target: money; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/status/scorecard.json"
+  ],
+  "created": "2026-12-25T12:37:28+00:00",
+  "role": "rnd-experiment",
+  "checker": "rnd-gate",
+  "proof": "a test card with the pass mark set first"
+ },
+ {
+  "id": "W-first-eng-performance",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Performance engineer (Engineering): Is the Map Story page fast on a cheap phone?",
+  "details": "From the page source: total weight of what loads first, the five heaviest files, and the three changes that save most. read: 00-hq/site/map-story/index.html, 00-hq/site/lighthouserc.json proof: file sizes measured, not guessed checked by: eng-code-reviewer target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/site/lighthouserc.json"
+  ],
+  "created": "2026-12-25T12:38:28+00:00",
+  "role": "eng-performance",
+  "checker": "eng-code-reviewer",
+  "proof": "file sizes measured, not guessed"
+ },
+ {
+  "id": "W-first-mkt-email",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Email and lifecycle marketer (Marketing): The three emails a buyer should get after paying",
+  "details": "Receipt help, setup help on day 1, and \"how did it go\" on day 6 before the 7-day refund window ends. Drafts only; nothing is sent. read: 00-hq/site/map-story/download/index.html, 00-hq/agents/company-facts.md proof: three drafts that match the refund rule checked by: mkt-gate target: marketing; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/map-story/download/index.html",
+   "00-hq/agents/company-facts.md"
+  ],
+  "created": "2026-12-25T12:39:28+00:00",
+  "role": "mkt-email",
+  "checker": "mkt-gate",
+  "proof": "three drafts that match the refund rule"
+ },
+ {
+  "id": "W-first-fin-billing",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Billing and refunds (Finance): What must match when the first real sale arrives",
+  "details": "List the five records of one sale (Razorpay, order page, sale log, email, money.json), which file writes each, and how to spot a mismatch. read: 00-hq/tools/sales_ledger.mjs, 00-hq/revenue/README.md, 00-hq/status/money.json proof: five rows, each naming its file checked by: fin-auditor target: money; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/tools/sales_ledger.mjs",
+   "00-hq/revenue/README.md",
+   "00-hq/status/money.json"
+  ],
+  "created": "2026-12-25T12:40:28+00:00",
+  "role": "fin-billing",
+  "checker": "fin-auditor",
+  "proof": "five rows, each naming its file"
+ },
+ {
+  "id": "W-first-legal-compliance",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Compliance officer (Legal and compliance): Compliance read of the one page that takes money",
+  "details": "Check price shown in full, refund words, 18+ line, claims and the demo label against our legal notes. AI review, not an advocate's opinion. read: 00-hq/site/map-story/index.html, 00-hq/site/refunds.html, 00-hq/research/legal-india-2026-12-13.md proof: each finding quotes the page and the rule checked by: exec-gatekeeper target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/map-story/index.html",
+   "00-hq/site/refunds.html",
+   "00-hq/research/legal-india-2026-12-13.md"
+  ],
+  "created": "2026-12-25T12:41:28+00:00",
+  "role": "legal-compliance",
+  "checker": "exec-gatekeeper",
+  "proof": "each finding quotes the page and the rule"
+ },
+ {
+  "id": "W-first-legal-ip",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Product, IP and licensing (Legal and compliance): Licences of every map, font, icon and data set inside the two paid skills",
+  "details": "List each asset, its licence and whether selling a video or skill made with it is allowed. AI review, not an advocate's opinion. read: 08-microapps/map-story/skill/map-story/LICENSE.md, 08-microapps/chart-story/skill/chart-story/LICENSE.md, 00-hq/design/ASSET-LICENCES.md, 08-microapps/map-story/research/legal-read-2026-12-19.md proof: a table with a licence file for every asset checked by: legal-compliance target: quality; product: Map Story and Chart Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "08-microapps/map-story/skill/map-story/LICENSE.md",
+   "08-microapps/chart-story/skill/chart-story/LICENSE.md",
+   "00-hq/design/ASSET-LICENCES.md",
+   "08-microapps/map-story/research/legal-read-2026-12-19.md"
+  ],
+  "created": "2026-12-25T12:42:28+00:00",
+  "role": "legal-ip",
+  "checker": "legal-compliance",
+  "proof": "a table with a licence file for every asset"
+ },
+ {
+  "id": "W-first-cs-voc",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Voice of customer analyst (Customer): What buyers of rival map tools praise and complain about",
+  "details": "From our research note only: group the points into themes with counts, and mark which ones we already solve. read: 08-microapps/map-story/research/research-2026-12-19.md, 08-microapps/chart-story/research/research-2026-12-22.md proof: themes with counts that add up checked by: cs-gate target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "08-microapps/map-story/research/research-2026-12-19.md",
+   "08-microapps/chart-story/research/research-2026-12-22.md"
+  ],
+  "created": "2026-12-25T12:43:28+00:00",
+  "role": "cs-voc",
+  "checker": "cs-gate",
+  "proof": "themes with counts that add up"
+ },
+ {
+  "id": "W-first-design-illustrator",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Illustrator (Design): Six thumbnail ideas for chart videos",
+  "details": "Each idea: the one number, the shape, the words (six at most). Original art only, no real people or brands. read: 00-hq/marketing/launch/chart-story-facts.md, 00-hq/design/BRAND-WORDS.md proof: six ideas a designer can draw without asking checked by: design-critic target: marketing; product: Chart Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/marketing/launch/chart-story-facts.md",
+   "00-hq/design/BRAND-WORDS.md"
+  ],
+  "created": "2026-12-25T12:44:28+00:00",
+  "role": "design-illustrator",
+  "checker": "design-critic",
+  "proof": "six ideas a designer can draw without asking"
+ },
+ {
+  "id": "W-first-eng-backend",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Backend engineer (Engineering): What happens to a paid order when the video job fails",
+  "details": "Trace the order functions: each way an order can stop, who is told, and which case leaves a buyer waiting with no message. read: 00-hq/site/netlify/functions/ms-claim.mjs, 00-hq/site/netlify/functions/ms-status.mjs, 08-microapps/map-story/service/worker.py proof: every case names the function and line checked by: eng-code-reviewer target: tech; product: Map Story orders; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/netlify/functions/ms-claim.mjs",
+   "00-hq/site/netlify/functions/ms-status.mjs",
+   "08-microapps/map-story/service/worker.py"
+  ],
+  "created": "2026-12-25T12:45:28+00:00",
+  "role": "eng-backend",
+  "checker": "eng-code-reviewer",
+  "proof": "every case names the function and line"
+ },
+ {
+  "id": "W-first-qa-e2e",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "End-to-end test engineer (Quality assurance): The end-to-end test the buying path is missing",
+  "details": "Compare the tests we have with the steps pay, download, order, change, refund. Write the missing cases as test steps. read: 00-hq/site/tests/mapstory.test.mjs, 08-microapps/map-story/tests/test_service.py, 00-hq/launch/smoke-targets.json proof: a list of missing cases, worst first checked by: qa-regression-gate target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/tests/mapstory.test.mjs",
+   "08-microapps/map-story/tests/test_service.py",
+   "00-hq/launch/smoke-targets.json"
+  ],
+  "created": "2026-12-25T12:46:28+00:00",
+  "role": "qa-e2e",
+  "checker": "qa-regression-gate",
+  "proof": "a list of missing cases, worst first"
+ },
+ {
+  "id": "W-first-product-pm-api",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Product manager, APIs (Product): Would anyone pay for charts as an API?",
+  "details": "One page: who, one endpoint, limits and what it costs us on free tiers. End with build or drop. read: 08-microapps/chart-story/README.md, 00-hq/CLOUDFLARE.md proof: a build or drop line with its reason checked by: product-gate target: money; product: Chart Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "08-microapps/chart-story/README.md",
+   "00-hq/CLOUDFLARE.md"
+  ],
+  "created": "2026-12-25T12:47:28+00:00",
+  "role": "product-pm-api",
+  "checker": "product-gate",
+  "proof": "a build or drop line with its reason"
+ },
+ {
+  "id": "W-first-product-pm-apps",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Product manager, apps and micro-apps (Product): Kalpa QR Pro: what must be true before it goes on sale",
+  "details": "Built, tested, decided, and what only Sir can give, in one table. read: 08-microapps/qr/README.md, 08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md, 00-hq/agents/company-facts.md proof: one table with an owner on each row checked by: product-gate target: money; product: Kalpa QR Pro; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "08-microapps/qr/README.md",
+   "08-microapps/research/earning-paths-qr-bhasha-2026-12-11.md",
+   "00-hq/agents/company-facts.md"
+  ],
+  "created": "2026-12-25T12:54:28+00:00",
+  "role": "product-pm-apps",
+  "checker": "product-gate",
+  "proof": "one table with an owner on each row"
+ },
+ {
+  "id": "W-first-eng-accessibility",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Accessibility engineer (Engineering): Can a blind user make a QR code with our page?",
+  "details": "Read the page source: labels, headings, order, errors said aloud. List what fails and the exact fix. read: 08-microapps/qr/index.html, 00-hq/design/FORM-CHECKS.md proof: each miss quotes the tag checked by: eng-code-reviewer target: quality; product: Kalpa QR; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "08-microapps/qr/index.html",
+   "00-hq/design/FORM-CHECKS.md"
+  ],
+  "created": "2026-12-25T13:02:28+00:00",
+  "role": "eng-accessibility",
+  "checker": "eng-code-reviewer",
+  "proof": "each miss quotes the tag"
  }
 ]

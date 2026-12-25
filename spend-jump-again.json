@@ -1,0 +1,28 @@
+{
+ "id": "spend-jump-again",
+ "title": "Explain a jump in AI spend in one plain sentence",
+ "next": [
+  "build it with the free models that reset at 5:30 AM IST; on 24 Dec only the small local model was left and it failed"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T01:41:53+00:00",
+ "world": "b6",
+ "spec": {
+  "world": "b6",
+  "priority": "P0",
+  "title": "Explain a jump in AI spend in one plain sentence",
+  "why": "A Ledger Peaks customer sees a higher bill and asks why. One sentence that names the model and the team saves them an hour.",
+  "change": "Write spend_jump.py with explain(rows, day). rows is a list of dicts {day: 'YYYY-MM-DD', model: str, team: str, usd: number}. Compare the total of `day` with the average total of the up to 7 earlier days that have data. Return a dict {total, usual, change_pct (rounded whole number, None when usual is 0), driver: {model, team, extra} for the model+team pair with the biggest rise over its own average of the same earlier days, sentence}. sentence examples: '2026-12-24 cost 42.00, 40% above the usual 30.00. Most of the rise is gpt-4o in Support (+9.50).' and, when the change is within 10% either way, '2026-12-24 cost 30.50, about the usual 30.00.' and, with no earlier days, 'Not enough history yet to say if 2026-12-24 is unusual.' Ignore rows with a negative, missing or non-number usd (bool counts as non-number) and count them in 'skipped'. Raise ValueError when day is not a real YYYY-MM-DD date. The test uses unittest and covers the rise, the drop, the flat day, no history, bad rows and a bad date.",
+  "files": [],
+  "new_files": [
+   "06-finops/src/insight/spend_jump.py",
+   "06-finops/tests/test_spend_jump.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 06-finops/tests/test_spend_jump.py"
+  ]
+ },
+ "at": "2026-12-25T01:41:53+00:00"
+}

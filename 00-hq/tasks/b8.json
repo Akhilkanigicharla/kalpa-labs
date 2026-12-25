@@ -417,7 +417,7 @@
   "owner": "Doot",
   "title": "Outreach drafts for Kalpa QR (first-10-customers plan)",
   "details": "Follow the first-10 plan for b8 in the go-to-market sheet. Write two helpful answers for people whose printed QR code stopped working: explain static vs dynamic first, then mention Kalpa QR once with 'I made this, free, nothing stored'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "08-microapps/README.md"
@@ -435,7 +435,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b8-outreach-20261225.md"
+  "output": "00-hq/knowledge/R-b8-outreach-20261225.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft references an unverified price (₹399) which violates the rule against inventing prices.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "CEO-b8-20261225-2",
@@ -473,8 +476,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Kalpa QR: five help answers for a shop",
-  "details": "Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "details": "Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Draft includes unverified claims not supported by the repository files.",
+  "status": "todo",
   "read": [
    "08-microapps/qr/README.md",
    "08-microapps/qr/llms.txt"
@@ -483,7 +486,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T08:55:38Z",
+  "updated": "2026-12-25T09:27:50Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
@@ -493,6 +496,7 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-qr-help-pages.md"
+  "output": "00-hq/knowledge/W-qr-help-pages.md",
+  "editor_fix": 1
  }
 ]

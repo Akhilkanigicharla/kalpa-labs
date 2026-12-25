@@ -963,15 +963,15 @@
   "owner": "Sutra",
   "playbook": "marketing-growth-hacker",
   "title": "Why no sale yet: Telugu deals channel (affiliate)",
-  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft contains unverified claims and omits exact wording for some reasons, so it needs corrections.",
+  "status": "todo",
   "read": [
    "05-deals/README.md",
    "00-hq/MONEY-LOOP.md"
   ],
   "created": "2026-12-25T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-25T08:38:14Z",
+  "updated": "2026-12-25T09:27:50Z",
   "kind": "indic",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -981,7 +981,8 @@
    "complete": 4,
    "rules": 5
   },
-  "output": "00-hq/knowledge/CEO-b5-20261225-1.md"
+  "output": "00-hq/knowledge/CEO-b5-20261225-1.md",
+  "editor_fix": 1
  },
  {
   "id": "W-book-08-colouring",

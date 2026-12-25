@@ -2503,6 +2503,22 @@
    "rice": 0.0,
    "id": "IDEA0156",
    "at": "2026-12-25T06:26:21Z"
+  },
+  {
+   "title": "Fix Prototype Engineer Quality Gate",
+   "kind": "reliability",
+   "why": "The Prototype Engineer has the highest volume (49 tasks) but the lowest quality rating (3.0 stars) and a 43% success rate (21/49). This suggests a high volume of low-quality or failed prototypes, which likely leads to wasted time and lost sales due to unreliable deliverables. Implementing a stricter review or automated testing step before handoff would improve reliability.",
+   "by": "rnd-gate",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0157",
+   "at": "2026-12-25T09:29:37Z"
   }
  ]
 }

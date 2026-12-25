@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' blob: data:; font-src 'self'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#1D3A25">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="light">
 <title>Passport and visa photos on your phone · Kalpa Photo Studio</title>
 <meta name="description" content="Passport and visa photos on your phone for India (new 630 x 810 rule), the US, UK, Schengen, Canada, Australia and Japan. Rule-by-rule checks from official pages. Never uploaded.">
 <link rel="canonical" href="https://kalpalabs.dpdns.org/apps/photo/">
@@ -54,7 +55,7 @@
       <button class="btn" id="specRetry" type="button">Retry</button>
     </div>
     <div id="specInfo" class="spec-info" aria-live="polite"></div>
-    <p id="notOffered" class="hint small"></p>
+    <details id="notOfferedBox" class="not-offered hint small" hidden><summary>Countries we don't make photos for yet, and why</summary><ul id="notOffered"></ul></details>
 
     <h2 id="s2" class="step2"><span class="num">2</span>Choose your photo</h2>
     <p class="hint">Good light matters more than any edit. Most passport rules do not accept edited photos.</p>
@@ -65,7 +66,12 @@
       <li><b>Face:</b> look straight at the lens, eyes open, mouth closed, neutral face.</li>
       <li><b>Clear:</b> glasses off, no hat, hair away from your eyes.</li>
     </ol>
-    <label class="btn primary wide file">
+    <button type="button" id="liveOpen" class="btn primary wide file live-open">
+      <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="11" rx="5" ry="6.5"/><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+      Live camera guide
+    </button>
+    <p class="hint live-hint">An oval shows where your head goes, the app says what to fix, and the photo is taken by itself when it looks right. Nothing is recorded or sent.</p>
+    <label class="btn wide file">
       <input id="camera" type="file" accept="image/*" capture="environment">
       <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5a2 2 0 0 1 2-2h2l1.5-2h5l1.5 2h2a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><circle cx="12" cy="13" r="3.5"/></svg>
       Take a photo
@@ -76,6 +82,23 @@
     </label>
     <p id="fileErr" class="err" role="alert" hidden></p>
   </section>
+
+  <dialog id="live" class="live" aria-labelledby="liveH">
+    <h2 id="liveH" class="vh">Live camera guide</h2>
+    <div class="live-view">
+      <video id="liveVideo" playsinline muted autoplay></video>
+      <svg id="liveOverlay" class="live-overlay" viewBox="0 0 3 4" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+        <ellipse id="liveOval" class="live-oval" cx="1.5" cy="1.5" rx="0.6" ry="0.8"/>
+        <path id="liveArrow" class="live-arrow" d="" hidden/>
+      </svg>
+    </div>
+    <p id="liveTip" class="live-tip" role="status" aria-live="polite"></p>
+    <div class="live-acts">
+      <button type="button" id="liveShot" class="btn primary">Take photo</button>
+      <button type="button" id="liveFlip" class="btn">Switch camera</button>
+      <button type="button" id="liveClose" class="btn">Close</button>
+    </div>
+  </dialog>
 
   <section class="card" id="adjustCard" aria-labelledby="s3" hidden>
     <h2 id="s3"><span class="num">3</span>Fit the box to your head</h2>

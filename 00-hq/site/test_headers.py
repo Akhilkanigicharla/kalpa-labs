@@ -25,6 +25,7 @@ NETLIFY = {
     "Bhasha Kids": ("02-jobcard/apps/bhasha-kids/netlify.toml", "02-jobcard/apps/bhasha-kids", True),
 }
 HEADERS_FILES = {"Calculators (b5)": ("05-deals/site/public/_headers", "05-deals/site/dist", False)}
+CAMERA_OK = {"Photo Studio", "/apps/photo/index.html", "/apps/photo/"}
 BOTBHAI_FRAMED = {"/", "/index.html"}                      # chat page opened by widget.js on client sites
 BOTBHAI_OWNER = ["inbox", "dashboard", "billing", "admin", "onboard"]   # owner screens: never framed
 
@@ -124,7 +125,10 @@ class Common:
         self.assertEqual(h.get("x-content-type-options"), "nosniff", name)
         self.assertEqual(referrer(h.get("referrer-policy")), ref, name)
         pp = permissions(h.get("permissions-policy", ""))
-        self.assertEqual(pp.get("camera"), "()", f"{name}: no page needs the camera API (photo-studio uses a file picker)")
+        # 25 Dec 2026: Photo Studio's live camera guide opens the camera on its own page only (camera=(self)); every
+        # other site and app keeps it off.
+        cam = name in CAMERA_OK
+        self.assertEqual(pp.get("camera"), "(self)" if cam else "()", f"{name}: camera only for Photo Studio's live guide")
         self.assertEqual(pp.get("geolocation"), "()", name)
         self.assertEqual(pp.get("microphone"), "(self)" if mic else "()", name)
 

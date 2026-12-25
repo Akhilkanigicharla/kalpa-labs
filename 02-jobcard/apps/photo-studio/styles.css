@@ -5,6 +5,9 @@
 @font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-600-normal.woff) format("woff");font-weight:500 600;font-display:swap}
 @font-face{font-family:"Anek Latin";src:url(fonts/anek-latin-latin-700-normal.woff) format("woff");font-weight:700;font-display:swap}
 
+/* White, professional (Akhil, 23 Dec 2026: white for every product, no black or dark theme). Local to this app until the
+   shared tokens turn white; the vine stays as the Kalpa mark. */
+:root{--bg:#FFFFFF;--panel:#FFFFFF;--soft:#F3F5F1;--rule:#E2E5DF;--muted:#545B4E}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
@@ -17,12 +20,13 @@ p{margin:0}
 .i{width:20px;height:20px;flex:none}
 
 /* one hero band, vine at the bottom only */
-.hero{background:var(--hero);color:var(--hero-fg);position:relative;padding:20px 20px 28px}
+.hero{background:var(--bg);color:var(--fg);position:relative;padding:20px 20px 28px;border-bottom:1px solid var(--rule)}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:10px;background:var(--vine)}
 .hero-in{max-width:560px;margin:0 auto}
-.hero .sub{margin:8px 0 0;color:var(--hero-fg);font-size:18px;line-height:1.35}
-.privacy{margin:12px 0 0;font:600 14px/1.4 var(--f-body);color:var(--hero-mute);display:flex;align-items:center;gap:8px}
-.privacy .i{width:18px;height:18px;color:var(--leaf)}
+.hero h1{color:var(--accent)}
+.hero .sub{margin:8px 0 0;color:var(--fg);font-size:18px;line-height:1.35}
+.privacy{margin:12px 0 0;font:600 14px/1.4 var(--f-body);color:var(--muted);display:flex;align-items:center;gap:8px}
+.privacy .i{width:18px;height:18px;color:var(--accent)}
 
 main{max-width:560px;margin:0 auto;padding:20px 20px 32px;display:grid;gap:16px}
 .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--r-l);padding:20px;box-shadow:var(--shadow)}
@@ -130,3 +134,24 @@ select:focus-visible,input:focus-visible,.btn:focus-visible,a:focus-visible,summ
 .checks .fix{display:block;color:var(--muted);font-size:14px}
 .checks .info .ic{color:var(--muted)}
 #editTools{margin-top:4px}
+
+/* live camera guide (25 Dec 2026) */
+.vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.live-hint{margin:0 0 8px;font-size:14px}
+.live{width:100%;max-width:560px;max-height:100dvh;height:100dvh;margin:auto;padding:12px;border:0;background:#FFFFFF;color:var(--fg)}
+.live::backdrop{background:rgba(0,0,0,.6)}
+.live[open]{display:grid;grid-template-rows:1fr auto auto;gap:12px}
+.live-view{position:relative;min-height:0;display:grid;place-items:center;background:#000;border-radius:var(--r-l);overflow:hidden}
+.live-view video,.live-overlay{grid-area:1/1;width:100%;height:100%;object-fit:contain}
+.mirror{transform:scaleX(-1)}
+.live-oval{fill:none;stroke:#FFFFFF;stroke-width:6;stroke-dasharray:18 12;vector-effect:non-scaling-stroke}
+.live-oval.good{stroke:#3FBF5F;stroke-dasharray:none}
+.live-arrow{fill:none;stroke:#FFD24A;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.live-tip{min-height:48px;margin:0;font:600 18px/1.35 var(--f-body);text-align:center;color:var(--fg)}
+.live-tip.good{color:var(--ok)}
+.live-acts{display:grid;grid-template-columns:2fr 1.4fr 1fr;gap:8px}
+.live.flash .live-view{animation:flash .35s ease-out}
+@keyframes flash{from{filter:brightness(2.2)}to{filter:none}}
+@media (prefers-reduced-motion:reduce){.live.flash .live-view{animation:none}}
+.not-offered summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--accent)}
+.not-offered ul{margin:4px 0 8px;padding-left:20px}.not-offered li{margin:4px 0}

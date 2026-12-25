@@ -3,6 +3,7 @@ import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, mmTo
 import { photoChecks } from './quality.mjs';
 import { levelAngle } from './adjust.mjs';
 import { analyse } from './vision.mjs';
+import { openLive, wireLive } from './camera.mjs';
 import { rotated, drawRotated, measure, workHeadBox, compose } from './studio.mjs';
 import { refreshPay, restore, mark, isPaid, waitPay } from './pay-ui.mjs';
 import { esc, range, ICON_OK, ICON_WARN, ICON_DOWN, drawChecks, download, jpg } from './ui-util.mjs';
@@ -25,7 +26,7 @@ async function loadSpecs() {
     if (!Array.isArray(specs) || !specs.length) throw new Error('empty');
     state.specs = specs;
     const no = Array.isArray(data.not_offered) ? data.not_offered : [];
-    $('notOffered').textContent = no.length ? `Not offered: ${no.map(n => `${n.country} ${n.document.toLowerCase()} (${n.why})`).join(' ')}` : '';
+    $('notOffered').replaceChildren(...no.map(n => Object.assign(document.createElement('li'), { textContent: `${n.country} ${n.document.toLowerCase()}: ${n.why}` }))); $('notOfferedBox').hidden = !no.length;
     $('spec').innerHTML = specs.map(s => `<option value="${esc(s.id)}">${esc(s.country)} · ${esc(s.document)}</option>`).join('');
     pickSpec(specs[0].id);
   } catch {
@@ -333,6 +334,8 @@ async function saveSheet() {
 $('spec').addEventListener('change', e => pickSpec(e.target.value));
 $('file').addEventListener('change', e => loadFile(e.target.files[0]));
 $('camera').addEventListener('change', e => loadFile(e.target.files[0]));
+$('liveOpen').addEventListener('click', () => openLive(f => loadFile(f), state.spec));
+wireLive();
 const ed = $('editor');
 ed.addEventListener('pointerdown', onDown);
 ed.addEventListener('pointermove', onMove);

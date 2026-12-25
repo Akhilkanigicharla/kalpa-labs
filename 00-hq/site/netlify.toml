@@ -36,6 +36,13 @@
   [headers.values]
     Permissions-Policy = "camera=(), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()"
 
+# Photo Studio's live camera guide (25 Dec 2026) opens the phone camera on its own page: camera=(self) for /apps/photo/ only.
+# The video stays on the device (MediaPipe runs in the page); nothing is recorded or sent. Same rule order as above.
+[[headers]]
+  for = "/apps/photo/*"
+  [headers.values]
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+
 # PinVeil under /pinveil/ (pen test 22 Dec 2026, PENTEST-2026-12-22.md F11). Its pages carry no inline script, style or
 # style="" attribute, so they get a second, stricter CSP on top of /*: both policies are enforced, so 'unsafe-inline' for
 # styles and form-action 'self' from /* no longer apply here. The owner dashboard and the phone page are never cached or indexed.

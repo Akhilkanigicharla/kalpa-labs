@@ -930,8 +930,13 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
   "status": "todo",
   "created": "2026-12-25T04:47:49+00:00",
-  "updated": "2026-12-25T14:06:52Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T14:21:07Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "**Tab Lifeboat – Quick‑Help (≤ 80 words each)**  \n\n1. **Tabs vanished after a crash** – Tab Lifeboat auto‑saves sessions every few minutes. After restarting Chrome, open the extension and tap **Recover last session**. If nothing appears, go to **Settings → History** and enable **Show saved sessions**. (If auto‑save is disabled, you must turn it on – UNKNOWN).  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n2. **Restore a single window** – Open Tab Lifeboat, find the **Saved Windows** section, click the window name you need, then press **Restore**. Only windows saved before closing are listed; windows beyond the free‑plan limit may not appear – UNKNOWN.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n3. **Move tabs to another computer** – Install Tab Lifeboat on the new device, sign in with your Kalpa account, and enable **Sync across devices** in Settings. Your saved tabs will populate under **My Tabs**. Free core sync is limited to three slots – UNKNOWN for higher limits.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n4. **Import from OneTab** – In OneTab, choose **Export → Copy URLs**. Open Tab Lifeboat, click **Import from OneTab**, paste the list, and hit **Add**. Imported tabs count against your current plan’s slot limit – UNKNOWN for exact numbers.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*  \n\n5. **What Free vs. Pro keeps** – **Free core**: up to 3 tab slots, auto‑save, basic restore, local‑device sync. **Pro**: up to 12 slots, cross‑device sync, advanced restore options, priority backup. Detailed feature matrix is in the Business doc – UNKNOWN for any additional items.  \n*Join the first‑10 early‑list for a free 14‑day pilot – reply “JOIN”.*",
+   "openai/gpt-oss-120b"
+  ]
  },
  {
   "id": "W-chats-help-pages",
@@ -948,7 +953,9 @@
   "created": "2026-12-25T07:12:19+00:00",
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
-  "proof": "five answers, each naming its file"
+  "proof": "five answers, each naming its file",
+  "updated": "2026-12-25T14:24:51Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-eng-integration",

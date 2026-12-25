@@ -431,7 +431,7 @@
    "product": "b3",
    "priority": "P0",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "these checks failed: hygiene; gates: rules success, checks failure, review skipped, merge skipped (run 51857131094)",
    "title": "Study tracker: one set of text sizes instead of thirteen",
    "why": "The tracker uses 13 different text sizes. Other Kalpa products use 13, 14, 16, 18, 20, 24, 30 and 36 px, and that is part of why the products look as if different people made them.",
    "evidence": "open work list",
@@ -448,7 +448,10 @@
     "python3 03-kits/tracker-app/tests/test_type_scale.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": "gemma-4-31b-it",
+   "last_try": "2026-12-25T22:41:22Z",
+   "parked": ""
   },
   {
    "id": "T-A106-1225",

@@ -2787,6 +2787,38 @@
    "rice": 0.0,
    "id": "IDEA0174",
    "at": "2026-12-25T14:03:37Z"
+  },
+  {
+   "title": "Implement R&D Reviewer Quality Gate for Prototype Engineer Output",
+   "kind": "process",
+   "why": "Prototype Engineer has the highest volume (49 tasks) but the lowest rating (3.0 stars) and only 43% success rate (21/49). R&D Reviewer has a low success rate (3/16). A mandatory review step or automated quality check before deployment would reduce failed prototypes, improving reliability and reducing wasted development time.",
+   "by": "rnd-gate",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0175",
+   "at": "2026-12-25T14:10:45Z"
+  },
+  {
+   "title": "Launch 'Exam Kit Builder' API for Third-Party Integration",
+   "kind": "api",
+   "why": "Kalpa sells exam kits worldwide. The 'Trend Scout' identified 32 good tasks, indicating strong content generation capability. Packaging this as a sellable API allows other edtech platforms to integrate Kalpa's content generation, creating a new revenue stream beyond direct kit sales.",
+   "by": "rnd-gate",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0176",
+   "at": "2026-12-25T14:10:45Z"
   }
  ]
 }

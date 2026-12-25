@@ -24,7 +24,8 @@ copy() { # $1 repo folder, $2 target under /apps, $3 commit (default HEAD)
   rm -rf "$dst/test" "$dst/tests" "$dst/tools" "$dst/research" "$dst/design" "$dst/netlify.toml" "$dst/package.json" "$dst/package-lock.json" "$dst/README.md" "$dst/CLAUDE.md"
 }
 # Rebuilds stay OFF the live site until Akhil has seen them (his yes of 24 Dec 2026 to merge said they stay off sale until then).
-# Photo Studio is already on sale, so the live copy stays the version from before the rebuild (main at f28c2213, 24 Dec 2026)
+# Photo Studio's first version was approved for sale on 12 Dec 2026 but is NOT on the live site yet (checked from outside on
+# 25 Dec 2026: /apps/photo/ answers "page not found"). When the apps are staged, its copy stays the version from before the rebuild (main at f28c2213, 24 Dec 2026)
 # until PHOTO_STUDIO_V2_LIVE=1 after his go (v2 also needs 'wasm-unsafe-eval' in the /apps/photo/ CSP of 00-hq/site/netlify.toml).
 # Kalpa QR Pro's owner page (dynamic.html) is left out until QR_PRO_LIVE=1.
 PHOTO_REF=f28c2213b1505a0b7d84e5928f633103a08ee5c3

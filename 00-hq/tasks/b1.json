@@ -2353,7 +2353,7 @@
   "owner": "Kavi",
   "title": "BotBhai: the ten doubts a shop owner has before saying yes",
   "details": "List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "01-botbhai/botbhai/README.md",
    "01-botbhai/PLAN.md",
@@ -2363,20 +2363,18 @@
   "role": "sales-solutions",
   "checker": "content-fact-checker",
   "proof": "ten rows; the ones with no answer are the next jobs",
-  "updated": "2026-12-25T16:51:49Z",
+  "updated": "2026-12-25T17:23:24Z",
   "kind": "reasoning",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-120b",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "scores": {
-   "accuracy": 4,
+   "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n- Change “It replies instantly in Telugu, Hindi, or English” to “It replies 24×7 in Telugu, Hindi, or English” (or add UNVERIFIED tag).\n- Add an UNVERIFIED tag to the statement “It uses your own number via Meta’s official tools” because the repo does not explicitly confirm this.\n- Optionally add UNVERIFIED to “Take over any chat instantly” if the README does not explicitly state “instantly”.",
-  "draft_prev": "**Client Workflow**\nMeta ads drive traffic to a lead form or Click-to-WhatsApp button. The bot welcomes the customer on WhatsApp within 60 seconds. It handles the chat, books the slot, and sends reminders. You manage everything from your owner dashboard. You can export all data to Excel anytime.\n\n**Limits**\nYou pay Meta directly for ad spend, WhatsApp template fees, and phone-call minutes. BotBhai provides only the automation platform. No price is quoted here; any quote not on the official price list will be rejected.\n\n**Customer & Control**\n\n1. **Will customers like it?**\nIt replies instantly in Telugu, Hindi, or English (01-botbhai/PLAN.md). Customers get fast bookings and reminders (01-botbhai/PLAN.md).\n\n2. **What if it answers wrong?**\nA group of agents checks every response (01-botbhai/botbhai/README.md). This keeps the conversation on track (01-botbhai/botbhai/README.md).\n\n3. **Who sees my chats?**\nYou see everything in your own shared inbox (01-botbhai/botbhai/README.md). Messages stay in your private database (01-botbhai/botbhai/README.md).\n\n4. **Can I talk to them myself?**\nTake over any chat instantly (01-botbhai/botbhai/README.md). Hand it back to the bot whenever you want (01-botbhai/botbhai/README.md).\n\n5. **Can I leave?**\nWe have no answer yet. We should check the cancellation terms in the legal drafts (UNVERIFIED).\n\n**Setup & Costs**\n\n6. **Is it hard to use?**\nManage everything through a simple dashboard (01-botbhai/botbhai/README.md). Even exporting to Excel is easy (01-botbhai/botbhai/README.md).\n\n7. **Does it work on my WhatsApp?**\nIt uses your own number via Meta's official tools (01-botbhai/botbhai/README.md). Your business identity stays yours (01-botbhai/botbhai/README.md).\n\n8. **Will it handle phone calls?**\nVoice agents manage your calls (01-botbhai/botbhai/README.md). It understands Indian-language speech (01-botbhai/botbhai/README.md).\n\n9. **Does it cost extra for messages?**\nYou pay Meta directly for message and ad costs (01-botbhai/botbhai/README.md). These costs stay on your own account (01-botbhai/botbhai/README.md).\n\n10. **Can it help me get more customers?**\nMeta ads and lead forms find new people (01-botbhai/botbhai/README.md). It even tracks your ad spending (01-botbhai/botbhai/README.md).\n\n**Languages**\nEnglish · తెలుగు · हिन्दी · Tenglish · Hinglish",
-  "best_rank": 19
+  "output": "00-hq/knowledge/W-bb-owner-doubts.md"
  },
  {
   "id": "W-first-product-pm-botbhai",

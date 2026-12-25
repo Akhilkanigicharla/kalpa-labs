@@ -1,0 +1,21 @@
+{
+  "product": "Tab Lifeboat, the full tour",
+  "store_version_checked": "2.7.1, live listing read 25 Dec 2026; free features only, Pro is not on sale",
+  "lines": [
+    {"id": "t01", "text": "You had twelve tabs open. Then Chrome closed."},
+    {"id": "t02", "text": "With Tab Lifeboat, you press Restore."},
+    {"id": "t03", "text": "Every tab comes back. Same groups, same names, same colours."},
+    {"id": "t04", "text": "It saves a copy by itself, every five minutes. You don't have to remember."},
+    {"id": "t05", "text": "Done for the day? Save and close. One click opens it all again."},
+    {"id": "t06", "text": "Looking for one page? Type a word. It searches every tab you've saved."},
+    {"id": "t07", "text": "Planning with a friend? Send the whole group as one link, or a QR code."},
+    {"id": "t08", "text": "Working on two things? Give each one its own space, and switch in one click."},
+    {"id": "t09", "text": "Moving from OneTab or Session Buddy? Bring your lists. You see them first, before anything is added."},
+    {"id": "t10", "text": "And one backup file holds everything you've saved."},
+    {"id": "t11", "text": "There's no account to make, and your tabs stay on your computer."},
+    {"id": "t12", "text": "Here's how to start. Find Tab Lifeboat in the Chrome Web Store, and press Add to Chrome."},
+    {"id": "t13", "text": "Click the puzzle piece, and pin the lifeboat."},
+    {"id": "t14", "text": "That's all. Your first copy is saved within five minutes."},
+    {"id": "t15", "text": "Tab Lifeboat. Free, in the Chrome Web Store."}
+  ]
+}

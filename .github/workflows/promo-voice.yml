@@ -1,20 +1,22 @@
 # Voice-over for the promo videos on a free runner: Kokoro-82M speaks, whisperX listens back and times each word.
-# Both allow commercial use (Apache-2.0, BSD-2). Audio lands on the branch shots/promo-voice for the video build.
+# Chatterbox (MIT) says the same lines and UTMOS22 (MIT) guesses which sounds more natural. All allow commercial use.
+# The sound job fetches Mixkit music and effects; its raw files leave the runner encrypted, as the licence asks.
+# Audio lands on the branch shots/promo-voice for the video build.
 name: Promo voice
 on:
   workflow_dispatch:
   push:
     branches: ["promo/**"]
-    paths: ["00-hq/marketing/promo/*.script.json", "00-hq/marketing/promo/voice_*.py", ".github/workflows/promo-voice.yml"]
+    paths: ["00-hq/marketing/promo/*.script.json", "00-hq/marketing/promo/*.py", ".github/workflows/promo-voice.yml"]
 permissions:
   contents: write
 concurrency:
   group: promo-voice
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   voice:
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -26,14 +28,18 @@ jobs:
           /tmp/say/bin/pip -q install kokoro==0.9.4 soundfile
           python -m venv /tmp/hear && /tmp/hear/bin/pip -q install torch==2.8.0 torchaudio==2.8.0 torchvision==0.23.0 --index-url https://download.pytorch.org/whl/cpu
           /tmp/hear/bin/pip -q install whisperx==3.8.6
+          python -m venv /tmp/cb && /tmp/cb/bin/pip -q install torch==2.6.0 torchaudio==2.6.0 --index-url https://download.pytorch.org/whl/cpu
+          /tmp/cb/bin/pip -q install chatterbox-tts==0.1.7 soundfile "setuptools<81" || echo "chatterbox did not install"
       - name: Speak, then listen back
         run: |
           set -e
           cd 00-hq/marketing/promo
           for s in *.script.json; do
             out="$RUNNER_TEMP/voice/${s%.script.json}"
-            /tmp/say/bin/python voice_kokoro.py "$s" "$out" af_heart af_bella am_michael bf_emma
+            /tmp/say/bin/python voice_kokoro.py "$s" "$out" af_heart am_michael bf_emma
+            /tmp/cb/bin/python voice_chatterbox.py "$s" "$out" || echo "chatterbox failed on $s"
             /tmp/hear/bin/python voice_check.py "$s" "$out"
+            /tmp/hear/bin/python voice_rank.py "$out" || echo "ranking failed"
           done
       - name: Hand the audio to the video build
         run: |
@@ -41,3 +47,23 @@ jobs:
           git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A && git commit -q -m "promo voice $GITHUB_RUN_ID"
           git push -q --force "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" shots/promo-voice
+  sound:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+          pip -q install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu
+          pip -q install transformers==4.57.1 librosa==0.11.0 soundfile
+      - run: python 00-hq/marketing/promo/sound_pick.py "$RUNNER_TEMP/sound"
+      - name: Lock the raw files and hand them over
+        run: |
+          mkdir -p "$RUNNER_TEMP/out" && cp "$RUNNER_TEMP/sound/report.json" "$RUNNER_TEMP/out/"
+          tar cf - -C "$RUNNER_TEMP/sound" music sfx | openssl cms -encrypt -aes256 -binary -stream -outform DER -out "$RUNNER_TEMP/out/sound.tar.cms" 00-hq/marketing/promo/sound-lock.pem
+          cd "$RUNNER_TEMP/out" && git init -q -b shots/promo-sound
+          git config user.name "github-actions[bot]" && git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A && git commit -q -m "promo sound $GITHUB_RUN_ID"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" shots/promo-sound

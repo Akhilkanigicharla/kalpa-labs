@@ -73,6 +73,70 @@ def test_run_records_once_per_day_and_writes_files(tmp_path):
         assert led["cash"] >= -1e-9
 
 
+def klines(days, last_open_ms):
+    """Daily candles as the exchange sends them: open time, o, h, l, close, volume, close time, ..."""
+    day = 86_400_000
+    return [[last_open_ms - (days - 1 - i) * day, "1", "1", "1", str(100 + i), "0", last_open_ms - (days - 1 - i) * day + day - 1]
+            for i in range(days)]
+
+
+class Resp(__import__("io").BytesIO):
+    pass
+
+
+def test_one_clock_a_day_is_the_utc_day_whatever_the_machine_zone(monkeypatch):
+    import datetime as dt, time
+    last_open = int(dt.datetime(2026, 12, 25, tzinfo=dt.timezone.utc).timestamp() * 1000)     # 25 Dec 00:00 UTC
+    body = json.dumps(klines(500, last_open)).encode()
+    opener = lambda req, timeout=0: Resp(body)
+    for zone in ("Asia/Kolkata", "America/New_York", "Europe/Athens", "UTC"):
+        monkeypatch.setenv("TZ", zone); time.tzset()
+        # ten minutes into 25 Dec UTC (5:40 AM in India): the 24 Dec candle is closed, the 25 Dec one is not
+        closed, price = pb.fetch_daily("BTCUSDT", now_ms=last_open + 600_000, opener=opener)
+        assert closed[-1] == ("2026-12-24", 598.0) and len(closed) == 499 and price == 599.0
+        # one millisecond before midnight UTC the 24 Dec candle is still open, so the last closed day is 23 Dec
+        closed, _ = pb.fetch_daily("BTCUSDT", now_ms=last_open - 1, opener=lambda req, timeout=0: Resp(json.dumps(klines(500, last_open - 86_400_000)).encode()))
+        assert closed[-1][0] == "2026-12-23"
+    monkeypatch.delenv("TZ"); time.tzset()
+
+
+def test_daily_line_shows_india_time_and_files_keep_utc(tmp_path, monkeypatch):
+    import datetime as dt, time
+    monkeypatch.setenv("TZ", "America/New_York"); time.tzset()                  # the machine's zone must not matter
+    now = dt.datetime(2026, 12, 25, 0, 10, tzinfo=dt.timezone.utc)
+    sent = []
+    pb.run(str(tmp_path), fetch=fake_fetch({"BTCUSDT": 1, "ETHUSDT": 2}, last="2026-12-24"), notify=lambda t: sent.append(t) or True, now=now)
+    line = sent[0]
+    assert "recorded 25 Dec, 5:40 AM IST" in line and "Prices up to 25 Dec, 5:30 AM IST" in line and "UTC" not in line
+    rows = (tmp_path / "equity.csv").read_text().splitlines()
+    assert rows[0].startswith("time_utc,signal_day") and rows[1].startswith("2026-12-25T00:10Z,2026-12-24,")
+    assert pb.ist(dt.datetime(2026, 12, 24, 20, 50, tzinfo=dt.timezone.utc)) == "25 Dec, 2:20 AM IST"
+    assert pb.ist(dt.datetime(2026, 12, 25, 6, 30, tzinfo=dt.timezone.utc)) == "25 Dec, 12:00 PM IST"
+    monkeypatch.delenv("TZ"); time.tzset()
+
+
+def test_status_only_rewrites_the_line_and_changes_nothing_else(tmp_path):
+    import datetime as dt
+    now = dt.datetime(2026, 12, 25, 0, 10, tzinfo=dt.timezone.utc)
+    pb.run(str(tmp_path), fetch=fake_fetch({"BTCUSDT": 1, "ETHUSDT": 2}, last="2026-12-24"), notify=lambda t: True, now=now)
+    first = (tmp_path / "status.txt").read_text()
+    before = {n: (tmp_path / n).read_text() for n in ("state.json", "equity.csv", "trades.csv")}
+    (tmp_path / "status.txt").write_text("old wording\n")
+    assert pb.rewrite_status(str(tmp_path)) + "\n" == first == (tmp_path / "status.txt").read_text()
+    assert before == {n: (tmp_path / n).read_text() for n in before}
+    # a state file from before "last" was kept (the first install): the line is rebuilt from the equity file
+    old = json.loads(before["state.json"]); del old["last"]
+    (tmp_path / "state.json").write_text(json.dumps(old))
+    assert "recorded 25 Dec, 5:40 AM IST" in pb.rewrite_status(str(tmp_path))
+
+
+def test_timer_and_backtest_share_the_utc_clock():
+    timer = open(os.path.join(HERE, "..", "crypto", "cloud", "kalpa-crypto.timer")).read()
+    assert "OnCalendar=*-*-* 00:10:00 UTC" in timer                               # explicit UTC, not the server's zone
+    fetcher = open(os.path.join(HERE, "..", "research", "crypto", "fetch_binance_public.py")).read()
+    assert "datetime.fromtimestamp(ts, timezone.utc)" in fetcher                  # the backtest's days are UTC days too
+
+
 def test_a_failed_message_never_stops_the_ledger(tmp_path):
     def boom(*a, **k):
         raise OSError("network down")

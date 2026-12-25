@@ -11,4 +11,6 @@ install -m 644 kalpa-crypto.service kalpa-crypto.timer /etc/systemd/system/
 systemctl daemon-reload
 systemctl enable --now kalpa-crypto.timer
 systemctl start kalpa-crypto.service || echo "    FAIL first practice run (see: journalctl -u kalpa-crypto -n 30)"
+# show the recorded day in the current wording (India time); reads no prices and changes no ledger
+runuser -u kcrypto -- /usr/bin/python3 /opt/kalpa-crypto/practice_bot.py --dir /var/lib/kalpa-crypto --status-only || true
 echo "==> Done"

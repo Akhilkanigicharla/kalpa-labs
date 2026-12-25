@@ -7,15 +7,32 @@ pretend ledger for each, with the same costs as the backtest (research/crypto/cr
   breakout  = Donchian ensemble, 25% volatility target, long or cash (Zarattini, Pagani, Barbon 2025)
   momentum  = 28-day return positive, held 5 days, staggered (Han, Kang, Ryu)
 Standard library only, so it needs about 20 MB for a few seconds. Run: practice_bot.py --dir /var/lib/kalpa-crypto
+
+ONE CLOCK (Akhil, 25 Dec 2026: "Fix the time in all the brains"): everything here is UTC, the same as the backtest.
+A crypto day is the exchange's daily candle, 00:00 to 24:00 UTC; the rules were tested on those candles, the bot reads
+the same candles, the timer fires at 00:10 UTC and the files store UTC. India time (IST) appears only in the line a
+person reads, worked out from UTC with a fixed +5:30 (India has no daylight saving), never from the machine's own zone.
 """
 import argparse, csv, json, math, os, sys, time, urllib.parse, urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 SYMBOLS = ("BTCUSDT", "ETHUSDT")
 LOOKBACKS = (5, 10, 20, 30, 60, 90, 150, 250, 360)
 COST, BAND, START_CASH, ANN = 0.0011, 0.20, 1000.0, 365
 HOSTS = ("https://api.binance.com", "https://data-api.binance.vision")   # public market data, no key
 RULES = {"breakout": "Breakout rule", "momentum": "Momentum rule"}
+IST = timezone(timedelta(hours=5, minutes=30))
+
+
+def ist(moment):
+    """A UTC moment as India time for a person to read: '25 Dec, 5:40 AM IST'."""
+    t = moment.astimezone(IST)
+    return f"{t.day} {t:%b}, {t.hour % 12 or 12}:{t:%M} {'AM' if t.hour < 12 else 'PM'} IST"
+
+
+def day_close(day):
+    """The moment the UTC day `day` (YYYY-MM-DD) closes: the next midnight UTC, which is 5:30 AM in India."""
+    return datetime.fromisoformat(day).replace(tzinfo=timezone.utc) + timedelta(days=1)
 
 
 def donchian_fraction(closes):
@@ -122,8 +139,8 @@ def fetch_daily(symbol, now_ms=None, opener=urllib.request.urlopen):
     raise RuntimeError(f"no public price source answered for {symbol}: {err}")
 
 
-def summary_line(day, state, px):
-    parts = [f"Crypto practice (pretend money), prices to {day}."]
+def summary_line(day, state, px, recorded):
+    parts = [f"Crypto practice (pretend money), recorded {ist(recorded)}. Prices up to {ist(day_close(day))}, when the crypto day closed."]
     for rule, label in RULES.items():
         led = state["ledgers"][rule]
         eq = equity(led, px)
@@ -145,7 +162,20 @@ def send_telegram(text, opener=urllib.request.urlopen):
         return False
 
 
-def run(folder, fetch=fetch_daily, notify=send_telegram, force=False):
+def rewrite_status(folder):
+    """Write status.txt again from what is already recorded. Reads no prices and changes no ledger."""
+    state = json.load(open(os.path.join(folder, "state.json")))
+    last = state.get("last")
+    if not last:                                    # a state file written before "last" was kept: use the equity file
+        row = list(csv.DictReader(open(os.path.join(folder, "equity.csv"))))[-1]
+        last = {"time_utc": row["time_utc"], "day": row["signal_day"], "px": {"BTCUSDT": float(row["btc_price"]), "ETHUSDT": float(row["eth_price"])}}
+    recorded = datetime.strptime(last["time_utc"], "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc)
+    line = summary_line(last["day"], state, last["px"], recorded)
+    open(os.path.join(folder, "status.txt"), "w").write(line + "\n")
+    return line
+
+
+def run(folder, fetch=fetch_daily, notify=send_telegram, force=False, now=None):
     os.makedirs(folder, exist_ok=True)
     path = os.path.join(folder, "state.json")
     state = json.load(open(path)) if os.path.exists(path) else {"started": None, "last_day": None, "ledgers": {r: new_ledger() for r in RULES}}
@@ -156,7 +186,8 @@ def run(folder, fetch=fetch_daily, notify=send_telegram, force=False):
         return state
     px = {s: data[s][1] for s in SYMBOLS}
     tg = targets({s: [c for d, c in data[s][0] if d <= day] for s in SYMBOLS})
-    stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
+    now = now or datetime.now(timezone.utc)
+    stamp = now.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%MZ")
     new_file = not os.path.exists(os.path.join(folder, "trades.csv"))
     with open(os.path.join(folder, "trades.csv"), "a", newline="") as tf, open(os.path.join(folder, "equity.csv"), "a", newline="") as ef:
         tw, ew = csv.writer(tf), csv.writer(ef)
@@ -170,10 +201,11 @@ def run(folder, fetch=fetch_daily, notify=send_telegram, force=False):
             eq = equity(led, px)
             ew.writerow([stamp, day, rule, f"{eq:.2f}", f"{led['cash']:.2f}"] + [f"{led['units'][s] * px[s] / eq:.4f}" for s in SYMBOLS] + [f"{px[s]:.2f}" for s in SYMBOLS])
     state["started"], state["last_day"] = state["started"] or stamp, day
+    state["last"] = {"time_utc": stamp, "day": day, "px": px}
     tmp = path + ".tmp"
     json.dump(state, open(tmp, "w"), indent=1)
     os.replace(tmp, path)
-    line = summary_line(day, state, px)
+    line = summary_line(day, state, px, datetime.strptime(stamp, "%Y-%m-%dT%H:%MZ").replace(tzinfo=timezone.utc))
     open(os.path.join(folder, "status.txt"), "w").write(line + "\n")
     print(line)
     print("telegram sent" if notify(line) else "telegram not sent (no token on this machine or the send failed)")
@@ -184,9 +216,13 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description="Kalpa crypto practice bot: pretend money only")
     ap.add_argument("--dir", default="/var/lib/kalpa-crypto")
     ap.add_argument("--force", action="store_true", help="record again even if this day is already recorded")
+    ap.add_argument("--status-only", action="store_true", help="rewrite status.txt from what is recorded; no prices, no ledger change")
     a = ap.parse_args()
     try:
-        run(a.dir, force=a.force)
+        if a.status_only:
+            print(rewrite_status(a.dir))
+        else:
+            run(a.dir, force=a.force)
     except Exception as e:  # noqa: BLE001
         print(f"practice bot stopped: {e}", file=sys.stderr)
         sys.exit(1)

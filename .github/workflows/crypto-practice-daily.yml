@@ -1,5 +1,6 @@
 # Daily line from the Kalpa crypto PRACTICE bot to Akhil's private Telegram (pretend money, no orders).
 # READ-ONLY on the server: it only reads the bot's status and pretend trades. The Telegram token stays in GitHub.
+# Clock: the bot works in UTC (a crypto day ends 00:00 UTC = 5:30 AM IST) and its line is written in IST by the bot.
 name: crypto-practice-daily
 on:
   schedule:
@@ -32,12 +33,17 @@ jobs:
           day=$(sudo tail -n 1 $D/equity.csv 2>/dev/null | cut -d, -f2)
           n=$(sudo grep -c ",$day," $D/trades.csv 2>/dev/null || true)
           echo "Pretend trades on the last recorded day: ${n:-0}."
+          # clock facts for this log only (lines starting INFO are not sent)
+          echo "INFO server now utc: $(date -u '+%F %T')  server zone: $(timedatectl show -p Timezone --value 2>/dev/null)"
+          echo "INFO timer: $(systemctl show kalpa-crypto.timer -p LastTriggerUSec -p NextElapseUSecRealtime 2>/dev/null | tr '\n' ' ')"
+          echo "INFO last equity rows: $(sudo tail -n 2 $D/equity.csv 2>/dev/null | cut -d, -f1-4 | tr '\n' ' ')"
           REMOTE
           rm -f ~/.ssh/k
           age="$(sed -n 's/^AGE_HOURS=//p' out.txt)"
           if [ -z "$age" ]; then echo "Crypto practice bot: the server did not answer today." > msg.txt
           elif [ "$age" -gt 36 ]; then echo "Crypto practice bot: nothing recorded for $age hours. It needs a look." > msg.txt
-          else grep -v '^AGE_HOURS=' out.txt > msg.txt; fi
+          else grep -v -E '^(AGE_HOURS=|INFO )' out.txt > msg.txt; fi
+          grep '^INFO ' out.txt || true
           cat msg.txt
       - name: Telegram (private chat)
         env:

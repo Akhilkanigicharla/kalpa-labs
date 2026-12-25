@@ -8,6 +8,8 @@ Opening an exchange account, accepting its terms and any real-money switch are A
 - `practice_bot.py`: once a day reads free public Bitcoin and Ether daily prices and keeps two pretend $1,000 ledgers:
   the breakout trend rule and the 28-day momentum rule. Standard library only. Files in `/var/lib/kalpa-crypto`:
   `state.json`, `trades.csv`, `equity.csv`, `status.txt` (the daily line, also sent to Telegram).
+- One clock: everything is UTC, the same daily candles (00:00 to 24:00 UTC) the backtest used; the timer fires at
+  00:10 UTC (5:40 AM IST) and the files store UTC. Only the line a person reads is in IST (fixed +5:30).
 - `cloud/`: the service, the daily timer (00:10 UTC) and the installer. Caps: 150 MB memory, a quarter of one processor,
   low priority, no access to `/home`. The gold bot is never stopped, restarted or edited by this.
 - Daily line: workflow `crypto-practice-daily.yml` reads `status.txt` (read-only) and sends it to Akhil's private Telegram at about 9 AM IST;

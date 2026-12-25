@@ -95,3 +95,11 @@ Akhil: "Install all the tools and use ai agents full powers" (24 Dec 2026). What
 - **Any video (shorts, store videos, demos):** `video-edit` (pinned ffmpeg-skill) to cut, caption and check; `brag-slim` for one launch video per product; HyperFrames for templates. Show Akhil before use.
 - **Any prompt for a free agent, the builder or an image/video model:** `prompt-master`.
 - **Not installed:** t3code, archify, planning-with-files, Understand Anything, claude-mem, Obsidian skills, Jason Harness, Magpie, claude-animated-shorts, sherlock, OpenMausBot, Freefall, any Instagram autopilot. Reasons in the research note.
+
+## 14. The brain's eyes and hands, 25 Dec 2026 (A627, `00-hq/screen-hand/`)
+- **What**: `brain-eyes-hands.yml` opens each of our own public product pages once a day (07:10 IST) like a first-time customer, and files what is wrong as open work `EYES-<page>` for that product's team, with a picture on branch `eyes-shots`.
+- **Hands**: Playwright (Apache-2.0), phone width, taps the main path and stops before any buy, sign-up, install or contact button. Requests that are not GET are dropped, so nothing is sent, bought or posted.
+- **Eyes**: Freefall v0.3.1 (MIT, pinned by checksum) with `qwen2.5vl:7b` on the runner, no key, look-only. Its answer is a hint; the hands' findings are exact.
+- **Use it**: agents read the `EYES-*` jobs on the open work list (`python3 00-hq/crew/open_work.py list`). To add a page, add it to `00-hq/screen-hand/jobs.json` by pull request; only hosts in `run_job.py` `OWN_HOSTS` are allowed. Off switch: the file `00-hq/screen-hand/OFF`.
+- **Closed on purpose**: a product that is off sale or held back until Akhil's go is never a job. It goes in `no_page` in `jobs.json` with its reason, so the look does not file its missing page as a fault and no team reopens it.
+- **Not for**: signing in, paying, filling forms, other people's sites. Exact product tests stay in each product's own Playwright suite.

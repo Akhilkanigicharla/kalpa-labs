@@ -221,7 +221,7 @@ def page(slug, title, desc, body):
 <title>{title} · Kalpa Labs, Hyderabad</title>
 <meta name="description" content="{html.escape(desc)}">
 {robots}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark) and (max-width: 0px)">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

@@ -10,6 +10,9 @@ import re
 
 PRIORITY = {"autoship", "ceo", "brain"}  # the free builder (00-hq/autoship), the daily CEO job, the company brain
 TEAM_SHARE = 0.6
+# 25 Dec 2026: the free builder and the CEO job stop at 85%, so the last 15% of every free day is left for Akhil's own
+# questions to the brain (00-hq/brain/shared_quota.py reads these files and keeps the same 15% back from its own jobs).
+PRIORITY_SHARE = 0.85
 # Marketing's own share (25 Dec 2026, Akhil: marketing must keep working on customers and promotion without Claude): the other
 # drafting teams stop at OTHER_SHARE of a day, so the last part of the teams' share is left for the marketing team alone.
 MARKETING = {"marketing"}
@@ -23,9 +26,9 @@ DAILY_RX = re.compile(r"per[- ]?day|daily", re.I)
 
 def allowed(cap, world):
     """The part of a daily cap this world may use."""
-    if world is None or world in PRIORITY:
+    if world is None or cap >= 10**9:
         return cap
-    return int(cap * (TEAM_SHARE if world in MARKETING else OTHER_SHARE))
+    return int(cap * (PRIORITY_SHARE if world in PRIORITY else TEAM_SHARE if world in MARKETING else OTHER_SHARE))
 
 
 def team_full(key, model, model_calls, provider_calls, world):

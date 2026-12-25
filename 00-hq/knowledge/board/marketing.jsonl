@@ -117,3 +117,7 @@
 {"at": "2026-12-24T14:21:59+00:00", "team": "marketing", "kind": "start", "ref": "M-b4-tab-lifeboat-2026w52", "to": "advisory", "note": "campaign started for b4-tab-lifeboat"}
 {"at": "2026-12-24T18:20:32+00:00", "team": "marketing", "kind": "blocked", "ref": "M-tips-b3-2026w51b", "to": "hq", "note": "legal still found P0/P1 after a rewrite; needs a human"}
 {"at": "2026-12-25T00:50:43+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-backcheck", "to": "Setu", "note": "Bhasha + Vani -> Setu"}
+{"at": "2026-12-25T09:43:57+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-competitor", "to": "Pratidwandi", "note": "Janata -> Pratidwandi"}
+{"at": "2026-12-25T09:56:07+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-brief", "to": "Sutradhar", "note": "Janata + Pratidwandi -> Sutradhar"}
+{"at": "2026-12-25T10:54:01+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
+{"at": "2026-12-25T12:12:28+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-hooks", "to": "Ankush", "note": "Scout -> Ankush"}

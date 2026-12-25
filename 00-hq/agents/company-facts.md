@@ -2,6 +2,11 @@
 
 Updated 12 Dec 2026 from Akhil's own messages that day. Only Akhil changes a price or a rule. If a repo file disagrees, this file wins; say so in your draft.
 
+## Always (read first; these guardrails are kept at the top so a context cap can never cut them)
+- No WhatsApp Business API claim (the WhatsApp number is parked); website chat and Telegram today.
+- No customer counts, results, savings % or "guaranteed" unless a repo file proves it.
+- Kalpa Labs does not run workshops. Trading Lab never sells or gives tips (SEBI).
+
 ON SALE TODAY (India only, via Razorpay UPI/card) — synced 25 Dec 2026 from the live page kalpalabs.dpdns.org/map-story and its page source; a price change is still Akhil's:
 - Map Story skill ₹299; Chart Story skill ₹299; both skills together ₹499 (₹598 bought one by one); a made-for-you video ₹499.
 - The two skills need a paid Claude plan with code execution turned on (custom skills are not on the free plan); the made-for-you video needs no Claude plan. Every post for the skills must say the paid-Claude-plan requirement.
@@ -24,8 +29,3 @@ Free today: BotBhai 14-day pilot, exam study tracker, Telugu Deals calculators, 
 
 ## Refunds (decided; the policy pages are drafts, not live)
 - Photo Studio, Telugu naming kit, Bhasha Kids pack, agent template: full refund if asked within 7 days of paying and it doesn't work as described.
-
-## Always
-- No WhatsApp Business API claim (the WhatsApp number is parked); website chat and Telegram today.
-- No customer counts, results, savings % or "guaranteed" unless a repo file proves it.
-- Kalpa Labs does not run workshops. Trading Lab never sells or gives tips (SEBI).

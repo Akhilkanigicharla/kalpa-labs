@@ -721,12 +721,12 @@ def poll(st: dict | None = None) -> dict:
                 done["ignored"] += 1
                 continue
             parts = (cq.get("data") or "").split(":", 2)
-            if parts[0] not in ("ap", "ch", "ld", "sd"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
+            if parts[0] not in ("ap", "ch", "ld", "sd", "ms"):  # e.g. the company brain's bk: cards on this same bot: leave them to it
                 done["ignored"] += 1
                 continue
             note = "Done"
-            if len(parts) == 3 and parts[0] == "sd":  # sales desk card: taps.py saves a status and a hashed id only
-                sys.path.insert(0, str(ROOT / "00-hq" / "sales" / "desk")); note = __import__("taps").record(parts[1], parts[2])
+            if len(parts) == 3 and parts[0] in ("sd", "ms"):  # sales desk (sales/desk/taps.py) or money scout (money-scout/ms_taps.py) cards
+                sys.path.insert(0, str(ROOT / "00-hq" / ("sales/desk" if parts[0] == "sd" else "money-scout"))); note = __import__("taps" if parts[0] == "sd" else "ms_taps").record(parts[1], parts[2])
             elif len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
                 ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
                 key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]

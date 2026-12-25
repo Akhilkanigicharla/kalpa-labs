@@ -1,0 +1,1948 @@
+{
+ "at": "2026-12-25T12:36:21.067673+00:00",
+ "funnel": {
+  "found": 77,
+  "ideas": 60,
+  "new": 46,
+  "watch": 13,
+  "planned": 0,
+  "building": 0,
+  "launched": 0,
+  "won": 0,
+  "lost": 0,
+  "skipped": 0,
+  "blocked": 1
+ },
+ "ideas": [
+  {
+   "id": "MS0020",
+   "concept": "Canvas Browser",
+   "world": "b4",
+   "score": 71.7,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.667
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Power users, developers",
+   "how_earns": "Premium features, plugin marketplace",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50975131",
+     "title": "Show HN: A web browser for going down rabbit holes",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/apache/echarts",
+     "title": "echarts",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/paperjs/paper.js",
+     "title": "paper.js",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0010",
+   "concept": "Bot Fleet Orchestrator",
+   "world": "hq",
+   "score": 69.8,
+   "features": {
+    "demand": 1,
+    "revenue": 0.5,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Teams managing multiple bots",
+   "how_earns": "Subscription for orchestration and monitoring services",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/stablyai/orca",
+     "title": "orca",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0003",
+   "concept": "CLI Automation Tool",
+   "world": "hq",
+   "score": 67.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Developers and power users",
+   "how_earns": "License or subscription for advanced features",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/jackwener/OpenCLI",
+     "title": "OpenCLI",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/n8n-io/n8n",
+     "title": "n8n",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/Panniantong/Agent-Reach",
+     "title": "Agent-Reach",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/vercel-labs/agent-browser",
+     "title": "agent-browser",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0009",
+   "concept": "Low‑Code AI Automation",
+   "world": "hq",
+   "score": 67.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Businesses and IT teams",
+   "how_earns": "SaaS subscription for workflow automation and AI integrations",
+   "blocked_why": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/n8n-io/n8n",
+     "title": "n8n",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/eez-open/studio",
+     "title": "studio",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/TouK/nussknacker",
+     "title": "nussknacker",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/dotenx/dotenx",
+     "title": "dotenx",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0011",
+   "concept": "Managed AI Expert Team",
+   "world": "hq",
+   "score": 67.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Businesses needing AI support",
+   "how_earns": "Monthly fee for managed platform or self‑hosted deployment",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT",
+     "title": "AutoGPT",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0012",
+   "concept": "Collaborative AI Workspace",
+   "world": "hq",
+   "score": 67.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Teams building RAG pipelines",
+   "how_earns": "Subscription for workspace and advanced features",
+   "blocked_why": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/langgenius/dify",
+     "title": "dify",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/nexu-io/open-design",
+     "title": "open-design",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/AppFlowy-IO/AppFlowy",
+     "title": "AppFlowy",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0016",
+   "concept": "SFO Live Replica",
+   "world": "b4",
+   "score": 58.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Airport enthusiasts, tourism boards",
+   "how_earns": "Subscriptions, sponsorships, ads",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50681616",
+     "title": "Show HN: I made a tiny live replica of SFO",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0018",
+   "concept": "Wisdom AI Playground",
+   "world": "b6",
+   "score": 58.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Knowledge seekers",
+   "how_earns": "Subscriptions, pay‑per‑answer",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50927560",
+     "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0021",
+   "concept": "Portable Markdown",
+   "world": "b2",
+   "score": 58.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "individuals and teams needing PDF conversion",
+   "how_earns": "subscription for premium features",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50859578",
+     "title": "Portable Markdown – A PDF Alternative",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0043",
+   "concept": "LLM Leaderboard Service",
+   "world": "b1",
+   "score": 58.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "LLM developers, researchers, companies",
+   "how_earns": "subscription, API usage fees, sponsorship",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard",
+     "title": "Open LLM Leaderboard",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0047",
+   "concept": "Embedding Leaderboard SaaS",
+   "world": "hq",
+   "score": 58.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "NLP researchers, companies, data scientists",
+   "how_earns": "subscription, API access fees",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/mteb/leaderboard",
+     "title": "MTEB Leaderboard",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0005",
+   "concept": "Agent Performance Optimizer",
+   "world": "b4",
+   "score": 57.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Developers and enterprises using LLMs",
+   "how_earns": "Subscription or usage fees for optimization services",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/affaan-m/ECC",
+     "title": "ECC",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0008",
+   "concept": "Agent Knowledge Crawler",
+   "world": "b8",
+   "score": 57.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "Developers needing web data for agents",
+   "how_earns": "Pay‑per‑scrape or subscription for API access",
+   "blocked_why": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/firecrawl/firecrawl",
+     "title": "firecrawl",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0017",
+   "concept": "Domain Flipping Service",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Domain buyers",
+   "how_earns": "Domain sales",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50799160",
+     "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0019",
+   "concept": "HN Sentiment Analytics",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Investors, AI firms",
+   "how_earns": "Subscription reports, data API",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51026332",
+     "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0022",
+   "concept": "AI Attack Defense",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "enterprises protecting their systems",
+   "how_earns": "subscription for monitoring and mitigation services",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50914441",
+     "title": "AI attack tools are making margin calls on tech debt",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0023",
+   "concept": "AI Data Compliance",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "companies needing to prove data usage policies",
+   "how_earns": "consulting and audit reports",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51016411",
+     "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0037",
+   "concept": "AI Decision Log",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "SaaS companies using AI",
+   "how_earns": "subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+     "title": "Can you prove why your AI declined a customer?",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0042",
+   "concept": "DeepSite App Generator",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "developers",
+   "how_earns": "subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/enzostvs/deepsite",
+     "title": "DeepSite v4",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0044",
+   "concept": "AI Comic Generator",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "comic creators, hobbyists, publishers",
+   "how_earns": "subscription, pay‑per‑comic",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/jbilcke-hf/ai-comic-factory",
+     "title": "AI Comic Factory",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0045",
+   "concept": "Virtual Try‑On API",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "retailers, fashion brands, e‑commerce sites",
+   "how_earns": "subscription, per‑try‑on fee",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/Kwai-Kolors/Kolors-Virtual-Try-On",
+     "title": "Kolors Virtual Try-On",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0046",
+   "concept": "FLUX Image API",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "developers, designers, marketers",
+   "how_earns": "API usage fees, subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev",
+     "title": "FLUX.1 [dev]",
+     "ok": true
+    },
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell",
+     "title": "FLUX.1 [Schnell]",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0048",
+   "concept": "Mini DALL·E Service",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "artists, designers, hobbyists",
+   "how_earns": "pay‑per‑image, subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/dalle-mini/dalle-mini",
+     "title": "DALL·E mini",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0049",
+   "concept": "Illusion Art Generator",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "artists, hobbyists, content creators",
+   "how_earns": "pay‑per‑image, subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/AP123/IllusionDiffusion",
+     "title": "IllusionDiffusion",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0050",
+   "concept": "MusicGen Studio",
+   "world": "hq",
+   "score": 53.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "musicians and producers",
+   "how_earns": "subscription and pay‑per‑track",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/facebook/MusicGen",
+     "title": "MusicGen",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0006",
+   "concept": "AI Plugin Marketplace",
+   "world": "hq",
+   "score": 52.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "AI developers and teams building agents",
+   "how_earns": "Marketplace fees and subscription tiers for plugin hosting",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/deepseek-ai/deepseek-harness",
+     "title": "deepseek-harness",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0007",
+   "concept": "Learning AI Agent",
+   "world": "hq",
+   "score": 52.3,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Individuals and small teams",
+   "how_earns": "Monthly subscription for continuous learning and support",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/NousResearch/hermes-agent",
+     "title": "hermes-agent",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0060",
+   "concept": "Short Video Maker",
+   "world": "b3",
+   "score": 50.8,
+   "features": {
+    "demand": 0.5,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Content creators and marketers",
+   "how_earns": "Subscription or pay‑per‑video model",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "reels",
+     "url": "00-hq/research/reels-batch-2026-10-25.md",
+     "title": "Added 26 Oct (5 screenshots; HeyGem, freehire and HyperFrames already covered above)",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0014",
+   "concept": "Startup Growth Data",
+   "world": "hq",
+   "score": 46.8,
+   "features": {
+    "demand": 0.077,
+    "revenue": 0.5,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Investors, founders, marketers",
+   "how_earns": "Subscription or data license",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/yihui-dev/how-profitable-startups-grow",
+     "title": "how-profitable-startups-grow",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0004",
+   "concept": "AI Translator Extension",
+   "world": "b4",
+   "score": 46.4,
+   "features": {
+    "demand": 0.361,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "End users of translation service",
+   "how_earns": "Subscription or per‑use API fees",
+   "blocked_why": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/nextai-translator/nextai-translator",
+     "title": "nextai-translator",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0059",
+   "concept": "Hierarchical Bond Pricing Engine",
+   "world": "b8",
+   "score": 45.8,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.5,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Financial institutions and traders",
+   "how_earns": "Licensing or subscription fees",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.37911v1",
+     "title": "SHARP: Structured Hierarchical Agentic Reasoning for Corporate Bond Pricing",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0015",
+   "concept": "Backlink Submission Toolkit",
+   "world": "hq",
+   "score": 43.1,
+   "features": {
+    "demand": 0.029,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Indie hackers, marketers",
+   "how_earns": "Sell tool or subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/s87343472/backlink-pilot",
+     "title": "backlink-pilot",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0013",
+   "concept": "Software Income Playbooks",
+   "world": "hq",
+   "score": 42.8,
+   "features": {
+    "demand": 0.019,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Founders, agencies, automation builders",
+   "how_earns": "Sell playbooks or subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/cporter202/software-income-playbooks",
+     "title": "software-income-playbooks",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0026",
+   "concept": "Daily Venn Puzzles",
+   "world": "b4",
+   "score": 42.2,
+   "features": {
+    "demand": 0.155,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "learners and educators",
+   "how_earns": "subscription or ad revenue",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50682432",
+     "title": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0029",
+   "concept": "Startup Email Provider Insights",
+   "world": "hq",
+   "score": 41.8,
+   "features": {
+    "demand": 0.04,
+    "revenue": 0.5,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Indie startup founders and investors",
+   "how_earns": "Subscription or data licensing",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/which-email-providers-indie-startups-use-from-the-dns-records-of-11000-domains-3nj4",
+     "title": "Which email providers indie startups use, from the DNS records of 11,000 domains",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0024",
+   "concept": "Rooted Serverless",
+   "world": "b8",
+   "score": 41.6,
+   "features": {
+    "demand": 0.33,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "developers needing full control in serverless",
+   "how_earns": "subscription for managed platform",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50905886",
+     "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0032",
+   "concept": "Free Tools Marketplace",
+   "world": "b2",
+   "score": 39.0,
+   "features": {
+    "demand": 0.028,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Advertisers and tool developers",
+   "how_earns": "Ad revenue or premium tool features",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/tuloin/i-built-275-free-tools-google-sent-me-90-clicks-2j6b",
+     "title": "I built 275 free tools. Google sent me 90 clicks.",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0040",
+   "concept": "Shopify Audit Extension",
+   "world": "b4",
+   "score": 38.6,
+   "features": {
+    "demand": 0.012,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Shopify store owners",
+   "how_earns": "freemium subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/ferrazmichel/i-built-a-chrome-extension-that-audits-shopify-storefronts-466-installs-3-weekly-users-and-what-4bhk",
+     "title": "I built a Chrome extension that audits Shopify storefronts — 466 installs, 3 weekly users, and what that taught me",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0041",
+   "concept": "Zero‑Backend Form Filler",
+   "world": "b4",
+   "score": 38.4,
+   "features": {
+    "demand": 0.004,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "individual users",
+   "how_earns": "freemium",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/toepeople/why-i-built-a-zero-backend-chrome-extension-for-repetitive-form-filling-manifest-v3-notes-4lnc",
+     "title": "Why I Built a Zero-Backend Chrome Extension for Repetitive Form Filling (Manifest V3 Notes)",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0053",
+   "concept": "GateCheck Innovator",
+   "world": "b3",
+   "score": 38.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "startups and product teams",
+   "how_earns": "subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.40769v1",
+     "title": "All Gates Green: What Automated Checks Catch and Miss in an LLM Engine for Early-Stage Product Innovation",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0056",
+   "concept": "PerfAI Analyzer",
+   "world": "hq",
+   "score": 38.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "HPC developers and cloud providers",
+   "how_earns": "subscription and consulting",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.38436v2",
+     "title": "Agentic Performance Analysis of Heterogeneous and Large-Scale Parallel Applications",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0025",
+   "concept": "AI Gateway SaaS",
+   "world": "b2",
+   "score": 37.6,
+   "features": {
+    "demand": 0.172,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "companies routing AI traffic",
+   "how_earns": "subscription for gateway hosting",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50715415",
+     "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0028",
+   "concept": "Financed Phone Lock",
+   "world": "hq",
+   "score": 35.5,
+   "features": {
+    "demand": 0.288,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "consumers financing phones",
+   "how_earns": "financing fees and lock management",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50818115",
+     "title": "Apple launches iPhone which can be restricted remotely for missed payments",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0030",
+   "concept": "Product Update Email Templates",
+   "world": "b3",
+   "score": 33.8,
+   "features": {
+    "demand": 0.018,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Product managers and SaaS companies",
+   "how_earns": "Subscription or one‑time template purchase",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/notifizz/product-update-email-examples-4-real-emails-and-6-templates-with-their-in-app-version-4og9",
+     "title": "Product update email examples: 4 real emails and 6 templates, with their in-app version",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0038",
+   "concept": "Startup Café Newsletter",
+   "world": "hq",
+   "score": 33.6,
+   "features": {
+    "demand": 0.212,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "subscribers",
+   "how_earns": "subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/the-startup-cafe-weekly-edition-1-pull-up-a-chair-400",
+     "title": "The Startup Café Weekly ☕ Edition 1, pull up a chair",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0051",
+   "concept": "FAERS Insight",
+   "world": "b1",
+   "score": 33.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "pharmaceutical companies and regulatory agencies",
+   "how_earns": "data licensing and subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.41316v1",
+     "title": "Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0052",
+   "concept": "AeroChat Designer",
+   "world": "b3",
+   "score": 33.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "aerospace firms and design consultancies",
+   "how_earns": "subscription and consulting services",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.40937v1",
+     "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0054",
+   "concept": "AI HireGuard",
+   "world": "b3",
+   "score": 33.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "employers",
+   "how_earns": "subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.38607v1",
+     "title": "Adversarial Hiring",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0057",
+   "concept": "Agent Reputation Marketplace",
+   "world": "b3",
+   "score": 33.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Clients hiring agents",
+   "how_earns": "Commission on agent hiring fees",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.38047v1",
+     "title": "Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of Re-entry",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0001",
+   "concept": "SaaS Starter Kit",
+   "world": "hq",
+   "score": 29.9,
+   "features": {
+    "demand": 0.102,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Developers building multi‑tenant SaaS",
+   "how_earns": "License or subscription fees for the starter kit",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/kriasoft/react-starter-kit",
+     "title": "react-starter-kit",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0002",
+   "concept": "Free Tier Service Guide",
+   "world": "hq",
+   "score": 29.0,
+   "features": {
+    "demand": 0.067,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Sponsors or affiliate partners",
+   "how_earns": "Sponsorship or affiliate commissions",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "github",
+     "url": "https://github.com/255kb/stack-on-a-budget",
+     "title": "stack-on-a-budget",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0034",
+   "concept": "Zero‑Dependency Offline Tools",
+   "world": "hq",
+   "score": 28.6,
+   "features": {
+    "demand": 0.012,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Developers and users",
+   "how_earns": "One‑time purchase or donations",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/cmsmaster_tools/why-i-build-tiny-zero-dependency-offline-html-tools-instead-of-monthly-saas-4pc8",
+     "title": "Why I Build Tiny Zero-Dependency Offline HTML Tools Instead of Monthly SaaS",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0033",
+   "concept": "Anonymous Daily Positivity",
+   "world": "hq",
+   "score": 28.5,
+   "features": {
+    "demand": 0.008,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Users or advertisers",
+   "how_earns": "In‑app ads or premium subscription",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/ryuandjo/building-a-tiny-anonymous-one-good-thing-a-day-app-with-flutter-web-and-supabase-m0h",
+     "title": "Building a tiny anonymous \"one good thing a day\" app with Flutter web and Supabase",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0031",
+   "concept": "Analytics Service Comparison",
+   "world": "hq",
+   "score": 28.4,
+   "features": {
+    "demand": 0.004,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "SaaS founders and marketers",
+   "how_earns": "Affiliate links or sponsorship",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/cassidoo/comparing-analytics-services-fathom-vs-neatstats-3mj6",
+     "title": "Comparing analytics services: Fathom vs. NeatStats",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0036",
+   "concept": "Flow Markdown Editor",
+   "world": "hq",
+   "score": 28.4,
+   "features": {
+    "demand": 0.004,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "individual users",
+   "how_earns": "subscription or one‑time purchase",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/jonathan1988/i-built-my-own-markdown-editor-because-switching-apps-kept-breaking-my-flow-10no",
+     "title": "I Built My Own Markdown Editor Because Switching Apps Kept Breaking My Flow",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0039",
+   "concept": "Real‑Time Voice Dubber",
+   "world": "hq",
+   "score": 28.4,
+   "features": {
+    "demand": 0.004,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "content creators",
+   "how_earns": "subscription or per‑use fee",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/blackgirlbytes/voice-ai-beyond-conversations-building-a-real-time-dubber-2anf",
+     "title": "Voice AI Beyond Conversations: Building a Real-Time Dubber",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0035",
+   "concept": "Realtime Voice Echo Gate",
+   "world": "hq",
+   "score": 28.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Voice app developers",
+   "how_earns": "Subscription or usage fee",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/ootssu/an-echo-gate-for-realtime-voice-apps-035s-008-peak-3-buffers-5dnc",
+     "title": "An Echo Gate for Realtime Voice Apps: 0.35s, 0.08 Peak, 3 Buffers",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0055",
+   "concept": "BayesAgent",
+   "world": "hq",
+   "score": 28.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "businesses needing decision support",
+   "how_earns": "subscription and API usage",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.38526v1",
+     "title": "BayesReAct: A Sequential Decision-Making Framework for LLM Agents",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0058",
+   "concept": "LLM Transcript Verifier",
+   "world": "hq",
+   "score": 28.3,
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "new",
+   "money_quote": "",
+   "who_pays": "Enterprises using LLMs",
+   "how_earns": "Subscription to verification API",
+   "blocked_why": "",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.37918v1",
+     "title": "Putting Words in the Model's Mouth: Checking LLM Transcripts",
+     "ok": true
+    }
+   ]
+  },
+  {
+   "id": "MS0027",
+   "concept": "Heat Pump API Hub",
+   "world": "hq",
+   "score": 0.0,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "stage": "blocked",
+   "money_quote": "",
+   "who_pays": "smart home integrators",
+   "how_earns": "API usage fees",
+   "blocked_why": "blocked by Kalpa rules: pump",
+   "licence_note": "",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51005157",
+     "title": "Bosch launches official heat pump APIs for local and remote access",
+     "ok": true
+    }
+   ]
+  }
+ ],
+ "sources": [
+  {
+   "name": "github",
+   "budget": 18,
+   "finds": 24,
+   "planned": 0,
+   "wins": 0
+  },
+  {
+   "name": "hn",
+   "budget": 19,
+   "finds": 16,
+   "planned": 0,
+   "wins": 0
+  },
+  {
+   "name": "reddit",
+   "budget": 20
+  },
+  {
+   "name": "devto",
+   "budget": 12,
+   "finds": 15,
+   "planned": 0,
+   "wins": 0
+  },
+  {
+   "name": "huggingface",
+   "budget": 8,
+   "finds": 10,
+   "planned": 0,
+   "wins": 0
+  },
+  {
+   "name": "arxiv",
+   "budget": 8,
+   "finds": 10,
+   "planned": 0,
+   "wins": 0
+  },
+  {
+   "name": "reels",
+   "budget": 19,
+   "finds": 2,
+   "planned": 0,
+   "wins": 0
+  }
+ ],
+ "weights": {
+  "demand": 0.25,
+  "revenue": 0.25,
+  "competition": 0.1,
+  "cost": 0.15,
+  "fit": 0.15,
+  "proof": 0.1
+ },
+ "notes": [
+  "reddit r/SideProject: HTTP 403",
+  "reddit r/SaaS: HTTP 403",
+  "reddit r/microsaas: HTTP 403",
+  "reddit r/EntrepreneurRideAlong: HTTP 403",
+  "reddit r/indiehackers: HTTP 403",
+  "reddit r/chrome_extensions: HTTP 403"
+ ]
+}

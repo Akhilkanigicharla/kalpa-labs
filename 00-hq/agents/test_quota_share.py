@@ -24,9 +24,9 @@ class Share(unittest.TestCase):
     def test_teams_stop_at_60_percent_and_the_builder_goes_on(self):
         self.assertFalse(self.full("marketing", OR, "x:free", 29))
         self.assertTrue(self.full("marketing", OR, "x:free", 30))
-        for w in ("autoship", "ceo", "brain"):
-            self.assertFalse(self.full(w, OR, "x:free", 49))
-            self.assertTrue(self.full(w, OR, "x:free", 50))
+        for w in ("autoship", "ceo", "brain"):  # 85%: the last 15% is Akhil's (25 Dec 2026)
+            self.assertFalse(self.full(w, OR, "x:free", 41))
+            self.assertTrue(self.full(w, OR, "x:free", 42))
 
     def test_marketing_keeps_its_own_part_of_the_teams_share(self):
         self.assertTrue(self.full("b2", OR, "x:free", 22))   # other teams stop at 45% of 50

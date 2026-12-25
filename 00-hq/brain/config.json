@@ -6,13 +6,16 @@
     "plan": "09:40",
     "report": "20:45",
     "agents": "09:30",
-    "company": "08:15"
+    "company": "08:15",
+    "jobs_am": "08:05",
+    "jobs_pm": "20:05"
   },
   "every_min": {
     "heal": 15,
     "watch": 60,
     "kb": 180,
-    "notion": 15
+    "notion": 15,
+    "record": 30
   },
   "heal": {
     "rerun_allow": [
@@ -53,7 +56,8 @@
   "gated_dispatch": {
     "autoship-deploy.yml": "deploy the checked site changes to the live website",
     "n8n-oracle-deploy.yml": "update n8n and the on-time timer on the Oracle server",
-    "oracle-coder-deploy.yml": "update the night-shift coder on the Oracle server"
+    "oracle-coder-deploy.yml": "update the night-shift coder on the Oracle server",
+    "brain-undo.yml": "25 Dec 2026 (Akhil's yes without Claude): when main is red after a change merged on his Yes, the brain asks him; on his Yes this puts a revert of exactly that merge commit on main (merge_card.py). Never automatic."
   },
   "never_touch": [
     "deals-poster.yml",
@@ -70,7 +74,8 @@
     "map-story-orders.yml",
     "db-backup.yml",
     "llm-router.yml",
-    "cf-timer-deploy.yml"
+    "cf-timer-deploy.yml",
+    "brain-ready.yml"
   ],
   "limits": {
     "writes_per_day": 30,
@@ -148,7 +153,8 @@
         "family": "alibaba",
         "day_cap": 300,
         "max_chars": 24000,
-        "local": true
+        "local": true,
+        "bills": "CLOUDFLARE_API_TOKEN"
       },
       "glm-zai": {
         "key": "ZAI_API_KEY",
@@ -289,6 +295,10 @@
         "advisory"
       ],
       "proof": "(PR \\d+ merged|file [\\w./-]+ \\(judges passed it\\))"
+    },
+    "brain-undo.yml": {
+      "pr": "\\d{1,6}",
+      "sha": "[0-9a-f]{40}"
     }
   },
   "agents": {
@@ -360,7 +370,11 @@
     "per_day": 10
   },
   "hands": {
-    "brain-task.yml": "24 Dec 2026, Akhil: 'I want company brain to run take tasks'. The brain's hands for the open-work list (task_intake.py): add a job he typed (/task), hand a team job to its queue, mark a job done with proof. Not on the planner's menu."
+    "brain-task.yml": "24 Dec 2026, Akhil: 'I want company brain to run take tasks'. The brain's hands for the open-work list (task_intake.py): add a job he typed (/task), hand a team job to its queue, mark a job done with proof. Not on the planner's menu.",
+    "smoke.yml": "25 Dec 2026, Akhil: 'ask brain to do a thorough check'. The job check (jobs_watch.py) starts it once when its newest slot was missed.",
+    "n8n-watchdog.yml": "Same job check: the n8n watchdog, started once when GitHub missed its slot (8 of 94 on time, 23-25 Dec).",
+    "notion-sync.yml": "Same job check: the Notion sync, started once when GitHub missed its slot.",
+    "brain-kb.yml": "Same job check: the brain's knowledge rebuild, started once when GitHub missed its slot."
   },
   "company": {
     "_why": "Akhil's own decisions about selling, by money-map id: the morning message shows them as the reason a page is shut, and flags a page that still takes payments against his word. Update a line the day he changes it.",

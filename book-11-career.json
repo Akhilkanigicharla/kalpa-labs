@@ -1,19 +1,17 @@
 {
  "id": "book-11-career",
- "title": "Book 11 of 22: Career and job success workbook. Publish 7 Feb 2027, only after Akhil's yes",
+ "title": "HELD. Book 11 of 22: Career and job success workbook",
  "status": "open",
- "touched": "2026-12-25T06:47:17+00:00",
- "due": "2027-01-31",
+ "touched": "2026-12-25T07:54:42+00:00",
  "next": [
-  "Job search workbook, raw material: 40 common interview questions, for each what the interviewer is really checking, the parts a good answer has, and one follow-up question; then a list of 30 achievement prompts for people who think they have none.",
-  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.",
-  "Dates: draft 31 Jan, buyer check 3 Feb, shown to Akhil 5 Feb."
+  "Not started until the store's own pages are checked for demand. Free teams: write nothing for it.",
+  "Later: Job search workbook, raw material: 40 common interview questions, for each what the interviewer is really checking, the parts a good answer has, and one follow-up question; then a list of 30 achievement prompts for people who think they have none.",
+  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes."
  ],
- "waits": "team",
+ "waits": "claude",
  "world": "b5",
  "role": "content-editor",
  "checker": "content-fact-checker",
  "proof": "every numbered part is there, no invented fact",
- "start": "2026-12-26",
  "at": "2026-12-25T06:47:17+00:00"
 }

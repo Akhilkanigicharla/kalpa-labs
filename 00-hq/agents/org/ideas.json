@@ -2899,6 +2899,38 @@
    "rice": 0.0,
    "id": "IDEA0181",
    "at": "2026-12-25T15:58:08Z"
+  },
+  {
+   "title": "Implement Automated Quality Gating for Prototype Outputs",
+   "kind": "reliability",
+   "why": "The Prototype Engineer has the highest volume (49 tasks) but the lowest success rate (21/49 ~43%) and lowest rating (3.0 stars). This indicates a significant reliability gap where nearly half of the generated prototypes are not 'good'. Implementing an automated validation step (unit tests, linting, or basic functional checks) before delivery would filter out low-quality outputs, reducing rework and improving customer trust in the 'exam kits' and 'small apps' offerings.",
+   "by": "rnd-gate",
+   "reach": 1000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0182",
+   "at": "2026-12-25T16:25:26Z"
+  },
+  {
+   "title": "Launch 'BotBhai' API for Chatbot Integration",
+   "kind": "api",
+   "why": "Kalpa Labs sells BotBhai chatbots worldwide. Converting this existing product line into a sellable API allows developers to integrate chatbot capabilities into their own applications, creating a new recurring revenue stream. This leverages the existing 'BotBhai' asset mentioned in the profile to expand beyond direct sales to a B2B developer audience.",
+   "by": "rnd-gate",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0183",
+   "at": "2026-12-25T16:25:26Z"
   }
  ]
 }

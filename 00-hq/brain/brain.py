@@ -93,8 +93,8 @@ class State:
             os.replace(self.path + ".tmp", self.path)
 
     def today(self, key):
-        """Per-day counters (UTC day), reset at midnight."""
-        day = now_utc().strftime("%Y-%m-%d")
+        """Per-day counters, reset at midnight IST."""
+        day = now_utc().astimezone(IST).strftime("%Y-%m-%d")  # Akhil's day (IST), not the server's UTC day
         if self.d["day"].get("date") != day:
             self.d["day"] = {"date": day}
         return self.d["day"].get(key, 0)
@@ -747,7 +747,7 @@ class Brain(Talk, Company):
         km = self.kb.meta()
         if km:
             lines.append(f"Knowledge: {km.get('pieces')} pieces from {km.get('docs')} docs and {km.get('prs')} merged PRs, built {km.get('built', '')[:10]}.")
-        lines.append(f"Free-model calls today: {sum((self.st.d['llm'].get('calls') or {}).values())}. Claude used: none.")
+        lines.append(f"Free-model calls today: {self.st.d['llm'].get('total', 0)}. Claude used: none.")
         return "\n".join(lines)
 
     def report(self):

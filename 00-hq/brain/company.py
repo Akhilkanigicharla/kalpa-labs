@@ -63,7 +63,7 @@ class Company:
 
     def log_line(self, line):
         act = self.st.d.setdefault("activity", [])
-        act.append({"at": now_utc().isoformat()[:16], "what": line[:240]})
+        act.append({"at": now_utc().astimezone(IST).strftime("%Y-%m-%d %H:%M IST"), "what": line[:240]})
         del act[:-200]
         return line
 
@@ -103,7 +103,7 @@ class Company:
                     done = []
                     if self._try(lambda: self.gh.dispatch("brain-task.yml", inputs={"cmd": "team", "id": jid}),
                                  f"handed {jid} to the {job.get('world')} team", done):
-                        rec["handed"] = now_utc().isoformat()[:16]
+                        rec["handed"] = now_utc().astimezone(IST).strftime("%Y-%m-%d %H:%M IST")
                     self.log_line(done[0] if done else f"could not hand {jid} out")
             if proof:
                 done = []
@@ -284,7 +284,7 @@ class Company:
             if re.search(rx, words, re.I):
                 waits, world = w, team
                 break
-        jid = (re.sub(r"[^a-z0-9]+", "-", words.lower()).strip("-")[:40] or "job") + now_utc().strftime("-%m%d%H%M")
+        jid = (re.sub(r"[^a-z0-9]+", "-", words.lower()).strip("-")[:40] or "job") + now_utc().astimezone(IST).strftime("-%m%d%H%M")
         if re.search(r"[\w.+-]+@[\w-]+\.\w|\+?\d[\d -]{9,}", words):
             return self.say("Not added: it has an e-mail address or a phone number, and the work list is public. Say it without them.")
         done = []

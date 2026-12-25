@@ -104,7 +104,8 @@
         "model": "gemini-3.8-flash",
         "family": "google",
         "day_cap": 30,
-        "max_chars": 300000
+        "max_chars": 300000,
+        "resets": "pacific"
       },
       "gemma31": {
         "key": "GEMINI_API_KEY",
@@ -112,7 +113,8 @@
         "model": "gemma-4-31b-it",
         "family": "google",
         "day_cap": 200,
-        "max_chars": 90000
+        "max_chars": 90000,
+        "resets": "pacific"
       },
       "flash-lite": {
         "key": "GEMINI_API_KEY",
@@ -120,7 +122,8 @@
         "model": "gemini-3.5-flash-lite",
         "family": "google",
         "day_cap": 120,
-        "max_chars": 300000
+        "max_chars": 300000,
+        "resets": "pacific"
       },
       "gptoss-cf": {
         "key": "CLOUDFLARE_API_TOKEN",

@@ -4,7 +4,21 @@ from concurrent.futures import FIRST_COMPLETED, ThreadPoolExecutor, wait
 from datetime import timedelta
 
 import llm_errors
-from util import http, iso, now_utc, parse_ts
+from util import IST, http, iso, now_utc, parse_ts
+
+try:
+    from zoneinfo import ZoneInfo
+    PACIFIC = ZoneInfo("America/Los_Angeles")
+except Exception:  # noqa: BLE001  (no tz database: Pacific standard time)
+    from datetime import timezone
+    PACIFIC = timezone(timedelta(hours=-8))
+
+
+def provider_day(m, now=None):
+    """The day a model's free daily limit belongs to, on its provider's own clock (25 Dec 2026, Akhil: "Fix the time in
+    all the brains"): Gemini resets at midnight Pacific; Cloudflare, OpenRouter and the rest at 00:00 UTC."""
+    now = now or now_utc()
+    return (now.astimezone(PACIFIC) if m.get("resets") == "pacific" else now).strftime("%Y-%m-%d")
 
 
 # ---------------------------------------------------------------- free models: hosted pool -> local model -> rules
@@ -24,10 +38,19 @@ class Models:
         self.sleep = time.sleep
 
     def _day(self):
-        day = now_utc().strftime("%Y-%m-%d")
-        if self.state.d["llm"].get("date") != day:
-            self.state.d["llm"] = {"date": day, "calls": {}, "cool": {}}
-        return self.state.d["llm"]
+        """Call counts. Each model's count resets on its provider's day (provider_day); the brain's own total cap and
+        "today" are Akhil's day in IST."""
+        d, today = self.state.d.setdefault("llm", {}), now_utc().astimezone(IST).strftime("%Y-%m-%d")
+        for k, v in (("calls", {}), ("cool", {}), ("day_of", {})):
+            d.setdefault(k, v)
+        if d.get("date") != today:
+            d["date"], d["total"] = today, 0
+        for m in self.models.values():
+            name, pday = m["model"], provider_day(m)
+            if d["day_of"].get(name) != pday:
+                d["day_of"][name], d["calls"][name] = pday, 0
+        d.setdefault("total", sum(d["calls"].values()))
+        return d
 
     @staticmethod
     def cool_minutes(status, body):
@@ -58,7 +81,7 @@ class Models:
         m, day = self.models.get(mid), self._day()
         cool = day["cool"].get(m["model"]) if m else None
         return bool(m and self.env.get(m["key"]) and day["calls"].get(m["model"], 0) < m.get("day_cap", 10)
-                    and not (cool and parse_ts(cool) > now_utc()) and sum(day["calls"].values()) < self.cap)
+                    and not (cool and parse_ts(cool) > now_utc()) and day["total"] < self.cap)
 
     def ask(self, messages, max_tokens=1500, job="plan", avoid=None, trim=False, partial_ok=False, local=None, quick=False,
             only=None):
@@ -93,7 +116,7 @@ class Models:
         (24 Dec 2026, "getting very slow response": a busy Gemma waited, retried, then wrote 1,600 tokens). only: these
         model ids, in this order (the council asks one named model at a time)."""
         day = self._day()
-        if sum(day["calls"].values()) >= self.cap:
+        if day["total"] >= self.cap:
             return None, None
         size = sum(len(m.get("content", "")) for m in messages)
         for m in ([dict(self.models[i], id=i) for i in only if i in self.models] if only else self.chain(job)):
@@ -126,9 +149,10 @@ class Models:
                 pay["reasoning_effort"] = "low"
             for attempt in (1, 2):  # a second try only for a failure worth retrying (llm_errors.py, DeepSeek Harness)
                 day["calls"][name] = day["calls"].get(name, 0) + 1
+                day["total"] = day.get("total", 0) + 1
                 st, body = self.call("POST", url, {"Authorization": f"Bearer {key}"}, body=pay,
                                      timeout=240 if m.get("local") else 20 if quick else 90, tries=1)
-                more = not quick and attempt == 1 and day["calls"][name] < m.get("day_cap", 10) and sum(day["calls"].values()) < self.cap
+                more = not quick and attempt == 1 and day["calls"][name] < m.get("day_cap", 10) and day["total"] < self.cap
                 if st == 200:
                     choice = (body.get("choices") or [{}])[0]
                     text = re.sub(r"<think>[\s\S]*?</think>", "", (choice.get("message") or {}).get("content") or "").strip()

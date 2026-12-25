@@ -3203,6 +3203,38 @@
    "rice": 0.0,
    "id": "IDEA0200",
    "at": "2026-12-25T21:57:58Z"
+  },
+  {
+   "title": "Kalpa Trend Insights API",
+   "kind": "api",
+   "why": "Trend scout generated 56 tasks with 32 marked good, indicating a strong internal capability to identify market trends. Packaging this as a sellable API lets external developers and marketers subscribe to fresh trend data, turning an internal research strength into recurring revenue.",
+   "by": "rnd-gate",
+   "reach": 5000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0201",
+   "at": "2026-12-25T22:27:37Z"
+  },
+  {
+   "title": "Prototype Quality Assurance Process",
+   "kind": "process",
+   "why": "Prototype engineer logged 49 tasks but only 21 were good (≈43% success). Instituting a formal QA checklist and automated testing pipeline will raise the good‑prototype ratio, reduce re‑work, and stop lost sales caused by unreliable product demos.",
+   "by": "rnd-gate",
+   "reach": 200.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0202",
+   "at": "2026-12-25T22:27:37Z"
   }
  ]
 }

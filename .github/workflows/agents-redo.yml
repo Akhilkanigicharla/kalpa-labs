@@ -51,12 +51,10 @@ jobs:
           if [ -s /tmp/out/files.txt ]; then xargs python3 00-hq/agents/claims_check.py tab-lifeboat-facts.md < /tmp/out/files.txt | tee /tmp/out/claims-check.txt || true; fi
           cp 00-hq/knowledge/REDO-b4-* /tmp/out/ 2>/dev/null || true
           cp 00-hq/tasks/b4.json /tmp/out/
-      - name: Results to the agents-redo-preview branch (drafts only, nothing published)
+      - name: Results to the agents-redo-preview branch (drafts only, nothing published; only the results, never a copy of the repo)
         run: |
-          git config user.name "kalpa-agents"
-          git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
-          git checkout --orphan agents-redo-preview
-          git rm -rq --cached . && git clean -fdqx
-          cp -r /tmp/out/. .
+          url="$(git remote get-url origin)"; auth="$(git config --get http.https://github.com/.extraheader)"
+          cd "$(mktemp -d)" && git init -q && cp -r /tmp/out/. .
+          git config user.name "kalpa-agents" && git config user.email "84580207+Akhilkanigicharla@users.noreply.github.com"
           git add . && git commit -qm "agents redo: Tab Lifeboat drafts ${GITHUB_SHA::8}"
-          git push -f origin agents-redo-preview
+          git -c http.https://github.com/.extraheader="$auth" push -fq "$url" HEAD:refs/heads/agents-redo-preview

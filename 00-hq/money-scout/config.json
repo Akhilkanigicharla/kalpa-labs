@@ -1,0 +1,34 @@
+{
+ "_about": "Money scout (A583, 23 Dec 2026). Akhil: 'our agent need to come up with ideas like this to earn money ... a sample which I given for self improving'. Sources are free, public and need no login. Weights start here and are then learned (weights.json). Every number in an idea card comes from its source page.",
+ "sources": {
+  "github": {"budget": 25, "queries": ["topic:saas stars:>200 pushed:>{since}", "topic:chrome-extension stars:>100 pushed:>{since}", "topic:ai-agents stars:>300 pushed:>{since}", "topic:automation stars:>300 pushed:>{since}", "topic:micro-saas stars:>50", "topic:indie-hacker stars:>50"]},
+  "hn": {"budget": 25, "queries": ["Show HN", "MRR", "paying customers", "launched", "side project revenue"]},
+  "reddit": {"budget": 20, "subs": ["SideProject", "SaaS", "microsaas", "EntrepreneurRideAlong", "indiehackers", "chrome_extensions"]},
+  "devto": {"budget": 15, "tags": ["saas", "sideprojects", "indiehackers", "startup", "chromeextension"]},
+  "huggingface": {"budget": 10},
+  "arxiv": {"budget": 10, "query": "cat:cs.AI AND (abs:agent OR abs:automation) AND (abs:business OR abs:commerce OR abs:marketing OR abs:sales)"},
+  "reels": {"budget": 20, "glob": "00-hq/research/reels*.md"}
+ },
+ "weights": {"demand": 0.25, "revenue": 0.25, "competition": 0.10, "cost": 0.15, "fit": 0.15, "proof": 0.10},
+ "min_sources_to_plan": 3,
+ "plan_top": 3,
+ "measure_days": 14,
+ "learning_rate": 0.1,
+ "law_block": {
+  "_how": "Score zero, never planned. Kalpa rules: no trading advice or signals (SEBI), no gambling, no bulk cold messaging, no scraping people's personal data, no adult content, no fake reviews or followers, no crypto token sales.",
+  "words": ["trading signal", "stock tips", "forex signal", "copy trading", "betting", "casino", "gambling", "mass dm", "bulk sms", "bulk whatsapp", "cold email blast", "email scraper", "scrape linkedin", "lead scraper", "adult", "nsfw", "onlyfans", "fake reviews", "buy followers", "follower bot", "token sale", "presale", "airdrop farming", "pump"]
+ },
+ "paid_needed": ["requires openai api", "openai api key", "claude pro", "chatgpt plus", "paid api", "anthropic api key", "gpt-4 api", "enterprise license"],
+ "copyleft": ["AGPL", "GPL", "SSPL", "BUSL", "Commons Clause", "Elastic License"],
+ "fit_words": {
+  "b1": ["salon", "clinic", "gym", "booking", "whatsapp", "local business", "appointment", "chatbot"],
+  "b2": ["photo", "image", "passport photo", "background", "pdf", "invoice", "job card", "repair"],
+  "b3": ["exam", "study", "notes", "flashcard", "quiz", "student", "tutor", "course", "learning"],
+  "b4": ["chrome extension", "browser", "tabs", "productivity", "bookmark", "extension"],
+  "b5": ["deals", "affiliate", "coupon", "price tracker", "cashback"],
+  "b6": ["llm cost", "ai cost", "guardrail", "compliance", "dpdp", "gdpr", "audit"],
+  "b8": ["qr", "map", "chart", "pin", "micro app", "template"],
+  "hq": ["ai agent", "automation", "n8n", "workflow", "sales", "lead", "marketing", "seo", "newsletter"]
+ },
+ "stack_words": ["python", "javascript", "typescript", "html", "netlify", "github actions", "telegram", "n8n", "open source", "self-hosted", "chrome extension", "free tier"]
+}

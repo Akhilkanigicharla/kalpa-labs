@@ -29,6 +29,7 @@ import org  # noqa: E402
 PATH = os.path.join(HERE, "ideas.json")
 IMPACT = {3, 2, 1, 0.5, 0.25}
 URL = re.compile(r"https?://[^\s)>\]\"']+")
+FAKE = re.compile(r"https?://(?:[^/]*\.)?(?:example\.(?:com|org|net)|localhost|internal\.[a-z.]+|kalpa\.com|[^/]+\.(?:test|invalid|local))(?:[/:?#]|$)", re.I)
 KINDS = {"api", "app", "extension", "kit", "service", "content", "process", "reliability", "other"}
 
 
@@ -68,7 +69,7 @@ def validate(raw, role_id):
         probs.append("impact must be 3, 2, 1, 0.5 or 0.25")
     if not 0 < conf <= 1:
         probs.append("confidence must be above 0 and at most 1")
-    srcs = sorted(set(URL.findall(" ".join(map(str, raw.get("sources") or [])))))
+    srcs = sorted(u for u in set(URL.findall(" ".join(map(str, raw.get("sources") or [])))) if not FAKE.search(u))  # 24 Dec: models invented internal.kalpa.com
     issues = org.gate_check(None, json.dumps(raw, ensure_ascii=False))  # no secrets, address or repo link, ever
     probs += issues
     idea = {"title": title, "kind": kind, "why": str(raw.get("why", ""))[:500], "by": role_id, "reach": max(0.0, reach), "impact": impact,
@@ -119,7 +120,8 @@ IDEA_PROMPT = ("You are the {name} of Kalpa Labs (exam kits, browser extensions,
                "more reliable or earn more money (a sellable API, an app, a new offer, a fix that stops lost sales). Use only facts in the "
                "results or a source you can link. Answer ONLY a JSON list: [{{\"title\":..., \"kind\": one of {kinds}, \"why\":..., "
                "\"reach\": users per month (number), \"impact\": 3|2|1|0.5|0.25, \"confidence\": 0.5|0.8|1, \"effort_weeks\": number, "
-               "\"sources\": [links], \"revenue_month_inr\": number or null}}]. No link = it will be kept as 'needs data'.")
+               "\"sources\": [links], \"revenue_month_inr\": number or null}}]. No link = it will be kept as 'needs data'. Never invent a link: "
+               "every link is opened by code, and a made-up one is removed.")
 
 
 def generate(dept, env, post=None, results="", path=PATH):

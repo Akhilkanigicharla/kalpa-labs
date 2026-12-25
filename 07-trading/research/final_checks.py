@@ -170,10 +170,12 @@ def main(path):
         bal = 9748.40 + np.cumsum(pd.Series((r * lot * t.risk_px.values * 100.0 - 20.0 * lot)[test], index=pd.DatetimeIndex(idx[e][test])).sort_index())
         print("LOWEST", name, json.dumps(dict(start="2018-01-01 at 9748.40, double costs, broker lots", lowest=round(float(bal.min())), on=str(bal.idxmin().date()),
               end=round(float(bal.iloc[-1])))), flush=True)
-    last12 = tin >= np.datetime64("2025-12-25"); e = np.minimum(np.searchsorted(idx, ebs[2]), len(idx) - 1)
-    for tag, fm in (("a) as now", "ea"), ("b) 0.01 when the 1x size would have traded", "b"), ("c) 0.01 on every setup, 2% cap", "c")):
-        lot = capped(t, np.where(last12, ea_lots(t, ebs[3], 9748.40, fm), 0.0), e, idx, 9748.40)
-        print("SIZERTABLE", tag, json.dumps(lot_row(t, ebs[0], e, lot, last12, idx)), flush=True)
+    e = np.minimum(np.searchsorted(idx, ebs[2]), len(idx) - 1)
+    for span, mk in (("last 12 months", tin >= np.datetime64("2025-12-25")), ("2018-2026", test),
+                     ("2018-2024", test & (tin < np.datetime64("2025-01-01"))), ("2025-2026 weak check", tin >= np.datetime64("2025-01-01"))):
+        for tag, fm in (("a) as now", "ea"), ("b) 0.01 when the 1x size would have traded", "b"), ("c) 0.01 on every setup, 2% cap", "c")):
+            lot = capped(t, np.where(mk, ea_lots(t, ebs[3], 9748.40, fm), 0.0), e, idx, 9748.40)
+            print("SIZERTABLE", span, "|", tag, json.dumps(lot_row(t, ebs[0], e, lot, mk, idx)), flush=True)
     # leftovers and gaps, v2.5, his rule and v2.2
     R, P, E, K, B = res["v2.5"]
     lotk = t.risk_px.values * t.lot.values * 100.0

@@ -1,0 +1,38 @@
+# A571: one-time start of the skill-distill before/after run (PR 238) at 5:32 AM IST on 26 Dec 2026, before the live agents
+# use the day's free model share. Two backup slots, because GitHub can drop a cron slot; the first one that runs starts the
+# distill run once and switches this timer off. On any other date it only switches itself off.
+name: Agent skill distill timer (26 Dec 2026, once)
+on:
+  schedule:
+    - cron: "2 0 26 12 *"   # 00:02 UTC = 05:32 IST
+    - cron: "17 0 26 12 *"
+    - cron: "32 0 26 12 *"
+  workflow_dispatch:
+permissions:
+  actions: write
+  contents: read
+concurrency: { group: agent-distill-timer, cancel-in-progress: false }
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start the distill run once, then switch this timer off
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT: ${{ github.event_name }}
+          BRANCH: research/reel-skill-distill-2026-12-23
+        run: |
+          if [ "$EVENT" = schedule ] && [ "$(date -u +%F)" != "2026-12-26" ]; then
+            echo "Not 26 Dec 2026: switching the timer off."; gh workflow disable agent-distill-timer.yml -R "$REPO"; exit 0
+          fi
+          ref="$BRANCH"; gh api "repos/$REPO/branches/$BRANCH" --silent 2>/dev/null || ref=main  # PR 238 merged: the workflow is on main
+          started=$(gh run list -R "$REPO" -w agent-distill.yml -e workflow_dispatch --created ">=$(date -u +%F)" --json databaseId -q length)
+          if [ "${started:-0}" = 0 ]; then
+            gh workflow run agent-distill.yml -R "$REPO" --ref "$ref" -f case=desk -f max_iter=2 -f trials=2
+            echo "Started the distill run on $ref."
+          else
+            echo "A distill run already started today: nothing to do."
+          fi
+          gh workflow disable agent-distill-timer.yml -R "$REPO"

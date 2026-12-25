@@ -3985,7 +3985,7 @@
   "role": "product-pm-kits",
   "checker": "product-gate",
   "proof": "a gap list with an accept or reject line for each",
-  "updated": "2026-12-25T14:20:43Z",
+  "updated": "2026-12-25T14:52:35Z",
   "kind": "reasoning",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-20b",

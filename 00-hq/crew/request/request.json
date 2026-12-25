@@ -1,0 +1,25 @@
+{
+ "id": "A625",
+ "title": "Free-model reset clock, and tests that run only where a change can break something",
+ "words": [
+  "Check all"
+ ],
+ "commit": "a42e84b10424a8ee14157c263ed5f5308044a270",
+ "rounds": [],
+ "built": "Two changes. (1) quota_clock.py decides when a used-up free AI model may be asked again. Marks written by older code (a list, or a date ending in T23:59:59Z) are dropped, because they kept healthy models shut for a whole day. (2) ci_worlds.py picks which world test jobs a pull request runs; main, hand-started runs and the builder's gate run all. day_record.py counts a day's jobs from the queues in git: finished needs proof. A checkout step in agents.yml gives up after 4 minutes.",
+ "tested": [
+  "test_quota_clock.py: the real case of 25 December, both model marks",
+  "a simulation on that day's real usage files: both Groq models go from shut to open for every team",
+  "test_ci_worlds.py: the map agrees with quality.yml, and a scan of the code fails when a world reads a folder that is not mapped",
+  "test_day_record.py: counts, India time zone, an empty day"
+ ],
+ "files": [
+  "00-hq/agents/quota_clock.py",
+  "00-hq/agents/runner.py:285-345",
+  "00-hq/agents/runner.py:360-440",
+  "00-hq/tools/ci_worlds.py",
+  "00-hq/tools/test_ci_worlds.py",
+  "00-hq/tools/day_record.py",
+  ".github/workflows/quality.yml:1-75"
+ ]
+}

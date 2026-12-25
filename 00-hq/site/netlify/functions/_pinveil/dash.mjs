@@ -151,7 +151,7 @@ export async function dash(ctx, req, route) {
     if (idx && idx.modified === false) fail(409, "passkey_exists", "This passkey is already in use.");
     let owner;
     if (c.oid) owner = await cas(store, "owner/" + oid, (o) => {
-      if (!o) fail(404, "not_found", "Account not found.");
+      if (!o) fail(404, "not_found", "Could not complete passkey registration.");
       const n = { ...o, creds: [...(o.creds || []), cred].slice(0, MAX_PASSKEYS) };
       return { value: n, out: n };
     });

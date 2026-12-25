@@ -28,3 +28,21 @@ it is good. The demo's own trades from 28 December are the first clean evidence.
 **What goes on the demo:** he has ordered the brain on. The version with the higher profit divided by worst drop over 2017-2024
 at double costs is offered for Monday. If every version is worse than the demo's v2.6b on both profit and worst drop, he is told
 that before it is installed. Real money is not part of this.
+
+## Result (workflow run 51787036297, 25 Dec 2026, simulated on a fixed $10,000)
+| Version | 2017-24, double costs | worst drop | losing trades | losing years of 8 | 2025-26, double costs | 2017-24, normal costs | 2025-26, normal costs |
+|---|---|---|---|---|---|---|---|
+| Demo v2.6b (his rule + lot sizer) | -2,544 | 3,282 | 2,672 of 6,845 | 5 | -128 | -286 | -28 |
+| His rule alone, normal lots | -4,331 | 4,578 | 3,065 of 7,866 | 7 | +147 | -1,652 | +343 |
+| T0169 final brain, 0.5x-1.5x | -3,676 | 4,225 | 3,092 of 7,955 | 6 | +909 | -648 | +1,154 |
+| T0170 final brain, up to 3x | -3,354 | 4,298 | 3,086 of 7,942 | 6 | +1,093 | -201 | +1,344 |
+| T0171 T0169 + 3 setups | -4,503 | 4,711 | 3,611 of 9,531 | 6 | +53 | -1,166 | +477 |
+| T0172 T0170 + 3 setups (v2.7 preset) | -4,195 | 4,729 | 3,606 of 9,515 | 6 | +237 | -734 | +667 |
+
+- Over 2017-2024 at double costs every version loses more, with a deeper drop, than v2.6b. That is a fail by the rule above. It goes
+  on the demo because Akhil ordered it, and he is told this first.
+- The scores carry some information: rank correlation 0.044 (2017-24) and 0.098 (2025-26); T0169 beats 98 of 100 copies of itself
+  with shuffled scores. The edge is smaller than the trading costs.
+- VWAP fail M5 and EMT M5 average -0.23R a trade after double costs, Friend SMC M15 +0.02R.
+- Look-ahead test: 80 trades, no input changed when later prices were replaced by rubbish. EA reader against LightGBM: gap 0.
+- The preset follows "Install all": up to 3x and the three setups. T0170 did better than T0172 in both periods.

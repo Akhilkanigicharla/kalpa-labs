@@ -2803,7 +2803,7 @@
   "role": "product-analyst",
   "checker": "product-gate",
   "proof": "a table whose every row names a file",
-  "updated": "2026-12-25T09:59:21Z",
+  "updated": "2026-12-25T10:24:05Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",

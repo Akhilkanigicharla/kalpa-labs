@@ -1,11 +1,11 @@
 {
  "id": "harness-real-task",
- "title": "See one task written by DeepSeek Harness go in",
+ "title": "See one kept builder task go in on a later run",
  "next": [
-  "Its spend explainer is right (all my hidden checks pass) and sits on branch autoship/T-spend-jump-again with a check run. Merge PR 333 when green; the next builder run then takes the branch to the review and the merge. If the branch is gone, the builder writes it again."
+  "Akhil said yes (25 Dec 12:47 PM) to merge PR 333 once green, after 324 if that lands first, and to close 285 unmerged once 324 is on main (say 324 replaces it, keep its branch). Then the next builder run on main takes branch autoship/T-spend-jump-again to the review and the merge; check that and report."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T06:45:51+00:00",
+ "touched": "2026-12-25T07:17:33+00:00",
  "at": "2026-12-24T16:52:20+00:00"
 }

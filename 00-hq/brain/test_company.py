@@ -105,7 +105,7 @@ class CompanyTests(unittest.TestCase):
         self.assertRegex(dict(rows)["Photo Studio"], r"still takes payments \(\d\d \w+\), though you took it off sale .*please check$")
         self.assertEqual(rows[0][0], "Map Story and Chart Story")  # the one that really sells comes first
         log = "##[group]Run python3 test_scorecard.py\nTab Lifeboat users (Chrome Web Store): 1234\n##[group]Run python3 scorecard.py --send\nTab Lifeboat users (Chrome Web Store): 4\n"
-        b.gh.get = lambda path, raw=False: log if path.endswith("/logs") else {"workflow_runs": [{"id": 1, "created_at": "2026-12-24T16:00Z"}], "jobs": [{"id": 2}]}
+        b.gh.get = lambda path, raw=False: log if path.endswith("/logs") else {"workflow_runs": [{"id": 1, "created_at": "2026-12-24T16:00:00Z"}], "jobs": [{"id": 2}]}
         self.assertEqual(b.marketing_scorecard()["nums"]["Tab Lifeboat users"], "4")  # the test step's fixture is never read
         log = log.replace("): 4", "): 400")
         self.assertIn("not trusted, checking", b.marketing_scorecard()["nums"]["Tab Lifeboat users"])

@@ -134,7 +134,7 @@ class Company:
         tried = [i for i in items if i.get("status") in ("ready", "failed", "rejected") and inside("last_try", i)]
         nxt = sorted((i for i in items if i.get("status") == "ready"), key=lambda i: i.get("priority", "P2"))[:3]
         out = [f"Builder merged: {i['title'][:70]}" for i in merged[:6]]
-        out += [f"Builder tried, not finished: {i['title'][:60]} ({str(i.get('why_status') or 'no reason saved')[:60]})" for i in tried[:4]]
+        out += [f"Builder tried, not finished: {i['title'][:60]} ({str(i.get('why_status') or 'no reason saved').split(':')[0][:60]})" for i in tried[:4]]
         if not merged and not tried:
             out.append("The free builder finished nothing overnight" + ("; its list has work waiting" if nxt else "; its list was empty"))
         if nxt:
@@ -196,7 +196,7 @@ class Company:
             out[k] = f"{v} (not trusted, checking: it was {old})" if old and old > 0 and v > 10 * old else str(v)
             if not (old and old > 0 and v > 10 * old):
                 seen[k] = v
-        return {"date": str(run.get("created_at", ""))[:10], "nums": out}
+        return {"date": parse_ts(run["created_at"]).astimezone(IST).strftime("%d %b"), "nums": out}
 
     # ---------- 3. money
     def page_now(self, st):
@@ -255,9 +255,9 @@ class Company:
         lines.append(f"Marketing this week: {mk['posted']} posted, {mk['count'].get('expired', 0)} expired without a tap, "
                      f"{mk['count'].get('dropped', 0)} sent back by the checks.")
         if sc:
-            lines.append(f"Visitors ({sc['date']}): {sc['nums'].get('Site visits', 'no data')} on the site, "
-                         f"{sc['nums'].get('Tab Lifeboat page visits', 'no data')} on Tab Lifeboat; "
-                         f"Tab Lifeboat users: {sc['nums'].get('Tab Lifeboat users', 'no data')}.")
+            n = sc["nums"]
+            lines.append(f"Visitors ({sc['date']} scorecard): site {n.get('Site visits', 'not read')}, Tab Lifeboat page "
+                         f"{n.get('Tab Lifeboat page visits', 'not read')}; Tab Lifeboat users {n.get('Tab Lifeboat users', 'not read')}.")
         lines.append("Send /more for the full list.")
         done = [f"- {x}" for x in fin + [re.sub(r"^PR \d+: ", "", x) for x in (merged or [])]]
         more = ["Finished overnight:"] + (done or ["- nothing"])

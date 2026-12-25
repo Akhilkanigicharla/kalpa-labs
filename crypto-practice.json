@@ -1,0 +1,15 @@
+{
+ "id": "crypto-practice",
+ "title": "Crypto practice bot beside the gold bot (pretend money)",
+ "next": [
+  "Merge pull request 307 only on Akhil's yes, after its checks are green",
+  "After the merge, check the 9 AM IST Telegram line arrives the next day",
+  "Outside review of 07-trading/crypto before any step beyond practice"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2026-12-25T06:45:04+00:00",
+ "world": "b7",
+ "pr": 307,
+ "at": "2026-12-25T06:45:04+00:00"
+}

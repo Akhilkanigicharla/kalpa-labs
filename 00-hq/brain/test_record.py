@@ -47,6 +47,17 @@ def table(money_fail=False, sales_ok=True):
             ("GET", rf"/repos/{R}/actions/workflows/gold-demo-daily\.yml/runs", (200, {"workflow_runs": [
                 {"id": 51700000001, "name": "gold demo daily", "event": "schedule", "status": "completed", "conclusion": "timed_out",
                  "created_at": at(3, 0), "head_branch": "main", "head_repository": ours}]})),
+            ("GET", rf"/repos/{R}/actions/workflows/gold-bot-deploy\.yml/runs", (200, {"workflow_runs": [
+                {"id": 51785297837, "name": "gold-bot-deploy", "display_title": "gold-bot-deploy", "event": "workflow_dispatch",
+                 "status": "completed", "conclusion": "success", "created_at": at(6, 0), "head_branch": "gold-v21-guards",
+                 "head_repository": ours}]})),
+            ("GET", rf"/repos/{R}/actions/workflows/n8n-oracle-deploy\.yml/runs", (200, {"workflow_runs": [
+                {"id": 51785297838, "name": "n8n-oracle-deploy", "display_title": "n8n-oracle-deploy status", "event": "workflow_dispatch",
+                 "status": "completed", "conclusion": "success", "created_at": at(6, 5), "head_branch": "main", "head_repository": ours},
+                {"id": 51785297840, "name": "n8n-oracle-deploy", "display_title": "n8n-oracle-deploy", "event": "push",
+                 "status": "completed", "conclusion": "success", "created_at": at(6, 10), "head_branch": "main", "head_repository": ours}]})),
+            ("GET", rf"/repos/{R}/actions/runs/51785297840/jobs", (200, {"jobs": [{"name": "deploy", "conclusion": "skipped"}]})),
+            ("GET", rf"/repos/{R}/actions/runs/\d+/jobs", (200, {"jobs": [{"name": "deploy", "conclusion": "success"}]})),
             ("GET", rf"/repos/{R}/actions/workflows/[\w.-]+/runs", (200, {"workflow_runs": []})),
             ("GET", rf"/repos/{R}/contents/00-hq/status/money\.json",
              (502, {}) if money_fail else (200, json.dumps(dict(money, sales_ok=sales_ok)))),
@@ -78,7 +89,7 @@ class Record(unittest.TestCase):
             got = record.collect(b, NOW)
             self.assertEqual(record.collect(b, NOW), {k: 0 for k in got})  # nothing is written twice
         self.assertEqual(got, {"merges": 1, "failed runs": 1, "missed jobs": 1, "decisions": 2 + len(b.cfg["company"]["decisions"]),
-                               "open work": 1, "installs and deploys": 1, "tests": 1, "waiting on Akhil": 0, "sales": 1})
+                               "open work": 1, "installs and deploys": 3, "tests": 1, "waiting on Akhil": 0, "sales": 1})
         rows = [json.loads(x) for x in open(record.path(b, "2026-12-25"), encoding="utf-8")]
         self.assertTrue(all({"at", "what", "where", "who", "result", "next", "source"} <= set(r) for r in rows))
         whats = [r["what"] for r in rows]
@@ -87,6 +98,9 @@ class Record(unittest.TestCase):
         self.assertIn("open: Map Story FAQ draft", whats)
         self.assertFalse([w for w in whats if "Old job" in w])  # done work is not open work
         self.assertIn("brain server install or status (brain.yml) finished", whats)  # the install, not the status look
+        self.assertTrue(any("(gold-bot-deploy.yml) from branch gold-v21-guards finished" in w for w in whats))  # its own branch
+        self.assertTrue(any("(n8n-oracle-deploy.yml) skipped (no server set)" in w for w in whats))  # every job skipped
+        self.assertEqual(sum("n8n-oracle-deploy" in w for w in whats), 1)  # the status look is not an install
         self.assertIn("real (demo account, no real money): gold-demo-daily.yml timed out", whats)  # a timeout is kept
         self.assertFalse([w for w in whats if "Ignore" in w])  # a pull request run or a stranger's copy never names a line
 

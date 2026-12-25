@@ -278,21 +278,23 @@ class Company:
 
     # ---------- /task <words>
     def add_task(self, words):
-        words = " ".join(words.split())[:200]
-        waits, world = "team", "hq"
+        """/task: his words stay on the server; the public list and run get only an id from the clock (review 2, 25 Dec)."""
+        words = " ".join(words.split())[:400]
+        if words.lower() == "list":
+            return self.say("\n".join(f"{k}: {v['words']}" for k, v in sorted(self.st.d.get("private_jobs", {}).items())[-10:]) or "No jobs saved.")
+        waits, world = "claude", ""
         for rx, w, team in TEAM_WORDS:
             if re.search(rx, words, re.I):
                 waits, world = w, team
                 break
-        jid = (re.sub(r"[^a-z0-9]+", "-", words.lower()).strip("-")[:40] or "job") + now_utc().astimezone(IST).strftime("-%m%d%H%M")
-        if re.search(r"[\w.+-]+@[\w-]+\.\w|\+?\d[\d -]{9,}", words):
-            return self.say("Not added: it has an e-mail address or a phone number, and the work list is public. Say it without them.")
-        done = []
-        ok = self._try(lambda: self.gh.dispatch("brain-task.yml", inputs={
-            "cmd": "add", "id": jid, "title": words, "next": words, "waits": waits, "world": world if waits == "team" else ""}),
-            f"added {jid}", done)
-        who = OWNER[waits].format(world=world)
-        self.log_line(f"Akhil added {jid}; owner {who}" if ok else f"could not add {jid}")
-        return self.say(f"Added as {jid}. {who.capitalize()} has it; I'll tell you when it's done, with the proof. "
-                        "The work list is public, so keep names and numbers out of tasks." if ok else
-                        f"Could not add it ({done[0] if done else 'GitHub refused'}).")
+        jid = now_utc().astimezone(IST).strftime("akhil-%m%d-%H%M%S")
+        keep = self.st.d.setdefault("private_jobs", {})
+        keep[jid] = {"words": words, "waits": waits, "world": world, "at": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")}
+        for old in sorted(keep)[:-200]:
+            keep.pop(old)
+        done = []  # a team on GitHub could only work it in public, so it waits for Claude or the server's job runner
+        ok = self._try(lambda: self.gh.dispatch("brain-task.yml", inputs={"cmd": "add", "id": jid, "waits": "claude"}),
+                       f"added {jid}", done)
+        self.log_line(f"Akhil added {jid}" if ok else f"could not add {jid}")
+        return self.say(f"Saved as {jid}. Your words stay on the brain's server; the public work list shows only the id. Best fit: {OWNER[waits].format(world=world)}." if ok else
+                        f"Saved on the server as {jid}, but the work list did not take it ({done[0] if done else 'GitHub refused'}).")

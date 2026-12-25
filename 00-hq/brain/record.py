@@ -128,28 +128,38 @@ def open_work(brain, since):
     return out
 
 
+ACTION_TITLED = {"brain.yml", "n8n-oracle-deploy.yml"}  # their run title names the action (run-name)
 ENDS = {"success": "finished", "failure": "failed", "timed_out": "timed out", "cancelled": "was cancelled",
         "startup_failure": "could not start", "action_required": "waits for a person"}
 
 
 def runs(brain, since, which, kind):
-    """Finished runs of the named workflows on main from our own repository (config "record"): installs and deploys, or
-    tests marked simulated or real. Pull request checks are never counted, and only our own label is written, never a
-    run's name (a stranger's copy can name a run anything). For the brain's own workflow only install runs count
-    (its run title names the action). "finished" only means the job ran to its end, never that a strategy won."""
+    """Finished runs of the named workflows from our own repository, on any of its branches (the gold bot installs from
+    its own branch), config "record": installs and deploys, or tests marked simulated or real. Pull request checks and
+    other repositories are never counted, and only our own label is written, never a run's name. A workflow whose run
+    title names its action counts only installs and updates (not a status look), and a run whose every job was skipped
+    (no server set) is written as skipped. "finished" only means the job ran to its end, never that a strategy won."""
     out = []
     for wf, label in which.items():
-        for r in brain.gh.get(f"/repos/{brain.gh.r}/actions/workflows/{wf}/runs?branch=main&per_page=15").get("workflow_runs", []):
-            ours = (r.get("head_repository") or {}).get("full_name") == brain.cfg["repo"] and r.get("head_branch") == "main"
+        for r in brain.gh.get(f"/repos/{brain.gh.r}/actions/workflows/{wf}/runs?per_page=20").get("workflow_runs", []):
+            ours = (r.get("head_repository") or {}).get("full_name") == brain.cfg["repo"]
             if not ours or r.get("event") == "pull_request" or r.get("status") != "completed" or r.get("conclusion") not in ENDS:
                 continue
-            if wf == "brain.yml" and "install" not in str(r.get("display_title", "")):
+            title = str(r.get("display_title", ""))
+            if wf in ACTION_TITLED and r.get("event") == "workflow_dispatch" and not re.search(r"\b(install|update)\b", title):
                 continue  # a status look or a restart is not an install
-            if parse_ts(r["created_at"]) > since:
-                end = ENDS[r["conclusion"]]
-                what = f"{label}: {wf} {'ran to the end' if end == 'finished' else end}" if kind == "test" else f"{label} ({wf}) {end}"
-                out.append(line(r.get("updated_at") or r["created_at"], what, "GitHub Actions", r.get("event", ""),
-                                "success" if end == "finished" else "failure", f"run {r['id']}"))
+            if parse_ts(r["created_at"]) <= since:
+                continue
+            end = ENDS[r["conclusion"]]
+            if end == "finished" and kind == "deploy":
+                jobs = brain.gh.get(f"/repos/{brain.gh.r}/actions/runs/{r['id']}/jobs").get("jobs") or []
+                if jobs and all(j.get("conclusion") == "skipped" for j in jobs):
+                    end = "skipped (no server set)"
+            branch = r.get("head_branch") or ""
+            where = f" from branch {branch}" if branch != "main" and re.fullmatch(r"[\w./-]{1,60}", branch) else ""
+            what = f"{label}: {wf} {'ran to the end' if end == 'finished' else end}" if kind == "test" else f"{label} ({wf}){where} {end}"
+            outcome = "success" if end == "finished" else "failure" if end in ("failed", "timed out", "could not start") else "other"
+            out.append(line(r.get("updated_at") or r["created_at"], what, "GitHub Actions", r.get("event", ""), outcome, f"run {r['id']}"))
     return out
 
 

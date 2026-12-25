@@ -22,15 +22,21 @@ PRIVATE = [
  "call 987-654-3210", "office 040-"+"23456789", "office 040 2345 6789", "US (212) 555-0100", "US 212-555-0100",
  "UK 07911 123456", "+1.212.555.0100", "+44 20 7946 0958", "+91 98765 43210", "phone ౯౮౭౬౫౪౩౨౧౦", "फोन ९८७६५४३२१०",
  "pay to akhil@okaxis", "upi rahul.k@ybl", "send to shop@paytm",
- "PAN ABCDE1234F", "ABCDE1234F", "aadhaar 2345 6789 0123", "2345 6789 0123", "Aadhaar card number 2345 6789 0123",
- "IFSC hdfc0001234", "HDFC 0 001234", "GSTIN 36ABCDE1234F1Z5", "passport no K1234567", "a/c no 123456789012",
+ "PAN ABCDE1234F", "ABCDE1234F", "aadhaar 2345 6789 0124", "2345 6789 0124", "Aadhaar card number 2345 6789 0124", "password is sunshine", "csk-"+"ab1"*14, "my_sk-"+"Ab1"*12,
+ "key "+"q7Zp2LmX9vKd"+"4RtY8wNb3HsJ"+"6fGc1AeU", "98765\u200b01234", "4111.1111.1111.1111",
+ "IFSC hdfc0001234", "HDFC0001234", "GSTIN 36ABCDE1234F1Z5", "passport no K1234567", "a/c no 123456789012",
  "account number: 0123 4567 8901", "bank acct 987654321",
  "lives at 12 MG Road", "Plot No 45, Jubilee Hills", "Flat 3B, Sri Sai Apartments", "H.No 1-2-34, Ameerpet",
  "Ameerpet, Hyderabad 500016", "Hyderabad - 500 016", "pincode 500016", "12 Baker Street", "London SW1A 1AA",
  "card 4111 "+"1111 1111 1111", "card 5500-0000-0000-0004", "Door No 7, Main Cross",
  "గాంధీ వీధి 12", "गली नंबर 5, नेहरू नगर",
 ]
-PUBLIC = ["run 51748632132 failed on 2026-12-25", "PR 349 merged as 4e70bb6", "43 jobs, 18 late, 952 MB free",
+PUBLIC = [  # the second read's ordinary sentences (25 Dec): the zeros and counts the brain must report
+ "Tab Lifeboat with 0 errors today", "sales desk: only 0 orders", "tests ran with 0 failed", "from 0 visits to 12",
+ "reached 100000 visitors", "limit 128000 tokens", "M15 5th candle", "H1 2nd half", "B4 1st draft", "plot 3 charts",
+ "house 2 of the game", "survey 5 people", "password is required", "the token was refreshed", "API key is configured",
+ "bank holiday 2026-12-25", "backtest 2018 2026 0101", "secret is not a secret (#281)", "one-line passphrase fields",
+ "run 51748632132 failed on 2026-12-25", "PR 349 merged as 4e70bb6", "43 jobs, 18 late, 952 MB free",
  "llama.cpp v1.2.0 build", "Akhil said Yes to merge PR 349", "the account page shows 3 open items",
  "passport photo sizes for 40 countries", "pan card photo tool", "token: none needed", "PS-316-NEXT: add 12 sizes",
  "price 499 for 30 days", "build 20261214.36", "10,000 neurons a day", "commit e67d6206fd6cb7e838cf23c891ac280538468301",
@@ -94,6 +100,27 @@ class Private(unittest.TestCase):
             self.assertIn("waits for Akhil's tap: merge 400", "\n".join(record.recent(b, 48, now=NOW)))
             b.st.d["approvals"]["m400-1"].update(status="done", by="1", at="2026-12-25T07:30:00Z")
             self.assertNotIn("waits for Akhil's tap: merge 400", "\n".join(record.recent(b, 48, now=NOW)))
+
+
+class Speed(unittest.TestCase):
+    def test_long_text_is_checked_quickly(self):
+        import time
+        for x in ("a." * 20000, "a" * 40000, "1 " * 20000, "a at " * 8000, "Ab1-" * 10000):
+            t = time.time()
+            P.mask(x), P.found(x)
+            self.assertLess(time.time() - t, 2, x[:8])
+
+
+class FixedFields(unittest.TestCase):
+    def test_a_brain_job_has_only_fields_our_code_writes(self):
+        import types
+        saved, keep = [], T.change
+        self.addCleanup(setattr, T, "change", keep)
+        T.change = lambda path, branch, fn, msg: saved.append(fn(None)) or saved[-1]
+        with self.assertRaises(SystemExit):  # an id made of his words is refused
+            T.add(types.SimpleNamespace(id="call-ravi-about-rent", waits="claude", world=""))
+        T.add(types.SimpleNamespace(id="akhil-1225-184500", waits="claude", world=""))
+        self.assertEqual(saved[-1]["title"], "Job from Akhil (akhil-1225-184500); his words stay on the brain's server")
 
 
 if __name__ == "__main__":

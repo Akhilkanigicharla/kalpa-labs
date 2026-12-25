@@ -1,0 +1,12 @@
+{
+ "id": "MKT299",
+ "title": "Cards saved as each goes out (PR 299)",
+ "next": [
+  "merge PR 299 when its checks pass (Akhil said yes 25 Dec)"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T08:21:58+00:00",
+ "pr": 299,
+ "at": "2026-12-25T08:21:58+00:00"
+}

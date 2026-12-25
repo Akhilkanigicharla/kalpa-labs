@@ -908,8 +908,17 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "a draft that passes the facts check and a second model",
-  "updated": "2026-12-25T13:02:20Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T13:43:19Z",
+  "kind": "long",
+  "model": "gemma-4-31b-it",
+  "vmodel": "gate",
+  "lint_last": [
+   "needs numbered steps (1. 2. 3.)"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs numbered steps (1. 2. 3.)",
+  "draft_prev": "**My tabs are gone after a crash**\nOpen Tab Lifeboat and use the restore feature to bring back your tabs from a local snapshot. The extension backs up your tabs automatically so you can recover your session.\n\n**Restore one window**\nOpen the Tab Lifeboat menu and select the saved space or snapshot you need. Click restore to open the tabs. The specific steps to isolate and restore only one window from a larger snapshot are UNKNOWN.\n\n**Move to another computer**\nYou can move your tabs by using a backup file in the free version. For automatic syncing, the Pro version provides Drive backup and cross-device restore. Pro opens soon.\n\n**Import from OneTab**\nGo to the import section in Tab Lifeboat. Select OneTab from the supported formats and upload your data to bring your saved tabs into the extension.\n\n**What Free and Pro keep**\nFree:\n- 3 spaces\n- Local snapshots\n- Backup files\n- Imports (OneTab, Session Buddy)\n- Save and restore\n\nPro (opens soon):\n- Up to 12 spaces\n- Drive backup\n- Cross-device restore",
+  "best_rank": -1
  },
  {
   "id": "OW-tlb-help-pages",
@@ -919,7 +928,9 @@
   "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
   "status": "todo",
-  "created": "2026-12-25T04:47:49+00:00"
+  "created": "2026-12-25T04:47:49+00:00",
+  "updated": "2026-12-25T13:46:39Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-chats-help-pages",
@@ -937,5 +948,75 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file"
+ },
+ {
+  "id": "W-first-eng-integration",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Integration engineer (Engineering): What is left before Tab Lifeboat Pro can take a payment",
+  "details": "Read the five payment functions: what is built, what a test proves, which setting is missing and who sets it. No code or price changes. read: 00-hq/site/netlify/functions/tlb-buy.mjs, 00-hq/site/netlify/functions/tlb-key.mjs, 00-hq/site/netlify/functions/tlb-webhook.mjs, 04-extensions/BUSINESS.md proof: a checklist with who and which file checked by: eng-code-reviewer target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "00-hq/site/netlify/functions/tlb-buy.mjs",
+   "00-hq/site/netlify/functions/tlb-key.mjs",
+   "00-hq/site/netlify/functions/tlb-webhook.mjs",
+   "04-extensions/BUSINESS.md"
+  ],
+  "created": "2026-12-25T12:50:28+00:00",
+  "role": "eng-integration",
+  "checker": "eng-code-reviewer",
+  "proof": "a checklist with who and which file"
+ },
+ {
+  "id": "W-first-sales-renewals",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
+  "details": "Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short. read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md proof: three texts that match the price list checked by: sales-deal-desk target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "04-extensions/BUSINESS.md",
+   "00-hq/worldwide-readiness.md"
+  ],
+  "created": "2026-12-25T12:51:28+00:00",
+  "role": "sales-renewals",
+  "checker": "sales-deal-desk",
+  "proof": "three texts that match the price list"
+ },
+ {
+  "id": "W-first-cs-success",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Customer success manager (Customer): What the first 10 minutes of a new Tab Lifeboat user should feel like",
+  "details": "From the readme and listing: the three moments that make a user stay and what the extension shows at each. read: 04-extensions/README.md, 04-extensions/store/listing.md proof: three moments, each tied to a screen we have checked by: cs-gate target: quality; product: Tab Lifeboat; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "04-extensions/README.md",
+   "04-extensions/store/listing.md"
+  ],
+  "created": "2026-12-25T12:52:28+00:00",
+  "role": "cs-success",
+  "checker": "cs-gate",
+  "proof": "three moments, each tied to a screen we have"
+ },
+ {
+  "id": "W-first-mkt-pr",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "PR and communications (Marketing): A launch note for the next Tab Lifeboat version",
+  "details": "One page a tech writer could use as is: what it does, what is free, who made it. Only facts in the listing. read: 04-extensions/store/listing.md, 04-extensions/README.md proof: every claim has its listing line checked by: mkt-gate target: marketing; product: Tab Lifeboat; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "04-extensions/store/listing.md",
+   "04-extensions/README.md"
+  ],
+  "created": "2026-12-25T12:53:28+00:00",
+  "role": "mkt-pr",
+  "checker": "mkt-gate",
+  "proof": "every claim has its listing line"
  }
 ]

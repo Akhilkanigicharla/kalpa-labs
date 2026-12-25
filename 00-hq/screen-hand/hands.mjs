@@ -1,7 +1,8 @@
 // Brain's hands: tap through each product's main path like a customer on a phone, with Playwright (Apache-2.0).
 // Read-only by construction: every request that is not a GET is dropped (so no form, chat, sign-up, payment or
 // message can leave), the main page may only move within the page's own hosts, nothing is typed anywhere, and a
-// button that pays, signs up, installs or contacts a person is recorded and NOT tapped. No keys, no sign-ins.
+// button that pays, signs up, installs or contacts a person is recorded and NOT tapped. Only links are ever tapped,
+// never a bare button, and nothing on an error page. No keys, no sign-ins.
 // Use: PW_DIR=/path/with/node_modules node 00-hq/screen-hand/hands.mjs --out DIR [--only id]
 import { createRequire } from "node:module";
 import fs from "node:fs";
@@ -58,11 +59,15 @@ export async function onePage(browser, id, job, out) {
       await page.screenshot({ path: path.join(dir, `step${step}.png`) });
       const at = { step, url: page.url(), title: f.title, h1: f.h1, words: f.words, overflow: f.overflow, light: f.light, netlify404: f.netlify404 };
       const pool = f.links.filter((l) => l.text && !/^(skip|menu|close|en|te|hi|తెలుగు|हिन्दी|english|dark|light)$/i.test(l.text));
-      const pick = pool.find((l) => l.main && !l.nav) || pool.find((l) => l.main) || pool.find((l) => !l.nav && kindOf(l.text, l.href) !== "page");
+      // The money step if the page shows one (looked at, never tapped); otherwise the first main LINK. A bare button is never tapped.
+      const money = (l) => !["page", "download"].includes(kindOf(l.text, l.href));
+      const pick = pool.find((l) => l.main && !l.nav && money(l)) || pool.find((l) => l.main && money(l))
+        || pool.find((l) => l.main && !l.nav && l.tag === "A" && kindOf(l.text, l.href) === "page") || pool.find((l) => !l.nav && money(l));
       at.buttons = pool.filter((l) => l.main).slice(0, 8).map((l) => l.text); at.small_taps = pool.filter((l) => l.main && l.h < 40).length;
       if (step === 0) res.links = [...new Set(pool.map((l) => l.href).filter((h) => h && !/^(#|mailto:|tel:|javascript:)/.test(h))
         .map((h) => { try { return new URL(h, page.url()).href.split("#")[0]; } catch { return ""; } }).filter(own))].slice(0, 40);
       res.steps.push(at);
+      if (res.status >= 400 || f.netlify404) { res.end = { kind: "none", why: "error page, nothing tapped" }; break; }
       if (!pick) { res.end = { kind: "none", why: "no main button found" }; break; }
       const kind = kindOf(pick.text, pick.href); at.tap = pick.text; at.tap_kind = kind;
       if (kind !== "page") {       // the money step: look at where it leads, never tap it
@@ -74,7 +79,7 @@ export async function onePage(browser, id, job, out) {
         res.end = end; break;
       }
       const before = page.url(), y0 = await page.evaluate(() => scrollY);
-      await page.locator("a[href], button").filter({ visible: true }).filter({ hasText: pick.text }).first().click({ timeout: 8000 }).catch((e) => { at.tap_failed = String(e.message).split("\n")[0].slice(0, 120); });
+      await page.locator("a[href]").filter({ visible: true }).filter({ hasText: pick.text }).first().click({ timeout: 8000 }).catch((e) => { at.tap_failed = String(e.message).split("\n")[0].slice(0, 120); });
       await page.waitForLoadState("load", { timeout: 15000 }).catch(() => {});
       at.moved = page.url() !== before || Math.abs((await page.evaluate(() => scrollY)) - y0) > 40;
       if (at.tap_failed || !at.moved) { res.end = { kind: "stuck", text: pick.text, why: at.tap_failed || "the tap changed nothing" }; break; }

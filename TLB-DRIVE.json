@@ -1,0 +1,13 @@
+{
+ "id": "TLB-DRIVE",
+ "title": "Tab Lifeboat: Google Drive shows as one quiet line while not available",
+ "next": [
+  "In entrypoints/options (driveRefresh in main.ts, section.drive in index.html) when Drive is not ready hide the big greyed Connect button and the long note and keep only the drive-state line; a unit or e2e test checks that no disabled Connect button shows when ready is false"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:17:36+00:00",
+ "world": "b4",
+ "pr": 345,
+ "at": "2026-12-25T07:17:36+00:00"
+}

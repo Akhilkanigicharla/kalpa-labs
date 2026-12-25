@@ -3935,5 +3935,36 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b3-tip-20261225.md"
+ },
+ {
+  "id": "W-tracker-parent-page",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Study tracker: one page that tells a student why to open it every day",
+  "details": "Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/company-facts.md",
+   "00-hq/site/llms.txt"
+  ],
+  "created": "2026-12-25T07:12:26+00:00",
+  "role": "content-copywriter",
+  "checker": "content-fact-checker",
+  "proof": "under 180 words, every fact from the files",
+  "updated": "2026-12-25T08:15:31Z",
+  "kind": "copy",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark \"picks revision topics\" as UNVERIFIED or remove; only \"free study tracker\" is verified in repo files.\n- Remove or mark UNVERIFIED the claims about \"schedule moves forward,\" \"works offline,\" and \"data stays on phone\" as they are not in the provided repo files.\n- Ensure the \"Open Tracker\" link points to a verified URL or is removed if the link is not provided in the repo.\n- Clarify that \"No sign-up needed\" is UNVERIFIED unless explicitly stated in the repo files.",
+  "draft_prev": "Here is the draft for the study tracker page.\n\n***\n\n### Daily Study Tracker\n\nThis page organizes your daily revision so you always know what to study next.\n\nFacts from the files:\n1. The exam study tracker is free today (Source: `00-hq/agents/company-facts.md`).\n2. It picks your revision topics for today from your study schedule (Source: `00-hq/site/llms.txt`, UNVERIFIED details on algorithm).\n3. If you miss a study day, the schedule moves forward without losing your place (Source: UNVERIFIED).\n4. The tool works offline inside your mobile browser (Source: UNVERIFIED).\n5. All your data stays on your phone and nothing leaves the device (Source: UNVERIFIED).\n\n[Open Tracker]\n\n*Free to use on your phone. No sign-up needed.*",
+  "best_rank": 12
  }
 ]

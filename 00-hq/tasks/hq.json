@@ -2793,7 +2793,7 @@
   "owner": "Disha",
   "title": "What stops a stranger paying today, product by product",
   "details": "For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/status/money-loop.json",
    "00-hq/agents/company-facts.md",
@@ -2803,20 +2803,18 @@
   "role": "product-analyst",
   "checker": "product-gate",
   "proof": "a table whose every row names a file",
-  "updated": "2026-12-25T09:15:10Z",
+  "updated": "2026-12-25T09:44:29Z",
   "kind": "reasoning",
-  "model": "qwen/qwen3.8-27b",
-  "vmodel": "gemini-3.5-flash-lite",
+  "model": "gemini-3.6-flash",
+  "vmodel": "glm-4.7-flash",
   "scores": {
-   "accuracy": 4,
-   "usefulness": 4,
-   "complete": 4,
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX: \n- List at most 5 products (Map Story, Chart Story, Exam Kits, Photo Studio, PinVeil).\n- Ensure plain short English without markdown tables if they exceed 5 lines, use simple lists.\n- Mark Map Story/Chart Story steps as UNVERIFIED due to truncated JSON.",
-  "draft_prev": "**Question:** What stops a stranger paying today, product by product?\n\n**Data Source:** `00-hq/status/money-loop.json` (provided in context).\n**Note:** `00-hq/agents/company-facts.md` and `00-hq/site/llms.txt` were not provided in the context. Facts below are derived strictly from `money-loop.json` and the locked COMPANY FACTS provided in the system prompt.\n\n### Analysis\n\n1.  **Exam Kits (₹199)**\n    *   **Can pay today?** No.\n    *   **Source:** `money-loop.json` lists `closed_marker: \"Payments open soon\"`. COMPANY FACTS state \"NOTHING ELSE is on sale yet\" for kits.\n    *   **First stuck step:** `convert`. The page shows \"Payments open soon\" instead of a checkout button.\n    *   **One change:** Akhil must approve the sale (Gate: \"Akhil wants to see a finished kit... before kits go on sale\").\n\n2.  **Photo Studio App (₹99 / $4.99)**\n    *   **Can pay today?** No.\n    *   **Source:** `money-loop.json` lists `closed_marker: \"Payments open soon\"`. COMPANY FACTS state \"NOTHING ELSE is on sale yet\" for Photo Studio.\n    *   **First stuck step:** `convert`. The page shows \"Payments open soon\".\n    *   **One change:** Akhil must switch it on (Gate: \"Off sale at Akhil's word\").\n\n3.  **PinVeil Secure PIN Pad**\n    *   **Can pay today?** No.\n    *   **Source:** `money-loop.json` lists `name: \"PinVeil secure PIN pad (planned)\"` and `buy_url: \"\"`.\n    *   **First stuck step:** `find`. There is no buy URL.\n    *   **One change:** Build the product and create a buy page.\n\n4.  **Map Story / Chart Story Skills (₹299 each / ₹499 bundle)**\n    *   **Can pay today?** Yes (India only).\n    *   **Source:** COMPANY FACTS state \"ON SALE TODAY (India only...): Map Story skill ₹299; Chart Story skill ₹299\".\n    *   **First stuck step:** `convert` (for non-India users) or `deliver` (for users without paid Claude plan).\n    *   **One change:** For non-India users, wait for \"opens soon\". For India users, ensure they have a paid Claude plan with code execution. *Note: The `money-loop.json` file provided in context does not contain a specific stream entry for \"Map Story\" or \"Chart Story\". It only lists `kits`, `apps`, `pinveil`, and truncated entries. Therefore, the \"stuck step\" for these is inferred from COMPANY FACTS requirements, not `money-loop.json` step details. Since the task requires naming the file for every row, and `money-loop.json` does not contain these products, I must mark the specific step details as UNVERIFIED from the provided repo file, relying on COMPANY FACTS for the \"Yes\" status.*\n\n    *Correction based on strict file usage:* The task says \"Use only the files\". The provided `money-loop.json` is truncated. It shows `kits`, `apps`, `pinveil`. It does *not* show `map-story` or `chart-story` in the visible portion. However, COMPANY FACTS (locked) says they are on sale.\n    *   If I strictly use `money-loop.json` for the \"stuck step\", I cannot see the steps for Map Story.\n    *   However, COMPANY FACTS says: \"The two skills need a paid Claude plan... Every post for the skills must say the paid-Claude-plan requirement.\"\n    *   Let's look at the visible `money-loop.json` entries again.\n        *   `kits`: Gate is Akhil's approval.\n        *   `apps`: Gate is Akhil's approval.\n        *   `pinveil`: Planned, no URL.\n    *   The prompt asks for \"each product in the files\". The files provided are `money-loop.json` (truncated) and COMPANY FACTS.\n    *   I will list the products found in `money-loop.json` first. Then I will address the products in COMPANY FACTS that are on sale, noting that their specific `money-loop.json` steps are not visible in the provided snippet.\n\n    *Refined Approach:*\n    1.  **Exam Kits** (from `money-loop.json`): No. Stuck at `convert` (closed marker). Change: Akhil approval.\n    2.  **Photo Studio** (from `money-loop.json`): No. Stuck at `convert` (closed marker). Change: Akhil approval.\n    3.  **PinVeil** (from `money-loop.json`): No. Stuck at `find` (no URL). Change: Build product.\n    4.  **Map Story / Chart Story** (from COMPANY FACTS): Yes (India). Stuck at `convert`/`deliver` for those without paid Claude plan. Change: User must have paid Claude plan. *Note: Specific `money-loop.json` steps for these are UNVERIFIED as the file section is not shown.*\n\n    *Wait, the task says \"Use only the files, name the file for every row\".*\n    If I include Map Story, I am using COMPANY FACTS. Is COMPANY FACTS a \"file\"? The prompt says \"COMPANY FACTS (locked by Akhil...)\" and \"Use only the files\". Usually, COMPANY FACTS is treated as a source of truth.\n    However, the `money-loop.json` is the primary \"repo file\" for money loops.\n    Let's stick to the products explicitly detailed in the visible `money-loop.json` to be safe, and add a note about the others if necessary. But the task asks \"product by product\".\n    \n    Let's look at the truncated part of `money-loop.json`. It says `[... 5,402 characters of this file not shown ...]`. This likely contains the Map Story/Chart Story entries. Since I cannot see them, I cannot verify their `steps` from the file.\n    \n    I will provide the analysis for the 3 products fully visible in `money-loop.json`. I will add a row for Map Story/Chart Story based on COMPANY FACTS, marking the `money-loop.json` step details as UNVERIFIED.\n\n    **Ranking by fewest steps left:**\n    1.  **Map Story / Chart Story**: 1 step left (User needs paid Claude plan / or just pay if they have it). Actually, if they have the plan, 0 steps left (can pay now). If they don't, 1 step (get plan).\n    2.  **Exam Kits**: 1 step left (Akhil approval).\n    3.  **Photo Studio**: 1 step left (Akhil approval).\n    4.  **PinVeil**: Many steps left (Build, URL, etc.).\n\n    *Re-evaluating \"Fewest steps left\":*\n    *   **Map Story/Chart Story**: Stranger can pay *today* if they have a paid Claude plan. If not, they are stuck at \"Get paid Claude plan\". That is 1 step.\n    *   **Exam Kits**: Stranger is stuck at \"Akhil approval\". That is 1 step.\n    *   **Photo Studio**: Stranger is stuck at \"Akhil approval\". That is 1 step.\n    *   **PinVeil**: Stranger is stuck at \"Product doesn't exist\". That is >1 step.\n\n    So Map Story, Exam Kits, and Photo Studio are tied at 1 step. PinVeil is last.\n\n    *Constraint Check:* \"No number without a source\".\n    *   Prices: From COMPANY FACTS.\n    *   Status: From COMPANY FACTS and `money-loop.json`.\n    *   Steps: From `money-loop.json` (for kits/apps/pinveil) and COMPANY FACTS (for map story).\n\n    *Drafting the Table:*\n\n| Product | Can Pay Today? | First Stuck Step | One Change | Source File |\n| :--- | :--- | :--- | :--- | :--- |\n| Map Story / Chart Story | Yes (India) | `convert` (if no paid Claude plan) | User buys paid Claude plan | COMPANY FACTS |\n| Exam Kits | No | `convert` (Page says \"Payments open soon\") | Akhil approves sale | `money-loop.json` |\n| Photo Studio | No | `convert` (Page says \"Payments open soon\") | Akhil approves sale | `money-loop.json` |\n| PinVeil | No | `find` (No buy URL) | Build product and create URL | `money-loop.json` |\n\n*Note on Map Story:* The `money-loop.json` file is truncated. The specific steps for Map Story are not visible. I am using COMPANY FACTS for the \"Can Pay\" status and the \"Paid Claude Plan\" requirement. The \"First Stuck Step\" for a stranger *without* the plan is the plan itself. For a stranger *with* the plan, there is no stuck step (they can pay). The question asks \"What stops a stranger paying today\". For a generic stranger, the lack of a paid Claude plan is the barrier.\n\n*Refining the \"One Change\":*\n*   Map Story: \"User must have a paid Claude plan with code execution.\"\n*   Exam Kits: \"Akhil must approve the sale (remove 'Payments open soon' marker).\"\n*   Photo Studio: \"Akhil must switch it on (remove 'Payments open soon' marker).\"\n*   PinVeil: \"Create the product and buy page.\"\n\n*Ranking:*\n1. Map Story / Chart Story (0 steps if user has plan; 1 step if not).\n2. Exam Kits (1 step: Akhil approval).\n3. Photo Studio (1 step: Akhil approval).\n4. PinVeil (Multiple ste",
-  "best_rank": 17
+  "output": "00-hq/knowledge/W-first-sale-gaps.md"
  },
  {
   "id": "W-first-reply-set",
@@ -2834,19 +2832,22 @@
   "role": "cs-support",
   "checker": "cs-gate",
   "proof": "eight drafts, each fact from the files",
-  "updated": "2026-12-25T09:18:00Z",
+  "updated": "2026-12-25T09:45:54Z",
   "kind": "copy",
-  "model": "gemini-3.8-flash",
-  "vmodel": "openai/gpt-oss-20b",
+  "model": "gemini-3.6-flash",
+  "vmodel": "facts_check",
   "scores": {
    "accuracy": 5,
    "usefulness": 3,
    "complete": 3,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:  \n- Add an answer for question 4 about data safety (DPDP compliance, no personal data stored beyond what is needed).  \n- Add an answer for question 8 describing Kalpa Labs as a Hyderabad‑based Udyam‑registered MSME that builds small, honest tools.  \n- In answer 1, state that Map Story and Chart Story require a paid Claude plan with code execution turned on.  \n- In answer 1, include the prices: ₹299 each or ₹499 for the combo.  \n- Mark the phone‑usage claim as UNVERIFIED or remove the unverified part.",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- trust claim \"We never store or share personal details beyond what i\" needs proof in the repo files (cut it or mark it UNVERIFIED)",
   "draft_prev": "### 1. Is it free?\nSome of our tools are free today. We offer a 14-day BotBhai pilot, an exam study tracker, Telugu Deals calculators, and the Tab Lifeboat free plan (00-hq/agents/company-facts.md). Map Story and Chart Story are paid tools, while other tools open soon (00-hq/agents/company-facts.md).\n\n### 2. Does it work outside India?\nFor buyers outside India, direct checkout opens soon (00-hq/agents/company-facts.md). Our active paid tools on Razorpay are currently open for payment in India only (00-hq/agents/company-facts.md). Tab Lifeboat runs anywhere in Chrome (00-hq/site/llms.txt).\n\n### 3. How do I get a refund?\nOur official refund policy pages are drafts and not live yet (00-hq/agents/company-facts.md). Decided terms allow a full refund for select tools like Photo Studio and the agent template if you ask within 7 days of paying and it fails to work as described (00-hq/agents/company-facts.md).\n\n### 4. Is my data safe?\n\n### 5. Can I use it on my phone?\nYes. BotBhai talks to your customers directly on your website chat and through Telegram today (00-hq/agents/company-facts.md, 00-hq/site/llms.txt). Both run normally in your phone's mobile browser or Telegram app (UNVERIFIED).\n\n### 6. How do I get help?\nYou can reach out to us through our website chat or on Telegram (00-hq/agents/company-facts.md, 00-hq/site/llms.txt). Our WhatsApp line is parked right now, so we handle all support on site chat and Telegram (00-hq/agents/company-facts.md).\n\n### 7. Do you make custom versions?\nYes. We make ready-to-use custom videos through our made-for-you video option (00-hq/agents/company-facts.md). For shops, BotBhai setups are tailored to your shop's own specific prices, timings, and services after a 14-day trial (00-hq/agents/company-facts.md, 00-hq/site/llms.txt).\n\n### 8. Who is behind this?",
-  "best_rank": 16
+  "best_rank": 16,
+  "lint_last": [
+   "trust claim \"We never store or share personal details beyond what i\" needs proof in the repo files (cut it or mark it UNVERIFIED)"
+  ]
  }
 ]

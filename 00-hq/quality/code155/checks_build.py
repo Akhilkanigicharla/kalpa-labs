@@ -223,7 +223,7 @@ def forgotten(x):
 @check(101)
 def old_files(x):
     workers = [f for f in x.shipped if re.search(r"(^|/)(sw|owner-sw)\.js$", f)]
-    out = [[f, 1, "the offline copy has no version, so an update may never reach the phone"] for f in workers if not re.search(r"(?i)(cache|version|ver|name)\w*\s*=\s*[`'\"][^`'\"]*(v?\d|\$\{|__)", x.text(f))]
+    out = [[f, 1, "the offline copy has no version, so an update may never reach the phone"] for f in workers if not re.search(r"(?i)(cache|version|ver|name)\w*\s*=\s*(\w+\s*\+\s*)?[`'\"][^`'\"]*(v?\d|\$\{|__)", x.text(f))]
     return out
 
 

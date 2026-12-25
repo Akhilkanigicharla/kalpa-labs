@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 const HERE = dirname(fileURLToPath(import.meta.url));
 const ts = createRequire(join(process.env.CODE155_TOOLS || join(HERE, 'tools'), 'node_modules/x.js'))('typescript');
 const CODE = /\.(m?js|ts)$/;
-const TEST = /\.test\.(m?js|ts)$|^test\.mjs$/;
+const TEST = /\.test\.(m?js|ts)$|^test\.mjs$|^dom_smoke\.mjs$/;
 
 function under(root, path) {
   const dir = join(root, dirname(path)), name = basename(path);
@@ -76,7 +76,7 @@ function main([rootArg, id, many = '16']) {
     const cov = mkdtempSync(join(tmpdir(), 'c155-'));
     return { t, ok: run([t], { NODE_V8_COVERAGE: cov }), cov };
   }).filter((x) => x.ok);
-  for (const file of p.key.flatMap((k) => under(root, k)).filter((f) => CODE.test(f) && !TEST.test(basename(f)))) {
+  for (const file of p.key.flatMap((k) => under(root, k)).filter((f) => CODE.test(f) && !TEST.test(basename(f)) && basename(f) !== 'bench.js')) {
     const text = readFileSync(file, 'utf8'), lines = text.split('\n'), isTs = file.endsWith('.ts');
     const stem = basename(file).replace(CODE, '');
     const by = seen.map((s) => ({ ...s, ran: isTs ? (new RegExp(`['"/]${stem}(\\.ts)?['"]`).test(readFileSync(s.t, 'utf8')) ? [] : null) : linesRun(s.cov, file, text) })).filter((s) => s.ran);

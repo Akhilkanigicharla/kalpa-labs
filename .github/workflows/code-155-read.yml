@@ -56,4 +56,5 @@ jobs:
           look() { python3 -c "import json,sys; p=next(p for p in json.load(open('products.json'))['products'] if p['id']==sys.argv[1]); print(p['branch'] if sys.argv[2]=='branch' else '\n'.join(sorted({f.rsplit('/',1)[0] for f in p.get('pkg',[])}|{'00-hq/site'})))" "$ID" "$1"; }
           git worktree add -q --detach "$RUNNER_TEMP/p" "origin/$(look branch)"
           look folders | while read -r d; do [ -f "$RUNNER_TEMP/p/$d/package-lock.json" ] && npm ci --prefix "$RUNNER_TEMP/p/$d" --silent --no-audit --no-fund < /dev/null || true; done
+          if [ "$ID" = ledger ]; then npm i --prefix /tmp/lp-jsdom --no-audit --no-fund --silent jsdom@25.0.1; python3 "$RUNNER_TEMP/p/06-finops/site/build.py"; fi  # its whole-page test
           echo "MEASURED-BEGIN $ID"; node breaker.mjs "$RUNNER_TEMP/p" "$ID" 16; echo "MEASURED-END"

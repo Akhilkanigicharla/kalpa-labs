@@ -4018,5 +4018,491 @@
   "proof": "every answer worked out in steps",
   "updated": "2026-12-25T16:52:26Z",
   "last_error": "no model answered"
+ },
+ {
+  "id": "B3-Q01",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ap-dsc-sa Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ap-dsc-sa (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ap-dsc-sa.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q02",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ap-dsc-sgt Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ap-dsc-sgt (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ap-dsc-sgt.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q03",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ap-police-constable Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ap-police-constable (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ap-police-constable.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q04",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ap-tet Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ap-tet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ap-tet.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q05",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original appsc-group-1 Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for appsc-group-1 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/appsc-group-1.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q06",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original appsc-group-2 Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for appsc-group-2 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/appsc-group-2.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q07",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ctet Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ctet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ctet.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q08",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ibps-clerk Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ibps-clerk (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ibps-clerk.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q09",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ibps-po Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ibps-po (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ibps-po.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q10",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ibps-rrb-clerk Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ibps-rrb-clerk (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ibps-rrb-clerk.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q11",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ibps-rrb-po Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ibps-rrb-po (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ibps-rrb-po.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q12",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original rrb-group-d Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for rrb-group-d (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/rrb-group-d.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q13",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original rrb-ntpc Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for rrb-ntpc (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/rrb-ntpc.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q14",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original sbi-po Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for sbi-po (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/sbi-po.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q15",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ssc-cgl Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ssc-cgl (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ssc-cgl.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q16",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ssc-chsl Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ssc-chsl (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ssc-chsl.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q17",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ssc-gd Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ssc-gd (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ssc-gd.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q18",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ssc-mts Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ssc-mts (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ssc-mts.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q19",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tg-tet Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for tg-tet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/tg-tet.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q20",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tgpsc-group-1 Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for tgpsc-group-1 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/tgpsc-group-1.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q21",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tgpsc-group-2 Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for tgpsc-group-2 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/tgpsc-group-2.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q22",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tgpsc-group-3 Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for tgpsc-group-3 (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/tgpsc-group-3.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q23",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tgpsc-group-4 Paper I General Studies questions",
+  "details": "Write 15 original practice questions for tgpsc-group-4 (Paper I General Studies) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/tgpsc-group-4.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q24",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ts-dsc-sa Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ts-dsc-sa (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sa.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q25",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original ts-dsc-sgt Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for ts-dsc-sgt (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/ts-dsc-sgt.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q26",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original tslprb-constable Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for tslprb-constable (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/tslprb-constable.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "B3-Q27",
+  "world": "b3",
+  "priority": "P0",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): 15 original upsc-cse Section 1 / Paper I questions",
+  "details": "Write 15 original practice questions for upsc-cse (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
+  "status": "todo",
+  "read": [
+   "03-kits/exam-kits/exams/upsc-cse.json",
+   "03-kits/ACCEPTANCE.md",
+   "03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json"
+  ],
+  "created": "2026-12-25T17:00:00+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
  }
 ]

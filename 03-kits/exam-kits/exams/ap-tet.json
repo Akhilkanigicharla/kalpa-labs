@@ -280,7 +280,7 @@
     "te": "ప్రేరణ, అవధానం, స్మృతి, విస్మృతి, మెటాకాగ్నిషన్"
    }
   ],
-  "Pedagogical Concerns: Inclusive Education, Classroom Management, RTE 2009, NCF 2005, NEP 2020 & Assessment": [
+  "Pedagogical Concerns: Inclusive Education (CWSN), RTE Act 2009, NCF 2005, NEP 2020 & Assessment": [
    {
     "en": "Inclusive Education (CWSN), Classroom Management & Leadership",
     "te": "సమ్మిళిత విద్య (CWSN), తరగతి గది నిర్వహణ"
@@ -290,7 +290,7 @@
     "te": "RTE 2009, NCF 2005, NEP 2020, విద్యలో ICT, CCE"
    }
   ],
-  "Language I Content (Classes 6–8): Prose, Poetry, Grammar (Sandhulu, Samasalu, Alankaralu, Chandassu) & Literary History": [
+  "Language I Content (Classes 6–8): Comprehension, Grammar, Sandhi, Samasa, Alankaras, Literary Forms & Poets": [
    {
     "en": "గద్య, పద్య భాగములు, కవుల పరిచయాలు, సాహిత్య చరిత్ర",
     "te": "గద్య, పద్య భాగములు, కవుల పరిచయాలు, సాహిత్య చరిత్ర"
@@ -300,7 +300,7 @@
     "te": "సంధులు, సమాసాలు, ఛందస్సు, అలంకారాలు, వాక్య భేదాలు"
    }
   ],
-  "Pedagogy of Language I (Upper Primary): Teaching Methods, Curriculum, TLM & Evaluation": [
+  "Pedagogy of Language I: Teaching Prose, Poetry, Grammar & Assessment": [
    {
     "en": "ఉన్నత ప్రాథమిక భాషా బోధనా పద్ధతులు, పాఠ్యపుస్తక విశ్లేషణ",
     "te": "ఉన్నత ప్రాథమిక భాషా బోధనా పద్ధతులు, పాఠ్యపుస్తక విశ్లేషణ"
@@ -310,7 +310,7 @@
     "te": "మూల్యాంకనం, నికషలు, లోపనివారణ బోధన"
    }
   ],
-  "Language II (English) Content (Classes 6–8): Reading Comprehension, Functional Grammar, Clauses & Vocabulary": [
+  "Language II (English) Content (Classes 6–8): Comprehension, Grammar (Tenses, Voice, Reported Speech, Clauses), Vocabulary": [
    {
     "en": "Grammar: Modals, Conditionals, Clauses, Voice & Synthesis",
     "te": "Grammar: Modals, Conditionals, Clauses, Voice & Synthesis"
@@ -320,7 +320,7 @@
     "te": "Vocabulary, Idioms, Reading Comprehension & Error Correction"
    }
   ],
-  "Pedagogy of English (Upper Primary): Approaches, LSRW, Assessment & Remedial Measures": [
+  "Pedagogy of English: Approaches, Methods, Lesson Planning & Diagnostic/Remedial Teaching": [
    {
     "en": "CLT, Constructivist English Teaching & Lesson Planning",
     "te": "CLT, Constructivist English Teaching & Lesson Planning"
@@ -330,7 +330,7 @@
     "te": "LSRW Assessment, Blueprint & Remedial Teaching"
    }
   ],
-  "Mathematics & Science (Classes 6–8 up to Class 10 level) OR Social Studies (History, Geography, Civics, Economics) + Methodology": [
+  "Mathematics & Science (Classes 6–8): Number System, Algebra, Geometry, Mensuration, Data Handling; Matter, Force, Light, Electricity, Living Organisms, Microorganisms & Pedagogy": [
    {
     "en": "Maths (6–10): Number System, Algebra, Ratio, Percentage, Profit-Loss",
     "te": "గణితం: సంఖ్యా వ్యవస్థ, బీజగణితం, నిష్పత్తి, శాతం, లాభనష్టాలు"
@@ -344,9 +344,11 @@
     "te": "భౌతికశాస్త్రం: బలం, కాంతి, ధ్వని, విద్యుత్, అయస్కాంతత్వం, ఉష్ణం"
    },
    {
-    "en": "Science (6–10): Acids-Bases, Metals, Cell Biology, Human Body & Ecology",
-    "te": "రసాయన-జీవశాస్త్రం: ఆమ్లాలు-క్షారాలు, లోహాలు, కణం, మానవ శరీరం, ఆవరణశాస్త్రం"
-   },
+    "en": "Science (6–10): Acids-Bases, Metals, Cell Biology, Human Body & Ecology + Pedagogy",
+    "te": "రసాయన-జీవశాస్త్రం: ఆమ్లాలు, లోహాలు, కణం, మానవ శరీరం + బోధనా పద్ధతులు"
+   }
+  ],
+  "OR Social Studies (Classes 6–8): Diversity on Earth, Production & Exchange, Political Systems, Social Organization, Culture & Social Studies Pedagogy": [
    {
     "en": "Social (6–10): Ancient/Medieval/Modern History & AP History",
     "te": "సాంఘికశాస్త్రం: ప్రాచీన/మధ్యయుగ/ఆధునిక చరిత్ర, ఆంధ్రప్రదేశ్ చరిత్ర"
@@ -354,16 +356,10 @@
    {
     "en": "Social (6–10): World/India/AP Geography, Constitution, Governance & Economy",
     "te": "సాంఘికశాస్త్రం: భూగోళశాస్త్రం, భారత రాజ్యాంగం, పరిపాలన, ఆర్థికశాస్త్రం"
-   }
-  ],
-  "Subject Pedagogy (Maths & Science OR Social Studies)": [
-   {
-    "en": "Aims, Objectives, Methods & TLM in Maths/Science or Social Studies",
-    "te": "గణిత/విజ్ఞాన లేదా సాంఘికశాస్త్ర బోధనా లక్ష్యాలు, పద్ధతులు, TLM"
    },
    {
-    "en": "Curriculum, Lesson Planning, Lab/Project Work & CCE Evaluation",
-    "te": "పాఠ్యప్రణాళిక, పాఠ్యపథకం, ప్రయోగ/ప్రాజెక్ట్ పని, CCE మూల్యాంకనం"
+    "en": "Social Studies Pedagogy: Aims, Methods, TLM & CCE Evaluation",
+    "te": "సాంఘికశాస్త్ర బోధనా పద్ధతులు: లక్ష్యాలు, TLM, CCE మూల్యాంకనం"
    }
   ]
  }

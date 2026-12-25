@@ -104,7 +104,9 @@ jobs:
       - run: python3 00-hq/tools/test_project_docs.py   # the 15 project docs map + world CLAUDE.md sections (17 Dec 2026)
       - run: python3 00-hq/tools/test_oracle_backup.py   # GitHub starts what the Oracle timer missed (18 Dec 2026)
       - run: python3 00-hq/tools/test_ceo_autopilot.py   # daily CEO money job (19 Dec 2026)
-      - run: python3 00-hq/crew/test_crew.py && python3 00-hq/crew/test_review.py   # A620: one job one builder; the review loop (no network, no model)
+      - run: python3 00-hq/tools/test_company_map.py   # role cards for /agent and the company map (25 Dec 2026)
+      - run: python3 00-hq/crew/test_crew.py && python3 00-hq/crew/test_review.py && python3 00-hq/crew/test_open_work.py && python3 00-hq/tools/test_carry_on.py   # A620: one job one builder; the review loop (no network, no model)
+      - run: python3 00-hq/autoship/test_autoship.py && python3 00-hq/autoship/test_build_tasks.py && python3 00-hq/autoship/test_second_try.py && python3 00-hq/tools/test_night_report.py   # the free builder
       - run: python3 00-hq/tools/test_docs_map.py   # A550: docs map (links + roadmap ids), no model, no install (23 Dec 2026)
       - run: python3 00-hq/tools/test_no_claude_runtime.py   # nothing live runs on Claude: Oracle, n8n or GitHub only (Akhil, 19 Dec 2026)
       - run: python3 00-hq/brain/test_brain.py && python3 00-hq/brain/test_llm_errors.py   # company brain on the Oracle server: policy, heal, approvals, models (22 Dec 2026)
@@ -130,8 +132,8 @@ jobs:
       - run: node 00-hq/agent-engine/flows/test_b3_doubt_bot.js
       - run: node 00-hq/agent-engine/flows/test_b5_deal_checker.js
       - run: node 00-hq/agent-engine/flows/test_hq_morning_brief.js
-      - run: python3 00-hq/agents/test_council.py && python3 00-hq/agents/test_live_status.py
-      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_verdict.py && python3 00-hq/agents/test_draft_checks.py && python3 00-hq/agents/test_context_read.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py && python3 00-hq/agents/test_model_scout.py && python3 00-hq/agents/test_org.py && python3 00-hq/agents/org/org.py --check  # A479 routing + quality gates; A491 legal/advisory teams
+      - run: python3 00-hq/agents/test_council.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_judge_council.py && python3 00-hq/agents/test_live_status.py
+      - run: KL_RETRY_WAIT=0 python3 00-hq/agents/test_runner.py && python3 00-hq/agents/test_quota_share.py && python3 00-hq/agents/test_quota_clock.py && python3 00-hq/agents/test_capacity.py && python3 00-hq/agents/test_verdict.py && python3 00-hq/agents/test_draft_checks.py && python3 00-hq/agents/test_facts_judge.py && python3 00-hq/agents/test_context_read.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_quality.py && python3 00-hq/agents/test_feeder.py && python3 00-hq/agents/test_team.py && KL_RETRY_WAIT=0 python3 00-hq/agents/test_closer.py && python3 00-hq/agents/test_model_scout.py && python3 00-hq/agents/test_org.py && python3 00-hq/agents/org/org.py --check  # A479 routing + quality gates; A491 legal/advisory teams
 
   slopcheck:
     # Akhil's Impeccable reel (23 Dec 2026): our port of the 63 rules in github.com/pbakaus/impeccable (Apache-2.0) on every
@@ -192,7 +194,7 @@ jobs:
       - run: node --test 00-hq/site/tests/lead-alert.test.mjs  # Telegram line when a contact request lands: no personal details, one a minute, off without env
       - run: node --test 00-hq/site/tests/reviews.test.mjs  # verified buyer reviews: signed link, consent, all ratings shown, delete, ask off by default
       - run: node --test 00-hq/site/tests/kit-delivery.test.mjs 03-kits/delivery/kit-mailer.test.mjs  # kit webhook: alert/mail failures, duplicates, bad signatures; Apps Script mailer with fake Google services
-      - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs 00-hq/site/tests/app-paypal.test.mjs 00-hq/site/tests/app-stand.test.mjs
+      - run: node 00-hq/site/tests/chat.test.mjs && node 00-hq/site/tests/limiter.test.mjs && node 00-hq/site/tests/limiter_blobs.test.mjs && node 00-hq/site/tests/load_chat.mjs && node --test 00-hq/site/tests/app-pay.test.mjs 00-hq/site/tests/app-paypal.test.mjs 00-hq/site/tests/app-stand.test.mjs 00-hq/site/tests/app-tlb.test.mjs
       - run: node --test 00-hq/site/tests/app-dodo.test.mjs  # EU, EEA and UK buyers through Dodo (seller of record): checkout, confirm, restore, webhook, Dodo faked
       - run: node --test 00-hq/site/tests/region.test.mjs  # worldwide prices: /api/region + /region.js (rupees in India, dollars elsewhere, EU/UK VAT hold)
       - run: node --test 00-hq/site/tests/pinveil-relay.test.mjs  # PinVeil Phone Veil relay: room/seq/ciphertext checks, replay order, expiry, limits

@@ -544,8 +544,8 @@ export function payPage(id, { env = process.env, nonce = randomBytes(16).toStrin
     : pp && p.off ? `<p id="off"><b>${esc(p.off)}</b></p>` : `<p id="off"><b>Payments open soon.</b> Please check back shortly.</p>`;
   const via = dd ? "Dodo Payments" : pp ? "PayPal" : "Razorpay";
   // What you get: the catalog's own line plus facts the page already promises (length, one payment, restore by payment ID).
-  const ticks = [p.days ? `Works on this phone for ${p.days} days` : "Yours to keep, no end date", "One payment, no subscription",
-    "Bring it back on another phone with your payment ID"].map((t) => `<li>${ICON.check}<span>${t}</span></li>`).join("");
+  const ticks = [p.days ? `Works on this ${p.device || "phone"} for ${p.days} days` : "Yours to keep, no end date", "One payment, no subscription",
+    `Bring it back on another ${p.device || "phone"} with your payment ID`].map((t) => `<li>${ICON.check}<span>${t}</span></li>`).join("");
   // Kalpa design system: tokens (staged at /apps/tokens.css by stage_apps.sh, and inline above), the site's own fonts, tap feedback.
   const html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>Pay for ${esc(p.name)} · Kalpa Labs</title>
@@ -593,9 +593,9 @@ function say(el,t,cls){el.className=cls||"";el.textContent=t}
 function wait(el){el.className="";var k=document.createElement("span");k.className="skel";k.setAttribute("aria-hidden","true");var w=document.createElement("span");w.className="mute";w.textContent=" Working…";el.replaceChildren(k,w)}
 function post(u,b){return fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}
 function fmt(ms){try{return new Date(ms).toLocaleDateString(undefined,{day:"numeric",month:"short",year:"numeric"})}catch(e){return new Date(ms).toISOString().slice(0,10)}}
-function success(v,fresh){try{localStorage.setItem("kalpa-unlock:"+v.unlock.item,JSON.stringify(v.unlock))}catch(e){}
+function success(v,fresh){try{localStorage.setItem("kalpa-unlock:"+v.unlock.item,JSON.stringify(v.unlock))}catch(e){}${p.extension ? `try{chrome.runtime.sendMessage(${JSON.stringify(p.extension)},{type:"app-unlock",unlock:v.unlock},function(){void chrome.runtime.lastError})}catch(e){}` : ""}
  document.getElementById("buy").hidden=true;var rs=document.getElementById("rs");if(rs)rs.hidden=true;document.getElementById("back").hidden=true;
- document.getElementById("doneWhat").textContent=v.unlock.exp?"Unlocked in this browser until "+fmt(v.unlock.exp)+".":"Unlocked in this browser.";
+ document.getElementById("doneWhat").textContent=(v.unlock.exp?${JSON.stringify("Unlocked " + (p.where || "in this browser") + " until ")}+fmt(v.unlock.exp)+".":${JSON.stringify("Unlocked " + (p.where || "in this browser") + ".")})+${JSON.stringify(p.done_note ? " " + p.done_note : "")};
  document.getElementById("donePid").textContent=v.payment_id;var d=document.getElementById("done");d.hidden=false;document.getElementById("doneH").focus();
  var M=window.KlMotion;if(fresh&&M){M.count(document.getElementById("doneAmt"),${p.amount / 100},{prefix:${JSON.stringify(p.currency === "INR" ? "₹" : p.currency === "USD" ? "$" : "")},suffix:${JSON.stringify(p.currency === "INR" || p.currency === "USD" ? "" : " " + p.currency)},decimals:${p.currency === "INR" && p.amount % 100 === 0 ? 0 : 2}});M.confetti(d.querySelector(".mark")||d)}}
 ${on && pp ? `age.addEventListener("change",function(){pay.disabled=!age.checked||busy});

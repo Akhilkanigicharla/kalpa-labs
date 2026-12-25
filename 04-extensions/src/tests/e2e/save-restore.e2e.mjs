@@ -251,10 +251,10 @@ try {
   // A234 Google Drive backup card: visible for Pro; until the OAuth client id is in the build it says so and can't be pressed
   const opt = await ctx.newPage(); await opt.goto(`chrome-extension://${id}/options.html`); await opt.waitForTimeout(500);
   const dstate = await opt.locator("#drive-state").textContent();
-  check(await opt.locator("#h-drive").isVisible() && /being set up/.test(dstate ?? ""), `Drive card for Pro: "${dstate}"`);
+  check(await opt.locator("#h-drive").isVisible() && /isn.t available yet/.test(dstate ?? ""), `Drive card for Pro: "${dstate}"`);
   check(await opt.locator("#drive-connect").isDisabled(), "Connect is disabled until the Google client id is in the build");
   const ds = await opt.evaluate(() => chrome.runtime.sendMessage({ type: "drive-connect" }));
-  check(!ds.ok && /being set up/.test(ds.error), "drive-connect refuses politely without a client id");
+  check(!ds.ok && /isn.t available yet/.test(ds.error), "drive-connect refuses politely without a client id");
   const perms = await sw.evaluate(() => chrome.permissions.getAll());
   check(!perms.permissions.includes("identity") && !perms.permissions.includes("downloads"), `no Google or Downloads permission until asked: ${perms.permissions.join(",")}`);
   await opt.close();

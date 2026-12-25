@@ -52,7 +52,9 @@ def merge_usage(ours, theirs):
     for k, v in a.get("calls", {}).items():
         calls[k] = max(v, calls.get(k, 0))
     spent = list(b.get("spent", [])) + [s for s in a.get("spent", []) if s not in b.get("spent", [])]
-    return json.dumps({**b, "calls": calls, "spent": spent}, indent=1, sort_keys=True)
+    shut = {k: v for d in (b, a) if isinstance(d.get("spent_models"), dict) for k, v in d["spent_models"].items()}
+    tok = {k: max(a.get("tokens", {}).get(k, [0]), b.get("tokens", {}).get(k, [0])) for k in {*a.get("tokens", {}), *b.get("tokens", {})}}
+    return json.dumps({**b, "calls": calls, "spent": spent, "tokens": tok, "spent_models": shut}, indent=1, sort_keys=True)
 
 
 def merge_lines(ours, theirs, base=None):

@@ -35,12 +35,12 @@ class Runner(unittest.TestCase):
         self.assertEqual([t["id"] for t in R.pick(q, 3)], ["c", "a"])
 
     def test_pass_writes_knowledge_and_reads_repo_and_playbook(self):
-        post = fake_post(["<think>x</think>Pitch: free 14-day pilot.", "PASS"])
+        post = fake_post(["<thought>x</thought><think>x</think>Pitch: free 14-day pilot.", "PASS"])
         res = R.work(self.task, self.env, post, self.root)
         self.assertEqual(R.apply(self.task, res, self.root), "review")
         out = open(os.path.join(self.root, self.task["output"])).read()
         self.assertIn("free 14-day pilot", out)
-        self.assertNotIn("<think>", out)
+        self.assertFalse("<think>" in out or "<thought>" in out)
         prompt = post.calls[0][1]["messages"]
         self.assertIn("Close deals kindly.", prompt[0]["content"])
         self.assertIn("BotBhai pilot is free.", prompt[1]["content"])
@@ -100,7 +100,7 @@ class Runner(unittest.TestCase):
         post = fake_post([("half a dra", "length"), "<think>still thinking", "full draft", "PASS"])
         res = R.work(self.task, dict(self.env, GEMINI_API_KEY="m"), post, self.root)
         self.assertEqual(res["draft"], "full draft")
-        self.assertEqual(len(post.calls), 4)
+        self.assertEqual(len(post.calls), 6)  # 3 drafting tries + a 3-judge council (copy is high-stakes)
 
     def test_gemini_gets_low_reasoning_and_more_room(self):
         env = {"GEMINI_API_KEY": "x"}
@@ -256,14 +256,14 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         self.assertEqual(R.used("GROQ_API_KEY", "g"), (7, 7))  # other worlds' calls count toward shared caps
 
     def test_busy_429_skips_provider_this_run_only(self):
-        """A per-minute / busy-upstream 429 must not burn the whole day (10 Dec 2026: spent after 3 of 50 calls)."""
+        """A per-minute 429 must not burn the whole day (10 Dec 2026: spent after 3 of 50 calls)."""
         env = {"KL_RETRY_WAIT": "0", "OPENROUTER_API_KEY": "k", "GEMINI_API_KEY": "m"}
         models = [("OPENROUTER_API_KEY", "u", "a:free"), ("OPENROUTER_API_KEY", "u", "b:free"), ("GEMINI_API_KEY", "u", "g")]
         seen = []
         def post(url, hdr, pay):
             seen.append(pay["model"])
             if pay["model"].endswith(":free"):
-                raise R.urllib.error.HTTPError(url, 429, "busy", {}, io.BytesIO(b'{"error":{"message":"temporarily rate-limited upstream"}}'))
+                raise R.urllib.error.HTTPError(url, 429, "busy", {}, io.BytesIO(b'{"error":{"message":"limit: 20 requests per minute"}}'))
             return {"choices": [{"message": {"content": "ok"}}]}
         self.assertEqual(R.call(models, [], env, post), ("ok", "g"))
         self.assertEqual(seen, ["a:free", "a:free", "g"])  # b:free skipped for this run, Gemini answered
@@ -287,7 +287,7 @@ class DailyCountTest(unittest.TestCase):  # A229: count calls per day, skip a pr
         self.assertEqual(R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"], [2400, 600, 2048])
 
     def test_groq_day_tokens_and_long_retry_after(self):  # A529: Groq's 200K tokens/day per model run out before 1,000 calls
-        R.load_usage("b1", self.d)
+        R.load_usage("autoship", self.d)
         R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"] = [200_000, 0, 20_000]  # cached tokens are free: 180K counted
         self.assertFalse(R.at_cap("GROQ_API_KEY", "openai/gpt-oss-120b"))
         R.USAGE["tokens"]["GROQ_API_KEY|openai/gpt-oss-120b"] = [200_000, 0, 0]

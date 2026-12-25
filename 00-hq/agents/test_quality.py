@@ -134,10 +134,11 @@ class CompanyFacts(unittest.TestCase):
     """12 Dec 2026: every agent and every judge reads the locked company facts; nothing priced may be called on sale."""
     def test_real_facts_file_has_the_decisions(self):
         f = R.company_facts()
-        for must in ("NOTHING", "₹999 per campaign", "₹4,999 per website", "$1.99 a week", "$12 lifetime", "₹299 / $9",
+        for must in ("NOTHING", "₹999 per campaign", "₹4,999 per website", "$4 a month", "$36 lifetime", "₹299 / $9",
                      "₹499 / $15", "20-minute call", "7 days", "₹99", "₹399", "$9.99", "all 6 kits"):
             self.assertIn(must, f)
-        self.assertLessEqual(len(f), 3000)  # fits the free models' small context next to the task files
+        self.assertLessEqual(len(f), 3300)  # fits the free models' small context next to the task files (25 Dec: 3300 after QR Pro + SearchMyAIChats)
+        self.assertIn("SEBI", f)  # the "Always" guardrails must survive the cap, not be truncated off the end
 
     def test_writer_and_judge_both_see_the_facts(self):
         root = tempfile.mkdtemp()

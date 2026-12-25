@@ -2696,7 +2696,7 @@
   "owner": "Reel",
   "title": "YouTube Short script for @KalpaLabs: this week's row in the content plan",
   "details": "Open CONTENT-PLAN.md, section 'Kalpa Labs YouTube'. Take the row for the coming week. Write a 25-45 second faceless Short: a hook in the first 3 seconds, timed lines, on-screen text, and a description with one link to that world's free offer. Write it in the row's language. Claim only what the world README says is built; no prices, no rank or income promises; never trading. Draft only: it waits for Akhil's OK and is never posted by an agent (rule 9).",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/marketing/gtm/README.md"
@@ -2704,9 +2704,18 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "youtube",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-24T11:13:09Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable"
+  "updated": "2026-12-24T19:25:02Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "role": "content-copywriter",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-youtube-20261224.md"
  },
  {
   "id": "R-hq-security-20261224",
@@ -2715,7 +2724,7 @@
   "owner": "Probe",
   "title": "Weekly code security review of the site chat function (Thursday)",
   "details": "Follow your SOP. Review the website chat function as an attacker would (input limits, prompt injection, secrets, rate limits, errors, headers). Defensive findings and smallest fixes only.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/site/netlify/functions/chat.mjs"
   ],
@@ -2724,8 +2733,71 @@
   "playbook": "security-reviewer",
   "kind": "code",
   "context_chars": 20000,
-  "updated": "2026-12-24T14:16:19Z",
-  "last_error": "no model answered",
-  "judge_misses": 0
+  "updated": "2026-12-25T00:21:09Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-hq-security-20261224.md"
+ },
+ {
+  "id": "R-hq-goldfish-20261225",
+  "world": "hq",
+  "priority": "P2",
+  "owner": "Goldfish",
+  "title": "Weekly goldfish review of HQ PLAN.md",
+  "details": "Read PLAN.md cold. List up to 7 gaps, contradictions or unclear steps, each with the line it refers to and a one-line fix. Never suggest payments, sign-ups or taking money (build-mode rule).",
+  "status": "todo",
+  "read": [
+   "00-hq/PLAN.md",
+   "00-hq/VISION.md"
+  ],
+  "created": "2026-12-25T00:00:00Z",
+  "recurring": "goldfish",
+  "updated": "2026-12-25T02:30:49Z",
+  "kind": "review",
+  "model": "gemma-4-31b-it",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "role": "content-syllabus-verifier",
+  "tries": 2,
+  "vigil_notes": "FIX:  \n- **Line 10 – BotBhai Standard price**: The price listed (₹2,999 setup + ₹1,499/month) matches the company facts; no change required.  \n- **Line 10 – Founding tier**: Founding is not mentioned in the company facts, so it is an unverified but valid entry; keep it in the plan rather than removing it.  \n- **Line 15 – Revenue projections**: Add a note that the figures are *estimates* (e.g., “Low (estimates)”, “Likely (estimates)”, “High (estimates)”).  \n- **Line 36 – Kit price range**: Update the range to a single price of ₹199 per kit, removing the ₹299 upper bound.  \n- **Line 45 – DPDP date**: The date 12 May 2027 is already verified in the company facts; no change needed.",
+  "draft_prev": "Weekly goldfish review of HQ PLAN.md\n\n1. Line 10: BotBhai Standard price contradicts COMPANY FACTS. Fix: Use ₹2,999 setup + ₹1,499/month.\n2. Line 10: Founding tier is UNVERIFIED. Fix: Remove.\n3. Line 15: Revenue projections are UNVERIFIED. Fix: Label as estimates.\n4. Line 36: Kit price range contradicts COMPANY FACTS. Fix: Use ₹199 per kit.\n5. Line 45: DPDP date (12 May 2027) is UNVERIFIED. Fix: Verify with official notification.\n\nSources:\n- https://www.meity.gov.in/content/digital-personal-data-protection-act-2023\n- https://supabase.com/pricing",
+  "best_rank": 12,
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Weekly goldfish review of HQ PLAN.md\n\n1. Line 10: Founding tier is UNVERIFIED. Fix: Keep in plan.\n2. Line 15: Revenue projections are UNVERIFIED. Fix: Label as estimates.\n3. Line 36: Kit price range contradicts COMPANY FACTS. Fix: Use ₹199 per kit.\n\nSources:\n- https://www.meity.gov.in/content/digital-personal-data-protection-act-2023\n- https://supabase.com/pricing",
+   "gemma-4-26b-a4b-it"
+  ]
+ },
+ {
+  "id": "W-first-sale-gaps",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Disha",
+  "title": "What stops a stranger paying today, product by product",
+  "details": "For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
+  "status": "todo",
+  "read": [
+   "00-hq/status/money-loop.json",
+   "00-hq/agents/company-facts.md",
+   "00-hq/site/llms.txt"
+  ],
+  "created": "2026-12-25T02:33:59+00:00",
+  "role": "product-analyst",
+  "checker": "product-gate",
+  "proof": "a table whose every row names a file",
+  "updated": "2026-12-25T06:25:57Z",
+  "last_error": "no model answered"
  }
 ]

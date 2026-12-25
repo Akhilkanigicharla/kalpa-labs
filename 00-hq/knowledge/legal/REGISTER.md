@@ -2,6 +2,22 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-M-b8-pinveil-launch-pack-r3 · Legal check of M-b8-pinveil-launch-pack-r3 (marketing): Marketing pack for legal review: p
+_2026-12-25T00:23:48Z · `00-hq/knowledge/L-M-b8-pinveil-launch-pack-r3.md`_
+- 1. P0 · L1 · "Try it here: LINK_HERE. Reply STOP and we won't write again." · Rule: Outreach messages must include full seller identity, support contact, and grievance officer details. · Fix: Add seller identity and grievance officer footer to the outreach message.
+- 2. P1 · L26 · MISSING: Privacy notice and data deletion route in outreach opt-in. · Rule: Opt-in and data collection messages must state purpose, retention, and delete route. · Fix: Append a clear data privacy notice and deletion instruction to outreach.
+- 3. P1 · L7 · "Visit the early list when PinVeil opens." · Rule: Urgency or availability claims must not lack specific launch dates or reference unreleased sales. · Fix: Change to state that PinVeil opens soon for the early list without price or sale claims.
+- Lawyer read: NEEDS LAWYER - outreach cold messaging and privacy opt-in structures require formal compliance review | none needed for these findings
+
+### R-legal-claims-lifeboat-20261225 · Claims and subscription-trap check: Tab Lifeboat store listing (Friday)
+_2026-12-25T00:20:59Z · `00-hq/knowledge/R-legal-claims-lifeboat-20261225.md`_
+- 1. P0 · L8 · "every install starts with a 14-day Pro trial. Nothing is for sale yet; if a paid plan ever opens, its price will be shown first." · Rule: Subscription or trial terms must clearly state auto-renewal and pricing upfront · Fix: State clearly that the trial does not auto-charge and paid ti
+- Lawyer read: NEEDS LAWYER - consumer-facing subscription and trial terms in store listings.
+
+### L-R-b3-tip-20261223 · Legal check of R-b3-tip-20261223 (b3): Daily study tip post for exam-kit students (English
+_2026-12-24T22:43:54Z · `00-hq/knowledge/L-R-b3-tip-20261223.md`_
+- Lawyer read: NEEDS LAWYER - marketing material review
+
 ### L-R-b5-post-20261223 · Legal check of R-b5-post-20261223 (b5): Telugu Deals: one channel post template for today'
 _2026-12-24T21:34:37Z · `00-hq/knowledge/L-R-b5-post-20261223.md`_
 - 1. P0 · L11 · "Aaj ka calculator: Salary Tax + SIP Planner." · Rule: Disguised ads or reviews must be clearly labelled. · Fix: Add an upfront sponsorship or channel promotion label.
@@ -142,34 +158,3 @@ _2026-12-18T20:33:48Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-backcheck.md`_
 _2026-12-18T18:54:32Z · `00-hq/knowledge/L-M-tips-b3-2026w51-pack-r1.md`_
 - 1. P1 · L18 · "so your study time brings better returns." · Rule: Educational claims must not promise guaranteed outcomes or exaggerated efficiency without qualification. · Fix: "so you can spend more time on high-weightage topics."
 - 2. P1 · L18 · "అలా చేస్తే మీ అధ్యయన సమయం ఎక్కువ ఫలితాలు ఇస్తుంది." · Rule: Educational claims must not promise guaranteed outcomes or exaggerated efficiency without qualification. · Fix: "అలా చేస్తే ఎక్కువ వెయిటేజ్ ఉన్న అంశాలపై ఎక్కువ సమయం కేటాయించవచ్చు."
-
-### L-R-b5-seo-20261218 · Legal check of R-b5-seo-20261218 (b5): SEO page draft for Telugu Deals: next 'todo' row in
-_2026-12-17T22:53:46Z · `00-hq/knowledge/L-R-b5-seo-20261218.md`_
-- 1. P0 · L7 · "Opens soon" · Rule: "Limited/ends/opens soon" is true and dated · Fix: "Opens soon (Target: Q1 2027)"
-- 2. P0 · L26 · MISSING: Privacy notice containing data, purpose, retention, and delete route. · Rule: Privacy notice required for data collection · Fix: Add a privacy note detailing data collection, purpose, retention period, and a deletion contact route.
-- 3. P0 · L29 · MISSING: Explicit "STOP" command instructions for messaging. · Rule: Opt-in and STOP mechanism required for messaging · Fix: Add "Reply STOP to any message to unsubscribe instantly."
-
-### L-R-b6-insight-20261218 · Legal check of R-b6-insight-20261218 (b6): AI FinOps + guardrails: one LinkedIn-style insi
-_2026-12-17T22:41:46Z · `00-hq/knowledge/L-R-b6-insight-20261218.md`_
-- 1. P0 · L1 · MISSING: legal name, address, email, and phone in the footer. · Rule: Identity: Legal name, address, email, phone in footer · Fix: Add a footer line with Kalpa Labs contact details.
-- 2. P0 · L2 · MISSING: Grievance Officer name and contact details. · Rule: Grievance: Officer name and contact; 48 h / 1 month · Fix: Add Grievance Officer details.
-- 3. P1 · L11 · "Kalpa Labs offers a free AI bill audit for three pilot businesses looking to review spend and safety setup." · Rule: Disguised ads: Ads styled as news or reviews are labelled · Fix: Label the promotional offer clearly as an advertisement or sponsored post.
-
-### L-R-b8-seo-20261217 · Legal check of R-b8-seo-20261217 (b8): SEO page draft for Kalpa QR: next 'todo' row in the
-_2026-12-17T22:34:28Z · `00-hq/knowledge/L-R-b8-seo-20261217.md`_
-- 1. P0 · L1 · MISSING: legal name, address, email, and phone in the footer · Rule: Display legal entity details in footer · Fix: Add footer with Kalpa Labs contact details.
-- 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Publish grievance contact info · Fix: Add Grievance Officer details.
-
-### L-R-hq-youtube-20261217 · Legal check of R-hq-youtube-20261217 (hq): YouTube Short script for @KalpaLabs: this week'
-_2026-12-17T22:21:48Z · `00-hq/knowledge/L-R-hq-youtube-20261217.md`_
-- 1. P0 · L1 · MISSING: legal name, address, email, and phone in footer · Rule: Display legal entity name, geographic address, email, and telephone number · Fix: Add a footer block with Kalpa Labs contact details.
-- 2. P0 · L2 · MISSING: Grievance Officer name and contact details · Rule: Publish Grievance Officer name and contact details with resolution timelines · Fix: Add Grievance Officer contact info to the footer.
-- 3. P1 · L18 · MISSING: educational outcome disclaimer · Rule: Edtech content must not guarantee selection or outcomes · Fix: Add a note stating that study tools do not guarantee exam qualification.
-
-### L-R-b4-faq-20261212 · Legal check of R-b4-faq-20261212 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-
-_2026-12-17T22:16:34Z · `00-hq/knowledge/L-R-b4-faq-20261212.md`_
-- 1. P0 · L3 · "Free tier – up to 5 uses per day." · Rule: Pricing and limits must match company facts exactly · Fix: Free plan: 3 spaces (per COMPANY FACTS).
-- 2. P0 · L3 · "Pro tier – $3 – $5 per month, paid through Dodo Payments." · Rule: Prices and payment partners must match COMPANY FACTS; payment keys and Dodo are unverified/not live · Fix: Pro tier: $2.99 a month (₹149) [UNVERIFIED payment partner].
-- 3. P0 · L1 · MISSING: Legal name, address, email, and phone in footer · Rule: Footer must contain entity contact details · Fix: Add Kalpa Labs legal footer.
-- 4. P0 · L2 · MISSING: Grievance officer name and contact details · Rule: FAQ or support pages must list grievance officer · Fix: Add grievance officer details.
-- Lawyer read: NEEDS LAWYER - involves data storage scope, SaaS terms, and unverified third-party payment integration.

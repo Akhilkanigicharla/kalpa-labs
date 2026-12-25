@@ -17,12 +17,21 @@ check(not K.in_n8n_window(U(19, 0)) and not K.in_n8n_window(U(23, 55)), "night: 
 check(K.due(U(7, 20)) == ["agents.yml"], ":20 agents")
 check(K.due(U(18, 50)) == ["agents.yml", "heartbeat.yml"], ":50 of an even hour adds heartbeat")
 check(K.due(U(19, 50)) == ["agents.yml"], "odd hour: no heartbeat")
-check(K.due(U(15, 30)) == ["daily-brief.yml"], "21:00 IST daily brief")
+check(K.due(U(15, 30)) == ["daily-brief.yml", "promo-autopilot.yml?action=cycle"], "21:00 IST daily brief (and a marketing cycle)")
 check(K.due(U(15, 35)) == [], "nothing at :35")
 check(K.due(U(3, 5)) == ["worlds-health.yml"], "worlds health hourly (03:05 = 08:35 IST note)")
 check(K.due(U(3, 10)) == ["live-rooms.yml"] and K.due(U(4, 10)) == [] and K.due(U(19, 10)) == [], "live rooms odd hours 03-17")
 check("gold-demo-daily.yml" in K.due(U(16, 30)), "gold demo check 22:00 IST on a weekday")
-check(sum(len(K.due(U(h, m))) for h in range(24) for m in range(0, 60, 5)) == 48 + 12 + 1 + 24 + 8 + 1 + 1 + 11 + 8 + 5 + 1 + 48, "168 starts on an odd weekday (daily CEO job, 10 builds, morning report, job alerts and 5 deals slots and the money scout every 30 min included)")
+check(sum(len(K.due(U(h, m))) for h in range(24) for m in range(0, 60, 5)) == 48 + 12 + 1 + 24 + 8 + 1 + 1 + 11 + 8 + 5 + 1 + 2 + 33 + 48, "203 starts on an odd weekday (daily CEO job, 10 builds, morning report, job alerts, 5 deals slots and 35 marketing runs and 48 money scout runs included)")
+check("promo-autopilot.yml?action=plan" in K.due(U(0, 30)) and "promo-autopilot.yml?action=plan" in K.due(U(12, 30))
+      and "promo-autopilot.yml?action=cycle" in K.due(U(1, 0)) and "promo-autopilot.yml?action=cycle" in K.due(U(17, 30))
+      and not any(j.startswith("promo-autopilot") for j in K.due(U(18, 0)) + K.due(U(0, 0)) + K.due(U(1, 15))), "marketing: plan 06:00/18:00 IST, cycle every 30 min 06:30-23:30 IST")
+_sent = []
+K.run(U(1, 30), {}, "t", call=lambda m, u, h=None, b=None: _sent.append((u, b)) or 204)
+check(any(u.endswith("/promo-autopilot.yml/dispatches") and b == b'{"ref": "main", "inputs": {"action": "cycle"}}' for u, b in _sent), "the cycle start carries its action input")
+_sent2 = []
+K.run(U(1, 45), {}, "t", call=lambda m, u, h=None, b=None: _sent2.append((u, b)) or 204)
+check(any(u.endswith("/job-alerts.yml/dispatches") and b == b'{"ref": "main"}' for u, b in _sent2), "other workflows start with no inputs")
 check(K.due(datetime(2026, 12, 18, 6, 35, tzinfo=timezone.utc)) == ["facts-audit.yml"] and K.due(U(6, 35)) == [], "free audit on even days 12:05 IST")
 check(K.due(U(3, 40)) == ["ceo-autopilot.yml"] and "ceo-autopilot.yml" not in K.due(U(3, 45)), "daily CEO money job at 09:10 IST")
 check(K.due(U(4, 25)) == ["autoship.yml"] and all("autoship.yml" in K.due(U(h, m)) for h, m in K.BUILD_TICKS) and K.due(U(2, 45)) == ["night-report.yml", "money-scout.yml"] and K.due(U(14, 55)) == ["autoship-deploy.yml"],

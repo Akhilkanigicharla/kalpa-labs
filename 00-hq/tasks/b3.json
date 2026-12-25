@@ -3858,7 +3858,7 @@
   "owner": "Echo",
   "title": "Daily study tip post for exam-kit students (English + Telugu)",
   "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
@@ -3877,7 +3877,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b3-tip-20261224.md"
+  "output": "00-hq/knowledge/R-b3-tip-20261224.md",
+  "reviewed": "2026-12-25T00:24:15Z",
+  "review_note": "stale: a newer draft of this recurring job exists (R-b3-tip-20261225)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b3-seo-20261224",
@@ -3913,7 +3916,7 @@
   "owner": "Echo",
   "title": "Daily study tip post for exam-kit students (English + Telugu)",
   "details": "One short, friendly 'how to remember' tip (spaced recall, active recall, chunking etc.) for an AP/TS state, bank or central govt exam, in English and Telugu script. Do NOT name Japanese/Chinese methods or use their words. No syllabus facts unless they are in the repo files.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
@@ -3921,12 +3924,47 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "tip",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-24T21:37:12Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Stop re-reading your notes. Close the book and try to write down everything you remember. This forces your brain to work harder and makes the memory stronger.\n\nమీ నోట్స్ మళ్ళీ మళ్ళీ చదవడం ఆపండి. పుస్తకాన్ని మూసివేసి మీకు గుర్తున్నవన్నీ రాయడానికి ప్రయత్నించండి. ఇలా చేయడం వల్ల మీ మెదడు చురుకుగా పనిచేసి, విషయాలు బాగా గుర్తుంటాయి.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-25T00:20:44Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "@cf/openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b3-tip-20261225.md"
+ },
+ {
+  "id": "W-tracker-parent-page",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Study tracker: one page that tells a student why to open it every day",
+  "details": "Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "read": [
+   "00-hq/agents/company-facts.md",
+   "00-hq/site/llms.txt"
+  ],
+  "created": "2026-12-25T07:12:26+00:00",
+  "role": "content-copywriter",
+  "checker": "content-fact-checker",
+  "proof": "under 180 words, every fact from the files",
+  "updated": "2026-12-25T08:15:31Z",
+  "kind": "copy",
+  "model": "gemini-3.8-flash",
+  "vmodel": "qwen/qwen3.8-27b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 3,
+   "rules": 4
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Mark \"picks revision topics\" as UNVERIFIED or remove; only \"free study tracker\" is verified in repo files.\n- Remove or mark UNVERIFIED the claims about \"schedule moves forward,\" \"works offline,\" and \"data stays on phone\" as they are not in the provided repo files.\n- Ensure the \"Open Tracker\" link points to a verified URL or is removed if the link is not provided in the repo.\n- Clarify that \"No sign-up needed\" is UNVERIFIED unless explicitly stated in the repo files.",
+  "draft_prev": "Here is the draft for the study tracker page.\n\n***\n\n### Daily Study Tracker\n\nThis page organizes your daily revision so you always know what to study next.\n\nFacts from the files:\n1. The exam study tracker is free today (Source: `00-hq/agents/company-facts.md`).\n2. It picks your revision topics for today from your study schedule (Source: `00-hq/site/llms.txt`, UNVERIFIED details on algorithm).\n3. If you miss a study day, the schedule moves forward without losing your place (Source: UNVERIFIED).\n4. The tool works offline inside your mobile browser (Source: UNVERIFIED).\n5. All your data stays on your phone and nothing leaves the device (Source: UNVERIFIED).\n\n[Open Tracker]\n\n*Free to use on your phone. No sign-up needed.*",
+  "best_rank": 12
  }
 ]

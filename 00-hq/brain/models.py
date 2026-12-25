@@ -42,6 +42,10 @@ class Models:
     def __init__(self, cfg, env, state, call=http):
         llm = cfg["llm"]
         self.models, self.routes = llm["models"], llm["routes"]
+        # the "local" slot spends Cloudflare's free day only as the Workers AI backup; a model on this machine spends nothing shared
+        here = re.compile(r"^https?://(127\.0\.0\.1|localhost)(:\d+)?(/|$)")
+        self.models = {k: {x: y for x, y in m.items() if x != "bills"} if m.get("local") and here.match(env.get(m["key"], "")) else m
+                       for k, m in self.models.items()}
         self.env, self.state, self.call = env, state, call
         self.cap = cfg["limits"]["llm_calls_per_day"]
         self.sleep = time.sleep

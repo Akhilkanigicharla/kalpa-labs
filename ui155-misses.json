@@ -1,0 +1,11 @@
+{
+ "id": "ui155-misses",
+ "title": "Bring every product to the 155 UI rules, worst misses first",
+ "next": [
+  "merge PR 323 (the check), then fix per product from UI-155 score: text sizes, corner styles, shared font, error shake, success check"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T03:05:11+00:00",
+ "at": "2026-12-25T03:05:11+00:00"
+}

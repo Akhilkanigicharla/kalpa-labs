@@ -7352,8 +7352,17 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-proof.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md"
   ],
-  "updated": "2026-12-25T14:58:28Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T15:24:07Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "gate",
+  "role": "content-video",
+  "lint_last": [
+   "needs numbered steps (1. 2. 3.)"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs numbered steps (1. 2. 3.)",
+  "draft_prev": "SCENE 1 (0-3s): SAY: Browser crash wiped your open tabs again? | SHOW: On-screen text: \"Browser crash wiped your tabs?\" Screen recording of a browser window with many tabs suddenly closing.\nSCENE 2 (3-13s): SAY: Tab Lifeboat is a free Chrome extension that saves every tab and tab group automatically every five minutes. | SHOW: On-screen text: \"Auto-saves every 5 minutes\" Screen recording of the Tab Lifeboat popup showing saved tabs and groups.\nSCENE 3 (13-24s): SAY: Your tabs stay on your own computer, with no account needed. One click brings everything back, including group names and colours. | SHOW: On-screen text: \"No account. 1-click restore.\" Cursor clicks Restore and all tab groups reopen cleanly.\nSCENE 4 (24-35s): SAY: Try three steps today: 1. Install Tab Lifeboat. 2. Keep your tabs auto-saved. 3. Restore any session in one click. | SHOW: On-screen text: \"1. Install Tab Lifeboat 2. Auto-save tabs 3. 1-click restore\" Screen recording of the install page at kalpalabs.dpdns.org/tab-lifeboat/.\nSCENE 5 (35-42s): SAY: Get Tab Lifeboat free at kalpalabs.dpdns.org/tab-lifeboat/ | SHOW: On-screen text: \"Get it free: kalpalabs.dpdns.org/tab-lifeboat/\" Clean end card with the Tab Lifeboat logo.\n\nCAPTION: Never lose your open tabs to a crash or update. Tab Lifeboat is a free Chrome extension that auto-saves every tab and tab group every 5 minutes on your computer, with no account needed. Get it free: https://kalpalabs.dpdns.org/tab-lifeboat/",
+  "best_rank": -1
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-image",
@@ -7380,7 +7389,9 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-copy.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/marketing/brands/b4.json"
-  ]
+  ],
+  "updated": "2026-12-25T15:24:53Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-telugu",

@@ -1,14 +1,14 @@
 {
  "id": "book-04-wedding",
- "title": "Book 4 of 22: Wedding planner. Publish 10 Jan 2027, only after Akhil's yes",
+ "title": "HELD. Book 4 of 22: Wedding planner",
  "next": [
-  "Second version passed the print check. A list of 23 fixes from the buyer check is in the private project folder: make them, rebuild cover, check again",
+  "Held on 25 Dec, second version kept: no publish date until the store's own pages are checked for demand.",
+  "Later: Second version passed the print check. A list of 23 fixes from the buyer check is in the private project folder: make them, rebuild cover, check again",
   "Then write the upload pack like the budget planner's",
   "Do not publish or list: that waits for Akhil's yes."
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T07:13:07+00:00",
- "due": "2027-01-06",
+ "touched": "2026-12-25T07:54:08+00:00",
  "at": "2026-12-25T06:47:17+00:00"
 }

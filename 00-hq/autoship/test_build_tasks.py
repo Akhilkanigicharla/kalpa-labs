@@ -173,10 +173,10 @@ class Builder(unittest.TestCase):
         self.assertTrue(A.line_hits(["API token"], POL))
 
     def test_every_seed_task_is_buildable(self):
-        done = {i["id"] for i in A.load(A.QUEUE, {"items": []})["items"] if i.get("status") == "merged"}
-        for s in json.load(open(B.SPECS, encoding="utf-8"))["tasks"]:
-            if s["id"] not in done:
-                self.assertEqual(B.spec_problems(s, POL), [], s["id"])
+        """"already exists" is fine: a task's own branch holds its new files before the queue says merged."""
+        with open(B.SPECS, encoding="utf-8") as f:
+            for s in json.load(f)["tasks"]:
+                self.assertEqual([p for p in B.spec_problems(s, POL) if not p.endswith("already exists")], [], s["id"])
 
     def test_plan_reads_open_items_of_builder_worlds_only(self):
         text = "- [ ] **A1** b1 · x\n- [x] **A2** b1 · y\n- [ ] **A3** b7 · z\n- [~] **A4** b3 · w\n"

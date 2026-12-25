@@ -1,0 +1,13 @@
+{
+ "id": "tests-first-324",
+ "title": "Faster tests, open checkers, the 155 UI gate (324, then 327, then 323)",
+ "next": [
+  "Akhil said yes at 12:32 PM on 25 Dec. Merge 324 when its checks are green, merge main into 323 and push once, then merge 327, then 323",
+  "start agents.yml once and count in its log how many of the 10 team jobs a checker really read"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:12:53+00:00",
+ "pr": 324,
+ "at": "2026-12-25T07:12:53+00:00"
+}

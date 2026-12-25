@@ -296,5 +296,5 @@ class Company:
         ok = self._try(lambda: self.gh.dispatch("brain-task.yml", inputs={"cmd": "add", "id": jid, "waits": "claude"}),
                        f"added {jid}", done)
         self.log_line(f"Akhil added {jid}" if ok else f"could not add {jid}")
-        return self.say(f"Saved as {jid}. Your words stay on the brain's server; the public work list shows only the id. Best fit: {OWNER[waits].format(world=world)}." if ok else
+        return self.say(f"Saved as {jid}. Your words stay on the brain's server, so the teams on GitHub can't see them: it waits for the server's job runner (being built) or Claude. Best fit: {OWNER[waits].format(world=world)}." if ok else
                         f"Saved on the server as {jid}, but the work list did not take it ({done[0] if done else 'GitHub refused'}).")

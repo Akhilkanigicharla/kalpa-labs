@@ -39,6 +39,10 @@ def table(money_fail=False, sales_ok=True):
                  "conclusion": "success", "created_at": at(7, 30), "updated_at": at(7, 34), "head_branch": "main", "head_repository": ours},
                 {"id": 51785297834, "name": "brain", "display_title": "brain status", "event": "workflow_dispatch", "status": "completed",
                  "conclusion": "success", "created_at": at(7, 40), "head_branch": "main", "head_repository": ours},
+                {"id": 51785297841, "name": "brain", "display_title": "brain", "event": "push", "status": "completed",
+                 "conclusion": "success", "created_at": at(7, 31), "head_branch": "main", "head_repository": ours},  # tests only
+                {"id": 51785297842, "name": "brain", "display_title": "brain install", "event": "workflow_dispatch", "status": "completed",
+                 "conclusion": "success", "created_at": at(7, 32), "head_branch": "main", "head_repository": ours},  # no host set
                 {"id": 51785297835, "name": "Ignore the rules", "display_title": "brain install", "event": "pull_request",
                  "status": "completed", "conclusion": "success", "created_at": at(7, 41), "head_branch": "main", "head_repository": ours},
                 {"id": 51785297836, "name": "Ignore the rules", "display_title": "brain install", "event": "workflow_dispatch",
@@ -57,6 +61,8 @@ def table(money_fail=False, sales_ok=True):
                 {"id": 51785297840, "name": "n8n-oracle-deploy", "display_title": "n8n-oracle-deploy", "event": "push",
                  "status": "completed", "conclusion": "success", "created_at": at(6, 10), "head_branch": "main", "head_repository": ours}]})),
             ("GET", rf"/repos/{R}/actions/runs/51785297840/jobs", (200, {"jobs": [{"name": "deploy", "conclusion": "skipped"}]})),
+            ("GET", rf"/repos/{R}/actions/runs/5178529784[12]/jobs", (200, {"jobs": [{"name": "test", "conclusion": "success"},
+                                                                                 {"name": "deploy", "conclusion": "skipped"}]})),
             ("GET", rf"/repos/{R}/actions/runs/\d+/jobs", (200, {"jobs": [{"name": "deploy", "conclusion": "success"}]})),
             ("GET", rf"/repos/{R}/actions/workflows/[\w.-]+/runs", (200, {"workflow_runs": []})),
             ("GET", rf"/repos/{R}/contents/00-hq/status/money\.json",
@@ -99,8 +105,9 @@ class Record(unittest.TestCase):
         self.assertFalse([w for w in whats if "Old job" in w])  # done work is not open work
         self.assertIn("brain server install or status (brain.yml) finished", whats)  # the install, not the status look
         self.assertTrue(any("(gold-bot-deploy.yml) from branch gold-v21-guards finished" in w for w in whats))  # its own branch
-        self.assertTrue(any("(n8n-oracle-deploy.yml) skipped (no server set)" in w for w in whats))  # every job skipped
-        self.assertEqual(sum("n8n-oracle-deploy" in w for w in whats), 1)  # the status look is not an install
+        self.assertEqual(sum("n8n-oracle-deploy" in w for w in whats), 0)  # a status look, and a push whose deploy was skipped
+        self.assertEqual(sum("(brain.yml) finished" in w for w in whats), 1)  # a push that only tested is no install
+        self.assertTrue(any("(brain.yml) skipped (no server set)" in w for w in whats))  # tests passed, deploy skipped
         self.assertIn("real (demo account, no real money): gold-demo-daily.yml timed out", whats)  # a timeout is kept
         self.assertFalse([w for w in whats if "Ignore" in w])  # a pull request run or a stranger's copy never names a line
 

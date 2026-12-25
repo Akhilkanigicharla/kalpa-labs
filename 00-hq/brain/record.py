@@ -141,7 +141,7 @@ def runs(brain, since, which, kind):
     (no server set) is written as skipped. "finished" only means the job ran to its end, never that a strategy won."""
     out = []
     for wf, label in which.items():
-        for r in brain.gh.get(f"/repos/{brain.gh.r}/actions/workflows/{wf}/runs?per_page=20").get("workflow_runs", []):
+        for r in brain.gh.get(f"/repos/{brain.gh.r}/actions/workflows/{wf}/runs?per_page=100").get("workflow_runs", []):
             ours = (r.get("head_repository") or {}).get("full_name") == brain.cfg["repo"]
             if not ours or r.get("event") == "pull_request" or r.get("status") != "completed" or r.get("conclusion") not in ENDS:
                 continue
@@ -151,9 +151,12 @@ def runs(brain, since, which, kind):
             if parse_ts(r["created_at"]) <= since:
                 continue
             end = ENDS[r["conclusion"]]
-            if end == "finished" and kind == "deploy":
-                jobs = brain.gh.get(f"/repos/{brain.gh.r}/actions/runs/{r['id']}/jobs").get("jobs") or []
-                if jobs and all(j.get("conclusion") == "skipped" for j in jobs):
+            if end == "finished" and kind == "deploy":  # the install job is called deploy; tests run first and pass alone
+                jobs = brain.gh.get(f"/repos/{brain.gh.r}/actions/runs/{r['id']}/jobs?per_page=100").get("jobs") or []
+                dep = [j for j in jobs if str(j.get("name", "")).startswith("deploy")] or jobs
+                if dep and all(j.get("conclusion") == "skipped" for j in dep):
+                    if r.get("event") != "workflow_dispatch":
+                        continue  # a push whose install did not run is not an install at all
                     end = "skipped (no server set)"
             branch = r.get("head_branch") or ""
             where = f" from branch {branch}" if branch != "main" and re.fullmatch(r"[\w./-]{1,60}", branch) else ""

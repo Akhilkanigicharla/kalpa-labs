@@ -14,7 +14,7 @@ KEY = re.compile(
     r"|GOCSPX-[\w-]{20,}|hf_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}|nfp_[A-Za-z0-9]{30,}|nvapi-[\w-]{30,}"
     r"|ntn_[A-Za-z0-9]{30,}|secret_[A-Za-z0-9]{40,}|sbp_[a-f0-9]{30,}|xox[abprse]-[\w-]{20,}|xapp-[\w-]{20,}|rzp_(live|test)_\w{10,}"
     r"|\d{8,10}:AA[\w-]{30,}|eyJ[\w-]{20,}\.[\w-]{20,}\.)"
-    r"|(?<![\w-])(?=[\w-]{32,})(?=[\w-]*[A-Z])(?=[\w-]*[a-z])(?=[\w-]*\d)[\w-]{32,}"  # long random mixed key, no prefix
+    r"|(?<![\w-])(?=[\w-]{32,})(?=[\w-]*[A-Za-z0-9]{16})(?=[\w-]*[A-Z])(?=[\w-]*[a-z])(?=[\w-]*\d)[\w-]{32,}"  # long random mixed key, no prefix
     r"|\b(?=[A-Z0-9-]*[A-Z])(?=[A-Z0-9-]*\d)[A-Z0-9]{4,5}(-[A-Z0-9]{4,5}){3,}\b")      # licence key AB12-CD34-EF56-GH78
 LABEL = (r"password|passwd|pwd|passcode|pass ?phrase|m?pin|otp|one[- ]time (pass)?code|cvv|api[_ -]?key|secret|token|"
          r"పాస్\u200c?వర్డ్|ఓటీపీ|पासवर्ड|ओटीपी|गुप्त ?कोड")
@@ -33,6 +33,7 @@ PHONE = re.compile(
     r"|(?<![\w.-])\(\d{3}\)\s?\d{3}[ .-]\d{4}(?![\d-])"                               # US (212) 555-0100
     r"|(?<![\w.-])\d{3}[.-]\d{3}[.-]\d{4}(?![\d.-])"                                  # US 212-555-0100
     r"|(?<![\w.-])07\d{3}\s?\d{6}(?![\d-])")                                         # UK mobile
+SSN_IBAN = re.compile(r"(?<![\d-])\d{3}-\d{2}-\d{4}(?![\d-])|\b[A-Z]{2}\d{2}(?: [A-Z0-9]{4}){3,7}(?: [A-Z0-9]{1,3})?\b")  # US SSN, spaced IBAN
 ACCOUNT = re.compile(r"(?i)\b(a/?c|acct|account|iban|bank)\b[^\d\n]{0,20}\d(?:[ -]?\d){8,17}(?![\d-])")  # 9 to 18 digits: not a date
 IFSC = re.compile(r"(?i)\b[A-Z]{4}0[A-Z0-9]{6}\b")  # one word, as banks print it: "with 0 errors" passes
 PAN = re.compile(r"(?i)\b[A-Z]{5}\d{4}[A-Z]\b")
@@ -82,14 +83,14 @@ STREET = re.compile(
 CARD = re.compile(r"(?<!\d)(?:\d[ .-]?){12,18}\d(?!\d)")
 
 KINDS = (("a key", KEY), ("a password, code or key", SECRET_WORD), ("an e-mail address", EMAIL), ("a UPI id", UPI),
-         ("a phone number", PHONE), ("an account number", ACCOUNT), ("a bank code", IFSC), ("an ID number", PAN),
+         ("a phone number", PHONE), ("an account number", ACCOUNT), ("an account number", SSN_IBAN), ("a bank code", IFSC), ("an ID number", PAN),
          ("an ID number", GSTIN), ("an ID number", AADHAAR), ("an ID number", AADHAAR_SAID), ("an ID number", PASSPORT), ("a street address", STREET))
 
 
 def plain(text):
     """Any script's digits as 0-9, and the text in one form, so Telugu or Hindi numbers are checked like any other."""
     text = unicodedata.normalize("NFKC", str(text or "")).replace("\\n", " \n").replace("\\t", " \t")  # JSON's \n starts a word
-    text = re.sub("[\u200b\u200d\u2060\ufeff]", "", text)  # a number split by a zero-width mark joins up
+    text = re.sub("[\u200b-\u200f\u00ad\u2060\ufeff]", "", text)  # a number split by a zero-width mark joins up
     return "".join(str(unicodedata.digit(ch)) if ch.isdigit() and not ch.isascii() else ch for ch in text)
 
 

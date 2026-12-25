@@ -22,6 +22,8 @@ def test_off_by_default_and_exceptions_named():
     for ex in ("equity_floor", "EQUITY_FAST_CHECK", "fatal:PROP_FIRM", "kill_switch"):
         assert f'"{ex}"' in body
     assert "POSITION_PROFIT" in body and "POSITION_SWAP" in body
+    # A589: one more spread in hand before any bot close, so a wide-spread minute (reopen, news) waits
+    assert "if(pl >= (inp_NoLossCloseBuf + MathMax(spr, 0.0)) * vol * (cs > 0 ? cs : 100.0)) return false;" in body
 
 
 def test_every_close_call_is_guarded():

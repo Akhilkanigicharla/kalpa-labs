@@ -7,7 +7,8 @@
 //| profit-target flatten and guard suspends all leave a losing trade  |
 //| to its stop loss, which stays at the broker and is never widened.  |
 //| A trade whose exit was refused this way is closed the moment it is |
-//| back at or above entry + costs (the exit code keeps retrying).     |
+//| back at or above entry + costs + one more spread (A589: a close at |
+//| a daily reopen or news minute can slip; the exit keeps retrying).  |
 //| Exceptions, kept as before and named in the log: the account       |
 //| equity floor (EQUITY_FAST_CHECK, equity_floor, fatal:PROP_FIRM)   |
 //| and the manual                                                     |
@@ -17,7 +18,7 @@
 #define KALPA_NOLOSSCLOSE_MQH
 
 input bool   inp_NoLossClose    = false;  // A583: never close a trade in loss by the bot's own exit (stop loss still works)
-input double inp_NoLossCloseBuf = 0.10;   // A583: "not in loss" = profit + swap >= this many $ per ounce (covers slippage/fees)
+input double inp_NoLossCloseBuf = 0.10;   // A583/A589: "not in loss" = profit + swap >= (this + the spread now) $ per ounce
 
 class CNoLossClose
 {
@@ -33,7 +34,9 @@ public:
       double vol = PositionGetDouble(POSITION_VOLUME);
       double cs  = SymbolInfoDouble(PositionGetString(POSITION_SYMBOL), SYMBOL_TRADE_CONTRACT_SIZE);
       double pl  = PositionGetDouble(POSITION_PROFIT) + PositionGetDouble(POSITION_SWAP);
-      if(pl >= inp_NoLossCloseBuf * vol * (cs > 0 ? cs : 100.0)) return false;
+      double spr = SymbolInfoDouble(PositionGetString(POSITION_SYMBOL), SYMBOL_ASK) - SymbolInfoDouble(PositionGetString(POSITION_SYMBOL), SYMBOL_BID);
+      //--- A589: the close can slip; keep one more spread in hand, so a wide spread (daily reopen, news) waits
+      if(pl >= (inp_NoLossCloseBuf + MathMax(spr, 0.0)) * vol * (cs > 0 ? cs : 100.0)) return false;
       static ulong    last_tk[8];
       static datetime last_t[8];
       int slot = (int)(ticket % 8);

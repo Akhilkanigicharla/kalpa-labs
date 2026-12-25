@@ -3,8 +3,9 @@
 Same entries as the demo (v1.8 list 2016-2026, fixed $10K, OANDA 1-minute). Two ways to end a trade, each with his
 profit rule (exit A: +0.5R -> entry + costs, then steps) and with v2.2 (exit B):
   now:    the setup's own exit (time, channel, trend, day-end, bailout) closes the trade at market, in profit or loss.
-  v2.5:   the own exit closes only if the trade is at entry + $0.10/oz or better; a trade in loss is left to its stop and
-          closed the first minute it is back at entry + $0.10/oz (the EA retries the exit every second).
+  v2.5:   the own exit closes only if the trade is at entry + $0.10/oz + one more spread (+ that minute's slippage,
+          standing in for the wider spread then) or better; else it is left to its stop and closed the first minute it
+          is back there (the EA retries the exit every second; A589).
 Own exits fill at the minute's open less the same slippage as a stop.
 Stop fills: at the stop, or at the bar's open if price jumped past it, then worse by $0.05/oz, or by $1.00/oz on the
 first minute after a market pause over 30 minutes (weekends, holidays) and in the two minutes after 8:30 AM and
@@ -52,8 +53,9 @@ def manage2(o, h, l, slip, a, x, s, entry, stop, r_orig, v, spread, nlc, buf):
             r = s * (px - entry) / risk; lim = s * (cur - entry) / risk
             k = 4 if held else (1 if cur == stop else 2)
             return r, i, peak, k, max(0.0, lim - r)
+        need = buf + spread + slip[i]                                  # A589: EA waits for one more spread in profit
         if held:
-            tgt = entry + s * buf
+            tgt = entry + s * need
             if (s > 0 and fav >= tgt) or (s < 0 and fav <= tgt):
                 px = tgt
                 if (s > 0 and oi > tgt) or (s < 0 and oi < tgt):
@@ -63,11 +65,11 @@ def manage2(o, h, l, slip, a, x, s, entry, stop, r_orig, v, spread, nlc, buf):
         if i == x:
             fill = oi - s * slip[i]                                   # a market close slips like a stop (A583 check 5)
             r_own = s * (fill - entry) / risk
-            if nlc and s * (oi - entry) < buf:
+            if nlc and s * (oi - entry) < need:
                 held = True
-                tgt = entry + s * buf
+                tgt = entry + s * need
                 if (s > 0 and fav >= tgt) or (s < 0 and fav <= tgt):
-                    return (buf - slip[i]) / risk, i, peak, 3, 0.0
+                    return (need - slip[i]) / risk, i, peak, 3, 0.0
                 continue
             return r_own, i, peak, 0, 0.0
         pk = s * (fav - entry) / risk

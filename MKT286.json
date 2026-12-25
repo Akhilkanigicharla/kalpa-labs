@@ -1,12 +1,11 @@
 {
  "id": "MKT286",
- "title": "Deals rule (PR 286)",
+ "title": "Deals: lift the 24 Dec hold (PR 286 merged 25 Dec 12:5x UTC)",
  "next": [
-  "read the public deals channel after the next run"
+  "after the next picker run, read the public deals channel"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T08:22:06+00:00",
- "pr": 286,
+ "touched": "2026-12-25T12:45:23+00:00",
  "at": "2026-12-25T08:22:06+00:00"
 }

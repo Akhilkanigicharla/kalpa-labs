@@ -479,7 +479,7 @@
   "owner": "Kavi",
   "title": "Kalpa QR: five help answers for a shop",
   "details": "Write five help answers of at most 80 words each: which code to choose, how big to print it, why a code does not scan, how to change where a printed code goes, what is counted when someone scans. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): Draft includes unverified claims not supported by the repository files.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "08-microapps/qr/README.md",
    "08-microapps/qr/llms.txt"
@@ -488,28 +488,19 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T17:23:22Z",
+  "updated": "2026-12-25T17:27:56Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
-   "usefulness": 3,
-   "complete": 4,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "output": "00-hq/knowledge/W-qr-help-pages.md",
   "editor_fix": 1,
-  "tries": 2,
-  "vigil_notes": "FIX:\n* Add \"opens soon\" status for Kalpa QR Pro in answers 1 and 4, as it is not live yet.\n* Clarify that static codes are available now, while dynamic codes are not yet deployed.\n* Ensure \"account key\" is described as the only login method (no email/password) in step 1 of answer 4.",
-  "draft_prev": "### 1. Which code to choose\nChoose a static code for details that never change, such as UPI payments, Wi-Fi, or phone numbers (`08-microapps/qr/README.md`). Choose a dynamic code if you want to change the web link later without printing a new poster (`08-microapps/qr/README.md`).\n\n### 2. How big to print it\nExact print size guidelines are UNVERIFIED in the repo files. Generally, print the code large enough for a phone camera to see clearly from a standing distance. Leave blank space around the edges to help the scanner read the code.\n\n### 3. Why a code does not scan\nPhysical issues like smudges, wrinkles, or glare are UNVERIFIED in the repo files. For dynamic codes, a scan may fail if the destination link is invalid or flagged by safety checks (`08-microapps/qr/README.md`).\n\n### 4. How to change where a printed code goes\nOnly dynamic codes can be changed.\n1. Sign into the owner dashboard using your account key (`08-microapps/qr/README.md`).\n2. Locate the specific code in your list (`08-microapps/qr/README.md`).\n3. Edit the target address (`08-microapps/qr/README.md`).\nVisitors will see a safety page for 7 days after you change the link (`08-microapps/qr/README.md`).\n\n### 5. What is counted when someone scans\nDynamic codes track scan numbers by day, country, and device type (`08-microapps/qr/README.md`). The system does not store IP addresses or user agents (`08-microapps/qr/README.md`). Static codes carry data directly and cannot track or count scans (`08-microapps/qr/README.md`).",
-  "best_rank": 17,
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "### 1. Which code to choose\nChoose a static code for details that never change, such as UPI payments, Wi-Fi, or phone numbers (`08-microapps/qr/README.md`). These are available now. Choose a dynamic code if you want to change the web link later without printing a new poster (`08-microapps/qr/README.md`). Dynamic codes are part of Kalpa QR Pro, which opens soon.\n\n### 2. How big to print it\nPrint size guidelines are UNVERIFIED in the repo files. Generally, print the code large enough for a phone camera to see clearly from a standing distance. Leave blank space around the edges to help the scanner read the code.\n\n### 3. Why a code does not scan\nPhysical issues like smudges, wrinkles, or glare are UNVERIFIED in the repo files. For dynamic codes, a scan may fail if the destination link is invalid or flagged by safety checks (`08-microapps/qr/README.md`).\n\n### 4. How to change where a printed code goes\nYou can only change dynamic codes. This feature is part of Kalpa QR Pro, which opens soon.\n1. Sign into the owner dashboard using your account key. This is the only login method; there is no email or password (`08-microapps/qr/README.md`).\n2. Find the code in your list (`08-microapps/qr/README.md`).\n3. Edit the target address (`08-microapps/qr/README.md`).\nVisitors see a safety page for 7 days after you change the link (`08-microapps/qr/README.md`).\n\n### 5. What is counted when someone scans\nDynamic codes track scan numbers by day, country, and device type (`08-microapps/qr/README.md`). The system does not store IP addresses or user agents (`08-microapps/qr/README.md`). Static codes carry data directly and cannot track or count scans (`08-microapps/qr/README.md`).",
-   "gemma-4-31b-it"
-  ]
+  "tries": 2
  },
  {
   "id": "W-first-qa-exploratory",
@@ -528,7 +519,7 @@
   "role": "qa-exploratory",
   "checker": "qa-regression-gate",
   "proof": "a numbered list where every stop quotes the page",
-  "updated": "2026-12-25T17:24:36Z",
+  "updated": "2026-12-25T17:30:41Z",
   "last_error": "no model answered"
  },
  {

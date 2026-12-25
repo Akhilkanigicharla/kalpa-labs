@@ -1,19 +1,17 @@
 {
  "id": "book-09-wellness",
- "title": "Book 9 of 22: Health and wellness habit book. Publish 31 Jan 2027, only after Akhil's yes",
+ "title": "HELD. Book 9 of 22: Health and wellness habit book",
  "status": "open",
- "touched": "2026-12-25T06:47:17+00:00",
- "due": "2027-01-24",
+ "touched": "2026-12-25T07:54:33+00:00",
  "next": [
-  "12-week everyday habit book, raw material: one small habit a week on sleep, movement, stress or connection, each with why it is small enough, 3 ways to fit it in a busy day and one reflection question. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line.",
-  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.",
-  "Dates: draft 24 Jan, buyer check 27 Jan, shown to Akhil 29 Jan."
+  "Not started until the store's own pages are checked for demand. Free teams: write nothing for it.",
+  "Later: 12-week everyday habit book, raw material: one small habit a week on sleep, movement, stress or connection, each with why it is small enough, 3 ways to fit it in a busy day and one reflection question. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line.",
+  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes."
  ],
- "waits": "team",
+ "waits": "claude",
  "world": "b5",
  "role": "content-editor",
  "checker": "content-fact-checker",
  "proof": "every numbered part is there, no invented fact",
- "start": "2026-12-26",
  "at": "2026-12-25T06:47:17+00:00"
 }

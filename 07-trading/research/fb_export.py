@@ -15,7 +15,7 @@ import fb_core as C
 MODEL = C.EXE / "CFinalBrainModel.mqh"; MISS = {"None": 0, "Zero": 1, "NaN": 2}
 
 
-def _table(kind: str, name: str, v: list, per=24) -> list[str]:
+def _table(kind: str, name: str, v: list, per=400) -> list[str]:
     f = (lambda z: f"{z:.17g}") if kind == "double" else str
     return [f"const {kind} {name}[] = {{"] + ["   " + ",".join(f(z) for z in v[i:i + per]) + ("," if i + per < len(v) else "") for i in range(0, len(v), per)] + ["};"]
 

@@ -931,7 +931,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
   "status": "todo",
   "created": "2026-12-25T04:47:49+00:00",
-  "updated": "2026-12-25T21:27:18Z",
+  "updated": "2026-12-25T21:52:39Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",

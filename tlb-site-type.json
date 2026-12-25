@@ -1,0 +1,34 @@
+{
+ "id": "tlb-site-type",
+ "title": "Tab Lifeboat site: no text under 12 px",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P0",
+  "world": "b4",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "Tab Lifeboat site: no text under 12 px",
+  "why": "Two labels in the product pictures are 10 and 11 px, too small to read on a phone.",
+  "change": "In 04-extensions/site/site.css change only two font sizes: 11px (.m-app) to 12px and 10px (.m-time) to 12px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of site.css and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+  "files": [
+   "04-extensions/site/site.css"
+  ],
+  "new_files": [
+   "04-extensions/site/test_type_site.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 04-extensions/site/test_type_site.py"
+  ],
+  "role": "design-typography",
+  "ui_rules": [
+   "undersized-ui-text",
+   "design-system-font-size"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:11:08+00:00",
+ "at": "2026-12-25T07:11:08+00:00"
+}

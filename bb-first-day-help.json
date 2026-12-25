@@ -1,0 +1,20 @@
+{
+ "id": "bb-first-day-help",
+ "title": "BotBhai: five help answers for a shop owner's first day",
+ "waits": "team",
+ "world": "b1",
+ "next": [
+  "Write five help answers of at most 80 words each: how customers reach the bot, how to change opening hours, how to take over a chat yourself, how to stop reminders for one person, what happens when the internet is down. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises."
+ ],
+ "read": [
+  "01-botbhai/botbhai/README.md",
+  "01-botbhai/README.md",
+  "00-hq/agents/company-facts.md"
+ ],
+ "role": "cs-kb-writer",
+ "checker": "content-fact-checker",
+ "proof": "five answers, each naming its file",
+ "status": "open",
+ "touched": "2026-12-25T07:12:07+00:00",
+ "at": "2026-12-25T07:12:07+00:00"
+}

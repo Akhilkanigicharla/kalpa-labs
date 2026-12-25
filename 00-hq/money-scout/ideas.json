@@ -1,0 +1,2909 @@
+{
+ "ideas": {
+  "MS0001": {
+   "id": "MS0001",
+   "concept": "SaaS Starter Kit",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/kriasoft/react-starter-kit",
+     "title": "react-starter-kit",
+     "text": "Full-stack React starter kit for multi-tenant SaaS. TypeScript, Bun, tRPC, PostgreSQL, Stripe, and Cloudflare Workers. Run AI coding agents in parallel with a separate database and ports per Git worktree. better-auth bun cloudflare-workers drizzle-orm git-worktrees hono monorepo postgresql react react-boilerplate saas saas-boilerplate shadcn-ui starter-kit stripe tailwindcss tanstack-router trpc typescript vite https://reactstarter.com",
+     "signals": {
+      "stars": 23750,
+      "stars_per_day": 5.12,
+      "forks": 4186
+     },
+     "licence": "MIT",
+     "at": "2014-04-16T13:08:18Z",
+     "ok": true,
+     "concept": "SaaS Starter Kit",
+     "who_pays": "Developers building multi‑tenant SaaS",
+     "how_earns": "License or subscription fees for the starter kit",
+     "kalpa_angle": "Package the kit as a GitHub repo, offer paid upgrades or support via free CI/CD and hosting tools",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Developers building multi‑tenant SaaS",
+   "how_earns": "License or subscription fees for the starter kit",
+   "kalpa_angle": "Package the kit as a GitHub repo, offer paid upgrades or support via free CI/CD and hosting tools",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.102,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 29.9,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0002": {
+   "id": "MS0002",
+   "concept": "Free Tier Service Guide",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/255kb/stack-on-a-budget",
+     "title": "stack-on-a-budget",
+     "text": "A collection of services with great free tiers for developers on a budget. Sponsored by Mockoon, the best mock API tool. https://mockoon.com free list paas saas",
+     "signals": {
+      "stars": 12504,
+      "stars_per_day": 3.36,
+      "forks": 672
+     },
+     "licence": "MIT",
+     "at": "2016-10-12T06:55:09Z",
+     "ok": true,
+     "concept": "Free Tier Service Guide",
+     "who_pays": "Sponsors or affiliate partners",
+     "how_earns": "Sponsorship or affiliate commissions",
+     "kalpa_angle": "Create a static site with free hosting, embed links to free tier services, monetize via sponsorships",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Sponsors or affiliate partners",
+   "how_earns": "Sponsorship or affiliate commissions",
+   "kalpa_angle": "Create a static site with free hosting, embed links to free tier services, monetize via sponsorships",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.067,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 29.0,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0003": {
+   "id": "MS0003",
+   "concept": "CLI Automation Tool",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/jackwener/OpenCLI",
+     "title": "OpenCLI",
+     "text": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives. agent-browser ai-agent ai-agents ai-tools automation browser-automation browser-use chrome-extension claude-code cli cursor developer-tools mcp opencli playwright web-automation https://opencli.info/",
+     "signals": {
+      "stars": 33804,
+      "stars_per_day": 118.36,
+      "forks": 3292
+     },
+     "licence": "Apache-2.0",
+     "at": "2026-03-14T22:10:23Z",
+     "ok": true,
+     "concept": "CLI Automation Tool",
+     "who_pays": "Developers and power users",
+     "how_earns": "License or subscription for advanced features",
+     "kalpa_angle": "Distribute via GitHub, offer paid add‑ons or support using free tooling",
+     "needs_paid": true,
+     "by": "model"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/n8n-io/n8n",
+     "title": "n8n",
+     "text": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations. ai apis automation cli data-flow development integration-framework integrations ipaas low-code low-code-platform mcp mcp-client mcp-server n8n no-code self-hosted typescript workflow workflow-automation https://n8n.io",
+     "signals": {
+      "stars": 215496,
+      "stars_per_day": 78.56,
+      "forks": 61996
+     },
+     "licence": "NOASSERTION",
+     "at": "2019-06-22T09:24:21Z",
+     "ok": true,
+     "via": "research"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/Panniantong/Agent-Reach",
+     "title": "Agent-Reach",
+     "text": "Give your AI agent eyes to see the entire internet. Read & search Twitter, Reddit, YouTube, GitHub, Bilibili, XiaoHongShu — one CLI, zero API fees. agent-infrastructure ai-agent ai-search automation bilibili claude-code cli cursor free-api llm-tools mcp python reddit-scraper twitter-scraper web-scraper xiaohongshu youtube-transcript https://agent-reach.ai",
+     "signals": {
+      "stars": 123555,
+      "stars_per_day": 405.85,
+      "forks": 11247
+     },
+     "licence": "MIT",
+     "at": "2026-02-24T02:10:24Z",
+     "ok": true,
+     "via": "research"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/vercel-labs/agent-browser",
+     "title": "agent-browser",
+     "text": "Browser automation CLI for AI agents https://agent-browser.dev",
+     "signals": {
+      "stars": 56815,
+      "stars_per_day": 163.13,
+      "forks": 3921
+     },
+     "licence": "Apache-2.0",
+     "at": "2026-01-11T05:38:15Z",
+     "ok": true,
+     "via": "research"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Developers and power users",
+   "how_earns": "License or subscription for advanced features",
+   "kalpa_angle": "Distribute via GitHub, offer paid add‑ons or support using free tooling",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "score": 67.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": "",
+   "researched": "2026-12-25T12:36:21.067673+00:00"
+  },
+  "MS0004": {
+   "id": "MS0004",
+   "concept": "AI Translator Extension",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/nextai-translator/nextai-translator",
+     "title": "nextai-translator",
+     "text": "基于 ChatGPT API 的划词翻译浏览器插件和跨平台桌面端应用    -    Browser extension and cross-platform desktop application for translation based on ChatGPT API. browser-extension chatgpt chrome-extension openai translation translator translator-app",
+     "signals": {
+      "stars": 25143,
+      "stars_per_day": 18.06,
+      "forks": 1868
+     },
+     "licence": "AGPL-3.0",
+     "at": "2023-03-04T05:21:09Z",
+     "ok": true,
+     "concept": "AI Translator Extension",
+     "who_pays": "End users of translation service",
+     "how_earns": "Subscription or per‑use API fees",
+     "kalpa_angle": "Build extension with free tools, integrate paid ChatGPT API, offer premium plan",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "End users of translation service",
+   "how_earns": "Subscription or per‑use API fees",
+   "kalpa_angle": "Build extension with free tools, integrate paid ChatGPT API, offer premium plan",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.361,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 46.4,
+   "world": "b4",
+   "blocked_why": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product"
+  },
+  "MS0005": {
+   "id": "MS0005",
+   "concept": "Agent Performance Optimizer",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/affaan-m/ECC",
+     "title": "ECC",
+     "text": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond. ai-agents anthropic claude claude-code developer-tools llm mcp productivity https://ecc.tools",
+     "signals": {
+      "stars": 328471,
+      "stars_per_day": 961.88,
+      "forks": 47893
+     },
+     "licence": "MIT",
+     "at": "2026-01-18T00:51:51Z",
+     "ok": true,
+     "concept": "Agent Performance Optimizer",
+     "who_pays": "Developers and enterprises using LLMs",
+     "how_earns": "Subscription or usage fees for optimization services",
+     "kalpa_angle": "Build a plugin layer on top of free LLM APIs to provide performance tuning and monitoring",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Developers and enterprises using LLMs",
+   "how_earns": "Subscription or usage fees for optimization services",
+   "kalpa_angle": "Build a plugin layer on top of free LLM APIs to provide performance tuning and monitoring",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 57.3,
+   "world": "b4",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0006": {
+   "id": "MS0006",
+   "concept": "AI Plugin Marketplace",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/deepseek-ai/deepseek-harness",
+     "title": "deepseek-harness",
+     "text": "DeepSeek Harness: Everything is a Plugin. ai-agents cordis dsh dsh-plugin https://deepseek.com/harness",
+     "signals": {
+      "stars": 300138,
+      "stars_per_day": 2239.37,
+      "forks": 37834
+     },
+     "licence": "MIT",
+     "at": "2026-08-13T11:56:32Z",
+     "ok": true,
+     "concept": "AI Plugin Marketplace",
+     "who_pays": "AI developers and teams building agents",
+     "how_earns": "Marketplace fees and subscription tiers for plugin hosting",
+     "kalpa_angle": "Leverage free plugin infrastructure to allow developers to share and monetize AI extensions",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "AI developers and teams building agents",
+   "how_earns": "Marketplace fees and subscription tiers for plugin hosting",
+   "kalpa_angle": "Leverage free plugin infrastructure to allow developers to share and monetize AI extensions",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 52.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0007": {
+   "id": "MS0007",
+   "concept": "Learning AI Agent",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/NousResearch/hermes-agent",
+     "title": "hermes-agent",
+     "text": "The agent that grows with you ai ai-agent ai-agents anthropic chatgpt claude claude-code codex hermes hermes-agent llm nous-research openai https://hermesagent.com",
+     "signals": {
+      "stars": 276110,
+      "stars_per_day": 530.38,
+      "forks": 63342
+     },
+     "licence": "NOASSERTION",
+     "at": "2025-07-22T22:22:28Z",
+     "ok": true,
+     "concept": "Learning AI Agent",
+     "who_pays": "Individuals and small teams",
+     "how_earns": "Monthly subscription for continuous learning and support",
+     "kalpa_angle": "Use open‑source LLMs and add a learning layer that can be hosted on free cloud tiers",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Individuals and small teams",
+   "how_earns": "Monthly subscription for continuous learning and support",
+   "kalpa_angle": "Use open‑source LLMs and add a learning layer that can be hosted on free cloud tiers",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 52.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0008": {
+   "id": "MS0008",
+   "concept": "Agent Knowledge Crawler",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/firecrawl/firecrawl",
+     "title": "firecrawl",
+     "text": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else. ai ai-agents ai-crawler ai-scraping ai-search crawler data-extraction html-to-markdown llm markdown scraper scraping web-crawler web-data web-data-extraction web-scraper web-scraping web-search webscraping https://firecrawl.dev",
+     "signals": {
+      "stars": 223879,
+      "stars_per_day": 227.6,
+      "forks": 11680
+     },
+     "licence": "AGPL-3.0",
+     "at": "2024-04-15T21:02:29Z",
+     "ok": true,
+     "concept": "Agent Knowledge Crawler",
+     "who_pays": "Developers needing web data for agents",
+     "how_earns": "Pay‑per‑scrape or subscription for API access",
+     "kalpa_angle": "Wrap free scraping libraries into a managed API that feeds agent pipelines",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Developers needing web data for agents",
+   "how_earns": "Pay‑per‑scrape or subscription for API access",
+   "kalpa_angle": "Wrap free scraping libraries into a managed API that feeds agent pipelines",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 57.3,
+   "world": "b8",
+   "blocked_why": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product"
+  },
+  "MS0009": {
+   "id": "MS0009",
+   "concept": "Low‑Code AI Automation",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/n8n-io/n8n",
+     "title": "n8n",
+     "text": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations. ai apis automation cli data-flow development integration-framework integrations ipaas low-code low-code-platform mcp mcp-client mcp-server n8n no-code self-hosted typescript workflow workflow-automation https://n8n.io",
+     "signals": {
+      "stars": 215495,
+      "stars_per_day": 78.56,
+      "forks": 61996
+     },
+     "licence": "NOASSERTION",
+     "at": "2019-06-22T09:24:21Z",
+     "ok": true,
+     "concept": "Low‑Code AI Automation",
+     "who_pays": "Businesses and IT teams",
+     "how_earns": "SaaS subscription for workflow automation and AI integrations",
+     "kalpa_angle": "Extend the free, self‑hosted n8n platform with AI connectors built on open‑source models",
+     "needs_paid": true,
+     "by": "model"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/eez-open/studio",
+     "title": "studio",
+     "text": "Cross-platform low-code GUI and automation eez-studio flow-based-programming instrument-extensions scpi-commands scpi-instrument https://www.envox.eu/studio/studio-introduction/",
+     "signals": {
+      "stars": 1923,
+      "stars_per_day": 0.5,
+      "forks": 274
+     },
+     "licence": "GPL-3.0",
+     "at": "2016-05-17T14:42:46Z",
+     "ok": true,
+     "via": "research"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/TouK/nussknacker",
+     "title": "nussknacker",
+     "text": "Low-code tool for automating actions on real time data | Stream processing for the users. apache-flink automation big-data data-streaming decision-engine decision-making decisioning flink flink-kafka gui kafka low-code lowcode real-time rules-engine scala stream-processing streaming touk https://nussknacker.io",
+     "signals": {
+      "stars": 748,
+      "stars_per_day": 0.22,
+      "forks": 105
+     },
+     "licence": "Apache-2.0",
+     "at": "2017-06-29T14:09:57Z",
+     "ok": true,
+     "via": "research"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/dotenx/dotenx",
+     "title": "dotenx",
+     "text": "No-code and Low-code all-in-one platform to build landing pages, websites, web applications, APIs, automations. An alternative for Wix, Webflow, Zapier, and more application-launcher automation backend form golang no-code nodejs reactjs typescript ui webapp website https://dotenx.com",
+     "signals": {
+      "stars": 644,
+      "stars_per_day": 0.37,
+      "forks": 65
+     },
+     "licence": "NOASSERTION",
+     "at": "2022-03-13T10:10:13Z",
+     "ok": true,
+     "via": "research"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Businesses and IT teams",
+   "how_earns": "SaaS subscription for workflow automation and AI integrations",
+   "kalpa_angle": "Extend the free, self‑hosted n8n platform with AI connectors built on open‑source models",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "score": 67.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "researched": "2026-12-25T12:36:21.067673+00:00"
+  },
+  "MS0010": {
+   "id": "MS0010",
+   "concept": "Bot Fleet Orchestrator",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/stablyai/orca",
+     "title": "orca",
+     "text": "Orca lets you run a fleet of bots with your own subscription (e.g. Claude Code, Grok, Agy, Codex). Available on desktop, mobile and remote runtime. ade agent-ide ai-agents automation bot claude-code codex ghostty grok-bot hermes-agent mobile-app openclaw opencode orchestration pi runtime swarm terminal worktrees yc-backed https://orca.dev",
+     "signals": {
+      "stars": 212615,
+      "stars_per_day": 750.28,
+      "forks": 13806
+     },
+     "licence": "MIT",
+     "at": "2026-03-17T03:28:57Z",
+     "ok": true,
+     "concept": "Bot Fleet Orchestrator",
+     "who_pays": "Teams managing multiple bots",
+     "how_earns": "Subscription for orchestration and monitoring services",
+     "kalpa_angle": "Combine free LLM APIs with a desktop/mobile orchestration layer for bot fleets",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Teams managing multiple bots",
+   "how_earns": "Subscription for orchestration and monitoring services",
+   "kalpa_angle": "Combine free LLM APIs with a desktop/mobile orchestration layer for bot fleets",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.5,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 69.8,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": "",
+   "researched": "2026-12-25T12:36:21.067673+00:00"
+  },
+  "MS0011": {
+   "id": "MS0011",
+   "concept": "Managed AI Expert Team",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/Significant-Gravitas/AutoGPT",
+     "title": "AutoGPT",
+     "text": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access. agentic-ai agentic-workflow agents ai ai-agent-builder ai-agents artificial-intelligence automation autonomous-agents claude gpt llm mcp mcp-client n8n-alternative no-code openai python self-hosted workflow-automation https://agpt.co",
+     "signals": {
+      "stars": 188724,
+      "stars_per_day": 136.74,
+      "forks": 45757
+     },
+     "licence": "NOASSERTION",
+     "at": "2023-03-16T09:21:07Z",
+     "ok": true,
+     "concept": "Managed AI Expert Team",
+     "who_pays": "Businesses needing AI support",
+     "how_earns": "Monthly fee for managed platform or self‑hosted deployment",
+     "kalpa_angle": "Provide a managed service that runs on free LLMs and offers workflow automation",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Businesses needing AI support",
+   "how_earns": "Monthly fee for managed platform or self‑hosted deployment",
+   "kalpa_angle": "Provide a managed service that runs on free LLMs and offers workflow automation",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "score": 67.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": "",
+   "researched": "2026-12-25T12:36:21.067673+00:00"
+  },
+  "MS0012": {
+   "id": "MS0012",
+   "concept": "Collaborative AI Workspace",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/langgenius/dify",
+     "title": "dify",
+     "text": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack. agent agentic-ai agentic-framework agentic-workflow ai automation claude deepseek genai gpt llm low-code mcp no-code openai python skills workflow https://dify.ai",
+     "signals": {
+      "stars": 163699,
+      "stars_per_day": 120.97,
+      "forks": 25979
+     },
+     "licence": "NOASSERTION",
+     "at": "2023-04-12T07:40:24Z",
+     "ok": true,
+     "concept": "Collaborative AI Workspace",
+     "who_pays": "Teams building RAG pipelines",
+     "how_earns": "Subscription for workspace and advanced features",
+     "kalpa_angle": "Deploy on free cloud or self‑hosted environments, using open‑source LLMs for RAG pipelines",
+     "needs_paid": true,
+     "by": "model"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/nexu-io/open-design",
+     "title": "open-design",
+     "text": "The 1st Collaborative AI Design Agent Workspace. Local-first and open source. Create motion, prototypes, websites, apps, dashboards, presentations, images, and videos with your team and AI agents. Share work, exchange feedback, and iterate together in one workspace. agent-skills ai-design byok claude-code-for-design claude-design codex-design cursor-design deepseek deepseek-harness design-systems desktop-app desktop-apps dsh dsh-plugin figma-alternative hermes-agent local-first prototyping ui-generator vibe-coding https://open-design.ai",
+     "signals": {
+      "stars": 113496,
+      "stars_per_day": 470.27,
+      "forks": 12689
+     },
+     "licence": "Apache-2.0",
+     "at": "2026-04-28T04:25:20Z",
+     "ok": true,
+     "via": "research"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/AppFlowy-IO/AppFlowy",
+     "title": "AppFlowy",
+     "text": "Bring projects, wikis, and teams together with AI. AppFlowy is the AI collaborative workspace where you achieve more without losing control of your data. The leading open source Notion alternative. blog confluence-alternative content-management content-services documentation flutter note-taking notion-alternative project-management task-management team-collaboration wiki https://appflowy.com",
+     "signals": {
+      "stars": 80891,
+      "stars_per_day": 40.09,
+      "forks": 6534
+     },
+     "licence": "AGPL-3.0",
+     "at": "2021-06-16T12:56:48Z",
+     "ok": true,
+     "via": "research"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Teams building RAG pipelines",
+   "how_earns": "Subscription for workspace and advanced features",
+   "kalpa_angle": "Deploy on free cloud or self‑hosted environments, using open‑source LLMs for RAG pipelines",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "score": 67.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "researched": "2026-12-25T12:36:21.067673+00:00"
+  },
+  "MS0013": {
+   "id": "MS0013",
+   "concept": "Software Income Playbooks",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/cporter202/software-income-playbooks",
+     "title": "software-income-playbooks",
+     "text": "Curated software income playbooks and monetization-focused API ideas for founders, agencies, and automation builders. agency-tools apify apis automation developer-resources ecommerce-tools founder-tools indie-hacking lead-generation market-intelligence micro-saas playbooks productized-services real-estate-tools saas-ideas scrapers seo-tools software-business",
+     "signals": {
+      "stars": 244,
+      "stars_per_day": 0.93,
+      "forks": 76
+     },
+     "licence": "unknown",
+     "at": "2026-04-07T17:59:09Z",
+     "ok": true,
+     "concept": "Software Income Playbooks",
+     "who_pays": "Founders, agencies, automation builders",
+     "how_earns": "Sell playbooks or subscription",
+     "kalpa_angle": "Build a free-to-use API that delivers playbooks, offer premium tier",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Founders, agencies, automation builders",
+   "how_earns": "Sell playbooks or subscription",
+   "kalpa_angle": "Build a free-to-use API that delivers playbooks, offer premium tier",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.019,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "score": 42.8,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0014": {
+   "id": "MS0014",
+   "concept": "Startup Growth Data",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/yihui-dev/how-profitable-startups-grow",
+     "title": "how-profitable-startups-grow",
+     "text": "How profitable startups grow: 740+ real startups by verified revenue band, growth trend, founder, and how each acquires customers. Updated weekly. awesome-list build-in-public entrepreneurship growth-hacking indie-hackers marketing micro-saas mrr saas startups https://bizpeel.com",
+     "signals": {
+      "stars": 200,
+      "stars_per_day": 3.86,
+      "forks": 16
+     },
+     "licence": "MIT",
+     "at": "2026-11-03T16:04:45Z",
+     "ok": true,
+     "concept": "Startup Growth Data",
+     "who_pays": "Investors, founders, marketers",
+     "how_earns": "Subscription or data license",
+     "kalpa_angle": "Create a data API using free tools, offer free tier with paid upgrades",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Investors, founders, marketers",
+   "how_earns": "Subscription or data license",
+   "kalpa_angle": "Create a data API using free tools, offer free tier with paid upgrades",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.077,
+    "revenue": 0.5,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 46.8,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0015": {
+   "id": "MS0015",
+   "concept": "Backlink Submission Toolkit",
+   "finds": [
+    {
+     "source": "github",
+     "url": "https://github.com/s87343472/backlink-pilot",
+     "title": "backlink-pilot",
+     "text": "Automated backlink submission toolkit for indie hackers — submit your product to directory sites, awesome-lists, and search engines with one command automation awesome-lists backlinks directory-submission indie-hacker link-building marketing openclaw playwright seo",
+     "signals": {
+      "stars": 459,
+      "stars_per_day": 1.47,
+      "forks": 114
+     },
+     "licence": "MIT",
+     "at": "2026-02-16T03:48:48Z",
+     "ok": true,
+     "concept": "Backlink Submission Toolkit",
+     "who_pays": "Indie hackers, marketers",
+     "how_earns": "Sell tool or subscription",
+     "kalpa_angle": "Build CLI tool using open-source libs, offer paid support",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 1,
+   "who_pays": "Indie hackers, marketers",
+   "how_earns": "Sell tool or subscription",
+   "kalpa_angle": "Build CLI tool using open-source libs, offer paid support",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.029,
+    "revenue": 0.0,
+    "competition": 0.9,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.333
+   },
+   "score": 43.1,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0016": {
+   "id": "MS0016",
+   "concept": "SFO Live Replica",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50681616",
+     "title": "Show HN: I made a tiny live replica of SFO",
+     "text": "Show HN: I made a tiny live replica of SFO https://tinysfo.com/ Hey all! For the past few weeks, I&#x27;ve been working on a tiny replica of SFO that runs in the browser. It has live planes, real ATC, custom liveries, AirTrain, BART, and a TON of easter eggs! I grew up in the bay area and have spent a lot of time at this airport, so it felt like a good way to pay omage to a place that almost feels like a second home. I welcome feedback, and hope you have fun exploring!!",
+     "signals": {
+      "points": 638,
+      "comments": 187
+     },
+     "licence": "n/a",
+     "at": "2026-11-28T20:19:37Z",
+     "ok": true,
+     "concept": "SFO Live Replica",
+     "who_pays": "Airport enthusiasts, tourism boards",
+     "how_earns": "Subscriptions, sponsorships, ads",
+     "kalpa_angle": "Use free WebGL libraries, host on free platforms, add premium features",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Airport enthusiasts, tourism boards",
+   "how_earns": "Subscriptions, sponsorships, ads",
+   "kalpa_angle": "Use free WebGL libraries, host on free platforms, add premium features",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 58.3,
+   "world": "b4",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0017": {
+   "id": "MS0017",
+   "concept": "Domain Flipping Service",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50799160",
+     "title": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it",
+     "text": "Show HN: I found a dead Microsoft URL on a $3 shirt and registered it https://defyallchallenges.com/",
+     "signals": {
+      "points": 555,
+      "comments": 114
+     },
+     "licence": "n/a",
+     "at": "2026-12-07T19:11:24Z",
+     "ok": true,
+     "concept": "Domain Flipping Service",
+     "who_pays": "Domain buyers",
+     "how_earns": "Domain sales",
+     "kalpa_angle": "Register domains via free registrars, list on free marketplaces, promote through free channels",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Domain buyers",
+   "how_earns": "Domain sales",
+   "kalpa_angle": "Register domains via free registrars, list on free marketplaces, promote through free channels",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0018": {
+   "id": "MS0018",
+   "concept": "Wisdom AI Playground",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50927560",
+     "title": "Show HN: I'm 80 and built a wisdom playground with AI",
+     "text": "Show HN: I'm 80 and built a wisdom playground with AI https://wisdomtable.ai/ Hi HN. I&#x27;m 80. Over a long life I&#x27;ve been a tailor, co-founded The Farm community in Tennessee and The Book Publishing Company, and spent six decades practicing Zen in Suzuki Roshi&#x27;s lineage. I&#x27;m not a programmer. I built this over a few months on my iPad, by talking it through with Claude. The idea is simple: bring a real question, choose up to ten voices from 79 (the Buddha, Jesus, Marcus Aurelius, Hannah Arendt, Freud, Mary Oliver, a hospice nurse, your grandmother…) or add your own favorite, and they answer together, nodding to or gently differing with each other. You can ask a follow-up, have one voice &quot;tell me more,&quot; or sum up the table: where the voices agree, where they differ, and one thing to carry with you. The replies are imagined by AI from each person&#x27;s real teachings and way of speaking. They&#x27;re not quotes, and the site says so. I think of it as an invitation to go and read the real words. Under the hood it&#x27;s one HTML page on GitHub Pages, with a small Cloudflare Worker that calls Claude. There are no accounts, no ads and nothing stored. It&#x27;s free; I cover the AI costs as a gift. The few people I&#x27;ve shown it to have found it fun, and sometimes moving. I&#x27;d love to hear what you&#x27;d ask it, who&#x27;s missing from the table, and where it falls short.",
+     "signals": {
+      "points": 511,
+      "comments": 170
+     },
+     "licence": "n/a",
+     "at": "2026-12-16T23:02:25Z",
+     "ok": true,
+     "concept": "Wisdom AI Playground",
+     "who_pays": "Knowledge seekers",
+     "how_earns": "Subscriptions, pay‑per‑answer",
+     "kalpa_angle": "Build on free AI APIs, host on free web services, offer premium voice packs",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Knowledge seekers",
+   "how_earns": "Subscriptions, pay‑per‑answer",
+   "kalpa_angle": "Build on free AI APIs, host on free web services, offer premium voice packs",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 58.3,
+   "world": "b6",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0019": {
+   "id": "MS0019",
+   "concept": "HN Sentiment Analytics",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51026332",
+     "title": "Show HN: Tracking HN sentiment on AI labs and their models",
+     "text": "Show HN: Tracking HN sentiment on AI labs and their models https://www.adriankrebs.ch/hn-lab-sentiment/",
+     "signals": {
+      "points": 489,
+      "comments": 241
+     },
+     "licence": "n/a",
+     "at": "2026-12-23T17:46:50Z",
+     "ok": true,
+     "concept": "HN Sentiment Analytics",
+     "who_pays": "Investors, AI firms",
+     "how_earns": "Subscription reports, data API",
+     "kalpa_angle": "Scrape HN with free tools, host analytics on free cloud, monetize via API access",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Investors, AI firms",
+   "how_earns": "Subscription reports, data API",
+   "kalpa_angle": "Scrape HN with free tools, host analytics on free cloud, monetize via API access",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0020": {
+   "id": "MS0020",
+   "concept": "Canvas Browser",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50975131",
+     "title": "Show HN: A web browser for going down rabbit holes",
+     "text": "Show HN: A web browser for going down rabbit holes Hey HN! I&#x27;m John, the solo dev behind Canvas Browser. I&#x27;ve been working with canvas like UIs for work and wondered: what if we could apply the same UX to browsing the internet? After a few months of working on this, I&#x27;m sharing my little experiment:  https:&#x2F;&#x2F;canvasbrowser.io  Instead of opening tabs, you open webpages on an infinite canvas. Option+click a link and a new page opens next to its source. You can move pages around, resize them, zoom out to see your entire rabbit hole or hit SPACE to enter &quot;Focus mode&quot; and browse normally. It&#x27;s free, still suuuper early and currently only available on macOS 15+ (Apple silicon). Multi-platform support is my number one priority. The macOS app is built in Swift, the canvas engine is written in Rust and Chromium powers the web rendering. This side project was also an excuse to get back into Swift (so much has changed since 2014!) I&#x27;m not sure this is a better UX for everyone, but I&#x27;ve been really enjoying it for deep research. I don&#x27;t necessarily want to open fewer tabs; I just want to remember why I opened them in the first place. I&#x27;d love to hear what you think, good or bad!",
+     "signals": {
+      "points": 484,
+      "comments": 216
+     },
+     "licence": "n/a",
+     "at": "2026-12-20T09:50:06Z",
+     "ok": true,
+     "concept": "Canvas Browser",
+     "who_pays": "Power users, developers",
+     "how_earns": "Premium features, plugin marketplace",
+     "kalpa_angle": "Leverage free canvas libraries, host on free platforms, add paid extensions",
+     "needs_paid": false,
+     "by": "model"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/apache/echarts",
+     "title": "echarts",
+     "text": "Apache ECharts is a powerful, interactive charting and data visualization library for browser apache canvas charting-library charts data-visualization data-viz echarts svg visualization https://echarts.apache.org",
+     "signals": {
+      "stars": 68038,
+      "stars_per_day": 13.57,
+      "forks": 19925
+     },
+     "licence": "Apache-2.0",
+     "at": "2013-04-03T03:18:59Z",
+     "ok": true,
+     "via": "research"
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/paperjs/paper.js",
+     "title": "paper.js",
+     "text": "The Swiss Army Knife of Vector Graphics Scripting – Scriptographer ported to JavaScript and the browser, using HTML5 Canvas. Created by @lehni & @puckey http://paperjs.org",
+     "signals": {
+      "stars": 15278,
+      "stars_per_day": 2.63,
+      "forks": 1273
+     },
+     "licence": "NOASSERTION",
+     "at": "2011-02-07T18:21:30Z",
+     "ok": true,
+     "via": "research"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Power users, developers",
+   "how_earns": "Premium features, plugin marketplace",
+   "kalpa_angle": "Leverage free canvas libraries, host on free platforms, add paid extensions",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 1.0,
+    "proof": 0.667
+   },
+   "score": 71.7,
+   "world": "b4",
+   "blocked_why": "",
+   "licence_note": "",
+   "researched": "2026-12-25T12:36:21.067673+00:00"
+  },
+  "MS0021": {
+   "id": "MS0021",
+   "concept": "Portable Markdown",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50859578",
+     "title": "Portable Markdown – A PDF Alternative",
+     "text": "Portable Markdown – A PDF Alternative https://portablemarkdown.com",
+     "signals": {
+      "points": 581,
+      "comments": 280
+     },
+     "licence": "n/a",
+     "at": "2026-12-11T21:32:56Z",
+     "ok": true,
+     "concept": "Portable Markdown",
+     "who_pays": "individuals and teams needing PDF conversion",
+     "how_earns": "subscription for premium features",
+     "kalpa_angle": "build a free markdown‑to‑PDF converter using open‑source tools and offer paid add‑ons",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "individuals and teams needing PDF conversion",
+   "how_earns": "subscription for premium features",
+   "kalpa_angle": "build a free markdown‑to‑PDF converter using open‑source tools and offer paid add‑ons",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 58.3,
+   "world": "b2",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0022": {
+   "id": "MS0022",
+   "concept": "AI Attack Defense",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50914441",
+     "title": "AI attack tools are making margin calls on tech debt",
+     "text": "AI attack tools are making margin calls on tech debt https://krebsonsecurity.com/2026/12/ai-attack-tools-are-making-margin-calls-on-tech-debt/",
+     "signals": {
+      "points": 525,
+      "comments": 298
+     },
+     "licence": "n/a",
+     "at": "2026-12-16T03:26:39Z",
+     "ok": true,
+     "concept": "AI Attack Defense",
+     "who_pays": "enterprises protecting their systems",
+     "how_earns": "subscription for monitoring and mitigation services",
+     "kalpa_angle": "use free security libraries to detect AI attack patterns, then sell managed service",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "enterprises protecting their systems",
+   "how_earns": "subscription for monitoring and mitigation services",
+   "kalpa_angle": "use free security libraries to detect AI attack patterns, then sell managed service",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0023": {
+   "id": "MS0023",
+   "concept": "AI Data Compliance",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51016411",
+     "title": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data",
+     "text": "Cloudflare's Responsible AI page stops saying they don't train LLMs on your data On December 8, the page said: &gt; What sets us apart is we do not train large language models (LLMs) ourselves, so customers never need to worry that their data is used to train LLMs.  https:&#x2F;&#x2F;web.archive.org&#x2F;web&#x2F;20261208220914&#x2F;https:&#x2F;&#x2F;www.cloud...  By December 15 (the next archive.org snapshot), that sentence had been removed.  https:&#x2F;&#x2F;web.archive.org&#x2F;web&#x2F;20261215162727&#x2F;https:&#x2F;&#x2F;www.cloud...  Does anyone know what LLMs they&#x27;re now training on customers&#x27; data?",
+     "signals": {
+      "points": 838,
+      "comments": 114
+     },
+     "licence": "n/a",
+     "at": "2026-12-23T00:28:03Z",
+     "ok": true,
+     "concept": "AI Data Compliance",
+     "who_pays": "companies needing to prove data usage policies",
+     "how_earns": "consulting and audit reports",
+     "kalpa_angle": "run free audit scripts on cloudflare pages, sell compliance certificates",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "companies needing to prove data usage policies",
+   "how_earns": "consulting and audit reports",
+   "kalpa_angle": "run free audit scripts on cloudflare pages, sell compliance certificates",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0024": {
+   "id": "MS0024",
+   "concept": "Rooted Serverless",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50905886",
+     "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
+     "text": "Show HN: Dedalus Machines – Putting the E back in EC2 When I was young and naïve, I was in love with AWS Lambda. Only billed when it&#x27;s used. Super cheap when billed. Then I got older, lost the rosy glasses, and started asking it for things. No root access? Fine, I&#x27;ll live. No Docker? Really?? Nothing can run longer than 15 minutes? Seriously!? I can&#x27;t even write a file outside &#x2F;tmp? Come on! And keeping that file around until tomorrow takes a VPC, a security group and a mount target? There&#x27;s gotta be an easier way... So I went back to EC2. A real computer, finally. But it&#x27;s a fixed size, and scaling up requires a PhD in distributed systems. I was told to use an Auto Scaling Group (which, it turns out, scales by adding more machines, not by growing the one I have). So I learned ECS, where I got less control for more money. Boooo... Then Fargate. WTF is a Fargate?? Then EKS. Do I really need fucking Kubernetes for a weekend project?? Then Elastic Beanstalk. Am I in Jack and the Beanstalk now? Fee-fi-fo-fum. Scaling down is a research project. The disk is either instance storage, which is fixed and dies with the box, or an EBS volume, which comes with ALLLL the pain of yet another AWS service and its weird rules. It grows, but only once every six hours, and then I still have to resize the filesystem by hand. I learned that one the hard way when my production database needed to auto-resize twice in under six hours and couldn&#x27;t. The managing team told me to kick rocks, and production was bricked for",
+     "signals": {
+      "points": 132,
+      "comments": 63
+     },
+     "licence": "n/a",
+     "at": "2026-12-15T15:10:39Z",
+     "ok": true,
+     "concept": "Rooted Serverless",
+     "who_pays": "developers needing full control in serverless",
+     "how_earns": "subscription for managed platform",
+     "kalpa_angle": "use open‑source serverless frameworks to provide root access, charge for support",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "developers needing full control in serverless",
+   "how_earns": "subscription for managed platform",
+   "kalpa_angle": "use open‑source serverless frameworks to provide root access, charge for support",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.33,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 41.6,
+   "world": "b8",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0025": {
+   "id": "MS0025",
+   "concept": "AI Gateway SaaS",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50715415",
+     "title": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative",
+     "text": "Show HN: GoModel – an open-source AI gateway – LiteLLM alternative https://gomodel.enterpilot.io/ In April 2026 I launched GoModel on HN. GoModel was 4-month-old project those days and nobody used it in prod.  I&#x27;m grateful for the warm and enthusiastic reactions. Today GoModel has 145K+ docker pulls, 45+ contributors. Some companies decided to migrate from LiteLLM or OmniRoute. Wait - what is AI gateway ?\nIt&#x27;s software for governing AI - you route all your traffic through it, and you can measure every dollar spend, observe every request, set-up budgets, rate limits, or block anything with guardrails. Also, with an AI gateway you can talk to all providers &#x2F; models with one dialect - OpenAI-compatible API or Anthropic-compatible API. What did we ship since April ?\nMCP proxy, guardrails, plugin system, messages&#x2F;Anthropic-compatible api, rate limits, LiteLLM migration command, 25+ new providers, early enterprise version, and more. This year:\n- LiteLLM was compromised two times\n- PortkeyAI stopped maintaining the open-source project after being acquired by Palo Alto Networks\n- TensorZero stopped operating and return the money to investors I believe that there is still a huge need for a fast, reliable, AI gateway on the market. Also, I believe that GoModel is the fastest AI gateway on the market with a reasonable set of features as of today. I run an open-source self-reproducible benchmark. Some people ask about it during my first Show HN post (link below). In comparison to LiteLLM: - 17x smaller docker image (23 MB vs 396 MB) - 26x lower p50 latency (gatewa",
+     "signals": {
+      "points": 69,
+      "comments": 40
+     },
+     "licence": "n/a",
+     "at": "2026-12-01T14:24:52Z",
+     "ok": true,
+     "concept": "AI Gateway SaaS",
+     "who_pays": "companies routing AI traffic",
+     "how_earns": "subscription for gateway hosting",
+     "kalpa_angle": "host open‑source GoModel gateway, offer paid hosting and support",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "companies routing AI traffic",
+   "how_earns": "subscription for gateway hosting",
+   "kalpa_angle": "host open‑source GoModel gateway, offer paid hosting and support",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.172,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 37.6,
+   "world": "b2",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0026": {
+   "id": "MS0026",
+   "concept": "Daily Venn Puzzles",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50682432",
+     "title": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data",
+     "text": "Show HN: Venndetta, daily Venn diagram puzzles about real-world data https://trost.co/venndetta/ Hi HN - I made a small daily puzzle&#x2F;trivia&#x2F;real-world knowledge game where you have to drag the Venn diagram to match the data. It&#x27;s a test of your intuition about real-world stats and data! Please check it out:  https:&#x2F;&#x2F;trost.co&#x2F;venndetta&#x2F;  Every puzzle comes from a published source (Pew, Gallup, CDC, TRAC, etc.) with the link shown after you answer. The overlaps have to come from real cross-tabs or counts. Scoring is 40 pts for structure (which circles overlap, sit inside each other, or stay apart), 20 for circle sizes and 40 for region sizes. There are 4 new puzzles launched every day, and after the day&#x27;s set you can play past puzzles in the archive. Progress stays in your browser. Candidate puzzles are researched by Claude agents, then each one is checked against its source by a separate agent. Feedback welcome!",
+     "signals": {
+      "points": 62,
+      "comments": 25
+     },
+     "licence": "n/a",
+     "at": "2026-11-28T21:47:13Z",
+     "ok": true,
+     "concept": "Daily Venn Puzzles",
+     "who_pays": "learners and educators",
+     "how_earns": "subscription or ad revenue",
+     "kalpa_angle": "generate puzzles with free data sources, monetize via ads or premium puzzles",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "learners and educators",
+   "how_earns": "subscription or ad revenue",
+   "kalpa_angle": "generate puzzles with free data sources, monetize via ads or premium puzzles",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.155,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 42.2,
+   "world": "b4",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0027": {
+   "id": "MS0027",
+   "concept": "Heat Pump API Hub",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=51005157",
+     "title": "Bosch launches official heat pump APIs for local and remote access",
+     "text": "Bosch launches official heat pump APIs for local and remote access https://developer.bosch-homecomfortgroup.com/",
+     "signals": {
+      "points": 500,
+      "comments": 266
+     },
+     "licence": "n/a",
+     "at": "2026-12-22T11:36:06Z",
+     "ok": true,
+     "concept": "Heat Pump API Hub",
+     "who_pays": "smart home integrators",
+     "how_earns": "API usage fees",
+     "kalpa_angle": "wrap Bosch APIs into a unified interface, offer free tier and paid analytics",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "smart home integrators",
+   "how_earns": "API usage fees",
+   "kalpa_angle": "wrap Bosch APIs into a unified interface, offer free tier and paid analytics",
+   "stage": "blocked",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 0.0,
+   "world": "hq",
+   "blocked_why": "blocked by Kalpa rules: pump",
+   "licence_note": ""
+  },
+  "MS0028": {
+   "id": "MS0028",
+   "concept": "Financed Phone Lock",
+   "finds": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50818115",
+     "title": "Apple launches iPhone which can be restricted remotely for missed payments",
+     "text": "Apple launches iPhone which can be restricted remotely for missed payments https://9to5mac.com/2026/12/07/apple-launches-new-way-to-buy-iphone-with-managed-financing/",
+     "signals": {
+      "points": 66,
+      "comments": 72
+     },
+     "licence": "n/a",
+     "at": "2026-12-09T03:39:24Z",
+     "ok": true,
+     "concept": "Financed Phone Lock",
+     "who_pays": "consumers financing phones",
+     "how_earns": "financing fees and lock management",
+     "kalpa_angle": "build free app to manage remote lock, partner with financing companies",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "consumers financing phones",
+   "how_earns": "financing fees and lock management",
+   "kalpa_angle": "build free app to manage remote lock, partner with financing companies",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.288,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 35.5,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0029": {
+   "id": "MS0029",
+   "concept": "Startup Email Provider Insights",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/which-email-providers-indie-startups-use-from-the-dns-records-of-11000-domains-3nj4",
+     "title": "Which email providers indie startups use, from the DNS records of 11,000 domains",
+     "text": "Which email providers indie startups use, from the DNS records of 11,000 domains Resend is on 76% of indie startups with a detectable provider, but its share drops as revenue grows. How to read a provider from SPF, DKIM and MX, and the wildcard DNS problem that inflated my first results.",
+     "signals": {
+      "upvotes": 16,
+      "comments": 4
+     },
+     "licence": "n/a",
+     "at": "2026-12-15T14:42:19Z",
+     "ok": true,
+     "concept": "Startup Email Provider Insights",
+     "who_pays": "Indie startup founders and investors",
+     "how_earns": "Subscription or data licensing",
+     "kalpa_angle": "Build a free DNS scraper tool with optional paid tier for deeper analytics",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Indie startup founders and investors",
+   "how_earns": "Subscription or data licensing",
+   "kalpa_angle": "Build a free DNS scraper tool with optional paid tier for deeper analytics",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.04,
+    "revenue": 0.5,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 41.8,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0030": {
+   "id": "MS0030",
+   "concept": "Product Update Email Templates",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/notifizz/product-update-email-examples-4-real-emails-and-6-templates-with-their-in-app-version-4og9",
+     "title": "Product update email examples: 4 real emails and 6 templates, with their in-app version",
+     "text": "Product update email examples: 4 real emails and 6 templates, with their in-app version You shipped something. Now somebody has to decide who hears about it: by email, inside the product,...",
+     "signals": {
+      "upvotes": 7,
+      "comments": 4
+     },
+     "licence": "n/a",
+     "at": "2026-12-18T12:54:59Z",
+     "ok": true,
+     "concept": "Product Update Email Templates",
+     "who_pays": "Product managers and SaaS companies",
+     "how_earns": "Subscription or one‑time template purchase",
+     "kalpa_angle": "Provide free template library with premium paid templates",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Product managers and SaaS companies",
+   "how_earns": "Subscription or one‑time template purchase",
+   "kalpa_angle": "Provide free template library with premium paid templates",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.018,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.8,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0031": {
+   "id": "MS0031",
+   "concept": "Analytics Service Comparison",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/cassidoo/comparing-analytics-services-fathom-vs-neatstats-3mj6",
+     "title": "Comparing analytics services: Fathom vs. NeatStats",
+     "text": "Comparing analytics services: Fathom vs. NeatStats It’s day 14 of Blogvent, where I blog every day in December!  I’ve been using Fathom Analytics for my...",
+     "signals": {
+      "upvotes": 1,
+      "comments": 1
+     },
+     "licence": "n/a",
+     "at": "2026-12-14T00:00:00Z",
+     "ok": true,
+     "concept": "Analytics Service Comparison",
+     "who_pays": "SaaS founders and marketers",
+     "how_earns": "Affiliate links or sponsorship",
+     "kalpa_angle": "Publish free comparison article, monetize via affiliate",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "SaaS founders and marketers",
+   "how_earns": "Affiliate links or sponsorship",
+   "kalpa_angle": "Publish free comparison article, monetize via affiliate",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.004,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.4,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0032": {
+   "id": "MS0032",
+   "concept": "Free Tools Marketplace",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/tuloin/i-built-275-free-tools-google-sent-me-90-clicks-2j6b",
+     "title": "I built 275 free tools. Google sent me 90 clicks.",
+     "text": "I built 275 free tools. Google sent me 90 clicks. I've been building Tulo, a site of small free tools: PDF merge, image compressor, JSON formatter, a...",
+     "signals": {
+      "upvotes": 3,
+      "comments": 7
+     },
+     "licence": "n/a",
+     "at": "2026-12-21T18:21:25Z",
+     "ok": true,
+     "concept": "Free Tools Marketplace",
+     "who_pays": "Advertisers and tool developers",
+     "how_earns": "Ad revenue or premium tool features",
+     "kalpa_angle": "Host free tools, offer paid upgrades or sponsorship",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Advertisers and tool developers",
+   "how_earns": "Ad revenue or premium tool features",
+   "kalpa_angle": "Host free tools, offer paid upgrades or sponsorship",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.028,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 39.0,
+   "world": "b2",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0033": {
+   "id": "MS0033",
+   "concept": "Anonymous Daily Positivity",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/ryuandjo/building-a-tiny-anonymous-one-good-thing-a-day-app-with-flutter-web-and-supabase-m0h",
+     "title": "Building a tiny anonymous \"one good thing a day\" app with Flutter web and Supabase",
+     "text": "Building a tiny anonymous \"one good thing a day\" app with Flutter web and Supabase I'm a solo developer in Korea. Earlier this month I shipped Bandi, a small web app where you share...",
+     "signals": {
+      "upvotes": 2,
+      "comments": 2
+     },
+     "licence": "n/a",
+     "at": "2026-12-20T13:37:22Z",
+     "ok": true,
+     "concept": "Anonymous Daily Positivity",
+     "who_pays": "Users or advertisers",
+     "how_earns": "In‑app ads or premium subscription",
+     "kalpa_angle": "Free app with optional paid features",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Users or advertisers",
+   "how_earns": "In‑app ads or premium subscription",
+   "kalpa_angle": "Free app with optional paid features",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.008,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.5,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0034": {
+   "id": "MS0034",
+   "concept": "Zero‑Dependency Offline Tools",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/cmsmaster_tools/why-i-build-tiny-zero-dependency-offline-html-tools-instead-of-monthly-saas-4pc8",
+     "title": "Why I Build Tiny Zero-Dependency Offline HTML Tools Instead of Monthly SaaS",
+     "text": "Why I Build Tiny Zero-Dependency Offline HTML Tools Instead of Monthly SaaS Every app I make these days ships as one .html file. No build step, no node_modules, no CDN, no...",
+     "signals": {
+      "upvotes": 0,
+      "comments": 3
+     },
+     "licence": "n/a",
+     "at": "2026-12-22T22:05:33Z",
+     "ok": true,
+     "concept": "Zero‑Dependency Offline Tools",
+     "who_pays": "Developers and users",
+     "how_earns": "One‑time purchase or donations",
+     "kalpa_angle": "Distribute free .html tools, offer paid support",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Developers and users",
+   "how_earns": "One‑time purchase or donations",
+   "kalpa_angle": "Distribute free .html tools, offer paid support",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.012,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.6,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0035": {
+   "id": "MS0035",
+   "concept": "Realtime Voice Echo Gate",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/ootssu/an-echo-gate-for-realtime-voice-apps-035s-008-peak-3-buffers-5dnc",
+     "title": "An Echo Gate for Realtime Voice Apps: 0.35s, 0.08 Peak, 3 Buffers",
+     "text": "An Echo Gate for Realtime Voice Apps: 0.35s, 0.08 Peak, 3 Buffers A user reported that one of my realtime voice apps \"still interrupts itself and repeats the same...",
+     "signals": {
+      "upvotes": 0,
+      "comments": 0
+     },
+     "licence": "n/a",
+     "at": "2026-12-17T13:55:30Z",
+     "ok": true,
+     "concept": "Realtime Voice Echo Gate",
+     "who_pays": "Voice app developers",
+     "how_earns": "Subscription or usage fee",
+     "kalpa_angle": "Free demo, paid API tier",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Voice app developers",
+   "how_earns": "Subscription or usage fee",
+   "kalpa_angle": "Free demo, paid API tier",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0036": {
+   "id": "MS0036",
+   "concept": "Flow Markdown Editor",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/jonathan1988/i-built-my-own-markdown-editor-because-switching-apps-kept-breaking-my-flow-10no",
+     "title": "I Built My Own Markdown Editor Because Switching Apps Kept Breaking My Flow",
+     "text": "I Built My Own Markdown Editor Because Switching Apps Kept Breaking My Flow When I'm writing code or drawing a diagram, the thing I fear most is being interrupted.  I'd be in...",
+     "signals": {
+      "upvotes": 0,
+      "comments": 1
+     },
+     "licence": "n/a",
+     "at": "2026-12-24T13:42:43Z",
+     "ok": true,
+     "concept": "Flow Markdown Editor",
+     "who_pays": "individual users",
+     "how_earns": "subscription or one‑time purchase",
+     "kalpa_angle": "build with Electron and open‑source libraries, host on GitHub Pages for free",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "individual users",
+   "how_earns": "subscription or one‑time purchase",
+   "kalpa_angle": "build with Electron and open‑source libraries, host on GitHub Pages for free",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.004,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.4,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0037": {
+   "id": "MS0037",
+   "concept": "AI Decision Log",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+     "title": "Can you prove why your AI declined a customer?",
+     "text": "Can you prove why your AI declined a customer? If your product uses AI to make a decision about a person, write down why it made that decision at...",
+     "signals": {
+      "upvotes": 145,
+      "comments": 304
+     },
+     "licence": "n/a",
+     "at": "2026-12-19T18:19:54Z",
+     "ok": true,
+     "concept": "AI Decision Log",
+     "who_pays": "SaaS companies using AI",
+     "how_earns": "subscription",
+     "kalpa_angle": "integrate with existing AI pipelines, store logs in free databases like Supabase",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "SaaS companies using AI",
+   "how_earns": "subscription",
+   "kalpa_angle": "integrate with existing AI pipelines, store logs in free databases like Supabase",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0038": {
+   "id": "MS0038",
+   "concept": "Startup Café Newsletter",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/startupcafe/the-startup-cafe-weekly-edition-1-pull-up-a-chair-400",
+     "title": "The Startup Café Weekly ☕ Edition 1, pull up a chair",
+     "text": "The Startup Café Weekly ☕ Edition 1, pull up a chair 🗓️ Week of 7 to 13 December 2026 · Edition №1 · First pour  Hey friend, you made it. Sit down, your...",
+     "signals": {
+      "upvotes": 85,
+      "comments": 12
+     },
+     "licence": "n/a",
+     "at": "2026-12-17T09:34:46Z",
+     "ok": true,
+     "concept": "Startup Café Newsletter",
+     "who_pays": "subscribers",
+     "how_earns": "subscription",
+     "kalpa_angle": "use Substack or Mailchimp free tier",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "subscribers",
+   "how_earns": "subscription",
+   "kalpa_angle": "use Substack or Mailchimp free tier",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.212,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 33.6,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0039": {
+   "id": "MS0039",
+   "concept": "Real‑Time Voice Dubber",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/blackgirlbytes/voice-ai-beyond-conversations-building-a-real-time-dubber-2anf",
+     "title": "Voice AI Beyond Conversations: Building a Real-Time Dubber",
+     "text": "Voice AI Beyond Conversations: Building a Real-Time Dubber Originally published on X · December 8, 2026 The Agent Whisperer on LinkedIn · December 9,...",
+     "signals": {
+      "upvotes": 0,
+      "comments": 1
+     },
+     "licence": "n/a",
+     "at": "2026-12-23T00:16:37Z",
+     "ok": true,
+     "concept": "Real‑Time Voice Dubber",
+     "who_pays": "content creators",
+     "how_earns": "subscription or per‑use fee",
+     "kalpa_angle": "use open‑source speech models, host on free cloud",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "content creators",
+   "how_earns": "subscription or per‑use fee",
+   "kalpa_angle": "use open‑source speech models, host on free cloud",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.004,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.4,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0040": {
+   "id": "MS0040",
+   "concept": "Shopify Audit Extension",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/ferrazmichel/i-built-a-chrome-extension-that-audits-shopify-storefronts-466-installs-3-weekly-users-and-what-4bhk",
+     "title": "I built a Chrome extension that audits Shopify storefronts — 466 installs, 3 weekly users, and what that taught me",
+     "text": "I built a Chrome extension that audits Shopify storefronts — 466 installs, 3 weekly users, and what that taught me Auditing a Shopify storefront by hand is slow, invisible work. Which pixels are actually firing?...",
+     "signals": {
+      "upvotes": 0,
+      "comments": 3
+     },
+     "licence": "n/a",
+     "at": "2026-12-16T12:24:18Z",
+     "ok": true,
+     "concept": "Shopify Audit Extension",
+     "who_pays": "Shopify store owners",
+     "how_earns": "freemium subscription",
+     "kalpa_angle": "build Chrome extension, use Shopify API, host on free tier",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Shopify store owners",
+   "how_earns": "freemium subscription",
+   "kalpa_angle": "build Chrome extension, use Shopify API, host on free tier",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.012,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 38.6,
+   "world": "b4",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0041": {
+   "id": "MS0041",
+   "concept": "Zero‑Backend Form Filler",
+   "finds": [
+    {
+     "source": "devto",
+     "url": "https://dev.to/toepeople/why-i-built-a-zero-backend-chrome-extension-for-repetitive-form-filling-manifest-v3-notes-4lnc",
+     "title": "Why I Built a Zero-Backend Chrome Extension for Repetitive Form Filling (Manifest V3 Notes)",
+     "text": "Why I Built a Zero-Backend Chrome Extension for Repetitive Form Filling (Manifest V3 Notes) Every week I type the same values into a different form: name, email, phone, address, company, a test...",
+     "signals": {
+      "upvotes": 0,
+      "comments": 1
+     },
+     "licence": "n/a",
+     "at": "2026-12-24T23:24:21Z",
+     "ok": true,
+     "concept": "Zero‑Backend Form Filler",
+     "who_pays": "individual users",
+     "how_earns": "freemium",
+     "kalpa_angle": "Manifest V3, no backend, store data locally",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "individual users",
+   "how_earns": "freemium",
+   "kalpa_angle": "Manifest V3, no backend, store data locally",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.004,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 38.4,
+   "world": "b4",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0042": {
+   "id": "MS0042",
+   "concept": "DeepSite App Generator",
+   "finds": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/enzostvs/deepsite",
+     "title": "DeepSite v4",
+     "text": "Generate any application by Vibe Coding it docker region:us",
+     "signals": {
+      "likes": 16548
+     },
+     "licence": "mit",
+     "at": "2025-03-26T19:26:05.000Z",
+     "ok": true,
+     "concept": "DeepSite App Generator",
+     "who_pays": "developers",
+     "how_earns": "subscription",
+     "kalpa_angle": "use HuggingFace models, Docker, free tier for small projects",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "developers",
+   "how_earns": "subscription",
+   "kalpa_angle": "use HuggingFace models, Docker, free tier for small projects",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0043": {
+   "id": "MS0043",
+   "concept": "LLM Leaderboard Service",
+   "finds": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard",
+     "title": "Open LLM Leaderboard",
+     "text": "Track, rank and evaluate open LLMs and chatbots docker leaderboard modality:text submission:automatic test:public language:english eval:code eval:math region:us",
+     "signals": {
+      "likes": 14178
+     },
+     "licence": "apache-2.0",
+     "at": "2023-04-17T11:40:06.000Z",
+     "ok": true,
+     "concept": "LLM Leaderboard Service",
+     "who_pays": "LLM developers, researchers, companies",
+     "how_earns": "subscription, API usage fees, sponsorship",
+     "kalpa_angle": "use free Gradio interface to display rankings, offer premium analytics via paid plan",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "LLM developers, researchers, companies",
+   "how_earns": "subscription, API usage fees, sponsorship",
+   "kalpa_angle": "use free Gradio interface to display rankings, offer premium analytics via paid plan",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 58.3,
+   "world": "b1",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0044": {
+   "id": "MS0044",
+   "concept": "AI Comic Generator",
+   "finds": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/jbilcke-hf/ai-comic-factory",
+     "title": "AI Comic Factory",
+     "text": "Create your own AI comic with a single prompt docker region:us",
+     "signals": {
+      "likes": 11363
+     },
+     "licence": "unknown",
+     "at": "2023-08-25T14:46:47.000Z",
+     "ok": true,
+     "concept": "AI Comic Generator",
+     "who_pays": "comic creators, hobbyists, publishers",
+     "how_earns": "subscription, pay‑per‑comic",
+     "kalpa_angle": "host a free web demo with Gradio, monetize through paid plans for higher resolution or batch generation",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "comic creators, hobbyists, publishers",
+   "how_earns": "subscription, pay‑per‑comic",
+   "kalpa_angle": "host a free web demo with Gradio, monetize through paid plans for higher resolution or batch generation",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0045": {
+   "id": "MS0045",
+   "concept": "Virtual Try‑On API",
+   "finds": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/Kwai-Kolors/Kolors-Virtual-Try-On",
+     "title": "Kolors Virtual Try-On",
+     "text": "gradio region:us",
+     "signals": {
+      "likes": 10242
+     },
+     "licence": "apache-2.0",
+     "at": "2024-08-07T09:42:50.000Z",
+     "ok": true,
+     "concept": "Virtual Try‑On API",
+     "who_pays": "retailers, fashion brands, e‑commerce sites",
+     "how_earns": "subscription, per‑try‑on fee",
+     "kalpa_angle": "provide a free demo via Gradio, sell integration services and premium usage tiers",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "retailers, fashion brands, e‑commerce sites",
+   "how_earns": "subscription, per‑try‑on fee",
+   "kalpa_angle": "provide a free demo via Gradio, sell integration services and premium usage tiers",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0046": {
+   "id": "MS0046",
+   "concept": "FLUX Image API",
+   "finds": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev",
+     "title": "FLUX.1 [dev]",
+     "text": "gradio region:us",
+     "signals": {
+      "likes": 9595
+     },
+     "licence": "mit",
+     "at": "2024-08-01T14:14:02.000Z",
+     "ok": true,
+     "concept": "FLUX Image API",
+     "who_pays": "developers, designers, marketers",
+     "how_earns": "API usage fees, subscription",
+     "kalpa_angle": "offer a free trial on Gradio, charge for higher resolution or volume",
+     "needs_paid": true,
+     "by": "model"
+    },
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell",
+     "title": "FLUX.1 [Schnell]",
+     "text": "gradio region:us",
+     "signals": {
+      "likes": 5187
+     },
+     "licence": "mit",
+     "at": "2024-08-01T09:32:41.000Z",
+     "ok": true,
+     "concept": "FLUX Schnell API",
+     "who_pays": "developers, designers, marketers",
+     "how_earns": "API usage fees, subscription",
+     "kalpa_angle": "free demo via Gradio, charge for higher throughput or resolution",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "developers, designers, marketers",
+   "how_earns": "API usage fees, subscription",
+   "kalpa_angle": "offer a free trial on Gradio, charge for higher resolution or volume",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0047": {
+   "id": "MS0047",
+   "concept": "Embedding Leaderboard SaaS",
+   "finds": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/mteb/leaderboard",
+     "title": "MTEB Leaderboard",
+     "text": "Embedding Leaderboard docker leaderboard region:us",
+     "signals": {
+      "likes": 7823
+     },
+     "licence": "mit",
+     "at": "2022-09-29T11:29:23.000Z",
+     "ok": true,
+     "concept": "Embedding Leaderboard SaaS",
+     "who_pays": "NLP researchers, companies, data scientists",
+     "how_earns": "subscription, API access fees",
+     "kalpa_angle": "display public leaderboard for free, provide premium analytics and export options",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "NLP researchers, companies, data scientists",
+   "how_earns": "subscription, API access fees",
+   "kalpa_angle": "display public leaderboard for free, provide premium analytics and export options",
+   "stage": "watch",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 58.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0048": {
+   "id": "MS0048",
+   "concept": "Mini DALL·E Service",
+   "finds": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/dalle-mini/dalle-mini",
+     "title": "DALL·E mini",
+     "text": "static region:us",
+     "signals": {
+      "likes": 5761
+     },
+     "licence": "apache-2.0",
+     "at": "2022-04-07T00:55:48.000Z",
+     "ok": true,
+     "concept": "Mini DALL·E Service",
+     "who_pays": "artists, designers, hobbyists",
+     "how_earns": "pay‑per‑image, subscription",
+     "kalpa_angle": "host a free demo with Gradio, upsell higher resolution or batch generation",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "artists, designers, hobbyists",
+   "how_earns": "pay‑per‑image, subscription",
+   "kalpa_angle": "host a free demo with Gradio, upsell higher resolution or batch generation",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0049": {
+   "id": "MS0049",
+   "concept": "Illusion Art Generator",
+   "finds": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/AP123/IllusionDiffusion",
+     "title": "IllusionDiffusion",
+     "text": "Generate stunning high quality illusion artwork gradio region:us",
+     "signals": {
+      "likes": 5461
+     },
+     "licence": "openrail",
+     "at": "2023-09-15T16:46:58.000Z",
+     "ok": true,
+     "concept": "Illusion Art Generator",
+     "who_pays": "artists, hobbyists, content creators",
+     "how_earns": "pay‑per‑image, subscription",
+     "kalpa_angle": "provide a free Gradio interface, offer premium prints or higher resolution downloads",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "artists, hobbyists, content creators",
+   "how_earns": "pay‑per‑image, subscription",
+   "kalpa_angle": "provide a free Gradio interface, offer premium prints or higher resolution downloads",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0050": {
+   "id": "MS0050",
+   "concept": "MusicGen Studio",
+   "finds": [
+    {
+     "source": "huggingface",
+     "url": "https://huggingface.co/spaces/facebook/MusicGen",
+     "title": "MusicGen",
+     "text": "gradio music generation language models LLMs region:us",
+     "signals": {
+      "likes": 5126
+     },
+     "licence": "cc-by-nc-4.0",
+     "at": "2023-06-08T18:00:26.000Z",
+     "ok": true,
+     "concept": "MusicGen Studio",
+     "who_pays": "musicians and producers",
+     "how_earns": "subscription and pay‑per‑track",
+     "kalpa_angle": "build a Gradio web interface that uses free music libraries and offers premium features for higher quality or commercial use",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "musicians and producers",
+   "how_earns": "subscription and pay‑per‑track",
+   "kalpa_angle": "build a Gradio web interface that uses free music libraries and offers premium features for higher quality or commercial use",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 53.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0051": {
+   "id": "MS0051",
+   "concept": "FAERS Insight",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.41316v1",
+     "title": "Scalable Deterministic and Agentic Investigation of FAERS Pharmacovigilance Safety Signals in Hematologic Cancers",
+     "text": "The FDA Adverse Event Reporting System (FAERS) supports large-scale post-marketing safety surveillance, but conventional disproportionality methods produce thousands of drug-event associations requiring further investigation. We present a scalable framework that combines deterministic signal detection, multidimensional evidence profiling, and agentic investigation with external scientific evidence. We processed approximately 20.7 million FAERS reports using a Parquet-DuckDB architecture. Stage 1 detects candidate associations using the reporting odds ratio (ROR), proportional reporting ratio (PRR), and empirical Bayes geometric mean (EBGM). Stage 2 evaluates six dimensions: temporal reporting, therapeutic-class consistency, disease context, comedications, patient severity, and FDA labeling. Stage 3 uses two coordinated large language model agents to integrate these findings and assess evidence from PubMed and ClinicalTrials.gov, with deterministic validation and targeted self-correction. Across myeloma, leukemia, and lymphoma, the framework investigated 5,223 candidate signals; 5,220 (99.9%) completed investigation and passed automated validation. External evidence supported 41.3-43.5% of core drug-event associations, and 42.4-46.2% of signals had at least one supported contextual component. External support was negligibly correlated with disproportionality strength. Cross-model comparison showed greater consistency in core association assessments than in individual evidence components. These results demonstrate the feasibility of scalable, reproducible, evidence-grounded agentic investigation that complements statistical signal detection. Code: https://github.com/hosseinsholehrasa/FAERS-Agentic-Investigation",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-24T17:42:26Z",
+     "ok": true,
+     "concept": "FAERS Insight",
+     "who_pays": "pharmaceutical companies and regulatory agencies",
+     "how_earns": "data licensing and subscription",
+     "kalpa_angle": "create a free dashboard that visualizes public FAERS data and charge for advanced analytics or custom reports",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "pharmaceutical companies and regulatory agencies",
+   "how_earns": "data licensing and subscription",
+   "kalpa_angle": "create a free dashboard that visualizes public FAERS data and charge for advanced analytics or custom reports",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b1",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0052": {
+   "id": "MS0052",
+   "concept": "AeroChat Designer",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.40937v1",
+     "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
+     "text": "Aircraft conceptual design requires deriving a consistent set of design variables from partly qualitative stakeholder requirements. Existing sizing and multidisciplinary design frameworks generally assume that this derivation is complete, leaving the process insufficiently structured and difficult to trace. This study presents a large language model (LLM) multi-agent framework employing the house of quality (HoQ) to explicitly assess requirement-to-design relationships and prioritize design decisions. The framework integrates an aircraft reference library and engineering knowledge retrieved from a knowledge graph (KG) to sequentially determine quantitative design variables. An anonymized leave-one-out cross-validation protocol with aircraft-family exclusion is adopted to mitigate information leakage without requiring control over LLM pretraining. Evaluations cover in-distribution (ID) business jets, commercial and military transports, and out-of-distribution (OOD) unmanned aircraft. Under ID conditions, the framework achieves a median prediction error of 9.6%, outperforming Raymer based methods and remaining competitive with the data driven method. Under OOD conditions, the framework achieves a median prediction error of 43%, compared with 102% for the data driven method. Its relative advantages become more apparent when suitable reference aircraft are scarce or underlying design relationships differ. Ablation studies highlight the complementary roles of individual components, with the HoQ supporting prediction completeness and KG retrieval enhancing engineering design reasoning. Evaluations using commercial LLMs demonstrate applicability across different models. The framework establishes a systematic, traceable, and repeatable design procedure for translating stakeholder requirements into aircraft design specifications with reduced reliance on manual engineering effort.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-24T12:59:18Z",
+     "ok": true,
+     "concept": "AeroChat Designer",
+     "who_pays": "aerospace firms and design consultancies",
+     "how_earns": "subscription and consulting services",
+     "kalpa_angle": "offer a free browser extension that assists with requirement‑to‑design queries and monetize premium design‑support features",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "aerospace firms and design consultancies",
+   "how_earns": "subscription and consulting services",
+   "kalpa_angle": "offer a free browser extension that assists with requirement‑to‑design queries and monetize premium design‑support features",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0053": {
+   "id": "MS0053",
+   "concept": "GateCheck Innovator",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.40769v1",
+     "title": "All Gates Green: What Automated Checks Catch and Miss in an LLM Engine for Early-Stage Product Innovation",
+     "text": "Multi-step LLM systems now research a market, generate product concepts, rank them and write the report with little supervision. Their builders add automated gates between steps, and a run in which every gate passes is easily read as a run whose conclusions hold. We examine that reading in a working engine for early-stage product innovation, using its logs, two of its finished reports and fault injection. Across six runs the gates returned results 765 times and sent work back 81 times, mostly for missing or malformed items. We then audited two reports that had passed every blocking gate that ran. Two LLM auditors flagged 59 claims. A second LLM checked each flag against the run's own records and confirmed 46 errors, 17 of them serious enough to change what a reader would do. In the injection study the deployed gates caught 629 of 691 faults of form or existence, such as an altered quotation or an unknown source identifier in the evidence records. They caught 3 of 2,862 faults of meaning, such as a wrong unit, a reversed comparison or a real source attached to the wrong claim. Three gates were weaker than their authors believed: one compared the report with an allow-list that included the report itself, one missed the very incident it had been written to prevent, and one confirmed that novelty searches had been run without noticing that many concerned a different kind of robot. Stricter deterministic gates caught 43% of the injected report faults but only 2 of the 46 real errors. Each auditor used under 1% of the tokens of the run it audited. We conclude that a gate should be named for what it compares, tested on inputs known to be bad, and never reported as evidence that a conclusion is right.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-24T11:02:47Z",
+     "ok": true,
+     "concept": "GateCheck Innovator",
+     "who_pays": "startups and product teams",
+     "how_earns": "subscription",
+     "kalpa_angle": "provide a free LLM‑based ideation engine with automated gates and charge for advanced gate logic or enterprise integration",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "startups and product teams",
+   "how_earns": "subscription",
+   "kalpa_angle": "provide a free LLM‑based ideation engine with automated gates and charge for advanced gate logic or enterprise integration",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 38.3,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0054": {
+   "id": "MS0054",
+   "concept": "AI HireGuard",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.38607v1",
+     "title": "Adversarial Hiring",
+     "text": "We study the labor market consequences of technologies that affect signals in hiring across two contrasting settings: applicant use of generative AI since 2023 and firm adoption of automated assessments in the 2010s. We model screening as a game in which technology choices alter the information environment and firms endogenously set screening policies. The model distinguishes signal-enhancing from signal-eroding technologies, and makes opposing predictions for their impacts on hiring. We test the model using a new panel linking hiring processes and outcomes for nearly 10,000 firms, comprising 12% of US employment. Tracking changes in workers' resumes over time, we find that AI erodes signal in text. For entry-level roles in occupations with few AI-proof signals, firms defend against signal erosion by hiring more through traditional channels like recruiters and referrals, relying more on experience and credentials, intensifying interviews, and reducing hiring. Conversely, when firms previously adopted automated assessments that enhanced signals, they expanded hiring and improved diversity on some dimensions. Our results offer a unified account of how technology has changed hiring across two eras--including explaining one-fifth of the relative slowdown in entry-level hiring since 2023--and show that technologies can worsen welfare in adversarial settings.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-23T08:51:34Z",
+     "ok": true,
+     "concept": "AI HireGuard",
+     "who_pays": "employers",
+     "how_earns": "subscription",
+     "kalpa_angle": "offer a free bias‑mitigation screening tool and monetize advanced analytics or enterprise deployment",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "employers",
+   "how_earns": "subscription",
+   "kalpa_angle": "offer a free bias‑mitigation screening tool and monetize advanced analytics or enterprise deployment",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0055": {
+   "id": "MS0055",
+   "concept": "BayesAgent",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.38526v1",
+     "title": "BayesReAct: A Sequential Decision-Making Framework for LLM Agents",
+     "text": "In many applications, LLM agents make sequences of decisions while evidence accumulates and the relevant task state remains uncertain. ReAct grounds these decisions in observations, but leaves the organization of accumulated evidence and the comparison of candidate actions to free-form reasoning. Motivated by large-scale operational analytics for supply chains in e-commerce, we propose BayesReAct, an implicit Bayesian framework for LLM agents. BayesReAct maintains a persistent, evidence-linked qualitative belief state, updates it after each observation, and uses the updated belief to assess proposed actions before selection. Rather than compute calibrated posterior probabilities or numerical utilities, BayesReAct uses structured qualitative proxies for belief update and action assessment. We evaluate BayesReAct in both industrial applications and on public benchmarks. Across these settings, BayesReAct achieves favorable performance relative to the compared baseline agents.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-23T08:02:18Z",
+     "ok": true,
+     "concept": "BayesAgent",
+     "who_pays": "businesses needing decision support",
+     "how_earns": "subscription and API usage",
+     "kalpa_angle": "demonstrate BayesReAct in a free web demo and charge for API access or custom integration",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "businesses needing decision support",
+   "how_earns": "subscription and API usage",
+   "kalpa_angle": "demonstrate BayesReAct in a free web demo and charge for API access or custom integration",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0056": {
+   "id": "MS0056",
+   "concept": "PerfAI Analyzer",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.38436v2",
+     "title": "Agentic Performance Analysis of Heterogeneous and Large-Scale Parallel Applications",
+     "text": "Performance tools for parallel applications produce profiles and traces from tens of thousands of processes, attributed to calling contexts on CPUs and GPUs, and interpreting them requires expertise in how they were measured. AI agents can write code and reason over data, but when they read performance databases directly, they can misinterpret the measurements. We present an agentic workflow for analyzing the performance of parallel applications, in which an AI agent queries HPCToolkit databases through hpcanalysis, an interface that encodes the semantics of the measurements, and is guided by an analysis methodology that proceeds from the structure of the measurement to profiles and traces. We applied this workflow to two executions. For a hybrid CPU-GPU execution of QMCPACK on Aurora, the agent discovered that the GPUs were busy only 10.7% of the time and that the OpenMP worker threads spent most of their time waiting for the main thread of each MPI rank. For an execution of LAMMPS on Frontier across 32,768 MPI ranks with 3.5 TB of performance data, the agent discovered that waiting across MPI ranks reflects coupling rather than load imbalance and that machine-wide stalls can spread across the whole machine within 60 ms. On seven performance databases of six additional parallel applications, the agent with the interface and the guidance recovered 20% more checklist items describing critical performance features than the agent reading the raw performance data directly.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-23T06:48:41Z",
+     "ok": true,
+     "concept": "PerfAI Analyzer",
+     "who_pays": "HPC developers and cloud providers",
+     "how_earns": "subscription and consulting",
+     "kalpa_angle": "build a free tool that ingests HPCToolkit data and offers premium performance insights or consulting services",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "HPC developers and cloud providers",
+   "how_earns": "subscription and consulting",
+   "kalpa_angle": "build a free tool that ingests HPCToolkit data and offers premium performance insights or consulting services",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 38.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0057": {
+   "id": "MS0057",
+   "concept": "Agent Reputation Marketplace",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.38047v1",
+     "title": "Liquid Reputation for a World of Agents: Newcomer Exploration, Revocation, and the Cost of Re-entry",
+     "text": "Agents now hire and pay other agents, yet a new identity costs at most a few cents, so the exposure a platform gives newcomers can be obtained repeatedly. We study how reputation can coordinate such markets, with a proof, simulations seeded by the graph of REP Web, a 35,991-account attestation platform, evidence from 3.4 million registered accounts of a REP mini-app and 1.23 million public ERC-8004 agent identities, a synthetic market of LLM agents and a benchmark. First, two rules that each work alone, exploring newcomers and revoking a cheater with its backers, combine to reward cheaters who return under new names: in simulation with a nominal 200-provider exploration sample, a returning ring averages at most 4.4% of selections under either rule and 20.8% under both. Second, a sufficient condition: if a platform bounds the selections a new identity can receive, identities that never succeed earn no positive expected net profit of their own once each costs at least that exposure's worth to a fraud. Below that price the outcome depends on detection and revocation delay. A probation stage supplies the bound, with its counting statements checked in Lean, and cuts the interaction on held-out seeds from 13.7 and 23.0 points to 0.1. It does not cover an identity that earns a record and then defects. Third, in a pre-specified simulation of thirteen policies, honest continuation with viable entry was supported in 2 (known end) and 7 (unannounced end) of 120 primary cells under one exploration ranker, all at the highest fee tested, and none under the other. Fourth, repeat-deal ranking raises LLM agents' success rate by 24 percentage points over a random list in rounds 6 to 30. Over all 30 rounds, cost per solved task falls to a third. Our benchmark asks any reputation rule three questions. We pose an open problem: newcomer exposure as a graph bandit with only cohort aggregates as feedback.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-22T23:21:20Z",
+     "ok": true,
+     "concept": "Agent Reputation Marketplace",
+     "who_pays": "Clients hiring agents",
+     "how_earns": "Commission on agent hiring fees",
+     "kalpa_angle": "Build a reputation module on free tools and integrate with existing agent platforms",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Clients hiring agents",
+   "how_earns": "Commission on agent hiring fees",
+   "kalpa_angle": "Build a reputation module on free tools and integrate with existing agent platforms",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 33.3,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0058": {
+   "id": "MS0058",
+   "concept": "LLM Transcript Verifier",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.37918v1",
+     "title": "Putting Words in the Model's Mouth: Checking LLM Transcripts",
+     "text": "Chat transcripts are used as evidence of what an AI model said, but anyone can edit them. We ask what a verifier can check with the deployed open-weight model, the conversation and the declared sampler settings, without any signature, watermark, log or recorded seed. The model draws each token from a short list of likely tokens (the sampler's top-k and top-p set), so a verifier can check that each token of a reply is on it, taking the rest of the conversation as given. On five models this flags 96% of 14,000 transcripts with edited replies and 4 of 10,000 genuine ones, and it also applies to agent logs with tool calls. A forger who has the model can still pass the check. In 100 test scenarios, a system prompt states a business rule, such as a refund limit, and a customer asks for something it forbids. On Qwen3.6-35B at top-p 0.95, a forged reply that grants the request passes in 37 of them. A second check uses the random seed: if the model wrote a reply, one of the sampler's 2^32 (about 4.3 billion) seeds reproduces it exactly. This rejects about seven in eight forged replies. A forger can still search the seeds for a rule-breaking reply that the model itself writes, and finds one in 16 of the 100 scenarios. Such replies are real model output, so no check of the text can reject them. With a stricter sampler (top-p 0.7) and replies of at most 50 words, all replies that pass can be listed for one model, Gemma-4-31B. In 99 of its 100 scenarios, none breaks the rule. After these checks, a forger can only choose among replies that the model itself writes (for a verifier that reproduces the server's probabilities), and only a recorded seed or a signature removes this choice.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-22T20:56:34Z",
+     "ok": true,
+     "concept": "LLM Transcript Verifier",
+     "who_pays": "Enterprises using LLMs",
+     "how_earns": "Subscription to verification API",
+     "kalpa_angle": "Create a lightweight verifier using free LLM endpoints",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Enterprises using LLMs",
+   "how_earns": "Subscription to verification API",
+   "kalpa_angle": "Create a lightweight verifier using free LLM endpoints",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.0,
+    "proof": 0.333
+   },
+   "score": 28.3,
+   "world": "hq",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0059": {
+   "id": "MS0059",
+   "concept": "Hierarchical Bond Pricing Engine",
+   "finds": [
+    {
+     "source": "arxiv",
+     "url": "http://arxiv.org/abs/2612.37911v1",
+     "title": "SHARP: Structured Hierarchical Agentic Reasoning for Corporate Bond Pricing",
+     "text": "Corporate bond pricing is challenging due to wide variations in bond liquidity and high sensitivity to market volatility. We introduce a multi-agent LLM pipeline, SHARP, that adapts to a bond's liquidity and the prevailing market volatility in two ways: spatially, it routes through a hierarchy of pricing agents which look at trades from bonds in progressively broader cohorts, stopping when an agent's elicited confidence crosses a threshold; temporally, each agent selects its lookback window and time-decay profile based on trade density and market conditions. Each SHARP agent has the following features: a structured chain-of-thought (CoT) schema that forces it to declare numerical intermediates before committing to a final prediction, joint yield-spread predictions that provide a complementary reasoning signal, and inputs of past prediction errors that are used for online calibration. We evaluate SHARP on TRACE corporate bond trades from February to May 2026---all beyond the training cutoffs of LLMs that we use. SHARP generally outperforms LightGBM, Chronos-2, a single-agent CoT-LLM, and Last Trade across liquidity tiers and market regimes. Relative to Chronos-2 and the same-backbone CoT-LLM, the largest improvements occur for the least-liquid bonds; relative to LightGBM, the improvement is larger in the volatile period; and relative to Last Trade, SHARP has higher prediction coverage, especially for the least-liquid bonds. In addition to improved predictive accuracy and coverage, SHARP produces a trace of structured evidence, intermediate calculations, adjustments, and rationales underlying each prediction, enabling systematic analysis of the pricing process.",
+     "signals": {},
+     "licence": "paper",
+     "at": "2026-12-22T20:48:27Z",
+     "ok": true,
+     "concept": "Hierarchical Bond Pricing Engine",
+     "who_pays": "Financial institutions and traders",
+     "how_earns": "Licensing or subscription fees",
+     "kalpa_angle": "Develop a bond pricing API with free LLMs and hierarchical logic",
+     "needs_paid": true,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Financial institutions and traders",
+   "how_earns": "Licensing or subscription fees",
+   "kalpa_angle": "Develop a bond pricing API with free LLMs and hierarchical logic",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.0,
+    "revenue": 0.5,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.333,
+    "proof": 0.333
+   },
+   "score": 45.8,
+   "world": "b8",
+   "blocked_why": "",
+   "licence_note": ""
+  },
+  "MS0060": {
+   "id": "MS0060",
+   "concept": "Short Video Maker",
+   "finds": [
+    {
+     "source": "reels",
+     "url": "00-hq/research/reels-batch-2026-10-25.md",
+     "title": "Added 26 Oct (5 screenshots; HeyGem, freehire and HyperFrames already covered above)",
+     "text": "| # | Project | Repo | Licence | Last commit | What it really needs | Verdict → world | |---|---|---|---|---|---|---| | 13 | MoneyPrinterTurbo (topic → finished short video) | harry0703/MoneyPrinterTurbo | MIT | 2026-10-25 | Python + ffmpeg; an LLM (our A120 router works, since it accepts OpenAI-compatible endpoints), free Pexels/Pixabay stock-footage API keys, a TTS voice. Its README lists many paid sponsors; we use only the free path | **Adopt → A123:** Kalpa Shorts maker for b1 Social Team, b5 Telugu Deals and the Kalpa YouTube channel. Free path only: our router for the script, Pexels/Pixabay keys (licence to be checked live), Kokoro (Apache-2.0) / Indic Parler-TTS (A98) voice. Not Edge TTS (unofficial Microsoft endpoint) | | 14 | AI Engineering Hub (75+ AI app tutorials) | patchy631/ai-engineering-hub | MIT | 2026-10-12 | Reference code | **Learn → every world:** added to the n8n pattern task with Awesome LLM Apps (#12); nothing copied without a licence check |",
+     "signals": {
+      "sent_by_akhil": 1
+     },
+     "licence": "n/a",
+     "at": "2026-12-25T12:36:21.067673+00:00",
+     "ok": true,
+     "concept": "Short Video Maker",
+     "who_pays": "Content creators and marketers",
+     "how_earns": "Subscription or pay‑per‑video model",
+     "kalpa_angle": "Build a video creation tool using free stock‑footage and TTS APIs",
+     "needs_paid": false,
+     "by": "model"
+    }
+   ],
+   "lookalikes": 0,
+   "who_pays": "Content creators and marketers",
+   "how_earns": "Subscription or pay‑per‑video model",
+   "kalpa_angle": "Build a video creation tool using free stock‑footage and TTS APIs",
+   "stage": "new",
+   "found": "2026-12-25T12:36:21.067673+00:00",
+   "money_quote": "",
+   "features": {
+    "demand": 0.5,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.333
+   },
+   "score": 50.8,
+   "world": "b3",
+   "blocked_why": "",
+   "licence_note": ""
+  }
+ },
+ "seen": [
+  "https://github.com/kriasoft/react-starter-kit",
+  "https://github.com/wasp-lang/open-saas",
+  "https://github.com/abpframework/abp",
+  "https://github.com/255kb/stack-on-a-budget",
+  "https://github.com/jaywcjlove/linux-command",
+  "https://github.com/jackwener/OpenCLI",
+  "https://github.com/refined-github/refined-github",
+  "https://github.com/nextai-translator/nextai-translator",
+  "https://github.com/affaan-m/ECC",
+  "https://github.com/deepseek-ai/deepseek-harness",
+  "https://github.com/NousResearch/hermes-agent",
+  "https://github.com/firecrawl/firecrawl",
+  "https://github.com/n8n-io/n8n",
+  "https://github.com/stablyai/orca",
+  "https://github.com/Significant-Gravitas/AutoGPT",
+  "https://github.com/langgenius/dify",
+  "https://github.com/merklefruit/SaaS4Devs",
+  "https://github.com/Micro-SaaS-Examples/Best-Micro-SaaS-Tools",
+  "https://github.com/cporter202/software-income-playbooks",
+  "https://github.com/yihui-dev/how-profitable-startups-grow",
+  "https://github.com/Jakeschincariol/replica-skill",
+  "https://github.com/komako-workshop/stringers",
+  "https://github.com/Fangx-AI/fangxin-skills",
+  "https://github.com/s87343472/backlink-pilot",
+  "https://news.ycombinator.com/item?id=50681616",
+  "https://news.ycombinator.com/item?id=50799160",
+  "https://news.ycombinator.com/item?id=50927560",
+  "https://news.ycombinator.com/item?id=51026332",
+  "https://news.ycombinator.com/item?id=50975131",
+  "https://news.ycombinator.com/item?id=51039205",
+  "https://news.ycombinator.com/item?id=50674452",
+  "https://news.ycombinator.com/item?id=50761388",
+  "https://news.ycombinator.com/item?id=50859578",
+  "https://news.ycombinator.com/item?id=50914441",
+  "https://news.ycombinator.com/item?id=51016411",
+  "https://news.ycombinator.com/item?id=50905886",
+  "https://news.ycombinator.com/item?id=50715415",
+  "https://news.ycombinator.com/item?id=50682432",
+  "https://news.ycombinator.com/item?id=51005157",
+  "https://news.ycombinator.com/item?id=50818115",
+  "https://dev.to/startupcafe/which-email-providers-indie-startups-use-from-the-dns-records-of-11000-domains-3nj4",
+  "https://dev.to/notifizz/product-update-email-examples-4-real-emails-and-6-templates-with-their-in-app-version-4og9",
+  "https://dev.to/cassidoo/comparing-analytics-services-fathom-vs-neatstats-3mj6",
+  "https://dev.to/ben/im-going-on-parental-leave-41kg",
+  "https://dev.to/tuloin/i-built-275-free-tools-google-sent-me-90-clicks-2j6b",
+  "https://dev.to/ryuandjo/building-a-tiny-anonymous-one-good-thing-a-day-app-with-flutter-web-and-supabase-m0h",
+  "https://dev.to/cmsmaster_tools/why-i-build-tiny-zero-dependency-offline-html-tools-instead-of-monthly-saas-4pc8",
+  "https://dev.to/ootssu/an-echo-gate-for-realtime-voice-apps-035s-008-peak-3-buffers-5dnc",
+  "https://dev.to/jonathan1988/i-built-my-own-markdown-editor-because-switching-apps-kept-breaking-my-flow-10no",
+  "https://dev.to/startupcafe/can-you-prove-why-your-ai-declined-a-customer-2p00",
+  "https://dev.to/startupcafe/software-forged-in-fire-3cdl",
+  "https://dev.to/startupcafe/the-startup-cafe-weekly-edition-1-pull-up-a-chair-400",
+  "https://dev.to/blackgirlbytes/voice-ai-beyond-conversations-building-a-real-time-dubber-2anf",
+  "https://dev.to/ferrazmichel/i-built-a-chrome-extension-that-audits-shopify-storefronts-466-installs-3-weekly-users-and-what-4bhk",
+  "https://dev.to/toepeople/why-i-built-a-zero-backend-chrome-extension-for-repetitive-form-filling-manifest-v3-notes-4lnc",
+  "https://huggingface.co/spaces/enzostvs/deepsite",
+  "https://huggingface.co/spaces/open-llm-leaderboard/open_llm_leaderboard",
+  "https://huggingface.co/spaces/jbilcke-hf/ai-comic-factory",
+  "https://huggingface.co/spaces/Kwai-Kolors/Kolors-Virtual-Try-On",
+  "https://huggingface.co/spaces/black-forest-labs/FLUX.1-dev",
+  "https://huggingface.co/spaces/mteb/leaderboard",
+  "https://huggingface.co/spaces/dalle-mini/dalle-mini",
+  "https://huggingface.co/spaces/AP123/IllusionDiffusion",
+  "https://huggingface.co/spaces/black-forest-labs/FLUX.1-schnell",
+  "https://huggingface.co/spaces/facebook/MusicGen",
+  "http://arxiv.org/abs/2612.41316v1",
+  "http://arxiv.org/abs/2612.40937v1",
+  "http://arxiv.org/abs/2612.40769v1",
+  "http://arxiv.org/abs/2612.38765v1",
+  "http://arxiv.org/abs/2612.38607v1",
+  "http://arxiv.org/abs/2612.38526v1",
+  "http://arxiv.org/abs/2612.38436v2",
+  "http://arxiv.org/abs/2612.38047v1",
+  "http://arxiv.org/abs/2612.37918v1",
+  "http://arxiv.org/abs/2612.37911v1",
+  "00-hq/research/reels-batch-2026-10-22.md",
+  "00-hq/research/reels-batch-2026-10-25.md"
+ ],
+ "stats": {
+  "github": {
+   "finds": 24,
+   "planned": 0,
+   "wins": 0
+  },
+  "hn": {
+   "finds": 16,
+   "planned": 0,
+   "wins": 0
+  },
+  "devto": {
+   "finds": 15,
+   "planned": 0,
+   "wins": 0
+  },
+  "huggingface": {
+   "finds": 10,
+   "planned": 0,
+   "wins": 0
+  },
+  "arxiv": {
+   "finds": 10,
+   "planned": 0,
+   "wins": 0
+  },
+  "reels": {
+   "finds": 2,
+   "planned": 0,
+   "wins": 0
+  }
+ },
+ "tap_mark": "",
+ "next_id": 60
+}

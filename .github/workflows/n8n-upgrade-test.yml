@@ -32,11 +32,12 @@ jobs:
           t.update(id="ktestrun00000001", name="TEST evening update, no message")
           t["nodes"] = [n for n in t["nodes"] if "telegram" not in n["type"]]
           t["connections"].pop("Build update")
+          t["nodes"][0]["parameters"]["rule"]["interval"][0]["expression"] = "* * * * *"   # n8n's own clock must start it
           json.dump(jobs + [t], open("/tmp/jobs/workflows.json", "w"))
           open("/tmp/jobs/ids", "a").write(t["id"] + "\n")
           PY
           sudo JOBS=/tmp/jobs RUN_ONCE=ktestrun00000001 bash update.sh
-          sudo bash inspect.sh | tee /tmp/after
+          sleep 100; sudo bash inspect.sh | tee /tmp/after
           grep -q 'image=docker.io/n8nio/n8n:2.50' /tmp/after
           grep -q 'Morning Councils (all worlds) | on' /tmp/after && grep -q 'CEO Daily Update (Telegram) | on' /tmp/after
           grep -q 'TEST evening update, no message | on | last runs: success' /tmp/after
@@ -47,7 +48,8 @@ jobs:
           mkdir -p /tmp/bad && echo '[{broken' > /tmp/bad/workflows.json && echo '[]' > /tmp/bad/credentials.json && echo x > /tmp/bad/ids
           if sudo JOBS=/tmp/bad bash update.sh; then echo "it should have failed"; exit 1; fi
           sudo bash inspect.sh | tee /tmp/back
-          grep -q 'state=running health' /tmp/back && diff <(grep ' | on' /tmp/after) <(grep ' | on' /tmp/back) && ls /var/backups 2>/dev/null; sudo ls /var/backups/kalpa-n8n
+          grep -q 'state=running health' /tmp/back && diff <(grep -oE '.* \| on' /tmp/after) <(grep -oE '.* \| on' /tmp/back)
+          sudo ls /var/backups/kalpa-n8n
   render-copy:   # same small limits as Render free: 512 MB, a tenth of a processor is too slow for a test so half
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -66,10 +68,10 @@ jobs:
           for v in $OLD $NEW; do
             docker rm -f n8n >/dev/null 2>&1 || true
             docker run -d --name n8n --network host --memory 512m --memory-swap 512m --cpus 0.5 \
-              -e DB_TYPE=postgresdb -e DB_POSTGRESDB_HOST=127.0.0.1 -e DB_POSTGRESDB_USER=postgres -e DB_POSTGRESDB_PASSWORD=throwaway -e DB_POSTGRESDB_SCHEMA=public \
+              -e DB_TYPE=postgresdb -e DB_POSTGRESDB_HOST=127.0.0.1 -e DB_POSTGRESDB_DATABASE=postgres -e DB_POSTGRESDB_USER=postgres -e DB_POSTGRESDB_PASSWORD=throwaway -e DB_POSTGRESDB_SCHEMA=public \
               -e N8N_ENCRYPTION_KEY=$KEY -e NODE_OPTIONS=--max-old-space-size=300 -e N8N_RUNNERS_MAX_OLD_SPACE_SIZE=96 -e N8N_RUNNERS_MAX_CONCURRENCY=2 -e N8N_RUNNERS_AUTO_SHUTDOWN_TIMEOUT=15 \
               -e N8N_DIAGNOSTICS_ENABLED=false -e N8N_TEMPLATES_ENABLED=false -e N8N_VERSION_NOTIFICATIONS_ENABLED=false docker.io/n8nio/n8n:$v
-            t0=$SECONDS; timeout 400 sh -c 'until curl -fsS -o /dev/null http://127.0.0.1:5678/healthz/readiness; do sleep 3; done'
+            t0=$SECONDS; timeout 400 sh -c 'until curl -fsS -o /dev/null http://127.0.0.1:5678/healthz/readiness; do sleep 3; done' || { docker logs --tail 30 n8n; exit 1; }
             echo "$v ready after $((SECONDS-t0)) s"; sleep 60
             docker stats --no-stream --format "$v uses {{.MemUsage}}" n8n
             docker inspect -f "$v killed for memory: {{.State.OOMKilled}}, state {{.State.Status}}" n8n | tee /tmp/s

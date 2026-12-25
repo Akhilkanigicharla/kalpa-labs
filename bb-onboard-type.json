@@ -1,0 +1,34 @@
+{
+ "id": "bb-onboard-type",
+ "title": "BotBhai set-up form: one set of text sizes",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P1",
+  "world": "b1",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "BotBhai set-up form: one set of text sizes",
+  "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
+  "change": "In 01-botbhai/botbhai/web/onboard.html change only font sizes inside the style block: 10.5px, 11px and 11.5px to 12px, 12.5px and 13.5px to 13px, 15px to 16px, 21px and 22px to 20px, 26px to 24px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of the style block and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+  "files": [
+   "01-botbhai/botbhai/web/onboard.html"
+  ],
+  "new_files": [
+   "01-botbhai/botbhai/web/test_type_onboard.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 01-botbhai/botbhai/web/test_type_onboard.py"
+  ],
+  "role": "design-typography",
+  "ui_rules": [
+   "design-system-font-size",
+   "form-7"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:10:58+00:00",
+ "at": "2026-12-25T07:10:58+00:00"
+}

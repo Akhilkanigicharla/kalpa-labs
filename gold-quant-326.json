@@ -1,0 +1,13 @@
+{
+ "id": "gold-quant-326",
+ "title": "Gold quant ML brain: honest test, numbers due Sunday 27 Dec evening",
+ "next": [
+  "read workflow Gold quant brain A585 run 51742757137 (prepare, predict, judge); the verdict lands in 07-trading/research/validation/gq-brain-result.md on its branch",
+  "show Akhil the table; nothing goes on the demo without his yes"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:14:56+00:00",
+ "pr": 326,
+ "at": "2026-12-25T07:14:56+00:00"
+}

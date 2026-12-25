@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T12:36:21.067673+00:00",
+ "at": "2026-12-25T13:24:52.026738+00:00",
  "funnel": {
   "found": 77,
   "ideas": 60,
@@ -255,6 +255,48 @@
    ]
   },
   {
+   "id": "MS0021",
+   "concept": "Portable Markdown",
+   "world": "b4",
+   "score": 66.7,
+   "features": {
+    "demand": 1,
+    "revenue": 0.0,
+    "competition": 1.0,
+    "cost": 1.0,
+    "fit": 0.667,
+    "proof": 0.667
+   },
+   "stage": "watch",
+   "money_quote": "",
+   "who_pays": "individuals and teams needing PDF conversion",
+   "how_earns": "subscription for premium features",
+   "blocked_why": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
+   "result": null,
+   "hot": null,
+   "sources": [
+    {
+     "source": "hn",
+     "url": "https://news.ycombinator.com/item?id=50859578",
+     "title": "Portable Markdown – A PDF Alternative",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/xwmx/nb",
+     "title": "nb",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/oipoistar/tinta",
+     "title": "tinta",
+     "ok": true
+    }
+   ]
+  },
+  {
    "id": "MS0016",
    "concept": "SFO Live Replica",
    "world": "b4",
@@ -310,36 +352,6 @@
      "source": "hn",
      "url": "https://news.ycombinator.com/item?id=50927560",
      "title": "Show HN: I'm 80 and built a wisdom playground with AI",
-     "ok": true
-    }
-   ]
-  },
-  {
-   "id": "MS0021",
-   "concept": "Portable Markdown",
-   "world": "b2",
-   "score": 58.3,
-   "features": {
-    "demand": 1,
-    "revenue": 0.0,
-    "competition": 1.0,
-    "cost": 1.0,
-    "fit": 0.333,
-    "proof": 0.333
-   },
-   "stage": "watch",
-   "money_quote": "",
-   "who_pays": "individuals and teams needing PDF conversion",
-   "how_earns": "subscription for premium features",
-   "blocked_why": "",
-   "licence_note": "",
-   "result": null,
-   "hot": null,
-   "sources": [
-    {
-     "source": "hn",
-     "url": "https://news.ycombinator.com/item?id=50859578",
-     "title": "Portable Markdown – A PDF Alternative",
      "ok": true
     }
    ]
@@ -407,7 +419,7 @@
   {
    "id": "MS0005",
    "concept": "Agent Performance Optimizer",
-   "world": "b4",
+   "world": "b3",
    "score": 57.3,
    "features": {
     "demand": 1,
@@ -422,7 +434,7 @@
    "who_pays": "Developers and enterprises using LLMs",
    "how_earns": "Subscription or usage fees for optimization services",
    "blocked_why": "",
-   "licence_note": "",
+   "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
    "result": null,
    "hot": null,
    "sources": [
@@ -430,6 +442,18 @@
      "source": "github",
      "url": "https://github.com/affaan-m/ECC",
      "title": "ECC",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/gi-dellav/zerostack",
+     "title": "zerostack",
+     "ok": true
+    },
+    {
+     "source": "github",
+     "url": "https://github.com/AvdLee/Swift-Concurrency-Agent-Skill",
+     "title": "Swift-Concurrency-Agent-Skill",
      "ok": true
     }
    ]

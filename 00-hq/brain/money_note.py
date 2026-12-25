@@ -16,6 +16,8 @@ def ceo_note(read):
         except Exception:  # noqa: BLE001  (no note that day)
             continue
         if m:
-            body = [ln for ln in m.group(1).splitlines()[1:] if not ln.startswith("Runs on free tools")]
+            # Buy-page lines and "your part" are left out: the brain's own list above is read live and dated, and an
+            # older note can say a page takes money when it no longer does (24 Dec: Photo Studio).
+            body = [ln for ln in m.group(1).splitlines()[1:] if not ln.startswith(("Runs on free tools", "🟢", "🔴", "⚪", "👉"))]
             return [f"CEO job's money note ({day}, 09:10):"] + body
     return []

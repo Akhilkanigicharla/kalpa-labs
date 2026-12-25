@@ -2363,26 +2363,20 @@
   "role": "sales-solutions",
   "checker": "content-fact-checker",
   "proof": "ten rows; the ones with no answer are the next jobs",
-  "updated": "2026-12-25T16:21:19Z",
+  "updated": "2026-12-25T16:51:49Z",
   "kind": "reasoning",
-  "model": "gemma-4-26b-a4b-it",
+  "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 4,
-   "complete": 3,
-   "rules": 2
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Add a brief “client workflow” section showing ads → lead form → WhatsApp bot → booking → owner dashboard → Excel export.  \n- State the clear limits: client must cover Meta ad spend, WhatsApp template fees, and any phone‑call minutes; BotBhai provides only the automation platform.  \n- Include a line that no price is quoted here and any quote not on the official price list will be rejected.  \n- Remove the generic “Ask me anything.” intro (not needed for the doubts list).  \n- Ensure each doubt is tied to a verified source citation (already done).",
-  "draft_prev": "Ask me anything.\nనన్ను ఏదైనా అడగండి.\nमुझसे कुछ भी पूछें।\nNannu edaina adagandi.\nMujhse kuch bhi pucho.\n\n**Customer & Control**\n\n1. **Will customers like it?**\nIt replies instantly in Telugu, Hindi, or English (01-botbhai/PLAN.md). Customers get fast bookings and reminders (01-botbhai/PLAN.md).\n\n2. **What if it answers wrong?**\nA group of agents checks every response (01-botbhai/botbhai/README.md). This keeps the conversation on track (01-botbhai/botbhai/README.md).\n\n3. **Who sees my chats?**\nYou see everything in your own shared inbox (01-botbhai/botbhai/README.md). Messages stay in your private database (01-botbhai/botbhai/README.md).\n\n4. **Can I talk to them myself?**\nTake over any chat instantly (01-botbhai/botbhai/README.md). Hand it back to the bot whenever you want (01-botbhai/botbhai/README.md).\n\n5. **Can I leave?**\nWe have no answer yet. We should check the cancellation terms in the legal drafts (UNVERIFIED).\n\n**Setup & Costs**\n\n6. **Is it hard to use?**\nManage everything through a simple dashboard (01-botbhai/botbhai/README.md). Even exporting to Excel is easy (01-botbhai/botbhai/README.md).\n\n7. **Does it work on my WhatsApp?**\nIt uses your own number via Meta's official tools (01-botbhai/botbhai/README.md). Your business identity stays yours (01-botbhai/botbhai/README.md).\n\n8. **Will it handle phone calls?**\nVoice agents manage your calls (01-botbhai/botbhai/README.md). It understands Indian-language speech (01-botbhai/botbhai/README.md).\n\n9. **Does it cost extra for messages?**\nYou pay Meta directly for message and ad costs (01-botbhai/botbhai/README.md). These costs stay on your own account (01-botbhai/botbhai/README.md).\n\n10. **Can it help me get more customers?**\nMeta ads and lead forms find new people (01-botbhai/botbhai/README.md). It even tracks your ad spending (01-botbhai/botbhai/README.md).\n\nReady when you are.",
-  "best_rank": 14,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**Client Workflow**\nMeta ads drive traffic to a lead form or Click-to-WhatsApp button. The bot welcomes the customer on WhatsApp within 60 seconds. It handles the chat, books the slot, and sends reminders. You manage everything from your owner dashboard. You can export all data to Excel anytime.\n\n**Limits**\nYou pay Meta directly for ad spend, WhatsApp template fees, and phone-call minutes. BotBhai provides only the automation platform. No price is quoted here; any quote not on the official price list will be rejected.\n\n**Customer & Control**\n\n1. **Will customers like it?**\nIt replies instantly in Telugu, Hindi, or English (01-botbhai/PLAN.md). Customers get fast bookings and reminders (01-botbhai/PLAN.md).\n\n2. **What if it answers wrong?**\nA group of agents checks every response (01-botbhai/botbhai/README.md). This keeps the conversation on track (01-botbhai/botbhai/README.md).\n\n3. **Who sees my chats?**\nYou see everything in your own shared inbox (01-botbhai/botbhai/README.md). Messages stay in your private database (01-botbhai/botbhai/README.md).\n\n4. **Can I talk to them myself?**\nTake over any chat instantly (01-botbhai/botbhai/README.md). Hand it back to the bot whenever you want (01-botbhai/botbhai/README.md).\n\n5. **Can I leave?**\nWe have no answer yet. We should check the cancellation terms in the legal drafts (UNVERIFIED).\n\n**Setup & Costs**\n\n6. **Is it hard to use?**\nManage everything through a simple dashboard (01-botbhai/botbhai/README.md). Even exporting to Excel is easy (01-botbhai/botbhai/README.md).\n\n7. **Does it work on my WhatsApp?**\nIt uses your own number via Meta's official tools (01-botbhai/botbhai/README.md). Your business identity stays yours (01-botbhai/botbhai/README.md).\n\n8. **Will it handle phone calls?**\nVoice agents manage your calls (01-botbhai/botbhai/README.md). It understands Indian-language speech (01-botbhai/botbhai/README.md).\n\n9. **Does it cost extra for messages?**\nYou pay Meta directly for message and ad costs (01-botbhai/botbhai/README.md). These costs stay on your own account (01-botbhai/botbhai/README.md).\n\n10. **Can it help me get more customers?**\nMeta ads and lead forms find new people (01-botbhai/botbhai/README.md). It even tracks your ad spending (01-botbhai/botbhai/README.md).\n\n**Languages**\nEnglish · తెలుగు · हिन्दी · Tenglish · Hinglish",
-   "qwen/qwen3.8-27b"
-  ]
+  "tries": 2,
+  "vigil_notes": "FIX:\n- Change “It replies instantly in Telugu, Hindi, or English” to “It replies 24×7 in Telugu, Hindi, or English” (or add UNVERIFIED tag).\n- Add an UNVERIFIED tag to the statement “It uses your own number via Meta’s official tools” because the repo does not explicitly confirm this.\n- Optionally add UNVERIFIED to “Take over any chat instantly” if the README does not explicitly state “instantly”.",
+  "draft_prev": "**Client Workflow**\nMeta ads drive traffic to a lead form or Click-to-WhatsApp button. The bot welcomes the customer on WhatsApp within 60 seconds. It handles the chat, books the slot, and sends reminders. You manage everything from your owner dashboard. You can export all data to Excel anytime.\n\n**Limits**\nYou pay Meta directly for ad spend, WhatsApp template fees, and phone-call minutes. BotBhai provides only the automation platform. No price is quoted here; any quote not on the official price list will be rejected.\n\n**Customer & Control**\n\n1. **Will customers like it?**\nIt replies instantly in Telugu, Hindi, or English (01-botbhai/PLAN.md). Customers get fast bookings and reminders (01-botbhai/PLAN.md).\n\n2. **What if it answers wrong?**\nA group of agents checks every response (01-botbhai/botbhai/README.md). This keeps the conversation on track (01-botbhai/botbhai/README.md).\n\n3. **Who sees my chats?**\nYou see everything in your own shared inbox (01-botbhai/botbhai/README.md). Messages stay in your private database (01-botbhai/botbhai/README.md).\n\n4. **Can I talk to them myself?**\nTake over any chat instantly (01-botbhai/botbhai/README.md). Hand it back to the bot whenever you want (01-botbhai/botbhai/README.md).\n\n5. **Can I leave?**\nWe have no answer yet. We should check the cancellation terms in the legal drafts (UNVERIFIED).\n\n**Setup & Costs**\n\n6. **Is it hard to use?**\nManage everything through a simple dashboard (01-botbhai/botbhai/README.md). Even exporting to Excel is easy (01-botbhai/botbhai/README.md).\n\n7. **Does it work on my WhatsApp?**\nIt uses your own number via Meta's official tools (01-botbhai/botbhai/README.md). Your business identity stays yours (01-botbhai/botbhai/README.md).\n\n8. **Will it handle phone calls?**\nVoice agents manage your calls (01-botbhai/botbhai/README.md). It understands Indian-language speech (01-botbhai/botbhai/README.md).\n\n9. **Does it cost extra for messages?**\nYou pay Meta directly for message and ad costs (01-botbhai/botbhai/README.md). These costs stay on your own account (01-botbhai/botbhai/README.md).\n\n10. **Can it help me get more customers?**\nMeta ads and lead forms find new people (01-botbhai/botbhai/README.md). It even tracks your ad spending (01-botbhai/botbhai/README.md).\n\n**Languages**\nEnglish · తెలుగు · हिन्दी · Tenglish · Hinglish",
+  "best_rank": 19
  },
  {
   "id": "W-first-product-pm-botbhai",
@@ -2391,7 +2385,7 @@
   "owner": "Kavi",
   "title": "Product manager, BotBhai chatbots (Product): The smallest BotBhai a salon would keep after 14 days",
   "details": "Which five features matter in the pilot, which can wait, and the one number that says the salon should pay. read: 01-botbhai/docs/OFFER.md, 01-botbhai/README.md proof: five features, each one already built checked by: product-gate target: money; product: BotBhai; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "01-botbhai/docs/OFFER.md",
    "01-botbhai/README.md"
@@ -2400,22 +2394,17 @@
   "role": "product-pm-botbhai",
   "checker": "product-gate",
   "proof": "five features, each one already built",
-  "updated": "2026-12-25T16:22:04Z",
+  "updated": "2026-12-25T16:53:20Z",
   "kind": "reasoning",
-  "model": "gemma-4-26b-a4b-it",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "unfinished placeholder \"[x]\""
-  ],
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
   "tries": 1,
-  "vigil_notes": "FIX:\n- unfinished placeholder \"[x]\"",
-  "draft_prev": "Identifying the minimal BotBhai setup for a salon to transition from a 14-day pilot to a paid subscription.\n\nThe Lite plan — ₹1,999 setup + ₹999/month (OFFER.md) — the smallest recurring commitment.\n\n**The pilot features — built and ready**\n1. Multi-channel booking via WhatsApp, Telegram, or website chat (OFFER.md).\n2. Multilingual support — English, Telugu, Hindi, Tenglish, and Hinglish (Rule: Kalpa Chatbot Standards).\n3. Automated 24h and 2h reminders (OFFER.md).\n4. Shared inbox for human takeover of chats (OFFER.md).\n5. Dashboard with Excel export and GST receipts (OFFER.md).\n\n**The wait list — not yet built**\n1. Payments inside chat.\n2. Google reviews.\n3. Instagram posts.\n4. Stock/inventory management.\n5. Commission tracking.\n\n**The number — the reason to pay**\n25% reduction in no-shows (UNVERIFIED) (OFFER.md).\n\n**Acceptance**\n- [x] Five built features listed.\n- [x] Features that can wait listed.\n- [x] One number identified.\n- [x] Client data rules: No real customer data used.\n- [x] Smallest plan identified: Lite.\n\nRECOMMEND: Move pilot salons to the Lite plan using the 25% no-show reduction metric.\n\nNo more empty chairs.",
-  "best_rank": -1,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "The smallest BotBhai a salon keeps after 14 days is the Lite plan: ₹1,999 setup + ₹999/month (OFFER.md).\n\n**Five features that matter in the pilot (built)**\n1. Booking via WhatsApp, website chat, or Telegram in Telugu, Hindi, or English (OFFER.md).\n2. Automated 24h and 2h reminders plus after-visit message (OFFER.md).\n3. Shared inbox for human takeover of chats (OFFER.md).\n4. Dashboard with today's bookings, 30-day report, and Excel export (OFFER.md).\n5. GST receipt for each paid booking (OFFER.md).\n\n**Five features that can wait (not built yet)**\n1. Payments inside chat (OFFER.md).\n2. Google reviews (OFFER.md).\n3. Instagram posts (OFFER.md).\n4. Stock/inventory management (OFFER.md).\n5. Commission tracking (OFFER.md).\n\n**The one number that says the salon should pay**\nAutomated reminders cut no-shows by about a quarter (OFFER.md, UNVERIFIED primary check). For a small salon, that is several lost appointments a week turned into paid visits.\n\n**Acceptance**\n- Five built features listed, each sourced to OFFER.md.\n- Five wait-list features listed, each sourced to OFFER.md.\n- One pay-metric identified with UNVERIFIED flag.\n- Client data rules: no real customer names, phone numbers, or addresses used.\n- Smallest recurring plan identified: Lite (₹1,999 + ₹999/month).\n\nRECOMMEND: Move pilot salons to the Lite plan using the no-show reduction metric.\n\nNo more empty chairs.",
-   "qwen/qwen3.8-27b"
-  ]
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-product-pm-botbhai.md"
  }
 ]

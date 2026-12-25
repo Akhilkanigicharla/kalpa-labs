@@ -1,0 +1,13 @@
+{
+ "id": "TLB-WHITE",
+ "title": "Tab Lifeboat: a test that every page stays white in dark mode",
+ "next": [
+  "Checked 25 Dec: the dark colours are switched off (media query with max-width: 0px), so popup-dark and options-dark equal the light ones. Add a check in tests/e2e/screens.e2e.mjs that each page's background is the same in light and dark, so dark can't come back"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:19:41+00:00",
+ "world": "b4",
+ "pr": 345,
+ "at": "2026-12-25T07:19:41+00:00"
+}

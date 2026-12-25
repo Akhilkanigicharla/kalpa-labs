@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """The 155 rules stay 155, and a doubtful answer never turns into a pass."""
-import collections, json, sys, tempfile, unittest, urllib.error
+import collections, json, re, sys, tempfile, unittest, urllib.error
 from pathlib import Path
 from unittest import mock
 
@@ -48,6 +48,45 @@ class Standard(unittest.TestCase):
         self.assertEqual(len(ui155.worse({"x": new}, {"x": base})), 1)
         self.assertEqual(ui155.worse({"x": new}, {"x": new}), [])
 
+    def test_a_product_can_not_leave_the_check(self):
+        """Second reader, 25 Dec 2026: a broken build, a new product and a page taken off the list all slipped past the check."""
+        good = {r["id"]: ["pass", ""] for r in RULES}
+        bad = {**good, "ux-18": ["miss", "too small"]}
+        self.assertEqual(ui155.worse({}, {"x": good}, {"x": "broken"}), ["x: does not build"])
+        self.assertEqual(ui155.worse({}, {"x": good}, {"x": "absent"}), ["x: is gone"])
+        self.assertEqual(ui155.worse({}, {}, {"x": "broken"}, {"x": "broken"}), [])  # it was broken before this change
+        self.assertEqual(ui155.worse({}, {}, {"x": "absent"}, {"x": "absent"}), [])
+        self.assertEqual(len(ui155.worse({}, {}, {"x": "broken"}, {"x": "absent"})), 1)  # new, and it does not build
+        self.assertEqual(len(ui155.worse({"x": bad}, {}, {}, {"x": "absent"})), 1)  # new: every miss counts
+        self.assertEqual(ui155.worse({"x": bad}, {}, {}, {"x": "broken"}), [])
+        self.assertEqual(len(ui155.worse({"x": {**good, "form-7": ["na", "no form"]}}, {"x": good})), 1)
+
+    def test_a_broken_checker_is_no_pass(self):
+        class R:
+            stdout, stderr, returncode = "oops", "TypeError", 1
+        with mock.patch.object(ui155.subprocess, "run", return_value=R):
+            self.assertRaises(SystemExit, ui155.polish_misses, P)
+            self.assertRaises(SystemExit, ui155.form_misses, P)
+
+    def test_comments_and_empty_pages_prove_nothing(self):
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, "a.js").write_text("// KlMotion.toast shows toasts\nconst a = 'image/*'; /* undo */ go('https://x.y');\n")
+            code = ui155.source({"src": ["a.js"]}, Path(d))
+            self.assertNotIn("toast", code); self.assertNotIn("undo", code)
+            self.assertIn("image/*", code); self.assertIn("https://x.y", code)
+            f = Path(d, "404.html")
+            self.assertFalse(ui155.real_404(f)); f.write_text(""); self.assertFalse(ui155.real_404(f))
+            f.write_text("<h1>We can't find that page</h1><a href='/'>Go to the home page</a>"); self.assertTrue(ui155.real_404(f))
+
+    def test_the_check_starts_for_every_product(self):
+        yml = (ui155.ROOT / ".github/workflows/ui-155.yml").read_text(encoding="utf-8")
+        starts = [x.rstrip("*") for x in re.findall(r'"([^"]+/\*\*)"', yml)]
+        for p in ui155.PRODUCTS["products"]:
+            self.assertTrue(p["paths"])
+            for x in p["paths"]:
+                self.assertTrue(x.endswith("/") or (ui155.ROOT / x).is_file(), f"{x}: end a folder with /")
+                self.assertTrue(x.startswith(tuple(starts)), f"add {x} to the paths of ui-155.yml")
+
 
 PART = [{"id": "ux-7", "needs": "CODE", "rule": "", "code": ["clearTimeout(t); t = setTimeout(find, 300)"]}, {"id": "polish-9", "needs": "PICTURE", "rule": "", "code": []}]
 
@@ -75,6 +114,8 @@ class Eyes(unittest.TestCase):
             self.assertEqual((pid, said, info["answered"]), ("x", {}, {"google": 1}))
             again = eye.judge(Path(d), {"ZAI_API_KEY": "c"}, call, wait=0)  # a later run adds the second family to the kept answers
             self.assertEqual(again[1], {"polish-9": ["miss", "Two green buttons (seen by google and zhipu)"]})
+            Path(d, "ask.json").write_text(json.dumps({"id": "x", "name": "X", "kind": "page", "code": "new", "pictures": [], "ask": PART}))
+            self.assertEqual(eye.judge(Path(d), {}, call, wait=0)[2]["answered"], {})  # the product changed: old answers are void
 
 
 if __name__ == "__main__":

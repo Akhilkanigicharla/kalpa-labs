@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Akhil's 155 UI rules for the free builder (25 Dec 2026: "Use 155 rule as standard as build every product"): which of its tasks
 change a screen, the rule text the coder and the reviewer get, and the phone-screen gate such a change must pass."""
-import json, os
+import json, os, re
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 STANDARD = os.path.join("00-hq", "design", "ui155")
@@ -15,17 +15,18 @@ WINS = ("His own words win over any rule: pages stay white, the trees and animat
 
 
 def _load(name, root):
-    try:
-        with open(os.path.join(root, STANDARD, name), encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError):
+    """A checkout without the standard has no rules; a standard that can't be read stops the builder, so it never drops in silence."""
+    path = os.path.join(root, STANDARD, name)
+    if not os.path.isfile(path):
         return {}
+    with open(path, encoding="utf-8") as f:
+        return json.load(f)
 
 
 def is_screen(files, root=ROOT):
     """True when a named file is part of a customer product's pages (its paths in products.json), tests left out."""
     paths = tuple(x for p in _load("products.json", root).get("products", []) for x in p["paths"])
-    return bool(paths) and any(f.startswith(paths) and f.endswith(SCREEN) and "/test" not in f for f in files or [])
+    return bool(paths) and any(f.startswith(paths) and f.endswith(SCREEN) and not re.search(r"/tests?/|\.test\.", f) for f in files or [])
 
 
 def text(item, root=ROOT):

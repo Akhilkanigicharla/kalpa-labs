@@ -12,7 +12,7 @@ Each rule on each product gets one answer: pass or miss (measured on the rendere
 family must judge it on the picture; eye.json holds those answers), or na (the product has no such moment, e.g. no form).
 "look" is never counted as a pass. Build the products first (see .github/workflows/ui-155.yml).
 """
-import argparse, collections, json, os, re, shutil, subprocess, sys, tempfile
+import argparse, collections, hashlib, json, os, re, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -47,7 +47,18 @@ def source(p, base=ROOT):
             rel = str(f.relative_to(base))
             if f.is_file() and f.suffix in (".html", ".js", ".mjs", ".css", ".ts", ".tsx") and not re.search(r"node_modules|/vendor/|/dist/|/tests?/|\.test\.|/tools/|/examples/|/dev/|/research/", rel):
                 out.append(f.read_text(encoding="utf-8", errors="replace"))
-    return "\n".join(out)
+    return re.sub(r"<!--.*?-->|(?m:^|(?<=\s))/\*.*?\*/|(?m:^)\s*//[^\n]*", "", "\n".join(out), flags=re.S)  # a word in a comment is no proof
+
+
+def code_id(p, base=ROOT):
+    """Changes when the product's code changes, so an eye answer given on older pages is not used again."""
+    return hashlib.sha256(source(p, base).encode()).hexdigest()[:16]
+
+
+def real_404(f):
+    """An empty file is not a page for a wrong address: it needs words and a way back."""
+    t = f.read_text(encoding="utf-8", errors="replace") if f.is_file() else ""
+    return "href=" in t and len(re.sub(r"<(script|style).*?</\1>|<[^>]+>|\s", "", t, flags=re.S)) > 20
 
 
 def judge(p, seen, code, polish, form_fail, eye):
@@ -110,12 +121,14 @@ def polish_misses(p, base=ROOT):
     r = subprocess.run(["node", str(HERE / "polish_files.mjs"), *p["src"]], cwd=base, capture_output=True, text=True, timeout=60)
     try:
         return json.loads(r.stdout)
-    except ValueError:
-        return {"focus-ring": "polish check did not run: " + r.stderr[-120:]}
+    except ValueError:  # a broken checker is neither a pass nor a miss: stop and say so
+        raise SystemExit(f"{p['name']}: the polish check did not run: {(r.stderr or r.stdout)[-300:]}") from None
 
 
 def form_misses(p, base=ROOT):
     r = subprocess.run([sys.executable, "00-hq/tools/form_check.py"], cwd=base, capture_output=True, text=True, timeout=60)
+    if "forms checked" not in r.stdout:
+        raise SystemExit(f"{p['name']}: the form check did not run: {(r.stderr or r.stdout)[-300:]}")
     return [ln for ln in r.stdout.splitlines() if ln.startswith("FAIL") and any(s in ln for s in p["paths"] + p["src"])]
 
 
@@ -140,7 +153,7 @@ def look(p, out, launch, base=ROOT):
     import slopcheck
     root = folder(p, base)
     srv, url = slopcheck.serve(root)
-    seen = {"probe": [], "slop": [], "has404": (root / "404.html").is_file()}
+    seen = {"probe": [], "slop": [], "has404": real_404(root / "404.html")}
     probe, shots = (HERE / "probe.js").read_text(encoding="utf-8"), out / "shots" / p["id"]
     shots.mkdir(parents=True, exist_ok=True)
     for page in p["pages"]:
@@ -197,10 +210,24 @@ def table(score):
     return "Each list shows pass / miss.\n\n" + head + "\n" + "\n".join(rows)
 
 
-def worse(score, base):
-    """Rules a product met before and misses now."""
-    return [f"{p}: rule {r['n']} {r['title']}: {score[p][r['id']][1] or 'missed'}" for p in score for r in RULES["rules"]
-            if score[p][r["id"]][0] == "miss" and (base.get(p) or {}).get(r["id"], ["miss"])[0] in ("pass", "na")]
+def worse(score, base, state=None, before=None):
+    """What stops a change: a rule a product met before and misses now (or that no longer applies, because the page or form was
+    taken away), a product that no longer builds, and every miss of a product that is new. state/before: {product: "broken" or
+    "absent"} for what could not be scored now and before."""
+    state, before, out = state or {}, before or {}, []
+    for p in list(base) + [x for x in state if x not in base]:
+        if p in state and (p in base or before.get(p) == "absent" and state[p] == "broken"):
+            out.append(f"{p}: " + ("does not build" if state[p] == "broken" else "is gone"))
+    for p in score:
+        if p not in base and before.get(p) == "broken":
+            continue  # it did not build before either way: nothing to compare with
+        for r in RULES["rules"]:
+            now, was = score[p][r["id"]], (base.get(p) or {}).get(r["id"], ["pass"])[0]
+            if now[0] == "miss" and was in ("pass", "na"):
+                out.append(f"{p}: rule {r['n']} {r['title']}: {now[1] or 'missed'}")
+            elif now[0] == "na" and was == "pass" and p in base:
+                out.append(f"{p}: rule {r['n']} {r['title']}: it met this before, and now the part it is about is gone ({now[1]})")
+    return out
 
 
 def markdown():
@@ -234,30 +261,38 @@ def main(argv=None):
         print(*changed(a.which))
         return 0
     base = a.root.resolve()
+    own = base / HERE.relative_to(ROOT) / "products.json"
+    if base != ROOT and own.is_file():  # an older checkout is scored by its own list, so a change can't edit its page off both
+        PRODUCTS.update(json.loads(own.read_text(encoding="utf-8")))
     pick = changed(a.changed) if a.changed else a.only or [p["id"] for p in PRODUCTS["products"]]
     from playwright.sync_api import sync_playwright
     eye = json.loads(EYE.read_text(encoding="utf-8")) if EYE.exists() else {}
-    a.out.mkdir(parents=True, exist_ok=True)
-    path = a.out / "score.json"
-    score = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+    (path := a.out / "score.json").parent.mkdir(parents=True, exist_ok=True)
+    score, state = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}, {}
     with sync_playwright() as pw:
         kw = {"args": ["--no-sandbox", "--font-render-hinting=none"], **({"executable_path": a.chromium} if a.chromium else {})}
         for p in PRODUCTS["products"]:
             if p["id"] not in pick:
                 continue
-            if not (base / p["root"]).is_dir():
-                print(f"{p['name']}: not built, not scored")
+            if not (base / p["root"]).is_dir():  # no pages to open
+                state[p["id"]] = "broken" if any((base / s).exists() for s in p["src"]) else "absent"
+                score.pop(p["id"], None)
+                print(f"{p['name']}: {state[p['id']]}, not scored")
                 continue
             seen = look(p, a.out, lambda: pw.chromium.launch(**kw), base)
-            score[p["id"]] = judge(p, seen, source(p, base), polish_misses(p, base), form_misses(p, base) if p.get("form") else [], eye)
+            score[p["id"]] = judge(p, seen, source(p, base), polish_misses(p, base), form_misses(p, base) if p.get("form") else [],
+                                   {p["id"]: eye[p["id"]].get("rules")} if (eye.get(p["id"]) or {}).get("code") == code_id(p, base) else {})
             t = sum(tally(score[p["id"]]).values(), collections.Counter())
             print(f"{p['name']}: {t['pass']} pass, {t['miss']} miss, {t['look']} to look at, {t['na']} do not apply")
     path.write_text(json.dumps(score, ensure_ascii=False, indent=1), encoding="utf-8")
     (a.out / "score.md").write_text(table(score) + "\n", encoding="utf-8")
+    (a.out / "state.json").write_text(json.dumps(state), encoding="utf-8")
     if a.compare:
-        bad = worse({k: v for k, v in score.items() if k in pick}, json.loads(a.compare.read_text(encoding="utf-8")))
+        was = a.compare.with_name("state.json")
+        bad = worse({k: v for k, v in score.items() if k in pick}, {k: v for k, v in json.loads(a.compare.read_text(encoding="utf-8")).items() if k in pick},
+                    state, json.loads(was.read_text(encoding="utf-8")) if was.exists() else {})
         print("\n".join(["Rules this change breaks:"] + ["- " + b for b in bad]) if bad else "No rule got worse.")
-        return 1 if bad else 0
+        return int(bool(bad))
     return 0
 
 

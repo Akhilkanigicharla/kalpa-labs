@@ -1,6 +1,6 @@
 #!/bin/bash
-# Build the pages of the named products inside one checkout, ready for ui155.py. A build that fails is said, and the product is then
-# "not built, not scored"; its own workflow is what fails on a broken build.   build.sh <checkout> <product id>...
+# Build the pages of the named products inside one checkout, ready for ui155.py. A build that fails is said here, and ui155.py
+# stops the change when the product did build before.   build.sh <checkout> <product id>...
 cd "$1" || exit 1; shift
 try() { echo "== $1"; bash -c "$2" >/tmp/ui155-build.log 2>&1 || { echo "::warning::$1 did not build"; tail -5 /tmp/ui155-build.log; }; }
 for id in "$@"; do case $id in

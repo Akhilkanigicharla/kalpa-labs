@@ -61,17 +61,21 @@ def pack(p, answers, shots, dest, base=ui155.ROOT):
             "code": excerpt(code, ui155.SIGNS.get(r["id"]) or HINTS.get(r["id"]) or r"(?!)")} for r in ui155.RULES["rules"] if answers[r["id"]][0] == "look"]
     dest.mkdir(parents=True, exist_ok=True)
     names = []
-    for f in sorted(shots.glob("*.jpg"))[:5]:
+    # five at most: the whole first page, then the first screen of every page, then the other whole pages
+    home = re.sub(r"[^a-z0-9]+", "-", p["pages"][0].lower()).strip("-") or "home"
+    found = sorted(shots.glob("*.jpg"), key=lambda f: (f.stem != f"{home}-full", not f.stem.endswith("-first"), f.name))
+    for f in found[:5]:
         im = Image.open(f).convert("RGB")
         im = im.resize((390, round(im.height * 390 / im.width))).crop((0, 0, 390, min(2600, round(im.height * 390 / im.width))))
         im.save(dest / f.name, quality=72)
         names.append(f.name)
-    (dest / "ask.json").write_text(json.dumps({"id": p["id"], "name": p["name"], "kind": p["kind"], "pictures": names, "ask": ask}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (dest / "ask.json").write_text(json.dumps({"id": p["id"], "name": p["name"], "kind": p["kind"], "code": ui155.code_id(p, base), "pictures": names, "not_shown": [f.stem for f in found[5:]], "ask": ask}, ensure_ascii=False, indent=1), encoding="utf-8")
     return len(ask)
 
 
 def messages(job, folder, part):
-    parts = [{"type": "text", "text": f"Product: {job['name']} ({job['kind']}). Pictures: {', '.join(job['pictures'])}."}]
+    parts = [{"type": "text", "text": f"Product: {job['name']} ({job['kind']}). Pictures: {', '.join(job['pictures'])}."
+              + (f" Not shown to you: {', '.join(job['not_shown'])}; a rule about those is unsure." if job.get("not_shown") else "")}]
     parts += [{"type": "image_url", "image_url": {"url": "data:image/jpeg;base64," + base64.b64encode((folder / n).read_bytes()).decode()}} for n in job["pictures"][:5]]  # Groq takes five at most
     lines = [f"- {a['id']} [{a['needs']}] {a['rule']}" + "".join(f"\n    code: {c}" for c in a["code"]) + ("" if a["code"] or a["needs"] == "PICTURE" else "\n    code: no sign of it found") for a in part]
     return [{"role": "system", "content": ASK}, {"role": "user", "content": parts + [{"type": "text", "text": "Rules:\n" + "\n".join(lines)}]}]
@@ -126,14 +130,13 @@ def judge(folder, env, call=post, wait=8, size=16):
     """Answers of an earlier run (votes.json beside ask.json) are kept; a model that refuses twice in a row is left for this run."""
     job = json.loads((folder / "ask.json").read_text(encoding="utf-8"))
     kept, notes = folder / "votes.json", []
-    votes = json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else {}
+    old = json.loads(kept.read_text(encoding="utf-8")) if kept.exists() else {}
+    votes = old.get("votes", {}) if old.get("code") == job.get("code") else {}  # the product changed: older answers are void
     for fam, key, url, model in EYES:
         if not env.get(key) or enough(votes, job["ask"]):
             continue
         got, refused = votes.setdefault(fam, {}), 0
         todo = [a for a in job["ask"] if a["id"] not in got]
-        if len(todo) < 0.2 * len(job["ask"]):
-            continue
         url = url.replace("{CLOUDFLARE_ACCOUNT_ID}", env.get("CLOUDFLARE_ACCOUNT_ID", ""))
         for part in [todo[i:i + size] for i in range(0, len(todo), size)]:
             if refused > 1:
@@ -152,8 +155,8 @@ def judge(folder, env, call=post, wait=8, size=16):
                 notes.append(f"{model} {type(e).__name__}")
             time.sleep(wait)
     votes = {f: v for f, v in votes.items() if v}
-    kept.write_text(json.dumps(votes, ensure_ascii=False), encoding="utf-8")
-    return job["id"], vote(votes), {"asked": len(job["ask"]), "answered": {f: len(v) for f, v in votes.items()}, "notes": notes}
+    kept.write_text(json.dumps({"code": job.get("code"), "votes": votes}, ensure_ascii=False), encoding="utf-8")
+    return job["id"], vote(votes), {"code": job.get("code"), "asked": len(job["ask"]), "answered": {f: len(v) for f, v in votes.items()}, "notes": notes}
 
 
 def summary(pid, said, info):
@@ -182,7 +185,7 @@ def main(argv=None):
             if a.summary and os.environ.get("GITHUB_STEP_SUMMARY"):
                 with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
                     f.write(summary(pid, said, info))
-        a.save.write_text(json.dumps({pid: said for pid, said, _ in rows}, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+        a.save.write_text(json.dumps({pid: {"code": info["code"], "rules": said} for pid, said, info in rows}, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
     else:
         old = json.loads(ui155.EYE.read_text(encoding="utf-8")) if ui155.EYE.exists() else {}
         for pid, said in json.loads(a.save.read_text(encoding="utf-8")).items():

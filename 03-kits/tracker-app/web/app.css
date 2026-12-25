@@ -156,6 +156,7 @@ main{max-width:640px;margin:0 auto;padding:16px 16px 0;outline:none}
 .dates li:first-child{border-top:0}
 .dates b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .foot{font-size:13px;color:var(--muted);text-align:center;padding:8px 0}
+.legal a{display:inline-block;min-height:44px;line-height:44px;padding:0 10px;color:inherit}
 
 /* how to use (A369) */
 .help-btn{justify-content:flex-start;gap:12px}

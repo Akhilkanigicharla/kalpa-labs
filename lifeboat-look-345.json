@@ -1,0 +1,13 @@
+{
+ "id": "lifeboat-look-345",
+ "title": "Tab Lifeboat to the 155 UI rules, then the Chrome and Firefox stores",
+ "next": [
+  "Akhil looks at the before and after pictures; merge 345 and 344 on his yes",
+  "store upload and the Firefox listing need his own sign-ins on the laptop"
+ ],
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2026-12-25T07:15:22+00:00",
+ "pr": 345,
+ "at": "2026-12-25T07:15:22+00:00"
+}

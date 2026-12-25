@@ -101,7 +101,7 @@
   "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf"
  ],
  "id": "ibps-clerk",
- "checked": "2026-12-05",
+ "checked": "2026-12-26",
  "resources": {
   "checked": "2026-12-25",
   "official": [
@@ -111,5 +111,177 @@
    }
   ],
   "official_only": true
+ },
+ "topics_detail": {
+  "English Language": [
+   {
+    "en": "Reading Comprehension (Economy, Social & Inference Questions)",
+    "te": ""
+   },
+   {
+    "en": "Cloze Test & Double/Single Fillers",
+    "te": ""
+   },
+   {
+    "en": "Error Spotting, Phrase Replacement & Sentence Improvement",
+    "te": ""
+   },
+   {
+    "en": "Para Jumbles / Sentence Rearrangement & Connectors",
+    "te": ""
+   },
+   {
+    "en": "Word Swap, Word Usage, Idioms & Vocabulary",
+    "te": ""
+   }
+  ],
+  "General English": [
+   {
+    "en": "Reading Comprehension (Economy, Social & Inference Questions)",
+    "te": ""
+   },
+   {
+    "en": "Cloze Test & Double/Single Fillers",
+    "te": ""
+   },
+   {
+    "en": "Error Spotting, Phrase Replacement & Sentence Improvement",
+    "te": ""
+   },
+   {
+    "en": "Para Jumbles / Sentence Rearrangement & Connectors",
+    "te": ""
+   },
+   {
+    "en": "Word Swap, Word Usage, Idioms & Vocabulary",
+    "te": ""
+   }
+  ],
+  "Numerical Ability": [
+   {
+    "en": "Simplification, Approximation & BODMAS",
+    "te": "సూక్ష్మీకరణ, ఉజ్జాయింపు, BODMAS"
+   },
+   {
+    "en": "Number Series (Missing & Wrong Number)",
+    "te": "సంఖ్యా శ్రేణులు (లోపించిన, తప్పు సంఖ్యలు)"
+   },
+   {
+    "en": "Quadratic Equations (Comparing x and y)",
+    "te": "వర్గ సమీకరణాలు (x, y పోలిక)"
+   },
+   {
+    "en": "Percentages, Ratio & Proportion, Partnership & Ages",
+    "te": "శాతాలు, నిష్పత్తి-అనుపాతం, భాగస్వామ్యం, వయస్సులు"
+   },
+   {
+    "en": "Profit, Loss, Discount & Averages",
+    "te": "లాభం, నష్టం, డిస్కౌంట్, సగటు"
+   },
+   {
+    "en": "Simple Interest, Compound Interest & Mixtures-Alligation",
+    "te": "సాధారణ వడ్డీ, చక్రవడ్డీ, మిశ్రమాలు"
+   },
+   {
+    "en": "Time & Work, Pipes & Cisterns, Time-Speed-Distance, Boats & Trains",
+    "te": "కాలం-పని, పైపులు, కాలం-వేగం-దూరం, పడవలు, రైళ్లు"
+   },
+   {
+    "en": "Mensuration (2D/3D), Permutation-Combination & Probability",
+    "te": "క్షేత్రమితి, ప్రస్తారాలు-సంయోగాలు, సంభావ్యత"
+   }
+  ],
+  "Quantitative Aptitude": [
+   {
+    "en": "Simplification, Approximation & BODMAS",
+    "te": "సూక్ష్మీకరణ, ఉజ్జాయింపు, BODMAS"
+   },
+   {
+    "en": "Number Series (Missing & Wrong Number)",
+    "te": "సంఖ్యా శ్రేణులు (లోపించిన, తప్పు సంఖ్యలు)"
+   },
+   {
+    "en": "Quadratic Equations (Comparing x and y)",
+    "te": "వర్గ సమీకరణాలు (x, y పోలిక)"
+   },
+   {
+    "en": "Percentages, Ratio & Proportion, Partnership & Ages",
+    "te": "శాతాలు, నిష్పత్తి-అనుపాతం, భాగస్వామ్యం, వయస్సులు"
+   },
+   {
+    "en": "Profit, Loss, Discount & Averages",
+    "te": "లాభం, నష్టం, డిస్కౌంట్, సగటు"
+   },
+   {
+    "en": "Simple Interest, Compound Interest & Mixtures-Alligation",
+    "te": "సాధారణ వడ్డీ, చక్రవడ్డీ, మిశ్రమాలు"
+   },
+   {
+    "en": "Time & Work, Pipes & Cisterns, Time-Speed-Distance, Boats & Trains",
+    "te": "కాలం-పని, పైపులు, కాలం-వేగం-దూరం, పడవలు, రైళ్లు"
+   },
+   {
+    "en": "Mensuration (2D/3D), Permutation-Combination & Probability",
+    "te": "క్షేత్రమితి, ప్రస్తారాలు-సంయోగాలు, సంభావ్యత"
+   },
+   {
+    "en": "Tabular DI, Bar Graphs, Line Graphs & Pie Charts",
+    "te": "పట్టిక, బార్, లైన్, పై చార్ట్ DI"
+   },
+   {
+    "en": "Caselet DI, Missing DI & Radar/Web Graphs",
+    "te": "కేస్‌లెట్ DI, మిస్సింగ్ DI, రాడార్ గ్రాఫ్‌లు"
+   }
+  ],
+  "Reasoning Ability": [
+   {
+    "en": "Linear & Circular Seating Arrangements (1-2 Variables)",
+    "te": "లీనియర్, వృత్తాకార సీటింగ్ అమరికలు"
+   },
+   {
+    "en": "Floor, Flat-Floor, Box & Scheduling (Day/Month/Year) Puzzles",
+    "te": "ఫ్లోర్, బాక్స్, నెల/సంవత్సర పజిల్స్"
+   },
+   {
+    "en": "Syllogism (Standard & Possibility) & Coded Inequalities",
+    "te": "సిలాజిజం, అసమానతలు (Inequalities)"
+   },
+   {
+    "en": "Blood Relations, Direction Sense & Order-Ranking",
+    "te": "రక్త సంబంధాలు, దిశల పరీక్ష, ర్యాంకింగ్"
+   },
+   {
+    "en": "Alphanumeric Series & Chinese/New-Pattern Coding-Decoding",
+    "te": "ఆల్ఫాన్యూమరిక్ శ్రేణులు, కోడింగ్-డీకోడింగ్"
+   },
+   {
+    "en": "Multi-Variable Mains Puzzles & Machine Input-Output",
+    "te": "మెయిన్స్ పజిల్స్, మెషీన్ ఇన్‌పుట్-అవుట్‌పుట్"
+   },
+   {
+    "en": "Reverse Syllogism, Coded Blood Relations & Coded Directions",
+    "te": "రివర్స్ సిలాజిజం, కోడెడ్ రక్త సంబంధాలు, దిశలు"
+   }
+  ],
+  "General Awareness": [
+   {
+    "en": "Current Affairs (Last 6 Months): Schemes, Awards, Sports & Appointments",
+    "te": "వర్తమాన అంశాలు (గత 6 నెలలు): పథకాలు, అవార్డులు, క్రీడలు"
+   },
+   {
+    "en": "Static GK: National Parks, Dams, Capitals, Currencies & HQ",
+    "te": "స్టాటిక్ GK: జాతీయ ఉద్యానవనాలు, డ్యామ్‌లు, రాజధానులు"
+   }
+  ],
+  "Financial Awareness": [
+   {
+    "en": "RBI Functions, Monetary Policy Rates, Banking Terms & Digital Payments",
+    "te": "RBI విధులు, ద్రవ్య విధాన రేట్లు, బ్యాంకింగ్ పదాలు, UPI"
+   },
+   {
+    "en": "Union Budget, Economic Survey, Banking Abbreviations & Acts",
+    "te": "కేంద్ర బడ్జెట్, ఆర్థిక సర్వే, బ్యాంకింగ్ చట్టాలు"
+   }
+  ]
  }
 }

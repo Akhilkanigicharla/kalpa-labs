@@ -3,52 +3,80 @@
  "why": "25 Dec 2026: syllabus expanded to full official topics; saved progress moves to the expanded topics.",
  "moved": {
   "tf8488db6e0": [
-   "t81df948003",
-   "tcc6be0b670"
+   "ta48aa3fe14",
+   "t60e727eef4",
+   "t37289f1945",
+   "t563ba378c7"
   ],
   "tf98409562f": [
-   "t81df948003",
-   "tcc6be0b670"
+   "ta48aa3fe14",
+   "t60e727eef4",
+   "t37289f1945",
+   "t563ba378c7"
   ],
   "ta214e76d24": [
-   "t977ad2d0a9",
-   "t4d308c639e"
+   "t640b6f6d79",
+   "t552bf51cc5",
+   "tbc06b09a49",
+   "tda45835796"
   ],
   "t5ac071e03d": [
-   "t977ad2d0a9",
-   "t4d308c639e"
+   "t640b6f6d79",
+   "t552bf51cc5",
+   "tbc06b09a49",
+   "tda45835796"
   ],
   "te4fe3d903b": [
-   "t977ad2d0a9",
-   "t4d308c639e"
+   "t640b6f6d79",
+   "t552bf51cc5",
+   "tbc06b09a49",
+   "tda45835796"
   ],
   "t728512cf9d": [
-   "tc7387fd37f",
-   "tac558b8fff"
+   "tfe172f86d8",
+   "t1f51ead023",
+   "t5f73d6ed89",
+   "tae24fe5a59"
   ],
   "t2413617801": [
-   "tc7387fd37f",
-   "tac558b8fff"
+   "tfe172f86d8",
+   "t1f51ead023",
+   "t5f73d6ed89",
+   "tae24fe5a59"
   ],
   "t152a0860e0": [
-   "tc7387fd37f",
-   "tac558b8fff"
+   "tfe172f86d8",
+   "t1f51ead023",
+   "t5f73d6ed89",
+   "tae24fe5a59"
   ],
   "tb56894e026": [
-   "t3aa99564f9",
-   "t10d39f411f"
+   "t0b0ee37c0d",
+   "t2dd9ad5aaf",
+   "t283c1ee057",
+   "t7de4f8ad76",
+   "t367147d946",
+   "ta1a068c575"
   ],
   "t6978dd762b": [
-   "t3aa99564f9",
-   "t10d39f411f"
+   "t0b0ee37c0d",
+   "t2dd9ad5aaf",
+   "t283c1ee057",
+   "t7de4f8ad76",
+   "t367147d946",
+   "ta1a068c575"
   ],
   "t283b6aaca2": [
-   "tcb571263b0",
-   "t46255b5c95"
+   "tf97292df19",
+   "t080e60e5ca",
+   "teb578f9bd9",
+   "t2c8c8a4dd4"
   ],
   "te2669a80fb": [
-   "tcb571263b0",
-   "t46255b5c95"
+   "tf97292df19",
+   "t080e60e5ca",
+   "teb578f9bd9",
+   "t2c8c8a4dd4"
   ]
  }
 }

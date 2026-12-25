@@ -59,7 +59,7 @@
   "https://doc.tgprb.in/PC+(Civil+et+al)+2026+Notification+dated+29-07-2026.pdf"
  ],
  "id": "tslprb-constable",
- "checked": "2026-12-05",
+ "checked": "2026-12-26",
  "resources": {
   "checked": "2026-12-25",
   "official": [
@@ -69,5 +69,161 @@
    }
   ],
   "official_only": true
+ },
+ "topics_detail": {
+  "English (questions set in English only)": [
+   {
+    "en": "Grammar: Parts of Speech, Tenses, Articles & Prepositions",
+    "te": "Grammar: Parts of Speech, Tenses, Articles & Prepositions"
+   },
+   {
+    "en": "Active/Passive Voice, Direct/Indirect Speech & Error Spotting",
+    "te": "Active/Passive Voice, Direct/Indirect Speech & Error Spotting"
+   },
+   {
+    "en": "Vocabulary: Synonyms, Antonyms, Idioms & One-Word Substitutions",
+    "te": "Vocabulary: Synonyms, Antonyms, Idioms & One-Word Substitutions"
+   },
+   {
+    "en": "Reading Comprehension, Cloze Test & Sentence Rearrangement",
+    "te": "Reading Comprehension, Cloze Test & Sentence Rearrangement"
+   }
+  ],
+  "Arithmetic": [
+   {
+    "en": "Number System, Simplification, LCM & HCF, Surds & Indices",
+    "te": "సంఖ్యా వ్యవస్థ, సూక్ష్మీకరణ, క.సా.గు-గ.సా.భా, కరణులు"
+   },
+   {
+    "en": "Percentages, Profit, Loss & Discount",
+    "te": "శాతాలు, లాభం, నష్టం, డిస్కౌంట్"
+   },
+   {
+    "en": "Ratio & Proportion, Partnership, Ages & Mixtures-Alligation",
+    "te": "నిష్పత్తి-అనుపాతం, భాగస్వామ్యం, వయస్సులు, మిశ్రమాలు"
+   },
+   {
+    "en": "Simple Interest, Compound Interest & Averages",
+    "te": "సాధారణ వడ్డీ, చక్రవడ్డీ, సగటు"
+   },
+   {
+    "en": "Time & Work, Pipes & Cisterns, Time, Speed & Distance (Trains/Boats)",
+    "te": "కాలం-పని, పైపులు-ట్యాంకులు, కాలం-వేగం-దూరం (రైళ్లు/పడవలు)"
+   },
+   {
+    "en": "Mensuration (2D Areas & 3D Volumes) & Data Interpretation",
+    "te": "క్షేత్రమితి (2D వైశాల్యాలు, 3D ఘనపరిమాణాలు), డేటా ఇంటర్‌ప్రిటేషన్"
+   }
+  ],
+  "General Science": [
+   {
+    "en": "Physics: Motion, Force, Work-Energy, Light, Sound & Electricity",
+    "te": "భౌతికశాస్త్రం: చలనం, బలం, పని-శక్తి, కాంతి, ధ్వని, విద్యుత్"
+   },
+   {
+    "en": "Chemistry: Matter, Acids-Bases-Salts, Metals, Non-Metals & Carbon",
+    "te": "రసాయనశాస్త్రం: పదార్థం, ఆమ్లాలు-క్షారాలు, లోహాలు, కర్బన సమ్మేళనాలు"
+   },
+   {
+    "en": "Biology: Human Systems, Nutrition, Diseases, Plants & Genetics",
+    "te": "జీవశాస్త్రం: మానవ వ్యవస్థలు, పోషణ, వ్యాధులు, మొక్కలు, జన్యుశాస్త్రం"
+   },
+   {
+    "en": "Everyday Science, Environment & Disaster Management",
+    "te": "నిత్యజీవిత విజ్ఞానం, పర్యావరణం, విపత్తు నిర్వహణ"
+   }
+  ],
+  "History of India, Indian culture, Indian National Movement": [
+   {
+    "en": "Ancient India: Indus Valley, Vedic Age, Buddhism, Jainism, Mauryas & Guptas",
+    "te": "ప్రాచీన భారతదేశం: సింధు నాగరికత, వేద కాలం, బౌద్ధ-జైన, మౌర్య-గుప్తులు"
+   },
+   {
+    "en": "Medieval India: Delhi Sultanate, Mughals, Bhakti-Sufi & Vijayanagara",
+    "te": "మధ్యయుగ భారతదేశం: ఢిల్లీ సుల్తానులు, మొఘలులు, భక్తి-సూఫీ, విజయనగరం"
+   },
+   {
+    "en": "Modern India: Advent of Europeans, 1857 Revolt & Social Reforms",
+    "te": "ఆధునిక భారతదేశం: యూరోపియన్ల రాక, 1857 తిరుగుబాటు, సామాజిక సంస్కరణలు"
+   },
+   {
+    "en": "Indian National Movement: Congress Phases, Gandhian Movements & Independence",
+    "te": "భారత జాతీయోద్యమం: కాంగ్రెస్ దశలు, గాంధీ ఉద్యమాలు, స్వాతంత్ర్యం"
+   }
+  ],
+  "Principles of Geography, Indian Geography, Polity and Economy": [
+   {
+    "en": "Physical & Indian Geography: Physiography, Rivers, Climate, Soils & Crops",
+    "te": "భారత భౌగోళికశాస్త్రం: నైసర్గికం, నదులు, శీతోష్ణస్థితి, నేలలు, పంటలు"
+   },
+   {
+    "en": "Indian Constitution: Preamble, Fundamental Rights, DPSP & Amendments",
+    "te": "భారత రాజ్యాంగం: ప్రవేశిక, ప్రాథమిక హక్కులు, ఆదేశిక సూత్రాలు, సవరణలు"
+   },
+   {
+    "en": "Indian Polity: Parliament, Executive, Judiciary & Local Governance",
+    "te": "భారత రాజకీయ వ్యవస్థ: పార్లమెంట్, కార్యనిర్వాహక వర్గం, న్యాయవ్యవస్థ"
+   },
+   {
+    "en": "Indian Economy: National Income, Banking/RBI, Budget, Poverty & Schemes",
+    "te": "భారత ఆర్థిక వ్యవస్థ: జాతీయ ఆదాయం, RBI, బడ్జెట్, పేదరికం, పథకాలు"
+   }
+  ],
+  "Current events of national and international importance": [
+   {
+    "en": "National & International Current Affairs (Last 12 Months)",
+    "te": "జాతీయ, అంతర్జాతీయ వర్తమాన అంశాలు (గత 12 నెలలు)"
+   },
+   {
+    "en": "ISRO/Defence Updates, Awards, Sports & International Summits",
+    "te": "ISRO/రక్షణ అంశాలు, అవార్డులు, క్రీడలు, అంతర్జాతీయ సదస్సులు"
+   }
+  ],
+  "Test of Reasoning / Mental Ability": [
+   {
+    "en": "Coding-Decoding, Number/Letter Series & Analogies",
+    "te": "కోడింగ్-డీకోడింగ్, సంఖ్యా/అక్షర శ్రేణులు, సారూప్యత"
+   },
+   {
+    "en": "Blood Relations, Direction Sense & Order-Ranking",
+    "te": "రక్త సంబంధాలు, దిశల పరీక్ష, ర్యాంకింగ్"
+   },
+   {
+    "en": "Syllogism, Venn Diagrams, Clocks, Calendars & Dice",
+    "te": "సిలాజిజం, వెన్ చిత్రాలు, గడియారాలు, క్యాలెండర్లు, పాచికలు"
+   },
+   {
+    "en": "Non-Verbal: Mirror/Water Images, Paper Cutting & Embedded Figures",
+    "te": "అశాబ్దిక: అద్దం/నీటి ప్రతిబింబాలు, పేపర్ కటింగ్, ఆకృతులు"
+   }
+  ],
+  "Contents pertaining to the State of Telangana": [
+   {
+    "en": "Telangana History: Satavahanas, Kakatiyas, Qutb Shahis & Asaf Jahis",
+    "te": "తెలంగాణ చరిత్ర: శాతవాహనులు, కాకతీయులు, కుతుబ్ షాహీలు, అసఫ్ జాహీలు"
+   },
+   {
+    "en": "Telangana Statehood Movement (1948–2014): Milestones & Leaders",
+    "te": "తెలంగాణ రాష్ట్ర ఉద్యమం (1948–2014): ముఖ్య ఘట్టాలు, నాయకులు"
+   },
+   {
+    "en": "Telangana Geography, Rivers, Projects, Festivals, Arts & State Schemes",
+    "te": "తెలంగాణ భూగోళం, నదులు, ప్రాజెక్టులు, పండుగలు, కళలు, రాష్ట్ర పథకాలు"
+   }
+  ],
+  "Personality test: questions from ethics, sensitivity to gender and weaker sections, social awareness, emotional intelligence": [
+   {
+    "en": "Police Ethics, Integrity, Empathy & Public Service Values",
+    "te": "పోలీస్ నైతికత, నిజాయితీ, సహానుభూతి, ప్రజా సేవా విలువలు"
+   },
+   {
+    "en": "Sensitivity to Gender, SC/ST/Minorities & Weaker Sections",
+    "te": "లింగ సమానత్వం, బలహీన వర్గాల పట్ల సున్నితత్వం"
+   },
+   {
+    "en": "Social Awareness, Emotional Intelligence & Situational Judgement",
+    "te": "సామాజిక అవగాహన, భావోద్వేగ ప్రజ్ఞ, పరిస్థితుల నిర్ణయం"
+   }
+  ]
  }
 }

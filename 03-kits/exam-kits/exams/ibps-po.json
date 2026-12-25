@@ -128,7 +128,7 @@
   "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf"
  ],
  "id": "ibps-po",
- "checked": "2026-12-05",
+ "checked": "2026-12-26",
  "resources": {
   "checked": "2026-12-25",
   "official": [
@@ -138,5 +138,181 @@
    }
   ],
   "official_only": true
+ },
+ "topics_detail": {
+  "English Language": [
+   {
+    "en": "Reading Comprehension (Economy, Social & Inference Questions)",
+    "te": ""
+   },
+   {
+    "en": "Cloze Test & Double/Single Fillers",
+    "te": ""
+   },
+   {
+    "en": "Error Spotting, Phrase Replacement & Sentence Improvement",
+    "te": ""
+   },
+   {
+    "en": "Para Jumbles / Sentence Rearrangement & Connectors",
+    "te": ""
+   },
+   {
+    "en": "Word Swap, Word Usage, Idioms & Vocabulary",
+    "te": ""
+   }
+  ],
+  "Quantitative Aptitude": [
+   {
+    "en": "Simplification, Approximation & BODMAS",
+    "te": "సూక్ష్మీకరణ, ఉజ్జాయింపు, BODMAS"
+   },
+   {
+    "en": "Number Series (Missing & Wrong Number)",
+    "te": "సంఖ్యా శ్రేణులు (లోపించిన, తప్పు సంఖ్యలు)"
+   },
+   {
+    "en": "Quadratic Equations (Comparing x and y)",
+    "te": "వర్గ సమీకరణాలు (x, y పోలిక)"
+   },
+   {
+    "en": "Percentages, Ratio & Proportion, Partnership & Ages",
+    "te": "శాతాలు, నిష్పత్తి-అనుపాతం, భాగస్వామ్యం, వయస్సులు"
+   },
+   {
+    "en": "Profit, Loss, Discount & Averages",
+    "te": "లాభం, నష్టం, డిస్కౌంట్, సగటు"
+   },
+   {
+    "en": "Simple Interest, Compound Interest & Mixtures-Alligation",
+    "te": "సాధారణ వడ్డీ, చక్రవడ్డీ, మిశ్రమాలు"
+   },
+   {
+    "en": "Time & Work, Pipes & Cisterns, Time-Speed-Distance, Boats & Trains",
+    "te": "కాలం-పని, పైపులు, కాలం-వేగం-దూరం, పడవలు, రైళ్లు"
+   },
+   {
+    "en": "Mensuration (2D/3D), Permutation-Combination & Probability",
+    "te": "క్షేత్రమితి, ప్రస్తారాలు-సంయోగాలు, సంభావ్యత"
+   }
+  ],
+  "Reasoning Ability": [
+   {
+    "en": "Linear & Circular Seating Arrangements (1-2 Variables)",
+    "te": "లీనియర్, వృత్తాకార సీటింగ్ అమరికలు"
+   },
+   {
+    "en": "Floor, Flat-Floor, Box & Scheduling (Day/Month/Year) Puzzles",
+    "te": "ఫ్లోర్, బాక్స్, నెల/సంవత్సర పజిల్స్"
+   },
+   {
+    "en": "Syllogism (Standard & Possibility) & Coded Inequalities",
+    "te": "సిలాజిజం, అసమానతలు (Inequalities)"
+   },
+   {
+    "en": "Blood Relations, Direction Sense & Order-Ranking",
+    "te": "రక్త సంబంధాలు, దిశల పరీక్ష, ర్యాంకింగ్"
+   },
+   {
+    "en": "Alphanumeric Series & Chinese/New-Pattern Coding-Decoding",
+    "te": "ఆల్ఫాన్యూమరిక్ శ్రేణులు, కోడింగ్-డీకోడింగ్"
+   }
+  ],
+  "Reasoning": [
+   {
+    "en": "Multi-Variable Mains Puzzles & Machine Input-Output",
+    "te": "మెయిన్స్ పజిల్స్, మెషీన్ ఇన్‌పుట్-అవుట్‌పుట్"
+   },
+   {
+    "en": "Reverse Syllogism, Coded Blood Relations & Coded Directions",
+    "te": "రివర్స్ సిలాజిజం, కోడెడ్ రక్త సంబంధాలు, దిశలు"
+   },
+   {
+    "en": "Critical Reasoning: Assumptions, Arguments, Conclusions & Course of Action",
+    "te": "క్రిటికల్ రీజనింగ్: ఊహలు, వాదనలు, తీర్మానాలు, చర్యలు"
+   },
+   {
+    "en": "Data Sufficiency (2 & 3 Statements)",
+    "te": "డేటా సఫిషియెన్సీ (2, 3 ప్రకటనలు)"
+   }
+  ],
+  "Data Analysis & Interpretation": [
+   {
+    "en": "Tabular DI, Bar Graphs, Line Graphs & Pie Charts",
+    "te": "పట్టిక, బార్, లైన్, పై చార్ట్ DI"
+   },
+   {
+    "en": "Caselet DI, Missing DI & Radar/Web Graphs",
+    "te": "కేస్‌లెట్ DI, మిస్సింగ్ DI, రాడార్ గ్రాఫ్‌లు"
+   },
+   {
+    "en": "Arithmetic-Based & Probability-Based Mains DI",
+    "te": "అంకగణిత, సంభావ్యత ఆధారిత మెయిన్స్ DI"
+   },
+   {
+    "en": "Data Sufficiency & Quantity Comparison (Q1 vs Q2)",
+    "te": "డేటా సఫిషియెన్సీ, పరిమాణ పోలిక (Q1 vs Q2)"
+   }
+  ],
+  "General Awareness": [
+   {
+    "en": "Current Affairs (Last 6 Months): National, International & Summits",
+    "te": "వర్తమాన అంశాలు (గత 6 నెలలు): జాతీయ, అంతర్జాతీయ, సదస్సులు"
+   },
+   {
+    "en": "Government Schemes, Union Budget, Economic Survey & Static GK",
+    "te": "ప్రభుత్వ పథకాలు, కేంద్ర బడ్జెట్, ఆర్థిక సర్వే, స్టాటిక్ GK"
+   }
+  ],
+  "Economy Awareness": [
+   {
+    "en": "GDP, Inflation, Fiscal Deficit, Monetary vs Fiscal Policy",
+    "te": "GDP, ద్రవ్యోల్బణం, కోశ లోటు, ద్రవ్య-కోశ విధానం"
+   },
+   {
+    "en": "SEBI, Capital Markets, Money Market Instruments & Balance of Payments",
+    "te": "SEBI, మూలధన మార్కెట్లు, ద్రవ్య మార్కెట్ సాధనాలు"
+   }
+  ],
+  "Banking Awareness": [
+   {
+    "en": "Structure of Indian Banking, RBI Functions & Monetary Policy (Repo/CRR/SLR)",
+    "te": "భారత బ్యాంకింగ్ నిర్మాణం, RBI విధులు, ద్రవ్య విధాన రేట్లు"
+   },
+   {
+    "en": "Basel III Norms, NPA, CAR, Negotiable Instruments & Types of Accounts",
+    "te": "బాసెల్ III, NPA, CAR, నెగోషియబుల్ ఇన్‌స్ట్రుమెంట్స్"
+   }
+  ],
+  "Digital Awareness": [
+   {
+    "en": "UPI, IMPS, NEFT, RTGS, AePS, BBPS & CBDC (Digital Rupee)",
+    "te": "UPI, IMPS, NEFT, RTGS, AePS, డిజిటల్ రూపాయి (CBDC)"
+   },
+   {
+    "en": "Fintech, Payment Banks, Small Finance Banks & Digital Lending Rules",
+    "te": "ఫిన్‌టెక్, పేమెంట్ బ్యాంకులు, డిజిటల్ రుణ నియమాలు"
+   }
+  ],
+  "Financial Awareness": [
+   {
+    "en": "Priority Sector Lending, Financial Inclusion (PMJDY) & Insurance (IRDAI)",
+    "te": "ప్రాధాన్యతా రంగ రుణాలు, ఆర్థిక చేరిక, బీమా (IRDAI)"
+   },
+   {
+    "en": "NABARD, SIDBI, EXIM Bank & International Bodies (IMF, World Bank, ADB)",
+    "te": "NABARD, SIDBI, EXIM, IMF, ప్రపంచ బ్యాంక్, ADB"
+   }
+  ],
+  "RBI circulars": [
+   {
+    "en": "Recent RBI Master Circulars, KYC/AML Norms & Repo/Policy Updates",
+    "te": "తాజా RBI మాస్టర్ సర్క్యులర్లు, KYC/AML నియమాలు"
+   },
+   {
+    "en": "Prompt Corrective Action (PCA), Fraud Risk & NBFC Guidelines",
+    "te": "PCA ఫ్రేమ్‌వర్క్, NBFC మార్గదర్శకాలు"
+   }
+  ]
  }
 }

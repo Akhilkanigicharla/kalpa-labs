@@ -67,7 +67,7 @@
   "https://www.adda247.com/teaching-jobs-exam/ap-dsc-syllabus/",
   "https://www.jagranjosh.com/articles/ap-dsc-syllabus-2025-download-pdf-1732695199-1"
  ],
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "resources": {
   "checked": "2026-12-25",
   "official": [
@@ -77,5 +77,115 @@
    }
   ],
   "official_only": true
+ },
+ "topics_detail": {
+  "AP & India Current Affairs: schemes, governance, awards, sports, science & international events": [
+   {
+    "en": "AP State Current Affairs, Flagship Schemes & Governance Updates",
+    "te": "ఆంధ్రప్రదేశ్ వర్తమాన అంశాలు, ప్రభుత్వ పథకాలు, పరిపాలన"
+   },
+   {
+    "en": "National & International Events, Awards, Sports & Science Updates",
+    "te": "జాతీయ, అంతర్జాతీయ సంఘటనలు, అవార్డులు, క్రీడలు, సైన్స్"
+   }
+  ],
+  "Static GK: Indian History, Geography, Polity, Economy & Andhra Pradesh History, Culture and Heritage": [
+   {
+    "en": "Indian History, National Movement, Constitution, Polity & Economy",
+    "te": "భారత చరిత్ర, జాతీయోద్యమం, రాజ్యాంగం, రాజకీయ, ఆర్థిక వ్యవస్థ"
+   },
+   {
+    "en": "India & AP Geography, AP History, Culture, Literature & Heritage",
+    "te": "భారత-AP భూగోళశాస్త్రం, AP చరిత్ర, సంస్కృతి, సాహిత్యం, వారసత్వం"
+   }
+  ],
+  "History of Education in India: Pre- & Post-Independence Committees and Commissions": [
+   {
+    "en": "Vedic, Buddhist & Colonial Education + Wood's Despatch, Hunter, Sargent",
+    "te": "వేద, బౌద్ధ, బ్రిటిష్ విద్యా విధానం + వుడ్స్ డిస్పాచ్, హంటర్ కమిషన్"
+   },
+   {
+    "en": "Post-Independence Commissions: Radhakrishnan, Mudaliar & Kothari",
+    "te": "స్వాతంత్ర్యానంతర కమిషన్లు: రాధాకృష్ణన్, ముదలియార్, కొఠారి కమిషన్"
+   }
+  ],
+  "Teacher Empowerment, Constitutional Provisions, RTE Act 2009, NCF 2005 & NEP 2020": [
+   {
+    "en": "Constitutional Articles on Education, RTE Act 2009 & Child Rights",
+    "te": "విద్యపై రాజ్యాంగ అధికరణలు, విద్యా హక్కు చట్టం 2009, బాలల హక్కులు"
+   },
+   {
+    "en": "NCF 2005, NEP 2020, Teacher Code of Ethics, DIET, SCERT & NCTE",
+    "te": "NCF 2005, NEP 2020, ఉపాధ్యాయ నైతికత, DIET, SCERT, NCTE"
+   }
+  ],
+  "Growth, Development & Individual Differences: Cognitive, Social, Emotional & Moral Development": [
+   {
+    "en": "Principles & Domains of Development (Adolescence Focus)",
+    "te": "వికాస సూత్రాలు, రంగాలు (కౌమారదశ ప్రధానం)"
+   },
+   {
+    "en": "Individual Differences: Intelligence, Aptitude, Interest & Creativity",
+    "te": "వైయక్తిక భేదాలు: ప్రజ్ఞ, సహజ సామర్థ్యం, అభిరుచి, సృజనాత్మకత"
+   }
+  ],
+  "Learning Theories (Behaviourism, Cognitivism, Constructivism), Motivation, Intelligence, Personality & Guidance": [
+   {
+    "en": "Behaviourism (Pavlov, Skinner, Thorndike), Cognitivism & Constructivism",
+    "te": "ప్రవర్తనావాదం, సంజ్ఞానాత్మకవాదం, నిర్మాణాత్మకవాదం"
+   },
+   {
+    "en": "Motivation, Memory, Personality, Mental Health, Guidance & Counselling",
+    "te": "ప్రేరణ, స్మృతి, మూర్తిమత్వం, మానసిక ఆరోగ్యం, మార్గదర్శకత్వం"
+   }
+  ],
+  "Subject Content (Class VI to X AP SCERT syllabus + Intermediate/Degree depth for your opted subject)": [
+   {
+    "en": "AP SCERT Class 6–8 Textbook Foundation (All Units of Opted Subject)",
+    "te": "AP SCERT 6–8 తరగతుల పాఠ్యపుస్తక పునాది (ఎంచుకున్న సబ్జెక్ట్)"
+   },
+   {
+    "en": "AP SCERT Class 9–10 Textbook Mastery (All Units & Exercises)",
+    "te": "AP SCERT 9–10 తరగతుల పాఠ్యపుస్తక అంశాలు"
+   },
+   {
+    "en": "Intermediate Level Concepts, Derivations & Numericals",
+    "te": "ఇంటర్మీడియట్ స్థాయి భావనలు, సూత్రాలు, సమస్యలు"
+   },
+   {
+    "en": "Graduation/Degree Level Depth & Cross-Topic Applications",
+    "te": "డిగ్రీ స్థాయి లోతైన అంశాలు, అనువర్తనాలు"
+   }
+  ],
+  "Core concepts, problem solving, derivations, literary/historical/scientific foundations": [
+   {
+    "en": "Core Subject Principles, Definitions & Conceptual Clarity",
+    "te": "ప్రధాన సబ్జెక్ట్ సూత్రాలు, నిర్వచనాలు, భావనా స్పష్టత"
+   },
+   {
+    "en": "Previous AP DSC / TET Subject Question Patterns & Timed Practice",
+    "te": "గత AP DSC / TET ప్రశ్నాపత్రాల సాధన"
+   }
+  ],
+  "Aims, Objectives & Values of Teaching the Subject; Curriculum & Lesson Planning": [
+   {
+    "en": "Nature, Aims, Values & Bloom's Taxonomy Instructional Objectives",
+    "te": "సబ్జెక్ట్ స్వభావం, లక్ష్యాలు, విలువలు, బ్లూమ్స్ వర్గీకరణ"
+   },
+   {
+    "en": "Curriculum Construction, Year Plan, Unit Plan & Lesson Plan",
+    "te": "పాఠ్యప్రణాళిక నిర్మాణం, వార్షిక, యూనిట్, పాఠ్య పథకాలు"
+   }
+  ],
+  "Teaching Methods, Instructional Material (TLM), Micro-teaching, CCE & Diagnostic/Remedial Testing": [
+   {
+    "en": "Subject-Specific Teaching Methods, Micro-Teaching & ICT Integration",
+    "te": "సబ్జెక్ట్ బోధనా పద్ధతులు, మైక్రో-టీచింగ్, ICT వినియోగం"
+   },
+   {
+    "en": "TLM, Blueprint Preparation, CCE, Diagnostic & Remedial Teaching",
+    "te": "TLM, బ్లూప్రింట్ తయారీ, CCE, లోపనిర్ధారణ, నివారణ బోధన"
+   }
+  ]
  }
 }

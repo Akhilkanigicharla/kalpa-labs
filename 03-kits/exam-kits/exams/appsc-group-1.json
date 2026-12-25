@@ -105,7 +105,7 @@
   "https://www.careerpower.in/appsc-group-1-syllabus.html"
  ],
  "id": "appsc-group-1",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "resources": {
   "checked": "2026-12-25",
   "official": [
@@ -115,5 +115,259 @@
    }
   ],
   "official_only": true
+ },
+ "topics_detail": {
+  "History and Culture: Indus Valley, Vedic Age, Buddhism & Jainism, Mauryas, Guptas, Pallavas, Chalukyas, Cholas, Delhi Sultanate, Mughals, Bhakti-Sufi, Advent of Europeans, 1857 Revolt, Social Reform Movements, Indian National Movement (1885–1947), History & Culture of Andhra Pradesh (Satavahanas, Ikshvakus, Eastern Chalukyas, Kakatiyas, Vijayanagara, Freedom Struggle in AP)": [
+   {
+    "en": "Ancient India: Indus Valley, Vedic Age, Jainism, Buddhism, Mauryas & Guptas",
+    "te": "ప్రాచీన భారతదేశం: సింధు నాగరికత, వేద కాలం, జైన-బౌద్ధ, మౌర్య-గుప్తులు"
+   },
+   {
+    "en": "Medieval India: Pallavas, Chalukyas, Cholas, Delhi Sultanate, Mughals & Bhakti-Sufi",
+    "te": "మధ్యయుగ భారతదేశం: పల్లవులు, చాళుక్యులు, చోళులు, ఢిల్లీ సుల్తానులు, మొఘలులు"
+   },
+   {
+    "en": "Modern India: Europeans, 1857 Revolt, Social Reforms & National Movement (1885–1947)",
+    "te": "ఆధునిక భారతదేశం: 1857 తిరుగుబాటు, సంస్కరణలు, జాతీయోద్యమం (1885–1947)"
+   },
+   {
+    "en": "AP History & Culture: Satavahanas, Ikshvakus, Kakatiyas, Vijayanagara & AP Freedom Struggle",
+    "te": "ఆంధ్రప్రదేశ్ చరిత్ర: శాతవాహనులు, ఇక్ష్వాకులు, కాకతీయులు, విజయనగరం, స్వాతంత్ర్య పోరాటం"
+   }
+  ],
+  "Constitution, Polity, Social Justice and International Relations: Indian Constitution, Fundamental Rights, DPSP, Union & State Executive/Legislature/Judiciary, Federalism, 73rd/74th Amendments, Constitutional Bodies, Welfare Mechanisms (SC/ST/BC/Women/Minorities), India's Foreign Policy & International Organizations": [
+   {
+    "en": "Indian Constitution: Making, Preamble, Fundamental Rights, DPSP & Amendments",
+    "te": "భారత రాజ్యాంగం: ప్రవేశిక, ప్రాథమిక హక్కులు, ఆదేశిక సూత్రాలు, సవరణలు"
+   },
+   {
+    "en": "Union & State Legislature, Executive, Judiciary & Federalism",
+    "te": "కేంద్ర, రాష్ట్ర శాసన, కార్యనిర్వాహక, న్యాయ వ్యవస్థలు, సమాఖ్య వ్యవస్థ"
+   },
+   {
+    "en": "73rd/74th Amendments, Constitutional Bodies & Social Justice Welfare Mechanisms",
+    "te": "73/74 సవరణలు, రాజ్యాంగ సంస్థలు, సామాజిక న్యాయ సంక్షేమ యంత్రాంగాలు"
+   },
+   {
+    "en": "India's Foreign Policy, Neighbourhood Relations & International Organizations",
+    "te": "భారత విదేశాంగ విధానం, పొరుగు దేశాలతో సంబంధాలు, అంతర్జాతీయ సంస్థలు"
+   }
+  ],
+  "Indian and Andhra Pradesh Economy and Planning: National Income, NITI Aayog, Fiscal & Monetary Policy, RBI, GST, Agriculture, Industry, Services, AP Bifurcation Economic Challenges, AP Industrial & Agricultural Policies, State Budget & Welfare Schemes": [
+   {
+    "en": "Indian Economy: National Income, NITI Aayog, Fiscal Policy, RBI & GST",
+    "te": "భారత ఆర్థిక వ్యవస్థ: జాతీయ ఆదాయం, నీతి ఆయోగ్, కోశ-ద్రవ్య విధానం, RBI, GST"
+   },
+   {
+    "en": "Agriculture, Industry, Services, Poverty, Unemployment & Inflation",
+    "te": "వ్యవసాయం, పరిశ్రమలు, సేవలు, పేదరికం, నిరుద్యోగం, ద్రవ్యోల్బణం"
+   },
+   {
+    "en": "AP Economy: GSDP, AP Reorganization Act Economic Issues, Budget & Welfare Schemes",
+    "te": "ఆంధ్రప్రదేశ్ ఆర్థిక వ్యవస్థ: GSDP, పునర్వ్యవస్థీకరణ సవాళ్లు, బడ్జెట్, పథకాలు"
+   }
+  ],
+  "Geography: General & Physical Geography, Economic & Human Geography of India, Geography of Andhra Pradesh (physiography, rivers, climate, soils, forests, minerals, population)": [
+   {
+    "en": "General & Physical Geography: Earth Interior, Climatology & Oceanography",
+    "te": "సాధారణ, భౌతిక భూగోళశాస్త్రం: భూ అంతర్భాగం, శీతోష్ణస్థితి, సముద్రశాస్త్రం"
+   },
+   {
+    "en": "Indian Geography: Physiography, Drainage, Monsoon, Soils, Minerals & Demographics",
+    "te": "భారత భూగోళం: నైసర్గికం, నదులు, రుతుపవనాలు, నేలలు, ఖనిజాలు, జనాభా"
+   },
+   {
+    "en": "AP Geography: Physiography, Godavari-Krishna Rivers, Projects, Forests & Minerals",
+    "te": "ఆంధ్రప్రదేశ్ భూగోళం: నైసర్గికం, నదులు, ప్రాజెక్టులు, అడవులు, ఖనిజాలు"
+   }
+  ],
+  "General Mental Ability, Administrative and Psychological Abilities: Logical Reasoning, Analytical Ability, Data Interpretation, Basic Numeracy (Class X standard), Problem Solving & Decision Making": [
+   {
+    "en": "Logical & Analytical Reasoning: Series, Coding, Syllogism, Puzzles & Blood Relations",
+    "te": "తార్కిక, విశ్లేషణాత్మక వివేచన: శ్రేణులు, కోడింగ్, సిలాజిజం, పజిల్స్"
+   },
+   {
+    "en": "Basic Numeracy (Class X) & Data Interpretation (Tables, Charts, Graphs)",
+    "te": "ప్రాథమిక సంఖ్యాశాస్త్రం (10వ తరగతి), డేటా ఇంటర్‌ప్రిటేషన్"
+   },
+   {
+    "en": "Administrative, Psychological Abilities, Problem Solving & Decision Making",
+    "te": "పరిపాలనా, మానసిక సామర్థ్యాలు, సమస్య పరిష్కారం, నిర్ణయం తీసుకోవడం"
+   }
+  ],
+  "Science and Technology: Space Technology (ISRO), Defence, IT & Cyber Security, Biotechnology, Energy Resources, General Science & Environmental Conservation / Disaster Management": [
+   {
+    "en": "Space (ISRO), Defence Technology, ICT, AI & Cyber Security",
+    "te": "అంతరిక్షం (ISRO), రక్షణ సాంకేతికత, ICT, AI, సైబర్ భద్రత"
+   },
+   {
+    "en": "Biotechnology, Energy Resources (Nuclear/Renewable) & Everyday Science",
+    "te": "బయోటెక్నాలజీ, శక్తి వనరులు (అణు/పునరుత్పాదక), నిత్యజీవిత విజ్ఞానం"
+   },
+   {
+    "en": "Biodiversity, Climate Change, Environmental Laws & Disaster Management",
+    "te": "జీవవైవిధ్యం, వాతావరణ మార్పు, పర్యావరణ చట్టాలు, విపత్తు నిర్వహణ"
+   }
+  ],
+  "Current Events of Regional (Andhra Pradesh), National and International Importance": [
+   {
+    "en": "Andhra Pradesh State Current Affairs, Policies & Major Developments",
+    "te": "ఆంధ్రప్రదేశ్ రాష్ట్ర వర్తమాన అంశాలు, విధానాలు"
+   },
+   {
+    "en": "National & International Current Events, Summits, Awards & Reports",
+    "te": "జాతీయ, అంతర్జాతీయ వర్తమాన అంశాలు, సదస్సులు, అవార్డులు, నివేదికలు"
+   }
+  ],
+  "Telugu language paper": [
+   {
+    "en": "తెలుగు వ్యాసం, సంక్షిప్తీకరణ (Precis), అనువాదం (English to Telugu)",
+    "te": "తెలుగు వ్యాసం, సంక్షిప్తీకరణ, అనువాదం"
+   },
+   {
+    "en": "వ్యాకరణం, లేఖా రచన, పదజాలం, అవగాహన",
+    "te": "వ్యాకరణం, లేఖా రచన, పదజాలం, అవగాహన"
+   }
+  ],
+  "English language paper": [
+   {
+    "en": "Essay Writing, Expansion, Precis Writing & Letter/Report Writing",
+    "te": "Essay Writing, Expansion, Precis Writing & Letter/Report Writing"
+   },
+   {
+    "en": "Reading Comprehension, Functional Grammar & Translation (Telugu to English)",
+    "te": "Reading Comprehension, Functional Grammar & Translation"
+   }
+  ],
+  "Essays on current affairs and issues of regional, national and international importance": [
+   {
+    "en": "Current Affairs, Governance & Socio-Political Issues Essay Practice",
+    "te": "వర్తమాన అంశాలు, పరిపాలన, సామాజిక-రాజకీయ వ్యాస సాధన"
+   },
+   {
+    "en": "Economic Development, Science-Tech, Environment & Philosophical Essays",
+    "te": "ఆర్థికాభివృద్ధి, సైన్స్-టెక్, పర్యావరణ, తాత్విక వ్యాసాలు"
+   }
+  ],
+  "History and culture of India": [
+   {
+    "en": "Mains Paper II Sec A: Ancient & Medieval Indian Heritage, Art & Architecture",
+    "te": "మెయిన్స్ పేపర్ II: ప్రాచీన, మధ్యయుగ భారత వారసత్వం, కళలు, వాస్తుశిల్పం"
+   },
+   {
+    "en": "Mains Paper II Sec A: Modern India, 1857 Revolt & Freedom Struggle",
+    "te": "మెయిన్స్ పేపర్ II: ఆధునిక భారతదేశం, 1857 తిరుగుబాటు, స్వాతంత్ర్య పోరాటం"
+   }
+  ],
+  "History and culture of Andhra Pradesh": [
+   {
+    "en": "Mains Paper II Sec B: Satavahanas to Vijayanagara & Qutb Shahis/Asaf Jahis",
+    "te": "మెయిన్స్ పేపర్ II: శాతవాహనులు నుండి విజయనగరం, కుతుబ్ షాహీలు"
+   },
+   {
+    "en": "Mains Paper II Sec B: Freedom Movement in AP, Social Reforms & State Formation (1953/1956)",
+    "te": "మెయిన్స్ పేపర్ II: AP లో స్వాతంత్ర్యోద్యమం, సంస్కరణలు, రాష్ట్ర అవతరణ"
+   }
+  ],
+  "Geography of India and AP": [
+   {
+    "en": "Mains Paper II Sec C: Physical, Economic & Social Geography of India & AP",
+    "te": "మెయిన్స్ పేపర్ II: భారత, AP భౌతిక, ఆర్థిక, సామాజిక భూగోళశాస్త్రం"
+   },
+   {
+    "en": "Mains Paper II Sec C: Disaster Management & Coastal AP Cyclone/Flood Vulnerability",
+    "te": "మెయిన్స్ పేపర్ II: విపత్తు నిర్వహణ, కోస్తా AP తుఫాను/వరద ముప్పు"
+   }
+  ],
+  "Indian Constitution and polity": [
+   {
+    "en": "Mains Paper III: Constitutional Framework, Federalism & Centre-State Relations",
+    "te": "మెయిన్స్ పేపర్ III: రాజ్యాంగ చట్టం, సమాఖ్య, కేంద్ర-రాష్ట్ర సంబంధాలు"
+   },
+   {
+    "en": "Mains Paper III: Judiciary, Judicial Review, PIL & Electoral Reforms",
+    "te": "మెయిన్స్ పేపర్ III: న్యాయవ్యవస్థ, న్యాయ సమీక్ష, PIL, ఎన్నికల సంస్కరణలు"
+   }
+  ],
+  "Governance and public policy": [
+   {
+    "en": "Mains Paper III: Civil Services, District Administration & E-Governance",
+    "te": "మెయిన్స్ పేపర్ III: సివిల్ సర్వీసెస్, జిల్లా పరిపాలన, ఇ-గవర్నెన్స్"
+   },
+   {
+    "en": "Mains Paper III: Social Justice, Vulnerable Sections Welfare & Citizen Charters",
+    "te": "మెయిన్స్ పేపర్ III: సామాజిక న్యాయం, బలహీన వర్గాల సంక్షేమం"
+   }
+  ],
+  "Law and ethics": [
+   {
+    "en": "Mains Paper III: Basic Laws (RTI, Consumer, Cyber, Criminal Justice)",
+    "te": "మెయిన్స్ పేపర్ III: ప్రాథమిక చట్టాలు (RTI, వినియోగదారు, సైబర్ చట్టాలు)"
+   },
+   {
+    "en": "Mains Paper III: Ethics, Human Interface, Civil Service Values & Case Studies",
+    "te": "మెయిన్స్ పేపర్ III: నైతికత, ప్రజాసేవా విలువలు, కేస్ స్టడీస్"
+   }
+  ],
+  "Indian economy": [
+   {
+    "en": "Mains Paper IV: Growth, Planning, Public Finance, GST & Fiscal Federalism",
+    "te": "మెయిన్స్ పేపర్ IV: వృద్ధి, ప్రణాళికలు, ప్రభుత్వ విత్తం, GST"
+   },
+   {
+    "en": "Mains Paper IV: Banking, Monetary Policy, External Sector & SDGs",
+    "te": "మెయిన్స్ పేపర్ IV: బ్యాంకింగ్, ద్రవ్య విధానం, విదేశీ రంగం, SDG లు"
+   }
+  ],
+  "AP economy": [
+   {
+    "en": "Mains Paper IV: AP State Finances, Budget Trends, Agriculture & MSMEs/VCIC",
+    "te": "మెయిన్స్ పేపర్ IV: AP రాష్ట్ర ఆర్థికాలు, బడ్జెట్, వ్యవసాయం, పరిశ్రమలు"
+   },
+   {
+    "en": "Mains Paper IV: AP Reorganization Act Economic Issues & Welfare Delivery",
+    "te": "మెయిన్స్ పేపర్ IV: AP పునర్వ్యవస్థీకరణ ఆర్థిక అంశాలు, సంక్షేమ పంపిణీ"
+   }
+  ],
+  "Development issues and planning": [
+   {
+    "en": "Mains Paper IV: Poverty, Inequality, Employment, Food Security & PDS",
+    "te": "మెయిన్స్ పేపర్ IV: పేదరికం, అసమానత, ఉపాధి, ఆహార భద్రత, PDS"
+   },
+   {
+    "en": "Mains Paper IV: Infrastructure, Urbanization & Human Development Indicators",
+    "te": "మెయిన్స్ పేపర్ IV: మౌలిక సదుపాయాలు, పట్టణీకరణ, మానవాభివృద్ధి"
+   }
+  ],
+  "Science and technology developments": [
+   {
+    "en": "Mains Paper V: National S&T Policy, Space, Atomic Energy & Defence R&D",
+    "te": "మెయిన్స్ పేపర్ V: జాతీయ S&T విధానం, అంతరిక్షం, అణుశక్తి, రక్షణ R&D"
+   },
+   {
+    "en": "Mains Paper V: ICT, AI, Biotech, Nanotechnology & Health Applications",
+    "te": "మెయిన్స్ పేపర్ V: ICT, AI, బయోటెక్, నానోటెక్నాలజీ, ఆరోగ్య అనువర్తనాలు"
+   }
+  ],
+  "Environment and climate": [
+   {
+    "en": "Mains Paper V: Ecosystems, Biodiversity Conservation, EIA & Pollution Laws",
+    "te": "మెయిన్స్ పేపర్ V: పర్యావరణం, జీవవైవిధ్యం, EIA, కాలుష్య నియంత్రణ చట్టాలు"
+   },
+   {
+    "en": "Mains Paper V: Climate Change Mitigation, Paris Agreement & Renewables",
+    "te": "మెయిన్స్ పేపర్ V: వాతావరణ మార్పు నియంత్రణ, పారిస్ ఒప్పందం, పునరుత్పాదక శక్తి"
+   }
+  ],
+  "Disaster management": [
+   {
+    "en": "Mains Paper V: Natural & Man-Made Disasters, NDMA/SDMA & Sendai Framework",
+    "te": "మెయిన్స్ పేపర్ V: విపత్తుల నిర్వహణ, NDMA/SDMA, సెండాయ్ ఫ్రేమ్‌వర్క్"
+   },
+   {
+    "en": "Mains Paper V: AP Coastal Cyclones, Floods, Drought Resilience & Mitigation",
+    "te": "మెయిన్స్ పేపర్ V: AP తుఫానులు, వరదలు, కరువు నివారణ వ్యూహాలు"
+   }
+  ]
  }
 }

@@ -65,7 +65,7 @@
   "https://competitivecracker.com/blog/rrb-group-d-syllabus-2026-and-exam-pattern"
  ],
  "id": "rrb-group-d",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "resources": {
   "checked": "2026-12-25",
   "official": [
@@ -75,5 +75,159 @@
    }
   ],
   "official_only": true
+ },
+ "topics_detail": {
+  "Number System, BODMAS, Decimals, Fractions, LCM, HCF": [
+   {
+    "en": "Number System, Divisibility Rules & BODMAS Simplification",
+    "te": "సంఖ్యా వ్యవస్థ, భాజనీయత సూత్రాలు, BODMAS"
+   },
+   {
+    "en": "Decimals, Fractions, LCM & HCF Word Problems",
+    "te": "దశాంశాలు, భిన్నాలు, క.సా.గు, గ.సా.భా"
+   }
+  ],
+  "Ratio and Proportion, Percentages, Mensuration": [
+   {
+    "en": "Ratio & Proportion, Partnership & Percentages",
+    "te": "నిష్పత్తి-అనుపాతం, భాగస్వామ్యం, శాతాలు"
+   },
+   {
+    "en": "Mensuration: 2D Perimeter/Area & 3D Surface Area/Volume",
+    "te": "క్షేత్రమితి: 2D వైశాల్యం, 3D ఘనపరిమాణం"
+   }
+  ],
+  "Time and Work, Time and Distance, Simple and Compound Interest, Profit and Loss": [
+   {
+    "en": "Time & Work, Time, Speed & Distance (Trains & Boats)",
+    "te": "కాలం-పని, కాలం-వేగం-దూరం (రైళ్లు, పడవలు)"
+   },
+   {
+    "en": "Simple & Compound Interest, Profit, Loss & Discount",
+    "te": "సాధారణ-చక్రవడ్డీ, లాభనష్టాలు, డిస్కౌంట్"
+   }
+  ],
+  "Algebra, Geometry and Trigonometry, Elementary Statistics": [
+   {
+    "en": "Algebra (Identities & Linear Equations) + Geometry (Triangles & Circles)",
+    "te": "బీజగణితం, రేఖాగణితం (త్రిభుజాలు, వృత్తాలు)"
+   },
+   {
+    "en": "Trigonometry (Ratios/Identities) & Elementary Statistics (Mean/Median/Mode)",
+    "te": "త్రికోణమితి, ప్రాథమిక సాంఖ్యకశాస్త్రం"
+   }
+  ],
+  "Square Root, Age Calculations, Calendar & Clock, Pipes & Cistern": [
+   {
+    "en": "Square/Cube Roots, Age Problems & Pipes-Cisterns",
+    "te": "వర్గమూలాలు, వయస్సు సమస్యలు, పైపులు-ట్యాంకులు"
+   },
+   {
+    "en": "Calendar & Clock Calculations",
+    "te": "క్యాలెండర్, గడియారం లెక్కలు"
+   }
+  ],
+  "Analogies, Alphabetical and Number Series, Coding and Decoding": [
+   {
+    "en": "Analogies (Word, Number & Letter) + Coding-Decoding",
+    "te": "సారూప్యత, కోడింగ్-డీకోడింగ్"
+   },
+   {
+    "en": "Alphabetical Series, Number Series & Missing Terms",
+    "te": "అక్షర శ్రేణులు, సంఖ్యా శ్రేణులు"
+   }
+  ],
+  "Mathematical Operations, Relationships, Syllogism, Jumbling": [
+   {
+    "en": "Mathematical Operations & Blood Relations",
+    "te": "గణిత ప్రక్రియలు, రక్త సంబంధాలు"
+   },
+   {
+    "en": "Syllogism & Jumbling",
+    "te": "సిలాజిజం, జంబ్లింగ్"
+   }
+  ],
+  "Venn Diagram, Data Interpretation and Sufficiency, Conclusions and Decision Making": [
+   {
+    "en": "Logical Venn Diagrams & Data Sufficiency",
+    "te": "వెన్ చిత్రాలు, డేటా సఫిషియెన్సీ"
+   },
+   {
+    "en": "Conclusions & Decision Making",
+    "te": "తీర్మానాలు, నిర్ణయం తీసుకోవడం"
+   }
+  ],
+  "Similarities and Differences, Analytical Reasoning, Classification, Directions, Statement-Arguments and Assumptions": [
+   {
+    "en": "Classification (Odd One Out), Similarities-Differences & Directions",
+    "te": "వర్గీకరణ, దిశల పరీక్ష"
+   },
+   {
+    "en": "Analytical Reasoning, Seating & Statement-Arguments/Assumptions",
+    "te": "విశ్లేషణాత్మక వివేచన, ప్రకటనలు-వాదనలు/ఊహలు"
+   }
+  ],
+  "Physics (10th standard CBSE): motion, force, work-energy, light, electricity, magnetism": [
+   {
+    "en": "Motion, Laws of Motion, Gravitation, Work, Energy & Power",
+    "te": "చలనం, గమన నియమాలు, గురుత్వాకర్షణ, పని-శక్తి"
+   },
+   {
+    "en": "Sound, Light (Reflection & Refraction), Human Eye & Lenses",
+    "te": "ధ్వని, కాంతి (పరావర్తనం, వక్రీభవనం), కటకాలు"
+   },
+   {
+    "en": "Electricity, Ohm's Law, Magnetic Effects & Sources of Energy",
+    "te": "విద్యుత్, ఓం నియమం, అయస్కాంత ప్రభావాలు, శక్తి వనరులు"
+   }
+  ],
+  "Chemistry (10th standard CBSE): matter, acids-bases-salts, metals-nonmetals, carbon compounds, periodic classification": [
+   {
+    "en": "Matter, Atoms-Molecules & Chemical Reactions/Equations",
+    "te": "పదార్థం, పరమాణువులు, రసాయన చర్యలు"
+   },
+   {
+    "en": "Acids, Bases, Salts, Metals, Non-Metals & Metallurgy",
+    "te": "ఆమ్లాలు, క్షారాలు, లవణాలు, లోహాలు, అలోహాలు"
+   },
+   {
+    "en": "Carbon & Its Compounds + Periodic Classification of Elements",
+    "te": "కర్బన సమ్మేళనాలు, మూలకాల ఆవర్తన వర్గీకరణ"
+   }
+  ],
+  "Life Sciences (10th standard CBSE): life processes, control and coordination, heredity, environment": [
+   {
+    "en": "Cell, Tissues, Life Processes (Nutrition, Respiration, Circulation, Excretion)",
+    "te": "కణం, కణజాలాలు, జీవక్రియలు"
+   },
+   {
+    "en": "Control & Coordination, Reproduction, Heredity & Evolution",
+    "te": "నియంత్రణ-సమన్వయం, ప్రత్యుత్పత్తి, అనువంశికత"
+   },
+   {
+    "en": "Human Diseases, Our Environment & Natural Resource Management",
+    "te": "మానవ వ్యాధులు, పర్యావరణం, సహజ వనరుల నిర్వహణ"
+   }
+  ],
+  "Science and Technology, Sports, Culture, Personalities": [
+   {
+    "en": "Science & Tech (ISRO, Defence), Sports & Awards",
+    "te": "సైన్స్-టెక్ (ISRO), క్రీడలు, అవార్డులు"
+   },
+   {
+    "en": "Indian Culture, Art Forms & Prominent Personalities",
+    "te": "భారత సంస్కృతి, కళలు, ప్రముఖ వ్యక్తులు"
+   }
+  ],
+  "Economics, Politics and Governance, and Current Affairs of National Importance": [
+   {
+    "en": "Indian History, Geography, Polity & Economy Basics",
+    "te": "భారత చరిత్ర, భూగోళం, రాజ్యాంగం, ఆర్థికశాస్త్ర ప్రాథమికాంశాలు"
+   },
+   {
+    "en": "National Current Affairs, Government Schemes & Indian Railways GK",
+    "te": "జాతీయ వర్తమాన అంశాలు, పథకాలు, భారతీయ రైల్వే GK"
+   }
+  ]
  }
 }

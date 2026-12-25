@@ -110,7 +110,7 @@
   "https://www.collegedekho.com/exam/aptet/exam-pattern"
  ],
  "id": "ap-tet",
- "checked": "2026-12-25",
+ "checked": "2026-12-26",
  "resources": {
   "checked": "2026-12-25",
   "official": [
@@ -120,5 +120,251 @@
    }
   ],
   "official_only": true
+ },
+ "topics_detail": {
+  "Development of Child: growth, maturation, principles of development, Piaget, Kohlberg, Vygotsky, individual differences": [
+   {
+    "en": "Concept of Growth, Maturation & Development + Principles",
+    "te": "పెరుగుదల, పరిపక్వత, వికాసం భావనలు మరియు సూత్రాలు"
+   },
+   {
+    "en": "Dimensions: Physical, Cognitive (Piaget), Moral (Kohlberg) & Social (Vygotsky)",
+    "te": "శారీరక, సంజ్ఞానాత్మక (పియాజె), నైతిక (కోల్‌బర్గ్), సామాజిక (వైగాట్స్కీ) వికాసం"
+   },
+   {
+    "en": "Heredity vs Environment & Individual Differences (Intelligence, Aptitude)",
+    "te": "అనువంశికత vs పరిసరాలు, వైయక్తిక భేదాలు (ప్రజ్ఞ, సహజ సామర్థ్యం)"
+   }
+  ],
+  "Understanding Learning: concept, factors, theories (Thorndike, Pavlov, Skinner, Bandura, Constructivism), motivation": [
+   {
+    "en": "Nature of Learning & Factors Influencing Learning",
+    "te": "అభ్యసన స్వభావం, అభ్యసనాన్ని ప్రభావితం చేసే కారకాలు"
+   },
+   {
+    "en": "Behaviourist & Social Theories: Thorndike, Pavlov, Skinner & Bandura",
+    "te": "ప్రవర్తనావాద సిద్ధాంతాలు: థార్న్‌డైక్, పావ్‌లోవ్, స్కిన్నర్, బండూరా"
+   },
+   {
+    "en": "Constructivism, Transfer of Learning, Memory, Forgetting & Motivation",
+    "te": "నిర్మాణాత్మక వాదం, అభ్యసన బదలాయింపు, స్మృతి, విస్మృతి, ప్రేరణ"
+   }
+  ],
+  "Pedagogical Concerns: Teaching-Learning Process, Inclusive Education (CWSN), RTE Act 2009, NCF 2005, NEP 2020, CCE": [
+   {
+    "en": "Teaching-Learning Process, Child-Centred & Progressive Education",
+    "te": "బోధన-అభ్యసన ప్రక్రియ, శిశుకేంద్రీకృత విద్య"
+   },
+   {
+    "en": "Inclusive Education & Children with Special Needs (CWSN)",
+    "te": "సమ్మిళిత విద్య, ప్రత్యేక అవసరాలు గల పిల్లలు (CWSN)"
+   },
+   {
+    "en": "RTE Act 2009, NCF 2005, NEP 2020, CCE & Action Research",
+    "te": "విద్యా హక్కు చట్టం 2009, NCF 2005, NEP 2020, CCE, చర్యాత్మక పరిశోధన"
+   }
+  ],
+  "Language I (Telugu/Urdu/Hindi) Content (Classes 1–5): Reading Comprehension, Grammar, Vocabulary, Poets & Writers": [
+   {
+    "en": "అపరిచిత గద్యం, పద్యం (Unseen Prose & Poetry Comprehension)",
+    "te": "అపరిచిత గద్యం, పద్యం అవగాహన"
+   },
+   {
+    "en": "తెలుగు వ్యాకరణం: సంధులు, సమాసాలు, అలంకారాలు, ఛందస్సు",
+    "te": "తెలుగు వ్యాకరణం: సంధులు, సమాసాలు, అలంకారాలు, ఛందస్సు"
+   },
+   {
+    "en": "పదజాలం: పర్యాయపదాలు, నానార్థాలు, ప్రకృతి-వికృతులు, జాతీయాలు, కవులు",
+    "te": "పదజాలం: పర్యాయపదాలు, నానార్థాలు, ప్రకృతి-వికృతులు, జాతీయాలు, కవులు"
+   }
+  ],
+  "Pedagogy of Language I: Principles of Language Teaching, LSRW Skills, TLM & CCE": [
+   {
+    "en": "భాషా బోధనా సూత్రాలు, ఉద్దేశాలు, LSRW నైపుణ్యాలు",
+    "te": "భాషా బోధనా సూత్రాలు, ఉద్దేశాలు, LSRW నైపుణ్యాలు"
+   },
+   {
+    "en": "బోధనోపకరణాలు (TLM), పాఠ్యప్రణాళిక, నిరంతర సమగ్ర మూల్యాంకనం (CCE)",
+    "te": "బోధనోపకరణాలు (TLM), పాఠ్యప్రణాళిక, CCE"
+   }
+  ],
+  "Language II (English) Content (Classes 1–5): Parts of Speech, Tenses, Articles, Prepositions, Vocabulary & Comprehension": [
+   {
+    "en": "Parts of Speech, Articles, Prepositions & Tenses",
+    "te": "Parts of Speech, Articles, Prepositions & Tenses"
+   },
+   {
+    "en": "Voice, Reported Speech, Degrees of Comparison & Clauses",
+    "te": "Voice, Reported Speech, Degrees of Comparison & Clauses"
+   },
+   {
+    "en": "Reading Comprehension, Synonyms, Antonyms & Phrasal Verbs",
+    "te": "Reading Comprehension, Synonyms, Antonyms & Phrasal Verbs"
+   }
+  ],
+  "Pedagogy of English: Approaches, Methods, Phonetics, LSRW Skills & Remedial Teaching": [
+   {
+    "en": "Approaches & Methods of Teaching English + Phonetics",
+    "te": "Approaches & Methods of Teaching English + Phonetics"
+   },
+   {
+    "en": "Developing LSRW Skills, TLM, Evaluation & Remedial Teaching",
+    "te": "Developing LSRW Skills, TLM, Evaluation & Remedial Teaching"
+   }
+  ],
+  "Mathematics Content (Classes 1–5): Numbers, Four Fundamental Operations, Fractions, Decimals, Geometry, Measurements & Data Handling": [
+   {
+    "en": "Number System, Four Operations, Factors, Multiples & Fractions-Decimals",
+    "te": "సంఖ్యా వ్యవస్థ, ప్రాథమిక ప్రక్రియలు, కారణాంకాలు, భిన్నాలు-దశాంశాలు"
+   },
+   {
+    "en": "Geometry (2D/3D Shapes, Angles), Measurements & Time",
+    "te": "రేఖాగణితం (ఆకారాలు, కోణాలు), కొలతలు, కాలం"
+   },
+   {
+    "en": "Perimeter, Area, Money, Data Handling & Patterns",
+    "te": "చుట్టుకొలత, వైశాల్యం, ద్రవ్యం, దత్తాంశ నిర్వహణ, అమరికలు"
+   }
+  ],
+  "Pedagogy of Mathematics: Nature of Maths, Aims, Teaching Methods, TLM & Evaluation": [
+   {
+    "en": "Nature, Definitions & Values of Teaching Mathematics",
+    "te": "గణిత స్వభావం, నిర్వచనాలు, బోధనా విలువలు"
+   },
+   {
+    "en": "Methods of Teaching Maths, TLM, Lesson Plan & Diagnostic Testing",
+    "te": "గణిత బోధనా పద్ధతులు, TLM, పాఠ్యప్రణాళిక, లోపనివారణ పరీక్షలు"
+   }
+  ],
+  "Environmental Studies Content (Classes 1–5): Family, Work & Play, Plants & Animals, Food, Shelter, Water, Travel & Our State": [
+   {
+    "en": "My Family, Work & Play, Plants & Animals Around Us",
+    "te": "నా కుటుంబం, పని-ఆటలు, మొక్కలు-జంతువులు"
+   },
+   {
+    "en": "Food, Nutrition, Water, Air, Shelter & Health-Hygiene",
+    "te": "ఆహారం, పోషణ, నీరు, గాలి, నివాసం, ఆరోగ్యం-పరిశుభ్రత"
+   },
+   {
+    "en": "Travel, Communication, Indian Heritage & Andhra Pradesh State",
+    "te": "ప్రయాణం, సమాచారం, భారతీయ వారసత్వం, ఆంధ్రప్రదేశ్ రాష్ట్రం"
+   }
+  ],
+  "Pedagogy of EVS: Concept & Scope of EVS, Integrated Approach, Activities & Assessment": [
+   {
+    "en": "Concept, Scope & Integrated Approach of EVS",
+    "te": "EVS భావన, పరిధి, సమగ్ర విధానం"
+   },
+   {
+    "en": "EVS Teaching Methods, Field Visits, Activities & CCE",
+    "te": "EVS బోధనా పద్ధతులు, క్షేత్ర పర్యటనలు, కృత్యాలు, CCE"
+   }
+  ],
+  "Development of Child (Upper Primary): Physical, Cognitive, Social, Emotional & Moral Development, Individual Differences": [
+   {
+    "en": "Adolescent Growth & Development: Physical, Cognitive & Emotional",
+    "te": "కౌమారదశ వికాసం: శారీరక, సంజ్ఞానాత్మక, ఉద్వేగ వికాసం"
+   },
+   {
+    "en": "Personality, Intelligence, Creativity, Guidance & Counselling",
+    "te": "మూర్తిమత్వం, ప్రజ్ఞ, సృజనాత్మకత, మార్గదర్శకత్వం, మంత్రణం"
+   }
+  ],
+  "Understanding Learning: Learning Theories (Thorndike, Pavlov, Skinner, Piaget, Vygotsky, Bandura), Motivation & Memory": [
+   {
+    "en": "Classical, Operant, Insight & Social Learning Theories",
+    "te": "శాస్త్రీయ, కార్యసాధక, అంతర్దృష్టి, సామాజిక అభ్యసన సిద్ధాంతాలు"
+   },
+   {
+    "en": "Motivation, Attention, Memory, Forgetting & Metacognition",
+    "te": "ప్రేరణ, అవధానం, స్మృతి, విస్మృతి, మెటాకాగ్నిషన్"
+   }
+  ],
+  "Pedagogical Concerns: Inclusive Education, Classroom Management, RTE 2009, NCF 2005, NEP 2020 & Assessment": [
+   {
+    "en": "Inclusive Education (CWSN), Classroom Management & Leadership",
+    "te": "సమ్మిళిత విద్య (CWSN), తరగతి గది నిర్వహణ"
+   },
+   {
+    "en": "RTE 2009, NCF 2005, NEP 2020, ICT in Education & CCE",
+    "te": "RTE 2009, NCF 2005, NEP 2020, విద్యలో ICT, CCE"
+   }
+  ],
+  "Language I Content (Classes 6–8): Prose, Poetry, Grammar (Sandhulu, Samasalu, Alankaralu, Chandassu) & Literary History": [
+   {
+    "en": "గద్య, పద్య భాగములు, కవుల పరిచయాలు, సాహిత్య చరిత్ర",
+    "te": "గద్య, పద్య భాగములు, కవుల పరిచయాలు, సాహిత్య చరిత్ర"
+   },
+   {
+    "en": "సంధులు, సమాసాలు, ఛందస్సు, అలంకారాలు, వాక్య భేదాలు",
+    "te": "సంధులు, సమాసాలు, ఛందస్సు, అలంకారాలు, వాక్య భేదాలు"
+   }
+  ],
+  "Pedagogy of Language I (Upper Primary): Teaching Methods, Curriculum, TLM & Evaluation": [
+   {
+    "en": "ఉన్నత ప్రాథమిక భాషా బోధనా పద్ధతులు, పాఠ్యపుస్తక విశ్లేషణ",
+    "te": "ఉన్నత ప్రాథమిక భాషా బోధనా పద్ధతులు, పాఠ్యపుస్తక విశ్లేషణ"
+   },
+   {
+    "en": "మూల్యాంకనం, నికషలు, లోపనివారణ బోధన",
+    "te": "మూల్యాంకనం, నికషలు, లోపనివారణ బోధన"
+   }
+  ],
+  "Language II (English) Content (Classes 6–8): Reading Comprehension, Functional Grammar, Clauses & Vocabulary": [
+   {
+    "en": "Grammar: Modals, Conditionals, Clauses, Voice & Synthesis",
+    "te": "Grammar: Modals, Conditionals, Clauses, Voice & Synthesis"
+   },
+   {
+    "en": "Vocabulary, Idioms, Reading Comprehension & Error Correction",
+    "te": "Vocabulary, Idioms, Reading Comprehension & Error Correction"
+   }
+  ],
+  "Pedagogy of English (Upper Primary): Approaches, LSRW, Assessment & Remedial Measures": [
+   {
+    "en": "CLT, Constructivist English Teaching & Lesson Planning",
+    "te": "CLT, Constructivist English Teaching & Lesson Planning"
+   },
+   {
+    "en": "LSRW Assessment, Blueprint & Remedial Teaching",
+    "te": "LSRW Assessment, Blueprint & Remedial Teaching"
+   }
+  ],
+  "Mathematics & Science (Classes 6–8 up to Class 10 level) OR Social Studies (History, Geography, Civics, Economics) + Methodology": [
+   {
+    "en": "Maths (6–10): Number System, Algebra, Ratio, Percentage, Profit-Loss",
+    "te": "గణితం: సంఖ్యా వ్యవస్థ, బీజగణితం, నిష్పత్తి, శాతం, లాభనష్టాలు"
+   },
+   {
+    "en": "Maths (6–10): Geometry, Mensuration, Coordinate Geometry & Statistics",
+    "te": "గణితం: రేఖాగణితం, క్షేత్రమితి, నిరూపక రేఖాగణితం, సాంఖ్యకశాస్త్రం"
+   },
+   {
+    "en": "Science (6–10): Force, Light, Sound, Electricity, Magnetism & Heat",
+    "te": "భౌతికశాస్త్రం: బలం, కాంతి, ధ్వని, విద్యుత్, అయస్కాంతత్వం, ఉష్ణం"
+   },
+   {
+    "en": "Science (6–10): Acids-Bases, Metals, Cell Biology, Human Body & Ecology",
+    "te": "రసాయన-జీవశాస్త్రం: ఆమ్లాలు-క్షారాలు, లోహాలు, కణం, మానవ శరీరం, ఆవరణశాస్త్రం"
+   },
+   {
+    "en": "Social (6–10): Ancient/Medieval/Modern History & AP History",
+    "te": "సాంఘికశాస్త్రం: ప్రాచీన/మధ్యయుగ/ఆధునిక చరిత్ర, ఆంధ్రప్రదేశ్ చరిత్ర"
+   },
+   {
+    "en": "Social (6–10): World/India/AP Geography, Constitution, Governance & Economy",
+    "te": "సాంఘికశాస్త్రం: భూగోళశాస్త్రం, భారత రాజ్యాంగం, పరిపాలన, ఆర్థికశాస్త్రం"
+   }
+  ],
+  "Subject Pedagogy (Maths & Science OR Social Studies)": [
+   {
+    "en": "Aims, Objectives, Methods & TLM in Maths/Science or Social Studies",
+    "te": "గణిత/విజ్ఞాన లేదా సాంఘికశాస్త్ర బోధనా లక్ష్యాలు, పద్ధతులు, TLM"
+   },
+   {
+    "en": "Curriculum, Lesson Planning, Lab/Project Work & CCE Evaluation",
+    "te": "పాఠ్యప్రణాళిక, పాఠ్యపథకం, ప్రయోగ/ప్రాజెక్ట్ పని, CCE మూల్యాంకనం"
+   }
+  ]
  }
 }

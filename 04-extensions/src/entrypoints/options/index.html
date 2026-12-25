@@ -31,6 +31,8 @@
           <div><b id="st-tabs">–</b><span>tabs inside them</span></div>
         </div>
         <p id="st-persist" class="hint"></p>
+        <!-- 25 Dec review: a new user with nothing saved yet reads this instead of "Your tabs are safe" -->
+        <p id="st-empty" class="hint" hidden><span id="st-empty-msg">Save your open tabs once, and Tab Lifeboat can bring them back after a crash or a restart.</span> <button id="st-save-now" type="button">Save my tabs now</button></p>
       </section>
       <section id="sessions" class="card" aria-labelledby="h-list" data-group="saved">
         <div class="row"><h2 id="h-list">Saved sessions</h2>

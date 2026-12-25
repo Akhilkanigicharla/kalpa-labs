@@ -44,6 +44,11 @@ next steps only in its own head. Now each session saves them as it goes, on the 
 | `claude` | the next Claude session | stays marked as waiting |
 | `akhil` | Akhil | money, accounts, terms, secrets, legal, public posts, customer messages |
 
+One file `<id>.json` per job (plus `state.json`, which stop was already handled). Stable: add fields, never rename one. `id` · `title` ·
+`next` (steps left, the first is next) · `waits` · `status` (`open`, `done`) · `at`, `touched` (UTC) · optional `world`, `pr`, `owner`, `read`,
+`spec` (a task as in `build-tasks.json`). Read it with `open_work.items(root)` or `list --json`; write only with `save` and `done`. Job `X` becomes
+the builder's task `T-X` (`00-hq/autoship/queue.json`) or the team's `W-X` (`00-hq/tasks/<world>.json`); when `T-X` is merged, `X` closes itself.
+
 When Claude's work stops for 40 minutes with its jobs open, `00-hq/tools/carry_on.py` (in every heartbeat) starts the builder at once
 and sends Akhil one Telegram note: what goes on, what waits. The branch is public, so keys, addresses and phone numbers are refused.
 

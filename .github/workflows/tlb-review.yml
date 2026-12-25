@@ -3,7 +3,7 @@
 name: tlb-review
 on:
   push:
-    branches: ["b4/tlb-*"]
+    branches: ["b4/tlb-*", "tlb/*"]
     paths: ["04-extensions/src/**", ".github/workflows/tlb-review.yml"]
   pull_request:
     paths: ["04-extensions/src/**"]
@@ -61,11 +61,14 @@ jobs:
       - name: Every existing Chrome test (each one runs even if an earlier one failed)
         run: |
           bad=""
-          for t in save-restore a11y load review v2 v28 newuser slop screens; do echo "::group::$t"; node tests/e2e/$t.e2e.mjs || bad="$bad $t"; echo "::endgroup::"; done
+          for t in save-restore a11y load review v2 v28 v29 phone newuser slop screens; do echo "::group::$t"; node tests/e2e/$t.e2e.mjs || bad="$bad $t"; echo "::endgroup::"; done
           [ -z "$bad" ] || { echo "failed:$bad"; exit 1; }
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: e2e-pics, path: 04-extensions/src/design/review/e2e, retention-days: 7, if-no-files-found: ignore }
   push-pictures:
     if: always() && github.event_name != 'pull_request'
-    needs: [firefox, chrome-scale]
+    needs: [firefox, chrome-scale, e2e]
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
@@ -73,7 +76,7 @@ jobs:
         with: { path: out }
       - env: { REF: "${{ github.sha }}", REPO: "${{ github.repository }}", TOKEN: "${{ github.token }}" }
         run: |
-          cd out; printf '# Tab Lifeboat review pictures\n\nFrom commit %s. Not live.\n' "$REF" > README.md
+          mkdir -p out; cd out; printf '# Tab Lifeboat review pictures\n\nFrom commit %s. Not live.\n' "$REF" > README.md
           B="shots/tlb-review-${GITHUB_REF_NAME//\//-}"; git init -q -b "$B"
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -q -m "Tab Lifeboat review pictures from $REF"

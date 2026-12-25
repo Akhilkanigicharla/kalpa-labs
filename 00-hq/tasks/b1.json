@@ -2333,7 +2333,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T09:33:23Z",
+  "updated": "2026-12-25T09:52:35Z",
   "kind": "long",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "openai/gpt-oss-20b",
@@ -2346,7 +2346,8 @@
   "tries": 1,
   "vigil_notes": "FIX:  \n- Mark answer 1 as UNVERIFIED.  \n- Mark answer 5 as UNVERIFIED.  \n- Reference “web/dashboard.html” in answer 4 for the owner dashboard.",
   "draft_prev": "1. How customers reach the bot: Customers reach the bot through the website widget, website chat, or Telegram (`01-botbhai/botbhai/README.md`).\n\n2. How to change opening hours: You can update your opening hours directly inside your setup configuration file (`01-botbhai/botbhai/README.md`).\n\n3. How to take over a chat yourself: Open `web/inbox.html` in your shared inbox to take over a chat, reply from your business number, and hand it back to the bot (`01-botbhai/botbhai/README.md`).\n\n4. How to stop reminders for one person: Reminders run hourly through `reminders.js`, and individual customer reminders can be managed directly via your owner dashboard (`01-botbhai/botbhai/README.md`).\n\n5. What happens when the internet is down: When the internet is down, incoming webhooks and cloud functions (such as Netlify Functions and Supabase) cannot process messages until the connection returns (`01-botbhai/botbhai/README.md`).",
-  "best_rank": 15
+  "best_rank": 15,
+  "last_error": "no model answered"
  },
  {
   "id": "W-bb-owner-doubts",

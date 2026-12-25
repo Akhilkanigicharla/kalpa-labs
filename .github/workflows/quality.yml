@@ -301,7 +301,8 @@ jobs:
           python -m pytest -q -rs tests/ consulting/tests/
       - name: b5 Deal Poster Bot (A18, stdlib only)
         working-directory: 05-deals/site/src/bot
-        run: python -m unittest -v test_post.py test_channel.py test_verdict.py test_affiliate.py
+        env: { DEALS_RULE: "off" }   # these cover the older layers; test_quality_gate.py tests the deal rule switched on
+        run: python -m unittest -v test_post.py test_channel.py test_verdict.py test_affiliate.py && DEALS_RULE=on python -m unittest -v test_quality_gate.py
 
   kits:
     needs: lanes

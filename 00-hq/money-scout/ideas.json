@@ -2952,7 +2952,8 @@
   "http://arxiv.org/abs/2612.37918v1",
   "http://arxiv.org/abs/2612.37911v1",
   "00-hq/research/reels-batch-2026-10-22.md",
-  "00-hq/research/reels-batch-2026-10-25.md"
+  "00-hq/research/reels-batch-2026-10-25.md",
+  "https://dev.to/sprasain1/i-built-a-free-math-practice-engine-for-kids-with-adhd-560-tests-later-it-runs-itself-4996"
  ],
  "stats": {
   "github": {
@@ -2966,7 +2967,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 15,
+   "finds": 16,
    "planned": 0,
    "wins": 0
   },

@@ -1,0 +1,14 @@
+{
+ "id": "EYES-photo-studio",
+ "title": "Photo Studio: 1 thing(s) a visitor hits (daily look 2026-12-25)",
+ "next": [
+  "the address answers 'page not found' (status 404): not deployed, or moved",
+  "picture of the page as the customer saw it: https://github.com/Akhilkanigicharla/kalpa-labs/blob/eyes-shots/photo-studio/step0.png",
+  "fix it, then start the workflow 'Brain eyes and hands' again: the job closes by itself when the page is clean"
+ ],
+ "waits": "team",
+ "world": "b2",
+ "status": "open",
+ "touched": "2026-12-25T12:02:17+00:00",
+ "at": "2026-12-25T12:02:17+00:00"
+}

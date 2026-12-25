@@ -38,6 +38,48 @@ def swap_usd(t, e, idx, size):
     return (nights + 2 * wed) * per * t.lot.values * 100.0 * size
 
 
+MIN_LOT, STEP, LOT_CAP, MIN_LOT_X, CAP_PCT = 0.01, 0.01, 0.10, 2.0, 2.0      # EA CMixEngine::Lot + inp_MixMinLotRiskX + 2% cap
+
+
+def ea_lots(t, mult, balance=10000.0, floor_mode="ea"):
+    """Lots the EA would send (A591, matches the quant task): target $ = balance x 0.25% x setup weight x sizer, rounded
+    DOWN to 0.01; below 0.01 it takes 0.01 only if that risks at most 2x the target, else no trade. floor_mode "b": 0.01
+    whenever the 1x size would have traded; "c": 0.01 on every setup."""
+    tgt = balance * 0.0025 * t.w.values * mult; per = t.risk_px.values * 100.0
+    lot = np.minimum(np.floor(tgt / per / STEP + 1e-9) * STEP, LOT_CAP)
+    small = lot < MIN_LOT; ok = MIN_LOT * per <= MIN_LOT_X * tgt
+    lot = np.where(small, np.where(ok, MIN_LOT, 0.0), lot)
+    if floor_mode in ("b", "c"):
+        t1 = balance * 0.0025 * t.w.values; one = np.floor(t1 / per / STEP + 1e-9) * STEP
+        one_trades = (one >= MIN_LOT) | (MIN_LOT * per <= MIN_LOT_X * t1)
+        lot = np.where((lot == 0) & (one_trades if floor_mode == "b" else True), MIN_LOT, lot)
+    return lot
+
+
+def capped(t, lot, e_idx, idx, balance):
+    """Drop trades that would push open stop risk past 2% of the balance (EA cap), in time order."""
+    risk = lot * t.risk_px.values * 100.0; keep = lot > 0; ends = idx[e_idx]; open_ = []
+    for j in np.argsort(t.t_in.values, kind="stable"):
+        if not keep[j]:
+            continue
+        now = t.t_in.values[j]; open_ = [(e, r) for e, r in open_ if e > now]
+        if sum(r for _, r in open_) + risk[j] > CAP_PCT / 100.0 * balance:
+            keep[j] = False; continue
+        open_.append((ends[j], risk[j]))
+    return np.where(keep, lot, 0.0)
+
+
+def lot_row(t, r, e, lot, mask, idx):
+    m = mask & (lot > 0); risk = lot * t.risk_px.values * 100.0
+    sw = swap_usd(t, e, idx, lot / np.where(t.lot.values > 0, t.lot.values, 1))
+    usd = (r * risk - sw)[m]; c2 = usd - (20.0 * lot)[m]
+    out = dict(trades=int(m.sum()), largest_risk_usd=round(float(risk[m].max()), 2) if m.any() else 0, typical_risk_usd=round(float(np.median(risk[m])), 2) if m.any() else 0)
+    for tag, v in (("normal", usd), ("double", c2)):
+        ser = pd.Series(v, index=pd.DatetimeIndex(idx[e][m])).sort_index(); eq = ser.cumsum().values
+        out[tag] = dict(usd=round(float(v.sum())), max_dd=round(float((np.maximum.accumulate(eq) - eq).max())) if len(eq) else 0)
+    return out
+
+
 def table_row(t, r, e, size, mask, idx):
     lotk = t.risk_px.values * t.lot.values * 100.0 * size
     usd = (r * lotk - swap_usd(t, e, idx, size))[mask]; c2 = usd - (20.0 * t.lot.values * size)[mask]
@@ -59,7 +101,7 @@ def floor_compare(t, r, e, size, mask, idx, start=9748.40, floor=9300.0):
     lotk = t.risk_px.values * t.lot.values * 100.0 * size
     c2 = (r * lotk - 20.0 * t.lot.values * size - swap_usd(t, e, idx, size))[mask]
     s = pd.Series(c2, index=pd.DatetimeIndex(idx[e][mask])).sort_index(); eq = start + s.cumsum()
-    yrs = s.groupby(s.index.year).sum(); out = {"no floor": dict(end=round(float(eq.iloc[-1])), lowest=round(float(eq.min())),
+    yrs = s.groupby(s.index.year).sum(); out = {"no floor": dict(end=round(float(eq.iloc[-1])), lowest=round(float(eq.min())), lowest_on=str(eq.idxmin().date()),
           worst_drop=round(float((eq.cummax() - eq).max())), worst_year=round(float(yrs.min())), worst_year_is=int(yrs.idxmin()))}
     hit = np.flatnonzero(eq.values <= floor)
     if len(hit):
@@ -113,6 +155,25 @@ def main(path):
                 print("FLOOR", name, json.dumps(floor_compare(t, r, e, size, test, idx)), flush=True)
             for span, mk in (("2018-2026", test), ("2018-2024", early), ("2025-2026 weak check, seen twice", weak)):
                 print("TABLE", mode, "|", name, "|", span, json.dumps(table_row(t, r, e, size, mk, idx)), flush=True)
+    # A591: broker lots (rounded down to 0.01, min-lot rule, 2% cap) for the corrected table, and the sizer lot table
+    R, P, E, K, B = res["v2.5"]; closed = np.maximum(E["A"], E["B"])
+    spans = [(closed < np.datetime64(f"{y}-01-01"), (tin >= np.datetime64(f"{y}-01-01")) & (tin < np.datetime64(f"{y + 1}-01-01")))
+             for y in range(2018, 2027)]
+    eb = FB.system(base.values, R, P, E, ["A", "B"], spans, sized=False); ebs = FB.system(base.values, R, P, E, ["A", "B"], spans, sized=True)
+    test = tin >= np.datetime64("2018-01-01"); one = np.ones(len(t))
+    for name, (r, ee, mult) in {"his rule (exit A)": (R["A"], E["A"], one), "v2.2 (exit B)": (R["B"], E["B"], one),
+                                "exit brain (A or B)": (eb[0], eb[2], one), "exit brain + lot sizer": (ebs[0], ebs[2], ebs[3])}.items():
+        e = np.minimum(np.searchsorted(idx, ee), len(idx) - 1)
+        lot = capped(t, ea_lots(t, mult), e, idx, 10000.0)
+        for span, mk in (("2018-2026", test), ("2018-2024", test & (tin < np.datetime64("2025-01-01"))), ("2025-2026 weak check, seen twice", tin >= np.datetime64("2025-01-01"))):
+            print("LOTTABLE", name, "|", span, json.dumps(lot_row(t, r, e, lot, mk, idx)), flush=True)
+        bal = 9748.40 + np.cumsum(pd.Series((r * lot * t.risk_px.values * 100.0 - 20.0 * lot)[test], index=pd.DatetimeIndex(idx[e][test])).sort_index())
+        print("LOWEST", name, json.dumps(dict(start="2018-01-01 at 9748.40, double costs, broker lots", lowest=round(float(bal.min())), on=str(bal.idxmin().date()),
+              end=round(float(bal.iloc[-1])))), flush=True)
+    last12 = tin >= np.datetime64("2025-12-25"); e = np.minimum(np.searchsorted(idx, ebs[2]), len(idx) - 1)
+    for tag, fm in (("a) as now", "ea"), ("b) 0.01 when the 1x size would have traded", "b"), ("c) 0.01 on every setup, 2% cap", "c")):
+        lot = capped(t, ea_lots(t, ebs[3], 9748.40, fm), e, idx, 9748.40)
+        print("SIZERTABLE", tag, json.dumps(lot_row(t, ebs[0], e, lot, last12, idx)), flush=True)
     # leftovers and gaps, v2.5, his rule and v2.2
     R, P, E, K, B = res["v2.5"]
     lotk = t.risk_px.values * t.lot.values * 100.0

@@ -108,4 +108,4 @@ def test_brain_clock_is_server_time():
     in 13,348), so the EA must not shift the entry time to UTC."""
     eb = (SRC / "Execution" / "CExitBrain.mqh").read_text()
     feat = eb.split("static bool Features(", 1)[1][:900]
-    assert "TimeToStruct(t_open, u);" in feat and "TimeGMT()" not in feat
+    assert "TimeToStruct(CClock::ResearchTime(t_open), u);" in feat and "TimeGMT()" not in feat

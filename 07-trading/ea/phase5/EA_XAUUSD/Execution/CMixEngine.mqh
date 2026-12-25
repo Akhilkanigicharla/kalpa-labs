@@ -478,7 +478,7 @@ private:
       ArrayResize(x, MLG_NF); ArrayResize(nan, MLG_NF); ArrayInitialize(x, 0.0); ArrayInitialize(nan, false);
       MqlRates c1[]; if(CopyRates(EA_SYMBOL, PERIOD_M1, ti - 60, 1, c1) < 1) return false;
       double c0 = c1[0].close;
-      MqlDateTime mt; TimeToStruct(ti, mt);
+      MqlDateTime mt; TimeToStruct(CClock::ResearchTime(ti), mt);   // A590: research clock (New York + 7)
       x[0] = mc; x[1] = side; x[2] = (mt.hour < 10) ? 0 : ((mt.hour < 16) ? 1 : 2); x[3] = mt.hour; x[4] = (mt.day_of_week + 6) % 7;
       x[5] = dist;
       //--- daily inputs from completed days before ti's day

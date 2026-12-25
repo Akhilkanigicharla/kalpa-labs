@@ -17,6 +17,7 @@
 #define KALPA_EXITBRAIN_MQH
 
 #include "CExitBrainModel.mqh"
+#include "../Core/CClock.mqh"          // A590
 
 input int inp_MixExitBrain = 0;   // A573 (v2.3): 1 = the ML brain picks Akhil's rule or v2.2 for each trade (0 = off)
 
@@ -95,8 +96,8 @@ public:
       int code = -1;
       for(int i = 0; i < ArraySize(m_setups); i++) if(m_setups[i] == name) { code = i; break; }
       if(code < 0) return false;
-      //--- A590: trained on the broker SERVER clock (the trade list's hour 0 is the daily break), so no UTC shift
-      MqlDateTime u; TimeToStruct(t_open, u);
+      //--- A590: trained on the research clock, New York + 7 (the trade list's hour 0 is the daily break), not UTC
+      MqlDateTime u; TimeToStruct(CClock::ResearchTime(t_open), u);
       x[0] = code; x[1] = s; x[2] = u.hour; x[3] = (u.day_of_week + 6) % 7;
       int k15 = iBarShift(EA_SYMBOL, PERIOD_M15, t_open, false), s0 = iBarShift(EA_SYMBOL, PERIOD_M1, t_open, false);
       double atr = 0.0; int got = 0;

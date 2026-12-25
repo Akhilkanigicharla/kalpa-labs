@@ -6,9 +6,8 @@
 name: Marketing autopilot
 on:
   schedule:
-    - cron: "30 0 * * *"      # 06:00 IST: write tomorrow's and the next day's posts, send the cards
-    - cron: "30 12 * * *"     # 18:00 IST: redo drafts he asked for, send their cards
-    - cron: "15,45 1-17 * * *"  # every 30 min, 06:45-23:15 IST: read his taps and post approved items
+    # plan (06:00, 18:00 IST) and cycle (every 30 min) are started on time by the Oracle timer
+    # (00-hq/n8n-oracle/kalpa_timer.py); GitHub's own cron ran 4 of ~36 slots on 24 Dec. oracle-backup.yml covers misses.
     - cron: "0 4 * * 1"       # Monday 09:30 IST: refresh the 60-day Instagram/Threads tokens
   workflow_dispatch:
     inputs:

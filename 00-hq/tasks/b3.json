@@ -3967,5 +3967,56 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/W-tracker-parent-page.md"
+ },
+ {
+  "id": "W-first-product-pm-kits",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Product manager, exam kits (Product): What the first paid kit must have that the free tracker does not",
+  "details": "Sir said a kit goes on sale only when it is worth more than the free tracker. List what the tracker gives, what the GATE kit adds today, and the gaps, biggest first. read: 03-kits/gate-2027/README.md, 03-kits/README.md, 03-kits/ACCEPTANCE.md proof: a gap list with an accept or reject line for each checked by: product-gate target: money; product: GATE CS 2027 kit; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "03-kits/gate-2027/README.md",
+   "03-kits/README.md",
+   "03-kits/ACCEPTANCE.md"
+  ],
+  "created": "2026-12-25T12:48:28+00:00",
+  "role": "product-pm-kits",
+  "checker": "product-gate",
+  "proof": "a gap list with an accept or reject line for each",
+  "updated": "2026-12-25T13:45:37Z",
+  "kind": "reasoning",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Mark the features “Full 120‑day day‑by‑day breakdown”, “Automated progress bars or charts”, and “Direct links to study notes/PDFs” as **UNVERIFIED**.  \n- Replace the “REJECT” status with **UNVERIFIED** for those gaps.  \n- Keep the verified feature “Ability to mark syllabus lines as ‘Done’” as **PASS** or remove the status column if preferred.  \n- Ensure the table only lists features that the paid kit must have over the free tracker, without extra status labels.",
+  "draft_prev": "Defining the value gap between the free GATE 2027 Lite tracker and the ₹199 paid Kit.\n\n### Comparison\n*   **Free Tracker (Lite):** View-only access to the syllabus and schedule (`03-kits/gate-2027/README.md`).\n*   **GATE Kit (₹199):** Personalizable access via `/copy` link for active use (`03-kits/gate-2027/README.md`).\n\n### Gap List (Requirements for ₹199 Value)\nTo ensure the Kit is \"worth more\" than the free tracker, the following gaps must be closed.\n\n| Gap | Requirement | Status (Checked by Product) |\n| :--- | :--- | :--- |\n| **1. Interactive Tracking** | Ability to mark syllabus lines as \"Done\" | **REJECT** (Lite is view-only; Kit editability unverified) |\n| **2. Schedule Granularity** | Full 120-day day-by-day breakdown | **REJECT** (Syllabus tracing is PASS, but schedule depth unverified) |\n| **3. Visual Feedback** | Automated progress bars or charts | **REJECT** (Not mentioned in README) |\n| **4. Resource Mapping** | Direct links to study notes/PDFs | **REJECT** (Not mentioned in README) |\n\n**Success Metric:** Conversion rate from Lite (Free) to Kit (₹199).\n\n### Acceptance\n- [ ] Kit allows user input/marking of progress via `/copy` link.\n- [ ] Kit contains the full 120-day granular schedule.\n- [ ] Kit includes at least one visual progress indicator.\n- [ ] Kit includes links to relevant study resources.",
+  "best_rank": 19
+ },
+ {
+  "id": "W-first-content-qbank",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Question bank author (Content): Ten original practice questions for one GATE CS topic",
+  "details": "Ten new questions with answers, steps and the syllabus line each one tests. No question copied from any paper. read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md proof: every answer worked out in steps checked by: content-fact-checker target: quality; product: GATE CS 2027 kit; first job from the company room, 25 Dec",
+  "status": "todo",
+  "read": [
+   "03-kits/gate-2027/README.md",
+   "03-kits/ACCEPTANCE.md"
+  ],
+  "created": "2026-12-25T12:49:28+00:00",
+  "role": "content-qbank",
+  "checker": "content-fact-checker",
+  "proof": "every answer worked out in steps",
+  "updated": "2026-12-25T13:46:22Z",
+  "last_error": "no model answered"
  }
 ]

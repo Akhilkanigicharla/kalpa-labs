@@ -519,7 +519,7 @@
   "role": "qa-exploratory",
   "checker": "qa-regression-gate",
   "proof": "a numbered list where every stop quotes the page",
-  "updated": "2026-12-25T17:53:22Z",
+  "updated": "2026-12-25T18:22:56Z",
   "last_error": "no model answered"
  },
  {

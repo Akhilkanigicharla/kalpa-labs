@@ -6,7 +6,7 @@ jobs:
   go:
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy: { fail-fast: false, matrix: { part: [run, sfx, voice] } }
+    strategy: { fail-fast: false, matrix: { part: [run] } }
     steps:
       - uses: actions/checkout@v4
       - run: bash 08-microapps/map-story/tools/trip/media/${{ matrix.part }}.sh

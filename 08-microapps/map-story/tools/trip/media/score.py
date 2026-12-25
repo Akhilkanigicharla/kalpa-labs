@@ -7,7 +7,7 @@ FREE = """upbeat/Inspiration|upbeat/Inventing Flight|upbeat/Happy Whistling Ukul
 for n in FREE: C.append(("freepd", n, "https://archive.org/download/freepd/" + urllib.parse.quote(n + ".mp3")))
 h = open("out/mixkit_travel.html").read()
 for m in re.finditer(r'"@type":"MusicRecording","name":"(.*?)","genre":"(.*?)","byArtist":"(.*?)".*?"url":"(https://assets[^"]+mp3)"', h): C.append(("mixkit", f"{m[1]} / {m[3]} / {m[2]}", m[4]))
-for who in ("Komiku", "HoliznaCC0", "Holizna", "Loyalty Freak Music"):   # artists who release under CC0
+for who in ("Komiku", "HoliznaCC0", "Holizna"):   # artists who release under CC0
     try:
         r = json.loads(get("https://archive.org/advancedsearch.php?q=" + urllib.parse.quote(f'creator:"{who}" AND mediatype:audio') + "&fl[]=identifier&fl[]=licenseurl&fl[]=title&rows=60&output=json"))["response"]["docs"]
         ok = [d for d in r if "publicdomain/zero" in d.get("licenseurl", "")]; print(who, len(r), "CC0:", [d["identifier"] for d in ok][:40])
@@ -31,16 +31,16 @@ for i, p in enumerate(P):
     try:
         y, _ = librosa.load(p, sr=48000, mono=True, duration=150)
         seg = [y[int(s*48000):int((s+10)*48000)] for s in np.linspace(5, max(6, len(y)/48000-12), 4)]; seg = [s for s in seg if len(s) == 480000]
-        with torch.no_grad(): L = M(**pr(text=flat, audios=seg, sampling_rate=48000, return_tensors="pt", padding=True)).logits_per_audio.mean(0).numpy()
+        with torch.no_grad(): L = M(**pr(text=flat, audio=seg, sampling_rate=48000, return_tensors="pt", padding=True)).logits_per_audio.mean(0).numpy()
         S = {k: float(np.max([L[j] for j in range(len(flat)) if keys[j] == k])) for k in T}
         sp = np.abs(librosa.stft(y[:48000*60])) ** 2; fr = librosa.fft_frequencies(sr=48000); air = float(10*np.log10(sp[fr > 10000].sum() / sp.sum() + 1e-9))
         tempo = float(np.atleast_1d(librosa.beat.beat_track(y=y[:48000*60], sr=48000)[0])[0])
         rows.append(dict(i=i, src=C[i][0], name=C[i][1], url=C[i][2], air=round(air, 1), bpm=round(tempo), sec=round(len(y)/48000), **{k: round(v, 2) for k, v in S.items()}))
     except Exception as e: print("err", C[i][1], e)
 json.dump(rows, open("out/scores.json", "w"), indent=0)
-keep = set()
+keep = {i for i, c in enumerate(C) if P[i] and c[1] in ('upbeat/Inspiration', 'upbeat/Inventing Flight', 'upbeat/Be Chillin', 'epic/Adventure', 'scoring/Travelers Notebook')}
 for k in ("travel", "chill", "cinema"):
     r = sorted(rows, key=lambda r: r["bad"] * .6 - r[k]); print("\n##", k)
     for x in r[:9]: print(x["src"][:14], x["name"][:60], x[k], x["bad"], x["air"], x["bpm"])
-    keep |= {x["i"] for x in [x for x in r if x["src"] != "mixkit"][:4]}
+    keep |= {x["i"] for x in [x for x in r if x["src"] != "mixkit"][:5]}
 for i in keep: subprocess.run(["cp", P[i], "out/top/%s.mp3" % re.sub(r"[^\w-]+", "_", C[i][1].replace(".mp3", ""))])

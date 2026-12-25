@@ -35,7 +35,8 @@ const IGNORE = new Set(["reaction", "system", "unsupported", "ephemeral", "reque
 function validSignature(event) {
   const secret = process.env.WA_APP_SECRET;
   if (!secret) return L.unsignedAllowed(); // only for the first local test; ignored on any deployed function
-  const sig = event.headers["x-hub-signature-256"] || "";
+  const h = event.headers || {};
+  const sig = h["x-hub-signature-256"] || h["X-Hub-Signature-256"] || "";
   const raw = event.isBase64Encoded ? Buffer.from(event.body, "base64") : Buffer.from(event.body || "");
   const expected = "sha256=" + crypto.createHmac("sha256", secret).update(raw).digest("hex");
   return sig.length === expected.length && crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expected));
@@ -176,7 +177,12 @@ exports.handler = async (event) => {
   }
   if (event.httpMethod !== "POST") return L.json(405, { error: "method" });
   if (!validSignature(event)) return L.json(401, { error: "bad signature" });
-  const body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, "base64").toString() : event.body || "{}");
+  let body;
+  try {
+    body = JSON.parse(event.isBase64Encoded ? Buffer.from(event.body, "base64").toString() : event.body || "{}");
+  } catch (e) {
+    return L.json(400, { error: "bad json" });
+  }
   let retry = false;
   for (const entry of body.entry || []) for (const change of entry.changes || []) {
     const v = change.value || {}; const pnid = v.metadata && v.metadata.phone_number_id;

@@ -30,6 +30,9 @@ const inbound = (msg, from = "919812345678") => {
   }
   const bad = await handler({ httpMethod: "POST", headers: { "x-hub-signature-256": "sha256=00" }, body: "{}" });
   assert.strictEqual(bad.statusCode, 401); console.log("  ✓ rejects forged signature");
+  const badJson = "{not-json";
+  const capSig = await handler({ httpMethod: "POST", headers: { "X-Hub-Signature-256": sign(badJson) }, body: badJson });
+  assert.strictEqual(capSig.statusCode, 400); assert.strictEqual(JSON.parse(capSig.body).error, "bad json"); console.log("  ✓ accepts X-Hub-Signature-256 header and returns 400 on malformed JSON");
 
   await inbound({ type: "text", text: { body: "hi" } });
   assert.strictEqual(sent.list[0].interactive.type, "list"); assert.match(sent.list[0].interactive.body.text, /I'm Meera/); console.log("  ✓ menu sent as WhatsApp list, persona introduced");

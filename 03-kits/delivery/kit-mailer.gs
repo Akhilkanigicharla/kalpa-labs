@@ -43,38 +43,46 @@ function doPost(e) {
     var links = (Array.isArray(b.links) ? b.links : []).slice(0, 8).filter(function (l) { return l && LINK.test(String(l.url)); });
     if (to.length > 254 || !EMAIL.test(to) || !PID.test(pid) || !kit || !links.length) return out_({ ok: false, error: 'bad_request' });
     var rm = REVIEW.exec(String(b.review || '')), review = rm && rm[1] === pid ? rm[0] : '';
-    var cache = CacheService.getScriptCache();
-    if (cache.get('sent:' + pid)) return out_({ ok: true, duplicate: true, left: MailApp.getRemainingDailyQuota() });
-    if (MailApp.getRemainingDailyQuota() < 1) return out_({ ok: false, error: 'quota' });
+    var lock = (typeof LockService !== 'undefined' && LockService.getScriptLock) ? LockService.getScriptLock() : null;
+    if (lock) lock.waitLock(10000);
+    try {
+      var props = PropertiesService.getScriptProperties();
+      var cache = CacheService.getScriptCache();
+      if (cache.get('sent:' + pid) || (props.getProperty && props.getProperty('sent:' + pid) === '1')) return out_({ ok: true, duplicate: true, left: MailApp.getRemainingDailyQuota() });
+      if (MailApp.getRemainingDailyQuota() < 1) return out_({ ok: false, error: 'quota' });
 
-    var text = ['Hi,', '', 'Thank you for buying the ' + kit + ' from Kalpa Labs. Here is your kit:', ''];
-    var rows = '';
-    links.forEach(function (l) {
-      var name = clean_(l.name, 80) || kit;
-      text.push(name + ': ' + l.url);
-      rows += '<p style="margin:16px 0"><a href="' + esc_(l.url) + '" style="display:inline-block;background:#2F6A3A;color:#ffffff;'
-        + 'padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Open your ' + esc_(name) + '</a></p>'
-        + '<p style="margin:0 0 8px;font-size:13px;color:#5A6152">If the button does not work, copy this link: ' + esc_(l.url) + '</p>';
-    });
-    text = text.concat(['', 'The link opens your own copy in Google Sheets. Keep this email: the link works on any device.', '',
-      'Payment ID (your receipt): ' + pid,
-      'If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can\'t, or you prefer, we refund in full.',
-      'Questions? Just reply to this email.']);
-    if (review) text = text.concat(['', ASK, 'Rate the kit: ' + review, ASK_NOTE]);
-    text = text.concat(['', 'Kalpa Labs']);
-    var html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1E2A1F;max-width:560px">'
-      + '<p>Hi,</p><p>Thank you for buying the <b>' + esc_(kit) + '</b> from Kalpa Labs. Here is your kit:</p>' + rows
-      + '<p>The link opens your own copy in Google Sheets. Keep this email: the link works on any device.</p>'
-      + '<p><b>Payment ID (your receipt):</b> ' + esc_(pid) + '</p>'
-      + '<p style="font-size:13px;color:#5A6152">If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can\'t, or you prefer, we refund in full. '
-      + 'Questions? Just reply to this email.</p>'
-      + (review ? '<p>' + esc_(ASK) + '</p><p><a href="' + esc_(review) + '">Rate the kit</a></p>'
-        + '<p style="font-size:13px;color:#5A6152">' + esc_(ASK_NOTE) + '</p>' : '')
-      + '<p>Kalpa Labs</p></div>';
+      var text = ['Hi,', '', 'Thank you for buying the ' + kit + ' from Kalpa Labs. Here is your kit:', ''];
+      var rows = '';
+      links.forEach(function (l) {
+        var name = clean_(l.name, 80) || kit;
+        text.push(name + ': ' + l.url);
+        rows += '<p style="margin:16px 0"><a href="' + esc_(l.url) + '" style="display:inline-block;background:#2F6A3A;color:#ffffff;'
+          + 'padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:bold">Open your ' + esc_(name) + '</a></p>'
+          + '<p style="margin:0 0 8px;font-size:13px;color:#5A6152">If the button does not work, copy this link: ' + esc_(l.url) + '</p>';
+      });
+      text = text.concat(['', 'The link opens your own copy in Google Sheets. Keep this email: the link works on any device.', '',
+        'Payment ID (your receipt): ' + pid,
+        'If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can\'t, or you prefer, we refund in full.',
+        'Questions? Just reply to this email.']);
+      if (review) text = text.concat(['', ASK, 'Rate the kit: ' + review, ASK_NOTE]);
+      text = text.concat(['', 'Kalpa Labs']);
+      var html = '<div style="font-family:Arial,sans-serif;font-size:15px;line-height:1.5;color:#1E2A1F;max-width:560px">'
+        + '<p>Hi,</p><p>Thank you for buying the <b>' + esc_(kit) + '</b> from Kalpa Labs. Here is your kit:</p>' + rows
+        + '<p>The link opens your own copy in Google Sheets. Keep this email: the link works on any device.</p>'
+        + '<p><b>Payment ID (your receipt):</b> ' + esc_(pid) + '</p>'
+        + '<p style="font-size:13px;color:#5A6152">If the link fails or a formula is wrong, tell us within 7 days of paying. We fix it within 48 hours; if we can\'t, or you prefer, we refund in full. '
+        + 'Questions? Just reply to this email.</p>'
+        + (review ? '<p>' + esc_(ASK) + '</p><p><a href="' + esc_(review) + '">Rate the kit</a></p>'
+          + '<p style="font-size:13px;color:#5A6152">' + esc_(ASK_NOTE) + '</p>' : '')
+        + '<p>Kalpa Labs</p></div>';
 
-    MailApp.sendEmail({ to: to, subject: 'Your Kalpa kit: ' + kit, body: text.join('\n'), htmlBody: html, name: 'Kalpa Labs', replyTo: SUPPORT });
-    cache.put('sent:' + pid, '1', 21600);
-    return out_({ ok: true, left: MailApp.getRemainingDailyQuota() });
+      MailApp.sendEmail({ to: to, subject: 'Your Kalpa kit: ' + kit, body: text.join('\n'), htmlBody: html, name: 'Kalpa Labs', replyTo: SUPPORT });
+      cache.put('sent:' + pid, '1', 21600);
+      if (props.setProperty) props.setProperty('sent:' + pid, '1');
+      return out_({ ok: true, left: MailApp.getRemainingDailyQuota() });
+    } finally {
+      if (lock) lock.releaseLock();
+    }
   } catch (err) {
     return out_({ ok: false, error: 'script_error' });   // no details: the caller logs only this word
   }

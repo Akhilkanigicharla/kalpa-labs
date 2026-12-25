@@ -1,0 +1,11 @@
+{
+ "id": "MKT-REDO",
+ "title": "Free agents redo the Tab Lifeboat FAQ, outreach, SEO page",
+ "next": [
+  "read branch agents-redo-preview after the tmp/b4-redo run; bring the three pieces as made, with claims-check.txt; then delete branch tmp/b4-redo"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T12:45:38+00:00",
+ "at": "2026-12-25T12:45:38+00:00"
+}

@@ -36,7 +36,15 @@ jobs:
       - run: python3 -u research/gq_run.py prep /tmp/oanda_m1.parquet /tmp/oanda_m1_vol.parquet /tmp/gq /tmp/macro.csv
       - name: Candle, chart-pattern and order-block filters T0042-T0044 (first run with prices)
         continue-on-error: true
-        run: python3 -u research/reel_patterns_ob.py /tmp/oanda_m1.parquet | tail -c 60000
+        run: |
+          python3 -u research/reel_patterns_ob.py /tmp/oanda_m1.parquet > /tmp/ob.log 2>&1 || tail -20 /tmp/ob.log
+          python3 - <<'PY'
+          import json, glob
+          for f in glob.glob("reports/*patterns-ob*.json") + glob.glob("reports/*orderblock*.json"):
+              d = json.load(open(f)).get("price_mode"); print("FILE", f)
+              for k, v in (d.items() if isinstance(d, dict) else []):
+                  print("T4X", k, json.dumps(v)[:1500] if isinstance(v, dict) else v)
+          PY
       - uses: actions/upload-artifact@v4
         with: { name: gq-prep, path: /tmp/gq, retention-days: 7 }
   predict:

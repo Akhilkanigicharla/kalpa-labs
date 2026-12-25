@@ -11,8 +11,8 @@
 | 4 | [W-tracker-parent-page](W-tracker-parent-page.md) Study tracker: one page that tells a student why to open it every day | b3 | Kavi | 5/5/5/5 |  | 0 d |
 | 5 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 4 d |
 | 6 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 49 d |
-| 7 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 48 d |
-| 8 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 48 d |
+| 7 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 49 d |
+| 8 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 49 d |
 | 9 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 17 d |
 | 10 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 19 d |
 | 11 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 20 d |

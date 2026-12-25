@@ -2,10 +2,10 @@
  "id": "gate-kit",
  "title": "GATE CS 2027 kit: the first exam kit worth paying for (his yes to build is given)",
  "next": [
-  "mock 1 is checked twice; write mocks 2 to 5 and the topic notes in the private project folder, check every answer by code and by a second reader, then show him. Nothing on sale before that"
+  "mock 1 is checked twice; write mocks 2 and 3 and the ten subject tests in the private project folder, check every answer by code and by a second reader, then show him. Nothing on sale before that"
  ],
  "waits": "claude",
  "status": "open",
- "touched": "2026-12-25T07:15:55+00:00",
+ "touched": "2026-12-25T07:20:45+00:00",
  "at": "2026-12-25T07:15:55+00:00"
 }

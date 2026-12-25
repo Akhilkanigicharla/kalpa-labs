@@ -2793,7 +2793,7 @@
   "owner": "Disha",
   "title": "What stops a stranger paying today, product by product",
   "details": "For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft references non‑file sources, includes potentially invented prices, and does not list the specific file for each product as required.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/status/money-loop.json",
    "00-hq/agents/company-facts.md",
@@ -2803,10 +2803,10 @@
   "role": "product-analyst",
   "checker": "product-gate",
   "proof": "a table whose every row names a file",
-  "updated": "2026-12-25T10:55:10Z",
+  "updated": "2026-12-25T11:22:14Z",
   "kind": "reasoning",
-  "model": "gemini-3.6-flash",
-  "vmodel": "glm-4.7-flash",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
@@ -2815,8 +2815,7 @@
   },
   "tries": 1,
   "output": "00-hq/knowledge/W-first-sale-gaps.md",
-  "editor_fix": 1,
-  "last_error": "no model answered"
+  "editor_fix": 1
  },
  {
   "id": "W-first-reply-set",
@@ -2834,7 +2833,7 @@
   "role": "cs-support",
   "checker": "cs-gate",
   "proof": "eight drafts, each fact from the files",
-  "updated": "2026-12-25T09:45:54Z",
+  "updated": "2026-12-25T11:23:07Z",
   "kind": "copy",
   "model": "gemini-3.6-flash",
   "vmodel": "facts_check",
@@ -2850,6 +2849,7 @@
   "best_rank": 16,
   "lint_last": [
    "trust claim \"We never store or share personal details beyond what i\" needs proof in the repo files (cut it or mark it UNVERIFIED)"
-  ]
+  ],
+  "last_error": "no model answered"
  }
 ]

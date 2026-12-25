@@ -2,7 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
-import { handleFetch, runCheck, decide, authorized, parseBeat, MAX_STATE, answerText, AI_MODELS } from "./lib.js";
+import { handleFetch, runCheck, decide, authorized, parseBeat, MAX_STATE, answerText, AI_MODELS, githubRun, OIDC_ISS, OIDC_AUD } from "./lib.js";
 
 function fakeD1() {
   const s = new DatabaseSync(":memory:");
@@ -127,4 +127,44 @@ await t("answerText reads the three shapes", () => {
 await t("worker.js has only a default export", () => {
   const src = readFileSync(new URL("./worker.js", import.meta.url), "utf8");
   assert.equal((src.match(/^export /gm) || []).length, 1); assert.match(src, /^export default/m); });
+await t("usage: calls add up per caller, a day refusal closes the model, bad input refused, no key no entry", async () => {
+  const e = env(), now = Date.UTC(2026, 11, 25, 13, 0);
+  const post = (u, key = KEY) => handleFetch(req("/usage", { method: "POST", key, body: JSON.stringify(u) }), e, now);
+  const one = { day: "2026-12-25", key: "GROQ_API_KEY", model: "openai/gpt-oss-120b", who: "agents-b8", calls: 1, tok_in: 900, tok_out: 300 };
+  assert.equal((await post(one)).status, 204);
+  assert.equal((await post(one)).status, 204);
+  assert.equal((await post({ ...one, who: "brain", calls: 0, refused: 1, closed_until: now / 1000 + 3600 })).status, 204);
+  assert.equal((await post({ ...one, key: "bad key" })).status, 400);
+  assert.equal((await post({ ...one, closed_until: now / 1000 + 9 * 86400 })).status, 204);  // a far-off close is ignored
+  assert.equal((await post(one, "x".repeat(40))).status, 404);
+  const r = await (await handleFetch(req("/usage?day=2026-12-25"), e, now)).json();
+  const teams = r.rows.find((x) => x.who === "agents-b8"), brain = r.rows.find((x) => x.who === "brain");
+  assert.equal(teams.calls, 3); assert.equal(teams.tok_in, 2700); assert.equal(teams.closed_until, 0);
+  assert.equal(brain.refused, 1); assert.equal(brain.closed_until, now / 1000 + 3600);
+  assert.equal((await handleFetch(req("/usage"), e, now)).status, 400);
+  await runCheck(e, Date.UTC(2027, 0, 20), async () => ({ ok: true }));  // two weeks on: the old count is gone
+  assert.equal((await (await handleFetch(req("/usage?day=2026-12-25"), e, now)).json()).rows.length, 0); });
+await t("usage: a GitHub run of our repo signs with its OIDC token; a pull request, a stranger's repo or a bad signature does not", async () => {
+  const { publicKey, privateKey } = await crypto.subtle.generateKey({ name: "RSASSA-PKCS1-v1_5", modulusLength: 2048,
+    publicExponent: new Uint8Array([1, 0, 1]), hash: "SHA-256" }, true, ["sign", "verify"]);
+  const jwk = { ...(await crypto.subtle.exportKey("jwk", publicKey)), kid: "k1" };
+  const now = Date.UTC(2026, 11, 25, 13, 0), sec = now / 1000;
+  const enc = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const sign = async (claims, kid = "k1") => {
+    const head = enc({ alg: "RS256", kid }), body = enc({ iss: OIDC_ISS, aud: OIDC_AUD, repository: "o/r", event_name: "schedule",
+      nbf: sec - 10, exp: sec + 300, ...claims });
+    const sig = Buffer.from(await crypto.subtle.sign("RSASSA-PKCS1-v1_5", privateKey, new TextEncoder().encode(head + "." + body))).toString("base64url");
+    return head + "." + body + "." + sig; };
+  const e = { ...env(), GITHUB_REPO: "o/r" }, jwks = async () => ({ keys: [jwk] });
+  const u = JSON.stringify({ day: "2026-12-25", key: "GEMINI_API_KEY", model: "gemma-4-31b-it", who: "agents-b1", calls: 1 });
+  const post = async (tok) => (await handleFetch(new Request("https://w.example/usage", { method: "POST", body: u,
+    headers: { authorization: "Bearer " + tok } }), e, now, jwks)).status;
+  assert.equal(await post(await sign({})), 204);
+  assert.equal(await post(await sign({ event_name: "pull_request" })), 404);
+  assert.equal(await post(await sign({ repository: "stranger/r" })), 404);
+  assert.equal(await post(await sign({ exp: sec - 1 })), 404);
+  assert.equal(await post((await sign({})).slice(0, -4) + "AAAA"), 404);
+  const beat = (await handleFetch(new Request("https://w.example/state", { headers: { authorization: "Bearer " + (await sign({})) } }), e, now, jwks)).status;
+  assert.equal(beat, 404);  // the token opens only the AI count, never the brain's state
+  assert.equal(await githubRun(new Request("https://w.example/usage"), e, now, jwks), null); });
 console.log(`brain-watch: ${ok} checks passed`);

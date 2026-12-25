@@ -85,6 +85,43 @@ def team_day(files, now=None):
     return out
 
 
+def live_day(rows, now=None):
+    """The same shape from the shared count in the brain-watch Worker (ai_count.py): every caller but the brain itself
+    (the brain counts its own calls), and a model a provider closed for the day stays closed until that time."""
+    now = now or now_utc()
+    out = {"calls": {}, "tokens": {}, "neurons": 0.0, "or_calls": 0, "closed": {}}
+    for r in rows or []:
+        k = f"{r['key']}|{r['model']}"
+        if r.get("closed_until") and r["closed_until"] > now.timestamp():
+            until = datetime.fromtimestamp(r["closed_until"], timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            out["closed"][k] = max(until, out["closed"].get(k, ""))
+        if r.get("who") == "brain":
+            continue
+        n, tin, tout = int(r.get("calls") or 0), int(r.get("tok_in") or 0), int(r.get("tok_out") or 0)
+        out["calls"][k] = out["calls"].get(k, 0) + n
+        t = out["tokens"].setdefault(k, [0, 0])
+        t[0], t[1] = t[0] + tin, t[1] + tout
+        if r["key"] == CF:
+            out["neurons"] += neurons(r["model"], tin / max(1, n), tout / max(1, n)) * n if (tin or tout) else CF_GUESS * n
+        if r["key"] == OR:
+            out["or_calls"] += n
+    return out
+
+
+def larger(a, b):
+    """The larger count of each kind: the teams' files and the shared count overlap, so they are never added."""
+    out = {"calls": dict(a["calls"]), "tokens": {k: list(v) for k, v in a["tokens"].items()}, "neurons": max(a["neurons"], b["neurons"]),
+           "or_calls": max(a["or_calls"], b["or_calls"]), "closed": dict(a["closed"])}
+    for k, n in b["calls"].items():
+        out["calls"][k] = max(n, out["calls"].get(k, 0))
+    for k, t in b["tokens"].items():
+        mine = out["tokens"].setdefault(k, [0, 0])
+        mine[0], mine[1] = max(mine[0], t[0]), max(mine[1], t[1])
+    for k, until in b["closed"].items():
+        out["closed"][k] = max(until, out["closed"].get(k, ""))
+    return out
+
+
 class Shared:
     """The teams' side of the count, read from GitHub at most every 10 minutes (only files whose sha changed are
     fetched again). A failed read keeps the last good count; with none yet the brain goes by its own count alone."""
@@ -121,6 +158,9 @@ class Shared:
             self.files.pop(gone, None)
             self.shas.pop(gone, None)
         self.day = team_day(self.files, now)
+        live = ai_count.today(self.env, now=now) if self.env.get("BEAT_KEY") else None
+        if live is not None:
+            self.day = larger(self.day, live_day(live, now))
         return self.day
 
     def room(self, m, own, quick):

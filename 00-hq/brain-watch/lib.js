@@ -122,11 +122,55 @@ export async function sendTelegram(env, text, fetchFn = fetch) {
   return r.ok;
 }
 
-export async function handleFetch(req, env, now = Date.now()) {
+// 25 Dec 2026, Akhil: "use all the resources": one count of every free AI call the company makes, so no caller spends a
+// provider's day another one needs, and a "used up for today" refusal closes that model for everyone until its reset.
+const USAGE_KEY_RE = /^[A-Z][A-Z0-9_]{2,40}$/, MODEL_RE = /^[\w@./:+-]{1,90}$/, WHO_RE = /^[\w.-]{1,40}$/, DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
+export const KEEP_USAGE_DAYS = 14;
+
+export function parseUsage(body, now) {
+  let u;
+  try { u = JSON.parse(body); } catch { return { error: "not json" }; }
+  if (!u || typeof u !== "object") return { error: "not an object" };
+  if (!USAGE_KEY_RE.test(u.key || "") || !MODEL_RE.test(u.model || "") || !WHO_RE.test(u.who || "") || !DAY_RE.test(u.day || ""))
+    return { error: "key, model, who and day are needed" };
+  const n = (v, hi) => Math.max(0, Math.min(hi, Math.floor(Number(v) || 0)));
+  const until = Number(u.closed_until) || 0;
+  const nowSec = Math.floor(now / 1000);
+  return { day: u.day, key: u.key, model: u.model, who: u.who, calls: n(u.calls, 1000), tok_in: n(u.tok_in, 1e7),
+           tok_out: n(u.tok_out, 1e7), refused: n(u.refused, 1000),
+           closed_until: until > nowSec && until < nowSec + 2 * 86400 ? Math.floor(until) : null };
+}
+
+// A GitHub Actions run of our own repository may add to the AI count with its own short-lived OIDC token, so no key is
+// copied into GitHub (only workflows with "permissions: id-token: write" can ask GitHub for one).
+export const OIDC_ISS = "https://token.actions.githubusercontent.com", OIDC_AUD = "kalpa-brain-watch";
+let jwksCache = { at: 0, keys: [] };
+const b64u = (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+
+export async function githubRun(req, env, now, fetchJwks = async () => (await fetch(OIDC_ISS + "/.well-known/jwks")).json()) {
+  const h = req.headers.get("authorization") || "";
+  const parts = h.startsWith("Bearer ") ? h.slice(7).split(".") : [];
+  if (parts.length !== 3 || !env.GITHUB_REPO) return null;
+  try {
+    const head = JSON.parse(new TextDecoder().decode(b64u(parts[0]))), claims = JSON.parse(new TextDecoder().decode(b64u(parts[1])));
+    if (head.alg !== "RS256" || claims.iss !== OIDC_ISS || claims.aud !== OIDC_AUD || claims.repository !== env.GITHUB_REPO) return null;
+    const sec = Math.floor(now / 1000);
+    if (!(claims.exp > sec && claims.nbf <= sec + 60) || claims.event_name === "pull_request" || claims.event_name === "pull_request_target") return null;
+    if (now - jwksCache.at > 3600000 || !jwksCache.keys.some((k) => k.kid === head.kid)) jwksCache = { at: now, keys: (await fetchJwks()).keys || [] };
+    const jwk = jwksCache.keys.find((k) => k.kid === head.kid);
+    if (!jwk) return null;
+    const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
+    const ok = await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, b64u(parts[2]), new TextEncoder().encode(parts[0] + "." + parts[1]));
+    return ok ? claims : null;
+  } catch { return null; }
+}
+
+export async function handleFetch(req, env, now = Date.now(), fetchJwks) {
   const url = new URL(req.url);
   const db = env.DB;
   if (url.pathname === "/health" && req.method === "GET") return new Response("ok");
-  if (!authorized(req, env.BEAT_KEY)) return new Response("not found", { status: 404 });
+  const keyOk = authorized(req, env.BEAT_KEY);
+  if (!keyOk && !(url.pathname === "/usage" && await githubRun(req, env, now, fetchJwks))) return new Response("not found", { status: 404 });
   if (url.pathname === "/beat" && req.method === "POST") {
     const b = parseBeat(req.headers, await req.text(), now);
     if (b.error) return new Response(b.error, { status: 400 });
@@ -152,6 +196,25 @@ export async function handleFetch(req, env, now = Date.now()) {
     const r = await chat(env, body);
     return r.json ? Response.json(r.json) : Response.json({ error: { message: r.error } }, { status: r.status });
   }
+  if (url.pathname === "/usage" && req.method === "POST") {
+    const body = await req.text();
+    if (body.length > 2048) return new Response("too big", { status: 413 });
+    const u = parseUsage(body, now);
+    if (u.error) return new Response(u.error, { status: 400 });
+    await db.prepare("INSERT INTO ai_usage (day, key, model, who, calls, tok_in, tok_out, refused, closed_until) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) " +
+      "ON CONFLICT(day, key, model, who) DO UPDATE SET calls = calls + excluded.calls, tok_in = tok_in + excluded.tok_in, " +
+      "tok_out = tok_out + excluded.tok_out, refused = refused + excluded.refused, " +
+      "closed_until = MAX(COALESCE(closed_until, 0), COALESCE(excluded.closed_until, 0))")
+      .bind(u.day, u.key, u.model, u.who, u.calls, u.tok_in, u.tok_out, u.refused, u.closed_until).run();
+    return new Response(null, { status: 204 });
+  }
+  if (url.pathname === "/usage" && req.method === "GET") {
+    const days = url.searchParams.getAll("day").filter((d) => DAY_RE.test(d)).slice(0, 3);
+    if (!days.length) return new Response("day=YYYY-MM-DD is needed", { status: 400 });
+    const { results } = await db.prepare(`SELECT day, key, model, who, calls, tok_in, tok_out, refused, closed_until FROM ai_usage WHERE day IN (${days.map(() => "?").join(", ")})`)
+      .bind(...days).all();
+    return Response.json({ now: Math.floor(now / 1000), rows: results });
+  }
   if (url.pathname === "/status" && req.method === "GET") {
     const { results } = await db.prepare("SELECT host, MAX(ts) AS ts, service, mem_free_mb, load1, state_age_s FROM beats GROUP BY host ORDER BY ts DESC").all();
     return Response.json({ now: Math.floor(now / 1000), hosts: results });
@@ -162,6 +225,8 @@ export async function handleFetch(req, env, now = Date.now()) {
 export async function runCheck(env, now = Date.now(), fetchFn = fetch) {
   const db = env.DB, nowSec = Math.floor(now / 1000);
   const quietMin = Number(env.QUIET_MIN || 45);
+  const old = new Date(now - KEEP_USAGE_DAYS * 86400000).toISOString().slice(0, 10);
+  await db.prepare("DELETE FROM ai_usage WHERE day < ?").bind(old).run();  // the shared AI count keeps two weeks
   const last = await db.prepare("SELECT ts, host, service FROM beats ORDER BY ts DESC LIMIT 1").first();
   const active = await db.prepare("SELECT ts, host, service FROM beats WHERE service = 'active' ORDER BY ts DESC LIMIT 1").first();
   const meta = await db.prepare("SELECT v FROM watch_meta WHERE k = 'alerted'").first();

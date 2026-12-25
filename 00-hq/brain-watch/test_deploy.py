@@ -36,7 +36,7 @@ log = buf.getvalue()
 assert "SECRET" not in log and "b" * 40 not in log, "a secret was printed"
 assert open(outf.name).read().strip() == "url=https://kalpa-brain-watch.kalpalabs.workers.dev"
 paths = [c[1] for c in calls]
-assert sum("/d1/database/" in p for p in paths) == 4                      # 3 tables + 1 index
+assert sum("/d1/database/" in p for p in paths) == 5                      # 4 tables + 1 index
 assert paths[-1].endswith("/kalpa-brain-watch/subdomain")
 
 call, calls = fake(sub=None)                                                # no subdomain yet: made before the crons

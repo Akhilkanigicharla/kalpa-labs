@@ -2291,7 +2291,7 @@
   "owner": "Kavi",
   "title": "One social post draft for BotBhai (gyms, salons or real estate, rotate by day)",
   "details": "Write 1 Instagram caption + 1 WhatsApp-status line in English and Tenglish for the BotBhai setup that matches today's weekday (Mon/Thu gyms, Tue/Fri salons, Wed/Sat real estate, Sun any). Only claim features that README/PLAN say are built. No prices unless in the docs.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "01-botbhai/README.md",
    "01-botbhai/docs/OFFER.md"
@@ -2299,25 +2299,17 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator",
-  "updated": "2026-12-25T01:53:26Z",
+  "updated": "2026-12-25T03:45:38Z",
   "kind": "indic",
   "model": "gemma-4-31b-it",
-  "vmodel": "@cf/openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
-   "complete": 3,
+   "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:  \n- Update the caption and WhatsApp status to reference gyms, salons, and real‑estate bookings instead of only gyms.  \n- Keep the rest of the draft unchanged (languages, call‑to‑action, pilot info).",
-  "draft_prev": "**Instagram Caption**\n\nEnglish:\nStop juggling gym bookings on calls. BotBhai handles your slots on WhatsApp, Telegram, and web in English, Hindi, and Telugu. Your members book in a minute, and you get a 30-day report on your dashboard. Free 14-day pilot opens soon. DM to join the early list.\n\nTenglish:\nGym bookings kosam calls tho thala noppi enduku? BotBhai handles everything on WhatsApp, Telegram, and web in English, Hindi, and Telugu. Members okka minute lo book cheskuntaru, owner ki dashboard lo 30-day report vasthundi. Free 14-day pilot opens soon. Early list lo join avvalante DM cheyandi.\n\nHindi:\nजिम बुकिंग के लिए कॉल्स की झंझट छोड़ें। BotBhai व्हाट्सएप, टेलीग्राम और वेब पर इंग्लिश, हिंदी और तेलुगु में बुकिंग संभालता है। मेंबर्स एक मिनट में स्लॉट बुक कर सकते हैं और आपको डैशबोर्ड पर 30-दिन की रिपोर्ट मिलती है। फ्री 14-दिन का पायलट जल्द शुरू होगा। अर्ली लिस्ट के लिए DM करें।\n\nHinglish:\nGym bookings ke liye calls ka jhanjhat khatam. BotBhai handles everything on WhatsApp, Telegram, and web in English, Hindi, and Telugu. Members ek minute mein book kar sakte hain, aur owner ko dashboard pe 30-day report milti hai. Free 14-day pilot opens soon. Early list ke liye DM karein.\n\nTelugu:\nజిమ్ బుకింగ్స్ కోసం కాల్స్‌తో ఇబ్బంది పడకండి. BotBhai వాట్సాప్, టెలిగ్రామ్ మరియు వెబ్‌సైట్‌లో ఇంగ్లీష్, హిందీ మరియు తెలుగు భాషల్లో బుకింగ్స్ నిర్వహిస్తుంది. సభ్యులు ఒక నిమిషంలోనే స్లాట్‌లను బుక్ చేసుకోవచ్చు, యజమానికి డాష్‌బోర్డ్‌లో 30 రోజుల రిపోర్ట్ అందుతుంది. ఉచిత 14 రోజుల పైలట్ త్వరలో ప్రారంభమవుతుంది. ఎర్లీ లిస్ట్‌లో చేరడానికి DM చేయండి.\n\n***\n\n**WhatsApp Status**\n\nEnglish: Gym bookings on autopilot with BotBhai. Free 14-day pilot opens soon!\nTenglish: BotBhai tho gym bookings autopilot lo untayi. Free 14-day pilot opens soon!\nHindi: BotBhai के साथ जिम बुकिंग अब ऑटोपायलट पर। फ्री 14-दिन का पायलट जल्द शुरू होगा!\nHinglish: BotBhai ke saath gym bookings ab autopilot par. Free 14-day pilot opens soon!\nTelugu: BotBhai తో జిమ్ బుకింగ్స్ ఇక ఆటోపైలట్‌లో. ఉచిత 14 రోజుల పైలట్ త్వరలో ప్రారంభమవుతుంది!",
-  "best_rank": 18,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**Instagram Caption**\n\nEnglish:\nStop juggling gym, salon, or real estate bookings on calls. BotBhai handles your slots on WhatsApp, Telegram, and web in English, Hindi, and Telugu. Your clients book in a minute, and you get a 30-day report on your dashboard. Free 14-day pilot opens soon. DM to join the early list.\n\nTenglish:\nGym, salon, leda real estate bookings kosam calls tho thala noppi enduku? BotBhai handles everything on WhatsApp, Telegram, and web in English, Hindi, and Telugu. Clients okka minute lo book cheskuntaru, owner ki dashboard lo 30-day report vasthundi. Free 14-day pilot opens soon. Early list lo join avvalante DM cheyandi.\n\nHindi:\nजिम, सैलून या रियल एस्टेट बुकिंग के लिए कॉल्स की झंझट छोड़ें। BotBhai व्हाट्सएप, टेलीग्राम और वेब पर इंग्लिश, हिंदी और तेलुगु में बुकिंग संभालता है। क्लाइंट्स एक मिनट में स्लॉट बुक कर सकते हैं और आपको डैशबोर्ड पर 30-दिन की रिपोर्ट मिलती है। फ्री 14-दिन का पायलट जल्द शुरू होगा। अर्ली लिस्ट के लिए DM करें।\n\nHinglish:\nGym, salon ya real estate bookings ke liye calls ka jhanjhat khatam. BotBhai handles everything on WhatsApp, Telegram, and web in English, Hindi, and Telugu. Clients ek minute mein book kar sakte hain, aur owner ko dashboard pe 30-day report milti hai. Free 14-day pilot opens soon. Early list ke liye DM karein.\n\nTelugu:\nజిమ్, సెలూన్ లేదా రియల్ ఎస్టేట్ బుకింగ్స్ కోసం కాల్స్‌తో ఇబ్బంది పడకండి. BotBhai వాట్సాప్, టెలిగ్రామ్ మరియు వెబ్‌సైట్‌లో ఇంగ్లీష్, హిందీ మరియు తెలుగు భాషల్లో బుకింగ్స్ నిర్వహిస్తుంది. క్లయింట్లు ఒక నిమిషంలోనే స్లాట్‌లను బుక్ చేసుకోవచ్చు, యజమానికి డాష్‌బోర్డ్‌లో 30 రోజుల రిపోర్ట్ అందుతుంది. ఉచిత 14 రోజుల పైలట్ త్వరలో ప్రారంభమవుతుంది. ఎర్లీ లిస్ట్‌లో చేరడానికి DM చేయండి.\n\n***\n\n**WhatsApp Status**\n\nEnglish: Gym, salon, and real estate bookings on autopilot with BotBhai. Free 14-day pilot opens soon!\nTenglish: BotBhai tho gym, salon, and real estate bookings autopilot lo untayi. Free 14-day pilot opens soon!\nHindi: BotBhai के साथ जिम, सैलून और रियल एस्टेट बुकिंग अब ऑटोपायलट पर। फ्री 14-दिन का पायलट जल्द शुरू होगा!\nHinglish: BotBhai ke saath gym, salon and real estate bookings ab autopilot par. Free 14-day pilot opens soon!\nTelugu: BotBhai తో జిమ్, సెలూన్ మరియు రియల్ ఎస్టేట్ బుకింగ్స్ ఇక ఆటోపైలట్‌లో. ఉచిత 14 రోజుల పైలట్ త్వరలో ప్రారంభమవుతుంది!",
-   "gemma-4-31b-it"
-  ]
+  "output": "00-hq/knowledge/R-b1-post-20261225.md"
  }
 ]

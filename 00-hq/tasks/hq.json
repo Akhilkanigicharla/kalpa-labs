@@ -2758,7 +2758,7 @@
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-25T02:00:26Z",
+  "updated": "2026-12-25T02:30:49Z",
   "kind": "review",
   "model": "gemma-4-31b-it",
   "vmodel": "@cf/openai/gpt-oss-20b",
@@ -2779,5 +2779,25 @@
    "Weekly goldfish review of HQ PLAN.md\n\n1. Line 10: Founding tier is UNVERIFIED. Fix: Keep in plan.\n2. Line 15: Revenue projections are UNVERIFIED. Fix: Label as estimates.\n3. Line 36: Kit price range contradicts COMPANY FACTS. Fix: Use ₹199 per kit.\n\nSources:\n- https://www.meity.gov.in/content/digital-personal-data-protection-act-2023\n- https://supabase.com/pricing",
    "gemma-4-26b-a4b-it"
   ]
+ },
+ {
+  "id": "W-first-sale-gaps",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Disha",
+  "title": "What stops a stranger paying today, product by product",
+  "details": "For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
+  "status": "todo",
+  "read": [
+   "00-hq/status/money-loop.json",
+   "00-hq/agents/company-facts.md",
+   "00-hq/site/llms.txt"
+  ],
+  "created": "2026-12-25T02:33:59+00:00",
+  "role": "product-analyst",
+  "checker": "product-gate",
+  "proof": "a table whose every row names a file",
+  "updated": "2026-12-25T06:25:57Z",
+  "last_error": "no model answered"
  }
 ]

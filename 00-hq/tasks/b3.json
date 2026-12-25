@@ -3985,7 +3985,7 @@
   "role": "product-pm-kits",
   "checker": "product-gate",
   "proof": "a gap list with an accept or reject line for each",
-  "updated": "2026-12-25T13:45:37Z",
+  "updated": "2026-12-25T14:06:47Z",
   "kind": "reasoning",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-20b",
@@ -3998,7 +3998,8 @@
   "tries": 1,
   "vigil_notes": "FIX:  \n- Mark the features “Full 120‑day day‑by‑day breakdown”, “Automated progress bars or charts”, and “Direct links to study notes/PDFs” as **UNVERIFIED**.  \n- Replace the “REJECT” status with **UNVERIFIED** for those gaps.  \n- Keep the verified feature “Ability to mark syllabus lines as ‘Done’” as **PASS** or remove the status column if preferred.  \n- Ensure the table only lists features that the paid kit must have over the free tracker, without extra status labels.",
   "draft_prev": "Defining the value gap between the free GATE 2027 Lite tracker and the ₹199 paid Kit.\n\n### Comparison\n*   **Free Tracker (Lite):** View-only access to the syllabus and schedule (`03-kits/gate-2027/README.md`).\n*   **GATE Kit (₹199):** Personalizable access via `/copy` link for active use (`03-kits/gate-2027/README.md`).\n\n### Gap List (Requirements for ₹199 Value)\nTo ensure the Kit is \"worth more\" than the free tracker, the following gaps must be closed.\n\n| Gap | Requirement | Status (Checked by Product) |\n| :--- | :--- | :--- |\n| **1. Interactive Tracking** | Ability to mark syllabus lines as \"Done\" | **REJECT** (Lite is view-only; Kit editability unverified) |\n| **2. Schedule Granularity** | Full 120-day day-by-day breakdown | **REJECT** (Syllabus tracing is PASS, but schedule depth unverified) |\n| **3. Visual Feedback** | Automated progress bars or charts | **REJECT** (Not mentioned in README) |\n| **4. Resource Mapping** | Direct links to study notes/PDFs | **REJECT** (Not mentioned in README) |\n\n**Success Metric:** Conversion rate from Lite (Free) to Kit (₹199).\n\n### Acceptance\n- [ ] Kit allows user input/marking of progress via `/copy` link.\n- [ ] Kit contains the full 120-day granular schedule.\n- [ ] Kit includes at least one visual progress indicator.\n- [ ] Kit includes links to relevant study resources.",
-  "best_rank": 19
+  "best_rank": 19,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-content-qbank",

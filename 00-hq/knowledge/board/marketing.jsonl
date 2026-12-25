@@ -122,3 +122,10 @@
 {"at": "2026-12-25T10:54:01+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-proof", "to": "Scout", "note": "Sutradhar -> Scout"}
 {"at": "2026-12-25T12:12:28+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-hooks", "to": "Ankush", "note": "Scout -> Ankush"}
 {"at": "2026-12-25T13:20:09+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-copy", "to": "Kavi", "note": "Ankush -> Kavi"}
+{"at": "2026-12-25T14:53:38+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-carousel", "to": "Chitra", "note": "Kavi -> Chitra"}
+{"at": "2026-12-25T14:53:38+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-reel", "to": "Natya", "note": "Kavi -> Natya"}
+{"at": "2026-12-25T14:53:39+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-image", "to": "Rekha", "note": "Kavi -> Rekha"}
+{"at": "2026-12-25T14:53:39+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-telugu", "to": "Bhasha", "note": "Kavi -> Bhasha"}
+{"at": "2026-12-25T14:53:39+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-hindi", "to": "Vani", "note": "Kavi -> Vani"}
+{"at": "2026-12-25T14:53:39+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-seo", "to": "Sutra", "note": "Kavi -> Sutra"}
+{"at": "2026-12-25T14:53:39+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-outreach", "to": "Doot", "note": "Kavi -> Doot"}

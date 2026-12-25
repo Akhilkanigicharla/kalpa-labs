@@ -177,3 +177,21 @@ console.log("site chat tests passed (9 groups)");
   const ok = cleanClientError({ msg: "a@b.co " + "y".repeat(10) });
   assert.strictEqual(ok.msg, "[email] yyyyyyyyyy");
 }
+
+// 24 Dec 2026: Tenglish answered in English with a bullet list and a false "I've saved your details" gets one rewrite
+{ const { offRules, tidy } = await import("../netlify/functions/chat.mjs");
+  const q = "naaku salon undi, botbhai price entha? ela set chestaru?";
+  const bad = "Sure, Anna! BotBhai is free for 14 days. • Starter ₹999 • Lite ₹999/month. I've saved your details – you'll hear from him.";
+  assert.strictEqual(offRules(bad, "te-latn", false), "save");
+  assert.strictEqual(offRules("BotBhai is free for 14 days.", "te-latn", false), "lang");
+  assert.strictEqual(offRules("BotBhai 14 rojulu free undi. Tarvata Standard ₹1,499 nelaki.", "te-latn", false), "");
+  assert.strictEqual(offRules("Options: • Starter • Lite", "en", false), "list");
+  const good = "BotBhai 14 rojulu free ga try cheyyochu anna. Tarvata Standard ₹1,499 nelaki. Mee peru, number ivvandi, Akhil call chestaru.";
+  let g = fake([{ content: bad }, { content: good }]);
+  assert.strictEqual(await reply({ chatInput: q }, { fetchImpl: g, env, deadlineMs: 20000 }), good);
+  assert.ok(JSON.parse(g.calls[1].body).messages.some((m) => m.role === "system" && /NOT saved/.test(m.content)), "the rewrite says nothing was saved");
+  g = fake([{ content: bad }, { content: bad }]); // the rewrite breaks the rule too: no list marks, no false "saved"
+  const out = await reply({ chatInput: q }, { fetchImpl: g, env, deadlineMs: 20000 });
+  assert.ok(!/•|saved/i.test(out), out);
+  assert.ok(!/saved/i.test(tidy("Done. I've saved your details.", false)) && /saved/.test(tidy("Done. I've saved your details.", true)));
+  console.log("chat rule checks ok"); }

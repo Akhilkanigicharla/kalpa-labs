@@ -4,7 +4,7 @@ name: night-report
 on:
   workflow_dispatch:
     inputs:
-      send: { description: "yes = send to Telegram, no = print only", default: "yes" }
+      send: { description: "yes = send to Telegram, no = print only (the brain's 08:15 message carries this report since PR 310)", default: "no" }
   pull_request:
     paths: ["00-hq/tools/night_report.py", "00-hq/tools/test_night_report.py", ".github/workflows/night-report.yml"]
 permissions: { contents: read, actions: read }

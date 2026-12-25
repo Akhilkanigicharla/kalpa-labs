@@ -1,0 +1,52 @@
+{
+ "items": [
+  {
+   "id": "20261227-tg-study",
+   "slot": "tg-study",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-27T03:00:00+00:00",
+   "text": "పరీక్షల కోసం చదువు షెడ్యూల్ చేయడంలో ఇబ్బంది పడుతున్నారు.  \nమీరు చదవాల్సిన విషయాలను ఒకే చోట నమోదు చేయండి.  \nరోజువారీ లక్ష్యాలను సెట్ చేసి, పురోగతిని ట్రాక్ చేయండి.  \nపూర్తి చేసిన విషయాలను గుర్తించి, తదుపరి దశలను ప్లాన్ చేయండి.  \nఇది తెలుగు, ఇంగ్లీష్, హిందీ భాషల్లో అందుబాటులో ఉంది.  \nKalpa Kits మీకు ఈ ట్రాకర్‌ను అందిస్తోంది.  \n\nStruggling to schedule study time for exams?  \nEnter the subjects you need to study in one place.  \nSet daily goals and track your progress.  \nMark completed topics and plan the next steps.  \nIt is available in Telugu, English, and Hindi.  \nKalpa Kits offers you this tracker.  \n\n#Hyderabad #ExamPrep #StudyTracker  \nhttps://kalpalabs.dpdns.org/kits/app/",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 2,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-25T12:31:14.987065+00:00"
+  },
+  {
+   "id": "20261227-tg-evening",
+   "slot": "tg-evening",
+   "world": "b3",
+   "kind": "product",
+   "product": "b3-tracker",
+   "gate": "passed",
+   "topic": null,
+   "channels": [
+    "telegram"
+   ],
+   "due": "2026-12-27T14:00:00+00:00",
+   "text": "మీ పరీక్షల పాఠాలు ఎంతవరకూ పూర్తయ్యాయో తెలుసుకోవడం కష్టంగా ఉందా?  \nకల్పా ల్యాబ్స్ నుండి ఉచిత పరీక్ష అధ్యయన ట్రాకర్ ఉపయోగించండి.  \nఇది తెలుగు, ఇంగ్లీష్ మరియు హిందీ భాషల్లో లభిస్తుంది.  \n\nమీరు మీ సిలబస్ టాపిక్స్‌ను నమోదు చేసుకుని, రోజూ పూర్తి చేసిన అంశాలను మార్క్ చేయవచ్చు.  \n\nStruggling to track your exam syllabus and daily revision progress?  \nUse the free exam study tracker from Kalpa Labs.  \nIt works in Telugu, English, and Hindi for state and central exams.  \n\nAdd your syllabus topics and mark what you finish each day.  \n\nhttps://kalpalabs.dpdns.org/kits/app/  \n\n#Hyderabad #StudyTracker #Telugu",
+   "image": null,
+   "problems": [
+    "hook: the first line must be one short line (16 words or fewer) that names the reader's problem",
+    "steps: give at least 3 numbered steps (1. 2. 3.), each one thing the reader can do today"
+   ],
+   "status": "rejected_by_lint",
+   "tries": 2,
+   "results": {},
+   "card": null,
+   "made_at": "2026-12-25T12:33:41.948710+00:00"
+  }
+ ]
+}

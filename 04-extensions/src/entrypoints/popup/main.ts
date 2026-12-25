@@ -9,7 +9,7 @@ import { findOpen } from "../../lib/sites";
 import { backupReminder, clock, quietStart } from "../../lib/tools";
 import "./style.css"; import "./extras";   // v2.8 restore point line + Someday card
 import { translate } from "../../lib/i18n";
-import { startI18n } from "../../lib/i18n-dom";
+import { startI18n } from "../../lib/i18n-dom"; import { countTo, reveal } from "../../lib/motion";
 void startI18n().then((l) => { for (const o of document.querySelectorAll<HTMLOptionElement>("#snooze option, #focus option")) o.textContent = translate(o.textContent ?? "", l); });   // v0.6: Romanian (and later more) without touching the English text below
 
 // Never throw: if the background is asleep or busy, callers get { ok: false } and show a plain message (UX pattern 20).
@@ -35,11 +35,11 @@ async function refresh() {
   const r = await send<{ sessions: Row[] }>({ type: "list" });
   if (!r.ok) { $("list").replaceChildren(Object.assign(document.createElement("li"), { className: "empty", textContent: r.error || "Could not load. Close and open again." })); return; }
   const rows = r.sessions ?? [];
-  $("count").textContent = rows.length ? n(rows.length) : "";
+  countTo($("count"), rows.length, true);
   renderSessions($("list"), rows, {
-    send, refresh, where: "popup", track,
+    send, refresh, where: "popup", track, limit: 12,
     deleted: (row) => toast(`Deleted "${short(row.name)}".`, { label: "Undo", run: async () => { const x = await send({ type: "undelete", id: row.id }); await refresh(); return x.ok ? "Put back." : (x.error || "Could not undo."); } }),
-  }, "No saved sessions yet. Tab Lifeboat also takes a snapshot every 5 minutes on its own.");
+  }, "No saved sessions yet. Tab Lifeboat also takes a snapshot every 5 minutes on its own."); reveal($("list"));
 }
 
 // ---- what to save: all tabs, this window, or the selected tabs. Counts come from the open tabs right now.
@@ -89,7 +89,7 @@ $("save-name").addEventListener("keydown", (e) => { if ((e as KeyboardEvent).key
 type BannerInfo = { kind: "restart" | "update" | "chrome-update"; id: string; tabs: number; missing: number; savedAt: number };
 const BANNER_TEXT = { restart: "Chrome restarted.", update: "Tab Lifeboat was updated.", "chrome-update": "Chrome was updated." };
 async function status() {
-  const r = await send<{ lastSnapshot: number | null; lastFileAt: number | null; sessions: number; stale: number | null; banner: BannerInfo | null; planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; installedAt: number | null }>({ type: "status" }); if (!r.ok) return;
+  const r = await send<{ lastSnapshot: number | null; lastFileAt: number | null; sessions: number; stale: number | null; banner: BannerInfo | null; healed?: number | null; planKind: "free" | "trial" | "pro"; trialEnds: number | null; insights: "yes" | "no" | null; installedAt: number | null }>({ type: "status" }); if (!r.ok) return;
   const quiet = quietStart(r.installedAt);   // v2.7 review: no asks or reminders in the first 3 days
   $("insights").hidden = quiet || r.insights !== null || r.sessions < 1;   // ask once the person has used it, not on first sight
   // v2.7 review: one "is it doing what you need?" after the first 3 days, so we learn why people stop
@@ -103,9 +103,9 @@ async function status() {
   if (lic.ok && (lic.phase === "soon" || lic.phase === "grace" || lic.phase === "ended")) {
     const d = (t: number | null) => new Date(t ?? 0).toLocaleDateString(document.documentElement.lang || "en-GB", { day: "numeric", month: "short" });
     $("trial").hidden = false;
-    $("trial").textContent = lic.phase === "soon" ? `Pro renews or ends on ${d(lic.endsAt)} · Details` : lic.phase === "grace" ? `Pro renewal processing · on until ${d(lic.graceUntil)}` : `Pro ended on ${d(lic.endsAt)} · See Pro`;
+    $("trial").textContent = lic.phase === "soon" ? `Pro ends on ${d(lic.endsAt)} · Details` : lic.phase === "grace" ? `Pro renewal processing · on until ${d(lic.graceUntil)}` : `Pro ended on ${d(lic.endsAt)} · See Pro`;
   }
-  $("stale").hidden = r.stale == null;
+  $("stale").hidden = r.stale == null; $("healed").hidden = !r.healed; if (r.healed) $("healed").textContent = r.healed === 1 ? "Your browser emptied Tab Lifeboat's storage, so 1 saved session was brought back from the spare copy." : `Your browser emptied Tab Lifeboat's storage, so ${r.healed} saved sessions were brought back from the spare copy.`;
   if (r.stale != null) $("stale-msg").textContent = `Auto-save hasn't run since ${clock(r.stale)}. Your saved sessions are fine; save now to be safe.`;
   $("auto").classList.toggle("bad", r.stale != null);
   const b = r.banner; $("banner").hidden = !b;

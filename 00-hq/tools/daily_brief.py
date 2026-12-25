@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 
 IST = timezone(timedelta(hours=5, minutes=30))
 SITE = os.environ.get("KL_SITE_URL", "https://kalpalabs.dpdns.org/")
-CHAT = os.environ.get("KL_CHAT_URL", "https://kalpalabs.app.n8n.cloud/webhook/7b78c6c8-78e2-4a03-8b95-76167aa4d63b/chat")
+CHAT = os.environ.get("KL_CHAT_URL", SITE.rstrip("/") + "/api/chat")  # was the n8n Cloud chat, dead since 31 Oct 2026: a false alert every night until 25 Dec
 N8N_SELF = os.environ.get("N8N_SELF_URL", "")  # self-hosted n8n base URL (A146), checked at /healthz when set
 BAD_WORDS = re.compile(r"trial has ended|trial ended|upgrade now|quota|rate limit|insufficient|payment required|suspended", re.I)
 
@@ -108,7 +108,7 @@ def build(now, checks, runs, commits, ticks, extra=None):
         out += ["⚠️ ALERTS (fix first)"] + [f"• {a}" for a in alerts] + [""]
     else:
         out += ["✅ No alerts: website, chat and automations answered.", ""]
-    out += ["💰 Revenue: ₹0 (no payments switched on yet)", ""]
+    out += ["💰 On sale: Map Story and Chart Story (India). Sales are counted in the morning money note.", ""]
     out += [f"🛠 Code changes (24 h): {len(commits)}"] + [f"• {c[:90]}" for c in commits[:5]]
     if ticks:
         out += ["", f"✔️ Roadmap items finished today: {', '.join(ticks)}"]
@@ -122,7 +122,7 @@ def main(argv):
     now = datetime.now(IST)
     since_iso = (now - timedelta(hours=24)).astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     checks = [classify("Website", *http(SITE), want="Kalpa"),
-              classify("Website chat (Kalpa Bhai)", *http(CHAT, {"action": "sendMessage", "sessionId": "health-check", "chatInput": "ping"}, timeout=40))]
+              classify("Website chat (Kalpa Bhai)", *http(CHAT, {"sessionId": "health-check", "chatInput": "Hello, what is BotBhai?"}, timeout=40), want='"output"')]
     if N8N_SELF:
         checks.append(classify("Self-hosted n8n", *http(N8N_SELF.rstrip("/") + "/healthz")))
     runs = failing_runs(os.environ.get("GITHUB_REPOSITORY"), os.environ.get("GITHUB_TOKEN"), since_iso)

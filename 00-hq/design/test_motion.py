@@ -35,7 +35,7 @@ for name, text, budget in (("motion.css", css, 4000), ("motion.js", js, 3800)):
     check(not re.search(r"https?://|@import|url\(", text), f"{name} must not load anything from the network")
 
 # served copies (pay pages load /motion.*; BotBhai build.py ships web/ copies into dist): run with --sync to refresh
-COPIES = ["00-hq/site", "01-botbhai/botbhai/web", "02-jobcard/apps/photo-studio"]  # Photo Studio: Saved swap + toast (25 Dec 2026)
+COPIES = ["00-hq/site", "01-botbhai/botbhai/web", "02-jobcard/apps/photo-studio", "04-extensions/src/public"]  # shared motion kit copies: Photo Studio and Tab Lifeboat (25 Dec 2026)
 ROOT = HERE.parents[1]
 import sys
 for d in COPIES:

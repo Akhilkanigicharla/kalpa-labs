@@ -1,0 +1,20 @@
+{
+ "history": [],
+ "weights": {
+  "demand": 0.25,
+  "revenue": 0.25,
+  "competition": 0.1,
+  "cost": 0.15,
+  "fit": 0.15,
+  "proof": 0.1
+ },
+ "budgets": {
+  "github": 18,
+  "hn": 19,
+  "reddit": 20,
+  "devto": 12,
+  "huggingface": 8,
+  "arxiv": 8,
+  "reels": 19
+ }
+}

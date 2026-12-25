@@ -57,7 +57,7 @@ TERMS = f"""
 <tr><td>Chart Story skill</td><td>₹299 or $9, one payment</td><td>An add-on skill for Claude that makes animated chart videos (bar chart races, line charts, columns), downloaded right after payment. It needs a paid Claude plan with code execution turned on.</td></tr>
 <tr><td>Map Story + Chart Story skills</td><td>₹499 or $15, one payment</td><td>Both add-on skills above together, each downloaded right after payment.</td></tr>
 <tr><td>Map Story video made for you</td><td>₹499 or $15 a video</td><td>One map video of 20 to 45 seconds made from the brief you write, on a private order page within 24 hours, with one free change</td></tr>
-<tr><td>Tab Lifeboat Pro</td><td>$4 (₹149) a month or $19 (₹599) a year, renewing until you cancel; or $36 (₹1,299) once for lifetime</td><td>Pro features in the extension; renewals and cancelling as in our refund and cancellation policy</td></tr>
+<tr><td>Tab Lifeboat Pro</td><td>$4 (₹149) for 30 days, $19 (₹599) for 365 days, or $36 (₹1,299) once for life; one payment each time, never renewed by itself (in the EU and UK, €4, €19 or €36)</td><td>Pro features in the Tab Lifeboat browser extension for that time. When it ends, nothing you saved is deleted</td></tr>
 <tr><td>SearchMyAIChats Pro (opens soon)</td><td>₹199 or $4.99 for 30 days; ₹1,499 or $39 for 365 days; one payment each time, never renewed by itself</td><td>Pro features in the SearchMyAIChats browser extension for that time. When it ends, nothing you saved is deleted</td></tr>
 </tbody>
 </table>
@@ -111,7 +111,7 @@ REFUNDS = f"""
 <tr><td>Map Story skill</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup steps and can't get a first video or GIF.</td></tr>
 <tr><td>Chart Story skill, or both skills</td><td>Refund in full if you ask within 7 days of paying and it doesn't work as described, for example if you follow the setup steps and can't get a first video or GIF.</td></tr>
 <tr><td>Map Story video made for you</td><td>If your video isn't ready within 24 hours of paying, you can ask for a full refund. One change after you see it is free, and we fix our own mistakes at no cost.</td></tr>
-<tr><td>Tab Lifeboat Pro</td><td>Full refund of any payment, including a renewal, if you ask within 14 days of that payment.</td></tr>
+<tr><td>Tab Lifeboat Pro</td><td>Full refund of any payment if you ask within 14 days of that payment. Pro then switches off; your saved tabs stay on your computer.</td></tr>
 <tr><td>SearchMyAIChats Pro</td><td>Full refund if you ask within 14 days of paying. Pro then switches off; your saved chats stay on your computer.</td></tr>
 </tbody>
 </table>
@@ -120,7 +120,7 @@ REFUNDS = f"""
 <p>Refunds to PayPal or Dodo Payments go back to the account or card you paid with, usually within 5 to 7 working days. EU, EEA and UK buyers also have the 14-day right to cancel set out in our <a href="/terms">terms</a>: a download or unlock you asked us to deliver straight away can't be cancelled once delivery has started, but the refund rules above still apply, and a subscription cancelled in its first 14 days is refunded for the unused part. Your own country's consumer law always applies on top of this policy.</p>
 <p>If something is wrong, please email us before opening a dispute with your bank or PayPal: we usually fix it or refund it faster, and a refund from us reaches you sooner than a dispute does.</p>
 <h2>Cancelling a subscription</h2>
-<p>Tab Lifeboat Pro monthly and yearly plans renew until you cancel. Cancel any time by email to <a href="mailto:{SUPPORT}">{SUPPORT}</a>. Cancelling stops the next renewal; Pro stays on until the end of the period you paid for. For Indian cards and UPI, your bank or UPI app tells you at least 24 hours before each renewal.</p>
+<p>Tab Lifeboat Pro is one payment for 30 days, 365 days or for life, and never renews by itself, so there is nothing to cancel. Pro stays on until the end of the time you paid for. Questions: <a href="mailto:{SUPPORT}">{SUPPORT}</a>.</p>
 <h2>Contact</h2>
 {CONTACT}
 """
@@ -221,7 +221,7 @@ def page(slug, title, desc, body):
 <title>{title} · Kalpa Labs, Hyderabad</title>
 <meta name="description" content="{html.escape(desc)}">
 {robots}<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#FCFAF4" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0F1912" media="(prefers-color-scheme: dark) and (max-width: 0px)">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">

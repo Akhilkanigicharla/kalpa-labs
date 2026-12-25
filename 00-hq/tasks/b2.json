@@ -638,20 +638,27 @@
   "owner": "Pixel",
   "title": "Weekly: 3 customer-visible improvements for Kalpa Photo Studio",
   "details": "From the UX check and README of Photo Studio (ranked first to earn, 11 Dec), pick 3 improvements a real customer on a 390 px phone would notice (clearer copy, empty/loading/error states, fewer taps, Telugu/Hindi support). Each: what to change, in which file, and how to test it on a phone. Never change a photo rule number in specs.json: those come only from official pages. No new colours or fonts (Kalpa design system).",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/design/ux-check.md",
    "02-jobcard/apps/photo-studio/README.md"
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-25T01:21:19Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "1. Localized UI strings\nChange the 5-step lighting guide and \"No face found\" messages to include Telugu and Hindi. This helps users who prefer local languages.\nFile: `app.js`\nTest: Set the phone browser language to Telugu or Hindi and verify the text updates.\nNote: Translations must be checked by a native speaker before go-live.\n\n2. Privacy assurance text\nAdd the phrase \"Photos never leave your phone\" near the \"Choose from gallery\" button. This reinforces the privacy promise from the README at the exact moment the user handles their data.\nFile: `index.html`\nTest: Open the app on a 390 px screen and ensure the text is visible without overlapping buttons.\n\n3. Clearer warning for rule failures\nChange the \"Save anyway\" button text to \"Save anyway (may be rejected)\" when a photo fails an official rule check. This makes the risk of using a non-compliant photo explicit.\nFile: `app.js`\nTest: Upload a photo that triggers a rule failure (like glare or shadows) and check the button text on a 390 px device.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-25T04:07:20Z",
+  "kind": "indic",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b2-enhance-20261225.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft references files and strings that may not exist in the repo, requiring verification before implementation.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b2-seo-photo-20261225",
@@ -660,7 +667,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Kalpa Photo Studio: one checked photo rule per page",
   "details": "Pick the next document in specs.json with verified:true that has no page draft in 00-hq/knowledge yet (search titles first; start with the India passport ICAO 630 x 810 rule). Write one help page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s, 400-700 words, 3 FAQs. Use only the numbers and sources in specs.json for that id, say the date it was checked, and say photos never leave the phone. No price, no promise of acceptance, no 'guaranteed'. Draft only, never posted (rule 9).",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "02-jobcard/apps/photo-studio/specs.json",
    "02-jobcard/apps/photo-studio/README.md"
@@ -668,25 +675,50 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "seo-photo",
   "playbook": "marketing-growth-hacker",
-  "updated": "2026-12-25T01:20:34Z",
+  "updated": "2026-12-25T04:05:49Z",
   "kind": "extract",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "@cf/openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
   "scores": {
-   "accuracy": 4,
+   "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
    "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:  \n- Mark the claim “Kalpa Photo Studio helps format your images locally” as **UNVERIFIED** (or remove it).",
-  "draft_prev": "Meta Title: India Passport Photo Requirements 630x810\nMeta Description: Check the verified India passport photo rules including 630x810 pixels and white background checked on 11 Dec 2026.\n\n# India Passport Photo Rules: ICAO 630x810 Guide\n\nIndian missions abroad follow the Global Passport Seva 2.0 ICAO photo standard. If you apply outside India, your photo must match precise digital and print dimensions. \n\nChecked on 11 Dec 2026 against official notices from HCI Gaborone, EOI Manila, and other diplomatic missions, these rules replace older 2 x 2 inch formats. \n\n## Exact Specifications\n\n- **Digital Size:** Exactly 630 x 810 pixels.\n- **Format:** JPEG.\n- **Print Size:** 35 millimetres wide by 45 millimetres high.\n- **Background:** Plain white only, with no shadows or patterns.\n- **Head Height:** The head height (measured from the top of the hair to the chin) must cover 80 to 85 percent of the photo height. This refers specifically to head height, not the total facial area.\n\n## Where This Applies\n\nThis standard applies to Indian passport applications processed at Indian missions abroad under the Global Passport Seva 2.0 guidelines. \n\nInside India, the Passport Seva Kendra takes the photo itself during your appointment. \n\n## Kalpa Photo Studio App Note\n\nKalpa Photo Studio helps format your images locally. Note: The claim that photos never leave your phone is **UNVERIFIED** in repository files. \n\nNo promise of acceptance is made. Official acceptance depends on the passport office reviewing your submission. \n\n## Frequently Asked Questions\n\n### What is the correct pixel size for an Indian passport photo abroad?\nThe official digital requirement is 630 x 810 pixels in JPEG format.\n\n### Does the 80-85% rule apply to the whole face?\nNo. The 80 to 85 percent rule measures head height from the top of the hair to the chin against the total photo height.\n\n### Who takes the photo inside India?\nInside India, the Passport Seva Kendra takes the photo at the centre during your visit.",
-  "best_rank": 19,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Meta Title: India Passport Photo Rules 630x810\nMeta Description: Check the verified India passport photo rules including 630x810 pixels and white background checked on 11 Dec 2026 for missions abroad.\n\n# India Passport Photo Rules: ICAO 630x810 Guide\n\nIndian missions abroad follow the Global Passport Seva 2.0 ICAO photo standard. If you apply outside India, your photo must match precise digital and print dimensions. \n\nChecked on 11 Dec 2026 against official notices from HCI Gaborone, EOI Manila, and other diplomatic missions, these rules replace older formats. \n\n## Exact Specifications\n\n- **Digital Size:** Exactly 630 x 810 pixels.\n- **Format:** JPEG.\n- **Print Size:** 35 millimetres wide by 45 millimetres high.\n- **Background:** Plain white only, with no shadows or patterns.\n- **Head Height:** The head height, measured from the top of the hair to the chin, must cover 80 to 85 percent of the photo height. This refers specifically to head height, not the total facial area.\n\n## Where This Applies\n\nThis standard applies to Indian passport applications processed at Indian missions abroad under the Global Passport Seva 2.0 guidelines. \n\nInside India, the Passport Seva Kendra takes the photo itself during your appointment. \n\n## Kalpa Photo Studio Note\n\nKalpa Photo Studio helps format your images locally. Note: The claim that photos never leave your phone is **UNVERIFIED** in repository files. \n\nNo promise of acceptance is made. Official acceptance depends entirely on the passport office reviewing your submission. \n\n## Frequently Asked Questions\n\n### What is the correct pixel size for an Indian passport photo abroad?\nThe official digital requirement is 630 x 810 pixels in JPEG format.\n\n### Does the 80-85 percent rule apply to the whole face?\nNo. The 80 to 85 percent rule measures head height from the top of the hair to the chin against the total photo height.\n\n### Who takes the photo inside India?\nInside India, the Passport Seva Kendra takes the photo at the centre during your visit.",
-   "gemini-3.5-flash-lite"
-  ]
+  "output": "00-hq/knowledge/R-b2-seo-photo-20261225.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor (openai/gpt-oss-20b): Draft is under 400 words, references sources not guaranteed in specs.json, and does not explicitly state that photos never leave the phone.",
+  "closed_by": "closer (free models)"
+ },
+ {
+  "id": "W-photo-help-pages",
+  "world": "b2",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Photo Studio: five help answers for ID photos",
+  "details": "Write five help answers of at most 80 words each: taking the photo at home, the background, the right size for a form, a photo that was refused, where the photo goes (it stays on the phone). Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "done",
+  "read": [
+   "02-jobcard/apps/photo-studio/README.md"
+  ],
+  "created": "2026-12-25T07:12:38+00:00",
+  "role": "cs-kb-writer",
+  "checker": "content-fact-checker",
+  "proof": "five answers, each naming its file",
+  "updated": "2026-12-25T08:17:53Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-photo-help-pages.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): All answers are concise, cite the same file, contain no invented data, and meet the word limit.",
+  "closed_by": "closer (free models)"
  }
 ]

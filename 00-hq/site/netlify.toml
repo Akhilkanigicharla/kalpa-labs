@@ -124,6 +124,34 @@
 # the affiliate tracking, so no list of links lives here and no deploy is needed per deal. Only clnk.in can be reached.
 # The deals bot uses a /go/ link only after checking it redirects to the right clnk.in code (05-deals/site/src/bot/picker.py).
 # One path segment only (17 Dec 2026 audit, eng row 85): /go/a/b/c is not forwarded, so the rule can't carry any other path.
+# 25 Dec 2026: the app pages are off the site until each one opens (stage_site.sh without --apps), so old links to them
+# land on the home page's product list, not on a 404. Not forced: once stage_apps.sh puts a page back, the real file wins.
+# The checkout functions under /apps/pay/, /apps/api/ and /apps/stand are not matched by these rules.
+[[redirects]]
+  from = "/apps/qr/*"
+  to = "/#all-products"
+  status = 302
+[[redirects]]
+  from = "/apps/photo/*"
+  to = "/#all-products"
+  status = 302
+[[redirects]]
+  from = "/apps/jyotish/*"
+  to = "/#all-products"
+  status = 302
+[[redirects]]
+  from = "/apps/bhasha-kids/*"
+  to = "/#all-products"
+  status = 302
+[[redirects]]
+  from = "/apps"
+  to = "/#all-products"
+  status = 302
+[[redirects]]
+  from = "/apps/"
+  to = "/#all-products"
+  status = 302
+
 [[redirects]]
   from = "/go/:code"
   to = "https://clnk.in/:code"

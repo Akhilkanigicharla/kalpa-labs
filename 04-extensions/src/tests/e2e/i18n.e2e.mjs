@@ -7,6 +7,7 @@ const ext = path.resolve(import.meta.dirname, "../../.output/chrome-mv3");
 const out = path.resolve(import.meta.dirname, "../../../design/screens"); fs.mkdirSync(out, { recursive: true });
 const ctx = await chromium.launchPersistentContext(fs.mkdtempSync(path.join(os.tmpdir(), "lifeboat-i18n-")), { headless: true, channel: "chromium",
   args: ["--headless=new", `--disable-extensions-except=${ext}`, `--load-extension=${ext}`, "--no-sandbox"] });
+await ctx.addInitScript(() => { try { localStorage.setItem("tlb-group", "all"); } catch { /* storage off */ } });   // settings groups (25 Dec): tests reach every section at once
 let failed = false; const check = (ok, m) => { console.log(`  ${ok ? "✓" : "✗"} ${m}`); if (!ok) failed = true; };
 const all = new Set();
 const L = process.env.LANG_CODE || "ro"; const SAVE = { ro: "Salvează", es: "Guardar", de: "speichern", fr: "Enregistrer", pt: "Salvar", hi: "सेव", ja: "保存", ru: "Сохранить", id: "Simpan", it: "Salva", tr: "kaydet", pl: "Zapisz" }[L];

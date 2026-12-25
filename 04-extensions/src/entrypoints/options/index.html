@@ -40,6 +40,7 @@
         <fieldset id="tag-box" class="tag-box" hidden><legend class="sr-only">Show only sessions with this tag</legend><div id="tag-chips" class="tag-chips"></div></fieldset>
         <p id="undo" class="hint undo" role="status" aria-live="polite" hidden><span id="undo-msg"></span> <button id="undo-btn" type="button">Undo</button></p>
         <ul id="list" class="sess-list" aria-live="polite"><li class="empty">Loading…</li></ul>
+        <div class="row"><button id="list-more" type="button" class="secondary" hidden></button></div>
       </section>
       <section id="edit" class="card" aria-labelledby="h-edit" hidden>
         <div class="row"><h2 id="h-edit">Edit session</h2><button id="edit-done" type="button" class="ghost">Done</button></div>
@@ -179,10 +180,11 @@
         </div>
         <p id="share-in-msg" class="hint" role="status" aria-live="polite"></p>
         <h3 class="sub-h">Invite friends, get Pro</h3>
-        <p>Your friends get <b>7 extra days of Pro</b>. When a friend you invited buys Pro, you get <b>1 month of Pro free</b> (up to 12 a year). We count paid upgrades only, never installs or reviews.</p>
+        <!-- v2.9: the reward for the person who invites waits until it counts payments made through the new checkout -->
+        <p>Your friends get <b>7 extra days of Pro</b>.</p>
         <p class="code-line">Your invite code: <b id="my-code" class="code" translate="no">…</b></p>
         <div id="invite-targets" class="share-targets"></div>
-        <div class="row"><button id="refer-claim" type="button" class="secondary">Check my rewards</button></div>
+        <div class="row" hidden><button id="refer-claim" type="button" class="secondary">Check my rewards</button></div>
         <p id="refer-msg" class="hint" role="status" aria-live="polite"></p>
         <h3 class="sub-h">Got an invite code?</h3>
         <div class="row field-row">
@@ -234,6 +236,7 @@
       <section id="pro" class="card pro" aria-labelledby="h-pro">
         <h2 id="h-pro">Tab Lifeboat Pro: backups that look after themselves</h2>
         <p id="trial-state" class="trial-state" role="status" aria-live="polite">Pro · opens soon</p>
+        <div class="row plan-row"><button id="prices-open" type="button" class="secondary" hidden>Extend or change your plan</button></div>
         <ul class="ticks">
           <li>90 days of snapshot history: go back to any day</li>
           <li class="needs-drive">Backup to your own Google Drive every hour, and restore on any computer</li>
@@ -286,8 +289,9 @@
           <label class="check"><input id="daily" type="checkbox" /> Save a backup file every day</label>
           <p id="daily-msg" class="hint" role="status" aria-live="polite"></p>
           <p id="clean-preview" class="hint" role="status" aria-live="polite"></p>
-          <div class="row"><button id="clean-dupes" type="button">Close duplicates</button><button id="clean-stale" type="button" class="ghost">Duplicates + unused for a week</button></div>
-          <input id="where" type="url" placeholder="Paste a page address" aria-label="Where did this tab go" />
+          <div class="row"><button id="clean-dupes" type="button">Close duplicates</button><button id="clean-stale" type="button">Duplicates + unused for a week</button></div>
+          <label id="where-label" for="where">Where did this tab go</label>
+          <input id="where" type="url" placeholder="Paste a page address" />
           <p id="where-msg" class="hint" role="status" aria-live="polite"></p>
         </div>
         <!-- v2.4: outside the Pro tools, so restoring from Drive still works after Pro ends (backups are never held back) -->
@@ -303,19 +307,19 @@
         <h3 class="sub">Prices</h3>
         <p id="upgrade-note" class="hint" hidden>Buying lifetime stops your weekly or monthly plan from renewing.</p>
         <ul class="prices-grid">
-          <li class="price"><b>Monthly</b><span class="amt" data-bill="month"></span><span class="hint">Renews every month until you cancel.</span><button type="button" class="buy" data-bill="month">Choose monthly</button></li>
-          <li class="price"><b>Yearly <em class="save">Save 60%</em></b><span class="amt" data-bill="year"></span><span class="hint">Renews every year until you cancel.</span><button type="button" class="buy" data-bill="year">Choose yearly</button></li>
+          <li class="price"><b>Monthly</b><span class="amt" data-bill="month"></span><span class="hint">30 days of Pro. Nothing renews by itself.</span><button type="button" class="buy" data-bill="month">Choose monthly</button></li>
+          <li class="price"><b>Yearly <em class="save">Save 60%</em></b><span class="amt" data-bill="year"></span><span class="hint">365 days of Pro. Nothing renews by itself.</span><button type="button" class="buy" data-bill="year">Choose yearly</button></li>
           <li class="price best"><b>Lifetime <em class="best-tag">Best value</em></b><span class="amt" data-bill="lifetime"></span><span class="hint">Pay once. Yours for good.</span><button type="button" class="buy solid" data-bill="lifetime">Choose lifetime</button></li>
         </ul>
         <p id="buy-msg" class="hint" role="status" aria-live="polite"></p>
-        <p class="hint reassure">Secure checkout by our payment partner; Kalpa Labs never sees your card. The price shown includes taxes. Weekly and monthly renew until you cancel, and you can cancel any time from your receipt email. Ask within 14 days for a full refund.</p>
+        <p class="hint reassure">Secure checkout on our payment partner's page; Kalpa Labs never sees your card. The price shown includes taxes. Nothing renews by itself, so there is nothing to cancel. Ask within 14 days for a full refund.</p>
         </div>
         <details id="key-box" class="key-box">
-          <summary>Already bought Pro? Enter your licence key</summary>
+          <summary>Already paid? Enter your payment ID</summary>
           <form id="key-form" class="stack" novalidate>
-            <label for="key-in">Licence key</label>
-            <input id="key-in" type="text" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="TLB1.…" />
-            <p class="hint">Your licence key is in the email from our payment partner.</p>
+            <label for="key-in">Payment ID or licence key</label>
+            <input id="key-in" type="text" autocomplete="off" spellcheck="false" maxlength="1024" placeholder="pay_…" />
+            <p class="hint">Your payment ID is in your payment receipt (it starts with pay_, pp_ or dd_).</p>
             <button id="key-go" type="submit" class="primary">Turn on Pro</button>
           </form>
           <p id="key-msg" class="hint" role="status" aria-live="polite"></p>

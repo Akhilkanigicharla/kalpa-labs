@@ -67,6 +67,7 @@ jobs:
         env:
           WXT_LICENCE_PUBLIC_KEY: ${{ vars.TLB_LICENCE_PUBLIC_KEY }}   # empty = licences stay off, Pro trial works as before
           WXT_GOOGLE_CLIENT_ID: ${{ vars.TLB_GOOGLE_CLIENT_ID }}       # empty = Drive card says "being set up"
+          WXT_CHECKOUT_OPEN: ${{ vars.TLB_CHECKOUT_OPEN }}             # "1" only after Akhil's go: the Pro buttons open Kalpa's app checkout
         run: |
           npx wxt zip
           for z in .output/*-chrome.zip; do echo "zip: $z ($(stat -c %s "$z") bytes)"; done

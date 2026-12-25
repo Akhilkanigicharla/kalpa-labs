@@ -20,7 +20,7 @@ class CouncilTests(unittest.TestCase):
         b, _, _ = make(env=self.env, models_call=Fake([("POST", r".", answer)]))
         return b.models, b.cfg["council"]
 
-    def test_three_families_answer_rank_and_a_chair_writes(self):
+    def test_four_families_answer_rank_and_a_chair_writes(self):
         seen = []
 
         def answer(body):
@@ -34,10 +34,10 @@ class CouncilTests(unittest.TestCase):
         models, cfg = self.models(answer)
         text, label, notes = council.convene(models, cfg, "records", "question?")
         self.assertEqual(text, "Final: PR 296 is open [1].")
-        self.assertEqual(len(notes["members"]), 3)
+        self.assertEqual(len(notes["members"]), 4)
         fams = {models.models[m]["family"] for m in notes["members"]}
-        self.assertEqual(len(fams), 3)  # three model families
-        self.assertEqual(len(seen), 7)  # 3 answers + 3 rankings + 1 chairman
+        self.assertEqual(len(fams), 4)  # four model families (Karpathy: four)
+        self.assertEqual(len(seen), 9)  # 4 answers + 4 rankings + 1 chairman
         self.assertIn("chair", label)
         best = notes["members"][1]  # every judge put Answer B first
         self.assertEqual(min(notes["ranks"], key=notes["ranks"].get), best)
@@ -49,6 +49,21 @@ class CouncilTests(unittest.TestCase):
         text, label, notes = council.convene(models, cfg, "records", "q")
         self.assertEqual(text, "only me")
         self.assertIn("only glm-zai answered", label)
+
+    def test_a_busy_member_is_replaced(self):
+        def answer(body):
+            if body["model"] == "glm-4.7-flash":
+                return 429, {"error": "busy"}
+            if "chair a council" in body["messages"][0]["content"]:
+                return reply("Final [1].")
+            if "one judge on a council" in body["messages"][0]["content"]:
+                return reply("RANKING:\n1. Answer A\n2. Answer B\n3. Answer C")
+            return reply(f"from {body['model']}")
+        models, cfg = self.models(answer)
+        text, label, notes = council.convene(models, cfg, "records", "q")
+        self.assertEqual(len(notes["answered"]), 3)  # no Cloudflare key here: only three families left
+        self.assertNotIn("glm-zai", notes["answered"])
+        self.assertIn("3 of 4 answered", label)  # the reply says so, never hides it
 
     def test_ranking_parser(self):
         self.assertEqual(council.ranking("blah Answer A\nRANKING:\n1. Answer C\n2. Answer A", "ABC"), ["C", "A"])

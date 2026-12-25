@@ -5,7 +5,8 @@
   "schedule_ist": {
     "plan": "09:40",
     "report": "20:45",
-    "agents": "09:30"
+    "agents": "09:30",
+    "company": "08:15"
   },
   "every_min": {
     "heal": 15,
@@ -39,6 +40,7 @@
   },
   "dispatch_allow": {
     "agents.yml": "agent teams work their queues now (drafts only)",
+    "autoship.yml": "free builder: take the next waiting build task, build it on free models, test it, merge it when every check passes (never puts anything live)",
     "ceo-autopilot.yml": "daily CEO money job: read sales, give up to 3 money tasks, money note (only if not green today)",
     "worlds-health.yml": "check every world's pages and jobs now",
     "smoke.yml": "open every live page and check it answers",
@@ -193,11 +195,11 @@
         "local"
       ],
       "rewrite": [
-        "gemma31",
         "flash-lite",
-        "gptoss-groq",
-        "glm-cf",
         "glm-zai",
+        "gptoss-groq",
+        "gemma31",
+        "glm-cf",
         "local"
       ]
     }
@@ -209,6 +211,38 @@
         "3",
         "4"
       ]
+    },
+    "brain-task.yml": {
+      "cmd": [
+        "add",
+        "team",
+        "done"
+      ],
+      "id": "[a-z0-9][a-z0-9-]{1,60}",
+      "title": "(?!.*\\d{9})[^@\\n]{1,200}",
+      "next": "(?!.*\\d{9})[^@\\n]{1,200}",
+      "waits": [
+        "builder",
+        "team",
+        "akhil",
+        "claude"
+      ],
+      "world": [
+        "",
+        "b1",
+        "b2",
+        "b3",
+        "b4",
+        "b5",
+        "b6",
+        "b7",
+        "b8",
+        "hq",
+        "marketing",
+        "legal",
+        "advisory"
+      ],
+      "proof": "(PR \\d+ merged|file [\\w./-]+ \\(judges passed it\\))"
     }
   },
   "agents": {
@@ -253,7 +287,7 @@
     "search_pages": 3
   },
   "council": {
-    "_why": "24 Dec 2026, Akhil: 'setup andrew karpathy to our company brain'. Karpathy's llm-council method (council.py) on free models only: /council <question>. Three members from three model families answer, rank each other blind, a chairman writes the answer: 7 calls a question. per_day keeps it inside the daily call budget and under Groq's free 25-a-day cap per model here (2 calls per council each).",
+    "_why": "24 Dec 2026, Akhil: 'setup andrew karpathy to our company brain'. Karpathy's llm-council method (council.py) on free models only: /council <question>. Three members from three model families answer, rank each other blind, a chairman writes the answer: 7 calls a question. per_day keeps it inside the daily call budget and under Groq's free 25-a-day cap per model here (2 calls per council each). 24 Dec 2026 later (Akhil: 'andrew karpathy 4ai models setup'): four members from four families (Zhipu, OpenAI, Google, Alibaba) plus a chairman, as in Karpathy's config: 4 + 4 + 1 = 9 calls a question, so per_day is 10 (90 calls of the 400-call budget). When fewer answer, the reply says how many.",
     "members": [
       "glm-zai",
       "gptoss-groq",
@@ -263,7 +297,7 @@
       "glm-cf",
       "gptoss-cf"
     ],
-    "size": 3,
+    "size": 4,
     "chairman": [
       "gemini-flash",
       "glm-zai",
@@ -271,6 +305,18 @@
       "gptoss-groq",
       "gemma31"
     ],
-    "per_day": 15
+    "per_day": 10
+  },
+  "hands": {
+    "brain-task.yml": "24 Dec 2026, Akhil: 'I want company brain to run take tasks'. The brain's hands for the open-work list (task_intake.py): add a job he typed (/task), hand a team job to its queue, mark a job done with proof. Not on the planner's menu."
+  },
+  "company": {
+    "_why": "Akhil's own decisions about selling, by money-map id: the morning message shows them as the reason a page is shut, and flags a page that still takes payments against his word. Update a line the day he changes it.",
+    "decisions": {
+      "kits": "closed to buyers until you see a finished kit worth more than the free tracker (your word, 24 Dec); the kit email already works",
+      "apps": "you took it off sale (your word, 24 Dec)",
+      "pinveil": "on hold (your word)",
+      "tab-lifeboat": "no buy page yet; your prices are $4, $19 and $36; version 2.7.1 is on the store, 2.9 waits for your look"
+    }
   }
 }

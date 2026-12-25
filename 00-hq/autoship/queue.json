@@ -253,7 +253,7 @@
    "product": "b6",
    "priority": "P0",
    "status": "ready",
-   "why_status": "no free machine ran the checks in time; gates: rules success, checks failure, review skipped, merge skipped (run 51718114716)",
+   "why_status": "tests failed: $ python3 06-finops/tests/test_spend_jump.py\nexit 1\nTraceback (most recent call last):\n  File \"/tmp/kl-build-5lxcqdsw/06-finops/tests/test_spend_jump.py\", line 5, in <module>\n    import presend\nModuleNotFoundError: No module named 'presend'\n",
    "title": "Explain a jump in AI spend in one plain sentence",
    "why": "A Ledger Peaks customer sees a higher bill and asks why. One sentence that names the model and the team saves them an hour.",
    "evidence": "open work list",
@@ -272,8 +272,9 @@
    ],
    "created": "2026-12-25T02:11:01Z",
    "tries": 0,
-   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
-   "last_try": "2026-12-25T04:06:53Z"
+   "coder_model": "local/gpt-oss-20b",
+   "last_try": "2026-12-25T06:32:23Z",
+   "quota_day": "2026-12-25"
   },
   {
    "id": "T-presend-words",

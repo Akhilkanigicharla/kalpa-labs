@@ -43,6 +43,7 @@ In this order, because 324 shortens the line for the rest. Each has its own entr
 | 332, 330 | the brain's hand-offs aren't cancelled; answers don't wait on spent limits; every clock right | merge both, then `brain.yml` action `install`, then the 11 readings (`status`) |
 | 340, 299 | marketing on time from the Oracle timer; taps saved at once | merge, run `n8n-oracle-deploy.yml`, read the first timer-started plan and tap run |
 | 346 | Map Story orders on time | merge after 340, run `n8n-oracle-deploy.yml`, see four starts in a row 15 minutes apart |
+| 333 | the free builder keeps finished work whose checks came late | merge when green; close 285 once 324 is in |
 | 335 | Chart Story skill reads 2,5 as 2.5 | merge, start `map-story-orders.yml` with `self_test=false`, compare the chart zip |
 | 319 | the brain looks at every product page daily | merge, start `brain-eyes-hands.yml` on main once, read the first EYES jobs |
 | 321 + one site update | white pages and the new home page (303 is in) | re-run its cancelled checks, merge, deploy once with `autoship-deploy.yml`. It is this month's last update. Look at the live site on a phone and a desktop before saying done |
@@ -60,10 +61,10 @@ plain-words Telegram card for each finished change, and his tap merges it. He se
 | 318 | n8n: Oracle is the main copy, Render stands by, no false n8n Cloud alarm at 9 PM | test run waiting, see section 4 |
 | 304, 295, 290 | free outside reviewers, a phone-number test, 28 sales desk repairs (the desk stays off) | green |
 | 339, 341, 342, 344 | small faults: checkout, the 155 code checks, BotBhai, Tab Lifeboat | checks waiting |
-| 345 | Tab Lifeboat to the 155 UI rules | he looks at the pictures first |
+| 345 | Tab Lifeboat to the 155 UI rules | he has the pictures and the question since 12:51 PM |
 | 312, 316 | Kalpa QR with a picture inside; new Photo Studio look | he looks at the new screens first |
 | 349 | his own yes by Telegram card while Claude is away; never on money or keys; undone when main breaks | first of all, so the rest can follow by tap |
-| 333, 336, 337, 347, 348, 320 | builder keeps late work; start and due dates; shared count of free limits; one card for all posts; job check twice a day; company map | checks waiting |
+| 336, 337, 347, 348, 320 | start and due dates; shared count of free limits; one card for all posts; job check twice a day; company map | checks waiting |
 | 343 | marketing checker fails wrong product claims | remove `agents-redo.yml`, then ask |
 | 328, 238 | a small free model learns from a strong one | green; useful before 5:32 AM on 26 Dec |
 | 307 | crypto practice bot (it already runs; the merge starts its daily line) | nearly green |
@@ -86,7 +87,7 @@ plain-words Telegram card for each finished change, and his tap merges it. He se
 | **Kalpa QR, Photo Studio** (312, 316) | new screens and pictures ready, off sale | his look | no |
 | **BotBhai** (342, 309) | booking pages merged; WhatsApp replies ready to test | his yes to the free test | builder has small tasks for it |
 | **Exam kits** (203, 210) | free trackers live, paid kits closed until he sees one worth buying; GATE CS mock 1 checked twice | write GATE mocks 2 and 3 and the ten subject tests; re-run the Telangana fact check after 1:30 PM | exam alerts and link checks only |
-| **Amazon books** (254) | 22 books planned from 3 Jan to 14 Mar 2027; drone guide has 4 chapters, facts checked. Nothing is on Amazon yet | drone chapters 6 and 1, then 3 mock exams; budget planner pages and cover. Files stay in the private folder | teams prepare 16 outlines; he publishes |
+| **Amazon books** (254) | 22 books planned from 3 Jan to 14 Mar 2027; the payday budget planner is finished and waits for his look; drone guide has 4 chapters, facts checked. Nothing is on Amazon yet | drone chapters 6 and 1, then 3 mock exams; wedding planner pages and cover. Files stay in the private folder | teams prepare 16 outlines; he publishes |
 | **SearchMyAIChats** (247) | rebuilt, meaning search works in real Chrome | merge main in, one live sync test per site, store text | no |
 | **Ledger Peaks, agent template, PinVeil** (261, 262, 263) | rebuilt, off sale | merge main in, then his look and prices | no |
 | **155 code checks** (341) | list written, first scores done | merge on his yes, then fix product by product | builder has small tasks for it |

@@ -1,0 +1,22 @@
+# Asks the live site chat (free models, real keys) what visitors ask, so the bot says what the page says (24 Dec 2026).
+# Runs on PRs that change the chat or its page, and by hand. Prints the answers; fails if an answer breaks the checks.
+name: chat-live-check
+on:
+  pull_request:
+    paths: ["00-hq/site/netlify/functions/chat.mjs", "00-hq/site/tests/chat_live.mjs", ".github/workflows/chat-live-check.yml"]
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  ask:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci --no-audit --no-fund
+        working-directory: 00-hq/site
+      - run: node 00-hq/site/tests/chat_live.mjs
+        env:
+          GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}

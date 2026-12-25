@@ -67,6 +67,13 @@ def sweep(page):
         mine = e.evaluate("el=>el.outerHTML.slice(0,90)")
         top = page.evaluate(TOP_JS, [bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2])
         if top != mine and not top.startswith("<label"):
+            # "if needed" leaves a control alone when any part of it is on screen, so it can sit in the strip behind the
+            # bottom bar only because of where the last control was. A person scrolls it up; covered means it stays covered.
+            e.evaluate("el=>el.scrollIntoView({block:'center'})")
+            page.wait_for_timeout(40)
+            bb = e.bounding_box() or bb
+            top = page.evaluate(TOP_JS, [bb["x"] + bb["width"] / 2, bb["y"] + bb["height"] / 2])
+        if top != mine and not top.startswith("<label"):
             bad.append(f"covered: {label!r} under {top[:60]}")
         if (bb["height"] < MIN and e.evaluate("el=>['A','BUTTON'].includes(el.tagName)")
                 and not e.evaluate(INLINE_JS)):

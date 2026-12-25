@@ -55,6 +55,10 @@ def due(t):
         out.append("live-rooms.yml")
     if (t.hour, t.minute) == (16, 30) and t.weekday() < 5:
         out.append("gold-demo-daily.yml")
+    # Gold forecast (A593, 25 Dec 2026): GitHub's own cron ran it about 4 times a day on 24 and 25 Dec, and the gold demo
+    # ignores a forecast older than 150 minutes. Every hour the gold market is open: Sunday 22:05 to Friday 21:05 UTC.
+    if t.minute == 5 and ((t.weekday() < 4) or (t.weekday() == 4 and t.hour <= 21) or (t.weekday() == 6 and t.hour >= 22)):
+        out.append("gold-forecast-feed.yml")
     if (t.hour, t.minute) == (6, 35) and t.day % 2 == 0:
         out.append("facts-audit.yml")
     if (t.hour, t.minute) == (3, 40):  # 09:10 IST: daily CEO job (money note + tasks), after the 08:35 worlds note

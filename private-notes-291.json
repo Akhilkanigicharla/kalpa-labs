@@ -1,0 +1,12 @@
+{
+ "id": "private-notes-291",
+ "title": "Internal Telegram notes can only reach Akhil's private chat",
+ "next": [
+  "one red check to fix, then ask Akhil to merge"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:16:57+00:00",
+ "pr": 291,
+ "at": "2026-12-25T07:16:57+00:00"
+}

@@ -33,6 +33,14 @@ class Load(unittest.TestCase):
         self.assertIn("Kalpa Gemini header", waiting[0])
 
 
+    def test_by_hand_copy_has_a_button_and_every_step(self):
+        src = L.build(ENV)[0][1]; j = L.by_hand(src)
+        self.assertEqual(j["nodes"][0]["type"], "n8n-nodes-base.manualTrigger")
+        self.assertEqual(j["nodes"][1:], src["nodes"][1:])
+        self.assertEqual(j["connections"]["Start by hand"], src["connections"][src["nodes"][0]["name"]])
+        self.assertNotEqual(j["id"], src["id"])
+
+
 class Standby(unittest.TestCase):
     def test_render_copy_starts_12_minutes_later_and_asks_first(self):
         for name, cron in (("morning-councils.json", "42 7 * * *"), ("ceo-daily-update.json", "12 21 * * *")):

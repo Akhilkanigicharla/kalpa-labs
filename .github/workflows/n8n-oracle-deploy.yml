@@ -53,7 +53,7 @@ jobs:
           TOK: "${{ secrets.GH_DISPATCH_TOKEN || secrets.CF_GH_TOKEN }}"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          RUN: ${{ inputs.run_once == 'yes' && 'RUN_ONCE=1' || '' }}
+          RUN_ONCE: ${{ inputs.run_once == 'yes' && 'morning councils' || '' }}
         run: |
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)
@@ -65,9 +65,8 @@ jobs:
           # The jobs and their keys: made here, streamed over SSH into the server's memory (/run), wiped after the import
           python3 00-hq/n8n-oracle/load_jobs.py "$RUNNER_TEMP/jobs"
           tar -c -C "$RUNNER_TEMP/jobs" . | ssh "${O[@]}" "$U@$HOST" 'sudo rm -rf /run/kalpa-n8n-jobs && sudo install -d -m 700 /run/kalpa-n8n-jobs && sudo tar -x -C /run/kalpa-n8n-jobs'
-          [ -z "$RUN" ] || RUN="RUN_ONCE=$(python3 -c 'import sys; sys.path.insert(0, "00-hq/n8n-oracle"); import load_jobs; print(load_jobs.fixed_id("Kalpa Morning Councils (all worlds)"))')"
           rm -rf "$RUNNER_TEMP/jobs"
-          ssh "${O[@]}" "$U@$HOST" "sudo $RUN bash ~/kalpa-n8n/bootstrap.sh"
+          ssh "${O[@]}" "$U@$HOST" 'sudo bash ~/kalpa-n8n/bootstrap.sh'
           ssh "${O[@]}" "$U@$HOST" 'sudo bash -s' < 00-hq/n8n-oracle/inspect.sh
       - name: Status
         run: |

@@ -62,9 +62,10 @@ if [ -s "$JOBS/workflows.json" ]; then
   run import:credentials --input=/jobs/credentials.json
   run import:workflow --input=/jobs/workflows.json
   while read -r id; do [ -z "$id" ] || run publish:workflow --id="$id"; done < "$JOBS/ids"
-  if [ -n "${RUN_ONCE:-}" ]; then   # proof with the real keys; a failed free model is reported, it does not undo the update
+  once="$(cat "$JOBS/run_once" 2>/dev/null || true)"
+  if [ -n "$once" ]; then   # proof with the real keys; a failed free model is reported, it does not undo the update
     echo "== one real run"
-    out="$(dc run --rm -T n8n execute --id="$RUN_ONCE" </dev/null 2>&1 || true)"   # the run's own text stays out of the public log
+    out="$(dc run --rm -T n8n execute --id="$once" </dev/null 2>&1 || true)"   # the run's own text stays out of the public log
     grep -iE '^(execution was successful|execution error|error|.*error:)|^ *"(status|finished|lastNodeExecuted|message)"' <<<"$out" | sort -u | head -8 | cut -c1-240 || echo "no result line, $(wc -l <<<"$out") lines of output"
   fi
 fi

@@ -37,10 +37,26 @@ def build(env):
     return jobs, [c for c in creds if c["id"] in used], waiting
 
 
+def by_hand(job):
+    """The same job with a start button in place of its clock, for one real test run. It is never switched on."""
+    j = json.loads(json.dumps(job))
+    j["name"] = "By hand: " + job["name"]
+    j["id"] = fixed_id(j["name"])
+    old, j["nodes"][0] = j["nodes"][0]["name"], {"id": "by-hand", "name": "Start by hand", "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1,
+                                                 "position": j["nodes"][0].get("position", [0, 0]), "parameters": {}}
+    j["connections"]["Start by hand"] = j["connections"].pop(old)
+    return j
+
+
 def main(out):
     jobs, creds, waiting = build(os.environ)
+    ids, once = "\n".join(j["id"] for j in jobs) + "\n", ""
+    want = os.environ.get("RUN_ONCE", "")
+    if want:
+        test = by_hand(next(j for j in jobs if want.lower() in j["name"].lower()))
+        jobs, once = jobs + [test], test["id"]
     os.makedirs(out, mode=0o700, exist_ok=True)
-    for name, data in (("workflows.json", json.dumps(jobs)), ("credentials.json", json.dumps(creds)), ("ids", "\n".join(j["id"] for j in jobs) + "\n")):
+    for name, data in (("workflows.json", json.dumps(jobs)), ("credentials.json", json.dumps(creds)), ("ids", ids), ("run_once", once)):
         fd = os.open(os.path.join(out, name), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
         with os.fdopen(fd, "w") as f:
             f.write(data)

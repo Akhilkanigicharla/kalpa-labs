@@ -37,7 +37,8 @@ that before it is installed. Real money is not part of this.
 | T0169 final brain, 0.5x-1.5x | -3,676 | 4,225 | 3,092 of 7,955 | 6 | +909 | -648 | +1,154 |
 | T0170 final brain, up to 3x | -3,354 | 4,298 | 3,086 of 7,942 | 6 | +1,093 | -201 | +1,344 |
 | T0171 T0169 + 3 setups | -4,503 | 4,711 | 3,611 of 9,531 | 6 | +53 | -1,166 | +477 |
-| T0172 T0170 + 3 setups (v2.7 preset) | -4,195 | 4,729 | 3,606 of 9,515 | 6 | +237 | -734 | +667 |
+| T0172 T0170 + 3 setups | -4,195 | 4,729 | 3,606 of 9,515 | 6 | +237 | -734 | +667 |
+| **T0173 v2.7 as installed: T0172 with his steps on every trade** | -4,146 | 4,489 | 3,605 of 9,515 | 6 | -337 | -685 | +93 |
 
 - Over 2017-2024 at double costs every version loses more, with a deeper drop, than v2.6b. That is a fail by the rule above. It goes
   on the demo because Akhil ordered it, and he is told this first.
@@ -46,3 +47,5 @@ that before it is installed. Real money is not part of this.
 - VWAP fail M5 and EMT M5 average -0.23R a trade after double costs, Friend SMC M15 +0.02R.
 - Look-ahead test: 80 trades, no input changed when later prices were replaced by rubbish. EA reader against LightGBM: gap 0.
 - The preset follows "Install all": up to 3x and the three setups. T0170 did better than T0172 in both periods.
+- A594 (25 Dec): the wider steps are off on the demo, so every trade trails exactly by his steps. T0173 is that build (run 51789926176).
+  It loses more than v2.6b in both periods at double costs.

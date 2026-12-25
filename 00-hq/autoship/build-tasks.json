@@ -119,9 +119,57 @@
    "check": [
     "node --test 01-botbhai/botbhai/core/signin_help.test.js"
    ]
+  },
+  {
+   "id": "T-A232-1225",
+   "item": "A232",
+   "world": "b4",
+   "priority": "P2",
+   "source": "ROADMAP A232, planned by @cf/openai/gpt-oss-120b",
+   "title": "Add script to generate Netlify security headers file",
+   "why": "Provides the first concrete step toward moving the Tab Lifeboat site to a host that sends required security headers, enabling automated verification that the headers are present before deployment.",
+   "change": "Introduce a Python script that writes a Netlify `_headers` file containing `Content-Security-Policy: frame-ancestors 'self'`, `X-Content-Type-Options: nosniff`, and `Permissions-Policy: geolocation=()`. Add a unit test that runs the script in a temporary directory and asserts the generated file includes all three headers. The script is idempotent and creates missing directories.",
+   "files": [
+    "04-extensions/site/build.mjs"
+   ],
+   "new_files": [
+    "04-extensions/site/generate_security_headers.py",
+    "04-extensions/site/test_generate_security_headers.py"
+   ],
+   "read": [
+    "04-extensions/site/build.mjs"
+   ],
+   "check": [
+    "python3 04-extensions/site/test_generate_security_headers.py"
+   ]
+  },
+  {
+   "id": "T-A349-1225",
+   "item": "A349",
+   "world": "b1",
+   "priority": "P2",
+   "source": "ROADMAP A349, planned by @cf/openai/gpt-oss-120b",
+   "title": "Implement lead retention filter for 1‑year deletion policy",
+   "why": "Provides the core logic to identify leads that must be deleted after 365 days unless they are customers, moving the DPDP compliance work forward without external dependencies.",
+   "change": "Add a pure‑Python function `filter_old_leads` that takes an iterable of lead dicts (each with an ISO‑8601 `timestamp` and optional `is_customer` flag) and returns only the leads that should be retained according to the 1‑year rule. The function defaults to the current UTC time, uses a configurable retention period, and raises a clear error on malformed timestamps. Include a unit test covering typical, edge‑case, and error scenarios.",
+   "files": [
+    "01-botbhai/botbhai/leadfinder/leadfinder.py"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/leadfinder/retention.py",
+    "01-botbhai/botbhai/leadfinder/test_retention.py"
+   ],
+   "read": [
+    "01-botbhai/botbhai/leadfinder/leadfinder.py",
+    "01-botbhai/botbhai/leadfinder/test_leadfinder.py"
+   ],
+   "check": [
+    "python3 01-botbhai/botbhai/leadfinder/test_retention.py"
+   ]
   }
  ],
  "skipped": [
+  "A149",
   "A241",
   "A505",
   "brain-install-files"

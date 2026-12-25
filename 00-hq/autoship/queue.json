@@ -23,7 +23,7 @@
    "kind": "task",
    "product": "b1",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "review qwen/qwen3.8-27b: no clear APPROVE; gates: rules success, checks success, review failure, merge skipped (run 51691708289)",
    "title": "Outreach pre-send gate for BotBhai leads",
    "why": "Before any agent-drafted intro reaches a business owner, a plain check must stop the embarrassing and unlawful ones: unfilled placeholders, no way to opt out, too long, or a second intro to the same lead.",
@@ -44,9 +44,13 @@
     "python3 01-botbhai/botbhai/leadfinder/test_presend.py"
    ],
    "created": "2026-12-24T22:34:32Z",
-   "tries": 1,
+   "tries": 2,
    "coder_model": "nvidia/nemotron-3.5-super-vl:free",
-   "last_try": "2026-12-25T00:13:07Z"
+   "last_try": "2026-12-25T00:53:06Z",
+   "pr": 314,
+   "merged_at": "2026-12-25 06:48 IST",
+   "merged_sha": "5fe2797d36287df7f63d3bafe707521a086d3e88",
+   "tested_sha": "d377a1e9e7ced3d6e486250ce7720306e5bf9994"
   },
   {
    "id": "T-A113-fixlist",
@@ -182,6 +186,65 @@
     "node --test 01-botbhai/botbhai/core/signin_help.test.js"
    ],
    "created": "2026-12-25T00:11:50Z",
+   "tries": 0
+  },
+  {
+   "id": "T-A232-1225",
+   "kind": "task",
+   "product": "b4",
+   "priority": "P2",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Add script to generate Netlify security headers file",
+   "why": "Provides the first concrete step toward moving the Tab Lifeboat site to a host that sends required security headers, enabling automated verification that the headers are present before deployment.",
+   "evidence": "ROADMAP A232, planned by @cf/openai/gpt-oss-120b",
+   "files": [
+    "04-extensions/site/build.mjs",
+    "04-extensions/site/generate_security_headers.py",
+    "04-extensions/site/test_generate_security_headers.py"
+   ],
+   "new_files": [
+    "04-extensions/site/generate_security_headers.py",
+    "04-extensions/site/test_generate_security_headers.py"
+   ],
+   "read": [
+    "04-extensions/site/build.mjs"
+   ],
+   "change": "Introduce a Python script that writes a Netlify `_headers` file containing `Content-Security-Policy: frame-ancestors 'self'`, `X-Content-Type-Options: nosniff`, and `Permissions-Policy: geolocation=()`. Add a unit test that runs the script in a temporary directory and asserts the generated file includes all three headers. The script is idempotent and creates missing directories.",
+   "check": [
+    "python3 04-extensions/site/test_generate_security_headers.py"
+   ],
+   "created": "2026-12-25T00:51:38Z",
+   "tries": 0
+  },
+  {
+   "id": "T-A349-1225",
+   "kind": "task",
+   "product": "b1",
+   "priority": "P2",
+   "status": "ready",
+   "why_status": "in scope",
+   "title": "Implement lead retention filter for 1‑year deletion policy",
+   "why": "Provides the core logic to identify leads that must be deleted after 365 days unless they are customers, moving the DPDP compliance work forward without external dependencies.",
+   "evidence": "ROADMAP A349, planned by @cf/openai/gpt-oss-120b",
+   "files": [
+    "01-botbhai/botbhai/leadfinder/leadfinder.py",
+    "01-botbhai/botbhai/leadfinder/retention.py",
+    "01-botbhai/botbhai/leadfinder/test_retention.py"
+   ],
+   "new_files": [
+    "01-botbhai/botbhai/leadfinder/retention.py",
+    "01-botbhai/botbhai/leadfinder/test_retention.py"
+   ],
+   "read": [
+    "01-botbhai/botbhai/leadfinder/leadfinder.py",
+    "01-botbhai/botbhai/leadfinder/test_leadfinder.py"
+   ],
+   "change": "Add a pure‑Python function `filter_old_leads` that takes an iterable of lead dicts (each with an ISO‑8601 `timestamp` and optional `is_customer` flag) and returns only the leads that should be retained according to the 1‑year rule. The function defaults to the current UTC time, uses a configurable retention period, and raises a clear error on malformed timestamps. Include a unit test covering typical, edge‑case, and error scenarios.",
+   "check": [
+    "python3 01-botbhai/botbhai/leadfinder/test_retention.py"
+   ],
+   "created": "2026-12-25T00:51:38Z",
    "tries": 0
   }
  ]

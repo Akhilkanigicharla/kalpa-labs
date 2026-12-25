@@ -37,7 +37,7 @@ jobs:
           open("/tmp/jobs/ids", "a").write(t["id"] + "\n")
           PY
           set -o pipefail; sudo JOBS=/tmp/jobs bash update.sh 2>&1 | tee /tmp/log
-          grep -A4 "one real run" /tmp/log | grep -iE "unauthorized|not found|authorization|404"
+          grep -A3 "one real run" /tmp/log | grep "steps run: 7 | last step: Send to Akhil"
           sleep 100; sudo bash inspect.sh | tee /tmp/after
           grep -q 'image=docker.io/n8nio/n8n:2.50' /tmp/after
           grep -q 'Morning Councils (all worlds) | on' /tmp/after && grep -q 'CEO Daily Update (Telegram) | on' /tmp/after

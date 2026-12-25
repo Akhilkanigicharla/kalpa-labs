@@ -66,7 +66,17 @@ if [ -s "$JOBS/workflows.json" ]; then
   if [ -n "$once" ]; then   # proof with the real keys; a failed free model is reported, it does not undo the update
     echo "== one real run"
     out="$(dc run --rm -T n8n execute --id="$once" </dev/null 2>&1 || true)"   # the run's own text stays out of the public log
-    grep -iE '^(execution was successful|execution error|error|.*error:)|^ *"(status|finished|lastNodeExecuted|message)"' <<<"$out" | sort -u | head -8 | cut -c1-240 || echo "no result line, $(wc -l <<<"$out") lines of output"
+    python3 -I -c '
+import json, sys
+t = sys.stdin.read(); d = None
+for i in (k for k, c in enumerate(t) if c == "{" and (k == 0 or t[k - 1] == "\n")):
+    try: d = json.JSONDecoder().raw_decode(t[i:])[0]; break
+    except ValueError: pass
+r = ((d or {}).get("data") or {}).get("resultData") or {}
+err = r.get("error") or {}
+print("status:", (d or {}).get("status", "no result, " + str(len(t)) + " characters of output"), "| steps run:", len(r.get("runData") or {}), "| last step:", r.get("lastNodeExecuted"))
+if err: print("error:", str(err.get("message"))[:200], "|", str(err.get("description"))[:200])
+' <<<"$out" || true
   fi
 fi
 dc up -d --remove-orphans

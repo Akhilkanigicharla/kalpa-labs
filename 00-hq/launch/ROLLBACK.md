@@ -18,6 +18,17 @@ Demo data only; no customer data.
 - `git revert <bad commit>` on main and re-run the **Tab Lifeboat site** workflow (`extension-site.yml`); Pages serves the previous build until the new one finishes.
 - The extension itself: in the Chrome Web Store dashboard (Akhil, laptop) upload the previous zip from that workflow's artifacts. Store review can take days, so fix forward if the bug is small.
 
+## 3b. Apps on the company site: Map Story, Chart Story, Photo Studio, SearchMyAIChats, PinVeil, Ledger Peaks, Kalpa Jyotish, Bhasha Kids
+They are folders of the same Netlify deploy, so section 1's **Publish deploy** takes all of them back together.
+- **Only one app is broken:** `git revert <bad commit>` for that app's folder on main, run its tests, then one normal site deploy.
+- **Only its payments are wrong:** its buy button can be closed without touching the app: set its `on_sale` to false in `00-hq/site/netlify/functions/_apps/catalog.json` and deploy. People who already paid keep their unlock.
+- **Never go back past a change in how unlocks or saved work are stored** without trying a saved file and a restore on the old version first.
+
+## 3c. Kalpa QR (the free maker is on the company site, the Pro dashboard is a Cloudflare Worker)
+- **Free maker:** section 3b.
+- **Pro dashboard and the printed codes' links:** Cloudflare → Workers → the QR worker → Deployments → the last good version → **Rollback**. Printed codes must keep working, so open one real code on a phone straight after.
+- **Its database** is copied by `qr-backup.yml`. Restore only with Akhil's yes.
+
 ## 4. Bots and background services
 - **Deals poster (Telegram):** delete the GitHub variable `DEALS_LIVE` (or set it to anything but `go`); the poster goes back to dry runs at once.
 - **Exam alerts / daily brief / agents (GitHub Actions):** disable the workflow in GitHub → Actions → the workflow → ⋯ → Disable. Nothing else depends on it.

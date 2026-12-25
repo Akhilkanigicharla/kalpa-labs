@@ -3,7 +3,7 @@ import { computeCrop, outputSize, sheetLayout, validate, replaceBackground, mmTo
 import { photoChecks } from './quality.mjs';
 import { levelAngle } from './adjust.mjs';
 import { analyse } from './vision.mjs';
-import { openLive, wireLive } from './camera.mjs';
+import { openLive, wireLive } from './camera.mjs'; import { drawCountries } from './countries-ui.mjs';
 import { rotated, drawRotated, measure, workHeadBox, compose } from './studio.mjs';
 import { refreshPay, restore, mark, isPaid, waitPay } from './pay-ui.mjs';
 import { esc, range, ICON_OK, ICON_WARN, ICON_DOWN, drawChecks, download, jpg, drawThumb } from './ui-util.mjs';
@@ -248,10 +248,10 @@ function renderPhoto(cr, w, h) {
 function outMode() { const v = $('outMode').value; return v === 'digital' ? 'digital' : Number(v); }
 
 // Size rules (core.validate) + photo rules (quality.photoChecks), worst first, each with a plain fix.
+const metricsNow = (m = state.m) => !m ? { faces: null } : { faces: m.faces, face: state.workFace, blend: m.blend, light: m.light, clip: m.clip, bg: m.bg, sharp: m.sharp,
+  bgReplaced: canEdit() && $('bgOn').checked, levelled: state.workDeg };
 function allReasons(cr, out, fileBytes) {
-  const m = state.m;
-  const metrics = !m ? { faces: null } : { faces: m.faces, face: state.workFace, blend: m.blend, light: m.light, clip: m.clip, bg: m.bg, sharp: m.sharp,
-    bgReplaced: canEdit() && $('bgOn').checked, levelled: state.workDeg };
+  const metrics = metricsNow();
   const order = { fail: 0, warn: 1, pass: 2, info: 3 };
   return [...validate(state.spec, { image: state.img, crop: cr, out, fileBytes }).reasons, ...photoChecks(state.spec, metrics)]
     .sort((a, b) => order[a.level] - order[b.level]);
@@ -266,13 +266,12 @@ function refresh() {
   const pc = $('preview');
   pc.width = pw; pc.height = ph;
   pc.getContext('2d').drawImage(prev, 0, 0);
-  drawChecks(allReasons(cr, outputSize(state.spec, outMode())));
+  drawChecks(allReasons(cr, outputSize(state.spec, outMode()))); drawCountries(state, metricsNow(), id => { pickSpec($('spec').value = id); $('s4').scrollIntoView({ block: 'start' }); });
   const L = sheetLayout(state.spec.print_mm, $('sheet').value);
   $('sheetInfo').textContent = `${L.count} photos fit on ${SHEETS[$('sheet').value].label} (${L.cols} x ${L.rows}, ${L.orient}).`;
 }
 let raf = 0;
 function scheduleRefresh() { if (!raf) raf = requestAnimationFrame(() => { raf = 0; refresh(); }); }
-
 
 // ---------- saving ----------
 // One save at a time: a double tap gives one file, and the unlock check finishes before the mark is decided.

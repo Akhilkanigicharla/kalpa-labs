@@ -1,0 +1,64 @@
+{
+  "5": {
+    "tabs": 5,
+    "openedOnInstall": [
+      "chrome-extension://pkiplcpngjpbahhccmdgabfiiikhicgf/welcome.html"
+    ],
+    "openTabsMs": 130,
+    "popupOpenMs": 112,
+    "saveLabel": "Save 8 tabs",
+    "saveMs": 64,
+    "toast": null,
+    "saveMsg": "Saved 8 tabs. Nothing was closed.",
+    "searchHits": 0,
+    "optionsListMs": 116,
+    "optionsHeightPx": 1111,
+    "optionsSections": 5,
+    "optionsButtons": 10,
+    "optionsCheckboxes": 0,
+    "restoreMs": 3498,
+    "restoredTabs": 5,
+    "loadedAfterRestore": 5,
+    "workerHeapMB": null,
+    "storageKB": 3
+  },
+  "50": {
+    "tabs": 50,
+    "openedOnInstall": [
+      "chrome-extension://pkiplcpngjpbahhccmdgabfiiikhicgf/welcome.html"
+    ],
+    "openTabsMs": 1594,
+    "popupOpenMs": 168,
+    "saveLabel": "Save 53 tabs",
+    "saveMs": 51,
+    "toast": null,
+    "saveMsg": "Saved 53 tabs. Nothing was closed.",
+    "searchHits": 6,
+    "optionsListMs": 124,
+    "error": "TimeoutError: locator.screenshot: Timeout 29992.357000000004ms exceeded.\nCall log:\n  - taking element screenshot\n  - waiting for fonts to load...\n  - fonts loaded\n  - attempting scroll into view action\n    2 × waiting for element to be stable\n      - element is not visible\n    - retrying scroll into"
+  },
+  "300": {
+    "tabs": 300,
+    "openedOnInstall": [
+      "chrome-extension://pkiplcpngjpbahhccmdgabfiiikhicgf/welcome.html"
+    ],
+    "openTabsMs": 11716,
+    "popupOpenMs": 198,
+    "saveLabel": "Save 303 tabs",
+    "saveMs": 87,
+    "toast": null,
+    "saveMsg": "Saved 303 tabs. Nothing was closed.",
+    "searchHits": 25,
+    "optionsListMs": 163,
+    "optionsHeightPx": 1208,
+    "optionsSections": 5,
+    "optionsButtons": 12,
+    "optionsCheckboxes": 0,
+    "restoreAsks": "Open 303 tabs?",
+    "restoreMs": 18251,
+    "restoredTabs": 300,
+    "loadedAfterRestore": 6,
+    "workerHeapMB": null,
+    "storageKB": 111
+  }
+}

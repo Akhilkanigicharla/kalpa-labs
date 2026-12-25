@@ -186,7 +186,7 @@ class ModelTests(unittest.TestCase):
         text, model = b.models.ask([{"role": "user", "content": "hi"}])
         self.assertEqual((text, model), ('{"top": []}', "local"))
         cool = b.st.d["llm"]["cool"]["openai/gpt-oss-120b"]
-        self.assertGreater(B.parse_ts(cool) - B.now_utc(), timedelta(hours=20))  # a daily 429 cools for the day
+        self.assertLess(abs(B.parse_ts(cool) - (B.now_utc() + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)), timedelta(minutes=3))  # until 00:00 UTC
 
     def test_none_when_no_keys_or_cap(self):
         b, _, _ = make()

@@ -14,7 +14,8 @@ on:
       proof: { description: "done: the proof (merged PR, file)", default: "" }
 permissions:
   contents: write
-concurrency: { group: brain-task, cancel-in-progress: false }
+# No concurrency group: GitHub keeps only one waiting run per group and cancels the rest, so on 25 Dec 2026 three of
+# the brain's five hand-offs were lost. Each job is its own file, and task_intake.py tries again when two saves meet (409).
 jobs:
   task:
     runs-on: ubuntu-latest

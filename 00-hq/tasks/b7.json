@@ -1059,7 +1059,7 @@
   "owner": "Oracle",
   "title": "Research desk: company figures and filings for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name write up to 3 short bullets: what the figures say (P/E, growth, margin), the next results date, and any NSE filing listed, with its link. Say 'no new filing' when the sheet has none. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -1075,7 +1075,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261225.md"
+  "output": "00-hq/knowledge/R-b7-desk-fundamentals-20261225.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft contains dates and filings that are not verified against the provided fact sheet and should be marked UNVERIFIED or corrected.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-desk-news-20261225",
@@ -1084,7 +1087,7 @@
   "owner": "Oracle",
   "title": "Research desk: bull and bear points for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name give one bull point and one bear point that follow from the sheet's figures, filings or headlines (give the link for each news fact), and any dated event in the next 30 days. If the sheet has no news for a name, say so in 3 words. Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "done",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -1100,7 +1103,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b7-desk-news-20261225.md"
+  "output": "00-hq/knowledge/R-b7-desk-news-20261225.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "free editor accepted (gemini-3.5-flash-lite): The draft follows all instructions, uses fact sheet data correctly, includes required links and dates, avoids stock tips, and ends with the exact mandated disclaimer.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b7-desk-technicals-20261225",
@@ -1109,18 +1115,26 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "desk-technicals",
-  "updated": "2026-12-25T02:23:29Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "BAJAJFINSV: Below 200-day average, falling; 1 month -2.9%, 3 months -1.3%, from 1-year high -13.3%.\nHINDALCO: Below 200-day average, falling; 1 month +1.9%, 3 months -6.5%, from 1-year high -19.8%.\nINDUSINDBK: Above 200-day average, rising; 1 month +3.1%, 3 months +3.9%, from 1-year high -7.1%.\nSHRIRAMFIN: Below 200-day average, falling; 1 month -12.2%, 3 months -12.9%, from 1-year high -22.8%.\nGOLDBEES: Below 200-day average, falling; 1 month -4.4%, 3 months -18.3%, from 1-year high -30.6%.\n\n1 name is above a rising average.\n\nTested base rate (A485): stocks above a rising 200-day average earned +3.4% per 3 months after costs, +0.55% over the index. This is past data, not a forecast.\n\nPaper research for Akhil's own use, not advice.",
-   "gemma-4-31b-it"
-  ]
+  "updated": "2026-12-25T09:40:14Z",
+  "kind": "reasoning",
+  "model": "gemini-3.6-flash",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261225.md",
+  "reviewed": "2026-12-25T09:49:58Z",
+  "review_note": "free editor (openai/gpt-oss-20b): Draft references the momentum reset rule and omits the required phrase “past data, not a forecast.”",
+  "closed_by": "closer (free models)"
  }
 ]

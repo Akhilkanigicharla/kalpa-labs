@@ -1864,10 +1864,10 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "R-b3-tip-20261224",
-  "updated": "2026-12-25T02:32:18Z",
+  "updated": "2026-12-25T03:57:50Z",
   "model": "gemini-3.5-flash-lite",
   "vmodel": "glm-4.7-flash",
   "role": "legal-contracts",
@@ -1878,15 +1878,10 @@
    "rules": 5
   },
   "tries": 2,
-  "vigil_notes": "FIX:\n* The draft finding incorrectly applies L30 (AI content) to a grammar issue. L30 requires labeling realistic AI people; this post has no people.\n* No legal findings (P0/P1) found against L1-L30.",
-  "draft_prev": "Scope: R-b3-tip-20261224.md · Daily study tip post for exam-kit students (English + Telugu)\nFindings (max 10, P0 first):\n1. P2 · L30 · \"మీ నోట్స్‌ను మళ్ళీ చదవడం ఆపుతే\" · Rule: AI content check · Fix: Revise translation to \"మీ నోట్స్‌ను మళ్ళీ చదవడం ఆపండి\" (fix grammatical phrasing).\n\nFacts check: match (no prices, plans, or refunds in this post).\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": 20,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Scope: R-b3-tip-20261224.md · Daily study tip post for exam-kit students (English + Telugu)\nFindings (max 10, P0 first):\n1. P2 · L30 · \"మీ నోట్స్‌ను మళ్ళీ చదవడం ఆపుతే\" · Rule: AI content check · Fix: Revise translation to \"మీ నోట్స్‌ను మళ్ళీ చదవడం ఆపండి\" (fix grammatical phrasing).\n\nFacts check: match (no prices, plans, or refunds in this post).\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-   "gemini-3.5-flash-lite"
-  ]
+  "output": "00-hq/knowledge/L-R-b3-tip-20261224.md",
+  "reviewed": "2026-12-25T04:53:21Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b5-post-20261224",
@@ -1902,25 +1897,24 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
   "source_task": "R-b5-post-20261224",
-  "updated": "2026-12-25T02:33:03Z",
+  "updated": "2026-12-25T03:58:43Z",
   "model": "gemini-3.5-flash-lite",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
-  ],
+  "vmodel": "glm-4.7-flash",
   "tries": 1,
-  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
-  "draft_prev": "Scope: R-b5-post-20261224 · Telugu Deals: one channel post template for today's calculator\nFindings (max 10, P0 first):\nNone found.\nFacts check: match (no price or sale claim in the post template).\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": -1,
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Scope: R-b5-post-20261224 · Telugu Deals: one channel post template for today's calculator\nFindings (max 10, P0 first):\nNo issues found against checks L1-L30.\nFacts check: match (no price or sale claim in the post template).\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-   "gemini-3.5-flash-lite"
-  ]
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b5-post-20261224.md",
+  "reviewed": "2026-12-25T04:53:21Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b3-faq-20261223",
@@ -1936,9 +1930,24 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
-  "source_task": "R-b3-faq-20261223"
+  "source_task": "R-b3-faq-20261223",
+  "updated": "2026-12-25T09:44:12Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "output": "00-hq/knowledge/L-R-b3-faq-20261223.md",
+  "reviewed": "2026-12-25T09:49:58Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-hq-youtube-20261224",
@@ -1954,8 +1963,22 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "done",
   "created": "2026-12-25T00:00:00Z",
-  "source_task": "R-hq-youtube-20261224"
+  "source_task": "R-hq-youtube-20261224",
+  "updated": "2026-12-25T09:21:10Z",
+  "model": "gemini-3.8-flash",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-hq-youtube-20261224.md",
+  "reviewed": "2026-12-25T09:27:50Z",
+  "review_note": "its draft was closed (rejected)",
+  "closed_by": "closer (free models)"
  }
 ]

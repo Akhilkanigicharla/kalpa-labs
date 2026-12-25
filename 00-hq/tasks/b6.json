@@ -687,7 +687,7 @@
   "owner": "Doot",
   "title": "Outreach drafts for AI FinOps + guardrails (first-10-customers plan)",
   "details": "Follow the first-10 plan for b6 in the go-to-market sheet. Write two public replies for founders who already posted about high LLM bills: a useful cost tip with numbers from the repo's sample X-ray, then one line offering a free pilot. Never say certified. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "06-finops/README.md"
@@ -695,29 +695,24 @@
   "created": "2026-12-24T00:00:00Z",
   "recurring": "outreach",
   "playbook": "sales-offer-lead-gen-strategist",
-  "updated": "2026-12-25T02:28:08Z",
+  "updated": "2026-12-25T05:19:54Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "@cf/openai/gpt-oss-20b",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
   "lint_last": [
    "price ₹50,000 is not in the price files or the repo files given"
   ],
   "tries": 2,
-  "vigil_notes": "FIX:  \n- Add a reference to the “first‑10‑customers plan” in both outreach drafts.  \n- Clarify that the free pilot is part of this plan (e.g., “first‑10‑customers plan offers a free pilot”).  \n- Keep each draft under 80 words while incorporating the new mention.  \n- Ensure all added facts remain verified or marked UNVERIFIED.",
-  "draft_prev": "**Question:** Draft two public outreach replies under 80 words for founders discussing high LLM bills, offering a cost tip and a free pilot for Kalpa Labs' AI FinOps service.\n\n### 1. Repo Data & Citations\n- **₹50k+/mo**: Target monthly LLM spend for b6 AI FinOps buyers (`00-hq/marketing/gtm/README.md`).\n- **890**: Number of GenAI startups in H1 (`00-hq/marketing/gtm/README.md`).\n- **3**: Number of free pilots offered for AI FinOps (`00-hq/marketing/gtm/README.md`).\n- **UNVERIFIED**: Specific savings percentages (e.g., 30–50%) as no sample X-ray logs are provided in the repo files.\n\n### 2. Outreach Strategies (Compared)\n- **Option 1 (Prompt Caching):** Focuses on reducing token waste through technical optimization.\n- **Option 2 (Model Routing):** Focuses on cost-efficiency by matching task complexity to model size.\n- *What changes the answer:* The specific technical bottleneck of the founder's current LLM implementation.\n\n### 3. Step-by-Step Arithmetic\n- Target buyer spend: ₹50,000 per month (`00-hq/marketing/gtm/README.md`).\n- Estimated savings from caching: 40% [UNVERIFIED].\n- Potential reduction: ₹50,000 × 0.40 = ₹20,000 saved per month [UNVERIFIED].\n\n---\n\n### Outreach Drafts (Pending Akhil's Approval)\n\n#### Draft 1: Prompt Caching Focus (66 words)\nHi [name], prompt caching and trimming redundant system messages usually cut repetitive LLM API costs by 30% to 50% [UNVERIFIED]. We built an AI FinOps audit tool at Kalpa Labs that highlights wasted tokens across endpoints. We are offering 3 free pilots (`00-hq/marketing/gtm/README.md`) to run a cost X-ray on your stack. Let me know if you want us to review your prompts.\n\n#### Draft 2: Model Routing Focus (67 words)\nHi [name], routing simple queries to smaller models while keeping primary models for complex tasks often slashes API spend for teams spending ₹50k+/mo (`00-hq/marketing/gtm/README.md`). At Kalpa Labs, we analyze context bloat and model routing. We are running 3 free pilots (`00-hq/marketing/gtm/README.md`) for AI startups this month. Would you like a free pilot cost X-ray of your API usage?\n\n---\n\n**RECOMMENDATION:** Approve Draft 1 and Draft 2.\n**Reason:** Both drafts are under 80 words, disclose Kalpa Labs, and offer the approved free pilots. They correctly identify ₹50k+/mo as the target buyer's spend rather than a service price. All technical savings claims are marked UNVERIFIED as they are not in the repo. No banned sales language or \"certified\" claims are used.",
-  "best_rank": 17,
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
-   "complete": 2,
+   "complete": 5,
    "rules": 5
   },
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "**Question:** Draft two public outreach replies under 80 words for founders discussing high LLM bills, offering a cost tip and a free pilot for Kalpa Labs' AI FinOps service, incorporating the \"first-10-customers plan.\"\n\n### 1. Repo Data & Citations\n- **₹50k+/mo**: Target monthly LLM spend for b6 AI FinOps buyers (`00-hq/marketing/gtm/README.md`).\n- **890**: Number of GenAI startups in H1 (`00-hq/marketing/gtm/README.md`).\n- **3**: Number of free pilots offered for AI FinOps (`00-hq/marketing/gtm/README.md`).\n- **UNVERIFIED**: Specific savings percentages (e.g., 30–50%) as no sample X-ray logs are provided in the repo files.\n\n### 2. Outreach Strategies (Compared)\n- **Option 1 (Prompt Caching):** Focuses on reducing token waste through technical optimization.\n- **Option 2 (Model Routing):** Focuses on cost-efficiency by matching task complexity to model size.\n- *What changes the answer:* The specific technical bottleneck of the founder's current LLM implementation.\n\n### 3. Step-by-Step Arithmetic\n- Target buyer spend: ₹50,000 per month (`00-hq/marketing/gtm/README.md`).\n- Estimated savings from caching: 40% [UNVERIFIED].\n- Potential reduction: ₹50,000 × 0.40 = ₹20,000 saved per month [UNVERIFIED].\n\n---\n\n### Outreach Drafts (Pending Akhil's Approval)\n\n#### Draft 1: Prompt Caching Focus (66 words)\nHi [name], prompt caching and trimming redundant system messages usually cut repetitive LLM API costs by 30% to 50% [UNVERIFIED]. We built an AI FinOps audit tool at Kalpa Labs. Our first-10-customers plan includes a free pilot—we have 3 available (`00-hq/marketing/gtm/README.md`) to run a cost X-ray on your stack. Let me know if you'd like us to review your prompts.\n\n#### Draft 2: Model Routing Focus (61 words)\nHi [name], routing simple queries to smaller models while keeping primary models for complex tasks often slashes API spend for teams spending ₹50k+/mo (`00-hq/marketing/gtm/README.md`). At Kalpa Labs, we analyze context bloat. Our first-10-customers plan offers a free pilot, with 3 spots available (`00-hq/marketing/gtm/README.md`). Would you like a free cost X-ray of your API usage?\n\n---\n\n**RECOMMENDATION:** Approve Draft 1 and Draft 2.\n**Reason:** Both drafts are under 80 words, disclose Kalpa Labs, and explicitly link the free pilot to the \"first-10-customers plan\" as requested. They use verified target spend figures and correctly mark all technical savings claims as UNVERIFIED. No banned sales language or \"certified\" claims are used.",
-   "gemma-4-26b-a4b-it"
-  ]
+  "output": "00-hq/knowledge/R-b6-outreach-20261224.md",
+  "reviewed": "2026-12-25T05:31:13Z",
+  "review_note": "claim problems: price ₹50,000 is not in the price files or the repo files given",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b6-insight-20261225",
@@ -745,5 +740,36 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b6-insight-20261225.md"
+ },
+ {
+  "id": "W-ledger-sample-story",
+  "world": "b6",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Ledger Peaks: a sample bill explained from start to end",
+  "details": "Explain one sample AI bill to a founder in 200 words: what the biggest line is, why it grew, the first cut to try, and what the tool cannot see. Say clearly that the numbers are an example. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes price references, which are not allowed per the rules.",
+  "status": "rejected",
+  "read": [
+   "06-finops/README.md",
+   "06-finops/PLAN.md"
+  ],
+  "created": "2026-12-25T07:12:45+00:00",
+  "role": "sales-solutions",
+  "checker": "content-fact-checker",
+  "proof": "under 200 words, numbers marked as an example",
+  "updated": "2026-12-25T10:51:02Z",
+  "kind": "reasoning",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-120b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 4
+  },
+  "tries": 3,
+  "output": "00-hq/knowledge/W-ledger-sample-story.md",
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- Mark any invented details (e.g., “Token Costs” line, “Caching” description, example numbers) with **UNVERIFIED**.\n- Add the missing workflow steps: (1) client uploads LLM usage export, (2) free 2‑page “LLM Bill X‑ray” is generated, (3) audit/report delivery, (4) optional paid upgrade (audit or monthly subscription), (5) evidence pack delivery.\n- Include a brief rundown of what appears on the sample bill (e.g., token cost, compute cost, storage, DPDP/ISO/EU‑AI evidence fees) and explain each line.\n- Keep language plain, ≤5 bullet points, and avoid any unverified pricing or guarantees.\n- Ensure the draft stays within KALPA RULES (no personal data, no sales claims, no unmarked invented facts)."
  }
 ]

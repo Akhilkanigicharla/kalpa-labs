@@ -3801,7 +3801,7 @@
   "owner": "Kavi",
   "title": "Weekly: 5 buyer FAQs for the exam kits with answers from our docs",
   "details": "5 questions a student or parent asks before buying, each answered only from the docs (support email hustlerlobo29@gmail.com). Mark anything not in the docs as 'unknown'.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
@@ -3818,7 +3818,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b3-faq-20261223.md"
+  "output": "00-hq/knowledge/R-b3-faq-20261223.md",
+  "reviewed": "2026-12-25T09:49:58Z",
+  "review_note": "legal: 1. P0 · L4 · MISSING: refund policy · Rule: Conditions and timeline must be clear · Fix: Add \"Full refund available if requested within 7 days and the kit does not work as described\"; 2. P0 · L2 · MISSING: grievance officer details · Rule:",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b3-security-20261223",
@@ -3935,5 +3938,34 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b3-tip-20261225.md"
+ },
+ {
+  "id": "W-tracker-parent-page",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kavi",
+  "title": "Study tracker: one page that tells a student why to open it every day",
+  "details": "Write the words for a short page: what it does today, how it picks today's topics, what happens after a missed day, works offline, nothing leaves the phone. At most 180 words, with one line to put under the button. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "review",
+  "read": [
+   "00-hq/agents/company-facts.md",
+   "00-hq/site/llms.txt"
+  ],
+  "created": "2026-12-25T07:12:26+00:00",
+  "role": "content-copywriter",
+  "checker": "content-fact-checker",
+  "proof": "under 180 words, every fact from the files",
+  "updated": "2026-12-25T09:55:11Z",
+  "kind": "copy",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 2,
+  "output": "00-hq/knowledge/W-tracker-parent-page.md"
  }
 ]

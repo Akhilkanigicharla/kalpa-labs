@@ -447,15 +447,15 @@
   "owner": "Doot",
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "Why no sale yet: Map Story and Chart Story (₹299 each, both ₹499; made video ₹499)",
-  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)",
-  "status": "review",
+  "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft includes multiple claims that cannot be verified from the repo files and needs corrections.",
+  "status": "todo",
   "read": [
    "08-microapps/README.md",
    "00-hq/MONEY-LOOP.md"
   ],
   "created": "2026-12-25T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-25T09:43:39Z",
+  "updated": "2026-12-25T09:49:58Z",
   "kind": "review",
   "model": "gemini-3.6-flash",
   "vmodel": "openai/gpt-oss-20b",
@@ -466,7 +466,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/CEO-b8-20261225-2.md"
+  "output": "00-hq/knowledge/CEO-b8-20261225-2.md",
+  "editor_fix": 1
  },
  {
   "id": "W-qr-help-pages",

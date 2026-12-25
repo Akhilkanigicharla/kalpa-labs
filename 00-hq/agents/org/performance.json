@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T09:29:36Z",
+ "at": "2026-12-25T09:50:35Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -334,8 +334,8 @@
    "role": "sec-appsec",
    "dept": "security",
    "stars": 3.0,
-   "n": 19,
-   "rejected": 16
+   "n": 20,
+   "rejected": 17
   },
   {
    "agent": "Vulnerability researcher",
@@ -526,8 +526,8 @@
    "role": "mkt-seo",
    "dept": "marketing",
    "stars": 3.5,
-   "n": 30,
-   "rejected": 17
+   "n": 32,
+   "rejected": 18
   },
   {
    "agent": "AI search (GEO) specialist",
@@ -543,7 +543,7 @@
    "dept": "marketing",
    "stars": 3.0,
    "n": 73,
-   "rejected": 36
+   "rejected": 37
   },
   {
    "agent": "YouTube manager",
@@ -622,7 +622,7 @@
    "role": "mkt-strategist",
    "dept": "marketing",
    "stars": 4.0,
-   "n": 22,
+   "n": 23,
    "rejected": 2
   },
   {
@@ -646,8 +646,8 @@
    "role": "sales-sdr",
    "dept": "sales",
    "stars": 3.5,
-   "n": 21,
-   "rejected": 11
+   "n": 22,
+   "rejected": 12
   },
   {
    "agent": "Account executive",
@@ -782,7 +782,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 57,
+   "n": 58,
    "rejected": 14
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T09:29:36Z",
+ "updated": "2026-12-25T09:50:35Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1308,11 +1308,11 @@
   "sec-appsec": {
    "name": "Application security reviewer",
    "dept": "security",
-   "tasks": 19,
+   "tasks": 20,
    "good": 2,
    "stars": 3.0,
    "score": 2.79,
-   "rank_score": 0.0294,
+   "rank_score": 0.0279,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1596,11 +1596,11 @@
   "mkt-seo": {
    "name": "SEO specialist",
    "dept": "marketing",
-   "tasks": 30,
-   "good": 11,
+   "tasks": 32,
+   "good": 12,
    "stars": 3.5,
-   "score": 3.28,
-   "rank_score": 0.2187,
+   "score": 3.29,
+   "rank_score": 0.2293,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1621,10 +1621,10 @@
    "name": "Instagram manager",
    "dept": "marketing",
    "tasks": 73,
-   "good": 34,
+   "good": 33,
    "stars": 3.0,
-   "score": 3.11,
-   "rank_score": 0.3559,
+   "score": 3.08,
+   "rank_score": 0.3431,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1740,11 +1740,11 @@
   "mkt-strategist": {
    "name": "Campaign strategist",
    "dept": "marketing",
-   "tasks": 22,
-   "good": 19,
+   "tasks": 23,
+   "good": 20,
    "stars": 4.0,
-   "score": 3.93,
-   "rank_score": 0.6666,
+   "score": 3.96,
+   "rank_score": 0.6787,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1776,11 +1776,11 @@
   "sales-sdr": {
    "name": "Outreach writer",
    "dept": "sales",
-   "tasks": 21,
+   "tasks": 22,
    "good": 10,
    "stars": 3.5,
-   "score": 3.5,
-   "rank_score": 0.2834,
+   "score": 3.48,
+   "rank_score": 0.2692,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1980,11 +1980,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 57,
-   "good": 39,
+   "tasks": 58,
+   "good": 40,
    "stars": 4.0,
-   "score": 3.75,
-   "rank_score": 0.5552,
+   "score": 3.76,
+   "rank_score": 0.562,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2136,13 +2136,13 @@
   "rnd": 0.518,
   "eng": 0.437,
   "quality": 0.436,
-  "security": 0.344,
+  "security": 0.35,
   "design": 0.896,
   "content": 0.662,
   "marketing": 0.59,
-  "sales": 0.637,
+  "sales": 0.631,
   "customer": 0.384,
   "finance": 0.5,
-  "legal": 0.679
+  "legal": 0.682
  }
 }

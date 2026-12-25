@@ -1939,7 +1939,7 @@
   "playbook": "sales-offer-lead-gen-strategist",
   "title": "Outreach drafts for BotBhai (first‑10‑customers plan)",
   "details": "Write ten personalized outreach email templates targeting salon owners, gym managers, and small real‑estate agencies. Each template should include a brief problem statement, a clear value proposition from the BotBhai docs, a simple call‑to‑action, and a short FAQ. Verify the tone and content against the Offer and Blueprint docs. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): claim problems: number \"₹0.115\" is not in this product's fact sheet (wrong or invented; cut it or use a figure from the sheet)",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "01-botbhai/README.md",
    "01-botbhai/docs/OFFER.md",
@@ -1959,7 +1959,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/CEO-b1-20261221-1.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-25T09:49:58Z",
+  "review_note": "claim problems: free-claim \"entirely free\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer; free-claim \"completely free\": the fact sheet shows a price or a paid plan, so cut 'free' or name the real free offer",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b1-post-20261222",

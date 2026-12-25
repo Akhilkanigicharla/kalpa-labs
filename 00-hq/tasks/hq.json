@@ -2792,8 +2792,8 @@
   "priority": "P1",
   "owner": "Disha",
   "title": "What stops a stranger paying today, product by product",
-  "details": "For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.",
-  "status": "review",
+  "details": "For each product in the files: can a stranger pay today (yes or no), the first step where they get stuck, and the one change that removes it. Use only the files, name the file for every row, and rank by the fewest steps left.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft references non‑file sources, includes potentially invented prices, and does not list the specific file for each product as required.",
+  "status": "todo",
   "read": [
    "00-hq/status/money-loop.json",
    "00-hq/agents/company-facts.md",
@@ -2803,7 +2803,7 @@
   "role": "product-analyst",
   "checker": "product-gate",
   "proof": "a table whose every row names a file",
-  "updated": "2026-12-25T09:44:29Z",
+  "updated": "2026-12-25T09:49:58Z",
   "kind": "reasoning",
   "model": "gemini-3.6-flash",
   "vmodel": "glm-4.7-flash",
@@ -2814,7 +2814,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/W-first-sale-gaps.md"
+  "output": "00-hq/knowledge/W-first-sale-gaps.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-reply-set",

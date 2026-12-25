@@ -2519,6 +2519,38 @@
    "rice": 0.0,
    "id": "IDEA0157",
    "at": "2026-12-25T09:29:37Z"
+  },
+  {
+   "title": "Automated code quality & validation gate for Prototype Engineer",
+   "kind": "reliability",
+   "why": "Prototype engineer has a high volume (49 tasks) but less than 50% success rate (21 good, 3.0 stars). Implementing an automated linting, test, and validation checklist before prototype sign-off directly improves build success and stops wasted dev cycles.",
+   "by": "rnd-gate",
+   "reach": 50.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0158",
+   "at": "2026-12-25T09:51:43Z"
+  },
+  {
+   "title": "Reviewer checklist and acceptance template standardisation",
+   "kind": "process",
+   "why": "R&D reviewer has an extremely low pass rate (3 good out of 16 tasks, 3.0 stars). Providing explicit rubric criteria and standard evaluation templates reduces reviewer errors and aligns review outcomes with production standards.",
+   "by": "rnd-gate",
+   "reach": 20.0,
+   "impact": 1.0,
+   "confidence": 0.8,
+   "effort_weeks": 0.5,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0159",
+   "at": "2026-12-25T09:51:43Z"
   }
  ]
 }

@@ -3801,7 +3801,7 @@
   "owner": "Kavi",
   "title": "Weekly: 5 buyer FAQs for the exam kits with answers from our docs",
   "details": "5 questions a student or parent asks before buying, each answered only from the docs (support email hustlerlobo29@gmail.com). Mark anything not in the docs as 'unknown'.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "03-kits/README.md",
    "03-kits/PLAN.md"
@@ -3818,7 +3818,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b3-faq-20261223.md"
+  "output": "00-hq/knowledge/R-b3-faq-20261223.md",
+  "reviewed": "2026-12-25T09:49:58Z",
+  "review_note": "legal: 1. P0 · L4 · MISSING: refund policy · Rule: Conditions and timeline must be clear · Fix: Add \"Full refund available if requested within 7 days and the kit does not work as described\"; 2. P0 · L2 · MISSING: grievance officer details · Rule:",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b3-security-20261223",

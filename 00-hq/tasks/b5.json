@@ -962,7 +962,7 @@
   "playbook": "marketing-growth-hacker",
   "title": "Why no sale yet: Telugu deals channel (affiliate)",
   "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft contains unverified claims and omits exact wording for some reasons, so it needs corrections.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "05-deals/README.md",
    "00-hq/MONEY-LOOP.md"
@@ -980,7 +980,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/CEO-b5-20261225-1.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-25T09:49:58Z",
+  "review_note": "free editor (openai/gpt-oss-20b): The draft contains unverified claims and lacks exact wording from the repository files.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-book-08-colouring",

@@ -1115,7 +1115,7 @@
   "owner": "Trading",
   "title": "Research desk: trend facts for the 5 paper names",
   "details": "Read the fact sheet (A486). For each name state the trend in one line (above or below the 200-day average, average rising or falling, 1- and 3-month change, distance from the 1-year high). Then one line for the list: how many names are above a rising average. Quote the sheet's tested base rate once and say it is past data, not a forecast. Do not use a 'momentum reset' entry rule: it failed its test (A485). Use only facts in the sheet; mark anything else UNVERIFIED. Never say buy, sell or hold. End with the line: Paper research for Akhil's own use, not advice.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "07-trading/research/desk/latest.md"
   ],
@@ -1132,6 +1132,9 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/R-b7-desk-technicals-20261225.md"
+  "output": "00-hq/knowledge/R-b7-desk-technicals-20261225.md",
+  "reviewed": "2026-12-25T09:49:58Z",
+  "review_note": "free editor (openai/gpt-oss-20b): Draft references the momentum reset rule and omits the required phrase “past data, not a forecast.”",
+  "closed_by": "closer (free models)"
  }
 ]

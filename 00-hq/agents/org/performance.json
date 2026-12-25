@@ -1,5 +1,5 @@
 {
- "at": "2026-12-25T12:15:30Z",
+ "at": "2026-12-25T12:51:16Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -558,7 +558,7 @@
    "role": "mkt-social-x",
    "dept": "marketing",
    "stars": 4.0,
-   "n": 6,
+   "n": 7,
    "rejected": 0
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-25T12:15:30Z",
+ "updated": "2026-12-25T12:51:16Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -843,7 +843,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.5,
-   "score": 3.45,
+   "score": 3.46,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -891,7 +891,7 @@
    "tasks": 16,
    "good": 6,
    "stars": 3.0,
-   "score": 2.89,
+   "score": 2.9,
    "rank_score": 0.1848,
    "provisional": false,
    "action": "keep",
@@ -1299,7 +1299,7 @@
    "tasks": 13,
    "good": 4,
    "stars": 3.0,
-   "score": 3.14,
+   "score": 3.15,
    "rank_score": 0.1268,
    "provisional": false,
    "action": "keep",
@@ -1644,11 +1644,11 @@
   "mkt-social-x": {
    "name": "X manager",
    "dept": "marketing",
-   "tasks": 6,
-   "good": 6,
+   "tasks": 7,
+   "good": 7,
    "stars": 4.0,
-   "score": 3.9,
-   "rank_score": 0.6097,
+   "score": 3.95,
+   "rank_score": 0.6457,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2139,7 +2139,7 @@
   "security": 0.35,
   "design": 0.896,
   "content": 0.659,
-  "marketing": 0.592,
+  "marketing": 0.594,
   "sales": 0.608,
   "customer": 0.43,
   "finance": 0.5,

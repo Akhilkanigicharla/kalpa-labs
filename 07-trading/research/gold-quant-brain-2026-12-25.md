@@ -19,6 +19,8 @@ to my ask". Research only: no server, no orders, no preset. Nothing goes on the 
 - **Exits:** simulated minute by minute with his two rules always on: a losing trade ends only at its stop
   (research/no_loss_close.py) and the first lock is entry + max(0.05R, 2 spreads + $0.10).
   A his rule; C +0.5R to breakeven then the setup's own exit; D C plus +0.5R locked at +1.5R; B v2.2 (first lock at +1.5R).
+  Since 25 Dec the EA closes a trade itself only when it is one more spread in profit (A589), and that close slips like a
+  stop; the test does the same.
   Menu R = A, C, D: every trade follows his breakeven rule. Menu F = A, B, C, D, as the demo's exit brain may pick B now.
 - **Costs:** spread $0.20, slippage $0.05 on stops and $1.00 after market pauses and at 8:30 AM / 2:00 PM New York,
   swap. "Double" adds another $0.20 an ounce to every trade. All choices are made on DOUBLE costs.
@@ -31,6 +33,16 @@ to my ask". Research only: no server, no orders, no preset. Nothing goes on the 
   most LightGBM gain on trades closed before 2014 only, fixed for all years.
 - **Look-ahead test, on every input:** for 60 random entries, all prices from the entry minute on are replaced by
   rubbish and the inputs are rebuilt. An input that changes on any of them is dropped from the run and named.
+
+**Changes made on 25 Dec after a run stopped, before any model result had been seen** (that run got as far as the look-ahead
+test: 102 inputs, 2,460 trades compared, none changed):
+- The trade list used by every earlier test starts in 2016, not 2010. The same code is now also asked for 2010-2015, and
+  those years are only training data. From 2016 on the list stays exactly as it was. The yearly setup gate runs from 2011
+  for the early years (each year learning from earlier ones only); the forecast gate has no history before 2017, so
+  trades before that pass it unfiltered, as 2016 always did.
+- Exit rule and slippage of a bot close brought to the EA's A589 rule (section 2).
+- One clock: Core/CClock.mqh in the EA (New York + 7 h, the clock of the prices and the trade list). My own second clock
+  file was removed.
 
 ## 3. Models (8), policies (4): 32 versions, all listed, none added later
 base (shrunken average per setup) · ridge on Q · LightGBM on E10 · on E20 · on Q (5 seeds) · TabICLv2 on Q (tabular

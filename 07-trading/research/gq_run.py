@@ -41,7 +41,7 @@ def simulate(m, t, friday):
     o, h, l = (m[c].values for c in ("open", "high", "low")); idx = m.index; sl = Q.slip_array(idx); fr = Q.friday_cut(idx); s = t.side.values.astype(np.int64)
     a = np.searchsorted(idx.values, t.t_in.values); x = np.minimum(np.searchsorted(idx.values, t.t_out.values), len(idx) - 1); out = {}
     for k in ORDER:
-        r, e, p, kd, sf = Q.manage_all(o, h, l, sl, fr, a, x, s, t.entry.values, t.stop.values, t.r.values, np.array(Q.EXITS[k]), Q.SPREAD, Q.BUF, friday)
+        r, e, p, kd, sf = Q.manage_all(o, h, l, sl, fr, a, x, s, t.entry.values, t.stop.values, np.array(Q.EXITS[k]), Q.SPREAD, Q.BUF, friday)
         ns = idx.values.astype("datetime64[ns]"); out[k] = dict(r=r, end=ns[e], peak=p, kind=kd, safe=ns[sf])
     return out
 
@@ -54,9 +54,9 @@ def random_entries(m, t, sims, draws=100, seed=3):
     for _ in range(draws):
         sh = rng.integers(5, 61, len(k)) * rng.choice([-1, 1], len(k)); want = tt.t_in.values + sh.astype("timedelta64[D]"); a = np.minimum(np.searchsorted(idx, want), len(idx) - 2)
         ok = (np.abs(idx[a] - want) <= np.timedelta64(10, "m")); a = np.where(ok, a, a0); x = np.minimum(a + (x0 - a0), len(idx) - 1)
-        e = o[a] + np.where(s > 0, Q.SPREAD, 0.0); d = frac * e; st = e - s * d; oi = o[x] + np.where(s > 0, 0.0, Q.SPREAD); ro = s * (oi - e) / d
+        e = o[a] + np.where(s > 0, Q.SPREAD, 0.0); d = frac * e; st = e - s * d
         for q in ORDER:
-            r, en, *_ = Q.manage_all(o, h, l, sl, fr, a, x, s, e, st, ro, np.array(Q.EXITS[q]), Q.SPREAD, Q.BUF, False); nr = Q.net_r(r, d, s, idx[a], idx[en])
+            r, en, *_ = Q.manage_all(o, h, l, sl, fr, a, x, s, e, st, np.array(Q.EXITS[q]), Q.SPREAD, Q.BUF, False); nr = Q.net_r(r, d, s, idx[a], idx[en])
             res[q].append(float(np.average(nr[ok], weights=w[ok])))
     out = {}
     for q in ORDER:
@@ -83,14 +83,33 @@ def idea_checks(t, F, Y, seed=9):
     return out
 
 
+def trade_list(m):
+    """The demo's entries. From 2016 on: the list as every earlier test used it, unchanged. 2010-2015: the same code asked to
+    start in 2010 (quick_exits_v15.FIRST cuts it at 2016) with its yearly setup gate run from 2011 (brain_all.FIRST_TEST; each
+    year still learns only from earlier years), used only as training years. Rows from 2016 on that differ between
+    the two builds are counted, never mixed in."""
+    import brain_all as BA
+    import quant_ml_run as QR
+    import quick_exits_v15 as QE
+    cols = ["t_in", "t_out", "name", "side", "entry", "stop", "r", "w"]; old = QE.FIRST, BA.FIRST_TEST; late = QR.build_v20(m)[cols]
+    try:
+        QE.FIRST, BA.FIRST_TEST = 2010, 2011; early = QR.build_v20(m)[cols]
+    finally:
+        QE.FIRST, BA.FIRST_TEST = old
+    cut = pd.Timestamp("2016-01-01"); key = ["t_in", "name"]; both = late.merge(early[early.t_in >= cut][key], on=key, how="outer", indicator=True)._merge.value_counts()
+    say("LIST_CHECK from 2016: same trades in both builds, only in the usual one, only in the 2010 one", [int(both.get(k, 0)) for k in ("both", "left_only", "right_only")])
+    t = pd.concat([early[early.t_in < cut], late[late.t_in >= cut]]).sort_values("t_in", kind="mergesort").reset_index(drop=True); y = t.t_in.dt.year
+    say("LIST_BY_YEAR trades, average R before the bot's exits", {int(k): [len(g), round(float(g.r.mean()), 3)] for k, g in t.groupby(y)}); say("LIST_BEFORE_2016 by setup", t.name[t.t_in < cut].value_counts().to_dict()); return t
+
+
 def prep(prices, vol_path, out, macro_csv):
     import live_gates as L
     import quant_ml_run as QR
     from winner_anatomy import utc_to_srv
     out = Path(out); out.mkdir(parents=True, exist_ok=True); t0 = time.time(); m = L.load(prices); info = dict(prices=[str(m.index[0]), str(m.index[-1])]); clock_check(m)
     v = pd.read_parquet(vol_path); vol = pd.Series(v.vol.values, index=utc_to_srv(pd.DatetimeIndex(v.time_utc).tz_localize(None))); vol = vol[~vol.index.duplicated()].sort_index()
-    t = QR.build_v20(m).sort_values("t_in", kind="mergesort").reset_index(drop=True); t = t[(t.t_out <= m.index[-1])].reset_index(drop=True)
-    t = t[["t_in", "t_out", "name", "side", "entry", "stop", "r", "w"]].copy(); t["side"] = np.where(t.side.astype(float) > 0, 1, -1); t["risk_px"] = (t.entry - t.stop).abs()
+    t = trade_list(m); t = t[(t.t_out <= m.index[-1])].reset_index(drop=True)
+    t["side"] = np.where(t.side.astype(float) > 0, 1, -1); t["risk_px"] = (t.entry - t.stop).abs()
     t = t[t.risk_px > 0].reset_index(drop=True); info["trades"] = len(t); say("LIST", dict(n=len(t), first=t.t_in.min(), last=t.t_in.max(), names=t.name.value_counts().to_dict(), sec=round(time.time() - t0)))
     sims = simulate(m, t, False); fri = simulate(m, t, True); end = np.max(np.vstack([sims[k]["end"].astype("datetime64[ns]").astype("int64") for k in ORDER]), axis=0).astype("datetime64[ns]")
     Y = np.column_stack([Q.net_r(sims[k]["r"], t.risk_px.values, t.side.values, t.t_in.values, sims[k]["end"]) for k in ORDER])
@@ -143,10 +162,10 @@ def judge(out):
         preds["ens"] = np.mean([preds[k] for k in ("ridge", "lgbm", "tabicl", "gru")], axis=0)
     say("RANK_CORRELATION prediction vs net R, exits A C D B, 2017-2024", {k: [round(float(pd.Series(p[(yr >= 2017) & (yr <= 2024), j]).corr(pd.Series(Y[(yr >= 2017) & (yr <= 2024), j]), method="spearman")), 3) for j in range(4)] for k, p in preds.items()})
     one = np.ones(n); fx = lambda j: np.where(test, j, -1)  # noqa: E731
-    dp, ds = MD.demo_copy(F[G.E10].values, Y, t.t_in.values, end); books = {"DEMO now (v2.5 brain + sizer)": (dp, ds, False)}
+    dp, ds = MD.demo_copy(F[G.E10].values, Y, t.t_in.values, end); books = {"DEMO now (v2.6 brain + sizer)": (dp, ds, False)}
     refs = {"His rule alone (A)": (fx(0), one, True), "v2.2 alone (B)": (fx(3), one, True), "Breakeven then own exit (C)": (fx(1), one, True), "C + lock at 1.5R (D)": (fx(2), one, True),
             "Setups' own exits, no breakeven (reference)": (fx(4), one, True), "DEMO brain, small lots kept at 0.01": (dp, ds, True)}
-    E = F[G.E10].values; lp, ls = MD.demo_copy(E, Y, t.t_in.values, end, live=MD.live_clock(E, t.t_in.values, G.E10)); refs["DEMO as the live code reads the clock (UTC hour)"] = (lp, ls, False)
+    E = F[G.E10].values; lp, ls = MD.demo_copy(E, Y, t.t_in.values, end, live=MD.live_clock(E, t.t_in.values, G.E10)); refs["DEMO before the clock fix of 25 Dec (hour read in UTC)"] = (lp, ls, False)
     vers = {}
     for k, p in preds.items():
         for mn, menu in J.MENUS.items():
@@ -157,7 +176,7 @@ def judge(out):
         acc, pk = book(t, sims, a, b, km); res[nm] = dict(sel=J.row(acc, pk, *J.SEL), weak=J.row(acc, pk, *J.WEAK)); days[nm] = J.daily(acc, *J.SEL)
         acc1, pk1 = book(t, sims, a, b, km, False); res[nm]["sel_normal_cost"] = J.row(acc1, pk1, *J.SEL); res[nm]["weak_normal_cost"] = J.row(acc1, pk1, *J.WEAK)
         say("ROW " + nm + " | 2017-2024 double", res[nm]["sel"]); say("ROW " + nm + " | 2025-2026 double", res[nm]["weak"])
-    D = "DEMO now (v2.5 brain + sizer)"; bd = pd.DatetimeIndex(sorted(set().union(*[set(d.index) for d in days.values()]))); M = pd.DataFrame({k: d.reindex(bd, fill_value=0.0) for k, d in days.items()}); pv = float(J.pbo(M[list(vers)].values)); var = float((M[list(vers)].mean() / M[list(vers)].std()).var())
+    D = "DEMO now (v2.6 brain + sizer)"; bd = pd.DatetimeIndex(sorted(set().union(*[set(d.index) for d in days.values()]))); M = pd.DataFrame({k: d.reindex(bd, fill_value=0.0) for k, d in days.items()}); pv = float(J.pbo(M[list(vers)].values)); var = float((M[list(vers)].mean() / M[list(vers)].std()).var())
     say("PBO all versions", round(pv, 3)); passed = {}; grp = np.array([f"{a}{b}" for a, b in zip(t.name, yr)])
     for nm, (a, b, km) in vers.items():
         bp = J.boot((M[nm] - M[D]).values); r = J.rules(res[nm]["sel"], res[D]["sel"], bp, 100, pv); beat = -1

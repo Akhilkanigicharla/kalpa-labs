@@ -1,7 +1,7 @@
 """A585 (25 Dec 2026): trade and account simulator for the quant-grade gold brain, with the demo bot's own rules.
 
 manage3   one trade, minute by minute. Same rules and fills as no_loss_close.manage2 (his rule on: a losing trade ends only
-          at its stop), plus the minute the stop first reaches entry or better (from then on it carries no open risk) and
+          at its stop; its own exit waits for entry + $0.10 + one more spread, A589; bot closes slip like stops), plus the minute the stop first reaches entry or better (from then on it carries no open risk) and
           an optional Friday close of trades in profit (sensitivity check only).
 account   the demo EA's account rules on a fixed $10K: Lot() rounding (0.01 step, 0.01 lot taken only if it risks at most
           2x the budget, else the trade is skipped), 2% open risk, 10 trades a day, 2 losing trades a setup a day,
@@ -9,7 +9,7 @@ account   the demo EA's account rules on a fixed $10K: Lot() rounding (0.01 step
           CMixEngine::Lot does.
 Costs     spread $0.20 and slippage are inside manage3; swap = the demo broker's logged $12.60 (buy) / $4.60 (sell) per
           lot per night, three nights on Wednesday; "double" adds $0.20 an ounce to every trade.
-Tests: tests/test_gq_sim.py. Research only, not investment advice."""
+Tests: tests/test_gq_brain.py. Research only, not investment advice."""
 from __future__ import annotations
 
 import numpy as np
@@ -34,8 +34,8 @@ EXITS = {
 
 
 @njit(cache=True)
-def manage3(o, h, l, slip, fri, a, x, s, entry, stop, r_orig, v, spread, buf, friday):
-    """-> r, exit bar, peak R, kind (0 own exit, 1 first stop, 2 locked stop, 3 held then closed at entry + buf,
+def manage3(o, h, l, slip, fri, a, x, s, entry, stop, v, spread, buf, friday):
+    """-> r, exit bar, peak R, kind (0 own exit, 1 first stop, 2 locked stop, 3 held then closed at entry + costs,
     4 held then stopped, 5 data ended, 6 Friday close in profit), bar where the stop first covered entry (or exit bar)."""
     n = len(o); risk = abs(entry - stop); d = o[a] - (entry - spread if s > 0 else entry)
     cur = stop; peak = 0.0; held = False; lmin = (2.0 * spread + 0.10) / risk; safe = -1
@@ -47,21 +47,21 @@ def manage3(o, h, l, slip, fri, a, x, s, entry, stop, r_orig, v, spread, buf, fr
             px = oi if ((s > 0 and oi < cur) or (s < 0 and oi > cur)) else cur
             r = s * (px - s * slip[i] - entry) / risk
             return r, i, peak, (4 if held else (1 if cur == stop else 2)), (i if safe < 0 else safe)
+        need = buf + spread + slip[i]; tgt = entry + s * need                       # the EA waits for one more spread in profit
         if held:
-            tgt = entry + s * buf
             if (s > 0 and fav >= tgt) or (s < 0 and fav <= tgt):
                 px = oi if ((s > 0 and oi > tgt) or (s < 0 and oi < tgt)) else tgt
-                return s * (px - entry) / risk, i, peak, 3, (i if safe < 0 else safe)
+                return s * (px - s * slip[i] - entry) / risk, i, peak, 3, (i if safe < 0 else safe)
             continue
-        if friday and fri[i] and s * (oi - entry) >= buf:
-            return s * (oi - entry) / risk, i, peak, 6, (i if safe < 0 else safe)
+        if friday and fri[i] and s * (oi - entry) >= need:
+            return s * (oi - s * slip[i] - entry) / risk, i, peak, 6, (i if safe < 0 else safe)
         if i == x:
-            if s * (oi - entry) < buf:
-                held = True; tgt = entry + s * buf
+            if s * (oi - entry) < need:
+                held = True
                 if (s > 0 and fav >= tgt) or (s < 0 and fav <= tgt):
-                    return buf / risk, i, peak, 3, (i if safe < 0 else safe)
+                    return (need - slip[i]) / risk, i, peak, 3, (i if safe < 0 else safe)
                 continue
-            return (r_orig if cur == stop else s * (oi - entry) / risk), i, peak, 0, (i if safe < 0 else safe)
+            return s * (oi - s * slip[i] - entry) / risk, i, peak, 0, (i if safe < 0 else safe)
         pk = s * (fav - entry) / risk
         if pk > peak:
             peak = pk
@@ -81,10 +81,10 @@ def manage3(o, h, l, slip, fri, a, x, s, entry, stop, r_orig, v, spread, buf, fr
 
 
 @njit(cache=True)
-def manage_all(o, h, l, slip, fri, a, x, s, entry, stop, r_orig, v, spread, buf, friday):
+def manage_all(o, h, l, slip, fri, a, x, s, entry, stop, v, spread, buf, friday):
     n = len(a); r = np.empty(n); e = np.empty(n, np.int64); p = np.empty(n); k = np.empty(n, np.int64); sf = np.empty(n, np.int64)
     for j in range(n):
-        r[j], e[j], p[j], k[j], sf[j] = manage3(o, h, l, slip, fri, a[j], x[j], s[j], entry[j], stop[j], r_orig[j], v, spread, buf, friday)
+        r[j], e[j], p[j], k[j], sf[j] = manage3(o, h, l, slip, fri, a[j], x[j], s[j], entry[j], stop[j], v, spread, buf, friday)
     return r, e, p, k, sf
 
 

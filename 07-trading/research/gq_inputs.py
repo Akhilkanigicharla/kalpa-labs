@@ -34,7 +34,7 @@ SHUT = [("2018-12-18", "2019-02-26", "2019-03-09"), ("2025-09-30", "2025-12-23",
 
 def brain_clock(t_srv) -> tuple[np.ndarray, np.ndarray]:
     """The one clock of every brain: hour and weekday (Monday 0) of BROKER SERVER TIME, as the trade list and prices carry
-    it. Live twin: ea/.../Execution/CBrainClock.mqh (tests/test_gq_clock.py runs both on the same moments)."""
+    it. Live twin: ea/.../Core/CClock.mqh (tests/test_gq_clock.py runs both on the same moments)."""
     x = pd.DatetimeIndex(t_srv); return x.hour.values, x.weekday.values
 
 

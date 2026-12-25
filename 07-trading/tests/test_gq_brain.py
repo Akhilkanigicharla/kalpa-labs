@@ -28,7 +28,7 @@ def data():
 
 def _sim(m, t, ex, friday=False):
     a = np.searchsorted(m.index.values, t.t_in.values); x = np.searchsorted(m.index.values, t.t_out.values)
-    return Q.manage_all(m.open.values, m.high.values, m.low.values, Q.slip_array(m.index), Q.friday_cut(m.index), a, x, t.side.values.astype(np.int64), t.entry.values, t.stop.values, t.r.values,
+    return Q.manage_all(m.open.values, m.high.values, m.low.values, Q.slip_array(m.index), Q.friday_cut(m.index), a, x, t.side.values.astype(np.int64), t.entry.values, t.stop.values,
                         np.array(Q.EXITS[ex]), Q.SPREAD, Q.BUF, friday)
 
 
@@ -124,3 +124,14 @@ def test_book_agrees_with_the_trades_it_replays(data):
 def test_live_clock_is_two_hours_behind_in_winter_and_three_in_summer():
     E = np.zeros((3, 10)); x = MD.live_clock(E, ["2026-12-09 15:35", "2026-07-08 15:35", "2026-12-09 01:10"], G.E10); h, w = G.E10.index("hour"), G.E10.index("wday")
     assert list(x[:, h]) == [13, 12, 23] and list(x[:, w]) == [2, 2, 1]
+
+
+def test_early_years_are_added_and_later_years_stay_as_they_were(monkeypatch, capsys):
+    import types
+
+    import gq_run as RUN
+    import quick_exits_v15 as QE
+    base = pd.DataFrame(dict(t_in=pd.to_datetime(["2012-05-01", "2015-12-31", "2016-02-01", "2020-01-01"]), t_out=pd.to_datetime(["2012-05-02", "2016-01-02", "2016-02-02", "2020-01-02"]),
+                             name="x", side=1, entry=1.0, stop=0.5, r=0.1, w=1.0))
+    fake = types.SimpleNamespace(build_v20=lambda m: base[base.t_in.dt.year >= QE.FIRST].assign(r=0.1 if QE.FIRST == 2016 else 9.0)); monkeypatch.setitem(sys.modules, "quant_ml_run", fake)
+    t = RUN.trade_list(None); assert list(t.r) == [9.0, 9.0, 0.1, 0.1] and QE.FIRST == 2016 and "[2, 0, 0]" in capsys.readouterr().out

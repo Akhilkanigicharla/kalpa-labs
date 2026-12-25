@@ -904,7 +904,7 @@
   "owner": "Guard",
   "title": "Weekly security + engineering review of 05-deals (from its eng-check)",
   "details": "Read the engineering check. List up to 7 rows that are 'missing', vague or not backed by a test (security headers, CSP, rate limits, input validation, secrets, auth, timeouts, backups, error handling). For each: the row number, the risk in one line, the exact fix, and the test that would prove it. Never invent that something is already done.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "05-deals/design/eng-check.md",
    "05-deals/README.md"
@@ -912,21 +912,19 @@
   "created": "2026-12-25T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-25T08:35:15Z",
+  "updated": "2026-12-25T09:40:51Z",
   "kind": "review",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "qwen/qwen3.8-27b",
+  "model": "gemini-3.6-flash",
+  "vmodel": "openai/gpt-oss-20b",
   "role": "sec-appsec",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 1,
-   "rules": 4
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 4,
+   "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Table rows 14-123 are placeholders (\"...\"), failing the \"complete\" requirement to review all 123 items.\n- Draft invents specific tech stack details (Vercel, PostgreSQL, Express, Prisma) not found in the provided repo files; these must be marked UNVERIFIED or removed.\n- Draft claims \"Twenty-seven manual items remain\" without verifying the count from the truncated file; this is an unverified fact.\n- Recommendations assume a specific server-side architecture (Node/Express) which is not confirmed in the visible repo files.\n- Ensure all \"manual\" items are explicitly addressed with fixes/tests, not just the first 13.",
-  "draft_prev": "| Row | Risk | Fix | Test |\n|---|---|---|---|\n| 2 | API or page abuse via request flooding | Add rate limiting at the server or edge level | Send 100 requests/sec and verify 429 status |\n| 7 | Malformed data causing crashes or logic errors | Use a schema validator like Zod for all inputs | Send invalid data types to input fields |\n| 9 | Leaking system paths or secrets in stack traces | Implement a global error handler for generic responses | Trigger a 500 error and check for generic output |\n| 13 | Permanent loss of deal logs or history | Set up automated daily backups of the data source | Restore a backup to a staging environment |\n| 16 | No visibility into production failures or attacks | Implement structured logging for all errors | Trigger a failure and verify the log entry |",
-  "best_rank": 16
+  "tries": 3,
+  "vigil_notes": "FIX:  \n- Add a **Severity** column to the findings table (e.g., High, Medium, Low).  \n- Add a **Verdict** column to each finding with one of: go, kill, hold, recycle, and provide a brief reason citing the gate evidence.  \n- Include an overall review verdict (e.g., “Hold – pending implementation of rate limiting”).  \n- Ensure no other changes are needed; the draft already meets all other KALPA RULES."
  },
  {
   "id": "R-b5-seo-20261225",
@@ -964,21 +962,21 @@
   "playbook": "marketing-growth-hacker",
   "title": "Why no sale yet: Telugu deals channel (affiliate)",
   "details": "List the 5 most likely reasons a visitor sees this offer and does not buy, each with the exact words to change and why, grounded only in the files. Mark anything you cannot see in the files as UNVERIFIED. (Assigned by the daily CEO job; a draft for review, nothing is published.)\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft contains unverified claims and omits exact wording for some reasons, so it needs corrections.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "05-deals/README.md",
    "00-hq/MONEY-LOOP.md"
   ],
   "created": "2026-12-25T00:00:00Z",
   "from": "ceo-autopilot",
-  "updated": "2026-12-25T09:27:50Z",
+  "updated": "2026-12-25T09:41:59Z",
   "kind": "indic",
   "model": "gemini-3.6-flash",
-  "vmodel": "glm-4.7-flash",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
    "accuracy": 5,
-   "usefulness": 4,
-   "complete": 4,
+   "usefulness": 5,
+   "complete": 5,
    "rules": 5
   },
   "output": "00-hq/knowledge/CEO-b5-20261225-1.md",

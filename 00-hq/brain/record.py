@@ -14,7 +14,7 @@ from util import IST, iso, now_utc, parse_ts, redact
 
 KEEP_DAYS = 30
 PER_SOURCE = 10   # lines each kind of event may show, so a busy day of failed runs never pushes out sales or his decisions
-MASK = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+|\+?\d[\d ()-]{8,}\d")   # e-mail addresses and phone numbers
+MASK = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+|\+\d[\d ()-]{8,}\d|(?<![\d-])[6-9]\d{4}[ -]?\d{5}(?![\d-])")  # e-mails, phones (not dates or run ids)
 
 
 class NotRead(Exception):
@@ -40,7 +40,7 @@ def clean(text, n):
 
 def line(at, what, where, who, result, source, nxt=""):
     return {"at": at, "what": clean(what, 240), "where": where, "who": clean(who, 60), "result": result, "next": clean(nxt, 200),
-            "source": clean(source, 80)}
+            "source": " ".join(str(source).split())[:80]}  # our own ids and dates, never masked
 
 
 def merges(brain, since):
@@ -126,6 +126,8 @@ def sales(brain, since):
     d = json.loads(brain.gh.file("00-hq/status/money.json"))
     if d.get("sales_ok") is not True:
         raise NotRead("Razorpay was not read by the CEO job")
+    if when(d.get("date") or "") is None or when(d["date"]) < since:
+        raise NotRead(f"the sales file was last written {d.get('date') or 'never'}")
     m = d.get("money") or {}
     return [line(d.get("date", ""), f"sales: {m.get('n7', 0)} in 7 days, {m.get('n30', 0)} in 30 days, refunds {m.get('refunds30', 0)}",
                  "Razorpay via money.json", "CEO job", "read", f"money.json {d.get('date', '')}")]
@@ -180,7 +182,7 @@ def recent(brain, hours=48, now=None, limit=PER_SOURCE):
         if item.get("status", "open") == "open":
             out.append({**line(item.get("touched", ""), f"open: {item.get('title', '?')}", "open-work list",
                                f"waits for {item.get('waits', '?')}", "open", "work"), "kind": "open work"})
-    text, kinds = [], {}
+    text, kinds, notes = [], {}, []
     for r in out:
         kinds.setdefault(r.get("kind", "other"), []).append(r)
     for kind, rows in sorted(kinds.items()):
@@ -191,9 +193,10 @@ def recent(brain, hours=48, now=None, limit=PER_SOURCE):
             text.append(f"{kind}: {len(rows) - limit} more not shown")
     for name, s in sorted((brain.st.d.get("record_sources") or {}).items()):
         if s["state"] != "read":
-            text.append(f"{name}: {s['state']}")
+            notes.append(f"{name}: {s['state']}")
         elif not s.get("news") or parse_ts(s["news"]) < now - timedelta(hours=24):
-            text.append(f"{name}: no news since " + (f"{parse_ts(s['news']).astimezone(IST):%d %b %H:%M} IST" if s.get("news") else "the record began"))
+            notes.append(f"{name}: no news since " + (f"{parse_ts(s['news']).astimezone(IST):%d %b %H:%M} IST" if s.get("news") else "the record began"))
+    text = notes + text  # what was not read comes first, so no busy day can push it out of view
     last = brain.st.d.get("record_last")
     if not last or parse_ts(last) <= now - timedelta(hours=12):
         text.insert(0, "The record has not been written " + (f"since {parse_ts(last).astimezone(IST):%d %b %H:%M} IST" if last else "yet")

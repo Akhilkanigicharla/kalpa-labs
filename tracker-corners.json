@@ -1,0 +1,33 @@
+{
+ "id": "tracker-corners",
+ "title": "Study tracker: fewer corner styles",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P1",
+  "world": "b3",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "Study tracker: fewer corner styles",
+  "why": "The page mixes many corner styles. One small set makes it look finished.",
+  "change": "In 03-kits/tracker-app/web/app.css change only border-radius values: 9px (.logo) and 8px (.sk-line) to var(--r-s), calc(var(--r-m) + 4px) (.seg) to var(--r-m), 3px (.dots i and .steps i) and 2px (.key i) to 999px. Everything else stays. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every border-radius in app.css and fails when one holds 9px, 8px, calc, or is exactly 3px or 2px.",
+  "files": [
+   "03-kits/tracker-app/web/app.css"
+  ],
+  "new_files": [
+   "03-kits/tracker-app/tests/test_corners.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 03-kits/tracker-app/tests/test_corners.py"
+  ],
+  "role": "design-ui",
+  "ui_rules": [
+   "design-system-radius"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:11:55+00:00",
+ "at": "2026-12-25T07:11:55+00:00"
+}

@@ -1,14 +1,13 @@
 {
  "id": "book-02-budget",
  "title": "Book 2 of 22: Budget planner. Publish 3 Jan 2027, only after Akhil's yes",
- "status": "open",
- "touched": "2026-12-25T06:47:17+00:00",
- "due": "2026-12-27",
  "next": [
-  "Finish the pages, cover and listing in the private project folder, then the buyer check",
-  "Dates: draft 27 Dec, buyer check 30 Dec, shown to Akhil 1 Jan.",
-  "Do not publish or list: that waits for Akhil's yes."
+  "Finished 25 Dec: pages, cover and upload pack are in the private project folder",
+  "Akhil looks through it, then uploads it with the pack. Check the exact title on the store first"
  ],
- "waits": "claude",
+ "waits": "akhil",
+ "status": "open",
+ "touched": "2026-12-25T07:13:00+00:00",
+ "due": "2027-01-01",
  "at": "2026-12-25T06:47:17+00:00"
 }

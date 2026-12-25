@@ -60,7 +60,7 @@ input[type="search"], input[type="url"] { min-height: 44px; border-radius: var(-
 
 /* session editor */
 .field { display: block; margin-top: 12px; font-weight: 600; color: var(--fg); }
-input[type="text"], input[type="email"], input[type="number"], input[type="time"], .lockbox input[type="password"], select { min-height: 44px; border-radius: var(--r-btn); border: 1px solid var(--border-input); background: var(--panel); color: var(--fg); padding: 0 12px; font: 16px var(--f-body); flex: 1 1 180px; min-width: 0; max-width: 100%; }
+input[type="text"], input[type="email"], input[type="number"], input[type="time"], .lockbox input[type="password"], .pw input, select { min-height: 44px; border-radius: var(--r-btn); border: 1px solid var(--border-input); background: var(--panel); color: var(--fg); padding: 0 12px; font: 16px var(--f-body); flex: 1 1 180px; min-width: 0; max-width: 100%; }
 #edit-tabs li { grid-template-columns: minmax(0, 1fr) auto auto; }
 #edit-tabs .meta span { overflow-wrap: anywhere; white-space: normal; }
 @media (max-width: 480px) { #edit-tabs li { grid-template-columns: 1fr auto auto; } }
@@ -144,3 +144,16 @@ main p, main li { max-width: 70ch; text-wrap: pretty; }
 main p.hint, p.hint { max-width: 58ch; }
 h1, h2 { text-wrap: balance; }
 details > summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+
+/* 25 Dec review: seven groups, one shown at a time (nav.ts). Buttons in place of links; the side list stays on wide screens. */
+.groups button { flex: none; min-height: 44px; padding: 0 12px; border: 0; border-radius: var(--r-btn); background: transparent; color: var(--text-2); font: 600 13px var(--f-body); box-shadow: none; }
+.groups button:hover { background: var(--surface-2); color: var(--fg); }
+.groups button[aria-pressed="true"] { background: var(--soft); color: var(--accent-ink); }
+main.wrap[data-g] > section[data-group]:not(.g-on) { display: none; }
+@media (min-width: 1100px) { .groups button { justify-content: flex-start; width: 100%; } }
+/* passphrase fields: one line each with a Show button (they had grown to 180 px tall in the column layout) */
+.pw { display: flex; gap: 8px; align-items: center; }
+.pw input { flex: 1 1 auto; min-height: 44px; }
+.pw .pw-show { flex: none; min-width: 72px; }
+/* narrow: all eight group buttons wrap into view instead of a sideways strip that showed four */
+@media (max-width: 1099px) { .jump.groups { flex-wrap: wrap; overflow: visible; position: static; box-shadow: none; } }

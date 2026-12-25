@@ -103,7 +103,7 @@ async function status() {
   if (lic.ok && (lic.phase === "soon" || lic.phase === "grace" || lic.phase === "ended")) {
     const d = (t: number | null) => new Date(t ?? 0).toLocaleDateString(document.documentElement.lang || "en-GB", { day: "numeric", month: "short" });
     $("trial").hidden = false;
-    $("trial").textContent = lic.phase === "soon" ? `Pro renews or ends on ${d(lic.endsAt)} · Details` : lic.phase === "grace" ? `Pro renewal processing · on until ${d(lic.graceUntil)}` : `Pro ended on ${d(lic.endsAt)} · See Pro`;
+    $("trial").textContent = lic.phase === "soon" ? `Pro ends on ${d(lic.endsAt)} · Details` : lic.phase === "grace" ? `Pro renewal processing · on until ${d(lic.graceUntil)}` : `Pro ended on ${d(lic.endsAt)} · See Pro`;
   }
   $("stale").hidden = r.stale == null; $("healed").hidden = !r.healed; if (r.healed) $("healed").textContent = r.healed === 1 ? "Your browser emptied Tab Lifeboat's storage, so 1 saved session was brought back from the spare copy." : `Your browser emptied Tab Lifeboat's storage, so ${r.healed} saved sessions were brought back from the spare copy.`;
   if (r.stale != null) $("stale-msg").textContent = `Auto-save hasn't run since ${clock(r.stale)}. Your saved sessions are fine; save now to be safe.`;

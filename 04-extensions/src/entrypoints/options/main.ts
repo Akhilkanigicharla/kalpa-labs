@@ -517,8 +517,8 @@ async function drawKey() {
   $("key-off").hidden = st.phase === "none"; $("key-form").hidden = on; $("key-box").hidden = on;   // a working key: only "Remove" is offered
   const lines: Record<Phase, string> = {
     none: "", lifetime: "You have Pro for life. Thank you for supporting Tab Lifeboat.",
-    active: st.app ? `You have Pro until ${dayLong(st.endsAt ?? 0)}.` : `You have Pro, ${planWord(st.kind)}. It renews or ends on ${dayLong(st.endsAt ?? 0)}.`,
-    soon: st.app ? `You have Pro until ${dayLong(st.endsAt ?? 0)}.` : `You have Pro, ${planWord(st.kind)}. It renews or ends on ${dayLong(st.endsAt ?? 0)}.`,
+    active: `You have Pro until ${dayLong(st.endsAt ?? 0)}.`,   // 25 Dec: every Pro payment is one-time, so nothing renews
+    soon: `You have Pro until ${dayLong(st.endsAt ?? 0)}.`,
     grace: `Your Pro renewal is being processed. Pro stays on until ${dayLong(st.graceUntil ?? 0)}.`,
     ended: `Your Pro ended on ${dayLong(st.endsAt ?? 0)}. Everything you saved is still here.`,
   };

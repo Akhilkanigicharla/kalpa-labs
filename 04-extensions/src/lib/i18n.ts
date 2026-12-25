@@ -16,7 +16,7 @@ import { RO } from "./locales/ro";
 import { RU } from "./locales/ru";
 import { TR } from "./locales/tr";
 import { V28_EU } from "./locales/v28-eu";
-import { V28_WORLD } from "./locales/v28-world"; import { V29 } from "./locales/v29"; import { V30 } from "./locales/v30";
+import { V28_WORLD } from "./locales/v28-world"; import { V29 } from "./locales/v29"; import { V30 } from "./locales/v30"; import { V31 } from "./locales/v31";
 
 export type Forms = string | { one: string; few?: string; other: string };
 export type Dict = Record<string, Forms>;
@@ -30,12 +30,12 @@ export function fromList(l: Listed): Dict {
   return d;
 }
 export const LANGS: Record<string, { name: string; dict: Dict }> = {
-  ro: { name: "Română", dict: { ...RO, ...V28_EU.ro, ...V29.ro, ...V30.ro } }, es: { name: "Español", dict: { ...fromList(ES), ...V28_EU.es, ...V29.es, ...V30.es } }, de: { name: "Deutsch", dict: { ...fromList(DE), ...V28_EU.de, ...V29.de, ...V30.de } },
-  fr: { name: "Français", dict: { ...fromList(FR), ...V28_EU.fr, ...V29.fr, ...V30.fr } }, pt: { name: "Português", dict: { ...fromList(PT), ...V28_EU.pt, ...V29.pt, ...V30.pt } }, hi: { name: "हिन्दी", dict: { ...fromList(HI), ...V28_WORLD.hi, ...V29.hi, ...V30.hi } },
+  ro: { name: "Română", dict: { ...RO, ...V28_EU.ro, ...V29.ro, ...V30.ro, ...V31.ro } }, es: { name: "Español", dict: { ...fromList(ES), ...V28_EU.es, ...V29.es, ...V30.es, ...V31.es } }, de: { name: "Deutsch", dict: { ...fromList(DE), ...V28_EU.de, ...V29.de, ...V30.de, ...V31.de } },
+  fr: { name: "Français", dict: { ...fromList(FR), ...V28_EU.fr, ...V29.fr, ...V30.fr, ...V31.fr } }, pt: { name: "Português", dict: { ...fromList(PT), ...V28_EU.pt, ...V29.pt, ...V30.pt, ...V31.pt } }, hi: { name: "हिन्दी", dict: { ...fromList(HI), ...V28_WORLD.hi, ...V29.hi, ...V30.hi, ...V31.hi } },
   // v2.7 (22 Dec 2026, "all our products are world wide"): the next languages by internet users and web content
   // (Internet World Stats via Wikipedia "Languages used on the Internet"; W3Techs content languages, Dec 2025).
-  ja: { name: "日本語", dict: { ...fromList(JA), ...V28_WORLD.ja, ...V29.ja, ...V30.ja } }, ru: { name: "Русский", dict: { ...fromList(RU), ...V28_WORLD.ru, ...V29.ru, ...V30.ru } }, id: { name: "Bahasa Indonesia", dict: { ...fromList(ID), ...V28_WORLD.id, ...V29.id, ...V30.id } },
-  it: { name: "Italiano", dict: { ...fromList(IT), ...V28_EU.it, ...V29.it, ...V30.it } }, tr: { name: "Türkçe", dict: { ...fromList(TR), ...V28_WORLD.tr, ...V29.tr, ...V30.tr } }, pl: { name: "Polski", dict: { ...fromList(PL), ...V28_WORLD.pl, ...V29.pl, ...V30.pl } },
+  ja: { name: "日本語", dict: { ...fromList(JA), ...V28_WORLD.ja, ...V29.ja, ...V30.ja, ...V31.ja } }, ru: { name: "Русский", dict: { ...fromList(RU), ...V28_WORLD.ru, ...V29.ru, ...V30.ru, ...V31.ru } }, id: { name: "Bahasa Indonesia", dict: { ...fromList(ID), ...V28_WORLD.id, ...V29.id, ...V30.id, ...V31.id } },
+  it: { name: "Italiano", dict: { ...fromList(IT), ...V28_EU.it, ...V29.it, ...V30.it, ...V31.it } }, tr: { name: "Türkçe", dict: { ...fromList(TR), ...V28_WORLD.tr, ...V29.tr, ...V30.tr, ...V31.tr } }, pl: { name: "Polski", dict: { ...fromList(PL), ...V28_WORLD.pl, ...V29.pl, ...V30.pl, ...V31.pl } },
 };
 export const supported = (l: string | undefined | null): string => { const k = (l ?? "").toLowerCase().split("-")[0] ?? ""; return k in LANGS ? k : "en"; };
 

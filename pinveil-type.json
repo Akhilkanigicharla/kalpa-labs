@@ -1,0 +1,34 @@
+{
+ "id": "pinveil-type",
+ "title": "PinVeil: no text under 12 px and one set of sizes",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P1",
+  "world": "b8",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "PinVeil: no text under 12 px and one set of sizes",
+  "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
+  "change": "In 08-microapps/pinveil/styles.css change only font sizes: 9px and 11px to 12px, 21px to 20px, 32px to 30px, 60px to 48px. In line 50 change clamp(28px,4.4vw,40px) to clamp(24px,4.4vw,36px), in .view-head h2 change clamp(30px,4vw,40px) to clamp(30px,4vw,36px), and in .fig .big change 40px to 36px. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test collects every px size in font-size and in the font shorthand of styles.css and fails on any that is not one of 12, 13, 14, 16, 18, 20, 24, 30, 36, 48 (48 only for a big headline).",
+  "files": [
+   "08-microapps/pinveil/styles.css"
+  ],
+  "new_files": [
+   "08-microapps/pinveil/test/test_type.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 08-microapps/pinveil/test/test_type.py"
+  ],
+  "role": "design-typography",
+  "ui_rules": [
+   "undersized-ui-text",
+   "design-system-font-size"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:11:37+00:00",
+ "at": "2026-12-25T07:11:37+00:00"
+}

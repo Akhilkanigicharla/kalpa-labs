@@ -6945,8 +6945,13 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-brief.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-proof.md"
   ],
-  "updated": "2026-12-25T12:32:56Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T14:10:11Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Subject: Free study tracker for your students\n\nMessage:\nHi [Name],\n\nI am from Kalpa Labs. We have a free study tracker for Telugu state and central exams that works offline with no sign-up. It helps students track daily topics and streaks in English, Telugu, and Hindi.\n\nWould you be open to sharing this tool with your students?\nhttps://kalpalabs.dpdns.org/kits/app/\n\nReply STOP and we won't write again.\n\nWho it suits: Coaching institutes or educational consultants helping students prepare for Telugu state and central exams.",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "M-tips-b8-2026w52-copy-r3",
@@ -7269,7 +7274,12 @@
    "00-hq/marketing/skills/brand-voice.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-25T13:59:52Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T14:08:23Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "POST 1 | channels: telegram\nStop relying on your browser to remember every open tab.\n1. Install the free Tab Lifeboat Chrome extension.\n2. Let it save automatic snapshots of every tab and group every 5 minutes.\n3. Restore your windows in one click after any crash or update.\nTry Tab Lifeboat free: https://kalpalabs.dpdns.org/tab-lifeboat/\n\nPOST 2 | channels: telegram\nWhere did all your open tabs go after that update?\n1. Open Tab Lifeboat to bring back your last automatic snapshot.\n2. Reopen closed windows with their group names and colours intact.\n3. Keep working without rebuilding your research from scratch.\nGet Tab Lifeboat free: https://kalpalabs.dpdns.org/tab-lifeboat/\n\nPOST 3 | channels: telegram\nYour tabs stay on your computer even when they are saved.\n1. Save all open tabs and groups with one click and no account.\n2. Download a single backup file to keep a copy on your drive.\n3. Import your existing sessions from OneTab or Session Buddy with a preview.\nInstall Tab Lifeboat free: https://kalpalabs.dpdns.org/tab-lifeboat/",
+   "gemini-4-hydrogen"
+  ]
  }
 ]

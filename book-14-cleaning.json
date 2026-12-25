@@ -1,19 +1,17 @@
 {
  "id": "book-14-cleaning",
- "title": "Book 14 of 22: Cleaning planner. Publish 14 Feb 2027, only after Akhil's yes",
+ "title": "HELD. Book 14 of 22: Cleaning planner",
  "status": "open",
- "touched": "2026-12-25T06:47:17+00:00",
- "due": "2027-02-07",
+ "touched": "2026-12-25T07:54:58+00:00",
  "next": [
-  "Cleaning planner, raw material: tasks for a one-room home, a flat and a family house, sorted by daily, weekly, monthly and seasonal, each with honest minutes; then how three flatmates can split them fairly. For anything about mixing cleaning products, name the official source to check.",
-  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.",
-  "Dates: draft 7 Feb, buyer check 10 Feb, shown to Akhil 12 Feb."
+  "Not started until the store's own pages are checked for demand. Free teams: write nothing for it.",
+  "Later: Cleaning planner, raw material: tasks for a one-room home, a flat and a family house, sorted by daily, weekly, monthly and seasonal, each with honest minutes; then how three flatmates can split them fairly. For anything about mixing cleaning products, name the official source to check.",
+  "Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes."
  ],
- "waits": "team",
+ "waits": "claude",
  "world": "b5",
  "role": "content-editor",
  "checker": "content-fact-checker",
  "proof": "every numbered part is there, no invented fact",
- "start": "2026-12-27",
  "at": "2026-12-25T06:47:17+00:00"
 }

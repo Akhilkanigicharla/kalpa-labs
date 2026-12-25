@@ -998,8 +998,17 @@
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-25T19:21:42Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-25T19:52:29Z",
+  "kind": "long",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "gate",
+  "lint_last": [
+   "needs at least 1 source link(s) (https://...), found 0"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
+  "draft_prev": "Draft: 17 Jan 2027\nStatus: Pending Akhil's approval\nTarget Publication: 24 Jan 2027\n\nThemes—\n- Microscopic structures (UNKNOWN)\n- Geometric patterns (UNKNOWN)\n- Fluid-motion swirls (UNKNOWN)\n- Botanical details (UNKNOWN)\n- Mechanical-part clusters (UNKNOWN)\n\nStrongest theme—\nBotanical details (UNKNOWN)\n\nPage ideas—\n\nSet 1—\n- Single leaf, fine-lined veins, 1\n- Petal edge, dew-covered drops, 2\n- Fern frond, spore-filled gaps, 3\n- Tree bark, moss-covered patches, 4\n- Sunflower center, seed-heavy clusters, 5\n\nSet 2—\n- Cactus spine, sand-dusted base, 2\n- Mushroom cap, gill-patterned underside, 3\n- Pinecone scale, needle-filled gaps, 4\n- Lotus flower, water-ripple background, 3\n- Rose bud, thorn-studded stem, 4\n\nSet 3—\n- Ivy vine, small-leaf clusters, 2\n- Maple leaf, serrated-edge detail, 2\n- Orchid petal, speckle-patterned surface, 3\n- Bamboo stalk, leaf-heavy sections, 3\n- Dandelion puff, wind-blown seeds, 5\n\nSet 4—\n- Seaweed strand, bubble-filled water, 3\n- Palm frond, tropical-patterned leaves, 4\n- Lavender sprig, tiny-bud clusters, 3\n- Acorn cap, scale-textured surface, 2\n- Lily pad, insect-track patterns, 2\n\nSet 5—\n- Willow branch, hanging-leaf layers, 3\n- Thistle head, sharp-prickle textures, 4\n- Tulip bulb, layered-skin details, 2\n- Eucalyptus leaf, circular-patterned veins, 3\n- Rose bush, tangled-stem networks, 5\n\nSet 6—\n- Moss mound, pebble-strewn base, 2\n- Wildflower stem, petal-layered blooms, 3\n- Berry cluster, leaf-backed fruit, 3\n- Tree root, soil-textured cracks, 4\n- Hydrangea bloom, small-petal masses, 5\n\nSet 7—\n- Aloe vera, serrated-edge leaves, 2\n- Poppy petal, center-stamen details, 3\n- Clover leaf, vein-lined surface, 1\n- Magnolia blossom, thick-petaled layers, 3\n- Wheat stalk, grain-patterned heads, 4\n\nSet 8—\n- Cherry blossom, falling-petal drifts, 4\n- Ivy wall, dense-foliage mats, 5\n- Succulent rosette, fleshy-leaf layers, 4\n- Grass blade, dew-drop accents, 2\n- Forest floor, decaying-leaf textures, 5\n\nRaw material only.\nPublishing waits for Akhil.",
+  "best_rank": -1
  },
  {
   "id": "W-book-13-recipes",
@@ -1013,7 +1022,9 @@
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
-  "proof": "every numbered part is there, no invented fact"
+  "proof": "every numbered part is there, no invented fact",
+  "updated": "2026-12-25T19:53:14Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-book-17-study-habits",

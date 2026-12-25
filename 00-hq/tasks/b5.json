@@ -997,7 +997,9 @@
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
-  "proof": "every numbered part is there, no invented fact"
+  "proof": "every numbered part is there, no invented fact",
+  "updated": "2026-12-25T09:54:50Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-book-13-recipes",

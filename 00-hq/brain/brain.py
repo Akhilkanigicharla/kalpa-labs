@@ -19,7 +19,7 @@ What it does
           drops any pick that is not on the menu. If no model answers, rules decide.
   report  20:45 IST: one short note: money in, what the brain fixed, what waits for Akhil.
   chat    always: reads the existing Kalpa Telegram bot (shared with the marketing autopilot, see Brain.poll). Only
-          Akhil's user id counts. Plain questions, /brain /queue /agents /plan /run /brainpause /brainresume /help, and
+          Akhil's user id counts. Plain questions, /council, /brain /queue /agents /plan /run /brainpause /brainresume /help, and
           his Yes / Skip taps on the brain's cards.
 
 Hard limits, in code (Policy) and in the planner prompt: it never spends, moves or refunds money; never posts publicly or
@@ -29,17 +29,18 @@ on that exact card, and a merge is pinned to the commit he saw.
 
 Run:  brain.py serve            the service loop (systemd)
       brain.py tick|plan|report [--dry-run] [--force]   one step; --dry-run makes no write and prints Telegram text
-      brain.py ask <question> [--dry-run]   answer one question from live facts + the knowledge base (BRAIN_KB = file)
+      brain.py ask <question> [--council] [--dry-run]   answer one question from live facts + the knowledge base (BRAIN_KB = file)
       brain.py kb [--refresh]   what the knowledge base holds / download the newest one
 Files: config.json beside this file; state in $BRAIN_STATE_DIR (default /var/lib/kalpa-brain); GitHub token from the systemd
 credential gh_token (or GH_TOKEN); model keys and Telegram settings from the environment (/etc/kalpa/brain.env).
 """
-import csv, io, json, os, re, sys, time
+import csv, io, json, os, re, sys, threading, time
 from datetime import timedelta
 
 from knowledge import Knowledge
-from models import Models
+from agent_cards import card_text; from company import Company; from models import Models  # noqa: E702
 from talk import Talk
+from serve import serve
 from util import (IST, SECRETISH, UA, URLISH, clean_line, first_json, http, iso, now_utc, parse_ts,  # noqa: F401
                   redact)
 
@@ -51,7 +52,8 @@ SERVERLESS = os.path.join(HERE, "serverless", "tgcloud")
 MONEY_WORDS = re.compile(r"\b(switch|orders?|price|checkout|sale|sales|pay|payments?|launch|buy|kit|kits|razorpay|paypal|"
                          r"store|revenue|refund promise|live)\b", re.I)
 # Commands the brain answers in the shared Kalpa bot; /status /pause /resume /ship* stay with the marketing autopilot.
-BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/run", "/kb", "/brainpause", "/brainresume", "/help", "/start"}
+SAVE_LOCK = threading.Lock()
+BRAIN_COMMANDS = {"/brain", "/queue", "/agents", "/plan", "/ask", "/council", "/task", "/more", "/agent", "/run", "/kb", "/brainpause", "/brainresume", "/help", "/start"}
 
 
 class PolicyError(Exception):
@@ -78,11 +80,17 @@ class State:
                      "llm": {}, "revenue": {}, "needs_akhil": {}, "plan": {}}.items():
             self.d.setdefault(k, v)
 
-    def save(self):
-        tmp = self.path + ".tmp"
-        with open(tmp, "w", encoding="utf-8") as f:
-            json.dump(self.d, f, indent=1, sort_keys=True)
-        os.replace(tmp, self.path)
+    def save(self):  # chat and jobs threads both save (serve.py): one at a time, retried if a dict changed mid-dump
+        with SAVE_LOCK:
+            for i in range(3):
+                try:
+                    text = json.dumps(self.d, indent=1, sort_keys=True)
+                    break
+                except RuntimeError:
+                    time.sleep(0.05 * (i + 1))
+            with open(self.path + ".tmp", "w", encoding="utf-8") as f:
+                f.write(text)
+            os.replace(self.path + ".tmp", self.path)
 
     def today(self, key):
         """Per-day counters (UTC day), reset at midnight."""
@@ -121,7 +129,8 @@ class Policy:
         self.reads = [re.compile(p) for p in (
             rf"^/repos/{r}/actions/runs(\?.*)?$", rf"^/repos/{r}/actions/runs/\d+(/jobs)?(\?.*)?$",
             rf"^/repos/{r}/actions/workflows/[\w.-]+/runs(\?.*)?$", rf"^/repos/{r}/pulls(\?.*)?$", rf"^/repos/{r}/pulls/\d+$",
-            rf"^/repos/{r}/commits/[0-9a-f]{{40}}/(check-runs|status)(\?.*)?$", rf"^/repos/{r}/contents/[\w./-]+(\?ref=[\w./-]+)?$")]
+            rf"^/repos/{r}/commits/[0-9a-f]{{40}}/(check-runs|status)(\?.*)?$", rf"^/repos/{r}/contents(/[\w./-]+)?(\?ref=[\w./-]+)?$",
+            rf"^/repos/{r}/actions/jobs/\d+/logs$")]
         self.writes = {
             "rerun": ("POST", re.compile(rf"^/repos/{r}/actions/runs/(\d+)/rerun-failed-jobs$")),
             "cancel": ("POST", re.compile(rf"^/repos/{r}/actions/runs/(\d+)/cancel$")),
@@ -150,7 +159,7 @@ class Policy:
         if kind in ("rerun", "cancel") and workflow not in self.cfg["heal"]["rerun_allow"]:
             raise PolicyError(f"{workflow} is not on the re-run list")
         if kind == "dispatch":
-            if workflow in self.cfg["dispatch_allow"]:
+            if workflow in self.cfg["dispatch_allow"] or workflow in self.cfg.get("hands", {}):  # hands: never on the plan menu
                 pass
             elif workflow in self.cfg["gated_dispatch"]:
                 self._approved(approval, "dispatch", workflow)
@@ -159,8 +168,8 @@ class Policy:
             if (body or {}).get("ref") != self.cfg["branch"]:
                 raise PolicyError("dispatch only on the main branch")
             allowed = self.cfg.get("dispatch_inputs", {}).get(workflow, {})
-            for k, v in ((body or {}).get("inputs") or {}).items():
-                if str(v) not in allowed.get(k, []):
+            for k, v in ((body or {}).get("inputs") or {}).items():  # a list of exact values, or one regex for free text
+                if not (str(v) in allowed.get(k, []) if isinstance(allowed.get(k, []), list) else re.fullmatch(allowed[k], str(v))):
                     raise PolicyError(f"{workflow}: input {k}={v} is not allowed")
         if kind == "merge":
             pr = int(rx.match(path).group(1))
@@ -275,7 +284,7 @@ def wf_name(run):
 
 
 # ---------------------------------------------------------------- the brain
-class Brain(Talk):
+class Brain(Talk, Company):
     def __init__(self, cfg, env, state, gh, models, tg_call=http, dry=False):
         self.cfg, self.env, self.st, self.gh, self.models, self.tg_call, self.dry = cfg, env, state, gh, models, tg_call, dry
         self.owner = str(cfg.get("owner_id") or "")
@@ -872,8 +881,12 @@ class Brain(Talk):
             self.say(self.agents_text())
         elif cmd == "/plan":
             self.plan(force=True)
-        elif cmd == "/ask" and rest:
-            self.answer(rest)
+        elif cmd == "/more":
+            self.more()
+        elif cmd == "/agent" and rest:
+            self.say(card_text(self.gh.file("00-hq/status/company-map.json"), rest))
+        elif cmd in ("/ask", "/council", "/task") and rest:
+            self.add_task(rest) if cmd == "/task" else self.answer(rest, council=cmd == "/council")
         elif cmd == "/kb":
             self.say(self.kb_text())
         elif cmd == "/run" and rest:
@@ -888,7 +901,7 @@ class Brain(Talk):
                 self.say(f"{clean_line(w, 60)} is not one I may start. Allowed: " + ", ".join(list(self.cfg["dispatch_allow"]) + list(self.cfg["gated_dispatch"])))
         else:
             self.say("I'm Kalpa's brain, in this same bot. Just type a question, or: /brain day note · /queue what waits for you · "
-                     "/agents scores of every agent · /plan today's money blockers · /run <job> · /kb what I know · /brainpause · /brainresume. "
+                     "/agents scores of every agent · /plan today's money blockers · /council <question> four free models debate a hard one · /task <job> add work · /agent <job> what one agent does · /more the full morning report · /run <job> · /kb what I know · /brainpause · /brainresume. "
                      "(/status, /pause, /resume and /ship… stay with the marketing autopilot.) I never pay, post, sign or deploy without your Yes.")
 
     def queue_text(self):
@@ -962,7 +975,7 @@ class Brain(Talk):
     def tick(self, force=False):
         did = {}
         for job, fn in (("kb", self.kb_refresh), ("heal", self.heal), ("watch", self.watch), ("agents", self.agent_check),
-                        ("plan", self.plan), ("report", self.report), ("notion", self.notion_sync)):
+                        ("plan", self.plan), ("report", self.report), ("notion", self.notion_sync), ("company", self.company)):
             if force or self.due(job):
                 try:
                     did[job] = fn()
@@ -1004,29 +1017,8 @@ def main(argv):
     if cmd == "serve":
         if not b.owner:
             print("CEO_CHAT_ID (Akhil's private chat id) is not set; Telegram is off", file=sys.stderr)
-        started = parse_ts(b.st.d["last"].get("started"))
-        if not started or now_utc() - started > timedelta(hours=6):  # no hello spam if systemd restarts it
-            b.say("🧠 Kalpa brain is running in this bot. Type a question, or /help.")
-        b.st.d["last"]["started"] = iso(now_utc())
-        b.st.save()
-        errors = 0
-        while True:
-            try:
-                b.tick()
-                if b.tgc:
-                    b.sync()
-                    time.sleep(60)
-                elif b.bot:
-                    for _ in range(4):  # quick replies: a short poll every 15 s, the jobs check once a minute
-                        b.poll()
-                        time.sleep(15)
-                else:
-                    time.sleep(60)
-                errors = 0
-            except Exception as e:  # keep running; systemd restarts us if the process itself dies
-                errors += 1
-                b.st.log("error", what="loop", why=f"{type(e).__name__} {redact(str(e))[:160]}")
-                time.sleep(min(600, 15 * 2 ** min(errors, 5)))
+        serve(b)
+        return 1
     if cmd == "tick":
         b.tick(force="--force" in argv)
     elif cmd == "plan":
@@ -1035,7 +1027,7 @@ def main(argv):
         b.report()
     elif cmd == "ask":
         q = " ".join(a for a in argv[1:] if not a.startswith("--"))
-        out = b.answer(q)
+        out = b.answer(q, council="--council" in argv)
         if not b.dry:
             print(out or "(no answer)")
     elif cmd == "kb":

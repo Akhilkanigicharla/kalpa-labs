@@ -18,7 +18,11 @@ void (async () => {
   $("saved-now").textContent = st.ok && st.lastSnapshot ? "First copy saved just now." : "The first copy is saved within 5 minutes.";
   // v2.4: promise Google Drive only in a build where it works (the Google sign-in client is set at build time)
   const drive = await send<{ ready?: boolean }>({ type: "drive-status" });
-  if (drive.ok && drive.ready === false) $("pro-text").textContent = "Every feature is open for 14 days: up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.";
+  if (drive.ok && drive.ready === false) {   // v2.9 review: no Drive promise anywhere on this page until Drive can be turned on
+    $("pro-text").textContent = "Every feature is open for 14 days: up to 12 spaces, auto-archive and the full snapshot history. No card needed. After that, saving and restoring stay free forever.";
+    $("drive-copy").textContent = "Download a backup file now and then.";
+    $("privacy").textContent = "Private by design: your tabs never leave this computer unless you share a link yourself.";
+  }
 })();
 
 // v2.7: the grouping and sharing demo (also opened from settings as welcome.html#demo). "Try it" adds a starter pack and

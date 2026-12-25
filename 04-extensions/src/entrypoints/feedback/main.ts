@@ -3,6 +3,7 @@ import "../options/options.css";
 import "./feedback.css";
 import { STORE_REVIEW_URL } from "../../lib/feedback";
 import { FEEDBACK_MAX } from "../../lib/telemetry";
+import { askConsent } from "../../lib/consent";
 import { startI18n } from "../../lib/i18n-dom";
 void startI18n();   // v0.6: Romanian (and later more) without touching the English text below
 
@@ -29,6 +30,7 @@ $<HTMLFormElement>("form").addEventListener("submit", async (e) => {
   const msg = $("msg"); msg.classList.remove("warn");
   if (text.value.trim().length < 3) { msg.textContent = "Please write a few words first."; msg.classList.add("warn"); text.focus(); return; }
   if (email.value.trim() && !email.checkValidity()) { msg.textContent = "That email address doesn't look right. Leave it empty if you don't want a reply."; msg.classList.add("warn"); email.focus(); return; }
+  if (!(await askConsent(email.value.trim() ? "feedbackEmail" : "feedback"))) { msg.textContent = "Firefox asked, and the answer was no, so nothing was sent. Your message is still here."; msg.classList.add("warn"); return; }
   const rating = Number(document.querySelector<HTMLInputElement>("input[name=rating]:checked")?.value) || undefined;
   const b = $<HTMLButtonElement>("send"); b.disabled = true; b.textContent = "Sending…";
   const r = await send({ type: "feedback-send", text: JSON.stringify({ rating, topic: document.querySelector<HTMLInputElement>("input[name=topic]:checked")?.value, text: text.value, email: email.value, tech: $<HTMLInputElement>("tech").checked }) });

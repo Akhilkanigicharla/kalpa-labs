@@ -2758,7 +2758,7 @@
   ],
   "created": "2026-12-25T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-25T00:22:02Z",
+  "updated": "2026-12-25T00:52:27Z",
   "kind": "review",
   "model": "gemma-4-31b-it",
   "vmodel": "@cf/openai/gpt-oss-20b",
@@ -2772,6 +2772,12 @@
    "usefulness": 3,
    "complete": 2,
    "rules": 5
-  }
+  },
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "Weekly goldfish review of HQ PLAN.md\n\n1. Line 10: Founding tier is UNVERIFIED. Fix: Keep in plan.\n2. Line 15: Revenue projections are UNVERIFIED. Fix: Label as estimates.\n3. Line 36: Kit price range contradicts COMPANY FACTS. Fix: Use ₹199 per kit.\n\nSources:\n- https://www.meity.gov.in/content/digital-personal-data-protection-act-2023\n- https://supabase.com/pricing",
+   "gemma-4-26b-a4b-it"
+  ]
  }
 ]

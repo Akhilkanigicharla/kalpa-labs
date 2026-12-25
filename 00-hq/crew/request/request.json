@@ -1,0 +1,389 @@
+{
+ "id": "A626",
+ "title": "The 155 rules check, the test lanes and the free-model clock, together",
+ "words": [
+  "Use 155 rule as standard as build every product including kalpalabs and work again",
+  "Check all"
+ ],
+ "commit": "6ee62468082ce5375ba50b2846362f81c2be72b6",
+ "rounds": [
+  {
+   "reviewer": "z-ai/glm-5.3:free",
+   "asks": [
+    {
+     "ask": "Use the 155 UI rules as the standard when building every product, including kalpalabs",
+     "met": "partly",
+     "why": "Only the measured rules can fail a change, and only when a rule that was met gets worse: .github/workflows/ui-155.yml line 3 says 'It fails when a product misses a measured rule it met before', so the other rules never block and a product that always missed them is never forced to fix them. products.json is not in the pack, so kalpalabs being listed as a product cannot be confirmed; only the path filter '00-hq/site/**' suggests the main site is watched."
+    },
+    {
+     "ask": "Check all (every product, every change)",
+     "met": "partly",
+     "why": "A product whose build fails is skipped with 'not built, not scored' (ui155.py line 249) and the run still exits 0; build.sh names only 5 product ids; the eye half is continue-on-error and skipped on fork PRs, so on those runs nothing checks the unmeasured rules at all."
+    }
+   ],
+   "verdict": "fix first",
+   "findings": [
+    {
+     "id": "R1-1",
+     "severity": "high",
+     "kind": "missed-ask",
+     "quote": "# It fails when a product misses a measured rule it met before. The rules a test can't measure go to two free vision models of",
+     "problem": "The owner asked for 155 rules as the standard; the gate enforces only the measured subset and only as a non-regression check. A product that has always missed a rule is never held to it, and the 69 unmeasured rules can never fail a change.",
+     "proof": "Take any product with a standing 'miss' on a measured rule: before and after both say miss, worse() finds nothing, exit 0. The eye step is 'continue-on-error: true', so even its findings never block.",
+     "fix": "Add a mode that fails on any measured miss (not only regressions) for products the owner lists, and let a double-family eye 'miss' fail the gate after a person confirms it.",
+     "file": ".github/workflows/ui-155.yml",
+     "proven": true,
+     "answer": "refused",
+     "note": "By design: 157 old misses are open, so failing on them would stop every change on every product. They are on the agents' work list. A NEW product must meet every measured rule."
+    },
+    {
+     "id": "R1-2",
+     "severity": "high",
+     "kind": "loophole",
+     "quote": "if score[p][r[\"id\"]][0] == \"miss\" and (base.get(p) or {}).get(r[\"id\"], [\"miss\"])[0] in (\"pass\", \"na\")]",
+     "problem": "A brand-new product has no entry in the before-score, so every rule defaults to 'miss' before and no miss can ever be 'worse'. A new product built with zero of the 155 rules passes the gate green.",
+     "proof": "Add a new product to products.json whose pages miss every measured rule; the before run at merge-base prints 'not built, not scored', before/score.json has no key for it, base.get(p) is None, the default is ['miss'], and worse() returns an empty list: 'No rule got worse.', exit 0.",
+     "fix": "When a product is absent from the before-score, treat every applicable rule as previously passed (default ['pass']) or fail with 'new product not scored against the standard'.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "A product new to the list must now meet every measured rule."
+    },
+    {
+     "id": "R1-3",
+     "severity": "high",
+     "kind": "loophole",
+     "quote": "try() { echo \"== $1\"; bash -c \"$2\" >/tmp/ui155-build.log 2>&1 || { echo \"::warning::$1 did not build\"; tail -5 /tmp/ui155-build.log; }; }",
+     "problem": "A failed build is only a warning, and ui155.py then skips the product ('not built, not scored', line 249) and still exits 0. A change that breaks the product's build entirely escapes the 155-rule check, because the compare step finds no score for it.",
+     "proof": "A PR that breaks 'npm run build' for tablifeboat: build.sh prints '::warning::Tab Lifeboat did not build' and exits 0; ui155.py skips it; /tmp/ui155/before/score.json and after/score.json both lack 'tablifeboat'; worse() is empty; the workflow step 'Score both on a phone screen' succeeds and the gate is green.",
+     "fix": "Make build.sh exit non-zero when a named product's build fails, and make ui155.py exit 1 at the end if any picked product was skipped.",
+     "file": "00-hq/design/ui155/build.sh",
+     "proven": true,
+     "answer": "fixed",
+     "note": "A product that scored before and does not build now stops the change."
+    },
+    {
+     "id": "R1-4",
+     "severity": "high",
+     "kind": "loophole",
+     "quote": "a = [\"na\", \"no form a customer sends\"]",
+     "problem": "products.json is part of the same PR being checked, and both the before and after runs read the new copy. Deleting a page, a moment, or the 'form' flag in that file turns rules from 'pass' into 'na', and worse() ignores pass-to-na, so removing the feature escapes the gate.",
+     "proof": "A product with 'form': true and passing form rules: the PR sets form to false (or removes a page so ux-4's len(p['pages'])==1 branch on line 75, or removes a moment so line 96 fires). Both before and after are scored with the edited products.json, both say 'na', worse() only fails on new 'miss' vs old 'pass'/'na', exit 0.",
+     "fix": "Score the before tree with the before tree's own products.json (copy it into the worktree), or make worse() also fail when a rule moves from 'pass' to 'na'.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "The older checkout is scored by its own products.json, and pass -> na stops the change."
+    },
+    {
+     "id": "R1-5",
+     "severity": "high",
+     "kind": "false-claim",
+     "quote": "if a[0] == \"look\" and i in (eye.get(p[\"id\"]) or {}):  # judged on the picture; never overrides a measured answer",
+     "problem": "eye.json is a committed file that is never invalidated when a product's code or pages change, and the workflow only runs 'pack' and 'judge' into /tmp (lines 62-63), never 'merge'. An old eye 'pass' or 'na' is applied to every later render of the product, masking real regressions on rules with no SIGNS pattern.",
+     "proof": "eye.json holds ['pass', ...] for product X on rule form-3 (a HINTS-only rule, so judge() reaches line 100 and returns 'look'). A PR deletes the thank-you state; since form-3 has no SIGNS entry the answer stays 'look', line 102 stamps the stale 'pass' on it, and the gate passes. Nothing in the code compares the eye answer to the current code or pictures.",
+     "fix": "Store with each eye answer the commit (or a hash of source() and the shots) it was judged on, and ignore answers whose hash no longer matches; or re-run pack+judge+merge in the workflow.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Each eye answer carries a hash of the product's code and is dropped when the code changes."
+    },
+    {
+     "id": "R1-6",
+     "severity": "medium",
+     "kind": "security",
+     "quote": "return bool(paths) and any(f.startswith(paths) and f.endswith(SCREEN) and \"/test\" not in f for f in files or [])",
+     "problem": "If products.json is missing, unreadable, or malformed, _load returns {} (lines 21-22), paths is empty, is_screen returns False, and both the rule text and the ui-155 gate are silently dropped. The PR that corrupts products.json disables the standard for its own screen changes, with no error anywhere.",
+     "proof": "Replace products.json with invalid JSON in a PR that also changes a product page: _load catches ValueError and returns {}, paths=(), bool(paths) is False, text() returns '' and gates() does not add 'ui-155.yml'; the builder ships with no UI rules and no phone-screen check.",
+     "fix": "Distinguish 'file missing/empty' from 'file present but unparseable': raise or log a loud error and add the gate when products.json exists but cannot be parsed.",
+     "file": "00-hq/autoship/ui_rules.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "A standard that can't be read now raises."
+    },
+    {
+     "id": "R1-7",
+     "severity": "medium",
+     "kind": "false-claim",
+     "quote": "if got[\"a\"] == \"pass\" and a[\"needs\"] == \"CODE\" and not (len(flat(proof)) >= 8 and flat(proof) in flat(\" \".join(a[\"code\"]))):",
+     "problem": "The claimed 'guard against a kind reviewer' only proves the model quoted some line from the excerpt. The excerpt is chosen by a loose regex, so any line containing e.g. 'upgrade' satisfies the guard for ux-14 even if nothing implements the rule; two models agreeing turn that into a stored 'pass'.",
+     "proof": "Rule ux-14's hint is r\"\\bPro\\b|upgrade|unlock\" (line 30). Code containing the word 'upgrade' in a comment is excerpted; both models reply pass with that comment as proof; answers() keeps it (proof is a substring of the excerpt); vote() keeps it with two families; merge stores it in eye.json as a permanent pass.",
+     "fix": "Require the proof to match a tighter per-rule pattern, or have a third check verify the quoted code actually runs on the rendered page before storing a pass.",
+     "file": "00-hq/design/ui155/eye.py",
+     "proven": true,
+     "answer": "refused",
+     "note": "True, but a pass needs two families and the exact code words, and it never beats a measured answer; the summary lists every one for a person."
+    },
+    {
+     "id": "R1-8",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "return {\"focus-ring\": \"polish check did not run: \" + r.stderr[-120:]}",
+     "problem": "When polish_files.mjs fails or prints non-JSON, the code invents a 'focus-ring' miss. polish-11 then reads as missed for a reason unrelated to focus rings, so a good change can fail the gate on a tool crash (and the message blames focus rings).",
+     "proof": "polish_files.mjs exits non-zero with empty stdout on the after run while the before run succeeded: r.stdout is not JSON, polish_misses returns {'focus-ring': 'polish check did not run...'}, judge() line 93 marks polish-11 'miss', before had 'pass', worse() fails the change with 'rule ... focus-ring' although focus rings were never checked.",
+     "fix": "Return a distinct key like 'polish-check-broken' that no rule maps to, and print a hard error (or exit non-zero) when the polish check does not run.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "A crashed checker stops the run with its own words."
+    },
+    {
+     "id": "R1-9",
+     "severity": "medium",
+     "kind": "loophole",
+     "quote": "paths: [\"00-hq/design/ui155/**\", \"00-hq/design/tokens.css\", \"00-hq/design/kui/**\", \"00-hq/site/**\", \"01-botbhai/botbhai/web/**\", \"02-jobcard/apps/**\",",
+     "problem": "The pull_request trigger uses a hardcoded path list that must be kept in sync with products.json by hand. A product added to products.json under a path not in this list gets no automatic check on human PRs; only autoship-dispatched runs would catch it.",
+     "proof": "Add a product with paths [\"09-newapp/\"] to products.json and open a PR touching only 09-newapp/index.html: no entry in the paths filter matches, the workflow does not start on pull_request, and the change merges with no 155-rule run.",
+     "fix": "Generate the paths filter from products.json (a step that writes the filter, or trigger on all paths and let --which decide), so the trigger cannot drift from the product list.",
+     "file": ".github/workflows/ui-155.yml",
+     "proven": true,
+     "answer": "fixed",
+     "note": "A test fails when a product's folder is not in the workflow's start list."
+    },
+    {
+     "id": "R1-10",
+     "severity": "medium",
+     "kind": "loophole",
+     "quote": "if not named and not is_screen(item.get(\"files\"), root):",
+     "problem": "Whether a task gets the UI rules and the gate depends only on the task's own declared file list. A task that changes a screen but lists no files, or lists files that do not start with any product path, gets empty rule text and no ui-155 gate, silently.",
+     "proof": "A task with files=None (or files=['README.md']) that edits 02-jobcard/apps/x/index.html via another step: item.get('files') is None, is_screen returns False over the empty list, text() returns '' and gates() does not add 'ui-155.yml'; the change ships unchecked.",
+     "fix": "When a task declares no files, default to treating it as a screen change (add the gate), or verify the declared list against the commit's real diff before skipping.",
+     "file": "00-hq/autoship/ui_rules.py",
+     "proven": true,
+     "answer": "refused",
+     "note": "build_tasks refuses a task without files, and autoship refuses a commit that touches a file off the list."
+    },
+    {
+     "id": "R1-11",
+     "severity": "medium",
+     "kind": "security",
+     "quote": "lines = [f\"- {a['id']} [{a['needs']}] {a['rule']}\" + \"\".join(f\"\\n    code: {c}\" for c in a[\"code\"]) + (\"\" if a[\"code\"] or a[\"needs\"] == \"PICTURE\" else \"\\n    code: no sign of it found\") for a in part]",
+     "problem": "Excerpts of the products' own source code and full page screenshots are sent to up to five external free APIs (Gemini, Groq, OpenRouter, Z.ai, Cloudflare) on every qualifying PR. Proprietary source leaves the company with no mention of the owner agreeing to that, and the code excerpts are prompt-injection surface for the stored answers.",
+     "proof": "messages() embeds the code lines from ui155.source() and base64 page pictures into the request body posted to the EYES urls (lines 19-27) with the CI secrets as keys; any text in the product code travels to those providers.",
+     "fix": "Send only screenshots for picture rules, strip code to the minimal matched lines for code rules, and get the owner's explicit sign-off on which providers may see source.",
+     "file": "00-hq/design/ui155/eye.py",
+     "proven": true,
+     "answer": "refused",
+     "note": "The repo is public, so nothing private leaves."
+    },
+    {
+     "id": "R1-12",
+     "severity": "low",
+     "kind": "bug",
+     "quote": "if len(todo) < 0.2 * len(job[\"ask\"]:",
+     "problem": "Once a family has answered 80% of the rules in an earlier run, it is skipped entirely, so the remaining rules can never get that family's vote; combined with the 60% 'enough' threshold, rules can stay unsettled forever while the run reports success.",
+     "proof": "A family with 17 of 20 answers saved in votes.json: todo has 3 items, 3 < 4, the family is skipped; if the other families each also leave those 3 unanswered, vote() has one family at most per rule, no answer is kept, and the run still exits 0 with '0 of 20 agreed'.",
+     "fix": "Lower the skip threshold to zero (always ask the remainder) or mark rules left unsettled after all families as a visible failure in the summary.",
+     "file": "00-hq/design/ui155/eye.py",
+     "proven": false,
+     "answer": "fixed",
+     "note": "Every open rule is asked again on the next run."
+    }
+   ]
+  },
+  {
+   "reviewer": "Qwen4-35B-A3B 2-bit (on this machine)",
+   "asks": [
+    {
+     "ask": "Use the 155 rules as the standard",
+     "met": "partly",
+     "why": "rules.json/ui_rules.py/text() carry the rule text to the builder and the workflow scores 86 rules itself, but ui155.py line 100-101 leaves everything else as \"look\" for models or a human, and nothing blocks on it (workflow line 53 `continue-on-error`)."
+    },
+    {
+     "ask": "Build every product against it, including kalpalabs",
+     "met": "no",
+     "why": "build.sh only knows 5 products (botbhai, tracker, tablifeboat, chats, ledger) and exits 0 for anything it does not know; the product list lives in products.json, which is not in the pack, so no kalpalabs coverage can be shown."
+    },
+    {
+     "ask": "Check all",
+     "met": "no",
+     "why": "ui155.py line 202-203 and line 259-260 fail only on rules that were pass/na before and are miss now; a product with 40 brand-new misses, or a product not built at all (line 248-250), returns \"No rule got worse.\" and exit 0."
+    },
+    {
+     "ask": "Work again (keep it running on every change)",
+     "met": "partly",
+     "why": "ui-155.yml fires on pull_request paths and ui_rules.gates() adds it, but is_screen (ui_rules.py line 25-28) matches only six source extensions and only paths already listed in products.json, so config/data/asset changes and new products never trigger it."
+    }
+   ],
+   "verdict": "fix first",
+   "findings": [
+    {
+     "id": "R2-1",
+     "severity": "high",
+     "kind": "bug",
+     "quote": "            if not (base / p[\"root\"]).is_dir():",
+     "problem": "When the after-build produces nothing, the product is dropped from the score entirely, so the before/after comparison has nothing to compare and the gate reports success.",
+     "proof": "A change breaks a page build: build.sh logs the failure and exits 0 (line 5), ui155.py prints \"not built, not scored\" and continues, score.json has no entry for that product, table() skips it (line 192-193), worse() loops over `score` so the product never appears, and line 259 prints \"No rule got worse.\" with exit 0.",
+     "fix": "Count skipped products and fail (or print a distinct non-zero status) when a product that scored before is not scored now.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Same as above: it stops the change."
+    },
+    {
+     "id": "R2-2",
+     "severity": "high",
+     "kind": "bug",
+     "quote": "        return {\"focus-ring\": \"polish check did not run: \" + r.stderr[-120:]}",
+     "problem": "If polish_files.mjs prints anything that is not valid JSON, only focus-ring is reported and the other five POLISH rules are returned as \"pass\" even though the check never ran.",
+     "proof": "Make polish_files.mjs echo a deprecation warning on stdout: json.loads(r.stdout) raises ValueError, the function returns a one-key dict, and lines 92-93 give polish-3, polish-7, polish-13, polish-15, polish-17 [\"pass\", \"\"] on a product that was never checked.",
+     "fix": "Return a sentinel key on parse failure and make line 92-93 answer \"look\" (or miss) for every POLISH rule when the check did not produce valid JSON.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Same as above: the run stops."
+    },
+    {
+     "id": "R2-3",
+     "severity": "high",
+     "kind": "bug",
+     "quote": "    r = subprocess.run([sys.executable, \"00-hq/tools/form_check.py\"], cwd=base, capture_output=True, text=True, timeout=60)",
+     "problem": "form_misses ignores the exit code and keeps only lines that contain one of the product's own path strings, so a crashed checker or a differently-worded message turns every Forms test rule into \"pass\".",
+     "proof": "form_check.py exits 1 with \"FAIL: input missing label\" (no file path in the line): the list comprehension filters it out, line 94-95 sets a = [\"pass\", \"\"], and the product scores a pass on form rules it never ran.",
+     "fix": "Check r.returncode and treat a non-zero exit with no recognised lines as a failure, not a pass.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Without the check's own last line the run stops."
+    },
+    {
+     "id": "R2-4",
+     "severity": "high",
+     "kind": "bug",
+     "quote": "        todo = [a for a in job[\"ask\"] if a[\"id\"] not in got]",
+     "problem": "votes.json caches answers by rule id only, with no record of the pictures or code they were made from, so stale verdicts survive a product change and are merged permanently into the repo file the gate reads.",
+     "proof": "Run `eye.py judge --pack /tmp/eye` on commit A, edit the page, run it again in the same pack folder: the ids already in `got` are skipped, the A-era answers are returned, and `merge` (line 187-190) writes them into ui155.EYE, where ui155.py line 102 applies them to every future run of that product.",
+     "fix": "Store a hash of ask.json/code in votes.json and invalidate cached answers when it changes.",
+     "file": "00-hq/design/ui155/eye.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "votes.json carries the code hash; older answers are void."
+    },
+    {
+     "id": "R2-5",
+     "severity": "high",
+     "kind": "false-claim",
+     "quote": "            seen = {\"probe\": [], \"slop\": [], \"has404\": (root / \"404.html\").is_file()}",
+     "problem": "The header says pass/miss is \"measured on the rendered page\" (line 11), but ux-17 is decided by whether a file exists on disk; an empty or wrong 404.html passes.",
+     "proof": "Create an empty root/404.html in a product whose server has no 404 route: has404 is True, line 77 gives [\"pass\", \"\"], and the score claims a wrong-address page exists.",
+     "fix": "Fetch the bogus URL in Playwright and assert the rendered body/status instead of testing file existence.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "The 404 page must hold words and a link."
+    },
+    {
+     "id": "R2-6",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "    return [f\"{p}: rule {r['n']} {r['title']}: {score[p][r['id']][1] or 'missed'}\" for p in score for r in RULES[\"rules\"]",
+     "problem": "worse() indexes the baseline by the current rule ids; when a rule is added or renamed in rules.json the baseline score.json has no such key and the comparison crashes instead of reporting.",
+     "proof": "Add one rule id to rules.json and run `--compare` with a score.json produced before that change: `score[p][r[\"id\"]]` raises KeyError on the old baseline, the workflow step dies with a traceback and the summary shows nothing.",
+     "fix": "Use score[p].get(r[\"id\"], [\"na\", \"\"]) for both sides and report the missing ids explicitly.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "refused",
+     "note": "score is the new run and has every rule; the old one is read with .get."
+    },
+    {
+     "id": "R2-7",
+     "severity": "medium",
+     "kind": "loophole",
+     "quote": "        a = [\"na\", \"no form a customer sends\"]",
+     "problem": "A measured rule can leave the score without any regression: \"pass\" becomes \"look\" when the code sign is removed, and a product can be switched to no-form in products.json, so its Forms rules become na and the gate is silent.",
+     "proof": "Line 203 only flags a current \"miss\" against a baseline in (\"pass\", \"na\"): delete the only `debounce(` call, ux-7 becomes \"look\" and no rule got worse; set p[\"form\"] to false and lines 72-73 turn every Forms rule to na, also no finding.",
+     "fix": "Treat pass -> look and pass -> na as regressions in worse() and fail the gate on them.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "pass -> na stops the change. pass -> look can't come from a removed sign: no sign is a miss."
+    },
+    {
+     "id": "R2-8",
+     "severity": "medium",
+     "kind": "loophole",
+     "quote": "        a = [\"look\", \"found in its code\"] if re.search(SIGNS[i], code) else [\"miss\", \"nothing in its code does this\"]",
+     "problem": "SIGNS matches any occurrence of a word anywhere in the concatenated source, comments and strings included, so writing a comment can move a rule from a hard miss to \"look\", which the free models may then pass.",
+     "proof": "Add `// KlMotion.toast shows toasts` to a product with no toast code: motion-17 and micro-8 change from [\"miss\", ...] to [\"look\", \"found in its code\"], and eye.py's only guard (line 100) is that the proof text is a substring of the excerpt it was handed, so \"pass\" sticks.",
+     "fix": "Match SIGNS against code with comments stripped, and require the reviewer to quote a line that actually implements the behaviour.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Comments are taken out before the search."
+    },
+    {
+     "id": "R2-9",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "    except (OSError, ValueError):",
+     "problem": "_load silently returns {} for a missing or corrupt rules.json/products.json, so a screen change is handed no rules and no ui-155 gate, and nothing says so.",
+     "proof": "Delete 00-hq/design/ui155/rules.json: text() line 36-38 finds no rules and returns \"\", gates() adds nothing if ui-155.yml is absent, and the task is dispatched with an empty \"UI RULES THIS CHANGE MUST MEET\" block.",
+     "fix": "Raise or print a loud warning when rules.json/products.json cannot be read instead of returning {}.",
+     "file": "00-hq/autoship/ui_rules.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "It raises."
+    },
+    {
+     "id": "R2-10",
+     "severity": "medium",
+     "kind": "bug",
+     "quote": "    return bool(paths) and any(f.startswith(paths) and f.endswith(SCREEN) and \"/test\" not in f for f in files or [])",
+     "problem": "is_screen excludes \"/test\" only, while the scorer excludes \"/tests?/\" and \".test.\" as well, so a test-only edit still attaches the ui-155 gate that then ignores the changed file.",
+     "proof": "A commit touching only 03-kits/tracker-app/tests/x.spec.js is a \"screen\" change by is_screen (no \"/test\" substring) and adds ui-155.yml, but ui155.source (line 48) skips /tests?/ paths, so the score is identical before and after.",
+     "fix": "Use the same exclusion pattern in both places: /tests?/ and .test. as well as /test.",
+     "file": "00-hq/autoship/ui_rules.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "Both use the same test pattern."
+    },
+    {
+     "id": "R2-11",
+     "severity": "medium",
+     "kind": "loophole",
+     "quote": "    for f in sorted(shots.glob(\"*.jpg\"))[:5]:",
+     "problem": "The reviewers are shown at most five images, and full-page shots are cropped to 2600 px, while they are asked to answer every open rule for the whole product; later pages and below-fold content are judged from nothing.",
+     "proof": "A product with six pages produces twelve files; sorted order gives only the first two pages' \"-first\" and \"-full\" jpgs, and line 66 crops a 5000 px full-page shot to 2600 px, so rules about page 3 or content past the crop can only be answered \"na\" or \"unsure\" yet may be recorded as pass or miss.",
+     "fix": "Pack one first-screen shot per page (up to the model's image limit) and say on the ask which pages were not shown.",
+     "file": "00-hq/design/ui155/eye.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "First page whole, then every first screen; the reader is told what was not shown."
+    },
+    {
+     "id": "R2-12",
+     "severity": "low",
+     "kind": "loophole",
+     "quote": "    return [p[\"id\"] for p in PRODUCTS[\"products\"] if any(n.startswith(tuple(p[\"paths\"])) for n in names)]",
+     "problem": "A product declared with an empty \"paths\" list matches every changed file, because str.startswith(()) is True, and prefix matching also conflates sibling directories.",
+     "proof": "products.json entry with \"paths\": [] makes --which print that product for any diff; likewise paths [\"00-hq/site\"] matches a change to \"00-hq/site-admin/...\".",
+     "fix": "Require non-empty paths and match on path components (name + \"/\") rather than raw prefixes.",
+     "file": "00-hq/design/ui155/ui155.py",
+     "proven": true,
+     "answer": "fixed",
+     "note": "A test: no empty list, folders end in /."
+    }
+   ]
+  }
+ ],
+ "built": "ui155.py opens each product on a 390 px phone screen before and after a change, measures 86 of the 155 rules and fails when a rule that was met is now missed. eye.py sends pictures and code lines to two free vision models of different families for the other rules; only an answer both give counts, and it informs but does not block. ui_rules.py gives the free builder the rules and its role, and adds the same check to its gate for screen changes. Also in this pack: ci_worlds.py picks which world tests a pull request runs (main, hand-started runs and the builder's gate always run everything; when unsure, everything). quota_clock.py says when a used-up free model may be asked again; marks written by older code are dropped. Helper functions of files you see only in part exist: do not report them as missing.",
+ "tested": [
+  "test_ui155.py and test_ui_rules.py",
+  "a full run on GitHub: 12 products scored before and after, no rule got worse",
+  "planted faults on one product (20 px buttons with 9 px text): the check failed and named both rules",
+  "13 tests in test_ui155.py, 9 in test_ci_worlds.py",
+  "real run on BotBhai and Kalpa QR: no change = exit 0, broken build = exit 1, form flag switched off = exit 1",
+  "last 60 pull requests replayed through ci_worlds.py"
+ ],
+ "files": [
+  "00-hq/design/ui155/ui155.py",
+  "00-hq/design/ui155/eye.py",
+  "00-hq/autoship/ui_rules.py",
+  "00-hq/design/ui155/build.sh",
+  ".github/workflows/ui-155.yml",
+  "00-hq/tools/ci_worlds.py",
+  "00-hq/tools/test_ci_worlds.py",
+  ".github/workflows/quality.yml:1-35",
+  "00-hq/agents/quota_clock.py"
+ ]
+}

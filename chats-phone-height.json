@@ -1,0 +1,33 @@
+{
+ "id": "chats-phone-height",
+ "title": "SearchMyAIChats: the page fits a phone whose address bar moves",
+ "waits": "builder",
+ "next": [
+  "build it, pass its test and the 155 UI rules, then merge"
+ ],
+ "spec": {
+  "priority": "P2",
+  "world": "b4",
+  "source": "155 UI rules score, 25 Dec 2026",
+  "title": "SearchMyAIChats: the page fits a phone whose address bar moves",
+  "why": "On a phone the bottom of the page hides behind the browser's own bar.",
+  "change": "In 04-extensions/chat-vault/assets/ui.css, wherever a height or min-height uses 100vh, keep that declaration and add the same one after it with 100svh, so older browsers keep the old value. Nothing else changes, no colour, no text and no layout. Python 3 standard library only, unittest, reads the files as text and never opens a browser. The test finds every declaration with 100vh and fails when the next declaration of the same rule is not the same property with 100svh.",
+  "files": [
+   "04-extensions/chat-vault/assets/ui.css"
+  ],
+  "new_files": [
+   "04-extensions/chat-vault/tests/test_height.py"
+  ],
+  "read": [],
+  "check": [
+   "python3 04-extensions/chat-vault/tests/test_height.py"
+  ],
+  "role": "eng-mobile",
+  "ui_rules": [
+   "polish-15"
+  ]
+ },
+ "status": "open",
+ "touched": "2026-12-25T07:11:25+00:00",
+ "at": "2026-12-25T07:11:25+00:00"
+}

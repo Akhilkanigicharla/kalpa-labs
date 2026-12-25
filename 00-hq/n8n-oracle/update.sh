@@ -65,7 +65,7 @@ if [ -s "$JOBS/workflows.json" ]; then
   once="$(cat "$JOBS/run_once" 2>/dev/null || true)"
   if [ -n "$once" ]; then   # proof with the real keys; a failed free model is reported, it does not undo the update
     echo "== one real run"
-    out="$(dc run --rm -T n8n execute --id="$once" </dev/null 2>&1 || true)"   # the run's own text stays out of the public log
+    out="$(timeout -k 20 600 docker compose run --rm -T --name kalpa-n8n-proof n8n execute --id="$once" </dev/null 2>&1 || true)"; docker rm -f kalpa-n8n-proof >/dev/null 2>&1 || true   # 10 minutes at most: the real n8n waits for it   # the run's own text stays out of the public log
     python3 -I -c '
 import json, sys
 t = sys.stdin.read(); d = None

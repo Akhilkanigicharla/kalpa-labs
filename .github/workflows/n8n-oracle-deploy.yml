@@ -9,7 +9,7 @@ on:
   workflow_dispatch:
     inputs:
       host: { description: "Public IP of the second Oracle server (empty = variable N8N_ORACLE_HOST)", default: "" }
-      run_once: { description: "run the morning councils once as proof; they go to Akhil's private Telegram (yes/no)", default: "no" }
+      run_once: { description: "run the CEO daily update once as proof; it goes to Akhil's private Telegram (yes/no)", default: "no" }
       action: { description: "status = only look, change nothing; update = install or update", type: choice, options: [update, status], default: update }
   push:
     branches: [main]
@@ -53,7 +53,7 @@ jobs:
           TOK: "${{ secrets.GH_DISPATCH_TOKEN || secrets.CF_GH_TOKEN }}"
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          RUN_ONCE: ${{ inputs.run_once == 'yes' && 'morning councils' || '' }}
+          RUN_ONCE: ${{ inputs.run_once == 'yes' && 'ceo daily update' || '' }}
         run: |
           set -euo pipefail
           O=(-i "$HOME/.ssh/oracle" -o BatchMode=yes -o ConnectTimeout=20)

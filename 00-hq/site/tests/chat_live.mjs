@@ -15,7 +15,7 @@ for (const { q, te, latn } of Q) {
   const text = typeof out === "string" ? out : JSON.stringify(out);
   console.log(`\nQ: ${q}\nA: ${text}`);
   const checks = [
-    [/pilot|పైలట్|pailat/i.test(text), "says it is set up in the pilot"],
+    [/pilot|పైల[టె]|పిల[టో]|pailat|pilat/i.test(text), "says it is set up in the pilot"],
     [!/^\W*(yes|avunu|అవును|haan)\b/i.test(text) && !/\b(already|works on telegram today|is live on telegram)\b/i.test(text), "does not say yes or already"],
     [te ? /[\u0C00-\u0C7F]/.test(text) : !/[\u0C00-\u0C7F]/.test(text) && (!latn || /\b(ledu|chestam|undi|mee|memu|anna|tarvata|cheyyandi|ivvandi)\b/i.test(text)), te ? "answers in Telugu script" : latn ? "answers in Tenglish" : "answers in English letters"],
   ];

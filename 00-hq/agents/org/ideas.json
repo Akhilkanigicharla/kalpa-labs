@@ -3251,6 +3251,22 @@
    "rice": 0.0,
    "id": "IDEA0203",
    "at": "2026-12-25T22:54:57Z"
+  },
+  {
+   "title": "Implement Quality Control Gate for Prototype Engineer",
+   "kind": "process",
+   "why": "Prototype Engineer has the highest volume (49 tasks) but the lowest success rate (43%) and lowest rating (3.0 stars). This indicates a reliability bottleneck where nearly half of the generated prototypes are not 'good'. Implementing a stricter validation or review step before output can reduce waste and improve reliability.",
+   "by": "rnd-gate",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0204",
+   "at": "2026-12-25T23:27:44Z"
   }
  ]
 }

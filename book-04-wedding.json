@@ -1,14 +1,14 @@
 {
  "id": "book-04-wedding",
  "title": "Book 4 of 22: Wedding planner. Publish 10 Jan 2027, only after Akhil's yes",
- "status": "open",
- "touched": "2026-12-25T06:47:17+00:00",
- "due": "2027-01-03",
  "next": [
-  "Finish the pages, cover and listing in the private project folder, then the buyer check",
-  "Dates: draft 3 Jan, buyer check 6 Jan, shown to Akhil 8 Jan.",
+  "Second version passed the print check. A list of 23 fixes from the buyer check is in the private project folder: make them, rebuild cover, check again",
+  "Then write the upload pack like the budget planner's",
   "Do not publish or list: that waits for Akhil's yes."
  ],
  "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T07:13:07+00:00",
+ "due": "2027-01-06",
  "at": "2026-12-25T06:47:17+00:00"
 }

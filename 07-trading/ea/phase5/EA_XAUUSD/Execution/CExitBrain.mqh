@@ -9,7 +9,7 @@
 //| else B = v2.2 (+1.5R -> +0.5R). The pick is kept per ticket in a |
 //| global variable and written to the log once.                     |
 //| Features (same as the Python export, all from bars BEFORE entry):|
-//| setup code, side, UTC hour, UTC weekday (Mon=0), ATR(14,M15 last |
+//| setup code, side, server hour + weekday (Mon=0), ATR(14,M15 last |
 //| closed)/entry, stop width in ATRs, momentum over 60/240/1440 M1  |
 //| bars in ATRs, place in the last 1440 M1 bars' range.             |
 //+------------------------------------------------------------------+
@@ -95,8 +95,8 @@ public:
       int code = -1;
       for(int i = 0; i < ArraySize(m_setups); i++) if(m_setups[i] == name) { code = i; break; }
       if(code < 0) return false;
-      long off = (long)MathRound((double)(TimeTradeServer() - TimeGMT()) / 3600.0) * 3600;
-      MqlDateTime u; TimeToStruct((datetime)(t_open - off), u);
+      //--- A590: trained on the broker SERVER clock (the trade list's hour 0 is the daily break), so no UTC shift
+      MqlDateTime u; TimeToStruct(t_open, u);
       x[0] = code; x[1] = s; x[2] = u.hour; x[3] = (u.day_of_week + 6) % 7;
       int k15 = iBarShift(EA_SYMBOL, PERIOD_M15, t_open, false), s0 = iBarShift(EA_SYMBOL, PERIOD_M1, t_open, false);
       double atr = 0.0; int got = 0;

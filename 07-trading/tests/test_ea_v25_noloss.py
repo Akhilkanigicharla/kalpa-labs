@@ -101,3 +101,11 @@ def test_floor_crossing_both_ways():
     path = [9748.4, 9400, 9300.01, 9300, 9299.99, 9000, 8000, 9299.99, 9300, 9500, 9748.4]
     assert not any(fires(e, True) for e in path)
     assert [fires(e, False) for e in path] == [e <= 9300 for e in path]
+
+
+def test_brain_clock_is_server_time():
+    """A590: the exit brain and lot sizer were trained on the trade list's server-clock hour (hour 0 = daily break, 1 trade
+    in 13,348), so the EA must not shift the entry time to UTC."""
+    eb = (SRC / "Execution" / "CExitBrain.mqh").read_text()
+    feat = eb.split("static bool Features(", 1)[1][:900]
+    assert "TimeToStruct(t_open, u);" in feat and "TimeGMT()" not in feat

@@ -1,6 +1,6 @@
 """A586 (25 Dec 2026): the checks the coordinator asked for before Monday, on the EA's real cost floor.
 
-  table:     his rule (exit A), v2.2 (exit B), exit brain (A or B per trade, walk-forward) and exit brain + lot sizer, test
+  table:     (overnight fees included at the demo broker's swap) his rule (exit A), v2.2 (exit B), exit brain (A or B per trade, walk-forward) and exit brain + lot sizer, test
              years 2018-2026 (each year trains only on trades closed before it), normal and double costs, worst drop,
              losing years; both "now" (the setup's own exit may close in loss) and v2.5 (his rule: never closes in loss).
              2025-2026 has been looked at twice before, so it is a weak check and is shown on its own line.
@@ -26,9 +26,21 @@ import final_brain as FB  # noqa: E402
 import no_loss_close as NL  # noqa: E402
 
 
+SWAP_LONG, SWAP_SHORT = 0.126, 0.046      # $/oz a night: the demo broker's swap (-12.60 / -4.60 points, mode 1, EA log)
+
+
+def swap_usd(t, e, idx, size):
+    """Overnight fee for each trade: server midnights crossed, Wednesday night counted 3 times (weekend roll)."""
+    s = np.where(t.side.astype(str).isin(["1", "buy", "1.0"]), 1, -1)
+    d0 = t.t_in.values.astype("datetime64[D]"); d1 = pd.DatetimeIndex(idx[e]).values.astype("datetime64[D]")
+    nights = (d1 - d0).astype(int); wed = np.array([np.busday_count(a, b, weekmask="0010000") for a, b in zip(d0, d1)])
+    per = np.where(s > 0, SWAP_LONG, SWAP_SHORT)
+    return (nights + 2 * wed) * per * t.lot.values * 100.0 * size
+
+
 def table_row(t, r, e, size, mask, idx):
     lotk = t.risk_px.values * t.lot.values * 100.0 * size
-    usd = (r * lotk)[mask]; c2 = usd - (20.0 * t.lot.values * size)[mask]
+    usd = (r * lotk - swap_usd(t, e, idx, size))[mask]; c2 = usd - (20.0 * t.lot.values * size)[mask]
     out = {}
     for tag, v in (("normal", usd), ("double", c2)):
         s = pd.Series(v, index=pd.DatetimeIndex(idx[e][mask])).sort_index(); eq = s.cumsum().values
@@ -36,6 +48,7 @@ def table_row(t, r, e, size, mask, idx):
         out[tag] = dict(usd=round(float(v.sum())), max_dd=round(float((np.maximum.accumulate(eq) - eq).max())),
                         losing_years=int((yrs < 0).sum()), years=len(yrs))
     out["trades"] = int(mask.sum()); out["losers"] = int((r[mask] < 0).sum())
+    out["swap_usd"] = round(float(swap_usd(t, e, idx, size)[mask].sum()))
     return out
 
 
@@ -44,7 +57,7 @@ def floor_compare(t, r, e, size, mask, idx, start=9748.40, floor=9300.0):
     equity. With the floor the account stops for good the first time equity is at or below $9,300 (its open trades
     would be closed there too; that is left out, so the floor case is if anything kinder than real)."""
     lotk = t.risk_px.values * t.lot.values * 100.0 * size
-    c2 = (r * lotk - 20.0 * t.lot.values * size)[mask]
+    c2 = (r * lotk - 20.0 * t.lot.values * size - swap_usd(t, e, idx, size))[mask]
     s = pd.Series(c2, index=pd.DatetimeIndex(idx[e][mask])).sort_index(); eq = start + s.cumsum()
     yrs = s.groupby(s.index.year).sum(); out = {"no floor": dict(end=round(float(eq.iloc[-1])), lowest=round(float(eq.min())),
           worst_drop=round(float((eq.cummax() - eq).max())), worst_year=round(float(yrs.min())), worst_year_is=int(yrs.idxmin()))}

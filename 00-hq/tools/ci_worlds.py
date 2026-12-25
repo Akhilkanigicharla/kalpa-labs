@@ -14,23 +14,52 @@ JOBS = {"botbhai": ("01-botbhai/", "02-jobcard/lib/", "00-hq/agents/", "00-hq/ma
         "python-worlds": ("05-deals/", "06-finops/", "07-trading/"), "kits": KITS, "kit-shop": KITS, "kit-tracker": KITS, "kit-addons": KITS,
         "jobcard": ("02-jobcard/", "08-microapps/", "06-finops/src/", "00-hq/research/"), "tab-lifeboat": ("04-extensions/",)}
 # shared by every world: a change here runs everything
-SHARED = ("00-hq/design/", "00-hq/site/", "00-hq/tools/", ".github/workflows/quality.yml")
+SHARED = ("00-hq/design/", "00-hq/site/", "00-hq/tools/")
+# ...except the parts no world reads (checked by the test): our own dashboards, notes, demos and tools. The jobs that always
+# run test these. tap_sync.py writes into the worlds, and ci_worlds.py is this rule itself, so both still run everything.
+OURS = re.compile(r"00-hq/tools/(?!tap_sync|ci_worlds|test_ci_worlds)|00-hq/design/(?:.*\.md$|.*\.test\.m?js$|.*-demo\.\w+$|test_|kingdom-|hq-office|ceo-room|ui155/|unslop/|ui_audit)|\.gitleaksignore$")
 KNOWN = re.compile(r"0[0-8]-[a-z]+/|\.github/|\.claude/|[^/]+\.md$")
+GATE = ".github/workflows/quality.yml"
 
 
-def needed(files):
-    if not files or any(f.startswith(SHARED) or not KNOWN.match(f) for f in files):
+def blocks(yml):
+    """The gate file as {job: text}, with everything before the jobs under ""."""
+    head, _, jobs = yml.partition("\njobs:\n")
+    return {"": head, **dict(re.findall(r"^  ([\w-]+):\n(.*?)(?=^  [\w-]+:\n|\Z)", jobs, re.M | re.S))}
+
+
+def gate_jobs(old, new):
+    """Which world jobs a change to the gate file touches: only their own steps changed -> only they run. "all" for the rest."""
+    a, b = blocks(old), blocks(new)
+    changed = {k for k in a.keys() | b.keys() if a.get(k) != b.get(k)}
+    if not old or changed & {"", "lanes"} or a.keys() - b.keys():
         return ["all"]
-    return [j for j, dirs in JOBS.items() if any(f.startswith(dirs) for f in files)]
+    return [j for j in JOBS if j in changed]
+
+
+def needed(files, gate=("all",)):
+    """gate: what gate_jobs() said, used when the gate file itself is in the change."""
+    files = list(files)
+    extra = list(gate) if GATE in files else []
+    rest = [f for f in files if f != GATE and not OURS.match(f)]
+    if not files or "all" in extra or any(f.startswith(SHARED) or not KNOWN.match(f) for f in rest):
+        return ["all"]
+    return [j for j, dirs in JOBS.items() if j in extra or any(f.startswith(dirs) for f in rest)]
+
+
+def git(*a):
+    r = subprocess.run(["git", *a], capture_output=True, text=True)
+    return r.stdout if r.returncode == 0 else ""
 
 
 def main(argv):
     if argv[:1] == ["--files"]:
-        files = argv[1:]
-    else:
-        r = subprocess.run(["git", "diff", "--name-only", "--no-renames", f"{argv[0]}...HEAD"], capture_output=True, text=True)
-        files = r.stdout.split("\n")[:-1] if r.returncode == 0 else []
-    print(" ".join(needed(files)) or "none")
+        print(" ".join(needed(argv[1:])) or "none")
+        return 0
+    files = git("diff", "--name-only", "--no-renames", f"{argv[0]}...HEAD").split("\n")[:-1]
+    base = git("merge-base", argv[0], "HEAD").strip()
+    gate = gate_jobs(git("show", f"{base}:{GATE}"), git("show", f"HEAD:{GATE}")) if GATE in files else ()
+    print(" ".join(needed(files, gate)) or "none")
     return 0
 
 

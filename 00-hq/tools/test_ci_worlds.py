@@ -15,13 +15,44 @@ READS = re.compile(r"""["'`/ (](0\d-(?:hq|botbhai|jobcard|kits|extensions|deals|
 
 class Lanes(unittest.TestCase):
     def test_in_doubt_everything_runs(self):
-        for files in ([], ["00-hq/design/tokens.css", "README.md"], ["00-hq/site/index.html"], [".github/workflows/quality.yml"], ["00-hq/tools/x.py"]):
+        for files in ([], ["00-hq/design/tokens.css", "README.md"], ["00-hq/site/index.html"], [".github/workflows/quality.yml"], ["00-hq/tools/tap_sync.py"],
+                      ["00-hq/tools/ci_worlds.py"], ["00-hq/design/kui/kui.css"], ["00-hq/tools/x.py", "00-hq/design/tap.js"]):
             self.assertEqual(C.needed(files), ["all"])
 
     def test_only_the_touched_worlds(self):
         self.assertEqual(C.needed(["04-extensions/src/a.ts"]), ["tab-lifeboat"])
         self.assertEqual(C.needed(["00-hq/brain/brain.py", "README.md"]), [])
         self.assertEqual(C.needed(["06-finops/src/a.py", "03-kits/x"]), ["python-worlds", "kits", "kit-shop", "kit-tracker", "kit-addons", "jobcard"])
+
+    def test_our_own_tools_and_notes_run_no_world(self):
+        for f in ("00-hq/tools/daily_brief.py", "00-hq/design/MOTION-20.md", "00-hq/design/kingdom-control-room.html", "00-hq/design/theme.test.mjs", ".gitleaksignore"):
+            self.assertEqual(C.needed([f]), [], f)
+        self.assertEqual(C.needed(["00-hq/tools/x.py", "04-extensions/a.ts"]), ["tab-lifeboat"])
+
+    def test_a_change_to_the_gate_runs_the_jobs_it_changed(self):
+        one = YML.replace("      - run: npm run compile\n", "      - run: npm run compile -- --x\n", 1)
+        self.assertEqual(C.gate_jobs(YML, one), ["tab-lifeboat"])
+        self.assertEqual(C.gate_jobs(YML, YML.replace("  design:\n", "  design:\n    # a new line\n", 1)), [])
+        self.assertEqual(C.needed([C.GATE, "00-hq/tools/x.py"], []), [])
+        self.assertEqual(C.needed([C.GATE, "03-kits/engine/a.py"], ["jobcard"]), ["kits", "kit-shop", "kit-tracker", "kit-addons", "jobcard"])
+        for bad in (YML.replace("contents: read", "contents: write", 1), YML.replace("  lanes:\n", "  lanes:\n    # x\n", 1), YML.replace("  jobcard:\n", "  jobcard2:\n", 1)):
+            self.assertEqual(C.gate_jobs(YML, bad), ["all"])
+        self.assertEqual(C.gate_jobs("", YML), ["all"])
+        self.assertEqual(set(C.blocks(YML)) - {""}, set(BLOCKS))
+
+    def test_no_world_reads_what_we_call_our_own(self):
+        root, bad = os.path.join(HERE, "..", ".."), []
+        files = subprocess.run(["git", "ls-files", "0[1-8]-*"], cwd=root, capture_output=True, text=True, check=True).stdout.split("\n")
+        rx = re.compile(r"""00-hq["']?\s*[/,]\s*["']?(tools|design)["']?\s*[/,]\s*["']?([\w./-]+)""")
+        for f in files:
+            if not re.search(r"\.(py|m?js|cjs|tsx?|sh|json|astro)$", f) or re.search(r"node_modules|/dist/|/vendor/", f):
+                continue
+            with open(os.path.join(root, f), encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    if line.strip().startswith(("#", "//", "*", "/*", '"""', '"description')):
+                        continue
+                    bad += [f"{f}: {line.strip()[:120]}" for a, b in rx.findall(re.split(r"\s(?:#|//)\s", line)[0]) if C.OURS.match(f"00-hq/{a}/{b}")]
+        self.assertEqual(bad, [], "a world reads it: take it out of OURS in ci_worlds.py")
 
     def test_a_change_outside_the_folder_still_runs_the_tests_that_read_it(self):
         self.assertIn("botbhai", C.needed(["02-jobcard/lib/ops-alert.js"]))

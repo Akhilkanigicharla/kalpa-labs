@@ -28,7 +28,11 @@ def snapshot(end):
     ref = git("rev-list", "-1", f"--before={end.isoformat()}", "origin/main").strip()
     if not ref:
         raise SystemExit("This checkout has no history that far back (git fetch --unshallow).")
-    return N.queues(ref), json.loads(git("show", f"{ref}:00-hq/autoship/queue.json"))["items"]
+    try:
+        items = json.loads(git("show", f"{ref}:00-hq/autoship/queue.json"))["items"]
+    except subprocess.CalledProcessError:  # before 22 Dec 2026 there was no builder list
+        items = []
+    return N.queues(ref), items
 
 
 def record(tasks, items, start, end, role_of):

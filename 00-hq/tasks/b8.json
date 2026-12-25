@@ -488,7 +488,7 @@
   "role": "cs-kb-writer",
   "checker": "content-fact-checker",
   "proof": "five answers, each naming its file",
-  "updated": "2026-12-25T10:00:16Z",
+  "updated": "2026-12-25T10:21:50Z",
   "kind": "long",
   "model": "gemini-3.6-flash",
   "vmodel": "gate",

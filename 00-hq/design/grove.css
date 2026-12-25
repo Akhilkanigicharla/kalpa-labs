@@ -1,0 +1,117 @@
+/* Kalpa grove kit: ten moving page parts for the pages buyers see (GROVE-10.md, 24 Dec 2026). Drawn and written for Kalpa,
+   with no code or layout taken from React Bits, 21st.dev or any other set. Opt-in: nothing moves until a page adds a kl-g-*
+   class. Colours come from tokens.css. Moves use transform and opacity only, no loop runs without a pause button, and
+   prefers-reduced-motion shows the finished state at once. Pairs with grove.js; every part still reads without it. */
+:root{--kl-g-ease:cubic-bezier(.2,0,0,1);--kl-g-spring:cubic-bezier(.34,1.4,.64,1)}
+.kl-g-sr{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 1 Leaves that drift down once behind a page's opening, then rest out of sight */
+.kl-g-leaves{position:absolute;inset:0;overflow:hidden;pointer-events:none;contain:strict;z-index:-1}
+.kl-g-leaves>svg{position:absolute;top:-28px;left:var(--x,50%);width:var(--s,18px);height:var(--s,18px);fill:var(--leaf);opacity:0;animation:kl-g-drift var(--t,4s) var(--d,0s) cubic-bezier(.35,.1,.6,1) 1 both}
+@keyframes kl-g-drift{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.5}50%{transform:translate(var(--w,24px),160px) rotate(140deg)}85%{opacity:.4}100%{opacity:0;transform:translate(0,340px) rotate(300deg)}}
+.kl-g-stage{position:relative;isolation:isolate}
+
+/* 2 A branch that grows between two sections */
+.kl-g-branch{display:block;width:min(320px,72%);height:auto;margin:24px auto;overflow:visible;color:var(--bark)}
+.kl-g-branch .st{fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.kl-g-branch .lf{fill:var(--leaf)}
+.kl-g-branch.is-wait .st{stroke-dashoffset:1}
+.kl-g-branch.is-wait .lf{opacity:0}
+.kl-g-branch.is-in .st{transition:stroke-dashoffset .9s var(--kl-g-ease)}
+.kl-g-branch.is-in .lf{transition:opacity .3s var(--kl-g-ease) .5s}
+.kl-g-branch.is-in .lf:nth-child(2n+1){transition-delay:.75s}
+
+/* 3 One phrase in a headline, on its own line, takes turns with others, once round, and comes back to the first */
+[data-kl-turn]{display:block}
+.kl-g-turn{display:grid;overflow:hidden;max-width:100%;padding-block:.14em;margin-block:-.14em}
+.kl-g-turn>span{grid-area:1/1;transform:translateY(110%);transition:transform .38s var(--kl-g-ease)}
+.kl-g-turn>.is-on{transform:none}
+.kl-g-turn>.is-off{transform:translateY(-110%)}
+
+/* 4 Light that runs along a card's edge when it is touched, focused or pointed at */
+.kl-g-light{position:relative}
+.kl-g-light::after{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 2px var(--leaf);opacity:0;transition:opacity .24s var(--kl-g-ease)}
+.kl-g-light>.kl-g-run{position:absolute;inset:-1px -1px auto;height:3px;overflow:hidden;border-radius:inherit;pointer-events:none}
+.kl-g-light>.kl-g-run::before{content:"";display:block;width:40%;height:3px;background:linear-gradient(90deg,transparent,var(--gold),transparent);transform:translateX(-110%)}
+.kl-g-light:is(:focus-within,.is-lit)::after{opacity:1}
+.kl-g-light.is-lit>.kl-g-run::before{animation:kl-g-run .7s var(--kl-g-ease) 1}
+@keyframes kl-g-run{to{transform:translateX(260%)}}
+@media (hover:hover){.kl-g-light:hover::after{opacity:1}}
+
+/* 5 A small group of choices whose highlight slides to the one you pick */
+.kl-g-pick{position:relative;isolation:isolate}
+.kl-g-pick>.kl-g-pill{position:absolute;top:0;left:0;z-index:-1;background:var(--accent);transform-origin:0 0;pointer-events:none}
+.kl-g-pick>.kl-g-pill.is-moving{transition:transform .28s var(--kl-g-ease)}
+.kl-g-pick.is-ready>[aria-pressed=true],.kl-g-pick.is-ready>[aria-selected=true]{background:none;color:var(--accent-fg)}
+
+/* 6 A swipe gallery: real scrolling, one stop per picture, buttons and a spoken count */
+.kl-g-gallery{margin:16px 0 24px}
+.kl-g-track{display:flex;gap:16px;margin:0;padding:4px 4px 16px;list-style:none;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.kl-g-track:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:var(--r-m)}
+.kl-g-track>li{flex:0 0 min(248px,72%);margin:0;scroll-snap-align:center}
+.kl-g-track figure{margin:0}
+.kl-g-track img{display:block;width:100%;height:auto;border:1px solid var(--rule);border-radius:var(--r-l);background:var(--soft)}
+.kl-g-track figcaption{margin-top:12px;font-size:15px;line-height:1.4}
+.kl-g-nav{display:flex;align-items:center;justify-content:center;gap:16px}
+.kl-g-nav button{display:grid;place-items:center;width:48px;height:48px;margin:0;padding:0;border:1px solid var(--rule);border-radius:50%;background:var(--panel);color:var(--accent);cursor:pointer}
+.kl-g-nav button[aria-disabled=true]{color:var(--muted);border-style:dashed;cursor:default}
+.kl-g-nav button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kl-g-nav output{min-width:64px;text-align:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+
+/* 7 Before and after, on a normal range slider */
+.kl-g-compare{position:relative;display:grid;margin:16px 0;border-radius:var(--r-l);overflow:hidden;--cut:50%}
+.kl-g-compare>img{grid-area:1/1;display:block;width:100%;height:auto}
+.kl-g-compare>img+img{clip-path:inset(0 0 0 var(--cut))}
+.kl-g-compare>input{grid-area:1/1;position:relative;z-index:1;width:100%;height:100%;margin:0;background:none;-webkit-appearance:none;appearance:none;cursor:ew-resize;touch-action:pan-y}
+.kl-g-compare>input::-webkit-slider-runnable-track{height:100%;background:none}
+.kl-g-compare>input::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:100%;border:0;border-radius:0;background:var(--panel);box-shadow:0 0 0 1px var(--accent)}
+.kl-g-compare>input::-moz-range-thumb{width:4px;height:100%;border:0;border-radius:0;background:var(--panel);box-shadow:0 0 0 1px var(--accent)}
+.kl-g-compare>input:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+
+/* 8 A buy bar that rises on phones once the price card has scrolled away */
+.kl-g-buybar{display:none}
+@media (max-width:760px){
+.kl-g-buybar{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(16px,env(safe-area-inset-right)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:var(--panel);border-top:1px solid var(--rule);box-shadow:0 -12px 24px -20px var(--fg);transition:transform .28s var(--kl-g-ease),visibility 0s}
+.kl-g-buybar:not(.is-up){transform:translateY(110%);visibility:hidden;transition-delay:0s,.28s}
+.kl-g-buybar b{display:block;font-size:20px;line-height:1.2}
+.kl-g-buybar small{display:block;font-size:14px;line-height:1.3;color:var(--muted)}
+.kl-g-buybar a{flex:none;display:inline-flex;align-items:center;justify-content:center;width:auto;min-height:48px;margin:0;padding:8px 20px;border-radius:var(--r-m);background:var(--accent);color:var(--accent-fg);font-weight:700;text-decoration:none}
+body:has(.kl-g-buybar){padding-bottom:96px}
+}
+
+/* 9 Checkout steps on a branch: a leaf opens on each finished step */
+.kl-g-steps{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:16px 0;padding:0;list-style:none;font-size:14px;line-height:1.3;text-align:center}
+.kl-g-steps>li{position:relative;margin:0;padding:40px 4px 0;color:var(--muted)}
+.kl-g-steps>li::before{content:"";position:absolute;top:15px;right:50%;width:100%;height:3px;background:var(--rule);transform-origin:0 50%}
+.kl-g-steps>li:first-child::before{display:none}
+.kl-g-steps>li>svg{position:absolute;top:0;left:50%;width:32px;height:32px;margin-left:-16px;border-radius:50%;background:var(--panel);box-shadow:inset 0 0 0 2px var(--rule);fill:none;stroke:var(--accent-fg);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.kl-g-steps>li>svg path{stroke-dasharray:1;stroke-dashoffset:1}
+.kl-g-steps>[aria-current=step]{color:var(--fg);font-weight:700}
+.kl-g-steps>[aria-current=step]>svg{box-shadow:inset 0 0 0 9px var(--accent),inset 0 0 0 32px var(--panel)}
+.kl-g-steps>.is-done>svg{background:var(--accent);box-shadow:none}
+.kl-g-steps>.is-done>svg path{stroke-dashoffset:0;transition:stroke-dashoffset .38s var(--kl-g-ease) .1s}
+.kl-g-steps>:is(.is-done,[aria-current=step])::before{background:var(--accent)}
+.kl-g-steps>.is-new>svg{animation:kl-g-open .42s var(--kl-g-spring) both}
+@keyframes kl-g-open{from{transform:scale(.6) rotate(-40deg)}to{transform:none}}
+
+/* 10 A strip of short phrases that moves along, with a pause button beside it */
+.kl-g-strip{display:flex;align-items:center;gap:12px;margin:16px 0}
+.kl-g-strip>div{flex:1;min-width:0;overflow:hidden}
+.kl-g-strip ul{display:flex;width:max-content;margin:0;padding:0;list-style:none}
+.kl-g-strip li{margin:0 24px 0 0;white-space:nowrap}
+.kl-g-strip.is-on ul{animation:kl-g-strip var(--t,24s) linear infinite}
+.kl-g-strip.is-on:is(.is-paused,.is-away) ul{animation-play-state:paused}
+.kl-g-strip:not(.is-on) ul{width:auto;flex-wrap:wrap;gap:8px 0}
+.kl-g-strip>button{flex:none;width:auto;min-width:80px;min-height:44px;margin:0;padding:8px 12px;border:1px solid var(--rule);border-radius:var(--r-s);background:var(--panel);color:var(--accent);font:inherit;font-weight:600;cursor:pointer}
+@keyframes kl-g-strip{to{transform:translateX(-50%)}}
+
+@media (prefers-reduced-motion:reduce){
+.kl-g-leaves{display:none}
+.kl-g-branch *,.kl-g-turn>span,.kl-g-pill,.kl-g-buybar,.kl-g-buybar:not(.is-up),.kl-g-steps *,.kl-g-light::after{transition:none!important;animation:none!important}
+.kl-g-run{display:none}
+}
+@media (forced-colors:active){
+.kl-g-light:is(:focus-within,.is-lit)::after{border:2px solid Highlight}
+.kl-g-steps>li>svg{border:2px solid CanvasText}.kl-g-steps>.is-done>svg{stroke:CanvasText}
+}
+@media print{.kl-g-buybar,.kl-g-leaves,.kl-g-nav,.kl-g-strip>button{display:none!important}}

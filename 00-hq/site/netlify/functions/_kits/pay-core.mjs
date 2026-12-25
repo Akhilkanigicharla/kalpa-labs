@@ -13,6 +13,7 @@ import { createHmac, timingSafeEqual, randomBytes } from "node:crypto";
 import CATALOG from "./catalog.json" with { type: "json" };
 import { opsAlert } from "./alert.mjs";
 import { kitLinks, mailOn } from "./deliver.mjs";
+import { STEPS } from "./steps.mjs";
 
 const API = "https://api.razorpay.com/v1";
 export const SUPPORT = "hustlerlobo29@gmail.com"; // support email Akhil chose for kit buyers (4 Dec 2026)
@@ -245,7 +246,7 @@ function head(title, nonce) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><meta name="color-scheme" content="light dark"><title>${esc(title)}</title>
 <style>${STYLE}</style><link rel="stylesheet" href="/kits/tap.css"><script nonce="${nonce}" src="/kits/tap.js" defer></script>
-<link rel="stylesheet" href="/motion.css"><script nonce="${nonce}" src="/motion.js" defer></script></head><body>
+<link rel="stylesheet" href="/motion.css"><script nonce="${nonce}" src="/motion.js" defer></script><link rel="stylesheet" href="/grove.css"><script nonce="${nonce}" src="/grove.js" defer></script></head><body>
 <header class="bar"><div><a class="brand" href="/kits/">${LOGO}<span>Kalpa exam kits</span></a><span class="secure">${LOCK}Secure checkout</span></div></header><main>`;
 }
 
@@ -271,9 +272,9 @@ export function payPage(kit, { env = process.env, nonce = randomBytes(16).toStri
   const rupees = `₹${p.paise / 100}`, first = p.first || { url: back, label: "See what is in your kit" };
   const html = `${head(`Pay for the ${p.name} · Kalpa exam kits`, nonce)}
 <p><a class="top" href="${esc(back)}">${BACK}Back to the ${esc(p.name)}</a></p>
-<h1>Pay for the ${esc(p.name)}</h1>
+<h1>Pay for the ${esc(p.name)}</h1>${on ? STEPS : ""}
 ${on && k.mode === "test" ? `<p class="testmode" role="note">TEST MODE: Razorpay test keys are on, so no real money is taken on this page.</p>` : ""}
-<section class="card sum" aria-labelledby="sum-h"><p class="lbl" id="sum-h">Your order</p><p class="item">${esc(p.name)}</p>
+<section class="card sum kl-g-light" aria-labelledby="sum-h"><p class="lbl" id="sum-h">Your order</p><p class="item">${esc(p.name)}</p>
 <ul class="ticks">${GETS(kit).map((x) => `<li>${TICK}<span>${esc(x)}</span></li>`).join("")}</ul>
 <div class="total"><span>Total</span><p class="price">${rupees}</p></div>
 <p class="mute">One payment, no expiry. ${on ? "Your kit is sent straight away or within 24 hours to the email you type below." : "Your kit is sent by email, straight away or within 24 hours of payment."}</p></section>
@@ -318,7 +319,7 @@ function showForm(on){if(form)form.hidden=!on;if(another)another.hidden=on}
 function paid(v,fresh){pending=null;busy=false;showForm(false);pay.hidden=true;say("","");$("d-pid").textContent=v.payment_id||"";$("d-next").textContent=v.message||"";if(v.amount)$("d-amt").textContent="₹"+v.amount/100;var box=$("d-links"),hand=$("d-hand"),tip=$("d-tip"),L=(v.links||[]).filter(function(x){return x&&/^https:\\/\\/(docs|drive)\\.google\\.com\\//.test(String(x.url))}).slice(0,8);
 if(box){box.textContent="";L.forEach(function(x){var a=document.createElement("a");a.className="go";a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="Open your "+x.name;box.appendChild(a)})}
 if(hand)hand.hidden=L.length>0;if(tip)tip.hidden=!L.length;if(done){done.hidden=false;try{done.focus()}catch(e){}}
-var M=window.KlMotion;if(fresh&&M&&done){if(v.amount)M.count($("d-amt"),v.amount/100,{prefix:"₹",decimals:v.amount%100?2:0});M.confetti(done.querySelector(".tick")||done)}}
+var G=window.KlGrove;if(G)G.step($("steps"),3);var M=window.KlMotion;if(fresh&&M&&done){if(v.amount)M.count($("d-amt"),v.amount/100,{prefix:"₹",decimals:v.amount%100?2:0});M.confetti(done.querySelector(".tick")||done)}}
 age.addEventListener("change",ready);em.addEventListener("input",function(){em.removeAttribute("aria-invalid");hint.className="mute";hint.textContent="Check it carefully: the kit goes only to this address.";ready()});
 em.addEventListener("blur",function(){if(em.value.trim()&&!okEmail()){em.setAttribute("aria-invalid","true");hint.className="bad";hint.textContent="That email looks incomplete, for example name@gmail.com."}});
 function post(u,b){return fetch(u,{method:"POST",signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined,headers:{"content-type":"application/json"},body:JSON.stringify(b)}).then(function(r){return r.json().catch(function(){return {error:"Unexpected reply. Please try again."}}).then(function(j){j._s=r.status;return j})})}

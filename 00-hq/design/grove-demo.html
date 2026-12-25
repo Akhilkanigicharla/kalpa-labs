@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Kalpa grove kit: ten moving page parts (internal demo)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="tap.css">
+<link rel="stylesheet" href="grove.css">
+<link rel="stylesheet" href="grove-demo.css">
+<script src="tap.js" defer></script>
+<script src="grove.js" defer></script>
+<script src="grove-demo.js" defer></script>
+</head>
+<body>
+<main data-kl-leaves="6">
+<h1>Ten moving page parts</h1>
+<p>Internal test page for the grove kit. Each part works by touch and by keyboard, and stands still when a phone asks for less motion.</p>
+<section aria-labelledby="h1"><h2 id="h1">1. Drifting leaves</h2>
+<p>Six leaves drift past the title of this page once.</p></section>
+<section aria-labelledby="h2"><h2 id="h2">2. Growing branch</h2>
+<svg class="kl-g-branch" viewBox="0 0 320 48" aria-hidden="true" focusable="false"><path class="st" pathLength="1" d="M4 26C60 8 96 34 160 20s104 10 156-6"/><path class="lf" d="M50.3 19.4Q63.9 15.6 67.0 -0.5Q51.7 5.3 50.3 19.4z"/><path class="lf" d="M111.8 24.2Q114.1 38.2 129.8 42.9Q125.7 27.1 111.8 24.2z"/><path class="lf" d="M212.1 15.6Q226.0 12.7 230.2 -3.1Q214.5 1.6 212.1 15.6z"/><path class="lf" d="M277.2 19.7Q280.1 33.6 295.9 37.8Q291.2 22.1 277.2 19.7z"/></svg></section>
+<section aria-labelledby="h3"><h2 id="h3">3. Turning phrase</h2>
+<p class="big">From <span data-kl-turn="&quot;slot hai kya?&quot;|&quot;any slot today?&quot;">"slot undha?"</span> to a booking</p></section>
+<section aria-labelledby="h4"><h2 id="h4">4. Edge light</h2>
+<div class="card kl-g-light" tabindex="0" role="group" aria-label="Price card">₹199 · touch this card</div></section>
+<section aria-labelledby="h5"><h2 id="h5">5. Sliding pick</h2>
+<div class="pick kl-g-pick" role="group" aria-label="Language"><button type="button" aria-pressed="true">English</button><button type="button" aria-pressed="false" lang="te">తెలుగు</button><button type="button" aria-pressed="false" lang="hi">हिन्दी</button></div></section>
+<section aria-labelledby="h6"><h2 id="h6">6. Swipe gallery</h2>
+<div class="kl-g-gallery" data-kl-word="screen"><ul class="kl-g-track" tabindex="0" aria-labelledby="h6"><li><figure><img src="../../03-kits/shop/img/tracker-today.webp" width="390" height="844" loading="lazy" alt="Today screen of the exam tracker"><figcaption>Today: what to study</figcaption></figure></li><li><figure><img src="../../03-kits/shop/img/tracker-progress.webp" width="390" height="844" loading="lazy" alt="Progress screen of the exam tracker"><figcaption>Progress in every subject</figcaption></figure></li><li><figure><img src="../../03-kits/shop/img/tracker-mocks.webp" width="390" height="844" loading="lazy" alt="Mock tests screen of the exam tracker"><figcaption>Mock test scores as a line</figcaption></figure></li></ul></div></section>
+<section aria-labelledby="h7"><h2 id="h7">7. Before and after</h2>
+<div class="kl-g-compare"><img src="../../03-kits/shop/img/tracker-today.webp" width="390" height="844" alt="Tracker, today screen"><img src="../../03-kits/shop/img/tracker-progress.webp" width="390" height="844" alt="Tracker, progress screen"><input type="range" min="0" max="100" value="50" aria-label="Show more of the first or the second picture"></div></section>
+<section aria-labelledby="h8"><h2 id="h8">8. Buy bar</h2>
+<div class="card" id="buy">₹199 · scroll past this card on a phone and a bar with the price rises.</div></section>
+<section aria-labelledby="h9"><h2 id="h9">9. Checkout steps</h2>
+<ol class="kl-g-steps" id="steps" aria-label="Checkout steps"><li class="is-done"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M10 16.5l4.5 4.5L23 12"/></svg><span class="kl-g-sr">Done: </span>Kit chosen</li><li aria-current="step"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M10 16.5l4.5 4.5L23 12"/></svg><span class="kl-g-sr"></span>Email and payment</li><li><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path pathLength="1" d="M10 16.5l4.5 4.5L23 12"/></svg><span class="kl-g-sr"></span>Get your kit</li></ol><button type="button" class="btn" id="go">Finish this step</button></section>
+<section aria-labelledby="h10"><h2 id="h10">10. Moving strip</h2>
+<div class="kl-g-strip"><div><ul><li>SSC CGL</li><li>GATE 2027 CS</li><li>TGPSC Group 2</li><li>TGPSC Group 3</li><li>TG TET 2027</li><li>UPSC CSE 2027</li></ul></div></div></section>
+</main>
+<div class="kl-g-buybar" data-kl-buybar="#buy" role="region" aria-label="Price"><p><b>₹199</b><small>One payment, no expiry</small></p><a href="#buy">Buy now</a></div>
+</body>
+</html>

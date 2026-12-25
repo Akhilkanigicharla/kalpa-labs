@@ -1,0 +1,12 @@
+{
+ "id": "A628-tracker-tests",
+ "title": "Study tracker: stronger tests for saved progress",
+ "next": [
+  "Add a node test file beside 03-kits/tracker-app/web/core.js that checks the exact edges of the saved data functions: just below, at and just above each limit. The code itself stays as it is. Only 56 of 100 deliberate small breaks are caught today, the goal is 60 or more"
+ ],
+ "waits": "builder",
+ "status": "open",
+ "touched": "2026-12-25T07:09:56+00:00",
+ "world": "b3",
+ "at": "2026-12-25T07:09:56+00:00"
+}

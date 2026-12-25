@@ -29,7 +29,7 @@ import pathlib
 import re
 import sys
 import urllib.error, urllib.parse  # noqa: E401
-import urllib.request
+import urllib.request, digest  # noqa: E401  digest: one approval card a day (digest.py)
 from datetime import datetime, timedelta, timezone
 from links import tagged  # per-channel source tags on our own links (links.py)
 
@@ -651,7 +651,7 @@ def waiting_items() -> list[tuple[pathlib.Path, dict, dict]]:
 
 
 def ask_cards() -> int:
-    """Send a card for each new draft, then one 'Approve all' card per day. Returns cards sent."""
+    """Send every new draft on ONE card (digest.py): approve or skip each post or a whole day. Returns cards sent."""
     if not ceo():
         print("CEO_CHAT_ID missing: no cards")
         return 0
@@ -659,27 +659,23 @@ def ask_cards() -> int:
     if not ok:
         print(f"no cards sent: {why}")
         return 0
-    sent, byday, touched = 0, {}, {}
+    fresh, touched = [], {}
     for qf, q, it in waiting_items():
-        if it["status"] != "draft":
-            continue
-        if datetime.fromisoformat(it["due"]) < now_utc():
-            it["status"] = "expired"
+        if it["status"] == "draft":
             touched[qf] = q
-            continue
-        msg = tg("sendMessage", chat_id=ceo(), text=card_text(it), reply_markup=buttons("ap", it["id"]),
-                 link_preview_options={"is_disabled": not it.get("image")})
-        it.update(status="waiting", card=msg.get("message_id") if isinstance(msg, dict) else None, asked_at=now_utc().isoformat())
-        byday.setdefault(it["id"][:8], 0)
-        byday[it["id"][:8]] += 1
-        touched[qf] = q
+            if datetime.fromisoformat(it["due"]) < now_utc():
+                it["status"] = "expired"
+            else:
+                fresh.append(it)
+    sent = 0
+    for text, kb in digest.cards(fresh, lambda it: card_text(it).split("────────")[0].split("\n", 1)[-1]):
+        msg = tg("sendMessage", chat_id=ceo(), text=text, reply_markup=kb, link_preview_options={"is_disabled": True})
         sent += 1
-    for day, n in byday.items():
-        when = datetime.strptime(day, "%Y%m%d").strftime("%a %d %b")
-        tg("sendMessage", chat_id=ceo(), text=f"{n} post(s) for {when} are above. Approve all of that day's waiting posts?",
-           reply_markup={"inline_keyboard": [[{"text": "✅ Approve all", "callback_data": f"ap:Y:{day}"},
-                                              {"text": "⏭ Skip all", "callback_data": f"ap:N:{day}"}]]})
-        sent += 1
+        for it in fresh:  # saved as each card goes out, so a later network error can't leave a sent card marked draft
+            if f"ap:y:{it['id']}" in str(kb):
+                it.update(status="waiting", card=msg.get("message_id") if isinstance(msg, dict) else None, asked_at=now_utc().isoformat())
+        for qf, q in touched.items():
+            save(qf, q)
     for qf, q in touched.items():
         save(qf, q)
     return sent
@@ -752,7 +748,7 @@ def poll(st: dict | None = None) -> dict:
                 m = cq.get("message") or {}
                 if m.get("message_id"):
                     tg("editMessageReplyMarkup", chat_id=m["chat"]["id"], message_id=m["message_id"],
-                       reply_markup={"inline_keyboard": [[{"text": f"☑ {note}"[:60], "callback_data": "x:x:x"}]]})
+                       reply_markup=digest.after_tap(m.get("reply_markup"), cq.get("data"), note))
             except RuntimeError as e:  # an old card can't be edited; the decision is already saved
                 print(f"card update skipped: {e}")
         elif "my_chat_member" in u:

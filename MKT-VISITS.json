@@ -1,0 +1,11 @@
+{
+ "id": "MKT-VISITS",
+ "title": "Whole-site visits read 'not read' (Netlify observability answers HTTP 400)",
+ "next": [
+  "run python3 00-hq/marketing/scorecard/probe_visits.py in scorecard.yml and read the 400 body; fix the query in scorecard.py visits()"
+ ],
+ "waits": "claude",
+ "status": "open",
+ "touched": "2026-12-25T13:31:52+00:00",
+ "at": "2026-12-25T13:31:52+00:00"
+}

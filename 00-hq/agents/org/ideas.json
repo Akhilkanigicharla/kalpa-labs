@@ -3715,6 +3715,22 @@
    "rice": 0.0,
    "id": "IDEA0232",
    "at": "2026-12-26T10:06:31Z"
+  },
+  {
+   "title": "Automated Code Review Extension",
+   "kind": "extension",
+   "why": "The Code reviewer role has low activity (1 task, 0 good) and the LLM role shows high volume. A browser extension that integrates LLM-based code reviews directly into the developer's workflow leverages the strongest asset (LLM capability) to create a sticky, high-frequency product that can be sold as a subscription.",
+   "by": "eng-code-reviewer",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0233",
+   "at": "2026-12-26T10:25:58Z"
   }
  ]
 }

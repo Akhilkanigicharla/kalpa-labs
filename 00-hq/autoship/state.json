@@ -22,6 +22,12 @@
    "sha": "40bebb4a0dbc2a4ea25d04efb5a72d1b7628e0c2",
    "deploy": "6b2d4cabd916a2a8bdcf53c4",
    "rolled_back_to": ""
+  },
+  {
+   "at": "2026-12-26T16:10:58Z",
+   "sha": "b09f02556c3b04ba171ec7bede484f0cf21607af",
+   "deploy": "6b2fe67d67ac1418aed00ac5",
+   "rolled_back_to": "6b2d4cabd916a2a8bdcf53c4"
   }
  ],
  "held_note": "8dda02163831",

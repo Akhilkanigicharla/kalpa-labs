@@ -1161,5 +1161,25 @@
   "reviewed": "2026-12-25T14:02:28Z",
   "review_note": "free editor accepted (openai/gpt-oss-20b): The draft provides clear, closed‑candle rules with time frames, entry, stop, target, and source disagreements for each setup.",
   "closed_by": "closer (free models)"
+ },
+ {
+  "id": "R-b7-stat-check-20261226",
+  "world": "b7",
+  "priority": "P1",
+  "owner": "Pramana",
+  "title": "Statistics check: the main number in the final gold bot report",
+  "details": "Follow your SOP for the headline profit figure in the report. Count every version tried before this one was picked. Research only: no trading advice, and nothing is changed in the bot.",
+  "status": "todo",
+  "read": [
+   "07-trading/research/final-gold-bot-2026-12-23.md"
+  ],
+  "created": "2026-12-26T00:00:00Z",
+  "recurring": "stat-check",
+  "role": "rnd-statistician",
+  "playbook": "statistician",
+  "kind": "reasoning",
+  "context_chars": 30000,
+  "updated": "2026-12-26T12:33:46Z",
+  "last_error": "no model answered"
  }
 ]

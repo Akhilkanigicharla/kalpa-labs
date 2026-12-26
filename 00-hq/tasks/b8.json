@@ -545,7 +545,7 @@
   "owner": "Kavi",
   "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
   "details": "Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each. read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md proof: old line and new line side by side checked by: qa-regression-gate target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft omits the actual download-page steps and includes potentially incorrect actions, so it needs correction.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/site/map-story/download/index.html",
    "08-microapps/map-story/README.md"
@@ -554,20 +554,20 @@
   "role": "qa-usability",
   "checker": "qa-regression-gate",
   "proof": "old line and new line side by side",
-  "updated": "2026-12-26T04:52:46Z",
+  "updated": "2026-12-26T05:23:30Z",
   "kind": "review",
   "model": "gemma-4-26b-a4b-it",
-  "vmodel": "glm-4.7-flash",
+  "vmodel": "openai/gpt-oss-20b",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 3,
-   "complete": 5,
+   "accuracy": 2,
+   "usefulness": 4,
+   "complete": 4,
    "rules": 5
   },
-  "tries": 2,
+  "tries": 3,
   "output": "00-hq/knowledge/W-first-qa-usability.md",
   "editor_fix": 1,
-  "last_error": "no model answered"
+  "vigil_notes": "FIX:  \n- Mark “Task success: 6 minutes” as UNVERIFIED.  \n- Mark the “Top 3 confusions” list as UNVERIFIED or clarify it is a usability observation.  \n- Remove any unverified time claims unless they are explicitly noted as estimates.  \n- Add a brief note that the steps are derived from the verified repo content.  \n- Ensure no mention of pricing or sales terms."
  },
  {
   "id": "W-first-design-ux-research",
@@ -586,7 +586,7 @@
   "role": "design-ux-research",
   "checker": "design-critic",
   "proof": "eight rows, each answered with a quote or marked missing",
-  "updated": "2026-12-26T03:56:34Z",
+  "updated": "2026-12-26T05:26:16Z",
   "last_error": "no model answered"
  },
  {

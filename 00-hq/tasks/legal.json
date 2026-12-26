@@ -2183,7 +2183,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-27T00:00:00Z",
   "source_task": "R-b4-outreach-20261227",
   "updated": "2026-12-26T22:23:18Z",
@@ -2197,7 +2197,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-R-b4-outreach-20261227.md"
+  "output": "00-hq/knowledge/L-R-b4-outreach-20261227.md",
+  "reviewed": "2026-12-26T22:26:05Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-W-first-rnd-experiment",

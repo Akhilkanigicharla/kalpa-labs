@@ -1247,7 +1247,7 @@
   "owner": "Doot",
   "title": "Outreach drafts for Tab Lifeboat (first-10-customers plan)",
   "details": "Follow the first-10 plan for b4 in the go-to-market sheet. Write two helpful answers for public questions about losing Chrome tabs after a crash, each solving the problem fully first and mentioning Tab Lifeboat once with 'I made this'. Legal in India: no cold calls or SMS (TRAI), WhatsApp only to people who opted in, no scraping of Google Maps, Justdial or Instagram, disclose that Kalpa Labs made the product. Use no personal names or numbers; leave [name] placeholders. Under 80 words per message. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "done",
   "read": [
    "00-hq/marketing/gtm/README.md",
    "04-extensions/README.md"
@@ -1265,6 +1265,9 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b4-outreach-20261227.md"
+  "output": "00-hq/knowledge/R-b4-outreach-20261227.md",
+  "reviewed": "2026-12-26T22:26:05Z",
+  "review_note": "legal clear; ready for Akhil's Post/Skip (nothing posted)",
+  "closed_by": "closer (free models)"
  }
 ]

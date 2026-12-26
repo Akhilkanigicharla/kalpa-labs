@@ -7866,7 +7866,7 @@
   "kind": "mkt_outreach",
   "title": "Outreach message draft: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. One outreach message draft. A person approves it before anything is sent.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "outreach",
@@ -7882,8 +7882,17 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-proof.md"
   ],
-  "updated": "2026-12-26T18:29:08Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T18:58:20Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "sales-sdr",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-outreach-r2.md"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-backcheck-r2",
@@ -7908,6 +7917,8 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-copy-r2.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-telugu-r2.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-hindi-r2.md"
-  ]
+  ],
+  "updated": "2026-12-26T18:59:06Z",
+  "last_error": "no model answered"
  }
 ]

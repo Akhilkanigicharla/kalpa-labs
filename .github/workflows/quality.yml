@@ -125,6 +125,7 @@ jobs:
       - run: python3 00-hq/autoship/test_autoship.py && python3 00-hq/autoship/test_build_tasks.py && python3 00-hq/autoship/test_ui_rules.py && python3 00-hq/design/ui155/test_ui155.py && python3 00-hq/autoship/test_second_try.py && python3 00-hq/autoship/test_parked.py && python3 00-hq/tools/test_night_report.py   # the free builder
       - run: python3 00-hq/tools/test_docs_map.py   # A550: docs map (links + roadmap ids), no model, no install (23 Dec 2026)
       - run: python3 00-hq/tools/test_no_claude_runtime.py   # nothing live runs on Claude: Oracle, n8n or GitHub only (Akhil, 19 Dec 2026)
+      - run: python3 00-hq/tools/test_private_telegram.py   # internal notes reach Akhil's private chat only, never the public deals channel (24 Dec 2026)
       - run: python3 00-hq/brain/test_brain.py && python3 00-hq/brain/test_llm_errors.py   # company brain on the Oracle server: policy, heal, approvals, models (22 Dec 2026)
       - run: python3 00-hq/tools/test_vendored_skills.py   # unslop + logo-design licences, pins, no trademark logos in git (19 Dec 2026)
       - run: python3 00-hq/design/test_design_md.py && python3 00-hq/tools/test_web_guidelines_skill.py   # A510: DESIGN.md in sync with tokens.css + pinned Vercel guidelines skill (19 Dec 2026)

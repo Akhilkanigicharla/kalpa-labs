@@ -1116,8 +1116,17 @@
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-26T09:52:39Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T10:01:56Z",
+  "kind": "long",
+  "model": "gemma-4-31b-it",
+  "vmodel": "gate",
+  "lint_last": [
+   "needs at least 1 source link(s) (https://...), found 0"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
+  "draft_prev": "# Book 20 Layout Recipe\n\nThe book contains 60 layout recipes. Each recipe follows this structure:\n\n- Dimensions: Exact size of the canvas.\n- Grid: Layout divided into simple fractions.\n- Typography: Text sizes for headings and body.\n- Spacing: Margin and gutter measurements.\n- Limitations: Scenarios where the layout fails.\n\nThe 60 recipes cover these categories:\n\n- Posters\n- Menus\n- Social posts\n- Flyers\n- Cards\n\nTimeline:\n\n- 28 Feb: Draft\n- 3 Mar: Buyer check\n- 5 Mar: Akhil review\n- 7 Mar: Publish (pending approval)",
+  "best_rank": -1
  },
  {
   "id": "W-book-21-prompts",
@@ -1131,7 +1140,9 @@
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
-  "proof": "every numbered part is there, no invented fact"
+  "proof": "every numbered part is there, no invented fact",
+  "updated": "2026-12-26T10:02:41Z",
+  "last_error": "no model answered"
  },
  {
   "id": "R-b5-post-20261226",

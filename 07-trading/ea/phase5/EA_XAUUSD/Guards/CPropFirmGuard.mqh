@@ -174,7 +174,7 @@ public:
       RecordEval();
 
       //--- [P0] Restore permanent lock (survives restart)
-      if(m_lock_engaged)
+      if(m_lock_engaged && !inp_FloorOff)          // A588: no floor, no floor lock (demo, Akhil 25 Dec)
       {
          RecordTrigger(GUARD_FATAL);
          return GuardFatal(GPRIO_PROP_FIRM, m_meta.name, m_meta.index,
@@ -189,7 +189,7 @@ public:
       //--- [P1] Hard equity floor — CRITICAL
       //    Use live equity from context (pre-populated this tick)
       // audit 27 Nov: equity 0 = account data not loaded; never write the PERMANENT lock file on it
-      if(ctx.equity > 0.0 && ctx.equity <= FloorNow())
+      if(!inp_FloorOff && ctx.equity > 0.0 && ctx.equity <= FloorNow())
       {
          m_lock_engaged  = true;
          m_lock_time     = TimeCurrent();

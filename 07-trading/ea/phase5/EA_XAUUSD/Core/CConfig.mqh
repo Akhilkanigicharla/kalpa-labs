@@ -56,7 +56,7 @@ input int      inp_MaxOpenPositions     = 0;     // Max open positions + pending
 input bool     inp_AllowOpposite        = true;  // false = never hold a long and a short together (switch off if a firm treats it as hedging)
 input double   inp_WeekendGapPct        = 3.75;  // Weekend gap assumed when sizing Friday holds (% of price). Gold 2008-2026: worst 3.56%, p99 2.04%
 input double   inp_WeekendLossBudgetPct = 3.0;   // Max worst-case weekend loss of all held positions (% of max(balance, equity))
-
+input bool     inp_FloorOff             = false; // A588 (Akhil 25 Dec, demo): true = no equity floor: no close-all, no lock, no stop at the floor
 input group "=== ACCOUNT & RISK ==="
 input double   inp_RiskPct         = 0.40;   // Risk per trade (%), x inp_MainWeight (0.5) = 0.20% effective. A336 quant re-test scenario G
 input double   inp_EquityFloor     = 0.0;    // Hard equity floor ($); 0 = auto: 91% of account size
@@ -306,7 +306,7 @@ public:
       RiskPct         = inp_RiskPct / 100.0; // Convert % to fraction
       // Floor = initial balance x (1 - firm max% + 1% buffer): The5%ers 91% up to $25K
       //        (inp_AccountSize * 0.91), 93% for $50K/$100K
-      EquityFloor     = (inp_EquityFloor != 0) ? inp_EquityFloor
+      EquityFloor     = inp_FloorOff ? 1.0 : (inp_EquityFloor != 0) ? inp_EquityFloor
                       : inp_AccountSize * (1.0 - (FirmMaxPct - 1.0) / 100.0);
       double tgt_pct  = (inp_Stage == STAGE_STEP1) ? (double)inp_Program : ((inp_Stage == STAGE_STEP2) ? 5.0 : 0.0);
       ProfitTarget    = (inp_ProfitTarget != 0) ? inp_ProfitTarget
@@ -376,7 +376,7 @@ public:
       }
 
       // A336: an explicit floor must never sit below the firm's max-loss line
-      if(EquityFloor <= inp_AccountSize * (1.0 - FirmMaxPct / 100.0))
+      if(!inp_FloorOff && EquityFloor <= inp_AccountSize * (1.0 - FirmMaxPct / 100.0))
       {
          Logger.Fatal("CONFIG", "EquityFloor is at or below the firm max-loss line",
             StringFormat("floor=%.2f firm_line=%.2f", EquityFloor, inp_AccountSize * (1.0 - FirmMaxPct / 100.0)));
@@ -385,8 +385,8 @@ public:
 
       m_valid = true;
       Logger.Info("CONFIG", "Configuration validated successfully",
-         StringFormat("risk_pct=%.4f equity_floor=%.2f target=%.2f magic=%I64d firm_daily=%.1f%% ea_daily_stop=%.1f%% size_ok=%d",
-                      RiskPct, EquityFloor, ProfitTarget, MagicNumber, FirmDailyPct, DailyStopPct, (int)AccountSizeOk));
+         StringFormat("risk_pct=%.4f equity_floor=%.2f floor_off=%d target=%.2f magic=%I64d firm_daily=%.1f%% ea_daily_stop=%.1f%% size_ok=%d",
+                      RiskPct, EquityFloor, (int)inp_FloorOff, ProfitTarget, MagicNumber, FirmDailyPct, DailyStopPct, (int)AccountSizeOk));
       return true;
    }
 

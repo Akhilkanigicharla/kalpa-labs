@@ -147,10 +147,3 @@ _2026-12-21T21:51:23Z · `00-hq/knowledge/L-M-b3-tracker-2026w51-pack-r4.md`_
 ### L-R-b1-post-20261220 · Legal check of R-b1-post-20261220 (b1): One social post draft for BotBhai (gyms, salons or
 _2026-12-21T04:52:21Z · `00-hq/knowledge/L-R-b1-post-20261220.md`_
 - 1. P0 · L7 · "Pilot opens soon." · Rule: Urgency claims like opening soon must be true and substantiated. · Fix: Retain as is since the pilot status is verified in COMPANY FACTS.
-
-### L-R-b8-faq-20261220 · Legal check of R-b8-faq-20261220 (b8): Customer FAQ for Kalpa QR: 5 questions a first-time
-_2026-12-21T03:22:04Z · `00-hq/knowledge/L-R-b8-faq-20261220.md`_
-- 1. P0 · L1 · MISSING: Legal name, address, email, phone in footer
-- 2. P0 · L2 · MISSING: Grievance officer name and contact details
-- 3. P1 · L5 · MISSING: Delivery method and arrival timeline for the shop stand
-- Lawyer read: NEEDS LAWYER - physical delivery terms and grievance officer particulars require legal drafting | none needed for these findings

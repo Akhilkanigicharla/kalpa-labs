@@ -2216,11 +2216,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T00:00:00Z",
   "source_task": "W-first-rnd-experiment",
-  "updated": "2026-12-26T22:56:21Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T23:23:34Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-W-first-rnd-experiment.md"
  },
  {
   "id": "L-R-b4-store-listing-20261226",
@@ -2238,7 +2247,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-27T00:00:00Z",
-  "source_task": "R-b4-store-listing-20261226"
+  "source_task": "R-b4-store-listing-20261226",
+  "updated": "2026-12-26T23:24:20Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-R-b4-faq-20261226",

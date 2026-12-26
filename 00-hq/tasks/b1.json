@@ -2355,8 +2355,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "BotBhai: the ten doubts a shop owner has before saying yes",
-  "details": "List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "details": "List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The answer to “What if it answers wrong?” includes an unverified claim (“A group of agents checks every response”) without the required “we have no answer yet” or UNVERIFIED tag.",
+  "status": "todo",
   "read": [
    "01-botbhai/botbhai/README.md",
    "01-botbhai/PLAN.md",
@@ -2366,7 +2366,7 @@
   "role": "sales-solutions",
   "checker": "content-fact-checker",
   "proof": "ten rows; the ones with no answer are the next jobs",
-  "updated": "2026-12-25T17:23:24Z",
+  "updated": "2026-12-26T00:29:03Z",
   "kind": "reasoning",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -2377,7 +2377,8 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/W-bb-owner-doubts.md"
+  "output": "00-hq/knowledge/W-bb-owner-doubts.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-product-pm-botbhai",

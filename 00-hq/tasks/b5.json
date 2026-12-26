@@ -992,7 +992,7 @@
   "owner": "Kavi",
   "title": "Book 8 of 22: Colouring book. Publish 24 Jan 2027, only after Akhil's yes",
   "details": "Adult colouring book, raw material: 5 themes that are original and not a known character or place, 40 page ideas for the strongest one, each in one line (main shape, what fills the space, how busy from 1 to 5), so that no two pages feel alike. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 17 Jan, buyer check 20 Jan, shown to Akhil 22 Jan.",
-  "status": "review",
+  "status": "done",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
@@ -1009,7 +1009,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-book-08-colouring.md"
+  "output": "00-hq/knowledge/W-book-08-colouring.md",
+  "reviewed": "2026-12-26T00:29:03Z",
+  "review_note": "free editor accepted (nvidia/nemotron-3.5-super-vl:free): The draft is useful as-is: it gives five original themes, 40 distinct one-line page ideas with busy ratings, uses only the task’s dates, marks unknowns as UNKNOWN, and repeatedly states publication waits for Akhil’s yes.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-book-13-recipes",
@@ -1017,14 +1020,14 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Book 13 of 22: Lighter-meals recipe book. Publish 14 Feb 2027, only after Akhil's yes",
-  "details": "Lighter-meals recipe book, raw material: a plan of 60 dishes by meal and cooking time, using common ingredients sold worldwide, with swaps for vegetarian, vegan and common allergies. Names and one-line ideas only; no recipe amounts, no nutrition figures. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 7 Feb, buyer check 10 Feb, shown to Akhil 12 Feb.",
-  "status": "review",
+  "details": "Lighter-meals recipe book, raw material: a plan of 60 dishes by meal and cooking time, using common ingredients sold worldwide, with swaps for vegetarian, vegan and common allergies. Names and one-line ideas only; no recipe amounts, no nutrition figures. No doses, no cure or weight promises, no calorie targets, no fasting; name the official source to check for every health line. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 7 Feb, buyer check 10 Feb, shown to Akhil 12 Feb.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): It lists only 25 of the 60 required dishes and includes swaps for variety, protein, acidity, richness and sweetener instead of only vegetarian, vegan and common-allergy swaps.",
+  "status": "todo",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-25T22:52:50Z",
+  "updated": "2026-12-26T00:29:03Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1035,7 +1038,8 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-book-13-recipes.md"
+  "output": "00-hq/knowledge/W-book-13-recipes.md",
+  "editor_fix": 1
  },
  {
   "id": "W-book-17-study-habits",

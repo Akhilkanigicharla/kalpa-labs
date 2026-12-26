@@ -899,7 +899,7 @@
   "owner": "Kavi",
   "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
   "details": "Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft incorrectly claims Pro features (Drive backup, cross‑device restore) are available, but they are not yet built and should be marked UNKNOWN.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "04-extensions/README.md",
    "04-extensions/BUSINESS.md"
@@ -920,7 +920,10 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-tlb-help-pages.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "reviewed": "2026-12-26T00:29:03Z",
+  "review_note": "free editor (nvidia/nemotron-3.5-super-vl:free): The draft lists Drive backup and cross-device restore under Pro instead of marking missing features as UNKNOWN.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-tlb-help-pages",
@@ -928,10 +931,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
-  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): Every answer exceeds the 80-word limit and the draft invents specific Pro prices and sale timing not confirmed in the provided files.",
+  "status": "todo",
   "created": "2026-12-25T04:47:49+00:00",
-  "updated": "2026-12-26T00:20:38Z",
+  "updated": "2026-12-26T00:29:03Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
@@ -943,7 +946,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-tlb-help-pages.md"
+  "output": "00-hq/knowledge/OW-tlb-help-pages.md",
+  "editor_fix": 1
  },
  {
   "id": "W-chats-help-pages",

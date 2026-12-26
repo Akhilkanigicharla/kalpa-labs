@@ -4171,7 +4171,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original ibps-po Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for ibps-po (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "status": "done",
   "read": [
    "03-kits/exam-kits/exams/ibps-po.json",
    "03-kits/ACCEPTANCE.md",
@@ -4192,7 +4192,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q09.md"
+  "output": "00-hq/knowledge/B3-Q09.md",
+  "reviewed": "2026-12-26T00:29:03Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft provides 15 original, correctly formatted IBPS‑PO Section 1 questions with four options, detailed explanations and appropriate syllabus tags, matching the required JSON schema.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "B3-Q10",
@@ -4286,7 +4289,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original sbi-po Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for sbi-po (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "review",
+  "status": "done",
   "read": [
    "03-kits/exam-kits/exams/sbi-po.json",
    "03-kits/ACCEPTANCE.md",
@@ -4306,7 +4309,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/B3-Q14.md"
+  "output": "00-hq/knowledge/B3-Q14.md",
+  "reviewed": "2026-12-26T00:29:03Z",
+  "review_note": "free editor accepted (openai/gpt-oss-120b): The draft provides 15 original, fully‑specified SBI‑PO Section 1 questions with four options, correct answers, explanations and syllabus lines, matching the required JSON schema.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "B3-Q15",

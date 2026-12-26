@@ -735,7 +735,7 @@
   "role": "sales-partnerships",
   "checker": "sales-deal-desk",
   "proof": "one page with no invented commission",
-  "updated": "2026-12-26T16:21:42Z",
+  "updated": "2026-12-26T16:53:06Z",
   "kind": "advice",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "facts_check",

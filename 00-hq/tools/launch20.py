@@ -26,6 +26,7 @@ PAGE_GLOBS = [
     "00-hq/site/**/*.html",
     "02-jobcard/apps/photo-studio/*.html", "02-jobcard/apps/jyotish/*.html", "02-jobcard/apps/bhasha-kids/*.html",
     "08-microapps/qr/*.html", "08-microapps/pinveil/*.html",
+    "06-finops/app/*.html",   # Ledger Peaks, served at /ledger-peaks/ (rebuild, 24 Dec 2026)
 ]
 SKIP = re.compile(r"/(tests?|node_modules|research|design)/|/404\.html$")
 LEGAL = {"privacy.html", "terms.html", "refunds.html", "shipping.html", "cookies.html"}

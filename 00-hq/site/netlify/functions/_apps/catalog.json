@@ -621,6 +621,32 @@
       "app_name": "Agent Team Template",
       "next": "Download your template",
       "what": "The Agent Team Template: a GitHub repository template that runs six AI agents (chief of staff, researcher, writer, marketer, engineer and a checker) on free models, with a live dashboard, a guided setup page, Telegram, Slack, Discord and email notices, and GitHub Issues as the task inbox. Plus one 20-minute setup call with us within 14 days, so your team runs before we hang up. A download, yours to keep, with updates to version 1."
+    },
+    "ledgerpeaks-in": {
+      "name": "Ledger Peaks AI audit pack",
+      "amount": 499900,
+      "currency": "INR",
+      "on_sale": false,
+      "off": "The Ledger Peaks audit pack opens for sale soon. Nothing is charged until then. The free X-ray works fully now.",
+      "unlocks": "ledgerpeaks",
+      "days": 0,
+      "app": "/ledger-peaks/#pack",
+      "app_name": "Ledger Peaks",
+      "next": "Open your audit pack",
+      "what": "The Ledger Peaks AI audit pack, filled with the numbers from your own X-ray: a guardrails policy set (AI use, model change, spend budget and alerts, prompt and personal data handling, incident response), an evidence pack mapped to NIST AI RMF and ISO/IEC 42001 controls, the EU AI Act dates, and a 30-day monitoring setup with free open-source tools. Evidence and templates for your own review, not a certification. Your usage files never leave your device."
+    },
+    "ledgerpeaks-intl": {
+      "name": "Ledger Peaks AI audit pack",
+      "amount": 29900,
+      "currency": "USD",
+      "on_sale": false,
+      "off": "The Ledger Peaks audit pack opens for sale soon. Nothing is charged until then. The free X-ray works fully now.",
+      "unlocks": "ledgerpeaks",
+      "days": 0,
+      "app": "/ledger-peaks/#pack",
+      "app_name": "Ledger Peaks",
+      "next": "Open your audit pack",
+      "what": "The Ledger Peaks AI audit pack, filled with the numbers from your own X-ray: a guardrails policy set (AI use, model change, spend budget and alerts, prompt and personal data handling, incident response), an evidence pack mapped to NIST AI RMF and ISO/IEC 42001 controls, the EU AI Act dates, and a 30-day monitoring setup with free open-source tools. Evidence and templates for your own review, not a certification. Your usage files never leave your device."
     }
   }
 }

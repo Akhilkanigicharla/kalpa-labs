@@ -13,6 +13,7 @@
 #   /agent-team/api/link, /agent-team/api/file  Agent Team Template download after payment (24 Dec 2026; its pages are in 00-hq/site/agent-team)
 #   /pinveil/          PinVeil             (08-microapps/pinveil; plans through the app checkout, offers off until Akhil's go)
 #   /apps/tokens.css    the Kalpa design tokens for the pay page (copy of 00-hq/design/tokens.css)
+#   /ledger-peaks/      Ledger Peaks AI cost X-ray (06-finops/app) + /ledger-peaks/api/{prices,pack}; only with LEDGERPEAKS_LIVE=1
 # Only committed files are copied (git archive), never tests, research, design notes, node_modules or per-app netlify.toml.
 set -euo pipefail
 S="${1:?usage: stage_apps.sh STAGE_DIR}"
@@ -60,9 +61,25 @@ if [ "${PINVEIL_LIVE:-0}" = 1 ]; then
   grep -rl 'pinveil\.netlify\.app' "$P" | xargs -r sed -i 's#https://pinveil\.netlify\.app/#https://kalpalabs.dpdns.org/pinveil/#g'
   grep -q '/pinveil/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/pinveil/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
 fi
+# Ledger Peaks (b6, rebuilt 24 Dec 2026) is HELD OFF the live site until Akhil's go (show him first): set LEDGERPEAKS_LIVE=1.
+# Live: the app at /ledger-peaks/ (06-finops/app, its tools/tests stay out), its two functions bundled (/ledger-peaks/api/prices,
+# /ledger-peaks/api/pack; they import 06-finops/src, so they must be bundled), and the page in the sitemap. The audit pack stays
+# off sale in catalog.json until he says go. Not live: the page and both functions are removed from the stage.
+L="$S/ledger-peaks"; rm -rf "$L" "$S/netlify/functions/_ledgerpeaks" "$S/netlify/functions/lp-pack.mjs" "$S/netlify/functions/lp-prices.mjs"
+sed -i '\#/ledger-peaks/#d' "$S/sitemap.xml"
+if [ "${LEDGERPEAKS_LIVE:-0}" = 1 ]; then
+  mkdir -p "$L"
+  git archive HEAD 06-finops/app | tar -x -C "$L" --strip-components=2
+  for f in lp-pack lp-prices; do
+    npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 --external:@netlify/blobs \
+      --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
+    node --check "$S/netlify/functions/$f.mjs"
+  done
+  grep -q '/ledger-peaks/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/ledger-peaks/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
+fi
 # Anti-clone row 11 / eng row 144 (Akhil's reel, 22 Dec 2026): nothing internal ships. Vendor READMEs, .gitignore and
 # other notes are dropped (vendored code keeps its licence header in the file itself), then the whole folder is checked.
-find "$S/apps" $([ -d "$P" ] && echo "$P") -type f \( -name '.*' -o -name '*.md' \) -delete
+find "$S/apps" $([ -d "$P" ] && echo "$P") $([ -d "$L" ] && echo "$L") -type f \( -name '.*' -o -name '*.md' \) -delete
 leak=$(cd "$S" && find . -type f \( -name '*.md' -o -name '*.py' -o -name '*.map' -o -name '*.test.*' -o -name '*.spec.*' -o -name '*.sh' -o -name '*.yml' -o -name '*.yaml' -o -name '.*' -o -name 'tsconfig*.json' -o -name '*.lock' \) | sort)
 if [ -n "$leak" ]; then echo "STOP: internal files in the deploy folder (eng row 144):"; echo "$leak"; exit 1; fi
 if grep -rlq 'sourceMappingURL=' "$S" --include='*.js' --include='*.mjs' --include='*.css'; then

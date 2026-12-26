@@ -6,6 +6,7 @@ import { lessonsFor, matchRound, shuffle } from './src/lessons.js';
 import { makeChallenge, checkAnswer } from './src/gate.js';
 import { judge } from './src/match.js';
 import { makeStore, browserBackend } from './src/storage.js';
+import { isOpen, openLessons, lockedLessons, paywallFor, readStored, confirmedBefore, checkUnlock, restoreUnlock, statusLine, PAY_URL, PRICE, SEEN_KEY, FREE_LESSONS } from './src/pack.js';
 import { loadVoices, pickVoice, speak, ttsSupport, recognitionMode, recognitionCtor, sayItAllowed, listenOnce, startupMode, sayTabOpen, probeGuard } from './src/speech.js';
 
 const LANGS = ['te', 'hi'];
@@ -15,6 +16,14 @@ const store = makeStore(browserBackend());
 let state = normalizeState(store.load());
 const data = {}, lessons = {}, voice = {}, rec = {};
 let view = { name: 'home' };
+
+// Family pack (src/pack.js). Grown-ups buy and restore it behind the parent gate; the child only sees which lessons are open.
+const ls = browserBackend();
+const paywall = paywallFor(location.search);
+let pack = confirmedBefore(ls) ? { paid: true, offline: true, why: 'start' } : (readStored(ls) ? null : { paid: false, why: 'none' });
+let packNotice = false, restoreMsg = '', restoreTyped = '', restoring = false;
+const access = () => ({ paywall, paid: !!(pack && pack.paid) });
+const opened = l => openLessons(lessons[l], access());
 
 const today = () => dayKey(new Date());
 const lang = () => (LANGS.includes(state.settings.lang) ? state.settings.lang : 'te');
@@ -43,6 +52,7 @@ async function boot() {
     return;
   }
   render();
+  refreshPack();
   const voices = await loadVoices(window);
   for (const l of LANGS) {
     voice[l] = pickVoice(voices, data[l].speech_lang);
@@ -62,7 +72,7 @@ function setStreak() {
 function lessonById(l, id) {
   if (id === 'review') {
     const cards = state.langs[l]?.cards || {};
-    const all = lessons[l].flatMap(x => x.items);
+    const all = opened(l).flatMap(x => x.items);
     const due = all.filter(it => cards[it.id]?.seen && isDue(cards[it.id], today()));
     return { id: 'review', title: 'Practice today', kind: 'words', items: due };
   }
@@ -91,7 +101,7 @@ const unit = les => (les.kind === 'letters' ? 'letters' : les.kind === 'phrases'
 function renderHome() {
   const l = lang(), d = data[l];
   const due = lessonById(l, 'review').items.length;
-  const all = lessons[l], earned = all.some(les => lessonStars(state, l, les.id) > 0);
+  const all = opened(l), locked = lockedLessons(lessons[l], access()), earned = all.some(les => lessonStars(state, l, les.id) > 0);
   const next = all.find(les => lessonStars(state, l, les.id) < 3) || all[0];
   const rows = all.map(les => {
     const n = lessonStars(state, l, les.id), g = les.items[0].script.replace(/_{2,}.*/, '').trim();
@@ -114,14 +124,42 @@ function renderHome() {
       <p>${due ? `${due} word${due === 1 ? '' : 's'} ready to review` : `Listen, say it, earn stars. A few minutes of ${esc(d.name)} a day.`}</p>
       ${main}
     </section>
-    <h2 class="sec-h">All ${esc(d.name)} lessons</h2>
-    <ul class="lessons" aria-label="${esc(d.name)} lessons">${rows}</ul>`;
+    ${packNotice ? packDone() : ''}
+    <h2 class="sec-h">${locked.length ? '' : 'All '}${esc(d.name)} lessons</h2>
+    <ul class="lessons" aria-label="${esc(d.name)} lessons">${rows}</ul>
+    ${locked.length ? lockedList(l, locked) : ''}`;
+}
+
+// Locked lessons: marked, not tappable, no price and no buy button on the child's screens (the buy entry is behind
+// the parent gate). One quiet line tells a grown-up where the pack is.
+const LOCK = '<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function lockedList(l, locked) {
+  const rows = locked.map(les => {
+    const g = les.items[0].script.replace(/_{2,}.*/, '').trim();
+    return `<li><div class="lrow off" aria-disabled="true">
+      <span class="glyph ${scriptClass(l)}${[...g].length > 5 ? ' long' : ''}" lang="${l}">${esc(g)}</span>
+      <span class="lt"><span class="name">${esc(les.title)}</span><span class="meta">${les.items.length} ${unit(les)} · Family pack</span></span>
+      ${LOCK}<span class="sr">Locked</span>
+    </div></li>`;
+  }).join('');
+  const note = pack ? 'Grown-ups: the family pack is under Grown-ups.' : 'Checking the family pack on this device...';
+  return `<h2 class="sec-h pack-h">Family pack lessons</h2>
+    <p class="small pack-note" role="status">${note}</p>
+    <ul class="lessons locked" aria-label="Family pack lessons, locked">${rows}</ul>`;
+}
+// Shown once after a payment (or a restore) is first confirmed on this device, with one next step (catalog "next").
+function packDone() {
+  return `<section class="panel pack-done" role="status">
+    <h2>Payment complete</h2>
+    <p class="small">Family pack unlocked: every Telugu and Hindi lesson is open on this device.</p>
+    <button class="btn wide" data-act="packstart">Start the lessons</button>
+  </section>`;
 }
 
 // ---------- lesson ----------
 function startLesson(id, mode = 'cards') {
   const l = lang(), les = lessonById(l, id);
-  if (!les || !les.items.length) return go({ name: 'home' });
+  if (!les || !les.items.length || !isOpen(id, access())) return go({ name: 'home' });
   const s = { name: 'lesson', id, mode, i: 0, right: 0, total: 0, flipped: false, done: false, msg: '' };
   if (mode === 'cards') {
     const ids = les.items.map(x => x.id);
@@ -356,10 +394,54 @@ function renderParent() {
   <section class="panel"><h2>Lessons</h2>
     <table><thead><tr><th>Lesson</th><th>Seen</th><th>Known</th><th>Stars</th></tr></thead><tbody>${rows}</tbody></table>
   </section>
+  ${packPanel(l)}
   ${settingsPanel(l)}
   <section class="panel"><h2>About the words</h2>
     <p class="small">${d.native_speaker_checked ? 'Checked by a native speaker.' : 'Prototype: these words have not yet been checked by a native speaker. Tell us if you spot a mistake.'} ${esc(d.transliteration_note)}</p>
   </section>`;
+}
+
+// Family pack for grown-ups: what it adds, the full price, the shared Kalpa pay page (18+ tick, Terms, Refunds there),
+// restore with a payment ID, and the check state. Only ever shown behind the parent gate.
+function packPanel(l) {
+  const st = statusLine(pack, { paywall });
+  if (pack && pack.paid) {
+    return `<section class="panel stack pack"><h2>Family pack</h2>
+      <p class="small" role="status">${esc(st)}</p>
+      <p class="small">Your payment ID: <b class="pid">${esc(pack.pid || readStored(ls)?.pid || '')}</b>. Keep it to restore the pack if this browser's data is cleared.</p>
+      ${pack.offline ? '<button class="btn ghost wide" data-act="packcheck">Check again</button>' : ''}
+    </section>`;
+  }
+  if (!paywall) return `<section class="panel pack"><h2>Family pack</h2><p class="small" role="status">${esc(st)}</p></section>`;
+  const free = openLessons(lessons[l], { paywall: true, paid: false }), more = lockedLessons(lessons[l], { paywall: true, paid: false });
+  const busy = pack === null;
+  return `<section class="panel stack pack"><h2>Family pack</h2>
+    <p class="small" role="status">${esc(st)}</p>
+    <p>Every Telugu and Hindi lesson for your family on this device. One payment, no subscription, no account.</p>
+    <p class="small"><b>Free:</b> ${free.map(x => esc(x.title)).join(', ')}.<br><b>The pack adds ${more.length} lessons in each language:</b> ${more.map(x => esc(x.title)).join(', ')}.</p>
+    <p class="price"><b>${esc(PRICE.label)}</b> once. This is the full price: nothing more to pay later.</p>
+    <a class="btn wide buy" href="${PAY_URL}">Buy the family pack, ${esc(PRICE.label)}</a>
+    <p class="small">For parents and guardians aged 18 or over. You pay on the Kalpa Labs checkout page; nothing about your child is sent. <a href="/refunds">Refunds</a> · <a href="/terms">Terms</a></p>
+    ${pack && ['offline', 'off'].includes(pack.why) ? '<button class="btn ghost wide" data-act="packcheck">Check again</button>' : ''}
+    <form data-form="restore" class="stack" autocomplete="off">
+      <label for="pid" class="small"><b>Paid already?</b> Restore with your payment ID</label>
+      <div class="row"><input id="pid" inputmode="text" autocapitalize="off" spellcheck="false" maxlength="44" placeholder="pp_..." value="${esc(restoreTyped)}" aria-describedby="restoreMsg">
+        <button class="btn ghost" type="submit" ${restoring || busy ? 'disabled' : ''}>${restoring ? 'Restoring' : 'Restore'}</button></div>
+      <p class="small" id="restoreMsg" role="status">${esc(restoreMsg)}</p>
+    </form>
+  </section>`;
+}
+
+async function refreshPack() {
+  pack = await checkUnlock(ls);
+  let seen = null;
+  try { seen = ls && ls.getItem(SEEN_KEY); } catch { seen = null; }
+  if (pack.paid && !pack.offline && seen !== pack.pid) {
+    packNotice = true;
+    try { ls && ls.setItem(SEEN_KEY, pack.pid); } catch { /* private mode */ }
+  }
+  if (view.name === 'home' || view.name === 'parent') render();
+  return pack;
 }
 
 function settingsPanel(l) {
@@ -379,16 +461,29 @@ function settingsPanel(l) {
   return `<section class="panel stack"><h2>Sound and privacy</h2>
     <p class="small"><b>Listen:</b> ${v}</p>
     <p class="small"><b>Say it:</b> ${sayTxt}</p>${chk}${dl}${cloud}
-    <p class="small"><b>Your data:</b> no accounts, no ads, no chat. Progress is kept only in this browser${store.persistent ? '' : ' (not saved: this browser blocks storage, so progress ends when the tab closes)'}. Nothing is sent to Kalpa Labs.</p>
+    <p class="small"><b>Your data:</b> no accounts, no ads, no chat. Progress is kept only in this browser${store.persistent ? '' : ' (not saved: this browser blocks storage, so progress ends when the tab closes)'}. Nothing about your child is sent to Kalpa Labs; only a bought family pack is checked with Kalpa Labs.</p>
     ${view.confirmReset
-    ? `<div class="confirm" role="alert"><p class="small"><b>Delete all Telugu and Hindi progress on this device?</b> Stars, streak and known words go. Tap "Save a copy" first if you may want them back.</p>
+    ? `<div class="confirm" role="alert"><p class="small"><b>Delete all Telugu and Hindi progress on this device?</b> Stars, streak and known words go. Tap "Save a copy" first if you may want them back. A family pack bought on this device stays unlocked.</p>
       <div class="row"><button class="btn ghost" data-act="reset-no">Keep progress</button><button class="btn ghost danger" data-act="reset-yes">Yes, delete progress</button></div></div>`
     : `<div class="row"><button class="btn ghost" data-act="export">Save a copy</button><button class="btn ghost danger" data-act="reset">Reset progress</button></div>`}
   </section>`;
 }
 
 // ---------- events ----------
-app.addEventListener('submit', e => {
+app.addEventListener('submit', async e => {
+  const r = e.target.closest('[data-form="restore"]');
+  if (r) {
+    e.preventDefault();
+    if (restoring) return;
+    const typed = r.querySelector('#pid')?.value || '';
+    restoreTyped = typed; restoring = true; restoreMsg = 'Restoring...'; render();
+    const res = await restoreUnlock(ls, typed);
+    restoring = false;
+    restoreMsg = res.ok ? '' : res.message;
+    if (res.ok) restoreTyped = '';
+    if (res.ok) await refreshPack(); else { view.focus = '#pid'; render(); }
+    return;
+  }
   const f = e.target.closest('[data-form="gate"]');
   if (!f) return;
   e.preventDefault();
@@ -408,6 +503,12 @@ document.addEventListener('click', async e => {
   if (a === 'lang') { state.settings.lang = b.dataset.lang; save(); return render(); }
   if (a === 'plang') { view.lang = b.dataset.lang; return render(); }
   if (a === 'open') return startLesson(b.dataset.id);
+  if (a === 'packcheck') { pack = null; render(); return refreshPack(); }
+  if (a === 'packstart') {
+    packNotice = false;
+    const first = lessons[lang()].find(les => !FREE_LESSONS.includes(les.id)) || lessons[lang()][0];
+    return startLesson(first.id);
+  }
   if (a === 'mode') {
     const l = lang();
     if (b.dataset.mode === 'say' && rec[l] === 'unchecked') {
@@ -451,5 +552,9 @@ document.addEventListener('click', async e => {
     return render();
   }
 });
+
+// A payment or restore in another tab, or the connection coming back, checks the pack again.
+window.addEventListener('storage', e => { if (e.key === 'kalpa-unlock:kids-pack') refreshPack(); });
+window.addEventListener('online', () => { if (pack && pack.offline) refreshPack(); });
 
 boot();

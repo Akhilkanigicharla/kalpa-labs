@@ -165,3 +165,21 @@ label.switch input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:
 /* Parent line and legal links (launch-exposure rows 1, 2 and 17, 22 Dec 2026) */
 .kfoot{max-width:640px;margin:32px auto 24px;padding:0 20px;font-size:14px;line-height:1.5;color:var(--muted,inherit)}
 .kfoot a{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-weight:600}
+
+/* Family pack (22 Dec 2026): locked lessons are marked and quiet on the child's screens; buying is only behind the gate */
+.pack-h{margin-top:32px}
+.pack-note{margin:0 0 8px 4px}
+.lessons.locked{background:color-mix(in srgb,var(--soft) 50%,var(--panel))}
+.lrow.off{cursor:default}
+.lrow.off .glyph{color:var(--muted);background:var(--soft)}
+.lrow.off .name{color:var(--muted)}
+.lock{flex:none;width:20px;height:20px;color:var(--muted)}
+.pack .price{font-size:16px}
+.pack .price b{font:400 26px/1.1 var(--f-display);color:var(--accent);margin-right:4px}
+.pack a:not(.btn){color:var(--accent);font-weight:600}
+.pack .pid{font-family:var(--f-mono);overflow-wrap:anywhere}
+a.btn{display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center}
+.pack input{flex:1;min-width:0;min-height:var(--tap);border-radius:var(--r-m);border:2px solid var(--rule);background:var(--bg);color:var(--fg);padding:0 12px;font-family:var(--f-mono);font-size:17px}
+.pack .row > .btn{flex:none}
+.pack-done{border-color:var(--accent);margin:-16px 0 32px}
+.pack-done h2{color:var(--accent)}

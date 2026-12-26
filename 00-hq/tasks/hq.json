@@ -2921,7 +2921,7 @@
   "role": "rnd-revenue-modeller",
   "checker": "rnd-gate",
   "proof": "every sum shown so it can be checked",
-  "updated": "2026-12-26T12:53:28Z",
+  "updated": "2026-12-26T13:22:44Z",
   "kind": "advice",
   "model": "gemini-3.8-flash",
   "vmodel": "facts_check",

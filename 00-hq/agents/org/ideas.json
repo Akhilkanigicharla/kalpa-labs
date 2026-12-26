@@ -3959,6 +3959,22 @@
    "rice": 0.0,
    "id": "IDEA0247",
    "at": "2026-12-26T22:56:52Z"
+  },
+  {
+   "title": "Automated LLM Task Triage Service",
+   "kind": "service",
+   "why": "With 33 'good' tasks out of 66, there is a clear pattern of successful LLM interactions. A service that automates the triage and validation of these tasks can improve reliability and reduce manual overhead, directly addressing the 'reliability' goal.",
+   "by": "eng-code-reviewer",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 1.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0248",
+   "at": "2026-12-26T23:54:22Z"
   }
  ]
 }

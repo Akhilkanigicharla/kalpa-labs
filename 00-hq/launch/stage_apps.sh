@@ -10,7 +10,7 @@
 #   /apps/api/dodo-checkout, /apps/api/dodo-confirm, /apps/api/dodo-webhook (EU, EEA and UK buyers through Dodo, 22 Dec 2026)
 #   kit-webhook is bundled here too: since 18 Dec it hands app payments to _apps/webhook.mjs, and _apps/ is removed below
 #   @netlify/blobs stays external: Netlify installs it from 00-hq/site/package.json, as for chat.mjs
-#   /pinveil/          PinVeil             (08-microapps/pinveil; free early access, no checkout)
+#   /pinveil/          PinVeil             (08-microapps/pinveil; plans through the app checkout, offers off until Akhil's go)
 #   /apps/tokens.css    the Kalpa design tokens for the pay page (copy of 00-hq/design/tokens.css)
 # Only committed files are copied (git archive), never tests, research, design notes, node_modules or per-app netlify.toml.
 set -euo pipefail
@@ -54,7 +54,7 @@ sed -i '\#/pinveil/#d' "$S/sitemap.xml"
 if [ "${PINVEIL_LIVE:-0}" = 1 ]; then
   P="$S/pinveil"; rm -rf "$P"; mkdir -p "$P"
   git archive HEAD 08-microapps/pinveil | tar -x -C "$P" --strip-components=2
-  rm -rf "$P/test" "$P/design" "$P/netlify.toml" "$P/package.json" "$P/package-lock.json" "$P/README.md" "$P/404.html" "$P/sitemap.xml" "$P/robots.txt"
+  rm -rf "$P/test" "$P/design" "$P/spec" "$P/dev" "$P/security" "$P/examples" "$P/packages" "$P/node_modules" "$P/netlify.toml" "$P/package.json" "$P/package-lock.json" "$P/README.md" "$P/404.html" "$P/sitemap.xml" "$P/robots.txt"
   # Every file in every folder: docs/, status/ and dashboard/ carried the placeholder too (found 25 Dec 2026).
   grep -rl 'pinveil\.netlify\.app' "$P" | xargs -r sed -i 's#https://pinveil\.netlify\.app/#https://kalpalabs.dpdns.org/pinveil/#g'
   grep -q '/pinveil/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/pinveil/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"

@@ -13,6 +13,7 @@ A package that a web page, README or AI draft merely names is not approved until
 | World | Manifest (the approved list) | Production packages on 17 Dec 2026 |
 |---|---|---|
 | HQ site | `00-hq/site/package.json` + lock | 1: `@netlify/blobs` (shared rate limit) |
+| b8 PinVeil | `08-microapps/pinveil/package.json` (dev: `jsdom` 25.0.1, MIT) + `packages/js/package.json`; server code uses the HQ site's `@simplewebauthn/server` (MIT) and `@netlify/blobs` | 0 in the pages (no third-party scripts); CI adds `playwright@1.56.0` (Apache-2.0) and `jsqr@1.4.0` (Apache-2.0) for browser tests only |
 | b2 JobCard (parked) | `02-jobcard/package.json`, `02-jobcard/src/package.json` + locks | 5 web + the Expo app's set |
 | b2 Jyotish | `02-jobcard/apps/jyotish/package.json` + lock | 1: `astronomy-engine` |
 | b2 Photo Studio, Bhasha Kids, b8 Kalpa QR | each app's `package.json` | 0 (no runtime packages) |

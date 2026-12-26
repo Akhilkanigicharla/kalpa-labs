@@ -1,0 +1,5 @@
+{
+  "updated": "2026-12-23",
+  "note": "Edit this file to post an incident: newest first. Each: id, title, status (investigating|identified|monitoring|resolved), impact (minor|major), started (ISO UTC), resolved (ISO UTC or null), updates [{at, text}]. Plain text only: the page never renders HTML from here.",
+  "incidents": []
+}

@@ -34,8 +34,7 @@ Standard library only (git + the GitHub REST API). Prints no tokens.
 """
 from __future__ import annotations
 
-import argparse, csv, datetime as dt, fnmatch, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.parse
-import urllib.request
+import argparse, csv, datetime as dt, fnmatch, hashlib, json, os, re, subprocess, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
@@ -44,6 +43,7 @@ sys.path.insert(0, os.path.join(ROOT, "00-hq", "tools"))
 import runner  # noqa: E402  (free-model routes, daily quotas, call())
 import build_tasks as B, second_try, ui_rules  # noqa: E402  (the free builder: queued company work, not only site findings)
 from findings import github_ideas, lighthouse_lines, run_lines  # noqa: E402,F401
+from reserve import reserve_release  # noqa: E402  (Akhil's one-deploy release of the kept-back deploy)
 
 POLICY = os.path.join(HERE, "policy.json")
 CONTROL = os.path.join(HERE, "control.json")
@@ -757,7 +757,7 @@ def classify(commits, pol, ctl):
     return auto, held
 
 
-def budget_ok(pol, rows=None, today=None):
+def budget_ok(pol, rows=None, today=None, release=None):
     import deploy_budget as B
     today = today or now().astimezone(IST).date()
     rows = B.read_rows(DEPLOYS) if rows is None else rows
@@ -765,9 +765,10 @@ def budget_ok(pol, rows=None, today=None):
     left_after = r["deploys_left"] - 1
     if r["code"] != 0:
         return False, f"Netlify budget says {r['verdict']} ({r['used']}/{r['cap']} credits)", r
-    if left_after < pol["deploy"]["reserve_deploys"]:
-        return False, f"only {r['deploys_left']} deploys left this month; {pol['deploy']['reserve_deploys']} kept for Akhil", r
-    return True, f"{r['deploys_left'] - 1} deploys left after this one", r
+    if left_after < pol["deploy"]["reserve_deploys"]:  # Akhil's word (reserve.py) may spend the kept-back one, never past the cap
+        if not (release and r["deploys_left"] >= 1):
+            return False, f"only {r['deploys_left']} deploys left this month; {pol['deploy']['reserve_deploys']} kept for Akhil", r
+    return True, f"{r['deploys_left'] - 1} deploys left after this one" + (f" (kept-back one, on {str(release['by'])[:120]})" if left_after < pol["deploy"]["reserve_deploys"] else ""), r
 
 
 def plan(pol, ctl, st, head, staged_same, commits, rows=None, today=None):
@@ -784,7 +785,7 @@ def plan(pol, ctl, st, head, staged_same, commits, rows=None, today=None):
     if last_auto and not any(c.get("by_go") for c in auto) and \
             (today - dt.date.fromisoformat(last_auto)).days < pol["deploy"]["min_days_between"]:
         return {"action": "wait", "why": f"last automatic deploy {last_auto}; at most one every {pol['deploy']['min_days_between']} days"}
-    ok, why, _ = budget_ok(pol, rows, today)
+    ok, why, _ = budget_ok(pol, rows, today, release=reserve_release(ctl, now()))
     if not ok:
         return {"action": "wait", "why": why}
     return {"action": "go", "why": why, "auto": [c["subject"][:90] for c in auto], "head": head}
@@ -827,11 +828,10 @@ def cmd_record(a, env):
         w.writerow([today, pol["deploy"]["site_name"], a.deploy_id, why, 15])
     if not a.rolled_back_to:
         st.update(last_deployed_commit=a.sha, last_deploy_id=a.deploy_id, last_deploy_at=iso(now()), last_auto_deploy_date=today)
-        if ctl.get("go_at"):
-            ctl.pop("go_at", None)
-            save(CONTROL, ctl)
-    st.setdefault("history", []).append({"at": iso(now()), "sha": a.sha, "deploy": a.deploy_id, "rolled_back_to": a.rolled_back_to})
-    st["history"] = st["history"][-50:]
+    drop = [k for k in ("go_at", "reserve_release") if k in ctl and (k != "go_at" or not a.rolled_back_to)]
+    if drop:  # a made deploy (kept or rolled back) uses Akhil's one reserve release; the go only when it stays live
+        save(CONTROL, {k: v for k, v in ctl.items() if k not in drop})
+    st["history"] = (st.get("history", []) + [{"at": iso(now()), "sha": a.sha, "deploy": a.deploy_id, "rolled_back_to": a.rolled_back_to}])[-50:]
     save(STATE, st)
     return 0
 

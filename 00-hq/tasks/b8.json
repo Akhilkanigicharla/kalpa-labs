@@ -677,8 +677,13 @@
   "role": "mkt-social-reddit",
   "checker": "mkt-gate",
   "proof": "every place carries its rule from the file",
-  "updated": "2026-12-26T09:55:24Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T10:03:12Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "From `00-hq/marketing/launch/places-to-post.md`, the file lists 19 subreddits under `# Reddit`, but it does not state each subreddit's posting rules. The only rule in the file is at the top:\n\n\"Each place's rules must be read before posting; nothing is posted without Akhil's OK (rule 9).\"\n\nBecause the file does not state whether showing our own work is allowed or what each community's specific rule is, both are **UNKNOWN** for every subreddit below until checked directly on Reddit.\n\n### Subreddits in `places-to-post.md`\n\nGroup 1 (Maker and side-project communities):\n- `/r/SideProject` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/IMadeThis` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/buildinpublic` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/AlphaandBetausers` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/Design_Critiques` — Rule in file: **UNKNOWN** (read rules before posting)\n\nGroup 2 (Startup and SaaS communities):\n- `/r/indiehackers` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/microsaas` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/SaaS` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/Startups` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/RoastMyStartup` — Rule in file: **UNKNOWN** (read rules before posting)\n\nGroup 3 (Business and entrepreneurship communities):\n- `/r/Entrepreneur` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/EntrepreneurRideAlong` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/IndieBiz` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/SmallBusiness` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/thesidehustle` — Rule in file: **UNKNOWN** (read rules before posting)\n\nGroup 4 (Promo and niche communities):\n- `/r/plugyourproduct` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/shamelessplug` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/Coupons` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/LadyBusiness` — Rule in file: **UNKNOWN** (read rules before posting)\n\n---\n\n### Non-selling drafts for the best two\n\n#### 1. `/r/SideProject`\nTitle: I made a short map video tool to animate routes without manual keyframing\n\nBody:\nHi everyone, I am Akhil from Kalpa Labs in Hyderabad. I have been working on Map Story, a small tool for turning route or location data into clean map videos.\n\nI wanted a faster way to show a trip or delivery path without spending hours in a video editor. Here is a short sample video I made with it: [ATTACH_VIDEO]\n\nI am not selling anything in this post. I would love honest feedback on two things:\n1. Is the pacing easy to follow, or does the camera move too fast?\n2. Are the labels readable on a phone screen?\n\nThanks for taking a look.\n\n*(Note: Read `/r/SideProject` rules on Reddit before posting. If you mention the Map Story skill in comments, state that it requires a paid Claude plan with code execution turned on.)*\n\n#### 2. `/r/IMadeThis`\nTitle: I made a map animation video from scratch to test a new workflow\n\nBody:\nHi all, I am Akhil, founder of Kalpa Labs. I built a small workflow called Map Story to generate animated map videos from simple route inputs, and I wanted to share one of the test clips here: [ATTACH_VIDEO]\n\nMy goal was to keep the map clean and easy to read on mobile. No links or pitch here, just sharing what I made and hoping to get a few pairs of eyes on the visual style.\n\nWhat would you change about the colors or text size?\n\n*(Note: Read `/r/IMadeThis` rules on Reddit before posting. Nothing is posted without Akhil's OK.)*",
+   "gemini-4-hydrogen"
+  ]
  },
  {
   "id": "W-first-sales-lead-research",
@@ -696,7 +701,9 @@
   "created": "2026-12-25T12:35:28+00:00",
   "role": "sales-lead-research",
   "checker": "sales-deal-desk",
-  "proof": "ten ranked rows, each reason from a file"
+  "proof": "ten ranked rows, each reason from a file",
+  "updated": "2026-12-26T10:05:57Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-sales-partnerships",

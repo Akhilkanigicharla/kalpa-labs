@@ -8,7 +8,7 @@ Free tools only: Pillow (gradient studio cards + real product screenshots) + edg
 """
 from __future__ import annotations
 
-import argparse, asyncio, pathlib, re, shutil, subprocess, tempfile, textwrap
+import argparse, asyncio, pathlib, re, shutil, subprocess, sys, tempfile, textwrap
 
 SCENE_RE = re.compile(r"^SCENE\s+(\d+)\s*\((\d+)\s*-\s*(\d+)s\)\s*:\s*SAY:\s*(.*?)\s*\|\s*SHOW:\s*(.+)$", re.I)
 CAPTION_RE = re.compile(r"^CAPTION:\s*(.+)$", re.I)
@@ -171,7 +171,11 @@ def synth_audio(text: str, out_path: pathlib.Path, voice: str, use_tts: bool) ->
     except Exception as exc:  # noqa: BLE001
         errors.append(f"edge-tts: {type(exc).__name__}: {exc}")
     try:
-        from gtts import gTTS  # noqa: PLC0415
+        try:
+            from gtts import gTTS  # noqa: PLC0415
+        except ImportError:
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "gTTS==2.5.4"], check=True)
+            from gtts import gTTS  # noqa: PLC0415
         gTTS(text=text, lang="en", tld="co.in").save(str(out_path))
         if out_path.exists() and out_path.stat().st_size > 0:
             return out_path, "gtts"

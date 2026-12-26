@@ -1204,19 +1204,21 @@
   ],
   "created": "2026-12-27T00:00:00Z",
   "recurring": "goldfish",
-  "updated": "2026-12-26T21:22:04Z",
+  "updated": "2026-12-26T21:55:41Z",
   "kind": "review",
-  "model": "gemma-4-31b-it",
-  "vmodel": "gate",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
   "role": "content-syllabus-verifier",
-  "lint_last": [
-   "needs at least 2 source link(s) (https://...), found 0"
-  ],
-  "tries": 1,
-  "vigil_notes": "FIX:\n- needs at least 2 source link(s) (https://...), found 0",
-  "draft_prev": "Risk rules in the provided text are incomplete.\n\n1. Stop-loss: UNVERIFIED. Fix: Add explicit stop-loss limits.\n2. Daily loss cap: UNVERIFIED. Fix: Define a maximum daily loss.\n3. Strict gate (L15): The text does not define the criteria. Fix: List the gate requirements.\n4. Small live capital (L15): The text does not quantify the amount. Fix: Set a hard limit for live capital.\n5. Paper trading (L15): The text does not list a success metric for the 90-day run. Fix: Define the target result.",
-  "best_rank": -1,
-  "last_error": "no model answered"
+  "tries": 2,
+  "vigil_notes": "FIX:\n- raise complete (scored 2 of 5)",
+  "draft_prev": "Risk rules in the provided text are incomplete.\n\n1. Stop-loss: UNVERIFIED. Fix: Add explicit stop-loss limits.\n2. Daily loss cap: UNVERIFIED. Fix: Define a maximum daily loss.\n3. Strict gate (L16): The text does not define the criteria. Fix: List the gate requirements.\n4. Small live capital (L16): The text does not quantify the amount. Fix: Set a hard limit for live capital.\n5. Paper trading (L16): The text does not list a success metric for the 90-day run. Fix: Define the target result.\n\nSources:\n- https://algotest.in/blog/algo-trading-software-price-in-india.md\n- https://www.nseindia.com/static/market-data/nse-data-policy",
+  "best_rank": 15,
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  }
  },
  {
   "id": "R-b7-security-20261227",

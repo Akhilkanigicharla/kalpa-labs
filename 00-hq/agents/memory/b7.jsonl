@@ -71,3 +71,4 @@
 {"at": "2026-12-25T09:29Z", "task": "R-b7-desk-fundamentals-20261225", "lesson": "Editor rejected 'Research desk: company figures and filings for the 5 paper names': free editor (openai/gpt-oss-20b): The draft contains dates and filings that are not verified against the provided fact sheet and should be marked UNVERIFIED or corrected."}
 {"at": "2026-12-25T09:50Z", "task": "R-b7-desk-technicals-20261225", "lesson": "Editor rejected 'Research desk: trend facts for the 5 paper names': free editor (openai/gpt-oss-20b): Draft references the momentum reset rule and omits the required phrase “past data, not a forecast.”"}
 {"at": "2026-12-26T19:53Z", "task": "R-b7-goldfish-20261227", "lesson": "Vigil asked: needs at least 2 source link(s) (https://...), found 0"}
+{"at": "2026-12-26T21:55Z", "task": "R-b7-goldfish-20261227", "lesson": "Vigil asked: raise complete (scored 2 of 5)"}

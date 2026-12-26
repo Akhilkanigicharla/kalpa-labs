@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T14:55:34Z",
+ "at": "2026-12-26T15:24:42Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -573,8 +573,8 @@
    "agent": "Store listing specialist",
    "role": "mkt-store-listing",
    "dept": "marketing",
-   "stars": null,
-   "n": 0,
+   "stars": 3.5,
+   "n": 1,
    "rejected": 0
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T14:55:34Z",
+ "updated": "2026-12-26T15:24:42Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -915,7 +915,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.48,
+   "score": 3.49,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -1359,7 +1359,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.33,
+   "score": 3.34,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1419,7 +1419,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.0,
-   "score": 3.24,
+   "score": 3.25,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -1695,7 +1695,7 @@
    "tasks": 33,
    "good": 12,
    "stars": 3.5,
-   "score": 3.3,
+   "score": 3.31,
    "rank_score": 0.2219,
    "provisional": false,
    "action": "keep",
@@ -1716,11 +1716,11 @@
   "mkt-store-listing": {
    "name": "Store listing specialist",
    "dept": "marketing",
-   "tasks": 0,
-   "good": 0,
+   "tasks": 1,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.43,
-   "rank_score": 0.0,
+   "score": 3.57,
+   "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2265,7 +2265,7 @@
   "security": 0.395,
   "design": 0.898,
   "content": 0.662,
-  "marketing": 0.612,
+  "marketing": 0.614,
   "sales": 0.612,
   "customer": 0.516,
   "finance": 0.5,

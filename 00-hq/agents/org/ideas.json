@@ -3843,6 +3843,22 @@
    "rice": 0.0,
    "id": "IDEA0240",
    "at": "2026-12-26T13:29:16Z"
+  },
+  {
+   "title": "Automated Code Review Bot",
+   "kind": "app",
+   "why": "The Code reviewer role has low activity (1 task, 0 good) and the LLM role has a 50% success rate (33/66). An automated bot using the LLM model can increase reliability and scale reviews without manual intervention, addressing the low 'good' count in manual reviews.",
+   "by": "eng-code-reviewer",
+   "reach": 200.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0241",
+   "at": "2026-12-26T15:24:43Z"
   }
  ]
 }

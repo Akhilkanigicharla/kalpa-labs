@@ -7401,8 +7401,13 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/marketing/brands/b4.json"
   ],
-  "updated": "2026-12-26T00:53:56Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T01:25:37Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "I need the content of the campaign card to know how many posts there are and what each post’s hook is. Could you provide the text of **00‑hq/knowledge/marketing/cards/M‑b4‑tab‑lifeboat‑2026w52.md**?",
+   "openai/gpt-oss-20b"
+  ]
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-telugu",
@@ -7427,7 +7432,9 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-copy.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-26T01:28:41Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-hindi",

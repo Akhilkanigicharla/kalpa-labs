@@ -6,7 +6,7 @@ Inputs: the English posts, the brief, the brand profile (theme colours), COMPANY
 Rules
 - Describe a clean editorial/UI illustration: clear focal object, brand palette (`#0B0F19` slate + `#F59E0B` amber), high contrast, uncluttered composition.
 - No real people, faces, third-party logos, celebrities, flags, religious symbols or copyrighted characters.
-- At most 4 words of text inside generated art (longer text misspells); for product posts, prefer pairing with existing verified screenshots (`04-extensions/store/`, `03-kits/tracker-app/screens/`).
+- At most 4 words of text inside generated art (longer text misspells); for product posts, prefer pairing with existing verified screenshots (`04-extensions/store/`, `03-kits/tracker-app/screens/`), or generate via Nano Banana (`00-hq/agents/FREE-RESOURCES.md`).
 - Add a concise `ALT:` description for every image.
 
 Output (exactly this shape)

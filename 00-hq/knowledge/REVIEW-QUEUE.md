@@ -19,4 +19,4 @@
 | 12 | [R-b5-seo-20261225](R-b5-seo-20261225.md) SEO page draft for Telugu Deals: next 'todo' row in the content plan | b5 | Sutra | 5/5/5/5 |  | 1 d |
 | 13 | [R-b6-insight-20261225](R-b6-insight-20261225.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 1 d |
 | 14 | [K176](K176.md) A348 check: Telugu and Hindi text of the privacy page | b1 | Quill | - |  | 29 d |
-| 15 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 51 d |
+| 15 | [K004](K004.md) BotBhai objection handling: the 12 things a Hyderabad salon owner will | b1 | Kavi | - |  | 52 d |

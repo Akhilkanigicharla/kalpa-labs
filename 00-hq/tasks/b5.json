@@ -1185,5 +1185,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: AI prompt workbook, raw material: 50 everyday jobs at work and home where an AI chat helps, for each the weak request most people type, what is missing from it, and how to check the answer. No app or company names in titles, no private data in the examples.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 7 Mar, buyer check 10 Mar, shown to Akhil 12 Mar.",
   "status": "todo",
   "created": "2026-12-26T02:47:31+00:00"
+ },
+ {
+  "id": "OW-book-19-icons",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Book 19 of 22: Learn-to-draw icons book. Publish 7 Mar 2027, only after Akhil's yes",
+  "details": "From the open-work list (the brain handed it out). Steps: Learn-to-draw simple icons book, raw material: 300 everyday objects in 12 groups that can be drawn with 5 simple strokes or fewer, each with the first three shapes to draw. No logos, brands or characters.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
+  "status": "todo",
+  "created": "2026-12-26T02:47:35+00:00"
  }
 ]

@@ -2,7 +2,7 @@
  "calls": {
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 2,
   "GEMINI_API_KEY|gemma-4-31b-it": 2,
-  "ZAI_API_KEY|glm-4.7-flash": 3
+  "ZAI_API_KEY|glm-4.7-flash": 4
  },
  "date": "2026-12-26",
  "google_date": "2026-12-26",
@@ -13,6 +13,11 @@
    4591,
    286,
    0
+  ],
+  "ZAI_API_KEY|glm-4.7-flash": [
+   3257,
+   219,
+   2
   ]
  }
 }

@@ -1169,7 +1169,7 @@
   "owner": "Pramana",
   "title": "Statistics check: the main number in the final gold bot report",
   "details": "Follow your SOP for the headline profit figure in the report. Count every version tried before this one was picked. Research only: no trading advice, and nothing is changed in the bot.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "07-trading/research/final-gold-bot-2026-12-23.md"
   ],
@@ -1179,12 +1179,15 @@
   "playbook": "statistician",
   "kind": "reasoning",
   "context_chars": 30000,
-  "updated": "2026-12-26T12:53:01Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Claim: Profit, costs twice (v2.0): $10,775 (07-trading/research/final-gold-bot-2026-12-23.md)\n\nChain:\n- Measured total profit for v2.0.\n- Used 9 years of data (2017-2026).\n- Compared v2.0 to v1.9 (2 versions).\n- Ran 8 trial checks (T0111-T0118).\n- Simulated 5,000 Monte Carlo paths to rule out chance.\n- No missing data in the 2017-2026 period.\n\nEffect and range: $10,775 total; $1,085 annual; Monte Carlo one-year range -$1,705 to $3,969.\n\nWeakest link: Slippage-sensitive edge.\n\nNext test: 30 days, live broker data, annualized profit > $694.\n\nVerdict: HOLDS - Long-term backtest and 5,000 Monte Carlo paths support the figure, though the margin remains slim.\n\nSources: `07-trading/research/final-gold-bot-2026-12-23.md`",
-   "gemma-4-26b-a4b-it"
-  ]
+  "updated": "2026-12-26T13:21:55Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b7-stat-check-20261226.md"
  }
 ]

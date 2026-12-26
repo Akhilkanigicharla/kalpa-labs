@@ -3443,6 +3443,38 @@
    "rice": 0.0,
    "id": "IDEA0215",
    "at": "2026-12-26T02:29:15Z"
+  },
+  {
+   "title": "LLM Output Quality Assurance Process",
+   "kind": "reliability",
+   "why": "The LLM and ML engineer is the most active role (66 tasks) but has the lowest star rating (3.0) and a 50% success rate (33/66 good), indicating a critical need for quality control to ensure BotBhai and API reliability.",
+   "by": "eng-code-reviewer",
+   "reach": 0.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0216",
+   "at": "2026-12-26T02:58:52Z"
+  },
+  {
+   "title": "API/Integration Productization Pipeline",
+   "kind": "process",
+   "why": "There is a massive disconnect between LLM/ML production (66 tasks) and API/Integration engineering activity (0-1 tasks), suggesting that ML models are not being effectively converted into stable, sellable APIs.",
+   "by": "eng-code-reviewer",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0217",
+   "at": "2026-12-26T02:58:52Z"
   }
  ]
 }

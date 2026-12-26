@@ -792,7 +792,7 @@
   "role": "eng-performance",
   "checker": "eng-code-reviewer",
   "proof": "file sizes measured, not guessed",
-  "updated": "2026-12-26T20:53:19Z",
+  "updated": "2026-12-26T21:21:45Z",
   "kind": "code",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -805,7 +805,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- Add before/after numbers (e.g., \"JSON size: 500KB -> 100KB\").\n- List budget (e.g., \"Target: <1MB\").\n- Verify file weights (run `ls -lh` or `du`).\n- Add test plan (e.g., \"Run Lighthouse on a cheap phone profile\").",
   "draft_prev": "No. The page preloads a world map JSON file, which will likely lag or crash a cheap phone.\n\nTotal weight: UNVERIFIED\nBudget: UNVERIFIED\n\nHeaviest files (predicted by type):\n1. /map-story/data/world-v1.json (UNVERIFIED)\n2. /map-story/studio.js (UNVERIFIED)\n3. /map-story/ms.css (UNVERIFIED)\n4. /region.js (UNVERIFIED)\n5. /tap.js (UNVERIFIED)\n\nChanges to save most:\n1. Simplify coordinates in world-v1.json to reduce file size.\n2. Combine tokens.css, ms.css, and tap.css into one file.\n3. Remove the preload link for world-v1.json and fetch it only when the studio starts.",
-  "best_rank": 15
+  "best_rank": 15,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-mkt-email",

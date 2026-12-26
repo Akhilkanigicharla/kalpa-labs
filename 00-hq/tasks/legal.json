@@ -2183,19 +2183,21 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-27T00:00:00Z",
   "source_task": "R-b4-outreach-20261227",
-  "updated": "2026-12-26T21:53:09Z",
+  "updated": "2026-12-26T22:23:18Z",
   "model": "gemma-4-31b-it",
-  "vmodel": "facts_check",
-  "lint_last": [
-   "no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'"
-  ],
+  "vmodel": "glm-4.7-flash",
   "tries": 1,
-  "vigil_notes": "FIX:\n- no findings listed: list them as '1. P0 · L<id> · \"quote\" · Rule · Fix', or write 'No issues found against checks L1-L30'",
-  "draft_prev": "Scope: R-b4-outreach-20261227.md · Outreach drafts for Tab Lifeboat (first-10-customers plan)\nFindings:\nNone\n\nFacts check: match\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
-  "best_rank": -1
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-R-b4-outreach-20261227.md"
  },
  {
   "id": "L-W-first-rnd-experiment",
@@ -2214,7 +2216,7 @@
   "status": "todo",
   "created": "2026-12-27T00:00:00Z",
   "source_task": "W-first-rnd-experiment",
-  "updated": "2026-12-26T21:55:55Z",
+  "updated": "2026-12-26T22:24:04Z",
   "last_error": "no model answered"
  },
  {

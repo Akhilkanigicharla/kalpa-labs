@@ -1,0 +1,11 @@
+# Once a day, ten minutes after the crypto day closes (00:00 UTC = 5:30 AM IST). Persistent = catch up after a reboot.
+[Unit]
+Description=Kalpa crypto practice bot, daily
+
+[Timer]
+OnCalendar=*-*-* 00:10:00 UTC
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target

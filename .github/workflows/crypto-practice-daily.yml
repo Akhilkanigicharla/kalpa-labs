@@ -1,0 +1,57 @@
+# Daily line from the Kalpa crypto PRACTICE bot to Akhil's private Telegram (pretend money, no orders).
+# READ-ONLY on the server: it only reads the bot's status and pretend trades. The Telegram token stays in GitHub.
+# Clock: the bot works in UTC (a crypto day ends 00:00 UTC = 5:30 AM IST) and its line is written in IST by the bot.
+name: crypto-practice-daily
+on:
+  schedule:
+    - cron: "35 3 * * *"   # 9:05 AM IST; the bot records the day at 5:40 AM IST
+  workflow_dispatch:
+  push:
+    branches: [crypto-practice-bot]
+    paths: [".github/workflows/crypto-practice-daily.yml"]
+permissions: { contents: read }
+concurrency: { group: crypto-practice-daily, cancel-in-progress: false }
+jobs:
+  line:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read the practice status (read-only)
+        env: { KEY: "${{ secrets.ORACLE_SSH_KEY }}", HOST: "${{ vars.ORACLE_HOST }}", U: "${{ vars.ORACLE_USER || 'ubuntu' }}" }
+        run: |
+          set -uo pipefail
+          echo "::add-mask::$HOST"
+          [[ "$HOST" =~ ^[0-9]{1,3}(\.[0-9]{1,3}){3}$ ]] || { echo "::error::ORACLE_HOST variable missing"; exit 1; }
+          [ -n "$KEY" ] || { echo "::error::ORACLE_SSH_KEY secret missing"; exit 1; }
+          install -m 700 -d ~/.ssh; printf '%s\n' "$KEY" > ~/.ssh/k; chmod 600 ~/.ssh/k
+          ssh-keyscan -T 20 "$HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          ssh -i ~/.ssh/k -o BatchMode=yes -o ConnectTimeout=20 "$U@$HOST" 'bash -s' > out.txt <<'REMOTE' || true
+          D=/var/lib/kalpa-crypto
+          age=$(( ( $(date +%s) - $(sudo stat -c %Y $D/status.txt 2>/dev/null || echo 0) ) / 3600 ))
+          echo "AGE_HOURS=$age"
+          sudo cat $D/status.txt 2>/dev/null
+          day=$(sudo tail -n 1 $D/equity.csv 2>/dev/null | cut -d, -f2)
+          n=$(sudo grep -c ",$day," $D/trades.csv 2>/dev/null || true)
+          echo "Pretend trades on the last recorded day: ${n:-0}."
+          # clock facts for this log only (lines starting INFO are not sent)
+          echo "INFO server now utc: $(date -u '+%F %T')  server zone: $(timedatectl show -p Timezone --value 2>/dev/null)"
+          echo "INFO timer: $(systemctl show kalpa-crypto.timer -p LastTriggerUSec -p NextElapseUSecRealtime 2>/dev/null | tr '\n' ' ')"
+          echo "INFO last equity rows: $(sudo tail -n 2 $D/equity.csv 2>/dev/null | cut -d, -f1-4 | tr '\n' ' ')"
+          REMOTE
+          rm -f ~/.ssh/k
+          age="$(sed -n 's/^AGE_HOURS=//p' out.txt)"
+          if [ -z "$age" ]; then echo "Crypto practice bot: the server did not answer today." > msg.txt
+          elif [ "$age" -gt 36 ]; then echo "Crypto practice bot: nothing recorded for $age hours. It needs a look." > msg.txt
+          else grep -v -E '^(AGE_HOURS=|INFO )' out.txt > msg.txt; fi
+          grep '^INFO ' out.txt || true
+          cat msg.txt
+      - name: Telegram (private chat)
+        env:
+          TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+        run: |
+          [ -n "$TOKEN" ] || { echo "no TELEGRAM_BOT_TOKEN, skipped"; exit 0; }
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT}" --data-urlencode "text@msg.txt")
+          echo "telegram answered $code"
+          [ "$code" = "200" ] || { echo "::error::Telegram did not accept the message"; exit 1; }

@@ -118,6 +118,19 @@
     "https://www.promptfoo.dev/docs/integrations/github-action/"
    ],
    "history": []
+  },
+  "IDEA0242": {
+   "title": "Automated PR evaluation pipeline with static analysis and LLM unit test validation",
+   "owner": "eng-code-reviewer",
+   "component": "reliability",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-26T18:27:15Z",
+   "rice": 100.0,
+   "sources": [
+    "https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python"
+   ],
+   "history": []
   }
  },
  "incidents": [],

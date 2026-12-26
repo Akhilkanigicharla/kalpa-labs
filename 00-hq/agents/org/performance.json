@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T17:53:57Z",
+ "at": "2026-12-26T18:27:14Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -149,8 +149,8 @@
    "agent": "Experiment designer",
    "role": "rnd-experiment",
    "dept": "rnd",
-   "stars": null,
-   "n": 0,
+   "stars": 3.5,
+   "n": 1,
    "rejected": 0
   },
   {
@@ -173,7 +173,7 @@
    "agent": "R&D reviewer",
    "role": "rnd-gate",
    "dept": "rnd",
-   "stars": 3.0,
+   "stars": 3.5,
    "n": 16,
    "rejected": 13
   },
@@ -373,7 +373,7 @@
    "agent": "Security compliance",
    "role": "sec-compliance",
    "dept": "security",
-   "stars": 3.0,
+   "stars": 3.5,
    "n": 3,
    "rejected": 2
   },
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T17:53:57Z",
+ "updated": "2026-12-26T18:27:14Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -999,7 +999,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.21,
+   "score": 3.22,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1080,11 +1080,11 @@
   "rnd-experiment": {
    "name": "Experiment designer",
    "dept": "rnd",
-   "tasks": 0,
-   "good": 0,
+   "tasks": 1,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.44,
-   "rank_score": 0.0,
+   "score": 3.58,
+   "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1118,7 +1118,7 @@
    "dept": "rnd",
    "tasks": 16,
    "good": 3,
-   "stars": 3.0,
+   "stars": 3.5,
    "score": 3.25,
    "rank_score": 0.0659,
    "provisional": false,
@@ -1299,7 +1299,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.21,
+   "score": 3.22,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1371,7 +1371,7 @@
    "tasks": 13,
    "good": 4,
    "stars": 3.0,
-   "score": 3.16,
+   "score": 3.17,
    "rank_score": 0.1268,
    "provisional": false,
    "action": "keep",
@@ -1418,7 +1418,7 @@
    "dept": "security",
    "tasks": 3,
    "good": 1,
-   "stars": 3.0,
+   "stars": 3.5,
    "score": 3.25,
    "rank_score": 0.0615,
    "provisional": true,
@@ -1899,7 +1899,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.0,
-   "score": 3.21,
+   "score": 3.22,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1911,7 +1911,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.52,
+   "score": 3.53,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -1923,7 +1923,7 @@
    "tasks": 1,
    "good": 1,
    "stars": 3.5,
-   "score": 3.52,
+   "score": 3.53,
    "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
@@ -1935,7 +1935,7 @@
    "tasks": 2,
    "good": 0,
    "stars": 3.0,
-   "score": 3.14,
+   "score": 3.15,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2259,7 +2259,7 @@
  "dept_mean": {
   "exec": 0.511,
   "product": 0.408,
-  "rnd": 0.524,
+  "rnd": 0.528,
   "eng": 0.431,
   "quality": 0.429,
   "security": 0.395,

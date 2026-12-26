@@ -33,6 +33,7 @@ node core/fallback.test.js
 node core/billing.test.js
 NO_DELAY=1 node core/functions/webhook.test.js
 NO_DELAY=1 node core/functions/small-faults.test.js   # faults found by the 155 code checks: complaint alert, double invoice, paise, erase, swapped prices
+NO_DELAY=1 node core/functions/waprovider.test.js   # provider layer: Meta direct, 360dialog, Twilio (signatures, repeats, 24 h window)
 NO_DELAY=1 node core/functions/flow.test.js
 NO_DELAY=1 node core/functions/agents.test.js
 NO_DELAY=1 node core/functions/hardening.test.js

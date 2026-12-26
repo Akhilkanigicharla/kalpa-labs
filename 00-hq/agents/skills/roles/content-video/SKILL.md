@@ -33,3 +33,7 @@ Route `mkt_reel` in `00-hq/agents/runner.py` (best free model for this kind firs
 - Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
 - Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
 - Domain tools: `blader/humanizer`, `ai4bharat/indic-parler-tts`, `00-hq/tools/ffmpeg_skill.sh`, `render_reel.py`, `NotebookLM`.
+
+## Autonomous Factory Playbook: Automated MP4 Reel Production
+- Write Natya scripts strictly to `00-hq/agents/sops/mkt-reel.md` (`On-screen text: "3-6 words"`, real screenshot path, `<= 95` spoken words).
+- Render via `00-hq/marketing/autopilot/render_reel.py` (`gTTS` `en-IN` + `ffmpeg` Ken Burns + `-af loudnorm`) and `01-botbhai/botbhai/social/sfx.py`.

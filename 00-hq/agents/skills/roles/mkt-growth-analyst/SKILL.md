@@ -37,3 +37,7 @@ Route `advice` in `00-hq/agents/runner.py` (best free model for this kind first,
 - Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
 - Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
 - Domain tools: `mvanhorn/last30days-skill` (`whatpeoplesay.py`), `render_reel.py`, `00-hq/marketing/ig_lint.py`, `Nano Banana`, `Google Search Console` / `Trends`.
+
+## Autonomous Factory Playbook: Funnel Attribution & CRO
+- Tag every outbound link via `00-hq/marketing/autopilot/links.py` (`utm_source`, `utm_campaign`) to trace which reel/post drives installs and checkouts.
+- Run weekly funnel audits (Visits -> Installs/Signups -> Checkouts -> Sales) and surface the top drop-off fix.

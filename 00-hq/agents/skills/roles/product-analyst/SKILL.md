@@ -32,3 +32,7 @@ Route `reasoning` in `00-hq/agents/runner.py` (best free model for this kind fir
 - Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
 - Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
 - Domain tools: `PostHog/posthog` funnel metrics, `mvanhorn/last30days-skill` demand signals, `00-hq/design/UX-PATTERNS.md`.
+
+## Autonomous Factory Playbook: Activation & Conversion Telemetry
+- Measure 60-second time-to-first-value, activation rate, and checkout drop-off across all 8 worlds.
+- Replace unverified guesses in `scorecard.json` with real store/site telemetry checks.

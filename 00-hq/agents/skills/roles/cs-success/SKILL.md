@@ -31,3 +31,7 @@ Route `advice` in `00-hq/agents/runner.py` (best free model for this kind first,
 - Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
 - Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
 - Domain tools: `00-hq/brain/kb_build.py`, `NotebookLM` FAQ synthesis, `00-hq/marketing/autopilot/` reply templates.
+
+## Autonomous Factory Playbook: Activation & Winback Retention
+- Trigger helpful day-1 and day-7 check-ins for opted-in users via `00-hq/marketing/autopilot/` approval cards.
+- Capture top user friction from support/replies and feed it directly into `product-pm-*` and `eng-*` fix queues.

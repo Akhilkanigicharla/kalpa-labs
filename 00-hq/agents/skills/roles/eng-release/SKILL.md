@@ -32,3 +32,7 @@ Route `review` in `00-hq/agents/runner.py` (best free model for this kind first,
 - Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
 - Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
 - Domain tools: `Graphify-Labs/graphify`, `multica-ai/andrej-karpathy-skills`, `microsoft/playwright-mcp`, `00-hq/tools/eng_check.py`.
+
+## Autonomous Factory Playbook: Store & Marketplace Release Ops
+- Automate Chrome Web Store (`tab-lifeboat-store.yml` via `CWS_SERVICE_ACCOUNT_JSON`), Firefox Add-ons, and GitHub Pages releases.
+- Verify version bumps, store privacy justifications, and post-deploy smoke checks (`00-hq/launch/smoke.py`).

@@ -37,3 +37,7 @@ Route `copy` in `00-hq/agents/runner.py` (best free model for this kind first, t
 - Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
 - Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
 - Domain tools: `00-hq/design/DESIGN-POLISH.md`, `00-hq/design/UI-155.md`, `Nano Banana` visuals, `00-hq/design/polishcheck.mjs`.
+
+## Autonomous Factory Playbook: 60-Second Onboarding & Microcopy
+- Ensure every product opens with a 1-tap demo/first-action state (no empty-state dead ends or signup walls on free tools).
+- Keep all CTAs, error messages, and empty states plain, specific, and mobile-first (390 px).

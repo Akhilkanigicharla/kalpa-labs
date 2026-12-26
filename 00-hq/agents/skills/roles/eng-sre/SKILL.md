@@ -33,3 +33,7 @@ Route `code` in `00-hq/agents/runner.py` (best free model for this kind first, t
 - Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
 - Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
 - Domain tools: `Graphify-Labs/graphify`, `multica-ai/andrej-karpathy-skills`, `microsoft/playwright-mcp`, `00-hq/tools/eng_check.py`.
+
+## Autonomous Factory Playbook: Self-Healing CI & Zero-Downtime Ops
+- When a workflow fails after a data/rate update, inspect the exact failed job log, open a minimal targeted PR fixing the stale assertion/config, and never skip or weaken assertions.
+- Keep Oracle services (`kalpa-brain.service`, `n8n`) monitored via `BRAIN_HOST` (`129.159.237.246`) and alert on budget/429 exhaustion.

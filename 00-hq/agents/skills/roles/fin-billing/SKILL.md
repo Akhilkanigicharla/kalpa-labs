@@ -32,3 +32,7 @@ Route `extract` in `00-hq/agents/runner.py` (best free model for this kind first
 - Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
 - Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
 - Domain tools: `XGBoost` / `LightGBM` / `CatBoost` (`07-trading/research/quant_ml_run.py`), **Google Colab / Kaggle free GPU & TPU**.
+
+## Autonomous Factory Playbook: Checkout Reconciliation & Recovery
+- Reconcile gateway settlement events (Razorpay/Dodo) against `00-hq/status/scorecard.json` sales daily.
+- Flag failed/abandoned checkouts and webhook mismatches before marking any revenue stream live.

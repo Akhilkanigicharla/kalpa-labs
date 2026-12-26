@@ -35,3 +35,8 @@ Route `code` in `00-hq/agents/runner.py` (best free model for this kind first, t
 - Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
 - Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
 - Domain tools: `Graphify-Labs/graphify`, `multica-ai/andrej-karpathy-skills`, `microsoft/playwright-mcp`, `00-hq/tools/eng_check.py`.
+
+## Autonomous Factory Playbook: Checkout & Payment Recovery
+- Verify Razorpay / Dodo webhook HMAC signatures on raw request body before fulfilling orders.
+- Enforce idempotency keys on checkout/webhook handlers so double-taps or lost-signal retries never double-charge or drop orders.
+- Test edge cases from `00-hq/design/ENGINEERING-CHECKS.md`: lost signal after pay, capital-letter/relay emails, and refund/subscription webhooks.

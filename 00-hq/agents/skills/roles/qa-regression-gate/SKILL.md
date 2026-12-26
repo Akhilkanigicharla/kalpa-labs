@@ -31,3 +31,7 @@ Route `review` in `00-hq/agents/runner.py` (best free model for this kind first,
 - Compute & AI routing: `00-hq/agents/FREE-RESOURCES.md` (Gemini/Gemma 4, Groq, Z.ai, OpenRouter, Cloudflare AI, Colab/Kaggle GPU & TPU, Nano Banana, NotebookLM).
 - Curated 701-repo / 55-HF catalog (MIT/Apache-2.0 safe): `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`.
 - Domain tools: `microsoft/playwright-mcp`, `walidboulanouar/freefall` (look-only), `00-hq/site/tests/test_tap_sweep.py`.
+
+## Autonomous Factory Playbook: Regression Triage & Pre-Release Gate
+- Distinguish pre-existing unrelated failures from PR regressions; block merge on any regression in touched worlds.
+- Verify `test_tap_sweep.py` (390 px light + dark), `eng_check.py`, `polishcheck.mjs`, and `file_size_check.py` (<= 300 lines) before ticking.

@@ -934,20 +934,23 @@
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): Every answer exceeds the 80-word limit and the draft invents specific Pro prices and sale timing not confirmed in the provided files.",
   "status": "todo",
   "created": "2026-12-25T04:47:49+00:00",
-  "updated": "2026-12-26T00:29:03Z",
+  "updated": "2026-12-26T00:50:48Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 5,
+   "accuracy": 3,
    "usefulness": 4,
    "complete": 5,
    "rules": 5
   },
-  "tries": 1,
+  "tries": 2,
   "output": "00-hq/knowledge/OW-tlb-help-pages.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- Add “UNVERIFIED” tag to the claim that Free plan tabs “stay on this browser” / are stored locally.\n- Add “UNVERIFIED” tag to “Your data stays with you” since repo doesn’t confirm this.\n- Ensure any inferred facts not in the repo are marked UNVERIFIED.",
+  "draft_prev": "**1. My tabs are gone after a crash**\nIf you use the Free plan, your tabs are stored in three local spaces. They stay on this browser. If you crash, check those spaces. If you use Pro, you get up to 12 spaces. The repo does not confirm automatic cloud backup. Do not assume your tabs are safe on other devices. Check your local storage first. If data is missing, it is not in the files. Mark it UNVERIFIED. We do not promise recovery. We only promise what is built. Your data stays with you. Check the local spaces now.\n\n**2. Restore one window**\nThe repo confirms Tab Lifeboat saves tabs into spaces. It does not describe a \"restore one window\" button. It does not list specific UI steps for single-window recovery. Do not guess. Check your saved spaces for the tabs you need. If the feature exists, it is not documented here. Mark it UNVERIFIED. We do not invent steps. We do not promise specific UI paths. Look at your saved lists. If you see the tabs, click them. If not, the feature is not confirmed. Keep it simple. Use what is visible.\n\n**3. Move to another computer**\nThe repo states Free has 3 spaces and Pro has 12. It does not confirm cross-device sync. It does not confirm cloud transfer. Moving tabs to a new computer is not described. Mark this as UNVERIFIED. Do not assume your tabs follow you. Check if you have a manual export option. The files do not say. We do not promise seamless migration. If you need this, ask for it. We build what is asked. For now, assume your data stays local. Check your current setup.\n\n**4. Import from OneTab**\nThe repo does not mention OneTab. It does not list import sources. It does not confirm compatibility with third-party extensions. Mark this as UNVERIFIED. Do not assume you can import OneTab data directly. Check if there is a generic import button. The files do not say. We do not invent integrations. If you have OneTab data, you may need to copy manually. We do not confirm this works. Check the app for import options. If missing, it is not built yet.\n\n**5. What Free and Pro keep**\nFree plan keeps 3 spaces. Pro plan keeps up to 12 spaces. This is the only difference confirmed in the repo. It does not list other features. It does not confirm cloud backup. It does not confirm sync. Mark all other differences as UNVERIFIED. Do not guess what Pro adds. We do not invent features. The price is not on sale yet. It opens soon. Check the current plan limits. That is all we confirm. Keep your tabs in the right space.",
+  "best_rank": 17
  },
  {
   "id": "W-chats-help-pages",
@@ -994,7 +997,18 @@
   "created": "2026-12-25T12:50:28+00:00",
   "role": "eng-integration",
   "checker": "eng-code-reviewer",
-  "proof": "a checklist with who and which file"
+  "proof": "a checklist with who and which file",
+  "updated": "2026-12-26T00:51:34Z",
+  "kind": "code",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "gate",
+  "lint_last": [
+   "no code: put the change in a fenced code block or a diff"
+  ],
+  "tries": 1,
+  "vigil_notes": "FIX:\n- no code: put the change in a fenced code block or a diff",
+  "draft_prev": "I need to read the files that were not shown in the context budget. Let me request them.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/site/netlify/functions/tlb-key.mjs\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/site/netlify/functions/tlb-webhook.mjs\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n04-extensions/BUSINESS.md\n</parameter>\n</function>\n</tool_call>",
+  "best_rank": -1
  },
  {
   "id": "W-first-sales-renewals",
@@ -1046,5 +1060,20 @@
   "role": "mkt-pr",
   "checker": "mkt-gate",
   "proof": "every claim has its listing line"
+ },
+ {
+  "id": "R-b4-faq-20261226",
+  "world": "b4",
+  "priority": "P2",
+  "owner": "Sahaya",
+  "title": "Customer FAQ for Tab Lifeboat: 5 questions a first-time user really asks",
+  "details": "Write 5 questions and short answers (under 60 words each) a first-time customer asks before trying or paying: what it does, what it costs, what data it keeps, how to get help, how to stop. Answer only from the world README and PLAN. Where the README has no answer, write 'NEEDS AKHIL: <question>' instead of guessing. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
+  "status": "todo",
+  "read": [
+   "04-extensions/README.md"
+  ],
+  "created": "2026-12-26T00:00:00Z",
+  "recurring": "faq",
+  "playbook": "support-legal-compliance-checker"
  }
 ]

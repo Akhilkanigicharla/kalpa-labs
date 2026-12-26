@@ -554,7 +554,7 @@
   "role": "qa-usability",
   "checker": "qa-regression-gate",
   "proof": "old line and new line side by side",
-  "updated": "2026-12-26T02:55:24Z",
+  "updated": "2026-12-26T03:21:54Z",
   "kind": "review",
   "model": "gemma-4-31b-it",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",

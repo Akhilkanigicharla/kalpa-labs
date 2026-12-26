@@ -1,0 +1,262 @@
+# Sales desk + Studio (Akhil, 22 Dec 2026: agents should make videos and posts, run campaigns, find and close leads).
+# - test: offline tests for 00-hq/studio and 00-hq/sales on every change.
+# - dry: one campaign end to end with nothing sent to anyone: finds leads (Kalpa Leads, organisations' own websites),
+#   puts them in a throwaway encrypted CRM, drafts partner notes with a free Groq model, renders the campaign's carousel and
+#   reel (Kokoro voice), and sends Akhil a DRY RUN preview in his private Telegram chat. Lead lists stay a 7-day artifact.
+# - live (manual, after Akhil's yes): reads his taps, replies and due follow-ups, drafts, sends cards, sends ONLY what he
+#   tapped Send on (needs SALES_SMTP_USER/SALES_SMTP_PASS), and saves the encrypted CRM on the crm-data branch.
+# No schedule yet: switching the live loop on is Akhil's call (add the cron below then).
+name: Sales desk + Studio
+on:
+  workflow_dispatch:
+    inputs:
+      mode: { description: "dry (preview only) or live", type: choice, options: [dry, live], default: dry }
+      world: { description: "Kalpa Leads world to search (b3 = coaching institutes)", default: "b3" }
+      city: { description: "City (OpenStreetMap name)", default: "Hyderabad" }
+      product: { description: "Offer in 00-hq/sales/offers.json", default: "b3-tracker" }
+      pack: { description: "Legal-checked marketing pack with CAROUSEL + REEL", default: "00-hq/knowledge/marketing/packs/M-b3-tracker-2026w51-r4.md" }
+      find_leads: { description: "Search for new leads in this run", type: boolean, default: true }
+  push:
+    branches: ["studio-sales/**"]
+    paths: ["00-hq/studio/**", "00-hq/sales/**", ".github/workflows/sales-studio.yml"]
+  pull_request:
+    paths: ["00-hq/studio/**", "00-hq/sales/**", "00-hq/marketing/autopilot/**", ".github/workflows/sales-studio.yml"]
+  # schedule:
+  #   - cron: "40 3,9,15 * * *"   # 09:10, 15:10, 21:10 IST, live loop (switch on only with Akhil's yes)
+permissions:
+  contents: read
+concurrency:
+  group: sales-studio-${{ github.event_name }}-${{ github.event.inputs.mode || 'dry' }}
+  cancel-in-progress: false
+env:
+  WORLD: ${{ github.event.inputs.world || 'b3' }}
+  CITY: ${{ github.event.inputs.city || 'Hyderabad' }}
+  PRODUCT: ${{ github.event.inputs.product || 'b3-tracker' }}
+  PACK: ${{ github.event.inputs.pack || '00-hq/knowledge/marketing/packs/M-b3-tracker-2026w51-r4.md' }}
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg
+      - run: pip install pillow==13.0.0 cryptography==50.0.1
+      - run: python 00-hq/studio/test_studio.py
+      - run: python 00-hq/sales/test_desk.py
+      - run: python 00-hq/marketing/autopilot/test_autopilot.py
+
+  dry:
+    needs: test
+    if: (github.event_name == 'push' && contains(github.event.head_commit.message, '[leads]')) || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'dry')
+    runs-on: ubuntu-24.04  # Playwright 1.56 has no Chromium for 26.04 (same pin as kalpa-leads.yml)
+    timeout-minutes: 60
+    env:
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}  # sends only; taps come back through MARKETING_BOT_TOKEN
+      CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+      ASK_PREVIEW: ${{ contains(github.event.head_commit.message, '[preview]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: System tools (ffmpeg, espeak-ng for Kokoro)
+        run: sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng
+      - name: Python tools (pinned)
+        run: |
+          pip install pillow==13.0.0 cryptography==50.0.1 "crawl4ai==0.9.5"
+          python -m playwright install --with-deps chromium
+          pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+          pip install kokoro==0.9.4 soundfile==0.13.1
+      - name: 1. Find leads (organisations' own websites only)
+        run: |
+          python 00-hq/leads/kalpa_leads.py --world "$WORLD" --city "$CITY" --max 25 --llm none --out leads || true
+          ls leads || true
+      - name: 2. Throwaway encrypted CRM + drafted partner notes (DRY RUN)
+        run: |
+          CRM_KEY="$(python -c 'from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())')"
+          export CRM_KEY
+          f="leads/${WORLD}-leads.csv"
+          if [ -f "$f" ]; then python 00-hq/sales/desk.py import --db dry/crm.enc --csv "$f" --product "$PRODUCT"; fi
+          python 00-hq/sales/desk.py draft --db dry/crm.enc --dry --max 3
+          # a push sends Akhil cards only when its commit message asks ([preview]); a manual dry run always does
+          if [ "$GITHUB_EVENT_NAME" != push ] || [ "$ASK_PREVIEW" = true ]; then python 00-hq/sales/desk.py cards --db dry/crm.enc --dry; fi
+          python 00-hq/sales/desk.py export --db dry/crm.enc --out leads/crm-dry.csv
+          # the repo's logs are public: show the drafts' quality with names, sites and addresses masked
+          python - <<'PY'
+          import csv, re
+          rows = list(csv.DictReader(open("leads/crm-dry.csv", encoding="utf-8")))
+          text = open("leads/crm-dry-drafts.md", encoding="utf-8").read()
+          for r in rows:
+              for v in (r["name"], r["website"], r["email"], r["website"].split("//")[-1].strip("/").removeprefix("www.")):
+                  if v and len(v) > 3:
+                      text = text.replace(v, "[ORG]")
+          print(re.sub(r"[\w.+-]+@[\w-]+\.[\w.]+", "[EMAIL]", text))
+          PY
+      - name: "3. Studio, carousel + reel from the legal-checked pack"
+        run: |
+          python 00-hq/studio/studio.py carousel --pack "$PACK" --out media/carousel
+          python 00-hq/studio/studio.py check --path media/carousel
+          python 00-hq/studio/studio.py reel --pack "$PACK" --out media/reel.mp4 --voice kokoro
+          python 00-hq/studio/studio.py check --path media/reel.mp4
+          cat media/reel.json
+      - name: 4. Preview to Akhil's private chat (DRY RUN)
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[media]')
+        run: |
+          f="leads/${WORLD}-leads.csv"; [ -f "$f" ] || f=""
+          python 00-hq/studio/preview.py --title "Campaign: free study tracker (b3) · carousel, reel, partner leads" \
+            --carousel media/carousel --reel media/reel.mp4 ${f:+--leads "$f"}
+      - uses: actions/upload-artifact@v4
+        with: { name: campaign-media, path: media/, retention-days: 14 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: leads-private, path: leads/, retention-days: 7, if-no-files-found: ignore }
+
+  promo:
+    # Kits demo v2 (Akhil, 22 Dec 2026, rejected the text-card reel): real app footage, Chatterbox voice, CC0 music,
+    # captions, quality gate, a vision-model review, old vs new side by side and a blind voice test. Nothing public;
+    # files are a private artifact, and Akhil gets them only when the commit message asks ([media]) or on a manual dry run.
+    needs: test
+    if: github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'dry')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    env:
+      MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+      HF_HUB_DISABLE_TELEMETRY: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Tools (ffmpeg, espeak-ng, Playwright, Chatterbox + Kokoro on CPU)
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q --no-install-recommends ffmpeg espeak-ng
+          pip install pillow==13.0.0 playwright==1.56.0 openpyxl==3.1.5
+          python -m playwright install --with-deps chromium
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts==0.1.7
+          pip install --extra-index-url https://download.pytorch.org/whl/cpu kokoro==0.9.4 soundfile==0.13.1 || echo "kokoro not installed"
+      - name: Real app footage (kits tracker on a phone screen)
+        run: |
+          python 03-kits/tracker-app/build.py > /dev/null
+          python 00-hq/studio/record.py --exam tg-tet --out out/footage
+      - name: Voice lines (Chatterbox) and blind-test clips
+        run: |
+          python - <<'PY'
+          import json
+          p = json.load(open("00-hq/studio/promos/b3-tracker.json"))
+          json.dump({s["id"]: s["say"] for s in p["scenes"]}, open("lines.json", "w"))
+          json.dump({"tasks": next(s["say"] for s in p["scenes"] if s["id"] == "tasks")}, open("blind.json", "w"))
+          PY
+          python 00-hq/studio/voice.py --engine chatterbox --lines lines.json --out out/vo
+          python 00-hq/studio/voice.py --engine kokoro --lines blind.json --out out/blind-kokoro-heart --voice af_heart || true
+          python 00-hq/studio/voice.py --engine kokoro --lines blind.json --out out/blind-kokoro-michael --voice am_michael || true
+      - name: Music bed (CC0, Openverse)
+        run: python 00-hq/studio/music.py --query "acoustic calm" --out out/music.mp3 || true
+      - name: Kits demo v2, the old reel, side by side, gate
+        run: |
+          m=""; c=""
+          if [ -f out/music.mp3 ]; then
+            m="--music out/music.mp3"
+            c="$(python -c 'import json;print(json.load(open("out/music.json"))["caption_credit"])')"
+          fi
+          # shellcheck disable=SC2086
+          python 00-hq/studio/promo.py --promo 00-hq/studio/promos/b3-tracker.json --footage out/footage --voice out/vo \
+            $m ${c:+--music-credit "$c"} --out out/kits-demo-v2.mp4
+          python 00-hq/studio/studio.py reel --pack "$PACK" --out out/kits-demo-v1.mp4 --voice kokoro || \
+            python 00-hq/studio/studio.py reel --pack "$PACK" --out out/kits-demo-v1.mp4 --voice none
+          ffmpeg -loglevel error -y -i out/kits-demo-v1.mp4 -i out/kits-demo-v2.mp4 -filter_complex \
+            "[0:v]scale=540:960,drawtext=text='BEFORE':fontcolor=white:fontsize=34:box=1:boxcolor=black@0.6:boxborderw=12:x=24:y=24[a];[1:v]scale=540:960,drawtext=text='AFTER':fontcolor=white:fontsize=34:box=1:boxcolor=black@0.6:boxborderw=12:x=24:y=24[b];[a][b]hstack=inputs=2:shortest=0[v]" \
+            -map "[v]" -map 1:a -c:v libx264 -crf 21 -c:a aac out/kits-demo-before-after.mp4
+      - name: Design review (free vision model) and quality gate
+        run: |
+          python 00-hq/studio/look.py --video out/kits-demo-v2.mp4 --sheet out/kits-demo-v2-sheet.png | tee -a "$GITHUB_STEP_SUMMARY"
+          { echo '```'
+            if python 00-hq/studio/gate.py --video out/kits-demo-v2.mp4 --look out/kits-demo-v2-sheet-look.json --json out/gate-v2.json; then
+              echo "GATE=pass" >> "$GITHUB_ENV"; else echo "GATE=held" >> "$GITHUB_ENV"; fi
+            python 00-hq/studio/gate.py --video out/kits-demo-v1.mp4 || true; echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Blind voice test (A/B/C)
+        run: |
+          python - <<'PY'
+          import json, os, random, shutil
+          src = {"Chatterbox": "out/vo/tasks.wav", "Kokoro af_heart": "out/blind-kokoro-heart/tasks.wav",
+                 "Kokoro am_michael": "out/blind-kokoro-michael/tasks.wav"}
+          have = [k for k, v in src.items() if os.path.exists(v)]
+          random.Random(20261222).shuffle(have)
+          os.makedirs("out/blind", exist_ok=True)
+          key = {}
+          for label, eng in zip("ABC", have):
+              shutil.copy(src[eng], f"out/blind/voice-{label}.wav")
+              key[label] = eng
+          json.dump(key, open("out/blind/key.json", "w"))
+          print("blind voices made:", sorted(key))
+          PY
+      - name: Send to Akhil's private chat (only a video that passed the gate)
+        if: env.GATE == 'pass' && (github.event_name != 'push' || contains(github.event.head_commit.message, '[media]'))
+        run: |
+          python 00-hq/studio/preview.py --title "Kits demo remade: real app, natural voice, music, captions" --reel out/kits-demo-v2.mp4
+          python 00-hq/studio/preview.py --title "Before (left) and after (right)" --reel out/kits-demo-before-after.mp4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kits-demo-v2, path: out/, retention-days: 14, if-no-files-found: ignore }
+
+  live:
+    needs: test
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.mode == 'live'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    env:
+      CRM_KEY: ${{ secrets.CRM_KEY }}
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      MARKETING_BOT_TOKEN: ${{ secrets.MARKETING_BOT_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}  # sends only; taps come back through MARKETING_BOT_TOKEN
+      CEO_CHAT_ID: ${{ vars.CEO_CHAT_ID || '1905524851' }}
+      SALES_SMTP_USER: ${{ secrets.SALES_SMTP_USER }}
+      SALES_SMTP_PASS: ${{ secrets.SALES_SMTP_PASS }}
+      SALES_FROM_NAME: ${{ vars.SALES_FROM_NAME || 'Kalpa Labs' }}
+      SALES_SIGNATURE: ${{ vars.SALES_SIGNATURE || 'Akhil, Kalpa Labs' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install cryptography==50.0.1 pynacl==1.6.2
+      - name: CRM key (made once and saved as a secret, never printed)
+        if: env.CRM_KEY == ''
+        env:
+          GH_SECRETS_TOKEN: ${{ secrets.GH_SECRETS_TOKEN }}
+        run: |
+          python 00-hq/sales/desk.py keygen
+          echo "::warning::CRM_KEY was just created. Run this workflow once more to use it." && exit 1
+      - name: Open the encrypted CRM (crm-data branch)
+        run: |
+          if git fetch origin crm-data:crm-data 2>/dev/null; then
+            git worktree add crm crm-data
+          else
+            git worktree add --detach crm && git -C crm checkout --orphan crm-data && git -C crm rm -rfq .
+          fi
+      - name: Find leads
+        if: github.event.inputs.find_leads == 'true'
+        run: |
+          pip install "crawl4ai==0.9.5" && python -m playwright install --with-deps chromium
+          python 00-hq/leads/kalpa_leads.py --world "$WORLD" --city "$CITY" --max 25 --llm none --out leads || true
+          f="leads/${WORLD}-leads.csv"
+          if [ -f "$f" ]; then python 00-hq/sales/desk.py import --db crm/crm.json.enc --csv "$f" --product "$PRODUCT"; fi
+      - name: Taps, replies, drafts, cards, sends
+        run: |
+          d=crm/crm.json.enc
+          python 00-hq/sales/desk.py taps  --db $d --state 00-hq/marketing/autopilot/state.json
+          python 00-hq/sales/desk.py inbox --db $d
+          python 00-hq/sales/desk.py send  --db $d
+          python 00-hq/sales/desk.py draft --db $d --max 5
+          python 00-hq/sales/desk.py cards --db $d | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save the encrypted CRM
+        run: |
+          cd crm
+          git config user.name "kalpa-sales-desk" && git config user.email "actions@users.noreply.github.com"
+          git add crm.json.enc
+          if git diff --cached --quiet; then echo "no change"; else git commit -qm "CRM update (encrypted)"; git push origin HEAD:crm-data; fi

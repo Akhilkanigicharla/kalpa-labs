@@ -1,0 +1,48 @@
+{
+ "_about": "What the sales desk may say to a partner lead, per product. Claims are the only facts a note may use; each has its source. Edit here, not in prompts. Prices are never named in a first note. A product is only offered live after it passes the production-grade check (grade pass in 00-hq/marketing/autopilot/products.json), the same gate the marketing autopilot uses.",
+ "b3-tracker": {
+  "world": "b3",
+  "name": "Kalpa free exam study tracker",
+  "who": "coaching institutes and colleges (partners only, never students' data)",
+  "ask": "Would you like to share the free tracker with your students, or tell us which exam syllabus your students need next?",
+  "link": "https://kalpalabs.dpdns.org/kits/app/",
+  "claims": [
+   {
+    "text": "Free study tracker for Telugu state and central exams, in Telugu, English and Hindi",
+    "source": "00-hq/marketing/autopilot/products.json and the b3 tracker campaign card"
+   },
+   {
+    "text": "Free, no sign-up, works offline",
+    "source": "b3 tracker campaign card"
+   },
+   {
+    "text": "Long official syllabus lines in day-size portions",
+    "source": "03-kits/docs/tracker-release-2026-12-05.md"
+   },
+   {
+    "text": "Revisions after 1, 3, 7 and 21 days that a steady student can keep up with",
+    "source": "03-kits/docs/tracker-release-2026-12-05.md"
+   }
+  ],
+  "why_them": "you help students prepare for exams"
+ },
+ "b4-tab-lifeboat": {
+  "world": "b4",
+  "name": "Tab Lifeboat (Chrome extension)",
+  "who": "tool directories and blogs that list browser extensions",
+  "ask": "Would you consider adding Tab Lifeboat to your list? I can send screenshots or answer any questions.",
+  "link": "https://chromewebstore.google.com/",
+  "link_note": "Replace with the store listing URL from 04-extensions/store/listing.md before live use.",
+  "claims": [
+   {
+    "text": "Saves every tab and group every 5 minutes, on your computer. No account.",
+    "source": "04-extensions/store/listing.md (short description)"
+   },
+   {
+    "text": "No cap on how many tabs you save, and it never takes over your new-tab page",
+    "source": "04-extensions/store/listing.md (description)"
+   }
+  ],
+  "why_them": "you list useful browser extensions"
+ }
+}

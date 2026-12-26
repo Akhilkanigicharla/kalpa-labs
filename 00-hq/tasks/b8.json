@@ -923,5 +923,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: From our page and research note: the eight questions a buyer has, which the page answers today (quote it), and which it does not.; read: 00-hq/site/map-story/index.html, 08-microapps/map-story/research/research-2026-12-19.md, 00-hq/agents/company-facts.md; proof: eight rows, each answered with a quote or marked missing; checked by: design-critic; target: quality; product: Map Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:47+00:00"
+ },
+ {
+  "id": "OW-first-eng-backend",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Backend engineer (Engineering): What happens to a paid order when the video job fails",
+  "details": "From the open-work list (the brain handed it out). Steps: Trace the order functions: each way an order can stop, who is told, and which case leaves a buyer waiting with no message.; read: 00-hq/site/netlify/functions/ms-claim.mjs, 00-hq/site/netlify/functions/ms-status.mjs, 08-microapps/map-story/service/worker.py; proof: every case names the function and line; checked by: eng-code-reviewer; target: tech; product: Map Story orders; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-26T02:47:51+00:00"
  }
 ]

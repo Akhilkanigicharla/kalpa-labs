@@ -3,15 +3,15 @@
   "GEMINI_API_KEY|gemini-3.6-flash": 1,
   "GEMINI_API_KEY|gemini-3.8-flash": 2,
   "GEMINI_API_KEY|gemma-4-26b-a4b-it": 15,
-  "GEMINI_API_KEY|gemma-4-31b-it": 17,
-  "GROQ_API_KEY|openai/gpt-oss-120b": 2,
-  "GROQ_API_KEY|qwen/qwen3.8-27b": 1
+  "GEMINI_API_KEY|gemma-4-31b-it": 18,
+  "GROQ_API_KEY|openai/gpt-oss-120b": 3,
+  "GROQ_API_KEY|qwen/qwen3.8-27b": 3
  },
  "date": "2026-12-26",
  "google_date": "2026-12-25",
  "spent": [],
  "spent_models": {
-  "GROQ_API_KEY|openai/gpt-oss-120b": "2026-12-26T01:10:48Z"
+  "GROQ_API_KEY|openai/gpt-oss-120b": "2026-12-26T01:28:11Z"
  },
  "tokens": {
   "GEMINI_API_KEY|gemini-3.6-flash": [
@@ -24,14 +24,19 @@
    178,
    0
   ],
+  "GEMINI_API_KEY|gemma-4-31b-it": [
+   4863,
+   463,
+   0
+  ],
   "GROQ_API_KEY|openai/gpt-oss-120b": [
    3871,
    1063,
    0
   ],
   "GROQ_API_KEY|qwen/qwen3.8-27b": [
-   3201,
-   161,
+   6309,
+   178,
    0
   ]
  }

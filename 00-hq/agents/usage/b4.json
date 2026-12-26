@@ -1,41 +1,29 @@
 {
  "calls": {
-  "GEMINI_API_KEY|gemini-3.5-flash-lite": 2,
-  "GEMINI_API_KEY|gemini-3.6-flash": 3,
+  "GEMINI_API_KEY|gemini-3.5-flash-lite": 1,
+  "GEMINI_API_KEY|gemini-3.6-flash": 1,
   "GEMINI_API_KEY|gemini-3.8-flash": 1,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 49,
-  "GEMINI_API_KEY|gemma-4-31b-it": 53,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 1,
+  "GEMINI_API_KEY|gemma-4-31b-it": 1,
   "GROQ_API_KEY|openai/gpt-oss-120b": 14,
-  "GROQ_API_KEY|openai/gpt-oss-20b": 2,
+  "GROQ_API_KEY|openai/gpt-oss-20b": 4,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 16,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 1,
-  "ZAI_API_KEY|glm-4.7-flash": 9
+  "ZAI_API_KEY|glm-4.7-flash": 11
  },
  "date": "2026-12-26",
- "google_date": "2026-12-25",
+ "google_date": "2026-12-26",
  "spent": [],
- "spent_models": {
-  "GEMINI_API_KEY|gemini-3.5-flash-lite": "2026-12-26T08:00:00Z"
- },
+ "spent_models": {},
  "tokens": {
   "GEMINI_API_KEY|gemini-3.5-flash-lite": [
-   3528,
-   468,
+   2003,
+   264,
    0
   ],
   "GEMINI_API_KEY|gemini-3.6-flash": [
-   8639,
-   1051,
-   0
-  ],
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": [
-   6989,
-   416,
-   0
-  ],
-  "GEMINI_API_KEY|gemma-4-31b-it": [
-   19184,
-   1287,
+   2338,
+   353,
    0
   ],
   "GROQ_API_KEY|openai/gpt-oss-120b": [
@@ -44,8 +32,8 @@
    1280
   ],
   "GROQ_API_KEY|openai/gpt-oss-20b": [
-   5715,
-   3050,
+   9017,
+   6529,
    1024
   ],
   "GROQ_API_KEY|qwen/qwen3.8-27b": [

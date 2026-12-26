@@ -1120,10 +1120,20 @@
   "owner": "Kalpa",
   "title": "SearchMyAIChats: five help answers for new users",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:34+00:00",
-  "updated": "2026-12-26T07:52:38Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T08:22:17Z",
+  "kind": "reasoning",
+  "model": "gemini-3.6-flash",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "exec-ceo",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/OW-chats-help-pages.md"
  },
  {
   "id": "OW-first-cs-success",
@@ -1133,7 +1143,21 @@
   "title": "Customer success manager (Customer): What the first 10 minutes of a new Tab Lifeboat user should feel like",
   "details": "From the open-work list (the brain handed it out). Steps: From the readme and listing: the three moments that make a user stay and what the extension shows at each.; read: 04-extensions/README.md, 04-extensions/store/listing.md; proof: three moments, each tied to a screen we have; checked by: cs-gate; target: quality; product: Tab Lifeboat; first job from the company room, 25 Dec",
   "status": "todo",
-  "created": "2026-12-26T02:47:39+00:00"
+  "created": "2026-12-26T02:47:39+00:00",
+  "updated": "2026-12-26T08:23:09Z",
+  "kind": "copy",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "openai/gpt-oss-20b",
+  "scores": {
+   "accuracy": 2,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Mark “free plan works without a credit card” as UNVERIFIED.  \n- Mark “free plan counter showing space one of three” as UNVERIFIED.  \n- Ensure no mention of buying or ordering for Pro (already compliant).  \n- Verify that no price or “on sale” language is used for any product.  \n- Confirm no personal data or scraped content is included.",
+  "draft_prev": "**Tab Lifeboat: The First 10 Minutes**\n\nThree moments make a new user stay.\n\n1. Minute 2: The panic release.\n   Screen: Extension popup with fifty open tabs.\n   What happens: One click saves the whole window into a space. The browser tab bar clears. The user stops feeling overwhelmed.\n\n2. Minute 5: The calm browse.\n   Screen: The space list.\n   What happens: The user names the space and sees clean cards. Finding yesterday's research takes two seconds instead of scanning tiny favicons.\n\n3. Minute 9: The clear limit.\n   Screen: The free plan counter showing space one of three.\n   What happens: The user realizes the free plan works without a credit card. Pro opens soon for heavier use, but today three spaces are free.\n\n***\n\nTelugu: మొదటి 10 నిమిషాలు ప్రశాంతంగా ఉంటాయి. Pro opens soon.\nHindi: पहले 10 मिनट में राहत मिलती है। Pro opens soon.\nTenglish: First 10 minutes lo tabs save chesi relief feel avtaru. Pro opens soon.\nHinglish: Pehle 10 minutes mein tabs save karke relief milta hai. Pro opens soon.",
+  "best_rank": 17
  },
  {
   "id": "OW-first-eng-integration",

@@ -1,0 +1,72 @@
+[
+ {
+  "chapter": 1,
+  "title": "How the FAA Part 107 Exam Works and Your 14-Day Study Plan",
+  "file": "01-exam-and-plan.md",
+  "writer": "verified-primary-sources",
+  "open_problems": []
+ },
+ {
+  "chapter": 2,
+  "title": "Part 107 Regulations, Pilot Responsibilities, and Registration",
+  "file": "02-regulations.md",
+  "writer": "verified-primary-sources",
+  "open_problems": []
+ },
+ {
+  "chapter": 3,
+  "title": "Remote ID, Operations Over People, Night Flights, and Waivers",
+  "file": "03-remote-id-oop-night-waivers.md",
+  "writer": "verified-primary-sources",
+  "open_problems": []
+ },
+ {
+  "chapter": 4,
+  "title": "National Airspace System and LAANC Authorizations",
+  "file": "04-airspace-and-laanc.md",
+  "writer": "verified-primary-sources",
+  "open_problems": []
+ },
+ {
+  "chapter": 5,
+  "title": "Reading VFR Sectional Charts Like a Remote Pilot",
+  "file": "05-sectional-charts.md",
+  "writer": "verified-primary-sources",
+  "open_problems": []
+ },
+ {
+  "chapter": 6,
+  "title": "Aviation Weather Theory, Stability, and Hazards",
+  "file": "06-weather-theory.md",
+  "writer": "verified-primary-sources",
+  "open_problems": []
+ },
+ {
+  "chapter": 7,
+  "title": "Decoding METARs, TAFs, and Aviation Weather Briefings",
+  "file": "07-metars-and-tafs.md",
+  "writer": "verified-primary-sources",
+  "open_problems": []
+ },
+ {
+  "chapter": 8,
+  "title": "Loading, Weight and Balance, and Aerodynamic Performance",
+  "file": "08-loading-and-performance.md",
+  "writer": "verified-primary-sources",
+  "open_problems": []
+ },
+ {
+  "chapter": 9,
+  "title": "Airport Operations, Radio Communications, Maintenance, and Human Factors",
+  "file": "09-operations-radio-human-factors.md",
+  "writer": "verified-primary-sources",
+  "open_problems": []
+ },
+ {
+  "chapter": 10,
+  "title": "Full 60-Question FAA Part 107 Practice Exam with Answer Explanations",
+  "file": "10-practice-exam.md",
+  "writer": "verified-primary-sources",
+  "open_problems": []
+ }
+]

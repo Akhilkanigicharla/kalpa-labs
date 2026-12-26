@@ -53,6 +53,18 @@ def motif(d, kind, box, color):
         d.line(pts + [pts[0]], fill=color, width=max(6, int(w * 0.012)), joint="curve")
         d.rounded_rectangle([cx - w * 0.12, y0 + h * 0.42, cx + w * 0.12, y0 + h * 0.66], radius=12, outline=color, width=int(w * 0.01))
         d.arc([cx - w * 0.08, y0 + h * 0.3, cx + w * 0.08, y0 + h * 0.5], 180, 360, fill=color, width=int(w * 0.01))
+    elif kind == "drone":
+        cx, cy = x0 + w / 2, y0 + h / 2
+        arm = min(w, h) * 0.30
+        rad = min(w, h) * 0.14
+        lw = max(5, int(w * 0.011))
+        for dx, dy in [(-1, -1), (1, -1), (-1, 1), (1, 1)]:
+            rx, ry = cx + dx * arm, cy + dy * arm
+            d.line([(cx, cy), (rx, ry)], fill=color, width=lw)
+            d.ellipse([rx - rad, ry - rad, rx + rad, ry + rad], outline=color, width=lw)
+            d.ellipse([rx - rad * 0.25, ry - rad * 0.25, rx + rad * 0.25, ry + rad * 0.25], fill=color)
+        bw, bh = min(w, h) * 0.14, min(w, h) * 0.20
+        d.rounded_rectangle([cx - bw, cy - bh, cx + bw, cy + bh], radius=max(8, int(bw * 0.35)), outline=color, width=lw)
     else:
         for i, v in enumerate([0.35, 0.55, 0.8, 0.5, 0.3]):
             bx = x0 + i * w / 5

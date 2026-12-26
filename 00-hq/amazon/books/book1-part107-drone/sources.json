@@ -1,0 +1,125 @@
+{
+ "checked": "2026-12-26",
+ "facts": [
+  {
+   "id": "S1",
+   "source": "eCFR, 14 CFR Part 107 — Small Unmanned Aircraft Systems (Subparts A–E)",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107",
+   "claim": "14 CFR Part 107 governs civil small unmanned aircraft weighing less than 55 pounds (25 kg) at takeoff, including payload."
+  },
+  {
+   "id": "S2",
+   "source": "FAA Airman Certification Standards: Unmanned Aircraft Systems (FAA-S-ACS-10B)",
+   "url": "https://www.faa.gov/training_testing/testing/acs/uas_acs.pdf",
+   "claim": "The initial UAG knowledge exam has 60 multiple-choice questions (A/B/C), a 70% passing score (42/60), a 2-hour time limit, and five subject areas: Regulations (15–25%), Airspace (15–25%), Weather (11–16%), Loading & Performance (7–11%), and Operations (35–45%)."
+  },
+  {
+   "id": "S3",
+   "source": "FAA Remote Pilot – Small Unmanned Aircraft Systems Study Guide (FAA-G-8082-22)",
+   "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/remote_pilot_study_guide.pdf",
+   "claim": "Official FAA study guide covering Part 107 regulations, airspace, weather, loading and performance, radio communications, airport operations, and aeronautical decision making."
+  },
+  {
+   "id": "S4",
+   "source": "eCFR, 14 CFR § 107.61 — Eligibility for a Remote Pilot Certificate",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-C/section-107.61",
+   "claim": "Applicants must be at least 16 years old, able to read, speak, write, and understand English, be in a physical and mental condition that does not interfere with safe operation, and pass the initial UAG aeronautical knowledge test."
+  },
+  {
+   "id": "S5",
+   "source": "eCFR, 14 CFR Part 48 — Registration and Marking Requirements for Small Unmanned Aircraft",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-C/part-48",
+   "claim": "Every small UAS operated under Part 107 must be individually registered on FAADroneZone ($5 per aircraft, valid 3 years) and display its registration number on an external surface."
+  },
+  {
+   "id": "S6",
+   "source": "eCFR, 14 CFR § 107.51 — Operating Limitations for Small Unmanned Aircraft",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.51",
+   "claim": "Maximum groundspeed 87 knots (100 mph), maximum altitude 400 ft AGL (or within 400 ft of a structure and not higher than 400 ft above its uppermost limit), minimum 3 statute miles flight visibility, and minimum cloud clearance 500 ft below and 2,000 ft horizontally."
+  },
+  {
+   "id": "S7",
+   "source": "eCFR, 14 CFR § 107.9 — Accident Reporting",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-A/section-107.9",
+   "claim": "Report to the FAA within 10 calendar days any operation resulting in serious injury, loss of consciousness, or property damage (other than the sUAS) exceeding $500 to repair or replace."
+  },
+  {
+   "id": "S8",
+   "source": "eCFR, 14 CFR § 107.27 and § 91.17 — Alcohol or Drugs",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-91/subpart-A/section-91.17",
+   "claim": "No person may act as a crewmember within 8 hours after consuming alcohol, while under the influence, or with a blood alcohol concentration of 0.04% or greater."
+  },
+  {
+   "id": "S9",
+   "source": "eCFR, 14 CFR § 107.65 — Aeronautical Knowledge Recency",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-C/section-107.65",
+   "claim": "Remote pilots must complete the free online FAA recurrent training course (ALC-677) within the previous 24 calendar months to maintain Part 107 privileges."
+  },
+  {
+   "id": "S10",
+   "source": "eCFR, 14 CFR Part 89 — Remote Identification of Unmanned Aircraft",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-89",
+   "claim": "All registered drones must comply with Remote ID via Standard Remote ID (broadcasts aircraft + control station location), a Broadcast Module (broadcasts aircraft + takeoff location, VLOS only), or flight solely within an FAA-Recognized Identification Area (FRIA)."
+  },
+  {
+   "id": "S11",
+   "source": "eCFR, 14 CFR Part 107 Subpart D (§§ 107.100–107.165) — Operations Over Human Beings",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-D",
+   "claim": "Operations over people without a waiver are divided into Category 1 (<=0.55 lb, no exposed lacerating rotating parts), Category 2 (<11 ft-lbs kinetic energy, FAA DOC), Category 3 (<25 ft-lbs, FAA DOC, no open-air assemblies unless closed/restricted site or transit), and Category 4 (Part 21 airworthiness certificate)."
+  },
+  {
+   "id": "S12",
+   "source": "eCFR, 14 CFR § 107.29 — Operation at Night",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B/section-107.29",
+   "claim": "Night and civil twilight operations require updated initial/recurrent night training and lighted anti-collision lighting visible for at least 3 statute miles with a flash rate sufficient to avoid a collision; intensity may be reduced for safety but never extinguished."
+  },
+  {
+   "id": "S13",
+   "source": "eCFR, 14 CFR § 107.205 — List of Regulations Subject to Waiver",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-E/section-107.205",
+   "claim": "Waivable rules include operations from a moving vehicle/aircraft (§ 107.25), night lighting (§ 107.29), VLOS (§ 107.31), visual observer (§ 107.33), multiple sUAS (§ 107.35), right-of-way (§ 107.37(a)), operations over people (§ 107.39), airspace (§ 107.41), operating limits (§ 107.51), and moving vehicles (§ 107.145)."
+  },
+  {
+   "id": "S14",
+   "source": "eCFR, 14 CFR § 107.41 and FAA LAANC — Operation in Certain Airspace",
+   "url": "https://www.faa.gov/uas/getting_started/laanc",
+   "claim": "Prior ATC authorization is required to operate in Class B, Class C, Class D, and within the lateral boundaries of the surface area of Class E airspace designated for an airport; Class G requires no ATC authorization."
+  },
+  {
+   "id": "S15",
+   "source": "FAA Aeronautical Information Manual (AIM), Chapters 3 and 7",
+   "url": "https://www.faa.gov/air_traffic/publications/atpubs/aim_html/",
+   "claim": "Defines National Airspace System classes, Special Use Airspace (Prohibited, Restricted, Warning, MOA, Alert, CFA), METAR/TAF formats, airport markings, traffic patterns, and radio communications."
+  },
+  {
+   "id": "S16",
+   "source": "FAA Pilot's Handbook of Aeronautical Knowledge (FAA-H-8083-25C)",
+   "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+   "claim": "Defines ISA standard atmosphere (15 C / 29.92 inHg), density altitude, load factor vs bank angle (30 deg = 1.15G, 45 deg = 1.41G, 60 deg = 2.00G), stall speed increase with square root of load factor, and ADM / PAVE / IMSAFE / hazardous attitudes."
+  },
+  {
+   "id": "S17",
+   "source": "FAA Aviation Weather Handbook (FAA-H-8083-28A)",
+   "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/aviation_weather_handbook",
+   "claim": "Covers atmospheric stability, lapse rates, fog formation, fronts, thunderstorm life cycle (cumulus, mature, dissipating), microbursts (up to 6,000 fpm downdrafts), wind shear, and METAR/TAF decoding."
+  },
+  {
+   "id": "S18",
+   "source": "eCFR, 14 CFR § 107.19, § 107.21, § 107.31, § 107.37, and § 107.49",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-B",
+   "claim": "Defines Remote PIC responsibility, in-flight emergency deviation authority (written report only upon FAA request), VLOS, right-of-way (yield to all manned aircraft), and preflight familiarization/inspection."
+  },
+  {
+   "id": "S19",
+   "source": "FAA Airman Knowledge Testing Supplement for Sport Pilot, Recreational Pilot, Remote Pilot, and Private Pilot (FAA-CT-8080-2H)",
+   "url": "https://www.faa.gov/training_testing/testing/supplements/sport_rec_private_akts.pdf",
+   "claim": "Official figure booklet supplied at PSI test centers containing sectional chart excerpts, airport legends, METAR/TAF tables, and load-factor charts."
+  },
+  {
+   "id": "S20",
+   "source": "eCFR, 14 CFR § 107.77 — Change of Name or Address",
+   "url": "https://www.ecfr.gov/current/title-14/chapter-I/subchapter-F/part-107/subpart-C/section-107.77",
+   "claim": "A Remote Pilot Certificate holder must notify the FAA within 30 days of a change in permanent mailing address."
+  }
+ ]
+}

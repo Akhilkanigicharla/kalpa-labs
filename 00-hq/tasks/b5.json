@@ -1027,7 +1027,7 @@
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-26T00:29:03Z",
+  "updated": "2026-12-26T00:51:30Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
   "vmodel": "glm-4.7-flash",
@@ -1039,7 +1039,8 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/W-book-13-recipes.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-book-17-study-habits",

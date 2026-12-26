@@ -113,7 +113,7 @@ def page(setup, cfg, title, desc, body, url, service=None, area=None):
     wa = html.escape(f"https://wa.me/{cfg['whatsapp']}?text=" + urllib.parse.quote(("Hi, I'd like to book " + (service or "")).strip()))
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>{html.escape(title)}</title><meta name="description" content="{html.escape(desc)}"><link rel="canonical" href="{url}">
-<meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}">
+<meta property="og:title" content="{html.escape(title)}"><meta property="og:site_name" content="{html.escape(cfg['business'])}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:type" content="website"><meta property="og:url" content="{url}">
 <meta property="og:image" content="{og_image(cfg)}"><meta property="og:image:alt" content="{html.escape(cfg['business'])}"><meta name="twitter:card" content="summary_large_image">
 {FONTS}<style>{CSS}</style>{ld}</head><body><main>{body}</main><a class="wa" href="{wa}">Book on WhatsApp</a></body></html>"""
 

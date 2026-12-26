@@ -554,7 +554,7 @@
   "role": "qa-usability",
   "checker": "qa-regression-gate",
   "proof": "old line and new line side by side",
-  "updated": "2026-12-26T03:57:05Z",
+  "updated": "2026-12-26T04:23:01Z",
   "kind": "review",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -566,7 +566,8 @@
   },
   "tries": 2,
   "output": "00-hq/knowledge/W-first-qa-usability.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-design-ux-research",

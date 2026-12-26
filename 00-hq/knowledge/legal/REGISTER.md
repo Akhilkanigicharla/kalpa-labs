@@ -2,6 +2,10 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b1-post-20261225 · Legal check of R-b1-post-20261225 (b1): One social post draft for BotBhai (gyms, salons or
+_2026-12-26T06:24:39Z · `00-hq/knowledge/L-R-b1-post-20261225.md`_
+- 1. P0 · L7 · "Free 14-day pilot opens soon" · Rule: Urgency claims must be true and dated. · Fix: Add a specific date (e.g., "opens 1 Jan 2027") or remove "opens soon" if no date is set.
+
 ### L-W-tracker-parent-page · Legal check of W-tracker-parent-page (b3): Study tracker: one page that tells a student wh
 _2026-12-26T04:52:17Z · `00-hq/knowledge/L-W-tracker-parent-page.md`_
 - 1. P0 · L1 · MISSING: legal name, city, email in footer · Rule: Website footer must show legal identity · Fix: Add footer with "Kalpa Labs, Hyderabad, [email]"
@@ -152,10 +156,3 @@ _2026-12-20T15:21:04Z · `00-hq/knowledge/L-R-b5-post-20261219.md`_
 _2026-12-20T14:51:52Z · `00-hq/knowledge/L-R-b4-faq-20261219.md`_
 - 1. P0 · L3 · "The core plan is free and includes 3 spaces. Pro will offer up to 12 spaces for $1.99 a week (₹99), $2.99 a month (₹149), or $12 lifetime (₹599). Pro is not on sale yet because payment setup is pending." · Rule: Total price and billing interval must be clear, and nothing may be sold be
 - Lawyer read: NEEDS LAWYER - missing data retention and support details in placeholders | none needed for these findings
-
-### L-M-tips-b3-2026w51b-pack-r3 · Legal check of M-tips-b3-2026w51b-pack-r3 (marketing): Marketing pack for legal review: po
-_2026-12-20T10:21:10Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-pack-r3.md`_
-- 1. P0 · L1 · MISSING: Seller identity (legal name, address, email, phone) in footer or pack layout · Rule: E-commerce rules require clear display of seller identity on the platform or channel description · Fix: Add seller identity details per site-wide terms.
-- 2. P0 · L2 · MISSING: Grievance officer contact details · Rule: E-commerce rules require a designated grievance officer name and contact details with response timelines · Fix: Include grievance officer name, email, and 48-hour response timeline in the channel info.
-- 3. P1 · L12 · "Free study tracker for Telugu state and central exams" · Rule: Marketing claims must align with verified facts and avoid unverified bundles or pricing · Fix: Remove unverified claim or restrict to free items listed in company facts.
-- Lawyer read: NEEDS LAWYER - missing mandatory seller identity and grievance officer disclosures for public communication channels | none needed for these findings

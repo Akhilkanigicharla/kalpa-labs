@@ -21,6 +21,7 @@ export const SITES = {
   'Bhasha Kids app': ['02-jobcard/apps/bhasha-kids'],
   'Kalpa QR': ['08-microapps/qr'],
   'PinVeil': ['08-microapps/pinveil'],
+  'Map Story Studio': ['08-microapps/map-story/web/src'],
   'Kit pay page': ['00-hq/site/netlify/functions/_kits/pay-core.mjs', '00-hq/site/netlify/functions/_apps/pay-core.mjs'],
 };
 const EXT = /\.(html|css|astro|mjs|js|jsx|tsx|vue)$/;

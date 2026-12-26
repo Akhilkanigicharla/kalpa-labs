@@ -32,6 +32,11 @@
 - [TG TET Paper 2 notes, Social Studies, Telugu and English](https://kalpalabs.dpdns.org/kits/notes/tg-tet-paper-2-social/)
 - [Tab Lifeboat](https://kalpalabs.dpdns.org/tab-lifeboat/): what it does, how to add it from the Chrome Web Store, and its privacy notice and terms.
 - [Tab Lifeboat compared](https://kalpalabs.dpdns.org/tab-lifeboat/compare): Tab Lifeboat, OneTab, Session Buddy and Tab Session Manager side by side, with sources.
+- [GATE CS notes](https://kalpalabs.dpdns.org/kits/notes/gate-2027-cs/)
+- [UPSC CSE 2027 kit](https://kalpalabs.dpdns.org/kits/upsc-cse-2027/)
+- [Salary Tax and SIP Planner 2026-27](https://kalpalabs.dpdns.org/kits/tax-sip-2026-27/)
+- [Map Story](https://kalpalabs.dpdns.org/map-story/): a free in-browser studio for animated old-atlas map videos (camera moves, glowing countries and Indian states, routes, pins, live World Bank figures, English/Telugu/Hindi subtitles), exported as MP4 on your own device; free 720p with a small mark. Also a Claude skill to make them yourself (₹299) or a done-for-you video from your brief within 24 hours (₹499).
+- [Kalpa Photo Studio](https://kalpalabs.dpdns.org/apps/photo/): passport and visa photos made on your phone (India, US, UK, Canada, Australia), checked against official pages; free preview with a light mark, ₹99 for 30 days of clean photos and print sheets. Photos never leave the phone.
 - [Restore closed Chrome tabs](https://kalpalabs.dpdns.org/guides/restore-closed-chrome-tabs/): a guide to getting closed or lost Chrome tabs, windows and tab groups back with Chrome's own tools (checked against Google's help pages), and how to stop it happening again.
 - [Map Story and Chart Story](https://kalpalabs.dpdns.org/map-story/): demo videos, what each skill makes, prices and the made-for-you map video.
 - [Privacy notice](https://kalpalabs.dpdns.org/privacy), [Terms](https://kalpalabs.dpdns.org/terms), [Refunds](https://kalpalabs.dpdns.org/refunds), [Delivery](https://kalpalabs.dpdns.org/shipping), [Cookies](https://kalpalabs.dpdns.org/cookies), [Reviews policy](https://kalpalabs.dpdns.org/reviews-policy)

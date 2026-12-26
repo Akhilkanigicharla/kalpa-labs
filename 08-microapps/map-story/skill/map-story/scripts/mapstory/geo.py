@@ -31,7 +31,7 @@ def _norm(s):
 
 class World:
     def __init__(self, path=None):
-        with open(path or os.path.join(ASSETS, "world.json")) as fh:
+        with open(path or os.path.join(ASSETS, "world.json"), encoding="utf-8") as fh:
             d = json.load(fh)
         q = d["q"]
         self.q = q

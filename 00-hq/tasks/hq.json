@@ -3177,5 +3177,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Read this week's judge notes and count the reasons. Name the one change to instructions that would save most.; read: 00-hq/agents/README.md#L1-L80, 00-hq/tasks/marketing.json#L1-L200; proof: counts by reason that add up; checked by: eng-code-reviewer; target: tech; product: Agents; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:56+00:00"
+ },
+ {
+  "id": "OW-first-eng-sre",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "SRE and DevOps (Engineering): Which jobs have nobody watching them",
+  "details": "From the open-work list (the brain handed it out). Steps: Compare the health checks with the job list and name each unwatched one.; read: 00-hq/status/health-checks.json, 00-hq/RUNS-WITHOUT-CLAUDE.md; proof: a list of unwatched jobs by name; checked by: eng-code-reviewer; target: tech; product: Company; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-26T02:47:57+00:00"
  }
 ]

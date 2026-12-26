@@ -1076,5 +1076,15 @@
   "created": "2026-12-26T00:00:00Z",
   "recurring": "faq",
   "playbook": "support-legal-compliance-checker"
+ },
+ {
+  "id": "OW-chats-help-pages",
+  "world": "b4",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "SearchMyAIChats: five help answers for new users",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "created": "2026-12-26T02:47:34+00:00"
  }
 ]

@@ -1,4 +1,4 @@
-# Gold brain mistakes journal (2026-12-25)
+# Gold brain mistakes journal (2026-12-26)
 
 Written by research/quant_ml_mistakes.py from v2.0's trades since 2017 (replay, stress costs). The advisory desk reads it before each trade; a change to the bot needs Akhil's yes.
 

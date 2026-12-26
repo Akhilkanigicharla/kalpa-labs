@@ -37,7 +37,7 @@ def on_sale():
 
 def practice_papers(kid, topics):
     """Checked practice papers for this exam whose sections are topic lines word for word (others are left out)."""
-    lines = {t["en"] for t in topics}
+    lines = {t["en"] for t in topics} | {t["head"] for t in topics if t.get("head")}
     out = []
     for f in sorted(MOCKS.glob(f"{kid}-*.json")):
         pp = json.loads(f.read_text(encoding="utf-8"))

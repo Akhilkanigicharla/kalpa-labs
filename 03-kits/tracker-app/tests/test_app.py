@@ -1232,7 +1232,7 @@ def test_tgpsc_group1_and_group4_are_complete(site, browser):
         assert all(t.get("mem", {}).get("en") and t["mem"].get("te") for t in kit["topics"]), k
         assert len(kit["guide"]) >= 5 and len(kit["res"]["channels"]) == 5 and len(kit["res"]["read"]) >= 5, k
     g1, g4 = kits["tgpsc-group-1"], kits["tgpsc-group-4"]
-    assert len(g1["topics"]) == 102 and all(t.get("te") and "part" not in t for t in g1["topics"]) and len(g4["topics"]) == 48 and all(t.get("te") for t in g4["topics"]) and g1["target"] == g4["target"] == 0
+    assert len(g1["topics"]) == 107 and all(t.get("te") for t in g1["topics"]) and len(g4["topics"]) == 48 and all(t.get("te") for t in g4["topics"]) and g1["target"] == g4["target"] == 0
     ctx, pg = phone(browser); pg.goto(url + "tgpsc-group-4/")                 # Telugu first
     for _ in range(4):
         pg.locator(".welcome .btn.primary").click()
@@ -1256,7 +1256,7 @@ def test_practice_paper_group4(site, browser):
     kit = json.loads((out / "tgpsc-group-4" / "kit.json").read_text(encoding="utf-8"))
     assert kit["tests"] == [{"id": "p2-1", "file": "test-p2-1.json", "n": 150, "minutes": 150, "title": kit["tests"][0]["title"]}]
     assert "'test-p2-1.json'" in (out / "tgpsc-group-4" / "sw.js").read_text(encoding="utf-8")   # kept for offline use
-    assert "tests" not in json.loads((out / "ssc-cgl" / "kit.json").read_text(encoding="utf-8")) and len(json.loads((out / "tgpsc-group-2" / "kit.json").read_text(encoding="utf-8"))["tests"]) == 1
+    assert "tests" not in json.loads((out / "ssc-mts" / "kit.json").read_text(encoding="utf-8")) and len(json.loads((out / "ssc-cgl" / "kit.json").read_text(encoding="utf-8"))["tests"]) == 1 and len(json.loads((out / "tgpsc-group-2" / "kit.json").read_text(encoding="utf-8"))["tests"]) == 1
     for scheme in ("light", "dark"):
         ctx, pg = phone(browser, scheme); start_en(pg, url, "tgpsc-group-4")
         pg.get_by_role("button", name="Mock tests").click()

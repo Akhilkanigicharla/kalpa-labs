@@ -19,7 +19,7 @@ export function formatFor(exam, topic, reps, hasQs) {
 export function questionsByTopic(exam, papers) {
   const out = {};
   for (const p of papers || []) {
-    const bySection = (p.sections || []).map((s) => exam.topics.find((t) => t.en === s.en));
+    const bySection = (p.sections || []).map((s) => exam.topics.find((t) => t.en === s.en || t.head === s.en));
     for (const q of p.questions || []) {
       const t = bySection[q.s];
       if (!t || !validQ(q)) continue;

@@ -1,12 +1,12 @@
 {
- "at": "2026-12-26T03:58:25Z",
+ "at": "2026-12-26T04:23:49Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
-   "stars": 3.0,
-   "n": 8,
+   "stars": 3.5,
+   "n": 9,
    "rejected": 5
   },
   {
@@ -810,17 +810,17 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T03:58:25Z",
+ "updated": "2026-12-26T04:23:49Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 8,
-   "good": 3,
-   "stars": 3.0,
-   "score": 3.2,
-   "rank_score": 0.1368,
+   "tasks": 9,
+   "good": 4,
+   "stars": 3.5,
+   "score": 3.27,
+   "rank_score": 0.1888,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -975,7 +975,7 @@
    "tasks": 56,
    "good": 32,
    "stars": 3.5,
-   "score": 3.33,
+   "score": 3.34,
    "rank_score": 0.4414,
    "provisional": false,
    "action": "keep",
@@ -2131,7 +2131,7 @@
  },
  "company_mean": 0.603,
  "dept_mean": {
-  "exec": 0.463,
+  "exec": 0.482,
   "product": 0.408,
   "rnd": 0.52,
   "eng": 0.431,

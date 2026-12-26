@@ -361,7 +361,7 @@ def page(path, title, desc, body, ld, base):
 <meta http-equiv="Content-Security-Policy" content="{csp}"><meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="color-scheme" content="light dark"><link rel="canonical" href="{url}">
 <link rel="icon" href="{rel}favicon.ico" sizes="32x32"><link rel="icon" href="{rel}favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="{rel}apple-touch-icon.png">
-<meta property="og:title" content="{_h(title)}"><meta property="og:description" content="{_h(desc)}">
+<meta property="og:title" content="{_h(title)}"><meta property="og:site_name" content="Kalpa Labs"><meta property="og:description" content="{_h(desc)}">
 <meta property="og:url" content="{url}"><meta property="og:image" content="{base}/og.png"><meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{ldj}</script>
@@ -476,7 +476,7 @@ def home_page(ds, base):
     desc = f"Planners, trackers and date alerts for TGPSC, UPSC, SSC and GATE, Telugu first, plus a salary tax planner. {rupees(p['kit'])} a kit, {rupees(p['bundle'])} for all."
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Organization", "name": "Kalpa Labs", "url": base + "/", "logo": f"{base}/og.png"},
-        {"@type": "WebSite", "name": "Kalpa exam kits", "url": base + "/"},
+        {"@type": "WebSite", "name": "Kalpa Labs", "alternateName": "Kalpa exam kits", "url": base + "/"},
         {"@type": "ItemList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "url": u, "name": n} for i, (u, n) in enumerate(
             [(f"{base}/{d['id']}/", d["short"]) for d in ds]
             + ([(f"{base}/{TAX_ID}/", "Salary Tax and SIP Planner 2026-27")] if tax_on_sale() else []))]}]}

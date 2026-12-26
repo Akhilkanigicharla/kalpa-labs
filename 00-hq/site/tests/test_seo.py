@@ -11,6 +11,8 @@ import json, re, sys, urllib.request, xml.etree.ElementTree as ET
 from html.parser import HTMLParser
 from pathlib import Path
 
+import seo_extra   # rows 22-25 (23 Dec 2026 reel), in its own file
+
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://kalpalabs.dpdns.org"
 PRIVATE = {"404.html", "tab-lifeboat/thanks/index.html",   # v2.6: the Tab Lifeboat thank-you page carries a purchase id; never indexed
@@ -256,6 +258,7 @@ def check_site(folder, base, live=False, private=()):
         out.append("FAIL [20] llms.txt missing or has no '# Title' first line")
     for f in pages:
         out += check_page(names[f], parse(f), base, folder)
+    out += seo_extra.check(folder, {names[f]: parse(f) for f in pages if names[f] not in PRIVATE}, lambda h: function_route(folder, h))
     for img in list(folder.rglob("*.png")) + list(folder.rglob("*.jpg")) + list(folder.rglob("*.webp")):
         if img.stat().st_size > 300_000 and "test" not in img.parts:
             out.append(f"FAIL [13] {img.name} is {img.stat().st_size // 1000} KB")

@@ -1116,7 +1116,7 @@
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-26T10:01:56Z",
+  "updated": "2026-12-26T10:22:15Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",
@@ -1126,7 +1126,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- needs at least 1 source link(s) (https://...), found 0",
   "draft_prev": "# Book 20 Layout Recipe\n\nThe book contains 60 layout recipes. Each recipe follows this structure:\n\n- Dimensions: Exact size of the canvas.\n- Grid: Layout divided into simple fractions.\n- Typography: Text sizes for headings and body.\n- Spacing: Margin and gutter measurements.\n- Limitations: Scenarios where the layout fails.\n\nThe 60 recipes cover these categories:\n\n- Posters\n- Menus\n- Social posts\n- Flyers\n- Cards\n\nTimeline:\n\n- 28 Feb: Draft\n- 3 Mar: Buyer check\n- 5 Mar: Akhil review\n- 7 Mar: Publish (pending approval)",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-book-21-prompts",

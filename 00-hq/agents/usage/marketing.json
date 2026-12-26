@@ -1,9 +1,9 @@
 {
  "calls": {
   "GEMINI_API_KEY|gemini-4-hydrogen": 6,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 36,
-  "GEMINI_API_KEY|gemma-4-31b-it": 34,
-  "GROQ_API_KEY|openai/gpt-oss-20b": 1,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 37,
+  "GEMINI_API_KEY|gemma-4-31b-it": 35,
+  "GROQ_API_KEY|openai/gpt-oss-20b": 2,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-lightning:free": 1
  },
  "date": "2026-12-26",

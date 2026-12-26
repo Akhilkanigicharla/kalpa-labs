@@ -3379,6 +3379,38 @@
    "rice": 0.0,
    "id": "IDEA0211",
    "at": "2026-12-26T01:30:13Z"
+  },
+  {
+   "title": "LLM Quality Assurance Framework",
+   "kind": "reliability",
+   "why": "The LLM and ML engineer is the only active role (66 tasks) but has a low success rate (33/66 good) and the lowest rating (3.0 stars), indicating a significant reliability gap.",
+   "by": "eng-code-reviewer",
+   "reach": 66.0,
+   "impact": 3.0,
+   "confidence": 1.0,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0212",
+   "at": "2026-12-26T01:58:22Z"
+  },
+  {
+   "title": "LLM Capability API",
+   "kind": "api",
+   "why": "LLM and ML engineering is the only domain with active task volume (66 tasks) while all other engineering roles have 0 tasks, suggesting a clear market demand that can be productized.",
+   "by": "eng-code-reviewer",
+   "reach": 66.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0213",
+   "at": "2026-12-26T01:58:22Z"
   }
  ]
 }

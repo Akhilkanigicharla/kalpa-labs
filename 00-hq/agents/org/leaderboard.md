@@ -1,16 +1,16 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-26T01:30:11Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-26T01:56:52Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
 | 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 19 (19) | keep |
-| 2 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 18 (18) | keep |
-| 3 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 18 (18) | keep |
-| 4 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 17 (17) | keep |
+| 2 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 18 (18) | keep |
+| 3 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 18 (18) | keep |
+| 4 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 18 (18) | keep |
 | 5 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 17 (17) | keep |
 | 6 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 16 (16) | keep |
-| 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★ 4.0 | 22 (20) | keep |
+| 7 | Translator (Telugu and Hindi) (`content-translator`) | Content | ★★★★ 4.0 | 23 (21) | keep |
 | 8 | Campaign strategist (`mkt-strategist`) | Marketing | ★★★★ 4.0 | 24 (21) | keep |
 | 9 | X manager (`mkt-social-x`) | Marketing | ★★★★ 4.0 provisional | 7 (7) | keep |
 | 10 | Commercial contracts (`legal-contracts`) | Legal and compliance | ★★★★ 4.0 | 58 (40) | keep |
@@ -39,18 +39,18 @@ _Updated 2026-12-26T01:30:11Z. Stars from reviewer scores, real outcomes and Sir
 | 33 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 16 (3) | keep |
 | 34 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
 | 35 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 36 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 21 (3) | keep |
-| 37 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 5 (1) | keep |
-| 38 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 6 (1) | keep |
-| 39 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 22 (2) | keep |
-| 40 | Product manager, exam kits (`product-pm-kits`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 41 | Product analyst (`product-analyst`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 42 | Market validation analyst (`rnd-market-validator`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 43 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 44 | Paid ads manager (`mkt-ads`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 45 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
-| 98 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 3 (0) | keep |
-| 99 | Security compliance (`sec-compliance`) | Security | ★★★ 3.0 provisional | 2 (0) | keep |
+| 36 | Security compliance (`sec-compliance`) | Security | ★★★ 3.0 provisional | 3 (1) | keep |
+| 37 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 21 (3) | keep |
+| 38 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
+| 39 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 6 (1) | keep |
+| 40 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 22 (2) | keep |
+| 41 | Product manager, exam kits (`product-pm-kits`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 42 | Product analyst (`product-analyst`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 43 | Market validation analyst (`rnd-market-validator`) | R&D (money research) | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 44 | Code reviewer (`eng-code-reviewer`) | Engineering | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 45 | Paid ads manager (`mkt-ads`) | Marketing | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 46 | Bookkeeper (`fin-bookkeeper`) | Finance | ★★★½ 3.5 provisional | 1 (0) | keep |
+| 99 | Privacy and data protection (`legal-privacy`) | Legal and compliance | ★★★ 3.0 provisional | 3 (0) | keep |
 | 100 | Solutions architect (`sales-solutions`) | Sales | ★★★ 3.0 provisional | 2 (0) | keep |
 | 101 | Pricing analyst (`product-pricing`) | Product | ★★★ 3.0 provisional | 1 (0) | keep |
 

@@ -3,8 +3,8 @@
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-120b": 1,
   "GEMINI_API_KEY|gemini-3.6-flash": 1,
   "GEMINI_API_KEY|gemini-3.8-flash": 2,
-  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 33,
-  "GEMINI_API_KEY|gemma-4-31b-it": 30,
+  "GEMINI_API_KEY|gemma-4-26b-a4b-it": 34,
+  "GEMINI_API_KEY|gemma-4-31b-it": 31,
   "GROQ_API_KEY|openai/gpt-oss-120b": 1,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 2
  },

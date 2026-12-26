@@ -3587,6 +3587,38 @@
    "rice": 0.0,
    "id": "IDEA0224",
    "at": "2026-12-26T04:55:47Z"
+  },
+  {
+   "title": "Kalpa LLM Exam Generation API",
+   "kind": "api",
+   "why": "The LLM & ML engineer is the only role with active tasks (66 tasks, 33 good). Packaging the LLM capabilities into a sellable API lets external educators and edtech platforms generate exam questions on demand, turning internal effort into revenue.",
+   "by": "eng-code-reviewer",
+   "reach": 0.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 5.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0225",
+   "at": "2026-12-26T05:27:00Z"
+  },
+  {
+   "title": "Automated Code Review & CI Pipeline",
+   "kind": "reliability",
+   "why": "Code reviewer and integration engineer show almost no activity (1 task each, 0 good). Implementing an automated PR linting and CI testing pipeline will catch defects early, improve overall quality, and reduce lost sales caused by buggy releases.",
+   "by": "eng-code-reviewer",
+   "reach": 0.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0226",
+   "at": "2026-12-26T05:27:00Z"
   }
  ]
 }

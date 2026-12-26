@@ -2186,7 +2186,7 @@
   "status": "todo",
   "created": "2026-12-27T00:00:00Z",
   "source_task": "R-b4-outreach-20261227",
-  "updated": "2026-12-26T19:56:55Z",
+  "updated": "2026-12-26T20:23:09Z",
   "last_error": "no model answered"
  },
  {
@@ -2242,5 +2242,24 @@
   "status": "todo",
   "created": "2026-12-27T00:00:00Z",
   "source_task": "R-b4-faq-20261226"
+ },
+ {
+  "id": "L-M-b4-tab-lifeboat-2026w52-pack-r2",
+  "world": "legal",
+  "priority": "P1",
+  "owner": "Vidhi",
+  "playbook": "legal-reviewer",
+  "kind": "legal",
+  "title": "Legal check of M-b4-tab-lifeboat-2026w52-pack-r2 (marketing): Marketing pack for legal review: posts, page and outreach (M-b4-tab-li",
+  "details": "Follow your SOP. The first file is the draft to check (written by Lens); quote its exact words. Nothing is published or sent.",
+  "read": [
+   "00-hq/knowledge/marketing/packs/M-b4-tab-lifeboat-2026w52-r2.md",
+   "00-hq/agents/legal/CHECKLIST.md"
+  ],
+  "context_chars": 16000,
+  "status": "todo",
+  "created": "2026-12-27T00:00:00Z",
+  "source_task": "M-b4-tab-lifeboat-2026w52-pack-r2",
+  "pack": true
  }
 ]

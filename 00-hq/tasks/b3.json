@@ -4562,5 +4562,15 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+ },
+ {
+  "id": "OW-first-content-qbank",
+  "world": "b3",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Question bank author (Content): Ten original practice questions for one GATE CS topic",
+  "details": "From the open-work list (the brain handed it out). Steps: Ten new questions with answers, steps and the syllabus line each one tests. No question copied from any paper.; read: 03-kits/gate-2027/README.md, 03-kits/ACCEPTANCE.md; proof: every answer worked out in steps; checked by: content-fact-checker; target: quality; product: GATE CS 2027 kit; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-26T02:47:37+00:00"
  }
 ]

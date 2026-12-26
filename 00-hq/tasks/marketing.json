@@ -6976,7 +6976,7 @@
   "kind": "mkt_copy",
   "title": "3 English posts: M-tips-b8-2026w52",
   "details": "Follow your SOP. Files: the brief, then the proof notes. Write the 3 posts in the exact POST format.\nNO PRODUCT: a week of helpful tips for the Kalpa Labs channel. Do not name or sell any product, no prices, no dates, no numbers. Topics (data): Static vs dynamic QR codes: which one never stops working; Why a printed QR code can stop working; What to check before you print a QR code for your shop. Call to action: join the Kalpa Labs Telegram channel.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.\nHOOKS RANKED BY TULA (ML model: hook_model; data, not facts): open POST 1, 2 and 3 with these, in this order; you may tighten the words but keep only facts from the proof notes:\n1. Check this before you print a QR code.\n2. Low contrast prints make QR codes fail. UNVERIFIED\n3. Which QR code never stops working?\nTHE LEGAL TEAM (Vidhi) FOUND THESE; FIX EACH ONE:\n1. P0 · L1 · \"No street address (owner's rule) and no phone.\" · Rule: Legal name, address, email, phone in footer · Fix: Include the full street address and phone number.\n2. P0 · L2 · \"grievance officer (name, designation, email; 48 h / 1 month)\" · Rule: Officer name and contact · Fix: Replace placeholders with the actual name and email of the grievance officer.\nLawyer read: NEEDS LAWYER - Missing identity and grievance officer details are statutory requirements.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-24T00:00:00Z",
   "campaign": "M-tips-b8-2026w52",
   "stage": "copy",
@@ -6996,8 +6996,16 @@
    "00-hq/knowledge/M-tips-b8-2026w52-proof.md",
    "00-hq/marketing/skills/brand-voice.md"
   ],
-  "updated": "2026-12-26T05:58:45Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T19:27:40Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-tips-b8-2026w52-copy-r3.md"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-audience",
@@ -7903,7 +7911,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "backcheck",
@@ -7918,7 +7926,16 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-telugu-r2.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-hindi-r2.md"
   ],
-  "updated": "2026-12-26T18:59:06Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T19:26:12Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "mkt-gate",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-backcheck-r2.md"
  }
 ]

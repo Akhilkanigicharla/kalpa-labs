@@ -14,9 +14,9 @@
 | 7 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 50 d |
 | 8 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 50 d |
 | 9 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 18 d |
-| 10 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 20 d |
-| 11 | [R-b6-chart-check-20261227](R-b6-chart-check-20261227.md) Chart check: Ledger Peaks dashboard | b6 | Chitragupta | 5/5/5/5 |  | 0 d |
-| 12 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 21 d |
-| 13 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 21 d |
+| 10 | [R-b6-chart-check-20261227](R-b6-chart-check-20261227.md) Chart check: Ledger Peaks dashboard | b6 | Chitragupta | 5/5/5/5 |  | 0 d |
+| 11 | [K214](K214.md) A286 prep: counter QR poster copy in 5 languages | b1 | Quill | - |  | 21 d |
+| 12 | [K233](K233.md) A155 prep: opt-in growth agents for gyms, salons, real estate (lead fo | b1 | Quill | - |  | 21 d |
+| 13 | [K239](K239.md) A287 check: Meta India WhatsApp rates and the 1 Oct 2026 charging chan | b1 | Vigil | - |  | 21 d |
 | 14 | [R-b5-seo-20261225](R-b5-seo-20261225.md) SEO page draft for Telugu Deals: next 'todo' row in the content plan | b5 | Sutra | 5/5/5/5 |  | 1 d |
 | 15 | [R-b6-insight-20261225](R-b6-insight-20261225.md) AI FinOps + guardrails: one LinkedIn-style insight post from our consu | b6 | Ledger | 5/5/5/5 |  | 2 d |

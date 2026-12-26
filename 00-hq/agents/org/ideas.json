@@ -3927,6 +3927,38 @@
    "rice": 0.0,
    "id": "IDEA0245",
    "at": "2026-12-26T18:59:36Z"
+  },
+  {
+   "title": "LLM Code Review & Refactoring API",
+   "kind": "api",
+   "why": "The LLM and ML engineer role is the only one with significant activity (66 tasks, 33 good), indicating a proven capability in AI-driven code analysis. Packaging this as a sellable API allows monetization of this specific strength, while the low success rate (50%) suggests a need for a more reliable, productized interface rather than ad-hoc tasks.",
+   "by": "eng-code-reviewer",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0246",
+   "at": "2026-12-26T22:56:52Z"
+  },
+  {
+   "title": "Automated Code Quality Gate for CI/CD",
+   "kind": "extension",
+   "why": "Most engineering roles show 0 tasks, suggesting a lack of active deployment or integration. A browser extension or CLI tool that acts as a 'Code Reviewer' (currently 1 task, 0 good) can automate the review process, improving reliability and stopping lost sales due to poor code quality in client deliverables.",
+   "by": "eng-code-reviewer",
+   "reach": 200.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0247",
+   "at": "2026-12-26T22:56:52Z"
   }
  ]
 }

@@ -1237,8 +1237,13 @@
   ],
   "created": "2026-12-27T00:00:00Z",
   "recurring": "enhance",
-  "updated": "2026-12-26T22:20:39Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T22:52:34Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "### 1. Unified Search in Options\n**What to change**: Merge the two separate search boxes in the options page into one smart search bar. This reduces vertical scrolling and taps for users on 390 px screens.\n**Where**: Options page search section.\n**How to test**: Open the options page on a 390 px phone. Type a keyword and verify that both the session list and the saved-tab list filter simultaneously.\n\n### 2. Natural Telugu and Hindi Empty States\n**What to change**: Update the translations for \"Nothing saved yet\" and \"No session matches\" to use natural phrasing instead of literal translations.\n**Where**: Popup and options page empty state components.\n**How to test**: Set the extension language to Telugu, then Hindi, on a phone. Check if the empty state text sounds like a native speaker wrote it.\n\n### 3. Pro Feature Guidance\n**What to change**: Add a \"Learn more\" link next to the Pro badge or locked tools. Since Pro is not on sale yet, this link should lead to the feature list on the store site rather than a payment page.\n**Where**: Popup and options page Pro indicators.\n**How to test**: On a 390 px phone, tap the Pro badge. Verify it opens the store site and the pricing section correctly says \"opens soon\".",
+   "gemma-4-31b-it"
+  ]
  },
  {
   "id": "R-b4-outreach-20261227",

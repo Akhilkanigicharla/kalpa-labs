@@ -2848,7 +2848,7 @@
   "owner": "Kavi",
   "title": "Paid ads manager (Marketing): If we ever spent ₹1,000 on ads, where it should go and why",
   "details": "A plan with a stop rule, for Sir to say yes or no. Nothing is spent. read: 00-hq/status/money-loop.json, 00-hq/marketing/REACH-PLAN-2026-12-17.md proof: one plan, one stop rule, cost shown as a choice checked by: mkt-gate target: marketing; product: All open products; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/status/money-loop.json",
    "00-hq/marketing/REACH-PLAN-2026-12-17.md"
@@ -2857,19 +2857,17 @@
   "role": "mkt-ads",
   "checker": "mkt-gate",
   "proof": "one plan, one stop rule, cost shown as a choice",
-  "updated": "2026-12-26T00:24:15Z",
+  "updated": "2026-12-26T00:53:55Z",
   "kind": "mkt_plan",
   "model": "nvidia/nemotron-3.5-super-vl:free",
-  "vmodel": "openai/gpt-oss-120b",
-  "tries": 2,
-  "vigil_notes": "FIX:\n- Mark the stop‑rule conditions (“Zero sales after ₹499 spent” and “CPA above ₹499”) as UNVERIFIED or replace them with a generic stop rule (e.g., “stop if no sales after spending half the budget”).\n- Remove or qualify any invented performance claim that isn’t in the repo files.\n- Ensure the stop rule is clearly stated and does not reference a specific price unless verified.\n- Keep the budget line and platform choice as‑is (they are verified or permissible).\n- Add a brief note that the Map Story + Chart Story bundle is on sale in India at ₹499, with a “Pay in India” link if needed.",
-  "draft_prev": "Sir—if we spend ₹1,000, we don't test the waters. We dive.\n\n**The Ad Test Plan**\n\n*   **Budget**—₹1,000 (Source: Task)\n*   **Target**—Map Story + Chart Story bundle (₹499) (Source: COMPANY FACTS)\n*   **Platform**—Instagram Reels (India only)\n*   **Why**—Visual impact. A moving map—instant hook. High intent. Low friction.\n*   **Stop rule**—Zero sales after ₹499 spent. Or CPA above ₹499 (Source: COMPANY FACTS, both skills together ₹499).\n\n**Creative Note**\nMust state: Requires paid Claude plan with code execution.\n\nReady for your yes.",
-  "best_rank": 12,
+  "vmodel": "qwen/qwen3.8-27b",
+  "tries": 3,
+  "vigil_notes": "FIX:\n*   Remove \"Instagram Reels\" (KALPA RULES: no scraping/ads on Instagram).\n*   Add \"WhatsApp only with opt-in\" if suggesting contact, or remove social platform claims.\n*   Mark \"moving map is an instant hook\" as UNVERIFIED (no repo data proves this).\n*   Clarify \"Stop rule\" is a proposal, not a verified fact.",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 3,
+   "accuracy": 5,
+   "usefulness": 4,
    "complete": 4,
-   "rules": 3
+   "rules": 1
   }
  },
  {
@@ -2890,7 +2888,7 @@
   "role": "sales-deal-desk",
   "checker": "exec-gatekeeper",
   "proof": "each mismatch quotes both files",
-  "updated": "2026-12-26T00:25:03Z",
+  "updated": "2026-12-26T00:54:41Z",
   "kind": "review",
   "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",
@@ -2903,7 +2901,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- Include all decided prices from company-facts.md (BotBhai, Exam kits, Agent template, etc.)\n- Mark missing repo file prices as UNVERIFIED explicitly in the table\n- Add verdict (go/kill/hold/recycle) with gate evidence\n- Remove \"Prepared by Kavi\" (personal data/identity not allowed)\n- List max 5 items per section as per rules",
   "draft_prev": "**Kalpa Labs – Price‑sheet cross‑check (25 Dec 2026)**  \n\n| # | Product (as named in *company‑facts.md*) | Price in **company‑facts.md** | Price found in product file* | Mismatch? | Comment |\n|---|------------------------------------------|------------------------------|-----------------------------|-----------|---------|\n| 1 | **Map Story skill** | ₹299 (India‑only, paid‑Claude‑plan required) | UNVERIFIED – no price line located in the supplied files | – | The MAP‑Story source file was not part of the excerpt you gave, so we cannot confirm. |\n| 2 | **Chart Story skill** | ₹299 (India‑only, paid‑Claude‑plan required) | UNVERIFIED – no price line located in the supplied files | – | Same limitation as above. |\n| 3 | **Map + Chart bundle** | ₹499 (both together) | UNVERIFIED – bundle price not present in the supplied files | – | No price reference to compare. |\n| 4 | **Made‑for‑you video** | ₹499 (no Claude plan needed) | UNVERIFIED – price not found in the supplied files | – | No price reference to compare. |\n| 5 | **Tab Lifeboat Pro** | $4 / month · $19 / year · $36 / lifetime (not on sale) | UNVERIFIED – price not visible in the excerpt of *04‑extensions/BUSINESS.md* you provided | – | The extension file likely contains pricing, but the excerpt stops before any price line. |\n\n\\*“Product file” refers to the specific repo file that should hold the product’s price (e.g., `08‑microapps/qr/README.md` for QR‑related offers, `00‑hq/site/llms.txt` for LLM‑related services, etc.). Because those files were not included in the context you supplied, their price statements could not be inspected; they are therefore marked **UNVERIFIED**.\n\n### What this means\n- **No concrete mismatches** could be identified because the only source with definitive pricing is the locked `company‑facts.md`.  \n- Every other product file either does **not contain a price line** in the excerpt you gave, or the excerpt ends before any pricing information appears.  \n- According to the **Quality Bar**, we must flag any unverifiable claim as **UNVERIFIED** rather than assume a mismatch.\n\n### Next steps (optional)\n1. **Provide the full contents** of `00‑hq/site/llms.txt`, `08‑microapps/qr/README.md`, and the remainder of `04‑extensions/BUSINESS.md`.  \n2. Once those files are available, re‑run the comparison – any price that deviates from the locked list will be listed as a mismatch (max 5 rows per the style guide).  \n\n*Prepared by Kavi – Deal Desk, Kalpa Labs*",
-  "best_rank": 14
+  "best_rank": 14,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-rnd-revenue-modeller",

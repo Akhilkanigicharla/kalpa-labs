@@ -178,5 +178,5 @@ jobs:
       - name: One line a day to Akhil's own Telegram (evening run)
         env: { TOKEN: "${{ secrets.TELEGRAM_BOT_TOKEN }}", CHAT: "${{ vars.CEO_CHAT_ID || '1905524851' }}" }
         run: |
-          h=$(date -u +%-H); [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$h" -ge 13 ] && [ "$h" -lt 17 ] && [ -n "$TOKEN" ] || { echo "not the evening run"; exit 0; }
+          h=$(date -u +%-H); if ! { [ "$GITHUB_EVENT_NAME" = "schedule" ] && [ "$h" -ge 13 ] && [ "$h" -lt 17 ] && [ -n "$TOKEN" ]; }; then echo "not the evening run"; exit 0; fi
           curl -s -o /dev/null --max-time 20 "https://api.telegram.org/bot${TOKEN}/sendMessage" --data-urlencode "chat_id=${CHAT}" --data-urlencode "text=Gold brain today (simulated tests, demo only): $(cat /tmp/learn/headline.txt)"

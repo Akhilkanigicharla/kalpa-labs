@@ -1,0 +1,93 @@
+{
+ "voice": "Jatin",
+ "seed": 7,
+ "lines": [
+  {
+   "say": "Price goes up twenty percent, then down twenty percent.",
+   "text": "Price up 20%, | then down 20%."
+  },
+  {
+   "say": "Same price again? Most of us say yes.",
+   "text": "Same price | again? | Most of us | say yes."
+  },
+  {
+   "say": "Take a hundred. Up twenty percent, it becomes one twenty.",
+   "text": "Take 100. | Up 20%: | 120."
+  },
+  {
+   "say": "Now down twenty percent of one twenty. That's ninety-six.",
+   "text": "Down 20% | of 120: | 96."
+  },
+  {
+   "say": "So it's four percent less. Not zero.",
+   "text": "4% less. | Not zero."
+  },
+  {
+   "say": "Shortcut: a plus b, plus a b by hundred.",
+   "text": "a + b | + ab/100"
+  },
+  {
+   "say": "Save this for your next mock.",
+   "text": "Save this | for your next mock."
+  }
+ ],
+ "shots": [
+  {
+   "file": "mixkit-50133.mp4",
+   "start": 1,
+   "dur": 2.4,
+   "page": "https://mixkit.co/free-stock-video/a-young-man-wearing-a-hoodie-studying-at-night-in-50133/",
+   "url": "https://assets.mixkit.co/videos/50133/50133-720.mp4"
+  },
+  {
+   "file": "mixkit-4761.mp4",
+   "start": 1,
+   "dur": 2.4,
+   "page": "https://mixkit.co/free-stock-video/concentrated-boy-studying-at-home-4761/",
+   "url": "https://assets.mixkit.co/videos/4761/4761-720.mp4"
+  },
+  {
+   "file": "mixkit-50113.mp4",
+   "start": 1,
+   "dur": 3.0,
+   "page": "https://mixkit.co/free-stock-video/a-young-student-with-a-black-pen-draws-a-mathematical-50113/",
+   "url": "https://assets.mixkit.co/videos/50113/50113-720.mp4"
+  },
+  {
+   "file": "mixkit-50111.mp4",
+   "start": 1,
+   "dur": 3.0,
+   "page": "https://mixkit.co/free-stock-video/student-makes-a-note-over-wooden-desk-filled-with-mathematical-50111/",
+   "url": "https://assets.mixkit.co/videos/50111/50111-720.mp4"
+  },
+  {
+   "file": "mixkit-50128.mp4",
+   "start": 1,
+   "dur": 2.6,
+   "page": "https://mixkit.co/free-stock-video/a-young-student-turns-the-page-of-a-book-and-50128/",
+   "url": "https://assets.mixkit.co/videos/50128/50128-720.mp4"
+  },
+  {
+   "file": "mixkit-50109.mp4",
+   "start": 1,
+   "dur": 3.0,
+   "page": "https://mixkit.co/free-stock-video/a-student-making-notes-and-mathematical-charts-on-the-notebook-50109/",
+   "url": "https://assets.mixkit.co/videos/50109/50109-720.mp4"
+  },
+  {
+   "file": "mixkit-50133.mp4",
+   "start": 6,
+   "dur": 3.0,
+   "page": "https://mixkit.co/free-stock-video/a-young-man-wearing-a-hoodie-studying-at-night-in-50133/",
+   "url": "https://assets.mixkit.co/videos/50133/50133-720.mp4"
+  }
+ ],
+ "music": null,
+ "music_db": -24,
+ "label": "AI voice",
+ "end_card": [
+  "+20% then -20% = -4%",
+  "Save it for your next mock"
+ ],
+ "end_seconds": 2.5
+}

@@ -905,7 +905,7 @@
    "kind": "task",
    "product": "b6",
    "priority": "P1",
-   "status": "ready",
+   "status": "merged",
    "why_status": "in scope",
    "title": "Ledger Peaks sales page: one set of text sizes",
    "why": "The page uses text sizes outside our scale (12, 13, 14, 16, 18, 20, 24, 30 and 36 px), which is part of why our products look as if different people made them.",
@@ -923,7 +923,13 @@
     "python3 06-finops/tests/test_lp_type.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 1,
+   "coder_model": "glm-4.7-flash",
+   "last_try": "2026-12-26T22:26:20Z",
+   "pr": 394,
+   "merged_at": "2026-12-27 04:19 IST",
+   "merged_sha": "22481ea72187865cd40d3e07b897fcf406f80ac5",
+   "tested_sha": "ded6d3c60a7d6164aa7ff7550be84bc77caaad5e"
   },
   {
    "id": "T-A628-voice-health-1225",

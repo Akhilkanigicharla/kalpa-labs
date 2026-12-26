@@ -2092,8 +2092,20 @@
   "status": "todo",
   "created": "2026-12-26T00:00:00Z",
   "source_task": "R-b1-post-20261225",
-  "updated": "2026-12-26T04:53:04Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T05:22:56Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "openai/gpt-oss-20b",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 4,
+   "usefulness": 3,
+   "complete": 4,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:  \n- Remove the L27 finding; the post does not request phone numbers or WhatsApp opt‑in, so no separate consent is required.  \n- Remove the L30 finding; the post contains no realistic AI person that needs labeling.  \n- For L7, either add a specific date (e.g., “opens 1 Jan 2027”) or delete “opens soon” to satisfy the urgency rule.  \n- Confirm that no other L1–L30 checks are triggered by the post content.  \n- Note that the post complies with all other legal requirements per the checklist.",
+  "draft_prev": "Scope: 00-hq/knowledge/R-b1-post-20261225.md · Social media post for BotBhai targeting gyms, salons, and real estate.\n\nFindings (max 10, P0 first):\n1. P0 · L7 · \"Free 14-day pilot opens soon\" · Rule: Urgency claims must be true and dated. · Fix: Add a specific date (e.g., \"opens 1 Jan 2027\") or remove \"opens soon\" if no date is set.\n2. P1 · L27 · \"DM to join the early list\" · Rule: Marketing and WhatsApp opt-in must be separate; posts asking for personal data need clear consent context. · Fix: Ensure the DM flow explicitly asks for opt-in consent before adding to the list.\n3. P2 · L30 · \"BotBhai handles your slots\" · Rule: AI content involving realistic AI people must be labelled. · Fix: If the post includes an image of a realistic AI person, add an \"AI generated\" label.\n\nFacts check: \"Free 14-day pilot\" matches COMPANY FACTS (BotBhai 14-day pilot is free). No prices or refunds mentioned in the draft, so no conflict with COMPANY FACTS.\n\nNot legal advice: checked against Kalpa checks L1-L30 only.\nLawyer read: none needed for these findings",
+  "best_rank": 16
  },
  {
   "id": "L-R-b8-seo-20261224",
@@ -2111,6 +2123,8 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-26T00:00:00Z",
-  "source_task": "R-b8-seo-20261224"
+  "source_task": "R-b8-seo-20261224",
+  "updated": "2026-12-26T05:23:42Z",
+  "last_error": "no model answered"
  }
 ]

@@ -2,6 +2,13 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-W-first-reply-set · Legal check of W-first-reply-set (hq): Ready replies for the eight questions buyers ask mo
+_2026-12-26T02:22:40Z · `00-hq/knowledge/L-W-first-reply-set.md`_
+- 1. P0 · L23 · "Map Story and Chart Story are paid tools" · Rule: No GST wording without a GSTIN · Fix: Remove any implied tax breakdown; state price only as "₹299" or "₹499" without tax labels.
+- 2. P0 · L26 · "We do not have a detailed data safety policy in our current files" · Rule: Privacy policy must state data, purpose, retention, delete route, contact · Fix: Replace with a link to a live privacy policy or state "Privacy policy coming soon; data is not sold."
+- 3. P1 · L4 · "full refund for select tools like Photo Studio and the agent template" · Rule: Refund conditions and timeline must be clear; no "discretion" · Fix: List all refundable items explicitly or link to the refund policy page when live.
+- 4. P1 · L7 · "direct checkout opens soon" · Rule: "Opens soon" must be true and dated · Fix: Add a specific date or remove the phrase if no date is set.
+
 ### R-legal-sebi-data-20261226 · SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)
 _2026-12-26T01:55:41Z · `00-hq/knowledge/R-legal-sebi-data-20261226.md`_
 - 1. P1 · L26 · MISSING: contact or grievance officer in privacy section · Rule: Privacy notice must include a contact or grievance officer · Fix: Add a contact method (e.g., "[email] UNVERIFIED") to the privacy section.
@@ -148,10 +155,3 @@ _2026-12-20T10:21:10Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-pack-r3.md`_
 _2026-12-19T18:51:31Z · `00-hq/knowledge/R-legal-claims-deals-20261220.md`_
 - 1. P0 · L1 · MISSING: legal name, address, email and phone number in footer · Rule: Platform must display full legal identity in footer · Fix: Add footer component to Base layout containing Kalpa Labs legal name, physical address, contact email and phone number
 - 2. P0 · L2 · MISSING: Grievance Officer name, contact details and response timeline · Rule: Platform must display Grievance Officer contact and 48 h / 1 month timeline · Fix: Add Grievance Officer name, email and 48-hour acknowledgment / 1-month resolution notice in footer
-
-### L-M-b3-tracker-2026w51-pack-r1 · Legal check of M-b3-tracker-2026w51-pack-r1 (marketing): Marketing pack for legal review: 
-_2026-12-19T08:59:15Z · `00-hq/knowledge/L-M-b3-tracker-2026w51-pack-r1.md`_
-- 1. P0 · L1 · MISSING: company identity (name, address, contact) · Rule: Advertiser identity must appear on each communication · Fix: Add "Kalpa Labs, Hyderabad" with verified contact or UNVERIFIED placeholder in every post, carousel, reel, SEO page
-- 2. P0 · L2 · MISSING: grievance redressal contact (email/phone) · Rule: Grievance officer details required for consumer complaints · Fix: Add grievance email or link to grievance page (UNVERIFIED until live) in all pieces
-- 3. P1 · L4 · "Free, no sign-up, works offline" · Rule: "Free" claims must match current terms; company facts state "Free today" · Fix: Change to "Free today, no sign-up, works offline" or add disclaimer linking to terms page
-- 4. P1 · L12 · MISSING: links to Terms of Use, Privacy Policy, Refund Policy · Rule: Policy links required where service is offered or data collected · Fix: Add UNVERIFIED placeholders for policy URLs on SEO page, carousel caption, reel caption

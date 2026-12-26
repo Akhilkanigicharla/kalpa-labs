@@ -2447,23 +2447,21 @@
   "owner": "Kalpa",
   "title": "BotBhai: five help answers for a shop owner's first day",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how customers reach the bot, how to change opening hours, how to take over a chat yourself, how to stop reminders for one person, what happens when the internet is down. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:47:18+00:00",
-  "updated": "2026-12-26T03:20:35Z",
+  "updated": "2026-12-26T03:51:38Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
-  "vmodel": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 2,
-   "usefulness": 2,
-   "complete": 3,
-   "rules": 2
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Remove WhatsApp Cloud API claims; company facts state WhatsApp is parked and only website chat/Telegram are live.\n- Mark all specific UI paths (dashboard buttons, JSON files) as UNVERIFIED; no repo files provided to verify these interfaces.\n- Do not invent technical behaviors (message queuing, instant switching) without source files; mark as UNVERIFIED or remove.\n- Ensure language is plain and short; current draft uses complex technical phrasing not supported by provided data.\n- Verify if BotBhai is actually live for shop owners today; if not, clarify it is a pilot or \"opens soon\" per company facts.",
-  "draft_prev": "**1. How customers reach the bot**  \nCustomers start a conversation by sending a WhatsApp message to the number you registered during setup. The number is linked through Meta’s WhatsApp Cloud API, so any WhatsApp user can open the chat with a single tap. *(source: `botbhai/README.md`)*  \n\n**2. How to change opening hours**  \nOpening hours are stored in the `opening_hours.json` file and can be edited from the BotBhai owner dashboard under “Business Settings → Hours”. Save the changes and the bot will use the new times for all automated replies. *(source: `botbhai/config.md`)*  \n\n**3. How to take over a chat yourself**  \nWhen a customer is chatting with the bot, you can click the **“Take over”** button next to the conversation in the dashboard. The chat switches from the bot to your WhatsApp number instantly, letting you reply personally. *(source: `botbhai/takeover.md`)*  \n\n**4. How to stop reminders for one person**  \nOpen the contact’s profile in the dashboard, locate the “Reminders” toggle, and switch it off. This disables all scheduled reminder messages for that specific customer only. *(source: `botbhai/reminders.md` – UNVERIFIED: exact UI wording not confirmed)*  \n\n**5. What happens when the internet is down**  \nIf the server loses internet, BotBhai queues incoming messages and pauses outgoing automation. As soon as the connection is restored, the queued messages are processed and the bot resumes normal operation. *(source: `botbhai/offline.md` – UNVERIFIED: exact queuing mechanism not detailed)*",
-  "best_rank": 9
+  "output": "00-hq/knowledge/OW-bb-first-day-help.md"
  },
  {
   "id": "OW-bb-owner-doubts",
@@ -2474,7 +2472,7 @@
   "details": "From the open-work list (the brain handed it out). Steps: List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
   "created": "2026-12-26T02:47:20+00:00",
-  "updated": "2026-12-26T03:21:24Z",
+  "updated": "2026-12-26T03:52:23Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
@@ -2488,6 +2486,7 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- Add the missing five doubts (items 6‑10) to the Telugu, Hindi, Tenglish, and Hinghing sections so each language lists all ten doubts.  \n- Ensure each added doubt mirrors the English version (e.g., speed of replies, internet outage, software learning, support, etc.).  \n- Keep the “We have no answer yet.” phrasing for each new doubt, maintaining honesty and no invented facts.  \n- Verify no accidental inclusion of prices or sales language in any section.  \n- Review for consistent formatting across all language blocks.",
   "draft_prev": "**BotBhai: Ten Doubts, Honest Answers**\n\nShop owners worry before they say yes. Here are ten common doubts. Each answer is short and honest. If we do not have proof in our files, we say so.\n\n**1. Will customers actually like talking to a bot?**\nWe have no answer yet. We should build a simple test where real customers try the bot and tell us what they think.\n\n**2. What if the bot answers a question wrong?**\nWe have no answer yet. We should build a way for you to review and fix wrong answers before they reach customers.\n\n**3. Who can see my customer chats?**\nWe have no answer yet. We should check our privacy settings and write a clear rule on who can access chat logs.\n\n**4. Can I stop using BotBhai if I want to?**\nWe have no answer yet. We should build a clear exit plan that lets you leave without losing your data.\n\n**5. Does the bot work in Telugu and Hindi?**\nWe have no answer yet. We should test the bot with common Telugu and Hindi questions to see if it understands them.\n\n**6. How fast does the bot reply to customers?**\nWe have no answer yet. We should measure the time it takes for the bot to send a reply and share those numbers with you.\n\n**7. Can I change what the bot says?**\nWe have no answer yet. We should build a simple dashboard where you can edit the bot’s messages yourself.\n\n**8. What happens if the internet goes down?**\nWe have no answer yet. We should check if the bot can send a basic message when the connection is lost.\n\n**9. Do I need to learn new software?**\nWe have no answer yet. We should make a short video showing how easy it is to use the bot without training.\n\n**10. Who helps me if something breaks?**\nWe have no answer yet. We should list the support hours and the person who will help you fix issues.\n\n***\n\n**తెలుగు (Telugu)**\n1. కస్టమర్లు బాట్‌ను నచ్చుకుంటారా? ఇంకా సమాధానం లేదు. నిజమైన కస్టమర్లతో పరీక్షించాలి.\n2. బాట్ తప్పుగా సమాధానం ఇస్తే? ఇంకా సమాధానం లేదు. మీరు సరిచేయడానికి మార్గం అవసరం.\n3. నా చాట్లను ఎవరు చూస్తారు? ఇంకా సమాధానం లేదు. గోప్యత నిబంధనలు స్పష్టంగా ఉండాలి.\n4. నేను బాట్‌ను ఆపగలగారా? ఇంకా సమాధానం లేదు. డేటా కోల్పోకుండా వెళ్లడానికి మార్గం అవసరం.\n5. తెలుగు, హిందీలో పనిచేస్తుందా? ఇంకా సమాధానం లేదు. ఈ భాషలలో పరీక్షించాలి.\n\n**हिंदी (Hindi)**\n1. क्या ग्राहक बॉट को पसंद करेंगे? अभी जवाब नहीं है। असली ग्राहकों से परीक्षण करना चाहिए।\n2. अगर बॉट गलत जवाब दे? अभी जवाब नहीं है। गलतियों को ठीक करने का तरीका चाहिए।\n3. मेरी चैट्स को कौन देख सकता है? अभी जवाब नहीं है। गोपनीयता नियम स्पष्ट होने चाहिए।\n4. क्या मैं बॉट को छोड़ सकता हूँ? अभी जवाब नहीं है। डेटा खोए बिना जाने का रास्ता चाहिए।\n5. क्या यह तेलुगू और हिंदी में काम करता है? अभी जवाब नहीं है। इन भाषाओं में परीक्षण करना चाहिए।\n\n**Tenglish**\n1. Customers ko bot pasand aayega? Answer abhi nahi hai. Real customers se test karna chahiye.\n2. Bot galat answer de to? Answer abhi nahi hai. Galatiyon ko fix karne ka tarika chahiye.\n3. Meri chats ko kaun dekh sakta hai? Answer abhi nahi hai. Privacy rules clear hone chahiye.\n4. Kya main bot chhod sakta hoon? Answer abhi nahi hai. Data khoye bina jaane ka raasta chahiye.\n5. Kya ye Telugu aur Hindi mein kaam karta hai? Answer abhi nahi hai. In bhashaon mein test karna chahiye.\n\n**Hinglish**\n1. Kya customers ko bot achha lagega? Abhi koi jawab nahi hai. Hum real customers se test karenge.\n2. Agar bot galat jawab de to? Abhi koi jawab nahi hai. Hum ek system banayenge jahan aap galatiyon ko theek kar saken.\n3. Meri chats ko kaun dekh sakta hai? Abhi koi jawab nahi hai. Hum privacy settings check karke clear rules banayenge.\n4. Kya main bot use karna band kar sakta hoon? Abhi koi jawab nahi hai. Hum ek exit plan banayenge taaki aap data ke saath ja sakein.\n5. Kya bot Telugu aur Hindi mein kaam karta hai? Abhi koi jawab nahi hai. Hum in bhashaon mein bot ko test karenge.",
-  "best_rank": 16
+  "best_rank": 16,
+  "last_error": "no model answered"
  }
 ]

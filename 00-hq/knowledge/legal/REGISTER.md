@@ -2,6 +2,15 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-W-tracker-parent-page · Legal check of W-tracker-parent-page (b3): Study tracker: one page that tells a student wh
+_2026-12-26T04:52:17Z · `00-hq/knowledge/L-W-tracker-parent-page.md`_
+- 1. P0 · L1 · MISSING: legal name, city, email in footer · Rule: Website footer must show legal identity · Fix: Add footer with "Kalpa Labs, Hyderabad, [email]"
+- 2. P0 · L2 · MISSING: grievance officer name and contact · Rule: Grievance officer details required on platform · Fix: Add "Grievance Officer: [Name], [Email], Response within 48 hours"
+- 3. P0 · L26 · MISSING: privacy policy link or data handling statement · Rule: Data purpose, retention, and deletion route must be stated · Fix: Add "We store data only on your device. No data leaves your phone. See Privacy Policy"
+- 4. P1 · L5 · "Free to use on your mobile browser." · Rule: Delivery method for digital item must be clear · Fix: Change to "Instant access via mobile browser. No download needed."
+- 5. P1 · L18 · "Track your daily prep for TGPSC, GATE, SSC, UPSC and more." · Rule: Edtech content must not imply guaranteed outcomes · Fix: Add disclaimer: "This tracker helps you organize study time. It does not guarantee exam results."
+- Lawyer read: NEEDS LAWYER - L1/L2 identity and grievance details require legal review for exact wording and compliance with E-Commerce Rules 2020
+
 ### L-W-first-reply-set · Legal check of W-first-reply-set (hq): Ready replies for the eight questions buyers ask mo
 _2026-12-26T02:22:40Z · `00-hq/knowledge/L-W-first-reply-set.md`_
 - 1. P0 · L23 · "Map Story and Chart Story are paid tools" · Rule: No GST wording without a GSTIN · Fix: Remove any implied tax breakdown; state price only as "₹299" or "₹499" without tax labels.
@@ -150,8 +159,3 @@ _2026-12-20T10:21:10Z · `00-hq/knowledge/L-M-tips-b3-2026w51b-pack-r3.md`_
 - 2. P0 · L2 · MISSING: Grievance officer contact details · Rule: E-commerce rules require a designated grievance officer name and contact details with response timelines · Fix: Include grievance officer name, email, and 48-hour response timeline in the channel info.
 - 3. P1 · L12 · "Free study tracker for Telugu state and central exams" · Rule: Marketing claims must align with verified facts and avoid unverified bundles or pricing · Fix: Remove unverified claim or restrict to free items listed in company facts.
 - Lawyer read: NEEDS LAWYER - missing mandatory seller identity and grievance officer disclosures for public communication channels | none needed for these findings
-
-### R-legal-claims-deals-20261220 · Affiliate and deal-price check: Telugu Deals site (Sunday)
-_2026-12-19T18:51:31Z · `00-hq/knowledge/R-legal-claims-deals-20261220.md`_
-- 1. P0 · L1 · MISSING: legal name, address, email and phone number in footer · Rule: Platform must display full legal identity in footer · Fix: Add footer component to Base layout containing Kalpa Labs legal name, physical address, contact email and phone number
-- 2. P0 · L2 · MISSING: Grievance Officer name, contact details and response timeline · Rule: Platform must display Grievance Officer contact and 48 h / 1 month timeline · Fix: Add Grievance Officer name, email and 48-hour acknowledgment / 1-month resolution notice in footer

@@ -2057,11 +2057,20 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T00:00:00Z",
   "source_task": "W-tracker-parent-page",
-  "updated": "2026-12-26T04:21:56Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T04:52:17Z",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "glm-4.7-flash",
+  "role": "legal-contracts",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/L-W-tracker-parent-page.md"
  },
  {
   "id": "L-R-b1-post-20261225",
@@ -2079,7 +2088,9 @@
   "context_chars": 16000,
   "status": "todo",
   "created": "2026-12-26T00:00:00Z",
-  "source_task": "R-b1-post-20261225"
+  "source_task": "R-b1-post-20261225",
+  "updated": "2026-12-26T04:53:04Z",
+  "last_error": "no model answered"
  },
  {
   "id": "L-R-b8-seo-20261224",

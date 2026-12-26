@@ -20,7 +20,9 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: promo-autopilot   # one run at a time: no double posts, no state clashes
+  # one real run at a time: no double posts, no state clashes. Pull request test runs get their own group (25 Dec 2026): sharing
+  # one group let a test run's pending slot cancel a pending real run, and test runs cancelled each other's checks.
+  group: ${{ github.event_name == 'pull_request' && format('promo-autopilot-pr-{0}', github.ref) || 'promo-autopilot' }}
   cancel-in-progress: false
 jobs:
   test:
@@ -31,7 +33,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - run: pip install pillow==13.0.0
-      - run: python3 00-hq/marketing/autopilot/test_autopilot.py && python3 00-hq/marketing/autopilot/test_formats.py && python3 00-hq/marketing/autopilot/test_links.py && python3 00-hq/marketing/autopilot/test_notes_links.py
+      - run: python3 00-hq/marketing/autopilot/test_autopilot.py && python3 00-hq/marketing/autopilot/test_digest.py && python3 00-hq/marketing/autopilot/test_cards.py && python3 00-hq/marketing/autopilot/test_formats.py && python3 00-hq/marketing/autopilot/test_links.py && python3 00-hq/marketing/autopilot/test_notes_links.py
       - run: python3 00-hq/marketing/swarm/test_swarm.py && python3 00-hq/marketing/swarm/test_focus.py
       - run: python3 00-hq/marketing/ml/test_ml.py
       - run: python3 00-hq/marketing/autopilot/autopilot.py status

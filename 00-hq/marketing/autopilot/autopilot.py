@@ -29,7 +29,7 @@ import pathlib
 import re
 import sys
 import urllib.error, urllib.parse  # noqa: E401
-import urllib.request
+import urllib.request, digest  # noqa: E401  digest: one approval card a day (digest.py)
 from datetime import datetime, timedelta, timezone
 from links import tagged  # per-channel source tags on our own links (links.py)
 
@@ -638,7 +638,7 @@ def card_text(item: dict) -> str:
             f"\nLegal check: clear (Vidhi{', ' + lg['model'] if lg.get('model') else ''})") if lg.get("state") == "clear" else ""
     short = "".join(f"\n{channels()[c]['name']} gets this shorter cut:\n{v}\n────────" for c, v in (item.get("variants") or {}).items())
     return (f"📣 Post for approval\nWhen: {ist(datetime.fromisoformat(item['due']))}\nWhere: {names}\n{what}{pic}\n"
-            f"────────\n{item['text']}\n────────{short}\nNothing goes out unless you tap Post.")[:4000]
+            f"────────\n{item['text']}\n────────{short}\nNothing goes out unless you tap Post.")
 
 
 def waiting_items() -> list[tuple[pathlib.Path, dict, dict]]:
@@ -651,7 +651,7 @@ def waiting_items() -> list[tuple[pathlib.Path, dict, dict]]:
 
 
 def ask_cards() -> int:
-    """Send a card for each new draft, then one 'Approve all' card per day. Returns cards sent."""
+    """Send every new draft on ONE card (digest.py): approve or skip each post or a whole day. Returns cards sent."""
     if not ceo():
         print("CEO_CHAT_ID missing: no cards")
         return 0
@@ -659,27 +659,24 @@ def ask_cards() -> int:
     if not ok:
         print(f"no cards sent: {why}")
         return 0
-    sent, byday, touched = 0, {}, {}
+    fresh, touched = [], {}
     for qf, q, it in waiting_items():
-        if it["status"] != "draft":
-            continue
-        if datetime.fromisoformat(it["due"]) < now_utc():
-            it["status"] = "expired"
+        if it["status"] == "draft":
             touched[qf] = q
-            continue
-        msg = tg("sendMessage", chat_id=ceo(), text=card_text(it), reply_markup=buttons("ap", it["id"]),
-                 link_preview_options={"is_disabled": not it.get("image")})
-        it.update(status="waiting", card=msg.get("message_id") if isinstance(msg, dict) else None, asked_at=now_utc().isoformat())
-        byday.setdefault(it["id"][:8], 0)
-        byday[it["id"][:8]] += 1
-        save(qf, q)  # save at once, so a later network error can't leave a sent card marked draft
+            if datetime.fromisoformat(it["due"]) < now_utc():
+                it["status"] = "expired"
+            else:
+                fresh.append(it)
+    sent = 0
+    for text, kb, posts in digest.cards(fresh, lambda it: card_text(it).split("\n", 1)[-1].rsplit("\n", 1)[0]):
+        msg = tg("sendMessage", chat_id=ceo(), text=text, link_preview_options={"is_disabled": True}, **({"reply_markup": kb} if kb else {}))
         sent += 1
-    for day, n in byday.items():
-        when = datetime.strptime(day, "%Y%m%d").strftime("%a %d %b")
-        tg("sendMessage", chat_id=ceo(), text=f"{n} post(s) for {when} are above. Approve all of that day's waiting posts?",
-           reply_markup={"inline_keyboard": [[{"text": "✅ Approve all", "callback_data": f"ap:Y:{day}"},
-                                              {"text": "⏭ Skip all", "callback_data": f"ap:N:{day}"}]]})
-        sent += 1
+        for n, it in posts:  # saved as each card goes out, so a later network error can't leave a sent card marked draft
+            it.update(status="waiting", card=msg.get("message_id") if isinstance(msg, dict) else None, asked_at=now_utc().isoformat(), card_fp=digest.fingerprint(it))
+        for qf, q in touched.items():
+            save(qf, q)
+        for n, it in (p for p in posts if p[1].get("image")):  # the picture each post goes out with, numbered like the card
+            tg("sendPhoto", chat_id=ceo(), photo=RAW + it["image"], caption=f"Picture for post {n}")
     for qf, q in touched.items():
         save(qf, q)
     return sent
@@ -693,8 +690,8 @@ def set_status(key: str, action: str, by_day: bool = False) -> list[str]:
         hit = False
         for it in q["items"]:
             if (it["id"].startswith(key) if by_day else it["id"] == key) and it["status"] == "waiting":
-                it["status"], it["decided_at"] = new, now_utc().isoformat()
-                changed.append(it["id"])
+                it["status"], it["decided_at"] = digest.decide(it, new), now_utc().isoformat()  # changed words: back to draft
+                changed += [it["id"]] if it["status"] == new else []
                 hit = True
         if hit:
             save(qf, q)
@@ -735,7 +732,7 @@ def poll(st: dict | None = None) -> dict:
                 key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]
                 done[key] += ids
                 note = f"{len(ids)} {key}" if parts[1] in "YN" else ({"approved": "Approved: it goes out at its time",
-                                                                      "skipped": "Skipped", "redo": "A new draft comes next run"}[key])
+                                                                      "skipped": "Skipped", "redo": "A new draft comes next run"}[key] if ids else "Not counted: post changed (new card next run) or already decided")
             elif len(parts) == 3 and parts[0] == "ch" and parts[1] == "y":
                 cand = st.get("channel_candidates", {}).get(parts[2])
                 if cand:
@@ -752,7 +749,7 @@ def poll(st: dict | None = None) -> dict:
                 m = cq.get("message") or {}
                 if m.get("message_id"):
                     tg("editMessageReplyMarkup", chat_id=m["chat"]["id"], message_id=m["message_id"],
-                       reply_markup={"inline_keyboard": [[{"text": f"☑ {note}"[:60], "callback_data": "x:x:x"}]]})
+                       reply_markup=digest.after_tap(m.get("reply_markup"), cq.get("data"), note))
             except RuntimeError as e:  # an old card can't be edited; the decision is already saved
                 print(f"card update skipped: {e}")
         elif "my_chat_member" in u:

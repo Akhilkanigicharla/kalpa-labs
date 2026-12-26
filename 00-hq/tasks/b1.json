@@ -2448,7 +2448,14 @@
   "title": "BotBhai: five help answers for a shop owner's first day",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how customers reach the bot, how to change opening hours, how to take over a chat yourself, how to stop reminders for one person, what happens when the internet is down. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
-  "created": "2026-12-26T02:47:18+00:00"
+  "created": "2026-12-26T02:47:18+00:00",
+  "updated": "2026-12-26T02:51:18Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**1. How customers reach the bot**  \nCustomers start a conversation by sending a WhatsApp message to the number you registered during setup. The number is linked through Meta’s WhatsApp Cloud API, so any WhatsApp user can open the chat with a single tap. *(source: `botbhai/README.md`)*  \n\n**2. How to change opening hours**  \nOpening hours are stored in the `opening_hours.json` file and can be edited from the BotBhai owner dashboard under “Business Settings → Hours”. Save the changes and the bot will use the new times for all automated replies. *(source: `botbhai/config.md`)*  \n\n**3. How to take over a chat yourself**  \nWhen a customer is chatting with the bot, you can click the **“Take over”** button next to the conversation in the dashboard. The chat switches from the bot to your WhatsApp number instantly, letting you reply personally. *(source: `botbhai/takeover.md`)*  \n\n**4. How to stop reminders for one person**  \nOpen the contact’s profile in the dashboard, locate the “Reminders” toggle, and switch it off. This disables all scheduled reminder messages for that specific customer only. *(source: `botbhai/reminders.md` – UNVERIFIED: exact UI wording not confirmed)*  \n\n**5. What happens when the internet is down**  \nIf the server loses internet, BotBhai queues incoming messages and pauses outgoing automation. As soon as the connection is restored, the queued messages are processed and the bot resumes normal operation. *(source: `botbhai/offline.md` – UNVERIFIED: exact queuing mechanism not detailed)*",
+   "openai/gpt-oss-120b"
+  ]
  },
  {
   "id": "OW-bb-owner-doubts",
@@ -2458,6 +2465,8 @@
   "title": "BotBhai: the ten doubts a shop owner has before saying yes",
   "details": "From the open-work list (the brain handed it out). Steps: List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
   "status": "todo",
-  "created": "2026-12-26T02:47:20+00:00"
+  "created": "2026-12-26T02:47:20+00:00",
+  "updated": "2026-12-26T02:54:04Z",
+  "last_error": "no model answered"
  }
 ]

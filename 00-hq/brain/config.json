@@ -80,7 +80,7 @@
     "brain-ready.yml"
   ],
   "limits": {
-    "writes_per_day": 30,
+    "writes_per_day": 120,
     "llm_calls_per_day": 400,
     "asks_per_day": 100,
     "plans_per_day": 3,

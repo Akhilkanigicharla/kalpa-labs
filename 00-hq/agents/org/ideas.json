@@ -3763,6 +3763,38 @@
    "rice": 0.0,
    "id": "IDEA0235",
    "at": "2026-12-26T12:42:59Z"
+  },
+  {
+   "title": "ExamGen AI API – on‑demand exam question & answer generation",
+   "kind": "api",
+   "why": "LLM & ML engineers have the highest activity (66 tasks, 33 good) indicating strong capacity to build AI‑driven content. Packaging the model as a sellable API lets external educators, ed‑tech platforms and test‑prep services generate custom questions, creating a new revenue stream.",
+   "by": "eng-code-reviewer",
+   "reach": 2000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0236",
+   "at": "2026-12-26T12:51:10Z"
+  },
+  {
+   "title": "Engineering Task Automation Process",
+   "kind": "process",
+   "why": "All core engineering roles (frontend, backend, full‑stack, mobile, extension, API, DB, SRE, release, performance, accessibility, design‑system, data) show 0 tasks, suggesting workflow gaps that cause idle capacity and potential lost sales. Implementing an automated task‑allocation and sprint‑tracking system will improve reliability and free engineers for revenue‑generating work.",
+   "by": "eng-code-reviewer",
+   "reach": 20.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0237",
+   "at": "2026-12-26T12:51:10Z"
   }
  ]
 }

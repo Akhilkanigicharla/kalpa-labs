@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T12:42:58Z",
+ "at": "2026-12-26T12:51:08Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T12:42:58Z",
+ "updated": "2026-12-26T12:51:08Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {

@@ -677,7 +677,7 @@
   "role": "mkt-social-reddit",
   "checker": "mkt-gate",
   "proof": "every place carries its rule from the file",
-  "updated": "2026-12-26T10:23:05Z",
+  "updated": "2026-12-26T10:51:37Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
@@ -702,8 +702,13 @@
   "role": "sales-lead-research",
   "checker": "sales-deal-desk",
   "proof": "ten ranked rows, each reason from a file",
-  "updated": "2026-12-26T10:25:25Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T10:54:03Z",
+  "last_error": "vigil unavailable",
+  "judge_misses": 0,
+  "held_draft": [
+   "Research done. Money follows the pain. Here is who needs a ₹499 map video right now.\n\n### High Urgency: Fast Payers\n| Rank | Buyer Type | The Job (Video Purpose) | Search Terms | Fit Reason |\n| :--- | :--- | :--- | :--- | :--- |\n| 1 | **Travel Creators** | Tracing routes from trip photos for Reels/Shorts | \"travel reel map animation\", \"route animation\" | `map-story-facts.md`: traces route from photos |\n| 2 | **Exam Teachers** | Visualizing geography/history for exam prep | \"geography map for UPSC\", \"exam map revision\" | `SELLING-PLAN.md`: exam map-revision reels |\n| 3 | **News Pages** | Explaining geopolitical shifts or border changes | \"geopolitical map animation\", \"news map video\" | `SELLING-PLAN.md`: YouTube explainers |\n| 4 | **History Channels** | Visualizing historical movements or empire borders | \"historical map animation\", \"empire map video\" | `SELLING-PLAN.md`: YouTube explainers |\n| 5 | **Real Estate Agents** | Showing property location and connectivity | \"property location map video\", \"area map animation\" | `map-story-facts.md`: turns photos into a map |\n\n### Low Urgency: Slower Payers\n| Rank | Buyer Type | The Job (Video Purpose) | Search Terms | Fit Reason |\n| :--- | :--- | :--- | :--- | :--- |\n| 6 | **Wedding Videographers** | Showing the journey to a destination wedding | \"destination wedding map\", \"wedding route video\" | UNVERIFIED |\n| 7 | **Local Business Owners** | Showing how to reach a shop or office | \"how to reach my shop video\", \"business map\" | `map-story-facts.md`: turns photos into a map |\n| 8 | **Documentary Makers** | Adding professional map overlays to stories | \"documentary map animation\", \"map overlay\" | `SELLING-PLAN.md`: YouTube explainers |\n| 9 | **NGO Communicators** | Visualizing areas of impact or aid distribution | \"aid distribution map\", \"impact area animation\" | UNVERIFIED |\n| 10 | **Educational App Devs** | Creating assets for geography modules | \"educational map assets\", \"geography video\" | UNVERIFIED |\n\nThe fast payers—travelers and teachers—need this today. The rest can wait.\n\nEnglish | తెలుగు | हिन्दी | Tenglish | Hinglish",
+   "@cf/google/gemma-4-26b-a4b-it"
+  ]
  },
  {
   "id": "W-first-sales-partnerships",

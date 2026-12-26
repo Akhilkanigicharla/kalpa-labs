@@ -2,6 +2,13 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### L-R-b8-seo-20261224 · Legal check of R-b8-seo-20261224 (b8): SEO page draft for Kalpa QR: next 'todo' row in the
+_2026-12-26T06:53:55Z · `00-hq/knowledge/L-R-b8-seo-20261224.md`_
+- 1. P0 · L2 · "Grievance Officer: [UNVERIFIED]" · Rule: Officer name and contact required · Fix: Provide name and contact details.
+- 2. P0 · L1 · "Phone: [UNVERIFIED]" · Rule: No phone anywhere · Fix: Remove phone line.
+- 3. P0 · L1 · "Email: [UNVERIFIED]" · Rule: Website footer must have email · Fix: Provide actual email address.
+- Lawyer read: NEEDS LAWYER - Grievance officer and identity details are required for compliance.
+
 ### L-R-b1-post-20261225 · Legal check of R-b1-post-20261225 (b1): One social post draft for BotBhai (gyms, salons or
 _2026-12-26T06:24:39Z · `00-hq/knowledge/L-R-b1-post-20261225.md`_
 - 1. P0 · L7 · "Free 14-day pilot opens soon" · Rule: Urgency claims must be true and dated. · Fix: Add a specific date (e.g., "opens 1 Jan 2027") or remove "opens soon" if no date is set.
@@ -151,8 +158,3 @@ _2026-12-21T03:20:47Z · `00-hq/knowledge/L-M-b8-map-story-launch-pack-r2.md`_
 ### L-R-b5-post-20261219 · Legal check of R-b5-post-20261219 (b5): Telugu Deals: one channel post template for today'
 _2026-12-20T15:21:04Z · `00-hq/knowledge/L-R-b5-post-20261219.md`_
 - 1. P0 · L12 · "గమనిక: ఈ ఛానెల్ నిర్వహణ కోసం ఉపయోగించే లింక్స్ అఫిలియేట్ లింక్స్ కావచ్చు #ad." · Rule: Affiliate link disclosure must be upfront and clear · Fix: Keep disclosure near the link or ensure it is visible before click.
-
-### L-R-b4-faq-20261219 · Legal check of R-b4-faq-20261219 (b4): Customer FAQ for Tab Lifeboat: 5 questions a first-
-_2026-12-20T14:51:52Z · `00-hq/knowledge/L-R-b4-faq-20261219.md`_
-- 1. P0 · L3 · "The core plan is free and includes 3 spaces. Pro will offer up to 12 spaces for $1.99 a week (₹99), $2.99 a month (₹149), or $12 lifetime (₹599). Pro is not on sale yet because payment setup is pending." · Rule: Total price and billing interval must be clear, and nothing may be sold be
-- Lawyer read: NEEDS LAWYER - missing data retention and support details in placeholders | none needed for these findings

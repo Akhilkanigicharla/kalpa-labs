@@ -522,7 +522,7 @@
   "role": "qa-exploratory",
   "checker": "qa-regression-gate",
   "proof": "a numbered list where every stop quotes the page",
-  "updated": "2026-12-26T00:54:52Z",
+  "updated": "2026-12-26T01:24:48Z",
   "kind": "review",
   "model": "gemma-4-31b-it",
   "vmodel": "nvidia/nemotron-3.5-super-vl:free",
@@ -535,7 +535,8 @@
    "usefulness": 4,
    "complete": 3,
    "rules": 5
-  }
+  },
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-qa-usability",

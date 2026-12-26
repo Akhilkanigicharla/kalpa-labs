@@ -9,7 +9,7 @@
 | 2 | [R-b1-post-20261226](R-b1-post-20261226.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 0 d |
 | 3 | [R-b3-tip-20261225](R-b3-tip-20261225.md) Daily study tip post for exam-kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 1 d |
 | 4 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 5 d |
-| 5 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 49 d |
+| 5 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 50 d |
 | 6 | [K032](K032.md) BotBhai for GYMS: pitch message (Telugu + English, mention all 5 langu | b1 | Kavi | - |  | 49 d |
 | 7 | [K033](K033.md) BotBhai for REAL ESTATE AGENTS: pitch message (Telugu + English, 5 lan | b1 | Kavi | - |  | 49 d |
 | 8 | [K285](K285.md) A155: check the 25 growth-agent messages (Telugu, Hindi, Tenglish, Hin | b1 | Translator | - |  | 18 d |

@@ -1116,7 +1116,7 @@
   "role": "content-editor",
   "checker": "content-fact-checker",
   "proof": "every numbered part is there, no invented fact",
-  "updated": "2026-12-26T14:22:52Z",
+  "updated": "2026-12-26T14:51:28Z",
   "kind": "long",
   "model": "gemma-4-31b-it",
   "vmodel": "gate",

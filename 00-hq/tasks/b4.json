@@ -1111,7 +1111,14 @@
   ],
   "created": "2026-12-26T00:00:00Z",
   "recurring": "faq",
-  "playbook": "support-legal-compliance-checker"
+  "playbook": "support-legal-compliance-checker",
+  "updated": "2026-12-26T08:55:13Z",
+  "judge_misses": 0,
+  "last_error": "vigil unavailable",
+  "held_draft": [
+   "**Draft FAQ – Tab Lifeboat (first‑time user)**  \n*(Waiting for Akhil’s OK – not for public release)*  \n\n1. **What does Tab Lifeboat do?**  \n   It is a Chrome extension that continuously backs up your open tabs so they are never lost. *(README)*  \n\n2. **How much does Tab Lifeboat cost?**  \n   • Free core plan – includes 3 tab “spaces”.  \n   • Pro plan – $4 / month, $19 / year or $36 lifetime (₹149 / ₹599 / ₹1,299) for up to 12 spaces.  \n   Pro is not on sale yet; payment provider setup is pending. *(README)*  \n\n3. **What data does Tab Lifeboat keep about my tabs?**  \n   **NEEDS AKHIL:** details on data collection, storage and retention.  \n\n4. **How can I get help if I run into an issue?**  \n   **NEEDS AKHIL:** support channels, response times, and any self‑service resources.  \n\n5. **How do I stop using or cancel Tab Lifeboat?**  \n   **NEEDS AKHIL:** the process for disabling the extension and terminating a Pro subscription.",
+   "openai/gpt-oss-120b"
+  ]
  },
  {
   "id": "OW-chats-help-pages",
@@ -1167,11 +1174,11 @@
   "owner": "Kalpa",
   "title": "Integration engineer (Engineering): What is left before Tab Lifeboat Pro can take a payment",
   "details": "From the open-work list (the brain handed it out). Steps: Read the five payment functions: what is built, what a test proves, which setting is missing and who sets it. No code or price changes.; read: 00-hq/site/netlify/functions/tlb-buy.mjs, 00-hq/site/netlify/functions/tlb-key.mjs, 00-hq/site/netlify/functions/tlb-webhook.mjs, 04-extensions/BUSINESS.md; proof: a checklist with who and which file; checked by: eng-code-reviewer; target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks details on test proofs, missing settings, and responsible parties, and inconsistently references an unverified number of payment functions.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T02:48:00+00:00",
-  "updated": "2026-12-26T08:37:50Z",
+  "updated": "2026-12-26T08:53:55Z",
   "kind": "code",
-  "model": "gemma-4-26b-a4b-it",
+  "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
   "scores": {
    "accuracy": 5,

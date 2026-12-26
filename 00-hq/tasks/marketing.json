@@ -7089,7 +7089,7 @@
   "kind": "mkt_check",
   "title": "Meaning check of the Telugu and Hindi posts: M-b3-tracker-2026w52",
   "details": "Follow your SOP. Files: the English posts, the Telugu posts, the Hindi posts. Read each back and mark OK or DRIFT.\nPRODUCT CARD (data): Free exam study tracker - A free study tracker for Telugu state and central exams, in Telugu, English and Hindi. Link: https://kalpalabs.dpdns.org/kits/app/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-25T00:00:00Z",
   "campaign": "M-b3-tracker-2026w52",
   "stage": "backcheck",
@@ -7104,8 +7104,17 @@
    "00-hq/knowledge/M-b3-tracker-2026w52-telugu.md",
    "00-hq/knowledge/M-b3-tracker-2026w52-hindi.md"
   ],
-  "updated": "2026-12-26T20:55:32Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T21:24:56Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "role": "mkt-gate",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b3-tracker-2026w52-backcheck.md"
  },
  {
   "id": "W-mapstory-buyer-page",
@@ -7123,7 +7132,9 @@
   "created": "2026-12-25T02:33:59+00:00",
   "role": "content-copywriter",
   "checker": "mkt-gate",
-  "proof": "a draft that passes the facts check and a second model"
+  "proof": "a draft that passes the facts check and a second model",
+  "updated": "2026-12-26T21:27:41Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-competitor",

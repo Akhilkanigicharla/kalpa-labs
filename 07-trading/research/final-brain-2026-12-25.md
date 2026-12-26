@@ -37,7 +37,8 @@ that before it is installed. Real money is not part of this.
 | T0169 final brain, 0.5x-1.5x | -3,676 | 4,225 | 3,092 of 7,955 | 6 | +909 | -648 | +1,154 |
 | T0170 final brain, up to 3x | -3,354 | 4,298 | 3,086 of 7,942 | 6 | +1,093 | -201 | +1,344 |
 | T0171 T0169 + 3 setups | -4,503 | 4,711 | 3,611 of 9,531 | 6 | +53 | -1,166 | +477 |
-| T0172 T0170 + 3 setups (v2.7 preset) | -4,195 | 4,729 | 3,606 of 9,515 | 6 | +237 | -734 | +667 |
+| T0172 T0170 + 3 setups | -4,195 | 4,729 | 3,606 of 9,515 | 6 | +237 | -734 | +667 |
+| **T0173 v2.7 as installed: T0172 with his steps on every trade** | -4,146 | 4,489 | 3,605 of 9,515 | 6 | -337 | -685 | +93 |
 
 - Over 2017-2024 at double costs every version loses more, with a deeper drop, than v2.6b. That is a fail by the rule above. It goes
   on the demo because Akhil ordered it, and he is told this first.
@@ -46,3 +47,27 @@ that before it is installed. Real money is not part of this.
 - VWAP fail M5 and EMT M5 average -0.23R a trade after double costs, Friend SMC M15 +0.02R.
 - Look-ahead test: 80 trades, no input changed when later prices were replaced by rubbish. EA reader against LightGBM: gap 0.
 - The preset follows "Install all": up to 3x and the three setups. T0170 did better than T0172 in both periods.
+- A594 (25 Dec): the wider steps are off on the demo, so every trade trails exactly by his steps. T0173 is that build (run 51789926176).
+  It loses more than v2.6b in both periods at double costs.
+
+## Carry on from here (written 25 Dec 2026, before the weekly Claude limit)
+
+Demo only. Trading code is outside the free builder's limits (`00-hq/autoship/README.md`), so each build step below waits for a
+Claude session; the free teams may write rules down, never bot code. Order of work, one group at a time, each with its own tag,
+the smallest size and the last working preset as rollback:
+
+1. **After the v2.7 install** (workflow `gold-bot-deploy.yml`, run 51790439751): the bot's log must show "final brain on: 103 inputs",
+   the preset must be `Demo_v27_final_10K.set`, and `kalpa_market.csv` must be fresh. If not, deploy `Demo_v26b_rule_10K.set`.
+2. **Quick $2 to $3 trades and the grid.** Grid: at most 3 legs that share one trade's risk. No martingale, nothing added to a trade
+   beyond that shared risk. The 2% open-risk cap and the daily loss stop hold for everything together.
+3. **KalpaGRStyle** (`07-trading/ea/kalpa_gr_style/`) and 5 trades a day at the smallest size; check the total trade count and the
+   open risk with everything on.
+4. **Reel setups**: harmonic, chart pattern, Fibonacci, CRT and sniper entries, from written rules that use closed bars only.
+5. **Critical Trading's 13 rules**: tested on gold (T0116, none passed the gates); they go in as small tagged trades because Akhil
+   asked for all of them. Say so when showing results.
+6. **Big AI models' forecast** as one more input, run on GitHub's machines (`gold-forecast-feed.yml`, PR 358 starts it hourly).
+7. **Weekly retrain** on the demo's own closed trades.
+
+For every group: Akhil's trailing rule on every trade (+0.5R to breakeven plus costs, then steps), a stop is the only thing that
+closes a loser, the tests in `tests/test_final_brain.py` pass, and the result is shown with its losers and marked simulated or demo.
+Years already looked at are never used as proof.

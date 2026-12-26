@@ -2,6 +2,11 @@
 
 P0/P1 findings and NEEDS LAWYER points from the legal team's checks, newest first. Drafts only: nothing here is legal advice; a real lawyer decides (CEO queue C23/C133). Rebuilt after every run.
 
+### R-legal-sebi-data-20261226 · SEBI and data guard: trading lab files and Bhasha Kids privacy (Wed + Sat)
+_2026-12-26T01:55:41Z · `00-hq/knowledge/R-legal-sebi-data-20261226.md`_
+- 1. P1 · L26 · MISSING: contact or grievance officer in privacy section · Rule: Privacy notice must include a contact or grievance officer · Fix: Add a contact method (e.g., "[email] UNVERIFIED") to the privacy section.
+- Lawyer read: NEEDS LAWYER - Bhasha Kids requires verification of parental consent mechanisms and COPPA/FTC compliance before launch.
+
 ### L-R-b3-faq-20261223 · Legal check of R-b3-faq-20261223 (b3): Weekly: 5 buyer FAQs for the exam kits with answers
 _2026-12-25T09:44:12Z · `00-hq/knowledge/L-R-b3-faq-20261223.md`_
 - 1. P0 · L4 · MISSING: refund policy · Rule: Conditions and timeline must be clear · Fix: Add "Full refund available if requested within 7 days and the kit does not work as described"
@@ -150,12 +155,3 @@ _2026-12-19T08:59:15Z · `00-hq/knowledge/L-M-b3-tracker-2026w51-pack-r1.md`_
 - 2. P0 · L2 · MISSING: grievance redressal contact (email/phone) · Rule: Grievance officer details required for consumer complaints · Fix: Add grievance email or link to grievance page (UNVERIFIED until live) in all pieces
 - 3. P1 · L4 · "Free, no sign-up, works offline" · Rule: "Free" claims must match current terms; company facts state "Free today" · Fix: Change to "Free today, no sign-up, works offline" or add disclaimer linking to terms page
 - 4. P1 · L12 · MISSING: links to Terms of Use, Privacy Policy, Refund Policy · Rule: Policy links required where service is offered or data collected · Fix: Add UNVERIFIED placeholders for policy URLs on SEO page, carousel caption, reel caption
-
-### L-M-tips-b3-2026w51-pack-r2 · Legal check of M-tips-b3-2026w51-pack-r2 (marketing): Marketing pack for legal review: pos
-_2026-12-19T08:57:19Z · `00-hq/knowledge/L-M-tips-b3-2026w51-pack-r2.md`_
-- 1. P0 · L1 · MISSING: legal name, address, email, phone in footer/profile · Rule: E-Commerce Rules require identity on every commercial communication · Fix: Add profile bio spec with "Kalpa Labs, Hyderabad, contact@kalpalabs.in, +91-XXXXXXXXXX" [UNVERIFIED]
-- 2. P0 · L2 · MISSING: grievance officer name and contact (48 h / 1 month) · Rule: E-Commerce Rules + DPDP require named grievance channel · Fix: Add "Grievance Officer, grievance@kalpalabs.in" [UNVERIFIED] to profile bio spec
-- 3. P0 · L29 · "Join the Kalpa Labs Telegram channel" · Rule: TRAI TCCCPR requires opt-in log, STOP honoured, no bulk SMS · Fix: Ensure Telegram join flow logs opt-in and honours STOP; add "Reply STOP to opt out" [UNVERIFIED] to CTA
-- 4. P0 · L26 · MISSING: data, purpose, retention, delete route, contact for Telegram join · Rule: DPDP/SPDI require privacy notice at collection point · Fix: Link privacy policy in Telegram channel description; add "We keep data only to send updates; delete on request" [UNVERIFIED]
-- 5. P1 · L18 · MISSING: outcome disclaimer for study advice · Rule: Edtech ads need "no guaranteed selection" disclaimer · Fix: Add "Results vary. Not a guarantee of exam selection." [UNVERIFIED] to each post
-- 6. P1 · L27 · MISSING: separate marketing and WhatsApp opt-in for Telegram channel · Rule: DPDP + WhatsApp policy require distinct consent · Fix: Ensure Telegram join is marketing-only opt-in; no WhatsApp pre-tick [UNVERIFIED]

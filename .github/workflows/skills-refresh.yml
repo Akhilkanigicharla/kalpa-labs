@@ -1,0 +1,32 @@
+# A625: weekly check for newer versions of the vendored/reel skills, so the agents' skills stay current by themselves.
+# It only REPORTS and opens a tracking issue; a newer version is bumped by a human after a safety-read + test. New tools
+# Akhil sends join .claude/skills/THIRD_PARTY.md and are picked up automatically.
+name: Skills refresh check
+on:
+  schedule:
+    - cron: "17 4 * * 1"   # Mondays 04:17 UTC
+  workflow_dispatch: {}
+permissions: { contents: read, issues: write }
+concurrency: { group: skills-refresh, cancel-in-progress: true }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check each vendored source for a newer upstream
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          python3 00-hq/tools/skills_refresh.py | tee /tmp/refresh.txt >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        with: { name: skills-refresh-report, path: 00-hq/tools/skills-refresh-report.md }
+      - name: Open a tracking issue when something is behind
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          if grep -q "^BEHIND:" /tmp/refresh.txt; then
+            title="Skills refresh: newer upstreams to review ($(date -u +%Y-%m-%d))"
+            { cat 00-hq/tools/skills-refresh-report.md; printf '\nSafety-read each diff and test before bumping a pin. Do not auto-apply.\n'; } > /tmp/issuebody.md
+            gh api "repos/${{ github.repository }}/issues" -f title="$title" -F body=@/tmp/issuebody.md --jq '.html_url' || true
+          else
+            echo "All vendored skills current - no issue opened."
+          fi

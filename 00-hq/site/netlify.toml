@@ -64,6 +64,18 @@
   [headers.values]
     Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'none'; frame-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
 
+# Agent Team Template under /agent-team/ (24 Dec 2026). Like PinVeil: no inline script, style or style="" attribute, so a
+# second, stricter CSP is enforced on top of /*. The after-payment download page is never cached.
+[[headers]]
+  for = "/agent-team/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'none'; frame-src 'none'; form-action 'none'; frame-ancestors 'none'; base-uri 'none'; object-src 'none'; upgrade-insecure-requests"
+
+[[headers]]
+  for = "/agent-team/download/*"
+  [headers.values]
+    Cache-Control = "no-store"
+
 [[headers]]
   for = "/pinveil/dashboard/*"
   [headers.values]

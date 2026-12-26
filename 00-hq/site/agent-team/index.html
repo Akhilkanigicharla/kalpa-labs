@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Team Template: AI agents on free models · Kalpa</title>
+<meta name="description" content="Six AI agents work your task list on GitHub with free models. Live dashboard, Telegram, Slack and email notices; you approve every draft. From $9.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://kalpalabs.dpdns.org/agent-team/">
+<meta property="og:type" content="product">
+<meta property="og:title" content="Agent Team Template: an AI team on GitHub, on free models">
+<meta property="og:description" content="Researcher, writer, marketer, engineer, chief of staff and a checker. Live dashboard, real-time notices, you approve every draft.">
+<meta property="og:url" content="https://kalpalabs.dpdns.org/agent-team/">
+<meta property="og:image" content="https://kalpalabs.dpdns.org/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/agent-team/tokens.css">
+<link rel="stylesheet" href="/agent-team/at.css">
+<link rel="stylesheet" href="/tap.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[
+{"@type":"Product","name":"Agent Team Template","description":"A GitHub repository template that runs six AI agents on free models, with a live dashboard, a guided setup page, Telegram, Slack, Discord and email notices, and GitHub Issues as the task inbox.","brand":{"@type":"Brand","name":"Kalpa Labs"},"image":"https://kalpalabs.dpdns.org/og.png","offers":[{"@type":"Offer","price":"299","priceCurrency":"INR","url":"https://kalpalabs.dpdns.org/agent-team/#buy"},{"@type":"Offer","price":"9","priceCurrency":"USD","url":"https://kalpalabs.dpdns.org/agent-team/#buy"}]},
+{"@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"Do I need to know how to code?","acceptedAnswer":{"@type":"Answer","text":"No. Setup is done in the browser: copy the template into your GitHub account, add one free key, and follow the setup page, which turns each step green when GitHub confirms it."}},
+{"@type":"Question","name":"Does it cost anything to run?","acceptedAnswer":{"@type":"Answer","text":"It runs on free tiers: GitHub Actions and free AI models from Groq, Google Gemini and OpenRouter. The dashboard shows $0.00 cost and counts calls against each provider's free daily limit."}},
+{"@type":"Question","name":"Can the agents send emails or post for me?","acceptedAnswer":{"@type":"Answer","text":"No. Agents only write drafts. Nothing is sent, posted, paid or deleted; you approve or send back every draft."}}]}]}</script>
+<link rel="stylesheet" href="/v2/kalpa-v2.css"><link rel="stylesheet" href="/kui/kalpa-ui.css"></head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in"><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="9" fill="currentColor"/><path d="M16 25V14m0 3c-3-1-5-3.5-5-7 3 .3 5 2.3 5 5m0 2c3-1 5-3.5 5-7-3 .3-5 2.3-5 5" fill="none" stroke="var(--bg)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Kalpa Labs</a><a class="btn" href="#buy">Prices</a></div></header>
+<main id="main">
+<section class="hero">
+  <div>
+    <h1>Agent Team Template</h1>
+    <p class="lead">For founders, small agencies and creators: six AI agents work through your task list on GitHub, on free models, every few hours. A checker reviews every draft, and nothing goes out until you approve it.</p>
+    <div class="row"><a class="btn primary" href="#demo">Try the live demo</a><a class="btn" href="#buy">See prices</a></div>
+    <ul class="proof small">
+      <li>Runs on GitHub Actions: no server to rent</li>
+      <li>Free models: Groq, Gemini, OpenRouter</li>
+      <li>You approve every draft</li>
+    </ul>
+  </div>
+  <svg class="tree" viewBox="0 0 200 200" aria-hidden="true" focusable="false"><g class="sway"><path d="M100 188V96" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M100 132c-18-6-30-20-30-40 18 2 30 14 30 30m0 4c18-6 30-20 30-40-18 2-30 14-30 30" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="62" r="34" class="leaf"/><circle cx="62" cy="86" r="22" class="leaf"/><circle cx="138" cy="86" r="22" class="leaf"/><circle cx="100" cy="62" r="6" class="node"/><circle cx="62" cy="86" r="5" class="node"/><circle cx="138" cy="86" r="5" class="node"/></g></svg>
+</section>
+
+<section id="demo" aria-labelledby="demo-t">
+  <h2 id="demo-t">The live dashboard, on sample data</h2>
+  <p class="muted">This is the dashboard you get, running here on a sample team. Press Approve or Send back, start a run, and watch it update. In your own copy it reads your GitHub repository with your own token, every 20 seconds.</p>
+  <div class="demo" id="at-demo" aria-live="polite">
+    <p class="small muted">Loading the demo…</p>
+  </div>
+  <noscript><p class="note">The demo needs JavaScript. Everything else on this page works without it.</p></noscript>
+</section>
+
+<section aria-labelledby="get-t">
+  <h2 id="get-t">What you get</h2>
+  <div class="feats">
+    <article class="card"><h3>A team with roles</h3><p>Chief of staff, researcher, writer, marketer and engineer, plus a checker on a different model. Add your own agent in one line. Three ready teams: solo founder, small agency, content creator.</p></article>
+    <article class="card"><h3>A live dashboard</h3><p>Runs as they happen, the task board, drafts to read, Approve and Send back buttons, failures and retries, free-model use and an audit log. Your token stays in your browser.</p></article>
+    <article class="card"><h3>Setup that checks itself</h3><p>A guided setup page and a one-command doctor check your GitHub settings, which keys exist (names only) and which free models answer right now.</p></article>
+    <article class="card"><h3>Real-time notices</h3><p>Telegram with Approve and Send back buttons, Slack or Discord, a daily email digest, and GitHub Issues as the task inbox. Each one switches on when you add its key.</p></article>
+    <article class="card"><h3>Safe by design</h3><p>Text from issues or files can never start an action. Only people with write access can queue or approve. Daily call budgets, model fallback with backoff, and a tamper-evident audit log.</p></article>
+    <article class="card"><h3>Tested</h3><p>99 automatic tests ship inside the template and run on every change you make, so you can edit it without fear.</p></article>
+  </div>
+</section>
+
+<section aria-labelledby="how-t">
+  <h2 id="how-t">How it works</h2>
+  <ol class="steps">
+    <li><b>Copy it into your GitHub account</b> and add one free AI key (Groq's is free, no card). About 15 minutes; the setup page shows each step turning green.</li>
+    <li><b>Give the team work.</b> Label a GitHub issue <code>agent-task</code>, or add recurring jobs like a weekly status report.</li>
+    <li><b>Approve or send back.</b> A notice arrives on Telegram, Slack, Discord or email when a draft is ready. One tap approves; a note sends it back for a rewrite.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="buy-t" id="buy">
+  <h2 id="buy-t">Prices</h2>
+  <p class="soon" role="status">Opening soon. The checkout takes no money until it opens.</p>
+  <div class="offers">
+    <section class="card" aria-labelledby="o1">
+      <h3 id="o1">Template</h3>
+      <p class="price"><span data-price-in="₹299" data-price-intl="$9">₹299 · $9</span> <small>one payment</small></p>
+      <ul class="ticks">
+        <li>The full template, yours to keep, with updates to version 1</li>
+        <li>Live dashboard, setup page, notices, email digest, issue inbox</li>
+        <li>Use it for your own work and your clients' projects</li>
+      </ul>
+      <a class="btn primary" data-region-only="in" href="/apps/pay/agentteam-in/">Get the template (₹299)</a>
+      <a class="btn primary" data-region-only="intl" data-hold-hide href="/apps/pay/agentteam-intl/">Get the template ($9)</a>
+    </section>
+    <section class="card best" aria-labelledby="o2">
+      <h3 id="o2">Template + setup call</h3>
+      <p class="price"><span data-price-in="₹499" data-price-intl="$15">₹499 · $15</span> <small>one payment</small></p>
+      <ul class="ticks">
+        <li>Everything in Template</li>
+        <li>A 20-minute video call within 14 days: we set it up with you until the first run is green</li>
+        <li>If we can't hold the call in 14 days, the call part is refunded</li>
+      </ul>
+      <a class="btn primary" data-region-only="in" href="/apps/pay/agentteam-setup-in/">Get it with a setup call (₹499)</a>
+      <a class="btn primary" data-region-only="intl" data-hold-hide href="/apps/pay/agentteam-setup-intl/">Get it with a setup call ($15)</a>
+    </section>
+  </div>
+  <p class="small muted">The price shown is the full price: no extra charges at checkout, no subscription. India pays in rupees with Razorpay (UPI, cards); everywhere else pays in US dollars with PayPal. <button type="button" class="linkish" data-region-switch></button></p>
+  <p class="small" data-hold-show hidden>Direct sales to the EU and UK open once VAT collection is set up. Write to us and we'll tell you the day it opens.</p>
+  <p class="small">7-day refund if it doesn't work as described: <a href="/refunds">refund policy</a>. Licence: one person, or one business and its own staff; use it for client work, but don't resell the template. <a href="/terms">Terms</a>.</p>
+</section>
+
+<section aria-labelledby="faq-t">
+  <h2 id="faq-t">Questions</h2>
+  <details><summary>Do I need to know how to code?</summary><p>No. Setup is done in the browser: copy the template into your GitHub account, add one free key, and follow the setup page, which turns each step green when GitHub confirms it.</p></details>
+  <details><summary>Does it cost anything to run?</summary><p>It runs on free tiers: GitHub Actions and free AI models from Groq, Google Gemini and OpenRouter. The dashboard shows $0.00 cost and counts calls against each provider's free daily limit. Free limits change; with two or three free keys the team carries on when one is used up.</p></details>
+  <details><summary>Can the agents send emails or post for me?</summary><p>No. Agents only write drafts. Nothing is sent, posted, paid or deleted; you approve or send back every draft. Notices to you on Telegram, Slack, Discord or email are the only messages it sends.</p></details>
+  <details><summary>Does it work in a private repository?</summary><p>Yes. On GitHub's free plan, GitHub Pages needs a public repository, so in a private one you open the same dashboard on your computer with one command. Private repositories get 2,000 free Actions minutes a month; the default schedule fits inside that.</p></details>
+  <details><summary>Can the agents browse the web?</summary><p>No. They work from the files and notes you give them, and mark anything else UNVERIFIED. That keeps drafts honest and the team safe from instructions hidden in web pages.</p></details>
+  <details><summary>What happens after I pay?</summary><p>You get a "Payment complete" screen and a button that downloads the zip. The download link works for 10 minutes, so you can also copy it to your laptop. Lost it? Use "Paid already? Restore" on the checkout page with the payment ID from your receipt.</p></details>
+  <details><summary>What is my data used for?</summary><p>Your tasks, drafts and keys stay in your own GitHub account; we never see them. Free AI tiers may use what you send to improve their models, so keep customer personal data out of tasks. Our <a href="/privacy">privacy notice</a> covers the checkout.</p></details>
+</section>
+<p class="small muted">Help: <a href="mailto:hustlerlobo29@gmail.com">hustlerlobo29@gmail.com</a>. Never send us card numbers, passwords or API keys.</p>
+</main>
+<footer><a href="/">Kalpa Labs</a><a href="/terms">Terms</a><a href="/refunds">Refunds</a><a href="/privacy">Privacy notice</a><a href="/cookies">Cookies</a><br><span class="small muted">© 2026 Kalpa Labs, Hyderabad · Udyam UDYAM-TS-02-0382711</span></footer>
+<script src="/region.js" defer></script>
+<script src="/agent-team/at-demo.js" defer></script>
+<script src="/tap.js" defer></script>
+</body>
+</html>

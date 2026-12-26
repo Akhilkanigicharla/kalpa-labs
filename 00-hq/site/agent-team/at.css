@@ -1,0 +1,108 @@
+/* Agent Team Template pages (b8, 24 Dec 2026): product page with the live dashboard demo, and the after-payment download page.
+   Kalpa tokens (tokens.css, copied from 00-hq/design) and the v2 skin loaded after this file; no new palette or font.
+   390 px first; light + dark from the tokens; taps at least 44 px; motion off with prefers-reduced-motion. */
+:root{--world:var(--accent);--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 var(--t-base,16px)/1.55 var(--f-body)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible,textarea:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--panel,var(--bg));padding:10px 12px;border-radius:8px;z-index:10}
+.skip:focus{left:8px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+.top-in{max-width:1080px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:var(--fg);text-decoration:none;font-weight:600}
+.brand svg{width:28px;height:28px;color:var(--accent)}
+main{max-width:1080px;margin:0 auto;padding:16px 20px 48px}
+h1{font:600 clamp(32px,7.4vw,52px)/1.08 var(--f-display);margin:6px 0 12px}
+h2{font:600 clamp(24px,5vw,32px)/1.15 var(--f-display);margin:48px 0 10px}
+h3{font:600 var(--t-lg,18px)/1.3 var(--f-body);margin:0 0 6px}
+.lead{font-size:var(--t-lg,18px);color:var(--muted);max-width:60ch;margin:0 0 16px}
+.eyebrow{color:var(--accent);font-weight:600;font-size:var(--t-sm,14px);margin:0}
+.muted{color:var(--muted)} .small{font-size:var(--t-sm,14px)} .err{color:#b3261e} .okmsg{color:var(--accent);font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center} .between{justify-content:space-between} .end{justify-content:flex-end}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;min-width:44px;padding:10px 20px;border-radius:999px;
+  border:1.5px solid var(--world);background:transparent;color:var(--world);font:600 var(--t-base,16px)/1.2 var(--f-body);text-decoration:none;cursor:pointer;
+  transition:transform .12s var(--ease),background .2s}
+.btn.primary{background:var(--world);color:var(--accent-fg)}
+.btn.small{min-height:44px;padding:8px 12px;font-size:var(--t-sm,14px)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn:active{transform:scale(.98)}
+.linkish{background:none;border:0;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer;min-height:44px;padding:0 4px}
+.card{background:var(--panel,var(--bg));border:1px solid var(--rule);border-radius:var(--r-l,16px);padding:20px;box-shadow:var(--shadow,none)}
+.note{color:var(--muted);font-size:var(--t-sm,14px)}
+/* a link inside running text stays on one line, so the whole link is one tap target and never splits across a wrap */
+main p a:not(.btn){white-space:nowrap}
+code{font-size:.9em;background:var(--soft);padding:1px 4px;border-radius:5px}
+
+.hero{display:grid;grid-template-columns:1fr;gap:12px;align-items:center;padding-top:8px}
+.hero .tree{width:min(220px,46vw);justify-self:center;color:var(--accent)}
+.tree .leaf{fill:var(--accent);opacity:.18}.tree .node{fill:var(--accent)}
+.sway{transform-origin:100px 188px;animation:sway 6s ease-in-out infinite}
+.proof{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted)}
+.proof li::before{content:"✓ ";color:var(--accent);font-weight:700}
+@media (min-width:760px){.hero{grid-template-columns:1.4fr 1fr}}
+
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.feats p{margin:0;color:var(--muted)}
+/* a row of six bordered cards reads flat: hairline border, no wide shadow (slopcheck gpt-thin-border-wide-shadow) */
+.feats .card{box-shadow:none}
+.steps{padding-left:24px}.steps li{margin:0 0 10px}
+.offers{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:16px;margin-top:12px}
+.offers .card{display:flex;flex-direction:column;gap:8px}
+.offers .card .btn{margin-top:auto}
+.best{border-color:var(--accent)}
+.price{font-size:30px;font-weight:700;margin:4px 0}.price small{font-size:var(--t-sm,14px);font-weight:400;color:var(--muted)}
+.ticks{list-style:none;padding:0;margin:4px 0 8px}.ticks li{padding-left:24px;position:relative;margin:4px 0}
+.ticks li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700}
+.soon{display:inline-block;background:var(--soft);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;font-weight:600}
+details{border-bottom:1px solid var(--rule);padding:4px 0}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+footer{max-width:1080px;margin:0 auto;padding:20px;border-top:1px solid var(--rule);display:flex;flex-wrap:wrap;gap:6px 20px}
+footer a{min-height:44px;display:inline-flex;align-items:center}
+
+/* the demo dashboard */
+/* the frame is a tinted surface, not a card, so the KPI tiles, task cards and panels inside it are not cards in a card */
+.demo{background:var(--soft);border-radius:var(--r-l,16px);padding:12px;overflow:hidden}
+.demo-top{margin-bottom:12px}
+.live{font-size:var(--t-sm,14px);padding:4px 10px;border-radius:999px;border:1px solid var(--rule)}
+.live::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--accent);animation:pulse 2s ease-in-out infinite}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;margin-bottom:12px}
+.kpi{border:1px solid var(--rule);border-radius:12px;padding:8px 10px;display:flex;flex-direction:column;background:var(--panel,var(--bg))}
+.kpi-n{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}.kpi-l{font-size:12px;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.col{padding:4px 2px;min-width:0}
+.col h3{font-size:16px}
+.tasks,.runs,.audit{list-style:none;margin:0;padding:0}
+.task{background:var(--panel,var(--bg));border:1px solid var(--rule);border-radius:10px;padding:10px;margin-bottom:8px;overflow-wrap:anywhere;animation:rise .25s var(--ease)}
+.task .pri{font-weight:600}.task.p-P0 .pri{color:#b3261e}
+.ttl{font-weight:600;margin:4px 0}.notes{color:var(--muted)}
+.side{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:12px}
+.panel{background:var(--panel,var(--bg));border:1px solid var(--rule);border-radius:12px;padding:10px;min-width:0}
+.panel h3{font-size:16px}
+.run{display:grid;grid-template-columns:14px 1fr;gap:0 8px;padding:6px 0;border-bottom:1px solid var(--rule)}
+.run .small{grid-column:2}
+.dot{width:10px;height:10px;border-radius:50%;margin-top:8px;background:var(--muted)}
+.run.ok .dot{background:var(--accent)}.run.bad .dot{background:#b3261e}.run.live .dot{background:var(--gold);animation:pulse 1.1s ease-in-out infinite}
+.use{margin-bottom:8px}.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden;margin-top:4px}
+.bar span{display:block;height:100%;background:var(--accent);transform:translateX(-100%);transition:transform .4s var(--ease)}
+.notice{background:var(--soft);border-radius:12px 12px 12px 4px;padding:8px 10px;overflow-wrap:anywhere}
+.audit li{padding:4px 0;border-bottom:1px solid var(--rule);overflow-wrap:anywhere}
+.toasts{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:20;width:min(520px,calc(100% - 24px))}
+.toast{display:flex;align-items:center;gap:8px;background:var(--fg);color:var(--bg);border-radius:12px;padding:4px 4px 4px 12px;animation:rise .2s var(--ease)}
+.toast span{flex:1}.toast .btn{border-color:currentColor;color:inherit;background:transparent}
+.toast .x{border:0;font-size:24px}
+.at-dialog{border:1px solid var(--rule);border-radius:16px;background:var(--panel,var(--bg));color:var(--fg);padding:20px;width:min(620px,calc(100% - 24px))}
+.at-dialog::backdrop{background:rgba(0,0,0,.45)}
+.at-dialog textarea{width:100%;min-height:88px;border-radius:10px;border:1px solid var(--rule);padding:10px;font:inherit;background:var(--bg);color:var(--fg)}
+.at-dialog label{display:block;font-weight:600;margin-bottom:4px}
+.draft{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.55 var(--f-body);max-height:60vh;overflow:auto;background:var(--soft);padding:12px;border-radius:10px}
+
+/* download page */
+.linkbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.linkbox input{flex:1 1 220px;min-height:44px;border-radius:10px;border:1px solid var(--rule);padding:8px 10px;font:inherit;background:var(--bg);color:var(--fg)}
+
+@keyframes sway{50%{transform:rotate(2.5deg)}}
+@keyframes pulse{50%{opacity:.35}}
+@keyframes rise{from{transform:translateY(6px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

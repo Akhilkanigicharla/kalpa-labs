@@ -569,6 +569,58 @@
       "app_name": "Kalpa Map Story Studio",
       "next": "Back to the studio",
       "what": "Map Story Studio Pro: export your map videos in 1080p and 4K with no Kalpa mark, use the night look, and use the videos in paid and client work. Everything runs in your browser; your stories stay on your device."
+    },
+    "agentteam-in": {
+      "name": "Agent Team Template",
+      "amount": 29900,
+      "currency": "INR",
+      "unlocks": "agentteam",
+      "on_sale": false,
+      "off": "The Agent Team Template opens soon. Nothing is charged until it does.",
+      "days": 0,
+      "app": "/agent-team/download/",
+      "app_name": "Agent Team Template",
+      "next": "Download your template",
+      "what": "The Agent Team Template: a GitHub repository template that runs six AI agents (chief of staff, researcher, writer, marketer, engineer and a checker) on free models, with a live dashboard, a guided setup page, Telegram, Slack, Discord and email notices, and GitHub Issues as the task inbox. A download, yours to keep, with updates to version 1."
+    },
+    "agentteam-intl": {
+      "name": "Agent Team Template",
+      "amount": 900,
+      "currency": "USD",
+      "unlocks": "agentteam",
+      "on_sale": false,
+      "off": "The Agent Team Template opens soon. Nothing is charged until it does.",
+      "days": 0,
+      "app": "/agent-team/download/",
+      "app_name": "Agent Team Template",
+      "next": "Download your template",
+      "what": "The Agent Team Template: a GitHub repository template that runs six AI agents (chief of staff, researcher, writer, marketer, engineer and a checker) on free models, with a live dashboard, a guided setup page, Telegram, Slack, Discord and email notices, and GitHub Issues as the task inbox. A download, yours to keep, with updates to version 1."
+    },
+    "agentteam-setup-in": {
+      "name": "Agent Team Template + 20-minute setup call",
+      "amount": 49900,
+      "currency": "INR",
+      "unlocks": "agentteam-setup",
+      "on_sale": false,
+      "off": "The Agent Team Template opens soon. Nothing is charged until it does.",
+      "days": 0,
+      "app": "/agent-team/download/",
+      "app_name": "Agent Team Template",
+      "next": "Download your template",
+      "what": "The Agent Team Template: a GitHub repository template that runs six AI agents (chief of staff, researcher, writer, marketer, engineer and a checker) on free models, with a live dashboard, a guided setup page, Telegram, Slack, Discord and email notices, and GitHub Issues as the task inbox. Plus one 20-minute setup call with us within 14 days, so your team runs before we hang up. A download, yours to keep, with updates to version 1."
+    },
+    "agentteam-setup-intl": {
+      "name": "Agent Team Template + 20-minute setup call",
+      "amount": 1500,
+      "currency": "USD",
+      "unlocks": "agentteam-setup",
+      "on_sale": false,
+      "off": "The Agent Team Template opens soon. Nothing is charged until it does.",
+      "days": 0,
+      "app": "/agent-team/download/",
+      "app_name": "Agent Team Template",
+      "next": "Download your template",
+      "what": "The Agent Team Template: a GitHub repository template that runs six AI agents (chief of staff, researcher, writer, marketer, engineer and a checker) on free models, with a live dashboard, a guided setup page, Telegram, Slack, Discord and email notices, and GitHub Issues as the task inbox. Plus one 20-minute setup call with us within 14 days, so your team runs before we hang up. A download, yours to keep, with updates to version 1."
     }
   }
 }

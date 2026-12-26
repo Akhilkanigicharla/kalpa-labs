@@ -10,6 +10,7 @@
 #   /apps/api/dodo-checkout, /apps/api/dodo-confirm, /apps/api/dodo-webhook (EU, EEA and UK buyers through Dodo, 22 Dec 2026)
 #   kit-webhook is bundled here too: since 18 Dec it hands app payments to _apps/webhook.mjs, and _apps/ is removed below
 #   @netlify/blobs stays external: Netlify installs it from 00-hq/site/package.json, as for chat.mjs
+#   /agent-team/api/link, /agent-team/api/file  Agent Team Template download after payment (24 Dec 2026; its pages are in 00-hq/site/agent-team)
 #   /pinveil/          PinVeil             (08-microapps/pinveil; plans through the app checkout, offers off until Akhil's go)
 #   /apps/tokens.css    the Kalpa design tokens for the pay page (copy of 00-hq/design/tokens.css)
 # Only committed files are copied (git archive), never tests, research, design notes, node_modules or per-app netlify.toml.
@@ -35,12 +36,12 @@ copy 02-jobcard/apps/jyotish jyotish
 copy 02-jobcard/apps/bhasha-kids bhasha-kids
 copy 08-microapps/qr qr
 if [ "${QR_PRO_LIVE:-0}" != 1 ]; then rm -rf "$S/apps/qr/dynamic.html" "$S/apps/qr/dyn.css" "$S/apps/qr/src/dyn"; fi
-for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video; do
+for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video at-link at-file; do
   npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 --external:@netlify/blobs \
     --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
   node --check "$S/netlify/functions/$f.mjs"
 done
-rm -rf "$S/netlify/functions/_apps" "$S/netlify/functions/_mapstory"   # ms-* import _apps through _mapstory, so they are bundled above (22 Dec 2026)
+rm -rf "$S/netlify/functions/_apps" "$S/netlify/functions/_mapstory" "$S/netlify/functions/_agentteam"   # ms-* and at-* import _apps through _mapstory, so they are bundled above (22 and 24 Dec 2026)
 cp "$R/00-hq/design/tokens.css" "$S/apps/tokens.css"
 # Kalpa QR was built as its own site; point its canonical at its place here. Only the app on sale goes in the sitemap.
 # Every file, not only index.html: privacy.html and llms.txt carried the placeholder too (found 25 Dec 2026).

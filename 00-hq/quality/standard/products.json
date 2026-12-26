@@ -316,15 +316,27 @@
    ]
   },
   {
-   "name": "Agent team template (sold)",
+   "name": "Agent team template (sold; v1 rebuild 24 Dec 2026)",
    "types": [
     "digital-product",
-    "agent-system"
+    "agent-system",
+    "serverless-function",
+    "web-page"
    ],
-   "dirs": [],
-   "web": [],
-   "eng": [],
-   "outside_repo": "/mnt/project-files/agent-template-pack/agent-team-template"
+   "dirs": [
+    "08-microapps/agent-team",
+    "00-hq/site/agent-team"
+   ],
+   "web": [
+    "00-hq/site/agent-team"
+   ],
+   "eng": [
+    "hq-site"
+   ],
+   "tests": [
+    "node --test 00-hq/site/tests/agentteam.test.mjs"
+   ],
+   "outside_repo": "/mnt/project-files/agent-template-pack/agent-team-template-v1"
   }
  ]
 }

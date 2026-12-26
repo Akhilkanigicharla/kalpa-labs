@@ -792,8 +792,20 @@
   "role": "eng-performance",
   "checker": "eng-code-reviewer",
   "proof": "file sizes measured, not guessed",
-  "updated": "2026-12-26T20:25:52Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T20:53:19Z",
+  "kind": "code",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 3,
+   "complete": 2,
+   "rules": 5
+  },
+  "tries": 1,
+  "vigil_notes": "FIX:\n- Add before/after numbers (e.g., \"JSON size: 500KB -> 100KB\").\n- List budget (e.g., \"Target: <1MB\").\n- Verify file weights (run `ls -lh` or `du`).\n- Add test plan (e.g., \"Run Lighthouse on a cheap phone profile\").",
+  "draft_prev": "No. The page preloads a world map JSON file, which will likely lag or crash a cheap phone.\n\nTotal weight: UNVERIFIED\nBudget: UNVERIFIED\n\nHeaviest files (predicted by type):\n1. /map-story/data/world-v1.json (UNVERIFIED)\n2. /map-story/studio.js (UNVERIFIED)\n3. /map-story/ms.css (UNVERIFIED)\n4. /region.js (UNVERIFIED)\n5. /tap.js (UNVERIFIED)\n\nChanges to save most:\n1. Simplify coordinates in world-v1.json to reduce file size.\n2. Combine tokens.css, ms.css, and tap.css into one file.\n3. Remove the preload link for world-v1.json and fetch it only when the studio starts.",
+  "best_rank": 15
  },
  {
   "id": "W-first-mkt-email",
@@ -802,7 +814,7 @@
   "owner": "Kavi",
   "title": "Email and lifecycle marketer (Marketing): The three emails a buyer should get after paying",
   "details": "Receipt help, setup help on day 1, and \"how did it go\" on day 6 before the 7-day refund window ends. Drafts only; nothing is sent. read: 00-hq/site/map-story/download/index.html, 00-hq/agents/company-facts.md proof: three drafts that match the refund rule checked by: mkt-gate target: marketing; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/site/map-story/download/index.html",
    "00-hq/agents/company-facts.md"
@@ -810,7 +822,18 @@
   "created": "2026-12-25T12:39:28+00:00",
   "role": "mkt-email",
   "checker": "mkt-gate",
-  "proof": "three drafts that match the refund rule"
+  "proof": "three drafts that match the refund rule",
+  "updated": "2026-12-26T20:54:46Z",
+  "kind": "mkt_copy",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-mkt-email.md"
  },
  {
   "id": "W-first-fin-billing",

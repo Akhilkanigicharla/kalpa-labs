@@ -41,3 +41,4 @@
 {"at": "2026-12-26T08:31Z", "task": "W-first-sales-closer", "lesson": "Vigil asked: add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'"}
 {"at": "2026-12-26T08:51Z", "task": "W-first-sales-closer", "lesson": "Vigil asked: add 'Sources:' with the repo files (in `backticks`) your numbers came from"}
 {"at": "2026-12-26T12:54Z", "task": "W-first-sales-partnerships", "lesson": "Vigil asked: add a line 'Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - <why>'; add 'Sources:' with the repo files (in `backticks`) your numbers came from"}
+{"at": "2026-12-26T20:53Z", "task": "W-first-eng-performance", "lesson": "Vigil asked: Add before/after numbers (e.g., \"JSON size: 500KB -> 100KB\").; List budget (e.g., \"Target: <1MB\").; Verify file weights (run `ls -lh` or `du`).; Add test plan (e.g., \"Run Lighthouse on a cheap phone profile\")."}

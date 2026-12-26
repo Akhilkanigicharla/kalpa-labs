@@ -943,5 +943,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: Each idea: the one number, the shape, the words (six at most). Original art only, no real people or brands.; read: 00-hq/marketing/launch/chart-story-facts.md, 00-hq/design/BRAND-WORDS.md; proof: six ideas a designer can draw without asking; checked by: design-critic; target: marketing; product: Chart Story; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:58+00:00"
+ },
+ {
+  "id": "OW-first-eng-performance",
+  "world": "b8",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Performance engineer (Engineering): Is the Map Story page fast on a cheap phone?",
+  "details": "From the open-work list (the brain handed it out). Steps: From the page source: total weight of what loads first, the five heaviest files, and the three changes that save most.; read: 00-hq/site/map-story/index.html, 00-hq/site/lighthouserc.json; proof: file sizes measured, not guessed; checked by: eng-code-reviewer; target: quality; product: Map Story; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-26T02:48:02+00:00"
  }
 ]

@@ -2446,10 +2446,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "BotBhai: five help answers for a shop owner's first day",
-  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how customers reach the bot, how to change opening hours, how to take over a chat yourself, how to stop reminders for one person, what happens when the internet is down. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how customers reach the bot, how to change opening hours, how to take over a chat yourself, how to stop reminders for one person, what happens when the internet is down. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (gemma-4-31b-it): The draft mentions a \"free 14-day pilot\" which is an invented price/offer.",
+  "status": "todo",
   "created": "2026-12-26T02:47:18+00:00",
-  "updated": "2026-12-26T03:51:38Z",
+  "updated": "2026-12-26T03:57:05Z",
   "kind": "reasoning",
   "model": "openai/gpt-oss-120b",
   "vmodel": "glm-4.7-flash",
@@ -2461,7 +2461,8 @@
    "rules": 5
   },
   "tries": 1,
-  "output": "00-hq/knowledge/OW-bb-first-day-help.md"
+  "output": "00-hq/knowledge/OW-bb-first-day-help.md",
+  "editor_fix": 1
  },
  {
   "id": "OW-bb-owner-doubts",

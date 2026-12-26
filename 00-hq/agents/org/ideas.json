@@ -3507,6 +3507,22 @@
    "rice": 0.0,
    "id": "IDEA0219",
    "at": "2026-12-26T03:24:17Z"
+  },
+  {
+   "title": "Reliability Fix for Zero-Task Roles",
+   "kind": "reliability",
+   "why": "14 out of 16 roles show 0 tasks and 0 good results, which suggests a systemic failure in task assignment or execution for non-LLM roles. Fixing this pipeline is critical to prevent lost sales and ensure the platform delivers on its promise of full-stack engineering support, rather than just LLM tasks.",
+   "by": "eng-code-reviewer",
+   "reach": 5000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0220",
+   "at": "2026-12-26T03:58:26Z"
   }
  ]
 }

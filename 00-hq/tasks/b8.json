@@ -544,8 +544,8 @@
   "priority": "P1",
   "owner": "Kavi",
   "title": "Usability tester (Quality assurance): Can a layman follow the skill setup steps in under 10 minutes?",
-  "details": "Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each. read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md proof: old line and new line side by side checked by: qa-regression-gate target: quality; product: Map Story; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "Read only the download page steps. Rewrite each step a beginner could misread, one action to a line, and say what the buyer should see after each. read: 00-hq/site/map-story/download/index.html, 08-microapps/map-story/README.md proof: old line and new line side by side checked by: qa-regression-gate target: quality; product: Map Story; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft omits the actual download-page steps and includes potentially incorrect actions, so it needs correction.",
+  "status": "todo",
   "read": [
    "00-hq/site/map-story/download/index.html",
    "08-microapps/map-story/README.md"
@@ -554,7 +554,7 @@
   "role": "qa-usability",
   "checker": "qa-regression-gate",
   "proof": "old line and new line side by side",
-  "updated": "2026-12-26T03:53:49Z",
+  "updated": "2026-12-26T03:57:05Z",
   "kind": "review",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -565,7 +565,8 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/W-first-qa-usability.md"
+  "output": "00-hq/knowledge/W-first-qa-usability.md",
+  "editor_fix": 1
  },
  {
   "id": "W-first-design-ux-research",

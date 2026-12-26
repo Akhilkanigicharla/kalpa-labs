@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T11:53:44Z",
+ "at": "2026-12-26T12:29:21Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -148,6 +148,22 @@
   {
    "agent": "Experiment designer",
    "role": "rnd-experiment",
+   "dept": "rnd",
+   "stars": null,
+   "n": 0,
+   "rejected": 0
+  },
+  {
+   "agent": "Statistician",
+   "role": "rnd-statistician",
+   "dept": "rnd",
+   "stars": null,
+   "n": 0,
+   "rejected": 0
+  },
+  {
+   "agent": "Tool evaluator",
+   "role": "rnd-tool-evaluator",
    "dept": "rnd",
    "stars": null,
    "n": 0,
@@ -450,6 +466,22 @@
    "rejected": 0
   },
   {
+   "agent": "First-time visitor",
+   "role": "design-first-visitor",
+   "dept": "design",
+   "stars": null,
+   "n": 0,
+   "rejected": 0
+  },
+  {
+   "agent": "Chart specialist",
+   "role": "design-charts",
+   "dept": "design",
+   "stars": null,
+   "n": 0,
+   "rejected": 0
+  },
+  {
    "agent": "Copywriter",
    "role": "content-copywriter",
    "dept": "content",
@@ -532,6 +564,14 @@
   {
    "agent": "AI search (GEO) specialist",
    "role": "mkt-geo",
+   "dept": "marketing",
+   "stars": null,
+   "n": 0,
+   "rejected": 0
+  },
+  {
+   "agent": "Store listing specialist",
+   "role": "mkt-store-listing",
    "dept": "marketing",
    "stars": null,
    "n": 0,
@@ -746,6 +786,14 @@
    "rejected": 3
   },
   {
+   "agent": "AI cost advisor",
+   "role": "fin-ai-cost",
+   "dept": "finance",
+   "stars": null,
+   "n": 0,
+   "rejected": 0
+  },
+  {
    "agent": "Bookkeeper",
    "role": "fin-bookkeeper",
    "dept": "finance",
@@ -810,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T11:53:44Z",
+ "updated": "2026-12-26T12:29:21Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1031,6 +1079,30 @@
   },
   "rnd-experiment": {
    "name": "Experiment designer",
+   "dept": "rnd",
+   "tasks": 0,
+   "good": 0,
+   "stars": 3.5,
+   "score": 3.42,
+   "rank_score": 0.0,
+   "provisional": true,
+   "action": "keep",
+   "retrains": 0
+  },
+  "rnd-statistician": {
+   "name": "Statistician",
+   "dept": "rnd",
+   "tasks": 0,
+   "good": 0,
+   "stars": 3.5,
+   "score": 3.42,
+   "rank_score": 0.0,
+   "provisional": true,
+   "action": "keep",
+   "retrains": 0
+  },
+  "rnd-tool-evaluator": {
+   "name": "Tool evaluator",
    "dept": "rnd",
    "tasks": 0,
    "good": 0,
@@ -1485,6 +1557,30 @@
    "action": "keep",
    "retrains": 0
   },
+  "design-first-visitor": {
+   "name": "First-time visitor",
+   "dept": "design",
+   "tasks": 0,
+   "good": 0,
+   "stars": 3.5,
+   "score": 3.42,
+   "rank_score": 0.0,
+   "provisional": true,
+   "action": "keep",
+   "retrains": 0
+  },
+  "design-charts": {
+   "name": "Chart specialist",
+   "dept": "design",
+   "tasks": 0,
+   "good": 0,
+   "stars": 3.5,
+   "score": 3.42,
+   "rank_score": 0.0,
+   "provisional": true,
+   "action": "keep",
+   "retrains": 0
+  },
   "content-copywriter": {
    "name": "Copywriter",
    "dept": "content",
@@ -1607,6 +1703,18 @@
   },
   "mkt-geo": {
    "name": "AI search (GEO) specialist",
+   "dept": "marketing",
+   "tasks": 0,
+   "good": 0,
+   "stars": 3.5,
+   "score": 3.42,
+   "rank_score": 0.0,
+   "provisional": true,
+   "action": "keep",
+   "retrains": 0
+  },
+  "mkt-store-listing": {
+   "name": "Store listing specialist",
    "dept": "marketing",
    "tasks": 0,
    "good": 0,
@@ -1929,6 +2037,18 @@
    "action": "keep",
    "retrains": 0
   },
+  "fin-ai-cost": {
+   "name": "AI cost advisor",
+   "dept": "finance",
+   "tasks": 0,
+   "good": 0,
+   "stars": 3.5,
+   "score": 3.42,
+   "rank_score": 0.0,
+   "provisional": true,
+   "action": "keep",
+   "retrains": 0
+  },
   "fin-bookkeeper": {
    "name": "Bookkeeper",
    "dept": "finance",
@@ -2046,6 +2166,8 @@
   "rnd-revenue-modeller": 1.0,
   "rnd-prototype": 1.0,
   "rnd-experiment": 1.0,
+  "rnd-statistician": 1.0,
+  "rnd-tool-evaluator": 1.0,
   "rnd-gate": 1.0,
   "eng-frontend": 1.0,
   "eng-backend": 1.0,
@@ -2083,6 +2205,8 @@
   "design-ux-writer": 1.0,
   "design-typography": 1.0,
   "design-critic": 1.0,
+  "design-first-visitor": 1.0,
+  "design-charts": 1.0,
   "content-copywriter": 1.0,
   "content-editor": 1.0,
   "content-video": 1.0,
@@ -2094,6 +2218,7 @@
   "content-translator": 1.0,
   "mkt-seo": 1.0,
   "mkt-geo": 1.0,
+  "mkt-store-listing": 1.0,
   "mkt-social-instagram": 1.0,
   "mkt-social-youtube": 1.0,
   "mkt-social-x": 1.0,
@@ -2120,6 +2245,7 @@
   "cs-incident-comms": 1.0,
   "cs-gate": 1.0,
   "fin-fpa": 1.0,
+  "fin-ai-cost": 1.0,
   "fin-bookkeeper": 1.0,
   "fin-billing": 1.0,
   "fin-tax": 1.0,

@@ -1016,7 +1016,7 @@
   "owner": "Kavi",
   "title": "Renewals manager (Sales): Renewal and cancel words that a buyer will thank us for",
   "details": "Reminder before a yearly renewal, the cancel steps and the goodbye note, each kind and short. read: 04-extensions/BUSINESS.md, 00-hq/worldwide-readiness.md proof: three texts that match the price list checked by: sales-deal-desk target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/BUSINESS.md",
    "00-hq/worldwide-readiness.md"
@@ -1025,21 +1025,18 @@
   "role": "sales-renewals",
   "checker": "sales-deal-desk",
   "proof": "three texts that match the price list",
-  "updated": "2026-12-26T03:20:44Z",
+  "updated": "2026-12-26T03:52:21Z",
   "kind": "copy",
-  "model": "openai/gpt-oss-120b",
-  "vmodel": "council: qwen/qwen3.8-27b, glm-4.7-flash (1 of 2 PASS)",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
   "scores": {
-   "accuracy": 3,
-   "usefulness": 4,
-   "complete": 4,
-   "rules": 3
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
   },
   "tries": 1,
-  "vigil_notes": "FIX:\n- Remove \"$19 / year\" price; Tab Lifeboat Pro is not on sale (write \"opens soon\" or omit price).\n- Remove \"14-day refund window\" claim; no repo file proves this specific refund policy for Tab Lifeboat.\n- Remove \"unlimited saves\" claim; repo only verifies \"save and restore with no daily limit\" for core, not Pro specifics.\n- Ensure \"easy cancel\" is verified; draft assumes in-extension UI which is not in repo files (mark UNVERIFIED or verify).\n- Add \"opens soon\" context for Pro purchase since it is not live yet.",
-  "draft_prev": "**1️⃣ Renewal reminder – one‑line heads‑up**  \n\nHey [Name],  \n\nYour Tab Lifeboat Pro subscription is set to renew on **[date]** for **$19 / year** (the price we show in our sales‑deal‑desk list).  \n- You’ll keep all Pro features – cross‑device restore, Drive backup, unlimited saves.  \n- If you’d rather not continue, you can cancel **anytime** – see the quick steps below.  \n\nThanks for sailing with us! 🌊  \n\n\n**2️⃣ How to cancel – simple 3‑step**  \n\n1. Open the Tab Lifeboat extension → click the gear ⚙️ → “Account”.  \n2. Tap **“Manage subscription”** → choose **“Cancel subscription”**.  \n3. Confirm the cancellation; you’ll receive an email receipt.  \n\n*You’ll still have access until the current period ends, and you’re covered by our 14‑day refund window if you change your mind right after renewal.*  \n\n\n**3️⃣ Goodbye note – when they do cancel**  \n\nWe’re sorry to see you go. Your Tab Lifeboat Pro access will end on **[date]**.  \n- All your saved tabs stay safe in the free core plan (3 spaces forever).  \n- If you have any feedback or need help exporting data, just reply to this message – we love hearing from you.  \n\nWhenever you’re ready, the free core plan is waiting, and you can upgrade again with a single click.  \n\nTake care, and happy browsing!  \n\n— Kavi, Renewals Manager, Kalpa Labs (Hyderabad)",
-  "best_rank": 14,
-  "last_error": "no model answered"
+  "output": "00-hq/knowledge/W-first-sales-renewals.md"
  },
  {
   "id": "W-first-cs-success",
@@ -1057,7 +1054,7 @@
   "role": "cs-success",
   "checker": "cs-gate",
   "proof": "three moments, each tied to a screen we have",
-  "updated": "2026-12-26T02:52:55Z",
+  "updated": "2026-12-26T03:53:57Z",
   "last_error": "no model answered"
  },
  {

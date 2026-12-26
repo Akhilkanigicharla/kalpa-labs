@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-26T18:29:50Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-26T18:59:35Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -19,8 +19,8 @@ _Updated 2026-12-26T18:29:50Z. Stars from reviewer scores, real outcomes and Sir
 | 13 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 66 (33) | keep |
 | 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 78 (37) | keep |
 | 15 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★½ 3.5 | 56 (26) | keep |
-| 16 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 4 (3) | keep |
-| 17 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 25 (12) | keep |
+| 16 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 27 (14) | keep |
+| 17 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 4 (3) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 19 | Question bank author (`content-qbank`) | Content | ★★★½ 3.5 provisional | 6 (4) | keep |
 | 20 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
@@ -47,10 +47,10 @@ _Updated 2026-12-26T18:29:50Z. Stars from reviewer scores, real outcomes and Sir
 | 41 | Gatekeeper board (`exec-gatekeeper`) | Executive and PMO | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 42 | Growth analyst (`mkt-growth-analyst`) | Marketing | ★★★½ 3.5 provisional | 2 (1) | keep |
 | 43 | Chief of staff (`exec-chief-of-staff`) | Executive and PMO | ★★★ 3.0 provisional | 7 (2) | keep |
-| 44 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★½ 3.5 | 16 (3) | keep |
-| 45 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 46 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 47 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 21 (3) | keep |
+| 44 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 22 (4) | keep |
+| 45 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★½ 3.5 | 16 (3) | keep |
+| 46 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
+| 47 | Security compliance (`sec-compliance`) | Security | ★★★½ 3.5 provisional | 3 (1) | keep |
 | 48 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 6 (1) | keep |
 | 49 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 7 (1) | keep |
 | 50 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 22 (2) | keep |

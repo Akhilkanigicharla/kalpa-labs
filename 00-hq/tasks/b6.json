@@ -811,7 +811,7 @@
   "owner": "Chitragupta",
   "title": "Chart check: Ledger Peaks dashboard",
   "details": "Follow your SOP for every chart and number card on the dashboard.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "06-finops/design/dashboard.html"
   ],
@@ -821,7 +821,15 @@
   "playbook": "chart-checker",
   "kind": "review",
   "context_chars": 30000,
-  "updated": "2026-12-26T18:52:16Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T19:24:28Z",
+  "model": "gemma-4-31b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b6-chart-check-20261227.md"
  }
 ]

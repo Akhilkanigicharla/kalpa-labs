@@ -35,3 +35,5 @@ The live model order is `ROUTES["legal"]` in `00-hq/agents/runner.py` (first fre
 - `00-hq/research/reel-anti-clone-2026-12-22.md`
 - `00-hq/research/free-model-pii.md`
 - Akhil's shared reels, screenshots and resources: `00-hq/research/resources-inventory-2026-12-22.md` (PR 170) and the `00-hq/research/reel*` notes.
+- `00-hq/agents/FREE-RESOURCES.md`
+- `00-hq/agents/OPEN-SOURCE-TOOLKIT.md`

@@ -3347,6 +3347,38 @@
    "rice": 0.0,
    "id": "IDEA0209",
    "at": "2026-12-26T00:58:47Z"
+  },
+  {
+   "title": "ExamKit AI Question Generation API",
+   "kind": "api",
+   "why": "The LLM and ML engineer has completed 66 tasks with 33 marked good, indicating a strong internal capability to generate educational content using AI. Packaging this capability as a paid API would monetize existing expertise, attract developers of tutoring platforms, and create a recurring revenue stream.",
+   "by": "eng-code-reviewer",
+   "reach": 2000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0210",
+   "at": "2026-12-26T01:30:13Z"
+  },
+  {
+   "title": "Internal Task Allocation & Visibility Dashboard",
+   "kind": "process",
+   "why": "All engineering roles except the LLM/ML engineer show zero tasks, suggesting under‑utilisation of staff and potential bottlenecks in project flow. A lightweight dashboard that auto‑assigns tickets based on skill tags and shows real‑time workload would improve reliability, reduce idle time, and speed up releases.",
+   "by": "eng-code-reviewer",
+   "reach": 50.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 3.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0211",
+   "at": "2026-12-26T01:30:13Z"
   }
  ]
 }

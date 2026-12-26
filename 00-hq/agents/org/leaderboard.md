@@ -1,6 +1,6 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-26T00:58:46Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-26T01:30:11Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
@@ -28,8 +28,8 @@ _Updated 2026-12-26T00:58:46Z. Stars from reviewer scores, real outcomes and Sir
 | 22 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 1 (1) | keep |
 | 23 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
 | 24 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 16 (6) | keep |
-| 25 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★ 3.0 provisional | 7 (3) | keep |
-| 26 | Fact checker (`content-fact-checker`) | Content | ★★★ 3.0 provisional | 7 (3) | keep |
+| 25 | Fact checker (`content-fact-checker`) | Content | ★★★ 3.0 provisional | 7 (3) | keep |
+| 26 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★ 3.0 provisional | 8 (3) | keep |
 | 27 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 8 (3) | keep |
 | 28 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 13 (4) | keep |
 | 29 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |
@@ -39,9 +39,9 @@ _Updated 2026-12-26T00:58:46Z. Stars from reviewer scores, real outcomes and Sir
 | 33 | R&D reviewer (`rnd-gate`) | R&D (money research) | ★★★ 3.0 | 16 (3) | keep |
 | 34 | Technical program manager (`exec-tpm`) | Executive and PMO | ★★★½ 3.5 provisional | 3 (1) | keep |
 | 35 | Copywriter (`content-copywriter`) | Content | ★★★½ 3.5 provisional | 3 (1) | keep |
-| 36 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 5 (1) | keep |
-| 37 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 6 (1) | keep |
-| 38 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 20 (2) | keep |
+| 36 | Application security reviewer (`sec-appsec`) | Security | ★★★ 3.0 | 21 (3) | keep |
+| 37 | Phone tester (`qa-exploratory`) | Quality assurance | ★★★ 3.0 provisional | 5 (1) | keep |
+| 38 | Support agent (`cs-support`) | Customer | ★★★ 3.0 provisional | 6 (1) | keep |
 | 39 | Community manager (`mkt-community`) | Marketing | ★★½ 2.5 | 22 (2) | keep |
 | 40 | Product manager, exam kits (`product-pm-kits`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |
 | 41 | Product analyst (`product-analyst`) | Product | ★★★½ 3.5 provisional | 1 (0) | keep |

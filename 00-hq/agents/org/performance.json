@@ -1,13 +1,13 @@
 {
- "at": "2026-12-26T00:58:46Z",
+ "at": "2026-12-26T01:30:11Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.0,
-   "n": 7,
-   "rejected": 4
+   "n": 8,
+   "rejected": 5
   },
   {
    "agent": "Chief of staff",
@@ -334,7 +334,7 @@
    "role": "sec-appsec",
    "dept": "security",
    "stars": 3.0,
-   "n": 20,
+   "n": 21,
    "rejected": 17
   },
   {
@@ -810,17 +810,17 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T00:58:46Z",
+ "updated": "2026-12-26T01:30:11Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 7,
+   "tasks": 8,
    "good": 3,
    "stars": 3.0,
-   "score": 3.24,
-   "rank_score": 0.1582,
+   "score": 3.2,
+   "rank_score": 0.1368,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1308,11 +1308,11 @@
   "sec-appsec": {
    "name": "Application security reviewer",
    "dept": "security",
-   "tasks": 20,
-   "good": 2,
+   "tasks": 21,
+   "good": 3,
    "stars": 3.0,
-   "score": 2.8,
-   "rank_score": 0.0279,
+   "score": 2.84,
+   "rank_score": 0.0498,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2129,14 +2129,14 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.601,
+ "company_mean": 0.6,
  "dept_mean": {
-  "exec": 0.468,
+  "exec": 0.463,
   "product": 0.408,
   "rnd": 0.52,
   "eng": 0.437,
   "quality": 0.436,
-  "security": 0.35,
+  "security": 0.369,
   "design": 0.897,
   "content": 0.66,
   "marketing": 0.601,

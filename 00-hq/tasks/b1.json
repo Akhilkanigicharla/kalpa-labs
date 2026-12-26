@@ -2439,5 +2439,15 @@
    "rules": 5
   },
   "output": "00-hq/knowledge/R-b1-post-20261226.md"
+ },
+ {
+  "id": "OW-bb-first-day-help",
+  "world": "b1",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "BotBhai: five help answers for a shop owner's first day",
+  "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how customers reach the bot, how to change opening hours, how to take over a chat yourself, how to stop reminders for one person, what happens when the internet is down. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
+  "status": "todo",
+  "created": "2026-12-26T02:47:18+00:00"
  }
 ]

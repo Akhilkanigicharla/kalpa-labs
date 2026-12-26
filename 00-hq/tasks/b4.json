@@ -1045,7 +1045,7 @@
   "owner": "Kavi",
   "title": "Customer success manager (Customer): What the first 10 minutes of a new Tab Lifeboat user should feel like",
   "details": "From the readme and listing: the three moments that make a user stay and what the extension shows at each. read: 04-extensions/README.md, 04-extensions/store/listing.md proof: three moments, each tied to a screen we have checked by: cs-gate target: quality; product: Tab Lifeboat; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/README.md",
    "04-extensions/store/listing.md"
@@ -1054,20 +1054,18 @@
   "role": "cs-success",
   "checker": "cs-gate",
   "proof": "three moments, each tied to a screen we have",
-  "updated": "2026-12-26T05:53:07Z",
+  "updated": "2026-12-26T06:21:29Z",
   "kind": "advice",
   "model": "qwen/qwen3.8-27b",
-  "vmodel": "openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
   "tries": 2,
-  "vigil_notes": "FIX:  \n- Mark “Auto‑save kicks in – the moment the extension takes its first snapshot” as **UNVERIFIED**.  \n- Mark “Badge appears in the toolbar” as **UNVERIFIED**.  \n- Mark “Popup shows a list with timestamp ‘Just now’” as **UNVERIFIED**.",
-  "draft_prev": "**First 10 Minutes – The Tab Lifeboat Experience**\n\nWhen a brand-new user lands on Tab Lifeboat, the first ten minutes should feel like a smooth rescue-mission that instantly proves “I’m safe, I’m in control, I can share.” Below are the three moments that make a user stay, the exact screens they see, and the emotions we want to spark.\n\n| Moment (0‑3 min) | What the user sees (screen) | Desired feeling |\n|---|---|---|\n| **1️⃣ Auto‑save kicks in** – the moment the extension takes its first snapshot of every open tab and group. | *screenshot-1-save* – a tiny badge “Saved 1 set” appears in the toolbar; opening the popup shows a list with a timestamp “Just now”. | **Reassured** – “My work is already backed up without me doing anything.” |\n| **2️⃣ Proof of backup** – the user clicks the list entry to view the saved set. | *screenshot-2-proof* – a clean “Saved Sets” page with three free spaces displayed, each showing tab titles, group colour, and a “Restore” button. | **Confident** – “I can see exactly what’s stored; I could bring it back in one click.” |\n| **3️⃣ Share a group** – the user tries the new 2.7 sharing feature. | *screenshot-4-share* – a modal with icons for WhatsApp, Telegram, email, QR, and “Copy link”. The link preview shows the tab titles. | **Excited** – “I can send my whole workflow to a teammate instantly, no account needed.” |\n\n### Quick-Start Flow (first 10 min)\n\n1. **Install** from the Chrome Web Store (free core).\n2. **Watch** the auto-save badge appear (0-30 s).\n3. **Open** the popup, tap the latest snapshot (30-90 s) – you see the three free spaces in action.\n4. **Restore** a single tab to feel the one-click magic (90-150 s).\n5. **Share** a group via QR or link (150-300 s) – watch the share modal pop up.\n\n### Usage numbers cited\n- Free core includes **3 backup spaces** (source: `04-extensions/README.md`).\n\n### Next action (for the user)\n**Create a custom tab group** (e.g., “Morning research”) and let Tab Lifeboat auto-save it – this deepens the habit loop and surfaces the value of the free spaces before any Pro upgrade is considered.\n\n**Verdict: RECOMMEND <option> | DON'T | INSUFFICIENT DATA - The three moments are directly supported by the repo files; no data is missing for this specific UX flow description.**\n\n**Sources:**\n- `04-extensions/README.md`\n- `04-extensions/store/listing.md`",
-  "best_rank": 20,
   "scores": {
    "accuracy": 5,
    "usefulness": 5,
    "complete": 5,
    "rules": 5
-  }
+  },
+  "output": "00-hq/knowledge/W-first-cs-success.md"
  },
  {
   "id": "W-first-mkt-pr",
@@ -1085,7 +1083,7 @@
   "role": "mkt-pr",
   "checker": "mkt-gate",
   "proof": "every claim has its listing line",
-  "updated": "2026-12-26T05:54:36Z",
+  "updated": "2026-12-26T06:24:15Z",
   "last_error": "no model answered"
  },
  {

@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T20:26:22Z",
+ "at": "2026-12-26T20:56:42Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -629,8 +629,8 @@
    "agent": "Email and lifecycle marketer",
    "role": "mkt-email",
    "dept": "marketing",
-   "stars": null,
-   "n": 0,
+   "stars": 3.5,
+   "n": 1,
    "rejected": 0
   },
   {
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T20:26:22Z",
+ "updated": "2026-12-26T20:56:42Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1359,7 +1359,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.36,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1800,11 +1800,11 @@
   "mkt-email": {
    "name": "Email and lifecycle marketer",
    "dept": "marketing",
-   "tasks": 0,
-   "good": 0,
+   "tasks": 1,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.45,
-   "rank_score": 0.0,
+   "score": 3.59,
+   "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2255,7 +2255,7 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.613,
+ "company_mean": 0.614,
  "dept_mean": {
   "exec": 0.511,
   "product": 0.408,
@@ -2265,7 +2265,7 @@
   "security": 0.419,
   "design": 0.901,
   "content": 0.664,
-  "marketing": 0.621,
+  "marketing": 0.622,
   "sales": 0.642,
   "customer": 0.516,
   "finance": 0.5,

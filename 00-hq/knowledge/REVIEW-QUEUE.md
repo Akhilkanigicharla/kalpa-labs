@@ -1,6 +1,6 @@
 # Review queue, best first (made by review_queue.py, A479)
 
-297 drafts wait for review: advisory 24, b1 10, b2 3, b3 4, b4 13, b5 2, b6 4, b7 2, b8 7, hq 3, legal 18, marketing 207.
+298 drafts wait for review: advisory 24, b1 10, b2 3, b3 4, b4 13, b5 2, b6 4, b7 2, b8 8, hq 3, legal 18, marketing 207.
 4 have claim-check flags (fix before use). Read from the top; stop when time runs out.
 
 | # | Draft | World | Agent | Score | Flags | Age |

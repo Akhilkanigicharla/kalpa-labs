@@ -668,7 +668,7 @@
   "owner": "Kavi",
   "title": "Reddit manager (Marketing): Which communities allow a maker to show a map video, and how",
   "details": "From our places-to-post file: list the places where showing our own work is allowed, the rule in its words, and one helpful, non-selling draft for the best two. Mark anything the file does not say as UNKNOWN. read: 00-hq/marketing/launch/places-to-post.md, 00-hq/marketing/launch/map-story-facts.md proof: every place carries its rule from the file checked by: mkt-gate target: reach; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/marketing/launch/places-to-post.md",
    "00-hq/marketing/launch/map-story-facts.md"
@@ -677,13 +677,17 @@
   "role": "mkt-social-reddit",
   "checker": "mkt-gate",
   "proof": "every place carries its rule from the file",
-  "updated": "2026-12-26T10:51:37Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "From `00-hq/marketing/launch/places-to-post.md`, the file lists 19 subreddits under `# Reddit`, but it does not state each subreddit's posting rules. The only rule in the file is at the top:\n\n\"Each place's rules must be read before posting; nothing is posted without Akhil's OK (rule 9).\"\n\nBecause the file does not state whether showing our own work is allowed or what each community's specific rule is, both are **UNKNOWN** for every subreddit below until checked directly on Reddit.\n\n### Subreddits in `places-to-post.md`\n\nGroup 1 (Maker and side-project communities):\n- `/r/SideProject` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/IMadeThis` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/buildinpublic` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/AlphaandBetausers` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/Design_Critiques` — Rule in file: **UNKNOWN** (read rules before posting)\n\nGroup 2 (Startup and SaaS communities):\n- `/r/indiehackers` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/microsaas` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/SaaS` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/Startups` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/RoastMyStartup` — Rule in file: **UNKNOWN** (read rules before posting)\n\nGroup 3 (Business and entrepreneurship communities):\n- `/r/Entrepreneur` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/EntrepreneurRideAlong` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/IndieBiz` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/SmallBusiness` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/thesidehustle` — Rule in file: **UNKNOWN** (read rules before posting)\n\nGroup 4 (Promo and niche communities):\n- `/r/plugyourproduct` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/shamelessplug` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/Coupons` — Rule in file: **UNKNOWN** (read rules before posting)\n- `/r/LadyBusiness` — Rule in file: **UNKNOWN** (read rules before posting)\n\n---\n\n### Non-selling drafts for the best two\n\n#### 1. `/r/SideProject`\nTitle: I made a short map video tool to animate routes without manual keyframing\n\nBody:\nHi everyone, I am Akhil from Kalpa Labs in Hyderabad. I have been working on Map Story, a small tool for turning route or location data into clean map videos.\n\nI wanted a faster way to show a trip or delivery path without spending hours in a video editor. Here is a short sample video I made with it: [ATTACH_VIDEO]\n\nI am not selling anything in this post. I would love honest feedback on two things:\n1. Is the pacing easy to follow, or does the camera move too fast?\n2. Are the labels readable on a phone screen?\n\nThanks for taking a look.\n\n*(Note: Read `/r/SideProject` rules on Reddit before posting. If you mention the Map Story skill in comments, state that it requires a paid Claude plan with code execution turned on.)*\n\n#### 2. `/r/IMadeThis`\nTitle: I made a map animation video from scratch to test a new workflow\n\nBody:\nHi all, I am Akhil, founder of Kalpa Labs. I built a small workflow called Map Story to generate animated map videos from simple route inputs, and I wanted to share one of the test clips here: [ATTACH_VIDEO]\n\nMy goal was to keep the map clean and easy to read on mobile. No links or pitch here, just sharing what I made and hoping to get a few pairs of eyes on the visual style.\n\nWhat would you change about the colors or text size?\n\n*(Note: Read `/r/IMadeThis` rules on Reddit before posting. Nothing is posted without Akhil's OK.)*",
-   "gemini-4-hydrogen"
-  ]
+  "updated": "2026-12-26T11:21:48Z",
+  "kind": "mkt_copy",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-mkt-social-reddit.md"
  },
  {
   "id": "W-first-sales-lead-research",
@@ -692,7 +696,7 @@
   "owner": "Kavi",
   "title": "Lead researcher (Sales): Ten kinds of buyer for the ₹499 made-for-you map video",
   "details": "Kinds of buyer, never named people: history channels, exam teachers, news pages, travel creators. For each: the job the video does and the words they search. Rank by how soon they would pay. read: 08-microapps/map-story/SELLING-PLAN.md, 00-hq/marketing/launch/map-story-facts.md, 08-microapps/map-story/research/research-2026-12-19.md proof: ten ranked rows, each reason from a file checked by: sales-deal-desk target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "08-microapps/map-story/SELLING-PLAN.md",
    "00-hq/marketing/launch/map-story-facts.md",
@@ -702,13 +706,17 @@
   "role": "sales-lead-research",
   "checker": "sales-deal-desk",
   "proof": "ten ranked rows, each reason from a file",
-  "updated": "2026-12-26T10:54:03Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "Research done. Money follows the pain. Here is who needs a ₹499 map video right now.\n\n### High Urgency: Fast Payers\n| Rank | Buyer Type | The Job (Video Purpose) | Search Terms | Fit Reason |\n| :--- | :--- | :--- | :--- | :--- |\n| 1 | **Travel Creators** | Tracing routes from trip photos for Reels/Shorts | \"travel reel map animation\", \"route animation\" | `map-story-facts.md`: traces route from photos |\n| 2 | **Exam Teachers** | Visualizing geography/history for exam prep | \"geography map for UPSC\", \"exam map revision\" | `SELLING-PLAN.md`: exam map-revision reels |\n| 3 | **News Pages** | Explaining geopolitical shifts or border changes | \"geopolitical map animation\", \"news map video\" | `SELLING-PLAN.md`: YouTube explainers |\n| 4 | **History Channels** | Visualizing historical movements or empire borders | \"historical map animation\", \"empire map video\" | `SELLING-PLAN.md`: YouTube explainers |\n| 5 | **Real Estate Agents** | Showing property location and connectivity | \"property location map video\", \"area map animation\" | `map-story-facts.md`: turns photos into a map |\n\n### Low Urgency: Slower Payers\n| Rank | Buyer Type | The Job (Video Purpose) | Search Terms | Fit Reason |\n| :--- | :--- | :--- | :--- | :--- |\n| 6 | **Wedding Videographers** | Showing the journey to a destination wedding | \"destination wedding map\", \"wedding route video\" | UNVERIFIED |\n| 7 | **Local Business Owners** | Showing how to reach a shop or office | \"how to reach my shop video\", \"business map\" | `map-story-facts.md`: turns photos into a map |\n| 8 | **Documentary Makers** | Adding professional map overlays to stories | \"documentary map animation\", \"map overlay\" | `SELLING-PLAN.md`: YouTube explainers |\n| 9 | **NGO Communicators** | Visualizing areas of impact or aid distribution | \"aid distribution map\", \"impact area animation\" | UNVERIFIED |\n| 10 | **Educational App Devs** | Creating assets for geography modules | \"educational map assets\", \"geography video\" | UNVERIFIED |\n\nThe fast payers—travelers and teachers—need this today. The rest can wait.\n\nEnglish | తెలుగు | हिन्दी | Tenglish | Hinglish",
-   "@cf/google/gemma-4-26b-a4b-it"
-  ]
+  "updated": "2026-12-26T11:22:34Z",
+  "kind": "mkt_research",
+  "model": "@cf/google/gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-sales-lead-research.md"
  },
  {
   "id": "W-first-sales-partnerships",

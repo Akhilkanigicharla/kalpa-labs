@@ -11,7 +11,7 @@
   "GROQ_API_KEY|openai/gpt-oss-20b": 5,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 6,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 2,
-  "ZAI_API_KEY|glm-4.7-flash": 13
+  "ZAI_API_KEY|glm-4.7-flash": 16
  },
  "date": "2026-12-26",
  "google_date": "2026-12-26",
@@ -54,9 +54,9 @@
    0
   ],
   "ZAI_API_KEY|glm-4.7-flash": [
-   9618,
-   9276,
-   9
+   16123,
+   10252,
+   1246
   ]
  }
 }

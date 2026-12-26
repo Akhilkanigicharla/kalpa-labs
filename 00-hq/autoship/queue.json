@@ -822,7 +822,7 @@
    "product": "b8",
    "priority": "P1",
    "status": "ready",
-   "why_status": "in scope",
+   "why_status": "no model answered",
    "title": "PinVeil: small print in short, even lines",
    "why": "The small print under the start button runs to 87 characters a line; 45 to 75 is easy to read.",
    "evidence": "155 UI rules score, 25 Dec 2026",
@@ -839,7 +839,9 @@
     "python3 08-microapps/pinveil/test/test_lines.py"
    ],
    "created": "2026-12-25T09:33:17Z",
-   "tries": 0
+   "tries": 0,
+   "coder_model": null,
+   "last_try": "2026-12-26T06:34:21Z"
   },
   {
    "id": "T-pinveil-corners",

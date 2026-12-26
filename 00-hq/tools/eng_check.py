@@ -44,8 +44,7 @@ WORLDS = {
     "thali": ("02-jobcard/apps/thali", ["02-jobcard/apps/thali/netlify.toml"], ["02-jobcard/apps/thali/netlify/functions"], "02-jobcard/apps/thali/design"),  # b2 Kalpa Thali calorie tracker (A449)
     # b8 micro-apps (A448): Kalpa QR v1 static PWA + Kalpa QR Pro (dashboard + Cloudflare Worker in worker/src)
     "qr": ("08-microapps/qr", ["08-microapps/qr/netlify.toml"], ["08-microapps/qr/worker/src"], "08-microapps/qr/design"),  # + Kalpa QR Pro Worker (23 Dec 2026)
-    # b8 micro-apps: PinVeil v0.1, static keypad demo, no server functions
-    "pinveil": ("08-microapps/pinveil", ["08-microapps/pinveil/netlify.toml"], [], "08-microapps/pinveil/design"),
+    "pinveil": ("08-microapps/pinveil", ["08-microapps/pinveil/netlify.toml"], [], "08-microapps/pinveil/design"),  # b8 PinVeil: static, no functions
     "extension-site": ("04-extensions/site", [], [], "04-extensions/design"),
     "extension": ("04-extensions/src/entrypoints", [], [], "04-extensions/design"),
     # Python worlds (no public pages): secrets, timeouts, shell and eval checks only
@@ -61,12 +60,13 @@ WORLDS = {
     "marketing": ("00-hq/marketing", [], [], "00-hq/marketing"),
     "llm-router": ("00-hq/llm-router", [], [], "00-hq/llm-router"),
     "map-story": ("08-microapps/map-story", [], [], "08-microapps/map-story"),
-    "chart-story": ("08-microapps/chart-story", [], [], "08-microapps/chart-story"),
+    "chart-story": ("08-microapps/chart-story", [], [], "08-microapps/chart-story/design"),  # b8; its web app below is served at /chart-story/
+    "chart-story-site": ("08-microapps/chart-story/web", ["00-hq/site/netlify.toml"], [], "08-microapps/chart-story/design"),  # site headers, hq-site API
     "deals": ("05-deals/site/dist", ["05-deals/site/public/_headers"], ["05-deals/site/functions"], "05-deals/design"),  # built output: run `npm run build` first
 }
 # World ids b1–b7 (as ROADMAP.md uses them) expand to every checker world in that folder (A328)
 GROUPS = {"hq": ["hq-site"], "b1": ["botbhai"], "b2": ["jobcard", "jyotish", "photo-studio", "bhasha-kids", "thali"], "b3": ["kits", "kit-tracker-site"],
-          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr", "pinveil", "map-story", "chart-story"],
+          "b4": ["extension-site", "extension"], "b5": ["deals"], "b6": ["finops", "finops-site"], "b7": ["trading"], "b8": ["qr", "pinveil", "map-story", "chart-story", "chart-story-site"],
           "hq-agents": ["agents", "marketing", "llm-router"]}
 SKIP = re.compile(r"(node_modules|/dist/|/_dist/|/vendor/|\.test\.|/tests?/|/fixtures/)")
 # innerHTML uses read line by line by a person; re-review when these files change a lot (12 Nov 2026)

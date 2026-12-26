@@ -12,6 +12,7 @@
 #   @netlify/blobs stays external: Netlify installs it from 00-hq/site/package.json, as for chat.mjs
 #   /agent-team/api/link, /agent-team/api/file  Agent Team Template download after payment (24 Dec 2026; its pages are in 00-hq/site/agent-team)
 #   /pinveil/          PinVeil             (08-microapps/pinveil; plans through the app checkout, offers off until Akhil's go)
+#   /chart-story/      Chart Story web app (08-microapps/chart-story/web; held until CHARTSTORY_LIVE=1), /chart-story/api/data + /skill
 #   /apps/tokens.css    the Kalpa design tokens for the pay page (copy of 00-hq/design/tokens.css)
 #   /ledger-peaks/      Ledger Peaks AI cost X-ray (06-finops/app) + /ledger-peaks/api/{prices,pack}; only with LEDGERPEAKS_LIVE=1
 # Only committed files are copied (git archive), never tests, research, design notes, node_modules or per-app netlify.toml.
@@ -37,12 +38,12 @@ copy 02-jobcard/apps/jyotish jyotish
 copy 02-jobcard/apps/bhasha-kids bhasha-kids
 copy 08-microapps/qr qr
 if [ "${QR_PRO_LIVE:-0}" != 1 ]; then rm -rf "$S/apps/qr/dynamic.html" "$S/apps/qr/dyn.css" "$S/apps/qr/src/dyn"; fi
-for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video at-link at-file; do
+for f in app-pay app-order app-verify app-unlock app-restore app-webhook app-paypal-order app-paypal-capture app-paypal-webhook app-dodo-checkout app-dodo-confirm app-dodo-webhook app-stand app-stand-order app-stand-verify kit-webhook ms-brief ms-claim ms-file ms-link ms-revise ms-status ms-video at-link at-file cs-data cs-skill; do
   npx -y esbuild@0.25.0 "$R/00-hq/site/netlify/functions/$f.mjs" --bundle --platform=node --format=esm --target=node20 --external:@netlify/blobs \
     --outfile="$S/netlify/functions/$f.mjs" --allow-overwrite --log-level=warning
   node --check "$S/netlify/functions/$f.mjs"
 done
-rm -rf "$S/netlify/functions/_apps" "$S/netlify/functions/_mapstory" "$S/netlify/functions/_agentteam"   # ms-* and at-* import _apps through _mapstory, so they are bundled above (22 and 24 Dec 2026)
+rm -rf "$S/netlify/functions/_apps" "$S/netlify/functions/_mapstory" "$S/netlify/functions/_agentteam" "$S/netlify/functions/_chartdata"   # ms-*, at-* and cs-* are bundled above
 cp "$R/00-hq/design/tokens.css" "$S/apps/tokens.css"
 # Kalpa QR was built as its own site; point its canonical at its place here. Only the app on sale goes in the sitemap.
 # Every file, not only index.html: privacy.html and llms.txt carried the placeholder too (found 25 Dec 2026).
@@ -77,6 +78,10 @@ if [ "${LEDGERPEAKS_LIVE:-0}" = 1 ]; then
   done
   grep -q '/ledger-peaks/' "$S/sitemap.xml" || sed -i "s#</urlset>#  <url><loc>https://kalpalabs.dpdns.org/ledger-peaks/</loc><lastmod>$(date -u +%F)</lastmod></url>\n</urlset>#" "$S/sitemap.xml"
 fi
+# Chart Story web app (b8, 24 Dec 2026) is HELD OFF the live site until Akhil has seen it and says go: without
+# CHARTSTORY_LIVE=1 the /chart-story/ folder and its sitemap line are removed here. Its API functions (cs-data, cs-skill)
+# answer only that app, so they stay. The folder is a copy of 08-microapps/chart-story/web (tools/sync_web.mjs --check in CI).
+if [ "${CHARTSTORY_LIVE:-0}" != 1 ]; then rm -rf "$S/chart-story"; sed -i '\#/chart-story/#d' "$S/sitemap.xml"; fi
 # Anti-clone row 11 / eng row 144 (Akhil's reel, 22 Dec 2026): nothing internal ships. Vendor READMEs, .gitignore and
 # other notes are dropped (vendored code keeps its licence header in the file itself), then the whole folder is checked.
 find "$S/apps" $([ -d "$P" ] && echo "$P") $([ -d "$L" ] && echo "$L") -type f \( -name '.*' -o -name '*.md' \) -delete

@@ -36,7 +36,8 @@ FORMS = {
 # the buyer's own browser at /ledger-peaks/ and uploads nothing, so the form and its intake API are gone. The page is still scanned.
 # Forms where nothing is sent to Kalpa: sign-in boxes, chat boxes, calculators, tools that run in the browser.
 NOT_LEADS = {"ask", "compose", "signin-form", "standForm", "sbForm", "signupForm", "emptyForm", "originForm", "newForm", "star-form", "days-form", "who",
-             "signForm", "restoreForm", "createForm"}  # Kalpa QR Pro account page: sign in, restore a purchase, make a code (24 Dec)
+             "signForm", "restoreForm", "createForm",  # Kalpa QR Pro account page: sign in, restore a purchase, make a code (24 Dec)
+             "wb-form", "owid-form", "sheet-form", "restore-form"}  # Chart Story: public-data loaders + Pro restore by payment ID
 PAGES = ["00-hq/site/**/*.html", "00-hq/site/netlify/functions/**/*.mjs", "01-botbhai/botbhai/web/onboard.html", "04-extensions/site/*.html",
          "04-extensions/src/entrypoints/feedback/index.html",
          "06-finops/design/landing.html", "02-jobcard/apps/*/*.html", "08-microapps/qr/*.html", "08-microapps/pinveil/*.html"]

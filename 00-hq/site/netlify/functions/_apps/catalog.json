@@ -647,6 +647,32 @@
       "app_name": "Ledger Peaks",
       "next": "Open your audit pack",
       "what": "The Ledger Peaks AI audit pack, filled with the numbers from your own X-ray: a guardrails policy set (AI use, model change, spend budget and alerts, prompt and personal data handling, incident response), an evidence pack mapped to NIST AI RMF and ISO/IEC 42001 controls, the EU AI Act dates, and a 30-day monitoring setup with free open-source tools. Evidence and templates for your own review, not a certification. Your usage files never leave your device."
+    },
+    "chartstory-pro-in": {
+      "name": "Chart Story Pro",
+      "amount": 99900,
+      "currency": "INR",
+      "on_sale": false,
+      "off": "Chart Story Pro opens for sale soon. Nothing is charged until then. The free version works now.",
+      "unlocks": "chartstory-pro",
+      "days": 0,
+      "app": "/chart-story/",
+      "app_name": "Chart Story",
+      "next": "Make your video",
+      "what": "Chart Story Pro for this browser: full-length chart videos with no watermark, 1080p and 4K, a commercial licence for client work and monetised channels, and the Chart Story skill for Claude as a bonus. One payment, no subscription, no account. Your data and videos stay on your device."
+    },
+    "chartstory-pro-intl": {
+      "name": "Chart Story Pro",
+      "amount": 1900,
+      "currency": "USD",
+      "on_sale": false,
+      "off": "Chart Story Pro opens for sale soon. Nothing is charged until then. The free version works now.",
+      "unlocks": "chartstory-pro",
+      "days": 0,
+      "app": "/chart-story/",
+      "app_name": "Chart Story",
+      "next": "Make your video",
+      "what": "Chart Story Pro for this browser: full-length chart videos with no watermark, 1080p and 4K, a commercial licence for client work and monetised channels, and the Chart Story skill for Claude as a bonus. One payment, no subscription, no account. Your data and videos stay on your device."
     }
   }
 }

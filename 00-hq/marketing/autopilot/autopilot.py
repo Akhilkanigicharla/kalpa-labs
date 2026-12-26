@@ -730,6 +730,8 @@ def poll(st: dict | None = None) -> dict:
             note, stay = "Done", []
             if len(parts) == 3 and parts[0] in ("sd", "ms"):  # sales desk (sales/desk/taps.py) or money scout (money-scout/ms_taps.py) cards
                 sys.path.insert(0, str(ROOT / "00-hq" / ("sales/desk" if parts[0] == "sd" else "money-scout"))); taps = __import__("taps" if parts[0] == "sd" else "ms_taps"); note, stay = taps.record(parts[1], parts[2]), taps.left(cq["data"]) if parts[0] == "sd" else []
+                if parts[0] == "sd" and parts[1] in "ynrwl":
+                    st.setdefault("sales_taps", []).append({"tap": cq["id"], "action": parts[1], "lead": parts[2][:16], "at": datetime.now(timezone.utc).isoformat(timespec="seconds")}); del st["sales_taps"][:-300]
             elif len(parts) == 3 and parts[0] == "ap" and parts[1] in "yYnNr":
                 ids = set_status(parts[2], parts[1], by_day=parts[1] in "YN")
                 key = {"y": "approved", "Y": "approved", "n": "skipped", "N": "skipped", "r": "redo"}[parts[1]]
@@ -747,14 +749,6 @@ def poll(st: dict | None = None) -> dict:
                     lead["status"] = "approved" if parts[1] == "y" else "skipped"
                     done["leads"].append(parts[2])
                     note = "Approved: the reply goes out in the next run" if parts[1] == "y" else "Skipped"
-            elif len(parts) == 3 and parts[0] == "sd" and parts[1] in "ynrwl":
-                # sales desk cards (00-hq/sales/desk.py) share this bot; the desk applies these taps on its next run
-                taps = st.setdefault("sales_taps", [])
-                taps.append({"tap": cq["id"], "action": parts[1], "lead": parts[2][:16],
-                             "at": datetime.now(timezone.utc).isoformat(timespec="seconds")})
-                del taps[:-300]
-                note = {"y": "Send: it goes out in the next sales run", "n": "Skipped", "r": "A new draft comes next run",
-                        "w": "Marked won", "l": "Marked lost"}[parts[1]]
             try:
                 tg("answerCallbackQuery", callback_query_id=cq["id"], text=note[:190])
                 m = cq.get("message") or {}

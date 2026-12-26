@@ -1,6 +1,11 @@
 {
  "_note": "Akhil's switch. Changed by his Telegram commands /shipoff /shipon /shipgo (00-hq/marketing/autopilot reads them) or by hand. The GitHub variable AUTOSHIP=off also pauses everything.",
  "paused": false,
- "go_by": "Akhil in Claude chat, 25 Dec 04:00 UTC: \"Yes, put it live\" (new home page with every product, PR 303; white pages, PR 321)",
- "go_at": "2026-12-25T11:44:33Z"
+ "go_by": "Akhil in chat, 26 Dec 13:03 UTC: \"go\" (deploy all merged PRs + rebuilds to kalpalabs.dpdns.org)",
+ "go_at": "2026-12-26T13:15:00Z",
+ "reserve_release": {
+  "by": "Akhil in chat, 26 Dec 13:03 UTC: \"go\"",
+  "at": "2026-12-26T13:15:00Z",
+  "expires": "2026-12-27T13:15:00Z"
+ }
 }

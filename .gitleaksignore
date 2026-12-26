@@ -49,3 +49,17 @@ cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media
 cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_ocean+waves.html:generic-api-key:41
 cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_train.html:generic-api-key:41
 cd0a387eae42108106b54c5e22cb269f1cd73fbf:08-microapps/map-story/tools/trip/media/out/oga_whoosh.html:generic-api-key:41
+
+# 26 Dec 2026: old deleted OpenGameArt audio/HTML download pages in commit df65a877 (not secrets; TruffleHog 0 secrets).
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_air-whoosh_whoosh2_0.wav.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_beach-ocean-waves_jasinski-wave-prev.ogg.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_beach-ocean-waves_jasinski-wave-prev.ogg:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_car-engine-start-01_engine_start_01.mp3.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_car-engine-start-01_engine_start_01.mp3:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_car-engine-start-up-02_engine_start_up_01.mp3.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_car-engine-start-up-02_engine_start_up_01.mp3:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_motor-sound-effect_motor_looping.mp3.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_swishes-sound-pack_swishprev.mp3.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_swishes-sound-pack_swishprev.mp3:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_water-waves_transitking-wave-prev.ogg.png'><div:generic-api-key:43
+df65a877bbdbea88ba14d6c458a07320e93cc4c6:08-microapps/map-story/tools/trip/media/out/sfx/oga_water-waves_transitking-wave-prev.ogg:generic-api-key:43

@@ -3157,5 +3157,15 @@
   "details": "From the open-work list (the brain handed it out). Steps: From the checked rule list and our tap file: name each control on the map-story and QR pages with no press state.; read: 00-hq/design/tap.css, 00-hq/design/MOTION-20.md, 08-microapps/qr/styles.css; proof: a list of controls by page; checked by: design-critic; target: quality; product: Every product page; first job from the company room, 25 Dec",
   "status": "todo",
   "created": "2026-12-26T02:47:44+00:00"
+ },
+ {
+  "id": "OW-first-eng-database",
+  "world": "hq",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Database engineer (Engineering): Which stored data has no backup",
+  "details": "From the open-work list (the brain handed it out). Steps: From the backup jobs and schemas: what is copied nightly, what is not, and what we would lose.; read: .github/workflows/db-backup.yml, .github/workflows/qr-backup.yml, 00-hq/backups/README.md; proof: one row per database; checked by: eng-code-reviewer; target: tech; product: Ledger Peaks and Kalpa QR; first job from the company room, 25 Dec",
+  "status": "todo",
+  "created": "2026-12-26T02:47:54+00:00"
  }
 ]

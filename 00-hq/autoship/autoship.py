@@ -880,8 +880,8 @@ def cmd_deploy_note(a, env):
 # ------------------------------------------------------------------ Telegram
 def notify(env, text, post=None):
     tok, chat = env.get("TELEGRAM_BOT_TOKEN", ""), env.get("CEO_CHAT_ID", "")
-    if not tok or not chat:
-        print("telegram not set; note was:\n" + text)
+    if not tok or not chat or chat.startswith(("-", "@")):  # "-"/"@" = group or channel: notes stay private
+        print("telegram not set (or not a private chat); note was:\n" + text)
         return False
     post = post or (lambda url, data: urllib.request.urlopen(urllib.request.Request(
         url, data=data, headers={"Content-Type": "application/json"}), timeout=30).status)

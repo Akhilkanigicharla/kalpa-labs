@@ -132,3 +132,4 @@
 {"at": "2026-12-26T02:54:21+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-backcheck", "to": "Setu", "note": "Bhasha + Vani -> Setu"}
 {"at": "2026-12-26T05:54:25+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b4-tab-lifeboat-2026w52-copy-r2", "to": "Kavi", "note": "queue checks back to Kavi before legal"}
 {"at": "2026-12-26T19:54:21+00:00", "team": "marketing", "kind": "request", "ref": "M-b4-tab-lifeboat-2026w52-pack-r2", "to": "legal", "note": "legal review of the full pack (posts, page, outreach)"}
+{"at": "2026-12-26T21:53:05+00:00", "team": "marketing", "kind": "handoff", "ref": "M-b3-tracker-2026w52-copy-r2", "to": "Kavi", "note": "queue checks back to Kavi before legal"}

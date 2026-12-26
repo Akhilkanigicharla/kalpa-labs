@@ -2880,7 +2880,7 @@
   "owner": "Kavi",
   "title": "Deal desk (Sales): One price sheet, checked against every file",
   "details": "Compare the locked price list with the price in each product file and list every mismatch. read: 00-hq/agents/company-facts.md, 04-extensions/BUSINESS.md, 00-hq/site/llms.txt, 08-microapps/qr/README.md proof: each mismatch quotes both files checked by: exec-gatekeeper target: money; product: All products; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/agents/company-facts.md",
    "04-extensions/BUSINESS.md",
@@ -2891,21 +2891,18 @@
   "role": "sales-deal-desk",
   "checker": "exec-gatekeeper",
   "proof": "each mismatch quotes both files",
-  "updated": "2026-12-26T08:34:39Z",
+  "updated": "2026-12-26T08:58:15Z",
   "kind": "review",
-  "model": "gemma-4-26b-a4b-it",
+  "model": "gemini-3.6-flash",
   "vmodel": "openai/gpt-oss-20b",
   "scores": {
-   "accuracy": 1,
-   "usefulness": 1,
-   "complete": 1,
-   "rules": 1
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 2,
+   "rules": 5
   },
-  "tries": 2,
-  "vigil_notes": "FIX:  \n- Replace all “UNVERIFIED” entries with the exact prices from the locked company facts file.  \n- Remove the “No repo file provided” notes; the repo file 00‑hq/agents/company‑facts.md is present.  \n- Update verdicts to “go” for items whose prices match the company facts; keep “hold” only for items not listed in the facts.  \n- Delete the “Required Action” section; all necessary files are already in the repo.  \n- Ensure no “buy now”, “order now”, or payment links appear for non‑sale items.",
-  "draft_prev": "**Kalpa Labs – Price‑sheet cross‑check (25 Dec 2026)**  \n\n| # | Product (as named in *company‑facts.md*) | Price in **company‑facts.md** | Price found in product file* | Mismatch? | Comment |\n|---|------------------------------------------|------------------------------|-----------------------------|-----------|---------|\n| 1 | **Map Story skill** | ₹299 (India‑only, paid‑Claude‑plan required) | UNVERIFIED – no price line located in the supplied files | – | The MAP‑Story source file was not part of the excerpt you gave, so we cannot confirm. |\n| 2 | **Chart Story skill** | ₹299 (India‑only, paid‑Claude‑plan required) | UNVERIFIED – no price line located in the supplied files | – | Same limitation as above. |\n| 3 | **Map + Chart bundle** | ₹499 (both together) | UNVERIFIED – bundle price not present in the supplied files | – | No price reference to compare. |\n| 4 | **Made‑for‑you video** | ₹499 (no Claude plan needed) | UNVERIFIED – price not found in the supplied files | – | No price reference to compare. |\n| 5 | **Tab Lifeboat Pro** | $4 / month · $19 / year · $36 / lifetime (not on sale) | UNVERIFIED – price not visible in the excerpt of *04‑extensions/BUSINESS.md* you provided | – | The extension file likely contains pricing, but the excerpt stops before any price line. |\n\n\\*“Product file” refers to the specific repo file that should hold the product’s price (e.g., `08‑microapps/qr/README.md` for QR‑related offers, `00‑hq/site/llms.txt` for LLM‑related services, etc.). Because those files were not included in the context you supplied, their price statements could not be inspected; they are therefore marked **UNVERIFIED**.\n\n### What this means\n- **No concrete mismatches** could be identified because the only source with definitive pricing is the locked `company‑facts.md`.  \n- Every other product file either does **not contain a price line** in the excerpt you gave, or the excerpt ends before any pricing information appears.  \n- According to the **Quality Bar**, we must flag any unverifiable claim as **UNVERIFIED** rather than assume a mismatch.\n\n### Next steps (optional)\n1. **Provide the full contents** of `00‑hq/site/llms.txt`, `08‑microapps/qr/README.md`, and the remainder of `04‑extensions/BUSINESS.md`.  \n2. Once those files are available, re‑run the comparison – any price that deviates from the locked list will be listed as a mismatch (max 5 rows per the style guide).  \n\n*Prepared by Kavi – Deal Desk, Kalpa Labs*",
-  "best_rank": 14,
-  "last_error": "no model answered"
+  "tries": 3,
+  "vigil_notes": "FIX:  \n- Add rows for all non‑sold products (BotBhai, Exam kits, Tab Lifeboat free plan, Agent template, Kalpa Photo Studio, Telugu naming kit, Bhasha Kids pack, Kalpa QR shop stand, Kalpa QR Pro, SearchMyAIChats Pro) with their listed prices and mark them “opens soon.”  \n- Include a note that Map Story and Chart Story skills require a paid Claude plan with code execution.  \n- Note that the Made‑for‑you video does not need a Claude plan.  \n- Mark Tab Lifeboat Pro as “opens soon” and reference its pricing from `04-extensions/BUSINESS.md`."
  },
  {
   "id": "W-first-rnd-revenue-modeller",
@@ -2924,7 +2921,7 @@
   "role": "rnd-revenue-modeller",
   "checker": "rnd-gate",
   "proof": "every sum shown so it can be checked",
-  "updated": "2026-12-26T01:29:36Z",
+  "updated": "2026-12-26T09:01:01Z",
   "last_error": "no model answered"
  },
  {

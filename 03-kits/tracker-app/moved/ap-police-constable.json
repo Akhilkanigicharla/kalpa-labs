@@ -1,141 +1,186 @@
 {
- "exam": "ap-police-constable",
- "why": "25 Dec 2026: syllabus expanded to full official topics; saved progress moves to the expanded topics.",
- "moved": {
-  "t542b7146dc": [
-   "tb644d8b1be",
-   "t6853c0ae1c",
-   "t438e0075fc",
-   "t34bd7e340a",
-   "t78da0eaf54",
-   "t9758ddd6d2",
-   "tc6c60b4fe4"
-  ],
-  "ta314a456e8": [
-   "tb644d8b1be",
-   "t6853c0ae1c",
-   "t438e0075fc",
-   "t34bd7e340a",
-   "t78da0eaf54",
-   "t9758ddd6d2",
-   "tc6c60b4fe4"
-  ],
-  "tef10ea64f3": [
-   "tc41fc128d1",
-   "t26e5114479",
-   "t106d71d77d",
-   "t6b13542b28",
-   "tc890380128",
-   "tb7ab5271f1",
-   "taf86f674e2"
-  ],
-  "tec1b588300": [
-   "tc41fc128d1",
-   "t26e5114479",
-   "t106d71d77d",
-   "t6b13542b28",
-   "tc890380128",
-   "tb7ab5271f1",
-   "taf86f674e2"
-  ],
-  "td0fc01e5fd": [
-   "tc41fc128d1",
-   "t26e5114479",
-   "t106d71d77d",
-   "t6b13542b28",
-   "tc890380128",
-   "tb7ab5271f1",
-   "taf86f674e2"
-  ],
-  "t7e131b86e3": [
-   "tc41fc128d1",
-   "t26e5114479",
-   "t106d71d77d",
-   "t6b13542b28",
-   "tc890380128",
-   "tb7ab5271f1",
-   "taf86f674e2"
-  ],
-  "t32b1cc25f7": [
-   "t0f1f8ad2bd",
-   "tbaa362468b",
-   "t1cffc86323",
-   "t613362ec74",
-   "t4c823a7d6d",
-   "t5359b5217c",
-   "tf4e648130d"
-  ],
-  "t9facbf182c": [
-   "t0f1f8ad2bd",
-   "tbaa362468b",
-   "t1cffc86323",
-   "t613362ec74",
-   "t4c823a7d6d",
-   "t5359b5217c",
-   "tf4e648130d"
-  ],
-  "t1504f3f977": [
-   "t0f1f8ad2bd",
-   "tbaa362468b",
-   "t1cffc86323",
-   "t613362ec74",
-   "t4c823a7d6d",
-   "t5359b5217c",
-   "tf4e648130d"
-  ],
-  "teb1f0ed4d9": [
-   "t4ab22f1085",
-   "t49dbba3cea",
-   "t919aabce62",
-   "t832758e96c",
-   "tf48dd43cfa",
-   "t5054e78942",
-   "tac7abab78d"
-  ],
-  "t1f8e8c7797": [
-   "t4ab22f1085",
-   "t49dbba3cea",
-   "t919aabce62",
-   "t832758e96c",
-   "tf48dd43cfa",
-   "t5054e78942",
-   "tac7abab78d"
-  ],
-  "t603da388af": [
-   "t4ab22f1085",
-   "t49dbba3cea",
-   "t919aabce62",
-   "t832758e96c",
-   "tf48dd43cfa",
-   "t5054e78942",
-   "tac7abab78d"
-  ],
-  "t1fdd43e85a": [
-   "t4ab22f1085",
-   "t49dbba3cea",
-   "t919aabce62",
-   "t832758e96c",
-   "tf48dd43cfa",
-   "t5054e78942",
-   "tac7abab78d"
-  ],
-  "tf80b7863bc": [
-   "t4ab22f1085",
-   "t49dbba3cea",
-   "t919aabce62",
-   "t832758e96c",
-   "tf48dd43cfa",
-   "t5054e78942",
-   "tac7abab78d"
-  ],
-  "t9a1498d0e5": [
-   "t3c425a9833",
-   "t1eea7ccca6",
-   "t046cd5a08b",
-   "t1ccf65d3fe",
-   "t1e882d659f",
-   "t6589e73766",
-   "t5a9503b75c"
-  ]
- }
+  "exam": "ap-police-constable",
+  "why": "25 Dec 2026: syllabus expanded to full official topics; saved progress moves to the expanded topics.",
+  "moved": {
+    "t542b7146dc": [
+      "t74daa92646",
+      "t98d5e19df7",
+      "t0b15db072e",
+      "tf50c33ef64",
+      "t269702dee3",
+      "t596cefc79e",
+      "t34bd7e340a",
+      "t78da0eaf54",
+      "t9758ddd6d2",
+      "tc6c60b4fe4"
+    ],
+    "ta314a456e8": [
+      "t74daa92646",
+      "t98d5e19df7",
+      "t0b15db072e",
+      "tf50c33ef64",
+      "t269702dee3",
+      "t596cefc79e",
+      "t34bd7e340a",
+      "t78da0eaf54",
+      "t9758ddd6d2",
+      "tc6c60b4fe4"
+    ],
+    "tef10ea64f3": [
+      "tf810521854",
+      "tbefa4fc4fe",
+      "t6a545784b5",
+      "t6390c814f6",
+      "t2757c1a6c7",
+      "tdd531824a2",
+      "t6b13542b28",
+      "tc890380128",
+      "tb7ab5271f1",
+      "taf86f674e2"
+    ],
+    "tec1b588300": [
+      "tf810521854",
+      "tbefa4fc4fe",
+      "t6a545784b5",
+      "t6390c814f6",
+      "t2757c1a6c7",
+      "tdd531824a2",
+      "t6b13542b28",
+      "tc890380128",
+      "tb7ab5271f1",
+      "taf86f674e2"
+    ],
+    "td0fc01e5fd": [
+      "tf810521854",
+      "tbefa4fc4fe",
+      "t6a545784b5",
+      "t6390c814f6",
+      "t2757c1a6c7",
+      "tdd531824a2",
+      "t6b13542b28",
+      "tc890380128",
+      "tb7ab5271f1",
+      "taf86f674e2"
+    ],
+    "t7e131b86e3": [
+      "tf810521854",
+      "tbefa4fc4fe",
+      "t6a545784b5",
+      "t6390c814f6",
+      "t2757c1a6c7",
+      "tdd531824a2",
+      "t6b13542b28",
+      "tc890380128",
+      "tb7ab5271f1",
+      "taf86f674e2"
+    ],
+    "t32b1cc25f7": [
+      "t7c40fca828",
+      "tb8f6b80635",
+      "t362d941c57",
+      "t21474ba9f0",
+      "tb57a06c8e7",
+      "teadcd15fca",
+      "t613362ec74",
+      "t4c823a7d6d",
+      "t5359b5217c",
+      "tf4e648130d"
+    ],
+    "t9facbf182c": [
+      "t7c40fca828",
+      "tb8f6b80635",
+      "t362d941c57",
+      "t21474ba9f0",
+      "tb57a06c8e7",
+      "teadcd15fca",
+      "t613362ec74",
+      "t4c823a7d6d",
+      "t5359b5217c",
+      "tf4e648130d"
+    ],
+    "t1504f3f977": [
+      "t7c40fca828",
+      "tb8f6b80635",
+      "t362d941c57",
+      "t21474ba9f0",
+      "tb57a06c8e7",
+      "teadcd15fca",
+      "t613362ec74",
+      "t4c823a7d6d",
+      "t5359b5217c",
+      "tf4e648130d"
+    ],
+    "teb1f0ed4d9": [
+      "tb045218756",
+      "ta6e16d6317",
+      "t9ba45f976c",
+      "teaf175f255",
+      "t948de3aec3",
+      "t6a0d8861a0",
+      "t832758e96c",
+      "tf48dd43cfa",
+      "t5054e78942",
+      "tac7abab78d"
+    ],
+    "t1f8e8c7797": [
+      "tb045218756",
+      "ta6e16d6317",
+      "t9ba45f976c",
+      "teaf175f255",
+      "t948de3aec3",
+      "t6a0d8861a0",
+      "t832758e96c",
+      "tf48dd43cfa",
+      "t5054e78942",
+      "tac7abab78d"
+    ],
+    "t603da388af": [
+      "tb045218756",
+      "ta6e16d6317",
+      "t9ba45f976c",
+      "teaf175f255",
+      "t948de3aec3",
+      "t6a0d8861a0",
+      "t832758e96c",
+      "tf48dd43cfa",
+      "t5054e78942",
+      "tac7abab78d"
+    ],
+    "t1fdd43e85a": [
+      "tb045218756",
+      "ta6e16d6317",
+      "t9ba45f976c",
+      "teaf175f255",
+      "t948de3aec3",
+      "t6a0d8861a0",
+      "t832758e96c",
+      "tf48dd43cfa",
+      "t5054e78942",
+      "tac7abab78d"
+    ],
+    "tf80b7863bc": [
+      "tb045218756",
+      "ta6e16d6317",
+      "t9ba45f976c",
+      "teaf175f255",
+      "t948de3aec3",
+      "t6a0d8861a0",
+      "t832758e96c",
+      "tf48dd43cfa",
+      "t5054e78942",
+      "tac7abab78d"
+    ],
+    "t9a1498d0e5": [
+      "te5741c48e8",
+      "t9f41d9f09c",
+      "t0cc00a28aa",
+      "tca53f7dbf6",
+      "t9f15c78d55",
+      "tb27ab7a4b1",
+      "t1ccf65d3fe",
+      "t1e882d659f",
+      "t6589e73766",
+      "t5a9503b75c"
+    ]
+  }
 }

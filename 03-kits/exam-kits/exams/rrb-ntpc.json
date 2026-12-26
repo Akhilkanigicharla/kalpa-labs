@@ -1,116 +1,156 @@
 {
- "name": "RRB NTPC",
- "name_te": "ఆర్ఆర్బీ ఎన్టీపీసీ",
- "family": "Central Government",
- "body": "Railway Recruitment Boards",
- "official_url": "https://indianrailways.gov.in",
- "languages": [
-  "en",
-  "hi",
-  "te"
- ],
- "pattern": "CBT 1: 100 questions (General Awareness 40, Maths 30, Reasoning 30), 90 minutes, −1/3 per wrong answer. CBT 2: 120 questions (50 + 35 + 35), 90 minutes. Then typing test / CBAT for some posts.",
- "papers": [
-  {
-   "name": "CBT 1",
-   "sections": [
-    {
-     "name": "General awareness",
-     "questions": 40,
-     "marks": 40,
-     "topics": [
-      "Current Events of National and International Importance, Games and Sports",
-      "Art and Culture of India, Indian Literature, Monuments and Places of India",
-      "General Science and Life Science (up to 10th CBSE)",
-      "History of India and Freedom Struggle, Physical, Social and Economic Geography of India and World",
-      "Indian Polity and Governance (Constitution and Political System), Indian Economy",
-      "General Scientific and Technological Developments including Space and Nuclear Program of India",
-      "UN and Other Important World Organizations, Environmental Issues Concerning India and World",
-      "Basics of Computers and Computer Applications, Common Abbreviations, Transport Systems in India, Famous Personalities"
-     ]
-    },
-    {
-     "name": "Mathematics",
-     "questions": 30,
-     "marks": 30,
-     "topics": [
-      "Number System, Decimals, Fractions, LCM and HCF",
-      "Ratio and Proportions, Percentage, Mensuration",
-      "Time and Work, Time and Distance, Simple and Compound Interest",
-      "Profit and Loss, Elementary Algebra, Geometry and Trigonometry, Elementary Statistics"
-     ]
-    },
-    {
-     "name": "General intelligence & reasoning",
-     "questions": 30,
-     "marks": 30,
-     "topics": [
-      "Analogies, Completion of Number and Alphabetical Series, Coding and Decoding",
-      "Mathematical Operations, Similarities and Differences, Relationships, Analytical Reasoning",
-      "Syllogism, Jumbling, Venn Diagrams, Puzzle, Data Sufficiency",
-      "Statement-Conclusion, Statement-Courses of Action, Decision Making, Maps, Interpretation of Graphs"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "CBT 2",
-   "sections": [
-    {
-     "name": "General awareness",
-     "questions": 50,
-     "marks": 50,
-     "topics": [
-      "Current Events of National and International Importance, Games and Sports",
-      "Art and Culture of India, Indian Literature, Monuments and Places of India",
-      "General Science and Life Science (up to 10th CBSE)",
-      "History of India and Freedom Struggle, Physical, Social and Economic Geography of India and World",
-      "Indian Polity and Governance (Constitution and Political System), Indian Economy",
-      "General Scientific and Technological Developments including Space and Nuclear Program of India",
-      "UN and Other Important World Organizations, Environmental Issues Concerning India and World",
-      "Basics of Computers and Computer Applications, Common Abbreviations, Transport Systems in India, Famous Personalities"
-     ]
-    },
-    {
-     "name": "Mathematics",
-     "questions": 35,
-     "marks": 35,
-     "topics": [
-      "Number System, Decimals, Fractions, LCM and HCF",
-      "Ratio and Proportions, Percentage, Mensuration",
-      "Time and Work, Time and Distance, Simple and Compound Interest",
-      "Profit and Loss, Elementary Algebra, Geometry and Trigonometry, Elementary Statistics"
-     ]
-    },
-    {
-     "name": "General intelligence & reasoning",
-     "questions": 35,
-     "marks": 35,
-     "topics": [
-      "Analogies, Completion of Number and Alphabetical Series, Coding and Decoding",
-      "Mathematical Operations, Similarities and Differences, Relationships, Analytical Reasoning",
-      "Syllogism, Jumbling, Venn Diagrams, Puzzle, Data Sufficiency",
-      "Statement-Conclusion, Statement-Courses of Action, Decision Making, Maps, Interpretation of Graphs"
-     ]
-    }
-   ]
-  }
- ],
- "sources": [
-  "https://indianrailways.gov.in",
-  "https://www.oliveboard.in/rrb-ntpc-exam-pattern/",
-  "https://www.careerpower.in/rrb-ntpc-syllabus.html"
- ],
- "id": "rrb-ntpc",
- "checked": "2026-12-25",
- "resources": {
-  "checked": "2026-12-25",
-  "official": [
-   {
-    "title": "Indian Railways / RRB official portal (CEN NTPC notifications)",
-    "url": "https://indianrailways.gov.in"
-   }
+  "name": "RRB NTPC",
+  "name_te": "ఆర్ఆర్బీ ఎన్టీపీసీ",
+  "family": "Central Government",
+  "body": "Railway Recruitment Boards",
+  "official_url": "https://indianrailways.gov.in",
+  "languages": [
+    "en",
+    "hi",
+    "te"
   ],
-  "official_only": true
- }
+  "pattern": "CBT 1: 100 questions (General Awareness 40, Maths 30, Reasoning 30), 90 minutes, −1/3 per wrong answer. CBT 2: 120 questions (50 + 35 + 35), 90 minutes. Then typing test / CBAT for some posts.",
+  "papers": [
+    {
+      "name": "CBT 1",
+      "sections": [
+        {
+          "name": "General awareness",
+          "questions": 40,
+          "marks": 40,
+          "topics": [
+            "Current Events of National and International Importance, Games and Sports",
+            "Art and Culture of India, Indian Literature, Monuments and Places of India",
+            "General Science and Life Science (up to 10th CBSE)",
+            "History of India and Freedom Struggle, Physical, Social and Economic Geography of India and World",
+            "Indian Polity and Governance (Constitution and Political System), Indian Economy",
+            "General Scientific and Technological Developments including Space and Nuclear Program of India",
+            "UN and Other Important World Organizations, Environmental Issues Concerning India and World",
+            "Basics of Computers and Computer Applications, Common Abbreviations, Transport Systems in India, Famous Personalities"
+          ]
+        },
+        {
+          "name": "Mathematics",
+          "questions": 30,
+          "marks": 30,
+          "topics": [
+            "Number System, Decimals, Fractions, LCM and HCF",
+            "Ratio and Proportions, Percentage, Mensuration",
+            "Time and Work, Time and Distance, Simple and Compound Interest",
+            "Profit and Loss, Elementary Algebra, Geometry and Trigonometry, Elementary Statistics"
+          ]
+        },
+        {
+          "name": "General intelligence & reasoning",
+          "questions": 30,
+          "marks": 30,
+          "topics": [
+            "Analogies, Completion of Number and Alphabetical Series, Coding and Decoding",
+            "Mathematical Operations, Similarities and Differences, Relationships, Analytical Reasoning",
+            "Syllogism, Jumbling, Venn Diagrams, Puzzle, Data Sufficiency",
+            "Statement-Conclusion, Statement-Courses of Action, Decision Making, Maps, Interpretation of Graphs"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "CBT 2",
+      "sections": [
+        {
+          "name": "General awareness",
+          "questions": 50,
+          "marks": 50,
+          "topics": [
+            "Current Events of National and International Importance, Games and Sports",
+            "Art and Culture of India, Indian Literature, Monuments and Places of India",
+            "General Science and Life Science (up to 10th CBSE)",
+            "History of India and Freedom Struggle, Physical, Social and Economic Geography of India and World",
+            "Indian Polity and Governance (Constitution and Political System), Indian Economy",
+            "General Scientific and Technological Developments including Space and Nuclear Program of India",
+            "UN and Other Important World Organizations, Environmental Issues Concerning India and World",
+            "Basics of Computers and Computer Applications, Common Abbreviations, Transport Systems in India, Famous Personalities"
+          ]
+        },
+        {
+          "name": "Mathematics",
+          "questions": 35,
+          "marks": 35,
+          "topics": [
+            "Number System, Decimals, Fractions, LCM and HCF",
+            "Ratio and Proportions, Percentage, Mensuration",
+            "Time and Work, Time and Distance, Simple and Compound Interest",
+            "Profit and Loss, Elementary Algebra, Geometry and Trigonometry, Elementary Statistics"
+          ]
+        },
+        {
+          "name": "General intelligence & reasoning",
+          "questions": 35,
+          "marks": 35,
+          "topics": [
+            "Analogies, Completion of Number and Alphabetical Series, Coding and Decoding",
+            "Mathematical Operations, Similarities and Differences, Relationships, Analytical Reasoning",
+            "Syllogism, Jumbling, Venn Diagrams, Puzzle, Data Sufficiency",
+            "Statement-Conclusion, Statement-Courses of Action, Decision Making, Maps, Interpretation of Graphs"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://indianrailways.gov.in",
+    "https://www.oliveboard.in/rrb-ntpc-exam-pattern/",
+    "https://www.careerpower.in/rrb-ntpc-syllabus.html"
+  ],
+  "id": "rrb-ntpc",
+  "checked": "2026-12-25",
+  "resources": {
+    "checked": "2026-12-25",
+    "official": [
+      {
+        "title": "Indian Railways / RRB official portal (CEN NTPC notifications)",
+        "url": "https://indianrailways.gov.in"
+      }
+    ],
+    "official_only": true
+  },
+  "topics_detail": {
+    "Current Events of National and International Importance, Games and Sports": [
+      {
+        "en": "National appointments, Union schemes, awards & summits"
+      },
+      {
+        "en": "Sports tournaments, Asian/Olympic medals & venues"
+      }
+    ],
+    "General Science and Life Science (up to 10th CBSE)": [
+      {
+        "en": "Physics: motion, light, electricity, sound & units"
+      },
+      {
+        "en": "Chemistry: acids-bases, periodic table, metals & everyday compounds"
+      },
+      {
+        "en": "Biology: cell, human systems, diseases, vitamins & plant physiology"
+      }
+    ],
+    "History of India and Freedom Struggle, Physical, Social and Economic Geography of India and World": [
+      {
+        "en": "Ancient & Medieval India dynasties, architecture & cultural heritage"
+      },
+      {
+        "en": "1857–1947 Freedom Struggle, Viceroys & Congress sessions"
+      },
+      {
+        "en": "Indian rivers, mountains, national parks & railway zones"
+      }
+    ],
+    "Indian Polity and Governance (Constitution and Political System), Indian Economy": [
+      {
+        "en": "Constitutional articles, Fundamental Rights, Parliament & President"
+      },
+      {
+        "en": "RBI, Five-Year Plans, NITI Aayog, GDP & Union Budget basics"
+      }
+    ]
+  }
 }

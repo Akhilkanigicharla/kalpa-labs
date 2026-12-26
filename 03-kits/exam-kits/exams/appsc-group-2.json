@@ -1,143 +1,179 @@
 {
- "name": "APPSC Group 2",
- "name_te": "ఏపీపీఎస్సీ గ్రూప్ 2",
- "family": "State PSC · Andhra Pradesh",
- "body": "Andhra Pradesh Public Service Commission",
- "official_url": "https://psc.ap.gov.in",
- "languages": [
-  "en",
-  "te"
- ],
- "pattern": "Screening test 150 marks (General Studies & Mental Ability), then Mains: 2 papers × 150 marks, 150 minutes each, then a computer proficiency test (revised syllabus, 27 Apr 2023).",
- "papers": [
-  {
-   "name": "Screening Test: General Studies & Mental Ability",
-   "sections": [
-    {
-     "name": "Indian history",
-     "questions": null,
-     "marks": 30,
-     "topics": [
-      "Ancient India: Indus Valley Civilization, Vedic Age, Buddhism and Jainism, Mauryas, Guptas, Satavahanas, Pallavas, Chalukyas, Cholas",
-      "Medieval India: Delhi Sultanate, Bhakti and Sufi Movements, Mughals, Vijayanagara Empire, Marathas",
-      "Modern India: Advent of Europeans, 1857 Revolt, Socio-Religious Reform Movements, Indian National Movement (1885–1947)"
-     ]
-    },
-    {
-     "name": "Geography",
-     "questions": null,
-     "marks": 30,
-     "topics": [
-      "General and Physical Geography: Solar system, interior of earth, landforms, atmosphere, oceans",
-      "Economic and Human Geography of India: physiography, drainage, climate, soils, agriculture, minerals, industries, transport",
-      "Geography of Andhra Pradesh: physiography, rivers, climate, soils, forests, irrigation, population & urbanization"
-     ]
-    },
-    {
-     "name": "Indian society",
-     "questions": null,
-     "marks": 30,
-     "topics": [
-      "Structure of Indian Society: Family, Marriage, Kinship, Caste, Tribe, Ethnicity, Religion and Women",
-      "Social Issues: Casteism, Communalism, Regionalism, Crime against Women, Child Abuse & Labour, Youth Unrest",
-      "Welfare Mechanisms: Public Policies & Constitutional Provisions for SC, ST, BC, Women, Minorities, Disabled & Children"
-     ]
-    },
-    {
-     "name": "Current affairs",
-     "questions": null,
-     "marks": 30,
-     "topics": [
-      "International Events: Major global summits, treaties, geopolitics & India's foreign relations",
-      "National Events: Union Budget, Economic Survey, flagship central schemes, science & sports",
-      "Regional (Andhra Pradesh) Events: AP policies, infrastructure, awards, governance & welfare initiatives"
-     ]
-    },
-    {
-     "name": "Mental ability",
-     "questions": null,
-     "marks": 30,
-     "topics": [
-      "Logical Reasoning: Statement & Assumptions, Arguments, Conclusions, Courses of Action, Syllogism, Coding-Decoding",
-      "Mental Ability & Basic Numeracy: Number & Letter Series, Blood Relations, Directions, Order & Ranking, Percentages, Ratios, Averages, Time & Work, DI"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Mains Paper I",
-   "sections": [
-    {
-     "name": "Social and cultural history of Andhra Pradesh",
-     "questions": null,
-     "marks": 75,
-     "topics": [
-      "Pre-history; Satavahanas and their culture",
-      "Ikshvakus, Vishnukundins, Eastern Chalukyas",
-      "Kakatiyas and Vijayanagara in Andhra",
-      "Qutb Shahis, Asaf Jahis and European presence",
-      "Social reform and literary movements; Andhra movement",
-      "Formation of Andhra State (1953) and Andhra Pradesh"
-     ]
-    },
-    {
-     "name": "General overview of the Indian Constitution",
-     "questions": null,
-     "marks": 75,
-     "topics": [
-      "Preamble and salient features",
-      "Fundamental rights, directive principles, duties",
-      "Union and State governments",
-      "Centre–State relations",
-      "Local government",
-      "Judiciary",
-      "Constitutional and statutory bodies",
-      "Amendment of the Constitution"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Mains Paper II",
-   "sections": [
-    {
-     "name": "Indian and Andhra Pradesh economy",
-     "questions": null,
-     "marks": 75,
-     "topics": [
-      "Structure of Indian Economy, Economic Planning & NITI Aayog, National Income & Growth Trends",
-      "Money, Banking, Public Finance, Fiscal & Monetary Policy, RBI, GST & Finance Commissions",
-      "Agriculture, Industry & Services Sectors in India and Andhra Pradesh: GSDP, MSMEs, Infrastructure & AP Bifurcation Impact"
-     ]
-    },
-    {
-     "name": "Science and technology",
-     "questions": null,
-     "marks": 75,
-     "topics": [
-      "Technology Missions, Space Technology (ISRO), Defence, IT, AI, Cyber Security & E-Governance",
-      "Energy Resources (Conventional & Renewable), Nuclear Energy & India's Energy Policy",
-      "Ecosystem, Biodiversity, Environmental Pollution, Climate Change, Waste Management & Biotechnology / Public Health"
-     ]
-    }
-   ]
-  }
- ],
- "sources": [
-  "https://psc.ap.gov.in",
-  "https://apteachers.in/2023/04/appsc-group-ii-syllabus-2023-latest-gr.html",
-  "https://www.oliveboard.in/blog/?p=151419"
- ],
- "id": "appsc-group-2",
- "checked": "2026-12-25",
- "resources": {
-  "checked": "2026-12-25",
-  "official": [
-   {
-    "title": "APPSC official portal (notifications, revised Group-II syllabus PDF)",
-    "url": "https://psc.ap.gov.in"
-   }
+  "name": "APPSC Group 2",
+  "name_te": "ఏపీపీఎస్సీ గ్రూప్ 2",
+  "family": "State PSC · Andhra Pradesh",
+  "body": "Andhra Pradesh Public Service Commission",
+  "official_url": "https://psc.ap.gov.in",
+  "languages": [
+    "en",
+    "te"
   ],
-  "official_only": true
- }
+  "pattern": "Screening test 150 marks (General Studies & Mental Ability), then Mains: 2 papers × 150 marks, 150 minutes each, then a computer proficiency test (revised syllabus, 27 Apr 2023).",
+  "papers": [
+    {
+      "name": "Screening Test: General Studies & Mental Ability",
+      "sections": [
+        {
+          "name": "Indian history",
+          "questions": null,
+          "marks": 30,
+          "topics": [
+            "Ancient India: Indus Valley Civilization, Vedic Age, Buddhism and Jainism, Mauryas, Guptas, Satavahanas, Pallavas, Chalukyas, Cholas",
+            "Medieval India: Delhi Sultanate, Bhakti and Sufi Movements, Mughals, Vijayanagara Empire, Marathas",
+            "Modern India: Advent of Europeans, 1857 Revolt, Socio-Religious Reform Movements, Indian National Movement (1885–1947)"
+          ]
+        },
+        {
+          "name": "Geography",
+          "questions": null,
+          "marks": 30,
+          "topics": [
+            "General and Physical Geography: Solar system, interior of earth, landforms, atmosphere, oceans",
+            "Economic and Human Geography of India: physiography, drainage, climate, soils, agriculture, minerals, industries, transport",
+            "Geography of Andhra Pradesh: physiography, rivers, climate, soils, forests, irrigation, population & urbanization"
+          ]
+        },
+        {
+          "name": "Indian society",
+          "questions": null,
+          "marks": 30,
+          "topics": [
+            "Structure of Indian Society: Family, Marriage, Kinship, Caste, Tribe, Ethnicity, Religion and Women",
+            "Social Issues: Casteism, Communalism, Regionalism, Crime against Women, Child Abuse & Labour, Youth Unrest",
+            "Welfare Mechanisms: Public Policies & Constitutional Provisions for SC, ST, BC, Women, Minorities, Disabled & Children"
+          ]
+        },
+        {
+          "name": "Current affairs",
+          "questions": null,
+          "marks": 30,
+          "topics": [
+            "International Events: Major global summits, treaties, geopolitics & India's foreign relations",
+            "National Events: Union Budget, Economic Survey, flagship central schemes, science & sports",
+            "Regional (Andhra Pradesh) Events: AP policies, infrastructure, awards, governance & welfare initiatives"
+          ]
+        },
+        {
+          "name": "Mental ability",
+          "questions": null,
+          "marks": 30,
+          "topics": [
+            "Logical Reasoning: Statement & Assumptions, Arguments, Conclusions, Courses of Action, Syllogism, Coding-Decoding",
+            "Mental Ability & Basic Numeracy: Number & Letter Series, Blood Relations, Directions, Order & Ranking, Percentages, Ratios, Averages, Time & Work, DI"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mains Paper I",
+      "sections": [
+        {
+          "name": "Social and cultural history of Andhra Pradesh",
+          "questions": null,
+          "marks": 75,
+          "topics": [
+            "Pre-history; Satavahanas and their culture",
+            "Ikshvakus, Vishnukundins, Eastern Chalukyas",
+            "Kakatiyas and Vijayanagara in Andhra",
+            "Qutb Shahis, Asaf Jahis and European presence",
+            "Social reform and literary movements; Andhra movement",
+            "Formation of Andhra State (1953) and Andhra Pradesh"
+          ]
+        },
+        {
+          "name": "General overview of the Indian Constitution",
+          "questions": null,
+          "marks": 75,
+          "topics": [
+            "Preamble and salient features",
+            "Fundamental rights, directive principles, duties",
+            "Union and State governments",
+            "Centre–State relations",
+            "Local government",
+            "Judiciary",
+            "Constitutional and statutory bodies",
+            "Amendment of the Constitution"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Mains Paper II",
+      "sections": [
+        {
+          "name": "Indian and Andhra Pradesh economy",
+          "questions": null,
+          "marks": 75,
+          "topics": [
+            "Structure of Indian Economy, Economic Planning & NITI Aayog, National Income & Growth Trends",
+            "Money, Banking, Public Finance, Fiscal & Monetary Policy, RBI, GST & Finance Commissions",
+            "Agriculture, Industry & Services Sectors in India and Andhra Pradesh: GSDP, MSMEs, Infrastructure & AP Bifurcation Impact"
+          ]
+        },
+        {
+          "name": "Science and technology",
+          "questions": null,
+          "marks": 75,
+          "topics": [
+            "Technology Missions, Space Technology (ISRO), Defence, IT, AI, Cyber Security & E-Governance",
+            "Energy Resources (Conventional & Renewable), Nuclear Energy & India's Energy Policy",
+            "Ecosystem, Biodiversity, Environmental Pollution, Climate Change, Waste Management & Biotechnology / Public Health"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://psc.ap.gov.in",
+    "https://apteachers.in/2023/04/appsc-group-ii-syllabus-2023-latest-gr.html",
+    "https://www.oliveboard.in/blog/?p=151419"
+  ],
+  "id": "appsc-group-2",
+  "checked": "2026-12-25",
+  "resources": {
+    "checked": "2026-12-25",
+    "official": [
+      {
+        "title": "APPSC official portal (notifications, revised Group-II syllabus PDF)",
+        "url": "https://psc.ap.gov.in"
+      }
+    ],
+    "official_only": true
+  },
+  "topics_detail": {
+    "Ancient India: Indus Valley Civilization, Vedic Age, Buddhism and Jainism, Mauryas, Guptas, Satavahanas, Pallavas, Chalukyas, Cholas": [
+      {
+        "en": "IVC sites, Vedic literature, Buddhism & Jainism councils",
+        "te": "సింధు లోయ నాగరికత, వేద కాలం, బౌద్ధ-జైన మతాలు"
+      },
+      {
+        "en": "Mauryan administration, Gupta golden age & Satavahanas in Andhra",
+        "te": "మౌర్యుల పాలన, గుప్తుల స్వర్ణయుగం, ఆంధ్రలో శాతవాహనులు"
+      },
+      {
+        "en": "Pallava, Chalukya & Chola temple architecture and local self-government",
+        "te": "పల్లవ, చాళుక్య, చోళ దేవాలయ నిర్మాణం, స్థానిక పాలన"
+      }
+    ],
+    "Medieval India: Delhi Sultanate, Bhakti and Sufi Movements, Mughals, Vijayanagara Empire, Marathas": [
+      {
+        "en": "Delhi Sultanate reforms, Bhakti-Sufi saints & Vijayanagara (Krishnadevaraya)",
+        "te": "ఢిల్లీ సుల్తానులు, భక్తి-సూఫీ ఉద్యమాలు, విజయనగర సామ్రాజ్యం"
+      },
+      {
+        "en": "Mughal administration, art/architecture & Maratha Confederacy",
+        "te": "మొఘల్ పాలన, కళలు-నిర్మాణం, మరాఠా సామ్రాజ్యం"
+      }
+    ],
+    "Modern India: Advent of Europeans, 1857 Revolt, Socio-Religious Reform Movements, Indian National Movement (1885–1947)": [
+      {
+        "en": "European companies, 1857 Revolt & social reformers (Rammohun, Phule, Kandukuri)",
+        "te": "యూరోపియన్ల రాక, 1857 తిరుగుబాటు, సంఘ సంస్కర్తలు"
+      },
+      {
+        "en": "Moderate-Extremist phases, Gandhian movements & Andhra freedom struggle",
+        "te": "మితవాద-అతివాద దశలు, గాంధేయ ఉద్యమాలు, ఆంధ్ర స్వాతంత్ర్య పోరాటం"
+      }
+    ]
+  }
 }

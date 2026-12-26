@@ -1,112 +1,144 @@
 {
- "id": "ap-police-constable",
- "name": "AP Police Constable",
- "name_te": "ఏపీ పోలీస్ కానిస్టేబుల్",
- "family": "State Police · Andhra Pradesh",
- "body": "Andhra Pradesh State Level Police Recruitment Board",
- "official_url": "https://slprb.ap.gov.in",
- "languages": [
-  "en",
-  "te"
- ],
- "pattern": "Preliminary written test (qualifying): 200 objective questions, 200 marks, 3 hours, OMR. Then PMT/PET (qualifying) and a final written exam of 200 questions, 200 marks, 3 hours, merit by final written marks. Section split, negative marking and qualifying marks: confirm in the 2026 notification on slprb.ap.gov.in.",
- "papers": [
-  {
-   "name": "Preliminary written test",
-   "sections": [
-    {
-     "name": "English",
-     "questions": null,
-     "marks": null,
-     "topics": [
-      "English (SSC Standard): Reading Comprehension, Error Spotting, Synonyms/Antonyms, Fill in the Blanks, Voice, Reported Speech, Idioms & Phrases",
-      "Arithmetic: Number System, Percentages, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Averages, Partnership, Time & Work, Time & Distance, Mensuration",
-      "General Science: Everyday applications of Physics, Chemistry and Biology up to 10th (SSC) standard, Contemporary Scientific Developments",
-      "History of India & Indian Culture: Ancient, Medieval & Modern History, Socio-Religious Reform Movements, Indian National Movement (1885–1947)",
-      "Geography, Indian Polity & Economy: Physical & Economic Geography of India & AP; Indian Constitution, Fundamental Rights, DPSP, Panchayati Raj; Planning, Banking, Budget & AP Welfare Schemes",
-      "Current Events of Regional (Andhra Pradesh), National and International Importance: Sports, Awards, Policies & Personalities",
-      "Test of Reasoning / Mental Ability: Verbal & Non-Verbal Analogies, Series, Coding-Decoding, Spatial Visualization, Blood Relations, Syllogism & Decision Making"
-     ]
-    },
-    {
-     "name": "Arithmetic (SSC standard)",
-     "questions": null,
-     "marks": null,
-     "topics": [
-      "English (SSC Standard): Reading Comprehension, Error Spotting, Synonyms/Antonyms, Fill in the Blanks, Voice, Reported Speech, Idioms & Phrases",
-      "Arithmetic: Number System, Percentages, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Averages, Partnership, Time & Work, Time & Distance, Mensuration",
-      "General Science: Everyday applications of Physics, Chemistry and Biology up to 10th (SSC) standard, Contemporary Scientific Developments",
-      "History of India & Indian Culture: Ancient, Medieval & Modern History, Socio-Religious Reform Movements, Indian National Movement (1885–1947)",
-      "Geography, Indian Polity & Economy: Physical & Economic Geography of India & AP; Indian Constitution, Fundamental Rights, DPSP, Panchayati Raj; Planning, Banking, Budget & AP Welfare Schemes",
-      "Current Events of Regional (Andhra Pradesh), National and International Importance: Sports, Awards, Policies & Personalities",
-      "Test of Reasoning / Mental Ability: Verbal & Non-Verbal Analogies, Series, Coding-Decoding, Spatial Visualization, Blood Relations, Syllogism & Decision Making"
-     ]
-    },
-    {
-     "name": "Reasoning / mental ability",
-     "questions": null,
-     "marks": null,
-     "topics": [
-      "English (SSC Standard): Reading Comprehension, Error Spotting, Synonyms/Antonyms, Fill in the Blanks, Voice, Reported Speech, Idioms & Phrases",
-      "Arithmetic: Number System, Percentages, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Averages, Partnership, Time & Work, Time & Distance, Mensuration",
-      "General Science: Everyday applications of Physics, Chemistry and Biology up to 10th (SSC) standard, Contemporary Scientific Developments",
-      "History of India & Indian Culture: Ancient, Medieval & Modern History, Socio-Religious Reform Movements, Indian National Movement (1885–1947)",
-      "Geography, Indian Polity & Economy: Physical & Economic Geography of India & AP; Indian Constitution, Fundamental Rights, DPSP, Panchayati Raj; Planning, Banking, Budget & AP Welfare Schemes",
-      "Current Events of Regional (Andhra Pradesh), National and International Importance: Sports, Awards, Policies & Personalities",
-      "Test of Reasoning / Mental Ability: Verbal & Non-Verbal Analogies, Series, Coding-Decoding, Spatial Visualization, Blood Relations, Syllogism & Decision Making"
-     ]
-    },
-    {
-     "name": "General studies",
-     "questions": null,
-     "marks": null,
-     "topics": [
-      "English (SSC Standard): Reading Comprehension, Error Spotting, Synonyms/Antonyms, Fill in the Blanks, Voice, Reported Speech, Idioms & Phrases",
-      "Arithmetic: Number System, Percentages, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Averages, Partnership, Time & Work, Time & Distance, Mensuration",
-      "General Science: Everyday applications of Physics, Chemistry and Biology up to 10th (SSC) standard, Contemporary Scientific Developments",
-      "History of India & Indian Culture: Ancient, Medieval & Modern History, Socio-Religious Reform Movements, Indian National Movement (1885–1947)",
-      "Geography, Indian Polity & Economy: Physical & Economic Geography of India & AP; Indian Constitution, Fundamental Rights, DPSP, Panchayati Raj; Planning, Banking, Budget & AP Welfare Schemes",
-      "Current Events of Regional (Andhra Pradesh), National and International Importance: Sports, Awards, Policies & Personalities",
-      "Test of Reasoning / Mental Ability: Verbal & Non-Verbal Analogies, Series, Coding-Decoding, Spatial Visualization, Blood Relations, Syllogism & Decision Making"
-     ]
-    }
-   ]
-  },
-  {
-   "name": "Final written exam",
-   "sections": [
-    {
-     "name": "Same subjects at a higher level",
-     "questions": 200,
-     "marks": 200,
-     "topics": [
-      "English (SSC Standard): Reading Comprehension, Error Spotting, Synonyms/Antonyms, Fill in the Blanks, Voice, Reported Speech, Idioms & Phrases",
-      "Arithmetic: Number System, Percentages, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Averages, Partnership, Time & Work, Time & Distance, Mensuration",
-      "General Science: Everyday applications of Physics, Chemistry and Biology up to 10th (SSC) standard, Contemporary Scientific Developments",
-      "History of India & Indian Culture: Ancient, Medieval & Modern History, Socio-Religious Reform Movements, Indian National Movement (1885–1947)",
-      "Geography, Indian Polity & Economy: Physical & Economic Geography of India & AP; Indian Constitution, Fundamental Rights, DPSP, Panchayati Raj; Planning, Banking, Budget & AP Welfare Schemes",
-      "Current Events of Regional (Andhra Pradesh), National and International Importance: Sports, Awards, Policies & Personalities",
-      "Test of Reasoning / Mental Ability: Verbal & Non-Verbal Analogies, Series, Coding-Decoding, Spatial Visualization, Blood Relations, Syllogism & Decision Making"
-     ]
-    }
-   ]
-  }
- ],
- "sources": [
-  "https://slprb.ap.gov.in",
-  "https://www.adda247.com/exams/andhra-pradesh/ap-police-constable-syllabus/",
-  "https://www.careerpower.in/ap-police-constable-syllabus.html",
-  "https://prepp.in/ap-police-constable-exam/syllabus"
- ],
- "checked": "2026-12-25",
- "resources": {
-  "checked": "2026-12-25",
-  "official": [
-   {
-    "title": "APSLPRB official portal (notifications, keys, results)",
-    "url": "https://slprb.ap.gov.in"
-   }
+  "id": "ap-police-constable",
+  "name": "AP Police Constable",
+  "name_te": "ఏపీ పోలీస్ కానిస్టేబుల్",
+  "family": "State Police · Andhra Pradesh",
+  "body": "Andhra Pradesh State Level Police Recruitment Board",
+  "official_url": "https://slprb.ap.gov.in",
+  "languages": [
+    "en",
+    "te"
   ],
-  "official_only": true
- }
+  "pattern": "Preliminary written test (qualifying): 200 objective questions, 200 marks, 3 hours, OMR. Then PMT/PET (qualifying) and a final written exam of 200 questions, 200 marks, 3 hours, merit by final written marks. Section split, negative marking and qualifying marks: confirm in the 2026 notification on slprb.ap.gov.in.",
+  "papers": [
+    {
+      "name": "Preliminary written test",
+      "sections": [
+        {
+          "name": "English",
+          "questions": null,
+          "marks": null,
+          "topics": [
+            "English (SSC Standard): Reading Comprehension, Error Spotting, Synonyms/Antonyms, Fill in the Blanks, Voice, Reported Speech, Idioms & Phrases",
+            "Arithmetic: Number System, Percentages, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Averages, Partnership, Time & Work, Time & Distance, Mensuration",
+            "General Science: Everyday applications of Physics, Chemistry and Biology up to 10th (SSC) standard, Contemporary Scientific Developments",
+            "History of India & Indian Culture: Ancient, Medieval & Modern History, Socio-Religious Reform Movements, Indian National Movement (1885–1947)",
+            "Geography, Indian Polity & Economy: Physical & Economic Geography of India & AP; Indian Constitution, Fundamental Rights, DPSP, Panchayati Raj; Planning, Banking, Budget & AP Welfare Schemes",
+            "Current Events of Regional (Andhra Pradesh), National and International Importance: Sports, Awards, Policies & Personalities",
+            "Test of Reasoning / Mental Ability: Verbal & Non-Verbal Analogies, Series, Coding-Decoding, Spatial Visualization, Blood Relations, Syllogism & Decision Making"
+          ]
+        },
+        {
+          "name": "Arithmetic (SSC standard)",
+          "questions": null,
+          "marks": null,
+          "topics": [
+            "English (SSC Standard): Reading Comprehension, Error Spotting, Synonyms/Antonyms, Fill in the Blanks, Voice, Reported Speech, Idioms & Phrases",
+            "Arithmetic: Number System, Percentages, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Averages, Partnership, Time & Work, Time & Distance, Mensuration",
+            "General Science: Everyday applications of Physics, Chemistry and Biology up to 10th (SSC) standard, Contemporary Scientific Developments",
+            "History of India & Indian Culture: Ancient, Medieval & Modern History, Socio-Religious Reform Movements, Indian National Movement (1885–1947)",
+            "Geography, Indian Polity & Economy: Physical & Economic Geography of India & AP; Indian Constitution, Fundamental Rights, DPSP, Panchayati Raj; Planning, Banking, Budget & AP Welfare Schemes",
+            "Current Events of Regional (Andhra Pradesh), National and International Importance: Sports, Awards, Policies & Personalities",
+            "Test of Reasoning / Mental Ability: Verbal & Non-Verbal Analogies, Series, Coding-Decoding, Spatial Visualization, Blood Relations, Syllogism & Decision Making"
+          ]
+        },
+        {
+          "name": "Reasoning / mental ability",
+          "questions": null,
+          "marks": null,
+          "topics": [
+            "English (SSC Standard): Reading Comprehension, Error Spotting, Synonyms/Antonyms, Fill in the Blanks, Voice, Reported Speech, Idioms & Phrases",
+            "Arithmetic: Number System, Percentages, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Averages, Partnership, Time & Work, Time & Distance, Mensuration",
+            "General Science: Everyday applications of Physics, Chemistry and Biology up to 10th (SSC) standard, Contemporary Scientific Developments",
+            "History of India & Indian Culture: Ancient, Medieval & Modern History, Socio-Religious Reform Movements, Indian National Movement (1885–1947)",
+            "Geography, Indian Polity & Economy: Physical & Economic Geography of India & AP; Indian Constitution, Fundamental Rights, DPSP, Panchayati Raj; Planning, Banking, Budget & AP Welfare Schemes",
+            "Current Events of Regional (Andhra Pradesh), National and International Importance: Sports, Awards, Policies & Personalities",
+            "Test of Reasoning / Mental Ability: Verbal & Non-Verbal Analogies, Series, Coding-Decoding, Spatial Visualization, Blood Relations, Syllogism & Decision Making"
+          ]
+        },
+        {
+          "name": "General studies",
+          "questions": null,
+          "marks": null,
+          "topics": [
+            "English (SSC Standard): Reading Comprehension, Error Spotting, Synonyms/Antonyms, Fill in the Blanks, Voice, Reported Speech, Idioms & Phrases",
+            "Arithmetic: Number System, Percentages, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Averages, Partnership, Time & Work, Time & Distance, Mensuration",
+            "General Science: Everyday applications of Physics, Chemistry and Biology up to 10th (SSC) standard, Contemporary Scientific Developments",
+            "History of India & Indian Culture: Ancient, Medieval & Modern History, Socio-Religious Reform Movements, Indian National Movement (1885–1947)",
+            "Geography, Indian Polity & Economy: Physical & Economic Geography of India & AP; Indian Constitution, Fundamental Rights, DPSP, Panchayati Raj; Planning, Banking, Budget & AP Welfare Schemes",
+            "Current Events of Regional (Andhra Pradesh), National and International Importance: Sports, Awards, Policies & Personalities",
+            "Test of Reasoning / Mental Ability: Verbal & Non-Verbal Analogies, Series, Coding-Decoding, Spatial Visualization, Blood Relations, Syllogism & Decision Making"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Final written exam",
+      "sections": [
+        {
+          "name": "Same subjects at a higher level",
+          "questions": 200,
+          "marks": 200,
+          "topics": [
+            "English (SSC Standard): Reading Comprehension, Error Spotting, Synonyms/Antonyms, Fill in the Blanks, Voice, Reported Speech, Idioms & Phrases",
+            "Arithmetic: Number System, Percentages, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Averages, Partnership, Time & Work, Time & Distance, Mensuration",
+            "General Science: Everyday applications of Physics, Chemistry and Biology up to 10th (SSC) standard, Contemporary Scientific Developments",
+            "History of India & Indian Culture: Ancient, Medieval & Modern History, Socio-Religious Reform Movements, Indian National Movement (1885–1947)",
+            "Geography, Indian Polity & Economy: Physical & Economic Geography of India & AP; Indian Constitution, Fundamental Rights, DPSP, Panchayati Raj; Planning, Banking, Budget & AP Welfare Schemes",
+            "Current Events of Regional (Andhra Pradesh), National and International Importance: Sports, Awards, Policies & Personalities",
+            "Test of Reasoning / Mental Ability: Verbal & Non-Verbal Analogies, Series, Coding-Decoding, Spatial Visualization, Blood Relations, Syllogism & Decision Making"
+          ]
+        }
+      ]
+    }
+  ],
+  "sources": [
+    "https://slprb.ap.gov.in",
+    "https://www.adda247.com/exams/andhra-pradesh/ap-police-constable-syllabus/",
+    "https://www.careerpower.in/ap-police-constable-syllabus.html",
+    "https://prepp.in/ap-police-constable-exam/syllabus"
+  ],
+  "checked": "2026-12-25",
+  "resources": {
+    "checked": "2026-12-25",
+    "official": [
+      {
+        "title": "APSLPRB official portal (notifications, keys, results)",
+        "url": "https://slprb.ap.gov.in"
+      }
+    ],
+    "official_only": true
+  },
+  "topics_detail": {
+    "English (SSC Standard): Reading Comprehension, Error Spotting, Synonyms/Antonyms, Fill in the Blanks, Voice, Reported Speech, Idioms & Phrases": [
+      {
+        "en": "Grammar: tenses, active/passive voice, direct/indirect speech & error spotting",
+        "te": "వ్యాకరణం: కాలాలు, యాక్టివ్/పాసివ్ వాయిస్, రిపోర్టెడ్ స్పీచ్"
+      },
+      {
+        "en": "Vocabulary & reading: synonyms, antonyms, idioms & comprehension",
+        "te": "పదసంపద, పఠన అవగాహన: పర్యాయపదాలు, వ్యతిరేక పదాలు, జాతీయాలు"
+      }
+    ],
+    "Arithmetic: Number System, Percentages, Profit & Loss, Simple & Compound Interest, Ratio & Proportion, Averages, Partnership, Time & Work, Time & Distance, Mensuration": [
+      {
+        "en": "Number system, percentages, profit & loss, SI/CI & ratios",
+        "te": "సంఖ్యా వ్యవస్థ, శాతాలు, లాభనష్టాలు, వడ్డీలు, నిష్పత్తులు"
+      },
+      {
+        "en": "Time & work, time & distance, pipes, averages & 2D/3D mensuration",
+        "te": "కాలం-పని, కాలం-దూరం, సగటు, క్షేత్రమితి"
+      }
+    ],
+    "General Science: Everyday applications of Physics, Chemistry and Biology up to 10th (SSC) standard, Contemporary Scientific Developments": [
+      {
+        "en": "10th-level Physics, Chemistry & Human Biology concepts",
+        "te": "10వ తరగతి స్థాయి భౌతిక, రసాయన, జీవ శాస్త్ర అంశాలు"
+      },
+      {
+        "en": "Recent ISRO missions, vaccines & everyday science applications",
+        "te": "తాజా ISRO ప్రయోగాలు, వ్యాక్సిన్లు, దైనందిన విజ్ఞానం"
+      }
+    ]
+  }
 }

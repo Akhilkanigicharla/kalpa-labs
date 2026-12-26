@@ -1,0 +1,336 @@
+{
+ "v": 1,
+ "exam": "tg-tet",
+ "id": "paper1-1",
+ "paper": 1,
+ "minutes": 15,
+ "checked": "2026-12-26",
+ "title": {
+  "en": "Practice set 1: TG TET Child Development & Pedagogy",
+  "te": "అభ్యాస పత్రం 1: TG TET శిశు వికాసం - బోధనా శాస్త్రం"
+ },
+ "note": {
+  "en": "10-question syllabus-aligned starter set by Kalpa Labs (not an official TG TET paper).",
+  "te": "అధికారిక సిలబస్ ఆధారంగా కల్ప ల్యాబ్స్ తయారుచేసిన 10 ప్రశ్నల అభ్యాస పత్రం."
+ },
+ "sections": [
+  {
+   "en": "Meaning and differences: growth vs development vs maturation"
+  },
+  {
+   "en": "Piaget cognitive stages & Kohlberg moral reasoning levels"
+  }
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "s": 0,
+   "q": {
+    "en": "Which statement correctly distinguishes growth from development?",
+    "te": "పెరుగుదల, వికాసం మధ్య తేడాను సరిగ్గా తెలిపే వాక్యం ఏది?"
+   },
+   "o": [
+    {
+     "en": "Growth is qualitative; development is purely quantitative",
+     "te": "పెరుగుదల గుణాత్మకమైనది; వికాసం పరిమాణాత్మకమైనది"
+    },
+    {
+     "en": "Growth is quantitative and stops after maturity; development is lifelong and qualitative",
+     "te": "పెరుగుదల పరిమాణాత్మకమైనది మరియు పరిపక్వత తర్వాత ఆగుతుంది; వికాసం జీవితాంతం కొనసాగుతుంది"
+    },
+    {
+     "en": "Both stop at age 18",
+     "te": "రెండూ 18 ఏళ్లకు ఆగిపోతాయి"
+    },
+    {
+     "en": "Growth includes moral reasoning",
+     "te": "పెరుగుదలలో నైతిక వివేచన ఉంటుంది"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Growth refers to measurable physical size changes; development is holistic and continues womb-to-tomb.",
+    "te": "పెరుగుదల భౌతిక కొలతలకు సంబంధించినది; వికాసం జీవితాంతం జరిగే సమగ్ర మార్పు."
+   }
+  },
+  {
+   "n": 2,
+   "s": 0,
+   "q": {
+    "en": "Cephalocaudal development means growth proceeds from:",
+    "te": "శిరఃపాదాభిముఖ వికాసం అంటే వికాసం ఎలా జరుగుతుంది?"
+   },
+   "o": [
+    {
+     "en": "Centre to extremities",
+     "te": "మధ్య నుండి అంచులకు"
+    },
+    {
+     "en": "Head to toe",
+     "te": "తల నుండి పాదాల వైపు"
+    },
+    {
+     "en": "General to specific",
+     "te": "సాధారణం నుండి ప్రత్యేకతకు"
+    },
+    {
+     "en": "Toe to head",
+     "te": "పాదాల నుండి తల వైపు"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Cephalocaudal = head-to-toe; proximodistal = centre-to-periphery.",
+    "te": "శిరఃపాదాభిముఖం అంటే తల నుండి పాదాల వైపు వికాసం జరగడం."
+   }
+  },
+  {
+   "n": 3,
+   "s": 0,
+   "q": {
+    "en": "Which period is commonly called the 'gang age' in child development?",
+    "te": "శిశు వికాసంలో ఏ దశను 'ముఠా దశ' (Gang age) అంటారు?"
+   },
+   "o": [
+    {
+     "en": "Infancy",
+     "te": "శైశవ దశ"
+    },
+    {
+     "en": "Early childhood",
+     "te": "పూర్వ బాల్య దశ"
+    },
+    {
+     "en": "Later childhood",
+     "te": "ఉత్తర బాల్య దశ"
+    },
+    {
+     "en": "Adolescence",
+     "te": "కౌమార దశ"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Later childhood (6–12 years) is known as the gang age as peer groups become central.",
+    "te": "ఉత్తర బాల్య దశ (6–12 ఏళ్లు)లో సమవయస్కుల బృందాల ప్రభావం ఎక్కువగా ఉంటుంది."
+   }
+  },
+  {
+   "n": 4,
+   "s": 0,
+   "q": {
+    "en": "Maturation differs from learning mainly because maturation:",
+    "te": "పరిపక్వత అభ్యాసం కంటే భిన్నంగా ఉండటానికి ప్రధాన కారణం:"
+   },
+   "o": [
+    {
+     "en": "Requires classroom drill",
+     "te": "తరగతి గది సాధన అవసరం"
+    },
+    {
+     "en": "Is biologically driven and unfolds naturally with age",
+     "te": "జన్యుపరంగా, వయస్సుతో సహజంగా కలుగుతుంది"
+    },
+    {
+     "en": "Depends only on rewards",
+     "te": "బహుమతులపై మాత్రమే ఆధారపడుతుంది"
+    },
+    {
+     "en": "Occurs only in adults",
+     "te": "పెద్దలలో మాత్రమే జరుగుతుంది"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Maturation is the natural biological unfolding of genetic potential without special training.",
+    "te": "పరిపక్వత అనేది ప్రత్యేక శిక్షణ లేకుండా వయస్సుతో సహజంగా జరిగే జీవసంబంధ ప్రక్రియ."
+   }
+  },
+  {
+   "n": 5,
+   "s": 0,
+   "q": {
+    "en": "Which principle states that every child develops at their own unique rate?",
+    "te": "ప్రతి శిశువు తనదైన ప్రత్యేక వేగంతో వికాసం చెందుతారని తెలిపే నియమం ఏది?"
+   },
+   "o": [
+    {
+     "en": "Principle of continuity",
+     "te": "నిరంతర వికాస నియమం"
+    },
+    {
+     "en": "Principle of individual differences",
+     "te": "వైయక్తిక భేదాల నియమం"
+    },
+    {
+     "en": "Principle of uniform pattern",
+     "te": "ఏకరూప నమూనా నియమం"
+    },
+    {
+     "en": "Principle of interrelation",
+     "te": "పరస్పర సంబంధ నియమం"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Individual differences mean pace and pattern vary across children.",
+    "te": "వైయక్తిక భేదాల నియమం ప్రకారం వికాస వేగం పిల్లల్లో భిన్నంగా ఉంటుంది."
+   }
+  },
+  {
+   "n": 6,
+   "s": 1,
+   "q": {
+    "en": "According to Jean Piaget, 'object permanence' develops during which stage?",
+    "te": "జీన్ పియాజే ప్రకారం 'వస్తు స్థిరత్వం' (Object Permanence) ఏ దశలో ఏర్పడుతుంది?"
+   },
+   "o": [
+    {
+     "en": "Sensorimotor stage",
+     "te": "ఇంద్రియ చాలక దశ"
+    },
+    {
+     "en": "Pre-operational stage",
+     "te": "పూర్వ ప్రచాలక దశ"
+    },
+    {
+     "en": "Concrete operational stage",
+     "te": "మూర్త ప్రచాలక దశ"
+    },
+    {
+     "en": "Formal operational stage",
+     "te": "అమూర్త ప్రచాలక దశ"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Object permanence emerges during the sensorimotor stage (birth to 2 years).",
+    "te": "ఇంద్రియ చాలక దశ (0–2 ఏళ్లు)లో వస్తు స్థిరత్వం ఏర్పడుతుంది."
+   }
+  },
+  {
+   "n": 7,
+   "s": 1,
+   "q": {
+    "en": "Conservation of volume, mass, and number is mastered in Piaget's:",
+    "te": "ద్రవ్యరాశి, ఘనపరిమాణం నిత్యత్వం (Conservation) పియాజే ఏ దశలో సాధ్యమవుతుంది?"
+   },
+   "o": [
+    {
+     "en": "Sensorimotor stage",
+     "te": "ఇంద్రియ చాలక దశ"
+    },
+    {
+     "en": "Pre-operational stage",
+     "te": "పూర్వ ప్రచాలక దశ"
+    },
+    {
+     "en": "Concrete operational stage",
+     "te": "మూర్త ప్రచాలక దశ"
+    },
+    {
+     "en": "Post-conventional stage",
+     "te": "ఉత్తర సాంప్రదాయ దశ"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Children master conservation and reversibility in the Concrete Operational stage (7–11 years).",
+    "te": "మూర్త ప్రచాలక దశ (7–11 ఏళ్లు)లో నిత్యత్వ భావన ఏర్పడుతుంది."
+   }
+  },
+  {
+   "n": 8,
+   "s": 1,
+   "q": {
+    "en": "In Kohlberg's theory, obeying rules solely to avoid punishment belongs to:",
+    "te": "కోల్‌బర్గ్ సిద్ధాంతం ప్రకారం శిక్ష నుండి తప్పించుకోవడానికి నియమాలు పాటించడం ఏ స్థాయి?"
+   },
+   "o": [
+    {
+     "en": "Pre-conventional level",
+     "te": "పూర్వ సాంప్రదాయ స్థాయి"
+    },
+    {
+     "en": "Conventional level",
+     "te": "సాంప్రదాయ స్థాయి"
+    },
+    {
+     "en": "Post-conventional level",
+     "te": "ఉత్తర సాంప్రదాయ స్థాయి"
+    },
+    {
+     "en": "Autonomous level",
+     "te": "స్వయంప్రతిపత్తి స్థాయి"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Stage 1 (Obedience and Punishment orientation) is in the Pre-conventional level.",
+    "te": "దశ 1 (విధేయత-శిక్ష) పూర్వ సాంప్రదాయ స్థాయికి చెందుతుంది."
+   }
+  },
+  {
+   "n": 9,
+   "s": 1,
+   "q": {
+    "en": "Fitting new information into an existing mental schema without changing the schema is:",
+    "te": "పాత స్కీమాను మార్చకుండా కొత్త సమాచారాన్ని అందులో చేర్చడాన్ని పియాజే ఏమంటారు?"
+   },
+   "o": [
+    {
+     "en": "Accommodation",
+     "te": "అనుగుణ్యం (Accommodation)"
+    },
+    {
+     "en": "Assimilation",
+     "te": "సాంగత్యం (Assimilation)"
+    },
+    {
+     "en": "Equilibration",
+     "te": "సమతుల్యత"
+    },
+    {
+     "en": "Scaffolding",
+     "te": "స్కాఫోల్డింగ్"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Assimilation fits new experience into existing schemas; accommodation modifies the schema.",
+    "te": "కొత్త అనుభవాన్ని ఉన్న స్కీమాలో చేర్చడం సాంగత్యం (Assimilation)."
+   }
+  },
+  {
+   "n": 10,
+   "s": 1,
+   "q": {
+    "en": "Hypothetico-deductive reasoning is the hallmark of which Piagetian stage?",
+    "te": "పరికల్పనాత్మక-నిగమన తార్కికత పియాజే ఏ దశ యొక్క ముఖ్య లక్షణం?"
+   },
+   "o": [
+    {
+     "en": "Pre-operational",
+     "te": "పూర్వ ప్రచాలక"
+    },
+    {
+     "en": "Concrete operational",
+     "te": "మూర్త ప్రచాలక"
+    },
+    {
+     "en": "Formal operational",
+     "te": "అమూర్త ప్రచాలక"
+    },
+    {
+     "en": "Sensorimotor",
+     "te": "ఇంద్రియ చాలక"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Formal operational thinkers (11+ years) reason abstractly and test hypotheses systematically.",
+    "te": "అమూర్త ప్రచాలక దశలో విద్యార్థులు అమూర్తంగా ఆలోచించి పరికల్పనలను పరీక్షిస్తారు."
+   }
+  }
+ ]
+}

@@ -1,0 +1,277 @@
+{
+ "v": 1,
+ "exam": "rrb-ntpc",
+ "id": "cbt1-1",
+ "paper": 1,
+ "minutes": 12,
+ "checked": "2026-12-26",
+ "title": {
+  "en": "Practice set 1: RRB NTPC Mathematics Foundation"
+ },
+ "note": {
+  "en": "10-question syllabus-aligned starter set by Kalpa Labs (not an official RRB paper)."
+ },
+ "sections": [
+  {
+   "en": "Number system"
+  },
+  {
+   "en": "LCM and HCF"
+  },
+  {
+   "en": "Percentage"
+  }
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "s": 0,
+   "q": {
+    "en": "What is the unit digit of 7¹⁰⁵?"
+   },
+   "o": [
+    {
+     "en": "1"
+    },
+    {
+     "en": "3"
+    },
+    {
+     "en": "7"
+    },
+    {
+     "en": "9"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Powers of 7 repeat in cycle 4 (7, 9, 3, 1). 105 mod 4 = 1 → unit digit is 7¹ = 7."
+   }
+  },
+  {
+   "n": 2,
+   "s": 0,
+   "q": {
+    "en": "Which of the following numbers is divisible by 11?"
+   },
+   "o": [
+    {
+     "en": "123456"
+    },
+    {
+     "en": "1331"
+    },
+    {
+     "en": "2456"
+    },
+    {
+     "en": "3578"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "For 1331: alternating sum (1+3) - (3+1) = 0, which is divisible by 11."
+   }
+  },
+  {
+   "n": 3,
+   "s": 0,
+   "q": {
+    "en": "Find the sum of the first 20 natural numbers:"
+   },
+   "o": [
+    {
+     "en": "190"
+    },
+    {
+     "en": "200"
+    },
+    {
+     "en": "210"
+    },
+    {
+     "en": "220"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "n(n+1)/2 = 20 × 21 / 2 = 210."
+   }
+  },
+  {
+   "n": 4,
+   "s": 1,
+   "q": {
+    "en": "Find the HCF and LCM of 12 and 18:"
+   },
+   "o": [
+    {
+     "en": "HCF 6, LCM 36"
+    },
+    {
+     "en": "HCF 3, LCM 72"
+    },
+    {
+     "en": "HCF 6, LCM 72"
+    },
+    {
+     "en": "HCF 4, LCM 36"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "HCF(12, 18) = 6; LCM(12, 18) = (12 × 18)/6 = 36."
+   }
+  },
+  {
+   "n": 5,
+   "s": 1,
+   "q": {
+    "en": "Three bells toll at intervals of 12, 15, and 18 minutes. If they toll together at 9:00 AM, when will they next toll together?"
+   },
+   "o": [
+    {
+     "en": "10:30 AM"
+    },
+    {
+     "en": "11:00 AM"
+    },
+    {
+     "en": "12:00 PM"
+    },
+    {
+     "en": "10:00 AM"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "LCM(12, 15, 18) = 180 minutes = 3 hours. 9:00 AM + 3 h = 12:00 PM."
+   }
+  },
+  {
+   "n": 6,
+   "s": 1,
+   "q": {
+    "en": "The product of two numbers is 2160 and their HCF is 12. Find their LCM:"
+   },
+   "o": [
+    {
+     "en": "120"
+    },
+    {
+     "en": "180"
+    },
+    {
+     "en": "240"
+    },
+    {
+     "en": "360"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "LCM = Product / HCF = 2160 / 12 = 180."
+   }
+  },
+  {
+   "n": 7,
+   "s": 2,
+   "q": {
+    "en": "If 25% of a number is 75, what is 40% of that number?"
+   },
+   "o": [
+    {
+     "en": "100"
+    },
+    {
+     "en": "120"
+    },
+    {
+     "en": "150"
+    },
+    {
+     "en": "90"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "The number is 75 / 0.25 = 300; 40% of 300 = 120."
+   }
+  },
+  {
+   "n": 8,
+   "s": 2,
+   "q": {
+    "en": "A train ticket price increases by 20% and then decreases by 20%. What is the net percentage change?"
+   },
+   "o": [
+    {
+     "en": "0%"
+    },
+    {
+     "en": "4% increase"
+    },
+    {
+     "en": "4% decrease"
+    },
+    {
+     "en": "2% decrease"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "Net change = -x²/100 = -400/100 = -4% (4% decrease)."
+   }
+  },
+  {
+   "n": 9,
+   "s": 2,
+   "q": {
+    "en": "In an exam, a student needs 40% to pass. She gets 175 marks and fails by 25 marks. Find the maximum marks:"
+   },
+   "o": [
+    {
+     "en": "400"
+    },
+    {
+     "en": "500"
+    },
+    {
+     "en": "600"
+    },
+    {
+     "en": "450"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Passing marks = 175 + 25 = 200 = 40% of Max → Max = 200 / 0.40 = 500."
+   }
+  },
+  {
+   "n": 10,
+   "s": 2,
+   "q": {
+    "en": "If A's salary is 25% more than B's, by what percent is B's salary less than A's?"
+   },
+   "o": [
+    {
+     "en": "25%"
+    },
+    {
+     "en": "20%"
+    },
+    {
+     "en": "16.67%"
+    },
+    {
+     "en": "30%"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "25 / (100 + 25) × 100 = 25/125 × 100 = 20%."
+   }
+  }
+ ]
+}

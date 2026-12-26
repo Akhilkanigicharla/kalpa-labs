@@ -70,7 +70,7 @@ def test_kit_link_only_when_live(tmp_path):
     p = tmp_path / "books.json"; p.write_text(json.dumps(c), encoding="utf-8")
     want = "https://kalpalabs.dpdns.org/kits/books/tgpsc-group2/"
     assert B.kit_link("tgpsc-group-2", c) == want and K.books_link("tgpsc-group-2", p) == want
-    assert K.books_link("upsc-cse", p).endswith("/books/upsc-cse-2027/") and K.books_link("ap-tet", p) is None
+    assert K.books_link("upsc-cse", p).endswith("/books/upsc-cse-2027/") and K.books_link("ap-tet", p).endswith("/books/ap-tet/") and K.books_link("nonexistent-exam", p) is None
 
 
 def test_live_link_lands_in_the_kit_resources_sheet(tmp_path, monkeypatch):

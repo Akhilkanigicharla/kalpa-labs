@@ -1,0 +1,336 @@
+{
+ "v": 1,
+ "exam": "tgpsc-group-1",
+ "id": "prelims-1",
+ "paper": 1,
+ "minutes": 15,
+ "checked": "2026-12-26",
+ "title": {
+  "en": "Practice set 1: TGPSC Group 1 Prelims Foundation",
+  "te": "అభ్యాస పత్రం 1: TGPSC గ్రూప్ 1 ప్రిలిమ్స్"
+ },
+ "note": {
+  "en": "10-question syllabus-aligned starter set by Kalpa Labs (not an official TGPSC paper).",
+  "te": "అధికారిక సిలబస్ ఆధారంగా కల్ప ల్యాబ్స్ తయారుచేసిన 10 ప్రశ్నల అభ్యాస పత్రం."
+ },
+ "sections": [
+  {
+   "en": "Telangana schemes, state budget & socio-economic outlook"
+  },
+  {
+   "en": "ISRO missions, DRDO defence tech, nuclear & biotech achievements"
+  }
+ ],
+ "questions": [
+  {
+   "n": 1,
+   "s": 0,
+   "q": {
+    "en": "Which river forms the largest drainage basin in Telangana?",
+    "te": "తెలంగాణలో అతిపెద్ద నదీ పరీవాహక ప్రాంతం ఏ నదికి చెందినది?"
+   },
+   "o": [
+    {
+     "en": "Krishna",
+     "te": "కృష్ణా"
+    },
+    {
+     "en": "Godavari",
+     "te": "గోదావరి"
+    },
+    {
+     "en": "Manjira",
+     "te": "మంజీరా"
+    },
+    {
+     "en": "Musi",
+     "te": "మూసీ"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "The Godavari basin covers the largest share of Telangana's geographical area.",
+    "te": "తెలంగాణ భూభాగంలో అత్యధిక భాగం గోదావరి పరీవాహక ప్రాంతంలో ఉంది."
+   }
+  },
+  {
+   "n": 2,
+   "s": 0,
+   "q": {
+    "en": "In which district of Telangana is the Ramappa Temple (UNESCO World Heritage Site) located?",
+    "te": "యునెస్కో ప్రపంచ వారసత్వ ప్రదేశమైన రామప్ప దేవాలయం తెలంగాణలోని ఏ జిల్లాలో ఉంది?"
+   },
+   "o": [
+    {
+     "en": "Warangal",
+     "te": "వరంగల్"
+    },
+    {
+     "en": "Mulugu",
+     "te": "ములుగు"
+    },
+    {
+     "en": "Jayashankar Bhupalpally",
+     "te": "జయశంకర్ భూపాలపల్లి"
+    },
+    {
+     "en": "Hanumakonda",
+     "te": "హనుమకొండ"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Kakatiya Rudreshwara (Ramappa) Temple is in Palampet, Mulugu district.",
+    "te": "కాకతీయ రుద్రేశ్వర (రామప్ప) దేవాలయం ములుగు జిల్లా పాలంపేటలో ఉంది."
+   }
+  },
+  {
+   "n": 3,
+   "s": 0,
+   "q": {
+    "en": "How many districts are currently in Telangana State?",
+    "te": "తెలంగాణ రాష్ట్రంలో ప్రస్తుతం ఎన్ని జిల్లాలు ఉన్నాయి?"
+   },
+   "o": [
+    {
+     "en": "31",
+     "te": "31"
+    },
+    {
+     "en": "33",
+     "te": "33"
+    },
+    {
+     "en": "29",
+     "te": "29"
+    },
+    {
+     "en": "35",
+     "te": "35"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Telangana has 33 districts (following the addition of Mulugu and Narayanpet in 2019).",
+    "te": "2019లో ములుగు, నారాయణపేట ఏర్పడిన తర్వాత తెలంగాణలో 33 జిల్లాలు ఉన్నాయి."
+   }
+  },
+  {
+   "n": 4,
+   "s": 0,
+   "q": {
+    "en": "Which irrigation project in Telangana lifts water from the Godavari at Medigadda?",
+    "te": "తెలంగాణలో మేడిగడ్డ వద్ద గోదావరి నీటిని ఎత్తిపోసే ప్రాజెక్టు ఏది?"
+   },
+   "o": [
+    {
+     "en": "Sriram Sagar",
+     "te": "శ్రీరామ్ సాగర్"
+    },
+    {
+     "en": "Kaleshwaram Lift Irrigation Project",
+     "te": "కాళేశ్వరం ఎత్తిపోతల పథకం"
+    },
+    {
+     "en": "Devadula",
+     "te": "దేవాదుల"
+    },
+    {
+     "en": "Nagarjuna Sagar",
+     "te": "నాగార్జున సాగర్"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Kaleshwaram Lift Irrigation Project begins at Medigadda barrage on the Godavari.",
+    "te": "కాళేశ్వరం ఎత్తిపోతల పథకం గోదావరిపై మేడిగడ్డ బ్యారేజీ వద్ద ప్రారంభమవుతుంది."
+   }
+  },
+  {
+   "n": 5,
+   "s": 0,
+   "q": {
+    "en": "Telangana State Formation Day is celebrated every year on:",
+    "te": "తెలంగాణ రాష్ట్ర అవతరణ దినోత్సవం ప్రతి సంవత్సరం ఎప్పుడు జరుపుకుంటారు?"
+   },
+   "o": [
+    {
+     "en": "May 2",
+     "te": "మే 2"
+    },
+    {
+     "en": "June 2",
+     "te": "జూన్ 2"
+    },
+    {
+     "en": "September 17",
+     "te": "సెప్టెంబర్ 17"
+    },
+    {
+     "en": "November 1",
+     "te": "నవంబర్ 1"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Telangana became India's 29th state on 2 June 2014.",
+    "te": "2014 జూన్ 2న తెలంగాణ రాష్ట్రం ఏర్పడింది."
+   }
+  },
+  {
+   "n": 6,
+   "s": 1,
+   "q": {
+    "en": "Which launch vehicle carried India's Chandrayaan-3 mission to the Moon?",
+    "te": "భారత్ యొక్క చంద్రయాన్-3 మిషన్‌ను ఏ రాకెట్ ద్వారా ప్రయోగించారు?"
+   },
+   "o": [
+    {
+     "en": "PSLV-C57",
+     "te": "PSLV-C57"
+    },
+    {
+     "en": "LVM3-M4",
+     "te": "LVM3-M4"
+    },
+    {
+     "en": "GSLV-F12",
+     "te": "GSLV-F12"
+    },
+    {
+     "en": "SSLV-D2",
+     "te": "SSLV-D2"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "ISRO launched Chandrayaan-3 aboard LVM3-M4 on 14 July 2023.",
+    "te": "ISRO 2023 జూలై 14న LVM3-M4 ద్వారా చంద్రయాన్-3ను ప్రయోగించింది."
+   }
+  },
+  {
+   "n": 7,
+   "s": 1,
+   "q": {
+    "en": "Aditya-L1, India's first space-based solar observatory, is placed in a halo orbit around:",
+    "te": "భారతదేశపు తొలి సౌర అబ్జర్వేటరీ ఆదిత్య-L1 ఏ బిందువు చుట్టూ హలో కక్ష్యలో ఉంది?"
+   },
+   "o": [
+    {
+     "en": "Sun-Earth L1 point",
+     "te": "సూర్య-భూమి L1 బిందువు"
+    },
+    {
+     "en": "Sun-Earth L2 point",
+     "te": "సూర్య-భూమి L2 బిందువు"
+    },
+    {
+     "en": "Geostationary orbit",
+     "te": "భూస్థిర కక్ష్య"
+    },
+    {
+     "en": "Lunar polar orbit",
+     "te": "చంద్ర ధ్రువ కక్ష్య"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "Aditya-L1 orbits the Sun-Earth Lagrange point 1 (L1), about 1.5 million km from Earth.",
+    "te": "ఆదిత్య-L1 భూమి నుండి సుమారు 15 లక్షల కి.మీ దూరంలో ఉన్న L1 బిందువు చుట్టూ తిరుగుతుంది."
+   }
+  },
+  {
+   "n": 8,
+   "s": 1,
+   "q": {
+    "en": "Where is the Vikram Sarabhai Space Centre (VSSC) of ISRO located?",
+    "te": "ISRO యొక్క విక్రమ్ సారాభాయ్ స్పేస్ సెంటర్ (VSSC) ఎక్కడ ఉంది?"
+   },
+   "o": [
+    {
+     "en": "Bengaluru",
+     "te": "బెంగళూరు"
+    },
+    {
+     "en": "Sriharikota",
+     "te": "శ్రీహరికోట"
+    },
+    {
+     "en": "Thiruvananthapuram",
+     "te": "తిరువనంతపురం"
+    },
+    {
+     "en": "Ahmedabad",
+     "te": "అహ్మదాబాద్"
+    }
+   ],
+   "a": 2,
+   "e": {
+    "en": "VSSC, the lead centre for launch vehicle development, is at Thiruvananthapuram, Kerala.",
+    "te": "రాకెట్ అభివృద్ధికి ప్రధాన కేంద్రమైన VSSC కేరళలోని తిరువనంతపురంలో ఉంది."
+   }
+  },
+  {
+   "n": 9,
+   "s": 1,
+   "q": {
+    "en": "Which Indian city hosts the National Remote Sensing Centre (NRSC) of ISRO?",
+    "te": "ISRO యొక్క నేషనల్ రిమోట్ సెన్సింగ్ సెంటర్ (NRSC) ఏ నగరంలో ఉంది?"
+   },
+   "o": [
+    {
+     "en": "Hyderabad",
+     "te": "హైదరాబాద్"
+    },
+    {
+     "en": "Pune",
+     "te": "పుణె"
+    },
+    {
+     "en": "Chennai",
+     "te": "చెన్నై"
+    },
+    {
+     "en": "Bhopal",
+     "te": "భోపాల్"
+    }
+   ],
+   "a": 0,
+   "e": {
+    "en": "NRSC is headquartered at Balanagar, Hyderabad, Telangana.",
+    "te": "NRSC హైదరాబాద్ (బాలానగర్)లో ఉంది."
+   }
+  },
+  {
+   "n": 10,
+   "s": 1,
+   "q": {
+    "en": "Which indigenous air-to-air missile developed by DRDO is designed for beyond-visual-range (BVR) combat?",
+    "te": "DRDO అభివృద్ధి చేసిన స్వదేశీ బియాండ్-విజువల్-రేంజ్ (BVR) గగనతల క్షిపణి ఏది?"
+   },
+   "o": [
+    {
+     "en": "Akash",
+     "te": "ఆకాశ్"
+    },
+    {
+     "en": "Astra",
+     "te": "అస్త్ర"
+    },
+    {
+     "en": "Nag",
+     "te": "నాగ్"
+    },
+    {
+     "en": "Prithvi",
+     "te": "పృథ్వీ"
+    }
+   ],
+   "a": 1,
+   "e": {
+    "en": "Astra is India's indigenous BVR air-to-air missile developed by DRDO.",
+    "te": "అస్త్ర అనేది DRDO అభివృద్ధి చేసిన స్వదేశీ BVR ఎయిర్-టు-ఎయిర్ క్షిపణి."
+   }
+  }
+ ]
+}

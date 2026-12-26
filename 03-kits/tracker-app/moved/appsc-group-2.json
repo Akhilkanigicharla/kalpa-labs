@@ -1,138 +1,154 @@
 {
- "exam": "appsc-group-2",
- "why": "25 Dec 2026: syllabus expanded to full official topics; saved progress moves to the expanded topics.",
- "moved": {
-  "t5afb56b16b": [
-   "ta76e1a58d2",
-   "tb6eca116a4",
-   "t4de41cdeca"
-  ],
-  "te3f0a2735f": [
-   "ta76e1a58d2",
-   "tb6eca116a4",
-   "t4de41cdeca"
-  ],
-  "t91b0e39742": [
-   "ta76e1a58d2",
-   "tb6eca116a4",
-   "t4de41cdeca"
-  ],
-  "tf2d53698b2": [
-   "ta76e1a58d2",
-   "tb6eca116a4",
-   "t4de41cdeca"
-  ],
-  "t37f3e30b3f": [
-   "te370f5c7bf",
-   "t72bff11923",
-   "t77419091e2"
-  ],
-  "t6a82f12cbd": [
-   "te370f5c7bf",
-   "t72bff11923",
-   "t77419091e2"
-  ],
-  "td86847e5df": [
-   "te370f5c7bf",
-   "t72bff11923",
-   "t77419091e2"
-  ],
-  "tcb281c4d05": [
-   "t4628c3033f",
-   "t2bfbdf4c6d",
-   "te1d8dbae43"
-  ],
-  "t4684a45760": [
-   "t4628c3033f",
-   "t2bfbdf4c6d",
-   "te1d8dbae43"
-  ],
-  "t942bc5dff2": [
-   "t4628c3033f",
-   "t2bfbdf4c6d",
-   "te1d8dbae43"
-  ],
-  "tdf4814720d": [
-   "t41d21033a2",
-   "tca918c8582",
-   "te7f5cfa37d"
-  ],
-  "ta660276767": [
-   "t41d21033a2",
-   "tca918c8582",
-   "te7f5cfa37d"
-  ],
-  "t21c3ce9474": [
-   "t41d21033a2",
-   "tca918c8582",
-   "te7f5cfa37d"
-  ],
-  "t7858d24964": [
-   "t675971460c",
-   "t5744f269c4"
-  ],
-  "te44e44d9d0": [
-   "t675971460c",
-   "t5744f269c4"
-  ],
-  "t7669eaa589": [
-   "t675971460c",
-   "t5744f269c4"
-  ],
-  "t88b713666f": [
-   "t7839407b5d",
-   "t98d9d70811",
-   "tdf432c1915"
-  ],
-  "tf9293a6900": [
-   "t7839407b5d",
-   "t98d9d70811",
-   "tdf432c1915"
-  ],
-  "tdc63e9e25e": [
-   "t7839407b5d",
-   "t98d9d70811",
-   "tdf432c1915"
-  ],
-  "t8e7afac434": [
-   "t7839407b5d",
-   "t98d9d70811",
-   "tdf432c1915"
-  ],
-  "t085db4713d": [
-   "t7839407b5d",
-   "t98d9d70811",
-   "tdf432c1915"
-  ],
-  "t8dc7c27537": [
-   "t7839407b5d",
-   "t98d9d70811",
-   "tdf432c1915"
-  ],
-  "t4ff5390792": [
-   "t9ac55aca15",
-   "tc0c87712c9",
-   "tc9ef75469b"
-  ],
-  "tcd3cb948df": [
-   "t9ac55aca15",
-   "tc0c87712c9",
-   "tc9ef75469b"
-  ],
-  "t3c3c0a96f0": [
-   "t9ac55aca15",
-   "tc0c87712c9",
-   "tc9ef75469b"
-  ],
-  "t3deae2e1d3": [
-   "t9ac55aca15",
-   "tc0c87712c9",
-   "tc9ef75469b"
-  ],
-  "ted60b13565": [
-   "t9ac55aca15",
-   "tc0c87712c9",
-   "tc9ef75469b"
-  ]
- }
+  "exam": "appsc-group-2",
+  "why": "25 Dec 2026: syllabus expanded to full official topics; saved progress moves to the expanded topics.",
+  "moved": {
+    "t5afb56b16b": [
+      "t1106051d0c",
+      "t73549abb6b",
+      "t29c03ca2c2",
+      "tc3164ba3dd",
+      "tb99e8f1f27",
+      "t6ccbdb3f50",
+      "tfc2ec5776d"
+    ],
+    "te3f0a2735f": [
+      "t1106051d0c",
+      "t73549abb6b",
+      "t29c03ca2c2",
+      "tc3164ba3dd",
+      "tb99e8f1f27",
+      "t6ccbdb3f50",
+      "tfc2ec5776d"
+    ],
+    "t91b0e39742": [
+      "t1106051d0c",
+      "t73549abb6b",
+      "t29c03ca2c2",
+      "tc3164ba3dd",
+      "tb99e8f1f27",
+      "t6ccbdb3f50",
+      "tfc2ec5776d"
+    ],
+    "tf2d53698b2": [
+      "t1106051d0c",
+      "t73549abb6b",
+      "t29c03ca2c2",
+      "tc3164ba3dd",
+      "tb99e8f1f27",
+      "t6ccbdb3f50",
+      "tfc2ec5776d"
+    ],
+    "t37f3e30b3f": [
+      "te370f5c7bf",
+      "t72bff11923",
+      "t77419091e2"
+    ],
+    "t6a82f12cbd": [
+      "te370f5c7bf",
+      "t72bff11923",
+      "t77419091e2"
+    ],
+    "td86847e5df": [
+      "te370f5c7bf",
+      "t72bff11923",
+      "t77419091e2"
+    ],
+    "tcb281c4d05": [
+      "t4628c3033f",
+      "t2bfbdf4c6d",
+      "te1d8dbae43"
+    ],
+    "t4684a45760": [
+      "t4628c3033f",
+      "t2bfbdf4c6d",
+      "te1d8dbae43"
+    ],
+    "t942bc5dff2": [
+      "t4628c3033f",
+      "t2bfbdf4c6d",
+      "te1d8dbae43"
+    ],
+    "tdf4814720d": [
+      "t41d21033a2",
+      "tca918c8582",
+      "te7f5cfa37d"
+    ],
+    "ta660276767": [
+      "t41d21033a2",
+      "tca918c8582",
+      "te7f5cfa37d"
+    ],
+    "t21c3ce9474": [
+      "t41d21033a2",
+      "tca918c8582",
+      "te7f5cfa37d"
+    ],
+    "t7858d24964": [
+      "t675971460c",
+      "t5744f269c4"
+    ],
+    "te44e44d9d0": [
+      "t675971460c",
+      "t5744f269c4"
+    ],
+    "t7669eaa589": [
+      "t675971460c",
+      "t5744f269c4"
+    ],
+    "t88b713666f": [
+      "t7839407b5d",
+      "t98d9d70811",
+      "tdf432c1915"
+    ],
+    "tf9293a6900": [
+      "t7839407b5d",
+      "t98d9d70811",
+      "tdf432c1915"
+    ],
+    "tdc63e9e25e": [
+      "t7839407b5d",
+      "t98d9d70811",
+      "tdf432c1915"
+    ],
+    "t8e7afac434": [
+      "t7839407b5d",
+      "t98d9d70811",
+      "tdf432c1915"
+    ],
+    "t085db4713d": [
+      "t7839407b5d",
+      "t98d9d70811",
+      "tdf432c1915"
+    ],
+    "t8dc7c27537": [
+      "t7839407b5d",
+      "t98d9d70811",
+      "tdf432c1915"
+    ],
+    "t4ff5390792": [
+      "t9ac55aca15",
+      "tc0c87712c9",
+      "tc9ef75469b"
+    ],
+    "tcd3cb948df": [
+      "t9ac55aca15",
+      "tc0c87712c9",
+      "tc9ef75469b"
+    ],
+    "t3c3c0a96f0": [
+      "t9ac55aca15",
+      "tc0c87712c9",
+      "tc9ef75469b"
+    ],
+    "t3deae2e1d3": [
+      "t9ac55aca15",
+      "tc0c87712c9",
+      "tc9ef75469b"
+    ],
+    "ted60b13565": [
+      "t9ac55aca15",
+      "tc0c87712c9",
+      "tc9ef75469b"
+    ]
+  }
 }

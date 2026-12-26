@@ -1,19 +1,19 @@
-# Kalpa Labs org chart (101 roles, 13 departments)
+# Kalpa Labs org chart (107 roles, 13 departments)
 
 | Department | Roles | Gate (reviewer) |
 |---|---|---|
 | Executive and PMO | 5 | Gatekeeper board |
 | Product | 8 | Product reviewer |
-| R&D (money research) | 7 | R&D reviewer |
+| R&D (money research) | 9 | R&D reviewer |
 | Engineering | 16 | Code reviewer |
 | Quality assurance | 5 | Regression gatekeeper |
 | Security | 7 | Application security reviewer |
-| Design | 8 | Design critic |
+| Design | 10 | Design critic |
 | Content | 9 | Fact checker |
-| Marketing | 14 | Marketing reviewer |
+| Marketing | 15 | Marketing reviewer |
 | Sales | 7 | Deal desk |
 | Customer | 6 | Customer reviewer |
-| Finance | 5 | Internal auditor |
+| Finance | 6 | Internal auditor |
 | Legal and compliance | 4 | Compliance officer |
 
 ## Executive and PMO
@@ -40,6 +40,8 @@
 - **Revenue modeller** (`rnd-revenue-modeller`, advice): Builds the expected-revenue case for an idea from real data only.
 - **Prototype engineer** (`rnd-prototype`, code): Builds the smallest working spike to test an idea.
 - **Experiment designer** (`rnd-experiment`, reasoning): Designs A/B or smoke tests with a success threshold set before the test.
+- **Statistician** (`rnd-statistician`, reasoning): Tests whether a number we are about to believe could be chance.
+- **Tool evaluator** (`rnd-tool-evaluator`, reasoning): Decides whether a tool, repo or model earns a place at Kalpa.
 - **R&D reviewer** (`rnd-gate`, review): Kills ideas with no evidence; only the best scored ideas go to build.
 
 ## Engineering
@@ -85,6 +87,8 @@
 - **UX writer** (`design-ux-writer`, copy): Writes button text, errors and empty states in plain words.
 - **Typography specialist** (`design-typography`, copy): Picks and checks fonts, sizes and line lengths for every script.
 - **Design critic** (`design-critic`, review): Independent design review before anything ships.
+- **First-time visitor** (`design-first-visitor`, review): Reads a page as a stranger would and says where they would stop or not trust it.
+- **Chart specialist** (`design-charts`, review): Checks that charts and number cards are honest and read correctly in three seconds.
 
 ## Content
 - **Copywriter** (`content-copywriter`, copy): Writes product pages, listings and offers that a layman understands.
@@ -100,6 +104,7 @@
 ## Marketing
 - **SEO specialist** (`mkt-seo`, mkt_copy): Plans and writes pages to the 20-item SEO checklist.
 - **AI search (GEO) specialist** (`mkt-geo`, mkt_copy): Makes pages easy for AI answer engines to cite (llms.txt, FAQs, facts).
+- **Store listing specialist** (`mkt-store-listing`, mkt_copy): Makes store listings easy to find and clear in five seconds, inside store rules.
 - **Instagram manager** (`mkt-social-instagram`, mkt_script): Plans carousels and reels for Instagram.
 - **YouTube manager** (`mkt-social-youtube`, mkt_reel): Plans Shorts and long videos with titles and thumbnails.
 - **X manager** (`mkt-social-x`, mkt_hooks): Writes posts and threads for X.
@@ -132,6 +137,7 @@
 
 ## Finance
 - **FP&A analyst** (`fin-fpa`, advice): Unit economics, break-even and cash forecast per product.
+- **AI cost advisor** (`fin-ai-cost`, reasoning): Finds AI spending a customer can cut, in the right order, for Ledger Peaks.
 - **Bookkeeper** (`fin-bookkeeper`, extract): Records money in and out each week.
 - **Billing and refunds** (`fin-billing`, extract): Reconciles Razorpay and PayPal payments, refunds and invoices.
 - **Tax (GST and VAT)** (`fin-tax`, legal): Tracks GST, VAT and income tax rules for sales worldwide.

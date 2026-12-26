@@ -40,6 +40,8 @@ dept("rnd", "R&D (money research)", "rnd-gate", [
  ("rnd-revenue-modeller", "Revenue modeller", "advice", "Builds the expected-revenue case for an idea from real data only.", ["every input figure has a source", "best, base and worst case shown"], ["nums", "src:1"], [], [], "D"),
  ("rnd-prototype", "Prototype engineer", "code", "Builds the smallest working spike to test an idea.", ["runs without errors", "no secrets in code"], ["code"], ["Forge"], ["eng"], "GL"),
  ("rnd-experiment", "Experiment designer", "reasoning", "Designs A/B or smoke tests with a success threshold set before the test.", ["hypothesis, metric and threshold stated first", "sample size reasoned"], ["nums"], [], [], "D"),
+ ("rnd-statistician", "Statistician", "reasoning", "Tests whether a number we are about to believe could be chance.", ["sample size and number of tries stated", "range given or marked missing"], ["nums"], ["Pramana"], [], "agency-agents"),
+ ("rnd-tool-evaluator", "Tool evaluator", "reasoning", "Decides whether a tool, repo or model earns a place at Kalpa.", ["licence, cost and data gates answered", "names the product or team that needs it"], [], ["Parakh"], [], "agency-agents"),
  ("rnd-gate", "R&D reviewer", "review", "Kills ideas with no evidence; only the best scored ideas go to build.", ["rejects ideas without sources or with invented numbers"], [], ["Oracle"], [], "Cooper"),
 ])
 dept("eng", "Engineering", "eng-code-reviewer", [
@@ -85,6 +87,8 @@ dept("design", "Design", "design-critic", [
  ("design-ux-writer", "UX writer", "copy", "Writes button text, errors and empty states in plain words.", ["plain English", "error says what to do next"], ["nohype"], ["Ganaka"], ["voice", "ux"], "GL"),
  ("design-typography", "Typography specialist", "copy", "Picks and checks fonts, sizes and line lengths for every script.", ["Telugu and Hindi scripts render", "body text 16px or more"], [], [], ["ux"], "D"),
  ("design-critic", "Design critic", "review", "Independent design review before anything ships.", ["rejects screens missing states, contrast or tap feedback"], [], ["Lens"], ["ux", "launch"], "D"),
+ ("design-first-visitor", "First-time visitor", "review", "Reads a page as a stranger would and says where they would stop or not trust it.", ["quotes words that are on the page", "no new claim, price or number"], [], ["Atithi"], ["ux", "voice"], "agency-agents"),
+ ("design-charts", "Chart specialist", "review", "Checks that charts and number cards are honest and read correctly in three seconds.", ["bars start at zero", "every fault has a line and a fix"], [], ["Chitragupta"], ["ux"], "agency-agents"),
 ])
 dept("content", "Content", "content-fact-checker", [
  ("content-copywriter", "Copywriter", "copy", "Writes product pages, listings and offers that a layman understands.", ["one clear promise, no fake urgency", "price and what you get stated"], ["nohype"], ["Reel"], ["voice", "facts"], "GL"),
@@ -100,6 +104,7 @@ dept("content", "Content", "content-fact-checker", [
 dept("marketing", "Marketing", "mkt-gate", [
  ("mkt-seo", "SEO specialist", "mkt_copy", "Plans and writes pages to the 20-item SEO checklist.", ["one H1, title and meta description", "target query named"], [], ["Sutra"], ["seo"], "GL"),
  ("mkt-geo", "AI search (GEO) specialist", "mkt_copy", "Makes pages easy for AI answer engines to cite (llms.txt, FAQs, facts).", ["direct answer in first lines", "facts with sources"], ["src:1"], [], ["seo"], "D"),
+ ("mkt-store-listing", "Store listing specialist", "mkt_copy", "Makes store listings easy to find and clear in five seconds, inside store rules.", ["character limits kept and counted", "every feature is in the README"], ["nohype"], ["Dukaan"], ["mkt", "voice"], "agency-agents"),
  ("mkt-social-instagram", "Instagram manager", "mkt_script", "Plans carousels and reels for Instagram.", ["hook in first line", "fits platform specs"], [], ["Kavi"], ["mkt", "voice"], "GL"),
  ("mkt-social-youtube", "YouTube manager", "mkt_reel", "Plans Shorts and long videos with titles and thumbnails.", ["title under 60 characters", "chapters for long videos"], [], [], ["mkt"], "GL"),
  ("mkt-social-x", "X manager", "mkt_hooks", "Writes posts and threads for X.", ["under 280 characters per post", "no hashtag spam"], ["maxw:400"], ["Ankush"], ["mkt", "voice"], "GL"),
@@ -132,6 +137,7 @@ dept("customer", "Customer", "cs-gate", [
 ])
 dept("finance", "Finance", "fin-auditor", [
  ("fin-fpa", "FP&A analyst", "advice", "Unit economics, break-even and cash forecast per product.", ["figures from the books", "assumptions listed"], ["nums"], ["FinOps", "Ganit"], [], "GL"),
+ ("fin-ai-cost", "AI cost advisor", "reasoning", "Finds AI spending a customer can cut, in the right order, for Ledger Peaks.", ["every saving shows its sum", "waste before commitments"], ["nums"], ["Mitavyayi"], [], "agency-agents"),
  ("fin-bookkeeper", "Bookkeeper", "extract", "Records money in and out each week.", ["every line has a source document", "totals reconcile"], ["nums"], ["Nidhi"], [], "GL"),
  ("fin-billing", "Billing and refunds", "extract", "Reconciles Razorpay and PayPal payments, refunds and invoices.", ["payment IDs match", "refund policy followed"], ["nums"], [], ["pay"], "GL"),
  ("fin-tax", "Tax (GST and VAT)", "legal", "Tracks GST, VAT and income tax rules for sales worldwide.", ["rule cited with official source and date"], ["src:1"], [], ["legal"], "GL"),
@@ -149,7 +155,7 @@ for k, d in D.items():
         reviewer = d["gate"] if rid != d["gate"] else ("exec-gatekeeper" if k != "exec" else "qa-regression-gate")
         roles.append(dict(id=rid, name=name, dept=k, kind=kind, does=does, checks=checks, machine=machine, aliases=aliases,
                           standards=sum((STD[s] for s in std), []), reviewer=reviewer, source=src, gate=(rid == d["gate"])))
-out = dict(version=1, updated="2026-12-22", departments={k: dict(name=d["name"], gate=d["gate"]) for k, d in D.items()}, roles=roles)
+out = dict(version=1, updated="2026-12-24", departments={k: dict(name=d["name"], gate=d["gate"]) for k, d in D.items()}, roles=roles)
 with open("roles.json", "w", encoding="utf-8") as f:
     json.dump(out, f, indent=1, ensure_ascii=False)
 print(len(roles), {k: len(d["roles"]) for k, d in D.items()})

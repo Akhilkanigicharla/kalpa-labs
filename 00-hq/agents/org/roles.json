@@ -1,6 +1,6 @@
 {
  "version": 1,
- "updated": "2026-12-22",
+ "updated": "2026-12-24",
  "departments": {
   "exec": {
    "name": "Executive and PMO",
@@ -458,6 +458,46 @@
    "standards": [],
    "reviewer": "rnd-gate",
    "source": "D",
+   "gate": false
+  },
+  {
+   "id": "rnd-statistician",
+   "name": "Statistician",
+   "dept": "rnd",
+   "kind": "reasoning",
+   "does": "Tests whether a number we are about to believe could be chance.",
+   "checks": [
+    "sample size and number of tries stated",
+    "range given or marked missing"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [
+    "Pramana"
+   ],
+   "standards": [],
+   "reviewer": "rnd-gate",
+   "source": "agency-agents",
+   "gate": false
+  },
+  {
+   "id": "rnd-tool-evaluator",
+   "name": "Tool evaluator",
+   "dept": "rnd",
+   "kind": "reasoning",
+   "does": "Decides whether a tool, repo or model earns a place at Kalpa.",
+   "checks": [
+    "licence, cost and data gates answered",
+    "names the product or team that needs it"
+   ],
+   "machine": [],
+   "aliases": [
+    "Parakh"
+   ],
+   "standards": [],
+   "reviewer": "rnd-gate",
+   "source": "agency-agents",
    "gate": false
   },
   {
@@ -1338,6 +1378,56 @@
    "gate": true
   },
   {
+   "id": "design-first-visitor",
+   "name": "First-time visitor",
+   "dept": "design",
+   "kind": "review",
+   "does": "Reads a page as a stranger would and says where they would stop or not trust it.",
+   "checks": [
+    "quotes words that are on the page",
+    "no new claim, price or number"
+   ],
+   "machine": [],
+   "aliases": [
+    "Atithi"
+   ],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md",
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "design-critic",
+   "source": "agency-agents",
+   "gate": false
+  },
+  {
+   "id": "design-charts",
+   "name": "Chart specialist",
+   "dept": "design",
+   "kind": "review",
+   "does": "Checks that charts and number cards are honest and read correctly in three seconds.",
+   "checks": [
+    "bars start at zero",
+    "every fault has a line and a fix"
+   ],
+   "machine": [],
+   "aliases": [
+    "Chitragupta"
+   ],
+   "standards": [
+    "00-hq/design/UX-PATTERNS.md",
+    "00-hq/design/DESIGN-POLISH.md",
+    "00-hq/design/DESIGN-SYSTEM.md",
+    "00-hq/design/MOTION-20.md"
+   ],
+   "reviewer": "design-critic",
+   "source": "agency-agents",
+   "gate": false
+  },
+  {
    "id": "content-copywriter",
    "name": "Copywriter",
    "dept": "content",
@@ -1586,6 +1676,31 @@
    ],
    "reviewer": "mkt-gate",
    "source": "D",
+   "gate": false
+  },
+  {
+   "id": "mkt-store-listing",
+   "name": "Store listing specialist",
+   "dept": "marketing",
+   "kind": "mkt_copy",
+   "does": "Makes store listings easy to find and clear in five seconds, inside store rules.",
+   "checks": [
+    "character limits kept and counted",
+    "every feature is in the README"
+   ],
+   "machine": [
+    "nohype"
+   ],
+   "aliases": [
+    "Dukaan"
+   ],
+   "standards": [
+    "00-hq/marketing/swarm/research/team-v3-2026-12-18.md",
+    ".claude/skills/humanizer/SKILL.md",
+    "00-hq/design/BRAND-WORDS.md"
+   ],
+   "reviewer": "mkt-gate",
+   "source": "agency-agents",
    "gate": false
   },
   {
@@ -2150,6 +2265,27 @@
    "standards": [],
    "reviewer": "fin-auditor",
    "source": "GL",
+   "gate": false
+  },
+  {
+   "id": "fin-ai-cost",
+   "name": "AI cost advisor",
+   "dept": "finance",
+   "kind": "reasoning",
+   "does": "Finds AI spending a customer can cut, in the right order, for Ledger Peaks.",
+   "checks": [
+    "every saving shows its sum",
+    "waste before commitments"
+   ],
+   "machine": [
+    "nums"
+   ],
+   "aliases": [
+    "Mitavyayi"
+   ],
+   "standards": [],
+   "reviewer": "fin-auditor",
+   "source": "agency-agents",
    "gate": false
   },
   {

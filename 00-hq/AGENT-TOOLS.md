@@ -81,7 +81,7 @@ Kept 2 of 6 skills, because they caught what Superpowers missed (details: `00-hq
 
 ## 13. Reel tools, 24 Dec 2026 (`00-hq/research/reels-2026-12-24.md`)
 - **Already in use:** grill-me (mattpocock/skills), humanizer (pin stays at 3.1.0, see THIRD_PARTY.md), 12 role playbooks from agency-agents, our own `video-watch` (does what claude-video-vision does).
-- **For the next motion job, read only:** the shot cards in video-shotcraft (Apache-2.0), greensock/gsap-skills (MIT) and iart-ai/motion-skills (MIT). Nothing vendored; the trial is A611.
+- **Built in the same day (Akhil: "use them all where ever they add value"):** shots from video-shotcraft and pacing from motion-skills in the video maker (A612), gsap-skills' performance rules as the `layout-motion` page check (A614), six more agency-agents roles (A613). Where each went: `00-hq/research/reel-tools-built-2026-12-24.md`.
 - **Not adopted:** context-mode (Elastic License 2.0, so never inside a product we sell; it also keeps session memory of its own, rule 12), claude-mem (dropped 13 Nov, A207), rea (reverse-engineers other people's apps), Remotion skills (company licence above 3 people; we use HyperFrames), ElevenLabs sound effects (no commercial use on the free plan; we use `social/sfx.py`).
 - **MT5's own MCP server:** real, but it includes `trade_send_market_order` and a shell. Stays unconnected; rule of 17 Dec unchanged.
 

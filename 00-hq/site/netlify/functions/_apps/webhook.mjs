@@ -18,7 +18,7 @@
 import { createHmac, timingSafeEqual } from "node:crypto";
 import { product } from "./pay-core.mjs";
 import { recordSale, endSale, getSale } from "./sales.mjs";
-import { paypalKeys } from "./paypal.mjs";
+import { paypalKeys, captureMatches } from "./paypal.mjs";
 import { dodoKeys, dodoProduct, dodoWebhookOk, toPid, DODO_PAY_ID } from "./dodo.mjs";
 
 export const MAX_BODY = 64_000;
@@ -61,9 +61,9 @@ export async function razorpayAppWebhook(req, { env = process.env, store = null,
   try {
     if (ev.event === "payment.captured" || ev.event === "order.paid") {
       if (!item) return json(200, { result: "not_an_app" });   // a kit or anything else: the kit webhook handles it
-      const ok = pay.status === "captured" && pay.amount === item.amount && pay.currency === item.currency;
+      const ok = pay.status === "captured" && (pay.amount === item.amount || (order.id && pay.order_id === order.id && pay.amount === order.amount) || (item.was || []).includes(pay.amount)) && pay.currency === item.currency;
       if (!ok) { log("app_payment_review", { pid, item: id }); return json(200, { result: "review" }); }
-      await recordSale({ pid, item: id, provider: "razorpay", amount: item.amount, currency: item.currency, mode: test }, { store, env, fetchImpl, now });
+      await recordSale({ pid, item: id, provider: "razorpay", amount: pay.amount, currency: item.currency, mode: test }, { store, env, fetchImpl, now });
       return json(200, { result: "sale" });
     }
     if (ev.event === "refund.created" || ev.event === "refund.processed" || ev.event === "payment.dispute.lost") {
@@ -81,7 +81,8 @@ export async function razorpayAppWebhook(req, { env = process.env, store = null,
 
 const PP_HEADERS = ["paypal-auth-algo", "paypal-cert-url", "paypal-transmission-id", "paypal-transmission-sig", "paypal-transmission-time"];
 
-async function paypalVerified(req, ev, k, webhookId, fetchImpl) {
+// raw = the event exactly as PayPal sent it: PayPal signs those bytes, and a parsed and rewritten copy can differ (numbers, \u escapes).
+async function paypalVerified(req, raw, k, webhookId, fetchImpl) {
   const h = Object.fromEntries(PP_HEADERS.map((n) => [n, String(req.headers.get(n) || "")]));
   if (PP_HEADERS.some((n) => !h[n] || h[n].length > 2000)) return false;
   try {
@@ -92,8 +93,8 @@ async function paypalVerified(req, ev, k, webhookId, fetchImpl) {
     if (!t.ok || !tj.access_token) return false;
     const r = await fetchImpl(`${k.base}/v1/notifications/verify-webhook-signature`, { method: "POST", signal: AbortSignal.timeout(6000),
       headers: { authorization: `Bearer ${tj.access_token}`, "content-type": "application/json" },
-      body: JSON.stringify({ auth_algo: h["paypal-auth-algo"], cert_url: h["paypal-cert-url"], transmission_id: h["paypal-transmission-id"],
-        transmission_sig: h["paypal-transmission-sig"], transmission_time: h["paypal-transmission-time"], webhook_id: webhookId, webhook_event: ev }) });
+      body: `${JSON.stringify({ auth_algo: h["paypal-auth-algo"], cert_url: h["paypal-cert-url"], transmission_id: h["paypal-transmission-id"],
+        transmission_sig: h["paypal-transmission-sig"], transmission_time: h["paypal-transmission-time"], webhook_id: webhookId }).slice(0, -1)},"webhook_event":${raw.trim()}}` });
     const j = await r.json().catch(() => ({}));
     return r.ok && j.verification_status === "SUCCESS";
   } catch { return false; }
@@ -112,13 +113,13 @@ export async function paypalAppWebhook(req, { env = process.env, store = null, f
   let ev;
   try { ev = JSON.parse(raw); } catch { return json(400, { error: "Not JSON." }); }
   if (!ev || typeof ev.event_type !== "string" || !ev.resource) return json(400, { error: "Not an event." });
-  if (!await paypalVerified(req, ev, k, webhookId, fetchImpl)) return json(401, { error: "Bad signature." });
+  if (!await paypalVerified(req, raw, k, webhookId, fetchImpl)) return json(401, { error: "Bad signature." });
   const res = ev.resource;
   try {
     if (ev.event_type === "PAYMENT.CAPTURE.COMPLETED") {
       const item = product(String(res.custom_id || ""));
       if (!item || !/^[A-Z0-9]{8,40}$/.test(String(res.id || ""))) return json(200, { result: "not_an_app" });
-      const ok = res.status === "COMPLETED" && res.amount && res.amount.currency_code === item.currency && res.amount.value === (item.amount / 100).toFixed(2);
+      const ok = res.status === "COMPLETED" && captureMatches(res, item);
       if (!ok) { log("app_payment_review", { pid: `pp_${res.id}`, item: res.custom_id }); return json(200, { result: "review" }); }
       await recordSale({ pid: `pp_${res.id}`, item: res.custom_id, provider: "paypal", amount: item.amount, currency: item.currency, mode: k.mode }, { store, env, fetchImpl, now });
       return json(200, { result: "sale" });

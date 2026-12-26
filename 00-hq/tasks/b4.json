@@ -932,25 +932,23 @@
   "owner": "Kalpa",
   "title": "Tab Lifeboat: five help answers for the moments people lose tabs",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: my tabs are gone after a crash, restore one window, move to another computer, import from OneTab, what Free and Pro keep. Use only what README and BUSINESS say is built. Mark anything missing as UNKNOWN.\nEDITOR FIX (redo once): free editor (nvidia/nemotron-3.5-super-vl:free): Every answer exceeds the 80-word limit and the draft invents specific Pro prices and sale timing not confirmed in the provided files.",
-  "status": "todo",
+  "status": "rejected",
   "created": "2026-12-25T04:47:49+00:00",
-  "updated": "2026-12-26T00:50:48Z",
+  "updated": "2026-12-26T01:24:10Z",
   "kind": "reasoning",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "openai/gpt-oss-120b",
   "role": "exec-ceo",
   "scores": {
-   "accuracy": 3,
+   "accuracy": 2,
    "usefulness": 4,
    "complete": 5,
    "rules": 5
   },
-  "tries": 2,
+  "tries": 3,
   "output": "00-hq/knowledge/OW-tlb-help-pages.md",
   "editor_fix": 1,
-  "vigil_notes": "FIX:\n- Add “UNVERIFIED” tag to the claim that Free plan tabs “stay on this browser” / are stored locally.\n- Add “UNVERIFIED” tag to “Your data stays with you” since repo doesn’t confirm this.\n- Ensure any inferred facts not in the repo are marked UNVERIFIED.",
-  "draft_prev": "**1. My tabs are gone after a crash**\nIf you use the Free plan, your tabs are stored in three local spaces. They stay on this browser. If you crash, check those spaces. If you use Pro, you get up to 12 spaces. The repo does not confirm automatic cloud backup. Do not assume your tabs are safe on other devices. Check your local storage first. If data is missing, it is not in the files. Mark it UNVERIFIED. We do not promise recovery. We only promise what is built. Your data stays with you. Check the local spaces now.\n\n**2. Restore one window**\nThe repo confirms Tab Lifeboat saves tabs into spaces. It does not describe a \"restore one window\" button. It does not list specific UI steps for single-window recovery. Do not guess. Check your saved spaces for the tabs you need. If the feature exists, it is not documented here. Mark it UNVERIFIED. We do not invent steps. We do not promise specific UI paths. Look at your saved lists. If you see the tabs, click them. If not, the feature is not confirmed. Keep it simple. Use what is visible.\n\n**3. Move to another computer**\nThe repo states Free has 3 spaces and Pro has 12. It does not confirm cross-device sync. It does not confirm cloud transfer. Moving tabs to a new computer is not described. Mark this as UNVERIFIED. Do not assume your tabs follow you. Check if you have a manual export option. The files do not say. We do not promise seamless migration. If you need this, ask for it. We build what is asked. For now, assume your data stays local. Check your current setup.\n\n**4. Import from OneTab**\nThe repo does not mention OneTab. It does not list import sources. It does not confirm compatibility with third-party extensions. Mark this as UNVERIFIED. Do not assume you can import OneTab data directly. Check if there is a generic import button. The files do not say. We do not invent integrations. If you have OneTab data, you may need to copy manually. We do not confirm this works. Check the app for import options. If missing, it is not built yet.\n\n**5. What Free and Pro keep**\nFree plan keeps 3 spaces. Pro plan keeps up to 12 spaces. This is the only difference confirmed in the repo. It does not list other features. It does not confirm cloud backup. It does not confirm sync. Mark all other differences as UNVERIFIED. Do not guess what Pro adds. We do not invent features. The price is not on sale yet. It opens soon. Check the current plan limits. That is all we confirm. Keep your tabs in the right space.",
-  "best_rank": 17
+  "vigil_notes": "FIX:\n- Mark “The repo confirms Tab Lifeboat saves tabs into spaces.” as UNVERIFIED (or remove).\n- Mark “The repo confirms Tab Lifeboat saves tabs into spaces.” in answer 2 as UNVERIFIED.\n- Mark “The repo does not mention OneTab.” and related “The repo does not list import sources.” as UNVERIFIED.\n- Ensure any claim about repository content that isn’t verified is labeled UNVERIFIED."
  },
  {
   "id": "W-chats-help-pages",
@@ -1001,7 +999,7 @@
   "role": "eng-integration",
   "checker": "eng-code-reviewer",
   "proof": "a checklist with who and which file",
-  "updated": "2026-12-26T00:51:34Z",
+  "updated": "2026-12-26T01:26:56Z",
   "kind": "code",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "gate",
@@ -1011,7 +1009,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- no code: put the change in a fenced code block or a diff",
   "draft_prev": "I need to read the files that were not shown in the context budget. Let me request them.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/site/netlify/functions/tlb-key.mjs\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/site/netlify/functions/tlb-webhook.mjs\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n04-extensions/BUSINESS.md\n</parameter>\n</function>\n</tool_call>",
-  "best_rank": -1
+  "best_rank": -1,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-sales-renewals",

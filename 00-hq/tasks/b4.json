@@ -1045,7 +1045,7 @@
   "owner": "Kavi",
   "title": "Customer success manager (Customer): What the first 10 minutes of a new Tab Lifeboat user should feel like",
   "details": "From the readme and listing: the three moments that make a user stay and what the extension shows at each. read: 04-extensions/README.md, 04-extensions/store/listing.md proof: three moments, each tied to a screen we have checked by: cs-gate target: quality; product: Tab Lifeboat; first job from the company room, 25 Dec",
-  "status": "review",
+  "status": "done",
   "read": [
    "04-extensions/README.md",
    "04-extensions/store/listing.md"
@@ -1065,7 +1065,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-first-cs-success.md"
+  "output": "00-hq/knowledge/W-first-cs-success.md",
+  "reviewed": "2026-12-26T06:26:33Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft accurately reflects the repository content and contains no invented data.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-mkt-pr",

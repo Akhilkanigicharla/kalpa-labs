@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T09:55:58Z",
+ "at": "2026-12-26T10:06:30Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -694,7 +694,7 @@
    "role": "cs-support",
    "dept": "customer",
    "stars": 3.0,
-   "n": 6,
+   "n": 7,
    "rejected": 6
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T09:55:58Z",
+ "updated": "2026-12-26T10:06:30Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -867,7 +867,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.47,
+   "score": 3.48,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -1287,7 +1287,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.32,
+   "score": 3.33,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1479,7 +1479,7 @@
    "tasks": 19,
    "good": 19,
    "stars": 4.5,
-   "score": 4.45,
+   "score": 4.46,
    "rank_score": 0.8318,
    "provisional": false,
    "action": "keep",
@@ -1848,11 +1848,11 @@
   "cs-support": {
    "name": "Support agent",
    "dept": "customer",
-   "tasks": 6,
-   "good": 0,
+   "tasks": 7,
+   "good": 1,
    "stars": 3.0,
-   "score": 3.06,
-   "rank_score": 0.0,
+   "score": 3.17,
+   "rank_score": 0.0257,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2141,7 +2141,7 @@
   "content": 0.66,
   "marketing": 0.61,
   "sales": 0.599,
-  "customer": 0.478,
+  "customer": 0.516,
   "finance": 0.5,
   "legal": 0.7
  }

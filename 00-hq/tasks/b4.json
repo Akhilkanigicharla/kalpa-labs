@@ -1201,7 +1201,7 @@
   "owner": "Dukaan",
   "title": "Store listing check: Tab Lifeboat on the Chrome Web Store",
   "details": "Follow your SOP for our Chrome listing.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "04-extensions/store/listing.md",
    "04-extensions/README.md"
@@ -1212,12 +1212,15 @@
   "playbook": "store-listing",
   "kind": "mkt_copy",
   "context_chars": 30000,
-  "updated": "2026-12-26T14:51:07Z",
-  "judge_misses": 0,
-  "last_error": "vigil unavailable",
-  "held_draft": [
-   "Now:\nMissing words:\n- tab manager: missing\n- session manager: missing\n- tab groups: in the text\n- auto-save: in the title\n- restore tabs: in the title\n- no account: in the text\n\nPictures:\n1. `screenshot-1-save`: Proves \"Every tab, saved in one click.\"\n2. `screenshot-2-proof`: Proves \"Saved every 5 minutes, by itself.\"\n3. `screenshot-3-import`: Proves \"Move in from any tab saver.\"\n4. `screenshot-4-share`: Proves \"Send a tab group to a friend.\" (Note: Current caption in `listing.md` for #4 refers to notes, but the file states this screenshot is for sharing. Use the sharing caption).\n5. `screenshot-5-private`: Proves \"Your tabs stay on your computer.\"\n*Note: Screenshot 1 and 2 both address the \"saving\" aspect; ensure the visual distinction between manual and automatic saving is clear.*\n\nNew title (46 characters):\nTab Lifeboat: Auto-save & Restore Tab Sessions\n\nNew short text (124 characters):\nNever lose tabs to crashes or updates. Auto-saves windows and groups every 5 minutes. One-click restore. No account needed.\n\nNew first 3 lines:\nA crash or update shouldn't wipe your day's work.\nTab Lifeboat keeps a copy of your tabs on your computer, always.\nRestore everything in one click—no account required.\n\nTest first:\nUpdate the title to include \"Tab Sessions\" to capture \"session manager\" search intent. Watch organic search impressions in the Chrome Developer Dashboard for 2 weeks.\n\nSources: `04-extensions/store/listing.md`, `04-extensions/README.md`",
-   "gemma-4-26b-a4b-it"
-  ]
+  "updated": "2026-12-26T15:20:43Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/R-b4-store-listing-20261226.md"
  }
 ]

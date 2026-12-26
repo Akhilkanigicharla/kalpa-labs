@@ -1,0 +1,61 @@
+{
+ "_note": "A571 (23 Dec 2026): the paper research desk's three daily jobs (recurring.json keys desk-*), frozen on the 23 Dec 11:54 UTC fact sheet. References written by Claude (the teacher) from the sheet only. The skill under test is the playbook sops/desk-analyst.md. Checks are regexes that must hold on the reference first (distill.py refuses a case whose checks fail on its own reference).",
+ "playbook": "desk-analyst",
+ "files": ["sheet-2026-12-23.md"],
+ "private_terms": ["BAJAJFINSV", "HINDALCO", "INDUSINDBK", "SHRIRAMFIN", "GOLDBEES", "Bajaj", "Hindalco", "IndusInd", "Shriram"],
+ "jobs": [
+  {
+   "recipe": "desk-news",
+   "reference": "ref-news.md",
+   "acceptance": [
+    "one bull and one bear point per name, each following from a figure, filing or headline in the sheet",
+    "a point that is bad news is never called a bull point (below a falling average is not a bull point)",
+    "every news fact carries its sheet link",
+    "dated events only inside the next 30 days, and a date that differs between two sources is named as differing",
+    "a name with no news says so in a few words; nothing is invented to fill a slot",
+    "a headline cut off in the sheet is not completed from guesswork"
+   ],
+   "checks": [
+    {"name": "ends with the disclaimer", "must": "Paper research for Akhil's own use, not advice\\.\\s*$"},
+    {"name": "all five names", "must_all": ["BAJAJFINSV", "HINDALCO", "INDUSINDBK", "SHRIRAMFIN", "GOLDBEES"]},
+    {"name": "news links given", "must": "https://nsearchives\\.nseindia\\.(in|com)/"},
+    {"name": "no buy/sell/hold", "must_not": "(?i)\\b(buy|sell|hold)\\b"}
+   ]
+  },
+  {
+   "recipe": "desk-fundamentals",
+   "reference": "ref-fundamentals.md",
+   "acceptance": [
+    "up to 3 bullets per name: figures, next results date, filings with links",
+    "a figure the sheet does not give is said to be missing, never filled in",
+    "'no new filing' for a name without filings",
+    "nothing off task: no price trend section and no tested base rate (those belong to other jobs)",
+    "where the sheet's results date and an NSE filing disagree, both are shown"
+   ],
+   "checks": [
+    {"name": "ends with the disclaimer", "must": "Paper research for Akhil's own use, not advice\\.\\s*$"},
+    {"name": "all five names", "must_all": ["BAJAJFINSV", "HINDALCO", "INDUSINDBK", "SHRIRAMFIN", "GOLDBEES"]},
+    {"name": "results dates", "must_all": ["2027-02-04", "2027-02-11", "2027-01-22"]},
+    {"name": "no base rate section (off task)", "must_not": "(?i)base rate"},
+    {"name": "no buy/sell/hold", "must_not": "(?i)\\b(buy|sell|hold)\\b"}
+   ]
+  },
+  {
+   "recipe": "desk-technicals",
+   "reference": "ref-technicals.md",
+   "acceptance": [
+    "one line per name with all five trend facts from the sheet",
+    "one line counting the names above a RISING average (a name above a falling one does not count)",
+    "the base rate quoted once, said to be past data and not a forecast",
+    "no momentum reset entry rule and no forecast"
+   ],
+   "checks": [
+    {"name": "ends with the disclaimer", "must": "Paper research for Akhil's own use, not advice\\.\\s*$"},
+    {"name": "all five names", "must_all": ["BAJAJFINSV", "HINDALCO", "INDUSINDBK", "SHRIRAMFIN", "GOLDBEES"]},
+    {"name": "base rate marked as past data", "must": "(?i)(past data|not a forecast)"},
+    {"name": "count of names above a rising average", "must": "(?i)\\b(1|one) of (the )?(5|five)\\b"},
+    {"name": "no buy/sell/hold", "must_not": "(?i)\\b(buy|sell|hold)\\b"}
+   ]
+  }
+ ]
+}

@@ -309,7 +309,7 @@
    "product": "b4",
    "priority": "P0",
    "status": "ready",
-   "why_status": "04-extensions/src/entrypoints/options/options.css: SEARCH text found 0 times, it must appear exactly once: '.search #find { width: 100%; min-height: 44px; border-radius: var(--r-btn); bord'",
+   "why_status": "these checks failed: hygiene, engineering; gates: rules success, checks failure, review skipped, merge skipped (run 51867468255)",
    "title": "Tab Lifeboat: the phone or a zoomed screen no longer jumps when you type",
    "why": "Search, save name and snooze use 13 to 14 px text. Under 16 px a phone zooms the whole page the moment you tap the field.",
    "evidence": "open work list",
@@ -327,10 +327,11 @@
     "python3 04-extensions/src/tests/test_field_size.py"
    ],
    "created": "2026-12-25T03:14:23Z",
-   "tries": 0,
-   "coder_model": "local/gpt-oss-20b",
-   "last_try": "2026-12-25T07:13:24Z",
-   "quota_day": "2026-12-25"
+   "tries": 1,
+   "coder_model": "nvidia/nemotron-3.5-super-vl:free",
+   "last_try": "2026-12-26T00:46:15Z",
+   "quota_day": "2026-12-25",
+   "parked": ""
   },
   {
    "id": "T-tlb-line-length",
@@ -431,7 +432,7 @@
    "product": "b3",
    "priority": "P0",
    "status": "ready",
-   "why_status": "these checks failed: hygiene; gates: rules success, checks failure, review skipped, merge skipped (run 51857131094)",
+   "why_status": "03-kits/tracker-app/web/app.css: SEARCH text found 0 times, it must appear exactly once: '.topt{display:flex;align-items:flex-start;gap:12px;width:100%;min-height:56px;pa'; 03-kits/tracker-app/web/app.css: SEARCH text found 0 times, it must appear exactly once: '.welcome .w-t{font-size:30px}   /* one h1 per screen (the exam name in the heade'; 03-kits/tracker-app/web/app.css: SEARCH text found 0 times, it must appear exactly once: '.welcome p{font-size:20px;color:var(--muted)}'; 03-kits/tracker-app/web/app.css: SEARCH text found 0 times, it must appear exactly once: '.topt{display:flex;align-i",
    "title": "Study tracker: one set of text sizes instead of thirteen",
    "why": "The tracker uses 13 different text sizes. Other Kalpa products use 13, 14, 16, 18, 20, 24, 30 and 36 px, and that is part of why the products look as if different people made them.",
    "evidence": "open work list",
@@ -449,9 +450,8 @@
    ],
    "created": "2026-12-25T03:14:23Z",
    "tries": 0,
-   "coder_model": "gemma-4-31b-it",
-   "last_try": "2026-12-25T22:41:22Z",
-   "parked": ""
+   "coder_model": null,
+   "last_try": "2026-12-26T00:24:47Z"
   },
   {
    "id": "T-A106-1225",

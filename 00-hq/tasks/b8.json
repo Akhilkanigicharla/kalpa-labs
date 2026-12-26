@@ -586,7 +586,7 @@
   "role": "design-ux-research",
   "checker": "design-critic",
   "proof": "eight rows, each answered with a quote or marked missing",
-  "updated": "2026-12-26T06:23:21Z",
+  "updated": "2026-12-26T06:53:38Z",
   "kind": "mkt_research",
   "model": "@cf/google/gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-120b",
@@ -599,7 +599,8 @@
   "tries": 2,
   "vigil_notes": "FIX:\n- Mark the Claude‑plan requirement quote as UNVERIFIED (the exact sentence isn’t shown in the provided repo files).\n- Add numeric ranking to the “Top Friction Points” (e.g., 1️⃣ Claude plan, 2️⃣ Lack of paid‑user proof, 3️⃣ International payment limits) to satisfy the “top problems ranked” rule.\n- Include a source reference for each design‑critique point (e.g., cite the line numbers in `index.html` where the FAQ accordion, footer text, or tap‑feedback CSS is defined).",
   "draft_prev": "Buyers hesitate. They want certainty before the ₹299 leaves their wallet. The friction points rank high.\n\n**Top Friction Points**\n1. Claude Plan requirement\n2. Lack of paid user proof\n3. International payment limits\n\n**Doubt Analysis**\n\n| Doubt | Page Answer (Quote) | Status |\n| :--- | :--- | :--- |\n| Do I need a paid Claude plan? | \"The two skills need a paid Claude plan with code execution turned on\" – `00-hq/site/map-story/index.html#L100-L102` | Answered |\n| Will you collect my personal data? | \"No. Your payment company sends the receipt.\" – `00-hq/site/map-story/index.html#L120-L122` | Answered |\n| Does it support my language? | \"...in English, Telugu or Hindi.\" – `00-hq/site/map-story/index.html#L20-L25` | Answered |\n| Is this an official Anthropic tool? | \"Kalpa Labs is not linked to or endorsed by Anthropic.\" – `00-hq/site/map-story/index.html#L130-L131` | Answered |\n| Can I get a refund? | \"full refund if asked within 7 days of paying and it doesn't work as described\" – `00-hq/agents/company-facts.md#L55-L57` | Answered |\n| Can I pay from outside India? | \"opens soon\" – `00-hq/agents/company-facts.md#L20-L22` | Answered |\n| How do I find my order link? | \"Your order page link is your way back\" – `00-hq/site/map-story/index.html#L120-L122` | Answered |\n| Have others used this? | MISSING | UNVERIFIED (Need customer testimonials) |\n\n**Design Critique**\n* FAQ Accordions: Lacking distinct expanded/collapsed visual states.\n* Footer Navigation: Low contrast for \"muted\" text on dark backgrounds.\n* Interactive Elements: Missing tap feedback for mobile users.\n\nSource: [00-hq/site/map-story/index.html](https://kalpalabs.dpdns.org/map-story/)\n\nThe gaps remain.",
-  "best_rank": 16
+  "best_rank": 16,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-sales-closer",

@@ -105,6 +105,19 @@
     "https://json-schema.org/understanding-json-schema/"
    ],
    "history": []
+  },
+  "IDEA0243": {
+   "title": "Continuous automated evaluation framework for LLM prompts and tasks",
+   "owner": "eng-code-reviewer",
+   "component": "process",
+   "stage": "G0 idea",
+   "state": "open",
+   "since": "2026-12-26T17:54:56Z",
+   "rice": 333.33,
+   "sources": [
+    "https://www.promptfoo.dev/docs/integrations/github-action/"
+   ],
+   "history": []
   }
  },
  "incidents": [],

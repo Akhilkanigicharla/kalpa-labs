@@ -3859,6 +3859,42 @@
    "rice": 0.0,
    "id": "IDEA0241",
    "at": "2026-12-26T15:24:43Z"
+  },
+  {
+   "title": "Automated PR evaluation pipeline with static analysis and LLM unit test validation",
+   "kind": "reliability",
+   "why": "LLM and ML tasks dominate current engineering output (66 tasks), but have a low 50% success rate (33 good, 3.0 stars), while Code Reviewer tasks have 0 good completions. Integrating automated GitHub Actions CI with Ruff, Pytest, and automated eval fixtures prevents failing models/code from merging without human or flaky reviews.",
+   "by": "eng-code-reviewer",
+   "reach": 100.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.0,
+   "sources": [
+    "https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-python"
+   ],
+   "revenue_month_inr": null,
+   "status": "scored",
+   "rice": 100.0,
+   "id": "IDEA0242",
+   "at": "2026-12-26T17:54:56Z"
+  },
+  {
+   "title": "Continuous automated evaluation framework for LLM prompts and tasks",
+   "kind": "process",
+   "why": "Only 33 of 66 LLM tasks succeeded. Implementing an open-source eval runner (like Promptfoo via GitHub Actions) enables regression testing for BotBhai chatbot prompts and LLM-driven endpoints on free-tier compute before deployment.",
+   "by": "eng-code-reviewer",
+   "reach": 500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 1.5,
+   "sources": [
+    "https://www.promptfoo.dev/docs/integrations/github-action/"
+   ],
+   "revenue_month_inr": null,
+   "status": "in pipeline",
+   "rice": 333.33,
+   "id": "IDEA0243",
+   "at": "2026-12-26T17:54:56Z"
   }
  ]
 }

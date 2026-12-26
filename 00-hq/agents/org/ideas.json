@@ -3795,6 +3795,38 @@
    "rice": 0.0,
    "id": "IDEA0237",
    "at": "2026-12-26T12:51:10Z"
+  },
+  {
+   "title": "LLM Code Quality Audit API",
+   "kind": "api",
+   "why": "The LLM and ML engineer role has the highest activity (66 tasks) but a low success rate (33 good, 3.0 stars), indicating a gap in quality assurance. A sellable API that uses LLMs to audit code quality or generate test cases would address this reliability issue and monetize the existing high-volume LLM infrastructure.",
+   "by": "eng-code-reviewer",
+   "reach": 500.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0238",
+   "at": "2026-12-26T13:01:59Z"
+  },
+  {
+   "title": "Automated Code Review Bot for GitHub",
+   "kind": "extension",
+   "why": "The Code reviewer role has minimal activity (1 task, 0 good) and a 3.5-star rating, suggesting manual review is a bottleneck or underutilized. A browser extension or GitHub App that automates initial code reviews using the existing LLM capabilities would improve reliability and offer a new product to developers.",
+   "by": "eng-code-reviewer",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0239",
+   "at": "2026-12-26T13:01:59Z"
   }
  ]
 }

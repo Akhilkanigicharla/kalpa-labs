@@ -589,7 +589,7 @@
   "role": "design-ux-research",
   "checker": "design-critic",
   "proof": "eight rows, each answered with a quote or marked missing",
-  "updated": "2026-12-26T07:23:18Z",
+  "updated": "2026-12-26T07:53:14Z",
   "kind": "mkt_research",
   "model": "@cf/google/gemma-4-26b-a4b-it",
   "vmodel": "openai/gpt-oss-120b",

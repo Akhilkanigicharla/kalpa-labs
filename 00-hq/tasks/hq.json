@@ -2819,7 +2819,7 @@
   "owner": "Kavi",
   "title": "Ready replies for the eight questions buyers ask most",
   "details": "Write a reply of at most 60 words for each: is it free, does it work outside India, how do I get a refund, is my data safe, can I use it on my phone, how do I get help, do you make custom versions, who is behind this. Drafts only: a person sends them. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/agents/company-facts.md",
    "00-hq/site/llms.txt"
@@ -2839,7 +2839,10 @@
    "rules": 5
   },
   "tries": 2,
-  "output": "00-hq/knowledge/W-first-reply-set.md"
+  "output": "00-hq/knowledge/W-first-reply-set.md",
+  "reviewed": "2026-12-26T02:29:12Z",
+  "review_note": "legal: 1. P0 · L23 · \"Map Story and Chart Story are paid tools\" · Rule: No GST wording without a GSTIN · Fix: Remove any implied tax breakdown; state price only as \"₹299\" or \"₹499\" without tax labels.; 2. P0 · L26 · \"We do not have a detailed data",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-first-mkt-ads",

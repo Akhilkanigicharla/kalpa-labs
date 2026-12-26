@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T01:56:52Z",
+ "at": "2026-12-26T02:29:14Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -277,9 +277,9 @@
    "agent": "Integration engineer",
    "role": "eng-integration",
    "dept": "eng",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.0,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Code reviewer",
@@ -478,7 +478,7 @@
    "role": "content-voice",
    "dept": "content",
    "stars": 4.5,
-   "n": 17,
+   "n": 18,
    "rejected": 0
   },
   {
@@ -526,7 +526,7 @@
    "role": "mkt-seo",
    "dept": "marketing",
    "stars": 3.5,
-   "n": 32,
+   "n": 33,
    "rejected": 18
   },
   {
@@ -695,7 +695,7 @@
    "dept": "customer",
    "stars": 3.0,
    "n": 6,
-   "rejected": 5
+   "rejected": 6
   },
   {
    "agent": "Help docs writer",
@@ -782,7 +782,7 @@
    "role": "legal-contracts",
    "dept": "legal",
    "stars": 4.0,
-   "n": 58,
+   "n": 59,
    "rejected": 14
   },
   {
@@ -810,7 +810,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T01:56:52Z",
+ "updated": "2026-12-26T02:29:14Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1224,10 +1224,10 @@
   "eng-integration": {
    "name": "Integration engineer",
    "dept": "eng",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
-   "stars": 3.5,
-   "score": 3.41,
+   "stars": 3.0,
+   "score": 3.19,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1455,7 +1455,7 @@
    "tasks": 9,
    "good": 4,
    "stars": 3.0,
-   "score": 3.07,
+   "score": 3.08,
    "rank_score": 0.1888,
    "provisional": true,
    "action": "keep",
@@ -1524,11 +1524,11 @@
   "content-voice": {
    "name": "Voice and narration",
    "dept": "content",
-   "tasks": 17,
-   "good": 17,
+   "tasks": 18,
+   "good": 18,
    "stars": 4.5,
-   "score": 4.34,
-   "rank_score": 0.8157,
+   "score": 4.37,
+   "rank_score": 0.8241,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1596,11 +1596,11 @@
   "mkt-seo": {
    "name": "SEO specialist",
    "dept": "marketing",
-   "tasks": 32,
-   "good": 12,
+   "tasks": 33,
+   "good": 13,
    "stars": 3.5,
-   "score": 3.29,
-   "rank_score": 0.2293,
+   "score": 3.33,
+   "rank_score": 0.2468,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1659,7 +1659,7 @@
    "tasks": 11,
    "good": 6,
    "stars": 3.5,
-   "score": 3.42,
+   "score": 3.43,
    "rank_score": 0.2801,
    "provisional": false,
    "action": "keep",
@@ -1849,10 +1849,10 @@
    "name": "Support agent",
    "dept": "customer",
    "tasks": 6,
-   "good": 1,
+   "good": 0,
    "stars": 3.0,
-   "score": 3.11,
-   "rank_score": 0.0301,
+   "score": 3.05,
+   "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1863,7 +1863,7 @@
    "tasks": 6,
    "good": 2,
    "stars": 3.5,
-   "score": 3.32,
+   "score": 3.33,
    "rank_score": 0.0968,
    "provisional": true,
    "action": "keep",
@@ -1980,11 +1980,11 @@
   "legal-contracts": {
    "name": "Commercial contracts",
    "dept": "legal",
-   "tasks": 58,
-   "good": 40,
+   "tasks": 59,
+   "good": 41,
    "stars": 4.0,
-   "score": 3.76,
-   "rank_score": 0.562,
+   "score": 3.78,
+   "rank_score": 0.5685,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -2134,15 +2134,15 @@
   "exec": 0.463,
   "product": 0.408,
   "rnd": 0.52,
-  "eng": 0.437,
+  "eng": 0.431,
   "quality": 0.433,
   "security": 0.395,
   "design": 0.899,
-  "content": 0.662,
-  "marketing": 0.601,
+  "content": 0.663,
+  "marketing": 0.603,
   "sales": 0.605,
-  "customer": 0.477,
+  "customer": 0.456,
   "finance": 0.5,
-  "legal": 0.682
+  "legal": 0.687
  }
 }

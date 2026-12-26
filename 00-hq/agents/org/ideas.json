@@ -3411,6 +3411,38 @@
    "rice": 0.0,
    "id": "IDEA0213",
    "at": "2026-12-26T01:58:22Z"
+  },
+  {
+   "title": "LLM‑Powered Exam Question Generation API",
+   "kind": "api",
+   "why": "The LLM and ML engineer has completed 66 tasks with 33 marked good, indicating a strong internal capability to generate high‑quality educational content. Packaging this capability as a paid API lets external developers and institutions integrate auto‑generated exam questions into their platforms, turning existing effort into recurring revenue.",
+   "by": "eng-code-reviewer",
+   "reach": 400.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 6.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0214",
+   "at": "2026-12-26T02:29:15Z"
+  },
+  {
+   "title": "Automated CI/CD & AI‑Assisted Code Review Pipeline",
+   "kind": "process",
+   "why": "All engineering roles report zero tasks, suggesting a bottleneck in task assignment and quality assurance. Introducing an automated CI/CD workflow with an AI‑driven code reviewer (leveraging the existing LLM expertise) will improve reliability, reduce bugs that cause lost sales, and free engineers to focus on feature work.",
+   "by": "eng-code-reviewer",
+   "reach": 1500.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0215",
+   "at": "2026-12-26T02:29:15Z"
   }
  ]
 }

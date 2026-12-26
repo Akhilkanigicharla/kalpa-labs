@@ -109,7 +109,7 @@
    "text": "GATE CS: quick revision of linked lists, trees and graphs\n\n1. Linked lists: reaching node k takes O(k). A singly linked list needs the previous node to delete one; a doubly linked list deletes a given node in O(1). To find a loop, move one pointer 1 step and another 2 steps at a time: they meet only if there is a loop.\n\n2. Trees and heaps: a binary tree with n nodes has n − 1 edges. An inorder walk of a binary search tree gives sorted order. In a heap stored from index 1, the children of i are 2i and 2i + 1, and building the heap takes O(n).\n\n3. Graphs: an adjacency list takes V + E space, a matrix takes V². BFS finds shortest paths in an unweighted graph, and BFS and DFS both run in O(V + E) on lists. A directed graph has a topological order only if it has no cycle.\n\nSave this for revision.\nAll 71 GATE CS notes, free: https://kalpalabs.dpdns.org/kits/notes/gate-2027-cs/\n\n#GATE #GATECSE",
    "image": null,
    "problems": [],
-   "status": "waiting",
+   "status": "expired",
    "tries": 1,
    "results": {},
    "card": null,

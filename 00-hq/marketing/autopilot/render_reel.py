@@ -172,15 +172,31 @@ async def _tts_async(text: str, out_mp3: pathlib.Path, voice: str) -> None:
     await edge_tts.Communicate(text, voice).save(str(out_mp3))
 
 
-def synth_audio(text: str, out_mp3: pathlib.Path, voice: str, use_tts: bool) -> pathlib.Path | None:
-    """Create scene voiceover via edge-tts, returning None on offline/missing edge-tts."""
+def synth_audio(text: str, out_path: pathlib.Path, voice: str, use_tts: bool) -> tuple[pathlib.Path | None, str]:
+    """Create scene voiceover via edge-tts, gTTS, or espeak-ng. Raises if all fail when use_tts=True."""
     if not use_tts:
-        return None
+        return None, "none"
+    errors: list[str] = []
     try:
-        asyncio.run(_tts_async(text, out_mp3, voice))
-        return out_mp3 if out_mp3.exists() and out_mp3.stat().st_size > 0 else None
-    except Exception:
-        return None
+        asyncio.run(_tts_async(text, out_path, voice))
+        if out_path.exists() and out_path.stat().st_size > 0:
+            return out_path, "edge-tts"
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"edge-tts: {type(exc).__name__}: {exc}")
+    try:
+        from gtts import gTTS  # noqa: PLC0415
+        gTTS(text=text, lang="en", tld="co.in").save(str(out_path))
+        if out_path.exists() and out_path.stat().st_size > 0:
+            return out_path, "gtts"
+    except Exception as exc:  # noqa: BLE001
+        errors.append(f"gtts: {type(exc).__name__}: {exc}")
+    if shutil.which("espeak-ng"):
+        wav = out_path.with_suffix(".wav")
+        res = subprocess.run(["espeak-ng", "-v", "en-in", "-s", "155", "-w", str(wav), text], capture_output=True, text=True, check=False)
+        if res.returncode == 0 and wav.exists() and wav.stat().st_size > 0:
+            return wav, "espeak-ng"
+        errors.append(f"espeak-ng rc={res.returncode}: {res.stderr.strip()}")
+    raise RuntimeError("No TTS engine produced audio: " + "; ".join(errors))
 
 
 def _probe_duration(media: pathlib.Path) -> float:
@@ -214,8 +230,10 @@ def build_video(script_path: pathlib.Path, out_mp4: pathlib.Path, use_tts: bool 
             mp3 = td / f"s{idx:02d}.mp3"
             clip = td / f"s{idx:02d}.mp4"
             render_card(sc, idx, len(scenes), png, shot_path=pick_shot(script_path, idx, root, sc["show"]))
-            audio = synth_audio(sc["say"], mp3, voice, use_tts)
-            dur = max(float(sc["dur"]), _probe_duration(audio) + 0.4) if audio else float(sc["dur"])
+            audio, engine = synth_audio(sc["say"], mp3, voice, use_tts)
+            adur = _probe_duration(audio) if audio else 0.0
+            dur = max(float(sc["dur"]), adur + 0.4) if audio else float(sc["dur"])
+            print(f"  scene {idx}/{len(scenes)}: engine={engine} audio={adur:.2f}s clip={dur:.2f}s", flush=True)
             frames = max(60, int(dur * 30))
             fade_out = max(0.2, dur - 0.25)
             vf = (
@@ -229,8 +247,9 @@ def build_video(script_path: pathlib.Path, out_mp4: pathlib.Path, use_tts: bool 
             else:
                 cmd += ["-f", "lavfi", "-t", f"{dur:.2f}", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
             cmd += [
-                "-vf", vf, "-t", f"{dur:.2f}", "-c:v", "libx264", "-pix_fmt", "yuv420p",
-                "-r", "30", "-c:a", "aac", "-b:a", "128k", "-shortest", str(clip),
+                "-vf", vf, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-t", f"{dur:.2f}",
+                "-c:v", "libx264", "-pix_fmt", "yuv420p", "-r", "30", "-c:a", "aac", "-b:a", "128k",
+                "-shortest", str(clip),
             ]
             subprocess.run(cmd, check=True)
             clips.append(clip)

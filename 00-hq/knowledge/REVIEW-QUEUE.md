@@ -7,7 +7,7 @@
 |---|---|---|---|---|---|---|
 | 1 | [B3-Q19](B3-Q19.md) Question bank author (Content): 15 original tg-tet Section 1 / Paper I | b3 | Kavi | 5/5/5/5 |  | 0 d |
 | 2 | [B3-Q20](B3-Q20.md) Question bank author (Content): 15 original tgpsc-group-1 Section 1 /  | b3 | Kavi | 5/5/5/5 |  | 0 d |
-| 3 | [R-b1-post-20261226](R-b1-post-20261226.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 1 d |
+| 3 | [R-b1-post-20261227](R-b1-post-20261227.md) One social post draft for BotBhai (gyms, salons or real estate, rotate | b1 | Kavi | 5/5/5/5 |  | 0 d |
 | 4 | [R-b3-tip-20261225](R-b3-tip-20261225.md) Daily study tip post for exam-kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 1 d |
 | 5 | [CEO-b3-20261221-2](CEO-b3-20261221-2.md) Daily study‑tip post for Exam‑Kit students (English + Telugu) | b3 | Echo | 5/5/5/5 |  | 5 d |
 | 6 | [K025](K025.md) BotBhai 5-language test script: 25 multi-turn salon conversations (5 e | b1 | Chitti | - |  | 50 d |

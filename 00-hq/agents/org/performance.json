@@ -1,5 +1,5 @@
 {
- "at": "2026-12-26T19:57:28Z",
+ "at": "2026-12-26T20:26:22Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
@@ -582,8 +582,8 @@
    "role": "mkt-social-instagram",
    "dept": "marketing",
    "stars": 3.0,
-   "n": 80,
-   "rejected": 38
+   "n": 81,
+   "rejected": 39
   },
   {
    "agent": "YouTube manager",
@@ -858,7 +858,7 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T19:57:28Z",
+ "updated": "2026-12-26T20:26:22Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
@@ -1728,11 +1728,11 @@
   "mkt-social-instagram": {
    "name": "Instagram manager",
    "dept": "marketing",
-   "tasks": 80,
+   "tasks": 81,
    "good": 39,
    "stars": 3.0,
    "score": 3.22,
-   "rank_score": 0.3811,
+   "rank_score": 0.376,
    "provisional": false,
    "action": "keep",
    "retrains": 0

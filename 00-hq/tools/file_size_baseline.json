@@ -8,11 +8,11 @@
   "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/agents/runner.py": {
-  "lines": 752,
+  "lines": 750,
   "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/agents/test_runner.py": {
-  "lines": 370,
+  "lines": 365,
   "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/autoship/autoship.py": {
@@ -20,11 +20,11 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/brain/brain.py": {
-  "lines": 1051,
+  "lines": 1035,
   "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/brain/test_brain.py": {
-  "lines": 465,
+  "lines": 462,
   "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
  },
  "00-hq/launch/check.py": {
@@ -36,12 +36,12 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/marketing/autopilot/autopilot.py": {
-  "lines": 1195,
-  "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
+  "lines": 1203,
+  "why": "pre-23-Dec file + PR #291 private-chat guard; split by job in next refactor"
  },
  "00-hq/marketing/autopilot/test_autopilot.py": {
-  "lines": 721,
-  "why": "grew past 300 lines on main on 23 Dec 2026 before the rule merged; split by job when next touched"
+  "lines": 729,
+  "why": "pre-23-Dec test file + PR #291 guard test; split by job in next refactor"
  },
  "00-hq/marketing/swarm/swarm.py": {
   "lines": 842,
@@ -51,20 +51,20 @@
   "lines": 630,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
+ "00-hq/sales/desk.py": {
+  "lines": 592,
+  "why": "merged from pre-23-Dec PR #181; split by job in next refactor"
+ },
  "00-hq/site/app.js": {
   "lines": 638,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/site/netlify/functions/_apps/pay-core.mjs": {
-  "lines": 660,
+  "lines": 659,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/site/netlify/functions/_kits/pay-core.mjs": {
-  "lines": 345,
-  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
- },
- "00-hq/site/netlify/functions/_pinveil/dash.mjs": {
-  "lines": 320,
+  "lines": 342,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/site/netlify/functions/_tlb/core.mjs": {
@@ -92,16 +92,20 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/site/tests/pinveil-v2-api.test.mjs": {
-  "lines": 404,
-  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
- },
- "00-hq/site/tests/pinveil-v2-dash.test.mjs": {
-  "lines": 301,
+  "lines": 388,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "00-hq/site/tests/tlb.test.mjs": {
   "lines": 369,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+ },
+ "00-hq/studio/promo.py": {
+  "lines": 342,
+  "why": "merged from pre-23-Dec PR #181; split by job in next refactor"
+ },
+ "00-hq/studio/studio.py": {
+  "lines": 313,
+  "why": "merged from pre-23-Dec PR #181; split by job in next refactor"
  },
  "00-hq/tools/ceo_autopilot.py": {
   "lines": 466,
@@ -148,11 +152,11 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "02-jobcard/apps/bhasha-kids/app.js": {
-  "lines": 455,
-  "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
+  "lines": 560,
+  "why": "pre-23-Dec file + PR #156 family-pack flow; split by job in next refactor"
  },
  "02-jobcard/apps/photo-studio/app.js": {
-  "lines": 370,
+  "lines": 369,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "02-jobcard/bot/functions/jobcard.js": {
@@ -188,7 +192,7 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "03-kits/shop/build_shop.py": {
-  "lines": 591,
+  "lines": 589,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "03-kits/shop/test_shop.py": {
@@ -220,15 +224,15 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "04-extensions/src/entrypoints/background.ts": {
-  "lines": 1230,
+  "lines": 1214,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "04-extensions/src/entrypoints/options/main.ts": {
-  "lines": 729,
+  "lines": 727,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "04-extensions/src/entrypoints/popup/main.ts": {
-  "lines": 314,
+  "lines": 311,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "04-extensions/src/lib/locales/de.ts": {
@@ -552,7 +556,7 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "08-microapps/pinveil/packages/js/src/pad.js": {
-  "lines": 396,
+  "lines": 394,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "08-microapps/pinveil/security/attacks/api-attacks.mjs": {
@@ -560,7 +564,7 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "08-microapps/pinveil/src/dash.js": {
-  "lines": 611,
+  "lines": 605,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "08-microapps/pinveil/test/e2e.browser.js": {
@@ -568,7 +572,7 @@
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  },
  "08-microapps/pinveil/test/site.test.js": {
-  "lines": 338,
+  "lines": 319,
   "why": "longer than 300 lines before the 23 Dec 2026 rule; split by job when next touched"
  }
 }

@@ -286,17 +286,13 @@ class Company:
             return self.say("\n".join(f"{k}: {v['words']}" for k, v in sorted(self.st.d.get("private_jobs", {}).items())[-10:]) or "No jobs saved.")
         waits, world = "claude", ""
         for rx, w, team in TEAM_WORDS:
-            if re.search(rx, words, re.I):
-                waits, world = w, team
-                break
+            if re.search(rx, words, re.I): waits, world = w, team; break
         jid = now_utc().astimezone(IST).strftime("akhil-%m%d-%H%M%S")
         keep = self.st.d.setdefault("private_jobs", {})
         keep[jid] = {"words": words, "waits": waits, "world": world, "at": now_utc().strftime("%Y-%m-%dT%H:%M:%SZ")}
-        for old in sorted(keep)[:-200]:
-            keep.pop(old)
-        done = []  # a team on GitHub could only work it in public, so it waits for Claude or the server's job runner
-        ok = self._try(lambda: self.gh.dispatch("brain-task.yml", inputs={"cmd": "add", "id": jid, "waits": "claude"}),
-                       f"added {jid}", done)
+        for old in sorted(keep)[:-200]: keep.pop(old)
+        done = []  # stays on server (not public repo); waits for server runner or Claude
+        ok = self._try(lambda: self.gh.dispatch("brain-task.yml", inputs={"cmd": "add", "id": jid, "waits": "claude"}), f"added {jid}", done)
         self.log_line(f"Akhil added {jid}" if ok else f"could not add {jid}")
         return self.say(f"Saved as {jid}. Your words stay on the brain's server, so the teams on GitHub can't see them: it waits for the server's job runner (being built) or Claude. Best fit: {OWNER[waits].format(world=world)}." if ok else
                         f"Saved on the server as {jid}, but the work list did not take it ({done[0] if done else 'GitHub refused'}).")

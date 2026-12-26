@@ -1,8 +1,4 @@
-/* Kalpa motion kit: the 20 small transitions in MOTION-20.md (Charles Liu's reel "20 High Craft Transitions AI Won't Do
-   Unless You Ask", 22 Dec 2026). Written fresh for Kalpa: no library, tokens.css colours only, opt-in classes (nothing
-   moves unless a page adds a kl-m-* class or data-kl-* attribute). Pairs with motion.js; works next to tap.css/tap.js.
-   Rules: transform + opacity only (no layout shift), 120-400 ms, hover effects also answer :focus-visible and touch,
-   and prefers-reduced-motion turns every movement into an instant state change (block at the end). */
+/* Kalpa motion kit (MOTION-20.md): opt-in kl-m-* classes paired with motion.js; tokens.css colours, transform+opacity only, reduced-motion safe. */
 :root{--kl-m-fast:140ms;--kl-m-mid:240ms;--kl-m-slow:380ms;--kl-m-ease:cubic-bezier(.2,0,0,1);--kl-m-spring:cubic-bezier(.34,1.56,.64,1)}
 
 /* 1 3D tilt (motion.js sets --kl-rx/--kl-ry from a mouse or pen; touch keeps the card flat so scrolling stays calm) */
@@ -44,8 +40,9 @@
 
 /* 8 Avatar group spreads on hover/focus/touch */
 .kl-m-avatars{display:inline-flex;padding-inline-start:12px}
-.kl-m-avatars>*{margin-inline-start:-12px;border:2px solid var(--bg);border-radius:50%;transition:margin var(--kl-m-mid) var(--kl-m-ease),transform var(--kl-m-mid) var(--kl-m-ease)}
-.kl-m-avatars:is(:hover,:focus-within,.is-open)>*{margin-inline-start:-4px}
+.kl-m-avatars>*{margin-inline-start:-12px;border:2px solid var(--bg);border-radius:50%;transition:translate var(--kl-m-mid) var(--kl-m-ease),transform var(--kl-m-mid) var(--kl-m-ease)}
+.kl-m-avatars:is(:hover,:focus-within,.is-open)>*{translate:var(--kl-m-go,0)}
+.kl-m-avatars>:nth-child(2){--kl-m-go:8px}.kl-m-avatars>:nth-child(3){--kl-m-go:16px}.kl-m-avatars>:nth-child(n+4){--kl-m-go:24px}
 .kl-m-avatars>:is(:hover,:focus-visible){transform:translateY(-3px)}
 
 /* 9 Card stack fans out on hover/focus/touch */

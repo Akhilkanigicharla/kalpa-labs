@@ -1,0 +1,297 @@
+{
+ "jyotish": {
+  "02-jobcard/apps/jyotish/src/kit.js": {
+   "covered": 97,
+   "caught": 56,
+   "line": 11
+  },
+  "02-jobcard/apps/jyotish/src/core.js": {
+   "covered": 99,
+   "caught": 69,
+   "line": 32
+  }
+ },
+ "pinveil": {
+  "00-hq/site/netlify/functions/_pinveil/pin.mjs": {
+   "covered": 100,
+   "caught": 63,
+   "line": 25
+  },
+  "00-hq/site/netlify/functions/_pinveil/v2.mjs": {
+   "covered": 99,
+   "caught": 56,
+   "line": 26
+  },
+  "00-hq/site/netlify/functions/_pinveil/billing.mjs": {
+   "covered": 88,
+   "caught": 88,
+   "line": 33
+  },
+  "00-hq/site/netlify/functions/_pinveil/webhooks.mjs": {
+   "covered": 92,
+   "caught": 56,
+   "line": 17
+  },
+  "00-hq/site/netlify/functions/_pinveil/projects.mjs": {
+   "covered": 100,
+   "caught": 94,
+   "line": 33
+  },
+  "00-hq/site/netlify/functions/_pinveil/dash-session.mjs": {
+   "covered": 98,
+   "caught": 44,
+   "line": 24
+  }
+ },
+ "mapstory": {
+  "00-hq/site/netlify/functions/_mapstory/core.mjs": {
+   "covered": 98,
+   "caught": 31,
+   "line": 26
+  },
+  "08-microapps/map-story/web/src/licence/tier.js": {
+   "covered": 98,
+   "caught": 50,
+   "line": 10
+  },
+  "08-microapps/map-story/web/src/state/autosave.js": {
+   "covered": 97,
+   "caught": 20,
+   "line": 5
+  },
+  "08-microapps/map-story/web/src/state/history.js": {
+   "covered": 98,
+   "caught": 50,
+   "line": 5
+  },
+  "08-microapps/map-story/web/src/state/idb.js": {
+   "covered": 0,
+   "caught": 0,
+   "line": 5
+  }
+ },
+ "chats": {
+  "04-extensions/chat-vault/lib/pro.ts": {
+   "caught": 31,
+   "line": 11
+  },
+  "04-extensions/chat-vault/lib/access.ts": {
+   "caught": 69,
+   "line": 45
+  },
+  "04-extensions/chat-vault/lib/db.ts": {
+   "caught": 69,
+   "line": 66
+  },
+  "04-extensions/chat-vault/lib/crypto.ts": {
+   "caught": 50,
+   "line": 10
+  },
+  "04-extensions/chat-vault/lib/drive.ts": {
+   "caught": 33,
+   "line": 14
+  }
+ },
+ "ledger": {
+  "06-finops/app/js/pack.js": {
+   "covered": 0,
+   "caught": 0,
+   "line": 8
+  },
+  "06-finops/app/js/price.js": {
+   "covered": 95,
+   "caught": 81,
+   "line": 12
+  },
+  "06-finops/src/api/bench.js": {
+   "covered": 0,
+   "caught": 0,
+   "line": 4
+  },
+  "06-finops/src/api/ingest.js": {
+   "covered": 100,
+   "caught": 75,
+   "line": 59
+  },
+  "06-finops/src/api/supabase-store.js": {
+   "covered": 100,
+   "caught": 80,
+   "line": 4
+  }
+ },
+ "tablifeboat": {
+  "00-hq/site/netlify/functions/_tlb/core.mjs": {
+   "covered": 97,
+   "caught": 63,
+   "line": 59
+  },
+  "04-extensions/src/lib/licence.ts": {
+   "caught": 63,
+   "line": 15
+  },
+  "04-extensions/src/lib/apppay.ts": {
+   "caught": 69,
+   "line": 39
+  },
+  "04-extensions/src/lib/pay.ts": {
+   "caught": 69,
+   "line": 77
+  },
+  "04-extensions/src/lib/store.ts": {
+   "caught": 69,
+   "line": 15
+  },
+  "04-extensions/src/lib/backup.ts": {
+   "caught": 88,
+   "line": 30
+  },
+  "04-extensions/src/lib/vault.ts": {
+   "caught": 81,
+   "line": 10
+  }
+ },
+ "site": {
+  "00-hq/site/netlify/functions/_apps/pay-core.mjs": {
+   "covered": 98,
+   "caught": 81,
+   "line": 31
+  },
+  "00-hq/site/netlify/functions/_apps/webhook.mjs": {
+   "covered": 92,
+   "caught": 75,
+   "line": 39
+  },
+  "00-hq/site/netlify/functions/_apps/paypal.mjs": {
+   "covered": 100,
+   "caught": 63,
+   "line": 22
+  },
+  "00-hq/site/netlify/functions/_apps/dodo.mjs": {
+   "covered": 100,
+   "caught": 94,
+   "line": 69
+  },
+  "00-hq/site/netlify/functions/_apps/stand.mjs": {
+   "covered": 98,
+   "caught": 56,
+   "line": 27
+  },
+  "00-hq/site/netlify/functions/_kits/pay-core.mjs": {
+   "covered": 100,
+   "caught": 56,
+   "line": 43
+  },
+  "00-hq/site/netlify/functions/_kits/webhook.mjs": {
+   "covered": 98,
+   "caught": 69,
+   "line": 55
+  },
+  "00-hq/site/netlify/functions/_kits/deliver.mjs": {
+   "covered": 100,
+   "caught": 69,
+   "line": 19
+  }
+ },
+ "chartstory": {
+  "08-microapps/chart-story/web/js/unlock.js": {
+   "covered": 82,
+   "caught": 63,
+   "line": 26
+  },
+  "08-microapps/chart-story/web/js/store.js": {
+   "covered": 41,
+   "caught": 38,
+   "line": 3
+  },
+  "08-microapps/chart-story/web/js/validate.js": {
+   "covered": 91,
+   "caught": 44,
+   "line": 14
+  }
+ },
+ "photo": {
+  "02-jobcard/apps/photo-studio/unlock.mjs": {
+   "covered": 98,
+   "caught": 81,
+   "line": 20
+  },
+  "02-jobcard/apps/photo-studio/core.mjs": {
+   "covered": 95,
+   "caught": 69,
+   "line": 50
+  }
+ },
+ "qr": {
+  "08-microapps/qr/worker/src/codes.js": {
+   "covered": 98,
+   "caught": 81,
+   "line": 18
+  },
+  "08-microapps/qr/worker/src/auth.js": {
+   "covered": 100,
+   "caught": 80,
+   "line": 21
+  },
+  "08-microapps/qr/worker/src/limits.js": {
+   "covered": 100,
+   "caught": 38,
+   "line": 17
+  },
+  "08-microapps/qr/worker/src/admin.js": {
+   "covered": 100,
+   "caught": 56,
+   "line": 8
+  }
+ },
+ "botbhai": {
+  "01-botbhai/botbhai/core/billing.js": {
+   "covered": 100,
+   "caught": 81,
+   "line": 33
+  },
+  "01-botbhai/botbhai/core/slots.js": {
+   "covered": 98,
+   "caught": 81,
+   "line": 99
+  },
+  "01-botbhai/botbhai/core/functions/billing.js": {
+   "covered": 99,
+   "caught": 56,
+   "line": 28
+  },
+  "01-botbhai/botbhai/core/functions/_lib.js": {
+   "covered": 99,
+   "caught": 94,
+   "line": 175
+  },
+  "01-botbhai/botbhai/core/functions/admin.js": {
+   "covered": 98,
+   "caught": 69,
+   "line": 23
+  }
+ },
+ "tracker": {
+  "03-kits/tracker-app/web/core.js": {
+   "covered": 99,
+   "caught": 56,
+   "line": 46
+  }
+ },
+ "kids": {
+  "02-jobcard/apps/bhasha-kids/src/pack.js": {
+   "covered": 100,
+   "caught": 88,
+   "line": 68
+  },
+  "02-jobcard/apps/bhasha-kids/src/progress.js": {
+   "covered": 100,
+   "caught": 69,
+   "line": 21
+  },
+  "02-jobcard/apps/bhasha-kids/src/storage.js": {
+   "covered": 95,
+   "caught": 56,
+   "line": 7
+  }
+ }
+}

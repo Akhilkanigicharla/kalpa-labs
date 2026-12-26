@@ -1,0 +1,2277 @@
+{
+ "said": "Akhil, 25 Dec 2026: \"Like wise I want 155 checks for vibe coading patterns and engineering standards and pure human based highly skilled software developer\"",
+ "sources": {
+  "asvs": "https://github.com/OWASP/ASVS/tree/v5.0.0/5.0",
+  "ow": "https://cheatsheetseries.owasp.org/cheatsheets/{}_Cheat_Sheet.html",
+  "wstg": "https://owasp.org/www-project-web-security-testing-guide/",
+  "gg:looking-for": "https://google.github.io/eng-practices/review/reviewer/looking-for.html",
+  "gg:small-cls": "https://google.github.io/eng-practices/review/developer/small-cls.html",
+  "gg:standard": "https://google.github.io/eng-practices/review/reviewer/standard.html",
+  "12f": "https://12factor.net/{}",
+  "sre:cascading": "https://sre.google/sre-book/addressing-cascading-failures/",
+  "sre:data-integrity": "https://sre.google/sre-book/data-integrity/",
+  "sre:monitoring": "https://sre.google/sre-book/monitoring-distributed-systems/",
+  "sre:postmortem": "https://sre.google/sre-book/postmortem-culture/",
+  "sre:release": "https://sre.google/resources/book-update/release-engineering/",
+  "rzp:best-practices": "https://razorpay.com/docs/webhooks/best-practices.md",
+  "rzp:validate-test": "https://razorpay.com/docs/webhooks/validate-test.md",
+  "sup:rls": "https://supabase.com/docs/guides/database/postgres/row-level-security",
+  "sup:indexes": "https://supabase.com/docs/guides/database/database-advisors?queryGroups=lint&lint=0001_unindexed_foreign_keys",
+  "fowler:money": "https://martinfowler.com/eaaCatalog/money.html",
+  "fowler:toggles": "https://martinfowler.com/articles/feature-toggles.html",
+  "usenix:slopsquat": "https://www.usenix.org/conference/usenixsecurity25/presentation/spracklen",
+  "gitclear:gap": "https://thenewstack.io/ai-coding-duplication-rose/",
+  "ccpa:dark-patterns": "https://pib.gov.in/PressReleasePage.aspx?PRID=1983994",
+  "dpdp": "https://www.indiacode.nic.in/bitstream/123456789/22037/2/a2023-22.pdf",
+  "semver": "https://semver.org/",
+  "ts:strict": "https://www.typescriptlang.org/tsconfig/strict.html",
+  "wcag:cwv": "https://web.dev/articles/vitals",
+  "wcag": "https://www.w3.org/TR/WCAG22/",
+  "kalpa:licences": "00-hq/research/BRIEF.md"
+ },
+ "rules": [
+  {
+   "n": 1,
+   "group": "Vibe coding mistakes",
+   "title": "A secret key in the page",
+   "rule": "No password, secret key or private token is in anything the browser or the download gets. Only keys made to be public may be there.",
+   "check": "test",
+   "how": "key patterns in shipped files",
+   "weight": 1,
+   "needs": "all",
+   "his": [
+    "ENG-98",
+    "HACK-3",
+    "ACL-4",
+    "SHIP-1"
+   ],
+   "source": "asvs:V13.3.1"
+  },
+  {
+   "n": 2,
+   "group": "Vibe coding mistakes",
+   "title": "A secret saved in the code history",
+   "rule": "No key, .env file or real customer record is ever committed. A key that got in is changed, not only deleted.",
+   "check": "test",
+   "how": "key patterns in every tracked file, gitleaks in CI",
+   "weight": 1,
+   "needs": "all",
+   "his": [
+    "ENG-4",
+    "HACK-13",
+    "SHIP-8"
+   ],
+   "source": "ow:Secrets_Management"
+  },
+  {
+   "n": 3,
+   "group": "Vibe coding mistakes",
+   "title": "Settings typed into the code",
+   "rule": "Addresses, keys and switches come from settings outside the code, and every one is named and explained in .env.example.",
+   "check": "test",
+   "how": "settings read by the code against .env.example",
+   "weight": 2,
+   "needs": "env",
+   "his": [
+    "ENG-3",
+    "DOC-13"
+   ],
+   "source": "12f:config"
+  },
+  {
+   "n": 4,
+   "group": "Vibe coding mistakes",
+   "title": "The page decides the price",
+   "rule": "Price, plan, discount and total are worked out on our server. Whatever the page sends is only a request.",
+   "check": "review",
+   "how": "the order code",
+   "weight": 1,
+   "needs": "pay",
+   "his": [
+    "ENG-39",
+    "HACK-4",
+    "ACL-1"
+   ],
+   "source": "asvs:V2.2.2"
+  },
+  {
+   "n": 5,
+   "group": "Vibe coding mistakes",
+   "title": "Paid features open with a browser flag",
+   "rule": "A paid feature opens only with proof signed by our server, checked again when it is used.",
+   "check": "review",
+   "how": "the unlock code",
+   "weight": 1,
+   "needs": "pay",
+   "his": [
+    "ACL-2"
+   ],
+   "source": "asvs:V8.3.1"
+  },
+  {
+   "n": 6,
+   "group": "Vibe coding mistakes",
+   "title": "Minus one items",
+   "rule": "Quantities, amounts and lengths have a lowest and highest value, checked on the server. Zero, minus and huge numbers are refused.",
+   "check": "review",
+   "how": "every number a stranger sends",
+   "weight": 1,
+   "needs": "server",
+   "his": [
+    "HACK-5"
+   ],
+   "source": "asvs:V2.2.1"
+  },
+  {
+   "n": 7,
+   "group": "Vibe coding mistakes",
+   "title": "Anyone can call themselves admin",
+   "rule": "The server copies only the named fields it expects. A role, plan or owner id sent by the page is ignored.",
+   "check": "test",
+   "how": "eng_check CLIENT-ROLE-TRUST, spread of a request body into a record",
+   "weight": 1,
+   "needs": "server",
+   "his": [
+    "ENG-88",
+    "LOG-12",
+    "HACK-8"
+   ],
+   "source": "asvs:V15.3.3"
+  },
+  {
+   "n": 8,
+   "group": "Vibe coding mistakes",
+   "title": "Hiding a button instead of locking the door",
+   "rule": "Every private address checks who is asking, on the server, on every call.",
+   "check": "review",
+   "how": "every private endpoint",
+   "weight": 1,
+   "needs": "login",
+   "his": [
+    "ENG-5",
+    "ENG-6",
+    "ENG-96",
+    "LOG-6",
+    "LOG-18",
+    "HACK-1",
+    "SHIP-2",
+    "SHIP-3",
+    "ACL-7",
+    "ACL-8"
+   ],
+   "source": "asvs:V8.2.1"
+  },
+  {
+   "n": 9,
+   "group": "Vibe coding mistakes",
+   "title": "Change the number in the link, see someone else's data",
+   "rule": "Every record is read together with its owner. Knowing or guessing an id is not enough.",
+   "check": "review",
+   "how": "every read by id",
+   "weight": 1,
+   "needs": "server",
+   "his": [
+    "ENG-89",
+    "HACK-2",
+    "SHIP-4"
+   ],
+   "source": "asvs:V8.2.2"
+  },
+  {
+   "n": 10,
+   "group": "Vibe coding mistakes",
+   "title": "An open database",
+   "rule": "Every table is closed to strangers by the database itself, and views follow the same lock.",
+   "check": "test",
+   "how": "eng_check RLS-MISSING, VIEW-DEFINER, DEFINER-SEARCH-PATH",
+   "weight": 1,
+   "needs": "db",
+   "his": [
+    "ENG-97",
+    "ENG-135",
+    "HACK-14",
+    "SHIP-5"
+   ],
+   "source": "sup:rls"
+  },
+  {
+   "n": 11,
+   "group": "Vibe coding mistakes",
+   "title": "Customer files anyone can open",
+   "rule": "Stored files are private. A customer gets a link that runs out.",
+   "check": "review",
+   "how": "storage code",
+   "weight": 1,
+   "needs": "files",
+   "his": [
+    "ENG-123"
+   ],
+   "source": "asvs:V8.2.2"
+  },
+  {
+   "n": 12,
+   "group": "Vibe coding mistakes",
+   "title": "No limit on a public door",
+   "rule": "Every address that costs money, sends a message or writes data has a limit per person, and says so politely when it is reached.",
+   "check": "test",
+   "how": "eng_check rate limiting row, per function",
+   "weight": 1,
+   "needs": "server",
+   "his": [
+    "ENG-2",
+    "HACK-7",
+    "ACL-9",
+    "SHIP-6"
+   ],
+   "source": "asvs:V2.4.1"
+  },
+  {
+   "n": 13,
+   "group": "Vibe coding mistakes",
+   "title": "A limit a stranger can dodge",
+   "rule": "Limits count the address our host gives us, never one the caller can write.",
+   "check": "test",
+   "how": "eng_check IP-SPOOF",
+   "weight": 2,
+   "needs": "server",
+   "his": [
+    "ENG-134"
+   ],
+   "source": "ow:Denial_of_Service"
+  },
+  {
+   "n": 14,
+   "group": "Vibe coding mistakes",
+   "title": "A visitor's text runs as code in the page",
+   "rule": "Names, messages and links are shown as plain text or escaped. A link can only be http, https, mailto or tel.",
+   "check": "test",
+   "how": "eng_check XSS sinks, own html-sink rule",
+   "weight": 1,
+   "needs": "ui",
+   "his": [
+    "ENG-31",
+    "HACK-11",
+    "SHIP-7"
+   ],
+   "source": "asvs:V1.2.1"
+  },
+  {
+   "n": 15,
+   "group": "Vibe coding mistakes",
+   "title": "A visitor's text becomes a command",
+   "rule": "Text from outside never builds a database question, a file path or a system command.",
+   "check": "test",
+   "how": "eng_check SQL-STRING, CMD-INJECTION, PATH-TRAVERSAL; ruff S602 S605 S608",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "ENG-30",
+    "ENG-86",
+    "ENG-87"
+   ],
+   "source": "asvs:V1.2.4"
+  },
+  {
+   "n": 16,
+   "group": "Vibe coding mistakes",
+   "title": "Outside text run as a program",
+   "rule": "No eval, no template or object built straight from what a stranger sent.",
+   "check": "test",
+   "how": "eng_check TEMPLATE-INJECTION, PROTO-POLLUTION; oxlint no-eval; ruff S307",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "ENG-139",
+    "ENG-140"
+   ],
+   "source": "asvs:V1.3.2"
+  },
+  {
+   "n": 17,
+   "group": "Vibe coding mistakes",
+   "title": "The AI takes orders from strangers",
+   "rule": "Text the AI reads is marked as material, never as orders. The AI can't spend, delete, send or reveal its instructions on a stranger's word.",
+   "check": "review",
+   "how": "every AI call",
+   "weight": 1,
+   "needs": "ai",
+   "his": [
+    "HACK-10",
+    "ACL-3"
+   ],
+   "source": "ow:LLM_Prompt_Injection_Prevention"
+  },
+  {
+   "n": 18,
+   "group": "Vibe coding mistakes",
+   "title": "AI answers trusted blindly",
+   "rule": "What the AI returns is checked for shape, length and sense before it is saved, shown or acted on, and each call has a size limit.",
+   "check": "review",
+   "how": "every AI call",
+   "weight": 2,
+   "needs": "ai",
+   "his": [],
+   "source": "ow:Secure_AI_Model_Ops"
+  },
+  {
+   "n": 19,
+   "group": "Vibe coding mistakes",
+   "title": "Developer mode left on",
+   "rule": "No debug switch, inner error text or source map reaches a customer.",
+   "check": "test",
+   "how": "eng_check debug row, stack in replies, source maps",
+   "weight": 2,
+   "needs": "code",
+   "his": [
+    "ENG-121",
+    "ACL-5",
+    "ACL-6"
+   ],
+   "source": "asvs:V13.4.2"
+  },
+  {
+   "n": 20,
+   "group": "Vibe coding mistakes",
+   "title": "Notes and tests published with the app",
+   "rule": "A deploy carries only what a visitor needs: no notes, tests, build files or inner documents.",
+   "check": "test",
+   "how": "eng_check NOTHING-INTERNAL, deploy ignore list",
+   "weight": 2,
+   "needs": "ui",
+   "his": [
+    "ENG-144",
+    "ACL-11"
+   ],
+   "source": "asvs:V15.2.3"
+  },
+  {
+   "n": 21,
+   "group": "Vibe coding mistakes",
+   "title": "Demo logins and test keys left in",
+   "rule": "No default password, sample account, or key such as \"secret\" can open anything.",
+   "check": "test",
+   "how": "eng_check DEFAULT-CREDS, JWT-LITERAL-SECRET",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "LOG-7",
+    "LOG-19"
+   ],
+   "source": "asvs:V6.3.1"
+  },
+  {
+   "n": 22,
+   "group": "Vibe coding mistakes",
+   "title": "Pretend results",
+   "rule": "The code never shows made-up numbers, a fake \"done\", or sample data as if it were real.",
+   "check": "review",
+   "how": "sample data, success messages",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "L20-11"
+   ],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 23,
+   "group": "Vibe coding mistakes",
+   "title": "Half-built parts",
+   "rule": "No stub, \"TODO\", \"coming soon\" button or empty function is reachable by a customer.",
+   "check": "test",
+   "how": "TODO, FIXME, not implemented, empty handlers",
+   "weight": 2,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 24,
+   "group": "Vibe coding mistakes",
+   "title": "Errors swallowed in silence",
+   "rule": "A caught error is handled, told to the customer or written down. An empty catch needs a reason beside it.",
+   "check": "test",
+   "how": "empty catch and except: pass with no reason (syntax tree)",
+   "weight": 2,
+   "needs": "code",
+   "his": [
+    "ENG-9"
+   ],
+   "source": "asvs:V16.5.3"
+  },
+  {
+   "n": 25,
+   "group": "Vibe coding mistakes",
+   "title": "Calls that wait for ever",
+   "rule": "Every call to another service stops after a set time.",
+   "check": "test",
+   "how": "eng_check timeouts row; own check of fetch in all code; ruff S113",
+   "weight": 2,
+   "needs": "code",
+   "his": [
+    "ENG-18"
+   ],
+   "source": "asvs:V13.2.6"
+  },
+  {
+   "n": 26,
+   "group": "Vibe coding mistakes",
+   "title": "Using an answer without checking it",
+   "rule": "A reply is checked (was it a success, is it the right shape) before its content is used.",
+   "check": "test",
+   "how": "fetch(...).json() with no look at ok or status",
+   "weight": 2,
+   "needs": "code",
+   "his": [],
+   "source": "asvs:V2.2.1"
+  },
+  {
+   "n": 27,
+   "group": "Vibe coding mistakes",
+   "title": "A second tap does it twice",
+   "rule": "Pay, send, book and delete can be pressed twice, or arrive twice, and happen once.",
+   "check": "review",
+   "how": "every button and call that changes something",
+   "weight": 1,
+   "needs": "act",
+   "his": [
+    "ENG-20"
+   ],
+   "source": "asvs:V2.3.3"
+  },
+  {
+   "n": 28,
+   "group": "Vibe coding mistakes",
+   "title": "Real names refused",
+   "rule": "O'Brien, D'Souza, Sai-Kiran, 李 and రవి are all accepted.",
+   "check": "test",
+   "how": "eng_check names row",
+   "weight": 2,
+   "needs": "input",
+   "his": [
+    "ENG-115"
+   ],
+   "source": "ow:Input_Validation"
+  },
+  {
+   "n": 29,
+   "group": "Vibe coding mistakes",
+   "title": "One person, two accounts",
+   "rule": "Emails are trimmed and made lower case before they are saved or compared. Relay and plus addresses work.",
+   "check": "test",
+   "how": "eng_check email rows",
+   "weight": 2,
+   "needs": "input",
+   "his": [
+    "ENG-114",
+    "ENG-119",
+    "ENG-143"
+   ],
+   "source": "asvs:V1.1.2"
+  },
+  {
+   "n": 30,
+   "group": "Vibe coding mistakes",
+   "title": "Photos from an iPhone fail",
+   "rule": "HEIC, very large and sideways photos work or get a clear message.",
+   "check": "test",
+   "how": "eng_check photo row",
+   "weight": 2,
+   "needs": "photo",
+   "his": [
+    "ENG-116"
+   ],
+   "source": "asvs:V5.2.1"
+  },
+  {
+   "n": 31,
+   "group": "Vibe coding mistakes",
+   "title": "Wrong day in another country",
+   "rule": "Times are saved in UTC and shown in the customer's own zone. \"Today\" is the customer's today.",
+   "check": "test",
+   "how": "eng_check NAIVE-DATETIME; today made with toISOString",
+   "weight": 2,
+   "needs": "code",
+   "his": [
+    "ENG-67"
+   ],
+   "source": "asvs:V16.2.2"
+  },
+  {
+   "n": 32,
+   "group": "Vibe coding mistakes",
+   "title": "Breaks on empty, huge or odd input",
+   "rule": "Empty, very long, emoji, Telugu and pasted text all work or get a clear message.",
+   "check": "review",
+   "how": "every field and file",
+   "weight": 2,
+   "needs": "input",
+   "his": [
+    "ENG-7",
+    "ENG-68"
+   ],
+   "source": "asvs:V2.2.1"
+  },
+  {
+   "n": 33,
+   "group": "Vibe coding mistakes",
+   "title": "Signal lost after paying",
+   "rule": "If the phone drops after paying, the payment is found again by our server and nobody pays twice.",
+   "check": "review",
+   "how": "the pay flow",
+   "weight": 1,
+   "needs": "pay",
+   "his": [
+    "ENG-117"
+   ],
+   "source": "rzp:best-practices"
+  },
+  {
+   "n": 34,
+   "group": "Vibe coding mistakes",
+   "title": "Any file accepted as a photo",
+   "rule": "Uploads are checked for size and real type, by content and not by name, and stored under a name we choose.",
+   "check": "review",
+   "how": "upload code",
+   "weight": 1,
+   "needs": "files",
+   "his": [
+    "ENG-40",
+    "HACK-12"
+   ],
+   "source": "asvs:V5.2.2"
+  },
+  {
+   "n": 35,
+   "group": "Vibe coding mistakes",
+   "title": "A package that does not exist",
+   "rule": "Every package is real, on our approved list and fixed to one version by a lock file.",
+   "check": "test",
+   "how": "imports against package files and lock files",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "DOC-11"
+   ],
+   "source": "usenix:slopsquat"
+  },
+  {
+   "n": 36,
+   "group": "Vibe coding mistakes",
+   "title": "Packages nobody uses",
+   "rule": "A package that no code calls is taken out.",
+   "check": "test",
+   "how": "declared packages against imports",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "ow:NPM_Security"
+  },
+  {
+   "n": 37,
+   "group": "Vibe coding mistakes",
+   "title": "Packages with known holes",
+   "rule": "No package with a known serious hole ships.",
+   "check": "test",
+   "how": "dep_audit.py, py_dep_audit.py",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "ENG-33",
+    "SHIP-9"
+   ],
+   "source": "asvs:V15.2.1"
+  },
+  {
+   "n": 38,
+   "group": "Vibe coding mistakes",
+   "title": "The same code pasted in many places",
+   "rule": "One thing is written once. Under 3% of the code is a copy.",
+   "check": "test",
+   "how": "jscpd, 12 lines or more",
+   "weight": 3,
+   "needs": "code",
+   "his": [
+    "TIDY-6"
+   ],
+   "source": "gitclear:gap"
+  },
+  {
+   "n": 39,
+   "group": "Vibe coding mistakes",
+   "title": "Dead code",
+   "rule": "No unused function, variable, import or file stays behind.",
+   "check": "test",
+   "how": "oxlint no-unused-vars, ruff F, files nothing refers to",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 40,
+   "group": "Vibe coding mistakes",
+   "title": "Old code kept as comments",
+   "rule": "Code that is switched off is deleted. Git remembers it.",
+   "check": "test",
+   "how": "ruff ERA001, comment lines that parse as code",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 41,
+   "group": "Vibe coding mistakes",
+   "title": "One giant file",
+   "rule": "A file has one job and stays at or under 300 lines.",
+   "check": "test",
+   "how": "file_size_check rule, per product",
+   "weight": 3,
+   "needs": "code",
+   "his": [
+    "TIDY-4",
+    "TIDY-5"
+   ],
+   "source": "gg:small-cls"
+  },
+  {
+   "n": 42,
+   "group": "Vibe coding mistakes",
+   "title": "Comments that only repeat the code",
+   "rule": "No \"this function gets the user\" and no diary of edits (\"updated to fix…\").",
+   "check": "test",
+   "how": "filler comment patterns",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 43,
+   "group": "Vibe coding mistakes",
+   "title": "Comments that are not true",
+   "rule": "Where a comment says never, only, always or private, the code really does that.",
+   "check": "review",
+   "how": "comments that promise",
+   "weight": 2,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 44,
+   "group": "Vibe coding mistakes",
+   "title": "The page promises more than the code does",
+   "rule": "Every claim on the page (free, private, offline, works with…) is true in the code today.",
+   "check": "review",
+   "how": "page text against code",
+   "weight": 1,
+   "needs": "ui",
+   "his": [
+    "L20-12"
+   ],
+   "source": "ccpa:dark-patterns"
+  },
+  {
+   "n": 45,
+   "group": "Vibe coding mistakes",
+   "title": "Login token kept where any script can read it",
+   "rule": "No login token or secret in localStorage or in a link.",
+   "check": "test",
+   "how": "eng_check AUTH-TOKEN-STORAGE, secrets in query strings",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "LOG-9"
+   ],
+   "source": "asvs:V14.3.3"
+  },
+  {
+   "n": 46,
+   "group": "Vibe coding mistakes",
+   "title": "Codes a stranger can guess",
+   "rule": "Ids, codes and links that open something come from a secure random source with enough length.",
+   "check": "test",
+   "how": "eng_check WEAK-RANDOM, WEAK-RANDOM-JS",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "ENG-136",
+    "LOG-14"
+   ],
+   "source": "asvs:V11.5.1"
+  },
+  {
+   "n": 47,
+   "group": "Vibe coding mistakes",
+   "title": "Works once, breaks after an update",
+   "rule": "Data saved by an older version still opens. Saved data that is damaged does not break the app.",
+   "check": "review",
+   "how": "reading saved data",
+   "weight": 2,
+   "needs": "saves",
+   "his": [],
+   "source": "12f:dev-prod-parity"
+  },
+  {
+   "n": 48,
+   "group": "Vibe coding mistakes",
+   "title": "Only the sunny day was tested",
+   "rule": "Tests also cover the refused, late, empty, repeated and broken cases.",
+   "check": "test",
+   "how": "share of tests that name a failure case",
+   "weight": 2,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 49,
+   "group": "Vibe coding mistakes",
+   "title": "Nobody opened the code",
+   "rule": "A person or a model from another maker has read it, not only the one that wrote it.",
+   "check": "test",
+   "how": "review verdict on file for this product",
+   "weight": 2,
+   "needs": "code",
+   "his": [
+    "ENG-58"
+   ],
+   "source": "gg:standard"
+  },
+  {
+   "n": 50,
+   "group": "Vibe coding mistakes",
+   "title": "Anyone can copy the whole product",
+   "rule": "A stranger with only the live address gets the front and nothing else: no prompts, price rules, keys or inner screens.",
+   "check": "review",
+   "how": "what the browser receives",
+   "weight": 2,
+   "needs": "ui",
+   "his": [
+    "ENG-145",
+    "ACL-16"
+   ],
+   "source": "asvs:V15.2.3"
+  },
+  {
+   "n": 51,
+   "group": "Engineering standards",
+   "title": "Home-made login",
+   "rule": "Sign-in uses a proven service, tied to that service's own user id, never to an email a stranger typed.",
+   "check": "review",
+   "how": "sign-in code",
+   "weight": 1,
+   "needs": "login",
+   "his": [
+    "ENG-95",
+    "ENG-126",
+    "ENG-127",
+    "LOG-17"
+   ],
+   "source": "asvs:V10.2.1"
+  },
+  {
+   "n": 52,
+   "group": "Engineering standards",
+   "title": "Codes and links that work twice",
+   "rule": "A login code, reset link or unlock link works once, runs out, and is never shown in a reply.",
+   "check": "review",
+   "how": "one-time codes",
+   "weight": 1,
+   "needs": "login",
+   "his": [
+    "ENG-92",
+    "ENG-93",
+    "ENG-129",
+    "LOG-2",
+    "LOG-3",
+    "LOG-13"
+   ],
+   "source": "asvs:V6.5.1"
+  },
+  {
+   "n": 53,
+   "group": "Engineering standards",
+   "title": "Endless guessing",
+   "rule": "Wrong codes and passwords slow the guesser down without locking the real owner out.",
+   "check": "review",
+   "how": "sign-in and code checks",
+   "weight": 1,
+   "needs": "login",
+   "his": [
+    "ENG-90",
+    "ENG-91",
+    "LOG-1",
+    "LOG-5",
+    "HACK-9"
+   ],
+   "source": "asvs:V6.3.1"
+  },
+  {
+   "n": 54,
+   "group": "Engineering standards",
+   "title": "Telling strangers who has an account",
+   "rule": "\"Wrong details\" is the same reply whether the account exists or not.",
+   "check": "test",
+   "how": "eng_check USER-ENUM",
+   "weight": 2,
+   "needs": "login",
+   "his": [
+    "LOG-4"
+   ],
+   "source": "asvs:V6.3.8"
+  },
+  {
+   "n": 55,
+   "group": "Engineering standards",
+   "title": "Tokens that are read but not checked",
+   "rule": "Signed tokens are verified with one fixed method, and run out and are renewed.",
+   "check": "test",
+   "how": "eng_check JWT-NO-VERIFY, JWT-ALG",
+   "weight": 1,
+   "needs": "login",
+   "his": [
+    "ENG-99",
+    "ENG-131",
+    "LOG-8",
+    "LOG-10"
+   ],
+   "source": "asvs:V9.1.1"
+  },
+  {
+   "n": 56,
+   "group": "Engineering standards",
+   "title": "Logging out does nothing",
+   "rule": "Signing out ends the session on the server. Changing the email or password asks again and ends the old sessions.",
+   "check": "review",
+   "how": "session code",
+   "weight": 1,
+   "needs": "login",
+   "his": [
+    "ENG-28",
+    "LOG-11",
+    "LOG-15",
+    "LOG-16"
+   ],
+   "source": "asvs:V7.4.1"
+  },
+  {
+   "n": 57,
+   "group": "Engineering standards",
+   "title": "Passwords and keys saved as they are",
+   "rule": "Passwords, PINs and customer keys are stored as salted one-way hashes, whole and never joined to other text.",
+   "check": "test",
+   "how": "eng_check BCRYPT-CONCAT; plain hash of a password",
+   "weight": 1,
+   "needs": "login",
+   "his": [
+    "ENG-105",
+    "ENG-106",
+    "ENG-125"
+   ],
+   "source": "asvs:V6.2.8"
+  },
+  {
+   "n": 58,
+   "group": "Engineering standards",
+   "title": "Owner accounts with one lock",
+   "rule": "Every account that can change the product uses a second step or a passkey.",
+   "check": "company",
+   "how": "Akhil's own accounts",
+   "weight": 1,
+   "needs": "company",
+   "his": [
+    "ENG-29",
+    "ENG-94",
+    "LOG-20"
+   ],
+   "source": "asvs:V6.5.1"
+  },
+  {
+   "n": 59,
+   "group": "Engineering standards",
+   "title": "Loose cookies",
+   "rule": "A login cookie is HttpOnly, Secure and SameSite, and a change needs proof it came from our page.",
+   "check": "test",
+   "how": "eng_check COOKIE-FLAGS, COOKIE-JS",
+   "weight": 1,
+   "needs": "server",
+   "his": [
+    "ENG-32",
+    "ENG-100"
+   ],
+   "source": "asvs:V3.5.1"
+  },
+  {
+   "n": 60,
+   "group": "Engineering standards",
+   "title": "No owner page, no record",
+   "rule": "Where customers sign in, one locked owner page finds, helps, blocks and refunds them, and every owner action is written down first.",
+   "check": "review",
+   "how": "admin page and audit log",
+   "weight": 2,
+   "needs": "login",
+   "his": [
+    "ENG-102",
+    "ENG-146",
+    "ADM-1",
+    "ADM-2",
+    "ADM-3",
+    "ADM-4",
+    "ADM-5",
+    "ADM-6",
+    "ADM-7",
+    "ADM-9",
+    "ADM-12"
+   ],
+   "source": "asvs:V16.3.3"
+  },
+  {
+   "n": 61,
+   "group": "Engineering standards",
+   "title": "Keys that can do everything",
+   "rule": "Each key, job and extension asks only for the rights it uses.",
+   "check": "test",
+   "how": "extension permissions used, workflow permissions, service key only in server code",
+   "weight": 2,
+   "needs": "code",
+   "his": [
+    "ENG-34"
+   ],
+   "source": "asvs:V13.3.1"
+  },
+  {
+   "n": 62,
+   "group": "Engineering standards",
+   "title": "Unlocked transport",
+   "rule": "Everything goes over HTTPS and certificate checks are never switched off.",
+   "check": "test",
+   "how": "eng_check TLS-OFF, plain http links, HSTS",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "ENG-27",
+    "ENG-104"
+   ],
+   "source": "asvs:V12.3.2"
+  },
+  {
+   "n": 63,
+   "group": "Engineering standards",
+   "title": "Any script may run",
+   "rule": "A content rule tells the browser which scripts may run, with no 'unsafe-inline' for scripts.",
+   "check": "test",
+   "how": "eng_check CSP row, unsafe-inline in script-src",
+   "weight": 2,
+   "needs": "ui",
+   "his": [
+    "ENG-81"
+   ],
+   "source": "asvs:V3.4.3"
+  },
+  {
+   "n": 64,
+   "group": "Engineering standards",
+   "title": "Missing safety headers",
+   "rule": "Our pages can't be framed by a stranger, and the usual safety headers are on.",
+   "check": "test",
+   "how": "eng_check headers and clickjacking rows",
+   "weight": 2,
+   "needs": "ui",
+   "his": [
+    "ENG-82",
+    "ENG-83"
+   ],
+   "source": "asvs:V3.4.6"
+  },
+  {
+   "n": 65,
+   "group": "Engineering standards",
+   "title": "Any website can call our server",
+   "rule": "Only public, login-free addresses answer every website.",
+   "check": "test",
+   "how": "eng_check CORS row",
+   "weight": 1,
+   "needs": "server",
+   "his": [
+    "ENG-120"
+   ],
+   "source": "asvs:V3.5.1"
+  },
+  {
+   "n": 66,
+   "group": "Engineering standards",
+   "title": "The server fetches or sends you anywhere",
+   "rule": "A redirect or a server fetch goes only to places on our own list.",
+   "check": "test",
+   "how": "eng_check OPEN-REDIRECT; fetch of an address taken from a request",
+   "weight": 1,
+   "needs": "server",
+   "his": [
+    "ENG-84",
+    "ENG-85"
+   ],
+   "source": "asvs:V1.3.6"
+  },
+  {
+   "n": 67,
+   "group": "Engineering standards",
+   "title": "Secrets compared letter by letter",
+   "rule": "Signatures and codes are compared in constant time.",
+   "check": "test",
+   "how": "eng_check SECRET-EQ",
+   "weight": 2,
+   "needs": "server",
+   "his": [
+    "ENG-137"
+   ],
+   "source": "asvs:V11.2.4"
+  },
+  {
+   "n": 68,
+   "group": "Engineering standards",
+   "title": "Weak encryption",
+   "rule": "Private data at rest is encrypted, with AES-GCM or the platform's own. No home-made codes, no MD5 or SHA-1 for safety.",
+   "check": "test",
+   "how": "eng_check CBC-MODE; md5, sha1 used on secrets; ruff S324",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "ENG-103",
+    "ENG-138"
+   ],
+   "source": "asvs:V11.3.2"
+  },
+  {
+   "n": 69,
+   "group": "Engineering standards",
+   "title": "One line of text that freezes the app",
+   "rule": "No pattern that hangs on long text, and outside XML can't read our files.",
+   "check": "test",
+   "how": "redos_check.mjs, eng_check XXE-ENTITIES",
+   "weight": 2,
+   "needs": "code",
+   "his": [
+    "ENG-130",
+    "ENG-141"
+   ],
+   "source": "ow:Denial_of_Service"
+  },
+  {
+   "n": 70,
+   "group": "Engineering standards",
+   "title": "Tricks on the way to our server",
+   "rule": "One patched host faces the internet, and private replies are never cached for others.",
+   "check": "test",
+   "how": "eng_check CACHE-POISON, no-store on private replies",
+   "weight": 2,
+   "needs": "server",
+   "his": [
+    "ENG-124",
+    "ENG-132",
+    "ENG-133"
+   ],
+   "source": "asvs:V14.3.2"
+  },
+  {
+   "n": 71,
+   "group": "Engineering standards",
+   "title": "Open live connections",
+   "rule": "A live connection or a query language checks who is calling and caps what they ask.",
+   "check": "test",
+   "how": "eng_check WS-ORIGIN, GRAPHQL-ALIASES",
+   "weight": 2,
+   "needs": "server",
+   "his": [
+    "ENG-128",
+    "ENG-142"
+   ],
+   "source": "asvs:V4.4.2"
+  },
+  {
+   "n": 72,
+   "group": "Engineering standards",
+   "title": "Forms robots can flood",
+   "rule": "A public form has a hidden bot check that never drops a real person in silence.",
+   "check": "test",
+   "how": "honeypot or Turnstile plus a limit",
+   "weight": 2,
+   "needs": "form",
+   "his": [
+    "ENG-122"
+   ],
+   "source": "asvs:V2.4.1"
+  },
+  {
+   "n": 73,
+   "group": "Engineering standards",
+   "title": "Never attacked on purpose",
+   "rule": "Before launch, and after a big change, someone tries to break in and the result is on file.",
+   "check": "company",
+   "how": "pentest scripts and reports",
+   "weight": 2,
+   "needs": "ship",
+   "his": [
+    "ENG-107",
+    "SHIP-10"
+   ],
+   "source": "wstg:v42"
+  },
+  {
+   "n": 74,
+   "group": "Engineering standards",
+   "title": "A payment message anyone can fake",
+   "rule": "A payment message counts only after its signature is checked on the exact bytes received. No secret set means refuse.",
+   "check": "test",
+   "how": "webhook handlers: raw body, signature, refuse when unset",
+   "weight": 1,
+   "needs": "pay",
+   "his": [
+    "ENG-41",
+    "HACK-6"
+   ],
+   "source": "rzp:validate-test"
+  },
+  {
+   "n": 75,
+   "group": "Engineering standards",
+   "title": "The same payment counted twice, or out of order",
+   "rule": "Every payment event is remembered by its id, a repeat changes nothing, and events in any order end in the same place.",
+   "check": "review",
+   "how": "webhook handlers",
+   "weight": 1,
+   "needs": "pay",
+   "his": [],
+   "source": "rzp:best-practices"
+  },
+  {
+   "n": 76,
+   "group": "Engineering standards",
+   "title": "Trusting the payment page's word",
+   "rule": "Amount, currency and \"paid\" are checked with the payment company before anything is handed over.",
+   "check": "review",
+   "how": "verify code",
+   "weight": 1,
+   "needs": "pay",
+   "his": [],
+   "source": "ow:Third_Party_Payment_Gateway_Integration"
+  },
+  {
+   "n": 77,
+   "group": "Engineering standards",
+   "title": "Money counted in fractions",
+   "rule": "Money is counted in whole paise or cents, never in decimals that lose a paisa.",
+   "check": "test",
+   "how": "decimal arithmetic on names that hold money",
+   "weight": 1,
+   "needs": "money",
+   "his": [],
+   "source": "fowler:money"
+  },
+  {
+   "n": 78,
+   "group": "Engineering standards",
+   "title": "Paid but got nothing",
+   "rule": "Once paid, the customer gets the thing even if a step fails. We are told at once and it is tried again.",
+   "check": "review",
+   "how": "delivery code",
+   "weight": 1,
+   "needs": "pay",
+   "his": [],
+   "source": "rzp:best-practices"
+  },
+  {
+   "n": 79,
+   "group": "Engineering standards",
+   "title": "Refunded but still open",
+   "rule": "A refund or a dispute ends the unlock and is written in the sales record.",
+   "check": "review",
+   "how": "refund events",
+   "weight": 2,
+   "needs": "pay",
+   "his": [
+    "ADM-8"
+   ],
+   "source": "rzp:best-practices"
+  },
+  {
+   "n": 80,
+   "group": "Engineering standards",
+   "title": "A price that grows at checkout",
+   "rule": "The full price, tax and renewal terms show before the pay button.",
+   "check": "test",
+   "how": "launch20 price rows",
+   "weight": 1,
+   "needs": "pay",
+   "his": [
+    "L20-10"
+   ],
+   "source": "ccpa:dark-patterns"
+  },
+  {
+   "n": 81,
+   "group": "Engineering standards",
+   "title": "Nonsense the database accepts",
+   "rule": "The database itself refuses impossible data: missing owner, minus price, two of the same. Each fact is kept once.",
+   "check": "review",
+   "how": "schema constraints",
+   "weight": 2,
+   "needs": "db",
+   "his": [
+    "ENG-37",
+    "SYS-109"
+   ],
+   "source": "asvs:V2.2.3"
+  },
+  {
+   "n": 82,
+   "group": "Engineering standards",
+   "title": "Database changes with no way back",
+   "rule": "Every change to the database is a file in git, safe to run twice, tested, with a way back.",
+   "check": "test",
+   "how": "schema files, drop without if exists, schema test in CI",
+   "weight": 1,
+   "needs": "db",
+   "his": [
+    "ENG-12"
+   ],
+   "source": "12f:admin-processes"
+  },
+  {
+   "n": 83,
+   "group": "Engineering standards",
+   "title": "Two people get the last seat",
+   "rule": "Check-and-change happens as one step, inside the database or under a lock.",
+   "check": "review",
+   "how": "read-then-write code",
+   "weight": 1,
+   "needs": "store",
+   "his": [
+    "ENG-35",
+    "ENG-69",
+    "SYS-108",
+    "SYS-114"
+   ],
+   "source": "asvs:V2.3.4"
+  },
+  {
+   "n": 84,
+   "group": "Engineering standards",
+   "title": "Slow lookups",
+   "rule": "Columns used to find and join rows have an index.",
+   "check": "test",
+   "how": "foreign keys and filters without an index",
+   "weight": 3,
+   "needs": "db",
+   "his": [
+    "ENG-11"
+   ],
+   "source": "sup:indexes"
+  },
+  {
+   "n": 85,
+   "group": "Engineering standards",
+   "title": "Asking for everything at once",
+   "rule": "Every list is read in pages with a top limit.",
+   "check": "test",
+   "how": "eng_check pagination row",
+   "weight": 2,
+   "needs": "store",
+   "his": [
+    "ENG-111",
+    "ACL-10"
+   ],
+   "source": "ow:Denial_of_Service"
+  },
+  {
+   "n": 86,
+   "group": "Engineering standards",
+   "title": "Too many open database lines",
+   "rule": "Short-lived servers talk to the database through a pool or over the web, never one line each.",
+   "check": "test",
+   "how": "direct database clients in functions",
+   "weight": 2,
+   "needs": "db",
+   "his": [
+    "ENG-36"
+   ],
+   "source": "12f:backing-services"
+  },
+  {
+   "n": 87,
+   "group": "Engineering standards",
+   "title": "A backup nobody has opened",
+   "rule": "Customer data is copied every day, and a copy has been opened again to prove it works.",
+   "check": "company",
+   "how": "db-backup workflow, last restore test",
+   "weight": 1,
+   "needs": "company",
+   "his": [
+    "ENG-13",
+    "ENG-73",
+    "SYS-111"
+   ],
+   "source": "sre:data-integrity"
+  },
+  {
+   "n": 88,
+   "group": "Engineering standards",
+   "title": "Deleted by mistake, gone for ever",
+   "rule": "Things a customer may want back can be brought back for a while.",
+   "check": "review",
+   "how": "delete code",
+   "weight": 2,
+   "needs": "saves",
+   "his": [
+    "ENG-38"
+   ],
+   "source": "sre:data-integrity"
+  },
+  {
+   "n": 89,
+   "group": "Engineering standards",
+   "title": "No way to be forgotten",
+   "rule": "A customer can have their data deleted, in the app or with one message, and it really goes.",
+   "check": "review",
+   "how": "delete path",
+   "weight": 1,
+   "needs": "personal",
+   "his": [
+    "ENG-118",
+    "L20-20"
+   ],
+   "source": "dpdp:erasure"
+  },
+  {
+   "n": 90,
+   "group": "Engineering standards",
+   "title": "Collecting more than we need",
+   "rule": "Each personal detail we ask for has a use written down, and is not kept longer than needed.",
+   "check": "review",
+   "how": "forms, stored fields",
+   "weight": 2,
+   "needs": "personal",
+   "his": [
+    "ENG-74",
+    "L20-7"
+   ],
+   "source": "dpdp:minimise"
+  },
+  {
+   "n": 91,
+   "group": "Engineering standards",
+   "title": "Strangers' scripts in our pages",
+   "rule": "Every outside script or service is listed with what it receives. Outside scripts are fixed to one version.",
+   "check": "test",
+   "how": "outside hosts in pages against the privacy page; scripts without integrity",
+   "weight": 2,
+   "needs": "ui",
+   "his": [
+    "L20-8"
+   ],
+   "source": "asvs:V3.6.1"
+  },
+  {
+   "n": 92,
+   "group": "Engineering standards",
+   "title": "Retrying like a hammer",
+   "rule": "A failed call is tried again at most a few times, waiting longer each time, and only when a repeat is safe.",
+   "check": "review",
+   "how": "retry code",
+   "weight": 2,
+   "needs": "calls",
+   "his": [
+    "ENG-19"
+   ],
+   "source": "sre:cascading"
+  },
+  {
+   "n": 93,
+   "group": "Engineering standards",
+   "title": "One service down, all down",
+   "rule": "When a service we use is down, the customer sees a plain message or a second way, and the rest still works.",
+   "check": "test",
+   "how": "eng_check failover and degradation rows",
+   "weight": 2,
+   "needs": "calls",
+   "his": [
+    "ENG-21",
+    "ENG-112",
+    "ENG-113"
+   ],
+   "source": "asvs:V16.5.2"
+  },
+  {
+   "n": 94,
+   "group": "Engineering standards",
+   "title": "The customer waits for slow work",
+   "rule": "Slow work runs in the background, survives a restart, and two runs never overlap.",
+   "check": "review",
+   "how": "long work and timed jobs",
+   "weight": 2,
+   "needs": "server",
+   "his": [
+    "ENG-26",
+    "ENG-42",
+    "ENG-43"
+   ],
+   "source": "12f:concurrency"
+  },
+  {
+   "n": 95,
+   "group": "Engineering standards",
+   "title": "Remembering things in the server's memory",
+   "rule": "Anything that matters is in the store, not in memory. Memory lists are capped, listeners and timers are cleaned up.",
+   "check": "test",
+   "how": "module-level Map or list that grows in server code",
+   "weight": 2,
+   "needs": "server",
+   "his": [
+    "ENG-47",
+    "ENG-71"
+   ],
+   "source": "12f:processes"
+  },
+  {
+   "n": 96,
+   "group": "Engineering standards",
+   "title": "\"200 OK\" for a failure",
+   "rule": "Each reply has the right code: bad request 400, not signed in 401, not allowed 403, too many 429, our fault 500.",
+   "check": "review",
+   "how": "status codes",
+   "weight": 3,
+   "needs": "server",
+   "his": [
+    "ENG-8"
+   ],
+   "source": "ow:REST_Security"
+  },
+  {
+   "n": 97,
+   "group": "Engineering standards",
+   "title": "Fire and forget",
+   "rule": "Every slow step is waited for, or a comment says why not and its failure is caught.",
+   "check": "test",
+   "how": "async calls neither awaited nor caught (syntax tree); ruff RUF006",
+   "weight": 2,
+   "needs": "code",
+   "his": [
+    "ENG-70"
+   ],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 98,
+   "group": "Engineering standards",
+   "title": "No sign of life",
+   "rule": "A long-running server answers \"I'm alive\" and finishes its work before it stops.",
+   "check": "review",
+   "how": "long-running servers",
+   "weight": 3,
+   "needs": "longrun",
+   "his": [
+    "ENG-48",
+    "ENG-49"
+   ],
+   "source": "12f:disposability"
+  },
+  {
+   "n": 99,
+   "group": "Engineering standards",
+   "title": "No off switch",
+   "rule": "Checkout, AI replies, uploads and sending can each be paused in one step without a new deploy.",
+   "check": "review",
+   "how": "risky features",
+   "weight": 2,
+   "needs": "act",
+   "his": [
+    "ENG-55",
+    "ENG-147",
+    "ADM-11"
+   ],
+   "source": "fowler:toggles"
+  },
+  {
+   "n": 100,
+   "group": "Engineering standards",
+   "title": "Falls over when it gets popular",
+   "rule": "We know where the first limit is and what we would do. Serverless and a CDN take the load until then.",
+   "check": "company",
+   "how": "scale note per product",
+   "weight": 3,
+   "needs": "company",
+   "his": [
+    "ENG-1",
+    "ENG-15",
+    "ENG-22",
+    "ENG-23",
+    "ENG-45",
+    "ENG-46",
+    "ENG-64",
+    "ENG-108",
+    "ENG-109",
+    "ENG-110",
+    "SYS-110",
+    "SYS-112",
+    "SYS-113"
+   ],
+   "source": "sre:cascading"
+  },
+  {
+   "n": 101,
+   "group": "Engineering standards",
+   "title": "Old files after an update",
+   "rule": "Pages are fresh after a deploy and unchanging files are kept by the browser for long.",
+   "check": "test",
+   "how": "versioned file names, service worker version, no-cache on sw.js",
+   "weight": 2,
+   "needs": "ui",
+   "his": [
+    "ENG-14",
+    "ENG-44"
+   ],
+   "source": "12f:build-release-run"
+  },
+  {
+   "n": 102,
+   "group": "Engineering standards",
+   "title": "Logs that help nobody, or tell too much",
+   "rule": "One line per event with time, what and result. Never a name, phone, email, key or message text.",
+   "check": "test",
+   "how": "eng_check LOG-SECRET; personal fields in log calls",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "ENG-16",
+    "ENG-52"
+   ],
+   "source": "asvs:V16.2.5"
+  },
+  {
+   "n": 103,
+   "group": "Engineering standards",
+   "title": "Customers find the bugs first",
+   "rule": "A crash or a failed payment reaches us within minutes, with enough to find the customer and the cause.",
+   "check": "review",
+   "how": "error reporting",
+   "weight": 1,
+   "needs": "ship",
+   "his": [
+    "ENG-50",
+    "ENG-53",
+    "ADM-10"
+   ],
+   "source": "sre:monitoring"
+  },
+  {
+   "n": 104,
+   "group": "Engineering standards",
+   "title": "Nobody is watching the door",
+   "rule": "Every live address and job is checked from outside on a timetable, and we can follow one request through.",
+   "check": "company",
+   "how": "heartbeat, uptime, live checks",
+   "weight": 2,
+   "needs": "company",
+   "his": [
+    "ENG-17",
+    "ENG-51",
+    "ENG-54"
+   ],
+   "source": "sre:monitoring"
+  },
+  {
+   "n": 105,
+   "group": "Engineering standards",
+   "title": "A surprise bill",
+   "rule": "Every service that can charge or run out has a cap and a warning. A stranger can't use up the free limit for everyone.",
+   "check": "review",
+   "how": "metered calls",
+   "weight": 1,
+   "needs": "calls",
+   "his": [
+    "ENG-72"
+   ],
+   "source": "ow:Denial_of_Service"
+  },
+  {
+   "n": 106,
+   "group": "Engineering standards",
+   "title": "Tests that nobody runs",
+   "rule": "Every test runs by itself on every change to that product, small, joined and whole-app tests alike.",
+   "check": "test",
+   "how": "test files against CI commands",
+   "weight": 2,
+   "needs": "code",
+   "his": [
+    "ENG-10",
+    "ENG-25",
+    "ENG-63"
+   ],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 107,
+   "group": "Engineering standards",
+   "title": "Trying it on real customers first",
+   "rule": "A change is opened on a private copy, on a phone, before it is live.",
+   "check": "company",
+   "how": "preview build, phone test",
+   "weight": 2,
+   "needs": "company",
+   "his": [
+    "ENG-56"
+   ],
+   "source": "12f:dev-prod-parity"
+  },
+  {
+   "n": 108,
+   "group": "Engineering standards",
+   "title": "No way back",
+   "rule": "Each live product has written, tried steps to go back to the last good version.",
+   "check": "test",
+   "how": "its line in ROLLBACK.md",
+   "weight": 2,
+   "needs": "ship",
+   "his": [
+    "DOC-10"
+   ],
+   "source": "sre:release"
+  },
+  {
+   "n": 109,
+   "group": "Engineering standards",
+   "title": "Which version is this?",
+   "rule": "Anything customers install, download or connect to has a version number and says what changed.",
+   "check": "test",
+   "how": "version field, changelog, /v1 in an outside API",
+   "weight": 3,
+   "needs": "installs",
+   "his": [
+    "ENG-60",
+    "ENG-61",
+    "ENG-62"
+   ],
+   "source": "semver:v2"
+  },
+  {
+   "n": 110,
+   "group": "Engineering standards",
+   "title": "Settings only one person knows",
+   "rule": "Server settings live in files in git, not only in a dashboard.",
+   "check": "test",
+   "how": "netlify.toml, wrangler, workflow or Dockerfile present",
+   "weight": 3,
+   "needs": "server",
+   "his": [
+    "ENG-24",
+    "ENG-57"
+   ],
+   "source": "12f:config"
+  },
+  {
+   "n": 111,
+   "group": "Engineering standards",
+   "title": "Keys that never change",
+   "rule": "Keys have a date to be changed, and are changed the same day when one leaks.",
+   "check": "company",
+   "how": "key list with dates",
+   "weight": 2,
+   "needs": "company",
+   "his": [
+    "ENG-101"
+   ],
+   "source": "ow:Secrets_Management"
+  },
+  {
+   "n": 112,
+   "group": "Engineering standards",
+   "title": "Slow pages",
+   "rule": "The first screen shows within 2.5 seconds on a mid-range phone, and page weight has a cap that is tested.",
+   "check": "test",
+   "how": "eng_check budget row, size of first load",
+   "weight": 2,
+   "needs": "ui",
+   "his": [
+    "ENG-66",
+    "ENG-77"
+   ],
+   "source": "wcag:cwv"
+  },
+  {
+   "n": 113,
+   "group": "Engineering standards",
+   "title": "Only works on the maker's screen",
+   "rule": "Every screen works at 390 px and on Safari, Chrome and Firefox. Newer browser features have a fallback.",
+   "check": "test",
+   "how": "viewport tag, phone test in CI, feature checks",
+   "weight": 2,
+   "needs": "ui",
+   "his": [
+    "ENG-76"
+   ],
+   "source": "wcag:1.4.10"
+  },
+  {
+   "n": 114,
+   "group": "Engineering standards",
+   "title": "People with a keyboard or a screen reader are locked out",
+   "rule": "Real buttons, links and labels, pictures described, focus kept, changes announced.",
+   "check": "test",
+   "how": "oxlint jsx-a11y style checks on html: labels, alt, button names, click on div, lang",
+   "weight": 2,
+   "needs": "ui",
+   "his": [
+    "ENG-75",
+    "L20-13",
+    "L20-14",
+    "L20-15"
+   ],
+   "source": "wcag:2.1.1"
+  },
+  {
+   "n": 115,
+   "group": "Engineering standards",
+   "title": "The legal basics are missing",
+   "rule": "Privacy, terms, refund and cookie pages, consent, business contact, age rule, unsubscribe and copying terms are there, and nothing tricks the customer.",
+   "check": "test",
+   "how": "launch20.py rows",
+   "weight": 1,
+   "needs": "ship",
+   "his": [
+    "L20-1",
+    "L20-2",
+    "L20-3",
+    "L20-4",
+    "L20-5",
+    "L20-6",
+    "L20-9",
+    "L20-16",
+    "L20-17",
+    "L20-18",
+    "ACL-12",
+    "ACL-13",
+    "ACL-15"
+   ],
+   "source": "dpdp:notice"
+  },
+  {
+   "n": 116,
+   "group": "A skilled human developer",
+   "title": "Names that say what a thing is",
+   "rule": "A stranger can guess what each name holds or does. No data2, temp, handleStuff or single letters across many lines.",
+   "check": "review",
+   "how": "worst names, with line",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 117,
+   "group": "A skilled human developer",
+   "title": "One word for one thing",
+   "rule": "The same thing has the same name in the code, the page and the database.",
+   "check": "review",
+   "how": "names across files",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 118,
+   "group": "A skilled human developer",
+   "title": "Short functions",
+   "rule": "A function does one thing and fits on a screen: 60 lines or fewer.",
+   "check": "test",
+   "how": "syntax tree, lines per function",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 119,
+   "group": "A skilled human developer",
+   "title": "Few paths through a function",
+   "rule": "No function has more than 15 ways through it.",
+   "check": "test",
+   "how": "oxlint complexity, ruff C901",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 120,
+   "group": "A skilled human developer",
+   "title": "No deep nesting",
+   "rule": "At most four steps in. Leave early instead.",
+   "check": "test",
+   "how": "oxlint max-depth, syntax tree",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 121,
+   "group": "A skilled human developer",
+   "title": "Few things passed in",
+   "rule": "Five or fewer inputs to a function. More means they belong together.",
+   "check": "test",
+   "how": "oxlint max-params, ruff PLR0913",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 122,
+   "group": "A skilled human developer",
+   "title": "One height at a time",
+   "rule": "A function either tells the story or does the detail, not both.",
+   "check": "review",
+   "how": "main functions",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 123,
+   "group": "A skilled human developer",
+   "title": "A file reads like a page",
+   "rule": "The important part comes first, helpers after, and related things sit together.",
+   "check": "review",
+   "how": "main files",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 124,
+   "group": "A skilled human developer",
+   "title": "Numbers with a name",
+   "rule": "A number that means something (a price, a limit, a time) has a name and one home.",
+   "check": "review",
+   "how": "bare numbers in rules",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 125,
+   "group": "A skilled human developer",
+   "title": "No clever tricks",
+   "rule": "The plain way is chosen over the short way. No choice inside a choice inside a choice on one line.",
+   "check": "test",
+   "how": "oxlint no-nested-ternary, very dense lines",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 126,
+   "group": "A skilled human developer",
+   "title": "Comments say why",
+   "rule": "A comment gives the reason, the source or the trap that the code can't show.",
+   "check": "review",
+   "how": "comments near odd code",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 127,
+   "group": "A skilled human developer",
+   "title": "One style everywhere",
+   "rule": "The same layout and habits in every file, kept by a tool and not by hand.",
+   "check": "test",
+   "how": "lines over 160 characters, mixed quotes and semicolons",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 128,
+   "group": "A skilled human developer",
+   "title": "Rules apart from screens",
+   "rule": "What the business decides (price, limits, who may do what) can be read and tested without a browser or a server.",
+   "check": "review",
+   "how": "core modules",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "12f:backing-services"
+  },
+  {
+   "n": 129,
+   "group": "A skilled human developer",
+   "title": "Each rule has one home",
+   "rule": "A price, plan limit or list of languages is written in one file and read everywhere else.",
+   "check": "test",
+   "how": "the same price or limit written in several files",
+   "weight": 2,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 130,
+   "group": "A skilled human developer",
+   "title": "Nothing built for \"maybe later\"",
+   "rule": "No layer, option or setting that nobody uses today.",
+   "check": "review",
+   "how": "unused options, one-use wrappers",
+   "weight": 3,
+   "needs": "code",
+   "his": [
+    "KAR-2"
+   ],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 131,
+   "group": "A skilled human developer",
+   "title": "No circles between files",
+   "rule": "File A never needs B while B needs A.",
+   "check": "test",
+   "how": "oxlint import/no-cycle, own import graph",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 132,
+   "group": "A skilled human developer",
+   "title": "Hard problems left to good libraries",
+   "rule": "Dates, money formats, encryption, file types and parsing use the platform or a well-kept library.",
+   "check": "review",
+   "how": "home-made versions",
+   "weight": 2,
+   "needs": "code",
+   "his": [],
+   "source": "asvs:V11.2.1"
+  },
+  {
+   "n": 133,
+   "group": "A skilled human developer",
+   "title": "The shape of data is written down",
+   "rule": "Types, or a clear note, say what goes in and comes out. Type checks are strict and pass.",
+   "check": "test",
+   "how": "tsconfig strict, any and ts-ignore, JSDoc on exported functions, tsc in CI",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "ts:strict"
+  },
+  {
+   "n": 134,
+   "group": "A skilled human developer",
+   "title": "No surprises",
+   "rule": "A function named \"get\" or \"check\" never changes, sends or deletes anything.",
+   "check": "review",
+   "how": "hidden side effects",
+   "weight": 2,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 135,
+   "group": "A skilled human developer",
+   "title": "Errors that help",
+   "rule": "An error says what failed, with which thing, and what to do. The first cause is kept.",
+   "check": "review",
+   "how": "thrown errors and customer messages",
+   "weight": 2,
+   "needs": "code",
+   "his": [],
+   "source": "ow:Error_Handling"
+  },
+  {
+   "n": 136,
+   "group": "A skilled human developer",
+   "title": "Stop early, stop clearly",
+   "rule": "Wrong input or a missing setting stops the work at the start, not half way.",
+   "check": "review",
+   "how": "start of each entry point",
+   "weight": 2,
+   "needs": "code",
+   "his": [],
+   "source": "asvs:V16.5.3"
+  },
+  {
+   "n": 137,
+   "group": "A skilled human developer",
+   "title": "Impossible states can't happen",
+   "rule": "Loading, failed, empty and ready are told apart, so the screen never shows two at once or none.",
+   "check": "review",
+   "how": "screen state",
+   "weight": 2,
+   "needs": "ui",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 138,
+   "group": "A skilled human developer",
+   "title": "The next change is easy",
+   "rule": "Adding a language, a plan or a payment way touches one place.",
+   "check": "review",
+   "how": "how the next likely change would go",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 139,
+   "group": "A skilled human developer",
+   "title": "Tests that would really fail",
+   "rule": "Break the code on purpose and a test goes red.",
+   "check": "test",
+   "how": "own breaker: small breaks in money and data code, share caught",
+   "weight": 1,
+   "needs": "key",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 140,
+   "group": "A skilled human developer",
+   "title": "Tests check what the customer gets",
+   "rule": "Tests look at results, not at how the inside is written.",
+   "check": "review",
+   "how": "test files",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 141,
+   "group": "A skilled human developer",
+   "title": "Money and data code is covered",
+   "rule": "At least 80% of the lines that take money, unlock or keep customer data run in a test.",
+   "check": "test",
+   "how": "node and python coverage of the key files",
+   "weight": 1,
+   "needs": "key",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 142,
+   "group": "A skilled human developer",
+   "title": "Tests at the edges",
+   "rule": "Zero, one, many, the limit, one past the limit, and the odd character are tested.",
+   "check": "review",
+   "how": "test files",
+   "weight": 2,
+   "needs": "code",
+   "his": [],
+   "source": "asvs:V2.2.1"
+  },
+  {
+   "n": 143,
+   "group": "A skilled human developer",
+   "title": "Fast, steady tests",
+   "rule": "Tests don't sleep, don't need the internet and give the same answer every time.",
+   "check": "test",
+   "how": "sleeps, live addresses, dates and random in tests",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 144,
+   "group": "A skilled human developer",
+   "title": "A bug is fixed once",
+   "rule": "Every bug fix brings a test that failed before it, and a line in the bug list.",
+   "check": "company",
+   "how": "BUGS.md, fix commits with tests",
+   "weight": 2,
+   "needs": "company",
+   "his": [
+    "DOC-8",
+    "ENG-65"
+   ],
+   "source": "sre:postmortem"
+  },
+  {
+   "n": 145,
+   "group": "A skilled human developer",
+   "title": "A new developer is working in ten minutes",
+   "rule": "The README says what it is, how to run it and how to test it, and the commands work.",
+   "check": "test",
+   "how": "README sections, commands exist",
+   "weight": 3,
+   "needs": "code",
+   "his": [
+    "TIDY-2"
+   ],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 146,
+   "group": "A skilled human developer",
+   "title": "The reason is written down",
+   "rule": "Big choices are kept with the reason and what was turned down.",
+   "check": "company",
+   "how": "DECISIONS.md",
+   "weight": 3,
+   "needs": "company",
+   "his": [
+    "DOC-3"
+   ],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 147,
+   "group": "A skilled human developer",
+   "title": "A map of the whole",
+   "rule": "One page shows the parts, where data goes and which folder holds what.",
+   "check": "company",
+   "how": "architecture.md, FLOW.md, MENTAL-MODEL.md, README map",
+   "weight": 3,
+   "needs": "company",
+   "his": [
+    "DOC-2",
+    "DOC-4",
+    "DOC-15",
+    "TIDY-3"
+   ],
+   "source": "12f:codebase"
+  },
+  {
+   "n": 148,
+   "group": "A skilled human developer",
+   "title": "House rules everyone can read",
+   "rule": "Rules for people and AI helpers, the checklist and the model list are in the repo and short.",
+   "check": "company",
+   "how": "CLAUDE.md, AGENTS.md, MODELS.md",
+   "weight": 3,
+   "needs": "company",
+   "his": [
+    "DOC-1",
+    "DOC-5",
+    "DOC-7",
+    "DOC-14",
+    "TIDY-1"
+   ],
+   "source": "gg:standard"
+  },
+  {
+   "n": 149,
+   "group": "A skilled human developer",
+   "title": "Shortcuts are written down",
+   "rule": "What was left out on purpose, and what is next, is on the list with an owner.",
+   "check": "company",
+   "how": "ROADMAP.md, HANDOFF.md",
+   "weight": 3,
+   "needs": "company",
+   "his": [
+    "DOC-6",
+    "DOC-9",
+    "ENG-78"
+   ],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 150,
+   "group": "A skilled human developer",
+   "title": "Small changes, one purpose each",
+   "rule": "A change does one thing, touches only what it must and says why.",
+   "check": "company",
+   "how": "size and title of merged changes",
+   "weight": 3,
+   "needs": "company",
+   "his": [
+    "DOC-12",
+    "ENG-59",
+    "KAR-3",
+    "ACL-14"
+   ],
+   "source": "gg:small-cls"
+  },
+  {
+   "n": 151,
+   "group": "A skilled human developer",
+   "title": "Someone else looks before it is live",
+   "rule": "Changes to payments, logins, messages and customer data are read by a second pair of eyes from another maker.",
+   "check": "company",
+   "how": "crew reviews on file",
+   "weight": 1,
+   "needs": "company",
+   "his": [],
+   "source": "gg:standard"
+  },
+  {
+   "n": 152,
+   "group": "A skilled human developer",
+   "title": "Read before guessing",
+   "rule": "The real error message and the official page are read first. A guess is called a guess.",
+   "check": "company",
+   "how": "sources in decisions and fixes",
+   "weight": 3,
+   "needs": "company",
+   "his": [
+    "ENG-79",
+    "ENG-80",
+    "KAR-1"
+   ],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 153,
+   "group": "A skilled human developer",
+   "title": "Done means shown",
+   "rule": "\"Done\" is said only after the live thing was opened and the test was seen to pass.",
+   "check": "company",
+   "how": "proof in the log",
+   "weight": 2,
+   "needs": "company",
+   "his": [
+    "KAR-4"
+   ],
+   "source": "gg:looking-for"
+  },
+  {
+   "n": 154,
+   "group": "A skilled human developer",
+   "title": "Borrowed things have papers",
+   "rule": "Every borrowed package, picture, font and piece of code allows sale, and its licence is recorded.",
+   "check": "test",
+   "how": "licences in lock files, ASSET-LICENCES.md, THIRD_PARTY",
+   "weight": 1,
+   "needs": "code",
+   "his": [
+    "L20-19"
+   ],
+   "source": "kalpa:licences"
+  },
+  {
+   "n": 155,
+   "group": "A skilled human developer",
+   "title": "Cleaner than you found it",
+   "rule": "No warnings, leftovers or notes without an owner in the files that were touched.",
+   "check": "test",
+   "how": "linter warnings per 1,000 lines",
+   "weight": 3,
+   "needs": "code",
+   "his": [],
+   "source": "gg:standard"
+  }
+ ]
+}

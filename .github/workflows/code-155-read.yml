@@ -1,0 +1,60 @@
+# The half of the 155 code checks a test can't measure (00-hq/quality/CODE-155.md): open models of another maker read each product's
+# newest branch. Starts when a session pushes a branch read155/<name> that also holds cert.pem, its public key; the answers are printed
+# encrypted because this repo is public. It changes nothing.
+name: Code standard, reading round
+on:
+  push:
+    branches: ["read155/**"]
+permissions: { contents: read }
+concurrency: { group: "code-155-read-${{ github.ref }}", cancel-in-progress: true }
+jobs:
+  read:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        ids: ["mapstory chartstory tablifeboat", "site photo qr", "botbhai chats kids", "pinveil ledger jyotish tracker"]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: npm ci --prefix 00-hq/quality/code155/tools && pip install ruff==0.16.9
+      - name: Read them
+        env:
+          IDS: ${{ matrix.ids }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_D1_TOKEN || secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          KL_PART_WAIT: "20"
+        run: |
+          for id in $IDS; do
+            branch=$(python3 -c "import json,sys; print(next(p['branch'] for p in json.load(open('00-hq/quality/code155/products.json'))['products'] if p['id'] == sys.argv[1]))" "$id")
+            git worktree add -q --detach "../p-$id" "origin/$branch"
+            ROOT155="../p-$id" python3 00-hq/quality/code155/reader.py ask 00-hq/quality/code155/cert.pem "$id" || echo "::warning::$id: no model answered"
+          done
+  breaks:  # checks 139 and 141: break the money, unlock and data files on purpose and see whether the product's tests notice
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        id: [mapstory, tablifeboat, chats, site, pinveil, ledger, jyotish]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - name: Break and count
+        env: { ID: "${{ matrix.id }}" }
+        run: |
+          cd 00-hq/quality/code155 && npm ci --prefix tools --silent
+          look() { python3 -c "import json,sys; p=next(p for p in json.load(open('products.json'))['products'] if p['id']==sys.argv[1]); print(p['branch'] if sys.argv[2]=='branch' else '\n'.join(sorted({f.rsplit('/',1)[0] for f in p.get('pkg',[])}|{'00-hq/site'})))" "$ID" "$1"; }
+          git worktree add -q --detach "$RUNNER_TEMP/p" "origin/$(look branch)"
+          look folders | while read -r d; do [ -f "$RUNNER_TEMP/p/$d/package-lock.json" ] && npm ci --prefix "$RUNNER_TEMP/p/$d" --silent --no-audit --no-fund < /dev/null || true; done
+          if [ "$ID" = ledger ]; then npm i --prefix /tmp/lp-jsdom --no-audit --no-fund --silent jsdom@25.0.1; python3 "$RUNNER_TEMP/p/06-finops/site/build.py"; fi  # its whole-page test
+          echo "MEASURED-BEGIN $ID"; node breaker.mjs "$RUNNER_TEMP/p" "$ID" 16; echo "MEASURED-END"

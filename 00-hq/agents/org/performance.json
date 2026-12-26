@@ -1,12 +1,12 @@
 {
- "at": "2026-12-26T08:37:57Z",
+ "at": "2026-12-26T09:01:31Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.5,
-   "n": 12,
+   "n": 13,
    "rejected": 7
   },
   {
@@ -469,9 +469,9 @@
    "agent": "Video producer and editor",
    "role": "content-video",
    "dept": "content",
-   "stars": 4.5,
-   "n": 18,
-   "rejected": 0
+   "stars": 4.0,
+   "n": 19,
+   "rejected": 1
   },
   {
    "agent": "Voice and narration",
@@ -510,14 +510,14 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 3.5,
-   "n": 4,
+   "n": 5,
    "rejected": 2
   },
   {
    "agent": "Translator (Telugu and Hindi)",
    "role": "content-translator",
    "dept": "content",
-   "stars": 4.5,
+   "stars": 4.0,
    "n": 23,
    "rejected": 2
   },
@@ -653,9 +653,9 @@
    "agent": "Account executive",
    "role": "sales-closer",
    "dept": "sales",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.0,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Partnerships manager",
@@ -685,9 +685,9 @@
    "agent": "Deal desk",
    "role": "sales-deal-desk",
    "dept": "sales",
-   "stars": null,
-   "n": 0,
-   "rejected": 0
+   "stars": 3.5,
+   "n": 1,
+   "rejected": 1
   },
   {
    "agent": "Support agent",
@@ -810,17 +810,17 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T08:37:57Z",
+ "updated": "2026-12-26T09:01:31Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 12,
-   "good": 5,
+   "tasks": 13,
+   "good": 6,
    "stars": 3.5,
-   "score": 3.26,
-   "rank_score": 0.1933,
+   "score": 3.34,
+   "rank_score": 0.2321,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -843,7 +843,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.5,
-   "score": 3.48,
+   "score": 3.47,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -867,7 +867,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.48,
+   "score": 3.47,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -891,7 +891,7 @@
    "tasks": 16,
    "good": 6,
    "stars": 3.0,
-   "score": 2.91,
+   "score": 2.9,
    "rank_score": 0.1848,
    "provisional": false,
    "action": "keep",
@@ -999,7 +999,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.35,
+   "score": 3.34,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1287,7 +1287,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.33,
+   "score": 3.32,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1347,7 +1347,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.0,
-   "score": 3.24,
+   "score": 3.23,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -1479,7 +1479,7 @@
    "tasks": 19,
    "good": 19,
    "stars": 4.5,
-   "score": 4.46,
+   "score": 4.45,
    "rank_score": 0.8318,
    "provisional": false,
    "action": "keep",
@@ -1512,11 +1512,11 @@
   "content-video": {
    "name": "Video producer and editor",
    "dept": "content",
-   "tasks": 18,
+   "tasks": 19,
    "good": 18,
-   "stars": 4.5,
-   "score": 4.34,
-   "rank_score": 0.8241,
+   "stars": 4.0,
+   "score": 4.22,
+   "rank_score": 0.7536,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1572,11 +1572,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 4,
-   "good": 2,
+   "tasks": 5,
+   "good": 3,
    "stars": 3.5,
-   "score": 3.35,
-   "rank_score": 0.15,
+   "score": 3.41,
+   "rank_score": 0.2307,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1586,7 +1586,7 @@
    "dept": "content",
    "tasks": 23,
    "good": 21,
-   "stars": 4.5,
+   "stars": 4.0,
    "score": 4.25,
    "rank_score": 0.732,
    "provisional": false,
@@ -1788,10 +1788,10 @@
   "sales-closer": {
    "name": "Account executive",
    "dept": "sales",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
-   "stars": 3.5,
-   "score": 3.42,
+   "stars": 3.0,
+   "score": 3.2,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1836,10 +1836,10 @@
   "sales-deal-desk": {
    "name": "Deal desk",
    "dept": "sales",
-   "tasks": 0,
+   "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.42,
+   "score": 3.34,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -2129,18 +2129,18 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.605,
+ "company_mean": 0.604,
  "dept_mean": {
-  "exec": 0.491,
+  "exec": 0.511,
   "product": 0.408,
   "rnd": 0.52,
   "eng": 0.431,
   "quality": 0.429,
   "security": 0.395,
   "design": 0.896,
-  "content": 0.662,
+  "content": 0.66,
   "marketing": 0.608,
-  "sales": 0.628,
+  "sales": 0.599,
   "customer": 0.478,
   "finance": 0.5,
   "legal": 0.7

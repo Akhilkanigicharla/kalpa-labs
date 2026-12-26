@@ -84,7 +84,7 @@ function drawFile(id) {
     : f.status === "done" ? h("span", { class: "small muted", text: `${info.label} · ${num(info.rows)} row${info.rows === 1 ? "" : "s"} → ${num(info.records)} usage row${info.records === 1 ? "" : "s"}${info.skipped ? ` · ${num(info.skipped)} skipped` : ""}` })
     : h("span", { class: "small muted", text: `${f.phase}…` });
   const bar = h("span", { class: "bar", role: "progressbar", "aria-label": `Reading ${f.name}`, "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": String(f.pct) }, h("i"));
-  bar.firstChild.style.width = `${f.pct}%`;
+  bar.firstChild.style.transform = `translateX(${Math.min(100, f.pct) - 100}%)`;
   const node = h("li", { class: `file ${f.status}`, "data-id": String(id) },
     h("span", { class: "ficon", "aria-hidden": "true", text: f.status === "error" ? "!" : f.status === "done" ? "✓" : "" }),
     h("span", { class: "fbody" }, h("b", { class: "fname", text: f.name }), meta, f.status === "reading" ? bar : null),

@@ -7756,7 +7756,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "telugu",
@@ -7771,13 +7771,16 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-26T13:28:42Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "POST 1 TE | channels: telegram\nఓపెన్ చేసిన ప్రతి ట్యాబ్‌ని బ్రౌజర్ గుర్తుంచుకుంటుందని నమ్మకండి.\n\n1. https://kalpalabs.dpdns.org/tab-lifeboat/ నుండి Tab Lifeboat ఫ్రీ Chrome extensionని ఇన్‌స్టాల్ చేసుకోండి.\n2. ఇది ప్రతి 5 నిమిషాలకు మీ ట్యాబ్స్ మరియు ట్యాబ్ గ్రూప్స్‌ని ఆటోమేటిక్‌గా సేవ్ చేస్తుంది.\n3. బ్రౌజర్ క్రాష్ అయినా లేదా అప్‌డేట్ వల్ల విండోస్ క్లోజ్ అయినా, ఒక్క క్లిక్‌తో అంతా తిరిగి పొందవచ్చు.\n\nఈరోజే Tab Lifeboatని ఉచితంగా వాడండి. #TabLifeboat #ChromeExtension\n\nPOST 2 TE | channels: telegram\nఅప్‌డేట్ అయ్యాక మీ ఓపెన్ ట్యాబ్స్ అన్నీ ఎక్కడికి పోయాయి?\n\n1. https://kalpalabs.dpdns.org/tab-lifeboat/ ద్వారా Tab Lifeboatని Chromeకి ఉచితంగా యాడ్ చేసుకోండి.\n2. మీ విండోస్, పిన్ చేసిన ట్యాబ్స్ మరియు ట్యాబ్ గ్రూప్స్ సేవ్ అవుతుండగా మీరు మీ పనిని కొనసాగించవచ్చు.\n3. గ్రూప్ పేర్లు, రంగులు మారకుండా ఒక్క క్లిక్‌తో మీ సేవ్ చేసిన సెషన్‌ను మళ్ళీ ఓపెన్ చేయండి.\n\nఈరోజే Tab Lifeboatతో మీ ట్యాబ్స్‌ని సేవ్ చేసుకోండి. #TabLifeboat #Productivity\n\nPOST 3 TE | channels: telegram\nమీ ట్యాబ్స్ సేవ్ చేసినా, అవి మీ కంప్యూటర్‌లోనే ఉంటాయి.\n\n1. ఎటువంటి అకౌంట్ అవసరం లేకుండా https://kalpalabs.dpdns.org/tab-lifeboat/ ద్వారా Chrome కోసం Tab Lifeboatని పొందండి.\n2. ఒక్క క్లిక్‌తో లేదా Alt+Shift+Y నొక్కి మీ ఓపెన్ ట్యాబ్స్ మరియు గ్రూప్స్‌ని సేవ్ చేయండి.\n3. మీరు సేవ్ చేసిన వాటి కాపీ కోసం ఎప్పుడైనా బ్యాకప్ ఫైల్‌ను డౌన్‌లోడ్ చేసుకోవచ్చు.\n\nఈరోజే Tab Lifeboatని ఉచితంగా ఇన్‌స్టాల్ చేసుకోండి. #TabLifeboat #Privacy",
-   "gemma-4-26b-a4b-it"
-  ]
+  "updated": "2026-12-26T13:52:36Z",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-telugu-r2.md"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-hindi-r2",
@@ -7802,7 +7805,9 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-copy-r2.md",
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/marketing/skills/human-content.md"
-  ]
+  ],
+  "updated": "2026-12-26T13:53:22Z",
+  "last_error": "no model answered"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-seo-r2",

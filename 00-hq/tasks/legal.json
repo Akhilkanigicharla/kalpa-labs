@@ -2216,7 +2216,7 @@
    "00-hq/agents/legal/CHECKLIST.md"
   ],
   "context_chars": 16000,
-  "status": "review",
+  "status": "done",
   "created": "2026-12-27T00:00:00Z",
   "source_task": "W-first-rnd-experiment",
   "updated": "2026-12-26T23:23:34Z",
@@ -2229,7 +2229,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/L-W-first-rnd-experiment.md"
+  "output": "00-hq/knowledge/L-W-first-rnd-experiment.md",
+  "reviewed": "2026-12-26T23:26:23Z",
+  "review_note": "its draft was closed (done)",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "L-R-b4-store-listing-20261226",

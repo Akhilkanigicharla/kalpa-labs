@@ -2,7 +2,7 @@
  "calls": {
   "CLOUDFLARE_API_TOKEN|@cf/openai/gpt-oss-20b": 1,
   "GROQ_API_KEY|openai/gpt-oss-120b": 5,
-  "GROQ_API_KEY|openai/gpt-oss-20b": 10,
+  "GROQ_API_KEY|openai/gpt-oss-20b": 14,
   "GROQ_API_KEY|qwen/qwen3.8-27b": 2,
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": 5
  },
@@ -19,9 +19,9 @@
    0
   ],
   "GROQ_API_KEY|openai/gpt-oss-20b": [
-   9321,
-   5415,
-   0
+   13371,
+   9881,
+   256
   ],
   "OPENROUTER_API_KEY|nvidia/nemotron-3.5-super-vl:free": [
    5118,

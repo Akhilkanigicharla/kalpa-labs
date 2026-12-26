@@ -1166,10 +1166,10 @@
   "priority": "P1",
   "owner": "Kalpa",
   "title": "Integration engineer (Engineering): What is left before Tab Lifeboat Pro can take a payment",
-  "details": "From the open-work list (the brain handed it out). Steps: Read the five payment functions: what is built, what a test proves, which setting is missing and who sets it. No code or price changes.; read: 00-hq/site/netlify/functions/tlb-buy.mjs, 00-hq/site/netlify/functions/tlb-key.mjs, 00-hq/site/netlify/functions/tlb-webhook.mjs, 04-extensions/BUSINESS.md; proof: a checklist with who and which file; checked by: eng-code-reviewer; target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
-  "status": "review",
+  "details": "From the open-work list (the brain handed it out). Steps: Read the five payment functions: what is built, what a test proves, which setting is missing and who sets it. No code or price changes.; read: 00-hq/site/netlify/functions/tlb-buy.mjs, 00-hq/site/netlify/functions/tlb-key.mjs, 00-hq/site/netlify/functions/tlb-webhook.mjs, 04-extensions/BUSINESS.md; proof: a checklist with who and which file; checked by: eng-code-reviewer; target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec\nEDITOR FIX (redo once): free editor (openai/gpt-oss-20b): The draft lacks details on test proofs, missing settings, and responsible parties, and inconsistently references an unverified number of payment functions.",
+  "status": "todo",
   "created": "2026-12-26T02:48:00+00:00",
-  "updated": "2026-12-26T08:33:55Z",
+  "updated": "2026-12-26T08:37:50Z",
   "kind": "code",
   "model": "gemma-4-26b-a4b-it",
   "vmodel": "glm-4.7-flash",
@@ -1179,6 +1179,7 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-first-eng-integration.md"
+  "output": "00-hq/knowledge/OW-first-eng-integration.md",
+  "editor_fix": 1
  }
 ]

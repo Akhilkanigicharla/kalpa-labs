@@ -1081,7 +1081,7 @@
   "owner": "Kavi",
   "title": "Book 19 of 22: Learn-to-draw icons book. Publish 7 Mar 2027, only after Akhil's yes",
   "details": "Learn-to-draw simple icons book, raw material: 300 everyday objects in 12 groups that can be drawn with 5 simple strokes or fewer, each with the first three shapes to draw. No logos, brands or characters. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 28 Feb, buyer check 3 Mar, shown to Akhil 5 Mar.",
-  "status": "review",
+  "status": "done",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
@@ -1098,7 +1098,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-book-19-icons.md"
+  "output": "00-hq/knowledge/W-book-19-icons.md",
+  "reviewed": "2026-12-26T08:37:50Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft follows all rules, uses UNKNOWN for unsourced data, and contains no invented prices, customers, or brand names.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-book-20-layouts",

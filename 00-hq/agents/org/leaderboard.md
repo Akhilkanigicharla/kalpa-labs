@@ -1,12 +1,12 @@
 # Kalpa Labs agent leaderboard
 
-_Updated 2026-12-26T08:27:28Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
+_Updated 2026-12-26T08:37:57Z. Stars from reviewer scores, real outcomes and Sir's thumbs (formula in `00-hq/agents/org/performance.py`). "provisional" = under 10 finished tasks._
 
 | # | Agent | Department | Stars | Tasks (good) | Next step |
 |---|---|---|---|---|---|
-| 1 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 19 (19) | keep |
-| 2 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 18 (18) | keep |
-| 3 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 18 (18) | keep |
+| 1 | Brand designer (`design-brand`) | Design | ★★★★½ 4.5 | 19 (19) | keep |
+| 2 | Design critic (`design-critic`) | Design | ★★★★½ 4.5 | 19 (19) | keep |
+| 3 | Product and UI designer (`design-ui`) | Design | ★★★★½ 4.5 | 18 (18) | keep |
 | 4 | Video producer and editor (`content-video`) | Content | ★★★★½ 4.5 | 18 (18) | keep |
 | 5 | Voice and narration (`content-voice`) | Content | ★★★★½ 4.5 | 18 (18) | keep |
 | 6 | Marketing reviewer (`mkt-gate`) | Marketing | ★★★★½ 4.5 | 17 (17) | keep |
@@ -18,22 +18,22 @@ _Updated 2026-12-26T08:27:28Z. Stars from reviewer scores, real outcomes and Sir
 | 12 | Trend scout (`rnd-trend-scout`) | R&D (money research) | ★★★½ 3.5 | 56 (32) | keep |
 | 13 | LLM and ML engineer (`eng-ml`) | Engineering | ★★★ 3.0 | 66 (33) | keep |
 | 14 | Instagram manager (`mkt-social-instagram`) | Marketing | ★★★ 3.0 | 78 (37) | keep |
-| 15 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 2 (2) | keep |
-| 16 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 56 (26) | keep |
+| 15 | Syllabus verifier (`content-syllabus-verifier`) | Content | ★★★ 3.0 | 56 (26) | keep |
+| 16 | Blog editor (`content-editor`) | Content | ★★★½ 3.5 provisional | 4 (3) | keep |
 | 17 | Outreach writer (`sales-sdr`) | Sales | ★★★½ 3.5 | 25 (12) | keep |
 | 18 | Prototype engineer (`rnd-prototype`) | R&D (money research) | ★★★ 3.0 | 49 (21) | keep |
 | 19 | LinkedIn manager (`mkt-social-linkedin`) | Marketing | ★★★½ 3.5 | 11 (6) | keep |
 | 20 | SEO specialist (`mkt-seo`) | Marketing | ★★★½ 3.5 | 33 (12) | keep |
 | 21 | Product manager, BotBhai chatbots (`product-pm-botbhai`) | Product | ★★★½ 3.5 provisional | 3 (2) | keep |
-| 22 | Question bank author (`content-qbank`) | Content | ★★★½ 3.5 provisional | 3 (2) | keep |
-| 23 | UX researcher (`design-ux-research`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 24 | PR and communications (`mkt-pr`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 25 | Renewals manager (`sales-renewals`) | Sales | ★★★½ 3.5 provisional | 1 (1) | keep |
-| 26 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 22 | UX researcher (`design-ux-research`) | Design | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 23 | PR and communications (`mkt-pr`) | Marketing | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 24 | Renewals manager (`sales-renewals`) | Sales | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 25 | Customer success manager (`cs-success`) | Customer | ★★★½ 3.5 provisional | 1 (1) | keep |
+| 26 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★½ 3.5 | 12 (5) | keep |
 | 27 | UX writer (`design-ux-writer`) | Design | ★★★ 3.0 provisional | 9 (4) | keep |
 | 28 | Product manager, browser extensions (`product-pm-extensions`) | Product | ★★★ 3.0 | 16 (6) | keep |
 | 29 | Fact checker (`content-fact-checker`) | Content | ★★★ 3.0 provisional | 7 (3) | keep |
-| 30 | CEO orchestrator (`exec-ceo`) | Executive and PMO | ★★★ 3.0 | 11 (4) | keep |
+| 30 | Question bank author (`content-qbank`) | Content | ★★★½ 3.5 provisional | 4 (2) | keep |
 | 31 | FP&A analyst (`fin-fpa`) | Finance | ★★★ 3.0 provisional | 8 (3) | keep |
 | 32 | Regression gatekeeper (`qa-regression-gate`) | Quality assurance | ★★★ 3.0 | 13 (4) | keep |
 | 33 | Help docs writer (`cs-kb-writer`) | Customer | ★★★½ 3.5 provisional | 6 (2) | keep |

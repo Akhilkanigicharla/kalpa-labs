@@ -3415,7 +3415,7 @@
   {
    "id": "AR037",
    "agent": "Natya",
-   "status": "pending",
+   "status": "reverted",
    "change": {
     "op": "add",
     "line": "Re-read the task title and the REPO FILES once more before you finish, and fix anything that does not match them."
@@ -3491,7 +3491,12 @@
      true
     ]
    },
-   "started": "2026-12-23T19:56:16Z"
+   "started": "2026-12-23T19:56:16Z",
+   "decided": "2026-12-26T08:37:56Z",
+   "result": {
+    "rate": 0.4,
+    "n": 5
+   }
   },
   {
    "id": "AR038",
@@ -4655,6 +4660,15 @@
    "rate": 0.0,
    "n": 5,
    "baseline": 0.429
+  },
+  {
+   "at": "2026-12-26T08:37:56Z",
+   "event": "reverted",
+   "id": "AR037",
+   "agent": "Natya",
+   "rate": 0.4,
+   "n": 5,
+   "baseline": 0.7
   }
  ],
  "floor_since": {}

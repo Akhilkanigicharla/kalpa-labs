@@ -1,12 +1,12 @@
 {
- "at": "2026-12-26T08:27:28Z",
+ "at": "2026-12-26T08:37:57Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
-   "stars": 3.0,
-   "n": 11,
+   "stars": 3.5,
+   "n": 12,
    "rejected": 7
   },
   {
@@ -414,7 +414,7 @@
    "role": "design-brand",
    "dept": "design",
    "stars": 4.5,
-   "n": 18,
+   "n": 19,
    "rejected": 0
   },
   {
@@ -462,8 +462,8 @@
    "role": "content-editor",
    "dept": "content",
    "stars": 3.5,
-   "n": 2,
-   "rejected": 0
+   "n": 4,
+   "rejected": 1
   },
   {
    "agent": "Video producer and editor",
@@ -510,8 +510,8 @@
    "role": "content-qbank",
    "dept": "content",
    "stars": 3.5,
-   "n": 3,
-   "rejected": 1
+   "n": 4,
+   "rejected": 2
   },
   {
    "agent": "Translator (Telugu and Hindi)",
@@ -810,17 +810,17 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T08:27:28Z",
+ "updated": "2026-12-26T08:37:57Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 11,
-   "good": 4,
-   "stars": 3.0,
-   "score": 3.21,
-   "rank_score": 0.1517,
+   "tasks": 12,
+   "good": 5,
+   "stars": 3.5,
+   "score": 3.26,
+   "rank_score": 0.1933,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -867,7 +867,7 @@
    "tasks": 2,
    "good": 1,
    "stars": 3.5,
-   "score": 3.47,
+   "score": 3.48,
    "rank_score": 0.0945,
    "provisional": true,
    "action": "keep",
@@ -1287,7 +1287,7 @@
    "tasks": 1,
    "good": 0,
    "stars": 3.5,
-   "score": 3.32,
+   "score": 3.33,
    "rank_score": 0.0,
    "provisional": true,
    "action": "keep",
@@ -1428,11 +1428,11 @@
   "design-brand": {
    "name": "Brand designer",
    "dept": "design",
-   "tasks": 18,
-   "good": 18,
+   "tasks": 19,
+   "good": 19,
    "stars": 4.5,
    "score": 4.3,
-   "rank_score": 0.8241,
+   "rank_score": 0.8318,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -1479,7 +1479,7 @@
    "tasks": 19,
    "good": 19,
    "stars": 4.5,
-   "score": 4.45,
+   "score": 4.46,
    "rank_score": 0.8318,
    "provisional": false,
    "action": "keep",
@@ -1500,11 +1500,11 @@
   "content-editor": {
    "name": "Blog editor",
    "dept": "content",
-   "tasks": 2,
-   "good": 2,
+   "tasks": 4,
+   "good": 3,
    "stars": 3.5,
-   "score": 3.58,
-   "rank_score": 0.3424,
+   "score": 3.6,
+   "rank_score": 0.3006,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1572,11 +1572,11 @@
   "content-qbank": {
    "name": "Question bank author",
    "dept": "content",
-   "tasks": 3,
+   "tasks": 4,
    "good": 2,
    "stars": 3.5,
-   "score": 3.43,
-   "rank_score": 0.2077,
+   "score": 3.35,
+   "rank_score": 0.15,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -2131,14 +2131,14 @@
  },
  "company_mean": 0.605,
  "dept_mean": {
-  "exec": 0.475,
+  "exec": 0.491,
   "product": 0.408,
   "rnd": 0.52,
   "eng": 0.431,
   "quality": 0.429,
   "security": 0.395,
-  "design": 0.897,
-  "content": 0.663,
+  "design": 0.896,
+  "content": 0.662,
   "marketing": 0.608,
   "sales": 0.628,
   "customer": 0.478,

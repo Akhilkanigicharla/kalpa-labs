@@ -3683,6 +3683,22 @@
    "rice": 0.0,
    "id": "IDEA0230",
    "at": "2026-12-26T08:27:29Z"
+  },
+  {
+   "title": "Exam Question Generation API",
+   "kind": "api",
+   "why": "The LLM and ML engineer has completed 66 tasks with 33 marked good, indicating a strong internal capability to generate educational content. Packaging this capability as a paid API lets external platforms (e‑learning sites, tutoring apps, schools) generate custom exam questions on demand, turning existing work into a revenue stream.",
+   "by": "eng-code-reviewer",
+   "reach": 2000.0,
+   "impact": 3.0,
+   "confidence": 0.8,
+   "effort_weeks": 4.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0231",
+   "at": "2026-12-26T08:39:58Z"
   }
  ]
 }

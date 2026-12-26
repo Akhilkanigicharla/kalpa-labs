@@ -314,7 +314,7 @@
       if (!x.done && act[x.k]) kids.push(h('button', { type: 'button', class: 'btn', 'aria-label': t('gs_do') + ': ' + txt, text: t('gs_do'), on: { click: act[x.k] } }));
       return h('li', { class: x.done ? 'ok' : '' }, kids);
     });
-    var bar = h('i'); bar.style.width = Math.round(100 * g.done / g.steps.length) + '%';   // CSSOM, not a style attribute (CSP)
+    var bar = h('i'); bar.style.transform = 'translateX(' + (Math.round(100 * g.done / g.steps.length) - 100) + '%)';   // CSSOM, not a style attribute (CSP)
     return h('section', { class: 'card stack gs', 'aria-labelledby': 'gs-h' }, [h('div', { class: 'gs-head' }, [h('h2', { id: 'gs-h', text: t('gs_title') }),
       h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('gs_hide'), on: { click: function () { S.gsOff = true; save(); render(); } } }, [svg('close')])]),
       h('div', { class: 'gs-bar', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': String(g.steps.length), 'aria-valuenow': String(g.done), 'aria-label': t('gs_count', { a: g.done, b: g.steps.length }) },

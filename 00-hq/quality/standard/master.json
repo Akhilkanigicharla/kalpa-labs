@@ -4484,7 +4484,7 @@
  },
  {
   "title": "24 fps or more",
-  "detail": "motion uses CSS transitions or `requestAnimationFrame`; nothing animates by `setInterval` slower than 24 frames a second; `prefers-reduced-motion` turns it off",
+  "detail": "motion uses CSS transitions or `requestAnimationFrame`; nothing animates by `setInterval` slower than 24 frames a second; `prefers-reduced-motion` turns it off; things move with `transform` and `opacity`, never by changing width, height, po",
   "sources": [
    "POL-03"
   ],
@@ -4497,7 +4497,7 @@
   ],
   "check": "auto",
   "how": [
-   "00-hq/design/polishcheck.mjs WARN `low-fps`"
+   "00-hq/design/polishcheck.mjs WARN `low-fps`, FAIL `layout-motion`"
   ],
   "id": "M202"
  },

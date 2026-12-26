@@ -80,6 +80,19 @@ export const CHECKS = [
   ['low-fps', 'Animations at 24 fps or more (tip 3)', 'WARN', t => [...t.matchAll(/setInterval\(([\s\S]{0,300}?),\s*(\d{2,3})\s*\)/g)]
     .filter(m => +m[2] > 42 && +m[2] <= 250 && /\.style\.|transform|opacity|classList/.test(m[1]))
     .map(m => `every ${m[2]} ms`)],
+  // 3b. Move with transform and opacity, not size or position (24 Dec 2026, from GreenSock's gsap-performance skill, MIT):
+  // animating width, height, top, left, margin or padding makes the phone lay the page out again on every frame.
+  ['layout-motion', 'Move with transform, not size (tip 3)', 'FAIL', t => {
+    const LAY = '(?:(?:max-|min-)?(?:width|height)|top|left|right|bottom|inset|(?:margin|padding)(?:-[a-z]+)*|font-size)';
+    const css = t.replace(/\/\*(?![^*]*polish:\s*ok)[\s\S]*?\*\//gi, c => c.replace(/[^\n]/g, ' '));
+    const at = i => css.slice(0, i).split('\n').length, ok = i => WAIVE.test(css.split('\n')[at(i) - 1]);
+    const out = [];
+    for (const m of css.matchAll(/transition(?:-property)?\s*:\s*([^;}{]+)/g))
+      if (new RegExp(`(^|,)\\s*${LAY}(?=\\s|,|$)`).test(m[1].trim()) && !ok(m.index)) out.push(`line ${at(m.index)}: transition ${m[1].trim().slice(0, 40)}`);
+    for (const m of css.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})+)/g))
+      if (new RegExp(`[{;]\\s*${LAY}\\s*:`).test(m[2]) && !ok(m.index)) out.push(`line ${at(m.index)}: @keyframes ${m[1]}`);
+    return out;
+  }],
 ];
 
 // ---------- per-site checks (need the whole site's text) ----------

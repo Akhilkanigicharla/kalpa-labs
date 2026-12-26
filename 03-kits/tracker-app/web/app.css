@@ -333,7 +333,7 @@ input[type=date],input[type=time]{min-height:52px}
 .gs-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .gs-head h2{font-size:20px}
 .gs-bar{height:8px;border-radius:999px;background:var(--soft);overflow:hidden}
-.gs-bar i{display:block;height:100%;background:var(--world);border-radius:inherit;transition:width .3s var(--ease)}
+.gs-bar i{display:block;height:100%;background:var(--world);border-radius:inherit;transform:translateX(-100%);transition:transform .3s var(--ease)}
 .gs ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
 .gs li{display:flex;align-items:center;gap:12px;min-height:48px}
 .gs .dot{flex:none;width:28px;height:28px;border-radius:50%;box-shadow:inset 0 0 0 2.5px var(--world);display:grid;place-items:center;color:var(--accent-fg)}

@@ -13,7 +13,7 @@ world's `design/ux-check.md` under a "Design polish" heading.
 |---|---|---|---|
 | 1 | Fewer alignment lines | every block in a section starts on the same left edge (heading, text, button, image); count the edges in a screenshot and remove any that only one element uses | manual |
 | 2 | Meta tags + preview image | every public page has a title, description and a 1200 x 630 `og:image`, so a WhatsApp share shows a card, not a bare link | WARN `preview-image` + `test_seo.py` (SEO-CHECKS 4-6) |
-| 3 | 24 fps or more | motion uses CSS transitions or `requestAnimationFrame`; nothing animates by `setInterval` slower than 24 frames a second; `prefers-reduced-motion` turns it off | WARN `low-fps` |
+| 3 | 24 fps or more | motion uses CSS transitions or `requestAnimationFrame`; nothing animates by `setInterval` slower than 24 frames a second; `prefers-reduced-motion` turns it off; things move with `transform` and `opacity`, never by changing width, height, position, margin or padding (GreenSock's gsap-performance skill, 24 Dec 2026) | WARN `low-fps`, FAIL `layout-motion` |
 | 4 | All shades the same hue | a page's tints, borders and shadows are shades of its one world colour (`--lN`), not new hues | manual (+ vibecheck colour rules) |
 | 5 | Buttons on one line | a button label never wraps to two lines at 390 px; shorten the words instead of shrinking the text | manual (tap sweep screenshot) |
 | 6 | Eased gradients | gradients get extra colour stops or `color-mix` steps so they fade smoothly, with no hard band in the middle | manual |

@@ -1054,7 +1054,7 @@
   "owner": "Kavi",
   "title": "Book 17 of 22: Study habits book. Publish 28 Feb 2027, only after Akhil's yes",
   "details": "Study habits book, raw material for two chapters, 'Pretesting and learning from mistakes' and 'The last month, mock tests and steady habits': 6 headings each, the question each heading answers, one exercise per heading and the kind of study that would prove it. Name no study you can't point to. Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes. Dates: draft 21 Feb, buyer check 24 Feb, shown to Akhil 26 Feb.",
-  "status": "review",
+  "status": "done",
   "read": [],
   "created": "2026-12-25T06:47:17+00:00",
   "role": "content-editor",
@@ -1071,7 +1071,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/W-book-17-study-habits.md"
+  "output": "00-hq/knowledge/W-book-17-study-habits.md",
+  "reviewed": "2026-12-26T08:27:25Z",
+  "review_note": "free editor accepted (openai/gpt-oss-20b): The draft provides raw material only, cites a real source, marks unknown studies, and follows all content rules.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "W-book-19-icons",

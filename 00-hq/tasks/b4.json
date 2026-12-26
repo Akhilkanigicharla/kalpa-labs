@@ -1120,7 +1120,7 @@
   "owner": "Kalpa",
   "title": "SearchMyAIChats: five help answers for new users",
   "details": "From the open-work list (the brain handed it out). Steps: Write five help answers of at most 80 words each: how to bring in old chats, where the chats are kept, how to find one, how to lock them, how to move them to another computer. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.",
-  "status": "review",
+  "status": "rejected",
   "created": "2026-12-26T02:47:34+00:00",
   "updated": "2026-12-26T08:22:17Z",
   "kind": "reasoning",
@@ -1133,7 +1133,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/OW-chats-help-pages.md"
+  "output": "00-hq/knowledge/OW-chats-help-pages.md",
+  "reviewed": "2026-12-26T08:27:25Z",
+  "review_note": "free editor dropped (openai/gpt-oss-20b): Draft includes many unverified claims and fails to cite any file names, violating the requirement to use only file-based facts.",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "OW-first-cs-success",

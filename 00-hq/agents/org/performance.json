@@ -1,13 +1,13 @@
 {
- "at": "2026-12-26T07:54:02Z",
+ "at": "2026-12-26T08:27:28Z",
  "agents": [
   {
    "agent": "CEO orchestrator",
    "role": "exec-ceo",
    "dept": "exec",
    "stars": 3.0,
-   "n": 10,
-   "rejected": 6
+   "n": 11,
+   "rejected": 7
   },
   {
    "agent": "Chief of staff",
@@ -397,8 +397,8 @@
    "agent": "UX researcher",
    "role": "design-ux-research",
    "dept": "design",
-   "stars": null,
-   "n": 0,
+   "stars": 3.5,
+   "n": 1,
    "rejected": 0
   },
   {
@@ -462,7 +462,7 @@
    "role": "content-editor",
    "dept": "content",
    "stars": 3.5,
-   "n": 1,
+   "n": 2,
    "rejected": 0
   },
   {
@@ -517,7 +517,7 @@
    "agent": "Translator (Telugu and Hindi)",
    "role": "content-translator",
    "dept": "content",
-   "stars": 4.0,
+   "stars": 4.5,
    "n": 23,
    "rejected": 2
   },
@@ -810,17 +810,17 @@
    "rejected": 0
   }
  ],
- "updated": "2026-12-26T07:54:02Z",
+ "updated": "2026-12-26T08:27:28Z",
  "formula": "q=0.4J+0.4O+0.2H; R=(n*q+10*C)/(n+10); stars=1+4R",
  "roles": {
   "exec-ceo": {
    "name": "CEO orchestrator",
    "dept": "exec",
-   "tasks": 10,
+   "tasks": 11,
    "good": 4,
    "stars": 3.0,
-   "score": 3.22,
-   "rank_score": 0.1682,
+   "score": 3.21,
+   "rank_score": 0.1517,
    "provisional": false,
    "action": "keep",
    "retrains": 0
@@ -843,7 +843,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.5,
-   "score": 3.47,
+   "score": 3.48,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -891,7 +891,7 @@
    "tasks": 16,
    "good": 6,
    "stars": 3.0,
-   "score": 2.9,
+   "score": 2.91,
    "rank_score": 0.1848,
    "provisional": false,
    "action": "keep",
@@ -1347,7 +1347,7 @@
    "tasks": 3,
    "good": 1,
    "stars": 3.0,
-   "score": 3.23,
+   "score": 3.24,
    "rank_score": 0.0615,
    "provisional": true,
    "action": "keep",
@@ -1404,11 +1404,11 @@
   "design-ux-research": {
    "name": "UX researcher",
    "dept": "design",
-   "tasks": 0,
-   "good": 0,
+   "tasks": 1,
+   "good": 1,
    "stars": 3.5,
-   "score": 3.42,
-   "rank_score": 0.0,
+   "score": 3.47,
+   "rank_score": 0.2065,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1500,11 +1500,11 @@
   "content-editor": {
    "name": "Blog editor",
    "dept": "content",
-   "tasks": 1,
-   "good": 1,
+   "tasks": 2,
+   "good": 2,
    "stars": 3.5,
-   "score": 3.51,
-   "rank_score": 0.2065,
+   "score": 3.58,
+   "rank_score": 0.3424,
    "provisional": true,
    "action": "keep",
    "retrains": 0
@@ -1586,7 +1586,7 @@
    "dept": "content",
    "tasks": 23,
    "good": 21,
-   "stars": 4.0,
+   "stars": 4.5,
    "score": 4.25,
    "rank_score": 0.732,
    "provisional": false,
@@ -2129,16 +2129,16 @@
   "legal-ip": 1.0,
   "legal-compliance": 1.0
  },
- "company_mean": 0.604,
+ "company_mean": 0.605,
  "dept_mean": {
-  "exec": 0.474,
+  "exec": 0.475,
   "product": 0.408,
   "rnd": 0.52,
   "eng": 0.431,
   "quality": 0.429,
   "security": 0.395,
-  "design": 0.899,
-  "content": 0.662,
+  "design": 0.897,
+  "content": 0.663,
   "marketing": 0.608,
   "sales": 0.628,
   "customer": 0.478,

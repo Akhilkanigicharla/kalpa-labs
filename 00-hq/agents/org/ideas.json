@@ -3667,6 +3667,22 @@
    "rice": 0.0,
    "id": "IDEA0229",
    "at": "2026-12-26T07:54:33Z"
+  },
+  {
+   "title": "Reliability Fix for LLM Review Quality",
+   "kind": "reliability",
+   "why": "The LLM engineer has a 50% success rate (33/66 good) and a 3.0 star rating, which is lower than the 3.5 star average of other roles. Improving the accuracy of the LLM-based code reviews directly addresses the 'good' task deficit and increases the professional reliability of the core service, preventing lost sales due to poor output quality.",
+   "by": "eng-code-reviewer",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0230",
+   "at": "2026-12-26T08:27:29Z"
   }
  ]
 }

@@ -755,7 +755,7 @@
   "owner": "Kavi",
   "title": "Experiment designer (R&D (money research)): One fair test: which headline gets more people to the order page",
   "details": "Two headlines, one number to watch (order page opens), how many visits are needed, and the date to stop, all fixed before the test starts. read: 00-hq/site/map-story/index.html, 00-hq/status/scorecard.json proof: a test card with the pass mark set first checked by: rnd-gate target: money; product: Map Story; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "review",
   "read": [
    "00-hq/site/map-story/index.html",
    "00-hq/status/scorecard.json"
@@ -764,8 +764,17 @@
   "role": "rnd-experiment",
   "checker": "rnd-gate",
   "proof": "a test card with the pass mark set first",
-  "updated": "2026-12-26T17:53:14Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T18:22:35Z",
+  "kind": "reasoning",
+  "model": "gemma-4-26b-a4b-it",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/W-first-rnd-experiment.md"
  },
  {
   "id": "W-first-eng-performance",
@@ -782,7 +791,9 @@
   "created": "2026-12-25T12:38:28+00:00",
   "role": "eng-performance",
   "checker": "eng-code-reviewer",
-  "proof": "file sizes measured, not guessed"
+  "proof": "file sizes measured, not guessed",
+  "updated": "2026-12-26T18:23:20Z",
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-mkt-email",

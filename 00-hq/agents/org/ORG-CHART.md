@@ -119,8 +119,8 @@
 - **Marketing reviewer** (`mkt-gate`, mkt_check): Rejects any post with false claims, dark patterns, wrong language or broken brand.
 
 ## Sales
-- **Lead researcher** (`sales-lead-research`, mkt_research): Finds businesses that fit, from public sources only.
-- **Outreach writer** (`sales-sdr`, mkt_outreach): Drafts personal first messages (sent only after approval).
+- **Lead researcher** (`sales-lead-research`, mkt_research): Finds places that let us list our products (listings, directories, groups) and prepares each listing with true facts. Collects no one's contacts to write to them (company book 1.1, 25 Dec 2026).
+- **Outreach writer** (`sales-sdr`, mkt_outreach): Drafts answers to people who wrote to us first, and the free trial's welcome, day 7 and day 13 notes. Never writes to a stranger; personal notes only to people Sir names or already knows, and every message waits for Sir (company book 1.1, 25 Dec 2026).
 - **Account executive** (`sales-closer`, advice): Prepares the call plan, objections and the offer to close.
 - **Partnerships manager** (`sales-partnerships`, advice): Finds resellers, affiliates and channel partners.
 - **Renewals manager** (`sales-renewals`, copy): Keeps paying customers: renewal reminders and win-back offers.

@@ -1,8 +1,8 @@
 {
  "extName": {
-  "message": "Tab Lifeboat – Otomatik Sekme ve Grup Kaydı"
+  "message": "Tab Lifeboat – Sekmeleri Kaydet ve Geri Getir"
  },
  "extDesc": {
-  "message": "Tüm sekmeler ve gruplar 5 dakikada bir otomatik kaydedilir. Tek tıkla geri yükleme. QR ya da bağlantıyla paylaşın. Hesap yok."
+  "message": "Çökmeden sonra sekmeleriniz mi kayboldu? Tab Lifeboat pencereleri ve grupları 5 dakikada bir kaydeder, tek tıkla geri getirir."
  }
 }

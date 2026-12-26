@@ -1135,5 +1135,15 @@
   "created": "2026-12-26T00:00:00Z",
   "recurring": "post",
   "playbook": "marketing-content-creator"
+ },
+ {
+  "id": "OW-book-08-colouring",
+  "world": "b5",
+  "priority": "P1",
+  "owner": "Kalpa",
+  "title": "Book 8 of 22: Colouring book. Publish 24 Jan 2027, only after Akhil's yes",
+  "details": "From the open-work list (the brain handed it out). Steps: Adult colouring book, raw material: 5 themes that are original and not a known character or place, 40 page ideas for the strongest one, each in one line (main shape, what fills the space, how busy from 1 to 5), so that no two pages feel alike.; Raw material only: this repo is public, so never write the finished book here. Plain English, no brand names, no made-up reviews, people, credentials or figures; mark anything you can't source as UNKNOWN. Do not publish or list any book: publishing waits for Akhil's yes.; Dates: draft 17 Jan, buyer check 20 Jan, shown to Akhil 22 Jan.",
+  "status": "todo",
+  "created": "2026-12-26T02:47:19+00:00"
  }
 ]

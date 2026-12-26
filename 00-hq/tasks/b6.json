@@ -787,7 +787,7 @@
   "created": "2026-12-26T00:00:00Z",
   "recurring": "security",
   "playbook": "testing-reality-checker",
-  "updated": "2026-12-26T00:20:56Z",
+  "updated": "2026-12-26T00:53:08Z",
   "kind": "review",
   "model": "openai/gpt-oss-120b",
   "vmodel": "qwen/qwen3.8-27b",
@@ -801,6 +801,7 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- Mark all 5 findings as UNVERIFIED; the repo file lists these items as \"manual\" (unverified), not as confirmed vulnerabilities.\n- Remove specific implementation details (e.g., \"5 req/min\", \"pydantic\", \"daily encrypted snapshots\") as they are invented facts not in the repo.\n- Add a verdict (go/kill/hold/recycle) as required by the Gatekeeper Board rules.\n- Cite the gate evidence (the \"manual\" status in `06-finops/design/eng-check.md`) for the reason.\n- Ensure the \"All other manual items\" note explicitly marks them as UNVERIFIED per KALPA RULES.",
   "draft_prev": "**Weekly security + engineering review – 06‑finops (eng‑check)**  \n\n| # | Risk (one‑line) | Exact fix | Test that proves the fix |\n|---|-----------------|-----------|--------------------------|\n| 2 | **No verified rate‑limit** – could allow credential‑stuffing or DoS. | Implement a configurable rate‑limit middleware (e.g., 5 req/min per IP) on all public endpoints and log violations. | Automated integration test that sends > limit requests from the same IP and asserts HTTP 429 is returned and a log entry is created. |\n| 6 | **Authorization not validated** – privileged actions may be performed by any authenticated user. | Add role‑based access checks (e.g., `@require_role('admin')`) for every endpoint that modifies financial data; reject with 403 when role missing. | Unit test that authenticates as a non‑admin user, calls a protected endpoint, and expects HTTP 403; also test that an admin receives HTTP 200. |\n| 7 | **Input validation missing** – malformed or malicious payloads could cause crashes or injection. | Define JSON schemas for all request bodies (using `pydantic`/`marshmallow`) and reject non‑conforming inputs with 400. | Test suite that posts invalid JSON (e.g., wrong types, oversized strings) to each endpoint and verifies a 400 response and no server error. |\n| 9 | **Error handling vague** – stack traces may leak internal details. | Centralised error handler that maps exceptions to generic error messages, logs full trace internally, and always returns JSON `{error: \"Internal server error\"}` with appropriate status code. | End‑to‑end test that forces a known exception (e.g., divide‑by‑zero) and checks the response body contains no stack trace and status = 500, while the log file contains the full traceback. |\n| 13 | **Backups not documented or automated** – data loss risk on storage failure. | Schedule daily encrypted snapshots of the primary database to a separate bucket; retain at least 7 days; verify integrity after each backup. | Cron‑job test that runs the backup script, then restores the snapshot to a temporary DB and asserts record counts match the source. |\n\n*All other “manual” items (e.g., Load Balancing, Environment Variables, Caching, etc.) remain unverified and should be addressed in future sprints.*",
-  "best_rank": 11
+  "best_rank": 11,
+  "last_error": "no model answered"
  }
 ]

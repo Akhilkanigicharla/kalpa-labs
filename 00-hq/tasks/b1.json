@@ -2356,7 +2356,7 @@
   "owner": "Kavi",
   "title": "BotBhai: the ten doubts a shop owner has before saying yes",
   "details": "List ten likely doubts (will customers like it, what if it answers wrong, who sees my chats, can I leave) and one honest answer each in two sentences. Where the files give no answer, write 'we have no answer yet' and say what we should build or check. Use only the files, name the file for every fact, plain words a shop owner understands, no prices, no promises.\nEDITOR FIX (redo once): free editor (openai/gpt-oss-120b): The answer to “What if it answers wrong?” includes an unverified claim (“A group of agents checks every response”) without the required “we have no answer yet” or UNVERIFIED tag.",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "01-botbhai/botbhai/README.md",
    "01-botbhai/PLAN.md",
@@ -2366,19 +2366,20 @@
   "role": "sales-solutions",
   "checker": "content-fact-checker",
   "proof": "ten rows; the ones with no answer are the next jobs",
-  "updated": "2026-12-26T00:29:03Z",
+  "updated": "2026-12-26T00:51:48Z",
   "kind": "reasoning",
-  "model": "gemma-4-31b-it",
-  "vmodel": "glm-4.7-flash",
+  "model": "qwen/qwen3.8-27b",
+  "vmodel": "nvidia/nemotron-3.5-super-vl:free",
   "scores": {
-   "accuracy": 5,
-   "usefulness": 5,
-   "complete": 5,
-   "rules": 5
+   "accuracy": 2,
+   "usefulness": 2,
+   "complete": 2,
+   "rules": 2
   },
-  "tries": 2,
+  "tries": 3,
   "output": "00-hq/knowledge/W-bb-owner-doubts.md",
-  "editor_fix": 1
+  "editor_fix": 1,
+  "vigil_notes": "FIX:\n- Mark claims not in repo files as UNVERIFIED: “your own Supabase database, not on our servers,” “stop the service at any time,” “export all your customer data,” “edit text templates in the dashboard,” and the refund-flagging statement.\n- Translate all 10 doubts into Telugu, Hindi, Tenglish, and Hinglish; the draft only translates 5.\n- Split the 10 doubts into two lists of 5 (or cut to 5); Kalpa rule: lists of 5 at most.\n- Replace “we have no answer yet” with verified repo facts where they exist (client pays Meta template messages on its own account; Sarvam AI for Indian-language speech/text; Excel export via dashboard).\n- Remove or UNVERIFY the BotBhai refund statement; company facts list 7-day refunds only for Photo Studio, Telugu naming kit, Bhasha Kids pack, and agent template."
  },
  {
   "id": "W-first-product-pm-botbhai",

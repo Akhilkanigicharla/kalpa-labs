@@ -1025,7 +1025,7 @@
   "role": "sales-renewals",
   "checker": "sales-deal-desk",
   "proof": "three texts that match the price list",
-  "updated": "2026-12-26T02:51:49Z",
+  "updated": "2026-12-26T03:20:44Z",
   "kind": "copy",
   "model": "openai/gpt-oss-120b",
   "vmodel": "council: qwen/qwen3.8-27b, glm-4.7-flash (1 of 2 PASS)",
@@ -1038,7 +1038,8 @@
   "tries": 1,
   "vigil_notes": "FIX:\n- Remove \"$19 / year\" price; Tab Lifeboat Pro is not on sale (write \"opens soon\" or omit price).\n- Remove \"14-day refund window\" claim; no repo file proves this specific refund policy for Tab Lifeboat.\n- Remove \"unlimited saves\" claim; repo only verifies \"save and restore with no daily limit\" for core, not Pro specifics.\n- Ensure \"easy cancel\" is verified; draft assumes in-extension UI which is not in repo files (mark UNVERIFIED or verify).\n- Add \"opens soon\" context for Pro purchase since it is not live yet.",
   "draft_prev": "**1️⃣ Renewal reminder – one‑line heads‑up**  \n\nHey [Name],  \n\nYour Tab Lifeboat Pro subscription is set to renew on **[date]** for **$19 / year** (the price we show in our sales‑deal‑desk list).  \n- You’ll keep all Pro features – cross‑device restore, Drive backup, unlimited saves.  \n- If you’d rather not continue, you can cancel **anytime** – see the quick steps below.  \n\nThanks for sailing with us! 🌊  \n\n\n**2️⃣ How to cancel – simple 3‑step**  \n\n1. Open the Tab Lifeboat extension → click the gear ⚙️ → “Account”.  \n2. Tap **“Manage subscription”** → choose **“Cancel subscription”**.  \n3. Confirm the cancellation; you’ll receive an email receipt.  \n\n*You’ll still have access until the current period ends, and you’re covered by our 14‑day refund window if you change your mind right after renewal.*  \n\n\n**3️⃣ Goodbye note – when they do cancel**  \n\nWe’re sorry to see you go. Your Tab Lifeboat Pro access will end on **[date]**.  \n- All your saved tabs stay safe in the free core plan (3 spaces forever).  \n- If you have any feedback or need help exporting data, just reply to this message – we love hearing from you.  \n\nWhenever you’re ready, the free core plan is waiting, and you can upgrade again with a single click.  \n\nTake care, and happy browsing!  \n\n— Kavi, Renewals Manager, Kalpa Labs (Hyderabad)",
-  "best_rank": 14
+  "best_rank": 14,
+  "last_error": "no model answered"
  },
  {
   "id": "W-first-cs-success",

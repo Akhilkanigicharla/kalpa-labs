@@ -59,7 +59,7 @@ def open_jobs():
     sys.path.insert(0, os.path.join(ROOT, "00-hq", "crew"))
     try:
         import open_work
-        return open_work.items(ROOT)
+        return [j for j in open_work.items(ROOT) if open_work.started(j)]
     except (Exception, SystemExit) as e:  # the list is a help, never a reason to stop the team's daily work
         print("open work list not read:", str(e)[:120])
         return []

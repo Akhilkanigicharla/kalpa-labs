@@ -59,7 +59,7 @@ def close_finished(jobs, queue, done):
 def open_jobs():
     try:
         import open_work
-        return open_work.items(A.ROOT)
+        return [j for j in open_work.items(A.ROOT) if open_work.started(j)]
     except (Exception, SystemExit) as e:  # the list is a help, never a reason to build nothing
         print(f"open work list not read: {str(e)[:120]}")
         return []

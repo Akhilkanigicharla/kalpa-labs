@@ -27,6 +27,17 @@ class Shared(unittest.TestCase):
         self.addCleanup(mock.patch.stopall)
         mock.patch.object(W.time, "sleep").start()
 
+    def test_dates_hold_a_job_back_and_say_when_it_is_late(self):
+        with mock.patch.object(W, "today", lambda: "2027-01-10"):
+            self.assertTrue(W.started(job("J1")) and W.started(job("J1", start="2027-01-10")))
+            self.assertFalse(W.started(job("J1", start="2027-01-11")))
+            text = W.show([job("J1", start="2027-01-11"), job("J2", due="2027-01-09"), job("J3", due="2027-01-10")])
+        self.assertIn("J1: Finish the checkout (starts 2027-01-11)", text)
+        self.assertIn("J2: Finish the checkout (LATE, was due 2027-01-09)", text)
+        self.assertEqual(text.count("LATE"), 1)
+        self.assertTrue(W.problems(job("J1", due="17 Jan"), self.a))
+        self.assertFalse(W.problems(job("J1", start="2027-01-03", due="2027-01-17"), self.a))
+
     def test_what_one_session_saves_another_reads_and_closes(self):
         self.assertEqual(W.items(self.b), [])   # nothing saved yet is not an error
         W.save(self.a, job("J1", pr=298))

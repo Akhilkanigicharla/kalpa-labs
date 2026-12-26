@@ -4334,21 +4334,28 @@
   "role": "content-qbank",
   "checker": "content-fact-checker",
   "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
-  "updated": "2026-12-26T07:50:36Z",
+  "updated": "2026-12-26T08:20:47Z",
   "kind": "long",
-  "model": "nvidia/nemotron-3.5-super-vl:free",
-  "vmodel": "openai/gpt-oss-120b",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "facts_check",
   "scores": {
    "accuracy": 5,
    "usefulness": 2,
    "complete": 2,
    "rules": 5
   },
-  "tries": 1,
-  "vigil_notes": "FIX:\n- Provide the full content of `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json` (the mock schema you need).  \n- Provide the line ranges of `03-kits/exam-kits/exams/ssc-cgl.json` that contain the remainder of the Quantitative Aptitude topics and the entire English Language & Comprehension topics.  \n- After receiving those files, create 15 original SSC‑CGL Section 1 / Paper I questions, each with four options, the correct answer, a step‑by‑step explanation, and a citation of the exact syllabus line.  \n- Output the questions in JSON matching the supplied mock schema.  \n- Keep the response in plain English (or the allowed languages) and do not add any unverified facts.",
+  "tries": 2,
+  "vigil_notes": "FIX:\n- price ₹10,000 is not in the price files or the repo files given\n- price ₹2,000 is not in the price files or the repo files given\n- price ₹2,100 is not in the price files or the repo files given\n- price ₹2,200 is not in the price files or the repo files given\n- price ₹2,250 is not in the price files or the repo files given",
   "draft_prev": "I can’t finish B3-Q15 yet. Two repo files I need weren’t included in the context, and per Kalpa rules I won’t invent schema fields or syllabus lines from parts I haven’t read.\n\n**Missing:**\n1. `03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json` — the exact JSON schema to match.\n2. The truncated tail of `03-kits/exam-kits/exams/ssc-cgl.json` — Quantitative Aptitude and English Language and Comprehension topic lines (the file cut off mid-Quant).\n\n**What I can see** (from the provided excerpt):\n- Tier-II Paper-I, Section-I = 60 questions / 180 marks, −1 per wrong answer.\n- General Intelligence and Reasoning topics are fully listed.\n- General Awareness topics are fully listed.\n- Quantitative Aptitude starts with “Computation of whole numbers, decimals and fractions” but is cut off.\n\n**Please paste:**\n- The full mock schema file (`tgpsc-group-4-paper2-1.json`).\n- `ssc-cgl.json` line ranges covering Quantitative Aptitude and English (e.g., where Quant resumes and where English begins).\n\nOnce I have those, I’ll write 15 original questions (4 options each, step-by-step explanation, exact syllabus line cited) and output JSON matching that schema.",
   "best_rank": 14,
-  "last_error": "no model answered"
+  "lint_last": [
+   "price ₹10,000 is not in the price files or the repo files given",
+   "price ₹2,000 is not in the price files or the repo files given",
+   "price ₹2,100 is not in the price files or the repo files given",
+   "price ₹2,200 is not in the price files or the repo files given",
+   "price ₹2,250 is not in the price files or the repo files given",
+   "price ₹12,100 is not in the price files or the repo files given"
+  ]
  },
  {
   "id": "B3-Q16",
@@ -4411,7 +4418,7 @@
   "owner": "Kavi",
   "title": "Question bank author (Content): 15 original tg-tet Section 1 / Paper I questions",
   "details": "Write 15 original practice questions for tg-tet (Section 1 / Paper I) with 4 options, worked-out step-by-step explanations, and the exact syllabus line each tests. Output JSON matching 03-kits/exam-kits/mocks/tgpsc-group-4-paper2-1.json schema (checked: null until fact-checked). No copied questions.",
-  "status": "todo",
+  "status": "review",
   "read": [
    "03-kits/exam-kits/exams/tg-tet.json",
    "03-kits/ACCEPTANCE.md",
@@ -4420,7 +4427,18 @@
   "created": "2026-12-25T17:00:00+00:00",
   "role": "content-qbank",
   "checker": "content-fact-checker",
-  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json"
+  "proof": "every answer worked out in steps, exact syllabus line cited, schema matches tgpsc-group-4-paper2-1.json",
+  "updated": "2026-12-26T08:21:43Z",
+  "kind": "long",
+  "model": "gemini-3.5-flash-lite",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/B3-Q19.md"
  },
  {
   "id": "B3-Q20",

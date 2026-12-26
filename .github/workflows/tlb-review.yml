@@ -61,7 +61,7 @@ jobs:
       - name: Every existing Chrome test (each one runs even if an earlier one failed)
         run: |
           bad=""
-          for t in save-restore a11y load review v2 v28 v29 phone newuser slop screens; do echo "::group::$t"; node tests/e2e/$t.e2e.mjs || bad="$bad $t"; echo "::endgroup::"; done
+          for t in save-restore a11y load review v2 v28 v29 phone newuser empty slop screens; do echo "::group::$t"; node tests/e2e/$t.e2e.mjs || bad="$bad $t"; echo "::endgroup::"; done
           [ -z "$bad" ] || { echo "failed:$bad"; exit 1; }
       - if: always()
         uses: actions/upload-artifact@v4

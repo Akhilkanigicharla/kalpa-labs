@@ -100,7 +100,7 @@ function showUndo(text: string, msg: object, ms: number) {
 const offerUndo = (id: string, name: string) => showUndo(`Deleted "${short(name)}".`, { type: "undelete", id }, 10_000);
 $("undo-btn").addEventListener("click", async () => {
   clearTimeout(undoT); const r = await send(undoMsg);
-  $("undo-msg").textContent = r.ok ? ((undoMsg as { type: string }).type === "undelete" ? "Put back." : "Undone.") : (r.error || "Could not undo."); setTimeout(() => { $("undo").hidden = true; }, 2500);
+  $("undo-msg").textContent = r.ok ? ((undoMsg as { type: string }).type === "undelete" ? "Put back." : "Undone.") : (r.error || "Could not undo."); clearTimeout(undoT); undoT = setTimeout(() => { $("undo").hidden = true; }, 2500); // kept in undoT, so a newer Undo bar is not hidden by this old timer
   await refresh(); if (editing) void openEditor(editing);
 });
 
@@ -161,11 +161,24 @@ $("edit-merge").addEventListener("click", () => {
   void change({ type: "edit-merge", id: editing, to: to.value }, `Merged into ${short(name, 60)}.`);
 });
 
+// 25 Dec review: "Your tabs are safe" only once a snapshot or a save exists; before that, say so and offer one button.
+function showSafe(safe: boolean) {
+  $("h-proof").textContent = safe ? "Your tabs are safe" : "Nothing is saved yet";
+  $("st-empty").hidden = safe;
+}
+$("st-save-now").addEventListener("click", async () => {
+  const b = $<HTMLButtonElement>("st-save-now"); b.disabled = true; $("st-empty-msg").textContent = "Saving your tabs…";
+  const r = await send({ type: "save", scope: "all" }); b.disabled = false;
+  $("st-empty-msg").textContent = r.ok ? "Saved. Your tabs are safe now." : err(r.error);
+  if (r.ok) await refresh();
+});
+
 async function refresh() {
   const [list, st] = await Promise.all([send<{ sessions: Row[] }>({ type: "list" }), send<Status>({ type: "status" })]);
   if (!list.ok) { const li = document.createElement("li"); li.className = "empty"; li.textContent = err(list.error); $("list").replaceChildren(li); return; }
   rows = list.sessions ?? [];
   countTo($("st-sessions"), rows.length); countTo($("st-tabs"), rows.reduce((a, r) => a + r.tabs, 0));
+  showSafe(!!st.lastSnapshot || rows.length > 0);
   $("st-last").textContent = ago(st.lastSnapshot); if (!st.lastSnapshot && !firstCopy) { firstCopy = true; void send({ type: "snapshot" }).then(() => send<{ lastSnapshot: number | null }>({ type: "status" })).then((s2) => { if (s2.ok) $("st-last").textContent = ago(s2.lastSnapshot); }); }   // v2.9 review: "safe" with "not yet" under it; take the first copy now
   const remind = st.ok ? backupReminder({ lastFileAt: st.lastFileAt, sessions: rows.length }) : null;
   $("backup-age").textContent = remind ?? (st.lastFileAt ? `Last backup file: ${daysAgo(st.lastFileAt)}.` : "");

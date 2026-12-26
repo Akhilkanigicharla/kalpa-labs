@@ -162,3 +162,9 @@ main.wrap[data-g] > section[data-group]:not(.g-on) { display: none; }
 main p, main li, main .hint { max-width: 68ch; text-wrap: pretty; }
 h1, h2, h3 { text-wrap: balance; }
 .sess-list li, .sessions li, .pt-list li { max-width: none; }
+/* 25 Dec review: the empty card's one main button on its own line under its sentence; full width on a phone */
+.st-empty { display: grid; gap: 10px; justify-items: start; margin-top: 12px; }
+.st-empty[hidden] { display: none; }
+.st-empty p { margin: 0; }
+.st-empty .primary { margin-top: 0; width: auto; padding: 0 20px; }
+@media (max-width: 559px) { .st-empty .primary { width: 100%; } }

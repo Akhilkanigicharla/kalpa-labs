@@ -3619,6 +3619,22 @@
    "rice": 0.0,
    "id": "IDEA0226",
    "at": "2026-12-26T05:27:00Z"
+  },
+  {
+   "title": "Reliability Fix for LLM Task Completion",
+   "kind": "reliability",
+   "why": "The LLM engineer has a 50% failure rate (33 out of 66 tasks not 'good'). This directly impacts customer trust and potential lost sales. Implementing a robust validation or retry mechanism to increase the 'good' task ratio from 50% to 80% would significantly improve product reliability and reduce churn.",
+   "by": "eng-code-reviewer",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.5,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0227",
+   "at": "2026-12-26T06:56:04Z"
   }
  ]
 }

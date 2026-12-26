@@ -388,7 +388,7 @@
   "owner": "Sutra",
   "title": "SEO page draft for Kalpa QR: next 'todo' row in the content plan",
   "details": "Open CONTENT-PLAN.md, section b8. Take the first row whose status is todo and is not already drafted in 00-hq/knowledge (search the knowledge folder titles first). Write the full page: meta title 30-60 chars, meta description 70-160 chars, one H1, H2s in order, 400-800 words, an FAQ block of 3 questions, and the target words used naturally. Write English first, then the Telugu version where the plan says Telugu. Claim only what the world README says is built; use only prices that file states; give the official source for every date or law. End with a 'Sources' list. Draft only: it waits for Akhil's OK and is never posted or sent by an agent (rule 9).",
-  "status": "review",
+  "status": "rejected",
   "read": [
    "00-hq/marketing/CONTENT-PLAN.md",
    "00-hq/design/SEO-CHECKS.md",
@@ -408,7 +408,10 @@
    "complete": 5,
    "rules": 5
   },
-  "output": "00-hq/knowledge/R-b8-seo-20261224.md"
+  "output": "00-hq/knowledge/R-b8-seo-20261224.md",
+  "reviewed": "2026-12-26T06:56:02Z",
+  "review_note": "legal: 1. P0 · L2 · \"Grievance Officer: [UNVERIFIED]\" · Rule: Officer name and contact required · Fix: Provide name and contact details.; 2. P0 · L1 · \"Phone: [UNVERIFIED]\" · Rule: No phone anywhere · Fix: Remove phone line.; 3. P0 · L1 · \"Email:",
+  "closed_by": "closer (free models)"
  },
  {
   "id": "R-b8-outreach-20261225",

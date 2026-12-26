@@ -3827,6 +3827,22 @@
    "rice": 0.0,
    "id": "IDEA0239",
    "at": "2026-12-26T13:01:59Z"
+  },
+  {
+   "title": "Reliability Fix for LLM Review Pipeline",
+   "kind": "reliability",
+   "why": "The LLM engineer has a 3.0 star rating and only 50% of tasks are marked 'good', whereas all other roles have 3.5 stars but zero tasks. The low success rate in the only active pipeline suggests a reliability issue that likely causes lost sales or customer dissatisfaction. Fixing the 50% failure rate in the LLM review process is critical to stabilizing the core offering.",
+   "by": "eng-code-reviewer",
+   "reach": 1000.0,
+   "impact": 2.0,
+   "confidence": 0.8,
+   "effort_weeks": 2.0,
+   "sources": [],
+   "revenue_month_inr": null,
+   "status": "needs data",
+   "rice": 0.0,
+   "id": "IDEA0240",
+   "at": "2026-12-26T13:29:16Z"
   }
  ]
 }

@@ -15,10 +15,10 @@ mailbox (info@, hello@ ...) on the organisation's own domain in India, or the US
 (CAN-SPAM). Never personal or webmail addresses cold, never EU/UK cold (GDPR, PECR), never anyone on suppress.json.
 Every email names the real sender and carries an opt-out line. No bought lists, no scraping beyond Kalpa Leads' rules,
 no bulk: at most `per_day` new emails, one per domain, and a near-duplicate check against the last 30 days.
-Contact data (the pipeline) lives only in the Actions cache, never in git; suppress.json and taps.json hold hashes only.
+The pipeline is kept only encrypted (box.sh, secret SALES_KEY): this repo and its downloads are public. suppress.json and taps.json hold only keyed hashes.
 Run: python3 desk.py run --leads 'leads/*.csv' --state state.json [--dry-run] [--now ISO] | report --state state.json
 """
-import argparse, csv, glob, hashlib, json, os, re, sys, urllib.parse, urllib.request
+import argparse, csv, glob, json, os, re, sys
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -26,13 +26,13 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 CFG = json.load(open(os.path.join(HERE, "config.json"), encoding="utf-8"))
 PRODUCTS = os.path.join(ROOT, "00-hq", "marketing", "autopilot", "products.json")
 IST = timezone(timedelta(hours=5, minutes=30))
-TG = "https://api.telegram.org/bot{tok}/{method}"
 sys.path.insert(0, HERE)
-from rules import EMAIL, ohash, host, region, mailbox, may_write, footer, lint  # noqa: E402,F401  (rules.py: no model)
+from rules import EMAIL, key_mark, ohash, stop_marks, host, region, mailbox, may_write, footer, lint  # noqa: E402,F401  (rules.py: no model)
+from cards import card, deliver, telegram  # noqa: E402
 
 
 def lid(email):  # short id on cards and taps: no address leaves the pipeline
-    return hashlib.sha256(email.strip().lower().encode()).hexdigest()[:16]
+    return ohash(email)[:16]
 
 
 def offer_for(world, now, cfg=CFG, path=PRODUCTS):
@@ -59,17 +59,17 @@ def score(lead, cfg=CFG):
     return s
 
 
-def pick(leads, pipe, suppressed, postal, now, cfg=CFG, map_country=""):
+def pick(leads, pipe, suppressed, postal, now, cfg=CFG):
     """Today's leads to write to, best first, plus why each other lead was left out."""
-    out, why, domains = [], {}, {r.get("domain") for r in pipe.values()}
+    rested = lambda r: r["stage"] == "skipped" and now - datetime.fromisoformat(r["at"]) > timedelta(days=cfg["skip_cooldown_days"])
+    out, why, domains = [], {}, {r.get("domain") for r in pipe.values() if not rested(r)}
     for lead in sorted(leads, key=lambda x: -score(x, cfg)):
-        ok, reason = may_write(lead, postal, suppressed, cfg, map_country)
+        ok, reason = may_write(lead, postal, suppressed, cfg)
         email = (lead.get("email") or "").split(";")[0].strip()
         rec = pipe.get(lid(email)) if ok else None
-        if ok and rec and not (rec["stage"] == "skipped" and now - datetime.fromisoformat(rec["at"]) >
-                               timedelta(days=cfg["skip_cooldown_days"])):
+        if ok and rec and not rested(rec):
             ok, reason = False, "already in the pipeline"
-        elif ok and (score(lead, cfg) < cfg["min_score"] or lead.get("status") == "skip"):
+        elif ok and (reason not in ("optin", "partner") and score(lead, cfg) < cfg["min_score"] or lead.get("status") == "skip"):
             ok, reason = False, "score too low (no fit signal on their site)"
         elif ok and not offer_for(lead.get("world", ""), now, cfg):
             ok, reason = False, "nothing for this world has passed the production-grade check"
@@ -105,28 +105,9 @@ def draft(lead, offer, ask):
         return m.group(1).strip()[:80], m.group(2).strip(), "model"
     name = (lead.get("name") or "there").strip()
     return (f"A free study tracker for {name}"[:80],
-            f"Hi {name} team,\n\nI'm writing from Kalpa Labs. I saw that {name} prepares students for competitive exams. "
+            f"Hi {name} team,\n\nI'm writing from Kalpa Labs. "  # no "I saw that ...": no model read their site for this one
             f"We made {offer['name'].lower()} that students can use in Telugu, English or Hindi. {offer['ask'][0].upper()}"
             f"{offer['ask'][1:]}", "template")
-
-
-def compose_url(to, subject, body, account=""):
-    q = {"view": "cm", "fs": "1", "to": to, "su": subject, "body": body}
-    if account:
-        q["authuser"] = account
-    return "https://mail.google.com/mail/?" + urllib.parse.urlencode(q, quote_via=urllib.parse.quote)
-
-
-def card(rec, follow=False, account=""):
-    what = "Follow-up" if follow else "First email"
-    text = (f"✉️ Sales desk · {what} for approval\nTo: {rec['email']}\nWho: {rec['name']} ({rec['world']}, {rec['region']})\n"
-            f"Why we may write: {rec['basis']}\nNothing is sent until you press Send in Gmail.\n────────\n"
-            f"Subject: {rec['subject']}\n\n{rec['body']}")[:4000]
-    k = rec["id"]
-    row = [{"text": "✅ I sent it", "callback_data": f"sd:{'f' if follow else 's'}:{k}"}]
-    row += [{"text": "📬 They replied", "callback_data": f"sd:r:{k}"}, {"text": "🚫 Stop", "callback_data": f"sd:o:{k}"}] \
-        if follow else [{"text": "⏭ Skip", "callback_data": f"sd:k:{k}"}]
-    return text, {"inline_keyboard": [[{"text": "Open in Gmail", "url": compose_url(rec["email"], rec["subject"], rec["body"], account)}], row]}
 
 
 def business_days(a, b):
@@ -149,20 +130,22 @@ def apply_taps(pipe, taps, suppress, mark):
             if t["a"] in "sf":
                 rec["touches"] = rec.get("touches", 0) + 1
                 rec["sent_at"] = t["at"]
-            if t["a"] == "o" and ohash(rec["email"]) not in suppress:
-                suppress.append(ohash(rec["email"]))
+        if t["a"] == "o":  # always kept, even when the deal itself is gone from the pipeline
+            suppress.extend(sorted(({t["id"]} | (stop_marks(rec["email"]) if rec else set())) - set(suppress)))
         mark = max(mark, t["at"])
     return mark
 
 
-def follow_ups(pipe, now, sender, cfg=CFG):
+def follow_ups(pipe, now, sender, cfg=CFG, suppressed=()):
     """Deals that need a follow-up card now, and deals to close (no reply after the last touch)."""
     due = []
     for rec in pipe.values():
-        if rec["stage"] == "sent" and rec.get("touches", 0) < cfg["max_touches"] and \
+        if rec["stage"] in ("card", "sent", "follow_card") and stop_marks(rec["email"]) & set(suppressed):  # their organisation said stop elsewhere
+            rec["stage"], rec["at"] = "stopped", now.isoformat()
+        elif rec["stage"] == "sent" and rec.get("touches", 0) < cfg["max_touches"] and \
                 business_days(datetime.fromisoformat(rec["sent_at"]), now) >= cfg["follow_up_business_days"]:
             rec["subject"] = ("Following up: " + rec["subject"])[:80]  # a new email, so never a fake "Re:"
-            rec["body"] = (f"Hi {rec['name']} team,\n\nI wrote to you last week and wanted to check "
+            rec["body"] = (f"Hi {rec['name']} team,\n\nI wrote to you a few days ago and wanted to check "
                            f"that my email reached the right person. If someone else looks after this, I'd be glad to "
                            f"write to them instead.\n\n" + footer(sender, rec["region"], cfg))
             rec["stage"], rec["at"] = "follow_card", now.isoformat()
@@ -190,24 +173,41 @@ def report_text(pipe, why=None):
     return f"Sales desk pipeline: {line}" + (f"\nLeft out today: {left}" if left else "")
 
 
-def telegram(method, env, **params):
-    tok = env.get("MARKETING_BOT_TOKEN") or env.get("TELEGRAM_BOT_TOKEN")
-    req = urllib.request.Request(TG.format(tok=tok, method=method), data=json.dumps(params).encode(),
-                                 headers={"Content-Type": "application/json"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r).get("result")
-
-
 def free_models(msgs):
     sys.path.insert(0, os.path.join(ROOT, "00-hq", "agents"))
     import runner  # noqa: PLC0415  the agents' free model chain and daily caps (Groq, OpenRouter free, Gemini)
     return runner.call(runner.MODELS, msgs, os.environ, runner.http_post)[0]
 
 
+def blocked(a, env, sup_doc):
+    """Why the desk must not run today, or None. Each of these would write twice to someone, or to someone who said stop."""
+    key = env.get("SALES_KEY", "")
+    if not a.dry_run and not env.get("CEO_CHAT_ID"):
+        return "no CEO_CHAT_ID, so nobody could see the cards"
+    if len(key) < 24:
+        return "no SALES_KEY secret (24 characters or more)"
+    if sup_doc.get("key") and sup_doc["key"] != key_mark(key):
+        return "the opt-out list was made with a different SALES_KEY, so it can't be read"
+    last = json.load(open(a.counts, encoding="utf-8")) if os.path.exists(a.counts) else {}
+    st = json.load(open(a.state, encoding="utf-8")) if os.path.exists(a.state) else {}
+    if last.get("counts") and st.get("at", "") < last.get("at", ""):  # newer is fine: only the push of the count failed
+        return "the pipeline is missing or older than the last count, so we can't tell who was already written to"
+    return None
+
+
 def run(a, env, ask=free_models, send=telegram):
+    stop = blocked(a, env, json.load(open(a.suppress, encoding="utf-8")))
+    if stop:
+        summary = f"Sales desk stopped, nobody is written to: {stop}."
+        print(summary)
+        if env.get("CEO_CHAT_ID") and not a.dry_run:
+            deliver(send, env, text=summary)
+        return {"cards": 0, "why": {"stopped": 1}, "summary": summary}
+    os.environ["SALES_KEY"] = env["SALES_KEY"]
     now = datetime.fromisoformat(a.now) if a.now else datetime.now(timezone.utc)
     st = json.load(open(a.state, encoding="utf-8")) if os.path.exists(a.state) else {"leads": {}, "tap_mark": ""}
-    sup_doc = json.load(open(a.suppress, encoding="utf-8"))
+    sup_doc = {**json.load(open(a.suppress, encoding="utf-8")), "key": key_mark(env["SALES_KEY"])}
+    sup_doc["hashes"] = sorted({*sup_doc["hashes"], *st.get("stops", [])})  # a stop also lives in the pipeline, if the last push failed
     taps = json.load(open(a.taps, encoding="utf-8"))["taps"]
     st["tap_mark"] = apply_taps(st["leads"], taps, sup_doc["hashes"], st.get("tap_mark", ""))
     sender = {"name": env.get("SALES_FROM_NAME", ""), "email": env.get("SALES_FROM_EMAIL", ""),
@@ -216,41 +216,51 @@ def run(a, env, ask=free_models, send=telegram):
         print("No real sender set (SALES_FROM_NAME, SALES_FROM_EMAIL): no new drafts, follow-ups wait.")
         picked, why, due = [], {"no sender set": 1}, []
     else:
-        leads = [r for f in sorted(glob.glob(a.leads)) for r in csv.DictReader(open(f, encoding="utf-8"))]
-        picked, why = pick(leads, st["leads"], set(sup_doc["hashes"]), sender["postal"], now, CFG, a.map_country)
-        due = follow_ups(st["leads"], now, sender)
+        leads = [r for f in sorted(glob.glob(a.leads)) for r in csv.DictReader(open(f, encoding="utf-8-sig"))]
+        picked, why = pick(leads, st["leads"], set(sup_doc["hashes"]), sender["postal"], now, CFG)
+        due = follow_ups(st["leads"], now, sender, suppressed=sup_doc["hashes"])
     recent = [r.get("text", "") for r in st["leads"].values() if r.get("made_at", "") >= (now - timedelta(days=30)).isoformat()]
     cards = [(rec, True) for rec in due]
     for lead in picked:
         offer = offer_for(lead["world"], now)
-        subject, text, writer = draft(lead, offer, ask)
-        probs = lint(subject, text, recent)  # their words only: the link and footer are ours and fixed
-        body = f"{text.rstrip()}\n\n{offer['link']}\n\n{footer(sender, region(lead, CFG, a.map_country), CFG)}"
-        if probs:
-            why["draft failed checks: " + probs[0]] = why.get("draft failed checks: " + probs[0], 0) + 1
-            continue
-        _, basis = may_write(lead, sender["postal"], set(sup_doc["hashes"]), CFG, a.map_country)
+        for writer_ask in (ask, lambda m: None):  # a model's draft that fails gets the plain template instead
+            subject, text, writer = draft(lead, offer, writer_ask)
+            probs = lint(subject, text, recent)  # their words only: the link and footer are ours and fixed
+            if not probs:
+                break
+        body = f"{text.rstrip()}\n\n{offer['link']}\n\n{footer(sender, region(lead), CFG)}"
+        _, basis = may_write(lead, sender["postal"], set(sup_doc["hashes"]))
         rec = {"id": lid(lead["email"]), "email": lead["email"], "domain": lead["email"].split("@")[1], "name": lead.get("name", ""),
-               "world": lead.get("world", ""), "region": region(lead, CFG, a.map_country), "basis": basis, "subject": subject, "body": body, "text": text,
-               "writer": writer, "stage": "card", "touches": 0, "made_at": now.isoformat(), "at": now.isoformat()}
+               "world": lead.get("world", ""), "region": region(lead), "basis": basis, "subject": subject, "body": body, "text": text,
+               "writer": writer, "stage": "skipped" if probs else "card", "touches": 0, "made_at": now.isoformat(), "at": now.isoformat()}
+        if probs:  # rests 90 days, so it can't take a place every day; a look-alike may come tomorrow
+            why["draft failed checks: " + probs[0]] = why.get("draft failed checks: " + probs[0], 0) + 1
+            st["leads"].update({} if "too close" in probs[0] else {rec["id"]: rec})
+            continue
         st["leads"][rec["id"]], recent = rec, recent + [text]
         cards.append((rec, False))
+    lost = 0
     for rec, follow in cards:
         text, markup = card(rec, follow, env.get("SALES_GMAIL_ACCOUNT", ""))
-        if a.dry_run or not env.get("CEO_CHAT_ID"):
+        if a.dry_run:  # only ever on our own machine: the workflow's log is public
             print(text, "\n", markup["inline_keyboard"][1], "\n────────")
         else:
-            send("sendMessage", env, chat_id=env["CEO_CHAT_ID"], text=text, reply_markup=markup)
+            if not deliver(send, env, text=text, reply_markup=markup):  # Akhil never saw it: undo, so it comes again on the next run
+                lost += 1
+                if follow:
+                    rec["stage"], rec["subject"] = "sent", rec["subject"].replace("Following up: ", "", 1)
+                else:
+                    del st["leads"][rec["id"]]
     summary = report_text(st["leads"], why)
     print(summary)
     if not a.dry_run:
-        json.dump(st, open(a.state, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        json.dump({**st, "at": now.isoformat(), "stops": sup_doc["hashes"]}, open(a.state, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         json.dump(sup_doc, open(a.suppress, "w", encoding="utf-8"), indent=1)
         json.dump({"at": now.isoformat(), "counts": counts(st["leads"]), "left_out": why},
                   open(a.counts, "w", encoding="utf-8"), indent=1)
         if env.get("CEO_CHAT_ID") and (cards or a.tell):
-            send("sendMessage", env, chat_id=env["CEO_CHAT_ID"], text=summary)
-    return {"cards": len(cards), "why": why, "summary": summary}
+            deliver(send, env, text=summary)
+    return {"cards": len(cards), "why": why, "summary": summary, "lost": lost}
 
 
 def main(argv=None):
@@ -261,7 +271,6 @@ def main(argv=None):
     ap.add_argument("--suppress", default=os.path.join(HERE, "suppress.json"))
     ap.add_argument("--taps", default=os.path.join(HERE, "taps.json"))
     ap.add_argument("--counts", default=os.path.join(ROOT, "00-hq", "status", "sales-desk.json"))
-    ap.add_argument("--map-country", default="", help="country of the city Kalpa Leads searched on the map, e.g. IN")
     ap.add_argument("--now", default="")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--tell", action="store_true", help="send the daily count even with no new cards")
@@ -270,8 +279,7 @@ def main(argv=None):
         st = json.load(open(a.state, encoding="utf-8")) if os.path.exists(a.state) else {"leads": {}}
         print(report_text(st["leads"]))
         return 0
-    run(a, os.environ)
-    return 0
+    return 1 if run(a, os.environ).get("lost") else 0  # red when a card never reached him
 
 
 if __name__ == "__main__":

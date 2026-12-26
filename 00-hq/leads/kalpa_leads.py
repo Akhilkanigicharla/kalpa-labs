@@ -29,14 +29,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, "01-botbhai", "botbhai", "leadfinder"))
 import enrich as E          # noqa: E402  (BotBhai's tested contact extractor)
-import leadfinder as LF     # noqa: E402  (Overpass helpers)
+import leadfinder as LF; from country import country_of  # noqa: E402,E702  (Overpass helpers; country.py)
 
 WORLDS = json.load(open(os.path.join(HERE, "worlds.json"), encoding="utf-8"))
 WORLD_IDS = [k for k in WORLDS if not k.startswith("_")]
 UA = "KalpaLabs-LeadFinder/1.0 (+https://kalpalabs.dpdns.org/)"
 BANNED_HOSTS = re.compile(r"(^|\.)(google\.[a-z.]+|goo\.gl|justdial\.com|instagram\.com|facebook\.com|fb\.com|linkedin\.com|indiamart\.com|sulekha\.com)$", re.I)
 COLS = ["world", "score", "name", "website", "email", "phone", "whatsapp_link", "instagram", "facebook", "online_booking",
-        "schema_type", "category", "address", "source", "fetched", "ai_summary", "ai_fields", "signals_hit", "why", "status", "notes"]
+        "schema_type", "category", "address", "country", "source", "fetched", "ai_summary", "ai_fields", "signals_hit", "why", "status", "notes"]
 
 # ---------- sources ----------
 def norm_url(u):
@@ -74,7 +74,7 @@ def from_osm(world, city, osm_json=None, limit=200):
         rows.append({"world": world, "name": name, "website": norm_url(t.get("website") or t.get("contact:website")),
                      "phone": LF.phone_of(t)[0], "email": t.get("email") or t.get("contact:email", ""),
                      "category": t.get("shop") or t.get("amenity") or t.get("office") or t.get("craft") or t.get("leisure") or "",
-                     "address": addr, "source": f"OpenStreetMap {el.get('type')}/{el.get('id')} (ODbL)"})
+                     "address": addr, "country": country_of(el), "source": f"OpenStreetMap {el.get('type')}/{el.get('id')} (ODbL)"})
     rows.sort(key=lambda r: (not r["website"], r["name"]))  # sites first: we can qualify them
     return rows[:limit]
 

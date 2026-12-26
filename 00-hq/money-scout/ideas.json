@@ -451,7 +451,7 @@
    "world": "b1",
    "blocked_why": "",
    "licence_note": "copyleft licence: idea only, never copy its code into a sold product",
-   "researched": "2026-12-25T13:56:03.530619+00:00"
+   "researched": "2026-12-26T14:15:39.659120+00:00"
   },
   "MS0009": {
    "id": "MS0009",
@@ -2953,7 +2953,8 @@
   "http://arxiv.org/abs/2612.37911v1",
   "00-hq/research/reels-batch-2026-10-22.md",
   "00-hq/research/reels-batch-2026-10-25.md",
-  "https://dev.to/sprasain1/i-built-a-free-math-practice-engine-for-kids-with-adhd-560-tests-later-it-runs-itself-4996"
+  "https://dev.to/sprasain1/i-built-a-free-math-practice-engine-for-kids-with-adhd-560-tests-later-it-runs-itself-4996",
+  "https://dev.to/thethirdcup/nobody-talks-about-how-lonely-it-feels-to-build-something-from-nothing-3kp5"
  ],
  "stats": {
   "github": {
@@ -2967,7 +2968,7 @@
    "wins": 0
   },
   "devto": {
-   "finds": 16,
+   "finds": 17,
    "planned": 0,
    "wins": 0
   },

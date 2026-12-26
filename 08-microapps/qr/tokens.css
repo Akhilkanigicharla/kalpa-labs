@@ -1,6 +1,6 @@
 /* Kalpa design tokens (Kalpavruksha: the wish-fulfilling tree; leaf green, bark brown, fruit gold). Import in every product UI. Fonts: Rozha One (display), Anek Latin + Anek Telugu (body), JetBrains Mono (data). All OFL, Google Fonts. */
 :root{
-  --bg:#F2EEE3; --panel:#FCFAF4; --fg:#1E2A1F; --muted:#5A6152; --rule:#DCD5C3; --soft:#E9E3D3;
+  --bg:#FFFFFF; --panel:#FFFFFF; --fg:#1E2A1F; --muted:#545B4E; --rule:#E2E5DF; --soft:#F3F5F1;   /* white, professional (Akhil, 23 Dec 2026); was cream */
   --accent:#2F6A3A; --accent-fg:#FFFFFF; --madder:#8A4A28; --gold:#C38E12; --flame:#B35E26;
   --ok:#2C7A43; --warn:#A06400; --bad:#B13A2D;
   --hero:#1D3A25; --hero-fg:#F4EEDC; --hero-mute:#BFCDAE;

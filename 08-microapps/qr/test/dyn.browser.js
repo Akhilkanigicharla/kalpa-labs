@@ -18,7 +18,7 @@ const PHONE = "Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTM
 function serve() {
   return new Promise((res) => {
     const s = http.createServer((q, r) => {
-      const p = path.join(ROOT, decodeURIComponent(q.url.split("?")[0]));
+      const p = path.join(ROOT, decodeURIComponent(q.url.split("?")[0]).replace(/^\/$/, "/index.html"));   // "/" is the free maker, as on the live site
       if (!p.startsWith(ROOT) || !fs.existsSync(p) || fs.statSync(p).isDirectory()) { r.writeHead(404); return r.end(); }
       r.writeHead(200, { "content-type": TYPES[path.extname(p)] || "application/octet-stream" }); fs.createReadStream(p).pipe(r);
     }).listen(0, "127.0.0.1", () => res(s));
@@ -73,7 +73,7 @@ test("390 px phone, light + dark: the whole Kalpa QR Pro dashboard works like a 
       page.on("console", (m) => { if (m.type() === "error" && !/ERR_INTERNET_DISCONNECTED|Failed to load resource/.test(m.text())) problems.push(m.text()); });
       page.on("pageerror", (e) => problems.push(String(e)));
       await page.goto(`${base}/dynamic.html`);
-      if (scheme === "dark") { await page.tap("#theme"); assert.strictEqual(await page.getAttribute("html", "data-theme"), "dark"); }
+      if (scheme === "dark") assert.strictEqual(await page.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(255, 255, 255)", "a dark-mode phone still gets the white page");
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= 390), `${scheme}: wider than 390 px`);
       assert.deepStrictEqual(await smallTaps(page), [], `${scheme}: small taps on the sign-in screen`);
 
@@ -96,7 +96,7 @@ test("390 px phone, light + dark: the whole Kalpa QR Pro dashboard works like a 
       assert.ok(await page.isDisabled("#bulkFile"));
 
       // 2. Make a code; the QR shown and the PNG both scan to the short link.
-      await page.fill("#createForm [name=target]", "kalpalabs.in/menu");
+      await page.fill("#createForm [name=target]", "example.com/menu");
       await page.fill("#createForm [name=label]", "మెనూ 🍛 O'Brien's");
       await page.tap("#createForm [type=submit]");
       await page.waitForSelector(".code .pan-qr img");
@@ -111,6 +111,46 @@ test("390 px phone, light + dark: the whole Kalpa QR Pro dashboard works like a 
       assert.strictEqual(decode(px.d, px.w), short, `${scheme}: downloaded PNG`);
       const [svg] = await Promise.all([page.waitForEvent("download"), page.tap(".pan-qr [data-dl=svg]")]);
       assert.ok(fs.readFileSync(await svg.path(), "utf8").startsWith("<svg"));
+      assert.match(await page.textContent(".pan-qr [data-act-design=edit]"), /colours/, "the panel offers the designer");
+      assert.match(await page.getAttribute(".pan-qr [data-act-design=edit]", "href"), new RegExp(`^\\./\\?design=${encodeURIComponent(short).replace(/[.%]/g, "\\$&")}&code=qr_`));
+
+      // 2b. Design this code (24 Dec 2026): the panel's link opens the free maker on this short link; the design made there
+      // is saved with the code on the server, drawn in the panel, downloaded as PNG, and that PNG still scans.
+      if (scheme === "light") {
+        await page.tap(".pan-qr [data-act-design=edit]");
+        await page.waitForSelector("#dFor:not(.hidden)");
+        assert.match(await page.textContent("#dForName"), /O'Brien/);
+        assert.strictEqual(await page.textContent("#payload"), short, "the designer works on the code's own short link");
+        await page.tap('[data-swatch="#7A1F3D"]'); await page.tap("[data-dots=rounded]"); await page.tap("[data-eyes=rounded]");
+        await page.setInputFiles("#dLogo", path.join(ROOT, "icon.svg")); await page.fill("#dCap", "Scan for our menu");
+        await page.waitForFunction(() => /good/.test(document.querySelector("#dOk").className) && !/…/.test(document.querySelector("#dOk").textContent));
+        await page.locator("#design").screenshot({ path: path.join(ROOT, "design", "shot-design-this-code.png") });
+        await page.tap("#dSave");
+        await page.waitForSelector("#inView:not(.hidden)");
+        await page.waitForFunction(() => /Design saved to/.test(document.querySelector("#toast").textContent));
+        const saved = JSON.parse(w.db.row("SELECT design FROM codes WHERE slug = ?", slug).design);
+        assert.strictEqual(saved.fg, "#7A1F3D"); assert.strictEqual(saved.caption, "Scan for our menu"); assert.match(saved.logo, /^[0-9a-f]{64}$/);
+        assert.strictEqual(w.db.row("SELECT COUNT(*) AS n FROM logos").n, 1);
+        await page.tap(".code [data-act=qr]");
+        await page.waitForFunction(() => { const i = document.querySelector(".pan-qr img"); return i && decodeURIComponent(i.src).includes("#7A1F3D") && decodeURIComponent(i.src).includes("<image"); });
+        assert.match(await page.textContent(".pan-qr [data-act-design=edit]"), /Change the design/);
+        const [dp] = await Promise.all([page.waitForEvent("download"), page.tap(".pan-qr [data-dl=png]")]);
+        const got = await page.evaluate(async (b64) => {
+          const i = new Image(); i.src = "data:image/png;base64," + b64; await i.decode(); const out = {};
+          for (const w of [300, 600]) { const h = Math.round(w * i.height / i.width), c = document.createElement("canvas"); c.width = w; c.height = h;
+            const x = c.getContext("2d"); x.drawImage(i, 0, 0, w, h); out[w] = Array.from(x.getImageData(0, 0, w, h).data); out["h" + w] = h; }
+          const c = document.createElement("canvas"); c.width = i.width; c.height = i.height; const x = c.getContext("2d"); x.drawImage(i, 0, 0);
+          const d = x.getImageData(0, 0, i.width, i.height).data; let maroon = 0;
+          for (let p = 0; p < d.length; p += 4) if (d[p] === 0x7a && d[p + 1] === 0x1f && d[p + 2] === 0x3d) maroon++;
+          return { out, maroon, tall: i.height > i.width };
+        }, fs.readFileSync(await dp.path()).toString("base64"));
+        assert.ok(got.maroon > 1000 && got.tall, `designed PNG has the colour and the caption band (${got.maroon})`);
+        for (const w2 of [300, 600]) { const r = jsQR(new Uint8ClampedArray(got.out[w2]), w2, got.out["h" + w2]); assert.strictEqual(r && r.data, short, `designed PNG reads at ${w2} px`); }
+        // the panel's Pro buttons answer a free account plainly
+        await page.tap(".pan-qr [data-act-design=all]"); await page.waitForSelector("#ask[open]"); await page.tap("#askYes");
+        await page.waitForFunction(() => /Pro/.test(document.querySelector("#toast").textContent));
+        await page.tap(".code [data-act=qr]");
+      }
 
       // 3. Bad link: a plain message, nothing made.
       await page.fill("#createForm [name=target]", "javascript:alert(1)");
@@ -132,7 +172,7 @@ test("390 px phone, light + dark: the whole Kalpa QR Pro dashboard works like a 
       for (let i = 0; i < 2; i++) await w.call("GET", `/${slug}`, { ua: PHONE, cf: { country: "IN" } });
       await page.tap(".code [data-act=stats]");
       await page.waitForSelector(".pan-stats .total");
-      assert.match(await page.textContent(".pan-stats .total"), /2 scans/);
+      await page.waitForFunction(() => /\b2 scans/.test(document.querySelector(".pan-stats .total").textContent)); // counts up (motion kit 2)
       assert.strictEqual(await page.locator(".pan-stats svg.bars").count(), 2);
       assert.match(await page.textContent(".pan-stats"), /India/);
       await page.tap(".seg2[data-days='7']");
@@ -195,6 +235,37 @@ test("390 px phone, light + dark: the whole Kalpa QR Pro dashboard works like a 
       await page.fill("#keyIn", key);
       await page.tap("#signForm [type=submit]");
       await page.waitForSelector("#inView:not(.hidden)");
+
+      // 11b. Pro (light only): a code's design goes on every code and becomes the owner's own for new codes; picture for review.
+      if (scheme === "light") {
+        // the first code gets a shop-wide design (green, logo, "Scan me"), made through the API the designer's Save uses
+        const first = await page.evaluate(() => window.KQ.call("GET", "/api/codes?limit=1").then((r) => r.items[0].id));
+        await page.evaluate((id) => {
+          const c = document.createElement("canvas"); c.width = c.height = 128; const x = c.getContext("2d");
+          x.fillStyle = "#e4572e"; x.beginPath(); x.arc(64, 64, 64, 0, 7); x.fill(); x.fillStyle = "#fff"; x.font = "bold 84px sans-serif"; x.textAlign = "center"; x.fillText("K", 64, 94);
+          return window.KQ.call("PATCH", `/api/codes/${id}/design`, { body: { design: { fg: "#14532D", eye: "#14532D", dots: "dots", eyes: "rounded", caption: "Scan me", logo: c.toDataURL("image/png") } } });
+        }, first);
+        await page.evaluate(() => window.KQList.load(true)); await page.waitForTimeout(400);
+        const li = page.locator("li.code").first(); await li.locator("[data-act=qr]").tap();
+        await page.waitForSelector(".pan-qr [data-act-design=default]");
+        await page.tap(".pan-qr [data-act-design=default]");
+        await page.waitForFunction(() => /New codes and CSV uploads will use this design/.test(document.querySelector("#toast").textContent));
+        const acct = w.db.row("SELECT design FROM accounts");
+        assert.strictEqual(JSON.parse(acct.design).caption, "Scan me", "the owner's own design is kept on the server");
+        await page.tap(".pan-qr [data-act-design=all]"); await page.waitForSelector("#ask[open]"); await page.tap("#askYes");
+        await page.waitForFunction(() => /Design used on \d+ codes/.test(document.querySelector("#toast").textContent));
+        const plain = w.db.row("SELECT COUNT(*) AS n FROM codes WHERE design = ''").n;
+        assert.strictEqual(plain, 0, "every code now has the design");
+        // a new code takes the owner's own design
+        await page.fill("#createForm [name=target]", "example.com/offers"); await page.fill("#createForm [name=label]", "Weekend offers");
+        await page.tap("#createForm [type=submit]");
+        await page.waitForFunction(() => Array.from(document.querySelectorAll(".pan-qr img")).some((i) => decodeURIComponent(i.src).includes("#14532D") && decodeURIComponent(i.src).includes("<image")));
+        await page.waitForTimeout(500);
+        await page.locator(".pan-qr").first().scrollIntoViewIfNeeded();
+        await page.evaluate(() => window.scrollBy(0, -260));
+        await page.waitForFunction(() => !document.querySelector("#toast.show"), null, { timeout: 12000 }).catch(() => {}); await page.waitForTimeout(400);
+        await page.screenshot({ path: path.join(ROOT, "design", "shot-pro-dashboard.png") });
+      }
 
       // 12. Delete the account: needs DELETE typed and the dialog; afterwards the key no longer works.
       await page.tap("#delAcct");

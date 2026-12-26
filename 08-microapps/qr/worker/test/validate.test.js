@@ -7,7 +7,7 @@ const env = { SHORT_ORIGIN: "https://q.example", BLOCKED_HOSTS: "evil.example, P
 const bad = (raw, code) => assert.throws(() => cleanTarget(raw, env), (e) => e.code === code, `${raw} should be ${code}`);
 
 test("good links are kept, a bare domain gets https://", () => {
-  assert.equal(cleanTarget("kalpalabs.in/menu", env), "https://kalpalabs.in/menu");
+  assert.equal(cleanTarget("example.com/menu", env), "https://example.com/menu");
   assert.equal(cleanTarget("  https://Example.com/a?b=1#c ", env), "https://example.com/a?b=1#c");
   assert.equal(cleanTarget("http://example.com", env), "http://example.com/");
   assert.equal(cleanTarget("tel:+919848022338", env), "tel:+919848022338");

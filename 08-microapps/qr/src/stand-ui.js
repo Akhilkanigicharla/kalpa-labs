@@ -33,6 +33,7 @@
     err.textContent = "";
     if (url) URL.revokeObjectURL(url);
     url = URL.createObjectURL(new Blob([r.svg], { type: "image/svg+xml" }));
+    if (!$("#standImg")) $("#standDl").parentNode.insertAdjacentElement("beforebegin", Object.assign(document.createElement("img"), { className: "stand", id: "standImg", alt: "", width: 210, height: 296 }));
     $("#standImg").src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(r.svg);
     $("#standImg").alt = form.shop.value.trim().slice(0, 40);
     $("#standDl").href = url;

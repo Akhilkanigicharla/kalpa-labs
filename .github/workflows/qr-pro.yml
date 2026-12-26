@@ -26,6 +26,10 @@ jobs:
         run: cd worker && npm test
       - name: Page unit tests
         run: npm test
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: OpenCV, the third QR reader in the designer test
+        run: python -m pip install --no-cache-dir opencv-python-headless==4.12.0.88
       - name: Chromium for the phone tests
         run: npx playwright install --with-deps chromium
       - name: 390 px customer tests, light + dark (free maker and Pro dashboard)

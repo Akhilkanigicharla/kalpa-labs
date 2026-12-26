@@ -40,7 +40,7 @@
     li.appendChild(head);
     li.appendChild(el("p", { class: "code-link" },
       el("a", { href: short, target: "_blank", rel: "noopener noreferrer", text: short.replace(/^https:\/\//, "") }),
-      el("button", { type: "button", class: "mini", "data-act": "copy", "aria-label": t.copy + " " + short, text: t.copy.split(" ")[0] })));
+      el("button", { type: "button", class: "mini", "data-act": "copy", "aria-label": t.copyShort + " " + short }, el("span", { class: "kl-m-swap" }, el("span", { text: t.copyShort })))));
     li.appendChild(el("p", { class: "code-target", text: c.target }));
     var acts = el("div", { class: "code-acts", role: "group" });
     [["qr", t.qr], ["edit", t.edit], ["stats", t.stats], ["history", t.history], ["delete", t.del]].forEach(function (a) {
@@ -55,6 +55,7 @@
     var list = $("#codes");
     list.textContent = "";
     items.forEach(function (c) { list.appendChild(row(c)); });
+    if (root.KlMotion) root.KlMotion.reveal(list); // the grey rows give way with a short fade, not a jump
     $("#emptyMsg").classList.toggle("hidden", items.length > 0);
     $("#moreBtn").classList.toggle("hidden", !next);
     root.KQAccount.plan();
@@ -68,7 +69,10 @@
     var q = KQ(), t = q.t(), a = b.dataset.act;
     if (a === "copy") {
       var s = q.shortUrl(c.slug);
-      (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () { U.toast(t.copied); }, function () { U.toast(s); });
+      var sw = b.querySelector(".kl-m-swap"), M = root.KlMotion; // Copy turns into Copied on the button itself, then back
+      (navigator.clipboard ? navigator.clipboard.writeText(s) : Promise.reject()).then(function () {
+        if (M && sw) { M.swap(sw, t.copied); setTimeout(function () { M.swap(sw, t.copyShort); }, 1600); } else U.toast(t.copied);
+      }, function () { U.toast(s); });
     } else if (a === "delete") {
       U.ask(t.delQ, t.delYes, t.cancel).then(function (yes) {
         if (!yes) return;

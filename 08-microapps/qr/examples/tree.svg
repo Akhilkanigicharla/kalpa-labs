@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Kalpa tree">
+<!-- Small Kalpa tree for product headers (25 Dec 2026): the site's own trunk (00-hq/site/index.html #tree), a three-part
+     canopy in the site's leaf colours with gold fruit, and a slow sway that stops for reduced motion. -->
+<style>
+.c{transform-origin:300px 300px;animation:sway 7s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg)}}
+@media (prefers-reduced-motion:reduce){.c{animation:none}}
+</style>
+<defs>
+<linearGradient id="b" x1="0" x2="1"><stop offset="0" stop-color="#8A6A2E"/><stop offset=".45" stop-color="#6B4226"/><stop offset="1" stop-color="#432918"/></linearGradient>
+<radialGradient id="l" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8FC46F"/><stop offset=".6" stop-color="#5E9E4C"/><stop offset="1" stop-color="#3F7334"/></radialGradient>
+<radialGradient id="d" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#6FAE5A"/><stop offset=".6" stop-color="#3B7A3A"/><stop offset="1" stop-color="#2A5A2A"/></radialGradient>
+</defs>
+<ellipse cx="300" cy="566" rx="190" ry="20" fill="#5E9E4C" fill-opacity=".22"/>
+<path fill="url(#b)" d="M248 563C266 553 276 522 279 482C282 432 279 384 282 342C284 306 288 282 292 256L308 256C312 282 316 306 318 342C321 384 318 432 321 482C324 522 334 553 354 563C332 567 313 561 300 556C287 561 268 567 248 563Z"/>
+<g class="c">
+<path fill="url(#d)" d="M150 300c-40-10-60-70-20-110 20-60 90-80 130-50 40-50 130-40 150 20 60 0 90 60 60 110 20 50-30 100-90 80-30 40-110 40-140 0-50 20-110-10-90-50z"/>
+<path fill="url(#l)" d="M190 250c-20-40 10-90 60-80 20-40 90-50 120-10 50-10 90 40 60 80 20 40-20 80-70 60-30 30-90 30-110-10-40 10-80-10-60-40z"/>
+<circle cx="230" cy="290" r="12" fill="#C38E12"/><circle cx="380" cy="230" r="12" fill="#C38E12"/><circle cx="330" cy="320" r="11" fill="#C38E12"/><circle cx="270" cy="200" r="10" fill="#C38E12"/>
+</g>
+</svg>

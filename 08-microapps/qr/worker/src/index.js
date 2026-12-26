@@ -5,6 +5,7 @@ import { account, createAccount, deleteAccount, isPro } from "./auth.js";
 import { bulk, create, everything, history, list, remove, update } from "./codes.js";
 import { codesCsv, stats, statsCsv } from "./stats.js";
 import { claim } from "./pro.js";
+import { copyDesign, logo, parse, setDefault, setDesign } from "./designs.js";
 import { flag, isAdmin, reports, setOff, targets } from "./admin.js";
 import { REASONS, lang, msgPage, notFoundPage, reportPage, thanksPage } from "./pages.js";
 import { scan } from "./scan.js";
@@ -12,6 +13,7 @@ import { hit, sweep } from "./limits.js";
 import { isSlugish } from "./validate.js";
 import { newId, sha256 } from "./ids.js";
 
+const DESIGN_BYTES = 262_144; // a design can carry its logo (a small PNG) the first time
 const who = async (req) => (await sha256(`${req.headers.get("CF-Connecting-IP") || "?"}|${new Date().toISOString().slice(0, 10)}`)).slice(0, 24);
 
 async function api(req, env, url) {
@@ -33,15 +35,19 @@ async function api(req, env, url) {
   }
   const writes = m === "POST" || m === "PATCH" || m === "DELETE";
   await hit(db, writes ? "write" : "read", acct.id);
-  if (a === "me" && m === "GET") return json(200, { pro: isPro(acct), pro_until: acct.pro_until, created_at: acct.created_at, free_codes: Number(env.FREE_CODES) || 3 });
+  if (a === "me" && m === "GET") return json(200, { pro: isPro(acct), pro_until: acct.pro_until, created_at: acct.created_at, free_codes: Number(env.FREE_CODES) || 3, design: parse(acct.design) });
+  if (a === "me" && m === "PATCH") return json(200, await setDefault(db, acct, await readJson(req, DESIGN_BYTES)));
+  if (a === "logos" && b && m === "GET") return json(200, await logo(db, acct, b), { "Cache-Control": "private, max-age=31536000, immutable" });
   if (a === "me" && m === "DELETE") { await deleteAccount(db, acct.id); return json(200, { deleted: true }); }
   if (a === "pro" && b === "claim" && m === "POST") return json(200, await claim(db, env, acct, await readJson(req)));
   if (a === "export" && m === "GET") return csv("kalpa-qr-codes.csv", codesCsv(await everything(db, acct), env.SHORT_ORIGIN));
   if (a === "codes" && !b) {
     if (m === "GET") return json(200, await list(db, acct, { limit: url.searchParams.get("limit"), before: url.searchParams.get("before") || "" }));
-    if (m === "POST") return json(201, await create(db, env, acct, await readJson(req)));
+    if (m === "POST") return json(201, await create(db, env, acct, await readJson(req)));   // a new code takes a design without a new logo (a stored logo goes by its hash)
   }
-  if (a === "codes" && b === "bulk" && m === "POST") { await hit(db, "bulk", acct.id); return json(201, await bulk(db, env, acct, await readJson(req, 262_144))); }
+  if (a === "codes" && b === "design" && !c && m === "POST") return json(200, await copyDesign(db, acct, await readJson(req, DESIGN_BYTES)));
+  if (a === "codes" && b && c === "design" && m === "PATCH") return json(200, await setDesign(db, acct, b, await readJson(req, DESIGN_BYTES)));
+  if (a === "codes" && b === "bulk" && m === "POST") { await hit(db, "bulk", acct.id); return json(201, await bulk(db, env, acct, await readJson(req, 393_216))); }
   if (a === "codes" && b && !c) {
     if (m === "PATCH") return json(200, await update(db, env, acct, b, await readJson(req)));
     if (m === "DELETE") return json(200, await remove(db, acct, b));

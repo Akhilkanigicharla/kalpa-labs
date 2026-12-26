@@ -7384,7 +7384,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-25T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "image",
@@ -7401,13 +7401,16 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/marketing/brands/b4.json"
   ],
-  "updated": "2026-12-26T01:25:37Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "I need the content of the campaign card to know how many posts there are and what each post’s hook is. Could you provide the text of **00‑hq/knowledge/marketing/cards/M‑b4‑tab‑lifeboat‑2026w52.md**?",
-   "openai/gpt-oss-20b"
-  ]
+  "updated": "2026-12-26T01:52:43Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-image.md"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-telugu",
@@ -7418,7 +7421,7 @@
   "kind": "telugu",
   "title": "Telugu versions of the 3 posts: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write the Telugu posts in the exact POST TE format.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-25T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "telugu",
@@ -7433,8 +7436,16 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-26T01:28:41Z",
-  "last_error": "no model answered"
+  "updated": "2026-12-26T01:55:05Z",
+  "model": "gemini-4-hydrogen",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-telugu.md"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-hindi",

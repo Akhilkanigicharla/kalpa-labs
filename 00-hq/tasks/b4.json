@@ -988,7 +988,7 @@
   "owner": "Kavi",
   "title": "Integration engineer (Engineering): What is left before Tab Lifeboat Pro can take a payment",
   "details": "Read the five payment functions: what is built, what a test proves, which setting is missing and who sets it. No code or price changes. read: 00-hq/site/netlify/functions/tlb-buy.mjs, 00-hq/site/netlify/functions/tlb-key.mjs, 00-hq/site/netlify/functions/tlb-webhook.mjs, 04-extensions/BUSINESS.md proof: a checklist with who and which file checked by: eng-code-reviewer target: money; product: Tab Lifeboat Pro; first job from the company room, 25 Dec",
-  "status": "todo",
+  "status": "rejected",
   "read": [
    "00-hq/site/netlify/functions/tlb-buy.mjs",
    "00-hq/site/netlify/functions/tlb-key.mjs",
@@ -999,17 +999,15 @@
   "role": "eng-integration",
   "checker": "eng-code-reviewer",
   "proof": "a checklist with who and which file",
-  "updated": "2026-12-26T01:50:38Z",
+  "updated": "2026-12-26T02:20:54Z",
   "kind": "code",
   "model": "qwen/qwen3.8-27b",
   "vmodel": "gate",
   "lint_last": [
    "no code: put the change in a fenced code block or a diff"
   ],
-  "tries": 2,
-  "vigil_notes": "FIX:\n- no code: put the change in a fenced code block or a diff",
-  "draft_prev": "I'll read the files I need to complete this task.\n\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/site/netlify/functions/tlb-key.mjs\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n00-hq/site/netlify/functions/tlb-webhook.mjs\n</parameter>\n</function>\n</tool_call>\n<tool_call>\n<function=read_file>\n<parameter=path>\n04-extensions/BUSINESS.md\n</parameter>\n</function>\n</tool_call>",
-  "best_rank": -1
+  "tries": 3,
+  "vigil_notes": "FIX:\n- no code: put the change in a fenced code block or a diff"
  },
  {
   "id": "W-first-sales-renewals",
@@ -1027,7 +1025,7 @@
   "role": "sales-renewals",
   "checker": "sales-deal-desk",
   "proof": "three texts that match the price list",
-  "updated": "2026-12-26T01:51:24Z",
+  "updated": "2026-12-26T02:23:39Z",
   "last_error": "no model answered"
  },
  {

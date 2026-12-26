@@ -7719,7 +7719,7 @@
   "kind": "mkt_image",
   "title": "Image prompts: M-b4-tab-lifeboat-2026w52",
   "details": "Follow your SOP. The first file holds the English posts; write one image prompt per post.\nPRODUCT CARD (data): Tab Lifeboat - A free Chrome extension that saves every tab and tab group, and keeps automatic snapshots so a crash or update can't wipe them. Link: https://kalpalabs.dpdns.org/tab-lifeboat/. It passed Kalpa's production-grade check. AUDIENCE: buyers anywhere in the world (Akhil, 22 Dec 2026: 'for whole world'): plain English that works in any country, no India-only framing, no rupee-only prices; the Telugu and Hindi posts are extra, not the main post.\nThe first file is this campaign's card: cite it as 'campaign card' for anything you take from it.\nNothing is posted or sent by you; the legal team and Akhil review first.",
-  "status": "todo",
+  "status": "review",
   "created": "2026-12-26T00:00:00Z",
   "campaign": "M-b4-tab-lifeboat-2026w52",
   "stage": "image",
@@ -7736,13 +7736,16 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/marketing/brands/b4.json"
   ],
-  "updated": "2026-12-26T12:56:30Z",
-  "last_error": "vigil unavailable",
-  "judge_misses": 0,
-  "held_draft": [
-   "IMAGE 1: Chrome window with tabs, one tab missing, a floating lifebuoy icon, slate background (#0B0F19), amber accents (#F59E0B), minimal text “Lost tabs?” in white, high‑contrast, uncluttered | ALT: Chrome window showing a missing tab with a lifebuoy icon and the text “Lost tabs?”\n\nIMAGE 2: Three‑step illustration: 1️⃣ Chrome extension icon with install button, 2️⃣ tab group snapshot with a “Save” icon, 3️⃣ restore icon reopening tabs, slate background (#0B0F19), amber accents (#F59E0B), minimal text “Save & Restore” in white, high‑contrast | ALT: Sequence of install, save, and restore actions for Tab Lifeboat\n\nIMAGE 3: Chrome toolbar icon of Tab Lifeboat, stylized lifebuoy shape, slate background (#0B0F19), amber accents (#F59E0B), minimal text “Tab Lifeboat” in white, high‑contrast | ALT: Tab Lifeboat extension icon with lifebuoy shape and brand colors",
-   "openai/gpt-oss-20b"
-  ]
+  "updated": "2026-12-26T13:25:27Z",
+  "model": "openai/gpt-oss-20b",
+  "vmodel": "glm-4.7-flash",
+  "scores": {
+   "accuracy": 5,
+   "usefulness": 5,
+   "complete": 5,
+   "rules": 5
+  },
+  "output": "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-image-r2.md"
  },
  {
   "id": "M-b4-tab-lifeboat-2026w52-telugu-r2",
@@ -7768,7 +7771,7 @@
    "00-hq/knowledge/M-b4-tab-lifeboat-2026w52-brief.md",
    "00-hq/marketing/skills/human-content.md"
   ],
-  "updated": "2026-12-26T13:01:20Z",
+  "updated": "2026-12-26T13:28:42Z",
   "last_error": "vigil unavailable",
   "judge_misses": 0,
   "held_draft": [
